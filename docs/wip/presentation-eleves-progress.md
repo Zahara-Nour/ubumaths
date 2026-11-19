@@ -38,3 +38,7 @@ _Mis à jour le 2026-11-19, ouverture du chantier._
 9. Comment je commence ? Et si je n'ai pas de code ?
 
 ## Décisions de David
+
+### 2026-11-19
+
+- **Point 1, consigne** : titre et chapô à revoir complètement. Le **titre** montre qu'on est dans un royaume un peu spécial ; le **chapô** montre qu'on peut **progresser en maths** dans un environnement **riche et amusant**. Écrire **dans la tête d'un élève**. (Ma proposition « Tu t'entraînes, tu te trompes… » calquée sur les parents : écartée.)
