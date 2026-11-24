@@ -42,3 +42,11 @@ _Mis à jour le 2026-11-19, ouverture du chantier._
 ### 2026-11-19
 
 - **Point 1, consigne** : titre et chapô à revoir complètement. Le **titre** montre qu'on est dans un royaume un peu spécial ; le **chapô** montre qu'on peut **progresser en maths** dans un environnement **riche et amusant**. Écrire **dans la tête d'un élève**. (Ma proposition « Tu t'entraînes, tu te trompes… » calquée sur les parents : écartée.)
+
+### 2026-11-24 (les questions de l'élève, revues par David)
+
+- **Deux questions seulement** dans la tête de l'élève : (1) **le site peut-il m'aider en maths, et comment ?** (2) **est-ce qu'il est « chiant » comme les autres sites, ou différent ?**
+- **Trois profils d'élèves** : le **motivé et à l'aise**, qui veut en apprendre le plus possible ; le **sérieux en difficulté**, qui veut progresser ; celui qui veut **en faire le moins possible**.
+- **Contraintes** : l'élève ne veut pas passer des heures sur le site → ergonomique, bien présenté, **il retrouve vite ce dont il a besoin** ; il doit **voir ses progrès** pour rester motivé.
+- La liste des 9 questions ci-dessus est remplacée par ces deux questions et ces trois profils.
+- Fait vérifié : « Ma progression » existe dans le Cabinet (`/dashboard/student/progression`, onglets notions et compétences).
