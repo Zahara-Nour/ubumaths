@@ -15,7 +15,11 @@
  *   modèle** (graine + modèle modifié = relecture fausse, décision du
  *   2026-11-11). L'énoncé est rejoué par `generateInstance` ; réussie = juste,
  *   ratée = faux ; verdict par case = celui stocké (`part_verdicts`), jamais
- *   recalculé. Trace sans réponse tapée = sans réponse. Les
+ *   recalculé. Trace sans réponse tapée = sans réponse. Trace « répondu en QCM »
+ *   (idée 4 du chantier `idees-format`) : rejouée en QCM (`asChoiceInstance`,
+ *   même graine, mêmes choix) ; un tirage qui ne se pose plus en QCM est écarté.
+ *   Trace « avec indice » (idée 5, coup de pouce ouvert) : le nom de l'élève le
+ *   dit (« Ada (avec indice) »). Les
  *   `POINT_ERRORS_TRACE_CAP` traces les plus récentes par modèle seulement.
  *
  * Anciennes séries libres (`test_answers` d'une séance sans contrôle) : exclues
@@ -34,6 +38,7 @@ import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts
 import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
 import { toQuestionTemplate, type QuestionTemplateRow } from '#lib/types/question-template.ts';
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
+import { asChoiceInstance } from '#lib/questions/choice-from-errors.ts';
 import {
 	POINT_ERRORS_MESSAGE,
 	POINT_ERRORS_TRACE_CAP,
@@ -70,6 +75,10 @@ export interface SeriesTraceRow {
 	answer_parts: string[] | null;
 	part_verdicts: boolean[] | null;
 	created_at: string;
+	/** Posée en QCM depuis ses erreurs prévues (idée 4) : rejouée en QCM */
+	answered_as_choice: boolean;
+	/** Coup de pouce ouvert (idée 5) : « avec indice » après le nom */
+	with_help: boolean;
 }
 
 interface ControlSessionRow extends SessionRow {
@@ -132,15 +141,20 @@ export function seriesTraceAnswer(
 	replay: (seed: number) => QuestionInstance | null
 ): QuestionErrorAnswer | null {
 	if (trace.seed === null) return null;
-	const instance = replay(trace.seed);
+	const replayed = replay(trace.seed);
+	if (!replayed) return null;
+	// Idée 4 : la question vue en QCM, mêmes choix dans le même ordre (même graine)
+	const instance = trace.answered_as_choice ? asChoiceInstance(replayed, trace.seed) : replayed;
 	if (!instance) return null;
 	const parts = trace.answer_parts;
+	// Idée 5 : le professeur voit qui avait ouvert le coup de pouce
+	const name = trace.with_help ? `${studentName} (avec indice)` : studentName;
 	// Rien de tapé : sans réponse, comme une question de contrôle laissée vide
 	if (!parts || parts.length === 0) {
-		return { studentName, instance, userAnswer: null, status: null };
+		return { studentName: name, instance, userAnswer: null, status: null };
 	}
 	return {
-		studentName,
+		studentName: name,
 		instance,
 		userAnswer: { value: parts },
 		status: trace.success ? 'correct' : 'incorrect',
@@ -306,7 +320,9 @@ async function readSeriesTraces(
 		const batch = studentIds.slice(start, start + STUDENT_BATCH_SIZE);
 		let query = supabase
 			.from('skill_attempts')
-			.select('id, student_id, template_id, success, seed, answer_parts, part_verdicts, created_at')
+			.select(
+				'id, student_id, template_id, success, seed, answer_parts, part_verdicts, created_at, answered_as_choice, with_help'
+			)
 			.eq('template_id', template.id)
 			.in('student_id', batch)
 			.in('place', ANSWERED_PLACES)

@@ -87,6 +87,10 @@ import { isTortueAnswerCorrect, tortueAnswerVerdict } from '#lib/ubumark/utils/t
 import { calculAnswerVerdict, isCalculAnswerCorrect } from '#lib/ubumark/utils/calcul-answer.ts';
 import { isRobotAnswerCorrect, robotAnswerVerdict } from '#lib/ubumark/utils/robot-answer.ts';
 import {
+	isLabyrintheAnswerCorrect,
+	labyrintheAnswerVerdict
+} from '#lib/ubumark/utils/labyrinthe-answer.ts';
+import {
 	isLineToRepresentBlank,
 	isRepresentedIntervalCorrect
 } from '#lib/ubumark/utils/number-line-representer.ts';
@@ -105,7 +109,12 @@ import {
 	isChoiceBlank,
 	parseChoiceAnswer
 } from '#lib/questions/choice-case.ts';
-import { isSignCellCorrect, isSignTableCell } from '#lib/questions/sign-table-case.ts';
+import {
+	infiniteCellVerdict,
+	isSignCellCorrect,
+	isSignTableCell
+} from '#lib/questions/sign-table-case.ts';
+import { isImpossibleAnswer, isImpossibleExpected } from '#lib/questions/impossible-answer.ts';
 
 // ============================================================================
 // CONSTRAINT CHECKING
@@ -826,6 +835,9 @@ function validateBlankValue(
 	blank: InstanceBlank,
 	instance: QuestionInstance
 ): boolean {
+	// Bouton « impossible » ou tirage sans réponse : jugé sans rien lire
+	const impossible = impossibleVerdict(userAnswer, undefined, blank);
+	if (impossible !== undefined) return impossible;
 	// Droite à représenter : borne(s), côté et crochets
 	if (isLineToRepresentBlank(blank)) {
 		return isRepresentedIntervalCorrect(userAnswer, blank.expectedAnswer);
@@ -842,6 +854,9 @@ function validateBlankValue(
 	if (blank.construire === 'calcul') return isCalculAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Robot à produire : le code de l'élève rejoué sur la scène, juste s'il finit sur l'arrivée
 	if (blank.construire === 'robot') return isRobotAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Labyrinthe : le chemin de l'élève, de l'entrée à une sortie par des cases qui suivent la règle
+	if (blank.construire === 'labyrinthe')
+		return isLabyrintheAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Figure à colorier : le nombre de parts coloriées, quelles qu'elles soient
 	if (blank.construire === 'partage') return isColoringCorrect(userAnswer, blank.expectedAnswer);
 	// Assemblage de cubes : la vue à une translation près, ou les mêmes vues
@@ -860,6 +875,9 @@ function validateBlankValue(
 	}
 	// Signe ou marque d'un tableau de signes : le même jeton
 	if (isSignTableCell(blank)) return isSignCellCorrect(userAnswer, blank.expectedAnswer);
+	// Limite infinie d'un tableau : le même infini, signe compris
+	const infinite = infiniteCellVerdict(blank, userAnswer);
+	if (infinite !== null) return infinite;
 
 	// Ensemble en notation intervalle : jugé sur l'ensemble (ni règles ni expression)
 	if (blank.answerKind === 'intervalles') {
@@ -963,6 +981,7 @@ function roundingOnlyFeedback(
 ): string | undefined {
 	if (
 		!blank.precision ||
+		impossibleVerdict(userAnswer, undefined, blank) !== undefined ||
 		blank.answerKind === 'intervalles' ||
 		blank.answerKind === 'vecteur' ||
 		blank.answerKind === 'matrice' ||
@@ -1310,6 +1329,25 @@ function choiceBlankResult(
 	return wrong;
 }
 
+/**
+ * Case à bouton « impossible » (`impossibleLabel`), jugée AVANT toute lecture mathématique :
+ * bouton ET tirage sans réponse → juste ; l'un sans l'autre → faux (ni message de forme ni
+ * « trop complexe ») ; ni l'un ni l'autre → `undefined`, la chaîne habituelle juge.
+ * L'attendue `impossible` n'atteint ainsi jamais le parseur.
+ */
+function impossibleVerdict(
+	userAnswer: string,
+	userAnswerLatex: string | undefined,
+	blank: InstanceBlank
+): boolean | undefined {
+	const label = blank.impossibleLabel;
+	if (label === undefined) return undefined;
+	const pressed = isImpossibleAnswer(userAnswer) || isImpossibleAnswer(userAnswerLatex);
+	const expected = isImpossibleExpected(blank.expectedAnswer);
+	if (!pressed && !expected) return undefined;
+	return pressed && expected;
+}
+
 /** Garde Q58 sur la réponse ET sur son LaTeX (celui qui juge la forme) */
 function isBlankAnswerTooComplex(answer: string, latex: string | undefined): boolean {
 	return isAnswerTooComplex(answer) || (latex !== undefined && isAnswerTooComplex(latex));
@@ -1332,6 +1370,12 @@ function validateSingleBlank(
 	// 0. Empty answer — skip all checks
 	if (!userAnswer.trim()) {
 		return { isCorrect: false, status: 'empty' };
+	}
+
+	// Bouton « impossible » ou tirage sans réponse : jugé sans rien lire
+	const impossible = impossibleVerdict(userAnswer, userAnswerLatex, blank);
+	if (impossible !== undefined) {
+		return impossible ? { isCorrect: true, status: 'correct' } : { isCorrect: false };
 	}
 
 	// Case « figure » (bloc ```figure-a-completer) : chaîne à part, cf. questions/construction/
@@ -1372,6 +1416,13 @@ function validateSingleBlank(
 	// grise, arrivée manquée, instruction inconnue)
 	if (blank.construire === 'robot') {
 		const verdict = robotAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
+	// Labyrinthe : faux, le chemin dit pourquoi (entrée, case sautée, intrus, sortie manquée)
+	if (blank.construire === 'labyrinthe') {
+		const verdict = labyrintheAnswerVerdict(userAnswer, blank.expectedAnswer);
 		if (verdict.juste) return { isCorrect: true, status: 'correct' };
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}
@@ -1436,6 +1487,12 @@ function validateSingleBlank(
 		return isSignCellCorrect(userAnswer, blank.expectedAnswer)
 			? { isCorrect: true, status: 'correct' }
 			: { isCorrect: false };
+	}
+
+	// Limite infinie d'un tableau de variations : le même infini, signe compris (∞ seul : faux)
+	const infinite = infiniteCellVerdict(blank, userAnswerLatex || userAnswer);
+	if (infinite !== null) {
+		return infinite ? { isCorrect: true, status: 'correct' } : { isCorrect: false };
 	}
 
 	// Case « choix » (bloc ```choix) : indices cochés, barème du QCM
@@ -1516,6 +1573,17 @@ function validateSingleBlank(
 		// Trop de chiffres mais bon arrondi : mauvaise forme (cf. questions/rounding)
 		if (!result.isCorrect && result.onlyRoundingMissing && result.feedback) {
 			return roundingBadForm(result.feedback);
+		}
+		// Nombre mal écrit devant l'unité (`36, mm`, `36{,}\mathrm{mm}`, `,036 m`), valeur
+		// relue juste : mauvaise forme (une valeur fausse arrive ici `incorrect`, sans ce drapeau)
+		if (!result.isCorrect && result.numberWritingAtFault) {
+			const feedback = CONSTRAINT_FEEDBACK['form'].single;
+			return {
+				isCorrect: false,
+				status: 'bad_form',
+				feedback,
+				constraintViolations: [{ constraint: 'form', severity: 'error', feedback }]
+			};
 		}
 		if (
 			!result.isCorrect &&
@@ -2142,6 +2210,10 @@ function matchedAnswerForm(
 
 	// Case à construire appariée : valeur écrite par le composant, forme jamais jugée
 	if (blank.construire) return { status: 'correct', violations: [] };
+	// Bouton « impossible » apparié (tirage sans réponse) : rien à lire ni à mettre en forme
+	if (impossibleVerdict(userAnswer, blankLatex, blank) === true) {
+		return { status: 'correct', violations: [] };
+	}
 
 	// Case « intervalles » appariée (valeur déjà juste) : écriture jugée par son propre module,
 	// jamais par la comparaison d'expressions (qui la dirait de mauvaise forme)
@@ -2258,9 +2330,17 @@ function validateBlanksOrderIndependent(
 	// Réponse hostile ou démesurée (garde Q58) : fausse, avec son message. Les cases
 	// « intervalles » ont leur propre garde (dans `validateBlankValue`).
 	const ordinaryBlanks = blanks.every((blank) => blank.answerKind !== 'intervalles');
+	// Le bouton « impossible » (sa marque) n'est pas une expression : jamais mesuré
+	const isButton = (answer: string, latex: string | undefined) =>
+		blanks.some((blank) => blank.impossibleLabel !== undefined) &&
+		(isImpossibleAnswer(answer) || isImpossibleAnswer(latex));
 	if (
 		ordinaryBlanks &&
-		userAnswers.some((answer, i) => isBlankAnswerTooComplex(answer, userAnswersLatex?.[i]))
+		userAnswers.some(
+			(answer, i) =>
+				!isButton(answer, userAnswersLatex?.[i]) &&
+				isBlankAnswerTooComplex(answer, userAnswersLatex?.[i])
+		)
 	) {
 		return { isCorrect: false, feedback: ANSWER_TOO_COMPLEX_FEEDBACK };
 	}

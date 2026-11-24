@@ -6,7 +6,6 @@
 
 import type { QuestionInstance, ValidationStatus } from '#lib/questions/types.ts';
 import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';
-import type { ErrorKind } from '#lib/mathAST/error-kind.ts';
 import type { BlankErrorKind } from '#lib/questions/error-kinds.ts';
 
 /** Répartition des réponses : juste (1) / partiel (½) / faux, mauvaise forme comprise (0) / sans réponse */
@@ -54,6 +53,8 @@ export interface QuestionBreakdown extends BreakdownTally {
 	 * élève inconnue)
 	 */
 	timing: QuestionTiming | null;
+	/** Réponses comptées posées en QCM depuis les erreurs prévues (idée 4) */
+	choiceAnswers: number;
 }
 
 /** Une notion du programme (branche › notion) */
@@ -87,6 +88,15 @@ export const BREAKDOWN_ERROR_MESSAGE = 'Le bilan ne peut pas être calculé pour
 /** Durée sans doute trop courte : pas de jugement sous ce nombre d'élèves (P7, Q1) */
 export const TOO_SHORT_MIN_STUDENTS = 5;
 export const TOO_SHORT_LABEL = 'Durée sans doute trop courte';
+
+/**
+ * Mention d'une ligne du bilan dont des réponses ont été données en QCM (idée 4) :
+ * « en QCM » quand toutes, « dont 2 en QCM » sinon ; null sans QCM.
+ */
+export function choiceAnswersLabel(row: { answers: number; choiceAnswers: number }): string | null {
+	if (row.choiceAnswers <= 0) return null;
+	return row.choiceAnswers >= row.answers ? 'en QCM' : `dont ${row.choiceAnswers} en QCM`;
+}
 
 /** « 7 élèves sur 10 n'ont rien répondu dans les 20 s » */
 export function tooShortSentence(timing: QuestionTiming): string {
@@ -124,11 +134,16 @@ export interface QuestionErrorGroup {
 	students: string[];
 	/** Type d'erreur des cases fausses, quand il est reconnu (chantier `type-erreur`) */
 	errorKinds: BlankErrorKind[];
+	/** Question posée en QCM depuis ses erreurs prévues (idée 4) : mention « en QCM » */
+	asChoice: boolean;
 }
 
-/** Cases fausses d'un même type, tous élèves confondus */
+/**
+ * Cases fausses d'un même type, tous élèves confondus. `label` : nom du type
+ * deviné (« Erreur de signe ») ou de l'erreur prévue ; même nom, même compte.
+ */
 export interface ErrorKindCount {
-	kind: ErrorKind;
+	label: string;
 	count: number;
 }
 
@@ -143,7 +158,10 @@ export type EvaluationQuestionErrors =
 			blanks: BlankErrorStat[];
 			/** Réponses fausses ou partielles, regroupées ; vide : aucune erreur */
 			groups: QuestionErrorGroup[];
-			/** Cases fausses par type reconnu, du plus fréquent au moins fréquent */
+			/**
+			 * Cases fausses par type reconnu, du plus fréquent au moins fréquent ; à
+			 * égalité, les erreurs prévues d'abord, puis les types devinés dans leur ordre
+			 */
 			errorKinds: ErrorKindCount[];
 			/** Cases fausses sans type reconnu */
 			unrecognized: number;

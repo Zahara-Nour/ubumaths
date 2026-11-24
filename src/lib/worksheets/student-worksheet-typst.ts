@@ -62,6 +62,8 @@ export interface StudentPdfOptions {
 	className?: string | null;
 	/** Taille du texte de l'élève (`student_print_settings`) ; normale par défaut */
 	textSize?: TextSize;
+	/** Lecture facilitée de l'élève (`student_print_settings`, Luciole) ; faux par défaut */
+	easyReading?: boolean;
 }
 
 // ============================================================================
@@ -112,7 +114,12 @@ export function generateStudentWorksheetTypst(
 		config,
 		style_id: worksheet.style_id ?? null,
 		total_points: worksheet.total_points ?? null,
-		estimated_duration_minutes: worksheet.estimated_duration_minutes ?? null
+		estimated_duration_minutes: worksheet.estimated_duration_minutes ?? null,
+		// Badge du niveau et titre composé (ADR 0041), comme le PDF du prof
+		grades: worksheet.grades ?? [],
+		category: worksheet.category ?? null,
+		custom_title: worksheet.custom_title ?? true,
+		classifications: worksheet.classifications ?? []
 	} as unknown as WorksheetRow;
 
 	const generator = new WorksheetGenerator(
@@ -128,7 +135,8 @@ export function generateStudentWorksheetTypst(
 			withCorrections: ending === 'none' ? undefined : ending,
 			correctionFonts: options.correctionFonts,
 			individualCopyNotice: options.individualCopyNotice,
-			textSize: options.textSize
+			textSize: options.textSize,
+			easyReading: options.easyReading
 		}
 	);
 	return generator.generate({

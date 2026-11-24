@@ -32,8 +32,8 @@ const breakdown: Breakdown = {
 	copies: 4,
 	lateCopies: 0,
 	questions: [
-		{ templateId: T1, title: 'Fractions égales', timing: null, ...tally },
-		{ templateId: null, title: 'Modèle supprimé', timing: null, ...tally }
+		{ templateId: T1, title: 'Fractions égales', timing: null, choiceAnswers: 0, ...tally },
+		{ templateId: null, title: 'Modèle supprimé', timing: null, choiceAnswers: 0, ...tally }
 	],
 	notions: []
 };
@@ -50,7 +50,8 @@ function group(students: string[]): QuestionErrorGroup {
 		status: 'incorrect',
 		verdict: { unavailable: true, status: 'incorrect' },
 		students,
-		errorKinds: []
+		errorKinds: [],
+		asChoice: false
 	};
 }
 
@@ -196,8 +197,8 @@ describe('bilan par question : erreurs dépliables', () => {
 		stubFetch(
 			ok({
 				errorKinds: [
-					{ kind: 'sign', count: 4 },
-					{ kind: 'power-of-ten', count: 2 }
+					{ label: 'Erreur de signe', count: 4 },
+					{ label: 'Puissance de 10', count: 2 }
 				],
 				unrecognized: 6,
 				groups: [
@@ -228,6 +229,66 @@ describe('bilan par question : erreurs dépliables', () => {
 		expect(labels).toEqual(['Erreur de signe', 'Puissance de 10 (÷ 100)']);
 	});
 
+	it('erreur prévue : comptée sous son nom, formule rendue (idées-format, idée 3)', async () => {
+		stubFetch(
+			ok({
+				errorKinds: [
+					{ label: 'Tu as oublié le carré de $x$.', count: 3 },
+					{ label: 'Erreur de signe', count: 1 }
+				],
+				groups: [
+					{
+						...group(['Ada']),
+						errorKinds: [{ blank: 1, expected: 'Tu as oublié le carré de $x$.' }]
+					}
+				]
+			})
+		);
+		const { container } = await render(EvaluationBreakdown, {
+			breakdown,
+			evaluationId: EVALUATION
+		});
+		await userEvent.click(toggle(container));
+		await vi.waitFor(() =>
+			expect(container.querySelector('[data-testid="error-kind-counts"]')).not.toBeNull()
+		);
+		const counts = container.querySelector('[data-testid="error-kind-counts"]');
+		expect(counts?.textContent ?? '').not.toContain('$');
+		expect(counts?.querySelector('math-span')).not.toBeNull();
+		expect((counts?.textContent ?? '').replace(/\s+/g, ' ')).toContain('Tu as oublié le carré de');
+		expect((counts?.textContent ?? '').replace(/\s+/g, ' ')).toContain(
+			' : 3 · Erreur de signe : 1'
+		);
+		const chip = container.querySelector('[data-testid="error-kinds"]');
+		expect(chip?.textContent ?? '').toContain('Tu as oublié le carré de');
+		expect(chip?.querySelector('math-span')).not.toBeNull();
+	});
+
+	it('un `$` isolé par nom ne s’apparie pas avec celui du nom suivant', async () => {
+		stubFetch(
+			ok({
+				errorKinds: [
+					{ label: 'Prix en $', count: 2 },
+					{ label: 'Coût en $', count: 1 }
+				],
+				groups: [group(['Ada'])]
+			})
+		);
+		const { container } = await render(EvaluationBreakdown, {
+			breakdown,
+			evaluationId: EVALUATION
+		});
+		await userEvent.click(toggle(container));
+		await vi.waitFor(() =>
+			expect(container.querySelector('[data-testid="error-kind-counts"]')).not.toBeNull()
+		);
+		const counts = container.querySelector('[data-testid="error-kind-counts"]');
+		expect(counts?.querySelector('math-span')).toBeNull();
+		expect((counts?.textContent ?? '').replace(/\s+/g, ' ')).toContain(
+			'Prix en $ : 2 · Coût en $ : 1'
+		);
+	});
+
 	it('aucun type reconnu : pas de ligne de comptes', async () => {
 		stubFetch(ok({ unrecognized: 3, groups: [group(['Ada'])] }));
 		const { container } = await render(EvaluationBreakdown, {
@@ -243,5 +304,39 @@ describe('bilan par question : erreurs dépliables', () => {
 	it('sans identifiant de contrôle : aucune ligne dépliable (compatibilité)', async () => {
 		const { container } = await render(EvaluationBreakdown, { breakdown });
 		expect(container.querySelectorAll('tbody button[aria-expanded]')).toHaveLength(0);
+	});
+	it('idée 4 : la ligne dit « en QCM », ou combien de réponses l’ont été', async () => {
+		const mixed: Breakdown = {
+			...breakdown,
+			questions: [
+				{ ...breakdown.questions[0], choiceAnswers: 4 },
+				{ ...breakdown.questions[1], choiceAnswers: 1 }
+			]
+		} as Breakdown;
+		const { container } = await render(EvaluationBreakdown, { breakdown: mixed });
+		const rows = [...container.querySelectorAll('[data-testid="bilan-questions"] tbody tr')].map(
+			(row) => text(row as HTMLElement)
+		);
+		expect(rows[0]).toContain('en QCM');
+		expect(rows[0]).not.toContain('dont');
+		expect(rows[1]).toContain('dont 1 en QCM');
+	});
+
+	it('idée 4 : sans réponse en QCM, aucune mention', async () => {
+		const { container } = await render(EvaluationBreakdown, { breakdown });
+		expect(text(container)).not.toContain('QCM');
+	});
+
+	it('idée 4 : chaque groupe répondu en QCM porte la mention', async () => {
+		stubFetch(ok({ groups: [{ ...group(['Ada']), asChoice: true }, group(['Bob'])] }));
+		const { container } = await render(EvaluationBreakdown, {
+			breakdown,
+			evaluationId: EVALUATION
+		});
+		await userEvent.click(toggle(container));
+		await vi.waitFor(() => expect(text(container)).toContain('Bob'));
+		const marks = container.querySelectorAll('[data-testid="as-choice"]');
+		expect(marks).toHaveLength(1);
+		expect(marks[0].textContent?.trim()).toBe('en QCM');
 	});
 });

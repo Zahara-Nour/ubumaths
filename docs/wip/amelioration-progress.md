@@ -2,9 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-13, après #2611 (PR 2 du n° 26)._
+_Mis à jour le 2026-11-22, après #2982._
 
-- **État** : 0.82.0 en prod ; **n° 26 livré** (mesurer un segment en posant la règle) : #2606 + #2611 (énoncé PDF à 1 cm si la figure tient, sinon réduite) mergées ; ligne 26 de `outils-manquants.md` en « Livré », modèles CP-035 / CE1-044 aux sessions `questions-*` ; piste « où les élèves bloquent » **reportée** (prod au 2026-11-11 : 101 traces, 2 élèves sur 82) · **Prochaine action** : autres pistes, à choisir avec David : tri des journaux wip ; montées majeures : #2074 blockly remplacée par #2627 (chantier `blockly`, 2026-11-14), #2075 brevo (aucun gain, `brevo.ts` à réécrire) et #1667 SvelteKit 3 (alertes 96/97/100/101 sans effet chez nous) laissées ouvertes · **En attente de David** : le choix de la prochaine piste · **Après le prochain `deploy:prod`** : lignes #2545, #2553, #2555, #2564, #2572, #2577, #2606, #2611 de `verifications-manuelles.md` · **Tranché** : élève actif = réel, membre `active` d'une classe, hors-classe exclus ; INP = notre code corrigé ; cible = balise + `id` + `role`, jamais d'`aria-label` ; B et C de la piste 4 (c) écartés ; #1788 clos ; version : 5 min, rechargement sur lien et Précédent / Suivant seulement ; typst.ts hors de Dependabot ; comptes élèves inactifs gardés (scolarité + 5 ans) ; PDF de `mesure AB` : 1 cm si ça tient · **Pièges en cours** : monter un paquet de la config ESLint → Lint à froid ~28 min ; un `id` construit sur du texte saisi part dans `error_logs` ; module de `src/lib` qui agit au chargement hors de `scripts/side-effect-modules.ts` = absent du build ; `db:migrate` → `! pnpm db:migrate` ; cetz se vérifie par `scripts/fiches/compile-prod.mjs` (tests de compilation hors réseau, sans cetz) ; un commit de doc seule ne relance pas la CI · **Worktree / branche** : aucun
+- **État** : mesures de performance chez nous, découpage en 3 PR (phase 0 validée, en fin de journal) ; PR 1 et PR 2 **en prod** depuis la 0.100.0 (2026-11-22) : des lignes arrivent dans `web_vital_samples` ; **PR 3 (le relevé) mergée (#2982)**, pas encore en prod : route `GET /api/web-vitals/releve` à jeton dédié, script et workflow réécrits ; docs `auth.md` et `serveur.md` à jour ; workflow `web-vitals.yml` encore désactivé ; worktree supprimé
+- **Prochaine action** (après les gestes de David ci-dessous) : `gh workflow enable web-vitals.yml` puis un premier relevé à la main (`gh workflow run web-vitals.yml`) et lire l'issue produite
+- **En attente de David** (écritures en prod) : créer le jeton (`openssl rand -hex 32`), le poser en variable `WEB_VITALS_RELEVE_TOKEN` de production sur Vercel et en secret du dépôt GitHub, puis `pnpm deploy:prod` ; ouvrir le site dans Safari et dans Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
+- **Tranché** : ne rien payer à Vercel ; table anonyme chez nous, lecture admin seul, 90 jours, Q1 à Q4 validées ; une ligne par visite et par indicateur, envoyée au premier passage en arrière-plan (David, 2026-11-21) ; le reste inchangé, cf. sections ci-dessous
+- **Pièges en cours** : pour lire la table en PR 3 : l'accueil est `/(public)`, pas `/` ; lire sans ordre d'arrivée ; TTFB et CLS suivent la définition de Google (pas celle du journal des erreurs) ; pas de CLS sous Safari ; le CLS est rattaché à la page affichée à l'envoi ; pages d'admin et `/dev` absentes ; page de moins de 10 mesures = « peu fiable » ; le serveur ne peut insérer que `route`, `metric`, `value`, `device_type` ; le projet Vercel s'appelle `chiphre` (`.vercel/project.json` garde l'ancien nom)
+- **Worktree / branche** : aucun (le reste se fait depuis `main`)
 
 ## N° 26 — mesurer un segment en posant la règle : phase 0 (2026-11-12, validée)
 
@@ -631,3 +636,171 @@ essai, 1280×800, 3 essais par case. 4G = CDP `emulateNetworkConditions` 9 Mbit/
   (`atelier-apercu-${list.name}`) → `${$props.id()}-apercu-<numéro>`. Non retenu (notes) :
   `sanitizeUrl` ne masque pas les UUID du chemin (déjà le cas avant) ; Zod du `context` non typé
   (route ouverte : la garde est côté client).
+
+## Mesures de performance : Vercel payant, jsdom (2026-11-21)
+
+- **Vercel** : `vercel metrics vercel.speed_insights.*` répond 402 « Speed Insights Plus is required »
+  pour toute fenêtre (7 j, 3 j, 24 h, 1 h), même CLI 63.1.0 et même projet que le relevé réussi du
+  2026-11-01. L'onglet Speed Insights (offre Hobby) ne donne plus que le « Real Experience Score »
+  sur 7 jours ; LCP, FCP, INP, CLS et TTFB sont « Available in Plus ». Speed Insights collecte
+  toujours. Workflow `web-vitals.yml` désactivé par `gh workflow disable` (fichier intact).
+- **Score gratuit du 2026-11-21** (7 j, ordinateurs, 124 mesures) : global 83 ; accueil 96 (33) ;
+  `/automaths/test` 84 (24) ; tableau de bord 88 (15) ; Atelier 100 (11) ; `/automaths` 55 (7).
+- **Notre suivi** : `reportWebVital` jette les valeurs « bonnes » ; `error_logs` ne contient que
+  les mauvaises (30 j : 104 LCP, 132 FCP, 46 INP, 7 TTFB), donc pas de dénominateur. Une valeur
+  absurde est encore passée sur l'accueil après #2512 (LCP 5 648 992 ms), non étudiée.
+- **jsdom (#2969)** : `sanitizeUrl` sortie dans `sanitize-url.ts` ; journal archivé
+  `docs/archive/wip/jsdom-sanitize-url-progress.md`. Chargent encore jsdom au rendu serveur :
+  `ReportErrorDialog`, `CellOutputs`, les deux pages de modèles de messages, les notifications.
+
+## Mesures chez nous : phase 0 (2026-11-21, validée)
+
+**Tranché par David le 2026-11-21** (« je suis tes recos », en réponse aux deux questions posées) :
+table anonyme dans notre base ; lisible par l'admin seul ; lignes gardées 90 jours.
+
+**Comportements proposés**
+
+- **Nominal** : à chaque page ouverte en prod, le navigateur envoie ses mesures, bonnes ou
+  mauvaises (LCP, FCP, TTFB au chargement ; INP et CLS quand on quitte la page). Le serveur écrit
+  une ligne par mesure : date, page sous sa forme générique (`/cours/[token]`), indicateur, valeur,
+  type d'appareil. Ni identifiant, ni adresse IP, ni adresse réelle de la page. Les mauvaises
+  mesures continuent d'aller aussi dans `error_logs`, comme aujourd'hui. Le relevé mensuel
+  (`releve-web-vitals.ts`) lit notre base et publie la même issue qu'avant. La purge hebdomadaire
+  existante (`run_cleanup_expired_data`) efface les lignes de plus de 90 jours.
+- **Limites** : onglet ouvert en arrière-plan → écarté (déjà le cas) ; navigation interne sans
+  rechargement → INP et CLS seulement ; navigateur qui ne fournit pas un indicateur → on garde ce
+  qu'on reçoit ; page de moins de 10 mesures → signalée « peu fiable » dans le relevé.
+- **Erreurs** : valeur absurde (au-delà d'une borne) ou page inconnue → refusée, rien d'écrit ;
+  envoi raté → perdu, sans nouvel essai, invisible pour l'élève ; trop d'envois d'une même adresse
+  → refusés (l'adresse sert à limiter, elle n'est pas enregistrée) ; hors prod → rien n'est envoyé.
+
+**Questions** (posées une à une à David le 2026-11-21 avec « réponds oui aux quatre ou corrige » ;
+réponse : « je te suis » → les quatre propositions sont retenues)
+
+- **Q1 — Quelles visites compter ?** Retenu : toutes, sauf les pages d'admin et `/dev`.
+- **Q2 — Où lire le résultat ?** Retenu : l'issue mensuelle comme avant, plus le script à
+  la demande ; pas de page d'admin pour l'instant.
+- **Q3 — Comment le relevé de GitHub lit-il notre base ?** Retenu : une route protégée par
+  un jeton dédié, qui ne rend que les résultats déjà calculés (p75 par page), jamais les lignes ;
+  pas de clé complète de la base dans GitHub.
+- **Q4 — Speed Insights de Vercel** : retenu, le laisser branché (score gratuit à l'écran).
+
+**Question d'accès de la migration (posée et tranchée)** : l'admin seul pourra lire les lignes ;
+le relevé de GitHub ne lira que des résultats calculés, par jeton dédié ; l'issue reste publique.
+
+**Découpage validé** : PR 1 migration (table, purge, lecture admin) + tests d'intégration +
+`security-auditor` ; PR 2 envoi et réception des mesures ; PR 3 relevé et réactivation du workflow ;
+registre des traitements (`docs/systeme/conformite/registre-traitements.md`) à compléter.
+
+## Mesures chez nous : PR 1, la table (2026-11-21)
+
+- Migration `20261121205833_mesures_web_vitals.sql` : `web_vital_samples` (`id`, `created_at`,
+  `route`, `metric`, `value`, `device_type`), `purge_web_vital_samples()` (serveur seul,
+  journalisée `web_vital_samples_purge`), bloc ajouté à `run_cleanup_expired_data` (corps de la
+  prod vérifié par md5 le 2026-11-21, identique à `20261111224115`).
+- Choix d'anonymat au-delà de la phase 0, tenus par la table : heure arrondie à l'heure (défaut
+  de colonne, que le serveur ne peut pas fixer) ; identifiant de ligne en UUID au hasard, pas en
+  compteur (finding de `security-auditor` : un numéro croissant garde l'ordre des envois, donc
+  un parcours) ; page acceptée seulement sous la forme d'un identifiant de route (segments en
+  minuscules, groupes `(…)`, paramètres `[…]`), début d'UUID refusé. Les 1 083 dossiers de
+  `src/routes` passent ce filtre, hors dossiers de tests et fichiers (`sitemap.xml`).
+- **À tenir en PR 2** (findings des deux revues) : envoyer `route.id`, jamais `url.pathname` ;
+  à la réception, n'accepter que les routes connues (liste tirée du manifeste SvelteKit) : le
+  filtre de la table laisserait passer un jeton écrit en minuscules ; lire sans ordre d'arrivée. Bornes : durées de 0 à 600 000 ms, CLS de 0 à 100 ; `FID` refusé (indicateur retiré
+  par Google, absent du relevé).
+- Le serveur n'a que `SELECT` et `INSERT` sur quatre colonnes : ni `UPDATE`, ni `DELETE` (la
+  purge est `SECURITY DEFINER`). L'admin lit, n'écrit pas.
+- Tests : `tests/integration/mesures-web-vitals.test.ts`, 35 tests, vus rouges sans la migration
+  (table absente), verts avec (54 après les revues) ; garde `SECURITY DEFINER` verte.
+- Revues sur la PR : `code-reviewer` sans finding bloquant ni important ; `security-auditor`
+  sans finding bloquant, deux importants sur l'anonymat (compteur, filtre de page), corrigés.
+- Pas de fonction de calcul du p75 dans cette migration : la forme du relevé se décide en PR 3.
+- Registre des traitements (T8) : à compléter en PR 2, quand la collecte commence.
+- #2973 mergée le 2026-11-21 ; `db:migrate` joué aussitôt (une seule migration en attente, vérifié
+  par `migration list --linked`) ; en prod : droits de la table `authenticated=r`, `service_role=r`,
+  RLS active, une policy `is_admin()`, purge exécutable par le serveur seul, 0 ligne. `db:types`
+  dans une PR à part (types et `base-de-donnees-tables.md`).
+
+## Mesures chez nous : PR 2, envoi et réception (#2976, mergée le 2026-11-21)
+
+- **Navigateur** : `src/lib/utils/web-vitals-mesures.ts` (partagé avec le serveur : indicateurs,
+  bornes, pages comptées, collecteur, CLS par rafales), branché dans `initWebVitals`
+  (`errorMonitoring.ts`) ; le layout racine note la route (`afterNavigate` →
+  `noteWebVitalsRoute`). Envoi par `sendBeacon` au passage en arrière-plan, rien en développement.
+- **Serveur** : `POST /api/web-vitals` + `src/lib/server/web-vitals/reception.ts`. N'écrit qu'en
+  prod (`VERCEL_ENV`), ne se sert pas de la session, 30 envois par minute et par adresse (clé = empreinte),
+  enveloppe validée (400), mesures écartées une à une (bornes, route hors `KNOWN_ROUTES`, admin,
+  `/dev`). Route ouverte ajoutée aux comptes en attente et au changement de mot de passe obligatoire.
+- **Choix faits en codant, au-delà de la phase 0** (à connaître pour lire le relevé) :
+  - l'accueil a pour identifiant de route `/(public)`, pas `/` ;
+  - TTFB envoyé = depuis le début de la navigation (définition de Google, comparable aux seuils),
+    alors que celui du journal des erreurs reste compté depuis l'envoi de la requête ;
+  - CLS envoyé = pire rafale de décalages (définition de Google) ; celui du journal des erreurs
+    reste le cumul de la visite ; sans prise en charge (Safari), aucun CLS ne part ;
+  - **une ligne par visite et par indicateur** (tranché par David le 2026-11-21, « je te suis » sur
+    la proposition B) : tout part une seule fois, au premier passage en arrière-plan ; ce qui se
+    passe après le retour sur l'onglet n'est pas mesuré (pas d'identifiant de visite pour
+    dédoublonner, par anonymat) ;
+  - l'adresse IP passe dans le compteur de débit sous forme d'empreinte (un pseudonyme), gardée
+    jusqu'à la purge quotidienne de `rate_limits` (au plus ~26 h), sans lien avec les mesures.
+- **Revues sur la PR** : `code-reviewer` sans bloquant ; corrigés : chargement d'une 404 reporté
+  sur la page suivante, collecteur perdu après un `beforeunload`, envoi sans test. `security-auditor`
+  sans bloquant ; corrigés : limite par adresse 120 → 30 par minute, préfixe /64 en IPv6, plafond
+  de 2 000 envois par heure pour tout le site, registre T8 inexact (empreinte gardée ~26 h et non
+  une minute ; ordre d'écriture lisible en base, écrit comme risque résiduel). Laissé : empreinte
+  sans secret (HMAC = une variable d'environnement de plus), limiteur qui échoue ouvert.
+- **Vérifié en vrai** (serveur de dev du worktree, base locale, `VERCEL_ENV=production`) : un envoi
+  de 5 mesures écrit les 2 valables (route inconnue, valeur absurde et page d'admin écartées) ;
+  enveloppe fausse et corps illisible → 400. **Pas vérifié** : l'envoi par un vrai navigateur hors
+  développement (le navigateur n'envoie rien en dev) ; à regarder après le prochain `deploy:prod`.
+- Tests : `web-vitals-mesures.test.ts` (28), `reception.test.ts` et `web-vitals.test.ts` (36),
+  `inp-tracker.test.ts` (+2), `errorMonitoring-web-vitals.svelte.test.ts` (+6, navigateur).
+- Registre des traitements T8 complété ; docs : `surveillance-des-erreurs.md`, `core-web-vitals.md`,
+  `auth.md`, `serveur.md`.
+
+## Mesures chez nous : après le déploiement 0.100.0 (2026-11-22)
+
+- `production` = 0.100.0 (2026-11-22, 00 h 45), #2976 comprise. Première visite mesurée dans
+  l'heure de 5 h : 4 lignes (TTFB, FCP, LCP sur `/(public)`, CLS sur `/(public)/games/2048`), sur
+  ordinateur. L'envoi par un vrai navigateur hors développement fonctionne donc.
+- **Pas vérifié** : Safari et Firefox. La table n'enregistre pas le navigateur ; il faut une
+  visite faite exprès par David, puis regarder si des lignes arrivent.
+- **Recomptage des pages qui chargent jsdom : abandonné pour l'instant** (David, 2026-11-22 :
+  pas de build refaite pour ça). Le test de garde de #2969 tient les composants de markdown ;
+  le compte ne servirait qu'à chiffrer le reste (`ReportErrorDialog`, `CellOutputs`, les deux
+  pages de modèles de messages, les notifications), à refaire si on traite ces pages.
+
+## Mesures chez nous : PR 3, le relevé (2026-11-22)
+
+- **Route** `GET /api/web-vitals/releve?days=28` (`src/lib/server/web-vitals/releve.ts`) : jeton
+  dédié `WEB_VITALS_RELEVE_TOKEN` (32 caractères au moins, `Authorization: Bearer`, comparaison
+  d'empreintes en temps constant ; variable absente = 503), 10 appels par minute et par adresse
+  comptés avant le jeton, `days` de 1 à 90. Rend le p75 et le nombre de mesures par indicateur,
+  pour tout le site et par page ; ni ligne, ni date, ni type d'appareil.
+- **Choix fait en codant** : le p75 est calculé par le serveur à partir des lignes (même
+  définition que `percentile_cont` de Postgres), **sans fonction SQL** : pas de migration, donc
+  une seule PR. Lecture par pages de 1 000 dans l'ordre des identifiants (au hasard), 100 000
+  lignes au plus ; au-delà, échantillon au hasard et le relevé le dit. Si le trafic grossit
+  beaucoup, passer à une fonction SQL.
+- **Script** `scripts/releve-web-vitals.ts` : n'appelle plus la CLI Vercel, lit la route
+  (`https://www.chiph.re`, redirection refusée : `chiph.re` redirige et le jeton ne doit pas
+  suivre). Une page est « à regarder » si un indicateur est au rouge sur 10+ mesures **de cet
+  indicateur** (avant : 10+ mesures de la page). Colonne « Mesures » = l'indicateur le plus relevé.
+- **Workflow** `web-vitals.yml` : plus de CLI Vercel ni de `VERCEL_TOKEN` ; secret
+  `WEB_VITALS_RELEVE_TOKEN`. Toujours désactivé : à réactiver quand le jeton est posé et déployé.
+- **Vérifié en vrai** (serveur de dev du worktree, base locale, 14 lignes écrites puis effacées) :
+  sans jeton et faux jeton → 401 ; `days=0` → 400 ; bon jeton → relevé ; p75 de 12 LCP = 3 775,
+  identique à `percentile_cont(0.75)` ; le script rend le tableau. Refait après les corrections des revues, avec des lignes datées de la veille et une du jour : celle du jour est bien exclue, la page à une seule mesure sort sans p75. **Pas vérifié** : la route en
+  prod (il faut le jeton sur Vercel et un déploiement).
+- **Revues sur la PR #2982** : `code-reviewer` sans bloquant ni important ; corrigé : relevé dit
+  « échantillon » à tort pour exactement 100 000 lignes. `security-auditor` sans bloquant ;
+  corrigés : un jeton vide ou trop court sur Vercel arrêtait **tout le site** au démarrage
+  (validation de l'environnement) → il vaut maintenant « absent », la route répond 503 ; appeler
+  la route en boucle donnait l'heure d'arrivée de chaque ligne à quelques secondes près →
+  période en **jours entiers UTC, sans la journée en cours** (une mesure du jour n'apparaît que
+  le lendemain) ; p75 d'une seule mesure = la mesure → **pas de p75 sous 5 mesures**, le nombre
+  seul ; nom de page revalidé par le script avant d'entrer dans le Markdown.
+- Tests : `releve.test.ts` (lib, 31), `releve/__tests__/releve.test.ts` (route, 15),
+  `releve-web-vitals.test.ts` (script, 16), `env.test.ts` (+4).
+- Docs : `core-web-vitals.md` (réécrite autour de notre table), `surveillance-des-erreurs.md`,
+  `environnement-de-dev.md`, registre des traitements T8 (le relevé publié), `.env.example`.

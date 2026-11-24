@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { goto, replaceState } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { buildSeriesItems } from '#lib/questions/series-items.ts';
+	import { buildSeriesItems, seriesSeedSequence } from '#lib/questions/series-items.ts';
 	import { isCourseCard, seriesFormExcludesCourseCards } from '#lib/questions/course-card.ts';
 	import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -20,11 +20,15 @@
 	import FlashSeries from '#lib/components/test/FlashSeries.svelte';
 	import TypingSeries from '#lib/components/test/TypingSeries.svelte';
 	import EvaluationResults from '#lib/components/test/EvaluationResults.svelte';
+	import SeriesStartScreen from '#lib/components/test/SeriesStartScreen.svelte';
+	import { evaluationSummary } from '#lib/components/test/series-summary.ts';
 	import { resolveTestLaunch } from '#lib/utils/test-launch.ts';
 	import type { TestResult } from '#lib/types/test.ts';
-	import type {
-		EvaluationStartResponse,
-		EvaluationSubmitResponse
+	import {
+		DEFAULT_COURSE_TIME_LIMIT_SECONDS,
+		type EvaluationOverviewResponse,
+		type EvaluationStartResponse,
+		type EvaluationSubmitResponse
 	} from '#lib/types/evaluation-attempt.ts';
 	import { toSubmission, type Submission } from '#lib/questions/submission.ts';
 	import { toDisplayInstance, unitKeysOf } from '#lib/questions/public-question.ts';
@@ -47,6 +51,11 @@
 	let error = $state<string | null>(null);
 	let assignmentId = $state<string | null>(null);
 	let assessmentTitle = $state<string | null>(null);
+	/**
+	 * « Mêmes nombres pour tous » : graine de série lue dans le lien. Chaque tirage
+	 * (Recommencer compris) repart d'elle : les mêmes questions pour tous.
+	 */
+	let seriesSeed = $state<number | undefined>(undefined);
 
 	// Évaluation notée (chantier 5, ADR 0015) : le SERVEUR tire, corrige et note.
 	// La page ne reçoit que des questions publiques ; la correction arrive à l'envoi.
@@ -56,6 +65,12 @@
 	let attemptPositions = $state<number[]>([]);
 	/** Touches d'unités de chaque question (calculées par le serveur) */
 	let attemptUnitKeys = $state<(string[] | undefined)[]>([]);
+	/**
+	 * Page d'attente d'un contrôle assigné (chantier `diaporama-reglages`, PR 2b) :
+	 * lue AVANT le démarrage ; la tentative ne démarre qu'au clic.
+	 */
+	let evaluationOverview = $state<EvaluationOverviewResponse | null>(null);
+	let isStartingEvaluation = $state(false);
 	let evaluationResult = $state<EvaluationSubmitResponse | null>(null);
 	/** Copie prête à (ré)envoyer si l'envoi a échoué */
 	let pendingSubmission = $state<Submission | null>(null);
@@ -103,8 +118,9 @@
 
 			// Évaluation assignée : forme et temps limite viennent de l'ÉVALUATION,
 			// le paramètre `mode` de l'URL est ignoré (B15). Jamais de flash-cards.
+			// Page d'attente d'abord : rien ne démarre avant « C'est parti ! »
 			if (launch.kind === 'assignment') {
-				await startEvaluation(launch.assignmentId);
+				await loadEvaluationOverview(launch.assignmentId);
 				return;
 			}
 
@@ -115,6 +131,7 @@
 				return;
 			}
 
+			seriesSeed = launch.seed;
 			startSeries(launch.mode, launch.lines, launch.timeLimit);
 			isLoading = false;
 		} catch (err) {
@@ -131,6 +148,42 @@
 			if ('message' in body && typeof body.message === 'string') return body.message;
 		}
 		return fallback;
+	}
+
+	/**
+	 * Page d'attente d'une évaluation assignée : lecture SEULE (titre, forme,
+	 * questions, temps, reprise). Un refus (date limite, tentatives) s'affiche
+	 * ici, avant tout démarrage.
+	 */
+	async function loadEvaluationOverview(id: string) {
+		assignmentId = id;
+
+		const response = await fetch(`/api/evaluations/assignments/${encodeURIComponent(id)}`);
+		const body: unknown = await response.json().catch(() => null);
+
+		if (!response.ok) {
+			throw new Error(errorMessageOf(body, "Impossible d'ouvrir le contrôle"));
+		}
+
+		evaluationOverview = body as EvaluationOverviewResponse;
+		assessmentTitle = evaluationOverview.evaluation.title;
+		isLoading = false;
+	}
+
+	/** « C'est parti ! » : le serveur démarre (ou reprend) la tentative maintenant */
+	async function handleEvaluationStart() {
+		if (!assignmentId || isStartingEvaluation) return;
+		isStartingEvaluation = true;
+		isLoading = true;
+		try {
+			await startEvaluation(assignmentId);
+		} catch (err) {
+			// Retour à la page d'attente : « C'est parti ! » réessaie
+			console.error('Error starting evaluation:', err);
+			toaster.error(err instanceof Error ? err.message : "Impossible d'ouvrir le contrôle");
+			isStartingEvaluation = false;
+			isLoading = false;
+		}
 	}
 
 	/**
@@ -158,7 +211,10 @@
 			// Aperçu : les modèles sont chargés seulement maintenant (la page d'un
 			// élève en évaluation n'en reçoit aucun)
 			await questionTemplatesCache.fetchTemplates();
-			seriesItems = generateSeriesItems(start.evaluation.items, { excludeCourseCards: true });
+			seriesItems = generateSeriesItems(start.evaluation.items, {
+				excludeCourseCards: true,
+				choiceCases: true
+			});
 			testSession = {
 				mode: form,
 				items: start.evaluation.items,
@@ -194,7 +250,12 @@
 			// Course : le temps RESTANT de la tentative (reprise comprise, B9)
 			timeLimit:
 				form === 'course'
-					? Math.max(1, attempt.remainingSeconds ?? start.evaluation.time_limit ?? 300)
+					? Math.max(
+							1,
+							attempt.remainingSeconds ??
+								start.evaluation.time_limit ??
+								DEFAULT_COURSE_TIME_LIMIT_SECONDS
+						)
 					: undefined,
 			currentQuestionIndex: 0,
 			isPaused: false
@@ -212,7 +273,11 @@
 	function startSeries(mode: TestMode, series: SeriesItem[], timeLimit?: number) {
 		// Contrôle blanc, Course aux nombres : pas de carte de cours (non évaluable)
 		const excludeCourseCards = seriesFormExcludesCourseCards(mode);
-		const items = generateSeriesItems(series, { excludeCourseCards });
+		// Variations « en QCM » (idée 4) : jamais en flash-cards, où rien ne se répond
+		const items = generateSeriesItems(series, {
+			excludeCourseCards,
+			choiceCases: mode !== 'flash'
+		});
 		// Série vide parce que toutes ses lignes sont des cartes : le dire (pas une panne)
 		if (items.length === 0 && excludeCourseCards && onlyCourseCards(series)) {
 			throw new Error(
@@ -248,11 +313,12 @@
 
 	/**
 	 * Questions d'une série, chacune avec sa durée et son modèle
-	 * (`buildSeriesItems`) ; modèles lus dans le cache de l'onglet.
+	 * (`buildSeriesItems`) ; modèles lus dans le cache de l'onglet. Avec une graine
+	 * de série, les graines des questions en sont tirées, à neuf à chaque appel.
 	 */
 	function generateSeriesItems(
 		series: SeriesItem[],
-		options: { excludeCourseCards?: boolean } = {}
+		options: { excludeCourseCards?: boolean; choiceCases?: boolean } = {}
 	): ClassroomItem[] {
 		const templates = questionTemplatesCache.templates;
 
@@ -262,12 +328,16 @@
 				'Aucun modèle disponible. Veuillez vous reconnecter à Internet et recharger la page.'
 			);
 		}
-		return buildSeriesItems(series, templates, options);
+		return buildSeriesItems(series, templates, {
+			...options,
+			nextSeed: seriesSeed === undefined ? undefined : seriesSeedSequence(seriesSeed)
+		});
 	}
 
 	/**
-	 * « En classe », « Contrôle blanc » : Recommencer tire de nouvelles questions
-	 * (Contrôle blanc et évaluation : sans carte de cours)
+	 * « En classe », « Contrôle blanc », « Course aux nombres » : Recommencer tire de nouvelles questions
+	 * (Contrôle blanc et évaluation : sans carte de cours) ; avec une graine de
+	 * série, les mêmes questions
 	 */
 	function handleSeriesRestart() {
 		if (!testSession) return;
@@ -276,7 +346,8 @@
 		newsRequest += 1;
 		try {
 			seriesItems = generateSeriesItems(testSession.items, {
-				excludeCourseCards: !!assignmentId || seriesFormExcludesCourseCards(testSession.mode)
+				excludeCourseCards: !!assignmentId || seriesFormExcludesCourseCards(testSession.mode),
+				choiceCases: testSession.mode !== 'flash'
 			});
 			testSession.instances = seriesItems.map((item) => item.instance);
 			testSession.startTime = Date.now();
@@ -289,8 +360,16 @@
 	}
 
 	/**
+	 * « C'est parti ! » sur la page d'attente (Contrôle blanc, Course aux nombres) :
+	 * la durée de série envoyée à l'enregistrement part du clic, pas de l'ouverture
+	 */
+	function handleSeriesStarted() {
+		if (testSession) testSession.startTime = Date.now();
+	}
+
+	/**
 	 * « Flash-cards », « Saisie » : Recommencer tire de nouvelles questions (cartes
-	 * de cours comprises)
+	 * de cours comprises) ; avec une graine de série, les mêmes questions
 	 */
 	function handleFlashRestart() {
 		if (!testSession) return;
@@ -298,7 +377,9 @@
 		mathouNews = null;
 		newsRequest += 1;
 		try {
-			testSession.instances = generateSeriesItems(testSession.items).map((item) => item.instance);
+			testSession.instances = generateSeriesItems(testSession.items, {
+				choiceCases: testSession.mode !== 'flash'
+			}).map((item) => item.instance);
 			testSession.startTime = Date.now();
 		} catch (err) {
 			toaster.error(
@@ -535,6 +616,19 @@
 				</div>
 			</Card.Content>
 		</Card.Root>
+	{:else if evaluationOverview && !testSession}
+		<!-- Contrôle assigné : page d'attente, la tentative démarre au clic -->
+		<SeriesStartScreen
+			title={evaluationOverview.evaluation.title}
+			summary={evaluationSummary(evaluationOverview)}
+			hints={[]}
+			quitHref={evaluationOverview.preview
+				? '/dashboard/teacher/assessments'
+				: '/dashboard/student/assessments'}
+			startLabel={evaluationOverview.resumed ? 'Reprendre' : undefined}
+			starting={isStartingEvaluation}
+			onstart={handleEvaluationStart}
+		/>
 	{:else if testSession}
 		<!-- Test content -->
 		{#if testSession.mode === 'display'}
@@ -551,7 +645,9 @@
 					items={seriesItems}
 					isLoggedIn={!!data.user}
 					onComplete={handleTestComplete}
+					sameQuestions={seriesSeed !== undefined}
 					onRestart={handleSeriesRestart}
+					onStart={handleSeriesStarted}
 					onBack={handleBack}
 					assessmentTitle={assignmentId ? assessmentTitle || undefined : undefined}
 					inEvaluation={!!assignmentId}
@@ -564,19 +660,24 @@
 				/>
 			{/key}
 		{:else if testSession.mode === 'course'}
-			<!-- Course mode -->
-			<TestCourse
-				session={testSession}
-				onComplete={handleTestComplete}
-				onBack={handleBack}
-				inEvaluation={!!assignmentId}
-				collectOnly={!!attemptId}
-				showResults={!attemptId}
-				unitKeys={attemptUnitKeys}
-				{buddyGain}
-				{mathouNews}
-				traceRecorder={seriesTraceRecorder}
-			/>
+			<!-- Course mode : nouvelles questions = nouveau composant (chrono à neuf) -->
+			{#key testSession.instances}
+				<TestCourse
+					session={testSession}
+					onComplete={handleTestComplete}
+					onBack={handleBack}
+					onRestart={handleSeriesRestart}
+					onStart={handleSeriesStarted}
+					sameQuestions={seriesSeed !== undefined}
+					inEvaluation={!!assignmentId}
+					collectOnly={!!attemptId}
+					showResults={!attemptId}
+					unitKeys={attemptUnitKeys}
+					{buddyGain}
+					{mathouNews}
+					traceRecorder={seriesTraceRecorder}
+				/>
+			{/key}
 		{:else if testSession.mode === 'flash' && !assignmentId}
 			<!-- Forme « Flash-cards » : nouvelles questions = nouveau composant -->
 			{#key testSession.instances}
@@ -584,6 +685,7 @@
 					instances={testSession.instances}
 					isLoggedIn={!!data.user}
 					onComplete={handleTestComplete}
+					sameQuestions={seriesSeed !== undefined}
 					onRestart={handleFlashRestart}
 					onBack={handleBackToCart}
 					traceRecorder={seriesTraceRecorder}
@@ -596,6 +698,7 @@
 					instances={testSession.instances}
 					isLoggedIn={!!data.user}
 					onComplete={handleTestComplete}
+					sameQuestions={seriesSeed !== undefined}
 					onRestart={handleFlashRestart}
 					onBack={handleBackToCart}
 					traceRecorder={seriesTraceRecorder}

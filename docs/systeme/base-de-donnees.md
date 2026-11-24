@@ -188,6 +188,10 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   Une trace `evaluation` (contrôle) est **écrite par le serveur seulement** : la policy
   `skill_attempts_insert_own_student` la refuse à l'élève (`place is distinct from 'evaluation'`,
   `20261111111212`) ; ses traces sans lieu restent acceptées.
+  **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
+  faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
+  CHECK : seulement en `source = 'auto'` et en `typing` / `mock_test` / `number_race` /
+  `evaluation`.
   **Purge de fin d'année** (L6, `20261111224115`) : chaque dimanche, `purge_trace_answers()`
   (appelée par `run_cleanup_expired_data`, serveur seul) remet `answer_parts` et `part_verdicts` à
   NULL pour les traces créées avant le 1er août de l'année scolaire en cours (minuit, heure de
@@ -357,6 +361,17 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
 ### Fiches
 
 - `worksheets` (`status` = rédaction terminée ou non) → `worksheet_sections`, `worksheet_exercises`.
+- **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
+  `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
+  `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
+  notion ou sous-notion, `position` = ordre d'impression ; FK RESTRICT : un nœud cité ne se supprime
+  pas). Lecture quand on lit la fiche (RLS de `worksheets`), écriture par l'auteur ou l'admin, anon
+  rien. Autant de notions qu'on veut, pour toute fiche : la garde « au plus une notion
+  sauf `review` / `automatisms` » est retirée par `20261119222741` (ADR 0041 amendé). Les deux fonctions de partage rendent
+  `category` et `classifications`. **Titre** (`20261119182829`) : `worksheets.title` toujours
+  rempli ; `worksheets.custom_title` (vrai par défaut) dit s'il est libre (imprimé tel quel) ou
+  composé par l'éditeur (« Suites · Entraînement technique », recomposé par le PDF) ; les liens de
+  partage le rendent. Tests : `tests/integration/categorie-notions-fiche.test.ts`.
 - `worksheet_assignments` (distribution) → `worksheet_assignment_classes`,
   `worksheet_assignment_students`, `worksheet_assignment_exercise_settings`.
   `worksheet_assignments.guidance_level` : **niveau de guidage** des exercices pour cette
@@ -377,7 +392,8 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   fiche par lien de partage (`get_worksheet_by_share_token`, `get_course_worksheet_by_share_token`)
   la rendent pour chaque exercice, pour que le PDF du visiteur ait les cadres du prof (tests
   `tests/integration/cadres-lignes-par-question.test.ts`, `cadres-lignes-partage.test.ts`).
-- `worksheet_instances` : exercices générés par élève (graine déterministe).
+- `worksheet_instances` : vide, plus lue ni écrite par aucun code (la copie est recalculée,
+  ADR 0023) ; suppression prévue.
 - `worksheet_styles` (ADR 0028, `20261016103200`) : style de mise en page d'une fiche, propriétaire
   vide = fourni par Chiphre (Typst dans le code ; 13 styles, le 13ᵉ « 2 colonnes - paysage » ajouté par
   `20261016104100`, avec sa ligne dans `worksheet_templates`). La fiche désigne son style par
@@ -389,7 +405,8 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   (test `tests/integration/styles-de-fiche.test.ts`).
 - `student_print_settings` (`20261016104200`) : **taille du texte** des PDF de fiche d'un élève
   (`text_size` : `normal` 10 pt, `large` 14 pt, `x_large` 18 pt ; pas de ligne = normale), pour
-  les élèves malvoyants. Une ligne par élève (`student_id` clé primaire, compte `student`
+  les élèves malvoyants, et **lecture facilitée** (`easy_reading`, `20261119182535` : PDF en
+  Luciole et Luciole Math ; `false` par défaut), pour les élèves dys. Une ligne par élève (`student_id` clé primaire, compte `student`
   seulement). L'élève lit et modifie la sienne ; le prof et l'admin, celle de tout élève
   (`is_my_student`) ; personne d'autre. ⚠️ Volontairement **hors de `profiles`** : un ami lit la
   ligne `profiles` entière, et ce réglage révèle un trouble de la vue (test :
@@ -445,7 +462,7 @@ Code : `src/lib/server/` (`evaluations.ts`, `evaluation-attempts.ts`, `test-mode
 Les mots mathématiques et leurs définitions par niveau (ADR 0022) : `dictionary_entries`, et
 `dictionary_entry_versions` pour l'historique des modifications de l'admin. Code : `src/lib/dictionary/`,
 chargement serveur `src/lib/server/dictionary/load.ts` ; affichage : glossaire public et mots
-cliquables (`src/lib/lexicon/`). Chaque entrée a une adresse fixe `slug` (`/glossaire/<slug>`),
+cliquables (`src/lib/dictionary/`). Chaque entrée a une adresse fixe `slug` (`/glossaire/<slug>`),
 posée à la création et figée par le trigger `dictionary_entries_slug` (droits de l'appelant) :
 détail dans [dictionnaire.md](dictionnaire.md).
 
@@ -694,6 +711,17 @@ celles de tous les élèves. `rag_documents` → `rag_chunks` : documents du pro
 `error_occurrences` (`src/lib/server/errorMonitoring.ts`), `bug_reports`, `background_job_runs`
 (tâches planifiées, lues par l'admin), `rate_limits` (`service_role` seul, via la RPC
 `check_and_increment_rate_limit` de `src/lib/server/rateLimiter.ts`), `server_cache`.
+`web_vital_samples` (`20261121205833`) : mesures de performance des visiteurs (LCP, FCP, TTFB, INP,
+CLS), **anonymes** : heure arrondie à l'heure, identifiant de ligne tiré au hasard (pas de
+compteur, qui garderait l'ordre des envois), page sous la forme de son identifiant de route
+(`/(public)/cours/[token]` ; chaque segment est un mot en minuscules, un groupe `(…)` ou un
+paramètre `[…]`, et un début d'UUID est refusé : un filet, la liste des routes connues étant
+tenue par le serveur), indicateur, valeur, type d'appareil ; aucune colonne de compte, d'adresse
+ni de navigateur. Le serveur (`service_role`) ajoute des lignes
+et ne peut ni les dater ni les modifier ; **l'admin seul les lit** (policy
+`admin_view_web_vital_samples`) ; personne d'autre n'y touche. `purge_web_vital_samples()`
+(appelée par `run_cleanup_expired_data`, serveur seul) efface les lignes de plus de **90 jours**.
+Preuve : `tests/integration/mesures-web-vitals.test.ts`.
 `account_deletion_audit` (RLS sans policy : client service seul) trace chaque suppression de
 compte, par l'élève ou par la purge de conservation ; `cleanup_result.storage_paths` liste ses
 fichiers, et `storage_removed_at` (`20261016101000`) dit s'ils ont été retirés du storage
@@ -746,8 +774,8 @@ authenticated` ne part qu'après le `deploy:prod` qui livre la route (sinon la p
   `!inner` qui efface la ligne parente ; policies permissives combinées en OU). Tout est dans
   [rls-echecs-silencieux.md](../pratiques/rls-echecs-silencieux.md) : à lire avant d'écrire **ou de
   retirer** une policy.
-- **`pnpm db:types` génère depuis la PRODUCTION.** Une fonction pas encore en prod n'existe pas dans
-  `database.ts` : migration d'abord (PR, `db:migrate`, `db:types`), code qui l'appelle ensuite. Ne
+- **`pnpm db:types` génère depuis les migrations du dépôt**, jamais depuis la prod : migration,
+  `pnpm db:types` et code qui l'appelle dans la même PR ; la CI régénère et compare. Ne
   jamais éditer `database.ts` ; les alias vont dans `src/lib/types/database-helpers.ts`.
 - **Le baseline local ≠ la prod pour le schéma `auth`.** `20260616220000_baseline_schema.sql` crée
   le trigger `on_auth_user_created` sur `auth.users`, mais le baseline n'est jamais appliqué à la prod :

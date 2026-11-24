@@ -40,6 +40,7 @@ import { findTrigCirclesToPlace } from '#lib/ubumark/parser/trig-circle-parser.t
 import { findTortuesToProgram } from '#lib/ubumark/parser/tortue-parser.ts';
 import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findRobotsToProduce } from '#lib/ubumark/parser/robot-parser.ts';
+import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findRangersToPlace } from '#lib/ubumark/parser/ranger-parser.ts';
 import { findAssociersToPlace } from '#lib/ubumark/parser/associer-parser.ts';
 import { findTrousToPlace } from '#lib/ubumark/parser/trous-parser.ts';
@@ -59,6 +60,8 @@ import { findVariationsToFill } from '#lib/ubumark/parser/variation-table-parser
 import type { HiddenCellKind } from '#lib/ubumark/types/variation-table.ts';
 import { isSignTableCell, signCellToken } from './sign-table-case';
 import { blankErrorGuess, errorGuessSentence } from './error-kinds';
+import { expectedErrorOf } from './expected-errors';
+import { impossibleAnswerLatex, isImpossibleAnswer } from './impossible-answer';
 import {
 	validateAnswerDetailed,
 	type BlankVerdict,
@@ -235,11 +238,14 @@ export const EMPTY_PLACE_TEXT = "Tu n'as rien placé.";
 export const EMPTY_PROGRAM_TEXT = "Tu n'as écrit aucun programme.";
 /** Robot à produire laissé vide (aucune instruction) */
 export const EMPTY_CODE_TEXT = "Tu n'as écrit aucun code.";
+/** Labyrinthe à parcourir laissé vide (aucune case touchée) */
+export const EMPTY_PATH_TEXT = "Tu n'as tracé aucun chemin.";
 /** Texte d'une case de ce genre laissée vide : rien posé, placé, colorié ou rempli */
 function emptyBuildText(kind: BuildKind, source: string): string {
 	if (kind === 'partage') return NOTHING_COLORED;
 	if (kind === 'tortue' || kind === 'calcul') return EMPTY_PROGRAM_TEXT;
 	if (kind === 'robot') return EMPTY_CODE_TEXT;
+	if (kind === 'labyrinthe') return EMPTY_PATH_TEXT;
 	if (kind === 'cubes') {
 		return parseEspaceContent(source).spec?.task?.kind === 'retrouver'
 			? MISSING_HEIGHTS
@@ -378,7 +384,8 @@ function buildCaseBlocks(statement: string): Map<number, BuildCaseBlock> {
 		...findSolidesToBuild(statement).map((b) => ({ ...b, kind: 'solide' as const })),
 		...findTortuesToProgram(statement).map((b) => ({ ...b, kind: 'tortue' as const })),
 		...findCalculsToProgram(statement).map((b) => ({ ...b, kind: 'calcul' as const })),
-		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const }))
+		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
+		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const }))
 	];
 	const blocks = new Map<number, BuildCaseBlock>();
 	for (const block of found) {
@@ -557,7 +564,12 @@ function blankViews(
 		const detail = verdict?.blanks[index];
 		const value = answer?.values?.[index] ?? blank.prefilled ?? '';
 		// Réponse retenue par le validateur (sans « x = » recopié), sinon telle que saisie
-		const typed = detail?.answer ?? (context === 'math' ? answer?.latex?.[index] || value : value);
+		const raw = detail?.answer ?? (context === 'math' ? answer?.latex?.[index] || value : value);
+		// Bouton « impossible » enfoncé : montré en texte du bouton, jamais sa marque
+		const typed =
+			blank.impossibleLabel !== undefined && (isImpossibleAnswer(raw) || isImpossibleAnswer(value))
+				? impossibleAnswerLatex(blank.impossibleLabel)
+				: raw;
 		// Neutralisée : la réponse peut être lue par le professeur (autre utilisateur).
 		// Case graphique : réponse montrée en texte (R8)
 		const student =
@@ -599,10 +611,19 @@ function blankViews(
 }
 
 /**
- * Remarques d'une case : celles du validateur, sinon la phrase du type d'erreur
- * deviné (chantier `type-erreur`, PR 3) — un message existant prime toujours
+ * Remarques d'une case : le message de l'erreur prévue que fait l'élève
+ * (chantier `idees-format`, idée 3) en tête, puis celles du validateur (unité,
+ * arrondi…) ; sans erreur prévue, celles du validateur, sinon la phrase du type
+ * d'erreur deviné (chantier `type-erreur`, PR 3)
  */
 function blankRemarks(instance: QuestionInstance, detail: BlankVerdict): string[] {
+	const expected = expectedErrorOf(instance, detail);
+	// Case choix : seulement le message du choix coché, quand il vient d'une erreur
+	// prévue (idée 4) ; jamais de type deviné sur des numéros de choix
+	if (isChoiceBlank(instance.blanks?.[detail.index])) return expected ? [expected.message] : [];
+	if (expected) {
+		return [expected.message, ...detail.remarks.filter((remark) => remark !== expected.message)];
+	}
 	if (detail.remarks.length > 0) return detail.remarks;
 	const guess = blankErrorGuess(instance, detail);
 	return guess ? [errorGuessSentence(guess)] : [];
@@ -672,7 +693,8 @@ function statementLines(
 	markdown: string,
 	views: readonly BlankView[],
 	status: ValidationStatus,
-	choiceCases: readonly ExpectedChoiceCase[]
+	choiceCases: readonly ExpectedChoiceCase[],
+	choiceViews: readonly BlankView[] = []
 ): ExpectedLine[] {
 	if (status === 'correct') {
 		return [
@@ -693,11 +715,13 @@ function statementLines(
 		...withChoiceCases(choiceCases)
 	};
 	if (status === 'empty') return [filled, { kind: 'empty', text: EMPTY_ANSWER_TEXT }];
-	if (views.length === 0) return [filled];
+	// Case choix : le choix coché se lit dans son bloc, seules ses remarques suivent
+	if (views.length === 0) return [filled, ...remarkLines(choiceViews)];
 	return [
 		filled,
 		{ kind: 'your-answer', markdown: withoutChoiceCases(markdown), fills: views.map(studentFill) },
-		...remarkLines(views)
+		...remarkLines(views),
+		...remarkLines(choiceViews)
 	];
 }
 
@@ -755,8 +779,12 @@ function buildLines(
 		answer: answered ? build.answer : null,
 		status: answered ? status : 'solution',
 		// Programme tortue ou de calcul : la réponse attendue porte le programme de référence (le
-		// bloc d'un énoncé masqué ne le dit plus, `attendu: ?`) ; robot : la scène et un code juste
-		...((build.kind === 'tortue' || build.kind === 'calcul' || build.kind === 'robot') && {
+		// bloc d'un énoncé masqué ne le dit plus, `attendu: ?`) ; robot : la scène et un code juste ;
+		// labyrinthe : la grille et le bon chemin
+		...((build.kind === 'tortue' ||
+			build.kind === 'calcul' ||
+			build.kind === 'robot' ||
+			build.kind === 'labyrinthe') && {
 			expected: [view.expected]
 		})
 	};
@@ -1053,7 +1081,13 @@ function buildAnswers(
 			const judged = [...pieceViews, ...choiceViews.filter((v) => pieceChoices.has(v.index))].map(
 				(v) => v.status ?? 'empty'
 			);
-			return statementLines(piece, pieceViews, pieceStatus(judged), pieceChoiceCases);
+			return statementLines(
+				piece,
+				pieceViews,
+				pieceStatus(judged),
+				pieceChoiceCases,
+				choiceViews.filter((v) => pieceChoices.has(v.index))
+			);
 		});
 		return { status, lines: [...figures, ...ordered, ...apart] };
 	}
@@ -1086,7 +1120,7 @@ function buildAnswers(
 	const main =
 		lhs !== null && inStatement.length === 1
 			? comparisonLines(lhs, inStatement[0])
-			: statementLines(markdown, inStatement, status, choiceCases);
+			: statementLines(markdown, inStatement, status, choiceCases, choiceViews);
 	return { status, lines: [...figures, ...main, ...apart] };
 }
 

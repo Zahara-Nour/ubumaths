@@ -270,6 +270,8 @@ export interface BlankDefaults extends CalculusBlankFields {
 	acceptCombinatorialNotation?: boolean;
 	/** Voir `TemplateBlank.answerKind` */
 	answerKind?: AnswerKind;
+	/** Voir `TemplateBlank.impossibleLabel` */
+	impossibleLabel?: string;
 	/** Voir `TemplateBlank.vectorMode` */
 	vectorMode?: VectorMode;
 	/** Voir `TemplateBlank.openableBounds` */
@@ -282,6 +284,32 @@ export interface BlankDefaults extends CalculusBlankFields {
 		/** Imposed unit (e.g., "m"). If absent → any compatible unit */
 		required?: string;
 	};
+}
+
+/**
+ * Erreur prévue d'une case, écrite par l'auteur (chantier `idees-format`, idée 3).
+ *
+ * L'élève dont la réponse a la MÊME VALEUR que `answer` (quelle que soit son
+ * écriture : `8/6` pour `4/3`) lit `message` à la correction, à la place du type
+ * d'erreur deviné. La note ne change pas : faux reste faux.
+ */
+export interface ExpectedError {
+	/** Réponse fausse, écrite comme une réponse attendue (variables permises : `{{eval:a-b}}`) */
+	answer: string;
+	/** Message à l'élève (variables et `$…$` permis) */
+	message: string;
+	/** Nom court pour le prof (panneaux d'erreurs) ; absent → le message */
+	label?: string;
+}
+
+/** Erreur prévue d'un tirage : réponse et message résolus */
+export interface InstanceExpectedError {
+	/** Réponse fausse résolue, même écriture que `InstanceBlank.expectedAnswer` */
+	answer: string;
+	/** Son LaTeX (affichage, rejeu de publication) */
+	answerLatex: string;
+	message: string;
+	label?: string;
 }
 
 /**
@@ -349,6 +377,15 @@ export interface TemplateBlank extends CalculusBlankFields {
 	 */
 	answerKind?: AnswerKind;
 	/**
+	 * Case ordinaire (sans `answerKind`) seulement : texte d'un bouton posé à côté de la case
+	 * (« pas factorisable », « pas de solution » ; « impossible » par défaut dans le formulaire),
+	 * que l'élève clique quand la réponse n'existe pas. Présent = bouton affiché sur TOUS les
+	 * tirages (sinon il donnerait la réponse). La réponse attendue vaut alors `impossible`
+	 * (`IMPOSSIBLE_EXPECTED`) sur les tirages sans réponse, souvent par `{{if:…}}`. Voir
+	 * `questions/impossible-answer.ts` (chantier `reponse-impossible`, outil n° 51).
+	 */
+	impossibleLabel?: string;
+	/**
 	 * Case `answerKind: 'vecteur'` seulement (ignoré sinon) : `'exact'` (défaut) =
 	 * mêmes coordonnées que l'attendue ; `'colineaire'` = tout vecteur colinéaire
 	 * NON NUL à l'attendue est juste (vecteur normal, directeur), le vecteur nul est faux.
@@ -369,6 +406,17 @@ export interface TemplateBlank extends CalculusBlankFields {
 	 * simplifier perfectible, calcul non fait `\frac{\pi}{4}+2\pi` de mauvaise forme).
 	 */
 	angleModulo?: AngleModulo;
+	/**
+	 * Erreurs prévues (chantier `idees-format`, idée 3) : « si l'élève répond
+	 * `{{eval:a-b}}`, lui écrire : “Tu as soustrait au lieu d'additionner.” ».
+	 * Case à écriture mathématique ordinaire seulement. Voir `ExpectedError`.
+	 */
+	expectedErrors?: ExpectedError[];
+	/**
+	 * Veto de l'auteur (chantier `idees-format`, idée 4) : cette case ne se répond
+	 * jamais en QCM, même si le prof coche « en QCM » sur la ligne de série.
+	 */
+	neverChoice?: boolean;
 
 	/** Unit config (overrides blankDefaults.unit) */
 	unit?: {
@@ -435,6 +483,15 @@ export interface QuestionVariation {
 	 * @example { requiredForm: 'fraction' } // Answer must be a/b
 	 */
 	requiredForm?: RequiredForm;
+
+	/**
+	 * Coup de pouce (idée 5) : indice que l'élève ouvre s'il est bloqué, jamais en
+	 * évaluation. Gabarit comme une étape de correction, sans `{{solution}}` (cf. `hint.ts`).
+	 */
+	hint?: TemplateMarkdown;
+
+	/** Coup de pouce = première étape de la correction (exclusif de `hint`) */
+	hintFromFirstStep?: boolean;
 }
 
 /**
@@ -718,7 +775,8 @@ export type BuildKind =
 	| 'solide'
 	| 'tortue'
 	| 'calcul'
-	| 'robot';
+	| 'robot'
+	| 'labyrinthe';
 
 /** Nom du bloc pour les messages au prof : « bloc collection », « droite graduée », « horloge » */
 export function buildKindName(kind: BuildKind): string {
@@ -737,6 +795,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'tortue') return 'programme tortue';
 	if (kind === 'calcul') return 'programme de calcul';
 	if (kind === 'robot') return 'robot à produire';
+	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	return kind === 'horloge' ? 'horloge' : `bloc ${kind}`;
 }
 
@@ -859,12 +918,26 @@ export interface InstanceBlank extends CalculusBlankFields {
 	acceptCombinatorialNotation?: boolean;
 	/** Voir `TemplateBlank.answerKind` (fusionné avec blankDefaults) */
 	answerKind?: AnswerKind;
+	/** Voir `TemplateBlank.impossibleLabel` (fusionné avec blankDefaults, case ordinaire seulement) */
+	impossibleLabel?: string;
 	/** Voir `TemplateBlank.vectorMode` (fusionné avec blankDefaults) */
 	vectorMode?: VectorMode;
 	/** Voir `TemplateBlank.openableBounds` (fusionné avec blankDefaults, case intervalles seulement) */
 	openableBounds?: boolean;
 	/** Voir `TemplateBlank.angleModulo` (fusionné avec blankDefaults, case ordinaire seulement) */
 	angleModulo?: AngleModulo;
+	/**
+	 * Erreurs prévues résolues pour ce tirage (`TemplateBlank.expectedErrors`).
+	 * Retirées de l'énoncé envoyé à l'élève en évaluation notée, comme l'attendu.
+	 */
+	expectedErrors?: InstanceExpectedError[];
+	/** Voir `TemplateBlank.neverChoice` (posé seulement quand vrai) */
+	neverChoice?: true;
+	/**
+	 * Case choix venue des erreurs prévues (idée 4) : la question est répondue en
+	 * QCM (`isAnsweredAsChoice`). Posé seulement par `asChoiceInstance`.
+	 */
+	fromExpectedErrors?: true;
 
 	/** Unit config (merged) */
 	unit?: {
@@ -949,6 +1022,9 @@ export interface QuestionInstance {
 	 * All placeholders are resolved to final values.
 	 */
 	correction?: ResolvedCorrection;
+
+	/** Coup de pouce résolu (valeurs du tirage) ; absent si la variation n'en a pas */
+	hint?: ResolvedMarkdown;
 
 	// ---- Fill-in-blanks (resolved) ----
 
@@ -1238,6 +1314,11 @@ export const COMPLEX_FORMS = [
 export interface TestSpecExpected {
 	status: ValidationStatus;
 	constraintViolations?: ConstraintId[];
+	/**
+	 * Message d'une erreur prévue que la réponse doit déclencher (tel que résolu
+	 * pour les variables de la spec) ; une case au moins doit le porter
+	 */
+	expectedErrorMessage?: string;
 }
 
 /**

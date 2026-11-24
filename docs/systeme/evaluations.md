@@ -8,6 +8,8 @@ couvre:
   - 'src/lib/components/{test,assessments,series}/**'
   - src/lib/components/teacher/TestModeToggle.svelte
   - src/lib/stores/test-mode.svelte.ts
+  - src/lib/stores/classroomSettings.svelte.ts
+  - src/lib/utils/chime.ts
   - 'src/lib/server/{evaluations,evaluation-attempts,evaluation-breakdown,evaluation-question-errors,evaluation-trace,series,series-lines,chapter-series,test-mode}.ts'
   - 'src/lib/server/validation/{evaluations,tests,parody-evaluations,grades,chapter-series}.ts'
   - 'src/lib/types/{evaluation,evaluation-attempt,evaluation-breakdown,duration-signals,test,grades,skills}.ts'
@@ -59,7 +61,7 @@ par les séances dans [srs.md](srs.md).
 | `src/lib/server/series.ts`                                          | CRUD des séries ; traduit le verrou de la base (`SERIES_LOCKED_SQLSTATE` = `UBS01`).                                                                                                                                                                                                                                        |
 | `src/lib/server/evaluations.ts`                                     | Contrôles : création, réglages, statut, assignation, destinataires, résultats, statistiques.                                                                                                                                                                                                                                |
 | `src/lib/server/evaluation-breakdown.ts`                            | Bilan d'un contrôle par question et par notion (`getEvaluationBreakdown`, calcul pur `computeEvaluationBreakdown`) ; types dans `src/lib/types/evaluation-breakdown.ts`.                                                                                                                                                    |
-| `src/lib/server/evaluation-attempts.ts`                             | `startEvaluationAttempt`, `submitEvaluationAttempt`, `readSubmittedCopy` (ADR 0015).                                                                                                                                                                                                                                        |
+| `src/lib/server/evaluation-attempts.ts`                             | `startEvaluationAttempt`, `readEvaluationOverview` (page d'attente), `submitEvaluationAttempt`, `readSubmittedCopy` (ADR 0015).                                                                                                                                                                                             |
 | `src/lib/server/grading-budget.ts`                                  | Budget de temps de la correction d'un envoi → [questions.md](questions.md).                                                                                                                                                                                                                                                 |
 | `src/lib/server/chapter-series.ts`                                  | Série rattachée à un chapitre de « Mon cours » (forme flash ou entraînement, sans note).                                                                                                                                                                                                                                    |
 | `src/lib/server/validation/evaluations.ts`                          | Zod : `createSeriesSchema`, `evaluationSettingsSchema`, `submitAttemptSchema`, `classIdsFieldSchema`…                                                                                                                                                                                                                       |
@@ -82,6 +84,7 @@ pas des notes.
 | `POST /api/tests/save`                                                                 | connecté      | Fin d'une série **libre** : gain du Palotin seulement, rien d'écrit. Refuse un contrôle.                                                                                           |
 | `/dashboard/teacher/assessments` (+ `new`, `[id]/edit`, `[id]/assign`, `[id]/results`) | prof, admin   | Créer depuis une série, régler (brouillon seulement), publier, assigner, résultats.                                                                                                |
 | `/dashboard/student/assessments` (+ `[id]/results`)                                    | élève         | Ses contrôles ; ses tentatives (`[id]` = identifiant de l'**assignation**). S'ouvre depuis « Mon travail » (« Tous mes contrôles »), y revient (`BackLink`).                       |
+| `GET /api/evaluations/assignments/[id]`                                                | élève, prof   | Page d'attente, lecture seule : titre, forme, questions, durée, reprise ; mêmes refus que `start`. 30 appels/min.                                                                  |
 | `POST /api/evaluations/assignments/[id]/start`                                         | élève, prof   | Démarrer / reprendre (élève) ou aperçu (propriétaire, admin). 20 appels/min.                                                                                                       |
 | `POST /api/evaluations/attempts/[id]/submit`                                           | élève         | Envoyer la copie, recevoir la note et la correction. 10 appels/min.                                                                                                                |
 | `/dashboard/teacher/evaluation-tasks` (+ `new`, `[id]`, `[id]/saisie`)                 | prof          | Observations famille B : périmètre, saisie en séance.                                                                                                                              |
@@ -93,10 +96,39 @@ pas des notes.
 
 ## Les formes d'une série
 
-Une série est une liste de lignes `{ templateId, quantity, delay }` : tel **modèle**, tant de fois,
-tant de secondes ([ADR 0035](../adr/0035-une-serie-enregistre-des-modeles.md)). Elle est tirée **à
-neuf à chaque usage** : `drawSeriesQuestions` (`src/lib/questions/series-items.ts`) prend, pour
-chaque ligne et chaque répétition, le modèle de la ligne et une graine neuve. Un modèle retiré (plus
+Une série est une liste de lignes `{ templateId, quantity, delay, variations?, choiceVariations? }` : tel **modèle**,
+tant de fois, tant de secondes ([ADR 0035](../adr/0035-une-serie-enregistre-des-modeles.md)),
+dans les **variations choisies** par le prof (numéros rangés ; absent = toutes ; idée 2 du chantier
+`idees-format`). Un numéro qui n'existe plus dans le modèle est ignoré ; s'il n'en reste aucun, la
+ligne tire dans toutes (`allowedVariations`). La variation se lit dans la graine : une évaluation
+régénérée retombe sur la même question sans rien enregistrer de plus. La révision espacée ne lit
+que le modèle de la ligne (le choix ne la restreint pas). Variations **« en QCM »**
+(`choiceVariations`, idée 4) : leur case se répond en choisissant parmi la bonne réponse et les
+erreurs prévues ([questions.md](questions.md), `choice-from-errors.ts`), sur la même graine ; le
+tirage le fait pour toutes les formes sauf les flash-cards (`choiceCases`), et pour l'évaluation,
+dont l'instance figée au démarrage garde la forme QCM (la régénération depuis la graine seule, repli
+des tentatives d'avant Q42, la redonnerait en saisie). Le prof les coche dans la fenêtre des
+variations (`VariationPicker`, case « En QCM » sous chaque variation qui le permet, prof seulement),
+dans le panier comme dans l'éditeur de série ; retirer une variation retire son QCM ; le panier garde
+le choix à la fusion et par un lien, comme les variations choisies. Elle est tirée **à
+neuf à chaque usage** : `drawSeriesQuestions` (`src/lib/questions/series-items.ts`) donne à
+chaque ligne une graine neuve (sauf lien « Mêmes nombres pour tous », ci-dessous), d'où sortent les
+graines de ses questions. Une ligne qui répète un modèle **répartit ses variations à parts égales**
+(10 questions, 3 variations → 4 + 3 + 3, ordre mélangé) et **refuse les doublons** dans toute la
+série (`src/lib/questions/series-draw.ts`, chantier `idees-format`) :
+
+- **on choisit la graine, on n'impose pas la variation** : la variation est le premier tirage de
+  l'instance, `variationOfSeed` la lit sans générer ; une graine redonne donc toujours la même
+  question (copie d'évaluation, erreurs rejouées dans les statistiques), sans rien enregistrer de
+  plus ;
+- **doublon** = mêmes nombres tirés (variation + variables), **ou** même énoncé affiché (choix d'un
+  QCM triés). Deux calculs de même réponse (« 12 × 5 », « 15 × 4 ») ne sont pas des doublons.
+  L'empreinte des nombres n'est pas utilisée quand l'énoncé tire lui-même (`{{carré|rectangle}}`) ;
+- **jamais de répétition** : un modèle qui n'a plus de question neuve (50 essais par variation)
+  raccourcit sa ligne. `distinctQuestionCount` compte les questions différentes d'un modèle, pour
+  que le panier propose d'abaisser une quantité trop élevée.
+
+Un modèle retiré (plus
 publié) est sauté, et signalé au prof dans le panier et l'éditeur de série (« Modèle retiré ») ;
 chaque question porte la durée de **sa** ligne (`delay`, 20 s par défaut :
 `DEFAULT_QUESTION_DELAY_SECONDS`). Bornes de la composition : 1 à 50 modèles, 99 répétitions, 600 s
@@ -112,18 +144,39 @@ catégories en est vidé de ces lignes au chargement, réécrit, avec un message
 `series.items` (et `test_sessions.items` pour une séance), ex-`categories`, renommées au lot 4b du
 chantier `automaths-arbre`.
 
-| Forme (`TestMode`)             | Composant         | Cartes de cours     | Chrono                                                                              | Correction et score                                                                                             | Enregistré                                |
-| ------------------------------ | ----------------- | ------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| En classe (`display`)          | `ClassroomSeries` | oui                 | Par question ; ±5 s change tout le modèle (min. 5 s) ; Espace = pause               | Aucune note ; grilles des questions puis des corrections                                                        | **Rien**                                  |
-| Flash-cards (`flash`)          | `FlashSeries`     | oui                 | Aucun                                                                               | « Pas réussi / Réussi » (auto-évaluation)                                                                       | Trace `student_self` par carte, pas d'XP  |
-| Saisie (`typing`)              | `TypingSeries`    | oui (auto-évaluées) | Aucun                                                                               | Navigateur ; « Valider » retourne la carte (sa réponse face à la bonne, puis la correction) ; bilan « k sur n » | Trace `auto` par question, SRS, XP en fin |
-| Contrôle blanc (`interactive`) | `TestInteractive` | **non**             | Par question ; à 0, ce qui est saisi est validé, rien = faux ; pas de chrono global | Navigateur (ADR 0001), score sur 10 (`computeTestScore`)                                                        | Trace `auto` par question, SRS, XP en fin |
-| Course aux nombres (`course`)  | `TestCourse`      | **non**             | Global, toutes les questions à l'écran ; 1 à 60 min (5 min proposées)               | Navigateur, score sur 10                                                                                        | Comme le Contrôle blanc                   |
+| Forme (`TestMode`)             | Composant         | Cartes de cours     | Chrono                                                                                                          | Correction et score                                                                                             | Enregistré                                |
+| ------------------------------ | ----------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| En classe (`display`)          | `ClassroomSeries` | oui                 | Par question ; ±5 s change tout le modèle (min. 5 s) ; Espace = pause ; page d'attente et réglages (ci-dessous) | Aucune note ; correction après chaque question en option ; grilles des questions puis des corrections           | **Rien** (réglages : navigateur)          |
+| Flash-cards (`flash`)          | `FlashSeries`     | oui                 | Aucun                                                                                                           | « Pas réussi / Réussi » (auto-évaluation)                                                                       | Trace `student_self` par carte, pas d'XP  |
+| Saisie (`typing`)              | `TypingSeries`    | oui (auto-évaluées) | Aucun                                                                                                           | Navigateur ; « Valider » retourne la carte (sa réponse face à la bonne, puis la correction) ; bilan « k sur n » | Trace `auto` par question, SRS, XP en fin |
+| Contrôle blanc (`interactive`) | `TestInteractive` | **non**             | Par question ; à 0, ce qui est saisi est validé, rien = faux ; pas de chrono global                             | Navigateur (ADR 0001), score sur 10 (`computeTestScore`)                                                        | Trace `auto` par question, SRS, XP en fin |
+| Course aux nombres (`course`)  | `TestCourse`      | **non**             | Global, toutes les questions à l'écran ; 1 à 60 min (5 min proposées)                                           | Navigateur, score sur 10                                                                                        | Comme le Contrôle blanc                   |
+
+**Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
+« Coup de pouce » sous l'énoncé quand la variation a un indice (`FlashCard`, `showHint`) ; indice
+ouvert → trace « avec indice » (`with_help`), réussite = « Difficile » pour la révision espacée
+([srs.md](srs.md), [questions.md](questions.md)). Jamais en En classe, Contrôle blanc, Course aux
+nombres ni en contrôle.
+
+**En classe : page d'attente et réglages** (chantier `diaporama-reglages`). La forme s'ouvre sur une page d'attente (`SeriesStartScreen`, cadre commun prévu pour les autres formes) : résumé (« 10 questions · environ 4 min »), réglages, indications clavier, bouton « C'est parti ! » (geste qui débloque le son et le plein écran). Les réglages (`classroomSettings`, gardés dans le navigateur sous `classroomSettings`, rien en base) se changent aussi pendant la série (⚙, diaporama en pause tant que le panneau est ouvert) : plein écran au lancement (allumé par défaut), correction après chaque question (verso de la carte, 5 à 60 s, 10 s par défaut ; une diapositive de correction suit chaque question, cartes de cours comprises), pause à la fin du temps (`holdOnExpire` du Deck : Espace passe à la suite), son entre deux questions (`src/lib/utils/chime.ts`, Web Audio, pas pour une correction). Changer la correction en cours de route remonte le Deck sur la question affichée. Pièges : un `onkeydown` Svelte est délégué à la racine, donc pour arrêter une touche avant le `Deck` (panneau ⚙ ouvert), il faut un écouteur natif (action `settingsPanel`) ; `Slide` prend son index par ordre de montage (`claimNextH`), donc changer la liste des diapositives oblige à remonter le `Deck`.
+
+**Contrôle blanc et Course aux nombres : page d'attente** (même chantier, PR 2a). En entraînement libre, ces deux formes s'ouvrent aussi sur `SeriesStartScreen`, sans réglages ni indications : « 10 questions · environ 4 min » (somme des chronos, Contrôle blanc) ou « 20 questions · 5 min » (temps imparti exact, Course aux nombres ; il reste choisi dans la fenêtre de choix de la forme ou porté par le lien). Rien ne démarre avant « C'est parti ! » : chrono, durée tracée et temps passé partent du clic (le composant prévient la page par `onStart`, qui y remet `startTime` : la durée de série envoyée à `/api/tests/save` part aussi du clic). « Recommencer » ramène à la page d'attente (composant remonté, ou remise à zéro sur place pour une course sans `onRestart`). Résumé : `src/lib/components/test/series-summary.ts`, commun aux trois formes. Contrôle assigné (PR 2b) : la page `automaths/test` lit d'abord `GET /api/evaluations/assignments/[id]` (lecture seule, aucune séance créée) et affiche `SeriesStartScreen` : titre du contrôle, puis « Course aux nombres · 15 questions · 10 min » ou « Contrôle blanc · 10 questions · environ 4 min » (`evaluationSummary`) ; tentative déjà commencée → « Tu reprends ton contrôle : il te reste 6 min » (Course) ou « … : 10 questions, réponses à retaper » (Contrôle blanc), bouton « Reprendre ». Un refus (date limite, tentatives épuisées, non destinataire) s'affiche dès cette page. Le clic seul appelle `POST …/start` (bouton désactivé pendant l'appel : pas de double démarrage ; un échec revient à la page d'attente avec un message, le bouton réessaie) ; le chrono d'une Course part donc du clic. Les composants `TestInteractive` / `TestCourse` n'ont pas de page d'attente en contrôle. Flash-cards et Saisie, sans chrono : pas de page d'attente.
 
 Lancement (`resolveTestLaunch`) : `?assignment=<id>` → contrôle (forme et temps viennent du serveur,
 le `mode` de l'URL est ignoré) ; `?modeles=…` (ou un ancien `?categories=…`, signalé sans être relu) sans `mode` → le panier ;
-`?modeles=…&mode=…[&time=…]` → démarrage direct. `SeriesLinkShare` fabrique ces liens. Visiteur non connecté : la série se joue,
+`?modeles=…&mode=…[&time=…][&graine=…]` → démarrage direct. `SeriesLinkShare` fabrique ces liens. Visiteur non connecté : la série se joue,
 rien n'est enregistré.
+
+**Recommencer** (hors contrôle) : dans les cinq formes, la page tire de nouvelles questions (Course aux
+nombres comprise depuis le 2026-11-20 : `onRestart` de `TestCourse`, composant remonté, chrono à neuf).
+
+**« Mêmes nombres pour tous »** (chantier `memes-nombres`) : case de `SeriesLinkShare`, proposée avec une
+forme seulement, décochée par défaut. Cochée, elle tire une graine de série (`graine=<n>`,
+`SERIES_SEED_PARAM`), gardée par le lien court du QR ; décocher puis recocher en tire une autre. La page
+de test en tire la suite des graines des lignes (`seriesSeedSequence`, `series-items.ts`) : tous
+ceux qui ouvrent le lien ont les mêmes questions, dans le même ordre, et « Recommencer » les redonne
+(libellé « Recommencer les mêmes questions », prop `sameQuestions`). Une graine abîmée est ignorée
+sans message (nombres au hasard). Un modèle modifié entre l'envoi et l'ouverture peut changer ses nombres.
 
 **Quitter** ([composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)) : pendant la série, l'en-tête porte un lien « Quitter »
 (`BackLink kind="quit"`). Contrôle blanc et course y mènent au panier, ou à « Mes contrôles »
@@ -203,6 +256,13 @@ dupliquer (`duplicateSeries`). Même verrou sur le `series_id` d'un contrôle co
 
 ### Démarrer (`startEvaluationAttempt`)
 
+Les étapes 1 à 4 (droits, refus, tentative ouverte) sont communes avec la page d'attente
+(`resolveAssignmentAccess`) : `readEvaluationOverview` les joue sans rien écrire, puis compte les
+questions (tentative ouverte : ses lignes de `evaluation_attempt_questions`, lues en service_role, durées
+seules ; sinon : un tirage À BLANC par `drawSeriesQuestions`, mêmes options qu'à l'étape 5, rien n'est
+gardé : un modèle aux questions épuisées en rend moins que demandé ; aucune question → 409 dès la page
+d'attente).
+
 1. L'assignation est lue **sous RLS** avec le client de l'élève. Destinataire = élève nommé ou membre
    **actif** de la classe (`isAssignmentRecipient`). Sinon : propriétaire ou admin → **aperçu**
    (lignes de la série renvoyées, le navigateur génère comme une séance libre, rien n'est rattaché) ; autre → 404.
@@ -241,7 +301,8 @@ dupliquer (`duplicateSeries`). Même verrou sur le `series_id` d'un contrôle co
    (`is('completed_at', null)`) — un envoi concurrent retire ses réponses et rend la copie existante.
 5. Durée mesurée par le serveur (démarrage → envoi). `score` = note / 2 pour les anciens écrans.
 6. Si pas en retard : SRS nourri par le **verdict serveur** (`srsReviewsOf`, « su » = juste ou forme
-   non optimale non partielle, Q40), puis XP du compagnon (non bloquant). Une trace `auto` par
+   non optimale non partielle, Q40 ; question posée en QCM depuis ses erreurs prévues, lue sur la copie
+   figée par `isAnsweredAsChoice` : réussite = demi-réussite, trace « en QCM », idée 4), puis XP du compagnon (non bloquant). Une trace `auto` par
    question, **lieu `evaluation`**, écrite au client **service** (la policy élève refuse ce lieu) ;
    FSRS et paquet Programme au client de l'élève. Colonnes (`evaluationTraceOf`,
    `src/lib/server/evaluation-trace.ts`) : durée allouée = délai de la question (Contrôle blanc) ou
@@ -289,6 +350,12 @@ les cartes de la page résultats) :
   dès la première séance). `timing` nul : Course aux nombres (chrono global), modèle hors de la série
   ou supprimé, modèle sur **deux lignes à durées différentes** (durée de chaque élève non lisible
   ici).
+- **En QCM** (chantier `idees-format`, idée 4, PR 3 ; champ `choiceAnswers`) : réponses comptées dont la
+  copie figée porte le repère « posée en QCM » (`fromExpectedErrors` de la case, lu seul par PostgREST :
+  `question_instance->blanks->0->>fromExpectedErrors`, jamais l'énoncé entier). La ligne dit « en QCM »
+  quand toutes l'ont été, « dont 2 en QCM » sinon (`choiceAnswersLabel`) : le taux n'est pas celui d'une
+  saisie. Dans les erreurs de la question, chaque groupe posé en QCM porte la mention « en QCM »
+  (`QuestionErrorGroup.asChoice`).
 - **Lecture** : client du prof, RLS existante (`test_answers_select_teacher`), réponses par pages de
   1 000 (`max_rows`). Une lecture en échec rend `{ status: 'error' }` : la section le dit, la page
   garde cartes et tableau.
@@ -366,6 +433,15 @@ l'analytique ([analytique-prof.md](analytique-prof.md)), qui y fait passer aussi
   (`part_verdicts`) ne garde aucune remarque, la règle « la remarque prime » n'y agit donc pas ; le
   % et l'unité restent écartés par le moteur lui-même (attendu en pourcentage ou non numérique). Calculé à la lecture, jamais stocké ; la note ne
   change pas.
+- **Erreurs prévues** (chantier `idees-format`, idée 3, PR 7) : une case fausse qui fait une erreur
+  prévue par l'auteur (`expectedErrorOf`, [questions.md](questions.md)) compte sous le **nom** de cette
+  erreur, à la place du type deviné et même quand la case a une remarque : son nom court (`label`),
+  sinon le message de l'élève (« Types d'erreur : Soustraction au lieu d'addition : 3 · Erreur de
+  signe : 2 »). Les comptes se font par nom (`ErrorKindCount.label`) : deux tirages de la même erreur
+  prévue nommée comptent ensemble ; sans nom court, un message qui dit les nombres du tirage fait un
+  compte par tirage ; une erreur prévue nommée comme un type deviné partage son compte. À égalité,
+  les erreurs prévues d'abord, puis les types devinés dans leur ordre. Formules `$…$` du nom rendues
+  comme dans la remarque de l'élève (`remarkSegments`).
 
 ## Les observations (compétences, famille B)
 
@@ -439,6 +515,7 @@ assignés (`src/lib/server/students.ts` et cinq pages prof).
   `grading-budget`, `evaluation-attempts-srs`, `evaluation-curriculum-points`) ;
   `src/lib/server/validation/__tests__/evaluations.test.ts`.
 - Routes : `src/routes/api/evaluations/assignments/[id]/start/__tests__/start.test.ts`,
+  `src/routes/api/evaluations/assignments/[id]/__tests__/overview.test.ts` (page d'attente),
   `src/routes/api/evaluations/attempts/[id]/submit/__tests__/submit.test.ts`,
   `src/routes/api/tests/save/__tests__/`, `src/routes/api/series/__tests__/series-route.test.ts`,
   `src/routes/(protected)/dashboard/teacher/assessments/[id]/results/__tests__/page.server.test.ts`,
@@ -495,4 +572,4 @@ assignés (`src/lib/server/students.ts` et cinq pages prof).
 
 ---
 
-Vérifié contre le code le 2026-10-11 ; `GET /api/student/reports` le 2026-10-14 ; `notionLevel` le 2026-10-21 ; séries sans ancienne forme (lot 4a) le 2026-11-04 ; réactions du Palotin dans l'Entraînement le 2026-11-11 ; traces par question et fin de série réduite au gain (PR 4 `formes-de-serie`) le 2026-11-11 ; erreurs d'une question du bilan (`erreurs-frequentes`) le 2026-11-14 ; panneau partagé (PR 2) le 2026-11-14 ; durée sans doute trop courte (`durees-trop-courtes`, PR 1) le 2026-11-14, dans le panier et l'éditeur de série (PR 2) le 2026-11-14 ; durée observée (`durees-ajustees`) le 2026-11-15.
+Vérifié contre le code le 2026-10-11 ; `GET /api/student/reports` le 2026-10-14 ; `notionLevel` le 2026-10-21 ; séries sans ancienne forme (lot 4a) le 2026-11-04 ; réactions du Palotin dans l'Entraînement le 2026-11-11 ; traces par question et fin de série réduite au gain (PR 4 `formes-de-serie`) le 2026-11-11 ; erreurs d'une question du bilan (`erreurs-frequentes`) le 2026-11-14 ; panneau partagé (PR 2) le 2026-11-14 ; durée sans doute trop courte (`durees-trop-courtes`, PR 1) le 2026-11-14, dans le panier et l'éditeur de série (PR 2) le 2026-11-14 ; durée observée (`durees-ajustees`) le 2026-11-15 ; « Mêmes nombres pour tous » (`memes-nombres`) le 2026-11-19 ; Recommencer de la Course aux nombres le 2026-11-20.

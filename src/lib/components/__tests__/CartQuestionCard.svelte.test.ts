@@ -34,6 +34,9 @@ async function renderCard(
 		template?: boolean;
 		tooShort?: QuestionTiming | null;
 		observedDelay?: number | null;
+		distinctMax?: number | null;
+		onUpdateQuantity?: (templateId: string, quantity: number) => void;
+		onUpdateVariations?: (templateId: string, variations: number[] | undefined) => void;
 	} = {}
 ) {
 	return await render(CartQuestionCard, {
@@ -42,10 +45,13 @@ async function renderCard(
 		instance,
 		onIncrementQuantity: vi.fn(),
 		onDecrementQuantity: vi.fn(),
+		onUpdateQuantity: overrides.onUpdateQuantity ?? vi.fn(),
 		onUpdateDelay: overrides.onUpdateDelay ?? vi.fn(),
 		onRemove: overrides.onRemove ?? vi.fn(),
 		tooShort: overrides.tooShort,
-		observedDelay: overrides.observedDelay
+		observedDelay: overrides.observedDelay,
+		distinctMax: overrides.distinctMax,
+		onUpdateVariations: overrides.onUpdateVariations
 	});
 }
 
@@ -199,5 +205,47 @@ describe('CartQuestionCard', () => {
 	it('sans durée observée : aucune suggestion', async () => {
 		const screen = await renderCard();
 		expect(screen.container.querySelector('[data-duree-observee]')).toBeNull();
+	});
+
+	it('trop de répétitions : le dit et propose d’abaisser au nombre de questions différentes', async () => {
+		const onUpdateQuantity = vi.fn();
+		const screen = await renderCard({ distinctMax: 2, onUpdateQuantity });
+
+		await expect
+			.element(screen.getByText("Ce modèle n'a que 2 questions différentes."))
+			.toBeInTheDocument();
+		await screen.getByRole('button', { name: 'Passer à 2 répétitions' }).click();
+
+		expect(onUpdateQuantity).toHaveBeenCalledWith(ITEM.templateId, 2);
+	});
+
+	it('une seule question possible : le dit au singulier', async () => {
+		const screen = await renderCard({ distinctMax: 1 });
+
+		await expect.element(screen.getByText("Ce modèle n'a qu'une question.")).toBeInTheDocument();
+		await expect
+			.element(screen.getByRole('button', { name: 'Passer à 1 répétition' }))
+			.toBeInTheDocument();
+	});
+
+	it('assez de questions : aucun avertissement', async () => {
+		const screen = await renderCard();
+
+		expect(screen.container.querySelector('[data-trop-de-repetitions]')).toBeNull();
+	});
+});
+
+describe('CartQuestionCard — variations choisies (idée 2)', () => {
+	const count = TEMPLATE_WITH_ID.variations.length;
+
+	it('prof : le choix des variations est proposé (modèle à plusieurs variations)', async () => {
+		expect(count).toBeGreaterThan(1);
+		const screen = await renderCard({ onUpdateVariations: vi.fn() });
+		await expect.element(screen.getByText(`Toutes les variations (${count})`)).toBeInTheDocument();
+	});
+
+	it('sans gestionnaire (élève) : rien', async () => {
+		const screen = await renderCard();
+		expect(screen.container.querySelector('[data-choix-variations]')).toBeNull();
 	});
 });

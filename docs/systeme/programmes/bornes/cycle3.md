@@ -47,6 +47,36 @@ Les incertitudes du cycle 3 sont tranchées (détail : `questions.json`, champ `
 
 ## CM1
 
+### Couverture en modèles de questions (prod, 2026-11-19)
+
+Chantier `questions-cm1` (démarche [couvrir-un-niveau.md](../../../pratiques/couvrir-un-niveau.md)), du 2026-10-27 au
+2026-11-19 ; journal dans `docs/archive/wip/questions-cm1-progress.md`, scripts d'écriture dans
+`docs/wip/questions/lot-cm1-*.py`, fichiers des lots dans `scripts/questions/cm1-*`.
+
+- **219 modèles publiés** contiennent le niveau `CM1`, tous rangés et tagués ; **168 points sur 171** ont au moins un
+  modèle publié (relevé MCP du 2026-11-19).
+- **3 points sans modèle, par décision de David** : 140 (suite orale) et 114 (construire un solide en vrai) sont non
+  évaluables dans l'appli ; 105 (reproduire une figure composée) attend l'outil « figure composée »
+  (`docs/wip/outils-manquants.md`, n° 45).
+- **Lot 0, l'existant** (#1893) : 18 modèles marqués CM1 à tort passés au niveau de leur point (14 en CM2, dont 2
+  réécrits, 4 en 6e) ; 8 modèles sans aucun point du CP à la 6e (calculs en ligne avec retenue, zéros inutiles) **repassés
+  en brouillon, niveau CM1 gardé, à ne pas republier** : `cda36cc2`, `08fbcd26`, `09f22a2f`, `17a3c039`,
+  `61baef92`, `fe9df9ba`, `4ee04b22`, `5d4dfd32`.
+- **Lots écrits** (fichiers, puis rangement et tags) : 1 calcul mental (#1904, #1913) ; 2 numération des entiers
+  (#1964, #1976) ; 3a fractions (#2001, #2007) ; 3b fractions décimales (#2043, #2045) ; 3c partages (#2070, #2082) ;
+  4 décimaux (#2115, #2124) ; 4b calcul posé (#2149, #2159) ; 5a longueurs (#2201, #2207) ; 5b masses et contenances
+  (#2216, #2222) ; 5d périmètres (#2694, #2697, #2698) ; 6 problèmes (#2701, #2706) ; 6 bis rattrapage (#2726,
+  #2729) ; 6 ter algèbre (#2734, #2740) ; 7 données (#2751, #2759) ; 8a heures et durées (#2782, #2785) ; 8b aires
+  et angles (#2803, #2812) ; 8c géométrie plane (#2823, #2824) ; 8d figures à compléter (#2838, #2840) ; 8e solides
+  et patrons (#2855, #2857, correction #2869) ; 8f déplacements (#2872, #2873) ; 9a + 9b probabilités et
+  proportionnalité (#2881, #2888) ; 9c constructions à la règle graduée (#2894, #2897).
+- **Choix de forme** (décisions de David) : case « choix » partout, jamais l'ancien QCM ; tables de 0 à 10
+  mélangées dans des modèles CM1 propres (035, 161, 036) ; 093 en horloge à placer, 107, 108, 167, 168 en figure à
+  compléter ; probabilités sans aucun calcul de probabilité (borne de 123) ; 130 en une seule utilisation de la
+  linéarité (÷ compris) ; 129, 130 en modèles CM1 seuls, ceux du CM2 dépassant le CM1.
+- **Modèles communs au CM2** (`grades` CM1 + CM2, tag des deux points) : CM1-124 / CM2-109, CM1-097 / CM2-087,
+  CM1-104 / CM2-094, et les jumeaux des lots 8c à 8f ; le chantier `questions-cm2` a été prévenu à chaque fois.
+
 ### Bornes générales
 
 | Borne                                                                                                                                                                     | Force        | Source                                                             |
@@ -336,6 +366,40 @@ Les incertitudes du cycle 3 sont tranchées (détail : `questions.json`, champ `
 | CM1-130 | Savoir résoudre un problème de proportionnalité | _format_ — Une seule utilisation de la linéarité pour la multiplication (ex. 5 manuels → 15 manuels) ; raisonnement en langage naturel, sans tableau. (accomp., Exemples de réussite CM1 2025 p.26)<br>_autre_ — Pas de retour à l'unité attendu au cours moyen (introduit en 6e). (accomp., Livret CM2 2026 p.16) |          |
 
 ## CM2
+
+### Couverture en modèles de questions (prod, 2026-11-20)
+
+Chantier `questions-cm2` (démarche [couvrir-un-niveau.md](../../../pratiques/couvrir-un-niveau.md)), du 2026-10-27 au
+2026-11-20 ; journal dans `docs/archive/wip/questions-cm2-progress.md`, scripts d'écriture dans
+`docs/wip/questions/lot-cm2-*.py`, fichiers des lots dans `scripts/questions/cm2-*`.
+
+- **202 modèles publiés** contiennent le niveau `CM2` (168 CM2 seul, 27 CM1 + CM2, 7 CM2 + 6e), tous rangés et tagués ;
+  **152 points sur 158** ont au moins un modèle publié (relevé MCP du 2026-11-20).
+- **6 points sans modèle, par décision de David** : 126 (suite orale), 079 et 080 (gabarit, pliage), 096 (rédiger un
+  programme de construction), 106 (recueillir des données) sont non évaluables dans l'appli ; 095 (construire une
+  figure composée) attend l'outil « figure composée » (`docs/wip/outils-manquants.md`, n° 45). 087 et 101, d'abord
+  classés hors appli, sont couverts par des modèles CM1 + CM2 (segment à la règle graduée, patron du cube à compléter).
+- **Lot 0, l'existant** (#1896) : les 12 modèles du CM1 « relève du CM2 » passés au CM2 par le lot 0 du CM1 (#1893) ;
+  8 modèles du CM2 hors programme passés en 6e ou en 5e (critères par 3 et par 9 : 5-010, 5-119) ; **4 repassés en
+  brouillon, à ne pas republier** : `32351845` (× 25), `e58b1357` (produits hors tables), `e009f9d0` (× 50, remplacé
+  au lot 4), `322f3479` (doublon de `dd7db98e`, CM2-039).
+- **Lots écrits** (fichiers, puis rangement et tags) : 1 numération des entiers (#1909, #1911, #1957) ; 2
+  divisibilité (#1971, #1985) ; 3 calcul mental sur les entiers (#2005, #2010, #2016) ; 4 calcul mental sur les
+  décimaux (#2056, #2060, #2086) ; 5a fractions, sens (#2103, #2117) ; 5b calculs sur les fractions (#2123, #2125,
+  #2129) ; 6a fractions décimales (#2156, #2174) ; 6b décimaux (#2186, #2193) ; 7a droites graduées, entiers et
+  fractions (#2212, #2218) ; 7b droites graduées décimales (#2236, #2770) ; 8 relations entre fractions, estimation,
+  opérations posées (#2777, #2780) ; 9 partages (#2789, #2794) ; 10 heures et durées à la seconde (#2807, #2816) ;
+  11a problèmes en une étape (#2837, #2841) ; 11b en plusieurs étapes (#2848, #2852) ; 12 suites et motifs (#2864,
+  #2865) ; 13 aires (#2877, #2878) ; 14a données lues (#2883, #2885) ; 14b courbes, construire, problèmes (#2893,
+  #2895) ; 15 probabilités (#2905, #2907) ; 16 angle droit et figures (#2915, #2917) ; 17 symétrique sur une
+  diagonale, patron du pavé (#2925, #2927). Hors lots : 067 et 152 en blocs Scratch (#2685, #2688, #2693, #2696).
+- **Choix de forme** (décisions de David) : case « choix » partout, jamais l'ancien QCM ; modèles CM2 propres dans les
+  bornes du CM2 plutôt que les jumeaux d'autres niveaux, sauf les tables (035, 148, 036 : modèles du CM1 étendus au
+  CM2) et les jumeaux CM1 + CM2 de la géométrie, qui couvrent 076 à 078 et les anciens lots 17 à 19 ; toute fraction
+  égale acceptée (`reducedFractions: off`), corrigé simplifié ; trotteuse lue sur un cadran à chiffres ; 121 dans les
+  limites des barres à construire (échelles 1, 2, 5, 10, effectifs ≤ 100) ; 124 et 158 sans fractions écrites sur les
+  secteurs (`outils-manquants.md`, n° 44) ; 111 refuse « 1 chance sur 3 » pour « 2 chances sur 6 », avec un message ;
+  trapèze : le nom le plus précis attendu.
 
 ### Bornes générales
 

@@ -23,7 +23,7 @@ tests/
 ├── integration/             ← Supabase local ; 177 fichiers *.test.ts à plat (pas de sous-dossier par domaine)
 │   ├── database/            ← triggers PL/pgSQL (11 fichiers *.test.ts)
 │   ├── fixtures/            ← copies figées lues par la suite (seeds de l'arbre des notions, liste blanche DEFINER)
-│   └── global-setup.ts      ← supprime les profs seedés avant la suite, rejoue le seed de dev après
+│   └── global-setup.ts      ← refuse hors pile de test, puis supprime les profs seedés avant la suite
 ├── helpers/                 ← infra partagée (§4)
 ├── fixtures/                ← copies figées lues par des tests (lexique/, relecture/)
 ├── seed-test-data.ts        ← seed / nettoyage pour les e2e, lancés à la main (`npx tsx …`),
@@ -49,16 +49,17 @@ En cas de doute : « est-ce que ça peut vivre à côté de son code ? » Si oui
 
 ## 2. Quel runner pour quoi — le suffixe route
 
-| Suffixe / fichier                             | Runner                                          | Config                           | Lancement                                        |
-| --------------------------------------------- | ----------------------------------------------- | -------------------------------- | ------------------------------------------------ |
-| `src/**`, `scripts/**` `*.test.ts`            | vitest projet **`server`** (node)               | `vite.config.ts`                 | `pnpm test:server <chemin>`                      |
-| `src/**/*.svelte.test.ts`                     | vitest projet **`client`** (Chromium)           | `vite.config.ts`                 | `pnpm test:client <chemin>`                      |
-| `src/**/*-real.svelte.test.ts`                | projet `client`, **exclu en CI** (Pyodide réel) | `vite.config.ts`                 | nightly, ou `pnpm test:client` en local          |
-| `tests/integration/**/*.test.ts`              | vitest **`integration`** (node, séquentiel)     | `vitest.integration.config.ts`   | `pnpm test:integration`                          |
-| `garde-fonctions-security-definer.test.ts`    | vitest **`definer-guard`** (seul)               | `vitest.definer-guard.config.ts` | `pnpm test:definer-guard`                        |
-| `e2e/**/*.spec.ts`                            | Playwright (chromium, firefox, webkit)          | `playwright.config.ts`           | `pnpm test:e2e`                                  |
-| `e2e/verifs/*.spec.ts`                        | Playwright (chromium), serveur de dev           | `playwright.verifs.config.ts`    | `pnpm test:verifs` (`VERIFS_PORT`, `VERIFS_URL`) |
-| `eslint-rules/require-zod-validation.test.js` | node                                            | —                                | `pnpm test:lint-rules`                           |
+| Suffixe / fichier                             | Runner                                                    | Config                           | Lancement                                                  |
+| --------------------------------------------- | --------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------- |
+| `src/**`, `scripts/**` `*.test.ts`            | vitest projet **`server`** (node)                         | `vite.config.ts`                 | `pnpm test:server <chemin>`                                |
+| `src/**/*.svelte.test.ts`                     | vitest projet **`client`** (Chromium)                     | `vite.config.ts`                 | `pnpm test:client <chemin>`                                |
+| `src/**/*-real.svelte.test.ts`                | projet `client`, **exclu en CI** (Pyodide réel)           | `vite.config.ts`                 | nightly, ou `pnpm test:client` en local                    |
+| `tests/integration/**/*.test.ts`              | vitest **`integration`** (node, séquentiel)               | `vitest.integration.config.ts`   | `pnpm test:integration`                                    |
+| `tests/ecarts/**/*.test.ts`                   | vitest projet **`ecarts`**, **hors CI** (rouges attendus) | `vite.config.ts`                 | `pnpm ecarts rejouer` ([registre](registre-des-ecarts.md)) |
+| `garde-fonctions-security-definer.test.ts`    | vitest **`definer-guard`** (seul)                         | `vitest.definer-guard.config.ts` | `pnpm test:definer-guard`                                  |
+| `e2e/**/*.spec.ts`                            | Playwright (chromium, firefox, webkit)                    | `playwright.config.ts`           | `pnpm test:e2e`                                            |
+| `e2e/verifs/*.spec.ts`                        | Playwright (6 navigateurs), serveur de dev                | `playwright.verifs.config.ts`    | `pnpm test:verifs` (`VERIFS_PORT`, `VERIFS_URL`)           |
+| `eslint-rules/require-zod-validation.test.js` | node                                                      | —                                | `pnpm test:lint-rules`                                     |
 
 Détails qui comptent :
 
@@ -71,7 +72,7 @@ Détails qui comptent :
 - **Le projet `client`** exclut `src/lib/server/**` ; setup : `vitest-setup-client.ts`. Le projet
   `server` : `vitest-setup-server.ts`. Les deux en `silent: 'passed-only'` (logs des seuls tests en échec).
 - **`definer-guard`** n'a ni plugin sveltekit ni `global-setup` : il lit le catalogue Postgres
-  (port 54322) et n'a besoin que d'une base migrée.
+  (pile de test en local, port 55322) et n'a besoin que d'une base migrée.
 - **`pnpm test:changed`** (= `pnpm test`) : `vitest run --changed` sur les projets de
   `vite.config.ts` (server + client), jamais l'intégration.
 - **Couverture** : le bloc `coverage` de `vite.config.ts` est **inerte** — `@vitest/coverage-v8`
@@ -85,18 +86,30 @@ Détails qui comptent :
 
 | Où                                                      | Ce qui tourne                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Local**                                               | Ce que tu lances : tests **ciblés** (contrainte RAM, cf. CLAUDE.md). Intégration sous verrou Supabase.                                                                                                                                                                                                                                              |
+| **Local**                                               | Ce que tu lances : tests **ciblés** (contrainte RAM, cf. CLAUDE.md). Intégration sur la pile de test, sous le verrou `supabase-test`.                                                                                                                                                                                                               |
 | **Toute PR + push sur `main`** (`quality.yml`)          | `test-server` (**4 shards**), `test-client` (**2 shards**, hors `*-real`), `definer-guard` (Supabase `db start` + `pnpm test:definer-guard`) ; plus Lint (dont `check:await-render`), Type Check, Types des tests (cliquet), Build, Audit. Tous agrégés par **CI Summary**.                                                                         |
-| **PR filtrées par `paths`** (`nightly-integration.yml`) | **Integration tests (Supabase local)** : `pnpm test:integration` sur une pile Supabase complète, + job **Integration paths filter** (`pnpm check:integration-paths`).                                                                                                                                                                               |
+| **PR filtrées par `paths`** (`nightly-integration.yml`) | **Integration tests (shard N/4)** : `pnpm test:integration --shard=N/4`, une pile Supabase complète par morceau (1 seul morceau quand l'intégration ciblée ne garde que quelques tests), + job **Integration paths filter** (`pnpm check:integration-paths`).                                                                                       |
 | **Nuit**                                                | Intégration (cron `17 2 * * *`, 02:17 UTC, `nightly-integration.yml`) ; Pyodide réel (cron `0 3 * * *`, `nightly-pyodide.yml`, `RUN_PYODIDE_REAL=1`, `vitest run --project client src/**/*-real.svelte.test.ts`).                                                                                                                                   |
 | **Jamais en CI**                                        | `pnpm test:e2e` (build + preview, lancé à la demande — le `pnpm build` du `webServer` prend le verrou gros process) ; `pnpm test:verifs` (serveur de dev, ou la prod avec `VERIFS_URL=https://chiph.re` : une ligne de vérification manuelle par test, un test rouge = bug ou ligne périmée, jamais un attendu à changer) ; `pnpm test:lint-rules`. |
 
 **`e2e/verifs/carnet.spec.ts` écrit dans la base locale** (décor du carnet de liaison :
 une classe remise à zéro, consentement, inactivité, limites de débit effacées ; garde : jamais
-avec `VERIFS_URL`). La lancer sous le verrou Supabase, serveur de dev déjà démarré :
+avec `VERIFS_URL`). La lancer sous le verrou `supabase` (celui de la base de dev, que le serveur de dev utilise), serveur de dev déjà démarré :
 `VERIFS_PORT=<port> bash scripts/with-db-lock.sh pnpm test:verifs carnet`. Les courriels sont lus
 dans `.captures/courriels/`, les captures d'écran (téléphone, clair et sombre) écrites dans
 `.captures/verifs/carnet/`.
+
+**Navigateurs de `pnpm test:verifs`** (`e2e/verifs/projets.ts`) : sans `--project`, l'ordinateur
+Chrome seul (le jour) ; `--project <nom>` pour un autre (`ordi-safari`, `ordi-firefox`, `iphone`,
+`android`, `firefox-390`, motif `ordi-*` admis) ; `pnpm test:verifs:tout` pour tous (environ 15 min).
+Un moteur absent arrête tout avec la ligne `pnpm exec playwright install …`. Un test sans sens au
+téléphone (raccourci `Ctrl+…`, clic droit, poignée) porte l'étiquette `@bureau` : sauté sur
+`iphone`, `android`, `firefox-390`. Firefox à 390 px ne joue que les graphiques, les constructions
+et `@clavier-mathlive`. Le carnet ne tourne que sur `ordi-chrome` (décor partagé de la base).
+Au téléphone, les outils communs font les gestes de l'élève : `calc` déplie « Mes objets »
+(`showCards`, sauf `leavePanelAlone`). Firefox sur macOS 27 démarre avec un dossier personnel à
+lui (`CFFIXED_USER_HOME`), sinon il s'arrête (« Could not find profile folder »). Captures « à
+l'œil » au format iPhone : `pnpm test:verifs:captures --project iphone`.
 
 **Intégration : PR ou nightly ? Les deux.** Le workflow `nightly-integration.yml` se déclenche
 (1) chaque nuit, (2) sur toute PR qui touche un fichier de son filtre `paths` (`supabase/**`,
@@ -111,6 +124,40 @@ recalcule les fichiers atteints et échoue sur un fichier non couvert ou un moti
 GitHub, `?` et `+` portent sur le caractère **précédent** et `[]` est une classe : un `+server.ts`
 s'écrit `*server.ts` dans le filtre. Ne pas vérifier un motif avec minimatch.
 
+**Tests de migration de données : la nuit, pas sur les PR.** Un test qui rejoue une migration
+ne faisant que ranger, taguer ou corriger du contenu (copie de la prod, rejeu du fichier,
+rollback) porte la mention `@migration-de-donnees` dans son en-tête. Sur une PR, il ne tourne que
+si la PR le touche ou touche sa migration ; tous tournent si elle touche une migration qui n'est
+ni un rangement ni un contenu, un autre fichier de `supabase/`, ou l'outillage de la suite
+(`tests/helpers/**`, `tests/integration/fixtures/**`, global-setup, configs vitest, lockfile ;
+`scripts/ci-integration-exclusions.sh`) ; la nuit et à la main, il tourne toujours. Un nouveau
+test de ce genre copie la mention de son gabarit. ⛔ Jamais la mention sur un test dont la
+migration pose une règle d'accès, une fonction, un trigger ou une colonne : la garde
+`pnpm check:migrations-de-donnees` (job `paths-filter`) la refuse. Sans mention, le test tourne
+sur chaque PR : c'est plus lent, jamais dangereux.
+
+**PR de code : seuls les tests touchés.** Sur une PR qui ne modifie que `src/`, de la doc (`docs/`,
+`.md` de la racine) et des tests d'intégration, le job `portee` (étape « Tests touchés »,
+`scripts/ci-integration-touches.ts`) ne garde que les tests dont les imports atteignent un fichier
+modifié, plus les tests d'intégration que la PR ajoute ou modifie. Les fichiers chargés en lot
+(`import.meta.glob`, jusque sous `docs/`) comptent comme atteints par les tests qui atteignent
+leur chargeur. Aucun test atteint : les checks finissent en ✅ sans démarrer Supabase. Jusqu'à 40
+tests, un seul morceau ; au-delà, 4. **Suite complète** dès qu'un fichier est hors de ces trois
+zones (`.claude/`, `scripts/`, `supabase/`, racine…), qu'un fichier de `src/` est supprimé ou
+renommé, qu'il est atteint par le global-setup, que c'est `src/env.ts`, ou que le calcul échoue.
+Mesure (#2964, 2 tests retenus) : 3 min de bout en bout au lieu de 6 à 7 ; il reste 1 min 30 de
+démarrage de Supabase pour 10 s de tests.
+
+**Passage déjà vert : pas relancé.** Le job `portee` calcule une empreinte
+(`scripts/ci-integration-empreinte.sh` : fichiers du filtre `paths` lus sur le commit de merge,
+plus la portée retenue). Si un passage vert de la même empreinte est en cache
+(`integration-vert-v1-<empreinte>`, écrit par le job `memoriser`), les morceaux finissent en ✅
+sans relancer les tests et renvoient au run d'origine. Un push qui touche un fichier suivi, ou
+`main` qui avance sur l'un d'eux, change l'empreinte. Un passage rouge ou annulé n'est pas gardé.
+⚠️ Un test instable passé vert une fois reste vert pour cette empreinte : le cron est le filet.
+« Re-run all jobs » saute aussi : pour forcer, lancement à la main (`workflow_dispatch`). La nuit
+et à la main, toute la suite tourne toujours, sans lire ni écrire ce cache.
+
 Le **gate de régression** quotidien reste `test-server` (rapide, déterministe).
 
 ---
@@ -120,22 +167,45 @@ Le **gate de régression** quotidien reste `test-server` (rapide, déterministe)
 ### Lancer
 
 ```bash
-pnpm db:start            # pile Supabase locale (ports 54321-54329), migrations appliquées
-pnpm test:integration    # ~180 s la suite entière
+pnpm test:integration    # suite entière (~13 min) : démarre et met à jour la pile de TEST toute seule
 pnpm test:integration tests/integration/mon-test.test.ts   # un seul fichier, sous verrou
 pnpm test:integration:watch
+pnpm db:test:stop        # arrêter la pile de test (elle reste allumée après les tests, ~0,7 Go)
+pnpm db:test:reset       # la reconstruire de zéro
 ```
 
-**Verrou Supabase** : `test:integration`, `test:integration:watch`, `test:definer-guard` et tous
-les `db:*` locaux passent par `scripts/with-db-lock.sh` (`flock` via `scripts/lib/lock.py`). Une
-seule pile Supabase pour tous les worktrees : un `db:reset` pendant une suite ne rend pas
-d'erreur, il rend des fichiers en échec sans test en échec. Le second arrivant sort en **exit 2**
-en nommant le détenteur — ça s'attend, ça ne se contourne pas.
+**Pile de test, pas la base de dev.** En local, la suite tourne sur une pile Supabase à part
+(`project_id` `ubumaths-test`, ports `5532x`), construite comme celle de la CI : migrations de la
+branche + seed simple, jamais de contenu de la prod. Aucun `pnpm db:start` à faire : la commande
+la démarre si elle est arrêtée, puis la met d'accord avec la branche avant les tests
+(`scripts/pile-de-test/`) :
+
+- migrations de la branche qui lui manquent : jouées ;
+- migration d'une autre branche, migration **modifiée depuis son passage**, seed, `config.toml` ou
+  version de la CLI changés : pile **reconstruite de zéro** (environ 35 s), avec un message qui dit
+  pourquoi. Corriger une migration puis relancer les tests suffit donc : pas de reset à la main ;
+- migration en échec : les tests ne sont pas lancés, le fichier et l'erreur sont affichés.
+
+La base de dev (ports `5432x`) n'est jamais touchée : le prof de dev et les classes du seed-riche
+restent, le serveur de dev continue de tourner pendant la suite. Lancée sans le lanceur
+(`vitest --config vitest.integration.config.ts`), la suite **refuse** de tourner.
+
+**Code serveur importé par un test.** Il vise la pile de test, quoi que dise
+`.svelte-kit/generated` : `vitest.integration.config.ts` impose l'adresse (`$app/env/public` et
+`process.env.PUBLIC_SUPABASE_URL`), gardé par `tests/integration/pile-de-test-adresse.test.ts`. Ne
+jamais poser `PUBLIC_SUPABASE_URL` dans l'environnement d'une commande vite ou vitest : SvelteKit
+l'écrit sur disque, et le serveur de dev du worktree changerait de base.
+
+**Verrou `supabase-test`** : `test:integration`, `test:integration:watch`, `test:definer-guard`,
+`db:test:stop` et `db:test:reset` passent par `scripts/pile-de-test.sh` (`flock` via
+`scripts/lib/lock.py`). Une seule pile de test pour tous les worktrees : une seule suite à la
+fois. Le second arrivant sort en **exit 2** en nommant le détenteur — ça s'attend, ça ne se
+contourne pas. Les `db:*` de la base de dev ont leur propre verrou (`supabase`) : ils ne bloquent
+plus les tests, et inversement.
 
 `global-setup.ts` supprime tous les comptes `teacher` avant la suite (le trigger
-`enforce_single_teacher` n'en admet qu'un) et rejoue en sortie le seed de développement
-`supabase/seed/dev_accounts.sql` (sinon le compte prof de David disparaît). Hors CI, si la base
-contenait `pnpm db:seed-riche` (classes `LOCAL…`), il la recrée aussi.
+`enforce_single_teacher` n'en admet qu'un). En local il vérifie d'abord que la base visée est la
+pile de test, et refuse sinon : il ne supprime jamais rien dans la base de dev.
 
 ### Les helpers réels (`tests/helpers/database/`)
 
@@ -213,9 +283,9 @@ par `createAuthenticatedClient`.
 - **Base partagée, séquentielle** : nettoyer avant et après (`cleanupAllTestData`), emails en
   `@test.com` (c'est ce que le nettoyage purge). Une transaction ouverte par un test (`pg`) se
   termine par `ROLLBACK`, jamais `COMMIT`.
-- **`db:types` génère depuis la production** : une RPC pas encore migrée en prod n'est pas typée
-  (cf. CLAUDE.md §Base de données).
-- **Sign-in local en erreur vide** : GoTrue dégradé → `pnpm db:stop` puis `pnpm db:start`.
+- **`db:types` génère depuis les migrations de la branche** (sur cette même pile de test) : après
+  une migration, `pnpm db:types` type la nouvelle RPC, sans attendre la prod (cf. CLAUDE.md §Base de données).
+- **Sign-in local en erreur vide** : GoTrue dégradé → dans la suite d'intégration, `pnpm db:test:stop` puis relancer les tests ; sur le serveur de dev, `pnpm db:stop` puis `pnpm db:start`.
 
 ---
 
@@ -293,3 +363,23 @@ Accessibilité (`axe-core` dans les e2e, agent `accessibility-tester`), régress
 Vérifié contre le code le 2026-10-10.
 
 Vérifié contre le code le 2026-10-10.
+
+## Vérifier à l'écran soi-même avant de demander à David
+
+David est presque toujours à distance et veut le moins possible de vérifications à la main
+(2026-11-23). Avant le merge, la session regarde elle-même ce qu'elle livre. Les trois moyens ont
+été essayés à distance le 2026-11-23 :
+
+| Moyen                           | Pour quoi                                                                                            | Comment                                                                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm voir <page> [--compte …]` | le rendu d'une page (format iPhone, moteur de Safari), les erreurs de console, les requêtes en échec | [voir-une-page.md](voir-une-page.md)                                                                                                 |
+| `pnpm test:verifs`              | un parcours : cliquer, taper, lire un courriel capturé ; le test reste et se rejoue                  | `e2e/verifs/`, `VERIFS_PORT=<port du worktree>`                                                                                      |
+| Claude dans Chrome              | un geste ponctuel dans un vrai Chrome, la prod publique                                              | `https://chiph.re`, ou le lien de `pnpm lien` ; **jamais `localhost`** ([pourquoi](tester-sur-un-autre-appareil.md#les-deux-pièges)) |
+
+Les pages connectées se vérifient en local, avec les comptes fictifs (`pnpm voir --compte`,
+`pnpm test:verifs`).
+
+Reste à David, et à lui seul : le vrai iPhone (clavier, barres de Safari, zones de sécurité), le
+vidéoprojecteur, la prod avec un vrai compte (la session n'entre aucun mot de passe réel), un
+courriel reçu sur une vraie adresse. Seules ces vérifications deviennent une ligne de
+`docs/wip/verifications-manuelles.md`, et la ligne dit ce que la session a déjà vu.

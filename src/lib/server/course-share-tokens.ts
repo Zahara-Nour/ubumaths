@@ -33,6 +33,7 @@ import {
 import { buildSeriesLink, seriesItemsSchema, totalQuestions } from '#lib/validation/series.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { withBranches } from '#lib/server/worksheets/worksheet-classification.ts';
 
 const logger = createServerLogger('server/course-share-tokens');
 
@@ -145,6 +146,22 @@ const publicWorksheetSchema = z.object({
 	config: z.unknown(),
 	status: z.string(),
 	grades: z.array(z.string()).nullable(),
+	// Catégorie, titre libre et notions (ADR 0041) : le PDF du lien est celui de
+	// la classe ; sans ces clés, le schéma les retire
+	category: z.string().nullable().optional(),
+	custom_title: z.boolean().optional(),
+	classifications: z
+		.array(
+			z.object({
+				node_id: z.string().uuid(),
+				name: z.string(),
+				kind: z.string().optional(),
+				branch: z.string().nullable().optional(),
+				position: z.number().int()
+			})
+		)
+		.max(1000)
+		.optional(),
 	translations: z.unknown(),
 	total_points: z.number().nullable(),
 	estimated_duration_minutes: z.number().nullable(),
@@ -508,7 +525,10 @@ export async function resolveCourseWorksheetByShareToken(
 		logger.error('[course-share] fiche de forme inattendue:', parsed.error.issues[0]);
 		return null;
 	}
-	return parsed.data;
+	// Branche des notions, pour le titre imprimé (ADR 0041) : lue dans l'arbre, public
+	const { classifications } = parsed.data;
+	if (!classifications) return parsed.data;
+	return { ...parsed.data, classifications: await withBranches(supabase, classifications) };
 }
 
 /**

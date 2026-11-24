@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-18, après l'étude des 9 propositions et l'ajout de la 10e._
+_Mis à jour le 2026-11-22 : la proposition 3 est livrée (chantier `diaporama-reglages` clos : #2936, #2984, #2988)._
 
-- **État** : une autre plateforme d'exercices étudiée ; 9 propositions passées une par une avec David. **5 retenues** (2, 3, 4, 5, et 10 = course de chevaux en réseau, apportée par David), **3 gardées pour plus tard** (7, 8, 9), **2 mises de côté** (1, 6). Rien de codé.
-- **Prochaine action** : choisir avec David laquelle des 5 retenues ouvre un chantier (chacun = son worktree, sa phase 0 en français avant de coder).
-- **En attente de David** : ce choix.
+- **État** : 9 propositions passées avec David. **5 retenues** : 4 livrée (chantier `lecture-facilitee`), **5 livrée** (chantier `memes-nombres`, #2922), **3 livrée** (chantier `diaporama-reglages`, #2936, #2984, #2988) ; restent 2, 10. **3 gardées pour plus tard** (7, 8, 9), **2 mises de côté** (1, 6).
+- **Prochaine action** : la 2 (multivue, même fichier `ClassroomSeries` que la 3), puis 10 (course de chevaux, gros chantier temps réel).
+- **En attente de David** : rien sur ce chantier.
 - **Pièges en cours** : le bouton « Export PDF » de `/automaths/panier` n'est qu'une alerte « Fonctionnalité à venir » (`handleExportPDF`) : il n'existe aucun PDF de série.
 - **Worktree / branche** : aucun.
 
@@ -28,7 +28,7 @@ _Mis à jour le 2026-11-18, après l'étude des 9 propositions et l'ajout de la 
 - c) un son discret entre deux questions. **Pas de carton** (vérifier que le numéro de question est déjà affiché).
 - Les derniers réglages sont retenus dans le navigateur (rien en base).
 
-**4. « Lecture facilitée ».**
+**4. « Lecture facilitée ».** → chantier `lecture-facilitee` ouvert le 2026-11-19.
 
 - D'abord à l'écran, réglage de l'élève à côté de la taille du texte, gardé dans le navigateur : texte en **Luciole** + espacement des lettres et des lignes.
 - Les maths gardent la police KaTeX de Chiphre (rien renommé ni retiré).
@@ -36,7 +36,7 @@ _Mis à jour le 2026-11-18, après l'étude des 9 propositions et l'ajout de la 
 - Le PDF (option du prof sur une fiche) vient après.
 - Avant de coder : page d'essai Luciole + police des maths.
 
-**5. Lien de série : « Mêmes nombres pour tous ».** Case dans `SeriesLinkShare`, éteinte par défaut : le lien porte une graine, tous les élèves ont les mêmes questions (correction collective d'un devoir). Le lien court et le QR la conservent.
+**5. Lien de série : « Mêmes nombres pour tous ».** → livrée le 2026-11-19 (chantier `memes-nombres`, #2922). Case dans `SeriesLinkShare`, éteinte par défaut : le lien porte une graine, tous les élèves ont les mêmes questions (correction collective d'un devoir). Le lien court et le QR la conservent.
 
 - Pas de réglage « correction seulement si faux » ; le reste des réglages de son lien élève est déjà couvert par les formes de série ou hors sujet.
 - Phase 0 : vérifier qu'une même graine rend bien les mêmes nombres pour tous les modèles, et le comportement des lignes répétées.

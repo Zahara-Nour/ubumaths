@@ -123,6 +123,7 @@
 	} from '#lib/questions/calculus/calculus-editor.ts';
 	import TestSpecEditor from './questions/TestSpecEditor.svelte';
 	import AnswerAssumptionsEditor from './questions/AnswerAssumptionsEditor.svelte';
+	import { DEFAULT_IMPOSSIBLE_LABEL } from '#lib/questions/impossible-answer.ts';
 	import { choiceAnswerCountErrors } from '#lib/questions/validators/choice-answer-count.ts';
 	import {
 		assumptionsToRows,
@@ -361,6 +362,13 @@
 		initialTemplate?.shared?.blankDefaults?.vectorMode === 'colineaire'
 	);
 	let sharedBlankMatrix = $state(initialTemplate?.shared?.blankDefaults?.answerKind === 'matrice');
+	// Bouton « impossible » d'une case ordinaire (la réponse peut ne pas exister)
+	let sharedBlankImpossible = $state(
+		initialTemplate?.shared?.blankDefaults?.impossibleLabel !== undefined
+	);
+	let sharedBlankImpossibleLabel = $state(
+		initialTemplate?.shared?.blankDefaults?.impossibleLabel ?? DEFAULT_IMPOSSIBLE_LABEL
+	);
 	// Primitive, solution d'équation différentielle : nature et champs de la case
 	let sharedBlankCalculus = $state(calculusEditorState(initialTemplate?.shared?.blankDefaults));
 	let sharedValidationRulesJson = $state(
@@ -591,7 +599,10 @@
 				...(sourceVariation.blankDefaults
 					? ($state.snapshot(sourceVariation.blankDefaults) as BlankDefaults)
 					: {})
-			}
+			},
+			// Coup de pouce (idée 5)
+			...(sourceVariation.hint !== undefined && { hint: sourceVariation.hint }),
+			...(sourceVariation.hintFromFirstStep && { hintFromFirstStep: true })
 		};
 
 		// Replace the current variation with the duplicated content
@@ -601,6 +612,16 @@
 			i === currentVariationIndex ? { ...variationExtras[duplicateSourceIndex] } : extra
 		);
 		showDuplicateDialog = false;
+	}
+
+	// Coup de pouce (idée 5) : texte de l'indice, vide = pas d'indice
+	function setHint(index: number, text: string) {
+		variations[index].hint = text === '' ? undefined : templateMarkdown(text);
+	}
+
+	// Coup de pouce = première étape de la correction (le texte écrit est gardé, ignoré)
+	function setHintFromFirstStep(index: number, checked: boolean) {
+		variations[index].hintFromFirstStep = checked ? true : undefined;
 	}
 
 	// Build template object
@@ -632,6 +653,12 @@
 					? { blanks: variation.blanks }
 					: {}),
 				...(cleanedBlankDefaults ? { blankDefaults: cleanedBlankDefaults } : {}),
+				// Coup de pouce (idée 5) : la case « première étape » l'emporte sur un texte resté
+				...(variation.hintFromFirstStep
+					? { hintFromFirstStep: true }
+					: variation.hint?.trim()
+						? { hint: templateMarkdown(variation.hint.trim()) }
+						: {}),
 				correction: stringToCorrection(
 					extra.correctionString,
 					variation.correction
@@ -745,6 +772,9 @@
 			const calculus = calculusBlankDefaults(sharedBlankCalculus);
 			if (calculus) Object.assign(blankDefaults, calculus);
 		}
+		// Case ordinaire seulement (aucune nature de réponse)
+		if (!blankDefaults.answerKind && sharedBlankImpossible && sharedBlankImpossibleLabel.trim())
+			blankDefaults.impossibleLabel = sharedBlankImpossibleLabel.trim();
 		if (Object.keys(blankDefaults).length > 0) shared.blankDefaults = blankDefaults;
 		try {
 			const rules = JSON.parse(sharedValidationRulesJson);
@@ -899,6 +929,9 @@
 		sharedBlankVector = t.shared?.blankDefaults?.answerKind === 'vecteur';
 		sharedBlankVectorCollinear = t.shared?.blankDefaults?.vectorMode === 'colineaire';
 		sharedBlankMatrix = t.shared?.blankDefaults?.answerKind === 'matrice';
+		sharedBlankImpossible = t.shared?.blankDefaults?.impossibleLabel !== undefined;
+		sharedBlankImpossibleLabel =
+			t.shared?.blankDefaults?.impossibleLabel ?? DEFAULT_IMPOSSIBLE_LABEL;
 		sharedBlankCalculus = calculusEditorState(t.shared?.blankDefaults);
 		sharedValidationRulesJson = JSON.stringify(t.shared?.validationRules || [], null, 2);
 		sharedAnswerFormatsJson = JSON.stringify(t.shared?.answerFormats || {}, null, 2);
@@ -1162,7 +1195,9 @@
 			variations: variations.map((v) => ({
 				statement: v.statement,
 				variables: v.variables?.length,
-				blanks: v.blanks?.length
+				blanks: v.blanks?.length,
+				hint: v.hint,
+				hintFromFirstStep: v.hintFromFirstStep
 			})),
 			sharedVariables: sharedVariables.length,
 			variationExtras,
@@ -1646,6 +1681,8 @@
 			bind:sharedBlankVector
 			bind:sharedBlankVectorCollinear
 			bind:sharedBlankMatrix
+			bind:sharedBlankImpossible
+			bind:sharedBlankImpossibleLabel
 			bind:sharedBlankCalculus
 			bind:sharedValidationRulesJson
 			bind:sharedAnswerFormatsJson
@@ -1894,6 +1931,38 @@
 									</Collapsible.Root>
 								</Card.Header>
 							</Card.Root>
+
+							<!-- Coup de pouce (idée 5) : indice que l'élève ouvre s'il est bloqué -->
+							{#if questionType === 'fill_in_blanks'}
+								<Card.Root>
+									<Card.Header>
+										<Card.Title>Coup de pouce (optionnel)</Card.Title>
+										<Card.Description id="hint-help-{index}">
+											Un indice que l’élève ouvre s’il est bloqué, jamais en évaluation. Il ne donne
+											pas la réponse : {'{{solution}}'} y est refusé.
+										</Card.Description>
+									</Card.Header>
+									<Card.Content class="space-y-3">
+										<MyCheckbox
+											bind:checked={
+												() => variation.hintFromFirstStep === true,
+												(checked) => setHintFromFirstStep(index, checked)
+											}
+											label="La première étape de la correction sert de coup de pouce"
+											aria-describedby="hint-help-{index}"
+										/>
+										{#if !variation.hintFromFirstStep}
+											<MarkdownEditor
+												bind:value={() => variation.hint ?? '', (text) => setHint(index, text)}
+												showParameterization={true}
+												variables={variation.variables}
+												placeholder="Indice (optionnel) : par exemple « Pense à la table de {'{{a}}'}. »"
+												rows={3}
+											/>
+										{/if}
+									</Card.Content>
+								</Card.Root>
+							{/if}
 
 							<!-- Per-variation overrides -->
 							<Card.Root>
