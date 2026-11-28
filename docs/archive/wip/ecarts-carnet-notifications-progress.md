@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts carnet-notifications
 date: 2026-11-28
-status: en cours
+status: clos le 2026-11-28 (#3333, #3339)
 ---
 
 # Lot d'écarts `carnet-notifications`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, L78 codé (PR à ouvrir)._
+_Mis à jour le 2026-11-28, après #3339 : lot clos, journal archivé._
 
-- **État** : migration de #3333 déjà en prod. L78 codé sur la branche : webhook `POST /api/webhooks/brevo` (`src/lib/server/carnet/rejets.ts`), exemption CSRF du chemin exact, tests unitaires + intégration verts, essai curl sur serveur de dev vert. Registre : V107, L78–L83 barrés.
-- **Prochaine action** : revues faites (aucun bloquant, corrections appliquées), PR, `pr:merger` ; après merge : lot `carnet-notifications` noté « fait » dans `docs/wip/ecarts-lots.md`, journal archivé.
-- **En attente de David** : après le merge, déclarer le webhook dans Brevo (événements « Hard bounce », « Invalid email », « Spam » ; URL `https://chiph.re/api/webhooks/brevo` ; en-tête `Authorization: Bearer <secret>`) et mettre `BREVO_WEBHOOK_SECRET` (≥ 32 caractères) dans Vercel.
-- **Pièges en cours** : `add_warning` sans appelant : sa suppression est une décision à part. Le webhook reçoit les événements de tout le site : n'agir que sur les adresses de parents (fait par l'empreinte).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-carnet-notifications` · `fix/ecarts-carnet-notifications-brevo`.
+- **État** : lot `carnet-notifications` fait (V107, L78–L83). #3333 (migration en prod) et #3339 (webhook Brevo `POST /api/webhooks/brevo`, aucune migration) mergées. Doc durable dans `docs/systeme/carnet-de-liaison.md` § « Les retours de Brevo après l'envoi ».
+- **Prochaine action** : aucune dans ce chantier.
+- **En attente de David** : (1) Vercel : `BREVO_WEBHOOK_SECRET` (≥ 32 caractères) en production ; (2) Brevo : webhook transactionnel `https://chiph.re/api/webhooks/brevo` (sans slash final), événements Hard bounce, Invalid email, Spam, en-tête `Authorization: Bearer <secret>`. Le webhook ne sert qu'après le prochain `deploy:prod`.
+- **Pièges en cours** : `add_warning` sans appelant : sa suppression est une décision à part.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Écarts du lot
 
