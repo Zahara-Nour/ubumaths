@@ -123,7 +123,11 @@ valeurs courantes des curseurs par une nouvelle fermeture à chaque recalcul : l
 nouveau type : les quatre surfaces de rendu lisent les mêmes champs. À l'écran, une couleur de
 courbe du grapheur (`curve-1`…`curve-4`) posée en `style.color` se peint de son jeton
 `var(--color-curve-N)` (`screenColor` de `svg-primitives.ts`) : 𝒞f de l'atelier prend ainsi la
-couleur de sa carte (K4) ; les exports TikZ et Typst ne la connaissent pas (couleur par défaut),
+couleur de sa carte (K4). Une fonction par morceaux (`functionToSVG`) : coupures lues sur l'arbre
+(`extractPiecewiseCuts`, `x = a` et `x ≠ a` compris, curseurs par leurs valeurs), tracé coupé là où
+il saute et jamais échantillonné pile sur une coupure (`avoidingCuts`), ronds de `cutMarkers`
+(mathAST, règle commune avec le Graphe : plein là où la valeur est prise, vide sinon, point plein
+isolé ; 2026-11-28) ; le détecteur de sauts à 5 % de la hauteur reste en secours. Les exports TikZ et Typst ne la connaissent pas (couleur par défaut),
 l'atelier n'exporte pas ses figures. Les **constructions** de l'atelier (lot 2 : `milieu(A, B)`,
 `(AB)`, `[AB]`, `[AB)`, `parallele(P, d)`, `cercle(O, r)`…) sont **calculées par l'atelier**
 (`atelier/construction.ts`, fonctions pures et exactes de `compute/geo-arithmetic.ts` et

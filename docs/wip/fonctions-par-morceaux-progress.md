@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, phase 0 de la PR 3 écrite._
+_Mis à jour le 2026-11-28, PR 3 codée, avant revue et ouverture._
 
-- **État** : PR 1 (moteur) et PR 2 (Atelier) mergées (#3335, #3336). Rien en prod (pas de `deploy:prod` demandé).
-- **Prochaine action** : PR 3. La phase 0 est écrite (§ PR 3) : `x = a` dans Calcul et la carte, ronds du Graphe. Quand David valide : tests rouges, puis le code.
-- **En attente de David** : la validation de la phase 0 de la PR 3, avec Q5 (rond plein ou rien à une coupure sans saut), Q6 (la Géométrie aussi) et Q7 (fonction faite seulement de points refusée).
-- **Pièges en cours** : lire `x = a` dans l'atelier, pas dans `parseStudentDomain` (il corrige les réponses des élèves). `expressionOf` perd un nœud par morceaux (Q3). Texte : `1,2x` reste une virgule décimale.
+- **État** : PR 1 et PR 2 mergées (#3335, #3336). PR 3 codée sur `feat/fonctions-par-morceaux-3` : `x = a` dans Calcul et la carte, ronds communs Graphe/Géométrie. Rien en prod.
+- **Prochaine action** : revue (`code-reviewer` Opus), ouverture de la PR, CI, merge.
+- **En attente de David** : rien (phase 0 validée). Constat signalé : la virgule entre morceaux se lit comme une virgule décimale sur la carte.
+- **Pièges en cours** : ne pas élargir `parseStudentDomain`. Sur la carte, `/` ouvre une fraction dans MathLive. Le port 5176 est pris par un autre worktree : vérifs sur `VERIFS_PORT=5177`.
 - **Worktree / branche** : `../ubumaths-wt-fonctions-par-morceaux-3`, `feat/fonctions-par-morceaux-3`.
 
 ## Demande
@@ -116,7 +116,7 @@ Suite de `fonctions-domaines` (#3304, #3310) et `fonctions-morceaux` (#3298, `[k
 - **Vu à l'écran** (`e2e/verifs/atelier-fonctions-par-morceaux.spec.ts`, Chrome) : carte, images,
   refus Q3, chevauchement sur la carte, Graphe (deux morceaux, saut en 2, sans ronds).
 
-### PR 3 — morceau en un point, ronds du Graphe (phase 0, EN ATTENTE de David)
+### PR 3 — morceau en un point, ronds du Graphe (phase 0 validée le 2026-11-28, « je suis tes recos » : Q5 rond plein, Q6 Géométrie aussi, Q7 refus)
 
 Worktree `../ubumaths-wt-fonctions-par-morceaux-3`, branche `feat/fonctions-par-morceaux-3`.
 
@@ -169,3 +169,17 @@ Worktree `../ubumaths-wt-fonctions-par-morceaux-3`, branche `feat/fonctions-par-
 - **Q6** : la Géométrie reçoit-elle aussi le point isolé et le rond vide d'un trou bouché
   ailleurs ? Recommandation : **oui**, sinon les deux onglets se contredisent sur la même
   fonction (changement dans `svg-primitives.ts`, `geometry-expert`).
+
+**Fait (branche `feat/fonctions-par-morceaux-3`)** :
+
+- Atelier : `=` dans `COMPARISON` ; `domainText` réécrit `x = a` en `a ≤ x ≤ a` (lecteur des élèves
+  intact) ; `readInterval(…, points)` pour les morceaux ; Q7 `POINTS_ONLY` ; « n'est pas défini en 0 ».
+- mathAST `piecewise/cut-markers.ts` : `extractPiecewiseCuts`, `cutMarkers` (règle par la VALEUR,
+  limites par deux sondes, côté infini écarté), `avoidingCuts`. Géométrie (`functionToSVG`) : remplace
+  `analyzeBoundary`. Graphe : `cutViewports`, `piecewiseMarkers`, `curveMarkers` (pas de rond en double
+  quand l'ensemble rangé et une coupure tombent au même endroit).
+- Tests : `fonctions-par-morceaux-points.test.ts` (22, 20 rouges avant), `cut-markers.test.ts` (13),
+  `grapheur/__tests__/piecewise-cuts.test.ts` (11). Vérif à l'écran : 18/18 (Chrome, iPhone), captures
+  regardées (saut, point isolé + rond vide, sin(x)/x).
+- Constat pour David : la carte affiche `x ≠ 0, 1 pour x = 0`, qui se lit « x ≠ 0,1 » (virgule entre
+  morceaux collée au nombre). Pas corrigé ici.

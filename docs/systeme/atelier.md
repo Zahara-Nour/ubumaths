@@ -11,7 +11,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (fonctions par morceaux, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -719,10 +719,24 @@ Q3 (`piecewise-refusals.ts`) : toute commande sauf `.domaine` (`.évaluer` compr
 boutons sauf « Image » refusent une fonction par morceaux ou qui en cite une (« f est définie par
 morceaux : .variations ne l'étudie pas encore… ») ; `.domaine f` dit « (réunion des conditions de
 ses morceaux) ». La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
-`\begin{cases}`. La Géométrie trace les morceaux avec ronds plein/vide aux coupures ; le Graphe
-trace les morceaux sans ronds (PR 3). `interval-words.ts` porte les mots « sur »/« pour » lus sans
-cycle par `parse.ts`. Tests : `atelier/__tests__/fonctions-par-morceaux.test.ts`, vérification
-`e2e/verifs/atelier-fonctions-par-morceaux.spec.ts`.
+`\begin{cases}`. `interval-words.ts` porte les mots « sur »/« pour » lus sans cycle par
+`parse.ts`.
+
+**Morceau en un point** (PR 3, phase 0 validée par David le 2026-11-28) : `f(x) = sin(x)/x pour
+x ≠ 0, 1 pour x = 0`, `0 pour x = 0 ou x = 1`, `7 pour x = 0` entre deux morceaux, `x = k` qui suit
+le curseur. `=` compte comme une comparaison après « pour » (`COMPARISON`) ; `domainText` réécrit
+`x = a` en `a ≤ x ≤ a` avant `parseStudentDomain`, qui n'est PAS élargi (il corrige aussi les
+réponses des élèves). `readInterval(…, points)` accepte un point pour la condition d'un morceau
+seulement ; le chevauchement d'un point (`x pour x ≤ 0, 1 pour x = 0` → « … se chevauchent sur
+{0} ») et la formule non définie en son point (« 1/x n'est pas défini en 0. ») sont refusés. Q7 :
+une fonction faite seulement de points (`f(x) = 1 pour x = 0`) → `POINTS_ONLY`.
+
+**Ronds aux coupures**, même règle dans le Graphe et la Géométrie (`cutMarkers`, mathAST) : à
+chaque coupure a, f(a) comparée à la courbe juste à gauche et juste à droite — rond plein là où la
+valeur est prise, vide sinon, point plein isolé quand aucun bout ne l'atteint (`… pour x ≠ 1, 5
+pour x = 1` : vide en (1 ; 2), plein en (1 ; 5)) ; coupure sans saut où la valeur est prise : un
+rond plein (Q5). Tests : `atelier/__tests__/fonctions-par-morceaux.test.ts`,
+`fonctions-par-morceaux-points.test.ts`, vérification `e2e/verifs/atelier-fonctions-par-morceaux.spec.ts`.
 
 **Les calculs sur l'intervalle** (lot 2, I4) : `.résoudre` et `.variations` travaillent sur
 l'ensemble des fonctions qu'ils citent SEULES ou appelées sur une lettre (`f`, `f(x)`, `f'(t)` —
