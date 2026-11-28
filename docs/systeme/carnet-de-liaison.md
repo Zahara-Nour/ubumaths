@@ -130,7 +130,7 @@ mal formé → 400 ; panne de base → 500, Brevo réessaie ; un même événeme
 change rien de plus. Une entrée illisible dans un lot est ignorée, le reste du lot s'applique.
 
 Déclaration dans Brevo et variable dans Vercel : gestes de David. L'URL déclarée est
-exactement `https://chiph.re/api/webhooks/brevo`, **sans slash final** : la garde CSRF
+exactement `https://www.chiph.re/api/webhooks/brevo`, **sans slash final** : la garde CSRF
 n'exempte que ce chemin exact (`SERVER_WEBHOOK_PATHS` de `csrfHandle.ts`), toute variante
 répond 403. Changer le secret : nouvelle valeur dans Vercel (redéploiement) puis dans la
 déclaration Brevo ; entre les deux, les appels de Brevo reçoivent 401 et sont rejoués.
