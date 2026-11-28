@@ -38,8 +38,12 @@ export const POUR_AS_TEXT = /\\(?:text|textrm|mathrm|operatorname)\s*\{\s*pour\s
 const POUR_IN_LATEX = /(?<!\\)pour/g;
 const POUR_IN_TEXT = /(?<![A-Za-z\\])pour(?![A-Za-z])/g;
 
-/** Une comparaison, en texte ou en LaTeX : ce qui fait d'une écriture une condition. */
-export const COMPARISON = /[<>≤≥≠⩽⩾]|\\(?:lt|gt|leq?|geq?|leqslant|geqslant|neq?)(?![A-Za-z])/;
+/**
+ * Une comparaison, en texte ou en LaTeX : ce qui fait d'une écriture une
+ * condition. `=` compris : `1 pour x = 0`, un morceau en un point (PR 3 de
+ * `fonctions-par-morceaux`) ; seul ce qui suit « pour » est regardé.
+ */
+export const COMPARISON = /[<>≤≥≠⩽⩾=]|\\(?:lt|gt|leq?|geq?|leqslant|geqslant|neq?)(?![A-Za-z])/;
 
 /** « ou », « et » d'une condition, écrits en mot par MathLive (`\text{ ou }`). */
 export const JOIN_AS_TEXT = /\\(?:text|textrm|mathrm)\s*\{\s*(ou|et)\s*\}/g;
@@ -109,15 +113,36 @@ export function isConditionWritten(written: string): boolean {
 	return !SET_START.test(written) && COMPARISON.test(written);
 }
 
+/** `x = 2` → `2 ≤ x ≤ 2` (aussi `2 = x`) ; toute autre comparaison telle quelle. */
+function pointAsBounds(part: string, letter: string): string {
+	const sides = part.split('=');
+	if (sides.length !== 2 || /[<>≤≥≠⩽⩾!]|\\(?:lt|gt|le|ge|ne)/.test(part)) return part;
+	const [left, right] = sides.map((side) => side.trim());
+	const value = left === letter ? right : right === letter ? left : null;
+	if (value === null || value === '') return part;
+	return `${value} ≤ ${letter} ≤ ${value}`;
+}
+
 /** Le mot qui précède l'écriture rangée, dans le champ de la carte. */
 export function intervalKeyword(written: string): 'sur' | 'pour' {
 	return isConditionWritten(written) ? 'pour' : 'sur';
 }
 
-/** L'écriture lue par `parseStudentDomain` : `ℝ\{1}` collé devient une différence. */
-export function domainText(written: string): string {
+/**
+ * L'écriture lue par `parseStudentDomain` : `ℝ\{1}` collé devient une
+ * différence ; dans une condition, `x = a` devient `a ≤ x ≤ a`, le point que
+ * `parseStudentDomain` ne lit pas en égalité. Il n'est pas élargi exprès : il
+ * corrige aussi les réponses des élèves, où `x = 0` n'est pas un ensemble.
+ *
+ * @param letter - La lettre de la condition (`x` pour une écriture rangée)
+ */
+export function domainText(written: string, letter = 'x'): string {
 	if (isConditionWritten(written)) {
-		return written.replace(JOIN_AS_TEXT, ' $1 ').replace(JOIN_GLUED, ' $1 ');
+		const joined = written.replace(JOIN_AS_TEXT, ' $1 ').replace(JOIN_GLUED, ' $1 ');
+		return joined
+			.split(/(\s+(?:ou|et)\s+)/)
+			.map((part) => pointAsBounds(part, letter))
+			.join('');
 	}
 	return written.replace(GLUED_SETMINUS, '$1 \\ {$2}');
 }
