@@ -1,22 +1,21 @@
 ---
 title: Lot d'outils formes-messages (n° 75 puis 76)
 date: 2026-11-28
-status: n° 75 livré (#3329) ; n° 76 livré (#3337)
+status: clos (n° 75 #3329, n° 76 #3337)
 ---
 
 # Lot `formes-messages` : n° 75 puis n° 76
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, après #3337._
+_Mis à jour le 2026-11-28, après #3337 : chantier clos._
 
-- **État** : lot `formes-messages` fini : n° 75 (#3329) et n° 76 (#3337) mergés.
-- **Prochaine action** : aucune dans ce lot ; à David de dire s'il le clôt (versement du journal
-  dans `docs/archive/wip/`). Fiches à reprendre hors lot : b-04-1, b-10-1, c1-03-1, c1-07-0
-  (n° 75), b-12-1 (n° 76), par une session de modèles.
-- **En attente de David** : clôture du chantier.
-- **Pièges en cours** : message de forme qui dépend de la réponse → `judgeRequiredForm`.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : clos. N° 75 (#3329) et n° 76 (#3337) mergés ; doc durable dans `docs/systeme/questions.md`.
+- **Prochaine action** : aucune ici. Les fiches de modèles qui attendaient ces outils sont reprises
+  par le chantier `fiches-formes-2de` (`docs/wip/fiches-formes-2de-progress.md`).
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Origine
 
@@ -111,3 +110,7 @@ toujours son message (pas de message d'auteur) ; Q5 négatifs hors champ (refus�
 - PR #3337 mergée le 2026-11-28. CI : cliquet rouge (rétrécissement de type perdu en corrigeant
   un mineur de la revue, typecheck non relancé), corrigé ; puis E28 de `lecture-graphique`
   (grapheur, hors PR) rouge une fois, vert à la relance du job.
+
+## Historique
+
+- 2026-11-28 : chantier clos par David (« On va clôturer »), journal archivé.
