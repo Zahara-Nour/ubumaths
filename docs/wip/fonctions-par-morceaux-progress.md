@@ -115,3 +115,57 @@ Suite de `fonctions-domaines` (#3304, #3310) et `fonctions-morceaux` (#3298, `[k
   (`SEQUENCE_PIECES`). Restent : `x = 0` (question à David), `1,2x` ambigu en texte. 7 tests.
 - **Vu à l'écran** (`e2e/verifs/atelier-fonctions-par-morceaux.spec.ts`, Chrome) : carte, images,
   refus Q3, chevauchement sur la carte, Graphe (deux morceaux, saut en 2, sans ronds).
+
+### PR 3 — morceau en un point, ronds du Graphe (phase 0, EN ATTENTE de David)
+
+Worktree `../ubumaths-wt-fonctions-par-morceaux-3`, branche `feat/fonctions-par-morceaux-3`.
+
+**Mesuré le 2026-11-28 (sonde dans Calcul, sur `main`)** :
+
+- `x ≠ a` marche déjà : `h(x) = x^2 pour x ≠ 0, 5 sinon` → h(0) = 5 ; `p(x) = x pour x ≠ 0` →
+  p(0) refusé, ensemble ℝ \ {0}.
+- `x = a` n'est lu nulle part : `sin(x)/x pour x ≠ 0, 1 pour x = 0` est refusé avec un message
+  faux (« Chaque morceau a sa condition après « pour » ») ; `q(x) = 1 pour x = 0` seul est lu
+  comme une équation (« en attente de 4 noms » : p, o, u, r !). Cause : `=` absent de
+  `COMPARISON` (`interval-words.ts`), et `parseStudentDomain` ne lit pas `x = 0`.
+- ⚠️ `parseStudentDomain` (mathAST) sert aussi à corriger les réponses des élèves (domaines) :
+  lire `x = a` DANS l'atelier, ne pas élargir ce lecteur.
+- Graphe : la courbe se trace morceau par morceau (saut visible), sans aucun rond. Géométrie :
+  ronds aux coupures (`analyzeBoundary`, `extractPiecewiseBoundaries`), mais pas de point isolé :
+  un morceau `x = a` n'y donne pas de coupure.
+
+**(a) Calcul et la carte**
+
+- **Nominal** : `f(x) = sin(x)/x pour x ≠ 0, 1 pour x = 0` est accepté. f(0) = 1, f(π) = 0, et
+  l'ensemble est ℝ. Même chose pour `g(x) = (x^2-1)/(x-1) pour x ≠ 1, 2 pour x = 1`, où g(1) = 2.
+  La carte réaffiche ce qui a été tapé.
+- Plusieurs points dans un morceau : `0 pour x = 0 ou x = 1` est accepté. Un point au milieu
+  aussi : `x pour x < 0, 7 pour x = 0, x^2 pour x > 0`. `sinon` après un point aussi :
+  `1 pour x = 0, x sinon`.
+- Point qui suit un curseur : `x^2 pour x ≠ k, 5 pour x = k`. Quand k bouge, le point bouge.
+- **Refus** :
+  - point déjà pris par un autre morceau : `x pour x ≤ 0, 1 pour x = 0` → « Les conditions se
+    chevauchent sur {0} … » (Q1, même message) ;
+  - formule non définie en son point : `1/x pour x = 0` → « 1/x n'est pas défini en 0 » ;
+  - **Q7** : fonction qui n'a QUE des points (`f(x) = 1 pour x = 0` seul) → refus « Une
+    fonction ne se définit pas seulement en des points isolés », comme `[2;2]` aujourd'hui
+    (au lieu de l'équation lue de travers).
+- Rien ne change pour les commandes (Q3 : toujours refusées) ni pour `x ≠ a`.
+
+**(b) Les ronds, dans le Graphe** (règle des manuels, coupure par coupure) :
+
+- **Saut** (`x pour x < 2, x^2 pour x ≥ 2`) : chaque bout reçoit un rond, plein si sa
+  condition prend 2 (≤, ≥), vide sinon. Ici : vide en (2 ; 2), plein en (2 ; 4).
+- **Trou bouché ailleurs** (`(x^2-1)/(x-1) pour x ≠ 1, 5 pour x = 1`) : rond vide en (1 ; 2) sur
+  la courbe, point plein isolé en (1 ; 5).
+- **Trou bouché au même endroit** (`sin(x)/x pour x ≠ 0, 1 pour x = 0`, ou g(1) = 2) : voir Q5.
+- **Trou jamais bouché** (`x pour x ≠ 0`) : rond vide, comme aujourd'hui (ensemble choisi).
+- **Point sans courbe autour** (`1/x pour x ≠ 0, 0 pour x = 0`) : point plein seul en (0 ; 0).
+- Coupure ou point qui suit un curseur : les ronds suivent.
+- **Q5** : à une coupure SANS saut, où la valeur est bien prise (`x pour x < 2, 2 pour x ≥ 2`,
+  ou `sin(x)/x` bouchée par 1), faut-il un rond plein ou rien du tout ? La Géométrie met
+  aujourd'hui un rond plein. Recommandation : **un rond plein, comme la Géométrie** (il dit
+  « la valeur est prise ici », et les deux onglets s'accordent sans retoucher geometry-core).
+- **Q6** : la Géométrie reçoit-elle aussi le point isolé et le rond vide d'un trou bouché
+  ailleurs ? Recommandation : **oui**, sinon les deux onglets se contredisent sur la même
+  fonction (changement dans `svg-primitives.ts`, `geometry-expert`).
