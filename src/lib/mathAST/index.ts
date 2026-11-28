@@ -465,6 +465,8 @@ export type { EvalBindings, EvalOptions, EvalResult } from './eval';
 export { getVariables, hasVariable, hasAllBindings, getMissingBindings } from './eval';
 export { extractPiecewiseBoundaries } from './piecewise/boundaries';
 export type { PiecewiseBoundary } from './piecewise/boundaries';
+export { avoidingCuts, CUT_PROBE, cutMarkers, extractPiecewiseCuts } from './piecewise/cut-markers';
+export type { CutMarker, CutMarkers } from './piecewise/cut-markers';
 
 // Function bindings for generic functions (f, g, h)
 export type { FunctionDefinition, FunctionBindings } from './eval';

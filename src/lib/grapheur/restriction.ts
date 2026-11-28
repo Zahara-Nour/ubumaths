@@ -13,6 +13,8 @@
  * @module grapheur/restriction
  */
 
+import type { MathNode } from '#lib/mathAST/types.ts';
+import { CUT_PROBE, cutMarkers, extractPiecewiseCuts, isPiecewise } from '#lib/mathAST/index.ts';
 import type { FunctionAnalysis, Viewport } from './types';
 
 // =============================================================================
@@ -118,6 +120,82 @@ export function endpointMarkers(
 		else if (closed) markers[twin] = { x, y, filled: true };
 	}
 	return markers;
+}
+
+// =============================================================================
+// Fonction par morceaux (chantier `fonctions-par-morceaux`, PR 3)
+// =============================================================================
+
+/**
+ * L'écart laissé de part et d'autre d'une coupure, relatif à max(1, |a|) : le
+ * tracé ne la touche pas, et pas plus près que les sondes des ronds (en 10⁻⁹,
+ * `(1 − cos x)/x²` valait 0 en flottants : une pointe).
+ */
+const CUT_GAP = CUT_PROBE;
+
+/**
+ * Les fenêtres à échantillonner, coupées à chaque coupure d'une fonction par
+ * morceaux (`extractPiecewiseCuts`), un écart minuscule de chaque côté : le
+ * tracé ne prend jamais la valeur pile à la coupure — un point isolé
+ * (`5 pour x = 1`) y ferait une pointe ; c'est son rond qui le montre.
+ */
+export function cutViewports(viewports: readonly Viewport[], cuts: readonly number[]): Viewport[] {
+	let parts = [...viewports];
+	for (const cut of cuts) {
+		const gap = Math.max(CUT_GAP, Math.abs(cut) * CUT_GAP);
+		parts = parts.flatMap((part) =>
+			cut > part.xMin && cut < part.xMax
+				? [
+						{ ...part, xMax: cut - gap },
+						{ ...part, xMin: cut + gap }
+					]
+				: [part]
+		);
+	}
+	return parts;
+}
+
+/**
+ * Les ronds des coupures `cuts` d'une fonction par morceaux, dans la fenêtre :
+ * plein là où la valeur est prise, vide sinon, point plein isolé — la règle de
+ * la Géométrie (`cutMarkers`). Les coupures viennent de `piecewiseCutsOf`,
+ * calculées une fois par expression par l'appelant.
+ */
+export function piecewiseMarkers(
+	cuts: readonly number[],
+	evaluator: (x: number) => number | null,
+	viewport: Viewport
+): EndpointMarker[] {
+	return cuts
+		.filter((cut) => cut >= viewport.xMin && cut <= viewport.xMax)
+		.flatMap((cut) => cutMarkers(cut, evaluator).markers)
+		.filter((m) => m.y >= viewport.yMin && m.y <= viewport.yMax);
+}
+
+/**
+ * Tous les ronds d'une courbe : bornes de l'ensemble choisi (`endpointMarkers`)
+ * et coupures d'une fonction par morceaux (`piecewiseMarkers`). Une borne qui
+ * est aussi une coupure (l'ensemble d'une fonction par morceaux vient de ses
+ * conditions) ne garde que les ronds de la coupure : jamais deux ronds au même
+ * endroit, et la valeur décide.
+ */
+export function curveMarkers(
+	restriction: Restriction | undefined,
+	cuts: readonly number[],
+	evaluator: (x: number) => number | null,
+	viewport: Viewport
+): EndpointMarker[] {
+	const onCut = (x: number) =>
+		cuts.some((cut) => Math.abs(cut - x) <= Math.max(CUT_GAP, Math.abs(cut) * CUT_GAP));
+	return [
+		...endpointMarkers(restriction, evaluator, viewport).filter((m) => !onCut(m.x)),
+		...piecewiseMarkers(cuts, evaluator, viewport)
+	];
+}
+
+/** Les coupures d'une fonction par morceaux (vide pour une autre expression). */
+export function piecewiseCutsOf(ast: MathNode): number[] {
+	return isPiecewise(ast) ? extractPiecewiseCuts(ast) : [];
 }
 
 // =============================================================================

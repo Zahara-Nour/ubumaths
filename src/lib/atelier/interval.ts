@@ -113,6 +113,10 @@ export const UNREADABLE_INTERVAL =
 
 export const ONLY_FUNCTIONS = 'Seule une fonction se définit sur un intervalle.';
 
+/** Q7 (PR 3) : `f(x) = 1 pour x = 0`, une fonction faite seulement de points. */
+export const POINTS_ONLY =
+	'Une fonction ne se définit pas seulement en des points isolés : ajoute un morceau sur un intervalle, ou « sinon ».';
+
 /**
  * Un appel `f(…)` sans parenthèse dans l'argument — la forme de `TERM`
  * (`calcul.ts`) —, dérivée comprise (`f'(5)`, `f′(5)` : f′ hérite de
@@ -156,7 +160,7 @@ export function intervalNamesOf(written: string, letter: string = INTERNAL_LETTE
 		for (const name of found) if (!names.includes(name)) names.push(name);
 		return substitute(indexed, Object.fromEntries(found.map((name) => [name, number('1')])));
 	};
-	const read = parseStudentDomain(domainText(written), letter, { bound: collect });
+	const read = parseStudentDomain(domainText(written, letter), letter, { bound: collect });
 	if (!read.success) return [];
 	return names.filter((name) => name !== letter && name !== INTERNAL_LETTER);
 }
@@ -183,11 +187,17 @@ export function renamedInInterval(
 	return intervalNamesOf(renamed, letter).includes(to) ? renamed : written;
 }
 
-/** Lire l'ensemble écrit après « sur », bornes à paramètre remplacées par `values`. */
+/**
+ * Lire l'ensemble écrit après « sur », bornes à paramètre remplacées par `values`.
+ *
+ * @param points - Accepter un ensemble fait de points (`x = 0`) : la condition
+ *   d'un morceau, que les autres morceaux complètent (`checkPieces`)
+ */
 export function readInterval(
 	written: string,
 	letter: string = INTERNAL_LETTER,
-	values?: IntervalValues
+	values?: IntervalValues,
+	points = false
 ): ReadInterval {
 	const condition = isConditionWritten(written);
 	const unreadable = condition ? UNREADABLE_CONDITION : UNREADABLE_INTERVAL;
@@ -199,14 +209,19 @@ export function readInterval(
 			? undefined
 			: (node: MathNode) =>
 					substitute(withIndexedNames(node, undefined), Object.fromEntries(values));
-	const read = parseStudentDomain(domainText(written), letter, bound && { bound });
+	const read = parseStudentDomain(domainText(written, letter), letter, bound && { bound });
 	if (!read.success) return { ok: false, message: unreadable };
 	const domain = read.domain;
 	if (isUniversal(domain)) return { ok: true, domain: null };
-	if (isEmpty(domain)) return { ok: false, message: "L'intervalle est vide." };
-	const points = isolatedPoints(domain);
-	if (points === 1) return { ok: false, message: "L'intervalle est réduit à un point." };
-	if (points > 1) return { ok: false, message: "L'ensemble est réduit à des points isolés." };
+	// `x ≠ 1 et x = 1` se lit {1} \ {1} : vide une fois les points exclus développés
+	if (isEmpty(expandExcludedPoints(domain))) {
+		return { ok: false, message: "L'intervalle est vide." };
+	}
+	if (points) return { ok: true, domain };
+	const isolated = isolatedPoints(domain);
+	if (isolated > 0 && condition) return { ok: false, message: POINTS_ONLY };
+	if (isolated === 1) return { ok: false, message: "L'intervalle est réduit à un point." };
+	if (isolated > 1) return { ok: false, message: "L'ensemble est réduit à des points isolés." };
 	return { ok: true, domain };
 }
 
@@ -291,6 +306,10 @@ function formulaOutside(
 
 	const shown = letter === INTERNAL_LETTER ? ast : renameVariableIn(ast, INTERNAL_LETTER, letter);
 	const point = faultyPoint(outside);
+	// Un morceau en un point (`1/x pour x = 0`) : « n'est pas défini en 0 »
+	if (isolatedPoints(domain) > 0 && point !== null) {
+		return `${toCustom(shown)} n'est pas défini en ${point}.`;
+	}
 	return `${toCustom(shown)} n'est pas défini sur tout ${intervalText(domain)}${point === null ? '' : ` (pas en ${point})`}.`;
 }
 
@@ -337,7 +356,7 @@ function checkReadPieces(
 
 	const domains: Domain[] = [];
 	for (const piece of pieces.pieces) {
-		const read = readInterval(piece.condition, INTERNAL_LETTER, values);
+		const read = readInterval(piece.condition, INTERNAL_LETTER, values, true);
 		if (!read.ok) return read;
 		const domain = read.domain ?? UNIVERSAL_DOMAIN;
 		for (const other of domains) {
@@ -350,6 +369,7 @@ function checkReadPieces(
 	}
 	const covered = domains.reduce(union);
 	if (pieces.otherwise === null) {
+		if (isolatedPoints(covered) > 0) return { ok: false, message: POINTS_ONLY };
 		return { ok: true, domain: isUniversal(covered) ? null : covered };
 	}
 	const rest = complement(expandExcludedPoints(covered));

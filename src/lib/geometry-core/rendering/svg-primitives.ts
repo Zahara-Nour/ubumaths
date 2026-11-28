@@ -1459,8 +1459,7 @@ import type { Viewport, SampledCurve, Point } from '../viewport/types';
 import { sampleWithDerivative } from '../viewport/sampler';
 import { curveToSVGPath } from '../rendering/bezier';
 import { marchingSquares } from './marching-squares';
-import { isPiecewise, extractPiecewiseBoundaries } from '#lib/mathAST/index.ts';
-import type { PiecewiseBoundary } from '#lib/mathAST/index.ts';
+import { avoidingCuts, cutMarkers, extractPiecewiseCuts, isPiecewise } from '#lib/mathAST/index.ts';
 
 /** Number of sample points for function curve rendering. */
 const FUNCTION_SAMPLE_POINTS = 300;
@@ -1552,43 +1551,44 @@ export function functionToSVG(
 		return Number.isFinite(d) ? d : null;
 	};
 
+	// Une fonction par morceaux : ses coupures (`x < 2`, `x = 0`, `x ≠ 1`, un
+	// curseur compris), lues sur l'arbre. Le tracé ne passe jamais par la valeur
+	// pile à une coupure (un point isolé ferait une pointe) ; il se coupe où la
+	// courbe saute ; chaque coupure reçoit ses ronds, plein là où la valeur est
+	// prise, vide sinon, point plein isolé (`cutMarkers`, règle commune avec le
+	// Graphe — chantier `fonctions-par-morceaux`, PR 3).
+	const piecewiseFn = isPiecewise(fn.expression);
+	const cuts = piecewiseFn
+		? extractPiecewiseCuts(fn.expression, scalarBindings).filter(
+				(c) => c > viewport.xMin && c < viewport.xMax
+			)
+		: [];
+	const sampled = avoidingCuts(evaluator, cuts);
+
 	// Adaptive sampling with derivative (over the clamped viewport).
-	let curve = sampleWithDerivative(
-		evaluator,
-		derivativeEvaluator,
-		viewport,
-		FUNCTION_SAMPLE_POINTS
-	);
+	let curve = sampleWithDerivative(sampled, derivativeEvaluator, viewport, FUNCTION_SAMPLE_POINTS);
 	if (curve.points.length === 0) return null;
 
-	// For piecewise expressions, extract numeric boundaries symbolically from
-	// the AST (precise positions where branches switch) and use them to:
-	//   1. Insert path discontinuities at those exact x values (so the SVG
-	//      path splits cleanly without bridging vertical segments).
-	//   2. Emit open/closed circle markers on each side of each rupture
-	//      according to the `<` vs `≤` semantics of the conditions.
-	// Symbolic / variable boundaries (e.g., `x < a` with a as a slider) are
-	// silently skipped by the analyzer; the legacy step-jump heuristic remains
-	// as a fallback to catch those cases.
 	const internalMarkers: FunctionEndpointMarker[] = [];
-	if (isPiecewise(fn.expression)) {
-		const symbolicBoundaries = extractPiecewiseBoundaries(fn.expression, scalarBindings).filter(
-			(b) => b.x > viewport.xMin && b.x < viewport.xMax
-		);
-
-		const viewportHeight = viewport.yMax - viewport.yMin;
+	if (piecewiseFn) {
+		const isInViewport = (y: number): boolean => y >= bottomRight.y && y <= topLeft.y;
 		const splitIndices: number[] = [];
-
-		for (const b of symbolicBoundaries) {
-			const result = analyzeBoundary(b, evaluator, transformer, viewportHeight, {
-				topLeft,
-				bottomRight
-			});
-			if (result.splitIndex !== null) {
-				const idx = findSampleIndexAtX(curve, b.x);
+		for (const cut of cuts) {
+			const result = cutMarkers(cut, evaluator);
+			if (result.jump) {
+				const idx = findSampleIndexAtX(curve, cut);
 				if (idx > 0 && idx < curve.points.length) splitIndices.push(idx);
 			}
-			internalMarkers.push(...result.markers);
+			for (const marker of result.markers) {
+				if (!isInViewport(marker.y)) continue;
+				const p = transformer.mathToSvg(marker.x, marker.y);
+				internalMarkers.push({
+					cx: p.x,
+					cy: p.y,
+					r: ENDPOINT_MARKER_RADIUS,
+					bracketType: marker.filled ? 'closed' : 'open'
+				});
+			}
 		}
 
 		if (splitIndices.length > 0) {
@@ -1599,9 +1599,8 @@ export function functionToSVG(
 			};
 		}
 
-		// Fallback: any jump still missed by the symbolic analyzer (e.g.,
-		// a piecewise with a variable slider as boundary) gets caught by the
-		// heuristic 5%-of-viewport-height detector.
+		// Fallback: any jump still missed (a bound that is not a plain number,
+		// `x < 2a`) gets caught by the 5%-of-viewport-height detector.
 		curve = augmentPiecewiseDiscontinuities(curve, viewport);
 	}
 
@@ -1663,92 +1662,6 @@ function findSampleIndexAtX(curve: SampledCurve, targetX: number): number {
 	let i = 0;
 	while (i < curve.points.length && curve.points[i].x < targetX) i++;
 	return i;
-}
-
-/**
- * Decide what to do at one piecewise boundary: whether to split the SVG path
- * (true jump) and which endpoint markers to emit.
- *
- * Three cases per boundary:
- *
- * 1. **Continuous junction** (lim_left ≈ lim_right): no split; emit a SINGLE
- *    marker at the common y value. Closed circle if at least one side is closed
- *    (the point belongs to the function), open otherwise (point excluded).
- *    Examples: |x| at 0 (continuous + corner), step on a constant plateau.
- *
- * 2. **Step jump** (|lim_left − lim_right| significant): split the path; emit
- *    TWO markers, one on each side, each closed/open per its own bracket type.
- *    Example: sign(x) at 0 — open at (0, -1), open at (0, +1).
- *
- * 3. **Evaluation failure** on either side: skip silently (fall back to the
- *    heuristic detector or no marker).
- */
-function analyzeBoundary(
-	b: PiecewiseBoundary,
-	evaluator: (x: number) => number | null,
-	transformer: CoordinateTransformer,
-	viewportHeight: number,
-	visible: { topLeft: { x: number; y: number }; bottomRight: { x: number; y: number } }
-): { splitIndex: 'split' | null; markers: FunctionEndpointMarker[] } {
-	// Probe slightly to each side — large enough to escape floating-point noise
-	// at the boundary, small enough to land inside the side branch.
-	const eps = Math.max(1e-9, Math.abs(b.x) * 1e-12);
-	const yLeft = evaluator(b.x - eps);
-	const yRight = evaluator(b.x + eps);
-
-	if (yLeft === null && yRight === null) return { splitIndex: null, markers: [] };
-
-	const jumpThreshold = PIECEWISE_STEP_JUMP_RATIO * viewportHeight;
-	const dy =
-		yLeft !== null && yRight !== null && Number.isFinite(yLeft) && Number.isFinite(yRight)
-			? Math.abs(yLeft - yRight)
-			: Infinity;
-
-	const isInViewport = (y: number): boolean => y >= visible.bottomRight.y && y <= visible.topLeft.y;
-
-	if (dy > jumpThreshold) {
-		// Step jump: split the path and emit one marker per side.
-		const markers: FunctionEndpointMarker[] = [];
-		if (yLeft !== null && Number.isFinite(yLeft) && isInViewport(yLeft)) {
-			const p = transformer.mathToSvg(b.x, yLeft);
-			markers.push({
-				cx: p.x,
-				cy: p.y,
-				r: ENDPOINT_MARKER_RADIUS,
-				bracketType: b.leftClosed ? 'closed' : 'open'
-			});
-		}
-		if (yRight !== null && Number.isFinite(yRight) && isInViewport(yRight)) {
-			const p = transformer.mathToSvg(b.x, yRight);
-			markers.push({
-				cx: p.x,
-				cy: p.y,
-				r: ENDPOINT_MARKER_RADIUS,
-				bracketType: b.rightClosed ? 'closed' : 'open'
-			});
-		}
-		return { splitIndex: 'split', markers };
-	}
-
-	// Continuous junction (or single side defined): one shared marker.
-	const yShared = yLeft !== null && Number.isFinite(yLeft) ? yLeft : yRight;
-	if (yShared === null || !Number.isFinite(yShared) || !isInViewport(yShared)) {
-		return { splitIndex: null, markers: [] };
-	}
-	// Closed if the point belongs to at least one branch (≤/≥ on either side).
-	const pointBelongs = b.leftClosed || b.rightClosed;
-	const p = transformer.mathToSvg(b.x, yShared);
-	return {
-		splitIndex: null,
-		markers: [
-			{
-				cx: p.x,
-				cy: p.y,
-				r: ENDPOINT_MARKER_RADIUS,
-				bracketType: pointBelongs ? 'closed' : 'open'
-			}
-		]
-	};
 }
 
 /**

@@ -64,6 +64,7 @@ import {
 } from '#lib/mathAST/index.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { isZeroExpression } from '#lib/mathAST/normal/index.ts';
+import { isPiecewise } from '#lib/mathAST/guards.ts';
 import { Figure } from '#lib/geometry-core/graph/figure.ts';
 import type {
 	CurveParameter,
@@ -955,7 +956,11 @@ function posePlottedFunction(
 	const dependencies = sliderIds(parametersOf([expression], sliders));
 	const label = displayName(wanted.name);
 	const equation = `y = ${displayName(wanted.name)}(x)`;
-	const pieces = wanted.pieces ?? [null];
+	// Une fonction par morceaux : UNE courbe, jamais coupée par son ensemble — ses
+	// trous et ses points isolés sont les ronds de ses coupures (`cutMarkers`) ;
+	// rognée morceau par morceau, elle perdait les ronds des bords et le point
+	// `5 pour x = 1` (revue de la PR 3 de `fonctions-par-morceaux`)
+	const pieces = isPiecewise(expression) ? [null] : (wanted.pieces ?? [null]);
 	const ids: string[] = [];
 	for (const piece of pieces) {
 		const id = figure.createFunction(

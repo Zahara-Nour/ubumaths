@@ -65,3 +65,65 @@ test('Graphe : la courbe se trace', async ({ page }) => {
 	await expect.poll(() => curves.first().getAttribute('d')).not.toBe('');
 	await page.screenshot({ path: test.info().outputPath('graphe-morceaux.png'), fullPage: false });
 });
+
+// =============================================================================
+// PR 3 : morceau en un point, ronds des coupures (phase 0 du 2026-11-28)
+// =============================================================================
+
+test('Calcul : un morceau en un point, sin(x)/x bouchée par 1', async ({ page }) => {
+	expect((await calc(page, 'f(x) = sin(x)/x pour x ≠ 0, 1 pour x = 0')).refused).toBe(false);
+	const f = await card(page, 'f');
+	expect(f.message).toBeNull();
+	expect(f.latex ?? '').toContain('pour');
+	expect((await calc(page, 'f(0)')).refused).toBe(false);
+	// Q7 : une fonction faite seulement d'un point, refusée
+	expect((await calc(page, 'q(x) = 1 pour x = 0')).refused).toBe(true);
+	await page.screenshot({ path: test.info().outputPath('calcul-point.png'), fullPage: false });
+});
+
+test('la carte : un point tapé dans le champ', async ({ page }) => {
+	await calc(page, 'g(x) = x');
+	// MathLive ouvre une fraction sur « / » : une formule sans fraction
+	await retypeCard(page, 'g', 'x+1 pour x!=1,5 pour x=1');
+	await page.keyboard.press('Enter');
+	await expect.poll(async () => (await card(page, 'g')).message).toBeNull();
+	expect((await calc(page, 'g(1)')).refused).toBe(false);
+	await page.screenshot({ path: test.info().outputPath('carte-point.png'), fullPage: false });
+});
+
+/** Le Graphe de `definition` : le nombre de ronds pleins et vides. */
+async function graphMarkers(
+	page: import('@playwright/test').Page,
+	definition: string,
+	shot: string
+): Promise<{ filled: number; open: number }> {
+	expect((await calc(page, definition)).refused).toBe(false);
+	await setConsole(page, false);
+	await openView(page, 'Graphe');
+	await expect
+		.poll(() => page.locator('path.function-curve').first().getAttribute('d'))
+		.not.toBe('');
+	await page.screenshot({ path: test.info().outputPath(shot), fullPage: false });
+	return {
+		filled: await page.locator('circle.endpoint-closed').count(),
+		open: await page.locator('circle.endpoint-open').count()
+	};
+}
+
+test('Graphe : saut, un rond vide et un rond plein', async ({ page }) => {
+	expect(
+		await graphMarkers(page, 'f(x) = x pour x < 2, x^2 pour x ≥ 2', 'graphe-saut.png')
+	).toEqual({ filled: 1, open: 1 });
+});
+
+test('Graphe : trou bouché ailleurs, rond vide et point isolé', async ({ page }) => {
+	expect(
+		await graphMarkers(page, 'g(x) = (x^2-1)/(x-1) pour x ≠ 1, 5 pour x = 1', 'graphe-point.png')
+	).toEqual({ filled: 1, open: 1 });
+});
+
+test('Graphe : trou bouché au même endroit, un rond plein (Q5)', async ({ page }) => {
+	expect(
+		await graphMarkers(page, 'f(x) = sin(x)/x pour x ≠ 0, 1 pour x = 0', 'graphe-sinc.png')
+	).toEqual({ filled: 1, open: 0 });
+});
