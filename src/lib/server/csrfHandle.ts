@@ -3,6 +3,16 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { dev } from '$app/env';
 
 /**
+ * Webhooks appelés de serveur à serveur, donc sans `Origin`. Chacun s'authentifie
+ * par un secret d'en-tête et ne lit aucun cookie : un navigateur ne peut pas le
+ * déclencher à la place d'un utilisateur. Chemins exacts seulement.
+ */
+const SERVER_WEBHOOK_PATHS = new Set([
+	// Retours de Brevo après l'envoi (écart L78), `Bearer BREVO_WEBHOOK_SECRET`
+	'/api/webhooks/brevo'
+]);
+
+/**
  * CSRF Protection Handle
  * Validates origin header for all state-changing requests (POST, PUT, DELETE, PATCH)
  *
@@ -28,6 +38,10 @@ export const csrfHandle: Handle = async ({ event, resolve }) => {
 		// These are safe as they don't come from a browser (no CSRF risk)
 		// Allow if BOTH are missing (indicates internal SvelteKit fetch)
 		if (!origin && !host) {
+			return resolve(event);
+		}
+
+		if (!origin && SERVER_WEBHOOK_PATHS.has(new URL(event.request.url).pathname)) {
 			return resolve(event);
 		}
 

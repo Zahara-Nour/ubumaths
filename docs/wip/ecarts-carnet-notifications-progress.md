@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, après #3333._
+_Mis à jour le 2026-11-28, L78 codé (PR à ouvrir)._
 
-- **État** : #3333 mergée ; sa migration est déjà jouée en prod (par le `db:migrate` d'une autre session, vu par `migration list --linked`). Reste L78 : phase 0 écrite ci-dessous (§ L78 — phase 0), rien de codé.
-- **Prochaine action** : réponses de David aux questions Q1–Q4 de la phase 0 de L78, puis tests rouges → route webhook → PR.
-- **En attente de David** : Q1–Q4 de la phase 0 de L78.
-- **Pièges en cours** : `add_warning` sans appelant : sa suppression est une décision à part. Les courriels Brevo de tout le site passent par le même webhook : n'agir que sur les adresses de parents.
+- **État** : migration de #3333 déjà en prod. L78 codé sur la branche : webhook `POST /api/webhooks/brevo` (`src/lib/server/carnet/rejets.ts`), exemption CSRF du chemin exact, tests unitaires + intégration verts, essai curl sur serveur de dev vert. Registre : V107, L78–L83 barrés.
+- **Prochaine action** : revues `code-reviewer` + `security-auditor`, `types:cliquet`, PR, `pr:merger` ; après merge : lot `carnet-notifications` noté « fait » dans `docs/wip/ecarts-lots.md`, journal archivé.
+- **En attente de David** : après le merge, déclarer le webhook dans Brevo (événements « Hard bounce », « Invalid email », « Spam » ; URL `https://chiph.re/api/webhooks/brevo` ; en-tête `Authorization: Bearer <secret>`) et mettre `BREVO_WEBHOOK_SECRET` (≥ 32 caractères) dans Vercel.
+- **Pièges en cours** : `add_warning` sans appelant : sa suppression est une décision à part. Le webhook reçoit les événements de tout le site : n'agir que sur les adresses de parents (fait par l'empreinte).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-carnet-notifications` · `fix/ecarts-carnet-notifications-brevo`.
 
 ## Écarts du lot
@@ -54,5 +54,7 @@ Questions :
 - **Q2** — un parent qui clique « c'est du spam » (`spam`) : on arrête ses courriels comme « Ne plus recevoir » (`emails_stopped_at`) ? Reco : oui.
 - **Q3** — secret : Brevo l'envoie dans un en-tête que l'on choisit à la déclaration du webhook (`Authorization: Bearer …`), variable `BREVO_WEBHOOK_SECRET` dans Vercel. Reco : oui.
 - **Q4** — le lien actif du parent dont l'adresse est rejetée : on le laisse (il marche toujours s'il l'a gardé) ? Reco : on le laisse.
+
+Réponse de David (2026-11-28) : « Je te suis » → Q1–Q4 selon les recommandations.
 
 Gestes de David après le merge : déclarer le webhook dans Brevo (adresse + en-tête), mettre `BREVO_WEBHOOK_SECRET` dans Vercel.
