@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, après #3333._
+_Mis à jour le 2026-11-28, L78 codé (PR à ouvrir)._
 
-- **État** : #3333 mergée (V107, L79, L80, L81, L82, L83). Migration `20261128163026_avertissement_adhesion_active_compteur_lien_parent.sql` sur `main`, **pas encore jouée en prod**. Reste L78. Worktree et branche retirés.
-- **Prochaine action** : (1) avec le « oui » de David : `pnpm exec supabase migration list --linked` (une seule en attente, la nôtre, sinon stop) puis `pnpm db:migrate` depuis le dépôt principal ; (2) L78 en PR 2 : nouveau worktree `../ubumaths-wt-ecarts-carnet-notifications` depuis `origin/main`, phase 0 du webhook Brevo (adresse invalide → statut `invalid`, ce que voit le prof ; l'écran sait déjà l'afficher), gestes de David : déclarer l'adresse dans Brevo, secret dans Vercel.
-- **En attente de David** : « oui » explicite à la question d'accès (personne ne lit rien de plus ; le prof perd l'avertissement hors adhésion active et la notification nominative à un élève parti ; élève archivé refusé).
-- **Pièges en cours** : la migration est mergée : le `db:migrate` d'une autre session la jouerait aussi. `add_warning` sans appelant : sa suppression est une décision à part. L'empreinte de la policy des notifications est figée dans `tests/integration/anon-preparation.test.ts`.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : migration de #3333 déjà en prod. L78 codé sur la branche : webhook `POST /api/webhooks/brevo` (`src/lib/server/carnet/rejets.ts`), exemption CSRF du chemin exact, tests unitaires + intégration verts, essai curl sur serveur de dev vert. Registre : V107, L78–L83 barrés.
+- **Prochaine action** : revues faites (aucun bloquant, corrections appliquées), PR, `pr:merger` ; après merge : lot `carnet-notifications` noté « fait » dans `docs/wip/ecarts-lots.md`, journal archivé.
+- **En attente de David** : après le merge, déclarer le webhook dans Brevo (événements « Hard bounce », « Invalid email », « Spam » ; URL `https://chiph.re/api/webhooks/brevo` ; en-tête `Authorization: Bearer <secret>`) et mettre `BREVO_WEBHOOK_SECRET` (≥ 32 caractères) dans Vercel.
+- **Pièges en cours** : `add_warning` sans appelant : sa suppression est une décision à part. Le webhook reçoit les événements de tout le site : n'agir que sur les adresses de parents (fait par l'empreinte).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-carnet-notifications` · `fix/ecarts-carnet-notifications-brevo`.
 
 ## Écarts du lot
 
@@ -32,6 +32,30 @@ _Mis à jour le 2026-11-28, après #3333._
 
 - 2026-11-28 : lot pris, chantier ouvert.
 - 2026-11-28 : #3333 mergée (empreinte de la policy des notifications mise à jour dans `anon-preparation.test.ts` après la première CI).
+- 2026-11-28 : L78 codé ; code-reviewer (lot tolérant aux entrées illisibles, journal du 500) et security-auditor (aucun bloquant ; URL exacte et rotation du secret documentées).
 - 2026-11-28 : audit de sécurité : preuves de `add_warnings_bulk`, de l'insertion directe et de l'élève archivé ajoutées ; policy des notifications (L83) dans la migration.
 - 2026-11-28 : migration L82 + L79 écrite, preuves vertes ; revue de code sans bloquant.
 - 2026-11-28 : V107 (phase 0 validée), L83, L80, L81 corrigés ; L82, L79 attendent la question d'accès ; L78 = webhook Brevo.
+
+## L78 — phase 0 (2026-11-28)
+
+Aujourd'hui : Brevo accepte le courriel, puis la boîte du parent n'existe plus (« rejet définitif »). Personne ne le sait : l'adresse reste « confirmée », les courriels suivants partent dans le vide, le prof croit le parent prévenu.
+
+Comportements proposés :
+
+- **Nominal** : Brevo appelle `POST /api/webhooks/brevo` avec un événement de rejet définitif pour `parent@exemple.test`. Toutes les adresses de parents qui ont cette empreinte (un parent de deux élèves = deux lignes), en attente ou confirmées, passent `invalid`. Le prof lit sur la page du carnet « Adresse rejetée par la messagerie » (déjà affiché) ; la place est libérée (2 adresses actives au plus) ; il peut la ressaisir (remise en attente, déjà codé) ou en saisir une autre.
+- **Limite** : adresse inconnue (courriel d'inscription, d'un prof…) → réponse 200, rien ne change. Adresse déjà retirée, refusée ou invalide → rien ne change. Même événement reçu deux fois → même résultat.
+- **Erreur** : secret absent ou faux → 401, rien ne change. Corps illisible → 400. Panne de base → 500 (Brevo réessaie).
+- **Données** : l'adresse reçue n'est ni stockée ni journalisée ; seule son empreinte sert à chercher.
+- **Accès** : aucune migration (le statut `invalid` existe déjà, écriture par le service role). Personne ne lit rien de plus ; un inconnu sans le secret ne peut rien marquer.
+
+Questions :
+
+- **Q1** — quels événements rendent l'adresse invalide ? Reco : `hard_bounce` (boîte inexistante) et `invalid_email` seulement ; pas `soft_bounce` (boîte pleine, passager).
+- **Q2** — un parent qui clique « c'est du spam » (`spam`) : on arrête ses courriels comme « Ne plus recevoir » (`emails_stopped_at`) ? Reco : oui.
+- **Q3** — secret : Brevo l'envoie dans un en-tête que l'on choisit à la déclaration du webhook (`Authorization: Bearer …`), variable `BREVO_WEBHOOK_SECRET` dans Vercel. Reco : oui.
+- **Q4** — le lien actif du parent dont l'adresse est rejetée : on le laisse (il marche toujours s'il l'a gardé) ? Reco : on le laisse.
+
+Réponse de David (2026-11-28) : « Je te suis » → Q1–Q4 selon les recommandations.
+
+Gestes de David après le merge : déclarer le webhook dans Brevo (adresse + en-tête), mettre `BREVO_WEBHOOK_SECRET` dans Vercel.

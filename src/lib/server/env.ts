@@ -141,6 +141,11 @@ const envSchema = z
 		// le seul secret que reçoit le workflow GitHub `web-vitals.yml`.
 		WEB_VITALS_RELEVE_TOKEN: releveTokenEnvSchema,
 
+		// Webhook de Brevo (POST /api/webhooks/brevo, écart L78) : secret posé dans
+		// l'en-tête `Authorization` à la déclaration du webhook. Même règle que le jeton
+		// du relevé : mal saisi = absent (la route répond 503), le site démarre.
+		BREVO_WEBHOOK_SECRET: releveTokenEnvSchema,
+
 		// ====================================================================
 		// File Uploads Configuration
 		// ====================================================================

@@ -8,6 +8,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/classes/[classId]/carnet/**'
   - src/lib/email-templates/carnet.ts
   - 'src/routes/api/cron/carnet-de-liaison/**'
+  - 'src/routes/api/webhooks/brevo/**'
 ---
 
 # Carnet de liaison
@@ -106,6 +107,36 @@ précédente. Tranché par David le 2026-11-16 : accepté, pas de changement de 
 Les échecs de Brevo sont journalisés par message et code seulement : l'objet d'erreur garde
 le corps du courriel, donc les liens à jeton.
 
+### Les retours de Brevo après l'envoi
+
+Brevo accepte un courriel, puis apprend parfois que la boîte n'existe pas. Il appelle alors
+`POST /api/webhooks/brevo` (`src/lib/server/carnet/rejets.ts`, écart L78), avec
+`Authorization: Bearer <BREVO_WEBHOOK_SECRET>` posé à la déclaration du webhook ; sans la
+variable, la route est fermée (503). Décisions du 2026-11-28 :
+
+- **Rejet définitif** (`hard_bounce`, `invalid_email`) : toutes les adresses de parents de cette
+  empreinte, en attente ou confirmées (un parent de deux élèves = deux lignes), passent
+  `invalid`. Le professeur lit « Adresse rejetée par la messagerie » ; la place se libère
+  (deux adresses actives au plus) ; il peut la ressaisir (remise en attente) ou en saisir une
+  autre. Le lien actif du parent reste valable.
+- **Signalement en spam** (`spam`) : comme « Ne plus recevoir » (`emails_stopped_at`), adresses
+  confirmées seulement.
+- **Tout le reste** (boîte pleine, livraison, ouverture…) et toute adresse qui n'est pas celle
+  d'un parent (courriels d'inscription, de professeurs : le webhook couvre tout le site) :
+  rien.
+
+L'adresse reçue n'est ni stockée ni journalisée : seule son empreinte sert à chercher. Corps
+mal formé → 400 ; panne de base → 500, Brevo réessaie ; un même événement reçu deux fois ne
+change rien de plus. Une entrée illisible dans un lot est ignorée, le reste du lot s'applique.
+
+Déclaration dans Brevo et variable dans Vercel : gestes de David. L'URL déclarée est
+exactement `https://chiph.re/api/webhooks/brevo`, **sans slash final** : la garde CSRF
+n'exempte que ce chemin exact (`SERVER_WEBHOOK_PATHS` de `csrfHandle.ts`), toute variante
+répond 403. Changer le secret : nouvelle valeur dans Vercel (redéploiement) puis dans la
+déclaration Brevo ; entre les deux, les appels de Brevo reçoivent 401 et sont rejoués.
+Qui détient le secret peut passer `invalid` une adresse de parent qu'il connaît, ou arrêter
+ses courriels ; il ne peut rien lire (audit du 2026-11-28).
+
 ## Le passage quotidien
 
 Cron Vercel `/api/cron/carnet-de-liaison`, chaque jour à 16 h UTC (17 h à Paris l'hiver, 18 h
@@ -153,8 +184,6 @@ formulaire sans `Origin` de notre site (Q39).
 
 ### Limites connues
 
-- Les rejets définitifs que Brevo signale **après** l'envoi ne marquent pas l'adresse
-  `invalid` (pas de webhook Brevo) ; seuls les échecs immédiats sont journalisés.
 - Le plafond d'un courriel par semaine vaut par adresse **et par élève** : un parent de deux
   élèves peut recevoir deux courriels le même jour ; un lien et un courriel d'exception peuvent
   partir le même jour (Q33 : les liens ne comptent pas).

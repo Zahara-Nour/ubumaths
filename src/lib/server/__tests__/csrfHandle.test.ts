@@ -15,9 +15,13 @@ import { csrfHandle } from '../csrfHandle';
 // HELPERS
 // ============================================================================
 
-function evenement(methode: string, entetes: Record<string, string>): RequestEvent {
+function evenement(
+	methode: string,
+	entetes: Record<string, string>,
+	chemin = '/api/test'
+): RequestEvent {
 	return {
-		request: new Request('https://www.chiph.re/api/test', { method: methode, headers: entetes })
+		request: new Request(`https://www.chiph.re${chemin}`, { method: methode, headers: entetes })
 	} as unknown as RequestEvent;
 }
 
@@ -72,5 +76,36 @@ describe('csrfHandle', () => {
 
 	it('un appel interne sans origine ni hôte passe', async () => {
 		expect(await refus(evenement('POST', {}))).toBeNull();
+	});
+
+	// Écart L78 : Brevo appelle le webhook de serveur à serveur, sans `Origin`. La
+	// route s'authentifie par son secret et ne lit aucun cookie : pas de risque CSRF.
+	it('le webhook de Brevo passe sans origine', async () => {
+		const event = evenement('POST', { host: 'www.chiph.re' }, '/api/webhooks/brevo');
+		expect(await refus(event)).toBeNull();
+	});
+
+	it('le chemin du webhook avec un slash final ou encodé n’est pas exempté', async () => {
+		for (const chemin of ['/api/webhooks/brevo/', '/api/webhooks/%62revo']) {
+			const event = evenement('POST', { host: 'www.chiph.re' }, chemin);
+			expect(await refus(event)).toMatchObject({ status: 403 });
+		}
+	});
+
+	it('une autre route sans origine reste refusée', async () => {
+		const event = evenement('POST', { host: 'www.chiph.re' }, '/api/webhooks/brevo/autre');
+		expect(await refus(event)).toEqual({
+			status: 403,
+			message: 'Requête refusée : origine ou hôte absent'
+		});
+	});
+
+	it('le webhook de Brevo appelé depuis une autre origine reste refusé', async () => {
+		const event = evenement(
+			'POST',
+			{ origin: 'https://ailleurs.example', host: 'www.chiph.re' },
+			'/api/webhooks/brevo'
+		);
+		expect(await refus(event)).toMatchObject({ status: 403 });
 	});
 });
