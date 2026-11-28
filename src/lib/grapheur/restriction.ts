@@ -14,7 +14,7 @@
  */
 
 import type { MathNode } from '#lib/mathAST/types.ts';
-import { cutMarkers, extractPiecewiseCuts, isPiecewise } from '#lib/mathAST/index.ts';
+import { CUT_PROBE, cutMarkers, extractPiecewiseCuts, isPiecewise } from '#lib/mathAST/index.ts';
 import type { FunctionAnalysis, Viewport } from './types';
 
 // =============================================================================
@@ -126,8 +126,12 @@ export function endpointMarkers(
 // Fonction par morceaux (chantier `fonctions-par-morceaux`, PR 3)
 // =============================================================================
 
-/** L'écart laissé de part et d'autre d'une coupure : le tracé ne la touche pas. */
-const CUT_GAP = 1e-9;
+/**
+ * L'écart laissé de part et d'autre d'une coupure, relatif à max(1, |a|) : le
+ * tracé ne la touche pas, et pas plus près que les sondes des ronds (en 10⁻⁹,
+ * `(1 − cos x)/x²` valait 0 en flottants : une pointe).
+ */
+const CUT_GAP = CUT_PROBE;
 
 /**
  * Les fenêtres à échantillonner, coupées à chaque coupure d'une fonction par
@@ -152,19 +156,17 @@ export function cutViewports(viewports: readonly Viewport[], cuts: readonly numb
 }
 
 /**
- * Les ronds d'une fonction par morceaux dans la fenêtre : à chaque coupure,
- * plein là où la valeur est prise, vide sinon, point plein isolé — la règle
- * de la Géométrie (`cutMarkers`). Aucun pour une autre expression.
- *
- * @param ast - L'expression, curseurs déjà remplacés par leurs valeurs
+ * Les ronds des coupures `cuts` d'une fonction par morceaux, dans la fenêtre :
+ * plein là où la valeur est prise, vide sinon, point plein isolé — la règle de
+ * la Géométrie (`cutMarkers`). Les coupures viennent de `piecewiseCutsOf`,
+ * calculées une fois par expression par l'appelant.
  */
 export function piecewiseMarkers(
-	ast: MathNode,
+	cuts: readonly number[],
 	evaluator: (x: number) => number | null,
 	viewport: Viewport
 ): EndpointMarker[] {
-	if (!isPiecewise(ast)) return [];
-	return extractPiecewiseCuts(ast)
+	return cuts
 		.filter((cut) => cut >= viewport.xMin && cut <= viewport.xMax)
 		.flatMap((cut) => cutMarkers(cut, evaluator).markers)
 		.filter((m) => m.y >= viewport.yMin && m.y <= viewport.yMax);
@@ -179,16 +181,15 @@ export function piecewiseMarkers(
  */
 export function curveMarkers(
 	restriction: Restriction | undefined,
-	ast: MathNode,
+	cuts: readonly number[],
 	evaluator: (x: number) => number | null,
 	viewport: Viewport
 ): EndpointMarker[] {
-	const cuts = piecewiseCutsOf(ast);
 	const onCut = (x: number) =>
 		cuts.some((cut) => Math.abs(cut - x) <= Math.max(CUT_GAP, Math.abs(cut) * CUT_GAP));
 	return [
 		...endpointMarkers(restriction, evaluator, viewport).filter((m) => !onCut(m.x)),
-		...piecewiseMarkers(ast, evaluator, viewport)
+		...piecewiseMarkers(cuts, evaluator, viewport)
 	];
 }
 

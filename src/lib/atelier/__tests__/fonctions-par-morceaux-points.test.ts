@@ -160,6 +160,13 @@ describe('Calcul : refus d’un morceau en un point', () => {
 		});
 	});
 
+	it('revue : un ensemble vide se dit vide, x pour x ≠ 1 et x = 1', () => {
+		const d = desk();
+		const refused = answer(d, 'f(x) = x pour x ≠ 1 et x = 1');
+		expect(refused.failed).toBe(true);
+		expect(refused.text).toBe("L'intervalle est vide.");
+	});
+
 	it('le curseur qui pose le point sur un autre morceau : carte en erreur, puis retour', () => {
 		const d = desk('k = 0', 'f(x) = x pour x > 1, 5 pour x = k');
 		expect(d.atelier.get('f')?.status).toBe('ok');
@@ -262,6 +269,21 @@ describe('Géométrie : point isolé et trou bouché', () => {
 
 	it('point sans courbe autour : 1/x pour x ≠ 0, 0 pour x = 0', () => {
 		expect(markersAt('f(x) = 1/x pour x ≠ 0, 0 pour x = 0', 0)).toEqual([{ y: 0, filled: true }]);
+	});
+
+	it('revue : un trou entre les morceaux, rond vide en (0 ; 0)', () => {
+		expect(markersAt('f(x) = x pour x < 0, x^2 pour x > 0', 0)).toEqual([{ y: 0, filled: false }]);
+	});
+
+	it('revue : un point loin des autres morceaux, x pour x < 0, 5 pour x = 1', () => {
+		expect(markersAt('f(x) = x pour x < 0, 5 pour x = 1', 1)).toEqual([{ y: 5, filled: true }]);
+	});
+
+	it('revue : une borne non simple, 1 pour x = 1/2, x sinon', () => {
+		expect(markersAt('f(x) = 1 pour x = 1/2, x sinon', 0.5)).toEqual([
+			{ y: 0.5, filled: false },
+			{ y: 1, filled: true }
+		]);
 	});
 
 	it('le saut garde ses ronds : vide en (2 ; 2), plein en (2 ; 4)', () => {

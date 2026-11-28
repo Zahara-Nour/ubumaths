@@ -735,7 +735,8 @@ une fonction faite seulement de points (`f(x) = 1 pour x = 0`) → `POINTS_ONLY`
 chaque coupure a, f(a) comparée à la courbe juste à gauche et juste à droite — rond plein là où la
 valeur est prise, vide sinon, point plein isolé quand aucun bout ne l'atteint (`… pour x ≠ 1, 5
 pour x = 1` : vide en (1 ; 2), plein en (1 ; 5)) ; coupure sans saut où la valeur est prise : un
-rond plein (Q5). Tests : `atelier/__tests__/fonctions-par-morceaux.test.ts`,
+rond plein (Q5). En Géométrie, une fonction par morceaux est UNE courbe, jamais rognée par son
+ensemble (`posePlottedFunction`) : ses trous et points isolés sont les ronds de ses coupures. Tests : `atelier/__tests__/fonctions-par-morceaux.test.ts`,
 `fonctions-par-morceaux-points.test.ts`, vérification `e2e/verifs/atelier-fonctions-par-morceaux.spec.ts`.
 
 **Les calculs sur l'intervalle** (lot 2, I4) : `.résoudre` et `.variations` travaillent sur

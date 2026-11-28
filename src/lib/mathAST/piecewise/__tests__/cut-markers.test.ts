@@ -13,6 +13,7 @@ import { describe, it, expect } from 'vitest';
 import { avoidingCuts, cutMarkers, extractPiecewiseCuts } from '../cut-markers';
 import {
 	add,
+	multiply,
 	fraction,
 	logicalAnd,
 	logicalOr,
@@ -88,7 +89,7 @@ describe('extractPiecewiseCuts : où la formule change', () => {
 
 /** Les ronds, ordonnées arrondies (les sondes sont justes à 10⁻⁹ près). */
 function rounded(cut: { markers: readonly { x: number; y: number; filled: boolean }[] }) {
-	return cut.markers.map((m) => ({ ...m, y: Math.round(m.y * 1e6) / 1e6 + 0 }));
+	return cut.markers.map((m) => ({ ...m, y: Math.round(m.y * 1e3) / 1e3 + 0 }));
 }
 
 describe('cutMarkers : les ronds à une coupure', () => {
@@ -141,10 +142,62 @@ describe('cutMarkers : les ronds à une coupure', () => {
 	});
 });
 
+describe('revue : bornes et limites délicates', () => {
+	it('borne non simple : x = 1/2 et x < π se lisent', () => {
+		const node = piecewise(
+			[
+				piecewisePiece(relation('=', x, fraction(number('1'), number('2'))), number('1')),
+				piecewisePiece(relation('<', x, variable('π')), x)
+			],
+			number('0')
+		);
+		const cuts = extractPiecewiseCuts(node);
+		expect(cuts).toHaveLength(2);
+		expect(cuts[0]).toBe(0.5);
+		expect(cuts[1]).toBeCloseTo(Math.PI, 12);
+	});
+
+	it('borne à curseur multiplié : x < 2k avec k = 3 → 6', () => {
+		const node = piecewise(
+			[piecewisePiece(relation('<', x, multiply(number('2'), variable('k'))), x)],
+			number('0')
+		);
+		expect(extractPiecewiseCuts(node, { k: 3 })).toEqual([6]);
+	});
+
+	it('(1 − cos x)/x² bouchée par 1/2 : un seul rond plein (annulation des flottants)', () => {
+		const evaluate = (at: number) => (at === 0 ? 0.5 : (1 - Math.cos(at)) / (at * at));
+		expect(rounded(cutMarkers(0, evaluate))).toEqual([{ x: 0, y: 0.5, filled: true }]);
+	});
+
+	// Limite d'une racine estimée à ~0,01 près (sonde à 10⁻⁶) : moins d'un pixel à
+	// l'échelle habituelle (0,05 unité par pixel) — on vérifie l'existence et la place.
+	it('tangente verticale : ∛x à droite, −1 à gauche, f(0) absente → deux ronds vides', () => {
+		const evaluate = (at: number) => (at > 0 ? Math.cbrt(at) : at < 0 ? -1 : null);
+		const markers = cutMarkers(0, evaluate).markers;
+		expect(markers.map((m) => m.filled)).toEqual([false, false]);
+		expect(markers[0].y).toBeCloseTo(-1, 6);
+		expect(Math.abs(markers[1].y)).toBeLessThan(0.02);
+	});
+
+	it('10√x pour x > 0 : la limite 0 existe', () => {
+		const evaluate = (at: number) => (at > 0 ? 10 * Math.sqrt(at) : null);
+		const markers = cutMarkers(0, evaluate).markers;
+		expect(markers).toHaveLength(1);
+		expect(markers[0].filled).toBe(false);
+		expect(Math.abs(markers[0].y)).toBeLessThan(0.02);
+	});
+
+	it('ln x en 0⁺ : pas de limite, aucun rond', () => {
+		const evaluate = (at: number) => (at > 0 ? Math.log(at) : null);
+		expect(cutMarkers(0, evaluate).markers).toEqual([]);
+	});
+});
+
 describe('avoidingCuts : la courbe ne passe jamais par la valeur à la coupure', () => {
 	it('échantillonnée pile en 1, elle prend la valeur juste à côté (2), pas le point (5)', () => {
 		const at = avoidingCuts(evaluatorOf(holeFilledWith('5')), [1]);
-		expect(at(1)).toBeCloseTo(2, 6);
+		expect(at(1)).toBeCloseTo(2, 5);
 		expect(at(3)).toBe(4);
 	});
 });

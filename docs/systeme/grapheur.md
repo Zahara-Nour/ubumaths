@@ -131,7 +131,7 @@ atteint. La dérivée du grapheur hérite de la restriction, la tangente non. Se
 jamais sérialisée (il la repose à chaque synchronisation). Sans restriction, rien ne change.
 
 **Fonction par morceaux** (chantier `fonctions-par-morceaux`, PR 3) : `FunctionCurve` coupe aussi
-le tracé à chaque coupure de l'arbre (`piecewiseCutsOf`, `cutViewports` : un écart de 10⁻⁹ de part
+le tracé à chaque coupure de l'arbre (`piecewiseCutsOf`, `cutViewports` : un écart de `CUT_PROBE` = 10⁻⁶ × max(1, |a|) de part
 et d'autre, le tracé ne prend jamais la valeur pile à la coupure — un point isolé y ferait une
 pointe). Ses ronds viennent de `curveMarkers` : bornes de l'ensemble (`endpointMarkers`) et
 coupures (`piecewiseMarkers`, règle `cutMarkers` de mathAST, commune avec `functionToSVG`) — plein

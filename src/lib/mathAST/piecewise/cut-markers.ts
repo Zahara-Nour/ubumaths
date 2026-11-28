@@ -24,7 +24,8 @@
 import type { MathNode } from '../types';
 import { isLogical, isPiecewise, isRelation } from '../guards';
 import { flattenRelationChain } from '../flatten';
-import { extractNumericValue, isXVariable } from './boundaries';
+import { compile } from '../eval/compile';
+import { isXVariable } from './boundaries';
 
 // =============================================================================
 // Types
@@ -47,14 +48,24 @@ export interface CutMarkers {
 // Constantes
 // =============================================================================
 
-/** L'écart des deux sondes autour d'une coupure, relatif à |a| (assez loin du bruit des flottants). */
-const PROBE = 1e-9;
+/**
+ * Les distances des sondes à une coupure, relatives à max(1, |a|), de loin en
+ * près. 10⁻⁶ au plus près et pas moins : `1 − cos x` s'annule en flottants
+ * (`(1 − cos x)/x²` valait 0 en 10⁻⁹ au lieu de 1/2, revue de la PR 3).
+ */
+const PROBES = [1e-2, 1e-4, 1e-6] as const;
 
-/** Écart relatif des deux sondes au-delà duquel la courbe part à l'infini. */
-const STEADY = 1e-4;
+/** La sonde la plus proche, relative : aussi l'écart que le tracé garde de part et d'autre. */
+export const CUT_PROBE = PROBES[2];
+
+/** L'écart entre sondes doit diminuer au moins de ce facteur en s'approchant, sinon : infini. */
+const CONVERGING = 0.9;
 
 /** Deux valeurs égales à cette précision relative près : le même point à l'écran. */
-const SAME = 1e-6;
+const SAME = 1e-3;
+
+/** Les constantes qu'une borne peut citer (`x < π`), sous les noms du parseur. */
+const CONSTANTS: Record<string, number> = { π: Math.PI, pi: Math.PI, e: Math.E };
 
 // =============================================================================
 // Fonctions
@@ -64,7 +75,8 @@ const SAME = 1e-6;
  * Les abscisses où la formule d'une fonction par morceaux peut changer,
  * triées, sans doublon : chaque comparaison de x à un nombre dans une
  * condition (`x < 2`, `x = 0`, `x ≠ 1`, `0 ≤ x < 4`, sous « ou », « et »,
- * « non »). Une borne qui ne se lit pas en nombre (`x < 2a`) est sautée.
+ * « non »). Une borne se calcule (`1/2`, `π`, `2k`) ; celle qui ne se calcule
+ * pas (curseur sans valeur, x cité) est sautée.
  *
  * @param bindings - Les valeurs des curseurs cités (`x = k` avec `{ k: 3 }`)
  */
@@ -81,7 +93,7 @@ export function extractPiecewiseCuts(
 				const [left, right] = [chain.operands[i], chain.operands[i + 1]];
 				const bound = isXVariable(left) ? right : isXVariable(right) ? left : null;
 				if (bound === null || isXVariable(bound)) continue;
-				const value = extractNumericValue(bound, bindings);
+				const value = numericBound(bound, bindings);
 				if (value !== null) cuts.set(value.toPrecision(12), value);
 			}
 			return;
@@ -134,28 +146,44 @@ export function avoidingCuts(
 	};
 }
 
-/** L'écart des sondes autour de `at`. */
+/** L'écart de la sonde la plus proche autour de `at`. */
 function probe(at: number): number {
-	return Math.max(PROBE, Math.abs(at) * PROBE);
+	return CUT_PROBE * Math.max(1, Math.abs(at));
+}
+
+/** Une borne en nombre (`2`, `−3`, `1/2`, `π`, `2k` avec ses curseurs), ou `null`. */
+function numericBound(bound: MathNode, bindings: Record<string, number>): number | null {
+	try {
+		const value = compile(bound)({ ...CONSTANTS, ...bindings });
+		return Number.isFinite(value) ? value : null;
+	} catch {
+		return null;
+	}
 }
 
 /**
  * La limite de f en `at`, d'un côté (`side` = −1 à gauche, 1 à droite), ou
- * `null` : pas définie là, ou qui part à l'infini (`1/x` en 0 — un rond y
- * affirmerait une limite qui n'existe pas). Deux sondes, prolongées en ligne
- * droite : `2 f(a ± ε) − f(a ± 2ε)`, juste à ε² près.
+ * `null` : pas définie là, ou qui part à l'infini — un rond y affirmerait une
+ * limite qui n'existe pas. Trois sondes de loin en près : la limite existe
+ * quand l'écart entre deux sondes diminue en s'approchant (`∛x`, `10√x` en 0,
+ * tangente verticale comprise) ou reste dans le bruit des flottants ; il se
+ * maintient (`ln x`) ou grandit (`1/x`) quand elle part à l'infini. Valeur :
+ * la sonde la plus proche, prolongée en ligne droite (`2 f(a ± ε) − f(a ± 2ε)`).
  */
 function sideLimit(
 	at: number,
 	side: -1 | 1,
 	evaluate: (x: number) => number | null
 ): number | null {
-	const eps = probe(at);
-	const near = finite(evaluate(at + side * eps));
-	const far = finite(evaluate(at + side * 2 * eps));
-	if (near === null || far === null) return null;
-	if (Math.abs(near - far) > STEADY * Math.max(1, Math.abs(near))) return null;
-	return 2 * near - far;
+	const scale = Math.max(1, Math.abs(at));
+	const [far, mid, near] = PROBES.map((p) => finite(evaluate(at + side * p * scale)));
+	if (far === null || mid === null || near === null) return null;
+	const before = Math.abs(mid - far);
+	const after = Math.abs(near - mid);
+	const noise = SAME * Math.max(1, Math.abs(near));
+	if (after > noise && after >= CONVERGING * before) return null;
+	const nearer = finite(evaluate(at + side * 2 * CUT_PROBE * scale));
+	return nearer === null ? near : 2 * near - nearer;
 }
 
 function finite(y: number | null): number | null {

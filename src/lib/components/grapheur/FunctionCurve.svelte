@@ -112,7 +112,7 @@
 	const markers = $derived.by(() => {
 		if (!bound) return [];
 		// Bornes de l'ensemble choisi et ronds des coupures (plein, vide, point isolé)
-		return curveMarkers(func.restriction, bound, cachedEvaluator(bound), viewport).map((m) => ({
+		return curveMarkers(func.restriction, cuts, cachedEvaluator(bound), viewport).map((m) => ({
 			...transformer.mathToSvg(m.x, m.y),
 			filled: m.filled
 		}));

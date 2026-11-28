@@ -5,7 +5,7 @@
 _Mis à jour le 2026-11-28, PR 3 codée, avant revue et ouverture._
 
 - **État** : PR 1 et PR 2 mergées (#3335, #3336). PR 3 codée sur `feat/fonctions-par-morceaux-3` : `x = a` dans Calcul et la carte, ronds communs Graphe/Géométrie. Rien en prod.
-- **Prochaine action** : revue (`code-reviewer` Opus), ouverture de la PR, CI, merge.
+- **Prochaine action** : PR ouverte après la revue (corrigée) : CI, puis merge.
 - **En attente de David** : rien (phase 0 validée). Constat signalé : la virgule entre morceaux se lit comme une virgule décimale sur la carte.
 - **Pièges en cours** : ne pas élargir `parseStudentDomain`. Sur la carte, `/` ouvre une fraction dans MathLive. Le port 5176 est pris par un autre worktree : vérifs sur `VERIFS_PORT=5177`.
 - **Worktree / branche** : `../ubumaths-wt-fonctions-par-morceaux-3`, `feat/fonctions-par-morceaux-3`.
@@ -181,5 +181,11 @@ Worktree `../ubumaths-wt-fonctions-par-morceaux-3`, branche `feat/fonctions-par-
 - Tests : `fonctions-par-morceaux-points.test.ts` (22, 20 rouges avant), `cut-markers.test.ts` (13),
   `grapheur/__tests__/piecewise-cuts.test.ts` (11). Vérif à l'écran : 18/18 (Chrome, iPhone), captures
   regardées (saut, point isolé + rond vide, sin(x)/x).
+- Revue (`code-reviewer`, Opus) : (1) Géométrie, fonction à trou rognée morceau par morceau → ni
+  ronds aux bords ni point `5 pour x = 1` → une seule courbe pour une fonction par morceaux
+  (`figure-sync.ts`) ; (2) bornes `1/2`, `π`, `2k` sans coupure → calculées par `compile` ; (3) sonde
+  10⁻⁹ trop fine (`(1 − cos x)/x²`) et (4) tangente verticale (`∛x`) prise pour une asymptote →
+  trois sondes 10⁻², 10⁻⁴, 10⁻⁶, limite si l'écart diminue ; (5) `x ≠ 1 et x = 1` vide mal nommé ;
+  (6) coupures passées en paramètre au Graphe. 11 tests neufs, 9 rouges avant.
 - Constat pour David : la carte affiche `x ≠ 0, 1 pour x = 0`, qui se lit « x ≠ 0,1 » (virgule entre
   morceaux collée au nombre). Pas corrigé ici.

@@ -227,10 +227,7 @@ export function isXVariable(node: MathNode): boolean {
  *  - Variable references resolved via `bindings` (e.g., `a` when bindings.a=2)
  *  - Negated variable references (`-a` → `-bindings.a`)
  */
-export function extractNumericValue(
-	node: MathNode,
-	bindings: Record<string, number>
-): number | null {
+function extractNumericValue(node: MathNode, bindings: Record<string, number>): number | null {
 	if (isNumber(node)) {
 		const v = parseFloat(node.value);
 		return Number.isFinite(v) ? v : null;

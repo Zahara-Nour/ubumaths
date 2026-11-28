@@ -8,7 +8,13 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { curveMarkers, cutViewports, piecewiseMarkers, type Restriction } from '../restriction';
+import {
+	curveMarkers,
+	cutViewports,
+	piecewiseCutsOf,
+	piecewiseMarkers,
+	type Restriction
+} from '../restriction';
 import { cachedEvaluator } from '../analysis';
 import { parseFunction } from '../evaluator';
 import type { MathNode } from '#lib/mathAST/types.ts';
@@ -25,9 +31,9 @@ function astOf(latex: string): MathNode {
 /** Les ronds de `latex`, ordonnées arrondies. */
 function markersOf(latex: string, view: Viewport = viewport) {
 	const ast = astOf(latex);
-	return piecewiseMarkers(ast, cachedEvaluator(ast), view).map((m) => ({
+	return piecewiseMarkers(piecewiseCutsOf(ast), cachedEvaluator(ast), view).map((m) => ({
 		...m,
-		y: Math.round(m.y * 1e6) / 1e6 + 0
+		y: Math.round(m.y * 1e3) / 1e3 + 0
 	}));
 }
 
@@ -42,7 +48,7 @@ describe('cutViewports : le tracé se coupe aux coupures, sans les toucher', () 
 		expect(parts[0].xMax).toBeLessThan(1);
 		expect(parts[1].xMin).toBeGreaterThan(1);
 		expect(parts[1].xMax).toBe(10);
-		expect(1 - parts[0].xMax).toBeLessThan(1e-6);
+		expect(1 - parts[0].xMax).toBeLessThanOrEqual(2e-6);
 	});
 
 	it('une coupure hors de la fenêtre ne coupe rien', () => {
@@ -105,9 +111,14 @@ describe('curveMarkers : ensemble choisi et coupures, jamais deux ronds au même
 			{ from: -Infinity, to: 0, fromClosed: false, toClosed: false },
 			{ from: 1, to: 1, fromClosed: true, toClosed: true }
 		];
-		const markers = curveMarkers(restriction, ast, cachedEvaluator(ast), viewport).map((m) => ({
+		const markers = curveMarkers(
+			restriction,
+			piecewiseCutsOf(ast),
+			cachedEvaluator(ast),
+			viewport
+		).map((m) => ({
 			...m,
-			y: Math.round(m.y * 1e6) / 1e6 + 0
+			y: Math.round(m.y * 1e3) / 1e3 + 0
 		}));
 		expect(markers).toEqual([
 			{ x: 0, y: 0, filled: false },
@@ -118,9 +129,11 @@ describe('curveMarkers : ensemble choisi et coupures, jamais deux ronds au même
 	it('une courbe ordinaire garde les ronds de son ensemble', () => {
 		const ast = astOf('x^2');
 		const restriction: Restriction = [{ from: 0, to: 2, fromClosed: true, toClosed: false }];
-		expect(curveMarkers(restriction, ast, cachedEvaluator(ast), viewport)).toEqual([
-			{ x: 0, y: 0, filled: true },
-			{ x: 2, y: 4, filled: false }
-		]);
+		expect(curveMarkers(restriction, piecewiseCutsOf(ast), cachedEvaluator(ast), viewport)).toEqual(
+			[
+				{ x: 0, y: 0, filled: true },
+				{ x: 2, y: 4, filled: false }
+			]
+		);
 	});
 });

@@ -213,7 +213,10 @@ export function readInterval(
 	if (!read.success) return { ok: false, message: unreadable };
 	const domain = read.domain;
 	if (isUniversal(domain)) return { ok: true, domain: null };
-	if (isEmpty(domain)) return { ok: false, message: "L'intervalle est vide." };
+	// `x ≠ 1 et x = 1` se lit {1} \ {1} : vide une fois les points exclus développés
+	if (isEmpty(expandExcludedPoints(domain))) {
+		return { ok: false, message: "L'intervalle est vide." };
+	}
 	if (points) return { ok: true, domain };
 	const isolated = isolatedPoints(domain);
 	if (isolated > 0 && condition) return { ok: false, message: POINTS_ONLY };
