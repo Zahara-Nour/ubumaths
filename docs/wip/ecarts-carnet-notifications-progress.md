@@ -32,6 +32,7 @@ _Mis à jour le 2026-11-28, L78 codé (PR à ouvrir)._
 
 - 2026-11-28 : lot pris, chantier ouvert.
 - 2026-11-28 : #3333 mergée (empreinte de la policy des notifications mise à jour dans `anon-preparation.test.ts` après la première CI).
+- 2026-11-28 : L78 codé ; code-reviewer (lot tolérant aux entrées illisibles, journal du 500) et security-auditor (aucun bloquant ; URL exacte et rotation du secret documentées).
 - 2026-11-28 : audit de sécurité : preuves de `add_warnings_bulk`, de l'insertion directe et de l'élève archivé ajoutées ; policy des notifications (L83) dans la migration.
 - 2026-11-28 : migration L82 + L79 écrite, preuves vertes ; revue de code sans bloquant.
 - 2026-11-28 : V107 (phase 0 validée), L83, L80, L81 corrigés ; L82, L79 attendent la question d'accès ; L78 = webhook Brevo.
@@ -58,5 +59,3 @@ Questions :
 Réponse de David (2026-11-28) : « Je te suis » → Q1–Q4 selon les recommandations.
 
 Gestes de David après le merge : déclarer le webhook dans Brevo (adresse + en-tête), mettre `BREVO_WEBHOOK_SECRET` dans Vercel.
-
-- 2026-11-28 : L78 codé ; code-reviewer (lot tolérant aux entrées illisibles, journal du 500) et security-auditor (aucun bloquant ; URL exacte et rotation du secret documentées).
