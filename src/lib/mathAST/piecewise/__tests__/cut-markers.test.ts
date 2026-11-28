@@ -159,7 +159,7 @@ describe('revue : bornes et limites délicates', () => {
 
 	it('borne à curseur multiplié : x < 2k avec k = 3 → 6', () => {
 		const node = piecewise(
-			[piecewisePiece(relation('<', x, multiply(number('2'), variable('k'))), x)],
+			[piecewisePiece(relation('<', x, multiply(number('2'), variable('k'), 'implicit')), x)],
 			number('0')
 		);
 		expect(extractPiecewiseCuts(node, { k: 3 })).toEqual([6]);
