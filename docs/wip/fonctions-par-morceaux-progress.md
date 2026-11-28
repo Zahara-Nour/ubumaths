@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, après #3336 (PR 2, Atelier) et la décision sur le morceau en un point._
+_Mis à jour le 2026-11-28, phase 0 de la PR 3 écrite._
 
-- **État** : PR 1 (moteur) et PR 2 (Atelier) mergées — `f(x) = x pour x < k, x^2 pour x ≥ k` s'écrit dans Calcul et la carte, refus, `sinon`, ensemble, curseur, Q3, Géométrie avec ronds. Rien en prod (pas de `deploy:prod` demandé).
-- **Prochaine action** : PR 3 — **phase 0 à écrire et faire valider avant de coder**, nouveau worktree `../ubumaths-wt-fonctions-par-morceaux-3`. Périmètre validé par David le 2026-11-28 : (a) Calcul/carte acceptent les conditions `x = a` (morceau en un point) et `x ≠ a` (tout sauf a), contrôle des chevauchements compris ; (b) Graphe : ronds plein/vide aux coupures + point isolé (`plot-sync.ts`, `CurvePiece`, `endpointMarkers`). Cas réels : `sin(x)/x pour x ≠ 0, 1 pour x = 0`, `(x²−1)/(x−1) pour x ≠ 1, 2 pour x = 1`.
-- **En attente de David** : rien. Choix confirmés : `.évaluer` refusé (renvoie vers `f(3)`), `a = 3 pour x < 0, …` crée une fonction. Mise en prod proposée après PR 3 (sur sa demande seulement).
-- **Pièges en cours** : `expressionOf` (texte maison) perd un nœud par morceaux : `syncEngine` passe l'arbre, les commandes sont refusées (Q3), une fonction en attente aussi. Texte : `1,2x` reste une virgule décimale (mettre une espace).
-- **Worktree / branche** : aucun (celui de PR 2 retiré par `pr:merger`).
+- **État** : PR 1 (moteur) et PR 2 (Atelier) mergées (#3335, #3336). Rien en prod (pas de `deploy:prod` demandé).
+- **Prochaine action** : PR 3. La phase 0 est écrite (§ PR 3) : `x = a` dans Calcul et la carte, ronds du Graphe. Quand David valide : tests rouges, puis le code.
+- **En attente de David** : la validation de la phase 0 de la PR 3, avec Q5 (rond plein ou rien à une coupure sans saut), Q6 (la Géométrie aussi) et Q7 (fonction faite seulement de points refusée).
+- **Pièges en cours** : lire `x = a` dans l'atelier, pas dans `parseStudentDomain` (il corrige les réponses des élèves). `expressionOf` perd un nœud par morceaux (Q3). Texte : `1,2x` reste une virgule décimale.
+- **Worktree / branche** : `../ubumaths-wt-fonctions-par-morceaux-3`, `feat/fonctions-par-morceaux-3`.
 
 ## Demande
 
