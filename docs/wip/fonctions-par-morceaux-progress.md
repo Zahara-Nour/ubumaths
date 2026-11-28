@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, PR 3 codée, avant revue et ouverture._
+_Mis à jour le 2026-11-28, après #3340 (PR 3)._
 
-- **État** : PR 1 et PR 2 mergées (#3335, #3336). PR 3 codée sur `feat/fonctions-par-morceaux-3` : `x = a` dans Calcul et la carte, ronds communs Graphe/Géométrie. Rien en prod.
-- **Prochaine action** : PR ouverte après la revue (corrigée) : CI, puis merge.
-- **En attente de David** : rien (phase 0 validée). Constat signalé : la virgule entre morceaux se lit comme une virgule décimale sur la carte.
-- **Pièges en cours** : ne pas élargir `parseStudentDomain`. Sur la carte, `/` ouvre une fraction dans MathLive. Le port 5176 est pris par un autre worktree : vérifs sur `VERIFS_PORT=5177`.
-- **Worktree / branche** : `../ubumaths-wt-fonctions-par-morceaux-3`, `feat/fonctions-par-morceaux-3`.
+- **État** : les 3 PR du découpage sont mergées (#3335 moteur, #3336 Atelier, #3340 `x = a` et ronds Graphe/Géométrie). Rien en prod (pas de `deploy:prod` demandé).
+- **Prochaine action** : clore le chantier (versement : le durable est déjà dans `docs/systeme/`, archiver ce journal), sur décision de David. Second chantier possible : commandes d'étude (Q3) morceau par morceau.
+- **En attente de David** : mise en prod (sur sa demande seulement). Constat : sur la carte, `x ≠ 0, 1 pour x = 0` se lit « x ≠ 0,1 » ; à corriger ou non ?
+- **Pièges en cours** : ne pas élargir `parseStudentDomain`. Sur la carte, `/` ouvre une fraction dans MathLive. Le cliquet des types se relance APRÈS le dernier test écrit (rouge en CI sur #3340).
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## Demande
 
@@ -116,7 +116,7 @@ Suite de `fonctions-domaines` (#3304, #3310) et `fonctions-morceaux` (#3298, `[k
 - **Vu à l'écran** (`e2e/verifs/atelier-fonctions-par-morceaux.spec.ts`, Chrome) : carte, images,
   refus Q3, chevauchement sur la carte, Graphe (deux morceaux, saut en 2, sans ronds).
 
-### PR 3 — morceau en un point, ronds du Graphe (phase 0 validée le 2026-11-28, « je suis tes recos » : Q5 rond plein, Q6 Géométrie aussi, Q7 refus)
+### PR 3 (#3340, mergée) — morceau en un point, ronds du Graphe (phase 0 validée le 2026-11-28, « je suis tes recos » : Q5 rond plein, Q6 Géométrie aussi, Q7 refus)
 
 Worktree `../ubumaths-wt-fonctions-par-morceaux-3`, branche `feat/fonctions-par-morceaux-3`.
 
