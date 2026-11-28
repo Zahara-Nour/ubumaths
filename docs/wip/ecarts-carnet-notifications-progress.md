@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-11-28, L78 codé (PR à ouvrir)._
 
 - **État** : migration de #3333 déjà en prod. L78 codé sur la branche : webhook `POST /api/webhooks/brevo` (`src/lib/server/carnet/rejets.ts`), exemption CSRF du chemin exact, tests unitaires + intégration verts, essai curl sur serveur de dev vert. Registre : V107, L78–L83 barrés.
-- **Prochaine action** : revues `code-reviewer` + `security-auditor`, `types:cliquet`, PR, `pr:merger` ; après merge : lot `carnet-notifications` noté « fait » dans `docs/wip/ecarts-lots.md`, journal archivé.
+- **Prochaine action** : revues faites (aucun bloquant, corrections appliquées), PR, `pr:merger` ; après merge : lot `carnet-notifications` noté « fait » dans `docs/wip/ecarts-lots.md`, journal archivé.
 - **En attente de David** : après le merge, déclarer le webhook dans Brevo (événements « Hard bounce », « Invalid email », « Spam » ; URL `https://chiph.re/api/webhooks/brevo` ; en-tête `Authorization: Bearer <secret>`) et mettre `BREVO_WEBHOOK_SECRET` (≥ 32 caractères) dans Vercel.
 - **Pièges en cours** : `add_warning` sans appelant : sa suppression est une décision à part. Le webhook reçoit les événements de tout le site : n'agir que sur les adresses de parents (fait par l'empreinte).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-carnet-notifications` · `fix/ecarts-carnet-notifications-brevo`.
@@ -58,3 +58,5 @@ Questions :
 Réponse de David (2026-11-28) : « Je te suis » → Q1–Q4 selon les recommandations.
 
 Gestes de David après le merge : déclarer le webhook dans Brevo (adresse + en-tête), mettre `BREVO_WEBHOOK_SECRET` dans Vercel.
+
+- 2026-11-28 : L78 codé ; code-reviewer (lot tolérant aux entrées illisibles, journal du 500) et security-auditor (aucun bloquant ; URL exacte et rotation du secret documentées).

@@ -127,7 +127,15 @@ variable, la route est fermée (503). Décisions du 2026-11-28 :
 
 L'adresse reçue n'est ni stockée ni journalisée : seule son empreinte sert à chercher. Corps
 mal formé → 400 ; panne de base → 500, Brevo réessaie ; un même événement reçu deux fois ne
-change rien de plus. Déclaration dans Brevo et variable dans Vercel : gestes de David.
+change rien de plus. Une entrée illisible dans un lot est ignorée, le reste du lot s'applique.
+
+Déclaration dans Brevo et variable dans Vercel : gestes de David. L'URL déclarée est
+exactement `https://chiph.re/api/webhooks/brevo`, **sans slash final** : la garde CSRF
+n'exempte que ce chemin exact (`SERVER_WEBHOOK_PATHS` de `csrfHandle.ts`), toute variante
+répond 403. Changer le secret : nouvelle valeur dans Vercel (redéploiement) puis dans la
+déclaration Brevo ; entre les deux, les appels de Brevo reçoivent 401 et sont rejoués.
+Qui détient le secret peut passer `invalid` une adresse de parent qu'il connaît, ou arrêter
+ses courriels ; il ne peut rien lire (audit du 2026-11-28).
 
 ## Le passage quotidien
 

@@ -43,8 +43,9 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	try {
 		await applyBrevoEvents(parsed.data);
-	} catch {
-		// Brevo réessaie sur une réponse 5xx.
+	} catch (err) {
+		// Brevo réessaie sur une réponse 5xx. Message seul : jamais l'adresse.
+		logger.error('Événements Brevo non appliqués', err instanceof Error ? err.message : 'inconnu');
 		throw error(500, 'Erreur serveur');
 	}
 	return json({ ok: true });

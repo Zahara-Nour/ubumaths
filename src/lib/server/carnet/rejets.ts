@@ -47,13 +47,19 @@ export const MAX_EVENTS = 100;
 
 const brevoEventSchema = z.object({
 	event: z.string().max(64),
-	email: z.string().max(320).optional()
+	email: z.string().max(320).nullish()
 });
+
+/**
+ * Dans un lot, une entrée illisible est ignorée au lieu de faire rejeter le lot
+ * entier : Brevo renverrait le même corps, et les vrais rejets du lot seraient perdus.
+ */
+const batchEntrySchema = brevoEventSchema.catch({ event: '', email: undefined });
 
 /** Corps d'un appel de Brevo : un événement, ou un lot d'événements. */
 export const brevoWebhookSchema = z.union([
 	brevoEventSchema,
-	z.array(brevoEventSchema).max(MAX_EVENTS)
+	z.array(batchEntrySchema).max(MAX_EVENTS)
 ]);
 
 export type BrevoWebhookBody = z.infer<typeof brevoWebhookSchema>;
@@ -72,7 +78,7 @@ export function isBrevoWebhookToken(authorization: string | null, expected: stri
 }
 
 /** Empreinte de l'adresse d'un événement, `null` si elle n'en est pas une. */
-function eventEmailHash(email: string | undefined): string | null {
+function eventEmailHash(email: string | null | undefined): string | null {
 	const parsed = parentEmailSchema.safeParse(email);
 	return parsed.success ? hashParentEmail(parsed.data) : null;
 }

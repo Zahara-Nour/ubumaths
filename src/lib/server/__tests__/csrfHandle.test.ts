@@ -85,6 +85,13 @@ describe('csrfHandle', () => {
 		expect(await refus(event)).toBeNull();
 	});
 
+	it('le chemin du webhook avec un slash final ou encodé n’est pas exempté', async () => {
+		for (const chemin of ['/api/webhooks/brevo/', '/api/webhooks/%62revo']) {
+			const event = evenement('POST', { host: 'www.chiph.re' }, chemin);
+			expect(await refus(event)).toMatchObject({ status: 403 });
+		}
+	});
+
 	it('une autre route sans origine reste refusée', async () => {
 		const event = evenement('POST', { host: 'www.chiph.re' }, '/api/webhooks/brevo/autre');
 		expect(await refus(event)).toEqual({

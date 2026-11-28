@@ -141,6 +141,43 @@ describe('applyBrevoEvents', () => {
 		expect(calls).toHaveLength(2);
 	});
 
+	it('lot avec une entrée illisible : les autres s’appliquent', async () => {
+		const { brevoWebhookSchema } = await import('../rejets');
+		const parsed = brevoWebhookSchema.safeParse([
+			null,
+			{ event: 'hard_bounce', email: null },
+			{ event: 42 },
+			{ event: 'hard_bounce', email: 'parent@example.test' }
+		]);
+		expect(parsed.success).toBe(true);
+		if (!parsed.success) return;
+		await applyBrevoEvents(parsed.data, fakeService());
+		expect(calls).toHaveLength(1);
+		expect(calls[0].filters[0]).toEqual(['eq', 'email_hash', sha256('parent@example.test')]);
+	});
+
+	it('panne de base en plein lot : erreur levée, le reste attend le renvoi de Brevo', async () => {
+		let n = 0;
+		const service = fakeService() as unknown as { from: (t: string) => unknown };
+		const from = service.from.bind(service);
+		service.from = (t: string) => {
+			n += 1;
+			if (n === 2) result = { data: null, error: { code: '57014' } };
+			return from(t);
+		};
+		await expect(
+			applyBrevoEvents(
+				[
+					{ event: 'hard_bounce', email: 'a@example.test' },
+					{ event: 'hard_bounce', email: 'b@example.test' },
+					{ event: 'hard_bounce', email: 'c@example.test' }
+				],
+				service as never
+			)
+		).rejects.toThrow();
+		expect(calls).toHaveLength(2);
+	});
+
 	it('panne de base : erreur levée (la route répond 500, Brevo réessaie)', async () => {
 		result = { data: null, error: { code: '57014', message: 'timeout' } };
 		await expect(
