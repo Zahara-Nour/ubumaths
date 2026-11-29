@@ -125,7 +125,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Triangles                          | 6G6   | 16        | publiée (2026-11-29) | `idees-6e-triangles`        |
 | Symétrie axiale                    | 6G7   | 13        | publiée (2026-11-29) | `idees-6e-symetrie`         |
 | Espace                             | 6G8   | 4         | publiée (2026-11-29) | `idees-6e-espace`           |
-| Organisation et gestion de données | 6P1   | 6         | prise (2026-11-29)   | `idees-6e-donnees`          |
+| Organisation et gestion de données | 6P1   | 6         | en prod (2026-11-29) | `idees-6e-donnees`          |
 | Probabilités                       | 6P2   | 3         | prise (2026-11-29)   | `idees-6e-probabilites`     |
 | Proportionnalité                   | 6P3   | 16        | publiée (2026-11-26) | `idees-6e-proportionnalite` |
 | Pensée informatique                | 6I1   | 10        | prise (2026-11-29)   | `idees-6e-informatique`     |
@@ -166,10 +166,6 @@ de contenu appliquée en prod.
 
 | Modèle (id court, titre)                                           | Session                   | Depuis     | Idées laissées par d'autres sessions |
 | ------------------------------------------------------------------ | ------------------------- | ---------- | ------------------------------------ |
-| 9d601156 Lis le diagramme en barres                                | `idees-6e-donnees`        | 2026-11-29 |                                      |
-| ebd55761 Que dit le diagramme circulaire ?                         | `idees-6e-donnees`        | 2026-11-29 |                                      |
-| b371908d Filtrer les données d'un tableau                          | `idees-6e-donnees`        | 2026-11-29 |                                      |
-| 6cabd2db Construire un tableau pour présenter des données          | `idees-6e-donnees`        | 2026-11-29 |                                      |
 | 7685b599 Droite, segment, demi-droite                              | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | 464b1661 Les symboles ⊥, //, ∈, ∉                                  | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | 5834743b Les codes : angles et longueurs égaux                     | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
