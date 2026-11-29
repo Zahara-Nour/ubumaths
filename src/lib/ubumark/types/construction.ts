@@ -676,19 +676,25 @@ export function arcText(points: readonly [string, string, string]): string {
  * droit) ; avec l'outil `noms`, il nomme les sommets, et les faits doivent être vrais
  * sur le dessin avec SES noms. Un code juste que l'énoncé ne demande pas est accepté ;
  * seul un code faux fait perdre. `equal` : groupes de côtés de même longueur, chaque côté
- * par ses deux bouts ; `rightAngles` : les sommets des angles droits. Seul dans la figure.
+ * par ses deux bouts ; `rightAngles` : les sommets des angles droits ; `equalAngles`
+ * (outil n° 91, `angle B = angle C`) : groupes d'angles de même mesure, chaque angle par son
+ * sommet (un coin de deux côtés), codés de petits arcs. Seul dans la figure.
  */
 export interface CodesCheck {
 	kind: 'codes';
 	equal: [string, string][][];
+	equalAngles: string[][];
 	rightAngles: string[];
 	line: number;
 }
 
-/** L'écriture des faits dans les messages à l'auteur : `codes AB = AC ; angle droit A` */
-export function codesText(check: Pick<CodesCheck, 'equal' | 'rightAngles'>): string {
+/** L'écriture des faits dans les messages à l'auteur : `codes AB = AC ; angle B = angle C ; angle droit A` */
+export function codesText(
+	check: Pick<CodesCheck, 'equal' | 'equalAngles' | 'rightAngles'>
+): string {
 	const facts = [
 		...check.equal.map((group) => group.map((side) => side.join('')).join(' = ')),
+		...check.equalAngles.map((group) => group.map((vertex) => `angle ${vertex}`).join(' = ')),
 		...check.rightAngles.map((vertex) => `angle droit ${vertex}`)
 	];
 	return `codes ${facts.join(' ; ')}`;

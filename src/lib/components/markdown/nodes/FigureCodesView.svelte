@@ -10,8 +10,9 @@
 	  sommet. Une lettre déjà posée change de sommet. Toucher un sommet nommé, sans lettre
 	  choisie, retire sa lettre ;
 	- outil Codes : toucher un côté pose un trait ; le toucher encore : deux, trois, puis
-	  rien. Toucher un coin, à l'intérieur du polygone, pose le petit carré de l'angle droit ;
-	  le toucher encore l'enlève ;
+	  rien. Toucher un coin, à l'intérieur du polygone, fait tourner son code : petit carré de
+	  l'angle droit, un, deux, trois petits arcs (angles de même mesure, outil n° 91), puis
+	  rien ;
 	- clavier : sommets, côtés et coins sont des boutons (Tab, puis Entrée ou Espace) ;
 	- « Effacer » retire le dernier code ou le dernier nom posé ;
 	- correction (`showSolution`, ou réponse fausse) : les noms et les codes attendus seuls,
@@ -74,8 +75,11 @@
 	const TICK_GAP = 4;
 	/** Distance du nom à son sommet (px) */
 	const NAME_OFFSET = 15;
+	/** Rayon du premier petit arc d'un coin, écart entre deux arcs (px) */
+	const ARC_RADIUS = 14;
+	const ARC_GAP = 3;
 	/** Distance du bouton d'un coin à son sommet, vers l'intérieur (px) */
-	const CORNER_OFFSET = 20;
+	const CORNER_OFFSET = 28;
 	const TOOL_LABELS: Record<CodesTool, string> = { noms: 'Noms', codes: 'Codes' };
 
 	/** Outil et lettre choisis, liés au bloc (la vue peut passer d'une question à l'autre) */
@@ -144,6 +148,12 @@
 		return from.some((p) => p.kind === 'droit' && same(p, vertex.at));
 	}
 
+	/** Nombre de petits arcs d'un coin (0 sans arc) */
+	function arcsAt(vertex: CodesVertex, from: readonly PlacedCode[]): number {
+		const found = from.find((p) => p.kind === 'arc' && same(p, vertex.at));
+		return found?.kind === 'arc' ? found.count : 0;
+	}
+
 	function commit(next: PlacedCode[]) {
 		answer?.onChange(serializeCodesAnswer(next));
 	}
@@ -192,12 +202,19 @@
 		);
 	}
 
+	/** Un coin tourne : rien → carré → 1 arc → 2 arcs → 3 arcs → rien (phase 0 du n° 91, Q1) */
 	function tapCorner(vertex: CodesVertex) {
 		if (!interactive) return;
-		const kept = placed.filter((p) => !(p.kind === 'droit' && same(p, vertex.at)));
-		commit(
-			rightAt(vertex, placed) ? kept : [...kept, { kind: 'droit', x: vertex.at.x, y: vertex.at.y }]
+		const kept = placed.filter(
+			(p) => !((p.kind === 'droit' || p.kind === 'arc') && same(p, vertex.at))
 		);
+		const { x, y } = vertex.at;
+		const arcs = arcsAt(vertex, placed);
+		if (rightAt(vertex, placed)) commit([...kept, { kind: 'arc', x, y, count: 1 }]);
+		else if (arcs === 1 || arcs === 2) {
+			commit([...kept, { kind: 'arc', x, y, count: (arcs + 1) as 2 | 3 }]);
+		} else if (arcs === 3) commit(kept);
+		else commit([...kept, { kind: 'droit', x, y }]);
 	}
 
 	function erase() {
@@ -252,6 +269,35 @@
 		return `M ${o.x + u.x * MARK} ${o.y + u.y * MARK} L ${o.x + (u.x + v.x) * MARK} ${o.y + (u.y + v.y) * MARK} L ${o.x + v.x * MARK} ${o.y + v.y * MARK}`;
 	}
 
+	/** Les petits arcs d'un coin, en SVG (du premier côté au second, par l'intérieur) */
+	function cornerArcs(
+		vertex: CodesVertex,
+		count: number,
+		sides: readonly CodesSide[],
+		toSvg: (x: number, y: number) => Position
+	): string[] {
+		const corner = cornerSidesOf(vertex.name, sides);
+		if (!corner || count === 0) return [];
+		const o = toSvg(vertex.at.x, vertex.at.y);
+		const [u, v] = corner.map((side) => {
+			const end = side.ends[0] === vertex.name ? side.b : side.a;
+			return unit(o, toSvg(end.x, end.y));
+		});
+		if (!u || !v) return [];
+		const sweep = u.x * v.y - u.y * v.x > 0 ? 1 : 0;
+		return Array.from({ length: count }, (_, k) => {
+			const r = ARC_RADIUS + k * ARC_GAP;
+			return `M ${o.x + u.x * r} ${o.y + u.y * r} A ${r} ${r} 0 0 ${sweep} ${o.x + v.x * r} ${o.y + v.y * r}`;
+		});
+	}
+
+	/** Le code d'un coin, dit à voix haute */
+	function cornerLabel(vertex: CodesVertex): string {
+		if (rightAt(vertex, placed)) return ', codé droit';
+		const arcs = arcsAt(vertex, placed);
+		return arcs > 0 ? `, codé de ${arcs} arc${arcs > 1 ? 's' : ''}` : '';
+	}
+
 	/** Où toucher un coin : sur la bissectrice, vers l'intérieur */
 	function cornerSpot(
 		vertex: CodesVertex,
@@ -289,7 +335,7 @@
 				? `Touche le sommet où poser ${letter}.`
 				: 'Touche une lettre, puis le sommet où la poser.';
 		}
-		return 'Touche un côté pour y mettre un trait (encore : deux, trois, puis rien). Touche un coin pour coder l’angle droit.';
+		return 'Touche un côté pour y mettre un trait (encore : deux, trois, puis rien). Touche un coin : angle droit, puis un, deux, trois arcs, puis rien.';
 	});
 </script>
 
@@ -321,6 +367,14 @@
 						/>
 					{/if}
 				{/if}
+				{#each cornerArcs(vertex, arcsAt(vertex, placed), geometry.sides, toSvg) as d, j (j)}
+					<path
+						data-testid="arc-eleve"
+						class="code-eleve"
+						class:code-juste={answer?.isCorrect === true}
+						{d}
+					/>
+				{/each}
 			{/each}
 		{/if}
 		<!-- Noms : ceux de l'élève, ou ceux de la correction -->
@@ -355,6 +409,9 @@
 						{@const d = cornerSquare(vertex, geometry.sides, toSvg)}
 						{#if d}<path {d} />{/if}
 					{/if}
+					{#each cornerArcs(vertex, arcsAt(vertex, solution), geometry.sides, toSvg) as d, j (j)}
+						<path {d} />
+					{/each}
 				{/each}
 			</g>
 		{/if}
@@ -394,8 +451,8 @@
 							r="12"
 							role="button"
 							tabindex="0"
-							aria-label="Angle au sommet {i + 1}{rightAt(vertex, placed) ? ', codé droit' : ''}"
-							aria-pressed={rightAt(vertex, placed)}
+							aria-label="Angle au sommet {i + 1}{cornerLabel(vertex)}"
+							aria-pressed={rightAt(vertex, placed) || arcsAt(vertex, placed) > 0}
 							onclick={() => tapCorner(vertex)}
 							onkeydown={(event) => onKey(event, () => tapCorner(vertex))}
 						/>
