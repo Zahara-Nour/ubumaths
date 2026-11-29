@@ -86,3 +86,13 @@ Questions posées (mots simples, un exemple chacune) : Q1 périmètre (7 points 
 début de fonction fourni, 2-3 variations, boucle exigée pour 226-227) ; Q3 hasard (faire écrire la partie sans
 hasard, ex. compter les 6 d'une liste de lancers) ; Q4 rangement (sur le nœud du point ; 231 → « définir une
 fonction ») ; Q5 accès (personne de plus) ; info : pas d'évaluation notée ni de combat.
+
+**D1 (David, 2026-11-29, « je te suis »)** : toutes les recos du § 3. Q1 les 8 points ; Q2 énoncé en mots, début
+de fonction fourni, un modèle par point, 2-3 variations, boucle exigée pour 226-227 ; Q3 la partie sans hasard ;
+Q4 sur le nœud du point, 231 → Fonctions Python › définir une fonction ; Q5 personne de plus avant la publication.
+
+**Q3 à reposer (2026-11-29)** : l'exemple de la reco (« compter les 6 d'une liste de lancers ») sort des bornes :
+`2de.json`, « Aucune connaissance sur les listes n'est exigée ». Sans liste, la partie sans hasard est mince
+(230, 392 : presque rien à écrire). Nouvelle piste : la ligne qui tire au hasard est DONNÉE dans le départ, et la
+case donne la même graine à l'élève et à la solution (retouche de l'outil 49 : `runOneGeneratorRefCase` refixe
+la graine avant l'appel de l'élève). Reposée à David avant d'écrire 230, 234, 392.
