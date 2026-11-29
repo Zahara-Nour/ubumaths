@@ -8,9 +8,9 @@ status: ouvert le 2026-11-29
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture._
+_Mis à jour le 2026-11-29, avant l'ouverture de la PR._
 
-- **État** : 7 écarts vérifiés (preuves rouges, sorties relevées § Phase 0), phase 0 VALIDÉE (Q1 à Q4 : recommandations suivies) · **Prochaine action** : tests rouges et correctifs (agent `mathast-expert`), revue `code-reviewer` Opus · **En attente de David** : rien · **Pièges en cours** : un seul lot mathAST à la fois ; pas de cas voisins · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln`, `fix/ecarts-mathast-ln`
+- **État** : les 7 écarts corrigés (preuves vertes), revue `code-reviewer` Opus faite deux fois (justesse : rien de bloquant), rendu vu à l'écran (Playwright, console de l'Atelier) · **Prochaine action** : PR, CI, merge ; puis clore le lot (registre barré par la tâche de nuit ou `pnpm ecarts rejouer --barrer`, `fait (#PR)` dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln`, `fix/ecarts-mathast-ln`
 
 ## Écarts du lot (7)
 
@@ -50,3 +50,15 @@ Questions :
 ## Journal
 
 - 2026-11-29 : lot pris, worktree ouvert.
+- 2026-11-29 : correctifs (agent `mathast-expert`) : bouton fini sous condition (`pedagogical-simplify/finish.ts`), ligne ramenée à la saisie quand le développement de ln ne sert qu'à une annulation qui change le domaine (`keep-domain.ts`, `asTyped`), conditions lues lettre par lettre (`tidy/conditions.ts`), `exp-ln` en passage descendant, une étape par réécriture (`applyRulesDeepOnceLimited`), `.factoriser` prend le bouton de `.simplifier`, règle `ln-quotient-combine`.
+- 2026-11-29 : revue Opus (≈ 80 saisies sondées, aucune condition ni étape fausse) ; ses points A à F corrigés.
+
+## Laissés (cas voisins sans cas réel, hors registre)
+
+Relevés par la revue, pas corrigés (règle : pas de chasse aux cas voisins) :
+
+- `.factoriser ln(2x) − ln(2x)` : la ligne montre `ln x + ln 2 − (ln x + ln 2)` (déjà sur `main`) ; le bouton « pour x > 0 » → 0 est juste.
+- `.simplifier ln(6y) − ln(2y) + x/x` : bouton `1 + ln 6 − ln 2`, pas `1 + ln 3`.
+- `ln(x+y) + ln z − ln((x+y)z)` : condition redondante « et z(x+y) > 0 ».
+- `ln(−(x+y)z)` : condition écrite « −(x+y) > 0 » au lieu de « x+y < 0 ».
+- `ln(xy) + ln(−x) − ln(−x)` : ligne réordonnée (pas de développement de ln, donc pas `asTyped`).
