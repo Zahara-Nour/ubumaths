@@ -1172,3 +1172,7 @@ validée n'en voyait que 7 familles sur 22 lignes. Familles :
 
 Le code de l'Atelier qui fait la différence : `calcul.ts` (réduction, `reducedExponents`,
 conditions Q3 / V61, refus d'une intégrale bornée à paramètre, `collapseLnAbs`).
+
+**Réponses de David (2026-11-29)** : N1 oui (le registre refuse comme l'Atelier, même message) ;
+N2 oui (le registre prend l'écriture de l'Atelier). Garde R5 écrite d'abord,
+`src/lib/atelier/__tests__/integrer-registre.test.ts` (261 lignes, 106 rouges avant l'écriture).
