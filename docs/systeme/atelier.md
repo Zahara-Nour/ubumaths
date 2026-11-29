@@ -769,7 +769,9 @@ collé se lit `ℝ \ {1}`. **d)** Une fonction qui CITE une fonction à ensemble
 `citedIntervals` (points fixes, dans `recomputeAll`) range l'héritage dans
 `FunctionObject.inheritedInterval`, jamais sauvegardé, et `intervalDomainOf` le croise avec le
 `sur` propre de g — calculs, refus de `g(−2)`, étiquette de la carte et tracé suivent ; le champ
-de la carte garde ce que l'élève a écrit. `.résoudre g(x)=5` et `.résoudre f(x)+1=5` donnent
+de la carte garde ce que l'élève a écrit. L'ensemble écrit en français (`intervalText` : étiquette, console,
+messages, Propriétés) a la virgule décimale (`]1,5 ; +∞[`, #3363 ; le moteur écrit `1.5`), protégée
+en `{,}` par `setLatex` (`properties.ts`) ; le champ « ensemble » de la carte n'est pas touché. `.résoudre g(x)=5` et `.résoudre f(x)+1=5` donnent
 tous deux 2. `g(x) = f(2x)` hérite de {x : 2x ∈ I} (`citedIntervals` rend aussi les **conditions**, rangées dans `FunctionObject.inheritedConditions`, jamais sauvegardées) : `.domaine g` dit « (ensemble hérité : 2x doit être dans [0 ; +∞[) » (Q2 du chantier composees). `g(x) = f(x^2)` (u non affine) ou un héritage vide passent g en **erreur**, en français.
 **e)** `.variations … dans [a;b]` inchangé. **f)** Dans « Sur le graphique » (`CurveSettings`),
 une tangente hors de l'ensemble (une borne fermée est dedans) et une aire dont [a ; b] sort
@@ -1744,6 +1746,11 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   curseur à la fin. Le champ reste monté, caché au repos (sa sortie range comme avant). Pas de
   lignes pendant la frappe ni après un refus : celles de l'ancienne définition feraient croire la
   saisie rangée.
+- **« sinon » tapé dans la carte** (PR 2 du chantier, #3363) : MathLive fait de « sin » le sinus
+  dès la 3e lettre (`x^2\sin on`). `sinonAtCaret` (`natural-input.ts`) en fait le mot
+  `\text{ sinon }` à l'espace qui suit, après un « pour » seulement ; au rangement,
+  `withSinonWord` (`piecewise.ts`) réécrit `\sin on` final quand `piecesOf` voit une écriture par
+  morceaux (Entrée sans espace). `f(x) = 2x sinon` seule reste un sinus.
 - **Le point de couleur** (`CurveStylePopover.svelte`) ouvre couleur, épaisseur et style du
   trait (`setDisplay`) ; une fonction jamais tracée propose « Tracer f ».
 - **Le menu** (`DropdownMenu`) : **Affichage** — « Tangente », « Aire sous la courbe »
