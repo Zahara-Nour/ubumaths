@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, preuves faites, PR à ouvrir._
+_Mis à jour le 2026-11-29, après #3411 (mergée, migration PAS encore jouée en prod)._
 
-- **État** : 20 modèles publiés en prod portent 34 `\dots` ; exportés dans `scripts/questions/dots-ldots/`, remplacés (16 `\cdots`, 18 `\ldots`), specs vertes, migration `20261129175715_questions_dots_ldots_contenu.sql` commitée.
-- **Prochaine action** : PR → CI → merge → `db:migrate` (seule migration en attente ?) → vérifier 0 `\\dots` en prod → verser le journal.
-- **En attente de David** : rien.
-- **Pièges en cours** : `--dir` RELATIF pour `migration-contenu.ts` (sinon chemin de la machine dans la migration) ; après un commit, `MM` = index laissé par lint-staged → `git restore --staged` ; `migration list --linked` avant `db:migrate`.
-- **Worktree / branche** : `ubumaths-wt-dots-ldots` · `fix/dots-ldots`.
+- **État** : #3411 mergée (20 modèles, 34 `\dots` → 16 `\cdots` + 18 `\ldots`) ; migration `20261129175715_questions_dots_ldots_contenu.sql` prête, 4 conditions réunies (accès : personne ; preuve rouge faite ; `security-auditor` sans finding ; additive avec rollback).
+- **Prochaine action** : `db:migrate` dès que `migration list --linked` ne montre plus QUE `20261129175715` (ou que David accepte de tout pousser) → vérifier en prod 0 `\dots` dans `question_templates` → verser le journal (`docs/archive/wip/dots-ldots/`).
+- **En attente de David** : au merge, 5 migrations d'autres chantiers aussi en attente (`idees-6e-espace` 180111, `idees-6e-mediatrices` 180441, 2-497 181251, `idees-6e-donnees` 181411 + 181420) : `db:migrate` les pousserait toutes → pas joué.
+- **Pièges en cours** : `db:migrate` pousse TOUTES les migrations en attente ; la garde refuse si un des 20 modèles a changé en prod entre-temps (régénérer depuis un nouvel export).
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -37,3 +37,4 @@ rendu en commande brute ; corrigé là-bas en `\ldots`. 64 autres `\dots` dans `
   local 929518d9 ; `convertLatexToMarkup` de MathLive : `\dots` → `ML__error`, `\cdots` et
   `\ldots` sans erreur dans chaque contexte du lot (somme, chaîne d'inégalités, ensemble, `x=`).
   L'aperçu de `/dev/modeles` n'affiche pas les étapes `steps` après une réponse fausse (2ffa6d80).
+- #3411 mergée. `db:migrate` NON joué : 5 migrations d'autres chantiers en attente au même moment.
