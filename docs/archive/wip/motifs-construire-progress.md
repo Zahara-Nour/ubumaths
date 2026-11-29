@@ -1,20 +1,17 @@
 ---
 title: Modèles « construis l'étape suivante » (bloc ```motif) pour 6-143, CM1-066, CM2-069
 date: 2026-11-29
-status: ouvert, lot écrit
+status: clos (2026-11-29)
 ---
 
 # Chantier `motifs-construire`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3396 et la migration jouée en prod._
+_Mis à jour le 2026-11-29 : chantier clos._
 
-- **État** : #3391 et #3396 mergées. Migration `20261129161339` jouée en prod le 2026-11-29 (par la session idees-2de-geometrie, avec ses deux migrations). Vérifié en prod : les 3 brouillons (`557f32a9` CM1, `dcb448fb` CM2, `974dd27b` 6e) sont sur « Algèbre > Premiers pas algébriques > suites de motifs », tags CM1-066 / CM2-069 / 6-143, `updated_at` préservé, toujours `draft`.
-- **Prochaine action** : relecture de David → publication (`publier-lot.ts --dir <chemin absolu>`, lancée par David).
-- **En attente de David** : relecture dans `/dev/modeles?titre=construire%20l'étape`.
-- **Pièges en cours** : `create-questions`/`publier-lot` : `--dir` en chemin ABSOLU du worktree (règle du 2026-11-29, d1272dab3d) ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : clos. Trois modèles publiés en prod le 2026-11-29 (CM1-066 `557f32a9`, CM2-069 `dcb448fb`, 6-143 `974dd27b`), rangés et tagués (#3391, #3396, migration `20261129161339`).
+- **Prochaine action** : aucune.
 
 ## Contexte
 
@@ -139,3 +136,12 @@ Livraison : un seul lot (13 variations), brouillons en prod, relecture dans `/de
 - David a lancé `create-questions --publier` : CM1 `557f32a9`, CM2 `dcb448fb`, 6e `974dd27b`.
 - `migration-rangement.ts` : les trois → « Algèbre > Premiers pas algébriques > suites de motifs »,
   points CM1-066, CM2-069, 6-143. Test d'intégration (`migrations-rangement-tags`) vert.
+
+## Publication et clôture (2026-11-29)
+
+- Migration `20261129161339` jouée en prod par la session `idees-2de-geometrie` (avec ses deux
+  migrations, accord de David). Vérifié en prod : nœud, tags et `updated_at` conformes.
+- Relecture validée par David ; `publier-lot.ts --publier` lancé par David. Relu en prod : les
+  trois modèles `published`, nœud et tags intacts.
+- Rien à verser dans `docs/systeme/` : le bloc ` ```motif ` y est déjà décrit (`ubumark.md`
+  § Motif à continuer). Script du lot : `docs/wip/questions/motifs-construire.py`.
