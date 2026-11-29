@@ -345,6 +345,8 @@ CONSIGNE_N2 = ('Développe et réduis. Écris le résultat sous forme réduite :
 
 M2_MOINS_CARRE = ('Le signe « − » devant le carré change le signe de TOUS les termes du carré '
                   'développé, pas seulement du premier.')
+M2_SIGNE_DP2 = ('Le double produit du second carré a le signe du produit de ses deux termes, '
+                'multiplié par le signe qui précède ce carré.')
 M2_DP_OUBLI = ('Tu as oublié le double produit : le développement d\'un carré a trois termes, '
                'pas deux.')
 M2_DP_ET_MOINS = ('Tu as laissé le double produit sans changer son signe : le signe « − » '
@@ -375,8 +377,8 @@ N2_V0 = variation(
     [case('{{eval:c-a^2*x^2-2*a*b*x-b^2}}', [
         erreur('{{eval:c-a^2*x^2+2*a*b*x+b^2}}', M2_MOINS_CARRE, 'Moins appliqué au seul premier terme'),
         erreur('{{eval:c-a^2*x^2-b^2}}', M2_DP_OUBLI, 'Double produit oublié'),
-        erreur('{{eval:c+a^2*x^2+2*a*b*x+b^2}}', M2_DP_ET_MOINS,
-               'Moins appliqué au carré avant de le développer'),
+        erreur('{{eval:c-a^2*x^2+2*a*b*x-b^2}}', M2_DP_ET_MOINS,
+               'Double produit gardé sans changer son signe'),
     ])],
     [
         'On développe le carré : $({{eval:a*x+b}})^2={{eval:a^2*x^2}}{{eval:2*a*b*x;+}}'
@@ -396,8 +398,8 @@ N2_V1 = variation(
      var('d', '1..9;±')],
     [case('{{eval:(a^2+s*c^2)*x^2+2*(a*b+s*c*d)*x+b^2+s*d^2}}', [
         erreur('{{eval:(a^2+s*c^2)*x^2+b^2+s*d^2}}', M2_DP_OUBLI, 'Double produit oublié'),
-        erreur('{{eval:(a^2+s*c^2)*x^2+2*(a*b+c*d)*x+b^2+d^2}}', M2_MOINS_SECOND,
-               'Moins appliqué au seul premier terme du second carré'),
+        erreur('{{eval:(a^2+s*c^2)*x^2+2*(a*b-s*c*d)*x+b^2+s*d^2}}', M2_SIGNE_DP2,
+               'Signe du double produit du second carré'),
         erreur('{{eval:(a+s*c)*x^2+2*(a*b+s*c*d)*x+b^2+s*d^2}}', M2_C_PAS_CARRE,
                'Coefficient de x non élevé au carré'),
     ])],
@@ -411,13 +413,13 @@ N2_V1 = variation(
     ],
     'Développe chaque carré à part (avec son double produit), puis {{if:s==1|additionne|soustrais}} '
     'les deux résultats et regroupe les termes de même degré.',
-    ['a^2+s*c^2!=0', 'a*b+s*c*d!=0', 'b^2+s*d^2!=0', 'a!=c || b!=d'],
+    ['a^2+s*c^2!=0', 'a*b+s*c*d!=0', 'b^2+s*d^2!=0', 'a!=c'],
 )
 
 # --- v2 : (ax + b)² − (cx − d)(cx + d) ----------------------------------------------------
 N2_V2 = variation(
     CONSIGNE_N2 + '\n\n$$({{eval:a*x+b}})^2-({{eval:c*x-d}})({{eval:c*x+d}})$$\n\n$?$',
-    [X, var('a', '2..6'), var('b', '1..9;±'), var('c', '1..5'), var('d', '1..9')],
+    [X, var('a', '2..6'), var('b', '1..9;±'), var('c', '2..5'), var('d', '1..9')],
     [case('{{eval:(a^2-c^2)*x^2+2*a*b*x+b^2+d^2}}', [
         erreur('{{eval:(a^2-c^2)*x^2+2*a*b*x+b^2-d^2}}', M2_MOINS_PRODUIT,
                'Moins non distribué sur le dernier terme'),
@@ -501,7 +503,7 @@ def specs_n2():
     s += specs_erreurs(0, v, [
         (poly([(-4, 'x^2'), (12, 'x'), (14, '')]), M2_MOINS_CARRE, 'moins au premier terme'),
         (poly([(-4, 'x^2'), (-4, '')]), M2_DP_OUBLI, 'double produit oublié'),
-        (poly([(4, 'x^2'), (12, 'x'), (14, '')]), M2_DP_ET_MOINS, 'moins avant développement'),
+        (poly([(-4, 'x^2'), (12, 'x'), (-4, '')]), M2_DP_ET_MOINS, 'double produit non changé'),
     ], 'v0')
     # v1 : (2x − 3)² − (x + 4)² = 3x² − 20x − 7
     v = {'s': -1, 'a': 2, 'b': -3, 'c': 1, 'd': 4}
@@ -512,7 +514,7 @@ def specs_n2():
         spec('v1 : non réduit', 1, v, 'bad_form', ['4x^2-12x+9-x^2-8x-16'], violations=['form']),
     ]
     s += specs_erreurs(1, v, [
-        (poly([(3, 'x^2'), (-4, 'x'), (25, '')]), M2_MOINS_SECOND, 'moins au seul premier terme'),
+        (poly([(3, 'x^2'), (-4, 'x'), (-7, '')]), M2_SIGNE_DP2, 'signe du double produit du second carré'),
         (poly([(3, 'x^2'), (-7, '')]), M2_DP_OUBLI, 'double produit oublié'),
         (poly([(1, 'x^2'), (-20, 'x'), (-7, '')]), M2_C_PAS_CARRE, 'coefficient non carré'),
     ], 'v1')
@@ -703,7 +705,7 @@ N3_V3 = variation(
         + '$$',
     ],
     'Prends pour dénominateur commun le produit des deux dénominateurs ; multiplie chaque '
-    'numérateur par le dénominateur de l\'AUTRE fraction, puis additionne.',
+    'numérateur par le dénominateur de l\'AUTRE fraction, puis {{if:sb==1|additionne|soustrais}}.',
     ['p!=q', 'a!=b', 'a*q+sb*b*p!=0'],
 )
 

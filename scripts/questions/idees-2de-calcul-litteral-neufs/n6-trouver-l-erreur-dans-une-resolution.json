@@ -54,7 +54,18 @@
 					"expression": "0..3"
 				}
 			],
-			"conditions": ["(a)+(c)!=0", "xf0!=x0", "xf1!=x0", "xf2!=x0"],
+			"conditions": [
+				"(a)+(c)!=0",
+				"(a)-(c)!=1",
+				"(a)-(c)!=-1",
+				"(a)+(c)!=1",
+				"(a)+(c)!=-1",
+				"a!=1",
+				"a!=-1",
+				"xf0!=x0",
+				"xf1!=x0",
+				"xf2!=x0"
+			],
 			"blanks": [
 				{
 					"expectedAnswer": "{{er}}"
@@ -74,7 +85,7 @@
 			"correction": {
 				"steps": [
 					"**Résolution juste.** $$\\begin{align}{{eval:(a)*x+(b)}}={{eval:(c)*x+(d)}}&\\iff {{eval:(a)*x}}{{eval:-(c)*x;+}}={{eval:(d)-(b)}}\\\\&\\iff {{eval:((a)-(c))*x}}={{eval:(d)-(b)}}\\\\&\\iff x=\\frac{ {{eval:(d)-(b)}} }{ {{eval:(a)-(c)}} }={{x0}}\\end{align}$$",
-					"**Étape fausse.** L'erreur se trouve ici : {{if:er==0|à l'étape 1, on a déplacé $b$ vers le membre de droite sans changer son signe : $+b$ devient $-b$ (on obtient $d-b$, pas $d+b$).|{{if:er==1|à l'étape 2, on a écrit $a+c$ : en factorisant $ax-cx$, le coefficient de $x$ est $a-c$.|{{if:er==2|à l'étape 3, on a divisé par $a$ : il faut diviser par le coefficient de $x$ obtenu, $a-c={{eval:(a)-(c)}}$.|à l'étape 4, le signe a été perdu : ${{eval:(d)-(b)}}$ divisé par ${{eval:(a)-(c)}}$ vaut ${{x0}}$, pas ${{xf3}}$ (le quotient de deux nombres de même signe est positif, de signes contraires négatif).}}}}}}",
+					"**Étape fausse.** L'erreur se trouve ici : {{if:er==0|à l'étape 1, le nombre ${{b}}$ a changé de membre sans changer de signe : on doit obtenir ${{eval:(d)-(b)}}$ dans le membre de droite, pas ${{eval:(d)+(b)}}$.|{{if:er==1|à l'étape 2, on a écrit ${{eval:(a)+(c)}}x$ : en regroupant ${{eval:(a)*x}}{{eval:-(c)*x;+}}$, le coefficient de $x$ est ${{eval:(a)-(c)}}$.|{{if:er==2|à l'étape 3, on a divisé par ${{a}}$ : il faut diviser par le coefficient de $x$ obtenu, ${{eval:(a)-(c)}}$.|à l'étape 4, le signe a été perdu : ${{eval:(d)-(b)}}$ divisé par ${{eval:(a)-(c)}}$ vaut ${{x0}}$, pas ${{xf3}}$ (le quotient de deux nombres de même signe est positif, de signes contraires négatif).}}}}}}",
 					"Les lignes suivantes reprennent le résultat de la ligne fausse : leur solution n'est donc pas celle de l'équation. La bonne solution est $\\textcolor{{{color:primary.0}}}{S=\\{ {{x0}} \\}}$."
 				]
 			},
@@ -135,6 +146,10 @@
 			"conditions": [
 				"(k)*(u)-(w)!=0",
 				"(k)*(u)+(w)!=0",
+				"(k)*(u)-(w)!=1",
+				"(k)*(u)-(w)!=-1",
+				"(k)*(u)+(w)!=1",
+				"(k)*(u)+(w)!=-1",
 				"yf0!=x0",
 				"yf1!=x0",
 				"yf2!=x0",
@@ -159,11 +174,11 @@
 			"correction": {
 				"steps": [
 					"**Résolution juste.** $$\\begin{align}{{k}}({{eval:(u)*x+(v)}})={{eval:(w)*x+(z)}}&\\iff {{eval:(k)*(u)*x}}{{eval:(k)*(v);+}}={{eval:(w)*x+(z)}}\\\\&\\iff {{eval:(k)*(u)*x}}{{eval:-(w)*x;+}}={{eval:(z)-(k)*(v)}}\\\\&\\iff {{eval:((k)*(u)-(w))*x}}={{eval:(z)-(k)*(v)}}\\\\&\\iff x=\\frac{ {{eval:(z)-(k)*(v)}} }{ {{eval:(k)*(u)-(w)}} }={{x0}}\\end{align}$$",
-					"**Étape fausse.** L'erreur se trouve ici : {{if:er==0|à l'étape 1, la distribution est oubliée : $k$ multiplie $ux$ **et** $v$, on obtient ${{eval:(k)*(v)}}$ et non ${{v}}$.|{{if:er==1|à l'étape 2, le terme ${{eval:(k)*(v)}}$ passe dans l'autre membre **sans changer de signe**.|{{if:er==2|à l'étape 3, on a écrit $ku+w$ : le coefficient de $x$ est $ku-w={{eval:(k)*(u)-(w)}}$.|à l'étape 4, on a divisé par ${{eval:(k)*(u)}}$ seulement : il faut diviser par le coefficient de $x$ obtenu, ${{eval:(k)*(u)-(w)}}$.}}}}}}",
+					"**Étape fausse.** L'erreur se trouve ici : {{if:er==0|à l'étape 1, la distribution est oubliée : ${{k}}$ multiplie ${{eval:(u)*x}}$ **et** ${{v}}$, on obtient ${{eval:(k)*(v)}}$ et non ${{v}}$.|{{if:er==1|à l'étape 2, le terme ${{eval:(k)*(v)}}$ passe dans l'autre membre **sans changer de signe**.|{{if:er==2|à l'étape 3, on a écrit ${{eval:(k)*(u)+(w)}}x$ : le coefficient de $x$ est ${{eval:(k)*(u)-(w)}}$.|à l'étape 4, on a divisé par ${{eval:(k)*(u)}}$ seulement : il faut diviser par le coefficient de $x$ obtenu, ${{eval:(k)*(u)-(w)}}$.}}}}}}",
 					"Les lignes suivantes reprennent le résultat de la ligne fausse : leur solution n'est donc pas celle de l'équation. La bonne solution est $\\textcolor{{{color:primary.0}}}{S=\\{ {{x0}} \\}}$."
 				]
 			},
-			"hint": "Commence par développer $k(ux+v)$, puis refais toi-même la résolution : la première de tes lignes qui diffère de celle de l'élève est la ligne fausse."
+			"hint": "Commence par développer le produit du membre de gauche, puis refais toi-même la résolution : la première de tes lignes qui diffère de celle de l'élève est la ligne fausse."
 		}
 	],
 	"testSpecs": [
@@ -234,13 +249,13 @@
 			"variables": {
 				"x0": "2",
 				"a": "3",
-				"c": "-2",
+				"c": "-1",
 				"b": "-5",
-				"d": "5",
+				"d": "3",
 				"er": "1",
-				"xf0": "0",
-				"xf1": "10",
-				"xf2": "\\frac{10}{3}",
+				"xf0": "-\\frac{1}{2}",
+				"xf1": "4",
+				"xf2": "\\frac{8}{3}",
 				"xf3": "-2"
 			},
 			"expected": {
@@ -254,13 +269,13 @@
 			"variables": {
 				"x0": "2",
 				"a": "3",
-				"c": "-2",
+				"c": "-1",
 				"b": "-5",
-				"d": "5",
+				"d": "3",
 				"er": "1",
-				"xf0": "0",
-				"xf1": "10",
-				"xf2": "\\frac{10}{3}",
+				"xf0": "-\\frac{1}{2}",
+				"xf1": "4",
+				"xf2": "\\frac{8}{3}",
 				"xf3": "-2"
 			},
 			"expected": {
@@ -274,20 +289,20 @@
 			"variables": {
 				"x0": "2",
 				"a": "3",
-				"c": "-2",
+				"c": "-1",
 				"b": "-5",
-				"d": "5",
+				"d": "3",
 				"er": "1",
-				"xf0": "0",
-				"xf1": "10",
-				"xf2": "\\frac{10}{3}",
+				"xf0": "-\\frac{1}{2}",
+				"xf1": "4",
+				"xf2": "\\frac{8}{3}",
 				"xf3": "-2"
 			},
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
 			},
-			"answers": ["1", "\\{ 10 \\}"]
+			"answers": ["1", "\\{ 4 \\}"]
 		},
 		{
 			"description": "v0 : division par a → étape 3",
@@ -419,13 +434,13 @@
 				"k": "3",
 				"u": "2",
 				"v": "4",
-				"w": "5",
-				"z": "14",
+				"w": "4",
+				"z": "16",
 				"er": "0",
-				"yf0": "10",
-				"yf1": "26",
-				"yf2": "\\frac{2}{11}",
-				"yf3": "\\frac{1}{3}"
+				"yf0": "6",
+				"yf1": "14",
+				"yf2": "\\frac{2}{5}",
+				"yf3": "\\frac{2}{3}"
 			},
 			"expected": {
 				"status": "correct"
@@ -440,13 +455,13 @@
 				"k": "3",
 				"u": "2",
 				"v": "4",
-				"w": "5",
-				"z": "14",
+				"w": "4",
+				"z": "16",
 				"er": "0",
-				"yf0": "10",
-				"yf1": "26",
-				"yf2": "\\frac{2}{11}",
-				"yf3": "\\frac{1}{3}"
+				"yf0": "6",
+				"yf1": "14",
+				"yf2": "\\frac{2}{5}",
+				"yf3": "\\frac{2}{3}"
 			},
 			"expected": {
 				"status": "incorrect"
@@ -461,19 +476,19 @@
 				"k": "3",
 				"u": "2",
 				"v": "4",
-				"w": "5",
-				"z": "14",
+				"w": "4",
+				"z": "16",
 				"er": "0",
-				"yf0": "10",
-				"yf1": "26",
-				"yf2": "\\frac{2}{11}",
-				"yf3": "\\frac{1}{3}"
+				"yf0": "6",
+				"yf1": "14",
+				"yf2": "\\frac{2}{5}",
+				"yf3": "\\frac{2}{3}"
 			},
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
 			},
-			"answers": ["0", "\\{ 10 \\}"]
+			"answers": ["0", "\\{ 6 \\}"]
 		},
 		{
 			"description": "v1 : signe gardé → étape 2",
@@ -611,13 +626,13 @@
 				"k": "-3",
 				"u": "2",
 				"v": "2",
-				"w": "5",
-				"z": "-17",
+				"w": "4",
+				"z": "-16",
 				"er": "3",
-				"yf0": "\\frac{19}{11}",
-				"yf1": "\\frac{23}{11}",
-				"yf2": "11",
-				"yf3": "\\frac{11}{6}"
+				"yf0": "\\frac{9}{5}",
+				"yf1": "\\frac{11}{5}",
+				"yf2": "5",
+				"yf3": "\\frac{5}{3}"
 			},
 			"expected": {
 				"status": "correct"
@@ -632,13 +647,13 @@
 				"k": "-3",
 				"u": "2",
 				"v": "2",
-				"w": "5",
-				"z": "-17",
+				"w": "4",
+				"z": "-16",
 				"er": "3",
-				"yf0": "\\frac{19}{11}",
-				"yf1": "\\frac{23}{11}",
-				"yf2": "11",
-				"yf3": "\\frac{11}{6}"
+				"yf0": "\\frac{9}{5}",
+				"yf1": "\\frac{11}{5}",
+				"yf2": "5",
+				"yf3": "\\frac{5}{3}"
 			},
 			"expected": {
 				"status": "incorrect"
@@ -653,19 +668,19 @@
 				"k": "-3",
 				"u": "2",
 				"v": "2",
-				"w": "5",
-				"z": "-17",
+				"w": "4",
+				"z": "-16",
 				"er": "3",
-				"yf0": "\\frac{19}{11}",
-				"yf1": "\\frac{23}{11}",
-				"yf2": "11",
-				"yf3": "\\frac{11}{6}"
+				"yf0": "\\frac{9}{5}",
+				"yf1": "\\frac{11}{5}",
+				"yf2": "5",
+				"yf3": "\\frac{5}{3}"
 			},
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
 			},
-			"answers": ["3", "\\{ \\frac{11}{6} \\}"]
+			"answers": ["3", "\\{ \\frac{5}{3} \\}"]
 		}
 	]
 }

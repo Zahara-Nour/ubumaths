@@ -60,7 +60,7 @@
 						},
 						{
 							"answer": "{{if:s==1|]{{eval:-(k)}};+\\infty[|]-\\infty;{{eval:-(k)}}[}}",
-							"message": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c.",
+							"message": "Vérifie le signe de la borne : on divise {{eval:(d)-(b)}} par {{eval:(a)-(c)}}.",
 							"label": "Signe de la borne"
 						}
 					]
@@ -130,7 +130,7 @@
 						},
 						{
 							"answer": "{{if:s==1|]-\\infty;{{eval:-(k)}}]|[{{eval:-(k)}};+\\infty[}}",
-							"message": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c.",
+							"message": "Vérifie le signe de la borne : on divise {{eval:(d)-(b)}} par {{eval:(a)-(c)}}.",
 							"label": "Signe de la borne"
 						}
 					]
@@ -215,7 +215,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+				"expectedErrorMessage": "Vérifie le signe de la borne : on divise 12 par 3."
 			},
 			"answers": ["]-4;+\\infty["]
 		},
@@ -286,7 +286,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+				"expectedErrorMessage": "Vérifie le signe de la borne : on divise 4 par -2."
 			},
 			"answers": ["]-\\infty;2["]
 		},
@@ -357,7 +357,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+				"expectedErrorMessage": "Vérifie le signe de la borne : on divise 6 par 2."
 			},
 			"answers": ["]-\\infty;-3]"]
 		},
@@ -428,7 +428,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+				"expectedErrorMessage": "Vérifie le signe de la borne : on divise 1 par -1."
 			},
 			"answers": ["[1;+\\infty["]
 		}

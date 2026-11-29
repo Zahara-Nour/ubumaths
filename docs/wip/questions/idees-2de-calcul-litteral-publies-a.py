@@ -150,7 +150,7 @@ F1_COMMUN = variation(
     ],
     'Repère la parenthèse qui apparaît dans les deux termes : c\'est le facteur commun. Ce qui '
     'reste de chaque terme, tu l\'écris dans une seconde parenthèse, puis tu la réduis.',
-    ['g != 0', 'h != 0', 'g*b != h*a'],
+    ['g != 0', 'h != 0', 'g*b != h*a', 'gcd(abs(a),abs(b)) == 1', 'gcd(abs(g),abs(h)) == 1'],
 )
 
 # (v3) ax² + bx = g·x·(ax + b) avec g de 2 à 5 et gcd(a, b) = 1 : « le plus possible ».
@@ -224,7 +224,8 @@ F1_CARRES = variation(
     ],
     'Reconnais une différence de deux carrés $A^2 - B^2$ : repère $A$ et $B$, écris $(A - B)(A + B)$ '
     'puis réduis chaque parenthèse.',
-    ['u1 != 0', 'u2 != 0', 'v1 != 0', 'v2 != 0'],
+    ['u1 != 0', 'u2 != 0', 'v1 != 0', 'v2 != 0', 'gcd(abs(u1),abs(v1)) == 1',
+     'gcd(abs(u2),abs(v2)) == 1'],
 )
 
 # (v5) t = 0 : x² − a avec a non carré (racine) ; t = 1 : x² − p²/q² (fractions).
@@ -335,6 +336,8 @@ SPECS_D16 = [
     spec('F1 commun : facteurs dans l\'autre ordre', 0, V_COM1, 'correct', ['(4x+2)(2x+3)']),
     spec('F1 commun : second facteur non réduit', 0, V_COM1, 'bad_form', ['(2x+3)(x-2+3x+4)']),
     spec('F1 commun : développé recopié', 0, V_COM1, 'bad_form', ['8x^2+16x+6']),
+    spec('F1 commun : facteur numérique sorti (tirage écarté par les conditions)', 0, V_COM1,
+         'bad_form', ['2(2x+3)(2x+1)']),
     spec('F1 commun : (2x+3)(x−2) − (2x+3)(3x+4) = (2x+3)(−2x−6)', 0, V_COM2, 'correct',
          ['(2x+3)(-2x-6)']),
     spec('F1 commun : − non appliqué au second facteur', 0, V_COM2, 'incorrect', ['(2x+3)(4x+2)'],
@@ -365,6 +368,9 @@ SPECS_D16 = [
     spec('F1 carrés : autre ordre', 2, V_CAR1, 'correct', ['(3x+3)(3x-7)']),
     spec('F1 carrés : (3x−2−5)(3x−2+5) non réduit', 2, V_CAR1, 'bad_form',
          ['(3x-2-5)(3x-2+5)']),
+    spec('F1 carrés : facteur numérique sorti (tirage écarté par les conditions)', 2,
+         {'x': 'x|x', 't': 0, 'a': 2, 'b': 1, 'n': 5, 'c': 1, 'd': 1}, 'bad_form',
+         ['4(x-2)(x+3)']),
     spec('F1 carrés : carré de la différence', 2, V_CAR1, 'incorrect', ['(3x-7)^2'],
          ERR_F1_CARRE_DIFF),
     spec('F1 carrés : constante b oubliée', 2, V_CAR1, 'incorrect', ['(3x-5)(3x+5)'],
@@ -572,7 +578,7 @@ F3_LITTERAL = variation(
                si('w==0', avec(G_ERR_0A), avec(G_ERR_1A)), 'Signe perdu en changeant de membre'),
         erreur(si('w==0', avec('§1-\\frac{ §0 }{ §3 }'), avec('\\frac{ §0 }{ §3 }-§1')),
                si('w==0', avec(G_ERR_0B), avec(G_ERR_1B)), 'Mauvais terme divisé'),
-        erreur(si('w==0', avec('\\frac{ §1+§0 }{ §3 }'), avec('§0 ( §3-§1 )')),
+        erreur(si('w==0', avec('\\frac{ §1+§0 }{ §3 }'), avec('( §0-§1 ) §3')),
                si('w==0', avec(G_ERR_0C), avec(G_ERR_1C)), 'Opération inverse mal choisie'),
     ], {'requiredForm': {'pattern': 'u'}})],
     [
@@ -641,7 +647,7 @@ SPECS_EC = [
     spec('F3 littéral : q ajouté', 3, lv(1, 1), 'incorrect', ['ps+q'], avec(G_ERR_1A, 1)),
     spec('F3 littéral : dénominateur passé en divisant', 3, lv(1, 1), 'incorrect',
          ['\\frac{p}{s}-q'], avec(G_ERR_1B, 1)),
-    spec('F3 littéral : q multiplié', 3, lv(1, 1), 'incorrect', ['p(s-q)'],
+    spec('F3 littéral : q multiplié', 3, lv(1, 1), 'incorrect', ['(p-q)s'],
          avec(G_ERR_1C, 1)),
     # f = 2 (u v m n), w = 0 : u = v − mn → m = (v − u)/n
     spec('F3 littéral : u = v − mn → m = (v − u)/n', 3, lv(2, 0), 'correct',
@@ -671,8 +677,7 @@ F4_MOINS = variation(
         'Le signe $-$ devant la parenthèse change le signe de chacun de ses termes : '
         '${{k}}-({{eval:a*x+(b)}})={{k}}' + couleur('{{eval:-(a)*x;+}}{{eval:-(b);+}}') + '$.',
         '$$\\begin{align} {{k}}{{eval:-(a)*x;+}}{{eval:-(b);+}}={{eval:c*x+(d)}} & \\iff '
-        '{{eval:-(a)*x-(c)*x}}={{eval:d-(k)+(b)}} \\\\ & \\iff {{eval:-(a+c)*x}}={{eval:d-(k)+(b)}} '
-        '\\\\ & \\iff x={{s}} \\end{align}$$',
+        '{{eval:-(a+c)*x}}={{eval:d-(k)+(b)}} \\\\ & \\iff x={{s}} \\end{align}$$',
         'L\'équation a une seule solution. $S=' + couleur('\\{ {{s}} \\}') + '$.',
     ],
     'Commence par enlever la parenthèse précédée de $-$ : change le signe de chacun de ses termes, '
@@ -682,7 +687,7 @@ F4_MOINS = variation(
 
 F4_QUOTIENT = variation(
     'Résous dans $\\mathbb{R}$ l\'équation $\\dfrac{ {{eval:a*x+(b)}} }{ {{c}} }=\\dfrac{ {{d}} }{ {{q}} }$.'
-    '\n\nL\'ensemble des solutions est $S=?$.',
+    '\n\nL\'ensemble des solutions est $S=?$ (solution en fraction irréductible).',
     [X, var('a', '2..6'), var('b', '1..9;±'), var('c', '2..9'), var('d', '1..9;±'),
      var('q', '2..9!c'), var('s', 'eval:((c)*(d)-(b)*(q))/((a)*(q))')],
     [case('\\{ {{s}} \\}')],
@@ -719,7 +724,7 @@ F4_CARRE = variation(
 F4_RESOLUTION = variation(
     'Résous l\'équation ${{a}}({{eval:b*x+(c)}})={{eval:d*x+(r)}}$ en écrivant ta résolution ligne '
     'par ligne (une équation par ligne, la dernière sous la forme $x=\\dots$ avec la valeur de '
-    '$x$).\n\n$$?$$',
+    '$x$ : un nombre entier ou une fraction irréductible).\n\n$$?$$',
     [X, var('a', '2..4'), var('b', '1..3;±'), var('c', '1..6;±'), var('d', '1..6;±'),
      var('k', '1..6;±'), var('r', 'eval:((a)*(b)-(d))*(k)+(a)*(c)')],
     [case('x={{k}}', extra={'answerKind': 'resolution', 'minLines': 2,
@@ -769,6 +774,9 @@ SPECS_834 = [
     spec('F4 résolution : étapes réduites à deux lignes', 3,
          {'x': 'x|x', 'a': 2, 'b': 3, 'c': -1, 'd': 4, 'k': 2, 'r': 2}, 'correct',
          ['2x=4\\\\x=2']),
+    spec('F4 résolution : x = 4/2 non simplifié', 3,
+         {'x': 'x|x', 'a': 2, 'b': 3, 'c': -1, 'd': 4, 'k': 2, 'r': 2}, 'unoptimal_form',
+         ['2x=4\\\\x=\\frac{4}{2}'], violations=['reducedFractions']),
     spec('F4 résolution : x = 2 seul, sans étape', 3,
          {'x': 'x|x', 'a': 2, 'b': 3, 'c': -1, 'd': 4, 'k': 2, 'r': 2}, 'incorrect', ['x=2']),
     spec('F4 résolution : distribution oubliée sur c (ligne fausse)', 3,

@@ -328,7 +328,8 @@ AB_TARIFS = variation(
     '- ${{f}}+{{b}}x' + SYMW + '{{a}}x$\n'
     '```\n\n'
     'Combien de séances faut-il faire au minimum ?\n\n$$?$$',
-    [var('a', '3..8'), var('g', '2..6'), var('b', 'eval:(a)+(g)'), var('f', '24..90'),
+    [var('a', '3..8'), var('g', '2..6'), var('b', 'eval:(a)+(g)'), var('m', '4..14'), var('t', '0..1'), var('j', '1..5'),
+     var('f', 'eval:(g)*(m)+(t)*(j)'),
      var('w', '0..1')],
     [case('0'),
      case(si('w==0', FLOOR1_T, CEIL_T), [
@@ -369,7 +370,8 @@ AB_FIGURE = variation(
     '- $x(x+{{a}})' + SYMF + '{{P}}$\n'
     '```\n\n'
     'Quelle est la plus grande valeur entière de $x$, en cm ?\n\n$$?~\\unit{cm}$$',
-    [var('a', '2..9'), var('P', '40..90'), var('w', '0..1')],
+    [var('a', '2..9'), var('m', '6..15'), var('t', '0..1'), var('j', '1..3'),
+     var('P', 'eval:2*(a)+4*(m)+(t)*(j)'), var('w', '0..1')],
     [case('0'),
      case(si('w==0', FL_F, CE1_F), [
          erreur(si('w==0', CE1_F, FL_F), ERR_F_STRICT, 'Inégalité stricte et large confondues'),
@@ -547,7 +549,7 @@ ERR_E_SIGN = ('Ici on retranche le terme en $x$ : le signe $-$ compte dans le ca
 
 F10_STRICT = variation(
     'On sait que ${{a}}<x<{{b}}$.\n\nEncadre $f(x)={{p}}-{{k}}x$.\n\n$$?<{{p}}-{{k}}x<?$$',
-    [var('a', '-6..3'), var('d', '2..7'), var('b', 'eval:(a)+(d)'), var('k', '2..6'),
+    [var('a', '-6..3!0'), var('d', '2..7'), var('b', 'eval:(a)+(d)'), var('k', '2..6'),
      var('p', '1..12')],
     [case('{{eval:(p)-(k)*(b)}}', [
               erreur('{{eval:(p)-(k)*(a)}}', ERR_E_SENS, 'Bornes dans le désordre (sens non changé)'),
@@ -572,6 +574,7 @@ F10_STRICT = variation(
     ],
     'Pars de l\'encadrement de $x$ : multiplie-le par ${{eval:-(k)}}$ (attention au sens des '
     'inégalités), puis ajoute ${{p}}$.',
+    ['(b) != 0'],
 )
 
 V_E = {'a': -1, 'd': 5, 'b': 4, 'k': 3, 'p': 7}  # −1 < x < 4 : −5 < 7 − 3x < 10
@@ -611,6 +614,8 @@ ajouter('d15b096f', [F10_STRICT], SPECS_D15)
 
 CONSIGNE_S = ('Écris l\'ensemble des solutions sous la forme d\'un intervalle ou d\'une réunion '
               'd\'intervalles.\n\n$S=?$')
+CONSIGNE_S_POINT = ('Écris l\'ensemble des solutions avec des intervalles, des réunions '
+                    'd\'intervalles et, si besoin, un point isolé écrit $\\{ a \\}$.\n\n$S=?$')
 HINT_PRODUIT = ('Cherche les valeurs de $x$ qui annulent chaque facteur, puis dresse un tableau de '
                 'signes : une ligne par facteur et une ligne pour le produit.')
 
@@ -757,7 +762,7 @@ def feuille_carre(sep):
 
 F12_CARRE = variation(
     'Résous dans $\\mathbb{R}$ l\'inéquation $(' + FA + ')^2(' + FC + ')' + SYM('s') + '0$.\n\n'
-    + CONSIGNE_S,
+    + CONSIGNE_S_POINT,
     [var('a', '1..3;±'), var('rl', '-6..6!0'), var('rh', '-6..6!0'), var('oo', '0..1'),
      var('ra', 'eval:(1-(oo))*(rl)+(oo)*(rh)'), var('rb', 'eval:(oo)*(rl)+(1-(oo))*(rh)'),
      var('b', 'eval:-(a)*(ra)'), var('c', '1..3;±'), var('d', 'eval:-(c)*(rb)'),

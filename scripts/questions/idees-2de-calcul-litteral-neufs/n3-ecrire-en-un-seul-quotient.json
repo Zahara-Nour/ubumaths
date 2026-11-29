@@ -248,7 +248,7 @@
 					"$$=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{eval:(a+sb*b)*x+a*q+sb*b*p}} }{({{eval:x+p}})({{eval:x+q}})}}$$"
 				]
 			},
-			"hint": "Prends pour dénominateur commun le produit des deux dénominateurs ; multiplie chaque numérateur par le dénominateur de l'AUTRE fraction, puis additionne."
+			"hint": "Prends pour dénominateur commun le produit des deux dénominateurs ; multiplie chaque numérateur par le dénominateur de l'AUTRE fraction, puis {{if:sb==1|additionne|soustrais}}."
 		}
 	],
 	"testSpecs": [

@@ -286,11 +286,12 @@ CH1 = [
     [A_ + '=' + DB, '{{eval:((a)-(c))*x}}=' + DB, FR(DB, AC), 'x={{xf3}}', S_('{{xf3}}')],
 ]
 EXPL1 = [
-    'à l\'étape 1, on a déplacé $b$ vers le membre de droite sans changer son signe : $+b$ devient '
-    '$-b$ (on obtient $d-b$, pas $d+b$).',
-    'à l\'étape 2, on a écrit $a+c$ : en factorisant $ax-cx$, le coefficient de $x$ est $a-c$.',
-    'à l\'étape 3, on a divisé par $a$ : il faut diviser par le coefficient de $x$ obtenu, '
-    '$a-c={{eval:(a)-(c)}}$.',
+    'à l\'étape 1, le nombre ${{b}}$ a changé de membre sans changer de signe : on doit obtenir '
+    '${{eval:(d)-(b)}}$ dans le membre de droite, pas ${{eval:(d)+(b)}}$.',
+    'à l\'étape 2, on a écrit ${{eval:(a)+(c)}}x$ : en regroupant ${{eval:(a)*x}}{{eval:-(c)*x;+}}$, '
+    'le coefficient de $x$ est ${{eval:(a)-(c)}}$.',
+    'à l\'étape 3, on a divisé par ${{a}}$ : il faut diviser par le coefficient de $x$ obtenu, '
+    '${{eval:(a)-(c)}}$.',
     'à l\'étape 4, le signe a été perdu : ${{eval:(d)-(b)}}$ divisé par ${{eval:(a)-(c)}}$ vaut '
     '${{x0}}$, pas ${{xf3}}$ (le quotient de deux nombres de même signe est positif, de signes '
     'contraires négatif).',
@@ -316,7 +317,7 @@ N6_V0 = variation(
               '$' + couleur('S=\\{ {{x0}} \\}') + '$'),
     'Refais toi-même la résolution de l\'équation, ligne par ligne, puis compare tes lignes à '
     'celles de l\'élève : la première qui diffère est la ligne fausse.',
-    ['(a)+(c)!=0', 'xf0!=x0', 'xf1!=x0', 'xf2!=x0'],
+    ['(a)+(c)!=0', '(a)-(c)!=1', '(a)-(c)!=-1', '(a)+(c)!=1', '(a)+(c)!=-1', 'a!=1', 'a!=-1', 'xf0!=x0', 'xf1!=x0', 'xf2!=x0'],
 )
 
 # --- Variation 2 : k(ux + v) = wx + z ---
@@ -345,10 +346,11 @@ CH2 = [
 ]
 # Les lignes 2 (e = 0) et 5 des chaînes : ligne 5 = valeur de x ; S est demandé dans la case 2
 EXPL2 = [
-    'à l\'étape 1, la distribution est oubliée : $k$ multiplie $ux$ **et** $v$, on obtient '
-    '${{eval:(k)*(v)}}$ et non ${{v}}$.',
+    'à l\'étape 1, la distribution est oubliée : ${{k}}$ multiplie ${{eval:(u)*x}}$ **et** '
+    '${{v}}$, on obtient ${{eval:(k)*(v)}}$ et non ${{v}}$.',
     'à l\'étape 2, le terme ${{eval:(k)*(v)}}$ passe dans l\'autre membre **sans changer de signe**.',
-    'à l\'étape 3, on a écrit $ku+w$ : le coefficient de $x$ est $ku-w={{eval:(k)*(u)-(w)}}$.',
+    'à l\'étape 3, on a écrit ${{eval:(k)*(u)+(w)}}x$ : le coefficient de $x$ est '
+    '${{eval:(k)*(u)-(w)}}$.',
     'à l\'étape 4, on a divisé par ${{eval:(k)*(u)}}$ seulement : il faut diviser par le coefficient '
     'de $x$ obtenu, ${{eval:(k)*(u)-(w)}}$.',
 ]
@@ -372,9 +374,9 @@ N6_V1 = variation(
               '$$\\begin{align}' + EQ2 + '&\\iff ' + KUX + KV + '={{eval:(w)*x+(z)}}\\\\&\\iff ' + KUX + WX
               + '=' + ZKV + '\\\\&\\iff ' + '{{eval:((k)*(u)-(w))*x}}=' + ZKV + '\\\\&\\iff '
               + FR(ZKV, KUW) + '={{x0}}\\end{align}$$', '$' + couleur('S=\\{ {{x0}} \\}') + '$'),
-    'Commence par développer $k(ux+v)$, puis refais toi-même la résolution : la première de tes '
+    'Commence par développer le produit du membre de gauche, puis refais toi-même la résolution : la première de tes '
     'lignes qui diffère de celle de l\'élève est la ligne fausse.',
-    ['(k)*(u)-(w)!=0', '(k)*(u)+(w)!=0', 'yf0!=x0', 'yf1!=x0', 'yf2!=x0', 'yf3!=x0'],
+    ['(k)*(u)-(w)!=0', '(k)*(u)+(w)!=0', '(k)*(u)-(w)!=1', '(k)*(u)-(w)!=-1', '(k)*(u)+(w)!=1', '(k)*(u)+(w)!=-1', 'yf0!=x0', 'yf1!=x0', 'yf2!=x0', 'yf3!=x0'],
 )
 
 
@@ -402,7 +404,7 @@ MSG_N6 = ('Tu as donné la solution de la résolution de l\'élève, qui contien
 def specs_n6():
     s = []
     noms0 = ['signe gardé', 'a + c', 'division par a', 'signe perdu']
-    for e, (a, c, b, x0) in enumerate([(5, 2, 3, 4), (3, -2, -5, 2), (4, 1, 6, -3), (6, 2, -4, 3)]):
+    for e, (a, c, b, x0) in enumerate([(5, 2, 3, 4), (3, -1, -5, 2), (4, 1, 6, -3), (6, 2, -4, 3)]):
         v, xf = n6_v0(a, c, b, x0, e)
         s += [
             spec('v0 : ' + noms0[e] + ' → étape ' + str(e + 1), 0, v, 'correct',
@@ -413,8 +415,8 @@ def specs_n6():
                  'incorrect', [str(e), ens(xf)], MSG_N6),
         ]
     noms1 = ['distribution oubliée', 'signe gardé', 'k·u + w', 'division par k·u']
-    for e, (k, u, v_, w, x0) in enumerate([(3, 2, 4, 5, 2), (2, 3, -2, 4, -3), (4, 1, 3, 2, 2),
-                                           (-3, 2, 2, 5, 1)]):
+    for e, (k, u, v_, w, x0) in enumerate([(3, 2, 4, 4, 2), (2, 3, -2, 4, -3), (4, 1, 3, 2, 2),
+                                           (-3, 2, 2, 4, 1)]):
         v, yf = n6_v1(k, u, v_, w, x0, e)
         s += [
             spec('v1 : ' + noms1[e] + ' → étape ' + str(e + 1), 1, v, 'correct',
@@ -464,8 +466,7 @@ N7_V0 = variation(
                '« Strictement au-dessus » : l\'inégalité est stricte, la borne est exclue (crochet '
                'ouvert).', 'Borne incluse'),
         erreur('{{if:s==1|]{{eval:-(k)}};+\\infty[|]-\\infty;{{eval:-(k)}}[}}',
-               'Vérifie le signe de la borne : elle vaut la différence d − b divisée par la '
-               'différence a − c.', 'Signe de la borne'),
+               'Vérifie le signe de la borne : on divise {{eval:(d)-(b)}} par {{eval:(a)-(c)}}.', 'Signe de la borne'),
     ], answerKind='intervalles')],
     [
         '$\\mathcal{C}_f$ est strictement au-dessus de $\\mathcal{C}_g$ lorsque $f(x)>g(x)$.',
@@ -494,8 +495,7 @@ N7_V1 = variation(
                '« En dessous ou sur » : l\'inégalité est large, la borne est comprise (crochet '
                'fermé).', 'Borne exclue'),
         erreur('{{if:s==1|]-\\infty;{{eval:-(k)}}]|[{{eval:-(k)}};+\\infty[}}',
-               'Vérifie le signe de la borne : elle vaut la différence d − b divisée par la '
-               'différence a − c.', 'Signe de la borne'),
+               'Vérifie le signe de la borne : on divise {{eval:(d)-(b)}} par {{eval:(a)-(c)}}.', 'Signe de la borne'),
     ], answerKind='intervalles')],
     [
         '$\\mathcal{C}_f$ est en dessous de $\\mathcal{C}_g$ ou sur $\\mathcal{C}_g$ lorsque '
@@ -543,8 +543,7 @@ def specs_n7():
                  '« Strictement au-dessus » : l\'inégalité est stricte, la borne est exclue '
                  '(crochet ouvert).'),
             spec(t + ' : signe de la borne', 0, v, 'incorrect', [signe],
-                 'Vérifie le signe de la borne : elle vaut la différence d − b divisée par la '
-                 'différence a − c.'),
+                 'Vérifie le signe de la borne : on divise ' + str(v['d'] - v['b']) + ' par ' + str(v['a'] - v['c']) + '.'),
         ]
     for s_, c, m, k, b in [(1, -3, 2, 3, 5), (0, 4, 1, -1, -3)]:
         v = n7_vars(c, m, s_, k, b)
@@ -563,8 +562,7 @@ def specs_n7():
                  '« En dessous ou sur » : l\'inégalité est large, la borne est comprise '
                  '(crochet fermé).'),
             spec(t + ' : signe de la borne', 1, v, 'incorrect', [signe],
-                 'Vérifie le signe de la borne : elle vaut la différence d − b divisée par la '
-                 'différence a − c.'),
+                 'Vérifie le signe de la borne : on divise ' + str(v['d'] - v['b']) + ' par ' + str(v['a'] - v['c']) + '.'),
         ]
     return s
 

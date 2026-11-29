@@ -328,7 +328,7 @@
 			"hint": "Cherche les valeurs de $x$ qui annulent chaque facteur, puis dresse un tableau de signes : une ligne par facteur et une ligne pour le produit."
 		},
 		{
-			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $({{if:a==-1|-|}}{{if:a*a>1|{{a}}|}}x{{b;+}})^2({{if:c==-1|-|}}{{if:c*c>1|{{c}}|}}x{{d;+}}){{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}0$.\n\nÉcris l'ensemble des solutions sous la forme d'un intervalle ou d'une réunion d'intervalles.\n\n$S=?$",
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $({{if:a==-1|-|}}{{if:a*a>1|{{a}}|}}x{{b;+}})^2({{if:c==-1|-|}}{{if:c*c>1|{{c}}|}}x{{d;+}}){{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}0$.\n\nÉcris l'ensemble des solutions avec des intervalles, des réunions d'intervalles et, si besoin, un point isolé écrit $\\{ a \\}$.\n\n$S=?$",
 			"variables": [
 				{
 					"name": "a",

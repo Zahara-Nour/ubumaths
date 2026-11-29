@@ -92,8 +92,20 @@
 					"expression": "eval:(a)+(g)"
 				},
 				{
+					"name": "m",
+					"expression": "4..14"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
 					"name": "f",
-					"expression": "24..90"
+					"expression": "eval:(g)*(m)+(t)*(j)"
 				},
 				{
 					"name": "w",
@@ -143,8 +155,20 @@
 					"expression": "2..9"
 				},
 				{
+					"name": "m",
+					"expression": "6..15"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
 					"name": "P",
-					"expression": "40..90"
+					"expression": "eval:2*(a)+4*(m)+(t)*(j)"
 				},
 				{
 					"name": "w",

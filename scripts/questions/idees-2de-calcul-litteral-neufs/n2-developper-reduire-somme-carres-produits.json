@@ -42,9 +42,9 @@
 							"label": "Double produit oublié"
 						},
 						{
-							"answer": "{{eval:c+a^2*x^2+2*a*b*x+b^2}}",
+							"answer": "{{eval:c-a^2*x^2+2*a*b*x-b^2}}",
 							"message": "Tu as laissé le double produit sans changer son signe : le signe « − » devant le carré change le signe de chacun de ses termes.",
-							"label": "Moins appliqué au carré avant de le développer"
+							"label": "Double produit gardé sans changer son signe"
 						}
 					]
 				}
@@ -86,7 +86,7 @@
 					"expression": "1..9;±"
 				}
 			],
-			"conditions": ["a^2+s*c^2!=0", "a*b+s*c*d!=0", "b^2+s*d^2!=0", "a!=c || b!=d"],
+			"conditions": ["a^2+s*c^2!=0", "a*b+s*c*d!=0", "b^2+s*d^2!=0", "a!=c"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:(a^2+s*c^2)*x^2+2*(a*b+s*c*d)*x+b^2+s*d^2}}",
@@ -97,9 +97,9 @@
 							"label": "Double produit oublié"
 						},
 						{
-							"answer": "{{eval:(a^2+s*c^2)*x^2+2*(a*b+c*d)*x+b^2+d^2}}",
-							"message": "Le signe « − » devant le second carré change le signe de tous ses termes, pas seulement du premier.",
-							"label": "Moins appliqué au seul premier terme du second carré"
+							"answer": "{{eval:(a^2+s*c^2)*x^2+2*(a*b-s*c*d)*x+b^2+s*d^2}}",
+							"message": "Le double produit du second carré a le signe du produit de ses deux termes, multiplié par le signe qui précède ce carré.",
+							"label": "Signe du double produit du second carré"
 						},
 						{
 							"answer": "{{eval:(a+s*c)*x^2+2*(a*b+s*c*d)*x+b^2+s*d^2}}",
@@ -137,7 +137,7 @@
 				},
 				{
 					"name": "c",
-					"expression": "1..5"
+					"expression": "2..5"
 				},
 				{
 					"name": "d",
@@ -379,7 +379,7 @@
 			"answers": ["-4x^2-4"]
 		},
 		{
-			"description": "v0 : moins avant développement",
+			"description": "v0 : double produit non changé",
 			"variationIndex": 0,
 			"variables": {
 				"c": "5",
@@ -390,7 +390,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as laissé le double produit sans changer son signe : le signe « − » devant le carré change le signe de chacun de ses termes."
 			},
-			"answers": ["4x^2+12x+14"]
+			"answers": ["-4x^2+12x-4"]
 		},
 		{
 			"description": "v1 : (2x − 3)² − (x + 4)²",
@@ -439,7 +439,7 @@
 			"answers": ["4x^2-12x+9-x^2-8x-16"]
 		},
 		{
-			"description": "v1 : moins au seul premier terme",
+			"description": "v1 : signe du double produit du second carré",
 			"variationIndex": 1,
 			"variables": {
 				"s": "-1",
@@ -450,9 +450,9 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le signe « − » devant le second carré change le signe de tous ses termes, pas seulement du premier."
+				"expectedErrorMessage": "Le double produit du second carré a le signe du produit de ses deux termes, multiplié par le signe qui précède ce carré."
 			},
-			"answers": ["3x^2-4x+25"]
+			"answers": ["3x^2-4x-7"]
 		},
 		{
 			"description": "v1 : double produit oublié",

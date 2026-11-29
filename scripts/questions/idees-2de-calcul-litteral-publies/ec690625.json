@@ -269,7 +269,7 @@
 							"label": "Mauvais terme divisé"
 						},
 						{
-							"answer": "{{if:w==0|\\frac{ {{gb}}+{{ga}} }{ {{gd}} }|{{ga}} ( {{gd}}-{{gb}} )}}",
+							"answer": "{{if:w==0|\\frac{ {{gb}}+{{ga}} }{ {{gd}} }|( {{ga}}-{{gb}} ) {{gd}}}}",
 							"message": "{{if:w==0|Pour passer ${{gb}}$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas).|Le nombre ${{gb}}$ ne se multiplie pas par ${{gd}}$ : on multiplie d'abord les deux membres par ${{gd}}$, puis on retranche ${{gb}}$.}}",
 							"label": "Opération inverse mal choisie"
 						}
@@ -865,7 +865,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Le nombre $q$ ne se multiplie pas par $s$ : on multiplie d'abord les deux membres par $s$, puis on retranche $q$."
 			},
-			"answers": ["p(s-q)"]
+			"answers": ["(p-q)s"]
 		},
 		{
 			"description": "F3 littéral : u = v − mn → m = (v − u)/n",
