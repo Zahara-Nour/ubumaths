@@ -7,7 +7,7 @@ _Mis à jour le 2026-11-29, gros lot écrit (PR à venir sur `feat/idees-2de-pro
 - **État** : lot écrit et vérifié (specs vertes, essai en base locale, rendu vu à 390 px) : N1 « Loi d'un dé truqué » (3 var., 2-499), N2 « Deux tirages sans remise » (4 var., 2-390), 6 variations ajoutées à cd2ffd9b (F1 ×3), e73b947f (F2, F3), 247fddd1 (F4). Modèles publiés réservés dans le tableau.
 - **Prochaine action** : PR du lot mergée → David lance `create-questions --publier` sur `scripts/questions/idees-2de-probabilites-neufs` → PR de rangement (N1, N2, 247fddd1) et de contenu (3 publiés), `security-auditor`.
 - **En attente de David** : **2-500 sur e73b947f est refusé par la base** (voir « Gros lot », question Q4).
-- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). Dans `{{eval}}`, `i` est l'unité imaginaire : ne jamais nommer une variable `i`.
+- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). Dans `{{eval}}`, `i` est l'unité imaginaire : ne jamais nommer une variable `i`. Pas de longue chaîne de `{{if}}` dans une réponse attendue (plafond d'imbrication de `student-answer-safety`) : la calculer dans une variable.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites-lot`, `feat/idees-2de-probabilites-lot`.
 
 ## Gros lot (2026-11-29)

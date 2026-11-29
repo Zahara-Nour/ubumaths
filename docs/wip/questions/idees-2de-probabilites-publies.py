@@ -267,17 +267,20 @@ ve.append(variation(
     'tire une boule au hasard.\n\nQuelle est la probabilité que le numéro tiré '
     '{{if:' + PREMIER + '|soit un nombre premier|contienne le chiffre ${{c}}$}} ? ' + REPONSE
     + '\n\n$$?$$',
-    [var('j', '1..14'), var('n', 'eval:' + N_), var('c', 'eval:' + C_)],
-    '{{eval:(' + FAV + ')/n}}',
-    [erreur('{{eval:(' + E1 + ')/n}}', ERR_UN,
+    # Décomptes dans des variables : 14 {{if}} imbriqués dans la réponse dépassaient le plafond
+    # d'imbrication de la liste blanche des réponses (student-answer-safety)
+    [var('j', '1..14'), var('n', 'eval:' + N_), var('c', 'eval:' + C_), var('nf', 'eval:' + FAV),
+     var('e1', 'eval:' + E1), var('e2', 'eval:' + E2), var('e3', 'eval:' + E3)],
+    '{{eval:nf/n}}',
+    [erreur('{{eval:e1/n}}', ERR_UN,
             '1 compté comme premier, ou chiffre des unités seulement'),
-     erreur('{{eval:(' + E2 + ')/n}}', ERR_DEUX, '2 oublié, ou chiffre des dizaines seulement'),
-     erreur('{{eval:(' + E3 + ')/n}}', ERR_TROIS, 'Nombres impairs, ou ' + 'cc compté deux fois')],
+     erreur('{{eval:e2/n}}', ERR_DEUX, '2 oublié, ou chiffre des dizaines seulement'),
+     erreur('{{eval:e3/n}}', ERR_TROIS, 'Nombres impairs, ou ' + 'cc compté deux fois')],
     ['Les ${{n}}$ boules ont la même chance d\'être tirées : '
      '$P=\\dfrac{\\text{nombre d\'issues favorables}}{\\text{nombre d\'issues}}$.',
      '{{if:' + PREMIER + '|Les nombres premiers de $1$ à ${{n}}$|Les numéros qui contiennent le '
-     'chiffre ${{c}}$}} sont : ' + LISTE + '. Il y en a ${{eval:' + FAV + '}}$.',
-     '$P=\\dfrac{ {{eval:' + FAV + '}} }{ {{n}} }=' + PRIMAIRE + '{ {{solution}} }$.'],
+     'chiffre ${{c}}$}} sont : ' + LISTE + '. Il y en a ${{nf}}$.',
+     '$P=\\dfrac{ {{nf}} }{ {{n}} }=' + PRIMAIRE + '{ {{solution}} }$.'],
     '{{if:' + PREMIER + '|Un nombre premier a exactement deux diviseurs, $1$ et lui-même. Écris la '
     'liste de ceux qui vont jusqu\'à ${{n}}$.|Pense aux numéros dont ${{c}}$ est le chiffre des '
     'unités, et à ceux dont c\'est le chiffre des dizaines.}}'))
