@@ -116,3 +116,37 @@ pas encore au registre (à inscrire selon la réponse à la question 3).
 - `nodeKit.dividePeriod` écrit `2/2` pour une période sans π en mode approché (chemin pris par
   personne aujourd'hui).
 - Une famille de solveur sans base ne compte plus dans la période commune (aucun appelant).
+
+## PR 2 (domaine) — réponses qui changent d'écriture, relevé du 2026-11-29
+
+Sonde : 3 786 saisies `.domaine` par `runInput` (tan, cot, 1/sin, 1/cos sur `ax + b`, seuls, en
+somme, en produit), avec et sans la règle commune branchée dans `asSingleExclusion`. 398 ont une
+réponse aujourd'hui, **64 changent**, toutes du même genre : deux fonctions du même argument décalé
+d'un nombre sans π, réunies en une famille. La règle commune rend l'écriture que `.résoudre
+sin(u)cos(u) = 0` rend déjà.
+
+| Saisie                    | Avant       | Après (= solveur) |
+| ------------------------- | ----------- | ----------------- |
+| `tan(x+1) + cot(x+1)`     | −1 + kπ/2   | π/2 − 1 + kπ/2    |
+| `tan(1−x) + cot(1−x)`     | 1 + kπ/2    | 1 − π/2 + kπ/2    |
+| `tan(2x+1) + cot(2x+1)`   | −1/2 + kπ/4 | π/4 − 1/2 + kπ/4  |
+| `tan(1−2x) + cot(1−2x)`   | 1/2 + kπ/4  | 1/2 − π/4 + kπ/4  |
+| `tan(3x+1) + cot(3x+1)`   | −1/3 + kπ/6 | π/6 − 1/3 + kπ/6  |
+| `tan(x/2+1) + cot(x/2+1)` | −2 + kπ     | π − 2 + kπ        |
+
+Rien d'autre ne bouge (cas sans décalage, cas à une fonction). Aucun test existant n'affirmait ces
+écritures (suite `src/lib/mathAST` + `src/lib/atelier` verte avec la règle branchée).
+
+**Réponse de David (2026-11-29)** : « oui dedans ». Lu comme : oui à la liste (règle commune de
+l'ADR 0047, déjà décidée), et le défaut d'affichage ci-dessous corrigé dans la PR 2.
+
+**Défaut vu en passant, à corriger dans la PR 2** : `.domaine tan(1−x)` s'affiche
+« 1 + −π/2 + kπ » (de même `tan(1−2x)` : « 1/2 + −π/4 + kπ/2 ») au lieu de « 1 − π/2 + kπ ».
+Présent sur `main`, pas au registre.
+
+**Écriture, tranché par David le 2026-11-29 (« ok on fait comme ça »)** : PR 2 avec la règle
+commune telle quelle (les 64 réponses prennent l'écriture du solveur). **À la PR 3, avant de
+coder** : sonder le solveur et montrer à David la liste des réponses que changerait la règle
+« quand une valeur de la famille s'écrit sans π, c'est elle la base » (−1 + kπ/2 plutôt que
+π/2 − 1 + kπ/2, l'écriture du prof). S'il dit oui : la règle change dans la brique, pour le domaine
+et le solveur ensemble, et l'ADR 0047 est amendé une seule fois.

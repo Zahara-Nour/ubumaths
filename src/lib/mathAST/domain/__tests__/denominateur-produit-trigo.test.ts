@@ -55,23 +55,31 @@ describe('V85 — chaque facteur trigonométrique du dénominateur compte', () =
 	});
 
 	it('1/(sin x cos(2x)) : jamais ℝ privé des seuls kπ', () => {
-		// Deux familles (kπ et π/4 + kπ/2) qui ne se rangent pas en une seule :
-		// le moteur ne sait noter qu'une famille, donc refus honnête (décision du
-		// 2026-11-24 : l'écriture de deux familles est un écart à part).
-		const result = run('.domaine \\frac{1}{\\sin x\\cos(2x)}');
-
-		expect(messageOf(result)).toBe(REFUSAL);
+		// Avant l'ADR 0047 : refus honnête (une seule famille notée). Depuis :
+		// les trois familles sur la période commune π (L117)
+		expect(latexOf(run('.domaine \\frac{1}{\\sin x\\cos(2x)}'))).toBe(
+			'D = \\mathbb{R}\\setminus\\left\\{-\\frac{\\pi}{4}+k\\pi ; k\\pi ; \\frac{\\pi}{4}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
+		);
 	});
 
 	it('1/((x − 1) cos x) : le point 1 n’est pas oublié', () => {
-		// Aujourd'hui ℝ privé des π/2 + kπ : 1 était gardé, alors que 1/0.
-		expect(messageOf(run('.domaine \\frac{1}{(x-1)\\cos x}'))).toBe(REFUSAL);
+		// Avant l'ADR 0047 : refus honnête. Depuis : 1, point isolé (L117)
+		expect(latexOf(run('.domaine \\frac{1}{(x-1)\\cos x}'))).toBe(
+			'D = \\mathbb{R}\\setminus\\left\\{1 ; \\frac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
+		);
 	});
 
 	it('le moteur ne rend pas un domaine incomplet sans le dire', () => {
-		const { unresolved } = computeDomain(parseLatex('\\frac{1}{\\sin(x)\\cos(2x)}'), 'x');
+		// Un facteur dont on ne sait pas écrire les zéros : refus, jamais ignoré
+		const { unresolved } = computeDomain(parseLatex('\\frac{1}{\\sin(x)\\ln(x)}'), 'x');
 
 		expect(unresolved?.length ?? 0).toBeGreaterThan(0);
+	});
+
+	it('1/(sin x cos(2x)) : le domaine est complet', () => {
+		const { unresolved } = computeDomain(parseLatex('\\frac{1}{\\sin(x)\\cos(2x)}'), 'x');
+
+		expect(unresolved ?? []).toEqual([]);
 	});
 });
 

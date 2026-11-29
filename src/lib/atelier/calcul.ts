@@ -448,6 +448,8 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
 	'COMMAND_SYNTAX',
 	// `.domaine sqrt(sin(x))` : le domaine n'a pas pu être établi (#963)
 	'DOMAIN_UNRESOLVED',
+	// `.variations 1/((x−1)cos x)` : valeurs interdites en plusieurs familles (ADR 0047)
+	'VARIATIONS_UNSUPPORTED',
 	// `5[m]+3[s]`, `.convertir kg` après une longueur (phase 0 grandeurs, lot A)
 	'QUANTITY_ERROR',
 	// `.évaluer \frac{x+1}{x-1} en x=1` : « $x = 1$ est une valeur interdite… »

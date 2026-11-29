@@ -40,6 +40,7 @@ import { toCustom } from '../../custom-generator';
 import { readableText, reducedDerivative } from '../../variations/display';
 import { formatEndpointValue as formatBound } from '../../domain/format';
 import { DomainUnresolvedError } from '../../domain/errors';
+import { VariationUnsupportedError } from '../../variations/types';
 import { studyDomain } from '../../domain/study';
 import { formatInterval } from '../../domain/format';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
@@ -287,6 +288,14 @@ export class VariationsCommand extends BaseCommand {
 					success: false,
 					output: '',
 					error: { code: 'DOMAIN_UNRESOLVED', message: err.message }
+				};
+			}
+			// Ce que l'étude ne sait pas encore faire : refus en français (ADR 0047)
+			if (err instanceof VariationUnsupportedError) {
+				return {
+					success: false,
+					output: '',
+					error: { code: 'VARIATIONS_UNSUPPORTED', message: err.message }
 				};
 			}
 			const message = err instanceof Error ? err.message : "Erreur lors de l'etude des variations";

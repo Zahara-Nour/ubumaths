@@ -28,7 +28,7 @@ import type {
 	ExtremumInfo,
 	BoundaryLimit
 } from './types';
-import { DEFAULT_VARIATION_OPTIONS, VariationError } from './types';
+import { DEFAULT_VARIATION_OPTIONS, VariationError, VariationUnsupportedError } from './types';
 import { differentiate } from '../differentiation';
 import { expandOddRootPowers } from '../common/odd-root-power';
 import { tidyTerms } from '../tidy/terms';
@@ -660,11 +660,10 @@ function recordStep(
 function singleCuts(periodic: PeriodicExclusion, expr: MathNode): PeriodicCuts {
 	const family = singlePeriodicFamily(periodic);
 	if (family === null) {
-		throw new VariationError(
-			'Periodic exclusions with several families are not supported',
+		throw new VariationUnsupportedError(
+			'Je ne sais pas encore étudier les variations de cette fonction : ses valeurs interdites ne forment pas une seule famille.',
 			expr,
-			'derivative',
-			'Valeurs interdites en plusieurs familles périodiques ou avec des points isolés'
+			'derivative'
 		);
 	}
 	return family;
