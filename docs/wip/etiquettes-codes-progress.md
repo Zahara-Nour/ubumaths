@@ -1,18 +1,20 @@
 ---
 title: Noms des sommets qui touchent les codes (figure à coder)
 date: 2026-11-29
-status: phase 0 écrite, en attente de David
+status: codé, PR à ouvrir
 ---
 
 # Chantier `etiquettes-codes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 écrite._
+_Mis à jour le 2026-11-29, code écrit, revue en cours._
 
-- **État** : phase 0 écrite (ci-dessous), rien de codé. · **Prochaine action** : coder selon les
-  réponses de David. · **En attente de David** : Q1 à Q3 de la phase 0. · **Pièges en cours** :
-  aucun. · **Worktree / branche** : `../ubumaths-wt-etiquettes-codes` · `fix/etiquettes-codes`.
+- **État** : codé selon la phase 0 (David : « je te suis », Q1 écran et PDF, Q2 figures à coder
+  seulement, Q3 `etiquette=` de l'auteur l'emporte) ; tests verts ; rendu vu. · **Prochaine
+  action** : revue `code-reviewer` (Sonnet) sur le commit de code (relancer si son rapport est
+  perdu au `/clear`), corriger, puis un seul push et la PR. · **En attente de David** : rien. · **Pièges en cours** : aucun. ·
+  **Worktree / branche** : `../ubumaths-wt-etiquettes-codes` · `fix/etiquettes-codes`.
 
 ## Phase 0 (2026-11-29)
 
@@ -49,3 +51,13 @@ noms posés par l'élève (outil Noms, `nameSpot`) partent déjà à l'opposé d
 
 - 2026-11-29 : chantier ouvert après la clôture de `outil-codes-angles` (point resté noté dans son
   journal). Phase 0 écrite.
+- 2026-11-29 : David : « je te suis » (Q1 écran et PDF ; Q2 figures à coder seulement ; Q3 oui).
+- 2026-11-29 : codé. `codesNameHeadings` / `codesNamePositions` (`codes.ts`) : milieu du plus grand
+  vide entre les côtés, coin codé par la correction évité s'il reste un autre vide, arrondi aux huit
+  côtés d'`etiquette=` ; `withLabelPositions` (`figure-scene.ts`) les pose sur la scène sauf
+  `etiquette=` de l'auteur ; écran par la prop `labelPositions` de `FigureBlockView`, PDF par
+  `withCodesNames` (`figure-typst.ts`) ; noms de l'élève (`nameSpot`) dans la même direction. Rendu
+  vu (captures du navigateur des tests) : triangle (A en haut, B et C en bas, arcs dégagés), losange
+  (noms à l'extérieur), hauteur (H sous le pied), croix (O dans le coin non codé). Écart à la phase
+  0 : au point où se croisent deux segments, le nom reste à la distance habituelle (le côté
+  `etiquette=` ne porte pas de distance), mais dans un coin que la correction ne code pas.
