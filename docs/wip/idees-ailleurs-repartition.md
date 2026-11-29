@@ -14,16 +14,16 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 
 ## Seconde
 
-| Rubrique                                      | Codes          | Exercices | État                                                       | Sujet / session       |
-| --------------------------------------------- | -------------- | --------- | ---------------------------------------------------------- | --------------------- |
-| Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`       |
-| Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | libre                                                      |                       |
-| Géométrie, vecteurs, repérage                 | 2G             | 57        | libre                                                      |                       |
-| Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions` |
-| Statistiques                                  | 2S             | 19        | libre                                                      |                       |
-| Probabilités                                  | 2P             | 9         | libre                                                      |                       |
-| Algorithmique et programmation                | 2I             | 10        | libre                                                      |                       |
-| Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                       |
+| Rubrique                                      | Codes          | Exercices | État                                                       | Sujet / session             |
+| --------------------------------------------- | -------------- | --------- | ---------------------------------------------------------- | --------------------------- |
+| Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`             |
+| Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | prise (2026-11-29)                                         | `idees-2de-calcul-litteral` |
+| Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`       |
+| Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`       |
+| Statistiques                                  | 2S             | 19        | prise (2026-11-29)                                         | `idees-2de-statistiques`    |
+| Probabilités                                  | 2P             | 9         | libre                                                      |                             |
+| Algorithmique et programmation                | 2I             | 10        | libre                                                      |                             |
+| Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                             |
 
 ## Première
 

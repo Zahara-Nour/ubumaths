@@ -7,13 +7,14 @@ import { brouillons } from './helpers/modele-brouillon';
  * Bloc ```motif : le motif à continuer joué dans l'aperçu admin (chantier `outil-motif-suivant`)
  * ===========================================================================================
  *
- * Les blocs de départ sont les exemples « Escalier de jetons » et « Rangée de carrés
+ * Les blocs de départ sont les exemples « Escalier de jetons », « Escalier de cubes » et « Rangée de carrés
  * d'allumettes » de `/aide-ecriture/blocs/motif`, lus dans `src/lib/block-catalog/motif.ts`.
  * L'élève touche des carreaux (jetons) ou des traits entre deux points (allumettes), valide :
  * - l'étape attendue, ailleurs dans la grille → juste ;
  * - un jeton de moins → faux, « Il manque 1 jeton. » et la correction dessinée ;
  * - l'escalier retourné → faux, « La bonne forme, mais tournée… » ;
- * - trois carrés d'allumettes → juste.
+ * - trois carrés d’allumettes → juste ;
+ * - cubes : l’escalier écrit sur la vue de dessus → juste, un cube de moins → faux.
  *
  * Ce que ces tests ne voient pas : la taille du doigt sur un vrai téléphone.
  *
@@ -115,4 +116,45 @@ test('allumettes : trois carrés posés entre les points, juste', async ({ page 
 	await shootThemes(page, motif(page), 'allumettes-saisie');
 	await validate(page);
 	await expect(motif(page)).toHaveAttribute('data-etat', 'juste');
+});
+
+const CUBES = `Construis l’étape 3.\n\n${exemple('Escalier de cubes')}`;
+
+/** Écrit les hauteurs sur la vue de dessus (rangée, colonne, hauteur) */
+async function ecrire(page: Page, piles: [number, number, number][]): Promise<void> {
+	for (const [r, c, h] of piles) {
+		const pile = motif(page).locator(`input.motif-pile[data-motif-place="${r},${c}"]`);
+		await pile.scrollIntoViewIfNeeded();
+		await pile.fill(String(h));
+	}
+}
+
+test('cubes : l’escalier écrit sur la vue de dessus, son empilement dessiné, juste', async ({
+	page
+}) => {
+	await openPreview(page, 'cubes', CUBES);
+	// Vue de dessus de 3 × 5 ; l'escalier sur la rangée du fond, décalé d'une pile
+	await ecrire(page, [
+		[0, 2, 1],
+		[0, 3, 2],
+		[0, 4, 3]
+	]);
+	await expect(motif(page).locator('[data-motif-empilement] svg')).toBeVisible();
+	await shootThemes(page, motif(page), 'cubes-saisie');
+	await validate(page);
+	await expect(motif(page)).toHaveAttribute('data-etat', 'juste');
+});
+
+test('cubes : un cube de moins, faux, « Il manque 1 cube. » et la correction', async ({ page }) => {
+	await openPreview(page, 'cubes-manque', CUBES);
+	await ecrire(page, [
+		[1, 1, 1],
+		[1, 2, 2],
+		[1, 3, 2]
+	]);
+	await validate(page);
+	await expect(motif(page)).toHaveAttribute('data-etat', 'faux');
+	expect(await previewText(page)).toContain('Il manque 1 cube.');
+	await expect(motif(page).locator('[data-motif-correction] svg')).toBeVisible();
+	await shootThemes(page, motif(page), 'cubes-faux');
 });

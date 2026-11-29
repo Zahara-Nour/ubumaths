@@ -45,6 +45,7 @@
 		COMPLEX_FORMS,
 		EQUATION_FORMS,
 		PRIME_FACTOR_FORMS,
+		EXACT_FORMS,
 		getQuestionType
 	} from '#lib/questions/types.ts';
 	import type { DisplayOptions } from '#lib/ubumark/parameterization/display-options.ts';
@@ -419,7 +420,7 @@
 		...EQUATION_FORMS,
 		...COMPLEX_FORMS,
 		...PRIME_FACTOR_FORMS,
-		'exactReduced'
+		...EXACT_FORMS
 	] as const;
 
 	// Help dialog states

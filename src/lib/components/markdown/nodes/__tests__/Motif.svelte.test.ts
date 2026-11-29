@@ -5,17 +5,21 @@
  * vide (l'étape attendue + 1 carreau de chaque côté). Jetons : toucher un carreau pose ou
  * retire un jeton ; allumettes : toucher le trait entre deux points pose ou retire une
  * allumette. Clavier : Entrée, Espace. Faux : le message, puis l'étape attendue dessinée.
+ * Cubes : les étapes en perspective ; l'élève écrit les hauteurs sur une vue de dessus vide,
+ * son empilement se dessine en perspective à côté.
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */
 import { describe, it, expect, afterEach } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import Motif from '../Motif.svelte';
 import FillBlanksInput from '#lib/components/question-inputs/FillBlanksInput.svelte';
 import BuildAnswer from '#lib/components/questions/BuildAnswer.svelte';
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
-import type { QuestionTemplate } from '#lib/questions/types.ts';
+import type { InstanceBlank, QuestionTemplate } from '#lib/questions/types.ts';
+import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
 import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { expectedMotifAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 
@@ -261,6 +265,26 @@ describe('motif : dans la question (FillBlanksInput)', () => {
 		cases[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
 		expect(props.values[0]).toBe('100000/000000/000000');
 	});
+	it('cubes : Entrée dans une case remplie met le curseur dans la vue de dessus vide', async () => {
+		const blanks: InstanceBlank[] = [
+			{ type: 'text', expectedAnswer: 'un' },
+			{ type: 'text', construire: 'motif', expectedAnswer: 'cubes : 1 2 3' }
+		];
+		const screen = await render(FillBlanksInput, {
+			target: mainElement(),
+			props: {
+				statement:
+					`Écris un : {{blank:0}}\n\n\`\`\`motif\ncase: 1\n${CUBES}\n\`\`\`` as ResolvedMarkdown,
+				blanks,
+				values: [] as string[],
+				validationResults: []
+			}
+		});
+		const texte = screen.container.querySelector<HTMLInputElement>('input[type="text"]')!;
+		await userEvent.type(texte, 'un');
+		await userEvent.keyboard('{Enter}');
+		await expect.poll(() => document.activeElement).toBe(piles(screen.container)[0]);
+	});
 });
 
 describe('motif : le corrigé (BuildAnswer)', () => {
@@ -295,5 +319,105 @@ describe('motif : le corrigé (BuildAnswer)', () => {
 		});
 		expect(screen.container.textContent).toContain('Il manque 1 jeton.');
 		expect(screen.container.querySelector('.motif-correction')).not.toBeNull();
+	});
+});
+
+/** Escalier de cubes : 1, 1 2, puis 1 2 3 (vue de dessus de l'élève : 3 × 5) */
+const CUBES = ['pieces: cubes', 'etape:', '  1', 'etape:', '  1 2', 'etape:', '  1 2 3'].join('\n');
+const cubes = parseMotifContent(`${CUBES}\ncase: 0`);
+
+const piles = (container: HTMLElement) => [
+	...container.querySelectorAll<HTMLInputElement>('input.motif-pile')
+];
+
+function ecrire(input: HTMLInputElement, text: string) {
+	input.value = text;
+	input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+describe('motif de cubes : l’écran', () => {
+	it('les étapes données en perspective, puis une vue de dessus vide de 3 × 5, « devant »', async () => {
+		const screen = await render(Motif, {
+			target: mainElement(),
+			props: { node: cubes, answer: caseOuverte() }
+		});
+		const legendes = [...screen.container.querySelectorAll('figcaption')].map((f) => f.textContent);
+		expect(legendes).toEqual(['Étape 1', 'Étape 2', 'Étape 3']);
+		expect(screen.container.querySelectorAll('[data-motif-cubes] svg')).toHaveLength(2);
+		expect(piles(screen.container)).toHaveLength(15);
+		expect(screen.container.textContent).toContain('devant');
+		// Rien écrit : pas encore d'empilement dessiné
+		expect(screen.container.querySelector('[data-motif-empilement] svg')).toBeNull();
+	});
+
+	it('écrire une hauteur : la réponse de la case, l’empilement dessiné à côté', async () => {
+		const reponses: string[] = [];
+		const screen = await render(Motif, {
+			target: mainElement(),
+			props: { node: cubes, answer: caseOuverte((v) => reponses.push(v)) }
+		});
+		const cases = piles(screen.container);
+		ecrire(cases[6], '2');
+		expect(reponses.at(-1)).toBe('0 0 0 0 0 / 0 2 0 0 0 / 0 0 0 0 0');
+		await expect
+			.poll(() => screen.container.querySelector('[data-motif-empilement] svg'))
+			.not.toBeNull();
+		// Un caractère refusé : la case garde sa hauteur
+		ecrire(cases[6], '7');
+		expect(cases[6].value).toBe('2');
+		expect(reponses.at(-1)).toBe('0 0 0 0 0 / 0 2 0 0 0 / 0 0 0 0 0');
+		// Effacée (ou 0) : pas de pile ; tout vide = case non répondue
+		ecrire(cases[6], '');
+		expect(reponses.at(-1)).toBe('');
+	});
+
+	it('faux : le message en cubes, la correction en perspective', async () => {
+		const screen = await render(Motif, {
+			target: mainElement(),
+			props: {
+				node: cubes,
+				expected: expectedMotifAnswer(cubes.spec!),
+				answer: {
+					value: '0 0 0 0 0 / 0 1 2 2 0 / 0 0 0 0 0',
+					isCorrect: false,
+					disabled: true,
+					onChange: () => {}
+				}
+			}
+		});
+		expect(screen.container.textContent).toContain('Il manque 1 cube.');
+		expect(screen.container.querySelector('[data-motif-correction] svg')).not.toBeNull();
+		expect(piles(screen.container).every((p) => p.disabled)).toBe(true);
+		expect(piles(screen.container).map((p) => p.value)[7]).toBe('2');
+	});
+
+	it('hors question, `solution: oui` : les hauteurs écrites, aucune case à remplir', async () => {
+		const screen = await render(Motif, {
+			target: mainElement(),
+			props: { node: parseMotifContent(`${CUBES}\nsolution: oui`) }
+		});
+		expect(piles(screen.container)).toHaveLength(0);
+		const ecrites = [...screen.container.querySelectorAll('[data-motif-pile]')].map((p) =>
+			p.getAttribute('data-motif-pile')
+		);
+		expect(ecrites).toEqual(['1', '2', '3']);
+		expect(screen.container.querySelector('[data-motif-empilement] svg')).not.toBeNull();
+	});
+});
+
+describe('motif de cubes : le corrigé (BuildAnswer)', () => {
+	it('sans réponse : les hauteurs de l’étape attendue', async () => {
+		const screen = await render(BuildAnswer, {
+			target: mainElement(),
+			props: {
+				kind: 'motif',
+				source: CUBES,
+				answer: null,
+				status: 'solution',
+				expected: [expectedMotifAnswer(cubes.spec!)]
+			}
+		});
+		expect(piles(screen.container)).toHaveLength(0);
+		expect(screen.container.querySelectorAll('[data-motif-pile]')).toHaveLength(3);
 	});
 });

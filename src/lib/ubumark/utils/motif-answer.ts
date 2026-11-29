@@ -6,19 +6,22 @@
  *
  * - Réponse de la case : la grille de l'élève en grille fine, rangées de haut en bas séparées
  *   par `/`, `1` = une pièce (`00000/01110/00000`), comme `dessiner:` de ```cubes ; `''`
- *   quand rien n'est posé (case non répondue).
+ *   quand rien n'est posé (case non répondue). Cubes : les hauteurs des piles, comme
+ *   `retrouver:` de ```cubes (`0 0 0 / 0 2 1 / 0 0 0`, une case vide compte 0) ; `''` sans cube.
  * - Réponse attendue : `jetons : 010/111/010` — le genre de pièces et l'étape attendue,
- *   recadrée (sur ses coins pour les allumettes).
+ *   recadrée (sur ses coins pour les allumettes) ; `cubes : 2 1 / 1 0`.
  * - Jugement : juste si les pièces sont l'étape attendue à une translation près (d'un point
- *   entier pour les allumettes). Faux sinon, avec une phrase : il manque N pièces, N de trop,
- *   la bonne forme tournée ou retournée (Q2 : faux), ou le bon nombre mais pas la forme.
+ *   entier pour les allumettes ; dans le plan, piles et hauteurs comprises, pour les cubes).
+ *   Faux sinon, avec une phrase : il manque N pièces, N de trop (des cubes : le total des
+ *   hauteurs), la bonne forme tournée ou retournée (Q2 : faux), ou le bon nombre mais pas la
+ *   forme.
  *
  * Calcul pur, sans Svelte.
  *
  * @module ubumark/utils/motif-answer
  */
 
-import { drawingAnswer, readDrawingAnswer } from './cubes-gestes';
+import { drawingAnswer, heightsAnswer, readDrawingAnswer, readHeightsAnswer } from './cubes-gestes';
 import { MOTIF_PIECES, type MotifGrille, type MotifPieces, type MotifSpec } from '../types/motif';
 
 export { drawingAnswer as motifAnswer };
@@ -29,6 +32,8 @@ export interface MotifAttendu {
 	pieces: MotifPieces;
 	/** L'étape attendue, recadrée, en grille fine */
 	grid: boolean[][];
+	/** Cubes seulement : les hauteurs des piles de `grid` */
+	hauteurs?: number[][];
 }
 
 export interface VerdictMotif {
@@ -39,17 +44,21 @@ export interface VerdictMotif {
 
 type Point = readonly [number, number];
 
+/** Une pièce et son poids : 1 (jeton, allumette) ou la hauteur de la pile (cubes) */
+type Piece = readonly [number, number, number];
+
 // Constantes
 
 export const MOTIF_TOURNE =
 	'La bonne forme, mais tournée : garde le même sens que les étapes d’avant.';
 
 /** Pas d'une translation en grille fine : 1 case de jeton, 1 point d'allumettes (2 cases) */
-const PAS: Record<MotifPieces, number> = { jetons: 1, allumettes: 2 };
+const PAS: Record<MotifPieces, number> = { jetons: 1, allumettes: 2, cubes: 1 };
 
 const NOMS: Record<MotifPieces, { un: string; des: string; deDes: string }> = {
 	jetons: { un: 'jeton', des: 'jetons', deDes: 'de jetons' },
-	allumettes: { un: 'allumette', des: 'allumettes', deDes: 'd’allumettes' }
+	allumettes: { un: 'allumette', des: 'allumettes', deDes: 'd’allumettes' },
+	cubes: { un: 'cube', des: 'cubes', deDes: 'de cubes' }
 };
 
 const EXPECTED_REGEX = /^([a-z]+)\s*:\s*(.+)$/;
@@ -78,16 +87,32 @@ const isStick = ([y, x]: Point) => (y + x) % 2 === 1;
 /** Arrondi au multiple de `pas` inférieur */
 const floorTo = (value: number, pas: number) => Math.floor(value / pas) * pas;
 
+/** Les pièces d'une grille fine, de poids 1 ; d'une grille de hauteurs, de poids la hauteur */
+function weighted(grid: readonly (readonly boolean[])[], hauteurs?: number[][]): Piece[] {
+	return piecesOf(grid).map(([y, x]) => [y, x, hauteurs?.[y]?.[x] ?? 1] as const);
+}
+
+/** Nombre de pièces (des cubes : le total des hauteurs) */
+const total = (pieces: readonly Piece[]) => pieces.reduce((sum, p) => sum + p[2], 0);
+
 /** Empreinte d'un ensemble de pièces, à une translation près */
-function footprint(points: readonly Point[], pas: number): string {
-	const minY = floorTo(Math.min(...points.map((p) => p[0])), pas);
-	const minX = floorTo(Math.min(...points.map((p) => p[1])), pas);
-	return points
-		.map(([y, x]) => [y - minY, x - minX])
+function footprint(pieces: readonly Piece[], pas: number): string {
+	const minY = floorTo(Math.min(...pieces.map((p) => p[0])), pas);
+	const minX = floorTo(Math.min(...pieces.map((p) => p[1])), pas);
+	return pieces
+		.map(([y, x, h]) => [y - minY, x - minX, h])
 		.sort((a, b) => a[0] - b[0] || a[1] - b[1])
-		.map(([y, x]) => `${y},${x}`)
+		.map(([y, x, h]) => `${y},${x},${h}`)
 		.join(' ');
 }
+
+/** Une transformation du plan, appliquée à une pièce (son poids gardé) */
+const moved =
+	(t: (p: Point) => Point) =>
+	(piece: Piece): Piece => {
+		const [y, x] = t([piece[0], piece[1]]);
+		return [y, x, piece[2]];
+	};
 
 /** Le genre de pièces ; null si inconnu */
 function readPieces(text: string): MotifPieces | null {
@@ -118,9 +143,21 @@ export function cropPieces(
 	);
 }
 
-/** Taille d'une grille fine recadrée, en unités de l'auteur (jetons : cases ; allumettes : points) */
+/** Les hauteurs recadrées sur les piles (la boîte de `cropPieces`) ; [] sans pile */
+export function cropHeights(hauteurs: readonly (readonly number[])[]): number[][] {
+	const occupied = hauteurs.map((row) => row.map((h) => h > 0));
+	const points = piecesOf(occupied);
+	if (points.length === 0) return [];
+	const top = Math.min(...points.map((p) => p[0]));
+	const left = Math.min(...points.map((p) => p[1]));
+	const bottom = Math.max(...points.map((p) => p[0]));
+	const right = Math.max(...points.map((p) => p[1]));
+	return hauteurs.slice(top, bottom + 1).map((row) => row.slice(left, right + 1));
+}
+
+/** Taille d'une grille fine recadrée, en unités de l'auteur (jetons : cases ; allumettes : points ; cubes : piles) */
 export function boxOf(cropped: MotifGrille, pieces: MotifPieces): { rows: number; cols: number } {
-	if (pieces === 'jetons') return { rows: cropped.rows, cols: cropped.cols };
+	if (pieces !== 'allumettes') return { rows: cropped.rows, cols: cropped.cols };
 	return { rows: (cropped.rows + 1) / 2, cols: (cropped.cols + 1) / 2 };
 }
 
@@ -129,7 +166,7 @@ export function answerGridSize(
 	box: { rows: number; cols: number },
 	pieces: MotifPieces
 ): { rows: number; cols: number } {
-	if (pieces === 'jetons') return { rows: box.rows + 2, cols: box.cols + 2 };
+	if (pieces !== 'allumettes') return { rows: box.rows + 2, cols: box.cols + 2 };
 	return { rows: 2 * (box.rows + 2) - 1, cols: 2 * (box.cols + 2) - 1 };
 }
 
@@ -149,11 +186,43 @@ export function solutionGrid(spec: MotifSpec): boolean[][] | null {
 	return grid;
 }
 
+/** Cubes : les hauteurs de l'étape attendue dans la grille de l'élève, à une pile du bord ; null si masquée */
+export function solutionHeights(spec: MotifSpec): number[][] | null {
+	if (spec.attendue?.hauteurs === undefined) return null;
+	return placeHeights(cropHeights(spec.attendue.hauteurs), spec.grille);
+}
+
+/** Des hauteurs recadrées, posées à une pile du bord d'une grille de cette taille */
+function placeHeights(
+	cropped: readonly (readonly number[])[],
+	size: { rows: number; cols: number }
+): number[][] {
+	return Array.from({ length: size.rows }, (_, r) =>
+		Array.from({ length: size.cols }, (_, c) => cropped[r - 1]?.[c - 1] ?? 0)
+	);
+}
+
+/** Réponse de la case des cubes : les hauteurs de la grille ; '' sans cube */
+export function motifCubesAnswer(hauteurs: readonly (readonly number[])[]): string {
+	if (!hauteurs.some((row) => row.some((h) => h > 0))) return '';
+	return heightsAnswer(hauteurs);
+}
+
+/** Hauteurs d'une réponse de cubes (case vide = 0) ; [] sans réponse, null si illisible */
+export function readMotifCubesAnswer(answer: string): number[][] | null {
+	if (answer.trim() === '') return [];
+	const cells = readHeightsAnswer(answer);
+	return cells === null ? null : cells.map((row) => row.map((h) => h ?? 0));
+}
+
 // Functions — attendu et jugement
 
 /** Réponse attendue : `jetons : 010/111/010` (l'étape attendue recadrée) */
 export function expectedMotifAnswer(spec: MotifSpec): string {
 	if (spec.attendue === null) return '';
+	if (spec.attendue.hauteurs !== undefined) {
+		return `cubes : ${heightsAnswer(cropHeights(spec.attendue.hauteurs))}`;
+	}
 	return `${spec.pieces} : ${drawingAnswer(cropPieces(spec.attendue.cases, spec.pieces))}`;
 }
 
@@ -162,6 +231,12 @@ export function readExpectedMotifAnswer(expected: string): MotifAttendu | null {
 	const match = EXPECTED_REGEX.exec(expected.trim());
 	if (!match) return null;
 	const pieces = readPieces(match[1]);
+	if (pieces === 'cubes') {
+		const hauteurs = readMotifCubesAnswer(match[2]);
+		if (hauteurs === null || hauteurs.length === 0) return null;
+		if (!hauteurs.some((row) => row.some((h) => h > 0))) return null;
+		return { pieces, grid: hauteurs.map((row) => row.map((h) => h > 0)), hauteurs };
+	}
 	const grid = readDrawingAnswer(match[2]);
 	if (pieces === null || grid === null || grid.length === 0) return null;
 	return { pieces, grid };
@@ -172,34 +247,45 @@ function quantity(n: number, pieces: MotifPieces): string {
 	return `${n} ${n > 1 ? NOMS[pieces].des : NOMS[pieces].un}`;
 }
 
+/** Les pièces de la réponse de l'élève ; null si illisible */
+function posedPieces(userAnswer: string, pieces: MotifPieces): Piece[] | null {
+	if (pieces === 'cubes') {
+		const hauteurs = readMotifCubesAnswer(userAnswer);
+		if (hauteurs === null) return null;
+		return weighted(
+			hauteurs.map((row) => row.map((h) => h > 0)),
+			hauteurs
+		);
+	}
+	const grid = readDrawingAnswer(userAnswer);
+	return grid === null ? null : weighted(grid);
+}
+
 /** Verdict de la grille de l'élève ; une réponse attendue illisible n'est jamais juste */
 export function motifAnswerVerdict(userAnswer: string, expected: string): VerdictMotif {
 	const attendu = readExpectedMotifAnswer(expected);
-	const grid = readDrawingAnswer(userAnswer);
-	if (attendu === null || grid === null || grid.length === 0) return { juste: false };
+	if (attendu === null) return { juste: false };
 	const { pieces } = attendu;
-	const posees = piecesOf(grid);
-	if (posees.length === 0) return { juste: false };
+	const posees = posedPieces(userAnswer, pieces);
+	if (posees === null || posees.length === 0) return { juste: false };
 	// Allumettes : une pièce sur un coin ou au milieu d'un carré ne se lit pas
-	if (pieces === 'allumettes' && !posees.every(isStick)) return { juste: false };
+	if (pieces === 'allumettes' && !posees.every(([y, x]) => isStick([y, x]))) {
+		return { juste: false };
+	}
 
-	const voulues = piecesOf(attendu.grid);
+	const voulues = weighted(attendu.grid, attendu.hauteurs);
 	const pas = PAS[pieces];
 	const cible = footprint(voulues, pas);
 	if (footprint(posees, pas) === cible) return { juste: true };
-	if (posees.length < voulues.length) {
-		return {
-			juste: false,
-			message: `Il manque ${quantity(voulues.length - posees.length, pieces)}.`
-		};
+	const nPosees = total(posees);
+	const nVoulues = total(voulues);
+	if (nPosees < nVoulues) {
+		return { juste: false, message: `Il manque ${quantity(nVoulues - nPosees, pieces)}.` };
 	}
-	if (posees.length > voulues.length) {
-		return {
-			juste: false,
-			message: `${quantity(posees.length - voulues.length, pieces)} de trop.`
-		};
+	if (nPosees > nVoulues) {
+		return { juste: false, message: `${quantity(nPosees - nVoulues, pieces)} de trop.` };
 	}
-	if (TRANSFORMATIONS.some((t) => footprint(posees.map(t), pas) === cible)) {
+	if (TRANSFORMATIONS.some((t) => footprint(posees.map(moved(t)), pas) === cible)) {
 		return { juste: false, message: MOTIF_TOURNE };
 	}
 	return {
@@ -220,6 +306,14 @@ export function motifSolutionAnswer(expected: string): string {
 	const attendu = readExpectedMotifAnswer(expected);
 	if (attendu === null) return '';
 	const { pieces, grid } = attendu;
+	if (attendu.hauteurs !== undefined) {
+		return motifCubesAnswer(
+			placeHeights(
+				attendu.hauteurs,
+				answerGridSize({ rows: grid.length, cols: grid[0].length }, pieces)
+			)
+		);
+	}
 	const box = boxOf({ rows: grid.length, cols: grid[0].length, cases: grid }, pieces);
 	const size = answerGridSize(box, pieces);
 	const offset = PAS[pieces];
