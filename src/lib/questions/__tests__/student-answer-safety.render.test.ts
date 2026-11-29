@@ -222,6 +222,8 @@ function expectedAnswers(template: QuestionTemplate): string[] {
 			const result = generateInstance(single, seed);
 			if (!result.success) continue;
 			for (const blank of result.instance.blanks ?? []) {
+				// Programme Python : jamais lu comme du LaTeX (code affiché tel quel par le corrigé)
+				if (blank.construire === 'python') continue;
 				answers.push(blank.expectedAnswer, blank.expectedAnswerLatex ?? '');
 			}
 		}

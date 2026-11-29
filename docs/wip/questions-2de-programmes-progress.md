@@ -124,3 +124,9 @@ Vérifications :
 - **Base locale + aperçu admin** (Playwright, ordi Chrome, clair et sombre) : les 15 variations, une réponse
   juste → « Juste », une erreur typique → « Faux » avec l'essai raté cité : 30/30. Captures regardées (énoncé,
   case, verdict).
+
+**CI rouge sur #3348 (2026-11-29)** : premiers modèles Python du dépôt → deux tests de corpus mesuraient le
+programme de la solution comme une réponse d'élève (`answer-complexity-corpus` : marge de longueur ;
+`student-answer-safety.render` : liste blanche LaTeX). Cases Python exclues des deux corpus, comme tortue / calcul /
+robot (jugées avant la garde ; code jamais rendu en LaTeX). `code-reviewer` (Sonnet) : exclusions justes en prod,
+rien de bloquant.
