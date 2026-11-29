@@ -993,7 +993,8 @@ composée), quadrillage ou papier uni, palette déduite `compas` ; refusés : A 
 égal à un bout, le même arc deux fois ; dans une question d'arcs, le Compas trace des arcs à l'écran (`FigureACompleterView.svelte`,
 `trackArc` et `snapArcEnd` de `drawing.ts`) : le centre, le départ, puis l'arc suit le pointeur (`pointermove`, `touch-action: none`
 pendant l'arc) et un toucher sur l'arrivée, aimantée sur le cercle (nœud ou point de la figure), le trace ; un tour complet trace le
-cercle ; sans mouvement, l'arc le plus court ; au clavier, les flèches font tourner la mine) et `case: N`, posée
+cercle ; sans mouvement, l'arc le plus court ; au clavier, les flèches du quadrillage ou les boutons « ↺ 15° » / « 15° ↻ » font tourner la mine, `turnArc` ; repiqué au centre d'un arc
+déjà tracé, le départ s'aimante au bout de cet arc ou sur son cercle, `resumeArcStart`, pour reprendre un arc levé en chemin) et `case: N`, posée
 par le générateur de questions. Le nœud est un nœud **`figure`** qui porte `construction`
 (`ConstructionSpec`, `types/construction.ts`) : partout où une figure s'affiche (écran, PDF, listes),
 le bloc s'affiche comme sa figure de départ (au PDF, une figure à `mesure AB` est imprimée à l'échelle 1 unité = 1 cm quand elle tient dans la place disponible, sinon réduite comme les autres : `atRealScale`, `figure-typst.ts`). Le repérage est celui de ` ```figure `

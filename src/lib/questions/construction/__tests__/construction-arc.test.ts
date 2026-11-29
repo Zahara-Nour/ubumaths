@@ -23,9 +23,11 @@ import {
 	addTap,
 	canErase,
 	eraseLast,
+	resumeArcStart,
 	snapArcEnd,
 	solutionArcs,
 	trackArc,
+	turnArc,
 	type Drawing
 } from '../drawing';
 import {
@@ -528,5 +530,65 @@ describe('arc : le cas réel (un carré de 9 carreaux, un modèle à reproduire)
 
 	it('le quart oublié : il manque l’arc de G à C', () => {
 		expect(judge(REAL, 'arc(14;0;17;0;180)').feedback).toBe(arcMissingFeedback('G', 'C'));
+	});
+});
+
+describe('arc : reprendre un arc levé en chemin (revue)', () => {
+	const EMPTY: Drawing = { objects: [], start: null };
+	const ARCS = { arcs: true };
+	// Le compas levé à 45° : la fin, hors de tout nœud
+	const first = arc(O, A, 45);
+	const stop = arcEndOf(first);
+
+	it('le départ touché près de la fin d’un arc de même centre : cette fin exacte', () => {
+		const near = { x: stop.x - 0.1, y: stop.y + 0.05 };
+		expect(resumeArcStart(O, near, [first], 0.5)).toEqual(stop);
+	});
+
+	it('près du cercle d’un arc de même centre, loin de ses bouts : ramené sur ce cercle', () => {
+		const p = resumeArcStart(O, { x: 4.1, y: 1.8 }, [first], 0.5);
+		expect(p).not.toBeNull();
+		expect(Math.hypot((p?.x ?? 0) - O.x, (p?.y ?? 0) - O.y)).toBeCloseTo(2, 12);
+	});
+
+	it('loin du cercle, ou autre centre : rien (l’aimantation habituelle)', () => {
+		expect(resumeArcStart(O, { x: 4, y: 5 }, [first], 0.5)).toBeNull();
+		expect(resumeArcStart(P, { x: stop.x, y: stop.y }, [first], 0.5)).toBeNull();
+	});
+
+	it('les deux morceaux ainsi tracés : juste', () => {
+		let d = addTap(addTap(EMPTY, O, 'compas', ARCS), A, 'compas', ARCS);
+		d = addTap(d, stop, 'compas', ARCS);
+		d = addTap(d, O, 'compas', ARCS);
+		const resumed = resumeArcStart(O, { x: 5.3, y: 5.5 }, d.objects, 0.5);
+		expect(resumed).toEqual(stop);
+		d = addTap(d, resumed ?? stop, 'compas', ARCS);
+		d = addTap(d, B, 'compas', ARCS);
+		expect(judge(QUARTER, d.objects)).toEqual({ status: 'correct' });
+	});
+});
+
+describe('arc : tourner la mine sans pointeur (clavier, boutons ↺ ↻)', () => {
+	const EMPTY: Drawing = { objects: [], start: null };
+	const ARCS = { arcs: true };
+	const opened = () => addTap(addTap(EMPTY, O, 'compas', ARCS), A, 'compas', ARCS);
+
+	it('± degrés, bornés à un tour', () => {
+		expect(turnArc(opened(), -15).arc?.sweep).toBe(-15);
+		let d = opened();
+		for (let k = 0; k < 30; k++) d = turnArc(d, 15);
+		expect(d.arc?.sweep).toBe(360);
+	});
+
+	it('tourné de -270°, puis B touché : le grand arc (plus de 180° sans pointeur)', () => {
+		let d = opened();
+		for (let k = 0; k < 18; k++) d = turnArc(d, -15);
+		d = addTap(d, B, 'compas', ARCS);
+		const [drawn] = d.objects as DrawnArc[];
+		expect(drawn.deg).toBeCloseTo(-270, 9);
+	});
+
+	it('sans arc en cours : rien', () => {
+		expect(turnArc(EMPTY, 15)).toBe(EMPTY);
 	});
 });

@@ -117,8 +117,10 @@
 		currentRuler,
 		eraseLast,
 		gridNodesNear,
+		resumeArcStart,
 		snapArcEnd,
 		trackArc,
+		turnArc,
 		flipProtractor,
 		flipRuler,
 		markDegree,
@@ -286,7 +288,7 @@
 		// Outil n° 84 : le compas d'une question d'arcs
 		if (arcCheck && tool === 'compas') {
 			if (drawing.arc) {
-				return 'Tourne le compas : glisse le doigt (ou la souris) dans le sens de l’arc, puis touche le point où il finit. Un tour complet trace le cercle.';
+				return 'Tourne le compas : glisse le doigt (ou la souris) dans le sens de l’arc, ou touche ↺ ↻, puis touche le point où il finit. Un tour complet trace le cercle.';
 			}
 			if (drawing.start) return 'Touche le point où commence l’arc, pour ouvrir le compas.';
 			return 'Touche où piquer le compas : le centre de l’arc.';
@@ -806,6 +808,15 @@
 			tapAt(end);
 			return;
 		}
+		// Reprendre un arc levé en chemin : le départ va au bout (ou sur le cercle) d'un arc de ce centre
+		if (arcCheck && tool === 'compas' && drawing.start) {
+			const resumed = resumeArcStart(drawing.start, math, objects, radius);
+			if (resumed) {
+				if (cursor) cursor = resumed;
+				tapAt(resumed);
+				return;
+			}
+		}
 		if (grid) {
 			// Équerre (droite à construire sur quadrillage) : d'abord la droite à longer
 			if (tool === 'equerre' && !drawing.guide) {
@@ -973,6 +984,12 @@
 			return;
 		}
 		tapAt({ x: position.x, y: position.y });
+	}
+
+	/** Boutons ↺ ↻ (clavier, papier uni compris) : tourner la mine de 15° */
+	function turnTheArc(delta: number) {
+		if (!drawable) return;
+		apply(turnArc(drawing, delta));
 	}
 
 	function erase() {
@@ -1746,6 +1763,24 @@
 					<Button variant="outline" size="sm" data-testid="rapporteur-retourner" onclick={flip}>
 						Retourner
 					</Button>
+				</div>
+			{/if}
+			{#if drawing.arc}
+				<div class="palette" role="group" aria-label="Compas">
+					<Button
+						variant="outline"
+						size="sm"
+						data-testid="arc-tourner-plus"
+						aria-label="Tourner le compas de 15 degrés, sens inverse des aiguilles d’une montre"
+						onclick={() => turnTheArc(15)}>↺ 15°</Button
+					>
+					<Button
+						variant="outline"
+						size="sm"
+						data-testid="arc-tourner-moins"
+						aria-label="Tourner le compas de 15 degrés, sens des aiguilles d’une montre"
+						onclick={() => turnTheArc(-15)}>15° ↻</Button
+					>
 				</div>
 			{/if}
 			{#if ruler}

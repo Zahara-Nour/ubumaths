@@ -35,6 +35,7 @@ import type { FigureStep } from '#lib/ubumark/types/figure.ts';
 import {
 	CONSTRUCTION_ANSWER_LIMITS,
 	FULL_TURN_DEG,
+	arcEndOf,
 	isDrawnLine,
 	serializeConstructionAnswer,
 	type DrawnLine,
@@ -449,6 +450,61 @@ export function trackArc(drawing: Drawing, position: Position): Drawing {
 		Math.max(-FULL_TURN_DEG, sweep + signedDegrees(current, to))
 	);
 	return { ...drawing, arc: { ...pending, sweep: next } };
+}
+
+/**
+ * Tourner la mine sans pointeur (clavier, boutons ↺ ↻ ; revue de l'outil n° 84) : `delta`
+ * degrés de plus (sens trigonométrique si positif), bornés à un tour ; rien sans arc en cours
+ */
+export function turnArc(drawing: Drawing, delta: number): Drawing {
+	const pending = drawing.arc;
+	if (!pending) return drawing;
+	const sweep = Math.min(FULL_TURN_DEG, Math.max(-FULL_TURN_DEG, pending.sweep + delta));
+	return { ...drawing, arc: { ...pending, sweep } };
+}
+
+/**
+ * Reprendre un arc levé en chemin (revue de l'outil n° 84) : le compas repiqué au centre
+ * d'un arc (ou d'un cercle) déjà tracé, le départ touché s'aimante d'abord à un bout de ces
+ * arcs, sinon il est ramené sur leur cercle s'il en est proche ; null : aucun trait du
+ * compas de ce centre près du toucher (l'aimantation habituelle s'applique)
+ *
+ * @param radius - Rayon d'aimantation, en unités de la figure
+ */
+export function resumeArcStart(
+	center: Position,
+	tap: Position,
+	objects: readonly DrawnObject[],
+	radius: number
+): Position | null {
+	const scale = Math.max(1, Math.abs(center.x), Math.abs(center.y));
+	const sameCenter = (x: number, y: number) =>
+		Math.hypot(x - center.x, y - center.y) <= 1e-9 * scale;
+	const ends: Position[] = [];
+	const radii: number[] = [];
+	for (const o of objects) {
+		if (o.kind === 'arc' && sameCenter(o.cx, o.cy)) {
+			ends.push({ x: o.sx, y: o.sy }, arcEndOf(o));
+			radii.push(Math.hypot(o.sx - o.cx, o.sy - o.cy));
+		} else if (o.kind === 'cercle' && sameCenter(o.cx, o.cy)) {
+			radii.push(Math.hypot(o.x - o.cx, o.y - o.cy));
+		}
+	}
+	const distanceToTap = (p: Position) => Math.hypot(p.x - tap.x, p.y - tap.y);
+	const end = ends
+		.filter((p) => distanceToTap(p) <= radius)
+		.sort((p, q) => distanceToTap(p) - distanceToTap(q))[0];
+	if (end) return { x: end.x, y: end.y };
+	const d = Math.hypot(tap.x - center.x, tap.y - center.y);
+	if (d <= SAME_TAP_EPSILON) return null;
+	const r = radii
+		.filter((value) => Math.abs(d - value) <= radius)
+		.sort((p, q) => Math.abs(d - p) - Math.abs(d - q))[0];
+	if (r === undefined) return null;
+	return {
+		x: center.x + ((tap.x - center.x) * r) / d + 0,
+		y: center.y + ((tap.y - center.y) * r) / d + 0
+	};
 }
 
 /** Le point de la figure (ou nœud) le plus proche du toucher, s'il est sur le cercle */
