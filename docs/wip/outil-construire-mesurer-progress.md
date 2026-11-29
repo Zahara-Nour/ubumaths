@@ -1,21 +1,22 @@
 ---
 title: Outil 97 — construire puis mesurer sa figure
 date: 2026-11-29
-status: phase 0 validée, code en cours
+status: outil 97 en PR
 ---
 
 # Lot `construire-mesurer` (outil 97)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la première PR._
+_Mis à jour le 2026-11-29, PR de l'outil 97 ouverte._
 
-- **État** : phase 0 validée (Q1 à Q4 : les recommandations), code en cours.
-- **Prochaine action** : tests rouges (parseur, juge), puis code.
+- **État** : outil 97 codé, revu (`code-reviewer` Opus : rien de bloquant, mineur 1 corrigé), rendu vu à
+  l'écran (`/dev/carte-question?question=figure_triangle_mesures`) ; PR ouverte.
+- **Prochaine action** : CI verte → `pnpm pr:merger`, puis ligne 97 au § 4 « Livré » d'`outils-manquants.md`
+  et clôture du lot (`fait (#PR, 2026-11-29)` dans `outils-lots.md`, journal archivé).
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que les autres lots de figure à compléter (`triangle-losange`,
-  `figure-composee-plus`, `codes-symetrique`) : `merge origin/main` avant la PR. Aujourd'hui
-  `mesure AB` et `mesure AOB` sont seuls dans la figure (parseur) et jugés à part dans `judge.ts`.
+- **Pièges en cours** : même module que les autres lots de figure à compléter : `merge origin/main` avant la PR.
+  Correction un peu chargée près de C sur une petite figure (« 83° » au-dessus de « 3,4 cm », sur la règle).
 - **Worktree / branche** : `../ubumaths-wt-outil-construire-mesurer` · `feat/outil-construire-mesurer`.
 
 ## Phase 0 — outil 97
@@ -72,3 +73,8 @@ Questions à David :
 - 2026-11-29 : lot réservé (2add3f7b7d), worktree ouvert, phase 0 écrite.
 - 2026-11-29 : David « je te suis » : Q1 M donné par l'auteur ; Q2 1 mm et 1° ; Q3 la règle posée
   suffit, [MC] pas exigé ; Q4 après un triangle seulement.
+- 2026-11-29 : code par `pedagogy-expert` (preuve rouge puis verte), revue `code-reviewer` Opus (rien de
+  bloquant ; mineurs : tableau à trous corrigé, doublons `labelOf` / virgule laissés). Corrigés par la session :
+  virgule qui disparaissait de la case pendant la frappe (test rouge puis vert), [MC] en pointillés à la
+  correction. Vu à l'écran dans Chromium (Playwright, compte admin local) : cases, virgule, message du triangle,
+  correction 3,4 cm et 83°. Démo ajoutée à `/dev/carte-question`.
