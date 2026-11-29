@@ -2,12 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 écrite._
+_Mis à jour le 2026-11-29, lot écrit._
 
-- **État** : rubrique réservée (e8e61c63ec), relevé et phase 0 écrits, page à cocher publiée (https://claude.ai/artifact/C2jh7gQJNCmXKj9knRg2Dt, collection `verdicts`) · **Prochaine
-  action** : lire les verdicts de David, réserver f06e45e8, e4b77481, 7a3e2bc9, 4a86db27, exporter, écrire le lot ·
-  **En attente de David** : les fiches F1 à F6 et les outils O1 à O3 · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-idees-6e-triangles`, `docs/idees-6e-triangles`.
+- **État** : phase 0 validée par David ; f06e45e8, e4b77481, 7a3e2bc9, 4a86db27 réservés (b86e26cbc9) ;
+  outils 96 à 98 ajoutés ; lot écrit (`docs/wip/questions/idees-6e-triangles-publies.py` →
+  `scripts/questions/idees-6e-triangles-publies/`), 122 specs vertes, sonde des figures 0 problème, rendu vu en
+  base locale · **Prochaine action** : PR des fichiers du lot, CI, merge ; puis worktree de rangement,
+  `migration-contenu.ts --dir …` (contenu seul, pas de rangement : modèles déjà rangés et tagués),
+  `security-auditor`, `db:migrate` selon les 4 conditions · **En attente de David** : rien ·
+  **Pièges en cours** : le croquis à main levée se règle dans l'en-tête (`rendu: croquis`), pas sur l'objet ;
+  un texte de figure à `ancre="droite"` près du bord est coupé · **Worktree / branche** :
+  `../ubumaths-wt-idees-6e-triangles`, `docs/idees-6e-triangles`.
 
 ## Phase 0 (2026-11-29)
 
@@ -28,7 +33,7 @@ du prof.
   4 cm au lieu de 6 cm » quand on prend AB pour AC).
 - **F2 — Un côté et deux angles adjacents, dont un obtus** (1 variation ajoutée à f06e45e8, 6-173). Chez eux
   (6G6A-6) : un angle de 90 à 140°. Chez nous : v3 n'a que des angles aigus (30 à 65°). (d) `triangle ABC :
-CAB = a ; ABC = b`, l'obtus en $A$ ou en $B$ (95 à 130°), l'autre de 20 à 40°. Erreur typique : la mauvaise
+CAB = a ; ABC = b`, l'obtus en $A$ ou en $B$ (95 à 120°), l'autre de 20 à 35°, leur somme au plus 145°. Erreur typique : la mauvaise
   graduation du rapporteur (message du juge).
 - **F3 — La nature d'un triangle d'après deux de ses angles** (1 variation ajoutée à e4b77481, publié, 6-174).
   Chez eux (6G6D-1) : tableau, l'angle qui manque et une liste déroulante. Chez nous : v3 donne déjà les angles
@@ -67,3 +72,9 @@ CAB = a ; ABC = b`, l'obtus en $A$ ou en $B$ (95 à 130°), l'autre de 20 à 40�
 ## Journal
 
 - 2026-11-29 : rubrique réservée (e8e61c63ec), relevé et phase 0 écrits.
+- 2026-11-29 : David valide toutes les fiches (« je valide »). Modèles réservés et outils 96 à 98 ajoutés
+  (b86e26cbc9). Lot écrit. Écarts à la phase 0 : F2, angle obtus de 95 à 120° et l'autre de 20 à 35°, somme au plus
+  145° (sinon C sort de la fenêtre) ; F1 a, isocèle avec b de 4 à 6 (à 7, C sort des deux côtés) ; F1 c, C toujours
+  au-dessus ; F5 e, l'erreur « 180 ÷ 3 » vaut l'autre angle pour le double, remplacée par 90 (l'angle droit).
+  Essai en base locale (copies « — essai »), vu dans l'aperçu : croquis passé en `rendu: croquis` dans l'en-tête,
+  libellé coupé déplacé, case de F4 e mise dans une seule formule.
