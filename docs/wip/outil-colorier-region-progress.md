@@ -15,8 +15,7 @@ _Mis à jour le 2026-11-29, tout le code écrit et testé, PR pas encore ouverte
   inconnue » : la liste des outils et des vérifications du message gagne `colorier`), puis `check:incremental`
   (verrou pris par une autre session à 11 h), `types:cliquet`, revue `code-reviewer` (Opus : correction des
   réponses), un seul push, PR, `pr:merger`.
-- **En attente de David** : Q3 (enclos rectangle ou polygone ?) jamais tranchée ; `polygone(…)` couvre le
-  rectangle (choix qui ne change rien).
+- **En attente de David** : rien (Q3 tranchée le 2026-11-29 : `polygone(…)` seul, pas de `rectangle(…)`).
 - **Pièges** : les zones se calculent sur les traits de la FIN (un cercle tracé après coup coupe la zone
   coloriée) ; le cercle entier doit tenir dans la fenêtre, même dans un enclos.
 - **Worktree / branche** : `../ubumaths-wt-outil-colorier-region`, `feat/outil-colorier-region`.
@@ -36,7 +35,7 @@ polygone(A, B, C, D)` (partie commune).
 - **Correction** : la région hachurée, cercle en pointillés.
 
 Réponses de David : Q1 (pot de peinture) oui ; Q2 (couronne `sauf`) : d'abord « je te suis » (pas maintenant), puis « fais la couronne aussi » (2026-11-29) → à faire ; Q3 (enclos rectangle ou
-polygone) : sans réponse explicite.
+polygone) : `polygone(…)` seul, sur ma recommandation, « je te suis » (2026-11-29).
 
 ## Journal
 
