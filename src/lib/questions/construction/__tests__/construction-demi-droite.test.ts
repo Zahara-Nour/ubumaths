@@ -16,6 +16,7 @@ import { constructionExpected, constructionPositions, constructionShapes } from 
 import { ConstructionAuthorError, assertConstructionChecks, judgeConstruction } from '../judge';
 import {
 	pointNotOnFeedback,
+	pointOnNamedFeedback,
 	pointOnMissingFeedback,
 	pointInsideFeedback,
 	rayAsLineFeedback,
@@ -86,7 +87,7 @@ const BODY = ['A = point(1, 2)', 'B = point(3, 2)', 'C = point(5, 6)', 'D = poin
 
 function figure(
 	verifiers: string[],
-	{ grid = true, tools = 'droite, segment, demidroite, point' } = {}
+	{ grid = true, tools = 'droite, segment, demidroite, point', extra = [] as string[] } = {}
 ) {
 	return [
 		'fenetre: 0 ; 10 ; 0 ; 8',
@@ -94,7 +95,8 @@ function figure(
 		`outils: ${tools}`,
 		...verifiers.map((v) => `verifier: ${v}`),
 		'---',
-		...BODY
+		...BODY,
+		...extra
 	].join('\n');
 }
 
@@ -304,6 +306,30 @@ describe('outil n° 85 : le juge', () => {
 		});
 	});
 
+	it('F posé sur un point de la figure : faux, F est un nouveau point (revue)', () => {
+		const source = figure(['droite_par A ; B', 'point F sur (AB) hors de [AB]'], {
+			tools: 'droite, point',
+			extra: ['G = point(6, 2)']
+		});
+		expect(judge(source, [line('droite', A, B), point({ x: 6, y: 2 })])).toEqual({
+			status: 'incorrect',
+			feedback: `Étape 2 : ${pointOnNamedFeedback('F', 'G')}`
+		});
+		expect(pointOnNamedFeedback('F', 'G')).toBe(
+			'F est un nouveau point : ne le pose pas sur le point G.'
+		);
+		// Posé sur un nœud libre de (AB) hors de [AB] : juste
+		expect(judge(source, [line('droite', A, B), point(F)])).toEqual({ status: 'correct' });
+	});
+
+	it('une demi-droite hors d’une figure composée : réponse forgée (revue)', () => {
+		const source = figure(['droite_par A ; B'], { grid: false, tools: 'droite' });
+		expect(judge(source, [line('droite', A, B)])).toEqual({ status: 'correct' });
+		expect(judge(source, [line('droite', A, B), line('demidroite', C, D)])).toEqual({
+			status: 'incorrect'
+		});
+	});
+
 	it('une demi-droite seule, sur papier uni', () => {
 		const source = figure(['demidroite [CD)'], { grid: false, tools: 'demidroite' });
 		expect(judge(source, [line('demidroite', C, { x: 5, y: 1.5 })])).toEqual({
@@ -335,6 +361,40 @@ describe('outil n° 85 : la garde de l’auteur', () => {
 			{ tools: 'droite, demidroite, point' }
 		);
 		expect(() => assertChecks(source)).toThrow(ConstructionAuthorError);
+	});
+
+	it('refuse une intersection avec une demi-droite nommée qui ne coupe pas (revue)', () => {
+		const source = figure(
+			['droite_par A ; B', 'demidroite [DC)', 'point E = intersection(droite(A, B), x)'],
+			{ tools: 'droite, demidroite, point', extra: ['x = demidroite(D, C)'] }
+		);
+		expect(() => assertChecks(source)).toThrow(/ne coupe pas/);
+	});
+
+	it('sur quadrillage, refuse un point de trait hors d’un nœud ou hors de la fenêtre (revue)', () => {
+		const extra = ['G = point(1.5, 1.5)', 'H = point(12, 1)'];
+		const cases: [string, string, string][] = [
+			['demidroite [CG)', 'G', 'demidroite'],
+			['segment [AH]', 'H', 'segment'],
+			['droite_par A ; G', 'G', 'droite']
+		];
+		for (const [check, name, tool] of cases) {
+			const source = figure([check, 'point F sur (AB) hors de [AB]'], {
+				extra,
+				tools: `${tool}, point`
+			});
+			expect(() => assertChecks(source)).toThrow(
+				new RegExp(`${name} (n’est pas sur un nœud|est hors de la fenêtre)`)
+			);
+		}
+	});
+
+	it('refuse un point sous condition déjà dans la figure (revue)', () => {
+		const source = figure(['droite_par A ; B', 'point F sur (AB) hors de [AB]'], {
+			tools: 'droite, point',
+			extra: ['F = point(8, 1)']
+		});
+		expect(() => assertChecks(source)).toThrow(/le point F existe déjà dans la figure/);
 	});
 });
 

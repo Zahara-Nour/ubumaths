@@ -8,13 +8,12 @@ status: outil 85 codé, PR à ouvrir
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la PR de l'outil 85._
+_Mis à jour le 2026-11-29, à l'ouverture de la PR de l'outil 85._
 
-- **État** : outil 85 codé sur la branche (types, parseur, `ray.ts`, `composite.ts`, écran, catalogue,
-  `docs/systeme/questions.md`), tests verts · **Prochaine action** : rendu vérifié, revue, PR, merge ·
-  **En attente de David** : rien · **Pièges en cours** : `figure-codes` (outil 86) touche le même
-  composant → `merge origin/main` avant la PR ; le langage des figures coupe la droite qui porte une
-  demi-droite (garde `assertStraightIntersection` dans notre couche, geometry-core non touché) ·
+- **État** : outil 85 codé, `origin/main` intégré (outils 82 et 86), revue Opus faite et corrigée,
+  rendu vérifié à l'écran, PR ouverte · **Prochaine action** : CI verte → merge, puis sur `main` :
+  outil 85 « fait » dans `outils-lots.md`, retiré d'`outils-manquants.md` § 1 (versé en § 4),
+  journal archivé · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-outil-demi-droite`, `feat/outil-demi-droite`
 
 ## 1. Phase 0 — outil 85 (2026-11-29)
@@ -74,3 +73,11 @@ Questions :
   sur quadrillage ; le point sous condition l'exige) ; les autres restent sur papier uni. Une
   demi-droite seule est une figure composée d'une étape, sans « Étape 1 : ». `droite_par` mêlée à un
   carré coté donne désormais le message de la figure composée (test ajusté : une médiatrice).
+- 2026-11-29 : `merge origin/main` (outils 82 « colorier » et 86 « codes ») : 12 fichiers en conflit,
+  résolus en gardant les trois outils. Rendu vérifié à l'écran (Chromium, FlashCard) : palette,
+  demi-droite jusqu'au bord, tout juste, (CD) à l'étape 3, F entre A et B à l'étape 5.
+- 2026-11-29 : revue (`code-reviewer`, Opus) : aucune erreur de correction ; corrigé : sur
+  quadrillage, points d'un trait droit dans la fenêtre et sur un nœud (`assertReachable`) ; `point F
+sur …` refusé si F existe déjà ; F posé sur un point nommé = faux (« F est un nouveau point… »,
+  comme la correction qui l'écarte) ; demi-droite hors figure composée = réponse forgée ;
+  intersection avec une demi-droite nommée (`x = demidroite(C, D)`) gardée.

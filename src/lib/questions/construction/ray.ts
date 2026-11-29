@@ -47,6 +47,9 @@ function refPhrase(ref: StraightRef): string {
 }
 
 export const pointOnMissingFeedback = (name: string) => `Place le point ${name}.`;
+/** Revue : F posé sur un point déjà nommé (de la figure) ; la correction l'écarte aussi */
+export const pointOnNamedFeedback = (name: string, other: string) =>
+	`${name} est un nouveau point : ne le pose pas sur le point ${other}.`;
 export const pointNotOnFeedback = (name: string, on: StraightRef) =>
 	`${name} n’est pas sur ${refPhrase(on)}.`;
 
@@ -152,9 +155,15 @@ function conditionOf(
 	return { onLine: test(check.on), offLine: off ? test(off) : () => false };
 }
 
+/** Le nom du point de la figure (ou construit avant) posé en p ; undefined sinon */
+function namedAt(p: Position, points: ReadonlyMap<string, Position>): string | undefined {
+	for (const [name, q] of points) if (near(p, q, tolerance(p, q))) return name;
+	return undefined;
+}
+
 /**
  * Le point de l'élève qui remplit la condition, parmi ceux qu'aucune étape d'avant n'a pris
- * (`taken`) ; null sinon
+ * (`taken`) et qui ne sont pas un point nommé (`points`) ; null sinon
  */
 export function pointOnPick(
 	check: PointOnCheck,
@@ -163,7 +172,11 @@ export function pointOnPick(
 	taken: readonly Position[]
 ): Position | null {
 	const { onLine, offLine } = conditionOf(check, points);
-	return candidatesOf(objects, taken).find((p) => onLine(p) && !offLine(p)) ?? null;
+	return (
+		candidatesOf(objects, taken).find(
+			(p) => onLine(p) && !offLine(p) && namedAt(p, points) === undefined
+		) ?? null
+	);
 }
 
 function candidatesOf(objects: readonly DrawnObject[], taken: readonly Position[]): Position[] {
@@ -173,7 +186,10 @@ function candidatesOf(objects: readonly DrawnObject[], taken: readonly Position[
 		.filter((p) => !taken.some((q) => near(p, q, tolerance(p, q))));
 }
 
-/** `point F sur (AB) hors de [AB]` : un point placé remplit la condition */
+/**
+ * `point F sur (AB) hors de [AB]` : un point placé remplit la condition ; F est un nouveau
+ * point, posé sur un point nommé il ne compte pas (revue : comme la correction)
+ */
 export function judgePointOn(
 	check: PointOnCheck,
 	points: ReadonlyMap<string, Position>,
@@ -182,10 +198,13 @@ export function judgePointOn(
 ): ConstructionVerdict {
 	const { onLine, offLine } = conditionOf(check, points);
 	const candidates = candidatesOf(objects, taken);
-	if (candidates.some((p) => onLine(p) && !offLine(p))) return { status: 'correct' };
+	const fitting = candidates.filter((p) => onLine(p) && !offLine(p));
+	if (fitting.some((p) => namedAt(p, points) === undefined)) return { status: 'correct' };
 	if (candidates.length === 0) {
 		return { status: 'incorrect', feedback: pointOnMissingFeedback(check.name) };
 	}
+	const named = fitting.map((p) => namedAt(p, points)).find((n) => n !== undefined);
+	if (named) return { status: 'incorrect', feedback: pointOnNamedFeedback(check.name, named) };
 	// Un point sur le bon trait, mais sur le trait interdit : l'essai le plus probable
 	const inside = check.off && candidates.some(onLine);
 	return {
@@ -244,6 +263,28 @@ const STRAIGHT_INTERSECTION_REGEX = new RegExp(
 	String.raw`^intersection\(\s*${STRAIGHT_ARG}\s*,\s*${STRAIGHT_ARG}\s*\)$`
 );
 
+/** `x = demidroite(C, D)` : une ligne de la figure qui nomme un trait droit */
+const NAMED_STRAIGHT_REGEX = new RegExp(
+	String.raw`^\s*([A-Za-z][A-Za-z0-9_]*)\s*=\s*${STRAIGHT_ARG}\s*$`
+);
+
+/**
+ * Revue : `intersection(droite(A, B), x)` avec `x = demidroite(C, D)` dans la figure → les
+ * traits nommés remplacés par leur définition (un nom suivi de « ( » est une fonction)
+ */
+function namedStraightsResolved(expression: string, source: string): string {
+	const named = new Map<string, string>();
+	for (const line of source.split('\n')) {
+		const match = NAMED_STRAIGHT_REGEX.exec(line);
+		if (match) named.set(match[1], `${match[2]}(${match[3]}, ${match[4]})`);
+	}
+	if (named.size === 0) return expression;
+	return expression.replace(
+		/\b([A-Za-z][A-Za-z0-9_]*)\b(?!\s*\()/g,
+		(word: string) => named.get(word) ?? word
+	);
+}
+
 /**
  * Garde de l'auteur (outil n° 85) : le langage des figures coupe les droites qui portent
  * une demi-droite ou un segment ; le point d'intersection doit être sur les deux traits
@@ -253,9 +294,10 @@ export function assertStraightIntersection(
 	name: string,
 	expression: string,
 	at: Position | undefined,
-	points: ReadonlyMap<string, Position>
+	points: ReadonlyMap<string, Position>,
+	source = ''
 ): void {
-	const match = STRAIGHT_INTERSECTION_REGEX.exec(expression.trim());
+	const match = STRAIGHT_INTERSECTION_REGEX.exec(namedStraightsResolved(expression, source).trim());
 	if (!match || !at) return;
 	const refs: StraightRef[] = [
 		{ kind: match[1] as StraightRef['kind'], points: [match[2], match[3]] },

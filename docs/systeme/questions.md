@@ -1157,12 +1157,17 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    `demidroite(ox;oy;x;y)`, l'origine d'abord, `DrawnRay`) part de C et passe par D ; sinon « Ta demi-droite
    part de D… » ([DC)), « Tu as tracé la droite (CD)… », « Tu as tracé le segment [CD]… », « Trace la
    demi-droite [CD). » ; seule, elle fait une figure composée d'une étape (sans « Étape 1 : »).
-   `point F sur (AB) hors de [AB]` (`judgePointOn`) : un point placé, non pris par une étape d'avant, sur
+   `point F sur (AB) hors de [AB]` (`judgePointOn`) : un point placé, non pris par une étape d'avant ni
+   posé sur un point nommé (« F est un nouveau point : ne le pose pas sur le point G. »), sur
    le trait droit `(AB)`, `[AB]` ou `[AB)`, et hors du second (facultatif ; les bouts d'un segment en font
    partie) ; quadrillage seulement ; correction et garde : le nœud de la fenêtre qui remplit la condition,
    le plus près du second point, hors des points nommés (`pointOnSolution`, erreur d'auteur s'il n'y en a
    aucun). Le langage des figures coupe les droites qui portent une demi-droite ou un segment : la garde
-   `assertStraightIntersection` refuse `intersection(…, demidroite(C, D))` hors de la demi-droite. Une
+   `assertStraightIntersection` refuse `intersection(…, demidroite(C, D))` hors de la demi-droite (aussi
+   par son nom, `x = demidroite(C, D)` dans la figure). Gardes de l'auteur (`assertComposite`) : sur
+   quadrillage, les points d'un trait droit à tracer sont dans la fenêtre et sur un nœud
+   (`assertReachable`) ; le point F d'un `point F sur …` n'existe pas déjà. Hors d'une figure composée,
+   une demi-droite dans la réponse est une réponse forgée (`judgeConstruction`). Une
    figure composée faite seulement de `droite_par`, `segment [AC]`, `demidroite`, `point` et `point … sur`
    se prend sur quadrillage (`isGridComposite`, touchers aux nœuds) ; les autres restent sur papier uni.
    Tests : `construction-demi-droite.test.ts`. Une

@@ -79,7 +79,8 @@ describe('construction — lecture du bloc', () => {
 				c.kind === 'segment' ||
 				c.kind === 'segment_somme' ||
 				c.kind === 'colorier' ||
-				c.kind === 'codes'
+				c.kind === 'codes' ||
+				c.kind === 'point_sur'
 					? null
 					: c.points
 			)

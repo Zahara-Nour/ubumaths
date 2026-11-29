@@ -37,6 +37,7 @@ import {
 } from '#lib/ubumark/types/construction.ts';
 import { isDrawnLine, parseConstructionAnswer, type DrawnLine, type DrawnObject } from './answer';
 import { judgeCircles } from './circle';
+import { isInFrame } from './instruments';
 import {
 	ConstructionAuthorError,
 	asAuthorError,
@@ -331,6 +332,33 @@ export function compositeSteps(
 	});
 }
 
+const isOnGrid = (value: number, step: number, eps: number) =>
+	Math.abs(value / step - Math.round(value / step)) * step <= eps;
+
+/**
+ * Revue : sur quadrillage, les touchers vont aux nœuds ; les points d'un trait droit à tracer
+ * sont dans la fenêtre et sur un nœud, sinon l'élève ne peut pas les atteindre
+ */
+function assertReachable(text: string, names: readonly string[], step: CompositeStep): void {
+	const { grid, window } = step.shapes;
+	if (!grid) return;
+	for (const name of names) {
+		const at = step.points.get(name);
+		if (!at) continue;
+		if (window && !isInFrame(at, window)) {
+			throw new ConstructionAuthorError(
+				`${text} : ${name} est hors de la fenêtre (l’élève ne peut pas l’atteindre)`
+			);
+		}
+		const eps = tolerance(at);
+		if (!(isOnGrid(at.x, grid.x, eps) && isOnGrid(at.y, grid.y, eps))) {
+			throw new ConstructionAuthorError(
+				`${text} : ${name} n’est pas sur un nœud du quadrillage (l’élève ne peut pas l’atteindre)`
+			);
+		}
+	}
+}
+
 /** Garde de l'auteur : chaque étape, sur la figure de la correction ; « Étape n : … » */
 export function assertComposite(
 	checks: readonly ConstructionCheck[],
@@ -341,25 +369,42 @@ export function assertComposite(
 	checks.forEach((check, index) => {
 		const step = stepAt(source, check, index, tools, built);
 		try {
-			if (check.kind === 'segment_par' || check.kind === 'demidroite_par') {
-				const missing = check.points.find((name) => !step.points.has(name));
+			if (
+				check.kind === 'segment_par' ||
+				check.kind === 'demidroite_par' ||
+				check.kind === 'droite_par'
+			) {
 				const text =
 					check.kind === 'segment_par'
 						? `segment [${check.points.join('')}]`
-						: `demidroite [${check.points.join('')})`;
-				if (missing) {
-					throw new ConstructionAuthorError(
-						`${text} : le point ${missing} n’existe pas (ni dans la figure, ni construit à une étape d’avant)`
-					);
+						: check.kind === 'demidroite_par'
+							? `demidroite [${check.points.join('')})`
+							: `droite_par ${check.points.join(' ; ')}`;
+				if (check.kind !== 'droite_par') {
+					const missing = check.points.find((name) => !step.points.has(name));
+					if (missing) {
+						throw new ConstructionAuthorError(
+							`${text} : le point ${missing} n’existe pas (ni dans la figure, ni construit à une étape d’avant)`
+						);
+					}
+				}
+				assertReachable(text, check.points, step);
+				if (check.kind === 'droite_par') {
+					assertConstructionChecks([check], step.points, step.shapes, step.expected);
 				}
 			} else if (check.kind === 'point_sur') {
+				if (step.points.has(check.name)) {
+					throw new ConstructionAuthorError(
+						`point ${check.name} sur … : le point ${check.name} existe déjà dans la figure`
+					);
+				}
 				// Un nœud qui remplit la condition (sinon : erreur d'auteur), `solutionPoints` ci-dessous
 				pointOnSolution(check, step.points, step.shapes);
 			} else {
 				assertConstructionChecks([check], step.points, step.shapes, step.expected);
 				if (check.kind === 'point') {
 					const at = step.expected.positions.get(check.name);
-					assertStraightIntersection(check.name, check.expression, at, step.points);
+					assertStraightIntersection(check.name, check.expression, at, step.points, source);
 				}
 			}
 		} catch (error) {

@@ -480,6 +480,9 @@ export function judgeConstruction(
 	);
 	// Le pot de peinture hors d'une région à colorier : sans son outil, réponse forgée
 	if (!regionCheck && objects.some((o) => o.kind === 'colorier')) return { status: 'incorrect' };
+	// Revue (outil n° 85) : une demi-droite ne se trace que dans une figure composée (une seule
+	// demi-droite en est une d'une étape) ; ailleurs, réponse forgée
+	if (objects.some((o) => o.kind === 'demidroite')) return { status: 'incorrect' };
 	// … ou d'un triangle rectangle coté en cm (PR 4), seul dans la figure (garanti par le parseur)
 	const rulerTriangle = allChecks.some(
 		(c) => c.kind === 'triangle' && c.lengths.some(isRuledLength)
