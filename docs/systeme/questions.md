@@ -1101,7 +1101,7 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    mesure (« Les angles en A et en B n'ont pas la même mesure : ne les code pas de la même façon. », « Les angles
    en B et en C ont la même mesure : code-les de la même façon. », avec `noms` : « Sur la figure, les angles en B
    et en C n'ont pas la même mesure. ») ; deux angles droits dont l'énoncé ne dit que l'égalité se codent d'arcs,
-   le carré n'y suffit pas. Tolérances du dessin : 1,5 % sur les longueurs, 1,5° sur les angles.
+   le carré n'y suffit pas (« Les angles en A et en B ont la même mesure : code-les du même nombre de petits arcs. »). Tolérances du dessin : 1,5 % sur les longueurs, 1,5° sur les angles.
    Garde de l'auteur (`assertCodes`). Correction : les noms et les codes attendus (`codesSolution`, une
    égalité = 1, 2, 3 traits ou arcs dans l'ordre), dessinés par `FigureCodesView.svelte`.
    **Région à colorier** (outil n° 82, `construction/region.ts`, `judgeRegion`) : `verifier: colorier

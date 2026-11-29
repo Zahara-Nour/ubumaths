@@ -10,11 +10,11 @@ status: outil 91 codé, PR à ouvrir
 
 _Mis à jour le 2026-11-29, outil 91 codé, avant la PR._
 
-- **État** : outil 91 codé et commité (aadda3ae5a), tests verts, `check:incremental` 0, cliquet tenu,
-  rendu vu (captures). · **Prochaine action** : revue `code-reviewer` (Opus) du commit aadda3ae5a —
-  lancée avant un `/clear`, rapport non lu : la relancer — puis PR du 91, merge, phase 0 du 92. · **En attente de David** : rien. · **Pièges en
-  cours** : un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs). ·
-  **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`, `feat/outil-codes-angles`.
+- **État** : outil 91 codé, revue `code-reviewer` (Opus) faite et corrigée, tests verts. ·
+  **Prochaine action** : ouvrir la PR du 91, `pnpm pr:merger`, puis phase 0 du 92. · **En attente
+  de David** : rien. · **Pièges en cours** : un seul lot à la fois sur `codes.ts` ; un coin porte un
+  seul code (carré OU arcs). · **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`,
+  `feat/outil-codes-angles`.
 
 ## Outil n° 91 — phase 0 (2026-11-29)
 
@@ -96,3 +96,8 @@ polygone(A, B, C)
   dans le navigateur des tests (losange, arcs posés puis correction). Reste vu : les noms des points
   de la figure (B en bas) touchent les arcs, comme ils touchaient déjà le carré (placement des
   étiquettes du langage des figures, hors de ce lot).
+- 2026-11-29 : revue `code-reviewer` (Opus), rien de bloquant. Corrigé : deux carrés sur des angles
+  égaux (énoncé `angle A = angle B`) donnaient « code-les de la même façon » alors qu'ils l'étaient →
+  « code-les du même nombre de petits arcs » ; tests ajoutés (code faux avec les lettres de l'élève,
+  cas juste et forme des arcs à l'écran). Laissé : coin rentrant d'un polygone concave mesuré sous
+  180° (`acos`), déjà vrai pour l'angle droit (#3369) ; aucune figure usuelle du programme n'en a.

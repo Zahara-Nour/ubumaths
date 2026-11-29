@@ -13,6 +13,7 @@ import { constructionExpected, constructionPositions, constructionShapes } from 
 import { ConstructionAuthorError, assertConstructionChecks, judgeConstruction } from '../judge';
 import {
 	codesMissingEqualAnglesFeedback,
+	codesSquaresNotArcsFeedback,
 	codesSolution,
 	codesUnequalAnglesOnFigureFeedback,
 	codesWrongEqualAnglesFeedback,
@@ -227,7 +228,7 @@ describe('verifier: codes — angles égaux, outil codes', () => {
 		const rectangle = figure('codes angle A = angle B', 'codes', RECTANGLE);
 		expect(judge(rectangle, [arc(R.A), arc(R.B)]).status).toBe('correct');
 		expect(judge(rectangle, [droit(R.A), droit(R.B)]).feedback).toBe(
-			codesMissingEqualAnglesFeedback('A', 'B')
+			codesSquaresNotArcsFeedback('A', 'B')
 		);
 	});
 
@@ -269,6 +270,16 @@ describe('verifier: codes — angles égaux, outil noms', () => {
 		expect(judge(source, [nom('B', A), nom('A', B), nom('C', C), arc(A), arc(C)]).feedback).toBe(
 			codesUnequalAnglesOnFigureFeedback('B', 'C')
 		);
+	});
+});
+
+describe('angles égaux — code faux avec les lettres de l’élève (revue)', () => {
+	it('B et C échangés : le message dit ses lettres', () => {
+		const source = figure('codes angle B = angle C', 'noms, codes', ISOCELES);
+		// L'élève appelle C le sommet en bas à gauche, B celui en bas à droite ; il code A comme C
+		expect(
+			judge(source, [nom('A', A), nom('C', B), nom('B', C), arc(A), arc(B), arc(C)]).feedback
+		).toBe(codesWrongEqualAnglesFeedback('A', 'C'));
 	});
 });
 

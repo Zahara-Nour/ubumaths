@@ -128,6 +128,9 @@ export const codesWrongEqualAnglesFeedback = (v: string, w: string) =>
 	`Les angles en ${v} et en ${w} n’ont pas la même mesure : ne les code pas de la même façon.`;
 export const codesMissingEqualAnglesFeedback = (v: string, w: string) =>
 	`Les angles en ${v} et en ${w} ont la même mesure : code-les de la même façon.`;
+/** Angles égaux codés du carré (revue de l'outil n° 91) : l'énoncé demande des arcs */
+export const codesSquaresNotArcsFeedback = (v: string, w: string) =>
+	`Les angles en ${v} et en ${w} ont la même mesure : code-les du même nombre de petits arcs.`;
 
 /** Erreur de l'AUTEUR, levée sous le nom de la classe du juge par l'appelant */
 export class CodesAuthorError extends Error {}
@@ -579,7 +582,17 @@ export function judgeCodes(
 		const broken = counts.findIndex((count) => count === undefined || count !== first);
 		if (first === undefined || broken > 0) {
 			const other = group[broken > 0 ? broken : 1];
-			return { status: 'incorrect', feedback: codesMissingEqualAnglesFeedback(group[0], other) };
+			const squares = group.every((letter) => {
+				const vertex = vertexOf.get(letter);
+				return vertex !== undefined && rightCorners.has(vertex);
+			});
+			return {
+				status: 'incorrect',
+				feedback: (squares ? codesSquaresNotArcsFeedback : codesMissingEqualAnglesFeedback)(
+					group[0],
+					other
+				)
+			};
 		}
 	}
 	for (const letter of check.rightAngles) {

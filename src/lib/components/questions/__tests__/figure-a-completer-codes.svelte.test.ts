@@ -201,7 +201,23 @@ describe('case « figure » : codes et noms à poser (outil n° 86)', () => {
 		await expect.poll(() => all(container, 'arc-eleve').length).toBe(0);
 	});
 
-	it('n° 91 : un arc en B et en C → juste ; un arc en B seul → message et correction', async () => {
+	it('n° 91 : un arc en B et en C → juste, en vert, arcs dans les coins', async () => {
+		const container = await rendered(block('codes', 'codes angle B = angle C'));
+		const corners = () => all(container, 'coin');
+		for (const i of [1, 2]) {
+			click(corners()[i]);
+			click(corners()[i]);
+		}
+		await expect.poll(() => all(container, 'arc-eleve').length).toBe(2);
+		// Chaque arc : un petit arc de cercle (« A r r 0 0 … »)
+		for (const arc of all(container, 'arc-eleve')) {
+			expect(arc.getAttribute('d')).toMatch(/^M [-\d.]+ [-\d.]+ A 14 14 0 0 [01] /);
+		}
+		button(container, 'Valider').click();
+		await expect.poll(() => container.querySelectorAll('.code-juste').length).toBe(2);
+	});
+
+	it('n° 91 : un arc en B seul → message et correction', async () => {
 		const container = await rendered(block('codes', 'codes angle B = angle C'));
 		const corners = () => all(container, 'coin');
 		click(corners()[1]);
