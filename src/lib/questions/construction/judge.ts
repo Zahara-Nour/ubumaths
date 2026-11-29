@@ -48,6 +48,7 @@ import {
 import { assertComposite, judgeComposite } from './composite';
 import { CircleAuthorError, assertCircles, isCircleCheck, judgeCircles } from './circle';
 import { ArcAuthorError, assertArcs, isArcCheck, judgeArcs } from './arc';
+import { RegionAuthorError, assertRegion, judgeRegion } from './region';
 import { PolygonAuthorError, givenVertices, judgePolygon } from './polygon';
 import { RuledPolygonAuthorError, assertRuledPolygon, judgeRuledPolygon } from './ruled-polygon';
 import {
@@ -184,6 +185,7 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof LineAuthorError ||
 		error instanceof CircleAuthorError ||
 		error instanceof ArcAuthorError ||
+		error instanceof RegionAuthorError ||
 		error instanceof TriangleAuthorError ||
 		error instanceof AngleAuthorError ||
 		error instanceof MeasureAuthorError ||
@@ -239,6 +241,16 @@ export function assertConstructionChecks(
 		} catch (error) {
 			throw asAuthorError(error);
 		}
+	}
+	// Région à colorier (outil n° 82) : seule dans la figure (garanti par le parseur)
+	const regionCheck = checks.find((c) => c.kind === 'colorier');
+	if (regionCheck) {
+		try {
+			assertRegion(regionCheck, expected, points, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+		return;
 	}
 	// Arcs de cercle (outil n° 84) : seuls dans la figure (garanti par le parseur)
 	const arcChecks = checks.filter(isArcCheck);
@@ -332,6 +344,7 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
+		if (check.kind === 'colorier') continue;
 		if (!isPolygonCheck(check)) {
 			// Deux points confondus : toute droite par l'un passerait pour juste
 			const [a, b] = check.points.map((name) => positionOf(points, name));
@@ -418,10 +431,16 @@ export function judgeConstruction(
 	// Règle graduée posée (chantier `regle-graduee`) hors d'un segment de longueur donnée :
 	// sans son outil, réponse forgée ; le segment est seul dans la figure (garanti par le parseur)
 	const segmentLength = allChecks.find((c) => c.kind === 'segment');
-	// … ou d'un cercle de rayon donné en cm (PR 3), seul avec d'autres cercles (garanti par le parseur)
+	// … ou d'un cercle de rayon donné en cm (PR 3), seul avec d'autres cercles (garanti par le
+	// parseur), ou d'une région à colorier dont le disque a un rayon en cm (outil n° 82)
+	const regionCheck = allChecks.find((c) => c.kind === 'colorier');
 	const rulerCircle = allChecks.some(
-		(c) => c.kind === 'cercle' && centeredCircleOf(c.expression)?.kind === 'longueur'
+		(c) =>
+			(c.kind === 'cercle' && centeredCircleOf(c.expression)?.kind === 'longueur') ||
+			(c.kind === 'colorier' && centeredCircleOf(c.disc.expression)?.kind === 'longueur')
 	);
+	// Le pot de peinture hors d'une région à colorier : sans son outil, réponse forgée
+	if (!regionCheck && objects.some((o) => o.kind === 'colorier')) return { status: 'incorrect' };
 	// … ou d'un triangle rectangle coté en cm (PR 4), seul dans la figure (garanti par le parseur)
 	const rulerTriangle = allChecks.some(
 		(c) => c.kind === 'triangle' && c.lengths.some(isRuledLength)
@@ -484,6 +503,14 @@ export function judgeConstruction(
 		}
 	}
 
+	// Région à colorier (outil n° 82) : seule dans la figure (garanti par le parseur)
+	if (regionCheck) {
+		try {
+			return judgeRegion(regionCheck, expected, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	// Arcs de cercle (outil n° 84) : seuls dans la figure (garanti par le parseur)
 	const arcChecks = allChecks.filter(isArcCheck);
 	if (arcChecks.length > 0) {

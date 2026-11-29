@@ -61,4 +61,18 @@ describe('figure à compléter → Typst', () => {
 		expect(completer.errors).toEqual([]);
 		expect(generateFigureTypst(completer)).toBe(generateFigureTypst(plain));
 	});
+
+	it('région à colorier (outil n° 82) : la figure de départ seule, rien de l’élève', () => {
+		const script = ['---', 'O = point(4, 4)', 'A = point(6, 4)', '```'];
+		const completer = figureNode([
+			'```figure-a-completer',
+			'fenetre: 0 ; 10 ; 0 ; 8',
+			'verifier: colorier disque(O, passant=A)',
+			'case: 0',
+			...script
+		]);
+		const plain = figureNode(['```figure', 'fenetre: 0 ; 10 ; 0 ; 8', ...script]);
+		expect(completer.errors).toEqual([]);
+		expect(generateFigureTypst(completer)).toBe(generateFigureTypst(plain));
+	});
 });
