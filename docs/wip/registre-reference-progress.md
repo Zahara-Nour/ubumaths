@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .intégrer mergée (#3394), hypothèses (H) — étude et phase 0 à valider
+status: .intégrer mergée (#3394), hypothèses (H) — phase 0 tranchée, corpus à valider
 ---
 
 ## Reprendre ici
@@ -12,8 +12,9 @@ _Mis à jour le 2026-11-29, après #3394._
   `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
   `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
 - **Prochaine action** : hypothèses (H) : étude et phase 0 écrites (§ Étape H — étude et phase 0),
-  Q-H1 à Q-H4 posées à David ; puis page à cocher du corpus, puis worktree depuis `origin/main`.
-- **En attente de David** : Q-H1 à Q-H4 (§ Étape H — étude et phase 0). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
+  Q-H1 à Q-H4 tranchées (§ Réponses de David, `.dériver` lit `avec` et dit la restriction effacée) ;
+  suite : page à cocher du corpus, puis worktree depuis `origin/main`.
+- **En attente de David** : la page à cocher du corpus des hypothèses (à lui envoyer). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
 à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
   `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
@@ -1272,3 +1273,27 @@ N2 oui (le registre prend l'écriture de l'Atelier). Garde R5 écrite d'abord,
   ou viser `x` dans ce chantier ?
 - **Q-H4** Le module partagé : `src/lib/mathAST/hypotheses/` (lecture + décision), le calcul sous
   condition à côté de `pedagogical-simplify/keep-domain.ts` ?
+
+### Réponses de David (2026-11-29)
+
+- **Q-H1 → registre** (« je valide tout sauf Q-H2 ») : la phrase « On peut simplifier davantage
+  pour x ≠ 0 : ajoute « avec x ≠ 0 » » vient du registre ; bouton et réglage restent à l'Atelier.
+- **Q-H3 → registre des écarts**, pas ce chantier : `.simplifier sqrt(x^2) avec x ≥ 0` → `|x|`,
+  avec `.dériver abs(x) avec x > 0` (refus) et `.dériver sqrt(x^2) avec x > 0` (`x/|x|`).
+- **Q-H4 → validé** : `src/lib/mathAST/hypotheses/` (lecture, décision) ; calcul sous condition à
+  côté de `pedagogical-simplify/keep-domain.ts`.
+- **Q-H2 → refusée telle que posée** (« pourquoi .dériver ne devrait pas accepter avec ? »).
+  Mesuré : `.dériver` simplifie sans rien dire (S3, « le domaine de f est acquis pour f′ ») :
+  `x/x` → 0, `(x^2-1)/(x+1)` → 1, `ln(x)-ln(x)` → 0, `e^(ln(x))` → 1 ; `sqrt(x)` → `1/(2√x)`,
+  `1/x` → `−1/x²`, `sqrt(x^2)` → `x/|x|` (la restriction se lit encore) ; `abs(x)` refusé.
+  **Tranché (choix A)** :
+  - `.dériver` lit `avec` / `dans` (mêmes refus de lecture). Pas d'extension à `.intégrer`,
+    `.taylor`, `.variations`, `.domaine` dans ce chantier (non mesurées ; non tranché par David,
+    seulement ma recommandation — à reposer si le sujet revient).
+  - La dérivée reste simplifiée ; quand la réponse a EFFACÉ une restriction de f, elle la dit, à
+    la forme du bouton : `.dériver (x^2-1)/(x+1)` → `1, pour x ≠ −1` ; `.dériver x/x` →
+    `0, pour x ≠ 0`. Avec l'hypothèse qui la garantit (`avec x ≠ -1`) → `1` seul.
+  - Inchangées : les dérivées dont l'écriture montre encore la restriction (`sqrt(x)`, `1/x`,
+    `x*ln(x)`) ; les 23 lignes `deriver-*` du corpus ne doivent pas bouger (à vérifier par test).
+  - À mesurer avant de coder : le coût de la comparaison de domaines (`domainChanges`) sur
+    `.dériver` ; le dire à David s'il est plus gros que prévu.
