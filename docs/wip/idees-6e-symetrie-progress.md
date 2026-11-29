@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, relevé fait, phase 0 rédigée (pas encore montrée à David)._
+_Mis à jour le 2026-11-29, page à cocher de la phase 0 publiée._
 
 - **État** : 13 exercices 6G7 lus dans le code ([relevé](idees-6e-symetrie-releve.md)) ; fiches de phase 0 écrites
-  ci-dessous · **Prochaine action** : publier la page à cocher des fiches (forme de celle des cercles,
-  https://claude.ai/artifact/WtKPymyPCYikJrmezzon8f, capacité `db`, collection `verdicts`), en donner le lien à
-  David, puis attendre ses verdicts · **En attente de David** : la phase 0 · **Pièges en cours** : `symetrique par d`
+  ci-dessous, publiées en page à cocher https://claude.ai/artifact/G9Z3vsPUqNK1DZs9RhFwi3 (capacité `db`,
+  collection `verdicts`, vide à la publication) · **Prochaine action** : lire les verdicts (`ArtifactData list
+verdicts`), les reporter ici, puis écrire les modèles · **En attente de David** : la phase 0 · **Pièges en cours** : `symetrique par d`
   ne juge que des segments (pas de droite, demi-droite, cercle image) ; des perpendiculaires d'aide tracées dans
   la figure seraient à « symétriser » avec `symetrique par d` : utiliser `symetrique A ; B ; C par d` ·
   **Worktree / branche** : `../ubumaths-wt-idees-6e-symetrie`, `feat/idees-6e-symetrie`.
@@ -85,4 +85,4 @@ Si tout est oui : **2 variations** ajoutées à 59694d66, **4 modèles neufs** (
 ## Journal
 
 - 2026-11-29 : rubrique choisie par David (Symétrie axiale, 6G7) ; réservation retenue pendant le `deploy:prod`
-  (verrou « deploy »), faite après ; relevé et fiches de phase 0 écrits.
+  (verrou « deploy »), faite après ; relevé et fiches de phase 0 écrits ; page à cocher publiée.
