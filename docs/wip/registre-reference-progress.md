@@ -6,24 +6,32 @@ status: PR 2c mergée (#2501), .intégrer à préparer
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-09, après #2501._
+_Mis à jour le 2026-11-29, étude de reprise (après #2501, rien codé depuis)._
 
-- **État** : PR 2c (`.résoudre` lit comme l'Atelier : V57, Q46, degrés, virgule, texte en S)
-  mergée (#2501). Détail : § PR 2c.
-- **Prochaine action** : `.intégrer`, phase 0 d'abord. À poser aussi à David : `.solve x^2=a dans
-[0;1]` → `S = ∅`, FAUX, déjà sur main (§ PR 2c — revue) — PR à part ou dans le lot ?
-- **En attente de David** : rien.
-- **Tranché** : `unitChoice: 'school'` GARDÉE exprès — ne pas proposer de la retirer ; Q9 EN
-  ENTIER, A-D du lot 2, `decimal` en LaTeX, `plafond-02` → 1000, Q24, `signes-06` — NE PAS
-  reposer. Fraction devant ou division après : `(x²/3 + 2x/3)eˣ` ; tableau : `x(x + 2)eˣ/3`.
-  `.simplifier` : calcul descendu, `avec`/`dans` à l'étape H. `.résoudre` : S partout, texte
-  compris ; angle quelconque en degrés (`1/cos(20°)`), texte au point décimal, virgule lue
-  (PR 2c, 2026-11-09).
-- **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … »
-  et un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; limites connues :
-  `.diff cos(60°)*x`, `2 ≈ 2`, `(t>1)`, `5 m * 25!/24!`, `20000!/19999!`, `2×π` ; mineurs de la
-  revue 2c (M2-M4) dans § PR 2c.
-- **Worktree / branche** : `../ubumaths-wt-registre-reference` · nouvelle branche à créer.
+- **État** : étude faite, en attente de validation par David. Corpus (211 entrées) et ses deux tests
+  verts sur `main` (433 tests). Connues fausses : registre 3 (`equivalent-04`, `refus-01/02`),
+  Atelier 7 (`equivalent-01…05`, `refus-02/03`) — inchangé depuis le 2026-11-09. Faits : 0, 1, 1 bis,
+  2a, 2b, 2c. Restent : `.intégrer` (2), Q1 (3), `pnpm math` (4), hypothèses (H). Aucun des deux
+  chantiers voisins n'a codé (fusion-moteurs : ouverture seule ; evaluation-numerique : phase 0).
+- **Prochaine action** : David valide l'étude, puis phase 0 de la PR `.intégrer` (lecture des degrés
+  par le registre : `.intégrer cos(60°)*x` → registre `½x²cos(π/3 rad)+C`, Atelier `¼x²+C`) ; garde R5
+  `integrer-registre.test.ts` à écrire. Worktree `../ubumaths-wt-registre-reference`, branche
+  `feat/registre-reference-integrer` créés (vides).
+- **Restes mesurés le 2026-11-29** : `.solve x^2=a dans [0;1]` → `S = ∅` FAUX, encore vrai (registre
+  et Atelier ; avec `a` posé à 0,25 : juste) ; `dans [-3,3]` : le registre cite « [-3.3] »
+  (l'Atelier « [-3,3] » : écart de lecture, pas de message) ; `.diff cos(60°)*x` corrigé (`1/2`) ;
+  `.intégrer` et `.taylor` sur degrés encore faux ; `2 ≈ 2` refusé, `(t>1)` : relation, ces
+  deux limites sont levées ; `5 m * 25!/24!` : registre `5 25! m/24!`, Atelier refuse ; `20000!/19999!`
+  écriture gardée ; `2×π` → `2π×` encore faux ; M2 corrigé (`S = {1}`), M3 et M4 non remesurés.
+- **En attente de David** : (1) valider l'étude ; (2) `S = ∅` : PR à part (reco) ; (3) étape 4 et
+  `pnpm math` : écart D30 du registre des écarts (rappel du 2026-11-24).
+- **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `decimal` en LaTeX ;
+  `plafond-02` → 1000 ; Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S
+  partout) — NE PAS reposer.
+- **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et un
+  corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; `evaluation-numerique` touche
+  `exactValueToShow` (14 fichiers) : ne pas y toucher ici.
+- **Worktree / branche** : `../ubumaths-wt-registre-reference` · `feat/registre-reference-integrer`.
 
 ---
 
