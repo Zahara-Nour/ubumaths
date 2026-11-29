@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR de rangement et de contenu ouverte._
+_Mis à jour le 2026-11-29, après #3395 et son `db:migrate`._
 
-- **État** : N1 (`1b8ae7a8`), N2 (`6ddd7dfc`), N3 (`52796a6c`) en brouillon en prod, ids commités. PR de rangement (N1 2-499, N2 2-390, N3 2-500, 247fddd1 niveau 2 + 2-498) et de contenu (cd2ffd9b +3 variations, 247fddd1 +1) ouverte ; tests d'intégration verts, rouges sans les migrations.
-- **Prochaine action** : merge → `migration list --linked` (aucune autre en attente) → `db:migrate` → garde des niveaux → relecture dans `/dev/modeles` (brouillons par `?point=2-499`, `2-390`, `2-500` ; publiés cd2ffd9b et 247fddd1 par une série de relecture) → `publier-lot.ts` en simulation, David lance `--publier`.
-- **En attente de David** : rien avant la relecture.
+- **État** : N1 (`1b8ae7a8`, 2-499), N2 (`6ddd7dfc`, 2-390), N3 (`52796a6c`, 2-500) rangés en brouillon en prod ; 247fddd1 en 4e et 2de (+ 2-498, 6 variations), cd2ffd9b à 7 variations. Migrations jouées, vérifiées en base ; garde des niveaux ✅.
+- **Prochaine action** : lire les verdicts de relecture en base (`question_template_reviews`, `reviewed_at` postérieur au 2026-11-29 15 h), corriger, `publier-lot.ts --dir scripts/questions/idees-2de-probabilites-neufs` en simulation, David lance `--publier`.
+- **En attente de David** : relecture dans `/dev/modeles` : `?point=2-499`, `?point=2-390`, `?point=2-500` (brouillons), `?point=2-498` (247fddd1) et `?point=3-033` (cd2ffd9b, variations 5 à 7).
 - **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Dans `{{eval}}`, `i` est l'unité imaginaire. Pas de longue chaîne de `{{if}}` dans une réponse attendue : la calculer dans une variable.
-- **Worktree / branche** : `ubumaths-wt-idees-2de-probabilites-rangement` · `feat/idees-2de-probabilites-rangement`.
+- **Worktree / branche** : aucun.
 
 ## PR de rangement et de contenu (2026-11-29)
 
