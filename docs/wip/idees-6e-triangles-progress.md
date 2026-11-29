@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit._
+_Mis à jour le 2026-11-29, après #3402._
 
-- **État** : phase 0 validée par David ; f06e45e8, e4b77481, 7a3e2bc9, 4a86db27 réservés (b86e26cbc9) ;
-  outils 96 à 98 ajoutés ; lot écrit (`docs/wip/questions/idees-6e-triangles-publies.py` →
-  `scripts/questions/idees-6e-triangles-publies/`), 122 specs vertes, sonde des figures 0 problème, rendu vu en
-  base locale · **Prochaine action** : PR des fichiers du lot, CI, merge ; puis worktree de rangement,
-  `migration-contenu.ts --dir …` (contenu seul, pas de rangement : modèles déjà rangés et tagués),
-  `security-auditor`, `db:migrate` selon les 4 conditions · **En attente de David** : rien ·
+- **État** : lot des 10 variations mergé (#3402) : f06e45e8 (+4), e4b77481 (+3), 7a3e2bc9 (+2), 4a86db27 (+1),
+  fichiers dans `scripts/questions/idees-6e-triangles-publies/` ; modèles réservés (b86e26cbc9) ; rien en prod ·
+  **Prochaine action** : nouveau worktree sur `origin/main` (même sujet), `migration-contenu.ts --dir
+scripts/questions/idees-6e-triangles-publies` (contenu seul : modèles déjà rangés et tagués), fixture,
+  `security-auditor`, PR ; puis `db:migrate` selon les 4 conditions (`migration list --linked` d'abord) ; puis
+  relecture dans une série de `/dev/modeles` et levée des réservations · **En attente de David** : rien ·
   **Pièges en cours** : le croquis à main levée se règle dans l'en-tête (`rendu: croquis`), pas sur l'objet ;
-  un texte de figure à `ancre="droite"` près du bord est coupé · **Worktree / branche** :
-  `../ubumaths-wt-idees-6e-triangles`, `docs/idees-6e-triangles`.
+  un texte de figure à `ancre="droite"` près du bord est coupé · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -78,3 +77,4 @@ CAB = a ; ABC = b`, l'obtus en $A$ ou en $B$ (95 à 120°), l'autre de 20 à 35�
   au-dessus ; F5 e, l'erreur « 180 ÷ 3 » vaut l'autre angle pour le double, remplacée par 90 (l'angle droit).
   Essai en base locale (copies « — essai »), vu dans l'aperçu : croquis passé en `rendu: croquis` dans l'en-tête,
   libellé coupé déplacé, case de F4 e mise dans une seule formule.
+- 2026-11-29 : #3402 mergée (fichiers du lot seuls, CI verte).
