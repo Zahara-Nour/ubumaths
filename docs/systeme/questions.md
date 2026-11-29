@@ -1492,7 +1492,7 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    nombre devant, ou mets un signe × entre les deux. »), en ordre fixé (`validateSingleBlank`)
    comme en ordre libre ; le verdict reste faux (écart E76).
 4. **`requiredForm`** : `product`, `sum`, `additionOnly`, `fraction`, `power`, formes d'équation,
-   formes complexes (`exponentielle`, `algebrique`), produit de facteurs premiers, écriture exacte réduite (`exactReduced`), ou motif `{ pattern, acceptable?, message? }`
+   formes complexes (`exponentielle`, `algebrique`), produit de facteurs premiers, écriture exacte réduite (`exactReduced`, `exactNoRadicalDenominator`), ou motif `{ pattern, acceptable?, message? }`
    (motifs `mathAST/pattern`). Violée → `bad_form` ; forme `acceptable` → `unoptimal_form`.
    `message` (outils-manquants n° 75, motif seulement, 500 caractères au plus) : la phrase que
    l'élève lit quand le motif n'est pas respecté, à la place de « La réponse ne respecte pas la forme
@@ -1531,8 +1531,15 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    scientifique (`3 × 10^{-3}`, `−2,5 × 10^6` : un chiffre de 2 à 9 avant la virgule) gardées telles
    quelles ; `2^{10}`, `3^{-1}`, `10^1`, `10^0`, `10^{-0}`, `12 × 10^3`, `0,5 × 10^{-3}`, `1 × 10^3`
    refusées (calcul). Exposant entier au-delà de 1000 : refusé sans calcul (`exactRational` y
-   coûterait des secondes). `1/√2` reste juste (rationaliser = outil n° 77). Pas de `message`
+   coûterait des secondes). `1/√2` reste juste (rationaliser = forme suivante). Pas de `message`
    d'auteur. Décisions de David du 2026-11-29 (journal `outil-ecritures-exactes`).
+   **Sans racine au dénominateur** (outils-manquants n° 77, `exactNoRadicalDenominator`, éditeur
+   « Toute écriture exacte réduite, sans racine au dénominateur ») : la forme précédente, plus
+   aucune racine (carrée ou d'indice n) sous une barre de fraction, à quelque profondeur que ce soit
+   (`analyzeExactNoRadicalDenominator`). Juste : `3√2/2`, `3/2 × √2`, `1,5√2`, `√5 + 2`. Refusé :
+   `3/√2`, `1/(√5 − 2)`, `1 + 1/√2`, `3 ÷ √2` → « Il reste une racine au dénominateur. », dit avant
+   tout autre défaut (`6/(2√2)`) ; sinon les messages de la forme précédente (`6√2/4` → « Réduis la
+   fraction. »). Décisions de David du 2026-11-29.
    Virgule nue (`0,5n`) décimale comme `0{,}5n`, sauf écriture à virgule séparatrice
    (`mathAST/decimal-comma`). Même relecture dans `correction-generator.ts` : une formule du modèle
    à virgule décimale nue (`0,6x^2-0,6`) que le parseur refuse est relue une seconde fois, sans toucher

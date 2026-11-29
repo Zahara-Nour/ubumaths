@@ -22,6 +22,7 @@ import {
 	ANSWER_KINDS,
 	COMPLEX_FORMS,
 	PRIME_FACTOR_FORMS,
+	EXACT_FORMS,
 	EQUATION_FORMS,
 	SOLUTION_MODES,
 	VECTOR_MODES,
@@ -61,7 +62,7 @@ export const requiredFormSchema = z.union([
 		...EQUATION_FORMS,
 		...COMPLEX_FORMS,
 		...PRIME_FACTOR_FORMS,
-		'exactReduced'
+		...EXACT_FORMS
 	]),
 	z.object({
 		pattern: z.string(),
@@ -462,7 +463,7 @@ const requiredFormStrictZ = z.union([
 		...EQUATION_FORMS,
 		...COMPLEX_FORMS,
 		...PRIME_FACTOR_FORMS,
-		'exactReduced'
+		...EXACT_FORMS
 	]),
 	z
 		.object({
