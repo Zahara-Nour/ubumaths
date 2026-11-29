@@ -9,7 +9,7 @@ scripts/questions/idees-6e-triangles-publies/ (chantier idees-6e-triangles) :
   angle aigu multiple de l'autre dans un triangle rectangle ;
 - 4a86db27 « Distance entre deux points » (6-160) : F6 le plus court chemin (égal, détour, recul).
 
-Phase 0 du 2026-11-29 (« je valide », journal docs/wip/idees-6e-triangles-progress.md).
+Phase 0 du 2026-11-29 (« je valide », journal docs/archive/wip/idees-6e-triangles/idees-6e-triangles-progress.md).
 
 Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de leur variation) ;
 la migration de contenu est générée par scripts/questions/migration-contenu.ts. Seuls `variations`
