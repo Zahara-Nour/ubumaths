@@ -12,7 +12,7 @@ _Mis à jour le 2026-11-28, après #3339 : lot clos, journal archivé._
 
 - **État** : lot `carnet-notifications` fait (V107, L78–L83). #3333 (migration en prod) et #3339 (webhook Brevo `POST /api/webhooks/brevo`, aucune migration) mergées. Doc durable dans `docs/systeme/carnet-de-liaison.md` § « Les retours de Brevo après l'envoi ».
 - **Prochaine action** : aucune dans ce chantier.
-- **En attente de David** : (1) Vercel : `BREVO_WEBHOOK_SECRET` (≥ 32 caractères) en production ; (2) Brevo : webhook transactionnel `https://www.chiph.re/api/webhooks/brevo` (sans slash final), événements Hard bounce, Invalid email, Spam, en-tête `Authorization: Bearer <secret>`. En prod depuis la v0.118.0 (2026-11-28) ; sans le secret, la route répond 503.
+- **En attente de David** : rien. Gestes faits le 2026-11-29 : `BREVO_WEBHOOK_SECRET` en production dans Vercel (type Secret), webhook transactionnel déclaré chez Brevo par l'API (id 2705122, Hard bounce, Invalid email, Spam, Bearer). Vérifié : 200 avec le secret, 401 sans.
 - **Pièges en cours** : `add_warning` sans appelant : sa suppression est une décision à part.
 - **Worktree / branche** : aucun (retirés par `pr:merger`).
 
