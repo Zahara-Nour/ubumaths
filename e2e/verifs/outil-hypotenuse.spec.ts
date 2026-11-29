@@ -12,6 +12,7 @@ import { brouillons, isTouch, type Win } from './helpers/modele-brouillon';
  * B(7 ; 2)), joué dans l'aperçu admin :
  * - palette Segment · Équerre · Compas · Règle graduée ;
  * - équerre en A, règle posée en B, compas piqué en B ouvert sur 5 cm, [AC] et [BC] → juste ;
+ * - compas ouvert sur 5 cm piqué en A → « pique-le en B » ;
  * - C pris sur la perpendiculaire sans compas → « construis-le avec ton compas ».
  *
  * Ce que ces tests ne voient pas : la sensation du vrai doigt. Captures :
@@ -95,6 +96,29 @@ test('palette, puis équerre, compas ouvert sur 5 cm piqué en B : juste', async
 	await validate(page);
 	await expect(fig(page).locator('p[role="status"]')).toContainText('réponse juste');
 	await shootThemes(page, page.locator('.correction-card-wrapper').first(), 'juste');
+});
+
+test('compas ouvert sur 5 cm mais piqué en A : « pique-le en B »', async ({ page }) => {
+	await openPreview(page, 'compas-en-a', STATEMENT);
+	const zone = await figureZone(page);
+	await equerreEnA(page, zone);
+	// Règle posée le 0 en A, vers le haut le long de la perpendiculaire
+	await outil(page, 'regle');
+	await toucheA(zone, A);
+	await tapFigure(zone, WIN, 3, 7.5);
+	await expect(fig(page).getByTestId('regle')).toHaveCount(1);
+	// Compas piqué en A (le mauvais sommet), ouvert sur 5 cm : C tombe en (3 ; 7)
+	await outil(page, 'compas');
+	await toucheA(zone, A);
+	await tapFigure(zone, WIN, 3.12, 7);
+	const haut = { x: 3, y: 7 };
+	await segment(page, zone, A, haut);
+	await segment(page, zone, B, haut);
+	await validate(page);
+	await expect(page.locator('#contenu-principal')).toContainText(
+		'Ton compas est piqué en A : c’est [BC] qui mesure 5 cm, pique-le en B.'
+	);
+	await shootThemes(page, page.locator('.correction-card-wrapper').first(), 'compas-en-a');
 });
 
 test('C pris sur la perpendiculaire sans compas : « construis-le avec ton compas »', async ({

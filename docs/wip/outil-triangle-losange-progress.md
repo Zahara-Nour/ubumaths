@@ -8,13 +8,13 @@ status: outil 96 livré (#3429) ; outil 106 ensuite
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3429._
+_Mis à jour le 2026-11-29, PR du message « compas piqué en A » ouverte (branche `fix/outil-triangle-losange-compas`)._
 
-- **État** : outil 96 livré (#3429, au § 4 « Livré » d'`outils-manquants.md`). Outil 106 (losange à construire, `verifier: losange A ; B ; C ; D`) pas commencé.
-- **Prochaine action** : (1) petite PR du message « compas piqué en A » (décision ci-dessous) ; (2) vérifier que le 106 manque encore (`ruled-polygon.ts` : `carre` et `rectangle` seulement), écrire sa phase 0 (§ 2) et `pnpm prevenir question`.
+- **État** : outil 96 livré (#3429). Message « Ton compas est piqué en A : c'est [BC] qui mesure 5 cm, pique-le en B. » en PR (§ 1 bis). Outil 106 (losange à construire, `verifier: losange A ; B ; C ; D`) pas commencé.
+- **Prochaine action** : PR du message mergée → vérifier que le 106 manque encore (`ruled-polygon.ts` : `carre` et `rectangle` seulement), écrire sa phase 0 (§ 2) et `pnpm prevenir question`.
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Le worktree a été retiré par `pr:merger` : le recréer (`CLAUDE.md` § Worktrees) sur une branche neuve `feat/outil-triangle-losange-106`.
-- **Worktree / branche** : à recréer.
+- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Pour le 106 : worktree neuf sur `feat/outil-triangle-losange-106`.
+- **Worktree / branche** : `ubumaths-wt-outil-triangle-losange` · `fix/outil-triangle-losange-compas` (retiré par `pr:merger` au merge).
 
 ## 1. Outil 96 — triangle rectangle dont l'hypoténuse est donnée (phase 0)
 
@@ -85,3 +85,10 @@ longueur de l'énoncé) ; les autres cas gardent leur message. Dans `judgeHypote
 reporter), deux tests au moins (remplacer les attentes de « compas piqué en A » et « report piqué en
 A » de `construction-triangle-hypotenuse.test.ts`), une ligne dans `docs/systeme/questions.md`
 (§ Hypoténuse donnée) et dans l'exemple du catalogue.
+
+## 1 bis. Message « compas piqué en A » (décision du 2026-11-29)
+
+- `compassAtRightVertexFeedback` dans `judgeHypotenuse`, au rang 2 (à la place de « C placé à l'œil ») : en cm, un compas piqué en V dont le cercle passe par C ; à reporter, un Report construit centré en V qui croise la perpendiculaire en C. Longueur de l'énoncé (« 5 cm », « w », « EF »).
+- Tests : cas réel (compas ouvert sur 5 cm piqué en A, C en haut), report de w et de EF piqués en A ; contre-exemples gardés (rayon qui ne passe pas par C, écartement pris hors de la figure).
+- Vu à l'écran : `VERIFS_PORT=5176 pnpm test:verifs outil-hypotenuse --project ordi-chrome`, nouveau cas `compas-en-a` (clair et sombre).
+- Revue `code-reviewer` (Opus) : rien de bloquant ; mineurs repris (boucle factorisée en `throughFrom`, test EF).
