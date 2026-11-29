@@ -6,32 +6,25 @@ status: PR 2c mergée (#2501), .intégrer à préparer
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, étude de reprise (après #2501, rien codé depuis)._
+_Mis à jour le 2026-11-29, après #3350._
 
-- **État** : étude faite, en attente de validation par David. Corpus (211 entrées) et ses deux tests
-  verts sur `main` (433 tests). Connues fausses : registre 3 (`equivalent-04`, `refus-01/02`),
-  Atelier 7 (`equivalent-01…05`, `refus-02/03`) — inchangé depuis le 2026-11-09. Faits : 0, 1, 1 bis,
-  2a, 2b, 2c. Restent : `.intégrer` (2), Q1 (3), `pnpm math` (4), hypothèses (H). Aucun des deux
-  chantiers voisins n'a codé (fusion-moteurs : ouverture seule ; evaluation-numerique : phase 0).
-- **Prochaine action** : David valide l'étude, puis phase 0 de la PR `.intégrer` (lecture des degrés
-  par le registre : `.intégrer cos(60°)*x` → registre `½x²cos(π/3 rad)+C`, Atelier `¼x²+C`) ; garde R5
-  `integrer-registre.test.ts` à écrire. Worktree `../ubumaths-wt-registre-reference`, branche
-  `feat/registre-reference-integrer` créés (vides).
-- **Restes mesurés le 2026-11-29** : `.solve x^2=a dans [0;1]` → `S = ∅` FAUX, encore vrai (registre
-  et Atelier ; avec `a` posé à 0,25 : juste) ; `dans [-3,3]` : le registre cite « [-3.3] »
-  (l'Atelier « [-3,3] » : écart de lecture, pas de message) ; `.diff cos(60°)*x` corrigé (`1/2`) ;
-  `.intégrer` et `.taylor` sur degrés encore faux ; `2 ≈ 2` refusé, `(t>1)` : relation, ces
-  deux limites sont levées ; `5 m * 25!/24!` : registre `5 25! m/24!`, Atelier refuse ; `20000!/19999!`
-  écriture gardée ; `2×π` → `2π×` encore faux ; M2 corrigé (`S = {1}`), M3 et M4 non remesurés.
-- **En attente de David** : (1) valider l'étude ; (2) `S = ∅` : PR à part (reco) ; (3) étape 4 et
-  `pnpm math` : écart D30 du registre des écarts (rappel du 2026-11-24).
+- **État** : PR « dans + paramètre » mergée (#3350) : `.résoudre x^2=a dans [0;1]` refuse (V57) au
+  lieu de `S = ∅` ; un intervalle mal écrit est cité tel que tapé. Faits : 0, 1, 1 bis, 2a, 2b, 2c.
+  Restent : `.intégrer` (2), hypothèses (H), Q1 (3), `pnpm math` (4) — ordre validé par David le
+  2026-11-29 (« on suit ton ordre »).
+- **Prochaine action** : PR `.intégrer` — phase 0 écrite (§ PR `.intégrer` — phase 0, en fin de
+  journal), **5 questions à faire trancher par David avant tout code**.
+- **En attente de David** : les questions Q-a à Q-e de la phase 0 de `.intégrer`.
 - **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `decimal` en LaTeX ;
   `plafond-02` → 1000 ; Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S
-  partout) — NE PAS reposer.
-- **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et un
-  corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; `evaluation-numerique` touche
-  `exactValueToShow` (14 fichiers) : ne pas y toucher ici.
-- **Worktree / branche** : `../ubumaths-wt-registre-reference` · `feat/registre-reference-integrer`.
+  partout ; `dans` + paramètre : refus, pas de réponse sous condition) — NE PAS reposer.
+- **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et
+  un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; `evaluation-numerique` touche
+  `exactValueToShow` (14 fichiers) : ne pas y toucher ici ; `interval` est une fabrique importée
+  dans `solve.command.ts` (ne pas nommer un paramètre ainsi). Faux du solveur, hors chantier, à
+  porter au registre des écarts : `sqrt(x+a)=1` et `x-x=a` → `S = ∅`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; à recréer :
+  `../ubumaths-wt-registre-reference`, `feat/registre-reference-integrer`.
 
 ---
 
@@ -841,3 +834,43 @@ Reprise du chantier ; David : « on suit ton ordre », PR à part avant `.intég
   avec ou sans `dans` (a = 0,5 : x = 0,5 ; `solve()` rend `no-solution`) ; `.solve x-x=a` et
   `0x=a` → `S = ∅` (faux pour a = 0 ; `parameterSolveRefusal` sort sur le degré 0). À porter au
   registre des écarts.
+
+## PR `.intégrer` — phase 0 (2026-11-29, À VALIDER par David)
+
+**Sonde** (22 lignes, registre contre Atelier, `main` après #3350). Pareil : `x*e^x`, `x^2 de 0 à 1`,
+`2·x`, `(1/2)x`, `t^2 pour t`, `a x`, bornes à virgule (`de 0 à 0,5`), refus du pôle (`1/x de -1 à
+1`) et de la primitive non trouvée. `ln(|x|)` contre `ln|x|` : habillage, accepté par le juge.
+
+**Écarts** :
+
+1. Angle remarquable : `.intégrer cos(60°)*x` → registre `½x²cos(π/3 rad) + C`, Atelier `¼x² + C` ;
+   `x*sin(30°) de 0 à 2` → registre `2 sin(π/6 rad)`, Atelier `1`.
+2. Angle quelconque : `.intégrer cos(20°)*x` → registre `½x²cos(π/9 rad) + C`, Atelier
+   `½x²cos(π/9) + C`. Et `.dériver cos(20°)*x` → registre `cos(20°)`, Atelier `cos(π/9)`.
+3. Borne en degrés : `.intégrer cos(x) de 0 à 90°` → `sin(π/2 rad)` dans les deux outils (non calculé).
+4. Variable en degrés : `.intégrer cos(x°)` → registre refuse, Atelier `180 sin(πx/180)/π + C` ;
+   `.dériver sin(x°)` → registre « Écriture non reconnue », Atelier `π cos(πx/180)/180`.
+5. Décimaux : `.intégrer 0,5x` → registre refuse la virgule ; `0.5x` → registre `¼x² + C`, Atelier
+   `0,25x² + C`.
+6. Paramètre : `.intégrer e^(a x) de 0 à 1` → registre `(−e^{a·0} + e^{a·1})/a`, Atelier
+   `(eᵃ − 1)/a (a ≠ 0)`.
+7. `.taylor` en degrés, FAUX au registre : `.taylor cos(60°)*x 2` → `−0,95 x` (cosinus de 60
+   radians), Atelier `½x` ; `.taylor cos(20°)*e^x 2` → `0,408 + …`, Atelier `0,9397 + …`.
+
+**Comportements proposés** (l'Atelier fait foi a priori) : (1) le registre calcule la valeur
+remarquable, comme `.simplifier` et `.résoudre` ; (5) la virgule est lue et le décimal tapé reste
+décimal (Q46, comme `.résoudre`) ; (6) le registre rend la forme réduite et sa condition `(a ≠ 0)`.
+Garde R5 `integrer-registre.test.ts` : réponse de l'Atelier = réponse du registre sur les lignes
+`.intégrer` des tests de l'Atelier.
+
+**Questions à David** :
+
+- **Q-a** Angle quelconque : garder les degrés, `½x²cos(20°) + C`, comme `.résoudre` (Q1 de la
+  PR 2c) ? L'Atelier changerait (`cos(π/9)` aujourd'hui), pour `.intégrer` ET `.dériver`. Reco : oui.
+- **Q-b** Borne en degrés (`de 0 à 90°`) : lire 90° comme π/2 et répondre `1`, ou refuser ? Reco :
+  lire et répondre `1`.
+- **Q-c** Variable en degrés (`cos(x°)`, `sin(x°)`) : le registre répond comme l'Atelier ? Reco : oui.
+- **Q-d** `.taylor` en degrés dans cette PR (même cause, réponse fausse) ou PR à part ? Reco :
+  même PR.
+- **Q-e** Lignes de corpus (une par écart, attendu = réponse de l'Atelier, sauf Q-a) : validées par
+  cette liste, ou page à cocher ? Reco : cette liste (8 lignes).
