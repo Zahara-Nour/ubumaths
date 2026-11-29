@@ -1,23 +1,18 @@
 ---
 title: Lot figure-codes — poser les codes et les noms des sommets (outil n° 86)
 date: 2026-11-29
-status: outil 86 codé, PR à ouvrir
+status: livré (#3369, 2026-11-29), lot clos
 ---
 
 # Lot `figure-codes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la PR de l'outil 86._
+_Mis à jour le 2026-11-29, après #3369. Lot clos, journal archivé._
 
-- **État** : outil 86 codé (juge `codes.ts`, vue `FigureCodesView.svelte`, PDF sans noms), tests verts,
-  doc à jour ; revue `code-reviewer` puis PR.
-- **Prochaine action** : PR → `pnpm pr:merger` ; après le merge, ligne 86 au § 4 « Livré »
-  d'`outils-manquants.md`, puis clore le lot (un seul outil).
-- **En attente de David** : rien (Q1 à Q4 : « je suis tes recos », 2026-11-29).
-- **Pièges en cours** : `FigureBlock.svelte` / `FigureBlockView.svelte` touchés, comme peut-être
-  `colorier-region` et `demi-droite` : `merge origin/main` avant la PR.
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-codes`, `feat/outil-figure-codes`.
+- **État** : outil 86 livré (#3369, mergée) ; lot `figure-codes` `fait`. · **Prochaine action** : aucune.
+- **En attente de David** : rien. · **Pièges** : angle droit à un sommet de trois côtés non pris en
+  charge (refusé à l'auteur) ; angles égaux (Q2) laissés pour un outil à venir.
 
 ## Outil n° 86 — phase 0 (2026-11-29)
 
@@ -107,3 +102,5 @@ polygone(A, B, C)
   trois palettes) ; point visible hors des sommets refusé avec `noms` ; côté ou coin codé deux fois =
   réponse forgée. Laissé : angle droit à un sommet de trois côtés (« AHB rectangle en H ») ne s'écrit
   pas, refusé à l'auteur avec un message clair ; à reprendre s'il sert à un modèle.
+- 2026-11-29 : #3366 (`colorier-region`) mergée pendant la CI : conflits résolus en gardant les deux
+  outils (`colorier`, puis `noms`, `codes`). #3369 mergée. Lot clos.
