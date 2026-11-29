@@ -10,7 +10,7 @@ status: en cours
 
 _Mis à jour le 2026-11-29, à l'ouverture._
 
-- **État** : lot réservé ([ecarts-lots](ecarts-lots.md)), écarts V88, V89, V90, V91, L64, L69 · **Prochaine action** : vérifier chaque écart (preuves de `tests/ecarts/mathast.test.ts`, sondes par `runInput`), puis phase 0 des bugs visibles · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-trigo`, `fix/ecarts-mathast-trigo`
+- **État** : lot réservé ([ecarts-lots](ecarts-lots.md)), écarts V88, V89, V90, V91, L64, L69 · **Prochaine action** : coder dès les réponses de phase 0 (tests d'abord) · **En attente de David** : réponses aux six questions de phase 0 (section ci-dessous) · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-trigo`, `fix/ecarts-mathast-trigo`
 
 ## Écarts du lot
 
@@ -22,3 +22,16 @@ _Mis à jour le 2026-11-29, à l'ouverture._
 - V91 · cos(π/5)x = 1 : « On divise par cos(1/5 π) » au lieu de cos(π/5)
 
 ## Historique
+
+### 2026-11-29 — vérification et phase 0
+
+Les six écarts sont encore vrais (sondes par `runInput`) :
+
+- V88 : `sin(−(π/6))` → une étape « sin est impaire », puis s'arrête sur `−sin((π/6))`.
+- V89 : la 1re étape (valeurs de sin et cos) fait déjà `tan(7π/3) → tan(π/3)` ; l'étape « tan est π-périodique » montre la même ligne.
+- V90 : `cos(30° + 30°)` → étape « on met au propre » vers `cos(60°)`, puis rien (la sortie texte dit pourtant 1/2).
+- V91 : titre « On divise les deux membres par cos(1/5 π) ».
+- L64 : `cot(x) sin(x)` reste tel quel, sans bouton (`cos x / sin x · sin x` a, lui, un bouton « cos x, pour sin x ≠ 0 »).
+- L69 : `cos(0,5π)x` → 0 sans étape (`cos(π/2)x` en a deux).
+
+Phase 0 posée à David (message de la session), réponses à recopier ici.
