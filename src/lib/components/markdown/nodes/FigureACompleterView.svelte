@@ -89,6 +89,7 @@
 		isDrawnArc,
 		isDrawnCircle,
 		isDrawnLine,
+		isDrawnRay,
 		isDrawnPoint,
 		isDrawnReport,
 		isDrawnRepere,
@@ -97,6 +98,7 @@
 		serializeMeasuredAnswer,
 		splitMeasuredAnswer,
 		type DrawnLine,
+		type DrawnRay,
 		type DrawnRegle
 	} from '#lib/questions/construction/answer.ts';
 	import type { Position } from '#lib/questions/construction/judge.ts';
@@ -213,6 +215,8 @@
 		parseConstructionAnswer(typed ? (measured?.drawn ?? '') : (answer?.value ?? '')) ?? []
 	);
 	let lines = $derived(objects.filter(isDrawnLine));
+	/** Demi-droites tracées (outil n° 85) */
+	let rays = $derived(objects.filter(isDrawnRay));
 	let placedPoints = $derived(objects.filter(isDrawnPoint));
 	let circles = $derived(objects.filter(isDrawnCircle));
 	/** Arcs du compas (outil n° 84) */
@@ -354,7 +358,12 @@
 	let lineCheck = $derived(checks.some((c) => c.kind === 'droite'));
 	/** Quadrillage + segment ou point (ou droite à construire) : touchers sur les nœuds (sinon aimantation sur les points) */
 	let grid = $derived(
-		tool === 'segment' || tool === 'point' || lineCheck || arcCheck ? node.header.grid : null
+		tool === 'segment' || tool === 'point' || tool === 'demidroite' || lineCheck || arcCheck
+			? node.header.grid
+			: // Outil n° 85 : figure composée sur quadrillage, la droite (AB) aussi aux nœuds
+				isCompositeFigure(checks)
+				? node.header.grid
+				: null
 	);
 	/**
 	 * Figure composée (outil n° 45) : les étapes de la correction, chacune avec ses points
@@ -401,11 +410,15 @@
 	}
 	/** Points à placer, montrés à la correction (calculés à part : jamais aimantés) */
 	let pointSolutions = $derived.by((): PointSolution[] => {
-		if (!corrected || !checks.some((c) => c.kind === 'point')) return [];
+		if (!corrected || !checks.some((c) => c.kind === 'point' || c.kind === 'point_sur')) return [];
 		if (compositeCorrection) {
-			return compositeCorrection.flatMap((step) =>
-				step.check.kind === 'point' ? solutionPoints([step.check], step.expected, step.points) : []
-			);
+			return compositeCorrection.flatMap((step): PointSolution[] => {
+				const { check } = step;
+				if (check.kind === 'point') return solutionPoints([check], step.expected, step.points);
+				// Outil n° 85 : un nœud qui remplit la condition (`compositeSteps`)
+				const at = check.kind === 'point_sur' ? step.expected.positions.get(check.name) : undefined;
+				return at && check.kind === 'point_sur' ? [{ name: check.name, at }] : [];
+			});
 		}
 		try {
 			return solutionPoints(
@@ -751,7 +764,8 @@
 		compas: 'Compas',
 		report: 'Report',
 		rapporteur: 'Rapporteur',
-		regle: 'Règle graduée'
+		regle: 'Règle graduée',
+		demidroite: 'Demi-droite'
 	};
 
 	/**
@@ -966,7 +980,7 @@
 			}
 			return drawing.start ? 'Départ choisi' : '';
 		}
-		const count = tool === 'point' ? placedPoints.length : lines.length;
+		const count = tool === 'point' ? placedPoints.length : lines.length + rays.length;
 		const plural = count > 1 ? 's' : '';
 		const what =
 			tool === 'point' ? `point${plural} placé${plural}` : `trait${plural} tracé${plural}`;
@@ -1008,8 +1022,11 @@
 		return toScreen(line, scene, width, height);
 	}
 
-	/** Un trait à l'écran, en coordonnées SVG : la droite est découpée à la fenêtre, le segment tel quel */
-	function toScreen(line: DrawnLine, scene: FigureScene, width: number, height: number) {
+	/**
+	 * Un trait à l'écran, en coordonnées SVG : la droite est découpée à la fenêtre, la
+	 * demi-droite de son origine au bord (outil n° 85), le segment tel quel
+	 */
+	function toScreen(line: DrawnLine | DrawnRay, scene: FigureScene, width: number, height: number) {
 		const clipped = line.kind === 'segment' ? line : clipLineToWindow(line, scene.viewport);
 		if (!clipped) return null;
 		const transformer = createTransformer(scene.viewport, width, height);
@@ -1196,11 +1213,15 @@
 				<line x1={p.x - 6} y1={p.y + 6} x2={p.x + 6} y2={p.y - 6} />
 			</g>
 		{/each}
-		{#each lines as line, i (i)}
+		{#each [...lines, ...rays] as line, i (i)}
 			{@const s = toScreen(line, scene, width, height)}
 			{#if s}
 				<line
-					data-testid={line.kind === 'segment' ? 'segment-eleve' : 'droite-eleve'}
+					data-testid={line.kind === 'segment'
+						? 'segment-eleve'
+						: line.kind === 'demidroite'
+							? 'demi-droite-eleve'
+							: 'droite-eleve'}
 					class="droite-eleve"
 					class:droite-juste={answer?.isCorrect === true}
 					class:droite-travail={workDone}
@@ -1388,7 +1409,11 @@
 					{@const s = toScreen(line, scene, width, height)}
 					{#if s}
 						<line
-							data-testid={line.kind === 'segment' ? 'bon-segment' : 'bonne-droite'}
+							data-testid={line.kind === 'segment'
+								? 'bon-segment'
+								: line.kind === 'demidroite'
+									? 'bonne-demi-droite'
+									: 'bonne-droite'}
 							class="bonne-droite"
 							x1={s.x1}
 							y1={s.y1}

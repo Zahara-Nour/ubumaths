@@ -1,21 +1,21 @@
 ---
 title: Chantier outil-demi-droite — outil n° 85
 date: 2026-11-29
-status: phase 0 posée, en attente de David
+status: outil 85 codé, PR à ouvrir
 ---
 
 # Chantier `outil-demi-droite`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant toute PR._
+_Mis à jour le 2026-11-29, avant la PR de l'outil 85._
 
-- **État** : outil 85 vérifié manquant ; phase 0 (§ 1) posée · **Prochaine action** : tests rouges
-  après la réponse de David · **En attente de David** : les 5 questions du § 1 · **Pièges en cours** :
-  `compas-arcs` (#3353) a touché `types/construction.ts`, `construction-parser.ts`, `judge.ts`,
-  `drawing.ts`, `FigureACompleterView.svelte` ; `figure-codes` (outil 86) est en cours sur le même
-  composant → `merge origin/main` avant la PR · **Worktree / branche** :
-  `../ubumaths-wt-outil-demi-droite`, `feat/outil-demi-droite`
+- **État** : outil 85 codé sur la branche (types, parseur, `ray.ts`, `composite.ts`, écran, catalogue,
+  `docs/systeme/questions.md`), tests verts · **Prochaine action** : rendu vérifié, revue, PR, merge ·
+  **En attente de David** : rien · **Pièges en cours** : `figure-codes` (outil 86) touche le même
+  composant → `merge origin/main` avant la PR ; le langage des figures coupe la droite qui porte une
+  demi-droite (garde `assertStraightIntersection` dans notre couche, geometry-core non touché) ·
+  **Worktree / branche** : `../ubumaths-wt-outil-demi-droite`, `feat/outil-demi-droite`
 
 ## 1. Phase 0 — outil 85 (2026-11-29)
 
@@ -68,3 +68,9 @@ Questions :
 
 - 2026-11-29 : lot réservé (par `pnpm outils lancer`), worktree prêt. Outil 85 vérifié manquant.
   Phase 0 posée.
+- 2026-11-29 : David : « je suis tes recos » (les 5 questions tranchées comme recommandé).
+- 2026-11-29 : codé. Décision dérivée : une figure composée faite seulement de `droite_par`,
+  `segment [AC]`, `demidroite`, `point` et `point … sur` se prend sur quadrillage (l'exemple 6G1 est
+  sur quadrillage ; le point sous condition l'exige) ; les autres restent sur papier uni. Une
+  demi-droite seule est une figure composée d'une étape, sans « Étape 1 : ». `droite_par` mêlée à un
+  carré coté donne désormais le message de la figure composée (test ajusté : une médiatrice).

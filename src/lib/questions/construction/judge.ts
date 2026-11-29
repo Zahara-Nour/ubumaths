@@ -163,6 +163,20 @@ function droiteParFeedback(
 		: `Ta droite ne passe pas par le point ${missed}.`;
 }
 
+/**
+ * `droite_par A ; B` comme étape d'une figure composée (outil n° 85) : une des droites
+ * tracées passe par A et B ; les autres sont celles d'autres étapes
+ */
+export function judgeDroitePar(
+	check: DroiteParCheck,
+	points: ReadonlyMap<string, Position>,
+	lines: DrawnLine[]
+): ConstructionVerdict {
+	return lines.some((l) => satisfies(l, check, points))
+		? { status: 'correct' }
+		: { status: 'incorrect', feedback: droiteParFeedback(check, lines, [], points) };
+}
+
 function isPolygonCheck(check: ConstructionCheck): check is PolygonCheck {
 	// Carré / rectangle cotés sur papier uni (PR 6 de `regle-graduee`) : `ruled-polygon.ts`
 	// … et le rectangle sans équerre (chantier `rectangle-sans-equerre`) : `diagonal-rectangle.ts`
@@ -332,6 +346,8 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
+		// Outil n° 85 : seulement dans une figure composée (`assertComposite`)
+		if (check.kind === 'point_sur') continue;
 		if (!isPolygonCheck(check)) {
 			// Deux points confondus : toute droite par l'un passerait pour juste
 			const [a, b] = check.points.map((name) => positionOf(points, name));

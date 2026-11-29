@@ -117,7 +117,7 @@ describe('construction — erreurs situées', () => {
 				block('fenetre: 0 ; 10 ; 0 ; 6', 'outils: crayon', 'verifier: droite_par A ; B', '---')
 			)
 		).toContain(
-			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle)'
+			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle, demidroite)'
 		);
 	});
 
@@ -125,7 +125,7 @@ describe('construction — erreurs situées', () => {
 		expect(
 			messages(block('fenetre: 0 ; 10 ; 0 ; 6', 'verifier: cercle_par A ; B', '---'))
 		).toContain(
-			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc)'
+			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc, demidroite)'
 		);
 	});
 
@@ -452,7 +452,7 @@ describe('arc de cercle (outil n° 84, chantier `outil-compas-arcs`, 2026-11-29)
 				)
 			)
 		).toContain(
-			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, segment [AC], cercle, point)'
+			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), demi-droite [CD), cercle, point)'
 		);
 	});
 });

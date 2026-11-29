@@ -31,7 +31,9 @@ export const CONSTRUCTION_TOOLS = [
 	'compas',
 	'report',
 	'rapporteur',
-	'regle'
+	'regle',
+	// Outil n° 85 (`outil-demi-droite`) : l'origine, puis un point de passage
+	'demidroite'
 ] as const;
 export type ConstructionTool = (typeof CONSTRUCTION_TOOLS)[number];
 
@@ -223,7 +225,9 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'mesure_segment',
 	'segment_par',
 	'arc',
-	'segment_somme'
+	'segment_somme',
+	'demidroite_par',
+	'point_sur'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -545,6 +549,44 @@ export interface SegmentThroughCheck {
 }
 
 /**
+ * `demidroite [CD)` (outil n° 85, chantier `outil-demi-droite`) : l'élève trace, à l'outil
+ * demi-droite, la demi-droite d'origine C qui passe par D. Dans une figure composée
+ * seulement (seule, elle en fait une d'une étape).
+ */
+export interface RayThroughCheck {
+	kind: 'demidroite_par';
+	/** L'origine, puis le point de passage */
+	points: [string, string];
+	line: number;
+}
+
+/** Une droite (AB), un segment [AB] ou une demi-droite [AB) de la figure, par deux points */
+export interface StraightRef {
+	kind: 'droite' | 'segment' | 'demidroite';
+	points: [string, string];
+}
+
+/** `(AB)`, `[AB]`, `[AB)` : comment l'écrire */
+export function straightRefText(ref: StraightRef): string {
+	const [a, b] = ref.points;
+	if (ref.kind === 'droite') return `(${a}${b})`;
+	return ref.kind === 'segment' ? `[${a}${b}]` : `[${a}${b})`;
+}
+
+/**
+ * `point F sur (AB) hors de [AB]` (outil n° 85) : l'élève place un point qui remplit une
+ * condition (sur un trait droit, et facultativement hors d'un autre), pas à une place
+ * exacte ; sur quadrillage seulement (un nœud qui la remplit), dans une figure composée.
+ */
+export interface PointOnCheck {
+	kind: 'point_sur';
+	name: string;
+	on: StraightRef;
+	off?: StraightRef;
+	line: number;
+}
+
+/**
  * `arc(A, O, B)` (outil n° 84, chantier `outil-compas-arcs`, phase 0 validée par David le
  * 2026-11-29) : l'élève trace au compas l'arc de centre O, de A à B dans le sens
  * trigonométrique (la convention de `arc(A, O, B)` du langage des figures). `points` : A,
@@ -593,6 +635,8 @@ export type ConstructionCheck =
 	| DroiteParCheck
 	| ArcCheck
 	| SegmentThroughCheck
+	| RayThroughCheck
+	| PointOnCheck
 	| SegmentFigureCheck
 	| RuledPolygonCheck
 	| DiagonalRectangleCheck
@@ -625,7 +669,9 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	segment_par: 'segment',
 	arc: 'compas',
 	// Le segment est exigé aussi (cohérence du parseur) ; le Report est l'outil de départ
-	segment_somme: 'report'
+	segment_somme: 'report',
+	demidroite_par: 'demidroite',
+	point_sur: 'point'
 };
 
 /**
@@ -634,10 +680,21 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
  * une figure en font un programme de construction, une étape par `verifier:`.
  * `null` : une vérification qui ne se mêle pas à une figure composée.
  */
-export type CompositeFamily = 'segment' | 'polygone' | 'segment_par' | 'cercle' | 'point';
+export type CompositeFamily =
+	| 'segment'
+	| 'polygone'
+	| 'segment_par'
+	| 'cercle'
+	| 'point'
+	| 'droite_par'
+	| 'demidroite_par'
+	| 'point_sur';
 
 export function compositeFamilyOf(check: ConstructionCheck): CompositeFamily | null {
 	if (check.kind === 'segment' || check.kind === 'segment_par') return check.kind;
+	// Outil n° 85 : la droite (AB), la demi-droite [CD), le point sous condition
+	if (check.kind === 'droite_par' || check.kind === 'demidroite_par') return check.kind;
+	if (check.kind === 'point_sur') return check.kind;
 	if (check.kind === 'cercle' || check.kind === 'point') return check.kind;
 	if (isRuledPolygonCheck(check)) return 'polygone';
 	return null;
@@ -654,7 +711,10 @@ function familyKey(check: ConstructionCheck): string {
  * messages d'avant (« … ne se mêle pas à d'autres vérifications »).
  */
 export function isCompositeFigure(checks: readonly ConstructionCheck[]): boolean {
-	if (checks.some((c) => c.kind === 'segment_par')) return true;
+	// Outil n° 85 : la demi-droite et le point sous condition n'existent que dans une figure
+	// composée (seuls, ils en font une d'une étape)
+	if (checks.some((c) => c.kind === 'segment_par' || c.kind === 'demidroite_par')) return true;
+	if (checks.some((c) => c.kind === 'point_sur')) return true;
 	if (new Set(checks.map(familyKey)).size < 2) return false;
 	return checks.every((c) => compositeFamilyOf(c) !== null);
 }
@@ -663,6 +723,9 @@ export function isCompositeFigure(checks: readonly ConstructionCheck[]): boolean
 export function compositeStepPalette(check: ConstructionCheck): ConstructionTool[] {
 	if (check.kind === 'segment') return ['regle', 'segment'];
 	if (check.kind === 'segment_par') return ['segment'];
+	if (check.kind === 'droite_par') return ['droite'];
+	if (check.kind === 'demidroite_par') return ['demidroite'];
+	if (check.kind === 'point_sur') return ['point'];
 	if (isRuledPolygonCheck(check)) return [...RULED_POLYGON_TOOLS];
 	if (check.kind === 'cercle') {
 		const centered = centeredCircleOf(check.expression);
@@ -682,7 +745,7 @@ export function compositeStepPalette(check: ConstructionCheck): ConstructionTool
 export function compositeBuiltNames(check: ConstructionCheck): string[] {
 	if (check.kind === 'segment') return [check.end];
 	if (isRuledPolygonCheck(check)) return check.points.slice(2);
-	if (check.kind === 'point') return [check.name];
+	if (check.kind === 'point' || check.kind === 'point_sur') return [check.name];
 	return [];
 }
 
