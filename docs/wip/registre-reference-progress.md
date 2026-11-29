@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : factoriser / développer mergée (#3434), prochaine famille : .limite
+status: Q1 (étape 3) : .limite, phase 0 écrite, en attente de David (Q-L1 à Q-L3, 28 lignes)
 ---
 
 ## Reprendre ici
@@ -12,10 +12,11 @@ _Mis à jour le 2026-11-29, après #3434._
   famille de Q1, `.factoriser` et `.développer` sont au registre (`factor`, `expand`), calcul
   commun avec l'Atelier (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`), 24 lignes
   de corpus, champ `phrase` pour une ligne sans réponse ni refus. Écart V152 inscrit.
-- **Prochaine action** : Q1, famille suivante : `.limite` (puis `.réciproque`, puis `f(x) = …`),
-  une PR par famille, phase 0 à faire valider avant tout code (sonde de l'Atelier, questions,
-  lignes de corpus). Ensuite `pnpm math` (étape 4).
-- **En attente de David** : rien.
+- **Prochaine action** : Q1, famille `.limite` : phase 0 écrite (section « Q1 — `.limite` » en
+  fin de journal), à faire valider avant tout code ; puis tests rouges, calcul commun, registre.
+  Ensuite `.réciproque`, `f(x) = …` (une PR par famille), puis `pnpm math` (étape 4).
+- **En attente de David** : Q-L1 (réponse du registre : valeur seule ou formule), Q-L2
+  (`.limite x=2 en 0` : refuser ici ou écart), Q-L3 (`… avec x > 0` : écart ?), les 28 lignes.
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-FD1 (`.factoriser` accepte une équation, `.développer` la
@@ -31,7 +32,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun (retirés après #3434) ; à créer pour la prochaine PR.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-limite` / `feat/registre-limite`.
 
 ---
 
@@ -1643,3 +1644,98 @@ une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4 » �
 - Le test de parité compare deux appels au même calcul : ce sont les anciens tests de l'Atelier
   (`factoriser-commande`, `developper-commande`, `domaine-garde*`), verts, qui montrent que le
   déplacement n'a rien changé.
+
+## Q1 — `.limite` — phase 0 (2026-11-29, en attente de David)
+
+Deuxième famille de l'étape 3. Lu : `atelier/limit.ts` (831 lignes : lecture de `EXPR en POINT`,
+calcul par `evaluateLimit`, phrases, formule), `atelier/limit-steps.ts`, `calcul.ts` (branche
+`known.name === 'limit'`), `cli/commands/factor.command.ts` (modèle de #3434).
+
+### Aujourd'hui
+
+Le registre n'a pas `limit` (« Commande inconnue »). L'Atelier sert `.limite` seul, par
+`limitCommand`, qui mêle ce qui est du calcul (lire le point et le côté, deviner la lettre,
+`evaluateLimit`, condition sur un paramètre, phrases « Pas de limite » / « Je ne sais pas ») et ce
+qui est de l'Atelier (fonction ou suite citée par son nom, ensemble choisi `sur [0;+∞[`, valeur
+`a`, étapes « Comment ? »).
+
+### Sonde (vitest jetable, `runInput`, 108 lignes, supprimée)
+
+- **Valeurs** : `(x^2-1)/(x-1) en 1` → 2 · `sin(x)/x en 0` → 1 · `1/x en 0+` → +∞ · `en 0-` → −∞ ·
+  `en +∞`, `+inf`, `inf`, `-inf` → 0 · `1/x^2 en 0` → +∞ · `e^x en -∞` → 0 · `e^x/x en +∞` → +∞ ·
+  `ln(x) en 0` → −∞ (la ligne écrit x → 0⁺) · `x*ln(x) en 0` → 0 (0⁺) · `ln(x)/x en +∞` → 0 ·
+  `(1+1/x)^x en +∞` → e · `(2x^2+1)/(x^2-3) en +∞` → 2 · `x^2-x en +∞` → +∞ ·
+  `sqrt(x+1)-sqrt(x) en +∞` → 0 · `(e^x-1)/x en 0` → 1 · `(1-cos(x))/x^2 en 0` → 1/2 ·
+  `(x+1)/(x^2-1) en -1` → −1/2 · `tan(x) en π/2-` → +∞ · `x^2+1 en 3` → 10 · `t^2+1 en t=2` → 5 ·
+  `1/x en 0,5` → 2 · `sqrt(x) en 0` → 0 (0⁺) · `x^x en 0+` → 1.
+- **Côtés** : `0+`, `0^+`, `0 à droite`, `0 a gauche` lus pareil.
+- **Paramètre** : `a*x en 0` → 0 · `sin(k*x)/x en 0` → k · `x^2+k*x en 0+` → 0 ·
+  `1/(x^2+k) en 0` → `1/k, pour k ≠ 0` · `tan(x+k) en 0` → `tan(k), pour k ≠ π/2+nπ, n ∈ ℤ` ·
+  `e^(a*x) en +∞`, `x/(k*x+1) en +∞` → « Je ne sais pas calculer cette limite : elle peut dépendre
+  du signe de a. » (phrase, ligne non rouge).
+- **Pas de limite (phrase, ligne non rouge)** : `1/x en 0`, `(3x+1)/(x-2) en 2`,
+  `tan(x) en \pi/2` → « Pas de limite en 0 : à gauche -∞, à droite +∞. » · `abs(x)/x en 0` →
+  « … à gauche -1, à droite 1. » · `sin(x) en +∞`, `sin(1/x) en 0` → « … l'expression oscille sans
+  se rapprocher d'aucune valeur. » · `sqrt(x) en -1` → « … n'est pas définie au voisinage de
+  -1. » · `sqrt(x) en 0-` → « … n'est pas définie à gauche de 0. ».
+- **Refus** : `.limite`, `.limite en 0` (« Il manque l'expression … ») · `.limite 1/x`,
+  `1/x en` (« Il manque le point … ») · `en +∞ à droite` (« À l'infini, pas de côté … ») ·
+  `en ∞+`, `en a` sans valeur `a`, `en 1e3` (« Je n'ai pas su lire le point « … » … ») · `ln x`
+  · `foo(x)` · `1/x en y=0` (« L'expression s'écrit avec x … ») · `a*t en 2` (« Plusieurs lettres
+  … ») · `(x+1 en 0` (illisible) · `tan(x) en pi/2` (« Écris π avec \pi ou le symbole π. »).
+- **Atelier seulement** : `f` citée (`lim f(x)`, `f'`, `f(t)`), suite (`u`, `u_n`, en +∞
+  seulement, récurrente refusée), ensemble choisi (`f sur [0;+∞[` : `en 0` → 0⁺, `en -1` et
+  `en -∞` refusés), valeur `a = 2` puis `en a`.
+- **Trouvé** :
+  1. `.limite x=2 en 0` → `lim x→0 x=2 = 0=2` ; `.limite x<2 en 0` → `… = 0<2`. Une équation est
+     acceptée et la réponse n'a pas de sens.
+  2. `.limite 1/x en 0 avec x > 0` (et `dans ]0;+∞[`) → « Je n'ai pas su lire le point « 0 avec
+     x > 0 » … » : `avec` / `dans` ne sont pas lus par `.limite`, et le message ne le dit pas.
+  3. `tan(x+k) en 0` : le TEXTE de la ligne écrit `k ≠ π:/2+nπ` (`:/` parasite) ; l'affichage est
+     juste.
+
+### Comportements proposés
+
+- **L1 (nominal)** Le registre connaît `.limite` (`limit`) : même lecture de `EXPR en POINT`
+  (côtés, infinis, `en x=1`), même calcul, mêmes valeurs que l'Atelier d'aujourd'hui. L'Atelier
+  appelle ce calcul commun et garde ce qui lui est propre : noms de fonctions et de suites,
+  ensemble choisi, valeurs, étapes, formule affichée. Un test garde que les étapes finissent sur
+  la réponse du registre (R5).
+- **L2 (nominal)** Forme de la réponse du registre → **Q-L1**.
+- **L3 (limite)** « Pas de limite … » et « Je ne sais pas … » : une phrase sans réponse, pas un
+  refus (comme FD2, champ `phrase` du corpus).
+- **L4 (limite)** Paramètre : la condition suit la valeur (`1/k, pour k ≠ 0`), écrite comme les
+  autres conditions du corpus.
+- **L5 (limite)** Décimaux : le registre reçoit et rend le point, l'Atelier affiche la virgule.
+- **L6 (erreur)** Mêmes refus, mêmes messages, venus du registre.
+- **L7** Trouvé 3 corrigé dans cette PR (texte de la condition sans `:/`).
+
+### Questions à David
+
+- **Q-L1** Réponse du registre : la valeur seule (`2`, `+∞`) et l'Atelier garde sa formule autour
+  (`lim x→1 … = 2`), ou la formule entière ? Reco : la valeur seule (comme `.dériver`, qui rend la
+  dérivée et pas `f′(x) = …`) ; le texte de la ligne dit toujours la formule.
+- **Q-L2** `.limite x=2 en 0` : refuser (« On cherche la limite d'une expression, pas d'une
+  équation. ») dans cette PR, ou registre des écarts ? Reco : refuser ici.
+- **Q-L3** `.limite 1/x en 0 avec x > 0` : laisser le refus d'aujourd'hui et l'inscrire au
+  registre des écarts, ou autre chose ? Reco : écart (étendre `avec` est une décision à part).
+
+### Corpus proposé — 28 lignes (à valider)
+
+Valeurs : `(x^2-1)/(x-1) en 1` → `2` · `sin(x)/x en 0` → `1` · `1/x en 0+` → `+\infty` ·
+`1/x en 0-` → `-\infty` · `1/x en +∞` → `0` · `1/x^2 en 0` → `+\infty` · `e^x en -∞` → `0` ·
+`e^x/x en +∞` → `+\infty` · `ln(x) en 0` → `-\infty` · `x*ln(x) en 0` → `0` ·
+`ln(x)/x en +∞` → `0` · `(1+1/x)^x en +∞` → `e` · `(2x^2+1)/(x^2-3) en +∞` → `2` ·
+`x^2-x en +∞` → `+\infty` · `sqrt(x+1)-sqrt(x) en +∞` → `0` · `(1-cos(x))/x^2 en 0` →
+`\frac{1}{2}` · `(x+1)/(x^2-1) en -1` → `-\frac{1}{2}` · `tan(x) en π/2-` → `+\infty` ·
+`x^2+1 en 3` → `10` · `sin(k*x)/x en 0` → `k` · `1/(x^2+k) en 0` → `\frac{1}{k}`, pour `k ≠ 0`.
+
+Phrases : `1/x en 0` → « Pas de limite en 0 : à gauche -∞, à droite +∞. » · `sin(x) en +∞` →
+« Pas de limite en +∞ : l'expression oscille sans se rapprocher d'aucune valeur. » ·
+`sqrt(x) en -1` → « Pas de limite en -1 : l'expression n'est pas définie au voisinage de -1. » ·
+`e^(a*x) en +∞` → « Je ne sais pas calculer cette limite : elle peut dépendre du signe de a. ».
+
+Refus : `.limite 1/x` → « Il manque le point : .limite 1/x en 0, par exemple. » ·
+`1/x en +∞ à droite` → « À l'infini, pas de côté à préciser : .limite 1/x en +∞. » ·
+`a*t en 2` → « Plusieurs lettres (« a », « t ») : écris la variable après « en », par exemple
+« .limite … en t=2 ». ».
