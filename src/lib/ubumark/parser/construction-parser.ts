@@ -63,6 +63,7 @@ import {
 	readLengthText,
 	type DiagonalRectangleCheck,
 	type RuledPolygonCheck,
+	type SegmentSumCheck,
 	type TriangleAngle,
 	type TriangleLength
 } from '../types/construction';
@@ -137,7 +138,8 @@ type NamedKind =
 	| 'segment'
 	| 'mesure_segment'
 	| 'segment_par'
-	| 'arc';
+	| 'arc'
+	| 'segment_somme';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -505,7 +507,12 @@ function readSegmentLength(rest: string, line: number): ConstructionCheck {
 		}
 		ray = rayMatch[2];
 	}
-	const read = readLengthText((onRay ? onRay[1] : match[3]).trim());
+	const lengthText = (onRay ? onRay[1] : match[3]).trim();
+	// Outil n° 83 : des segments à mettre bout à bout (`DE + EF + FD`) à la place d'une longueur
+	if (lengthText.includes('+') || SUM_SIDE_REGEX.test(lengthText)) {
+		return readSegmentSum(point, end, lengthText, ray, line);
+	}
+	const read = readLengthText(lengthText);
 	if (!read) {
 		throw new LineError(`segment ${name} : longueur en cm ou en mm : ${usage}`);
 	}
@@ -526,6 +533,78 @@ function readSegmentLength(rest: string, line: number): ConstructionCheck {
 		...(ray ? { ray } : {}),
 		line
 	};
+}
+
+const SEGMENT_SUM_EXAMPLE = 'segment AB = DE + EF + FD sur [Ax)';
+/** `DE` : un segment à reporter, par ses deux bouts (outil n° 83) */
+const SUM_SIDE_REGEX = /^([A-Z])([A-Z])$/;
+
+/**
+ * `segment AB = DE + EF + FD sur [Ax)` (outil n° 83, chantier `outil-compas-arcs`) : deux
+ * segments au moins, chacun par deux points différents, sans B (le bout à construire) ; la
+ * demi-droite est obligatoire. Le reste (points visibles, place dans la fenêtre) se vérifie
+ * sur la figure (`assertSegmentSum`).
+ */
+function readSegmentSum(
+	point: string,
+	end: string,
+	text: string,
+	ray: string | undefined,
+	line: number
+): ConstructionCheck {
+	const name = `segment ${point}${end}`;
+	const terms = text.split('+').map((term) => term.trim());
+	const sides = terms.map((term) => SUM_SIDE_REGEX.exec(term));
+	if (sides.some((side) => side === null)) {
+		throw new LineError(
+			`${name} : chaque segment s’écrit par ses deux bouts : « ${SEGMENT_SUM_EXAMPLE} »`
+		);
+	}
+	if (terms.length < 2) {
+		throw new LineError(
+			`${name} : au moins deux segments à mettre bout à bout : « ${SEGMENT_SUM_EXAMPLE} »`
+		);
+	}
+	const pairs = sides.map((side): [string, string] => [side?.[1] ?? '', side?.[2] ?? '']);
+	for (const [p, q] of pairs) {
+		if (p === q) throw new LineError(`${name} : ${p}${q} : deux points différents`);
+		if (p === end || q === end) {
+			throw new LineError(
+				`${name} : ${end} est le bout à construire, il n’est pas dans un segment à reporter (${p}${q})`
+			);
+		}
+	}
+	if (!ray) {
+		throw new LineError(
+			`${name} : la somme se reporte sur une demi-droite d’origine ${point} : « ${SEGMENT_SUM_EXAMPLE} »`
+		);
+	}
+	return { kind: 'segment_somme', point, end, sides: pairs, ray, line };
+}
+
+/**
+ * Outil n° 83 : seul dans la figure, papier uni, Report · Segment (ni règle graduée : on
+ * mesurerait au lieu de reporter ; ni compas libre)
+ */
+function segmentSumError(
+	check: SegmentSumCheck,
+	spec: ConstructionSpec,
+	grid: boolean
+): string | null {
+	const name = `segment ${check.point}${check.end}`;
+	if (spec.checks.length > 1) {
+		return `${name} : un segment bout à bout ne se mêle pas à d’autres vérifications`;
+	}
+	const allowed = PLAIN_PAPER_TOOLS.segment_somme ?? [];
+	const other = spec.tools.find((t) => !allowed.includes(t));
+	if (other) return `${name} : outil ${other} hors de la palette (${allowed.join(', ')})`;
+	if (!allowed.every((t) => spec.tools.includes(t))) {
+		return `${name} : les côtés se reportent au Report, puis [${check.point}${check.end}] se trace au segment (outils: ${allowed.join(', ')})`;
+	}
+	if (grid) {
+		return `${name} : les longueurs se reportent au compas sur papier uni (sur quadrillage, on compterait les carreaux) ; retirer « grille: » (ou écrire « grille: non »)`;
+	}
+	return null;
 }
 
 const NAMED_EXAMPLES = {
@@ -675,7 +754,7 @@ function readDiagonalRectangle(
 
 /** Les mots de `verifier:` (le segment à mesurer s'écrit `mesure AB`) */
 const AUTHOR_CHECK_WORDS = CONSTRUCTION_CHECK_KINDS.filter(
-	(kind) => kind !== 'mesure_segment' && kind !== 'segment_par'
+	(kind) => kind !== 'mesure_segment' && kind !== 'segment_par' && kind !== 'segment_somme'
 );
 
 /** `segment [AC]` (outil n° 45) : deux points nommés, différents */
@@ -910,6 +989,8 @@ function coherenceError(
 	if (isRuledPolygonCheck(check)) return ruledPolygonError(check, spec, grid);
 	// … et au rectangle sans équerre (chantier `rectangle-sans-equerre`)
 	if (isDiagonalRectangleCheck(check)) return diagonalRectangleError(check, spec, grid);
+	// Outil n° 83 : reports bout à bout, ses propres règles (palette, papier uni)
+	if (check.kind === 'segment_somme') return segmentSumError(check, spec, grid);
 	// … et à mesurer un segment (n° 26)
 	if (
 		check.kind !== 'segment' &&
@@ -1150,6 +1231,7 @@ function coherenceError(
 				c.kind !== 'angle' &&
 				c.kind !== 'mesure' &&
 				c.kind !== 'segment' &&
+				c.kind !== 'segment_somme' &&
 				c.kind !== 'mesure_segment'
 		);
 		if (check.kind !== 'droite_par' && segmentChecks[0] !== check) {
@@ -1299,6 +1381,7 @@ export function readConstructionHeader(
 			kind === 'angle' ||
 			kind === 'mesure' ||
 			kind === 'segment' ||
+			kind === 'segment_somme' ||
 			kind === 'mesure_segment';
 		const first = spec.checks[0];
 		// Cercle de centre donné (n° 19) : le compas (et le Report), sur papier uni comme sur quadrillage

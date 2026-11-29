@@ -69,7 +69,10 @@ export const PLAIN_PAPER_TOOLS: Partial<Record<ConstructionCheckKind, Constructi
 	// Chantier `regle-graduee` (ADR 0036) : segment de longueur donnée, papier uni seulement
 	segment: ['regle', 'segment'],
 	// N° 26 (`amelioration`) : mesurer un segment, la règle graduée seule
-	mesure_segment: ['regle']
+	mesure_segment: ['regle'],
+	// Outil n° 83 (`outil-compas-arcs`) : reports bout à bout, papier uni seulement ; ni règle
+	// graduée (on mesurerait au lieu de reporter), ni compas libre
+	segment_somme: ['report', 'segment']
 };
 
 /** `bissectrice(A, O, B)` : trois points nommés, le sommet au milieu (lot 9, § 25) */
@@ -219,7 +222,8 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'segment',
 	'mesure_segment',
 	'segment_par',
-	'arc'
+	'arc',
+	'segment_somme'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -554,6 +558,32 @@ export interface ArcCheck {
 	line: number;
 }
 
+/**
+ * `segment AB = DE + EF + FD sur [Ax)` (outil n° 83, chantier `outil-compas-arcs`, phase 0
+ * validée par David le 2026-11-29) : l'élève reporte au Report les segments `sides` à la
+ * suite sur la demi-droite [Ax) (`ray`), puis trace [AB]. Juste : B construit et AB = la
+ * somme des longueurs, dans n'importe quel ordre. Deux segments au moins, chacun par deux
+ * points de la figure ; seul dans la figure, papier uni, Report · Segment. Un genre à part
+ * de `SegmentLengthCheck` : celui-là est lié à la règle graduée (longueur en mm, palette,
+ * figure composée), aucune de ses branches ne vaut ici.
+ */
+export interface SegmentSumCheck {
+	kind: 'segment_somme';
+	point: string;
+	end: string;
+	sides: [string, string][];
+	ray: string;
+	line: number;
+}
+
+/** L'écriture d'un segment bout à bout dans les messages : `segment AB = DE + EF + FD sur [Ax)` */
+export function segmentSumText(
+	check: Pick<SegmentSumCheck, 'point' | 'end' | 'sides' | 'ray'>
+): string {
+	const sum = check.sides.map((side) => side.join('')).join(' + ');
+	return `segment ${check.point}${check.end} = ${sum} sur [${check.point}${check.ray})`;
+}
+
 /** L'écriture d'un arc dans les messages à l'auteur : `arc(A, O, B)` */
 export function arcText(points: readonly [string, string, string]): string {
 	return `arc(${points.join(', ')})`;
@@ -573,6 +603,7 @@ export type ConstructionCheck =
 	| AngleCheck
 	| MeasureCheck
 	| SegmentLengthCheck
+	| SegmentSumCheck
 	| SegmentMeasureCheck;
 
 /** L'outil avec lequel se trace chaque vérification */
@@ -592,7 +623,9 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	segment: 'regle',
 	mesure_segment: 'regle',
 	segment_par: 'segment',
-	arc: 'compas'
+	arc: 'compas',
+	// Le segment est exigé aussi (cohérence du parseur) ; le Report est l'outil de départ
+	segment_somme: 'report'
 };
 
 /**
