@@ -1,8 +1,8 @@
 # 0047 — Familles périodiques : une forme commune au domaine et au solveur
 
-- **Statut** : proposée — à valider par David avant tout code (chantier `familles-periodiques`,
-  journal [`docs/wip/familles-periodiques-progress.md`](../wip/familles-periodiques-progress.md))
-- **Date** : 2026-11-29
+- **Statut** : acceptée — chantier `familles-periodiques`,
+  journal [`docs/wip/familles-periodiques-progress.md`](../wip/familles-periodiques-progress.md)
+- **Date** : 2026-11-29 · **Décidée par** : David (« je te suis »)
 - Écarts visés : L117, V138 (domaine), V143, V144 (solveur).
 
 ## Contexte
