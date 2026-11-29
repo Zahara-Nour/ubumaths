@@ -113,7 +113,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Volumes                            | 6M3   | 3         | publiée (2026-11-29) | `idees-6e-volumes`          |
 | Durées                             | 6M4   | 11        | publiée (2026-11-27) | `idees-6e-durees`           |
 | Géométrie de base                  | 6G0   | 10        | libre                |                             |
-| Distances                          | 6G1   | 6         | prise (2026-11-29)   | `idees-6e-distances`        |
+| Distances                          | 6G1   | 6         | publiée (2026-11-29) | `idees-6e-distances`        |
 | Cercles et disques                 | 6G2   | 9         | publiée (2026-11-29) | `idees-6e-cercles`          |
 | Médiatrices                        | 6G3   | 5         | libre                |                             |
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
@@ -160,11 +160,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                              | Session              | Depuis     | Idées laissées par d'autres sessions |
-| ----------------------------------------------------- | -------------------- | ---------- | ------------------------------------ |
-| f06e45e8 Construire un triangle                       | `idees-6e-distances` | 2026-11-29 |                                      |
-| 5f2c283f Nommer une figure : du triangle à l'hexagone | `idees-6e-distances` | 2026-11-29 |                                      |
-| f521ccf8 Les axes de symétrie des figures usuelles    | `idees-6e-distances` | 2026-11-29 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 
