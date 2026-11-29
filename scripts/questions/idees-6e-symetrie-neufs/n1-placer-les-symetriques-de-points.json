@@ -1,0 +1,550 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Placer les symétriques de points",
+	"description": "Placer les symétriques de points par rapport à une droite : sur quadrillage (axe horizontal, vertical ou sur une diagonale, figure à compléter pour qu'elle ait un axe de symétrie), puis sur papier uni au compas, à l'équerre ou avec les deux ; pièges : le point décalé le long de l'axe, la distance mal comptée, l'axe oblique pris pour un axe vertical, le point placé à l'œil",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Place les points $A'$, $B'$ et $C'$, symétriques des points $A$, $B$ et $C$ par rapport à la droite $d$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 10\ngrille: 1\noutils: point\nverifier: point A' = symetrie(A, axe=d)\nverifier: point B' = symetrie(B, axe=d)\nverifier: point C' = symetrie(C, axe=d)\n---\nm = point({{eval:6*(1-o)}}, {{eval:5*o}}, visible=faux)\nq = point({{eval:6*(1-o)+12*o}}, {{eval:10*(1-o)+5*o}}, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte({{eval:6.4*(1-o)+11.6*o}}, {{eval:9.6*(1-o)+5.4*o}}, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point({{eval:(1-o)*(6-a)+o*ta}}, {{eval:(1-o)*ta+o*(5-a)}}, etiquette=\"haut\")\nB = point({{eval:(1-o)*(6+b)+o*tb}}, {{eval:(1-o)*tb+o*(5+b)}}, etiquette=\"haut\")\nC = point({{eval:(1-o)*(6-c)+o*tc}}, {{eval:(1-o)*tc+o*(5-c)}}, etiquette=\"haut\")\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "ta",
+					"expression": "1..9"
+				},
+				{
+					"name": "tb",
+					"expression": "1..9"
+				},
+				{
+					"name": "tc",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"abs(a-c) + abs(ta-tc) > 0",
+				"abs(a-b) + abs(ta-tb) > 0",
+				"abs(c-b) + abs(tc-tb) > 0"
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**Le symétrique d'un point** est de l'autre côté de $d$, sur la perpendiculaire à $d$ qui passe par ce point, **à la même distance** de $d$.",
+					"On compte les carreaux entre le point et $d$, {{if:o==0|à l'horizontale|à la verticale}}, et on en compte autant de l'autre côté : $A$ est à ${{a}}$ carreau{{if:a==1||x}} de $d$, $\\textcolor{{{color:primary.0}}}{A'}$ aussi, sur la même ligne du quadrillage. De même pour $B$ et $C$."
+				]
+			},
+			"hint": "Compte les carreaux entre chaque point et la droite $d$, puis reporte-les de l'autre côté, sur la même ligne du quadrillage."
+		},
+		{
+			"statement": "Place les points $A'$, $B'$ et $C'$, symétriques des points $A$, $B$ et $C$ par rapport à la droite $d$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 10\ngrille: 1\noutils: point\nverifier: point A' = symetrie(A, axe=d)\nverifier: point B' = symetrie(B, axe=d)\nverifier: point C' = symetrie(C, axe=d)\n---\nm = point(0, {{eval:10*o}}, visible=faux)\nq = point(10, {{eval:10*(1-o)}}, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte({{eval:9.2*(1-o)+0.8*o}}, 9.6, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point({{xa}}, {{ya}}, etiquette=\"droite\")\nB = point({{xb}}, {{yb}}, etiquette=\"droite\")\nC = point({{xc}}, {{yc}}, etiquette=\"droite\")\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "xa",
+					"expression": "1..9"
+				},
+				{
+					"name": "ya",
+					"expression": "1..9"
+				},
+				{
+					"name": "xb",
+					"expression": "1..9"
+				},
+				{
+					"name": "yb",
+					"expression": "1..9"
+				},
+				{
+					"name": "xc",
+					"expression": "1..9"
+				},
+				{
+					"name": "yc",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"(1-o)*abs(xa-ya) + o*abs(xa+ya-10) > 0",
+				"(1-o)*abs(xb-yb) + o*abs(xb+yb-10) > 0",
+				"(1-o)*abs(xc-yc) + o*abs(xc+yc-10) > 0",
+				"abs(xa-xb) + abs(ya-yb) > 0",
+				"abs(((1-o)*ya+o*(10-ya))-xb) + abs(((1-o)*xa+o*(10-xa))-yb) > 0",
+				"abs(xa-xc) + abs(ya-yc) > 0",
+				"abs(((1-o)*ya+o*(10-ya))-xc) + abs(((1-o)*xa+o*(10-xa))-yc) > 0",
+				"abs(xb-xc) + abs(yb-yc) > 0",
+				"abs(((1-o)*yb+o*(10-yb))-xc) + abs(((1-o)*xb+o*(10-xb))-yc) > 0"
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**$d$ suit les diagonales des carreaux** : la perpendiculaire à $d$ qui passe par un point suit l'autre diagonale des carreaux.",
+					"On compte les diagonales de carreau entre le point et $d$, puis autant de l'autre côté : c'est son symétrique. De même pour les trois points $\\textcolor{{{color:primary.0}}}{A'}$, $\\textcolor{{{color:primary.0}}}{B'}$ et $\\textcolor{{{color:primary.0}}}{C'}$."
+				]
+			},
+			"hint": "Ici, la perpendiculaire à $d$ suit l'autre diagonale des carreaux : avance en diagonale, carreau par carreau."
+		},
+		{
+			"statement": "Place les points $A'$ et $B'$, symétriques des points $A$ et $B$ par rapport à la droite $d$, avec le **compas**. Les perpendiculaires à $d$ qui passent par $A$ et par $B$ sont déjà tracées.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\noutils: compas, point\nverifier: point A' = symetrie(A, axe=d)\nverifier: point B' = symetrie(B, axe=d)\n---\n{{if:k==1|m = point(1, 0.5, visible=faux)\nq = point(11, 8, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(10.3, 7.9, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2.5, 5, etiquette=\"gauche\")\nB = point(6, 7, etiquette=\"haut\")\nperpendiculaire(A, d, trait=\"pointilles\", couleur=\"gris\")\nperpendiculaire(B, d, trait=\"pointilles\", couleur=\"gris\")|{{if:k==2|m = point(1, 8, visible=faux)\nq = point(11, 3, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(10.6, 3.6, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(4.5, 2.5, etiquette=\"gauche\")\nB = point(7, 2, etiquette=\"bas\")\nperpendiculaire(A, d, trait=\"pointilles\", couleur=\"gris\")\nperpendiculaire(B, d, trait=\"pointilles\", couleur=\"gris\")|m = point(3, 0.5, visible=faux)\nq = point(9, 8.5, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(8.3, 8.4, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2, 5, etiquette=\"gauche\")\nB = point(4.5, 7.5, etiquette=\"haut\")\nperpendiculaire(A, d, trait=\"pointilles\", couleur=\"gris\")\nperpendiculaire(B, d, trait=\"pointilles\", couleur=\"gris\")}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**$A'$ est sur la perpendiculaire à $d$ qui passe par $A$**, de l'autre côté de $d$, à la même distance de $d$.",
+					"On pique le compas là où cette perpendiculaire coupe $d$, on l'ouvre jusqu'à $A$, et le cercle recoupe la perpendiculaire en $\\textcolor{{{color:primary.0}}}{A'}$. De même pour $\\textcolor{{{color:primary.0}}}{B'}$."
+				]
+			},
+			"hint": "Pique le compas sur $d$, au bon endroit, pour que les deux points soient à la même distance de $d$."
+		},
+		{
+			"statement": "Place les points $A'$ et $B'$, symétriques des points $A$ et $B$ par rapport à la droite $d$, avec l'**équerre**. Les cercles tracés en pointillés ont leur centre sur $d$ ; l'un passe par $A$, l'autre par $B$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\noutils: equerre, point\nverifier: point A' = symetrie(A, axe=d)\nverifier: point B' = symetrie(B, axe=d)\n---\n{{if:k==1|m = point(1, 0.5, visible=faux)\nq = point(11, 8, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(10.3, 7.9, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2.5, 5, etiquette=\"gauche\")\nB = point(6, 7, etiquette=\"haut\")\no0 = point(5.72, 4.04, visible=faux)\ncercle(o0, passant=A, trait=\"pointilles\", couleur=\"gris\")\no1 = point(8.92, 6.44, visible=faux)\ncercle(o1, passant=B, trait=\"pointilles\", couleur=\"gris\")|{{if:k==2|m = point(1, 8, visible=faux)\nq = point(11, 3, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(10.6, 3.6, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(4.5, 2.5, etiquette=\"gauche\")\nB = point(7, 2, etiquette=\"bas\")\no0 = point(7.788854382, 4.605572809, visible=faux)\ncercle(o0, passant=A, trait=\"pointilles\", couleur=\"gris\")\no1 = point(9.988854382, 3.505572809, visible=faux)\ncercle(o1, passant=B, trait=\"pointilles\", couleur=\"gris\")|m = point(3, 0.5, visible=faux)\nq = point(9, 8.5, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(8.3, 8.4, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2, 5, etiquette=\"gauche\")\nB = point(4.5, 7.5, etiquette=\"haut\")\no0 = point(6, 4.5, visible=faux)\ncercle(o0, passant=A, trait=\"pointilles\", couleur=\"gris\")\no1 = point(8.1, 7.3, visible=faux)\ncercle(o1, passant=B, trait=\"pointilles\", couleur=\"gris\")}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**Un cercle dont le centre est sur $d$ est son propre symétrique** : s'il passe par $A$, il passe aussi par $A'$.",
+					"L'équerre trace la perpendiculaire à $d$ qui passe par $A$ ; elle recoupe le cercle en $\\textcolor{{{color:primary.0}}}{A'}$. De même pour $\\textcolor{{{color:primary.0}}}{B'}$."
+				]
+			},
+			"hint": "Le symétrique de $A$ est à la fois sur ce cercle et sur la perpendiculaire à $d$ qui passe par $A$."
+		},
+		{
+			"statement": "Place les points $A'$ et $B'$, symétriques des points $A$ et $B$ par rapport à la droite $d$, avec l'**équerre** et le **compas**.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\noutils: equerre, compas, point\nverifier: point A' = symetrie(A, axe=d)\nverifier: point B' = symetrie(B, axe=d)\n---\n{{if:k==1|m = point(1, 0.5, visible=faux)\nq = point(11, 8, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(10.3, 7.9, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2.5, 5, etiquette=\"gauche\")\nB = point(6, 7, etiquette=\"haut\")|{{if:k==2|m = point(1, 8, visible=faux)\nq = point(11, 3, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(10.6, 3.6, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(4.5, 2.5, etiquette=\"gauche\")\nB = point(7, 2, etiquette=\"bas\")|m = point(3, 0.5, visible=faux)\nq = point(9, 8.5, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(8.3, 8.4, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2, 5, etiquette=\"gauche\")\nB = point(4.5, 7.5, etiquette=\"haut\")}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**L'équerre** trace la perpendiculaire à $d$ qui passe par $A$ ; elle coupe $d$ en un point $H$.",
+					"**Le compas**, piqué en $H$ et ouvert jusqu'à $A$, reporte la même distance de l'autre côté de $d$, sur la perpendiculaire : c'est $\\textcolor{{{color:primary.0}}}{A'}$. De même pour $\\textcolor{{{color:primary.0}}}{B'}$."
+				]
+			},
+			"hint": "Deux conditions : sur la perpendiculaire à $d$ qui passe par le point, et à la même distance de $d$. Quel instrument donne chacune ?"
+		},
+		{
+			"statement": "Place les points qui manquent pour que la droite $d$ soit un **axe de symétrie** de cette figure : chaque point doit avoir son symétrique par rapport à $d$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 10\ngrille: 1\noutils: point\nverifier: point D' = symetrie(D, axe=d)\nverifier: point E' = symetrie(E, axe=d)\nverifier: point F' = symetrie(F, axe=d)\n---\n{{if:k==1|m = point(6, 0, visible=faux)\nq = point(6, 10, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(6.4, 9.6, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(3, 8, etiquette=\"haut\")\nB = point(9, 8, etiquette=\"haut\")\nC = point(6, 5, etiquette=\"haut\")\nD = point(4, 3, etiquette=\"haut\")\nE = point(10, 2, etiquette=\"haut\")\nF = point(1, 6, etiquette=\"haut\")|{{if:k==2|m = point(0, 5, visible=faux)\nq = point(12, 5, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(11.6, 5.4, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2, 7, etiquette=\"haut\")\nB = point(2, 3, etiquette=\"haut\")\nC = point(6, 5, etiquette=\"haut\")\nD = point(4, 8, etiquette=\"haut\")\nE = point(9, 1, etiquette=\"haut\")\nF = point(11, 6, etiquette=\"haut\")|m = point(0, 0, visible=faux)\nq = point(10, 10, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(9.2, 9.6, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(2, 7, etiquette=\"haut\")\nB = point(7, 2, etiquette=\"haut\")\nC = point(5, 5, etiquette=\"haut\")\nD = point(1, 4, etiquette=\"haut\")\nE = point(8, 10, etiquette=\"haut\")\nF = point(3, 8, etiquette=\"haut\")}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**Un point et son symétrique** : de part et d'autre de $d$, sur une perpendiculaire à $d$, à la même distance de $d$. On cherche, pour chaque point, si son symétrique est déjà là.",
+					"{{if:k==1|$A$ et $B$ sont symétriques ; $C$ est sur $d$, il est son propre symétrique. Il manque $\\textcolor{{{color:primary.0}}}{\\text{les symétriques de D, E et F}}$.|{{if:k==2|$A$ et $B$ sont symétriques ; $C$ est sur $d$, il est son propre symétrique. Il manque $\\textcolor{{{color:primary.0}}}{\\text{les symétriques de D, E et F}}$.|$A$ et $B$ sont symétriques ; $C$ est sur $d$, il est son propre symétrique. Il manque $\\textcolor{{{color:primary.0}}}{\\text{les symétriques de D, E et F}}$.}}}}"
+				]
+			},
+			"hint": "Pour chaque point, cherche son symétrique de l'autre côté de $d$ : s'il n'y est pas, place-le. Un point posé sur $d$ est son propre symétrique."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(a) axe vertical : trois points justes",
+			"variationIndex": 0,
+			"variables": {
+				"o": "0",
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"ta": "3",
+				"tb": "7",
+				"tc": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["point(8;3)|point(3;7)|point(10;6)"]
+		},
+		{
+			"description": "(a) axe horizontal : trois points justes",
+			"variationIndex": 0,
+			"variables": {
+				"o": "1",
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"ta": "2",
+				"tb": "8",
+				"tc": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["point(2;6)|point(8;3)|point(5;8)"]
+		},
+		{
+			"description": "(a) erreur : A' décalé le long de l'axe",
+			"variationIndex": 0,
+			"variables": {
+				"o": "0",
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"ta": "3",
+				"tb": "7",
+				"tc": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(8;4)|point(3;7)|point(10;6)"]
+		},
+		{
+			"description": "(a) erreur : A' un carreau trop près de l'axe",
+			"variationIndex": 0,
+			"variables": {
+				"o": "0",
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"ta": "3",
+				"tb": "7",
+				"tc": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(7;3)|point(3;7)|point(10;6)"]
+		},
+		{
+			"description": "(a) erreur : C' oublié",
+			"variationIndex": 0,
+			"variables": {
+				"o": "0",
+				"a": "2",
+				"b": "3",
+				"c": "4",
+				"ta": "3",
+				"tb": "7",
+				"tc": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(8;3)|point(3;7)"]
+		},
+		{
+			"description": "(b) axe y = x : trois points justes",
+			"variationIndex": 1,
+			"variables": {
+				"o": "0",
+				"xa": "2",
+				"ya": "6",
+				"xb": "7",
+				"yb": "3",
+				"xc": "4",
+				"yc": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["point(6;2)|point(3;7)|point(8;4)"]
+		},
+		{
+			"description": "(b) axe descendant : trois points justes",
+			"variationIndex": 1,
+			"variables": {
+				"o": "1",
+				"xa": "2",
+				"ya": "3",
+				"xb": "6",
+				"yb": "7",
+				"xc": "1",
+				"yc": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["point(7;8)|point(3;4)|point(4;9)"]
+		},
+		{
+			"description": "(b) erreur : symétrique par une droite verticale (axe oblique pris pour vertical)",
+			"variationIndex": 1,
+			"variables": {
+				"o": "0",
+				"xa": "2",
+				"ya": "6",
+				"xb": "7",
+				"yb": "3",
+				"xc": "4",
+				"yc": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(8;6)|point(3;3)|point(6;8)"]
+		},
+		{
+			"description": "(b) erreur : A' compté à l'horizontale",
+			"variationIndex": 1,
+			"variables": {
+				"o": "0",
+				"xa": "2",
+				"ya": "6",
+				"xb": "7",
+				"yb": "3",
+				"xc": "4",
+				"yc": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(10;6)|point(3;7)|point(8;4)"]
+		},
+		{
+			"description": "(c) cas 1 : compas piqué au pied, points justes",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(4.12;2.84;2.5;5)|point(5.74;0.68)|cercle(7.32;5.24;6;7)|point(8.64;3.48)"]
+		},
+		{
+			"description": "(c) cas 2 : compas piqué au pied, points justes",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(6;5.5;4.5;2.5)|point(7.5;8.5)|cercle(8.2;4.4;7;2)|point(9.4;6.8)"]
+		},
+		{
+			"description": "(c) cas 3 : compas piqué au pied, points justes",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(4.8;2.9;2;5)|point(7.6;0.8)|cercle(6.9;5.7;4.5;7.5)|point(9.3;3.9)"]
+		},
+		{
+			"description": "(c) erreur : points posés sans compas (à l'œil)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(5.74;0.68)|point(8.64;3.48)"]
+		},
+		{
+			"description": "(c) erreur : cercles tracés, points oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["cercle(6;5.5;4.5;2.5)|cercle(8.2;4.4;7;2)"]
+		},
+		{
+			"description": "(d) cas 1 : perpendiculaires à l'équerre, points justes",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["droite(2.5;5;-5;15)|point(5.74;0.68)|droite(6;7;-1.5;17)|point(8.64;3.48)"]
+		},
+		{
+			"description": "(d) cas 2 : perpendiculaires à l'équerre, points justes",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["droite(4.5;2.5;9.5;12.5)|point(7.5;8.5)|droite(7;2;12;12)|point(9.4;6.8)"]
+		},
+		{
+			"description": "(d) cas 3 : perpendiculaires à l'équerre, points justes",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["droite(2;5;-6;11)|point(7.6;0.8)|droite(4.5;7.5;-3.5;13.5)|point(9.3;3.9)"]
+		},
+		{
+			"description": "(d) erreur : points posés sans l'équerre (à l'œil)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(5.74;0.68)|point(8.64;3.48)"]
+		},
+		{
+			"description": "(e) cas 1 : équerre puis compas, points justes",
+			"variationIndex": 4,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(2.5;5;-5;15)|cercle(4.12;2.84;2.5;5)|point(5.74;0.68)|droite(6;7;-1.5;17)|cercle(7.32;5.24;6;7)|point(8.64;3.48)"
+			]
+		},
+		{
+			"description": "(e) cas 2 : équerre puis compas, points justes",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(4.5;2.5;9.5;12.5)|cercle(6;5.5;4.5;2.5)|point(7.5;8.5)|droite(7;2;12;12)|cercle(8.2;4.4;7;2)|point(9.4;6.8)"
+			]
+		},
+		{
+			"description": "(e) cas 3 : équerre puis compas, points justes",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(2;5;-6;11)|cercle(4.8;2.9;2;5)|point(7.6;0.8)|droite(4.5;7.5;-3.5;13.5)|cercle(6.9;5.7;4.5;7.5)|point(9.3;3.9)"
+			]
+		},
+		{
+			"description": "(e) erreur : perpendiculaires seules, points posés à l'œil au bon endroit",
+			"variationIndex": 4,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2.5;5;-5;15)|point(5.74;0.68)|droite(6;7;-1.5;17)|point(8.64;3.48)"]
+		},
+		{
+			"description": "(e) erreur : points posés sans instrument",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(7.5;8.5)|point(9.4;6.8)"]
+		},
+		{
+			"description": "(f) axe vertical : trois points justes",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["point(8;3)|point(2;2)|point(11;6)"]
+		},
+		{
+			"description": "(f) axe horizontal : trois points justes",
+			"variationIndex": 5,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["point(4;2)|point(9;9)|point(11;4)"]
+		},
+		{
+			"description": "(f) axe sur une diagonale : trois points justes",
+			"variationIndex": 5,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["point(4;1)|point(10;8)|point(8;3)"]
+		},
+		{
+			"description": "(f) erreur : un point oublié",
+			"variationIndex": 5,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(4;2)|point(9;9)"]
+		},
+		{
+			"description": "(f) erreur : un point en trop, à côté de C",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["point(8;3)|point(2;2)|point(11;6)|point(7;5)"]
+		}
+	]
+}

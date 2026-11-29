@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Nommer l'image d'une figure par une symétrie axiale",
+	"description": "Associer un segment, une droite, une demi-droite, un angle ou un triangle à son symétrique par rapport à une droite, les images étant nommées par d'autres lettres ; pièges : crochets et parenthèses, ordre des lettres d'une demi-droite, sommet d'un angle",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Les points {{if:k==1|$G$, $E$ et $F$|$F$, $G$ et $E$}} sont les symétriques des points $A$, $B$ et $C$ par rapport à la droite $d$.\n\n{{if:k==1|```figure\nfenetre: -5 ; 5 ; -3.5 ; 4.2\ndescription: Une droite d verticale ; à gauche les points A, B, C, à droite leurs symétriques, nommés par d'autres lettres.\n---\nm = point(0, -4, visible=faux)\nq = point(0, 4, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(0.35, 3.7, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(-4, 3, etiquette=\"haut-gauche\")\nB = point(-1.5, 1, etiquette=\"haut\")\nC = point(-3, -2, etiquette=\"bas-gauche\")\nG = point(4, 3, etiquette=\"haut-droite\")\nE = point(1.5, 1, etiquette=\"haut\")\nF = point(3, -2, etiquette=\"bas-droite\")\n```|```figure\nfenetre: -5 ; 5 ; -3.5 ; 4.2\ndescription: Une droite d verticale ; à gauche les points A, B, C, à droite leurs symétriques, nommés par d'autres lettres.\n---\nm = point(0, -4, visible=faux)\nq = point(0, 4, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(0.35, 3.7, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(-4, 3, etiquette=\"haut-gauche\")\nB = point(-1.5, 1, etiquette=\"haut\")\nC = point(-3, -2, etiquette=\"bas-gauche\")\nF = point(4, 3, etiquette=\"haut-droite\")\nG = point(1.5, 1, etiquette=\"haut\")\nE = point(3, -2, etiquette=\"bas-droite\")\n```}}\n\nRelie chaque segment et chaque droite à son symétrique. Une étiquette ne sert pas.\n\n````associer\n- $[AB]$ -> {{if:k==1|$[GE]$|$[FG]$}}\n- $(AB)$ -> {{if:k==1|$(GE)$|$(FG)$}}\n- $(BC)$ -> {{if:k==1|$(EF)$|$(GE)$}}\n- $[AC]$ -> {{if:k==1|$[GF]$|$[FE]$}}\n- -> {{if:k==1|$[EF]$|$[GE]$}}\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**Le symétrique d'un segment est un segment, celui d'une droite est une droite** : on garde les crochets ou les parenthèses, et on remplace chaque point par son symétrique.",
+					"{{if:k==1|$[AB]$ a pour symétrique $[GE]$, $(AB)$ la droite $(GE)$, $(BC)$ la droite $(EF)$, $[AC]$ le segment $[GF]$. Le segment $[EF]$ ne sert pas : on demandait la droite $(BC)$.|$[AB]$ a pour symétrique $[FG]$, $(AB)$ la droite $(FG)$, $(BC)$ la droite $(GE)$, $[AC]$ le segment $[FE]$. Le segment $[GE]$ ne sert pas : on demandait la droite $(BC)$.}}"
+				]
+			},
+			"hint": "Remplace chaque point par son symétrique, sans changer les crochets ni les parenthèses."
+		},
+		{
+			"statement": "Les points {{if:k==1|$G$, $E$ et $F$|$F$, $G$ et $E$}} sont les symétriques des points $A$, $B$ et $C$ par rapport à la droite $d$.\n\n{{if:k==1|```figure\nfenetre: -5 ; 5 ; -3.5 ; 4.2\ndescription: Une droite d verticale ; à gauche les points A, B, C, à droite leurs symétriques, nommés par d'autres lettres.\n---\nm = point(0, -4, visible=faux)\nq = point(0, 4, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(0.35, 3.7, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(-4, 3, etiquette=\"haut-gauche\")\nB = point(-1.5, 1, etiquette=\"haut\")\nC = point(-3, -2, etiquette=\"bas-gauche\")\nG = point(4, 3, etiquette=\"haut-droite\")\nE = point(1.5, 1, etiquette=\"haut\")\nF = point(3, -2, etiquette=\"bas-droite\")\n```|```figure\nfenetre: -5 ; 5 ; -3.5 ; 4.2\ndescription: Une droite d verticale ; à gauche les points A, B, C, à droite leurs symétriques, nommés par d'autres lettres.\n---\nm = point(0, -4, visible=faux)\nq = point(0, 4, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(0.35, 3.7, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(-4, 3, etiquette=\"haut-gauche\")\nB = point(-1.5, 1, etiquette=\"haut\")\nC = point(-3, -2, etiquette=\"bas-gauche\")\nF = point(4, 3, etiquette=\"haut-droite\")\nG = point(1.5, 1, etiquette=\"haut\")\nE = point(3, -2, etiquette=\"bas-droite\")\n```}}\n\nRelie chaque demi-droite et l'angle à son symétrique. Une étiquette ne sert pas.\n\n````associer\n- $[AB)$ -> {{if:k==1|$[GE)$|$[FG)$}}\n- $[BA)$ -> {{if:k==1|$[EG)$|$[GF)$}}\n- $[BC)$ -> {{if:k==1|$[EF)$|$[GE)$}}\n- $\\widehat{ABC}$ -> {{if:k==1|$\\widehat{GEF}$|$\\widehat{FGE}$}}\n- -> {{if:k==1|$[FE)$|$[EG)$}}\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**Pour une demi-droite, l'ordre compte** : $[AB)$ part de $A$ ; son symétrique part du symétrique de $A$. Pour un angle, la lettre du milieu est le sommet.",
+					"{{if:k==1|$[AB)$ → $[GE)$, $[BA)$ → $[EG)$, $[BC)$ → $[EF)$, $\\widehat{ABC}$ → $\\widehat{GEF}$ (sommet $E$). La demi-droite $[FE)$ part de $F$ : elle ne sert pas.|$[AB)$ → $[FG)$, $[BA)$ → $[GF)$, $[BC)$ → $[GE)$, $\\widehat{ABC}$ → $\\widehat{FGE}$ (sommet $G$). La demi-droite $[EG)$ part de $E$ : elle ne sert pas.}}"
+				]
+			},
+			"hint": "Une demi-droite part du point écrit à côté du crochet : par quel point part son symétrique ?"
+		},
+		{
+			"statement": "Les points {{if:k==1|$G$, $E$ et $F$|$F$, $G$ et $E$}} sont les symétriques des points $A$, $B$ et $C$ par rapport à la droite $d$.\n\n{{if:k==1|```figure\nfenetre: -5 ; 5 ; -3.5 ; 4.2\ndescription: Une droite d verticale ; à gauche les points A, B, C, à droite leurs symétriques, nommés par d'autres lettres.\n---\nm = point(0, -4, visible=faux)\nq = point(0, 4, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(0.35, 3.7, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(-4, 3, etiquette=\"haut-gauche\")\nB = point(-1.5, 1, etiquette=\"haut\")\nC = point(-3, -2, etiquette=\"bas-gauche\")\nG = point(4, 3, etiquette=\"haut-droite\")\nE = point(1.5, 1, etiquette=\"haut\")\nF = point(3, -2, etiquette=\"bas-droite\")\n```|```figure\nfenetre: -5 ; 5 ; -3.5 ; 4.2\ndescription: Une droite d verticale ; à gauche les points A, B, C, à droite leurs symétriques, nommés par d'autres lettres.\n---\nm = point(0, -4, visible=faux)\nq = point(0, 4, visible=faux)\nd = droite(m, q, trait=\"tirets\", couleur=\"rouge\")\ntexte(0.35, 3.7, \"d\", dx=0, dy=0, ancre=\"centre\")\nA = point(-4, 3, etiquette=\"haut-gauche\")\nB = point(-1.5, 1, etiquette=\"haut\")\nC = point(-3, -2, etiquette=\"bas-gauche\")\nF = point(4, 3, etiquette=\"haut-droite\")\nG = point(1.5, 1, etiquette=\"haut\")\nE = point(3, -2, etiquette=\"bas-droite\")\n```}}\n\nRelie le triangle et chaque angle à son symétrique. Une étiquette ne sert pas.\n\n````associer\n- le triangle $ABC$ -> {{if:k==1|le triangle $GEF$|le triangle $FGE$}}\n- $\\widehat{BAC}$ -> {{if:k==1|$\\widehat{EGF}$|$\\widehat{GFE}$}}\n- $\\widehat{ACB}$ -> {{if:k==1|$\\widehat{GFE}$|$\\widehat{FEG}$}}\n- -> {{if:k==1|$\\widehat{GEF}$|$\\widehat{FGE}$}}\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**Le symétrique d'un angle a pour sommet le symétrique du sommet** : la lettre du milieu.",
+					"{{if:k==1|Le triangle $ABC$ a pour symétrique le triangle $GEF$ ; $\\widehat{BAC}$ (sommet $A$) → $\\widehat{EGF}$ (sommet $G$) ; $\\widehat{ACB}$ (sommet $C$) → $\\widehat{GFE}$ (sommet $F$).|Le triangle $ABC$ a pour symétrique le triangle $FGE$ ; $\\widehat{BAC}$ (sommet $A$) → $\\widehat{GFE}$ (sommet $F$) ; $\\widehat{ACB}$ (sommet $C$) → $\\widehat{FEG}$ (sommet $E$).}}"
+				]
+			},
+			"hint": "Commence par le sommet de chaque angle : de quel point est-il le symétrique ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(a) k = 1 : segments et droites",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4", "0", "1", "2"]
+		},
+		{
+			"description": "(b) k = 1 : demi-droites et angle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4", "0", "1", "2"]
+		},
+		{
+			"description": "(c) k = 1 : triangle et angles",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "0", "1"]
+		},
+		{
+			"description": "(a) k = 2 : segments et droites",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4", "0", "1", "2"]
+		},
+		{
+			"description": "(b) k = 2 : demi-droites et angle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4", "0", "1", "2"]
+		},
+		{
+			"description": "(c) k = 2 : triangle et angles",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "0", "1"]
+		},
+		{
+			"description": "(a) erreur : segment et droite échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "4", "1", "2"]
+		},
+		{
+			"description": "(a) erreur : le segment [EF] pour la droite (BC)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4", "0", "3", "2"]
+		},
+		{
+			"description": "(b) erreur : ordre des lettres inversé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "4", "1", "2"]
+		},
+		{
+			"description": "(b) erreur : l'intrus [FE) pour [BC)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4", "0", "3", "2"]
+		},
+		{
+			"description": "(c) erreur : sommet faux pour l'angle BAC",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3", "2", "1"]
+		}
+	]
+}
