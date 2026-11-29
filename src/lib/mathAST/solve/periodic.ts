@@ -15,12 +15,11 @@ import type { PeriodicSolutionFamily, Solution } from './types';
 import { add, divide, multiply, number } from '../factory';
 import { canonicalForm } from '../normal';
 import { computeNumericValue } from '../eval/numeric-value';
+import { type PointKit, unionPeriodicPoints } from '../periodic-points';
 
 // =============================================================================
 // Constantes
 // =============================================================================
-
-const TOLERANCE = 1e-9;
 
 /** Nombre maximal de divisions de la période (2π → π → π/2 → …). */
 const MAX_DIVISIONS = 4;
@@ -42,88 +41,29 @@ export interface MergeOptions {
 const MAX_COMMON_MULTIPLE = 12;
 
 // =============================================================================
-// Aides
+// Les solutions, points de la brique `periodic-points`
 // =============================================================================
 
-function numericOf(solution: Solution): number | null {
-	return solution.approximate ?? computeNumericValue(solution.value);
-}
-
-/** `a ≡ b (mod period)`, à la tolérance près. */
-function congruent(a: number, b: number, period: number): boolean {
-	const r = (((a - b) % period) + period) % period;
-	return r < TOLERANCE || period - r < TOLERANCE;
-}
-
-interface NumericSolution {
-	readonly solution: Solution;
-	readonly numeric: number;
-}
-
 /**
- * Diviser la période par d (2, et 3 si demandé) tant que l'ensemble des bases est
- * invariant par translation de T/d : `{π/6, 5π/6, −π/6, −5π/6} + 2kπ` devient
- * `{π/6, −π/6} + kπ`, `{0, 2π/3, 4π/3} + 2kπ` devient `2kπ/3` (cos 2x = cos x,
- * revue 2026-10-09). De chaque orbite, on garde la base de plus petite valeur
- * absolue (la positive à égalité).
+ * Une recopie `x₀ + k·T` garde les autres champs de la solution (exactitude,
+ * condition) ; sa valeur approchée est celle calculée par la brique.
  */
-function reduceByDivision(
-	bases: readonly NumericSolution[],
-	period: MathNode,
-	periodNumeric: number,
-	divisors: readonly number[]
-): { bases: readonly NumericSolution[]; period: MathNode; periodNumeric: number } {
-	let current = bases;
-	let currentPeriod = period;
-	let currentNumeric = periodNumeric;
-
-	for (let i = 0; i < MAX_DIVISIONS; i++) {
-		const divisor = divisors.find((d) => {
-			if (current.length % d !== 0) return false;
-			const shift = currentNumeric / d;
-			return current.every((b) =>
-				current.some((other) => congruent(other.numeric, b.numeric + shift, currentNumeric))
-			);
-		});
-		if (divisor === undefined) break;
-
-		const reduced = currentNumeric / divisor;
-		const kept: NumericSolution[] = [];
-		for (const b of current) {
-			if (kept.some((k) => congruent(k.numeric, b.numeric, reduced))) continue;
-			const orbit = current.filter((o) => congruent(o.numeric, b.numeric, reduced));
-			const best = orbit.reduce((x, y) =>
-				Math.abs(y.numeric) < Math.abs(x.numeric) - TOLERANCE ||
-				(Math.abs(Math.abs(y.numeric) - Math.abs(x.numeric)) <= TOLERANCE && y.numeric > x.numeric)
-					? y
-					: x
-			);
-			kept.push(best);
-		}
-
-		current = kept;
-		currentPeriod = canonicalForm(divide(currentPeriod, number(String(divisor)), 'fraction'));
-		currentNumeric = reduced;
-	}
-
-	return { bases: current, period: currentPeriod, periodNumeric: currentNumeric };
-}
-
-/** Le plus petit m tel que m·T divise par chaque période, sinon `null`. */
-function commonMultiple(
-	families: readonly PeriodicSolutionFamily[],
-	longestNumeric: number
-): number | null {
-	for (let m = 1; m <= MAX_COMMON_MULTIPLE; m++) {
-		const candidate = m * longestNumeric;
-		const divides = families.every((f) => {
-			const ratio = candidate / f.periodNumeric;
-			return Math.abs(ratio - Math.round(ratio)) < TOLERANCE;
-		});
-		if (divides) return m;
-	}
-	return null;
-}
+const SOLUTION_KIT: PointKit<Solution> = {
+	node: (solution) => solution.value,
+	numeric: (solution) => solution.approximate ?? computeNumericValue(solution.value),
+	translate: (solution, k, period, numeric) => ({
+		...solution,
+		value:
+			k === 0
+				? solution.value
+				: canonicalForm(add(solution.value, multiply(number(String(k)), period.node, 'implicit'))),
+		approximate: numeric
+	}),
+	multiplyPeriod: (period: MathNode, m: number) =>
+		canonicalForm(multiply(number(String(m)), period, 'implicit')),
+	dividePeriod: (period: MathNode, d: number) =>
+		canonicalForm(divide(period, number(String(d)), 'fraction'))
+};
 
 // =============================================================================
 // API
@@ -133,9 +73,12 @@ function commonMultiple(
  * La réunion de familles périodiques, ou `null` si leurs périodes n'ont pas
  * de multiple commun simple (au plus 12 fois la plus longue).
  *
- * Les bases de chaque famille sont recopiées sur la période commune
- * (`x₀ + k·T` pour k = 0 … L/T − 1), dédoublonnées modulo cette période,
- * puis la période est réduite si l'ensemble le permet (voir `reduceByDivision`).
+ * Calcul de la brique `periodic-points` (ADR 0047), exact quand les solutions
+ * se lisent `c + q·π`, approché sinon (`arcsin(1/3) + 2kπ`) : les bases de
+ * chaque famille sont recopiées sur la période commune (`x₀ + k·T` pour
+ * k = 0 … L/T − 1), dédoublonnées modulo cette période, puis la période est
+ * réduite si l'ensemble le permet (diviseurs `options.divisors`, au plus
+ * quatre divisions) ; de chaque orbite réunie, la base la plus proche de 0.
  */
 export function mergePeriodicFamilies(
 	families: readonly PeriodicSolutionFamily[],
@@ -143,56 +86,26 @@ export function mergePeriodicFamilies(
 ): PeriodicSolutionFamily | null {
 	if (families.length === 0) return null;
 
-	const longest = families.reduce((a, b) => (b.periodNumeric > a.periodNumeric ? b : a));
-
-	// Période commune : le plus petit multiple de la plus longue que toutes
-	// divisent — π et 2π/3 (sin 2x · sin 3x) donnent 2π. Sans multiple commun
-	// raisonnable : `null`, jamais une famille partielle.
-	const multiple = commonMultiple(families, longest.periodNumeric);
-	if (multiple === null) return null;
-	const commonNumeric = multiple * longest.periodNumeric;
-	const commonPeriod =
-		multiple === 1
-			? longest.period
-			: canonicalForm(multiply(number(String(multiple)), longest.period, 'implicit'));
-
-	const bases: NumericSolution[] = [];
-	for (const family of families) {
-		const ratio = commonNumeric / family.periodNumeric;
-		const copies = Math.round(ratio);
-		if (Math.abs(ratio - copies) > TOLERANCE || copies < 1) return null;
-
-		for (const base of family.baseSolutions) {
-			const numeric = numericOf(base);
-			if (numeric === null) return null;
-			for (let k = 0; k < copies; k++) {
-				const shifted = numeric + k * family.periodNumeric;
-				if (bases.some((b) => congruent(b.numeric, shifted, commonNumeric))) continue;
-				const value =
-					k === 0
-						? base.value
-						: canonicalForm(
-								add(base.value, multiply(number(String(k)), family.period, 'implicit'))
-							);
-				bases.push({
-					solution: { ...base, value, approximate: shifted },
-					numeric: shifted
-				});
-			}
+	const merged = unionPeriodicPoints(
+		families.map((f) => ({
+			bases: f.baseSolutions,
+			period: { node: f.period, numeric: f.periodNumeric },
+			isolated: f.isolatedSolutions ?? []
+		})),
+		SOLUTION_KIT,
+		{
+			approximate: true,
+			divisors: options.divisors ?? DEFAULT_DIVISORS,
+			maxDivisions: MAX_DIVISIONS,
+			maxCommonMultiple: MAX_COMMON_MULTIPLE
 		}
-	}
-
-	const reduced = reduceByDivision(
-		bases,
-		commonPeriod,
-		commonNumeric,
-		options.divisors ?? DEFAULT_DIVISORS
 	);
-	const sorted = [...reduced.bases].sort((a, b) => a.numeric - b.numeric);
+	if (merged === null || merged.period === null || merged.bases.length === 0) return null;
 
 	return {
-		baseSolutions: sorted.map((b) => b.solution),
-		period: reduced.period,
-		periodNumeric: reduced.periodNumeric
+		baseSolutions: merged.bases,
+		period: merged.period.node,
+		periodNumeric: merged.period.numeric,
+		...(merged.isolated.length > 0 ? { isolatedSolutions: merged.isolated } : {})
 	};
 }

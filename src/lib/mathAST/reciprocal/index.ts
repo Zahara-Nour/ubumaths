@@ -37,6 +37,7 @@ import { interval, intervalSet } from '../domain/factory';
 import type { Interval } from '../domain/types';
 import { tidy } from '../tidy';
 import { formatInterval } from '../domain/format';
+import { singlePeriodicFamily } from '../domain/periodic-families';
 import { domainsAreEqual } from '../domain/validation/compare-domains';
 import { inequalitySolutionLatex, withRealLineWritten } from '../cli/commands/solve-latex';
 import { computeNumericValueOrInfinity } from '../eval/numeric-value';
@@ -369,7 +370,10 @@ function refuseTangent(context: NonInjective): ReciprocalResult | null {
 	if (domain.kind !== 'periodic_exclusion' || onlyTrigonometricIn(f, variable) !== 'tan') {
 		return null;
 	}
-	const period = computeNumericValueOrInfinity(domain.period);
+	// Une seule famille sans point isolé ; sinon, refus (ADR 0047)
+	const family = singlePeriodicFamily(domain);
+	if (family === null) return null;
+	const period = computeNumericValueOrInfinity(family.period);
 	if (period === null || period <= 0) return null;
 	const proved = [0, 0.3, -0.7, 1.1].some((x) => {
 		const [y0, y1] = [valueAt(f, variable, x), valueAt(f, variable, x + period)];
@@ -378,8 +382,8 @@ function refuseTangent(context: NonInjective): ReciprocalResult | null {
 	if (!proved) return null;
 	const window = intervalSet([
 		interval(
-			{ value: tidy(subtract(domain.basePoint, domain.period)), type: 'open' },
-			{ value: tidy(domain.basePoint), type: 'open' }
+			{ value: tidy(subtract(family.basePoint, family.period)), type: 'open' },
+			{ value: tidy(family.basePoint), type: 'open' }
 		)
 	]);
 	const monotone = monotonePieces(f, variable, window)?.length === 1;

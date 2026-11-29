@@ -104,6 +104,7 @@ export {
 	comparison,
 	// Periodic exclusion factories
 	periodicExclusion,
+	periodicExclusionPoints,
 	tanDomain,
 	cotDomain,
 	secDomain,
