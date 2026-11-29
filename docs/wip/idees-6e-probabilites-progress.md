@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR des fichiers du lot ouverte._
+_Mis à jour le 2026-11-29, après #3423 (fichiers du lot)._
 
-- **État** : lot écrit (branche `feat/idees-6e-probabilites`) : 78dcb478 +2 variations (F1), 101cd4bd +1
-  (F2), modèle neuf « Tirer au hasard : une sorte, ne pas, ou » (F3). Specs vertes (20, 28, 17), joués en
-  base locale. Aucune migration encore.
-- **Prochaine action** : PR des fichiers mergée → worktree de rangement sur `origin/main`, David crée le
-  brouillon F3 (`create-questions --dir <absolu>/scripts/questions/idees-6e-probabilites-neufs --publier`),
-  puis migrations de rangement (F3 : nœud + 6-187) et de contenu (78dcb478, 101cd4bd), régénérées.
-- **En attente de David** : rien avant le merge.
-- **Pièges en cours** : spec d'un associer = position AFFICHÉE de l'étiquette (lue au tirage de la spec) ;
-  `bad_form` d'un motif → `constraintViolations: ["form"]` dans la spec.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-probabilites-lot`, `feat/idees-6e-probabilites` ;
-  `../ubumaths-wt-idees-6e-probabilites` (`docs/…`, journal seul, déjà sur `main`) à retirer.
+- **État** : brouillon F3 créé en prod par David (cc4bd4ba). Branche `feat/idees-6e-probabilites-rangement` :
+  migrations de rangement (cc4bd4ba → équiprobabilité, 6-187) et de contenu (78dcb478 +2, 101cd4bd +1),
+  générées sur la prod, tests verts et rouges sans elles.
+- **Prochaine action** : PR mergée → `db:migrate --dry-run` (seules nos 2 migrations), `db:migrate`,
+  vérifier en prod ; puis série de relecture des 2 publiés + `/dev/modeles?noeud=` pour F3.
+- **En attente de David** : la relecture dans `/dev/modeles`, après la migration.
+- **Pièges en cours** : spec d'un associer = position AFFICHÉE de l'étiquette ; `bad_form` d'un motif →
+  `constraintViolations: ["form"]`. Durée de 101cd4bd (20 s) inchangée : courte pour trois cases.
+- **Worktree / branche** : `../ubumaths-wt-idees-6e-probabilites-rangement`,
+  `feat/idees-6e-probabilites-rangement`. Branche `docs/idees-6e-probabilites` (worktree retiré) à supprimer.
 
 Page à cocher : https://claude.ai/artifact/VQFwvsd6EkYSftosx7iXRm (Oui / Non / Autrement + note, collection
 `verdicts`).
@@ -43,3 +42,8 @@ rangé).
   moins. Essai en base locale : copies d'essai d'une variation chacune, rendues par `pnpm voir` (0 erreur de
   console), puis supprimées. Migration de contenu générée et `migrations-contenu-publie` vert, puis retirée :
   elle partira avec le rangement, régénérée sur la prod.
+- 2026-11-29 : #3423 mergée (fichiers du lot seuls, CI verte). David crée le brouillon F3 en prod (cc4bd4ba,
+  id écrit dans le worktree de rangement). Migrations de rangement et de contenu générées ; tests
+  `migrations-rangement-tags` et `migrations-contenu-publie` verts, 8 échecs avec les deux migrations vidées.
+  `security-auditor` : aucun finding bloquant (non bloquant : un modèle absent passerait en silence →
+  vérifier en prod après `db:migrate`).
