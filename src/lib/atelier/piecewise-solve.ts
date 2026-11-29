@@ -13,10 +13,18 @@
  * x < 0`, `1 pour x = 0`) donne une égalité sans inconnue : vraie, tout son
  * ensemble est solution ; fausse, aucun nombre.
  *
- * Hors champ, refusé (le refus de `piecewise-refusals.ts`) : une inéquation
- * (PR 3), `dans`, une fonction qui CITE une fonction par morceaux, f appelée
- * en autre chose que sa lettre (`f(2x)`), `f′`. Deux fonctions par morceaux :
- * refus qui le dit.
+ * Une inéquation (PR 3, Q1 validée par David le 2026-11-29) : chaque morceau
+ * résout l'inéquation sur ℝ, avec ses étapes habituelles, puis « On ne garde
+ * que les nombres du morceau » (`inequalityStepsWithin`) ; on réunit les
+ * ensembles gardés.
+ *
+ *   .résoudre f(x) < 4 → pour x < 0 : ]−∞ ; 0[ ; pour x ≥ 0 : [0 ; 2[ ;
+ *   S = ]−∞ ; 2[
+ *
+ * Hors champ, refusé (le refus de `piecewise-refusals.ts`) : `≠`, une double
+ * inéquation, `dans`, une fonction qui CITE une fonction par morceaux, f
+ * appelée en autre chose que sa lettre (`f(2x)`), `f′`. Deux fonctions par
+ * morceaux : refus qui le dit.
  *
  * @module atelier/piecewise-solve
  */
@@ -25,7 +33,7 @@ import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import type { MathNode, RelationNode } from '#lib/mathAST/types.ts';
 import type { Atelier } from './atelier.svelte';
-import { isUniversal, union } from '#lib/mathAST/domain/algebra.ts';
+import { isEmpty, isUniversal, union } from '#lib/mathAST/domain/algebra.ts';
 import { computeDomain } from '#lib/mathAST/domain/compute.ts';
 import { simplify } from '#lib/mathAST/simplify/simplify.ts';
 import { subtract } from '#lib/mathAST/factory.ts';
@@ -45,7 +53,12 @@ import { astOf, variablesOf } from './parse';
 import { INTERNAL_LETTER, renameVariableIn } from './letter';
 import { intervalText, pieceDomainsOf, piecesNamesOf, type IntervalValues } from './interval';
 import { escaped, piecewiseCommandMessage, piecewiseFunctionsCitedIn } from './piecewise-refusals';
-import { solveSteps, solutionsSetLatex, type SolvedSteps } from './solve-steps';
+import {
+	inequalityStepsWithin,
+	solveSteps,
+	solutionsSetLatex,
+	type SolvedSteps
+} from './solve-steps';
 
 // =============================================================================
 // Types
@@ -67,8 +80,14 @@ interface Piece {
 // Constantes
 // =============================================================================
 
-/** Ce qui fait d'une saisie autre chose qu'une équation seule (`<`, `dans`, `;`). */
-const NOT_A_PLAIN_EQUATION = /[<>≤≥≠]|\\[lg]eq?(?![a-z])|\\neq|\bdans\b|;/;
+/** Ce qui fait d'une saisie autre chose qu'une (in)équation seule (`≠`, `dans`, `;`). */
+const NOT_A_PLAIN_RELATION = /≠|!=|\\neq?(?![a-z])|\bdans\b|;/;
+
+/** Les signes que `relationText` écrit entourés d'espaces, tels quels. */
+const SPACED_SIGNS: ReadonlySet<string> = new Set(['=', '<', '>', '<=', '>=']);
+
+/** Les signes de relation : il en faut un seul (`0 < f(x) < 4` est refusée). */
+const RELATION_SIGNS = /<=|>=|[<>≤≥=]|\\[lg]eq?(?![a-z])/g;
 
 // =============================================================================
 // Fonctions
@@ -94,7 +113,7 @@ export function piecewiseEquationOf(atelier: Atelier, typed: string): PiecewiseE
 	}
 	const [only] = cited;
 	if (!only.itself) return refused;
-	if (NOT_A_PLAIN_EQUATION.test(typed) || typed.split('=').length !== 2) {
+	if (NOT_A_PLAIN_RELATION.test(typed) || (typed.match(RELATION_SIGNS)?.length ?? 0) !== 1) {
 		return refused;
 	}
 	const object = atelier.get(only.name);
@@ -148,7 +167,7 @@ export function solvePiecewiseEquation(
 						: undefined
 			})
 		);
-		const text = substitute(toCustom(replaced));
+		const text = substitute(relationText(replaced));
 		const node = text === null ? null : astOf(text, 'text');
 		if (text === null || node === null || node.type !== 'relation') {
 			return { ok: false, message: `Pour ${condition} : je n'ai pas su lire l'équation.` };
@@ -157,13 +176,33 @@ export function solvePiecewiseEquation(
 		const title = `Pour ${condition}, $${name}(${letter}) = ${toLatex(piece.value)}$`;
 		if (hasDecimalLiteral(node)) decimal = true;
 		const constant = variablesOf(node, atelier.functionNames).size === 0;
-		const solved = constant
-			? null
-			: solveSteps(letter === INTERNAL_LETTER ? text : `${text} ; ${letter}`, piece.domain);
+		const argument = letter === INTERNAL_LETTER ? text : `${text} ; ${letter}`;
+		if (node.relation !== '=' && !constant) {
+			// Une inéquation : résolue sur ℝ, puis les nombres du morceau gardés
+			const within = inequalityStepsWithin(argument, piece.domain);
+			if (within === null) {
+				return {
+					ok: false,
+					message: `Pour ${condition} : je ne sais pas encore résoudre ${toCustom(node)}.`
+				};
+			}
+			if (!isEmpty(within.kept)) {
+				whole = whole === null ? within.kept : union(whole, within.kept);
+			}
+			steps.push({
+				id: steps.length + 1,
+				rule: 'piecewise-piece',
+				title,
+				expressionLatex: within.solved.steps[0]?.expressionLatex ?? latex,
+				subSteps: within.solved.steps
+			});
+			continue;
+		}
+		const solved = constant ? null : solveSteps(argument, piece.domain);
 		if (solved === null || solved.kept === undefined) {
-			// `2 = 2` (morceau constant), `x = x` (f(x) = x sur le morceau x) : vraie
-			// ou fausse pour tous les nombres du morceau
-			const holds = constant ? equalityHolds(node.left, node.right) : identityHolds(node, letter);
+			// `2 = 2`, `2 < 4` (morceau constant), `x = x` (f(x) = x sur le morceau x) :
+			// vraie ou fausse pour tous les nombres du morceau
+			const holds = constant ? relationHolds(node) : identityHolds(node, letter);
 			if (holds === null) {
 				return {
 					ok: false,
@@ -304,6 +343,37 @@ function identityHolds(node: RelationNode, letter: string): boolean | null {
 	return true;
 }
 
+/** Une relation sans inconnue (`1 = 1`, `2 < 4`) : vraie, fausse, ou `null`. */
+function relationHolds(node: RelationNode): boolean | null {
+	if (node.relation === '=') return equalityHolds(node.left, node.right);
+	const difference = signedDifference(node.left, node.right);
+	if (difference === null) return null;
+	switch (node.relation) {
+		case '<':
+			return difference < 0;
+		case '<=':
+			return difference <= 0;
+		case '>':
+			return difference > 0;
+		case '>=':
+			return difference >= 0;
+		default:
+			return null;
+	}
+}
+
+/** `gauche − droite`, exacte d'abord (`0` vraiment nul), le décimal en repli. */
+function signedDifference(left: MathNode, right: MathNode): number | null {
+	const exact = exactDifference(left, right);
+	if (exact !== null) return exact;
+	const a = numberOf(left);
+	const b = numberOf(right);
+	if (a === null || b === null) return null;
+	const gap = a - b;
+	// Trop près pour trancher en décimal : on ne dit rien de faux
+	return Math.abs(gap) <= 1e-12 * Math.max(1, Math.abs(a), Math.abs(b)) ? null : gap;
+}
+
 /**
  * Une égalité sans inconnue (`1 = 1`, `2 = 4`) : vraie, fausse, ou `null`.
  * Exacte d'abord (revue : `1/3` n'est pas `0,333333333333`), le décimal en repli.
@@ -359,6 +429,15 @@ function answerOf(points: readonly MathNode[], whole: Domain | null, decimal: bo
 		whole
 	);
 	return setLatex(all, decimal);
+}
+
+/**
+ * L'(in)équation en texte, le signe entouré d'espaces : `toCustom` écrit
+ * `x<-2`, que le parseur ne relit pas (`<-`) ; `x < -2` se relit.
+ */
+function relationText(node: MathNode): string {
+	if (node.type !== 'relation' || !SPACED_SIGNS.has(node.relation)) return toCustom(node);
+	return `${toCustom(node.left)} ${node.relation} ${toCustom(node.right)}`;
 }
 
 /** f citée (`f`, `f'`, `f(2x)`) : le nom seul, comme `piecewiseCitedIn` le cherche. */

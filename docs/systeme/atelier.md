@@ -754,8 +754,18 @@ solutions des morceaux ». Une égalité sans inconnue (`2 = 2`, morceau constan
 vraie pour tout nombre (`x = x`, sans dénominateur ni racine) prend tout le morceau ;
 `S = ]-\infty ; 0] \cup \{1\}` mêle ensembles et points. Refus : deux fonctions par morceaux
 (« f et g sont définies par morceaux… »), un morceau que `solveSteps` ne sait pas résoudre (« Pour
-x ≠ 0 : je ne sais pas encore résoudre … ») ; le refus Q3 pour une inéquation (PR 3), `dans`, `;`,
-`f(2x)`, `f′` ou une fonction qui en cite une. Tests : `atelier/__tests__/morceaux-resoudre.test.ts`.
+x ≠ 0 : je ne sais pas encore résoudre … ») ; le refus Q3 pour `≠`, une double inéquation, `dans`,
+`;`, `f(2x)`, `f′` ou une fonction qui en cite une. Tests : `atelier/__tests__/morceaux-resoudre.test.ts`.
+
+**Résoudre une inéquation** (chantier `morceaux-etude`, PR 3, phase 0 et Q1 validées par David le
+2026-11-29) : `.résoudre f(x) < 4` (`<`, `>`, `≤`, `≥`, `\le`, `>=`…, un seul signe) → `S = ]−∞ ; 2[`,
+même découpage que l'équation. Chaque morceau : `inequalityStepsWithin` (`solve-steps.ts`) résout
+l'inéquation sur ℝ avec ses étapes habituelles, puis « On ne garde que les nombres de [0 ; +∞[ » ;
+l'ensemble gardé est `solveInequality` ∩ l'ensemble du morceau (celui de `.résoudre … dans I`). Les
+ensembles gardés se réunissent (`]−∞ ; 0[` et `{0}` → `]−∞ ; 0]`). Un morceau constant (`2 < 4`) :
+vraie, tout le morceau ; fausse, rien. Le texte de chaque morceau est écrit le signe entouré d'espaces
+(`relationText`) : `toCustom` donne `x<-2`, que le parseur ne relit pas. Tests :
+`atelier/__tests__/morceaux-inequations.test.ts`, `e2e/verifs/atelier-morceaux-inequations.spec.ts`.
 
 **Morceau en un point** (PR 3, phase 0 validée par David le 2026-11-28) : `f(x) = sin(x)/x pour
 x ≠ 0, 1 pour x = 0`, `0 pour x = 0 ou x = 1`, `7 pour x = 0` entre deux morceaux, `x = k` qui suit
