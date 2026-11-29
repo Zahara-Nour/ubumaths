@@ -14,7 +14,7 @@ _Mis à jour le 2026-11-29, après #3394._
 - **Prochaine action** : hypothèses (H) : étude et phase 0 écrites (§ Étape H — étude et phase 0),
   Q-H1 à Q-H4 tranchées (§ Réponses de David, `.dériver` lit `avec` et dit la restriction effacée) ;
   suite : page à cocher du corpus, puis worktree depuis `origin/main`.
-- **En attente de David** : la page à cocher du corpus des hypothèses (à lui envoyer). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
+- **En attente de David** : Q-H5 (`.dériver ln(x)` dit-elle « pour x > 0 » ?) et les lignes du corpus des hypothèses. Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
 à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
   `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
@@ -1297,3 +1297,20 @@ N2 oui (le registre prend l'écriture de l'Atelier). Garde R5 écrite d'abord,
     `x*ln(x)`) ; les 23 lignes `deriver-*` du corpus ne doivent pas bouger (à vérifier par test).
   - À mesurer avant de coder : le coût de la comparaison de domaines (`domainChanges`) sur
     `.dériver` ; le dire à David s'il est plus gros que prévu.
+
+### Mesure du choix A sur `.dériver` (sonde du 2026-11-29, supprimée)
+
+`domainChanges(f, f′)` sur 53 lignes (30 sondées + les 23 `deriver-*` du corpus), < 3 ms par ligne.
+
+- **La règle tient en un champ** : conditions non vides et `narrows: false` = restriction effacée,
+  à dire ; `narrows: true` = l'écriture de f′ la montre encore (`sqrt(x)` → `1/(2√x)`,
+  `sqrt(x^2)`, `sqrt(x^2-1)`), rien à dire.
+- **Les 23 `deriver-*` ne bougent pas** (seule `sqrt(x)` a une condition, `narrows: true`).
+- **Effacées, comme prévu** : `x/x` (x ≠ 0), `(x^2-1)/(x+1)` (x ≠ −1), `ln(x)-ln(x)` (x > 0),
+  `e^(ln(x))` (x > 0), `ln(x)/ln(x)` (x > 0, x ≠ 1), `1/(x-1)-1/(x-1)` (x ≠ 1),
+  `(x^2-4)/(x-2)+ln(x)` → `1 + 1/x` (x > 0, x ≠ 2), `x/x+y/y` (x ≠ 0, y ≠ 0).
+- **⚠️ Non annoncé à David, lignes COURANTES touchées** : le logarithme. `ln(x)` → `1/x`
+  (x > 0), `ln(3x)` → `1/x` (x > 0), `ln(2x+1)` → `2/(2x+1)` (x > −1/2),
+  `ln(x-1)-ln(x+1)` (x > 1) : `1/x` existe pour x < 0, f non. Pas touchées : `x*ln(x)`,
+  `ln(x)/x`, `x^2*ln(x)`, `ln(x)^2`, `e^x*ln(x)` (un `ln` reste dans f′), `ln(x^2)`, `ln(x^2+1)`.
+  **Q-H5 posée à David** : `.dériver ln(x)` → `1/x, pour x > 0`, ou `1/x` seul ?
