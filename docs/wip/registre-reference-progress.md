@@ -1152,3 +1152,23 @@ remettre), les refus sont les mêmes.
   le fichier de référence le détecterait.
 - **Docs** : `docs/systeme/mathast/README.md` (l'exception de `.stats` / `.linreg` retirée),
   `docs/systeme/statistiques.md` (`StatWriting`).
+
+## PR `.intégrer` — sonde élargie (2026-11-29, complément de phase 0 À VALIDER)
+
+Branche `feat/registre-reference-integrer`, worktree `ubumaths-wt-registre-reference-integrer`.
+Sonde jetable (290 lignes : les `.intégrer` et `.taylor` des tests de l'Atelier + les 26 de la
+phase 0, registre par `executeTyped` contre `runInput`) : 188 pareilles, **102 écarts**. La phase 0
+validée n'en voyait que 7 familles sur 22 lignes. Familles :
+
+- **Déjà tranchées** (Q-a à Q-e) : degrés (remarquable, quelconque, borne, variable), `.taylor` en
+  degrés, décimaux tapés (13 lignes : `0,5x de 0 à 1` → registre `1/4`, Atelier `0,25`), forme
+  réduite et condition (35 lignes : `e^{a x}` → `… + C (a ≠ 0)`).
+- **N1, refus de paramètre** (19 lignes) : l'Atelier refuse (« Le résultat dépend de a :
+  donne-lui une valeur »), le registre répond, parfois FAUX : `1/(a x) de -1 à 1` → `0`,
+  `x^a de 0 à 1` → `(−0^{a+1} + 1)/(a+1)`, `1/x de 1 à a` → `ln|a|`.
+- **N2, écriture** (~35 lignes) : `ln(|x|)` / `ln|x|` ; `½ ln(a)` / `ln(a)/2` ; `−a + 1` / `1 − a` ;
+  `a ln(2)` / `ln(2) a` ; `x^{a−1+1}` / `x^a`.
+- `.intégrer 0,5x` n'est plus refusé (la porte, #3360).
+
+Le code de l'Atelier qui fait la différence : `calcul.ts` (réduction, `reducedExponents`,
+conditions Q3 / V61, refus d'une intégrale bornée à paramètre, `collapseLnAbs`).
