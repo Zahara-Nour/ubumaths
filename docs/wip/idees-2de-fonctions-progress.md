@@ -4,13 +4,16 @@
 
 _Mis à jour le 2026-11-29, au relevé._
 
-- **État** : rubrique 2F réservée (`298f8b6331`) ; relevé en cours (37 exercices, trois lots lus par
-  des agents, verdicts relus dans le code).
-- **Prochaine action** : relire les relevés des agents dans
-  `/private/tmp/claude-501/-Users-david-Coding-js-ubumaths/97f6cc29-5ccb-4f83-8139-aae64e5c3937/scratchpad/releve-lot-{A,B,C}.md`
-  (lot A : 2F13-5 à 2F21-8 ; B : 2F21-9 à 2F30-2 ; C : 2F30-3 à 2F42-2 ; liste de nos modèles :
-  `nos-modeles-fonctions.md`, même dossier). Fichier absent → relancer ce lot. Puis écrire
-  `idees-2de-fonctions-releve.md` et les fiches de phase 0 (page à cocher), et attendre David.
+- **État** : rubrique 2F réservée (`298f8b6331`) ; les 3 lots du relevé sont lus par des agents
+  (38 exercices) : notes brutes dans `docs/wip/idees-2de-fonctions/releve-brut-lot-{A,B,C}.md`,
+  nos modèles de prod dans `nos-modeles-fonctions.md` (même dossier). Pas encore relus par moi.
+- **Prochaine action** : relire dans le code les verdicts douteux (lot A : verdicts tirés du titre
+  seul pour une partie des modèles cités ; lot B : 2F21-11 renvoie à 3F20-2, non lu ; variables
+  `s`/`w` de 08c059b8 et bcfbf5f8). Puis écrire `idees-2de-fonctions-releve.md` (gabarit
+  `ensembles-2de-releve-nombres.md`), les fiches de phase 0 (page à cocher) et attendre David.
+- **Tri déjà repéré** : 2F33-1 (formes du second degré) et 2F41-4 / la racine dans 2F41-2
+  (encadrer √) débordent les bornes de 2de → fiches « sans point » ou 1re ; 7f82d15a, 95ee57c8 et
+  5397c20f sont publiés en 1re seulement : candidats à gagner le niveau 2 (variation d'un publié).
 - **En attente de David** : rien pour l'instant.
 - **Pièges en cours** : bornes de 2de (`docs/systeme/programmes/bornes/lycee/2de.md`) : pas de second
   degré général, racine carrée et cube seulement pour résoudre f(x) = k, f(x) < k (décision l2-2),
