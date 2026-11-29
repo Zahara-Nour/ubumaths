@@ -55,7 +55,7 @@ export const solideEntry: BlockCatalogEntry = {
 					values: 'face ABCD | face dessus | arete AE | sommet G (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme triangulaire couché ; prisme debout : dessous, dessus, devant (sauf le triangulaire isocèle) ; prisme couché à base de 5 à 8 côtés : devant, derriere, dessous ; dessous pour une pyramide ; dessous, dessus pour un assemblage qui ne finit pas en pointe). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
+						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme triangulaire couché ; prisme debout : dessous, dessus, devant (sauf le triangulaire isocèle) ; prisme couché à base de 5 à 8 côtés : devant, derriere, dessous ; dessous pour une pyramide ; assemblage : dessous si le bas n’est pas une pointe, dessus si le haut n’en est pas une). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
 				},
 				{
 					key: 'cotes',

@@ -260,6 +260,8 @@ describe('```solide — assemblage : erreurs', () => {
 			/cotes : pas sur un assemblage \(on y compte faces et arêtes\)/
 		);
 		expect(errors(...lines, 'section: parallele dessus 1')).toHaveLength(1);
+		// Valeur inconnue : le message des valeurs possibles, pas celui de l'assemblage
+		expect(errors(...lines, 'cotes: abc')[0]).toMatch(/cotes « abc » : valeurs possibles/);
 		// cotes: non reste permis (aucune cote)
 		expect(spec(...lines, 'cotes: non').cotes).toBeNull();
 	});

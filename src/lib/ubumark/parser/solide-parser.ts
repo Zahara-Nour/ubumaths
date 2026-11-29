@@ -1583,7 +1583,8 @@ export function parseSolideContent(source: string): {
 	const cotesEntry = seen.get('cotes');
 	if (cotesEntry !== undefined) {
 		const value = plain(cotesEntry.value);
-		if (value !== 'non' && isAssemblage(shape.form)) {
+		const valid = value === 'oui' || (SOLIDE_UNITS as readonly string[]).includes(value);
+		if (valid && isAssemblage(shape.form)) {
 			fail(cotesEntry.line, 'cotes : pas sur un assemblage (on y compte faces et arêtes)');
 		} else if ((SOLIDE_UNITS as readonly string[]).includes(value)) {
 			cotes = { unit: value as (typeof SOLIDE_UNITS)[number] };
