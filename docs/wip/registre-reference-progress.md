@@ -14,7 +14,7 @@ _Mis à jour le 2026-11-29, après #3394._
 - **Prochaine action** : hypothèses (H) : étude et phase 0 écrites (§ Étape H — étude et phase 0),
   Q-H1 à Q-H4 tranchées (§ Réponses de David, `.dériver` lit `avec` et dit la restriction effacée) ;
   suite : page à cocher du corpus, puis worktree depuis `origin/main`.
-- **En attente de David** : Q-H5 (`.dériver ln(x)` dit-elle « pour x > 0 » ?) et les lignes du corpus des hypothèses. Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
+- **En attente de David** : validation des 18 lignes du corpus des hypothèses (fin du journal). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
 à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
   `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
@@ -1314,3 +1314,35 @@ N2 oui (le registre prend l'écriture de l'Atelier). Garde R5 écrite d'abord,
   `ln(x-1)-ln(x+1)` (x > 1) : `1/x` existe pour x < 0, f non. Pas touchées : `x*ln(x)`,
   `ln(x)/x`, `x^2*ln(x)`, `ln(x)^2`, `e^x*ln(x)` (un `ln` reste dans f′), `ln(x^2)`, `ln(x^2+1)`.
   **Q-H5 posée à David** : `.dériver ln(x)` → `1/x, pour x > 0`, ou `1/x` seul ?
+
+**Q-H5 → choix 1** (David, 2026-11-29) : `.dériver ln(x)` → `1/x, pour x > 0` ; une seule règle,
+pas d'exception pour le logarithme ; `.dériver ln(x) avec x > 0` → `1/x` seul.
+
+### Corpus des hypothèses — 18 lignes proposées à David (2026-11-29, À VALIDER)
+
+Présentées dans la conversation (précédent : 8 lignes de la frontière de la virgule). Attendus de
+1 à 12 = l'Atelier d'aujourd'hui (sonde), sauf 10 (bug corrigé) ; 13 à 18 = choix A et Q-H5.
+
+1. `x/x avec x ≠ 0` → `1`
+2. `.simplifier (x^2-1)/(x+1) avec x ≠ -1` → `x − 1`
+3. `.simplifier ln(x^2) avec x > 0` → `2 ln(x)`
+4. `.simplifier ln(x^2) avec x > 1` → `2 ln(x)`
+5. `.simplifier ln(x)-ln(x) dans ]0;+∞[` → `0`
+6. `x/x+y/y avec x > 0 et y ≠ 0` → `2`
+7. `.simplifier x/x avec x > -1` → `x/x` + « x > -1 ne garantit pas x ≠ 0 : la ligne garde
+   l'écriture. »
+8. `.simplifier 2x+3x avec x > 0` → `5x` + « « x > 0 » ne change rien ici. »
+9. `.simplifier x/x` → `x/x` + « On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 »
+   (ou « dans ℝ \ {0} »). »
+10. `.simplifier x/x avec` → refus « Il manque ce qui suit « avec ». »
+11. `.simplifier x/x avec x > 0 et x < 5 ou x > 9` → refus « « et » et « ou » ensemble ne se
+    lisent pas : écris l'ensemble avec des intervalles, ∪ et ∩ (…). »
+12. `.simplifier x/x+y/y dans ]0;+∞[` → refus « « dans » vaut pour une seule lettre : avec
+    plusieurs, écris par exemple « avec x > 0 et y ≠ 0 ». »
+13. `.dériver (x^2-1)/(x+1)` → `1, pour x ≠ −1`
+14. `.dériver (x^2-1)/(x+1) avec x ≠ -1` → `1`
+15. `.dériver ln(x)` → `1/x, pour x > 0`
+16. `.dériver ln(x) avec x > 0` → `1/x`
+17. `.dériver ln(2x+1)` → `2/(2x+1), pour x > −1/2`
+18. `.dériver x/x avec x > -1` → `0, pour x ≠ 0`, sans note (la mention dit déjà ce qui manque) —
+    comportement PROPOSÉ, jamais mesuré ni tranché.
