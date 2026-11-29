@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: hypothèses (H) — corpus validé, PR H-a en écriture
+status: hypothèses (H) — PR H-a écrite, à merger ; PR H-b (.dériver) ensuite
 ---
 
 ## Reprendre ici
@@ -11,10 +11,9 @@ _Mis à jour le 2026-11-29, après #3394._
 - **État** : #3360, #3364, #3380 et #3394 mergées. #3394 : le registre écrit la réponse de
   `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
   `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
-- **Prochaine action** : hypothèses (H) : étude et phase 0 écrites (§ Étape H — étude et phase 0),
-  Q-H1 à Q-H4 tranchées (§ Réponses de David, `.dériver` lit `avec` et dit la restriction effacée) ;
-  suite : PR H-a (lignes 1-12) puis PR H-b (`.dériver`, 13-18), worktree
-  `ubumaths-wt-registre-reference-hypotheses`, tests rouges d.abord.
+- **Prochaine action** : PR H-a (lignes 1-12 du corpus des hypothèses) écrite, à relire, ouvrir
+  et merger ; puis PR H-b : `.dériver` lit `avec` / `dans` et dit la restriction effacée (lignes
+  13-18, § Réponses de David et § Mesure du choix A), tests rouges d'abord.
 - **En attente de David** : rien (18 lignes du corpus des hypothèses validées, Q-H1 à Q-H5 tranchées). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
 à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
   `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
@@ -1357,3 +1356,54 @@ Présentées dans la conversation (précédent : 8 lignes de la frontière de la
   côté de `keep-domain.ts`, champ de note dans `CommandResult`, `.simplifier` et l'expression nue
   du registre lisent `avec` / `dans`, l'Atelier appelle le registre ; bug de la ligne 10.
 - **PR H-b** — lignes 13 à 18 : `.dériver` lit `avec` / `dans` et dit la restriction effacée.
+
+## PR H-a — le registre lit `avec` / `dans` (2026-11-29)
+
+Worktree `ubumaths-wt-registre-reference-hypotheses`, branche `feat/registre-reference-hypotheses`.
+
+- **Descendu** : `atelier/hypotheses.ts` → `mathAST/hypotheses/index.ts` (`git mv`), plus
+  `hypothesisVerdict` (appliquée / inutile / jamais définie / insuffisante, et la note) ; le calcul
+  de `atelier/domain-guard.ts` → `mathAST/pedagogical-simplify/under-condition.ts`
+  (`UnderCondition`, `guardedKeepingDomain`, `tidyFurtherKeepingDomain`, `literalKeepingDomain`,
+  `engineUnderCondition`, `simplifyUnderCondition`). `domain-guard.ts` ne garde que le bouton.
+- **Registre** : `WebReplEngine.execute` coupe l'hypothèse avant toute lecture
+  (`executeUnderHypotheses`), pour `.simplify` et une expression seule sans `=` ; champs `note` et
+  `underCondition` de `ReplExecutionResult` ; l'expression à lettres passe par
+  `literalKeepingDomain` (le calcul de l'Atelier). Sans hypothèse : `note` = « On peut simplifier
+  davantage … » (Q-H1).
+- **Atelier** : `withHypotheses` appelle `hypothesisVerdict` ; même calcul, mêmes phrases. Il
+  coupe toujours la ligne lui-même (il lit l'expression avant d'appeler le registre) : modèle de
+  la PR 2a (même calcul, garde par test), pas « l'Atelier envoie l'hypothèse au registre ».
+- **Bug de la ligne 10** : le motif lit `avec` / `dans` en fin de ligne → « Il manque ce qui
+  suit « avec ». » (Atelier et registre).
+- **Corpus** : groupe « hypothèses », 12 lignes ; champ `message` (la phrase d'à côté), statut
+  `note` du juge. Registre et Atelier justes sur les 12, aucune « connue fausse ».
+- **Preuve rouge** : la sonde du 2026-11-29 sur `main` (§ Étape H — étude) — le registre rendait
+  `e·a·c·v·x²/x ≠ 0` ou refusait `]` sur ces lignes. Les tests ont été écrits après le code du
+  registre : pas de rouge rejoué sur la branche.
+- **Garde** `cli/web/__tests__/hypotheses.test.ts` : 12 limites (point décimal, porte à la
+  virgule, alias, `.solve` garde son `dans`) et 31 lignes « le registre répond comme l'Atelier »
+  (réponse ET note). Piège : `.s` est `.solve`, pas `.simplify`.
+- **Tests** : `src/lib/atelier`, `mathAST/cli`, `pedagogical-simplify`, `tidy` : 346 fichiers,
+  11 719 tests verts ; `check:incremental` 0 erreur.
+- **Non fait, dit** : le registre ne dit pas la phrase « pour simplifier, écris « .simplifier … » »
+  d'une expression seule (il dit « ne change rien ici ») — elle cite une commande de l'Atelier.
+
+### Revue de la PR H-a (`code-reviewer` Opus, 2026-11-29)
+
+Aucun bloquant. Comparé : 39 lignes de l'Atelier avant / après (seule différence, voulue : `x/x
+avec` refusé) ; 786 lignes du registre avant / après (hors notes, seules les lignes à `avec`
+changent ; `x/x + ln(x)` → `1 + ln(x)`, comme l'Atelier).
+
+- **Corrigé** : (1) la porte (`writeTyped`) ne traduisait pas `note` ni `underCondition.answer` :
+  `executeTyped('.simplify x/x avec x ≠ 0,5')` citait `x ≠ 0.5` ; (2) `y <- x/x avec x ≠ 0` était
+  coupée comme une hypothèse (`ASSIGNMENT_ARROW`) ; (5) `.simplify` calculait deux fois le moteur
+  pédagogique : `simplifyWithCondition` rend réponse et condition d'un seul calcul ; (6)
+  `tidyFurther` de `domain-guard.ts`, sans appelant, retiré.
+- **Laissé, dit** : (3) la note « inutile » d'une expression seule diffère de l'Atelier (« ne
+  change rien ici. » contre « … pour simplifier, écris « .simplifier … » ») — prévu ; (4) sous
+  hypothèse appliquée, `output` (texte du terminal) est la réponse seule, sans le bloc
+  « Simplified: … » — à reprendre à l'étape 4 (`pnpm math`) ; (7) `\text{ avec }` en LaTeX : refus
+  dans les deux cas, message peu clair.
+- **Vu en route, antérieur** : `0,5x/x avec x ≠ 0` → `1/2` (Atelier et registre), alors que
+  `domain-guard` disait « un décimal tapé reste décimal ». Non traité.

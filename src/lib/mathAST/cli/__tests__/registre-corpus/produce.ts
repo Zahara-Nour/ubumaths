@@ -32,7 +32,8 @@ export function produceRegistre(ligne: string): Produced {
 				kind: 'reponse',
 				latex: result.answer,
 				...(result.decimal !== undefined && { decimal: result.decimal }),
-				...(result.decimalExact !== undefined && { decimalExact: result.decimalExact })
+				...(result.decimalExact !== undefined && { decimalExact: result.decimalExact }),
+				...(result.note !== undefined && { note: result.note })
 			};
 }
 
@@ -45,7 +46,12 @@ export function produceAtelier(ligne: string): Produced {
 	}
 	return result.latex === undefined
 		? { kind: 'sans-reponse', detail: firstLine(result.output) }
-		: { kind: 'reponse', latex: result.latex, decimal: decimalOf(result.alternative) };
+		: {
+				kind: 'reponse',
+				latex: result.latex,
+				decimal: decimalOf(result.alternative),
+				...(result.note !== undefined && { note: result.note })
+			};
 }
 
 /** L'autre écriture, quand c'est une écriture décimale (pas « pour x ≠ 0 ») */

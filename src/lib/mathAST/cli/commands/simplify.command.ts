@@ -9,7 +9,7 @@ import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
 import type { CommandContext, CommandResult } from '../types';
 import { toLatex, toCustom } from '../../index';
-import { simplifyKeepingDomain } from '../../pedagogical-simplify/keep-domain';
+import { simplifyWithCondition } from '../../pedagogical-simplify/under-condition';
 import { preprocess } from '../../normal/rules';
 import { normalize, hashNormalForm } from '../../normal';
 import { mapNode } from '../../transforms';
@@ -73,7 +73,9 @@ export class SimplifyCommand extends BaseCommand {
 			// écrit, `e^{2x}/e^x` → `e^x` — la réponse de l'Atelier. Une division
 			// tapée `1/2` est une fraction : le parseur maison la lit « en ligne »,
 			// que `toLatex` écrirait `1 / 2`
-			const result = simplifyKeepingDomain(typedSigns(ctx.ast));
+			// À côté, ce qu'on écrirait en changeant le domaine (`1`, pour x ≠ 0) :
+			// `avec` / `dans` le permettent, lus par le registre (`mathAST/hypotheses`)
+			const { shown: result, under: underCondition } = simplifyWithCondition(typedSigns(ctx.ast));
 
 			// Generate hash from normal form (for structural comparison)
 			const normalForm = normalize(preprocess(result));
@@ -96,7 +98,8 @@ export class SimplifyCommand extends BaseCommand {
 				success: true,
 				output: lines.join('\n'),
 				ast: result,
-				answer: latex
+				answer: latex,
+				...(underCondition !== undefined && { underCondition })
 			};
 		} catch (err) {
 			const message = err instanceof Error ? err.message : 'Unknown error during simplification';

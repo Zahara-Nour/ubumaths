@@ -568,6 +568,10 @@ test('#1811 — réglage « Simplifications qui changent le domaine »', async (
 		'On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » (ou « dans ℝ \\ {0} »)'
 	);
 	expectLatex(await calc(page, 'x/x avec x ≠ 0'), '1');
+	// Étape H de registre-reference : « avec » sans suite était lu comme les lettres a, v, e, c
+	const missing = await calc(page, '.simplifier x/x avec');
+	expect(missing.refused).toBe(true);
+	expect(missing.text).toContain('Il manque ce qui suit « avec ».');
 
 	await chooseSetting(page, 'Simplifier en disant la condition');
 	const simplified = await calc(page, 'x/x');

@@ -54,6 +54,8 @@ export type Produced =
 			readonly decimal?: string;
 			/** Le registre dit si elle est exacte (`decimalExact`) ; sinon, le signe le dit */
 			readonly decimalExact?: boolean;
+			/** La phrase dite à côté de la réponse (`message` du corpus) */
+			readonly note?: string;
 	  }
 	| { readonly kind: 'refus'; readonly message: string }
 	/** Ni réponse brute lisible ni refus (sortie texte seule, champ absent) */
@@ -76,6 +78,8 @@ export type Verdict =
 	| { readonly status: 'accepte'; readonly rendu: string }
 	/** Réponse juste, écriture décimale autre ou absente */
 	| { readonly status: 'décimal'; readonly rendu: string }
+	/** Réponse juste, phrase d'à côté autre ou absente */
+	| { readonly status: 'note'; readonly rendu: string }
 	/** L'attendu lui-même ne se lit pas : bug du CORPUS */
 	| { readonly status: 'corpus'; readonly rendu: string };
 
@@ -131,9 +135,11 @@ const MIN_POINTS = 3;
 /** Juger ce qu'un outil a rendu pour une entrée du corpus. */
 export function judge(c: RegistreCase, produced: Produced, options: JudgeOptions = {}): Verdict {
 	const verdict = judgeAnswer(c, produced);
-	if (verdict.status !== 'juste' || produced.kind !== 'reponse' || c.decimal === undefined) {
-		return verdict;
+	if (verdict.status !== 'juste' || produced.kind !== 'reponse') return verdict;
+	if (c.message !== undefined && produced.note !== c.message) {
+		return { status: 'note', rendu: produced.note ?? '(aucune)' };
 	}
+	if (c.decimal === undefined) return verdict;
 	return judgeDecimal(c.decimal, c.decimalExact === true, produced, options);
 }
 
