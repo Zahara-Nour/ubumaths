@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 tranchée (« je te suis »)._
+_Mis à jour le 2026-11-29, lot écrit (`75da8491b7`)._
 
-- **État** : relevé écrit (`idees-2de-calcul-litteral-releve.md`, verdicts revérifiés en base) ; phase 0 sur la page à cocher (24 fiches : F1 à F14 variations de 14 modèles publiés, N1 à N8 modèles neufs, O1 outil, R laissées).
-- **Prochaine action** : écrire le gros lot (scripts `docs/wip/questions/idees-2de-calcul-litteral-{publies,neufs}.py`) ; 13 modèles réservés (`0e8ce7ddff`), exportés de prod (`0f0ef6a9ad`).
-- **En attente de David** : rien.
-- **Pièges en cours** : 2N52 et 2N61 n'existent plus qu'en anciennes versions (contenu en 2L22, 2L31) ; N3 suppose une règle « un seul quotient », à vérifier avant d'écrire ; la case « résolution » ne finit que sur `x = valeur`.
+- **État** : lot écrit et vert (`question:specs` sur les 21 fichiers) : 36 variations sur 13 modèles publiés (`scripts/questions/idees-2de-calcul-litteral-publies/`), 8 modèles neufs (`-neufs/`, sans id). Revue `code-reviewer` (Opus) en cours.
+- **Prochaine action** : corriger d'après la revue ; essai en base locale (`create-questions --publier` en local, puis `git restore` des ids) ; David publie les brouillons en prod ; migrations de rangement et de contenu.
+- **En attente de David** : F10 (variation en double ?) et N3 (signe − devant la barre).
+- **Pièges en cours** : `create-questions` en simulation ne juge pas un modèle déjà en base (« CONTENU DIFFÉRENT ») → `question:specs --file` fait foi ; un `checkTemplate` direct ne voit pas le `\textcolor` hors `$` ; le pre-commit reformate les JSON : `pnpm format` avant de commiter.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-calcul-litteral`, `feat/idees-2de-calcul-litteral`.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
@@ -68,3 +68,19 @@ Questions posées à David :
 - N5 rangé **sans point** (aucun point de Seconde ne dit « tester une solution »).
 - O1 → outil n° 89 de `outils-manquants.md`, plus tard.
 - Bilan : 13 modèles publiés (36 variations), 8 modèles neufs (26 variations).
+
+## Lot écrit (2026-11-29)
+
+Quatre agents (`pedagogy-expert`, Sonnet), un script chacun : `-publies-a.py` (F1, F3 à F7, 23 variations),
+`-publies-b.py` (F2, F8 à F10, F12 à F14, 14 variations — F11 abandonnée), `-neufs-a.py` (N1 à N4),
+`-neufs-b.py` (N5 à N8). Rejoué par moi : 21 fichiers verts. Corrigé : `\textcolor` hors `$` dans les
+deux variations neuves d'ab668c94. Écarts notables des agents :
+
+- **F10** : la variation « m négatif » existait déjà (2ᵉ de d15b096f) ; l'agent a écrit une voisine
+  (inégalités strictes, p − kx). Question à David : la garder ou la retirer.
+- **N3** : le motif `u/v` refuse une réponse juste écrite `-\frac{x-10}{x(x+5)}` (signe devant la barre)
+  et accepte un quotient de quotients. Question à David.
+- F12, F13 : racines entières seulement (domaines du bloc ```variation), les quatre sens tirés dans une
+  même variation. F14 : deux erreurs prévues sur f(0). N6 : quatre erreurs tirées (une par étape).
+  N7 : « intervalle de g au-dessus » fusionnée avec « sens non changé ». N8 v3 : on demande la longueur.
+- Messages d'erreur prévue écrits sous leur forme réécrite par le moteur (`\left( … \right)`).
