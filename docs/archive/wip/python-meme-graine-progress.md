@@ -5,14 +5,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR ouverte._
+_Mis à jour le 2026-11-29, après #3390 (chantier clos)._
 
-- **État** : correctif écrit (graine refixée avant l'appel de la solution et avant celui de l'élève,
-  `runOneGeneratorRefCase`), tests au vrai Pyodide verts, PR ouverte. · **Prochaine action** : CI verte →
-  merge, puis lot 2 de `questions-2de-programmes`. · **En attente de David** : rien. · **Pièges en cours** :
-  le test au vrai Pyodide ne tourne pas en CI ordinaire (tâche de nuit, `RUN_PYODIDE_REAL=1`) ; un test placé
-  après celui de la boucle sans fin trouve le worker bloqué. · **Worktree / branche** :
-  `ubumaths-wt-python-meme-graine`, `fix/python-meme-graine`.
+- **État** : clos, #3390 mergée (graine refixée avant la solution et avant l'élève). · **Prochaine action** :
+  aucune ; la suite est le lot 2 de `questions-2de-programmes`. · **Worktree / branche** : retirés.
 
 ## Phase 0 (validée par David le 2026-11-29, « go »)
 
