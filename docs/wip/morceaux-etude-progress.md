@@ -8,11 +8,11 @@ status: PR 1 codée
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 1 (Tabuler) codée, commitée, pas encore poussée._
+_Mis à jour le 2026-11-29, PR 1 (Tabuler) poussée._
 
 - **État** : phase 0 validée (« je te suis », 2026-11-29) ; PR 1 codée et testée, revue faite, doc `atelier.md` à jour.
-- **Prochaine action** : retirer `src/lib/components/atelier/__tests__/__screenshots__/` (capture d'échec d'un test instable, accord de David), puis push, PR, `pnpm pr:merger`. Ensuite PR 2 (`.résoudre`).
-- **En attente de David** : (1) accord pour retirer ce dossier ; (2) **Q1 pas tranchée** (étapes par morceau ou réponse seule pour `.résoudre`) — ne pas appliquer la recommandation. Q2 : PR 1 seule d'abord (le choix qui ne change rien).
+- **Prochaine action** : PR 1 → `pnpm pr:merger <n>` ; puis PR 2 (`.résoudre` d'une équation, une étape par morceau : Q1 tranchée), phase 0 de la PR 2 déjà validée.
+- **En attente de David** : rien.
 - **Pièges en cours** : lancer les tests navigateur avec `--browser.headless --browser.screenshotFailures=false` (sinon un échec laisse un dossier `__screenshots__/` qui fait planter `lint:fast`). `.tabuler` avec bornes exige `pas`.
 - **Worktree / branche** : `../ubumaths-wt-morceaux-etude`, `feat/morceaux-tabuler`.
 
@@ -74,7 +74,7 @@ Exemple de tout ce qui suit : `f(x) = x pour x < 0, x^2 sinon`.
 - Erreur : une équation que le moteur ne sait pas résoudre sur un morceau → le refus du moteur, en
   disant quel morceau (« pour x ≥ 0 : … »).
 
-**Q1 (David)** : la réponse de `.résoudre` montre ses étapes (le bouton « étapes »). Pour une fonction
+**Q1 — TRANCHÉE par David le 2026-11-29 : une étape par morceau.** La réponse de `.résoudre` montre ses étapes (le bouton « étapes »). Pour une fonction
 par morceaux, je propose **une étape par morceau**, comme on le fait sur papier :
 
 > Pour x < 0 : x = 4, mais 4 n'est pas < 0, pas de solution.
