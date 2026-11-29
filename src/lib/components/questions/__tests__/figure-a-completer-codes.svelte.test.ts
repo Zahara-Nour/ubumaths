@@ -315,3 +315,64 @@ describe('case « figure » : coin d’un sommet de trois côtés (outil n° 92)
 		expect(Math.abs(cornerX - towardB)).toBeLessThan(Math.abs(cornerX - towardC));
 	});
 });
+
+describe('case « figure » : coder la construction d’un symétrique (outil n° 94)', () => {
+	/** Axe vertical x = 5 ; A à 3 de l'axe, B à 2 */
+	const symetrie = [
+		'```figure-a-completer',
+		'fenetre: 0 ; 10 ; 0 ; 7',
+		'outils: codes',
+		'verifier: codes symetrique A ; B par d',
+		'---',
+		'P = point(5, 0, visible=faux)',
+		'Q = point(5, 7, visible=faux)',
+		'd = droite(P, Q)',
+		'A = point(2, 5)',
+		"A' = point(8, 5)",
+		'B = point(3, 2)',
+		"B' = point(7, 2)",
+		'segment(A, A\', trait="pointilles")',
+		'segment(B, B\', trait="pointilles")',
+		'```'
+	].join('\n');
+
+	const labelled = (container: HTMLElement, testid: string, label: string) => {
+		const found = all(container, testid).find((c) =>
+			c.getAttribute('aria-label')?.startsWith(label)
+		);
+		if (!found) throw new Error(`« ${label} » absent`);
+		return found;
+	};
+
+	it('quatre moitiés à toucher, l’axe non ; quatre coins par pied', async () => {
+		const container = await rendered(symetrie);
+		expect(all(container, 'cote')).toHaveLength(4);
+		expect(all(container, 'coin')).toHaveLength(8);
+	});
+
+	it('moitiés codées pareil et carré au pied → juste, en vert', async () => {
+		const container = await rendered(symetrie);
+		click(labelled(container, 'cote', "Moitié de [AA'] du côté de A,"));
+		click(labelled(container, 'cote', "Moitié de [AA'] du côté de A',"));
+		click(labelled(container, 'coin', "Angle 1 au pied de [AA']"));
+		for (const end of ['B,', "B',"]) {
+			const half = labelled(container, 'cote', `Moitié de [BB'] du côté de ${end}`);
+			click(half);
+			click(half);
+		}
+		click(labelled(container, 'coin', "Angle 2 au pied de [BB']"));
+		await expect.poll(() => all(container, 'trait-eleve').length).toBe(6);
+		button(container, 'Valider').click();
+		await expect.poll(() => container.querySelectorAll('.code-juste').length).toBe(8);
+	});
+
+	it('une seule moitié codée : faux, la correction code tout', async () => {
+		const container = await rendered(symetrie);
+		click(labelled(container, 'cote', "Moitié de [AA'] du côté de A,"));
+		button(container, 'Valider').click();
+		await expect
+			.poll(() => container.querySelectorAll('[data-testid="bons-codes"] line').length)
+			.toBe(6);
+		expect(container.querySelectorAll('[data-testid="bons-codes"] path')).toHaveLength(2);
+	});
+});
