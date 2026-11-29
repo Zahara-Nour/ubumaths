@@ -1,0 +1,456 @@
+{
+	"id": "f521ccf8-e812-40c4-ad47-5e2b43ccc1ff",
+	"title": "Les axes de symétrie des figures usuelles",
+	"description": "Nombre d'axes du carré, du rectangle, du losange, des triangles particuliers ; figure sans axe ; la diagonale du rectangle n'est pas un axe",
+	"grades": ["CM1"],
+	"level": 3,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{z}}"
+				}
+			],
+			"statement": "Combien d'axes de symétrie a {{if:k==1|ce carré|{{if:k==2|ce rectangle|{{if:k==3|ce losange|{{if:k==4|ce triangle équilatéral|{{if:k==5|ce triangle isocèle|{{if:k==6|ce quadrilatère|ce triangle}}}}}}}}}}}} ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\ndescription: Une figure avec ses codes.\n---\n{{if:k==1|{{if:o==0|p0 = point(3.0, 1.5, visible=faux)\np1 = point(7.0, 1.5, visible=faux)\np2 = point(7.0, 5.5, visible=faux)\np3 = point(3.0, 5.5, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")|{{if:o==1|p0 = point(4.54, 0.9, visible=faux)\np1 = point(7.6, 3.04, visible=faux)\np2 = point(5.46, 6.1, visible=faux)\np3 = point(2.4, 3.96, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")|p0 = point(7.56, 4.7, visible=faux)\np1 = point(3.8, 6.06, visible=faux)\np2 = point(2.44, 2.3, visible=faux)\np3 = point(6.2, 0.94, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")}}}}|{{if:k==2|{{if:o==0|p0 = point(1.8, 1.8, visible=faux)\np1 = point(8.2, 1.8, visible=faux)\np2 = point(8.2, 5.2, visible=faux)\np3 = point(1.8, 5.2, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")|{{if:o==1|p0 = point(3.67, 0.9, visible=faux)\np1 = point(7.9, 3.86, visible=faux)\np2 = point(6.33, 6.1, visible=faux)\np3 = point(2.1, 3.14, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")|p0 = point(8.47, 3.99, visible=faux)\np1 = point(2.66, 6.1, visible=faux)\np2 = point(1.53, 3.01, visible=faux)\np3 = point(7.34, 0.9, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")}}}}|{{if:k==3|{{if:o==0|p0 = point(5.0, 1.6, visible=faux)\np1 = point(8.2, 3.5, visible=faux)\np2 = point(5.0, 5.4, visible=faux)\np3 = point(1.8, 3.5, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)|{{if:o==1|p0 = point(6.09, 1.94, visible=faux)\np1 = point(7.62, 5.34, visible=faux)\np2 = point(3.91, 5.06, visible=faux)\np3 = point(2.38, 1.66, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)|p0 = point(5.65, 5.29, visible=faux)\np1 = point(1.99, 4.59, visible=faux)\np2 = point(4.35, 1.71, visible=faux)\np3 = point(8.01, 2.41, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)}}}}|{{if:k==4|{{if:o==0|p0 = point(5.0, 5.53, visible=faux)\np1 = point(2.66, 1.48, visible=faux)\np2 = point(7.34, 1.47, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p0)|{{if:o==1|p0 = point(2.88, 5.83, visible=faux)\np1 = point(3.29, 1.17, visible=faux)\np2 = point(7.12, 3.85, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p0)|p0 = point(3.61, 1.2, visible=faux)\np1 = point(7.2, 4.2, visible=faux)\np2 = point(2.8, 5.8, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p0)}}}}|{{if:k==5|{{if:o==0|p0 = point(3.1, 1.2, visible=faux)\np1 = point(6.9, 1.2, visible=faux)\np2 = point(5.0, 5.8, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p1, p2)\nmarque_segment(p2, p0)|{{if:o==1|p0 = point(3.98, 1.07, visible=faux)\np1 = point(7.1, 3.25, visible=faux)\np2 = point(2.9, 5.93, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p1, p2)\nmarque_segment(p2, p0)|p0 = point(6.79, 4.69, visible=faux)\np1 = point(3.21, 5.99, visible=faux)\np2 = point(3.43, 1.01, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p1, p2)\nmarque_segment(p2, p0)}}}}|{{if:k==6|{{if:o==0|p0 = point(1.75, 1.55, visible=faux)\np1 = point(8.25, 2.05, visible=faux)\np2 = point(5.45, 5.45, visible=faux)\np3 = point(2.75, 5.05, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)|{{if:o==1|p0 = point(3.12, 0.9, visible=faux)\np1 = point(8.04, 4.95, visible=faux)\np2 = point(3.89, 6.1, visible=faux)\np3 = point(1.96, 4.26, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)|p0 = point(8.14, 4.1, visible=faux)\np1 = point(1.86, 5.85, visible=faux)\np2 = point(3.33, 1.7, visible=faux)\np3 = point(6.0, 1.15, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)}}}}|{{if:o==0|p0 = point(2.3, 2.0, visible=faux)\np1 = point(8.7, 2.0, visible=faux)\np2 = point(1.3, 5.0, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)|{{if:o==1|p0 = point(3.68, 1.71, visible=faux)\np1 = point(8.8, 5.29, visible=faux)\np2 = point(1.2, 3.55, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)|p0 = point(7.92, 3.97, visible=faux)\np1 = point(2.08, 6.1, visible=faux)\np2 = point(7.84, 0.9, visible=faux)\npolygone(p0, p1, p2, couleur=\"bleu\", epaisseur=2)}}}}}}}}}}}}}}}}\n```\n\nNombre d'axes : $?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..7"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1-min(abs(k-1),1))*4+(1-min(abs(k-2),1))*2+(1-min(abs(k-3),1))*2+(1-min(abs(k-4),1))*3+(1-min(abs(k-5),1))*1+(1-min(abs(k-6),1))*0+(1-min(abs(k-7),1))*0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une droite est un axe de symétrie quand, en pliant la figure le long de cette droite, les deux moitiés se superposent exactement.",
+					"{{if:k==1|Le carré : les deux diagonales et les deux droites qui passent par les milieux des côtés opposés.|{{if:k==2|Le rectangle : les deux droites qui passent par les milieux des côtés opposés (pas les diagonales).|{{if:k==3|Le losange : ses deux diagonales.|{{if:k==4|Le triangle équilatéral : une droite par sommet, qui passe par le milieu du côté opposé.|{{if:k==5|Le triangle isocèle : la droite qui passe par son sommet principal et le milieu de la base.|{{if:k==6|Ce quadrilatère n'a ni côtés de même longueur ni angles droits : aucun pliage ne superpose ses deux moitiés.|Ce triangle a trois côtés de longueurs différentes : aucun pliage ne superpose ses deux moitiés.}}}}}}}}}}}}",
+					"Nombre d'axes : $\\textcolor{{{color:primary.0}}}{{{z}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quelle figure n'a aucun axe de symétrie ?\n\n````choix\n- ```figure\n  fenetre: 0 ; 10 ; 0 ; 7\n  taille: grande\n  description: Une figure.\n  ---\n  {{if:k==1|p0 = point(1.93, 1.14, visible=faux)\n  p1 = point(8.07, 3.3, visible=faux)\n  p2 = point(4.49, 5.86, visible=faux)\n  p3 = point(1.99, 4.78, visible=faux)\n  polygone(p0, p1, p2, p3, couleur=\"noir\", epaisseur=2)|p0 = point(6.93, 4.68, visible=faux)\n  p1 = point(1.2, 2.59, visible=faux)\n  p2 = point(8.8, 2.32, visible=faux)\n  polygone(p0, p1, p2, couleur=\"noir\", epaisseur=2)}}\n  ```\n- ```figure\n  fenetre: 0 ; 10 ; 0 ; 7\n  taille: grande\n  description: Une figure.\n  ---\n  p0 = point(3.21, 1.01, visible=faux)\n  p1 = point(6.79, 2.31, visible=faux)\n  p2 = point(3.43, 5.99, visible=faux)\n  polygone(p0, p1, p2, couleur=\"noir\", epaisseur=2)\n  marque_segment(p1, p2)\n  marque_segment(p2, p0)\n  ```\n- ```figure\n  fenetre: 0 ; 10 ; 0 ; 7\n  taille: grande\n  description: Une figure.\n  ---\n  p0 = point(1.8, 1.8, visible=faux)\n  p1 = point(8.2, 1.8, visible=faux)\n  p2 = point(8.2, 5.2, visible=faux)\n  p3 = point(1.8, 5.2, visible=faux)\n  polygone(p0, p1, p2, p3, couleur=\"noir\", epaisseur=2)\n  angle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\n  angle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\n  angle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\n  angle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")\n  ```\n- ```figure\n  fenetre: 0 ; 10 ; 0 ; 7\n  taille: grande\n  description: Une figure.\n  ---\n  p0 = point(6.54, 3.5, visible=faux)\n  p1 = point(5.0, 6.1, visible=faux)\n  p2 = point(3.46, 3.5, visible=faux)\n  p3 = point(5.0, 0.9, visible=faux)\n  polygone(p0, p1, p2, p3, couleur=\"noir\", epaisseur=2)\n  marque_segment(p0, p1)\n  marque_segment(p1, p2)\n  marque_segment(p2, p3)\n  marque_segment(p3, p0)\n  ```\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle isocèle a un axe, le rectangle deux, le losange deux (ses diagonales).",
+					"La figure sans code, aux côtés tous différents, n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : c'est {{if:k==1|le quadrilatère|le triangle}} quelconque."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{z}}"
+				}
+			],
+			"statement": "La droite rouge est-elle un axe de symétrie de {{if:k==1|ce rectangle|{{if:k==2|ce carré|{{if:k==3|ce rectangle|{{if:k==4|ce losange|ce losange}}}}}}}} ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\ndescription: Une figure avec ses codes et une droite rouge en tirets.\n---\n{{if:k==1|p0 = point(1.8, 1.8, visible=faux)\np1 = point(8.2, 1.8, visible=faux)\np2 = point(8.2, 5.2, visible=faux)\np3 = point(1.8, 5.2, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")\nu = point(1.80, 1.80, visible=faux)\nv = point(8.20, 5.20, visible=faux)\ndroite(u, v, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:k==2|p0 = point(3.0, 1.5, visible=faux)\np1 = point(7.0, 1.5, visible=faux)\np2 = point(7.0, 5.5, visible=faux)\np3 = point(3.0, 5.5, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")\nu = point(3.00, 1.50, visible=faux)\nv = point(7.00, 5.50, visible=faux)\ndroite(u, v, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:k==3|p0 = point(1.8, 1.8, visible=faux)\np1 = point(8.2, 1.8, visible=faux)\np2 = point(8.2, 5.2, visible=faux)\np3 = point(1.8, 5.2, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nangle(p3, p0, p1, marque=\"carre\", couleur=\"noir\")\nangle(p0, p1, p2, marque=\"carre\", couleur=\"noir\")\nangle(p1, p2, p3, marque=\"carre\", couleur=\"noir\")\nangle(p2, p3, p0, marque=\"carre\", couleur=\"noir\")\nu = point(5.00, 1.80, visible=faux)\nv = point(5.00, 5.20, visible=faux)\ndroite(u, v, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:k==4|p0 = point(5.0, 1.6, visible=faux)\np1 = point(8.2, 3.5, visible=faux)\np2 = point(5.0, 5.4, visible=faux)\np3 = point(1.8, 3.5, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)\nu = point(5.00, 1.60, visible=faux)\nv = point(5.00, 5.40, visible=faux)\ndroite(u, v, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|p0 = point(5.0, 1.6, visible=faux)\np1 = point(8.2, 3.5, visible=faux)\np2 = point(5.0, 5.4, visible=faux)\np3 = point(1.8, 3.5, visible=faux)\npolygone(p0, p1, p2, p3, couleur=\"bleu\", epaisseur=2)\nmarque_segment(p0, p1)\nmarque_segment(p1, p2)\nmarque_segment(p2, p3)\nmarque_segment(p3, p0)\nu = point(6.60, 2.55, visible=faux)\nv = point(3.40, 4.45, visible=faux)\ndroite(u, v, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)}}}}}}}}\n```\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1-min(abs(k-1),1))*1+(1-min(abs(k-2),1))*0+(1-min(abs(k-3),1))*0+(1-min(abs(k-4),1))*0+(1-min(abs(k-5),1))*1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On imagine qu'on plie la figure le long de la droite rouge : les deux moitiés se superposent-elles exactement ?",
+					"{{if:k==1|Non : plié le long de sa diagonale, un rectangle (qui n'est pas un carré) ne se superpose pas, les coins dépassent. La diagonale n'est $\\textcolor{{{color:primary.0}}}{\\text{pas un axe}}$.|{{if:k==2|Oui : la diagonale d'un carré est un $\\textcolor{{{color:primary.0}}}{\\text{axe de symétrie}}$.|{{if:k==3|Oui : la droite qui passe par les milieux de deux côtés opposés est un $\\textcolor{{{color:primary.0}}}{\\text{axe de symétrie}}$ du rectangle.|{{if:k==4|Oui : la diagonale d'un losange est un $\\textcolor{{{color:primary.0}}}{\\text{axe de symétrie}}$.|Non : plié ainsi, un losange (qui n'est pas un carré) ne se superpose pas. Ses axes sont ses diagonales ; cette droite n'est $\\textcolor{{{color:primary.0}}}{\\text{pas un axe}}$.}}}}}}}}"
+				]
+			}
+		},
+		{
+			"statement": "Combien d'axes de symétrie a {{if:l==0|cette lettre|{{if:l==1|cette lettre|{{if:l==2|cette lettre|{{if:l==3|cette lettre|{{if:l==4|cette lettre|{{if:l==5|cette lettre|{{if:l==6|cette lettre|{{if:l==7|cette lettre|{{if:l==8|cette lettre|{{if:l==9|cette lettre|{{if:l==10|cette lettre|{{if:l==11|ce chiffre|{{if:l==12|cette lettre|{{if:l==13|cette lettre|{{if:l==14|cette lettre|{{if:l==15|ce chiffre|{{if:l==16|cette lettre|{{if:l==17|cette lettre|{{if:l==18|cette lettre|{{if:l==19|cette lettre|{{if:l==20|cette lettre|{{if:l==21|cette lettre|cette lettre}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}} ?\n\n```figure\nfenetre: -1.5 ; 5.5 ; -1 ; 7\ndescription: {{if:l==0|La lettre A, dessinée en traits.|{{if:l==1|La lettre T, dessinée en traits.|{{if:l==2|La lettre V, dessinée en traits.|{{if:l==3|La lettre M, dessinée en traits.|{{if:l==4|La lettre Y, dessinée en traits.|{{if:l==5|La lettre U, dessinée en traits.|{{if:l==6|La lettre B, dessinée en traits.|{{if:l==7|La lettre C, dessinée en traits.|{{if:l==8|La lettre D, dessinée en traits.|{{if:l==9|La lettre E, dessinée en traits.|{{if:l==10|La lettre K, dessinée en traits.|{{if:l==11|Le chiffre 3, dessiné en traits.|{{if:l==12|La lettre H, dessinée en traits.|{{if:l==13|La lettre I, dessinée en traits.|{{if:l==14|La lettre X, dessinée en traits.|{{if:l==15|Le chiffre 8, dessiné en traits.|{{if:l==16|La lettre F, dessinée en traits.|{{if:l==17|La lettre L, dessinée en traits.|{{if:l==18|La lettre N, dessinée en traits.|{{if:l==19|La lettre P, dessinée en traits.|{{if:l==20|La lettre R, dessinée en traits.|{{if:l==21|La lettre S, dessinée en traits.|La lettre Z, dessinée en traits.}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}\n---\n{{if:l==0|segment(point(0, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==1|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==2|segment(point(0, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==3|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==4|segment(point(0, 6, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==5|segment(point(0, 6, visible=faux), point(0, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 2, visible=faux), rayon=2, debut=180, fin=360, couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==6|segment(point(2, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 1.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:l==7|arc(point(2.5, 3, visible=faux), rayon=2.5, debut=45, fin=315, couleur=\"bleu\", epaisseur=6)|{{if:l==8|segment(point(1, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(1, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(1, 3, visible=faux), rayon=3, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:l==9|segment(point(4, 6, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==10|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 6, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==11|arc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=510, couleur=\"bleu\", epaisseur=6)\narc(point(2, 1.5, visible=faux), rayon=1.5, debut=210, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:l==12|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(4, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==13|segment(point(2, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1, 6, visible=faux), point(3, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1, 0, visible=faux), point(3, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==14|segment(point(0, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==15|cercle(point(2, 4.5, visible=faux), rayon=1.5, couleur=\"bleu\", epaisseur=6)\ncercle(point(2, 1.5, visible=faux), rayon=1.5, couleur=\"bleu\", epaisseur=6)|{{if:l==16|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==17|segment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(3.5, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==18|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==19|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==20|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1.5, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==21|arc(point(2, 4.5, visible=faux), rayon=1.5, debut=30, fin=270, couleur=\"bleu\", epaisseur=6)\narc(point(2, 1.5, visible=faux), rayon=1.5, debut=210, fin=450, couleur=\"bleu\", epaisseur=6)|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}\n```\n\nNombre d'axes : $?$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "0..22"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1)*(1-min(abs(l-0),1))+(1)*(1-min(abs(l-1),1))+(1)*(1-min(abs(l-2),1))+(1)*(1-min(abs(l-3),1))+(1)*(1-min(abs(l-4),1))+(1)*(1-min(abs(l-5),1))+(1)*(1-min(abs(l-6),1))+(1)*(1-min(abs(l-7),1))+(1)*(1-min(abs(l-8),1))+(1)*(1-min(abs(l-9),1))+(1)*(1-min(abs(l-10),1))+(1)*(1-min(abs(l-11),1))+(2)*(1-min(abs(l-12),1))+(2)*(1-min(abs(l-13),1))+(2)*(1-min(abs(l-14),1))+(2)*(1-min(abs(l-15),1))+(0)*(1-min(abs(l-16),1))+(0)*(1-min(abs(l-17),1))+(0)*(1-min(abs(l-18),1))+(0)*(1-min(abs(l-19),1))+(0)*(1-min(abs(l-20),1))+(0)*(1-min(abs(l-21),1))+(0)*(1-min(abs(l-22),1))"
+				},
+				{
+					"name": "zm",
+					"expression": "eval:z-1"
+				},
+				{
+					"name": "zp",
+					"expression": "eval:z+1"
+				},
+				{
+					"name": "zd",
+					"expression": "eval:z+2"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{z}}",
+					"expectedErrors": [
+						{
+							"answer": "{{zm}}",
+							"message": "Tu as oublié un axe : essaie de plier la figure à la verticale, puis à l'horizontale.",
+							"label": "Un axe oublié"
+						},
+						{
+							"answer": "{{zp}}",
+							"message": "Tu as compté un axe de trop : plie la figure le long de chaque droite que tu as trouvée, les deux moitiés doivent se superposer exactement.",
+							"label": "Un axe de trop"
+						},
+						{
+							"answer": "{{zd}}",
+							"message": "Tu as compté des droites qui ne sont pas des axes : une figure qui revient en place après un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier.",
+							"label": "Demi-tour ou diagonales pris pour des axes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une droite est un axe de symétrie quand, en pliant la figure le long de cette droite, les deux moitiés se superposent exactement.",
+					"{{if:l==0|La lettre A a un axe, vertical : pliée à la verticale en son milieu, ses deux moitiés se superposent.|{{if:l==1|La lettre T a un axe, vertical : pliée à la verticale en son milieu, ses deux moitiés se superposent.|{{if:l==2|La lettre V a un axe, vertical : pliée à la verticale en son milieu, ses deux moitiés se superposent.|{{if:l==3|La lettre M a un axe, vertical : pliée à la verticale en son milieu, ses deux moitiés se superposent.|{{if:l==4|La lettre Y a un axe, vertical : pliée à la verticale en son milieu, ses deux moitiés se superposent.|{{if:l==5|La lettre U a un axe, vertical : pliée à la verticale en son milieu, ses deux moitiés se superposent.|{{if:l==6|La lettre B a un axe, horizontal : pliée à l'horizontale en son milieu, ses deux moitiés se superposent.|{{if:l==7|La lettre C a un axe, horizontal : pliée à l'horizontale en son milieu, ses deux moitiés se superposent.|{{if:l==8|La lettre D a un axe, horizontal : pliée à l'horizontale en son milieu, ses deux moitiés se superposent.|{{if:l==9|La lettre E a un axe, horizontal : pliée à l'horizontale en son milieu, ses deux moitiés se superposent.|{{if:l==10|La lettre K a un axe, horizontal : pliée à l'horizontale en son milieu, ses deux moitiés se superposent.|{{if:l==11|Le chiffre 3 a un axe, horizontal : plié à l'horizontale en son milieu, ses deux moitiés se superposent.|{{if:l==12|La lettre H a deux axes, un vertical et un horizontal.|{{if:l==13|La lettre I a deux axes, un vertical et un horizontal.|{{if:l==14|La lettre X a deux axes, un vertical et un horizontal (ses traits obliques ne sont pas des axes : le cadre de la lettre n'est pas un carré, pliée en biais elle ne se superpose pas).|{{if:l==15|Le chiffre 8 a deux axes, un vertical et un horizontal.|{{if:l==16|La lettre F n'a aucun axe : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:l==17|La lettre L n'a aucun axe : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:l==18|La lettre N n'a aucun axe : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas (elle revient en place après un demi-tour, mais un demi-tour n'est pas un pliage).|{{if:l==19|La lettre P n'a aucun axe : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:l==20|La lettre R n'a aucun axe : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:l==21|La lettre S n'a aucun axe : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas (elle revient en place après un demi-tour, mais un demi-tour n'est pas un pliage).|La lettre Z n'a aucun axe : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas (elle revient en place après un demi-tour, mais un demi-tour n'est pas un pliage).}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}\n\n```figure\nfenetre: -1.5 ; 5.5 ; -1 ; 7\ndescription: {{if:l==0|La lettre A, dessinée en traits.|{{if:l==1|La lettre T, dessinée en traits.|{{if:l==2|La lettre V, dessinée en traits.|{{if:l==3|La lettre M, dessinée en traits.|{{if:l==4|La lettre Y, dessinée en traits.|{{if:l==5|La lettre U, dessinée en traits.|{{if:l==6|La lettre B, dessinée en traits.|{{if:l==7|La lettre C, dessinée en traits.|{{if:l==8|La lettre D, dessinée en traits.|{{if:l==9|La lettre E, dessinée en traits.|{{if:l==10|La lettre K, dessinée en traits.|{{if:l==11|Le chiffre 3, dessiné en traits.|{{if:l==12|La lettre H, dessinée en traits.|{{if:l==13|La lettre I, dessinée en traits.|{{if:l==14|La lettre X, dessinée en traits.|{{if:l==15|Le chiffre 8, dessiné en traits.|{{if:l==16|La lettre F, dessinée en traits.|{{if:l==17|La lettre L, dessinée en traits.|{{if:l==18|La lettre N, dessinée en traits.|{{if:l==19|La lettre P, dessinée en traits.|{{if:l==20|La lettre R, dessinée en traits.|{{if:l==21|La lettre S, dessinée en traits.|La lettre Z, dessinée en traits.}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}} Ses axes de symétrie sont en tirets rouges.\n---\n{{if:l==0|segment(point(0, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==1|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==2|segment(point(0, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==3|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==4|segment(point(0, 6, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==5|segment(point(0, 6, visible=faux), point(0, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 2, visible=faux), rayon=2, debut=180, fin=360, couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==6|segment(point(2, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 1.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==7|arc(point(2.5, 3, visible=faux), rayon=2.5, debut=45, fin=315, couleur=\"bleu\", epaisseur=6)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==8|segment(point(1, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(1, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(1, 3, visible=faux), rayon=3, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==9|segment(point(4, 6, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==10|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 6, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==11|arc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=510, couleur=\"bleu\", epaisseur=6)\narc(point(2, 1.5, visible=faux), rayon=1.5, debut=210, fin=450, couleur=\"bleu\", epaisseur=6)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==12|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(4, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==13|segment(point(2, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1, 6, visible=faux), point(3, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1, 0, visible=faux), point(3, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==14|segment(point(0, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==15|cercle(point(2, 4.5, visible=faux), rayon=1.5, couleur=\"bleu\", epaisseur=6)\ncercle(point(2, 1.5, visible=faux), rayon=1.5, couleur=\"bleu\", epaisseur=6)\ndroite(point(2, 0, visible=faux), point(2, 6, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ndroite(point(0, 3, visible=faux), point(4, 3, visible=faux), trait=\"tirets\", couleur=\"rouge\", epaisseur=2)|{{if:l==16|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==17|segment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(3.5, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==18|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==19|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==20|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\narc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\nsegment(point(2, 3, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(1.5, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:l==21|arc(point(2, 4.5, visible=faux), rayon=1.5, debut=30, fin=270, couleur=\"bleu\", epaisseur=6)\narc(point(2, 1.5, visible=faux), rayon=1.5, debut=210, fin=450, couleur=\"bleu\", epaisseur=6)|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(4, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\nsegment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}\n```",
+					"Nombre d'axes : $\\textcolor{{{color:primary.0}}}{{{z}}}$."
+				]
+			},
+			"hint": "Imagine que tu plies la figure : à la verticale, à l'horizontale, en biais. Les deux moitiés se superposent-elles exactement ?"
+		},
+		{
+			"statement": "Quelle lettre n'a aucun axe de symétrie ?\n\n````choix\n- ```figure\n  fenetre: -1.5 ; 5.5 ; -1 ; 7\n  taille: grande\n  description: {{if:w==0|La lettre F, dessinée en traits.|{{if:w==1|La lettre L, dessinée en traits.|{{if:w==2|La lettre N, dessinée en traits.|{{if:w==3|La lettre P, dessinée en traits.|{{if:w==4|La lettre R, dessinée en traits.|{{if:w==5|La lettre S, dessinée en traits.|La lettre Z, dessinée en traits.}}}}}}}}}}}}\n  ---\n  {{if:w==0|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:w==1|segment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(3.5, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:w==2|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:w==3|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:w==4|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1.5, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:w==5|arc(point(2, 4.5, visible=faux), rayon=1.5, debut=30, fin=270, couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 1.5, visible=faux), rayon=1.5, debut=210, fin=450, couleur=\"bleu\", epaisseur=6)|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)}}}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -1.5 ; 5.5 ; -1 ; 7\n  taille: grande\n  description: {{if:a1==0|La lettre A, dessinée en traits.|{{if:a1==1|La lettre T, dessinée en traits.|{{if:a1==2|La lettre V, dessinée en traits.|{{if:a1==3|La lettre M, dessinée en traits.|{{if:a1==4|La lettre Y, dessinée en traits.|{{if:a1==5|La lettre U, dessinée en traits.|{{if:a1==6|La lettre B, dessinée en traits.|{{if:a1==7|La lettre C, dessinée en traits.|{{if:a1==8|La lettre D, dessinée en traits.|{{if:a1==9|La lettre E, dessinée en traits.|{{if:a1==10|La lettre K, dessinée en traits.|{{if:a1==11|La lettre H, dessinée en traits.|{{if:a1==12|La lettre I, dessinée en traits.|La lettre X, dessinée en traits.}}}}}}}}}}}}}}}}}}}}}}}}}}\n  ---\n  {{if:a1==0|segment(point(0, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==1|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==2|segment(point(0, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==3|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==4|segment(point(0, 6, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==5|segment(point(0, 6, visible=faux), point(0, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 2, visible=faux), rayon=2, debut=180, fin=360, couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==6|segment(point(2, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 1.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:a1==7|arc(point(2.5, 3, visible=faux), rayon=2.5, debut=45, fin=315, couleur=\"bleu\", epaisseur=6)|{{if:a1==8|segment(point(1, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(1, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(1, 3, visible=faux), rayon=3, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:a1==9|segment(point(4, 6, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==10|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 6, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==11|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(4, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a1==12|segment(point(2, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 6, visible=faux), point(3, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 0, visible=faux), point(3, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|segment(point(0, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)}}}}}}}}}}}}}}}}}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -1.5 ; 5.5 ; -1 ; 7\n  taille: grande\n  description: {{if:a2==0|La lettre A, dessinée en traits.|{{if:a2==1|La lettre T, dessinée en traits.|{{if:a2==2|La lettre V, dessinée en traits.|{{if:a2==3|La lettre M, dessinée en traits.|{{if:a2==4|La lettre Y, dessinée en traits.|{{if:a2==5|La lettre U, dessinée en traits.|{{if:a2==6|La lettre B, dessinée en traits.|{{if:a2==7|La lettre C, dessinée en traits.|{{if:a2==8|La lettre D, dessinée en traits.|{{if:a2==9|La lettre E, dessinée en traits.|{{if:a2==10|La lettre K, dessinée en traits.|{{if:a2==11|La lettre H, dessinée en traits.|{{if:a2==12|La lettre I, dessinée en traits.|La lettre X, dessinée en traits.}}}}}}}}}}}}}}}}}}}}}}}}}}\n  ---\n  {{if:a2==0|segment(point(0, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==1|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==2|segment(point(0, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==3|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==4|segment(point(0, 6, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==5|segment(point(0, 6, visible=faux), point(0, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 2, visible=faux), rayon=2, debut=180, fin=360, couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==6|segment(point(2, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 1.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:a2==7|arc(point(2.5, 3, visible=faux), rayon=2.5, debut=45, fin=315, couleur=\"bleu\", epaisseur=6)|{{if:a2==8|segment(point(1, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(1, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(1, 3, visible=faux), rayon=3, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:a2==9|segment(point(4, 6, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==10|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 6, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==11|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(4, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a2==12|segment(point(2, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 6, visible=faux), point(3, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 0, visible=faux), point(3, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|segment(point(0, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)}}}}}}}}}}}}}}}}}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -1.5 ; 5.5 ; -1 ; 7\n  taille: grande\n  description: {{if:a3==0|La lettre A, dessinée en traits.|{{if:a3==1|La lettre T, dessinée en traits.|{{if:a3==2|La lettre V, dessinée en traits.|{{if:a3==3|La lettre M, dessinée en traits.|{{if:a3==4|La lettre Y, dessinée en traits.|{{if:a3==5|La lettre U, dessinée en traits.|{{if:a3==6|La lettre B, dessinée en traits.|{{if:a3==7|La lettre C, dessinée en traits.|{{if:a3==8|La lettre D, dessinée en traits.|{{if:a3==9|La lettre E, dessinée en traits.|{{if:a3==10|La lettre K, dessinée en traits.|{{if:a3==11|La lettre H, dessinée en traits.|{{if:a3==12|La lettre I, dessinée en traits.|La lettre X, dessinée en traits.}}}}}}}}}}}}}}}}}}}}}}}}}}\n  ---\n  {{if:a3==0|segment(point(0, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==1|segment(point(0, 6, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==2|segment(point(0, 6, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==3|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==4|segment(point(0, 6, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(2, 3, visible=faux), point(2, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==5|segment(point(0, 6, visible=faux), point(0, 2, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 2, visible=faux), rayon=2, debut=180, fin=360, couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 2, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==6|segment(point(2, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 4.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(2, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(2, 1.5, visible=faux), rayon=1.5, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:a3==7|arc(point(2.5, 3, visible=faux), rayon=2.5, debut=45, fin=315, couleur=\"bleu\", epaisseur=6)|{{if:a3==8|segment(point(1, 0, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(1, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  arc(point(1, 3, visible=faux), rayon=3, debut=270, fin=450, couleur=\"bleu\", epaisseur=6)|{{if:a3==9|segment(point(4, 6, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(0, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 0, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(3, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==10|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 6, visible=faux), point(0, 3, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==11|segment(point(0, 0, visible=faux), point(0, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(4, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 3, visible=faux), point(4, 3, visible=faux), couleur=\"bleu\", epaisseur=6)|{{if:a3==12|segment(point(2, 0, visible=faux), point(2, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 6, visible=faux), point(3, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(1, 0, visible=faux), point(3, 0, visible=faux), couleur=\"bleu\", epaisseur=6)|segment(point(0, 0, visible=faux), point(4, 6, visible=faux), couleur=\"bleu\", epaisseur=6)\n  segment(point(0, 6, visible=faux), point(4, 0, visible=faux), couleur=\"bleu\", epaisseur=6)}}}}}}}}}}}}}}}}}}}}}}}}}}\n  ```\n````",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..6"
+				},
+				{
+					"name": "a1",
+					"expression": "0..13"
+				},
+				{
+					"name": "a2",
+					"expression": "0..13"
+				},
+				{
+					"name": "a3",
+					"expression": "0..13"
+				}
+			],
+			"conditions": ["a1 != a2", "a1 != a3", "a2 != a3"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche, pour chaque lettre, une droite de pliage qui superpose ses deux moitiés.",
+					"{{if:a1==0|**A** : un axe, vertical|{{if:a1==1|**T** : un axe, vertical|{{if:a1==2|**V** : un axe, vertical|{{if:a1==3|**M** : un axe, vertical|{{if:a1==4|**Y** : un axe, vertical|{{if:a1==5|**U** : un axe, vertical|{{if:a1==6|**B** : un axe, horizontal|{{if:a1==7|**C** : un axe, horizontal|{{if:a1==8|**D** : un axe, horizontal|{{if:a1==9|**E** : un axe, horizontal|{{if:a1==10|**K** : un axe, horizontal|{{if:a1==11|**H** : deux axes, un vertical et un horizontal|{{if:a1==12|**I** : deux axes, un vertical et un horizontal|**X** : deux axes, un vertical et un horizontal}}}}}}}}}}}}}}}}}}}}}}}}}} ; {{if:a2==0|**A** : un axe, vertical|{{if:a2==1|**T** : un axe, vertical|{{if:a2==2|**V** : un axe, vertical|{{if:a2==3|**M** : un axe, vertical|{{if:a2==4|**Y** : un axe, vertical|{{if:a2==5|**U** : un axe, vertical|{{if:a2==6|**B** : un axe, horizontal|{{if:a2==7|**C** : un axe, horizontal|{{if:a2==8|**D** : un axe, horizontal|{{if:a2==9|**E** : un axe, horizontal|{{if:a2==10|**K** : un axe, horizontal|{{if:a2==11|**H** : deux axes, un vertical et un horizontal|{{if:a2==12|**I** : deux axes, un vertical et un horizontal|**X** : deux axes, un vertical et un horizontal}}}}}}}}}}}}}}}}}}}}}}}}}} ; {{if:a3==0|**A** : un axe, vertical|{{if:a3==1|**T** : un axe, vertical|{{if:a3==2|**V** : un axe, vertical|{{if:a3==3|**M** : un axe, vertical|{{if:a3==4|**Y** : un axe, vertical|{{if:a3==5|**U** : un axe, vertical|{{if:a3==6|**B** : un axe, horizontal|{{if:a3==7|**C** : un axe, horizontal|{{if:a3==8|**D** : un axe, horizontal|{{if:a3==9|**E** : un axe, horizontal|{{if:a3==10|**K** : un axe, horizontal|{{if:a3==11|**H** : deux axes, un vertical et un horizontal|{{if:a3==12|**I** : deux axes, un vertical et un horizontal|**X** : deux axes, un vertical et un horizontal}}}}}}}}}}}}}}}}}}}}}}}}}}.",
+					"{{if:w==0|La lettre **F** n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:w==1|La lettre **L** n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:w==2|La lettre **N** n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas (elle revient en place après un demi-tour, mais un demi-tour n'est pas un pliage).|{{if:w==3|La lettre **P** n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:w==4|La lettre **R** n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas.|{{if:w==5|La lettre **S** n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas (elle revient en place après un demi-tour, mais un demi-tour n'est pas un pliage).|La lettre **Z** n'a $\\textcolor{{{color:primary.0}}}{\\text{aucun axe}}$ : pliée dans n'importe quel sens, ses deux moitiés ne se superposent pas (elle revient en place après un demi-tour, mais un demi-tour n'est pas un pliage).}}}}}}}}}}}}"
+				]
+			},
+			"hint": "Pour chaque lettre, cherche une droite de pliage : à la verticale, puis à l'horizontale."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"o": "0",
+				"z": "4"
+			},
+			"description": "Carré : 4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"o": "1",
+				"z": "2"
+			},
+			"description": "Rectangle : 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"o": "1",
+				"z": "2"
+			},
+			"description": "Erreur : rectangle 4 (diagonales)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"o": "2",
+				"z": "3"
+			},
+			"description": "Équilatéral : 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1"
+			},
+			"description": "Le quadrilatère quelconque",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1"
+			},
+			"description": "Erreur : le rectangle",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"z": "1"
+			},
+			"description": "Diagonale du rectangle : non",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1",
+				"z": "1"
+			},
+			"description": "Erreur : diagonale du rectangle dite axe",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"z": "0"
+			},
+			"description": "Diagonale du carré : oui",
+			"variationIndex": 2
+		},
+		{
+			"description": "A : 1",
+			"variationIndex": 3,
+			"variables": {
+				"l": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "K : 1 (horizontal)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "H : 2",
+			"variationIndex": 3,
+			"variables": {
+				"l": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : H, 1 (le second axe oublié)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un axe : essaie de plier la figure à la verticale, puis à l'horizontale."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "N : 0",
+			"variationIndex": 3,
+			"variables": {
+				"l": "18"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : N, 2 (le demi-tour pris pour des axes)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "18"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des droites qui ne sont pas des axes : une figure qui revient en place après un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : S, 1",
+			"variationIndex": 3,
+			"variables": {
+				"l": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un axe de trop : plie la figure le long de chaque droite que tu as trouvée, les deux moitiés doivent se superposer exactement."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "X : 2",
+			"variationIndex": 3,
+			"variables": {
+				"l": "14"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : X, 4 (les diagonales prises pour des axes)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "14"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des droites qui ne sont pas des axes : une figure qui revient en place après un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "8 : 2",
+			"variationIndex": 3,
+			"variables": {
+				"l": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "N parmi K, A, H : N",
+			"variationIndex": 4,
+			"variables": {
+				"w": "2",
+				"a1": "10",
+				"a2": "0",
+				"a3": "11"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : K (son axe horizontal pas vu)",
+			"variationIndex": 4,
+			"variables": {
+				"w": "2",
+				"a1": "10",
+				"a2": "0",
+				"a3": "11"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "R parmi X, C, U : R",
+			"variationIndex": 4,
+			"variables": {
+				"w": "4",
+				"a1": "13",
+				"a2": "7",
+				"a3": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : X (ses axes pas vus)",
+			"variationIndex": 4,
+			"variables": {
+				"w": "4",
+				"a1": "13",
+				"a2": "7",
+				"a3": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		}
+	]
+}
