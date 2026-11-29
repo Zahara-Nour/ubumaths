@@ -10,10 +10,10 @@ status: outil 100 livré (#3433), outil 107 à faire
 
 _Mis à jour le 2026-11-29, après #3433._
 
-- **État** : outil 100 livré (#3433), passé au § 4 « Livré » d'`outils-manquants.md`. Outil 107 pas commencé.
-- **Prochaine action** : nouveau worktree `../ubumaths-wt-outil-solides-plus` depuis `origin/main` (l'ancien est retiré), puis phase 0 de l'outil 107 (assemblage de solides, CM2-099), et `pnpm prevenir question`.
-- **En attente de David** : rien.
-- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`) ; un assemblage touchera `polyhedronVertices` et `solideTopology`, et ` ```patron ` refuse toute forme hors `PATRON_SOLIDS`.
+- **État** : outil 100 livré (#3433) ; outil 107 (assemblage) codé et commité, tests verts, typecheck 0, lint rapide 0, rendu vu, branche poussée ; revue `code-reviewer` (Sonnet) faite : aucun bug, deux mineurs corrigés.
+- **Prochaine action** : PR ouverte, `pnpm pr:merger` (CI puis merge) ; ensuite passer le 107 au § 4 « Livré » d'`outils-manquants.md` et clore le lot.
+- **En attente de David** : rien (phase 0 du 107 validée le 2026-11-29).
+- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`) ; un assemblage range son profil dans `dims`, d'où `solideTopology(form, dims)` ; ` ```patron ` refuse toute forme hors `PATRON_SOLIDS`.
 - **Worktree / branche** : `../ubumaths-wt-outil-solides-plus` · `feat/outil-solides-plus`.
 
 ## Outil 100 — prisme et pyramide à base de 5 à 8 côtés, prisme couché
@@ -85,4 +85,75 @@ Q1 à Q4 validées telles que recommandées : bases régulières seulement ; cl�
 
 ## Outil 107 — assemblage de solides
 
-Phase 0 après la livraison du 100.
+Sert CM2-099 (« décrire un solide » : compter faces, arêtes, sommets). Leur 6G0-9 montre sept
+assemblages à base régulière de 3, 4, 5, 6 ou 8 côtés : prisme + pyramide dessus (ou dessous),
+prisme + une pyramide de chaque côté, deux pyramides accolées par leur base, deux troncs de
+pyramide accolés par leur grande base, tronc + pyramide. Notre bloc ne dessine qu'un solide.
+
+### Ce que le prof écrit (proposition)
+
+```solide
+forme: assemblage hexagone 2
+etages: pyramide 2, prisme 3, pyramide 2
+```
+
+- `forme: assemblage <base> <côté>` : base **régulière** (`triangle`, `carre`, `pentagone`,
+  `hexagone`, `heptagone`, `octogone`), toujours à l'horizontale.
+- `etages:` du **bas vers le haut**, 1 à 3 étages :
+  - `prisme h` : un étage droit, même base en bas et en haut ;
+  - `pyramide h` : ferme le solide en pointe, seulement en **premier** (pointe en bas) ou en
+    **dernier** (pointe en haut) ;
+  - `tronc h c` : un tronc de pyramide, son autre base a le côté `c`.
+- Exemples : `etages: prisme 3, pyramide 2` (prisme surmonté d'une pyramide) ;
+  `etages: pyramide 2, pyramide 2` (deux pyramides accolées) ;
+  `etages: tronc 1 1, tronc 1 1` avec `forme: assemblage carre 3` (deux troncs accolés par
+  leur grande base) ; `etages: tronc 2 1` seul (un tronc de pyramide).
+
+### Comportements
+
+- **Nominal** : l'exemple ci-dessus dessine un « crayon taillé des deux bouts » à six pans,
+  arêtes cachées en tirets, que l'élève peut tourner comme les autres solides. Le modèle de
+  question (« combien de faces ? ») n'est pas dans ce lot ; la réponse (3 × 6 = 18 faces,
+  5 × 6 = 30 arêtes) reste écrite par le prof.
+- **Sommets, `marquer:`, `points:`** : comme les autres polyèdres ; `sommets:` nomme étage par
+  étage, du bas vers le haut (pointe du bas d'abord, puis chaque base dans le même sens).
+- **Limite** : les autres formes ne changent pas.
+- **Erreur** :
+  - `pyramide` au milieu → « une pyramide ferme le solide : seulement en premier ou en dernier
+    étage » ;
+  - solide **creux** (un étage plus large que ses voisins vers l'intérieur, ex.
+    `etages: tronc 2 1, tronc 2 3`) → refusé : l'élève verrait de fausses arêtes cachées ;
+  - deux étages qui n'en font qu'un (tronc puis pyramide sur la même pente) → refusé : « ces
+    deux étages forment une seule pyramide » ;
+  - `pose:`, `section:`, `cotes:` → refusés sur un assemblage.
+
+### Questions à David
+
+- **Q1** : deux clés (`forme: assemblage hexagone 2` + `etages: …`), ou une seule ligne
+  (`forme: prisme hexagone 2 3 + pyramide 2`) ? Je propose les deux clés : chaque étage se lit
+  seul, du bas vers le haut.
+- **Q2** : trois sortes d'étages seulement (prisme, pyramide, tronc), 3 étages au plus, bases
+  régulières de 3 à 8 côtés (le carré compris) ? C'est ce que montre leur 6G0-9.
+- **Q3** : pas de `cotes:` sur un assemblage (on y compte faces et arêtes, on n'y mesure rien) ?
+- **Q4** : refuser le solide creux plutôt que le dessiner faux ? (Le dessin des arêtes cachées
+  ne sait faire que les solides « bombés ».)
+
+### Réponse de David (2026-11-29)
+
+« Je te suis » : Q1 à Q4 comme recommandées (deux clés `forme:` + `etages:` ; prisme, pyramide,
+tronc, 3 étages au plus, bases régulières de 3 à 8 côtés ; pas de `cotes:` ; solide creux refusé).
+
+### Fait (branche `feat/outil-solides-plus`)
+
+- Formes `assemblage-<base>` ; `dims` = profil (côté du niveau 0, puis hauteur et côté du haut de
+  chaque étage, 0 = pointe) ; `solideTopology(form, dims)` (dims en option, seul l'assemblage en a
+  besoin). `polygonSides` ne répond plus que pour un prisme ou une pyramide.
+- Correction de la phase 0 : le côté de `forme:` est celui du **bas** ; l'exemple « deux troncs
+  accolés » s'écrit `forme: assemblage carre 1` + `etages: tronc 1 3, tronc 1 1`. Une virgule
+  suivie d'un chiffre reste un nombre à virgule (`pyramide 1,5`).
+- Refus en plus de la phase 0 : un étage seul qui est déjà un solide (« un seul prisme : forme:
+  prisme hexagone 2 3 »), un tronc aux deux bases égales.
+- Rendu vu à l'écran (page d'aide, WebKit) : 3 exemples et un cas d'erreur ; l'exemple des deux
+  troncs passé à une base carrée (le pentagone était illisible).
+- Tests : `solide-assemblage.test.ts` (61 : les 7 assemblages de leur 6G0-9 × 6 bases, faces et
+  arêtes comptées) ; deux assemblages de plus dans `solide-bord-en-butee.test.ts`.

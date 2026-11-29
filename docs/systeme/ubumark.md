@@ -1893,6 +1893,14 @@ le prisme triangulaire est couché par défaut (rien n'a changé en prod), celui
 Prisme à n côtés : une base (0 … n−1, premier côté devant ou au sol), puis l'autre dans le même sens ; prisme triangulaire debout : B
 devant, AC au fond (comme le tétraèdre : avec le côté de base devant, le sommet du fond tombait sur l'arête de droite), cotes sur la base
 du haut ; cote de la hauteur d'un prisme debout contre son arête verticale la plus à gauche ;
+**assemblage** (outil n° 107, lot `solides-plus`, `solide-assemblage.test.ts`) : `forme: assemblage <base> a` (base régulière
+`triangle`, `carre`, `pentagone` … `octogone` : `SOLIDE_ASSEMBLAGE_SIDES` ; `a` = côté du bas) + `etages:` obligatoire, 1 à 3 étages
+du bas vers le haut (`prisme h`, `pyramide h` en premier ou dernier seulement, `tronc h c`) ; une virgule suivie d'un chiffre reste un
+nombre à virgule. `dims` = le **profil** (côté du niveau 0, puis hauteur et côté du haut de chaque étage, 0 = une pointe), si bien que
+`solideTopology(form, dims)` (le seul appel qui a besoin de `dims`) et `polyhedronVertices` le lisent sans champ de plus ; sommets étage par
+étage, chaque base dans le sens du prisme debout, une pointe en un seul sommet ; places `dessous` / `dessus` seulement. Refusés par le
+lecteur : étage seul qui est déjà un solide, deux étages de même pente, solide **creux** (la pente des faces latérales doit décroître
+strictement en montant : `hiddenEdges` ne sait que les solides convexes), `cotes:` (sauf `non`), `pose:`, `section:` ;
 nombres > 0, virgule ou point, au plus 1000 et 3 décimales, rapport ≤ 10 (`SOLIDE_MAX_RATIO`) ; cône : hauteur > 0,5 × rayon (`SOLIDE_FLAT_CONE`, sinon le sommet tombe dans l’ellipse). Les dimensions sont des **proportions** : le
 dessin est ramené à `SOLIDE_SIZE` = 4 cm sur son plus grand côté. `sommets:` : un nom par sommet (majuscule,
 puis `'` ou un nombre ; `-` sans nom) dans l'ordre de `solideTopology` — cube, pavé ABCD en **bas** (A devant
