@@ -126,7 +126,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Symétrie axiale                    | 6G7   | 13        | publiée (2026-11-29) | `idees-6e-symetrie`         |
 | Espace                             | 6G8   | 4         | publiée (2026-11-29) | `idees-6e-espace`           |
 | Organisation et gestion de données | 6P1   | 6         | publiée (2026-11-29) | `idees-6e-donnees`          |
-| Probabilités                       | 6P2   | 3         | prise (2026-11-29)   | `idees-6e-probabilites`     |
+| Probabilités                       | 6P2   | 3         | publiée (2026-11-29) | `idees-6e-probabilites`     |
 | Proportionnalité                   | 6P3   | 16        | publiée (2026-11-26) | `idees-6e-proportionnalite` |
 | Pensée informatique                | 6I1   | 10        | prise (2026-11-29)   | `idees-6e-informatique`     |
 
@@ -164,10 +164,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                           | Session                 | Depuis     | Idées laissées par d'autres sessions |
-| -------------------------------------------------- | ----------------------- | ---------- | ------------------------------------ |
-| 78dcb478 Une probabilité est comprise entre 0 et 1 | `idees-6e-probabilites` | 2026-11-29 |                                      |
-| 101cd4bd Probabilité simple                        | `idees-6e-probabilites` | 2026-11-29 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 
