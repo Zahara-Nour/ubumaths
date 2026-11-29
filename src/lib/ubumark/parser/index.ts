@@ -196,6 +196,9 @@ export {
 	isYohakuBlockStart
 } from './yohaku-parser';
 
+// Bloc ```motif
+export { parseMotif, parseMotifContent, findMotifBlocks, isMotifBlockStart } from './motif-parser';
+
 // Bloc ```partage
 export {
 	parsePartage,

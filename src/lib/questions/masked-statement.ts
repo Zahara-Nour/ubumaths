@@ -16,7 +16,8 @@
  * barres de `placer:`, `axe: à choisir` compris : l'échelle ne se déduit plus),
  * ```boite-a-moustaches (les cinq valeurs des boîtes de `placer:`, ou `données:`),
  * ```yohaku (chaque case à remplir devient `[?]`, les totaux sont écrits en `totaux:` : ils
- * ne se calculent plus sans la solution).
+ * ne se calculent plus sans la solution), ```motif (la dernière étape devient `etape: ? 3x5`,
+ * la taille de sa boîte : la grille vide de l'élève ne change pas, son dessin ne part pas).
  * Lot 2, des lignes réécrites (David, journal § 7) :
  * - ```cubes `retrouver:` : `hauteurs: ? ? / 0 ?` (l'empreinte est la vue de dessus,
  *   donnée) et `vues: face 2 1 ; droite 1 2` (tout assemblage qui a ces vues est juste :
@@ -61,6 +62,11 @@ import {
 	parseYohakuContent,
 	YOHAKU_MASQUEE
 } from '#lib/ubumark/parser/yohaku-parser.ts';
+import {
+	findMotifsAConstruire,
+	MOTIF_MASQUEE,
+	parseMotifContent
+} from '#lib/ubumark/parser/motif-parser.ts';
 import {
 	findHorlogesToPlace,
 	isMaskedPlacerValue,
@@ -129,6 +135,10 @@ const BUILD_LINE = /^(construire\s*:)(.*)$/i;
 const YOHAKU_LIGNE = /^(ligne\s*:)(.*)$/i;
 /** Case d'une grille yohaku entre crochets, masquée ou non */
 const YOHAKU_CASE_A_REMPLIR = /^\[(.*)\]$/;
+/** Ligne `etape:` d'un motif (accent compris) */
+const MOTIF_ETAPE = /^[ée]tape\s*:\s*(.*)$/i;
+/** Toute ligne `clé:` d'un motif (le dessin n'en a jamais) */
+const MOTIF_KEY = /^[A-Za-zÀ-ÿ]+\s*:/;
 const COLORIER_LINE = /^(colorier\s*:)(.*)$/i;
 const ATTENDU_LINE = /^(attendu\s*:)(.*)$/i;
 const RESERVE_LINE = /^réserve\s*:/i;
@@ -254,6 +264,46 @@ function maskYohaku(block: FoundBlock): MaskLine {
 		if (masked === null || typeof masked !== 'string' || rank !== derniere) return masked;
 		return [masked, `totaux: ${spec.totaux}`];
 	};
+}
+
+/**
+ * Motif à continuer : la dernière étape devient `etape: ? 3x5` (la taille de sa boîte), son
+ * dessin est retiré. Bloc illisible : laissé tel quel (le générateur le refuse).
+ */
+function maskMotif(block: FoundBlock): MaskLine {
+	const spec = parseMotifContent(block.body.join('\n')).spec;
+	if (spec === null || spec.attendue === null) return () => null;
+	const { rows, cols } = spec.boite;
+	const last = lastStepRank(block.body);
+	let inLast = false;
+	return (line, rank) => {
+		if (rank === last) {
+			inLast = true;
+			return `etape: ${MOTIF_MASQUEE} ${rows}x${cols}`;
+		}
+		if (!inLast) return null;
+		if (MOTIF_KEY.test(line.trim())) {
+			inLast = false;
+			return null;
+		}
+		return [];
+	};
+}
+
+/** Rang de la dernière ligne `etape:` d'un motif ; -1 sans étape */
+function lastStepRank(body: readonly string[]): number {
+	return body.reduce((last, line, rank) => (MOTIF_ETAPE.test(line.trim()) ? rank : last), -1);
+}
+
+/** Un motif dont la dernière étape est `etape: ?`, sans dessin dessous */
+function motifMasked(block: FoundBlock): boolean {
+	const last = lastStepRank(block.body);
+	if (last === -1) return true;
+	const value = MOTIF_ETAPE.exec(block.body[last].trim())![1].trim();
+	if (!value.startsWith(MOTIF_MASQUEE)) return false;
+	const after = block.body.slice(last + 1);
+	const end = after.findIndex((line) => MOTIF_KEY.test(line.trim()));
+	return (end === -1 ? after : after.slice(0, end)).every((line) => line.trim() === '');
 }
 
 /** Une grille yohaku dont toutes les cases à remplir sont `[?]` */
@@ -762,6 +812,8 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		...leaks('trous', own(findTrousToPlace(statement)), (block) => !trousHasFilledHole(block.body)),
 		// Grille yohaku : la solution de l'auteur est la réponse, où qu'il soit
 		...leaks('yohaku', findYohakusARemplir(statement), yohakuMasked),
+		// Motif à continuer : la dernière étape est la réponse
+		...leaks('motif', own(findMotifsAConstruire(statement)), motifMasked),
 		// Programme Python : jamais masqué, la solution de l'auteur juge dans le navigateur ; le
 		// bloc n'entre pas dans une évaluation (Q1), cette garde l'écarte s'il y arrivait
 		...leaks('python', findPythonsAEcrire(statement), () => false),
@@ -832,6 +884,10 @@ export function maskGestureAnswers(statement: string): string {
 	maskBlocks(findCalculsToProgram(statement), () => keyLine(ATTENDU_LINE, () => MASKED_VALUE));
 	maskBlocks(findHorlogesToPlace(statement), () => keyLine(PLACER_LINE, maskedPlacerValue));
 	maskBlocks(findYohakusARemplir(statement), maskYohaku);
+	maskBlocks(
+		findMotifsAConstruire(statement).filter((b) => !b.nested),
+		maskMotif
+	);
 	const build = keyLine(BUILD_LINE, () => MASKED_VALUE);
 	maskBlocks(findBuildCollections(statement), () => build);
 	maskBlocks(findBuildMonnaies(statement), maskMonnaie);

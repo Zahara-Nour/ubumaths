@@ -139,6 +139,7 @@ import {
 	parseYohakuContent,
 	isYohakuBlockStart
 } from './yohaku-parser';
+import { findMotifBlocks, parseMotif, parseMotifContent, isMotifBlockStart } from './motif-parser';
 import {
 	findPartageBlocks,
 	parsePartage,
@@ -568,6 +569,7 @@ function parseBlocks(
 	const robotBlocks = findRobotBlocks(lines);
 	const labyrintheBlocks = findLabyrintheBlocks(lines);
 	const yohakuBlocks = findYohakuBlocks(lines);
+	const motifBlocks = findMotifBlocks(lines);
 	const pythonAEcrireBlocks = findPythonAEcrireBlocks(lines);
 	const engrenagesBlocks = findEngrenagesBlocks(lines);
 	const partageBlocks = findPartageBlocks(lines);
@@ -606,6 +608,7 @@ function parseBlocks(
 		{ ranges: robotBlocks, parse: parseRobot, language: 'robot' },
 		{ ranges: labyrintheBlocks, parse: parseLabyrinthe, language: 'labyrinthe' },
 		{ ranges: yohakuBlocks, parse: parseYohaku, language: 'yohaku' },
+		{ ranges: motifBlocks, parse: parseMotif, language: 'motif' },
 		{
 			ranges: pythonAEcrireBlocks,
 			parse: parsePythonAEcrire,
@@ -691,6 +694,7 @@ function parseBlocks(
 			...robotBlocks,
 			...labyrintheBlocks,
 			...yohakuBlocks,
+			...motifBlocks,
 			...pythonAEcrireBlocks,
 			...engrenagesBlocks,
 			...partageBlocks,
@@ -722,6 +726,7 @@ function parseBlocks(
 			...findRobotBlocks(originalLines),
 			...findLabyrintheBlocks(originalLines),
 			...findYohakuBlocks(originalLines),
+			...findMotifBlocks(originalLines),
 			...findPythonAEcrireBlocks(originalLines),
 			...findEngrenagesBlocks(originalLines),
 			...findPartageBlocks(originalLines),
@@ -1932,6 +1937,12 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'yohaku'
 	},
 	{
+		is: isMotifBlockStart,
+		find: findMotifBlocks,
+		parse: parseMotif,
+		language: 'motif'
+	},
+	{
 		is: isPythonAEcrireBlockStart,
 		find: findPythonAEcrireBlocks,
 		parse: parsePythonAEcrire,
@@ -2233,6 +2244,10 @@ function parseContentWithCodeBlocks(
 			// Grille yohaku dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
 			blocks.push(parseYohakuContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'motif') {
+			// Motif dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans case
+			// (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseMotifContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'partage') {
 			// Partage dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parsePartageContent(restoreMathPlaceholders(code, placeholders)));

@@ -92,7 +92,7 @@ function signedIntegerMagnitude(node: MathNode): bigint | null {
  */
 function isRationalLiteral(node: MathNode): boolean {
 	const n = unwrap(node);
-	if (isNumber(n)) return true;
+	if (isNumber(n) || isPowerOfTen(n) || isScientificNotation(n)) return true;
 	if (n.type === 'opposite')
 		return unwrap(n.operand).type !== 'opposite' && isRationalLiteral(n.operand);
 	if (n.type === 'division') {
@@ -101,6 +101,39 @@ function isRationalLiteral(node: MathNode): boolean {
 		return num !== null && den !== null && den > 1n && gcd(num, den) === 1n;
 	}
 	return false;
+}
+
+/**
+ * Puissance de 10 d'exposant entier autre que 0 et 1 (`10^{-3}`, `10^{6}`) : écriture exacte
+ * usuelle, gardée telle quelle (décision de David du 2026-11-29). `2^{10}`, `3^{-1}` ne le sont pas.
+ */
+function isPowerOfTen(node: MathNode): boolean {
+	const n = unwrap(node);
+	if (n.type !== 'superscript') return false;
+	const base = unwrap(n.base);
+	if (!isNumber(base) || base.value !== '10') return false;
+	const exponent = signedIntegerMagnitude(n.superscript);
+	if (exponent === null || exponent === 0n) return false;
+	return !(unwrap(n.superscript).type !== 'opposite' && exponent === 1n);
+}
+
+/** Nombre écrit d'un chiffre non nul avant la virgule (1 ≤ |a| < 10), signe moins permis */
+function isScientificMantissa(node: MathNode): boolean {
+	const n = unwrap(node);
+	const number = n.type === 'opposite' ? unwrap(n.operand) : n;
+	return isNumber(number) && /^[1-9]([.,]\d+)?$/.test(number.value) && number.value !== '1';
+}
+
+/**
+ * Notation scientifique : a × 10ⁿ, a d'un chiffre non nul avant la virgule, autre que 1
+ * (`3 \times 10^{-3}`, `-2,5 \times 10^{6}`). `12 \times 10^3`, `0,5 \times 10^{-3}`, `1 \times 10^3`
+ * n'en sont pas : un calcul reste à faire.
+ */
+function isScientificNotation(node: MathNode): boolean {
+	const n = unwrap(node);
+	if (n.type !== 'multiplication') return false;
+	const factors = flattenProductShallow(n).map(({ factor }) => factor);
+	return factors.length === 2 && isScientificMantissa(factors[0]) && isPowerOfTen(factors[1]);
 }
 
 /** Racine carrée d'un nombre rationnel (`√2`, `√(1/2)`) */
@@ -186,10 +219,12 @@ function faultHere(node: MathNode): Fault | null {
 	// Signe double : −(−π)
 	if (node.type === 'opposite' && unwrap(node.operand).type === 'opposite') return 'calculation';
 
-	// Exposant qui vaut 1 : π¹
+	// Exposant qui vaut 1 ou 0 : π¹, 10^{-0}
 	if (node.type === 'superscript') {
 		const exponent = exactRational(node.superscript);
 		if (exponent !== null && exponent.n === 1n && exponent.d === 1n) return 'calculation';
+		// Exposant nul, −0 compris (lu comme un zéro signé) : 10^{-0}
+		if (exponent?.n === 0n || unwrap(node.superscript).type === 'signed-zero') return 'calculation';
 	}
 
 	if (node.type === 'division') {
@@ -229,7 +264,7 @@ function faultHere(node: MathNode): Fault | null {
 		if (somePair(symbolic, differByRationalFactor)) return 'likeTerms';
 	}
 
-	if (node.type === 'multiplication') {
+	if (node.type === 'multiplication' && !isScientificNotation(node)) {
 		const factors = flattenProductShallow(node).map(({ factor }) => factor);
 		const rational = factors.filter((f) => exactRational(f) !== null);
 		if (rational.length > 1) return 'calculation';
@@ -280,6 +315,18 @@ function isUnit(r: Rational | null): boolean {
 	return r !== null && r.d === 1n && (r.n === 1n || r.n === -1n);
 }
 
+/** Plus grand exposant entier (en valeur absolue) lu sans refuser l'écriture */
+const MAX_EXPONENT = 1000n;
+
+/** Un exposant entier écrit dépasse `MAX_EXPONENT` */
+function hasHugeExponent(node: MathNode): boolean {
+	if (node.type === 'superscript') {
+		const exponent = signedIntegerMagnitude(node.superscript);
+		if (exponent !== null && exponent > MAX_EXPONENT) return true;
+	}
+	return childrenOf(node).some(hasHugeExponent);
+}
+
 /** Enfants d'un nœud, dans l'ordre de lecture */
 function childrenOf(node: MathNode): MathNode[] {
 	switch (node.type) {
@@ -319,6 +366,9 @@ function firstFault(node: MathNode): Fault | null {
  * faire. La valeur n'est pas jugée ici.
  */
 export function analyzeExactReduced(node: MathNode): ExactReducedAnalysis {
+	// Exposant démesuré (10^{99999999}) : la valeur exacte coûterait des secondes, et aucun
+	// élève ne l'écrit ; refusé sans calcul
+	if (hasHugeExponent(node)) return { kind: 'calculation' };
 	const fault = firstFault(node);
 	return fault === null ? { kind: 'ok' } : { kind: fault };
 }
