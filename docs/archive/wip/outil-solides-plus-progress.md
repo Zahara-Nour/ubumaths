@@ -1,20 +1,19 @@
 ---
 title: Lot d'outils solides-plus (outils 100 et 107)
 date: 2026-11-29
-status: outil 100 livré (#3433), outil 107 à faire
+status: lot clos — outils 100 (#3433) et 107 (#3437) livrés
 ---
 
 # Lot `solides-plus` — outils 100, puis 107
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3433._
+_Mis à jour le 2026-11-30, après #3437._
 
-- **État** : outil 100 livré (#3433) ; outil 107 (assemblage) codé et commité, tests verts, typecheck 0, lint rapide 0, rendu vu, branche poussée ; revue `code-reviewer` (Sonnet) faite : aucun bug, deux mineurs corrigés.
-- **Prochaine action** : PR ouverte, `pnpm pr:merger` (CI puis merge) ; ensuite passer le 107 au § 4 « Livré » d'`outils-manquants.md` et clore le lot.
-- **En attente de David** : rien (phase 0 du 107 validée le 2026-11-29).
-- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`) ; un assemblage range son profil dans `dims`, d'où `solideTopology(form, dims)` ; ` ```patron ` refuse toute forme hors `PATRON_SOLIDS`.
-- **Worktree / branche** : `../ubumaths-wt-outil-solides-plus` · `feat/outil-solides-plus`.
+- **État** : lot `solides-plus` clos ; outil 100 livré (#3433), outil 107 livré (#3437), tous deux au § 4 d'`outils-manquants.md`.
+- **Prochaine action** : aucune (journal archivé).
+- **En attente de David** : rien.
+- **Worktree / branche** : retirés.
 
 ## Outil 100 — prisme et pyramide à base de 5 à 8 côtés, prisme couché
 
