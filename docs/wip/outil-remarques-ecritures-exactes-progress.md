@@ -8,14 +8,14 @@ status: outil 95 codé, PR à ouvrir
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 95 codé._
+_Mis à jour le 2026-11-29, PR ouverte._
 
-- **État** : outil 95 codé (f0a844a20f), tests verts, revue Opus en cours · **Prochaine action** :
-  PR, `pnpm pr:merger`, puis ligne 95 au § 4 « Livré » et lot clos · **En attente de David** :
-  specs de 22 modèles publiés qui nomment encore `products` / `reducedFractions` (même statut,
-  autre remarque) : migration de contenu ou non · **Pièges en cours** : mesure de toutes les specs
-  par `scratchpad/mesure` (base locale, `runAllTestSpecs`) · **Worktree / branche** :
-  `../ubumaths-wt-outil-remarques-ecritures-exactes`, `feat/outil-remarques-ecritures-exactes`.
+- **État** : outil 95 codé, revue Opus traitée (points 1, 5, 7 corrigés), PR ouverte, pas mergée ·
+  **Prochaine action** : réponse de David, puis `pnpm pr:merger`, ligne 95 au § 4 « Livré », lot
+  clos · **En attente de David** : (A) ½√3 juste pour √3/2 (bad_form avant) ; (B) migration de
+  contenu des specs de 22 modèles publiés (noms de remarques) · **Pièges en cours** : mesure de
+  toutes les specs par un script de la session (base locale, `runAllTestSpecs`) · **Worktree /
+  branche** : `../ubumaths-wt-outil-remarques-ecritures-exactes`, `feat/outil-remarques-ecritures-exactes`.
 
 ## Outil 95 — remarques de présentation fausses
 
@@ -61,6 +61,16 @@ juste (Q2). Les autres : `products` → `numberFirst` (`y*3`, `(y+6)*7`, `\pi\ti
 `reducedFractions` retiré de `\frac{9\times6}{5\times5}`, `\frac{4\times2}{3}x^3` (irréductibles,
 `form` les juge). 22 modèles publiés concernés ; corpus `data/relecture` (8 fichiers) mis à jour.
 `\frac{1}{2}\sqrt{2}x^2` a maintenant la forme de `\frac{\sqrt{2}}{2}x^2` (oracle des primitives).
+
+### Revue Opus (2026-11-29)
+
+Corrigés : `\frac{-3\times\sqrt{2}}{2}` recevait encore `reducedFractions` ; `2\sqrt{3}\times5`,
+`2x\times3` recevaient « écris le nombre devant » (calcul à faire : `products` comme avant) ;
+l'éditeur affichait « Défaut (warn) » pour `numberFirst` (maintenant « comme Symbole de
+multiplication »). À dire à David : ½√3, 3/2 √2, −½√3 passent de mauvaise forme à juste pour √3/2
+(√ d'un nombre rangée comme une lettre, comme ½x = x/2) ; `\cos(x)\times2`, `\sqrt{x}\times2`
+reçoivent `numberFirst` ; `\frac{3\times2}{5}` n'a plus de remarque de fraction (fausse : 6/5 est
+irréductible), `form` la juge toujours.
 
 ## Historique
 
