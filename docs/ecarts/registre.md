@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V146 · L143 · M60 · C44 · D45 · T38 · E92
+Derniers numéros : V149 · L143 · M60 · C44 · D45 · T38 · E92
 
 ## Écarts
 
@@ -375,3 +375,6 @@ Derniers numéros : V146 · L143 · M60 · C44 · D45 · T38 · E92
 - V144 · bug visible · mathAST solveur · `.résoudre sin 2x / sin x = 0` rend S = {π/2} au lieu de {π/2 + kπ} : la famille du numérateur est écartée en entier parce que certains de ses membres (kπ) annulent le dénominateur ; vu à l'Atelier le 2026-11-29, à l'ouverture du chantier familles-periodiques · preuve : test tests/ecarts/mathast.test.ts › V144 · à faire (chantier familles-periodiques)
 - V145 · bug visible · mathAST solveur · `.résoudre tan x + 1/tan x = 2` rend S = {π/4}, sans « + kπ » (attendu π/4 + kπ ; de même avec un argument décalé, tan(x+1) + 1/tan(x+1) = 2 rend {π/4 − 1}) : la famille périodique est perdue ; vu à la sonde de la PR 3 du chantier familles-periodiques le 2026-11-29, sans cas réel d'élève · preuve : à la main · à faire
 - V146 · bug visible · mathAST domaine · `.domaine tan(2(x+1))` (de même 1/sin(2(x+1)), 1/cos(2(x+1)), 1/sin(2(x))) rend un texte brut à seize décimales, « ℝ \ {-0,21460183660255172 + k·1,5707963267948966 : k ∈ ℤ} », au lieu de D = ℝ ∖ {π/4 − 1 + kπ/2} ; l'argument écrit 2x+2 ou 2x rend la bonne réponse ; vu à la sonde de la PR 3 du chantier familles-periodiques le 2026-11-29 · preuve : à la main · à faire
+- V147 · bug visible · mathAST solveur · la famille périodique d'un produit n'est pas filtrée par le domaine : `.résoudre √(x − 2) cos x = 0` rend π/2 + kπ (π/2 < 2 n'est pas solution), `ln(x) sin(x) = 0` rend kπ avec k ≤ 0 ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
+- V148 · bug visible · mathAST solveur · des membres d'une famille de solutions tombent sur des pôles : `.résoudre (x − π/2) tan x cos x = 0` rend kπ/2 (tan n'est pas définie en π/2 + kπ), `tan(x − 1) sin(2x − 2) = 0` rend 1 + kπ/2 ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
+- V149 · bug visible · mathAST solveur · une famille privée d'un seul point ne s'écrit pas, la réponse est une liste finie : `.résoudre sin x / x = 0` rend S = {π} (attendu kπ, k ≠ 0), `sin 2x / (√x sin x) = 0` rend {π/2}, `sin 2x / (sin x (x − π/2)) = 0` rend ∅ (attendu π/2 + kπ, k ≠ 0) ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
