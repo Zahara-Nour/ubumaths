@@ -1,20 +1,22 @@
 ---
 title: Lot figure-codes — poser les codes et les noms des sommets (outil n° 86)
 date: 2026-11-29
-status: phase 0 écrite, en attente de David
+status: outil 86 codé, PR à ouvrir
 ---
 
 # Lot `figure-codes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant toute PR._
+_Mis à jour le 2026-11-29, avant la PR de l'outil 86._
 
-- **État** : lot réservé (131195d1e6) ; phase 0 de l'outil 86 écrite ci-dessous, rien de codé.
-- **Prochaine action** : attendre la réponse de David aux questions Q1 à Q4, puis tests rouges.
-- **En attente de David** : Q1 à Q4 de la phase 0.
-- **Pièges en cours** : même composant (`FigureACompleterView.svelte`) que `colorier-region` et
-  `demi-droite`, en cours : `merge origin/main` avant la PR.
+- **État** : outil 86 codé (juge `codes.ts`, vue `FigureCodesView.svelte`, PDF sans noms), tests verts,
+  doc à jour ; revue `code-reviewer` puis PR.
+- **Prochaine action** : PR → `pnpm pr:merger` ; après le merge, ligne 86 au § 4 « Livré »
+  d'`outils-manquants.md`, puis clore le lot (un seul outil).
+- **En attente de David** : rien (Q1 à Q4 : « je suis tes recos », 2026-11-29).
+- **Pièges en cours** : `FigureBlock.svelte` / `FigureBlockView.svelte` touchés, comme peut-être
+  `colorier-region` et `demi-droite` : `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-figure-codes`, `feat/outil-figure-codes`.
 
 ## Outil n° 86 — phase 0 (2026-11-29)
@@ -89,3 +91,13 @@ polygone(A, B, C)
   `construction/` (juges), `FigureACompleterView.svelte`, `marque_segment` et
   `angle(…, marque="carre")` du langage des figures (déjà dessinés à l'écran et au PDF). Phase 0
   écrite.
+- 2026-11-29 : David : « je suis tes recos » (Q1 code juste en plus accepté, Q2 angles égaux plus tard,
+  Q3 symboles hors outil, Q4 un seul outil Codes qui tourne 1-2-3-rien).
+- 2026-11-29 : outil 86 codé. Choix : une vue à part (`FigureCodesView.svelte`, chargée par
+  `FigureBlock` quand la figure a `verifier: codes`) plutôt que d'étendre `FigureACompleterView` (2 100
+  lignes, partagé avec deux lots en cours) ; réponse à part (`nom(…)`, `trait(…)`, `droit(…)`), jugée
+  avant la lecture des tracés ; sommets et côtés lus par `constructionShapes` (les mêmes que le juge).
+  Noms cachés à l'écran (`hidePointLabels` de `FigureBlockView`) et au PDF (option `hidePointLabels`
+  d'`exportToTypst`). Outils `noms` / `codes` refusés ailleurs et dans une figure de travail. Rendu vu
+  dans le navigateur des tests (captures iPhone : départ, noms, codes, corrigé) ; à la correction, les
+  codes de l'élève se mêlaient aux codes attendus → seuls les attendus restent.
