@@ -19,7 +19,7 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`                  |
 | Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | prise (2026-11-29)                                         | `idees-2de-calcul-litteral`      |
 | Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`            |
-| Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`            |
+| Fonctions                                     | 2F             | 38        | publiée (2026-11-29)                                       | `idees-2de-fonctions`            |
 | Statistiques                                  | 2S             | 19        | publiée (2026-11-29)                                       | `idees-2de-statistiques`         |
 | Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`         |
 | Informations chiffrées                        | 2I             | 10        | prise (2026-11-29)                                         | `idees-2de-information-chiffree` |
@@ -168,26 +168,6 @@ de contenu appliquée en prod.
 | Modèle (id court, titre)                                        | Session                          | Depuis     | Idées laissées par d'autres sessions |
 | --------------------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
 | 59694d66 Construire le symétrique d'une figure                  | `idees-6e-symetrie`              | 2026-11-29 |                                      |
-| 9723b1e4 Ensemble de définition d'un quotient                   | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 345beb60 Lire l'ensemble de définition sur une courbe           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 37f39db3 Antécédents par la fonction carré                      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| ddc60d24 Coordonnées d'un point de la courbe                    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| bcfbf5f8 Un point est-il sur la courbe ? (par le calcul)        | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 08c059b8 Résoudre graphiquement une inéquation x² < k           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 17809937 Déterminer graphiquement des antécédents               | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 406fd9a8 Résoudre graphiquement une équation f(x) = g(x)        | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 7efd2e76 Résoudre graphiquement une inéquation f(x) < g(x)      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 39154ac5 Extremums lus sur une courbe                           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| e372112e Maximum et minimum sur un intervalle                   | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 4f887f53 Comparer des images par le sens de variation           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 7c0ee046 Déterminer le sens de variation d'une fonction affine  | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 8725107f Déterminer une fonction affine par deux images         | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 9414e0a3 Lire les coefficients d'une affine sur son expression  | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| b213f446 Représenter graphiquement une fonction affine          | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 1048e462 La fonction inverse                                    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 0f673c27 Tableau de signes d'une expression du premier degré    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 95ee57c8 Résoudre graphiquement f(x) < k sur une courbe         | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 7f82d15a Dresser le tableau de variations lu sur sa courbe      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
 | d1648508 Factoriser une expression du second degré              | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | c1c9cfc3 Application numérique d'une formule                    | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | ec690625 Isoler une grandeur dans une formule                   | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
