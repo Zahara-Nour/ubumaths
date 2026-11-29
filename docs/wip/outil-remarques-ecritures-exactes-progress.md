@@ -1,19 +1,20 @@
 ---
 title: Lot d'outils remarques-ecritures-exactes (n° 95)
 date: 2026-11-29
-status: phase 0 posée, en attente de David
+status: outil 95 codé, PR à ouvrir
 ---
 
 # Lot `remarques-ecritures-exactes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0._
+_Mis à jour le 2026-11-29, outil 95 codé._
 
-- **État** : phase 0 de l'outil 95 posée (ci-dessous), rien codé · **Prochaine action** : réponse
-  de David aux questions Q1-Q3, puis tests rouges dans `mathAST/superflu/__tests__/` · **En
-  attente de David** : Q1, Q2, Q3 · **Pièges en cours** : les remarques jugent toutes les cases,
-  avec ou sans forme : passer `pnpm question:specs` avant et après · **Worktree / branche** :
+- **État** : outil 95 codé (f0a844a20f), tests verts, revue Opus en cours · **Prochaine action** :
+  PR, `pnpm pr:merger`, puis ligne 95 au § 4 « Livré » et lot clos · **En attente de David** :
+  specs de 22 modèles publiés qui nomment encore `products` / `reducedFractions` (même statut,
+  autre remarque) : migration de contenu ou non · **Pièges en cours** : mesure de toutes les specs
+  par `scratchpad/mesure` (base locale, `runAllTestSpecs`) · **Worktree / branche** :
   `../ubumaths-wt-outil-remarques-ecritures-exactes`, `feat/outil-remarques-ecritures-exactes`.
 
 ## Outil 95 — remarques de présentation fausses
@@ -42,6 +43,27 @@ _Mis à jour le 2026-11-29, phase 0._
 - **Q3 (× devant un nombre : x × 2, √2 × 3, (π − 1) × 0,5)** : (a) remarque gardée, message changé
   (« Écris le nombre devant : 3√2 ») — recommandé ; (b) plus de remarque ; (c) rien ne change.
 
+### Décisions de David (2026-11-29, « je te suis »)
+
+Q1, Q2 et Q3 (a), comme recommandé. Choix de mise en œuvre de la session, à signaler :
+
+- Q3 (a) = contrainte neuve `numberFirst` (« Écris le nombre devant : 2x plutôt que x × 2. »),
+  placée avant `products` ; sans réglage propre, elle prend celui de `products` (15 modèles en
+  base ont `products: off`) ;
+- (−3√2)/2 : √ d'un nombre compte comme une lettre dans la notation des monômes (comme (−2x)/3) ;
+  `\frac{-3}{4}` (nombres seuls) garde sa remarque d'avant ;
+- `numberFirst` ne juge pas un calcul entre nombres (10 × 9 × 8, (5 + 3) × 2).
+
+### Mesure sur les specs (34 696 specs, 3 030 modèles de la base locale)
+
+49 specs changent de remarque, une seule de statut : `3n+4\times\frac{…}{…}` perfectible →
+juste (Q2). Les autres : `products` → `numberFirst` (`y*3`, `(y+6)*7`, `\pi\times12`), et
+`reducedFractions` retiré de `\frac{9\times6}{5\times5}`, `\frac{4\times2}{3}x^3` (irréductibles,
+`form` les juge). 22 modèles publiés concernés ; corpus `data/relecture` (8 fichiers) mis à jour.
+`\frac{1}{2}\sqrt{2}x^2` a maintenant la forme de `\frac{\sqrt{2}}{2}x^2` (oracle des primitives).
+
 ## Historique
+
+- 2026-11-29 : outil 95 codé et commité (f0a844a20f).
 
 - 2026-11-29 : lot réservé par `pnpm outils lancer` (5b3981110b), worktree ouvert, constat mesuré.
