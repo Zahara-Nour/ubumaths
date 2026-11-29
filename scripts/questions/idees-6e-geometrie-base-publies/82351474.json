@@ -1,0 +1,291 @@
+{
+	"id": "82351474-f11f-430d-b74e-f850c00b684b",
+	"title": "Construire un rectangle ou un carré de dimensions données",
+	"description": "Construire sur papier uni, à l'équerre et à la règle graduée, un rectangle ou un carré dont un côté est tracé et les dimensions données en cm",
+	"grades": ["CM1", "CM2"],
+	"level": 2,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"statement": "Le côté $[AB]$, de ${{l}}\\,\\text{cm}$, est tracé. Construis le rectangle $ABCD$ tel que $BC = {{h}}\\,\\text{cm}$. Trace les angles droits avec l'équerre et prends les longueurs sur la règle graduée.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: rectangle A ; B ; C ; D : BC = {{h}} cm\n---\nA = point(2, 1, etiquette=\"bas\")\nB = point({{eval:2+l}}, 1, etiquette=\"bas\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**En $B$** : l'équerre le long de $[AB]$, l'angle droit en $B$ ; on trace la perpendiculaire. La règle posée avec son $0$ sur $B$ : $\\textcolor{{{color:primary.0}}}{C}$ est à ${{h}}\\,\\text{cm}$.",
+					"**En $A$** : de même, $\\textcolor{{{color:primary.0}}}{D}$ sur la perpendiculaire en $A$, à ${{h}}\\,\\text{cm}$. On trace $[BC]$, $[AD]$ et $[CD]$."
+				]
+			}
+		},
+		{
+			"statement": "Le côté $[AB]$, de ${{c}}\\,\\text{cm}$, est tracé. Construis le carré $ABCD$. Trace les angles droits avec l'équerre et prends les longueurs sur la règle graduée.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: carre A ; B ; C ; D\n---\nA = point(2, 1, etiquette=\"bas\")\nB = point({{eval:2+c}}, 1, etiquette=\"bas\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..7"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre côtés d'un carré ont la même longueur, ${{c}}\\,\\text{cm}$, et ses angles sont droits.",
+					"**En $B$** : l'équerre le long de $[AB]$, la perpendiculaire en $B$ ; la règle posée avec son $0$ sur $B$ : $\\textcolor{{{color:primary.0}}}{C}$ est à ${{c}}\\,\\text{cm}$. De même $\\textcolor{{{color:primary.0}}}{D}$ en $A$. On trace $[BC]$, $[AD]$ et $[CD]$."
+				]
+			}
+		},
+		{
+			"statement": "Voici le schéma {{if:t==0|du rectangle $ABCD$|du carré $ABCD$}}. Il n'est pas en vraie grandeur : lis ses codes et ses longueurs.\n\n{{if:t==0|```figure\nfenetre: -0.4 ; 8 ; -0.6 ; 4.2\ntaille: petite\ndescription: Un schéma codé, qui n'est pas en vraie grandeur.\n---\nA = point(0.4, 0.5, etiquette=\"bas-gauche\")\nB = point(6.3, 0.7, etiquette=\"bas-droite\")\nC = point(6.1, 3.2, etiquette=\"haut-droite\")\nD = point(0.5, 3.0, etiquette=\"haut-gauche\")\npolygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\nangle(D, A, B, marque=\"carre\", couleur=\"noir\")\nangle(A, B, C, marque=\"carre\", couleur=\"noir\")\nangle(B, C, D, marque=\"carre\", couleur=\"noir\")\nangle(C, D, A, marque=\"carre\", couleur=\"noir\")\ntexte(3.35, 0.1, \"{{l}} cm\")\ntexte(7.1, 1.95, \"{{h}} cm\")\n```|```figure\nfenetre: -0.4 ; 8 ; -0.6 ; 4.2\ntaille: petite\ndescription: Un schéma codé, qui n'est pas en vraie grandeur.\n---\nA = point(1.2, 0.4, etiquette=\"bas-gauche\")\nB = point(4.6, 0.6, etiquette=\"bas-droite\")\nC = point(4.5, 3.8, etiquette=\"haut-droite\")\nD = point(1.1, 3.6, etiquette=\"haut-gauche\")\npolygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\nmarque_segment(A, B)\nmarque_segment(B, C)\nmarque_segment(C, D)\nmarque_segment(D, A)\nangle(D, A, B, marque=\"carre\", couleur=\"noir\")\nangle(A, B, C, marque=\"carre\", couleur=\"noir\")\nangle(B, C, D, marque=\"carre\", couleur=\"noir\")\nangle(C, D, A, marque=\"carre\", couleur=\"noir\")\ntexte(2.9, -0.1, \"{{c}} cm\")\n```}}\n\nLe côté $[AB]$ est tracé. Construis {{if:t==0|le rectangle|le carré}} $ABCD$ en vraie grandeur : les angles droits avec l'équerre, les longueurs sur la règle graduée.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: {{if:t==0|rectangle A ; B ; C ; D : BC = {{h}} cm|carre A ; B ; C ; D}}\n---\nA = point(2, 1, etiquette=\"bas\")\nB = point({{if:t==0|{{eval:2+l}}|{{eval:2+c}}}}, 1, etiquette=\"bas\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "l",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{if:t==0|Le schéma dit : quatre angles droits (petits carrés), $AB = {{l}}\\,\\text{cm}$ et $BC = {{h}}\\,\\text{cm}$. Ce sont les mesures à prendre, pas celles du dessin.|Le schéma dit : quatre côtés de même longueur (mêmes traits), quatre angles droits, et $AB = {{c}}\\,\\text{cm}$ : tous les côtés mesurent ${{c}}\\,\\text{cm}$.}}",
+					"**En $B$** : l'équerre le long de $[AB]$, l'angle droit en $B$ ; on trace la perpendiculaire. La règle posée avec son $0$ sur $B$ : $\\textcolor{{{color:primary.0}}}{C}$ est à {{if:t==0|${{h}}\\,\\text{cm}$|${{c}}\\,\\text{cm}$}}.",
+					"**En $A$** : de même, $\\textcolor{{{color:primary.0}}}{D}$ sur la perpendiculaire en $A$, à la même distance. On trace $[BC]$, $[AD]$ et $[CD]$."
+				]
+			},
+			"hint": "Lis sur le schéma la longueur de $[BC]$ : {{if:t==0|elle est écrite à côté du côté.|les traits disent qu'il mesure comme $[AB]$.}}"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": [
+				"droite(9;1;9;8)|regle(9;1;9;2;1)|segment(9;1;9;4)|droite(2;1;2;8)|regle(2;1;2;2;1)|segment(2;1;2;4)|segment(9;4;2;4)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "3",
+				"l": "7"
+			},
+			"description": "Rectangle 7 × 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"droite(11;1;11;10)|regle(11;1;11;2;1)|segment(11;1;11;6)|droite(2;1;2;10)|regle(2;1;2;2;1)|segment(2;1;2;6)|segment(11;6;2;6)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "5",
+				"l": "9"
+			},
+			"description": "Rectangle 9 × 5",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"droite(9;1;9;8)|regle(9;1;9;2;1)|segment(9;1;9;4.5)|droite(2;1;2;8)|regle(2;1;2;2;1)|segment(2;1;2;4.5)|segment(9;4.5;2;4.5)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "3",
+				"l": "7"
+			},
+			"description": "Erreur : BC = 3,5 cm au lieu de 3 cm",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"droite(9;1;9;8)|regle(9;1;9;2;1)|segment(9;1;9;8)|droite(2;1;2;8)|regle(2;1;2;2;1)|segment(2;1;2;8)|segment(9;8;2;8)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "3",
+				"l": "7"
+			},
+			"description": "Erreur : BC = 7 cm (longueur de [AB])",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["segment(9;1;9.15;4)|segment(2;1;1.9;4)|segment(9.15;4;1.9;4)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "3",
+				"l": "7"
+			},
+			"description": "Erreur : côtés tracés sans équerre",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"droite(9;1;9;8)|regle(9;1;9;2;1)|segment(9;1;9;4)|droite(2;1;2;8)|regle(2;1;2;2;1)|segment(2;1;2;4)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "3",
+				"l": "7"
+			},
+			"description": "Erreur : figure non fermée",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"droite(8;1;8;7)|regle(8;1;8;2;1)|segment(8;1;8;7)|droite(2;1;2;7)|regle(2;1;2;2;1)|segment(2;1;2;7)|segment(8;7;2;7)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "6"
+			},
+			"description": "Carré de 6 cm",
+			"variationIndex": 1
+		},
+		{
+			"answers": [
+				"droite(6;1;6;5)|regle(6;1;6;2;1)|segment(6;1;6;5)|droite(2;1;2;5)|regle(2;1;2;2;1)|segment(2;1;2;5)|segment(6;5;2;5)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "4"
+			},
+			"description": "Carré de 4 cm",
+			"variationIndex": 1
+		},
+		{
+			"answers": [
+				"droite(8;1;8;7)|regle(8;1;8;2;1)|segment(8;1;8;6)|droite(2;1;2;7)|regle(2;1;2;2;1)|segment(2;1;2;6)|segment(8;6;2;6)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "6"
+			},
+			"description": "Erreur : côtés de 5 cm sur [AB] de 6 cm (rectangle)",
+			"variationIndex": 1
+		},
+		{
+			"answers": [
+				"droite(8;1;8;7)|regle(8;1;8;2;1)|segment(8;1;8;7)|droite(2;1;2;7)|regle(2;1;2;2;1)|segment(2;1;2;7.4)|segment(8;7;2;7.4)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "6"
+			},
+			"description": "Erreur : [AD] plus long que [BC]",
+			"variationIndex": 1
+		},
+		{
+			"description": "Rectangle 7 × 3 d'après le schéma",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"l": "7",
+				"h": "3",
+				"c": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(9;1;9;8)|regle(9;1;9;2;1)|segment(9;1;9;4)|droite(2;1;2;8)|regle(2;1;2;2;1)|segment(2;1;2;4)|segment(9;4;2;4)"
+			]
+		},
+		{
+			"description": "Erreur : BC pris égal à AB (7 cm)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"l": "7",
+				"h": "3",
+				"c": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(9;1;9;8)|regle(9;1;9;2;1)|segment(9;1;9;8)|droite(2;1;2;8)|regle(2;1;2;2;1)|segment(2;1;2;8)|segment(9;8;2;8)"
+			]
+		},
+		{
+			"description": "Erreur : BC = 3,5 cm au lieu de 3 cm",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"l": "7",
+				"h": "3",
+				"c": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(9;1;9;8)|regle(9;1;9;2;1)|segment(9;1;9;4.5)|droite(2;1;2;8)|regle(2;1;2;2;1)|segment(2;1;2;4.5)|segment(9;4.5;2;4.5)"
+			]
+		},
+		{
+			"description": "Carré de 6 cm d'après le schéma",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"l": "7",
+				"h": "3",
+				"c": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(8;1;8;7)|regle(8;1;8;2;1)|segment(8;1;8;7)|droite(2;1;2;7)|regle(2;1;2;2;1)|segment(2;1;2;7)|segment(8;7;2;7)"
+			]
+		},
+		{
+			"description": "Erreur : le carré construit comme un rectangle (côtés de 5 cm)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"l": "7",
+				"h": "3",
+				"c": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(8;1;8;7)|regle(8;1;8;2;1)|segment(8;1;8;6)|droite(2;1;2;7)|regle(2;1;2;2;1)|segment(2;1;2;6)|segment(8;6;2;6)"
+			]
+		}
+	]
+}

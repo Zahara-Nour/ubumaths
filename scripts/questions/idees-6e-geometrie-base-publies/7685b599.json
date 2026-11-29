@@ -1,0 +1,554 @@
+{
+	"id": "7685b599-f582-4c84-93c8-13f164cacfb6",
+	"title": "Droite, segment, demi-droite",
+	"description": "Écrire la notation d'un tracé ((CD), [CD], [CD), [DC)), cocher les points de la droite (AB) qui ne sont pas sur le segment [AB], trouver l'intersection d'une droite et d'une demi-droite ; pièges : [DC) pour [CD), un point de la droite pris pour un point du segment, le point où couperait la droite (CD) derrière l'origine",
+	"grades": ["CM2", "6"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Regarde où le tracé s'arrête : en $C$, en $D$, aux deux, ou nulle part ? Le crochet se met du côté où il s'arrête.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"statement": "Quelle écriture désigne ce que l'on a tracé ?\n\n```figure\nfenetre: -4 ; 4 ; -2.4 ; 2.4\ndescription: Un tracé bleu qui passe par deux points C et D.\n---\n{{if:k==0|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)}}}}|{{if:k==1|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)}}}}|{{if:k==2|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)}}}}|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)}}}}}}}}}}\n```\n\n```choix\nmelanger: non\n- $(CD)$\n- $[CD]$\n- $[CD)$\n- $[DC)$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$(CD)$ est la **droite** : elle continue des deux côtés. $[CD]$ est le **segment** : il s'arrête en $C$ et en $D$. $[CD)$ est la **demi-droite** d'origine $C$ qui passe par $D$ : le crochet est du côté de l'origine, la parenthèse du côté où elle continue.",
+					"{{if:k==0|Le tracé continue au-delà de $C$ et au-delà de $D$ : c'est la droite $\\textcolor{{{color:primary.0}}}{(CD)}$.|{{if:k==1|Le tracé s'arrête en $C$ et en $D$ : c'est le segment $\\textcolor{{{color:primary.0}}}{[CD]}$.|{{if:k==2|Le tracé s'arrête en $C$ et continue après $D$ : c'est la demi-droite $\\textcolor{{{color:primary.0}}}{[CD)}$, pas $[DC)$.|Le tracé s'arrête en $D$ et continue après $C$ : c'est la demi-droite $\\textcolor{{{color:primary.0}}}{[DC)}$, pas $[CD)$.}}}}}}"
+				]
+			}
+		},
+		{
+			"hint": "Repère $A$ et $B$ sur la droite : quels points sont entre eux, et lesquels sont au-delà ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:p==0|2;4|{{if:p==1|3;4|{{if:p==2|3|{{if:p==3|2;4|{{if:p==4|2|2}}}}}}}}}}"
+				}
+			],
+			"statement": "Coche **tous** les points qui sont sur la droite $(AB)$ mais **pas** sur le segment $[AB]$.\n\n```figure\nfenetre: -4.2 ; 4.2 ; -1.6 ; 1.6\ndescription: Une droite et cinq points nommés posés dessus.\n---\n{{if:p==0|M = point(-2.99, -0.21, etiquette=\"haut\")\nA = point(-1.5, -0.1, etiquette=\"haut\")\nN = point(0, 0, etiquette=\"haut\")\nB = point(1.5, 0.1, etiquette=\"haut\")\nP = point(2.99, 0.21, etiquette=\"haut\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)|{{if:p==1|A = point(-2.95, 0.52, etiquette=\"haut\")\nM = point(-1.48, 0.26, etiquette=\"haut\")\nB = point(0, 0, etiquette=\"haut\")\nN = point(1.48, -0.26, etiquette=\"haut\")\nP = point(2.95, -0.52, etiquette=\"haut\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)|{{if:p==2|N = point(-2.93, -0.62, etiquette=\"haut\")\nA = point(-1.47, -0.31, etiquette=\"haut\")\nP = point(0, 0, etiquette=\"haut\")\nM = point(1.47, 0.31, etiquette=\"haut\")\nB = point(2.93, 0.62, etiquette=\"haut\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)|{{if:p==3|P = point(-2.98, 0.31, etiquette=\"haut\")\nM = point(-1.49, 0.16, etiquette=\"haut\")\nA = point(0, 0, etiquette=\"haut\")\nN = point(1.49, -0.16, etiquette=\"haut\")\nB = point(2.98, -0.31, etiquette=\"haut\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)|{{if:p==4|M = point(-2.96, -0.47, etiquette=\"haut\")\nA = point(-1.48, -0.23, etiquette=\"haut\")\nN = point(0, 0, etiquette=\"haut\")\nP = point(1.48, 0.23, etiquette=\"haut\")\nB = point(2.96, 0.47, etiquette=\"haut\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)|B = point(-2.92, 0.67, etiquette=\"haut\")\nP = point(-1.46, 0.34, etiquette=\"haut\")\nN = point(0, 0, etiquette=\"haut\")\nA = point(1.46, -0.34, etiquette=\"haut\")\nM = point(2.92, -0.67, etiquette=\"haut\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)}}}}}}}}}}\n```\n\n```choix\nplusieurs: oui\nmelanger: non\n- $A$\n- $B$\n- $M$\n- $N$\n- $P$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Tous ces points sont sur la droite $(AB)$. Le segment $[AB]$ est la partie de la droite qui va de $A$ à $B$ : $A$, $B$ et les points **entre** $A$ et $B$.",
+					"Les points de la droite qui ne sont pas entre $A$ et $B$ : {{if:p==0|$\\textcolor{{{color:primary.0}}}{M, P}$|{{if:p==1|$\\textcolor{{{color:primary.0}}}{N, P}$|{{if:p==2|$\\textcolor{{{color:primary.0}}}{N}$|{{if:p==3|$\\textcolor{{{color:primary.0}}}{M, P}$|{{if:p==4|$\\textcolor{{{color:primary.0}}}{M}$|$\\textcolor{{{color:primary.0}}}{M}$}}}}}}}}}}.",
+					"$A$ et $B$ sont les bouts du segment : ils sont sur $[AB]$."
+				]
+			}
+		},
+		{
+			"hint": "Pose ton doigt sur $C$, l'origine, et suis la demi-droite en passant par $D$ : rencontre-t-elle la droite $(AB)$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"statement": "On a tracé la droite $(AB)$ et la demi-droite $[CD)$. Quel est le point d'intersection de la droite $(AB)$ et de la demi-droite $[CD)$ ?\n\n```figure\nfenetre: -5 ; 5 ; -3.2 ; 3.4\ndescription: Une droite (AB) en bleu, une demi-droite [CD) en rouge, deux points E et F sur la droite (AB).\n---\n{{if:c==0|{{if:o==0|A = point(-3.77, -1.76, etiquette=\"bas\")\nB = point(-1.59, -1.49, etiquette=\"bas\")\nC = point(-0.6, 1.82, etiquette=\"droite\")\nD = point(0.19, 0.32, etiquette=\"droite\")\nE = point(0.99, -1.18, etiquette=\"bas-gauche\")\nF = point(3.28, -0.9, etiquette=\"bas\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)|{{if:o==1|A = point(1.79, -1.08, etiquette=\"bas\")\nB = point(3.87, -0.82, etiquette=\"bas\")\nC = point(0.6, 1.58, etiquette=\"droite\")\nD = point(-0.19, 0.08, etiquette=\"droite\")\nE = point(-0.99, -1.42, etiquette=\"bas-droite\")\nF = point(-3.37, -1.71, etiquette=\"bas\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)|A = point(-3.67, -1.75, etiquette=\"bas\")\nB = point(3.67, -0.85, etiquette=\"bas\")\nC = point(-1.78, 1.9, etiquette=\"droite\")\nD = point(-1.49, 0.23, etiquette=\"droite\")\nE = point(-1.19, -1.45, etiquette=\"bas-gauche\")\nF = point(1.39, -1.13, etiquette=\"bas\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)}}}}|{{if:c==1|{{if:o==0|A = point(-3.77, -1.76, etiquette=\"bas\")\nB = point(-1.59, -1.49, etiquette=\"bas\")\nC = point(-0.6, 1.82, etiquette=\"droite\")\nD = point(0.19, 0.32, etiquette=\"droite\")\nE = point(3.28, -0.9, etiquette=\"bas\")\nF = point(0.99, -1.18, etiquette=\"bas-gauche\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)|{{if:o==1|A = point(1.79, -1.08, etiquette=\"bas\")\nB = point(3.87, -0.82, etiquette=\"bas\")\nC = point(0.6, 1.58, etiquette=\"droite\")\nD = point(-0.19, 0.08, etiquette=\"droite\")\nE = point(-3.37, -1.71, etiquette=\"bas\")\nF = point(-0.99, -1.42, etiquette=\"bas-droite\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)|A = point(-3.67, -1.75, etiquette=\"bas\")\nB = point(3.67, -0.85, etiquette=\"bas\")\nC = point(-1.78, 1.9, etiquette=\"droite\")\nD = point(-1.49, 0.23, etiquette=\"droite\")\nE = point(1.39, -1.13, etiquette=\"bas\")\nF = point(-1.19, -1.45, etiquette=\"bas-gauche\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)}}}}|{{if:o==0|A = point(-3.77, -1.76, etiquette=\"bas\")\nB = point(-1.59, -1.49, etiquette=\"bas\")\nC = point(0.29, 0.15, etiquette=\"droite\")\nD = point(-0.51, 1.65, etiquette=\"droite\")\nE = point(0.99, -1.18, etiquette=\"bas-gauche\")\nF = point(3.28, -0.9, etiquette=\"bas\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)|{{if:o==1|A = point(1.79, -1.08, etiquette=\"bas\")\nB = point(3.87, -0.82, etiquette=\"bas\")\nC = point(-0.29, -0.1, etiquette=\"droite\")\nD = point(0.51, 1.4, etiquette=\"droite\")\nE = point(-3.37, -1.71, etiquette=\"bas\")\nF = point(-0.99, -1.42, etiquette=\"bas-droite\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)|A = point(-3.67, -1.75, etiquette=\"bas\")\nB = point(3.67, -0.85, etiquette=\"bas\")\nC = point(-1.45, 0.03, etiquette=\"droite\")\nD = point(-1.75, 1.71, etiquette=\"droite\")\nE = point(-1.19, -1.45, etiquette=\"bas-gauche\")\nF = point(1.39, -1.13, etiquette=\"bas\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"rouge\", epaisseur=2)}}}}}}}}\n```\n\n```choix\nmelanger: non\n- $E$\n- $F$\n- elles ne se coupent pas\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La demi-droite $[CD)$ **commence en $C$**, passe par $D$, et ne continue qu'au-delà de $D$.",
+					"{{if:c==0|En la suivant depuis $C$, elle traverse la droite $(AB)$ en $\\textcolor{{{color:primary.0}}}{E}$. $F$ est sur $(AB)$, mais pas sur $[CD)$.|{{if:c==1|En la suivant depuis $C$, elle traverse la droite $(AB)$ en $\\textcolor{{{color:primary.0}}}{F}$. $E$ est sur $(AB)$, mais pas sur $[CD)$.|Elle part de $C$ en s'éloignant de $(AB)$ : $\\textcolor{{{color:primary.0}}}{\\text{elles ne se coupent pas}}$. La **droite** $(CD)$ couperait $(AB)$ derrière $C$, mais ce point n'est pas sur la demi-droite.}}}}"
+				]
+			}
+		},
+		{
+			"statement": "Quelle phrase décrit ce que l'on a tracé ?\n\n```figure\nfenetre: -4 ; 4 ; -2.4 ; 2.4\ndescription: Un tracé bleu qui passe par deux points C et D.\n---\n{{if:k==0|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)}}}}|{{if:k==1|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)}}}}|{{if:k==2|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)}}}}|{{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)}}}}}}}}}}\n```\n\n```choix\nmelanger: non\n- La droite qui passe par $C$ et $D$.\n- Le segment d'extrémités $C$ et $D$.\n- La demi-droite d'origine $C$ qui passe par $D$.\n- La demi-droite d'origine $D$ qui passe par $C$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une **droite** continue des deux côtés ; un **segment** s'arrête à ses deux extrémités ; une **demi-droite** commence à son **origine** et continue de l'autre côté, sans fin.",
+					"{{if:k==0|Le tracé continue au-delà de $C$ et au-delà de $D$ : c'est $\\textcolor{{{color:primary.0}}}{\\text{la droite qui passe par } C \\text{ et } D}$.|{{if:k==1|Le tracé s'arrête en $C$ et en $D$ : c'est $\\textcolor{{{color:primary.0}}}{\\text{le segment d'extrémités } C \\text{ et } D}$.|{{if:k==2|Le tracé commence en $C$ et continue après $D$ : c'est $\\textcolor{{{color:primary.0}}}{\\text{la demi-droite d'origine } C}$ qui passe par $D$.|Le tracé commence en $D$ et continue après $C$ : c'est $\\textcolor{{{color:primary.0}}}{\\text{la demi-droite d'origine } D}$ qui passe par $C$.}}}}}}"
+				]
+			},
+			"hint": "Le tracé s'arrête-t-il en $C$ ? en $D$ ? Là où une demi-droite s'arrête, c'est son origine."
+		},
+		{
+			"statement": "Quelle figure représente {{if:k==0|la droite qui passe par $C$ et $D$|{{if:k==1|le segment d'extrémités $C$ et $D$|{{if:k==2|la demi-droite d'origine $C$ qui passe par $D$|la demi-droite d'origine $D$ qui passe par $C$}}}}}} ?\n\n````choix\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -2 ; 2\n  taille: petite\n  description: Un tracé qui passe par deux points C et D.\n  ---\n  {{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndroite(C, D, couleur=\"bleu\", epaisseur=2)}}}}\n  ```\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -2 ; 2\n  taille: petite\n  description: Un tracé qui passe par deux points C et D.\n  ---\n  {{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\nsegment(C, D, couleur=\"bleu\", epaisseur=2)}}}}\n  ```\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -2 ; 2\n  taille: petite\n  description: Un tracé qui passe par deux points C et D.\n  ---\n  {{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)}}}}\n  ```\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -2 ; 2\n  taille: petite\n  description: Un tracé qui passe par deux points C et D.\n  ---\n  {{if:o==0|C = point(-1.8, -0.6, etiquette=\"haut\")\nD = point(1.4, 0.5, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)|{{if:o==1|C = point(1.7, -0.9, etiquette=\"haut\")\nD = point(-1.5, 0.7, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)|C = point(-1.2, 1, etiquette=\"haut\")\nD = point(1.9, -0.8, etiquette=\"haut\")\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)}}}}\n  ```\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une **droite** continue des deux côtés ; un **segment** s'arrête à ses deux extrémités ; une **demi-droite** commence à son **origine** et continue de l'autre côté, sans fin.",
+					"{{if:k==0|La droite déborde $\\textcolor{{{color:primary.0}}}{\\text{au-delà de } C \\text{ et de } D}$ : c'est la figure où le trait ne s'arrête nulle part.|{{if:k==1|Le segment $\\textcolor{{{color:primary.0}}}{\\text{s'arrête en } C \\text{ et en } D}$.|{{if:k==2|La demi-droite $\\textcolor{{{color:primary.0}}}{\\text{commence en } C}$ et continue après $D$, jamais derrière $C$.|La demi-droite $\\textcolor{{{color:primary.0}}}{\\text{commence en } D}$ et continue après $C$, jamais derrière $D$.}}}}}}"
+				]
+			},
+			"hint": "Dans chaque figure, regarde où le trait s'arrête : en $C$, en $D$, aux deux, ou nulle part."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"description": "Droite (CD)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"description": "Erreur : la droite prise pour un segment",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"description": "Segment [CD]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"description": "Erreur : le segment pris pour la droite",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"description": "Demi-droite [CD)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"description": "Erreur : [DC) pour [CD)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"o": "0"
+			},
+			"description": "Demi-droite [DC)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"o": "0"
+			},
+			"description": "Erreur : [CD) pour [DC)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2;4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "0"
+			},
+			"description": "Ordre M A N B P : M et P",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0;1;2;3;4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "0"
+			},
+			"description": "Erreur : tous les points de la droite cochés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "0"
+			},
+			"description": "Erreur : le point entre A et B coché",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "2"
+			},
+			"description": "Ordre N A P M B : N seulement",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2;4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "2"
+			},
+			"description": "Erreur : les points entre A et B",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "5"
+			},
+			"description": "Ordre B P N A M : M seulement",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0",
+				"o": "0"
+			},
+			"description": "La demi-droite traverse (AB) en E",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0",
+				"o": "0"
+			},
+			"description": "Erreur : l'autre point de (AB)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1",
+				"o": "2"
+			},
+			"description": "La demi-droite traverse (AB) en F",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"o": "1"
+			},
+			"description": "Elles ne se coupent pas",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"o": "1"
+			},
+			"description": "Erreur : le point derrière C (sur la droite (CD) seulement)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"o": "0"
+			},
+			"description": "Erreur : le point derrière C, autre tirage",
+			"variationIndex": 2
+		},
+		{
+			"description": "Phrase : la droite",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la droite décrite comme un segment",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Phrase : le segment",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : le segment décrit comme une droite",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Phrase : demi-droite d'origine C",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : origine D au lieu de C",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Phrase : demi-droite d'origine D",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : origine C au lieu de D",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "La droite",
+			"variationIndex": 4,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : le segment pour la droite",
+			"variationIndex": 4,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Le segment",
+			"variationIndex": 4,
+			"variables": {
+				"k": "1",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "La demi-droite d'origine C",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : la demi-droite dans l'autre sens",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : la droite pour la demi-droite",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "La demi-droite d'origine D",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		}
+	]
+}

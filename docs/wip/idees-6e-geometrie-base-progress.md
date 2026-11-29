@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 envoyée._
+_Mis à jour le 2026-11-29, lot écrit (PR des fichiers à ouvrir)._
 
-- **État** : relevé fait ([relevé](idees-6e-geometrie-base-releve.md)), 11 fiches sur la page à cocher.
-- **Prochaine action** : lire les verdicts (collection `verdicts` de la page), puis écrire le gros lot.
-- **En attente de David** : les verdicts des fiches F1 à F11, et les outils O1 (losange, n° 99) et O2
-  (assemblage de solides, n° 100).
-- **Pièges en cours** : aucune idée n'a de point de 6e ; les modèles neufs sont des modèles du CM2
-  (`grades` CM2 + 6, point du CM2, jamais un point de 6e). Modèles publiés à réserver avant d'y toucher :
-  7685b599 (F3, F4), 464b1661 (F5), 5834743b (F8), 82351474 (F10).
+- **État** : phase 0 validée par David (« je valide », toutes les recommandations, outils 99 et 100
+  compris). Lot écrit : 4 modèles neufs (`scripts/questions/idees-6e-geometrie-base-neufs/`, 65
+  specs vertes) et 6 variations de 4 publiés (`…-publies/`, migration de contenu générée).
+- **Prochaine action** : PR des fichiers, CI, merge ; puis worktree de rangement, `create-questions
+--publier` des 4 neufs par David (chemin absolu), migration de rangement, `db:migrate`.
+- **En attente de David** : rien avant le merge.
+- **Pièges en cours** : le texte à trous (N2) se juge sur la position AFFICHÉE des étiquettes ; le
+  script Python écrit « =étiquette », `scripts/questions/trous-attendus.ts` les place (relancer après
+  le Python). Modèles réservés : 7685b599, 464b1661, 5834743b, 82351474.
 - **Worktree / branche** : `../ubumaths-wt-idees-6e-geometrie-base`, `docs/idees-6e-geometrie-base`.
 
 Page à cocher : https://claude.ai/artifact/TLLGHdSyT5tZziiiRerwaz (Oui / Non / Autrement + note,
@@ -33,3 +35,19 @@ collection `verdicts`).
 | F11   | Points alignés à l'œil                                 | rien (cycle 2, Oui / Non)          | —                |
 
 Question d'accès : personne ne gagne d'accès (rangement de modèles).
+
+## Lot (2026-11-29)
+
+- Phase 0 validée par David dans la conversation (« je valide ») : les 11 recommandations telles
+  quelles ; outils 99 (losange) et 100 (assemblage de solides) passés à « À faire ».
+- Modèles neufs (`docs/wip/questions/idees-6e-geometrie-base-neufs.py`) : N1 tracer (CM2-095,
+  22 specs), N2 programme de construction en texte à trous (CM2-096, 15), N3 nommer un polygone
+  (CM2-088, 13), N4 coder une figure (CM2-088, outil 86, 15). Niveaux CM2 et 6e.
+- Variations (`docs/wip/questions/idees-6e-geometrie-base-publies.py`) : 7685b599 v4, v5 ;
+  464b1661 v4, v5 (vérités ∈ / ∉ calculées sur les coordonnées) ; 5834743b v4 ; 82351474 v3.
+  Migration `20261129180515_questions_idees_6e_geometrie_base_publies_contenu.sql` + fixture.
+- Essai en base locale : les 4 neufs créés en brouillon et regardés dans `/dev/modeles` (énoncé,
+  quadrillage et palette de N1, réserve et trous de N2, polygones et choix de N3, palette Noms /
+  Codes de N4) ; ids locaux retirés des fichiers.
+- Erreurs prévues : les cases sont des choix, des trous ou des figures à compléter ; leurs erreurs
+  typiques sont dans les specs, et les messages des figures sont ceux des juges (outils 85, 86).

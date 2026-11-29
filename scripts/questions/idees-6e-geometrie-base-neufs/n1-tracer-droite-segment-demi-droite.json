@@ -1,0 +1,308 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > constructions",
+		"point": "CM2-095"
+	},
+	"title": "Tracer une droite, un segment, une demi-droite",
+	"description": "Tracer sur quadrillage la droite, le segment et la demi-droite que nomme la consigne, puis placer un point de la droite (AB) qui n'est pas sur le segment [AB] ; pièges : la demi-droite dans l'autre sens, une droite pour un segment, un point entre A et B",
+	"grades": ["CM2", "6"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Trace {{if:k==0|la droite $(AB)$, le segment $[BC]$ et la demi-droite $[CA)$|{{if:k==1|le segment $[AB]$, la demi-droite $[BC)$ et la droite $(AC)$|la demi-droite $[BA)$, la droite $(BC)$ et le segment $[AC]$}}}}.\n\n```figure-a-completer\n{{if:k==0|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: droite_par A ; B\nverifier: segment [BC]\nverifier: demidroite [CA)\n---\nA = point(2, 2, etiquette=\"gauche\")\nB = point(6, 6, etiquette=\"haut\")\nC = point(8, 2, etiquette=\"bas-droite\")|{{if:o==1|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: droite_par A ; B\nverifier: segment [BC]\nverifier: demidroite [CA)\n---\nA = point(2, 5, etiquette=\"gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 6, etiquette=\"haut-droite\")|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: droite_par A ; B\nverifier: segment [BC]\nverifier: demidroite [CA)\n---\nA = point(3, 1, etiquette=\"bas\")\nB = point(1, 6, etiquette=\"haut-gauche\")\nC = point(8, 4, etiquette=\"droite\")}}}}|{{if:k==1|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: segment [AB]\nverifier: demidroite [BC)\nverifier: droite_par A ; C\n---\nA = point(2, 2, etiquette=\"gauche\")\nB = point(6, 6, etiquette=\"haut\")\nC = point(8, 2, etiquette=\"bas-droite\")|{{if:o==1|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: segment [AB]\nverifier: demidroite [BC)\nverifier: droite_par A ; C\n---\nA = point(2, 5, etiquette=\"gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 6, etiquette=\"haut-droite\")|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: segment [AB]\nverifier: demidroite [BC)\nverifier: droite_par A ; C\n---\nA = point(3, 1, etiquette=\"bas\")\nB = point(1, 6, etiquette=\"haut-gauche\")\nC = point(8, 4, etiquette=\"droite\")}}}}|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: demidroite [BA)\nverifier: droite_par B ; C\nverifier: segment [AC]\n---\nA = point(2, 2, etiquette=\"gauche\")\nB = point(6, 6, etiquette=\"haut\")\nC = point(8, 2, etiquette=\"bas-droite\")|{{if:o==1|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: demidroite [BA)\nverifier: droite_par B ; C\nverifier: segment [AC]\n---\nA = point(2, 5, etiquette=\"gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 6, etiquette=\"haut-droite\")|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, segment, demidroite\nverifier: demidroite [BA)\nverifier: droite_par B ; C\nverifier: segment [AC]\n---\nA = point(3, 1, etiquette=\"bas\")\nB = point(1, 6, etiquette=\"haut-gauche\")\nC = point(8, 4, etiquette=\"droite\")}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La **droite** $(AB)$ passe par les deux points et continue des deux côtés. Le **segment** $[AB]$ s'arrête aux deux points. La **demi-droite** $[AB)$ part de $A$ (le crochet), passe par $B$ et continue après $B$ (la parenthèse).",
+					"{{if:k==0|On trace la droite $(AB)$, le segment $[BC]$ et la demi-droite $[CA)$ : elle déborde des deux côtés, il va de $B$ à $C$ et elle part de $C$ et continue après $A$.|{{if:k==1|On trace le segment $[AB]$, la demi-droite $[BC)$ et la droite $(AC)$ : il va de $A$ à $B$, elle part de $B$ et continue après $C$ et elle déborde des deux côtés.|On trace la demi-droite $[BA)$, la droite $(BC)$ et le segment $[AC]$ : elle part de $B$ et continue après $A$, elle déborde des deux côtés et il va de $A$ à $C$.}}}}"
+				]
+			},
+			"hint": "Pour chaque trait, regarde les signes autour des lettres : deux parenthèses, deux crochets, ou un crochet du côté où le trait commence."
+		},
+		{
+			"statement": "Trace la droite $(AB)$ et la demi-droite $[CD)$. Place ensuite un point $F$ sur la droite $(AB)$, mais **pas** sur le segment $[AB]$.\n\n```figure-a-completer\n{{if:o==0|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, demidroite, point\nverifier: droite_par A ; B\nverifier: demidroite [CD)\nverifier: point F sur (AB) hors de [AB]\n---\nA = point(2, 2, etiquette=\"bas-gauche\")\nB = point(4, 2, etiquette=\"bas\")\nC = point(6, 7, etiquette=\"haut-droite\")\nD = point(7, 5, etiquette=\"haut-droite\")|{{if:o==1|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, demidroite, point\nverifier: droite_par A ; B\nverifier: demidroite [CD)\nverifier: point F sur (AB) hors de [AB]\n---\nA = point(2, 6, etiquette=\"haut-gauche\")\nB = point(4, 5, etiquette=\"haut\")\nC = point(5, 1, etiquette=\"bas\")\nD = point(7, 2, etiquette=\"bas-droite\")|fenetre: 0 ; 10 ; 0 ; 8\ngrille: 1\noutils: droite, demidroite, point\nverifier: droite_par A ; B\nverifier: demidroite [CD)\nverifier: point F sur (AB) hors de [AB]\n---\nA = point(3, 1, etiquette=\"bas-gauche\")\nB = point(4, 3, etiquette=\"bas-gauche\")\nC = point(8, 7, etiquette=\"haut-droite\")\nD = point(7, 5, etiquette=\"haut-droite\")}}}}\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La droite $(AB)$ continue au-delà de $A$ et au-delà de $B$. La demi-droite $[CD)$ part de $C$, passe par $D$ et continue après $D$.",
+					"Le segment $[AB]$ est la partie de la droite qui va de $A$ à $B$. On place donc $F$ sur la droite, $\\textcolor{{{color:primary.0}}}{\\text{au-delà de } A \\text{ ou au-delà de } B}$, jamais entre les deux."
+				]
+			},
+			"hint": "Une droite continue des deux côtés ; un segment s'arrête à ses deux bouts. Où peut-on être sur l'un sans être sur l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Configuration 0 : les trois traits",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["droite(2;2;6;6)|segment(6;6;8;2)|demidroite(8;2;2;2)"]
+		},
+		{
+			"description": "Erreur (config 0) : la demi-droite dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;2;6;6)|segment(6;6;8;2)|demidroite(2;2;8;2)"]
+		},
+		{
+			"description": "Erreur (config 0) : une droite à la place du segment",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;2;6;6)|droite(6;6;8;2)|demidroite(8;2;2;2)"]
+		},
+		{
+			"description": "Erreur (config 0) : un segment à la place de la droite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["segment(2;2;6;6)|segment(6;6;8;2)|demidroite(8;2;2;2)"]
+		},
+		{
+			"description": "Configuration 1 : les trois traits",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["segment(2;5;5;1)|demidroite(5;1;8;6)|droite(2;5;8;6)"]
+		},
+		{
+			"description": "Erreur (config 1) : la demi-droite dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["segment(2;5;5;1)|demidroite(8;6;5;1)|droite(2;5;8;6)"]
+		},
+		{
+			"description": "Erreur (config 1) : une droite à la place du segment",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;5;5;1)|demidroite(5;1;8;6)|droite(2;5;8;6)"]
+		},
+		{
+			"description": "Erreur (config 1) : un segment à la place de la droite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["segment(2;5;5;1)|demidroite(5;1;8;6)|segment(2;5;8;6)"]
+		},
+		{
+			"description": "Configuration 2 : les trois traits",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["demidroite(1;6;3;1)|droite(1;6;8;4)|segment(3;1;8;4)"]
+		},
+		{
+			"description": "Erreur (config 2) : la demi-droite dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["demidroite(3;1;1;6)|droite(1;6;8;4)|segment(3;1;8;4)"]
+		},
+		{
+			"description": "Erreur (config 2) : une droite à la place du segment",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["demidroite(1;6;3;1)|droite(1;6;8;4)|droite(3;1;8;4)"]
+		},
+		{
+			"description": "Erreur (config 2) : un segment à la place de la droite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["demidroite(1;6;3;1)|segment(1;6;8;4)|segment(3;1;8;4)"]
+		},
+		{
+			"description": "Disposition 0 : droite, demi-droite, F au-delà",
+			"variationIndex": 1,
+			"variables": {
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["droite(2;2;4;2)|demidroite(6;7;7;5)|point(6;2)"]
+		},
+		{
+			"description": "Erreur (disposition 0) : [DC) au lieu de [CD)",
+			"variationIndex": 1,
+			"variables": {
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;2;4;2)|demidroite(7;5;6;7)|point(6;2)"]
+		},
+		{
+			"description": "Erreur (disposition 0) : F mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;2;4;2)|demidroite(6;7;7;5)|point(3;2)"]
+		},
+		{
+			"description": "Disposition 1 : droite, demi-droite, F au-delà",
+			"variationIndex": 1,
+			"variables": {
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["droite(2;6;4;5)|demidroite(5;1;7;2)|point(8;3)"]
+		},
+		{
+			"description": "Erreur (disposition 1) : [DC) au lieu de [CD)",
+			"variationIndex": 1,
+			"variables": {
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;6;4;5)|demidroite(7;2;5;1)|point(8;3)"]
+		},
+		{
+			"description": "Erreur (disposition 1) : F mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;6;4;5)|demidroite(5;1;7;2)|point(6;5)"]
+		},
+		{
+			"description": "Disposition 2 : droite, demi-droite, F au-delà",
+			"variationIndex": 1,
+			"variables": {
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["droite(3;1;4;3)|demidroite(8;7;7;5)|point(5;5)"]
+		},
+		{
+			"description": "Erreur (disposition 2) : [DC) au lieu de [CD)",
+			"variationIndex": 1,
+			"variables": {
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(3;1;4;3)|demidroite(7;5;8;7)|point(5;5)"]
+		},
+		{
+			"description": "Erreur (disposition 2) : F mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(3;1;4;3)|demidroite(8;7;7;5)|point(6;3)"]
+		},
+		{
+			"description": "Erreur : un segment [CD] au lieu de la demi-droite",
+			"variationIndex": 1,
+			"variables": {
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(2;6;4;5)|segment(5;1;7;2)|point(8;3)"]
+		}
+	]
+}

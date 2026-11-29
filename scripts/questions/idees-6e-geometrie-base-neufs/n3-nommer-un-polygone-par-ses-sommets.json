@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > propriétés",
+		"point": "CM2-088"
+	},
+	"title": "Nommer un polygone par ses sommets",
+	"description": "Reconnaître les noms possibles d'un polygone (tour de la figure dans un sens ou dans l'autre) et dire si un segment est un côté ou une diagonale ; pièges : deux lettres échangées, le côté qui relie le dernier et le premier sommet",
+	"grades": ["CM2", "6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Coche **tous** les noms possibles de ce polygone.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Un polygone dont les sommets sont nommés. Pour savoir dans quel ordre, il faut observer la figure.\n---\n{{if:p==0|L = point(4.795, 6.496, etiquette=\"haut\")\nM = point(1.681, 2.754, etiquette=\"gauche\")\nN = point(5.205, 0.704, etiquette=\"bas\")\nP = point(8.319, 4.446, etiquette=\"droite\")\npolygone(L, M, N, P, couleur=\"bleu\", epaisseur=2)|{{if:p==1|A = point(4.795, 6.496, etiquette=\"haut\")\nB = point(1.491, 3.555, etiquette=\"gauche\")\nC = point(2.868, 1.168, etiquette=\"bas-gauche\")\nD = point(7.875, 2.109, etiquette=\"bas-droite\")\nE = point(8.655, 4.639, etiquette=\"droite\")\npolygone(A, B, C, D, E, couleur=\"bleu\", epaisseur=2)|{{if:p==2|R = point(4.795, 6.496, etiquette=\"haut\")\nS = point(1.491, 3.555, etiquette=\"gauche\")\nT = point(2.868, 1.168, etiquette=\"bas-gauche\")\nU = point(7.875, 2.109, etiquette=\"bas-droite\")\nV = point(8.655, 4.639, etiquette=\"droite\")\npolygone(R, S, T, U, V, couleur=\"bleu\", epaisseur=2)|{{if:p==3|K = point(4.795, 6.496, etiquette=\"haut\")\nL = point(1.554, 4.096, etiquette=\"gauche\")\nM = point(1.717, 2.021, etiquette=\"bas-gauche\")\nN = point(6.143, 1.142, etiquette=\"bas-droite\")\nP = point(8.488, 2.283, etiquette=\"droite\")\nQ = point(7.303, 5.562, etiquette=\"haut-droite\")\npolygone(K, L, M, N, P, Q, couleur=\"bleu\", epaisseur=2)|{{if:p==4|D = point(4.795, 6.496, etiquette=\"haut\")\nE = point(1.681, 2.754, etiquette=\"gauche\")\nF = point(5.205, 0.704, etiquette=\"bas\")\nG = point(8.319, 4.446, etiquette=\"droite\")\npolygone(D, E, F, G, couleur=\"bleu\", epaisseur=2)|E = point(4.795, 6.496, etiquette=\"haut\")\nF = point(1.491, 3.555, etiquette=\"gauche\")\nG = point(2.868, 1.168, etiquette=\"bas-gauche\")\nH = point(7.875, 2.109, etiquette=\"bas-droite\")\nK = point(8.655, 4.639, etiquette=\"droite\")\npolygone(E, F, G, H, K, couleur=\"bleu\", epaisseur=2)}}}}}}}}}}\n```\n\n```choix\nplusieurs: oui\n- ${{if:p==0|NPLM|{{if:p==1|DEABC|{{if:p==2|STUVR|{{if:p==3|PQKLMN|{{if:p==4|EFGD|GHKEF}}}}}}}}}}$\n- ${{if:p==0|MLPN|{{if:p==1|CBAED|{{if:p==2|VUTSR|{{if:p==3|MLKQPN|{{if:p==4|GFED|EKHGF}}}}}}}}}}$\n- ${{if:p==0|NLPM|{{if:p==1|DAEBC|{{if:p==2|SUTVR|{{if:p==3|PKQLMN|{{if:p==4|EGFD|GKHEF}}}}}}}}}}$\n- ${{if:p==0|MLNP|{{if:p==1|CBEAD|{{if:p==2|VUSTR|{{if:p==3|MLQKPN|{{if:p==4|GFDE|EKGHF}}}}}}}}}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour nommer un polygone, on part d'un sommet (n'importe lequel) et on écrit les sommets **dans l'ordre où on les rencontre** en faisant le tour de la figure, dans un sens ou dans l'autre.",
+					"Les noms justes : {{if:p==0|$\\textcolor{{{color:primary.0}}}{NPLM}$ et $\\textcolor{{{color:primary.0}}}{MLPN}$|{{if:p==1|$\\textcolor{{{color:primary.0}}}{DEABC}$ et $\\textcolor{{{color:primary.0}}}{CBAED}$|{{if:p==2|$\\textcolor{{{color:primary.0}}}{STUVR}$ et $\\textcolor{{{color:primary.0}}}{VUTSR}$|{{if:p==3|$\\textcolor{{{color:primary.0}}}{PQKLMN}$ et $\\textcolor{{{color:primary.0}}}{MLKQPN}$|{{if:p==4|$\\textcolor{{{color:primary.0}}}{EFGD}$ et $\\textcolor{{{color:primary.0}}}{GFED}$|$\\textcolor{{{color:primary.0}}}{GHKEF}$ et $\\textcolor{{{color:primary.0}}}{EKHGF}$}}}}}}}}}}.",
+					"Dans {{if:p==0|$NLPM$ et $MLNP$|{{if:p==1|$DAEBC$ et $CBEAD$|{{if:p==2|$SUTVR$ et $VUSTR$|{{if:p==3|$PKQLMN$ et $MLQKPN$|{{if:p==4|$EGFD$ et $GFDE$|$GKHEF$ et $EKGHF$}}}}}}}}}}, deux lettres sont échangées : en suivant ces noms, on ne fait pas le tour de la figure."
+				]
+			},
+			"hint": "Pose ton doigt sur la première lettre du nom, puis suis les côtés : rencontres-tu les lettres dans l'ordre du nom ?"
+		},
+		{
+			"statement": "{{if:q==0|{{if:p==0|Le point $N$ est|{{if:p==1|Le point $D$ est|{{if:p==2|Le point $S$ est|{{if:p==3|Le point $P$ est|{{if:p==4|Le point $E$ est|Le point $G$ est}}}}}}}}}}|{{if:q==1|{{if:p==0|$[NP]$ est|{{if:p==1|$[DE]$ est|{{if:p==2|$[ST]$ est|{{if:p==3|$[PQ]$ est|{{if:p==4|$[EF]$ est|$[GH]$ est}}}}}}}}}}|{{if:q==2|{{if:p==0|$[LP]$ est|{{if:p==1|$[AE]$ est|{{if:p==2|$[RV]$ est|{{if:p==3|$[KQ]$ est|{{if:p==4|$[DG]$ est|$[EK]$ est}}}}}}}}}}|{{if:p==0|$[NL]$ est|{{if:p==1|$[DA]$ est|{{if:p==2|$[SU]$ est|{{if:p==3|$[PK]$ est|{{if:p==4|$[EG]$ est|$[GK]$ est}}}}}}}}}}}}}}}} … du polygone ${{if:p==0|LMNP|{{if:p==1|ABCDE|{{if:p==2|RSTUV|{{if:p==3|KLMNPQ|{{if:p==4|DEFG|EFGHK}}}}}}}}}}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7.2\ndescription: Un polygone dont les sommets sont nommés. Pour savoir dans quel ordre, il faut observer la figure.\n---\n{{if:p==0|L = point(4.795, 6.496, etiquette=\"haut\")\nM = point(1.681, 2.754, etiquette=\"gauche\")\nN = point(5.205, 0.704, etiquette=\"bas\")\nP = point(8.319, 4.446, etiquette=\"droite\")\npolygone(L, M, N, P, couleur=\"bleu\", epaisseur=2)|{{if:p==1|A = point(4.795, 6.496, etiquette=\"haut\")\nB = point(1.491, 3.555, etiquette=\"gauche\")\nC = point(2.868, 1.168, etiquette=\"bas-gauche\")\nD = point(7.875, 2.109, etiquette=\"bas-droite\")\nE = point(8.655, 4.639, etiquette=\"droite\")\npolygone(A, B, C, D, E, couleur=\"bleu\", epaisseur=2)|{{if:p==2|R = point(4.795, 6.496, etiquette=\"haut\")\nS = point(1.491, 3.555, etiquette=\"gauche\")\nT = point(2.868, 1.168, etiquette=\"bas-gauche\")\nU = point(7.875, 2.109, etiquette=\"bas-droite\")\nV = point(8.655, 4.639, etiquette=\"droite\")\npolygone(R, S, T, U, V, couleur=\"bleu\", epaisseur=2)|{{if:p==3|K = point(4.795, 6.496, etiquette=\"haut\")\nL = point(1.554, 4.096, etiquette=\"gauche\")\nM = point(1.717, 2.021, etiquette=\"bas-gauche\")\nN = point(6.143, 1.142, etiquette=\"bas-droite\")\nP = point(8.488, 2.283, etiquette=\"droite\")\nQ = point(7.303, 5.562, etiquette=\"haut-droite\")\npolygone(K, L, M, N, P, Q, couleur=\"bleu\", epaisseur=2)|{{if:p==4|D = point(4.795, 6.496, etiquette=\"haut\")\nE = point(1.681, 2.754, etiquette=\"gauche\")\nF = point(5.205, 0.704, etiquette=\"bas\")\nG = point(8.319, 4.446, etiquette=\"droite\")\npolygone(D, E, F, G, couleur=\"bleu\", epaisseur=2)|E = point(4.795, 6.496, etiquette=\"haut\")\nF = point(1.491, 3.555, etiquette=\"gauche\")\nG = point(2.868, 1.168, etiquette=\"bas-gauche\")\nH = point(7.875, 2.109, etiquette=\"bas-droite\")\nK = point(8.655, 4.639, etiquette=\"droite\")\npolygone(E, F, G, H, K, couleur=\"bleu\", epaisseur=2)}}}}}}}}}}\n```\n\n```choix\nmelanger: non\n- un sommet\n- un côté\n- une diagonale\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..5"
+				},
+				{
+					"name": "q",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:q==0|0|{{if:q==1|1|{{if:q==2|1|2}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les **sommets** sont les points du polygone. Les **côtés** sont les segments qui forment son tour : ils relient deux sommets **qui se suivent** (le dernier et le premier compris). Une **diagonale** relie deux sommets qui ne se suivent pas.",
+					"{{if:q==0|C'est un point du polygone : $\\textcolor{{{color:primary.0}}}{\\text{un sommet}}$.|{{if:q==1|Ses deux bouts se suivent dans le tour du polygone : c'est $\\textcolor{{{color:primary.0}}}{\\text{un côté}}$.|{{if:q==2|La dernière lettre du nom et la première se suivent aussi (le tour se referme) : c'est $\\textcolor{{{color:primary.0}}}{\\text{un côté}}$.|Ses deux bouts ne se suivent pas : c'est $\\textcolor{{{color:primary.0}}}{\\text{une diagonale}}$.}}}}}}"
+				]
+			},
+			"hint": "Suis le tour du polygone : les deux lettres sont-elles l'une juste après l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Quadrilatère LMNP : les deux noms justes",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Erreur : un nom à deux lettres échangées coché",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Erreur : un seul nom juste coché",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Hexagone : les deux noms justes",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Erreur : les deux leurres",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2;3"]
+		},
+		{
+			"description": "Pentagone EFGHK : les deux noms justes",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Un sommet",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Un côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : un côté pris pour une diagonale",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Côté qui referme le tour",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : le côté du dernier au premier sommet pris pour une diagonale",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Une diagonale",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : une diagonale prise pour un côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		}
+	]
+}
