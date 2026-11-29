@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3423 (fichiers du lot)._
+_Mis à jour le 2026-11-29, après #3425 et `db:migrate`._
 
-- **État** : brouillon F3 créé en prod par David (cc4bd4ba). Branche `feat/idees-6e-probabilites-rangement` :
-  migrations de rangement (cc4bd4ba → équiprobabilité, 6-187) et de contenu (78dcb478 +2, 101cd4bd +1),
-  générées sur la prod, tests verts et rouges sans elles.
-- **Prochaine action** : PR mergée → `db:migrate --dry-run` (seules nos 2 migrations), `db:migrate`,
-  vérifier en prod ; puis série de relecture des 2 publiés + `/dev/modeles?noeud=` pour F3.
-- **En attente de David** : la relecture dans `/dev/modeles`, après la migration.
-- **Pièges en cours** : spec d'un associer = position AFFICHÉE de l'étiquette ; `bad_form` d'un motif →
-  `constraintViolations: ["form"]`. Durée de 101cd4bd (20 s) inchangée : courte pour trois cases.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-probabilites-rangement`,
-  `feat/idees-6e-probabilites-rangement`. Branche `docs/idees-6e-probabilites` (worktree retiré) à supprimer.
+- **État** : en prod, cc4bd4ba (F3, brouillon) rangé sur équiprobabilité avec 6-187 ; 78dcb478 a 4
+  variations (F1), 101cd4bd en a 5 (F2). Vérifié par MCP.
+- **Prochaine action** : lire les verdicts (`question_template_reviews`, `reviewed_at` > 2026-11-29 21 h) ;
+  corriger les « À revoir » ; `publier-lot.ts --dir scripts/questions/idees-6e-probabilites-neufs`
+  (simulation), David le lance avec `--publier` ; puis tableau (rubrique publiée, 2 réservations levées),
+  journal versé.
+- **En attente de David** : relecture dans `/dev/modeles?point=6-186` (78dcb478, variations 3 et 4) et
+  `/dev/modeles?point=6-187` (101cd4bd variation 5, cc4bd4ba).
+- **Pièges en cours** : durée de 101cd4bd (20 s) courte pour la variation à trois cases, inchangée.
+- **Worktree / branche** : aucun (les deux PR mergées). Branche `docs/idees-6e-probabilites` à supprimer
+  (`-D`, contenu déjà sur `main`).
 
 Page à cocher : https://claude.ai/artifact/VQFwvsd6EkYSftosx7iXRm (Oui / Non / Autrement + note, collection
 `verdicts`).
@@ -47,3 +48,4 @@ rangé).
   `migrations-rangement-tags` et `migrations-contenu-publie` verts, 8 échecs avec les deux migrations vidées.
   `security-auditor` : aucun finding bloquant (non bloquant : un modèle absent passerait en silence →
   vérifier en prod après `db:migrate`).
+- 2026-11-29 : #3425 mergée ; `db:migrate` (dry-run : seules nos 2 migrations) ; vérifié en prod (MCP).
