@@ -1,0 +1,444 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "CM2-107"
+	},
+	"title": "Lire un emploi du temps",
+	"description": "Lire un tableau à double entrée dont les cases sont des mots : matière d'un créneau, jour et heure d'une matière, nombre d'heures d'une matière, jour le plus chargé ; pièges : ligne ou colonne voisine, matins seulement, tiret compté comme un cours",
+	"grades": ["CM2", "6"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Voici l'emploi du temps de {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}}, élève de 6e. Chaque cours dure une heure ; la première colonne donne l'heure où il commence. Un tiret (—) signifie qu'il n'y a pas cours.\n\n| Début | Lun. | Mar. | Mer. | Jeu. | Ven. |\n|---|---|---|---|---|---|\n| 8 h | {{if:g==0|Maths|Anglais}} | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|—|Maths}} | {{if:g==0|Français|—}} |\n| 9 h | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|Histoire-géo|Maths}} | Anglais | {{if:g==0|SVT|Histoire-géo}} |\n| 10 h 15 | {{if:g==0|Anglais|Français}} | {{if:g==0|SVT|EPS}} | {{if:g==0|Français|Histoire-géo}} | {{if:g==0|Histoire-géo|Français}} | {{if:g==0|Maths|Français}} |\n| 11 h 15 | {{if:g==0|Histoire-géo|SVT}} | {{if:g==0|Musique|EPS}} | {{if:g==0|Technologie|Musique}} | {{if:g==0|Français|Technologie}} | {{if:g==0|EPS|—}} |\n| 13 h 45 | {{if:g==0|EPS|Histoire-géo}} | {{if:g==0|Anglais|Arts plastiques}} | — | {{if:g==0|Maths|SVT}} | {{if:g==0|—|EPS}} |\n| 14 h 45 | {{if:g==0|EPS|—}} | {{if:g==0|—|Anglais}} | — | {{if:g==0|Arts plastiques|—}} | {{if:g==0|—|Maths}} |\n\nQuelle matière {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}} a-t-{{if:p==0|elle|{{if:p==1|il|{{if:p==2|elle|il}}}}}} le {{if:c==0|lundi|{{if:c==1|lundi|{{if:c==2|mardi|{{if:c==3|mercredi|{{if:c==4|jeudi|{{if:c==5|vendredi|{{if:c==6|lundi|{{if:c==7|mardi|{{if:c==8|mardi|{{if:c==9|mercredi|jeudi}}}}}}}}}}}}}}}}}}}} {{if:c==0|de $9$ h à $10$ h|{{if:c==1|de $13$ h $45$ à $14$ h $45$|{{if:c==2|de $11$ h $15$ à $12$ h $15$|{{if:c==3|de $9$ h à $10$ h|{{if:c==4|de $9$ h à $10$ h|{{if:c==5|de $9$ h à $10$ h|{{if:c==6|de $10$ h $15$ à $11$ h $15$|{{if:c==7|de $8$ h à $9$ h|{{if:c==8|de $11$ h $15$ à $12$ h $15$|{{if:c==9|de $10$ h $15$ à $11$ h $15$|{{if:c==10|de $9$ h à $10$ h|de $13$ h $45$ à $14$ h $45$}}}}}}}}}}}}}}}}}}}}}} ?\n\n```choix\n- {{if:c==0|Français|{{if:c==1|EPS|{{if:c==2|Musique|{{if:c==3|Histoire-géo|{{if:c==4|Anglais|{{if:c==5|SVT|{{if:c==6|Français|{{if:c==7|Maths|{{if:c==8|EPS|{{if:c==9|Histoire-géo|{{if:c==10|Anglais|SVT}}}}}}}}}}}}}}}}}}}}}}\n- {{if:c==0|Anglais|{{if:c==1|Histoire-géo|{{if:c==2|Anglais|{{if:c==3|Français|{{if:c==4|Histoire-géo|{{if:c==5|Maths|{{if:c==6|SVT|{{if:c==7|Français|{{if:c==8|Arts plastiques|{{if:c==9|Musique|{{if:c==10|Français|Technologie}}}}}}}}}}}}}}}}}}}}}}\n- {{if:c==0|Maths|{{if:c==1|Anglais|{{if:c==2|Technologie|{{if:c==3|Anglais|{{if:c==4|SVT|{{if:c==5|Anglais|{{if:c==6|EPS|{{if:c==7|Anglais|{{if:c==8|Musique|{{if:c==9|Français|{{if:c==10|Histoire-géo|EPS}}}}}}}}}}}}}}}}}}}}}}\n- {{if:c==0|Histoire-géo|{{if:c==1|Maths|{{if:c==2|Maths|{{if:c==3|Maths|{{if:c==4|Maths|{{if:c==5|Français|{{if:c==6|Maths|{{if:c==7|Histoire-géo|Maths}}}}}}}}}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..11"
+				},
+				{
+					"name": "g",
+					"expression": "eval:(0)*(1-min(abs(c-0),1))+(0)*(1-min(abs(c-1),1))+(0)*(1-min(abs(c-2),1))+(0)*(1-min(abs(c-3),1))+(0)*(1-min(abs(c-4),1))+(0)*(1-min(abs(c-5),1))+(1)*(1-min(abs(c-6),1))+(1)*(1-min(abs(c-7),1))+(1)*(1-min(abs(c-8),1))+(1)*(1-min(abs(c-9),1))+(1)*(1-min(abs(c-10),1))+(1)*(1-min(abs(c-11),1))"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche la ligne « {{if:c==0|9 h|{{if:c==1|13 h 45|{{if:c==2|11 h 15|{{if:c==3|9 h|{{if:c==4|9 h|{{if:c==5|9 h|{{if:c==6|10 h 15|{{if:c==7|8 h|{{if:c==8|11 h 15|{{if:c==9|10 h 15|{{if:c==10|9 h|13 h 45}}}}}}}}}}}}}}}}}}}}}} » et la colonne « {{if:c==0|Lun.|{{if:c==1|Lun.|{{if:c==2|Mar.|{{if:c==3|Mer.|{{if:c==4|Jeu.|{{if:c==5|Ven.|{{if:c==6|Lun.|{{if:c==7|Mar.|{{if:c==8|Mar.|{{if:c==9|Mer.|Jeu.}}}}}}}}}}}}}}}}}}}} » : la matière est dans la case où elles se croisent.",
+					"C'est {{if:c==0|$\\textcolor{{{color:primary.0}}}{\\text{Français}}$|{{if:c==1|$\\textcolor{{{color:primary.0}}}{\\text{EPS}}$|{{if:c==2|$\\textcolor{{{color:primary.0}}}{\\text{Musique}}$|{{if:c==3|$\\textcolor{{{color:primary.0}}}{\\text{Histoire-géo}}$|{{if:c==4|$\\textcolor{{{color:primary.0}}}{\\text{Anglais}}$|{{if:c==5|$\\textcolor{{{color:primary.0}}}{\\text{SVT}}$|{{if:c==6|$\\textcolor{{{color:primary.0}}}{\\text{Français}}$|{{if:c==7|$\\textcolor{{{color:primary.0}}}{\\text{Maths}}$|{{if:c==8|$\\textcolor{{{color:primary.0}}}{\\text{EPS}}$|{{if:c==9|$\\textcolor{{{color:primary.0}}}{\\text{Histoire-géo}}$|{{if:c==10|$\\textcolor{{{color:primary.0}}}{\\text{Anglais}}$|$\\textcolor{{{color:primary.0}}}{\\text{SVT}}$}}}}}}}}}}}}}}}}}}}}}}."
+				]
+			},
+			"hint": "Cherche la ligne de l'horaire, puis la colonne du jour : la matière est dans la case où elles se croisent."
+		},
+		{
+			"statement": "Voici l'emploi du temps de {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}}, élève de 6e. Chaque cours dure une heure ; la première colonne donne l'heure où il commence. Un tiret (—) signifie qu'il n'y a pas cours.\n\n| Début | Lun. | Mar. | Mer. | Jeu. | Ven. |\n|---|---|---|---|---|---|\n| 8 h | {{if:g==0|Maths|Anglais}} | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|—|Maths}} | {{if:g==0|Français|—}} |\n| 9 h | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|Histoire-géo|Maths}} | Anglais | {{if:g==0|SVT|Histoire-géo}} |\n| 10 h 15 | {{if:g==0|Anglais|Français}} | {{if:g==0|SVT|EPS}} | {{if:g==0|Français|Histoire-géo}} | {{if:g==0|Histoire-géo|Français}} | {{if:g==0|Maths|Français}} |\n| 11 h 15 | {{if:g==0|Histoire-géo|SVT}} | {{if:g==0|Musique|EPS}} | {{if:g==0|Technologie|Musique}} | {{if:g==0|Français|Technologie}} | {{if:g==0|EPS|—}} |\n| 13 h 45 | {{if:g==0|EPS|Histoire-géo}} | {{if:g==0|Anglais|Arts plastiques}} | — | {{if:g==0|Maths|SVT}} | {{if:g==0|—|EPS}} |\n| 14 h 45 | {{if:g==0|EPS|—}} | {{if:g==0|—|Anglais}} | — | {{if:g==0|Arts plastiques|—}} | {{if:g==0|—|Maths}} |\n\nQuel jour et à quelle heure {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}} a-t-{{if:p==0|elle|{{if:p==1|il|{{if:p==2|elle|il}}}}}} cours de {{if:c==0|musique|{{if:c==1|technologie|{{if:c==2|arts plastiques|{{if:c==3|musique|{{if:c==4|technologie|arts plastiques}}}}}}}}}} ?\n\n```choix\n- {{if:c==0|Mardi, de $11$ h $15$ à $12$ h $15$|{{if:c==1|Mercredi, de $11$ h $15$ à $12$ h $15$|{{if:c==2|Jeudi, de $14$ h $45$ à $15$ h $45$|{{if:c==3|Mercredi, de $11$ h $15$ à $12$ h $15$|{{if:c==4|Jeudi, de $11$ h $15$ à $12$ h $15$|Mardi, de $13$ h $45$ à $14$ h $45$}}}}}}}}}}\n- {{if:c==0|Mardi, de $13$ h $45$ à $14$ h $45$|{{if:c==1|Mercredi, de $13$ h $45$ à $14$ h $45$|{{if:c==2|Jeudi, de $13$ h $45$ à $14$ h $45$|{{if:c==3|Mercredi, de $13$ h $45$ à $14$ h $45$|{{if:c==4|Jeudi, de $13$ h $45$ à $14$ h $45$|Mardi, de $14$ h $45$ à $15$ h $45$}}}}}}}}}}\n- {{if:c==0|Mercredi, de $11$ h $15$ à $12$ h $15$|{{if:c==1|Jeudi, de $11$ h $15$ à $12$ h $15$|{{if:c==2|Vendredi, de $14$ h $45$ à $15$ h $45$|{{if:c==3|Jeudi, de $11$ h $15$ à $12$ h $15$|{{if:c==4|Vendredi, de $11$ h $15$ à $12$ h $15$|Mercredi, de $13$ h $45$ à $14$ h $45$}}}}}}}}}}\n- {{if:c==0|Jeudi, de $14$ h $45$ à $15$ h $45$|{{if:c==1|Mardi, de $11$ h $15$ à $12$ h $15$|{{if:c==2|Mardi, de $11$ h $15$ à $12$ h $15$|{{if:c==3|Mardi, de $13$ h $45$ à $14$ h $45$|Mercredi, de $11$ h $15$ à $12$ h $15$}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..5"
+				},
+				{
+					"name": "g",
+					"expression": "eval:(0)*(1-min(abs(c-0),1))+(0)*(1-min(abs(c-1),1))+(0)*(1-min(abs(c-2),1))+(1)*(1-min(abs(c-3),1))+(1)*(1-min(abs(c-4),1))+(1)*(1-min(abs(c-5),1))"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:c==0|Musique|{{if:c==1|Technologie|{{if:c==2|Arts plastiques|{{if:c==3|Musique|{{if:c==4|Technologie|Arts plastiques}}}}}}}}}} n'apparaît qu'une fois dans le tableau. Sa colonne donne le jour, sa ligne donne l'horaire.",
+					"C'est le {{if:c==0|$\\textcolor{{{color:primary.0}}}{\\text{mardi, de 11 h 15 à 12 h 15}}$|{{if:c==1|$\\textcolor{{{color:primary.0}}}{\\text{mercredi, de 11 h 15 à 12 h 15}}$|{{if:c==2|$\\textcolor{{{color:primary.0}}}{\\text{jeudi, de 14 h 45 à 15 h 45}}$|{{if:c==3|$\\textcolor{{{color:primary.0}}}{\\text{mercredi, de 11 h 15 à 12 h 15}}$|{{if:c==4|$\\textcolor{{{color:primary.0}}}{\\text{jeudi, de 11 h 15 à 12 h 15}}$|$\\textcolor{{{color:primary.0}}}{\\text{mardi, de 13 h 45 à 14 h 45}}$}}}}}}}}}}."
+				]
+			},
+			"hint": "Cherche la case de cette matière dans le tableau, puis lis sa colonne (le jour) et sa ligne (l'horaire)."
+		},
+		{
+			"statement": "Voici l'emploi du temps de {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}}, élève de 6e. Chaque cours dure une heure ; la première colonne donne l'heure où il commence. Un tiret (—) signifie qu'il n'y a pas cours.\n\n| Début | Lun. | Mar. | Mer. | Jeu. | Ven. |\n|---|---|---|---|---|---|\n| 8 h | {{if:g==0|Maths|Anglais}} | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|—|Maths}} | {{if:g==0|Français|—}} |\n| 9 h | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|Histoire-géo|Maths}} | Anglais | {{if:g==0|SVT|Histoire-géo}} |\n| 10 h 15 | {{if:g==0|Anglais|Français}} | {{if:g==0|SVT|EPS}} | {{if:g==0|Français|Histoire-géo}} | {{if:g==0|Histoire-géo|Français}} | {{if:g==0|Maths|Français}} |\n| 11 h 15 | {{if:g==0|Histoire-géo|SVT}} | {{if:g==0|Musique|EPS}} | {{if:g==0|Technologie|Musique}} | {{if:g==0|Français|Technologie}} | {{if:g==0|EPS|—}} |\n| 13 h 45 | {{if:g==0|EPS|Histoire-géo}} | {{if:g==0|Anglais|Arts plastiques}} | — | {{if:g==0|Maths|SVT}} | {{if:g==0|—|EPS}} |\n| 14 h 45 | {{if:g==0|EPS|—}} | {{if:g==0|—|Anglais}} | — | {{if:g==0|Arts plastiques|—}} | {{if:g==0|—|Maths}} |\n\nCombien d'heures de {{if:c==0|maths|{{if:c==1|anglais|{{if:c==2|EPS|{{if:c==3|maths|{{if:c==4|anglais|{{if:c==5|histoire-géo|EPS}}}}}}}}}}}} {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}} a-t-{{if:p==0|elle|{{if:p==1|il|{{if:p==2|elle|il}}}}}} dans la semaine ?\n\n$?$ heures",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..6"
+				},
+				{
+					"name": "g",
+					"expression": "eval:(0)*(1-min(abs(c-0),1))+(0)*(1-min(abs(c-1),1))+(0)*(1-min(abs(c-2),1))+(1)*(1-min(abs(c-3),1))+(1)*(1-min(abs(c-4),1))+(1)*(1-min(abs(c-5),1))+(1)*(1-min(abs(c-6),1))"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(5)*(1-min(abs(c-0),1))+(3)*(1-min(abs(c-1),1))+(3)*(1-min(abs(c-2),1))+(5)*(1-min(abs(c-3),1))+(3)*(1-min(abs(c-4),1))+(3)*(1-min(abs(c-5),1))+(3)*(1-min(abs(c-6),1))"
+				},
+				{
+					"name": "am",
+					"expression": "eval:(4)*(1-min(abs(c-0),1))+(2)*(1-min(abs(c-1),1))+(1)*(1-min(abs(c-2),1))+(4)*(1-min(abs(c-3),1))+(2)*(1-min(abs(c-4),1))+(2)*(1-min(abs(c-5),1))+(2)*(1-min(abs(c-6),1))"
+				},
+				{
+					"name": "pm",
+					"expression": "eval:(1)*(1-min(abs(c-0),1))+(1)*(1-min(abs(c-1),1))+(2)*(1-min(abs(c-2),1))+(1)*(1-min(abs(c-3),1))+(1)*(1-min(abs(c-4),1))+(1)*(1-min(abs(c-5),1))+(1)*(1-min(abs(c-6),1))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{am}}",
+							"message": "Tu n'as compté que les cours du matin : regarde aussi les deux lignes de l'après-midi.",
+							"label": "Matins seulement"
+						},
+						{
+							"answer": "{{pm}}",
+							"message": "Tu n'as compté que les cours de l'après-midi : regarde aussi les quatre lignes du matin.",
+							"label": "Après-midi seulement"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque case dure une heure. On compte les cases « {{if:c==0|Maths|{{if:c==1|Anglais|{{if:c==2|EPS|{{if:c==3|Maths|{{if:c==4|Anglais|{{if:c==5|Histoire-géo|EPS}}}}}}}}}}}} » de tout le tableau : ${{am}}$ le matin et ${{pm}}$ l'après-midi.",
+					"${{am}} + {{pm}} = \\textcolor{{{color:primary.0}}}{{{n}}}$ heures."
+				]
+			},
+			"hint": "Parcours tout le tableau, le matin et l'après-midi, et compte chaque case de cette matière."
+		},
+		{
+			"statement": "Voici l'emploi du temps de {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}}, élève de 6e. Chaque cours dure une heure ; la première colonne donne l'heure où il commence. Un tiret (—) signifie qu'il n'y a pas cours.\n\n| Début | Lun. | Mar. | Mer. | Jeu. | Ven. |\n|---|---|---|---|---|---|\n| 8 h | {{if:g==0|Maths|Anglais}} | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|—|Maths}} | {{if:g==0|Français|—}} |\n| 9 h | {{if:g==0|Français|Maths}} | {{if:g==0|Maths|Français}} | {{if:g==0|Histoire-géo|Maths}} | Anglais | {{if:g==0|SVT|Histoire-géo}} |\n| 10 h 15 | {{if:g==0|Anglais|Français}} | {{if:g==0|SVT|EPS}} | {{if:g==0|Français|Histoire-géo}} | {{if:g==0|Histoire-géo|Français}} | {{if:g==0|Maths|Français}} |\n| 11 h 15 | {{if:g==0|Histoire-géo|SVT}} | {{if:g==0|Musique|EPS}} | {{if:g==0|Technologie|Musique}} | {{if:g==0|Français|Technologie}} | {{if:g==0|EPS|—}} |\n| 13 h 45 | {{if:g==0|EPS|Histoire-géo}} | {{if:g==0|Anglais|Arts plastiques}} | — | {{if:g==0|Maths|SVT}} | {{if:g==0|—|EPS}} |\n| 14 h 45 | {{if:g==0|EPS|—}} | {{if:g==0|—|Anglais}} | — | {{if:g==0|Arts plastiques|—}} | {{if:g==0|—|Maths}} |\n\nQuel jour {{if:p==0|Inès|{{if:p==1|Noah|{{if:p==2|Lina|Adam}}}}}} a-t-{{if:p==0|elle|{{if:p==1|il|{{if:p==2|elle|il}}}}}} le plus d'heures de cours ?\n\n```choix\nmelanger: non\n- Lundi\n- Mardi\n- Mercredi\n- Jeudi\n- Vendredi\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte les cases de cours de chaque colonne (un tiret n'est pas un cours) : {{if:g==0|lundi $6$ ; mardi $5$ ; mercredi $4$ ; jeudi $5$ ; vendredi $4$|lundi $5$ ; mardi $6$ ; mercredi $4$ ; jeudi $5$ ; vendredi $4$}}.",
+					"Le jour le plus chargé est le {{if:g==0|$\\textcolor{{{color:primary.0}}}{\\text{lundi}}$|$\\textcolor{{{color:primary.0}}}{\\text{mardi}}$}}."
+				]
+			},
+			"hint": "Compte les cases de cours de chaque colonne ; un tiret n'est pas un cours."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Lundi, de 9 h à 10 h : Français",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la ligne voisine (Anglais)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : la colonne voisine (Maths)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Jeudi, de 13 h 45 à 14 h 45 : SVT",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"g": "1",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la ligne voisine (Technologie)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"g": "1",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : la colonne voisine (EPS)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11",
+				"g": "1",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Musique : Mardi, de 11 h 15 à 12 h 15",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la ligne voisine",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : la colonne voisine",
+			"variationIndex": 1,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Arts plastiques : Mardi, de 13 h 45 à 14 h 45",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"g": "1",
+				"p": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la ligne voisine",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"g": "1",
+				"p": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : la colonne voisine",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"g": "1",
+				"p": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Maths : 5 heures",
+			"variationIndex": 2,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "0",
+				"n": "5",
+				"am": "4",
+				"pm": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Erreur : les matins seulement (4)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "0",
+				"n": "5",
+				"am": "4",
+				"pm": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Erreur : les après-midi seulement (1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "0",
+				"g": "0",
+				"p": "0",
+				"n": "5",
+				"am": "4",
+				"pm": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "EPS : 3 heures",
+			"variationIndex": 2,
+			"variables": {
+				"c": "6",
+				"g": "1",
+				"p": "2",
+				"n": "3",
+				"am": "2",
+				"pm": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : les matins seulement (2)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "6",
+				"g": "1",
+				"p": "2",
+				"n": "3",
+				"am": "2",
+				"pm": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : les après-midi seulement (1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "6",
+				"g": "1",
+				"p": "2",
+				"n": "3",
+				"am": "2",
+				"pm": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Grille 1 : lundi (6 heures)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "0",
+				"p": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Grille 2 : mardi (6 heures)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "1",
+				"p": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : mercredi (le jour le plus court)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "1",
+				"p": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	]
+}
