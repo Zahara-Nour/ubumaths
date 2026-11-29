@@ -126,6 +126,123 @@ describe('le registre lit avec / dans', () => {
 	});
 });
 
+describe('`.dériver` dit la restriction effacée, et lit avec / dans (PR H-b)', () => {
+	const POUR = '\\text{,}\\quad\\text{pour }';
+
+	it('la restriction de f que f′ n’écrit plus est dite avec la réponse', () => {
+		const result = run('.diff x/x');
+		expect(result.answer).toBe(`0${POUR}x \\neq 0`);
+		expect(result.restriction?.answer).toBe('0');
+		expect(result.note).toBeUndefined();
+	});
+
+	it('la sortie texte la dit aussi, et plus sous l’hypothèse qui la garantit', () => {
+		expect(run('.diff x/x').output).toContain('pour x ≠ 0');
+		expect(run('.diff x/x avec x > 0').output).not.toContain('pour');
+	});
+
+	it('toute la restriction effacée est dite, pas seulement ce que f ne dit pas ailleurs', () => {
+		// `ln(x)/ln(x)` : f exige x > 0 ET x ≠ 1, et `0` n'en dit rien
+		expect(run('.diff ln(x)/ln(x)').answer).toBe(`0${POUR}x > 0\\text{ et }x \\neq 1`);
+		expect(run('.diff ln(-x)').answer).toBe(`\\dfrac{1}{x}${POUR}x < 0`);
+	});
+
+	it.each(['x^2', 'sqrt(x)', '1/x', 'x*ln(x)', 'ln(x)/x', 'sqrt(x^2-1)', 'ln(x^2+1)'])(
+		'f′ montre encore la restriction, ou il n’y en a pas : .diff %s ne dit rien',
+		(f) => {
+			const result = run(`.diff ${f}`);
+			expect(result.answer).not.toContain('pour');
+			expect(result.restriction).toBeUndefined();
+		}
+	);
+
+	it('l’hypothèse qui garantit la restriction l’ôte, sans phrase à côté', () => {
+		for (const line of ['.diff x/x avec x ≠ 0', '.diff x/x avec x > 0', '.diff x/x dans ]0;+∞[']) {
+			const result = run(line);
+			expect(result.answer).toBe('0');
+			expect(result.restriction).toBeUndefined();
+			expect(result.note).toBeUndefined();
+		}
+	});
+
+	it('l’hypothèse qui n’en garantit qu’une partie laisse dire le reste', () => {
+		const result = run('.diff (x^2-4)/(x-2)+ln(x) avec x > 0');
+		expect(result.answer).toMatch(/pour \}x \\neq 2$/);
+		expect(run('.diff (x^2-4)/(x-2)+ln(x) avec x > 2').answer).not.toContain('pour');
+	});
+
+	it('une hypothèse sans effet ne dit rien : la dérivée seule', () => {
+		const result = run('.diff x^2 avec x > 0');
+		expect(result.answer).toBe('2 x');
+		expect(result.note).toBeUndefined();
+	});
+
+	it('plusieurs lettres : chaque restriction effacée est dite', () => {
+		expect(run('.diff x/x+y/y').answer).toBe(`0${POUR}x \\neq 0\\text{ et }y \\neq 0`);
+		expect(run('.diff x/x+y/y avec x ≠ 0 et y > 0').answer).toBe('0');
+	});
+
+	it('la variable tapée se lit avant l’hypothèse', () => {
+		expect(run('.diff y*ln(x) ; x avec x > 0').answer).toBe('\\dfrac{y}{x}');
+		expect(run('.diff ln(y) ; y dans ]0;+∞[').answer).toBe('\\dfrac{1}{y}');
+	});
+
+	it('les refus de lecture sont ceux de `.simplify`', () => {
+		expect(run('.diff x/x avec').error?.message).toBe('Il manque ce qui suit « avec ».');
+		expect(run('.diff x/x avec bla').error?.message).toBe(
+			run('.simplify x/x avec bla').error?.message
+		);
+	});
+
+	it('un alias de la commande lit l’hypothèse', () => {
+		expect(run('.d ln(x) avec x > 0').answer).toBe('\\dfrac{1}{x}');
+	});
+
+	it('la porte lit la virgule de l’hypothèse, et écrit la réponse comme la dérivée seule', () => {
+		const engine = new WebReplEngine();
+		const said = engine.executeTyped('.diff 0,3x + ln(x)');
+		expect(said.restriction?.answer).toContain('0{,}3');
+		expect(said.answer).toBe(`${said.restriction?.answer}${POUR}x > 0`);
+		expect(engine.executeTyped('.diff (x-0,5)/(x-0,5) avec x > 0,5').answer).toBe('0');
+		expect(engine.executeTyped('.diff (x-0,5)/(x-0,5) avec x > 0,4').answer).toContain('pour');
+	});
+});
+
+describe('`.dériver` : l’Atelier montre la réponse du registre (PR H-b)', () => {
+	it.each([
+		'.dériver (x^2-1)/(x+1)',
+		'.dériver (x^2-1)/(x+1) avec x ≠ -1',
+		'.dériver ln(x)',
+		'.dériver ln(x) avec x > 0',
+		'.dériver ln(x) dans ]0;+∞[',
+		'.dériver ln(2x+1)',
+		'.dériver x/x avec x > -1',
+		'.dériver x/x avec x ≠ 0',
+		'.dériver x^2 avec x > 0',
+		'.dériver x/x+y/y avec x ≠ 0 et y > 0',
+		'.dériver (x^2-4)/(x-2)+ln(x) avec x > 0',
+		'.dériver y*ln(x) ; x avec x > 0',
+		'.dériver ln(t) pour t avec t > 0',
+		'.dériver x/x avec',
+		'.dériver x/x avec bla',
+		'.dériver x/x+y/y dans ]0;+∞['
+	])('%s', (line) => {
+		expect(atelier(line)).toEqual(registre(line));
+	});
+
+	it('la saisie reste écrite avec son hypothèse, les étapes restent', () => {
+		const result = runInput(
+			{ atelier: new Atelier(), engine: new WebReplEngine() },
+			'.dériver ln(x) avec x > 0'
+		);
+		expect(result.kind).toBe('commande');
+		if (result.kind !== 'commande') return;
+		expect(result.input).toBe('.dériver ln(x) avec x > 0');
+		expect(result.output).not.toContain('pour');
+		expect(result.steps?.length ?? 0).toBeGreaterThan(0);
+	});
+});
+
 describe('le registre répond comme l’Atelier (garde de l’étape H)', () => {
 	it.each([
 		'x/x avec x ≠ 0',

@@ -23,6 +23,11 @@ import { toLatex } from '../../latex-generator';
 import { parse } from '../core/pipeline';
 import { differentiate, DifferentiationError } from '../../differentiation';
 import { finalDerivative } from '../../pedagogical-differentiation/final-form';
+import {
+	answerForConditions,
+	erasedRestriction,
+	restrictionSuffix
+} from '../../pedagogical-simplify/under-condition';
 import { variable as variableNode } from '../../factory';
 import {
 	anglesAsTyped,
@@ -178,9 +183,18 @@ export class DiffCommand extends BaseCommand {
 			const exprCustom = toCustom(parseResult.ast);
 			const derivCustom = toCustom(derivative);
 			const derivLatex = toLatex(derivative);
+			// La restriction de f que cette écriture a effacée se dit avec la réponse
+			// (`x/x` → `0, pour x ≠ 0` ; `ln(x)` → `1/x, pour x > 0` — choix A et Q-H5,
+			// David, 2026-11-29) ; `avec` / `dans` l'ôtent (`WebReplEngine`)
+			const restriction = erasedRestriction(f, derivative);
+			const restrictionText =
+				restriction === undefined ? '' : restrictionSuffix(restriction.conditions);
 
 			const output = [
-				colors.bold(`d/d${variableLabel}(${exprCustom})`) + ' = ' + colors.cyan(derivCustom),
+				colors.bold(`d/d${variableLabel}(${exprCustom})`) +
+					' = ' +
+					colors.cyan(derivCustom) +
+					restrictionText,
 				colors.dim('LaTeX:') + ' ' + derivLatex,
 				...(hint === null ? [] : [hint])
 			].join('\n');
@@ -189,7 +203,11 @@ export class DiffCommand extends BaseCommand {
 				success: true,
 				output,
 				ast: derivative,
-				answer: derivLatex
+				answer:
+					restriction === undefined
+						? derivLatex
+						: answerForConditions(derivLatex, restriction.conditions),
+				...(restriction !== undefined && { restriction })
 			};
 		} catch (err) {
 			if (err instanceof DifferentiationError && err.studentMessage !== undefined) {
