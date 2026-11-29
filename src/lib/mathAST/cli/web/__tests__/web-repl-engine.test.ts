@@ -358,7 +358,7 @@ describe('WebReplEngine - Statistics (Phase 4)', () => {
 			const result = engine.execute('.stats 1, 2, 3, 4, 5');
 
 			expect(result.success).toBe(true);
-			expect(result.output).toContain('Écart type ≈ 1,41');
+			expect(result.output).toContain('Écart type ≈ 1.41');
 			expect(result.output).toContain('Variance = 2');
 		});
 
@@ -380,7 +380,7 @@ describe('WebReplEngine - Statistics (Phase 4)', () => {
 
 			// Mean 12; squared deviations 0, 9, 9 → 18/3 = 6
 			expect(result.output).toMatch(/Variance = 6\b/);
-			expect(result.output).toContain('Écart type ≈ 2,45');
+			expect(result.output).toContain('Écart type ≈ 2.45');
 		});
 
 		// Depuis le lot 5, toutes les lignes sont écrites : la dispersion d'une
@@ -411,7 +411,7 @@ describe('WebReplEngine - Statistics (Phase 4)', () => {
 			const result = engine.execute('.stats 1.5, 2.5, 3.5');
 
 			expect(result.success).toBe(true);
-			expect(result.output).toContain('Moyenne = 2,5');
+			expect(result.output).toContain('Moyenne = 2.5');
 		});
 
 		it('handles negative numbers', () => {
@@ -483,7 +483,7 @@ describe('WebReplEngine - Statistics (Phase 4)', () => {
 
 			expect(result.success).toBe(true);
 			// r = 0,9 exactly (r² = 0,81)
-			expect(result.output).toContain('Coefficient de corrélation : r = 0,9');
+			expect(result.output).toContain('Coefficient de corrélation : r = 0.9');
 		});
 	});
 });

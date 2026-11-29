@@ -23,9 +23,27 @@ import { roundNumber } from './rounding';
 /** Langue d'un document : séparateur décimal */
 export type StatLocale = 'fr' | 'en';
 
+/**
+ * Comment écrire un texte de statistiques : la langue d'un document, ou
+ * `'internal'` — phrases françaises, nombres au POINT. C'est la langue interne
+ * du registre des commandes (ADR 0046) : la porte (`cli/core/door`) remet la
+ * virgule pour l'élève. Lui seul l'emploie ; un bloc écrit dans sa langue.
+ */
+export type StatWriting = StatLocale | 'internal';
+
 // =============================================================================
 // Fonctions
 // =============================================================================
+
+/** La langue des phrases d'une écriture : le registre parle français. */
+export function writingLocale(writing: StatWriting): StatLocale {
+	return writing === 'internal' ? 'fr' : writing;
+}
+
+/** Le décimal d'une écriture : la virgule en français seulement. */
+export function withDecimalMark(digits: string, writing: StatWriting): string {
+	return writing === 'fr' ? digits.replace('.', ',') : digits;
+}
 
 /** Retire le bruit flottant : 1.1000000000000003 → 1.1 */
 function clean(value: number): number {
@@ -34,10 +52,9 @@ function clean(value: number): number {
 }
 
 /** Un nombre écrit tel quel, séparateur selon la langue, vrai signe moins. */
-export function formatStatNumber(value: number, locale: StatLocale): string {
+export function formatStatNumber(value: number, locale: StatWriting): string {
 	const v = clean(value);
-	const text = String(Math.abs(v));
-	const decimal = locale === 'en' ? text : text.replace('.', ',');
+	const decimal = withDecimalMark(String(Math.abs(v)), locale);
 	return v < 0 ? `−${decimal}` : decimal;
 }
 
@@ -45,7 +62,7 @@ export function formatStatNumber(value: number, locale: StatLocale): string {
  * `= 15,75` si la valeur est exacte à 2 décimales, sinon `≈ 14,44` (Q13).
  * Arrondi : la règle unique de `statistics/rounding` (−0,125 → −0,13).
  */
-export function formatApproxValue(value: number, locale: StatLocale): string {
+export function formatApproxValue(value: number, locale: StatWriting): string {
 	const rounded = roundNumber(value, 2);
 	const exact = Math.abs(rounded - value) <= 1e-9 * Math.max(1, Math.abs(value));
 	return `${exact ? '=' : '≈'} ${formatStatNumber(rounded, locale)}`;
@@ -69,7 +86,7 @@ export function formatLawApproxValue(value: number, locale: StatLocale): string 
 }
 
 /** Les indicateurs d'une série, une ligne chacun, dans l'ordre du programme. */
-export function formatSummary(summary: Summary, locale: StatLocale): string[] {
+export function formatSummary(summary: Summary, locale: StatWriting): string[] {
 	const v = (value: number) => formatApproxValue(value, locale);
 	return [
 		`Effectif : ${formatStatNumber(summary.count, locale)}`,
