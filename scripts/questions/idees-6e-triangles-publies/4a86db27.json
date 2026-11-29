@@ -1,0 +1,365 @@
+{
+	"id": "4a86db27-ae09-4095-97a6-e29eb29927eb",
+	"title": "Distance entre deux points",
+	"description": "La distance AB est la longueur du segment [AB] : l'additionner quand C est sur [AB], la comparer à AC + CB quand C n'y est pas, dire si C est sur [AB] d'après trois longueurs",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q)/10;d}}"
+				}
+			],
+			"statement": "Le point $C$ est sur le segment $[AB]$.\n\n```figure\nfenetre: -0.8 ; {{eval:(p+q)/10+0.8;d}} ; -1.8 ; 1.8\ndescription: Un segment [AB] et un point C sur ce segment ; AC = {{eval:p/10;d}} cm et CB = {{eval:q/10;d}} cm.\n---\nA = point(0, 0, etiquette=\"bas\")\nC = point({{eval:p/10;d}}, 0, etiquette=\"bas\")\nB = point({{eval:(p+q)/10;d}}, 0, etiquette=\"bas\")\nsegment(A, B)\ntexte({{eval:p/20;d}}, 0.5, \"{{eval:p/10;d}} cm\")\ntexte({{eval:p/10+q/20;d}}, 0.5, \"{{eval:q/10;d}} cm\")\n```\n\nQuelle est la distance $AB$ ?\n\n$AB = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20..60"
+				},
+				{
+					"name": "q",
+					"expression": "20..60"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**$C$ est sur le segment $[AB]$.** Pour aller de $A$ à $B$, on passe par $C$ : $AB = AC + CB$.",
+					"$AB = {{eval:p/10;d}} + {{eval:q/10;d}} = \\textcolor{{{color:primary.0}}}{{{eval:(p+q)/10;d}}~\\unit{cm}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le point $C$ n'est pas sur le segment $[AB]$.\n\n```figure\nfenetre: -0.8 ; {{eval:0.75*(p+q)/10+0.8;d}} ; -0.8 ; {{eval:max(sqrt((p/10)^2-(((p/10)^2-(q/10)^2+(0.75*(p+q)/10)^2)/(2*0.75*(p+q)/10))^2)+1,(0.75*(p+q)/10+1.6)/3-0.8);d}}\ndescription: Un triangle ABC : AC = {{eval:p/10;d}} cm et CB = {{eval:q/10;d}} cm ; le côté [AB] est en pointillés.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point({{eval:0.75*(p+q)/10;d}}, 0, etiquette=\"bas\")\nC = point({{eval:((p/10)^2-(q/10)^2+(0.75*(p+q)/10)^2)/(2*0.75*(p+q)/10);d}}, {{eval:sqrt((p/10)^2-(((p/10)^2-(q/10)^2+(0.75*(p+q)/10)^2)/(2*0.75*(p+q)/10))^2);d}}, etiquette=\"haut\")\nsegment(A, C)\nsegment(C, B)\nsegment(A, B, trait=\"pointilles\")\ntexte({{eval:(((p/10)^2-(q/10)^2+(0.75*(p+q)/10)^2)/(2*0.75*(p+q)/10))/2-0.5;d}}, {{eval:sqrt((p/10)^2-(((p/10)^2-(q/10)^2+(0.75*(p+q)/10)^2)/(2*0.75*(p+q)/10))^2)/2+0.2;d}}, \"{{eval:p/10;d}} cm\")\ntexte({{eval:(((p/10)^2-(q/10)^2+(0.75*(p+q)/10)^2)/(2*0.75*(p+q)/10)+0.75*(p+q)/10)/2+0.6;d}}, {{eval:sqrt((p/10)^2-(((p/10)^2-(q/10)^2+(0.75*(p+q)/10)^2)/(2*0.75*(p+q)/10))^2)/2+0.2;d}}, \"{{eval:q/10;d}} cm\")\n```\n\nQue peut-on dire de la distance $AB$ ?\n\n```choix\nmelanger: non\n- $AB$ est plus petite que ${{eval:(p+q)/10;d}}~\\unit{cm}$\n- $AB$ est égale à ${{eval:(p+q)/10;d}}~\\unit{cm}$\n- $AB$ est plus grande que ${{eval:(p+q)/10;d}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "25..50"
+				},
+				{
+					"name": "q",
+					"expression": "25..50"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le plus court chemin.** Le plus court chemin pour aller de $A$ à $B$ est le segment $[AB]$. Passer par $C$, hors du segment, est plus long.",
+					"$AC + CB = {{eval:p/10;d}} + {{eval:q/10;d}} = {{eval:(p+q)/10;d}}~\\unit{cm}$, donc $AB$ est $\\textcolor{{{color:primary.0}}}{\\text{plus petite que } {{eval:(p+q)/10;d}}~\\unit{cm}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}"
+				}
+			],
+			"statement": "On sait que $AB = {{n}}~\\unit{cm}$, $AC = {{a}}~\\unit{cm}$ et $CB = {{b}}~\\unit{cm}$.\n\nLe point $C$ est-il sur le segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "n",
+					"expression": "6..11"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:n-a+k-1"
+				},
+				{
+					"name": "j",
+					"expression": "eval:k-1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**On additionne.** $AC + CB = {{a}} + {{b}} = {{eval:a+b}}~\\unit{cm}$.",
+					"{{if:k==1|$AC + CB = AB$ : passer par $C$ ne rallonge pas le chemin, $C$ est **sur** le segment $[AB]$ : $\\textcolor{{{color:primary.0}}}{\\text{oui}}$.|$AC + CB$ est plus grand que $AB$ : passer par $C$ rallonge le chemin, $C$ n'est **pas** sur le segment $[AB]$ : $\\textcolor{{{color:primary.0}}}{\\text{non}}$.}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}"
+				}
+			],
+			"statement": "Les points $A$, $B$, $C$ et $D$ sont alignés, dans cet ordre. Le point $E$ n'est pas sur la droite.\n\n```figure\nfenetre: -0.8 ; {{eval:(d1+d2+d3)/10+0.8;d}} ; -1 ; {{eval:h/10+1;d}}\ndescription: Quatre points A, B, C, D alignés dans cet ordre sur une droite ; le point E est au-dessus de la droite, entre B et C, relié à B et à C.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point({{eval:d1/10;d}}, 0, etiquette=\"bas\")\nC = point({{eval:(d1+d2)/10;d}}, 0, etiquette=\"bas\")\nD = point({{eval:(d1+d2+d3)/10;d}}, 0, etiquette=\"bas\")\nE = point({{eval:(d1+w*d2/10)/10;d}}, {{eval:h/10;d}}, etiquette=\"haut\")\ndroite(A, D)\nsegment(B, E)\nsegment(E, C)\n```\n\nCompare les deux longueurs ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$ et ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$.\n\n```choix\nmelanger: non\n- ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}} < {{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$\n- ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}} = {{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$\n- ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}} > {{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "d1",
+					"expression": "18..32"
+				},
+				{
+					"name": "d2",
+					"expression": "18..32"
+				},
+				{
+					"name": "d3",
+					"expression": "18..32"
+				},
+				{
+					"name": "w",
+					"expression": "3..7"
+				},
+				{
+					"name": "h",
+					"expression": "16..24"
+				},
+				{
+					"name": "j",
+					"expression": "eval:(1)*(1-min(abs(k-1),1))+(2)*(1-min(abs(k-2),1))+(2)*(1-min(abs(k-3),1))"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le trajet** de ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}$ à ${{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$ en passant par ${{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}$ mesure ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$ ; le trajet direct mesure ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$.",
+					"{{if:k==1|${{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}$ est **sur le segment** $[{{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}]$ : passer par ${{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}$ ne fait aucun détour, donc $\\textcolor{{{color:primary.0}}}{{{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}} = {{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}}$.|{{if:k==2|${{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}$ n'est **pas sur la droite** : passer par ${{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}$ fait un détour. Le plus court chemin est le segment, donc $\\textcolor{{{color:primary.0}}}{{{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}} > {{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}}$.|${{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}$ est sur la droite, mais **pas entre** ${{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}$ et ${{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}$ : on va trop loin, puis on revient en arrière. Donc $\\textcolor{{{color:primary.0}}}{{{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}} + {{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}} > {{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}}$.}}}}"
+				]
+			},
+			"hint": "Le plus court chemin entre deux points est le segment qui les joint. Le point ${{if:s==1|{{if:k==1|B|{{if:k==2|E|C}}}}|{{if:k==1|C|{{if:k==2|E|D}}}}}}$ est-il sur le segment $[{{if:s==1|{{if:k==1|A|{{if:k==2|A|A}}}}|{{if:k==1|B|{{if:k==2|B|B}}}}}}{{if:s==1|{{if:k==1|C|{{if:k==2|D|B}}}}|{{if:k==1|D|{{if:k==2|C|C}}}}}}]$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7,7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "32",
+				"q": "45"
+			},
+			"description": "3,2 + 4,5 = 7,7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1,3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "32",
+				"q": "45"
+			},
+			"description": "Erreur : 1,3 (différence)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "32",
+				"q": "45"
+			},
+			"description": "Plus petite",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "32",
+				"q": "45"
+			},
+			"description": "Erreur : égale (comme si C était sur [AB])",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"j": "0",
+				"k": "1",
+				"n": "7"
+			},
+			"description": "7 = 3 + 4 : oui",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"j": "1",
+				"k": "2",
+				"n": "7"
+			},
+			"description": "3 + 5 > 7 : non",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"j": "1",
+				"k": "2",
+				"n": "7"
+			},
+			"description": "Erreur : oui quand AC + CB > AB",
+			"variationIndex": 2
+		},
+		{
+			"description": "Y entre X et Z : AB + BC = AC",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"s": "1",
+				"d1": "25",
+				"d2": "25",
+				"d3": "25",
+				"w": "5",
+				"h": "20",
+				"j": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Y hors de la droite : BE + EC > BC",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"s": "2",
+				"d1": "25",
+				"d2": "25",
+				"d3": "25",
+				"w": "5",
+				"h": "20",
+				"j": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Recul : AC + CB > AB",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"s": "1",
+				"d1": "25",
+				"d2": "25",
+				"d3": "25",
+				"w": "5",
+				"h": "20",
+				"j": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Recul : BD + DC > BC",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"s": "2",
+				"d1": "25",
+				"d2": "25",
+				"d3": "25",
+				"w": "5",
+				"h": "20",
+				"j": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : égal quand on revient en arrière (points alignés)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"s": "1",
+				"d1": "25",
+				"d2": "25",
+				"d3": "25",
+				"w": "5",
+				"h": "20",
+				"j": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : plus petit pour un détour",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"s": "1",
+				"d1": "25",
+				"d2": "25",
+				"d3": "25",
+				"w": "5",
+				"h": "20",
+				"j": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : plus grand quand B est sur [AC]",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"s": "1",
+				"d1": "25",
+				"d2": "25",
+				"d3": "25",
+				"w": "5",
+				"h": "20",
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	]
+}

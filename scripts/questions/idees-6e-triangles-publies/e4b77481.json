@@ -1,0 +1,543 @@
+{
+	"id": "e4b77481-eacd-43f6-bf5a-6d7e37057a79",
+	"title": "Les angles des triangles particuliers",
+	"description": "Triangle isocèle : deux angles de même mesure ; triangle équilatéral : trois angles de 60° ; triangle rectangle : les deux angles aigus ont pour somme 90°",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Le triangle $ABC$ est isocèle en $A$.\n\n```figure\nfenetre: -1.5 ; 7.5 ; -1 ; {{eval:floor(10*(6*tan((b)*\\pi/180)*tan((b)*\\pi/180)/(tan((b)*\\pi/180)+tan((b)*\\pi/180))+1.3))/10;d}}\ndescription: Un triangle ABC isocèle en A (AB = AC codés) ; l'angle en B mesure {{b}} degrés, l'angle en C est marqué d'un point d'interrogation.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(6, 0, etiquette=\"bas-droite\")\nP = rotation(C, angle={{eval:b}}, centre=B, visible=faux)\nQ = rotation(B, angle={{eval:-(b)}}, centre=C, visible=faux)\nd1 = droite(B, P, visible=faux)\nd2 = droite(C, Q, visible=faux)\nA = intersection(d1, d2, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nmarque_segment(A, B)\nmarque_segment(A, C)\nHB = point(1.4, 0, visible=faux)\nHC = point(4.6, 0, visible=faux)\nangle(C, B, A)\nTB = rotation(HB, angle={{eval:(b)/2;d}}, centre=B, visible=faux)\ntexte(TB, \"{{b}}°\", dx=0, dy=0, ancre=\"centre\")\nangle(A, C, B)\nTC = rotation(HC, angle={{eval:-(b)/2;d}}, centre=C, visible=faux)\ntexte(TC, \"?\", dx=0, dy=0, ancre=\"centre\")\n```\n\nCombien mesure l'angle $\\widehat{ACB}$ ?\n\n$\\widehat{ACB} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..70"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Triangle isocèle** : ses deux angles **à la base** ont la même mesure. Ici, la base est $[BC]$ (le côté opposé au sommet $A$).",
+					"$\\widehat{ACB} = \\widehat{ABC} = \\textcolor{{{color:primary.0}}}{{{b}}^\\circ}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "60"
+				}
+			],
+			"statement": "Le triangle $ABC$ est équilatéral.\n\n```figure\nfenetre: -1.5 ; 7.5 ; -1 ; 6.5\ndescription: Un triangle ABC équilatéral, ses trois côtés codés égaux.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(6, 0, etiquette=\"bas-droite\")\nP = rotation(C, angle={{eval:60}}, centre=B, visible=faux)\nQ = rotation(B, angle={{eval:-(60)}}, centre=C, visible=faux)\nd1 = droite(B, P, visible=faux)\nd2 = droite(C, Q, visible=faux)\nA = intersection(d1, d2, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nmarque_segment(A, B)\nmarque_segment(A, C)\nmarque_segment(B, C)\nHB = point(1.4, 0, visible=faux)\nHC = point(4.6, 0, visible=faux)\n```\n\nCombien mesure chacun de ses angles ?\n\n$?^\\circ$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Triangle équilatéral** : ses trois angles ont la même mesure, et leur somme vaut $180^\\circ$.",
+					"$180 \\div 3 = 60$ : chaque angle mesure $\\textcolor{{{color:primary.0}}}{60^\\circ}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}"
+				}
+			],
+			"statement": "Un triangle a **{{if:k==1|deux|trois}} angles de même mesure**. Que peut-on dire de ce triangle ?\n\n```choix\nmelanger: non\n- il est isocèle\n- il est équilatéral\n- il est rectangle\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "j",
+					"expression": "eval:k-1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un triangle qui a **deux** angles de même mesure est **isocèle** ; un triangle qui a ses **trois** angles de même mesure ($60^\\circ$ chacun) est **équilatéral**.",
+					"Ce triangle est {{if:k==1|$\\textcolor{{{color:primary.0}}}{\\text{isocèle}}$|$\\textcolor{{{color:primary.0}}}{\\text{équilatéral}}$}}."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:90-c}}"
+				}
+			],
+			"statement": "Le triangle $ABC$ est rectangle en $B$.\n\n```figure\nfenetre: -1.5 ; 7 ; -1 ; {{eval:floor(10*(5*tan((c)*\\pi/180)+1.3))/10;d}}\ndescription: Un triangle ABC rectangle en B ; l'angle en C mesure {{c}} degrés, l'angle en A est marqué d'un point d'interrogation.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(5, 0, etiquette=\"bas-droite\")\nP = rotation(C, angle={{eval:90}}, centre=B, visible=faux)\nQ = rotation(B, angle={{eval:-(c)}}, centre=C, visible=faux)\nd1 = droite(B, P, visible=faux)\nd2 = droite(C, Q, visible=faux)\nA = intersection(d1, d2, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nangle(C, B, A, marque=\"carre\")\nHB = point(1.4, 0, visible=faux)\nHC = point(3.6, 0, visible=faux)\nangle(A, C, B)\nTC = rotation(HC, angle={{eval:-(c)/2;d}}, centre=C, visible=faux)\ntexte(TC, \"{{c}}°\", dx=0, dy=0, ancre=\"centre\")\nangle(B, A, C)\nHA = point(A, longueur=1.7, direction=B, visible=faux)\nTA = rotation(HA, angle={{eval:(180-(90)-(c))/2;d}}, centre=A, visible=faux)\ntexte(TA, \"?\", dx=0, dy=0, ancre=\"centre\")\n```\n\nCombien mesure l'angle $\\widehat{BAC}$ ?\n\n$\\widehat{BAC} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "25..60"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Triangle rectangle** : l'angle droit mesure $90^\\circ$, donc les deux autres angles ont pour somme $180 - 90 = 90^\\circ$.",
+					"$\\widehat{BAC} = 90 - {{c}} = \\textcolor{{{color:primary.0}}}{{{eval:90-c}}^\\circ}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}"
+				}
+			],
+			"statement": "Dans le triangle $ABC$, $\\widehat{BAC} = {{p}}^\\circ$ et $\\widehat{ABC} = {{q}}^\\circ$.\n\nQuelle est la nature du triangle $ABC$ ? Choisis le nom le plus précis.\n\n```choix\nmelanger: non\n- quelconque\n- rectangle\n- isocèle\n- rectangle et isocèle\n- équilatéral\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "x",
+					"expression": "30..75"
+				},
+				{
+					"name": "u",
+					"expression": "35..55"
+				},
+				{
+					"name": "v",
+					"expression": "30..50"
+				},
+				{
+					"name": "y",
+					"expression": "65..100"
+				},
+				{
+					"name": "p",
+					"expression": "eval:(90)*(1-min(abs(k-1),1))+(180-2*x)*(1-min(abs(k-2),1))+(60)*(1-min(abs(k-3),1))+(90)*(1-min(abs(k-4),1))+(y)*(1-min(abs(k-5),1))"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(u)*(1-min(abs(k-1),1))+(x)*(1-min(abs(k-2),1))+(60)*(1-min(abs(k-3),1))+(45)*(1-min(abs(k-4),1))+(v)*(1-min(abs(k-5),1))"
+				},
+				{
+					"name": "r",
+					"expression": "eval:180-p-q"
+				},
+				{
+					"name": "j",
+					"expression": "eval:(1)*(1-min(abs(k-1),1))+(2)*(1-min(abs(k-2),1))+(4)*(1-min(abs(k-3),1))+(3)*(1-min(abs(k-4),1))+(0)*(1-min(abs(k-5),1))"
+				}
+			],
+			"conditions": ["u!=45", "x!=45 && x!=60", "y!=90 && 180-v-y!=v && 180-v-y!=y && 180-v-y!=90"],
+			"correction": {
+				"steps": [
+					"**Le troisième angle** : la somme des trois angles vaut $180^\\circ$, donc $\\widehat{ACB} = 180 - {{p}} - {{q}} = {{r}}^\\circ$.",
+					"**Les trois angles** : ${{p}}^\\circ$, ${{q}}^\\circ$ et ${{r}}^\\circ$. {{if:k==1|Un angle droit, et deux angles différents : le triangle est $\\textcolor{{{color:primary.0}}}{\\text{rectangle}}$ en $A$.|{{if:k==2|Deux angles égaux ($\\widehat{ABC} = \\widehat{ACB}$) : le triangle est $\\textcolor{{{color:primary.0}}}{\\text{isocèle}}$ en $A$.|{{if:k==3|Trois angles égaux : le triangle est $\\textcolor{{{color:primary.0}}}{\\text{équilatéral}}$.|{{if:k==4|Un angle droit et deux angles égaux : le triangle est $\\textcolor{{{color:primary.0}}}{\\text{rectangle et isocèle}}$ en $A$.|Ni angle droit, ni angles égaux : le triangle est $\\textcolor{{{color:primary.0}}}{\\text{quelconque}}$.}}}}}}}}"
+				]
+			},
+			"hint": "Calcule d'abord le troisième angle. Puis regarde : y a-t-il un angle droit ? des angles égaux ?"
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "45",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"label": "Angle droit au mauvais sommet",
+							"message": "L'angle droit est en $A$ (le petit carré), pas en {{if:k==1|$B$|$C$}}. Ici, les deux angles égaux se partagent ce qui reste."
+						},
+						{
+							"answer": "60",
+							"label": "Confusion avec l'équilatéral",
+							"message": "$60^\\circ$, c'est l'angle du triangle équilatéral. Ici, il y a un angle droit."
+						},
+						{
+							"answer": "135",
+							"label": "Partage oublié",
+							"message": "$180 - 45 = 135$ : tu as retiré un seul angle. Retire l'angle droit, puis partage ce qui reste entre les deux angles égaux."
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $ABC$ est rectangle et isocèle en $A$.\n\n```figure\nfenetre: -1.2 ; 6.2 ; -1 ; 6.2\ndescription: Un triangle ABC rectangle en A, [AB] et [AC] codés égaux ; l'angle en {{if:k==1|B|C}} est marqué d'un point d'interrogation.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(0, 5, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nangle(B, A, C, marque=\"carre\")\nmarque_segment(A, B)\nmarque_segment(A, C)\n{{if:k==1|angle(A, B, C)\ntexte(3.9, 0.45, \"?\", ancre=\"centre\")|angle(B, C, A)\ntexte(0.45, 3.9, \"?\", ancre=\"centre\")}}\n```\n\nCombien mesure l'angle {{if:k==1|$\\widehat{ABC}$|$\\widehat{ACB}$}} ?\n\n{{if:k==1|$\\widehat{ABC} = ?^\\circ$|$\\widehat{ACB} = ?^\\circ$}}",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Rectangle en $A$** : $\\widehat{BAC} = 90^\\circ$, donc les deux autres angles ont pour somme $180 - 90 = 90^\\circ$.",
+					"**Isocèle en $A$** : les angles en $B$ et en $C$ sont égaux. Chacun mesure $90 \\div 2 = \\textcolor{{{color:primary.0}}}{45^\\circ}$."
+				]
+			},
+			"hint": "L'angle droit prend $90^\\circ$ sur les $180^\\circ$ du triangle. Comment se partage ce qui reste ?"
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un triangle rectangle, combien vaut la somme des mesures des deux angles aigus ?\n\n```choix\n- $90^\\circ$\n- $180^\\circ$\n- $45^\\circ$\n- ça dépend du triangle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**La somme des trois angles** vaut $180^\\circ$, et l'angle droit en prend $90^\\circ$.",
+					"Les deux angles aigus se partagent le reste : leur somme vaut $180 - 90 = \\textcolor{{{color:primary.0}}}{90^\\circ}$, quel que soit le triangle rectangle."
+				]
+			},
+			"hint": "Combien vaut la somme des trois angles d'un triangle ? Combien en prend l'angle droit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["52"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "52"
+			},
+			"description": "Isocèle : 52",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["76"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "52"
+			},
+			"description": "Erreur : 76 (180 − 2 × 52)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["128"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "52"
+			},
+			"description": "Erreur : 128 (180 − 52)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Équilatéral : 60",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 90",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "0",
+				"k": "1"
+			},
+			"description": "Deux angles égaux : isocèle",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "0",
+				"k": "1"
+			},
+			"description": "Erreur : équilatéral pour deux angles",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "1",
+				"k": "2"
+			},
+			"description": "Trois angles égaux : équilatéral",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["55"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "35"
+			},
+			"description": "Rectangle : 90 − 35 = 55",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "35"
+			},
+			"description": "Erreur : 145 (180 − 35)",
+			"variationIndex": 3
+		},
+		{
+			"description": "Rectangle : 90° et 35°",
+			"variationIndex": 4,
+			"variables": {
+				"k": "1",
+				"x": "35",
+				"u": "35",
+				"v": "40",
+				"y": "70",
+				"p": "90",
+				"q": "35",
+				"r": "55",
+				"j": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Isocèle : 80° et 50°, le troisième vaut 50°",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2",
+				"x": "50",
+				"u": "40",
+				"v": "40",
+				"y": "70",
+				"p": "80",
+				"q": "50",
+				"r": "50",
+				"j": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Équilatéral : 60° et 60°",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3",
+				"x": "40",
+				"u": "40",
+				"v": "40",
+				"y": "70",
+				"p": "60",
+				"q": "60",
+				"r": "60",
+				"j": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Rectangle isocèle : 90° et 45°",
+			"variationIndex": 4,
+			"variables": {
+				"k": "4",
+				"x": "40",
+				"u": "40",
+				"v": "40",
+				"y": "70",
+				"p": "90",
+				"q": "45",
+				"r": "45",
+				"j": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Quelconque : 75° et 40°, le troisième vaut 65°",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5",
+				"x": "40",
+				"u": "40",
+				"v": "40",
+				"y": "75",
+				"p": "75",
+				"q": "40",
+				"r": "65",
+				"j": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : quelconque, sans calculer le troisième angle (isocèle)",
+			"variationIndex": 4,
+			"variables": {
+				"k": "2",
+				"x": "50",
+				"u": "40",
+				"v": "40",
+				"y": "70",
+				"p": "80",
+				"q": "50",
+				"r": "50",
+				"j": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : rectangle seul pour un rectangle isocèle",
+			"variationIndex": 4,
+			"variables": {
+				"k": "4",
+				"x": "40",
+				"u": "40",
+				"v": "40",
+				"y": "70",
+				"p": "90",
+				"q": "45",
+				"r": "45",
+				"j": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : isocèle pour un équilatéral",
+			"variationIndex": 4,
+			"variables": {
+				"k": "3",
+				"x": "40",
+				"u": "40",
+				"v": "40",
+				"y": "70",
+				"p": "60",
+				"q": "60",
+				"r": "60",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Rectangle isocèle : 45°",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["45"]
+		},
+		{
+			"description": "Rectangle isocèle, en C : 45°",
+			"variationIndex": 5,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["45"]
+		},
+		{
+			"description": "Erreur : 90",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["90"]
+		},
+		{
+			"description": "Erreur : 60",
+			"variationIndex": 5,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Erreur : 135",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["135"]
+		},
+		{
+			"description": "90°",
+			"variationIndex": 6,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : 180° (la somme des trois angles)",
+			"variationIndex": 6,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : ça dépend du triangle",
+			"variationIndex": 6,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		}
+	]
+}
