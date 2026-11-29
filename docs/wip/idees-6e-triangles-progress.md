@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR de la migration de contenu ouverte._
+_Mis à jour le 2026-11-29, après #3404._
 
-- **État** : migration de contenu `20261129175456_questions_idees_6e_triangles_publies_contenu` (10 variations sur
-  f06e45e8, e4b77481, 7a3e2bc9, 4a86db27) et sa fixture sur la branche ; rien en prod ·
-  **Prochaine action** : merge de la PR, puis `db:migrate` selon les 4 conditions (`migration list --linked`
-  d'abord), puis relecture dans une série de `/dev/modeles` et levée des réservations ·
-  **En attente de David** : rien · **Pièges en cours** : le croquis à main levée se règle dans l'en-tête
-  (`rendu: croquis`) ; un texte de figure à `ancre="droite"` près du bord est coupé ·
-  **Worktree / branche** : `ubumaths-wt-idees-6e-triangles` · `feat/idees-6e-triangles-migration`.
+- **État** : 10 variations EN PROD (#3404 mergée, `db:migrate` joué, vérifié : 4/5/7/12 variations) ; série de
+  relecture `scripts/series/6-relecture-idees-6e-triangles-publies.json` (4 modèles) simulée, pas encore écrite ·
+  **Prochaine action** : David publie la série (commande `!` avec le chemin absolu du worktree), commit de l'id,
+  PR ; puis relecture par David dans `/dev/modeles`, lecture des verdicts « À revoir », corrections, levée des
+  réservations (modèles et rubrique) · **En attente de David** : la commande `--publier` de la série, puis la
+  relecture · **Pièges en cours** : croquis à main levée = `rendu: croquis` dans l'en-tête ; texte à
+  `ancre="droite"` près du bord coupé · **Worktree / branche** : `ubumaths-wt-idees-6e-triangles-relecture` ·
+  `feat/idees-6e-triangles-relecture`.
 
 ## Phase 0 (2026-11-29)
 
@@ -78,3 +79,5 @@ CAB = a ; ABC = b`, l'obtus en $A$ ou en $B$ (95 à 120°), l'autre de 20 à 35�
   libellé coupé déplacé, case de F4 e mise dans une seule formule.
 - 2026-11-29 : #3402 mergée (fichiers du lot seuls, CI verte).
 - 2026-11-29 : migration de contenu fabriquée (`migration-contenu.ts`, relevé en prod : 4 migrés, 0 refusé). Test d'intégration `migrations-contenu-publie` vert (523), rouge sans le fichier de migration ; `security-auditor` : aucun finding bloquant (contenu attendu = md5 de la prod).
+- 2026-11-29 : #3404 mergée, `db:migrate` joué (seule migration en attente), 4 modèles vérifiés en prod. Série de
+  relecture des 4 modèles simulée.

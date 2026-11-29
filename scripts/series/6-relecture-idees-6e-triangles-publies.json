@@ -1,0 +1,31 @@
+{
+	"title": "Relecture — idées Triangles de 6e, 4 modèle(s) publié(s) de 6e complété(s)",
+	"grade": "6",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 6e auxquels le chantier idees-6e-triangles a ajouté des variations (à la fin du modèle).",
+	"items": [
+		{
+			"modele": "Distance entre deux points",
+			"templateId": "4a86db27-ae09-4095-97a6-e29eb29927eb",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Calculer un angle d'un triangle",
+			"templateId": "7a3e2bc9-bdcc-41b0-b54d-86061d0cba1d",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Les angles des triangles particuliers",
+			"templateId": "e4b77481-eacd-43f6-bf5a-6d7e37057a79",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Construire un triangle",
+			"templateId": "f06e45e8-45f3-48f7-8bd2-2a16ae86958f",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}
