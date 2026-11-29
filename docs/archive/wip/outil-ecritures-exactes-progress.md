@@ -1,24 +1,20 @@
 ---
 title: Lot d'outils ecritures-exactes (n° 62, puis 77)
 date: 2026-11-29
-status: outil 62 livré (#3352, #3355) ; outil 77 à faire
+status: clos le 2026-11-29 (outils 62 et 77 livrés, fiche c2-07-0 en prod et relue)
 ---
 
 # Lot `ecritures-exactes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3367._
+_Mis à jour le 2026-11-29, après #3383. Chantier clos._
 
-- **État** : outils 62 et 77 livrés ; fiche c2-07-0 en prod (#3367 mergée, v0.119.0 déployée,
-  migration poussée par David, prod relue : 96ede34c « inchangé ») · **Prochaine action** : série
-  de relecture `scripts/series/2-relecture-ecritures-exactes.json` (simulation verte), branche
-  `chore/serie-c2-07-relecture` : publiée (`3d35e145`) ; relecture
-  par David dans `/dev/modeles` ; puis clore le lot dans `outils-lots.md` et verser le journal ·
-  **En attente de David** : relecture du modèle dans `/dev/modeles` (série `3d35e145`) · **Pièges en cours** : `'reduite'` =
-  équation y = mx + p, d'où `exactReduced` ; `√2 × 3/2` perfectible (remarque « produits »
-  héritée, signalée) · **Worktree / branche** : `ubumaths-wt-outil-ecritures-exactes`,
-  `chore/serie-c2-07-relecture`.
+- **État** : **clos**. Outils 62 (`exactReduced`, #3352, #3355, #3365) et 77
+  (`exactNoRadicalDenominator`, #3362) livrés ; fiche c2-07-0 en prod (#3367, v0.119.0), série de
+  relecture `3d35e145` (#3383), relecture validée par David · **Reste hors lot** : `√2 × 3/2` et
+  `3 × √2/2` perfectibles (remarque « produits »), `(3 × √2)/2` et `(−3√2)/2` « La fraction peut
+  être simplifiée. » : défauts hérités, signalés pour un autre lot · **Worktree / branche** : aucun.
 
 ## Fiche c2-07-0 — rationaliser un dénominateur
 
@@ -29,6 +25,8 @@ _Mis à jour le 2026-11-29, après #3367._
 - `question:specs` 29/29, 150 tirages ; `migrations-contenu-publie` vert (453 tests).
 - Prod lue : `matchesPredefinedForm` de 0.118.0 n'a pas de `case` pour la forme → `undefined` →
   « violated » pour toute réponse. D'où le déploiement d'abord.
+- 2026-11-29 : relecture de la série `3d35e145` validée par David (« je valide la relecture ») ;
+  lot clos dans `outils-lots.md`, journal archivé.
 - 2026-11-29 : `deploy:prod` (v0.119.0), #3367 mergée, migration poussée par David (`db push
 --include-all`, avec celles d'idees-2de-fonctions et d'idees-2de-statistiques).
 
