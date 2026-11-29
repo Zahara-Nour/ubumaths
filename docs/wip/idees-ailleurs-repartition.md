@@ -181,6 +181,8 @@ de contenu appliquée en prod.
 | 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | ed444b1d Construire la médiatrice d'un segment                     | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 | 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
+| ce3c4e11 Compter les cubes d'un assemblage                         | `idees-6e-espace`         | 2026-11-29 |                                      |
+| b80d1619 Nommer un solide, prisme droit compris                    | `idees-6e-espace`         | 2026-11-29 |                                      |
 
 ## Idées en attente
 
@@ -190,7 +192,7 @@ Ce sont des idées notées pour un modèle déjà réservé, ou reportées par D
   de 1 % sous plusieurs écritures (0,0035 = 35/10 000 = 0,35 %, 2I10-1), à ajouter au brouillon 23751c95
   « Écrire une proportion sous une autre forme ».
 - `idees-6e-angles` (2026-11-28, pour la session de la rubrique « Espace » 6G8) : 6G41, « compléter une
-  représentation en perspective cavalière » (cube ou pavé), rangé sous le préfixe 6G4 mais exercice de solides.
+  représentation en perspective cavalière » (cube ou pavé), rangé sous le préfixe 6G4 mais exercice de solides. Repris par `idees-6e-espace` (2026-11-29) : point de 5e (5-048), **pour la session de 5e** ; le geste de tracé est l'outil n° 102.
 - `ensembles-2de` (plus tard, David, 2026-11-28) : fiche 17, écrire en Python le test « x ∈ [2 ; 5[ »,
   attend la case « programme Python » (outil n° 49, lot `python`). Les fiches 34 et 52 sont faites (#3319), la 16 refusée.
 - `idees-6e-entiers` (plus tard, David, 2026-11-22) : la rose des sommes (6N0A-2), en attente d'un outil
