@@ -57,6 +57,8 @@ test('#3360 — une virgule ambiguë est refusée, avec la forme à écrire', as
 		const answer = await calc(page, line);
 		expect(answer.refused, `${line} → « ${answer.text} »`).toBe(true);
 		expect(answer.text, line).toContain(said);
+		// Un message est du texte : jamais de commande LaTeX à lire (`2\\pi`)
+		expect(answer.text, line).not.toContain('\\');
 	}
 	await page.screenshot({ path: test.info().outputPath('refus.png'), fullPage: false });
 });

@@ -6,16 +6,17 @@ status: frontière de la virgule mergée (#3360), .intégrer à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3360, vérification à l'écran faite, question posée sur la lecture unique._
+_Mis à jour le 2026-11-29, après #3360, vérification à l'écran faite, PR lecture de l'Atelier codée._
 
 - **État** : #3360 mergée (frontière point / virgule, ADR 0046). Vérifiée à l'écran après coup :
   `e2e/verifs/atelier-frontiere-virgule.spec.ts` (15 lignes tapées, 2 tests verts, captures lues),
   commité sur la branche, pas encore de PR. Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière.
-- **Prochaine action** : attendre la réponse de David à Q-L1 et Q-L2 (§ Après #3360, en fin de
-  journal), puis PR « lecture de l'Atelier » sur cette branche ; ensuite PR « `.stats` / `.linreg`
-  au point » ; ensuite `.intégrer`.
-- **En attente de David** : Q-L1 (lecture de l'Atelier : même fonction aux trois endroits, ou une
-  seule lecture en tête) et Q-L2 (`°` et `π` : les sortir d'`execute` ou les y laisser).
+- **Prochaine action** : PR « lecture de l'Atelier » CODÉE sur la branche (§ PR lecture de
+  l'Atelier, en fin de journal) : revue `code-reviewer`, `git merge origin/main`, push, PR,
+  `pnpm pr:merger <n>`. Ensuite PR « `.stats` / `.linreg` au point », puis `.intégrer`.
+- **En attente de David** : rien. Q-L1 et Q-L2 : « je te suis » (2026-11-29) = les deux
+  recommandations de Claude, (a) et « laisser `°` et `π` » ; ce sont aussi les choix qui ne
+  changent rien à l'écran.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (`calcul.ts`, `°`, `π`) → `.stats` /
   `.linreg` au point → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** (2026-11-29, § Réponses de David) : Q-F1 « ; » des commandes gardé ; Q-F2 objets de
@@ -1097,3 +1098,24 @@ n'avaient jamais été tranchées, seulement dites. Ordre validé par lui : (1) 
   - **Q-L2** : `°` et `π` sont lus dans `execute` (`readTypedLine`). Les sortir vers la porte
     veut dire qu'`execute` ne lit plus `5π/6` ni `cos(60°)` : le corpus, qui juge `execute`, est à
     retoucher. Les laisser = le registre garde deux écritures de saisie.
+
+## PR lecture de l'Atelier — écriture (2026-11-29)
+
+Q-L1 et Q-L2 : David a répondu « je te suis » aux deux recommandations de Claude — (a) mêmes
+endroits, fonction de la porte ; `°` et `π` laissés dans `execute`. Pas une décision d'architecture
+nouvelle : rien ne change à l'écran, le corpus n'est pas touché.
+
+- **`readTypedPart(part, line, options)`** dans `cli/core/door.ts` : refus (`series`, `couples`)
+  puis traduction, d'un seul appel ; `readTyped` passe par elle. Tests : `core/__tests__/door.test.ts`
+  (10 cas, rouges avant).
+- **`calcul.ts`** : l'argument d'une commande et la ligne de calcul appellent `readTypedPart` au
+  lieu de la paire `commaRefusal` + `decimalCommaInput`.
+- **Restent hors de la porte, dit à David** : `.réciproque` (l. 2235) et « Comment ? » (l. 4523)
+  traduisent sans refus (`decimalCommaInput` seul) ; le corps d'une définition (l. 4335) refuse sans
+  traduire, l'objet garde son écriture à la virgule et ses propres lecteurs (`parse.ts`,
+  `formula.ts`, `mathfield.ts`, `construction.ts`, `tabulate.ts`) la traduisent. C'est l'option (b),
+  non retenue.
+- **Message de `dans`** : « dans [0 ; 2π] » au lieu de `2\pi` brut (vu à l'écran) ; le test à
+  l'écran vérifie qu'un refus ne montre aucun antislash.
+- **Mesures** : `mathAST/cli` + `atelier` 9 064 verts ; `check:incremental` 0 erreur ;
+  `test:verifs atelier-frontiere-virgule` 2 verts.
