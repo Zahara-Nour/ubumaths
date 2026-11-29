@@ -13,6 +13,11 @@
 
 	@module components/markdown/nodes/MotifDessin
 -->
+<script lang="ts" module>
+	/** Marge autour des allumettes (bouts arrondis, points du bord), en écarts entre points */
+	export const MOTIF_MARGE = 0.3;
+</script>
+
 <script lang="ts">
 	import type { MotifPieces } from '#lib/ubumark/types/motif.ts';
 
@@ -29,8 +34,7 @@
 
 	let { cases, pieces, unit, fond = false, label }: Props = $props();
 
-	/** Marge autour des allumettes : leurs bouts arrondis, les points du bord */
-	const MARGE = 0.25;
+	const MARGE = MOTIF_MARGE;
 
 	let rows = $derived(cases.length);
 	let cols = $derived(cases[0]?.length ?? 0);

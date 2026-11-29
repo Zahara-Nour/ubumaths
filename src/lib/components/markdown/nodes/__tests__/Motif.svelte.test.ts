@@ -77,6 +77,44 @@ describe('motif : l’écran', () => {
 		expect(boutons(screen.container)).toHaveLength(18);
 	});
 
+	it('même échelle : étapes données, grille et correction ont le même carreau', async () => {
+		const screen = await render(Motif, {
+			target: mainElement(),
+			props: {
+				node: jetons,
+				expected: expectedMotifAnswer(jetons.spec!),
+				answer: {
+					value: '000000/011100/000000',
+					isCorrect: false,
+					disabled: true,
+					onChange: () => {}
+				}
+			}
+		});
+		// Carreau en pixels : largeur du dessin / largeur en carreaux (2, 3, 6 et 4, + 0,1 de bord)
+		const parCarreau = [...screen.container.querySelectorAll<SVGElement>('svg')].map(
+			(svg) => parseFloat(svg.style.width) / Number(svg.getAttribute('viewBox')!.split(' ')[2])
+		);
+		expect(parCarreau).toHaveLength(4);
+		expect(new Set(parCarreau.map((u) => u.toFixed(3))).size).toBe(1);
+		expect(parCarreau[0]).toBeCloseTo(34);
+	});
+
+	it('bloc étroit : tout le bloc réduit du même facteur', async () => {
+		const etroit = mainElement();
+		etroit.style.width = '150px';
+		const screen = await render(Motif, {
+			target: etroit,
+			props: { node: jetons, answer: caseOuverte() }
+		});
+		await new Promise((resolve) => requestAnimationFrame(resolve));
+		const parCarreau = [...screen.container.querySelectorAll<SVGElement>('svg')].map(
+			(svg) => parseFloat(svg.style.width) / Number(svg.getAttribute('viewBox')!.split(' ')[2])
+		);
+		expect(parCarreau[0]).toBeLessThan(34);
+		expect(new Set(parCarreau.map((u) => u.toFixed(3))).size).toBe(1);
+	});
+
 	it('toucher un carreau pose un jeton, le retoucher le retire ; rien posé = case vide', async () => {
 		const reponses: string[] = [];
 		const screen = await render(Motif, {

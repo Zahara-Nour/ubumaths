@@ -31,7 +31,7 @@
 	} from '#lib/ubumark/utils/motif-answer.ts';
 	import { readAuthoringErrors } from '../authoring-errors';
 	import type { BuildCase } from './CollectionConstruire.svelte';
-	import MotifDessin from './MotifDessin.svelte';
+	import MotifDessin, { MOTIF_MARGE } from './MotifDessin.svelte';
 
 	interface Props {
 		node: MotifNode;
@@ -59,9 +59,14 @@
 	}: Props = $props();
 
 	/** Taille d'un carreau de la grille de l'élève (un doigt), des étapes données, de la correction */
-	const UNIT_GRILLE = 34;
-	const UNIT_DONNEE = { jetons: 18, allumettes: 26 } as const;
-	const UNIT_CORRECTION = 24;
+	/**
+	 * Taille d'un carreau (écart entre deux points), en pixels : la MÊME pour les étapes
+	 * données, la grille de l'élève et la correction — l'élève compare. Réduite d'un même
+	 * facteur pour tout le bloc seulement si un dessin seul dépasse la largeur disponible.
+	 */
+	const UNIT_MAX = 34;
+	/** Ce que la zone prend autour des dessins : son retrait (2 × 8 px) et son cadre (2 × 2 px) */
+	const ZONE_PADDING = 20;
 
 	const authoring = readAuthoringErrors();
 	let errorsVisible = $derived(showErrors ?? authoring());
@@ -123,7 +128,23 @@
 	// ── allumettes ────────────────────────────────────────────
 
 	/** Marge autour de la grille de points (unités : un écart entre points) */
-	const MARGE = 0.3;
+	const MARGE = MOTIF_MARGE;
+
+	/** Largeur d'un dessin, en carreaux (jetons) ou en écarts entre points (allumettes) */
+	const widthUnits = (cols: number) =>
+		pieces === 'jetons' ? cols + 0.1 : (cols - 1) / 2 + 2 * MARGE;
+
+	/** Largeur du bloc, mesurée ; 0 avant la mesure */
+	let blocWidth = $state(0);
+
+	let unit = $derived.by(() => {
+		if (spec === null || blocWidth <= 0) return UNIT_MAX;
+		const widest = Math.max(
+			widthUnits(spec.grille.cols),
+			...spec.donnees.map((donnee) => widthUnits(donnee.cols))
+		);
+		return Math.min(UNIT_MAX, (blocWidth - ZONE_PADDING) / widest);
+	});
 
 	/** Les places d'allumettes de la grille fine (rangée et colonne de parités différentes) */
 	let traits = $derived(
@@ -204,6 +225,7 @@
 	<div
 		class="motif-bloc my-3 flex flex-col items-center gap-2 {className}"
 		data-motif
+		bind:clientWidth={blocWidth}
 		data-etat={verdict === null ? undefined : verdict ? 'juste' : 'faux'}
 	>
 		<div
@@ -214,25 +236,14 @@
 			{#each spec.donnees as donnee, k (k)}
 				<figure class="flex flex-col items-center gap-1">
 					<figcaption class="text-sm font-medium">Étape {k + 1}</figcaption>
-					<MotifDessin
-						cases={donnee.cases}
-						{pieces}
-						unit={UNIT_DONNEE[pieces]}
-						label="Étape {k + 1}"
-					/>
+					<MotifDessin cases={donnee.cases} {pieces} {unit} label="Étape {k + 1}" />
 				</figure>
 			{/each}
 
 			<figure class="flex max-w-full flex-col items-center gap-1">
 				<figcaption class="text-sm font-medium">Étape {numero}</figcaption>
 				{#if montrerSolution && solutionCases !== null}
-					<MotifDessin
-						cases={solutionCases}
-						{pieces}
-						unit={UNIT_GRILLE}
-						fond
-						label="Étape {numero}"
-					/>
+					<MotifDessin cases={solutionCases} {pieces} {unit} fond label="Étape {numero}" />
 				{:else if pieces === 'jetons'}
 					{@const rows = spec.grille.rows}
 					{@const cols = spec.grille.cols}
@@ -243,7 +254,7 @@
 						aria-label="Étape {numero} : quadrillage où poser les jetons"
 						class="motif-grille"
 						class:motif-verrouille={locked}
-						style:width="{(cols + 0.1) * UNIT_GRILLE}px"
+						style:width="{(cols + 0.1) * unit}px"
 						style:aspect-ratio="{cols + 0.1} / {rows + 0.1}"
 					>
 						{#each grid as row, y (y)}
@@ -280,7 +291,7 @@
 						aria-label="Étape {numero} : grille de points où poser les allumettes"
 						class="motif-grille"
 						class:motif-verrouille={locked}
-						style:width="{w * UNIT_GRILLE}px"
+						style:width="{w * unit}px"
 						style:aspect-ratio="{w} / {h}"
 					>
 						{#each traits as t (`${t.y},${t.x}`)}
@@ -339,12 +350,7 @@
 			{#if etapeAttendue !== null}
 				<div class="motif-correction flex flex-col items-center gap-1">
 					<p class="text-sm font-medium text-muted-foreground">Correction : étape {numero}</p>
-					<MotifDessin
-						cases={etapeAttendue}
-						{pieces}
-						unit={UNIT_CORRECTION}
-						label="Correction : étape {numero}"
-					/>
+					<MotifDessin cases={etapeAttendue} {pieces} {unit} label="Correction : étape {numero}" />
 				</div>
 			{/if}
 		{/if}
