@@ -1700,7 +1700,7 @@ function coherenceError(
 
 /** Ce qui se mêle à une figure composée (outil n° 45), pour les messages */
 const COMPOSITE_FAMILIES_TEXT =
-	'segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point';
+	'segment de longueur donnée, carré ou rectangle coté, triangle à construire, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point';
 
 /**
  * Outil n° 85 : les étapes d'une figure composée sur quadrillage (traits droits par des
@@ -1784,6 +1784,10 @@ function compositeCoherenceError(
 	}
 	if (check.kind === 'droite_par' && !spec.tools.includes('droite')) {
 		return `droite_par ${check.points.join(' ; ')} se trace avec l’outil droite (outils: droite)`;
+	}
+	// Outil n° 98 : les étapes d'après reprennent C, qui doit être fixé par les données
+	if (check.kind === 'triangle' && check.lengths.length === 0 && rightAngleOf(check)) {
+		return `triangle ${check.points.join('')} : ${check.points[2]} n’est pas fixé (l’angle droit seul le laisse n’importe où sur la perpendiculaire) ; donner aussi la longueur d’un côté de l’angle droit pour le reprendre à une étape d’après`;
 	}
 	if (check.kind === 'point_sur') {
 		if (!grid) {

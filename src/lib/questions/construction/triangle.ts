@@ -1298,6 +1298,22 @@ export function triangleSolution(
 }
 
 /**
+ * Outil n° 98 (figure composée) : les C que l'élève peut construire, dans la fenêtre et du
+ * côté où le rapporteur tient ; les étapes d'après se vérifient pour chacun. Rien pour
+ * l'angle droit seul (C n'est pas fixé, refusé par le parseur).
+ */
+export function triangleVertices(
+	check: TriangleCheck,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes | undefined
+): Position[] {
+	const window = shapes?.window;
+	return settingOf(check, points, shapes)
+		.vertices.filter((v) => v.fits && (!window || isInFrame(v.at, window)))
+		.map((v) => v.at);
+}
+
+/**
  * Angle droit seul (n° 20) : les C que la correction peut montrer. Papier uni :
  * les bouts de l'élève ramenés sur la perpendiculaire, sinon à |AB| (ou |AB|/2)
  * de V ; quadrillage : les nœuds de la perpendiculaire. Sans tracé, le plus

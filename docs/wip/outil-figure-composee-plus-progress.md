@@ -110,6 +110,9 @@ rectangle (`CAB = 90 ; AC = 4 cm`) ou isocèle (`AC = u ; BC = u`).
 - **Q3** : le triangle se mêle aux autres étapes aussi (point O = centre(…), droites, segments…), pas seulement au
   cercle ? Je propose **oui**, et **pas** avec ses mesures (outil 97) dans la même figure, pour ce PR.
 
+Réponse de David (2026-11-29) : « je te suis » : Q1 oui, Q2 tous les triangles de papier uni, Q3 oui, sans les
+mesures.
+
 ## Journal
 
 - 2026-11-29 : lot repris (réservé par `pnpm outils lancer`), worktree mis à jour, phase 0 du 99 écrite.
@@ -125,3 +128,8 @@ intersection(m, m')` résolu par `resolveNamedLines` dans `stepAt`, `judgeLines`
   de la figure ; droites des autres étapes prises du côté de l'élève.
 - 2026-11-29 : #3430 mergée (conflit sur la ligne « Vérifié » de deux docs, résolu) ; worktree retiré.
 - 2026-11-29 : worktree recréé, phase 0 du 98 écrite (§ 2), en attente de David.
+- 2026-11-29 : réponse de David « je te suis ». Outil 98 codé : `triangle` famille de figure composée
+  (sauf le triangle à reproduire), C repris par `triangleSolution` du côté de l'élève, garde de l'auteur
+  pour chaque C possible (`assertStepsFrom`). 3 tests anciens qui assertaient « le triangle ne se mêle à
+  rien » réécrits. Rendu vu (capture du navigateur de test) : juste ; « Étape 2 : Trace le cercle
+  circonscrit au triangle ABC. » avec le cercle du C de l'élève et deux médiatrices à la correction.

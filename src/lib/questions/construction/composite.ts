@@ -23,6 +23,11 @@
  * droites des étapes d'avant par leur nom (remplacé par leur expression, `resolveNamedLines`).
  * Une droite d'une autre étape n'est pas l'essai de celle-ci (`others` de `judgeLines`).
  *
+ * Outil n° 98 (même chantier) : le triangle à construire `triangle ABC : …` est une étape ;
+ * son sommet C, celui de l'élève (d'un côté de (AB) ou de l'autre), est un point construit
+ * (`triangleSolution` du côté de ses segments). La garde de l'auteur vérifie les étapes
+ * d'après pour CHAQUE C possible (`triangleVertices`).
+ *
  * Verdict : celui de la PREMIÈRE étape fausse, « Étape n : … » (décision 3). Chaque
  * juge ne reçoit que les objets qu'il sait lire ; les traits des autres étapes ne sont
  * ni « de trop » ni « forgés ». Forgé : un objet dont l'outil n'est pas dans `outils:`.
@@ -33,6 +38,7 @@
 import {
 	centeredCircleOf,
 	compositeFamilyOf,
+	compositeStepPalette,
 	compositeStepTools,
 	bissectriceOf,
 	constructedLinesIntersectionOf,
@@ -67,6 +73,7 @@ import { constructionExpected, constructionPositions, constructionShapes } from 
 import { judgeRuledPolygon, ruledPolygonCorners, ruledPolygonSolution } from './ruled-polygon';
 import { judgeSegmentLength, segmentLengthEnd, segmentLengthSolution } from './segment-length';
 import type { FigureShapes } from './symmetry';
+import { judgeTriangle, triangleSolution, triangleVertices } from './triangle';
 import {
 	assertStraightIntersection,
 	judgePointOn,
@@ -225,6 +232,11 @@ function objectsFor(
 	if (check.kind === 'demidroite_par') return keep('demidroite', 'droite', 'segment');
 	if (check.kind === 'point_sur') return keep('point');
 	if (isRuledPolygonCheck(check)) return keep('segment', 'droite', 'regle');
+	// Outil n° 98 : les traits des outils du triangle seul (son juge refuse les autres, réponse
+	// forgée) ; les cercles et droites des étapes d'après sont des traits de construction
+	if (check.kind === 'triangle') {
+		return keep(...compositeStepPalette(check).flatMap((t) => TOOL_OBJECTS[t]));
+	}
 	// Outil n° 99 : les traits de la droite seule (le repère pour une bissectrice, la règle et
 	// le milieu marqué pour une médiatrice à la règle graduée)
 	if (check.kind === 'droite') {
@@ -302,6 +314,7 @@ function judgeStep(
 		if (isRuledPolygonCheck(check)) {
 			return judgeRuledPolygon(check, points, shapes, own, { composite: true });
 		}
+		if (check.kind === 'triangle') return judgeTriangle(check, points, shapes, own);
 		if (check.kind === 'cercle') {
 			return judgeCircles([check], expected, points, shapes, own, { composite: true });
 		}
@@ -346,11 +359,23 @@ function drawnPoints(
 				]
 			: [];
 	}
+	if (check.kind === 'triangle') return triangleVertex(step, own);
 	if (check.kind === 'point') {
 		const at = expected.positions.get(check.name);
 		return at ? [[check.name, at]] : [];
 	}
 	return [];
+}
+
+/**
+ * Outil n° 98 : le C du triangle, le C possible le plus proche des bouts des segments de
+ * `drawn` (l'élève : son C, son triangle étant juste ; sans tracé, le plus haut)
+ */
+function triangleVertex(step: CompositeStep, drawn: readonly DrawnObject[]): [string, Position][] {
+	const { check, points, shapes } = step;
+	if (check.kind !== 'triangle') return [];
+	const [, bc] = triangleSolution(check, points, shapes, drawn);
+	return bc ? [[check.points[2], { x: bc.x2, y: bc.y2 }]] : [];
 }
 
 /**
@@ -372,6 +397,7 @@ function solutionPoints(step: CompositeStep, drawn: readonly DrawnObject[]): [st
 			[check.points[3], { x: cd.x2, y: cd.y2 }]
 		];
 	}
+	if (check.kind === 'triangle') return triangleVertex(step, drawn);
 	if (check.kind === 'point') {
 		const at = expected.positions.get(check.name);
 		return at ? [[check.name, at]] : [];
@@ -434,9 +460,23 @@ export function assertComposite(
 	source: string,
 	tools: readonly ConstructionTool[]
 ): void {
-	const built: [string, Position][] = [];
-	const lines: { name: string; line: ExpectedLine }[] = [];
-	checks.forEach((written, index) => {
+	assertStepsFrom(checks, source, tools, 0, [], []);
+}
+
+/**
+ * Garde de l'auteur à partir de l'étape `start` ; après un triangle (outil n° 98), les étapes
+ * d'après pour chacun des C possibles (l'élève peut construire l'un ou l'autre)
+ */
+function assertStepsFrom(
+	checks: readonly ConstructionCheck[],
+	source: string,
+	tools: readonly ConstructionTool[],
+	start: number,
+	built: [string, Position][],
+	lines: { name: string; line: ExpectedLine }[]
+): void {
+	for (const [index, written] of checks.entries()) {
+		if (index < start) continue;
 		const step = stepAt(source, written, index, tools, built, linesBefore(checks, index));
 		const { check } = step;
 		try {
@@ -498,8 +538,25 @@ export function assertComposite(
 			}
 			throw error;
 		}
+		if (check.kind === 'triangle' && index < checks.length - 1) {
+			const [nameA, nameB, nameC] = check.points;
+			for (const c of triangleVertices(check, step.points, step.shapes)) {
+				try {
+					assertStepsFrom(checks, source, tools, index + 1, [...built, [nameC, c]], [...lines]);
+				} catch (error) {
+					if (!(error instanceof ConstructionAuthorError)) throw error;
+					const a = step.points.get(nameA);
+					const b = step.points.get(nameB);
+					const side = a && b && (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) > 0;
+					throw new ConstructionAuthorError(
+						`${error.message} (avec ${nameC} ${side ? 'à gauche' : 'à droite'} de (${nameA}${nameB}), vu de ${nameA} vers ${nameB} : l’élève peut construire ${nameC} d’un côté ou de l’autre)`
+					);
+				}
+			}
+			return;
+		}
 		built.push(...solutionPoints(step, []));
-	});
+	}
 }
 
 /** Verdict d'une figure composée : la première étape fausse, ou juste */
