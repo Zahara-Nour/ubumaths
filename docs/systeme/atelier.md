@@ -404,7 +404,10 @@ calculent en radians exacts, `radiansInTrigonometry`, puis `anglesAsTyped` remet
 `.intégrer`, `.dériver`, `.taylor` : le registre lit les degrés comme `.résoudre` —
 `.intégrer cos(60°)*x` → ¼x² + C, `.intégrer cos(20°)*x` → ½x²cos(20°) + C et `.dériver
 cos(20°)*x` → cos(20°) (l'Atelier rendait `cos(π/9)`), une borne en degrés est lue en radians
-(`.intégrer cos(x) de 0 à 90°` → 1), une variable en degrés est calculée en radians
+(`.intégrer cos(x) de 0 à 90°` → 1) — mais pas avec une variable déjà comptée en degrés :
+`.intégrer sin(x°) de 0 à 90°` est refusé, « x est déjà compté en degrés : écris la borne sans °,
+de 0 à 90. » (`degreesCountedTwice`, `integrate.command.ts` ; `sin(x°) de 0 à 90` → 180/π), une
+variable en degrés est calculée en radians
 (`.intégrer cos(x°)` → 180 sin(πx/180)/π + C, `.dériver sin(x°)` → π cos(πx/180)/180, sans
 réécriture en degrés : `anglesAsTyped(typed, variable)`), `.taylor cos(20°)*e^x 2` → 0,9397 + …
 (le registre calculait cos(20) en radians). Les étapes de `.intégrer` et `.dériver` calculent

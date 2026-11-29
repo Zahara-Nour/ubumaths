@@ -258,7 +258,9 @@ il reste écrit. `tidy` ne calcule aucune valeur (une ligne tapée seule garde `
 remarquable calculée, angle quelconque calculé en radians puis réécrit comme tapé
 (`anglesAsTyped`, qui compare aussi l'angle sous sa forme exacte réduite et laisse en radians un
 angle qui mesure la variable, `cos(x°)` → `cos(πx/180)`), borne d'intégrale en degrés lue en
-radians (`de 0 à 90°`). Le
+radians (`de 0 à 90°`), refusée si la variable est déjà comptée en degrés (`sin(x°) de 0 à 90°`,
+`degreesCountedTwice`) ; une lettre posée (`.let a = 2`) est remplacée dans l'intégrande et les
+bornes avant le calcul, comme pour `.solve`. Le
 solveur trigonométrique rend l'angle lui-même pour ± sin, cos, tan d'un angle connu
 (`cos(x) = cos(π/5)` → `±π/5 + 2kπ`, `inverseOfKnownAngle`, `solve/solvers/transcendental.ts`), et
 `dans [0;360]` se lit en degrés quand la réponse est en degrés.
