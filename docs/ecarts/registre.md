@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V149 · L143 · M60 · C44 · D45 · T38 · E92
+Derniers numéros : V151 · L143 · M60 · C44 · D46 · T38 · E92
 
 ## Écarts
 
@@ -378,3 +378,6 @@ Derniers numéros : V149 · L143 · M60 · C44 · D45 · T38 · E92
 - V147 · bug visible · mathAST solveur · la famille périodique d'un produit n'est pas filtrée par le domaine : `.résoudre √(x − 2) cos x = 0` rend π/2 + kπ (π/2 < 2 n'est pas solution), `ln(x) sin(x) = 0` rend kπ avec k ≤ 0 ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
 - V148 · bug visible · mathAST solveur · des membres d'une famille de solutions tombent sur des pôles : `.résoudre (x − π/2) tan x cos x = 0` rend kπ/2 (tan n'est pas définie en π/2 + kπ), `tan(x − 1) sin(2x − 2) = 0` rend 1 + kπ/2 ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
 - V149 · bug visible · mathAST solveur · une famille privée d'un seul point ne s'écrit pas, la réponse est une liste finie : `.résoudre sin x / x = 0` rend S = {π} (attendu kπ, k ≠ 0), `sin 2x / (√x sin x) = 0` rend {π/2}, `sin 2x / (sin x (x − π/2)) = 0` rend ∅ (attendu π/2 + kπ, k ≠ 0) ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
+- V150 · bug visible · mathAST · |1/x| = 2 et |x/(x+1)| = x font déborder la pile de solve (RangeError) ; l'Atelier affiche « Je n'ai pas su lire cette expression » au lieu d'un refus honnête ou de la réponse ({−1/2 ; 1/2} pour la première) · preuve : à la main · à faire
+- V151 · bug visible · mathAST · sous l'hypothèse x ≥ 0 ou x > 0, la valeur absolue reste : « .simplifier sqrt(x^2) avec x ≥ 0 » répond |x| avec « ne change rien ici » au lieu de x ; « .dériver abs(x) avec x > 0 » est refusé ; « .dériver sqrt(x^2) avec x > 0 » répond x/|x| au lieu de 1 (registre et Atelier ; relevé à l'étape H de registre-reference, Q-H3) · preuve : à la main · à faire
+- D46 · décision produit · Atelier · la carte f′ ne dit pas la restriction de f que sa formule n'écrit plus : pour f(x) = (x²−1)/(x+1), la carte f′ montre 1, alors que le bouton « Dériver » et « .dériver » répondent « 1, pour x ≠ −1 » (#3422) ; à décider : où vit l'ensemble de définition d'une carte f′ · preuve : à la main · laissé pour l'instant (David, 2026-11-29) : sujet de conception à part

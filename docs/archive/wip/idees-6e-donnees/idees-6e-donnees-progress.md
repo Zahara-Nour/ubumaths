@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3413._
+_Mis à jour le 2026-11-29 : chantier clos._
 
-- **État** : migrations jouées en prod (David) ; 8 modèles relus en prod (niveaux, rangement, variations) ; David valide les modèles ; réservations levées.
-- **Prochaine action** : après la publication du brouillon, relire son statut, rubrique « publiée » au tableau, journal versé dans `docs/archive/wip/idees-6e-donnees/`.
-- **En attente de David** : `! pnpm tsx scripts/questions/publier-lot.ts --dir /Users/david/Coding/js/ubumaths/scripts/questions/idees-6e-donnees-neufs --publier` (simulation passée).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (dépôt principal).
+- **État** : rubrique 6P1 publiée ; « Lire un emploi du temps » (04cccd58) publié par David ; variations et niveau 6 en prod.
+- **Reste** : 6-182 et 6-183 sans modèle, pour une session `couvrir-niveau` (voir le relevé, « Hors rubrique »).
 
 ## Phase 0 (2026-11-29)
 
@@ -39,6 +36,7 @@ Hors rubrique : 6-182 et 6-183 n'ont aucun modèle (pour une session `couvrir-ni
 
 ## Journal
 
+- 2026-11-29 : David publie 04cccd58 (relu : `published`). Rubrique « publiée », journal versé ici. Chantier clos.
 - 2026-11-29 : #3413 mergée (migrations de rangement et de contenu). David joue les migrations et valide les
   modèles. Relu en prod : 04cccd58 brouillon, CM2 et 6, « tableaux », CM2-107, 4 var. ; 9d601156 5 var.,
   ebd55761 5, b371908d 4, 6cabd2db 5 ; c382e240, d8a1484c, 4e196673, 9d601156 ont le niveau 6. Aucun verdict

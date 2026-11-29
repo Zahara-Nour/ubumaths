@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit (avant la PR)._
+_Mis à jour le 2026-11-29, chantier clos et versé._
 
-- **État** : phase 0 validée ; lot écrit (`docs/wip/questions/idees-6e-mediatrices-publies.py` →
-  `scripts/questions/idees-6e-mediatrices-publies/`), specs vertes, joué en local ; migration de contenu
-  20261129180441 générée · **Prochaine action** : PR (fichiers + migration), CI, merge, puis `db:migrate` si les
-  4 conditions tiennent · **En attente de David** : rien · **Pièges en cours** : le trait de l'équerre d'une spec
-  part du point, direction de [AB] tournée d'un quart de tour (`perpendicularThrough`), sinon « tracée à l'œil » ;
-  la lettre `e` est réservée (Euler) ; le polygone d'un demi-plan déborde de la fenêtre, sinon son contour fait
-  un cadre · **Worktree / branche** : `../ubumaths-wt-idees-6e-mediatrices`, `docs/idees-6e-mediatrices`
+- **État** : clos. ed444b1d v2 et 9e90342c v4 à v7 en prod (#3409, migration 20261129180441), série de relecture
+  96912504 (#3418), relecture validée par David (dans la conversation, aucun verdict en base). Rubrique
+  « publiée », réservations levées. Outil O1 → n° 99 de `outils-manquants.md`.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun.
 
 ## Phase 0 (fiches, recommandations)
 
@@ -52,6 +52,11 @@ personne ne gagne d'accès (contenu de modèles).
 
 ## Journal
 
+- 2026-11-29 : #3418 mergée (série 96912504). David valide la relecture ; rubrique « publiée », réservations levées,
+  journal versé.
+- 2026-11-29 : #3409 mergée ; `db:migrate` lancé par David (deux migrations en attente, la mienne et celle de
+  `questions-2de`) ; contenu vérifié en prod. Série de relecture écrite et enregistrée par David
+  (96912504).
 - 2026-11-29 : lot écrit. Specs : ed444b1d 12/12 (+7), 9e90342c 31/31 (+23). Essai en base locale (copies
   « — essai », une par variation, vues par `pnpm voir --ordi`) : F1 palette Règle · Règle graduée · Point ·
   Équerre sur papier uni ; e, f, g lisibles ; g corrigée (contour du polygone hors de la fenêtre). Migration

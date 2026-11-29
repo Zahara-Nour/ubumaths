@@ -725,6 +725,12 @@ MathLive qui transforment deux majuscules (`AA` → ∀, `EE`, `!EE`, `NN`, `ZZ`
 `TT`) sont retirés du champ au montage (`MathPrompt`, `withoutCapitalPairShortcuts`) : `AA'` reste
 la longueur AA'. Ailleurs, ils restent.
 
+**Points de suspension : `\ldots` ou `\cdots`, jamais `\dots`.** MathLive ne connaît pas `\dots`
+(`convertLatexToMarkup` → `ML__error`) : l'élève verrait la commande brute. `\cdots` dans une somme ou
+une chaîne d'inégalités (voisin `+ < > =`), `\ldots` ailleurs (listes, ensembles, case de tableau,
+« sous la forme $1+\ldots$ »). Les 20 modèles publiés qui en portaient ont été corrigés le 2026-11-29
+(chantier `dots-ldots`, #3411) ; aucune garde ne refuse encore `\dots` à l'écriture d'un modèle.
+
 **Case « programme Python »** (bloc ```python-a-ecrire, outil 49) : `FillBlanksInput` monte
 `PythonCaseInput.svelte`, l'éditeur CodeMirror des exercices Python (`PythonEditor`) prérempli par
 `depart:`, librement modifiable ; « Python se charge… » tant que Pyodide n'est pas prêt (runtime
