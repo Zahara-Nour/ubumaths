@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils motif-suivant (n° 72)
 date: 2026-11-29
-status: PR 1 (jetons, allumettes) mergée, #3354 ; PR 2 (cubes) à faire
+status: PR 1 (jetons, allumettes) mergée, #3354 ; PR 2 (cubes) en cours
 ---
 
 # Lot `motif-suivant` — construire l'étape suivante d'un motif (outil n° 72)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3354._
+_Mis à jour le 2026-11-29, PR 2 (cubes) en cours._
 
-- **État** : PR 1 mergée (#3354) : bloc ` ```motif `, `pieces: jetons | allumettes` ; `cubes` refusé « arrive bientôt ».
-- **Prochaine action** : PR 2, `pieces: cubes` (saisie des hauteurs sur une vue de dessus vide, comme `retrouver:` de ` ```cubes `, empilement en perspective dessiné à côté au fil de la saisie ; jugé à une translation près, mêmes messages, « cubes » au lieu de « jetons »). Recréer le worktree `../ubumaths-wt-outil-motif-suivant` (branche `feat/outil-motif-suivant`) depuis `origin/main`. Après son merge : ligne 72 d'`outils-manquants.md` au § 4 « Livré », lot clos dans `outils-lots.md`.
+- **État** : PR 1 mergée (#3354, jetons et allumettes) ; PR 2 `pieces: cubes` écrite, testée (unitaires, écran, PDF, `bloc-motif.spec.ts` 6/6 ordi + 2/2 iPhone), revue puis PR.
+- **Prochaine action** : merger la PR 2 ; puis ligne 72 d'`outils-manquants.md` au § 4 « Livré » et lot `motif-suivant` « fait (#3354, #PR2, 2026-11-29) » dans `outils-lots.md` (commit de doc sur `main`) ; chantier clos → versement (journal archivé).
 - **En attente de David** : rien.
-- **Pièges en cours** : le port 5176 sert à une autre session (`VERIFS_PORT=5178` ou un port libre) ; avertissements `ResizeObserver loop` de l'aperçu admin déjà là avant (yohaku aussi) ; CI : un job d'intégration peut tomber sur « failed to set up container networking » (Docker), relancer le job.
-- **Worktree / branche** : à recréer pour la PR 2.
+- **Pièges en cours** : port 5176 pris par une autre session (serveur de ce worktree : 5178) ; `outils-manquants.md` modifié non commité dans le dépôt principal par une autre session : ne pas le commiter depuis là.
+- **Worktree / branche** : `../ubumaths-wt-outil-motif-suivant`, `feat/outil-motif-suivant`.
 
 ## Contexte
 
@@ -109,3 +109,16 @@ Bloc ` ```motif ` (`pieces: jetons | allumettes`, 2 à 5 `etape:`, la dernière 
 Étapes données, grille et correction à la même taille de carreau (34 px), réduites ensemble si un
 dessin dépasse. Vu à l'écran : `e2e/verifs/bloc-motif.spec.ts` (4/4), thèmes clair et sombre,
 page d'aide sur iPhone ; PDF compilé.
+
+## PR 2 : cubes (2026-11-29)
+
+`pieces: cubes` : chaque étape écrite en hauteurs, vue de dessus, comme ` ```cubes ` (première
+rangée au fond, `0`/`.` pour rien, `/` accepté entre rangées ; 6 × 6 piles, 6 de haut). Modèle :
+`MotifGrille.hauteurs`. Réponse = les hauteurs de la vue de dessus de l'élève (écriture de
+`retrouver:`, case vide = 0), `''` sans cube ; attendu `cubes : 1 2 3`. Juge : piles et hauteurs à
+une translation près ; « Il manque N cubes » / « N cubes de trop » comptent les cubes (total des
+hauteurs) ; tourné ou retourné dans le plan = `MOTIF_TOURNE`. Écran : étapes en perspective
+(`Cubes.svelte`), vue de dessus à cases à chiffre (34 px, « devant »), l'empilement de l'élève en
+perspective à côté, redessiné à chaque chiffre ; correction en perspective. PDF : étapes en
+perspective à 60 %, vue de dessus vide (0,7 cm), `solution: oui` y écrit les hauteurs. Vu à
+l'écran : captures `cubes-*` de `.captures/verifs/bloc-motif/` (ordi clair/sombre, iPhone).

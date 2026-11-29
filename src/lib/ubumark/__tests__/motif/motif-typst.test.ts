@@ -32,6 +32,8 @@ const ALLUMETTES = [
 	'  +-+-+'
 ];
 
+const CUBES = ['pieces: cubes', 'etape:', '  1', 'etape:', '  1 2'];
+
 const jetons = (source: string) => source.match(/data-motif-jeton/g) ?? [];
 const allumettes = (source: string) => source.match(/data-motif-allumette/g) ?? [];
 const carreaux = (source: string) => source.match(/data-motif-carreau/g) ?? [];
@@ -59,6 +61,20 @@ describe('motif → Typst', () => {
 		expect(points(source).length).toBeGreaterThanOrEqual(20);
 		const solution = generateTypst(parseMarkdown(bloc(...ALLUMETTES, 'solution: oui')));
 		expect(allumettes(solution)).toHaveLength(11);
+	});
+
+	it('cubes : l’étape donnée en perspective, puis une vue de dessus vide de 3 × 4, « devant »', () => {
+		const source = generateTypst(parseMarkdown(bloc(...CUBES, 'case: 0')));
+		expect(source.match(/data-motif-cubes/g)).toHaveLength(1);
+		expect(carreaux(source)).toHaveLength(12);
+		expect(source).toContain('devant');
+		expect(source).not.toMatch(/align\(center \+ horizon\)\[\d\]/);
+	});
+
+	it('cubes, solution : les hauteurs écrites dans la vue de dessus', () => {
+		const source = generateTypst(parseMarkdown(bloc(...CUBES, 'solution: oui')));
+		expect(source).toContain('align(center + horizon)[1]');
+		expect(source).toContain('align(center + horizon)[2]');
 	});
 
 	it('bloc mal écrit : le cadre neutre, jamais une erreur de compilation', () => {
@@ -92,6 +108,10 @@ describe('motif → Typst', () => {
 					bloc(...ALLUMETTES),
 					'',
 					bloc(...ALLUMETTES, 'solution: oui'),
+					'',
+					bloc(...CUBES, 'case: 0'),
+					'',
+					bloc(...CUBES, 'solution: oui'),
 					'',
 					bloc('pieces: jetons'),
 					''
