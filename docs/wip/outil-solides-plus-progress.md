@@ -1,19 +1,19 @@
 ---
 title: Lot d'outils solides-plus (outils 100 et 107)
 date: 2026-11-29
-status: outil 100 codé, PR à ouvrir
+status: outil 100 livré (#3433), outil 107 à faire
 ---
 
 # Lot `solides-plus` — outils 100, puis 107
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 100 codé (PR à ouvrir)._
+_Mis à jour le 2026-11-29, après #3433._
 
-- **État** : outil 100 codé, revue `code-reviewer` faite (patron refusé pour les bases de 5 à 8 côtés, face « devant » retirée du prisme triangulaire debout), PR ouverte.
-- **Prochaine action** : merge de la PR de l'outil 100 par `pnpm pr:merger`, outil 100 passé au § 4 « Livré » d'`outils-manquants.md`, puis phase 0 de l'outil 107.
+- **État** : outil 100 livré (#3433), passé au § 4 « Livré » d'`outils-manquants.md`. Outil 107 pas commencé.
+- **Prochaine action** : nouveau worktree `../ubumaths-wt-outil-solides-plus` depuis `origin/main` (l'ancien est retiré), puis phase 0 de l'outil 107 (assemblage de solides, CM2-099), et `pnpm prevenir question`.
 - **En attente de David** : rien.
-- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`).
+- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`) ; un assemblage touchera `polyhedronVertices` et `solideTopology`, et ` ```patron ` refuse toute forme hors `PATRON_SOLIDS`.
 - **Worktree / branche** : `../ubumaths-wt-outil-solides-plus` · `feat/outil-solides-plus`.
 
 ## Outil 100 — prisme et pyramide à base de 5 à 8 côtés, prisme couché
