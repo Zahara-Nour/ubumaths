@@ -144,5 +144,7 @@ describe('case « figure » : triangle puis mesures', () => {
 			'3,4 cm'
 		);
 		expect(container.querySelectorAll('[data-testid="bonne-mesure"]')).toHaveLength(1);
+		// [MC] en pointillés : l'élève n'avait pas à le tracer, la correction le montre
+		expect(container.querySelectorAll('[data-testid="segment-mesure"]')).toHaveLength(1);
 	});
 });

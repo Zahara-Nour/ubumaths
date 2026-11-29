@@ -10,7 +10,7 @@
 
 <script lang="ts">
 	import FlashCard from '#lib/components/questions/FlashCard.svelte';
-	import type { QuestionInstance } from '#lib/questions/types.ts';
+	import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
 	import { getQuestionType } from '#lib/questions/types.ts';
 	import type { AnswerData, QuestionStats } from '#lib/types/question-display.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -22,11 +22,12 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
-	import { resolvedMarkdown } from '#lib/ubumark/index.ts';
+	import { resolvedMarkdown, templateMarkdown } from '#lib/ubumark/index.ts';
 	import { RefreshCw, Copy, Check } from '@lucide/svelte';
 	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { expectedParametricLatex } from '#lib/questions/parametric/parametric-line-answer.ts';
+	import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
 
 	// ============================================================================
 	// STATE MANAGEMENT
@@ -102,7 +103,44 @@
 		'C = point(5, 4.25)'
 	].join('\n');
 
+	// Outil n° 97 : construire le triangle, puis mesurer [MC] et l'angle ACB (6-173) ;
+	// passé par le générateur, comme un modèle publié
+	const TRIANGLE_MESURES_TEMPLATE = {
+		id: 'demo-triangle-mesures',
+		title: 'Construire puis mesurer',
+		status: 'draft',
+		type: 'fill_in_blanks',
+		variations: [
+			{
+				statement: templateMarkdown(
+					[
+						'Construis C avec AC = 4 cm et BC = 5 cm, puis mesure [MC] et l’angle ACB.',
+						'',
+						'```figure-a-completer',
+						'fenetre: 0 ; 12 ; 0 ; 9',
+						'verifier: triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC · mesure ACB',
+						'---',
+						'A = point(3, 4)',
+						'B = point(9, 4)',
+						's = segment(A, B)',
+						'M = milieu(A, B)',
+						'```'
+					].join('\n')
+				)
+			}
+		],
+		grades: ['6e'],
+		level: 1
+	} as unknown as QuestionTemplate;
+
+	function triangleMesuresInstance(): DebugInstance {
+		const result = generateInstance(TRIANGLE_MESURES_TEMPLATE, 42);
+		if (!result.success) throw new Error(result.errors.join(' ; '));
+		return result.instance;
+	}
+
 	const sampleQuestions: Record<string, DebugInstance> = {
+		figure_triangle_mesures: triangleMesuresInstance(),
 		figure_alignes: {
 			templateId: 'demo-figure-alignes',
 			statement: resolvedMarkdown(
@@ -310,6 +348,7 @@
 		{ value: 'pythagore_blanks', label: 'Pythagore, deux trous' },
 		{ value: 'figure_a_completer', label: 'Figure à compléter (CP-059)' },
 		{ value: 'figure_carre', label: 'Terminer un carré (CP-060)' },
+		{ value: 'figure_triangle_mesures', label: 'Triangle puis mesures (outil 97)' },
 		{ value: 'figure_alignes', label: 'Points alignés ? (CP-058)' },
 		{ value: 'resolution', label: 'Équation ligne par ligne (outil 55)' },
 		{ value: 'droite_parametrique', label: 'Droite paramétrique (outil 64)' }

@@ -548,7 +548,9 @@
 		}
 		event.currentTarget.value = text;
 		measureTexts[index] = text;
-		const next = [...typedMeasures];
+		// Une case par mesure, même si la réponse gardée est illisible (jamais de trou)
+		const count = triangleMeasures?.measures.length ?? 1;
+		const next = Array.from({ length: count }, (_, i) => typedMeasures[i] ?? null);
 		next[index] = measureOfText(text);
 		answer?.onChange(serializeMeasuredAnswers(objects, next));
 	}
@@ -1817,7 +1819,18 @@
 				)}
 				{#each triangleMeasured.segments as measuredSegment, i (i)}
 					{@const l = segmentLabel(measuredSegment, scene, width, height)}
+					{@const p1 = transformer.mathToSvg(measuredSegment.from.x, measuredSegment.from.y)}
+					{@const p2 = transformer.mathToSvg(measuredSegment.to.x, measuredSegment.to.y)}
 					<g data-testid="bonne-longueur" class="bon-point">
+						<!-- Le segment mesuré, que l'élève n'avait pas à tracer -->
+						<line
+							data-testid="segment-mesure"
+							class="bon-point-segment"
+							x1={p1.x}
+							y1={p1.y}
+							x2={p2.x}
+							y2={p2.y}
+						/>
 						<text x={l.x} y={l.y} text-anchor="middle" dominant-baseline="middle"
 							>{measuredSegment.text}</text
 						>
