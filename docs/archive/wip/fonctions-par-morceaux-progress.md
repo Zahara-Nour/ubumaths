@@ -10,9 +10,9 @@ status: clos le 2026-11-29 (#3335, #3336, #3340)
 
 _Mis à jour le 2026-11-29, après #3340 : chantier clos, journal archivé._
 
-- **État** : découpage validé fait en entier (#3335 moteur, #3336 Atelier, #3340 `x = a` et ronds Graphe/Géométrie). Doc durable : `docs/systeme/atelier.md` § « Fonction par morceaux », `docs/systeme/grapheur.md` § « Fonction par morceaux ». Rien en prod (pas de `deploy:prod` demandé).
+- **État** : découpage validé fait en entier (#3335 moteur, #3336 Atelier, #3340 `x = a` et ronds Graphe/Géométrie). Doc durable : `docs/systeme/atelier.md` § « Fonction par morceaux », `docs/systeme/grapheur.md` § « Fonction par morceaux ». En prod : #3335 et #3336 (0.118.0, 2026-11-28 23 h) ; #3340 pas encore (mergée après).
 - **Prochaine action** : aucune dans ce chantier. Suite possible, nouveau chantier : commandes d'étude (Q3) morceau par morceau.
-- **En attente de David** : mise en prod (sur sa demande seulement) ; constat de la carte (`x ≠ 0, 1 pour x = 0` se lit « x ≠ 0,1 »), à corriger ou non.
+- **En attente de David** : mise en prod de #3340 (sur sa demande seulement) ; constat de la carte (`x ≠ 0, 1 pour x = 0` se lit « x ≠ 0,1 »), à corriger ou non.
 - **Worktree / branche** : aucun.
 
 ## Demande
