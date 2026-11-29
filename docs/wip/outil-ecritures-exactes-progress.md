@@ -8,19 +8,20 @@ status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 77 codé, PR ouverte._
+_Mis à jour le 2026-11-29, après #3362 (PR « entier × fraction » en cours)._
 
-- **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
-  action** : outil 77 codé et relu (§ Outil 77), PR en cours ;
-  à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
-  barre » ; journal de la revue de Seconde cité dans la ligne 77 ; **77 livré → cette session
-  reprend la fiche c2-07-0** (décision de David, 2026-11-29) : la variation de son modèle passe à la
-  nouvelle forme, specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles`
-  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : `3 × √2/2` refusé (hérité du 62) : accepter, ou message « Écris-le en une seule fraction » ?
-  (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
-  à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
-  `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
-  `../ubumaths-wt-outil-ecritures-exactes`, `feat/outil-ecritures-exactes-77`.
+- **État** : outils 62 et 77 livrés (#3352, #3355, #3362), 77 passé au § 4 « Livré »
+  d'`outils-manquants.md` ; `3 × √2/2` accepté (David, « je te suis »), PR `fix/exact-entier-fois-fraction`
+  · **Prochaine action** : la fiche c2-07-0 (décision de David, 2026-11-29) : les variations du
+  modèle `scripts/questions/2de-nombres-c2/07-rationaliser-denominateur.json` passent à
+  `exactNoRadicalDenominator`, specs, série de relecture `scripts/series/`, relecture par David dans
+  `/dev/modeles` (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) ; puis
+  clore le lot dans `outils-lots.md` · **En attente de David** : rien (signalé : notation
+  scientifique 3 × 10⁻³ gardée, extension de ma part ; défauts de présentation hérités, à verser
+  dans un autre lot : `3 × √2/2` et `√2 × 3/2` orange « symboles de multiplication », `(3 × √2)/2` et
+  `(−3√2)/2` « La fraction peut être simplifiée. ») · **Pièges en cours** : `'reduite'` = équation
+  y = mx + p, d'où `exactReduced` · **Worktree / branche** : `../ubumaths-wt-outil-ecritures-exactes-produit`,
+  `fix/exact-entier-fois-fraction`.
 
 ## Outil 77 — forme « sans racine au dénominateur »
 
@@ -68,6 +69,17 @@ dénominateur ».
   trancher par David : (1) `3 × √2/2` refusé (« Il reste un calcul à faire. ») alors que
   `√2 × 3/2` est juste ; (2) `(3 × √2)/2` et `−3√2/2` écrit `(−3√2)/2` : perfectibles avec
   « La fraction peut être simplifiée. », message faux (contraintes cosmétiques, sans forme aussi).
+
+- #3362 mergée le 2026-11-29 ; n° 77 passé au § 4 « Livré ».
+- Entier × fraction (David, 2026-11-29, « je te suis » sur ma recommandation) : `3 × √2/2`,
+  `√2/2 × 3`, `3 × (π − 1)/2` justes pour `exactReduced` (donc 77) : entier premier avec le
+  dénominateur, numérateur sans coefficient (`isIntegerTimesReducedFraction`) ; `2 × π/4`,
+  `3 × 2√2/5`, `1,5 × √2/2` restent refusés. Preuve rouge : 8 échecs. La case met `3 × √2/2` en
+  orange (règle « produits » existante, comme `√2 × 3/2`) : signalé à David.
+- Revue `code-reviewer` (Opus) : `3 × √2/2 × √3` accepté à tort (règle limitée à deux facteurs) ;
+  hérité, corrigé aussi : fraction précédée d'un signe moins non vue (`2 × (−π/4)`, `−π/4 × 2`,
+  `−3 × (−π/2)` acceptés à tort, `fractionOf`). Preuve rouge : 5 échecs. Laissés (hérités,
+  mineurs) : `−(−3√2)` et `√3 × √2/2` acceptés.
 
 ## Outil 62 — plusieurs écritures exactes justes
 
