@@ -51,13 +51,22 @@ import { compareNumericNodes } from '../eval/compare-numeric';
 
 /**
  * Check if a value is excluded by a periodic exclusion domain.
- * Returns true if value = basePoint + k*period for some integer k.
+ * Returns true if value = basePoint + k*period for some base point and some
+ * integer k, or if value is one of the isolated excluded points.
  */
 function isExcludedByPeriodic(pe: PeriodicExclusion, value: number): boolean {
+	return (
+		pe.basePoints.some((basePoint) => isOnPeriodicFamily(basePoint, pe.period, value)) ||
+		pe.isolatedPoints.some((point) => isSameValue(point, value))
+	);
+}
+
+/** value = basePoint + k·period pour un entier k (approché). */
+function isOnPeriodicFamily(basePoint: MathNode, periodNode: MathNode, value: number): boolean {
 	// Try to evaluate basePoint and period to numbers
 	try {
-		const base = evaluateNodeToApproximatedNumber(pe.basePoint);
-		const period = evaluateNodeToApproximatedNumber(pe.period);
+		const base = evaluateNodeToApproximatedNumber(basePoint);
+		const period = evaluateNodeToApproximatedNumber(periodNode);
 
 		if (!isFinite(base) || !isFinite(period) || period === 0) {
 			return false;
@@ -70,6 +79,16 @@ function isExcludedByPeriodic(pe: PeriodicExclusion, value: number): boolean {
 		return Math.abs(k - Math.round(k)) < tolerance;
 	} catch {
 		// Cannot evaluate symbolically - conservatively assume not excluded
+		return false;
+	}
+}
+
+/** Un point isolé exclu vaut-il `value` (approché) ? */
+function isSameValue(point: MathNode, value: number): boolean {
+	try {
+		const x = evaluateNodeToApproximatedNumber(point);
+		return isFinite(x) && Math.abs(x - value) < ZERO_TOLERANCE;
+	} catch {
 		return false;
 	}
 }
@@ -431,7 +450,8 @@ function symbolicContainsNode(d: IntervalSet, value: MathNode): boolean {
 
 /**
  * Check if a value is excluded by a periodic exclusion domain (symbolic version).
- * Returns true if value = basePoint + k*period for some integer k.
+ * Returns true if value = basePoint + k*period for some base point and some
+ * integer k, or if value is one of the isolated excluded points.
  *
  * Uses two approaches for robustness:
  * 1. Pure numeric: evaluate all three to numbers and compute ratio directly
@@ -439,10 +459,19 @@ function symbolicContainsNode(d: IntervalSet, value: MathNode): boolean {
  * 2. Symbolic: compute (value - basePoint) / period as MathNode then evaluate
  */
 function isExcludedByPeriodicNode(pe: PeriodicExclusion, value: MathNode): boolean {
+	if (pe.basePoints.some((basePoint) => isOnPeriodicFamilyNode(basePoint, pe.period, value))) {
+		return true;
+	}
+	const valNum = evaluateNodeToApproximatedNumber(value);
+	return isFinite(valNum) && pe.isolatedPoints.some((point) => isSameValue(point, valNum));
+}
+
+/** value = basePoint + k·period pour un entier k (numérique, puis symbolique). */
+function isOnPeriodicFamilyNode(basePoint: MathNode, period: MathNode, value: MathNode): boolean {
 	// Try pure numeric approach first (more precise for literal number nodes)
 	const valNum = evaluateNodeToApproximatedNumber(value);
-	const baseNum = evaluateNodeToApproximatedNumber(pe.basePoint);
-	const periodNum = evaluateNodeToApproximatedNumber(pe.period);
+	const baseNum = evaluateNodeToApproximatedNumber(basePoint);
+	const periodNum = evaluateNodeToApproximatedNumber(period);
 
 	if (isFinite(valNum) && isFinite(baseNum) && isFinite(periodNum) && periodNum !== 0) {
 		const k = (valNum - baseNum) / periodNum;
@@ -450,10 +479,10 @@ function isExcludedByPeriodicNode(pe: PeriodicExclusion, value: MathNode): boole
 	}
 
 	// Fallback: symbolic approach (handles cases where nodes share structure)
-	const diff = subtract(value, pe.basePoint);
+	const diff = subtract(value, basePoint);
 	// displayStyle is irrelevant here: `ratio` is only evaluated numerically
 	// (never rendered), so 'inline' is a no-op for the computed value.
-	const ratio = divide(diff, pe.period, 'inline');
+	const ratio = divide(diff, period, 'inline');
 	const ratioVal = evaluateNodeToApproximatedNumber(ratio);
 	if (!isFinite(ratioVal)) return false;
 	return Math.abs(ratioVal - Math.round(ratioVal)) < ZERO_TOLERANCE;
@@ -621,26 +650,44 @@ const MAX_PERIODIC_EXCLUSIONS = 1000;
  * interdites, voir `variations/compute.ts`).
  */
 function restrictPeriodicExclusion(pe: PeriodicExclusion, other: IntervalSet): Domain | null {
-	const base = evaluateNodeToApproximatedNumber(pe.basePoint);
 	const period = evaluateNodeToApproximatedNumber(pe.period);
-	if (!isFinite(base) || !isFinite(period) || period <= 0) return null;
+	if (!isFinite(period) || period <= 0) return null;
+	// Chaque famille (une par point de base) et les points isolés (ADR 0047)
+	const families: { node: MathNode; value: number }[] = [];
+	for (const basePoint of pe.basePoints) {
+		const value = evaluateNodeToApproximatedNumber(basePoint);
+		if (!isFinite(value)) return null;
+		families.push({ node: basePoint, value });
+	}
+	const isolated: { node: MathNode; value: number }[] = [];
+	for (const point of pe.isolatedPoints) {
+		const value = evaluateNodeToApproximatedNumber(point);
+		if (!isFinite(value)) return null;
+		isolated.push({ node: point, value });
+	}
 
 	// Un membre sur une borne l'OUVRE (tan ∩ ]−π/2 ; π/2[ reste ]−π/2 ; π/2[,
 	// pas « \\ {−π/2 ; π/2} ») ; seuls les membres intérieurs sont exclus.
 	const members: MathNode[] = [];
 	const intervals: Interval[] = [];
-	const onMember = (x: number) => {
-		const k = (x - base) / period;
-		return Math.abs(k - Math.round(k)) < ZERO_TOLERANCE;
-	};
+	const onMember = (x: number) =>
+		families.some(({ value: base }) => {
+			const k = (x - base) / period;
+			return Math.abs(k - Math.round(k)) < ZERO_TOLERANCE;
+		}) || isolated.some(({ value }) => Math.abs(x - value) < ZERO_TOLERANCE);
 	for (const int of other.intervals) {
 		const lo = endpointToNumber(int.lower.value);
 		const hi = endpointToNumber(int.upper.value);
 		if (!isFinite(lo) || !isFinite(hi)) return null;
-		const kMin = Math.floor((lo - base) / period + ZERO_TOLERANCE) + 1;
-		const kMax = Math.ceil((hi - base) / period - ZERO_TOLERANCE) - 1;
-		if (kMax - kMin > MAX_PERIODIC_EXCLUSIONS) return null;
-		for (let k = kMin; k <= kMax; k++) members.push(tidyPeriodicMember(pe.basePoint, k, pe.period));
+		for (const { node: basePoint, value: base } of families) {
+			const kMin = Math.floor((lo - base) / period + ZERO_TOLERANCE) + 1;
+			const kMax = Math.ceil((hi - base) / period - ZERO_TOLERANCE) - 1;
+			if (kMax - kMin > MAX_PERIODIC_EXCLUSIONS) return null;
+			for (let k = kMin; k <= kMax; k++) members.push(tidyPeriodicMember(basePoint, k, pe.period));
+		}
+		for (const { node, value } of isolated) {
+			if (value > lo + ZERO_TOLERANCE && value < hi - ZERO_TOLERANCE) members.push(node);
+		}
 		const lower: Endpoint = onMember(lo) ? { ...int.lower, type: 'open' } : int.lower;
 		const upper: Endpoint = onMember(hi) ? { ...int.upper, type: 'open' } : int.upper;
 		if (lo === hi && (lower.type === 'open' || upper.type === 'open')) continue;

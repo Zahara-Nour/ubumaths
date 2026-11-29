@@ -152,9 +152,16 @@ function singleIntervalToLatex(interval: Interval): string {
 
 function periodicToLatex(domain: PeriodicExclusion): string {
 	const multiple = periodMultipleToLatex(domain.period);
-	const isZeroBase = numericValue(domain.basePoint) === 0;
-	const points = isZeroBase ? multiple : `${valueToLatex(domain.basePoint)}+${multiple}`;
-	return `\\mathbb{R}\\setminus\\left\\{${points},\\ k\\in\\mathbb{Z}\\right\\}`;
+	// Une écriture par point de base, puis les points isolés à part (ADR 0047)
+	const points = domain.basePoints
+		.map((basePoint) =>
+			numericValue(basePoint) === 0 ? multiple : `${valueToLatex(basePoint)}+${multiple}`
+		)
+		.join(' ; ');
+	const families = `\\left\\{${points},\\ k\\in\\mathbb{Z}\\right\\}`;
+	if (domain.isolatedPoints.length === 0) return `\\mathbb{R}\\setminus${families}`;
+	const isolated = sortByValue(domain.isolatedPoints).map(valueToLatex).join(' ; ');
+	return `\\mathbb{R}\\setminus\\left(${families} \\cup \\left\\{${isolated}\\right\\}\\right)`;
 }
 
 /** `k` fois la période : `k`, `2k`, `k\pi`, `2k\pi`, `\frac{k\pi}{2}`, `\frac{k}{2}`. */

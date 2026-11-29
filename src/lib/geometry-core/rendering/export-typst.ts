@@ -29,6 +29,8 @@ export interface TypstExportOptions {
 	showGrid?: boolean;
 	showAxes?: boolean;
 	showLabels?: boolean;
+	/** Noms des POINTS cachés, les autres étiquettes gardées (sommets à nommer, outil n° 86) */
+	hidePointLabels?: boolean;
 	showMeasures?: boolean;
 	/** Émettre `#import "@preview/cetz:…"` (défaut : oui ; non quand le document l'a déjà) */
 	includeImport?: boolean;
@@ -161,6 +163,7 @@ export function exportToTypst(
 	const showGrid = options?.showGrid ?? false;
 	const showAxes = options?.showAxes ?? false;
 	const showLabels = options?.showLabels ?? true;
+	const showPointLabels = showLabels && options?.hidePointLabels !== true;
 	const showMeasures = options?.showMeasures ?? true;
 	const annotate = options?.annotate ?? false;
 	/** Tailles fixes (en unités du repère), multipliées par `markScale` */
@@ -650,7 +653,7 @@ export function exportToTypst(
 			lines.push(`  rect(${c(x - s, y - s)}, ${c(x + s, y + s)}, fill: ${color}, stroke: none)`);
 		}
 
-		if (showLabels && el.label && !el.labelHidden && (!clip || inView(x, y))) {
+		if (showPointLabels && el.label && !el.labelHidden && (!clip || inView(x, y))) {
 			// Même table que l'écran du bloc figure (`label-placement.ts`) : le nom
 			// s'écrit du côté choisi, sa boîte posée contre le point par l'ancre cetz.
 			// Nom en TEXTE italique, jamais en mode math (`$AB$` : variable inconnue).

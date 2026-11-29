@@ -106,6 +106,7 @@ describe('sans racine au dénominateur : juge de forme', () => {
 		'\\frac{3}{2}\\sqrt{2}',
 		'\\sqrt{2}\\times\\frac{3}{2}',
 		'1,5\\sqrt{2}',
+		'3\\times\\frac{\\sqrt{2}}{2}',
 		'-\\frac{3\\sqrt{2}}{2}',
 		'\\frac{\\sqrt{2}}{2}',
 		'\\frac{\\sqrt{6}}{6}',
@@ -170,6 +171,12 @@ describe('sans racine au dénominateur : case', () => {
 			expect(judge(SQRT_CASE, latex)).toMatchObject({ isCorrect: true, status: 'correct' });
 		}
 	);
+
+	it('3/√2 → 3 × √2/2 : juste, plus refusé (× perfectible, règle « produits »)', () => {
+		const r = judge(SQRT_CASE, '3\\times\\frac{\\sqrt{2}}{2}');
+		expect(r.isCorrect).toBe(true);
+		expect(r.status).not.toBe('bad_form');
+	});
 
 	it('3/√2 → 3/√2 : refusé, « Il reste une racine au dénominateur »', () => {
 		const r = judge(SQRT_CASE, '\\frac{3}{\\sqrt{2}}');

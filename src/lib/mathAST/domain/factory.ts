@@ -93,8 +93,7 @@ export function comparison(
 // =============================================================================
 
 /**
- * Creates a periodic exclusion domain.
- * Represents ℝ \ {basePoint + k·period : k ∈ ℤ}
+ * ℝ privé d'UNE famille de points : ℝ \ {basePoint + k·period : k ∈ ℤ}.
  *
  * @param basePoint - The base exclusion point
  * @param period - The period between exclusions
@@ -104,7 +103,19 @@ export function comparison(
  * periodicExclusion(piOver2(), piNode())
  */
 export function periodicExclusion(basePoint: MathNode, period: MathNode): PeriodicExclusion {
-	return { kind: 'periodic_exclusion', basePoint, period };
+	return periodicExclusionPoints([basePoint], period, []);
+}
+
+/**
+ * ℝ privé de plusieurs familles de même période et de points isolés
+ * (ADR 0047) : ℝ \ ({b₁ ; b₂ ; …} + k·period ∪ {isolés}).
+ */
+export function periodicExclusionPoints(
+	basePoints: readonly [MathNode, ...MathNode[]],
+	period: MathNode,
+	isolatedPoints: readonly MathNode[]
+): PeriodicExclusion {
+	return { kind: 'periodic_exclusion', basePoints, period, isolatedPoints };
 }
 
 /**

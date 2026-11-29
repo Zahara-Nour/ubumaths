@@ -158,6 +158,12 @@ export function getDomainBoundaries(domain: Domain): BoundaryPoint[] {
 				direction: 'left',
 				isExcluded: false
 			});
+			// Les points isolés exclus (ADR 0047) : limites des deux côtés, comme
+			// les points exclus d'un ensemble d'intervalles
+			for (const point of domain.isolatedPoints) {
+				boundaries.push({ point, direction: 'left', isExcluded: true });
+				boundaries.push({ point, direction: 'right', isExcluded: true });
+			}
 			return boundaries;
 
 		default:
