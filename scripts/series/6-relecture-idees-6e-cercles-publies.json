@@ -1,0 +1,26 @@
+{
+	"id": "666c822d-5eab-43b6-8a3d-8495d02565e9",
+	"title": "Relecture — cercles et disques de 6e, 3 modèles publiés complétés",
+	"grade": "6",
+	"description": "Relecture dans /dev/modeles des 3 modèles publiés de 6e auxquels le chantier idees-6e-cercles a ajouté 9 variations (3 à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Cercle, disque, rayon, diamètre, corde",
+			"templateId": "b8939937-5201-406f-885a-0e5a0b5eec4e",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Cercle et disque : des ensembles de points",
+			"templateId": "48524505-717f-4dd1-a69e-c9cf016406d1",
+			"quantity": 1,
+			"delay": 120
+		},
+		{
+			"modele": "Problèmes de distances à un point",
+			"templateId": "2f3da9ce-ec43-407a-bbb9-70759bbe3027",
+			"quantity": 1,
+			"delay": 120
+		}
+	]
+}
