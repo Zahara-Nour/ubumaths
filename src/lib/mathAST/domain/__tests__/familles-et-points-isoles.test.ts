@@ -84,16 +84,35 @@ describe('Inchangés : un point déjà dans la famille, deux familles qui s’é
 	});
 });
 
-describe('Règle d’écriture commune : les six réponses qui changent (journal, PR 2)', () => {
+describe('Règle d’écriture commune : la valeur sans π de la famille est la base (ADR 0047 amendé)', () => {
 	it.each([
-		['\\tan(x+1)+\\cot(x+1)', '\\frac{\\pi}{2}-1+\\frac{k\\pi}{2}'],
-		['\\tan(1-x)+\\cot(1-x)', '1-\\frac{\\pi}{2}+\\frac{k\\pi}{2}'],
-		['\\tan(2x+1)+\\cot(2x+1)', '\\frac{\\pi}{4}-\\frac{1}{2}+\\frac{k\\pi}{4}'],
-		['\\tan(1-2x)+\\cot(1-2x)', '\\frac{1}{2}-\\frac{\\pi}{4}+\\frac{k\\pi}{4}'],
-		['\\tan(3x+1)+\\cot(3x+1)', '\\frac{\\pi}{6}-\\frac{1}{3}+\\frac{k\\pi}{6}'],
-		['\\tan(\\frac{x}{2}+1)+\\cot(\\frac{x}{2}+1)', '\\pi-2+k\\pi']
+		['\\tan(x+1)+\\cot(x+1)', '-1+\\frac{k\\pi}{2}'],
+		['\\tan(1-x)+\\cot(1-x)', '1+\\frac{k\\pi}{2}'],
+		['\\tan(2x+1)+\\cot(2x+1)', '-\\frac{1}{2}+\\frac{k\\pi}{4}'],
+		['\\tan(1-2x)+\\cot(1-2x)', '\\frac{1}{2}+\\frac{k\\pi}{4}'],
+		['\\tan(3x+1)+\\cot(3x+1)', '-\\frac{1}{3}+\\frac{k\\pi}{6}'],
+		['\\tan(\\frac{x}{2}+1)+\\cot(\\frac{x}{2}+1)', '-2+k\\pi']
 	])('.domaine %s : ℝ privé des %s', (expression, members) => {
 		expect(latexOf(run(`.domaine ${expression}`))).toBe(withoutFamilies(members));
+	});
+
+	// Les autres bases de part et d'autre de la base sans π : la réponse sans
+	// décalage (−π/4 ; 0 ; π/4), décalée
+	it.each([
+		[
+			'\\frac{1}{\\sin(x+3)\\cos(2x+6)}',
+			'-3-\\frac{\\pi}{4}+k\\pi \\,;\\, -3+k\\pi \\,;\\, \\frac{\\pi}{4}-3+k\\pi'
+		],
+		[
+			'\\frac{1}{\\sin(x-1)\\cos(2x-2)}',
+			'1-\\frac{\\pi}{4}+k\\pi \\,;\\, 1+k\\pi \\,;\\, 1+\\frac{\\pi}{4}+k\\pi'
+		]
+	])('.domaine %s : ℝ privé des %s', (expression, members) => {
+		expect(latexOf(run(`.domaine ${expression}`))).toBe(withoutFamilies(members));
+	});
+
+	it('une seule fonction garde son écriture : tan(x + 2) → −2 + π/2 + kπ', () => {
+		expect(latexOf(run('.domaine \\tan(x+2)'))).toBe(withoutFamilies('-2+\\frac{\\pi}{2}+k\\pi'));
 	});
 });
 

@@ -18,8 +18,6 @@ import type { PeriodicExclusion } from './types';
 import {
 	subRational,
 	mulRational,
-	divRational,
-	ceilRational,
 	isZero as isRationalZero,
 	rationalToNumber
 } from '../normal/rational';
@@ -29,6 +27,8 @@ import {
 	type PiAffine,
 	type PeriodicPoints,
 	commonPeriodicPoints as commonPoints,
+	hasPiFreeSibling,
+	turnsToCentre,
 	nodeKit,
 	nodeNumber,
 	piAffineNode,
@@ -37,9 +37,6 @@ import {
 	piPeriodParts,
 	unionPeriodicPoints
 } from '../periodic-points';
-
-/** 1/2, pour ramener une base dans ]−p/2 ; p/2]. */
-const HALF: Rational = { n: 1n, d: 2n };
 
 /**
  * Un nombre à plus de six décimales : une valeur approchée. Le même critère
@@ -130,13 +127,16 @@ function sameExactFamily(
 
 /**
  * La base `c + q·π` ramenée, modulo `p·π`, au plus près de 0 (la positive à
- * égalité) : 3π/4 + kπ → −π/4 + kπ ; −1 + kπ/2 → π/2 − 1 + kπ/2.
+ * égalité) : 3π/4 + kπ → −π/4 + kπ ; π/2 − 2 + kπ garde son écriture.
+ * `aside` : la famille de ce décalage a une valeur sans π ; le décalage est
+ * mis de côté et q seul ramené près de 0 (π/2 − 1 + kπ/2 → −1 + kπ/2 ;
+ * 5π/4 − 3 + kπ → π/4 − 3 + kπ), comme le solveur (`aroundPiFreeBase`).
  */
-function closestToZero(base: PiAffine, p: Rational): PiAffine {
+function closestToZero(base: PiAffine, p: Rational, aside: boolean): PiAffine {
 	let k: bigint;
-	if (isRationalZero(base.c)) {
+	if (isRationalZero(base.c) || aside) {
 		// Exact : q − k·p dans ]−p/2 ; p/2]
-		k = ceilRational(subRational(divRational(base.q, p), HALF));
+		k = turnsToCentre(base.q, p);
 	} else {
 		// c ≠ 0 rationnel, π irrationnel : jamais d'égalité, l'arrondi suffit
 		const value = rationalToNumber(base.c) + rationalToNumber(base.q) * Math.PI;
@@ -158,7 +158,7 @@ function piAffineValue(x: PiAffine): number {
  *   fonction, `tan(x + 1)` : −1 + π/2 + kπ) ; rien d'ajouté : elle-même ;
  * - sinon, règle commune de l'ADR 0047 (celle du solveur) : période la plus
  *   courte, chaque base au plus près de 0, en ordre croissant,
- *   `{−π/4 ; 0 ; π/4} + kπ`, `π/2 − 1 + kπ/2` ;
+ *   `{−π/4 ; 0 ; π/4} + kπ` ; la valeur sans π d'une famille est sa base, `−1 + kπ/2` ;
  * - les points isolés (hors des familles, distincts) en ordre croissant,
  *   écrits comme l'appelant.
  */
@@ -179,7 +179,7 @@ function asExclusion(
 	}
 
 	const bases = family.bases
-		.map((base) => closestToZero(base, family.p))
+		.map((base) => closestToZero(base, family.p, hasPiFreeSibling(base, family.bases, family.p)))
 		.sort((x, y) => piAffineValue(x) - piAffineValue(y))
 		.map((base) => piAffineNode(base.c, base.q));
 	const [head, ...tail] = bases;

@@ -18,6 +18,8 @@ export {
 export { nodeKit, nodeNumber } from './node-kit';
 export {
 	type PiAffine,
+	hasPiFreeSibling,
+	turnsToCentre,
 	piAffineNode,
 	piAffineParts,
 	piMultipleNode,
