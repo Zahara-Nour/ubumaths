@@ -17,7 +17,6 @@ export const KNOWN_WRONG: Readonly<Record<string, string>> = {};
  */
 export const KNOWN_FORM_DIFF: Readonly<Record<string, string>> = {
 	'latex:0.5x^2+1.2x': 'rendu « \\dfrac{1}{6} x^3 + \\dfrac{3}{5} x^2 »',
-	'latex:\\sqrt{2}x': 'rendu « \\dfrac{1}{2} \\sqrt{2} x^2 »',
 	'latex:x^{\\frac{3}{2}}': 'rendu « \\dfrac{2}{5} x^2 \\sqrt{x} »',
 	'latex:x^{\\frac{2}{3}}': 'rendu « \\dfrac{3}{5} x \\sqrt[3]{x^2} »',
 	'latex:\\sin^2(x)\\cos(x)': 'rendu « \\dfrac{1}{3} \\sin\\left( x \\right)^3 »',

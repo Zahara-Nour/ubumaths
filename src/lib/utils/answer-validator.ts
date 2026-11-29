@@ -30,7 +30,7 @@ import type { ValidationResult } from '#lib/types/question-display.ts';
 import { gradedPart } from '#lib/questions/graded-part.ts';
 import { evaluateExpression, areEquivalent, type AnswerAssumptions } from '#lib/math/index.ts';
 import { checkUnit } from '#lib/questions/constraint-validators.ts';
-import { SUPERFLU_RULE_IDS } from '#lib/mathAST/superflu/rules.ts';
+import { SUPERFLU_RULE_IDS, withInheritedSuperfluSettings } from '#lib/mathAST/superflu/rules.ts';
 import { parseLatexSafe } from '#lib/mathAST/parser/index.ts';
 import { numberAfterFactorIn } from '#lib/mathAST/parser/number-after-factor.ts';
 import { bareDecimalCommaToPoint, expectsSeparatorComma } from '#lib/mathAST/decimal-comma.ts';
@@ -144,12 +144,15 @@ function buildConstraintSeverities(
 	constraints: ConstraintOptions
 ): Record<string, ConstraintSeverity> {
 	const severities: Record<string, ConstraintSeverity> = {};
+	// Règle détachée sans réglage propre : celui de sa règle d'origine, AVANT le défaut
+	// (`numberFirst` coupé avec `products`)
+	const settings = withInheritedSuperfluSettings(constraints);
 
 	// Les règles de superflu du registre, et le pourcentage oublié
 	const constraintIds: ConfigurableConstraintId[] = [...SUPERFLU_RULE_IDS, 'percent'];
 
 	for (const id of constraintIds) {
-		const mode = (constraints[id] as ConstraintMode | undefined) ?? DEFAULT_CONSTRAINT_MODE;
+		const mode = (settings[id] as ConstraintMode | undefined) ?? DEFAULT_CONSTRAINT_MODE;
 		severities[id] = mode;
 	}
 

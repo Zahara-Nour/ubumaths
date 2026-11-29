@@ -1680,8 +1680,10 @@ fonctions). Seules les écritures décimales simples sont lues : une notation sc
 s'écrit `3{,}0` reste en mode exact : `3{,}0` y est perfectible (`zeros`).
 
 Contraintes réglables (`options.constraints`, `ConfigurableConstraintId`) : `spaces`, `products`,
-`brackets`, `zeros`, `form`, `nullTerms`, `factorOne`, `factorZero`, `signs`, `reducedFractions`,
-`reducedRadicals`, `percent`, `unit`, `intervalForm`. Mode `strict` → `bad_form`, `warn` →
+`numberFirst`, `brackets`, `zeros`, `form`, `nullTerms`, `factorOne`, `factorZero`, `signs`,
+`reducedFractions`, `reducedRadicals`, `percent`, `unit`, `intervalForm`. `numberFirst` (× devant
+un nombre : `x × 2`, « écris le nombre devant », outil n° 95) était jugé par `products` : un modèle
+qui ne la règle pas prend le réglage de `products` (`buildConstraintSeverities`). Mode `strict` → `bad_form`, `warn` →
 `unoptimal_form`, `off` → ignorée. Défaut `warn` (`DEFAULT_CONSTRAINT_MODE`), **sauf `form`,
 `strict`** (`DEFAULT_FORM_CONSTRAINT_MODE`, ADR 0013 : sinon `400+80` passait pour `480`).
 
