@@ -68,7 +68,7 @@ const POINTS = [
 	[code, '2', nom, sorte, 'attendu', 'fluence', RUBRIQUE, rang, noeud].join('§')
 );
 const REFERENCES = CODES.flatMap((c) =>
-	['1_GEN', '1_SPE', '1_TECHNO', '2'].map((g) => `${c}§${g}`)
+	['1_GEN', '1_SPE', '1_TECHNO', '2', 'T_COMP', 'T_SPE'].map((g) => `${c}§${g}`)
 );
 
 // ============================================================================
@@ -152,7 +152,7 @@ describe('Automatismes de probabilités de 2de : points 2-497 à 2-500 (migratio
 		expect(apres.points).toEqual(POINTS);
 	});
 
-	it('chaque point est rattaché aux automatismes de la 2de et des trois 1res (C16)', () => {
+	it('chaque point est rattaché aux automatismes de la 2de, des trois 1res (C16), de T_SPE et T_COMP (A1)', () => {
 		expect(apres.references).toEqual(REFERENCES);
 	});
 

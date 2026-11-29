@@ -16,8 +16,9 @@
 --   Rangs d'affichage 57 à 60, juste après 2-402 (rang 56, dernier automatisme) : les points de
 --   2de de rang ⩾ 57 descendent de quatre rangs (l'ordre de chaque niveau reste 1..N, sans trou ni
 --   doublon, ce qu'exige tests/integration/passe-points-lycee.test.ts).
---   Références d'automatismes : 2, 1_SPE, 1_GEN, 1_TECHNO (décision C16 : la 1re reprend toute la
---   liste des automatismes de 2de, comme pour 2-496) ; pas la Terminale (son BO ne liste pas ces
+--   Références d'automatismes : 2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP (décision C16 : la 1re
+--   reprend toute la liste des automatismes de 2de ; décision A1 : T_SPE et T_COMP reprennent celle
+--   de 1re spé ; T_TECHNO non, décision T4). Comme 2-496, sauf T_TECHNO (son BO ne liste pas ces
 --   puces).
 -- Points validés par David le 2026-11-29 (question Q1, journal docs/wip/idees-2de-probabilites-progress.md).
 --
@@ -122,14 +123,14 @@ end $points$;
 insert into public.curriculum_point_automatismes (point_id, grade)
 select p.id, g.grade
   from public.curriculum_points p,
-       (values ('2'), ('1_SPE'), ('1_GEN'), ('1_TECHNO')) as g(grade)
+       (values ('2'), ('1_SPE'), ('1_GEN'), ('1_TECHNO'), ('T_SPE'), ('T_COMP')) as g(grade)
  where p.code in ('2-497', '2-498', '2-499', '2-500');
 
 do $check$
 begin
 	if (select count(*) from public.curriculum_point_automatismes a
 	      join public.curriculum_points p on p.id = a.point_id
-	     where p.code in ('2-497', '2-498', '2-499', '2-500')) <> 16 then
+	     where p.code in ('2-497', '2-498', '2-499', '2-500')) <> 24 then
 		raise exception 'references d''automatismes incompletes pour 2-497 a 2-500';
 	end if;
 end $check$;
