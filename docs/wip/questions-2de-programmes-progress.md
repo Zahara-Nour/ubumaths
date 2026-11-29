@@ -8,18 +8,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot 1 écrit (PR des fichiers)._
+_Mis à jour le 2026-11-29, après #3348._
 
-- **État** : lot 1 (5 modèles sans hasard : 414, 225, 226, 227, 231) écrit et vérifié (§ 4) ; PR des fichiers
-  ouverte.
-- **Prochaine action** : CI verte → merge ; puis David crée les brouillons en prod
-  (`! pnpm tsx scripts/create-questions.ts --dir scripts/questions/2de-programmes-1 --publier`), commit des `id`,
-  migration de rangement générée, relecture dans `/dev/modeles`. Ensuite : retouche de la case (même graine,
-  chantier à part, D2) puis lot 2 (230, 234, 392).
-- **En attente de David** : rien pour l'instant (création en prod après le merge).
+- **État** : lot 1 (5 modèles sans hasard : 414, 225, 226, 227, 231) mergé (#3348, fichiers seuls) ; pas encore
+  en prod. Aucun worktree.
+- **Prochaine action** : David crée les brouillons en prod depuis le dépôt principal à jour
+  (`! pnpm tsx scripts/create-questions.ts --dir scripts/questions/2de-programmes-1 --publier`) ; puis worktree,
+  commit des `id`, migration de rangement générée (`migration-rangement.ts`), `security-auditor`, PR, `db:migrate`,
+  relecture dans `/dev/modeles`. Ensuite : retouche de la case (même graine, chantier à part, D2), puis lot 2
+  (230, 234, 392).
+- **En attente de David** : la création des 5 brouillons en prod (commande ci-dessus).
 - **Pièges en cours** : un départ `while ...:` boucle sans fin (vérif du script : délai par essai) ; aucun Python
-  côté serveur ; écritures en prod → David avec `!`.
-- **Worktree / branche** : `ubumaths-wt-questions-2de-programmes` · `feat/questions-2de-programmes`.
+  côté serveur ; les cases Python sont hors des corpus de garde (#3348) ; écritures en prod → David avec `!`.
+- **Worktree / branche** : aucun (retiré au merge de #3348).
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
