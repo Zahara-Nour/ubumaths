@@ -6,8 +6,8 @@ _Mis à jour le 2026-11-29, page à cocher de la phase 0 publiée._
 
 - **État** : 13 exercices 6G7 lus dans le code ([relevé](idees-6e-symetrie-releve.md)) ; fiches de phase 0 écrites
   ci-dessous, publiées en page à cocher https://claude.ai/artifact/G9Z3vsPUqNK1DZs9RhFwi3 (capacité `db`,
-  collection `verdicts`, vide à la publication) · **Prochaine action** : lire les verdicts (`ArtifactData list
-verdicts`), les reporter ici, puis écrire les modèles · **En attente de David** : la phase 0 · **Pièges en cours** : `symetrique par d`
+  collection `verdicts`, vide à la publication) · **Prochaine action** : lire les verdicts
+  (`ArtifactData list verdicts`), les reporter ici, puis écrire les modèles · **En attente de David** : la phase 0 · **Pièges en cours** : `symetrique par d`
   ne juge que des segments (pas de droite, demi-droite, cercle image) ; des perpendiculaires d'aide tracées dans
   la figure seraient à « symétriser » avec `symetrique par d` : utiliser `symetrique A ; B ; C par d` ·
   **Worktree / branche** : `../ubumaths-wt-idees-6e-symetrie`, `feat/idees-6e-symetrie`.
