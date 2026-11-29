@@ -1,20 +1,20 @@
 ---
 title: Carte d'une fonction par morceaux sur plusieurs lignes
 date: 2026-11-29
-status: suite choisie le 2026-11-29 (phase 0 à écrire)
+status: PR 2 — phase 0 écrite, en attente de validation
 ---
 
 # Chantier `carte-morceaux-lignes` — la carte d'une fonction par morceaux, une ligne par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3351 : David a choisi la suite (« je te suis »)._
+_Mis à jour le 2026-11-29, phase 0 de la PR 2 écrite._
 
-- **État** : #3351 mergée. David a retenu (1) « sinon » tapé dans la carte → `\sin on`, refusé, et (2) libellé d'ensemble `]1.5 ; +∞[` (point) pour `x > 1,5`, console comprise. Le défaut (3), l'accolade sous `f(x) =` sur ordinateur, est LAISSÉ. Rien codé.
-- **Prochaine action** : worktree neuf `../ubumaths-wt-carte-morceaux-lignes-sinon`, branche `fix/carte-sinon-virgule-ensemble` ; écrire la phase 0 (comportements nominal / limite / erreur de (1) et (2)) dans ce journal et ATTENDRE la validation de David avant de coder. Une seule PR pour les deux, puis clore le chantier.
-- **En attente de David** : la validation de la phase 0, une fois écrite.
-- **Pièges en cours** : tests navigateur locaux avec `--browser.headless` : sans, Chromium plante sur le Mac mini (« Browser connection was closed »), même sur `main`. Pour (1) : voir comment « pour » devient un mot (`finishWordOnSpace`, `cardWordAtCaret`) ; « sinon » finit souvent la saisie (Entrée sans espace).
-- **Worktree / branche** : aucun pour l'instant.
+- **État** : #3351 mergée. Phase 0 de (1) « sinon » dans la carte et (2) virgule dans le libellé d'ensemble écrite ci-dessous (§ PR 2). Rien codé.
+- **Prochaine action** : la validation de David, puis tests rouges → code → vu à l'écran → PR, et clore le chantier.
+- **En attente de David** : validation de la phase 0 de la PR 2 et réponse à sa question Q1.
+- **Pièges en cours** : tests navigateur locaux avec `--browser.headless` (sans, Chromium plante sur le Mac mini). MathLive fait de « sin » la commande `\sin` dès la 3e lettre : « sinon » arrive en `\sin on`.
+- **Worktree / branche** : `../ubumaths-wt-carte-morceaux-lignes-sinon`, `fix/carte-sinon-virgule-ensemble`.
 
 ## Demande
 
@@ -108,3 +108,38 @@ d'écran lit les morceaux un par un (« sin x sur x pour x différent de 0 ; 1 p
   carte) : `withDecimalCommas` (`mathfield.ts`), appliquée dans `flush` aux fonctions et suites avant le
   découpage de « pour » / « sur ». Test `carte-virgule-decimale.svelte.test.ts` : 4 rouges sans, 4 verts avec.
 - Vu en chemin, hors chantier : `intervalLabelOf` écrit `]1.5 ; +∞[` (point) pour `x > 1,5`, depuis la console aussi.
+
+## PR 2 — « sinon » dans la carte, virgule de l'ensemble (`fix/carte-sinon-virgule-ensemble`)
+
+### Phase 0 — comportements (à valider par David)
+
+**(1) « sinon » tapé dans la carte d'une fonction**
+
+Aujourd'hui, MathLive change « sin » en sinus dès la 3e lettre. `x pour x < 0, x^2 sinon` arrive donc en
+`x^2 \sin on` (x² fois sinus de o·n) et la carte refuse : « Chaque morceau a sa condition… ».
+
+- Nominal : dans la carte, `x pour x < 0, x^2 sinon` puis Entrée est acceptée, comme dans Calcul. Au repos, la
+  dernière ligne affiche `x²   sinon`.
+- Nominal, pendant la frappe : l'espace tapée après « sinon » écrit le mot en droit (« sinon »), comme pour
+  « pour ». Sans espace (Entrée juste après), la lecture le reconnaît quand même.
+- Limite : seulement à la FIN d'un morceau d'une écriture qui en a plusieurs (une virgule qui coupe et au moins
+  un « pour »). `f(x) = \sin(x)`, `f(x) = x \sin x` ne changent pas.
+- Limite : « sinon » au milieu d'un morceau (`x^2 sinon pour x > 1`) → le refus d'aujourd'hui pour « sinon »
+  pas en dernier (« « sinon » s'écrit au dernier morceau… »).
+- Erreur : « sinon » seul, sans autre morceau (`f(x) = x sinon`) → rien ne change (pas une écriture par morceaux).
+
+**(2) Le libellé de l'ensemble écrit le nombre décimal avec une virgule**
+
+Aujourd'hui `f(x) = 2x pour x > 1,5` affiche l'ensemble `]1.5 ; +∞[`, dans la carte et dans la console.
+
+- Nominal : `]1,5 ; +∞[`. Pareil pour `[−2,5 ; 3]`, `ℝ \ {0,5}`.
+- Partout où l'atelier écrit l'ensemble en français : étiquette de la carte, liste de la console, messages
+  (« f est définie sur ]1,5 ; +∞[ … »), étapes de résolution, limites, propriétés, réciproque — la même fonction
+  `intervalText` les sert toutes.
+- Limite : entiers, `π`, `+∞`, fractions inchangés. Le séparateur des bornes reste « ; » : pas de confusion avec
+  la virgule.
+- Hors PR : le moteur de maths (`formatInterval`) garde le point (CLI, tests du moteur).
+
+**Q1 (David)** : le champ « ensemble » de la carte, quand on l'ouvre pour le modifier, montre-t-il aussi
+`]1,5 ; +∞[` (virgule), ou je le laisse tel qu'il est aujourd'hui ? Je propose de le laisser : seule
+l'étiquette affichée change dans cette PR, le champ est relu par un autre chemin.
