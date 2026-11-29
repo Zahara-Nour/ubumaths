@@ -31,7 +31,9 @@ export const CONSTRUCTION_TOOLS = [
 	'compas',
 	'report',
 	'rapporteur',
-	'regle'
+	'regle',
+	// Outil n° 82 (chantier `outil-colorier-region`) : un toucher colore la zone fermée qui l'entoure
+	'colorier'
 ] as const;
 export type ConstructionTool = (typeof CONSTRUCTION_TOOLS)[number];
 
@@ -218,7 +220,8 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'mesure',
 	'segment',
 	'mesure_segment',
-	'segment_par'
+	'segment_par',
+	'colorier'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -539,7 +542,27 @@ export interface SegmentThroughCheck {
 	line: number;
 }
 
+/**
+ * Région à colorier (outil n° 82, chantier `outil-colorier-region`, phase 0 validée
+ * par David le 2026-11-29) : `colorier disque(O, rayon=3 cm)`, ou la partie commune
+ * d'un disque et d'un polygone de la figure, `colorier disque(P, rayon=4 cm) dans
+ * polygone(A, B, C, D)` (la chèvre dans son enclos). L'élève trace le cercle au
+ * compas (jugé comme `cercle(O, rayon=…)`), puis colorie au pot de peinture.
+ */
+export interface RegionCheck {
+	kind: 'colorier';
+	/** Le cercle du disque, jugé par `judgeCircles` : nom interne, jamais affiché */
+	disc: CircleCheck;
+	/** Sommets du polygone (`dans polygone(…)`), tracé dans la figure ; absent : le disque seul */
+	within?: string[];
+	line: number;
+}
+
+/** Nom interne du cercle d'une région (pas un nom de point : jamais écrit par l'auteur) */
+export const REGION_DISC_NAME = '__disque';
+
 export type ConstructionCheck =
+	| RegionCheck
 	| DroiteParCheck
 	| SegmentThroughCheck
 	| SegmentFigureCheck
@@ -570,8 +593,15 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	// Le segment est exigé aussi (cohérence du parseur) ; la règle graduée est l'outil de départ
 	segment: 'regle',
 	mesure_segment: 'regle',
-	segment_par: 'segment'
+	segment_par: 'segment',
+	colorier: 'colorier'
 };
+
+/** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */
+export function regionTools(check: RegionCheck): ConstructionTool[] {
+	const centered = centeredCircleOf(check.disc.expression);
+	return [...(centered ? centeredCircleTools(centered) : ['compas']), 'colorier'];
+}
 
 /**
  * Figure composée (outil n° 45, chantier `outil-equerre-uni`, phase 0 validée par

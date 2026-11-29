@@ -43,6 +43,8 @@ import {
 	rulerMidpointOf,
 	centeredCircleTools,
 	PLAIN_PAPER_TOOLS,
+	REGION_DISC_NAME,
+	regionTools,
 	triangleTools,
 	rightAngleOf,
 	isRuledLength,
@@ -61,6 +63,7 @@ import {
 	type ConstructionTool,
 	readLengthText,
 	type DiagonalRectangleCheck,
+	type RegionCheck,
 	type RuledPolygonCheck,
 	type TriangleAngle,
 	type TriangleLength
@@ -135,7 +138,8 @@ type NamedKind =
 	| 'mesure'
 	| 'segment'
 	| 'mesure_segment'
-	| 'segment_par';
+	| 'segment_par'
+	| 'colorier';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -689,6 +693,49 @@ function readSegmentThrough(rest: string, line: number): ConstructionCheck {
 	return { kind: 'segment_par', points: [match[1], match[2]], line };
 }
 
+const REGION_EXAMPLE = 'colorier disque(O, rayon=3 cm)';
+const REGION_WITHIN_EXAMPLE = 'colorier disque(P, rayon=4 cm) dans polygone(A, B, C, D)';
+/** `disque(…)`, puis `dans polygone(…)` facultatif */
+const REGION_REGEX = /^disque(\([^()]*(?:\([^()]*\)[^()]*)?\))(?:\s+dans\s+polygone\(([^()]*)\))?$/;
+/** Un polygone a au plus tant de sommets (ligne d'en-tête, pas un script) */
+const REGION_MAX_VERTICES = 12;
+
+/**
+ * `colorier disque(O, rayon=3 cm)` (outil n° 82) : le disque s'écrit comme un cercle de
+ * centre donné (`rayon=4 cm`, `passant=A`, `rayon=distance(D, E)`) ; `dans polygone(A, B, C, D)`
+ * en garde la partie commune avec un polygone de la figure
+ */
+function readRegion(rest: string, line: number): RegionCheck {
+	const match = REGION_REGEX.exec(rest.trim());
+	if (!match) {
+		throw new LineError(
+			`colorier attend un disque : « ${REGION_EXAMPLE} » ou « ${REGION_WITHIN_EXAMPLE} »`
+		);
+	}
+	const expression = `cercle${match[1]}`;
+	if (expression.length > POINT_EXPRESSION_MAX_LENGTH || !centeredCircleOf(expression)) {
+		throw new LineError(
+			`colorier : disque de centre donné, « disque(O, rayon=3 cm) » ou « disque(O, passant=A) »`
+		);
+	}
+	const disc = { kind: 'cercle' as const, name: REGION_DISC_NAME, expression, line };
+	if (match[2] === undefined) return { kind: 'colorier', disc, line };
+	const within = match[2].split(',').map((name) => name.trim());
+	if (
+		within.length < 3 ||
+		within.length > REGION_MAX_VERTICES ||
+		!within.every((name) => POINT_NAME_REGEX.test(name))
+	) {
+		throw new LineError(
+			`colorier : polygone de 3 à ${REGION_MAX_VERTICES} sommets nommés, « polygone(A, B, C, D) »`
+		);
+	}
+	if (new Set(within).size !== within.length) {
+		throw new LineError('colorier : polygone aux sommets différents');
+	}
+	return { kind: 'colorier', disc, within, line };
+}
+
 function readCheck(value: string, line: number): ConstructionCheck {
 	const [rawWord = '', ...rest] = value.split(/\s+/);
 	// `symétrique` accentué, comme `vérifier:`
@@ -697,6 +744,7 @@ function readCheck(value: string, line: number): ConstructionCheck {
 	if (word === 'triangle') return readTriangle(rest.join(' '), line);
 	if (word === 'angle') return readAngle(rest.join(' '), line);
 	if (word === 'mesure') return readMeasure(rest.join(' '), line);
+	if (word === 'colorier') return readRegion(rest.join(' '), line);
 	if (word === 'segment') {
 		const text = rest.join(' ');
 		return text.trim().startsWith('[')
@@ -843,11 +891,38 @@ function diagonalRectangleError(
  * de la figure, ou c'est un second carré / rectangle (le juge compte les
  * segments en trop sur UN polygone).
  */
+/**
+ * Région à colorier (outil n° 82) : seule dans la figure ; palette exactement celle de
+ * son cercle plus le pot de peinture ; rayon en cm : au mm près, papier uni (la règle graduée)
+ */
+function regionError(check: RegionCheck, spec: ConstructionSpec, grid: boolean): string | null {
+	if (spec.checks.length > 1) {
+		return 'colorier : une région à colorier ne se mêle pas à d’autres vérifications';
+	}
+	const centered = centeredCircleOf(check.disc.expression);
+	if (centered?.kind === 'longueur') {
+		if (Number.isNaN(centered.length)) {
+			return 'colorier : rayon au millimètre près (3,5 cm, 3 cm 5 mm ou 35 mm)';
+		}
+		if (centered.length <= 0) return 'colorier : rayon plus grand que 0';
+		if (grid) {
+			return 'colorier : le rayon se prend à la règle graduée, sur papier uni ; retirer « grille: » (ou écrire « grille: non »)';
+		}
+	}
+	const allowed = regionTools(check);
+	const other = spec.tools.find((t) => !allowed.includes(t));
+	if (other) return `colorier : outil ${other} hors de la palette (${allowed.join(', ')})`;
+	const missing = allowed.find((t) => !spec.tools.includes(t));
+	if (missing) return `colorier : il faut l’outil ${missing} (outils: ${allowed.join(', ')})`;
+	return null;
+}
+
 function coherenceError(
 	check: ConstructionCheck,
 	spec: ConstructionSpec,
 	grid: boolean
 ): string | null {
+	if (check.kind === 'colorier') return regionError(check, spec, grid);
 	const tool = CHECK_TOOL[check.kind];
 	// Lot 5 (§ 16) : le rapporteur ne sert qu'à l'angle (ses repères construisent des points) ;
 	// lot 6 (§ 19) : ou à le mesurer
@@ -1250,7 +1325,8 @@ export function readConstructionHeader(
 			kind === 'angle' ||
 			kind === 'mesure' ||
 			kind === 'segment' ||
-			kind === 'mesure_segment';
+			kind === 'mesure_segment' ||
+			kind === 'colorier';
 		const first = spec.checks[0];
 		// Cercle de centre donné (n° 19) : le compas (et le Report), sur papier uni comme sur quadrillage
 		const centered = first.kind === 'cercle' ? centeredCircleOf(first.expression) : null;
@@ -1263,11 +1339,13 @@ export function readConstructionHeader(
 						? DIAGONAL_RECTANGLE_TOOLS
 						: first.kind === 'triangle'
 							? triangleTools(first, grid)
-							: centered
-								? centeredCircleTools(centered)
-								: kind === 'droite' && grid
-									? LINE_GRID_TOOLS
-									: PLAIN_PAPER_TOOLS[kind];
+							: first.kind === 'colorier'
+								? regionTools(first)
+								: centered
+									? centeredCircleTools(centered)
+									: kind === 'droite' && grid
+										? LINE_GRID_TOOLS
+										: PLAIN_PAPER_TOOLS[kind];
 		spec.tools = plainPaper ? [...plainPaper] : [CHECK_TOOL[kind]];
 	}
 	const coherent: ConstructionCheck[] = [];
