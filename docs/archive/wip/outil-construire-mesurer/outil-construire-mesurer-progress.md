@@ -1,23 +1,20 @@
 ---
 title: Outil 97 — construire puis mesurer sa figure
 date: 2026-11-29
-status: outil 97 en PR
+status: clos (#3431)
 ---
 
 # Lot `construire-mesurer` (outil 97)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR de l'outil 97 ouverte._
+_Mis à jour le 2026-11-29, après #3431._
 
-- **État** : outil 97 codé, revu (`code-reviewer` Opus : rien de bloquant, mineur 1 corrigé), rendu vu à
-  l'écran (`/dev/carte-question?question=figure_triangle_mesures`) ; PR ouverte.
-- **Prochaine action** : CI verte → `pnpm pr:merger`, puis ligne 97 au § 4 « Livré » d'`outils-manquants.md`
-  et clôture du lot (`fait (#PR, 2026-11-29)` dans `outils-lots.md`, journal archivé).
-- **En attente de David** : rien.
-- **Pièges en cours** : même module que les autres lots de figure à compléter : `merge origin/main` avant la PR.
-  Correction un peu chargée près de C sur une petite figure (« 83° » au-dessus de « 3,4 cm », sur la règle).
-- **Worktree / branche** : `../ubumaths-wt-outil-construire-mesurer` · `feat/outil-construire-mesurer`.
+- **État** : lot fini. Outil 97 livré (#3431), passé au § 4 « Livré » d'`outils-manquants.md` ; lot
+  `fait (#3431, 2026-11-29)` dans `outils-lots.md` ; journal archivé.
+- **Prochaine action** : aucune. **En attente de David** : rien.
+- **Pièges** : correction un peu chargée près de C sur une petite figure (« 83° » au-dessus de « 3,4 cm »).
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## Phase 0 — outil 97
 
@@ -78,3 +75,4 @@ Questions à David :
   virgule qui disparaissait de la case pendant la frappe (test rouge puis vert), [MC] en pointillés à la
   correction. Vu à l'écran dans Chromium (Playwright, compte admin local) : cases, virgule, message du triangle,
   correction 3,4 cm et 83°. Démo ajoutée à `/dev/carte-question`.
+- 2026-11-29 : #3431 mergée ; lot clos, journal archivé.
