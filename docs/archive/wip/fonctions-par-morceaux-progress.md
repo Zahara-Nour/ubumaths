@@ -1,14 +1,19 @@
+---
+title: Fonctions par morceaux dans l'Atelier
+date: 2026-11-28
+status: clos le 2026-11-29 (#3335, #3336, #3340)
+---
+
 # Chantier `fonctions-par-morceaux` — `f(x) = x pour x < k, x^2 pour x >= k` dans l'Atelier
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, après #3340 (PR 3)._
+_Mis à jour le 2026-11-29, après #3340 : chantier clos, journal archivé._
 
-- **État** : les 3 PR du découpage sont mergées (#3335 moteur, #3336 Atelier, #3340 `x = a` et ronds Graphe/Géométrie). Rien en prod (pas de `deploy:prod` demandé).
-- **Prochaine action** : clore le chantier (versement : le durable est déjà dans `docs/systeme/`, archiver ce journal), sur décision de David. Second chantier possible : commandes d'étude (Q3) morceau par morceau.
-- **En attente de David** : mise en prod (sur sa demande seulement). Constat : sur la carte, `x ≠ 0, 1 pour x = 0` se lit « x ≠ 0,1 » ; à corriger ou non ?
-- **Pièges en cours** : ne pas élargir `parseStudentDomain`. Sur la carte, `/` ouvre une fraction dans MathLive. Le cliquet des types se relance APRÈS le dernier test écrit (rouge en CI sur #3340).
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : découpage validé fait en entier (#3335 moteur, #3336 Atelier, #3340 `x = a` et ronds Graphe/Géométrie). Doc durable : `docs/systeme/atelier.md` § « Fonction par morceaux », `docs/systeme/grapheur.md` § « Fonction par morceaux ». Rien en prod (pas de `deploy:prod` demandé).
+- **Prochaine action** : aucune dans ce chantier. Suite possible, nouveau chantier : commandes d'étude (Q3) morceau par morceau.
+- **En attente de David** : mise en prod (sur sa demande seulement) ; constat de la carte (`x ≠ 0, 1 pour x = 0` se lit « x ≠ 0,1 »), à corriger ou non.
+- **Worktree / branche** : aucun.
 
 ## Demande
 
