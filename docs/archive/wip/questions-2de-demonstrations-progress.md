@@ -607,3 +607,8 @@ Recompte avant clôture (MCP, 2026-11-29) : les 12 démonstrations et les 14 app
 publié ; les 15 points de seconde sans modèle sont les « voulus » (points-compétences 353, 493-495 ; D 414, 225-227,
 230, 231, 234, 452, 454, 351, 392). Versement : `2de.md` § « Couverture en modèles de questions ». Journaux
 `questions-2de` et `questions-2de-demonstrations` archivés avec le dossier `questions-2de/`.
+
+Correction du 2026-11-29 (question de David, « et les algorithmes ? ») : les 7 points « écrire un programme »
+(414, 225-227, 230, 231, 234) et 392 n'étaient pas couverts par des exercices Python (aucun en seconde, et la table
+n'a pas de lien vers les points). Depuis #3318 (case « programme Python »), David a choisi d'en faire des modèles de
+questions : chantier `questions-2de-programmes` ouvert, à lancer dans une nouvelle session.

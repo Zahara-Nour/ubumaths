@@ -74,12 +74,14 @@ publiés jusqu'au 2026-11-06, puis du 2026-11-06 au 2026-11-29 `questions-2de-de
     modèles de 1re spé réemployés, sans modèle neuf : `d4db2207` (médianes, 2-309) et `64f54fc1` (équidistance,
     2-323), `grades = ['1_SPE', '2']`. 2-307 et 2-310 déplacés sous Figures planes (triangles ; médiatrice et
     bissectrice) ; 307 par la preuve vectorielle (hauteurs d'un triangle = médiatrices du triangle des milieux).
-- **15 points sans modèle, tous voulus** :
+- **15 points sans modèle** :
   - **Points-compétences** (4) — 353, 493, 494, 495 : hors questions. 216 et 217 (disjonction des cas,
     absurde) sont couverts depuis par `questions-1spe-raisonnements` (`grades = ['2', '1_SPE']`).
-  - **D** (11) — 414, 225, 226, 227, 230, 231, 234 (écrire un programme Python : exercices Python, pas des
-    questions) ; 452, 454, 351 (« à l'aide d'un outil numérique » : hors appli) ; 392 (observer une simulation
-    sur Python ou tableur).
+  - **Programmes à écrire** (8) — 414, 225, 226, 227, 231, 230, 234 et 392 (observer une simulation) : tranchés
+    en octobre « aux exercices Python », mais aucun exercice Python ne les couvre ; depuis la case « programme
+    Python » (#3318), chantier `questions-2de-programmes` ouvert le 2026-11-29 pour en faire des modèles de
+    questions (journal `docs/wip/questions-2de-programmes-progress.md`).
+  - **Hors appli** (3) — 452, 454, 351 (« à l'aide d'un outil numérique »).
 
 ## Seconde (292 points, 213 avec une borne propre)
 
