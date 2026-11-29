@@ -267,6 +267,21 @@ function lireAllumettes(rows: EtapeLue['rows'], rang: number): MotifGrille {
 	return { rows: rows.length, cols, cases: grid };
 }
 
+/**
+ * Taille d'une étape masquée hors bornes : la grille de l'élève en dépend (une taille énorme
+ * figerait le navigateur). Jetons : en cases ; allumettes : en points (carrés + 1).
+ */
+function maskedSizeError(size: { rows: number; cols: number }, kind: MotifPieces): string | null {
+	const ecrit = `etape: ? ${size.rows}x${size.cols}`;
+	if (size.rows < 1 || size.cols < 1) return `${ecrit} : au moins 1 rangée et 1 colonne`;
+	const limits = MOTIF_LIMITS[kind];
+	const extra = kind === 'jetons' ? 0 : 1;
+	const rows = limits.rangees + extra;
+	const cols = limits.colonnes + extra;
+	if (size.rows <= rows && size.cols <= cols) return null;
+	return `${ecrit} : ${rows} rangées et ${cols} colonnes${kind === 'jetons' ? '' : ' de points'} au plus`;
+}
+
 const NOMS_VIDES: Record<MotifPieces, string> = {
 	jetons: 'un jeton (o)',
 	allumettes: 'une allumette (- ou |)'
@@ -300,7 +315,12 @@ export function parseMotifContent(source: string): MotifNode {
 				current.rows.push({ text: line, line: lineNo });
 			} else if (text !== '' && !drawingBeforeStep) {
 				drawingBeforeStep = true;
-				fail(lineNo, 'dessin avant la première ligne etape:');
+				fail(
+					lineNo,
+					etapes.length === 0
+						? 'dessin avant la première ligne etape:'
+						: 'dessin hors d’une étape : il suit une ligne etape: (pas solution:, pieces: ni case:)'
+				);
 			}
 			return;
 		}
@@ -376,6 +396,9 @@ export function parseMotifContent(source: string): MotifNode {
 				fail(etape.line, 'etape: ? seulement pour la dernière étape (énoncé masqué)');
 			} else if (etape.rows.some((r) => r.text.trim() !== '')) {
 				fail(etape.line, 'etape: ? sans dessin');
+			} else {
+				const taille = maskedSizeError(etape.masquee, kind);
+				if (taille !== null) fail(etape.line, taille);
 			}
 			return null;
 		}

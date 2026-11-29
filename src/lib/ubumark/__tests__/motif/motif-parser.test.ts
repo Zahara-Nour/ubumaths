@@ -195,6 +195,14 @@ describe('motif — erreurs d’auteur', () => {
 		).toMatch(/étape 1 : le dessin commence et finit par une rangée de coins/);
 	});
 
+	it('dessin après solution: au milieu des étapes : il doit suivre une ligne etape:', () => {
+		const m = messages(
+			body('pieces: jetons', 'etape:', '  o', 'solution: oui', '  o o', 'etape:', '  o o o')
+		);
+		expect(m).toMatch(/Ligne 5 : dessin hors d’une étape : il suit une ligne etape:/);
+		expect(m).not.toMatch(/avant la première/);
+	});
+
 	it('dessin avant la première étape', () => {
 		expect(messages(body('pieces: jetons', '  o o', 'etape:', '  o', 'etape:', '  o o'))).toMatch(
 			/dessin avant la première ligne etape:/
@@ -227,6 +235,20 @@ describe('motif — énoncé masqué (évaluation notée)', () => {
 		expect(node.spec?.attendue).toBeNull();
 		expect(node.spec?.boite).toEqual({ rows: 1, cols: 3 });
 		expect(node.spec?.grille).toEqual({ rows: 3, cols: 5 });
+	});
+
+	it('`etape: ?` trop grande ou nulle : refusée (la grille figerait le navigateur)', () => {
+		const masque = (pieces: string, taille: string) =>
+			messages(body(`pieces: ${pieces}`, 'case: 0', 'etape:', '  o', `etape: ? ${taille}`));
+		expect(masque('jetons', '900x900')).toMatch(
+			/etape: \? 900x900 : 10 rangées et 8 colonnes au plus/
+		);
+		expect(masque('jetons', '0x3')).toMatch(/etape: \? 0x3 : au moins 1/);
+		expect(masque('jetons', '10x8')).toBe('');
+		const allumettes = (taille: string) =>
+			messages(body('pieces: allumettes', 'case: 0', 'etape:', '  +-+', `etape: ? ${taille}`));
+		expect(allumettes('2x9')).toMatch(/9 rangées et 8 colonnes de points au plus/);
+		expect(allumettes('9x8')).toBe('');
 	});
 
 	it('`etape: ?` ailleurs qu’en dernier : refusée', () => {

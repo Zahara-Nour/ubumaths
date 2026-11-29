@@ -109,6 +109,14 @@ describe('motif : la case et sa réponse', () => {
 		).toMatch(/Case 1 \(motif à continuer\).*pieces/);
 	});
 
+	it('`etape: ?` écrite par le prof : refusée (réservée à l’énoncé masqué)', () => {
+		expect(
+			generationErrors(
+				template({ statement: motif('pieces: jetons', 'etape:', '  o', 'etape: ? 1x2') })
+			)
+		).toMatch(/etape: \? est réservé à l’énoncé masqué : dessine la dernière étape/);
+	});
+
 	it('`case:` écrite par le prof : refusée', () => {
 		expect(generationErrors(template({ statement: motif('case: 0', ...CORPS) }))).toMatch(
 			/case: est posée automatiquement/

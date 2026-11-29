@@ -85,6 +85,9 @@ import { expectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
 
 // Constantes
 
+const MOTIF_MASQUEE_DANS_LE_MODELE =
+	'etape: ? est réservé à l’énoncé masqué : dessine la dernière étape';
+
 /** Blocs dont l'énoncé d'évaluation masque la valeur (`masked-statement.ts`) */
 const MASKABLE_KINDS = new Set<BuildKind>([
 	'line',
@@ -199,6 +202,8 @@ export function buildAnswerOf(
 		if (node.errors.length > 0 || node.spec === null) {
 			return { errors: node.errors.map((e) => e.message) };
 		}
+		// `etape: ?` n'existe que dans l'énoncé masqué d'une évaluation : sans dessin, rien à juger
+		if (node.spec.attendue === null) return { errors: [MOTIF_MASQUEE_DANS_LE_MODELE] };
 		return { answer: expectedMotifAnswer(node.spec) };
 	}
 	if (kind === 'yohaku') {
