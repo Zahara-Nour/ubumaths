@@ -39,6 +39,7 @@
  */
 
 import {
+	SOLIDE_ASSEMBLAGE_SIDES,
 	SOLIDE_POLYGON_SIDES,
 	type SolideForm,
 	type SolidePoint,
@@ -395,6 +396,7 @@ const TRIANGLE_PYRAMID_TOPOLOGY = {
  * côtés (outil n° 100) ; null pour les autres formes
  */
 export function polygonSides(form: SolideForm): number | null {
+	if (!form.startsWith('prisme') && !form.startsWith('pyramide')) return null;
 	const base = form.split('-')[1] ?? '';
 	return Object.hasOwn(SOLIDE_POLYGON_SIDES, base)
 		? SOLIDE_POLYGON_SIDES[base as SolidePolygon]
@@ -450,6 +452,54 @@ function edgesOf(faces: number[][]): [number, number][] {
 	return edges;
 }
 
+/** Est un assemblage (outil n° 107) : sa topologie vient de son profil (`dims`) */
+export const isAssemblage = (form: SolideForm): boolean => form.startsWith('assemblage-');
+
+/** Nombre de côtés de la base d'un assemblage */
+function assemblageSides(form: SolideForm): number {
+	const base = form.slice('assemblage-'.length) as keyof typeof SOLIDE_ASSEMBLAGE_SIDES;
+	return SOLIDE_ASSEMBLAGE_SIDES[base];
+}
+
+/** Côtés des niveaux d'un profil d'assemblage, du bas vers le haut (0 : une pointe) */
+const profileSides = (dims: number[]): number[] => dims.filter((_, i) => i % 2 === 0);
+
+/**
+ * Assemblage à n côtés (outil n° 107) : chaque niveau du bas vers le haut, une
+ * pointe (un sommet) ou une base (n sommets dans le même sens) ; faces : la base
+ * du bas, les faces latérales étage par étage, la base du haut. Sans profil
+ * (`forme:` lue seule) : aucun sommet
+ */
+function assemblageTopology(n: number, dims: number[]) {
+	const sides = profileSides(dims);
+	if (sides.length < 2) return { vertexCount: 0, faces: [], places: {} };
+	let next = 0;
+	const levels = sides.map((side) => {
+		const count = side === 0 ? 1 : n;
+		const level = [...Array(count).keys()].map((i) => next + i);
+		next += count;
+		return level;
+	});
+	const faces: number[][] = [];
+	const bottom = levels[0];
+	const top = levels[levels.length - 1];
+	if (bottom.length > 1) faces.push(bottom);
+	for (let k = 0; k + 1 < levels.length; k++) {
+		const [low, high] = [levels[k], levels[k + 1]];
+		for (let i = 0; i < n; i++) {
+			const j = (i + 1) % n;
+			if (low.length === 1) faces.push([low[0], high[i], high[j]]);
+			else if (high.length === 1) faces.push([low[i], low[j], high[0]]);
+			else faces.push([low[i], low[j], high[j], high[i]]);
+		}
+	}
+	if (top.length > 1) faces.push(top);
+	const places: SolideTopology['places'] = {};
+	if (bottom.length > 1) places.dessous = bottom;
+	if (top.length > 1) places.dessus = top;
+	return { vertexCount: next, faces, places };
+}
+
 function polyhedron(
 	shape: { vertexCount: number; faces: number[][]; places: SolideTopology['places'] },
 	indefinite: string,
@@ -462,8 +512,11 @@ function round(vertexCount: number, indefinite: string, ofThe: string): SolideTo
 	return { vertexCount, faces: [], edges: [], places: {}, curved: true, indefinite, ofThe };
 }
 
-/** Sommets, faces, arêtes et places d'une forme */
-export function solideTopology(form: SolideForm): SolideTopology {
+/**
+ * Sommets, faces, arêtes et places d'une forme ; un assemblage a besoin de son
+ * profil (`dims`) : sans lui, aucun sommet
+ */
+export function solideTopology(form: SolideForm, dims: number[] = []): SolideTopology {
 	switch (form) {
 		case 'cube':
 			return polyhedron(BOX_TOPOLOGY, 'un cube', 'du cube');
@@ -509,6 +562,17 @@ export function solideTopology(form: SolideForm): SolideTopology {
 			return round(2, 'un cône', 'du cône');
 		case 'boule':
 			return round(1, 'une boule', 'de la boule');
+		case 'assemblage-triangle':
+		case 'assemblage-carre':
+		case 'assemblage-pentagone':
+		case 'assemblage-hexagone':
+		case 'assemblage-heptagone':
+		case 'assemblage-octogone':
+			return polyhedron(
+				assemblageTopology(assemblageSides(form), dims),
+				'un assemblage',
+				'de l’assemblage'
+			);
 	}
 }
 
@@ -534,6 +598,33 @@ function regularPolygon(n: number, side: number): { u: number; v: number }[] {
 	return corners;
 }
 
+/**
+ * Sommets 3D d'un assemblage : chaque base régulière centrée sur un même axe
+ * vertical, son premier côté devant (comme le prisme debout) ; la plus large
+ * touche le plan de devant (z = 0)
+ */
+function assemblageVertices(n: number, dims: number[]): Point3[] {
+	const sides = profileSides(dims);
+	const widest = regularPolygon(n, Math.max(...sides));
+	const cu = widest.reduce((t, q) => t + q.u, 0) / n;
+	const cv = widest.reduce((t, q) => t + q.v, 0) / n;
+	const vertices: Point3[] = [];
+	let y = 0;
+	sides.forEach((side, k) => {
+		if (k > 0) y += dims[2 * k - 1];
+		if (side === 0) {
+			vertices.push({ x: cu, y, z: cv });
+			return;
+		}
+		// Homothétie de centre l'axe : même sens, premier côté devant
+		const ratio = side / Math.max(...sides);
+		for (const q of widest) {
+			vertices.push({ x: cu + (q.u - cu) * ratio, y, z: cv + (q.v - cv) * ratio });
+		}
+	});
+	return vertices;
+}
+
 /** Sommets 3D d'un polyèdre : x vers la droite, y vers le haut, z vers le fond */
 export function polyhedronVertices(form: SolideForm, dims: number[]): Point3[] {
 	const p = (x: number, y: number, z: number): Point3 => ({ x, y, z });
@@ -556,6 +647,7 @@ export function polyhedronVertices(form: SolideForm, dims: number[]): Point3[] {
 		...base.map((q) => p(q.u, 0, q.v)),
 		...base.map((q) => p(q.u, length, q.v))
 	];
+	if (isAssemblage(form)) return assemblageVertices(assemblageSides(form), dims);
 	const sides = polygonSides(form);
 	if (sides !== null) {
 		const base = regularPolygon(sides, dims[0]);
@@ -818,7 +910,7 @@ const middle = (a: EspacePoint, b: EspacePoint): EspacePoint => ({
 });
 
 function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): TurnedDraft {
-	const topology = solideTopology(spec.form);
+	const topology = solideTopology(spec.form, spec.dims);
 	const points3 = polyhedronVertices(spec.form, spec.dims);
 	// Vue de départ : la cavalière ; une figure que l'on peut tourner : la vue du moment (ADR 0045)
 	const center3 = centroid(points3);
