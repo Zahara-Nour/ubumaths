@@ -38,6 +38,10 @@
  * `20261109110745_questions_2de_approfondissements_8_rangement_tags`, validée le 2026-11-09,
  * chantier questions-2de-demonstrations) ; fixture modifiée à la main.
  *
+ * Puis les quatre points ⚙ 2-497 à 2-500 « Automatismes > Probabilités » (migration
+ * `20261129104855_idees_2de_probabilites_points_automatismes`, validée le 2026-11-29, chantier
+ * idees-2de-probabilites) → 299 points, rangs 57 à 60 ; ajoutés à la main dans la fixture.
+ *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -194,14 +198,14 @@ describe('Seed des points de 2de (points + références d’automatismes)', () =
 		return parts.join(' > ');
 	}
 
-	it('la fixture est bien celle du document validé (295 points, arbre .16)', () => {
+	it('la fixture est bien celle du document validé (299 points, arbre .16)', () => {
 		expect(fixture.version).toBe('2026-10-09.16'); // chemins de l'arbre nettoyé (20261012080000)
-		expect(fixture.points).toHaveLength(295);
+		expect(fixture.points).toHaveLength(299);
 		expect(fixture.points.every((p) => p.grade === '2')).toBe(true);
 		expect(fixture.references.length).toBeGreaterThan(50);
 	});
 
-	it('les 295 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
+	it('les 299 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
 		const expected = new Set(
 			fixture.points.map((p) =>
 				signature({
@@ -216,7 +220,7 @@ describe('Seed des points de 2de (points + références d’automatismes)', () =
 		const extra = [...actual].filter((s) => !expected.has(s));
 		expect(missing, 'points du document absents ou altérés en base').toEqual([]);
 		expect(extra, 'points en base absents du document').toEqual([]);
-		expect(pointRows).toHaveLength(295);
+		expect(pointRows).toHaveLength(299);
 	});
 
 	it('les références d’automatismes du grade 2 visent EXACTEMENT les cibles du document', () => {
@@ -247,13 +251,26 @@ describe('Seed des points de 2de (points + références d’automatismes)', () =
 	it('architecture cible et décisions L1-L3 (L2 corrigée par E1) : kinds, exigences, régime', () => {
 		expect(pointRows.every((r) => r.rang === null)).toBe(true);
 		// Seuls les points ⚙ de la partie Automatismes sont en fluence (deux du C5, quatre de la
-		// passe lycée, 2-496 du chantier automatismes-1spe).
+		// passe lycée, 2-496 du chantier automatismes-1spe, 2-497 à 2-500 du chantier
+		// idees-2de-probabilites).
 		expect(
 			pointRows
 				.filter((r) => r.regime_acquisition !== 'diversite')
 				.map((r) => r.code)
 				.sort()
-		).toEqual(['2-401', '2-402', '2-489', '2-490', '2-491', '2-492', '2-496']);
+		).toEqual([
+			'2-401',
+			'2-402',
+			'2-489',
+			'2-490',
+			'2-491',
+			'2-492',
+			'2-496',
+			'2-497',
+			'2-498',
+			'2-499',
+			'2-500'
+		]);
 
 		// L1 : tout le bloc Algorithmique et programmation (2-218…2-234 et leurs morceaux de la passe
 		// lycée, rangs 28 à 49) en algorithme.

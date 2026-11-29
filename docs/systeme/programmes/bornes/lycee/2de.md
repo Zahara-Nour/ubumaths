@@ -163,6 +163,22 @@ publiés jusqu'au 2026-11-06, puis du 2026-11-06 au 2026-11-29 `questions-2de-de
 - **2-401** — Calculer le périmètre d'un polygone.
   - Polygones ; le cercle, cité dans la même puce, est un autre savoir. — _BO 2de p.6_ (BO)
 
+### Automatismes > Probabilités
+
+Points ajoutés à la main le 2026-11-29 (migration `20261129104855_idees_2de_probabilites_points_automatismes`, chantier idees-2de-probabilites) ; les comptes de l'en-tête datent du 2026-10-22.
+
+- **2-497** — Savoir qu'une probabilité est un nombre entre 0 et 1
+  - Probabilité entre 0 et 1, bornes comprises (évènement impossible, évènement certain) ; valeur écrite sous forme décimale, fractionnaire ou de pourcentage. — _BO 2de p.6_ (déduite)
+  - ⚠ Lecture déduite (texte implicite) : les trois écritures viennent de la puce « Proportions et pourcentages » du même bloc d'automatismes (une proportion sous forme décimale, fractionnaire, pourcentage).
+- **2-498** — Calculer la probabilité de l'évènement contraire
+  - P(Ā) = 1 − P(A) ; contraire noté Ā (BO 2de p.4) ou dit en langage naturel (« ne pas … »). — _BO 2de p.6_ (BO)
+- **2-499** — Calculer la probabilité d'un évènement comme somme des probabilités des issues qui le composent
+  - Expérience à un nombre fini d'issues, loi donnée (liste ou tableau des probabilités des issues) ; une probabilité manquante se retrouve par la somme des issues égale à 1. — _BO 2de p.6_ (BO)
+  - Pas de somme des chemins d'un arbre (probabilités totales). — _BO 2de p.6_ (BO)
+  - ⚠ Décision l2-4 pour les arbres.
+- **2-500** — Utiliser la relation $P(A) = \tfrac{\text{Card}(A)}{\text{Card}(\Omega)}$ dans le cas de l'équiprobabilité
+  - Équiprobabilité donnée ou induite par l'énoncé (dé équilibré, tirage au hasard) ; Card(A) et Card(Ω) par dénombrement direct (liste, tableau à double entrée) ; ni factorielle ni coefficient binomial (absents du BO de 2de). — _BO 2de p.6_ (BO)
+
 ### Automatismes > Proportions et pourcentages
 
 - **2-490** — Utiliser une proportion pour calculer le tout connaissant une partie

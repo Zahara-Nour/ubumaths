@@ -2,15 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3370._
+_Mis à jour le 2026-11-29, après #3375._
 
-- **État** : phase 0 validée (toutes les fiches : oui). Lot écrit par `docs/wip/questions/idees-2de-information-chiffree.py` : modèle neuf F1 (`-neufs/`) et 5 variations ajoutées à 36abc642, 11f91d46 et 5b3bef9f (`-publies/`). Specs vertes, 300 tirages par variation, essai dans la base locale. Modèles réservés dans le tableau, ligne 2I corrigée, idée Q2 notée dans « Idées en attente ».
-- **Prochaine action** : #3370 mergée (fichiers du lot) ; David lance `create-questions --dir scripts/questions/idees-2de-information-chiffree-neufs --publier` ; commiter l'id, puis, dans un worktree neuf sur `origin/main` (même sujet), migrations de rangement (`-neufs`) et de contenu (`-publies`) dans une seconde PR (`security-auditor`), `db:migrate`, relecture dans `/dev/modeles`.
-- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-information-chiffree-neufs --publier` (brouillon F1 en prod).
-- **Pièges en cours** : `e` et `i` sont réservés (Euler, nombre imaginaire) : les variables s'appellent `h`, `ix`, `jx`. 11f91d46 reçoit l'option `reducedFractions: strict` (« ⚠️ options modifiées » attendu à la migration de contenu).
-- **Worktree / branche** : aucun (retiré au merge de #3370).
+- **État** : brouillon F1 créé en prod par David (`60fbf773`, id commité). Migrations générées : rangement (`20261129141250`, F1 niveau 13 libre, point 2-367) et contenu (`20261129141329`, +5 variations, option `reducedFractions: strict` sur 11f91d46). Intégration verte (683), rouge sans elles (9 échecs).
+- **Prochaine action** : #3375 mergée ; `db:migrate` BLOQUÉ : `20261129104855_idees_2de_probabilites_points_automatismes` (autre chantier) est aussi en attente. Quand elle est jouée (ou sur go de David), `migration list --linked` puis `db:migrate` depuis `main` → relecture dans `/dev/modeles` (`?noeud=` pour F1, série de relecture pour les 3 publiés).
+- **En attente de David** : décider pour la migration en attente de `idees-2de-probabilites` (la laisser jouer par sa session, ou go pour tout pousser).
+- **Pièges en cours** : `e` et `i` réservés (variables `h`, `ix`, `jx`). « ⚠️ options » de 11f91d46 attendu (les réponses de v1/v2 sont des pourcentages décimaux, la fraction réduite ne les touche pas).
+- **Worktree / branche** : aucun (retiré au merge de #3375).
 
 ## Historique
+
+### 2026-11-29 — brouillon en prod, migrations
+
+- David a créé F1 en brouillon : `60fbf773`. Niveau 13 relevé libre en prod sur « variations en
+  pourcentage » (dernier publié : 12, `de146ac1`).
+- Migrations générées par `migration-rangement.ts` (neufs + publiés : seul F1 est rangé, les 3
+  publiés sont déjà rangés) et `migration-contenu.ts` (`-publies`). Tests d'intégration verts
+  (683) ; rouges sans les migrations (corps vidé, rollback gardé : 9 échecs).
 
 ### 2026-11-29 — prise de la rubrique, relevé, phase 0
 
