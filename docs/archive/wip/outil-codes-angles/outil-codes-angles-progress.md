@@ -1,22 +1,20 @@
 ---
 title: Lot codes-angles — angles égaux (n° 91) et angle droit à un sommet de trois côtés (n° 92)
 date: 2026-11-29
-status: outils 91 (#3407) et 92 (#3424) livrés, lot fini
+status: clos le 2026-11-29, outils 91 (#3407) et 92 (#3424) livrés, journal versé
 ---
 
 # Lot `codes-angles`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3424._
+_Mis à jour le 2026-11-29, après #3424 : chantier clos, journal versé._
 
-- **État** : lot fini : outil 91 (#3407) et outil 92 (#3424) livrés, passés au § 4 « Livré »
-  d'`outils-manquants.md` ; lot `codes-angles` marqué fait dans `outils-lots.md`. · **Prochaine
-  action** : aucune ; journal à verser (archive) quand David clôt le chantier. Le lot suivant sur
-  `codes.ts` est `codes-symetrique` (n° 94). · **En attente de David** : rien. · **Pièges en
-  cours** : un coin porte un seul code ; coin rentrant mesuré sous 180° ; un point où se croisent
-  deux segments n'est un sommet que s'il est le bout d'un côté. · **Worktree / branche** : retirés
-  par `pr:merger`.
+- **État** : clos ; outil 91 (#3407) et outil 92 (#3424) livrés, au § 4 « Livré »
+  d'`outils-manquants.md` ; le durable est dans `docs/systeme/questions.md` et
+  `docs/systeme/ubumark.md` (`verifier: codes`). · **Prochaine action** : aucune ; lot suivant sur
+  `codes.ts` : `codes-symetrique` (n° 94). · **En attente de David** : rien. · **Worktree /
+  branche** : aucun (retirés par `pr:merger`).
 
 ## Outil n° 91 — phase 0 (2026-11-29)
 
@@ -188,3 +186,4 @@ droit A` reste juste pour un sommet de deux côtés.
   (`figure-a-completer.ts`) ; coin dit à voix haute par les sommets de ses côtés (« Angle au sommet
   3, entre les sommets 1 et 2 ») ; test qui vérifie le coin où la correction dessine le carré.
   `utilitaires-et-demos.md` inchangée (elle décrit le catalogue, pas le texte d'aide d'un bloc).
+- 2026-11-29 : chantier clos par David, journal versé dans `docs/archive/wip/outil-codes-angles/`.
