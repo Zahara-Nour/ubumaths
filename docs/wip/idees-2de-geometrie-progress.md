@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, 2e PR en cours (rangement et contenu)._
+_Mis à jour le 2026-11-29, après #3397._
 
-- **État** : 7 neufs publiés en brouillon par David (ids commités). Branche `feat/idees-2de-geometrie-rangement` : migrations `20261129162233_…_rangement_tags` (7 rangés, f5585668 gagne le niveau 2) et `20261129162242_…_publies_contenu` (32 variations de 19 publiés), exception de f5585668 retirée de `niveaux-des-tags.ts`.
-- **Prochaine action** : PR, CI verte, merge, puis `db:migrate` (4 conditions ; `migration list --linked` d'abord), garde des niveaux relancée (doit tomber à 0), puis relecture dans `/dev/modeles` (§ 5 de la skill).
-- **En attente de David** : rien.
-- **Pièges** : la garde `garde-niveaux-tags` signale f5585668 tant que la migration n'est pas en prod (normal). `pr:merger` refuse plus de 20 000 lignes de diff.
-- **Worktree / branche** : `ubumaths-wt-idees-2de-geometrie` · `feat/idees-2de-geometrie-rangement`
+- **État** : #3397 mergée (ids des neufs, migrations `20261129162233_…_rangement_tags` et `20261129162242_…_publies_contenu`, exception de f5585668 retirée). Worktree retiré. Migrations **pas encore en prod**.
+- **Prochaine action** : `db:migrate` dès que `migration list --linked` ne montre plus que nos deux migrations (le 2026-11-29, `20261129161339_questions_motifs_construire_rangement_tags`, d'une autre session, attendait aussi) ; puis `garde-niveaux-tags` (doit tomber à 0), puis relecture dans `/dev/modeles` (§ 5 de la skill).
+- **En attente de David** : dire si je pousse aussi la migration `motifs-construire`, ou si sa session la pousse d'abord.
+- **Pièges** : `create-questions --publier` : `--dir` en chemin ABSOLU du worktree (règle du 2026-11-29). `pr:merger` refuse plus de 20 000 lignes de diff.
+- **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -149,6 +149,11 @@ tableau de répartition avant d'écrire), **O** = outil manquant, **R** = rien, 
 « Je te suis » : toutes les recommandations sont suivies. N1 à N5 : oui. V1 à V17 : oui. O1 : noté (`outils-manquants.md` n° 93), pas maintenant. Q1 : oui (niveau 2 ajouté à f5585668, plus une variation « x = a »). Q2 : oui, deux modèles sans point. Q3 : non. La page à cocher est restée vide.
 
 ## Historique
+
+### 2026-11-29 — #3397 mergée
+
+- CI : un échec intermittent hors du diff (`carnet-courriels-exception.test.ts`, vert sur `main`), job relancé, vert. `check:migrations --pr 3397` vert.
+- `db:migrate` non lancé : une migration d'une autre session (`motifs-construire`) en attente.
 
 ### 2026-11-29 — 2e PR : rangement et contenu
 
