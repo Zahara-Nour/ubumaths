@@ -1,16 +1,16 @@
 ---
 title: Chantier ecarts-mathast-ln — simplification des logarithmes
 date: 2026-11-29
-status: ouvert le 2026-11-29
+status: clos le 2026-11-29 (#3432)
 ---
 
 # Chantier `ecarts-mathast-ln`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant l'ouverture de la PR._
+_Mis à jour le 2026-11-29, après #3432._
 
-- **État** : les 7 écarts corrigés (preuves vertes), revue `code-reviewer` Opus faite deux fois (justesse : rien de bloquant), rendu vu à l'écran (Playwright, console de l'Atelier) · **Prochaine action** : PR, CI, merge ; puis clore le lot (registre barré par la tâche de nuit ou `pnpm ecarts rejouer --barrer`, `fait (#PR)` dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln`, `fix/ecarts-mathast-ln`
+- **État** : lot clos, #3432 mergée, les 7 lignes barrées au registre · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Écarts du lot (7)
 
