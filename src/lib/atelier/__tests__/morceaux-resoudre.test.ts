@@ -235,6 +235,14 @@ describe('.résoudre f(x) = … : refus', () => {
 		);
 	});
 
+	it('une fonction qui cite une fonction par morceaux : refus d’aujourd’hui', () => {
+		const s = session(['f', PIECEWISE], ['g', 'f(x) + 1']);
+
+		expect(refusal(runInput(s, '.résoudre g(x) = 3'))).toMatch(
+			/^g cite une fonction définie par morceaux : \.résoudre ne l'étudie pas encore/
+		);
+	});
+
 	it('une inéquation : pas encore (PR 3)', () => {
 		const s = session(['f', PIECEWISE]);
 
