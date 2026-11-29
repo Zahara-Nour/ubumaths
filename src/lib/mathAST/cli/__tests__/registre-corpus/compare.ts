@@ -22,6 +22,9 @@
  *   (texte, `\unit{m}` vaut `\mathrm{m}`), puis le nombre jugé comme une
  *   expression. Une autre unité est une autre réponse, même de même valeur
  *   (`12 km` n'est pas `12000 m`).
+ * - **Réponse qui dit sa condition** (`1\text{,}\quad\text{pour }x \neq -1`) :
+ *   la réponse jugée comme une expression, la condition au texte près ; une
+ *   condition absente, autre ou en trop → `condition`.
  * - **Verdict** (`\text{vrai}`) et **refus** (message) : texte exact.
  * - **Écriture décimale** (`decimal`, décision A du lot 2) : jugée une fois la
  *   réponse juste, au texte près (virgule ou point, `\times 10^{n}` ou
@@ -76,6 +79,8 @@ export type Verdict =
 	| { readonly status: 'message'; readonly rendu: string }
 	/** Refus attendu : une réponse a été rendue */
 	| { readonly status: 'accepte'; readonly rendu: string }
+	/** La condition dite avec la réponse (« , pour x ≠ 0 ») : autre, absente, ou en trop */
+	| { readonly status: 'condition'; readonly rendu: string }
 	/** Réponse juste, écriture décimale autre ou absente */
 	| { readonly status: 'décimal'; readonly rendu: string }
 	/** Réponse juste, phrase d'à côté autre ou absente */
@@ -119,6 +124,9 @@ interface SetAnswer {
 // Constantes
 // =============================================================================
 
+/** Ce qui sépare une réponse de sa condition : `\text{,}\quad\text{pour }` */
+const CONDITION_MARK = /\\text\{,\}\s*\\quad\s*\\text\{pour\s*\}/;
+
 /** Points de contrôle, communs à toutes les lettres (x, C…) */
 const SAMPLE_POINTS: readonly number[] = [0.37, 1.3, 2.71, -0.6, 4.2, -1.9];
 
@@ -158,6 +166,19 @@ function judgeAnswer(c: RegistreCase, produced: Produced): Verdict {
 	if (produced.kind === 'sans-reponse') return { status: 'sans-reponse', rendu: produced.detail };
 
 	const rendu = produced.latex;
+	const expected = splitCondition(c.attendu);
+	if (expected.condition !== null) {
+		const given = splitCondition(rendu);
+		if (given.condition === null || compact(given.condition) !== compact(expected.condition)) {
+			return { status: 'condition', rendu };
+		}
+		if (!readable(expected.answer)) {
+			return { status: 'corpus', rendu: `attendu illisible : ${c.attendu}` };
+		}
+		const verdict = compareExpressions(given.answer, expected.answer);
+		return verdict === 'juste' ? { status: 'juste' } : { status: verdict, rendu };
+	}
+	if (splitCondition(rendu).condition !== null) return { status: 'condition', rendu };
 	if (isText(c.attendu)) {
 		return compact(rendu) === compact(c.attendu)
 			? { status: 'juste' }
@@ -188,6 +209,10 @@ export function expectedProblem(c: RegistreCase): string | null {
 		return `écriture décimale illisible : ${c.decimal}`;
 	}
 	if (c.refus === true || isText(c.attendu)) return null;
+	const conditional = splitCondition(c.attendu);
+	if (conditional.condition !== null) {
+		return readable(conditional.answer) ? null : `attendu illisible : ${c.attendu}`;
+	}
 	if (/^[SD]\s*=/.test(c.attendu)) {
 		const set = readSet(c.attendu);
 		if (set === null) return `ensemble illisible : ${c.attendu}`;
@@ -199,6 +224,16 @@ export function expectedProblem(c: RegistreCase): string | null {
 		return readable(quantity.value) ? null : `grandeur illisible : ${c.attendu}`;
 	}
 	return readable(c.attendu) ? null : `attendu illisible : ${c.attendu}`;
+}
+
+/** `1\text{,}\quad\text{pour }x \neq 0` → la réponse `1`, la condition `x \neq 0` */
+function splitCondition(latex: string): { answer: string; condition: string | null } {
+	const match = CONDITION_MARK.exec(latex);
+	if (match === null) return { answer: latex, condition: null };
+	return {
+		answer: latex.slice(0, match.index),
+		condition: latex.slice(match.index + match[0].length)
+	};
 }
 
 function isText(latex: string): boolean {

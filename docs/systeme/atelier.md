@@ -1546,6 +1546,20 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > « .simplifier … » ». Garde « le registre répond comme l'Atelier » :
 > `mathAST/cli/web/__tests__/hypotheses.test.ts` et le groupe « hypothèses » du corpus.
 > `.factoriser` et `.développer` ne sont pas au registre : l'Atelier leur applique le même verdict.
+>
+> **`.dériver` (PR H-b, 2026-11-29)** dit la restriction de f que l'écriture de f′ a **effacée**,
+> à la forme du bouton : `.dériver (x^2-1)/(x+1)` → `1, pour x ≠ −1` ; `.dériver ln(x)` →
+> `1/x, pour x > 0` (une seule règle, pas d'exception pour le logarithme). Règle
+> (`erasedRestriction`, `under-condition.ts`) : `domainChanges(f, f′)` rend des conditions et
+> `narrows: false` ; une dérivée qui montre encore la restriction (`√x` → `1/(2√x)`, `1/x`,
+> `x·ln(x)`) ne dit rien. Elle lit `avec` / `dans` (mêmes refus de lecture) : l'hypothèse qui
+> garantit la restriction l'ôte (`.dériver ln(x) avec x > 0` → `1/x`) ; ce qu'elle ne garantit pas
+> reste dit, **sans note** (`.dériver x/x avec x > -1` → `0, pour x ≠ 0`), et une hypothèse sans
+> effet ne dit rien. Le registre porte la mention dans `answer` et le détail dans le champ
+> `restriction` (conditions restantes, dérivée seule) ; l'Atelier refait le même tri
+> (`conditionsLeft`, `derivativeUnder` de `calcul.ts`), le bouton « Dériver » d'une carte dit la
+> même mention, la carte `f′` porte l'expression seule. Les étapes aboutissent à la dérivée seule.
+> Vérification à l'écran : `e2e/verifs/atelier-deriver-restriction.spec.ts`.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant

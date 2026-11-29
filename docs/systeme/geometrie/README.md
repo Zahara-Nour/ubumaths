@@ -100,14 +100,14 @@ L'ancien module src/lib/constructions (sans « -v2 ») (JSON, avant le DSL) est 
 
 ### Composants et consommateurs
 
-| Fichier                                                                     | Rôle                                                                                                                                                                       |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/components/geometry/GeometryCanvas.svelte`                         | Toile interactive : SVG, rough.js (main levée), MathLive (`mtexte`), drag, curseurs                                                                                        |
-| `src/lib/components/geometry/ElementPopover.svelte`, `SliderControl.svelte` | Panneau d'un objet, curseur                                                                                                                                                |
-| `src/lib/ubumark/utils/figure-scene.ts`                                     | Bloc ` ```figure ` : interprète, refuse ce que le PDF ne sait pas dessiner, budget                                                                                         |
-| `src/lib/ubumark/utils/figure-svg.ts`                                       | Bloc ` ```figure ` à l'écran : SVG statique (`figureToSvg`), sans `GeometryCanvas`                                                                                         |
-| `src/lib/ubumark/generators/figure-typst.ts`                                | Bloc ` ```figure ` au PDF : `exportToTypst` ; `mesure AB` : à 1 cm si ça tient (`atRealScale`) ; `outils: noms` (outil n° 86) : noms des points cachés (`hidePointLabels`) |
-| `src/lib/components/markdown/nodes/FigureBlock*.svelte`                     | Composants du bloc (chargement à la demande)                                                                                                                               |
+| Fichier                                                                     | Rôle                                                                                                                                                                                                                                                |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/components/geometry/GeometryCanvas.svelte`                         | Toile interactive : SVG, rough.js (main levée), MathLive (`mtexte`), drag, curseurs                                                                                                                                                                 |
+| `src/lib/components/geometry/ElementPopover.svelte`, `SliderControl.svelte` | Panneau d'un objet, curseur                                                                                                                                                                                                                         |
+| `src/lib/ubumark/utils/figure-scene.ts`                                     | Bloc ` ```figure ` : interprète, refuse ce que le PDF ne sait pas dessiner, budget                                                                                                                                                                  |
+| `src/lib/ubumark/utils/figure-svg.ts`                                       | Bloc ` ```figure ` à l'écran : SVG statique (`figureToSvg`), sans `GeometryCanvas`                                                                                                                                                                  |
+| `src/lib/ubumark/generators/figure-typst.ts`                                | Bloc ` ```figure ` au PDF : `exportToTypst` ; `mesure AB` : à 1 cm si ça tient (`atRealScale`) ; `outils: noms` (outil n° 86) : noms des points cachés (`hidePointLabels`) ; `verifier: codes` sans `noms` : noms hors des coins (`withCodesNames`) |
+| `src/lib/components/markdown/nodes/FigureBlock*.svelte`                     | Composants du bloc (chargement à la demande)                                                                                                                                                                                                        |
 
 ### La vue Géométrie de l'atelier
 
@@ -278,6 +278,10 @@ possible.
   masqué (`etiquette="aucune"`, `labelHidden`, `Figure.setLabelHidden`) est respecté pour les
   POINTS sur les quatre surfaces (écran, SVG, TikZ, Typst — croix comprise, depuis le
   2026-10-19) ; droites, segments et cercles l'ignorent encore à l'écran.
+  Figure à coder (`verifier: codes`, sans l'outil Noms) : un nom sans `etiquette=` prend le côté du
+  plus grand vide entre les côtés du sommet (`codesNamePositions` de `questions/construction/codes.ts`,
+  posé par `withLabelPositions` de `ubumark/utils/figure-scene.ts` ; écran par la prop
+  `labelPositions` de `FigureBlockView`, PDF par `figure-typst.ts`), chantier `etiquettes-codes`.
 - **Noms sans chevauchement (écran, constructions seulement)** : `rendering/label-avoidance.ts`
   `placeLabels(figure, transformer, dims)` choisit pour chaque nom de point, segment, demi-droite et
   droite la première place libre parmi quelques candidates (la place habituelle d'abord) : pas sur

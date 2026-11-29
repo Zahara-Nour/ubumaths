@@ -42,7 +42,10 @@ export interface RegistreCase {
 	 * (règle R-point : la virgule française est traduite par chaque outil)
 	 */
 	readonly ligne: string;
-	/** La réponse brute en LaTeX ; pour un refus, le message */
+	/**
+	 * La réponse brute en LaTeX ; pour un refus, le message. Une réponse qui dit
+	 * sa condition : `1\\text{,}\\quad\\text{pour }x \\neq -1`
+	 */
 	readonly attendu: string;
 	readonly refus?: true;
 	/** L'écriture décimale, au point (`0.8333`, `1.0715 \times 10^{301}`) */
@@ -915,6 +918,43 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			attendu:
 				'« dans » vaut pour une seule lettre : avec plusieurs, écris par exemple « avec x > 0 et y ≠ 0 ».',
 			refus: true
+		},
+		{
+			id: 'hypotheses-13',
+			ligne: '.dériver (x^2-1)/(x+1)',
+			attendu: '1\\text{,}\\quad\\text{pour }x \\neq -1',
+			note: 'Choix A (David, 2026-11-29) : la dérivée dit la restriction de f que son écriture a effacée.'
+		},
+		{ id: 'hypotheses-14', ligne: '.dériver (x^2-1)/(x+1) avec x ≠ -1', attendu: '1' },
+		{
+			id: 'hypotheses-15',
+			ligne: '.dériver ln(x)',
+			attendu: '\\frac{1}{x}\\text{,}\\quad\\text{pour }x > 0',
+			note: 'Q-H5 : une seule règle, pas d’exception pour le logarithme (1/x existe pour x < 0, ln non).'
+		},
+		{ id: 'hypotheses-16', ligne: '.dériver ln(x) avec x > 0', attendu: '\\frac{1}{x}' },
+		{
+			id: 'hypotheses-17',
+			ligne: '.dériver ln(2x+1)',
+			attendu: '\\frac{2}{2x+1}\\text{,}\\quad\\text{pour }x > -\\frac{1}{2}'
+		},
+		{
+			id: 'hypotheses-18',
+			ligne: '.dériver x/x avec x > -1',
+			attendu: '0\\text{,}\\quad\\text{pour }x \\neq 0',
+			note: 'L’hypothèse ne garantit pas x ≠ 0 : la mention dit ce qui manque, sans phrase à côté.'
+		},
+		{
+			id: 'hypotheses-19',
+			ligne: '.dériver ln(sin(x)+2)',
+			attendu: '\\frac{\\cos(x)}{\\sin(x)+2}',
+			note: 'Une condition toujours vraie ne se dit pas : sin(x) + 2 > 0 pour tout x (David, 2026-11-29).'
+		},
+		{
+			id: 'hypotheses-20',
+			ligne: '.dériver ln(sin(x)+1)',
+			attendu: '\\frac{\\cos(x)}{\\sin(x)+1}\\text{,}\\quad\\text{pour }\\sin(x)+1 > 0',
+			note: 'La borne est touchée (sin(x) = −1) : la condition reste dite.'
 		}
 	],
 

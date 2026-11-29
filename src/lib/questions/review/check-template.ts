@@ -26,6 +26,7 @@
 
 import type { QuestionTemplate } from '#lib/questions/types.ts';
 import { validateTemplate } from '#lib/questions/validators/template-validator.ts';
+import { dotsCommandReason } from '#lib/questions/validators/dots-command.ts';
 import { questionTemplateSchema } from '#lib/questions/template-schema.ts';
 import { runAllTestSpecs, type TestSpecResult } from '#lib/questions/test-spec-runner.ts';
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
@@ -435,6 +436,9 @@ export function checkTemplate(
 	if (declaresEulerVariable(template)) {
 		reasons.push('variable « e » : réservée à la constante d’Euler, choisir une autre lettre');
 	}
+	// `\dots` : commande inconnue de MathLive, affichée brute à l'élève (chantier dots-ldots)
+	const dotsReason = dotsCommandReason(template);
+	if (dotsReason) reasons.push(dotsReason);
 	if (generation.attempts === 0) reasons.push('aucun tirage effectué');
 	const failedSpecs = specs.filter((spec) => !spec.passed).length;
 	if (failedSpecs > 0) reasons.push(`${failedSpecs} spec(s) rouge(s) sur ${specs.length}`);

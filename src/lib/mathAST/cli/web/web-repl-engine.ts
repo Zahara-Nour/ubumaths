@@ -14,6 +14,7 @@ import type { EvalState } from '../core';
 import type { PipelineOptions } from '../core/pipeline';
 import { createDefaultRegistry } from '../commands';
 import { readTypedLine } from '../core/typed-line';
+import { readCommandArguments } from '../core/variable-argument';
 import { readTyped, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
 import type { ReplExecutionResult, WebFunctionInfo } from './types';
@@ -99,15 +100,19 @@ import { exactValueToShow } from '../../eval/exact-value';
 import { findNodes, mapNode } from '../../transforms';
 import { tidy } from '../../tidy';
 import {
+	conditionsLeft,
 	hypothesisVerdict,
 	readHypotheses,
 	simplifyFurtherNote,
 	splitHypotheses,
+	type Hypotheses,
 	type HypothesesReading,
 	type HypothesisSplit
 } from '../../hypotheses';
 import {
+	answerForConditions,
 	literalKeepingDomain,
+	restrictionSuffix,
 	type UnderCondition
 } from '../../pedagogical-simplify/under-condition';
 
@@ -274,7 +279,7 @@ const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 const ASSIGNMENT_ARROW = /^[a-zA-Z_][a-zA-Z0-9_]*\s*(?:\([^)]*\))?\s*<-/;
 
 /** Les commandes qui lisent `avec` / `dans` comme une hypothèse (étape H). */
-const HYPOTHESIS_COMMANDS: ReadonlySet<string> = new Set(['simplify']);
+const HYPOTHESIS_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'diff']);
 
 /** Les commandes d'écriture : elles montrent l'expression telle que tapée, sans la calculer. */
 const WRITING_COMMANDS: ReadonlySet<string> = new Set([
@@ -285,6 +290,29 @@ const WRITING_COMMANDS: ReadonlySet<string> = new Set([
 	'hash',
 	'normal'
 ]);
+
+/**
+ * `.diff … avec x > 0` : la dérivée sous hypothèse. La restriction effacée que
+ * l'hypothèse garantit n'est plus dite (`.diff ln(x) avec x > 0` → `1/x`) ;
+ * ce qu'elle ne garantit pas le reste (`.diff x/x avec x > -1` → `0, pour
+ * x ≠ 0`), sans phrase à côté : la mention dit déjà ce qui manque.
+ */
+function derivativeUnder(result: ReplExecutionResult, hypotheses: Hypotheses): ReplExecutionResult {
+	const restriction = result.restriction;
+	if (restriction === undefined) return result;
+	const left = conditionsLeft(restriction.conditions, hypotheses);
+	if (left.length === restriction.conditions.length) return result;
+	const { restriction: _said, ...rest } = result;
+	return {
+		...rest,
+		output: result.output.replace(
+			restrictionSuffix(restriction.conditions),
+			restrictionSuffix(left)
+		),
+		answer: answerForConditions(restriction.answer, left),
+		...(left.length > 0 && { restriction: { ...restriction, conditions: left } })
+	};
+}
 
 /**
  * Browser-safe REPL execution engine.
@@ -366,6 +394,7 @@ export class WebReplEngine {
 		}
 		const result = this.executeInput(assumed.split.expression);
 		if (!result.success) return result;
+		if (assumed.command === 'diff') return derivativeUnder(result, assumed.reading.hypotheses);
 		const verdict = hypothesisVerdict(
 			result.underCondition,
 			assumed.reading.hypotheses,
@@ -386,24 +415,42 @@ export class WebReplEngine {
 	 * mot-clé, une commande qui ne la lit pas (`.solve` a son propre `dans`),
 	 * une définition ou une équation.
 	 */
-	private hypothesisOf(
-		line: string
-	): { readonly split: HypothesisSplit; readonly reading: HypothesesReading } | null {
+	private hypothesisOf(line: string): {
+		readonly split: HypothesisSplit;
+		readonly reading: HypothesesReading;
+		/** La commande de la ligne (`diff`), absente pour une expression seule */
+		readonly command?: string;
+	} | null {
 		const split = splitHypotheses(line);
 		if (split === null) return null;
 		let expression = split.expression;
+		let name: string | undefined;
+		let variable: string | null = null;
 		const command = /^\.(\S+)\s*(.*)$/s.exec(expression);
 		if (command !== null) {
-			const name = this.registry.get(command[1].toLowerCase())?.name;
+			name = this.registry.get(command[1].toLowerCase())?.name;
 			if (name === undefined || !HYPOTHESIS_COMMANDS.has(name)) return null;
 			expression = command[2];
+			// `.diff ln(y) ; y dans ]0;+∞[` : la variable tapée n'est pas de l'expression,
+			// et `dans` vaut pour elle
+			const typed = name === 'diff' ? readCommandArguments('diff', expression) : null;
+			if (typed?.ok === true) ({ expression, variable } = typed.args);
 		} else if (expression.includes('=') || ASSIGNMENT_ARROW.test(expression)) {
 			return null;
 		}
 		const read = readTypedLine(expression);
 		const ast = read.ok ? parse(read.text, this.parseOptions()).ast : undefined;
-		const letters = ast === undefined ? new Set<string>() : getVariables(ast);
-		return { split, reading: readHypotheses(split, letters) };
+		const letters =
+			variable !== null
+				? new Set([variable])
+				: ast === undefined
+					? new Set<string>()
+					: getVariables(ast);
+		return {
+			split,
+			reading: readHypotheses(split, letters),
+			...(name !== undefined && { command: name })
+		};
 	}
 
 	/**
@@ -1433,6 +1480,7 @@ export class WebReplEngine {
 			answer?: string;
 			approximateLatex?: string;
 			underCondition?: UnderCondition;
+			restriction?: UnderCondition;
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -1461,7 +1509,8 @@ export class WebReplEngine {
 			...(cmdResult.approximateLatex !== undefined && {
 				approximateLatex: cmdResult.approximateLatex
 			}),
-			...(cmdResult.underCondition !== undefined && { underCondition: cmdResult.underCondition })
+			...(cmdResult.underCondition !== undefined && { underCondition: cmdResult.underCondition }),
+			...(cmdResult.restriction !== undefined && { restriction: cmdResult.restriction })
 		};
 	}
 

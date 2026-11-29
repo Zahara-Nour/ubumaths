@@ -59,6 +59,14 @@ export interface ReplExecutionResult {
 	readonly underCondition?: UnderCondition;
 
 	/**
+	 * `.diff` : la restriction de f que l'écriture de f′ a effacée, et que
+	 * `answer` dit (`.diff ln(x)` : `\dfrac{1}{x}\text{,}\quad\text{pour }x > 0`).
+	 * Ses conditions (celles que l'hypothèse de la ligne ne garantit pas), et la
+	 * dérivée seule. Absente : rien d'effacé, ou l'hypothèse garantit tout.
+	 */
+	readonly restriction?: UnderCondition;
+
+	/**
 	 * L'**écriture décimale** de la réponse d'un calcul, rendue À CÔTÉ de
 	 * `answer` (décisions A et B du lot 2) : au point, en LaTeX comme `answer`
 	 * (unité `\unit{…}`), sans `=` ni `≈` devant (le moins d'un négatif, lui,

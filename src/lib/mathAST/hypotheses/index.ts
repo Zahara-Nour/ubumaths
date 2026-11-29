@@ -191,6 +191,14 @@ export function meetsDomain(hypotheses: Hypotheses, node: MathNode): boolean {
 	return true;
 }
 
+/** Les conditions que l'hypothèse ne garantit pas : celles qui restent à dire. */
+export function conditionsLeft(
+	conditions: readonly TidyCondition[],
+	hypotheses: Hypotheses
+): TidyCondition[] {
+	return conditions.filter((c) => !guarantees(hypotheses, c));
+}
+
 /**
  * Une ligne lue sous hypothèse : la simplification sous condition a lieu si
  * l'hypothèse garantit chacune de ses conditions ; sinon la ligne garde

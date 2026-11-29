@@ -23,7 +23,17 @@ import { toLatex } from '../../latex-generator';
 import { parse } from '../core/pipeline';
 import { differentiate, DifferentiationError } from '../../differentiation';
 import { finalDerivative } from '../../pedagogical-differentiation/final-form';
+import {
+	answerForConditions,
+	erasedRestriction,
+	restrictionSuffix
+} from '../../pedagogical-simplify/under-condition';
 import { variable as variableNode } from '../../factory';
+import { applyFunction } from '../../eval/function-bindings';
+import type { FunctionBindings } from '../../eval/function-bindings';
+import { isFunction } from '../../guards';
+import { mapNode } from '../../transforms';
+import type { MathNode } from '../../types';
 import {
 	anglesAsTyped,
 	radiansInTrigonometry,
@@ -37,6 +47,29 @@ import {
 	readCommandArguments,
 	keywordCommandLabel
 } from '../core/variable-argument';
+
+// =============================================================================
+// Fonctions
+// =============================================================================
+
+/** Les appels aux fonctions définies remplacés par leur formule, définitions imbriquées comprises. */
+function unfolded(node: MathNode, functions: FunctionBindings | undefined): MathNode {
+	if (functions === undefined) return node;
+	let current = node;
+	// Borné : une définition qui se cite elle-même ne boucle pas
+	for (let pass = 0; pass < 8; pass++) {
+		let changed = false;
+		const next = mapNode(current, (n) => {
+			const applied = isFunction(n) ? applyFunction(n, functions) : null;
+			if (applied === null) return n;
+			changed = true;
+			return applied;
+		});
+		if (!changed) return current;
+		current = next;
+	}
+	return current;
+}
 
 // =============================================================================
 // Diff Command
@@ -178,9 +211,20 @@ export class DiffCommand extends BaseCommand {
 			const exprCustom = toCustom(parseResult.ast);
 			const derivCustom = toCustom(derivative);
 			const derivLatex = toLatex(derivative);
+			// La restriction de f que cette écriture a effacée se dit avec la réponse
+			// (`x/x` → `0, pour x ≠ 0` ; `ln(x)` → `1/x, pour x > 0` — choix A et Q-H5,
+			// David, 2026-11-29) ; `avec` / `dans` l'ôtent (`WebReplEngine`)
+			// Une fonction définie (`.def f(x) = ln(x)`, `.diff f(x)`) : c'est le domaine de
+			// sa formule qui compte, pas celui de l'appel `f(x)` (revue de la PR H-b)
+			const restriction = erasedRestriction(unfolded(f, functions), derivative);
+			const restrictionText =
+				restriction === undefined ? '' : restrictionSuffix(restriction.conditions);
 
 			const output = [
-				colors.bold(`d/d${variableLabel}(${exprCustom})`) + ' = ' + colors.cyan(derivCustom),
+				colors.bold(`d/d${variableLabel}(${exprCustom})`) +
+					' = ' +
+					colors.cyan(derivCustom) +
+					restrictionText,
 				colors.dim('LaTeX:') + ' ' + derivLatex,
 				...(hint === null ? [] : [hint])
 			].join('\n');
@@ -189,7 +233,11 @@ export class DiffCommand extends BaseCommand {
 				success: true,
 				output,
 				ast: derivative,
-				answer: derivLatex
+				answer:
+					restriction === undefined
+						? derivLatex
+						: answerForConditions(derivLatex, restriction.conditions),
+				...(restriction !== undefined && { restriction })
 			};
 		} catch (err) {
 			if (err instanceof DifferentiationError && err.studentMessage !== undefined) {

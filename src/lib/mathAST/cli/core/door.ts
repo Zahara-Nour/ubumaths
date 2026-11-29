@@ -107,6 +107,12 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 				answer: decimalCommaLatex(result.underCondition.answer)
 			}
 		}),
+		...(result.restriction !== undefined && {
+			restriction: {
+				...result.restriction,
+				answer: decimalCommaLatex(result.restriction.answer)
+			}
+		}),
 		...(result.error !== undefined && {
 			error: { ...result.error, message: decimalCommaProse(result.error.message) }
 		})

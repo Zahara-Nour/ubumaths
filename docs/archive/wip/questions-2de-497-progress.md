@@ -5,14 +5,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR ouverte._
+_Mis à jour le 2026-11-29 : **chantier clos**, journal archivé._
 
-- **État** : migration `20261129181251_questions_2de_497_rangement_tags` (niveau `2` + tag 2-497 sur
-  `78dcb478`) dans la PR.
-- **Prochaine action** : merge, puis `db:migrate` par David, vérification en prod, versement dans `2de.md`
-  (déjà écrit dans la PR), journal archivé.
-- **En attente de David** : `db:migrate` après le merge.
-- **Pièges en cours** : aucun. **Worktree / branche** : `ubumaths-wt-questions-2de-497` · `feat/questions-2de-497`.
+- **État** : #3412 mergée, `db:migrate` lancé par David ; vérifié en prod : `78dcb478` a `grades` {6, 2}, points
+  6-186 et 2-497, `updated_at` inchangé. Versement : `docs/systeme/programmes/bornes/lycee/2de.md` § Couverture.
+- **Prochaine action** : aucune. **En attente de David** : rien. **Worktree / branche** : aucun.
 
 ## 1. Décision (2026-11-29)
 

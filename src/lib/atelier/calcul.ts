@@ -194,6 +194,7 @@ import { factorSteps } from './factor-steps';
 import { writtenKeepingDomain } from '#lib/mathAST/pedagogical-simplify/keep-domain.ts';
 import { guardedAnswer, literalGuarded, type DomainFacts } from './domain-guard';
 import {
+	conditionsLeft,
 	hypothesisVerdict,
 	readHypotheses,
 	simplifyFurtherNote,
@@ -202,6 +203,11 @@ import {
 	type HypothesesReading,
 	type HypothesisSplit
 } from '#lib/mathAST/hypotheses/index.ts';
+import {
+	answerForConditions,
+	restrictionSuffix,
+	type UnderCondition
+} from '#lib/mathAST/pedagogical-simplify/under-condition.ts';
 import type { DomainMode } from './domain-mode';
 import { expandExpression, type ExpandMode } from './expand';
 import { integrateRefusalSteps, integrateSteps } from './integrate-steps';
@@ -356,6 +362,11 @@ export type CalcResult =
 			readonly note?: string;
 			/** Les solutions de `.résoudre` en valeurs approchées */
 			readonly alternative?: Alternative;
+			/**
+			 * `.dériver` : la restriction de f que l'écriture de f′ a effacée, dite
+			 * dans `latex` (« , pour x > 0 ») — ce que `avec` / `dans` peuvent ôter
+			 */
+			readonly restriction?: UnderCondition;
 	  }
 	| {
 			readonly kind: 'refus';
@@ -2630,6 +2641,8 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 						: derived.answer,
 				steps: derived.steps,
 				...summaryField(derived),
+				...(result.success &&
+					result.restriction !== undefined && { restriction: result.restriction }),
 				...notes
 			};
 		}
@@ -2640,6 +2653,7 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 				input,
 				output: rendered.text,
 				latex: answerShown(result.answer),
+				...(result.restriction !== undefined && { restriction: result.restriction }),
 				...notes
 			};
 		}
@@ -3076,7 +3090,9 @@ export function runInput(
 	const assumed =
 		split === null || !split.reading.ok
 			? computed
-			: withHypotheses(computed, text, split.reading.hypotheses, split.split.written);
+			: split.command === 'diff'
+				? derivativeUnder(computed, text, split.reading.hypotheses)
+				: withHypotheses(computed, text, split.reading.hypotheses, split.split.written);
 	return resultWithDegreeSign(
 		resultWithDecimalComma(
 			measureLine(
@@ -3093,7 +3109,7 @@ export function runInput(
 }
 
 /** Les commandes qui lisent `avec` / `dans` comme une hypothèse (§ 3). */
-const HYPOTHESIS_COMMANDS = new Set(['simplify', 'factor', 'expand']);
+const HYPOTHESIS_COMMANDS = new Set(['simplify', 'factor', 'expand', 'diff']);
 
 /**
  * L'hypothèse d'une ligne, lue ; `null` si la ligne n'en porte pas : pas de
@@ -3103,21 +3119,54 @@ const HYPOTHESIS_COMMANDS = new Set(['simplify', 'factor', 'expand']);
 function hypothesisOf(
 	session: CalcSession,
 	text: string
-): { readonly split: HypothesisSplit; readonly reading: HypothesesReading } | null {
+): {
+	readonly split: HypothesisSplit;
+	readonly reading: HypothesesReading;
+	/** La commande de la ligne (`diff`), absente pour une expression seule */
+	readonly command?: string;
+} | null {
 	const split = splitHypotheses(text);
 	if (split === null) return null;
 	const command = /^\.(\S+)\s*(.*)$/s.exec(split.expression);
 	let expression = split.expression;
+	let name: string | undefined;
+	let variable: string | null = null;
 	if (command !== null) {
-		const name = catalogCommandOf(session.engine, command[1])?.name ?? command[1];
+		name = catalogCommandOf(session.engine, command[1])?.name ?? command[1];
 		if (!HYPOTHESIS_COMMANDS.has(name)) return null;
 		expression = command[2];
+		// `.dériver ln(t) pour t dans ]0;+∞[` : `dans` vaut pour la variable tapée
+		const typed = name === 'diff' ? readCommandArguments('diff', expression) : null;
+		if (typed?.ok === true) ({ expression, variable } = typed.args);
 	} else if (expression.includes('=')) {
 		return null;
 	}
 	const ast = astOf(expression, 'text', session.atelier.functionNames);
-	const letters = ast === null ? new Set<string>() : getVariables(ast);
-	return { split, reading: readHypotheses(split, letters) };
+	const letters =
+		variable !== null ? new Set([variable]) : ast === null ? new Set<string>() : getVariables(ast);
+	return {
+		split,
+		reading: readHypotheses(split, letters),
+		...(name !== undefined && { command: name })
+	};
+}
+
+/**
+ * `.dériver … avec x > 0` : la restriction effacée que l'hypothèse garantit
+ * n'est plus dite ; le reste l'est encore, sans phrase à côté (le même calcul
+ * que le registre, `conditionsLeft`). La saisie reste écrite avec son hypothèse.
+ */
+function derivativeUnder(result: CalcResult, typed: string, hypotheses: Hypotheses): CalcResult {
+	if (result.kind !== 'commande') return result;
+	const { restriction, ...rest } = { ...result, input: typed };
+	if (restriction === undefined) return rest;
+	const left = conditionsLeft(restriction.conditions, hypotheses);
+	return {
+		...rest,
+		output: rest.output.replace(restrictionSuffix(restriction.conditions), restrictionSuffix(left)),
+		latex: answerShown(answerForConditions(restriction.answer, left)),
+		...(left.length > 0 && { restriction: { ...restriction, conditions: left } })
+	};
 }
 
 /**
