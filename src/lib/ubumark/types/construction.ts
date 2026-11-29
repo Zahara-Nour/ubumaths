@@ -32,6 +32,8 @@ export const CONSTRUCTION_TOOLS = [
 	'report',
 	'rapporteur',
 	'regle',
+	// Outil n° 82 (chantier `outil-colorier-region`) : un toucher colore la zone fermée qui l'entoure
+	'colorier',
 	// Outil n° 86 : poser les noms des sommets, poser les codes (traits, angle droit)
 	'noms',
 	'codes'
@@ -227,6 +229,7 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'segment_par',
 	'arc',
 	'segment_somme',
+	'colorier',
 	'codes'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
@@ -549,6 +552,37 @@ export interface SegmentThroughCheck {
 }
 
 /**
+ * Région à colorier (outil n° 82, chantier `outil-colorier-region`, phase 0 validée
+ * par David le 2026-11-29) : `colorier disque(O, rayon=3 cm)`, ou la partie commune
+ * d'un disque et d'un polygone de la figure, `colorier disque(P, rayon=4 cm) dans
+ * polygone(A, B, C, D)` (la chèvre dans son enclos). L'élève trace le cercle au
+ * compas (jugé comme `cercle(O, rayon=…)`), puis colorie au pot de peinture.
+ */
+export interface RegionCheck {
+	kind: 'colorier';
+	/** Le cercle du disque, jugé par `judgeCircles` : nom interne, jamais affiché */
+	disc: CircleCheck;
+	/**
+	 * Couronne (`sauf disque(O, rayon=2 cm)`, demandée par David le 2026-11-29) : le petit
+	 * disque retiré, même centre, rayon plus petit, même façon de donner le rayon
+	 */
+	hole?: CircleCheck;
+	/** Sommets du polygone (`dans polygone(…)`), tracé dans la figure ; absent : le disque seul */
+	within?: string[];
+	line: number;
+}
+
+/** Nom interne du cercle d'une région (pas un nom de point : jamais écrit par l'auteur) */
+export const REGION_DISC_NAME = '__disque';
+/** Nom interne du petit cercle d'une couronne */
+export const REGION_HOLE_NAME = '__trou';
+
+/** Les cercles à tracer d'une région : le disque, puis le petit disque d'une couronne */
+export function regionCircles(check: RegionCheck): CircleCheck[] {
+	return check.hole ? [check.disc, check.hole] : [check.disc];
+}
+
+/**
  * `arc(A, O, B)` (outil n° 84, chantier `outil-compas-arcs`, phase 0 validée par David le
  * 2026-11-29) : l'élève trace au compas l'arc de centre O, de A à B dans le sens
  * trigonométrique (la convention de `arc(A, O, B)` du langage des figures). `points` : A,
@@ -619,6 +653,7 @@ export function codesText(check: Pick<CodesCheck, 'equal' | 'rightAngles'>): str
 }
 
 export type ConstructionCheck =
+	| RegionCheck
 	| DroiteParCheck
 	| CodesCheck
 	| ArcCheck
@@ -656,8 +691,15 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	arc: 'compas',
 	// Le segment est exigé aussi (cohérence du parseur) ; le Report est l'outil de départ
 	segment_somme: 'report',
+	colorier: 'colorier',
 	codes: 'codes'
 };
+
+/** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */
+export function regionTools(check: RegionCheck): ConstructionTool[] {
+	const centered = centeredCircleOf(check.disc.expression);
+	return [...(centered ? centeredCircleTools(centered) : (['compas'] as const)), 'colorier'];
+}
 
 /**
  * Figure composée (outil n° 45, chantier `outil-equerre-uni`, phase 0 validée par

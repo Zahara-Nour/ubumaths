@@ -78,6 +78,7 @@ describe('construction — lecture du bloc', () => {
 				c.kind === 'cercle' ||
 				c.kind === 'segment' ||
 				c.kind === 'segment_somme' ||
+				c.kind === 'colorier' ||
 				c.kind === 'codes'
 					? null
 					: c.points
@@ -118,7 +119,7 @@ describe('construction — erreurs situées', () => {
 				block('fenetre: 0 ; 10 ; 0 ; 6', 'outils: crayon', 'verifier: droite_par A ; B', '---')
 			)
 		).toContain(
-			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle, noms, codes)'
+			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle, colorier, noms, codes)'
 		);
 	});
 
@@ -126,7 +127,7 @@ describe('construction — erreurs situées', () => {
 		expect(
 			messages(block('fenetre: 0 ; 10 ; 0 ; 6', 'verifier: cercle_par A ; B', '---'))
 		).toContain(
-			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc, codes)'
+			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc, colorier, codes)'
 		);
 	});
 
