@@ -120,3 +120,16 @@ degré`, `"point": null` (forme acceptée par `lireRangement`).
 - `security-auditor` (Opus) : aucun finding bloquant, ni élevé, ni moyen ; personne ne gagne ni ne perd
   d'accès. Deux faibles : vérifier après `db:migrate` que le trigger `updated_at` est réactivé
   (`tgenabled = 'O'`) ; la migration de contenu tolère un modèle absent (les 12 existent en prod).
+
+### CI rouge et variation retirée (2026-11-29, décision de David : « je te suis »)
+
+- `student-answer-safety.render.test.ts` rouge sur #3376 : la case « résolution » (834c734f v6, la 1ʳᵉ en
+  prod) a ses lignes séparées par `\\` dans la valeur de la case ; `blankViews` (`expected-result.ts`)
+  passe toute la valeur à `neutralizeStudentLatex`, qui retire `\\` hors matrice → le corrigé affiche
+  `2x=4\\x=2` en « 2x = 4 = 2 ». Le jugement n'est pas touché, seul l'affichage.
+- Option (a) suivie : v6 retirée du lot (mise de côté, specs comprises, dans
+  `docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`) ; correctif de l'affichage
+  (ligne par ligne, chaque ligne neutralisée) dans une PR à part, avec `code-reviewer` + `security-auditor`,
+  puis v6 rajoutée.
+- Migration de contenu régénérée : `20261129151928_…_publies_contenu.sql` (35 variations, 834c734f +3) ;
+  rouge sans son corps (5), verte avec ; test de sécurité vert (54).
