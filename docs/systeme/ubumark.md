@@ -1872,6 +1872,13 @@ Même nœud `espace`, genre `solide`, lu par `parser/solide-parser.ts` (`SolideS
 `marks`, `cotes`, `hidden`, `section`, `points`, `vectors`, `task`). `forme:` (obligatoire) : `cube a`, `pave l p h`, `prisme triangle b h L`
 (isocèle), `prisme triangle-rectangle a b L` (base = face de devant, vraie grandeur), `pyramide carree a h`,
 `pyramide rectangle l p h`, `pyramide triangle a h` (équilatérale), `cylindre r h`, `cone r h`, `boule r` ;
+prisme et pyramide à base **régulière de 5 à 8 côtés** (outil n° 100, lot `solides-plus`, `solide-bases-polygones.test.ts`) : `prisme pentagone a L`
+(ou `hexagone`, `heptagone`, `octogone` : `SOLIDE_POLYGON_SIDES`), `pyramide hexagone a h` ; `pose: debout | couche` (prisme seulement) :
+le prisme triangulaire est couché par défaut (rien n'a changé en prod), celui de 5 à 8 côtés debout ; la pose est rangée dans la forme
+(`prisme-hexagone-couche`, `prisme-triangle-debout`), si bien que `solideTopology` et `polyhedronVertices` n'ont rien d'autre à lire.
+Prisme à n côtés : une base (0 … n−1, premier côté devant ou au sol), puis l'autre dans le même sens ; prisme triangulaire debout : B
+devant, AC au fond (comme le tétraèdre : avec le côté de base devant, le sommet du fond tombait sur l'arête de droite), cotes sur la base
+du haut ; cote de la hauteur d'un prisme debout contre son arête verticale la plus à gauche ;
 nombres > 0, virgule ou point, au plus 1000 et 3 décimales, rapport ≤ 10 (`SOLIDE_MAX_RATIO`) ; cône : hauteur > 0,5 × rayon (`SOLIDE_FLAT_CONE`, sinon le sommet tombe dans l’ellipse). Les dimensions sont des **proportions** : le
 dessin est ramené à `SOLIDE_SIZE` = 4 cm sur son plus grand côté. `sommets:` : un nom par sommet (majuscule,
 puis `'` ou un nombre ; `-` sans nom) dans l'ordre de `solideTopology` — cube, pavé ABCD en **bas** (A devant

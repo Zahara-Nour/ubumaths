@@ -1,19 +1,19 @@
 ---
 title: Lot d'outils solides-plus (outils 100 et 107)
 date: 2026-11-29
-status: phase 0 de l'outil 100 posée, en attente de David
+status: outil 100 codé, PR à ouvrir
 ---
 
 # Lot `solides-plus` — outils 100, puis 107
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, ouverture du chantier._
+_Mis à jour le 2026-11-29, outil 100 codé (PR à ouvrir)._
 
-- **État** : phase 0 de l'outil 100 écrite ci-dessous, rien codé.
-- **Prochaine action** : réponse de David aux questions Q1 à Q4, puis tests rouges dans `solide-parser` et `espace-solides`.
-- **En attente de David** : Q1 à Q4 de l'outil 100.
-- **Pièges en cours** : aucun.
+- **État** : outil 100 codé, tests verts, rendu vu à l'écran ; revue en cours, PR pas encore ouverte.
+- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur le diff de la branche si son rapport est perdu, corriger, `pnpm types:cliquet`, PR de l'outil 100 (`Doc-inchangée:` inutile : `ubumark.md` à jour), `pnpm pr:merger`, puis phase 0 de l'outil 107. Serveur de dev sur 5176 à arrêter.
+- **En attente de David** : rien.
+- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`).
 - **Worktree / branche** : `../ubumaths-wt-outil-solides-plus` · `feat/outil-solides-plus`.
 
 ## Outil 100 — prisme et pyramide à base de 5 à 8 côtés, prisme couché
@@ -67,6 +67,21 @@ dessus` ou `face devant` selon la pose, `arete AB`, `I milieu AB`, `O centre ABC
   prisme triangulaire reste couché sans `pose:` (rien ne change en prod) et prend `pose: debout`
   en plus. D'accord ?
 - **Q4** : un prisme à base carrée (`prisme carre`) n'entre pas : c'est le pavé. D'accord ?
+
+### Décisions de David (2026-11-29)
+
+Q1 à Q4 validées telles que recommandées : bases régulières seulement ; clé à part `pose: debout | couche` ; sans `pose:`, prisme de
+5 à 8 côtés debout, prisme triangulaire couché comme avant (et `pose: debout` en plus) ; pas de `prisme carre` (le pavé).
+
+### Fait
+
+- Formes `prisme-<base>`, `prisme-<base>-couche`, `pyramide-<base>` (5 à 8 côtés), `prisme-triangle-debout`,
+  `prisme-triangle-rectangle-debout` : la pose est rangée dans la forme, pour que tous les appels à `polyhedronVertices` et
+  `solideTopology` restent justes sans paramètre de plus.
+- Rendu vu à l'écran (page d'aide `/aide-ecriture/blocs/solide`, WebKit) : trois corrections de cotes après les captures. Hauteur du
+  prisme debout contre l'arête verticale la plus à gauche ; prisme triangulaire debout tourné comme le tétraèdre (sommet devant), cotes
+  sur la base du haut, hauteur du triangle en renvoi ; triangle rectangle debout : côté du fond coté sur la base du haut.
+- Tests : `solide-bases-polygones.test.ts` (41), quatre formes de plus dans `solide-bord-en-butee.test.ts`.
 
 ## Outil 107 — assemblage de solides
 
