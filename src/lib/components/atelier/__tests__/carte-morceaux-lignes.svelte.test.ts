@@ -92,7 +92,6 @@ describe('au repos : un morceau par ligne', () => {
 		await userEvent.click(linesOf(card)!);
 		await vi.waitFor(() => expect(document.activeElement).toBe(field));
 		field.executeCommand('selectAll');
-		// « sinon » tapé au vrai clavier devient `\sin on`, refusé : défaut à part, noté au journal
 		await userEvent.keyboard('x pour x<0, x^2 pour x>0');
 		await userEvent.keyboard('{Enter}');
 		field.blur();
