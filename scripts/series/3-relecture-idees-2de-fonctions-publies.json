@@ -1,0 +1,20 @@
+{
+	"id": "dec073a7-d2bf-4cb1-a73e-854aeb06f05e",
+	"title": "Relecture — idées Fonctions de Seconde, 2 modèle(s) publié(s) de 3e complété(s)",
+	"grade": "3",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 3e auxquels le chantier idees-2de-fonctions a ajouté des variations (à la fin du modèle).",
+	"items": [
+		{
+			"modele": "Lire les coefficients d'une fonction affine sur son expression",
+			"templateId": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Représenter graphiquement une fonction affine",
+			"templateId": "b213f446-242b-4177-851a-2c50978a9f5f",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}
