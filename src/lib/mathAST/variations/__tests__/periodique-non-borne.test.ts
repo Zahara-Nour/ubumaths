@@ -691,9 +691,13 @@ function forbiddenBetween(study: Domain, a: number, b: number): boolean {
 		);
 	}
 	if (study.kind === 'periodic_exclusion') {
-		const base = endpointToNumber(study.basePoint);
 		const period = endpointToNumber(study.period);
-		return Math.floor((b - base) / period) >= Math.ceil((a - base) / period);
+		return (
+			study.basePoints.some((basePoint) => {
+				const base = endpointToNumber(basePoint);
+				return Math.floor((b - base) / period) >= Math.ceil((a - base) / period);
+			}) || study.isolatedPoints.some((p) => inside(p))
+		);
 	}
 	return false;
 }

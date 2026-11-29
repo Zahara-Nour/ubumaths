@@ -218,42 +218,36 @@ function formatMathNode(node: import('../types').MathNode): string {
 	return formatEndpointValue(node);
 }
 
+/** Les membres `base + k·period` de chaque famille (`k·π` quand la base est 0). */
+function periodicMembers(pe: PeriodicExclusion): string[] {
+	const periodStr = formatMathNode(pe.period);
+	return pe.basePoints.map((basePoint) => {
+		// Check if base is 0
+		const isZeroBase = basePoint.type === 'number' && basePoint.value === '0';
+		return isZeroBase ? `k·${periodStr}` : `${formatMathNode(basePoint)} + k·${periodStr}`;
+	});
+}
+
 /**
  * Format a periodic exclusion as interval notation.
- * Example: "ℝ \ {π/2 + kπ : k ∈ ℤ}"
+ * Example: "ℝ \ {π/2 + kπ : k ∈ ℤ}" ; plusieurs bases et des points isolés
+ * (ADR 0047) : "ℝ \ ({k·π ; π/4 + k·π : k ∈ ℤ} ∪ {1})".
  */
 function formatPeriodicExclusionInterval(pe: PeriodicExclusion): string {
-	const baseStr = formatMathNode(pe.basePoint);
-	const periodStr = formatMathNode(pe.period);
-
-	// Check if base is 0
-	const isZeroBase = pe.basePoint.type === 'number' && pe.basePoint.value === '0';
-
-	if (isZeroBase) {
-		// ℝ \ {kπ : k ∈ ℤ}
-		return `ℝ \\ {k·${periodStr} : k ∈ ℤ}`;
-	}
-
 	// ℝ \ {base + k·period : k ∈ ℤ}
-	return `ℝ \\ {${baseStr} + k·${periodStr} : k ∈ ℤ}`;
+	const families = `{${periodicMembers(pe).join(' ; ')} : k ∈ ℤ}`;
+	if (pe.isolatedPoints.length === 0) return `ℝ \\ ${families}`;
+	const isolated = `{${pe.isolatedPoints.map(formatMathNode).join(' ; ')}}`;
+	return `ℝ \\ (${families} ∪ ${isolated})`;
 }
 
 /**
  * Format a periodic exclusion as condition notation.
- * Example: "x ≠ π/2 + kπ, k ∈ ℤ"
+ * Example: "x ≠ π/2 + kπ, k ∈ ℤ" ; plusieurs bases et des points isolés :
+ * "x ≠ k·π, x ≠ π/4 + k·π, x ≠ 1, k ∈ ℤ".
  */
 function formatPeriodicExclusionCondition(pe: PeriodicExclusion, variable: string): string {
-	const baseStr = formatMathNode(pe.basePoint);
-	const periodStr = formatMathNode(pe.period);
-
-	// Check if base is 0
-	const isZeroBase = pe.basePoint.type === 'number' && pe.basePoint.value === '0';
-
-	if (isZeroBase) {
-		// x ≠ kπ, k ∈ ℤ
-		return `${variable} ≠ k·${periodStr}, k ∈ ℤ`;
-	}
-
 	// x ≠ base + kπ, k ∈ ℤ
-	return `${variable} ≠ ${baseStr} + k·${periodStr}, k ∈ ℤ`;
+	const members = [...periodicMembers(pe), ...pe.isolatedPoints.map(formatMathNode)];
+	return `${members.map((m) => `${variable} ≠ ${m}`).join(', ')}, k ∈ ℤ`;
 }

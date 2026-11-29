@@ -140,6 +140,12 @@ export interface PeriodicSolutionFamily {
 
 	/** Numeric approximation of the period */
 	readonly periodNumeric: number;
+
+	/**
+	 * Solutions isolées, hors de la famille (`(x − 1) cos x = 0` : x = 1 à
+	 * côté des π/2 + kπ, ADR 0047). Absent ou vide : aucune.
+	 */
+	readonly isolatedSolutions?: readonly Solution[];
 }
 
 /**

@@ -116,10 +116,12 @@ export function domainToNumSet(domain: Domain): NumSet | null {
 				periodic: null
 			};
 		case 'periodic_exclusion':
+			// Une seule famille sans point isolé : le harnais ne lit pas plus (ADR 0047)
+			if (domain.basePoints.length !== 1 || domain.isolatedPoints.length > 0) return null;
 			return {
 				intervals: [{ lo: -Infinity, loClosed: false, hi: Infinity, hiClosed: false }],
 				excluded: [],
-				periodic: { base: nodeValue(domain.basePoint), period: nodeValue(domain.period) }
+				periodic: { base: nodeValue(domain.basePoints[0]), period: nodeValue(domain.period) }
 			};
 		default:
 			return null;
@@ -261,7 +263,7 @@ function inexactBounds(domain: Domain, entry: DomainEntry): string[] {
 		for (const i of domain.intervals) nodes.push(i.lower.value, i.upper.value);
 		for (const p of domain.excludedPoints ?? []) nodes.push(p.value);
 	} else if (domain.kind === 'periodic_exclusion') {
-		nodes.push(domain.basePoint, domain.period);
+		nodes.push(...domain.basePoints, domain.period, ...domain.isolatedPoints);
 	}
 	return nodes
 		.flatMap((n) => findNodes(n, (m) => m.type === 'number' && m.value.includes('.')))
