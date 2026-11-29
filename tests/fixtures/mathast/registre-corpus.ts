@@ -943,6 +943,18 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			ligne: '.dériver x/x avec x > -1',
 			attendu: '0\\text{,}\\quad\\text{pour }x \\neq 0',
 			note: 'L’hypothèse ne garantit pas x ≠ 0 : la mention dit ce qui manque, sans phrase à côté.'
+		},
+		{
+			id: 'hypotheses-19',
+			ligne: '.dériver ln(sin(x)+2)',
+			attendu: '\\frac{\\cos(x)}{\\sin(x)+2}',
+			note: 'Une condition toujours vraie ne se dit pas : sin(x) + 2 > 0 pour tout x (David, 2026-11-29).'
+		},
+		{
+			id: 'hypotheses-20',
+			ligne: '.dériver ln(sin(x)+1)',
+			attendu: '\\frac{\\cos(x)}{\\sin(x)+1}\\text{,}\\quad\\text{pour }\\sin(x)+1 > 0',
+			note: 'La borne est touchée (sin(x) = −1) : la condition reste dite.'
 		}
 	],
 

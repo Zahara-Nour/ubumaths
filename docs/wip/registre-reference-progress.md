@@ -1,24 +1,22 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR H-b mergée (#3422), PR « condition toujours vraie » à faire, puis Q1 (étape 3)
+status: PR « condition toujours vraie » mergée (#3428), prochaine : Q1 (étape 3)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3422._
+_Mis à jour le 2026-11-29, après #3428._
 
-- **État** : #3360, #3364, #3380, #3394, #3415 et #3422 mergées. #3422 (PR H-b) : `.dériver` dit
-  la restriction de f que f′ n'écrit plus (`1/x, pour x > 0`) et lit `avec` / `dans` ; lignes 13 à
-  18 du corpus justes, registre et Atelier. L'étape H (hypothèses) est faite.
-- **Prochaine action** : petite PR « condition toujours vraie » (validée par David, § PR H-b,
-  Réponses) — apprendre au moteur que sin et cos restent entre −1 et 1, pour que `sin(x) + 2 > 0`
-  ne soit plus une condition (`.dériver ln(sin(x)+2)` dit aujourd'hui « pour sin(x) + 2 > 0 » ;
-  `.simplifier` a le même défaut). Chercher d'abord où `domainConditions` écarte `x² + 1 > 0`
-  (`tidy/sign.ts`, `isPositive`). Tests rouges d'abord, revue Opus (moteur). Puis Q1 (étape 3).
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422 et #3428 mergées. #3428 (« condition
+  toujours vraie ») : le moteur lit les bornes exactes de sin et cos (`tidy/bounds.ts`),
+  `.dériver ln(sin(x)+2)` ne dit plus « pour sin(x) + 2 > 0 », `(sin(x)+2)/(sin(x)+2) → 1`.
+  Lignes 19 et 20 du corpus des hypothèses.
+- **Prochaine action** : Q1 (étape 3), puis `pnpm math` (étape 4). Relire dans le journal ce que
+  Q1 demande avant de commencer (phase 0 si rien n'est tranché).
 - **En attente de David** : rien.
-- **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie → Q1 (3)
-  → `pnpm math` (4).
+- **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
+  (faite) → Q1 (3) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
   (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
   effet sur `.dériver` : ne rien dire ; carte `f′` : pas maintenant, écart D46). `√(x²) avec
@@ -27,12 +25,11 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
 'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ; `signes-06` ; `.résoudre` : S.
 - **Non tranché** : étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine`.
 - **Pièges** : avant de pousser, lancer TOUTE la suite serveur (`pnpm test:server src tests`,
-  ~5 min) : l'oracle `differentiation/__tests__/oracle/` relit la réponse affichée et a rougi la
-  CI de #3422 ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint
-  refuse un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus
-  compare la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais
-  `pnpm math`.
-- **Worktree / branche** : aucun (retirés après #3422) ; à créer pour la prochaine PR.
+  ~3 min) ; machine chargée → des tests de `scripts/__tests__` dépassent leurs 5 s, les rejouer
+  seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
+  un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
+  la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
+- **Worktree / branche** : aucun (retirés après #3428) ; à créer pour la prochaine PR.
 
 ---
 
@@ -1474,3 +1471,38 @@ autres variables, porte à virgule) ; registre et Atelier identiques.
 
 **CI de #3422** : premier passage rouge (`derivatives-oracle.test.ts` relisait « , pour x > 0 »),
 corrigé dans le test (`derivativeAlone`) ; suite serveur entière verte en local (72 809 tests).
+
+## PR « condition toujours vraie » — sin et cos bornés (2026-11-29)
+
+Réponse 1 de David à la PR H-b. Aucune question nouvelle.
+
+- **Où** : `tidy/sign.ts` (`isPositive`, `isNonNegative`, `cannotVanish`) demande, quand la
+  structure ne conclut pas, les bornes de `tidy/bounds.ts` (`exactBounds`) : sin et cos dans
+  [−1 ; 1], sommes, différences, produits, quotients à dénominateur de signe strict, puissances
+  entières de 1 à 16, `abs`, `\sin^2`. Calcul en **rationnels exacts**.
+- **Effets** : `.dériver ln(sin(x)+2)` → dérivée seule ; `.simplifier (sin(x)+2)/(sin(x)+2)` → 1,
+  `(cos(x)−3)/(cos(x)−3)` → 1, `ln(sin(x)+2) − ln(sin(x)+2)` → 0, `√(1+cos(x)) − √(1+cos(x))` → 0,
+  sans note ni bouton ; registre et Atelier.
+- **Reste dit** : borne touchée (`sin(x) + 1 > 0`, `cos(x) − 1 ≠ 0`), paramètre hors du sinus
+  (`a·sin(x) + 2`, `sin(x) + a`), plusieurs lettres (`sin(x) + y`).
+- **Limite assumée** : une constante qui n'est pas un rationnel (`sin(x) + π`, `sin(x) + √2`)
+  ne prouve rien, la condition reste dite (prudence ; pas de cas réel d'élève relevé).
+- **Corpus** : `hypotheses-19` (`.dériver ln(sin(x)+2)`), `hypotheses-20` (`ln(sin(x)+1)`, la
+  condition reste).
+- **Tests** : `tidy/__tests__/tidy-bornes-sin-cos.test.ts`,
+  `cli/web/__tests__/condition-toujours-vraie.test.ts` (rouges avant : 23 échecs), vérif à l'écran
+  `e2e/verifs/atelier-deriver-restriction.spec.ts` (3 tests verts, capture regardée : la dérivée
+  seule, sans « pour »).
+- **Doc** : `docs/systeme/mathast/tidy-spec.md` (S3).
+
+### Revue (`code-reviewer` Opus, 2026-11-29)
+
+- **Corrigé** : la première version réutilisait `structuralBounds` (`limits/bounded.ts`, en
+  flottants) ; `√(sin(x) + 1 − 10⁻²⁰)` était lu « défini partout » (`1 − 1e-20 === 1`). D'où
+  `tidy/bounds.ts` en rationnels exacts ; les trois entrées de la revue sont dans les tests.
+- **Sondé sans défaut** : plusieurs variables, paramètres, `i`, `∞`, `arcsin`, `1/sin(x)`,
+  puissances négatives et fractionnaires, `tan`, `sin(x)/x`, appelants (`collect.ts`,
+  `conditions.ts`, `final-form.ts`), pas de cycle d'import.
+- **Laissé** : `tidy` et `tidyWithConditions` ne s'accordent pas toujours sur des cas à 10⁻²⁰
+  (antérieur, aucune sortie fausse) ; pas de cache des bornes par nœud (19 ms sur une somme de
+  14 sinus).

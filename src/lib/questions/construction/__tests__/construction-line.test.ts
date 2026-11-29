@@ -139,9 +139,8 @@ describe('vérification droite : lecture de l’en-tête', () => {
 	});
 
 	it('refuse de mêler une droite à d’autres vérifications', () => {
-		const source = figure(['droite m = mediatrice(A, B)', 'point I = milieu(A, B)'], AB_BODY, [
-			'outils: droite, equerre, compas, point'
-		]);
+		// Avec un point, un segment, un cercle : une figure composée (outil n° 99) ; une mesure, non
+		const source = figure(['droite m = mediatrice(A, B)', 'mesure AB'], AB_BODY);
 		expect(readConstructionHeader(source).errors[0]?.message).toMatch(/droite .* ne se mêle pas/);
 	});
 
