@@ -301,7 +301,7 @@ describe('Q3 : les commandes d’étude sont refusées clairement', () => {
 		['.résoudre f(x) = 4', 'résoudre'],
 		['.variations f', 'variations'],
 		['.dériver f', 'dériver'],
-		['.tabuler f', 'tabuler'],
+		// `.tabuler f` se tabule depuis le chantier morceaux-etude (PR 1, `morceaux-tabuler.test.ts`)
 		['.valeurs f', 'valeurs']
 	])('%s', (line, command) => {
 		const d = desk(TWO_PIECES);

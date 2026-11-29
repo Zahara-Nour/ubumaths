@@ -83,11 +83,16 @@ function criticalPoints(domain: Domain): (number | null)[] {
 		case 'condition_domain':
 			return [null];
 		case 'periodic_exclusion': {
-			const base = computeNumericValue(domain.basePoint);
+			// Chaque base sur quelques périodes, et les points isolés
 			const period = computeNumericValue(domain.period);
-			if (base === null || period === null || period === 0) return [null];
-			const points: number[] = [];
-			for (let k = -PERIODS; k <= PERIODS; k++) points.push(base + k * period);
+			if (period === null || period === 0) return [null];
+			const points: (number | null)[] = [];
+			for (const basePoint of domain.basePoints) {
+				const base = computeNumericValue(basePoint);
+				if (base === null) return [null];
+				for (let k = -PERIODS; k <= PERIODS; k++) points.push(base + k * period);
+			}
+			for (const isolated of domain.isolatedPoints) points.push(computeNumericValue(isolated));
 			return points;
 		}
 		case 'interval_set': {

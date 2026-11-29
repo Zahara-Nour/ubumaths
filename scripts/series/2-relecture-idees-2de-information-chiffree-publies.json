@@ -1,0 +1,25 @@
+{
+	"title": "Relecture — informations chiffrées de Seconde, 3 modèles publiés complétés",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles des 3 modèles publiés auxquels le chantier idees-2de-information-chiffree a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Pourcentage d'un pourcentage",
+			"templateId": "11f91d46-82c7-4dca-8812-e85b7bd93ae2",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Composer deux évolutions successives",
+			"templateId": "36abc642-aa7a-44a2-8597-4246fc62069c",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Effectifs, proportions et pourcentages",
+			"templateId": "5b3bef9f-f2b0-49e0-8b15-9ef7d19c9c4b",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}

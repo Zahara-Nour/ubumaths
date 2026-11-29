@@ -1,0 +1,157 @@
+/**
+ * Lecture et écriture exactes des points `c + q·π` (c, q rationnels).
+ *
+ * Déménagé de `domain/periodic-families.ts` (ADR 0047) : la brique des
+ * points périodiques en a besoin, et elle n'importe ni le domaine ni le
+ * solveur. Le domaine y lit et y écrit ses bases et ses périodes.
+ *
+ * @module mathAST/periodic-points/exact
+ */
+
+import type { MathNode } from '../types';
+import type { Rational } from '../normal/types';
+import {
+	ZERO as RATIONAL_ZERO,
+	ONE as RATIONAL_ONE,
+	absBigInt,
+	addRational,
+	subRational,
+	mulRational,
+	divRational,
+	negRational,
+	isZero as isRationalZero,
+	isNegative as isRationalNegative
+} from '../normal/rational';
+import { extractRational } from '../common/numeric';
+import { number as numberNode, divide, multiply, add, opposite, piConstant } from '../factory';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+/** Un point ou une période exacts : c + q·π, c et q rationnels. */
+export interface PiAffine {
+	readonly c: Rational;
+	readonly q: Rational;
+}
+
+// =============================================================================
+// Rationnels
+// =============================================================================
+
+function gcdBig(a: bigint, b: bigint): bigint {
+	let [x, y] = [a < 0n ? -a : a, b < 0n ? -b : b];
+	while (y !== 0n) [x, y] = [y, x % y];
+	return x;
+}
+
+/** Le PPCM de deux entiers positifs. */
+export function lcmBig(a: bigint, b: bigint): bigint {
+	return (a / gcdBig(a, b)) * b;
+}
+
+/** La fraction irréductible (dénominateur gardé positif par `normal/rational`). */
+export function reduceRational(r: Rational): Rational {
+	const g = gcdBig(r.n, r.d);
+	return g === 0n ? r : { n: r.n / g, d: r.d / g };
+}
+
+/** Deux rationnels égaux (pas forcément irréductibles). */
+export function sameRational(a: Rational, b: Rational): boolean {
+	return subRational(a, b).n === 0n;
+}
+
+/** `a/b` est un entier (b ≠ 0). */
+export function isIntegerRatio(a: Rational, b: Rational): boolean {
+	const ratio = divRational(a, b);
+	return ratio.n % ratio.d === 0n;
+}
+
+// =============================================================================
+// Lecture
+// =============================================================================
+
+/** `c + q·π` lu sur un nœud (`π/4`, `1 + π/2`, `−3π/2`) ; `null` sinon. */
+export function piAffineParts(node: MathNode): PiAffine | null {
+	switch (node.type) {
+		case 'constant':
+			return node.constant === 'pi' ? { c: RATIONAL_ZERO, q: RATIONAL_ONE } : null;
+		case 'number': {
+			const value = extractRational(node);
+			return value && { c: value, q: RATIONAL_ZERO };
+		}
+		case 'delimiter':
+			return piAffineParts(node.content);
+		case 'opposite': {
+			const inner = piAffineParts(node.operand);
+			return inner && { c: negRational(inner.c), q: negRational(inner.q) };
+		}
+		case 'addition':
+		case 'subtraction': {
+			const left = piAffineParts(node.left);
+			const right = piAffineParts(node.right);
+			if (left === null || right === null) return null;
+			const combine = node.type === 'addition' ? addRational : subRational;
+			return { c: combine(left.c, right.c), q: combine(left.q, right.q) };
+		}
+		case 'multiplication': {
+			const left = piAffineParts(node.left);
+			const right = piAffineParts(node.right);
+			if (left === null || right === null) return null;
+			// Un des deux facteurs est un rationnel pur (pas de π² ici)
+			if (!isRationalZero(left.q) && !isRationalZero(right.q)) return null;
+			const [scale, other] = isRationalZero(left.q) ? [left.c, right] : [right.c, left];
+			return { c: mulRational(scale, other.c), q: mulRational(scale, other.q) };
+		}
+		case 'division': {
+			const top = piAffineParts(node.numerator);
+			const bottom = piAffineParts(node.denominator);
+			if (top === null || bottom === null) return null;
+			if (!isRationalZero(bottom.q) || isRationalZero(bottom.c)) return null;
+			return { c: divRational(top.c, bottom.c), q: divRational(top.q, bottom.c) };
+		}
+		default:
+			return null;
+	}
+}
+
+/** q·π lu sur une période : un multiple rationnel STRICTEMENT POSITIF de π ; `null` sinon. */
+export function piPeriodParts(node: MathNode): Rational | null {
+	const parts = piAffineParts(node);
+	if (parts === null || !isRationalZero(parts.c)) return null;
+	if (isRationalZero(parts.q) || isRationalNegative(parts.q)) return null;
+	return parts.q;
+}
+
+// =============================================================================
+// Écriture
+// =============================================================================
+
+/** Nœud d'un rationnel : `3`, `opposite(3)`, `1/3` (inline), `opposite(1/3)`. */
+export function rationalNode(r: Rational): MathNode {
+	const negative = isRationalNegative(r);
+	const n = absBigInt(r.n);
+	const body: MathNode =
+		r.d === 1n
+			? numberNode(n.toString())
+			: divide(numberNode(n.toString()), numberNode(r.d.toString()), 'inline');
+	return negative ? opposite(body) : body;
+}
+
+/** q·π exact : `π`, `π/4`, `3π/2`, `−π/4`. */
+export function piMultipleNode(q: Rational): MathNode {
+	const negative = isRationalNegative(q);
+	const n = negative ? -q.n : q.n;
+	const pi = piConstant();
+	const top: MathNode = n === 1n ? pi : multiply(numberNode(n.toString()), pi, 'implicit');
+	const body: MathNode = q.d === 1n ? top : divide(top, numberNode(q.d.toString()), 'inline');
+	return negative ? opposite(body) : body;
+}
+
+/** c + q·π écrit comme le domaine écrit ses bases : `π/4`, `1 + π/2`, `0`. */
+export function piAffineNode(c: Rational, q: Rational): MathNode {
+	const reduced = reduceRational(q);
+	const piPart = isRationalZero(reduced) ? null : piMultipleNode(reduced);
+	if (piPart === null) return rationalNode(c);
+	return isRationalZero(c) ? piPart : add(rationalNode(c), piPart);
+}

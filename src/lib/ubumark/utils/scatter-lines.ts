@@ -13,7 +13,6 @@
  * @module ubumark/utils/scatter-lines
  */
 
-import type { ContentLocale } from '#lib/types/locale.ts';
 import {
 	isInterpolation,
 	predictX,
@@ -22,6 +21,7 @@ import {
 	toSafeNumber,
 	type BivariateFit
 } from '../../statistics/bivariate';
+import { withDecimalMark, writingLocale, type StatWriting } from '../../statistics/format';
 import { roundFraction } from '../../statistics/rounding';
 import { Fraction } from '../../statistics/fraction';
 import {
@@ -52,8 +52,15 @@ export interface PredictionLines {
 // CONSTANTES
 // ============================================================================
 
-/** Séparateur de milliers : espace insécable en français (comme `groupedCount`), virgule en anglais */
-const SCATTER_THOUSANDS: Record<ContentLocale, string> = { fr: '\u00a0', en: ',' };
+/**
+ * Séparateur de milliers : espace insécable en français (comme `groupedCount`), virgule en anglais.
+ * Le registre (`internal`) garde l'espace : la porte ne saurait pas la remettre.
+ */
+const SCATTER_THOUSANDS: Record<StatWriting, string> = {
+	fr: '\u00a0',
+	en: ',',
+	internal: '\u00a0'
+};
 
 /** Facteur de a dans la relation retrouvée, quand t change x : y = a·ln(x) + b */
 const X_TERM: Record<VariableChange['fn'], string> = {
@@ -68,10 +75,10 @@ const X_TERM: Record<VariableChange['fn'], string> = {
 // ============================================================================
 
 /** Un nombre tel qu'écrit par l'auteur : vrai signe moins, séparateur selon la langue. */
-export function asWritten(text: string, locale: ContentLocale): string {
+export function asWritten(text: string, locale: StatWriting): string {
 	const minus = text.replace(/^-/, '−');
 	if (minus.includes('/')) return minus;
-	return locale === 'en' ? minus.replace(',', '.') : minus.replace('.', ',');
+	return locale === 'fr' ? minus.replace('.', ',') : minus.replace(',', '.');
 }
 
 /**
@@ -79,7 +86,7 @@ export function asWritten(text: string, locale: ContentLocale): string {
  * partir de 10 000 seulement : une année ou « 1500 » (4 chiffres) ne se
  * groupe jamais, règle typographique française usuelle (fiche compilée).
  */
-export function groupThousands(text: string, locale: ContentLocale): string {
+export function groupThousands(text: string, locale: StatWriting): string {
 	const match = /^([−-]?)(\d+)(.*)$/.exec(text);
 	if (match === null || match[2].length < 5) return text;
 	const grouped = match[2].replace(/\B(?=(\d{3})+(?!\d))/g, SCATTER_THOUSANDS[locale]);
@@ -90,11 +97,11 @@ export function groupThousands(text: string, locale: ContentLocale): string {
 export function scatterNumber(
 	value: Fraction,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): { text: string; exact: boolean } {
 	const { digits, exact } = roundFraction(value, places);
 	const shown = exact && digits.includes('.') ? digits.replace(/\.?0+$/, '') : digits;
-	const decimal = locale === 'en' ? shown : shown.replace('.', ',');
+	const decimal = withDecimalMark(shown, locale);
 	return { text: groupThousands(decimal.replace('-', '−'), locale), exact };
 }
 
@@ -121,7 +128,7 @@ export function shortestDecimal(value: number): Fraction {
 export function scatterDecimal(
 	value: number,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): { text: string; exact: boolean } {
 	return scatterNumber(shortestDecimal(value), places, locale);
 }
@@ -157,7 +164,7 @@ export function affineExpression(a: string, b: string, term: string): string {
 }
 
 /** `y = 3,686x + 7,933`, `y = −x + 3`, `y = 2x`, `y = 5` : coefficients arrondis */
-export function scatterEquation(fit: BivariateFit, places: number, locale: ContentLocale): string {
+export function scatterEquation(fit: BivariateFit, places: number, locale: StatWriting): string {
 	const a = scatterNumber(fit.slope, places, locale).text;
 	const b = scatterNumber(fit.intercept, places, locale).text;
 	return `y = ${affineExpression(a, b, 'x')}`;
@@ -185,7 +192,7 @@ export function changedEquations(
 	fit: DecimalFit,
 	sign: number,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): { lineEquation: string; relationText: string } {
 	const round = (value: number) => scatterDecimal(value, places, locale);
 	const a = round(fit.slope).text;
@@ -222,14 +229,14 @@ export function changedEquations(
 export function exactCorrelationText(
 	correlation: NonNullable<BivariateFit['correlation']>,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): string {
 	if (correlation.exact !== null) return related(scatterNumber(correlation.exact, places, locale));
 	const scale = 10 ** places;
 	const value =
 		(Math.sign(correlation.value) * Math.round(Math.abs(correlation.value) * scale)) / scale;
 	const fixed = value.toFixed(places);
-	const shown = locale === 'en' ? fixed : fixed.replace('.', ',');
+	const shown = withDecimalMark(fixed, locale);
 	return `≈ ${shown.replace('-', '−')}`;
 }
 
@@ -237,7 +244,7 @@ export function exactCorrelationText(
 export function decimalCorrelationText(
 	correlation: number,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): string {
 	return related(scatterDecimal(correlation, places, locale));
 }
@@ -247,7 +254,7 @@ export function decimalCorrelationText(
 // ============================================================================
 
 /** `x = 4,5`, la valeur telle qu'écrite (le parseur l'a vérifiée) */
-function givenText({ axis, value }: ScatterPrediction, locale: ContentLocale): string {
+function givenText({ axis, value }: ScatterPrediction, locale: StatWriting): string {
 	return `${axis} = ${groupThousands(asWritten(value.replaceAll('−', '-'), locale), locale)}`;
 }
 
@@ -256,9 +263,9 @@ export function exactPredictionLines(
 	fit: BivariateFit,
 	predictions: readonly ScatterPrediction[],
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): PredictionLines {
-	const text = STAT_TEXT[locale].scatter;
+	const text = STAT_TEXT[writingLocale(locale)].scatter;
 	const relation = (value: Fraction) => related(scatterNumber(value, places, locale));
 	const lines: string[] = [];
 	const points: PredictionLines['points'] = [];
@@ -292,9 +299,9 @@ export function changedPredictionLines(
 	sign: number,
 	predictions: readonly ScatterPrediction[],
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): PredictionLines {
-	const text = STAT_TEXT[locale].scatter;
+	const text = STAT_TEXT[writingLocale(locale)].scatter;
 	const relation = (value: number) => related(scatterDecimal(value, places, locale));
 	const interpolation = (x: number) => x >= fit.minX && x <= fit.maxX;
 	const lines: string[] = [];

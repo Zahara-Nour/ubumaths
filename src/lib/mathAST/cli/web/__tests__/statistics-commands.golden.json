@@ -2,55 +2,134 @@
 	{
 		"command": ".stats 12, 15, 9",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type ≈ 2,45",
+		"output": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type ≈ 2.45",
+		"typedOutput": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type ≈ 2,45",
 		"latex": null
 	},
 	{
 		"command": ".stats 42",
 		"success": true,
 		"output": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
+		"typedOutput": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
 		"latex": null
 	},
 	{
 		"command": ".stats 1.5, 2.5, 3.5, 10",
 		"success": true,
-		"output": "Effectif : 4\nMoyenne ≈ 4,38\nMédiane = 3\nQ1 = 1,5\nQ3 = 3,5\nÉcart interquartile = 2\nD1 = 1,5\nD9 = 10\nMinimum = 1,5\nMaximum = 10\nÉtendue = 8,5\nVariance ≈ 11,05\nÉcart type ≈ 3,32",
+		"output": "Effectif : 4\nMoyenne ≈ 4.38\nMédiane = 3\nQ1 = 1.5\nQ3 = 3.5\nÉcart interquartile = 2\nD1 = 1.5\nD9 = 10\nMinimum = 1.5\nMaximum = 10\nÉtendue = 8.5\nVariance ≈ 11.05\nÉcart type ≈ 3.32",
+		"typedOutput": "Effectif : 4\nMoyenne ≈ 4,38\nMédiane = 3\nQ1 = 1,5\nQ3 = 3,5\nÉcart interquartile = 2\nD1 = 1,5\nD9 = 10\nMinimum = 1,5\nMaximum = 10\nÉtendue = 8,5\nVariance ≈ 11,05\nÉcart type ≈ 3,32",
 		"latex": null
 	},
 	{
 		"command": ".stats 0.1, 0.1, 0.1",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 0,1\nMédiane = 0,1\nQ1 = 0,1\nQ3 = 0,1\nÉcart interquartile = 0\nD1 = 0,1\nD9 = 0,1\nMinimum = 0,1\nMaximum = 0,1\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
+		"output": "Effectif : 3\nMoyenne = 0.1\nMédiane = 0.1\nQ1 = 0.1\nQ3 = 0.1\nÉcart interquartile = 0\nD1 = 0.1\nD9 = 0.1\nMinimum = 0.1\nMaximum = 0.1\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
+		"typedOutput": "Effectif : 3\nMoyenne = 0,1\nMédiane = 0,1\nQ1 = 0,1\nQ3 = 0,1\nÉcart interquartile = 0\nD1 = 0,1\nD9 = 0,1\nMinimum = 0,1\nMaximum = 0,1\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
 		"latex": null
 	},
 	{
 		"command": ".linreg 1,2,3,4,5 : 1,3,2,4,5",
 		"success": true,
-		"output": "Ajustement affine (n = 5) :\n  y = 0,9x + 0,3\n  Coefficient directeur a = 0,9\n  Ordonnée à l’origine b = 0,3\n  Point moyen : G(3 ; 3)\n  Coefficient de corrélation : r = 0,9",
+		"output": "Ajustement affine (n = 5) :\n  y = 0.9x + 0.3\n  Coefficient directeur a = 0.9\n  Ordonnée à l’origine b = 0.3\n  Point moyen : G(3 ; 3)\n  Coefficient de corrélation : r = 0.9",
+		"typedOutput": "Ajustement affine (n = 5) :\n  y = 0,9x + 0,3\n  Coefficient directeur a = 0,9\n  Ordonnée à l’origine b = 0,3\n  Point moyen : G(3 ; 3)\n  Coefficient de corrélation : r = 0,9",
 		"latex": "y = 0.9x + 0.3"
 	},
 	{
 		"command": ".linreg 0,1,2 : 1,3,5",
 		"success": true,
 		"output": "Ajustement affine (n = 3) :\n  y = 2x + 1\n  Coefficient directeur a = 2\n  Ordonnée à l’origine b = 1\n  Point moyen : G(1 ; 3)\n  Coefficient de corrélation : r = 1",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = 2x + 1\n  Coefficient directeur a = 2\n  Ordonnée à l’origine b = 1\n  Point moyen : G(1 ; 3)\n  Coefficient de corrélation : r = 1",
 		"latex": "y = 2x + 1"
 	},
 	{
 		"command": ".linreg 1,2,3 : 6,4,2",
 		"success": true,
 		"output": "Ajustement affine (n = 3) :\n  y = −2x + 8\n  Coefficient directeur a = −2\n  Ordonnée à l’origine b = 8\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = −2x + 8\n  Coefficient directeur a = −2\n  Ordonnée à l’origine b = 8\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1",
 		"latex": "y = -2x + 8"
 	},
 	{
 		"command": ".linreg 0.1 ; 0.1 ; 0.1 : 1 ; 2 ; 3",
 		"success": false,
 		"output": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
+		"typedOutput": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
 		"latex": null
 	},
 	{
 		"command": ".linreg 5,5,5 : 1,2,3",
 		"success": false,
 		"output": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
+		"typedOutput": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
+		"latex": null
+	},
+	{
+		"command": ".stats 1.5 ; 2.5 ; 10000.25",
+		"success": true,
+		"output": "Effectif : 3\nMoyenne = 3334.75\nMédiane = 2.5\nQ1 = 1.5\nQ3 = 10000.25\nÉcart interquartile = 9998.75\nD1 = 1.5\nD9 = 10000.25\nMinimum = 1.5\nMaximum = 10000.25\nÉtendue = 9998.75\nVariance = 22214445.29\nÉcart type ≈ 4713.22",
+		"typedOutput": "Effectif : 3\nMoyenne = 3334,75\nMédiane = 2,5\nQ1 = 1,5\nQ3 = 10000,25\nÉcart interquartile = 9998,75\nD1 = 1,5\nD9 = 10000,25\nMinimum = 1,5\nMaximum = 10000,25\nÉtendue = 9998,75\nVariance = 22214445,29\nÉcart type ≈ 4713,22",
+		"latex": null
+	},
+	{
+		"command": ".stats 1 ; 2 : 3.5 ; 4",
+		"success": true,
+		"output": "Effectif : 7.5\nMoyenne ≈ 1.53\nMédiane = 2\nQ1 = 1\nQ3 = 2\nÉcart interquartile = 1\nD1 = 1\nD9 = 2\nMinimum = 1\nMaximum = 2\nÉtendue = 1\nVariance ≈ 0.25\nÉcart type ≈ 0.5",
+		"typedOutput": "Effectif : 7,5\nMoyenne ≈ 1,53\nMédiane = 2\nQ1 = 1\nQ3 = 2\nÉcart interquartile = 1\nD1 = 1\nD9 = 2\nMinimum = 1\nMaximum = 2\nÉtendue = 1\nVariance ≈ 0,25\nÉcart type ≈ 0,5",
+		"latex": null
+	},
+	{
+		"command": ".stats -0.5 ; -1.25",
+		"success": true,
+		"output": "Effectif : 2\nMoyenne ≈ −0.88\nMédiane ≈ −0.88\nQ1 = −1.25\nQ3 = −0.5\nÉcart interquartile = 0.75\nD1 = −1.25\nD9 = −0.5\nMinimum = −1.25\nMaximum = −0.5\nÉtendue = 0.75\nVariance ≈ 0.14\nÉcart type ≈ 0.38",
+		"typedOutput": "Effectif : 2\nMoyenne ≈ −0,88\nMédiane ≈ −0,88\nQ1 = −1,25\nQ3 = −0,5\nÉcart interquartile = 0,75\nD1 = −1,25\nD9 = −0,5\nMinimum = −1,25\nMaximum = −0,5\nÉtendue = 0,75\nVariance ≈ 0,14\nÉcart type ≈ 0,38",
+		"latex": null
+	},
+	{
+		"command": ".linreg 1 ; 2 ; 3 : 2.1 ; 3.9 ; 6 en x = 4.5",
+		"success": true,
+		"output": "Ajustement affine (n = 3) :\n  y = 1.95x + 0.1\n  Coefficient directeur a = 1.95\n  Ordonnée à l’origine b = 0.1\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r ≈ 0.999\n  Pour x = 4.5 : y = 8.875 (extrapolation)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = 1,95x + 0,1\n  Coefficient directeur a = 1,95\n  Ordonnée à l’origine b = 0,1\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r ≈ 0,999\n  Pour x = 4,5 : y = 8,875 (extrapolation)",
+		"latex": "y = 1.95x + 0.1"
+	},
+	{
+		"command": ".linreg 1000 ; 2000 ; 3000 : 21000.5 ; 39000 ; 60000 en x = 12000",
+		"success": true,
+		"output": "Ajustement affine (n = 3) :\n  y = 19.500x + 1000.667\n  Coefficient directeur a ≈ 19.500\n  Ordonnée à l’origine b ≈ 1000.667\n  Point moyen : G(2000 ; 40 000.167)\n  Coefficient de corrélation : r ≈ 0.999\n  Pour x = 12 000 : y ≈ 234 997.667 (extrapolation)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = 19,500x + 1000,667\n  Coefficient directeur a ≈ 19,500\n  Ordonnée à l’origine b ≈ 1000,667\n  Point moyen : G(2000 ; 40 000,167)\n  Coefficient de corrélation : r ≈ 0,999\n  Pour x = 12 000 : y ≈ 234 997,667 (extrapolation)",
+		"latex": "y = 19.500x + 1000.667"
+	},
+	{
+		"command": ".linreg 1 ; 2 ; 3 ; 4 : 2.7 ; 7.4 ; 20.1 ; 54.6 ; z = ln(y) en x = 5",
+		"success": true,
+		"output": "Ajustement affine (n = 4), changement de variable z = ln(y) :\n  z = 1.002x − 0.006\n  Coefficient directeur a ≈ 1.002\n  Ordonnée à l’origine b ≈ −0.006\n  Relation entre x et y : y = e^(−0.006) × e^(1.002x) ≈ 0.994 × e^(1.002x)\n  Point moyen du nuage (x ; z) : G(2.5 ; 2.499)\n  Coefficient de corrélation : r ≈ 1.000\n  Pour x = 5 : y ≈ 148.973 (extrapolation)",
+		"typedOutput": "Ajustement affine (n = 4), changement de variable z = ln(y) :\n  z = 1,002x − 0,006\n  Coefficient directeur a ≈ 1,002\n  Ordonnée à l’origine b ≈ −0,006\n  Relation entre x et y : y = e^(−0,006) × e^(1,002x) ≈ 0,994 × e^(1,002x)\n  Point moyen du nuage (x ; z) : G(2,5 ; 2,499)\n  Coefficient de corrélation : r ≈ 1,000\n  Pour x = 5 : y ≈ 148,973 (extrapolation)",
+		"latex": "z = 1.002x - 0.006"
+	},
+	{
+		"command": ".linreg 1 ; 2 ; 3 ; 4 : 1 ; 2 ; 3 ; 4 ; t = ln(x) en y = 2.5",
+		"success": true,
+		"output": "Ajustement affine (n = 4), changement de variable t = ln(x) :\n  y = 2.105t + 0.828\n  Coefficient directeur a ≈ 2.105\n  Ordonnée à l’origine b ≈ 0.828\n  Relation entre x et y : y = 2.105 ln(x) + 0.828\n  Point moyen du nuage (t ; y) : G(0.795 ; 2.5)\n  Coefficient de corrélation : r ≈ 0.980\n  Pour y = 2.5 : x ≈ 2.213 (interpolation)",
+		"typedOutput": "Ajustement affine (n = 4), changement de variable t = ln(x) :\n  y = 2,105t + 0,828\n  Coefficient directeur a ≈ 2,105\n  Ordonnée à l’origine b ≈ 0,828\n  Relation entre x et y : y = 2,105 ln(x) + 0,828\n  Point moyen du nuage (t ; y) : G(0,795 ; 2,5)\n  Coefficient de corrélation : r ≈ 0,980\n  Pour y = 2,5 : x ≈ 2,213 (interpolation)",
+		"latex": "y = 2.105t + 0.828"
+	},
+	{
+		"command": ".linreg 1 ; 2 ; 3 : 6.5 ; 4 ; 1.5 en y = 100000.5",
+		"success": true,
+		"output": "Ajustement affine (n = 3) :\n  y = −2.5x + 9\n  Coefficient directeur a = −2.5\n  Ordonnée à l’origine b = 9\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Pour y = 100 000.5 : x = −39 996.6 (extrapolation)",
+		"typedOutput": "Ajustement affine (n = 3) :\n  y = −2,5x + 9\n  Coefficient directeur a = −2,5\n  Ordonnée à l’origine b = 9\n  Point moyen : G(2 ; 4)\n  Coefficient de corrélation : r = −1\n  Pour y = 100 000,5 : x = −39 996,6 (extrapolation)",
+		"latex": "y = -2.5x + 9"
+	},
+	{
+		"command": ".linreg 0.5 ; 2 ; 3 : 2 ; -1.5 ; 4 ; z = ln(y)",
+		"success": false,
+		"output": "Erreur: ln(y) : y = -1.5 au point 2 n’est pas strictement positif",
+		"typedOutput": "Erreur: ln(y) : y = -1,5 au point 2 n’est pas strictement positif",
+		"latex": null
+	},
+	{
+		"command": ".linreg 1 ; 2 ; 3 : 1 ; 2 ; 3 en x = 1.5abc",
+		"success": false,
+		"output": "Erreur: « 1.5abc » n’est pas un nombre",
+		"typedOutput": "Erreur: « 1,5abc » n’est pas un nombre",
 		"latex": null
 	}
 ]

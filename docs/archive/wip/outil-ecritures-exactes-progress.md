@@ -1,26 +1,34 @@
 ---
 title: Lot d'outils ecritures-exactes (n° 62, puis 77)
 date: 2026-11-29
-status: outil 62 livré (#3352, #3355) ; outil 77 à faire
+status: clos le 2026-11-29 (outils 62 et 77 livrés, fiche c2-07-0 en prod et relue)
 ---
 
 # Lot `ecritures-exactes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 77 codé, PR ouverte._
+_Mis à jour le 2026-11-29, après #3383. Chantier clos._
 
-- **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
-  action** : outil 77 codé et relu (§ Outil 77), PR en cours ;
-  à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
-  barre » ; journal de la revue de Seconde cité dans la ligne 77 ; **77 livré → cette session
-  reprend la fiche c2-07-0** (décision de David, 2026-11-29) : la variation de son modèle passe à la
-  nouvelle forme, specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles`
-  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : `3 × √2/2` refusé (hérité du 62) : accepter, ou message « Écris-le en une seule fraction » ?
-  (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
-  à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
-  `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
-  `../ubumaths-wt-outil-ecritures-exactes`, `feat/outil-ecritures-exactes-77`.
+- **État** : **clos**. Outils 62 (`exactReduced`, #3352, #3355, #3365) et 77
+  (`exactNoRadicalDenominator`, #3362) livrés ; fiche c2-07-0 en prod (#3367, v0.119.0), série de
+  relecture `3d35e145` (#3383), relecture validée par David · **Reste hors lot** : `√2 × 3/2` et
+  `3 × √2/2` perfectibles (remarque « produits »), `(3 × √2)/2` et `(−3√2)/2` « La fraction peut
+  être simplifiée. » : défauts hérités, signalés pour un autre lot · **Worktree / branche** : aucun.
+
+## Fiche c2-07-0 — rationaliser un dénominateur
+
+- v0, v1 : motif `u/v:integer` (acceptable `u:rationalType*sqrt(w)`) remplacé par
+  `exactNoRadicalDenominator` ; v2 (sans forme) équipée aussi. `3/2 × √2`, `1,5√2`, `5/6 × √3`,
+  `−2 + √5` justes ; `6√2/4`, `√18/2`, `3√2/√4`, `10√3/12`, `(√5 − 2)/1`, `(2√5 − 4)/2`,
+  `1/(√5 + 2)` mauvaise forme. Spec « perfectible : 3/2 × √2 » devenue juste.
+- `question:specs` 29/29, 150 tirages ; `migrations-contenu-publie` vert (453 tests).
+- Prod lue : `matchesPredefinedForm` de 0.118.0 n'a pas de `case` pour la forme → `undefined` →
+  « violated » pour toute réponse. D'où le déploiement d'abord.
+- 2026-11-29 : relecture de la série `3d35e145` validée par David (« je valide la relecture ») ;
+  lot clos dans `outils-lots.md`, journal archivé.
+- 2026-11-29 : `deploy:prod` (v0.119.0), #3367 mergée, migration poussée par David (`db push
+--include-all`, avec celles d'idees-2de-fonctions et d'idees-2de-statistiques).
 
 ## Outil 77 — forme « sans racine au dénominateur »
 
@@ -68,6 +76,17 @@ dénominateur ».
   trancher par David : (1) `3 × √2/2` refusé (« Il reste un calcul à faire. ») alors que
   `√2 × 3/2` est juste ; (2) `(3 × √2)/2` et `−3√2/2` écrit `(−3√2)/2` : perfectibles avec
   « La fraction peut être simplifiée. », message faux (contraintes cosmétiques, sans forme aussi).
+
+- #3362 mergée le 2026-11-29 ; n° 77 passé au § 4 « Livré ».
+- Entier × fraction (David, 2026-11-29, « je te suis » sur ma recommandation) : `3 × √2/2`,
+  `√2/2 × 3`, `3 × (π − 1)/2` justes pour `exactReduced` (donc 77) : entier premier avec le
+  dénominateur, numérateur sans coefficient (`isIntegerTimesReducedFraction`) ; `2 × π/4`,
+  `3 × 2√2/5`, `1,5 × √2/2` restent refusés. Preuve rouge : 8 échecs. La case met `3 × √2/2` en
+  orange (règle « produits » existante, comme `√2 × 3/2`) : signalé à David.
+- Revue `code-reviewer` (Opus) : `3 × √2/2 × √3` accepté à tort (règle limitée à deux facteurs) ;
+  hérité, corrigé aussi : fraction précédée d'un signe moins non vue (`2 × (−π/4)`, `−π/4 × 2`,
+  `−3 × (−π/2)` acceptés à tort, `fractionOf`). Preuve rouge : 5 échecs. Laissés (hérités,
+  mineurs) : `−(−3√2)` et `√3 × √2/2` acceptés.
 
 ## Outil 62 — plusieurs écritures exactes justes
 

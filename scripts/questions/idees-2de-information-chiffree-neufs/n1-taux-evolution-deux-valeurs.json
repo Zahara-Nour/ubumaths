@@ -1,0 +1,572 @@
+{
+	"id": "60fbf773-c98e-4f82-bd47-62a8e175b0c5",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"title": "Calculer un taux d'évolution entre deux valeurs",
+	"description": "Taux d'évolution (V2 − V1) ÷ V1 en pourcentage, signé : hausse d'un prix, baisse d'un effectif, population (arrondi à 0,1 %), hausse de plus de 100 % ; pièges : variation absolue, division par l'arrivée, signe oublié, coefficient × 100",
+	"grades": ["2"],
+	"level": 13,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"signs": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le prix d'un article passe de ${{V1}}$ € à ${{V2}}$ €.\n\nQuel est le taux d'évolution de ce prix ?\n\nTaux d'évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20!5"
+				},
+				{
+					"name": "V1",
+					"expression": "eval:20*k"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|35|40|45|50|55|60"
+				},
+				{
+					"name": "V2",
+					"expression": "eval:V1*(100+t)/100"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V2-V1}}",
+							"message": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ.",
+							"label": "Variation absolue"
+						},
+						{
+							"answer": "{{eval:100+t}}",
+							"message": "Tu as donné l'arrivée en pourcentage du départ : enlève $100\\,\\%$ pour obtenir le taux d'évolution.",
+							"label": "Arrivée en pourcentage du départ"
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"message": "Tu as trouvé le taux en écriture décimale : écris-le en pourcentage (multiplie par $100$).",
+							"label": "Taux en écriture décimale"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux d'évolution est $\\dfrac{V_2-V_1}{V_1}=\\dfrac{ {{V2}}-{{V1}} }{ {{V1}} }=\\dfrac{ {{eval:V2-V1}} }{ {{V1}} }={{eval:t/100;d}}$.",
+					"${{eval:t/100;d}}=\\dfrac{ {{t}} }{100}$ : le prix a augmenté de $\\textcolor{{{color:primary.0}}}{+{{t}}\\,\\%}$."
+				]
+			},
+			"hint": "Calcule $\\dfrac{V_2-V_1}{V_1}$, puis écris le résultat en pourcentage."
+		},
+		{
+			"statement": "L'effectif d'un lycée passe de ${{V1}}$ élèves à ${{V2}}$ élèves en un an.\n\nQuel est le taux d'évolution de cet effectif ?\n\nTaux d'évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "4..12"
+				},
+				{
+					"name": "V1",
+					"expression": "eval:100*h"
+				},
+				{
+					"name": "t",
+					"expression": "2..20"
+				},
+				{
+					"name": "V2",
+					"expression": "eval:h*(100-t)"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"message": "Une baisse donne un taux d'évolution négatif : n'oublie pas le signe moins.",
+							"label": "Signe oublié pour une baisse"
+						},
+						{
+							"answer": "{{eval:V2-V1}}",
+							"message": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ.",
+							"label": "Variation absolue"
+						},
+						{
+							"answer": "{{eval:100-t}}",
+							"message": "Tu as donné l'arrivée en pourcentage du départ : enlève $100\\,\\%$ pour obtenir le taux d'évolution.",
+							"label": "Arrivée en pourcentage du départ"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux d'évolution est $\\dfrac{V_2-V_1}{V_1}=\\dfrac{ {{V2}}-{{V1}} }{ {{V1}} }=\\dfrac{ {{eval:V2-V1}} }{ {{V1}} }={{eval:-t/100;d}}$.",
+					"${{eval:-t/100;d}}=\\dfrac{ {{eval:-t}} }{100}$ : l'effectif a baissé, le taux est négatif, $\\textcolor{{{color:primary.0}}}{{{eval:-t}}\\,\\%}$."
+				]
+			},
+			"hint": "Calcule $\\dfrac{V_2-V_1}{V_1}$, puis écris le résultat en pourcentage."
+		},
+		{
+			"statement": "La population d'une ville passe de ${{eval:floor((V1)/1000)}}\\,{{eval:floor(mod(V1,1000)/100)}}{{eval:floor(mod(V1,100)/10)}}{{eval:mod(V1,10)}}$ habitants à ${{eval:floor((V2)/1000)}}\\,{{eval:floor(mod(V2,1000)/100)}}{{eval:floor(mod(V2,100)/10)}}{{eval:mod(V2,10)}}$ habitants entre deux recensements.\n\nQuel est le taux d'évolution de cette population, arrondi à $0{,}1\\,\\%$ ?\n\nTaux d'évolution : $\\approx ?\\,\\%$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "11..89"
+				},
+				{
+					"name": "r",
+					"expression": "0..999"
+				},
+				{
+					"name": "V1",
+					"expression": "eval:1000*m+r"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "d",
+					"expression": "150..4000"
+				},
+				{
+					"name": "V2",
+					"expression": "eval:V1+s*d"
+				},
+				{
+					"name": "v",
+					"expression": "eval:100*s*d/V1"
+				}
+			],
+			"conditions": [
+				"abs(10*abs(v)-floor(10*abs(v))-0.5) > 0.05",
+				"mod(round(10*abs(v)),10) != 0",
+				"abs(v) >= 0.5",
+				"round(1000*s*d/V2) != round(10*v)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*v)/10;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*s*d/V2)/10;d}}",
+							"message": "Le taux d'évolution se calcule en divisant par la valeur de départ, pas par celle d'arrivée.",
+							"label": "Division par la valeur d'arrivée"
+						},
+						{
+							"answer": "{{eval:round(10*abs(v))/10;d}}",
+							"message": "Une baisse donne un taux d'évolution négatif : n'oublie pas le signe moins.",
+							"label": "Signe oublié pour une baisse"
+						},
+						{
+							"answer": "{{eval:s*d}}",
+							"message": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ.",
+							"label": "Variation absolue"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux d'évolution est $\\dfrac{V_2-V_1}{V_1}=\\dfrac{ {{eval:s*d}} }{ {{eval:floor((V1)/1000)}}\\,{{eval:floor(mod(V1,1000)/100)}}{{eval:floor(mod(V1,100)/10)}}{{eval:mod(V1,10)}} }\\approx{{eval:round(100000*s*d/V1)/100000;d}}$.",
+					"En pourcentage, arrondi à $0{,}1\\,\\%$ : $\\textcolor{{{color:primary.0}}}{{{eval:round(10*v)/10;d,+}}\\,\\%}$."
+				]
+			},
+			"hint": "Calcule $\\dfrac{V_2-V_1}{V_1}$, puis écris le résultat en pourcentage. Arrondis à la fin seulement."
+		},
+		{
+			"statement": "Le nombre d'inscrits à un club de théâtre passe de ${{V1}}$ à ${{V2}}$ en trois ans.\n\nQuel est le taux d'évolution du nombre d'inscrits ?\n\nTaux d'évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..10!5"
+				},
+				{
+					"name": "V1",
+					"expression": "eval:20*k"
+				},
+				{
+					"name": "t",
+					"expression": "110|120|125|150|175|200|250|300"
+				},
+				{
+					"name": "V2",
+					"expression": "eval:V1*(100+t)/100"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+t}}",
+							"message": "Tu as donné l'arrivée en pourcentage du départ : enlève $100\\,\\%$ pour obtenir le taux d'évolution.",
+							"label": "Arrivée en pourcentage du départ"
+						},
+						{
+							"answer": "{{eval:1+t/100;d}}",
+							"message": "Tu as donné le coefficient multiplicateur : le taux d'évolution est ce coefficient moins $1$, écrit en pourcentage.",
+							"label": "Coefficient multiplicateur"
+						},
+						{
+							"answer": "{{eval:V2-V1}}",
+							"message": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ.",
+							"label": "Variation absolue"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux d'évolution est $\\dfrac{V_2-V_1}{V_1}=\\dfrac{ {{V2}}-{{V1}} }{ {{V1}} }=\\dfrac{ {{eval:V2-V1}} }{ {{V1}} }={{eval:t/100;d}}$.",
+					"${{eval:t/100;d}}=\\dfrac{ {{t}} }{100}$ : le nombre d'inscrits a augmenté de $\\textcolor{{{color:primary.0}}}{+{{t}}\\,\\%}$. Un taux peut dépasser $100\\,\\%$ : ici, le nombre d'inscrits a plus que doublé."
+				]
+			},
+			"hint": "Calcule $\\dfrac{V_2-V_1}{V_1}$, puis écris le résultat en pourcentage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v1 : 80 → 92 € : +15 %",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"V1": "80",
+				"t": "15",
+				"V2": "92"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "v1 : signe + écrit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"V1": "80",
+				"t": "15",
+				"V2": "92"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["+15"]
+		},
+		{
+			"description": "v1 : variation absolue 12",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"V1": "80",
+				"t": "15",
+				"V2": "92"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "v1 : 115",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"V1": "80",
+				"t": "15",
+				"V2": "92"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'arrivée en pourcentage du départ : enlève $100\\,\\%$ pour obtenir le taux d'évolution."
+			},
+			"answers": ["115"]
+		},
+		{
+			"description": "v1 : 0,15",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"V1": "80",
+				"t": "15",
+				"V2": "92"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le taux en écriture décimale : écris-le en pourcentage (multiplie par $100$)."
+			},
+			"answers": ["0{,}15"]
+		},
+		{
+			"description": "v1 : division par l'arrivée (13)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"V1": "80",
+				"t": "15",
+				"V2": "92"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "v2 : 800 → 704 : −12 %",
+			"variationIndex": 1,
+			"variables": {
+				"h": "8",
+				"V1": "800",
+				"t": "12",
+				"V2": "704"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-12"]
+		},
+		{
+			"description": "v2 : signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "8",
+				"V1": "800",
+				"t": "12",
+				"V2": "704"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une baisse donne un taux d'évolution négatif : n'oublie pas le signe moins."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "v2 : variation absolue −96",
+			"variationIndex": 1,
+			"variables": {
+				"h": "8",
+				"V1": "800",
+				"t": "12",
+				"V2": "704"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ."
+			},
+			"answers": ["-96"]
+		},
+		{
+			"description": "v2 : 88",
+			"variationIndex": 1,
+			"variables": {
+				"h": "8",
+				"V1": "800",
+				"t": "12",
+				"V2": "704"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'arrivée en pourcentage du départ : enlève $100\\,\\%$ pour obtenir le taux d'évolution."
+			},
+			"answers": ["88"]
+		},
+		{
+			"description": "v3 : 45 230 → 47 100 : ≈ 4,1 %",
+			"variationIndex": 2,
+			"variables": {
+				"m": "45",
+				"r": "230",
+				"V1": "45230",
+				"s": "1",
+				"d": "1870",
+				"V2": "47100",
+				"v": "4.134424054"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4{,}1"]
+		},
+		{
+			"description": "v3 : signe + écrit",
+			"variationIndex": 2,
+			"variables": {
+				"m": "45",
+				"r": "230",
+				"V1": "45230",
+				"s": "1",
+				"d": "1870",
+				"V2": "47100",
+				"v": "4.134424054"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["+4{,}1"]
+		},
+		{
+			"description": "v3 : division par l'arrivée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "45",
+				"r": "230",
+				"V1": "45230",
+				"s": "1",
+				"d": "1870",
+				"V2": "47100",
+				"v": "4.134424054"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le taux d'évolution se calcule en divisant par la valeur de départ, pas par celle d'arrivée."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "v3 : variation absolue",
+			"variationIndex": 2,
+			"variables": {
+				"m": "45",
+				"r": "230",
+				"V1": "45230",
+				"s": "1",
+				"d": "1870",
+				"V2": "47100",
+				"v": "4.134424054"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ."
+			},
+			"answers": ["1870"]
+		},
+		{
+			"description": "v3 : arrondi non fait",
+			"variationIndex": 2,
+			"variables": {
+				"m": "45",
+				"r": "230",
+				"V1": "45230",
+				"s": "1",
+				"d": "1870",
+				"V2": "47100",
+				"v": "4.134424054"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["rounding"]
+			},
+			"answers": ["4{,}13"]
+		},
+		{
+			"description": "v3 : baisse 62 500 → 59 800 : ≈ −4,3 %",
+			"variationIndex": 2,
+			"variables": {
+				"m": "62",
+				"r": "500",
+				"V1": "62500",
+				"s": "-1",
+				"d": "2700",
+				"V2": "59800",
+				"v": "-4.32"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4{,}3"]
+		},
+		{
+			"description": "v3 : baisse, signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "62",
+				"r": "500",
+				"V1": "62500",
+				"s": "-1",
+				"d": "2700",
+				"V2": "59800",
+				"v": "-4.32"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une baisse donne un taux d'évolution négatif : n'oublie pas le signe moins."
+			},
+			"answers": ["4{,}3"]
+		},
+		{
+			"description": "v4 : 40 → 100 : +150 %",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"V1": "40",
+				"t": "150",
+				"V2": "100"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["150"]
+		},
+		{
+			"description": "v4 : 250",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"V1": "40",
+				"t": "150",
+				"V2": "100"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'arrivée en pourcentage du départ : enlève $100\\,\\%$ pour obtenir le taux d'évolution."
+			},
+			"answers": ["250"]
+		},
+		{
+			"description": "v4 : 2,5",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"V1": "40",
+				"t": "150",
+				"V2": "100"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient multiplicateur : le taux d'évolution est ce coefficient moins $1$, écrit en pourcentage."
+			},
+			"answers": ["2{,}5"]
+		},
+		{
+			"description": "v4 : 60",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"V1": "40",
+				"t": "150",
+				"V2": "100"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variation absolue, la différence des deux valeurs : le taux d'évolution est cette différence divisée par la valeur de départ."
+			},
+			"answers": ["60"]
+		}
+	]
+}

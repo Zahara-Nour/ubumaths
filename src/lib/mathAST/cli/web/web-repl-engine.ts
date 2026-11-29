@@ -1447,7 +1447,8 @@ export class WebReplEngine {
 		}
 
 		// ⚠️ Computed AND worded by `src/lib/statistics/` — the single source shared
-		// with the atelier and the ubumark blocks (French labels, Q38). Population
+		// with the atelier and the ubumark blocks (French labels, Q38), numbers at
+		// the point (`'internal'`, ADR 0046: the door writes the comma). Population
 		// variance (divided by `n`), decided by David on 2026-09-16.
 		const summarized =
 			counts === undefined
@@ -1464,7 +1465,7 @@ export class WebReplEngine {
 			);
 		}
 
-		const lines = formatSummary(summarized.value, 'fr');
+		const lines = formatSummary(summarized.value, 'internal');
 		return {
 			success: true,
 			output: lines.join('\n')
@@ -1610,8 +1611,8 @@ export class WebReplEngine {
 			};
 		}
 
-		// French wording (Q38): « ajustement affine », decimal comma. The LaTeX of
-		// the equation (`latex` below) keeps the dot, it is rendered, not read.
+		// French wording (Q38): « ajustement affine ». Langue interne (ADR 0046) :
+		// decimal POINT in the text as in the LaTeX, the door writes the comma.
 		const header =
 			change === null
 				? `Ajustement affine (n = ${xs.length}) :`
@@ -1634,18 +1635,20 @@ export class WebReplEngine {
 		const fit = bivariateFit(xs, ys);
 		if (fit === null) return null;
 		const text = STAT_TEXT.fr.scatter;
-		const round = (value: Fraction) => scatterNumber(value, LINREG_PLACES, 'fr');
+		const round = (value: Fraction) => scatterNumber(value, LINREG_PLACES, 'internal');
 		const lines = [
-			scatterEquation(fit, LINREG_PLACES, 'fr'),
+			scatterEquation(fit, LINREG_PLACES, 'internal'),
 			`Coefficient directeur a ${related(round(fit.slope))}`,
 			`Ordonnée à l’origine b ${related(round(fit.intercept))}`,
 			text.meanLine(text.meanPoint(round(fit.meanX).text, round(fit.meanY).text))
 		];
 		// r n'existe pas si les ordonnées sont toutes égales
 		if (fit.correlation !== null) {
-			lines.push(text.correlation(exactCorrelationText(fit.correlation, LINREG_PLACES, 'fr')));
+			lines.push(
+				text.correlation(exactCorrelationText(fit.correlation, LINREG_PLACES, 'internal'))
+			);
 		}
-		lines.push(...exactPredictionLines(fit, predictions, LINREG_PLACES, 'fr').lines);
+		lines.push(...exactPredictionLines(fit, predictions, LINREG_PLACES, 'internal').lines);
 		return { lines, latex: linregLatex('y', 'x', fit.slope, fit.intercept) };
 	}
 
@@ -1670,8 +1673,14 @@ export class WebReplEngine {
 		const sign = 'sign' in squared ? squared.sign : 1;
 
 		const text = STAT_TEXT.fr.scatter;
-		const round = (value: number) => scatterDecimal(value, LINREG_PLACES, 'fr');
-		const { lineEquation, relationText } = changedEquations(change, fit, sign, LINREG_PLACES, 'fr');
+		const round = (value: number) => scatterDecimal(value, LINREG_PLACES, 'internal');
+		const { lineEquation, relationText } = changedEquations(
+			change,
+			fit,
+			sign,
+			LINREG_PLACES,
+			'internal'
+		);
 		const pair = change.on === 'y' ? 'x ; z' : 't ; y';
 		const lines = [
 			lineEquation,
@@ -1681,10 +1690,12 @@ export class WebReplEngine {
 			text.meanLineOf(pair, text.meanPoint(round(fit.meanX).text, round(fit.meanY).text))
 		];
 		if (fit.correlation !== null) {
-			lines.push(text.correlation(decimalCorrelationText(fit.correlation, LINREG_PLACES, 'fr')));
+			lines.push(
+				text.correlation(decimalCorrelationText(fit.correlation, LINREG_PLACES, 'internal'))
+			);
 		}
 		lines.push(
-			...changedPredictionLines(change, fit, sign, predictions, LINREG_PLACES, 'fr').lines
+			...changedPredictionLines(change, fit, sign, predictions, LINREG_PLACES, 'internal').lines
 		);
 		const left = change.on === 'y' ? change.variable : 'y';
 		const term = change.on === 'x' ? change.variable : 'x';

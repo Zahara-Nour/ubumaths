@@ -1,0 +1,411 @@
+{
+	"id": "af6aa5ef-764d-4c7b-9c18-16cbdbd36050",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": null
+	},
+	"title": "Calculer f(n + 1)",
+	"description": "Exprimer f(n + 1), f(2n), f(n − k) en fonction de n, sous forme développée et réduite, pour f affine ou f(x) = ax² + c ; pièges : f(n) + 1 pour f(n + 1), (n + 1)² = n² + 1, 2f(n) pour f(2n)",
+	"grades": ["2"],
+	"level": 6,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x) = {{eval:a*x+b}}$, et $n$ un nombre réel. Exprime en fonction de $n$, sous forme développée et réduite :\n\n$f(n+1)=?$\n\n$f(2n)=?$\n\n$f(n-{{k}})=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "n",
+					"expression": "n|n"
+				},
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:2*a"
+				},
+				{
+					"name": "mak",
+					"expression": "eval:-a*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n+a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n+b+1}}",
+							"message": "$f\\left( n + 1 \\right)$ n'est pas $f\\left( n \\right) + 1$ : remplace $x$ par $\\left( n + 1 \\right)$, avec les parenthèses, puis développe.",
+							"label": "f(n) + 1"
+						},
+						{
+							"answer": "{{eval:a*n+a}}",
+							"message": "Tu as oublié le terme constant ${{b}}$ de $f$.",
+							"label": "Terme constant oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*a*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a*n+2*b}}",
+							"message": "$f\\left( 2 n \\right)$ n'est pas $2 f\\left( n \\right)$ : seul $x$ est remplacé par $2 n$, ${{b}}$ ne change pas.",
+							"label": "2f(n)"
+						},
+						{
+							"answer": "{{eval:(a+2)*n+b}}",
+							"message": "${{a}} \\times 2n$ fait ${{a2}} n$ : on multiplie les nombres, on ne les ajoute pas.",
+							"label": "a × 2n pris pour (a + 2)n"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*n-a*k+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n+b-k}}",
+							"message": "$f\\left( n - {{k}} \\right)$ n'est pas $f\\left( n \\right) - {{k}}$ : remplace $x$ par $\\left( n - {{k}} \\right)$ puis développe.",
+							"label": "f(n) − k"
+						},
+						{
+							"answer": "{{eval:a*n+a*k+b}}",
+							"message": "Attention au signe : ${{a}} \\times (-{{k}})$ fait ${{mak}}$.",
+							"label": "Erreur de signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par l'expression, **entre parenthèses**, puis on développe et on réduit.",
+					"$f(n+1) = {{a}}(n+1) {{b;+}} = {{eval:a*n+a}} {{b;+}} = \\textcolor{{{color:primary.0}}}{{{eval:a*n+a+b}}}$.",
+					"$f(2n) = {{a}} \\times 2n {{b;+}} = \\textcolor{{{color:primary.0}}}{{{eval:2*a*n+b}}}$.",
+					"$f(n-{{k}}) = {{a}}(n-{{k}}) {{b;+}} = {{eval:a*n-a*k}} {{b;+}} = \\textcolor{{{color:primary.0}}}{{{eval:a*n-a*k+b}}}$."
+				]
+			},
+			"hint": "Remplace chaque $x$ de l'expression de $f$ par ce qui est entre les parenthèses, en le mettant lui-même entre parenthèses, puis développe."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x) = {{eval:a*x^2+c}}$, et $n$ un nombre réel. Exprime $f(n+1)$ en fonction de $n$, sous forme développée et réduite.\n\n$f(n+1)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "n",
+					"expression": "n|n"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n^2+2*a*n+a+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n^2+a+c}}",
+							"message": "$\\left( n + 1 \\right)^2$ n'est pas $n^2 + 1$ : $\\left( n + 1 \\right)^2 = n^2 + 2 n + 1$.",
+							"label": "(n + 1)² = n² + 1"
+						},
+						{
+							"answer": "{{eval:a*n^2+c+1}}",
+							"message": "$f\\left( n + 1 \\right)$ n'est pas $f\\left( n \\right) + 1$ : remplace $x$ par $\\left( n + 1 \\right)$, avec les parenthèses, puis développe.",
+							"label": "f(n) + 1"
+						},
+						{
+							"answer": "{{eval:a*n^2+2*n+1+c}}",
+							"message": "Le coefficient ${{a}}$ multiplie tout le carré $\\left( n + 1 \\right)^2$, pas seulement $n^2$.",
+							"label": "a ne multiplie que n²"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par $(n+1)$ : $f(n+1) = {{a}}(n+1)^2 {{c;+}}$.",
+					"On développe le carré : $(n+1)^2 = n^2 + 2n + 1$, donc $f(n+1) = {{a}}(n^2 + 2n + 1) {{c;+}}$.",
+					"On distribue et on réduit : $f(n+1) = \\textcolor{{{color:primary.0}}}{{{eval:a*n^2+2*a*n+a+c}}}$."
+				]
+			},
+			"hint": "Remplace $x$ par $(n+1)$, entre parenthèses, puis développe $(n+1)^2$ avec une identité remarquable."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(x) = 3x + 5 : 3n + 8, 6n + 5, 3n − 7",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3n+8", "6n+5", "3n-7"]
+		},
+		{
+			"description": "Ordre des termes libre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8+3n", "5+6n", "-7+3n"]
+		},
+		{
+			"description": "Non réduit : 3(n + 1) + 5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["3(n+1)+5", "6n+5", "3n-7"]
+		},
+		{
+			"description": "Erreur : f(n) + 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( n + 1 \\right)$ n'est pas $f\\left( n \\right) + 1$ : remplace $x$ par $\\left( n + 1 \\right)$, avec les parenthèses, puis développe."
+			},
+			"answers": ["3n+6", "6n+5", "3n-7"]
+		},
+		{
+			"description": "Erreur : b oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant $5$ de $f$."
+			},
+			"answers": ["3n+3", "6n+5", "3n-7"]
+		},
+		{
+			"description": "Erreur : 2f(n)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( 2 n \\right)$ n'est pas $2 f\\left( n \\right)$ : seul $x$ est remplacé par $2 n$, $5$ ne change pas."
+			},
+			"answers": ["3n+8", "6n+10", "3n-7"]
+		},
+		{
+			"description": "Erreur : 3 × 2n = 5n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3 \\times 2n$ fait $6 n$ : on multiplie les nombres, on ne les ajoute pas."
+			},
+			"answers": ["3n+8", "5n+5", "3n-7"]
+		},
+		{
+			"description": "Erreur : f(n) − 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( n - 4 \\right)$ n'est pas $f\\left( n \\right) - 4$ : remplace $x$ par $\\left( n - 4 \\right)$ puis développe."
+			},
+			"answers": ["3n+8", "6n+5", "3n+1"]
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"k": "4",
+				"a2": "6",
+				"mak": "-12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : $3 \\times (-4)$ fait $-12$."
+			},
+			"answers": ["3n+8", "6n+5", "3n+17"]
+		},
+		{
+			"description": "f(x) = −4x + 7 : −4n + 3, −8n + 7, −4n + 19",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "7",
+				"k": "3",
+				"a2": "-8",
+				"mak": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4n+3", "-8n+7", "-4n+19"]
+		},
+		{
+			"description": "Erreur : b oublié (−4n − 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"b": "7",
+				"k": "3",
+				"a2": "-8",
+				"mak": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant $7$ de $f$."
+			},
+			"answers": ["-4n-4", "-8n+7", "-4n+19"]
+		},
+		{
+			"description": "f(x) = 2x² − 3 : 2n² + 4n − 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2n^2+4n-1"]
+		},
+		{
+			"description": "Non réduit : 2(n + 1)² − 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["2(n+1)^2-3"]
+		},
+		{
+			"description": "Erreur : (n + 1)² = n² + 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( n + 1 \\right)^2$ n'est pas $n^2 + 1$ : $\\left( n + 1 \\right)^2 = n^2 + 2 n + 1$."
+			},
+			"answers": ["2n^2-1"]
+		},
+		{
+			"description": "Erreur : f(n) + 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( n + 1 \\right)$ n'est pas $f\\left( n \\right) + 1$ : remplace $x$ par $\\left( n + 1 \\right)$, avec les parenthèses, puis développe."
+			},
+			"answers": ["2n^2-2"]
+		},
+		{
+			"description": "Erreur : a ne multiplie que n²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $2$ multiplie tout le carré $\\left( n + 1 \\right)^2$, pas seulement $n^2$."
+			},
+			"answers": ["2n^2+2n-2"]
+		},
+		{
+			"description": "f(x) = −x² + 5 : −n² − 2n + 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"c": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-n^2-2n+4"]
+		}
+	]
+}

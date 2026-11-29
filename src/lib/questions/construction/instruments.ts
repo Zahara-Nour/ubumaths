@@ -44,12 +44,14 @@ export function isStraight(trait: Trait): trait is StraightTrait {
 
 /** Le trait que dessine un objet de l'élève ; null pour un point (ou un repère du rapporteur, une règle posée) */
 export function traitOf(object: DrawnObject): Trait | null {
-	// Arc de cercle (outil n° 84) : un trait de la forme, jamais de construction
+	// Arc de cercle (outil n° 84) : un trait de la forme, jamais de construction ; un toucher
+	// du pot de peinture (outil n° 82) ne trace rien
 	if (
 		object.kind === 'point' ||
 		object.kind === 'repere' ||
 		object.kind === 'regle' ||
-		object.kind === 'arc'
+		object.kind === 'arc' ||
+		object.kind === 'colorier'
 	) {
 		return null;
 	}
@@ -61,8 +63,9 @@ export function traitOf(object: DrawnObject): Trait | null {
 		const radius = Math.hypot(object.bx - object.ax, object.by - object.ay);
 		return { kind: 'circle', center: { x: object.cx, y: object.cy }, radius };
 	}
+	// Demi-droite (outil n° 85) : a est son origine
 	return {
-		kind: object.kind === 'droite' ? 'line' : 'segment',
+		kind: object.kind === 'droite' ? 'line' : object.kind === 'demidroite' ? 'ray' : 'segment',
 		a: { x: object.x1, y: object.y1 },
 		b: { x: object.x2, y: object.y2 }
 	};
@@ -447,7 +450,8 @@ function isSupported(
 		object.kind === 'point' ||
 		object.kind === 'repere' ||
 		object.kind === 'regle' ||
-		object.kind === 'arc'
+		object.kind === 'arc' ||
+		object.kind === 'colorier'
 	) {
 		return false;
 	}

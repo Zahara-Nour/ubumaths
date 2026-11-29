@@ -153,6 +153,12 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 - `formatSummary` (13 lignes, ordre du programme), `formatApproxValue`, `formatLawApproxValue`
   (deux chiffres significatifs sous 0,01), `formatStatNumber`, `formatFraction`,
   `formatLawIndicators` (`E(X) = 7/2 = 3,5`, `V(X) = 35/12 ≈ 2,92`). `StatLocale` : `fr` | `en`.
+  `StatWriting` = `StatLocale` | `'internal'` : phrases françaises, nombres au point, espace des
+  milliers gardée (`G(2000 ; 40 000.167)`). C'est l'écriture du registre des commandes (`.stats`,
+  `.linreg`, [ADR 0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md)), que la porte
+  rend à la virgule ; les blocs et la vue Données écrivent dans la langue du document. `formatSummary`,
+  `formatStatNumber`, `formatApproxValue` et les fonctions de `scatter-lines.ts` la reçoivent
+  (`writingLocale` : la langue des phrases ; `withDecimalMark` : le séparateur).
 
 ## Conventions mathématiques non évidentes
 

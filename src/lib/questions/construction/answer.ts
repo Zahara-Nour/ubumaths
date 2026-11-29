@@ -11,7 +11,9 @@
  * base, rayon, graduation entière 0..180, côté ±1, lot 5), `regle(ox;oy;bx;by;sens)`
  * (règle graduée posée : son 0, un point de sa direction, son bord ±1 ; chantier
  * `regle-graduee`, ADR 0036), `arc(cx;cy;sx;sy;deg)` (arc de cercle au compas : le
- * centre, le départ, l'angle balayé en degrés, outil n° 84), les objets séparés par `|`. Entrée de l'élève : bornée (longueur, nombre
+ * centre, le départ, l'angle balayé en degrés, outil n° 84), `demidroite(ox;oy;x;y)`
+ * (demi-droite : son origine, puis un point de passage, outil n° 85), `colorier(x;y)` (toucher du
+ * pot de peinture, outil n° 82), les objets séparés par `|`. Entrée de l'élève : bornée (longueur, nombre
  * d'objets, valeurs finies et modérées) avant toute lecture ; illisible → null.
  * Angle à mesurer (lot 6) : la mesure tapée en dernier, `mesure(50)`, à part des
  * objets tracés (`splitMeasuredAnswer`).
@@ -39,7 +41,11 @@ const NUMBER = String.raw`-?\d+(?:\.\d+)?(?:e[+-]?\d+)?`;
 const LINE_REGEX = new RegExp(
 	`^(droite|segment)\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`
 );
+const RAY_REGEX = new RegExp(
+	`^demidroite\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`
+);
 const POINT_REGEX = new RegExp(`^point\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`);
+const FILL_REGEX = new RegExp(`^colorier\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`);
 const CIRCLE_REGEX = new RegExp(
 	`^cercle\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`
 );
@@ -82,10 +88,32 @@ const drawnLineSchema = z
 /** Droite (par deux de ses points) ou segment (par ses deux bouts) tracé par l'élève */
 export type DrawnLine = z.infer<typeof drawnLineSchema>;
 
+const drawnRaySchema = z
+	.object({
+		kind: z.literal('demidroite'),
+		x1: coordinate,
+		y1: coordinate,
+		x2: coordinate,
+		y2: coordinate
+	})
+	.refine((l) => Math.hypot(l.x2 - l.x1, l.y2 - l.y1) > SAME_POINT_EPSILON);
+
+/** Demi-droite tracée par l'élève (outil n° 85) : son origine (x1 ; y1), puis un point de passage */
+export type DrawnRay = z.infer<typeof drawnRaySchema>;
+
 const drawnPointSchema = z.object({ kind: z.literal('point'), x: coordinate, y: coordinate });
 
 /** Point placé par l'élève (outil point) */
 export type DrawnPoint = z.infer<typeof drawnPointSchema>;
+
+const drawnFillSchema = z.object({ kind: z.literal('colorier'), x: coordinate, y: coordinate });
+
+/**
+ * Toucher du pot de peinture (outil n° 82, chantier `outil-colorier-region`) : la zone
+ * fermée qui entoure (x ; y) change de couleur (coloriée ↔ blanche) ; les zones sont
+ * calculées sur les traits de la fin (`region.ts`)
+ */
+export type DrawnFill = z.infer<typeof drawnFillSchema>;
 
 const drawnCircleSchema = z
 	.object({
@@ -180,10 +208,22 @@ export type DrawnArc = z.infer<typeof drawnArcSchema>;
 
 /** Ce que l'élève a tracé ou placé */
 export type DrawnObject =
-	DrawnLine | DrawnPoint | DrawnCircle | DrawnReport | DrawnRepere | DrawnRegle | DrawnArc;
+	| DrawnLine
+	| DrawnRay
+	| DrawnPoint
+	| DrawnCircle
+	| DrawnReport
+	| DrawnRepere
+	| DrawnRegle
+	| DrawnArc
+	| DrawnFill;
 
 export function isDrawnLine(object: DrawnObject): object is DrawnLine {
 	return object.kind === 'droite' || object.kind === 'segment';
+}
+
+export function isDrawnRay(object: DrawnObject): object is DrawnRay {
+	return object.kind === 'demidroite';
 }
 
 export function isDrawnCircle(object: DrawnObject): object is DrawnCircle {
@@ -206,6 +246,10 @@ export function isDrawnPoint(object: DrawnObject): object is DrawnPoint {
 	return object.kind === 'point';
 }
 
+export function isDrawnFill(object: DrawnObject): object is DrawnFill {
+	return object.kind === 'colorier';
+}
+
 export function isDrawnArc(object: DrawnObject): object is DrawnArc {
 	return object.kind === 'arc';
 }
@@ -223,6 +267,15 @@ export function arcEndOf(arc: DrawnArc): { x: number; y: number } {
 
 /** Un objet de la réponse ; null s'il est illisible */
 function parseObject(part: string): DrawnObject | null {
+	const fill = FILL_REGEX.exec(part);
+	if (fill) {
+		const parsed = drawnFillSchema.safeParse({
+			kind: 'colorier',
+			x: Number(fill[1]),
+			y: Number(fill[2])
+		});
+		return parsed.success ? parsed.data : null;
+	}
 	const point = POINT_REGEX.exec(part);
 	if (point) {
 		const parsed = drawnPointSchema.safeParse({
@@ -248,6 +301,12 @@ function parseObject(part: string): DrawnObject | null {
 	if (drawnArc) {
 		const [cx, cy, sx, sy, deg] = drawnArc.slice(1).map(Number);
 		const parsed = drawnArcSchema.safeParse({ kind: 'arc', cx, cy, sx, sy, deg });
+		return parsed.success ? parsed.data : null;
+	}
+	const ray = RAY_REGEX.exec(part);
+	if (ray) {
+		const [x1, y1, x2, y2] = ray.slice(1).map(Number);
+		const parsed = drawnRaySchema.safeParse({ kind: 'demidroite', x1, y1, x2, y2 });
 		return parsed.success ? parsed.data : null;
 	}
 	const report = REPORT_REGEX.exec(part);
@@ -299,13 +358,14 @@ export function parseConstructionAnswer(answer: string): DrawnObject[] | null {
 export function serializeConstructionAnswer(objects: readonly DrawnObject[]): string {
 	return objects
 		.map((o) => {
-			if (isDrawnLine(o)) return `${o.kind}(${o.x1};${o.y1};${o.x2};${o.y2})`;
+			if (isDrawnLine(o) || isDrawnRay(o)) return `${o.kind}(${o.x1};${o.y1};${o.x2};${o.y2})`;
 			if (isDrawnCircle(o)) return `cercle(${o.cx};${o.cy};${o.x};${o.y})`;
 			if (isDrawnReport(o)) return `report(${o.cx};${o.cy};${o.ax};${o.ay};${o.bx};${o.by})`;
 			if (isDrawnRepere(o))
 				return `repere(${o.vx};${o.vy};${o.ax};${o.ay};${o.r};${o.deg};${o.sens})`;
 			if (isDrawnRegle(o)) return `regle(${o.ox};${o.oy};${o.bx};${o.by};${o.sens})`;
 			if (isDrawnArc(o)) return `arc(${o.cx};${o.cy};${o.sx};${o.sy};${o.deg})`;
+			if (isDrawnFill(o)) return `colorier(${o.x};${o.y})`;
 			return `point(${o.x};${o.y})`;
 		})
 		.join('|');

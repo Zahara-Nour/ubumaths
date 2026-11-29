@@ -89,6 +89,7 @@
 		isDrawnArc,
 		isDrawnCircle,
 		isDrawnLine,
+		isDrawnRay,
 		isDrawnPoint,
 		isDrawnReport,
 		isDrawnRepere,
@@ -97,6 +98,7 @@
 		serializeMeasuredAnswer,
 		splitMeasuredAnswer,
 		type DrawnLine,
+		type DrawnRay,
 		type DrawnRegle
 	} from '#lib/questions/construction/answer.ts';
 	import type { Position } from '#lib/questions/construction/judge.ts';
@@ -150,6 +152,11 @@
 	import { PROTRACTOR_RADIUS } from '#lib/constructions-v2/constants.ts';
 	import { protractorRadiusOf } from '#lib/questions/construction/angle.ts';
 	import { posedProtractorOf } from '#lib/questions/construction/measure.ts';
+	import {
+		coloredRuns,
+		regionSolution,
+		type ExpectedRegion
+	} from '#lib/questions/construction/region.ts';
 	import Protractor from '#lib/constructions-v2/instruments/components/Protractor.svelte';
 	import Ruler from '#lib/constructions-v2/instruments/components/Ruler.svelte';
 	import { formatLength, rulerLengthOf } from '#lib/questions/construction/segment-length.ts';
@@ -174,6 +181,8 @@
 		showSolution = false,
 		class: className = ''
 	}: Props = $props();
+	/** Identifiants des motifs SVG (hachures, enclos) : un par bloc de la page */
+	const uid = $props.id();
 
 	/**
 	 * Départ d'une droite, en attente du second toucher (jamais dans la réponse),
@@ -213,6 +222,8 @@
 		parseConstructionAnswer(typed ? (measured?.drawn ?? '') : (answer?.value ?? '')) ?? []
 	);
 	let lines = $derived(objects.filter(isDrawnLine));
+	/** Demi-droites tracées (outil n° 85) */
+	let rays = $derived(objects.filter(isDrawnRay));
 	let placedPoints = $derived(objects.filter(isDrawnPoint));
 	let circles = $derived(objects.filter(isDrawnCircle));
 	/** Arcs du compas (outil n° 84) */
@@ -285,6 +296,10 @@
 	let reportHint = $derived.by(() => {
 		if (!interactive) return '';
 		if (posedMeasure) return 'Lis la mesure sur le rapporteur, puis tape-la sous la figure.';
+		// Outil n° 82 : le pot de peinture
+		if (tool === 'colorier') {
+			return 'Touche l’intérieur d’une zone fermée pour la colorier ; touche-la encore pour la décolorier.';
+		}
 		// Outil n° 84 : le compas d'une question d'arcs
 		if (arcCheck && tool === 'compas') {
 			if (drawing.arc) {
@@ -354,7 +369,12 @@
 	let lineCheck = $derived(checks.some((c) => c.kind === 'droite'));
 	/** Quadrillage + segment ou point (ou droite à construire) : touchers sur les nœuds (sinon aimantation sur les points) */
 	let grid = $derived(
-		tool === 'segment' || tool === 'point' || lineCheck || arcCheck ? node.header.grid : null
+		tool === 'segment' || tool === 'point' || tool === 'demidroite' || lineCheck || arcCheck
+			? node.header.grid
+			: // Outil n° 85 : figure composée sur quadrillage, la droite (AB) aussi aux nœuds
+				isCompositeFigure(checks)
+				? node.header.grid
+				: null
 	);
 	/**
 	 * Figure composée (outil n° 45) : les étapes de la correction, chacune avec ses points
@@ -401,11 +421,15 @@
 	}
 	/** Points à placer, montrés à la correction (calculés à part : jamais aimantés) */
 	let pointSolutions = $derived.by((): PointSolution[] => {
-		if (!corrected || !checks.some((c) => c.kind === 'point')) return [];
+		if (!corrected || !checks.some((c) => c.kind === 'point' || c.kind === 'point_sur')) return [];
 		if (compositeCorrection) {
-			return compositeCorrection.flatMap((step) =>
-				step.check.kind === 'point' ? solutionPoints([step.check], step.expected, step.points) : []
-			);
+			return compositeCorrection.flatMap((step): PointSolution[] => {
+				const { check } = step;
+				if (check.kind === 'point') return solutionPoints([check], step.expected, step.points);
+				// Outil n° 85 : un nœud qui remplit la condition (`compositeSteps`)
+				const at = check.kind === 'point_sur' ? step.expected.positions.get(check.name) : undefined;
+				return at && check.kind === 'point_sur' ? [{ name: check.name, at }] : [];
+			});
 		}
 		try {
 			return solutionPoints(
@@ -751,7 +775,12 @@
 		compas: 'Compas',
 		report: 'Report',
 		rapporteur: 'Rapporteur',
-		regle: 'Règle graduée'
+		regle: 'Règle graduée',
+		colorier: 'Colorier',
+		// Outil n° 86 : jamais dans cette vue (`FigureCodesView`)
+		noms: 'Noms',
+		codes: 'Codes',
+		demidroite: 'Demi-droite'
 	};
 
 	/**
@@ -795,6 +824,11 @@
 		const at = pointerToMath(event, scene, width, height);
 		if (!at) return;
 		const { math, radius } = at;
+		// Outil n° 82 : le pot de peinture vise une zone, jamais aimanté
+		if (tool === 'colorier') {
+			tapAt(math);
+			return;
+		}
 		// Outil n° 84 : l'arrivée de l'arc, aimantée sur le cercle (nœud, point de la figure)
 		if (tool === 'compas' && drawing.arc) {
 			const targets = grid ? null : snapTargets(scene);
@@ -966,7 +1000,7 @@
 			}
 			return drawing.start ? 'Départ choisi' : '';
 		}
-		const count = tool === 'point' ? placedPoints.length : lines.length;
+		const count = tool === 'point' ? placedPoints.length : lines.length + rays.length;
 		const plural = count > 1 ? 's' : '';
 		const what =
 			tool === 'point' ? `point${plural} placé${plural}` : `trait${plural} tracé${plural}`;
@@ -1008,8 +1042,11 @@
 		return toScreen(line, scene, width, height);
 	}
 
-	/** Un trait à l'écran, en coordonnées SVG : la droite est découpée à la fenêtre, le segment tel quel */
-	function toScreen(line: DrawnLine, scene: FigureScene, width: number, height: number) {
+	/**
+	 * Un trait à l'écran, en coordonnées SVG : la droite est découpée à la fenêtre, la
+	 * demi-droite de son origine au bord (outil n° 85), le segment tel quel
+	 */
+	function toScreen(line: DrawnLine | DrawnRay, scene: FigureScene, width: number, height: number) {
 		const clipped = line.kind === 'segment' ? line : clipLineToWindow(line, scene.viewport);
 		if (!clipped) return null;
 		const transformer = createTransformer(scene.viewport, width, height);
@@ -1139,6 +1176,54 @@
 		const large = Math.abs(arc.sweep) > 180 ? 1 : 0;
 		return `M ${start.x} ${start.y} A ${rx} ${ry} 0 ${large} ${flag} ${end.x} ${end.y}`;
 	}
+
+	/** Outil n° 82 : les zones coloriées, en un seul tracé (pas de joint entre les rangées) */
+	function coloredPath(scene: FigureScene, width: number, height: number): string {
+		const shapes = figureShapes(scene, node.header);
+		const runs = coloredRuns(shapes.window ?? scene.viewport, shapes, objects);
+		const transformer = createTransformer(scene.viewport, width, height);
+		return runs
+			.map((run) => {
+				const a = transformer.mathToSvg(run.x, run.y + run.height);
+				const b = transformer.mathToSvg(run.x + run.width, run.y);
+				return `M${a.x} ${a.y}H${b.x}V${b.y}H${a.x}Z`;
+			})
+			.join('');
+	}
+
+	/** La région attendue : le disque, moins le petit disque (règle pair-impair) */
+	function regionPath(
+		region: ExpectedRegion,
+		scene: FigureScene,
+		width: number,
+		height: number
+	): string {
+		const transformer = createTransformer(scene.viewport, width, height);
+		return [region.disc, ...(region.hole ? [region.hole] : [])]
+			.map(({ center, radius }) => {
+				const c = transformer.mathToSvg(center.x, center.y);
+				const rx = radius * transformer.scaleX;
+				const ry = radius * transformer.scaleY;
+				return `M${c.x - rx} ${c.y}A${rx} ${ry} 0 1 0 ${c.x + rx} ${c.y}A${rx} ${ry} 0 1 0 ${c.x - rx} ${c.y}Z`;
+			})
+			.join('');
+	}
+
+	/** Les sommets d'un polygone, à l'écran */
+	function polygonPoints(
+		polygon: readonly Position[],
+		scene: FigureScene,
+		width: number,
+		height: number
+	): string {
+		const transformer = createTransformer(scene.viewport, width, height);
+		return polygon
+			.map((p) => {
+				const q = transformer.mathToSvg(p.x, p.y);
+				return `${q.x},${q.y}`;
+			})
+			.join(' ');
+	}
 </script>
 
 {#snippet layer({ scene, width, height }: { scene: FigureScene; width: number; height: number })}
@@ -1184,6 +1269,15 @@
 				/>
 			{/if}
 		{/if}
+		<!-- Outil n° 82 : les zones coloriées, sous les traits (le toucher passe au travers) -->
+		{#if objects.some((o) => o.kind === 'colorier')}
+			<path
+				data-testid="zone-coloriee"
+				class="zone-coloriee"
+				class:zone-juste={answer?.isCorrect === true}
+				d={coloredPath(scene, width, height)}
+			/>
+		{/if}
 		{#each placedPoints as point, i (i)}
 			{@const p = transformer.mathToSvg(point.x, point.y)}
 			<g
@@ -1196,11 +1290,15 @@
 				<line x1={p.x - 6} y1={p.y + 6} x2={p.x + 6} y2={p.y - 6} />
 			</g>
 		{/each}
-		{#each lines as line, i (i)}
+		{#each [...lines, ...rays] as line, i (i)}
 			{@const s = toScreen(line, scene, width, height)}
 			{#if s}
 				<line
-					data-testid={line.kind === 'segment' ? 'segment-eleve' : 'droite-eleve'}
+					data-testid={line.kind === 'segment'
+						? 'segment-eleve'
+						: line.kind === 'demidroite'
+							? 'demi-droite-eleve'
+							: 'droite-eleve'}
 					class="droite-eleve"
 					class:droite-juste={answer?.isCorrect === true}
 					class:droite-travail={workDone}
@@ -1388,7 +1486,11 @@
 					{@const s = toScreen(line, scene, width, height)}
 					{#if s}
 						<line
-							data-testid={line.kind === 'segment' ? 'bon-segment' : 'bonne-droite'}
+							data-testid={line.kind === 'segment'
+								? 'bon-segment'
+								: line.kind === 'demidroite'
+									? 'bonne-demi-droite'
+									: 'bonne-droite'}
 							class="bonne-droite"
 							x1={s.x1}
 							y1={s.y1}
@@ -1447,6 +1549,51 @@
 					<g data-testid="bon-arc" class="bon-cercle">
 						<path class="bon-cercle-trait" d={arcPath(solution, scene, width, height)} />
 					</g>
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Région à colorier (outil n° 82) : la région hachurée, ses cercles en pointillés -->
+				{#each step.checks as check, i (i)}
+					{#if check.kind === 'colorier'}
+						{@const region = regionSolution(check, step.expected, step.points)}
+						{#if region}
+							{@const id = `${uid}-${k}-${i}`}
+							<g data-testid="bonne-region" class="bonne-region">
+								<defs>
+									<pattern
+										id="{id}-hachures"
+										width="8"
+										height="8"
+										patternUnits="userSpaceOnUse"
+										patternTransform="rotate(45)"
+									>
+										<line class="bonne-region-hachure" x1="0" y1="0" x2="0" y2="8" />
+									</pattern>
+									{#if region.polygon}
+										<clipPath id="{id}-enclos">
+											<polygon points={polygonPoints(region.polygon, scene, width, height)} />
+										</clipPath>
+									{/if}
+								</defs>
+								<path
+									d={regionPath(region, scene, width, height)}
+									fill="url(#{id}-hachures)"
+									fill-rule="evenodd"
+									clip-path={region.polygon ? `url(#${id}-enclos)` : undefined}
+								/>
+								{#each [region.disc, ...(region.hole ? [region.hole] : [])] as circle, j (j)}
+									{@const center = transformer.mathToSvg(circle.center.x, circle.center.y)}
+									<ellipse
+										class="bonne-region-cercle"
+										cx={center.x}
+										cy={center.y}
+										rx={circle.radius * transformer.scaleX}
+										ry={circle.radius * transformer.scaleY}
+									/>
+								{/each}
+							</g>
+						{/if}
+					{/if}
 				{/each}
 			{/if}
 			{#if corrected}
@@ -1939,6 +2086,23 @@
 		pointer-events: none;
 	}
 
+	.zone-coloriee {
+		pointer-events: none;
+		fill: color-mix(in srgb, var(--color-primary) 30%, transparent);
+	}
+	.zone-coloriee.zone-juste {
+		fill: color-mix(in srgb, var(--color-success) 30%, transparent);
+	}
+	.bonne-region-hachure {
+		stroke: var(--color-success);
+		stroke-width: 2;
+	}
+	.bonne-region-cercle {
+		fill: none;
+		stroke: var(--color-success);
+		stroke-width: 2;
+		stroke-dasharray: 6 4;
+	}
 	.bon-cercle-trait {
 		fill: none;
 		stroke: var(--color-success);

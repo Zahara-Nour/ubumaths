@@ -40,6 +40,7 @@ import {
 	serializeConstructionAnswer,
 	type DrawnLine,
 	type DrawnObject,
+	type DrawnRay,
 	type DrawnRegle,
 	type DrawnRepere
 } from './answer';
@@ -635,6 +636,8 @@ export function addTap(
 	tool: ConstructionTool = 'droite',
 	options: TapOptions = {}
 ): Drawing {
+	// Outil n° 86 : codes et noms se posent ailleurs (`codes.ts`), jamais tracés
+	if (tool === 'noms' || tool === 'codes') return drawing;
 	if (tool === 'rapporteur' && drawing.protractor) {
 		const deg = markDegree(drawing.protractor, position);
 		return deg === null ? drawing : withObject(drawing, markOf(drawing.protractor, deg));
@@ -644,6 +647,9 @@ export function addTap(
 		if (!drawing.guide) return drawing;
 		return withObject(drawing, perpendicularThrough(drawing.guide, position));
 	}
+	// Pot de peinture (outil n° 82) : un toucher, sans départ ; la zone se calcule à part (`region.ts`)
+	if (tool === 'colorier')
+		return withObject(drawing, { kind: 'colorier', x: position.x, y: position.y });
 	if (tool === 'point') {
 		// Toucher un point déjà posé (double toucher) ne fait rien, comme le départ d'un trait
 		const placed = drawing.objects.some(
@@ -769,14 +775,16 @@ export function solutionLines(
 	drawn: readonly DrawnObject[] = [],
 	shapes?: FigureShapes,
 	expected?: ExpectedPoints
-): DrawnLine[] {
-	return checks.flatMap((check): DrawnLine[] => {
+): (DrawnLine | DrawnRay)[] {
+	return checks.flatMap((check): (DrawnLine | DrawnRay)[] => {
 		if (
 			check.kind === 'point' ||
+			check.kind === 'point_sur' ||
 			check.kind === 'cercle' ||
 			check.kind === 'mesure' ||
 			check.kind === 'mesure_segment' ||
-			check.kind === 'arc'
+			check.kind === 'arc' ||
+			check.kind === 'codes'
 		) {
 			return [];
 		}
@@ -800,6 +808,13 @@ export function solutionLines(
 			const [a, b] = check.points.map((name) => points.get(name));
 			return a && b ? [{ kind: 'segment', x1: a.x, y1: a.y, x2: b.x, y2: b.y }] : [];
 		}
+		// Outil n° 85 : la demi-droite [CD), de son origine C par D
+		if (check.kind === 'demidroite_par') {
+			const [c, d] = check.points.map((name) => points.get(name));
+			return c && d ? [{ kind: 'demidroite', x1: c.x, y1: c.y, x2: d.x, y2: d.y }] : [];
+		}
+		// Outil n° 82 : la région hachurée et son cercle, à part (`solutionRegion`)
+		if (check.kind === 'colorier') return [];
 		if (check.kind !== 'droite_par')
 			return polygonSolution(check, points, drawn.filter(isDrawnLine));
 		const a = points.get(check.points[0]);
@@ -959,15 +974,16 @@ export function solutionPoints(
 
 /**
  * La droite, découpée aux bords de la fenêtre (elle « dépasse des deux
- * côtés ») ; null si elle ne traverse pas la fenêtre.
+ * côtés ») ; la demi-droite (outil n° 85), de son origine au bord ; null si elle ne
+ * traverse pas la fenêtre.
  */
 export function clipLineToWindow(
-	line: DrawnLine,
+	line: DrawnLine | DrawnRay,
 	window: FigureWindow
 ): { x1: number; y1: number; x2: number; y2: number } | null {
 	const dx = line.x2 - line.x1;
 	const dy = line.y2 - line.y1;
-	let tMin = -Infinity;
+	let tMin = line.kind === 'demidroite' ? 0 : -Infinity;
 	let tMax = Infinity;
 	// Liang-Barsky, sur la droite entière (t de -∞ à +∞)
 	const sides: [number, number][] = [

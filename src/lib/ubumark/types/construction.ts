@@ -31,7 +31,14 @@ export const CONSTRUCTION_TOOLS = [
 	'compas',
 	'report',
 	'rapporteur',
-	'regle'
+	'regle',
+	// Outil n° 82 (chantier `outil-colorier-region`) : un toucher colore la zone fermée qui l'entoure
+	'colorier',
+	// Outil n° 86 : poser les noms des sommets, poser les codes (traits, angle droit)
+	'noms',
+	'codes',
+	// Outil n° 85 (`outil-demi-droite`) : l'origine, puis un point de passage
+	'demidroite'
 ] as const;
 export type ConstructionTool = (typeof CONSTRUCTION_TOOLS)[number];
 
@@ -223,7 +230,11 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'mesure_segment',
 	'segment_par',
 	'arc',
-	'segment_somme'
+	'segment_somme',
+	'colorier',
+	'codes',
+	'demidroite_par',
+	'point_sur'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -545,6 +556,75 @@ export interface SegmentThroughCheck {
 }
 
 /**
+ * Région à colorier (outil n° 82, chantier `outil-colorier-region`, phase 0 validée
+ * par David le 2026-11-29) : `colorier disque(O, rayon=3 cm)`, ou la partie commune
+ * d'un disque et d'un polygone de la figure, `colorier disque(P, rayon=4 cm) dans
+ * polygone(A, B, C, D)` (la chèvre dans son enclos). L'élève trace le cercle au
+ * compas (jugé comme `cercle(O, rayon=…)`), puis colorie au pot de peinture.
+ */
+export interface RegionCheck {
+	kind: 'colorier';
+	/** Le cercle du disque, jugé par `judgeCircles` : nom interne, jamais affiché */
+	disc: CircleCheck;
+	/**
+	 * Couronne (`sauf disque(O, rayon=2 cm)`, demandée par David le 2026-11-29) : le petit
+	 * disque retiré, même centre, rayon plus petit, même façon de donner le rayon
+	 */
+	hole?: CircleCheck;
+	/** Sommets du polygone (`dans polygone(…)`), tracé dans la figure ; absent : le disque seul */
+	within?: string[];
+	line: number;
+}
+
+/** Nom interne du cercle d'une région (pas un nom de point : jamais écrit par l'auteur) */
+export const REGION_DISC_NAME = '__disque';
+/** Nom interne du petit cercle d'une couronne */
+export const REGION_HOLE_NAME = '__trou';
+
+/** Les cercles à tracer d'une région : le disque, puis le petit disque d'une couronne */
+export function regionCircles(check: RegionCheck): CircleCheck[] {
+	return check.hole ? [check.disc, check.hole] : [check.disc];
+}
+
+/**
+ * `demidroite [CD)` (outil n° 85, chantier `outil-demi-droite`) : l'élève trace, à l'outil
+ * demi-droite, la demi-droite d'origine C qui passe par D. Dans une figure composée
+ * seulement (seule, elle en fait une d'une étape).
+ */
+export interface RayThroughCheck {
+	kind: 'demidroite_par';
+	/** L'origine, puis le point de passage */
+	points: [string, string];
+	line: number;
+}
+
+/** Une droite (AB), un segment [AB] ou une demi-droite [AB) de la figure, par deux points */
+export interface StraightRef {
+	kind: 'droite' | 'segment' | 'demidroite';
+	points: [string, string];
+}
+
+/** `(AB)`, `[AB]`, `[AB)` : comment l'écrire */
+export function straightRefText(ref: StraightRef): string {
+	const [a, b] = ref.points;
+	if (ref.kind === 'droite') return `(${a}${b})`;
+	return ref.kind === 'segment' ? `[${a}${b}]` : `[${a}${b})`;
+}
+
+/**
+ * `point F sur (AB) hors de [AB]` (outil n° 85) : l'élève place un point qui remplit une
+ * condition (sur un trait droit, et facultativement hors d'un autre), pas à une place
+ * exacte ; sur quadrillage seulement (un nœud qui la remplit), dans une figure composée.
+ */
+export interface PointOnCheck {
+	kind: 'point_sur';
+	name: string;
+	on: StraightRef;
+	off?: StraightRef;
+	line: number;
+}
+
+/**
  * `arc(A, O, B)` (outil n° 84, chantier `outil-compas-arcs`, phase 0 validée par David le
  * 2026-11-29) : l'élève trace au compas l'arc de centre O, de A à B dans le sens
  * trigonométrique (la convention de `arc(A, O, B)` du langage des figures). `points` : A,
@@ -589,10 +669,39 @@ export function arcText(points: readonly [string, string, string]): string {
 	return `arc(${points.join(', ')})`;
 }
 
+/**
+ * `codes AB = AC ; angle droit A` (outil n° 86, chantier `outil-figure-codes`, phase 0
+ * validée par David le 2026-11-29) : les faits de l'énoncé sur un polygone tracé. Avec
+ * l'outil `codes`, l'élève les code (traits de longueurs égales, petit carré de l'angle
+ * droit) ; avec l'outil `noms`, il nomme les sommets, et les faits doivent être vrais
+ * sur le dessin avec SES noms. Un code juste que l'énoncé ne demande pas est accepté ;
+ * seul un code faux fait perdre. `equal` : groupes de côtés de même longueur, chaque côté
+ * par ses deux bouts ; `rightAngles` : les sommets des angles droits. Seul dans la figure.
+ */
+export interface CodesCheck {
+	kind: 'codes';
+	equal: [string, string][][];
+	rightAngles: string[];
+	line: number;
+}
+
+/** L'écriture des faits dans les messages à l'auteur : `codes AB = AC ; angle droit A` */
+export function codesText(check: Pick<CodesCheck, 'equal' | 'rightAngles'>): string {
+	const facts = [
+		...check.equal.map((group) => group.map((side) => side.join('')).join(' = ')),
+		...check.rightAngles.map((vertex) => `angle droit ${vertex}`)
+	];
+	return `codes ${facts.join(' ; ')}`;
+}
+
 export type ConstructionCheck =
+	| RegionCheck
 	| DroiteParCheck
+	| CodesCheck
 	| ArcCheck
 	| SegmentThroughCheck
+	| RayThroughCheck
+	| PointOnCheck
 	| SegmentFigureCheck
 	| RuledPolygonCheck
 	| DiagonalRectangleCheck
@@ -625,8 +734,18 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	segment_par: 'segment',
 	arc: 'compas',
 	// Le segment est exigé aussi (cohérence du parseur) ; le Report est l'outil de départ
-	segment_somme: 'report'
+	segment_somme: 'report',
+	colorier: 'colorier',
+	codes: 'codes',
+	demidroite_par: 'demidroite',
+	point_sur: 'point'
 };
+
+/** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */
+export function regionTools(check: RegionCheck): ConstructionTool[] {
+	const centered = centeredCircleOf(check.disc.expression);
+	return [...(centered ? centeredCircleTools(centered) : (['compas'] as const)), 'colorier'];
+}
 
 /**
  * Figure composée (outil n° 45, chantier `outil-equerre-uni`, phase 0 validée par
@@ -634,10 +753,21 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
  * une figure en font un programme de construction, une étape par `verifier:`.
  * `null` : une vérification qui ne se mêle pas à une figure composée.
  */
-export type CompositeFamily = 'segment' | 'polygone' | 'segment_par' | 'cercle' | 'point';
+export type CompositeFamily =
+	| 'segment'
+	| 'polygone'
+	| 'segment_par'
+	| 'cercle'
+	| 'point'
+	| 'droite_par'
+	| 'demidroite_par'
+	| 'point_sur';
 
 export function compositeFamilyOf(check: ConstructionCheck): CompositeFamily | null {
 	if (check.kind === 'segment' || check.kind === 'segment_par') return check.kind;
+	// Outil n° 85 : la droite (AB), la demi-droite [CD), le point sous condition
+	if (check.kind === 'droite_par' || check.kind === 'demidroite_par') return check.kind;
+	if (check.kind === 'point_sur') return check.kind;
 	if (check.kind === 'cercle' || check.kind === 'point') return check.kind;
 	if (isRuledPolygonCheck(check)) return 'polygone';
 	return null;
@@ -654,7 +784,10 @@ function familyKey(check: ConstructionCheck): string {
  * messages d'avant (« … ne se mêle pas à d'autres vérifications »).
  */
 export function isCompositeFigure(checks: readonly ConstructionCheck[]): boolean {
-	if (checks.some((c) => c.kind === 'segment_par')) return true;
+	// Outil n° 85 : la demi-droite et le point sous condition n'existent que dans une figure
+	// composée (seuls, ils en font une d'une étape)
+	if (checks.some((c) => c.kind === 'segment_par' || c.kind === 'demidroite_par')) return true;
+	if (checks.some((c) => c.kind === 'point_sur')) return true;
 	if (new Set(checks.map(familyKey)).size < 2) return false;
 	return checks.every((c) => compositeFamilyOf(c) !== null);
 }
@@ -663,6 +796,9 @@ export function isCompositeFigure(checks: readonly ConstructionCheck[]): boolean
 export function compositeStepPalette(check: ConstructionCheck): ConstructionTool[] {
 	if (check.kind === 'segment') return ['regle', 'segment'];
 	if (check.kind === 'segment_par') return ['segment'];
+	if (check.kind === 'droite_par') return ['droite'];
+	if (check.kind === 'demidroite_par') return ['demidroite'];
+	if (check.kind === 'point_sur') return ['point'];
 	if (isRuledPolygonCheck(check)) return [...RULED_POLYGON_TOOLS];
 	if (check.kind === 'cercle') {
 		const centered = centeredCircleOf(check.expression);
@@ -682,7 +818,7 @@ export function compositeStepPalette(check: ConstructionCheck): ConstructionTool
 export function compositeBuiltNames(check: ConstructionCheck): string[] {
 	if (check.kind === 'segment') return [check.end];
 	if (isRuledPolygonCheck(check)) return check.points.slice(2);
-	if (check.kind === 'point') return [check.name];
+	if (check.kind === 'point' || check.kind === 'point_sur') return [check.name];
 	return [];
 }
 

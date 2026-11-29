@@ -48,6 +48,8 @@ import {
 import { assertComposite, judgeComposite } from './composite';
 import { CircleAuthorError, assertCircles, isCircleCheck, judgeCircles } from './circle';
 import { ArcAuthorError, assertArcs, isArcCheck, judgeArcs } from './arc';
+import { RegionAuthorError, assertRegion, judgeRegion } from './region';
+import { CodesAuthorError, assertCodes, isCodesCheck, judgeCodes } from './codes';
 import { PolygonAuthorError, givenVertices, judgePolygon } from './polygon';
 import { RuledPolygonAuthorError, assertRuledPolygon, judgeRuledPolygon } from './ruled-polygon';
 import {
@@ -163,6 +165,20 @@ function droiteParFeedback(
 		: `Ta droite ne passe pas par le point ${missed}.`;
 }
 
+/**
+ * `droite_par A ; B` comme étape d'une figure composée (outil n° 85) : une des droites
+ * tracées passe par A et B ; les autres sont celles d'autres étapes
+ */
+export function judgeDroitePar(
+	check: DroiteParCheck,
+	points: ReadonlyMap<string, Position>,
+	lines: DrawnLine[]
+): ConstructionVerdict {
+	return lines.some((l) => satisfies(l, check, points))
+		? { status: 'correct' }
+		: { status: 'incorrect', feedback: droiteParFeedback(check, lines, [], points) };
+}
+
 function isPolygonCheck(check: ConstructionCheck): check is PolygonCheck {
 	// Carré / rectangle cotés sur papier uni (PR 6 de `regle-graduee`) : `ruled-polygon.ts`
 	// … et le rectangle sans équerre (chantier `rectangle-sans-equerre`) : `diagonal-rectangle.ts`
@@ -184,6 +200,8 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof LineAuthorError ||
 		error instanceof CircleAuthorError ||
 		error instanceof ArcAuthorError ||
+		error instanceof RegionAuthorError ||
+		error instanceof CodesAuthorError ||
 		error instanceof TriangleAuthorError ||
 		error instanceof AngleAuthorError ||
 		error instanceof MeasureAuthorError ||
@@ -240,6 +258,26 @@ export function assertConstructionChecks(
 			throw asAuthorError(error);
 		}
 	}
+	// Région à colorier (outil n° 82) : seule dans la figure (garanti par le parseur)
+	const regionCheck = checks.find((c) => c.kind === 'colorier');
+	if (regionCheck) {
+		try {
+			assertRegion(regionCheck, expected, points, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+		return;
+	}
+	// Codes et noms à poser (outil n° 86) : seuls dans la figure (garanti par le parseur)
+	const codesCheck = checks.find(isCodesCheck);
+	if (codesCheck) {
+		try {
+			assertCodes(codesCheck, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+		return;
+	}
 	// Arcs de cercle (outil n° 84) : seuls dans la figure (garanti par le parseur)
 	const arcChecks = checks.filter(isArcCheck);
 	if (arcChecks.length > 0) {
@@ -254,7 +292,8 @@ export function assertConstructionChecks(
 			check.kind === 'point' ||
 			check.kind === 'droite' ||
 			check.kind === 'cercle' ||
-			check.kind === 'arc'
+			check.kind === 'arc' ||
+			check.kind === 'codes'
 		) {
 			continue;
 		}
@@ -332,6 +371,9 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
+		// Outil n° 85 : seulement dans une figure composée (`assertComposite`)
+		if (check.kind === 'point_sur') continue;
+		if (check.kind === 'colorier') continue;
 		if (!isPolygonCheck(check)) {
 			// Deux points confondus : toute droite par l'un passerait pour juste
 			const [a, b] = check.points.map((name) => positionOf(points, name));
@@ -370,6 +412,16 @@ export function judgeConstruction(
 	// Figure composée (outil n° 45) : un programme d'étapes, `composite.ts`
 	if (source !== undefined && isCompositeFigure(allChecks)) {
 		return judgeComposite(allChecks, source, shapes?.tools ?? [], answer);
+	}
+	// Codes et noms à poser (outil n° 86) : seuls dans la figure (garanti par le parseur) ;
+	// sa réponse n'est pas un tracé (`codes.ts`)
+	const codesCheck = allChecks.find(isCodesCheck);
+	if (codesCheck) {
+		try {
+			return judgeCodes(codesCheck, shapes, answer);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
 	}
 	// Angle à mesurer (lot 6) : seul dans la figure (garanti par le parseur) ; les repères ne
 	// sont pas notés, la mesure tapée l'est
@@ -418,10 +470,19 @@ export function judgeConstruction(
 	// Règle graduée posée (chantier `regle-graduee`) hors d'un segment de longueur donnée :
 	// sans son outil, réponse forgée ; le segment est seul dans la figure (garanti par le parseur)
 	const segmentLength = allChecks.find((c) => c.kind === 'segment');
-	// … ou d'un cercle de rayon donné en cm (PR 3), seul avec d'autres cercles (garanti par le parseur)
+	// … ou d'un cercle de rayon donné en cm (PR 3), seul avec d'autres cercles (garanti par le
+	// parseur), ou d'une région à colorier dont le disque a un rayon en cm (outil n° 82)
+	const regionCheck = allChecks.find((c) => c.kind === 'colorier');
 	const rulerCircle = allChecks.some(
-		(c) => c.kind === 'cercle' && centeredCircleOf(c.expression)?.kind === 'longueur'
+		(c) =>
+			(c.kind === 'cercle' && centeredCircleOf(c.expression)?.kind === 'longueur') ||
+			(c.kind === 'colorier' && centeredCircleOf(c.disc.expression)?.kind === 'longueur')
 	);
+	// Le pot de peinture hors d'une région à colorier : sans son outil, réponse forgée
+	if (!regionCheck && objects.some((o) => o.kind === 'colorier')) return { status: 'incorrect' };
+	// Revue (outil n° 85) : une demi-droite ne se trace que dans une figure composée (une seule
+	// demi-droite en est une d'une étape) ; ailleurs, réponse forgée
+	if (objects.some((o) => o.kind === 'demidroite')) return { status: 'incorrect' };
 	// … ou d'un triangle rectangle coté en cm (PR 4), seul dans la figure (garanti par le parseur)
 	const rulerTriangle = allChecks.some(
 		(c) => c.kind === 'triangle' && c.lengths.some(isRuledLength)
@@ -484,6 +545,14 @@ export function judgeConstruction(
 		}
 	}
 
+	// Région à colorier (outil n° 82) : seule dans la figure (garanti par le parseur)
+	if (regionCheck) {
+		try {
+			return judgeRegion(regionCheck, expected, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	// Arcs de cercle (outil n° 84) : seuls dans la figure (garanti par le parseur)
 	const arcChecks = allChecks.filter(isArcCheck);
 	if (arcChecks.length > 0) {

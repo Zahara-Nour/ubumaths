@@ -26,6 +26,7 @@
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
 	import { buildFigureScene } from '#lib/ubumark/utils/figure-scene.ts';
 	import { accentTspans, figureToSvg, type FigureShape } from '#lib/ubumark/utils/figure-svg.ts';
+	import { isPointElement } from '#lib/geometry-core/types/elements.ts';
 	import FigureErrors from './FigureErrors.svelte';
 	import { OVER_BUDGET_MESSAGE, readRenderBudget, withinBudget } from '../render-budget';
 	import { readContentLocale } from '../content-locale';
@@ -43,6 +44,8 @@
 		 * d'un `role="img"` sont cachés aux lecteurs d'écran
 		 */
 		interactive?: boolean;
+		/** Noms des points cachés : l'élève les pose (outil n° 86, `FigureCodesView`) */
+		hidePointLabels?: boolean;
 	}
 
 	let {
@@ -50,7 +53,8 @@
 		errorsVisible,
 		class: className = '',
 		overlay,
-		interactive = false
+		interactive = false,
+		hidePointLabels = false
 	}: Props = $props();
 
 	const budget = readRenderBudget();
@@ -65,7 +69,16 @@
 			warnings: []
 		}
 	);
-	let drawing = $derived(result.scene ? figureToSvg(result.scene, node.header.size) : null);
+	let svgDrawing = $derived(result.scene ? figureToSvg(result.scene, node.header.size) : null);
+	/** Outil n° 86 : sans les noms des points (les textes et les mesures restent) */
+	let drawing = $derived.by(() => {
+		if (!svgDrawing || !hidePointLabels || !result.scene) return svgDrawing;
+		const pointIds = new Set(result.scene.elements.filter(isPointElement).map((e) => e.id));
+		return {
+			...svgDrawing,
+			shapes: svgDrawing.shapes.filter((s) => !(s.kind === 'label' && pointIds.has(s.elementId)))
+		};
+	});
 </script>
 
 {#snippet shapesList(shapes: FigureShape[])}
