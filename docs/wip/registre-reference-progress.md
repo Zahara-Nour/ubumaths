@@ -831,3 +831,13 @@ Reprise du chantier ; David : « on suit ton ordre », PR à part avant `.intég
   verts ; `check:incremental` 0 erreur.
 - **Vu, hors périmètre** : `x=x+a dans [0;1]` → `S = ∅` (vrai sauf a = 0, comme sans `dans`) ;
   `x>a dans [0;1]` → « Je ne sais pas encore résoudre cette inéquation » (refus, pas faux).
+
+### Revue (2026-11-29)
+
+- Revue `code-reviewer` (opus) : aucun bloquant, aucune réponse fausse introduite ; ~45 lignes
+  sondées (refus à bon droit, familles périodiques, inéquations, degrés, lettre posée, autre
+  inconnue, pas de refus en trop). Mineur pris : commentaire sur `intervalTyped`.
+- **Restent FAUX, déjà sur main, cause dans le solveur (hors PR)** : `.solve sqrt(x+a)=1` → `S = ∅`
+  avec ou sans `dans` (a = 0,5 : x = 0,5 ; `solve()` rend `no-solution`) ; `.solve x-x=a` et
+  `0x=a` → `S = ∅` (faux pour a = 0 ; `parameterSolveRefusal` sort sur le degré 0). À porter au
+  registre des écarts.

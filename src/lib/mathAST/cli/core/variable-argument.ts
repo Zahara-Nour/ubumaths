@@ -567,7 +567,11 @@ export interface CommandArguments {
 	readonly assignments: readonly Assignment[];
 	/** `dans INTERVALLE` (`.résoudre`, `.variations`) */
 	readonly interval: string | null;
-	/** L'ensemble de `dans` tel que tapé (virgule gardée) : cité dans un refus */
+	/**
+	 * L'ensemble de `dans` tel que tapé (virgule gardée) : cité dans un refus.
+	 * Lu par `.solve` seul, sur SA lecture de la ligne ; jamais réécrit par
+	 * `writeCommandArguments` ni substitué par l'Atelier.
+	 */
 	readonly intervalTyped?: string;
 	/** `et EXPR` (`.équivalent`) */
 	readonly other: string | null;
