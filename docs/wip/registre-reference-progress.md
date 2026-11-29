@@ -1,21 +1,18 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR 2c mergée (#2501), .intégrer à préparer
+status: frontière de la virgule mergée (#3360), .intégrer à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, frontière de la virgule écrite et relue, PR à ouvrir._
+_Mis à jour le 2026-11-29, après #3360._
 
-- **État** : #3350 mergée. Faits : 0, 1, 1 bis, 2a, 2b, 2c. Frontière point / virgule (ADR 0046)
-  CODÉE et commitée sur la branche, poussée sans PR : porte `cli/core/door.ts`,
-  `WebReplEngine.executeTyped`, registre en langue interne (§ PR frontière de la virgule —
-  écriture, en fin de journal). 45 029 tests verts, `check:incremental` 0 erreur, cliquet et lint
-  rapide tenus, `docs:check-a-jour` vert.
-- **Prochaine action** : revue `code-reviewer` (opus) FAITE et corrigée (§ Revue de la PR, en fin
-  de journal). Reste : (1) `git merge origin/main`, push, ouvrir la PR, `pnpm pr:merger <n>` ;
-  (2) après merge : ce bloc, puis `.intégrer` (réponses Q-a à Q-e, § Réponses de David).
+- **État** : #3360 mergée (frontière point / virgule, ADR 0046 : porte `cli/core/door.ts`,
+  `WebReplEngine.executeTyped`, registre en langue interne ; revue opus faite, § Revue de la PR en
+  fin de journal). Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière de la virgule.
+- **Prochaine action** : `.intégrer` (réponses Q-a à Q-e, § Réponses de David) — nouveau worktree
+  depuis `origin/main`.
 - **En attente de David** : rien de bloquant. Lui ont été dites, sans réponse demandée : les 4
   limites de la PR (texte de `.stats` / `.linreg` encore à la virgule dans le registre ; quatre
   appels de traduction dans `calcul.ts` ; `°` et `π` lus dans `execute` ; pas de vérification à
@@ -30,9 +27,8 @@ _Mis à jour le 2026-11-29, frontière de la virgule écrite et relue, PR à ouv
   un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
   `exactValueToShow` ; sonder par `WebReplEngine.execute` / `executeTyped` (script `tsx`), jamais
   `pnpm math` ; `readExactValue` (`statistics/`) lit la virgule, partagé avec le bloc : ne pas le
-  changer ; ADR et glossaire sont sur la BRANCHE, pas encore sur `main`.
-- **Worktree / branche** : `../ubumaths-wt-registre-reference`,
-  `refactor/registre-reference-frontiere-virgule`.
+  changer.
+- **Worktree / branche** : aucun (retirés après #3360) ; à créer pour `.intégrer`.
 
 ---
 
