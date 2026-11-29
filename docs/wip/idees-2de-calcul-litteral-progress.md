@@ -2,16 +2,57 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture._
+_Mis à jour le 2026-11-29, phase 0 envoyée à David._
 
-- **État** : rubrique 2L réservée (`046231067a`) ; relevé des 55 exercices en cours (quatre lots lus par des agents).
-- **Prochaine action** : relire les verdicts du relevé dans leur code, écrire `idees-2de-calcul-litteral-releve.md`, puis les fiches de phase 0.
-- **En attente de David** : rien.
-- **Pièges en cours** : les codes 2N52 et 2N61 du tableau n'existent plus qu'en anciennes versions ; leur contenu est passé en 2L22 et 2L31.
+- **État** : relevé écrit (`idees-2de-calcul-litteral-releve.md`, verdicts revérifiés en base) ; phase 0 sur la page à cocher (24 fiches : F1 à F14 variations de 14 modèles publiés, N1 à N8 modèles neufs, O1 outil, R laissées).
+- **Prochaine action** : lire les verdicts (`ArtifactData list verdicts`), consigner, réserver les 14 modèles publiés retenus dans le tableau de répartition, puis écrire le gros lot.
+- **En attente de David** : verdicts de la page à cocher, dont la question de N5 (modèle sans point ?).
+- **Pièges en cours** : 2N52 et 2N61 n'existent plus qu'en anciennes versions (contenu en 2L22, 2L31) ; N3 suppose une règle « un seul quotient », à vérifier avant d'écrire ; la case « résolution » ne finit que sur `x = valeur`.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-calcul-litteral`, `feat/idees-2de-calcul-litteral`.
+
+Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
 
 ## Ouverture (2026-11-29)
 
 - Rubrique « Calcul littéral, équations, inéquations » de Seconde : 55 exercices, de 2L10-1 à 2L31-2 (anciennes versions exclues).
 - Lots du relevé : A (2L10, 2L11), B (2L12, 2L13), C (2L14, 2L20, 2L21), D (2L22, 2L30, 2L31).
 - Nos modèles comparés : Seconde (points 2-262 à 2-281, 2-284, 2-285, 2-326, 2-328, 2-330, 2-337, 2-424, 2-429 à 2-432, 2-446 à 2-463, 2-489, 2-496), plus les voisins de 3e, 4e et 5e.
+
+## Phase 0 (2026-11-29)
+
+Fiches (détail sur la page à cocher et dans le relevé). Si tout est oui : 42 variations sur 14 modèles
+publiés, 8 modèles neufs (26 variations), tous en Seconde.
+
+| Fiche | Idée                                                                          | Recommandation                               | Point                       |
+| ----- | ----------------------------------------------------------------------------- | -------------------------------------------- | --------------------------- |
+| F1    | Factoriser : facteur commun, A² − B² affines, « pas factorisable »            | 5 variations de d1648508                     | 2-262                       |
+| F2    | Application numérique : Ep, résistances en parallèle, °F                      | 3 variations de c1c9cfc3                     | 2-496                       |
+| F3    | Isoler une grandeur : trapèze, rectangle, taux, littéral pur                  | 4 variations de ec690625                     | 2-273                       |
+| F4    | Équations du 1er degré plus riches, une en case « résolution »                | 4 variations de 834c734f                     | 2-279                       |
+| F5    | Se ramener au produit nul                                                     | 4 variations de bb3b8e76                     | 2-267                       |
+| F6    | Équations avec un carré                                                       | 3 variations de ac9579d6                     | 2-281                       |
+| F7    | Équation quotient, solution écartée                                           | 3 variations de 9ed8c72e                     | 2-269                       |
+| F8    | Mettre en inéquation : deux tarifs, figure, programme                         | 3 variations de ab668c94                     | 2-278                       |
+| F9    | Inéquations avec parenthèses ou quotient                                      | 2 variations de bb5fa6ef                     | 2-280                       |
+| F10   | Encadrer mx + p (m < 0, racine)                                               | 2 variations de d15b096f                     | 2-424                       |
+| F11   | Encadrer mx + py                                                              | 1 variation de 57585d68                      | 2-263                       |
+| F12   | Inéquation produit sans tableau fourni                                        | 3 variations de 71174c9c                     | 2-450                       |
+| F13   | Inéquation quotient sans tableau fourni                                       | 2 variations de 118c4696                     | 2-451                       |
+| F14   | Choisir la forme puis calculer (a ≠ 1)                                        | 3 variations de 610a25fb                     | 2-275                       |
+| N1    | Identités remarquables, coefficients négatifs ou fractions                    | nouveau modèle, 4 variations                 | 2-262                       |
+| N2    | Développer et réduire une somme de carrés et de produits                      | nouveau modèle, 5 variations                 | 2-262                       |
+| N3    | Écrire en un seul quotient                                                    | nouveau modèle, 4 variations                 | 2-262                       |
+| N4    | Calculer une expression (x négatif, fraction, racine)                         | nouveau modèle, 4 variations                 | 2-262                       |
+| N5    | Ces nombres sont-ils solutions ?                                              | nouveau modèle, 2 variations                 | **sans point ? (question)** |
+| N6    | Trouver l'erreur dans une résolution                                          | nouveau modèle, 2 variations                 | 2-279                       |
+| N7    | Position relative de deux droites, par le calcul                              | nouveau modèle, 2 variations                 | 2-280                       |
+| N8    | Problèmes qui mènent à ax + b = cx + d                                        | nouveau modèle, 3 variations                 | 2-279                       |
+| O1    | Résoudre ligne par ligne une inéquation ou un produit nul                     | à ajouter à `outils-manquants.md`, plus tard | —                           |
+| R     | Collège déjà couvert ; forme canonique, 2nd degré non factorisé (hors bornes) | rien                                         | —                           |
+
+Questions posées à David :
+
+- **N5** : aucun point de Seconde ne dit « tester une solution » (5-036 est de 5e, interdit pour un modèle
+  de 2de). Recommandation : modèle rangé sans point.
+- **O1** : l'ajouter à la liste des outils manquants, « plus tard ».
+- **Question d'accès** des migrations : personne ne gagne d'accès (rangement et variations).
