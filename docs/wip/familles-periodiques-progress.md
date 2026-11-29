@@ -8,13 +8,13 @@ status: PR 1 (#3371) et PR 2 (#3384) mergées ; PR 3 solveur à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture de la PR 3._
+_Mis à jour le 2026-11-29, après #3393._
 
-- **État** : PR 1 (#3371) et PR 2 (#3384) mergées. PR 3 (solveur) ouverte : V143 et V144 verts, règle « la valeur sans π est la base, les autres bases de part et d'autre » codée pour le domaine et le solveur, ADR 0047 amendé, doc système à jour, revue Opus faite et corrigée, vu à l'écran (`e2e/verifs/atelier-familles-periodiques.spec.ts`).
-- **Prochaine action** : après le merge de la PR 3, barrer V143 et V144 au registre (numéro de la PR), inscrire au registre les défauts antérieurs relevés par la revue (« PR 3 — fait », en bas), puis proposer à David la clôture du chantier (versement, journal archivé ; le lot `mathast-second-degre` attend cette clôture).
-- **En attente de David** : rien.
-- **Pièges en cours** : le domaine n'appelle pas le solveur (boucle) ; `displayFamilies` (2kπ/3) reste prioritaire ; repli approché pour le solveur seul ; sondes par `runInput`, jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …` ; le port 5176 est pris par une autre session (serveur de ce worktree : 5177).
-- **Worktree / branche** : `../ubumaths-wt-familles-periodiques-solveur` · `feat/familles-periodiques-solveur`.
+- **État** : les trois PR sont mergées (#3371 brique, #3384 domaine, #3393 solveur). L117, V138, V143, V144 barrés au registre. Règle d'écriture « la valeur sans π est la base, les autres bases de part et d'autre » en place pour `.domaine` et `.résoudre` (ADR 0047 amendé). Défauts antérieurs relevés en route inscrits au registre : V145 à V149.
+- **Prochaine action** : clôture du chantier, si David dit oui : recompter le découpage de l'ADR 0047 contre les PR mergées, vérifier que le durable est dans `docs/systeme/mathast/README.md`, archiver ce journal, passer l'ADR à « réalisée », libérer le lot `mathast-second-degre` (`docs/wip/ecarts-lots.md`).
+- **En attente de David** : (1) oui ou non à la clôture ; (2) rien n'est déployé : `pnpm deploy:prod` sur sa demande seulement.
+- **Pièges en cours** : aucun en cours ; pour un chantier voisin : le domaine n'appelle pas le solveur (boucle), `displayFamilies` (2kπ/3) reste prioritaire, sondes par `runInput`, jamais `pnpm math`.
+- **Worktree / branche** : aucun (retirés après #3393).
 
 ## Pourquoi
 
