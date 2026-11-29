@@ -1,20 +1,20 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: PR 1 mergée (#3377), PR 2 en PR
+status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 à préparer
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 2 revue et corrigée, PR ouverte._
+_Mis à jour le 2026-11-29, après #3387 (PR 2, Résoudre une équation)._
 
-- **État** : PR 2 (`.résoudre f(x) = …` + bouton « Résoudre ») revue (Opus) et corrigée, poussée, PR ouverte ; `pnpm pr:merger` la merge quand la CI est verte (vérifier `gh pr list --search head:feat/morceaux-resoudre --state all`).
-- **Prochaine action** : PR mergée → mettre à jour ce bloc ; puis PR 3 (inéquations, `.résoudre f(x) < 4`) : phase 0 à détailler et faire valider par David avant tout code.
-- **En attente de David** : rien. (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
-- **Pièges en cours** : édition par heredoc Python long bloquée par une garde de sécurité → script dans le scratchpad, `python3 -I <script>`. Capture des étapes : la console défile, copier `.etapes` par-dessus la page (`e2e/verifs/atelier-morceaux-resoudre.spec.ts`).
-- **Worktree / branche** : `../ubumaths-wt-morceaux-etude-resoudre`, `feat/morceaux-resoudre` (retirés par `pr:merger`).
+- **État** : PR 1 (#3377, Tabuler) et PR 2 (#3387, `.résoudre f(x) = …` + bouton « Résoudre », une étape par morceau) mergées. Non déployées (`deploy:prod` sur demande de David seulement).
+- **Prochaine action** : PR 3, inéquations (`.résoudre f(x) < 4` → `S = ]−∞ ; 2[`) : détailler sa phase 0 (§ Phase 0, PR 3) et la faire valider par David AVANT tout code. Piste : `piecewise-solve.ts` (même découpage), `solveSteps` d'une inéquation sur l'ensemble du morceau (aujourd'hui `restrictedSteps` ne prend que des solutions isolées : à étendre aux ensembles).
+- **En attente de David** : validation de la phase 0 de la PR 3 (pas encore écrite). (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
+- **Pièges en cours** : édition par heredoc Python long bloquée par une garde de sécurité → script dans le scratchpad, `python3 -I <script>`. `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable aujourd'hui).
+- **Worktree / branche** : aucun (celui de la PR 2 retiré).
 
 ## Contexte
 
