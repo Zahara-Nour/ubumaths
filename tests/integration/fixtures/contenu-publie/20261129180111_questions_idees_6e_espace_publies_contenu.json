@@ -1,0 +1,1437 @@
+{
+	"migration": "supabase/migrations/20261129180111_questions_idees_6e_espace_publies_contenu.sql",
+	"modeles": [
+		{
+			"id": "b80d1619-1738-4a0e-ba1a-4d13fc9f2507",
+			"title": "Nommer un solide, prisme droit compris",
+			"fichier": "b80d1619.json",
+			"avant": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "6"
+							}
+						],
+						"statement": "Comment s'appelle ce solide ?\n\n```solide\nforme: prisme {{if:o==1|triangle 3 2.5 4|{{if:o==2|triangle-rectangle 3 2 4.5|triangle 4 2 3}}}}\n```\n\n```choix\n- C'est un cube.\n- C'est un pavé.\n- C'est une boule.\n- C'est un cône.\n- C'est une pyramide.\n- C'est un cylindre.\n- C'est un prisme droit.\n```",
+						"variables": [
+							{
+								"name": "o",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"Il a deux faces pareilles, face à face : ce sont des triangles, ses $\\textcolor{{{color:primary.0}}}{\\text{bases}}$. Ses autres faces, les faces latérales, sont des rectangles.",
+								"C'est $\\textcolor{{{color:primary.0}}}{\\text{un prisme droit}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "4"
+							}
+						],
+						"statement": "Comment s'appelle ce solide ?\n\n```solide\nforme: pyramide triangle {{if:o==1|3.5 3.5|{{if:o==2|4 3|3 4}}}}\n```\n\n```choix\n- C'est un cube.\n- C'est un pavé.\n- C'est une boule.\n- C'est un cône.\n- C'est une pyramide.\n- C'est un cylindre.\n- C'est un prisme droit.\n```",
+						"variables": [
+							{
+								"name": "o",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"Toutes ses faces sont des triangles, et trois d'entre eux se rejoignent en un même sommet, en haut.",
+								"Un prisme droit aurait deux triangles face à face, reliés par des rectangles.",
+								"C'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{r}}"
+							}
+						],
+						"statement": "Comment s'appelle ce solide ?\n\n```solide\nforme: {{if:s==1|boule 2|{{if:s==2|cone 1.5 3.5|{{if:s==3|pyramide carree 3 3.5|{{if:s==4|pyramide rectangle 4 2.5 3.5|cylindre 1.5 3}}}}}}}}\n```\n\n```choix\n- C'est un cube.\n- C'est un pavé.\n- C'est une boule.\n- C'est un cône.\n- C'est une pyramide.\n- C'est un cylindre.\n- C'est un prisme droit.\n```",
+						"variables": [
+							{
+								"name": "s",
+								"expression": "1..5"
+							},
+							{
+								"name": "r",
+								"expression": "{{if:s==1|2|{{if:s==2|3|{{if:s==3|4|{{if:s==4|4|5}}}}}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"{{if:s==1|Elle est toute ronde : ni face plane, ni sommet, ni arête. C'est $\\textcolor{{{color:primary.0}}}{\\text{une boule}}$.|{{if:s==2|Une base ronde, un disque, et une face courbe qui finit en pointe : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cône}}$.|{{if:s==3|Une base carrée et quatre triangles qui se rejoignent en un sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$.|{{if:s==4|Une base rectangle et quatre triangles qui se rejoignent en un sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$.|Deux disques face à face, reliés par une face courbe. Ses bases ne sont pas des polygones : ce n'est pas un prisme droit, c'est $\\textcolor{{{color:primary.0}}}{\\text{un cylindre}}$.}}}}}}}}"
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Lequel de ces solides est un prisme droit ?\n\n````choix\n- ```solide\n  forme: prisme {{if:o==1|triangle 3 2.5 4|{{if:o==2|triangle-rectangle 3 2 4.5|triangle 4 2 3}}}}\n  ```\n- ```solide\n  forme: pyramide triangle 3.5 3.5\n  ```\n- ```solide\n  forme: cylindre 1.5 3\n  ```\n- ```solide\n  forme: cone 1.5 3.5\n  ```\n````",
+						"variables": [
+							{
+								"name": "o",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"Un prisme droit a deux bases pareilles, des polygones, face à face, reliées par des rectangles.",
+								"La pyramide finit en pointe ; le cylindre et le cône ont des bases rondes.",
+								"C'est $\\textcolor{{{color:primary.0}}}{\\text{le solide aux deux triangles face à face}}$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Prisme à base isocèle",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "2"
+						},
+						"description": "Prisme couché, base triangle rectangle",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Erreur : prisme pris pour une pyramide",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "3"
+						},
+						"description": "Erreur : prisme pris pour un pavé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Pyramide à base triangle",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "2"
+						},
+						"description": "Erreur : pyramide à base triangle prise pour un prisme",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "2",
+							"s": "1"
+						},
+						"description": "Boule",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["3"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "3",
+							"s": "2"
+						},
+						"description": "Cône",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "4",
+							"s": "4"
+						},
+						"description": "Pyramide à base rectangle",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["5"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "5",
+							"s": "5"
+						},
+						"description": "Cylindre",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"r": "5",
+							"s": "5"
+						},
+						"description": "Erreur : cylindre pris pour un prisme droit",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"r": "3",
+							"s": "2"
+						},
+						"description": "Erreur : cône pris pour une pyramide",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Le prisme parmi quatre solides",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Erreur : la pyramide à base triangle",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "2"
+						},
+						"description": "Erreur : le cylindre",
+						"variationIndex": 3
+					}
+				],
+				"description": "Sept noms : prisme droit debout ou couché, pyramide à base triangle (piège), boule, cône, pyramide, cylindre ; lequel est un prisme droit parmi quatre solides"
+			},
+			"apres": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "6"
+							}
+						],
+						"statement": "Comment s'appelle ce solide ?\n\n```solide\nforme: prisme {{if:o==1|triangle 3 2.5 4|{{if:o==2|triangle-rectangle 3 2 4.5|triangle 4 2 3}}}}\n```\n\n```choix\n- C'est un cube.\n- C'est un pavé.\n- C'est une boule.\n- C'est un cône.\n- C'est une pyramide.\n- C'est un cylindre.\n- C'est un prisme droit.\n```",
+						"variables": [
+							{
+								"name": "o",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"Il a deux faces pareilles, face à face : ce sont des triangles, ses $\\textcolor{{{color:primary.0}}}{\\text{bases}}$. Ses autres faces, les faces latérales, sont des rectangles.",
+								"C'est $\\textcolor{{{color:primary.0}}}{\\text{un prisme droit}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "4"
+							}
+						],
+						"statement": "Comment s'appelle ce solide ?\n\n```solide\nforme: pyramide triangle {{if:o==1|3.5 3.5|{{if:o==2|4 3|3 4}}}}\n```\n\n```choix\n- C'est un cube.\n- C'est un pavé.\n- C'est une boule.\n- C'est un cône.\n- C'est une pyramide.\n- C'est un cylindre.\n- C'est un prisme droit.\n```",
+						"variables": [
+							{
+								"name": "o",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"Toutes ses faces sont des triangles, et trois d'entre eux se rejoignent en un même sommet, en haut.",
+								"Un prisme droit aurait deux triangles face à face, reliés par des rectangles.",
+								"C'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{r}}"
+							}
+						],
+						"statement": "Comment s'appelle ce solide ?\n\n```solide\nforme: {{if:s==1|boule 2|{{if:s==2|cone 1.5 3.5|{{if:s==3|pyramide carree 3 3.5|{{if:s==4|pyramide rectangle 4 2.5 3.5|cylindre 1.5 3}}}}}}}}\n```\n\n```choix\n- C'est un cube.\n- C'est un pavé.\n- C'est une boule.\n- C'est un cône.\n- C'est une pyramide.\n- C'est un cylindre.\n- C'est un prisme droit.\n```",
+						"variables": [
+							{
+								"name": "s",
+								"expression": "1..5"
+							},
+							{
+								"name": "r",
+								"expression": "{{if:s==1|2|{{if:s==2|3|{{if:s==3|4|{{if:s==4|4|5}}}}}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"{{if:s==1|Elle est toute ronde : ni face plane, ni sommet, ni arête. C'est $\\textcolor{{{color:primary.0}}}{\\text{une boule}}$.|{{if:s==2|Une base ronde, un disque, et une face courbe qui finit en pointe : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cône}}$.|{{if:s==3|Une base carrée et quatre triangles qui se rejoignent en un sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$.|{{if:s==4|Une base rectangle et quatre triangles qui se rejoignent en un sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$.|Deux disques face à face, reliés par une face courbe. Ses bases ne sont pas des polygones : ce n'est pas un prisme droit, c'est $\\textcolor{{{color:primary.0}}}{\\text{un cylindre}}$.}}}}}}}}"
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Lequel de ces solides est un prisme droit ?\n\n````choix\n- ```solide\n  forme: prisme {{if:o==1|triangle 3 2.5 4|{{if:o==2|triangle-rectangle 3 2 4.5|triangle 4 2 3}}}}\n  ```\n- ```solide\n  forme: pyramide triangle 3.5 3.5\n  ```\n- ```solide\n  forme: cylindre 1.5 3\n  ```\n- ```solide\n  forme: cone 1.5 3.5\n  ```\n````",
+						"variables": [
+							{
+								"name": "o",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"Un prisme droit a deux bases pareilles, des polygones, face à face, reliées par des rectangles.",
+								"La pyramide finit en pointe ; le cylindre et le cône ont des bases rondes.",
+								"C'est $\\textcolor{{{color:primary.0}}}{\\text{le solide aux deux triangles face à face}}$."
+							]
+						}
+					},
+					{
+						"hint": "Compte les sommets, puis regarde si une face est courbe.",
+						"blanks": [
+							{
+								"expectedAnswer": "{{if:s==1|cylindre|{{if:s==2|cône|{{if:s==3|boule|{{if:s==4|pyramide|cube}}}}}}}}"
+							}
+						],
+						"statement": "{{P}} Qui suis-je ?\n\nÉcris le nom du solide, sans « un » ni « une ».\n\nNom du solide : [_]",
+						"variables": [
+							{
+								"name": "s",
+								"expression": "1..5"
+							},
+							{
+								"name": "P",
+								"expression": "{{if:s==1|J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie.|{{if:s==2|J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet.|{{if:s==3|Je suis toute ronde : je n'ai ni face plane, ni arête, ni sommet.|{{if:s==4|J'ai une face de plus que ma base n'a de côtés : ma base, et des triangles qui se rejoignent en un même sommet.|Je suis un pavé dont toutes les arêtes ont la même longueur.}}}}}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"{{if:s==1|Deux disques pareils face à face, reliés par une face courbe : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cylindre}}$. Ce n'est pas un prisme droit : les bases d'un prisme sont des polygones, pas des disques.|{{if:s==2|Un disque, une face courbe et un seul sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cône}}$. Une pyramide, elle, a des arêtes, et toutes ses faces sont planes.|{{if:s==3|Ni face plane, ni arête, ni sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une boule}}$. La sphère n'est que sa surface ; le solide plein s'appelle une boule.|{{if:s==4|Une base, et des triangles qui se rejoignent en un même sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$. Si sa base a $4$ côtés, elle a $4$ triangles, donc $5$ faces : une de plus que de côtés.|Un pavé dont toutes les arêtes ont la même longueur a six faces carrées, toutes pareilles : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cube}}$.}}}}}}}}"
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Prisme à base isocèle",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "2"
+						},
+						"description": "Prisme couché, base triangle rectangle",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Erreur : prisme pris pour une pyramide",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "3"
+						},
+						"description": "Erreur : prisme pris pour un pavé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Pyramide à base triangle",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "2"
+						},
+						"description": "Erreur : pyramide à base triangle prise pour un prisme",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "2",
+							"s": "1"
+						},
+						"description": "Boule",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["3"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "3",
+							"s": "2"
+						},
+						"description": "Cône",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "4",
+							"s": "4"
+						},
+						"description": "Pyramide à base rectangle",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["5"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"r": "5",
+							"s": "5"
+						},
+						"description": "Cylindre",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"r": "5",
+							"s": "5"
+						},
+						"description": "Erreur : cylindre pris pour un prisme droit",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["4"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"r": "3",
+							"s": "2"
+						},
+						"description": "Erreur : cône pris pour une pyramide",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Le prisme parmi quatre solides",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "1"
+						},
+						"description": "Erreur : la pyramide à base triangle",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"o": "2"
+						},
+						"description": "Erreur : le cylindre",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["cylindre"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "1",
+							"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+						},
+						"description": "Cylindre",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["Cylindre"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "1",
+							"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+						},
+						"description": "Cylindre, majuscule",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["cilindre"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "1",
+							"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+						},
+						"description": "Cylindre, une lettre d'écart tolérée",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["prisme"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"s": "1",
+							"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+						},
+						"description": "Erreur : prisme pour un cylindre",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["cône"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "2",
+							"P": "J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet."
+						},
+						"description": "Cône",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["cone"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "2",
+							"P": "J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet."
+						},
+						"description": "Cône sans accent",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["pyramide"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"s": "2",
+							"P": "J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet."
+						},
+						"description": "Erreur : pyramide pour un cône",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["boule"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "3",
+							"P": "Je suis toute ronde : je n'ai ni face plane, ni arête, ni sommet."
+						},
+						"description": "Boule",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["sphère"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"s": "3",
+							"P": "Je suis toute ronde : je n'ai ni face plane, ni arête, ni sommet."
+						},
+						"description": "Erreur : sphère pour une boule",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["pyramide"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "4",
+							"P": "J'ai une face de plus que ma base n'a de côtés : ma base, et des triangles qui se rejoignent en un même sommet."
+						},
+						"description": "Pyramide",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["prisme"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"s": "4",
+							"P": "J'ai une face de plus que ma base n'a de côtés : ma base, et des triangles qui se rejoignent en un même sommet."
+						},
+						"description": "Erreur : prisme pour une pyramide",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["cube"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"s": "5",
+							"P": "Je suis un pavé dont toutes les arêtes ont la même longueur."
+						},
+						"description": "Cube",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["pavé"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"s": "5",
+							"P": "Je suis un pavé dont toutes les arêtes ont la même longueur."
+						},
+						"description": "Erreur : pavé pour un cube",
+						"variationIndex": 4
+					},
+					{
+						"answers": ["un cube"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"s": "5",
+							"P": "Je suis un pavé dont toutes les arêtes ont la même longueur."
+						},
+						"description": "Article refusé, comme le dit la consigne",
+						"variationIndex": 4
+					}
+				],
+				"description": "Sept noms : prisme droit debout ou couché, pyramide à base triangle (piège), boule, cône, pyramide, cylindre ; lequel est un prisme droit parmi quatre solides"
+			},
+			"changements": {
+				"ajoutees": [5],
+				"corrigees": [],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "ce3c4e11-d2ac-4b56-bf45-58211f085be9",
+			"title": "Compter les cubes d'un assemblage",
+			"fichier": "ce3c4e11.json",
+			"avant": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a+b+c+d+g}}"
+							}
+						],
+						"statement": "Combien de cubes y a-t-il dans cet assemblage ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} {{d}} {{g}}\n```\n\n$$?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..3"
+							},
+							{
+								"name": "g",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"On compte les cubes de chaque pile, de gauche à droite.",
+								"${{a}} + {{b}} + {{c}} + {{d}} + {{g}} = \\textcolor{{{color:primary.0}}}{{{eval:a+b+c+d+g}}}$ cubes."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a+b+c+d+f+g}}"
+							}
+						],
+						"statement": "Combien de cubes y a-t-il dans cet assemblage ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n$$?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**On compte pile par pile.** Un cube est toujours posé sur le sol ou sur un autre cube : sous le dessus d'une pile, il y a tous les cubes de la pile, même ceux qu'on ne voit pas.",
+								"Rangée du fond : ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}$. Rangée de devant : ${{d}} + {{f}} + {{g}} = {{eval:d+f+g}}$.",
+								"En tout : ${{eval:a+b+c}} + {{eval:d+f+g}} = \\textcolor{{{color:primary.0}}}{{{eval:a+b+c+d+f+g}}}$ cubes."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{N}}"
+							}
+						],
+						"statement": "Combien de cubes y a-t-il dans cet assemblage ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n$$?$$",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..6"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:k==1|3 2 1 / 2 2 1 / 1 1 1|{{if:k==2|3 3 3 / 2 2 2 / 1 1 1|{{if:k==3|3 2 1 / 2 1 0 / 1 0 0|{{if:k==4|1 2 3 / 1 2 2 / 1 1 1|{{if:k==5|2 3 2 / 1 2 1 / 1 1 1|3 3 2 / 2 2 1 / 1 1 0}}}}}}}}}}"
+							},
+							{
+								"name": "N",
+								"expression": "{{if:k==1|14|{{if:k==2|18|{{if:k==3|10|{{if:k==4|14|{{if:k==5|14|15}}}}}}}}}}"
+							},
+							{
+								"name": "T",
+								"expression": "{{if:k==1|Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$|{{if:k==2|Rangée du fond : $3 + 3 + 3 = 9$ ; rangée du milieu : $2 + 2 + 2 = 6$ ; rangée de devant : $1 + 1 + 1 = 3$|{{if:k==3|Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 1 + 0 = 3$ ; rangée de devant : $1 + 0 + 0 = 1$|{{if:k==4|Rangée du fond : $1 + 2 + 3 = 6$ ; rangée du milieu : $1 + 2 + 2 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$|{{if:k==5|Rangée du fond : $2 + 3 + 2 = 7$ ; rangée du milieu : $1 + 2 + 1 = 4$ ; rangée de devant : $1 + 1 + 1 = 3$|Rangée du fond : $3 + 3 + 2 = 8$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 0 = 2$}}}}}}}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**On compte pile par pile.** Un cube est toujours posé sur le sol ou sur un autre cube : sous le dessus d'une pile, il y a tous les cubes de la pile, même ceux qu'on ne voit pas.",
+								"{{T}}.",
+								"En tout : $\\textcolor{{{color:primary.0}}}{{{N}}}$ cubes."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["9"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"c": "1",
+							"d": "1",
+							"g": "2"
+						},
+						"description": "Une rangée : 2 + 3 + 1 + 1 + 2 = 9",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["5"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"c": "1",
+							"d": "1",
+							"g": "2"
+						},
+						"description": "Erreur : 5 (une pile = un cube)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["11"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Deux rangées : 11",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Erreur : 6 (les piles seulement)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["10"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Erreur : 10 (un cube caché oublié)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["14"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "3 2 1 / 2 2 1 / 1 1 1",
+							"N": "14",
+							"T": "Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$",
+							"k": "1"
+						},
+						"description": "Escalier 3 × 3 : 14",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["9"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"H": "3 2 1 / 2 2 1 / 1 1 1",
+							"N": "14",
+							"T": "Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$",
+							"k": "1"
+						},
+						"description": "Erreur : 9 (un étage)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["10"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "3 2 1 / 2 1 0 / 1 0 0",
+							"N": "10",
+							"T": "Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 1 + 0 = 3$ ; rangée de devant : $1 + 0 + 0 = 1$",
+							"k": "3"
+						},
+						"description": "Escalier en coin : 10",
+						"variationIndex": 2
+					}
+				],
+				"description": "Dénombrer les cubes d'un assemblage dessiné en perspective : une seule rangée de piles, deux rangées (cubes cachés sous d'autres), un empilement en escalier ou en pyramide"
+			},
+			"apres": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a+b+c+d+g}}"
+							}
+						],
+						"statement": "Combien de cubes y a-t-il dans cet assemblage ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} {{d}} {{g}}\n```\n\n$$?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..3"
+							},
+							{
+								"name": "g",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"On compte les cubes de chaque pile, de gauche à droite.",
+								"${{a}} + {{b}} + {{c}} + {{d}} + {{g}} = \\textcolor{{{color:primary.0}}}{{{eval:a+b+c+d+g}}}$ cubes."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a+b+c+d+f+g}}"
+							}
+						],
+						"statement": "Combien de cubes y a-t-il dans cet assemblage ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n$$?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**On compte pile par pile.** Un cube est toujours posé sur le sol ou sur un autre cube : sous le dessus d'une pile, il y a tous les cubes de la pile, même ceux qu'on ne voit pas.",
+								"Rangée du fond : ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}$. Rangée de devant : ${{d}} + {{f}} + {{g}} = {{eval:d+f+g}}$.",
+								"En tout : ${{eval:a+b+c}} + {{eval:d+f+g}} = \\textcolor{{{color:primary.0}}}{{{eval:a+b+c+d+f+g}}}$ cubes."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{N}}"
+							}
+						],
+						"statement": "Combien de cubes y a-t-il dans cet assemblage ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n$$?$$",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..6"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:k==1|3 2 1 / 2 2 1 / 1 1 1|{{if:k==2|3 3 3 / 2 2 2 / 1 1 1|{{if:k==3|3 2 1 / 2 1 0 / 1 0 0|{{if:k==4|1 2 3 / 1 2 2 / 1 1 1|{{if:k==5|2 3 2 / 1 2 1 / 1 1 1|3 3 2 / 2 2 1 / 1 1 0}}}}}}}}}}"
+							},
+							{
+								"name": "N",
+								"expression": "{{if:k==1|14|{{if:k==2|18|{{if:k==3|10|{{if:k==4|14|{{if:k==5|14|15}}}}}}}}}}"
+							},
+							{
+								"name": "T",
+								"expression": "{{if:k==1|Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$|{{if:k==2|Rangée du fond : $3 + 3 + 3 = 9$ ; rangée du milieu : $2 + 2 + 2 = 6$ ; rangée de devant : $1 + 1 + 1 = 3$|{{if:k==3|Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 1 + 0 = 3$ ; rangée de devant : $1 + 0 + 0 = 1$|{{if:k==4|Rangée du fond : $1 + 2 + 3 = 6$ ; rangée du milieu : $1 + 2 + 2 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$|{{if:k==5|Rangée du fond : $2 + 3 + 2 = 7$ ; rangée du milieu : $1 + 2 + 1 = 4$ ; rangée de devant : $1 + 1 + 1 = 3$|Rangée du fond : $3 + 3 + 2 = 8$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 0 = 2$}}}}}}}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**On compte pile par pile.** Un cube est toujours posé sur le sol ou sur un autre cube : sous le dessus d'une pile, il y a tous les cubes de la pile, même ceux qu'on ne voit pas.",
+								"{{T}}.",
+								"En tout : $\\textcolor{{{color:primary.0}}}{{{N}}}$ cubes."
+							]
+						}
+					},
+					{
+						"hint": "Un grand cube de $3$ cubes sur chaque arête a $3$ étages de $3 \\times 3$ cubes. Compte ensuite les cubes déjà là, pile par pile.",
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:27-S}}",
+								"expectedErrors": [
+									{
+										"label": "Cubes déjà là",
+										"answer": "{{S}}",
+										"message": "Tu as compté les cubes de l'assemblage. La question demande combien il faut en ajouter."
+									},
+									{
+										"label": "Le grand cube entier",
+										"answer": "27",
+										"message": "$27$, c'est le grand cube entier. Enlève les cubes qui sont déjà là."
+									},
+									{
+										"label": "Rangée de devant seulement",
+										"answer": "{{eval:9-m-n-p}}",
+										"message": "Tu as complété seulement la rangée de devant. Il manque aussi des cubes derrière."
+									}
+								]
+							}
+						],
+						"statement": "Combien de cubes faut-il ajouter à cet assemblage pour obtenir un grand cube de $3$ cubes sur chaque arête ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}} / {{m}} {{n}} {{p}}\n```\n\n$$?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..3"
+							},
+							{
+								"name": "b",
+								"expression": "2..3"
+							},
+							{
+								"name": "c",
+								"expression": "2..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							},
+							{
+								"name": "m",
+								"expression": "1..{{d}}"
+							},
+							{
+								"name": "n",
+								"expression": "1..{{f}}"
+							},
+							{
+								"name": "p",
+								"expression": "1..{{g}}"
+							},
+							{
+								"name": "S",
+								"expression": "{{eval:a+b+c+d+f+g+m+n+p}}"
+							}
+						],
+						"conditions": ["S<=24", "d+f+g<=8"],
+						"correction": {
+							"steps": [
+								"**Le grand cube.** Il a $3$ étages de $3 \\times 3 = 9$ cubes : $3 \\times 3 \\times 3 = 27$ cubes.",
+								"**L'assemblage, pile par pile.** Un cube est toujours posé sur le sol ou sur un autre cube. Rangée du fond : ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}$ ; rangée du milieu : ${{d}} + {{f}} + {{g}} = {{eval:d+f+g}}$ ; rangée de devant : ${{m}} + {{n}} + {{p}} = {{eval:m+n+p}}$. En tout : ${{S}}$ cubes.",
+								"Il faut ajouter $27 - {{S}} = \\textcolor{{{color:primary.0}}}{{{eval:27-S}}}$ cubes."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["9"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"c": "1",
+							"d": "1",
+							"g": "2"
+						},
+						"description": "Une rangée : 2 + 3 + 1 + 1 + 2 = 9",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["5"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "3",
+							"c": "1",
+							"d": "1",
+							"g": "2"
+						},
+						"description": "Erreur : 5 (une pile = un cube)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["11"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Deux rangées : 11",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Erreur : 6 (les piles seulement)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["10"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Erreur : 10 (un cube caché oublié)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["14"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "3 2 1 / 2 2 1 / 1 1 1",
+							"N": "14",
+							"T": "Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$",
+							"k": "1"
+						},
+						"description": "Escalier 3 × 3 : 14",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["9"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"H": "3 2 1 / 2 2 1 / 1 1 1",
+							"N": "14",
+							"T": "Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 2 + 1 = 5$ ; rangée de devant : $1 + 1 + 1 = 3$",
+							"k": "1"
+						},
+						"description": "Erreur : 9 (un étage)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["10"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "3 2 1 / 2 1 0 / 1 0 0",
+							"N": "10",
+							"T": "Rangée du fond : $3 + 2 + 1 = 6$ ; rangée du milieu : $2 + 1 + 0 = 3$ ; rangée de devant : $1 + 0 + 0 = 1$",
+							"k": "3"
+						},
+						"description": "Escalier en coin : 10",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["11"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "3",
+							"c": "2",
+							"d": "2",
+							"f": "2",
+							"g": "1",
+							"m": "1",
+							"n": "1",
+							"p": "1",
+							"S": "16"
+						},
+						"description": "Grand cube : 27 − 16 = 11",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["16"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "3",
+							"c": "2",
+							"d": "2",
+							"f": "2",
+							"g": "1",
+							"m": "1",
+							"n": "1",
+							"p": "1",
+							"S": "16"
+						},
+						"description": "Erreur : 16 (les cubes déjà là)",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["27"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "3",
+							"c": "2",
+							"d": "2",
+							"f": "2",
+							"g": "1",
+							"m": "1",
+							"n": "1",
+							"p": "1",
+							"S": "16"
+						},
+						"description": "Erreur : 27 (le grand cube entier)",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "3",
+							"c": "2",
+							"d": "2",
+							"f": "2",
+							"g": "1",
+							"m": "1",
+							"n": "1",
+							"p": "1",
+							"S": "16"
+						},
+						"description": "Erreur : 6 (la rangée de devant seulement)",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["14"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"m": "1",
+							"n": "1",
+							"p": "1",
+							"S": "13"
+						},
+						"description": "Grand cube : 27 − 13 = 14",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["13"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"m": "1",
+							"n": "1",
+							"p": "1",
+							"S": "13"
+						},
+						"description": "Erreur : 13 (les cubes déjà là)",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["9"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"m": "1",
+							"n": "1",
+							"p": "1",
+							"S": "13"
+						},
+						"description": "Erreur : 9 (un étage de 3 × 3)",
+						"variationIndex": 3
+					}
+				],
+				"description": "Dénombrer les cubes d'un assemblage dessiné en perspective : une seule rangée de piles, deux rangées (cubes cachés sous d'autres), un empilement en escalier ou en pyramide"
+			},
+			"changements": {
+				"ajoutees": [4],
+				"corrigees": [],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		}
+	]
+}

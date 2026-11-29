@@ -91,6 +91,30 @@
 					"C'est $\\textcolor{{{color:primary.0}}}{\\text{le solide aux deux triangles face à face}}$."
 				]
 			}
+		},
+		{
+			"hint": "Compte les sommets, puis regarde si une face est courbe.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|cylindre|{{if:s==2|cône|{{if:s==3|boule|{{if:s==4|pyramide|cube}}}}}}}}"
+				}
+			],
+			"statement": "{{P}} Qui suis-je ?\n\nÉcris le nom du solide, sans « un » ni « une ».\n\nNom du solide : [_]",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "P",
+					"expression": "{{if:s==1|J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie.|{{if:s==2|J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet.|{{if:s==3|Je suis toute ronde : je n'ai ni face plane, ni arête, ni sommet.|{{if:s==4|J'ai une face de plus que ma base n'a de côtés : ma base, et des triangles qui se rejoignent en un même sommet.|Je suis un pavé dont toutes les arêtes ont la même longueur.}}}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s==1|Deux disques pareils face à face, reliés par une face courbe : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cylindre}}$. Ce n'est pas un prisme droit : les bases d'un prisme sont des polygones, pas des disques.|{{if:s==2|Un disque, une face courbe et un seul sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cône}}$. Une pyramide, elle, a des arêtes, et toutes ses faces sont planes.|{{if:s==3|Ni face plane, ni arête, ni sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une boule}}$. La sphère n'est que sa surface ; le solide plein s'appelle une boule.|{{if:s==4|Une base, et des triangles qui se rejoignent en un même sommet : c'est $\\textcolor{{{color:primary.0}}}{\\text{une pyramide}}$. Si sa base a $4$ côtés, elle a $4$ triangles, donc $5$ faces : une de plus que de côtés.|Un pavé dont toutes les arêtes ont la même longueur a six faces carrées, toutes pareilles : c'est $\\textcolor{{{color:primary.0}}}{\\text{un cube}}$.}}}}}}}}"
+				]
+			}
 		}
 	],
 	"testSpecs": [
@@ -264,6 +288,174 @@
 			},
 			"description": "Erreur : le cylindre",
 			"variationIndex": 3
+		},
+		{
+			"answers": ["cylindre"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "1",
+				"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+			},
+			"description": "Cylindre",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["Cylindre"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "1",
+				"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+			},
+			"description": "Cylindre, majuscule",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["cilindre"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "1",
+				"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+			},
+			"description": "Cylindre, une lettre d'écart tolérée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["prisme"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "1",
+				"P": "J'ai deux faces planes : deux disques pareils, face à face. Une face courbe les relie."
+			},
+			"description": "Erreur : prisme pour un cylindre",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["cône"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "2",
+				"P": "J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet."
+			},
+			"description": "Cône",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["cone"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "2",
+				"P": "J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet."
+			},
+			"description": "Cône sans accent",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["pyramide"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "2",
+				"P": "J'ai une seule face plane, un disque, et une face courbe qui se termine en un seul sommet."
+			},
+			"description": "Erreur : pyramide pour un cône",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["boule"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "3",
+				"P": "Je suis toute ronde : je n'ai ni face plane, ni arête, ni sommet."
+			},
+			"description": "Boule",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["sphère"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "3",
+				"P": "Je suis toute ronde : je n'ai ni face plane, ni arête, ni sommet."
+			},
+			"description": "Erreur : sphère pour une boule",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["pyramide"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "4",
+				"P": "J'ai une face de plus que ma base n'a de côtés : ma base, et des triangles qui se rejoignent en un même sommet."
+			},
+			"description": "Pyramide",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["prisme"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "4",
+				"P": "J'ai une face de plus que ma base n'a de côtés : ma base, et des triangles qui se rejoignent en un même sommet."
+			},
+			"description": "Erreur : prisme pour une pyramide",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["cube"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "5",
+				"P": "Je suis un pavé dont toutes les arêtes ont la même longueur."
+			},
+			"description": "Cube",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["pavé"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "5",
+				"P": "Je suis un pavé dont toutes les arêtes ont la même longueur."
+			},
+			"description": "Erreur : pavé pour un cube",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["un cube"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "5",
+				"P": "Je suis un pavé dont toutes les arêtes ont la même longueur."
+			},
+			"description": "Article refusé, comme le dit la consigne",
+			"variationIndex": 4
 		}
 	]
 }
