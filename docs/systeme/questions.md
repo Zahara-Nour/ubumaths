@@ -1402,7 +1402,10 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    nœud). C est sur la perpendiculaire en V à √(h² − AB²) (`rightVertices`) ; une hypoténuse pas plus
    longue que [AB] est refusée à la publication. Verdict, pour chaque C : côté à l'œil (pas de droite
    construite par V), angle non droit, puis en cm un compas piqué en W qui passe par C (sinon « Ton sommet
-   C est placé à l'œil : construis-le avec ton compas. » : la règle tournée autour de W ne suffit pas, Q1),
+   C est placé à l'œil : construis-le avec ton compas. » : la règle tournée autour de W ne suffit pas, Q1 ;
+   un compas piqué en V qui passe par C, ou à reporter un cercle construit centré en V qui croise la
+   perpendiculaire en C : « Ton compas est piqué en A : c'est [BC] qui mesure 5 cm, pique-le en B. »,
+   décision de David du 2026-11-29),
    ouvert sur une graduation d'une règle posée en W avant lui (sinon le message du compas de #2494), à la
    bonne graduation et [WC] lu au bout du trait vu (« Ton côté [BC] mesure 6 cm au lieu de 5 cm. ») ; un
    seul C (Q17). À reporter : C au croisement de la perpendiculaire et d'un cercle construit centré en W,

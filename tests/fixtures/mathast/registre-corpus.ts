@@ -12,6 +12,8 @@
  * - `attendu` est en LaTeX. Un ensemble commence par `S =` (solutions) ou
  *   `D =` (domaine) ; un verdict s'écrit `\text{vrai}` / `\text{faux}`.
  * - `refus: true` : la ligne doit être refusée, et `attendu` est le message.
+ * - `phrase: true` (Q1, `.factoriser` / `.développer`) : la ligne rend une phrase
+ *   et pas de réponse, sans être refusée ; `attendu` est la phrase, texte exact.
  * - `message` (étape H) : la phrase rendue À CÔTÉ de la réponse (champ `note`
  *   du registre, note de la ligne de l'Atelier), texte exact.
  * - `decimal` / `decimalExact` (décision A du lot 2) : l'écriture décimale que
@@ -52,6 +54,11 @@ export interface RegistreCase {
 	readonly decimal?: string;
 	/** `true` : l'écriture décimale est la valeur exacte (`=`), sinon `≈` */
 	readonly decimalExact?: boolean;
+	/**
+	 * `attendu` est la phrase rendue À LA PLACE d'une réponse, sans refus :
+	 * « Je ne sais pas factoriser « x^2+1 ». » (rien à faire, ou pas su)
+	 */
+	readonly phrase?: true;
 	/** La phrase dite à côté de la réponse (hypothèse qui ne suffit pas, qui manque…) */
 	readonly message?: string;
 	/** Pourquoi cet attendu (règle de l'ADR 0032, décision du chantier) */
@@ -955,6 +962,141 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			ligne: '.dériver ln(sin(x)+1)',
 			attendu: '\\frac{\\cos(x)}{\\sin(x)+1}\\text{,}\\quad\\text{pour }\\sin(x)+1 > 0',
 			note: 'La borne est touchée (sin(x) = −1) : la condition reste dite.'
+		}
+	],
+
+	factoriser: [
+		{
+			id: 'factoriser-01',
+			ligne: '.factoriser x^2-4',
+			attendu: '(x-2)(x+2)'
+		},
+		{
+			id: 'factoriser-02',
+			ligne: '.factoriser 3x+6',
+			attendu: '3(x+2)'
+		},
+		{
+			id: 'factoriser-03',
+			ligne: '.factoriser x^2+2x+1',
+			attendu: '(x+1)^2'
+		},
+		{
+			id: 'factoriser-04',
+			ligne: '.factoriser x^2-5x+6',
+			attendu: '(x-2)(x-3)'
+		},
+		{
+			id: 'factoriser-05',
+			ligne: '.factoriser 4x^2-9',
+			attendu: '(2x-3)(2x+3)'
+		},
+		{
+			id: 'factoriser-06',
+			ligne: '.factoriser 2x^2-8',
+			attendu: '2(x-2)(x+2)'
+		},
+		{
+			id: 'factoriser-07',
+			ligne: '.factoriser (x+1)(x+2)+(x+1)(x-3)',
+			attendu: '(2x-1)(x+1)'
+		},
+		{
+			id: 'factoriser-08',
+			ligne: '.factoriser x^3-x',
+			attendu: 'x(x-1)(x+1)'
+		},
+		{
+			id: 'factoriser-09',
+			ligne: '.factoriser x*e^x+e^x',
+			attendu: '(x+1)e^x'
+		},
+		{
+			id: 'factoriser-10',
+			ligne: '.factoriser x^2+1',
+			attendu: 'Je ne sais pas factoriser « x^2+1 ».',
+			phrase: true
+		},
+		{
+			id: 'factoriser-11',
+			ligne: '.factoriser (x+1)(x-1)',
+			attendu: '« (x+1)(x-1) » n’est pas une somme : il n’y a rien à factoriser.',
+			phrase: true
+		},
+		{
+			id: 'factoriser-12',
+			ligne: '.factoriser (x^2-x)/x',
+			attendu: '\\frac{x(x-1)}{x}',
+			message:
+				'On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » (ou « dans ℝ \\ {0} »).',
+			note: 'Le domaine est gardé (ADR 0032, S3) ; la phrase propose la simplification.'
+		}
+	],
+
+	développer: [
+		{
+			id: 'developper-01',
+			ligne: '.développer (2x-1)(x+3)',
+			attendu: '2x^2+5x-3'
+		},
+		{
+			id: 'developper-02',
+			ligne: '.développer (x+1)^2',
+			attendu: 'x^2+2x+1'
+		},
+		{
+			id: 'developper-03',
+			ligne: '.développer (a+b)^2',
+			attendu: 'a^2+2ab+b^2'
+		},
+		{
+			id: 'developper-04',
+			ligne: '.développer (x-3)(x+3)',
+			attendu: 'x^2-9'
+		},
+		{
+			id: 'developper-05',
+			ligne: '.développer 3(x+2)',
+			attendu: '3x+6'
+		},
+		{
+			id: 'developper-06',
+			ligne: '.développer (x+1)^3',
+			attendu: 'x^3+3x^2+3x+1'
+		},
+		{
+			id: 'developper-07',
+			ligne: '.développer x(x+1)-2(x-3)',
+			attendu: 'x^2-x+6'
+		},
+		{
+			id: 'developper-08',
+			ligne: '.développer (2x+1)^2-(x-3)^2',
+			attendu: '3x^2+10x-8'
+		},
+		{
+			id: 'developper-09',
+			ligne: '.développer (0.5x+1)^2',
+			attendu: '0.25x^2+x+1'
+		},
+		{
+			id: 'developper-10',
+			ligne: '.développer 2x+3',
+			attendu: '« 2x+3 » est déjà développée et réduite.',
+			phrase: true
+		},
+		{
+			id: 'developper-11',
+			ligne: '.développer (x+1)^2=4',
+			attendu:
+				'On développe une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4',
+			refus: true,
+			note: 'Q-FD1 (David, 2026-11-29) : `.factoriser` accepte une équation, `.développer` la refuse.'
+		},
+		{
+			id: 'developper-12',
+			ligne: '.développer x(1/x-1) avec x ≠ 0',
+			attendu: '-x+1'
 		}
 	],
 

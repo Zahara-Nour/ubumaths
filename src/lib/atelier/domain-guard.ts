@@ -97,6 +97,17 @@ function guardedOf(kept: KeptWithCondition): Guarded {
 }
 
 /**
+ * Le bouton d'une simplification sous condition déjà calculée par le module du
+ * registre (`.factoriser`, `.développer`) : `1\text{,}\quad\text{pour } x \neq 0`.
+ */
+export function conditionAlternative(
+	under: UnderCondition,
+	steps?: ButtonSteps
+): DomainAlternative {
+	return alternativeOf(under, steps);
+}
+
+/**
  * Une ligne déjà écrite sans perte de domaine (`x/x`, `−x + x/x`) : le bouton
  * de la simplification que `tidy` a refusée, s'il y en a une.
  */

@@ -440,19 +440,6 @@ export const ENGINE_COMMANDS_LEFT_OUT: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Les commandes que l'ATELIER sert lui-même — le moteur ne les connaît pas.
- *
- * ⚠️ Troisième catégorie, à ne pas confondre avec `OFF_REGISTRY` : celles-ci
- * ne sont pas « absentes du registre mais branchées dans le moteur », elles
- * n'existent **nulle part** dans le moteur. Les envoyer à `engine.execute`
- * rendrait « Unknown command », en anglais. `runCommand` doit donc sortir
- * AVANT d'appeler le moteur — c'est à ça que sert cette liste.
- *
- * `factoriser` est la première : le registre n'a ni `factor` ni `expand`, et
- * l'intention `factoriser` de `pedagogical-simplify` n'était donc atteignable
- * depuis aucune interface.
- */
-/**
  * Poser dans un atelier le décor d'un exemple (Q79) : `L` → une liste, `f(x)`
  * → une fonction (`.tabuler f`, lot 3 du tableur), `point:A` → un point et
  * `value:S` → une valeur, écrits comme dans Calcul (`.relever`, géométrie lot 2).
@@ -472,9 +459,23 @@ export function stageExampleSetup(
 	}
 }
 
+/**
+ * Les commandes que l'ATELIER sert lui-même, sans passer par `engine.execute`.
+ *
+ * ⚠️ Troisième catégorie, à ne pas confondre avec `OFF_REGISTRY`. La plupart
+ * n'existent **nulle part** dans le moteur : les envoyer à `engine.execute`
+ * rendrait « Unknown command », en anglais. `runCommand` doit donc sortir
+ * AVANT d'appeler le moteur — c'est à ça que sert cette liste.
+ *
+ * `factor` et `expand` sont au registre depuis le 2026-11-29 (chantier
+ * `registre-reference`, Q1) : l'Atelier appelle le MÊME calcul que la commande
+ * (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`) et y ajoute
+ * ses étapes et son bouton ; `factoriser-developper-registre.test.ts` garde
+ * que les deux rendent la même réponse.
+ */
 export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'factor',
-	// `.développer` : l'intention `developper`, la réponse seule (`expand.ts`)
+	// `.développer` : l'intention `developper` (`expand.ts`)
 	'expand',
 	// `.réciproque` : calculée, vérifiée (`reciprocal.ts`) — rien à voir avec
 	// `inv` du moteur, laissée de côté (`ENGINE_COMMANDS_LEFT_OUT`)
