@@ -11,8 +11,8 @@ status: outil 96 livré (#3429) ; outil 106 ensuite
 _Mis à jour le 2026-11-29, après #3429._
 
 - **État** : outil 96 livré (#3429, au § 4 « Livré » d'`outils-manquants.md`). Outil 106 (losange à construire, `verifier: losange A ; B ; C ; D`) pas commencé.
-- **Prochaine action** : vérifier dans le code que le 106 manque encore (`ruled-polygon.ts` : `carre` et `rectangle` seulement), puis sa phase 0 (§ 2 à écrire) et `pnpm prevenir question`.
-- **En attente de David** : la question du message « compas piqué en A » de l'outil 96 (§ 1, Revue) : message dédié ou non (petite PR à part).
+- **Prochaine action** : (1) petite PR du message « compas piqué en A » (décision ci-dessous) ; (2) vérifier que le 106 manque encore (`ruled-polygon.ts` : `carre` et `rectangle` seulement), écrire sa phase 0 (§ 2) et `pnpm prevenir question`.
+- **En attente de David** : rien.
 - **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Le worktree a été retiré par `pr:merger` : le recréer (`CLAUDE.md` § Worktrees) sur une branche neuve `feat/outil-triangle-losange-106`.
 - **Worktree / branche** : à recréer.
 
@@ -77,3 +77,11 @@ tests au verdict avec [AB] oblique et l'angle droit en B, et au Report sans équ
 Question laissée à David : l'élève qui pique le compas en A (il confond [AC] et [BC]) lit « Ton
 sommet C est placé à l'œil : construis-le avec ton compas », alors qu'il s'est servi du compas. Un
 message dédié (« Pique le compas en B : c'est [BC] qui mesure 5 cm ») est possible.
+
+**Décision de David (2026-11-29, « je te suis » à ma recommandation)** : message dédié, en petite PR
+à part avant le 106. Seulement quand un compas (ou un Report) piqué en V (le sommet de l'angle droit)
+passe par C : « Ton compas est piqué en A : c'est [BC] qui mesure 5 cm, pique-le en B. » (sommets et
+longueur de l'énoncé) ; les autres cas gardent leur message. Dans `judgeHypotenuse` (cm et à
+reporter), deux tests au moins (remplacer les attentes de « compas piqué en A » et « report piqué en
+A » de `construction-triangle-hypotenuse.test.ts`), une ligne dans `docs/systeme/questions.md`
+(§ Hypoténuse donnée) et dans l'exemple du catalogue.
