@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, F1 et F2 écrites, migration de contenu générée._
+_Mis à jour le 2026-11-29, après #3414._
 
-- **État** : sur `feat/idees-6e-espace` : ce3c4e11 v4 (F1) et b80d1619 v5 (F2, case texte sans erreurs prévues)
-  écrites, specs vertes ; migration `20261129180111_questions_idees_6e_espace_publies_contenu.sql` et sa fixture.
-- **Prochaine action** : test d'intégration `migrations-contenu-publie` (pile de test prise à 19 h 04), essai
-  en base locale et à l'écran, revue `code-reviewer`, PR, merge, `db:migrate`, puis relecture dans `/dev/modeles`.
-- **En attente de David** : rien.
-- **Pièges en cours** : une variable qui vaut un mot seul est lue comme un nom de variable (mettre le mot dans
-  l'attendu). zsh : tableaux indexés à partir de 1.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-espace`, `feat/idees-6e-espace`.
+- **État** : #3414 mergée (ce3c4e11 v4, b80d1619 v5 et leur migration de contenu `20261129180111`). Migration
+  **pas encore jouée en prod**. Conditions de `db:migrate` : (1) accès : personne ; (2) preuve rouge faite
+  (corps vidé → 5 échecs, tous sur elle) ; (3) `security-auditor` sans finding bloquant ; (4) additive,
+  rollback écrit. Mais 4 autres migrations d'autres sessions attendaient (18 h 04, 18 h 12, 18 h 14 ×2).
+- **Prochaine action** : quand `migration list --linked` ne montre plus qu'elle, `db:migrate` ; vérifier la prod
+  (4 et 5 variations), puis relecture dans `/dev/modeles` (`?titre=`), verdicts, rubrique « publiée ».
+- **En attente de David** : `db:migrate` (ou feu vert quand les autres migrations sont parties).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Page à cocher : https://claude.ai/artifact/PHzjfwrSGn6jn4XgzU5kvY (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -43,3 +44,6 @@ de plus. Question d'accès : personne ne gagne d'accès (variations de modèles 
 - 2026-11-29 : question F2 : David répond « je te suis » à la question à deux choix → option 1 (ma
   recommandation) : case texte sans erreurs prévues, outil n° 103. F2 écrite (29 specs vertes, 1 000 tirages),
   migration de contenu générée pour les deux modèles.
+- 2026-11-29 : #3414 mergée (CI verte). Essai local : migration jouée, F1 et F2 jouées dans `/dev/modeles`
+  (juste, erreur prévue « 27 » et son message, « sphère » refusée). Intégration verte, preuve rouge faite.
+  `db:migrate` non lancé : 4 migrations d'autres sessions en attente.
