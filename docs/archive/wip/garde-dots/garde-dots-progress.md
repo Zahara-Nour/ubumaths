@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant l'ouverture de la PR._
+_Mis à jour le 2026-11-29, après #3421 : chantier clos, journal versé._
 
-- **État** : garde écrite et testée (`src/lib/questions/validators/dots-command.ts`, lue par `checkTemplate`) ; 12 tests verts, revue faite ; doc `docs/systeme/questions.md` § 4 à jour.
-- **Prochaine action** : PR, CI, merge, puis verser ce journal.
+- **État** : clos, #3421 mergée ; garde (`src/lib/questions/validators/dots-command.ts`, lue par `checkTemplate`) ; 12 tests verts, revue faite ; doc `docs/systeme/questions.md` § 4 à jour.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges en cours** : 35 fichiers de `scripts/questions/` portent encore `\dots` (copies pas fiables, cf. `dots-ldots`) : les réimporter tels quels sera refusé, c'est voulu.
-- **Worktree / branche** : `../ubumaths-wt-garde-dots` · `feat/garde-dots`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -37,3 +37,4 @@ Suite de `dots-ldots` (archivé) : rien n'empêchait un nouveau modèle de réin
   Chemins de publication vérifiés : POST, PUT, publication par lot passent tous par
   `templatePublicationErrors`.
 - `check:incremental` 0 erreur ; `types:cliquet` tenu.
+- #3421 mergée (CI verte). Journal versé ; le durable est dans `docs/systeme/questions.md` § 4.
