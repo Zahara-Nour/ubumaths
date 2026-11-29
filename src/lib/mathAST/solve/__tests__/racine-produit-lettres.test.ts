@@ -266,7 +266,7 @@ describe('V96 — un paramètre a, b ou c ne se confond pas avec les coefficient
 		const output = outputOf(run('.résoudre x^2-3ab=0'));
 
 		expect(output).toContain('coefficient de x^2 : 1, coefficient de x : 0, terme constant : -3ab');
-		expect(output).toContain('Delta = (0)^2 - 4*1*(-3ab) = 12ab');
+		expect(output).toContain('Delta = (0)^2 - 4*(1)*(-3ab) = 12ab');
 		expect(output).not.toContain('a = 1');
 	});
 

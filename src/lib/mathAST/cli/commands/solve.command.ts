@@ -752,7 +752,7 @@ function quadraticStepsWithoutLetterNames(
 	variable: string,
 	{ a, b, c }: { a: string; b: string; c: string }
 ): PedagogicalStep[] {
-	const formula = `(${b})^2 - 4*${a}*(${c})`;
+	const formula = `(${b})^2 - 4*(${a})*(${c})`;
 	const parsed = parse(formula).ast;
 	const value = parsed ? toCustom(canonicalForm(parsed)) : null;
 	return [
