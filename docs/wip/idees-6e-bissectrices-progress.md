@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit._
+_Mis à jour le 2026-11-29, après #3406._
 
-- **État** : fiches validées par David (« je valide »). e60b68f8 et 03bf0d26 réservés. Lot écrit sur la branche :
-  +2 variations à e60b68f8 (F1, F2), +1 à 03bf0d26 (F3), specs 18/18 et 10/10, 1 400 tirages, migration de
-  contenu générée ; rendu vu en base locale (copies « (essai local) »).
-- **Prochaine action** : PR, revue, CI, merge ; puis `db:migrate` (4 conditions) et relecture dans `/dev/modeles`.
-- **En attente de David** : rien.
+- **État** : #3406 mergée, `db:migrate` fait (seule migration en attente) ; en prod, e60b68f8 a 5 variations et
+  18 specs, 03bf0d26 en a 2 et 10 specs, toujours publiés.
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews` des deux modèles, `reviewed_at`
+  après le 2026-11-29 19 h), corriger les « À revoir », puis rubrique « publiée » et réservations levées.
+- **En attente de David** : relecture dans `/dev/modeles?titre=bissectrice` (variations 4 et 5 de e60b68f8,
+  variation 2 de 03bf0d26).
 - **Pièges en cours** : copies « (essai local) » des deux modèles dans la base locale (brouillons, sans point).
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-bissectrices`, `docs/idees-6e-bissectrices`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Page à cocher : https://claude.ai/artifact/NafJRGzjpENcGUBtykygPR (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -35,3 +36,5 @@ Aucun outil ne manque. Question d'accès : personne ne gagne d'accès (variation
 - 2026-11-29 : David valide toutes les fiches (« je valide », page à cocher vide). e60b68f8 et 03bf0d26 réservés,
   exportés de prod, variations ajoutées à la fin. Essai local : tableau de F2 tourné (une ligne par cas : à
   4 colonnes il débordait sur téléphone) ; figure de F1 descendue (O et A coupés pour un angle très ouvert).
+- 2026-11-29 : #3406 mergée (f64e8fcee9). `migration list --linked` : seule 20261129180344 en attente ;
+  `db:migrate` fait, vérifié en prod (5 et 2 variations, 18 et 10 specs, statuts publiés).
