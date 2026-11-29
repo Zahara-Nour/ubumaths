@@ -1321,8 +1321,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    angles codés (`TriangleCorrection.angles`, dessinés comme l'arc du lot 5).
    Triangle rectangle (chantier `cercle-triangle-rectangle`, n° 20, 2026-11-08) : un angle de 90°
    (`rightAngleOf`) se construit à l'équerre, pas au rapporteur, seul (`CAB = 90`) ou avec la longueur du
-   côté qui le porte (`CAB = 90 ; AC = u`, `AC = AB`) ; jamais l'hypoténuse ni un autre angle (refus du
-   parseur). Papier uni, palette Segment · Équerre (· Report) : C doit être sur une droite construite par
+   côté qui le porte (`CAB = 90 ; AC = u`, `AC = AB`), ou avec l'hypoténuse (outil n° 96, ci-dessous) ;
+   jamais avec un autre angle (refus du parseur). Papier uni, palette Segment · Équerre (· Report) : C doit être sur une droite construite par
    le sommet de l'angle droit, puis (côté donné) au croisement de cette droite et d'un cercle construit
    centré au même sommet. Quadrillage (le seul triangle admis sur quadrillage), palette Segment : A et B
    sur des nœuds ; `AC = 3 carreaux` (`TriangleLength.squares`, `isSquaresLength`, 1..50) demande [AB]
@@ -1354,6 +1354,19 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    3,8 cm au lieu de 4 cm. » (dans l'unité de l'auteur). Report : hors palette, faux sans message.
    Correction : la règle posée au sommet le long de la perpendiculaire, vers le C de la correction
    (`triangleRulers`, par `solutionRulers`), sans arc ni codage de longueur.
+   **Hypoténuse donnée** (outil n° 96, lot `triangle-losange`, phase 0 du 2026-11-29, `hypotenuseOf`,
+   `judgeHypotenuse`) : `triangle ABC : CAB = 90 ; BC = 5 cm` (palette Segment · Équerre · Compas · Règle
+   graduée) ou `BC = w` (segment à reporter, Segment · Équerre · Report) : la longueur donnée part de
+   l'autre bout de [AB] (W). Papier uni seulement (refus du parseur sur quadrillage, C n'y tombe pas sur un
+   nœud). C est sur la perpendiculaire en V à √(h² − AB²) (`rightVertices`) ; une hypoténuse pas plus
+   longue que [AB] est refusée à la publication. Verdict, pour chaque C : côté à l'œil (pas de droite
+   construite par V), angle non droit, puis en cm un compas piqué en W qui passe par C (sinon « Ton sommet
+   C est placé à l'œil : construis-le avec ton compas. » : la règle tournée autour de W ne suffit pas, Q1),
+   ouvert sur une graduation d'une règle posée en W avant lui (sinon le message du compas de #2494), à la
+   bonne graduation et [WC] lu au bout du trait vu (« Ton côté [BC] mesure 6 cm au lieu de 5 cm. ») ; un
+   seul C (Q17). À reporter : C au croisement de la perpendiculaire et d'un cercle construit centré en W,
+   puis la longueur. Correction : la perpendiculaire, l'angle droit, l'arc du compas centré en W et, en cm,
+   la règle posée en W vers C.
    **Triangle quelconque coté en cm** (chantier `triangle-cote-cm`, phase 0 validée le 2026-11-14,
    `judgeRuledTriangle`) : `triangle ABC : AC = 4 cm ; BC = 5 cm` (palette Segment · Compas · Règle
    graduée) et `triangle ABC : CAB = 50 ; AC = 4 cm` (Segment · Rapporteur · Règle graduée · Compas ;

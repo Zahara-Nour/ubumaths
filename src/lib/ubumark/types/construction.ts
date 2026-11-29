@@ -190,7 +190,7 @@ export const LINE_GRID_TOOLS: ConstructionTool[] = ['droite', 'equerre', 'compas
  * Compas avec l'angle
  */
 export function triangleTools(
-	check: Pick<TriangleCheck, 'angles' | 'lengths' | 'model'>,
+	check: Pick<TriangleCheck, 'points' | 'angles' | 'lengths' | 'model'>,
 	grid = false
 ): ConstructionTool[] {
 	// Triangle à reproduire (n° 47) : sur quadrillage, au segment seul
@@ -198,8 +198,13 @@ export function triangleTools(
 	// Triangle rectangle (n° 20) : l'équerre et le Report sur papier uni, le segment seul sur quadrillage
 	if (rightAngleOf(check)) {
 		if (grid) return ['segment'];
-		// Côté coté en cm (PR 4 de `regle-graduee`) : la règle graduée à la place du Report
-		if (check.lengths.some(isRuledLength)) return ['segment', 'equerre', 'regle'];
+		// Côté coté en cm (PR 4 de `regle-graduee`) : la règle graduée à la place du Report ;
+		// l'hypoténuse en cm (outil n° 96) : le compas piqué au bout de [AB], ouvert sur la règle
+		if (check.lengths.some(isRuledLength)) {
+			return hypotenuseOf(check)
+				? ['segment', 'equerre', 'compas', 'regle']
+				: ['segment', 'equerre', 'regle'];
+		}
 		return check.lengths.length > 0 ? ['segment', 'equerre', 'report'] : ['segment', 'equerre'];
 	}
 	// Triangle quelconque coté en cm (chantier `triangle-cote-cm`, décision de David du
@@ -413,6 +418,19 @@ export function isRuledLength(
 /** Le triangle rectangle (n° 20) : son angle droit, construit à l'équerre ; null sinon */
 export function rightAngleOf(check: Pick<TriangleCheck, 'angles'>): TriangleAngle | null {
 	return check.angles.find((g) => g.measure === 90) ?? null;
+}
+
+/**
+ * Triangle rectangle dont l'hypoténuse est donnée (outil n° 96, `CAB = 90 ; BC = 5 cm`) :
+ * la longueur donnée est celle du côté opposé à l'angle droit, partie de l'autre bout
+ * de [AB] ; null sinon
+ */
+export function hypotenuseOf(
+	check: Pick<TriangleCheck, 'angles' | 'lengths'>
+): TriangleLength | null {
+	const right = rightAngleOf(check);
+	const [length] = check.lengths;
+	return right && length && length.side[0] === right.base ? length : null;
 }
 
 /**

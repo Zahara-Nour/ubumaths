@@ -1,19 +1,19 @@
 ---
 title: Chantier outil-triangle-losange — outils 96 puis 106
 date: 2026-11-29
-status: phase 0 de l'outil 96 posée, en attente de David
+status: outil 96 codé, PR à ouvrir ; outil 106 ensuite
 ---
 
 # Chantier `outil-triangle-losange`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, ouverture du chantier._
+_Mis à jour le 2026-11-29, outil 96 codé, avant la PR._
 
-- **État** : lot réservé ; outils 96 (triangle rectangle, hypoténuse donnée) puis 106 (losange). Les deux manquent bien dans le code (le parseur refuse `CAB = 90 ; BC = …` ; `ruled-polygon.ts` ne connaît que `carre` et `rectangle`).
-- **Prochaine action** : réponse de David à la phase 0 du 96 (§ 1), puis tests rouges.
-- **En attente de David** : Q1 à Q4 du § 1.
-- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR.
+- **État** : outil 96 codé sur la branche (parseur, juge `judgeHypotenuse`, correction, catalogue, docs système), tests verts, vu à l'écran (`e2e/verifs/outil-hypotenuse.spec.ts`, ordi Chrome) ; tout est commité sur la branche ; revue `code-reviewer` (Opus) lancée, **à relancer si la session a été vidée avant son retour**. Outil 106 (losange) pas commencé.
+- **Prochaine action** : findings de la revue, PR de l'outil 96, `pnpm pr:merger` ; puis phase 0 du 106.
+- **En attente de David** : rien.
+- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Serveur de dev du worktree sur le port 5184 (à arrêter avant un `/clear`).
 - **Worktree / branche** : `../ubumaths-wt-outil-triangle-losange` · `feat/outil-triangle-losange`.
 
 ## 1. Outil 96 — triangle rectangle dont l'hypoténuse est donnée (phase 0)
@@ -50,3 +50,23 @@ Questions :
   règle) ? Recommandation : oui, c'est le même juge.
 - **Q3** : pas de version sur quadrillage (C ne tombe pas sur un nœud en général). D'accord ?
 - **Q4** : C des deux côtés de (AB) juste, comme les autres triangles. D'accord ?
+
+**Réponse de David (2026-11-29)** : « je te suis », à la suite des quatre questions : Q1 le compas
+seul, Q2 `BC = u` aussi, Q3 pas de quadrillage, Q4 C des deux côtés de (AB) — ses mots, appliqués aux
+quatre recommandations.
+
+**Fait** :
+
+- `hypotenuseOf` (`types/construction.ts`) : la longueur donnée part de l'autre bout de [AB] ;
+  palette en cm Segment · Équerre · Compas · Règle graduée (le Report sinon) ; le parseur accepte
+  l'hypoténuse, la refuse sur quadrillage.
+- `rightVertices` : C à √(h² − AB²) de V ; `assertRight` refuse une hypoténuse pas plus longue que
+  [AB] ; `judgeHypotenuse` (côté à l'œil, angle, compas piqué en W, ouverture sur la règle, longueur,
+  un seul C ; à reporter : croisement du Report centré en W) ; correction : arc du compas en W.
+- Tests : `construction-triangle-hypotenuse.test.ts` (24) ; l'ancien test « refuse l'hypoténuse
+  donnée » de `construction-triangle-rectangle.test.ts` remplacé (il assertait l'outil manquant).
+- Catalogue : exemple « Construire un triangle rectangle dont l'hypoténuse est donnée » ; docs
+  `systeme/questions.md`, `systeme/ubumark.md`.
+- Vu à l'écran : `VERIFS_PORT=5184 pnpm test:verifs outil-hypotenuse --project ordi-chrome` — juste
+  (équerre, règle en B, compas sur 5 cm) et « construis-le avec ton compas » (C sans compas), clair et
+  sombre, captures `.captures/verifs/outil-hypotenuse/`.
