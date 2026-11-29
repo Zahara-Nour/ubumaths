@@ -729,7 +729,12 @@ la longueur AA'. Ailleurs, ils restent.
 (`convertLatexToMarkup` → `ML__error`) : l'élève verrait la commande brute. `\cdots` dans une somme ou
 une chaîne d'inégalités (voisin `+ < > =`), `\ldots` ailleurs (listes, ensembles, case de tableau,
 « sous la forme $1+\ldots$ »). Les 20 modèles publiés qui en portaient ont été corrigés le 2026-11-29
-(chantier `dots-ldots`, #3411) ; aucune garde ne refuse encore `\dots` à l'écriture d'un modèle.
+(chantier `dots-ldots`, #3411). **Garde** (`validators/dots-command.ts`, lue par `checkTemplate`) : la
+publication d'un modèle qui porte `\dots` est refusée, avec une raison qui nomme chaque endroit (titre,
+description, consigne, valeurs communes, options, variation N, réponses attendues comprises) ; un brouillon
+l'enregistre, et la génération n'est jamais bloquée (pas dans `validateTemplate`). Les specs de test
+sont ignorées ; `\dotsc`, `\dotsb` ne sont pas visés. Choix « publication seule » : recommandation de
+Claude, suivie par David le 2026-11-29.
 
 **Case « programme Python »** (bloc ```python-a-ecrire, outil 49) : `FillBlanksInput` monte
 `PythonCaseInput.svelte`, l'éditeur CodeMirror des exercices Python (`PythonEditor`) prérempli par
