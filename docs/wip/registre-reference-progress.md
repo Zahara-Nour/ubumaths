@@ -6,25 +6,32 @@ status: PR 2c mergée (#2501), .intégrer à préparer
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3350._
+_Mis à jour le 2026-11-29, après #3350 et la décision « frontière de la virgule »._
 
-- **État** : PR « dans + paramètre » mergée (#3350) : `.résoudre x^2=a dans [0;1]` refuse (V57) au
-  lieu de `S = ∅` ; un intervalle mal écrit est cité tel que tapé. Faits : 0, 1, 1 bis, 2a, 2b, 2c.
-  Restent : `.intégrer` (2), hypothèses (H), Q1 (3), `pnpm math` (4) — ordre validé par David le
-  2026-11-29 (« on suit ton ordre »).
-- **Prochaine action** : PR `.intégrer` — phase 0 écrite (§ PR `.intégrer` — phase 0, en fin de
-  journal), **5 questions à faire trancher par David avant tout code**.
-- **En attente de David** : les questions Q-a à Q-e de la phase 0 de `.intégrer`.
-- **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `decimal` en LaTeX ;
-  `plafond-02` → 1000 ; Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S
-  partout ; `dans` + paramètre : refus, pas de réponse sous condition) — NE PAS reposer.
+- **État** : #3350 mergée (`dans` + paramètre). Faits : 0, 1, 1 bis, 2a, 2b, 2c. **David a validé le
+  2026-11-29 la frontière point / virgule** (§ Frontière de la virgule décimale, en fin de journal) :
+  commandes du registre en langue interne (point) en entrée ET en sortie, une porte unique devant
+  le registre traduit dans les deux sens, les outils ne traduisent plus rien. « Je me moque de
+  revenir sur un autre travail, je veux un code propre. »
+- **Prochaine action** : (1) écrire l'ADR qui complète le 0031 (skill `domain-modeling`) ;
+  (2) INVENTAIRE sans coder : qui traduit quoi, où (≈ 15 dossiers utilisent `decimalCommaInput` /
+  `toFrenchDecimal`, saisie des exercices comprise), cas piégeux (`.stats 1,2,3`, `max(1,5 ; 2)`,
+  `dans [0,1;1]`) ; (3) le rendre à David avec la phase 0, en mots simples. Puis seulement le code.
+- **En attente de David** : rien pour la frontière. Pour `.intégrer` (APRÈS la frontière) : Q-a à
+  Q-e de sa phase 0, sans réponse — les reposer ; la question des décimaux (écart 5) tombe avec la
+  frontière. Aussi sans réponse : porter `sqrt(x+a)=1` et `x-x=a` → `S = ∅` au registre des écarts ?
+  et refus plutôt que réponse sous condition pour `dans` + paramètre (choisi sans lui, dit).
+- **Ordre validé** : frontière de la virgule → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
+- **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `plafond-02` → 1000 ;
+  Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S partout) — NE PAS reposer.
+  ⚠️ Q3 de la PR 2c (virgule lue DANS `.résoudre`) et `decimal` au point / `answer` à la virgule sont
+  REMPLACÉS par la frontière.
 - **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et
-  un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; `evaluation-numerique` touche
-  `exactValueToShow` (14 fichiers) : ne pas y toucher ici ; `interval` est une fabrique importée
-  dans `solve.command.ts` (ne pas nommer un paramètre ainsi). Faux du solveur, hors chantier, à
-  porter au registre des écarts : `sqrt(x+a)=1` et `x-x=a` → `S = ∅`.
-- **Worktree / branche** : aucun (retirés par `pr:merger`) ; à recréer :
-  `../ubumaths-wt-registre-reference`, `feat/registre-reference-integrer`.
+  un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
+  `exactValueToShow` (evaluation-numerique) ; `interval` est une fabrique importée dans
+  `solve.command.ts`.
+- **Worktree / branche** : aucun ; à recréer : `../ubumaths-wt-registre-reference`, branche
+  `refactor/registre-reference-frontiere-virgule`.
 
 ---
 
@@ -874,3 +881,29 @@ Garde R5 `integrer-registre.test.ts` : réponse de l'Atelier = réponse du regis
   même PR.
 - **Q-e** Lignes de corpus (une par écart, attendu = réponse de l'Atelier, sauf Q-a) : validées par
   cette liste, ou page à cocher ? Reco : cette liste (8 lignes).
+
+## Frontière de la virgule décimale (David, 2026-11-29 : « je valide tout »)
+
+**Constat** (mesuré) : l'ADR 0031 fixe la langue interne du parseur (point seul, virgule
+séparatrice, « ; » refusé) et dit que le français est traduit « avant, par qui le reçoit », sans
+dire de quel côté est le registre. Aujourd'hui : `.solve` traduit la virgule dans la commande
+(`decimalCommaInput`, importé de `atelier/` — PR 2c), les mots-clés la traduisent dans
+`variable-argument.ts` (`decimalPoint` : `dans`, `en`, `de … à`), `.intégrer 0,5x` est refusé, et
+l'Atelier traduit de son côté. En sortie : `answer` de `.solve` à la virgule (`S = {0{,}5}`), champ
+`decimal` au point.
+
+**Décision** :
+
+1. **Langue interne** (point) : le parseur ET toutes les commandes du registre, en entrée comme en
+   sortie. Aucune commande ne voit une virgule décimale : `.solve 2x = 0.6` → `S = {0.3}`.
+2. **Langue de saisie** (virgule, « ; », `°`, `π`) : ce que tape et lit un humain.
+3. **Une porte unique devant le registre** traduit dans les deux sens : la ligne tapée vers la
+   langue interne, la réponse vers l'écriture française (`.résoudre 2x = 0,6` → `S = {0,3}`).
+4. **Les outils** (Atelier, console, calculatrice) passent par cette porte et ne traduisent rien.
+
+**Ce que ça défait** (accepté) : la virgule lue dans `.solve` et dans les mots-clés sort des
+commandes ; les réponses de `.solve` repassent au point à l'intérieur ; les traductions de
+l'Atelier avant et après l'appel disparaissent ; le fichier de traduction quitte `atelier/`.
+
+**Aussi validé** : un nouvel ADR qui complète le 0031 ; ce travail AVANT `.intégrer` ; inventaire
+complet d'abord, sans coder, rendu à David avec la phase 0.
