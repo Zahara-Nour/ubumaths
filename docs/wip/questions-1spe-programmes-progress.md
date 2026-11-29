@@ -13,9 +13,9 @@ _Mis à jour le 2026-11-29, lot 1 (listes) écrit, avant sa PR._
 
 - **État** : D2 tranchée (forme, rangement, accès = recos, § 3). Lot 1 (6 points de listes) écrit et vérifié
   (vrai Python, `create-questions` en simulation, aperçu admin local) : § 3 bis.
-- **Prochaine action** : regarder les captures (`.captures/verifs/lot-1spe-programmes/`), effacer l'essai
-  temporaire (2 fichiers non suivis de `e2e/verifs/`, avec l'accord de David), PR du lot 1, merge ; puis David crée les brouillons en prod
-  (`create-questions --publier`), migration de rangement, relecture, publication. Ensuite lot 2 (suites).
+- **Prochaine action** : regarder les captures (`.captures/verifs/lot-1spe-programmes/`, non suivies), pousser
+  la branche, PR du lot 1 (revue : aucune, contenu), CI verte, `pnpm pr:merger` ; puis David crée les brouillons
+  en prod (`create-questions --publier`), migration de rangement, relecture, publication. Ensuite lot 2 (suites).
 - **En attente de David** : rien avant le merge.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
@@ -105,7 +105,7 @@ Vérifications :
   (« u jamais mis à jour » passait) → u₀ de 5 à 9.
 - **`create-questions` en simulation** : 6/6 importables (après `\dots` → `\ldots`, variable `i` renommée).
 - **Base locale + aperçu admin** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; essai temporaire
-  `e2e/verifs/lot-1spe-programmes.spec.ts` + `lot-1spe-cas.json`, non commités, à effacer avant la PR) : les 18
+  `e2e/verifs/lot-1spe-programmes.spec.ts` + `lot-1spe-cas.json`, non commités, effacés avec l'accord de David) : les 18
   solutions → « Juste », les 54 erreurs typiques → « Faux » : 72/72 (6,0 min).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
