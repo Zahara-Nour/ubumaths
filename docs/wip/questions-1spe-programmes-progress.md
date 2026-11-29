@@ -9,17 +9,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, ouverture du chantier (tri validé par David)._
+_Mis à jour le 2026-11-29, lot 1 (listes) écrit, avant sa PR._
 
-- **État** : tri des 21 points d'algorithme validé (D1, § 2) : 19 en modèles de questions, 2 en exercices Python
-  (309, 360, hors de ce chantier). Rien d'écrit.
-- **Prochaine action** : poser à David les questions de forme du § 3 (Q1 à Q3, recos = décisions de la seconde),
-  puis lot 1 (listes).
-- **En attente de David** : les réponses à Q1 à Q3 du § 3.
+- **État** : D2 tranchée (forme, rangement, accès = recos, § 3). Lot 1 (6 points de listes) écrit et vérifié
+  (vrai Python, `create-questions` en simulation, aperçu admin local) : § 3 bis.
+- **Prochaine action** : regarder les captures (`.captures/verifs/lot-1spe-programmes/`), effacer l'essai
+  temporaire (2 fichiers non suivis de `e2e/verifs/`, avec l'accord de David), PR du lot 1, merge ; puis David crée les brouillons en prod
+  (`create-questions --publier`), migration de rangement, relecture, publication. Ensuite lot 2 (suites).
+- **En attente de David** : rien avant le merge.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
-  chaque appel : les essais font varier leurs arguments. Pas de dictionnaire (bornes : listes seules).
-- **Worktree / branche** : aucun (le premier lot ouvrira `ubumaths-wt-questions-1spe-programmes`).
+  chaque appel. Pas de dictionnaire. **Neufs** : la case compare SANS tolérance (pas de résultat flottant qui dépend
+  de l'ordre des calculs) ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
+  du moteur (imaginaire, Euler) ; `\dots` refusé (`\ldots` dans une liste).
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes` · `feat/questions-1spe-programmes`.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -74,6 +77,36 @@ Python n'ont pas de lien vers les points : à créer à part, ou ces deux points
 - **Q3 — Accès** : « qui pourra lire quoi, qu'il ne pouvait pas lire avant ? » — personne avant la publication
   (brouillons, migration de nœud et de tags) ; à la publication, les élèves de 1re spé voient les modèles.
 - Info, pas à trancher : la case n'entre ni en évaluation notée ni en combat.
+
+**D2 (David, 2026-11-29, les trois recos)** : Q1 comme en seconde ; Q2 sur le nœud du point, aucun nœud neuf ;
+Q3 personne de plus avant la publication, à la publication les élèves de 1re spé voient les modèles.
+
+## 3 bis. Lot 1 : listes (2026-11-29)
+
+Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-1.py` → `scripts/questions/1spe-programmes-1/`
+(6 modèles, 3 variations chacun, `rangement` posé ; gabarit et vérification du lot 1 de seconde). Nœuds relevés
+en prod (MCP) : tous sous Algorithmique › Listes ; niveau = un au-dessus des modèles « lire » du nœud.
+
+| Modèle                                               | Point | Nœud (› Listes ›)      | Niv. | Variations                                                |
+| ---------------------------------------------------- | ----- | ---------------------- | ---- | --------------------------------------------------------- |
+| Écrire une liste en extension en Python              | 206   | créer une liste        | 3    | 4 premiers multiples ; milieu `[x, y]` ; `[1, x, x², x³]` |
+| Écrire une liste en compréhension en Python          | 207   | liste en compréhension | 2    | diviseurs ; carrés de 0 à n ; termes a × qᵏ               |
+| Modifier les éléments d'une liste en Python          | 208   | éléments et indices    | 2    | échanger les deux premiers ; remplacer le dernier ; `del` |
+| Parcourir une liste par ses indices en Python        | 209   | parcourir une liste    | 3    | maximum ; position (−1 si absent) ; écarts consécutifs    |
+| Itérer sur les éléments d'une liste en Python        | 210   | parcourir une liste    | 3    | somme ; nombre d'éléments > a ; produit                   |
+| Construire une liste par ajouts successifs en Python | 367   | créer une liste        | 3    | termes de uₖ₊₁ = q·uₖ − r ; sommes cumulées ; positifs    |
+
+`exiger: boucle` pour 209, 210, 367 (consigne : « avec une boucle `for` »), pas pour 207 (compréhension).
+
+Vérifications :
+
+- **Vrai Python** (`verifier`) : sur tous les tirages, la solution répond, le départ et 3 erreurs typiques par
+  variation ratent au moins un essai. Trou trouvé et bouché : suite de 367 constante quand u₀ = r/(q − 1)
+  (« u jamais mis à jour » passait) → u₀ de 5 à 9.
+- **`create-questions` en simulation** : 6/6 importables (après `\dots` → `\ldots`, variable `i` renommée).
+- **Base locale + aperçu admin** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; essai temporaire
+  `e2e/verifs/lot-1spe-programmes.spec.ts` + `lot-1spe-cas.json`, non commités, à effacer avant la PR) : les 18
+  solutions → « Juste », les 54 erreurs typiques → « Faux » : 72/72 (6,0 min).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
