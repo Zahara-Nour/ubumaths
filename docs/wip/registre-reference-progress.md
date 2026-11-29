@@ -1,28 +1,24 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .stats / .linreg au point en PR, .intégrer à faire
+status: .stats / .linreg au point mergée (#3380), .intégrer à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3364._
+_Mis à jour le 2026-11-29, après #3380._
 
-- **État** : #3360 (frontière point / virgule, ADR 0046) et #3364 (l'Atelier lit par la porte,
-  `readTypedPart` ; message `dans [0 ; 2π]` ; test à l'écran
-  `e2e/verifs/atelier-frontiere-virgule.spec.ts`) mergées. Faits : 0, 1, 1 bis, 2a, 2b, 2c,
-  frontière, lecture de l'Atelier.
-- **Prochaine action** : PR « `.stats` / `.linreg` au point » — leur TEXTE est encore écrit à la
-  virgule dans le registre (`Moyenne = 7,75`), seul leur `latex` est au point. Demande de séparer
-  les nombres des phrases dans `statistics/` et `ubumark/utils/scatter-lines.ts`, PARTAGÉS avec le
-  bloc de statistiques des exercices : phase 0 d'abord (ce que l'élève voit ne doit pas changer,
-  ni dans l'Atelier ni dans un bloc). Nouveau worktree depuis `origin/main`. Ensuite `.intégrer`
-  (réponses Q-a à Q-e, § Réponses de David).
+- **État** : #3360 (frontière point / virgule, ADR 0046), #3364 (l'Atelier lit par la porte) et
+  #3380 (`.stats` / `.linreg` au point : écriture `'internal'` de `statistics/format.ts`, la porte
+  rend la virgule) mergées. Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière, lecture de l'Atelier,
+  `.stats` / `.linreg`. Plus aucune exception connue à la langue interne du registre.
+- **Prochaine action** : `.intégrer` (réponses Q-a à Q-e, § Réponses de David) : phase 0 d'abord.
+  Nouveau worktree depuis `origin/main`.
 - **En attente de David** : rien. Dit, non retenu (option (b) de Q-L1) : `.réciproque` et
   « Comment ? » traduisent sans refuser ; le corps d'une définition garde son écriture à la
   virgule ; `°` et `π` restent lus dans `execute` (Q-L2).
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (faite, #3364) → `.stats` /
-  `.linreg` au point → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
+  `.linreg` au point (fait, #3380) → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** (2026-11-29, § Réponses de David) : Q-F1 « ; » des commandes gardé ; Q-F2 objets de
   l'Atelier sur le même fichier de traduction ; Q-F3 `pnpm math` à l'étape 4 ; `.intégrer` Q-a à
   Q-e ; refus gardé pour `dans` + paramètre ; V141, V142 au registre des écarts. Plus l'ancien :
@@ -32,8 +28,8 @@ _Mis à jour le 2026-11-29, après #3364._
   un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
   `exactValueToShow` ; sonder par `WebReplEngine.execute` / `executeTyped` (script `tsx`), jamais
   `pnpm math` ; `readExactValue` (`statistics/`) lit la virgule, partagé avec le bloc : ne pas le
-  changer.
-- **Worktree / branche** : aucun (retirés après #3364) ; à créer pour `.stats` / `.linreg`.
+  changer ; un refus qui cite un nombre tapé sort déjà au point du registre.
+- **Worktree / branche** : aucun (retirés après #3380) ; à créer pour `.intégrer`.
 
 ---
 
