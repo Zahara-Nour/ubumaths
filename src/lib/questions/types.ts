@@ -339,6 +339,11 @@ export interface TemplateBlank extends CalculusBlankFields {
 	prefilled?: string;
 	/** Text blank: word pool for autocompletion only (does NOT restrict validation) */
 	pool?: string[];
+	/**
+	 * Case texte seulement (outil 101) : autres réponses justes, jugées comme l'attendu
+	 * (« pavé » pour « pavé droit »). La correction montre `expectedAnswer`.
+	 */
+	alsoAccepted?: string[];
 
 	// --- Per-blank overrides (override blankDefaults if defined) ---
 	precision?: PrecisionType;
@@ -844,6 +849,8 @@ export function isPlaceKind(kind: BuildKind): kind is 'line' | 'horloge' | 'cour
 export interface InstanceBlank extends CalculusBlankFields {
 	/** Resolved expected answer (math: "10^5", text: "entier") */
 	expectedAnswer: string;
+	/** Voir `TemplateBlank.alsoAccepted` : résolues pour ce tirage, entrées vides retirées */
+	alsoAccepted?: string[];
 	/** LaTeX for flash back (math blanks only) */
 	expectedAnswerLatex?: string;
 	/**

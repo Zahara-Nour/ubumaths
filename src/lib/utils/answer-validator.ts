@@ -8,6 +8,7 @@
  * @module utils/answer-validator
  */
 
+import { normalizeForFuzzy } from './text-answer.ts';
 import { isCombinatorialNotationLatex } from '#lib/questions/combinatorial-notation.ts';
 import type {
 	QuestionInstance,
@@ -440,22 +441,6 @@ function levenshteinDistance(a: string, b: string): number {
 }
 
 /**
- * Normalize string for fuzzy comparison: lowercase + strip accents.
- * Le bruit de saisie n'est pas une faute : espaces supprimés, ponctuation finale
- * retirée, virgule décimale lue comme un point (« 3cm » = « 3 cm », « oui. » = « Oui »).
- */
-function normalizeForFuzzy(s: string): string {
-	return s
-		.trim()
-		.toLowerCase()
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.replace(/[.!?;:]+$/u, '')
-		.replace(/\s+/gu, '')
-		.replace(/,/g, '.');
-}
-
-/**
  * Nombre minimal de lettres du mot attendu pour tolérer une faute de frappe.
  * En dessous, une faute change le mot (« A » / « B », « pair » / « paire »).
  */
@@ -482,6 +467,13 @@ function isFuzzyTextMatch(userAnswer: string, expected: string): boolean {
 	const letterCount = normalizedExpected.match(/\p{L}/gu)?.length ?? 0;
 	if (letterCount < FUZZY_MIN_LETTERS) return false;
 	return levenshteinDistance(normalizedUser, normalizedExpected) <= 1;
+}
+
+/** Case texte : l'attendu ou l'une des autres réponses justes (`alsoAccepted`, outil 101) */
+function isTextBlankMatch(userAnswer: string, blank: InstanceBlank): boolean {
+	return [blank.expectedAnswer, ...(blank.alsoAccepted ?? [])].some((expected) =>
+		isFuzzyTextMatch(userAnswer, expected)
+	);
 }
 
 // ============================================================================
@@ -994,7 +986,7 @@ function validateBlankValue(
 
 	// Inferred mode
 	if (blank.type === 'text') {
-		return isFuzzyTextMatch(userAnswer, blank.expectedAnswer);
+		return isTextBlankMatch(userAnswer, blank);
 	}
 
 	if (blank.unit?.expected) {
@@ -1849,7 +1841,7 @@ function judgeSingleBlank(
 		// Plusieurs bonnes réponses : les règles, déjà passées, suffisent.
 		isCorrect = true;
 	} else if (blank.type === 'text') {
-		isCorrect = isFuzzyTextMatch(userAnswer, blank.expectedAnswer);
+		isCorrect = isTextBlankMatch(userAnswer, blank);
 	} else if (blank.unit?.expected) {
 		const result = validateQuantityAnswer(
 			userAnswer,

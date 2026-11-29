@@ -49,7 +49,8 @@ import {
 	convertToLatex
 } from './content-resolver';
 import { shuffleChoices } from './choice-shuffler';
-import { assignBlankIndices } from './assign-blank-indices';
+import { assignBlankIndices, isTypedTextCase } from './assign-blank-indices';
+import { normalizeForFuzzy } from '#lib/utils/text-answer.ts';
 import { parseOperationContent } from '#lib/ubumark/parser/operation-parser.ts';
 import {
 	codesText,
@@ -252,6 +253,37 @@ function robotSceneImpossible(
  * (`utils/random.ts`) : la source principale ne doit pas être consommée, sinon tous
  * les tirages suivants bougeraient ; une corrélation avec elle est sans effet ici.
  */
+/**
+ * Autres réponses justes d'une case texte (outil 101), résolues pour ce tirage :
+ * entrées vides retirées ; refus d'une entrée qui répète l'attendu ou une autre
+ * entrée au sens du juge (casse, accents et espaces ignorés, `normalizeForFuzzy`).
+ */
+function resolveAlsoAccepted(
+	entries: string[],
+	resolve: (entry: string) => string,
+	expectedAnswer: string,
+	caseIndex: number
+): string[] {
+	const expectedKey = normalizeForFuzzy(expectedAnswer);
+	const seen = new Map<string, string>([[expectedKey, expectedAnswer]]);
+	const resolved: string[] = [];
+	for (const entry of entries.map(resolve).map((value) => value.trim())) {
+		if (entry === '') continue;
+		const key = normalizeForFuzzy(entry);
+		const twin = seen.get(key);
+		if (twin !== undefined) {
+			throw new Error(
+				key === expectedKey
+					? `Case ${caseIndex + 1} : « ${entry} » répète la réponse attendue (alsoAccepted)`
+					: `Case ${caseIndex + 1} : « ${entry} » répète « ${twin} » (alsoAccepted)`
+			);
+		}
+		seen.set(key, entry);
+		resolved.push(entry);
+	}
+	return resolved;
+}
+
 /**
  * Attendue (ou erreur prévue) `impossible` sur la case `index` : seulement sur une case
  * ordinaire qui porte un bouton (`impossibleLabel`) ; sinon le tirage échoue, message pour l'auteur.
@@ -1845,10 +1877,31 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 					});
 				}
 				if (templateBlank.neverChoice === true) resolved.neverChoice = true;
+				// Autres réponses justes (outil 101) : case texte tapée seulement (refus plus bas
+				// pour les autres cases). Hasard à part : une entrée tirée ne déplace aucun tirage
+				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && isTypedTextCase(blankResult, i)) {
+					const alsoAccepted = resolveAlsoAccepted(
+						templateBlank.alsoAccepted ?? [],
+						(entry) => {
+							const raw = resolveVariableConditionals(entry, resolvedVariables, { strict: true });
+							return raw.includes('{{')
+								? resolveExpression(raw, resolvedVariables, errorRandom)
+								: raw;
+						},
+						expectedAnswer,
+						i
+					);
+					if (alsoAccepted.length > 0) resolved.alsoAccepted = alsoAccepted;
+				}
 				return resolved;
 			});
 			// Erreur prévue sur une case sortie plus tôt (choix, figure, tableau de signes)
 			alignedBlanks.forEach((templateBlank, i) => {
+				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && !isTypedTextCase(blankResult, i)) {
+					throw new Error(
+						`Case ${i + 1} : les autres réponses justes (alsoAccepted) ne vont que dans une case texte tapée`
+					);
+				}
 				if (
 					(templateBlank.expectedErrors?.length ?? 0) > 0 &&
 					!resolvedBlanks?.[i]?.expectedErrors

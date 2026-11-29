@@ -911,6 +911,23 @@ export interface Segment {
 }
 
 /**
+ * Case texte TAPÉE par l'élève (`[_]` hors formule) : de genre `text` et portée par
+ * aucun bloc (geste à construire, opération, figure, choix, tableau à compléter).
+ * Seule case où vont les autres réponses justes (`alsoAccepted`, outil 101).
+ */
+export function isTypedTextCase(result: AssignBlankIndicesResult, index: number): boolean {
+	if (result.blankTypes[index] !== 'text') return false;
+	return ![
+		result.operationBlanks,
+		result.buildBlanks,
+		result.constructionBlanks,
+		result.workFigureBlanks,
+		result.choiceBlanks,
+		result.variationBlanks
+	].some((blocks) => blocks !== undefined && index in blocks);
+}
+
+/**
  * Split a statement string into alternating text and math segments.
  *
  * Handles:

@@ -171,6 +171,12 @@ const EXPECTED_ERROR_TEXT_MAX = 500;
 const EXPECTED_ERROR_LABEL_MAX = 80;
 /** Nombre maximal d'erreurs prévues d'une case */
 const EXPECTED_ERRORS_MAX = 10;
+/** Autres réponses justes d'une case texte (`alsoAccepted`) */
+const ALSO_ACCEPTED_MAX = 10;
+const ALSO_ACCEPTED_TEXT_MAX = 500;
+const alsoAcceptedSchema = z
+	.array(z.string().trim().min(1).max(ALSO_ACCEPTED_TEXT_MAX))
+	.max(ALSO_ACCEPTED_MAX);
 
 /** Erreur prévue d'une case (cf. `ExpectedError`) ; message et réponse non vides */
 const expectedErrorSchema = z
@@ -406,6 +412,7 @@ export const blankDefaultsSchema = z.object({
 
 export const blankSchema = z.object({
 	expectedAnswer: z.string(),
+	alsoAccepted: alsoAcceptedSchema.optional(),
 	prefilled: z.string().optional(),
 	pool: z.array(z.string()).optional(),
 	precision: precisionSchema.optional(),
@@ -673,6 +680,7 @@ const blankDefaultsStrictZ = z
 const blankStrictZ = z
 	.object({
 		expectedAnswer: z.string(),
+		alsoAccepted: alsoAcceptedSchema.optional(),
 		prefilled: z.string().optional(),
 		pool: z.array(z.string()).optional(),
 		precision: precisionStrictZ.optional(),
