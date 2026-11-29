@@ -250,3 +250,39 @@ describe('buildSerie — grille yohaku à remplir (chantier `outil-yohaku`)', ()
 		expect(serie.solution).toContain('solution: oui');
 	});
 });
+
+describe('buildSerie — motif à continuer (chantier `outil-motif-suivant`)', () => {
+	const motifs = new Map([
+		[
+			'motif',
+			modele(
+				'motif',
+				[
+					'Dessine l’étape 3.',
+					'',
+					'```motif',
+					'pieces: allumettes',
+					'etape:',
+					'  +-+',
+					'etape:',
+					'  +-+-+',
+					'etape:',
+					'  +-+-+-+',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('énoncé : le bloc sans case: ni solution: ; corrigé : solution: oui, une seule fois', () => {
+		const serie = buildSerie(motifs, [{ templateId: 'motif', seed: 1 }]);
+		expect(serie.statement).toContain('```motif');
+		// Le dessin des allumettes garde ses retraits
+		expect(serie.statement).toContain('  +-+-+-+');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.statement).not.toContain('solution');
+		expect(serie.solution.match(/solution\s*:/g)).toEqual(['solution:']);
+		expect(serie.solution).toContain('solution: oui');
+		expect(serie.solution).not.toMatch(/case\s*:/);
+	});
+});
