@@ -2,18 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, migrations jouées en prod._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : #3334 mergée, migrations jouées en prod (`db:migrate`, avec 20261128163026 d'`ecarts-carnet-notifications`
-  sur l'ordre de David) et vérifiées : N1 c9bc598a et N2 10d20825 en brouillon sur `cercle`, tag 6-162 ; publiés
-  b8939937 (7 variations), 48524505 (6), 2f3da9ce (6).
-- **Prochaine action** : relecture des 2 brouillons dans `/dev/modeles?noeud=` (sous-notion `cercle`) et série de
-  relecture des 3 publiés (`scripts/series/creer-serie.ts`, David l'enregistre) ; puis publication (`publier-lot.ts`,
-  David) et rubrique « publiée » dans le tableau.
-- **En attente de David** : rien.
-- **Pièges en cours** : deux `verifier:` de la même famille (deux cercles) ne font pas une figure composée, et
-  la garde de la règle graduée refuse alors le cercle « passant par » : N1 c commence par le segment [CD].
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-cercles`, `feat/idees-6e-cercles-migrations` (poussée).
+- **État** : rubrique **publiée** : N1 c9bc598a et N2 10d20825 publiés après relecture dans `/dev/modeles` ;
+  les 9 variations de b8939937, 48524505 et 2f3da9ce relues dans la série 666c822d (#3343) et validées par David ;
+  réservations levées ; journal archivé · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Pièges retenus** : deux `verifier:` de la même famille (deux cercles) ne font pas une figure composée, et la
+  garde de la règle graduée refuse alors le cercle « passant par » ; outils reportés : n° 82 à 84 de
+  `docs/wip/outils-manquants.md` · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-28)
 
@@ -75,6 +71,9 @@ Page à cocher : https://claude.ai/artifact/WtKPymyPCYikJrmezzon8f (Oui / Non / 
 
 ## Journal
 
+- 2026-11-29 : relecture validée par David (« je valide », aucun verdict en base) ; série de relecture 666c822d
+  enregistrée par David, fichier commité (#3343) ; N1 et N2 publiés par David (`publier-lot.ts --publier`), statut
+  `published` relu en base ; rubrique « publiée » au tableau, réservations levées, journal archivé.
 - 2026-11-28 : sur l'ordre de David (« pousse tout »), `db:migrate` : 20261128163026 (avertissements L82/L79),
   20261128171523, 20261128171531 appliquées ; vérifiées en base.
 - 2026-11-28 : #3334 mergée (CI : E28 de `lecture-graphique` rouge une fois, sans lien, vert au rejeu).
