@@ -8,19 +8,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR du rangement du lot 2 (après #3398 et la v0.120.0)._
+_Mis à jour le 2026-11-29, après #3403 et son `db:migrate`._
 
-- **État** : lot 1 publié (414, 225, 226, 227, 231). Lot 2 (230, 234, 392) en prod en brouillon depuis la
-  v0.120.0 (82607a3c, 92efdd46, 1ade63d6) ; migration `20261129173012_questions_2de_programmes_2_rangement_tags`
-  dans la PR du rangement (§ 7).
-- **Prochaine action** : merge de cette PR, puis `db:migrate` par David (refusé au mode auto), vérification en
-  prod, relecture par David dans `/dev/modeles?statut=draft&titre=Python`, `publier-lot.ts` (simulation par moi,
-  publication par David).
-- **En attente de David** : `db:migrate` après le merge, puis la relecture.
+- **État** : lot 1 publié (414, 225, 226, 227, 231). Lot 2 (230, 234, 392) en prod, rangé sur
+  Statistiques › Échantillonnage › simulation et tagué (#3403, migration jouée par David), encore en brouillon.
+- **Prochaine action** : relecture par David dans `/dev/modeles?statut=draft&titre=Python` ; puis
+  `publier-lot.ts --dir scripts/questions/2de-programmes-2 --publier` par David (simulation : 3/3 passent) ;
+  relire `published` en base ; puis clore le chantier (versement, archive du journal).
+- **En attente de David** : la relecture des 3 modèles du lot 2.
 - **Pièges en cours** : un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases Python hors
   des corpus de garde (#3348) ; écritures en prod → David avec `!` ; graine 0 refixée avant chaque essai.
-- **Worktree / branche** : `ubumaths-wt-questions-2de-programmes-2-rangement` ·
-  `feat/questions-2de-programmes-2-rangement`.
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
@@ -182,3 +180,7 @@ fixture ; `migrations-rangement-tags` vert en local (281 tests). Accès : person
 réponse que le lot 1).
 `security-auditor` : rien de bloquant (SQL identique au lot 1 hors données, aucune règle d'accès, gardes
 tout-ou-rien, `updated_at` préservé, état de la prod relevé).
+
+`db:migrate` lancé par David ; vérifié en prod : les 3 brouillons sur « simulation », chacun avec son seul
+point, `updated_at` inchangé (heure de création). `garde-niveaux-tags` : aucun niveau manquant.
+`publier-lot.ts` en simulation : 3/3 passent le contrôle. Aucun verdict de relecture en base.
