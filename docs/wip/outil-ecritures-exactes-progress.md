@@ -76,6 +76,10 @@ dénominateur ».
   dénominateur, numérateur sans coefficient (`isIntegerTimesReducedFraction`) ; `2 × π/4`,
   `3 × 2√2/5`, `1,5 × √2/2` restent refusés. Preuve rouge : 8 échecs. La case met `3 × √2/2` en
   orange (règle « produits » existante, comme `√2 × 3/2`) : signalé à David.
+- Revue `code-reviewer` (Opus) : `3 × √2/2 × √3` accepté à tort (règle limitée à deux facteurs) ;
+  hérité, corrigé aussi : fraction précédée d'un signe moins non vue (`2 × (−π/4)`, `−π/4 × 2`,
+  `−3 × (−π/2)` acceptés à tort, `fractionOf`). Preuve rouge : 5 échecs. Laissés (hérités,
+  mineurs) : `−(−3√2)` et `√3 × √2/2` acceptés.
 
 ## Outil 62 — plusieurs écritures exactes justes
 
