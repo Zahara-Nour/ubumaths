@@ -9,12 +9,9 @@ _Mis à jour le 2026-11-29, avant toute PR._
   (`idees-6e-distances-neufs.py`). Simulation, `question:specs` et sonde des figures verts.
 - **Prochaine action** : relire le lot dans le code ; essai en base locale (aperçu à l'écran, choix de
   figures sur téléphone, virgule des décimaux de F2) ; revue ; PR.
-- **En attente de David** : (1) supprimer trois brouillons non suivis des agents,
-  `scripts/questions/.apercu-tmp.ts`, `.compte-tmp.ts`, `.rendu-figures-tmp.ts` (worktree) ; (2) choix de
-  forme : carré juste = 4 angles droits + 4 côtés codés, rectangle juste = 4 angles droits sans traits,
-  copie « tournée » de N3 = demi-tour ; (3) ajouter à `outils-manquants.md` le trou de `sonde-figures`
-  (ne lit pas les figures posées dans un choix).
-- **Pièges en cours** : erreurs prévues de f521ccf8 indice 3 imprécises (« −1 » pour une lettre sans axe ;
+- **En attente de David** : rien avant la PR ; ensuite `create-questions --publier` des brouillons N1 à N3.
+- **Pièges en cours** : à la relecture, vérifier qu'aucun leurre de N1 n'est un rectangle bien codé
+  autrement (côtés opposés codés) ; erreurs prévues de f521ccf8 indice 3 imprécises (« −1 » pour une lettre sans axe ;
   message « demi-tour » aussi pour 3 sur une lettre à un axe), à resserrer ; équilibre de F2 un peu en
   défaveur de « quelconque » ; N3 au point 6-180 (rubrique 6G7) ; priorité des outils 85, 86 non tranchée.
 - **Worktree / branche** : `../ubumaths-wt-idees-6e-distances`, `docs/idees-6e-distances`.
@@ -53,3 +50,7 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles, variation
   `sonde-figures` ne voit pas les figures d'un choix : sondées à part par les agents, 0 problème.
 - 2026-11-29 : index de `docs/wip/outils-manquants.md` du dépôt principal remis sur HEAD (demande de David
   par la session « outils » ; disque = HEAD, lignes 85 et 86 présentes).
+- 2026-11-29 : David valide mes recommandations (« ok ») : brouillons des agents supprimés ; carré juste
+  = 4 angles droits + 4 côtés codés, rectangle juste = 4 angles droits sans traits, copie « tournée » de
+  N3 = demi-tour ; trou de `sonde-figures` ajouté à `outils-manquants.md` (n° 87, 6a38c9dedd), non corrigé
+  dans cette PR.
