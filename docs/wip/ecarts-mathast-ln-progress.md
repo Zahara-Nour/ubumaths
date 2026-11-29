@@ -10,7 +10,7 @@ status: ouvert le 2026-11-29
 
 _Mis à jour le 2026-11-29, à l'ouverture._
 
-- **État** : 7 écarts vérifiés (preuves rouges, sorties relevées § Phase 0), phase 0 posée · **Prochaine action** : réponse de David, puis tests rouges et correctifs (agent `mathast-expert`) · **En attente de David** : Q1 à Q4 (§ Phase 0) · **Pièges en cours** : un seul lot mathAST à la fois ; pas de cas voisins · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln`, `fix/ecarts-mathast-ln`
+- **État** : 7 écarts vérifiés (preuves rouges, sorties relevées § Phase 0), phase 0 VALIDÉE (Q1 à Q4 : recommandations suivies) · **Prochaine action** : tests rouges et correctifs (agent `mathast-expert`), revue `code-reviewer` Opus · **En attente de David** : rien · **Pièges en cours** : un seul lot mathAST à la fois ; pas de cas voisins · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln`, `fix/ecarts-mathast-ln`
 
 ## Écarts du lot (7)
 
@@ -37,6 +37,15 @@ Questions :
 - **Q2** (V81) : la condition du bouton est le vrai domaine, « x > 0 et y > 0 » (et non « xy > 0 », faux pour x = y = −1) ?
 - **Q3** (V80) : `.factoriser` d'une différence nulle : bouton vers 0 (comme `.simplifier`) plutôt que la ligne « je ne sais pas factoriser » seule ?
 - **Q4** (V84) : ln 3 ou ln 6 − ln 2 ? (proposé : ln 3, la preuve l'attend)
+
+### Réponses de David (2026-11-29) — NE PAS reposer
+
+« Je te suis » : les quatre recommandations.
+
+- **Q1** : la ligne garde l'écriture tapée, le résultat derrière le bouton.
+- **Q2** : condition du bouton = domaine de l'écriture tapée (« x > 0 et y > 0 » pour ln x + ln y − ln(xy)).
+- **Q3** : `.factoriser ln(xy) − ln(xy)` : le refus reste sur la ligne, le bouton « pour xy > 0 » rend 0.
+- **Q4** : ln 3, avec des étapes qui montrent le chemin (ln(6x/2x) ou ln 6 − ln 2 = ln(6/2)).
 
 ## Journal
 
