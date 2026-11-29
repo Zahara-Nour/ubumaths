@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3402._
+_Mis à jour le 2026-11-29, PR de la migration de contenu ouverte._
 
-- **État** : lot des 10 variations mergé (#3402) : f06e45e8 (+4), e4b77481 (+3), 7a3e2bc9 (+2), 4a86db27 (+1),
-  fichiers dans `scripts/questions/idees-6e-triangles-publies/` ; modèles réservés (b86e26cbc9) ; rien en prod ·
-  **Prochaine action** : nouveau worktree sur `origin/main` (même sujet), `migration-contenu.ts --dir
-scripts/questions/idees-6e-triangles-publies` (contenu seul : modèles déjà rangés et tagués), fixture,
-  `security-auditor`, PR ; puis `db:migrate` selon les 4 conditions (`migration list --linked` d'abord) ; puis
-  relecture dans une série de `/dev/modeles` et levée des réservations · **En attente de David** : rien ·
-  **Pièges en cours** : le croquis à main levée se règle dans l'en-tête (`rendu: croquis`), pas sur l'objet ;
-  un texte de figure à `ancre="droite"` près du bord est coupé · **Worktree / branche** : aucun.
+- **État** : migration de contenu `20261129175456_questions_idees_6e_triangles_publies_contenu` (10 variations sur
+  f06e45e8, e4b77481, 7a3e2bc9, 4a86db27) et sa fixture sur la branche ; rien en prod ·
+  **Prochaine action** : merge de la PR, puis `db:migrate` selon les 4 conditions (`migration list --linked`
+  d'abord), puis relecture dans une série de `/dev/modeles` et levée des réservations ·
+  **En attente de David** : rien · **Pièges en cours** : le croquis à main levée se règle dans l'en-tête
+  (`rendu: croquis`) ; un texte de figure à `ancre="droite"` près du bord est coupé ·
+  **Worktree / branche** : `ubumaths-wt-idees-6e-triangles` · `feat/idees-6e-triangles-migration`.
 
 ## Phase 0 (2026-11-29)
 
@@ -78,3 +77,4 @@ CAB = a ; ABC = b`, l'obtus en $A$ ou en $B$ (95 à 120°), l'autre de 20 à 35�
   Essai en base locale (copies « — essai »), vu dans l'aperçu : croquis passé en `rendu: croquis` dans l'en-tête,
   libellé coupé déplacé, case de F4 e mise dans une seule formule.
 - 2026-11-29 : #3402 mergée (fichiers du lot seuls, CI verte).
+- 2026-11-29 : migration de contenu fabriquée (`migration-contenu.ts`, relevé en prod : 4 migrés, 0 refusé). Test d'intégration `migrations-contenu-publie` vert (523), rouge sans le fichier de migration ; `security-auditor` : aucun finding bloquant (contenu attendu = md5 de la prod).

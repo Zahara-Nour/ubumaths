@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit (PR des fichiers)._
+_Mis à jour le 2026-11-29, après #3405._
 
-- **État** : phase 0 validée (« je valide »). Lot écrit : 1 modèle neuf (emploi du temps, 4 variations) et 6 variations sur 4 publiés ; niveau 6 ajouté à 4 modèles de CM2 (champ `rangement` des fichiers). Specs vertes, essai en base locale vu, copies supprimées.
-- **Prochaine action** : PR des fichiers mergée → worktree de rangement sur `origin/main`, puis donner à David la commande `create-questions --publier` (chemin absolu de ce worktree) pour le brouillon de l'emploi du temps ; puis migrations de rangement et de contenu (générées), `security-auditor`, `db:migrate`.
-- **En attente de David** : rien avant le merge de la PR des fichiers.
-- **Pièges en cours** : 9d601156, ebd55761, b371908d, 6cabd2db réservés au tableau ; le tableau de l'emploi du temps défile de côté sur iPhone (noms de matières), comme nos autres tableaux larges.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-donnees` · `docs/idees-6e-donnees`.
+- **État** : fichiers du lot mergés (#3405) : emploi du temps (neuf), 6 variations sur 4 publiés, niveau 6 pour 4 modèles de CM2.
+- **Prochaine action** : quand David a créé le brouillon, vérifier en base, commiter l'id, générer les migrations de rangement et de contenu (`migration-rangement.ts`, `migration-contenu.ts` sur les deux dossiers), tests d'intégration, `security-auditor`, PR, `db:migrate`.
+- **En attente de David** : `! pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-idees-6e-donnees/scripts/questions/idees-6e-donnees-neufs --publier`.
+- **Pièges en cours** : 9d601156, ebd55761, b371908d, 6cabd2db réservés au tableau ; `migration list --linked` avant `db:migrate`.
+- **Worktree / branche** : `../ubumaths-wt-idees-6e-donnees` · `feat/idees-6e-donnees-migration`.
 
 ## Phase 0 (2026-11-29)
 
@@ -39,6 +39,7 @@ Hors rubrique : 6-182 et 6-183 n'ont aucun modèle (pour une session `couvrir-ni
 
 ## Journal
 
+- 2026-11-29 : #3405 mergée (fichiers du lot). Worktree de rangement ouvert sur `origin/main`.
 - 2026-11-29 : lot écrit (`docs/wip/questions/idees-6e-donnees-neufs.py`, `…-publies.py`). Specs : emploi du temps 21,
   9d601156 +6, ebd55761 +5, b371908d +4, 6cabd2db +9, toutes vertes ; F0 : c382e240, d8a1484c, 4e196673 inchangés,
   `rangement: { niveauxAjoutes: ['6'] }` (et 9d601156). Écarts à la phase 0 : F1, valeurs entre x30 et x70 (une
