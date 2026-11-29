@@ -23,10 +23,7 @@
 			"blanks": [
 				{
 					"expectedAnswer": "\\frac{{{if:a==1||{{a}}}}\\sqrt{ {{b}} }}{ {{b}} }",
-					"requiredForm": {
-						"pattern": "u/v:integer",
-						"acceptable": "u:rationalType*sqrt(w)"
-					},
+					"requiredForm": "exactNoRadicalDenominator",
 					"expectedErrors": [
 						{
 							"answer": "{{if:a==1||{{a}}}}\\sqrt{ {{b}} }",
@@ -74,10 +71,7 @@
 			"blanks": [
 				{
 					"expectedAnswer": "\\frac{{{if:a==1||{{a}}}}\\sqrt{ {{b}} }}{ {{eval:c*b}} }",
-					"requiredForm": {
-						"pattern": "u/v:integer",
-						"acceptable": "u:rationalType*sqrt(w)"
-					},
+					"requiredForm": "exactNoRadicalDenominator",
 					"expectedErrors": [
 						{
 							"answer": "\\frac{{{if:a==1||{{a}}}}\\sqrt{ {{b}} }}{ {{b}} }",
@@ -125,6 +119,7 @@
 			"blanks": [
 				{
 					"expectedAnswer": "\\sqrt{ {{b}} }{{if:s==0|+|-}}{{a}}",
+					"requiredForm": "exactNoRadicalDenominator",
 					"expectedErrors": [
 						{
 							"answer": "\\sqrt{ {{b}} }{{if:s==0|-|+}}{{a}}",
@@ -181,15 +176,14 @@
 			"answers": ["\\frac{3}{\\sqrt{2}}"]
 		},
 		{
-			"description": "Perfectible : 3/2 × √2 (forme admise, pas celle demandée)",
+			"description": "3/2 × √2 (autre écriture sans racine au dénominateur)",
 			"variationIndex": 0,
 			"variables": {
 				"a": "3",
 				"b": "2"
 			},
 			"expected": {
-				"status": "unoptimal_form",
-				"constraintViolations": ["form"]
+				"status": "correct"
 			},
 			"answers": ["\\frac{3}{2}\\sqrt{2}"]
 		},
@@ -401,6 +395,135 @@
 				"expectedErrorMessage": "Tu as soustrait les carrés dans le mauvais ordre : ton dénominateur a changé de signe."
 			},
 			"answers": ["-\\sqrt{2}-1"]
+		},
+		{
+			"description": "1,5√2 (décimal exact)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1{,}5\\sqrt{2}"]
+		},
+		{
+			"description": "Mauvaise forme : 6√2/4 (fraction non réduite)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{6\\sqrt{2}}{4}"]
+		},
+		{
+			"description": "Mauvaise forme : √18/2 (racine non simplifiée)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{\\sqrt{18}}{2}"]
+		},
+		{
+			"description": "Mauvaise forme : 3√2/√4 (racine au dénominateur)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{3\\sqrt{2}}{\\sqrt{4}}"]
+		},
+		{
+			"description": "5/6 × √3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{5}{6}\\sqrt{3}"]
+		},
+		{
+			"description": "Mauvaise forme : 10√3/12 (fraction non réduite)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{10\\sqrt{3}}{12}"]
+		},
+		{
+			"description": "−2 + √5 (termes dans l’autre ordre)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2+\\sqrt{5}"]
+		},
+		{
+			"description": "Mauvaise forme : (√5 − 2)/1 (calcul à finir)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{\\sqrt{5}-2}{1}"]
+		},
+		{
+			"description": "Mauvaise forme : (2√5 − 4)/2 (fraction à réduire)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{2\\sqrt{5}-4}{2}"]
+		},
+		{
+			"description": "Mauvaise forme : 1/(√5 + 2) recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{1}{\\sqrt{5}+2}"]
 		}
 	]
 }

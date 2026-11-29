@@ -8,19 +8,30 @@ status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3365._
+_Mis à jour le 2026-11-29, fiche c2-07-0 (PR ouverte, NON mergée)._
 
-- **État** : outils 62 et 77 livrés (#3352, #3355, #3362), `3 × √2/2` accepté (#3365) ; 77 au § 4
-  « Livré » d'`outils-manquants.md` · **Prochaine action** : la fiche c2-07-0 (décision de David,
-  2026-11-29) : les variations de `scripts/questions/2de-nombres-c2/07-rationaliser-denominateur.json`
-  passent à `exactNoRadicalDenominator` (motif `u/v:integer` à retirer, v2 sans forme à équiper),
-  specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles` (méthode :
-  [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) ; puis clore le lot dans
-  `outils-lots.md` et verser le journal · **En attente de David** : rien (signalé : notation
-  scientifique 3 × 10⁻³ gardée, extension de ma part ; défauts de présentation hérités pour un autre
-  lot : `3 × √2/2` et `√2 × 3/2` orange « symboles de multiplication », `(3 × √2)/2` et `(−3√2)/2`
-  « La fraction peut être simplifiée. ») · **Pièges en cours** : `'reduite'` = équation y = mx + p,
-  d'où `exactReduced` · **Worktree / branche** : aucun (à recréer pour la fiche).
+- **État** : outils 62 et 77 livrés (#3352, #3355, #3362, #3365) ; fiche c2-07-0 faite sur
+  `feat/fiche-c2-07-sans-racine` : les 3 variations passent à `exactNoRadicalDenominator`
+  (29 specs vertes), migration de contenu `20261129104607_questions_2de_nombres_c2_contenu`
+  (modèle 96ede34c publié) · **En attente de David** : ⛔ un `deploy:prod` d'abord : la prod
+  (0.118.0) n'a ni #3352 ni #3362 ; une forme inconnue y rend TOUTE réponse « mauvaise forme ».
+  Ne pas merger la PR avant (le `db push` d'une autre session jouerait la migration) ·
+  **Prochaine action** : après le déploiement, merger, `db:migrate`, série de relecture
+  (`scripts/series/creer-serie.ts`), relecture par David dans `/dev/modeles` ; puis clore le lot
+  dans `outils-lots.md` et verser le journal · **Pièges en cours** : `'reduite'` = équation
+  y = mx + p, d'où `exactReduced` ; `√2 × 3/2` perfectible (remarque « produits » héritée,
+  signalée, spec non écrite) · **Worktree / branche** : `ubumaths-wt-outil-ecritures-exactes`,
+  `feat/fiche-c2-07-sans-racine`.
+
+## Fiche c2-07-0 — rationaliser un dénominateur
+
+- v0, v1 : motif `u/v:integer` (acceptable `u:rationalType*sqrt(w)`) remplacé par
+  `exactNoRadicalDenominator` ; v2 (sans forme) équipée aussi. `3/2 × √2`, `1,5√2`, `5/6 × √3`,
+  `−2 + √5` justes ; `6√2/4`, `√18/2`, `3√2/√4`, `10√3/12`, `(√5 − 2)/1`, `(2√5 − 4)/2`,
+  `1/(√5 + 2)` mauvaise forme. Spec « perfectible : 3/2 × √2 » devenue juste.
+- `question:specs` 29/29, 150 tirages ; `migrations-contenu-publie` vert (453 tests).
+- Prod lue : `matchesPredefinedForm` de 0.118.0 n'a pas de `case` pour la forme → `undefined` →
+  « violated » pour toute réponse. D'où le déploiement d'abord.
 
 ## Outil 77 — forme « sans racine au dénominateur »
 
