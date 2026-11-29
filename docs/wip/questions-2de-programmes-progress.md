@@ -8,19 +8,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3348._
+_Mis à jour le 2026-11-29, après #3349 et `db:migrate`._
 
-- **État** : lot 1 (5 modèles sans hasard : 414, 225, 226, 227, 231) mergé (#3348, fichiers seuls) ; pas encore
-  en prod. Aucun worktree.
-- **Prochaine action** : David crée les brouillons en prod depuis le dépôt principal à jour
-  (`! pnpm tsx scripts/create-questions.ts --dir scripts/questions/2de-programmes-1 --publier`) ; puis worktree,
-  commit des `id`, migration de rangement générée (`migration-rangement.ts`), `security-auditor`, PR, `db:migrate`,
-  relecture dans `/dev/modeles`. Ensuite : retouche de la case (même graine, chantier à part, D2), puis lot 2
-  (230, 234, 392).
-- **En attente de David** : la création des 5 brouillons en prod (commande ci-dessus).
+- **État** : lot 1 (5 modèles : 414, 225, 226, 227, 231) en brouillon en prod, rangés et tagués (vérifié, § 5).
+- **Prochaine action** : relecture de David dans `/dev/modeles?statut=draft&titre=Python` (les 5 seuls
+  brouillons « Python »), lire ses verdicts en base (`question_template_reviews`), corriger, puis
+  `publier-lot.ts` en simulation et publication par David. Ensuite : retouche de la case (même graine, chantier à
+  part, D2), puis lot 2 (230, 234, 392).
+- **En attente de David** : la relecture du lot 1.
 - **Pièges en cours** : un départ `while ...:` boucle sans fin (vérif du script : délai par essai) ; aucun Python
-  côté serveur ; les cases Python sont hors des corpus de garde (#3348) ; écritures en prod → David avec `!`.
-- **Worktree / branche** : aucun (retiré au merge de #3348).
+  côté serveur ; cases Python hors des corpus de garde (#3348) ; écritures en prod (`db:migrate` compris) →
+  David avec `!`.
+- **Worktree / branche** : aucun.
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
@@ -131,3 +130,14 @@ programme de la solution comme une réponse d'élève (`answer-complexity-corpus
 `student-answer-safety.render` : liste blanche LaTeX). Cases Python exclues des deux corpus, comme tortue / calcul /
 robot (jugées avant la garde ; code jamais rendu en LaTeX). `code-reviewer` (Sonnet) : exclusions justes en prod,
 rien de bloquant.
+
+## 5. Lot 1 en prod : brouillons et rangement (2026-11-29)
+
+Brouillons créés par David (`create-questions --publier`) : 9d41aaa0 (414), c84a1b13 (225), 333c2268 (226),
+5a0a2ea8 (227), 6afa0305 (231) ; vérifiés en prod (draft, niveau 4, sans nœud ni tag). Migration générée
+`20261129083232_questions_2de_programmes_1_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
+`security-auditor` : rien de bloquant (aucune règle d'accès touchée, gardes tout-ou-rien, `updated_at` préservé,
+gardes mesurées en prod). Accès : personne de plus (brouillons).
+
+`db:migrate` lancé par David (refusé au mode auto) ; vérifié en prod : les 5 brouillons sur leur nœud, chacun avec
+son seul point, `updated_at` inchangé. Relecture : `/dev/modeles?statut=draft&titre=Python`.
