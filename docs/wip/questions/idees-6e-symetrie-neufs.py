@@ -251,12 +251,13 @@ def figure_u(k, aide):
 
 
 def centre_cercle(k, p):
-    """Centre du cercle d'aide : sur d, à 2 unités du pied de la perpendiculaire, côté q."""
+    """Centre du cercle d'aide : sur d, à 1,2 unité du pied de la perpendiculaire, côté q
+    (cercle assez petit pour tenir dans la fenêtre)."""
     m, q, _, _, _, _ = CAS_U[k]
     h = pied(p, m, q)
     ux, uy = q[0] - m[0], q[1] - m[1]
     lg = math.hypot(ux, uy)
-    return (h[0] + 2 * ux / lg, h[1] + 2 * uy / lg)
+    return (h[0] + 1.2 * ux / lg, h[1] + 1.2 * uy / lg)
 
 
 def variation_u(consigne, aide, outils, steps, hint):
@@ -555,9 +556,10 @@ def figure_n3(jeu):
         lignes.append(f'{nom} = point({x}, {y}, etiquette="{ET_G[nom]}")')
     for nom, (x, y) in POS.items():
         lignes.append(f'{jeu[nom]} = point({-x}, {y}, etiquette="{ET_D[nom]}")')
+    lignes += ['polygone(A, B, C)', f'polygone({jeu["A"]}, {jeu["B"]}, {jeu["C"]})']
     return bloc('figure', 'fenetre: -5 ; 5 ; -3.5 ; 4.2',
-                'description: Une droite d verticale ; à gauche les points A, B, C, à droite leurs '
-                'symétriques, nommés par d\'autres lettres.', '---', *lignes)
+                'description: Une droite d verticale ; à gauche le triangle ABC, à droite son '
+                'symétrique, dont les sommets sont nommés par d\'autres lettres.', '---', *lignes)
 
 
 def associer(lignes):
@@ -652,8 +654,9 @@ N3 = modele(
 # N4 — Retrouver l'image d'une figure dans un pavage
 # =============================================================================================
 
-def grille_carres(axes):
-    """Carrés 4 × 4 de côté 2, numérotés de 1 (en haut à gauche) à 16, et les axes demandés."""
+def grille_carres(axes, haut=False):
+    """Carrés 4 × 4 de côté 2, numérotés de 1 (en haut à gauche) à 16, et les axes demandés.
+    `haut` : numéro en haut de la pièce (les diagonales passent par le centre des pièces)."""
     lignes = []
     for t in range(5):
         lignes += [f'h{t}a = point(0, {2*t}, visible=faux)', f'h{t}b = point(8, {2*t}, visible=faux)',
@@ -662,7 +665,7 @@ def grille_carres(axes):
                    f'segment(v{t}a, v{t}b)']
     for q in range(4):
         for p in range(4):
-            lignes.append(f'texte({2*p+1}, {2*q+1}, "{4*(3-q)+p+1}", dx=0, dy=0, ancre="centre")')
+            lignes.append(f'texte({2*p+1}, {2*q+(1.55 if haut else 1)}, "{4*(3-q)+p+1}", dx=0, dy=0, ancre="centre")')
     for i, (m, q, lab, txt) in enumerate(axes):
         lignes += [f'a{i}m = point({m[0]}, {m[1]}, visible=faux)', f'a{i}q = point({q[0]}, {q[1]}, visible=faux)',
                    f'droite(a{i}m, a{i}q, trait="tirets", couleur="rouge", epaisseur=2)',
@@ -690,9 +693,9 @@ AXES_A = [('{{eval:2*cx}}, -0.6', '{{eval:2*cx}}, 8.6', '{{eval:2*cx+0.3}}, 8.8'
           ('-0.6, {{eval:2*cy}}', '8.6, {{eval:2*cy}}', '8.8, {{eval:2*cy+0.3}}', "d'")]
 
 
-def grille_axes_txt(axes):
+def grille_axes_txt(axes, haut=False):
     """Comme grille_carres, mais les coordonnées des axes sont des textes à variables."""
-    lignes = grille_carres([])
+    lignes = grille_carres([], haut)
     for i, (m, q, lab, txt) in enumerate(axes):
         lignes += [f'a{i}m = point({m}, visible=faux)', f'a{i}q = point({q}, visible=faux)',
                    f'droite(a{i}m, a{i}q, trait="tirets", couleur="rouge", epaisseur=2)',
@@ -700,10 +703,10 @@ def grille_axes_txt(axes):
     return lignes
 
 
-def figure_txt(axes, description):
+def figure_txt(axes, description, haut=False):
     return bloc('figure', 'fenetre: -1 ; 9.4 ; -1 ; 9.4',
                 'description: Pavage de 16 carrés numérotés de 1 à 16, ligne par ligne depuis le haut '
-                'à gauche ; ' + description, '---', *grille_axes_txt(axes))
+                'à gauche ; ' + description, '---', *grille_axes_txt(axes, haut))
 
 
 IMG_V = num('2*cx-1-p', 'q')
@@ -752,13 +755,14 @@ IMG_D2 = num('3-q', '3-p')
 VERT = num('3-p', 'q')
 REP_B = f'(1-a)*({IMG_D1})+a*({IMG_D2})'
 AUTRE_B = f'(1-a)*({IMG_D2})+a*({IMG_D1})'
-AXES_B = [('-0.6, -0.6', '8.6, 8.6', '8.9, 8.5', 'd'), ('-0.6, 8.6', '8.6, -0.6', '-0.9, 8.5', "d'")]
+AXES_B = [('-0.6, -0.6', '8.6, 8.6', '8.9, 8.5', 'd'), ('-0.6, 8.6', '8.6, -0.6', '-0.3, 9.1', "d'")]
 E_VERT = ('Tu as pris le symétrique par rapport à une droite verticale : ici, l\'axe est une '
           'diagonale du pavage.', 'Axe vertical')
 N4_B = variation(
     'Quelle pièce est le symétrique de la pièce n° ${{eval:' + NUM + '}}$ par rapport à la droite '
     '${{if:a==0|d|d\'}}$ ?\n\n'
-    + figure_txt(AXES_B, 'les deux diagonales du grand carré, d qui monte et d\' qui descend.')
+    + figure_txt(AXES_B, 'les deux diagonales du grand carré, d qui monte et d\' qui descend.',
+                 haut=True)
     + '\n\nPièce n° $?$',
     [var('a', '0..1'), var('p', '0..3'), var('q', '0..3')],
     [case('{{eval:' + REP_B + '}}', [erreur('{{eval:' + AUTRE_B + '}}', *E_AUTRE),
@@ -841,8 +845,8 @@ def figure_triangles(theta):
     lignes += [f'am = point({round(-4.4 * c, 4)}, {round(-4.4 * s, 4)}, visible=faux)',
                f'aq = point({round(4.4 * c, 4)}, {round(4.4 * s, 4)}, visible=faux)',
                'droite(am, aq, trait="tirets", couleur="rouge", epaisseur=2)',
-               f'texte({round(4.4 * c + 0.3, 3)}, {round(4.4 * s + 0.35, 3)}, "d", dx=0, dy=0, ancre="centre")']
-    return bloc('figure', 'fenetre: -4.9 ; 4.9 ; -4.2 ; 4.2',
+               f'texte({round(4.4 * c + 0.3, 3)}, {round(4.4 * s + 0.15, 3)}, "d", dx=0, dy=0, ancre="centre")']
+    return bloc('figure', 'fenetre: -4.9 ; 4.9 ; -4.6 ; 4.6',
                 'description: Hexagone régulier découpé en 24 triangles équilatéraux numérotés de 1 à '
                 '24, rangée par rangée depuis le haut, de gauche à droite ; une droite d suit une ligne '
                 'du pavage et passe par le centre.', '---', *lignes)

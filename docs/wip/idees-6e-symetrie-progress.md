@@ -2,15 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, page à cocher de la phase 0 publiée._
+_Mis à jour le 2026-11-29, lot écrit, PR des fichiers à ouvrir._
 
-- **État** : 13 exercices 6G7 lus dans le code ([relevé](idees-6e-symetrie-releve.md)) ; fiches de phase 0 écrites
-  ci-dessous, publiées en page à cocher https://claude.ai/artifact/G9Z3vsPUqNK1DZs9RhFwi3 (capacité `db`,
-  collection `verdicts`, vide à la publication) · **Prochaine action** : lire les verdicts
-  (`ArtifactData list verdicts`), les reporter ici, puis écrire les modèles · **En attente de David** : la phase 0 · **Pièges en cours** : `symetrique par d`
-  ne juge que des segments (pas de droite, demi-droite, cercle image) ; des perpendiculaires d'aide tracées dans
-  la figure seraient à « symétriser » avec `symetrique par d` : utiliser `symetrique A ; B ; C par d` ·
-  **Worktree / branche** : `../ubumaths-wt-idees-6e-symetrie`, `feat/idees-6e-symetrie`.
+- **État** : phase 0 validée telle quelle (« je valide », page à cocher vide) ; lot écrit et vert : 4 modèles
+  neufs (17 variations, 71 specs) dans `scripts/questions/idees-6e-symetrie-neufs/`, 2 variations ajoutées à
+  59694d66 (réservé dans le tableau) dans `scripts/questions/idees-6e-symetrie-publies/` ; joués en base locale et
+  vus à l'écran (`/dev/modeles`) ; O1 à O3 ajoutés à `outils-manquants.md` (n° 1, 30, 94) ·
+  **Prochaine action** : PR des fichiers (revue : aucune, contenu), merge ; puis **David** lance
+  `create-questions --dir scripts/questions/idees-6e-symetrie-neufs --publier` (brouillons), je commite les ids,
+  puis PR des migrations de rangement (neufs → « Géométrie > Symétrie axiale », 6-180) et de contenu (59694d66) ·
+  **En attente de David** : rien avant le merge · **Pièges en cours** : équerre dans une spec =
+  `droite(A ; A + (−uy ; ux))` (perpendicularThrough), pas `droite(A ; H)` ; réponses d'un associer = positions
+  affichées, relevées sur l'instance de la spec · **Worktree / branche** : `../ubumaths-wt-idees-6e-symetrie`,
+  `feat/idees-6e-symetrie`.
 
 ## Phase 0 (2026-11-29)
 
@@ -82,7 +86,32 @@ Si tout est oui : **2 variations** ajoutées à 59694d66, **4 modèles neufs** (
 - 6G7B-3 (cible d'auto-correction) : notre juge corrige le placement, la cible ne sert plus (repris dans N1 e).
 - 6G7B-2 (triangle sur quadrillage) : déjà 59694d66 v1.
 
+## Lot écrit (2026-11-29)
+
+Validation : « je valide » de David, page à cocher sans verdict : toutes les fiches telles qu'écrites.
+Scripts : `docs/wip/questions/idees-6e-symetrie-neufs.py` (N1 à N4) et `idees-6e-symetrie-publies.py` (F1).
+Niveaux dans le nœud (relevés en prod) : 6e déjà aux niveaux 1, 1, 3 → N1 niveau 2, N3 et N4 niveau 4, N2 niveau 5.
+
+Écarts aux fiches et décisions d'écriture :
+
+- F1 (d) : la variation garde l'outil Segment et le Compas, perpendiculaires `perpendiculaire(A, d)` en pointillés ;
+  (e) : axe sur une diagonale du quadrillage (comme la v1 du modèle), trois configurations fixes.
+- N1 : (a) et (b) tirées au hasard (axe vertical / horizontal, puis y = x / y = 10 − x) ; (c), (d), (e) trois
+  configurations fixes sur papier uni, 2 points ; (d) cercles d'aide centrés sur d à 1,2 unité du pied de la
+  perpendiculaire (un cercle de la figure est un trait construit : vérifié par les specs) ; (f) trois cas, 3 points
+  à placer chacun (même en-tête de bloc, sinon la case n'est pas trouvée), points nommés et étiquetés (les messages
+  du juge les nomment).
+- N2 : erreurs prévues à 2 par case pour (a) et (b), 1 pour (c) (180 − g) : pas de troisième erreur réaliste
+  inventée ; (d) choix à raison, ordre fixe.
+- N3 : deux jeux de noms (k) ; les deux triangles tracés sur la figure ; intrus de (c) = l'angle de sommet
+  l'image de B.
+- N4 : (a) et (d) deux axes tracés (d verticale, d' horizontale), (b) les deux diagonales (numéros en haut des
+  pièces, sinon barrés par les axes), (c) hexagone de 24 triangles, six configurations fixes (axe sur une ligne
+  du pavage), erreur prévue = le demi-tour.
+
 ## Journal
 
 - 2026-11-29 : rubrique choisie par David (Symétrie axiale, 6G7) ; réservation retenue pendant le `deploy:prod`
   (verrou « deploy »), faite après ; relevé et fiches de phase 0 écrits ; page à cocher publiée.
+- 2026-11-29 : phase 0 validée ; 59694d66 réservé ; lot écrit, specs vertes, vu à l'écran en base locale ;
+  outils O1 à O3 versés dans `outils-manquants.md`.
