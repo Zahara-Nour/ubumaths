@@ -661,7 +661,7 @@ function singleCuts(periodic: PeriodicExclusion, expr: MathNode): PeriodicCuts {
 	const family = singlePeriodicFamily(periodic);
 	if (family === null) {
 		throw new VariationUnsupportedError(
-			'Je ne sais pas encore étudier les variations de cette fonction : ses valeurs interdites ne forment pas une seule famille.',
+			'Je ne sais pas encore étudier les variations de cette fonction : ses valeurs interdites ne se réduisent pas à une seule famille périodique.',
 			expr,
 			'derivative'
 		);

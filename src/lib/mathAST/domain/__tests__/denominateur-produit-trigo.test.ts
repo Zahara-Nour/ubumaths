@@ -58,14 +58,14 @@ describe('V85 — chaque facteur trigonométrique du dénominateur compte', () =
 		// Avant l'ADR 0047 : refus honnête (une seule famille notée). Depuis :
 		// les trois familles sur la période commune π (L117)
 		expect(latexOf(run('.domaine \\frac{1}{\\sin x\\cos(2x)}'))).toBe(
-			'D = \\mathbb{R}\\setminus\\left\\{-\\frac{\\pi}{4}+k\\pi ; k\\pi ; \\frac{\\pi}{4}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
+			'D = \\mathbb{R}\\setminus\\left\\{-\\frac{\\pi}{4}+k\\pi \\,;\\, k\\pi \\,;\\, \\frac{\\pi}{4}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
 		);
 	});
 
 	it('1/((x − 1) cos x) : le point 1 n’est pas oublié', () => {
 		// Avant l'ADR 0047 : refus honnête. Depuis : 1, point isolé (L117)
 		expect(latexOf(run('.domaine \\frac{1}{(x-1)\\cos x}'))).toBe(
-			'D = \\mathbb{R}\\setminus\\left\\{1 ; \\frac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
+			'D = \\mathbb{R}\\setminus\\left\\{1 \\,;\\, \\frac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
 		);
 	});
 

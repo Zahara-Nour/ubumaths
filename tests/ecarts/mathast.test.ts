@@ -642,7 +642,7 @@ describe('V138 — intersect perd le point exclu à côté d’une famille péri
 
 	it('témoin : .domaine tan x + 1/(x − 3) rend 3 et π/2 + kπ', () => {
 		expect(latexOf(run('.domaine \\tan(x)+\\frac{1}{x-3}'))).toBe(
-			'D = \\mathbb{R}\\setminus\\left\\{3 ; \\frac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
+			'D = \\mathbb{R}\\setminus\\left\\{3 \\,;\\, \\frac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}'
 		);
 	});
 

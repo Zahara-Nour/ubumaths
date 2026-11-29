@@ -159,7 +159,7 @@ function periodicToLatex(domain: PeriodicExclusion): string {
 	const families = domain.basePoints.map((basePoint) =>
 		numericValue(basePoint) === 0 ? multiple : `${valueToLatex(basePoint)}+${multiple}`
 	);
-	const points = [...isolated, ...families].join(' ; ');
+	const points = [...isolated, ...families].join(' \\,;\\, ');
 	return `\\mathbb{R}\\setminus\\left\\{${points},\\ k\\in\\mathbb{Z}\\right\\}`;
 }
 

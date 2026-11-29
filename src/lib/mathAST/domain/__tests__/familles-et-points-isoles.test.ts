@@ -48,25 +48,25 @@ function withoutFamilies(members: string): string {
 describe('Plusieurs familles, des points isolés (L117, V138)', () => {
 	it('1/(sin x cos 2x) : ℝ ∖ {−π/4 + kπ ; kπ ; π/4 + kπ}', () => {
 		expect(latexOf(run('.domaine \\frac{1}{\\sin(x)\\cos(2x)}'))).toBe(
-			withoutFamilies('-\\frac{\\pi}{4}+k\\pi ; k\\pi ; \\frac{\\pi}{4}+k\\pi')
+			withoutFamilies('-\\frac{\\pi}{4}+k\\pi \\,;\\, k\\pi \\,;\\, \\frac{\\pi}{4}+k\\pi')
 		);
 	});
 
 	it('1/((x − 1) cos x) : ℝ ∖ {1 ; π/2 + kπ}', () => {
 		expect(latexOf(run('.domaine \\frac{1}{(x-1)\\cos(x)}'))).toBe(
-			withoutFamilies('1 ; \\frac{\\pi}{2}+k\\pi')
+			withoutFamilies('1 \\,;\\, \\frac{\\pi}{2}+k\\pi')
 		);
 	});
 
 	it('tan x + 1/(x − 3) : ℝ ∖ {3 ; π/2 + kπ}', () => {
 		expect(latexOf(run('.domaine \\tan(x)+\\frac{1}{x-3}'))).toBe(
-			withoutFamilies('3 ; \\frac{\\pi}{2}+k\\pi')
+			withoutFamilies('3 \\,;\\, \\frac{\\pi}{2}+k\\pi')
 		);
 	});
 
 	it('1/(x(x − 1) cos x) : les deux points isolés, rangés', () => {
 		expect(latexOf(run('.domaine \\frac{1}{x(x-1)\\cos(x)}'))).toBe(
-			withoutFamilies('0 ; 1 ; \\frac{\\pi}{2}+k\\pi')
+			withoutFamilies('0 \\,;\\, 1 \\,;\\, \\frac{\\pi}{2}+k\\pi')
 		);
 	});
 });
@@ -168,7 +168,7 @@ describe('V138 — algèbre des domaines avec une famille et des points', () => 
  */
 describe('Lecteurs sur plusieurs familles ou des points isolés', () => {
 	const VARIATIONS_REFUSAL =
-		'Je ne sais pas encore étudier les variations de cette fonction : ses valeurs interdites ne forment pas une seule famille.';
+		'Je ne sais pas encore étudier les variations de cette fonction : ses valeurs interdites ne se réduisent pas à une seule famille périodique.';
 
 	it.each([
 		['\\frac{1}{(x-1)\\cos(x)}'],
@@ -199,9 +199,14 @@ describe('Lecteurs sur plusieurs familles ou des points isolés', () => {
 		expect(messageOf(run(input))).toBe(message);
 	});
 
-	it('.intégrer 1/((x − 1) cos x) de 0 à 1 : refus, 1 est une valeur interdite', () => {
-		const result = run('.intégrer \\frac{1}{(x-1)\\cos(x)} de 0 à 1');
+	it('.intégrer 1/((x − 1) cos x) de 0 à 1 : refus (pas de primitive connue)', () => {
+		expect(messageOf(run('.intégrer \\frac{1}{(x-1)\\cos(x)} de 0 à 1'))).toBe(
+			"Impossible d'intégrer cette expression avec les techniques disponibles"
+		);
+	});
 
-		expect(result.kind).toBe('refus');
+	it('une valeur interdite approchée à côté d’une famille : refus, jamais seize décimales', () => {
+		// ln|x³ − 2| seul rend ℝ ∖ {α} avec α ≈ 1,26 ; à côté de tan x, refus gardé
+		expect(run('.domaine \\ln(|x^3-2|)+\\tan(x)').kind).toBe('refus');
 	});
 });

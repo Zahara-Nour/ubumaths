@@ -12,6 +12,7 @@
  */
 
 import type { MathNode } from '../types';
+import { findNodes } from '../transforms';
 import type { Rational } from '../normal/types';
 import type { PeriodicExclusion } from './types';
 import {
@@ -39,6 +40,16 @@ import {
 
 /** 1/2, pour ramener une base dans ]−p/2 ; p/2]. */
 const HALF: Rational = { n: 1n, d: 2n };
+
+/**
+ * Un nombre à plus de six décimales : une valeur approchée. Le même critère
+ * que `hasApproximateValue` (`pedagogical-domain/dispatch.ts`).
+ */
+const APPROXIMATE_NUMBER = /\.\d{7,}/;
+
+function hasApproximateNumber(node: MathNode): boolean {
+	return findNodes(node, (n) => n.type === 'number' && APPROXIMATE_NUMBER.test(n.value)).length > 0;
+}
 
 /** Une seule famille `basePoint + k·period`, sans point isolé. */
 export interface SinglePeriodicFamily {
@@ -197,12 +208,15 @@ export function mergePeriodicFamilies(
 /**
  * L'exclusion privée en plus des `points` (1/((x − 1) cos x), tan x + 1/(x − 3)) :
  * ils deviennent des points isolés, sauf ceux déjà dans la famille
- * ((x − π) sin x : π est un kπ). `null` hors du calcul exact (x − √2).
+ * ((x − π) sin x : π est un kπ). `null` hors du calcul exact (x − √2, valeur approchée).
  */
 export function excludeIsolatedPoints(
 	pe: PeriodicExclusion,
 	points: readonly MathNode[]
 ): PeriodicExclusion | null {
+	// Une valeur approchée (racine numérique, 1,2599210498948732) n'est pas un
+	// rationnel exact : refus, plutôt que seize décimales dans la réponse
+	if (points.some(hasApproximateNumber)) return null;
 	const own = toPoints(pe);
 	if (own === null) return null;
 	const merged = unionPeriodicPoints([own, { bases: [], period: null, isolated: points }], nodeKit);
