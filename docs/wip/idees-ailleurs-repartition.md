@@ -160,8 +160,15 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                                    | Session                  | Depuis     | Idées laissées par d'autres sessions |
+| ----------------------------------------------------------- | ------------------------ | ---------- | ------------------------------------ |
+| 7a56029d Lire un polygone des fréquences cumulées           | `idees-2de-statistiques` | 2026-11-29 |                                      |
+| 6b2b7055 Comparer deux séries : médiane et EIQ              | `idees-2de-statistiques` | 2026-11-29 |                                      |
+| ef92701a Écart type d'une série                             | `idees-2de-statistiques` | 2026-11-29 |                                      |
+| 6acde723 Effectifs cumulés croissants                       | `idees-2de-statistiques` | 2026-11-29 |                                      |
+| 4604b429 Calculer une étendue                               | `idees-2de-statistiques` | 2026-11-29 |                                      |
+| 593cb70b Lire un diagramme circulaire                       | `idees-2de-statistiques` | 2026-11-29 |                                      |
+| b73677c8 Comparer deux séries sur leurs boîtes à moustaches | `idees-2de-statistiques` | 2026-11-29 |                                      |
 
 ## Idées en attente
 
