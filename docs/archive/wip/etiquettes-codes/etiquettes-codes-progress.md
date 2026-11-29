@@ -1,20 +1,20 @@
 ---
 title: Noms des sommets qui touchent les codes (figure à coder)
 date: 2026-11-29
-status: codé, PR à ouvrir
+status: clos le 2026-11-29 (#3426), journal versé
 ---
 
 # Chantier `etiquettes-codes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, revue faite, PR ouverte._
+_Mis à jour le 2026-11-29, après #3426 : chantier clos, journal versé._
 
-- **État** : codé, revue faite, PR ouverte (voir `gh pr list --search head:fix/etiquettes-codes`). ·
-  **Prochaine action** : CI verte → `pnpm pr:merger`, puis verser ce journal. · **En attente de
-  David** : rien. · **Pièges en cours** : un nom n'a que huit côtés possibles ; dans un vide étroit
-  (deux segments croisés à 60°), il peut frôler un côté. · **Worktree / branche** :
-  `../ubumaths-wt-etiquettes-codes` · `fix/etiquettes-codes`.
+- **État** : clos ; #3426 mergée ; le durable est dans `docs/systeme/questions.md`,
+  `docs/systeme/ubumark.md` et `docs/systeme/geometrie/README.md`. · **Prochaine action** : aucune.
+  · **En attente de David** : rien. · **Limite connue** : huit côtés seulement pour un nom ; vide
+  étroit (deux segments croisés à 60°) : le nom peut frôler un côté. · **Worktree / branche** :
+  aucun (retirés par `pr:merger`).
 
 ## Phase 0 (2026-11-29)
 
@@ -67,3 +67,4 @@ noms posés par l'élève (outil Noms, `nameSpot`) partent déjà à l'opposé d
   aussi au PDF) ferait mieux : laissé, les sommets d'un polygone ont toujours un vide de plus de
   180°. Laissés aussi : polygone concave, deux vides de 180° à égalité (prolongement d'une hauteur),
   cas sans figure réelle.
+- 2026-11-29 : #3426 mergée (CI verte). Journal versé.
