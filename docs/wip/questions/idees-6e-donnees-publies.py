@@ -2,7 +2,7 @@
 scripts/questions/idees-6e-donnees-publies/, et le niveau 6 à quatre modèles de CM2
 (chantier idees-6e-donnees).
 
-Phase 0 du 2026-11-29 (« je valide », journal docs/wip/idees-6e-donnees-progress.md) :
+Phase 0 du 2026-11-29 (« je valide », journal docs/archive/wip/idees-6e-donnees/idees-6e-donnees-progress.md) :
 - F0 → c382e240, 9d601156, d8a1484c, 4e196673 (automatisme de 6e rangé sur CM2-107, CM2-123,
   CM2-124, CM2-125) : `rangement: { niveauxAjoutes: ['6'] }`, contenu inchangé (sauf 9d601156) ;
 - F1 → 9d601156 « Lis le diagramme en barres » (CM2-123) : encadrer entre deux graduations la
