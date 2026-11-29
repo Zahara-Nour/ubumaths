@@ -214,6 +214,11 @@ function compact(latex: string): string {
 		.replace(/\s+/g, '');
 }
 
+/** `20{}^{\circ}` → `20~\unit{°}` : la même unité, dans l'écriture que le parseur relit */
+function withDegreeUnit(latex: string): string {
+	return latex.replace(/(?:~|\\,|\s)*\{\}\^\{\\circ\}/g, '~\\unit{°}');
+}
+
 /** `0,75` / `0{,}75` → `0.75`, pour la lecture numérique seulement */
 function withDecimalPoint(latex: string): string {
 	return latex.replace(/\{,\}/g, '.').replace(/(\d),(\d)/g, '$1.$2');
@@ -247,7 +252,14 @@ function variablesOf(latex: string): string[] {
 }
 
 /** `juste` (même forme), `forme` (même valeur), `valeur` (autre valeur ou incomparable) */
-function compareExpressions(rendered: string, expected: string): 'juste' | 'forme' | 'valeur' {
+function compareExpressions(
+	writtenRendered: string,
+	writtenExpected: string
+): 'juste' | 'forme' | 'valeur' {
+	// Un angle DANS l'expression (`\cos(20{}^{\circ})`, écriture de l'Atelier) : le
+	// parseur ne lit que `\unit{°}`, la même unité (registre-reference, `.intégrer`)
+	const rendered = withDegreeUnit(writtenRendered);
+	const expected = withDegreeUnit(writtenExpected);
 	if (compact(rendered) === compact(expected)) return 'juste';
 	if (/\\infty/.test(rendered) || /\\infty/.test(expected)) return 'valeur';
 	let form: ReturnType<typeof checkForm> | null;
