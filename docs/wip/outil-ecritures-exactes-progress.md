@@ -8,20 +8,17 @@ status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, fiche c2-07-0 (PR ouverte, NON mergée)._
+_Mis à jour le 2026-11-29, après #3367._
 
-- **État** : outils 62 et 77 livrés (#3352, #3355, #3362, #3365) ; fiche c2-07-0 faite sur
-  `feat/fiche-c2-07-sans-racine` : les 3 variations passent à `exactNoRadicalDenominator`
-  (29 specs vertes), migration de contenu `20261129104607_questions_2de_nombres_c2_contenu`
-  (modèle 96ede34c publié) · **En attente de David** : ⛔ un `deploy:prod` d'abord : la prod
-  (0.118.0) n'a ni #3352 ni #3362 ; une forme inconnue y rend TOUTE réponse « mauvaise forme ».
-  Ne pas merger la PR avant (le `db push` d'une autre session jouerait la migration) ·
-  **Prochaine action** : après le déploiement, merger, `db:migrate`, série de relecture
-  (`scripts/series/creer-serie.ts`), relecture par David dans `/dev/modeles` ; puis clore le lot
-  dans `outils-lots.md` et verser le journal · **Pièges en cours** : `'reduite'` = équation
-  y = mx + p, d'où `exactReduced` ; `√2 × 3/2` perfectible (remarque « produits » héritée,
-  signalée, spec non écrite) · **Worktree / branche** : `ubumaths-wt-outil-ecritures-exactes`,
-  `feat/fiche-c2-07-sans-racine`.
+- **État** : outils 62 et 77 livrés ; fiche c2-07-0 en prod (#3367 mergée, v0.119.0 déployée,
+  migration poussée par David, prod relue : 96ede34c « inchangé ») · **Prochaine action** : série
+  de relecture `scripts/series/2-relecture-ecritures-exactes.json` (simulation verte), branche
+  `chore/serie-c2-07-relecture` : publiée (`3d35e145`) ; relecture
+  par David dans `/dev/modeles` ; puis clore le lot dans `outils-lots.md` et verser le journal ·
+  **En attente de David** : relecture du modèle dans `/dev/modeles` (série `3d35e145`) · **Pièges en cours** : `'reduite'` =
+  équation y = mx + p, d'où `exactReduced` ; `√2 × 3/2` perfectible (remarque « produits »
+  héritée, signalée) · **Worktree / branche** : `ubumaths-wt-outil-ecritures-exactes`,
+  `chore/serie-c2-07-relecture`.
 
 ## Fiche c2-07-0 — rationaliser un dénominateur
 
@@ -32,6 +29,8 @@ _Mis à jour le 2026-11-29, fiche c2-07-0 (PR ouverte, NON mergée)._
 - `question:specs` 29/29, 150 tirages ; `migrations-contenu-publie` vert (453 tests).
 - Prod lue : `matchesPredefinedForm` de 0.118.0 n'a pas de `case` pour la forme → `undefined` →
   « violated » pour toute réponse. D'où le déploiement d'abord.
+- 2026-11-29 : `deploy:prod` (v0.119.0), #3367 mergée, migration poussée par David (`db push
+--include-all`, avec celles d'idees-2de-fonctions et d'idees-2de-statistiques).
 
 ## Outil 77 — forme « sans racine au dénominateur »
 
