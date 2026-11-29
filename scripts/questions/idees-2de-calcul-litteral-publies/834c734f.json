@@ -264,7 +264,7 @@
 			"hint": "Développe d'abord le carré avec une identité remarquable, puis regarde ce qui se simplifie."
 		},
 		{
-			"statement": "Résous l'équation ${{a}}({{eval:b*x+(c)}})={{eval:d*x+(r)}}$ en écrivant ta résolution ligne par ligne (une équation par ligne, la dernière sous la forme $x=\\dots$ avec la valeur de $x$ : un nombre entier ou une fraction irréductible).\n\n$$?$$",
+			"statement": "Résous l'équation ${{a}}({{eval:b*x+(c)}})={{eval:d*x+(r)}}$ en écrivant ta résolution ligne par ligne (une équation par ligne, la dernière sous la forme $x=\\ldots$ avec la valeur de $x$ : un nombre entier ou une fraction irréductible).\n\n$$?$$",
 			"variables": [
 				{
 					"name": "x",
