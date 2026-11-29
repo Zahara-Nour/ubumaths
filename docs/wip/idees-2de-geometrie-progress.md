@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3392 (lot écrit, fichiers mergés)._
+_Mis à jour le 2026-11-29, 2e PR en cours (rangement et contenu)._
 
-- **État** : #3392 mergée : 7 neufs dans `scripts/questions/idees-2de-geometrie-neufs/` (N1 à N5, 2 × Q2), 33 variations ajoutées à 19 publiés dans `…-publies/` (rien en base). Worktree et branche retirés.
-- **Prochaine action** : quand David a lancé `create-questions --publier` sur `…-neufs/` (prod) : nouveau worktree sur `origin/main` pour la 2e PR : ids des neufs commités, `level` relevés en prod, `rangement` (neufs + `niveauxAjoutes: ["2"]` pour f5585668), `migration-rangement.ts` et `migration-contenu.ts`, exception de `garde-niveaux-tags` retirée pour f5585668, `security-auditor`.
-- **En attente de David** : (1) `create-questions --publier` des 7 neufs ; (2) la droite verticale de Q1 (f5585668, variation 3) est dessinée en pointillés gris par `asymptotes:` (pas de droite verticale pleine dans ` ```courbe ` ; l'énoncé dit « en pointillés ») : la garder, ou noter l'outil et retirer la variation ?
-- **Pièges** : `pr:merger` refuse une PR de plus de 20 000 lignes de diff (merge à la main après grep des contrôles non verts) ; `level` provisoires, relevés en prod juste avant la migration ; nœuds relevés en prod (§ Historique, écriture).
-- **Worktree / branche** : aucun (à créer pour la 2e PR, sujet `idees-2de-geometrie`)
+- **État** : 7 neufs publiés en brouillon par David (ids commités). Branche `feat/idees-2de-geometrie-rangement` : migrations `20261129162233_…_rangement_tags` (7 rangés, f5585668 gagne le niveau 2) et `20261129162242_…_publies_contenu` (32 variations de 19 publiés), exception de f5585668 retirée de `niveaux-des-tags.ts`.
+- **Prochaine action** : PR, CI verte, merge, puis `db:migrate` (4 conditions ; `migration list --linked` d'abord), garde des niveaux relancée (doit tomber à 0), puis relecture dans `/dev/modeles` (§ 5 de la skill).
+- **En attente de David** : rien.
+- **Pièges** : la garde `garde-niveaux-tags` signale f5585668 tant que la migration n'est pas en prod (normal). `pr:merger` refuse plus de 20 000 lignes de diff.
+- **Worktree / branche** : `ubumaths-wt-idees-2de-geometrie` · `feat/idees-2de-geometrie-rangement`
 
 ## Phase 0 (2026-11-29)
 
@@ -149,6 +149,14 @@ tableau de répartition avant d'écrire), **O** = outil manquant, **R** = rien, 
 « Je te suis » : toutes les recommandations sont suivies. N1 à N5 : oui. V1 à V17 : oui. O1 : noté (`outils-manquants.md` n° 93), pas maintenant. Q1 : oui (niveau 2 ajouté à f5585668, plus une variation « x = a »). Q2 : oui, deux modèles sans point. Q3 : non. La page à cocher est restée vide.
 
 ## Historique
+
+### 2026-11-29 — 2e PR : rangement et contenu
+
+- David a lancé `create-questions --publier` : 9bc52d3e (N1), 67c491ca (N2), f60d5079 (N3), b04072b2 (N4), 1354f768 (N5), db4220a5 (problème), 17ebe187 (système), en brouillon ; `level` de prod = ceux des fichiers, aucune autre session dans ces sous-notions.
+- Q1 : la verticale en pointillés (`asymptotes:`) est gardée (recommandation suivie par David).
+- Compte corrigé : **32** variations ajoutées (la phase 0 en prévoyait 32 ; « 33 » venait de « +17 » pour V1–V8, qui en font 16).
+- Migrations générées depuis la prod ; exception `EXCEPTIONS_NIVEAUX` de f5585668 retirée (test : 11 exceptions).
+- Fixtures rejouées : 4 fichiers verts (804 tests) ; corps des deux migrations vidé sur copie → 12 rouges ; restauré à l'identique. `security-auditor` : aucun bloquant (rien sur policies ni droits, rollback gardé, anciennes variations inchangées en tête).
 
 ### 2026-11-29 — écriture du lot
 
