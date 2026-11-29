@@ -63,8 +63,9 @@ export function traitOf(object: DrawnObject): Trait | null {
 		const radius = Math.hypot(object.bx - object.ax, object.by - object.ay);
 		return { kind: 'circle', center: { x: object.cx, y: object.cy }, radius };
 	}
+	// Demi-droite (outil n° 85) : a est son origine
 	return {
-		kind: object.kind === 'droite' ? 'line' : 'segment',
+		kind: object.kind === 'droite' ? 'line' : object.kind === 'demidroite' ? 'ray' : 'segment',
 		a: { x: object.x1, y: object.y1 },
 		b: { x: object.x2, y: object.y2 }
 	};

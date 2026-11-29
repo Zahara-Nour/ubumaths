@@ -2,19 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3374._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : #3374 mergée (migrations `20261129140514` rangement N1–N4 + niveau 2 de G1, `20261129140536` 29 variations
-  sur 17 publiés), **pas encore en prod**. Question d'accès validée par David (« je valide », 2026-11-29).
-- **Prochaine action** : David lance `pnpm db:migrate` (pousse aussi `20261129104607` de #3367, session
-  `outil-ecritures-exactes`) ; vérifier `migration list --linked` vide et 4 brouillons rangés au MCP ; puis relecture
-  dans `/dev/modeles` (brouillons : `?noeud=` / `?point=` ; publiés complétés : série de relecture) ; enfin
-  `publier-lot.ts --dir scripts/questions/idees-2de-fonctions-neufs` en simulation, David avec `--publier`.
-- **En attente de David** : `pnpm db:migrate`.
-- **Pièges en cours** : 1048e462 : un choix entre tableaux à 6 colonnes est coupé dans la grille à 2 colonnes
-  (MultipleChoiceInput ≥ 640 px), d'où V17 en tableau à compléter. N3 : attendus décimaux (`zeros: off`), 203/2 refusé.
-  V13 : consigne « coefficients en fractions ». Variables `e` et `i` interdites.
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : clos. #3372 et #3374 mergées et migrées (29 variations sur 17 publiés, niveau 2 sur 3 modèles de G1),
+  N1–N4 et 5eec6d7d publiés (vérifiés `published` par MCP). Relecture validée par David le 2026-11-29. Séries de
+  relecture a11318d3 (2de) et dec073a7 (3e), fichiers dans #3382. Rubrique « publiée » dans
+  `idees-ailleurs-repartition.md`, 20 réservations rendues. Outil n° 90 (O1) dans `outils-manquants.md`.
+- **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ## Historique
 
@@ -55,3 +49,7 @@ _Mis à jour le 2026-11-29, après #3374._
 - Fixtures rejouées : 687 verts ; corps des deux migrations vidé sur copie → 10 rouges ; restauré à l'identique.
 - #3374 mergée ; `security-auditor` : 0 bloquant (2 mineurs du générateur laissés : `updated_at` mis à jour par la
   migration de contenu, mention générique d'`options`). `db:migrate` non lancé : migration d'une autre session en attente.
+- `db:migrate` refusé (migrations insérées avant la dernière de la prod) ; David a poussé les 5 en attente par
+  `supabase db push --include-all`. Migrations vérifiées par MCP (nœuds, points, niveaux, nombre de variations des 20).
+- Relecture validée par David ; brouillons publiés par David (`publier-lot.ts --publier`), dont 5eec6d7d. Rubrique
+  publiée, réservations rendues, journal archivé (rien de durable à verser dans `couvrir-un-niveau.md`).

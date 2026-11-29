@@ -64,6 +64,7 @@ import {
 	type CodesCheck,
 	type ConstructionCheck,
 	type ConstructionCheckKind,
+	type StraightRef,
 	type ConstructionSpec,
 	type ConstructionTool,
 	readLengthText,
@@ -150,7 +151,9 @@ type NamedKind =
 	| 'arc'
 	| 'segment_somme'
 	| 'colorier'
-	| 'codes';
+	| 'codes'
+	| 'demidroite_par'
+	| 'point_sur';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -764,9 +767,17 @@ function readDiagonalRectangle(
 }
 
 /** Les mots de `verifier:` (le segment à mesurer s'écrit `mesure AB`) */
-const AUTHOR_CHECK_WORDS = CONSTRUCTION_CHECK_KINDS.filter(
-	(kind) => kind !== 'mesure_segment' && kind !== 'segment_par' && kind !== 'segment_somme'
-);
+const AUTHOR_CHECK_WORDS = [
+	...CONSTRUCTION_CHECK_KINDS.filter(
+		(kind) =>
+			kind !== 'mesure_segment' &&
+			kind !== 'segment_par' &&
+			kind !== 'segment_somme' &&
+			kind !== 'demidroite_par' &&
+			kind !== 'point_sur'
+	),
+	'demidroite'
+];
 
 /** `segment [AC]` (outil n° 45) : deux points nommés, différents */
 const SEGMENT_THROUGH_REGEX = /^\[\s*([A-Z][A-Za-z0-9_]*?)\s*([A-Z][A-Za-z0-9_]*)\s*\]$/;
@@ -856,6 +867,53 @@ function readRegion(rest: string, line: number): RegionCheck {
 		throw new LineError('colorier : polygone aux sommets différents');
 	}
 	return { ...region, within };
+}
+
+/** `demidroite [CD)` (outil n° 85) : l'origine, puis le point de passage */
+const RAY_THROUGH_REGEX = /^\[\s*([A-Z][A-Za-z0-9_]*?)\s*([A-Z][A-Za-z0-9_]*)\s*\)$/;
+
+function readRayThrough(rest: string, line: number): ConstructionCheck {
+	const match = RAY_THROUGH_REGEX.exec(rest.trim());
+	if (!match) {
+		throw new LineError(
+			'demidroite attend son origine et un point de passage : « demidroite [CD) » (origine C, passe par D)'
+		);
+	}
+	if (match[1] === match[2]) {
+		throw new LineError(`demidroite [${match[1]}${match[2]}) : deux points différents`);
+	}
+	return { kind: 'demidroite_par', points: [match[1], match[2]], line };
+}
+
+const STRAIGHT_REF = String.raw`([(\[])\s*([A-Z][A-Za-z0-9_]*?)\s*([A-Z][A-Za-z0-9_]*)\s*([)\]])`;
+/** `point F sur (AB) hors de [AB]` (outil n° 85) : « hors de … » facultatif */
+const POINT_ON_REGEX = new RegExp(
+	`^([A-Za-z][A-Za-z0-9_']*)\\s+sur\\s+${STRAIGHT_REF}(?:\\s+hors\\s+de\\s+${STRAIGHT_REF})?$`
+);
+/** `point F sur …` : la vérification d'un point sous condition, même mal écrite */
+const POINT_ON_START_REGEX = /^[A-Za-z][A-Za-z0-9_']*\s+sur\b/;
+const POINT_ON_EXAMPLE = 'point F sur (AB) hors de [AB]';
+
+/** `(AB)`, `[AB]`, `[AB)` ; `(AB]` n'existe pas */
+function straightRefOf(open: string, a: string, b: string, close: string): StraightRef {
+	if (open === '(' && close === ']') {
+		throw new LineError(`(${a}${b}] n’existe pas : écrire (${a}${b}), [${a}${b}] ou [${a}${b})`);
+	}
+	if (a === b) throw new LineError(`${open}${a}${b}${close} : deux points différents`);
+	const kind = open === '(' ? 'droite' : close === ']' ? 'segment' : 'demidroite';
+	return { kind, points: [a, b] };
+}
+
+function readPointOn(rest: string, line: number): ConstructionCheck {
+	const match = POINT_ON_REGEX.exec(rest.trim());
+	if (!match) {
+		throw new LineError(
+			`un point sous condition s’écrit « ${POINT_ON_EXAMPLE} » : sur une droite (AB), un segment [AB] ou une demi-droite [AB), et « hors de … » facultatif`
+		);
+	}
+	const on = straightRefOf(match[2], match[3], match[4], match[5]);
+	const off = match[6] ? straightRefOf(match[6], match[7], match[8], match[9]) : undefined;
+	return { kind: 'point_sur', name: match[1], on, ...(off && { off }), line };
 }
 
 const ARC_EXAMPLE = 'arc(A, O, B)';
@@ -988,6 +1046,10 @@ function readCheck(value: string, line: number): ConstructionCheck {
 		return text.trim().startsWith('[')
 			? readSegmentThrough(text, line)
 			: readSegmentLength(text, line);
+	}
+	if (word === 'demidroite') return readRayThrough(rest.join(' '), line);
+	if (word === 'point' && POINT_ON_START_REGEX.test(rest.join(' '))) {
+		return readPointOn(rest.join(' '), line);
 	}
 	if (word === 'mesure_segment') {
 		throw new LineError(`pour mesurer un segment, écrire « ${SEGMENT_MEASURE_EXAMPLE} »`);
@@ -1458,7 +1520,23 @@ function coherenceError(
 
 /** Ce qui se mêle à une figure composée (outil n° 45), pour les messages */
 const COMPOSITE_FAMILIES_TEXT =
-	'segment de longueur donnée, carré ou rectangle coté, segment [AC], cercle, point';
+	'segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), demi-droite [CD), cercle, point';
+
+/**
+ * Outil n° 85 : les étapes d'une figure composée sur quadrillage (traits droits par des
+ * points nommés, points) ; les autres se construisent sur papier uni
+ */
+const GRID_COMPOSITE_KINDS: readonly ConstructionCheckKind[] = [
+	'droite_par',
+	'segment_par',
+	'demidroite_par',
+	'point',
+	'point_sur'
+];
+
+function isGridComposite(spec: ConstructionSpec): boolean {
+	return spec.checks.every((c) => GRID_COMPOSITE_KINDS.includes(c.kind));
+}
 
 /**
  * Figure composée (outil n° 45, chantier `outil-equerre-uni`) : chaque étape est
@@ -1472,23 +1550,26 @@ function compositeCoherenceError(
 	toolsSeen: boolean
 ): string | null {
 	const first = spec.checks[0] === check;
-	if (first && grid) {
-		return 'une figure composée se construit sur papier uni ; retirer « grille: » (ou écrire « grille: non »)';
+	const gridAllowed = isGridComposite(spec);
+	if (first && grid && !gridAllowed) {
+		return 'une figure composée se construit sur papier uni ; retirer « grille: » (ou écrire « grille: non ») ; sur quadrillage, seulement des droites (AB), des segments [AC], des demi-droites [CD) et des points';
 	}
 	if (first && !toolsSeen) {
 		return 'une figure composée donne ses outils (outils: …), ceux de toutes ses étapes';
 	}
-	if (grid || !toolsSeen) return null;
+	if ((grid && !gridAllowed) || !toolsSeen) return null;
 	const family = compositeFamilyOf(check);
 	if (!family) {
 		return `${check.kind} ne se mêle pas à une figure composée (${COMPOSITE_FAMILIES_TEXT})`;
 	}
-	if (new Set(spec.checks.map((c) => compositeFamilyOf(c) ?? c.kind)).size < 2) {
+	if (spec.checks.every((c) => c.kind === 'segment_par')) {
 		return 'segment [AC] ne sert que dans une figure composée, avec d’autres étapes (carré, cercle…)';
 	}
-	if (check.kind === 'point' || check.kind === 'cercle') {
+	if (check.kind === 'point' || check.kind === 'cercle' || check.kind === 'point_sur') {
 		const twin = spec.checks.find(
-			(c) => (c.kind === 'point' || c.kind === 'cercle') && c.name === check.name
+			(c) =>
+				(c.kind === 'point' || c.kind === 'cercle' || c.kind === 'point_sur') &&
+				c.name === check.name
 		);
 		if (twin !== check) return `deux étapes nommées ${check.name.replace("'", '’')}`;
 	}
@@ -1496,6 +1577,23 @@ function compositeCoherenceError(
 		return spec.tools.includes('segment')
 			? null
 			: `segment [${check.points.join('')}] se trace avec l’outil segment (outils: segment)`;
+	}
+	// Outil n° 85 : chaque trait avec son outil ; le point sous condition, sur quadrillage
+	if (check.kind === 'demidroite_par') {
+		return spec.tools.includes('demidroite')
+			? null
+			: `demidroite [${check.points.join('')}) se trace avec l’outil demi-droite (outils: demidroite)`;
+	}
+	if (check.kind === 'droite_par' && !spec.tools.includes('droite')) {
+		return `droite_par ${check.points.join(' ; ')} se trace avec l’outil droite (outils: droite)`;
+	}
+	if (check.kind === 'point_sur') {
+		if (!grid) {
+			return `point ${check.name} sur … : un point sous condition se place sur quadrillage (grille: 1)`;
+		}
+		return spec.tools.includes('point')
+			? null
+			: `point ${check.name} se place avec l’outil point (outils: point)`;
 	}
 	const step: ConstructionSpec = {
 		...spec,
@@ -1619,7 +1717,7 @@ export function readConstructionHeader(
 	}
 	const coherent: ConstructionCheck[] = [];
 	const composite = isCompositeFigure(spec.checks);
-	if (composite && toolsSeen && !grid) {
+	if (composite && toolsSeen && (!grid || isGridComposite(spec))) {
 		for (const message of compositeToolErrors(spec)) errors.push({ message });
 	}
 	for (const check of spec.checks) {

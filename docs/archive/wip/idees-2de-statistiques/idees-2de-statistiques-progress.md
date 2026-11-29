@@ -2,18 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR des migrations ouverte._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : N1 en brouillon en prod (7c28efae, créé par David). Migrations générées : rangement de N1 (sans point,
-  effectifs et fréquences, niveau 7) et contenu des 7 publiés (+8 variations). Fixtures vertes, rouges sans les
-  migrations. `security-auditor` passé.
-- **Prochaine action** : PR mergée → `db:migrate` depuis `main` (4 conditions ; `migration list --linked` d'abord,
-  stop si une autre migration attend) → vérifier en prod (nœud, statuts, nombres de variations) → relecture.
-- **En attente de David** : relecture dans `/dev/modeles` après la migration.
-- **Pièges en cours** : messages d'erreurs prévues sous leur forme réécrite (`$360 °$`) ; variable `e` interdite.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-statistiques`, `feat/idees-2de-statistiques-migrations`.
-
-Page à cocher : https://claude.ai/artifact/QbtQFRcsvbZeNKZ9coZzvC (Oui / Non / Autrement + note, collection `verdicts`).
+- **État** : clos. #3368 et #3378 mergées et migrées (10 variations sur 7 modèles publiés, nouveau modèle N1
+  7c28efae publié, vérifié par MCP). Relecture validée par David le 2026-11-29. Rubrique « publiée » dans
+  `idees-ailleurs-repartition.md`, 7 réservations rendues. Outil n° 88 (semi-circulaire) dans `outils-manquants.md`.
+- **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -57,3 +51,9 @@ personne ne gagne d'accès (variations ajoutées, un modèle rangé).
 - #3368 mergée (CI verte), worktree retiré.
 - David crée le brouillon N1 en prod (7c28efae). Migrations générées (20261129142450 rangement,
   20261129142453 contenu), fixtures vertes, rouges sans les migrations (vérifié en les retirant).
+- #3378 mergée ; `db:migrate` lancé par David (avec les migrations de `idees-2de-fonctions` et c2-07, en attente
+  avant les nôtres). Vérifié en prod : nœud et niveau de N1, sans point ; nombres de variations et de specs des
+  7 publiés ; tags inchangés. Garde des niveaux : aucun niveau manquant.
+- David valide la relecture. `publier-lot.ts` en simulation : 1 brouillon passe le contrôle.
+- N1 publié par David (`publier-lot.ts --publier`), vérifié `published` par MCP. Rubrique publiée,
+  réservations rendues, journal archivé (rien de durable à verser dans `couvrir-un-niveau.md`).

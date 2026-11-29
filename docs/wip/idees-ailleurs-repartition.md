@@ -19,8 +19,8 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`                  |
 | Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | prise (2026-11-29)                                         | `idees-2de-calcul-litteral`      |
 | Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`            |
-| Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`            |
-| Statistiques                                  | 2S             | 19        | prise (2026-11-29)                                         | `idees-2de-statistiques`         |
+| Fonctions                                     | 2F             | 38        | publiée (2026-11-29)                                       | `idees-2de-fonctions`            |
+| Statistiques                                  | 2S             | 19        | publiée (2026-11-29)                                       | `idees-2de-statistiques`         |
 | Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`         |
 | Informations chiffrées                        | 2I             | 10        | prise (2026-11-29)                                         | `idees-2de-information-chiffree` |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
@@ -168,33 +168,6 @@ de contenu appliquée en prod.
 | Modèle (id court, titre)                                        | Session                          | Depuis     | Idées laissées par d'autres sessions |
 | --------------------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
 | 59694d66 Construire le symétrique d'une figure                  | `idees-6e-symetrie`              | 2026-11-29 |                                      |
-| 7a56029d Lire un polygone des fréquences cumulées               | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 6b2b7055 Comparer deux séries : médiane et EIQ                  | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| ef92701a Écart type d'une série                                 | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 6acde723 Effectifs cumulés croissants                           | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 4604b429 Calculer une étendue                                   | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 593cb70b Lire un diagramme circulaire                           | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| b73677c8 Comparer deux séries sur leurs boîtes à moustaches     | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 9723b1e4 Ensemble de définition d'un quotient                   | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 345beb60 Lire l'ensemble de définition sur une courbe           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 37f39db3 Antécédents par la fonction carré                      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| ddc60d24 Coordonnées d'un point de la courbe                    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| bcfbf5f8 Un point est-il sur la courbe ? (par le calcul)        | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 08c059b8 Résoudre graphiquement une inéquation x² < k           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 17809937 Déterminer graphiquement des antécédents               | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 406fd9a8 Résoudre graphiquement une équation f(x) = g(x)        | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 7efd2e76 Résoudre graphiquement une inéquation f(x) < g(x)      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 39154ac5 Extremums lus sur une courbe                           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| e372112e Maximum et minimum sur un intervalle                   | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 4f887f53 Comparer des images par le sens de variation           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 7c0ee046 Déterminer le sens de variation d'une fonction affine  | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 8725107f Déterminer une fonction affine par deux images         | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 9414e0a3 Lire les coefficients d'une affine sur son expression  | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| b213f446 Représenter graphiquement une fonction affine          | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 1048e462 La fonction inverse                                    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 0f673c27 Tableau de signes d'une expression du premier degré    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 95ee57c8 Résoudre graphiquement f(x) < k sur une courbe         | `idees-2de-fonctions`            | 2026-11-29 |                                      |
-| 7f82d15a Dresser le tableau de variations lu sur sa courbe      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
 | d1648508 Factoriser une expression du second degré              | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | c1c9cfc3 Application numérique d'une formule                    | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | ec690625 Isoler une grandeur dans une formule                   | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
@@ -213,6 +186,25 @@ de contenu appliquée en prod.
 | cd2ffd9b Probabilité de A ou B, de A et B                       | `idees-2de-probabilites`         | 2026-11-29 |                                      |
 | e73b947f Probabilité d'un évènement                             | `idees-2de-probabilites`         | 2026-11-29 |                                      |
 | 247fddd1 Évènement contraire                                    | `idees-2de-probabilites`         | 2026-11-29 |                                      |
+| 576e8aed Distance entre deux points                             | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 59f818c4 Coordonnées du milieu d'un segment                     | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 5a97d95a Coordonnées du vecteur AB                              | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| b9f06686 Coordonnées d'une somme de vecteurs                    | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| da5554a9 Vecteurs colinéaires, sur la figure                    | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 51192dc4 Représenter la somme de deux vecteurs                  | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 6e074f0e Équation d'une droite passant par deux points          | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| e6552232 Équation d'une droite par un point et sa pente         | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 7d605742 Reconnaître des vecteurs directeurs d'une droite       | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 2cfae58d Tracer une droite donnée par une équation cartésienne  | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 7c0f1c1a Équation cartésienne d'une droite                      | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| f381c646 Lire la pente d'une droite sur un graphique            | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| f5585668 Lire l'équation réduite d'une droite sur un graphique  | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| d4f38d30 Lire les coordonnées d'un point                        | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| d4d56c1b Placer un point de coordonnées données                 | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| a69eb7f7 Angles et droites parallèles                           | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| bd4bc904 Rectangle, losange, carré : propriétés                 | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 22d947f4 Calculer une longueur avec Pythagore                   | `idees-2de-geometrie`            | 2026-11-29 |                                      |
+| 6a770d04 Volume d'une pyramide                                  | `idees-2de-geometrie`            | 2026-11-29 |                                      |
 
 ## Idées en attente
 

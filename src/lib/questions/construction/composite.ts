@@ -14,6 +14,10 @@
  * l'élève pour le juger, à celles de la correction pour la garde de l'auteur et le
  * dessin de la correction.
  *
+ * Outil n° 85 (chantier `outil-demi-droite`) : la droite `droite_par A ; B`, la demi-droite
+ * `demidroite [CD)` et le point sous condition `point F sur (AB) hors de [AB]` (`ray.ts`) ;
+ * une figure composée faite de traits droits et de points se prend sur quadrillage.
+ *
  * Verdict : celui de la PREMIÈRE étape fausse, « Étape n : … » (décision 3). Chaque
  * juge ne reçoit que les objets qu'il sait lire ; les traits des autres étapes ne sont
  * ni « de trop » ni « forgés ». Forgé : un objet dont l'outil n'est pas dans `outils:`.
@@ -31,12 +35,14 @@ import {
 	type ConstructionTool,
 	type SegmentThroughCheck
 } from '#lib/ubumark/types/construction.ts';
-import { parseConstructionAnswer, type DrawnLine, type DrawnObject } from './answer';
+import { isDrawnLine, parseConstructionAnswer, type DrawnLine, type DrawnObject } from './answer';
 import { judgeCircles } from './circle';
+import { isInFrame } from './instruments';
 import {
 	ConstructionAuthorError,
 	asAuthorError,
 	assertConstructionChecks,
+	judgeDroitePar,
 	type ConstructionVerdict,
 	type Position
 } from './judge';
@@ -46,6 +52,13 @@ import { constructionExpected, constructionPositions, constructionShapes } from 
 import { judgeRuledPolygon, ruledPolygonCorners, ruledPolygonSolution } from './ruled-polygon';
 import { judgeSegmentLength, segmentLengthEnd, segmentLengthSolution } from './segment-length';
 import type { FigureShapes } from './symmetry';
+import {
+	assertStraightIntersection,
+	judgePointOn,
+	judgeRay,
+	pointOnPick,
+	pointOnSolution
+} from './ray';
 
 export const segmentThroughMissingFeedback = (points: readonly string[]) =>
 	`Trace le segment [${points.join('')}].`;
@@ -67,7 +80,8 @@ const TOOL_OBJECTS: Record<ConstructionTool, readonly DrawnObject['kind'][]> = {
 	colorier: ['colorier'],
 	// Outil n° 86 : rien de tracé (codes et noms posés, `codes.ts`)
 	noms: [],
-	codes: []
+	codes: [],
+	demidroite: ['demidroite']
 };
 
 /** Une étape, avec la figure où elle se juge (points construits avant elle compris) */
@@ -153,6 +167,11 @@ function objectsFor(
 		);
 	}
 	if (check.kind === 'segment_par') return keep('segment');
+	// Outil n° 85 : la droite (AB) ; la demi-droite, avec les droites et segments qui la
+	// ratent (leurs messages) ; le point sous condition, les points seuls
+	if (check.kind === 'droite_par') return keep('droite');
+	if (check.kind === 'demidroite_par') return keep('demidroite', 'droite', 'segment');
+	if (check.kind === 'point_sur') return keep('point');
 	if (isRuledPolygonCheck(check)) return keep('segment', 'droite', 'regle');
 	if (check.kind === 'cercle') {
 		return centeredCircleOf(check.expression)?.kind === 'longueur'
@@ -187,13 +206,30 @@ function judgeSegmentThrough(
 		: { status: 'incorrect', feedback: segmentThroughMissingFeedback(check.points) };
 }
 
-/** Verdict d'une étape, sur les objets que son juge sait lire */
-function judgeStep(step: CompositeStep, objects: readonly DrawnObject[]): ConstructionVerdict {
+/**
+ * Verdict d'une étape, sur les objets que son juge sait lire ; `built` : les points construits
+ * aux étapes d'avant (un point sous condition n'en reprend aucun)
+ */
+function judgeStep(
+	step: CompositeStep,
+	objects: readonly DrawnObject[],
+	built: readonly [string, Position][]
+): ConstructionVerdict {
 	const { check, points, shapes, expected } = step;
 	const own = objectsFor(check, objects, points);
 	try {
 		if (check.kind === 'segment') return judgeSegmentLength(check, points, shapes, own);
 		if (check.kind === 'segment_par') return judgeSegmentThrough(check, points, own);
+		if (check.kind === 'droite_par') return judgeDroitePar(check, points, own.filter(isDrawnLine));
+		if (check.kind === 'demidroite_par') return judgeRay(check, points, own);
+		if (check.kind === 'point_sur') {
+			return judgePointOn(
+				check,
+				points,
+				own,
+				built.map(([, p]) => p)
+			);
+		}
 		if (isRuledPolygonCheck(check)) {
 			return judgeRuledPolygon(check, points, shapes, own, { composite: true });
 		}
@@ -212,9 +248,22 @@ function judgeStep(step: CompositeStep, objects: readonly DrawnObject[]): Constr
 }
 
 /** Les points qu'une étape juste construit, d'après la figure de l'ÉLÈVE */
-function drawnPoints(step: CompositeStep, objects: readonly DrawnObject[]): [string, Position][] {
+function drawnPoints(
+	step: CompositeStep,
+	objects: readonly DrawnObject[],
+	built: readonly [string, Position][]
+): [string, Position][] {
 	const { check, points, shapes, expected } = step;
 	const own = objectsFor(check, objects, points);
+	if (check.kind === 'point_sur') {
+		const at = pointOnPick(
+			check,
+			points,
+			own,
+			built.map(([, p]) => p)
+		);
+		return at ? [[check.name, at]] : [];
+	}
 	if (check.kind === 'segment') {
 		const end = segmentLengthEnd(check, points, shapes, own);
 		return end ? [[check.end, end]] : [];
@@ -241,6 +290,7 @@ function drawnPoints(step: CompositeStep, objects: readonly DrawnObject[]): [str
  */
 function solutionPoints(step: CompositeStep, drawn: readonly DrawnObject[]): [string, Position][] {
 	const { check, points, shapes, expected } = step;
+	if (check.kind === 'point_sur') return [[check.name, pointOnSolution(check, points, shapes)]];
 	if (check.kind === 'segment') {
 		const [line] = segmentLengthSolution(check, points, shapes, drawn);
 		return line ? [[check.end, { x: line.x2, y: line.y2 }]] : [];
@@ -273,9 +323,40 @@ export function compositeSteps(
 	const built: [string, Position][] = [];
 	return checks.map((check, index) => {
 		const step = stepAt(source, check, index, tools, built);
-		built.push(...solutionPoints(step, drawn));
-		return step;
+		const own = solutionPoints(step, drawn);
+		built.push(...own);
+		// Outil n° 85 : le point sous condition de la correction, avec les points attendus
+		if (check.kind !== 'point_sur') return step;
+		const positions = new Map([...step.expected.positions, ...own]);
+		return { ...step, expected: { ...step.expected, positions } };
 	});
+}
+
+const isOnGrid = (value: number, step: number, eps: number) =>
+	Math.abs(value / step - Math.round(value / step)) * step <= eps;
+
+/**
+ * Revue : sur quadrillage, les touchers vont aux nœuds ; les points d'un trait droit à tracer
+ * sont dans la fenêtre et sur un nœud, sinon l'élève ne peut pas les atteindre
+ */
+function assertReachable(text: string, names: readonly string[], step: CompositeStep): void {
+	const { grid, window } = step.shapes;
+	if (!grid) return;
+	for (const name of names) {
+		const at = step.points.get(name);
+		if (!at) continue;
+		if (window && !isInFrame(at, window)) {
+			throw new ConstructionAuthorError(
+				`${text} : ${name} est hors de la fenêtre (l’élève ne peut pas l’atteindre)`
+			);
+		}
+		const eps = tolerance(at);
+		if (!(isOnGrid(at.x, grid.x, eps) && isOnGrid(at.y, grid.y, eps))) {
+			throw new ConstructionAuthorError(
+				`${text} : ${name} n’est pas sur un nœud du quadrillage (l’élève ne peut pas l’atteindre)`
+			);
+		}
+	}
 }
 
 /** Garde de l'auteur : chaque étape, sur la figure de la correction ; « Étape n : … » */
@@ -288,15 +369,43 @@ export function assertComposite(
 	checks.forEach((check, index) => {
 		const step = stepAt(source, check, index, tools, built);
 		try {
-			if (check.kind === 'segment_par') {
-				const missing = check.points.find((name) => !step.points.has(name));
-				if (missing) {
+			if (
+				check.kind === 'segment_par' ||
+				check.kind === 'demidroite_par' ||
+				check.kind === 'droite_par'
+			) {
+				const text =
+					check.kind === 'segment_par'
+						? `segment [${check.points.join('')}]`
+						: check.kind === 'demidroite_par'
+							? `demidroite [${check.points.join('')})`
+							: `droite_par ${check.points.join(' ; ')}`;
+				if (check.kind !== 'droite_par') {
+					const missing = check.points.find((name) => !step.points.has(name));
+					if (missing) {
+						throw new ConstructionAuthorError(
+							`${text} : le point ${missing} n’existe pas (ni dans la figure, ni construit à une étape d’avant)`
+						);
+					}
+				}
+				assertReachable(text, check.points, step);
+				if (check.kind === 'droite_par') {
+					assertConstructionChecks([check], step.points, step.shapes, step.expected);
+				}
+			} else if (check.kind === 'point_sur') {
+				if (step.points.has(check.name)) {
 					throw new ConstructionAuthorError(
-						`segment [${check.points.join('')}] : le point ${missing} n’existe pas (ni dans la figure, ni construit à une étape d’avant)`
+						`point ${check.name} sur … : le point ${check.name} existe déjà dans la figure`
 					);
 				}
+				// Un nœud qui remplit la condition (sinon : erreur d'auteur), `solutionPoints` ci-dessous
+				pointOnSolution(check, step.points, step.shapes);
 			} else {
 				assertConstructionChecks([check], step.points, step.shapes, step.expected);
+				if (check.kind === 'point') {
+					const at = step.expected.positions.get(check.name);
+					assertStraightIntersection(check.name, check.expression, at, step.points, source);
+				}
 			}
 		} catch (error) {
 			if (error instanceof ConstructionAuthorError) {
@@ -325,14 +434,16 @@ export function judgeComposite(
 	for (const [index, check] of checks.entries()) {
 		if (!compositeFamilyOf(check)) return { status: 'incorrect' };
 		const step = stepAt(source, check, index, tools, built);
-		const verdict = judgeStep(step, objects);
+		const verdict = judgeStep(step, objects, built);
 		if (verdict.status !== 'correct') {
-			return {
-				status: 'incorrect',
-				...(verdict.feedback && { feedback: stepFeedback(index, verdict.feedback) })
-			};
+			// Une seule étape (une demi-droite seule, outil n° 85) : pas de « Étape 1 : »
+			const feedback =
+				verdict.feedback && checks.length > 1
+					? stepFeedback(index, verdict.feedback)
+					: verdict.feedback;
+			return { status: 'incorrect', ...(feedback && { feedback }) };
 		}
-		built.push(...drawnPoints(step, objects));
+		built.push(...drawnPoints(step, objects, built));
 	}
 	// Points en trop (revue) : un point marqué qui n'est ni un point de la figure, ni un point
 	// construit (B, C, D, le point d'une étape) ; les autres juges ne les voient pas
