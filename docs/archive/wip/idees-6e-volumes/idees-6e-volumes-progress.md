@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3347._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : #3347 mergée, migration de contenu appliquée en prod (3 modèles à 4 variations), réservations levées. · **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, après le 2026-11-29), corriger les « À revoir », puis rubrique « publiée » dans le tableau et versement du journal. · **En attente de David** : relecture dans `/dev/modeles?point=6-153`, `6-154`, `6-155` (variation 4 de chaque modèle). · **Pièges en cours** : positions des étiquettes d'un texte à trous dans les specs = ordre affiché (sonde `generateInstanceWithFixedVariables`). · **Worktree / branche** : aucun (retiré par `pr:merger`) ; une correction = nouveau worktree sur `origin/main`, même sujet.
+- **État** : clos. Rubrique « publiée » ; les 3 variations sont en prod, validées par David (« je valide », 2026-11-29). · **Prochaine action** : aucune. · **En attente de David** : rien. · **Worktree / branche** : aucun.
 
 ## Historique
+
+- 2026-11-29 : David valide la relecture (« je valide », aucun verdict « À revoir » en base). Rubrique passée à « publiée », journal versé dans `docs/archive/wip/idees-6e-volumes/`.
 
 - 2026-11-29 : #3347 mergée (CI verte) ; `db:migrate` (seule migration en attente, 4 conditions réunies, `security-auditor` sans finding bloquant) ; prod relue : 5db370fc, 0464c3f6, 650dcfc6 à 4 variations. Réservations des 3 modèles levées.
 

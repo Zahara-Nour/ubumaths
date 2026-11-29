@@ -1,7 +1,7 @@
 """Ajoute les variations validées à trois modèles publiés de 6e, exportés de prod dans
 scripts/questions/idees-6e-volumes-publies/ (chantier idees-6e-volumes).
 
-Phase 0 du 2026-11-29 (« oui » de David aux trois fiches, journal docs/wip/idees-6e-volumes-progress.md) :
+Phase 0 du 2026-11-29 (« oui » de David aux trois fiches, journal docs/archive/wip/idees-6e-volumes/idees-6e-volumes-progress.md) :
 - F1 → 5db370fc « Connaître le centimètre cube » (6-153) : la définition du cm³ en texte à trous
   (étiquettes + intrus : l'aire, le périmètre, carré, pavé, 1 cm², 1 mm) ;
 - F2 → 0464c3f6 « Comparer les volumes de deux assemblages de cubes » (6-154) : un assemblage
