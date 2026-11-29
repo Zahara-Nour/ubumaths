@@ -36,6 +36,38 @@ const SERIES_COMMAND = /^\s*\.(?:stats|linreg)(?:\s|$)/i;
 // Fonctions
 // =============================================================================
 
+/** Ce que le morceau lu admet : forme corrigée d'une série, refus des couples. */
+export interface TypedPartOptions {
+	/** Commande de séries : `12,15,9` reçoit sa forme corrigée (`12 ; 15 ; 9`) */
+	readonly series?: boolean;
+	/** `(1 ; 2)`, `{1 ; 2}` refusés : une ligne de calcul ne lit pas les couples */
+	readonly couples?: boolean;
+}
+
+/**
+ * Un MORCEAU de ligne (l'argument d'une commande, une ligne de calcul déjà
+ * substituée), en langue interne — ou le refus, qui cite la ligne entière.
+ *
+ * C'est la lecture de l'Atelier : il fait ses substitutions (noms, termes de
+ * suite) entre la ligne tapée et l'appel au registre, et passe ici ce qu'il
+ * en reste.
+ *
+ * @param part - Le morceau à lire
+ * @param line - La ligne tapée, que le refus redit corrigée
+ * @example
+ * readTypedPart('2x = 0,6', '.résoudre 2x = 0,6')  // { ok: true, text: '2x = 0.6' }
+ * readTypedPart('max(1,5)', '.développer max(1,5)') // { ok: false, message: '… max(1 ; 5)' }
+ */
+export function readTypedPart(
+	part: string,
+	line: string,
+	options: TypedPartOptions = {}
+): TypedLine {
+	const refused = commaRefusal(part, line, options);
+	if (refused !== null) return { ok: false, message: refused };
+	return { ok: true, text: decimalCommaInput(part) };
+}
+
 /**
  * La ligne tapée, en langue interne.
  *
@@ -45,9 +77,7 @@ const SERIES_COMMAND = /^\s*\.(?:stats|linreg)(?:\s|$)/i;
  * readTyped('.stats 1,2,3')     // { ok: false, message: 'Pour séparer des valeurs, …' }
  */
 export function readTyped(line: string): TypedLine {
-	const refused = commaRefusal(line, line.trim(), { series: SERIES_COMMAND.test(line) });
-	if (refused !== null) return { ok: false, message: refused };
-	return { ok: true, text: decimalCommaInput(line) };
+	return readTypedPart(line, line.trim(), { series: SERIES_COMMAND.test(line) });
 }
 
 /**

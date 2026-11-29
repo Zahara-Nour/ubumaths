@@ -468,7 +468,7 @@ ne lit plus jamais la virgule comme décimale (`3,14` = `3` `,` `14`) et fait de
 avec le nombre tapé ; `UNEXPECTED_COMMA` pour toute autre virgule hors fonction et matrice (`1, 2`,
 `,5`, `x,2`) ; `SEMICOLON` (`max(2;5)`, `f(x;y)`, `(1;2)`). `f(1,5)` est un appel à deux arguments
 (il valait f(1.5)). Le français (virgule décimale, « ; ») est traduit AVANT le parseur : la porte du registre et
-l'atelier (`decimalCommaInput`, `cli/core/decimal-comma.ts`), la lecture LaTeX (MathLive écrit `{,}`), les bornes des domaines d'élève.
+l'atelier (`decimalCommaInput`, `cli/core/decimal-comma.ts` ; `readTyped` pour une ligne entière, `readTypedPart` pour un morceau que l'atelier a déjà substitué, `cli/core/door.ts`), la lecture LaTeX (MathLive écrit `{,}`), les bornes des domaines d'élève.
 Pour relire à l'identique un texte écrit avant, `parser/custom/legacy-decimal-commas.ts`
 (`legacyDecimalCommas`) applique la règle de l'ancien tokenizer — virgule collée entre deux entiers
 décimale, sauf directement dans un appel de fonction connue ou une matrice : l'atelier pour ses

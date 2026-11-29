@@ -14,7 +14,7 @@ _Mis à jour le 2026-11-28 : chantier clos._
   bord en butée, 7c, petite PR d'après le 7c et 7e mergés (#3195, #3200, #3211, #3216, #3222, #3227, #3229,
   #3235, #3244, #3251, #3252, #3257, #3263, #3273), découpage des § 4 et § 17 recompté contre les PR et le
   code le 2026-11-28. Lots 1 à 7c en prod (0.117.0) ; le 7e (#3273), essayé par David le 2026-11-28
-  (« c'est bon »), attend un `deploy:prod` demandé par David.
+  (« c'est bon »), est en prod depuis la 0.118.0 (vérifié le 2026-11-29).
 - **Durable** : [docs/systeme/ubumark.md](../../systeme/ubumark.md) (blocs solide et cubes, moteur de vue,
   pièges de la rotation) et l'ADR 0045.
 - **Non fait, noté dans [outils-manquants.md](../../wip/outils-manquants.md)** : n° 73, repère sans solide

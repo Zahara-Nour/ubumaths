@@ -24,6 +24,7 @@
 	} from '#lib/atelier/interval.ts';
 	import { parseDefinition } from '#lib/atelier/parse.ts';
 	import { cardWordAtCaret, denominatorOf } from '#lib/atelier/natural-input.ts';
+	import { withSinonWord } from '#lib/atelier/piecewise.ts';
 	import { displayName } from '#lib/atelier/names.ts';
 	import type { AtelierObject } from '#lib/atelier/types.ts';
 	import { isConstruction } from '#lib/atelier/construction.ts';
@@ -179,7 +180,7 @@
 		// L'espace tapée d'une fonction (`x\,+\,1`) se voit dans le champ, sans être rangée
 		const shown =
 			object.kind === 'function'
-				? withDecimalCommas(withoutTypedSpaces(latex))
+				? withSinonWord(withDecimalCommas(withoutTypedSpaces(latex)))
 				: object.kind === 'sequence'
 					? withDecimalCommas(latex)
 					: latex;

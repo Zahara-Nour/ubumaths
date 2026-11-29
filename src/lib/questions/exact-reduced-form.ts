@@ -280,16 +280,50 @@ function faultHere(node: MathNode): Fault | null {
 		const rational = factors.filter((f) => exactRational(f) !== null);
 		if (rational.length > 1) return 'calculation';
 		if (rational.some((f) => isUnit(exactRational(f)))) return 'calculation';
-		// Fraction multipliée par un nombre ou une autre fraction : π/2 × 2, ½ × π/3
-		const fractions = factors.filter((f) => unwrap(f).type === 'division');
+		// Fraction multipliée par un nombre ou une autre fraction : π/2 × 2, ½ × π/3, 2 × (−π/4)
+		const fractions = factors.filter((f) => fractionOf(f) !== null);
 		if (fractions.length > 1) return 'calculation';
-		if (fractions.length === 1 && rational.some((f) => f !== fractions[0])) return 'calculation';
+		if (
+			fractions.length === 1 &&
+			rational.some((f) => f !== fractions[0]) &&
+			!isIntegerTimesReducedFraction(factors, rational, fractions[0])
+		) {
+			return 'calculation';
+		}
 		const symbolic = factors.filter((f) => exactRational(f) === null);
 		if (symbolic.filter(isNumericRadical).length > 1) return 'calculation';
 		if (somePair(symbolic, differByRationalFactor)) return 'calculation';
 	}
 
 	return null;
+}
+
+/**
+ * Entier seul devant une fraction dont il ne reste rien à faire avec lui : `3 × √2/2`,
+ * `√2/2 × 3`, `3 × (π − 1)/2` (David, 2026-11-29 : même écriture que `√2 × 3/2`, juste).
+ * Refusé : `2 × π/4` (entier et dénominateur se simplifient), `3 × 2√2/5` (3 × 2 à calculer),
+ * `1,5 × √2/2` (décimal), `3 × √2/2 × √3` (deux facteurs seulement : √2 × √3 à calculer),
+ * `−3 × (−π/2)` (deux signes moins).
+ */
+function isIntegerTimesReducedFraction(
+	factors: MathNode[],
+	rational: MathNode[],
+	fraction: MathNode
+): boolean {
+	if (factors.length !== 2 || rational.length !== 1) return false;
+	if (isNegativeWriting(rational[0]) && isNegativeWriting(fraction)) return false;
+	const integer = signedIntegerMagnitude(rational[0]);
+	const f = fractionOf(fraction);
+	if (integer === null || f === null) return false;
+	const den = positiveInteger(f.denominator);
+	return den !== null && gcd(integer, den) === 1n && integerContent(f.numerator) === 1n;
+}
+
+/** Fraction écrite, signe moins devant permis (`π/4`, `−π/4`), sinon `null` */
+function fractionOf(node: MathNode): Extract<MathNode, { type: 'division' }> | null {
+	const n = unwrap(node);
+	const inner = n.type === 'opposite' ? unwrap(n.operand) : n;
+	return inner.type === 'division' ? inner : null;
 }
 
 /** Écriture qui commence par un signe moins (`−2`, `−π`) */
