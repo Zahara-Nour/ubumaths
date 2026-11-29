@@ -1,0 +1,305 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Propriétés de la symétrie axiale",
+	"description": "Utiliser la conservation des longueurs, des angles et de l'alignement par une symétrie axiale : longueur d'un segment image, côté d'un triangle image, mesure d'un angle image, alignement des images ; pièges : la mauvaise correspondance des sommets, le double, 180° − l'angle",
+	"grades": ["6"],
+	"level": 5,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le segment $[A'B']$ est le symétrique du segment $[AB]$ par rapport à une droite $d$. On sait que $AB = {{eval:x/10;d}}~\\unit{cm}$.\n\nQuelle est la longueur du segment $[A'B']$ ?\n\n$A'B' = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..90"
+				}
+			],
+			"conditions": ["x != 40"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*x/10;d}}",
+							"message": "Le symétrique d'un segment n'est pas deux fois plus long : la symétrie axiale conserve les longueurs.",
+							"label": "Le double"
+						},
+						{
+							"answer": "{{eval:x/20;d}}",
+							"message": "Le symétrique d'un segment n'est pas deux fois plus court : la symétrie axiale conserve les longueurs.",
+							"label": "La moitié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**La symétrie axiale conserve les longueurs** : un segment et son symétrique ont la même longueur.",
+					"$A'B' = AB = \\textcolor{{{color:primary.0}}}{{{eval:x/10;d}}~\\unit{cm}}$."
+				]
+			},
+			"hint": "Plie la feuille le long de $d$ : $[AB]$ vient se poser exactement sur $[A'B']$."
+		},
+		{
+			"statement": "Le triangle $DEF$ est le symétrique du triangle $ABC$ par rapport à une droite $d$ : $D$ est le symétrique de $A$, $E$ celui de $B$ et $F$ celui de $C$.\n\nOn sait que $AB = {{p}}~\\unit{cm}$, $BC = {{q}}~\\unit{cm}$ et $AC = {{r}}~\\unit{cm}$.\n\nQuelle est la longueur du côté $[EF]$ ?\n\n$EF = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["p != q", "p != r", "q != r", "p < q + r", "q < p + r", "r < p + q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"message": "Tu as donné la longueur $AB$ : $E$ est le symétrique de $B$ et $F$ celui de $C$, donc le côté $EF$ est le symétrique du côté $BC$.",
+							"label": "Le côté [AB]"
+						},
+						{
+							"answer": "{{r}}",
+							"message": "Tu as donné la longueur $AC$ : $E$ est le symétrique de $B$ et $F$ celui de $C$, donc le côté $EF$ est le symétrique du côté $BC$.",
+							"label": "Le côté [AC]"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E$ est le symétrique de $B$ et $F$ celui de $C$ : **$[EF]$ est le symétrique de $[BC]$**.",
+					"La symétrie axiale conserve les longueurs : $EF = BC = \\textcolor{{{color:primary.0}}}{{{q}}~\\unit{cm}}$."
+				]
+			},
+			"hint": "Cherche de quels points $E$ et $F$ sont les symétriques : $[EF]$ est le symétrique de quel côté de $ABC$ ?"
+		},
+		{
+			"statement": "Les points $D$, $E$ et $F$ sont les symétriques des points $A$, $B$ et $C$ par rapport à une droite $d$. On sait que $\\widehat{ABC} = {{g}}^{\\circ}$.\n\nQuelle est la mesure de l'angle $\\widehat{DEF}$ ?\n\n$\\widehat{DEF} = ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "25..155"
+				}
+			],
+			"conditions": ["g != 90"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-g}}",
+							"message": "Un angle et son symétrique ne sont pas supplémentaires : la symétrie axiale conserve les angles.",
+							"label": "180 − g"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\widehat{DEF}$ est le symétrique de $\\widehat{ABC}$ : $D$, $E$, $F$ sont les symétriques de $A$, $B$, $C$, et le sommet $E$ celui du sommet $B$.",
+					"**La symétrie axiale conserve les angles** : $\\widehat{DEF} = \\widehat{ABC} = \\textcolor{{{color:primary.0}}}{{{g}}^{\\circ}}$."
+				]
+			},
+			"hint": "Plie la feuille le long de $d$ : l'angle $\\widehat{ABC}$ vient se poser sur lequel ?"
+		},
+		{
+			"statement": "Les points $A$, $B$ et $C$ {{if:k==0|sont alignés|ne sont pas alignés}}. Les points $D$, $E$ et $F$ sont leurs symétriques par rapport à une droite $d$.\n\nLes points $D$, $E$ et $F$ sont-ils alignés ?\n\n```choix\nmelanger: non\n- Oui : la symétrie axiale conserve l'alignement.\n- Non : $A$, $B$ et $C$ ne sont pas alignés, et la symétrie axiale conserve l'alignement.\n- Non : la symétrie axiale retourne la figure.\n- On ne peut pas savoir sans la figure.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**La symétrie axiale conserve l'alignement** : le symétrique d'une droite est une droite.",
+					"{{if:k==0|$A$, $B$, $C$ sont sur une même droite, donc $D$, $E$, $F$ sont sur sa symétrique : $\\textcolor{{{color:primary.0}}}{\\text{ils sont alignés}}$.|Si $D$, $E$, $F$ étaient alignés, leurs symétriques $A$, $B$, $C$ le seraient aussi : $\\textcolor{{{color:primary.0}}}{\\text{ils ne sont pas alignés}}$.}}"
+				]
+			},
+			"hint": "Le symétrique d'une droite est-il une droite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(a) AB = 4,7 cm",
+			"variationIndex": 0,
+			"variables": {
+				"x": "47"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4{,}7"]
+		},
+		{
+			"description": "(a) AB = 6 cm",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "(a) erreur : le double",
+			"variationIndex": 0,
+			"variables": {
+				"x": "47"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le symétrique d'un segment n'est pas deux fois plus long : la symétrie axiale conserve les longueurs."
+			},
+			"answers": ["9{,}4"]
+		},
+		{
+			"description": "(a) erreur : la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "(b) EF = BC = 7",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "7",
+				"r": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "(b) erreur : AB",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "7",
+				"r": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur $AB$ : $E$ est le symétrique de $B$ et $F$ celui de $C$, donc le côté $EF$ est le symétrique du côté $BC$."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "(b) erreur : AC",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "7",
+				"r": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "(c) angle de 38°",
+			"variationIndex": 2,
+			"variables": {
+				"g": "38"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["38"]
+		},
+		{
+			"description": "(c) erreur : 180 − g",
+			"variationIndex": 2,
+			"variables": {
+				"g": "38"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un angle et son symétrique ne sont pas supplémentaires : la symétrie axiale conserve les angles."
+			},
+			"answers": ["142"]
+		},
+		{
+			"description": "(c) angle de 125°",
+			"variationIndex": 2,
+			"variables": {
+				"g": "125"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["125"]
+		},
+		{
+			"description": "(d) alignés : oui",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "(d) erreur : alignés, on ne peut pas savoir",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "(d) pas alignés : non, avec la raison",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "(d) erreur : pas alignés, « la symétrie retourne la figure »",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	]
+}

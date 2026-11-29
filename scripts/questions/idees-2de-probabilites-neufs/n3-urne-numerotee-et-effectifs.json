@@ -1,0 +1,452 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "2-500"
+	},
+	"title": "Urne numérotée : dénombrer, retrouver un effectif",
+	"description": "En équiprobabilité, P(A) = Card(A)/Card(Ω) : urne numérotée (nombre premier, nombre qui contient un chiffre), puis retrouver un effectif depuis une probabilité.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": null,
+	"variations": [
+		{
+			"statement": "Une urne contient ${{n}}$ boules numérotées de $1$ à ${{n}}$, indiscernables au toucher. On tire une boule au hasard.\n\nQuelle est la probabilité que le numéro tiré {{if:j<=7|soit un nombre premier|contienne le chiffre ${{c}}$}} ? Donne le résultat sous la forme d'une fraction irréductible ou d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..14"
+				},
+				{
+					"name": "n",
+					"expression": "eval:{{if:j==1|20|{{if:j==2|25|{{if:j==3|30|{{if:j==4|36|{{if:j==5|40|{{if:j==6|45|{{if:j==7|50|{{if:j==8|25|{{if:j==9|25|{{if:j==10|36|{{if:j==11|40|{{if:j==12|45|{{if:j==13|50|50}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "c",
+					"expression": "eval:{{if:j==1|0|{{if:j==2|0|{{if:j==3|0|{{if:j==4|0|{{if:j==5|0|{{if:j==6|0|{{if:j==7|0|{{if:j==8|1|{{if:j==9|2|{{if:j==10|3|{{if:j==11|2|{{if:j==12|4|{{if:j==13|3|4}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "nf",
+					"expression": "eval:{{if:j==1|8|{{if:j==2|9|{{if:j==3|10|{{if:j==4|11|{{if:j==5|12|{{if:j==6|14|{{if:j==7|15|{{if:j==8|12|{{if:j==9|8|{{if:j==10|10|{{if:j==11|13|{{if:j==12|10|{{if:j==13|14|14}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "e1",
+					"expression": "eval:{{if:j==1|9|{{if:j==2|10|{{if:j==3|11|{{if:j==4|12|{{if:j==5|13|{{if:j==6|15|{{if:j==7|16|{{if:j==8|3|{{if:j==9|3|{{if:j==10|4|{{if:j==11|4|{{if:j==12|5|{{if:j==13|5|5}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "e2",
+					"expression": "eval:{{if:j==1|7|{{if:j==2|8|{{if:j==3|9|{{if:j==4|10|{{if:j==5|11|{{if:j==6|13|{{if:j==7|14|{{if:j==8|11|{{if:j==9|7|{{if:j==10|8|{{if:j==11|11|{{if:j==12|7|{{if:j==13|11|11}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "e3",
+					"expression": "eval:{{if:j==1|10|{{if:j==2|13|{{if:j==3|15|{{if:j==4|18|{{if:j==5|20|{{if:j==6|23|{{if:j==7|25|{{if:j==8|13|{{if:j==9|9|{{if:j==10|11|{{if:j==11|14|{{if:j==12|11|{{if:j==13|15|15}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:nf/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:e1/n}}",
+							"message": "{{if:j<=7|$1$ n'est pas un nombre premier : il n'a qu'un seul diviseur.|Tu as compté les nombres dont le chiffre des unités est ${{c}}$ : ceux de ${{eval:10*c}}$ à ${{eval:10*c+9}}$ contiennent aussi le chiffre ${{c}}$.}}",
+							"label": "1 compté comme premier, ou chiffre des unités seulement"
+						},
+						{
+							"answer": "{{eval:e2/n}}",
+							"message": "{{if:j<=7|$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$.|Tu as oublié des nombres dont le chiffre des unités est ${{c}}$, comme ${{eval:c+20}}$.}}",
+							"label": "2 oublié, ou chiffre des dizaines seulement"
+						},
+						{
+							"answer": "{{eval:e3/n}}",
+							"message": "{{if:j<=7|Un nombre impair n'est pas forcément premier : $9 = 3 \\times 3$. Et $2$, pair, est premier.|Tu as compté ${{eval:11*c}}$ deux fois : il contient le chiffre ${{c}}$ deux fois, mais c'est une seule boule.}}",
+							"label": "Nombres impairs, ou cc compté deux fois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{n}}$ boules ont la même chance d'être tirées : $P=\\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre d'issues}}$.",
+					"{{if:j<=7|Les nombres premiers de $1$ à ${{n}}$|Les numéros qui contiennent le chiffre ${{c}}$}} sont : {{if:j==1|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$|{{if:j==2|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$|{{if:j==3|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$|{{if:j==4|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$|{{if:j==5|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$ ; $37$|{{if:j==6|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$ ; $37$ ; $41$ ; $43$|{{if:j==7|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$ ; $37$ ; $41$ ; $43$ ; $47$|{{if:j==8|$1$ ; $10$ ; $11$ ; $12$ ; $13$ ; $14$ ; $15$ ; $16$ ; $17$ ; $18$ ; $19$ ; $21$|{{if:j==9|$2$ ; $12$ ; $20$ ; $21$ ; $22$ ; $23$ ; $24$ ; $25$|{{if:j==10|$3$ ; $13$ ; $23$ ; $30$ ; $31$ ; $32$ ; $33$ ; $34$ ; $35$ ; $36$|{{if:j==11|$2$ ; $12$ ; $20$ ; $21$ ; $22$ ; $23$ ; $24$ ; $25$ ; $26$ ; $27$ ; $28$ ; $29$ ; $32$|{{if:j==12|$4$ ; $14$ ; $24$ ; $34$ ; $40$ ; $41$ ; $42$ ; $43$ ; $44$ ; $45$|{{if:j==13|$3$ ; $13$ ; $23$ ; $30$ ; $31$ ; $32$ ; $33$ ; $34$ ; $35$ ; $36$ ; $37$ ; $38$ ; $39$ ; $43$|$4$ ; $14$ ; $24$ ; $34$ ; $40$ ; $41$ ; $42$ ; $43$ ; $44$ ; $45$ ; $46$ ; $47$ ; $48$ ; $49$}}}}}}}}}}}}}}}}}}}}}}}}}}. Il y en a ${{nf}}$.",
+					"$P=\\dfrac{ {{nf}} }{ {{n}} }=\\textcolor{{{color:primary.0}}}{ {{solution}} }$."
+				]
+			},
+			"hint": "{{if:j<=7|Un nombre premier a exactement deux diviseurs, $1$ et lui-même. Écris la liste de ceux qui vont jusqu'à ${{n}}$.|Pense aux numéros dont ${{c}}$ est le chiffre des unités, et à ceux dont c'est le chiffre des dizaines.}}"
+		},
+		{
+			"statement": "Une urne contient des boules vertes et des boules bleues, indiscernables au toucher. On tire une boule au hasard : la probabilité qu'elle soit verte est $\\dfrac{ {{p}} }{ {{q}} }$.\n\nL'urne contient ${{eval:k*p}}$ boules vertes. Combien contient-elle de boules bleues ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..10"
+				},
+				{
+					"name": "p",
+					"expression": "eval:{{if:f==1|1|{{if:f==2|2|{{if:f==3|3|{{if:f==4|3|{{if:f==5|2|{{if:f==6|1|{{if:f==7|3|{{if:f==8|4|{{if:f==9|5|2}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "eval:{{if:f==1|3|{{if:f==2|5|{{if:f==3|7|{{if:f==4|8|{{if:f==5|9|{{if:f==6|4|{{if:f==7|5|{{if:f==8|7|{{if:f==9|8|7}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(q-p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*q}}",
+							"message": "Tu as donné le nombre total de boules : retire les ${{eval:k*p}}$ vertes pour avoir les bleues.",
+							"label": "Nombre total de boules"
+						},
+						{
+							"answer": "{{eval:q-p}}",
+							"message": "La fraction $\\dfrac{ {{p}} }{ {{q}} }$ ne donne pas le nombre de boules : l'urne a ${{eval:k*p}}$ vertes, pas ${{p}}$.",
+							"label": "Fraction lue comme des effectifs"
+						},
+						{
+							"answer": "{{q}}",
+							"message": "${{q}}$ n'est pas le nombre de boules : la fraction $\\dfrac{ {{p}} }{ {{q}} }$ est simplifiée. L'urne a ${{eval:k*p}}$ vertes.",
+							"label": "Dénominateur donné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(\\text{verte})=\\dfrac{\\text{nombre de vertes}}{\\text{nombre de boules}}$, donc $\\dfrac{ {{eval:k*p}} }{\\text{nombre de boules}}=\\dfrac{ {{p}} }{ {{q}} }$.",
+					"${{eval:k*p}} = {{k}} \\times {{p}}$ : le nombre de boules est ${{k}} \\times {{q}} = {{eval:k*q}}$.",
+					"Il y a donc ${{eval:k*q}} - {{eval:k*p}} = \\textcolor{{{color:primary.0}}}{ {{solution}} }$ boules bleues."
+				]
+			},
+			"hint": "Cherche d'abord le nombre total de boules : les ${{eval:k*p}}$ vertes en représentent $\\dfrac{ {{p}} }{ {{q}} }$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Urne de 1 à 20, premier",
+			"variationIndex": 0,
+			"variables": {
+				"j": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{5}"]
+		},
+		{
+			"description": "Urne de 1 à 20, premier : non réduite",
+			"variationIndex": 0,
+			"variables": {
+				"j": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{8}{20}"]
+		},
+		{
+			"description": "Urne de 1 à 20, premier : erreur 1",
+			"variationIndex": 0,
+			"variables": {
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1$ n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"answers": ["\\frac{9}{20}"]
+		},
+		{
+			"description": "Urne de 1 à 20, premier : erreur 2",
+			"variationIndex": 0,
+			"variables": {
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$."
+			},
+			"answers": ["\\frac{7}{20}"]
+		},
+		{
+			"description": "Urne de 1 à 20, premier : erreur 3",
+			"variationIndex": 0,
+			"variables": {
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre impair n'est pas forcément premier : $9 = 3 \\times 3$. Et $2$, pair, est premier."
+			},
+			"answers": ["\\frac{1}{2}"]
+		},
+		{
+			"description": "Urne de 1 à 36, premier",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{11}{36}"]
+		},
+		{
+			"description": "Urne de 1 à 36, premier : erreur 1",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1$ n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"answers": ["\\frac{1}{3}"]
+		},
+		{
+			"description": "Urne de 1 à 36, premier : erreur 2",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$."
+			},
+			"answers": ["\\frac{5}{18}"]
+		},
+		{
+			"description": "Urne de 1 à 36, premier : erreur 3",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre impair n'est pas forcément premier : $9 = 3 \\times 3$. Et $2$, pair, est premier."
+			},
+			"answers": ["\\frac{1}{2}"]
+		},
+		{
+			"description": "Urne de 1 à 25, chiffre 1",
+			"variationIndex": 0,
+			"variables": {
+				"j": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{12}{25}"]
+		},
+		{
+			"description": "Urne de 1 à 25, chiffre 1 : erreur 1",
+			"variationIndex": 0,
+			"variables": {
+				"j": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres dont le chiffre des unités est $1$ : ceux de $10$ à $19$ contiennent aussi le chiffre $1$."
+			},
+			"answers": ["\\frac{3}{25}"]
+		},
+		{
+			"description": "Urne de 1 à 25, chiffre 1 : erreur 2",
+			"variationIndex": 0,
+			"variables": {
+				"j": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié des nombres dont le chiffre des unités est $1$, comme $21$."
+			},
+			"answers": ["\\frac{11}{25}"]
+		},
+		{
+			"description": "Urne de 1 à 25, chiffre 1 : erreur 3",
+			"variationIndex": 0,
+			"variables": {
+				"j": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $11$ deux fois : il contient le chiffre $1$ deux fois, mais c'est une seule boule."
+			},
+			"answers": ["\\frac{13}{25}"]
+		},
+		{
+			"description": "Urne de 1 à 50, chiffre 3",
+			"variationIndex": 0,
+			"variables": {
+				"j": "13"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{25}"]
+		},
+		{
+			"description": "Urne de 1 à 50, chiffre 3 : non réduite",
+			"variationIndex": 0,
+			"variables": {
+				"j": "13"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{14}{50}"]
+		},
+		{
+			"description": "Urne de 1 à 50, chiffre 3 : erreur 1",
+			"variationIndex": 0,
+			"variables": {
+				"j": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres dont le chiffre des unités est $3$ : ceux de $30$ à $39$ contiennent aussi le chiffre $3$."
+			},
+			"answers": ["\\frac{1}{10}"]
+		},
+		{
+			"description": "Urne de 1 à 50, chiffre 3 : erreur 2",
+			"variationIndex": 0,
+			"variables": {
+				"j": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié des nombres dont le chiffre des unités est $3$, comme $23$."
+			},
+			"answers": ["\\frac{11}{50}"]
+		},
+		{
+			"description": "Urne de 1 à 50, chiffre 3 : erreur 3",
+			"variationIndex": 0,
+			"variables": {
+				"j": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $33$ deux fois : il contient le chiffre $3$ deux fois, mais c'est une seule boule."
+			},
+			"answers": ["\\frac{3}{10}"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/7, 12 vertes",
+			"variationIndex": 1,
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/7, 12 vertes : total",
+			"variationIndex": 1,
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de boules : retire les $12$ vertes pour avoir les bleues."
+			},
+			"answers": ["28"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/7, 12 vertes : sans k",
+			"variationIndex": 1,
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fraction $\\dfrac{3}{7}$ ne donne pas le nombre de boules : l'urne a $12$ vertes, pas $3$."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/7, 12 vertes : dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$7$ n'est pas le nombre de boules : la fraction $\\dfrac{3}{7}$ est simplifiée. L'urne a $12$ vertes."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/8, 6 vertes",
+			"variationIndex": 1,
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/8, 6 vertes : total",
+			"variationIndex": 1,
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de boules : retire les $6$ vertes pour avoir les bleues."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/8, 6 vertes : sans k",
+			"variationIndex": 1,
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fraction $\\dfrac{3}{8}$ ne donne pas le nombre de boules : l'urne a $6$ vertes, pas $3$."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Bleues, P(verte) = 3/8, 6 vertes : dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$8$ n'est pas le nombre de boules : la fraction $\\dfrac{3}{8}$ est simplifiée. L'urne a $6$ vertes."
+			},
+			"answers": ["8"]
+		}
+	]
+}

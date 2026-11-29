@@ -23,7 +23,15 @@ import {
 	isNegative as isRationalNegative
 } from '../normal/rational';
 import { extractRational } from '../common/numeric';
-import { number as numberNode, divide, multiply, add, opposite, piConstant } from '../factory';
+import {
+	number as numberNode,
+	divide,
+	multiply,
+	add,
+	subtract,
+	opposite,
+	piConstant
+} from '../factory';
 
 // =============================================================================
 // Types
@@ -148,10 +156,22 @@ export function piMultipleNode(q: Rational): MathNode {
 	return negative ? opposite(body) : body;
 }
 
-/** c + q·π écrit comme le domaine écrit ses bases : `π/4`, `1 + π/2`, `0`. */
+/**
+ * c + q·π écrit comme le solveur écrit ses solutions, le terme positif
+ * d'abord : `π/4`, `1 + π/2`, `1 − π/2`, `π/2 − 1`, `−1 − π/2`, `0`.
+ * Jamais `1 + −π/2`.
+ */
 export function piAffineNode(c: Rational, q: Rational): MathNode {
 	const reduced = reduceRational(q);
-	const piPart = isRationalZero(reduced) ? null : piMultipleNode(reduced);
-	if (piPart === null) return rationalNode(c);
-	return isRationalZero(c) ? piPart : add(rationalNode(c), piPart);
+	if (isRationalZero(reduced)) return rationalNode(c);
+	if (isRationalZero(c)) return piMultipleNode(reduced);
+	const piNegative = isRationalNegative(reduced);
+	const piAbs = piMultipleNode(piNegative ? negRational(reduced) : reduced);
+	if (!isRationalNegative(c)) {
+		return piNegative ? subtract(rationalNode(c), piAbs) : add(rationalNode(c), piAbs);
+	}
+	// c < 0 : π/2 − 1 ; les deux négatifs : −1 − π/2
+	return piNegative
+		? subtract(rationalNode(c), piAbs)
+		: subtract(piAbs, rationalNode(negRational(c)));
 }

@@ -860,12 +860,15 @@ function createLinearPeriodicExclusion(
 		const absA = isRationalNegative(aExact) ? negRational(aExact) : aExact;
 		const period = piMultipleNode(divRational(RATIONAL_ONE, absA));
 		const piPart = isRationalZero(piCoefficient) ? null : piMultipleNode(piCoefficient);
+		// Une partie en π négative se retranche : 1 − π/2, jamais 1 + −π/2
 		const base: MathNode =
 			piPart === null
 				? rationalNode(constantPart)
 				: isRationalZero(constantPart)
 					? piPart
-					: add(rationalNode(constantPart), piPart);
+					: isRationalNegative(piCoefficient)
+						? subtract(rationalNode(constantPart), piMultipleNode(negRational(piCoefficient)))
+						: add(rationalNode(constantPart), piPart);
 		return periodicExclusion(base, period);
 	}
 

@@ -152,16 +152,15 @@ function singleIntervalToLatex(interval: Interval): string {
 
 function periodicToLatex(domain: PeriodicExclusion): string {
 	const multiple = periodMultipleToLatex(domain.period);
-	// Une écriture par point de base, puis les points isolés à part (ADR 0047)
-	const points = domain.basePoints
-		.map((basePoint) =>
-			numericValue(basePoint) === 0 ? multiple : `${valueToLatex(basePoint)}+${multiple}`
-		)
-		.join(' ; ');
-	const families = `\\left\\{${points},\\ k\\in\\mathbb{Z}\\right\\}`;
-	if (domain.isolatedPoints.length === 0) return `\\mathbb{R}\\setminus${families}`;
-	const isolated = sortByValue(domain.isolatedPoints).map(valueToLatex).join(' ; ');
-	return `\\mathbb{R}\\setminus\\left(${families} \\cup \\left\\{${isolated}\\right\\}\\right)`;
+	// Comme le solveur écrit ses solutions (ADR 0047) : les points isolés
+	// d'abord, puis une écriture par point de base, dans le même ensemble :
+	// ℝ ∖ {1 ; π/2 + kπ, k ∈ ℤ}
+	const isolated = sortByValue(domain.isolatedPoints).map(valueToLatex);
+	const families = domain.basePoints.map((basePoint) =>
+		numericValue(basePoint) === 0 ? multiple : `${valueToLatex(basePoint)}+${multiple}`
+	);
+	const points = [...isolated, ...families].join(' \\,;\\, ');
+	return `\\mathbb{R}\\setminus\\left\\{${points},\\ k\\in\\mathbb{Z}\\right\\}`;
 }
 
 /** `k` fois la période : `k`, `2k`, `k\pi`, `2k\pi`, `\frac{k\pi}{2}`, `\frac{k}{2}`. */

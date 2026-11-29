@@ -72,6 +72,7 @@ import {
 	piecewiseCommandRefusal,
 	pendingPiecewiseRefusal
 } from './piecewise-refusals';
+import { piecewiseEquationOf, solvePiecewiseEquation } from './piecewise-solve';
 import {
 	chosenDomainAnswer,
 	citedIntervalDomain,
@@ -431,6 +432,8 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
 	'COMMAND_SYNTAX',
 	// `.domaine sqrt(sin(x))` : le domaine n'a pas pu être établi (#963)
 	'DOMAIN_UNRESOLVED',
+	// `.variations 1/((x−1)cos x)` : valeurs interdites en plusieurs familles (ADR 0047)
+	'VARIATIONS_UNSUPPORTED',
 	// `5[m]+3[s]`, `.convertir kg` après une longueur (phase 0 grandeurs, lot A)
 	'QUANTITY_ERROR',
 	// `.évaluer \frac{x+1}{x-1} en x=1` : « $x = 1$ est une valeur interdite… »
@@ -2089,7 +2092,20 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore,
 	// seuls son ensemble (`.domaine f`) et son tableau de valeurs (`.tabuler f`,
 	// chantier morceaux-etude, PR 1 : la grille calcule chaque image dans son morceau)
-	if (name !== 'domain' && name !== 'tabulate' && space !== -1) {
+	// `.résoudre f(x) = 4` se résout morceau par morceau (PR 2, `piecewise-solve.ts`)
+	const piecewiseEquation =
+		name === 'solve' && space !== -1
+			? piecewiseEquationOf(session.atelier, resolved.slice(space + 1))
+			: null;
+	if (piecewiseEquation?.kind === 'refusal') {
+		return { kind: 'refus', message: piecewiseEquation.message };
+	}
+	if (
+		name !== 'domain' &&
+		name !== 'tabulate' &&
+		piecewiseEquation?.kind !== 'solvable' &&
+		space !== -1
+	) {
 		const piecewise = piecewiseCommandRefusal(
 			session.atelier,
 			known.french,
@@ -2304,6 +2320,22 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 			input,
 			rawArgument
 		);
+	}
+	if (piecewiseEquation?.kind === 'solvable') {
+		const outcome = solvePiecewiseEquation(
+			session.atelier,
+			piecewiseEquation,
+			rawArgument,
+			substitute
+		);
+		if (!outcome.ok) return { kind: 'refus', message: outcome.message };
+		return {
+			kind: 'commande',
+			input,
+			output: outcome.solved.answer,
+			latex: outcome.solved.answer,
+			steps: outcome.solved.steps
+		};
 	}
 	const argument = substitute(rawArgument);
 	if (argument === null) return { kind: 'refus', message: UNREADABLE_COMMAND };
@@ -4046,6 +4078,28 @@ function computeAction(
 	const substituted = expressionOf(atelier, name, { forDerivation: parameters !== null });
 	// Le message vient de l'objet : le panneau et l'action disent la même chose.
 	if (!substituted.ok) return { ok: false, message: substituted.message };
+	// « Résoudre f(x) = 0 » d'une fonction par morceaux : morceau par morceau,
+	// comme `.résoudre f(x) = 0` (PR 2, `piecewise-solve.ts`)
+	if (actionId === 'solve') {
+		const letter = (object?.kind === 'function' ? object.letter : undefined) ?? INTERNAL_LETTER;
+		const equation = piecewiseEquationOf(atelier, `${name}(${letter}) = 0`);
+		if (equation.kind === 'refusal') return { ok: false, message: equation.message };
+		if (equation.kind === 'solvable') {
+			const outcome = solvePiecewiseEquation(
+				atelier,
+				equation,
+				`${name}(${equation.letter}) = 0`,
+				(text) => substituteNames(session, text)
+			);
+			if (!outcome.ok) return { ok: false, message: outcome.message };
+			return {
+				ok: true,
+				output: outcome.solved.answer,
+				latex: outcome.solved.answer,
+				steps: outcome.solved.steps
+			};
+		}
+	}
 	// Q3 (fonctions-par-morceaux) : seule l'image d'une fonction par morceaux se calcule
 	if (actionId !== 'image') {
 		const piecewise = piecewiseCitedIn(atelier, name);

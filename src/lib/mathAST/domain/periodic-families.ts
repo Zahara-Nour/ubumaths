@@ -6,17 +6,27 @@
  * brique `periodic-points` (ADR 0047), en EXACT seulement : le domaine refuse
  * ce qui ne se lit pas `c + q·π`.
  *
- * Étape 1 de l'ADR 0047 : la forme de `PeriodicExclusion` admet plusieurs bases
- * et des points isolés, mais ces fonctions ne rendent encore qu'UNE famille
- * sans point isolé (kπ et π/2 + kπ → kπ/2), sinon `null`, comme avant.
+ * Étape 2 de l'ADR 0047 : ces fonctions rendent plusieurs bases sur une
+ * période commune et des points isolés (`{−π/4 ; 0 ; π/4} + kπ`, `{1}` à côté
+ * de `π/2 + kπ`), écrits selon la règle commune (celle du solveur).
  */
 
 import type { MathNode } from '../types';
+import { findNodes } from '../transforms';
 import type { Rational } from '../normal/types';
 import type { PeriodicExclusion } from './types';
-import { subRational, mulRational, divRational, floorRational } from '../normal/rational';
-import { periodicExclusion } from './factory';
 import {
+	subRational,
+	mulRational,
+	divRational,
+	ceilRational,
+	isZero as isRationalZero,
+	rationalToNumber
+} from '../normal/rational';
+import { periodicExclusionPoints } from './factory';
+import { isIntegerRatio, sameRational } from '../periodic-points/exact';
+import {
+	type PiAffine,
 	type PeriodicPoints,
 	commonPeriodicPoints as commonPoints,
 	nodeKit,
@@ -27,6 +37,19 @@ import {
 	piPeriodParts,
 	unionPeriodicPoints
 } from '../periodic-points';
+
+/** 1/2, pour ramener une base dans ]−p/2 ; p/2]. */
+const HALF: Rational = { n: 1n, d: 2n };
+
+/**
+ * Un nombre à plus de six décimales : une valeur approchée. Le même critère
+ * que `hasApproximateValue` (`pedagogical-domain/dispatch.ts`).
+ */
+const APPROXIMATE_NUMBER = /\.\d{7,}/;
+
+function hasApproximateNumber(node: MathNode): boolean {
+	return findNodes(node, (n) => n.type === 'number' && APPROXIMATE_NUMBER.test(n.value)).length > 0;
+}
 
 /** Une seule famille `basePoint + k·period`, sans point isolé. */
 export interface SinglePeriodicFamily {
@@ -43,11 +66,6 @@ export interface SinglePeriodicFamily {
 export function singlePeriodicFamily(pe: PeriodicExclusion): SinglePeriodicFamily | null {
 	if (pe.basePoints.length !== 1 || pe.isolatedPoints.length > 0) return null;
 	return { basePoint: pe.basePoints[0], period: pe.period };
-}
-
-function sameNodeNumber(x: MathNode, y: MathNode): boolean {
-	const [vx, vy] = [nodeNumber(x), nodeNumber(y)];
-	return vx !== null && vy !== null && Math.abs(vx - vy) < 1e-12;
 }
 
 /**
@@ -80,41 +98,101 @@ function toPoints(pe: PeriodicExclusion): PeriodicPoints<MathNode> | null {
 	};
 }
 
-/** `r mod p` dans [0 ; p[ (p > 0). */
-function modRational(r: Rational, p: Rational): Rational {
-	const k = floorRational(divRational(r, p));
-	return subRational(r, mulRational(p, { n: k, d: 1n }));
-}
-
-/**
- * Un résultat de la brique écrit comme l'écrivait le domaine : UNE famille,
- * base c + qπ avec q ramené dans [0 ; p[, période p·π ; ou l'une des deux
- * familles d'origine, inchangée, quand elle décrit le même ensemble. `null`
- * pour plusieurs bases ou des points isolés (pas encore rendus, étape 2).
- */
-function asSingleExclusion(
-	points: PeriodicPoints<MathNode>,
-	a: PeriodicExclusion,
-	b: PeriodicExclusion
-): PeriodicExclusion | null {
-	if (points.bases.length !== 1 || points.period === null || points.isolated.length > 0) {
-		return null;
+/** Les bases d'une exclusion, lues `c + q·π`, et sa période `p·π` ; `null` hors du calcul exact. */
+function exactFamily(
+	bases: readonly MathNode[],
+	period: MathNode
+): { bases: PiAffine[]; p: Rational } | null {
+	const p = piPeriodParts(period);
+	if (p === null) return null;
+	const parts: PiAffine[] = [];
+	for (const base of bases) {
+		const exact = piAffineParts(base);
+		if (exact === null) return null;
+		parts.push(exact);
 	}
-	const base = piAffineParts(points.bases[0]);
-	const p = piPeriodParts(points.period.node);
-	if (base === null || p === null) return null;
-	const family = periodicExclusion(piAffineNode(base.c, modRational(base.q, p)), piMultipleNode(p));
-	// Le même ensemble qu'une des deux : son écriture d'origine, inchangée
-	if (samePeriodicFamily(family, a) && sameNodeNumber(family.period, a.period)) return a;
-	if (samePeriodicFamily(family, b) && sameNodeNumber(family.period, b.period)) return b;
-	return family;
+	return { bases: parts, p };
+}
+
+/** Deux familles exactes qui décrivent le même ensemble (même période, mêmes bases modulo la période). */
+function sameExactFamily(
+	x: { bases: PiAffine[]; p: Rational },
+	y: { bases: PiAffine[]; p: Rational }
+): boolean {
+	if (!sameRational(x.p, y.p) || x.bases.length !== y.bases.length) return false;
+	const congruent = (u: PiAffine, v: PiAffine) =>
+		sameRational(u.c, v.c) && isIntegerRatio(subRational(u.q, v.q), x.p);
+	return (
+		x.bases.every((u) => y.bases.some((v) => congruent(u, v))) &&
+		y.bases.every((v) => x.bases.some((u) => congruent(u, v)))
+	);
 }
 
 /**
- * La réunion des deux familles (les x interdits par l'une OU l'autre), quand
- * elle forme encore une seule famille : kπ et π/2 + kπ → kπ/2 ; π/4 + kπ/2 et
- * kπ ne se rangent pas en une famille (`null`). Calcul exact par la brique.
- * Rend l'une des deux familles d'origine, inchangée, quand elle suffit.
+ * La base `c + q·π` ramenée, modulo `p·π`, au plus près de 0 (la positive à
+ * égalité) : 3π/4 + kπ → −π/4 + kπ ; −1 + kπ/2 → π/2 − 1 + kπ/2.
+ */
+function closestToZero(base: PiAffine, p: Rational): PiAffine {
+	let k: bigint;
+	if (isRationalZero(base.c)) {
+		// Exact : q − k·p dans ]−p/2 ; p/2]
+		k = ceilRational(subRational(divRational(base.q, p), HALF));
+	} else {
+		// c ≠ 0 rationnel, π irrationnel : jamais d'égalité, l'arrondi suffit
+		const value = rationalToNumber(base.c) + rationalToNumber(base.q) * Math.PI;
+		k = BigInt(Math.round(value / (rationalToNumber(p) * Math.PI)));
+	}
+	return { c: base.c, q: subRational(base.q, mulRational(p, { n: k, d: 1n })) };
+}
+
+function piAffineValue(x: PiAffine): number {
+	return rationalToNumber(x.c) + rationalToNumber(x.q) * Math.PI;
+}
+
+/**
+ * Un résultat de la brique écrit en exclusion du domaine, `null` sans
+ * famille (des points isolés seuls) ou hors du calcul exact.
+ *
+ * - les familles décrivent le même ensemble que celles d'une exclusion
+ *   d'origine : ses bases et sa période gardent leur écriture (une seule
+ *   fonction, `tan(x + 1)` : −1 + π/2 + kπ) ; rien d'ajouté : elle-même ;
+ * - sinon, règle commune de l'ADR 0047 (celle du solveur) : période la plus
+ *   courte, chaque base au plus près de 0, en ordre croissant,
+ *   `{−π/4 ; 0 ; π/4} + kπ`, `π/2 − 1 + kπ/2` ;
+ * - les points isolés (hors des familles, distincts) en ordre croissant,
+ *   écrits comme l'appelant.
+ */
+function asExclusion(
+	points: PeriodicPoints<MathNode>,
+	originals: readonly PeriodicExclusion[]
+): PeriodicExclusion | null {
+	if (points.bases.length === 0 || points.period === null) return null;
+	const family = exactFamily(points.bases, points.period.node);
+	if (family === null) return null;
+	const isolated = points.isolated;
+
+	for (const original of originals) {
+		const own = exactFamily(original.basePoints, original.period);
+		if (own === null || !sameExactFamily(own, family)) continue;
+		if (isolated.length === 0 && original.isolatedPoints.length === 0) return original;
+		return periodicExclusionPoints(original.basePoints, original.period, isolated);
+	}
+
+	const bases = family.bases
+		.map((base) => closestToZero(base, family.p))
+		.sort((x, y) => piAffineValue(x) - piAffineValue(y))
+		.map((base) => piAffineNode(base.c, base.q));
+	const [head, ...tail] = bases;
+	if (head === undefined) return null;
+	return periodicExclusionPoints([head, ...tail], piMultipleNode(family.p), isolated);
+}
+
+/**
+ * La réunion des deux exclusions (les x interdits par l'une OU l'autre) :
+ * kπ et π/2 + kπ → kπ/2 ; kπ et π/4 + kπ/2 → {−π/4 ; 0 ; π/4} + kπ ; leurs
+ * points isolés, sauf ceux déjà dans la famille. `null` hors du calcul exact,
+ * pour des périodes sans commune mesure ou plus de 512 points.
+ * Rend l'une des deux exclusions d'origine, inchangée, quand elle suffit.
  */
 export function mergePeriodicFamilies(
 	a: PeriodicExclusion,
@@ -124,7 +202,25 @@ export function mergePeriodicFamilies(
 	const [pa, pb] = [toPoints(a), toPoints(b)];
 	if (pa === null || pb === null) return null;
 	const merged = unionPeriodicPoints([pa, pb], nodeKit);
-	return merged === null ? null : asSingleExclusion(merged, a, b);
+	return merged === null ? null : asExclusion(merged, [a, b]);
+}
+
+/**
+ * L'exclusion privée en plus des `points` (1/((x − 1) cos x), tan x + 1/(x − 3)) :
+ * ils deviennent des points isolés, sauf ceux déjà dans la famille
+ * ((x − π) sin x : π est un kπ). `null` hors du calcul exact (x − √2, valeur approchée).
+ */
+export function excludeIsolatedPoints(
+	pe: PeriodicExclusion,
+	points: readonly MathNode[]
+): PeriodicExclusion | null {
+	// Une valeur approchée (racine numérique, 1,2599210498948732) n'est pas un
+	// rationnel exact : refus, plutôt que seize décimales dans la réponse
+	if (points.some(hasApproximateNumber)) return null;
+	const own = toPoints(pe);
+	if (own === null) return null;
+	const merged = unionPeriodicPoints([own, { bases: [], period: null, isolated: points }], nodeKit);
+	return merged === null ? null : asExclusion(merged, [pe]);
 }
 
 /**
@@ -144,8 +240,9 @@ function shiftsAllDiffer(a: PeriodicExclusion, b: PeriodicExclusion): boolean {
 
 /**
  * Les points communs aux deux familles : `'none'` quand il n'y en a aucun
- * (kπ et π/2 + kπ), la famille commune sinon (kπ et kπ/2 → kπ), `null` hors du
- * calcul exact ou quand le résultat n'est pas une seule famille.
+ * (kπ et π/2 + kπ), les points communs sinon (kπ et kπ/2 → kπ), `null` hors du
+ * calcul exact ou quand il ne reste que des points isolés (pas de famille :
+ * l'appelant garde son repli).
  */
 export function commonPeriodicPoints(
 	a: PeriodicExclusion,
@@ -158,5 +255,5 @@ export function commonPeriodicPoints(
 	const common = commonPoints(pa, pb, nodeKit);
 	if (common === null) return null;
 	if (common.bases.length === 0 && common.isolated.length === 0) return 'none';
-	return asSingleExclusion(common, a, b);
+	return asExclusion(common, [a, b]);
 }
