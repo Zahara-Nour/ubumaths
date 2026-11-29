@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .intégrer mergée (#3394), hypothèses (H) à faire
+status: .intégrer mergée (#3394), hypothèses (H) — étude et phase 0 à valider
 ---
 
 ## Reprendre ici
@@ -11,8 +11,9 @@ _Mis à jour le 2026-11-29, après #3394._
 - **État** : #3360, #3364, #3380 et #3394 mergées. #3394 : le registre écrit la réponse de
   `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
   `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
-- **Prochaine action** : hypothèses (H) : phase 0 d'abord. Nouveau worktree depuis `origin/main`.
-- **En attente de David** : rien. Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
+- **Prochaine action** : hypothèses (H) : étude et phase 0 écrites (§ Étape H — étude et phase 0),
+  Q-H1 à Q-H4 posées à David ; puis page à cocher du corpus, puis worktree depuis `origin/main`.
+- **En attente de David** : Q-H1 à Q-H4 (§ Étape H — étude et phase 0). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
 à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
   `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
@@ -1189,3 +1190,85 @@ N2 oui (le registre prend l'écriture de l'Atelier). Garde R5 écrite d'abord,
   `cos(20°)x²/2` contre réponse `½x²cos(20°)` (ordre, comme sans degrés).
 - **Tests** : garde `integrer-registre.test.ts` (261 lignes + valeurs attendues + Atelier rempli),
   `integrate-valeurs-liees.test.ts`, corpus `integrer-11` à `17` et `taylor-07`, `test:verifs`.
+
+## Étape H — étude et phase 0 (2026-11-29, À VALIDER par David)
+
+Étude demandée le 2026-11-01 (§ Étape H), faite avant tout code. Lu : `atelier/hypotheses.ts`,
+`atelier/domain-guard.ts`, `atelier/simplify-steps.ts`, `calcul.ts` (`runInput`, `hypothesisOf`,
+`withHypotheses`, `withDomainMode`, `literalKeepingDomain`, branche `simplify`),
+`cli/commands/simplify.command.ts`, `cli/types.ts`.
+
+### La chaîne de l'Atelier aujourd'hui
+
+1. **Couper** (`hypothesisOf` → `splitHypotheses`) : seulement sur une ligne tapée, pour une
+   expression nue sans `=`, `.simplifier`, `.factoriser`, `.développer`. `.résoudre` a son propre
+   `dans`.
+2. **Lire** (`readHypotheses`) : `avec` → une condition par lettre (`parseStudentDomain`), `dans` →
+   un ensemble pour une seule lettre. Trois refus écrits (rien après le mot, `et` + `ou` mêlés,
+   `dans` à plusieurs lettres) plus « ne se lit pas ».
+3. **Calculer la ligne SANS l'hypothèse** : la réponse qui garde le domaine, et à côté « la
+   simplification du bouton » (`DomainFacts` : réponse, conditions, `narrows`). Quatre fabriques,
+   toutes dans `domain-guard.ts` : `engineAlternative` (moteur pédagogique, `simplifySteps`),
+   `guardedAnswer` (repli), `tidyFurther` / `tidyAlternative` (expression nue, développer,
+   factoriser).
+4. **Trancher** (`withHypotheses`) : `meetsDomain` (l'expression existe-t-elle sous l'hypothèse),
+   `guarantees` (chaque condition du bouton est-elle garantie) → la réponse du bouton sur la ligne,
+   ou l'écriture gardée et une note.
+5. **Réglage** (`withDomainMode`) : sans hypothèse, « garder l'écriture » ajoute la note « On peut
+   simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » » ; l'autre mode bascule ligne et bouton.
+
+### Ce qui descend, ce qui reste (proposition)
+
+- **Réponse brute → registre** : couper et lire (2 fonctions, leurs refus) ; trancher
+  (`guarantees`, `meetsDomain`) ; le calcul de la simplification sous condition (réponse +
+  conditions, sans étapes rendues) ; les trois notes de l'étape 4 (« ne garantit pas … », « jamais
+  définie », « ne change rien ici »). `hypotheses.ts` et le calcul de `domain-guard.ts`
+  n'importent QUE `mathAST` (vérifié) : rien de l'Atelier à démêler.
+- **Présentation → Atelier** : le bouton (« Simplifier pour … », « Sans simplifier »), les étapes
+  et leur résumé, le réglage et sa bascule, l'écho de la saisie avec l'hypothèse, la phrase
+  « pour simplifier, écris « .simplifier … » » (elle cite une commande de l'Atelier).
+- **Ce qui manque au registre** : `CommandResult` n'a pas de champ pour une note à côté de la
+  réponse, ni pour « la réponse sous condition et ses conditions » (dont l'Atelier ferait son
+  bouton au lieu de recalculer).
+- **`.factoriser` / `.développer`** ne sont pas au registre (étape 3, Q1) : ils continuent
+  d'appeler le module partagé depuis l'Atelier jusque-là.
+
+### Sonde (vitest jetable, `produceRegistre` / `produceAtelier`, 26 lignes, supprimée)
+
+- **Registre, faux sans refus** : `avec` est lu comme les lettres a, v, e, c. `x/x avec x ≠ 0` →
+  `e·a·c·v·x²/x ≠ 0` ; `.simplifier ln(x^2) avec x > 0` → `e·a·c·v·x·ln(x²) > 0`. `dans ]0;+∞[` →
+  refus « « ] » inattendu ici ».
+- **Atelier, conforme** : `x/x avec x ≠ 0` → 1 · `x/x avec x > 0` → 1 ·
+  `.simplifier (x^2-1)/(x+1) avec x ≠ -1` → x − 1 · `.simplifier ln(x^2) avec x > 0` (et `x > 1`) →
+  2 ln(x) · `.simplifier ln(x)-ln(x) dans ]0;+∞[` → 0 · `x/x+y/y avec x > 0 et y ≠ 0` → 2 ·
+  `.simplifier e^(ln(x)) avec x > 0` → x · `.simplifier x/x avec x > -1` → x/x + « x > -1 ne
+  garantit pas x ≠ 0 : la ligne garde l'écriture. » · `.simplifier 2x+3x avec x > 0` → 5x + « ne
+  change rien ici. » · `x/x + sqrt(-x) avec x > 0` → gardé + « jamais définie ».
+- **Atelier, trouvé** :
+  1. `.simplifier x/x avec` (rien après) → `e·a·c·v·x/x` : le motif exige une espace après le mot,
+     le refus « Il manque ce qui suit « avec ». » n'est jamais atteint.
+  2. `.dériver ln(x^2) avec x > 0` → refus générique « Je n'ai pas su lire cette expression ».
+  3. `.simplifier sqrt(x^2) avec x ≥ 0` → `|x|` + « ne change rien ici » (l'hypothèse ne sert pas à
+     ôter la valeur absolue) ; pareil `abs(x) avec x > 0`.
+
+### Phase 0 — comportements proposés
+
+- **H1 (nominal)** Le registre rend pour ces lignes la réponse de l'Atelier d'aujourd'hui (liste
+  « conforme » ci-dessus) ; l'Atelier appelle le registre et n'ajoute que bouton, étapes, réglage.
+- **H2 (limite)** Hypothèse qui ne suffit pas, inutile, ou expression jamais définie : écriture
+  gardée + la note, rendue par le registre.
+- **H3 (erreur)** Les refus de lecture viennent du registre, mêmes messages ; `avec` / `dans`
+  sans rien après → « Il manque ce qui suit « avec ». » (trouvé 1 corrigé).
+- **H4** Le registre reçoit le point décimal (`avec x ≠ 0.5`), l'Atelier traduit la virgule
+  (règle R-point).
+
+### Questions à David
+
+- **Q-H1** La phrase « On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » » (ligne
+  SANS hypothèse) : dite par le registre (donc aussi par la calculatrice) ou par l'Atelier seul ?
+- **Q-H2** `.dériver ln(x^2) avec x > 0` : garder le refus générique, ou dire « « avec » se lit
+  après une expression, `.simplifier`, `.factoriser`, `.développer` » ?
+- **Q-H3** `.simplifier sqrt(x^2) avec x ≥ 0` → `|x|` aujourd'hui : laisser (registre des écarts)
+  ou viser `x` dans ce chantier ?
+- **Q-H4** Le module partagé : `src/lib/mathAST/hypotheses/` (lecture + décision), le calcul sous
+  condition à côté de `pedagogical-simplify/keep-domain.ts` ?
