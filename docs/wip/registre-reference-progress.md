@@ -1,23 +1,22 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .stats / .linreg au point mergée (#3380), .intégrer à faire
+status: .intégrer mergée (#3394), hypothèses (H) à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR `.intégrer` ouverte (branche `feat/registre-reference-integrer`)._
+_Mis à jour le 2026-11-29, après #3394._
 
-- **État** : #3360, #3364, #3380 mergées. PR `.intégrer` écrite, relue (`code-reviewer` Opus),
-  vue à l'écran (`e2e/verifs/atelier-integrer-registre.spec.ts`) : le registre écrit la réponse de
+- **État** : #3360, #3364, #3380 et #3394 mergées. #3394 : le registre écrit la réponse de
   `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
-  `ln|x|`, degrés) ; l'Atelier montre `result.answer` ; étapes en degrés.
-- **Prochaine action** : si la PR n'est pas mergée, `pnpm pr:merger <n>` ; puis hypothèses (H).
+  `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
+- **Prochaine action** : hypothèses (H) : phase 0 d'abord. Nouveau worktree depuis `origin/main`.
 - **En attente de David** : confirmer le refus de `.intégrer sin(x°) de 0 à 90°` (« x est déjà
   compté en degrés : écris la borne sans ° ») plutôt qu'une réponse `180/π` ; deux réponses hors
   liste : `cos(x) de 0° à 180°` → `0`, `sin(20°) de 0 à 1` → `sin(20°)`.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
-  (#3380) → `.intégrer` (cette PR) → hypothèses (H) → Q1 (3) → `pnpm math` (4).
+  (#3380) → `.intégrer` (#3394) → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** (§ Réponses de David) : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 ; refus gardé
   pour `dans` + paramètre ; V141, V142 au registre des écarts ; `unitChoice: 'school'` ; Q9 ; A-D
   du lot 2 ; `plafond-02` → 1000 ; Q24 ; `signes-06` ; `.résoudre` : S partout — NE PAS reposer.
@@ -25,8 +24,7 @@ _Mis à jour le 2026-11-29, PR `.intégrer` ouverte (branche `feat/registre-refe
   un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` et juge « valeur » `cos(π/9)`
   face à `cos(20°)` ; ne pas toucher `exactValueToShow` ni `readExactValue` ; sonder par
   `execute` / `executeTyped` / `runInput` (test vitest jetable), jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-integrer` /
-  `feat/registre-reference-integrer` (serveur de dev 5176 à arrêter après le merge).
+- **Worktree / branche** : aucun (retirés après #3394) ; à créer pour les hypothèses (H).
 
 ---
 
