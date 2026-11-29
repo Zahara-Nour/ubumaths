@@ -73,3 +73,14 @@ describe('racines : même extraction de carré que tidy', () => {
 		expect(toLatex(reduceRadicalsAST(ast))).toBe(toLatex(expected));
 	});
 });
+
+describe('éditeur : défaut d’une règle détachée', () => {
+	it('numberFirst dit qu’il suit products', async () => {
+		const { constraintModeOptions, CONSTRAINT_LABELS } =
+			await import('../../../questions/constraint-constants');
+		expect(constraintModeOptions('numberFirst')[0].label).toBe(
+			`Défaut (comme ${CONSTRAINT_LABELS.products})`
+		);
+		expect(constraintModeOptions('products')[0].label).toBe('Défaut (warn)');
+	});
+});

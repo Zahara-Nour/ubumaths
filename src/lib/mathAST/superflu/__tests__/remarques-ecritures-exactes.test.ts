@@ -156,3 +156,21 @@ describe('cas relevés sur les specs des modèles', () => {
 		expect(remarks('\\frac{9\\times6}{5\\times5}')).not.toContain('reducedFractions');
 	});
 });
+
+describe('restes de la revue (2026-11-29)', () => {
+	it('(−3 × √2)/2 : la remarque du ×, comme (3 × √2)/2', () => {
+		expect(remarks('\\frac{-3\\times\\sqrt{2}}{2}')).not.toContain('reducedFractions');
+		expect(remarks('\\frac{-3\\times\\sqrt{2}}{2}')).toContain('products');
+		expect(remarks('\\frac{-5}{2\\sqrt{x}}')).toEqual(['reducedFractions']);
+	});
+
+	it('2√3 × 5, 2x × 3 : un calcul à faire, pas « écris le nombre devant »', () => {
+		expect(remarks('2\\sqrt{3}\\times5')).not.toContain('numberFirst');
+		expect(remarks('2x\\times3')).not.toContain('numberFirst');
+	});
+
+	it('½√3 s’écrit comme √3/2 (√ d’un nombre rangée comme une lettre) : aucune remarque', () => {
+		expect(remarks('\\frac{1}{2}\\sqrt{3}')).toEqual([]);
+		expect(remarks('\\frac{-\\sqrt{3}}{2}')).toEqual([]);
+	});
+});

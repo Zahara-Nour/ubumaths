@@ -177,12 +177,12 @@ export function reduceFractionsAST(ast: MathNode): MathNode {
 		if (numCoef !== null && denCoef !== null && !isZero(denCoef)) {
 			// Rien à réduire ((−3√2)/2, (3 × √2)/2) : la fraction n'est pas récrite, sinon
 			// la moindre différence d'écriture passerait pour une fraction à simplifier
-			if (
-				isIrreducibleQuotient(
-					numericProductValue(node.numerator) ?? numCoef,
-					numericProductValue(node.denominator) ?? denCoef
-				)
-			) {
+			// Le signe d'un numérateur littéral (`\\frac{-3\\times\\sqrt{2}}{2}`) ne compte pas :
+			// la notation des monômes ne le sort pas d'un produit explicite. Un numérateur
+			// nombre seul (`\\frac{-5}{2\\sqrt{x}}`) garde son jugement d'avant.
+			const numValue = numericProductValue(node.numerator) ?? numCoef;
+			const numForCheck = isPureNumber(node.numerator) ? numValue : absRational(numValue);
+			if (isIrreducibleQuotient(numForCheck, numericProductValue(node.denominator) ?? denCoef)) {
 				return node;
 			}
 			const reduced = divRational(numCoef, denCoef);
@@ -517,6 +517,9 @@ export function numberFirstAST(ast: MathNode): MathNode {
 	return mapNode(ast, (node) => {
 		if (node.type !== 'multiplication' || node.displayStyle === 'implicit') return node;
 		if (!isPureNumber(node.right) || !hasLetterOrRoot(node.left)) return node;
+		// `2\\sqrt{3} \\times 5`, `2x \\times 3` : un calcul à faire (10√3, 6x), pas un nombre à
+		// mettre devant ; `products` le juge comme avant
+		if (node.left.type === 'multiplication' && isPureNumber(node.left.left)) return node;
 		// `\\frac{x}{2} \\times 3` → `3 \\times \\frac{x}{2}` : collé, ce serait un nombre mixte
 		const keepsCross = digitsWouldTouch(node.right, node.left) || startsWithFraction(node.left);
 		const style = keepsCross ? 'cross' : 'implicit';
