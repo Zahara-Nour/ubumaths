@@ -484,6 +484,13 @@ function isFuzzyTextMatch(userAnswer: string, expected: string): boolean {
 	return levenshteinDistance(normalizedUser, normalizedExpected) <= 1;
 }
 
+/** Case texte : l'attendu ou l'une des autres réponses justes (`alsoAccepted`, outil 101) */
+function isTextBlankMatch(userAnswer: string, blank: InstanceBlank): boolean {
+	return [blank.expectedAnswer, ...(blank.alsoAccepted ?? [])].some((expected) =>
+		isFuzzyTextMatch(userAnswer, expected)
+	);
+}
+
 // ============================================================================
 // MAIN VALIDATION FUNCTION
 // ============================================================================
@@ -994,7 +1001,7 @@ function validateBlankValue(
 
 	// Inferred mode
 	if (blank.type === 'text') {
-		return isFuzzyTextMatch(userAnswer, blank.expectedAnswer);
+		return isTextBlankMatch(userAnswer, blank);
 	}
 
 	if (blank.unit?.expected) {
@@ -1849,7 +1856,7 @@ function judgeSingleBlank(
 		// Plusieurs bonnes réponses : les règles, déjà passées, suffisent.
 		isCorrect = true;
 	} else if (blank.type === 'text') {
-		isCorrect = isFuzzyTextMatch(userAnswer, blank.expectedAnswer);
+		isCorrect = isTextBlankMatch(userAnswer, blank);
 	} else if (blank.unit?.expected) {
 		const result = validateQuantityAnswer(
 			userAnswer,

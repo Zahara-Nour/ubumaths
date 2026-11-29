@@ -1845,6 +1845,31 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 					});
 				}
 				if (templateBlank.neverChoice === true) resolved.neverChoice = true;
+				// Autres réponses justes (outil 101) : case texte tapée seulement, ni geste ni bloc
+				if ((templateBlank.alsoAccepted?.length ?? 0) > 0) {
+					if (resolved.type !== 'text' || blockAnswer !== undefined) {
+						throw new Error(
+							`Case ${i + 1} : les autres réponses justes (alsoAccepted) ne vont que dans une case texte tapée`
+						);
+					}
+					const alsoAccepted = (templateBlank.alsoAccepted ?? [])
+						.map((entry) => {
+							const raw = resolveVariableConditionals(entry, resolvedVariables, { strict: true });
+							return (
+								raw.includes('{{') ? resolveExpression(raw, resolvedVariables, random) : raw
+							).trim();
+						})
+						.filter((entry) => entry !== '');
+					const sameAsExpected = alsoAccepted.find(
+						(entry) => entry.toLowerCase() === expectedAnswer.trim().toLowerCase()
+					);
+					if (sameAsExpected !== undefined) {
+						throw new Error(
+							`Case ${i + 1} : « ${sameAsExpected} » répète la réponse attendue (alsoAccepted)`
+						);
+					}
+					if (alsoAccepted.length > 0) resolved.alsoAccepted = alsoAccepted;
+				}
 				return resolved;
 			});
 			// Erreur prévue sur une case sortie plus tôt (choix, figure, tableau de signes)

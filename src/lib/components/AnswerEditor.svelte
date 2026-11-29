@@ -110,6 +110,15 @@
 		blanks = blanks.filter((_, i) => i !== index);
 	}
 
+	// Case texte : « pavé ; pavé droit » → ['pavé', 'pavé droit'] ; rien d'écrit → champ retiré
+	function parseAlsoAccepted(text: string): string[] | undefined {
+		const entries = text
+			.split(';')
+			.map((entry) => entry.trim())
+			.filter((entry) => entry !== '');
+		return entries.length > 0 ? entries : undefined;
+	}
+
 	// Rang d'une case choix parmi les blocs choix de l'énoncé
 	function choiceOrdinal(caseIndex: number): number {
 		return caseKinds.slice(0, caseIndex).filter((kind) => kind === 'choice').length;
@@ -205,6 +214,19 @@
 										bind:value={blank.expectedAnswer}
 										class="font-mono"
 									/>
+									{#if caseKinds[index] === 'text'}
+										<Label for="blank-also-{index}" class="text-xs text-muted-foreground">
+											Autres réponses justes, séparées par « ; » (ex. : pavé ; parallélépipède)
+										</Label>
+										<Input
+											id="blank-also-{index}"
+											data-testid="autres-reponses-justes"
+											value={(blank.alsoAccepted ?? []).join(' ; ')}
+											onchange={(event) =>
+												(blank.alsoAccepted = parseAlsoAccepted(event.currentTarget.value))}
+											class="font-mono"
+										/>
+									{/if}
 									<ExpectedErrorsEditor
 										bind:errors={blank.expectedErrors}
 										bind:neverChoice={blank.neverChoice}
