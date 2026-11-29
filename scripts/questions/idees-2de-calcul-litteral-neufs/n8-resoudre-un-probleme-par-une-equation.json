@@ -1,4 +1,5 @@
 {
+	"id": "c178b28c-7de4-436e-a3b3-0b8021cf19d9",
 	"title": "Résoudre un problème par une équation",
 	"description": "Mettre en équation et résoudre jusqu'au nombre : deux salles de sport aux tarifs égaux (au bout de combien de séances ?), carré dont le côté augmente et l'aire aussi ((x + a)² − x² = A), longueur d'un rectangle de périmètre donné (pièges : réponse à une autre question, (x + a)² = x² + a², périmètre compté à moitié, abonnements additionnés)",
 	"grades": ["2"],

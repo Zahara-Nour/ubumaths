@@ -1,4 +1,5 @@
 {
+	"id": "206a24c4-d39e-4257-9569-b3423527178b",
 	"title": "Trouver l'erreur dans une résolution",
 	"description": "Une résolution d'équation du premier degré en cinq étapes contient une erreur : choisir l'étape fausse, puis donner la bonne solution S = { … } (ax + b = cx + d : signe gardé, a + c au lieu de a − c, division par le mauvais nombre, signe perdu ; k(ux + v) = wx + z : distribution oubliée, signe gardé, somme au lieu de différence, division par le mauvais nombre ; pièges : désigner la ligne qui suit l'erreur, donner la solution de la résolution fausse)",
 	"grades": ["2"],

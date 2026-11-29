@@ -1,4 +1,5 @@
 {
+	"id": "2a98fb0b-f1c1-4d5f-923d-90a59e953924",
 	"title": "Position relative de deux droites",
 	"description": "Position de la droite C_f par rapport à C_g (f et g affines) par le calcul de f(x) > g(x) (strictement au-dessus) ou f(x) ⩽ g(x) (en dessous ou sur) : réponse en intervalle (pièges : sens non changé en divisant par un nombre négatif, borne incluse ou exclue à tort, signe de la borne)",
 	"grades": ["2"],

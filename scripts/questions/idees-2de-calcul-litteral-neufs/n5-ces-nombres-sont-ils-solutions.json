@@ -1,4 +1,5 @@
 {
+	"id": "7560468d-36cf-44bc-83b0-925ef8153a26",
 	"title": "Ces nombres sont-ils solutions ?",
 	"description": "Cocher, parmi quatre nombres, ceux qui sont solutions : équation du second degré mise sous la forme ax² + bx + c = dx + k (deux solutions), inéquation stricte ax² + bx + c < d dont un des nombres donne l'égalité (pièges : ne tester qu'un membre, compter l'égalité comme solution, carré d'un nombre négatif)",
 	"grades": ["2"],
