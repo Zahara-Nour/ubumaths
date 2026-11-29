@@ -111,8 +111,15 @@ vérification** (aucune ne juge une somme de longueurs) et son écriture.
    reporter) ni compas libre.
 5. **Papier** : papier uni seulement (recommandé : sur quadrillage, on compterait les carreaux).
 
+### 2 bis. Décisions (2026-11-29)
+
+David : « je te suis » sur les 5 questions : longueur totale seulement (B construit, AB = la somme) ; l'élève
+trace [AB] ; écriture `verifier: segment AB = DE + EF + FD sur [Ax)`, sans raccourci `perimetre` ; outils
+Report · Segment ; papier uni seulement.
+
 ## Journal
 
+- 2026-11-29 : phase 0 de l'outil 83 validée (« je te suis »).
 - 2026-11-29 : branche `feat/outil-compas-arcs-83` ; outil 83 vérifié manquant ; phase 0 écrite (§ 2).
 - 2026-11-29 : 84 passé au § 4 « Livré », lot `demi-droite` débloqué (958f882c8f) ; brouillon
   `zz-exemple-arc.test.ts` supprimé (accord de David).
