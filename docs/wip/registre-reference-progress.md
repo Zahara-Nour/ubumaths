@@ -11,14 +11,10 @@ _Mis à jour le 2026-11-29, après #3350, l'ADR 0046 et l'inventaire de la front
 - **État** : #3350 mergée. Faits : 0, 1, 1 bis, 2a, 2b, 2c. Frontière point / virgule validée par
   David le 2026-11-29, écrite dans l'ADR 0046 et `CONTEXT.md`. Inventaire et phase 0 écrits
   (§ Frontière de la virgule — inventaire et phase 0, en fin de journal). **Aucun code.**
-- **Prochaine action** : attendre les réponses à Q-F1, Q-F2, Q-F3 et la validation des
-  comportements ; puis tests rouges, la porte (à partir de `readTypedLine`,
-  `cli/core/typed-line.ts`), retrait des traductions des commandes et de l'Atelier.
-- **En attente de David** : Q-F1 (le « ; » des commandes reste ?), Q-F2 (objets de l'Atelier hors
-  registre : même fichier de traduction ?), Q-F3 (`pnpm math` à son tour ?). Pour `.intégrer`
-  (APRÈS la frontière) : Q-a à Q-e de sa phase 0, sans réponse — les reposer. Aussi sans réponse :
-  porter `sqrt(x+a)=1` et `x-x=a` → `S = ∅` au registre des écarts ? et refus plutôt que réponse
-  sous condition pour `dans` + paramètre (choisi sans lui, dit).
+- **Prochaine action** : coder la frontière — tests rouges, la porte (à partir de `readTypedLine`,
+  `cli/core/typed-line.ts`), retrait des traductions des commandes et de l'Atelier, fichier de
+  traduction sorti de `atelier/`. Puis `.intégrer` (réponses Q-a à Q-e en fin de journal).
+- **En attente de David** : rien (tout validé le 2026-11-29, § Réponses de David).
 - **Ordre validé** : frontière de la virgule → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `plafond-02` → 1000 ;
   Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S partout) — NE PAS reposer.
@@ -1000,3 +996,17 @@ reste vert sans retouche d'attendu, plus aucun import de `atelier/` dans `cli/`.
   `atelier/` ; seul ce qui entre dans le registre passe par la porte.
 - **Q-F3** `pnpm math` : branchée sur la porte maintenant, ou à son tour (étape 4 de l'ordre
   validé) ? Reco : à son tour ; d'ici là elle parle la langue interne.
+
+### Réponses de David (2026-11-29 : « je valide tout »)
+
+Comportements de la phase 0 validés, et :
+
+- **Q-F1** le « ; » des commandes reste tel quel en langue interne.
+- **Q-F2** les objets propres à l'Atelier appellent le même fichier de traduction, sorti de
+  `atelier/`, sans passer par la porte.
+- **Q-F3** `pnpm math` est branchée à son tour (étape 4).
+- **`.intégrer`** : Q-a oui (degrés gardés, `.intégrer` et `.dériver`) ; Q-b lire 90° comme π/2 et
+  répondre `1` ; Q-c le registre répond comme l'Atelier ; Q-d `.taylor` en degrés dans la même PR ;
+  Q-e lignes de corpus validées par la liste (8 lignes).
+- `sqrt(x+a)=1` et `x-x=a` → `S = ∅` : portés au registre des écarts, pas corrigés maintenant.
+- `dans` + paramètre : le refus est gardé ; à rouvrir sur un cas réel.
