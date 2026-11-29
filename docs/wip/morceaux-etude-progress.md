@@ -12,7 +12,7 @@ _Mis à jour le 2026-11-29, après #3387 (PR 2, Résoudre une équation)._
 
 - **État** : PR 1 (#3377, Tabuler) et PR 2 (#3387, `.résoudre f(x) = …` + bouton « Résoudre », une étape par morceau) mergées. Non déployées (`deploy:prod` sur demande de David seulement).
 - **Prochaine action** : PR 3, inéquations (`.résoudre f(x) < 4` → `S = ]−∞ ; 2[`) : phase 0 écrite (§ Phase 0, PR 3), attendre la validation de David (et Q1) AVANT tout code. Piste : `piecewise-solve.ts` (même découpage), `solveSteps` d'une inéquation sur l'ensemble du morceau (aujourd'hui `restrictedSteps` ne prend que des solutions isolées : à étendre aux ensembles).
-- **En attente de David** : validation de la phase 0 de la PR 3 et sa Q1 (ligne « on garde les nombres du morceau »). (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
+- **En attente de David** : validation de la phase 0 de la PR 3 et sa Q1 (ligne « on garde les nombres du morceau »). (a) faite (#3303, chantier `fonctions-morceaux-images`) ; (b) `ℝ \ {k}` seule ouverte, hors de ce chantier.
 - **Pièges en cours** : édition par heredoc Python long bloquée par une garde de sécurité → script dans le scratchpad, `python3 -I <script>`. `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable aujourd'hui).
 - **Worktree / branche** : aucun (celui de la PR 2 retiré).
 
