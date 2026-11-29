@@ -172,6 +172,8 @@ de contenu appliquée en prod.
 | 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | ed444b1d Construire la médiatrice d'un segment                     | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 | 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
+| 78dcb478 Une probabilité est comprise entre 0 et 1                 | `idees-6e-probabilites`   | 2026-11-29 |                                      |
+| 101cd4bd Probabilité simple                                        | `idees-6e-probabilites`   | 2026-11-29 |                                      |
 
 ## Idées en attente
 
