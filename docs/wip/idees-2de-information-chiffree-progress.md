@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit, PR des fichiers ouverte._
+_Mis à jour le 2026-11-29, après #3370._
 
 - **État** : phase 0 validée (toutes les fiches : oui). Lot écrit par `docs/wip/questions/idees-2de-information-chiffree.py` : modèle neuf F1 (`-neufs/`) et 5 variations ajoutées à 36abc642, 11f91d46 et 5b3bef9f (`-publies/`). Specs vertes, 300 tirages par variation, essai dans la base locale. Modèles réservés dans le tableau, ligne 2I corrigée, idée Q2 notée dans « Idées en attente ».
-- **Prochaine action** : PR des fichiers mergée → David lance `create-questions --dir scripts/questions/idees-2de-information-chiffree-neufs --publier` ; commiter l'id, puis migrations de rangement (`-neufs`) et de contenu (`-publies`) dans une seconde PR (`security-auditor`), `db:migrate`, relecture dans `/dev/modeles`.
-- **En attente de David** : la publication du brouillon F1 en prod, après le merge.
+- **Prochaine action** : #3370 mergée (fichiers du lot) ; David lance `create-questions --dir scripts/questions/idees-2de-information-chiffree-neufs --publier` ; commiter l'id, puis, dans un worktree neuf sur `origin/main` (même sujet), migrations de rangement (`-neufs`) et de contenu (`-publies`) dans une seconde PR (`security-auditor`), `db:migrate`, relecture dans `/dev/modeles`.
+- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-information-chiffree-neufs --publier` (brouillon F1 en prod).
 - **Pièges en cours** : `e` et `i` sont réservés (Euler, nombre imaginaire) : les variables s'appellent `h`, `ix`, `jx`. 11f91d46 reçoit l'option `reducedFractions: strict` (« ⚠️ options modifiées » attendu à la migration de contenu).
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-information-chiffree`, `docs/idees-2de-information-chiffree`.
+- **Worktree / branche** : aucun (retiré au merge de #3370).
 
 ## Historique
 
