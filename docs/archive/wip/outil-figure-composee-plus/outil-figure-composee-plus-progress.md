@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3430._
+_Mis à jour le 2026-11-30, après #3439 : lot clos, journal versé._
 
-- **État** : outil 99 livré (#3430, au § 4 « Livré » d'`outils-manquants.md`) · **Prochaine action** : phase 0
-  de l'outil 98 (le triangle puis son cercle circonscrit, 6-207) dans un worktree neuf ·
-  **En attente de David** : rien · **Pièges en cours** : même module que `triangle-losange`,
-  `construire-mesurer`, `codes-symetrique` : `merge origin/main` avant la PR ; le typecheck est souvent pris
-  par une autre session (exit 2 = attendre) · **Worktree / branche** : à recréer
-  (`../ubumaths-wt-outil-figure-composee-plus`, `feat/outil-figure-composee-plus`)
+- **État** : clos ; outils 99 (#3430) et 98 (#3439) livrés, au § 4 « Livré » d'`outils-manquants.md` ; le
+  durable est dans `docs/systeme/questions.md` et `docs/systeme/ubumark.md` (figure composée). ·
+  **Prochaine action** : aucune. · **En attente de David** : rien. · **Worktree / branche** : aucun
+  (retirés par `pr:merger`).
 
 Lot pris le 2026-11-29 (`docs/wip/outils-lots.md`). Outils, dans l'ordre : **99** (plusieurs droites et leur point
 d'intersection), puis **98** (le triangle puis son cercle circonscrit). Une PR par outil.
@@ -138,3 +136,4 @@ intersection(m, m')` résolu par `resolveNamedLines` dans `stepAt`, `judgeLines`
   [AC] et [BC] sont tracés, deux triangles → « Trace un seul triangle ABC. » ; `segment AB = 6 cm` puis
   triangle accepté mais élève juste jugé faux → refusé au parseur (A ou B construit avant) ; refus
   « C pas fixé » seulement si une étape suit ; rendu du triangle à la correction asserté.
+- 2026-11-30 : #3439 mergée (fusion d'`origin/main` sans conflit). Lot clos, journal versé.
