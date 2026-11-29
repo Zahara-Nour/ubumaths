@@ -86,4 +86,5 @@ par d`, `symétrique` admis, 1 à 3 points, refusé mêlé à d'autres faits ou 
   correction 1, 2, 3 traits et un carré. Écran : moitiés et coins du pied dits à voix haute
   (« Moitié de [AA'] du côté de A », « Angle 1 au pied de [AA'] sur l'axe »). Rendu vu (captures du
   navigateur des tests) : traits et carrés posés, puis la correction en vert au verso. Exemple
-  ajouté au catalogue des blocs ; docs `questions.md` et `ubumark.md`.
+  ajouté au catalogue des blocs ; docs `questions.md` et `ubumark.md` (`utilitaires-et-demos.md`
+  inchangée : elle décrit le catalogue, pas le texte d’aide d’un bloc).
