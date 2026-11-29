@@ -271,7 +271,7 @@ describe('case « figure » : coin d’un sommet de trois côtés (outil n° 92)
 	it('deux cibles en H et en A ; le carré dans un coin de H → juste', async () => {
 		const container = await rendered(hauteur);
 		expect(all(container, 'coin')).toHaveLength(6);
-		click(corner(container, 'Angle 2 sur 2 au sommet 3'));
+		click(corner(container, 'Angle au sommet 3, entre les sommets 1 et 4'));
 		await expect.poll(() => all(container, 'angle-droit-eleve').length).toBe(1);
 		button(container, 'Valider').click();
 		await expect.poll(() => container.querySelectorAll('.code-juste').length).toBe(1);
@@ -281,9 +281,17 @@ describe('case « figure » : coin d’un sommet de trois côtés (outil n° 92)
 		const container = await rendered(hauteur);
 		click(corner(container, 'Angle au sommet 2'));
 		await expect.poll(() => all(container, 'angle-droit-eleve').length).toBe(1);
+		// Les cibles des deux coins du pied, avant que « Valider » les retire
+		const spot = (label: string) => Number(corner(container, label).getAttribute('cx'));
+		const towardB = spot('Angle au sommet 3, entre les sommets 1 et 2');
+		const towardC = spot('Angle au sommet 3, entre les sommets 1 et 4');
 		button(container, 'Valider').click();
 		await expect
 			.poll(() => container.querySelectorAll('[data-testid="bons-codes"] path').length)
 			.toBe(1);
+		// Le coin du carré de la correction (son 2e point) est dans le coin AHB, côté B
+		const d = container.querySelector('[data-testid="bons-codes"] path')?.getAttribute('d') ?? '';
+		const cornerX = Number((d.match(/-?\d+(?:\.\d+)?/g) ?? [])[2]);
+		expect(Math.abs(cornerX - towardB)).toBeLessThan(Math.abs(cornerX - towardC));
 	});
 });

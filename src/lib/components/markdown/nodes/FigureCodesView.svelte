@@ -309,12 +309,15 @@
 		return arcs > 0 ? `, codé de ${arcs} arc${arcs > 1 ? 's' : ''}` : '';
 	}
 
-	/** Le nom d'un coin, dit à voix haute : son sommet, et son rang s'il en a plusieurs */
+	/**
+	 * Le nom d'un coin, dit à voix haute : son sommet, et s'il en a plusieurs, les sommets vers
+	 * lesquels vont ses côtés (rangs de lecture : les lettres peuvent être cachées)
+	 */
 	function cornerName(corner: CodesCorner): string {
-		const index = geometry.reading.findIndex((v) => v.name === corner.vertex) + 1;
-		if (corner.alone) return `Angle au sommet ${index}`;
-		const own = geometry.corners.filter((c) => c.vertex === corner.vertex);
-		return `Angle ${own.indexOf(corner) + 1} sur ${own.length} au sommet ${index}`;
+		const rank = (name: string) => geometry.reading.findIndex((v) => v.name === name) + 1;
+		if (corner.alone) return `Angle au sommet ${rank(corner.vertex)}`;
+		const [p, q] = corner.rays.map((ray) => rank(ray.name)).sort((u, v) => u - v);
+		return `Angle au sommet ${rank(corner.vertex)}, entre les sommets ${p} et ${q}`;
 	}
 
 	/**

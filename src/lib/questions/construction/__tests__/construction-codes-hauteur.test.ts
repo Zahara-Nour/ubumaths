@@ -322,6 +322,15 @@ describe('verifier: codes — deux segments perpendiculaires qui se croisent', (
 	});
 });
 
+describe('verifier: codes — segments croisés sans être coupés (revue)', () => {
+	it('refusé, en disant de couper les segments au point de croisement', () => {
+		const pasCoupes = [...CROIX.slice(0, 6), 'segment(C, D)'];
+		expect(() => assertChecks(figure('codes angle droit AOC', 'codes', pasCoupes))).toThrow(
+			/segment\(O, …\)/
+		);
+	});
+});
+
 describe('verifier: codes — arcs à trois lettres (bissectrice, Q2)', () => {
 	const source = figure('codes angle BAD = angle DAC', 'codes', BISSECTRICE);
 

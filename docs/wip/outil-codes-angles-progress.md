@@ -10,8 +10,9 @@ status: outil 91 livré (#3407), outil 92 à faire
 
 _Mis à jour le 2026-11-29, après #3407._
 
-- **État** : outil 91 livré (#3407, mergée) ; phase 0 du 92 validée (Q1 à Q3 comme
-  proposé). · **Prochaine action** : coder le 92. · **En attente de David** : rien. · **Pièges en cours** :
+- **État** : outil 91 livré (#3407, mergée) ; 92 codé et relu, PR ouverte.
+  · **Prochaine action** : merge de la PR, puis passer le 92 au § 4 « Livré » d'`outils-manquants.md`
+  et clore le lot `codes-angles` (`outils-lots.md`). · **En attente de David** : rien. · **Pièges en cours** :
   un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs) ; coin rentrant
   mesuré sous 180° (limite connue). · **Worktree / branche** : retirés par `pr:merger` ; en recréer
   un (`../ubumaths-wt-outil-codes-angles`, `feat/outil-codes-angles-92`).

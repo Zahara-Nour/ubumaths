@@ -542,7 +542,14 @@ export function assertCodes(check: CodesCheck, shapes: FigureShapes | undefined)
 		const letters = angle.match(/[A-Z]'?/g) ?? [];
 		const unknown = letters.find((letter) => !at.has(letter));
 		if (unknown) {
-			throw new CodesAuthorError(`${name} : ${unknown} n’est pas un sommet tracé de la figure`);
+			// Un point de la figure qui n'est le bout d'aucun côté : deux segments qui se croisent
+			// sans être coupés (revue de l'outil n° 92)
+			const hint = shapes?.visiblePoints.has(unknown)
+				? ` ; un point où se croisent deux segments doit en être un bout (écrire « segment(${unknown}, …) » pour chaque moitié)`
+				: '';
+			throw new CodesAuthorError(
+				`${name} : ${unknown} n’est pas un sommet tracé de la figure${hint}`
+			);
 		}
 		const [first = '', middle, last] = letters;
 		const vertex = middle ?? first;
