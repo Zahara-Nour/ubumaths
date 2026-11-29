@@ -1,20 +1,18 @@
 ---
 title: Chantier outil-demi-droite — outil n° 85
 date: 2026-11-29
-status: outil 85 codé, PR à ouvrir
+status: livré (#3379, 2026-11-29), lot clos
 ---
 
 # Chantier `outil-demi-droite`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture de la PR de l'outil 85._
+_Mis à jour le 2026-11-29, après #3379. Lot clos, journal archivé._
 
-- **État** : outil 85 codé, `origin/main` intégré (outils 82 et 86), revue Opus faite et corrigée,
-  rendu vérifié à l'écran, PR ouverte · **Prochaine action** : CI verte → merge, puis sur `main` :
-  outil 85 « fait » dans `outils-lots.md`, retiré d'`outils-manquants.md` § 1 (versé en § 4),
-  journal archivé · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-outil-demi-droite`, `feat/outil-demi-droite`
+- **État** : outil 85 livré (#3379, mergée) ; lot `demi-droite` `fait`. · **Prochaine action** : aucune.
+- **En attente de David** : rien. · **Pièges** : `F` posé sur un point nommé est faux (choix pris après
+  revue, aligné sur la correction) ; rien d'autre en cours.
 
 ## 1. Phase 0 — outil 85 (2026-11-29)
 
@@ -81,3 +79,4 @@ Questions :
 sur …` refusé si F existe déjà ; F posé sur un point nommé = faux (« F est un nouveau point… »,
   comme la correction qui l'écarte) ; demi-droite hors figure composée = réponse forgée ;
   intersection avec une demi-droite nommée (`x = demidroite(C, D)`) gardée.
+- 2026-11-29 : #3379 mergée. Lot `demi-droite` fait, outil 85 versé en § 4 d'`outils-manquants.md`.
