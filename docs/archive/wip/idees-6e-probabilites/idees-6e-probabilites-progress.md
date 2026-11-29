@@ -2,19 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3425 et `db:migrate`._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : en prod, cc4bd4ba (F3, brouillon) rangé sur équiprobabilité avec 6-187 ; 78dcb478 a 4
-  variations (F1), 101cd4bd en a 5 (F2). Vérifié par MCP.
-- **Prochaine action** : lire les verdicts (`question_template_reviews`, `reviewed_at` > 2026-11-29 21 h) ;
-  corriger les « À revoir » ; `publier-lot.ts --dir scripts/questions/idees-6e-probabilites-neufs`
-  (simulation), David le lance avec `--publier` ; puis tableau (rubrique publiée, 2 réservations levées),
-  journal versé.
-- **En attente de David** : relecture dans `/dev/modeles?point=6-186` (78dcb478, variations 3 et 4) et
-  `/dev/modeles?point=6-187` (101cd4bd variation 5, cc4bd4ba).
-- **Pièges en cours** : durée de 101cd4bd (20 s) courte pour la variation à trois cases, inchangée.
-- **Worktree / branche** : aucun (les deux PR mergées). Branche `docs/idees-6e-probabilites` à supprimer
-  (`-D`, contenu déjà sur `main`).
+- **État** : rubrique 6P2 publiée. F1 (78dcb478 +2 variations), F2 (101cd4bd +1), F3 (cc4bd4ba, publié).
+- **Reste** : branche `docs/idees-6e-probabilites` à supprimer (`-D`, contenu déjà sur `main`) ; durée de
+  101cd4bd (20 s), courte pour la variation à trois cases, laissée telle quelle.
 
 Page à cocher : https://claude.ai/artifact/VQFwvsd6EkYSftosx7iXRm (Oui / Non / Autrement + note, collection
 `verdicts`).
@@ -49,3 +41,6 @@ rangé).
   `security-auditor` : aucun finding bloquant (non bloquant : un modèle absent passerait en silence →
   vérifier en prod après `db:migrate`).
 - 2026-11-29 : #3425 mergée ; `db:migrate` (dry-run : seules nos 2 migrations) ; vérifié en prod (MCP).
+- 2026-11-29 : David valide la relecture (« je valide », sans verdict en base) et publie cc4bd4ba (relu :
+  `published`). Garde des niveaux verte. Rubrique « publiée », réservations levées, journal versé ici.
+  Chantier clos.
