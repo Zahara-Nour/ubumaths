@@ -494,6 +494,7 @@ async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
 
 /** Le verrou laissé par un lancement, ou `null`. */
 function inspectLock(): {
+	pid: number;
 	alive: boolean;
 	ageMs: number;
 	date: string;
@@ -511,7 +512,13 @@ function inspectLock(): {
 	} catch {
 		// Processus disparu.
 	}
-	return { alive, ageMs: Date.now() - mtime.getTime(), date: lock.date, trial: lock.trial };
+	return {
+		pid: lock.pid,
+		alive,
+		ageMs: Date.now() - mtime.getTime(),
+		date: lock.date,
+		trial: lock.trial
+	};
 }
 
 /** Les jours qui ont un bilan. */
@@ -526,21 +533,27 @@ function nightDates(): string[] {
  * `null` si une autre nuit tourne. Un verrou dont le processus a disparu, ou
  * plus vieux qu'une nuit (machine éteinte en route, PID repris par un autre
  * processus), est périmé : il est repris, et la nuit qu'il gardait, si elle n'a
- * laissé aucun bilan, est rendue comme morte en route.
+ * laissé aucun bilan, est rendue comme morte en route. Un essai ne la prend pas :
+ * il rend le verrou à remettre en partant (`release`), pour la nuit suivante.
  */
-function takeLock(date: string, trial: boolean): { died: string | null } | null {
+function takeLock(
+	date: string,
+	trial: boolean
+): { died: string | null; release: string | null } | null {
 	mkdirSync(OUTPUTS, { recursive: true });
 	const lock = inspectLock();
 	if (lock !== null && !lockIsStale(lock)) return null;
-	const died = deadNight(lock, nightDates());
+	const dead = deadNight(lock, nightDates());
 	if (lock !== null) rmSync(LOCK, { force: true });
 	try {
 		// `wx` : deux lancements au même instant, un seul écrit le verrou.
 		writeFileSync(LOCK, lockText(process.pid, date, trial), { flag: 'wx' });
-		return { died };
 	} catch {
 		return null;
 	}
+	if (!trial || lock === null || dead === null) return { died: dead, release: null };
+	// Écrit daté : un ancien verrou (le processus seul) perdrait sa date en changeant de fichier.
+	return { died: null, release: lockText(lock.pid, dead, false) };
 }
 
 function forget(): void {
@@ -625,7 +638,8 @@ async function launch(trial: boolean): Promise<void> {
 		writeFileSync(join(STATE, `${date}.json`), `${JSON.stringify(night, null, '\t')}\n`);
 		forget();
 	} finally {
-		rmSync(LOCK, { force: true });
+		if (lock.release === null) rmSync(LOCK, { force: true });
+		else writeFileSync(LOCK, lock.release);
 	}
 }
 

@@ -424,7 +424,7 @@ export function lockText(pid: number, date: string, trial: boolean): string {
 }
 
 /**
- * Lit un verrou. Un verrou d'avant le défaut 10 ne porte que le processus : sa
+ * Lit un verrou. Un verrou écrit avant le 2026-11-29 ne porte que le processus : sa
  * date est alors celle du fichier (`fileDate`, il est écrit au lancement).
  */
 export function readLock(text: string, fileDate: string): LockContent {
@@ -529,12 +529,12 @@ function guardsBlock(current: Night): string {
 	return lines.join('\n');
 }
 
-/** Le bilan d'une nuit, tel que `pnpm nuit` l'affiche. `previous` : la plus récente d'abord. */
 /** La phrase du bilan et de `pnpm nuit` pour une nuit tuée en route. */
 export function deadNightLine(date: string): string {
 	return `⚠️ La nuit du ${date} est morte en route, sans bilan (cause : launchd.log, rapports de plantage de macOS).`;
 }
 
+/** Le bilan d'une nuit, tel que `pnpm nuit` l'affiche. `previous` : la plus récente d'abord. */
 export function formatSummary(current: Night, previous: Night[]): string {
 	const reds = newReds(previous, current);
 	const list =

@@ -144,7 +144,9 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
   `pnpm nuit` écrit en tête « ⚠️ La nuit du … est morte en route, sans bilan », et la nuit suivante
   le met dans son bilan (`died`) et le notifie (`nuit du 29/11 morte en route, sans bilan`, ou
   suivi du nombre de rouges), repris la nuit d'après si la notification n'est pas partie
-  (`diedPending`). Un essai tué en route ne compte pas. Cause : `launchd.log`, puis les rapports
+  (`diedPending`). Un essai tué en route ne compte pas ; un essai lancé après une nuit morte laisse
+  son verrou en place (la nuit suivante la dit toujours). Limite : deux nuits mortes de suite, seule
+  la seconde est dite par le bilan (la première l'a été par `pnpm nuit` le matin d'entre les deux). Cause : `launchd.log`, puis les rapports
   de plantage de macOS (`/Library/Logs/DiagnosticReports/`). ⚠️ Tant que la session graphique
   n'est pas rouverte (connexion à l'écran ou à distance), **aucune** tâche launchd ne tourne :
   ni la nuit, ni la surveillance de la machine ;

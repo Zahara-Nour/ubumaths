@@ -700,6 +700,14 @@ describe('pnpm nuit (le script)', () => {
 		expect(readdirSync(state)).not.toContain('verrou');
 	});
 
+	it('--lancer --essai après une nuit morte : la nuit morte reste à dire', () => {
+		state = mkdtempSync(join(tmpdir(), 'nuit-'));
+		writeFileSync(join(state, 'verrou'), '999999 2026-11-28\n');
+		expect(nuit(['--lancer', '--essai']).out).not.toContain('morte en route');
+		expect(readFileSync(join(state, 'verrou'), 'utf8')).toBe('999999 2026-11-28\n');
+		expect(nuit([]).out).toContain('⚠️ La nuit du 2026-11-28 est morte en route, sans bilan');
+	});
+
 	it('verrou d’un essai mort : `pnpm nuit` n’en dit rien', () => {
 		state = mkdtempSync(join(tmpdir(), 'nuit-'));
 		writeFileSync(join(state, '2026-11-28.json'), JSON.stringify(night({ date: '2026-11-28' })));
