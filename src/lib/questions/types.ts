@@ -806,6 +806,7 @@ export type BuildKind =
 	| 'robot'
 	| 'labyrinthe'
 	| 'yohaku'
+	| 'motif'
 	| 'python';
 
 /** Nom du bloc pour les messages au prof : « bloc collection », « droite graduée », « horloge » */
@@ -827,6 +828,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'robot') return 'robot à produire';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	if (kind === 'yohaku') return 'grille à remplir';
+	if (kind === 'motif') return 'motif à continuer';
 	if (kind === 'python') return 'programme Python';
 	return kind === 'horloge' ? 'horloge' : `bloc ${kind}`;
 }

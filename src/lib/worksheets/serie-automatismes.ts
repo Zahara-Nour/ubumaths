@@ -17,7 +17,8 @@
  * quand un élément contient une courbe), texte à trous (la réserve et les trous numérotés /
  * « 1 → étiquette ; 2 → étiquette »), robot à produire (le quadrillage et 15 cases vides /
  * le quadrillage et « Un code juste : … »), labyrinthe à parcourir (la grille / le bon chemin
- * teinté et « Sortie 3 : 73 → 89 → … »).
+ * teinté et « Sortie 3 : 73 → 89 → … »), motif à continuer (les étapes données et la grille
+ * vide / l'étape attendue dessinée).
  *
  * Formules maison (`~…~`, `~~…~~`) : converties en LaTeX AU MOMENT DE FIGER, avec les
  * fonctions déclarées par le modèle de la question (`shared.genericFunctions`). L'écran
@@ -77,6 +78,7 @@ import {
 	parseLabyrintheContent
 } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir, parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findMotifsAConstruire, parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { cheminDit } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import {
 	findVariationsToFill,
@@ -717,6 +719,23 @@ function yohakusARemplir(modele: string, texte: string, corrige: boolean) {
 	);
 }
 
+/** Motifs à continuer : grille vide à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function motifsAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findMotifsAConstruire(texte),
+		'motif à continuer',
+		(corps) => {
+			const node = parseMotifContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.map((e) => e.message).join(' ; ')
+				: 1;
+		}
+	);
+}
+
 /** Horloges à régler (```horloge, `placer:`) : cadran vide à l'énoncé, aiguilles en vert au corrigé ; une case chacune */
 function horlogesARegler(modele: string, texte: string, corrige: boolean) {
 	return reponsesDessinees(
@@ -884,8 +903,12 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	const yohakusCorrige = yohakusARemplir(template.id, labyrinthesCorrige.texte, true);
 
 	// Horloge à régler, barres à construire : vides à l'énoncé, réponse en vert au corrigé
-	const horlogesEnonce = horlogesARegler(template.id, yohakusEnonce.texte, false);
-	const horlogesCorrige = horlogesARegler(template.id, yohakusCorrige.texte, true);
+	// Motif à continuer : grille vide à l'énoncé, l'étape attendue dessinée au corrigé
+	const motifsEnonce = motifsAConstruire(template.id, yohakusEnonce.texte, false);
+	const motifsCorrige = motifsAConstruire(template.id, yohakusCorrige.texte, true);
+
+	const horlogesEnonce = horlogesARegler(template.id, motifsEnonce.texte, false);
+	const horlogesCorrige = horlogesARegler(template.id, motifsCorrige.texte, true);
 	const barresEnonce = barresAConstruire(template.id, horlogesEnonce.texte, false);
 	const barresCorrige = barresAConstruire(template.id, horlogesCorrige.texte, true);
 
@@ -903,6 +926,7 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		robotsEnonce.cases +
 		labyrinthesEnonce.cases +
 		yohakusEnonce.cases +
+		motifsEnonce.cases +
 		horlogesEnonce.cases +
 		barresEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {

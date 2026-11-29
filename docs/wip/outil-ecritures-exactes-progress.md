@@ -1,20 +1,26 @@
 ---
 title: Lot d'outils ecritures-exactes (n° 62, puis 77)
 date: 2026-11-29
-status: outil 62 codé, revue puis PR
+status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 ---
 
 # Lot `ecritures-exactes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la première PR._
+_Mis à jour le 2026-11-29, après #3355._
 
-- **État** : outil 62 codé (`exactReduced`, `questions/exact-reduced-form.ts`), tests verts, option vue
-  dans l'éditeur · **Prochaine action** : PR → merge → outil 77 ·
-  **En attente de David** : 10⁻³ juste ou refusé (refusé aujourd'hui) · **Pièges en cours** : `'reduite'` existe déjà (équation y = mx + p),
-  d'où l'identifiant `exactReduced` · **Worktree / branche** : `../ubumaths-wt-outil-ecritures-exactes`,
-  `feat/outil-ecritures-exactes`.
+- **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
+  action** : outil 77 (forme « sans racine au dénominateur », 2de), vérifier qu'il manque, puis phase 0 ;
+  à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
+  barre » ; journal de la revue de Seconde cité dans la ligne 77 ; **77 livré → cette session
+  reprend la fiche c2-07-0** (décision de David, 2026-11-29) : la variation de son modèle passe à la
+  nouvelle forme, specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles`
+  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : rien
+  (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
+  à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
+  `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
+  aucun (à recréer : `../ubumaths-wt-outil-ecritures-exactes`, `feat/outil-ecritures-exactes-77`).
 
 ## Outil 62 — plusieurs écritures exactes justes
 
@@ -59,8 +65,16 @@ Questions à David : (1) π/2 − 0,5 juste ? (2) écriture non réduite : refus
   (même rendu que le produit de facteurs premiers).
 - Revue `code-reviewer` (Opus) : 1 bloquant (racine d'un entier de 40 chiffres → juge bloqué,
   recherche de facteur carré bornée à k ≤ 10⁴) et 4 corrigés (−5/3 refusé à tort ; π/2 × 2,
-  π¹, π²/π, −(−π), π/(−2) acceptés à tort). Question laissée à David : 10⁻³, 2¹⁰, 3⁻¹ refusés
+  π¹, π²/π, −(−π), π/(−2) acceptés à tort). Question posée à David : 10⁻³, 2¹⁰, 3⁻¹ refusés
   (« calcul »).
+- #3352 mergée le 2026-11-29.
+- Puissances (David, 2026-11-29, « je te suis » sur ma recommandation, option 2 sur 3) : puissances
+  de 10 justes (10⁻³, 10⁶), 2¹⁰ et 3⁻¹ refusés. Ajouté : notation scientifique (3 × 10⁻³) gardée
+  aussi — extension de ma part, à signaler à David. Revue (Opus) : −3 × 10⁻³ refusé à tort,
+  0 × 10³, 1 × 10³, 10^{−0} acceptés à tort, 3 × 10^99999999 + 1 → 34 s ; corrigé : vraie notation
+  scientifique (un chiffre de 2 à 9 avant la virgule), exposant nul refusé, exposant > 1000 refusé
+  sans calcul.
+- #3355 mergée le 2026-11-29 ; n° 62 passé au § 4 « Livré » (f631f6e469).
 - Remarque hors outil : (π − 1) × 0,5 est juste mais orange (« symboles de multiplication »), règle
   `products` existante.
 
