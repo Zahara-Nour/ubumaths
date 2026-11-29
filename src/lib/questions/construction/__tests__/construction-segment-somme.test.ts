@@ -379,6 +379,17 @@ describe('outil n° 83 — erreurs de l’auteur à la publication', () => {
 			[...BODY, 'segment(point(14, 1), point(14, 3))'],
 			'un croisement (ou un bout) de traits sur [Ax) est déjà à la longueur de la somme'
 		],
+		// Revue : un écartement de la figure vaut déjà la somme (le prendre d'un coup, le piquer en A)
+		[
+			'segment AB = DE + EF + FD sur [Ax)',
+			[...BODY, 'segment(point(6, 8), point(18, 8))'],
+			'deux points de la figure sont déjà écartés de la somme'
+		],
+		[
+			'segment AB = DE + EF + FD sur [Ax)',
+			[...BODY, 'P = point(6, 1)', 'Q = point(15.6, 8.2)'],
+			'deux points de la figure sont déjà écartés de la somme'
+		],
 		[
 			'segment AB = DE + EF + FD sur [Ax)',
 			[...BODY.slice(0, 4), 'A = point(2, 2, visible=faux)', ...BODY.slice(5)],

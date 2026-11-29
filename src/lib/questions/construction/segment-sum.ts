@@ -174,6 +174,20 @@ function settingOf(
 			`${label} : un croisement (ou un bout) de traits sur ${rayName} est déjà à la longueur de la somme de ${check.point}, l’élève n’aurait qu’à y arrêter son segment ; déplacer le trait`
 		);
 	}
+	// Revue : deux points de la figure (visibles, ou bouts de segments tracés) déjà écartés
+	// de la somme : l'élève prendrait cet écartement au Report, piqué en A, sans reporter
+	// aucun côté (« reporte, puis compare avec [HI] » quand HI vaut la somme)
+	const spanEnds = [
+		...[...points].filter(([name]) => shapes.visiblePoints.has(name)).map(([, p]) => p),
+		...shapes.traits.flatMap((t) => (isStraight(t) && t.kind === 'segment' ? [t.a, t.b] : []))
+	];
+	for (const [i, p] of spanEnds.entries()) {
+		if (spanEnds.slice(i + 1).some((q) => atLength(p, q, length))) {
+			throw new SegmentSumAuthorError(
+				`${label} : deux points de la figure sont déjà écartés de la somme, l’élève n’aurait qu’à prendre cet écartement au compas et le piquer en ${check.point} ; changer une longueur`
+			);
+		}
+	}
 	return { a, ray, lengths, length };
 }
 

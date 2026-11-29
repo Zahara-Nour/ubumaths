@@ -1093,7 +1093,9 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    quadrillage, fenêtre, A ou un bout de segment inconnu ou invisible, segment de longueur nulle, B déjà
    dans la figure, demi-droite absente ou pas d'origine A (`rayOf`), [AB] qui ne tient pas sur [Ax) dans la
    fenêtre, un point visible ou un croisement (ou un bout) de traits sur [Ax) déjà à la somme de A (B serait
-   construit sans reporter). Correction : [AB] en pointillés (`solutionLines`) et les cercles de report à la
+   construit sans reporter), deux points visibles ou bouts de segments déjà écartés de la somme (un
+   seul report, piqué en A, suffirait). Noms des points : une lettre majuscule chacun, comme `segment AB = 6 cm`
+   (`D'E'` refusé). Point caché à la somme sur [Ax) non refusé : l'écran ne l'aimante pas. Correction : [AB] en pointillés (`solutionLines`) et les cercles de report à la
    suite, piqués en A puis à chaque point atteint (`segmentSumReports`, rendus par `solutionTriangle` comme
    les arcs de report d'un triangle).
    **Figure composée** (outil n° 45, `construction/composite.ts`, appelé par `judgeConstruction` et
