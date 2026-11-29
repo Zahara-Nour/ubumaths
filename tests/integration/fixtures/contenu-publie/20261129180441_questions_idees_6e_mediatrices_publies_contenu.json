@@ -1,0 +1,1234 @@
+{
+	"migration": "supabase/migrations/20261129180441_questions_idees_6e_mediatrices_publies_contenu.sql",
+	"modeles": [
+		{
+			"id": "9e90342c-2426-4f9f-93bd-f4e6dd3d6670",
+			"title": "Propriété caractéristique de la médiatrice",
+			"fichier": "9e90342c.json",
+			"avant": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a/10;d}}"
+							}
+						],
+						"statement": "La droite $d$ est la médiatrice du segment $[AB]$, et le point $M$ est sur $d$.\n\n```figure\nfenetre: -3.8 ; 3.8 ; -1.4 ; {{eval:sqrt((a/10)^2-9)+1;d}}\ndescription: Un segment [AB], sa médiatrice d (codée) et un point M de d ; MA = {{eval:a/10;d}} cm.\n---\nA = point(-3, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nI = point(0, 0, visible=faux)\nM = point(0, {{eval:sqrt((a/10)^2-9);d}}, etiquette=\"droite\")\nsegment(A, B)\nd = mediatrice(A, B, couleur=\"bleu\")\ntexte(0.3, -1, \"d\")\nmarque_segment(A, I)\nmarque_segment(I, B)\nangle(B, I, M, marque=\"carre\")\nsegment(M, A, trait=\"tirets\")\nsegment(M, B, trait=\"tirets\")\ntexte({{eval:-1.5-0.9;d}}, {{eval:sqrt((a/10)^2-9)/2;d}}, \"{{eval:a/10;d}} cm\")\n```\n\nQuelle est la longueur $MB$ ?\n\n$MB = ?~\\unit{cm}$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "35..70"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La propriété de la médiatrice.** Tout point de la médiatrice de $[AB]$ est à la même distance de $A$ et de $B$.",
+								"$M$ est sur $d$ : $MB = MA = \\textcolor{{{color:primary.0}}}{{{eval:a/10;d}}~\\unit{cm}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{j}}"
+							}
+						],
+						"statement": "Le point $M$ est tel que $MA = {{eval:a/10;d}}~\\unit{cm}$ et $MB = {{eval:b/10;d}}~\\unit{cm}$.\n\n$M$ est-il sur la médiatrice du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non : $M$ est plus près de $A$\n- non : $M$ est plus près de $B$\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							},
+							{
+								"name": "a",
+								"expression": "30..60"
+							},
+							{
+								"name": "w",
+								"expression": "3..15"
+							},
+							{
+								"name": "b",
+								"expression": "eval:a+w*((1)*(k-1)*(k-3)/(-1)+(-1)*(k-1)*(k-2)/(2))"
+							},
+							{
+								"name": "j",
+								"expression": "eval:k-1"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La médiatrice** de $[AB]$ est l'ensemble des points **à égale distance** de $A$ et de $B$.",
+								"{{if:k==1|$MA = MB$ : $M$ est $\\textcolor{{{color:primary.0}}}{\\text{sur la médiatrice}}$.|{{if:k==2|$MA < MB$ : $M$ n'est pas sur la médiatrice, il est $\\textcolor{{{color:primary.0}}}{\\text{plus près de } A}$.|$MA > MB$ : $M$ n'est pas sur la médiatrice, il est $\\textcolor{{{color:primary.0}}}{\\text{plus près de } B}$.}}}}"
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{if:k==1|0;2|{{if:k==2|1;3|0;3}}}}"
+							}
+						],
+						"statement": "Voici les distances de quatre points aux extrémités du segment $[AB]$.\n\n| Point | Distance à $A$ (cm) | Distance à $B$ (cm) |\n|---|---|---|\n| $E$ | ${{eval:pE/10;d}}$ | ${{eval:qE;d}}$ |\n| $F$ | ${{eval:pF/10;d}}$ | ${{eval:qF;d}}$ |\n| $G$ | ${{eval:pG/10;d}}$ | ${{eval:qG;d}}$ |\n| $H$ | ${{eval:pH/10;d}}$ | ${{eval:qH;d}}$ |\n\nQuels points sont sur la médiatrice de $[AB]$ ?\n\n```choix\nplusieurs: oui\nmelanger: non\n- $E$\n- $F$\n- $G$\n- $H$\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							},
+							{
+								"name": "w",
+								"expression": "2..9"
+							},
+							{
+								"name": "pE",
+								"expression": "20..60"
+							},
+							{
+								"name": "pF",
+								"expression": "20..60"
+							},
+							{
+								"name": "pG",
+								"expression": "20..60"
+							},
+							{
+								"name": "pH",
+								"expression": "20..60"
+							},
+							{
+								"name": "qE",
+								"expression": "eval:(pE+(w)*(k-1)*(k-3)/(-1))/10"
+							},
+							{
+								"name": "qF",
+								"expression": "eval:(pF+(w)*(k-2)*(k-3)/(2)+(-w)*(k-1)*(k-2)/(2))/10"
+							},
+							{
+								"name": "qG",
+								"expression": "eval:(pG+(-w)*(k-1)*(k-3)/(-1)+(w)*(k-1)*(k-2)/(2))/10"
+							},
+							{
+								"name": "qH",
+								"expression": "eval:(pH+(-w)*(k-2)*(k-3)/(2))/10"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La médiatrice** de $[AB]$ est l'ensemble des points **à égale distance** de $A$ et de $B$ : on cherche les lignes où les deux distances sont égales.",
+								"Sur la médiatrice : $\\textcolor{{{color:primary.0}}}{{{if:k==1|E \\text{ et } G|{{if:k==2|F \\text{ et } H|E \\text{ et } H}}}}}$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["4,2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "42"
+						},
+						"description": "MA = 4,2 : MB = 4,2",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["8,4"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "42"
+						},
+						"description": "Erreur : 8,4 (doublé)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "40",
+							"b": "40",
+							"j": "0",
+							"k": "1",
+							"w": "5"
+						},
+						"description": "MA = MB : oui",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "40",
+							"b": "45",
+							"j": "1",
+							"k": "2",
+							"w": "5"
+						},
+						"description": "MA < MB : plus près de A",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "40",
+							"b": "45",
+							"j": "1",
+							"k": "2",
+							"w": "5"
+						},
+						"description": "Erreur : plus près de B quand MA < MB",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "40",
+							"b": "35",
+							"j": "2",
+							"k": "3",
+							"w": "5"
+						},
+						"description": "MA > MB : plus près de B",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0;2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "1",
+							"w": "5",
+							"pE": "34",
+							"pF": "41",
+							"pG": "28",
+							"pH": "50",
+							"qE": "3.4",
+							"qF": "4.6",
+							"qG": "2.8",
+							"qH": "4.5"
+						},
+						"description": "E et G",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0;1;2;3"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "1",
+							"w": "5",
+							"pE": "34",
+							"pF": "41",
+							"pG": "28",
+							"pH": "50",
+							"qE": "3.4",
+							"qF": "4.6",
+							"qG": "2.8",
+							"qH": "4.5"
+						},
+						"description": "Erreur : tous",
+						"variationIndex": 2
+					}
+				],
+				"description": "La médiatrice d'un segment est l'ensemble des points à égale distance de ses extrémités : trouver MB quand M est sur la médiatrice, dire si un point y est d'après MA et MB"
+			},
+			"apres": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a/10;d}}"
+							}
+						],
+						"statement": "La droite $d$ est la médiatrice du segment $[AB]$, et le point $M$ est sur $d$.\n\n```figure\nfenetre: -3.8 ; 3.8 ; -1.4 ; {{eval:sqrt((a/10)^2-9)+1;d}}\ndescription: Un segment [AB], sa médiatrice d (codée) et un point M de d ; MA = {{eval:a/10;d}} cm.\n---\nA = point(-3, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nI = point(0, 0, visible=faux)\nM = point(0, {{eval:sqrt((a/10)^2-9);d}}, etiquette=\"droite\")\nsegment(A, B)\nd = mediatrice(A, B, couleur=\"bleu\")\ntexte(0.3, -1, \"d\")\nmarque_segment(A, I)\nmarque_segment(I, B)\nangle(B, I, M, marque=\"carre\")\nsegment(M, A, trait=\"tirets\")\nsegment(M, B, trait=\"tirets\")\ntexte({{eval:-1.5-0.9;d}}, {{eval:sqrt((a/10)^2-9)/2;d}}, \"{{eval:a/10;d}} cm\")\n```\n\nQuelle est la longueur $MB$ ?\n\n$MB = ?~\\unit{cm}$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "35..70"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La propriété de la médiatrice.** Tout point de la médiatrice de $[AB]$ est à la même distance de $A$ et de $B$.",
+								"$M$ est sur $d$ : $MB = MA = \\textcolor{{{color:primary.0}}}{{{eval:a/10;d}}~\\unit{cm}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{j}}"
+							}
+						],
+						"statement": "Le point $M$ est tel que $MA = {{eval:a/10;d}}~\\unit{cm}$ et $MB = {{eval:b/10;d}}~\\unit{cm}$.\n\n$M$ est-il sur la médiatrice du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui\n- non : $M$ est plus près de $A$\n- non : $M$ est plus près de $B$\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							},
+							{
+								"name": "a",
+								"expression": "30..60"
+							},
+							{
+								"name": "w",
+								"expression": "3..15"
+							},
+							{
+								"name": "b",
+								"expression": "eval:a+w*((1)*(k-1)*(k-3)/(-1)+(-1)*(k-1)*(k-2)/(2))"
+							},
+							{
+								"name": "j",
+								"expression": "eval:k-1"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La médiatrice** de $[AB]$ est l'ensemble des points **à égale distance** de $A$ et de $B$.",
+								"{{if:k==1|$MA = MB$ : $M$ est $\\textcolor{{{color:primary.0}}}{\\text{sur la médiatrice}}$.|{{if:k==2|$MA < MB$ : $M$ n'est pas sur la médiatrice, il est $\\textcolor{{{color:primary.0}}}{\\text{plus près de } A}$.|$MA > MB$ : $M$ n'est pas sur la médiatrice, il est $\\textcolor{{{color:primary.0}}}{\\text{plus près de } B}$.}}}}"
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{if:k==1|0;2|{{if:k==2|1;3|0;3}}}}"
+							}
+						],
+						"statement": "Voici les distances de quatre points aux extrémités du segment $[AB]$.\n\n| Point | Distance à $A$ (cm) | Distance à $B$ (cm) |\n|---|---|---|\n| $E$ | ${{eval:pE/10;d}}$ | ${{eval:qE;d}}$ |\n| $F$ | ${{eval:pF/10;d}}$ | ${{eval:qF;d}}$ |\n| $G$ | ${{eval:pG/10;d}}$ | ${{eval:qG;d}}$ |\n| $H$ | ${{eval:pH/10;d}}$ | ${{eval:qH;d}}$ |\n\nQuels points sont sur la médiatrice de $[AB]$ ?\n\n```choix\nplusieurs: oui\nmelanger: non\n- $E$\n- $F$\n- $G$\n- $H$\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							},
+							{
+								"name": "w",
+								"expression": "2..9"
+							},
+							{
+								"name": "pE",
+								"expression": "20..60"
+							},
+							{
+								"name": "pF",
+								"expression": "20..60"
+							},
+							{
+								"name": "pG",
+								"expression": "20..60"
+							},
+							{
+								"name": "pH",
+								"expression": "20..60"
+							},
+							{
+								"name": "qE",
+								"expression": "eval:(pE+(w)*(k-1)*(k-3)/(-1))/10"
+							},
+							{
+								"name": "qF",
+								"expression": "eval:(pF+(w)*(k-2)*(k-3)/(2)+(-w)*(k-1)*(k-2)/(2))/10"
+							},
+							{
+								"name": "qG",
+								"expression": "eval:(pG+(-w)*(k-1)*(k-3)/(-1)+(w)*(k-1)*(k-2)/(2))/10"
+							},
+							{
+								"name": "qH",
+								"expression": "eval:(pH+(-w)*(k-2)*(k-3)/(2))/10"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La médiatrice** de $[AB]$ est l'ensemble des points **à égale distance** de $A$ et de $B$ : on cherche les lignes où les deux distances sont égales.",
+								"Sur la médiatrice : $\\textcolor{{{color:primary.0}}}{{{if:k==1|E \\text{ et } G|{{if:k==2|F \\text{ et } H|E \\text{ et } H}}}}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "« {{if:k==1|Si un point est sur la médiatrice d'un segment, alors …|Si un point est à égale distance des extrémités d'un segment, alors …}} »\n\nComment finit cette propriété ?\n\n```choix\n- {{if:k==1|il est à égale distance des extrémités du segment|il est sur la médiatrice du segment}}\n- il est le milieu du segment\n- il est sur le segment\n- {{if:k==1|il est plus près d'une extrémité que de l'autre|il est sur la perpendiculaire au segment passant par une extrémité}}\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..2"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La propriété de la médiatrice.** Tout point de la médiatrice d'un segment est à égale distance de ses extrémités ; et tout point à égale distance des extrémités est sur la médiatrice.",
+								"{{if:k==1|« Si un point est sur la médiatrice d'un segment, alors $\\textcolor{{{color:primary.0}}}{\\text{il est à égale distance des extrémités du segment}}$ ».|« Si un point est à égale distance des extrémités d'un segment, alors $\\textcolor{{{color:primary.0}}}{\\text{il est sur la médiatrice du segment}}$ ».}}"
+							]
+						},
+						"hint": "Que sait-on des distances entre un point de la médiatrice et les deux extrémités ?"
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{j}}"
+							}
+						],
+						"statement": "Sur cette figure, on a mesuré $CA$ et $CB$.\n\n```figure\nfenetre: -4.6 ; 4.6 ; -1 ; {{eval:y+1;d}}\ndescription: Un segment [AB] de 6 cm et un point C ; CA = {{eval:c/10;d}} cm et CB = {{eval:q;d}} cm sont écrits sur les segments en tirets.\n---\nA = point(-3, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nC = point({{eval:x;d}}, {{eval:y;d}}, etiquette=\"haut\")\nsegment(A, B)\nsegment(C, A, trait=\"tirets\")\nsegment(C, B, trait=\"tirets\")\ntexte({{eval:(x-3)/2-1.1;d}}, {{eval:y/2;d}}, \"{{eval:c/10;d}} cm\")\ntexte({{eval:(x+3)/2+1.1;d}}, {{eval:y/2;d}}, \"{{eval:q;d}} cm\")\n```\n\nLe point $C$ est-il sur la médiatrice du segment $[AB]$ ?\n\n```choix\nmelanger: non\n- oui, car $CA = CB$\n- non, car $CA \\neq CB$\n- oui, car $C$ est au-dessus du milieu de $[AB]$\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..2"
+							},
+							{
+								"name": "c",
+								"expression": "40..55"
+							},
+							{
+								"name": "d",
+								"expression": "2..5"
+							},
+							{
+								"name": "s",
+								"expression": "1..2"
+							},
+							{
+								"name": "u",
+								"expression": "eval:2*s-3"
+							},
+							{
+								"name": "q",
+								"expression": "eval:(c+u*d*(k-1))/10"
+							},
+							{
+								"name": "x",
+								"expression": "eval:((c/10)^2-q^2)/12"
+							},
+							{
+								"name": "y",
+								"expression": "eval:sqrt((c/10)^2-(x+3)^2)"
+							},
+							{
+								"name": "j",
+								"expression": "eval:k-1"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La médiatrice** de $[AB]$ est l'ensemble des points à égale distance de $A$ et de $B$ : on compare $CA$ et $CB$, sans se fier à l'œil.",
+								"{{if:k==1|$CA = CB = {{eval:c/10;d}}~\\unit{cm}$ : $C$ est $\\textcolor{{{color:primary.0}}}{\\text{sur la médiatrice}}$ de $[AB]$.|$CA = {{eval:c/10;d}}~\\unit{cm}$ et $CB = {{eval:q;d}}~\\unit{cm}$ : $CA \\neq CB$, $C$ $\\textcolor{{{color:primary.0}}}{\\text{n'est pas sur la médiatrice}}$ de $[AB]$.}}"
+							]
+						},
+						"hint": "Compare les deux longueurs écrites sur la figure."
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{j}}"
+							}
+						],
+						"statement": "La droite $d$ est la médiatrice du segment $[AB]$.\n\n```figure\nfenetre: -4 ; 4 ; -1.4 ; {{eval:h/10+1;d}}\ndescription: Un segment [AB], sa médiatrice d (codée : milieu I, angle droit) et un point C{{if:k==1| sur d.| à côté de d.}}\n---\nA = point(-3, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nI = point(0, 0, visible=faux)\nP = point(0, 1, visible=faux)\nC = point({{eval:x;d}}, {{eval:h/10;d}}, etiquette=\"droite\")\nsegment(A, B)\nd = mediatrice(A, B, couleur=\"bleu\")\ntexte(0.3, -1, \"d\")\nmarque_segment(A, I)\nmarque_segment(I, B)\nangle(B, I, P, marque=\"carre\")\n```\n\nLe point $C$ est-il à la même distance de $A$ et de $B$ ?\n\n```choix\nmelanger: non\n- oui, car $C$ est sur la médiatrice de $[AB]$\n- non, car $C$ n'est pas sur la médiatrice de $[AB]$\n- on ne peut pas savoir sans mesurer\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..2"
+							},
+							{
+								"name": "h",
+								"expression": "20..35"
+							},
+							{
+								"name": "o",
+								"expression": "6..10"
+							},
+							{
+								"name": "s",
+								"expression": "1..2"
+							},
+							{
+								"name": "x",
+								"expression": "eval:(2*s-3)*o*(k-1)/10"
+							},
+							{
+								"name": "j",
+								"expression": "eval:k-1"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La propriété de la médiatrice.** Tout point de la médiatrice de $[AB]$ est à égale distance de $A$ et de $B$ ; un point qui n'est pas dessus n'est pas à égale distance.",
+								"{{if:k==1|$C$ est sur $d$ : $CA = CB$, $C$ est $\\textcolor{{{color:primary.0}}}{\\text{à la même distance}}$ de $A$ et de $B$.|$C$ n'est pas sur $d$ : $C$ $\\textcolor{{{color:primary.0}}}{\\text{n'est pas à la même distance}}$ de $A$ et de $B$.}}"
+							]
+						},
+						"hint": "Regarde si le point $C$ est sur la droite $d$."
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{j}}"
+							}
+						],
+						"statement": "```figure\nfenetre: -4.6 ; 4.6 ; -2.4 ; 3.4\ndescription: Un segment [AB] et sa médiatrice d (codée : milieu I, angle droit){{if:k==1|. Le demi-plan limité par d du côté de A est colorié en bleu.|{{if:k==2|. Le demi-plan limité par d du côté de B est colorié en bleu.|, tracée en rouge et en trait épais.}}}}\n---\nA = point(-3, 0, etiquette=\"bas-gauche\")\nB = point(3, 0, etiquette=\"bas-droite\")\nI = point(0, 0, visible=faux)\nP = point(0, 1, visible=faux)\n{{if:k==1|E1 = point(-9, -6, visible=faux)\nE2 = point(0, -6, visible=faux)\nE3 = point(0, 7, visible=faux)\nE4 = point(-9, 7, visible=faux)\npolygone(E1, E2, E3, E4, remplissage=\"bleu\", opacite_fond=0.25)\nd = mediatrice(A, B, couleur=\"bleu\")|{{if:k==2|E1 = point(0, -6, visible=faux)\nE2 = point(9, -6, visible=faux)\nE3 = point(9, 7, visible=faux)\nE4 = point(0, 7, visible=faux)\npolygone(E1, E2, E3, E4, remplissage=\"bleu\", opacite_fond=0.25)\nd = mediatrice(A, B, couleur=\"bleu\")|d = mediatrice(A, B, couleur=\"rouge\", epaisseur=3)}}}}\nsegment(A, B)\ntexte(0.3, -1.6, \"d\")\nmarque_segment(A, I)\nmarque_segment(I, B)\nangle(B, I, P, marque=\"carre\")\n```\n\n{{if:k==1|$M$ est un point de la partie coloriée en bleu.|{{if:k==2|$M$ est un point de la partie coloriée en bleu.|$M$ est un point de la droite rouge.}}}} Que peut-on dire de $M$ ?\n\n```choix\nmelanger: non\n- $M$ est plus près de $A$ que de $B$\n- $M$ est plus près de $B$ que de $A$\n- $MA = MB$\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							},
+							{
+								"name": "j",
+								"expression": "eval:k-1"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**La médiatrice** $d$ de $[AB]$ partage le plan en deux : du côté de $A$, les points plus près de $A$ ; du côté de $B$, les points plus près de $B$ ; sur $d$, les points à égale distance.",
+								"{{if:k==1|La partie bleue est du côté de $A$ : $M$ est $\\textcolor{{{color:primary.0}}}{\\text{plus près de } A}$ que de $B$.|{{if:k==2|La partie bleue est du côté de $B$ : $M$ est $\\textcolor{{{color:primary.0}}}{\\text{plus près de } B}$ que de $A$.|$M$ est sur la médiatrice : $\\textcolor{{{color:primary.0}}}{MA = MB}$.}}}}"
+							]
+						},
+						"hint": "{{if:k==1|Prends un point de la partie bleue et compare ses distances à $A$ et à $B$.|{{if:k==2|Prends un point de la partie bleue et compare ses distances à $A$ et à $B$.|Que sait-on des points de la médiatrice ?}}}}"
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["4,2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "42"
+						},
+						"description": "MA = 4,2 : MB = 4,2",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["8,4"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "42"
+						},
+						"description": "Erreur : 8,4 (doublé)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "40",
+							"b": "40",
+							"j": "0",
+							"k": "1",
+							"w": "5"
+						},
+						"description": "MA = MB : oui",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "40",
+							"b": "45",
+							"j": "1",
+							"k": "2",
+							"w": "5"
+						},
+						"description": "MA < MB : plus près de A",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "40",
+							"b": "45",
+							"j": "1",
+							"k": "2",
+							"w": "5"
+						},
+						"description": "Erreur : plus près de B quand MA < MB",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "40",
+							"b": "35",
+							"j": "2",
+							"k": "3",
+							"w": "5"
+						},
+						"description": "MA > MB : plus près de B",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0;2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "1",
+							"w": "5",
+							"pE": "34",
+							"pF": "41",
+							"pG": "28",
+							"pH": "50",
+							"qE": "3.4",
+							"qF": "4.6",
+							"qG": "2.8",
+							"qH": "4.5"
+						},
+						"description": "E et G",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["0;1;2;3"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "1",
+							"w": "5",
+							"pE": "34",
+							"pF": "41",
+							"pG": "28",
+							"pH": "50",
+							"qE": "3.4",
+							"qF": "4.6",
+							"qG": "2.8",
+							"qH": "4.5"
+						},
+						"description": "Erreur : tous",
+						"variationIndex": 2
+					},
+					{
+						"description": "Sens 1 : la bonne fin",
+						"variationIndex": 3,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "Sens 1, erreur : le milieu du segment",
+						"variationIndex": 3,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "Sens 1, erreur : sur le segment",
+						"variationIndex": 3,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["2"]
+					},
+					{
+						"description": "Sens 2 : la bonne fin",
+						"variationIndex": 3,
+						"variables": {
+							"k": "2"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "Sens 2, erreur : le milieu du segment",
+						"variationIndex": 3,
+						"variables": {
+							"k": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "Sens 2, erreur : sur le segment",
+						"variationIndex": 3,
+						"variables": {
+							"k": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["2"]
+					},
+					{
+						"description": "Sens 1, erreur : plus près d'une extrémité",
+						"variationIndex": 3,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["3"]
+					},
+					{
+						"description": "CA = CB = 4,5 : oui",
+						"variationIndex": 4,
+						"variables": {
+							"k": "1",
+							"c": "45",
+							"d": "3",
+							"s": "1",
+							"u": "-1",
+							"q": "4.5",
+							"x": "0",
+							"y": "3.35410196625",
+							"j": "0"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "CA = CB, erreur : non",
+						"variationIndex": 4,
+						"variables": {
+							"k": "1",
+							"c": "45",
+							"d": "3",
+							"s": "1",
+							"u": "-1",
+							"q": "4.5",
+							"x": "0",
+							"y": "3.35410196625",
+							"j": "0"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "CA = 4,8 et CB = 4,4 : non",
+						"variationIndex": 4,
+						"variables": {
+							"k": "2",
+							"c": "48",
+							"d": "4",
+							"s": "1",
+							"u": "-1",
+							"q": "4.4",
+							"x": "0.306666666667",
+							"y": "3.479361371797",
+							"j": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "CA ≠ CB, erreur : au-dessus du milieu (à l'œil)",
+						"variationIndex": 4,
+						"variables": {
+							"k": "2",
+							"c": "48",
+							"d": "4",
+							"s": "1",
+							"u": "-1",
+							"q": "4.4",
+							"x": "0.306666666667",
+							"y": "3.479361371797",
+							"j": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["2"]
+					},
+					{
+						"description": "CA ≠ CB, erreur : oui",
+						"variationIndex": 4,
+						"variables": {
+							"k": "2",
+							"c": "50",
+							"d": "2",
+							"s": "2",
+							"u": "1",
+							"q": "5.2",
+							"x": "-0.17",
+							"y": "4.12202620079",
+							"j": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "C sur d : oui",
+						"variationIndex": 5,
+						"variables": {
+							"k": "1",
+							"h": "28",
+							"o": "8",
+							"s": "1",
+							"x": "0",
+							"j": "0"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "C sur d, erreur : on ne peut pas savoir",
+						"variationIndex": 5,
+						"variables": {
+							"k": "1",
+							"h": "28",
+							"o": "8",
+							"s": "1",
+							"x": "0",
+							"j": "0"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["2"]
+					},
+					{
+						"description": "C à côté de d : non",
+						"variationIndex": 5,
+						"variables": {
+							"k": "2",
+							"h": "25",
+							"o": "7",
+							"s": "2",
+							"x": "0.7",
+							"j": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "C à côté de d, erreur : oui",
+						"variationIndex": 5,
+						"variables": {
+							"k": "2",
+							"h": "25",
+							"o": "7",
+							"s": "2",
+							"x": "0.7",
+							"j": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "C à côté de d, erreur : on ne peut pas savoir",
+						"variationIndex": 5,
+						"variables": {
+							"k": "2",
+							"h": "25",
+							"o": "7",
+							"s": "1",
+							"x": "-0.7",
+							"j": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["2"]
+					},
+					{
+						"description": "Côté de A : plus près de A",
+						"variationIndex": 6,
+						"variables": {
+							"k": "1",
+							"j": "0"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "Côté de A, erreur : le côté inversé",
+						"variationIndex": 6,
+						"variables": {
+							"k": "1",
+							"j": "0"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "Côté de B : plus près de B",
+						"variationIndex": 6,
+						"variables": {
+							"k": "2",
+							"j": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "Côté de B, erreur : le côté inversé",
+						"variationIndex": 6,
+						"variables": {
+							"k": "2",
+							"j": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "Sur la médiatrice : MA = MB",
+						"variationIndex": 6,
+						"variables": {
+							"k": "3",
+							"j": "2"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["2"]
+					},
+					{
+						"description": "Sur la médiatrice, erreur : plus près de A",
+						"variationIndex": 6,
+						"variables": {
+							"k": "3",
+							"j": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["0"]
+					}
+				],
+				"description": "La médiatrice d'un segment est l'ensemble des points à égale distance de ses extrémités : trouver MB quand M est sur la médiatrice, dire si un point y est d'après MA et MB"
+			},
+			"changements": {
+				"ajoutees": [4, 5, 6, 7],
+				"corrigees": [],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "ed444b1d-6cba-402a-99f7-6dee2f5fc1dd",
+			"title": "Construire la médiatrice d'un segment",
+			"fichier": "ed444b1d.json",
+			"avant": {
+				"variations": [
+					{
+						"statement": "Construis la médiatrice du segment $[AB]$ avec le compas et la règle.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite m = mediatrice(A, B)\n---\n{{if:k==1|A = point(3, 4)\nB = point(6, 5)|{{if:k==2|A = point(2.5, 3)\nB = point(7, 3)|A = point(4, 2)\nB = point(5.5, 6)}}}}\nsegment(A, B)\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Deux cercles de même rayon**, centrés en $A$ et en $B$ (par exemple de rayon $AB$), se coupent en deux points $P$ et $Q$.",
+								"$P$ et $Q$ sont chacun à égale distance de $A$ et de $B$ : ils sont sur la médiatrice. La droite $\\textcolor{{{color:primary.0}}}{(PQ)}$ est la médiatrice de $[AB]$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": [
+							"cercle(3;4;6;5)|cercle(6;5;3;4)|droite(3.633974596215561;7.098076211353316;5.366025403784438;1.901923788646684)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "1"
+						},
+						"description": "Segment 1 : deux cercles de rayon AB, droite (PQ)",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(2.5;3;7;3)|cercle(7;3;2.5;3)|droite(4.75;6.897114317029974;4.75;-0.897114317029974)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "2"
+						},
+						"description": "Segment 2 : construite",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(4;2;5.5;6)|cercle(5.5;6;4;2)|droite(1.2858983848622456;5.299038105676658;8.214101615137753;2.700961894323342)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "3"
+						},
+						"description": "Segment 3 : construite",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["droite(2.5;3;2.5000000000000004;7.5)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "2"
+						},
+						"description": "Erreur : perpendiculaire par A, à l'œil",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["cercle(3;4;6;5)|cercle(6;5;3;4)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "1"
+						},
+						"description": "Erreur : les cercles sans la droite",
+						"variationIndex": 0
+					}
+				],
+				"description": "Au compas et à la règle : deux cercles de même rayon centrés aux extrémités du segment se coupent en deux points de la médiatrice"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "Construis la médiatrice du segment $[AB]$ avec le compas et la règle.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite m = mediatrice(A, B)\n---\n{{if:k==1|A = point(3, 4)\nB = point(6, 5)|{{if:k==2|A = point(2.5, 3)\nB = point(7, 3)|A = point(4, 2)\nB = point(5.5, 6)}}}}\nsegment(A, B)\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Deux cercles de même rayon**, centrés en $A$ et en $B$ (par exemple de rayon $AB$), se coupent en deux points $P$ et $Q$.",
+								"$P$ et $Q$ sont chacun à égale distance de $A$ et de $B$ : ils sont sur la médiatrice. La droite $\\textcolor{{{color:primary.0}}}{(PQ)}$ est la médiatrice de $[AB]$."
+							]
+						}
+					},
+					{
+						"statement": "Construis la médiatrice du segment $[AB]$ avec la règle graduée et l'équerre.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, regle, point, equerre\nverifier: droite m = mediatrice(A, B)\n---\n{{if:k==1|A = point(2, 3)\nB = point(8, 3)|{{if:k==2|A = point(1.5, 2)\nB = point(6.3, 5.6)|A = point(5, 1.2)\nB = point(5, 6.8)}}}}\nsegment(A, B)\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..3"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Le milieu.** On pose la règle graduée le long de $[AB]$, le 0 en $A$ : {{if:k==1|$AB = 6~\\unit{cm}$, le milieu $I$ est à $3~\\unit{cm}$ de $A$.|{{if:k==2|$AB = 6~\\unit{cm}$, le milieu $I$ est à $3~\\unit{cm}$ de $A$.|$AB = 5,6~\\unit{cm}$, le milieu $I$ est à $2,8~\\unit{cm}$ de $A$.}}}}",
+								"**La perpendiculaire.** On pose l'équerre le long de $[AB]$, l'angle droit en $I$ : la droite tracée est $\\textcolor{{{color:primary.0}}}{\\text{la médiatrice de } [AB]}$."
+							]
+						},
+						"hint": "Commence par placer le milieu de $[AB]$ avec la règle graduée."
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": [
+							"cercle(3;4;6;5)|cercle(6;5;3;4)|droite(3.633974596215561;7.098076211353316;5.366025403784438;1.901923788646684)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "1"
+						},
+						"description": "Segment 1 : deux cercles de rayon AB, droite (PQ)",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(2.5;3;7;3)|cercle(7;3;2.5;3)|droite(4.75;6.897114317029974;4.75;-0.897114317029974)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "2"
+						},
+						"description": "Segment 2 : construite",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(4;2;5.5;6)|cercle(5.5;6;4;2)|droite(1.2858983848622456;5.299038105676658;8.214101615137753;2.700961894323342)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"k": "3"
+						},
+						"description": "Segment 3 : construite",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["droite(2.5;3;2.5000000000000004;7.5)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "2"
+						},
+						"description": "Erreur : perpendiculaire par A, à l'œil",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["cercle(3;4;6;5)|cercle(6;5;3;4)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"k": "1"
+						},
+						"description": "Erreur : les cercles sans la droite",
+						"variationIndex": 0
+					},
+					{
+						"description": "Segment 1 : règle de A vers B, milieu, équerre",
+						"variationIndex": 1,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["regle(2;3;8;3;1)|point(5;3)|droite(5;3;5;9)"]
+					},
+					{
+						"description": "Segment 2 : règle de A vers B, milieu, équerre",
+						"variationIndex": 1,
+						"variables": {
+							"k": "2"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["regle(1.5;2;6.3;5.6;1)|point(3.9;3.8)|droite(3.9;3.8;0.3;8.6)"]
+					},
+					{
+						"description": "Segment 3 : règle de A vers B, milieu, équerre",
+						"variationIndex": 1,
+						"variables": {
+							"k": "3"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["regle(5;1.2;5;6.8;1)|point(5;4)|droite(5;4;-0.6;4)"]
+					},
+					{
+						"description": "Le 0 en B : juste aussi",
+						"variationIndex": 1,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["regle(8;3;2;3;1)|point(5;3)|droite(5;3;5;9)"]
+					},
+					{
+						"description": "Erreur : milieu décalé de 3 mm, perpendiculaire par ce point",
+						"variationIndex": 1,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["regle(2;3;8;3;1)|point(5.3;3)|droite(5.3;3;5.3;9)"]
+					},
+					{
+						"description": "Erreur : droite par le milieu, pas perpendiculaire",
+						"variationIndex": 1,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["regle(2;3;8;3;1)|point(5;3)|droite(5;3;6;5)"]
+					},
+					{
+						"description": "Erreur : [AB] oblique, perpendiculaire en A",
+						"variationIndex": 1,
+						"variables": {
+							"k": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["regle(1.5;2;6.3;5.6;1)|point(3.9;3.8)|droite(1.5;2;-2.1;6.8)"]
+					}
+				],
+				"description": "Au compas et à la règle : deux cercles de même rayon centrés aux extrémités du segment se coupent en deux points de la médiatrice"
+			},
+			"changements": {
+				"ajoutees": [2],
+				"corrigees": [],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		}
+	]
+}
