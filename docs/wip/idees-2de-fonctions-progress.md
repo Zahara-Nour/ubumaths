@@ -45,3 +45,13 @@ _Mis à jour le 2026-11-29, après #3372._
   relu par la session : corrections demandées et faites (N3 forme stricte puis attendus décimaux, N1 positions tirées,
   V9 courbe lisible à ±8, V13 consigne en fractions, V16 specs à graine fixe comme les originales, V17 tableau à
   compléter). Rendu vérifié à l'écran en base locale (22 copies « (essai local) », test Playwright jetable retiré).
+
+### 2026-11-29 : migrations du lot (seconde PR)
+
+- Ids de N1–N4 (créés en brouillon par David) reportés dans les fichiers ; N4 : `"point": null` explicite (pas de
+  point de 2de pour f(n + 1), cf. phase 0), exigé par `migration-rangement.ts`.
+- `20261129140514_questions_idees_2de_fonctions_rangement_tags.sql` : N1–N4 rangés (N1 2-473, N2 2-355, N3 2-495,
+  N4 sans tag), niveau 2 ajouté à 0f673c27, 7f82d15a, 95ee57c8 (G1). Les 14 autres publiés : déjà rangés.
+- `20261129140536_questions_idees_2de_fonctions_publies_contenu.sql` : 29 variations sur 17 publiés. La 30ᵉ
+  (brouillon 5eec6d7d, 3 variations) est déjà en prod par le `create-questions --publier` de David (relu au MCP).
+- Fixtures rejouées : 687 verts ; corps des deux migrations vidé sur copie → 10 rouges ; restauré à l'identique.
