@@ -121,7 +121,7 @@ describe('construction — erreurs situées', () => {
 		expect(
 			messages(block('fenetre: 0 ; 10 ; 0 ; 6', 'verifier: cercle_par A ; B', '---'))
 		).toContain(
-			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment)'
+			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc)'
 		);
 	});
 
@@ -325,5 +325,130 @@ describe('nom du bloc (décision de David du 2026-10-25)', () => {
 			].join('\n')
 		).children[0];
 		expect(node?.type).not.toBe('figure');
+	});
+});
+
+describe('arc de cercle (outil n° 84, chantier `outil-compas-arcs`, 2026-11-29)', () => {
+	const messages = (markdown: string) => firstNode(markdown).errors.map((e) => e.message);
+	const BODY = ['---', 'O = point(4, 4)', 'A = point(6, 4)', 'B = point(4, 6)', 'C = point(2, 4)'];
+
+	it('`verifier: arc(A, O, B)` : les trois points, l’auteur dans son ordre', () => {
+		const node = firstNode(
+			block('fenetre: 0 ; 10 ; 0 ; 8', 'grille: 1', 'verifier: arc(A, O, B)', ...BODY)
+		);
+		expect(node.errors).toEqual([]);
+		expect(node.construction).toEqual({
+			tools: ['compas'],
+			checks: [{ kind: 'arc', points: ['A', 'O', 'B'], line: 3 }]
+		});
+	});
+
+	it('papier uni : le compas aussi, déduit', () => {
+		const node = firstNode(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(A, O, B)', ...BODY));
+		expect(node.errors).toEqual([]);
+		expect(node.construction?.tools).toEqual(['compas']);
+	});
+
+	it('`outils: compas` écrit, deux arcs : une forme', () => {
+		const node = firstNode(
+			block(
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'grille: 1',
+				'outils: compas',
+				'verifier: arc(A, O, B)',
+				'verifier: arc( B ,O,C )',
+				...BODY
+			)
+		);
+		expect(node.errors).toEqual([]);
+		expect(node.construction?.checks).toEqual([
+			{ kind: 'arc', points: ['A', 'O', 'B'], line: 4 },
+			{ kind: 'arc', points: ['B', 'O', 'C'], line: 5 }
+		]);
+	});
+
+	it('erreur : pas trois points', () => {
+		expect(messages(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(A, O)', ...BODY))).toContain(
+			'Ligne 2 : arc attend trois points, le centre au milieu : « arc(A, O, B) » (centre O, de A à B dans le sens inverse des aiguilles d’une montre)'
+		);
+	});
+
+	it('erreur : les deux extrémités sont le même point', () => {
+		expect(messages(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(A, O, A)', ...BODY))).toContain(
+			'Ligne 2 : arc(A, O, A) : les deux extrémités doivent être différentes (le cercle entier : « verifier: cercle c = cercle(O, passant=A) »)'
+		);
+	});
+
+	it('erreur : le centre est une extrémité', () => {
+		expect(messages(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(O, O, B)', ...BODY))).toContain(
+			'Ligne 2 : arc(O, O, B) : le centre O doit être différent des extrémités'
+		);
+	});
+
+	it('erreur : deux fois le même arc', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'verifier: arc(A, O, B)',
+					'verifier: arc(A, O, B)',
+					...BODY
+				)
+			)
+		).toContain('Ligne 3 : deux fois le même arc arc(A, O, B)');
+	});
+
+	it('erreur : un arc ne se mêle pas à d’autres vérifications', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'grille: 1',
+					'outils: compas',
+					'verifier: arc(A, O, B)',
+					'verifier: cercle c = cercle(O, passant=A)',
+					...BODY
+				)
+			)
+		).toContain(
+			'Ligne 4 : arc(A, O, B) : un arc de cercle ne se mêle pas à d’autres vérifications'
+		);
+	});
+
+	it('erreur : un outil hors de la palette', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'outils: compas, droite',
+					'verifier: arc(A, O, B)',
+					...BODY
+				)
+			)
+		).toContain('Ligne 3 : arc(A, O, B) : outil droite hors de la palette (compas)');
+	});
+
+	it('erreur : sans le compas', () => {
+		expect(
+			messages(
+				block('fenetre: 0 ; 10 ; 0 ; 8', 'outils: segment', 'verifier: arc(A, O, B)', ...BODY)
+			)
+		).toContain('Ligne 3 : arc se trace avec l’outil compas (outils: compas)');
+	});
+
+	it('erreur : pas dans une figure composée', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'outils: compas, segment',
+					'verifier: arc(A, O, B)',
+					'verifier: segment [AB]',
+					...BODY
+				)
+			)
+		).toContain(
+			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, segment [AC], cercle, point)'
+		);
 	});
 });

@@ -13,7 +13,9 @@
  * entier le plus proche, ‹ › le décalent, Retourner change de côté (lot 5) ; règle
  * graduée : le 0, puis la direction la posent (`regle(…)` dans la réponse), le
  * segment s'arrête sur ses graduations du mm, ‹ › décalent son bout d'1 mm,
- * Retourner change son bord (chantier `regle-graduee`, ADR 0036) ; « Effacer »
+ * Retourner change son bord (chantier `regle-graduee`, ADR 0036) ; compas d'une question
+ * d'arcs (outil n° 84) : le centre, le départ, puis l'arc suit le pointeur (`trackArc`,
+ * angle cumulé), un toucher sur l'arrivée le trace (un tour complet : le cercle) ; « Effacer »
  * enlève le départ ou la droite en attente, sinon le dernier objet. Comportements validés
  * par David le 2026-10-25 (`docs/archive/wip/geometrie-validation-progress.md` § 5).
  *
@@ -32,6 +34,8 @@ import {
 import type { FigureStep } from '#lib/ubumark/types/figure.ts';
 import {
 	CONSTRUCTION_ANSWER_LIMITS,
+	FULL_TURN_DEG,
+	arcEndOf,
 	isDrawnLine,
 	serializeConstructionAnswer,
 	type DrawnLine,
@@ -61,6 +65,7 @@ import {
 	type LineCodage
 } from './line';
 import { circleLengthRulers, circleSolution, isCircleCheck, type CircleSolution } from './circle';
+import { arcSolution, isArcCheck, type ArcSolution } from './arc';
 import { polygonSolution } from './polygon';
 import { ruledPolygonCorrection, ruledPolygonRulers, ruledPolygonSolution } from './ruled-polygon';
 import { diagonalRectangleCorrection, diagonalRectangleSolution } from './diagonal-rectangle';
@@ -108,6 +113,19 @@ export interface Drawing {
 	span?: { a: Position; b: Position } | null;
 	/** Rapporteur posé (lot 5), gardé d'un repère à l'autre */
 	protractor?: Protractor | null;
+	/** Compas d'une question d'arcs (outil n° 84) : piqué, ouvert, il tourne */
+	arc?: PendingArc | null;
+}
+
+/**
+ * Arc en cours (outil n° 84) : le centre, le départ (l'ouverture du compas) et l'angle
+ * dont la mine a tourné depuis le départ, en degrés cumulés dans le sens trigonométrique
+ * de la figure (négatif : sens des aiguilles d'une montre), borné à un tour
+ */
+export interface PendingArc {
+	center: Position;
+	from: Position;
+	sweep: number;
 }
 
 /**
@@ -126,6 +144,8 @@ export interface Protractor {
 export interface TapOptions {
 	/** Rayon du rapporteur à poser, en unités de la figure */
 	protractorRadius?: number;
+	/** Question d'arcs (outil n° 84) : le Compas trace des arcs */
+	arcs?: boolean;
 }
 
 export interface FigureWindow {
@@ -400,6 +420,199 @@ export function nudgeRulerEnd(drawing: Drawing, delta: number, options: RulerOpt
 	});
 }
 
+/** Angle signé (degrés, dans ]-180, 180]) de la direction `from` à la direction `to` */
+function signedDegrees(from: Position, to: Position): number {
+	const angle =
+		(Math.atan2(from.x * to.y - from.y * to.x, from.x * to.x + from.y * to.y) * 180) / Math.PI;
+	return angle === -180 ? 180 : angle;
+}
+
+/**
+ * La mine du compas suit le pointeur (outil n° 84) : l'angle tourné depuis la dernière
+ * position s'ajoute (le plus petit, dans un sens ou dans l'autre), borné à un tour ;
+ * rien sans arc en cours ou au centre même
+ */
+export function trackArc(drawing: Drawing, position: Position): Drawing {
+	const pending = drawing.arc;
+	if (!pending) return drawing;
+	const { center, from, sweep } = pending;
+	const to = { x: position.x - center.x, y: position.y - center.y };
+	if (Math.hypot(to.x, to.y) <= SAME_TAP_EPSILON) return drawing;
+	const t = (sweep * Math.PI) / 180;
+	const dx = from.x - center.x;
+	const dy = from.y - center.y;
+	const current = {
+		x: dx * Math.cos(t) - dy * Math.sin(t),
+		y: dx * Math.sin(t) + dy * Math.cos(t)
+	};
+	const next = Math.min(
+		FULL_TURN_DEG,
+		Math.max(-FULL_TURN_DEG, sweep + signedDegrees(current, to))
+	);
+	return { ...drawing, arc: { ...pending, sweep: next } };
+}
+
+/**
+ * Tourner la mine sans pointeur (clavier, boutons ↺ ↻ ; revue de l'outil n° 84) : `delta`
+ * degrés de plus (sens trigonométrique si positif), bornés à un tour ; rien sans arc en cours
+ */
+export function turnArc(drawing: Drawing, delta: number): Drawing {
+	const pending = drawing.arc;
+	if (!pending) return drawing;
+	const sweep = Math.min(FULL_TURN_DEG, Math.max(-FULL_TURN_DEG, pending.sweep + delta));
+	return { ...drawing, arc: { ...pending, sweep } };
+}
+
+/**
+ * Reprendre un arc levé en chemin (revue de l'outil n° 84) : le compas repiqué au centre
+ * d'un arc (ou d'un cercle) déjà tracé, le départ touché s'aimante d'abord à un bout de ces
+ * arcs, sinon il est ramené sur leur cercle s'il en est proche ; null : aucun trait du
+ * compas de ce centre près du toucher (l'aimantation habituelle s'applique)
+ *
+ * @param radius - Rayon d'aimantation, en unités de la figure
+ */
+export function resumeArcStart(
+	center: Position,
+	tap: Position,
+	objects: readonly DrawnObject[],
+	radius: number
+): Position | null {
+	const scale = Math.max(1, Math.abs(center.x), Math.abs(center.y));
+	const sameCenter = (x: number, y: number) =>
+		Math.hypot(x - center.x, y - center.y) <= 1e-9 * scale;
+	const ends: Position[] = [];
+	const radii: number[] = [];
+	for (const o of objects) {
+		if (o.kind === 'arc' && sameCenter(o.cx, o.cy)) {
+			ends.push({ x: o.sx, y: o.sy }, arcEndOf(o));
+			radii.push(Math.hypot(o.sx - o.cx, o.sy - o.cy));
+		} else if (o.kind === 'cercle' && sameCenter(o.cx, o.cy)) {
+			radii.push(Math.hypot(o.x - o.cx, o.y - o.cy));
+		}
+	}
+	const distanceToTap = (p: Position) => Math.hypot(p.x - tap.x, p.y - tap.y);
+	const end = ends
+		.filter((p) => distanceToTap(p) <= radius)
+		.sort((p, q) => distanceToTap(p) - distanceToTap(q))[0];
+	if (end) return { x: end.x, y: end.y };
+	const d = Math.hypot(tap.x - center.x, tap.y - center.y);
+	if (d <= SAME_TAP_EPSILON) return null;
+	const r = radii
+		.filter((value) => Math.abs(d - value) <= radius)
+		.sort((p, q) => Math.abs(d - p) - Math.abs(d - q))[0];
+	if (r === undefined) return null;
+	return {
+		x: center.x + ((tap.x - center.x) * r) / d + 0,
+		y: center.y + ((tap.y - center.y) * r) / d + 0
+	};
+}
+
+/** Le point de la figure (ou nœud) le plus proche du toucher, s'il est sur le cercle */
+function onCircleNear(
+	pending: PendingArc,
+	tap: Position,
+	candidates: readonly Position[],
+	radius: number
+): Position | null {
+	const r = Math.hypot(pending.from.x - pending.center.x, pending.from.y - pending.center.y);
+	let best: Position | null = null;
+	let bestDistance = Infinity;
+	for (const p of candidates) {
+		const scale = Math.max(1, Math.abs(p.x), Math.abs(p.y), r);
+		const onCircle =
+			Math.abs(Math.hypot(p.x - pending.center.x, p.y - pending.center.y) - r) <= 1e-9 * scale;
+		const d = Math.hypot(p.x - tap.x, p.y - tap.y);
+		if (onCircle && d <= radius && d < bestDistance) {
+			best = p;
+			bestDistance = d;
+		}
+	}
+	return best;
+}
+
+/**
+ * L'arrivée d'un arc (outil n° 84) : aimantée sur le cercle, au point de la figure (ou au
+ * nœud du quadrillage, `candidates`) qui y est et que touche le doigt ; sinon le toucher
+ * ramené sur le cercle
+ *
+ * @param radius - Rayon d'aimantation, en unités de la figure
+ */
+export function snapArcEnd(
+	pending: PendingArc,
+	tap: Position,
+	candidates: readonly Position[],
+	radius: number
+): Position {
+	const near = onCircleNear(pending, tap, candidates, radius);
+	if (near) return { x: near.x, y: near.y };
+	const { center, from } = pending;
+	const r = Math.hypot(from.x - center.x, from.y - center.y);
+	const d = Math.hypot(tap.x - center.x, tap.y - center.y);
+	if (d <= SAME_TAP_EPSILON) return { x: from.x, y: from.y };
+	return {
+		x: center.x + ((tap.x - center.x) * r) / d + 0,
+		y: center.y + ((tap.y - center.y) * r) / d + 0
+	};
+}
+
+/** Les nœuds du quadrillage à moins de `radius` du toucher (dans la fenêtre) */
+export function gridNodesNear(
+	tap: Position,
+	grid: FigureStep,
+	radius: number,
+	window?: FigureWindow
+): Position[] {
+	const nodes: Position[] = [];
+	const [i0, i1] = [Math.floor((tap.x - radius) / grid.x), Math.ceil((tap.x + radius) / grid.x)];
+	const [j0, j1] = [Math.floor((tap.y - radius) / grid.y), Math.ceil((tap.y + radius) / grid.y)];
+	for (let i = i0; i <= i1; i++) {
+		for (let j = j0; j <= j1; j++) {
+			const p = { x: i * grid.x + 0, y: j * grid.y + 0 };
+			if (Math.hypot(p.x - tap.x, p.y - tap.y) > radius) continue;
+			if (window && !(p.x >= window.xMin - 1e-9 && p.x <= window.xMax + 1e-9)) continue;
+			if (window && !(p.y >= window.yMin - 1e-9 && p.y <= window.yMax + 1e-9)) continue;
+			nodes.push(p);
+		}
+	}
+	return nodes;
+}
+
+/**
+ * Le toucher de l'arrivée (outil n° 84) : l'angle tourné le plus proche de celui suivi
+ * (sans mouvement : l'arc le plus court) ; un tour : le cercle entier ; toucher le
+ * départ sans avoir tourné ne fait rien
+ */
+function closeArc(drawing: Drawing, pending: PendingArc, position: Position): Drawing {
+	const { center, from, sweep } = pending;
+	const to = { x: position.x - center.x, y: position.y - center.y };
+	if (Math.hypot(to.x, to.y) <= SAME_TAP_EPSILON) return drawing;
+	const turned =
+		Math.abs(sweep) >= FULL_TURN_DEG
+			? sweep
+			: (() => {
+					const phi = signedDegrees({ x: from.x - center.x, y: from.y - center.y }, to);
+					return phi + FULL_TURN_DEG * Math.round((sweep - phi) / FULL_TURN_DEG);
+				})();
+	if (Math.abs(turned) >= FULL_TURN_DEG - 1e-9) {
+		return withObject(drawing, {
+			kind: 'cercle',
+			cx: center.x,
+			cy: center.y,
+			x: from.x,
+			y: from.y
+		});
+	}
+	if (Math.abs(turned) <= 1e-9) return drawing;
+	return withObject(drawing, {
+		kind: 'arc',
+		cx: center.x,
+		cy: center.y,
+		sx: from.x,
+		sy: from.y,
+		deg: turned
+	});
+}
+
 /** Équerre, premier toucher : la droite à longer (le départ éventuel est oublié) */
 export function chooseGuide(drawing: Drawing, guide: StraightTrait): Drawing {
 	return { objects: drawing.objects, start: null, guide };
@@ -451,9 +664,19 @@ export function addTap(
 			by: b.y
 		});
 	}
+	if (tool === 'compas' && options.arcs && drawing.arc)
+		return closeArc(drawing, drawing.arc, position);
 	const { start } = drawing;
 	if (!start) return { objects: drawing.objects, start: position };
 	if (Math.hypot(position.x - start.x, position.y - start.y) <= SAME_TAP_EPSILON) return drawing;
+	// Question d'arcs (outil n° 84) : le second toucher ouvre le compas, l'arc reste à tourner
+	if (tool === 'compas' && options.arcs) {
+		return {
+			objects: drawing.objects,
+			start: null,
+			arc: { center: start, from: position, sweep: 0 }
+		};
+	}
 	if (tool === 'report') {
 		return { objects: drawing.objects, start: null, span: { a: start, b: position } };
 	}
@@ -514,7 +737,7 @@ function lastUsesSpan(drawing: Drawing): boolean {
  * piqué depuis ; sinon le dernier objet (l'écartement reste pris)
  */
 export function eraseLast(drawing: Drawing): Drawing {
-	if (drawing.start || drawing.guide) return cancelPending(drawing);
+	if (drawing.start || drawing.guide || drawing.arc) return cancelPending(drawing);
 	if (drawing.span && !lastUsesSpan(drawing)) return cancelPending(drawing);
 	// Rapporteur posé : ses repères d'abord, puis lui
 	if (drawing.protractor && !lastIsMarkOf(drawing)) return cancelPending(drawing);
@@ -527,6 +750,7 @@ export function canErase(drawing: Drawing): boolean {
 		Boolean(drawing.guide) ||
 		Boolean(drawing.span) ||
 		Boolean(drawing.protractor) ||
+		Boolean(drawing.arc) ||
 		drawing.objects.length > 0
 	);
 }
@@ -550,7 +774,8 @@ export function solutionLines(
 			check.kind === 'point' ||
 			check.kind === 'cercle' ||
 			check.kind === 'mesure' ||
-			check.kind === 'mesure_segment'
+			check.kind === 'mesure_segment' ||
+			check.kind === 'arc'
 		) {
 			return [];
 		}
@@ -617,6 +842,14 @@ export function solutionCircles(
 	shapes?: FigureShapes
 ): CircleSolution[] {
 	return circleSolution(checks.filter(isCircleCheck), expected, points, shapes);
+}
+
+/** Les arcs à tracer (outil n° 84) : centre, départ, angle balayé (sens trigonométrique) */
+export function solutionArcs(
+	checks: readonly ConstructionCheck[],
+	points: ReadonlyMap<string, Position>
+): ArcSolution[] {
+	return arcSolution(checks.filter(isArcCheck), points);
 }
 
 /** Le triangle à construire (lot 4) : arcs de report et codage des longueurs ; null sinon */

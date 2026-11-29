@@ -32,6 +32,11 @@
 	  la correction, la règle posée en A et le bon segment ; cercle de rayon donné
 	  en cm (PR 3) : au compas, l'ouverture s'aimante à la graduation du mm, ‹ › la
 	  décalent d'1 mm ; à la correction, la règle posée au centre et le cercle ;
+	- arcs de cercle (outil n° 84, `verifier: arc(A, O, B)`) : au compas, le centre,
+	  puis le départ (l'ouverture), puis l'arc suit le pointeur (souris, ou doigt qui
+	  glisse) comme la mine d'un vrai compas ; un toucher sur l'arrivée (aimantée sur le
+	  cercle, aux nœuds ou aux points de la figure) le trace ; sans mouvement, l'arc le
+	  plus court ; un tour complet, le cercle ; à la correction, les arcs attendus ;
 	- clavier : les points nommés sont des boutons (Tab, puis Entrée ou Espace),
 	  avec les instruments les intersections aussi, et les droites pour l'équerre ;
 	  sur quadrillage, un curseur se déplace de nœud en nœud avec les flèches ;
@@ -80,6 +85,8 @@
 		type Trait
 	} from '#lib/questions/construction/instruments.ts';
 	import {
+		arcEndOf,
+		isDrawnArc,
 		isDrawnCircle,
 		isDrawnLine,
 		isDrawnPoint,
@@ -109,6 +116,11 @@
 		clipLineToWindow,
 		currentRuler,
 		eraseLast,
+		gridNodesNear,
+		resumeArcStart,
+		snapArcEnd,
+		trackArc,
+		turnArc,
 		flipProtractor,
 		flipRuler,
 		markDegree,
@@ -118,6 +130,7 @@
 		snapTap,
 		snapWithInstruments,
 		snapToGrid,
+		solutionArcs,
 		solutionCircles,
 		solutionCodages,
 		solutionLines,
@@ -130,6 +143,7 @@
 		solutionTriangle,
 		type ConstructionAnswerInput,
 		type Drawing,
+		type PendingArc,
 		type Protractor as PosedProtractor,
 		type RulerShape
 	} from '#lib/questions/construction/drawing.ts';
@@ -173,6 +187,7 @@
 		guide?: StraightTrait | null;
 		span?: { a: Position; b: Position } | null;
 		protractor?: PosedProtractor | null;
+		arc?: PendingArc | null;
 	} | null>(null);
 	/** Outil choisi dans la palette, lié au bloc comme `pending` */
 	let chosen = $state.raw<{ node: FigureNode; tool: ConstructionTool } | null>(null);
@@ -200,6 +215,8 @@
 	let lines = $derived(objects.filter(isDrawnLine));
 	let placedPoints = $derived(objects.filter(isDrawnPoint));
 	let circles = $derived(objects.filter(isDrawnCircle));
+	/** Arcs du compas (outil n° 84) */
+	let arcs = $derived(objects.filter(isDrawnArc));
 	/** Cercles du report, dessinés comme ceux du compas */
 	let reports = $derived(
 		objects.filter(isDrawnReport).map((r) => ({
@@ -217,7 +234,8 @@
 		start: mine?.at ?? null,
 		...(mine?.guide && { guide: mine.guide }),
 		...(mine?.span && { span: mine.span }),
-		...(mine?.protractor && { protractor: mine.protractor })
+		...(mine?.protractor && { protractor: mine.protractor }),
+		...(mine?.arc && { arc: mine.arc })
 	});
 	/** Règle graduée posée (la dernière de la réponse), tant que l'élève trace */
 	let ruler = $derived(drawable ? currentRuler(drawing) : null);
@@ -227,6 +245,8 @@
 	let rulerMm = $derived(rulerSegmentMm(drawing, rulerLength));
 	let corrected = $derived(answer?.isCorrect === false || showSolution);
 	let checks = $derived(node.construction?.checks ?? []);
+	/** Question d'arcs (outil n° 84) : le Compas trace des arcs */
+	let arcCheck = $derived(checks.some((c) => c.kind === 'arc'));
 	let tools = $derived<ConstructionTool[]>(node.construction?.tools ?? ['droite']);
 	/** Palette au compas sans segment : le cercle de rayon donné en cm (PR 3) */
 	/**
@@ -265,6 +285,14 @@
 	let reportHint = $derived.by(() => {
 		if (!interactive) return '';
 		if (posedMeasure) return 'Lis la mesure sur le rapporteur, puis tape-la sous la figure.';
+		// Outil n° 84 : le compas d'une question d'arcs
+		if (arcCheck && tool === 'compas') {
+			if (drawing.arc) {
+				return 'Tourne le compas : glisse le doigt (ou la souris) dans le sens de l’arc, ou touche ↺ ↻, puis touche le point où il finit. Un tour complet trace le cercle.';
+			}
+			if (drawing.start) return 'Touche le point où commence l’arc, pour ouvrir le compas.';
+			return 'Touche où piquer le compas : le centre de l’arc.';
+		}
 		if (tool === 'rapporteur') {
 			if (drawing.protractor && measureCheck) {
 				return 'Lis la mesure sur le rapporteur, puis tape-la sous la figure. Pour le reposer, touche Rapporteur.';
@@ -326,7 +354,7 @@
 	let lineCheck = $derived(checks.some((c) => c.kind === 'droite'));
 	/** Quadrillage + segment ou point (ou droite à construire) : touchers sur les nœuds (sinon aimantation sur les points) */
 	let grid = $derived(
-		tool === 'segment' || tool === 'point' || lineCheck ? node.header.grid : null
+		tool === 'segment' || tool === 'point' || lineCheck || arcCheck ? node.header.grid : null
 	);
 	/**
 	 * Figure composée (outil n° 45) : les étapes de la correction, chacune avec ses points
@@ -403,13 +431,14 @@
 
 	function apply(next: Drawing) {
 		pending =
-			next.start || next.guide || next.span || next.protractor
+			next.start || next.guide || next.span || next.protractor || next.arc
 				? {
 						node,
 						at: next.start,
 						guide: next.guide ?? null,
 						span: next.span ?? null,
-						protractor: next.protractor ?? null
+						protractor: next.protractor ?? null,
+						arc: next.arc ?? null
 					}
 				: null;
 		hint = null;
@@ -443,7 +472,7 @@
 
 	function tapAt(position: Position) {
 		if (!drawable) return;
-		apply(addTap(drawing, position, tool, { protractorRadius }));
+		apply(addTap(drawing, position, tool, { protractorRadius, arcs: arcCheck }));
 	}
 
 	/** ‹ › et flèches : décaler le repère du rapporteur */
@@ -725,17 +754,69 @@
 		regle: 'Règle graduée'
 	};
 
-	/** Toucher (doigt, souris) : coordonnées de la fenêtre, puis de la figure */
-	function handleTap(event: MouseEvent, scene: FigureScene, width: number, height: number) {
+	/**
+	 * Un événement du pointeur en coordonnées de la figure, et le rayon d'aimantation
+	 * (unités de la figure) ; null hors d'un élément SVG
+	 */
+	function pointerToMath(
+		event: MouseEvent,
+		scene: FigureScene,
+		width: number,
+		height: number
+	): { math: Position; radius: number } | null {
 		const target = event.currentTarget;
-		if (!(target instanceof SVGGraphicsElement)) return;
+		if (!(target instanceof SVGGraphicsElement)) return null;
 		const matrix = target.getScreenCTM();
-		if (!matrix) return;
+		if (!matrix) return null;
 		const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
 		const transformer = createTransformer(scene.viewport, width, height);
-		const math = transformer.svgToMath(local.x, local.y);
 		// Rayon à l'écran → unités de la fenêtre (échelle d'affichage) → unités de la figure
 		const radius = SNAP_RADIUS_PX / Math.abs(matrix.a) / transformer.scaleX;
+		return { math: transformer.svgToMath(local.x, local.y), radius };
+	}
+
+	/**
+	 * Outil n° 84 : la mine du compas suit le pointeur (souris qui survole, doigt qui
+	 * glisse : l'iPhone n'a pas de survol, la zone ne fait alors pas défiler la page)
+	 */
+	function handlePointerMove(
+		event: PointerEvent,
+		scene: FigureScene,
+		width: number,
+		height: number
+	) {
+		if (!drawable || !drawing.arc) return;
+		const at = pointerToMath(event, scene, width, height);
+		if (at) apply(trackArc(drawing, at.math));
+	}
+
+	/** Toucher (doigt, souris) : coordonnées de la fenêtre, puis de la figure */
+	function handleTap(event: MouseEvent, scene: FigureScene, width: number, height: number) {
+		const at = pointerToMath(event, scene, width, height);
+		if (!at) return;
+		const { math, radius } = at;
+		// Outil n° 84 : l'arrivée de l'arc, aimantée sur le cercle (nœud, point de la figure)
+		if (tool === 'compas' && drawing.arc) {
+			const targets = grid ? null : snapTargets(scene);
+			const candidates = targets
+				? [...targets.points, ...targets.intersections]
+				: grid
+					? gridNodesNear(math, grid, radius, scene.viewport)
+					: [];
+			const end = snapArcEnd(drawing.arc, math, candidates, radius);
+			if (cursor) cursor = end;
+			tapAt(end);
+			return;
+		}
+		// Reprendre un arc levé en chemin : le départ va au bout (ou sur le cercle) d'un arc de ce centre
+		if (arcCheck && tool === 'compas' && drawing.start) {
+			const resumed = resumeArcStart(drawing.start, math, objects, radius);
+			if (resumed) {
+				if (cursor) cursor = resumed;
+				tapAt(resumed);
+				return;
+			}
+		}
 		if (grid) {
 			// Équerre (droite à construire sur quadrillage) : d'abord la droite à longer
 			if (tool === 'equerre' && !drawing.guide) {
@@ -846,6 +927,8 @@
 		const next = { x: at.x + move[0] * grid.x, y: at.y + move[1] * grid.y };
 		const { xMin, xMax, yMin, yMax } = scene.viewport;
 		cursor = next.x >= xMin && next.x <= xMax && next.y >= yMin && next.y <= yMax ? next : at;
+		// Outil n° 84 : la mine du compas suit le curseur clavier
+		if (drawing.arc) apply(trackArc(drawing, cursor));
 	}
 
 	/** Focus au clavier seulement (un clic donne aussi le focus : pas de curseur au centre) */
@@ -863,6 +946,7 @@
 		if (hintText) return hintText;
 		if (!cursor) {
 			if (drawing.guide) return 'Équerre : droite choisie, touche un point';
+			if (drawing.arc) return `Compas : arc de ${Math.round(Math.abs(drawing.arc.sweep))} degrés`;
 			if (drawing.start && tool === 'compas') return 'Compas : centre choisi';
 			if (drawing.start && tool === 'report')
 				return 'Report : premier point de l’écartement choisi';
@@ -900,6 +984,12 @@
 			return;
 		}
 		tapAt({ x: position.x, y: position.y });
+	}
+
+	/** Boutons ↺ ↻ (clavier, papier uni compris) : tourner la mine de 15° */
+	function turnTheArc(delta: number) {
+		if (!drawable) return;
+		apply(turnArc(drawing, delta));
 	}
 
 	function erase() {
@@ -1012,6 +1102,43 @@
 			};
 		});
 	}
+
+	/**
+	 * Un arc de cercle (outil n° 84) en chemin SVG : centre, départ, angle balayé en degrés
+	 * (sens trigonométrique de la figure si positif) ; un tour : le cercle, en deux moitiés
+	 */
+	function arcPath(
+		arc: { center: Position; from: Position; sweep: number },
+		scene: FigureScene,
+		width: number,
+		height: number
+	): string {
+		const transformer = createTransformer(scene.viewport, width, height);
+		const r = Math.hypot(arc.from.x - arc.center.x, arc.from.y - arc.center.y);
+		const rx = r * transformer.scaleX;
+		const ry = r * transformer.scaleY;
+		const start = transformer.mathToSvg(arc.from.x, arc.from.y);
+		const at = (deg: number) => {
+			const p = arcEndOf({
+				kind: 'arc',
+				cx: arc.center.x,
+				cy: arc.center.y,
+				sx: arc.from.x,
+				sy: arc.from.y,
+				deg
+			});
+			return transformer.mathToSvg(p.x, p.y);
+		};
+		// Sens trigonométrique de la figure (y vers le haut) = drapeau 0 à l'écran (y vers le bas)
+		const flag = arc.sweep > 0 ? 0 : 1;
+		if (Math.abs(arc.sweep) >= 360) {
+			const half = at(180);
+			return `M ${start.x} ${start.y} A ${rx} ${ry} 0 0 ${flag} ${half.x} ${half.y} A ${rx} ${ry} 0 0 ${flag} ${start.x} ${start.y}`;
+		}
+		const end = at(arc.sweep);
+		const large = Math.abs(arc.sweep) > 180 ? 1 : 0;
+		return `M ${start.x} ${start.y} A ${rx} ${ry} 0 ${large} ${flag} ${end.x} ${end.y}`;
+	}
 </script>
 
 {#snippet layer({ scene, width, height }: { scene: FigureScene; width: number; height: number })}
@@ -1034,7 +1161,9 @@
 					role="button"
 					tabindex="0"
 					aria-label="Quadrillage : flèches pour choisir un nœud, Entrée pour le toucher"
+					class:arc-en-cours={Boolean(drawing.arc)}
 					onclick={(event) => handleTap(event, scene, width, height)}
+					onpointermove={(event) => handlePointerMove(event, scene, width, height)}
 					onfocus={(event) => focusGrid(event, scene)}
 					onblur={() => (cursor = null)}
 					onkeydown={(event) => handleGridKey(event, scene)}
@@ -1049,7 +1178,9 @@
 					{height}
 					fill="transparent"
 					role="presentation"
+					class:arc-en-cours={Boolean(drawing.arc)}
 					onclick={(event) => handleTap(event, scene, width, height)}
+					onpointermove={(event) => handlePointerMove(event, scene, width, height)}
 				/>
 			{/if}
 		{/if}
@@ -1106,6 +1237,37 @@
 				r={Math.hypot(edge.x - center.x, edge.y - center.y)}
 			/>
 		{/each}
+		{#each arcs as a, i (i)}
+			<path
+				data-testid="arc-eleve"
+				class="cercle-eleve"
+				class:droite-juste={answer?.isCorrect === true}
+				class:droite-travail={workDone}
+				d={arcPath(
+					{ center: { x: a.cx, y: a.cy }, from: { x: a.sx, y: a.sy }, sweep: a.deg },
+					scene,
+					width,
+					height
+				)}
+			/>
+		{/each}
+		{#if drawable && drawing.arc}
+			{@const c = transformer.mathToSvg(drawing.arc.center.x, drawing.arc.center.y)}
+			{@const from = transformer.mathToSvg(drawing.arc.from.x, drawing.arc.from.y)}
+			<!-- Outil n° 84 : le cercle que suit la mine (trait fin), l'arc déjà tourné, le centre -->
+			<g data-testid="arc-en-cours" class="arc-en-cours-trace">
+				<path class="arc-guide" d={arcPath({ ...drawing.arc, sweep: 360 }, scene, width, height)} />
+				{#if drawing.arc.sweep !== 0}
+					<path
+						data-testid="arc-apercu"
+						class="arc-apercu"
+						d={arcPath(drawing.arc, scene, width, height)}
+					/>
+				{/if}
+				<circle class="depart" cx={c.x} cy={c.y} r="5" />
+				<circle class="depart" cx={from.x} cy={from.y} r="9" />
+			</g>
+		{/if}
 		{#each marks as mark, i (i)}
 			{@const t = markTick(mark, scene, width, height)}
 			{#if t}
@@ -1276,6 +1438,14 @@
 								<path data-testid="bonne-droite-angle-droit" class="bon-point-codage" {d} />
 							{/if}
 						{/each}
+					</g>
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Arcs à tracer (outil n° 84) : chaque arc attendu, en vert -->
+				{#each solutionArcs(step.checks, step.points) as solution, i (i)}
+					<g data-testid="bon-arc" class="bon-cercle">
+						<path class="bon-cercle-trait" d={arcPath(solution, scene, width, height)} />
 					</g>
 				{/each}
 			{/if}
@@ -1595,6 +1765,24 @@
 					</Button>
 				</div>
 			{/if}
+			{#if drawing.arc}
+				<div class="palette" role="group" aria-label="Compas">
+					<Button
+						variant="outline"
+						size="sm"
+						data-testid="arc-tourner-plus"
+						aria-label="Tourner le compas de 15 degrés, sens inverse des aiguilles d’une montre"
+						onclick={() => turnTheArc(15)}>↺ 15°</Button
+					>
+					<Button
+						variant="outline"
+						size="sm"
+						data-testid="arc-tourner-moins"
+						aria-label="Tourner le compas de 15 degrés, sens des aiguilles d’une montre"
+						onclick={() => turnTheArc(-15)}>15° ↻</Button
+					>
+				</div>
+			{/if}
 			{#if ruler}
 				<div class="palette" role="group" aria-label="Règle graduée">
 					{#if !segmentMeasure}
@@ -1811,6 +1999,30 @@
 		stroke-width: 2;
 		stroke-dasharray: 3 2;
 		pointer-events: none;
+	}
+
+	/* Outil n° 84 : le doigt qui glisse tourne le compas, la page ne défile pas */
+	.zone-de-trace.arc-en-cours {
+		touch-action: none;
+	}
+
+	.arc-en-cours-trace {
+		pointer-events: none;
+	}
+
+	.arc-guide {
+		fill: none;
+		stroke: var(--color-ring);
+		stroke-width: 1;
+		stroke-dasharray: 3 4;
+		opacity: 0.6;
+	}
+
+	.arc-apercu {
+		fill: none;
+		stroke: var(--color-primary);
+		stroke-width: 2;
+		opacity: 0.7;
 	}
 
 	.zone-de-trace:focus-visible {

@@ -47,6 +47,7 @@ import {
 } from './line';
 import { assertComposite, judgeComposite } from './composite';
 import { CircleAuthorError, assertCircles, isCircleCheck, judgeCircles } from './circle';
+import { ArcAuthorError, assertArcs, isArcCheck, judgeArcs } from './arc';
 import { PolygonAuthorError, givenVertices, judgePolygon } from './polygon';
 import { RuledPolygonAuthorError, assertRuledPolygon, judgeRuledPolygon } from './ruled-polygon';
 import {
@@ -181,6 +182,7 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof PointAuthorError ||
 		error instanceof LineAuthorError ||
 		error instanceof CircleAuthorError ||
+		error instanceof ArcAuthorError ||
 		error instanceof TriangleAuthorError ||
 		error instanceof AngleAuthorError ||
 		error instanceof MeasureAuthorError ||
@@ -236,8 +238,24 @@ export function assertConstructionChecks(
 			throw asAuthorError(error);
 		}
 	}
+	// Arcs de cercle (outil n° 84) : seuls dans la figure (garanti par le parseur)
+	const arcChecks = checks.filter(isArcCheck);
+	if (arcChecks.length > 0) {
+		try {
+			assertArcs(arcChecks, points, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	for (const check of checks) {
-		if (check.kind === 'point' || check.kind === 'droite' || check.kind === 'cercle') continue;
+		if (
+			check.kind === 'point' ||
+			check.kind === 'droite' ||
+			check.kind === 'cercle' ||
+			check.kind === 'arc'
+		) {
+			continue;
+		}
 		if (check.kind === 'mesure') {
 			try {
 				assertMeasure(check, points, shapes);
@@ -445,6 +463,15 @@ export function judgeConstruction(
 		}
 	}
 
+	// Arcs de cercle (outil n° 84) : seuls dans la figure (garanti par le parseur)
+	const arcChecks = allChecks.filter(isArcCheck);
+	if (arcChecks.length > 0) {
+		try {
+			return judgeArcs(arcChecks, points, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	const pointChecks = allChecks.filter(isPointCheck);
 	if (pointChecks.length > 0) {
 		try {

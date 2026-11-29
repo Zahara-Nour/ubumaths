@@ -10,7 +10,8 @@
  * `repere(vx;vy;ax;ay;r;deg;sens)` (repère du rapporteur : centre, point de la
  * base, rayon, graduation entière 0..180, côté ±1, lot 5), `regle(ox;oy;bx;by;sens)`
  * (règle graduée posée : son 0, un point de sa direction, son bord ±1 ; chantier
- * `regle-graduee`, ADR 0036), les objets séparés par `|`. Entrée de l'élève : bornée (longueur, nombre
+ * `regle-graduee`, ADR 0036), `arc(cx;cy;sx;sy;deg)` (arc de cercle au compas : le
+ * centre, le départ, l'angle balayé en degrés, outil n° 84), les objets séparés par `|`. Entrée de l'élève : bornée (longueur, nombre
  * d'objets, valeurs finies et modérées) avant toute lecture ; illisible → null.
  * Angle à mesurer (lot 6) : la mesure tapée en dernier, `mesure(50)`, à part des
  * objets tracés (`splitMeasuredAnswer`).
@@ -54,6 +55,13 @@ const REPERE_REGEX = new RegExp(
 const REGLE_REGEX = new RegExp(
 	`^regle\\(${Array.from({ length: 5 }, () => `\\s*(${NUMBER})\\s*`).join(';')}\\)$`
 );
+
+const ARC_REGEX = new RegExp(
+	`^arc\\(${Array.from({ length: 5 }, () => `\\s*(${NUMBER})\\s*`).join(';')}\\)$`
+);
+
+/** Un tour : un arc balaie moins (le tour complet est le cercle, `cercle(…)`) */
+export const FULL_TURN_DEG = 360;
 
 const coordinate = z
 	.number()
@@ -150,9 +158,29 @@ const drawnRegleSchema = z
  */
 export type DrawnRegle = z.infer<typeof drawnRegleSchema>;
 
+const drawnArcSchema = z
+	.object({
+		kind: z.literal('arc'),
+		cx: coordinate,
+		cy: coordinate,
+		sx: coordinate,
+		sy: coordinate,
+		deg: z.number().finite().gt(-FULL_TURN_DEG).lt(FULL_TURN_DEG)
+	})
+	.refine((a) => a.deg !== 0 && Math.hypot(a.sx - a.cx, a.sy - a.cy) > SAME_POINT_EPSILON);
+
+/**
+ * Arc de cercle tracé au compas (outil n° 84, chantier `outil-compas-arcs`) : centre en
+ * (cx ; cy), départ en (sx ; sy), angle balayé `deg` en degrés, 0 < |deg| < 360, compté
+ * en coordonnées de la FIGURE (y vers le haut) : positif = sens trigonométrique (sens
+ * inverse des aiguilles d'une montre), comme `arc(A, O, B)` du langage des figures ;
+ * négatif = sens des aiguilles d'une montre. L'arrivée : `arcEndOf`.
+ */
+export type DrawnArc = z.infer<typeof drawnArcSchema>;
+
 /** Ce que l'élève a tracé ou placé */
 export type DrawnObject =
-	DrawnLine | DrawnPoint | DrawnCircle | DrawnReport | DrawnRepere | DrawnRegle;
+	DrawnLine | DrawnPoint | DrawnCircle | DrawnReport | DrawnRepere | DrawnRegle | DrawnArc;
 
 export function isDrawnLine(object: DrawnObject): object is DrawnLine {
 	return object.kind === 'droite' || object.kind === 'segment';
@@ -178,6 +206,21 @@ export function isDrawnPoint(object: DrawnObject): object is DrawnPoint {
 	return object.kind === 'point';
 }
 
+export function isDrawnArc(object: DrawnObject): object is DrawnArc {
+	return object.kind === 'arc';
+}
+
+/** Où finit un arc : son départ tourné de `deg` degrés autour du centre (repère de la figure) */
+export function arcEndOf(arc: DrawnArc): { x: number; y: number } {
+	const t = (arc.deg * Math.PI) / 180;
+	const dx = arc.sx - arc.cx;
+	const dy = arc.sy - arc.cy;
+	return {
+		x: arc.cx + dx * Math.cos(t) - dy * Math.sin(t) + 0,
+		y: arc.cy + dx * Math.sin(t) + dy * Math.cos(t) + 0
+	};
+}
+
 /** Un objet de la réponse ; null s'il est illisible */
 function parseObject(part: string): DrawnObject | null {
 	const point = POINT_REGEX.exec(part);
@@ -199,6 +242,12 @@ function parseObject(part: string): DrawnObject | null {
 	if (ruler) {
 		const [ox, oy, bx, by, sens] = ruler.slice(1).map(Number);
 		const parsed = drawnRegleSchema.safeParse({ kind: 'regle', ox, oy, bx, by, sens });
+		return parsed.success ? parsed.data : null;
+	}
+	const drawnArc = ARC_REGEX.exec(part);
+	if (drawnArc) {
+		const [cx, cy, sx, sy, deg] = drawnArc.slice(1).map(Number);
+		const parsed = drawnArcSchema.safeParse({ kind: 'arc', cx, cy, sx, sy, deg });
 		return parsed.success ? parsed.data : null;
 	}
 	const report = REPORT_REGEX.exec(part);
@@ -256,6 +305,7 @@ export function serializeConstructionAnswer(objects: readonly DrawnObject[]): st
 			if (isDrawnRepere(o))
 				return `repere(${o.vx};${o.vy};${o.ax};${o.ay};${o.r};${o.deg};${o.sens})`;
 			if (isDrawnRegle(o)) return `regle(${o.ox};${o.oy};${o.bx};${o.by};${o.sens})`;
+			if (isDrawnArc(o)) return `arc(${o.cx};${o.cy};${o.sx};${o.sy};${o.deg})`;
 			return `point(${o.x};${o.y})`;
 		})
 		.join('|');
