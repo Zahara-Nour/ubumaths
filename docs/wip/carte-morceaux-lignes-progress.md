@@ -1,20 +1,20 @@
 ---
 title: Carte d'une fonction par morceaux sur plusieurs lignes
 date: 2026-11-29
-status: #3351 mergée le 2026-11-29
+status: suite choisie le 2026-11-29 (phase 0 à écrire)
 ---
 
 # Chantier `carte-morceaux-lignes` — la carte d'une fonction par morceaux, une ligne par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3351._
+_Mis à jour le 2026-11-29, après #3351 : David a choisi la suite (« je te suis »)._
 
-- **État** : #3351 mergée (lignes au repos, virgule décimale dans la carte d'une fonction ou d'une suite). Worktree et branche retirés. Rien en cours.
-- **Prochaine action** : selon le choix de David parmi les 3 défauts ci-dessous ; sinon clore le chantier (doc système déjà à jour, journal → `docs/archive/wip/`).
-- **En attente de David** : lesquels traiter ? (a) ordinateur, panneau étroit : l'accolade passe sous `f(x) =` ; (b) « sinon » tapé au clavier de la carte devient `\sin on`, refusé ; (c) libellé d'un ensemble `]1.5 ; +∞[` (point) pour `x > 1,5`, depuis la console aussi.
-- **Pièges en cours** : tests navigateur locaux avec `--browser.headless` : sans, Chromium plante sur le Mac mini (« Browser connection was closed »), même sur `main`.
-- **Worktree / branche** : aucun (en créer un neuf pour la suite).
+- **État** : #3351 mergée. David a retenu (1) « sinon » tapé dans la carte → `\sin on`, refusé, et (2) libellé d'ensemble `]1.5 ; +∞[` (point) pour `x > 1,5`, console comprise. Le défaut (3), l'accolade sous `f(x) =` sur ordinateur, est LAISSÉ. Rien codé.
+- **Prochaine action** : worktree neuf `../ubumaths-wt-carte-morceaux-lignes-sinon`, branche `fix/carte-sinon-virgule-ensemble` ; écrire la phase 0 (comportements nominal / limite / erreur de (1) et (2)) dans ce journal et ATTENDRE la validation de David avant de coder. Une seule PR pour les deux, puis clore le chantier.
+- **En attente de David** : la validation de la phase 0, une fois écrite.
+- **Pièges en cours** : tests navigateur locaux avec `--browser.headless` : sans, Chromium plante sur le Mac mini (« Browser connection was closed »), même sur `main`. Pour (1) : voir comment « pour » devient un mot (`finishWordOnSpace`, `cardWordAtCaret`) ; « sinon » finit souvent la saisie (Entrée sans espace).
+- **Worktree / branche** : aucun pour l'instant.
 
 ## Demande
 
