@@ -1,24 +1,25 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3), famille factoriser / développer — phase 0 à valider
+status: Q1 (étape 3) : factoriser / développer mergée (#3434), prochaine famille : .limite
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3428._
+_Mis à jour le 2026-11-29, après #3434._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422 et #3428 mergées. #3428 (« condition
-  toujours vraie ») : le moteur lit les bornes exactes de sin et cos (`tidy/bounds.ts`),
-  `.dériver ln(sin(x)+2)` ne dit plus « pour sin(x) + 2 > 0 », `(sin(x)+2)/(sin(x)+2) → 1`.
-  Lignes 19 et 20 du corpus des hypothèses.
-- **Prochaine action** : Q1 (étape 3), 1re famille : `.factoriser` / `.développer`. Phase 0
-  écrite en fin de journal (« Q1 — `.factoriser` / `.développer` »), **à valider par David**
-  avant tout code. Familles suivantes : `.limite`, `.réciproque`, `f(x) = …` ; puis `pnpm math`.
-- **En attente de David** : la phase 0, ses 2 questions (Q-FD1, Q-FD2) et les 24 lignes de corpus.
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428 et #3434 mergées. #3434 : première
+  famille de Q1, `.factoriser` et `.développer` sont au registre (`factor`, `expand`), calcul
+  commun avec l'Atelier (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`), 24 lignes
+  de corpus, champ `phrase` pour une ligne sans réponse ni refus. Écart V152 inscrit.
+- **Prochaine action** : Q1, famille suivante : `.limite` (puis `.réciproque`, puis `f(x) = …`),
+  une PR par famille, phase 0 à faire valider avant tout code (sonde de l'Atelier, questions,
+  lignes de corpus). Ensuite `pnpm math` (étape 4).
+- **En attente de David** : rien.
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
-  (faite) → Q1 (3) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
+  (faite) → Q1 (3, en cours) → `pnpm math` (4).
+- **Tranché — NE PAS reposer** : Q-FD1 (`.factoriser` accepte une équation, `.développer` la
+  refuse : laissé), Q-FD2 (V152) ; Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
   (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
   effet sur `.dériver` : ne rien dire ; carte `f′` : pas maintenant, écart D46). `√(x²) avec
 x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 et les
@@ -30,8 +31,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-factoriser` /
-  `feat/registre-factoriser-developper`.
+- **Worktree / branche** : aucun (retirés après #3434) ; à créer pour la prochaine PR.
 
 ---
 
