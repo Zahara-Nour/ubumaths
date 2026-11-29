@@ -1877,7 +1877,37 @@ function filterSolutionsByDomain(
 	const newStatus: import('./types').SolutionStatus =
 		kept.length === 0 ? 'no-solution' : kept.length === 1 ? 'unique' : result.status;
 
-	return { ...result, solutions: kept, status: newStatus, domain };
+	return {
+		...withoutExcludedIsolated(result, kept),
+		solutions: kept,
+		status: newStatus,
+		domain
+	};
+}
+
+/**
+ * Les points isolés de la famille suivent le filtre des solutions : un point
+ * écarté de `solutions` (hors du domaine, pôle) ne reste pas dans
+ * `periodicSolutions.isolatedSolutions`, d'où l'affichage le relirait
+ * (`(x − π/2) tan x = 0` affichait π/2 à côté des kπ, revue de la PR 3 du
+ * chantier familles-periodiques).
+ */
+function withoutExcludedIsolated(result: SolveResult, kept: readonly Solution[]): SolveResult {
+	const family = result.periodicSolutions;
+	const isolated = family?.isolatedSolutions;
+	if (family === undefined || isolated === undefined || isolated.length === 0) return result;
+	const excluded = result.solutions.filter((s) => !kept.includes(s));
+	if (excluded.length === 0) return result;
+
+	const valueOf = (s: Solution): number | null => s.approximate ?? computeNumericValue(s.value);
+	const sameValue = (a: Solution, b: Solution): boolean => {
+		const [x, y] = [valueOf(a), valueOf(b)];
+		if (x === null || y === null) return nodesEqual(a.value, b.value);
+		return Math.abs(x - y) < 1e-9 * Math.max(1, Math.abs(x));
+	};
+	const remaining = isolated.filter((point) => !excluded.some((s) => sameValue(s, point)));
+	if (remaining.length === isolated.length) return result;
+	return { ...result, periodicSolutions: { ...family, isolatedSolutions: remaining } };
 }
 
 /**
@@ -1950,7 +1980,7 @@ function filterSolutionsByDefinition(
 
 	const status: import('./types').SolutionStatus =
 		kept.length === 0 ? 'no-solution' : kept.length === 1 ? 'unique' : result.status;
-	return { ...result, solutions: kept, status };
+	return { ...withoutExcludedIsolated(result, kept), solutions: kept, status };
 }
 
 type DefinitionVerdict = 'defined' | 'forbidden' | 'pole' | 'unknown';

@@ -483,7 +483,7 @@ export function trySubstitution(
 		// pour points isolés. Si la réunion échoue on n'attache RIEN — une
 		// famille partielle ferait perdre des zéros au module de signe.
 		const merged = mergedWithIsolated(families, isolated);
-		if (families.length > 0 && merged === null && isolated.length === 0) return null;
+		if (families.length > 0 && merged === null) return null;
 
 		const finalSolutions = merged
 			? [...(merged.isolatedSolutions ?? []), ...merged.baseSolutions]

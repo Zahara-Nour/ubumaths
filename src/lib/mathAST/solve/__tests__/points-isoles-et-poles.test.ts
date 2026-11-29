@@ -66,3 +66,35 @@ describe('Quotient : la famille du numérateur privée des pôles (V144)', () =>
 		expect(answer('sin(x)/x=0')).toBe('S=\\left\\{\\pi\\right\\}');
 	});
 });
+
+describe('Un point isolé hors du domaine n’est pas affiché (revue de la PR 3)', () => {
+	it.each([
+		// tan n'est pas définie en π/2
+		['(x-\\frac{\\pi}{2})\\tan(x)=0', family('k\\pi')],
+		['(2x-\\pi)\\tan(x)=0', family('k\\pi')],
+		['e^{(x-\\frac{\\pi}{2})\\tan(x)}=1', family('k\\pi')],
+		// 0 puis π annulent le dénominateur
+		['x\\frac{\\cos(x)}{\\sin(x)}=0', family('\\frac{\\pi}{2}+k\\pi')],
+		['(x-\\pi)\\frac{\\sin(2x)}{\\sin(x)}=0', family('\\frac{\\pi}{2}+k\\pi')]
+	])('%s', (equation, expected) => {
+		expect(answer(equation)).toBe(expected);
+	});
+
+	// La famille elle-même n'est pas filtrée par le domaine (défaut antérieur,
+	// au registre) : on n'affirme ici que l'absence du point isolé interdit.
+	it.each([
+		['x\\ln(x)\\cos(x)=0', '\\left\\{0\\,;'],
+		['(x+1)\\ln(x)\\cos(x)=0', '\\left\\{-1\\,;'],
+		['(x+1)\\sqrt{x}\\cos(x)=0', '\\left\\{-1\\,;']
+	])('%s : pas de %s', (equation, forbidden) => {
+		const shown = answer(equation);
+		expect(shown).toContain('k\\pi');
+		expect(shown).not.toContain(forbidden);
+	});
+
+	it('un point isolé sans mesure en degrés : toute la réponse en radians', () => {
+		const shown = answer('(x-1)(\\cos(x)-\\cos(20°))=0');
+		expect(shown).not.toContain('°');
+		expect(shown).toContain('1\\,;');
+	});
+});
