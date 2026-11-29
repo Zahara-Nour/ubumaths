@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3397._
+_Mis à jour le 2026-11-29, après `db:migrate` et la relecture._
 
-- **État** : #3397 mergée (ids des neufs, migrations `20261129162233_…_rangement_tags` et `20261129162242_…_publies_contenu`, exception de f5585668 retirée). Worktree retiré. Migrations **pas encore en prod**.
-- **Prochaine action** : `db:migrate` dès que `migration list --linked` ne montre plus que nos deux migrations (le 2026-11-29, `20261129161339_questions_motifs_construire_rangement_tags`, d'une autre session, attendait aussi) ; puis `garde-niveaux-tags` (doit tomber à 0), puis relecture dans `/dev/modeles` (§ 5 de la skill).
-- **En attente de David** : dire si je pousse aussi la migration `motifs-construire`, ou si sa session la pousse d'abord.
-- **Pièges** : `create-questions --publier` : `--dir` en chemin ABSOLU du worktree (règle du 2026-11-29). `pr:merger` refuse plus de 20 000 lignes de diff.
-- **Worktree / branche** : aucun.
+- **État** : #3397 mergée et migrée (avec `motifs-construire`, accord de David). Garde des niveaux à 0. David a validé la relecture ; aucun verdict en base.
+- **Prochaine action** : David lance `publier-lot.ts --dir <chemin absolu>/scripts/questions/idees-2de-geometrie-neufs --publier` (7 brouillons) ; je vérifie `status = published` en prod, puis fin de chantier (§ 6 de la skill : tableau de répartition, versement du journal).
+- **En attente de David** : (1) la publication ; (2) garder ou non les 3 fichiers de série de relecture (non suivis, worktree `ubumaths-wt-idees-2de-geometrie-relecture`), devenus inutiles.
+- **Pièges** : `--dir` en chemin ABSOLU pour toute commande `--publier` ; ma simulation de `publier-lot` est refusée par le classifieur (prod) : David la lance.
+- **Worktree / branche** : `ubumaths-wt-idees-2de-geometrie-relecture` · `feat/idees-2de-geometrie-relecture` (rien de commité).
 
 ## Phase 0 (2026-11-29)
 
@@ -149,6 +149,11 @@ tableau de répartition avant d'écrire), **O** = outil manquant, **R** = rien, 
 « Je te suis » : toutes les recommandations sont suivies. N1 à N5 : oui. V1 à V17 : oui. O1 : noté (`outils-manquants.md` n° 93), pas maintenant. Q1 : oui (niveau 2 ajouté à f5585668, plus une variation « x = a »). Q2 : oui, deux modèles sans point. Q3 : non. La page à cocher est restée vide.
 
 ## Historique
+
+### 2026-11-29 — mise en prod et relecture
+
+- `db:migrate` : 20261129161339 (motifs-construire), 20261129162233, 20261129162242 appliquées. Prod : 7 neufs rangés (points 2-494 ×3, 2-319, 2-313, deux sans point), f5585668 `[1_SPE, 1_TECHNO, 2]`. `garde-niveaux-tags` : aucun niveau manquant.
+- Séries de relecture préparées (2de 13, 4e 2, 5e 4, simulation verte), puis David a validé la relecture sans elles.
 
 ### 2026-11-29 — #3397 mergée
 
