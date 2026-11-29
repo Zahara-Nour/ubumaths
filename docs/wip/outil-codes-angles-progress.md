@@ -14,8 +14,8 @@ _Mis à jour le 2026-11-29, après #3407._
   · **Prochaine action** : merge de la PR, puis passer le 92 au § 4 « Livré » d'`outils-manquants.md`
   et clore le lot `codes-angles` (`outils-lots.md`). · **En attente de David** : rien. · **Pièges en cours** :
   un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs) ; coin rentrant
-  mesuré sous 180° (limite connue). · **Worktree / branche** : retirés par `pr:merger` ; en recréer
-  un (`../ubumaths-wt-outil-codes-angles`, `feat/outil-codes-angles-92`).
+  mesuré sous 180° (limite connue). · **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`,
+  `feat/outil-codes-angles-92`.
 
 ## Outil n° 91 — phase 0 (2026-11-29)
 
@@ -174,3 +174,16 @@ droit A` reste juste pour un sommet de deux côtés.
 - 2026-11-29 : David : « je te suis » (Q1 carré dans un autre coin droit au même pied, entre les
   mêmes deux droites : accepté ; Q2 arcs à trois lettres dans la même PR ; Q3 grand angle coupé par
   un côté : laissé).
+- 2026-11-29 : outil 92 codé. `codesCorners` (coins entre côtés voisins ; pied posé sur un côté =
+  côté coupé en deux pour les coins) ; angles à trois lettres lus par `readCodes` (droit et arcs) ;
+  réponse `droit(x;y;x1;y1;x2;y2)` / `arc(…;n)` au sommet de plusieurs coins ; Q1 par `sameLines`.
+  Écran : une cible par coin, plus loin du sommet dans un coin étroit. Rendu vu (captures du
+  navigateur des tests) : deux cibles en H et en A, carré au pied, arcs de bissectrice justes.
+  Limite : le point où se croisent deux segments n'est un sommet que s'il est le bout d'un côté
+  tracé (`segment(O, C)`). Reste vu : la lettre H touche le carré (placement des étiquettes, déjà
+  noté au 91).
+- 2026-11-29 : revue `code-reviewer` (Opus) : aucun bug de correction. Corrigé : message à l'auteur
+  pour deux segments croisés sans être coupés (« écrire segment(O, …) ») ; aide du catalogue
+  (`figure-a-completer.ts`) ; coin dit à voix haute par les sommets de ses côtés (« Angle au sommet
+  3, entre les sommets 1 et 2 ») ; test qui vérifie le coin où la correction dessine le carré.
+  `utilitaires-et-demos.md` inchangée (elle décrit le catalogue, pas le texte d'aide d'un bloc).
