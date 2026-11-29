@@ -8,19 +8,47 @@ status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3355._
+_Mis à jour le 2026-11-29, après #3355 (phase 0 du 77 posée)._
 
 - **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
-  action** : outil 77 (forme « sans racine au dénominateur », 2de), vérifier qu'il manque, puis phase 0 ;
+  action** : outil 77 : phase 0 posée (§ Outil 77), attendre la réponse de David, puis tests rouges ;
   à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
   barre » ; journal de la revue de Seconde cité dans la ligne 77 ; **77 livré → cette session
   reprend la fiche c2-07-0** (décision de David, 2026-11-29) : la variation de son modèle passe à la
   nouvelle forme, specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles`
-  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : rien
+  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : phase 0 du 77 (2 questions)
   (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
   à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
   `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
-  aucun (à recréer : `../ubumaths-wt-outil-ecritures-exactes`, `feat/outil-ecritures-exactes-77`).
+  `../ubumaths-wt-outil-ecritures-exactes`, `feat/outil-ecritures-exactes-77`.
+
+## Outil 77 — forme « sans racine au dénominateur »
+
+### Constat (2026-11-29, modèle 96ede34c v0, attendue 3√2/2, motif `u/v:integer`)
+
+| Réponse         | Aujourd'hui                      | `exactReduced` seul   |
+| --------------- | -------------------------------- | --------------------- |
+| 3√2/2           | juste                            | juste                 |
+| 3/2 × √2, 1,5√2 | perfectible (« pas la forme »)   | juste                 |
+| 3/√2            | mauvaise forme (message général) | **juste** (le manque) |
+| 6√2/4           | perfectible (fraction)           | refusé (fraction)     |
+| √18/2           | perfectible (racine)             | refusé (racine)       |
+| 3√2/√4, √(9/2)  | mauvaise forme (message général) | refusé                |
+
+v2 (attendue √5 + 2, sans forme) : 1/(√5 − 2), (√5 + 2)/1, (2√5 + 4)/2 refusés avec « pas la
+forme demandée », sans dire quoi faire.
+
+### Phase 0 proposée
+
+Nouvelle forme exigée `exactNoRadicalDenominator` : celle de l'outil 62 (rien à calculer, fraction
+et racine réduites), plus **aucune racine sous une barre de fraction**, à quelque profondeur que ce
+soit. Juste : 3√2/2, 3/2 × √2, √2 × 3/2. Refusé avec un message : 3/√2 et 3√2/√4 → « Il reste une
+racine au dénominateur. » ; 6√2/4 → « Réduis la fraction. » ; √18/2 → « Simplifie la racine. » ;
+(√5 + 2)/1 → « Il reste un calcul à faire. ». Les deux défauts ensemble (6/(2√2)) : le message de la
+racine d'abord. Valeur fausse : fausse, comme aujourd'hui.
+
+Questions à David : (1) 1,5√2 juste (décimal exact, comme π/2 − 0,5 à l'outil 62) ? recommandé :
+oui. (2) libellé de l'éditeur : « Toute écriture exacte réduite, sans racine au dénominateur » ?
 
 ## Outil 62 — plusieurs écritures exactes justes
 
