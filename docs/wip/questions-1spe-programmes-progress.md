@@ -9,20 +9,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot 1 (listes) écrit, avant sa PR._
+_Mis à jour le 2026-11-29, après #3435 (lot 1 mergé)._
 
-- **État** : D2 tranchée (forme, rangement, accès = recos, § 3). Lot 1 (6 points de listes) écrit et vérifié
-  (vrai Python, `create-questions` en simulation, aperçu admin local) : § 3 bis.
-- **Prochaine action** : regarder les captures (`.captures/verifs/lot-1spe-programmes/`, non suivies), pousser
-  la branche, PR du lot 1 (revue : aucune, contenu), CI verte, `pnpm pr:merger` ; puis David crée les brouillons
-  en prod (`create-questions --publier`), migration de rangement, relecture, publication. Ensuite lot 2 (suites).
-- **En attente de David** : rien avant le merge.
+- **État** : lot 1 (6 modèles de listes, points 206-210, 367) mergé (#3435). Captures relues : juste / faux /
+  solution, clair et sombre, propres.
+- **Prochaine action** : David lance `create-questions --publier` avec le chemin ABSOLU de ce worktree ; puis
+  commiter les ids écrits en tête des fichiers, générer la migration de rangement (couvrir-un-niveau.md § 6.3),
+  `security-auditor`, PR, `db:migrate` par David, relecture `/dev/modeles?statut=draft&titre=Python`, publication.
+  Ensuite lot 2 (suites).
+- **En attente de David** : `! pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-questions-1spe-programmes-rangement/scripts/questions/1spe-programmes-1 --publier`
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
-  chaque appel. Pas de dictionnaire. **Neufs** : la case compare SANS tolérance (pas de résultat flottant qui dépend
-  de l'ordre des calculs) ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
-  du moteur (imaginaire, Euler) ; `\dots` refusé (`\ldots` dans une liste).
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes` · `feat/questions-1spe-programmes`.
+  chaque appel. Pas de dictionnaire. La case compare SANS tolérance ; `exiger: boucle` ne voit pas une liste en
+  compréhension ; variable `i` ou `e` = nombre du moteur ; `\dots` refusé (`\ldots`).
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-rangement` · `feat/questions-1spe-programmes-rangement`.
 
 ## 1. Relevé (prod, 2026-11-29)
 
