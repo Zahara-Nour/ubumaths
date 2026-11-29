@@ -355,7 +355,7 @@ describe('idsToStrike', () => {
 	});
 
 	it('relit l’état dans le registre relu : une attente posée pendant le rejeu compte', () => {
-		const waiting = REGISTRY.replace('stix.otf` · à faire', 'stix.otf` · en attente de David');
+		const waiting = REGISTRY.replace('stix.otf` · à faire', 'stix.otf` · En attente de David');
 		expect(idsToStrike(green, parseRegistry(waiting))).toEqual([]);
 	});
 

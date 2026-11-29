@@ -97,7 +97,7 @@ export function isVitestReport(value: unknown): value is VitestReport {
  * preuve verte ne le ferme pas. La session qui constate le geste le barre à la main.
  */
 export function waitsForDavid(entry: Pick<Entry, 'state'>): boolean {
-	return /^en attente de David\b/.test(entry.state);
+	return /^en attente de David\b/i.test(entry.state);
 }
 
 /**
