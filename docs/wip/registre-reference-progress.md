@@ -1624,3 +1624,22 @@ une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4 » �
   73 123 verts ; `check:incremental` 0 erreur.
 - **Rendu à l'écran** : inchangé par construction (l'Atelier garde son chemin, le test compare
   son `latex` à la réponse du registre) ; pas de page revue.
+
+### Fusion de `main` et revue (2026-11-29)
+
+- **Fusion** : #3432 (écart V80) avait changé `factorSteps` sur `main` pendant l'écriture (bouton
+  par `engineAlternative`, étapes passées par `collapseRepeats`). Reporté dans le calcul commun :
+  `factorAnswer` appelle `engineUnderCondition`, `rawSteps` de la condition devient optionnel
+  (absent quand les étapes ne valent pas sous la condition), l'Atelier garde `collapseRepeats`.
+- **Revue** (`code-reviewer` Opus) : ni bloquant ni « à corriger », quatre mineurs.
+  1. `expandExpression` : bouton et résumé n'étaient plus sous `try` → remis (un refus, jamais
+     une ligne absente). **Corrigé.**
+  2. Le juge du corpus ne lisait pas `message` sur une ligne `phrase` → note portée par
+     `sans-reponse`, jugée ; test dans `compare.test.ts`. **Corrigé.**
+  3. Le correctif `output` de `withHypotheses` ne vaut que pour une commande : une expression
+     tapée (`x/x avec x ≠ 0`) garde `output: "x/x"` sous `latex: "1"`. Antérieur, **laissé**.
+  4. Le registre resserre les espaces de la ligne citée (`2x  +  3` → « 2x + 3 »), pas
+     l'Atelier. **Laissé** (aucun effet sur une ligne tapée normalement).
+- Le test de parité compare deux appels au même calcul : ce sont les anciens tests de l'Atelier
+  (`factoriser-commande`, `developper-commande`, `domaine-garde*`), verts, qui montrent que le
+  déplacement n'a rien changé.

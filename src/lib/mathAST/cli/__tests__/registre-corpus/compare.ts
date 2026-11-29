@@ -62,7 +62,12 @@ export type Produced =
 	  }
 	| { readonly kind: 'refus'; readonly message: string }
 	/** Ni réponse brute lisible ni refus (sortie texte seule, champ absent) */
-	| { readonly kind: 'sans-reponse'; readonly detail: string };
+	| {
+			readonly kind: 'sans-reponse';
+			readonly detail: string;
+			/** La phrase dite à côté (`message` du corpus), pour une ligne `phrase` */
+			readonly note?: string;
+	  };
 
 export type Verdict =
 	| { readonly status: 'juste' }
@@ -143,11 +148,11 @@ const MIN_POINTS = 3;
 /** Juger ce qu'un outil a rendu pour une entrée du corpus. */
 export function judge(c: RegistreCase, produced: Produced, options: JudgeOptions = {}): Verdict {
 	const verdict = judgeAnswer(c, produced);
-	if (verdict.status !== 'juste' || produced.kind !== 'reponse') return verdict;
+	if (verdict.status !== 'juste' || produced.kind === 'refus') return verdict;
 	if (c.message !== undefined && produced.note !== c.message) {
 		return { status: 'note', rendu: produced.note ?? '(aucune)' };
 	}
-	if (c.decimal === undefined) return verdict;
+	if (c.decimal === undefined || produced.kind !== 'reponse') return verdict;
 	return judgeDecimal(c.decimal, c.decimalExact === true, produced, options);
 }
 

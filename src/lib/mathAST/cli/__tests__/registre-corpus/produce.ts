@@ -27,7 +27,11 @@ export function produceRegistre(ligne: string): Produced {
 		return { kind: 'refus', message: result.error?.message ?? result.output };
 	}
 	return result.answer === undefined
-		? { kind: 'sans-reponse', detail: firstLine(result.output) }
+		? {
+				kind: 'sans-reponse',
+				detail: firstLine(result.output),
+				...(result.note !== undefined && { note: result.note })
+			}
 		: {
 				kind: 'reponse',
 				latex: result.answer,
@@ -45,7 +49,11 @@ export function produceAtelier(ligne: string): Produced {
 		return { kind: 'sans-reponse', detail: `ligne ${result.kind}` };
 	}
 	return result.latex === undefined
-		? { kind: 'sans-reponse', detail: firstLine(result.output) }
+		? {
+				kind: 'sans-reponse',
+				detail: firstLine(result.output),
+				...(result.note !== undefined && { note: result.note })
+			}
 		: {
 				kind: 'reponse',
 				latex: result.latex,

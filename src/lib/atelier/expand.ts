@@ -96,21 +96,30 @@ export function expandExpression(
 	const outcome = expandAnswer(parsed, typed, mode === 'decimal');
 	if (outcome.kind !== 'developpee') return outcome;
 
-	const { answer, text } = outcome;
-	// Le développement garde le domaine ; le bouton va plus loin (tidy-conditions)
-	const withAlternative =
-		outcome.under === undefined ? {} : { alternative: conditionAlternative(outcome.under) };
-	// Sans rédaction, la réponse reste, sans « Comment ? »
-	if (outcome.steps === undefined) return { kind: 'developpee', answer, text, ...withAlternative };
-	const steps = outcome.steps.detailed;
-	// La version résumée, si elle dit quelque chose de moins
-	const summary = summaryOf(steps, outcome.steps.summarized);
-	return {
-		kind: 'developpee',
-		answer,
-		text,
-		steps,
-		...(summary !== undefined && { summary }),
-		...withAlternative
-	};
+	try {
+		const { answer, text } = outcome;
+		// Le développement garde le domaine ; le bouton va plus loin (tidy-conditions)
+		const withAlternative =
+			outcome.under === undefined ? {} : { alternative: conditionAlternative(outcome.under) };
+		// Sans rédaction, la réponse reste, sans « Comment ? »
+		if (outcome.steps === undefined)
+			return { kind: 'developpee', answer, text, ...withAlternative };
+		const steps = outcome.steps.detailed;
+		// La version résumée, si elle dit quelque chose de moins
+		const summary = summaryOf(steps, outcome.steps.summarized);
+		return {
+			kind: 'developpee',
+			answer,
+			text,
+			steps,
+			...(summary !== undefined && { summary }),
+			...withAlternative
+		};
+	} catch {
+		// Un bouton ou un résumé qui jette : un refus, jamais une ligne absente
+		return {
+			kind: 'illisible',
+			message: `« ${typed} » n’est pas une expression qu’on sait développer.`
+		};
+	}
 }
