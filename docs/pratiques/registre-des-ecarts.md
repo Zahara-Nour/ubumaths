@@ -33,6 +33,16 @@ les écarts.
 4. **Barré** : à la main avec le numéro de la PR, ou par la tâche de nuit quand sa preuve passe
    au vert. Jamais effacé.
 
+**« Clos » veut dire que le défaut a disparu pour les utilisateurs, pas que le code est écrit**
+(décision de David du 2026-11-29, après L78). Un écart dont la PR est mergée mais qui attend un
+geste de David (secret dans Vercel, réglage chez un fournisseur, `deploy:prod`) reste ouvert, état
+`en attente de David (<le geste>, voir verifications-manuelles.md)`. Le geste lui-même s'écrit
+dans [verifications-manuelles.md](../wip/verifications-manuelles.md), seule liste des gestes de
+David ; le registre n'y renvoie que par cet état. `rejouer --barrer` ne barre pas une ligne dont
+l'état commence par `en attente de David`, même à preuve verte : le bilan la signale « pas
+barré ». La session qui constate le geste fait (et le vérifie) barre la ligne et retire celle de
+`verifications-manuelles.md`, dans le même commit.
+
 ### Qui fait quoi (chantiers au 2026-11-26)
 
 | Chantier         | Rôle                                                                          | Effet sur le registre |
@@ -146,7 +156,7 @@ disparu.
 pnpm ecarts                    # les écarts ouverts, par type
 pnpm ecarts rejouer            # rejoue les preuves, affiche le bilan, n'écrit rien
 pnpm ecarts rejouer V35 L9     # seulement ceux-là
-pnpm ecarts rejouer --barrer   # barre en plus les lignes à preuve verte
+pnpm ecarts rejouer --barrer   # barre en plus les lignes à preuve verte (sauf « en attente de David »)
 pnpm ecarts rejouer --json=<f> # écrit en plus le bilan dans <f>, pour un script
 pnpm ecarts ajouter V --domaine mathAST --constat "…" --preuve "à la main" [--etat "en attente"]
 ```
