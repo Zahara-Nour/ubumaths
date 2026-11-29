@@ -398,9 +398,14 @@ function conditionText(node: MathNode): string {
 		.join(' ');
 }
 
-/** Un membre de condition en syntaxe maison, π écrit π. */
+/**
+ * Un membre de condition en syntaxe maison, π écrit π, une division en ligne
+ * écrite `/` (`toCustom` l'écrit `:/` : « k ≠ π:/2+nπ » dans le texte de la ligne).
+ */
 function plainText(node: MathNode): string {
-	return toCustom(node).replace(/\\pi(?![A-Za-z])/g, 'π');
+	return toCustom(node)
+		.replace(/\\pi(?![A-Za-z])/g, 'π')
+		.replace(/:\//g, '/');
 }
 
 /** `k ≠ π/2 + nπ, n ∈ ℤ` : une lettre hors d'une famille de points. */

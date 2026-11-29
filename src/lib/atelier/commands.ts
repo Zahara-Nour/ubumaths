@@ -484,7 +484,8 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'tabulate',
 	// `.relever` : deux listes relevées en faisant varier une valeur (`survey.ts`)
 	'survey',
-	// `.limite` : `evaluateLimit` (`mathAST/limits`), la réponse en formule (`limit.ts`)
+	// `.limite` : au registre depuis le 2026-11-30 (même calcul, `cli/core/limit-answer.ts`) ;
+	// l'Atelier la sert lui-même pour ses noms, son ensemble choisi et ses étapes (`limit.ts`)
 	'limit',
 	'simulate',
 	'frequency',
