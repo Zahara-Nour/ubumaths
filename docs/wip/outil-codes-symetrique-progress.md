@@ -10,11 +10,11 @@ status: outil 94 codé, revue puis PR
 
 _Mis à jour le 2026-11-29, outil 94 codé._
 
-- **État** : outil 94 codé, testé (serveur 1 353, navigateur 14, catalogue 472), rendu vu, commité
-  sur la branche ; typecheck et revue `code-reviewer` (Opus) lancés le 2026-11-29 au soir, résultats
-  non lus. · **Prochaine action** : `pnpm check:incremental` (0 erreur ?), `pnpm types:cliquet`,
-  relancer la revue `code-reviewer` Opus si son rapport est perdu, corriger, `merge origin/main`,
-  PR, `pnpm pr:merger`. · **En attente de David** : rien. · **Pièges en cours** : le chantier
+- **État** : outil 94 codé, testé (serveur 1 353, navigateur 14, catalogue 472), rendu vu,
+  `check:incremental` 0 erreur, poussé sur la branche ; revue `code-reviewer` (Opus) lancée le
+  2026-11-29 au soir, rapport non lu. · **Prochaine action** : `pnpm types:cliquet`, relancer la
+  revue `code-reviewer` Opus (rapport perdu au `/clear`), corriger, `merge origin/main`, PR,
+  `pnpm pr:merger`. · **En attente de David** : rien. · **Pièges en cours** : le chantier
   `etiquettes-codes` (autre session) touchera sans doute `FigureCodesView.svelte`. · **Worktree /
   branche** : `../ubumaths-wt-outil-codes-symetrique`, `feat/outil-codes-symetrique`.
 
