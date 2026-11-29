@@ -407,8 +407,10 @@ cos(20°)*x` → cos(20°) (l'Atelier rendait `cos(π/9)`), une borne en degrés
 (`.intégrer cos(x) de 0 à 90°` → 1), une variable en degrés est calculée en radians
 (`.intégrer cos(x°)` → 180 sin(πx/180)/π + C, `.dériver sin(x°)` → π cos(πx/180)/180, sans
 réécriture en degrés : `anglesAsTyped(typed, variable)`), `.taylor cos(20°)*e^x 2` → 0,9397 + …
-(le registre calculait cos(20) en radians). Les étapes de `.intégrer` et `.dériver` reçoivent,
-elles, l'argument en radians (`stepsInRadians`, `calcul.ts`).
+(le registre calculait cos(20) en radians). Les étapes de `.intégrer` et `.dériver` calculent
+en radians (`stepsInRadians`, `calcul.ts`), puis écrivent l'angle tapé dans chaque arbre avant
+le rendu (`typedAngleWriting`, `stepWithTrees`, `atelier/steps-angles.ts`) : `cos(20°)` de la
+première étape à la dernière, comme la réponse.
 **Une famille périodique s'écrit en degrés** quand la ligne tapée mesure un angle en degrés dans
 un sin, cos, tan et rien en radians (E54, 2026-11-25 ; `familyInDegrees`, `angle-radians.ts`) :
 `.résoudre cos(x) = cos(20°)` → `S = {−20° + k·360° ; 20° + k·360°, k ∈ ℤ}`, `sin(x) = sin(20°)` →
