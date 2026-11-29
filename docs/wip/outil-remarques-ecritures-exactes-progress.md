@@ -1,21 +1,21 @@
 ---
 title: Lot d'outils remarques-ecritures-exactes (n° 95)
 date: 2026-11-29
-status: outil 95 codé, PR à ouvrir
+status: outil 95 livré (#3416), migration des specs #3419 ouverte
 ---
 
 # Lot `remarques-ecritures-exactes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR ouverte._
+_Mis à jour le 2026-11-29, après #3416 ; #3419 ouverte._
 
-- **État** : outil 95 codé, revue Opus traitée (points 1, 5, 7 corrigés), PR ouverte, pas mergée ·
-  **Prochaine action** : réponse de David, puis `pnpm pr:merger`, ligne 95 au § 4 « Livré », lot
-  clos · **En attente de David** : (A) ½√3 juste pour √3/2 (bad_form avant) ; (B) migration de
-  contenu des specs de 22 modèles publiés (noms de remarques) · **Pièges en cours** : mesure de
-  toutes les specs par un script de la session (base locale, `runAllTestSpecs`) · **Worktree /
-  branche** : `../ubumaths-wt-outil-remarques-ecritures-exactes`, `feat/outil-remarques-ecritures-exactes`.
+- **État** : outil 95 livré (#3416) ; #3419 (migration de contenu : 37 specs de 19 modèles
+  publiés) ouverte, `pnpm pr:merger 3419` lancé · **Prochaine action** : après le merge de #3419,
+  ligne 95 au § 4 « Livré », lot `fait (#3416, #3419, 2026-11-29)`, journal archivé ·
+  **En attente de David** : pousser la migration de #3419 en prod avant le prochain `deploy:prod` ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-95-specs`,
+  `chore/outil-95-specs-publies`.
 
 ## Outil 95 — remarques de présentation fausses
 
@@ -73,6 +73,13 @@ reçoivent `numberFirst` ; `\frac{3\times2}{5}` n'a plus de remarque de fraction
 irréductible), `form` la juge toujours.
 
 ## Historique
+
+- 2026-11-29 : #3419 ouverte (migration de contenu) : specs de la prod rejouées avant et après
+  #3416, 37 specs de 19 modèles publiés changent de remarque (22 comptés sur la base locale),
+  une seule de statut (`3n+4\times\frac{…}`, juste). Lot clos.
+
+- 2026-11-29 : #3416 mergée. David : (A) ½√3 juste pour √3/2, gardé ; (B) migration des specs
+  des modèles publiés, oui.
 
 - 2026-11-29 : outil 95 codé et commité (f0a844a20f).
 
