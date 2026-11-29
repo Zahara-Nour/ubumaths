@@ -1,25 +1,24 @@
 ---
 title: Fiches de la revue de Seconde qui attendaient un outil (formes et messages)
 date: 2026-11-28
-status: lot appliqué, PR ouverte
+status: en prod, relecture à faire
 ---
 
 # Fiches `fiches-formes-2de` : les fiches qui attendaient un outil
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot appliqué, PR ouverte._
+_Mis à jour le 2026-11-29, après #3345 et le `db:migrate` de David._
 
-- **État** : phase 0 tranchée (« je te suis », 2026-11-29). Lot appliqué sur la branche : 6 modèles,
-  3 migrations de contenu (`…071351` a, `…071355` c1, `…071936` b), vérif `fiches-formes-2de.spec.ts`
-  (9 vertes, captures vues). PR ouverte, merge à CI verte.
-- **Prochaine action** : après le merge, `db:migrate` **par David** (écriture en prod), puis
-  `migration-contenu.ts` sur les 3 dossiers (attendu : « inchangé ») ; série de relecture des 6
-  modèles (`scripts/series/`, David la publie), relecture dans `/dev/modeles`.
-- **En attente de David** : `db:migrate` après le merge, puis la relecture.
+- **État** : lot mergé (#3345) et en prod (`db:migrate` de David ; `migration-contenu.ts` :
+  les 6 modèles « inchangé »). Série de relecture `scripts/series/2-relecture-fiches-formes-2de.json`
+  (6 modèles) prête, simulation verte.
+- **Prochaine action** : David publie la série (`creer-serie.ts --publier`), je commite l'id ; puis
+  relecture dans `/dev/modeles`, verdicts « À revoir » lus en base et corrigés ; clôture du chantier.
+- **En attente de David** : publier la série, puis relire.
 - **Pièges en cours** : motif d'écriture scientifique : `m:number & gte(1)…`, sans `:number` il
   refuse tout ; gras autour d'une formule dans un message (`**… $1$**`) affiché tel quel.
-- **Worktree / branche** : `ubumaths-wt-fiches-formes-2de`, `feat/fiches-formes-2de`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Origine
 
@@ -107,3 +106,9 @@ sur `main` ; contenu des fiches tiré de la page à cocher.
 - `question:specs` verts (6 modèles) ; `migrations-contenu-publie` vert ; `check:incremental` 0.
 - Vu à l'écran (base locale, aperçu admin) : 9 cas de `e2e/verifs/fiches-formes-2de.spec.ts`, en
   clair et en sombre (virgule décimale du message de c1-07, parenthèses de (−3), ½ point de b-12).
+
+### 2026-11-29 — merge et prod
+
+#3345 mergée (CI verte). `db:migrate` lancé par David (seules ces 3 migrations attendaient).
+`migration-contenu.ts` après coup : les 6 modèles « inchangé ». Série de relecture écrite,
+simulation verte.
