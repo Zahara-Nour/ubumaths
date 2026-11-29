@@ -60,6 +60,56 @@ il voit que la troisième passe aussi par O.
 
 Réponse de David (2026-11-29) : « je te suis » : Q1 oui, Q2 papier uni seulement, Q3 oui.
 
+## 2. Outil 98 — le triangle puis son cercle circonscrit (phase 0)
+
+Ce qui existe : `triangle ABC : …` (l'élève construit C) ne se mêle qu'à ses mesures (outil 97) ;
+`cercle c = cercle_circonscrit(A, B, C)` se mêle déjà aux étapes d'une figure composée, mais sur un triangle
+**tracé**. Le programme de construction (outil 45) sait déjà reprendre un point construit par l'élève à une étape
+d'avant (C et D du carré coté), à SA position.
+
+**Syntaxe proposée** (deux lignes, le triangle devient une étape) :
+
+```
+outils: segment, droite, compas, report
+verifier: triangle ABC : AC = u ; BC = v
+verifier: cercle c = cercle_circonscrit(A, B, C)
+---
+A = point(2, 3)
+B = point(7, 3)
+segment(A, B)
+u = segment(…)   v = segment(…)
+```
+
+Le C du cercle est **le C de l'élève**, d'un côté de (AB) ou de l'autre.
+
+**Nominal** (6G6F, 6-207) : l'élève construit C au compas (les deux reports), trace [AC] et [BC], puis deux
+médiatrices et le cercle de centre leur croisement passant par A → juste. 6G6F-1 : même chose avec un triangle
+rectangle (`CAB = 90 ; AC = 4 cm`) ou isocèle (`AC = u ; BC = u`).
+
+**Erreurs** (verdict de la première étape fausse, messages actuels) :
+
+- C mal construit → « Étape 1 : … » (le message du triangle), le cercle n'est pas jugé ;
+- triangle juste, cercle à l'œil → « Étape 2 : Ton cercle est tracé à l'œil… » ;
+- triangle juste, cercle sur une seule médiatrice → « Étape 2 : Ton cercle passe par A et B mais pas par C ».
+- Les arcs du triangle ne sont pas « de trop » pour le cercle, ni les médiatrices pour le triangle.
+
+**Limites et refus à la publication** (erreurs d'auteur) :
+
+- papier uni seulement ;
+- le cercle entier et deux médiatrices constructibles dans la fenêtre **pour les deux C possibles** (de part et
+  d'autre de (AB)), sinon refus ;
+- un triangle dont C n'est pas fixé (`CAB = 90` seul : C n'importe où sur la perpendiculaire) → refus ;
+- le cercle nomme les trois sommets du triangle d'avant (pas un cercle d'un autre triangle).
+
+**Questions** :
+
+- **Q1** : la syntaxe en deux lignes `verifier:` (triangle, puis cercle) te va ?
+- **Q2** : tous les triangles de papier uni deviennent des étapes (trois longueurs, côté et deux angles, deux
+  côtés et l'angle, rectangle à l'équerre), ou seulement les trois longueurs et le rectangle (ceux de 6G6F,
+  6G6F-1) ? Je propose **tous** : le code est le même.
+- **Q3** : le triangle se mêle aux autres étapes aussi (point O = centre(…), droites, segments…), pas seulement au
+  cercle ? Je propose **oui**, et **pas** avec ses mesures (outil 97) dans la même figure, pour ce PR.
+
 ## Journal
 
 - 2026-11-29 : lot repris (réservé par `pnpm outils lancer`), worktree mis à jour, phase 0 du 99 écrite.
@@ -74,3 +124,4 @@ intersection(m, m')` résolu par `resolveNamedLines` dans `stepAt`, `judgeLines`
   `segment AB = 4,5 cm` imposait la médiatrice à la règle ; message pour `intersection(m, c)` avec c un trait
   de la figure ; droites des autres étapes prises du côté de l'élève.
 - 2026-11-29 : #3430 mergée (conflit sur la ligne « Vérifié » de deux docs, résolu) ; worktree retiré.
+- 2026-11-29 : worktree recréé, phase 0 du 98 écrite (§ 2), en attente de David.
