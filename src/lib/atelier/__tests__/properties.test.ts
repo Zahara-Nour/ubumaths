@@ -120,6 +120,18 @@ describe('l’ensemble de définition en LaTeX', () => {
 		const row = propertiesOf(atelier, 'f').find((r) => r.label === 'Ensemble de définition');
 		expect(row?.latex).toBe('\\mathbb{R} \\setminus  \\{0\\}');
 	});
+
+	it('borne décimale : la virgule protégée `{,}`, jamais « 1, 5 » (revue)', () => {
+		const atelier = new Atelier();
+		const done = atelier.create(
+			{ kind: 'function', name: 'f', definition: 'x', interval: ']1,5;+∞[' },
+			'text'
+		);
+		if (!done.ok) throw new Error(done.message);
+		const row = propertiesOf(atelier, 'f').find((r) => r.label === 'Ensemble de définition');
+		expect(row?.text).toContain('1,5');
+		expect(row?.latex).toContain('1{,}5');
+	});
 });
 
 describe('les dépendances', () => {

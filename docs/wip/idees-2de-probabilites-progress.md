@@ -6,8 +6,8 @@ _Mis à jour le 2026-11-29, avant la première PR._
 
 - **État** : rubrique 2P réservée sur `main` (`3bd7afc52e`). Relevé écrit ([idees-2de-probabilites-releve.md](idees-2de-probabilites-releve.md)). Phase 0 posée sur la page à cocher https://claude.ai/artifact/3BJykquwwVysS5E3yPSbBk (Q1, N1, N2, F1 à F4, R ; collection `verdicts`, vide le 2026-11-29).
 - **Prochaine action** : lire les verdicts (`ArtifactData list verdicts`), puis écrire le gros lot (`docs/wip/questions/idees-2de-probabilites-*.py`). Si Q1 = oui : PR de référentiel à part d'abord (4 points « Automatismes > Probabilités » + section de bornes).
-- **En attente de David** : les verdicts de la page, Q1 d'abord. Le dépôt principal aussi : `idees-ailleurs-repartition.md` y était resté modifié par une autre session (pre-commit interrompu, stash `lint-staged automatic backup`), et le pull refusait.
-- **Pièges en cours** : ces deux fichiers de doc sont commités sur la branche `docs/idees-2de-probabilites`, faute de `main`. Une fois `main` débloqué, les verser sur `main` (commit direct) et remettre la branche sur `origin/main`. Autres pièges : somme de chemins hors programme en 2de (l2-4) ; F1 à F4 touchent des modèles publiés de 3e et 4e, à réserver dans le tableau avant d'y écrire.
+- **En attente de David** : les verdicts de la page, Q1 d'abord.
+- **Pièges en cours** : somme de chemins hors programme en 2de (l2-4) ; F1 à F4 touchent des modèles publiés de 3e et 4e, à réserver dans le tableau avant d'y écrire.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites`, `docs/idees-2de-probabilites`.
 
 ## Phase 0 (2026-11-29)

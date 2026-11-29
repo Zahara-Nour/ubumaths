@@ -2,18 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3358 et son `db:migrate`._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : tout le lot est en prod. N1 à N3 en brouillon, rangés (CM2-088, CM2-088, 6-180) ;
-  +2 variations publiées sur f06e45e8 (indices 6, 7), 5f2c283f (3, 4), f521ccf8 (3, 4). Vérifié par MCP.
-- **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, `reviewed_at`
-  après le 2026-11-29 10:55), corriger, puis `publier-lot.ts --dir scripts/questions/idees-6e-distances-neufs`
-  en simulation ; David le lance avec `--publier`.
-- **En attente de David** : relecture dans `/dev/modeles` (`?point=CM2-088`, `?point=6-180` ; publiés :
-  `?titre=Construire un triangle`, `?titre=Nommer une figure`, `?titre=Les axes de symétrie`, pas de
-  série possible : trois niveaux différents).
-- **Pièges en cours** : un dessin dans un choix est plafonné à 12rem de haut (`taille: petite` y garde les
-  noms lisibles) ; équilibre de F2 un peu en défaveur de « quelconque », gardé ; outils 85, 86 non tranchés.
+- **État** : lot publié. N1 à N3 publiés (050cfad9, 7685b599, 5110b71f) ; +2 variations en prod sur
+  f06e45e8, 5f2c283f, f521ccf8 ; rubrique 6G1 « publiée », réservations levées.
+- **Prochaine action** : aucune. Outils 85 (lot `demi-droite`), 86 (lot `figure-codes`), 87 (sonde des
+  figures d'un choix) suivis dans `docs/wip/outils-manquants.md`.
+- **En attente de David** : rien.
 - **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/999uMVftBBwPc7oxQ1rSrS (Oui / Non / Autrement + note, collection `verdicts`).
@@ -66,3 +61,5 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles, variation
   fixtures rejouées vertes en local.
 - 2026-11-29 : #3358 mergée, `db:migrate` (seules nos deux migrations en attente), vérifié en prod :
   nœuds, points, statuts et nombres de variations attendus.
+- 2026-11-29 : David valide la relecture (« je valide »), lance `publier-lot.ts --publier` : les trois
+  modèles neufs publiés (vérifié par MCP). Rubrique publiée, réservations levées, journal archivé.
