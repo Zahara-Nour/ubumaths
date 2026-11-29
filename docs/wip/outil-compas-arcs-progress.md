@@ -12,15 +12,16 @@ _Mis à jour le 2026-11-29, après #3353._
 
 - **État** : outil 84 (arcs de cercle) livré, #3353 mergée (CI verte) ; corrections de la revue comprises
   (reprise d'un arc levé, rotation au clavier, drapeaux du chemin testés).
-- **Prochaine action** : (1) sur `main`, dès qu'il est libre (une autre session y avait un commit non poussé
-  et `scripts/series/…` modifié) : ligne 84 d'`outils-manquants.md` passée au § 4 « Livré » avec #3353, commit
-  `-- <ses fichiers>` ; (2) outil 83 (reports bout à bout au compas) : vérifier qu'il manque, puis phase 0.
-- **En attente de David** : supprimer ou non `src/lib/questions/construction/__tests__/zz-exemple-arc.test.ts`
-  (brouillon non suivi d'un agent ; il bloque le retrait du worktree par `pr:merger`).
+- **Prochaine action** : outil 83 (reports bout à bout au compas) sur une branche NEUVE
+  `feat/outil-compas-arcs-83` depuis `origin/main` (David, 2026-11-29), même worktree ; vérifier qu'il
+  manque, puis phase 0 (question de fond : longueur totale seule, ou aussi reports qui se suivent ?).
+- **En attente de David** : rien.
 - **Pièges en cours** : `colorier-region` touche aussi la case « figure » : `merge origin/main` avant chaque
   PR ; la branche `feat/outil-compas-arcs` est mergée : pour le 83, `merge origin/main` d'abord (ou nouvelle
   branche) ; capture d'écran du navigateur de test cassée (`page.screenshot`) : exporter le DOM par
   `console.warn` en morceaux de 6 000 caractères, puis Playwright sur le fichier.
+- **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs`.
+- **À la clôture du lot** : `demi-droite` déjà débloqué (958f882c8f, accord de David) ; rien à y refaire.
 - **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs`.
 - **À la clôture du lot** (demande de la session « outils », 2026-11-29) : dans le même commit de doc sur
   `main`, retirer de « Notes » du lot `demi-droite` (`outils-lots.md`) le début « attend la fin de
@@ -88,6 +89,8 @@ tout de suite ; l'écriture du programme hors de l'outil.
 
 ## Journal
 
+- 2026-11-29 : 84 passé au § 4 « Livré », lot `demi-droite` débloqué (958f882c8f) ; brouillon
+  `zz-exemple-arc.test.ts` supprimé (accord de David).
 - 2026-11-29 : #3353 mergée (outil 84) ; corrections de la revue dans 846ba6cde5.
 - 2026-11-29 : outil 84 codé (agent), tests verts (59 juge, 11 parseur, 5 navigateur) ; rendu vu ; revue
   Opus : 1 important, 2 mineurs, juge sans faux faux sur 660 cas tirés au hasard.
