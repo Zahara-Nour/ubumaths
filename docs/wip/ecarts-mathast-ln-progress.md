@@ -10,11 +10,33 @@ status: ouvert le 2026-11-29
 
 _Mis à jour le 2026-11-29, à l'ouverture._
 
-- **État** : lot réservé ([ecarts-lots.md](ecarts-lots.md)), écarts pas encore vérifiés · **Prochaine action** : vérifier les 7 écarts par leurs preuves (`tests/ecarts/mathast.test.ts`) et par l'Atelier (`runInput`), puis phase 0 à David · **En attente de David** : rien · **Pièges en cours** : un seul lot mathAST à la fois ; pas de cas voisins · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln`, `fix/ecarts-mathast-ln`
+- **État** : 7 écarts vérifiés (preuves rouges, sorties relevées § Phase 0), phase 0 posée · **Prochaine action** : réponse de David, puis tests rouges et correctifs (agent `mathast-expert`) · **En attente de David** : Q1 à Q4 (§ Phase 0) · **Pièges en cours** : un seul lot mathAST à la fois ; pas de cas voisins · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-ln`, `fix/ecarts-mathast-ln`
 
 ## Écarts du lot (7)
 
 V80, V81, V82, V84, L62, L63, L65 — simplification des logarithmes (registre `docs/ecarts/registre.md`).
+
+## Phase 0 (posée le 2026-11-29)
+
+Règle suivie (atelier.md § 4.2, panel-simplifications.md) : quand le résultat change le domaine,
+la ligne garde l'écriture tapée et le bouton « Simplifier pour … » donne le résultat.
+
+| Écart | Saisie                             | Aujourd'hui                                                                           | Proposé                                                               |
+| ----- | ---------------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| V80   | `.factoriser ln(xy) − ln(xy)`      | refus + bouton « pour x > 0 et y > 0 » → ln x + ln y − (ln x + ln y), étape en double | bouton « pour xy > 0 » → 0 (comme `.simplifier`), étapes sans doublon |
+| V81   | `.simplifier ln x + ln y − ln(xy)` | bouton « pour xy > 0 » → ln x + ln y − (ln x + ln y)                                  | bouton « pour x > 0 et y > 0 » → 0                                    |
+| V82   | `.simplifier ln(2x) − ln(2x)`      | ligne ln x − ln x (calcul commencé) ; bouton « pour x > 0 » → 0                       | ligne : l'écriture tapée ; bouton inchangé                            |
+| V84   | `.simplifier ln(6x) − ln(2x)`      | ligne ln 6 + ln x − (ln x + ln 2), aucun bouton                                       | ligne : l'écriture tapée ; bouton « pour x > 0 » → ln 3               |
+| L62   | `.simplifier ln((x+y)z)`           | aucun bouton                                                                          | bouton « pour x + y > 0 et z > 0 » → ln(x + y) + ln z                 |
+| L63   | `.simplifier e^{ln(x²)}`           | bouton « pour x ≠ 0 » → x², sans étape                                                | même bouton, une étape : e^{ln(x²)} = x² (car e^{ln a} = a)           |
+| L65   | `.simplifier ln(xy) − ln y`        | aucun bouton                                                                          | bouton « pour x > 0 et y > 0 » → ln x                                 |
+
+Questions :
+
+- **Q1** (V82, V84) : la ligne garde l'écriture tapée, le résultat est derrière le bouton ?
+- **Q2** (V81) : la condition du bouton est le vrai domaine, « x > 0 et y > 0 » (et non « xy > 0 », faux pour x = y = −1) ?
+- **Q3** (V80) : `.factoriser` d'une différence nulle : bouton vers 0 (comme `.simplifier`) plutôt que la ligne « je ne sais pas factoriser » seule ?
+- **Q4** (V84) : ln 3 ou ln 6 − ln 2 ? (proposé : ln 3, la preuve l'attend)
 
 ## Journal
 
