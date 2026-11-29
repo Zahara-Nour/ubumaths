@@ -7,7 +7,7 @@ _Mis à jour le 2026-11-29, avant la première PR._
 - **État** : rubrique 2P réservée sur `main` (`3bd7afc52e`). Relevé écrit ([idees-2de-probabilites-releve.md](idees-2de-probabilites-releve.md)). Phase 0 posée sur la page à cocher https://claude.ai/artifact/3BJykquwwVysS5E3yPSbBk (Q1, N1, N2, F1 à F4, R ; collection `verdicts`, vide le 2026-11-29).
 - **Prochaine action** : lire les verdicts (`ArtifactData list verdicts`), puis écrire le gros lot (`docs/wip/questions/idees-2de-probabilites-*.py`). Si Q1 = oui : PR de référentiel à part d'abord (4 points « Automatismes > Probabilités » + section de bornes).
 - **En attente de David** : les verdicts de la page, Q1 d'abord.
-- **Pièges en cours** : somme de chemins hors programme en 2de (l2-4) ; F1 à F4 touchent des modèles publiés de 3e et 4e, à réserver dans le tableau avant d'y écrire.
+- **Pièges en cours** : 2-392 (simulation Python, loi des grands nombres), 2-230 et 2-234 réservés par `questions-2de-programmes` (message du 2026-11-29) : aucun modèle ici. Somme de chemins hors programme en 2de (l2-4) ; F1 à F4 touchent des modèles publiés de 3e et 4e, à réserver dans le tableau avant d'y écrire.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites`, `docs/idees-2de-probabilites`.
 
 ## Phase 0 (2026-11-29)
