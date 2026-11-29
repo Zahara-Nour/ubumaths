@@ -1,7 +1,7 @@
 """Ajoute les variations validées à deux modèles publiés, exportés de prod dans
 scripts/questions/idees-6e-probabilites-publies/ (chantier idees-6e-probabilites).
 
-Phase 0 du 2026-11-29 (« je valide », journal docs/wip/idees-6e-probabilites-progress.md) :
+Phase 0 du 2026-11-29 (« je valide », journal docs/archive/wip/idees-6e-probabilites/idees-6e-probabilites-progress.md) :
 - F1 → 78dcb478 « Une probabilité est comprise entre 0 et 1 » (6-186) : placer des évènements sur
   l'échelle de 0 à 1, par zones (associer) puis à la valeur exacte (droite graduée, `placer:`) ;
 - F2 → 101cd4bd « Probabilité simple » (6-187) : la même probabilité en fraction, en écriture
