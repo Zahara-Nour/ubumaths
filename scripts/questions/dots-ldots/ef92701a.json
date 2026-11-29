@@ -1,0 +1,385 @@
+{
+	"id": "ef92701a-a752-42b5-9873-7aa9f2035166",
+	"title": "Écart type d'une série",
+	"description": "Calculer l'écart type d'une petite série (résultat entier) ; comparer les écarts types de deux séries de même moyenne",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(k)}}"
+				}
+			],
+			"statement": "Voici une série de $5$ valeurs : ${{eval:(m)+(k)}}\\ ;\\ {{eval:(m)-4*(k)}}\\ ;\\ {{eval:(m)+(k)}}\\ ;\\ {{eval:(m)+(k)}}\\ ;\\ {{eval:(m)+(k)}}$.\n\nSa moyenne vaut ${{m}}$. Calcule son écart type.\n\n$\\sigma=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "13..20"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart type est la racine carrée de la moyenne des carrés des écarts à la moyenne : $\\sigma=\\sqrt{\\dfrac{(x_1-\\overline{x})^2+\\cdots+(x_n-\\overline{x})^2}{n}}$.",
+					"Écarts à la moyenne : $-{{eval:4*(k)}}$ (une fois) et ${{k}}$ (quatre fois) ; carrés : ${{eval:16*(k)*(k)}}$ et ${{eval:(k)*(k)}}$.",
+					"Moyenne des carrés : $\\dfrac{ {{eval:16*(k)*(k)}}+4\\times{{eval:(k)*(k)}} }{5}=\\dfrac{ {{eval:20*(k)*(k)}} }{5}={{eval:4*(k)*(k)}}$.",
+					"$\\sigma=\\sqrt{ {{eval:4*(k)*(k)}} }=\\textcolor{{{color:primary.0}}}{{{eval:2*(k)}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(k)}}"
+				}
+			],
+			"statement": "Voici une série de $8$ valeurs : ${{eval:(m)+2*(k)}}\\ ;\\ {{eval:(m)-(k)}}\\ ;\\ {{m}}\\ ;\\ {{eval:(m)+4*(k)}}\\ ;\\ {{eval:(m)-(k)}}\\ ;\\ {{eval:(m)-3*(k)}}\\ ;\\ {{m}}\\ ;\\ {{eval:(m)-(k)}}$.\n\nSa moyenne vaut ${{m}}$. Calcule son écart type.\n\n$\\sigma=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..20"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart type est la racine carrée de la moyenne des carrés des écarts à la moyenne : $\\sigma=\\sqrt{\\dfrac{(x_1-\\overline{x})^2+\\cdots+(x_n-\\overline{x})^2}{n}}$.",
+					"Écarts à la moyenne : $-{{eval:3*(k)}}$, $-{{k}}$ (trois fois), $0$ (deux fois), ${{eval:2*(k)}}$ et ${{eval:4*(k)}}$.",
+					"Somme des carrés : ${{eval:9*(k)*(k)}}+3\\times{{eval:(k)*(k)}}+0+{{eval:4*(k)*(k)}}+{{eval:16*(k)*(k)}}={{eval:32*(k)*(k)}}$ ; moyenne des carrés : $\\dfrac{ {{eval:32*(k)*(k)}} }{8}={{eval:4*(k)*(k)}}$.",
+					"$\\sigma=\\sqrt{ {{eval:4*(k)*(k)}} }=\\textcolor{{{color:primary.0}}}{{{eval:2*(k)}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>b|0|1}}"
+				}
+			],
+			"statement": "Série A : ${{eval:(m)-(a)}}\\ ;\\ {{m}}\\ ;\\ {{eval:(m)+(a)}}$ ; série B : ${{eval:(m)-(b)}}\\ ;\\ {{m}}\\ ;\\ {{eval:(m)+(b)}}$.\n\nLes deux séries ont la même moyenne ${{m}}$. Laquelle a le plus grand écart type ?\n\n```choix\nmelanger: non\n- la série A\n- la série B\n- elles ont le même écart type\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..20"
+				},
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				}
+			],
+			"conditions": ["a != b", "m > a", "m > b"],
+			"correction": {
+				"steps": [
+					"L'écart type mesure la **dispersion** des valeurs autour de la moyenne : plus les valeurs sont éloignées de la moyenne, plus il est grand.",
+					"Les valeurs de A s'écartent de ${{a}}$ de la moyenne, celles de B de ${{b}}$ : c'est $\\textcolor{{{color:primary.0}}}{\\text{la série {{if:a>b|A|B}}}}$ qui a le plus grand écart type."
+				]
+			}
+		},
+		{
+			"hint": "Commence par la moyenne. Ensuite, fais la moyenne des carrés des écarts à la moyenne, en comptant chaque note autant de fois que son effectif ; l'écart type est sa racine carrée.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{S}}",
+					"expectedErrors": [
+						{
+							"label": "Variance au lieu de l'écart type",
+							"answer": "{{V}}",
+							"message": "Tu as donné la variance. L'écart type est sa racine carrée."
+						},
+						{
+							"label": "La moyenne",
+							"answer": "{{c}}",
+							"message": "Tu as donné la moyenne. L'écart type mesure la dispersion des valeurs autour d'elle."
+						},
+						{
+							"label": "Le plus grand écart à la moyenne",
+							"answer": "{{D}}",
+							"message": "Tu as donné le plus grand écart à la moyenne. L'écart type est la racine de la moyenne des carrés des écarts, chaque valeur comptée autant de fois que son effectif."
+						}
+					]
+				}
+			],
+			"statement": "Voici les notes (sur $20$) obtenues par les élèves d'une classe à un contrôle.\n\n```effectifs\ntitre: Note\n{{eval:c-2*p}} = {{e2}}\n{{eval:c-p}} = {{e1}}\n{{eval:c}} = {{e0}}\n{{eval:c+p}} = {{e1}}\n{{eval:c+2*p}} = {{e2}}\nlignes: effectifs\n```\n\nCalcule la moyenne de cette série, puis son écart type.\n\n$\\sigma = ?$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "0..1"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "8..14"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "e2",
+					"expression": "eval:1+9*f"
+				},
+				{
+					"name": "e1",
+					"expression": "eval:(1-f)*k+5*f"
+				},
+				{
+					"name": "e0",
+					"expression": "eval:6+4*f"
+				},
+				{
+					"name": "N",
+					"expression": "eval:2*e2+2*e1+e0"
+				},
+				{
+					"name": "S",
+					"expression": "eval:(1-f)*p+1.5*f*p"
+				},
+				{
+					"name": "V",
+					"expression": "eval:S*S"
+				},
+				{
+					"name": "D",
+					"expression": "eval:2*p"
+				},
+				{
+					"name": "SC",
+					"expression": "eval:e2*4*p*p*2+e1*p*p*2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Moyenne.** L'effectif total est $N = {{N}}$. Les effectifs sont symétriques autour de ${{c}}$ : $\\bar{x} = \\dfrac{{{e2}} \\times {{eval:c-2*p}} + {{e1}} \\times {{eval:c-p}} + {{e0}} \\times {{eval:c}} + {{e1}} \\times {{eval:c+p}} + {{e2}} \\times {{eval:c+2*p}}}{{{N}}} = {{c}}$.",
+					"**Écarts à la moyenne.** Ils valent $-{{D}}$, $-{{p}}$, $0$, ${{p}}$ et ${{D}}$ ; leurs carrés ${{eval:D*D}}$, ${{eval:p*p}}$, $0$, ${{eval:p*p}}$ et ${{eval:D*D}}$.",
+					"**Variance.** $V = \\dfrac{{{e2}} \\times {{eval:D*D}} + {{e1}} \\times {{eval:p*p}} + {{e0}} \\times 0 + {{e1}} \\times {{eval:p*p}} + {{e2}} \\times {{eval:D*D}}}{{{N}}} = \\dfrac{{{SC}}}{{{N}}} = {{V}}$.",
+					"**Écart type.** $\\sigma = \\sqrt{V} = \\sqrt{{{V}}} = \\textcolor{{{color:primary.0}}}{{{S}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"m": "15"
+			},
+			"description": "Écarts (−8, 2, 2, 2, 2) : σ = 4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"m": "15"
+			},
+			"description": "Erreur : moyenne des carrés (16)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"m": "15"
+			},
+			"description": "Erreur : étendue (10)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"m": "12"
+			},
+			"description": "Série de 8 : σ = 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1",
+				"m": "12"
+			},
+			"description": "Erreur : 4 (sans racine)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "12"
+			},
+			"description": "A (±2), B (±5) : B",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"m": "12"
+			},
+			"description": "Erreur : même écart type",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "12",
+				"f": "0",
+				"k": "3",
+				"p": "2"
+			},
+			"description": "f = 0, k = 3, c = 12, p = 2 : σ = 2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance. L'écart type est sa racine carrée."
+			},
+			"variables": {
+				"c": "12",
+				"f": "0",
+				"k": "3",
+				"p": "2"
+			},
+			"description": "Erreur : la variance (4)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la moyenne. L'écart type mesure la dispersion des valeurs autour d'elle."
+			},
+			"variables": {
+				"c": "12",
+				"f": "0",
+				"k": "3",
+				"p": "2"
+			},
+			"description": "Erreur : la moyenne (12)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le plus grand écart à la moyenne. L'écart type est la racine de la moyenne des carrés des écarts, chaque valeur comptée autant de fois que son effectif."
+			},
+			"variables": {
+				"c": "12",
+				"f": "0",
+				"k": "3",
+				"p": "3"
+			},
+			"description": "Erreur : le plus grand écart (4) — même valeur que la variance",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["4,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "10",
+				"f": "1",
+				"k": "1",
+				"p": "3"
+			},
+			"description": "f = 1, c = 10, p = 3 : σ = 4,5",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["4.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "10",
+				"f": "1",
+				"k": "1",
+				"p": "3"
+			},
+			"description": "f = 1, c = 10, p = 3 : 4.5 accepté",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["20,25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance. L'écart type est sa racine carrée."
+			},
+			"variables": {
+				"c": "10",
+				"f": "1",
+				"k": "1",
+				"p": "3"
+			},
+			"description": "Erreur : variance 20,25",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "14",
+				"f": "1",
+				"k": "1",
+				"p": "2"
+			},
+			"description": "f = 1, p = 2 : σ = 3",
+			"variationIndex": 3
+		}
+	]
+}

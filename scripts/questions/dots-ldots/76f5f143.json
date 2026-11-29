@@ -1,0 +1,1312 @@
+{
+	"id": "76f5f143-14c0-4181-8e8c-525aa4f99292",
+	"title": "Diminution et coefficient multiplicateur",
+	"description": "Traduire une diminution de t % par le coefficient 1 − t/100 : − 20 % → × 0,8 ; 120 € diminué de 20 % ; × 0,85 → − 15 %",
+	"grades": ["4", "3"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100;d}}"
+				}
+			],
+			"statement": "Diminuer une quantité de ${{t}}~\\%$, c'est la multiplier par :\n\n$$?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|40|50|75"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$.",
+					"$$1 - \\frac{{{t}}}{100} = 1 - {{eval:t/100;d}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:P*(1-t/100);d}}"
+				}
+			],
+			"statement": "Un article coûte ${{P}}~\\unit{€}$. Son prix baisse de ${{t}}~\\%$.\n\nCalcule le nouveau prix à l'aide du coefficient multiplicateur.\n\n$$?~\\text{€}$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|20|30|5|15|25"
+				},
+				{
+					"name": "j",
+					"expression": "2..30"
+				},
+				{
+					"name": "P",
+					"expression": "eval:10*j"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$.",
+					"Le coefficient multiplicateur est $1 - \\frac{{{t}}}{100} = {{eval:1-t/100;d}}$.",
+					"$${{P}} \\times {{eval:1-t/100;d}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100-K}}"
+				}
+			],
+			"statement": "Multiplier une quantité par ${{x}}$, c'est la diminuer de :\n\n$$?~\\%$$",
+			"variables": [
+				{
+					"name": "K",
+					"expression": "97|92|85|80|75|65|60|40"
+				},
+				{
+					"name": "x",
+					"expression": "eval:K/100;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$.",
+					"$${{x}} = 1 - {{eval:(100-K)/100;d}} = 1 - \\frac{\\textcolor{{{color:primary.0}}}{{{solution}}}}{100}$$",
+					"C'est une diminution de $\\textcolor{{{color:primary.0}}}{{{solution}}~\\%}$."
+				]
+			}
+		},
+		{
+			"hint": "Par quel nombre faut-il multiplier ${{eval:a}}$ pour obtenir ${{eval:b}}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"label": "Baisse sans pourcentage",
+							"answer": "{{eval:a-b}}",
+							"message": "C'est la baisse{{if:c==0| en euros|{{if:c==1| en nombre d'élèves| en nombre d'habitants}}}}, pas en pourcentage : il faut la comparer à la valeur de départ."
+						},
+						{
+							"label": "Le coefficient multiplicateur",
+							"answer": "{{eval:b/a;d}}",
+							"message": "${{eval:b/a;d}}$ est le coefficient multiplicateur : multiplier par ${{eval:b/a;d}}$, c'est diminuer de combien de pour cent ?"
+						},
+						{
+							"label": "Valeur finale en % de la valeur de départ",
+							"answer": "{{eval:100*b/a}}",
+							"message": "${{eval:100*b/a}}~\\%$ est la valeur finale exprimée en pourcentage de la valeur de départ : compare à $100~\\%$."
+						}
+					]
+				}
+			],
+			"statement": "{{if:c==0|Le prix d'un article|{{if:c==1|L'effectif d'un collège|La population d'une ville}}}} passe de ${{if:c==0|{{eval:(a)[€]}}|{{if:c==1|{{eval:a}}|{{eval:a}}}}}}${{if:c==0||{{if:c==1| élèves| habitants}}}} à ${{if:c==0|{{eval:(b)[€]}}|{{if:c==1|{{eval:b}}|{{eval:b}}}}}}${{if:c==0||{{if:c==1| élèves| habitants}}}}.\n\nDe quel pourcentage {{if:c==0|le prix de l'article|{{if:c==1|l'effectif du collège|la population de la ville}}}} a-t-{{if:c==2|elle|il}} diminué ?\n\n$$?~\\%$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				},
+				{
+					"name": "j",
+					"expression": "2..30"
+				},
+				{
+					"name": "m",
+					"expression": "4..12"
+				},
+				{
+					"name": "h",
+					"expression": "10..90"
+				},
+				{
+					"name": "tp",
+					"expression": "1..10"
+				},
+				{
+					"name": "tc",
+					"expression": "2..10"
+				},
+				{
+					"name": "tv",
+					"expression": "5..30"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(1-min(c,1))*10*j+(min(c,1)-max(c-1,0))*100*m+max(c-1,0)*1000*h"
+				},
+				{
+					"name": "t",
+					"expression": "eval:(1-min(c,1))*5*tp+(min(c,1)-max(c-1,0))*tc+max(c-1,0)*tv"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*(1-t/100);d"
+				}
+			],
+			"conditions": ["a != 100", "t != 50"],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$.",
+					"On passe de ${{eval:a}}$ à ${{eval:b}}$ en multipliant par $\\dfrac{ {{eval:b}} }{ {{eval:a}} } = {{eval:b/a;d}}$.",
+					"$${{eval:b/a;d}} = 1 - {{eval:t/100;d}} = 1 - \\frac{\\textcolor{{{color:primary.0}}}{ {{solution}} }}{100}$$",
+					"C'est une diminution de $\\textcolor{{{color:primary.0}}}{ {{solution}}~\\% }$."
+				]
+			}
+		},
+		{
+			"hint": "Calcule d'abord le coefficient multiplicateur : $1 - \\dfrac{ {{t}} }{100}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(1-t/100);d}}",
+					"expectedErrors": [
+						{
+							"label": "a − t",
+							"answer": "{{eval:a-t}}",
+							"message": "Tu as enlevé ${{t}}$ : il faut enlever ${{t}}~\\%$ de ${{eval:a}}$, ou multiplier par le coefficient multiplicateur."
+						},
+						{
+							"label": "La baisse seule",
+							"answer": "{{eval:a*t/100;d}}",
+							"message": "C'est la baisse seule : il faut encore l'enlever de ${{eval:a}}$."
+						},
+						{
+							"label": "Coefficient 1 − t/10, ou augmentation",
+							"answer": "{{if:t<10|{{eval:a*(1-t/10);d}}|{{eval:a*(1+t/100);d}}}}",
+							"message": "{{if:t<10|${{t}}~\\%$, c'est $\\dfrac{ {{t}} }{100}={{eval:t/100;d}}$ : le coefficient est ${{eval:1-t/100;d}}$, pas ${{eval:1-t/10;d}}$.|Tu as calculé une augmentation : diminuer, c'est multiplier par $1-\\dfrac{t}{100}$.}}"
+						}
+					]
+				}
+			],
+			"statement": "{{if:c==0|Un collège compte ${{eval:a}}$ élèves. Son effectif diminue de ${{t}}~\\%$.\n\nCombien d'élèves compte-t-il ensuite ?|{{if:c==1|Une ville compte ${{eval:a}}$ habitants. Sa population diminue de ${{t}}~\\%$.\n\nCombien d'habitants compte-t-elle ensuite ?|Une facture d'électricité annuelle s'élève à ${{eval:a}}~\\unit{€}$. Elle diminue de ${{t}}~\\%$.\n\nQuel est son nouveau montant ?}}}}\n\n$$?{{if:c==0|~\\text{élèves}|{{if:c==1|~\\text{habitants}|~\\text{€}}}}}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				},
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "h",
+					"expression": "10..90"
+				},
+				{
+					"name": "f",
+					"expression": "700..1400"
+				},
+				{
+					"name": "tc",
+					"expression": "1..11"
+				},
+				{
+					"name": "tv",
+					"expression": "5..30"
+				},
+				{
+					"name": "tf",
+					"expression": "1..12"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(1-min(c,1))*100*m+(min(c,1)-max(c-1,0))*1000*h+max(c-1,0)*f"
+				},
+				{
+					"name": "t",
+					"expression": "eval:(1-min(c,1))*tc+(min(c,1)-max(c-1,0))*tv+max(c-1,0)*tf"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$.",
+					"Le coefficient multiplicateur est $1 - \\frac{ {{t}} }{100} = {{eval:1-t/100;d}}$.",
+					"$${{eval:a}} \\times {{eval:1-t/100;d}} = \\textcolor{{{color:primary.0}}}{ {{solution}} }$$"
+				]
+			}
+		},
+		{
+			"hint": "Écris d'abord $\\dfrac{ {{t}} }{100}$ sous forme décimale.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "La baisse seule",
+							"answer": "{{eval:t/100;d}}",
+							"message": "Multiplier par ${{eval:t/100;d}}$ donne la baisse, pas ce qui reste : on enlève ${{eval:t/100;d}}$ à $1$."
+						},
+						{
+							"label": "Taux lu en dixièmes, ou pourcentage non converti",
+							"answer": "{{if:t<10|{{eval:1-t/10;d}}|{{eval:100-t}}}}",
+							"message": "{{if:t<10|${{t}}~\\%$, c'est $\\dfrac{ {{t}} }{100}={{eval:t/100;d}}$, pas ${{eval:t/10;d}}$.|Le coefficient s'écrit en nombre décimal : ${{eval:100-t}}~\\%$, c'est $\\dfrac{ {{eval:100-t}} }{100}$.}}"
+						},
+						{
+							"label": "Coefficient d'augmentation",
+							"answer": "{{eval:1+t/100;d}}",
+							"message": "Multiplier par ${{eval:1+t/100;d}}$, c'est augmenter : pour diminuer, on enlève $\\dfrac{ {{t}} }{100}$ à $1$."
+						}
+					]
+				}
+			],
+			"statement": "Diminuer une quantité de ${{t}}~\\%$, c'est la multiplier par :\n\n$$?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1|2|3|4|6|7|8|9|12|17|23|36|38|41|64|72"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$.",
+					"$$1 - \\frac{ {{t}} }{100} = 1 - {{eval:t/100;d}} = \\textcolor{{{color:primary.0}}}{ {{solution}} }$$"
+				]
+			}
+		},
+		{
+			"hint": "Écris ${{x}}$ sous la forme $1 - \\ldots$",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100-K}}",
+					"expectedErrors": [
+						{
+							"label": "Ce qui reste",
+							"answer": "{{K}}",
+							"message": "Multiplier par ${{x}}$, c'est garder ${{K}}~\\%$ de la quantité : la baisse est ce qui manque pour aller jusqu'à $100~\\%$."
+						},
+						{
+							"label": "Pas multiplié par 100",
+							"answer": "{{eval:(100-K)/100;d}}",
+							"message": "${{x}} = 1 - {{eval:(100-K)/100;d}}$ : il reste à écrire ${{eval:(100-K)/100;d}}$ en pourcentage."
+						},
+						{
+							"label": "Pourcentage négatif",
+							"answer": "{{eval:K-100}}",
+							"message": "« Diminuer de » dit déjà que c'est une baisse : le pourcentage s'écrit sans signe moins."
+						}
+					]
+				}
+			],
+			"statement": "Multiplier une quantité par ${{x}}$, c'est la diminuer de :\n\n$$?~\\%$$",
+			"variables": [
+				{
+					"name": "K",
+					"expression": "99|98|97|96|94|93|91|88|83|77|64|58|46|31"
+				},
+				{
+					"name": "x",
+					"expression": "eval:K/100;d"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** Diminuer de $t~\\%$, c'est multiplier par $1 - \\dfrac{t}{100}$.",
+					"$${{x}} = 1 - {{eval:(100-K)/100;d}} = 1 - \\frac{\\textcolor{{{color:primary.0}}}{ {{solution}} }}{100}$$",
+					"C'est une diminution de $\\textcolor{{{color:primary.0}}}{ {{solution}}~\\% }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0,8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "20"
+			},
+			"description": "− 20 % → × 0,8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1,2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "20"
+			},
+			"description": "Erreur : 1,2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "20"
+			},
+			"description": "Erreur : 0,2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,95"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "5"
+			},
+			"description": "− 5 % → × 0,95",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "5"
+			},
+			"description": "Erreur : − 5 % → 0,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["96"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"P": "120",
+				"j": "12",
+				"t": "20"
+			},
+			"description": "120 € − 20 % = 96 €",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"P": "120",
+				"j": "12",
+				"t": "20"
+			},
+			"description": "Erreur : 120 × 0,2 = 24",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "85",
+				"x": "0.85"
+			},
+			"description": "× 0,85 → − 15 %",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["85"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "85",
+				"x": "0.85"
+			},
+			"description": "Erreur : 85",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "60",
+				"x": "0.6"
+			},
+			"description": "× 0,6 → − 40 %",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "60",
+				"x": "0.6"
+			},
+			"description": "Erreur : × 0,6 → 60",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "120",
+				"b": "96",
+				"c": "0",
+				"h": "20",
+				"j": "12",
+				"m": "5",
+				"t": "20",
+				"tc": "3",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=0 120 → 96 : 20 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "120",
+				"b": "96",
+				"c": "0",
+				"h": "20",
+				"j": "12",
+				"m": "5",
+				"t": "20",
+				"tc": "3",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=0 : écart 24",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0,8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "120",
+				"b": "96",
+				"c": "0",
+				"h": "20",
+				"j": "12",
+				"m": "5",
+				"t": "20",
+				"tc": "3",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=0 : coefficient 0,8",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "120",
+				"b": "96",
+				"c": "0",
+				"h": "20",
+				"j": "12",
+				"m": "5",
+				"t": "20",
+				"tc": "3",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=0 : 80 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "800",
+				"b": "752",
+				"c": "1",
+				"h": "20",
+				"j": "5",
+				"m": "8",
+				"t": "6",
+				"tc": "6",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=1 800 → 752 : 6 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "800",
+				"b": "752",
+				"c": "1",
+				"h": "20",
+				"j": "5",
+				"m": "8",
+				"t": "6",
+				"tc": "6",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=1 : écart 48",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0,94"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "800",
+				"b": "752",
+				"c": "1",
+				"h": "20",
+				"j": "5",
+				"m": "8",
+				"t": "6",
+				"tc": "6",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=1 : coefficient 0,94",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "800",
+				"b": "752",
+				"c": "1",
+				"h": "20",
+				"j": "5",
+				"m": "8",
+				"t": "6",
+				"tc": "6",
+				"tp": "4",
+				"tv": "10"
+			},
+			"description": "c=1 : 94 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45000",
+				"b": "39600",
+				"c": "2",
+				"h": "45",
+				"j": "5",
+				"m": "8",
+				"t": "12",
+				"tc": "6",
+				"tp": "4",
+				"tv": "12"
+			},
+			"description": "c=2 45000 → 39\\,600 : 12 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5400"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "45000",
+				"b": "39600",
+				"c": "2",
+				"h": "45",
+				"j": "5",
+				"m": "8",
+				"t": "12",
+				"tc": "6",
+				"tp": "4",
+				"tv": "12"
+			},
+			"description": "c=2 : écart 5400",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0,88"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "45000",
+				"b": "39600",
+				"c": "2",
+				"h": "45",
+				"j": "5",
+				"m": "8",
+				"t": "12",
+				"tc": "6",
+				"tp": "4",
+				"tv": "12"
+			},
+			"description": "c=2 : coefficient 0,88",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["88"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "45000",
+				"b": "39600",
+				"c": "2",
+				"h": "45",
+				"j": "5",
+				"m": "8",
+				"t": "12",
+				"tc": "6",
+				"tp": "4",
+				"tv": "12"
+			},
+			"description": "c=2 : 88 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["558"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "600",
+				"c": "0",
+				"f": "900",
+				"h": "20",
+				"m": "6",
+				"t": "7",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=0 a=600 t=7 : 558",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["593"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "600",
+				"c": "0",
+				"f": "900",
+				"h": "20",
+				"m": "6",
+				"t": "7",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=0 a=600 t=7 : a - t",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "600",
+				"c": "0",
+				"f": "900",
+				"h": "20",
+				"m": "6",
+				"t": "7",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=0 a=600 t=7 : variation seule",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "600",
+				"c": "0",
+				"f": "900",
+				"h": "20",
+				"m": "6",
+				"t": "7",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=0 a=600 t=7 : mauvais coefficient",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["27\\,200"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "32000",
+				"c": "1",
+				"f": "900",
+				"h": "32",
+				"m": "6",
+				"t": "15",
+				"tc": "7",
+				"tf": "3",
+				"tv": "15"
+			},
+			"description": "c=1 a=32000 t=15 : 27\\,200",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["31985"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "32000",
+				"c": "1",
+				"f": "900",
+				"h": "32",
+				"m": "6",
+				"t": "15",
+				"tc": "7",
+				"tf": "3",
+				"tv": "15"
+			},
+			"description": "c=1 a=32000 t=15 : a - t",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["4800"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "32000",
+				"c": "1",
+				"f": "900",
+				"h": "32",
+				"m": "6",
+				"t": "15",
+				"tc": "7",
+				"tf": "3",
+				"tv": "15"
+			},
+			"description": "c=1 a=32000 t=15 : variation seule",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["36\\,800"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "32000",
+				"c": "1",
+				"f": "900",
+				"h": "32",
+				"m": "6",
+				"t": "15",
+				"tc": "7",
+				"tf": "3",
+				"tv": "15"
+			},
+			"description": "c=1 a=32000 t=15 : mauvais coefficient",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1115,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1150",
+				"c": "2",
+				"f": "1150",
+				"h": "20",
+				"m": "6",
+				"t": "3",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=2 a=1150 t=3 : 1115,5",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1147"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1150",
+				"c": "2",
+				"f": "1150",
+				"h": "20",
+				"m": "6",
+				"t": "3",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=2 a=1150 t=3 : a - t",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["34,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1150",
+				"c": "2",
+				"f": "1150",
+				"h": "20",
+				"m": "6",
+				"t": "3",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=2 a=1150 t=3 : variation seule",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["805"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1150",
+				"c": "2",
+				"f": "1150",
+				"h": "20",
+				"m": "6",
+				"t": "3",
+				"tc": "7",
+				"tf": "3",
+				"tv": "10"
+			},
+			"description": "c=2 a=1150 t=3 : mauvais coefficient",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["862,4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "980",
+				"c": "2",
+				"f": "980",
+				"h": "20",
+				"m": "6",
+				"t": "12",
+				"tc": "7",
+				"tf": "12",
+				"tv": "10"
+			},
+			"description": "c=2 a=980 t=12 : 862,4",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["968"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "980",
+				"c": "2",
+				"f": "980",
+				"h": "20",
+				"m": "6",
+				"t": "12",
+				"tc": "7",
+				"tf": "12",
+				"tv": "10"
+			},
+			"description": "c=2 a=980 t=12 : a - t",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["117,6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "980",
+				"c": "2",
+				"f": "980",
+				"h": "20",
+				"m": "6",
+				"t": "12",
+				"tc": "7",
+				"tf": "12",
+				"tv": "10"
+			},
+			"description": "c=2 a=980 t=12 : variation seule",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1097,6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "980",
+				"c": "2",
+				"f": "980",
+				"h": "20",
+				"m": "6",
+				"t": "12",
+				"tc": "7",
+				"tf": "12",
+				"tv": "10"
+			},
+			"description": "c=2 a=980 t=12 : mauvais coefficient",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0,93"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "7"
+			},
+			"description": "− 7 % → × 0,93",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,07"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "7"
+			},
+			"description": "− 7 % : 0,07",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "7"
+			},
+			"description": "− 7 % : 0,3",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["1,07"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "7"
+			},
+			"description": "− 7 % : 1,07",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,97"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "3"
+			},
+			"description": "− 3 % → × 0,97",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,03"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "3"
+			},
+			"description": "− 3 % : 0,03",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "3"
+			},
+			"description": "− 3 % : 0,7",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["1,03"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "3"
+			},
+			"description": "− 3 % : 1,03",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,77"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "23"
+			},
+			"description": "− 23 % → × 0,77",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,23"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "23"
+			},
+			"description": "− 23 % : 0,23",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["77"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "23"
+			},
+			"description": "− 23 % : 77",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["1,23"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "23"
+			},
+			"description": "− 23 % : 1,23",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,36"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "64"
+			},
+			"description": "− 64 % → × 0,36",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0,64"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "64"
+			},
+			"description": "− 64 % : 0,64",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "64"
+			},
+			"description": "− 64 % : 36",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["1,64"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "64"
+			},
+			"description": "− 64 % : 1,64",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "96",
+				"x": "0.96"
+			},
+			"description": "× 0,96 → − 4 %",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "96",
+				"x": "0.96"
+			},
+			"description": "× 0,96 : 96",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0,04"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "96",
+				"x": "0.96"
+			},
+			"description": "× 0,96 : 0,04",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "96",
+				"x": "0.96"
+			},
+			"description": "× 0,96 : -4",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["23"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "77",
+				"x": "0.77"
+			},
+			"description": "× 0,77 → − 23 %",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["77"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "77",
+				"x": "0.77"
+			},
+			"description": "× 0,77 : 77",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0,23"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "77",
+				"x": "0.77"
+			},
+			"description": "× 0,77 : 0,23",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["-23"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "77",
+				"x": "0.77"
+			},
+			"description": "× 0,77 : -23",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["69"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "31",
+				"x": "0.31"
+			},
+			"description": "× 0,31 → − 69 %",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "31",
+				"x": "0.31"
+			},
+			"description": "× 0,31 : 31",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0,69"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "31",
+				"x": "0.31"
+			},
+			"description": "× 0,31 : 0,69",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["-69"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "31",
+				"x": "0.31"
+			},
+			"description": "× 0,31 : -69",
+			"variationIndex": 6
+		}
+	]
+}
