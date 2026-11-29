@@ -2,15 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3375._
+_Mis à jour le 2026-11-29, après `db:migrate` (#3375), PR de la série de relecture ouverte._
 
-- **État** : brouillon F1 créé en prod par David (`60fbf773`, id commité). Migrations générées : rangement (`20261129141250`, F1 niveau 13 libre, point 2-367) et contenu (`20261129141329`, +5 variations, option `reducedFractions: strict` sur 11f91d46). Intégration verte (683), rouge sans elles (9 échecs).
-- **Prochaine action** : #3375 mergée ; `db:migrate` BLOQUÉ : `20261129104855_idees_2de_probabilites_points_automatismes` (autre chantier) est aussi en attente. Quand elle est jouée (ou sur go de David), `migration list --linked` puis `db:migrate` depuis `main` → relecture dans `/dev/modeles` (`?noeud=` pour F1, série de relecture pour les 3 publiés).
-- **En attente de David** : décider pour la migration en attente de `idees-2de-probabilites` (la laisser jouer par sa session, ou go pour tout pousser).
-- **Pièges en cours** : `e` et `i` réservés (variables `h`, `ix`, `jx`). « ⚠️ options » de 11f91d46 attendu (les réponses de v1/v2 sont des pourcentages décimaux, la fraction réduite ne les touche pas).
-- **Worktree / branche** : aucun (retiré au merge de #3375).
+- **État** : 3 migrations poussées par un seul `db:migrate` sur go de David (dont `20261129104855` d'`idees-2de-probabilites`, session prévenue). Vérifié en prod : F1 `60fbf773` brouillon, niveau 13, nœud « variations en pourcentage », tag 2-367 ; 11f91d46 (4 variations, `reducedFractions: strict`), 36abc642 (4), 5b3bef9f (5) ; points 2-497 à 2-500 présents.
+- **Prochaine action** : PR de la série mergée → David lance `pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/2-relecture-idees-2de-information-chiffree-publies.json --publier` → commiter l'id ; relecture de David dans `/dev/modeles` (F1 par `?noeud=` « variations en pourcentage », les 3 publiés par la série) ; lire les verdicts « À revoir », corriger, `publier-lot.ts --dir …-neufs` en simulation.
+- **En attente de David** : la commande `creer-serie --publier` ci-dessus (après merge), puis la relecture.
+- **Pièges en cours** : `e` et `i` réservés (variables `h`, `ix`, `jx`).
+- **Worktree / branche** : `ubumaths-wt-idees-2de-information-chiffree-serie` · `feat/idees-2de-information-chiffree-serie`.
 
 ## Historique
+
+### 2026-11-29 — en prod
+
+- `migration list --linked` : 3 en attente (`20261129104855` d'`idees-2de-probabilites` + les 2 du
+  lot), les deux sessions s'attendaient. David : « je te suis » → un seul `db:migrate`, vérifié en
+  prod (voir « Reprendre ici »), session `idees-2de-probabilites` prévenue.
+- Série de relecture `scripts/series/2-relecture-idees-2de-information-chiffree-publies.json`
+  (3 modèles, 3 min), simulation verte.
 
 ### 2026-11-29 — brouillon en prod, migrations
 
