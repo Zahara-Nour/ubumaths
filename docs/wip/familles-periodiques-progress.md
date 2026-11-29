@@ -1,18 +1,18 @@
 ---
 title: Familles périodiques — une forme commune au domaine et au solveur
 date: 2026-11-29
-status: phase 0 validée, ADR et tests rouges à écrire
+status: phase 0 validée, ADR 0047 proposé, en attente de David
 ---
 
 # Familles périodiques : une forme commune au domaine et au solveur
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après la validation de la phase 0._
+_Mis à jour le 2026-11-29, après l'écriture de l'ADR 0047 (proposé)._
 
 - **État** : phase 0 validée par David (2026-11-29, « je te suis » sur les quatre recommandations, détail en bas). Aucun code. V143 et V144 inscrits au registre ; note posée dans `ecarts-lots.md` (le lot `mathast-second-degre` attend ce chantier).
-- **Prochaine action** : lire `domain/types.ts`, `domain/periodic-families.ts`, `solve/periodic.ts`, `solve/types.ts` et les lecteurs de `PeriodicExclusion` (une trentaine de fichiers) ; écrire l'ADR de la forme commune et le **montrer à David avant de coder** ; puis preuves rouges (L117, V138, V143, V144 dans `tests/ecarts/mathast.test.ts`), code par `mathast-expert`, revue `code-reviewer` en Opus.
-- **En attente de David** : rien pour l'instant (l'ADR lui sera soumis).
+- **Prochaine action** : après le oui de David sur l'ADR 0047 (`docs/adr/0047-familles-periodiques-forme-commune.md`, statut « proposée » → « acceptée », ligne dans `docs/adr/README.md`) : preuves rouges (L117, V138, V143, V144 dans `tests/ecarts/mathast.test.ts`), puis étape 1 du découpage (brique `mathAST/periodic-points/` + changement de forme sans changement de réponse) par `mathast-expert`, revue `code-reviewer` en Opus.
+- **En attente de David** : valider l'ADR 0047, deux points surtout : (a) `PeriodicExclusion` change de forme sur place (tous les lecteurs repris) plutôt qu'un type frère ; (b) découpage en trois PR (brique sans changement de réponse, domaine, solveur). Numéro 0047 car 0046 est pris dans un autre worktree, non mergé.
 - **Pièges en cours** : le domaine n'appelle pas le solveur (le solveur appelle déjà `computeDomain` : boucle) ; deux `mergePeriodicFamilies` (`solve/periodic.ts` en valeurs approchées, `domain/periodic-families.ts` en fractions exactes) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; sondes par `runInput` dans un test vitest (l'Atelier a besoin des runes), jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
 - **Worktree / branche** : `../ubumaths-wt-familles-periodiques` · `feat/familles-periodiques`.
 
