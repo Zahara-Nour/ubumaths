@@ -8,13 +8,13 @@ status: ouvert, lot écrit
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3391._
+_Mis à jour le 2026-11-29, PR de rangement._
 
-- **État** : #3391 mergée (3 modèles, 13 variations, fichiers dans `scripts/questions/motifs-construire/` ; test de la garde de complexité : case motif exclue, jugée avant la garde). Rien en prod.
-- **Prochaine action** : quand David a créé les brouillons, commiter les `id` écrits en tête des fichiers (commit direct sur `main`, JSON seuls → branche si hors docs), puis migration nœud + tag (`pnpm tsx scripts/questions/migration-rangement.ts --dir scripts/questions/motifs-construire`, worktree neuf, `security-auditor`), puis relecture dans `/dev/modeles?titre=construire%20l'étape`.
-- **En attente de David** : `! pnpm tsx scripts/create-questions.ts --dir scripts/questions/motifs-construire --publier` depuis le dépôt principal (brouillons en prod ; bloc ` ```motif ` déjà en prod).
-- **Pièges en cours** : la règle de lot (gros lot, tout d'un coup, cf. mémoire « gros lots de modèles ») ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
-- **Worktree / branche** : aucun (retiré par `pr:merger`) ; le prochain pour la migration.
+- **État** : #3391 mergée ; brouillons créés en prod par David (`557f32a9` CM1, `dcb448fb` CM2, `974dd27b` 6e). PR de rangement (JSON avec id, migration générée `20261129161339_questions_motifs_construire_rangement_tags.sql` + fixture) : test d'intégration vert.
+- **Prochaine action** : PR de rangement mergée → `pnpm check:migrations --pr <n>` avant, puis `db:migrate` depuis le dépôt principal (`migration list --linked` d'abord) → vérifier nœud et tags en prod → relecture par David dans `/dev/modeles?titre=construire%20l'étape` → publication (`publier-lot.ts`, lancée par David).
+- **En attente de David** : rien avant le merge de la PR de rangement ; ensuite la relecture.
+- **Pièges en cours** : les 3 JSON avec id sont aussi modifiés (non commités) dans le dépôt principal, copie faite d'ici ; la règle de lot (gros lot, tout d'un coup, cf. mémoire « gros lots de modèles ») ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
+- **Worktree / branche** : `../ubumaths-wt-motifs-construire-rangement`, `feat/motifs-construire-rangement`.
 
 ## Contexte
 
@@ -133,3 +133,9 @@ Livraison : un seul lot (13 variations), brouillons en prod, relecture dans `/de
 - Base locale (copie du dossier, pour ne pas écrire d'id local dans les fichiers) : créés, vus
   dans `/dev/modeles?titre=construire l'étape` (13 variations dessinées, 0 erreur de console) ;
   alertes « sans point / sans nœud » seulement, levées par la migration.
+
+## Brouillons et rangement (2026-11-29)
+
+- David a lancé `create-questions --publier` : CM1 `557f32a9`, CM2 `dcb448fb`, 6e `974dd27b`.
+- `migration-rangement.ts` : les trois → « Algèbre > Premiers pas algébriques > suites de motifs »,
+  points CM1-066, CM2-069, 6-143. Test d'intégration (`migrations-rangement-tags`) vert.
