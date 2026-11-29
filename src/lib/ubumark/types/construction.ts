@@ -699,19 +699,29 @@ export function arcText(points: readonly [string, string, string]): string {
  * sommet (un coin de deux côtés), codés de petits arcs. Outil n° 92 : un angle d'un sommet de
  * plusieurs coins (pied d'une hauteur) s'écrit par trois lettres, le sommet au milieu (`AHB`),
  * dans `rightAngles` comme dans `equalAngles`. Seul dans la figure.
+ *
+ * Outil n° 94 (`codes symetrique A ; B par d`, chantier `outil-codes-symetrique`) : la
+ * construction du symétrique de chaque point par l'axe, donnée sur la figure (A', [AA']) ;
+ * l'élève code l'angle droit au pied de [AA'] et ses deux moitiés. Seul sur la ligne : les
+ * trois listes de faits sont alors vides.
  */
 export interface CodesCheck {
 	kind: 'codes';
 	equal: [string, string][][];
 	equalAngles: string[][];
 	rightAngles: string[];
+	/** Outil n° 94 : les points (une lettre, l'image est la lettre et un prime) et l'axe */
+	symmetric?: { points: string[]; by: string };
 	line: number;
 }
 
 /** L'écriture des faits dans les messages à l'auteur : `codes AB = AC ; angle B = angle C ; angle droit A` */
 export function codesText(
-	check: Pick<CodesCheck, 'equal' | 'equalAngles' | 'rightAngles'>
+	check: Pick<CodesCheck, 'equal' | 'equalAngles' | 'rightAngles' | 'symmetric'>
 ): string {
+	if (check.symmetric) {
+		return `codes symetrique ${check.symmetric.points.join(' ; ')} par ${check.symmetric.by}`;
+	}
 	const facts = [
 		...check.equal.map((group) => group.map((side) => side.join('')).join(' = ')),
 		...check.equalAngles.map((group) => group.map((vertex) => `angle ${vertex}`).join(' = ')),

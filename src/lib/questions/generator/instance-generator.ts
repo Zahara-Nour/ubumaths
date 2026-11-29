@@ -1039,6 +1039,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 									? [
 											...new Set([
 												...check.equal.flat(2),
+												// Outil n° 94 : les points, leurs images et l'axe
+												...(check.symmetric?.points.flatMap((p) => [p, `${p}'`]) ?? []),
+												...(check.symmetric ? [check.symmetric.by] : []),
 												...[...check.equalAngles.flat(), ...check.rightAngles].flatMap(
 													(angle) => angle.match(/[A-Z]'?/g) ?? []
 												)
