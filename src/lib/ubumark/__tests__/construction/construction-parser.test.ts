@@ -73,7 +73,11 @@ describe('construction — lecture du bloc', () => {
 		);
 		expect(
 			node.construction?.checks.map((c) =>
-				c.kind === 'point' || c.kind === 'droite' || c.kind === 'cercle' || c.kind === 'segment'
+				c.kind === 'point' ||
+				c.kind === 'droite' ||
+				c.kind === 'cercle' ||
+				c.kind === 'segment' ||
+				c.kind === 'segment_somme'
 					? null
 					: c.points
 			)
@@ -449,6 +453,115 @@ describe('arc de cercle (outil n° 84, chantier `outil-compas-arcs`, 2026-11-29)
 			)
 		).toContain(
 			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, segment [AC], cercle, point)'
+		);
+	});
+});
+
+describe('segment bout à bout au compas (outil n° 83, chantier `outil-compas-arcs`, 2026-11-29)', () => {
+	const messages = (markdown: string) => firstNode(markdown).errors.map((e) => e.message);
+	const BODY = [
+		'---',
+		'D = point(1, 9)',
+		'E = point(4, 9)',
+		'F = point(4, 5)',
+		'polygone(D, E, F)',
+		'A = point(2, 2)',
+		'X = point(19, 2, visible=faux)',
+		'x = demidroite(A, X)'
+	];
+	const PERIMETER = 'verifier: segment AB = DE + EF + FD sur [Ax)';
+
+	it('`segment AB = DE + EF + FD sur [Ax)` : les côtés dans l’ordre de l’auteur ; Report · Segment', () => {
+		const node = firstNode(block('fenetre: 0 ; 20 ; 0 ; 10', PERIMETER, ...BODY));
+		expect(node.errors).toEqual([]);
+		expect(node.construction).toEqual({
+			tools: ['report', 'segment'],
+			checks: [
+				{
+					kind: 'segment_somme',
+					point: 'A',
+					end: 'B',
+					sides: [
+						['D', 'E'],
+						['E', 'F'],
+						['F', 'D']
+					],
+					ray: 'x',
+					line: 2
+				}
+			]
+		});
+	});
+
+	it('`outils: report, segment` écrit, espaces libres autour des +', () => {
+		const node = firstNode(
+			block(
+				'fenetre: 0 ; 20 ; 0 ; 10',
+				'outils: report, segment',
+				'verifier: segment AB = DE+EF +  FD sur [Ax)',
+				...BODY
+			)
+		);
+		expect(node.errors).toEqual([]);
+		expect(node.construction?.checks[0]).toMatchObject({ kind: 'segment_somme' });
+	});
+
+	it.each([
+		['segment AB = DE + EF', 'la somme se reporte sur une demi-droite d’origine A'],
+		['segment AB = DE sur [Ax)', 'au moins deux segments'],
+		['segment AB = DE + E sur [Ax)', 'chaque segment s’écrit par ses deux bouts'],
+		['segment AB = DE + 3 cm sur [Ax)', 'chaque segment s’écrit par ses deux bouts'],
+		['segment AB = DD + EF sur [Ax)', 'DD : deux points différents'],
+		['segment AB = DE + EB sur [Ax)', 'B est le bout à construire'],
+		['segment AB = DE + EF sur [Bx)', 'part de A']
+	])('« %s » refusé', (verifier, message) => {
+		const errors = messages(block('fenetre: 0 ; 20 ; 0 ; 10', `verifier: ${verifier}`, ...BODY));
+		expect(errors.join(' ; ')).toContain(message);
+	});
+
+	it('erreur : sur quadrillage (on compterait les carreaux)', () => {
+		expect(messages(block('fenetre: 0 ; 20 ; 0 ; 10', 'grille: 1', PERIMETER, ...BODY))).toContain(
+			'Ligne 3 : segment AB : les longueurs se reportent au compas sur papier uni (sur quadrillage, on compterait les carreaux) ; retirer « grille: » (ou écrire « grille: non »)'
+		);
+	});
+
+	it.each(['report, segment, regle', 'report, segment, compas'])(
+		'erreur : un outil hors de la palette (outils: %s)',
+		(tools) => {
+			const errors = messages(
+				block('fenetre: 0 ; 20 ; 0 ; 10', `outils: ${tools}`, PERIMETER, ...BODY)
+			);
+			expect(errors.join(' ; ')).toMatch(
+				/Ligne 3 : segment AB : outil \S+ hors de la palette \(report, segment\)/
+			);
+		}
+	);
+
+	it('erreur : sans le Report, ou sans le segment', () => {
+		expect(
+			messages(block('fenetre: 0 ; 20 ; 0 ; 10', 'outils: segment', PERIMETER, ...BODY))
+		).toContain(
+			'Ligne 3 : segment AB : les côtés se reportent au Report, puis [AB] se trace au segment (outils: report, segment)'
+		);
+		expect(
+			messages(block('fenetre: 0 ; 20 ; 0 ; 10', 'outils: report', PERIMETER, ...BODY))
+		).toContain(
+			'Ligne 3 : segment AB : les côtés se reportent au Report, puis [AB] se trace au segment (outils: report, segment)'
+		);
+	});
+
+	it('erreur : ne se mêle pas à d’autres vérifications', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 20 ; 0 ; 10',
+					PERIMETER,
+					'verifier: segment AC = DE + FD sur [Ax)',
+					...BODY
+				)
+			)
+		).toContain(
+			'Ligne 2 : segment AB : un segment bout à bout ne se mêle pas à d’autres vérifications'
 		);
 	});
 });

@@ -13,7 +13,10 @@ _Mis à jour le 2026-11-29, après #3355._
 - **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
   action** : outil 77 (forme « sans racine au dénominateur », 2de), vérifier qu'il manque, puis phase 0 ;
   à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
-  barre » ; journal de la revue de Seconde cité dans la ligne 77 · **En attente de David** : rien
+  barre » ; journal de la revue de Seconde cité dans la ligne 77 ; **77 livré → cette session
+  reprend la fiche c2-07-0** (décision de David, 2026-11-29) : la variation de son modèle passe à la
+  nouvelle forme, specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles`
+  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : rien
   (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
   à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
   `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
