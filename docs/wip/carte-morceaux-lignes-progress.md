@@ -1,19 +1,19 @@
 ---
 title: Carte d'une fonction par morceaux sur plusieurs lignes
 date: 2026-11-29
-status: phase 0 en attente de David
+status: phase 0 validée le 2026-11-29
 ---
 
 # Chantier `carte-morceaux-lignes` — la carte d'une fonction par morceaux, une ligne par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 écrite._
+_Mis à jour le 2026-11-29, phase 0 validée._
 
-- **État** : phase 0 écrite (ci-dessous), rien codé.
-- **Prochaine action** : réponses de David à Q1 et Q2, puis tests rouges, puis code.
-- **En attente de David** : validation de la phase 0, Q1 (accolade), Q2 (où va le curseur).
-- **Pièges en cours** : la carte EST le champ MathLive (`DefinitionField`, mode `validate`) : tout changement d'affichage touche la saisie.
+- **État** : phase 0 validée par David le 2026-11-29 (« je te suis ») : Q1 accolade **oui**, Q2 curseur **à la fin**. Rien codé.
+- **Prochaine action** : tests rouges (carte au repos en lignes avec accolade, clic → une ligne curseur à la fin, refus → reste sur une ligne, un seul morceau inchangé), puis code dans `FunctionCard.svelte` / `DefinitionField.svelte`, vérif à l'écran (Chrome + iPhone, `pnpm voir`).
+- **En attente de David** : rien.
+- **Pièges en cours** : la carte EST le champ MathLive (`DefinitionField`, mode `validate`) : tout changement d'affichage touche la saisie. Sur iPhone, le focus du champ doit partir du geste (tape) pour ouvrir le clavier.
 - **Worktree / branche** : `../ubumaths-wt-carte-morceaux-lignes` · `feat/carte-morceaux-lignes`.
 
 ## Demande
@@ -32,7 +32,7 @@ B : plusieurs lignes au repos, une ligne pendant la modification.
   virgules (`\text{ pour }`, `\text{ sinon}`).
 - Refus de saisie : le champ garde ce qui a été tapé et montre le message (`refusal`).
 
-## Phase 0 — comportements (en attente de validation)
+## Phase 0 — comportements (validée par David le 2026-11-29, « je te suis »)
 
 **Nominal**
 
@@ -70,7 +70,7 @@ le rendu des dérivées et réciproques.
 **Accessibilité** : au repos, la formule est un bouton « Modifier la définition de f » ; le lecteur
 d'écran lit les morceaux un par un (« sin x sur x pour x différent de 0 ; 1 pour x égal 0 »).
 
-## Questions pour David
+## Questions pour David (tranchées le 2026-11-29 : Q1 oui, Q2 à la fin)
 
 - **Q1 — l'accolade.** Au repos, faut-il l'accolade du manuel devant les lignes ?
   ```
