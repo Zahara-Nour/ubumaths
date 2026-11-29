@@ -1,20 +1,20 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .limite écrite et relue, PR ouverte (branche feat/registre-limite)
+status: Q1 (étape 3) : .limite mergée (#3441), prochaine famille : .réciproque
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3434._
+_Mis à jour le 2026-11-30, après #3441._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428 et #3434 mergées. #3434 : première
-  famille de Q1, `.factoriser` et `.développer` sont au registre (`factor`, `expand`), calcul
-  commun avec l'Atelier (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`), 24 lignes
-  de corpus, champ `phrase` pour une ligne sans réponse ni refus. Écart V152 inscrit.
-- **Prochaine action** : PR de `.limite` (branche `feat/registre-limite`) : attendre la CI,
-  merger (`pnpm pr:merger`), puis réécrire ce bloc. Ensuite `.réciproque`, `f(x) = …` (une PR par
-  famille, phase 0 d'abord), puis `pnpm math` (étape 4).
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434 et #3441 mergées. #3441 :
+  `.limite` est au registre (`limit`), calcul commun avec l'Atelier
+  (`mathAST/cli/core/limit-answer.ts`), le registre rend la valeur seule, 28 lignes de corpus,
+  une équation est refusée. Écart V153 inscrit (`avec` / `dans` non lus par `.limite`).
+- **Prochaine action** : Q1, famille suivante : `.réciproque` (puis `f(x) = …`), une PR par
+  famille, phase 0 à faire valider avant tout code (sonde de l'Atelier, questions, lignes de
+  corpus). Ensuite `pnpm math` (étape 4).
 - **En attente de David** : rien.
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
@@ -32,7 +32,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-limite` / `feat/registre-limite`.
+- **Worktree / branche** : aucun (retirés après #3441) ; à créer pour la prochaine PR.
 
 ---
 
