@@ -128,7 +128,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Organisation et gestion de données | 6P1   | 6         | prise (2026-11-29)   | `idees-6e-donnees`          |
 | Probabilités                       | 6P2   | 3         | prise (2026-11-29)   | `idees-6e-probabilites`     |
 | Proportionnalité                   | 6P3   | 16        | publiée (2026-11-26) | `idees-6e-proportionnalite` |
-| Pensée informatique                | 6I1   | 10        | libre                |                             |
+| Pensée informatique                | 6I1   | 10        | prise (2026-11-29)   | `idees-6e-informatique`     |
 
 ## Troisième
 
