@@ -1,20 +1,20 @@
 ---
 title: Chantier outil-triangle-losange — outils 96 puis 106
 date: 2026-11-29
-status: outil 96 codé, PR à ouvrir ; outil 106 ensuite
+status: outil 96 livré (#3429) ; outil 106 ensuite
 ---
 
 # Chantier `outil-triangle-losange`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 96 codé, avant la PR._
+_Mis à jour le 2026-11-29, après #3429._
 
-- **État** : outil 96 codé sur la branche (parseur, juge `judgeHypotenuse`, correction, catalogue, docs système), tests verts, vu à l'écran (`e2e/verifs/outil-hypotenuse.spec.ts`, ordi Chrome) ; revue `code-reviewer` (Opus) faite : rien de bloquant, 3 mineurs corrigés (type, triangle presque plat refusé, tests [AB] oblique et angle droit en B) ; branche poussée, PR en cours d'ouverture. Outil 106 (losange) pas commencé.
-- **Prochaine action** : merge de la PR de l'outil 96, ligne 96 au § 4 « Livré » d'`outils-manquants.md` ; puis phase 0 du 106.
-- **En attente de David** : la question du message « compas piqué en A » (§ 1, Revue).
-- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Serveur de dev du worktree sur le port 5184 (à arrêter avant un `/clear`).
-- **Worktree / branche** : `../ubumaths-wt-outil-triangle-losange` · `feat/outil-triangle-losange`.
+- **État** : outil 96 livré (#3429, au § 4 « Livré » d'`outils-manquants.md`). Outil 106 (losange à construire, `verifier: losange A ; B ; C ; D`) pas commencé.
+- **Prochaine action** : vérifier dans le code que le 106 manque encore (`ruled-polygon.ts` : `carre` et `rectangle` seulement), puis sa phase 0 (§ 2 à écrire) et `pnpm prevenir question`.
+- **En attente de David** : la question du message « compas piqué en A » de l'outil 96 (§ 1, Revue) : message dédié ou non (petite PR à part).
+- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Le worktree a été retiré par `pr:merger` : le recréer (`CLAUDE.md` § Worktrees) sur une branche neuve `feat/outil-triangle-losange-106`.
+- **Worktree / branche** : à recréer.
 
 ## 1. Outil 96 — triangle rectangle dont l'hypoténuse est donnée (phase 0)
 
