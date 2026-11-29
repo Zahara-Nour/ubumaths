@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: lecture de l'Atelier mergée (#3364), .stats / .linreg au point à faire
+status: .stats / .linreg au point en PR, .intégrer à faire
 ---
 
 ## Reprendre ici
@@ -1125,3 +1125,34 @@ nouvelle : rien ne change à l'écran, le corpus n'est pas touché.
 - **Revue** (`code-reviewer`, Sonnet) : aucun bloquant ni important ; équivalence avant / après
   lue aux deux sites. Corrigés : `docs/systeme/atelier-syntaxe.md` citait encore `2\pi` ; les tests
   de `readTyped` comparaient la fonction à elle-même, remplacés par des attendus littéraux.
+
+## PR `.stats` / `.linreg` au point (2026-11-29)
+
+Phase 0 validée par David (« je valide ») : le registre répond au point (`Moyenne = 7.75`,
+`y = 1.95x + 0.1`), l'élève lit le même texte qu'avant par la porte, les blocs et la vue Données ne
+changent pas, l'espace des milliers reste (`G(2000 ; 40 000.167)` : la porte ne saurait pas la
+remettre), les refus sont les mêmes.
+
+- **Code** : écriture `'internal'` (`StatWriting` de `statistics/format.ts` : phrases françaises,
+  nombres au point), reçue par `formatSummary`, `formatStatNumber`, `formatApproxValue` et les
+  fonctions de `ubumark/utils/scatter-lines.ts` ; `writingLocale` (langue des phrases) et
+  `withDecimalMark` (séparateur). Seul le registre la passe (11 appels de `web-repl-engine.ts`).
+  `readExactValue` non touché ; `formatLawApproxValue` et `formatLawIndicators` restent en
+  `StatLocale` (les lois ne sont pas des commandes du registre).
+- **Tests** : `statistics-commands.golden.json` porte deux textes par ligne — `output` (registre, au
+  point) et `typedOutput` (ce que rend la porte, capturé AVANT le code) — et passe de 9 à 19 lignes
+  (grands nombres, effectifs décimaux, négatifs, prévisions, deux changements de variable, deux
+  refus). Preuve rouge : 24 échecs avant le code. Quatre attentes de `web-repl-engine.test.ts`
+  passées au point.
+- **Piège vu** : un refus qui cite un nombre tapé (`y = -1.5 au point 2`) sortait DÉJÀ au point du
+  registre ; son `typedOutput` est donc à la virgule, pas l'ancien `output`.
+- **Mesures** : `mathAST/cli` + `statistics` + `ubumark` + `atelier` 16 649 verts ;
+  `check:incremental` 0 erreur ; cliquet tenu.
+- **À l'écran** : `VERIFS_PORT=5177 pnpm test:verifs atelier-frontiere-virgule` (Chrome) — `.stats`
+  et `.ajustement` dans l'Atelier, aucun point décimal affiché ; 2 tests verts.
+- **Revue** (`code-reviewer`, Sonnet) : aucun finding. 32 commandes comparées entre `origin/main`
+  et la branche, réponse entière passée par la porte : identiques. Risque noté, sans cas réel : une
+  future phrase du bloc du type « 4.5, soit… » verrait sa virgule changée en « ; » par la porte ;
+  le fichier de référence le détecterait.
+- **Docs** : `docs/systeme/mathast/README.md` (l'exception de `.stats` / `.linreg` retirée),
+  `docs/systeme/statistiques.md` (`StatWriting`).
