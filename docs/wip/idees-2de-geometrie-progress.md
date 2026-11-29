@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit et vérifié, 1re PR (fichiers) ouverte._
+_Mis à jour le 2026-11-29, après #3392 (lot écrit, fichiers mergés)._
 
-- **État** : lot écrit (2414e607a5) : 7 neufs dans `scripts/questions/idees-2de-geometrie-neufs/` (N1 à N5, 2 × Q2), 33 variations ajoutées à 19 publiés dans `…-publies/`. Simulation `create-questions` verte (26 fichiers), sondes courbes et figures à 0, rendu vu en base locale (26 copies « (essai local) », `/dev/modeles`).
-- **Prochaine action** : CI verte → merge de la 1re PR ; puis David lance `create-questions --publier` sur `…-neufs/` (prod) ; 2e PR (nouveau worktree sur `origin/main`) : ids des neufs commités, `level` relevés en prod, `rangement` (neufs + `niveauxAjoutes: ["2"]` pour f5585668), `migration-rangement.ts` et `migration-contenu.ts`, exception de `garde-niveaux-tags` retirée pour f5585668, `security-auditor`.
-- **En attente de David** : la droite verticale de Q1 (f5585668, variation 3) est dessinée en pointillés gris par `asymptotes:` (le bloc ` ```courbe ` ne trace pas de droite verticale pleine ; l'énoncé dit « en pointillés »). La garder, ou noter l'outil et retirer la variation ?
-- **Pièges** : niveaux numérotés (`level` provisoires) relevés en prod juste avant la migration ; nœuds relevés en prod (§ Historique, 2026-11-29 — écriture).
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-geometrie`, `feat/idees-2de-geometrie`
+- **État** : #3392 mergée : 7 neufs dans `scripts/questions/idees-2de-geometrie-neufs/` (N1 à N5, 2 × Q2), 33 variations ajoutées à 19 publiés dans `…-publies/` (rien en base). Worktree et branche retirés.
+- **Prochaine action** : quand David a lancé `create-questions --publier` sur `…-neufs/` (prod) : nouveau worktree sur `origin/main` pour la 2e PR : ids des neufs commités, `level` relevés en prod, `rangement` (neufs + `niveauxAjoutes: ["2"]` pour f5585668), `migration-rangement.ts` et `migration-contenu.ts`, exception de `garde-niveaux-tags` retirée pour f5585668, `security-auditor`.
+- **En attente de David** : (1) `create-questions --publier` des 7 neufs ; (2) la droite verticale de Q1 (f5585668, variation 3) est dessinée en pointillés gris par `asymptotes:` (pas de droite verticale pleine dans ` ```courbe ` ; l'énoncé dit « en pointillés ») : la garder, ou noter l'outil et retirer la variation ?
+- **Pièges** : `pr:merger` refuse une PR de plus de 20 000 lignes de diff (merge à la main après grep des contrôles non verts) ; `level` provisoires, relevés en prod juste avant la migration ; nœuds relevés en prod (§ Historique, écriture).
+- **Worktree / branche** : aucun (à créer pour la 2e PR, sujet `idees-2de-geometrie`)
 
 ## Phase 0 (2026-11-29)
 
