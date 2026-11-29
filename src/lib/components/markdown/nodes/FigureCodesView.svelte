@@ -324,7 +324,7 @@
 			const k = geometry.corners.filter((c) => c.vertex === corner.vertex).indexOf(corner) + 1;
 			return `Angle ${k} au pied de [${point}${point}'] sur l’axe`;
 		}
-		const rank = (name: string) => geometry.reading.findIndex((v) => v.name === name) + 1;
+		const rank = rankOf;
 		if (corner.alone) return `Angle au sommet ${rank(corner.vertex)}`;
 		const [p, q] = corner.rays.map((ray) => rank(ray.name)).sort((u, v) => u - v);
 		return `Angle au sommet ${rank(corner.vertex)}, entre les sommets ${p} et ${q}`;
@@ -351,6 +351,13 @@
 		return { x: o.x + w.x * offset, y: o.y + w.y * offset };
 	}
 
+	/** Rang de lecture d'un sommet, sans les pieds cachés d'une symétrie (outil n° 94) */
+	function rankOf(name: string): number {
+		return (
+			geometry.reading.filter((v) => footOf(v.name) === null).findIndex((v) => v.name === name) + 1
+		);
+	}
+
 	/** Le nom d'un côté, dit à voix haute (rangs de lecture : les lettres peuvent être cachées) */
 	function sideName(side: CodesSide): string {
 		// Outil n° 94 : les noms sont visibles, la moitié se dit par son bout nommé
@@ -358,9 +365,7 @@
 			const end = side.ends.find((name) => footOf(name) === null) ?? side.half;
 			return `Moitié de [${side.half}${side.half}'] du côté de ${end}`;
 		}
-		const [ia, ib] = side.ends.map(
-			(name) => geometry.reading.findIndex((v) => v.name === name) + 1
-		);
+		const [ia, ib] = side.ends.map(rankOf);
 		return `Côté du sommet ${Math.min(ia, ib)} au sommet ${Math.max(ia, ib)}`;
 	}
 

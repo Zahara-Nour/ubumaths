@@ -10,13 +10,11 @@ status: outil 94 codé, revue puis PR
 
 _Mis à jour le 2026-11-29, outil 94 codé._
 
-- **État** : outil 94 codé, testé (serveur 1 353, navigateur 14, catalogue 472), rendu vu,
-  `check:incremental` 0 erreur, poussé sur la branche ; revue `code-reviewer` (Opus) lancée le
-  2026-11-29 au soir, rapport non lu. · **Prochaine action** : `pnpm types:cliquet`, relancer la
-  revue `code-reviewer` Opus (rapport perdu au `/clear`), corriger, `merge origin/main`, PR,
-  `pnpm pr:merger`. · **En attente de David** : rien. · **Pièges en cours** : le chantier
-  `etiquettes-codes` (autre session) touchera sans doute `FigureCodesView.svelte`. · **Worktree /
-  branche** : `../ubumaths-wt-outil-codes-symetrique`, `feat/outil-codes-symetrique`.
+- **État** : outil 94 codé, revu, corrigé, tests et typecheck verts ; PR ouverte. · **Prochaine
+  action** : `pnpm pr:merger` puis ligne 94 au § 4 « Livré » d'`outils-manquants.md` et lot clos
+  (§ 4 de la skill `prendre-outil`). · **En attente de David** : rien. · **Pièges en cours** :
+  aucun. · **Worktree / branche** : `../ubumaths-wt-outil-codes-symetrique`,
+  `feat/outil-codes-symetrique`.
 
 ## Outil n° 94 — phase 0 (2026-11-29)
 
@@ -88,3 +86,8 @@ par d`, `symétrique` admis, 1 à 3 points, refusé mêlé à d'autres faits ou 
   navigateur des tests) : traits et carrés posés, puis la correction en vert au verso. Exemple
   ajouté au catalogue des blocs ; docs `questions.md` et `ubumark.md` (`utilitaires-et-demos.md`
   inchangée : elle décrit le catalogue, pas le texte d’aide d’un bloc).
+- 2026-11-29 : revue `code-reviewer` (Opus). Corrigé : deux [PP'] de même pied (superposés) :
+  garde, la correction elle-même était jugée fausse ; axe segment ou demi-droite : refusé (côté
+  touchable, pied hors du trait), une droite seulement ; sommet tracé au pied : refusé (caché par le
+  pied) ; rangs de lecture à voix haute sans les pieds cachés ; test du trait sur l'axe renommé (ses
+  bouts ne sont pas des sommets). `check:incremental` 0 erreur, `types:cliquet` tenu.

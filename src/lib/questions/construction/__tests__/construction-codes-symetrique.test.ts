@@ -192,6 +192,43 @@ describe('verifier: codes symetrique — garde de l’auteur', () => {
 	});
 });
 
+describe('verifier: codes symetrique — garde, suites de la revue', () => {
+	it('refuse deux [PP’] de même pied (superposés), d’un côté ou de part et d’autre', () => {
+		for (const [b, b1] of [
+			['4', '6'],
+			['6', '4']
+		]) {
+			const body = [
+				...AXE,
+				'A = point(2, 5)',
+				"A' = point(8, 5)",
+				`B = point(${b}, 5)`,
+				`B' = point(${b1}, 5)`,
+				"segment(A, A')",
+				"segment(B, B')"
+			];
+			expect(() => assertChecks(figure('codes symetrique A ; B par d', body))).toThrow(/même pied/);
+		}
+	});
+
+	it('refuse un axe segment ou demi-droite', () => {
+		const corps = DEUX.slice(3);
+		const segment = ['P = point(5, 0)', 'Q = point(5, 3)', 'd = segment(P, Q)', ...corps];
+		expect(() => assertChecks(figure('codes symetrique A par d', segment))).toThrow(
+			/doit être une droite/
+		);
+		const ray = ['P = point(5, 6)', 'Q = point(5, 7)', 'd = demidroite(P, Q)', ...corps];
+		expect(() => assertChecks(figure('codes symetrique A par d', ray))).toThrow(
+			ConstructionAuthorError
+		);
+	});
+
+	it('refuse un sommet tracé au pied', () => {
+		const body = [...DEUX, 'E = point(5, 5)', 'F = point(1, 1)', 'segment(E, F)'];
+		expect(() => assertChecks(figure('codes symetrique A par d', body))).toThrow(/au pied/);
+	});
+});
+
 describe('verifier: codes symetrique — côtés et coins', () => {
 	it('[AA’] se code en deux moitiés ; l’axe ne se code pas ; quatre coins droits au pied', () => {
 		const [check] = checksOf(SOURCE) as CodesCheck[];
@@ -278,7 +315,7 @@ describe('verifier: codes symetrique — juge', () => {
 		).toEqual({ status: 'correct' });
 	});
 
-	it('un trait sur l’axe : réponse forgée', () => {
+	it('un trait sur l’axe (ses bouts ne sont pas des sommets) : réponse forgée', () => {
 		expect(
 			judge(figure('codes symetrique A par d', DEUX), [
 				pied(HA, A),

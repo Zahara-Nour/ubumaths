@@ -703,7 +703,16 @@ function assertSymmetryCodes(
 	if (!axis.visible) {
 		throw new CodesAuthorError(`${name} : l’axe ${symmetric.by} doit être tracé (visible)`);
 	}
+	// Une droite seulement : un segment ou une demi-droite serait un côté touchable, et le pied
+	// pourrait tomber hors du trait (revue de l'outil n° 94)
+	if (axis.kind !== 'line') {
+		throw new CodesAuthorError(
+			`${name} : l’axe ${symmetric.by} doit être une droite (« ${symmetric.by} = droite(P, Q) »)`
+		);
+	}
 	const plain = codesSides(shapes);
+	const plainVertices = codesVertices(plain);
+	const feet: { point: string; at: Position }[] = [];
 	for (const point of symmetric.points) {
 		const image = `${point}'`;
 		const whole = plain.find((side) => sideKey(...side.ends) === sideKey(point, image));
@@ -725,6 +734,21 @@ function assertSymmetryCodes(
 				`${name} : ${image} n’est pas le symétrique de ${point} par rapport à ${symmetric.by}`
 			);
 		}
+		// Deux [PP'] sur la même perpendiculaire se superposent : un seul pied, rien ne se lit
+		const shared = feet.find((foot) => distance(foot.at, at) <= SAME_VERTEX);
+		if (shared) {
+			throw new CodesAuthorError(
+				`${name} : [${shared.point}${shared.point}'] et [${point}${image}] ont le même pied sur l’axe ; ils se superposent`
+			);
+		}
+		// Un sommet de la figure au pied serait caché par lui
+		const onFoot = plainVertices.find((v) => distance(v.at, at) <= SAME_VERTEX);
+		if (onFoot) {
+			throw new CodesAuthorError(
+				`${name} : le point ${onFoot.name} est au pied de [${point}${image}] sur l’axe ; le pied se code sans point tracé`
+			);
+		}
+		feet.push({ point, at });
 	}
 }
 
@@ -875,8 +899,9 @@ export function judgeCodes(
 	for (const p of placed) {
 		if (p.kind === 'trait') {
 			const side = sideAt(vertices, sides, p);
-			// Côté codé deux fois, ou un trait sur l'axe (outil n° 94) : réponse forgée (l'écran
-			// remplace le code, et ne touche pas l'axe)
+			// Côté codé deux fois : réponse forgée (l'écran remplace le code). Un trait sur un bout
+			// d'axe (outil n° 94) n'arrive pas jusqu'ici (ses bouts ne sont pas des sommets) : gardé
+			// par prudence
 			if (!side || side.axis || ticksOf.has(sideKey(...side.ends))) {
 				return { status: 'incorrect' };
 			}
