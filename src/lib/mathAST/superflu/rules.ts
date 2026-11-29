@@ -167,16 +167,16 @@ export function bySuperfluRule<T>(
  * Les réglages du modèle, complétés des réglages hérités : une règle détachée
  * (`inheritsFrom`) sans réglage propre prend celui de sa règle d'origine.
  */
-export function withInheritedSuperfluSettings<T>(
-	constraints: Record<string, T>
-): Record<string, T> {
-	const completed = { ...constraints };
+export function withInheritedSuperfluSettings<C extends object>(constraints: C): C {
+	const source = new Map<string, unknown>(Object.entries(constraints));
+	const completed = new Map(source);
 	for (const rule of SUPERFLU_RULES) {
 		if (!('inheritsFrom' in rule)) continue;
-		const inherited = constraints[rule.inheritsFrom];
-		if (completed[rule.id] === undefined && inherited !== undefined) {
-			completed[rule.id] = inherited;
+		const inherited = source.get(rule.inheritsFrom);
+		if (completed.get(rule.id) === undefined && inherited !== undefined) {
+			completed.set(rule.id, inherited);
 		}
 	}
-	return completed;
+	// Mêmes clés que l'entrée, plus des règles du registre : la forme de C est gardée
+	return Object.fromEntries(completed) as C;
 }

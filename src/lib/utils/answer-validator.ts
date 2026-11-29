@@ -146,7 +146,7 @@ function buildConstraintSeverities(
 	const severities: Record<string, ConstraintSeverity> = {};
 	// Règle détachée sans réglage propre : celui de sa règle d'origine, AVANT le défaut
 	// (`numberFirst` coupé avec `products`)
-	const settings = withInheritedSuperfluSettings<unknown>(constraints);
+	const settings = withInheritedSuperfluSettings(constraints);
 
 	// Les règles de superflu du registre, et le pourcentage oublié
 	const constraintIds: ConfigurableConstraintId[] = [...SUPERFLU_RULE_IDS, 'percent'];
