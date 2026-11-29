@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 validée._
+_Mis à jour le 2026-11-29, F1 écrite (branche), question sur F2._
 
 - **État** : phase 0 validée par David (toutes les fiches, sans note) ; ce3c4e11 et b80d1619 réservés ; outils
   n° 100, 101, 102 ajoutés à `outils-manquants.md` ; 6G41 passé à la session de 5e (« Idées en attente »).
 - **Prochaine action** : dans le worktree remis sur `origin/main`, exporter ce3c4e11 et b80d1619 de prod dans
   `scripts/questions/idees-6e-espace-publies/`, écrire F1 et F2 à la fin, specs, essai local, migration de contenu.
-- **En attente de David** : rien.
+- **En attente de David** : F2. Une case texte n'accepte pas d'erreurs prévues (`instance-generator.ts`,
+  « ni texte, ni geste… »). Proposé : case texte sans erreurs prévues + outil n° 103, ou case choix.
 - **Pièges en cours** : bloc ` ```cubes ` à un seul angle de vue : piles plus basses devant (F1). Case texte à
   une seule réponse : F2 sans pavé ni prisme, case « Nom du solide : », sans article.
 - **Worktree / branche** : `../ubumaths-wt-idees-6e-espace`, à renommer en `feat/idees-6e-espace` avant le code.
@@ -38,3 +39,5 @@ de plus. Question d'accès : personne ne gagne d'accès (variations de modèles 
   ` ```solide `, bloc ` ```cubes ` et juge des cases texte lus dans le code. Page à cocher publiée.
 - 2026-11-29 : David valide la phase 0 (« je valide », aucune note sur la page). Modèles réservés, outils
   100 à 102 notés (le n° 99 venait d'être pris par une autre session), 6G41 rendu à la 5e.
+- 2026-11-29 : F1 écrite sur `feat/idees-6e-espace` (ce3c4e11 v4, 3 erreurs prévues, 15 specs vertes, 1 200
+  tirages). F2 bloquée : le générateur refuse les erreurs prévues sur une case texte ; question posée à David.
