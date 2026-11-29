@@ -10,9 +10,9 @@ status: outil 96 codé, PR à ouvrir ; outil 106 ensuite
 
 _Mis à jour le 2026-11-29, outil 96 codé, avant la PR._
 
-- **État** : outil 96 codé sur la branche (parseur, juge `judgeHypotenuse`, correction, catalogue, docs système), tests verts, vu à l'écran (`e2e/verifs/outil-hypotenuse.spec.ts`, ordi Chrome) ; tout est commité sur la branche ; revue `code-reviewer` (Opus) lancée, **à relancer si la session a été vidée avant son retour**. Outil 106 (losange) pas commencé.
-- **Prochaine action** : findings de la revue, PR de l'outil 96, `pnpm pr:merger` ; puis phase 0 du 106.
-- **En attente de David** : rien.
+- **État** : outil 96 codé sur la branche (parseur, juge `judgeHypotenuse`, correction, catalogue, docs système), tests verts, vu à l'écran (`e2e/verifs/outil-hypotenuse.spec.ts`, ordi Chrome) ; revue `code-reviewer` (Opus) faite : rien de bloquant, 3 mineurs corrigés (type, triangle presque plat refusé, tests [AB] oblique et angle droit en B) ; PR ouverte. Outil 106 (losange) pas commencé.
+- **Prochaine action** : merge de la PR de l'outil 96, ligne 96 au § 4 « Livré » d'`outils-manquants.md` ; puis phase 0 du 106.
+- **En attente de David** : la question du message « compas piqué en A » (§ 1, Revue).
 - **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Serveur de dev du worktree sur le port 5184 (à arrêter avant un `/clear`).
 - **Worktree / branche** : `../ubumaths-wt-outil-triangle-losange` · `feat/outil-triangle-losange`.
 
@@ -70,3 +70,10 @@ quatre recommandations.
 - Vu à l'écran : `VERIFS_PORT=5184 pnpm test:verifs outil-hypotenuse --project ordi-chrome` — juste
   (équerre, règle en B, compas sur 5 cm) et « construis-le avec ton compas » (C sans compas), clair et
   sombre, captures `.captures/verifs/outil-hypotenuse/`.
+
+**Revue** (`code-reviewer`, Opus) : rien de bloquant. Corrigés : `'points'` retiré du `Pick` de
+`triangleTools` ; [VC] sous 5 mm refusé à la publication (`MIN_HYPOTENUSE_LEG`, « presque plat ») ;
+tests au verdict avec [AB] oblique et l'angle droit en B, et au Report sans équerre ou avec deux C.
+Question laissée à David : l'élève qui pique le compas en A (il confond [AC] et [BC]) lit « Ton
+sommet C est placé à l'œil : construis-le avec ton compas », alors qu'il s'est servi du compas. Un
+message dédié (« Pique le compas en B : c'est [BC] qui mesure 5 cm ») est possible.

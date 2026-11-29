@@ -218,6 +218,17 @@ describe('hypoténuse donnée : refus de l’auteur', () => {
 		);
 	});
 
+	it('refuse un triangle presque plat ([AC] sous 5 mm)', () => {
+		// [AB] = 4 cm, BC = 4,1 cm → [AC] ≈ 0,9 cm : accepté ; 4 cm 0 mm + 1 mm de w : refusé
+		expect(() => assertChecks(figure('triangle ABC : CAB = 90 ; BC = 41 mm'))).not.toThrow();
+		const flat = figure(
+			'triangle ABC : CAB = 90 ; BC = v',
+			[],
+			[...BODY, 'v = segment(point(5, 1), point(9.02, 1))']
+		);
+		expect(() => assertChecks(flat)).toThrow(/presque plat/);
+	});
+
 	it('refuse une hypoténuse plus longue que la règle', () => {
 		const long = figure('triangle ABC : CAB = 90 ; BC = 13 cm');
 		expect(() => assertChecks(long)).toThrow(/règle/);
@@ -351,5 +362,72 @@ describe('hypoténuse donnée : correction', () => {
 		);
 		expect(rulers).toHaveLength(1);
 		expect(rulers[0]).toMatchObject({ ox: 7, oy: 3 });
+	});
+});
+
+describe('hypoténuse donnée : [AB] oblique, angle droit en B', () => {
+	// A(2 ; 1), B(5 ; 5) : [AB] = 5 cm ; AC = 6 cm → [BC] = √11 ≈ 3,3 cm, un C de chaque côté
+	const OBLIQUE_BODY = ['A = point(2, 1)', 'B = point(5, 5)', 's = segment(A, B)'];
+	const OA = { x: 2, y: 1 };
+	const OB = { x: 5, y: 5 };
+	const SOURCE = figure('triangle ABC : ABC = 90 ; AC = 6 cm', [], OBLIQUE_BODY);
+	const SQUARE_B = perpendicularThrough(figureTrait(SOURCE, OA, OB), OB);
+	const RULER_A = regle(OA, OB);
+	const ARC_A = opened(RULER_A, 60);
+	const crossings = cross(SQUARE_B, ARC_A);
+
+	it('les deux C sont dans la fenêtre, [BC] = √11', () => {
+		expect(crossings).toHaveLength(2);
+		for (const c of crossings) {
+			expect(Math.hypot(c.x - OB.x, c.y - OB.y)).toBeCloseTo(Math.sqrt(11));
+		}
+		expect(() => assertChecks(SOURCE)).not.toThrow();
+	});
+
+	it('juste des deux côtés de (AB)', () => {
+		for (const c of crossings) {
+			const objects = [SQUARE_B, RULER_A, ARC_A, segment(OA, c), segment(OB, c)];
+			expect(judge(SOURCE, objects)).toMatchObject({ status: 'correct' });
+		}
+	});
+
+	it('compas ouvert sur 6,5 cm : [AC] mesure 6,5 cm', () => {
+		const arc = opened(RULER_A, 65);
+		const [c] = cross(SQUARE_B, arc);
+		expect(judge(SOURCE, [SQUARE_B, RULER_A, arc, segment(OA, c), segment(OB, c)])).toMatchObject({
+			status: 'incorrect',
+			feedback: wrongRuledLengthFeedback('A', 'C', 65, { length: 60, unit: 'cm' })
+		});
+	});
+
+	it('sans l’équerre : [BC] tracé à l’œil', () => {
+		const [c] = crossings;
+		expect(judge(SOURCE, [RULER_A, ARC_A, segment(OA, c), segment(OB, c)])).toMatchObject({
+			status: 'incorrect',
+			feedback: sideEyeballedFeedback('B', 'C')
+		});
+	});
+});
+
+describe('hypoténuse à reporter : sans équerre, deux C', () => {
+	const REPORT_B = report(B, W[0], W[1]);
+
+	it('sans l’équerre : côté tracé à l’œil', () => {
+		expect(judge(HYP_W, [REPORT_B, segment(A, C), segment(B, C)])).toMatchObject({
+			status: 'incorrect',
+			feedback: sideEyeballedFeedback('A', 'C')
+		});
+	});
+
+	it('deux C justes (un de chaque côté) : juste, comme le triangle rectangle à reporter', () => {
+		const objects = [
+			SQUARE_A,
+			REPORT_B,
+			segment(A, C),
+			segment(B, C),
+			segment(A, C_BELOW),
+			segment(B, C_BELOW)
+		];
+		expect(judge(HYP_W, objects)).toMatchObject({ status: 'correct' });
 	});
 });

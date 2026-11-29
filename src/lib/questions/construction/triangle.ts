@@ -119,6 +119,9 @@ const squaresText = (n: number) => `${n} carreau${n > 1 ? 'x' : ''}`;
 export const wrongSquaresFeedback = (p: string, c: string, measured: number, expected: number) =>
 	`Ton côté [${p}${c}] mesure ${squaresText(measured)} au lieu de ${expected}.`;
 
+/** Hypoténuse donnée (outil n° 96) : le côté [VC] le plus court qu'on demande de construire (cm) */
+const MIN_HYPOTENUSE_LEG = 0.5;
+
 /** Écart admis sur un angle (degrés) : un repère arrive exact, au calcul flottant près */
 const ANGLE_EPSILON = 1e-6;
 
@@ -417,6 +420,8 @@ function rightVertices(
 			? Math.sqrt(lengths[0] ** 2 - ab ** 2)
 			: null
 		: lengths[0];
+	// Triangle presque plat (revue de l'outil 96) : [VC] trop court pour être construit
+	if (leg !== null && hypotenuseOf(check) && leg < MIN_HYPOTENUSE_LEG) return [];
 	if (leg === null) return [];
 	return ([1, -1] as const).map((sens) => {
 		const n = normalOf(a, b, sens);
@@ -479,7 +484,7 @@ function assertRight(
 	const hypotenuse = hypotenuseOf(check);
 	if (hypotenuse && setting.vertices.length === 0) {
 		throw new TriangleAuthorError(
-			`${label} : l’hypoténuse [${hypotenuse.side.join('')}] doit être plus longue que [${nameA}${nameB}]`
+			`${label} : l’hypoténuse [${hypotenuse.side.join('')}] doit être plus longue que [${nameA}${nameB}] (d’au moins quelques millimètres : sinon le triangle est presque plat)`
 		);
 	}
 	const inFrame = setting.vertices.filter((p) => !window || isInFrame(p.at, window));

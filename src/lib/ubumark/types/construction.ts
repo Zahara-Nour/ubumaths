@@ -190,7 +190,7 @@ export const LINE_GRID_TOOLS: ConstructionTool[] = ['droite', 'equerre', 'compas
  * Compas avec l'angle
  */
 export function triangleTools(
-	check: Pick<TriangleCheck, 'points' | 'angles' | 'lengths' | 'model'>,
+	check: Pick<TriangleCheck, 'angles' | 'lengths' | 'model'>,
 	grid = false
 ): ConstructionTool[] {
 	// Triangle à reproduire (n° 47) : sur quadrillage, au segment seul
