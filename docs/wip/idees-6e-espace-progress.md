@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3414._
+_Mis à jour le 2026-11-29, migration jouée en prod._
 
-- **État** : #3414 mergée (ce3c4e11 v4, b80d1619 v5 et leur migration de contenu `20261129180111`). Migration
-  **pas encore jouée en prod**. Conditions de `db:migrate` : (1) accès : personne ; (2) preuve rouge faite
-  (corps vidé → 5 échecs, tous sur elle) ; (3) `security-auditor` sans finding bloquant ; (4) additive,
-  rollback écrit. Mais 4 autres migrations d'autres sessions attendaient (18 h 04, 18 h 12, 18 h 14 ×2).
-- **Prochaine action** : quand `migration list --linked` ne montre plus qu'elle, `db:migrate` ; vérifier la prod
-  (4 et 5 variations), puis relecture dans `/dev/modeles` (`?titre=`), verdicts, rubrique « publiée ».
-- **En attente de David** : `db:migrate` (ou feu vert quand les autres migrations sont parties).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : #3414 en prod (David, `db:migrate --include-all`, 7 migrations mergées) ; ce3c4e11 à 4 variations
+  (15 specs), b80d1619 à 5 (29 specs), vérifié par MCP.
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`, `reviewed_at` après le
+  2026-11-29 20 h 11) sur ces deux modèles ; corriger les « À revoir » ; puis rubrique « publiée » et
+  réservations levées dans le tableau de répartition, journal versé.
+- **En attente de David** : la relecture dans `/dev/modeles?titre=Compter les cubes` et `?titre=Nommer un solide`
+  (variations 4 et 5).
+- **Pièges en cours** : série de relecture impossible (niveaux 6 et CM1-CM2) : relecture par titre.
+- **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/PHzjfwrSGn6jn4XgzU5kvY (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -47,3 +47,5 @@ de plus. Question d'accès : personne ne gagne d'accès (variations de modèles 
 - 2026-11-29 : #3414 mergée (CI verte). Essai local : migration jouée, F1 et F2 jouées dans `/dev/modeles`
   (juste, erreur prévue « 27 » et son message, « sphère » refusée). Intégration verte, preuve rouge faite.
   `db:migrate` non lancé : 4 migrations d'autres sessions en attente.
+- 2026-11-29 : `db:migrate` refusé (« inserted before » : 20261129180344 d'une autre session déjà en prod) ;
+  les 7 en attente toutes mergées → David lance `db:migrate --include-all`. Prod vérifiée par MCP.
