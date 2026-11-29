@@ -1,33 +1,38 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR H-b ouverte (.dériver lit avec, dit la restriction), puis Q1 (étape 3)
+status: PR H-b mergée (#3422), PR « condition toujours vraie » à faire, puis Q1 (étape 3)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR H-b ouverte (pas encore mergée)._
+_Mis à jour le 2026-11-29, après #3422._
 
-- **État** : #3360, #3364, #3380, #3394 et #3415 mergées. PR H-b ouverte (branche
-  `feat/registre-reference-deriver-avec`) : `.dériver` dit la restriction effacée (`1/x, pour
-x > 0`) et lit `avec` / `dans` ; lignes 13 à 18 du corpus justes, registre et Atelier.
-- **Prochaine action** : merger H-b (`pnpm pr:merger`), réécrire ce bloc, puis Q1 (étape 3).
-- **En attente de David** (§ PR H-b, « Questions ») : (1) `.dériver ln(sin(x)+2)` dit « pour
-  sin(x) + 2 > 0 », vrai mais creux : laisser, ou taire une condition toujours vraie ? (2) une
-  hypothèse sans effet sur `.dériver` (`.dériver x^2 avec x > 0`) ne dit rien — choisi par défaut,
-  à confirmer ; (3) la carte `f′` ne porte pas la mention (le bouton, si).
-- **Ordre validé** (David, 2026-11-29) : hypothèses (H-a et H-b faites) → Q1 (3) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Q-H1 à Q-H5 et les 18 lignes (§ Étape H, § Réponses de David) ;
-  `√(x²) avec x ≥ 0` → registre des écarts (à INSCRIRE, pas encore fait). Plus anciens : Q-F1 à
-  Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 et les trois réponses en degrés ; refus gardé pour `dans` +
-  paramètre ; V141, V142 ; `unitChoice: 'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ;
-  `signes-06` ; `.résoudre` : S.
+- **État** : #3360, #3364, #3380, #3394, #3415 et #3422 mergées. #3422 (PR H-b) : `.dériver` dit
+  la restriction de f que f′ n'écrit plus (`1/x, pour x > 0`) et lit `avec` / `dans` ; lignes 13 à
+  18 du corpus justes, registre et Atelier. L'étape H (hypothèses) est faite.
+- **Prochaine action** : petite PR « condition toujours vraie » (validée par David, § PR H-b,
+  Réponses) — apprendre au moteur que sin et cos restent entre −1 et 1, pour que `sin(x) + 2 > 0`
+  ne soit plus une condition (`.dériver ln(sin(x)+2)` dit aujourd'hui « pour sin(x) + 2 > 0 » ;
+  `.simplifier` a le même défaut). Chercher d'abord où `domainConditions` écarte `x² + 1 > 0`
+  (`tidy/sign.ts`, `isPositive`). Tests rouges d'abord, revue Opus (moteur). Puis Q1 (étape 3).
+- **En attente de David** : rien.
+- **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie → Q1 (3)
+  → `pnpm math` (4).
+- **Tranché — NE PAS reposer** : Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
+  (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
+  effet sur `.dériver` : ne rien dire ; carte `f′` : pas maintenant, écart D46). `√(x²) avec
+x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 et les
+  trois réponses en degrés ; refus gardé pour `dans` + paramètre ; V141, V142 ; `unitChoice:
+'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ; `signes-06` ; `.résoudre` : S.
 - **Non tranché** : étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine`.
-- **Pièges** : `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint
-  refuse un corps > 100 colonnes ; le juge du corpus compare la condition (« pour … ») au texte
-  près, ordre compris ; sonder par `execute` / `runInput` (test jetable), jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-deriver`,
-  `feat/registre-reference-deriver-avec`.
+- **Pièges** : avant de pousser, lancer TOUTE la suite serveur (`pnpm test:server src tests`,
+  ~5 min) : l'oracle `differentiation/__tests__/oracle/` relit la réponse affichée et a rougi la
+  CI de #3422 ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint
+  refuse un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus
+  compare la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais
+  `pnpm math`.
+- **Worktree / branche** : aucun (retirés après #3422) ; à créer pour la prochaine PR.
 
 ---
 
@@ -1459,3 +1464,13 @@ autres variables, porte à virgule) ; registre et Atelier identiques.
 2. Hypothèse sans effet (`.dériver x^2 avec x > 0`) : rien n'est dit (pas de « ne change rien
    ici ») — choix par défaut, dans la ligne de la ligne 18 (« sans note »).
 3. La carte `f′` de f(x) = (x²−1)/(x+1) montre `1`, sans la restriction (antérieur).
+
+### Réponses de David (PR H-b, 2026-11-29 : « je valide »)
+
+1. **Condition toujours vraie → la taire**, par le moteur (sin et cos bornés), dans une petite PR
+   à part avec revue Opus ; les conditions sur un paramètre (`ax + b > 0`, `k ≠ 0`) restent dites.
+2. **Hypothèse sans effet sur `.dériver` → ne rien dire** (comportement livré).
+3. **Carte `f′` → pas maintenant** : écart D46 ; `√(x²) avec x ≥ 0` : écart V151 (inscrits).
+
+**CI de #3422** : premier passage rouge (`derivatives-oracle.test.ts` relisait « , pour x > 0 »),
+corrigé dans le test (`derivativeAlone`) ; suite serveur entière verte en local (72 809 tests).
