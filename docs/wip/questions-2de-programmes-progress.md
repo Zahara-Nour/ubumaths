@@ -8,19 +8,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot 2 écrit (PR des fichiers à merger)._
+_Mis à jour le 2026-11-29, après #3398._
 
 - **État** : lot 1 publié (414, 225, 226, 227, 231). Lot 2 écrit (§ 6) : 230, 234, 392, 3 modèles × 3
-  variations, branche `feat/questions-2de-programmes-2` ; vérifié en vrai Python (graine 0 de la case) et
+  variations, fichiers mergés (#3398) ; vérifié en vrai Python (graine 0 de la case) et
   joué dans l'aperçu local avec Pyodide (35/35).
-- **Prochaine action** : merger la PR des fichiers, puis `deploy:prod` (demande de David : la case avec la
+- **Prochaine action** : `deploy:prod` (demande de David : la case avec la
   même graine, #3390, n'est pas en prod), puis `create-questions --publier` par David (`--dir` = chemin
   absolu du worktree de la suite), rangement, relecture, publication.
 - **En attente de David** : le `deploy:prod` qui livre #3390.
 - **Pièges en cours** : un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases Python hors
   des corpus de garde (#3348) ; écritures en prod → David avec `!` ; tous les essais partent de la graine 0 :
   un essai sans argument donne toujours le même tirage (les essais varient leurs arguments).
-- **Worktree / branche** : `../ubumaths-wt-questions-2de-programmes-2`, `feat/questions-2de-programmes-2`.
+- **Worktree / branche** : aucun (le prochain, pour `--publier` et le rangement, à ouvrir).
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
