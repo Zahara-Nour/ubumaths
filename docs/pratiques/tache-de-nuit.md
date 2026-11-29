@@ -102,6 +102,7 @@ combien, rien du contenu (ntfy est un service extérieur).
 | des lignes barrées mais pas poussées                           | oui, puis un rappel tous les 7 jours |
 | une étape n'a pas pu tourner                                   | oui, puis un rappel tous les 7 jours |
 | première nuit                                                  | oui s'il y a un rouge                |
+| la nuit d'avant est morte en route, sans bilan                 | oui, même sans rouge nouveau         |
 
 « La veille » d'une étape = la dernière nuit où elle a tourné : une nuit en panne ne fait pas
 oublier ce qui était rouge avant elle.
@@ -137,6 +138,16 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
 - **erreur imprévue** : les trois étapes sont dites en panne avec le message, jamais un silence ;
 - **notification pas partie** (réseau coupé) : `pnpm nuit` le dit, et les mêmes rouges sont
   renvoyés la nuit suivante ;
+- **nuit tuée en route** (2026-11-29 : WindowServer a planté à 2 h 31, la session graphique s'est
+  fermée et launchd a arrêté la nuit, `exit code 143` dans `launchd.log`) : pas de bilan, pas de
+  notification ce soir-là. Le verrou reste (`<pid> <date>`, `essai` en plus pour un essai) :
+  `pnpm nuit` écrit en tête « ⚠️ La nuit du … est morte en route, sans bilan », et la nuit suivante
+  le met dans son bilan (`died`) et le notifie (`nuit du 29/11 morte en route, sans bilan`, ou
+  suivi du nombre de rouges), repris la nuit d'après si la notification n'est pas partie
+  (`diedPending`). Un essai tué en route ne compte pas. Cause : `launchd.log`, puis les rapports
+  de plantage de macOS (`/Library/Logs/DiagnosticReports/`). ⚠️ Tant que la session graphique
+  n'est pas rouverte (connexion à l'écran ou à distance), **aucune** tâche launchd ne tourne :
+  ni la nuit, ni la surveillance de la machine ;
 - **Mac éteint à 2 h** : launchd rejoue la tâche au réveil. Aucune nuit depuis plus d'un jour :
   `pnpm nuit` l'écrit en tête (« Aucune nuit jouée depuis le … »).
 
