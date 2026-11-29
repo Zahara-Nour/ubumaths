@@ -1288,7 +1288,7 @@ export class SolveCommand extends BaseCommand {
 		if (/\d,\d/.test(text)) {
 			return {
 				ok: false,
-				message: `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${typed} ».`
+				message: `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2π], pas « ${typed} ».`
 			};
 		}
 		const written = /^([[\]])\s*(.+?)\s*;\s*(.+?)\s*([[\]])$/s.exec(text.trim());
@@ -1324,7 +1324,7 @@ export class SolveCommand extends BaseCommand {
 				ok: false,
 				message:
 					written === null
-						? `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${typed} ».`
+						? `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2π], pas « ${typed} ».`
 						: `Les bornes de l'intervalle doivent être des nombres : « ${typed} ».`
 			};
 		}

@@ -2040,7 +2040,7 @@ intersection est une droite), trois points alignés, deux points confondus, poin
 marge des points à coordonnées (`beyondFace`), `section:` ou `tracer:` dans le même bloc. Un point qui tombe
 sur un sommet est accepté. Rien de neuf dans la scène, à l'écran ni au PDF : un point déclaré de plus.
 
-**Bouton « Agrandir »** (chantier [solide-agrandir](../wip/solide-agrandir-progress.md),
+**Bouton « Agrandir »** (chantier [solide-agrandir](../archive/wip/solide-agrandir-progress.md),
 `SolideAgrandir.svelte.test.ts`) — sous chaque figure de `Solide.svelte` (bloc sans geste, sans erreur), sans
 réglage d'auteur : un bouton « Agrandir » (nom accessible « Agrandir la figure ») ouvre le même dessin dans une
 fenêtre (`Dialog` de l'interface, titre lu « Figure agrandie »), aussi large que l'écran le permet sans dépasser

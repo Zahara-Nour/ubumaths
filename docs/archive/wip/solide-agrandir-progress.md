@@ -1,31 +1,25 @@
 ---
 title: Chantier solide-agrandir — bouton « Agrandir » du bloc solide
 date: 2026-11-28
-status: en cours
+status: clos
 ---
 
 # Chantier `solide-agrandir` — bouton « Agrandir » du bloc solide
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, après #3287._
+_Mis à jour le 2026-11-29 : chantier clos._
 
-- **État** : le bouton « Agrandir » du bloc solide est mergé (#3287, une seule PR) ; pas en prod sans
-  `deploy:prod` demandé par David.
-- **Prochaine action** : après l'essai de David, clore le chantier (journal archivé, lien de
-  `docs/systeme/ubumark.md` vers l'archive).
-- **En attente de David** : l'essai sur son téléphone (doigt réel, fenêtre ouverte en Safari) ; dire si le
-  gain d'une figure à tourner (environ un tiers sur téléphone, à cause du cadre fixe de la rotation) lui
-  suffit ; dire si l'absence de bouton dans un choix à cocher lui convient.
-- **Pièges en cours** : la grande et la petite figure partagent la même rotation (`figures` dans
-  `createEspaceRotation`) ; pas de bouton dans un choix (`figure-in-choice.ts`) ni dans un élément que l'on
-  touche (`CLICKABLE_PARENT`).
-- **Worktree / branche** : `../ubumaths-wt-solide-agrandir`, `chore/solide-agrandir-essai` (sur `main`, sert
-  seulement au serveur d'essai, port 5176) ; à retirer à la clôture.
+- **État** : clos. Bouton « Agrandir » du bloc solide mergé (#3287, une seule PR), en prod depuis la 0.118.0.
+  Essayé par David (2026-11-29 : « oui c'est bon ») : le gain d'environ un tiers d'une figure à tourner sur
+  téléphone et l'absence de bouton dans un choix à cocher lui conviennent.
+- **Durable** : [docs/systeme/ubumark.md](../../systeme/ubumark.md), paragraphe « Bouton Agrandir ».
+- **Non fait** : pas de bouton sur une figure à geste (`tracer:`), ni pour ` ```cubes ` (choix de la phase 0).
+- **Worktree / branche** : aucun ; lien du tailnet retiré.
 
 ## 1. D'où l'on part
 
-Suite du chantier [solides-3d](../archive/wip/solides-3d-progress.md) (clos le 2026-11-28). David, le
+Suite du chantier [solides-3d](solides-3d-progress.md) (clos le 2026-11-28). David, le
 2026-11-28 : « est-ce qu'il serait intéressant de pouvoir zoomer dans les blocs solides ? ». Réponse : un zoom
 libre (pincer) coûte cher (le doigt tourne déjà la figure, il faudrait aussi déplacer la figure grossie) ; un
 bouton « Agrandir » rend presque le même service. David : « ok ajoute le bouton agrandir ».
