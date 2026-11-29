@@ -471,7 +471,8 @@ export function stageExampleSetup(
  * `registre-reference`, Q1) : l'Atelier appelle le MÊME calcul que la commande
  * (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`) et y ajoute
  * ses étapes et son bouton ; `factoriser-developper-registre.test.ts` garde
- * que les deux rendent la même réponse.
+ * que les deux rendent la même réponse. `limit` de même depuis le 2026-11-30
+ * (`mathAST/cli/core/limit-answer.ts`, `limite-registre.test.ts`).
  */
 export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'factor',
@@ -484,7 +485,8 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'tabulate',
 	// `.relever` : deux listes relevées en faisant varier une valeur (`survey.ts`)
 	'survey',
-	// `.limite` : `evaluateLimit` (`mathAST/limits`), la réponse en formule (`limit.ts`)
+	// `.limite` : au registre depuis le 2026-11-30 (même calcul, `cli/core/limit-answer.ts`) ;
+	// l'Atelier la sert lui-même pour ses noms, son ensemble choisi et ses étapes (`limit.ts`)
 	'limit',
 	'simulate',
 	'frequency',

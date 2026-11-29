@@ -1099,6 +1099,78 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			attendu: '-x+1'
 		}
 	],
+	// Q1, `.limite` (validées par David le 2026-11-30) : la VALEUR seule (Q-L1) ; l'Atelier
+	// écrit la formule autour (`\\lim … = 2`), jugée sur son membre de droite
+	limite: [
+		{ id: 'limite-01', ligne: '.limite (x^2-1)/(x-1) en 1', attendu: '2' },
+		{ id: 'limite-02', ligne: '.limite sin(x)/x en 0', attendu: '1' },
+		{ id: 'limite-03', ligne: '.limite 1/x en 0+', attendu: '+\\infty' },
+		{ id: 'limite-04', ligne: '.limite 1/x en 0-', attendu: '-\\infty' },
+		{ id: 'limite-05', ligne: '.limite 1/x en +∞', attendu: '0' },
+		{ id: 'limite-06', ligne: '.limite 1/x^2 en 0', attendu: '+\\infty' },
+		{ id: 'limite-07', ligne: '.limite e^x en -∞', attendu: '0' },
+		{ id: 'limite-08', ligne: '.limite e^x/x en +∞', attendu: '+\\infty' },
+		{ id: 'limite-09', ligne: '.limite ln(x) en 0', attendu: '-\\infty' },
+		{ id: 'limite-10', ligne: '.limite x*ln(x) en 0', attendu: '0' },
+		{ id: 'limite-11', ligne: '.limite ln(x)/x en +∞', attendu: '0' },
+		{ id: 'limite-12', ligne: '.limite (1+1/x)^x en +∞', attendu: 'e' },
+		{ id: 'limite-13', ligne: '.limite (2x^2+1)/(x^2-3) en +∞', attendu: '2' },
+		{ id: 'limite-14', ligne: '.limite x^2-x en +∞', attendu: '+\\infty' },
+		{ id: 'limite-15', ligne: '.limite sqrt(x+1)-sqrt(x) en +∞', attendu: '0' },
+		{ id: 'limite-16', ligne: '.limite (1-cos(x))/x^2 en 0', attendu: '\\frac{1}{2}' },
+		{ id: 'limite-17', ligne: '.limite (x+1)/(x^2-1) en -1', attendu: '-\\frac{1}{2}' },
+		{ id: 'limite-18', ligne: '.limite tan(x) en π/2-', attendu: '+\\infty' },
+		{ id: 'limite-19', ligne: '.limite x^2+1 en 3', attendu: '10' },
+		{ id: 'limite-20', ligne: '.limite sin(k*x)/x en 0', attendu: 'k' },
+		{
+			id: 'limite-21',
+			ligne: '.limite 1/(x^2+k) en 0',
+			attendu: '\\frac{1}{k}\\text{,}\\quad\\text{pour }k \\neq 0'
+		},
+		{
+			id: 'limite-22',
+			ligne: '.limite 1/x en 0',
+			phrase: true,
+			attendu: 'Pas de limite en 0 : à gauche -∞, à droite +∞.'
+		},
+		{
+			id: 'limite-23',
+			ligne: '.limite sin(x) en +∞',
+			phrase: true,
+			attendu: "Pas de limite en +∞ : l'expression oscille sans se rapprocher d'aucune valeur."
+		},
+		{
+			id: 'limite-24',
+			ligne: '.limite sqrt(x) en -1',
+			phrase: true,
+			attendu: "Pas de limite en -1 : l'expression n'est pas définie au voisinage de -1."
+		},
+		{
+			id: 'limite-25',
+			ligne: '.limite e^(a*x) en +∞',
+			phrase: true,
+			attendu: 'Je ne sais pas calculer cette limite : elle peut dépendre du signe de a.'
+		},
+		{
+			id: 'limite-26',
+			ligne: '.limite 1/x',
+			refus: true,
+			attendu: 'Il manque le point : .limite 1/x en 0, par exemple.'
+		},
+		{
+			id: 'limite-27',
+			ligne: '.limite 1/x en +∞ à droite',
+			refus: true,
+			attendu: "À l'infini, pas de côté à préciser : .limite 1/x en +∞."
+		},
+		{
+			id: 'limite-28',
+			ligne: '.limite a*t en 2',
+			refus: true,
+			attendu:
+				'Plusieurs lettres (« a », « t ») : écris la variable après « en », par exemple « .limite … en t=2 ».'
+		}
+	],
 
 	refus: [
 		{
