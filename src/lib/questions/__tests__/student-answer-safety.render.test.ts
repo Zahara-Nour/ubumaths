@@ -21,6 +21,7 @@ import { generateInstance } from '../generator/instance-generator';
 import { REAL_TEMPLATES } from '#lib/server/validation/__tests__/fixtures/real-templates.ts';
 import { parseLatex, toLatex } from '#lib/mathAST/index.ts';
 import { unitWritingToLatex } from '#lib/mathAST/units/display.ts';
+import { parseResolutionAnswer } from '../resolution/resolution-lines';
 import type { QuestionTemplate } from '../types';
 
 function nest(times: number, wrap: (inner: string) => string, seed = 'x'): string {
@@ -228,7 +229,15 @@ function expectedAnswers(template: QuestionTemplate): string[] {
 			}
 		}
 	}
-	for (const spec of template.testSpecs ?? []) answers.push(...(spec.answers ?? []));
+	// Case « résolution » : ses lignes, séparées par `\\`, sont neutralisées une à une
+	// (`resolutionStudentLatex`, corrigé)
+	for (const spec of template.testSpecs ?? []) {
+		const blanks = template.variations?.[spec.variationIndex ?? 0]?.blanks ?? [];
+		(spec.answers ?? []).forEach((answer, k) => {
+			if (blanks[k]?.answerKind === 'resolution') answers.push(...parseResolutionAnswer(answer));
+			else answers.push(answer);
+		});
+	}
 	return answers.filter((answer) => answer.trim() !== '');
 }
 

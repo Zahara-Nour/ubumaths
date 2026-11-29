@@ -32,6 +32,7 @@ import {
 	neutralizeStudentLatex
 } from './student-answer-safety';
 import { PARAMETRIC_COORDINATES, parseParametricAnswer } from './parametric/parametric-lines';
+import { parseResolutionAnswer, RESOLUTION_MAX_LINES } from './resolution/resolution-lines';
 import { correctChoiceIndexesOf, isChoiceBlank, parseChoiceAnswer } from './choice-case';
 import { replaceChoiceBlocks } from '#lib/ubumark/parser/choix-parser.ts';
 import { isWorkFigureBlank } from './graded-part';
@@ -581,21 +582,56 @@ interface BlankView {
  * réponse est montrée en texte inerte (son début). `&` rendus inertes : dans `cases`, ils
  * ouvriraient des colonnes.
  */
-/** Début montré d'une réponse « droite paramétrique » hors bornes, en texte inerte */
-const PARAMETRIC_INERT_PREVIEW = 200;
+/** Début montré d'une réponse à plusieurs lignes (paramétrique, résolution) hors bornes */
+const MULTILINE_INERT_PREVIEW = 200;
 
 export function parametricStudentLatex(typed: string): string | null {
 	const lines = parseParametricAnswer(typed);
 	if (lines.every((line) => !line.trim())) return null;
 	if (lines.length !== PARAMETRIC_COORDINATES.length || exceedsMathNestingLimits(typed)) {
-		const ellipsis = typed.length > PARAMETRIC_INERT_PREVIEW ? '…' : '';
-		return String.raw`\text{${escapeStudentText(typed.slice(0, PARAMETRIC_INERT_PREVIEW))}${ellipsis}}`;
+		return inertStudentPreview(typed);
 	}
 	const body = PARAMETRIC_COORDINATES.map((name, k) => {
 		const safe = neutralizeStudentLatex(lines[k] ?? '').replace(/(?<!\\)&/g, '\\&');
 		return `${name}=${safe}`;
 	}).join('\\\\');
 	return `\\begin{cases}${body}\\end{cases}`;
+}
+
+/**
+ * Réponse d'une case « résolution » rendue ligne sous ligne (`array`, alignée à
+ * gauche) : chaque ligne neutralisée À PART (réponse de l'élève), comme la droite
+ * paramétrique. Toute la valeur neutralisée d'un bloc perdait ses `\\` (retirés hors
+ * matrice) : `2x=4\\x=2` s'affichait « 2x = 4 = 2 ». `null` si rien n'est écrit.
+ *
+ * Mêmes bornes que la droite paramétrique : mesurées sur la réponse ENTIÈRE ; au-delà,
+ * ou plus de lignes que le juge n'en lit (`RESOLUTION_MAX_LINES`), la réponse est
+ * montrée en texte inerte (son début). `&` rendus inertes : ils ouvriraient des colonnes.
+ *
+ * Plafond cumulé ADMIS : les hauteurs des lignes s'additionnent ; 20 lignes profondes
+ * sous la borne de longueur rendent ~97em (une réponse ordinaire : 34em au plus), sans
+ * bloquer la page (figé par `expected-result-resolution.test.ts`).
+ */
+export function resolutionStudentLatex(typed: string): string | null {
+	const lines = parseResolutionAnswer(typed);
+	if (lines.length === 0) return null;
+	if (lines.length > RESOLUTION_MAX_LINES || exceedsMathNestingLimits(typed)) {
+		return inertStudentPreview(typed);
+	}
+	// Chaque ligne dans un groupe : un `[999em]` en tête de ligne, collé au `\\\\` posé
+	// ici, serait lu comme l'espacement du tableau (audit de sécurité : ligne haute de
+	// 1 000em, ou remontée par-dessus la page). Sans danger : chaque ligne neutralisée
+	// est bien formée (accolades appariées), sinon en texte inerte.
+	const body = lines
+		.map((line) => `{${neutralizeStudentLatex(line).replace(/(?<!\\)&/g, '\\&')}}`)
+		.join('\\\\');
+	return `\\begin{array}{l}${body}\\end{array}`;
+}
+
+/** Début d'une réponse à plusieurs lignes hors bornes, en texte inerte */
+function inertStudentPreview(typed: string): string {
+	const ellipsis = typed.length > MULTILINE_INERT_PREVIEW ? '…' : '';
+	return String.raw`\text{${escapeStudentText(typed.slice(0, MULTILINE_INERT_PREVIEW))}${ellipsis}}`;
 }
 
 function blankViews(
@@ -625,9 +661,11 @@ function blankViews(
 				? null
 				: blank.answerKind === 'droite-parametrique'
 					? parametricStudentLatex(typed)
-					: context === 'math' && blank.type !== 'graphical'
-						? neutralizeStudentLatex(typed)
-						: escapeStudentText(typed);
+					: blank.answerKind === 'resolution'
+						? resolutionStudentLatex(typed)
+						: context === 'math' && blank.type !== 'graphical'
+							? neutralizeStudentLatex(typed)
+							: escapeStudentText(typed);
 		return [
 			{
 				index,
