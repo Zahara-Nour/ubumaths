@@ -114,7 +114,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Durées                             | 6M4   | 11        | publiée (2026-11-27) | `idees-6e-durees`           |
 | Géométrie de base                  | 6G0   | 10        | libre                |                             |
 | Distances                          | 6G1   | 6         | libre                |                             |
-| Cercles et disques                 | 6G2   | 9         | prise (2026-11-28)   | `idees-6e-cercles`          |
+| Cercles et disques                 | 6G2   | 9         | publiée (2026-11-29) | `idees-6e-cercles`          |
 | Médiatrices                        | 6G3   | 5         | libre                |                             |
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
 | Bissectrices                       | 6G5   | 3         | libre                |                             |
@@ -160,11 +160,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                            | Session            | Depuis     | Idées laissées par d'autres sessions |
-| --------------------------------------------------- | ------------------ | ---------- | ------------------------------------ |
-| b8939937 Cercle, disque, rayon, diamètre, corde     | `idees-6e-cercles` | 2026-11-28 |                                      |
-| 48524505 Cercle et disque : des ensembles de points | `idees-6e-cercles` | 2026-11-28 |                                      |
-| 2f3da9ce Problèmes de distances à un point          | `idees-6e-cercles` | 2026-11-28 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 
