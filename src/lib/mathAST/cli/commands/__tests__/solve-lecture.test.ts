@@ -60,9 +60,9 @@ describe('.solve : un paramètre non posé est refusé (V57)', () => {
 
 describe('.solve : les décimaux tapés restent décimaux (Q46)', () => {
 	it.each([
-		['x+0.5=2', 'S = \\left\\{ 1{,}5 \\right\\}'],
+		['x+0.5=2', 'S = \\left\\{ 1.5 \\right\\}'],
 		['0.5x+3=1', 'S = \\left\\{ -4 \\right\\}'],
-		['2x = 0.6', 'S = \\left\\{ 0{,}3 \\right\\}'],
+		['2x = 0.6', 'S = \\left\\{ 0.3 \\right\\}'],
 		// Pas d'écriture décimale finie : la fraction
 		['0.3x = 1', 'S = \\left\\{ \\dfrac{10}{3} \\right\\}']
 	])('%s', (line, answer) => {
@@ -70,12 +70,16 @@ describe('.solve : les décimaux tapés restent décimaux (Q46)', () => {
 	});
 });
 
-describe('.solve : la virgule décimale est lue (Q3)', () => {
+describe('.solve : la virgule décimale est traduite par la porte (ADR 0046)', () => {
+	it.each(['2x = 0,6', '0,5x + 1 = 2'])('le registre ne la lit pas : %s', (line) => {
+		expect(solved(line).success).toBe(false);
+	});
+
 	it.each([
 		['2x = 0,6', 'S = \\left\\{ 0{,}3 \\right\\}'],
 		['0,5x + 1 = 2', 'S = \\left\\{ 2 \\right\\}']
-	])('%s', (line, answer) => {
-		expect(flat(solved(line).answer)).toBe(flat(answer));
+	])('la porte la traduit : %s', (line, answer) => {
+		expect(flat(new WebReplEngine().executeTyped(`.solve ${line}`).answer)).toBe(flat(answer));
 	});
 });
 
@@ -118,8 +122,8 @@ describe('.solve : les degrés sont lus', () => {
 		['cos(x) = cos(400°)', ['-40', '40'], '360'],
 		['sin(x) = sin(-20°)', ['-20', '200'], '360'],
 		// Un angle décimal garde sa virgule
-		['cos(x) = cos(22,5°)', ['-22{,}5', '22{,}5'], '360'],
-		['cos(x) = cos(12,34°)', ['-12{,}34', '12{,}34'], '360'],
+		['cos(x) = cos(22.5°)', ['-22.5', '22.5'], '360'],
+		['cos(x) = cos(12.34°)', ['-12.34', '12.34'], '360'],
 		// sin = cos, −cos : la mesure de la solution, pas un arcsin
 		['sin(x) = cos(20°)', ['70', '110'], '360'],
 		['cos(x) = -cos(20°)', ['-160', '160'], '360']
@@ -169,7 +173,7 @@ describe('.solve : les degrés sont lus', () => {
 	it.each([
 		['cos(2x) = cos(x)', 'S = \\left\\{ \\dfrac{2k\\pi}{3} ,\\; k \\in \\mathbb{Z} \\right\\}'],
 		[
-			'cos(x) = 0,5',
+			'cos(x) = 0.5',
 			'S = \\left\\{ -\\dfrac{\\pi}{3} + 2k\\pi \\,;\\, \\dfrac{\\pi}{3} + 2k\\pi ,\\; k \\in \\mathbb{Z} \\right\\}'
 		],
 		// Cas mêlé : en radians, et sans arccos depuis V128 (20° = π/9)
@@ -208,7 +212,7 @@ describe('.solve : sin, cos, tan d’un angle connu au second membre (V128)', ()
 		// Argument multiple
 		['cos(2x) = cos(π/5)', ['-\\dfrac{\\pi}{10} + k\\pi', '\\dfrac{\\pi}{10} + k\\pi']],
 		// Angle sans π
-		['cos(x) = cos(0,4)', ['-0{,}4 + 2k\\pi', '0{,}4 + 2k\\pi']],
+		['cos(x) = cos(0.4)', ['-0.4 + 2k\\pi', '0.4 + 2k\\pi']],
 		['cos(x) = cos(1)', ['-1 + 2k\\pi', '1 + 2k\\pi']]
 	])('%s', (line, members) => {
 		expect(flat(solved(line).answer)).toBe(family(members));
@@ -270,7 +274,7 @@ describe('.solve : `dans [0;360]` se lit en degrés quand la réponse est en deg
 		['cos(x) = cos(20°) dans [0°;360°]', ['20', '340']],
 		['cos(x) = cos(20°) dans [-360;0]', ['-340', '-20']],
 		['cos(x) = cos(20°) dans [0;90] ∪ [180;360]', ['20', '340']],
-		['cos(x) = cos(12,34°) dans [0;360]', ['12{,}34', '347{,}66']],
+		['cos(x) = cos(12.34°) dans [0;360]', ['12.34', '347.66']],
 		['sin(x) = sin(0°) dans [0;360]', ['0', '180', '360']]
 	])('%s', (line, values) => {
 		expect(flat(solved(line).answer)).toBe(set(values));
@@ -302,7 +306,7 @@ describe('.solve : `dans [0;360]` se lit en degrés quand la réponse est en deg
 	it('cos(x) = cos(17°)/2 dans [180;360] : pas de décimal inventé', () => {
 		const answer = solved('cos(x) = cos(17°)/2 dans [180;360]').answer ?? '';
 		expect(answer).toContain('\\arccos');
-		expect(answer).not.toContain('{,}');
+		expect(answer).not.toContain('.');
 	});
 
 	// Une inéquation : son ensemble s'écrit en radians, l'intervalle se lit de même
@@ -317,11 +321,11 @@ describe('.solve : `dans [0;360]` se lit en degrés quand la réponse est en deg
 			'S = \\left\\{ \\dfrac{\\pi}{9} \\,;\\, \\dfrac{17 \\pi}{9} \\right\\}'
 		],
 		[
-			'cos(x) = 0,5 dans [0;2π]',
+			'cos(x) = 0.5 dans [0;2π]',
 			'S = \\left\\{ \\dfrac{\\pi}{3} \\,;\\, \\dfrac{5 \\pi}{3} \\right\\}'
 		],
 		[
-			'cos(x) = 0,5 dans [0;7]',
+			'cos(x) = 0.5 dans [0;7]',
 			'S = \\left\\{ \\dfrac{\\pi}{3} \\,;\\, \\dfrac{5 \\pi}{3} \\right\\}'
 		],
 		[

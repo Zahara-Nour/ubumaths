@@ -47,8 +47,6 @@ import {
 } from '../core/angle-radians';
 import { parameterIntervalRefusal, parameterSolveRefusal } from '../core/parameter-refusal';
 import { hasDecimalLiteral } from '../../tidy/decimal';
-// La virgule décimale lue comme dans l'Atelier (registre-reference, PR 2c, Q3)
-import { decimalCommaInput } from '#lib/atelier/decimal-comma.ts';
 import { solveInequality } from '../../solve/inequality';
 import { formatInterval } from '../../domain/format';
 import { parse } from '../core/pipeline';
@@ -917,8 +915,8 @@ export class SolveCommand extends BaseCommand {
 	private solveInput(ctx: CommandContext): CommandResult {
 		const options = this.parseOptions(ctx);
 		const { verbosity } = options;
-		// `2x = 0,6` : la virgule entre deux chiffres est décimale (règle de #983)
-		const input = decimalCommaInput(options.input);
+		// Langue interne (ADR 0046) : la virgule décimale est traduite par la porte
+		const input = options.input;
 
 		if (!input) {
 			return {
@@ -950,9 +948,6 @@ export class SolveCommand extends BaseCommand {
 				error: { code: 'COMMAND_SYNTAX', message: reading.message }
 			};
 		}
-		// L'ensemble de `dans` tel que TAPÉ, avant la lecture de la virgule décimale
-		const typedReading = readCommandArguments('solve', options.input);
-		const typedInterval = typedReading.ok ? (typedReading.args.intervalTyped ?? null) : null;
 		const { variable: explicitVariable } = reading.args;
 		// `<-` est l'affectation du terminal (`x <- 5`, lue par le REPL avant le
 		// parseur) : dans une inéquation, c'est « < » suivi d'un moins. Sans ça,
@@ -1053,8 +1048,7 @@ export class SolveCommand extends BaseCommand {
 			verbosity,
 			ctx,
 			hint,
-			writing,
-			typedInterval
+			writing
 		});
 		return this.refusedForParameter(solved, relation, chosen.variable, ctx, {
 			inInterval: reading.args.interval !== null
@@ -1072,20 +1066,12 @@ export class SolveCommand extends BaseCommand {
 			readonly ctx: CommandContext;
 			readonly hint: string | null;
 			readonly writing: SolutionWriting;
-			/** L'ensemble écrit après `dans`, tel que tapé (cité dans un refus) */
-			readonly typedInterval: string | null;
 		}
 	): CommandResult {
-		const { parserOptions, verbosity, ctx, hint, writing, typedInterval } = how;
+		const { parserOptions, verbosity, ctx, hint, writing } = how;
 		// `dans [a ; b]` : les solutions dans l'intervalle (décision de David, 2026-10-08)
 		if (interval !== null) {
-			return this.solveInInterval(
-				relation,
-				variable,
-				{ read: interval, typed: typedInterval ?? interval },
-				parserOptions,
-				writing
-			);
+			return this.solveInInterval(relation, variable, interval, parserOptions, writing);
 		}
 
 		if (relation.relation !== '=') {
@@ -1230,7 +1216,7 @@ export class SolveCommand extends BaseCommand {
 	 * `.résoudre 0,8^n < 0,1 dans [0 ; 100]` : l'ensemble de l'inéquation (celui
 	 * de `solveInequalityRelation`) intersecté avec l'intervalle. Une borne en
 	 * ln reçoit sa valeur approchée, comme un seuil (#980) :
-	 * `S = ]\dfrac{\ln(0{,}1)}{\ln(0{,}8)} ; 100] \text{ avec } … \approx 10{,}32`.
+	 * `S = ]\dfrac{\ln(0.1)}{\ln(0.8)} ; 100] \text{ avec } … \approx 10.32`.
 	 */
 	private solveInequalityInInterval(
 		inequality: RelationNode,
@@ -1280,7 +1266,7 @@ export class SolveCommand extends BaseCommand {
 	 * `docs/archive/wip/atelier-intervalle-phase0.md`).
 	 */
 	private readSolvingDomain(
-		asked: { readonly read: string; readonly typed: string },
+		asked: string,
 		variable: string,
 		parserOptions: Parameters<typeof parse>[1]
 	):
@@ -1293,10 +1279,18 @@ export class SolveCommand extends BaseCommand {
 				bounded: boolean;
 		  }
 		| { ok: false; message: string } {
-		// `text` : la lecture (virgule décimale en point) ; un refus cite la ligne
-		// TAPÉE — `dans [-3,3]` était cité « [-3.3] » (registre-reference, 2026-11-29)
-		const text = asked.read;
-		const typed = asked.typed.trim();
+		const text = asked;
+		const typed = asked.trim();
+		// Langue interne (ADR 0046) : le point est décimal et « ; » sépare les bornes.
+		// Une virgule COLLÉE entre deux chiffres n'est ni l'un ni l'autre — le parseur
+		// des ensembles d'élève, plus bas, la lirait à la française. Suivie d'une
+		// espace (`[0, 2]`), elle sépare : même règle que la virgule décimale de la porte
+		if (/\d,\d/.test(text)) {
+			return {
+				ok: false,
+				message: `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${typed} ».`
+			};
+		}
 		const written = /^([[\]])\s*(.+?)\s*;\s*(.+?)\s*([[\]])$/s.exec(text.trim());
 		const lower = written === null ? undefined : parse(written[2], parserOptions).ast;
 		const upper = written === null ? undefined : parse(written[3], parserOptions).ast;
@@ -1367,7 +1361,7 @@ export class SolveCommand extends BaseCommand {
 	private solveInInterval(
 		equation: RelationNode,
 		variable: string,
-		asked: { readonly read: string; readonly typed: string },
+		asked: string,
 		parserOptions: Parameters<typeof parse>[1],
 		writing: SolutionWriting
 	): CommandResult {

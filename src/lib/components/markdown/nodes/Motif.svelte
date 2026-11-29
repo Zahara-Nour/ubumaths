@@ -9,8 +9,13 @@
 	- Jetons : toucher un carreau pose un jeton, le retoucher le retire.
 	- Allumettes : une grille de points ; toucher le trait entre deux points voisins pose ou
 	  retire une allumette (zone de toucher en losange : le plan entier est couvert).
-	- Clavier : chaque carreau, chaque trait est un bouton (Tab, Entrée, Espace).
+	- Cubes : les étapes données en perspective (le dessin de ```cubes) ; l'élève écrit la
+	  hauteur de chaque pile sur une vue de dessus vide (comme `retrouver:`, « devant » dessous),
+	  et son empilement se dessine en perspective à côté, au fil de la saisie.
+	- Clavier : chaque carreau, chaque trait est un bouton (Tab, Entrée, Espace) ; chaque pile
+	  une case à chiffre.
 	- Réponse de la case : la grille (`00000/01110/00000`, `motifAnswer`), '' sans pièce ;
+	  cubes : les hauteurs (`0 0 0 / 0 2 1 / 0 0 0`, `motifCubesAnswer`), '' sans cube ;
 	  jugée à une translation près (`motif-answer.ts`).
 	- Faux : le message (il manque, de trop, tournée, pas la bonne forme), puis l'étape
 	  attendue dessinée.
@@ -20,17 +25,23 @@
 	@module components/markdown/nodes/Motif
 -->
 <script lang="ts">
+	import type { EspaceNode } from '#lib/ubumark/types/espace.ts';
 	import { MOTIF_UNAVAILABLE, type MotifNode } from '#lib/ubumark/types/motif.ts';
 	import { readDrawingAnswer } from '#lib/ubumark/utils/cubes-gestes.ts';
 	import {
+		cropHeights,
 		expectedMotifAnswer,
 		motifAnswer,
 		motifAnswerVerdict,
+		motifCubesAnswer,
 		readExpectedMotifAnswer,
-		solutionGrid
+		readMotifCubesAnswer,
+		solutionGrid,
+		solutionHeights
 	} from '#lib/ubumark/utils/motif-answer.ts';
 	import { readAuthoringErrors } from '../authoring-errors';
 	import type { BuildCase } from './CollectionConstruire.svelte';
+	import Cubes from './Cubes.svelte';
 	import MotifDessin, { MOTIF_MARGE } from './MotifDessin.svelte';
 
 	interface Props {
@@ -58,7 +69,6 @@
 		class: className = ''
 	}: Props = $props();
 
-	/** Taille d'un carreau de la grille de l'élève (un doigt), des étapes données, de la correction */
 	/**
 	 * Taille d'un carreau (écart entre deux points), en pixels : la MÊME pour les étapes
 	 * données, la grille de l'élève et la correction — l'élève compare. Réduite d'un même
@@ -111,8 +121,70 @@
 
 	function clearAll() {
 		grid = emptyGrid();
+		hauteurs = emptyHeights();
 		answer?.onChange('');
 	}
+
+	// ── cubes ─────────────────────────────────────────────────
+
+	/** Vue de dessus vide de la taille de la grille de l'élève */
+	function emptyHeights(): number[][] {
+		if (spec === null) return [];
+		return Array.from({ length: spec.grille.rows }, () => Array<number>(spec!.grille.cols).fill(0));
+	}
+
+	/** Hauteurs écrites (0 : case vide), relues de la case comme `grid` */
+	let hauteurs = $derived.by<number[][]>(() => {
+		if (spec === null || pieces !== 'cubes') return [];
+		const read = readMotifCubesAnswer(value);
+		const fits =
+			read !== null && read.length === spec.grille.rows && read[0]?.length === spec.grille.cols;
+		return fits ? read : emptyHeights();
+	});
+
+	/**
+	 * Une hauteur de 1 à 6 ; case effacée (ou 0) : pas de pile. Un autre caractère est refusé :
+	 * la case reprend la hauteur qu'elle avait (sinon l'élève le verrait alors qu'il ne compte pas)
+	 */
+	function writeHeight(r: number, c: number, input: HTMLInputElement) {
+		if (locked) return;
+		const typed = input.value.trim();
+		const before = hauteurs[r][c];
+		if (typed !== '' && typed !== '0' && !/^[1-6]$/.test(typed)) {
+			input.value = before > 0 ? String(before) : '';
+			return;
+		}
+		const digit = typed === '' ? 0 : Number(typed);
+		if (digit === 0) input.value = '';
+		const next = hauteurs.map((row) => [...row]);
+		next[r][c] = digit;
+		hauteurs = next;
+		answer?.onChange(motifCubesAnswer(next));
+	}
+
+	/** Un assemblage de cubes dessiné en perspective (dessin seul de ```cubes) */
+	const cubesNode = (heights: number[][]): EspaceNode => ({
+		type: 'espace',
+		genre: 'cubes',
+		source: '',
+		spec: { kind: 'cubes', heights, view: 'perspective' },
+		errors: []
+	});
+
+	/** L'empilement de l'élève, recadré : dessiné à côté de sa vue de dessus */
+	let empilement = $derived(cropHeights(hauteurs));
+
+	function pileName(r: number, c: number): string {
+		const rows = spec?.grille.rows ?? 0;
+		const where = r === 0 ? ' (au fond)' : r === rows - 1 ? ' (devant)' : '';
+		return `Nombre de cubes, rangée ${r + 1}${where}, colonne ${c + 1}`;
+	}
+
+	let rienPose = $derived(
+		pieces === 'cubes'
+			? !hauteurs.some((row) => row.some((h) => h > 0))
+			: !grid.some((row) => row.some(Boolean))
+	);
 
 	function handleKey(event: KeyboardEvent, y: number, x: number) {
 		if (event.key !== ' ' && event.key !== 'Enter') return;
@@ -130,18 +202,19 @@
 	/** Marge autour de la grille de points (unités : un écart entre points) */
 	const MARGE = MOTIF_MARGE;
 
-	/** Largeur d'un dessin, en carreaux (jetons) ou en écarts entre points (allumettes) */
+	/** Largeur d'un dessin, en carreaux (jetons, piles) ou en écarts entre points (allumettes) */
 	const widthUnits = (cols: number) =>
-		pieces === 'jetons' ? cols + 0.1 : (cols - 1) / 2 + 2 * MARGE;
+		pieces === 'allumettes' ? (cols - 1) / 2 + 2 * MARGE : cols + 0.1;
 
 	/** Largeur du bloc, mesurée ; 0 avant la mesure */
 	let blocWidth = $state(0);
 
 	let unit = $derived.by(() => {
 		if (spec === null || blocWidth <= 0) return UNIT_MAX;
+		// Cubes : les étapes en perspective se réduisent seules (largeur du conteneur)
 		const widest = Math.max(
 			widthUnits(spec.grille.cols),
-			...spec.donnees.map((donnee) => widthUnits(donnee.cols))
+			...(pieces === 'cubes' ? [] : spec.donnees.map((donnee) => widthUnits(donnee.cols)))
 		);
 		return Math.min(UNIT_MAX, (blocWidth - ZONE_PADDING) / widest);
 	});
@@ -202,7 +275,55 @@
 	);
 	let numero = $derived((spec?.donnees.length ?? 0) + 1);
 	let solutionCases = $derived(spec === null ? null : solutionGrid(spec));
+	let solutionPiles = $derived(spec === null ? null : solutionHeights(spec));
+	/** Cubes : l'étape attendue recadrée, pour la correction */
+	let hauteursAttendues = $derived(
+		attenduTexte === undefined ? null : (readExpectedMotifAnswer(attenduTexte)?.hauteurs ?? null)
+	);
 </script>
+
+{#snippet vueDeDessus(values: number[][], editable: boolean)}
+	{@const cols = values[0]?.length ?? 0}
+	<div class="flex flex-col items-center gap-1">
+		<div
+			class="motif-piles grid"
+			role="group"
+			aria-label={editable
+				? `Étape ${numero} : vue de dessus où écrire le nombre de cubes de chaque pile`
+				: `Étape ${numero} : vue de dessus, nombre de cubes de chaque pile`}
+			style:grid-template-columns="repeat({cols}, {unit}px)"
+			style:grid-auto-rows="{unit}px"
+		>
+			{#each values as row, r (r)}
+				{#each row as h, c (c)}
+					{#if editable}
+						<input
+							class="motif-pile h-full w-full text-center text-lg"
+							data-motif-place="{r},{c}"
+							inputmode="numeric"
+							maxlength="1"
+							autocomplete="off"
+							aria-label={pileName(r, c)}
+							value={h > 0 ? String(h) : ''}
+							disabled={locked}
+							oninput={(event) => writeHeight(r, c, event.currentTarget)}
+						/>
+					{:else}
+						<div
+							class="motif-pile motif-pile-lue flex items-center justify-center text-lg"
+							data-motif-pile={h > 0 ? h : undefined}
+							role="img"
+							aria-label="{pileName(r, c)} : {h}"
+						>
+							{h > 0 ? h : ''}
+						</div>
+					{/if}
+				{/each}
+			{/each}
+		</div>
+		<span class="text-xs text-muted-foreground">devant</span>
+	</div>
+{/snippet}
 
 {#if spec === null || node.errors.length > 0}
 	{#if errorsVisible}
@@ -236,13 +357,34 @@
 			{#each spec.donnees as donnee, k (k)}
 				<figure class="flex flex-col items-center gap-1">
 					<figcaption class="text-sm font-medium">Étape {k + 1}</figcaption>
-					<MotifDessin cases={donnee.cases} {pieces} {unit} label="Étape {k + 1}" />
+					{#if pieces === 'cubes'}
+						<div data-motif-cubes class="max-w-full">
+							<Cubes node={cubesNode(donnee.hauteurs ?? [[0]])} />
+						</div>
+					{:else}
+						<MotifDessin cases={donnee.cases} {pieces} {unit} label="Étape {k + 1}" />
+					{/if}
 				</figure>
 			{/each}
 
 			<figure class="flex max-w-full flex-col items-center gap-1">
 				<figcaption class="text-sm font-medium">Étape {numero}</figcaption>
-				{#if montrerSolution && solutionCases !== null}
+				{#if pieces === 'cubes'}
+					{@const piles = montrerSolution && solutionPiles !== null ? solutionPiles : hauteurs}
+					{@const pose = cropHeights(montrerSolution ? piles : hauteurs)}
+					<div class="flex flex-wrap items-end justify-center gap-4">
+						{@render vueDeDessus(piles, !montrerSolution)}
+						<div class="motif-empilement flex items-end justify-center" data-motif-empilement>
+							{#if (montrerSolution ? pose : empilement).length > 0}
+								<Cubes node={cubesNode(montrerSolution ? pose : empilement)} />
+							{:else}
+								<p class="max-w-32 text-center text-xs text-muted-foreground">
+									Ton empilement se dessine ici.
+								</p>
+							{/if}
+						</div>
+					</div>
+				{:else if montrerSolution && solutionCases !== null}
 					<MotifDessin cases={solutionCases} {pieces} {unit} fond label="Étape {numero}" />
 				{:else if pieces === 'jetons'}
 					{@const rows = spec.grille.rows}
@@ -332,7 +474,7 @@
 			<button
 				type="button"
 				class="flex min-h-11 items-center justify-center rounded-md border border-border bg-background px-3 text-sm hover:bg-muted disabled:opacity-40"
-				disabled={!grid.some((row) => row.some(Boolean))}
+				disabled={rienPose}
 				onclick={clearAll}
 			>
 				Tout effacer
@@ -347,7 +489,12 @@
 			{#if message}
 				<p class="text-center text-sm">{message}</p>
 			{/if}
-			{#if etapeAttendue !== null}
+			{#if pieces === 'cubes' && hauteursAttendues !== null}
+				<div class="motif-correction flex flex-col items-center gap-1" data-motif-correction>
+					<p class="text-sm font-medium text-muted-foreground">Correction : étape {numero}</p>
+					<Cubes node={cubesNode(hauteursAttendues)} />
+				</div>
+			{:else if etapeAttendue !== null}
 				<div class="motif-correction flex flex-col items-center gap-1">
 					<p class="text-sm font-medium text-muted-foreground">Correction : étape {numero}</p>
 					<MotifDessin cases={etapeAttendue} {pieces} {unit} label="Correction : étape {numero}" />
@@ -419,6 +566,25 @@
 	.motif-point {
 		fill: var(--color-foreground);
 		pointer-events: none;
+	}
+
+	/* Cubes : la vue de dessus, une case à chiffre par pile, sur un quadrillage */
+	.motif-pile {
+		border: 1px solid color-mix(in srgb, var(--color-foreground) 45%, var(--color-background));
+		margin: 0 -1px -1px 0;
+		background: var(--color-background);
+		color: var(--color-foreground);
+	}
+
+	.motif-pile:focus-visible {
+		outline: 3px solid var(--color-ring);
+		outline-offset: -2px;
+		position: relative;
+	}
+
+	.motif-empilement {
+		min-width: 6rem;
+		min-height: 4rem;
 	}
 
 	/*

@@ -167,3 +167,38 @@ describe('évaluation notée', () => {
 		expect(findUnmaskedAnswers(ENONCE)).toEqual(['motif']);
 	});
 });
+
+describe('motif de cubes (escalier 1, 1 2, puis 1 2 3)', () => {
+	const CUBES = ['pieces: cubes', 'etape:', '  1', 'etape:', '  1 2', 'etape:', '  1 2 3'];
+	const ENONCE_CUBES = `Construis l’étape 3.\n\n${motif(...CUBES)}`;
+
+	it('la case : réponse attendue en hauteurs, l’exemple juste passe le juge', () => {
+		const instance = generate(template({ statement: ENONCE_CUBES }));
+		const blank = instance.blanks![0];
+		expect([blank.type, blank.construire]).toEqual(['text', 'motif']);
+		expect(blank.expectedAnswer).toBe('cubes : 1 2 3');
+		expect(isBlankValueCorrect(blank.expectedAnswerLatex!, blank, instance)).toBe(true);
+	});
+
+	it('juste ailleurs dans la grille ; faux avec son message, « cubes » au lieu de « jetons »', () => {
+		const instance = generate(template({ statement: ENONCE_CUBES }));
+		const juste = '0 0 0 0 0 / 0 0 0 0 0 / 1 2 3 0 0';
+		expect(validateAnswer([juste], instance, [juste]).isCorrect).toBe(true);
+		const manque = '0 0 0 0 0 / 0 1 2 2 0 / 0 0 0 0 0';
+		expect(validateAnswer([manque], instance, [manque]).feedback).toBe('Il manque 1 cube.');
+		const tournee = '0 0 0 0 0 / 0 3 2 1 0 / 0 0 0 0 0';
+		expect(validateAnswer([tournee], instance, [tournee]).feedback).toBe(MOTIF_TOURNE);
+	});
+
+	it('évaluation notée : la dernière étape cachée (sa taille en piles seule)', () => {
+		const full = generate(template({ statement: ENONCE_CUBES }));
+		const { statement } = toPublicQuestion(full, { position: 0, delaySeconds: 20 });
+		const marque = statement.split('```motif\n')[1].split('\n```')[0];
+		expect(marque).not.toContain('1 2 3');
+		expect(marque).toContain('etape: ? 1x3');
+		const masque = parseMotifContent(marque);
+		expect(masque.errors).toEqual([]);
+		expect(masque.spec?.grille).toEqual({ rows: 3, cols: 5 });
+		expect(findUnmaskedAnswers(statement)).toEqual([]);
+	});
+});

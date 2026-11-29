@@ -8,6 +8,10 @@
  * carreau de plus de chaque côté). `solution: oui` (corrigé imprimé) y dessine l'étape
  * attendue. Les étapes vont à la ligne quand la page est pleine.
  *
+ * Cubes : les étapes données en perspective (le dessin de ```cubes, réduit), puis la vue de
+ * dessus vide (« devant » dessous) où l'élève écrit la hauteur de chaque pile ; `solution: oui`
+ * y écrit les hauteurs.
+ *
  * Formes Typst natives (`box`, `place`, `circle`, `line`, `rect`). Chaque pièce porte un
  * commentaire `data-motif-…` (compté par les tests, sans effet sur le rendu). Un bloc en
  * erreur devient le cadre neutre « Motif indisponible » — jamais une erreur de compilation.
@@ -21,7 +25,8 @@ import {
 	type MotifNode,
 	type MotifPieces
 } from '../types/motif';
-import { solutionGrid } from '../utils/motif-answer';
+import { solutionGrid, solutionHeights } from '../utils/motif-answer';
+import { cubesPerspectiveTypst } from './espace-typst';
 
 // ============================================================================
 // CONSTANTES
@@ -36,6 +41,12 @@ const CASE_CM = 0.5;
 
 const JETON = 'fill: luma(40)';
 const ALLUMETTE = 'stroke: (paint: luma(40), thickness: 1.6pt, cap: "round")';
+
+/** Côté d'une case de la vue de dessus des cubes : on y écrit un chiffre au crayon (cm) */
+const PILE_CM = 0.7;
+
+/** Réduction des étapes de cubes dessinées (arête de 1 cm dans ```cubes) */
+const CUBES_SCALE = '60%';
 
 // ============================================================================
 // FONCTIONS
@@ -94,11 +105,33 @@ function backgroundTypst(rows: number, cols: number, pieces: MotifPieces): strin
 	});
 }
 
-/** Une étape : son étiquette, puis son dessin */
-function etapeTypst(label: string, w: number, h: number, contenu: string[]): string {
+/** Un dessin de cette taille, ses pièces posées dedans */
+function dessinTypst(w: number, h: number, contenu: string[]): string {
 	// Une marge pour les bouts arrondis des allumettes et les points du bord
-	const dessin = `box(width: ${cm(w)}, height: ${cm(h)}, inset: 0pt, outset: 2pt)[${contenu.join('')}]`;
+	return `box(width: ${cm(w)}, height: ${cm(h)}, inset: 0pt, outset: 2pt)[${contenu.join('')}]`;
+}
+
+/** Une étape : son étiquette, puis son dessin (expression Typst, sans `#`) */
+function etapeTypst(label: string, dessin: string): string {
 	return `#box(inset: 4pt)[#stack(dir: ttb, spacing: 6pt, align(center, text(size: 9pt)[${label}]), align(center, ${dessin}))]`;
+}
+
+/** Cubes : une étape donnée, en perspective réduite */
+function cubesEtapeTypst(hauteurs: number[][]): string {
+	return `/* data-motif-cubes */scale(x: ${CUBES_SCALE}, y: ${CUBES_SCALE}, reflow: true)[${cubesPerspectiveTypst(hauteurs)}]`;
+}
+
+/** Cubes : la vue de dessus de l'élève, vide (ou les hauteurs de la solution), « devant » dessous */
+function cubesGrilleTypst(rows: number, cols: number, hauteurs: number[][] | null): string {
+	const cases = Array.from({ length: rows * cols }, (_, k) => {
+		const r = Math.floor(k / cols);
+		const c = k % cols;
+		const h = hauteurs?.[r]?.[c] ?? 0;
+		const chiffre = h > 0 ? `align(center + horizon)[${h}]` : '';
+		return `/* data-motif-carreau */#place(dx: ${cm(c * PILE_CM)}, dy: ${cm(r * PILE_CM)}, rect(width: ${cm(PILE_CM)}, height: ${cm(PILE_CM)}, stroke: 0.5pt + luma(150), inset: 0pt)[${chiffre === '' ? '' : `#${chiffre}`}])`;
+	});
+	const grille = dessinTypst(cols * PILE_CM, rows * PILE_CM, cases);
+	return `stack(dir: ttb, spacing: 4pt, ${grille}, align(center, text(size: 8pt)[devant]))`;
 }
 
 /** Typst d'un bloc ```motif : les étapes données, puis la grille vide (ou l'étape attendue) */
@@ -106,19 +139,32 @@ export function generateMotifTypst(node: MotifNode): string {
 	const spec = node.spec;
 	if (node.errors.length > 0 || spec === null) return UNAVAILABLE_TYPST;
 	const { pieces } = spec;
+	const { rows, cols } = spec.grille;
+	const derniereLabel = `Étape ${spec.donnees.length + 1}`;
+
+	if (pieces === 'cubes') {
+		const donnees = spec.donnees.map((grille: MotifGrille, k) =>
+			etapeTypst(`Étape ${k + 1}`, cubesEtapeTypst(grille.hauteurs ?? [[0]]))
+		);
+		const hauteurs = spec.solution ? solutionHeights(spec) : null;
+		const derniere = etapeTypst(derniereLabel, cubesGrilleTypst(rows, cols, hauteurs));
+		return ['#align(center)[', [...donnees, derniere].join(' #h(0.4cm) '), ']'].join('\n');
+	}
 
 	const donnees = spec.donnees.map((grille: MotifGrille, k) => {
 		const { w, h } = drawnSize(grille.rows, grille.cols, pieces);
-		return etapeTypst(`Étape ${k + 1}`, w, h, piecesTypst(grille.cases, pieces));
+		return etapeTypst(`Étape ${k + 1}`, dessinTypst(w, h, piecesTypst(grille.cases, pieces)));
 	});
 
-	const { rows, cols } = spec.grille;
 	const { w, h } = drawnSize(rows, cols, pieces);
 	const solution = spec.solution ? solutionGrid(spec) : null;
-	const derniere = etapeTypst(`Étape ${spec.donnees.length + 1}`, w, h, [
-		...backgroundTypst(rows, cols, pieces),
-		...(solution === null ? [] : piecesTypst(solution, pieces))
-	]);
+	const derniere = etapeTypst(
+		derniereLabel,
+		dessinTypst(w, h, [
+			...backgroundTypst(rows, cols, pieces),
+			...(solution === null ? [] : piecesTypst(solution, pieces))
+		])
+	);
 
 	return ['#align(center)[', [...donnees, derniere].join(' #h(0.4cm) '), ']'].join('\n');
 }

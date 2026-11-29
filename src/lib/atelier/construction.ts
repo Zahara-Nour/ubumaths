@@ -72,7 +72,7 @@ import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { substitutedAstOf, substitutedTextOf } from './engine';
 import { astOf, pointCoordinatesOf, variablesOf, type Provenance } from './parse';
-import { decimalCommaLatex, decimalCommaText } from './decimal-comma';
+import { decimalCommaLatex, decimalCommaText } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readConstruction, type ReadArgument, type ReadCall } from './construction-read';
 import {
 	natureOf,

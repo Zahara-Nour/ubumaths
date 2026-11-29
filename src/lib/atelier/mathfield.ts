@@ -30,7 +30,7 @@ import { INTERNAL_LETTER, renameVariable } from './letter';
 import { conditionFieldLatex, intervalFieldLatex, intervalKeyword } from './interval';
 import { piecesOf } from './piecewise';
 import { readNaturalQuantities } from './natural-quantities';
-import { argumentSeparatorsShown } from './decimal-comma';
+import { argumentSeparatorsShown } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readArguments, readConstruction } from './construction-read';
 import { argumentLatex, constructionLatex } from './construction';
 import { hasMeasureCall, measureCalls } from './measures-read';

@@ -21,7 +21,9 @@ Dans une expression, l'espace veut déjà dire « multiplié par ». Les command
 | `.équivalent (x+1)^2 x^2+2x+1` | deux expressions | (x+1)²·x² + 2x + 1 ?          |
 | `.taylor e^x 3 1`              | ordre 3 en 1     | dépend de l'ordre des nombres |
 
-La virgule est le séparateur décimal (#880) ; `;` sert déjà à choisir la variable (#888).
+La virgule est le séparateur décimal (#880) ; `;` sert déjà à choisir la variable (#888). La virgule
+est traduite en point avant d'entrer dans une commande : le registre ne lit que le point
+([ADR 0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md)).
 
 ## Principe proposé : des mots-clés français
 
