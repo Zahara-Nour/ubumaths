@@ -1,20 +1,21 @@
 ---
 title: Lot codes-angles — angles égaux (n° 91) et angle droit à un sommet de trois côtés (n° 92)
 date: 2026-11-29
-status: outil 91 codé, PR à ouvrir
+status: outil 91 livré (#3407), outil 92 à faire
 ---
 
 # Lot `codes-angles`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 91 codé, avant la PR._
+_Mis à jour le 2026-11-29, après #3407._
 
-- **État** : outil 91 codé, revue `code-reviewer` (Opus) faite et corrigée, tests verts. ·
-  **Prochaine action** : ouvrir la PR du 91, `pnpm pr:merger`, puis phase 0 du 92. · **En attente
-  de David** : rien. · **Pièges en cours** : un seul lot à la fois sur `codes.ts` ; un coin porte un
-  seul code (carré OU arcs). · **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`,
-  `feat/outil-codes-angles`.
+- **État** : outil 91 livré (#3407, mergée) ; outil 92 pas commencé. · **Prochaine action** : phase 0
+  du 92 (angle droit à un sommet de trois côtés, « AHB rectangle en H » : nommer l'angle par trois
+  points), puis `pnpm prevenir question`. · **En attente de David** : rien. · **Pièges en cours** :
+  un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs) ; coin rentrant
+  mesuré sous 180° (limite connue). · **Worktree / branche** : retirés par `pr:merger` ; en recréer
+  un (`../ubumaths-wt-outil-codes-angles`, `feat/outil-codes-angles-92`).
 
 ## Outil n° 91 — phase 0 (2026-11-29)
 
@@ -101,3 +102,4 @@ polygone(A, B, C)
   « code-les du même nombre de petits arcs » ; tests ajoutés (code faux avec les lettres de l'élève,
   cas juste et forme des arcs à l'écran). Laissé : coin rentrant d'un polygone concave mesuré sous
   180° (`acos`), déjà vrai pour l'angle droit (#3369) ; aucune figure usuelle du programme n'en a.
+- 2026-11-29 : #3407 mergée (outil 91), passé au § 4 « Livré » d'`outils-manquants.md`.
