@@ -26,6 +26,7 @@ import {
 import { astOf } from './parse';
 import { summaryOf } from './steps-summary';
 import { conditionAlternative, type DomainAlternative } from './domain-guard';
+import { collapseRepeats } from './simplify-steps';
 
 // =============================================================================
 // Types
@@ -71,10 +72,13 @@ function renderedSteps(steps: FactorRawSteps): {
 	summary?: readonly RenderedStep[];
 } {
 	const renderer = new PedagogicalSimplifyRenderer();
-	const detailed = renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'detailed' });
+	// Deux étapes d'une même passe (`ln(xy)` deux fois) se rendent pareil : une seule (V80)
+	const detailed = collapseRepeats(
+		renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'detailed' })
+	);
 	const summary = summaryOf(
 		detailed,
-		renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'summarized' })
+		collapseRepeats(renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'summarized' }))
 	);
 	return { steps: detailed, ...(summary !== undefined && { summary }) };
 }
@@ -85,7 +89,12 @@ function alternativeField(condition: FactorUnderCondition | undefined): {
 } {
 	return condition === undefined
 		? {}
-		: { alternative: conditionAlternative(condition.under, renderedSteps(condition.rawSteps)) };
+		: {
+				alternative: conditionAlternative(
+					condition.under,
+					condition.rawSteps === undefined ? undefined : renderedSteps(condition.rawSteps)
+				)
+			};
 }
 
 /**

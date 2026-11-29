@@ -18,7 +18,7 @@ import type { RenderedStep } from '../common/step-renderer-base';
 import { generatePedagogicalSimplifySteps } from './pipeline';
 import { PedagogicalSimplifyRenderer } from './renderer';
 import { keepingDomain } from './keep-domain';
-import { underCondition, type UnderCondition } from './under-condition';
+import { engineUnderCondition, type UnderCondition } from './under-condition';
 import { toLatex } from '../latex-generator';
 import { toCustom } from '../custom-generator';
 
@@ -32,7 +32,11 @@ export type FactorRawSteps = Parameters<PedagogicalSimplifyRenderer['renderAll']
 /** La simplification qui changerait le domaine, et le calcul qui y mène. */
 export interface FactorUnderCondition {
 	readonly under: UnderCondition;
-	readonly rawSteps: FactorRawSteps;
+	/**
+	 * Absentes quand elles ne mènent pas à la réponse, ou ne valent pas là où la
+	 * condition le dit (`engineUnderCondition`)
+	 */
+	readonly rawSteps?: FactorRawSteps;
 }
 
 /** Ce qu'une demande de factorisation produit. */
@@ -134,14 +138,17 @@ export function factorAnswer(parsed: MathNode | null, written: string): FactorAn
 		});
 		// Le domaine est gardé (David, 2026-10-26) : `x/x` n'a rien à factoriser,
 		// la simplification par x se rend à côté, avec sa condition
-		const { kept: result, lost, narrows } = keepingDomain(node, full);
+		const { kept: result } = keepingDomain(node, full);
+		// À côté : le calcul entier, fini sous condition (V80 : `ln(xy) − ln(xy)`
+		// → `0`, pour xy > 0), comme celui de `.simplifier`
+		const engine = engineUnderCondition(node, full);
 		const withCondition =
-			lost === null || lost.length === 0 || full.steps.length === 0
+			engine === undefined
 				? {}
 				: {
 						condition: {
-							under: underCondition(full.result, lost, narrows),
-							rawSteps: full.steps
+							under: engine.under,
+							...(engine.stepsValid && { rawSteps: engine.calc.steps })
 						}
 					};
 

@@ -121,17 +121,18 @@ export function tidyAlternative(
 
 /**
  * Le bouton du calcul entier du moteur pédagogique (revue du § 4.2) ; ses
- * étapes ne sont montrées que si elles mènent à la réponse et valent chacune
- * là où la condition le dit (`engineUnderCondition`).
+ * étapes — celles du calcul que `engineUnderCondition` retient, fini sous
+ * condition — ne sont montrées que si elles mènent à la réponse et valent
+ * chacune là où la condition le dit.
  */
 export function engineAlternative(
 	input: MathNode,
 	full: PedagogicalSimplifyResult,
-	render: () => ButtonSteps | undefined
+	render: (calc: PedagogicalSimplifyResult) => ButtonSteps | undefined
 ): DomainAlternative | undefined {
 	const engine = engineUnderCondition(input, full);
 	if (engine === undefined) return undefined;
-	return alternativeOf(engine.under, engine.stepsValid ? render() : undefined);
+	return alternativeOf(engine.under, engine.stepsValid ? render(engine.calc) : undefined);
 }
 
 /**

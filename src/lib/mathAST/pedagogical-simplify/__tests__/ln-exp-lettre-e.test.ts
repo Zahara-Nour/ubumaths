@@ -70,3 +70,35 @@ describe('factoriser calcule nombre × nombre', () => {
 		expect(toLatex(r.result)).toBe(expected);
 	});
 });
+
+// L63 (David, 2026-11-29) : `e^{ln a} = a` se lit avant ce qu'il y a dedans.
+// Le passage remontant récrivait d'abord `ln(x²)` en `2 ln x`, qui ne vaut que
+// pour x > 0 : le bouton « pour x ≠ 0 » n'avait plus d'étape à montrer
+describe('une réciproque se lit avant son intérieur', () => {
+	it.each([
+		['e^{\\ln(x^2)}', 'x^2'],
+		['e^{\\ln(3x^2)}', '3 x^2']
+	])('%s → %s en une étape exp-ln', (input, expected) => {
+		const r = generatePedagogicalSimplifySteps(parseLatex(input), {
+			intent: 'auto',
+			schoolLevel: 'lycee'
+		});
+		expect(toLatex(r.result)).toBe(expected);
+		expect(r.steps.map((step) => step.rule)).toEqual(['exp-ln']);
+	});
+});
+
+// Revue Opus du 2026-11-29 : deux règles d'une même passe partageaient l'image
+// du passage (`ln-product` puis `ln-pow` partaient de la même expression)
+describe('chaque étape d’une passe a son image', () => {
+	it.each(['\\ln(xy^3)-\\ln(y^3)', '\\ln(2x)-\\ln(2x)'])('%s', (input) => {
+		const r = generatePedagogicalSimplifySteps(parseLatex(input), {
+			intent: 'auto',
+			schoolLevel: 'lycee'
+		});
+		const before = r.steps.map((step) => toLatex(step.globalBefore ?? step.before));
+		const after = r.steps.map((step) => toLatex(step.globalAfter ?? step.after));
+		expect(new Set(before).size).toBe(before.length);
+		expect(new Set(after).size).toBe(after.length);
+	});
+});

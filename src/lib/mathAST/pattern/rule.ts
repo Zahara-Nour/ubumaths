@@ -582,6 +582,37 @@ export function applyRulesDeepOnceTracked(
 	return { result, steps };
 }
 
+/**
+ * Le même passage remontant qu'`applyRulesDeepOnceTracked`, arrêté après
+ * `limit` réécritures : l'arbre tel qu'il est entre deux règles d'une même
+ * passe (les étapes d'une passe ont chacune leur image, revue du 2026-11-29).
+ *
+ * @param rules - Rules to try at each node
+ * @param node - The expression tree to transform
+ * @param limit - Nombre de réécritures au plus, dans l'ordre du parcours
+ * @param ctx - Optional type context for conditional rules
+ */
+export function applyRulesDeepOnceLimited(
+	rules: readonly Rule[],
+	node: MathNode,
+	limit: number,
+	ctx?: TypeContext
+): MathNode {
+	const sorted = sortByPriority(rules);
+	let fired = 0;
+	return mapNode(node, (n) => {
+		if (fired >= limit) return n;
+		for (const rule of sorted) {
+			const transformed = applyRule(rule, n, ctx);
+			if (transformed !== null) {
+				fired++;
+				return transformed;
+			}
+		}
+		return n;
+	});
+}
+
 // =============================================================================
 // Fixpoint Application with Step Tracking
 // =============================================================================
