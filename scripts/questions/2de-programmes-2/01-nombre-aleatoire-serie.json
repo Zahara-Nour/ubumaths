@@ -1,0 +1,52 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-230"
+	},
+	"title": "Répéter en Python une fonction qui renvoie un nombre aléatoire",
+	"description": "Écrire en Python une fonction qui appelle n fois une fonction donnée renvoyant un nombre aléatoire : moyenne des résultats, effectif d'une valeur, plus grande valeur",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La fonction `lancer()` renvoie le résultat d'un lancer de dé à six faces.\n\nÉcris la fonction `moyenne(n)` qui appelle `n` fois la fonction `lancer()` et renvoie la moyenne des `n` résultats obtenus. Ne change pas la fonction `lancer`.\n\n```python-a-ecrire\nfonction: moyenne\ndepart: |\n  from random import randint\n\n  def lancer():\n      return randint(1, 6)\n\n  def moyenne(n):\n      s = 0\n      for k in range(n):\n          ...\n      return ...\nsolution: |\n  from random import randint\n\n  def lancer():\n      return randint(1, 6)\n\n  def moyenne(n):\n      s = 0\n      for k in range(n):\n          s = s + lancer()\n      return s / n\nessais: moyenne(1) ; moyenne(10) ; moyenne(1000)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"À chaque tour de boucle, `s = s + lancer()` ajoute un nouveau résultat à la somme : après la boucle, `s` est la somme des `n` résultats.",
+					"La moyenne est cette somme divisée par le nombre de résultats : la fonction renvoie `s / n`."
+				]
+			},
+			"hint": "Additionne les résultats dans `s`, un appel de `lancer()` à chaque tour, puis divise."
+		},
+		{
+			"statement": "La fonction `somme_des()` lance deux dés à six faces et renvoie la somme des deux résultats.\n\nÉcris la fonction `effectif(n, v)` qui appelle `n` fois la fonction `somme_des()` et renvoie le nombre de fois où la somme obtenue est égale à `v`. Ne change pas la fonction `somme_des`.\n\n```python-a-ecrire\nfonction: effectif\ndepart: |\n  from random import randint\n\n  def somme_des():\n      return randint(1, 6) + randint(1, 6)\n\n  def effectif(n, v):\n      e = 0\n      for k in range(n):\n          ...\n      return e\nsolution: |\n  from random import randint\n\n  def somme_des():\n      return randint(1, 6) + randint(1, 6)\n\n  def effectif(n, v):\n      e = 0\n      for k in range(n):\n          if somme_des() == v:\n              e = e + 1\n      return e\nessais: effectif(10, 7) ; effectif(100, 7) ; effectif(100, 2) ; effectif(1000, 12)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Chaque tour de boucle fait un nouvel appel `somme_des()` : on obtient une série de `n` sommes.",
+					"Quand la somme vaut `v` (`if somme_des() == v:`), le compteur augmente de $1$ (`e = e + 1`). La fonction renvoie `e`, l'effectif de la valeur `v` dans la série."
+				]
+			},
+			"hint": "Un compteur `e` augmente de $1$ à chaque fois que la somme tirée vaut `v` ; il faut un nouvel appel de `somme_des()` à chaque tour."
+		},
+		{
+			"statement": "La fonction `tirage()` renvoie un nombre entier choisi au hasard entre $1$ et ${{m}}$.\n\nÉcris la fonction `maximum(n)` qui appelle `n` fois la fonction `tirage()` et renvoie le plus grand des `n` nombres obtenus (sans utiliser `max`). Garde telle quelle la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: maximum\ndepart: |\n  from random import randint\n\n  def tirage():\n      return randint(1, {{m}})\n\n  def maximum(n):\n      grand = 0\n      for k in range(n):\n          x = tirage()\n          ...\n      return grand\nsolution: |\n  from random import randint\n\n  def tirage():\n      return randint(1, {{m}})\n\n  def maximum(n):\n      grand = 0\n      for k in range(n):\n          x = tirage()\n          if x > grand:\n              grand = x\n      return grand\nessais: maximum(1) ; maximum(5) ; maximum(50)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10|20|50|100"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`grand` garde le plus grand nombre vu jusque-là. À chaque tour, on compare le nouveau nombre `x` à `grand` : s'il est plus grand (`if x > grand:`), il le remplace (`grand = x`).",
+					"Les nombres tirés valent au moins $1$ : partir de `grand = 0` garantit que le premier nombre tiré le remplace."
+				]
+			},
+			"hint": "À chaque tour, le nombre `x` remplace `grand` seulement s'il est plus grand."
+		}
+	]
+}

@@ -1,0 +1,52 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-392"
+	},
+	"title": "Observer la loi des grands nombres en Python",
+	"description": "Compléter en Python une simulation qui renvoie une fréquence sur n lancers (dé, somme de deux dés) ou son écart à la probabilité (pièce), pour observer la loi des grands nombres",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On lance `n` fois un dé à six faces bien équilibré.\n\nComplète la fonction `frequence(n)` qui renvoie la fréquence d'apparition du ${{k}}$ au cours des `n` lancers. Garde telle quelle la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: frequence\ndepart: |\n  from random import randint\n\n  def frequence(n):\n      succes = 0\n      for i in range(n):\n          de = randint(1, 6)\n          ...\n      return ...\nsolution: |\n  from random import randint\n\n  def frequence(n):\n      succes = 0\n      for i in range(n):\n          de = randint(1, 6)\n          if de == {{k}}:\n              succes = succes + 1\n      return succes / n\nessais: frequence(10) ; frequence(100) ; frequence(10000)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte les lancers qui donnent ${{k}}$ (`succes = succes + 1`), puis on divise par le nombre de lancers : la fréquence est `succes / n`.",
+					"Avec `frequence(10000)`, on obtient un nombre proche de $\\dfrac{1}{6}\\approx 0{,}167$ : lorsque $n$ est grand, la fréquence observée est proche de la probabilité (loi des grands nombres)."
+				]
+			},
+			"hint": "Une fréquence, c'est un effectif divisé par l'effectif total : ici le nombre de ${{k}}$ obtenus divisé par `n`."
+		},
+		{
+			"statement": "On lance `n` fois deux dés à six faces bien équilibrés. La probabilité que la somme des deux dés soit égale à $7$ est $\\dfrac{6}{36}=\\dfrac{1}{6}$.\n\nComplète la fonction `frequence_sept(n)` qui renvoie la fréquence des lancers dont la somme vaut $7$ au cours des `n` lancers. Garde telle quelle la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: frequence_sept\ndepart: |\n  from random import randint\n\n  def frequence_sept(n):\n      succes = 0\n      for i in range(n):\n          somme = randint(1, 6) + randint(1, 6)\n          ...\n      return ...\nsolution: |\n  from random import randint\n\n  def frequence_sept(n):\n      succes = 0\n      for i in range(n):\n          somme = randint(1, 6) + randint(1, 6)\n          if somme == 7:\n              succes = succes + 1\n      return succes / n\nessais: frequence_sept(10) ; frequence_sept(100) ; frequence_sept(10000)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On compte les lancers dont la somme vaut $7$ (`if somme == 7:`), puis on divise par le nombre de lancers : `succes / n`.",
+					"Avec `frequence_sept(10000)`, on obtient un nombre proche de $\\dfrac{1}{6}$ : lorsque $n$ est grand, la fréquence observée est proche de la probabilité."
+				]
+			},
+			"hint": "Compte les lancers dont la somme vaut $7$, puis divise par le nombre total de lancers."
+		},
+		{
+			"statement": "On lance `n` fois une pièce bien équilibrée ; `randint(0, 1)` donne $1$ pour « pile » et $0$ pour « face ». La probabilité d'obtenir « pile » est $0{,}5$.\n\nComplète la fonction `ecart(n)` qui renvoie la distance entre la fréquence de « pile » au cours des `n` lancers et la probabilité $0{,}5$, c'est-à-dire la valeur absolue $|f-0{,}5|$ (en Python, `abs(f - 0.5)`). Garde telle quelle la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: ecart\ndepart: |\n  from random import randint\n\n  def ecart(n):\n      piles = 0\n      for i in range(n):\n          piece = randint(0, 1)\n          ...\n      f = ...\n      return ...\nsolution: |\n  from random import randint\n\n  def ecart(n):\n      piles = 0\n      for i in range(n):\n          piece = randint(0, 1)\n          if piece == 1:\n              piles = piles + 1\n      f = piles / n\n      return abs(f - 0.5)\nessais: ecart(10) ; ecart(100) ; ecart(10000)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On compte les « pile » (`piles = piles + 1` quand `piece == 1`), la fréquence est `f = piles / n`, et la fonction renvoie `abs(f - 0.5)`.",
+					"Plus $n$ est grand, plus cet écart est petit en général : `ecart(10000)` est bien plus petit que `ecart(10)`. C'est la loi des grands nombres."
+				]
+			},
+			"hint": "Calcule d'abord la fréquence de « pile », puis sa distance à $0{,}5$ avec `abs`."
+		}
+	]
+}
