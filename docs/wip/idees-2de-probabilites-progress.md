@@ -2,13 +2,55 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3373 et son `db:migrate`._
+_Mis à jour le 2026-11-29, gros lot écrit (PR à venir sur `feat/idees-2de-probabilites-lot`)._
 
-- **État** : #3373 mergée et **en prod** (points **2-497 à 2-500**, « Automatismes > Probabilités », rangs 57 à 60, références 2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP ; bornes dans `bornes/lycee/2de.{md,json}`). `db:migrate` joué par la session `idees-2de-information-chiffree` avec ses deux migrations, sur go de David ; vérifié en prod (299 points de 2de).
-- **Prochaine action** : le gros lot, dans un worktree neuf (`../ubumaths-wt-idees-2de-probabilites-lot`) : N1 (rangé sur 2-499), N2 (`docs/wip/questions/idees-2de-probabilites-neufs.py`) ; F1 à F4 = variations de cd2ffd9b, e73b947f, 247fddd1, **à réserver dans le tableau d'abord** ; F2/F3 prennent aussi 2-500, F4 2-498.
-- **En attente de David** : rien.
-- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). N2 v4 (réponse en n) : vérifier l'équivalence de deux fractions rationnelles en n.
-- **Worktree / branche** : aucun ; le lot en ouvrira un neuf.
+- **État** : lot écrit et vérifié (specs vertes, essai en base locale, rendu vu à 390 px) : N1 « Loi d'un dé truqué » (3 var., 2-499), N2 « Deux tirages sans remise » (4 var., 2-390), 6 variations ajoutées à cd2ffd9b (F1 ×3), e73b947f (F2, F3), 247fddd1 (F4). Modèles publiés réservés dans le tableau.
+- **Prochaine action** : PR du lot mergée → David lance `create-questions --publier` sur `scripts/questions/idees-2de-probabilites-neufs` → PR de rangement (N1, N2, 247fddd1) et de contenu (3 publiés), `security-auditor`.
+- **En attente de David** : **2-500 sur e73b947f est refusé par la base** (voir « Gros lot », question Q4).
+- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). Dans `{{eval}}`, `i` est l'unité imaginaire : ne jamais nommer une variable `i`. Pas de longue chaîne de `{{if}}` dans une réponse attendue (plafond d'imbrication de `student-answer-safety`) : la calculer dans une variable.
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites-lot`, `feat/idees-2de-probabilites-lot`.
+
+## Gros lot (2026-11-29)
+
+Scripts : `docs/wip/questions/idees-2de-probabilites-neufs.py` → `scripts/questions/idees-2de-probabilites-neufs/`,
+`docs/wip/questions/idees-2de-probabilites-publies.py` → `scripts/questions/idees-2de-probabilites-publies/`
+(exports de prod du 2026-11-29). Trois erreurs prévues par case, un coup de pouce par variation, specs vertes
+partout (N1 21, N2 23, cd2ffd9b +14, e73b947f +26, 247fddd1 +15).
+
+- **N1** (nœud « événements », niveau 1 en 2de, point 2-499) : face manquante, deux faces de même
+  probabilité p, évènement « pair » / « au moins 5 » par la somme des issues. Réponse décimale, fraction égale
+  acceptée ; corrigé écrit en décimal. Tableau de la loi **en colonnes** (sept colonnes débordaient à 390 px,
+  vu à l'écran).
+- **N2** (nœud « Probabilités conditionnelles », niveau 3 en 2de après 31096bae et 289a085b, point 2-390) :
+  P_{R1}(R2), P_{R1}(B2), P(R1 ∩ R2), et P(R1 ∩ R2) en fonction de n. Fraction non réduite acceptée
+  (`reducedFractions: off`). Variation en n : `requiredForm: 'fraction'`, donc forme factorisée et forme
+  développée justes, produit de deux fractions refusé (la consigne demande une fraction).
+- **F1** cd2ffd9b : P(A) depuis P(A ∪ B) ; A et B incompatibles (0,01 à 0,40) ; depuis P(Ā), P(B̄), P(A ∩ B).
+- **F2** e73b947f : urne de 1 à N, nombre premier (7 valeurs de N) ou chiffre c contenu (7 couples (N, c)
+  choisis pour que les trois erreurs prévues diffèrent : unités seules, dizaines seules, cc compté deux fois).
+- **F3** e73b947f : bleues depuis P(verte) = p/q et k × p vertes ; (3, 4) remplacé par (3, 8), sinon
+  k(q − p) = q pour k = 4.
+- **F4** 247fddd1 : « ne pas perdre » / « perdre » (gagner 0,40 à 0,65, nul 0,10 à 0,30).
+- Options des modèles publiés inchangées : une fraction non réduite y reste ambre, comme dans leurs variations
+  d'origine (la fiche disait « fraction égale acceptée » ; changer l'option jugerait aussi les anciennes).
+- Messages des erreurs prévues : `$P(A)$` seul est réécrit par le juge en `$P \left( A \right)$` ; les
+  messages sont écrits sous cette forme.
+- Essai en base locale : 5 brouillons (les publiés en copie « (essai local 2de) »), aperçus vus avec
+  `pnpm voir` (N1 et N2), 0 erreur de console.
+
+### Q4 — 2-500 sur e73b947f (à trancher)
+
+La phase 0 disait « F2/F3 prennent aussi 2-500 ». La base le refuse : e73b947f est rangé sous
+« Expériences aléatoires > probabilité simple » et 2-500 est posé sur « Expériences aléatoires >
+équiprobabilité ». Un modèle ne se tague qu'avec un point de son nœud ou de sa notion
+(`question_template_points_check_rules`). F4 n'a pas ce problème (247fddd1 et 2-498 sont sur
+« probabilité simple »).
+
+Choix possibles :
+
+- (a) e73b947f reste en 4e seulement, sans 2-500 (recommandé : rien d'autre ne bouge) ;
+- (b) déplacer e73b947f sous « équiprobabilité » et changer son point de 4e (migration à la main) ;
+- (c) écrire F2 et F3 dans un modèle de « équiprobabilité » (101cd4bd, 6e) au lieu de e73b947f.
 
 ## PR de référentiel (2026-11-29)
 

@@ -1,0 +1,481 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Deux tirages sans remise",
+	"description": "Deux tirages sans remise dans une urne de deux couleurs : lire la probabilité conditionnelle du second tirage, puis calculer celle d'un chemin, en nombres ou en fonction de n.",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules bleues, indiscernables au toucher. On tire une boule au hasard, on ne la remet pas dans l'urne, puis on tire une seconde boule.\n\nOn note $R_1$ l'évènement « la première boule est rouge », $R_2$ « la seconde boule est rouge » et $B_2$ « la seconde boule est bleue ».\n\nCalcule $P_{R_1}(R_2)$. Donne le résultat sous la forme d'une fraction.\n\n$P_{R_1}(R_2)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(r-1)/(r+b-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/(r+b)}}",
+							"message": "Le tirage est **sans remise** : après le premier tirage, il reste une boule de moins dans l'urne.",
+							"label": "Tirage lu avec remise"
+						},
+						{
+							"answer": "{{eval:(r-1)/(r+b)}}",
+							"message": "Tu as bien retiré la boule rouge, mais l'urne aussi a perdu une boule : il en reste ${{eval:r+b-1}}$.",
+							"label": "Total non diminué"
+						},
+						{
+							"answer": "{{eval:r/(r+b-1)}}",
+							"message": "Il reste ${{eval:r+b-1}}$ boules, mais la boule tirée était rouge : il ne reste que ${{eval:r-1}}$ {{if:r==2|rouge|rouges}}.",
+							"label": "Rouges non diminuées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P_{R_1}(R_2)$ est la probabilité que la seconde boule soit rouge, sachant que la première l'était.",
+					"Sachant $R_1$, il reste ${{eval:r+b-1}}$ boules dans l'urne, dont ${{eval:r-1}}$ {{if:r==2|rouge|rouges}} et ${{b}}$ bleues.",
+					"$P_{R_1}(R_2)=\\dfrac{ {{eval:r-1}} }{ {{eval:r+b-1}} }=\\textcolor{{{color:primary.0}}}{ {{solution}} }$."
+				]
+			},
+			"hint": "Après le premier tirage, combien reste-t-il de boules dans l'urne, et de quelles couleurs ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules bleues, indiscernables au toucher. On tire une boule au hasard, on ne la remet pas dans l'urne, puis on tire une seconde boule.\n\nOn note $R_1$ l'évènement « la première boule est rouge », $R_2$ « la seconde boule est rouge » et $B_2$ « la seconde boule est bleue ».\n\nCalcule $P_{R_1}(B_2)$. Donne le résultat sous la forme d'une fraction.\n\n$P_{R_1}(B_2)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b != r-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/(r+b-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/(r+b)}}",
+							"message": "Le tirage est **sans remise** : après le premier tirage, il reste une boule de moins dans l'urne.",
+							"label": "Tirage lu avec remise"
+						},
+						{
+							"answer": "{{eval:(b-1)/(r+b-1)}}",
+							"message": "La boule tirée était rouge : les ${{b}}$ bleues sont toutes encore dans l'urne.",
+							"label": "Une bleue retirée"
+						},
+						{
+							"answer": "{{eval:(r-1)/(r+b-1)}}",
+							"message": "Tu as calculé $P_{R_1} \\left( R_2 \\right)$ : on demande la probabilité que la seconde boule soit **bleue**.",
+							"label": "Couleur confondue"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P_{R_1}(B_2)$ est la probabilité que la seconde boule soit bleue, sachant que la première était rouge.",
+					"Sachant $R_1$, il reste ${{eval:r+b-1}}$ boules dans l'urne, dont ${{eval:r-1}}$ {{if:r==2|rouge|rouges}} et ${{b}}$ bleues.",
+					"$P_{R_1}(B_2)=\\dfrac{ {{b}} }{ {{eval:r+b-1}} }=\\textcolor{{{color:primary.0}}}{ {{solution}} }$."
+				]
+			},
+			"hint": "Après le premier tirage, combien reste-t-il de boules dans l'urne, et de quelles couleurs ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules bleues, indiscernables au toucher. On tire une boule au hasard, on ne la remet pas dans l'urne, puis on tire une seconde boule.\n\nOn note $R_1$ l'évènement « la première boule est rouge », $R_2$ « la seconde boule est rouge » et $B_2$ « la seconde boule est bleue ».\n\nCalcule la probabilité que les deux boules tirées soient rouges, $P(R_1\\cap R_2)$. Donne le résultat sous la forme d'une fraction.\n\n$P(R_1\\cap R_2)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*(r-1)/((r+b)*(r+b-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*r/((r+b)*(r+b))}}",
+							"message": "Le tirage est **sans remise** : au second tirage, il reste ${{eval:r+b-1}}$ boules, dont ${{eval:r-1}}$ {{if:r==2|rouge|rouges}}.",
+							"label": "Tirage lu avec remise"
+						},
+						{
+							"answer": "{{eval:r/(r+b)+(r-1)/(r+b-1)}}",
+							"message": "Tu as additionné : pour « $R_1$ **et** $R_2$ », on multiplie, $P(R_1\\cap R_2)=P(R_1)\\times P_{R_1}(R_2)$.",
+							"label": "Addition au lieu du produit"
+						},
+						{
+							"answer": "{{eval:(r-1)/(r+b-1)}}",
+							"message": "Tu as donné $P_{R_1} \\left( R_2 \\right)$ : il faut encore la multiplier par $P \\left( R_1 \\right)$.",
+							"label": "P_{R1}(R2) seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(R_1)=\\dfrac{ {{r}} }{ {{eval:r+b}} }$ et, sachant $R_1$, il reste ${{eval:r-1}}$ {{if:r==2|rouge|rouges}} sur ${{eval:r+b-1}}$ boules : $P_{R_1}(R_2)=\\dfrac{ {{eval:r-1}} }{ {{eval:r+b-1}} }$.",
+					"$P(R_1\\cap R_2)=P(R_1)\\times P_{R_1}(R_2)=\\dfrac{ {{r}} }{ {{eval:r+b}} }\\times\\dfrac{ {{eval:r-1}} }{ {{eval:r+b-1}} }=\\textcolor{{{color:primary.0}}}{ {{solution}} }$."
+				]
+			},
+			"hint": "Calcule d'abord $P(R_1)$, puis $P_{R_1}(R_2)$ en comptant les boules qui restent."
+		},
+		{
+			"statement": "Une urne contient $n$ boules rouges et ${{k}}$ boules bleues, où $n$ est un entier supérieur ou égal à $2$. On tire une boule au hasard, on ne la remet pas dans l'urne, puis on tire une seconde boule.\n\nOn note $R_1$ l'évènement « la première boule est rouge » et $R_2$ « la seconde boule est rouge ».\n\nExprime $P(R_1\\cap R_2)$ en fonction de $n$, sous la forme d'une fraction.\n\n$P(R_1\\cap R_2)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{n(n-1)}{(n+{{k}})(n+{{eval:k-1}})}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{n^2}{(n+{{k}})^2}",
+							"message": "Le tirage est **sans remise** : au second tirage, il reste $n - 1$ rouges sur $n + {{eval:k-1}}$ boules.",
+							"label": "Tirage lu avec remise"
+						},
+						{
+							"answer": "\\frac{n(n-1)}{(n+{{k}})^2}",
+							"message": "Au second tirage, l'urne a perdu une boule : il en reste $n + {{eval:k-1}}$, pas $n + {{k}}$.",
+							"label": "Total non diminué"
+						},
+						{
+							"answer": "\\frac{n-1}{n+{{eval:k-1}}}",
+							"message": "Tu as donné $P_{R_1} \\left( R_2 \\right)$ : il faut encore la multiplier par $P(R_1)=\\dfrac{n}{n+{{k}}}$.",
+							"label": "P_{R1}(R2) seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(R_1)=\\dfrac{n}{n+{{k}}}$ et, sachant $R_1$, il reste $n-1$ rouges sur $n+{{eval:k-1}}$ boules : $P_{R_1}(R_2)=\\dfrac{n-1}{n+{{eval:k-1}}}$.",
+					"$P(R_1\\cap R_2)=P(R_1)\\times P_{R_1}(R_2)=\\dfrac{n}{n+{{k}}}\\times\\dfrac{n-1}{n+{{eval:k-1}}}=\\textcolor{{{color:primary.0}}}{ {{solution}} }$."
+				]
+			},
+			"hint": "Fais comme avec des nombres : combien de boules, et combien de rouges, restent après le premier tirage ?",
+			"requiredForm": "fraction"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Rouge sachant rouge : 4/8",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{4}{8}"]
+		},
+		{
+			"description": "Rouge sachant rouge : 1/2",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{2}"]
+		},
+		{
+			"description": "Rouge sachant rouge : 0,5",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}5"]
+		},
+		{
+			"description": "Rouge sachant rouge : avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tirage est **sans remise** : après le premier tirage, il reste une boule de moins dans l'urne."
+			},
+			"answers": ["\\frac{5}{9}"]
+		},
+		{
+			"description": "Rouge sachant rouge : total",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien retiré la boule rouge, mais l'urne aussi a perdu une boule : il en reste $8$."
+			},
+			"answers": ["\\frac{4}{9}"]
+		},
+		{
+			"description": "Rouge sachant rouge : rouges",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste $8$ boules, mais la boule tirée était rouge : il ne reste que $4$ rouges."
+			},
+			"answers": ["\\frac{5}{8}"]
+		},
+		{
+			"description": "Bleue sachant rouge : 3/8",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{8}"]
+		},
+		{
+			"description": "Bleue sachant rouge : 0,375",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}375"]
+		},
+		{
+			"description": "Bleue sachant rouge : avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tirage est **sans remise** : après le premier tirage, il reste une boule de moins dans l'urne."
+			},
+			"answers": ["\\frac{3}{9}"]
+		},
+		{
+			"description": "Bleue sachant rouge : bleue retirée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule tirée était rouge : les $3$ bleues sont toutes encore dans l'urne."
+			},
+			"answers": ["\\frac{2}{8}"]
+		},
+		{
+			"description": "Bleue sachant rouge : couleur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "6",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $P_{R_1} \\left( R_2 \\right)$ : on demande la probabilité que la seconde boule soit **bleue**."
+			},
+			"answers": ["\\frac{5}{8}"]
+		},
+		{
+			"description": "Deux rouges : 12/42",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{12}{42}"]
+		},
+		{
+			"description": "Deux rouges : 2/7",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{7}"]
+		},
+		{
+			"description": "Deux rouges : produit écrit (pas une fraction)",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"b": "3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"answers": ["\\frac{4}{7}\\times\\frac{3}{6}"]
+		},
+		{
+			"description": "Deux rouges : avec remise",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tirage est **sans remise** : au second tirage, il reste $6$ boules, dont $3$ rouges."
+			},
+			"answers": ["\\frac{16}{49}"]
+		},
+		{
+			"description": "Deux rouges : addition",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : pour « $R_1$ **et** $R_2$ », on multiplie, $P(R_1\\cap R_2)=P(R_1)\\times P_{R_1}(R_2)$."
+			},
+			"answers": ["\\frac{15}{14}"]
+		},
+		{
+			"description": "Deux rouges : P_R1(R2) seule",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $P_{R_1} \\left( R_2 \\right)$ : il faut encore la multiplier par $P \\left( R_1 \\right)$."
+			},
+			"answers": ["\\frac{3}{6}"]
+		},
+		{
+			"description": "En n : forme factorisée",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{n(n-1)}{(n+3)(n+2)}"]
+		},
+		{
+			"description": "En n : produit écrit (pas une fraction)",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{n}{n+3}\\times\\frac{n-1}{n+2}"]
+		},
+		{
+			"description": "En n : développée",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{n^2-n}{n^2+5n+6}"]
+		},
+		{
+			"description": "En n : avec remise",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tirage est **sans remise** : au second tirage, il reste $n - 1$ rouges sur $n + 2$ boules."
+			},
+			"answers": ["\\frac{n^2}{(n+3)^2}"]
+		},
+		{
+			"description": "En n : total non diminué",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au second tirage, l'urne a perdu une boule : il en reste $n + 2$, pas $n + 3$."
+			},
+			"answers": ["\\frac{n(n-1)}{(n+3)^2}"]
+		},
+		{
+			"description": "En n : P_R1(R2) seule",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $P_{R_1} \\left( R_2 \\right)$ : il faut encore la multiplier par $P(R_1)=\\dfrac{n}{n+3}$."
+			},
+			"answers": ["\\frac{n-1}{n+2}"]
+		}
+	]
+}
