@@ -65,7 +65,10 @@ Questions à David : (1) π/2 − 0,5 juste ? (2) écriture non réduite : refus
 - #3352 mergée le 2026-11-29.
 - Puissances (David, 2026-11-29, « je te suis » sur ma recommandation, option 2 sur 3) : puissances
   de 10 justes (10⁻³, 10⁶), 2¹⁰ et 3⁻¹ refusés. Ajouté : notation scientifique (3 × 10⁻³) gardée
-  aussi — extension de ma part, à signaler à David.
+  aussi — extension de ma part, à signaler à David. Revue (Opus) : −3 × 10⁻³ refusé à tort,
+  0 × 10³, 1 × 10³, 10^{−0} acceptés à tort, 3 × 10^99999999 + 1 → 34 s ; corrigé : vraie notation
+  scientifique (un chiffre de 2 à 9 avant la virgule), exposant nul refusé, exposant > 1000 refusé
+  sans calcul.
 - Remarque hors outil : (π − 1) × 0,5 est juste mais orange (« symboles de multiplication »), règle
   `products` existante.
 
