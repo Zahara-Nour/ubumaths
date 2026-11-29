@@ -40,10 +40,7 @@ describe('products : × superflu toujours signalé', () => {
 			['3\\sqrt{2}', '3\\times\\sqrt{2}'],
 			['3e^{x}', '3\\times e^{x}'],
 			['-3x', '-3\\times x'],
-			['2^{n}x', '2^n\\times x'],
-			// Facteur numérique écrit derrière : à mettre devant, le × disparaît
-			['3e^{3x-2}', 'e^{3x-2}\\times3'],
-			['3x^{2}', 'x^2\\times3']
+			['2^{n}x', '2^n\\times x']
 		];
 		for (const [expected, answer] of cases) {
 			expect(specVerdicts('$?$', expected, [answer])[answer], answer).toEqual({
@@ -54,10 +51,25 @@ describe('products : × superflu toujours signalé', () => {
 	});
 });
 
-describe('products : facteur numérique derrière une puissance de nombre', () => {
+describe('numberFirst : facteur numérique écrit derrière (outil n° 95)', () => {
+	it('e^{3x-2}\\times3, x^2\\times3 : « écris le nombre devant »', () => {
+		const cases: Array<[string, string]> = [
+			['3e^{3x-2}', 'e^{3x-2}\\times3'],
+			['3x^{2}', 'x^2\\times3']
+		];
+		for (const [expected, answer] of cases) {
+			expect(specVerdicts('$?$', expected, [answer])[answer], answer).toEqual({
+				status: 'unoptimal_form',
+				violations: ['numberFirst']
+			});
+		}
+	});
+});
+
+describe('numberFirst : facteur numérique derrière une puissance de nombre', () => {
 	it("2^n\\times3 pour 3\\times2^n : à remettre dans l'ordre (½), jamais comparé comme 32^n", () => {
 		expect(specVerdicts('$u_n=?$', '3\\times2^n', ['2^n\\times3'])).toEqual({
-			'2^n\\times3': { status: 'unoptimal_form', violations: ['products'] }
+			'2^n\\times3': { status: 'unoptimal_form', violations: ['numberFirst'] }
 		});
 		expect(specVerdicts('$u_n=?$', '32^n', ['2^n\\times3'])['2^n\\times3'].status).toBe(
 			'incorrect'

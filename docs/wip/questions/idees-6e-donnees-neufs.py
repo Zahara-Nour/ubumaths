@@ -1,6 +1,6 @@
 """Modèle neuf de la rubrique « Organisation et gestion de données » de 6e (chantier idees-6e-donnees).
 
-Phase 0 du 2026-11-29 (« je valide », journal docs/wip/idees-6e-donnees-progress.md) :
+Phase 0 du 2026-11-29 (« je valide », journal docs/archive/wip/idees-6e-donnees/idees-6e-donnees-progress.md) :
 - F3 « Lire un emploi du temps » (niveaux CM2 et 6, point CM2-107, nœud tableaux) : un tableau à
   cases de texte (6 créneaux × 5 jours, tiret = pas de cours), deux emplois du temps tirés au sort.
   (a) matière d'un créneau, (b) jour et heure d'une matière qui n'a lieu qu'une fois, (c) nombre

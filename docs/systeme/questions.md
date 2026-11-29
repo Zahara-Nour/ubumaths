@@ -725,6 +725,12 @@ MathLive qui transforment deux majuscules (`AA` → ∀, `EE`, `!EE`, `NN`, `ZZ`
 `TT`) sont retirés du champ au montage (`MathPrompt`, `withoutCapitalPairShortcuts`) : `AA'` reste
 la longueur AA'. Ailleurs, ils restent.
 
+**Points de suspension : `\ldots` ou `\cdots`, jamais `\dots`.** MathLive ne connaît pas `\dots`
+(`convertLatexToMarkup` → `ML__error`) : l'élève verrait la commande brute. `\cdots` dans une somme ou
+une chaîne d'inégalités (voisin `+ < > =`), `\ldots` ailleurs (listes, ensembles, case de tableau,
+« sous la forme $1+\ldots$ »). Les 20 modèles publiés qui en portaient ont été corrigés le 2026-11-29
+(chantier `dots-ldots`, #3411) ; aucune garde ne refuse encore `\dots` à l'écriture d'un modèle.
+
 **Case « programme Python »** (bloc ```python-a-ecrire, outil 49) : `FillBlanksInput` monte
 `PythonCaseInput.svelte`, l'éditeur CodeMirror des exercices Python (`PythonEditor`) prérempli par
 `depart:`, librement modifiable ; « Python se charge… » tant que Pyodide n'est pas prêt (runtime
@@ -1680,8 +1686,10 @@ fonctions). Seules les écritures décimales simples sont lues : une notation sc
 s'écrit `3{,}0` reste en mode exact : `3{,}0` y est perfectible (`zeros`).
 
 Contraintes réglables (`options.constraints`, `ConfigurableConstraintId`) : `spaces`, `products`,
-`brackets`, `zeros`, `form`, `nullTerms`, `factorOne`, `factorZero`, `signs`, `reducedFractions`,
-`reducedRadicals`, `percent`, `unit`, `intervalForm`. Mode `strict` → `bad_form`, `warn` →
+`numberFirst`, `brackets`, `zeros`, `form`, `nullTerms`, `factorOne`, `factorZero`, `signs`,
+`reducedFractions`, `reducedRadicals`, `percent`, `unit`, `intervalForm`. `numberFirst` (× devant
+un nombre : `x × 2`, « écris le nombre devant », outil n° 95) était jugé par `products` : un modèle
+qui ne la règle pas prend le réglage de `products` (`buildConstraintSeverities`). Mode `strict` → `bad_form`, `warn` →
 `unoptimal_form`, `off` → ignorée. Défaut `warn` (`DEFAULT_CONSTRAINT_MODE`), **sauf `form`,
 `strict`** (`DEFAULT_FORM_CONSTRAINT_MODE`, ADR 0013 : sinon `400+80` passait pour `480`).
 

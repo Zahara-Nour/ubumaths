@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3405._
+_Mis à jour le 2026-11-29 : chantier clos._
 
-- **État** : fichiers du lot mergés (#3405) : emploi du temps (neuf), 6 variations sur 4 publiés, niveau 6 pour 4 modèles de CM2.
-- **Prochaine action** : quand David a créé le brouillon, vérifier en base, commiter l'id, générer les migrations de rangement et de contenu (`migration-rangement.ts`, `migration-contenu.ts` sur les deux dossiers), tests d'intégration, `security-auditor`, PR, `db:migrate`.
-- **En attente de David** : `! pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-idees-6e-donnees/scripts/questions/idees-6e-donnees-neufs --publier`.
-- **Pièges en cours** : 9d601156, ebd55761, b371908d, 6cabd2db réservés au tableau ; `migration list --linked` avant `db:migrate`.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-donnees` · `feat/idees-6e-donnees-migration`.
+- **État** : rubrique 6P1 publiée ; « Lire un emploi du temps » (04cccd58) publié par David ; variations et niveau 6 en prod.
+- **Reste** : 6-182 et 6-183 sans modèle, pour une session `couvrir-niveau` (voir le relevé, « Hors rubrique »).
 
 ## Phase 0 (2026-11-29)
 
@@ -39,6 +36,11 @@ Hors rubrique : 6-182 et 6-183 n'ont aucun modèle (pour une session `couvrir-ni
 
 ## Journal
 
+- 2026-11-29 : David publie 04cccd58 (relu : `published`). Rubrique « publiée », journal versé ici. Chantier clos.
+- 2026-11-29 : #3413 mergée (migrations de rangement et de contenu). David joue les migrations et valide les
+  modèles. Relu en prod : 04cccd58 brouillon, CM2 et 6, « tableaux », CM2-107, 4 var. ; 9d601156 5 var.,
+  ebd55761 5, b371908d 4, 6cabd2db 5 ; c382e240, d8a1484c, 4e196673, 9d601156 ont le niveau 6. Aucun verdict
+  « À revoir ». Simulation `publier-lot.ts` passée.
 - 2026-11-29 : #3405 mergée (fichiers du lot). Worktree de rangement ouvert sur `origin/main`.
 - 2026-11-29 : lot écrit (`docs/wip/questions/idees-6e-donnees-neufs.py`, `…-publies.py`). Specs : emploi du temps 21,
   9d601156 +6, ebd55761 +5, b371908d +4, 6cabd2db +9, toutes vertes ; F0 : c382e240, d8a1484c, 4e196673 inchangés,

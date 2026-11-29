@@ -185,13 +185,18 @@ Ni `simplify` ni `pedagogical-simplify` ne sont sur ce chemin.
    `10 24`, est toujours une faute — `digit-grouping.ts`), `removeSpaces`, `normalizeDecimalComma` ;
 2. `parseLatexSafe` ;
 3. arbre, dans cet ordre (`buildASTPipeline`) : unifications de notation sans contrainte
-   (`e` : forme unique `euler()`, `\exp(u)` lu `e^{u}` ; `∞`, angles en π, complexes, fractions de monômes, `|x|` sous hypothèse) →
+   (`e` : forme unique `euler()`, `\exp(u)` lu `e^{u}` ; `∞`, angles en π, complexes, fractions de monômes — `√` d'un nombre y compte comme une lettre, `(−3√2)/2` = `−3√2/2` —, `|x|` sous hypothèse) →
    les règles de superflu, dans l'ordre de leur registre (`superflu/rules.ts`, transformations
    dans `superflu/transforms.ts`) : `reduceRadicalsAST` (`reducedRadicals`, extraction des
-   carrés par `extractPerfectPower`, comme `tidy`) → `reduceFractionsAST` (`reducedFractions`) →
+   carrés par `extractPerfectPower`, comme `tidy`) → `reduceFractionsAST` (`reducedFractions` ;
+   une fraction irréductible à numérateur positif n'est pas récrite, `(3 × √2)/2` n'y est pas
+   signalée, outil n° 95) →
    `simplifyNullProductsAST` (`factorZero`) → `removeNullTermsAST` (`nullTerms`) →
    `stripUnnecessaryBrackets` (`brackets`) → `removeSignsAST` (`signs`) →
-   `removeFactorsOneAST` (`factorOne`) → `removeMultOperatorAST` (`products`) →
+   `removeFactorsOneAST` (`factorOne`) → `numberFirstAST` (`numberFirst` : × devant un nombre,
+   `x × 2` → `2x`, « écris le nombre devant » ; sans réglage propre, il prend celui de
+   `products`, `withInheritedSuperfluSettings`) → `removeMultOperatorAST` (`products` ; le ×
+   devant une fraction reste, `3 × 1/2` n'est pas « 3 ½ », outil n° 95) →
    notations log/exponentielle → `sortTermsAndFactorsAST` → `unifyAbsoluteOppositeAST` (somme
    entre barres premier terme positif : `|3 − x|` = `|x − 3|`, outil n° 79,
    [convention](convention-equivalence.md#valeur-absolue-de-deux-opposés--u--u-outil-n-79-2026-11-28)) ;

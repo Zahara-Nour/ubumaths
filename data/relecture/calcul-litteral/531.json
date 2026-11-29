@@ -421,7 +421,7 @@
 				"answers": ["(2+5x)*9"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			},
 			{
@@ -450,7 +450,7 @@
 				"answers": ["(5x+2)*9"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			},
 			{
@@ -667,7 +667,7 @@
 				"answers": ["(2-5x)*9"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			},
 			{
@@ -696,7 +696,7 @@
 				"answers": ["(5x-2)*9"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			},
 			{
