@@ -211,3 +211,20 @@ export function motifAnswerVerdict(userAnswer: string, expected: string): Verdic
 export function isMotifAnswerCorrect(userAnswer: string, expected: string): boolean {
 	return motifAnswerVerdict(userAnswer, expected).juste;
 }
+
+/**
+ * Réponse juste à donner en exemple (`expectedAnswerLatex`) : l'étape attendue dans la grille
+ * de l'élève, à un carreau (un point) du bord ; '' si l'attendu est illisible
+ */
+export function motifSolutionAnswer(expected: string): string {
+	const attendu = readExpectedMotifAnswer(expected);
+	if (attendu === null) return '';
+	const { pieces, grid } = attendu;
+	const box = boxOf({ rows: grid.length, cols: grid[0].length, cases: grid }, pieces);
+	const size = answerGridSize(box, pieces);
+	const offset = PAS[pieces];
+	const placed = Array.from({ length: size.rows }, (_, r) =>
+		Array.from({ length: size.cols }, (_, c) => grid[r - offset]?.[c - offset] ?? false)
+	);
+	return drawingAnswer(placed);
+}

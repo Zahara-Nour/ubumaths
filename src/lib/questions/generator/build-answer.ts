@@ -78,6 +78,8 @@ import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts
 import { expectedLabyrintheAnswer } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { expectedYohakuAnswer } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
+import { expectedMotifAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { parsePythonAEcrireContent } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { expectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
 
@@ -189,6 +191,15 @@ export function buildAnswerOf(
 			return { errors: node.errors.map((e) => e.message) };
 		}
 		return { answer: expectedLabyrintheAnswer(node.spec) };
+	}
+	if (kind === 'motif') {
+		// Motif à continuer : la dernière étape du bloc, recadrée (jugée à une translation près)
+		const node = parseMotifContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		return { answer: expectedMotifAnswer(node.spec) };
 	}
 	if (kind === 'yohaku') {
 		// Grille yohaku à remplir : l'opération, la solution de l'auteur et les totaux (le juge
