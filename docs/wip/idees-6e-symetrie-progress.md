@@ -2,19 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3386._
+_Mis à jour le 2026-11-29, PR des migrations en cours (worktree `idees-6e-symetrie-migrations`)._
 
-- **État** : lot mergé (#3386) : 4 modèles neufs dans `scripts/questions/idees-6e-symetrie-neufs/`, 2 variations
-  ajoutées à 59694d66 dans `scripts/questions/idees-6e-symetrie-publies/` ; rien en base de prod ; worktree retiré ·
-  **Prochaine action** : quand David a lancé `create-questions --publier` sur les neufs, nouveau worktree
-  `../ubumaths-wt-idees-6e-symetrie-migrations` sur `origin/main`, commiter les ids écrits en tête des fichiers, puis
-  PR des migrations générées : rangement (`migration-rangement.ts`, neufs → « Géométrie > Symétrie axiale »,
-  6-180) et contenu (`migration-contenu.ts`, 59694d66) ; `security-auditor` ; `db:migrate` selon les 4 conditions ;
-  relecture dans `/dev/modeles` ; publication · **En attente de David** :
-  `! pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-6e-symetrie-neufs --publier` (depuis le
-  dépôt principal) · **Pièges en cours** : équerre dans une spec = `droite(A ; A + (−uy ; ux))`
-  (perpendicularThrough), pas `droite(A ; H)` ; réponses d'un associer = positions affichées, relevées sur
-  l'instance de la spec · **Worktree / branche** : aucun (à créer pour la PR des migrations).
+- **État** : brouillons créés en prod par David (ids 62f506d2, e9b966de, e781301f, 44b44f53 commités) ; migrations
+  générées : rangement `20261129150939_…_rangement_tags` (4 neufs → « Géométrie > Symétrie axiale », 6-180) et
+  contenu `20261129150946_…_publies_contenu` (59694d66, +2 variations) ; tests verts, rouges sans elles ·
+  **Prochaine action** : PR, CI, merge, puis `migration list --linked` (seules en attente ?) et `db:migrate` depuis
+  `main` ; relecture dans `/dev/modeles?point=6-180` ; `publier-lot.ts` en simulation, David `--publier` ·
+  **En attente de David** : rien · **Pièges en cours** : équerre dans une spec = `droite(A ; A + (−uy ; ux))`
+  (perpendicularThrough) ; réponses d'un associer = positions affichées · **Worktree / branche** :
+  `../ubumaths-wt-idees-6e-symetrie-migrations`, `feat/idees-6e-symetrie-migrations`.
 
 ## Phase 0 (2026-11-29)
 
@@ -116,3 +113,8 @@ Niveaux dans le nœud (relevés en prod) : 6e déjà aux niveaux 1, 1, 3 → N1 
 - 2026-11-29 : phase 0 validée ; 59694d66 réservé ; lot écrit, specs vertes, vu à l'écran en base locale ;
   outils O1 à O3 versés dans `outils-manquants.md`.
 - 2026-11-29 : #3386 mergée (fichiers du lot) ; en attente du `create-questions --publier` de David.
+- 2026-11-29 : `create-questions --publier` lancé par David ; ids commités ; migrations de rangement et de contenu
+  générées ; `migrations-rangement-tags` et `migrations-contenu-publie` verts avec, rouges sans (rangement : 5
+  échecs, tous sur elle ; contenu : la suite refuse de charger, fixture sans migration).
+- 2026-11-29 : `security-auditor` : aucun finding bloquant (4 ids et 59694d66 seuls, ni policy ni grant ; anciennes
+  variations 0 à 2 et 13 specs identiques en tête ; rollback comparé par script).
