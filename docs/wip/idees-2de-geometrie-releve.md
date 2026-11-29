@@ -1,6 +1,59 @@
 # Relevé « géométrie, vecteurs, repérage » de Seconde (2026-11-29)
 
-Chantier [`idees-2de-geometrie`](idees-2de-geometrie-progress.md). 57 exercices 2G de l'autre plateforme, lus dans leur code source, comparés à 75 modèles exportés de la prod. Relevé brut de quatre agents : **verdicts pas encore relus dans le code** (étape suivante).
+Chantier [`idees-2de-geometrie`](idees-2de-geometrie-progress.md). 57 exercices 2G de l'autre plateforme, lus dans leur code source, comparés à 75 modèles exportés de la prod. Relevé brut de quatre agents (sections A à D ci-dessous), **relu le 2026-11-29** : la section « Relecture » fait foi quand elle contredit une ligne.
+
+---
+
+## Relecture des verdicts (2026-11-29)
+
+Contrôles faits :
+
+- les 54 modèles cités ont été réexportés de la prod et relus, variation par variation (énoncé, plages, conditions, réponse) ;
+- toute la base a été cherchée (équilatéral, trapèze, confondues, translation, parallélogramme en repère, parallèle ou perpendiculaire passant par un point) ;
+- le BO de 2de a été relu (`src/lib/server/programmes/transcriptions/2.md`), ainsi que la liste des automatismes en base (`curriculum_point_automatismes`) ;
+- côté source, six fichiers ont été rouverts (2G12-3, 2G12-4, 2G26-6, 2G27-3, 2G31-4, 2G34-10) : ils concordent avec le relevé.
+
+### Verdicts changés
+
+| Id     | Avant | Après | Raison                                                                                                                                                                                                   |
+| ------ | ----- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2G11-5 | ❌    | 🟡    | `30585711` « Nombres irrationnels de la géométrie » (2de, 2-422), v1 : hauteur exacte d'un triangle équilatéral de côté pair. Manquent l'aire, le côté connaissant la hauteur et les valeurs approchées. |
+| 2G12-5 | 🟡    | ❌    | Même manque que 2G26-5 : aucun modèle ne calcule le 4e sommet en coordonnées (`59f818c4`, `5a97d95a` n'en sont que les briques). Une seule fiche pour les deux.                                          |
+| 2G26-6 | ❌    | 🟡    | `5a97d95a` v1 fait le calcul (B connaissant A et $\overrightarrow{AB}$). Manquent le mot « translation » et l'antécédent (A connaissant A' et $\vec u$).                                                 |
+| 2G33-1 | 🟡    | ✅    | `6514d084` v0 : trois points donnés par leurs seules coordonnées, « alignés ? », la méthode est libre (2-303).                                                                                           |
+
+### Précisions sans changement de verdict
+
+- **2G24-1 ✅ confirmé** : `1422eeb1` tire $\vec i(p\,;q)$ et $\vec j(r\,;s)$, avec $q, r \in \{-1, 0, 1\}$, donc parfois alignés sur le quadrillage, parfois obliques, et la condition $ps - qr \neq 0$.
+- **2G33-2** : `c23f5a94` exclut bien les droites confondues (condition `cc != t·c`). Le BO ne demande que « parallèles ou sécantes ».
+- **2G31-3** : `f5585668` est tagué 2-314 avec les seuls niveaux de 1re. C'est une décision de David du 2026-11-06 (automatisme de 1re), listée en exception par la garde `garde-niveaux-tags` (« aucun niveau manquant »). Il n'y a rien à corriger. Pour la 2de, la lecture de l'équation réduite sur un graphique se fera par une variation d'un modèle de 2de (`f381c646`, pente lue), sans toucher à `f5585668`.
+- **2G20-1** : `0150ef82` et `c8306505` « Translation et parallélogramme » sont des modèles de 4e et 3e (4-030, 4-031, 3-024). La translation n'est pas un contenu du BO de 2de : l'idée est une idée de collège.
+
+### Bornes du BO de 2de (relevé à corriger)
+
+- **Repères** : la 2de travaille « dans le plan muni d'un repère orthogonal » (l. 372, automatismes l. 224). Le repère normé non orthogonal et le repère quelconque de 2G12-6 et 2G12-7 sont **hors programme**. Il reste au programme le repère orthogonal **non normé** (unités différentes sur les deux axes), les coordonnées fractionnaires et plusieurs points à la fois.
+- **Perpendiculaire** (2G31-4) : rien d'orthogonal dans « Droites du plan », c'est du 1re SPE (vecteur normal), déjà couvert par `518f7f0b` (1SPE-330). La **parallèle passant par un point** reste au programme de 2de (une même pente), et sans modèle : ❌.
+- **Intersection** : le BO dit « données par leur équation réduite ». L'intersection en forme cartésienne (2G34-3) dépasse la capacité attendue. La lecture graphique (2G34-10) n'est pas écrite au BO, mais elle relie les représentations, comme le demande l. 372.
+- **Automatismes** : la liste des automatismes de 2de est en base et renvoie aux points du collège : 4-034 Pythagore, 3-060 Thalès, 3-061 trigonométrie, et pour les volumes 3-021, 4-029, 4-076, 5-050, 5-053 et 5-108. **La question de phase 0 notée dans le journal tombe** : les idées de 2G10 et 2G11 sont des variations de modèles de collège, rangées sous ces points (niveaux du collège, ADR 0020).
+- **Problèmes repérés** : 2G12-3 (parallélogramme ?), 2G12-4 (nature d'un polygone) et 2G27-3 (trapèze ?) vont naturellement sous **2-493 / 2-494** (« résoudre des problèmes… méthodes repérées »), les deux seuls points de géométrie de 2de sans modèle.
+
+### Compte après relecture
+
+| Relevé      | ✅  | 🟡  | ❌                        |
+| ----------- | --- | --- | ------------------------- |
+| A (2G10-12) | 2   | 10  | 2                         |
+| B (2G20-27) | 4   | 12  | 2                         |
+| C (2G31-33) | 3   | 7   | 2                         |
+| D (2G34)    | 0   | 5   | 8 (dont 5 hors programme) |
+
+**Manques nets au programme de 2de** :
+
+- 4e sommet d'un parallélogramme par coordonnées (2G12-5 et 2G26-5) ;
+- quadrilatère en repère : parallélogramme, trapèze, nature (2G12-3, 2G27-3, 2G12-4) ;
+- cercle et médiatrice par les distances (2G12-1) ;
+- parallèle passant par un point (2G31-4) ;
+- tracer par un point et une pente ou un vecteur directeur (2G32-4) ;
+- intersection lue sur un graphique (2G34-10).
 
 ---
 
