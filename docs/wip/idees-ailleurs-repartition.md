@@ -124,7 +124,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Bissectrices                       | 6G5   | 3         | prise (2026-11-29)   | `idees-6e-bissectrices`     |
 | Triangles                          | 6G6   | 16        | publiée (2026-11-29) | `idees-6e-triangles`        |
 | Symétrie axiale                    | 6G7   | 13        | publiée (2026-11-29) | `idees-6e-symetrie`         |
-| Espace                             | 6G8   | 4         | prise (2026-11-29)   | `idees-6e-espace`           |
+| Espace                             | 6G8   | 4         | publiée (2026-11-29) | `idees-6e-espace`           |
 | Organisation et gestion de données | 6P1   | 6         | prise (2026-11-29)   | `idees-6e-donnees`          |
 | Probabilités                       | 6P2   | 3         | prise (2026-11-29)   | `idees-6e-probabilites`     |
 | Proportionnalité                   | 6P3   | 16        | publiée (2026-11-26) | `idees-6e-proportionnalite` |
@@ -176,8 +176,6 @@ de contenu appliquée en prod.
 | 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | ed444b1d Construire la médiatrice d'un segment                     | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 | 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
-| ce3c4e11 Compter les cubes d'un assemblage                         | `idees-6e-espace`         | 2026-11-29 |                                      |
-| b80d1619 Nommer un solide, prisme droit compris                    | `idees-6e-espace`         | 2026-11-29 |                                      |
 | e60b68f8 Définition de la bissectrice d'un angle                   | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
 | 03bf0d26 Construire la bissectrice d'un angle                      | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
 

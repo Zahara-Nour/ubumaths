@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, migration jouée en prod._
+_Mis à jour le 2026-11-29, chantier clos et versé._
 
-- **État** : #3414 en prod (David, `db:migrate --include-all`, 7 migrations mergées) ; ce3c4e11 à 4 variations
-  (15 specs), b80d1619 à 5 (29 specs), vérifié par MCP.
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`, `reviewed_at` après le
-  2026-11-29 20 h 11) sur ces deux modèles ; corriger les « À revoir » ; puis rubrique « publiée » et
-  réservations levées dans le tableau de répartition, journal versé.
-- **En attente de David** : la relecture dans `/dev/modeles?titre=Compter les cubes` et `?titre=Nommer un solide`
-  (variations 4 et 5).
-- **Pièges en cours** : série de relecture impossible (niveaux 6 et CM1-CM2) : relecture par titre.
+- **État** : clos. ce3c4e11 v4 et b80d1619 v5 en prod (#3414), relecture validée par David (de vive voix, aucun
+  verdict en base). Rubrique « publiée », réservations levées. Outils n° 100 à 103 dans `outils-manquants.md`,
+  6G41 rendu à la session de 5e (« Idées en attente »).
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/PHzjfwrSGn6jn4XgzU5kvY (Oui / Non / Autrement + note, collection `verdicts`).
@@ -49,3 +47,4 @@ de plus. Question d'accès : personne ne gagne d'accès (variations de modèles 
   `db:migrate` non lancé : 4 migrations d'autres sessions en attente.
 - 2026-11-29 : `db:migrate` refusé (« inserted before » : 20261129180344 d'une autre session déjà en prod) ;
   les 7 en attente toutes mergées → David lance `db:migrate --include-all`. Prod vérifiée par MCP.
+- 2026-11-29 : David valide la relecture (« je valide la relecture »). Rubrique publiée, journal versé.
