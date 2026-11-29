@@ -1,26 +1,19 @@
 # Chantier « questions-2de-programmes » — les programmes Python à écrire de la seconde, en modèles de questions
 
 > Suite des chantiers `questions-2de` et `questions-2de-demonstrations` (clos le 2026-11-29, journaux dans
-> `docs/archive/wip/`). Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
+> `docs/archive/wip/`). Démarche : [couvrir-un-niveau.md](../../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
 > Outil : case « programme Python » (bloc ` ```python-a-ecrire `, outil 49, #3318, en prod depuis la v0.118.0) —
-> [ubumark.md](../systeme/ubumark.md) § « Programme Python exécuté ».
+> [ubumark.md](../../systeme/ubumark.md) § « Programme Python exécuté ».
 > Bornes : `docs/systeme/programmes/bornes/lycee/2de.json` ; BO : `src/lib/server/programmes/transcriptions/2.md`.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR du rangement du lot 2 (après #3398 et la v0.120.0)._
+_Mis à jour le 2026-11-29 : **chantier clos**, journal archivé._
 
-- **État** : lot 1 publié (414, 225, 226, 227, 231). Lot 2 (230, 234, 392) en prod en brouillon depuis la
-  v0.120.0 (82607a3c, 92efdd46, 1ade63d6) ; migration `20261129173012_questions_2de_programmes_2_rangement_tags`
-  dans la PR du rangement (§ 7).
-- **Prochaine action** : merge de cette PR, puis `db:migrate` par David (refusé au mode auto), vérification en
-  prod, relecture par David dans `/dev/modeles?statut=draft&titre=Python`, `publier-lot.ts` (simulation par moi,
-  publication par David).
-- **En attente de David** : `db:migrate` après le merge, puis la relecture.
-- **Pièges en cours** : un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases Python hors
-  des corpus de garde (#3348) ; écritures en prod → David avec `!` ; graine 0 refixée avant chaque essai.
-- **Worktree / branche** : `ubumaths-wt-questions-2de-programmes-2-rangement` ·
-  `feat/questions-2de-programmes-2-rangement`.
+- **État** : les 8 points publiés (lot 1 : 414, 225, 226, 227, 231 ; lot 2 : 230, 234, 392, publié par David
+  après #3403, son `db:migrate` et sa relecture « je valide les modèles »). Versement :
+  `docs/systeme/programmes/bornes/lycee/2de.md` § Couverture. Scripts de lot : `docs/archive/wip/questions-2de-programmes/`.
+- **Prochaine action** : aucune. **En attente de David** : rien. **Worktree / branche** : aucun.
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
@@ -105,7 +98,7 @@ départ), petit chantier à part après les 5 modèles, puis les 3 modèles 230,
 
 ## 4. Lot 1 : programmes sans hasard (2026-11-29)
 
-Script `docs/wip/questions/lot-2de-programmes-1.py` → `scripts/questions/2de-programmes-1/` (5 modèles, 3
+Script `docs/archive/wip/questions-2de-programmes/lot-2de-programmes-1.py` → `scripts/questions/2de-programmes-1/` (5 modèles, 3
 variations chacun, niveau 4, `rangement` posé dans chaque fichier) :
 
 | Modèle                                    | Point | Nœud                                                 | Variations                                                              |
@@ -148,7 +141,7 @@ simulation (5/5), publié par David ; vérifié : les 5 `published`.
 
 ## 6. Lot 2 : programmes avec hasard (2026-11-29)
 
-Script `docs/wip/questions/lot-2de-programmes-2.py` → `scripts/questions/2de-programmes-2/` (3 modèles, 3
+Script `docs/archive/wip/questions-2de-programmes/lot-2de-programmes-2.py` → `scripts/questions/2de-programmes-2/` (3 modèles, 3
 variations chacun, niveau 4 : le nœud porte 6 modèles publiés de niveaux 1 à 3 ; `rangement` posé). Les trois
 sur Statistiques › Échantillonnage › simulation (nœud des trois points en prod). Ligne `randint` donnée dans le
 départ (D2) ; consigne « Garde telle quelle la ligne qui tire au hasard ».
@@ -182,3 +175,11 @@ fixture ; `migrations-rangement-tags` vert en local (281 tests). Accès : person
 réponse que le lot 1).
 `security-auditor` : rien de bloquant (SQL identique au lot 1 hors données, aucune règle d'accès, gardes
 tout-ou-rien, `updated_at` préservé, état de la prod relevé).
+
+`db:migrate` lancé par David ; vérifié en prod : les 3 brouillons sur « simulation », chacun avec son seul
+point, `updated_at` inchangé (heure de création). `garde-niveaux-tags` : aucun niveau manquant.
+`publier-lot.ts` en simulation : 3/3 passent le contrôle. Aucun verdict de relecture en base.
+
+Relecture : David « je valide les modèles » (2026-11-29, aucun verdict en base). Publié par David
+(`publier-lot.ts --publier`) ; vérifié : les 3 `published`. Chantier clos : versement dans `2de.md`, journal
+et scripts archivés.
