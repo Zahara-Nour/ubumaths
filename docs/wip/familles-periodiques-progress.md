@@ -1,19 +1,19 @@
 ---
 title: Familles périodiques — une forme commune au domaine et au solveur
 date: 2026-11-29
-status: phase 0 posée, en attente de David
+status: phase 0 validée, ADR et tests rouges à écrire
 ---
 
 # Familles périodiques : une forme commune au domaine et au solveur
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture du chantier._
+_Mis à jour le 2026-11-29, après la validation de la phase 0._
 
-- **État** : chantier ouvert à la demande de David (2026-11-29), après le lot `ecarts-mathast-limites` (#3338). Aucun code. Phase 0 écrite ci-dessous.
-- **Prochaine action** : attendre les réponses de David aux quatre questions de la phase 0 ; ensuite ADR, tests rouges, puis le code (agent `mathast-expert`, revue `code-reviewer` en Opus).
-- **En attente de David** : questions 1 à 4 de la phase 0.
-- **Pièges en cours** : le domaine n'appelle pas le solveur (le solveur appelle déjà `computeDomain` : boucle) ; deux `mergePeriodicFamilies` (`solve/periodic.ts` en valeurs approchées, `domain/periodic-families.ts` en fractions exactes) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; sondes par `runInput` dans un test vitest (l'Atelier a besoin des runes), jamais `pnpm math` ; un seul chantier mathAST à la fois avec les lots d'écarts (`ecarts-lots.md`).
+- **État** : phase 0 validée par David (2026-11-29, « je te suis » sur les quatre recommandations, détail en bas). Aucun code. V143 et V144 inscrits au registre ; note posée dans `ecarts-lots.md` (le lot `mathast-second-degre` attend ce chantier).
+- **Prochaine action** : lire `domain/types.ts`, `domain/periodic-families.ts`, `solve/periodic.ts`, `solve/types.ts` et les lecteurs de `PeriodicExclusion` (une trentaine de fichiers) ; écrire l'ADR de la forme commune et le **montrer à David avant de coder** ; puis preuves rouges (L117, V138, V143, V144 dans `tests/ecarts/mathast.test.ts`), code par `mathast-expert`, revue `code-reviewer` en Opus.
+- **En attente de David** : rien pour l'instant (l'ADR lui sera soumis).
+- **Pièges en cours** : le domaine n'appelle pas le solveur (le solveur appelle déjà `computeDomain` : boucle) ; deux `mergePeriodicFamilies` (`solve/periodic.ts` en valeurs approchées, `domain/periodic-families.ts` en fractions exactes) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; sondes par `runInput` dans un test vitest (l'Atelier a besoin des runes), jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
 - **Worktree / branche** : `../ubumaths-wt-familles-periodiques` · `feat/familles-periodiques`.
 
 ## Pourquoi
@@ -46,7 +46,7 @@ réunion, exacte), plutôt qu'élargir le domaine seul.
 Les deux réponses fausses du solveur ont la même cause que les refus du domaine. Elles ne sont
 pas encore au registre (à inscrire selon la réponse à la question 3).
 
-## Phase 0 — comportements proposés (en attente de validation)
+## Phase 0 — comportements validés par David le 2026-11-29
 
 **Nominal**
 
@@ -80,3 +80,12 @@ pas encore au registre (à inscrire selon la réponse à la question 3).
 2. Le point isolé à côté d'une famille entre-t-il dans ce chantier ?
 3. Les deux réponses fausses du solveur : dans ce chantier, et inscrites au registre ?
 4. `tan x + √x` (famille à côté d'un intervalle) : laissé refusé, hors chantier ?
+
+**Réponses (recommandations suivies par David, 2026-11-29)**
+
+1. Les valeurs interdites s'écrivent comme le solveur écrit les solutions de
+   « dénominateur = 0 » : même écriture dans `.domaine` et `.résoudre`.
+2. Le point isolé à côté d'une famille entre dans le chantier.
+3. Les deux réponses fausses du solveur entrent dans le chantier ; inscrites au registre :
+   V143 (`(x − 1) cos x = 0`), V144 (`sin 2x / sin x = 0`).
+4. `tan x + √x` reste refusé, hors chantier.
