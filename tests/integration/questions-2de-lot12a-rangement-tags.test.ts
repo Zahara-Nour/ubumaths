@@ -5,7 +5,7 @@
  * Migration `20261103225125_questions_2de_lot12a_rangement_tags` : les 14 brouillons du lot 12 a
  * (inégalités, comparaisons, algèbre), créés le 2026-11-03 par scripts/create-questions.ts (sans nœud ni
  * tag), vont sur leur sous-notion et reçoivent leur point, un seul (ADR 0020) ; le point est sur ce nœud,
- * ou sur sa notion (2-275, 2-278, 2-489). Journal docs/wip/questions-2de-progress.md § 71.
+ * ou sur sa notion (2-275, 2-278, 2-489). Journal docs/archive/wip/questions-2de-progress.md § 71.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

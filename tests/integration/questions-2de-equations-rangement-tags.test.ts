@@ -5,7 +5,7 @@
  * Migration `20261027213000_questions_2de_equations_rangement_tags` : les 10 brouillons
  * « équations et inéquations du premier degré » créés le 2026-10-27 par
  * scripts/create-questions.ts (sans nœud ni tag) vont sur le nœud de leur point et reçoivent ce
- * point, un seul (ADR 0020). Décision de David (journal docs/wip/questions-2de-progress.md § 8).
+ * point, un seul (ADR 0020). Décision de David (journal docs/archive/wip/questions-2de-progress.md § 8).
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

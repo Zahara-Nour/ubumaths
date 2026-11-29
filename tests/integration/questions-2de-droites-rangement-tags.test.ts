@@ -5,7 +5,7 @@
  * Migration `20261101160100_questions_2de_droites_rangement_tags` : les 16 brouillons
  * « droites du plan » (lots 5 A et 5 B) créés le 2026-11-01 par scripts/create-questions.ts
  * (sans nœud ni tag) vont sur le nœud de leur point et reçoivent ce point, un seul (ADR 0020).
- * Phase 0 : journal docs/wip/questions-2de-progress.md § 30.
+ * Phase 0 : journal docs/archive/wip/questions-2de-progress.md § 30.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la
