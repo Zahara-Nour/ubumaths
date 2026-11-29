@@ -8,13 +8,13 @@ status: codé, PR à ouvrir
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, code écrit, revue en cours._
+_Mis à jour le 2026-11-29, revue faite, PR ouverte._
 
-- **État** : codé selon la phase 0 (David : « je te suis », Q1 écran et PDF, Q2 figures à coder
-  seulement, Q3 `etiquette=` de l'auteur l'emporte) ; tests verts ; rendu vu. · **Prochaine
-  action** : revue `code-reviewer` (Sonnet) sur le commit de code (relancer si son rapport est
-  perdu au `/clear`), corriger, puis un seul push et la PR. · **En attente de David** : rien. · **Pièges en cours** : aucun. ·
-  **Worktree / branche** : `../ubumaths-wt-etiquettes-codes` · `fix/etiquettes-codes`.
+- **État** : codé, revue faite, PR ouverte (voir `gh pr list --search head:fix/etiquettes-codes`). ·
+  **Prochaine action** : CI verte → `pnpm pr:merger`, puis verser ce journal. · **En attente de
+  David** : rien. · **Pièges en cours** : un nom n'a que huit côtés possibles ; dans un vide étroit
+  (deux segments croisés à 60°), il peut frôler un côté. · **Worktree / branche** :
+  `../ubumaths-wt-etiquettes-codes` · `fix/etiquettes-codes`.
 
 ## Phase 0 (2026-11-29)
 
@@ -61,3 +61,9 @@ noms posés par l'élève (outil Noms, `nameSpot`) partent déjà à l'opposé d
   (noms à l'extérieur), hauteur (H sous le pied), croix (O dans le coin non codé). Écart à la phase
   0 : au point où se croisent deux segments, le nom reste à la distance habituelle (le côté
   `etiquette=` ne porte pas de distance), mais dans un coin que la correction ne code pas.
+- 2026-11-29 : revue `code-reviewer` (Sonnet) : rien de bloquant. Examiné : l'arrondi aux huit côtés
+  peut coller un nom à un côté dans un vide de 60° ; choisir le côté le plus loin des bords revient
+  au même (c'est toujours le plus proche du milieu), seul un placement libre (distance et angle,
+  aussi au PDF) ferait mieux : laissé, les sommets d'un polygone ont toujours un vide de plus de
+  180°. Laissés aussi : polygone concave, deux vides de 180° à égalité (prolongement d'une hauteur),
+  cas sans figure réelle.
