@@ -124,7 +124,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
 | Bissectrices                       | 6G5   | 3         | libre                |                             |
 | Triangles                          | 6G6   | 16        | libre                |                             |
-| Symétrie axiale                    | 6G7   | 13        | prise (2026-11-29)   | `idees-6e-symetrie`         |
+| Symétrie axiale                    | 6G7   | 13        | publiée (2026-11-29) | `idees-6e-symetrie`         |
 | Espace                             | 6G8   | 4         | libre                |                             |
 | Organisation et gestion de données | 6P1   | 6         | libre                |                             |
 | Probabilités                       | 6P2   | 3         | libre                |                             |
@@ -167,7 +167,6 @@ de contenu appliquée en prod.
 
 | Modèle (id court, titre)                                       | Session                     | Depuis     | Idées laissées par d'autres sessions      |
 | -------------------------------------------------------------- | --------------------------- | ---------- | ----------------------------------------- |
-| 59694d66 Construire le symétrique d'une figure                 | `idees-6e-symetrie`         | 2026-11-29 |                                           |
 | 834c734f Résoudre une équation ax + b = cx + d                 | `idees-2de-calcul-litteral` | 2026-11-29 | v6 « résolution » en attente du correctif |
 | cd2ffd9b Probabilité de A ou B, de A et B                      | `idees-2de-probabilites`    | 2026-11-29 |                                           |
 | 247fddd1 Évènement contraire                                   | `idees-2de-probabilites`    | 2026-11-29 |                                           |

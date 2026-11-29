@@ -1,7 +1,7 @@
 """Modèles neufs de la rubrique « Symétrie axiale » de 6e (chantier idees-6e-symetrie), écrits dans
 scripts/questions/idees-6e-symetrie-neufs/.
 
-Phase 0 du 2026-11-29 (« je valide », journal docs/wip/idees-6e-symetrie-progress.md), tous au
+Phase 0 du 2026-11-29 (« je valide », journal docs/archive/wip/idees-6e-symetrie/idees-6e-symetrie-progress.md), tous au
 point 6-180, nœud « Géométrie > Symétrie axiale » :
 - N1 « Placer les symétriques de points » : case figure (`verifier: point A' = symetrie(A, axe=d)`),
   quadrillage (axe horizontal ou vertical, axe sur une diagonale, ensemble à compléter) ou papier

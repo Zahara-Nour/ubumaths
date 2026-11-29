@@ -2,16 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3389._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : migrations de rangement et de contenu jouées en prod (`db:migrate` du 2026-11-29) ; 4 brouillons
-  (62f506d2, e9b966de, e781301f, 44b44f53) sur « Symétrie axiale », 6-180 ; 59694d66 publié à 5 variations ;
-  aucun worktree · **Prochaine action** : lire les verdicts « À revoir » (`question_template_reviews`, `reviewed_at`
-  du lot) et corriger ; puis `publier-lot.ts --dir scripts/questions/idees-6e-symetrie-neufs` en simulation, David
-  `--publier` ; enfin rubrique « publiée » dans le tableau, réservation de 59694d66 levée, journal versé ·
-  **En attente de David** : relecture dans `/dev/modeles?point=6-180` (4 brouillons + variations 4 et 5 de
-  59694d66) · **Pièges en cours** : équerre dans une spec = `droite(A ; A + (−uy ; ux))` ; réponses d'un associer =
-  positions affichées · **Worktree / branche** : aucun (à créer pour des corrections).
+- **État** : rubrique publiée : 4 modèles neufs publiés (62f506d2, e9b966de, e781301f, 44b44f53), 59694d66 à 5
+  variations ; journal archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree /
+  branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -120,3 +115,5 @@ Niveaux dans le nœud (relevés en prod) : 6e déjà aux niveaux 1, 1, 3 → N1 
   variations 0 à 2 et 13 specs identiques en tête ; rollback comparé par script).
 - 2026-11-29 : #3389 mergée ; seules en attente (`migration list --linked`) ; `db:migrate` ; vérifié au MCP : 4
   brouillons sur « Symétrie axiale » avec 6-180, 59694d66 publié à 5 variations. En attente de la relecture de David.
+- 2026-11-29 : relecture validée par David (aucun « À revoir » en base) ; `publier-lot.ts` simulé puis lancé par
+  David : 4 modèles publiés, vérifié au MCP. Rubrique « publiée », réservation de 59694d66 levée, journal archivé.

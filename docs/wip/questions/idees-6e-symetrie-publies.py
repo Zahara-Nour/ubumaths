@@ -2,7 +2,7 @@
 figure » (6-180), exporté de prod dans scripts/questions/idees-6e-symetrie-publies/ (chantier
 idees-6e-symetrie).
 
-Phase 0 du 2026-11-29 (« je valide », journal docs/wip/idees-6e-symetrie-progress.md), fiche F1 :
+Phase 0 du 2026-11-29 (« je valide », journal docs/archive/wip/idees-6e-symetrie/idees-6e-symetrie-progress.md), fiche F1 :
 - (d) papier uni, axe oblique, perpendiculaires à d par A, B, C tracées en pointillés : on reporte
   les distances au compas. `symetrique A ; B ; C par d` : seuls les côtés du triangle sont à
   transformer, pas les perpendiculaires d'aide ;
