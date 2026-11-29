@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3376 et la publication des 8 neufs par David._
+_Mis à jour le 2026-11-29, PR du correctif d'affichage ouverte (branche `fix/corrige-resolution-lignes`)._
 
-- **État** : rubrique publiée. 8 neufs `published` (relus en base), rangés et tagués ; 35 variations ajoutées aux 12 publiés ; garde des niveaux verte. Relecture validée par David (« je valide la relecture », aucun verdict en base). Réservations levées sauf 834c734f.
-- **Prochaine action** : PR à part (nouveau worktree) : affichage ligne par ligne de la case « résolution » dans le corrigé (`blankViews` de `expected-result.ts` passe toute la valeur à `neutralizeStudentLatex`, qui retire `\\` hors matrice ; découper par `parseResolutionAnswer`, neutraliser chaque ligne), `code-reviewer` + `security-auditor`, test de rendu. Puis rajouter 834c734f v6 (`docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`) par migration de contenu, lever la réservation, verser le journal.
-- **En attente de David** : rien.
+- **État** : rubrique publiée (8 neufs + 35 variations, relecture validée). Correctif du corrigé de la case « résolution » (lignes l'une sous l'autre, chacune neutralisée et groupée) en PR : `code-reviewer` sans finding, `security-auditor` : 1 bloquant (`[999em]` en tête de ligne) corrigé et revérifié.
+- **Prochaine action** : PR mergée → nouveau worktree : rajouter 834c734f v6 (`docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`) dans `scripts/questions/idees-2de-calcul-litteral-publies/834c734f.json` + migration de contenu (le test de corpus la tient déjà, essai fait) ; voir le corrigé à l'écran ; lever la réservation 834c734f ; verser le journal.
+- **En attente de David** : rien (plafond cumulé ~97em accepté et figé, voir la section du 2026-11-29 « correctif »).
 - **Pièges en cours** : scripts sur `.env` (PROD) ; `--dir` en chemin ABSOLU du worktree pour tout `--publier` lancé par David ; dépôt principal : `git commit -- <mes fichiers>`, pull bloqué par d'autres → `git merge --ff-only origin/main` ; `db push` « inserted before » → `--dry-run --include-all` d'abord.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-idees-2de-calcul-litteral-resolution` · `fix/corrige-resolution-lignes`.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -133,3 +133,19 @@ degré`, `"point": null` (forme acceptée par `lireRangement`).
   puis v6 rajoutée.
 - Migration de contenu régénérée : `20261129151928_…_publies_contenu.sql` (35 variations, 834c734f +3) ;
   rouge sans son corps (5), verte avec ; test de sécurité vert (54).
+
+### Correctif : corrigé de la case « résolution » ligne par ligne (2026-11-29)
+
+- `resolutionStudentLatex` (`expected-result.ts`) : lignes découpées par `parseResolutionAnswer`,
+  chacune neutralisée, `&` échappés, mise dans un groupe `{…}`, rendu `\begin{array}{l}…\end{array}` ;
+  bornes sur la réponse entière, > 20 lignes → texte inerte (comme `parametricStudentLatex`).
+- Test de corpus `student-answer-safety.render.test.ts` : réponses des specs d'une case résolution lues
+  ligne par ligne. Essai avec v6 remise dans `834c734f.json` : test d'origine rouge (les 6 réponses de
+  #3376), test adapté vert ; fichier restauré d'une copie.
+- Tests `expected-result-resolution.test.ts` (11) : rouge sans le branchement dans `blankViews`.
+- `code-reviewer` : aucun finding bloquant ni à corriger (`detail.answer` garde la valeur entière).
+- `security-auditor` (Opus) : **bloquant** : `[999em]` en tête de ligne, collé au `\\` posé par le code,
+  devenait l'espacement du tableau (1 000em, ou ligne remontée par-dessus la page du professeur) →
+  chaque ligne groupée, test `< 50em` (rouge avant : 1001em). **Moyen** : hauteurs cumulées (20 lignes
+  profondes ≈ 97em, contre 34em pour une réponse ordinaire), sans blocage de page → accepté, écrit en
+  commentaire et figé par un test (`< 120em`). Faible : constante renommée `MULTILINE_INERT_PREVIEW`.
