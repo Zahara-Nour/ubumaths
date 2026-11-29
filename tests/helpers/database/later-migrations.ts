@@ -46,8 +46,12 @@ export const QUESTIONS_CM1_LOT8B =
 /** Notion « Géométrie > Agrandissement et réduction », chantier idees-3e-thales. */
 export const NOTION_AGRANDISSEMENT =
 	'supabase/migrations/20261127110709_notion_agrandissement_et_reduction.sql';
+/** Points 2-497 à 2-500, automatismes de probabilités de 2de, chantier idees-2de-probabilites. */
+export const POINTS_2DE_PROBABILITES =
+	'supabase/migrations/20261129104855_idees_2de_probabilites_points_automatismes.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	POINTS_2DE_PROBABILITES,
 	NOTION_AGRANDISSEMENT,
 	QUESTIONS_CM1_LOT8B,
 	QUESTIONS_TSPE_APPRO15,
