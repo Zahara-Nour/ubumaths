@@ -1,20 +1,19 @@
 ---
 title: Lot codes-symetrique — coder la construction d'un symétrique (n° 94)
 date: 2026-11-29
-status: outil 94 codé, revue puis PR
+status: clos le 2026-11-29, outil 94 livré (#3427), journal versé
 ---
 
 # Lot `codes-symetrique`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 94 codé._
+_Mis à jour le 2026-11-29, après #3427 : lot clos, journal versé._
 
-- **État** : outil 94 codé, revu, corrigé, tests et typecheck verts ; PR ouverte. · **Prochaine
-  action** : `pnpm pr:merger` puis ligne 94 au § 4 « Livré » d'`outils-manquants.md` et lot clos
-  (§ 4 de la skill `prendre-outil`). · **En attente de David** : rien. · **Pièges en cours** :
-  aucun. · **Worktree / branche** : `../ubumaths-wt-outil-codes-symetrique`,
-  `feat/outil-codes-symetrique`.
+- **État** : clos ; outil 94 livré (#3427), au § 4 « Livré » d'`outils-manquants.md` ; le durable est
+  dans `docs/systeme/questions.md` et `docs/systeme/ubumark.md` (`codes symetrique`). · **Prochaine
+  action** : aucune. · **En attente de David** : rien. · **Worktree / branche** : aucun (retirés par
+  `pr:merger`).
 
 ## Outil n° 94 — phase 0 (2026-11-29)
 
@@ -91,3 +90,5 @@ par d`, `symétrique` admis, 1 à 3 points, refusé mêlé à d'autres faits ou 
   touchable, pied hors du trait), une droite seulement ; sommet tracé au pied : refusé (caché par le
   pied) ; rangs de lecture à voix haute sans les pieds cachés ; test du trait sur l'axe renommé (ses
   bouts ne sont pas des sommets). `check:incremental` 0 erreur, `types:cliquet` tenu.
+- 2026-11-29 : deux fusions d'`origin/main` (conflits de doc et de catalogue avec #3426, #3429,
+  #3430, les deux côtés gardés) ; #3427 mergée. Lot clos, journal versé.
