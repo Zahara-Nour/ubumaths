@@ -5,6 +5,7 @@ couvre:
   - src/lib/validation/series.ts
   - src/lib/srs/generator.ts
   - src/lib/utils/answer-validator.ts
+  - src/lib/utils/text-answer.ts
   - src/lib/utils/grade-badge.ts
   - src/lib/utils/grades.ts
   - src/lib/types/grades.ts
