@@ -35,6 +35,14 @@
  * bouts de ses côtés : `droit(x;y;x1;y1;x2;y2)`, `arc(x;y;x1;y1;x2;y2;n)`. Les
  * coordonnées sont celles des sommets de la figure (l'écran les écrit telles quelles).
  *
+ * Outil n° 94 (chantier `outil-codes-symetrique`, phase 0 validée le 2026-11-29) : `codes
+ * symetrique A ; B par d`, la construction du symétrique donnée sur la figure (A', [AA']).
+ * [AA'] se code en deux moitiés (`CodesSide.half`), séparées par son pied sur l'axe, un sommet
+ * sans nom (`footName`) ; l'axe y ajoute deux bouts de côté (`CodesSide.axis`) qui ne portent
+ * aucun trait, pour les quatre coins droits du pied. L'élève code le carré dans un de ces coins
+ * et le même nombre de traits sur les deux moitiés ; deux paires à la même distance de l'axe
+ * codées pareil : juste (Q2).
+ *
  * Pur : les traits de la figure (`FigureShapes.segments`) sont donnés par l'appelant.
  *
  * @module questions/construction/codes
@@ -43,7 +51,7 @@
 import { z } from 'zod';
 import { codesText, type CodesCheck } from '#lib/ubumark/types/construction.ts';
 import type { ConstructionVerdict, Position } from './judge';
-import type { FigureShapes } from './symmetry';
+import type { FigureLine, FigureShapes } from './symmetry';
 
 // ============================================================================
 // Types
@@ -60,6 +68,10 @@ export interface CodesSide {
 	ends: [string, string];
 	a: Position;
 	b: Position;
+	/** Outil n° 94 : une moitié de [PP'] (P : le point de la symétrie) */
+	half?: string;
+	/** Outil n° 94 : un bout de l'axe au pied de [PP'] (des coins, jamais de trait) */
+	axis?: boolean;
 }
 
 /** Un côté vu depuis un sommet : son autre bout (nom de l'auteur, position) */
@@ -149,13 +161,17 @@ export const codesUnequalOnFigureFeedback = (s: string, t: string) =>
 	`Sur la figure, [${s}] et [${t}] n’ont pas la même longueur.`;
 /** « en B » pour un angle dit par son sommet, « AHB » pour un angle à trois lettres */
 const angleWords = (angle: string) =>
-	(angle.match(/[A-Z]/g)?.length ?? 0) === 3 ? angle : `en ${angle}`;
+	angle.startsWith('au pied')
+		? angle
+		: (angle.match(/[A-Z]/g)?.length ?? 0) === 3
+			? angle
+			: `en ${angle}`;
 export const codesNotRightOnFigureFeedback = (v: string) =>
 	`Sur la figure, l’angle ${angleWords(v)} n’est pas droit.`;
 export const codesWrongRightFeedback = (v: string) =>
 	`L’angle ${angleWords(v)} n’est pas droit : retire son code.`;
 export const codesWrongEqualFeedback = (s: string, t: string) =>
-	`[${s}] et [${t}] n’ont pas la même longueur : ne les code pas de la même façon.`;
+	codesWrongEqualSidesFeedback(`[${s}]`, `[${t}]`);
 export const codesMissingEqualFeedback = (s: string, t: string) =>
 	`[${s}] et [${t}] ont la même longueur : code-les de la même façon.`;
 export const codesMissingEqualAloneFeedback = (s: string) =>
@@ -172,6 +188,17 @@ export const codesMissingEqualAnglesFeedback = (v: string, w: string) =>
 export const codesSquaresNotArcsFeedback = (v: string, w: string) =>
 	`Les angles ${angleWords(v)} et ${angleWords(w)} ont la même mesure : code-les du même nombre de petits arcs.`;
 
+/**
+ * Deux côtés de même code inégaux, chacun dit par ses mots (`[AB]`, `la moitié de [AA']`,
+ * outil n° 94)
+ */
+export const codesWrongEqualSidesFeedback = (s: string, t: string) =>
+	`${s.charAt(0).toUpperCase()}${s.slice(1)} et ${t} n’ont pas la même longueur : ne les code pas de la même façon.`;
+export const codesMissingHalvesFeedback = (p: string) =>
+	`Les deux moitiés de [${p}${p}'] ont la même longueur : code-les de la même façon.`;
+export const codesMissingFootRightFeedback = (p: string) =>
+	`[${p}${p}'] coupe l’axe à angle droit : code cet angle droit.`;
+
 /** Erreur de l'AUTEUR, levée sous le nom de la classe du juge par l'appelant */
 export class CodesAuthorError extends Error {}
 
@@ -186,14 +213,60 @@ export function isCodesCheck(check: { kind: string }): check is CodesCheck {
 const sideKey = (p: string, q: string) => [p, q].sort().join('|');
 const distance = (p: Position, q: Position) => Math.hypot(p.x - q.x, p.y - q.y);
 
-/** Les côtés tracés de la figure (segments et côtés des polygones), une fois chacun */
-export function codesSides(shapes: FigureShapes | undefined): CodesSide[] {
+/** Outil n° 94 : le nom (caché) du pied de [PP'] sur l'axe ; il ne s'écrit jamais à l'élève */
+export const footName = (point: string) => `⊥${point}`;
+/** Le point P dont ce sommet est le pied de [PP'] ; null sinon */
+export function footOf(vertex: string): string | null {
+	return /^⊥[A-Z]$/.test(vertex) ? vertex.slice(1) : null;
+}
+
+/** Le pied de la perpendiculaire à l'axe passant par p */
+function footOn(axis: FigureLine, p: Position): Position {
+	const u = { x: axis.b.x - axis.a.x, y: axis.b.y - axis.a.y };
+	const t = ((p.x - axis.a.x) * u.x + (p.y - axis.a.y) * u.y) / (u.x * u.x + u.y * u.y);
+	return { x: axis.a.x + t * u.x, y: axis.a.y + t * u.y };
+}
+
+/**
+ * Les côtés tracés de la figure (segments et côtés des polygones), une fois chacun. Avec une
+ * symétrie à coder (outil n° 94), [PP'] est remplacé par ses deux moitiés, et l'axe donne au
+ * pied deux bouts de côté
+ */
+export function codesSides(
+	shapes: FigureShapes | undefined,
+	check?: Pick<CodesCheck, 'symmetric'> | null
+): CodesSide[] {
 	const sides = new Map<string, CodesSide>();
 	for (const segment of shapes?.segments ?? []) {
 		const [p, q] = segment.ends;
 		if (!p || !q || p === q) continue;
 		const key = sideKey(p, q);
 		if (!sides.has(key)) sides.set(key, { ends: [p, q], a: segment.a, b: segment.b });
+	}
+	const symmetric = check?.symmetric;
+	const axis = symmetric ? shapes?.lines.get(symmetric.by) : undefined;
+	if (!symmetric || !axis || distance(axis.a, axis.b) === 0) return [...sides.values()];
+	const along = {
+		x: (axis.b.x - axis.a.x) / distance(axis.a, axis.b),
+		y: (axis.b.y - axis.a.y) / distance(axis.a, axis.b)
+	};
+	for (const point of symmetric.points) {
+		const image = `${point}'`;
+		const whole = sides.get(sideKey(point, image));
+		if (!whole) continue;
+		const [from, to] = whole.ends[0] === point ? [whole.a, whole.b] : [whole.b, whole.a];
+		const at = footOn(axis, from);
+		// Un point sur l'axe : pas de pied (la garde de l'auteur le refuse)
+		if (distance(at, from) <= SAME_VERTEX) continue;
+		const foot = footName(point);
+		sides.delete(sideKey(point, image));
+		sides.set(sideKey(point, foot), { ends: [point, foot], a: from, b: at, half: point });
+		sides.set(sideKey(foot, image), { ends: [foot, image], a: at, b: to, half: point });
+		for (const sign of [1, -1]) {
+			const end = `${foot}${sign > 0 ? '+' : '-'}`;
+			const b = { x: at.x + sign * along.x, y: at.y + sign * along.y };
+			sides.set(sideKey(foot, end), { ends: [foot, end], a: at, b, axis: true });
+		}
 	}
 	return [...sides.values()];
 }
@@ -203,7 +276,8 @@ export function codesVertices(sides: readonly CodesSide[]): CodesVertex[] {
 	const vertices = new Map<string, Position>();
 	for (const side of sides) {
 		vertices.set(side.ends[0], side.a);
-		vertices.set(side.ends[1], side.b);
+		// Le bout d'un morceau d'axe (outil n° 94) n'est pas un sommet
+		if (!side.axis) vertices.set(side.ends[1], side.b);
 	}
 	return [...vertices.entries()]
 		.map(([name, at]) => ({ name, at }))
@@ -491,7 +565,8 @@ function sideAt(
  * tracé, chaque angle droit un coin de deux côtés ; les faits sont vrais sur le dessin
  */
 export function assertCodes(check: CodesCheck, shapes: FigureShapes | undefined): void {
-	const sides = codesSides(shapes);
+	if (check.symmetric) assertSymmetryCodes(check, check.symmetric, shapes);
+	const sides = codesSides(shapes, check);
 	const vertices = codesVertices(sides);
 	const name = codesText(check);
 	if (sides.length === 0) {
@@ -606,6 +681,53 @@ export function assertCodes(check: CodesCheck, shapes: FigureShapes | undefined)
 	}
 }
 
+/** Écart admis entre A' et le symétrique de A (unités de la figure) */
+const SAME_IMAGE = 1e-6;
+
+/**
+ * Garde de l'auteur de l'outil n° 94 : l'axe tracé, chaque [PP'] tracé, P hors de l'axe et P'
+ * son symétrique
+ */
+function assertSymmetryCodes(
+	check: CodesCheck,
+	symmetric: NonNullable<CodesCheck['symmetric']>,
+	shapes: FigureShapes | undefined
+): void {
+	const name = codesText(check);
+	const axis = shapes?.lines.get(symmetric.by);
+	if (!axis || distance(axis.a, axis.b) === 0) {
+		throw new CodesAuthorError(
+			`${name} : l’axe ${symmetric.by} n’est pas une droite de la figure (écrire par exemple « ${symmetric.by} = droite(P, Q) »)`
+		);
+	}
+	if (!axis.visible) {
+		throw new CodesAuthorError(`${name} : l’axe ${symmetric.by} doit être tracé (visible)`);
+	}
+	const plain = codesSides(shapes);
+	for (const point of symmetric.points) {
+		const image = `${point}'`;
+		const whole = plain.find((side) => sideKey(...side.ends) === sideKey(point, image));
+		if (!whole) {
+			throw new CodesAuthorError(
+				`${name} : [${point}${image}] n’est pas tracé (écrire « segment(${point}, ${image}) », en pointillés au besoin)`
+			);
+		}
+		const [from, to] = whole.ends[0] === point ? [whole.a, whole.b] : [whole.b, whole.a];
+		const at = footOn(axis, from);
+		if (distance(at, from) <= SAME_VERTEX) {
+			throw new CodesAuthorError(
+				`${name} : ${point} est sur l’axe ${symmetric.by} ; il est son propre symétrique, il n’y a rien à coder`
+			);
+		}
+		const expected = { x: 2 * at.x - from.x, y: 2 * at.y - from.y };
+		if (distance(expected, to) > SAME_IMAGE * Math.max(1, distance(from, at))) {
+			throw new CodesAuthorError(
+				`${name} : ${image} n’est pas le symétrique de ${point} par rapport à ${symmetric.by}`
+			);
+		}
+	}
+}
+
 /** Un angle à trois lettres d'un sommet, pour l'exemple du message à l'auteur */
 function exampleAngle(corners: readonly CodesCorner[], vertex: string): string {
 	const corner = corners.find((c) => c.vertex === vertex);
@@ -645,7 +767,7 @@ export function judgeCodes(
 	if (answer.trim() === '') return { status: 'empty' };
 	const placed = parseCodesAnswer(answer);
 	if (!placed) return { status: 'incorrect' };
-	const sides = codesSides(shapes);
+	const sides = codesSides(shapes, check);
 	const vertices = codesVertices(sides);
 	const letters = new Set(vertices.map((v) => v.name));
 
@@ -675,6 +797,9 @@ export function judgeCodes(
 	const vertexOf = new Map([...letterOf.entries()].map(([vertex, letter]) => [letter, vertex]));
 	const authorSides = new Set(sides.map((side) => sideKey(...side.ends)));
 	const lettered = (side: CodesSide) => side.ends.map((end) => letterOf.get(end) ?? end).join('');
+	/** Un côté dans un message : `[AB]`, ou la moitié de [AA'] (outil n° 94) */
+	const sideWords = (side: CodesSide) =>
+		side.half ? `la moitié de [${side.half}${side.half}']` : `[${lettered(side)}]`;
 	// Les côtés de l'élève sont ceux de l'énoncé : les sommets se suivent autour de la figure
 	// (le contour de chaque polygone, tourné ou retourné : les diagonales tracées relient
 	// sinon tous les sommets entre eux, revue de l'outil n° 86)
@@ -704,7 +829,12 @@ export function judgeCodes(
 	const cornerOfAngle = (angle: string) =>
 		cornerNamed(corners, at, angle, (letter) => vertexOf.get(letter));
 	const angleAtLetter = (angle: string) => cornerOfAngle(angle)?.degrees ?? null;
-	const words = (corner: CodesCorner) => cornerWords(corner, (n) => letterOf.get(n) ?? n);
+	const words = (corner: CodesCorner) => {
+		const point = footOf(corner.vertex);
+		return point
+			? `au pied de [${point}${point}']`
+			: cornerWords(corner, (n) => letterOf.get(n) ?? n);
+	};
 
 	// Les faits, vrais sur le dessin avec les noms de l'élève (garantis sans l'outil noms)
 	for (const group of check.equal) {
@@ -745,8 +875,11 @@ export function judgeCodes(
 	for (const p of placed) {
 		if (p.kind === 'trait') {
 			const side = sideAt(vertices, sides, p);
-			// Côté codé deux fois : réponse forgée (l'écran remplace le code)
-			if (!side || ticksOf.has(sideKey(...side.ends))) return { status: 'incorrect' };
+			// Côté codé deux fois, ou un trait sur l'axe (outil n° 94) : réponse forgée (l'écran
+			// remplace le code, et ne touche pas l'axe)
+			if (!side || side.axis || ticksOf.has(sideKey(...side.ends))) {
+				return { status: 'incorrect' };
+			}
 			ticksOf.set(sideKey(...side.ends), p.count);
 		} else if (p.kind === 'droit' || p.kind === 'arc') {
 			const corner = placedCorner(corners, p);
@@ -776,7 +909,7 @@ export function judgeCodes(
 		if (differs > 0) {
 			return {
 				status: 'incorrect',
-				feedback: codesWrongEqualFeedback(lettered(same[0]), lettered(same[differs]))
+				feedback: codesWrongEqualSidesFeedback(sideWords(same[0]), sideWords(same[differs]))
 			};
 		}
 	}
@@ -831,6 +964,19 @@ export function judgeCodes(
 			return { status: 'incorrect', feedback: codesMissingRightFeedback(letter) };
 		}
 	}
+	// Outil n° 94 : pour chaque [PP'], ses deux moitiés du même code, puis le carré au pied
+	for (const point of check.symmetric?.points ?? []) {
+		const counts = sides
+			.filter((side) => side.half === point)
+			.map((side) => ticksOf.get(sideKey(...side.ends)));
+		if (counts.length !== 2 || counts[0] === undefined || counts[0] !== counts[1]) {
+			return { status: 'incorrect', feedback: codesMissingHalvesFeedback(point) };
+		}
+		const foot = footName(point);
+		if (![...rightCorners.values()].some((corner) => corner.vertex === foot)) {
+			return { status: 'incorrect', feedback: codesMissingFootRightFeedback(point) };
+		}
+	}
 	return { status: 'correct' };
 }
 
@@ -841,7 +987,7 @@ export function judgeCodes(
  */
 export function codesSolution(check: CodesCheck, shapes: FigureShapes | undefined): PlacedCode[] {
 	const tools = shapes?.tools ?? ['codes'];
-	const sides = codesSides(shapes);
+	const sides = codesSides(shapes, check);
 	const vertices = codesVertices(sides);
 	const at = new Map(vertices.map((v) => [v.name, v.at]));
 	const corners = codesCorners(sides);
@@ -875,5 +1021,14 @@ export function codesSolution(check: CodesCheck, shapes: FigureShapes | undefine
 		const corner = cornerNamed(corners, at, angle);
 		if (corner) placed.push({ kind: 'droit', ...cornerPlacement(corner) });
 	}
+	// Outil n° 94 : 1, 2, 3 traits sur les moitiés de chaque [PP'], le carré dans un coin du pied
+	check.symmetric?.points.forEach((point, index) => {
+		const count = (Math.min(index, 2) + 1) as 1 | 2 | 3;
+		for (const side of sides.filter((s) => s.half === point)) {
+			placed.push({ kind: 'trait', x1: side.a.x, y1: side.a.y, x2: side.b.x, y2: side.b.y, count });
+		}
+		const corner = corners.find((c) => c.vertex === footName(point));
+		if (corner) placed.push({ kind: 'droit', ...cornerPlacement(corner) });
+	});
 	return placed;
 }

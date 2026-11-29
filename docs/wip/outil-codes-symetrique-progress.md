@@ -1,20 +1,22 @@
 ---
 title: Lot codes-symetrique — coder la construction d'un symétrique (n° 94)
 date: 2026-11-29
-status: phase 0 de l'outil 94 posée, en attente de David
+status: outil 94 codé, revue puis PR
 ---
 
 # Lot `codes-symetrique`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 posée._
+_Mis à jour le 2026-11-29, outil 94 codé._
 
-- **État** : phase 0 de l'outil 94 écrite ci-dessous, rien de codé. · **Prochaine action** :
-  réponse de David à Q1-Q3, puis tests rouges dans `src/lib/questions/construction/codes.ts`. ·
-  **En attente de David** : Q1, Q2, Q3. · **Pièges en cours** : `verifier: codes` refuse
-  aujourd'hui les noms à prime (A') et ne voit pas une droite (l'axe) comme un côté. ·
-  **Worktree / branche** : `../ubumaths-wt-outil-codes-symetrique`, `feat/outil-codes-symetrique`.
+- **État** : outil 94 codé, testé (serveur 1 353, navigateur 14, catalogue 472), rendu vu, commité
+  sur la branche ; typecheck et revue `code-reviewer` (Opus) lancés le 2026-11-29 au soir, résultats
+  non lus. · **Prochaine action** : `pnpm check:incremental` (0 erreur ?), `pnpm types:cliquet`,
+  relancer la revue `code-reviewer` Opus si son rapport est perdu, corriger, `merge origin/main`,
+  PR, `pnpm pr:merger`. · **En attente de David** : rien. · **Pièges en cours** : le chantier
+  `etiquettes-codes` (autre session) touchera sans doute `FigureCodesView.svelte`. · **Worktree /
+  branche** : `../ubumaths-wt-outil-codes-symetrique`, `feat/outil-codes-symetrique`.
 
 ## Outil n° 94 — phase 0 (2026-11-29)
 
@@ -69,3 +71,19 @@ que A' est bien le symétrique de A (sinon : erreur de l'auteur), et refuse un p
   figure), comme pour les côtés d'aujourd'hui. Proposé : oui.
 - **Q3 — Mêler les codes d'une symétrie aux autres faits** (`codes symetrique A par d ; AB = AC`) :
   proposé : non pour cette PR, la ligne `codes symetrique …` est seule.
+
+## Historique
+
+- 2026-11-29 : lot réservé par `pnpm outils lancer` ; phase 0 de l'outil 94 écrite.
+- 2026-11-29 : David : « je te suis » (Q1 figure donnée, l'élève code seulement ; Q2 deux paires à
+  la même distance codées pareil : juste ; Q3 ligne `codes symetrique …` seule).
+- 2026-11-29 : outil 94 codé. `CodesCheck.symmetric` lu par `readCodes` (`codes symetrique A ; B
+par d`, `symétrique` admis, 1 à 3 points, refusé mêlé à d'autres faits ou avec l'outil noms) ;
+  `codesSides(shapes, check)` coupe [AA'] en deux moitiés (`half`) au pied caché `⊥A` et ajoute deux
+  bouts d'axe (`axis`, sans trait) : les coins du pied viennent de `codesCorners` sans changement ;
+  garde de l'auteur (axe tracé, [AA'] tracé, A hors de l'axe, A' symétrique) ; jugement : codes faux
+  d'abord (message « La moitié de [AA'] et la moitié de [BB'] … »), puis moitiés, puis carré au pied ;
+  correction 1, 2, 3 traits et un carré. Écran : moitiés et coins du pied dits à voix haute
+  (« Moitié de [AA'] du côté de A », « Angle 1 au pied de [AA'] sur l'axe »). Rendu vu (captures du
+  navigateur des tests) : traits et carrés posés, puis la correction en vert au verso. Exemple
+  ajouté au catalogue des blocs ; docs `questions.md` et `ubumark.md`.
