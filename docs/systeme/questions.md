@@ -1088,7 +1088,8 @@ disque(O, rayon=3 cm)` (rayon comme un cercle de centre donné : `rayon=… cm`,
    morceaux d'un seul tenant des autres cases ; chaque toucher change la couleur de sa zone (retoucher
    décolore), sur un mur il ne fait rien. Juste : la zone coloriée est la région, une bande de 1,5 mm autour
    de son bord et les murs ignorés. Messages, dans l'ordre : « Trace d'abord le bord de la région. » (zone
-   ouverte, qui touche le bord de la fenêtre, coloriée sur la région), ceux du juge des cercles, « Colorie la
+   ouverte, qui touche le bord de la fenêtre, coloriée sur la région, sans aucun cercle tracé : un cercle
+   faux qui sort de la fenêtre a le message du juge des cercles), ceux du juge des cercles, « Colorie la
    région demandée. », « Tu as colorié (aussi) l'extérieur du disque. », « Tu as colorié (aussi) le petit
    disque : colorie seulement entre les deux cercles. », « Tu as colorié (aussi) au-delà des côtés de
    ABCD. », « Il en manque une partie : colorie toute la région. ». Garde de l'auteur (`assertRegion`) : celle

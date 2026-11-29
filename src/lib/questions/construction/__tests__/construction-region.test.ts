@@ -262,6 +262,19 @@ describe('colorier : messages, dans l’ordre', () => {
 		});
 	});
 
+	it('cercle faux qui sort de la fenêtre, intérieur colorié : le message du cercle, pas « trace le bord »', () => {
+		// Rayon et diamètre confondus : rayon 6, le cercle sort de la fenêtre, la zone coloriée est ouverte
+		expect(judge(DISC, [cercle(O, { x: 11, y: 5 }), colorier(5, 5)])).toEqual({
+			status: 'incorrect',
+			feedback: goodCenterThroughFeedback('O', 'A')
+		});
+		// Mauvais centre près du bord : le cercle sort aussi
+		expect(judge(DISC, [cercle({ x: 9, y: 5 }, { x: 9, y: 0.5 }), colorier(9, 5)])).toEqual({
+			status: 'incorrect',
+			feedback: wrongCenterFeedback('O')
+		});
+	});
+
 	it('le cercle sans rien colorier', () => {
 		expect(judge(DISC, [cercle(O, A)])).toEqual({
 			status: 'incorrect',

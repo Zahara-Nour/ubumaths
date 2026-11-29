@@ -19,7 +19,7 @@
  * Juste : la zone coloriée à la fin est la région attendue, à une bande de ~1,5 mm près
  * autour de son bord (et sans compter les murs). Messages, dans l'ordre :
  *
- * 1. une zone ouverte coloriée qui déborde sur la région → « Trace d'abord le bord… » ;
+ * 1. une zone ouverte coloriée qui déborde sur la région, sans aucun cercle tracé → « Trace d'abord le bord… » ;
  * 2. le cercle (et le petit cercle d'une couronne) : les messages du juge des cercles ;
  * 3. rien de colorié → « Colorie la région demandée. » ;
  * 4. colorié hors de la région : seulement dehors → l'extérieur du disque, le petit disque,
@@ -436,7 +436,10 @@ export function judgeRegion(
 		count[place]++;
 		if (place === 'inside' && grid.open[id]) count.open = true;
 	}
-	if (count.open) return { status: 'incorrect', feedback: OPEN_REGION_FEEDBACK };
+	// Zone ouverte : « trace le bord » seulement sans aucun cercle ; un cercle tracé mais faux (trop
+	// grand, mal centré, qui sort de la fenêtre) ouvre la zone aussi, son message dit mieux l'erreur
+	const circleDrawn = drawn.some((o) => o.kind === 'cercle');
+	if (count.open && !circleDrawn) return { status: 'incorrect', feedback: OPEN_REGION_FEEDBACK };
 	const circles = judgeCircles(regionCircles(check), expected, points, shapes, drawn);
 	if (circles.status !== 'correct') return circles;
 	if (colored.size === 0) return { status: 'incorrect', feedback: COLOR_REGION_FEEDBACK };

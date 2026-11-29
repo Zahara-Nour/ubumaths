@@ -2,22 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, tout le code écrit et testé, PR pas encore ouverte._
+_Mis à jour le 2026-11-29, revue faite, PR en cours d'ouverture._
 
-- **État** : `merge origin/main` fait (conflits avec `compas-arcs` résolus). Écrits : la couronne (`sauf disque(…)`,
-  `hole`, `REGION_HOLE_NAME`, `regionCircles`), `colorier(x;y)` (`answer.ts`), `construction/region.ts` (grille,
-  zones, `judgeRegion`, `assertRegion`, `coloredRuns`, `regionSolution`), les branchements (`judge.ts`,
-  `positions-setup.ts`, `drawing.ts`, `instruments.ts`, `composite.ts`, `instance-generator.ts`), l'écran
-  (`FigureACompleterView.svelte` : outil Colorier, consigne, zone coloriée, correction hachurée), la doc
-  (`questions.md`, `ubumark.md`). Tests : `construction-region.test.ts` (41), rendu (4), `check-template-figure`
-  (2) verts ; rendu vu par capture (disque juste, couronne dans l'enclos, correction hachurée).
-- **Prochaine action** : corriger les 2 tests de `construction-parser.test.ts` (« outil inconnu », « vérification
-  inconnue » : la liste des outils et des vérifications du message gagne `colorier`), puis `check:incremental`
-  (verrou pris par une autre session à 11 h), `types:cliquet`, revue `code-reviewer` (Opus : correction des
-  réponses), un seul push, PR, `pr:merger`.
-- **En attente de David** : rien (Q3 tranchée le 2026-11-29 : `polygone(…)` seul, pas de `rectangle(…)`).
-- **Pièges** : les zones se calculent sur les traits de la FIN (un cercle tracé après coup coupe la zone
-  coloriée) ; le cercle entier doit tenir dans la fenêtre, même dans un enclos.
+- **État** : code, tests et doc finis ; `origin/main` fusionné (outil n° 83 `segment_somme` gardé à côté) ;
+  revue `code-reviewer` (Opus) faite, finding n° 1 corrigé (« Trace d'abord le bord » seulement sans cercle).
+- **Prochaine action** : PR ouverte → `pr:merger`, puis clôture (outil n° 82 dans `outils-manquants.md`).
+- **Suites possibles (mineures, revue)** : plafond de 20 objets atteint en silence après beaucoup de touchers
+  (retirer le toucher qui s'annule) ; grille recalculée à chaque toucher à l'écran (cache des murs) ; test de
+  rendu qui ne vérifie pas la position de la zone coloriée.
+- **En attente de David** : rien.
+- **Pièges** : les zones se calculent sur les traits de la FIN ; le cercle entier doit tenir dans la fenêtre.
 - **Worktree / branche** : `../ubumaths-wt-outil-colorier-region`, `feat/outil-colorier-region`.
 
 ## Phase 0 (2026-11-29)
@@ -42,3 +36,4 @@ polygone) : `polygone(…)` seul, sur ma recommandation, « je te suis » (2026-
 - 2026-11-29 : lot déjà réservé (542f0780ea) ; phase 0 posée, « je te suis ».
 - 2026-11-29 : types et parseur écrits (WIP) ; David demande la couronne aussi.
 - 2026-11-29 : couronne, juge, écran, tests et doc écrits ; reste 2 tests du parseur, la revue et la PR.
+- 2026-11-29 : tests du parseur corrigés, fusion de `origin/main`, revue Opus : message « trace le bord » réservé à l'élève sans cercle (un cercle faux qui sort de la fenêtre a le message du juge des cercles).
