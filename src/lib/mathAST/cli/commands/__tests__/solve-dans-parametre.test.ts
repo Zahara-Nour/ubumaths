@@ -86,3 +86,18 @@ describe('.solve dans un intervalle mal écrit : le refus cite la ligne tapée',
 		);
 	});
 });
+
+// Revue de la PR (2026-11-29) : le refus visait aussi la virgule SUIVIE d'une
+// espace, qui sépare. `dans [0, 2π]` répondait sur `main` : il doit répondre encore
+describe('.solve dans un intervalle : une virgule suivie d’une espace sépare, elle est lue', () => {
+	it.each([
+		['sin(x)=0 dans [0, 2\\pi]', 'S=\\left\\{0\\,;\\,\\pi\\,;\\,2\\pi\\right\\}'],
+		['x^2=2 dans [0, 2]', 'S=\\left\\{\\sqrt{2}\\right\\}'],
+		['x^2=4 dans {1, 2}', 'S=\\left\\{2\\right\\}'],
+		['x^2=2 dans [0 , 1.5]', 'S=\\left\\{\\sqrt{2}\\right\\}']
+	])('%s', (line, answer) => {
+		const result = solved(line);
+		expect(result.success).toBe(true);
+		expect(flat(result.answer)).toBe(answer);
+	});
+});

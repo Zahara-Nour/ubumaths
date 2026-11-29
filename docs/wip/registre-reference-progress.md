@@ -6,20 +6,16 @@ status: PR 2c mergée (#2501), .intégrer à préparer
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, frontière de la virgule écrite, revue en cours, PR pas encore ouverte._
+_Mis à jour le 2026-11-29, frontière de la virgule écrite et relue, PR à ouvrir._
 
 - **État** : #3350 mergée. Faits : 0, 1, 1 bis, 2a, 2b, 2c. Frontière point / virgule (ADR 0046)
   CODÉE et commitée sur la branche, poussée sans PR : porte `cli/core/door.ts`,
   `WebReplEngine.executeTyped`, registre en langue interne (§ PR frontière de la virgule —
   écriture, en fin de journal). 45 029 tests verts, `check:incremental` 0 erreur, cliquet et lint
   rapide tenus, `docs:check-a-jour` vert.
-- **Prochaine action** : (1) la revue `code-reviewer` (opus) a été lancée en tâche de fond le
-  2026-11-29 ; si son rapport est perdu (session vidée), la RELANCER sur
-  `git diff origin/main...HEAD -- src` avec les 5 points du journal (appelants d'`execute` à
-  virgule, consommateurs de `solve-latex.ts`, `writeTyped`, `readTyped`, refus de `dans [-3,3]`) ;
-  (2) corriger ses findings, noter la revue ici ; (3) `git merge origin/main`, push, ouvrir la PR,
-  `pnpm pr:merger <n>` ; (4) après merge : ce bloc, puis `.intégrer` (réponses Q-a à Q-e,
-  § Réponses de David).
+- **Prochaine action** : revue `code-reviewer` (opus) FAITE et corrigée (§ Revue de la PR, en fin
+  de journal). Reste : (1) `git merge origin/main`, push, ouvrir la PR, `pnpm pr:merger <n>` ;
+  (2) après merge : ce bloc, puis `.intégrer` (réponses Q-a à Q-e, § Réponses de David).
 - **En attente de David** : rien de bloquant. Lui ont été dites, sans réponse demandée : les 4
   limites de la PR (texte de `.stats` / `.linreg` encore à la virgule dans le registre ; quatre
   appels de traduction dans `calcul.ts` ; `°` et `π` lus dans `execute` ; pas de vérification à
@@ -1055,3 +1051,24 @@ Branche `refactor/registre-reference-frontiere-virgule`. V141 et V142 inscrits a
   3. `°` et `π` restent lus par `readTypedLine`, à l'intérieur d'`execute` (inchangé).
   4. Pas de vérification à l'écran : aucun `.svelte` touché, les réponses de l'Atelier sont
      celles de `runInput`, couvertes par ses tests.
+
+## PR frontière de la virgule — revue (2026-11-29)
+
+`code-reviewer` (opus) sur `git diff origin/main...HEAD -- src`, 5 points sondés par exécution
+(54 lignes de l'Atelier derrière un espion d'`execute`, 44 lignes par `executeTyped` comparées à
+`main`).
+
+- **Corrigé — refus de `dans` trop large** : `/\d\s*,\s*\d/` attrapait la virgule suivie d'une
+  espace, qui sépare. `.résoudre sin(x)=0 dans [0, 2π]`, `dans [0, 2]`, `dans {1, 2}`,
+  `dans [0 , 1,5]` étaient refusés dans l'Atelier alors que `main` y répondait. Règle ramenée à
+  `/\d,\d/` (celle de la virgule décimale de la porte) ; 4 cas ajoutés à
+  `solve-dans-parametre.test.ts`, vérifiés rouges avant. `[-3,3]` et `[0,1]` restent refusés.
+- **Écarté — « la porte ne reconnaît pas `.ajustement` / `.statistiques` »** : le registre ne
+  connaît pas ces noms (`Commande inconnue : .ajustement`), ils sont du catalogue de l'Atelier,
+  qui les résout avant d'appeler. À revoir seulement si `pnpm math` (étape 4) doit les accepter.
+- **Noté, pas une régression** : `writeTyped` peut mêler « , » et « ; » dans un texte comme
+  `a = 1, b = -1.5, c = 0.5` (`SEPARATOR_AFTER_DECIMAL`) ; l'Atelier faisait déjà pareil.
+- **Rien trouvé** : aucune virgule décimale passée à `execute` par l'Atelier ; aucun consommateur
+  de `solve-latex.ts` n'affiche un point ; `writeTyped` traduit tous les champs de texte ;
+  `readTyped` sans faux refus ; `formatInterval` n'écrit jamais de virgule entre chiffres.
+- **Mesures après correction** : `mathAST/cli` + `atelier` 9 054 verts ; `check:incremental` 0 erreur.

@@ -1282,9 +1282,10 @@ export class SolveCommand extends BaseCommand {
 		const text = asked;
 		const typed = asked.trim();
 		// Langue interne (ADR 0046) : le point est décimal et « ; » sépare les bornes.
-		// Une virgule entre deux chiffres n'est ni l'un ni l'autre — le parseur des
-		// ensembles d'élève, plus bas, la lirait à la française
-		if (/\d\s*,\s*\d/.test(text)) {
+		// Une virgule COLLÉE entre deux chiffres n'est ni l'un ni l'autre — le parseur
+		// des ensembles d'élève, plus bas, la lirait à la française. Suivie d'une
+		// espace (`[0, 2]`), elle sépare : même règle que la virgule décimale de la porte
+		if (/\d,\d/.test(text)) {
 			return {
 				ok: false,
 				message: `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${typed} ».`
