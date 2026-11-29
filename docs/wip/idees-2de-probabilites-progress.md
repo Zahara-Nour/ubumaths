@@ -2,13 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3388 (N3) et la création de N1, N2 en prod._
+_Mis à jour le 2026-11-29, PR de rangement et de contenu ouverte._
 
-- **État** : #3385 (lot) et #3388 (F2, F3 devenus le modèle neuf **N3**, Q4 voie d) mergées. N1 (`1b8ae7a8`) et N2 (`6ddd7dfc`) créés en brouillon en prod par David ; leurs ids sont écrits dans le dépôt principal, **pas encore commités**. N3 pas encore en base. Réservation de e73b947f levée.
-- **Prochaine action** : David relance `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-probabilites-neufs --publier` (crée N3 ; N1 et N2 déjà en base) → worktree neuf : commiter les trois ids, rangement (N1 2-499, N2 2-390, N3 2-500, 247fddd1 niveau 2 + 2-498) et contenu (cd2ffd9b, 247fddd1) par `migration-rangement.ts` et `migration-contenu.ts`, `security-auditor`.
-- **En attente de David** : la commande ci-dessus, pour N3.
-- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). Dans `{{eval}}`, `i` est l'unité imaginaire : ne jamais nommer une variable `i`. Pas de longue chaîne de `{{if}}` dans une réponse attendue (plafond d'imbrication de `student-answer-safety`) : la calculer dans une variable. Les ids de N1 et N2 ne vivent que dans le dépôt principal : ne pas les perdre.
-- **Worktree / branche** : aucun.
+- **État** : N1 (`1b8ae7a8`), N2 (`6ddd7dfc`), N3 (`52796a6c`) en brouillon en prod, ids commités. PR de rangement (N1 2-499, N2 2-390, N3 2-500, 247fddd1 niveau 2 + 2-498) et de contenu (cd2ffd9b +3 variations, 247fddd1 +1) ouverte ; tests d'intégration verts, rouges sans les migrations.
+- **Prochaine action** : merge → `migration list --linked` (aucune autre en attente) → `db:migrate` → garde des niveaux → relecture dans `/dev/modeles` (brouillons par `?point=2-499`, `2-390`, `2-500` ; publiés cd2ffd9b et 247fddd1 par une série de relecture) → `publier-lot.ts` en simulation, David lance `--publier`.
+- **En attente de David** : rien avant la relecture.
+- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Dans `{{eval}}`, `i` est l'unité imaginaire. Pas de longue chaîne de `{{if}}` dans une réponse attendue : la calculer dans une variable.
+- **Worktree / branche** : `ubumaths-wt-idees-2de-probabilites-rangement` · `feat/idees-2de-probabilites-rangement`.
+
+## PR de rangement et de contenu (2026-11-29)
+
+- `migration-rangement.ts --dir …-neufs --dir …-publies --nom idees-2de-probabilites` : 3 rangés, 247fddd1 niveaux {4} → {4, 2} et tag + 2-498, cd2ffd9b ignoré (déjà rangé).
+- `migration-contenu.ts --dir …-publies` : 247fddd1 variation 6, cd2ffd9b variations 5 à 7, specs.
+- Question d'accès : personne ne gagne ni ne perd d'accès (aucune policy) ; les brouillons rangés restent invisibles des élèves.
+- Garde des niveaux (prod, avant migration) : ✅. `security-auditor` : aucun finding bloquant (aucun droit touché, anciennes variations et specs identiques et à leur place, gardes conformes à la prod).
 
 ## Gros lot (2026-11-29)
 
