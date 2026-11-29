@@ -27,7 +27,8 @@ import {
 	variable as varNode,
 	sqrt as sqrtNode,
 	power,
-	greaterThanOrEqual
+	greaterThanOrEqual,
+	notEquals
 } from '../../factory';
 import { isMultiplication, isNumber, isOpposite, isSuperscript, isVariable } from '../../guards';
 import { substitute } from '../../eval/substitute';
@@ -165,25 +166,46 @@ function letterMonomial(node: MathNode): LetterMonomial | null {
  * (avec Δ ⩾ 0, a = 0, b = 1, c = −1 vérifiait 4a²bc ⩾ 0 sans que √(bc)
  * existe). `null` hors de ce cas : une lettre seule (√a), une somme
  * (√(b² − 4c)) — le filet de `splitsLetterRoots` garde la suite.
+ *
+ * Coefficient NÉGATIF (V94, x² + a = 0 : Δ = −4a) : le signe moins reste sous
+ * la racine avec les lettres impaires, √(−4a) = 2√(−a), même pour une lettre
+ * seule — la forme canonique écrivait √(−4a)/2. Sans lettre impaire (V95,
+ * Δ = −4a²), Δ ⩾ 0 seulement quand Δ = 0 : `radicand` est `null`, seule la
+ * racine double des lettres « qui s'annulent » existe.
  */
 function unsplitDiscriminantRoot(
 	discriminant: MathNode
-): { outside: MathNode; radicand: MathNode; vanishing: readonly string[] } | null {
+): { outside: MathNode; radicand: MathNode | null; vanishing: readonly string[] } | null {
 	const monomial = letterMonomial(discriminant);
-	if (monomial === null) return null;
+	if (monomial === null || monomial.coefficient.n === 0n) return null;
 	const constantsValue = monomial.constants.reduce(
 		(product, constant) => product * (computeNumericValue(constant) ?? Number.NaN),
 		1
 	);
-	if (!isRationalPositive(monomial.coefficient) || !(constantsValue > 0)) return null;
+	if (!(constantsValue > 0)) return null;
+	const negative = !isRationalPositive(monomial.coefficient);
 	const oddLetters = [...monomial.letters]
 		.filter(([, exponent]) => exponent % 2 === 1)
 		.map(([name]) => name)
 		.sort();
 	const hasSquares = [...monomial.letters].some(([, exponent]) => exponent >= 2);
-	if (oddLetters.length === 0 || (oddLetters.length === 1 && !hasSquares)) return null;
-	// Hors de la racine : √(c · constantes · Π v^{2⌊e/2⌋}), positifs et carrés seulement
-	let outsideSquare: MathNode = rationalToNode(monomial.coefficient);
+	if (!negative && (oddLetters.length === 0 || (oddLetters.length === 1 && !hasSquares))) {
+		return null;
+	}
+	// Les lettres sorties en entier (puissance paire) : nulles, elles annulent Δ
+	// sans que le radicand soit positif (V124)
+	const vanishing = [...monomial.letters]
+		.filter(([, exponent]) => exponent % 2 === 0)
+		.map(([name]) => name)
+		.sort();
+	if (oddLetters.length === 0) {
+		// Négatif sans lettre impaire (−4a²) : Δ < 0 sauf quand une lettre est nulle
+		return vanishing.length === 0 ? null : { outside: number('0'), radicand: null, vanishing };
+	}
+	// Hors de la racine : √(|c| · constantes · Π v^{2⌊e/2⌋}), positifs et carrés seulement
+	let outsideSquare: MathNode = rationalToNode(
+		negative ? negRational(monomial.coefficient) : monomial.coefficient
+	);
 	for (const constant of monomial.constants) {
 		outsideSquare = implicitMultiply(outsideSquare, constant);
 	}
@@ -193,15 +215,10 @@ function unsplitDiscriminantRoot(
 			outsideSquare = implicitMultiply(outsideSquare, power(varNode(name), number(String(even))));
 		}
 	}
-	const radicand = oddLetters
+	const letters = oddLetters
 		.map((name): MathNode => varNode(name))
 		.reduce((product, letter) => implicitMultiply(product, letter));
-	// Les lettres sorties en entier (puissance paire) : nulles, elles annulent Δ
-	// sans que le radicand soit positif (V124)
-	const vanishing = [...monomial.letters]
-		.filter(([, exponent]) => exponent % 2 === 0)
-		.map(([name]) => name)
-		.sort();
+	const radicand = negative ? opposite(letters) : letters;
 	return { outside: canonicalForm(sqrtNode(outsideSquare)), radicand, vanishing };
 }
 
@@ -219,6 +236,36 @@ function splitsLetterRoots(node: MathNode): boolean {
 			getVariables(candidate.args[0]).size > 0
 	);
 	return letterRoots.length >= 2;
+}
+
+/**
+ * La racine double −b/(2a) quand une lettre « qui s'annule » (sortie en entier
+ * de la racine de Δ) est nulle, avec la condition `lettres = 0` ; `null` sans
+ * telle lettre. Une lettre qui est aussi dans le coefficient de x² ne compte
+ * pas : nulle, elle ne laisse plus une équation du second degré (`a²x² − bc = 0`).
+ */
+function vanishingDoubleRoot(
+	negB: MathNode,
+	twoA: MathNode,
+	vanishing: readonly string[],
+	leadingLetters: ReadonlySet<string>
+): Solution | null {
+	const letters = vanishing.filter((name) => !leadingLetters.has(name));
+	if (letters.length === 0) return null;
+	const rawDoubleRoot = fraction(negB, twoA);
+	// Une seule lettre : la racine s'écrit pour sa valeur 0 (`−a` → 0)
+	const value = canonicalForm(
+		letters.length === 1 ? substitute(rawDoubleRoot, { [letters[0]]: number('0') }) : rawDoubleRoot
+	);
+	const product = letters
+		.map((name): MathNode => varNode(name))
+		.reduce((all, letter) => implicitMultiply(all, letter));
+	return {
+		value,
+		exact: true,
+		approximate: computeNumericValue(value) ?? undefined,
+		condition: equals(product, number('0'))
+	};
 }
 
 /** Un rationnel en arbre, sans nombre négatif littéral : `−3/4` → opposite(3/4). */
@@ -372,10 +419,14 @@ export const quadraticSolver: EquationSolver = {
 			discriminantValue === null && parameters.size > 0
 				? unsplitDiscriminantRoot(discriminantSimplified)
 				: null;
-		const conditionSubject = unsplit === null ? discriminantSimplified : unsplit.radicand;
+		const conditionSubject =
+			unsplit === null ? discriminantSimplified : (unsplit.radicand ?? discriminantSimplified);
+		// Un coefficient de x² littéral doit être non nul : a = 0 dans ax² − 1 = 0
+		// divise par zéro (L71, la condition était a ⩾ 0, attendu a > 0)
+		const leadingNonZero = getVariables(a).size > 0 ? [notEquals(a, number('0'))] : [];
 		const condition =
 			discriminantValue === null && !isDiscriminantZero && parameters.size > 0
-				? parameterCondition([greaterThanOrEqual(conditionSubject, number('0'))])
+				? parameterCondition([greaterThanOrEqual(conditionSubject, number('0')), ...leadingNonZero])
 				: null;
 		if (condition?.kind === 'never') {
 			return {
@@ -432,6 +483,22 @@ export const quadraticSolver: EquationSolver = {
 			};
 		}
 
+		// Δ négatif sauf quand une lettre est nulle (V95, x² + a² = 0 : Δ = −4a²) :
+		// pas deux racines distinctes, seulement la racine double de ce cas — la
+		// condition « 0 ⩽ a ⩽ 0 » portait deux racines √(−4a²)/2
+		const leadingLetters = getVariables(a);
+		if (unsplit !== null && unsplit.radicand === null) {
+			const doubleRoot = vanishingDoubleRoot(negB, twoA, unsplit.vanishing, leadingLetters);
+			return {
+				variable,
+				status: doubleRoot === null ? 'no-real-solution' : 'unique',
+				solutions: doubleRoot === null ? [] : [doubleRoot],
+				equationType: 'quadratic',
+				strategy: 'algebraic',
+				steps: recorder.getStepsFiltered(options.verbosity)
+			};
+		}
+
 		// Two distinct solutions: x = (-b +/- sqrt(Delta)) / (2a)
 		const sqrtDiscriminant = sqrtNode(discriminantSimplified);
 
@@ -441,10 +508,11 @@ export const quadraticSolver: EquationSolver = {
 		// Filet (revue) : un discriminant que `unsplitDiscriminantRoot` ne lit pas
 		// garde sa racine entière plutôt que d'être découpé sur ses lettres
 		const rootForm =
-			unsplit ??
-			(parameters.size > 0 && splitsLetterRoots(canonicalForm(x1))
-				? { outside: number('1'), radicand: discriminantSimplified, vanishing: [] }
-				: null);
+			unsplit !== null && unsplit.radicand !== null
+				? { outside: unsplit.outside, radicand: unsplit.radicand }
+				: parameters.size > 0 && splitsLetterRoots(canonicalForm(x1))
+					? { outside: number('1'), radicand: discriminantSimplified }
+					: null;
 		const x1Simplified =
 			rootForm === null
 				? canonicalForm(x1)
@@ -511,28 +579,11 @@ export const quadraticSolver: EquationSolver = {
 		// V124 : une lettre sortie de la racine (√(a²bc) = |a|√(bc)) annule Δ quand
 		// elle est nulle, même si la racine écrite n'existe pas (bc < 0). La racine
 		// double −b/(2a) de ce cas est annoncée à part, avec sa condition.
-		// Une lettre qui est aussi dans le coefficient de x² ne compte pas : nulle,
-		// elle ne laisse plus une équation du second degré (`a²x² − bc = 0`).
-		const leadingLetters = getVariables(a);
-		const vanishingLetters = (unsplit?.vanishing ?? []).filter((name) => !leadingLetters.has(name));
-		if (vanishingLetters.length > 0 && condition?.kind === 'when') {
-			const rawDoubleRoot = fraction(negB, twoA);
-			// Une seule lettre : la racine s'écrit pour sa valeur 0 (`−a` → 0)
-			const doubleRoot = canonicalForm(
-				vanishingLetters.length === 1
-					? substitute(rawDoubleRoot, { [vanishingLetters[0]]: number('0') })
-					: rawDoubleRoot
-			);
-			const vanishing = vanishingLetters
-				.map((name): MathNode => varNode(name))
-				.reduce((product, letter) => implicitMultiply(product, letter));
-			solutions.push({
-				value: doubleRoot,
-				exact: true,
-				approximate: computeNumericValue(doubleRoot) ?? undefined,
-				condition: equals(vanishing, number('0'))
-			});
-		}
+		const doubleRoot =
+			condition?.kind === 'when'
+				? vanishingDoubleRoot(negB, twoA, unsplit?.vanishing ?? [], leadingLetters)
+				: null;
+		if (doubleRoot !== null) solutions.push(doubleRoot);
 
 		return {
 			variable,

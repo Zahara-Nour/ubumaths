@@ -79,7 +79,7 @@ import {
 } from './rational';
 import { simplifyRadical, integerNthRoot } from './radical';
 import { preprocess, expandTrigDefinitions, expandCommensurableArcs } from './rules/index.js';
-import { denormalize } from './denormalize';
+import { denormalize, denormalizeMonomial } from './denormalize';
 import { tryUnivariateGcd, dividePolynomials } from './univariate-gcd';
 import { evaluateNodeToApproximatedNumber, exactBinomial, exactFactorial } from '../eval/evaluate';
 import { parse as parseUnit } from '../units/parser';
@@ -4525,10 +4525,26 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 							return resultForm;
 						}
 
+						// L120 : deux lettres au moins restent ENSEMBLE sous la racine —
+						// √(4ab) = 2√(ab), jamais 2√a√b, qui n'existe pas pour a = b = −1
+						// (√(ab) seule n'est déjà pas découpée, B6). Les autres facteurs
+						// (π, unités, puissances fractionnaires) sortent comme avant.
+						const letterGroup = remainingFactors.filter(
+							(f) => f.exponent.d === 1n && (f.base.type === 'variable' || f.base.type === 'greek')
+						);
+						const groupedLetters = letterGroup.length >= 2;
+						const ungrouped = groupedLetters
+							? remainingFactors.filter((f) => !letterGroup.includes(f))
+							: remainingFactors;
+						const hasUngroupedMonomial = ungrouped.length > 0;
+
 						// Build √(remaining)
 						let remainingForm: NormalForm;
 
-						if (hasRemainingCoeff && !hasRemainingMonomial) {
+						if (!hasRemainingCoeff && !hasUngroupedMonomial) {
+							// Tout le reste est dans le groupe de lettres, multiplié plus bas
+							remainingForm = ONE_NORMAL_FORM;
+						} else if (hasRemainingCoeff && !hasUngroupedMonomial) {
 							// Only numeric remaining: √(radicand)
 							const denRadicalCoeff =
 								denSimplified.radicand !== 1n
@@ -4549,9 +4565,9 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 								monomial: EMPTY_MONOMIAL
 							};
 							remainingForm = normalFormFromPolynomial(polynomialFromTerm(radicalTerm));
-						} else if (!hasRemainingCoeff && hasRemainingMonomial) {
+						} else if (!hasRemainingCoeff && hasUngroupedMonomial) {
 							// Only symbolic remaining: monomial^{1/2}
-							const sortedRemaining = sortSymbolicFactors(remainingFactors);
+							const sortedRemaining = sortSymbolicFactors(ungrouped);
 							// Convert each factor: x^n → x^{n/2}
 							const halfPowFactors = sortedRemaining.map((f) =>
 								symbolicFactor(f.base, { n: f.exponent.n, d: f.exponent.d * 2n })
@@ -4576,7 +4592,7 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 								algebraicFromRadical({ radicand: numSimplified.radicand, index: 2n }),
 								denRadicalCoeff2 ?? ALGEBRAIC_ONE
 							);
-							const sortedRemaining = sortSymbolicFactors(remainingFactors);
+							const sortedRemaining = sortSymbolicFactors(ungrouped);
 							const halfPowFactors = sortedRemaining.map((f) =>
 								symbolicFactor(f.base, { n: f.exponent.n, d: f.exponent.d * 2n })
 							);
@@ -4595,7 +4611,8 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 						let finalExtracted: NormalForm;
 						if (hasOddExtractedExponent && sortedExtracted.length > 0) {
 							// Check if all extracted variables with odd exponents appear in remaining
-							const remainingBases = new Set(remainingFactors.map((f) => f.base));
+							// Une lettre du groupe ne dit pas son signe : √(x³y) = |x|√(xy)
+							const remainingBases = new Set(ungrouped.map((f) => f.base));
 							const needsAbs = sortedExtracted.some(
 								(f) => f.exponent.n % 2n === 1n && !remainingBases.has(f.base)
 							);
@@ -4626,7 +4643,12 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 						} else {
 							finalExtracted = extractedForm;
 						}
-						const result = mulNormalForms(finalExtracted, remainingForm);
+						const groupNode = groupedLetters
+							? denormalizeMonomial(sortSymbolicFactors(letterGroup))
+							: null;
+						const groupForm =
+							groupNode === null ? ONE_NORMAL_FORM : normalizeSqrt(func('sqrt', [groupNode]), ctx);
+						const result = mulNormalForms(mulNormalForms(finalExtracted, remainingForm), groupForm);
 						recordNormalizationStep(ctx, 'sqrt-extract-perfect-square', node, result, 'summarized');
 						return result;
 					}

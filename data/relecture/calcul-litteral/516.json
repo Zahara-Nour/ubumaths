@@ -278,7 +278,7 @@
 				"answers": ["(y+a)*7"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			},
 			{
@@ -309,7 +309,7 @@
 				"answers": ["(y+6)*7"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			}
 		]

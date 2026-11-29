@@ -605,7 +605,8 @@ domain)`** : `cos u ≠ 0` ou `sin u ≠ 0` (familles π/2 + kπ, kπ, que `cond
   `cos u` ou `sin u` seul (`computeDomain(1/(sin x cos x))` rend kπ, pas kπ/2) ; un point sur
   une borne ne se reconnaît, à 1e-9 près, que sur une borne écrite avec π (une borne décimale
   `1.5707963267` laisse π/2 dedans). Ces fonctions servent à l'atelier pour garder le domaine
-  de toutes ses lignes (`atelier/domain-guard.ts`, `atelier/hypotheses.ts`).
+  de toutes ses lignes, et au registre pour lire `avec` / `dans`
+  (`pedagogical-simplify/under-condition.ts`, `mathAST/hypotheses/`, `atelier/domain-guard.ts`).
 - `options.order` : `'canonical'` (défaut, l'étape 8) ou `'kept'` — les
   termes de **chaque** somme gardent l'ordre écrit, parenthèses comprises
   (`3+2x`, `3(1+x)`), les termes semblables regroupés à la place du premier

@@ -5,6 +5,7 @@
  */
 
 import type { MathNode } from '../../types';
+import type { UnderCondition } from '../../pedagogical-simplify/under-condition';
 
 // =============================================================================
 // Execution Results
@@ -41,6 +42,21 @@ export interface ReplExecutionResult {
 	 * (`x+1` recopiée) seront tranchées par les PR suivantes du lot 2.
 	 */
 	readonly answer?: string;
+
+	/**
+	 * Une phrase pour l'élève, À CÔTÉ de la réponse (étape H de
+	 * `registre-reference`) : l'hypothèse `avec` / `dans` ne suffit pas (« x > -1
+	 * ne garantit pas x ≠ 0 : la ligne garde l'écriture. »), ne sert pas, ou
+	 * manque (« On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » »).
+	 */
+	readonly note?: string;
+
+	/**
+	 * La simplification qui CHANGERAIT le domaine, à côté de `answer` qui le
+	 * garde (`x/x` : `1`, pour x ≠ 0). Absente quand l'hypothèse de la ligne l'a
+	 * permise : elle est alors la réponse.
+	 */
+	readonly underCondition?: UnderCondition;
 
 	/**
 	 * L'**écriture décimale** de la réponse d'un calcul, rendue À CÔTÉ de

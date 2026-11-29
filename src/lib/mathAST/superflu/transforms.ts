@@ -27,7 +27,9 @@ import {
 	isZero,
 	isNegative,
 	absRational,
-	negRational
+	negRational,
+	mulRational,
+	gcd
 } from '../normal/rational';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 
@@ -115,6 +117,28 @@ function isOneNode(node: MathNode): boolean {
 }
 
 /**
+ * Valeur d'un produit de nombres (`5 \\times 180` → 900), ou `null` : `extractCoefficient`
+ * n'en lit que le premier facteur, et `\\frac{5\\times180}{6}` passerait pour irréductible
+ */
+function numericProductValue(node: MathNode): Rational | null {
+	if (node.type !== 'multiplication') return null;
+	const left = extractRational(node.left) ?? numericProductValue(node.left);
+	const right = extractRational(node.right) ?? numericProductValue(node.right);
+	return left !== null && right !== null ? mulRational(left, right) : null;
+}
+
+/**
+ * Quotient de deux entiers positifs déjà irréductible, dénominateur différent de 1 (3 et 2) :
+ * la fraction n'a rien à réduire. Un signe au numérateur ou au dénominateur (`\\frac{-3}{4}`)
+ * garde son jugement d'avant ; `\\frac{-3\\sqrt{2}}{2}` arrive ici déjà écrite
+ * `-\\frac{3\\sqrt{2}}{2}` (notation des monômes, `cosmetic-transforms.ts`).
+ */
+function isIrreducibleQuotient(num: Rational, den: Rational): boolean {
+	if (!isInteger(num) || !isInteger(den) || num.n <= 0n || den.n <= 1n) return false;
+	return gcd(num.n, den.n) === 1n;
+}
+
+/**
  * Reduce fractions to lowest terms.
  * Handles numeric fractions (including decimals) and monomial fractions.
  *
@@ -139,6 +163,8 @@ export function reduceFractionsAST(ast: MathNode): MathNode {
 		const denR = extractRational(node.denominator);
 
 		if (numR !== null && denR !== null && !isZero(denR)) {
+			// Rien à réduire (3/2, −3/2) : la fraction reste telle qu'écrite (outil n° 95)
+			if (isIrreducibleQuotient(numR, denR)) return node;
 			// rational() inside divRational already reduces by gcd, so we get the
 			// exact reduced form directly.
 			return rationalToNode(divRational(numR, denR));
@@ -149,6 +175,16 @@ export function reduceFractionsAST(ast: MathNode): MathNode {
 		const denCoef = extractCoefficient(node.denominator);
 
 		if (numCoef !== null && denCoef !== null && !isZero(denCoef)) {
+			// Rien à réduire ((−3√2)/2, (3 × √2)/2) : la fraction n'est pas récrite, sinon
+			// la moindre différence d'écriture passerait pour une fraction à simplifier
+			// Le signe d'un numérateur littéral (`\\frac{-3\\times\\sqrt{2}}{2}`) ne compte pas :
+			// la notation des monômes ne le sort pas d'un produit explicite. Un numérateur
+			// nombre seul (`\\frac{-5}{2\\sqrt{x}}`) garde son jugement d'avant.
+			const numValue = numericProductValue(node.numerator) ?? numCoef;
+			const numForCheck = isPureNumber(node.numerator) ? numValue : absRational(numValue);
+			if (isIrreducibleQuotient(numForCheck, numericProductValue(node.denominator) ?? denCoef)) {
+				return node;
+			}
 			const reduced = divRational(numCoef, denCoef);
 			const numVarPart = extractVariablePart(node.numerator);
 			const denVarPart = extractVariablePart(node.denominator);
@@ -408,6 +444,13 @@ function endsWithDigit(node: MathNode): boolean {
 	}
 }
 
+/** Le facteur s'écrit-il en commençant par une fraction ? `\\frac{3}{2}`, `\\frac{1}{2}x` oui */
+function startsWithFraction(node: MathNode): boolean {
+	if (node.type === 'division') return node.displayStyle === 'fraction';
+	if (node.type === 'multiplication') return startsWithFraction(node.left);
+	return false;
+}
+
 /** Sans signe, deux chiffres se toucheraient : `3\\times2^n` se lirait `32^n` */
 export function digitsWouldTouch(left: MathNode, right: MathNode): boolean {
 	return endsWithDigit(left) && startsWithDigit(right);
@@ -434,7 +477,52 @@ export function removeMultOperatorAST(ast: MathNode): MathNode {
 		// Deux chiffres se toucheraient : le × est nécessaire
 		if (digitsWouldTouch(node.left, node.right)) return node;
 
+		// Devant une fraction, le × reste (outil n° 95) : sans lui, `3\\frac{1}{2}` se lirait
+		// comme le nombre mixte 3 ½, et `\\sqrt{2}\\frac{3}{2}` ne s'écrit pas
+		if (startsWithFraction(node.right)) return node;
+
 		// Convert to implicit
 		return multiply(node.left, node.right, 'implicit');
+	});
+}
+
+/**
+ * Le facteur contient-il une lettre, une constante ou une fonction (`x`, `\\pi`, `\\sqrt{2}`) ?
+ * `10 \\times 9`, `(5+3)` non : un calcul entre nombres n'a pas de nombre à « mettre devant »
+ */
+function hasLetterOrRoot(node: MathNode): boolean {
+	let found = false;
+	mapNode(node, (child) => {
+		if (
+			child.type === 'variable' ||
+			child.type === 'greek' ||
+			child.type === 'constant' ||
+			child.type === 'function'
+		) {
+			found = true;
+		}
+		return child;
+	});
+	return found;
+}
+
+/**
+ * Le nombre s'écrit devant (outil n° 95) : `x \\times 2` → `2x`, `\\sqrt{2} \\times 3` →
+ * `3\\sqrt{2}`, `(\\pi-1) \\times 0{,}5` → `0{,}5(\\pi-1)`. Retirer le × seul n'y suffit pas
+ * (`(\\pi-1)0{,}5` ne se lit pas) : la contrainte `numberFirst` le dit à l'élève. Un produit
+ * de deux nombres (`2 \\times 3`) n'est pas concerné ; devant un facteur qui commence par un
+ * chiffre (`2^n \\times 3` → `3 \\times 2^n`), le × reste.
+ */
+export function numberFirstAST(ast: MathNode): MathNode {
+	return mapNode(ast, (node) => {
+		if (node.type !== 'multiplication' || node.displayStyle === 'implicit') return node;
+		if (!isPureNumber(node.right) || !hasLetterOrRoot(node.left)) return node;
+		// `2\\sqrt{3} \\times 5`, `2x \\times 3` : un calcul à faire (10√3, 6x), pas un nombre à
+		// mettre devant ; `products` le juge comme avant
+		if (node.left.type === 'multiplication' && isPureNumber(node.left.left)) return node;
+		// `\\frac{x}{2} \\times 3` → `3 \\times \\frac{x}{2}` : collé, ce serait un nombre mixte
+		const keepsCross = digitsWouldTouch(node.right, node.left) || startsWithFraction(node.left);
+		const style = keepsCross ? 'cross' : 'implicit';
+		return multiply(node.right, node.left, style);
 	});
 }

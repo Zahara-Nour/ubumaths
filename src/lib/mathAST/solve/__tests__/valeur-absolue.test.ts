@@ -134,8 +134,31 @@ describe('|u| = |v| : u = v ou u = −v', () => {
 // Hors périmètre : refus honnête, jamais une valeur fausse
 // =============================================================================
 
+// =============================================================================
+// |u| = v hors des formes affines : résolue par solve, sans rédaction (V40)
+// =============================================================================
+
+describe('|u| = v, v en x ou u non affine : u = v ou u = −v, avec v ≥ 0', () => {
+	// Ces équations répondaient « aucune solution » (V40)
+	it.each([
+		['|x|=x+1', ['-\\dfrac{1}{2}']],
+		['|x^2-1|=3', ['-2', '2']],
+		['2|x|=x+3', ['-1', '3']],
+		['|3x^2-12|=2x+4', ['-2', '\\dfrac{4}{3}', '\\dfrac{8}{3}']]
+	])('%s : S = %j', (latex, expected) => {
+		expect(solvedForms(latex)).toEqual(expected);
+	});
+
+	it('|x| = x − 1 : aucune solution, démontré (v < 0 sur la seule candidate)', () => {
+		const result = solve(relationOf('|x|=x-1'), { variable: 'x' });
+		expect(isSolverFailure(result)).toBe(false);
+		expect(result.status).toBe('no-solution');
+		expect(result.solutions).toEqual([]);
+	});
+});
+
 describe('refus honnête hors des formes affines', () => {
-	it.each(['|x^2-1|=3', '|x|=x+1', '|x|=a', '|x-a|=2', '|x|+|x-1|=3'])('%s → refusée', (latex) => {
+	it.each(['|x|=a', '|x-a|=2', '|x|+|x-1|=3'])('%s → refusée', (latex) => {
 		const result = solve(relationOf(latex), { variable: 'x' });
 		expect(isSolverFailure(result), latex).toBe(true);
 		expect(result.solutions).toEqual([]);
@@ -151,6 +174,21 @@ describe('inéquations : le signe de |u| − c se conclut une fois ses zéros tr
 		['|x|<3', (x: number) => Math.abs(x) < 3],
 		['|x-1|\\geq 2', (x: number) => Math.abs(x - 1) >= 2],
 		['|2x+1|\\leq 5', (x: number) => Math.abs(2 * x + 1) <= 5]
+	])('%s : x ∈ S ⇔ l’inéquation tient en x', (latex, holds) => {
+		const result = solveInequality(relationOf(latex), { variable: 'x' });
+		expect(result.status, latex).toBe('complete');
+		for (let x = -6; x <= 6; x += 0.25) {
+			expect(containsValue(result.solution, x), `${latex} en x = ${x}`).toBe(holds(x));
+		}
+	});
+});
+
+describe('inéquations : |u| comparée à une expression en x, découpée sur le signe de u (V40)', () => {
+	// |x| > x restait « partiel » et vide : |x| − x s'annule sur tout [0 ; +∞[
+	it.each([
+		['|x|>x', (x: number) => Math.abs(x) > x],
+		['2|x|\\leq x+3', (x: number) => 2 * Math.abs(x) <= x + 3],
+		['|x^2-4|<3x', (x: number) => Math.abs(x * x - 4) < 3 * x]
 	])('%s : x ∈ S ⇔ l’inéquation tient en x', (latex, holds) => {
 		const result = solveInequality(relationOf(latex), { variable: 'x' });
 		expect(result.status, latex).toBe('complete');

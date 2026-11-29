@@ -48,13 +48,17 @@ const sqrtOne = createRule(P.func('sqrt', [P.num(1)]), P.num(1), {
  * `√(x·x)` puis `|x|` — un faux positif, `|x|` n'étant pas la valeur, qui est
  * `x^{2/3}`. Même angle mort que dans `normal/rules/radicals.ts` et dans deux
  * endroits de `normal/normalize.ts`.
+ *
+ * Une racine ÉLEVÉE à une puissance (écrite comme sin²x) n'est pas simple
+ * non plus : `√x²·√y` devenait `√(xy)`, la puissance perdue (L70).
  */
 export function isPlainSqrt(node: MathNode): boolean {
 	return (
 		node.type === 'function' &&
 		node.name === 'sqrt' &&
 		node.args.length === 1 &&
-		node.base === undefined
+		node.base === undefined &&
+		node.power === undefined
 	);
 }
 

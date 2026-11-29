@@ -68,6 +68,7 @@
 		{ value: 'spaces', label: 'spaces' },
 		{ value: 'zeros', label: 'zeros' },
 		{ value: 'products', label: 'products' },
+		{ value: 'numberFirst', label: 'numberFirst' },
 		{ value: 'brackets', label: 'brackets' },
 		{ value: 'signs', label: 'signs' },
 		{ value: 'nullTerms', label: 'nullTerms' },

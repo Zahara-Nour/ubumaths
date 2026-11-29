@@ -105,7 +105,7 @@
 				"answers": ["y*3"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			}
 		]

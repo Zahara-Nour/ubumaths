@@ -1,6 +1,8 @@
 /**
- * Atelier — préciser le domaine : `avec CONDITION`, `dans ENSEMBLE`
- * (chantier tidy-conditions, § 3, décisions de David du 2026-10-26)
+ * Préciser le domaine : `avec CONDITION`, `dans ENSEMBLE`
+ * (chantier tidy-conditions, § 3, décisions de David du 2026-10-26 ; descendu
+ * de l'Atelier le 2026-11-29, chantier `registre-reference`, étape H : le
+ * registre des commandes lit l'hypothèse, l'Atelier appelle ce module)
  *
  * Sur une expression tapée et sur `.simplifier`, `.factoriser`, `.développer` :
  * `x/x avec x ≠ 0` → `1` ; `.simplifier ln(x) − ln(x) dans ]0;+∞[ ∩ ]-∞;5]`
@@ -16,24 +18,25 @@
  * Une réécriture qui RÉTRÉCIT le domaine (`ln(x²) → 2 ln x`) a son bouton
  * (« Simplifier pour x > 0 », § 4.2) : `avec x > 0` la fait.
  *
- * @module atelier/hypotheses
+ * @module mathAST/hypotheses
  */
 
-import type { MathNode } from '#lib/mathAST/types.ts';
-import type { Domain } from '#lib/mathAST/domain/types.ts';
+import type { MathNode } from '../types';
+import type { Domain } from '../domain/types';
 import {
 	avoidsPeriodicPoints,
 	conditionSet,
 	describeConditions,
 	isIncluded,
 	type TidyCondition
-} from '#lib/mathAST/tidy/index.ts';
-import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student-domain.ts';
-import { intersect, isEmpty } from '#lib/mathAST/domain/algebra.ts';
-import { computeDomain } from '#lib/mathAST/domain/compute.ts';
-import { formatInterval } from '#lib/mathAST/domain/format.ts';
-import { toCustom } from '#lib/mathAST/custom-generator.ts';
-import { getVariables } from '#lib/mathAST/eval/substitute.ts';
+} from '../tidy';
+import { parseStudentDomain } from '../domain/validation/parse-student-domain';
+import { intersect, isEmpty } from '../domain/algebra';
+import { computeDomain } from '../domain/compute';
+import { formatInterval } from '../domain/format';
+import { toCustom } from '../custom-generator';
+import { getVariables } from '../eval/substitute';
+import type { UnderCondition } from '../pedagogical-simplify/under-condition';
 
 // =============================================================================
 // Types
@@ -53,12 +56,29 @@ export type HypothesesReading =
 	| { readonly ok: true; readonly hypotheses: Hypotheses }
 	| { readonly ok: false; readonly message: string };
 
+/**
+ * Ce que l'hypothèse fait d'une ligne : la simplification sous condition a
+ * lieu (`applied`), ou la ligne garde l'écriture et dit pourquoi.
+ */
+export type HypothesisVerdict =
+	| { readonly kind: 'applied'; readonly under: UnderCondition }
+	/** Rien à simplifier sous condition : l'hypothèse ne sert pas */
+	| { readonly kind: 'useless'; readonly note: string }
+	/** L'expression n'existe nulle part sous l'hypothèse */
+	| { readonly kind: 'undefined'; readonly note: string }
+	/** Une condition de la simplification n'est pas garantie */
+	| { readonly kind: 'insufficient'; readonly note: string };
+
 // =============================================================================
 // Constantes
 // =============================================================================
 
-/** Le premier `avec` ou `dans`, mot entier, après l'expression. */
-const KEYWORD = /\s(avec|dans)\s/i;
+/**
+ * Le premier `avec` ou `dans`, mot entier, après l'expression ; en fin de
+ * ligne aussi (`x/x avec` : il manque la suite, on le dit — le mot était lu
+ * comme les lettres a, v, e, c).
+ */
+const KEYWORD = /\s(avec|dans)(?:\s|$)/i;
 
 /**
  * Une lettre de condition : `x`, `y`, pas les mots `et` / `ou`, ni `e`, la
@@ -169,6 +189,35 @@ export function meetsDomain(hypotheses: Hypotheses, node: MathNode): boolean {
 		if (isEmpty(intersect(assumed, computed.domain))) return false;
 	}
 	return true;
+}
+
+/**
+ * Une ligne lue sous hypothèse : la simplification sous condition a lieu si
+ * l'hypothèse garantit chacune de ses conditions ; sinon la ligne garde
+ * l'écriture, et la note dit pourquoi. `written` : l'hypothèse telle qu'écrite.
+ */
+export function hypothesisVerdict(
+	under: UnderCondition | undefined,
+	hypotheses: Hypotheses,
+	written: string
+): HypothesisVerdict {
+	if (under === undefined) {
+		return { kind: 'useless', note: `« ${written} » ne change rien ici.` };
+	}
+	if (!meetsDomain(hypotheses, under.ast)) {
+		return {
+			kind: 'undefined',
+			note: `${written} : l’expression n’est jamais définie pour ces valeurs, la ligne garde l’écriture.`
+		};
+	}
+	const missing = under.conditions.filter((c) => !guarantees(hypotheses, c));
+	if (missing.length > 0) {
+		return {
+			kind: 'insufficient',
+			note: `${written} ne garantit pas ${conditionsText(missing)} : la ligne garde l’écriture.`
+		};
+	}
+	return { kind: 'applied', under };
 }
 
 /** Les conditions écrites, reliées par « et » : `x ≠ 0 et y ≠ 0`. */

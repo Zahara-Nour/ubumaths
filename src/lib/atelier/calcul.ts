@@ -192,18 +192,16 @@ import { variationsRendering } from './variations-steps';
 import { simplifySteps } from './simplify-steps';
 import { factorSteps } from './factor-steps';
 import { writtenKeepingDomain } from '#lib/mathAST/pedagogical-simplify/keep-domain.ts';
-import { guardedAnswer, tidyFurther, type DomainFacts } from './domain-guard';
+import { guardedAnswer, literalGuarded, type DomainFacts } from './domain-guard';
 import {
-	conditionsText,
-	guarantees,
-	meetsDomain,
+	hypothesisVerdict,
 	readHypotheses,
 	simplifyFurtherNote,
 	splitHypotheses,
 	type Hypotheses,
 	type HypothesesReading,
 	type HypothesisSplit
-} from './hypotheses';
+} from '#lib/mathAST/hypotheses/index.ts';
 import type { DomainMode } from './domain-mode';
 import { expandExpression, type ExpandMode } from './expand';
 import { integrateRefusalSteps, integrateSteps } from './integrate-steps';
@@ -1925,9 +1923,7 @@ function literalKeepingDomain(
 	if (getVariables(shown).size === 0 || findNodes(shown, isUnit).length > 0) return null;
 	const written = astOf(typed, 'text');
 	if (written === null) return null;
-	const guarded = guardedAnswer(writtenKeepingDomain(written, { order: 'kept' }), shown);
-	if (guarded.alternative !== undefined) return guarded;
-	return tidyFurther(guarded.shown, { order: 'kept' });
+	return literalGuarded(written, shown);
 }
 
 /** Ce que répond `.exporter` suivi d'autre chose. */
@@ -3138,34 +3134,19 @@ function withHypotheses(
 	if (result.kind !== 'calcul' && result.kind !== 'commande') return result;
 	const echoed = { ...result, input: typed };
 	const alternative = result.alternative;
-	const facts = alternative?.domain;
-	if (alternative === undefined || facts === undefined) {
+	// Le verdict est celui du moteur (`mathAST/hypotheses`), le même que le registre
+	const verdict = hypothesisVerdict(alternative?.domain, hypotheses, written);
+	if (alternative === undefined || verdict.kind !== 'applied') {
 		// Une expression tapée ne factorise pas : `.simplifier` le fait (revue)
-		const hint =
-			result.kind === 'calcul'
+		const note =
+			verdict.kind === 'useless' && result.kind === 'calcul'
 				? `« ${written} » ne change rien à cette ligne : pour simplifier, écris « .simplifier ${typed} ».`
-				: `« ${written} » ne change rien ici.`;
-		return { ...echoed, note: joinedNote(result.note, hint) };
+				: 'note' in verdict
+					? verdict.note
+					: `« ${written} » ne change rien ici.`;
+		return { ...echoed, note: joinedNote(result.note, note) };
 	}
-	if (!meetsDomain(hypotheses, facts.ast)) {
-		return {
-			...echoed,
-			note: joinedNote(
-				result.note,
-				`${written} : l’expression n’est jamais définie pour ces valeurs, la ligne garde l’écriture.`
-			)
-		};
-	}
-	const missing = facts.conditions.filter((c) => !guarantees(hypotheses, c));
-	if (missing.length > 0) {
-		return {
-			...echoed,
-			note: joinedNote(
-				result.note,
-				`${written} ne garantit pas ${conditionsText(missing)} : la ligne garde l’écriture.`
-			)
-		};
-	}
+	const facts = verdict.under;
 	// Les étapes de la ligne mènent à l'écriture gardée : sans celles du bouton,
 	// aucune (revue : `.développer x(1/x−1) avec x ≠ 0` finissait sur `−x + x/x`)
 	const { alternative: _used, steps: _steps, ...kept } = echoed;

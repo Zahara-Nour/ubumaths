@@ -89,6 +89,7 @@ export type SolvingRule =
 	| 'absolute-value'
 	| 'absolute-value-negative'
 	| 'equal-absolute-values'
+	| 'absolute-value-expression'
 	// Changement de variable (u = sin x, cos x, tan x, ln x, eˣ)
 	| 'change-of-variable'
 	| 'change-of-variable-back'
@@ -196,6 +197,7 @@ const RULE_DESCRIPTIONS: Record<SolvingRule, string> = {
 	'absolute-value-negative':
 		"Une valeur absolue est positive : |A| = c, avec c < 0, n'a pas de solution",
 	'equal-absolute-values': '|A| = |B| équivaut à A = B ou A = −B',
+	'absolute-value-expression': '|A| = B équivaut à A = B ou A = −B, avec B ≥ 0',
 
 	// Changement de variable
 	'change-of-variable': 'On pose u pour ramener a une equation polynomiale en u',

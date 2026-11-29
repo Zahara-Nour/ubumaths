@@ -12,6 +12,8 @@
  * - `attendu` est en LaTeX. Un ensemble commence par `S =` (solutions) ou
  *   `D =` (domaine) ; un verdict s'écrit `\text{vrai}` / `\text{faux}`.
  * - `refus: true` : la ligne doit être refusée, et `attendu` est le message.
+ * - `message` (étape H) : la phrase rendue À CÔTÉ de la réponse (champ `note`
+ *   du registre, note de la ligne de l'Atelier), texte exact.
  * - `decimal` / `decimalExact` (décision A du lot 2) : l'écriture décimale que
  *   le registre rend À CÔTÉ de la réponse exacte, au point, arrondie selon Q3
  *   (4 décimales, scientifique `a \times 10^{n}` au-delà, en LaTeX comme
@@ -47,6 +49,8 @@ export interface RegistreCase {
 	readonly decimal?: string;
 	/** `true` : l'écriture décimale est la valeur exacte (`=`), sinon `≈` */
 	readonly decimalExact?: boolean;
+	/** La phrase dite à côté de la réponse (hypothèse qui ne suffit pas, qui manque…) */
+	readonly message?: string;
 	/** Pourquoi cet attendu (règle de l'ADR 0032, décision du chantier) */
 	readonly note?: string;
 }
@@ -850,6 +854,70 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			decimalExact: false
 		}
 	],
+	hypothèses: [
+		{
+			id: 'hypotheses-01',
+			ligne: 'x/x avec x ≠ 0',
+			attendu: '1',
+			note: 'Étape H : les 12 lignes validées par David le 2026-11-29 (« je valide tout »).'
+		},
+		{
+			id: 'hypotheses-02',
+			ligne: '.simplifier (x^2-1)/(x+1) avec x ≠ -1',
+			attendu: 'x-1'
+		},
+		{
+			id: 'hypotheses-03',
+			ligne: '.simplifier ln(x^2) avec x > 0',
+			attendu: '2\\ln(x)',
+			note: 'Le domaine rétrécit : permis parce que l’hypothèse le dit.'
+		},
+		{ id: 'hypotheses-04', ligne: '.simplifier ln(x^2) avec x > 1', attendu: '2\\ln(x)' },
+		{ id: 'hypotheses-05', ligne: '.simplifier ln(x)-ln(x) dans ]0;+∞[', attendu: '0' },
+		{ id: 'hypotheses-06', ligne: 'x/x+y/y avec x > 0 et y ≠ 0', attendu: '2' },
+		{
+			id: 'hypotheses-07',
+			ligne: '.simplifier x/x avec x > -1',
+			attendu: '\\frac{x}{x}',
+			message: 'x > -1 ne garantit pas x ≠ 0 : la ligne garde l’écriture.'
+		},
+		{
+			id: 'hypotheses-08',
+			ligne: '.simplifier 2x+3x avec x > 0',
+			attendu: '5x',
+			message: '« x > 0 » ne change rien ici.'
+		},
+		{
+			id: 'hypotheses-09',
+			ligne: '.simplifier x/x',
+			attendu: '\\frac{x}{x}',
+			message:
+				'On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » (ou « dans ℝ \\ {0} »).',
+			note: 'Q-H1 : la phrase vient du registre.'
+		},
+		{
+			id: 'hypotheses-10',
+			ligne: '.simplifier x/x avec',
+			attendu: 'Il manque ce qui suit « avec ».',
+			refus: true,
+			note: 'Le mot en fin de ligne était lu comme les lettres a, v, e, c.'
+		},
+		{
+			id: 'hypotheses-11',
+			ligne: '.simplifier x/x avec x > 0 et x < 5 ou x > 9',
+			attendu:
+				"« et » et « ou » ensemble ne se lisent pas : écris l'ensemble avec des intervalles, ∪ et ∩ (dans ]0;+∞[, dans ℝ \\ {0}, dans ]0;+∞[ ∩ ]-∞;5]).",
+			refus: true
+		},
+		{
+			id: 'hypotheses-12',
+			ligne: '.simplifier x/x+y/y dans ]0;+∞[',
+			attendu:
+				'« dans » vaut pour une seule lettre : avec plusieurs, écris par exemple « avec x > 0 et y ≠ 0 ».',
+			refus: true
+		}
+	],
+
 	refus: [
 		{
 			id: 'refus-01',

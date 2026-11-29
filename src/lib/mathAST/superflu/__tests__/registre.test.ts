@@ -26,6 +26,7 @@ describe('registre des règles de superflu', () => {
 			'brackets',
 			'signs',
 			'factorOne',
+			'numberFirst',
 			'products'
 		]);
 	});
@@ -36,7 +37,7 @@ describe('registre des règles de superflu', () => {
 		);
 		expect(withTransform).not.toContain('zeros');
 		expect(withTransform).not.toContain('spaces');
-		expect(withTransform).toHaveLength(8);
+		expect(withTransform).toHaveLength(9);
 	});
 
 	it.each(SUPERFLU_RULES.map((rule) => [rule.id, rule] as const))(
@@ -70,5 +71,16 @@ describe('racines : même extraction de carré que tidy', () => {
 		const expected = parseLatexSafe(output).ast;
 		if (!expected) throw new Error(output);
 		expect(toLatex(reduceRadicalsAST(ast))).toBe(toLatex(expected));
+	});
+});
+
+describe('éditeur : défaut d’une règle détachée', () => {
+	it('numberFirst dit qu’il suit products', async () => {
+		const { constraintModeOptions, CONSTRAINT_LABELS } =
+			await import('../../../questions/constraint-constants');
+		expect(constraintModeOptions('numberFirst')[0].label).toBe(
+			`Défaut (comme ${CONSTRAINT_LABELS.products})`
+		);
+		expect(constraintModeOptions('products')[0].label).toBe('Défaut (warn)');
 	});
 });

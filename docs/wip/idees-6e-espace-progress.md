@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, F1 et F2 écrites, migration de contenu générée._
+_Mis à jour le 2026-11-29, migration jouée en prod._
 
-- **État** : sur `feat/idees-6e-espace` : ce3c4e11 v4 (F1) et b80d1619 v5 (F2, case texte sans erreurs prévues)
-  écrites, specs vertes ; migration `20261129180111_questions_idees_6e_espace_publies_contenu.sql` et sa fixture.
-- **Prochaine action** : test d'intégration `migrations-contenu-publie` (pile de test prise à 19 h 04), essai
-  en base locale et à l'écran, revue `code-reviewer`, PR, merge, `db:migrate`, puis relecture dans `/dev/modeles`.
-- **En attente de David** : rien.
-- **Pièges en cours** : une variable qui vaut un mot seul est lue comme un nom de variable (mettre le mot dans
-  l'attendu). zsh : tableaux indexés à partir de 1.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-espace`, `feat/idees-6e-espace`.
+- **État** : #3414 en prod (David, `db:migrate --include-all`, 7 migrations mergées) ; ce3c4e11 à 4 variations
+  (15 specs), b80d1619 à 5 (29 specs), vérifié par MCP.
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`, `reviewed_at` après le
+  2026-11-29 20 h 11) sur ces deux modèles ; corriger les « À revoir » ; puis rubrique « publiée » et
+  réservations levées dans le tableau de répartition, journal versé.
+- **En attente de David** : la relecture dans `/dev/modeles?titre=Compter les cubes` et `?titre=Nommer un solide`
+  (variations 4 et 5).
+- **Pièges en cours** : série de relecture impossible (niveaux 6 et CM1-CM2) : relecture par titre.
+- **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/PHzjfwrSGn6jn4XgzU5kvY (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -43,3 +44,8 @@ de plus. Question d'accès : personne ne gagne d'accès (variations de modèles 
 - 2026-11-29 : question F2 : David répond « je te suis » à la question à deux choix → option 1 (ma
   recommandation) : case texte sans erreurs prévues, outil n° 103. F2 écrite (29 specs vertes, 1 000 tirages),
   migration de contenu générée pour les deux modèles.
+- 2026-11-29 : #3414 mergée (CI verte). Essai local : migration jouée, F1 et F2 jouées dans `/dev/modeles`
+  (juste, erreur prévue « 27 » et son message, « sphère » refusée). Intégration verte, preuve rouge faite.
+  `db:migrate` non lancé : 4 migrations d'autres sessions en attente.
+- 2026-11-29 : `db:migrate` refusé (« inserted before » : 20261129180344 d'une autre session déjà en prod) ;
+  les 7 en attente toutes mergées → David lance `db:migrate --include-all`. Prod vérifiée par MCP.
