@@ -1,0 +1,882 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-473"
+	},
+	"title": "Comparer des images avec un tableau de variations",
+	"description": "Comparer f(u) et f(v) à l'aide d'un tableau de variations : même intervalle de monotonie, deux intervalles aux encadrements disjoints, ou chevauchants (« on ne peut pas savoir ») ; pièges : comparer u et v au lieu de leurs images, conclure sans pouvoir",
+	"grades": ["2"],
+	"level": 7,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ définie sur $\\left[{{x0}}\\,;{{x3}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x0}}, {{x1}}, {{x2}}, {{x3}}\n\nvariation: f(x)\n  {{x0}}: {{y0}}, {{if:sg==1|bottom|top}}\n  {{x1}}: {{y1}}, {{if:sg==1|top|bottom}}\n  {{x2}}: {{y2}}, {{if:sg==1|bottom|top}}\n  {{x3}}: {{y3}}, {{if:sg==1|top|bottom}}\n```\n\nQue peut-on dire de $f({{u}})$ et $f({{v}})$ ?\n\n```choix\nmelanger: non\n- $f({{u}}) < f({{v}})$\n- $f({{u}}) > f({{v}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-9..-7"
+				},
+				{
+					"name": "g",
+					"expression": "4..5"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:x0+g"
+				},
+				{
+					"name": "x2",
+					"expression": "2..3"
+				},
+				{
+					"name": "h",
+					"expression": "4..5"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+h"
+				},
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:2*k-1"
+				},
+				{
+					"name": "b0",
+					"expression": "-3..0"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:sg*b0"
+				},
+				{
+					"name": "b1",
+					"expression": "4..7"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:sg*b1"
+				},
+				{
+					"name": "b2",
+					"expression": "-7..-4"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:sg*b2"
+				},
+				{
+					"name": "b3",
+					"expression": "1..3"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:sg*b3"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "d1",
+					"expression": "1..3"
+				},
+				{
+					"name": "d2",
+					"expression": "1..3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "v",
+					"expression": "eval:x2-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1+sg)/2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ et ${{v}}$ sont tous les deux dans $\\left[{{x1}}\\,;{{x2}}\\right]$, où $f$ est {{if:sg==1|décroissante|croissante}} : on peut conclure.",
+					"{{if:sg==1|Une fonction décroissante renverse l'ordre|Une fonction croissante garde l'ordre}} : ${{u}} < {{v}}$ donne {{if:sg==1|$\\textcolor{{{color:primary.0}}}{f({{u}}) > f({{v}})}$|$\\textcolor{{{color:primary.0}}}{f({{u}}) < f({{v}})}$}}."
+				]
+			},
+			"hint": "Regarde d'abord si ${{u}}$ et ${{v}}$ sont dans un même intervalle où $f$ garde le même sens de variation. Sinon, encadre $f({{u}})$ et $f({{v}})$ avec les valeurs du tableau."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ définie sur $\\left[{{x0}}\\,;{{x3}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x0}}, {{x1}}, {{x2}}, {{x3}}\n\nvariation: f(x)\n  {{x0}}: {{y0}}, {{if:sg==1|bottom|top}}\n  {{x1}}: {{y1}}, {{if:sg==1|top|bottom}}\n  {{x2}}: {{y2}}, {{if:sg==1|bottom|top}}\n  {{x3}}: {{y3}}, {{if:sg==1|top|bottom}}\n```\n\nQue peut-on dire de $f({{u}})$ et $f({{v}})$ ?\n\n```choix\nmelanger: non\n- $f({{u}}) < f({{v}})$\n- $f({{u}}) > f({{v}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-9..-7"
+				},
+				{
+					"name": "g",
+					"expression": "4..5"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:x0+g"
+				},
+				{
+					"name": "x2",
+					"expression": "2..3"
+				},
+				{
+					"name": "h",
+					"expression": "4..5"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+h"
+				},
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:2*k-1"
+				},
+				{
+					"name": "b0",
+					"expression": "6..8"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:sg*b0"
+				},
+				{
+					"name": "b1",
+					"expression": "10..12"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:sg*b1"
+				},
+				{
+					"name": "b2",
+					"expression": "-4..-2"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:sg*b2"
+				},
+				{
+					"name": "b3",
+					"expression": "1..4"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:sg*b3"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "d1",
+					"expression": "1..3"
+				},
+				{
+					"name": "d2",
+					"expression": "1..3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:x0+d1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:x2+d2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1+sg)/2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ est dans $\\left[{{x0}}\\,;{{x1}}\\right]$ et ${{v}}$ dans $\\left[{{x2}}\\,;{{x3}}\\right]$ : deux intervalles différents, le sens de variation seul ne permet pas de comparer. On encadre chaque image avec le tableau.",
+					"Sur $\\left[{{x0}}\\,;{{x1}}\\right]$, $f$ va de ${{y0}}$ à ${{y1}}$ : {{if:sg==1|${{y0}} < f({{u}}) < {{y1}}$|${{y1}} < f({{u}}) < {{y0}}$}}. Sur $\\left[{{x2}}\\,;{{x3}}\\right]$, $f$ va de ${{y2}}$ à ${{y3}}$ : {{if:sg==1|${{y2}} < f({{v}}) < {{y3}}$|${{y3}} < f({{v}}) < {{y2}}$}}.",
+					"Les deux encadrements ne se chevauchent pas : toutes les valeurs de $f$ sur $\\left[{{x0}}\\,;{{x1}}\\right]$ sont {{if:sg==1|au-dessus de|en dessous de}} celles de $f$ sur $\\left[{{x2}}\\,;{{x3}}\\right]$, donc {{if:sg==1|$\\textcolor{{{color:primary.0}}}{f({{u}}) > f({{v}})}$|$\\textcolor{{{color:primary.0}}}{f({{u}}) < f({{v}})}$}}."
+				]
+			},
+			"hint": "Regarde d'abord si ${{u}}$ et ${{v}}$ sont dans un même intervalle où $f$ garde le même sens de variation. Sinon, encadre $f({{u}})$ et $f({{v}})$ avec les valeurs du tableau."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ définie sur $\\left[{{x0}}\\,;{{x3}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x0}}, {{x1}}, {{x2}}, {{x3}}\n\nvariation: f(x)\n  {{x0}}: {{y0}}, {{if:sg==1|bottom|top}}\n  {{x1}}: {{y1}}, {{if:sg==1|top|bottom}}\n  {{x2}}: {{y2}}, {{if:sg==1|bottom|top}}\n  {{x3}}: {{y3}}, {{if:sg==1|top|bottom}}\n```\n\nQue peut-on dire de $f({{u}})$ et $f({{v}})$ ?\n\n```choix\nmelanger: non\n- $f({{u}}) < f({{v}})$\n- $f({{u}}) > f({{v}})$\n- On ne peut pas savoir avec ce tableau.\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-9..-7"
+				},
+				{
+					"name": "g",
+					"expression": "4..5"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:x0+g"
+				},
+				{
+					"name": "x2",
+					"expression": "2..3"
+				},
+				{
+					"name": "h",
+					"expression": "4..5"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:x2+h"
+				},
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:2*k-1"
+				},
+				{
+					"name": "b0",
+					"expression": "0..2"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:sg*b0"
+				},
+				{
+					"name": "b1",
+					"expression": "6..8"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:sg*b1"
+				},
+				{
+					"name": "b2",
+					"expression": "-4..-2"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:sg*b2"
+				},
+				{
+					"name": "b3",
+					"expression": "3..5"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:sg*b3"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "d1",
+					"expression": "1..3"
+				},
+				{
+					"name": "d2",
+					"expression": "1..3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:x0+d1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:x2+d2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ est dans $\\left[{{x0}}\\,;{{x1}}\\right]$ et ${{v}}$ dans $\\left[{{x2}}\\,;{{x3}}\\right]$ : deux intervalles différents, le sens de variation seul ne permet pas de comparer. On encadre chaque image avec le tableau.",
+					"Sur $\\left[{{x0}}\\,;{{x1}}\\right]$, $f$ va de ${{y0}}$ à ${{y1}}$ : {{if:sg==1|${{y0}} < f({{u}}) < {{y1}}$|${{y1}} < f({{u}}) < {{y0}}$}}. Sur $\\left[{{x2}}\\,;{{x3}}\\right]$, $f$ va de ${{y2}}$ à ${{y3}}$ : {{if:sg==1|${{y2}} < f({{v}}) < {{y3}}$|${{y3}} < f({{v}}) < {{y2}}$}}.",
+					"Les deux encadrements se chevauchent : $f({{u}})$ peut être plus grand ou plus petit que $f({{v}})$. $\\textcolor{{{color:primary.0}}}{\\text{On ne peut pas savoir}}$ avec ce tableau."
+				]
+			},
+			"hint": "Regarde d'abord si ${{u}}$ et ${{v}}$ sont dans un même intervalle où $f$ garde le même sens de variation. Sinon, encadre $f({{u}})$ et $f({{v}})$ avec les valeurs du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Même intervalle, décroissante : choix 1",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "-2",
+				"y0": "-2",
+				"b1": "5",
+				"y1": "5",
+				"b2": "-5",
+				"y2": "-5",
+				"b3": "2",
+				"y3": "2",
+				"d": "1",
+				"d1": "1",
+				"d2": "1",
+				"u": "-2",
+				"v": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : comparer x au lieu des images",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "-2",
+				"y0": "-2",
+				"b1": "5",
+				"y1": "5",
+				"b2": "-5",
+				"y2": "-5",
+				"b3": "2",
+				"y3": "2",
+				"d": "1",
+				"d1": "1",
+				"d2": "1",
+				"u": "-2",
+				"v": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "-2",
+				"y0": "-2",
+				"b1": "5",
+				"y1": "5",
+				"b2": "-5",
+				"y2": "-5",
+				"b3": "2",
+				"y3": "2",
+				"d": "1",
+				"d1": "1",
+				"d2": "1",
+				"u": "-2",
+				"v": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Même intervalle, croissante : choix 0",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-7",
+				"g": "5",
+				"x1": "-2",
+				"x2": "2",
+				"h": "4",
+				"x3": "6",
+				"k": "0",
+				"sg": "-1",
+				"b0": "0",
+				"y0": "0",
+				"b1": "6",
+				"y1": "-6",
+				"b2": "-4",
+				"y2": "4",
+				"b3": "3",
+				"y3": "-3",
+				"d": "2",
+				"d1": "1",
+				"d2": "1",
+				"u": "0",
+				"v": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : comparer x au lieu des images",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-7",
+				"g": "5",
+				"x1": "-2",
+				"x2": "2",
+				"h": "4",
+				"x3": "6",
+				"k": "0",
+				"sg": "-1",
+				"b0": "0",
+				"y0": "0",
+				"b1": "6",
+				"y1": "-6",
+				"b2": "-4",
+				"y2": "4",
+				"b3": "3",
+				"y3": "-3",
+				"d": "2",
+				"d1": "1",
+				"d2": "1",
+				"u": "0",
+				"v": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-7",
+				"g": "5",
+				"x1": "-2",
+				"x2": "2",
+				"h": "4",
+				"x3": "6",
+				"k": "0",
+				"sg": "-1",
+				"b0": "0",
+				"y0": "0",
+				"b1": "6",
+				"y1": "-6",
+				"b2": "-4",
+				"y2": "4",
+				"b3": "3",
+				"y3": "-3",
+				"d": "2",
+				"d1": "1",
+				"d2": "1",
+				"u": "0",
+				"v": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Intervalles différents, encadrements disjoints : choix 1",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "7",
+				"y0": "7",
+				"b1": "11",
+				"y1": "11",
+				"b2": "-3",
+				"y2": "-3",
+				"b3": "2",
+				"y3": "2",
+				"d": "1",
+				"d1": "2",
+				"d2": "3",
+				"u": "-5",
+				"v": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir (les encadrements sont disjoints)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "7",
+				"y0": "7",
+				"b1": "11",
+				"y1": "11",
+				"b2": "-3",
+				"y2": "-3",
+				"b3": "2",
+				"y3": "2",
+				"d": "1",
+				"d1": "2",
+				"d2": "3",
+				"u": "-5",
+				"v": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : comparer x au lieu des images",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "7",
+				"y0": "7",
+				"b1": "11",
+				"y1": "11",
+				"b2": "-3",
+				"y2": "-3",
+				"b3": "2",
+				"y3": "2",
+				"d": "1",
+				"d1": "2",
+				"d2": "3",
+				"u": "-5",
+				"v": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Intervalles différents, encadrements disjoints : choix 0",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-8",
+				"g": "5",
+				"x1": "-3",
+				"x2": "2",
+				"h": "5",
+				"x3": "7",
+				"k": "0",
+				"sg": "-1",
+				"b0": "6",
+				"y0": "-6",
+				"b1": "10",
+				"y1": "-10",
+				"b2": "-2",
+				"y2": "2",
+				"b3": "4",
+				"y3": "-4",
+				"d": "1",
+				"d1": "3",
+				"d2": "1",
+				"u": "-5",
+				"v": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir (les encadrements sont disjoints)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-8",
+				"g": "5",
+				"x1": "-3",
+				"x2": "2",
+				"h": "5",
+				"x3": "7",
+				"k": "0",
+				"sg": "-1",
+				"b0": "6",
+				"y0": "-6",
+				"b1": "10",
+				"y1": "-10",
+				"b2": "-2",
+				"y2": "2",
+				"b3": "4",
+				"y3": "-4",
+				"d": "1",
+				"d1": "3",
+				"d2": "1",
+				"u": "-5",
+				"v": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : comparer x au lieu des images",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-8",
+				"g": "5",
+				"x1": "-3",
+				"x2": "2",
+				"h": "5",
+				"x3": "7",
+				"k": "0",
+				"sg": "-1",
+				"b0": "6",
+				"y0": "-6",
+				"b1": "10",
+				"y1": "-10",
+				"b2": "-2",
+				"y2": "2",
+				"b3": "4",
+				"y3": "-4",
+				"d": "1",
+				"d1": "3",
+				"d2": "1",
+				"u": "-5",
+				"v": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Encadrements chevauchants : on ne peut pas savoir",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "1",
+				"y0": "1",
+				"b1": "7",
+				"y1": "7",
+				"b2": "-3",
+				"y2": "-3",
+				"b3": "4",
+				"y3": "4",
+				"d": "1",
+				"d1": "1",
+				"d2": "2",
+				"u": "-6",
+				"v": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : comparer x au lieu des images",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "1",
+				"y0": "1",
+				"b1": "7",
+				"y1": "7",
+				"b2": "-3",
+				"y2": "-3",
+				"b3": "4",
+				"y3": "4",
+				"d": "1",
+				"d1": "1",
+				"d2": "2",
+				"u": "-6",
+				"v": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : conclure sans pouvoir",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-7",
+				"g": "4",
+				"x1": "-3",
+				"x2": "3",
+				"h": "4",
+				"x3": "7",
+				"k": "1",
+				"sg": "1",
+				"b0": "1",
+				"y0": "1",
+				"b1": "7",
+				"y1": "7",
+				"b2": "-3",
+				"y2": "-3",
+				"b3": "4",
+				"y3": "4",
+				"d": "1",
+				"d1": "1",
+				"d2": "2",
+				"u": "-6",
+				"v": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Encadrements chevauchants : on ne peut pas savoir",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-9",
+				"g": "5",
+				"x1": "-4",
+				"x2": "2",
+				"h": "4",
+				"x3": "6",
+				"k": "0",
+				"sg": "-1",
+				"b0": "2",
+				"y0": "-2",
+				"b1": "6",
+				"y1": "-6",
+				"b2": "-4",
+				"y2": "4",
+				"b3": "3",
+				"y3": "-3",
+				"d": "1",
+				"d1": "3",
+				"d2": "3",
+				"u": "-6",
+				"v": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : comparer x au lieu des images",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-9",
+				"g": "5",
+				"x1": "-4",
+				"x2": "2",
+				"h": "4",
+				"x3": "6",
+				"k": "0",
+				"sg": "-1",
+				"b0": "2",
+				"y0": "-2",
+				"b1": "6",
+				"y1": "-6",
+				"b2": "-4",
+				"y2": "4",
+				"b3": "3",
+				"y3": "-3",
+				"d": "1",
+				"d1": "3",
+				"d2": "3",
+				"u": "-6",
+				"v": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : conclure sans pouvoir",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-9",
+				"g": "5",
+				"x1": "-4",
+				"x2": "2",
+				"h": "4",
+				"x3": "6",
+				"k": "0",
+				"sg": "-1",
+				"b0": "2",
+				"y0": "-2",
+				"b1": "6",
+				"y1": "-6",
+				"b2": "-4",
+				"y2": "4",
+				"b3": "3",
+				"y3": "-3",
+				"d": "1",
+				"d1": "3",
+				"d2": "3",
+				"u": "-6",
+				"v": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		}
+	]
+}
