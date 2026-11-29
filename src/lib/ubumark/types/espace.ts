@@ -69,6 +69,7 @@ export const CUBES_KEYS = [
 /** Les clés du bloc ```solide */
 export const SOLIDE_KEYS = [
 	'forme',
+	'pose',
 	'sommets',
 	'marquer',
 	'cotes',
@@ -109,23 +110,50 @@ export const SOLIDE_MAX_PLANS = 2;
 export const SOLIDE_MAX_TERMS = 6;
 
 /**
- * Les formes d'un ```solide (mot de `forme:`, puis la base s'il y a lieu) et le
- * nombre de leurs dimensions.
+ * Les formes d'un ```solide (mot de `forme:`, puis la base s'il y a lieu, puis
+ * la pose d'un prisme quand elle n'est pas celle par défaut) et le nombre de
+ * leurs dimensions. Prisme triangulaire : couché sans `pose:` (`-debout` sinon) ;
+ * prisme à base de 5 à 8 côtés : debout sans `pose:` (`-couche` sinon) — outil
+ * n° 100 d'`outils-manquants.md`.
  */
 export const SOLIDE_FORMS = {
 	cube: 1,
 	pave: 3,
 	'prisme-triangle': 3,
 	'prisme-triangle-rectangle': 3,
+	'prisme-triangle-debout': 3,
+	'prisme-triangle-rectangle-debout': 3,
+	'prisme-pentagone': 2,
+	'prisme-hexagone': 2,
+	'prisme-heptagone': 2,
+	'prisme-octogone': 2,
+	'prisme-pentagone-couche': 2,
+	'prisme-hexagone-couche': 2,
+	'prisme-heptagone-couche': 2,
+	'prisme-octogone-couche': 2,
 	'pyramide-carree': 2,
 	'pyramide-rectangle': 3,
 	'pyramide-triangle': 2,
+	'pyramide-pentagone': 2,
+	'pyramide-hexagone': 2,
+	'pyramide-heptagone': 2,
+	'pyramide-octogone': 2,
 	cylindre: 2,
 	cone: 2,
 	boule: 1
 } as const;
 
 export type SolideForm = keyof typeof SOLIDE_FORMS;
+
+/** Bases régulières de 5 à 8 côtés d'un prisme ou d'une pyramide, et leur nombre de côtés */
+export const SOLIDE_POLYGON_SIDES = {
+	pentagone: 5,
+	hexagone: 6,
+	heptagone: 7,
+	octogone: 8
+} as const;
+
+export type SolidePolygon = keyof typeof SOLIDE_POLYGON_SIDES;
 
 /** Unités de `cotes:` (`''` : `cotes: oui`, nombres sans unité) */
 export const SOLIDE_UNITS = ['cm', 'mm', 'm'] as const;

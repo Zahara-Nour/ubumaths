@@ -42,6 +42,7 @@
  */
 
 import {
+	hypotenuseOf,
 	isRuledLength,
 	isSquaresLength,
 	rightAngleOf,
@@ -117,6 +118,9 @@ export const severalTrianglesFeedback = (a: string, b: string, c: string) =>
 const squaresText = (n: number) => `${n} carreau${n > 1 ? 'x' : ''}`;
 export const wrongSquaresFeedback = (p: string, c: string, measured: number, expected: number) =>
 	`Ton côté [${p}${c}] mesure ${squaresText(measured)} au lieu de ${expected}.`;
+
+/** Hypoténuse donnée (outil n° 96) : le côté [VC] le plus court qu'on demande de construire (cm) */
+const MIN_HYPOTENUSE_LEG = 0.5;
 
 /** Écart admis sur un angle (degrés) : un repère arrive exact, au calcul flottant près */
 const ANGLE_EPSILON = 1e-6;
@@ -396,7 +400,11 @@ function normalOf(a: Position, b: Position, sens: 1 | -1): Position {
 	return { x: (-(b.y - a.y) / d) * sens + 0, y: ((b.x - a.x) / d) * sens + 0 };
 }
 
-/** Les C d'un triangle rectangle de côté donné : un de chaque côté de (AB), sur la perpendiculaire en V */
+/**
+ * Les C d'un triangle rectangle de côté donné : un de chaque côté de (AB), sur la
+ * perpendiculaire en V. Hypoténuse donnée (outil n° 96) : [VC] = √(h² − AB²) ;
+ * aucun si l'hypoténuse n'est pas plus longue que [AB].
+ */
 function rightVertices(
 	check: TriangleCheck,
 	right: TriangleAngle,
@@ -406,9 +414,18 @@ function rightVertices(
 ): Vertex[] {
 	if (lengths.length === 0) return [];
 	const { v } = rightEnds(check, right, a, b);
+	const ab = distance(a, b);
+	const leg = hypotenuseOf(check)
+		? lengths[0] > ab + tolerance(a, b)
+			? Math.sqrt(lengths[0] ** 2 - ab ** 2)
+			: null
+		: lengths[0];
+	// Triangle presque plat (revue de l'outil 96) : [VC] trop court pour être construit
+	if (leg !== null && hypotenuseOf(check) && leg < MIN_HYPOTENUSE_LEG) return [];
+	if (leg === null) return [];
 	return ([1, -1] as const).map((sens) => {
 		const n = normalOf(a, b, sens);
-		return { at: { x: v.x + n.x * lengths[0], y: v.y + n.y * lengths[0] }, sens, fits: true };
+		return { at: { x: v.x + n.x * leg, y: v.y + n.y * leg }, sens, fits: true };
 	});
 }
 
@@ -463,6 +480,12 @@ function assertRight(
 			}
 		}
 		return;
+	}
+	const hypotenuse = hypotenuseOf(check);
+	if (hypotenuse && setting.vertices.length === 0) {
+		throw new TriangleAuthorError(
+			`${label} : l’hypoténuse [${hypotenuse.side.join('')}] doit être plus longue que [${nameA}${nameB}] (d’au moins quelques millimètres : sinon le triangle est presque plat)`
+		);
 	}
 	const inFrame = setting.vertices.filter((p) => !window || isInFrame(p.at, window));
 	if (inFrame.length === 0) {
@@ -673,6 +696,9 @@ function judgeRight(
 	figure: FigureShapes,
 	objects: readonly DrawnObject[]
 ): ConstructionVerdict {
+	const hypotenuse = hypotenuseOf(check);
+	if (hypotenuse)
+		return judgeHypotenuse(check, right, hypotenuse, setting, points, figure, objects);
 	const grid = figure.grid;
 	const [length] = check.lengths;
 	const ruled = length && isRuledLength(length) ? length : null;
@@ -750,6 +776,105 @@ function judgeRight(
 			return { rank: 3, feedback };
 		}
 		return { rank: 4, feedback: null };
+	};
+	const verdicts = joined.vertices.map(verdictOf);
+	if (verdicts.some((x) => x.feedback === null)) return { status: 'correct' };
+	const best = verdicts.reduce((p, q) => (q.rank > p.rank ? q : p));
+	return { status: 'incorrect', feedback: best.feedback ?? undefined };
+}
+
+/**
+ * Hypoténuse donnée (outil n° 96, phase 0 du 2026-11-29) : C sur la perpendiculaire
+ * CONSTRUITE en V (l'équerre), au croisement d'un arc piqué en W (l'autre bout de
+ * [AB]). En cm : le compas ouvert sur une graduation d'une règle posée en W avant
+ * lui, un seul C (Q17), [WC] lu au bout du trait vu (Q18). À reporter : un cercle
+ * construit (Report) centré en W. La règle tournée autour de W, sans compas : C à
+ * l'œil (Q1). Juste si un C convient ; sinon le message du C le plus avancé.
+ */
+function judgeHypotenuse(
+	check: TriangleCheck,
+	right: TriangleAngle,
+	hypotenuse: TriangleLength,
+	setting: TriangleSetting,
+	points: ReadonlyMap<string, Position>,
+	figure: FigureShapes,
+	objects: readonly DrawnObject[]
+): ConstructionVerdict {
+	const ruled = isRuledLength(hypotenuse) ? hypotenuse : null;
+	const allowed: readonly DrawnObject['kind'][] = ruled
+		? ['segment', 'droite', 'regle', 'cercle']
+		: ['segment', 'droite', 'report'];
+	// Hors palette (un point placé, un Report en cm, un compas à reporter) : réponse forgée
+	if (objects.some((o) => !allowed.includes(o.kind))) return { status: 'incorrect' };
+	const joined = joinedVertices(check, setting.a, setting.b, objects);
+	if ('verdict' in joined) return joined.verdict;
+	const [nameA, nameB, nameC] = check.points;
+	if (ruled && distinctVertices(joined.vertices).length > 1) {
+		return { status: 'incorrect', feedback: severalTrianglesFeedback(nameA, nameB, nameC) };
+	}
+	const { v, w } = rightEnds(check, right, setting.a, setting.b);
+	const [expected] = setting.lengths;
+	const rulerLength = rulerLengthOf(figure.window);
+	const construction = constructionOf(
+		objects,
+		basePointsOf(points, figure.segments),
+		figure.traits
+	);
+	const lines = objects.flatMap((o, i): Trait[] => {
+		if (o.kind !== 'droite' || !construction.built.has(i)) return [];
+		const trait = traitOf(o);
+		return trait && distanceToTrait(v, trait) <= tolerance(v, w) ? [trait] : [];
+	});
+	const reports = constructedCircles(objects, construction).filter(
+		(t) => t.kind === 'circle' && near(t.center, w, tolerance(w))
+	);
+	const vertexName = hypotenuse.side[0];
+	const verdictOf = (c: Position): { rank: number; feedback: string | null } => {
+		const eps = tolerance(v, w, c);
+		const carriers = lines.filter((t) => distanceToTrait(c, t) <= eps);
+		if (carriers.length === 0) {
+			return { rank: 0, feedback: sideEyeballedFeedback(right.vertex, nameC) };
+		}
+		if (Math.abs(angleBetween(v, w, c) - 90) > ANGLE_EPSILON) {
+			return { rank: 1, feedback: notRightFeedback(right.vertex, right.base, false) };
+		}
+		if (ruled) {
+			// Les compas piqués en W qui passent par C, et leurs ouvertures sur une règle
+			// posée en W avant eux (revue de #2494)
+			const circles = objects.flatMap((o, i) => {
+				if (o.kind !== 'cercle') return [];
+				const center = { x: o.cx, y: o.cy };
+				const radius = distance(center, { x: o.x, y: o.y });
+				const close = tolerance(center, c, { x: o.x, y: o.y });
+				const through = near(center, w, tolerance(w)) && Math.abs(distance(w, c) - radius) <= close;
+				return through ? [{ i, circle: o }] : [];
+			});
+			if (circles.length === 0) return { rank: 2, feedback: vertexEyeballedFeedback(nameC) };
+			const mms = circles.flatMap(({ i, circle }) => {
+				const rulers = objects.slice(0, i).filter((o): o is DrawnRegle => o.kind === 'regle');
+				const mm = compassGraduationOf(circle, rulers, rulerLength);
+				return mm === null ? [] : [mm];
+			});
+			if (mms.length === 0) return { rank: 3, feedback: centeredRulerEyeballedFeedback() };
+			if (!mms.includes(ruled.length)) {
+				return { rank: 4, feedback: wrongRuledLengthFeedback(vertexName, nameC, mms[0], ruled) };
+			}
+			// Q18 : [WC] prolongé au-delà de C mesure ce qu'il montre
+			const end = seenEndOf(objects, w, c, eps);
+			const seen = Math.round(distance(w, end) * 10);
+			if (end !== c && seen !== ruled.length) {
+				return { rank: 4, feedback: wrongRuledLengthFeedback(vertexName, nameC, seen, ruled) };
+			}
+			return { rank: 5, feedback: null };
+		}
+		const crossed = carriers.some((t) =>
+			reports.some((k) => intersectTraits(t, k).some((q) => near(q, c, tolerance(q, c))))
+		);
+		if (!crossed) return { rank: 2, feedback: vertexEyeballedFeedback(nameC) };
+		if (Math.abs(distance(w, c) - expected) > eps) {
+			return { rank: 3, feedback: wrongLengthFeedback(vertexName, nameC) };
+		}
+		return { rank: 5, feedback: null };
 	};
 	const verdicts = joined.vertices.map(verdictOf);
 	if (verdicts.some((x) => x.feedback === null)) return { status: 'correct' };
@@ -1280,7 +1405,8 @@ export function triangleCorrection(
 			: [];
 	// Arcs de report : papier uni, longueur prise sur la figure (pas en carreaux) ; en cm,
 	// les arcs du compas des trois longueurs (`triangle-cote-cm`), la règle sinon
-	const compassArcs = !right && check.angles.length === 0;
+	// l'hypoténuse (outil n° 96) : l'arc du compas piqué au bout de [AB]
+	const compassArcs = (!right && check.angles.length === 0) || hypotenuseOf(check) !== null;
 	const arcs = shapes.grid
 		? []
 		: check.lengths.flatMap((length, i) =>

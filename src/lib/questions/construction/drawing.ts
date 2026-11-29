@@ -28,6 +28,7 @@
 import {
 	isDiagonalRectangleCheck,
 	isRuledPolygonCheck,
+	triangleMeasuresOf,
 	type ConstructionCheck,
 	type ConstructionTool
 } from '#lib/ubumark/types/construction.ts';
@@ -81,6 +82,7 @@ import { copyCorrection, copySolution, isCopyCheck } from './triangle-copy';
 import { angleCorrection, angleSolution, type AngleCorrection } from './angle';
 import { measureCorrection } from './measure';
 import { segmentMeasureCorrection, segmentMeasureRuler } from './segment-measure';
+import { triangleMeasureCorrection, type TriangleMeasureCorrection } from './triangle-measures';
 import { segmentLengthRuler, segmentLengthSolution } from './segment-length';
 import { symmetrySolution, type FigureShapes } from './symmetry';
 
@@ -902,8 +904,11 @@ export function solutionAngle(
 	shapes: FigureShapes | undefined,
 	drawn: readonly DrawnObject[]
 ): AngleCorrection | null {
-	// Angle à mesurer (lot 6) : son arc, codé de la mesure de la figure
-	const measure = checks.find((c) => c.kind === 'mesure');
+	// Angle à mesurer (lot 6) : son arc, codé de la mesure de la figure ; après un triangle
+	// (outil n° 97) : `solutionTriangleMeasures`
+	const measure = triangleMeasuresOf({ checks })
+		? undefined
+		: checks.find((c) => c.kind === 'mesure');
 	if (measure) return measureCorrection(measure, points, shapes);
 	const check = checks.find((c) => c.kind === 'angle');
 	return check ? angleCorrection(check, points, shapes, drawn) : null;
@@ -935,8 +940,11 @@ export function solutionRulers(
 		const ruler = segmentLengthRuler(check, points, shapes, drawn);
 		return ruler ? [ruler] : [];
 	}
-	// Segment à mesurer (n° 26) : la règle posée au 0 en A, le long de [AB]
-	const measured = checks.find((c) => c.kind === 'mesure_segment');
+	// Segment à mesurer (n° 26) : la règle posée au 0 en A, le long de [AB] ; après un
+	// triangle (outil n° 97), les règles du triangle seules
+	const measured = triangleMeasuresOf({ checks })
+		? undefined
+		: checks.find((c) => c.kind === 'mesure_segment');
 	if (measured) {
 		const ruler = segmentMeasureRuler(measured, points, shapes);
 		return ruler ? [ruler] : [];
@@ -959,8 +967,24 @@ export function solutionSegmentMeasure(
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined
 ): { from: Position; to: Position; text: string } | null {
+	if (triangleMeasuresOf({ checks })) return null;
 	const check = checks.find((c) => c.kind === 'mesure_segment');
 	return check ? segmentMeasureCorrection(check, points, shapes) : null;
+}
+
+/**
+ * Outil n° 97 : les mesures d'un triangle à construire, écrites sur la figure corrigée
+ * (le C de la correction, celui de l'élève quand il est juste) ; rien hors de ce cas
+ */
+export function solutionTriangleMeasures(
+	checks: readonly ConstructionCheck[],
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes | undefined,
+	drawn: readonly DrawnObject[]
+): TriangleMeasureCorrection {
+	const found = triangleMeasuresOf({ checks });
+	if (!found?.triangle) return { segments: [], angles: [] };
+	return triangleMeasureCorrection(found.triangle, found.measures, points, shapes, drawn);
 }
 
 /** Les points à placer : où ils vont, avec leur nom (vérifications `point`) */

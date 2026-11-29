@@ -23,24 +23,31 @@ export const solideEntry: BlockCatalogEntry = {
 				{
 					key: 'forme',
 					values:
-						'cube a | pave l p h | prisme triangle b h L | prisme triangle-rectangle a b L | pyramide carree a h | pyramide rectangle l p h | pyramide triangle a h | cylindre r h | cone r h | boule r',
+						'cube a | pave l p h | prisme triangle b h L | prisme triangle-rectangle a b L | prisme pentagone a L (ou hexagone, heptagone, octogone) | pyramide carree a h | pyramide rectangle l p h | pyramide triangle a h | pyramide pentagone a h (ou hexagone, heptagone, octogone) | cylindre r h | cone r h | boule r',
 					defaultValue: null,
 					description:
-						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon.'
+						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon.'
+				},
+				{
+					key: 'pose',
+					values: 'debout | couche',
+					defaultValue: 'couche pour un prisme à base triangulaire, debout sinon',
+					description:
+						'Prisme seulement. debout : une base posée au sol, l’axe vertical. couche : une base devant, le prisme posé sur une face rectangulaire, l’axe en fuyante (pour reconnaître un prisme qui n’est pas dans sa position habituelle).'
 				},
 				{
 					key: 'sommets',
 					values: 'des noms séparés par des espaces : A B C D E F G H',
 					defaultValue: null,
 					description:
-						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O. Un centre nommé est marqué d’un point.'
+						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme couché : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A) ; prisme debout : la base du bas (A devant à gauche, puis B devant à droite, en tournant vers le fond ; prisme triangulaire isocèle debout : A au fond à gauche, B devant, C au fond à droite), puis celle du haut (la première sur A). Une base de 5 à 8 côtés suit le même ordre (ABCDEF puis GHIJKL pour un hexagone). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O. Un centre nommé est marqué d’un point.'
 				},
 				{
 					key: 'marquer',
 					values: 'face ABCD | face dessus | arete AE | sommet G (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme ; dessous pour une pyramide). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
+						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme triangulaire couché ; prisme debout : dessous, dessus, devant (sauf le triangulaire isocèle) ; prisme couché à base de 5 à 8 côtés : devant, derriere, dessous ; dessous pour une pyramide). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
 				},
 				{
 					key: 'cotes',
@@ -170,6 +177,28 @@ export const solideEntry: BlockCatalogEntry = {
 			title: 'Une pyramide à base carrée',
 			source: fence('solide', 'forme: pyramide carree 4 3', 'sommets: S A B C D'),
 			explanation: 'Le sommet S est au-dessus du centre de la base ABCD.'
+		},
+		{
+			title: 'Un prisme à base triangulaire, debout',
+			source: fence('solide', 'forme: prisme triangle 4 3 5', 'pose: debout', 'cotes: cm'),
+			explanation:
+				'Le triangle est posé au sol ; sa hauteur est tracée en tirets sur la base du haut.'
+		},
+		{
+			title: 'Un prisme à base hexagonale, debout',
+			source: fence('solide', 'forme: prisme hexagone 2 4', 'cotes: cm'),
+			explanation: 'La base est un hexagone régulier posé au sol ; la longueur est la hauteur.'
+		},
+		{
+			title: 'Un prisme à base pentagonale, couché',
+			source: fence('solide', 'forme: prisme pentagone 2 5', 'pose: couche'),
+			explanation:
+				'Le pentagone est devant, le prisme posé sur une face rectangulaire : un prisme qui n’est pas dans sa position habituelle.'
+		},
+		{
+			title: 'Une pyramide à base hexagonale',
+			source: fence('solide', 'forme: pyramide hexagone 2 4', 'cotes: cm'),
+			explanation: 'Le sommet est au-dessus du centre de l’hexagone régulier.'
 		},
 		{
 			title: 'Un cylindre',

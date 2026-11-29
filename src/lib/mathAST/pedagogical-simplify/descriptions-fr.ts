@@ -119,6 +119,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'ln-pow': 'Propriété du logarithme : ln(aⁿ) = n·ln(a)',
 	'ln-product': 'Propriété du logarithme : ln(a·b) = ln(a) + ln(b)',
 	'ln-quotient': 'Propriété du logarithme : ln(a/b) = ln(a) - ln(b)',
+	'ln-quotient-combine': 'Propriété du logarithme : ln(a) - ln(b) = ln(a/b)',
 
 	// ---- puissances (rules pattern) -------------------------------------------
 	'pow-one': 'a¹ = a',
@@ -368,6 +369,7 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	'exp-n-ln': () => 'ln et exp sont réciproques : exp(n·ln(x)) = exp(ln(xⁿ)) = xⁿ',
 	'ln-product': () => 'ln(a·b) = ln(a) + ln(b)',
 	'ln-quotient': () => 'ln(a/b) = ln(a) - ln(b)',
+	'ln-quotient-combine': () => 'ln(a) - ln(b) = ln(a/b)',
 	'ln-pow': () => 'ln(aⁿ) = n·ln(a)',
 	// abs
 	// Jamais `|` en tête : ubumark y lirait un tableau (garde V25)
@@ -442,6 +444,7 @@ const SUPERIEUR_TITLES: RuleFnMap<TitleFn> = {
 	'tan-remarkable-value': () => 'Valeur remarquable',
 	'ln-product': () => 'ln additif',
 	'ln-quotient': () => 'ln soustractif',
+	'ln-quotient-combine': () => 'ln regroupé',
 	'ln-pow': () => 'ln·n',
 	'abs-negation': () => '|-x| = |x|',
 	'same-base-mul': () => 'aᵐ⁺ⁿ',

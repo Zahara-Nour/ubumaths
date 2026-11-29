@@ -14,6 +14,8 @@
 	  l'angle droit, un, deux, trois petits arcs (angles de même mesure, outil n° 91), puis
 	  rien. Un sommet de plus de deux côtés (pied d'une hauteur, outil n° 92) a une cible par
 	  coin ;
+	- symétrie à coder (outil n° 94, `codes symetrique A par d`) : [AA'] se touche en deux
+	  moitiés, et son pied sur l'axe a quatre coins ; l'axe lui-même ne prend pas de trait ;
 	- clavier : sommets, côtés et coins sont des boutons (Tab, puis Entrée ou Espace) ;
 	- « Effacer » retire le dernier code ou le dernier nom posé ;
 	- correction (`showSolution`, ou réponse fausse) : les noms et les codes attendus seuls,
@@ -35,10 +37,13 @@
 	import type { FigureShapes } from '#lib/questions/construction/symmetry.ts';
 	import {
 		codesCorners,
+		codesNameHeadings,
+		codesNamePositions,
 		codesSides,
 		codesSolution,
 		codesVertices,
 		cornerPlacement,
+		footOf,
 		parseCodesAnswer,
 		placedCorner,
 		serializeCodesAnswer,
@@ -114,17 +119,22 @@
 			return undefined;
 		}
 	});
-	let geometry = $derived(geometryOf(shapes));
+	let geometry = $derived(geometryOf(shapes, check));
 	/** Les étiquettes : les noms des sommets, dans l'ordre alphabétique */
 	let letters = $derived(geometry.vertices.map((v) => v.name));
 	let solution = $derived(corrected && check ? codesSolution(check, shapes) : []);
+	/** Noms hors des coins (chantier `etiquettes-codes`) : ceux de la figure, ceux de l'élève */
+	let nameHeadings = $derived(codesNameHeadings(check, shapes));
+	let figureNamePositions = $derived(withNames ? undefined : codesNamePositions(check, shapes));
 
 	// ==========================================================================
 	// Fonctions
 	// ==========================================================================
 
-	function geometryOf(from: FigureShapes | undefined) {
-		const sides = codesSides(from);
+	function geometryOf(from: FigureShapes | undefined, own: CodesCheck | null) {
+		const sides = codesSides(from, own);
+		// Les côtés qui prennent des traits : pas les bouts de l'axe (outil n° 94)
+		const codable = sides.filter((side) => !side.axis);
 		const vertices = codesVertices(sides);
 		const n = Math.max(1, vertices.length);
 		const center = {
@@ -134,7 +144,7 @@
 		// Ordre de lecture à l'écran (haut en bas, gauche à droite) : jamais celui des noms
 		const reading = [...vertices].sort((u, v) => v.at.y - u.at.y || u.at.x - v.at.x);
 		const corners = codesCorners(sides);
-		return { sides, vertices, center, reading, corners };
+		return { sides: codable, vertices, center, reading, corners };
 	}
 
 	const same = (p: Position, q: Position) => Math.hypot(p.x - q.x, p.y - q.y) < 1e-9;
@@ -314,7 +324,12 @@
 	 * lesquels vont ses côtés (rangs de lecture : les lettres peuvent être cachées)
 	 */
 	function cornerName(corner: CodesCorner): string {
-		const rank = (name: string) => geometry.reading.findIndex((v) => v.name === name) + 1;
+		const point = footOf(corner.vertex);
+		if (point) {
+			const k = geometry.corners.filter((c) => c.vertex === corner.vertex).indexOf(corner) + 1;
+			return `Angle ${k} au pied de [${point}${point}'] sur l’axe`;
+		}
+		const rank = rankOf;
 		if (corner.alone) return `Angle au sommet ${rank(corner.vertex)}`;
 		const [p, q] = corner.rays.map((ray) => rank(ray.name)).sort((u, v) => u - v);
 		return `Angle au sommet ${rank(corner.vertex)}, entre les sommets ${p} et ${q}`;
@@ -341,15 +356,40 @@
 		return { x: o.x + w.x * offset, y: o.y + w.y * offset };
 	}
 
-	/** Où écrire le nom d'un sommet : à l'opposé du centre de la figure */
+	/** Rang de lecture d'un sommet, sans les pieds cachés d'une symétrie (outil n° 94) */
+	function rankOf(name: string): number {
+		return (
+			geometry.reading.filter((v) => footOf(v.name) === null).findIndex((v) => v.name === name) + 1
+		);
+	}
+
+	/** Le nom d'un côté, dit à voix haute (rangs de lecture : les lettres peuvent être cachées) */
+	function sideName(side: CodesSide): string {
+		// Outil n° 94 : les noms sont visibles, la moitié se dit par son bout nommé
+		if (side.half) {
+			const end = side.ends.find((name) => footOf(name) === null) ?? side.half;
+			return `Moitié de [${side.half}${side.half}'] du côté de ${end}`;
+		}
+		const [ia, ib] = side.ends.map(rankOf);
+		return `Côté du sommet ${Math.min(ia, ib)} au sommet ${Math.max(ia, ib)}`;
+	}
+
+	/**
+	 * Où écrire le nom d'un sommet : au milieu du plus grand vide entre ses côtés
+	 * (`codesNameHeadings`), à défaut à l'opposé du centre de la figure
+	 */
 	function nameSpot(
 		vertex: CodesVertex,
 		center: Position,
 		toSvg: (x: number, y: number) => Position
 	) {
 		const o = toSvg(vertex.at.x, vertex.at.y);
-		const c = toSvg(center.x, center.y);
-		const w = unit(c, o) ?? { x: 0, y: -1 };
+		const deg = nameHeadings.get(vertex.name);
+		// Repère de l'écran : y vers le bas
+		const w =
+			deg === undefined
+				? (unit(toSvg(center.x, center.y), o) ?? { x: 0, y: -1 })
+				: { x: Math.cos((deg * Math.PI) / 180), y: -Math.sin((deg * Math.PI) / 180) };
 		return { x: o.x + w.x * NAME_OFFSET, y: o.y + w.y * NAME_OFFSET };
 	}
 
@@ -446,8 +486,6 @@
 				{#each geometry.sides as side, i (i)}
 					{@const a = toSvg(side.a.x, side.a.y)}
 					{@const b = toSvg(side.b.x, side.b.y)}
-					{@const ia = geometry.reading.findIndex((v) => v.name === side.ends[0]) + 1}
-					{@const ib = geometry.reading.findIndex((v) => v.name === side.ends[1]) + 1}
 					<line
 						data-testid="cote"
 						class="cible-cote"
@@ -457,10 +495,7 @@
 						y2={b.y}
 						role="button"
 						tabindex="0"
-						aria-label="Côté du sommet {Math.min(ia, ib)} au sommet {Math.max(ia, ib)}, {ticksOn(
-							side,
-							placed
-						)} trait(s)"
+						aria-label="{sideName(side)}, {ticksOn(side, placed)} trait(s)"
 						onclick={() => tapSide(side)}
 						onkeydown={(event) => onKey(event, () => tapSide(side))}
 					/>
@@ -515,6 +550,7 @@
 		overlay={layer}
 		{interactive}
 		hidePointLabels={withNames}
+		labelPositions={figureNamePositions}
 	/>
 	{#if interactive}
 		<div class="figure-a-completer-outils">

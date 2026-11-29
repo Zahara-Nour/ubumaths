@@ -69,7 +69,12 @@ forme canonique du Compute Engine, qui est une expression).
 - **Jamais de changement de domaine** (S3, David, 2026-10-23) : une base ne
   se simplifie entre numérateur et dénominateur que si elle **reste au
   dénominateur** (`x/x² → 1/x`, `(x+1)²/(x+1)³ → 1/(x+1)`) ou **ne peut pas
-  s'annuler** (`eˣ/eˣ`, `2ˣ/2ˣ`, `(x²+1)/(x²+1) → 1` ; `tidy/sign.ts`). Sinon
+  s'annuler** (`eˣ/eˣ`, `2ˣ/2ˣ`, `(x²+1)/(x²+1) → 1` ; `tidy/sign.ts`). Les bornes de
+  sin et cos (entre −1 et 1, `structuralBounds` de `limits/bounded.ts`) le prouvent aussi :
+  `(sin(x)+2)/(sin(x)+2) → 1`, `ln(2−cos(x)) − ln(2−cos(x)) → 0`, `√(1+cos(x))` défini partout —
+  donc aucune condition dite pour elles (`.dériver ln(sin(x)+2)` ne dit pas « pour sin(x) + 2 > 0 » ;
+  David, 2026-11-29). Une borne touchée (`sin(x) + 1`) ou un paramètre hors du sinus (`a·sin(x) + 2`)
+  ne prouve rien : la condition reste. Sinon
   elle reste des deux côtés de la barre, seuls les nombres se simplifient :
   `x/x`, `x²/x`, `√x/√x` inchangés, `(2x)/(4x) → x/(2x)`,
   `(−x−1)/(x+1) → −(x+1)/(x+1)`. Exception gardée : `x⁰ → 1` (convention des
@@ -582,9 +587,19 @@ Cas limites :
   par les signes de ses facteurs (`signsOf` : produit, quotient, opposé, puissance entière ;
   un facteur d'une lettre lu sur son ensemble, un nombre par sa valeur) — `ln(xy) → ln x + ln y`
   dit `x > 0, y > 0`, `ln(x/y)` aussi, `√(xy) → √x √y` dit `x ≥ 0, y ≥ 0`, `ln(−xy)` dit
-  `x < 0, y > 0` ; les conditions gagnées, élaguées lettre par lettre. Sinon `null` :
-  `ln((x+y)z) → ln(x+y) + ln z` (`x + y > 0`, deux lettres), `ln(xy) → ln x + ln(−y)` (`x > 0`
-  et `y < 0` ne donnent pas `xy > 0`).
+  `x < 0, y > 0` ; les conditions gagnées, élaguées lettre par lettre. Une condition d'après
+  affine en plusieurs lettres qu'aucune autre ne partage compte comme un morceau du produit
+  (`affineAtom`, L62, 2026-11-29) : `ln((x+y)z) → ln(x+y) + ln z` dit `x+y > 0, z > 0`. Sinon
+  `null` : `ln((x²+y²)z)` (pas affine), `ln((x+y)x)` (lettre partagée), `ln(xy) → ln x + ln(−y)`
+  (`x > 0` et `y < 0` ne donnent pas `xy > 0`).
+  Plusieurs lettres lues **lettre par lettre** (`byLetters`, `widenedByLetters`, V81 et L65,
+  2026-11-29) : chaque condition d'une lettre donne son ensemble ; une condition de plusieurs
+  lettres est impliquée par les signes des autres (`xy > 0` avec `x > 0` et `y > 0`), ou en fait
+  déduire une (`xy > 0` et `y > 0` → `x > 0`, `deducedFactor`). Les deux domaines sont alors des
+  produits comparés lettre par lettre : les mêmes, `[]` (`ln(xy) − ln y → ln x + ln y − ln y`) ;
+  élargi, le domaine d'avant pour chaque lettre que la perte touche — `ln(xy) − ln y → ln x` dit
+  `x > 0, y > 0`, `ln x + ln y − ln(xy) → 0` aussi (et non `xy > 0`), `ln x + y/y → ln x + 1`
+  dit `y ≠ 0` ; sinon (`xy > 0` seul), la lecture d'avant.
   Plusieurs lettres, domaine élargi : la perte, sans élagage (`x/x + y/y` : `x ≠ 0`, `y ≠ 0`).
   Les conditions disent le signe d'une puissance entière (`x² > 0` → `x ≠ 0`, `x³ > 0` →
   `x > 0`, `x⁻² > 0` → `x ≠ 0`, `2/x > 0` → `x > 0`). **`plainConditions(conditions, answer)`** : `u ≠ 0` en points exclus quand `u`

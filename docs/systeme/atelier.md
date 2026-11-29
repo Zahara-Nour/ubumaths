@@ -11,7 +11,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (`.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -128,8 +128,8 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/render.ts`                 | Rendu d'un résultat du moteur en LaTeX, sans jamais reparser la sortie texte                                                                                                                                                                                                                                                                                                          |
 | `src/lib/mathAST/cli/core/decimal-comma.ts` | Virgule décimale à l'affichage, refus des virgules ambiguës à la saisie : la traduction commune à la porte du registre (`cli/core/door.ts`, ADR 0046) et aux objets propres à l'atelier ; sorti de `atelier/` le 2026-11-29. L'argument d'une commande et la ligne de calcul de `calcul.ts` passent par la porte elle-même (`readTypedPart` : refus puis traduction, d'un seul appel) |
 | `src/lib/atelier/simplify-steps.ts`         | `.simplifier` par étapes (`simplifySteps`)                                                                                                                                                                                                                                                                                                                                            |
-| `src/lib/atelier/factor-steps.ts`           | `.factoriser` par étapes (`factorSteps`)                                                                                                                                                                                                                                                                                                                                              |
-| `src/lib/atelier/expand.ts`                 | `.développer` : refus et messages (`expandExpression`) ; réponse et « Comment ? » par `explainExpansion`                                                                                                                                                                                                                                                                              |
+| `src/lib/atelier/factor-steps.ts`           | `.factoriser` par étapes (`factorSteps`) ; le calcul est celui du registre (`mathAST/pedagogical-simplify/factor-answer.ts`)                                                                                                                                                                                                                                                          |
+| `src/lib/atelier/expand.ts`                 | `.développer` (`expandExpression`) : résumé des étapes et bouton ; refus, messages et réponse par le calcul du registre (`mathAST/pedagogical-simplify/expand-answer.ts`, sur `explainExpansion`)                                                                                                                                                                                     |
 | `src/lib/atelier/derive-steps.ts`           | `.dériver` et « Dériver » expliqués (`deriveSteps`)                                                                                                                                                                                                                                                                                                                                   |
 | `src/lib/atelier/solve-steps.ts`            | `.résoudre` par étapes (`solveSteps`)                                                                                                                                                                                                                                                                                                                                                 |
 | `src/lib/atelier/solve-steps-check.ts`      | Garde-fou : une conclusion d'étapes que les nombres démentent n'est pas montrée                                                                                                                                                                                                                                                                                                       |
@@ -1436,11 +1436,11 @@ lettres ») est refusé aussi. Test : `src/lib/atelier/__tests__/fonction-sans-p
 
 **Trois sources de commandes**, réunies par `commandCatalog` (`src/lib/atelier/commands.ts`) :
 
-| Source                     | Où                            | Exemples                                                                             |
-| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------ |
-| registre du moteur         | `WebReplEngine.getCommands()` | `.dériver`, `.résoudre`, `.intégrer`, `.variations`, `.taylor`                       |
-| branchées hors registre    | table `OFF_REGISTRY`          | `.convertir`, `.stats`, `.ajustement`, `.exact`, `.décimal`                          |
-| servies par l'atelier seul | `ATELIER_ONLY_COMMANDS`       | `.factoriser`, `.développer`, `.réciproque`, `.limite`, `.simuler`, `.relever`, lois |
+| Source                     | Où                            | Exemples                                                                                                               |
+| -------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| registre du moteur         | `WebReplEngine.getCommands()` | `.dériver`, `.résoudre`, `.intégrer`, `.variations`, `.taylor`                                                         |
+| branchées hors registre    | table `OFF_REGISTRY`          | `.convertir`, `.stats`, `.ajustement`, `.exact`, `.décimal`                                                            |
+| servies par l'atelier seul | `ATELIER_ONLY_COMMANDS`       | `.factoriser`, `.développer` (aussi au registre : même calcul), `.réciproque`, `.limite`, `.simuler`, `.relever`, lois |
 
 La table `TRANSLATIONS` donne pour chaque commande son nom français, sa description, son exemple
 et sa rubrique de `.aide` (`HelpSection`) ; **son ordre est l'ordre du catalogue**. Les commandes
@@ -1513,12 +1513,19 @@ les lignes se comportent comme une expression tapée et `.développer` — une s
 que si le domaine ne change pas (`domainLoss` de `mathAST/tidy`). `.simplifier` et `.factoriser`
 coupent le calcul du moteur pédagogique avant la première étape qui change le domaine
 (`keepingDomain` : `fraction-cancel`, `square-sqrt`, `exp-ln`, `reduce-factors`… ; la factorisation
-qui ne servait qu'à simplifier la fraction part avec elle) ; le repli du moteur de calcul
+qui ne servait qu'à simplifier la fraction part avec elle, le développement d'un logarithme qui ne
+servait qu'à une annulation aussi : `.simplifier ln(2x) − ln(2x)` garde l'écriture tapée, V82) ; le repli du moteur de calcul
 (`.simplifier ln(x) − ln(x)` → `0`) et l'expression tapée (`1/(1/x)`) sont gardés de même
 (`guardedAnswer`). La simplification qui change le domaine passe par le **bouton de la ligne**,
 « Simplifier pour x ≠ 0 » (« Sans simplifier » une fois basculé) : la réponse et sa condition,
 `1\text{,}\quad\text{pour } x \neq 0`, et les étapes du calcul entier, montrées à la place de celles de la
-ligne (`Alternative.steps`). Une expression tapée ou développée y gagne ce que `tidy` refuse
+ligne (`Alternative.steps`). Le calcul entier va jusqu'au bout (`finishedUnderCondition`,
+2026-11-29) : `ln(6x) − ln(2x)` → `ln 3` en étapes (V84) ; la condition est le domaine de
+l'écriture tapée (`ln x + ln y − ln(xy)` : « pour x > 0 et y > 0 », V81 ; `ln(xy) − ln y` →
+`ln x`, L65) ou, quand il rétrécit, celui du résultat (`ln((x+y)z)` : « pour x+y > 0 et z > 0 »,
+L62) ; à égalité de longueur, le geste de `tidy` seul l'emporte quand les étapes du moteur ne
+valent pas sous la condition. `.factoriser` prend le même bouton (`engineAlternative`,
+`.factoriser ln(xy) − ln(xy)` : « pour xy > 0 » → `0`, V80). Tests : `domaine-garde-ln.test.ts`. Une expression tapée ou développée y gagne ce que `tidy` refuse
 (`tidyWithConditions` : `x/x`, `−x + x/x → −x + 1`). Le domaine ne change pas
 (`.simplifier x/x + ln(x)` → `ln(x) + 1`) : la simplification a lieu, sans bouton. Une condition
 qui ne s'écrit pas (`tan(x)/tan(x)`) : ni simplification, ni bouton. Mesuré avant :
@@ -1538,7 +1545,13 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > (`domain-guard.ts`), les étapes, le réglage, et sa phrase « pour simplifier, écris
 > « .simplifier … » ». Garde « le registre répond comme l'Atelier » :
 > `mathAST/cli/web/__tests__/hypotheses.test.ts` et le groupe « hypothèses » du corpus.
-> `.factoriser` et `.développer` ne sont pas au registre : l'Atelier leur applique le même verdict.
+> `.factoriser` et `.développer` sont au registre depuis le 2026-11-29 (Q1 de `registre-reference`,
+> commandes `factor` et `expand`) : le calcul vit dans `pedagogical-simplify/factor-answer.ts` et
+> `expand-answer.ts`, appelé par la commande ET par l'Atelier (`factor-steps.ts`, `expand.ts`), qui
+> n'y ajoute que la lecture de la ligne, le résumé des étapes et le bouton. Le registre lit leur
+> `avec` / `dans` ; rien à faire ou pas su → une phrase sans `answer`, qui n'est pas un refus.
+> Garde : `atelier/__tests__/factoriser-developper-registre.test.ts` et les groupes `factoriser`,
+> `développer` du corpus.
 >
 > **`.dériver` (PR H-b, 2026-11-29)** dit la restriction de f que l'écriture de f′ a **effacée**,
 > à la forme du bouton : `.dériver (x^2-1)/(x+1)` → `1, pour x ≠ −1` ; `.dériver ln(x)` →

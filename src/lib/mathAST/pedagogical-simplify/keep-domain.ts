@@ -19,6 +19,7 @@ import { domainChange, domainChanges, tidy, type TidyCondition, type TidyOptions
 import { stripUnnecessaryBrackets } from '../transforms';
 import { simplify } from '../simplify/simplify';
 import { generatePedagogicalSimplifySteps } from './pipeline';
+import { finishedUnderCondition } from './finish';
 import type { PedagogicalSimplifyResult } from './types';
 
 // =============================================================================
@@ -33,16 +34,29 @@ export interface KeptDomain {
 	readonly lost: readonly TidyCondition[] | null;
 	/** Le domaine du résultat entier est plus petit (§ 4.2). */
 	readonly narrows: boolean;
+	/**
+	 * Le calcul est ramené à l'écriture tapée, telle quelle et dans son ordre
+	 * (un développement de ln qui ne servait qu'à une annulation, V82) : la
+	 * ligne ne la met pas au propre (revue Opus du 2026-11-29, Q1 de David).
+	 */
+	readonly asTyped?: boolean;
 }
 
 /** La simplification qui garde le domaine, et le calcul entier dont elle sort. */
 export interface SimplifiedKeepingDomain {
-	/** Le calcul entier du moteur pédagogique (le bouton de l'Atelier le montre). */
+	/** Le calcul entier du moteur pédagogique, fini sous condition (le bouton de l'Atelier le montre). */
 	readonly full: PedagogicalSimplifyResult;
 	readonly domain: KeptDomain;
 	/** La réponse : la fin du calcul gardé, ou l'expression mise au propre. */
 	readonly answer: MathNode;
 }
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+/** Les règles qui développent un logarithme : `ln(ab) = ln a + ln b`, `ln(a/b)`. */
+const LOG_EXPANSION_RULES: ReadonlySet<string> = new Set(['ln-product', 'ln-quotient']);
 
 // =============================================================================
 // Fonctions
@@ -67,6 +81,18 @@ export function keepingDomain(input: MathNode, result: PedagogicalSimplifyResult
 	// Aucune étape ne le dit (la perte vient de l'assemblage final) : rien n'est gardé
 	if (first === -1)
 		return { kept: { ...result, result: input, steps: [], summary: undefined }, lost, narrows };
+	// Le développement d'un logarithme n'est là que pour que des termes
+	// s'annulent : s'ils ne s'annulent pas sur la ligne, il part avec eux, et la
+	// ligne garde l'écriture tapée (V82, V84 : `ln(2x) − ln(2x)` laissait
+	// `ln x − ln x`, un calcul commencé)
+	if (result.steps.slice(0, first).some((step) => LOG_EXPANSION_RULES.has(step.rule))) {
+		return {
+			kept: { ...result, result: input, steps: [], summary: undefined },
+			lost,
+			narrows,
+			asTyped: true
+		};
+	}
 	// La factorisation qui n'est là que pour simplifier la fraction part avec
 	// elle : `auto` ne rend jamais une forme factorisée (ADR 0007)
 	let kept = first;
@@ -116,8 +142,16 @@ export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain
 		return null;
 	}
 	if (full.steps.length === 0) return null;
+	// Le calcul entier va jusqu'au bout, sous condition (`finish.ts`) : la ligne
+	// s'arrête avant ce qui change le domaine, le bouton montre tout
+	full = finishedUnderCondition(full);
 	const domain = keepingDomain(node, full);
-	const answer = domain.kept.steps.length === 0 ? writtenKeepingDomain(node) : domain.kept.result;
+	const answer =
+		domain.kept.steps.length > 0
+			? domain.kept.result
+			: domain.asTyped === true
+				? stripUnnecessaryBrackets(node)
+				: writtenKeepingDomain(node);
 	return { full, domain, answer };
 }
 

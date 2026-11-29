@@ -20,7 +20,7 @@
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { PedagogicalSimplifyResult } from '#lib/mathAST/pedagogical-simplify/types.ts';
-import type { TidyCondition, TidyOptions } from '#lib/mathAST/tidy/index.ts';
+import type { TidyOptions } from '#lib/mathAST/tidy/index.ts';
 import {
 	answerForConditions,
 	conditionsWritten,
@@ -28,7 +28,6 @@ import {
 	guardedKeepingDomain,
 	literalKeepingDomain,
 	tidyUnderCondition,
-	underCondition,
 	type KeptWithCondition,
 	type UnderCondition
 } from '#lib/mathAST/pedagogical-simplify/under-condition.ts';
@@ -98,16 +97,14 @@ function guardedOf(kept: KeptWithCondition): Guarded {
 }
 
 /**
- * Le bouton d'une simplification qui change le domaine : la réponse, puis sa
- * condition, `1\text{,}\quad\text{pour } x \neq 0`.
+ * Le bouton d'une simplification sous condition déjà calculée par le module du
+ * registre (`.factoriser`, `.développer`) : `1\text{,}\quad\text{pour } x \neq 0`.
  */
-export function domainAlternative(
-	answer: MathNode,
-	conditions: readonly TidyCondition[],
-	steps?: ButtonSteps,
-	narrows = false
+export function conditionAlternative(
+	under: UnderCondition,
+	steps?: ButtonSteps
 ): DomainAlternative {
-	return alternativeOf(underCondition(answer, conditions, narrows), steps);
+	return alternativeOf(under, steps);
 }
 
 /**
@@ -124,17 +121,18 @@ export function tidyAlternative(
 
 /**
  * Le bouton du calcul entier du moteur pédagogique (revue du § 4.2) ; ses
- * étapes ne sont montrées que si elles mènent à la réponse et valent chacune
- * là où la condition le dit (`engineUnderCondition`).
+ * étapes — celles du calcul que `engineUnderCondition` retient, fini sous
+ * condition — ne sont montrées que si elles mènent à la réponse et valent
+ * chacune là où la condition le dit.
  */
 export function engineAlternative(
 	input: MathNode,
 	full: PedagogicalSimplifyResult,
-	render: () => ButtonSteps | undefined
+	render: (calc: PedagogicalSimplifyResult) => ButtonSteps | undefined
 ): DomainAlternative | undefined {
 	const engine = engineUnderCondition(input, full);
 	if (engine === undefined) return undefined;
-	return alternativeOf(engine.under, engine.stepsValid ? render() : undefined);
+	return alternativeOf(engine.under, engine.stepsValid ? render(engine.calc) : undefined);
 }
 
 /**

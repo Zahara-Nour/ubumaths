@@ -218,8 +218,11 @@ describe('triangle rectangle : lecture de l’en-tête', () => {
 		).toMatch(/carreau/);
 	});
 
-	it('refuse l’hypoténuse donnée', () => {
-		expect(errorOf(figure('triangle ABC : CAB = 90 ; BC = u'))).toMatch(/angle droit en A/);
+	it('lit l’hypoténuse donnée (outil n° 96) ; u plus court que [AB] : refus de l’auteur', () => {
+		// Le juge de l'hypoténuse : construction-triangle-hypotenuse.test.ts
+		const source = figure('triangle ABC : CAB = 90 ; BC = u');
+		expect(errorOf(source)).toBeUndefined();
+		expect(() => assertChecks(source)).toThrow(/hypoténuse \[BC\] doit être plus longue/);
 	});
 
 	it('refuse l’angle droit avec un autre angle', () => {

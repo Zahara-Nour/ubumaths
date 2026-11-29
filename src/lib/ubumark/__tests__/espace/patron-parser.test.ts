@@ -30,6 +30,9 @@ describe('```patron — solide: et forme:', () => {
 		expect(errors('solide: cone 2 3')[0]).toMatch(/le cône n’a pas de patron/);
 		expect(errors('solide: boule 2')[0]).toMatch(/la boule n’a pas de patron/);
 		expect(errors('solide: sphere 3')[0]).toMatch(/solide « sphere » inconnu/);
+		// Bases de 5 à 8 côtés : dessinées par ```solide, pas encore de patron (outil n° 100)
+		expect(errors('solide: prisme hexagone 2 5')[0]).toMatch(/pas encore de patron/);
+		expect(errors('solide: pyramide pentagone 2 4')[0]).toMatch(/pas encore de patron/);
 		expect(errors('solide: pave 4 2')[0]).toMatch(/3 dimensions \(solide: pave/);
 		expect(errors('solide: cube 0')[0]).toMatch(/nombre positif/);
 		expect(errors('forme: 3')[0]).toMatch(/il manque le solide/);

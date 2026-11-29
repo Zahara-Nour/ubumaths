@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V151 · L143 · M60 · C44 · D46 · T38 · E92
+Derniers numéros : V152 · L143 · M60 · C44 · D46 · T38 · E92
 
 ## Écarts
 
@@ -127,16 +127,16 @@ Derniers numéros : V151 · L143 · M60 · C44 · D46 · T38 · E92
 - ~~L61 · bug latent · grapheur · la courbe de (ln x)²/√x n'affiche pas son asymptote y = 0 · preuve : test tests/ecarts/geometrie.test.ts › L61 · à faire~~ · clos le 2026-11-28 (corrigé, #3271)
 - V78 · bug visible · mathAST · développer x(1/x − 1) affiche −x + x/x, la fraction x/x reste sur la ligne (seul le bouton « pour x ≠ 0 » donne −x + 1) · preuve : test tests/ecarts/mathast.test.ts › V78 · à faire
 - V79 · bug visible · mathAST · développer √x³·√x affiche (√x)⁴ au lieu de x² · preuve : test tests/ecarts/mathast.test.ts › V79 · à faire
-- V80 · bug visible · mathAST · factoriser ln(xy) − ln(xy) propose un bouton qui rend ln x + ln y − (ln x + ln y) au lieu de 0, avec la même étape écrite deux fois · preuve : test tests/ecarts/mathast.test.ts › V80 · à faire
-- V81 · bug visible · mathAST · simplifier ln x + ln y − ln(xy) propose un bouton « pour xy > 0 » qui ne va pas jusqu'à 0 · preuve : test tests/ecarts/mathast.test.ts › V81 · à faire
-- V82 · bug visible · mathAST · simplifier ln(2x) − ln(2x) s'arrête sur ln x − ln x au lieu de 0 · preuve : test tests/ecarts/mathast.test.ts › V82 · à faire
+- ~~V80 · bug visible · mathAST · factoriser ln(xy) − ln(xy) propose un bouton qui rend ln x + ln y − (ln x + ln y) au lieu de 0, avec la même étape écrite deux fois · preuve : test tests/ecarts/mathast.test.ts › V80 · à faire~~ · clos le 2026-11-29 (preuve verte)
+- ~~V81 · bug visible · mathAST · simplifier ln x + ln y − ln(xy) propose un bouton « pour xy > 0 » qui ne va pas jusqu'à 0 · preuve : test tests/ecarts/mathast.test.ts › V81 · à faire~~ · clos le 2026-11-29 (preuve verte)
+- ~~V82 · bug visible · mathAST · simplifier ln(2x) − ln(2x) s'arrête sur ln x − ln x au lieu de 0 · preuve : test tests/ecarts/mathast.test.ts › V82 · à faire~~ · clos le 2026-11-29 (preuve verte)
 - V83 · bug visible · mathAST · simplifier x(−eˣ)e affiche −e·x·eˣ sans regrouper e·eˣ en e^{x+1} · preuve : test tests/ecarts/mathast.test.ts › V83 · à faire
-- L62 · bug latent · mathAST · simplifier ln((x+y)z) ne propose aucun bouton « pour … » vers ln(x+y) + ln z · preuve : test tests/ecarts/mathast.test.ts › L62 · à faire
-- V84 · bug visible · mathAST · simplifier ln(6x) − ln(2x) s'arrête sur ln 6 + ln x − (ln x + ln 2) au lieu de ln 3 · preuve : test tests/ecarts/mathast.test.ts › V84 · à faire
-- L63 · bug latent · mathAST · le bouton « pour x ≠ 0 » de e^{ln(x²)} donne x² sans aucune étape · preuve : test tests/ecarts/mathast.test.ts › L63 · à faire
+- ~~L62 · bug latent · mathAST · simplifier ln((x+y)z) ne propose aucun bouton « pour … » vers ln(x+y) + ln z · preuve : test tests/ecarts/mathast.test.ts › L62 · à faire~~ · clos le 2026-11-29 (preuve verte)
+- ~~V84 · bug visible · mathAST · simplifier ln(6x) − ln(2x) s'arrête sur ln 6 + ln x − (ln x + ln 2) au lieu de ln 3 · preuve : test tests/ecarts/mathast.test.ts › V84 · à faire~~ · clos le 2026-11-29 (preuve verte)
+- ~~L63 · bug latent · mathAST · le bouton « pour x ≠ 0 » de e^{ln(x²)} donne x² sans aucune étape · preuve : test tests/ecarts/mathast.test.ts › L63 · à faire~~ · clos le 2026-11-29 (preuve verte)
 - L64 · bug latent · mathAST · simplifier cot x · preuve : test tests/ecarts/mathast.test.ts › L64 · à faire
 - ~~V85 · bug visible · mathAST · l'ensemble de définition de 1/(sin x cos x) est donné comme ℝ privé des kπ, il oublie les π/2 + kπ où cos x s'annule · preuve : test tests/ecarts/mathast.test.ts › V85 · à faire~~ · clos le 2026-11-24 (#3108, test src/lib/mathAST/domain/**tests**/denominateur-produit-trigo.test.ts)
-- L65 · bug latent · mathAST · simplifier ln(xy) − ln y ne propose aucun bouton vers ln x · preuve : test tests/ecarts/mathast.test.ts › L65 · à faire
+- ~~L65 · bug latent · mathAST · simplifier ln(xy) − ln y ne propose aucun bouton vers ln x · preuve : test tests/ecarts/mathast.test.ts › L65 · à faire~~ · clos le 2026-11-29 (preuve verte)
 - L66 · bug latent · mathAST · aucun effet visible connu, les étapes d'un bouton qui rétrécit le domaine ne sont pas vérifiées une à une · preuve : à la main · à faire (pas de test de preuve possible : aucune saisie connue ne le déclenche, cf. docs/wip/ecarts-tri/mathast-a.md)
 - L67 · bug latent · mathAST · simplifier 1/(1/x) + 1/(1/x) ne regroupe pas en 2/(1/x) sur la ligne (le bouton « pour x ≠ 0 » donne 2x) · preuve : test tests/ecarts/mathast.test.ts › L67 · à faire
 - V86 · bug visible · mathAST · simplifier exp(10000000 ln 2) fige l'Atelier une douzaine de secondes puis affiche un nombre de millions de chiffres · preuve : test tests/ecarts/mathast.test.ts › V86 · à faire
@@ -381,3 +381,4 @@ Derniers numéros : V151 · L143 · M60 · C44 · D46 · T38 · E92
 - V150 · bug visible · mathAST · |1/x| = 2 et |x/(x+1)| = x font déborder la pile de solve (RangeError) ; l'Atelier affiche « Je n'ai pas su lire cette expression » au lieu d'un refus honnête ou de la réponse ({−1/2 ; 1/2} pour la première) · preuve : à la main · à faire
 - V151 · bug visible · mathAST · sous l'hypothèse x ≥ 0 ou x > 0, la valeur absolue reste : « .simplifier sqrt(x^2) avec x ≥ 0 » répond |x| avec « ne change rien ici » au lieu de x ; « .dériver abs(x) avec x > 0 » est refusé ; « .dériver sqrt(x^2) avec x > 0 » répond x/|x| au lieu de 1 (registre et Atelier ; relevé à l'étape H de registre-reference, Q-H3) · preuve : à la main · à faire
 - D46 · décision produit · Atelier · la carte f′ ne dit pas la restriction de f que sa formule n'écrit plus : pour f(x) = (x²−1)/(x+1), la carte f′ montre 1, alors que le bouton « Dériver » et « .dériver » répondent « 1, pour x ≠ −1 » (#3422) ; à décider : où vit l'ensemble de définition d'une carte f′ · preuve : à la main · laissé pour l'instant (David, 2026-11-29) : sujet de conception à part
+- V152 · bug visible · mathAST · « .développer (x+1)(x-1)/(x+1) » répond (x²−1)/(x+1) sans la phrase « On peut simplifier davantage pour x ≠ −1 », que « .simplifier » dit pour la même fraction : la simplification sous condition de .développer ne factorise pas le numérateur qu'elle vient de développer (registre et Atelier ; relevé à la phase 0 de .factoriser / .développer, registre-reference, Q-FD2) · preuve : à la main · à faire

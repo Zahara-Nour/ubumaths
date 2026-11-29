@@ -35,6 +35,21 @@ test('.dériver : la restriction effacée est dite, l’hypothèse l’ôte', as
 	expect((await calc(page, '.dériver sqrt(x)')).latex).not.toContain('pour');
 });
 
+test('.dériver : une condition toujours vraie ne se dit pas', async ({ page }) => {
+	// sin(x) + 2 > 0 pour tout x (David, 2026-11-29)
+	const silent = await calc(page, '.dériver ln(sin(x)+2)');
+	expect(silent.latex).not.toContain('pour');
+	await expect(silent.line).not.toContainText('pour');
+	await page.screenshot({ path: test.info().outputPath('toujours-vraie.png'), fullPage: false });
+
+	// La borne est touchée (sin(x) = −1) : la condition reste dite
+	const said = await calc(page, '.dériver ln(sin(x)+1)');
+	expect(said.latex).toContain(`${POUR}\\sin`);
+	await expect(said.line).toContainText('pour');
+
+	expect((await calc(page, '(sin(x)+2)/(sin(x)+2)')).latex).toBe('1');
+});
+
 test('.dériver : refus de lecture de l’hypothèse', async ({ page }) => {
 	const refused = await calc(page, '.dériver x/x avec');
 	expect(refused.refused).toBe(true);

@@ -55,7 +55,9 @@ import {
 	codesText,
 	compositeBuiltNames,
 	isDiagonalRectangleCheck,
-	isRuledPolygonCheck
+	isFigureMeasureCheck,
+	isRuledPolygonCheck,
+	triangleMeasuresOf
 } from '#lib/ubumark/types/construction.ts';
 import { hasCollectionToBuild } from '#lib/ubumark/parser/collection-parser.ts';
 import { hasMonnaieToBuild } from '#lib/ubumark/parser/monnaie-parser.ts';
@@ -1019,6 +1021,8 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				const named = namesAssignedIn(header.figureSource);
 				// Figure composée (outil n° 45) : un point construit à une étape d'avant n'est pas nommé
 				const builtBefore = new Set<string>();
+				// Outil n° 97 : une mesure après un triangle nomme son C, que l'élève construit
+				const measuredVertex = triangleMeasuresOf(header.spec)?.triangle?.points[2];
 				for (const check of header.spec.checks) {
 					// Symétrique : l'axe ou le centre est nommé aussi (`d = droite(P, Q)`, `O = point(…)`) ;
 					// point à placer : son expression est calculée à la publication (`check-template`) ;
@@ -1039,6 +1043,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 									? [
 											...new Set([
 												...check.equal.flat(2),
+												// Outil n° 94 : les points, leurs images et l'axe
+												...(check.symmetric?.points.flatMap((p) => [p, `${p}'`]) ?? []),
+												...(check.symmetric ? [check.symmetric.by] : []),
 												...[...check.equalAngles.flat(), ...check.rightAngles].flatMap(
 													(angle) => angle.match(/[A-Z]'?/g) ?? []
 												)
@@ -1080,6 +1087,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 																	: check.points;
 					for (const name of compositeBuiltNames(check)) builtBefore.add(name);
 					for (const name of names) {
+						if (isFigureMeasureCheck(check) && name === measuredVertex) continue;
 						if (!named.has(name)) {
 							errors.push({
 								message: `Ligne ${check.line} : le point ${name} n’est pas nommé dans la figure (écrire « ${name} = … »)`

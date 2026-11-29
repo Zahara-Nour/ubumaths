@@ -2354,8 +2354,9 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 			: null;
 	if (chosenDomain !== null) return { kind: 'commande', input, output: chosenDomain };
 	// ⚠️ **Certaines commandes ne vont PAS au moteur.** Il ne les connaît pas
-	// et répondrait « Unknown command », en anglais. On sort donc ici, avant
-	// `engine.execute` — et sans moteur derrière, il n'y a aucun repli : ce que
+	// et répondrait « Unknown command », en anglais (ou, pour `factor` et
+	// `expand`, l'Atelier appelle le même calcul que le registre et y ajoute ses
+	// étapes). On sort donc ici, avant `engine.execute` — sans repli : ce que
 	// rend `runAtelierCommand` est tout ce que l'élève verra.
 	if (ATELIER_ONLY_COMMANDS.has(known.name)) {
 		const mode = engine.getEvalState().mode === 'decimal' ? 'decimal' : 'exact';
@@ -3203,6 +3204,9 @@ function withHypotheses(
 	return {
 		...rest,
 		latex: facts.answer,
+		// Le texte de la ligne (historique, export) suit la réponse affichée :
+		// `.développer x(1/x−1) avec x ≠ 0` gardait `-x+x/x` sous `−x + 1`
+		...(rest.kind === 'commande' && { output: toCustom(facts.ast) }),
 		...(alternative.steps !== undefined && { steps: alternative.steps }),
 		...(alternative.summary !== undefined && { summary: alternative.summary }),
 		...(rest.kind === 'calcul' && { ast: facts.ast })
