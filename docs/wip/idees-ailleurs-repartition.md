@@ -160,8 +160,11 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                                     | Session            | Depuis     | Idées laissées par d'autres sessions |
+| ------------------------------------------------------------ | ------------------ | ---------- | ------------------------------------ |
+| `5db370fc` Connaître le centimètre cube                      | `idees-6e-volumes` | 2026-11-29 |                                      |
+| `0464c3f6` Comparer les volumes de deux assemblages de cubes | `idees-6e-volumes` | 2026-11-29 |                                      |
+| `650dcfc6` Volume d'un assemblage de cubes                   | `idees-6e-volumes` | 2026-11-29 |                                      |
 
 ## Idées en attente
 
