@@ -11,8 +11,8 @@ status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 à préparer
 _Mis à jour le 2026-11-29, après #3387 (PR 2, Résoudre une équation)._
 
 - **État** : PR 1 (#3377, Tabuler) et PR 2 (#3387, `.résoudre f(x) = …` + bouton « Résoudre », une étape par morceau) mergées. Non déployées (`deploy:prod` sur demande de David seulement).
-- **Prochaine action** : PR 3, inéquations (`.résoudre f(x) < 4` → `S = ]−∞ ; 2[`) : détailler sa phase 0 (§ Phase 0, PR 3) et la faire valider par David AVANT tout code. Piste : `piecewise-solve.ts` (même découpage), `solveSteps` d'une inéquation sur l'ensemble du morceau (aujourd'hui `restrictedSteps` ne prend que des solutions isolées : à étendre aux ensembles).
-- **En attente de David** : validation de la phase 0 de la PR 3 (pas encore écrite). (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
+- **Prochaine action** : PR 3, inéquations (`.résoudre f(x) < 4` → `S = ]−∞ ; 2[`) : phase 0 écrite (§ Phase 0, PR 3), attendre la validation de David (et Q1) AVANT tout code. Piste : `piecewise-solve.ts` (même découpage), `solveSteps` d'une inéquation sur l'ensemble du morceau (aujourd'hui `restrictedSteps` ne prend que des solutions isolées : à étendre aux ensembles).
+- **En attente de David** : validation de la phase 0 de la PR 3 et sa Q1 (ligne « on garde les nombres du morceau »). (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
 - **Pièges en cours** : édition par heredoc Python long bloquée par une garde de sécurité → script dans le scratchpad, `python3 -I <script>`. `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable aujourd'hui).
 - **Worktree / branche** : aucun (celui de la PR 2 retiré).
 
@@ -86,9 +86,35 @@ Ou seulement la réponse `S = {2}`, sans étapes ?
 **Q2 (David)** : je fais la PR 1 seule d'abord (petite, utile tout de suite), puis la PR 2 après votre
 réponse à Q1 ? Ou les deux d'un coup ?
 
-### PR 3 — Résoudre une inéquation (pour mémoire, détaillée après la PR 2)
+### PR 3 — Résoudre une inéquation (à valider par David)
 
-- `.résoudre f(x) < 4` → `S = ]−∞ ; 2[` : tout x < 0 (x < 4 toujours vrai), et 0 ≤ x < 2.
+Mesuré le 2026-11-29 : le moteur donne déjà le bon ensemble sur un morceau (`x < 4 dans ]−∞ ; 0[` →
+`]−∞ ; 0[`, `x^2 < 4 dans [0 ; +∞[` → `[0 ; 2[`, `x > 4 dans ]−∞ ; 0[` → `∅`), mais **sans étapes**
+quand on lui donne l'ensemble ; sans ensemble, `x^2 < 4` a ses étapes (→ `]−2 ; 2[`).
+
+- Nominal : `.résoudre f(x) < 4` → `S = ]−∞ ; 2[`. Pour x < 0 : x < 4, vrai pour tous ces nombres ;
+  pour x ≥ 0 : x² < 4 donne ]−2 ; 2[, on garde [0 ; 2[ ; on réunit.
+- Nominal : les quatre signes `<`, `>`, `≤`, `≥` (et `\le`, `\geq`…). `.résoudre f(x) > 0` →
+  `S = ]0 ; +∞[` (x < 0 n'en donne aucun ; x ≥ 0 : x² > 0 donne tout sauf 0, on garde ]0 ; +∞[).
+- Limite, à la coupure : `.résoudre f(x) ≤ 0` → `S = ]−∞ ; 0]` (]−∞ ; 0[ et {0} réunis en un seul
+  intervalle, pas `]−∞ ; 0[ ∪ {0}`).
+- Limite : aucune solution → `S = ∅` ; tous les nombres → `S = ℝ`.
+- Limite : morceau constant (`2 pour x < 0`) : `2 < 4` vraie → tout le morceau ; fausse → rien
+  (comme l'équation de la PR 2). Morceau en un point (`1 pour x = 0`) : 0 gardé si `1 < 4`.
+- Limite : `.résoudre f(x) < g(x)` (g ordinaire) : chaque morceau de f contre g, comme la PR 2.
+- Refus gardés, comme la PR 2 : `dans`, deux fonctions par morceaux, une fonction qui cite f
+  (`g(x) = f(x) + 1`), `f(2x)`, `f′`, `≠`. Un morceau que le moteur ne sait pas faire : « Pour x < 0 :
+  je ne sais pas encore résoudre … ».
+- Pas de bouton neuf : la carte n'a que « Résoudre f(x) = 0 ».
+
+**Q1 (David)** : les étapes, une par morceau comme la PR 2, avec une ligne de plus « on garde » :
+
+> Pour x ≥ 0, f(x) = x² : x² < 4 (étapes habituelles) → x entre −2 et 2 ;
+> on garde les nombres ≥ 0 : [0 ; 2[.
+> On réunit : S = ]−∞ ; 2[
+
+Je résous d'abord le morceau comme une inéquation ordinaire (les étapes que l'élève connaît), puis je
+garde les nombres du morceau. Ça te va ?
 
 ## PR 1 — Tabuler (`feat/morceaux-tabuler`)
 
