@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, revue corrigée et essai local fait._
+_Mis à jour le 2026-11-29, F10 et N3 tranchés (« je te suis »)._
 
-- **État** : lot écrit, revu (`code-reviewer` Opus) et corrigé ; 21 fichiers verts (`question:specs`) ; 8 modèles neufs créés en base LOCALE et vus dans l'aperçu (`/dashboard/admin/questions/<id>/preview`, ids dans le scratchpad, fichiers restaurés).
-- **Prochaine action** : appliquer les réponses de David (F10, N3) ; puis David lance `create-questions --publier` (neufs) en prod ; je commite les ids, j'écris les migrations de rangement et de contenu, `security-auditor`, PR.
-- **En attente de David** : F10 (retirer la variation en double ? recommandé) et N3 (signe − devant la barre : (a) consigne + ½ point recommandé, ou (b) reporter).
-- **Pièges en cours** : les scripts lisent `.env` (PROD) : pour la base locale, `set -a; . ./.env.local; set +a` avant ; relancer un script Python écrase le formatage des JSON (`pnpm format` après) ; header de commit ≤ 100 caractères.
+- **État** : lot prêt : 12 modèles publiés complétés (35 variations, `-publies/`) et 8 modèles neufs (26 variations, `-neufs/`, sans id) ; 20 fichiers verts (`question:specs`). d15b096f retiré du lot et sa réservation levée (`b7eece2e1b`).
+- **Prochaine action** : David lance, depuis ce worktree, `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-calcul-litteral-neufs --publier` (prod, brouillons) ; je commite les ids, j'écris les migrations de rangement (N1 à N4 2-262, N5 sans point, N6 et N8 2-279, N7 2-280) et de contenu (12 publiés), `security-auditor`, PR.
+- **En attente de David** : la commande `--publier` ci-dessus.
+- **Pièges en cours** : les scripts lisent `.env` (PROD) ; base locale : `set -a; . ./.env.local; set +a` ; relancer un script Python écrase le formatage (`pnpm format`) ; header de commit ≤ 100 caractères ; une forme `acceptable` d'un motif ne peut pas avoir de message propre (N3 : ½ point avec la phrase par défaut).
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-calcul-litteral`, `feat/idees-2de-calcul-litteral`.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
@@ -96,3 +96,12 @@ par ±1 exclue (N6) ; ligne en double (834c734f v3) ; consignes complétées (71
 834c734f v4 : fraction irréductible). Reste N3 (signe − devant la barre), en attente de David.
 Essai local : 8 brouillons créés, aperçus N3, N5, N6 relus (rendu et réponses justes), 0 erreur de console
 hors analytics de Vercel.
+
+### Décisions de David (2026-11-29, « je te suis », suite)
+
+- **F10 retirée** : la variation « m négatif » existait déjà (2ᵉ de d15b096f). d15b096f quitte le lot,
+  réservation levée.
+- **N3, option (a)** : consigne « écris le signe − au numérateur » ; motif `u/v` avec `acceptable: '-(u/v)'`
+  (`'-u/v'` se lit (−u)/v et ne reconnaît pas le signe devant la barre). Une réponse juste avec le − devant
+  la barre vaut ½ point, avec la phrase par défaut : ni le `message` du motif ni une erreur prévue de même
+  valeur ne s'affichent pour une forme `acceptable` (`expected-errors.ts` ne les lit que sur `bad_form`).
