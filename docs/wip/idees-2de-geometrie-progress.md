@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 validée par David (« je te suis »)._
+_Mis à jour le 2026-11-29, lot en cours d'écriture (4 agents)._
 
-- **État** : phase 0 validée, toutes les recommandations suivies (§ « Réponse de David »). 19 modèles publiés réservés dans `idees-ailleurs-repartition.md` (main, 2026-11-29) ; outil 93 (extrémité imposée) noté, pas maintenant.
-- **Prochaine action** : écrire le gros lot d'un coup (skill `idees-rubrique` § 3) :
-  - 7 modèles neufs (N1 à N5 ; Q2 : « Résoudre un système » et « Problème à deux inconnues », sans point) par script `docs/wip/questions/idees-2de-geometrie-<x>.py` → `scripts/questions/idees-2de-geometrie-<x>/` ;
-  - variations des 19 réservés (V1 à V17, plus Q1 : f5585668 gagne le niveau 2 et une variation « x = a ») : export dans `scripts/questions/idees-2de-geometrie-publies/`, ajouts à la fin, `migration-contenu.ts` ;
-  - testSpecs, erreurs prévues (3 par case), coup de pouce par variation ; `question:specs`, sondes, essai en base locale.
+- **État** : phase 0 validée. Branche renommée `feat/idees-2de-geometrie` (à jour d'`origin/main`) ; 19 publiés exportés de prod dans `scripts/questions/idees-2de-geometrie-publies/` (0036cc58c0). Lot écrit par 4 agents : `docs/wip/questions/idees-2de-geometrie-{neufs-a,neufs-b,publies-a,publies-b}.py` → `scripts/questions/idees-2de-geometrie-{neufs,publies}/`.
+- **Prochaine action** : relire le lot (tirages, specs, sondes), essai en base locale, PR des fichiers (1re PR) ; puis David : `create-questions --publier` des 7 neufs ; 2e PR : migrations de rangement (neufs + niveau 2 de f5585668) et de contenu (publiés).
 - **En attente de David** : rien
-- **Pièges** : bornes avant d'écrire (`bornes/lycee/2de.md`, collège pour V13 à V17) ; Q1 contredit l'exception du 2026-11-06 de `garde-niveaux-tags` (la retirer pour f5585668) ; niveaux numérotés relevés en prod juste avant la migration
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-geometrie`, `docs/idees-2de-geometrie` (à renommer en branche de code, ou nouveau worktree `feat/…` sur `origin/main` pour la PR du lot)
+- **Pièges** : bornes (`bornes/lycee/2de.md`, collège pour V13 à V17) ; Q1 : retirer l'exception du 2026-11-06 de `garde-niveaux-tags` pour f5585668 (2e PR) ; niveaux numérotés relevés en prod juste avant la migration.
+- **Nœuds relevés en prod** : N1 `Géométrie > Vecteurs > égalité de vecteurs`, N2 `… > colinéarité`, N3 `… > norme` (2-494 est sur la notion Vecteurs) ; N4 `Géométrie > Géométrie repérée > intersection de deux droites` (2-319) ; N5 `Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine` (2-313) ; Q2 (2 modèles, sans point) `Matrices > Systèmes linéaires > résolution`.
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-geometrie`, `feat/idees-2de-geometrie`
 
 ## Phase 0 (2026-11-29)
 
