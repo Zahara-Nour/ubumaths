@@ -25,10 +25,9 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Informations chiffrées                        | 2I             | 10        | publiée (2026-11-29)                                       | `idees-2de-information-chiffree` |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
 
-⚠️ **Python de Seconde (rubriques 2I et 2P)** : les points 414, 225, 226, 227 et 231 (écrire du Python sans
-hasard) sont publiés par le chantier `questions-2de-programmes` (5 modèles) ; les points 230, 234 et 392
-(programmes qui tirent au hasard) y sont réservés (lot 2). Ne pas créer de modèle dessus : voir
-`docs/wip/questions-2de-programmes-progress.md`.
+⚠️ **Python de Seconde (rubriques 2I et 2P)** : les 8 points « écrire un programme »
+(414, 225, 226, 227, 231, 230, 234, 392) sont publiés par le chantier `questions-2de-programmes` (clos le
+2026-11-29, 8 modèles). Ne pas refaire : voir `docs/archive/wip/questions-2de-programmes-progress.md`.
 
 ## Première
 
@@ -127,9 +126,9 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Symétrie axiale                    | 6G7   | 13        | publiée (2026-11-29) | `idees-6e-symetrie`         |
 | Espace                             | 6G8   | 4         | prise (2026-11-29)   | `idees-6e-espace`           |
 | Organisation et gestion de données | 6P1   | 6         | prise (2026-11-29)   | `idees-6e-donnees`          |
-| Probabilités                       | 6P2   | 3         | libre                |                             |
+| Probabilités                       | 6P2   | 3         | prise (2026-11-29)   | `idees-6e-probabilites`     |
 | Proportionnalité                   | 6P3   | 16        | publiée (2026-11-26) | `idees-6e-proportionnalite` |
-| Pensée informatique                | 6I1   | 10        | libre                |                             |
+| Pensée informatique                | 6I1   | 10        | prise (2026-11-29)   | `idees-6e-informatique`     |
 
 ## Troisième
 
@@ -181,6 +180,10 @@ de contenu appliquée en prod.
 | 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | ed444b1d Construire la médiatrice d'un segment                     | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 | 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
+| ce3c4e11 Compter les cubes d'un assemblage                         | `idees-6e-espace`         | 2026-11-29 |                                      |
+| b80d1619 Nommer un solide, prisme droit compris                    | `idees-6e-espace`         | 2026-11-29 |                                      |
+| e60b68f8 Définition de la bissectrice d'un angle                   | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
+| 03bf0d26 Construire la bissectrice d'un angle                      | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
 
 ## Idées en attente
 
@@ -190,7 +193,7 @@ Ce sont des idées notées pour un modèle déjà réservé, ou reportées par D
   de 1 % sous plusieurs écritures (0,0035 = 35/10 000 = 0,35 %, 2I10-1), à ajouter au brouillon 23751c95
   « Écrire une proportion sous une autre forme ».
 - `idees-6e-angles` (2026-11-28, pour la session de la rubrique « Espace » 6G8) : 6G41, « compléter une
-  représentation en perspective cavalière » (cube ou pavé), rangé sous le préfixe 6G4 mais exercice de solides.
+  représentation en perspective cavalière » (cube ou pavé), rangé sous le préfixe 6G4 mais exercice de solides. Repris par `idees-6e-espace` (2026-11-29) : point de 5e (5-048), **pour la session de 5e** ; le geste de tracé est l'outil n° 102.
 - `ensembles-2de` (plus tard, David, 2026-11-28) : fiche 17, écrire en Python le test « x ∈ [2 ; 5[ »,
   attend la case « programme Python » (outil n° 49, lot `python`). Les fiches 34 et 52 sont faites (#3319), la 16 refusée.
 - `idees-6e-entiers` (plus tard, David, 2026-11-22) : la rose des sommes (6N0A-2), en attente d'un outil

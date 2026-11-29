@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 publiée._
+_Mis à jour le 2026-11-29, F1 et F2 écrites, migration de contenu générée._
 
-- **État** : relevé fait ([relevé](idees-6e-espace-releve.md)) ; phase 0 sur la page à cocher, verdicts vides.
-- **Prochaine action** : lire les verdicts (collection `verdicts`), puis réserver ce3c4e11 et b80d1619 dans le
-  tableau de répartition, exporter les deux modèles de prod, écrire les 2 variations ; ajouter les outils
-  F3, F4, F5 à `outils-manquants.md` et F5 aux « Idées en attente » (pour la 5e).
-- **En attente de David** : les verdicts des fiches F1 à F5 et R.
-- **Pièges en cours** : le bloc ` ```cubes ` n'a qu'un angle de vue : piles plus basses devant (F1). Case texte à
-  une seule réponse : F2 sans pavé ni prisme.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-espace`, `docs/idees-6e-espace` (à remettre sur `origin/main`
-  avant d'écrire).
+- **État** : sur `feat/idees-6e-espace` : ce3c4e11 v4 (F1) et b80d1619 v5 (F2, case texte sans erreurs prévues)
+  écrites, specs vertes ; migration `20261129180111_questions_idees_6e_espace_publies_contenu.sql` et sa fixture.
+- **Prochaine action** : test d'intégration `migrations-contenu-publie` (pile de test prise à 19 h 04), essai
+  en base locale et à l'écran, revue `code-reviewer`, PR, merge, `db:migrate`, puis relecture dans `/dev/modeles`.
+- **En attente de David** : rien.
+- **Pièges en cours** : une variable qui vaut un mot seul est lue comme un nom de variable (mettre le mot dans
+  l'attendu). zsh : tableaux indexés à partir de 1.
+- **Worktree / branche** : `../ubumaths-wt-idees-6e-espace`, `feat/idees-6e-espace`.
 
 Page à cocher : https://claude.ai/artifact/PHzjfwrSGn6jn4XgzU5kvY (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -20,14 +19,14 @@ Page à cocher : https://claude.ai/artifact/PHzjfwrSGn6jn4XgzU5kvY (Oui / Non / 
 
 Fiches (détail sur la page à cocher et dans le relevé) :
 
-| Fiche | Idée                                                                         | Recommandation                               | Point            |
-| ----- | ---------------------------------------------------------------------------- | -------------------------------------------- | ---------------- |
-| F1    | Cubes manquants pour faire un grand cube de 3 cubes d'arête (27 − présents)  | 1 variation de ce3c4e11                      | 6-209            |
-| F2    | Portrait du cylindre, du cône, de la boule, de la pyramide, du cube : le nom | 1 variation de b80d1619, case texte          | CM1-109, CM2-098 |
-| F3    | Prisme et pyramide à base de 5 à 8 côtés, prisme couché                      | outil à la liste, variations plus tard       | CM2-098          |
-| F4    | Case texte à plusieurs réponses justes (« pavé » ou « pavé droit »)          | outil à la liste                             | —                |
-| F5    | Compléter une perspective cavalière (6G41)                                   | idée en attente pour la 5e, geste à la liste | 5-048            |
-| R     | Vues (dessous, dos hors bornes), comptage, noms des solides dessinés         | rien                                         | —                |
+| Fiche | Idée                                                                         | Recommandation                           | Point            |
+| ----- | ---------------------------------------------------------------------------- | ---------------------------------------- | ---------------- |
+| F1    | Cubes manquants pour faire un grand cube de 3 cubes d'arête (27 − présents)  | 1 variation de ce3c4e11                  | 6-209            |
+| F2    | Portrait du cylindre, du cône, de la boule, de la pyramide, du cube : le nom | 1 variation de b80d1619, case texte      | CM1-109, CM2-098 |
+| F3    | Prisme et pyramide à base de 5 à 8 côtés, prisme couché                      | outil n° 100, variations plus tard       | CM2-098          |
+| F4    | Case texte à plusieurs réponses justes (« pavé » ou « pavé droit »)          | outil n° 101                             | —                |
+| F5    | Compléter une perspective cavalière (6G41)                                   | idée en attente pour la 5e, outil n° 102 | 5-048            |
+| R     | Vues (dessous, dos hors bornes), comptage, noms des solides dessinés         | rien                                     | —                |
 
 CM2-098 est relié comme automatisme de 6e (`curriculum_point_automatismes`) : F2 et F3 servent la 6e sans tag
 de plus. Question d'accès : personne ne gagne d'accès (variations de modèles publiés).
@@ -37,3 +36,10 @@ de plus. Question d'accès : personne ne gagne d'accès (variations de modèles 
 - 2026-11-29 : rubrique réservée sur `main` (f0c9f55d06). Les 4 exercices 6G8 et 6G41 lus dans la copie
   locale ; nos modèles relevés en prod (6-181, 6-208, 6-209, volumes de 6e, solides de tous les niveaux) ; bloc
   ` ```solide `, bloc ` ```cubes ` et juge des cases texte lus dans le code. Page à cocher publiée.
+- 2026-11-29 : David valide la phase 0 (« je valide », aucune note sur la page). Modèles réservés, outils
+  100 à 102 notés (le n° 99 venait d'être pris par une autre session), 6G41 rendu à la 5e.
+- 2026-11-29 : F1 écrite sur `feat/idees-6e-espace` (ce3c4e11 v4, 3 erreurs prévues, 15 specs vertes, 1 200
+  tirages). F2 bloquée : le générateur refuse les erreurs prévues sur une case texte ; question posée à David.
+- 2026-11-29 : question F2 : David répond « je te suis » à la question à deux choix → option 1 (ma
+  recommandation) : case texte sans erreurs prévues, outil n° 103. F2 écrite (29 specs vertes, 1 000 tirages),
+  migration de contenu générée pour les deux modèles.
