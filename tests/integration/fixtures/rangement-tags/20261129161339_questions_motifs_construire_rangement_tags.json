@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261129161339_questions_motifs_construire_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "974dd27b-89e8-4b3c-9e3b-612d4e08b2f3",
+			"title": "Motif évolutif : construire l'étape suivante",
+			"fichier": "6-motif-construire-l-etape-suivante.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		},
+		{
+			"id": "557f32a9-d457-4c40-8461-944b4001123f",
+			"title": "Motif évolutif : construire l'étape suivante",
+			"fichier": "cm1-motif-construire-l-etape-suivante.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["CM1-066"]
+		},
+		{
+			"id": "dcb448fb-b2ce-4129-95a3-ab58d20106b1",
+			"title": "Motif qui grandit dans plusieurs sens : construire l'étape suivante",
+			"fichier": "cm2-motif-construire-l-etape-suivante.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["CM2-069"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
