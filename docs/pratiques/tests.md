@@ -403,6 +403,14 @@ David est presque toujours à distance et veut le moins possible de vérificatio
 Les pages connectées se vérifient en local, avec les comptes fictifs (`pnpm voir --compte`,
 `pnpm test:verifs`).
 
+**Un composant seul, joué par ses vrais gestes** (une case « figure », sans page qui la montre) :
+un test navigateur jetable (`*.svelte.test.ts`, rendu de `FlashCard`, touchers par `dispatchEvent`)
+exporte `document.documentElement.outerHTML` par `console.warn`, en morceaux de 6 000 caractères
+(la capture `page.screenshot` du navigateur de test est cassée) ; on recolle les morceaux du
+journal de `pnpm test:client`, on retire les `<script>`, puis Playwright fait l'image du fichier,
+**avec une feuille qui met les animations à 0 s** (sinon l'image sort pâle, prise pendant le
+fondu). Le test jetable se retire avant la PR (chantier `outil-compas-arcs`, 2026-11-29).
+
 Reste à David, et à lui seul : le vrai iPhone (clavier, barres de Safari, zones de sécurité), le
 vidéoprojecteur, la prod avec un vrai compte (la session n'entre aucun mot de passe réel), un
 courriel reçu sur une vraie adresse. Seules ces vérifications deviennent une ligne de

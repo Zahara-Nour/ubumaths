@@ -107,7 +107,7 @@ Figure composée, plusieurs constructions jugées dans une même figure (ancien 
 
 Arcs de cercle au compas, tracés et jugés (ancien n° 84 : `verifier: arc(A, O, B)`, l'arc suit le doigt, deux morceaux = un arc, messages cercle entier / mauvais centre / mauvais côté / il manque / arc de trop) — #3353, 2026-11-29. CM1-105 et CM2-095 peuvent avoir leur modèle de forme faite d'arcs.
 
-Reports bout à bout au compas, jugés en longueur totale (ancien n° 83 : `verifier: segment AB = DE + EF + FD sur [Ax)`, palette Report · Segment, papier uni, B construit et AB = la somme ; messages trop court / trop long / à l'œil) — PR de `feat/outil-compas-arcs-83`, 2026-11-29. CE2-043 et 6-148 peuvent avoir leur modèle (périmètre reporté).
+Reports bout à bout au compas, jugés en longueur totale (ancien n° 83 : `verifier: segment AB = DE + EF + FD sur [Ax)`, palette Report · Segment, papier uni, B construit et AB = la somme ; messages trop court / trop long / à l'œil) — #3359, 2026-11-29. CE2-043 et 6-148 peuvent avoir leur modèle (périmètre reporté).
 
 Arrondi trop court = demi-point (ancien n° 78 : « zéros utiles », 3 pour 3,00 au centième → `unoptimal_form`, violation `rounding` et message « Au centième, on écrit 3,00 ») — 4075445c98, 2026-11-26, livré avant d'être pris ; vu par la revue de Seconde (#3319).
 
