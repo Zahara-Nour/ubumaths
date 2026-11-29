@@ -8,13 +8,13 @@ status: ouvert, lot écrit
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR de rangement._
+_Mis à jour le 2026-11-29, après #3396._
 
-- **État** : #3391 mergée ; brouillons créés en prod par David (`557f32a9` CM1, `dcb448fb` CM2, `974dd27b` 6e). PR de rangement (JSON avec id, migration générée `20261129161339_questions_motifs_construire_rangement_tags.sql` + fixture) : test d'intégration vert.
-- **Prochaine action** : PR de rangement mergée → `pnpm check:migrations --pr <n>` avant, puis `db:migrate` depuis le dépôt principal (`migration list --linked` d'abord) → vérifier nœud et tags en prod → relecture par David dans `/dev/modeles?titre=construire%20l'étape` → publication (`publier-lot.ts`, lancée par David).
-- **En attente de David** : rien avant le merge de la PR de rangement ; ensuite la relecture.
-- **Pièges en cours** : les 3 JSON avec id sont aussi modifiés (non commités) dans le dépôt principal, copie faite d'ici ; la règle de lot (gros lot, tout d'un coup, cf. mémoire « gros lots de modèles ») ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
-- **Worktree / branche** : `../ubumaths-wt-motifs-construire-rangement`, `feat/motifs-construire-rangement`.
+- **État** : #3391 et #3396 mergées. Brouillons en prod (`557f32a9` CM1, `dcb448fb` CM2, `974dd27b` 6e) ; migration de rangement `20261129161339` mergée, SEULE en attente en prod (`migration list --linked`), pas encore jouée.
+- **Prochaine action** : après le `db:migrate` de David, vérifier nœud et tags en prod (MCP : jeton absent ce jour → requête par David ou `/dev/modeles?point=CM1-066`) → relecture de David → publication (`publier-lot.ts --dir <chemin absolu>`, lancée par David).
+- **En attente de David** : `! pnpm db:migrate` depuis le dépôt principal (écriture en prod refusée au mode auto), puis relecture dans `/dev/modeles?titre=construire%20l'étape`.
+- **Pièges en cours** : `create-questions`/`publier-lot` : `--dir` en chemin ABSOLU du worktree (règle du 2026-11-29, d1272dab3d) ; la règle de lot (gros lot, tout d'un coup, cf. mémoire « gros lots de modèles ») ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Contexte
 
