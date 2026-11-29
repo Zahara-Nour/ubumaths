@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 envoyée à David._
+_Mis à jour le 2026-11-29, phase 0 tranchée (« je te suis »)._
 
 - **État** : relevé écrit (`idees-2de-calcul-litteral-releve.md`, verdicts revérifiés en base) ; phase 0 sur la page à cocher (24 fiches : F1 à F14 variations de 14 modèles publiés, N1 à N8 modèles neufs, O1 outil, R laissées).
-- **Prochaine action** : lire les verdicts (`ArtifactData list verdicts`), consigner, réserver les 14 modèles publiés retenus dans le tableau de répartition, puis écrire le gros lot.
-- **En attente de David** : verdicts de la page à cocher, dont la question de N5 (modèle sans point ?).
+- **Prochaine action** : écrire le gros lot (scripts `docs/wip/questions/idees-2de-calcul-litteral-{publies,neufs}.py`) ; 13 modèles réservés (`0e8ce7ddff`), exportés de prod (`0f0ef6a9ad`).
+- **En attente de David** : rien.
 - **Pièges en cours** : 2N52 et 2N61 n'existent plus qu'en anciennes versions (contenu en 2L22, 2L31) ; N3 suppose une règle « un seul quotient », à vérifier avant d'écrire ; la case « résolution » ne finit que sur `x = valeur`.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-calcul-litteral`, `feat/idees-2de-calcul-litteral`.
 
@@ -56,3 +56,15 @@ Questions posées à David :
   de 2de). Recommandation : modèle rangé sans point.
 - **O1** : l'ajouter à la liste des outils manquants, « plus tard ».
 - **Question d'accès** des migrations : personne ne gagne d'accès (rangement et variations).
+
+### Décisions de David (2026-11-29, « je te suis » sur mes recommandations)
+
+- Retenues telles quelles : F1, F3 à F7, F9, F12 à F14, N1, N2, N4, N6, N7, N8.
+- F2 : la seule variation des résistances en parallèle. F8 : tarifs et figure (pas le programme de
+  calcul). F10 : m négatif seulement (pas la racine). **F11 abandonnée** (57585d68 non réservé).
+- N3 : à écrire si une règle impose « un seul quotient » ; sinon reportée et ajoutée aux outils
+  manquants. Vérifié : un motif `requiredForm` `{ pattern: 'u/v' }` existe (exemple de questions.md
+  § 4, modèle cdb5a1cf) → N3 s'écrit.
+- N5 rangé **sans point** (aucun point de Seconde ne dit « tester une solution »).
+- O1 → outil n° 89 de `outils-manquants.md`, plus tard.
+- Bilan : 13 modèles publiés (36 variations), 8 modèles neufs (26 variations).
