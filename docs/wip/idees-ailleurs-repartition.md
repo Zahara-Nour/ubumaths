@@ -210,6 +210,9 @@ de contenu appliquée en prod.
 | 36abc642 Composer deux évolutions successives                   | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
 | 11f91d46 Pourcentage d'un pourcentage                           | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
 | 5b3bef9f Effectifs, proportions et pourcentages                 | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
+| cd2ffd9b Probabilité de A ou B, de A et B                       | `idees-2de-probabilites`         | 2026-11-29 |                                      |
+| e73b947f Probabilité d'un évènement                             | `idees-2de-probabilites`         | 2026-11-29 |                                      |
+| 247fddd1 Évènement contraire                                    | `idees-2de-probabilites`         | 2026-11-29 |                                      |
 
 ## Idées en attente
 
