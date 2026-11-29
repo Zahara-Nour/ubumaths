@@ -1,0 +1,324 @@
+/**
+ * Forme exigée « toute écriture exacte réduite » (outils-manquants n° 62).
+ *
+ * Sans forme exigée, l'écriture de l'attendue sert de modèle de forme : attendu π/2 − 1/2,
+ * (π − 1)/2 était refusé. Avec cette forme, l'attendue n'est plus un modèle : toute écriture
+ * de même valeur (jugée ailleurs) est juste s'il n'y reste rien à calculer. Sinon elle est
+ * refusée avec ce qu'il reste à faire : fraction à réduire, calcul entre nombres, termes
+ * semblables à regrouper, racine à simplifier.
+ * Décisions de David : phase 0 du 2026-11-29 (journal `outil-ecritures-exactes`).
+ *
+ * La valeur exacte d'un morceau d'écriture est lue par `exactRational` (forme canonique) :
+ * √2 × √2, cos(π/3), ln 1, e⁰ valent un rationnel, donc un calcul reste à faire.
+ */
+
+import type { MathNode, Rational } from '#lib/mathAST/index.ts';
+import {
+	divide,
+	flattenProductShallow,
+	flattenSumShallow,
+	isNumber,
+	toLatex
+} from '#lib/mathAST/index.ts';
+import { extractExactRational } from '#lib/mathAST/common/numeric.ts';
+import { exactRational } from '#lib/mathAST/normal/canonical-form.ts';
+
+// =============================================================================
+// TYPES
+// =============================================================================
+
+/** Ce qu'il reste à faire dans l'écriture (`ok` : rien) */
+export type ExactReducedAnalysis =
+	| { kind: 'ok' }
+	| { kind: 'fraction' }
+	| { kind: 'calculation' }
+	| { kind: 'likeTerms' }
+	| { kind: 'radical' };
+
+type Fault = Exclude<ExactReducedAnalysis['kind'], 'ok'>;
+
+// =============================================================================
+// CONSTANTES
+// =============================================================================
+
+/** Message lu par l'élève, selon ce qu'il reste à faire */
+export const EXACT_REDUCED_FEEDBACK = {
+	fraction: 'Réduis la fraction.',
+	calculation: 'Il reste un calcul à faire.',
+	likeTerms: 'Regroupe les termes semblables.',
+	radical: 'Simplifie la racine.'
+} as const satisfies Record<Fault, string>;
+
+/**
+ * Plus grand k essayé pour trouver un facteur carré k² sous une racine : au-delà, la
+ * racine est tenue pour simplifiée (une saisie de 40 chiffres ne doit pas bloquer le juge).
+ */
+const MAX_SQUARE_FACTOR_ROOT = 10_000n;
+
+// =============================================================================
+// FONCTIONS
+// =============================================================================
+
+/** Parenthèses retirées (le regroupement est porté par l'arbre) */
+function unwrap(node: MathNode): MathNode {
+	return node.type === 'delimiter' && node.delimiters === 'parentheses'
+		? unwrap(node.content)
+		: node;
+}
+
+/** Entier positif porté par un littéral (`4`), sinon `null` */
+function positiveInteger(node: MathNode): bigint | null {
+	const n = unwrap(node);
+	if (!isNumber(n) || !/^\d+$/.test(n.value)) return null;
+	const value = BigInt(n.value);
+	return value > 0n ? value : null;
+}
+
+function gcd(a: bigint, b: bigint): bigint {
+	let [x, y] = [a < 0n ? -a : a, b < 0n ? -b : b];
+	while (y !== 0n) [x, y] = [y, x % y];
+	return x;
+}
+
+/** Entier positif, ou son opposé (`−5`) : la valeur absolue, sinon `null` */
+function signedIntegerMagnitude(node: MathNode): bigint | null {
+	const n = unwrap(node);
+	return n.type === 'opposite' ? positiveInteger(n.operand) : positiveInteger(n);
+}
+
+/**
+ * Rationnel écrit sans calcul : `3`, `0,25`, `−5`, `5/3`, `−5/3` (fraction irréductible
+ * d'entiers, signe devant ou au numérateur). `6/4`, `6/1`, `0,5/2`, `5/−3` n'en sont pas.
+ */
+function isRationalLiteral(node: MathNode): boolean {
+	const n = unwrap(node);
+	if (isNumber(n)) return true;
+	if (n.type === 'opposite')
+		return unwrap(n.operand).type !== 'opposite' && isRationalLiteral(n.operand);
+	if (n.type === 'division') {
+		const num = signedIntegerMagnitude(n.numerator);
+		const den = positiveInteger(n.denominator);
+		return num !== null && den !== null && den > 1n && gcd(num, den) === 1n;
+	}
+	return false;
+}
+
+/** Racine carrée d'un nombre rationnel (`√2`, `√(1/2)`) */
+function isNumericRadical(node: MathNode): boolean {
+	const n = unwrap(node);
+	return (
+		n.type === 'function' &&
+		n.name === 'sqrt' &&
+		n.args.length === 1 &&
+		extractExactRational(n.args[0]) !== null
+	);
+}
+
+/** Les deux écritures ne diffèrent que d'un facteur rationnel (π et 2π, √2 et 3√2) */
+function differByRationalFactor(a: MathNode, b: MathNode): boolean {
+	return exactRational(divide(a, b, 'fraction')) !== null;
+}
+
+/** Une paire du tableau satisfait `test` */
+function somePair<T>(items: readonly T[], test: (a: T, b: T) => boolean): boolean {
+	for (let i = 0; i < items.length; i++) {
+		for (let j = i + 1; j < items.length; j++) {
+			if (test(items[i], items[j])) return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Coefficient entier d'un terme (`2π` → 2, `π` → 1, `−3√2` → 3) ; `null` s'il porte une
+ * fraction ou un décimal (le terme n'est pas « entier » : pas de fraction à réduire lue ici).
+ */
+function integerCoefficient(term: MathNode): bigint | null {
+	let coefficient = 1n;
+	for (const { factor } of flattenProductShallow(unwrap(term))) {
+		const f = unwrap(factor);
+		const inner = f.type === 'opposite' ? unwrap(f.operand) : f;
+		if (inner.type === 'division') return null;
+		if (!isNumber(inner)) continue;
+		const value = positiveInteger(inner);
+		if (value === null) return null;
+		coefficient *= value;
+	}
+	return coefficient;
+}
+
+/** PGCD des coefficients entiers des termes (`2π − 2` → 2), `null` si l'un n'est pas entier */
+function integerContent(node: MathNode): bigint | null {
+	let content = 0n;
+	for (const { term } of flattenSumShallow(unwrap(node))) {
+		const t = unwrap(term);
+		const coefficient = integerCoefficient(t.type === 'opposite' ? t.operand : t);
+		if (coefficient === null) return null;
+		content = gcd(content, coefficient);
+	}
+	return content;
+}
+
+/** Une fraction est écrite parmi les termes ou facteurs de `node` (fraction de fractions) */
+function holdsFraction(node: MathNode): boolean {
+	return flattenSumShallow(unwrap(node)).some(({ term }) => {
+		const t = unwrap(term);
+		return flattenProductShallow(t.type === 'opposite' ? unwrap(t.operand) : t).some(
+			({ factor }) => unwrap(factor).type === 'division'
+		);
+	});
+}
+
+/** Ce qu'il reste à faire sur `node` lui-même (ses enfants sont lus ensuite) */
+function faultHere(node: MathNode): Fault | null {
+	// Racine : rationnelle (√4), d'une fraction (√(1/2)), d'un entier à facteur carré (√8)
+	if (node.type === 'function' && node.name === 'sqrt' && node.args.length === 1) {
+		const radicand = extractExactRational(node.args[0]);
+		if (radicand !== null) {
+			if (radicand.d !== 1n) return 'radical';
+			for (let k = 2n; k <= MAX_SQUARE_FACTOR_ROOT && k * k <= radicand.n; k++) {
+				if (radicand.n % (k * k) === 0n) return 'radical';
+			}
+		}
+		if (exactRational(node) !== null) return 'radical';
+	}
+
+	// Signe double : −(−π)
+	if (node.type === 'opposite' && unwrap(node.operand).type === 'opposite') return 'calculation';
+
+	// Exposant qui vaut 1 : π¹
+	if (node.type === 'superscript') {
+		const exponent = exactRational(node.superscript);
+		if (exponent !== null && exponent.n === 1n && exponent.d === 1n) return 'calculation';
+	}
+
+	if (node.type === 'division') {
+		const num = signedIntegerMagnitude(node.numerator);
+		const den = positiveInteger(node.denominator);
+		if (num !== null && den !== null && den > 1n && gcd(num, den) > 1n) return 'fraction';
+		// Dénominateur négatif : π/(−2)
+		if (isNegativeWriting(node.denominator)) return 'calculation';
+		// Même base en haut et en bas : π²/π, e²/e
+		if (sharesBase(node.numerator, node.denominator)) return 'calculation';
+		if (holdsFraction(node.numerator) || holdsFraction(node.denominator)) return 'calculation';
+		const denominator = exactRational(node.denominator);
+		if (denominator !== null && denominator.n === denominator.d) return 'calculation';
+		const numContent = integerContent(node.numerator);
+		const denContent = integerContent(node.denominator);
+		if (numContent !== null && denContent !== null && gcd(numContent, denContent) > 1n) {
+			return 'fraction';
+		}
+	}
+
+	// Un calcul qui donne un rationnel, écrit autrement qu'un rationnel (2 × 3, ln 1, e⁰)
+	if (
+		node.type !== 'number' &&
+		node.type !== 'delimiter' &&
+		!isRationalLiteral(node) &&
+		exactRational(node) !== null
+	) {
+		return 'calculation';
+	}
+
+	if (node.type === 'addition' || node.type === 'subtraction') {
+		const terms = flattenSumShallow(node).map(({ term }) => term);
+		const rational = terms.filter((t) => exactRational(t) !== null);
+		if (rational.length > 1) return 'calculation';
+		if (rational.some((t) => exactRational(t)?.n === 0n)) return 'calculation';
+		const symbolic = terms.filter((t) => exactRational(t) === null);
+		if (somePair(symbolic, differByRationalFactor)) return 'likeTerms';
+	}
+
+	if (node.type === 'multiplication') {
+		const factors = flattenProductShallow(node).map(({ factor }) => factor);
+		const rational = factors.filter((f) => exactRational(f) !== null);
+		if (rational.length > 1) return 'calculation';
+		if (rational.some((f) => isUnit(exactRational(f)))) return 'calculation';
+		// Fraction multipliée par un nombre ou une autre fraction : π/2 × 2, ½ × π/3
+		const fractions = factors.filter((f) => unwrap(f).type === 'division');
+		if (fractions.length > 1) return 'calculation';
+		if (fractions.length === 1 && rational.some((f) => f !== fractions[0])) return 'calculation';
+		const symbolic = factors.filter((f) => exactRational(f) === null);
+		if (symbolic.filter(isNumericRadical).length > 1) return 'calculation';
+		if (somePair(symbolic, differByRationalFactor)) return 'calculation';
+	}
+
+	return null;
+}
+
+/** Écriture qui commence par un signe moins (`−2`, `−π`) */
+function isNegativeWriting(node: MathNode): boolean {
+	return unwrap(node).type === 'opposite';
+}
+
+/** Base d'un facteur : `π` pour `π²`, le facteur lui-même sinon (en LaTeX, pour comparer) */
+function baseLatex(factor: MathNode): string {
+	const f = unwrap(factor);
+	return toLatex(f.type === 'superscript' ? f.base : f);
+}
+
+/** Bases non numériques des facteurs d'une écriture (`2π²` → π) */
+function symbolicBases(node: MathNode): Set<string> {
+	const n = unwrap(node);
+	const factors = flattenProductShallow(n.type === 'opposite' ? unwrap(n.operand) : n);
+	return new Set(
+		factors
+			.map(({ factor }) => factor)
+			.filter((f) => exactRational(f) === null)
+			.map(baseLatex)
+	);
+}
+
+/** Le numérateur et le dénominateur ont un facteur de même base (π²/π) */
+function sharesBase(numerator: MathNode, denominator: MathNode): boolean {
+	const top = symbolicBases(numerator);
+	return [...symbolicBases(denominator)].some((base) => top.has(base));
+}
+
+/** 1 ou −1 */
+function isUnit(r: Rational | null): boolean {
+	return r !== null && r.d === 1n && (r.n === 1n || r.n === -1n);
+}
+
+/** Enfants d'un nœud, dans l'ordre de lecture */
+function childrenOf(node: MathNode): MathNode[] {
+	switch (node.type) {
+		case 'addition':
+		case 'subtraction':
+		case 'multiplication':
+			return [node.left, node.right];
+		case 'division':
+			return [node.numerator, node.denominator];
+		case 'opposite':
+		case 'positive':
+			return [node.operand];
+		case 'delimiter':
+			return [node.content];
+		case 'superscript':
+			return [node.base, node.superscript];
+		case 'function':
+			return [...node.args, ...(node.power ? [node.power] : [])];
+		default:
+			return [];
+	}
+}
+
+/** Première chose à faire, en lisant l'écriture de l'extérieur vers l'intérieur */
+function firstFault(node: MathNode): Fault | null {
+	const here = faultHere(node);
+	if (here !== null) return here;
+	for (const child of childrenOf(node)) {
+		const fault = firstFault(child);
+		if (fault !== null) return fault;
+	}
+	return null;
+}
+
+/**
+ * Lit une réponse déjà analysée (parenthèses inutiles retirées) et dit ce qu'il y reste à
+ * faire. La valeur n'est pas jugée ici.
+ */
+export function analyzeExactReduced(node: MathNode): ExactReducedAnalysis {
+	const fault = firstFault(node);
+	return fault === null ? { kind: 'ok' } : { kind: fault };
+}

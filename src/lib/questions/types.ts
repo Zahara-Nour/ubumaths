@@ -1294,6 +1294,10 @@ export interface ConstraintOptions extends Partial<Record<SuperfluRuleId, Constr
  * - 'primeFactors': 2² × 3 × 7, 2 × 2 × 3 × 7, dans tout ordre ; nomme le facteur non premier
  * - 'primeFactorsPowers': idem, facteurs égaux regroupés en puissance (sinon perfectible)
  *
+ * Écriture exacte (`'exactReduced'`, outils-manquants n° 62, `questions/exact-reduced-form.ts`) :
+ * toute écriture de même valeur où il ne reste rien à calculer ((π − 1)/2 comme π/2 − 1/2) ;
+ * l'attendue n'est pas un modèle de forme
+ *
  * Custom pattern: Use a pattern string with placeholders
  * - { pattern: 'a:integer * b:integer' }
  *
@@ -1312,6 +1316,7 @@ export type RequiredForm =
 	| EquationForm
 	| ComplexForm
 	| PrimeFactorForm
+	| 'exactReduced'
 	| {
 			pattern: string;
 			/** Forme juste mais pas celle demandée : perfectible (`(z-7)(z-7)` pour un carré) */

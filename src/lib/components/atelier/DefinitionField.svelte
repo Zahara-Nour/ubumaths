@@ -8,12 +8,13 @@
 	 * définition illisible porte son erreur (message de la carte) ; on ne garde
 	 * pas « l'ancienne courbe » à côté : une seule vérité.
 	 */
-	import { onMount } from 'svelte';
+	import { flushSync, onMount } from 'svelte';
+	import { convertLatexToMarkup } from 'mathlive';
 	import { on } from 'svelte/events';
 	import type { MathfieldElement } from 'mathlive';
 	import MathField from '#lib/components/MathField.svelte';
 	import { useAtelier } from '#lib/atelier/context.ts';
-	import { definitionFromField, fieldLatexOf } from '#lib/atelier/mathfield.ts';
+	import { definitionFromField, fieldLatexOf, withDecimalCommas } from '#lib/atelier/mathfield.ts';
 	import { internalDefinition, typedLetterOf } from '#lib/atelier/letter.ts';
 	import {
 		intervalWord,
@@ -26,6 +27,7 @@
 	import { displayName } from '#lib/atelier/names.ts';
 	import type { AtelierObject } from '#lib/atelier/types.ts';
 	import { isConstruction } from '#lib/atelier/construction.ts';
+	import { restingLinesOf } from '#lib/atelier/piece-lines.ts';
 
 	interface Props {
 		object: AtelierObject;
@@ -102,7 +104,24 @@
 	 * du texte rangé, et la fermeture l'écrivait comme si on l'avait tapée
 	 * (revue du lot 2a, A).
 	 */
-	let dirty = false;
+	let dirty = $state(false);
+
+	/** Le champ a-t-il le focus ? Sans lui, une fonction par morceaux s'écrit en lignes. */
+	let focused = $state(false);
+
+	/**
+	 * Au repos, une fonction par morceaux : un morceau par ligne, derrière
+	 * l'accolade (chantier `carte-morceaux-lignes`, David, 2026-11-29). Jamais
+	 * pendant la modification, ni après un refus : les lignes de l'ANCIENNE
+	 * définition feraient croire que la saisie est rangée.
+	 */
+	const resting = $derived.by(() => {
+		if (commit !== 'validate' || focused || dirty || refusal !== null) return null;
+		const lines = restingLinesOf(object, atelier.functionNames, letter);
+		if (lines === null) return null;
+		// LaTeX regénéré par `toLatex` depuis l'arbre (`piece-lines.ts`), jamais le texte rangé
+		return { ...lines, markup: convertLatexToMarkup(lines.latex, { defaultMode: 'inline-math' }) };
+	});
 
 	const prefix = $derived(
 		object.kind === 'function'
@@ -158,7 +177,12 @@
 		dirty = false;
 		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part (`interval.ts`)
 		// L'espace tapée d'une fonction (`x\,+\,1`) se voit dans le champ, sans être rangée
-		const shown = object.kind === 'function' ? withoutTypedSpaces(latex) : latex;
+		const shown =
+			object.kind === 'function'
+				? withDecimalCommas(withoutTypedSpaces(latex))
+				: object.kind === 'sequence'
+					? withDecimalCommas(latex)
+					: latex;
 		const { body, written } = splitInterval(shown, 'latex');
 		if (written !== null && object.kind !== 'function') {
 			refusal = ONLY_FUNCTIONS;
@@ -264,6 +288,21 @@
 		if (/^(?:\d+|[A-Za-z])$/.test(denominator ?? '')) element.position = element.position + 1;
 	}
 
+	/**
+	 * Clic, tape ou Tab sur les lignes : la carte repasse sur une ligne, le
+	 * curseur à la fin (Q2). ⚠️ Le champ est montré PUIS focalisé dans le même
+	 * geste (`flushSync`) : sur iPhone, un focus hors du geste n'ouvre pas le clavier.
+	 */
+	function startEditing() {
+		if (!element || focused) return;
+		flushSync(() => {
+			focused = true;
+		});
+		// Après `flushSync` seulement : caché (`display: none`), le champ refuse le focus
+		element.focus();
+		element.position = element.lastOffset;
+	}
+
 	/** Revenir à la définition rangée : la frappe en cours est oubliée. */
 	function restore() {
 		dirty = false;
@@ -357,7 +396,18 @@
 		}
 		if (element && commit === 'validate') {
 			stops.push(on(element, 'keydown', handleKeydown, { capture: true }));
-			stops.push(on(element, 'blur', commitNow));
+			stops.push(on(element, 'focus', () => (focused = true)));
+			// Ranger D'ABORD : un refus (`refusal`) doit être posé avant que les lignes
+			// ne reviennent ; `finally` : une exception ne laisse pas le champ montré
+			stops.push(
+				on(element, 'blur', () => {
+					try {
+						commitNow();
+					} finally {
+						focused = false;
+					}
+				})
+			);
 		}
 		const stopWatching = () => stops.forEach((stop) => stop());
 		// C9 : une carte neuve est prête à taper
@@ -371,7 +421,27 @@
 	});
 </script>
 
-<div class="champ">
+{#if resting}
+	<!-- Au repos : un morceau par ligne. Le champ reste monté (caché) : sa frappe, ses
+	     écouteurs et la sortie qui range ne changent pas -->
+	<button
+		type="button"
+		class="lignes"
+		aria-label={`Modifier la définition de ${object.name} : ${resting.spoken}`}
+		onclick={startEditing}
+		onfocus={startEditing}
+	>
+		{#if showPrefix}
+			<span class="prefixe" aria-hidden="true">{prefix}</span>
+		{/if}
+		<!-- `data-latex` : ce que lisent les vérifications automatisées (`e2e/verifs/`) -->
+		<span class="morceaux" aria-hidden="true" data-latex={resting.latex}>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- LaTeX regénéré par toLatex, voir `resting` -->
+			{@html resting.markup}
+		</span>
+	</button>
+{/if}
+<div class="champ" class:cache={resting !== null}>
 	{#if showPrefix}
 		<span class="prefixe" aria-hidden="true">{prefix}</span>
 	{/if}
@@ -399,6 +469,26 @@
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
 		color: var(--color-destructive);
+	}
+	.champ.cache {
+		display: none;
+	}
+	.lignes {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		max-width: 100%;
+		/* Une ligne trop longue pour l'écran défile dans la carte, sans en déborder */
+		overflow-x: auto;
+		padding: 0.125rem 0.375rem;
+		border: 1px solid transparent;
+		border-radius: 0.375rem;
+		font-size: 1rem;
+		text-align: left;
+		cursor: text;
+	}
+	.lignes:hover {
+		border-color: var(--color-border);
 	}
 	.champ {
 		display: flex;

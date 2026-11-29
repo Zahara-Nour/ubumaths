@@ -141,6 +141,8 @@ Après l'expression, les mots-clés se placent dans n'importe quel ordre ; seule
 - `.taylor e^x ordre 3 en 1` = `.taylor e^x en 1 ordre 3`
 - `.intégrer a*t^2 de 0 à 1 pour t` = `.intégrer a*t^2 pour t de 0 à 1`
 - `.résoudre sin(t)=0 pour t dans [0;2\pi]` = `.résoudre sin(t)=0 dans [0;2\pi] pour t`
+- `.résoudre x^2=a dans [0;1]` (a sans valeur) : refusé, « Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier. » — on ne sait pas si la solution est dans l'intervalle (2026-11-29).
+- Un intervalle mal écrit est refusé en citant la ligne tapée : `dans [-3,3]` → « Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\pi], pas « [-3,3] ». »
 
 ### Sans accents
 

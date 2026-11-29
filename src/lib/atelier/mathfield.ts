@@ -147,7 +147,7 @@ function expressionFieldLatex(
  * `2,5x`, pas le `2.5` de `toLatex` ; ses arguments séparés par « ; » :
  * `max(2,5 ; x)`, pas `2,5, x`.
  */
-function coordinateLatex(ast: MathNode): string {
+export function coordinateLatex(ast: MathNode): string {
 	return argumentSeparatorsShown(forMathlive(toLatex(ast))).replace(/(\d)\.(\d)/g, '$1{,}$2');
 }
 
@@ -270,6 +270,17 @@ function naturalQuantityLatex(latex: string): string | null {
 			.replace(/(\d),(\d)/g, '$1{,}$2')
 			.replace(/\s+/g, '')
 	);
+}
+
+/**
+ * `3,5` tapé dans la carte d'une fonction ou d'une suite : le champ rend une
+ * virgule NUE, que la lecture LaTeX prend pour un séparateur (« « 3,5 » n'est
+ * pas une expression valide », signalé par David le 2026-11-29). Entre deux
+ * chiffres, elle devient la virgule décimale de MathLive (`{,}`), comme dans la
+ * console, où `max(1,2)` est refusé (« ; » sépare les valeurs).
+ */
+export function withDecimalCommas(latex: string): string {
+	return latex.replace(/(\d),(?=\d)/g, '$1{,}');
 }
 
 /**

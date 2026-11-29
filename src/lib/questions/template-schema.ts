@@ -60,7 +60,8 @@ export const requiredFormSchema = z.union([
 		'power',
 		...EQUATION_FORMS,
 		...COMPLEX_FORMS,
-		...PRIME_FACTOR_FORMS
+		...PRIME_FACTOR_FORMS,
+		'exactReduced'
 	]),
 	z.object({
 		pattern: z.string(),
@@ -460,7 +461,8 @@ const requiredFormStrictZ = z.union([
 		'power',
 		...EQUATION_FORMS,
 		...COMPLEX_FORMS,
-		...PRIME_FACTOR_FORMS
+		...PRIME_FACTOR_FORMS,
+		'exactReduced'
 	]),
 	z
 		.object({
