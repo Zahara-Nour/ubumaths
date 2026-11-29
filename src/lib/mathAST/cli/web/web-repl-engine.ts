@@ -98,6 +98,18 @@ import {
 import { exactValueToShow } from '../../eval/exact-value';
 import { findNodes, mapNode } from '../../transforms';
 import { tidy } from '../../tidy';
+import {
+	hypothesisVerdict,
+	readHypotheses,
+	simplifyFurtherNote,
+	splitHypotheses,
+	type HypothesesReading,
+	type HypothesisSplit
+} from '../../hypotheses';
+import {
+	literalKeepingDomain,
+	type UnderCondition
+} from '../../pedagogical-simplify/under-condition';
 
 // =============================================================================
 // Constants
@@ -258,6 +270,9 @@ function decimalFields(digits: ApproximateDigits | null): {
  */
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 
+/** Les commandes qui lisent `avec` / `dans` comme une hypothèse (étape H). */
+const HYPOTHESIS_COMMANDS: ReadonlySet<string> = new Set(['simplify']);
+
 /** Les commandes d'écriture : elles montrent l'expression telle que tapée, sans la calculer. */
 const WRITING_COMMANDS: ReadonlySet<string> = new Set([
 	'parse',
@@ -318,7 +333,74 @@ export class WebReplEngine {
 	execute(input: string): ReplExecutionResult {
 		// Les messages d'erreur en français, à la sortie : les parseurs et le moteur répondent en
 		// anglais (« Unexpected token: EOF ») — 2026-10-12
-		return withFrenchErrors(this.executeInput(input));
+		return withFrenchErrors(this.executeUnderHypotheses(input));
+	}
+
+	/**
+	 * `avec CONDITION` / `dans ENSEMBLE` (étape H de `registre-reference`) :
+	 * l'hypothèse est coupée AVANT tout calcul, la ligne se calcule sans elle,
+	 * puis la lit — la simplification sous condition a lieu si l'hypothèse la
+	 * garantit, sinon la ligne garde l'écriture et la note dit pourquoi. Sans
+	 * hypothèse, la note dit qu'on peut simplifier davantage, et comment.
+	 */
+	private executeUnderHypotheses(input: string): ReplExecutionResult {
+		const assumed = this.hypothesisOf(input.trim());
+		if (assumed === null) {
+			const result = this.executeInput(input);
+			const under = result.underCondition;
+			if (!result.success || under === undefined) return result;
+			return {
+				...result,
+				note: simplifyFurtherNote(under.conditions, under.narrows ? under.ast : undefined)
+			};
+		}
+		if (!assumed.reading.ok) {
+			return {
+				success: false,
+				output: assumed.reading.message,
+				error: { code: 'INPUT_REFUSED', message: assumed.reading.message }
+			};
+		}
+		const result = this.executeInput(assumed.split.expression);
+		if (!result.success) return result;
+		const verdict = hypothesisVerdict(
+			result.underCondition,
+			assumed.reading.hypotheses,
+			assumed.split.written
+		);
+		if (verdict.kind !== 'applied') return { ...result, note: verdict.note };
+		const { underCondition: _used, ...rest } = result;
+		return {
+			...rest,
+			output: toCustom(verdict.under.ast),
+			ast: verdict.under.ast,
+			answer: verdict.under.answer
+		};
+	}
+
+	/**
+	 * L'hypothèse d'une ligne, lue ; `null` si la ligne n'en porte pas : pas de
+	 * mot-clé, une commande qui ne la lit pas (`.solve` a son propre `dans`),
+	 * une définition ou une équation.
+	 */
+	private hypothesisOf(
+		line: string
+	): { readonly split: HypothesisSplit; readonly reading: HypothesesReading } | null {
+		const split = splitHypotheses(line);
+		if (split === null) return null;
+		let expression = split.expression;
+		const command = /^\.(\S+)\s*(.*)$/s.exec(expression);
+		if (command !== null) {
+			const name = this.registry.get(command[1].toLowerCase())?.name;
+			if (name === undefined || !HYPOTHESIS_COMMANDS.has(name)) return null;
+			expression = command[2];
+		} else if (expression.includes('=')) {
+			return null;
+		}
+		const read = readTypedLine(expression);
+		const ast = read.ok ? parse(read.text, this.parseOptions()).ast : undefined;
+		const letters = ast === undefined ? new Set<string>() : getVariables(ast);
+		return { split, reading: readHypotheses(split, letters) };
 	}
 
 	/**
@@ -937,7 +1019,14 @@ export class WebReplEngine {
 		ast: MathNode,
 		unboundVars: Set<string>
 	): ReplExecutionResult {
-		const shown = tidiedExpression(ast);
+		// Une grandeur est déjà mise au propre ; sinon l'écriture qui garde le
+		// domaine, et à côté la simplification qui le changerait (`x/x` : `1`, pour
+		// x ≠ 0), que `avec` / `dans` permettent — le calcul de l'Atelier (étape H)
+		const kept =
+			findNodes(ast, isUnit).length > 0
+				? { shown: tidiedExpression(ast) }
+				: literalKeepingDomain(ast, tidiedExpression(ast));
+		const shown = kept.shown;
 		const varList = [...unboundVars].sort().join(', ');
 
 		const output = `${toCustom(shown)}  (variables: ${varList})`;
@@ -946,7 +1035,8 @@ export class WebReplEngine {
 			success: true,
 			output,
 			ast,
-			answer: toLatex(shown)
+			answer: toLatex(shown),
+			...(kept.under !== undefined && { underCondition: kept.under })
 		};
 	}
 
@@ -1339,6 +1429,7 @@ export class WebReplEngine {
 			latex?: string;
 			answer?: string;
 			approximateLatex?: string;
+			underCondition?: UnderCondition;
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -1366,7 +1457,8 @@ export class WebReplEngine {
 			...(cmdResult.answer !== undefined && { answer: cmdResult.answer }),
 			...(cmdResult.approximateLatex !== undefined && {
 				approximateLatex: cmdResult.approximateLatex
-			})
+			}),
+			...(cmdResult.underCondition !== undefined && { underCondition: cmdResult.underCondition })
 		};
 	}
 

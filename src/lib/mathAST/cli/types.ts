@@ -7,6 +7,7 @@
 
 import type { MathNode } from '../types';
 import type { EvalState } from './core/eval-state';
+import type { UnderCondition } from '../pedagogical-simplify/under-condition';
 
 // =============================================================================
 // Input/Output Formats
@@ -125,6 +126,12 @@ export interface CommandResult {
 	 * écriture tapée pour un résultat exact trop long (`exactTooLong`).
 	 */
 	readonly answer?: string;
+	/**
+	 * La simplification qui CHANGERAIT le domaine, à côté de `answer` qui le
+	 * garde (`x/x` : `1`, pour x ≠ 0) — ce que `avec` / `dans` autorisent
+	 * (`mathAST/hypotheses`, étape H de `registre-reference`).
+	 */
+	readonly underCondition?: UnderCondition;
 	// Toggle support for exact/decimal display (like eval results)
 	/** Exact representation (e.g., "x = -1", "x = sqrt(2)") */
 	readonly exactOutput?: string;

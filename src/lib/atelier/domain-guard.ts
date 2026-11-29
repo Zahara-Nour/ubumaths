@@ -10,6 +10,10 @@
  * pour x ≠ 0 » montre le résultat avec sa condition, et ses étapes. Une
  * condition qu'on ne sait pas écrire (`tan`) : ni simplification, ni bouton.
  *
+ * Le CALCUL de la simplification sous condition vit dans le moteur
+ * (`pedagogical-simplify/under-condition.ts`, chantier `registre-reference`,
+ * étape H) : le registre y lit la même réponse. Ici, seulement le bouton.
+ *
  * @module atelier/domain-guard
  */
 
@@ -18,17 +22,19 @@ import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { PedagogicalSimplifyResult } from '#lib/mathAST/pedagogical-simplify/types.ts';
 import {
 	describeConditions,
-	domainChange,
-	domainChanges,
-	plainConditions,
-	tidyWithConditions,
 	type TidyCondition,
 	type TidyOptions
 } from '#lib/mathAST/tidy/index.ts';
-import { toLatex } from '#lib/mathAST/latex-generator.ts';
-import { computeCost } from '#lib/mathAST/simplify/cost.ts';
-import { stripUnnecessaryBrackets } from '#lib/mathAST/transforms.ts';
-import { withValueInRegister } from '#lib/mathAST/integration/coefficient-register.ts';
+import {
+	engineUnderCondition,
+	guardedKeepingDomain,
+	literalKeepingDomain,
+	tidyFurtherKeepingDomain,
+	tidyUnderCondition,
+	underCondition,
+	type KeptWithCondition,
+	type UnderCondition
+} from '#lib/mathAST/pedagogical-simplify/under-condition.ts';
 
 // =============================================================================
 // Types
@@ -49,13 +55,18 @@ export interface DomainAlternative {
 }
 
 /** La simplification derrière le bouton : sa réponse seule et ses conditions. */
-export interface DomainFacts {
-	readonly conditions: readonly TidyCondition[];
-	/** La réponse en LaTeX, sans « pour … » */
-	readonly answer: string;
-	readonly ast: MathNode;
-	/** Le domaine rétrécit (`ln(x²) → 2 ln x`, § 4.2) : la note dit l'écriture qu'on aurait. */
-	readonly narrows: boolean;
+export type DomainFacts = UnderCondition;
+
+/** Les étapes d'un bouton, et leur résumé. */
+interface ButtonSteps {
+	readonly steps?: readonly RenderedStep[];
+	readonly summary?: readonly RenderedStep[];
+}
+
+/** Une écriture qui garde le domaine, et le bouton de la simplification qui le change. */
+interface Guarded {
+	readonly shown: MathNode;
+	readonly alternative?: DomainAlternative;
 }
 
 // =============================================================================
@@ -78,6 +89,28 @@ function joined(conditions: readonly TidyCondition[]): { text: string; latex: st
 	};
 }
 
+/** Le bouton d'une simplification sous condition : `1\text{,}\quad\text{pour } x \neq 0`. */
+function alternativeOf(under: UnderCondition, steps?: ButtonSteps): DomainAlternative {
+	const { text, latex } = joined(under.conditions);
+	return {
+		label: `Simplifier pour ${text}`,
+		back: BACK,
+		// La virgule en texte : la virgule décimale lirait `0,5,` comme une liste (`0,5 ;`)
+		latex: `${under.answer}\\text{,}\\quad\\text{pour }${latex}`,
+		...(steps?.steps !== undefined && { steps: steps.steps }),
+		...(steps?.summary !== undefined && { summary: steps.summary }),
+		domain: under
+	};
+}
+
+/** L'écriture gardée, et son bouton s'il y a une simplification sous condition. */
+function guardedOf(kept: KeptWithCondition): Guarded {
+	return {
+		shown: kept.shown,
+		...(kept.under !== undefined && { alternative: alternativeOf(kept.under) })
+	};
+}
+
 /**
  * Le bouton d'une simplification qui change le domaine : la réponse, puis sa
  * condition, `1\text{,}\quad\text{pour } x \neq 0`.
@@ -85,24 +118,10 @@ function joined(conditions: readonly TidyCondition[]): { text: string; latex: st
 export function domainAlternative(
 	answer: MathNode,
 	conditions: readonly TidyCondition[],
-	steps?: { readonly steps?: readonly RenderedStep[]; readonly summary?: readonly RenderedStep[] },
+	steps?: ButtonSteps,
 	narrows = false
 ): DomainAlternative {
-	// La réponse du moteur pédagogique garde ses parenthèses de travail
-	// (`ln((x+1))`, `1/((x−1))`), qu'un bouton du § 4.2 montrait
-	const cleaned = stripUnnecessaryBrackets(answer);
-	// `ln(x) ≠ 0` se dit `x ≠ 1` quand la réponse garantit x > 0 (revue du § 4.2)
-	const plain = plainConditions(conditions, cleaned);
-	const { text, latex } = joined(plain);
-	return {
-		label: `Simplifier pour ${text}`,
-		back: BACK,
-		// La virgule en texte : la virgule décimale lirait `0,5,` comme une liste (`0,5 ;`)
-		latex: `${toLatex(cleaned)}\\text{,}\\quad\\text{pour }${latex}`,
-		...(steps?.steps !== undefined && { steps: steps.steps }),
-		...(steps?.summary !== undefined && { summary: steps.summary }),
-		domain: { conditions: plain, answer: toLatex(cleaned), ast: cleaned, narrows }
-	};
+	return alternativeOf(underCondition(answer, conditions, narrows), steps);
 }
 
 /**
@@ -113,11 +132,8 @@ export function tidyAlternative(
 	shown: MathNode,
 	options?: TidyOptions
 ): DomainAlternative | undefined {
-	const { result, conditions } = tidyWithConditions(shown, options);
-	// Un décimal tapé reste décimal (revue : `0,5x/x` donnait `1/2`)
-	return conditions.length === 0
-		? undefined
-		: domainAlternative(withValueInRegister(result, shown), conditions);
+	const under = tidyUnderCondition(shown, options);
+	return under === undefined ? undefined : alternativeOf(under);
 }
 
 /**
@@ -126,59 +142,23 @@ export function tidyAlternative(
  * (`x/x + ln(x)` → `ln(x) + 1`, ln dit déjà x > 0) ; ce qui le change passe
  * au bouton.
  */
-export function tidyFurther(
-	shown: MathNode,
-	options?: TidyOptions
-): { readonly shown: MathNode; readonly alternative?: DomainAlternative } {
-	const { result: tidied, conditions } = tidyWithConditions(shown, options);
-	// Un décimal tapé reste décimal (revue : `0,5x/x` donnait `1/2`)
-	const result = withValueInRegister(tidied, shown);
-	if (conditions.length > 0) return { shown, alternative: domainAlternative(result, conditions) };
-	const change = domainChange(shown, result);
-	return { shown: change !== null && change.length === 0 ? result : shown };
+export function tidyFurther(shown: MathNode, options?: TidyOptions): Guarded {
+	return guardedOf(tidyFurtherKeepingDomain(shown, options));
 }
 
 /**
- * Le bouton du calcul entier du moteur pédagogique (revue du § 4.2). Le moteur
- * s'arrête parfois avant la fin (`ln(x²) − ln(x²)` → `2ln(x) − 2ln(x)`, que
- * `tidy` garde) : `tidy` finit (`0`, pour x ≠ 0). Les étapes ne sont montrées
- * que si elles mènent à cette réponse et valent chacune là où la condition le
- * dit : `ln(x²) → 2 ln x` ne vaut que pour x > 0, pas pour x ≠ 0.
+ * Le bouton du calcul entier du moteur pédagogique (revue du § 4.2) ; ses
+ * étapes ne sont montrées que si elles mènent à la réponse et valent chacune
+ * là où la condition le dit (`engineUnderCondition`).
  */
 export function engineAlternative(
 	input: MathNode,
 	full: PedagogicalSimplifyResult,
-	render: () =>
-		| { readonly steps?: readonly RenderedStep[]; readonly summary?: readonly RenderedStep[] }
-		| undefined
+	render: () => ButtonSteps | undefined
 ): DomainAlternative | undefined {
-	if (full.steps.length === 0) return undefined;
-	const finished = tidyWithConditions(full.result);
-	const engineEnd =
-		finished.conditions.length > 0
-			? withValueInRegister(finished.result, full.result)
-			: full.result;
-	// Le moteur pédagogique peut finir plus long que `tidy` seul : `ln(xy) −
-	// ln(xy)` devient `ln x + ln y − (ln x + ln y)`, où plus rien ne s'annule
-	// sans changer le domaine ; `tidy` y lit `0`, pour xy > 0 (tidy-conditions,
-	// PR D). La réponse la plus courte l'emporte, sans étapes.
-	const direct = tidyWithConditions(input);
-	const end =
-		direct.conditions.length > 0 && computeCost(direct.result) < computeCost(engineEnd)
-			? direct.result
-			: engineEnd;
-	const change = domainChanges(input, end);
-	if (change === null || change.conditions.length === 0) return undefined;
-	const valid =
-		end === full.result &&
-		full.steps.every((step) => {
-			// Le sous-arbre aussi : deux règles d'une même passe partagent leur
-			// instantané global (`e^(ln(x²)) → e^(2ln(x)) → x²`)
-			const at = domainChanges(input, step.globalAfter ?? step.after);
-			const local = domainChanges(step.before, step.after);
-			return at !== null && local !== null && (change.narrows || (!at.narrows && !local.narrows));
-		});
-	return domainAlternative(end, change.conditions, valid ? render() : undefined, change.narrows);
+	const engine = engineUnderCondition(input, full);
+	if (engine === undefined) return undefined;
+	return alternativeOf(engine.under, engine.stepsValid ? render() : undefined);
 }
 
 /**
@@ -186,15 +166,14 @@ export function engineAlternative(
  * calcul, `tidy` d'une expression tapée) : gardée si le domaine ne change pas ;
  * sinon l'expression d'origine, et le bouton de la réponse avec sa condition.
  */
-export function guardedAnswer(
-	input: MathNode,
-	answer: MathNode
-): { readonly shown: MathNode; readonly alternative?: DomainAlternative } {
-	const change = domainChanges(input, answer);
-	if (change === null) return { shown: input };
-	if (change.conditions.length === 0) return { shown: answer };
-	return {
-		shown: input,
-		alternative: domainAlternative(answer, change.conditions, undefined, change.narrows)
-	};
+export function guardedAnswer(input: MathNode, answer: MathNode): Guarded {
+	return guardedOf(guardedKeepingDomain(input, answer));
+}
+
+/**
+ * Une expression littérale tapée (`x/x`, `1/(1/x)`) : son écriture qui garde
+ * le domaine, et le bouton de la simplification qui le change.
+ */
+export function literalGuarded(written: MathNode, shown: MathNode): Guarded {
+	return guardedOf(literalKeepingDomain(written, shown));
 }

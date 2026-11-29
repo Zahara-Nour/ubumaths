@@ -1526,7 +1526,19 @@ qui ne s'écrit pas (`tan(x)/tan(x)`) : ni simplification, ni bouton. Mesuré av
 condition sur la ligne. Tests : `domaine-garde.test.ts`.
 
 **Le réglage, la note, `avec` / `dans`** (tidy-conditions § 3, décisions de David du 2026-10-26 ;
-`domain-mode.ts`, `hypotheses.ts`, `withHypotheses` et `withDomainMode` dans `runInput`) :
+`domain-mode.ts`, `withHypotheses` et `withDomainMode` dans `runInput`) :
+
+> **Depuis l'étape H de registre-reference (2026-11-29), la lecture et la décision vivent dans le
+> moteur** : `mathAST/hypotheses/` (couper, lire, `hypothesisVerdict`, la note « On peut simplifier
+> davantage ») et `mathAST/pedagogical-simplify/under-condition.ts` (la simplification sous
+> condition : réponse, conditions, `narrows`). Le **registre** les appelle aussi
+> (`WebReplEngine.execute`, pour `.simplify` et une expression tapée seule) : `x/x avec x ≠ 0` →
+> `answer` `1` ; hypothèse qui ne suffit pas, ne sert pas ou manque → `answer` gardée et champ
+> `note` ; à côté, le champ `underCondition`. L'Atelier ne garde que le bouton
+> (`domain-guard.ts`), les étapes, le réglage, et sa phrase « pour simplifier, écris
+> « .simplifier … » ». Garde « le registre répond comme l'Atelier » :
+> `mathAST/cli/web/__tests__/hypotheses.test.ts` et le groupe « hypothèses » du corpus.
+> `.factoriser` et `.développer` ne sont pas au registre : l'Atelier leur applique le même verdict.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant
