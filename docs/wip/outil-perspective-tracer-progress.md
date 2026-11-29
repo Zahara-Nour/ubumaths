@@ -1,18 +1,18 @@
 ---
 title: Lot d'outils perspective-tracer (outil n° 102)
 date: 2026-11-29
-status: phase 0 écrite, en attente de David
+status: outil 102 codé, PR à ouvrir
 ---
 
 # Lot `perspective-tracer`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la première PR._
+_Mis à jour le 2026-11-30, avant la PR de l'outil 102._
 
-- **État** : phase 0 de l'outil 102 écrite ci-dessous, rien codé.
-- **Prochaine action** : réponse de David aux questions Q1 à Q4, puis tests rouges.
-- **En attente de David** : Q1 (où vit le geste), Q2 (bouton tirets), Q3 (traits en trop), Q4 (noms).
+- **État** : outil 102 codé et testé (commit 3bbb516e91), revue `code-reviewer` (Opus) lancée, résultat à lire (après un `/clear` : la relancer sur `origin/main...HEAD`), PR pas ouverte.
+- **Prochaine action** : corriger la revue, `merge origin/main`, PR, `pnpm pr:merger`, ligne 102 au § 4 « Livré » d'`outils-manquants.md`, clore le lot.
+- **En attente de David** : rien.
 - **Pièges en cours** : la figure à compléter est aussi touchée par `triangle-losange` et `figure-composee-plus` (en cours) : `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-perspective-tracer` · `feat/outil-perspective-tracer`.
 
@@ -82,3 +82,24 @@ L'élève reçoit l'outil segment (de nœud en nœud) et un interrupteur « trai
 - **Q4 — noms** : sommets nommés comme dans l'exemple (les messages disent [EF]), et sans noms
   (`visible=faux`) les messages disent « l'arête qui part du coin en haut à droite ». Les deux ?
 ````
+
+### Décisions de David (2026-11-30)
+
+« Je valide » mes recommandations : Q1 (a) dans la figure à compléter ; Q2 un interrupteur Trait
+plein · Tirets ; Q3 trait qui n'est pas une arête faux, arête donnée repassée ignorée ; Q4 avec et
+sans noms, avec par défaut ; pas de couleurs pour les arêtes parallèles.
+
+### Fait (2026-11-30)
+
+- Syntaxe : `verifier: pave A ; B ; C ; D ; E ; F ; G ; H` ; F, G, H sont facultatifs et ne sont pas
+  dans la figure (comme leur 6G41 : A à E écrits, le texte dit « le pavé ABCDEFGH »). Ils servent
+  aux messages et aux noms écrits dans la correction.
+- **Écart avec la phase 0** : le bloc ne redessine pas [AE] en tirets lui-même. La figure de départ
+  est le SVG commun (`FigureBlockView`, PDF compris), que le juge ne touche pas. C'est le prof qui écrit
+  `segment(A, E, trait="tirets")` quand [AE] est cachée ; sinon le bloc refuse, et son message
+  donne la ligne à écrire (`assertPave`).
+- Juge `questions/construction/pave.ts`, réponse `segment(…;tirets)`, interrupteur à l'écran,
+  correction (arêtes vues pleines, cachées en tirets, noms F G H), exemple du catalogue, doc
+  `questions.md` et `ubumark.md`.
+- Vu à l'écran : page d'aide du bloc (`pnpm voir`, figure de départ) ; captures du navigateur des
+  tests (tracé en tirets, juste, faux + correction).
