@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3385 (gros lot mergé)._
+_Mis à jour le 2026-11-29, Q4 tranchée (PR `feat/idees-2de-probabilites-n3` à venir)._
 
-- **État** : #3385 mergée (aucune migration) ; lot écrit et vérifié (specs vertes, essai en base locale, rendu vu à 390 px) : N1 « Loi d'un dé truqué » (3 var., 2-499), N2 « Deux tirages sans remise » (4 var., 2-390), 6 variations ajoutées à cd2ffd9b (F1 ×3), e73b947f (F2, F3), 247fddd1 (F4). Modèles publiés réservés dans le tableau.
-- **Prochaine action** : David lance `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-probabilites-neufs --publier` (brouillons en prod), je commite les ids → PR de rangement (N1, N2, 247fddd1) et de contenu (3 publiés), `security-auditor`.
-- **En attente de David** : la création des brouillons en prod (commande ci-dessus) ; **Q4** : 2-500 sur e73b947f est refusé par la base (voir « Gros lot »).
+- **État** : #3385 mergée (lot N1, N2, F1 à F4, aucune migration). Q4 tranchée par David (« je te suis », voie d) : F2 et F3 deviennent le modèle neuf **N3** « Urne numérotée : dénombrer, retrouver un effectif » (2de, « équiprobabilité », 2-500, niveau 1) ; e73b947f n'est plus touché (fichier retiré, réservation levée).
+- **Prochaine action** : PR N3 mergée → David lance `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-probabilites-neufs --publier` (N1, N2, N3 en brouillon), je commite les ids → PR de rangement (N1, N2, N3, 247fddd1 : niveau 2 + 2-498) et de contenu (cd2ffd9b, 247fddd1), `security-auditor`.
+- **En attente de David** : la création des brouillons, après le merge de la PR N3.
 - **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). Dans `{{eval}}`, `i` est l'unité imaginaire : ne jamais nommer une variable `i`. Pas de longue chaîne de `{{if}}` dans une réponse attendue (plafond d'imbrication de `student-answer-safety`) : la calculer dans une variable.
-- **Worktree / branche** : aucun (retiré après #3385) ; la PR de rangement ouvrira un worktree neuf.
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites-n3`, `feat/idees-2de-probabilites-n3`.
 
 ## Gros lot (2026-11-29)
 
@@ -38,7 +38,7 @@ partout (N1 21, N2 23, cd2ffd9b +14, e73b947f +26, 247fddd1 +15).
 - Essai en base locale : 5 brouillons (les publiés en copie « (essai local 2de) »), aperçus vus avec
   `pnpm voir` (N1 et N2), 0 erreur de console.
 
-### Q4 — 2-500 sur e73b947f (à trancher)
+### Q4 — 2-500 sur e73b947f (tranchée le 2026-11-29 : voie d)
 
 La phase 0 disait « F2/F3 prennent aussi 2-500 ». La base le refuse : e73b947f est rangé sous
 « Expériences aléatoires > probabilité simple » et 2-500 est posé sur « Expériences aléatoires >
@@ -51,6 +51,12 @@ Choix possibles :
 - (a) e73b947f reste en 4e seulement, sans 2-500 (recommandé : rien d'autre ne bouge) ;
 - (b) déplacer e73b947f sous « équiprobabilité » et changer son point de 4e (migration à la main) ;
 - (c) écrire F2 et F3 dans un modèle de « équiprobabilité » (101cd4bd, 6e) au lieu de e73b947f.
+
+**Réponse** : (d), proposée après coup et suivie par David (« je te suis ») : F2 et F3 deviennent un
+modèle neuf de Seconde, N3, rangé sous « équiprobabilité » avec 2-500. Raisons : (a) laissait 2-500
+sans modèle en Seconde ; (b) faisait perdre 4-048 à e73b947f ; (c) mettait des nombres premiers dans
+un modèle de 6e (hors bornes). e73b947f n'est plus modifié : la migration de contenu ne touchera que
+cd2ffd9b et 247fddd1.
 
 ## PR de référentiel (2026-11-29)
 

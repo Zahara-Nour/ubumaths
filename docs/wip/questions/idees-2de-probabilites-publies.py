@@ -1,12 +1,11 @@
-"""Ajoute les variations validées aux 3 modèles publiés exportés de prod dans
+"""Ajoute les variations validées aux 2 modèles publiés exportés de prod dans
 scripts/questions/idees-2de-probabilites-publies/ (chantier idees-2de-probabilites).
 
 Phase 0 : fiches de docs/wip/idees-2de-probabilites-progress.md, validées par David le 2026-11-29 :
 - F1 : 3 variations de cd2ffd9b « Probabilité de A ou B, de A et B » (3-033) : P(A) depuis
   P(A ∪ B), A et B incompatibles, depuis P(Ā) et P(B̄) (2P10-6, cas 3 à 5) ;
-- F2 : 1 variation de e73b947f « Probabilité d'un évènement » (4-048) : urne numérotée, nombre
-  premier ou nombre qui contient le chiffre c (2P10-9, 2P10-3 cas 2) ;
-- F3 : 1 variation de e73b947f : retrouver un effectif depuis une probabilité (2P10-3 cas 5) ;
+- F2, F3 : écrites d'abord comme variations de e73b947f, devenues le modèle neuf N3 (Q4, David,
+  2026-11-29 : 2-500 ne peut pas taguer e73b947f, rangé sous « probabilité simple ») ;
 - F4 : 1 variation de 247fddd1 « Évènement contraire » (4-079) : « ne pas perdre », « perdre »
   (2P10-3 cas 1).
 Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de leur variation) ;
@@ -29,7 +28,7 @@ PRIMAIRE = '\\textcolor{{{color:primary.0}}}'
 REPONSE = 'Donne le résultat sous la forme d\'une fraction irréductible ou d\'un nombre décimal.'
 
 # id court → (variations, specs) d'origine en prod (export du 2026-11-29)
-ORIGINE = {'cd2ffd9b': (4, 12), 'e73b947f': (5, 22), '247fddd1': (5, 18)}
+ORIGINE = {'cd2ffd9b': (4, 12), '247fddd1': (5, 18)}
 
 
 def spec(desc, vi, variables_, status, answers, message=None, violations=None):
@@ -204,157 +203,6 @@ sc += [spec('Contraires : 0,65', 2, v, 'correct', ['0{,}65']),
        spec('Contraires : contraire', 2, v, 'incorrect', ['0{,}35'], ERR_COMPL)]
 
 ajouter('cd2ffd9b', vc, sc)
-
-# =============================================================================================
-# F2, F3 — e73b947f « Probabilité d'un évènement » : 2 variations (4-048).
-# =============================================================================================
-
-ve, se = [], []
-
-
-def premiers(n):
-    return [p for p in range(2, n + 1) if all(p % d for d in range(2, int(p ** .5) + 1))]
-
-
-def liste(nombres):
-    return ' ; '.join('$' + str(x) + '$' for x in nombres)
-
-
-# v5 — urne numérotée de 1 à N : j de 1 à 7 « nombre premier », j de 8 à 14 « contient le chiffre
-# c ». Les couples (N, c) retenus séparent les trois erreurs prévues (nombre cc ⩽ N).
-CAS_PREMIERS = [20, 25, 30, 36, 40, 45, 50]
-CAS_CHIFFRE = [(25, 1), (25, 2), (36, 3), (40, 2), (45, 4), (50, 3), (50, 4)]
-CAS = [('p', n, None) for n in CAS_PREMIERS] + [('c', n, c) for n, c in CAS_CHIFFRE]
-
-
-def favorables(cas):
-    k, n, c = cas
-    if k == 'p':
-        return premiers(n)
-    return [x for x in range(1, n + 1) if str(c) in str(x)]
-
-
-def erreurs_cas(cas):
-    """(1 compté premier ou c en unités seulement, 2 oublié ou c en dizaines seulement, impairs
-    ou cc compté deux fois) : nombres de cas favorables comptés par l'élève."""
-    k, n, c = cas
-    if k == 'p':
-        return len(premiers(n)) + 1, len(premiers(n)) - 1, (n + 1) // 2
-    unites = len([x for x in range(1, n + 1) if x % 10 == c])
-    dizaines = len([x for x in range(1, n + 1) if x // 10 == c or x == c])
-    return unites, dizaines, unites + len([x for x in range(1, n + 1) if x // 10 == c])
-
-
-for cas in CAS:
-    assert len({len(favorables(cas)), *erreurs_cas(cas)}) == 4, cas
-
-N_ = choix('j', [n for _, n, _ in CAS])
-C_ = choix('j', [c or 0 for _, _, c in CAS])
-FAV = choix('j', [len(favorables(x)) for x in CAS])
-E1, E2, E3 = (choix('j', [erreurs_cas(x)[i] for x in CAS]) for i in range(3))
-LISTE = choix('j', [liste(favorables(x)) for x in CAS])
-PREMIER = 'j<=7'
-ERR_UN = ('{{if:' + PREMIER + '|$1$ n\'est pas un nombre premier : il n\'a qu\'un seul diviseur.|Tu '
-          'as compté les nombres dont le chiffre des unités est ${{c}}$ : ceux de ${{eval:10*c}}$ à '
-          '${{eval:10*c+9}}$ contiennent aussi le chiffre ${{c}}$.}}')
-ERR_DEUX = ('{{if:' + PREMIER + '|$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$.|'
-            'Tu as oublié des nombres dont le chiffre des unités est ${{c}}$, comme ${{eval:c+20}}$.}}')
-ERR_TROIS = ('{{if:' + PREMIER + '|Un nombre impair n\'est pas forcément premier : $9 = 3 \\times 3$. '
-             'Et $2$, pair, est premier.|Tu as compté ${{eval:11*c}}$ deux fois : il contient le '
-             'chiffre ${{c}}$ deux fois, mais c\'est une seule boule.}}')
-ve.append(variation(
-    'Une urne contient ${{n}}$ boules numérotées de $1$ à ${{n}}$, indiscernables au toucher. On '
-    'tire une boule au hasard.\n\nQuelle est la probabilité que le numéro tiré '
-    '{{if:' + PREMIER + '|soit un nombre premier|contienne le chiffre ${{c}}$}} ? ' + REPONSE
-    + '\n\n$$?$$',
-    # Décomptes dans des variables : 14 {{if}} imbriqués dans la réponse dépassaient le plafond
-    # d'imbrication de la liste blanche des réponses (student-answer-safety)
-    [var('j', '1..14'), var('n', 'eval:' + N_), var('c', 'eval:' + C_), var('nf', 'eval:' + FAV),
-     var('e1', 'eval:' + E1), var('e2', 'eval:' + E2), var('e3', 'eval:' + E3)],
-    '{{eval:nf/n}}',
-    [erreur('{{eval:e1/n}}', ERR_UN,
-            '1 compté comme premier, ou chiffre des unités seulement'),
-     erreur('{{eval:e2/n}}', ERR_DEUX, '2 oublié, ou chiffre des dizaines seulement'),
-     erreur('{{eval:e3/n}}', ERR_TROIS, 'Nombres impairs, ou ' + 'cc compté deux fois')],
-    ['Les ${{n}}$ boules ont la même chance d\'être tirées : '
-     '$P=\\dfrac{\\text{nombre d\'issues favorables}}{\\text{nombre d\'issues}}$.',
-     '{{if:' + PREMIER + '|Les nombres premiers de $1$ à ${{n}}$|Les numéros qui contiennent le '
-     'chiffre ${{c}}$}} sont : ' + LISTE + '. Il y en a ${{nf}}$.',
-     '$P=\\dfrac{ {{nf}} }{ {{n}} }=' + PRIMAIRE + '{ {{solution}} }$.'],
-    '{{if:' + PREMIER + '|Un nombre premier a exactement deux diviseurs, $1$ et lui-même. Écris la '
-    'liste de ceux qui vont jusqu\'à ${{n}}$.|Pense aux numéros dont ${{c}}$ est le chiffre des '
-    'unités, et à ceux dont c\'est le chiffre des dizaines.}}'))
-# n et c sont tirés par l'eval : la spec ne donne que j
-for j, (k, n, c) in enumerate(CAS, start=1):
-    if j not in (1, 4, 8, 13):
-        continue
-    nf = len(favorables((k, n, c)))
-    e1, e2, e3 = erreurs_cas((k, n, c))
-    v = {'j': j}
-    nom = f'Urne de 1 à {n}, ' + ('premier' if k == 'p' else f'chiffre {c}')
-    juste = Fr(nf, n)
-    se += [spec(nom, 0, v, 'correct', [fr(juste)])]
-    if juste.denominator != n:
-        se += [spec(nom + ' : non réduite', 0, v, 'unoptimal_form', [brut(nf, n)],
-                    violations=['reducedFractions'])]
-    if k == 'p':
-        m1 = '$1$ n\'est pas un nombre premier : il n\'a qu\'un seul diviseur.'
-        m2 = '$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$.'
-        m3 = ('Un nombre impair n\'est pas forcément premier : $9 = 3 \\times 3$. Et $2$, pair, est '
-              'premier.')
-    else:
-        m1 = (f'Tu as compté les nombres dont le chiffre des unités est ${c}$ : ceux de ${10 * c}$ '
-              f'à ${10 * c + 9}$ contiennent aussi le chiffre ${c}$.')
-        m2 = f'Tu as oublié des nombres dont le chiffre des unités est ${c}$, comme ${c + 20}$.'
-        m3 = (f'Tu as compté ${11 * c}$ deux fois : il contient le chiffre ${c}$ deux fois, mais '
-              f'c\'est une seule boule.')
-    se += [spec(nom + ' : erreur 1', 0, v, 'incorrect', [fr(Fr(e1, n))], m1),
-           spec(nom + ' : erreur 2', 0, v, 'incorrect', [fr(Fr(e2, n))], m2),
-           spec(nom + ' : erreur 3', 0, v, 'incorrect', [fr(Fr(e3, n))], m3)]
-
-# v6 — retrouver le nombre de boules bleues depuis P(verte) = p/q et le nombre de vertes k × p
-FRACTIONS = [(1, 3), (2, 5), (3, 7), (3, 8), (2, 9), (1, 4), (3, 5), (4, 7), (5, 8), (2, 7)]
-P_ = choix('f', [p for p, _ in FRACTIONS])
-Q_ = choix('f', [q for _, q in FRACTIONS])
-ERR_TOTAL = ('Tu as donné le nombre total de boules : retire les ${{eval:k*p}}$ vertes pour avoir '
-             'les bleues.')
-ERR_SANS_K = ('La fraction $\\dfrac{ {{p}} }{ {{q}} }$ ne donne pas le nombre de boules : l\'urne '
-              'a ${{eval:k*p}}$ vertes, pas ${{p}}$.')
-ERR_DENOM = ('${{q}}$ n\'est pas le nombre de boules : la fraction $\\dfrac{ {{p}} }{ {{q}} }$ '
-             'est simplifiée. L\'urne a ${{eval:k*p}}$ vertes.')
-ve.append(variation(
-    'Une urne contient des boules vertes et des boules bleues, indiscernables au toucher. On tire '
-    'une boule au hasard : la probabilité qu\'elle soit verte est $\\dfrac{ {{p}} }{ {{q}} }$.\n\n'
-    'L\'urne contient ${{eval:k*p}}$ boules vertes. Combien contient-elle de boules bleues ?\n\n'
-    '$$?$$',
-    [var('f', '1..10'), var('k', '2..10'), var('p', 'eval:' + P_), var('q', 'eval:' + Q_)],
-    '{{eval:k*(q-p)}}',
-    [erreur('{{eval:k*q}}', ERR_TOTAL, 'Nombre total de boules'),
-     erreur('{{eval:q-p}}', ERR_SANS_K, 'Fraction lue comme des effectifs'),
-     erreur('{{q}}', ERR_DENOM, 'Dénominateur donné')],
-    ['$P(\\text{verte})=\\dfrac{\\text{nombre de vertes}}{\\text{nombre de boules}}$, donc '
-     '$\\dfrac{ {{eval:k*p}} }{\\text{nombre de boules}}=\\dfrac{ {{p}} }{ {{q}} }$.',
-     '${{eval:k*p}} = {{k}} \\times {{p}}$ : le nombre de boules est ${{k}} \\times {{q}} = '
-     '{{eval:k*q}}$.',
-     'Il y a donc ${{eval:k*q}} - {{eval:k*p}} = ' + PRIMAIRE + '{ {{solution}} }$ boules bleues.'],
-    'Cherche d\'abord le nombre total de boules : les ${{eval:k*p}}$ vertes en représentent '
-    '$\\dfrac{ {{p}} }{ {{q}} }$.'))
-for f, k in [(3, 4), (4, 2)]:
-    p, q = FRACTIONS[f - 1]
-    v = {'f': f, 'k': k}
-    nom = f'Bleues, P(verte) = {p}/{q}, {k * p} vertes'
-    se += [spec(nom, 1, v, 'correct', [str(k * (q - p))]),
-           spec(nom + ' : total', 1, v, 'incorrect', [str(k * q)],
-                f'Tu as donné le nombre total de boules : retire les ${k * p}$ vertes pour avoir '
-                'les bleues.'),
-           spec(nom + ' : sans k', 1, v, 'incorrect', [str(q - p)],
-                f'La fraction $\\dfrac{{{p}}}{{{q}}}$ ne donne pas le nombre de boules : l\'urne '
-                f'a ${k * p}$ vertes, pas ${p}$.'),
-           spec(nom + ' : dénominateur', 1, v, 'incorrect', [str(q)],
-                f'${q}$ n\'est pas le nombre de boules : la fraction $\\dfrac{{{p}}}{{{q}}}$ '
-                f'est simplifiée. L\'urne a ${k * p}$ vertes.')]
-
-ajouter('e73b947f', ve, se)
 
 # =============================================================================================
 # F4 — 247fddd1 « Évènement contraire » : 1 variation (4-079).
