@@ -187,6 +187,16 @@ describe('`.dériver` dit la restriction effacée, et lit avec / dans (PR H-b)',
 		expect(run('.diff ln(y) ; y dans ]0;+∞[').answer).toBe('\\dfrac{1}{y}');
 	});
 
+	it('une fonction définie : la restriction de sa formule est dite', () => {
+		// Revue : `.diff f(x)` ne voyait que l'appel, et ne disait rien
+		const engine = new WebReplEngine();
+		engine.execute('.def f(x) = ln(x)');
+		engine.execute('.def g(x) = f(x)/f(x)');
+		expect(engine.execute('.diff f(x)').answer).toBe(`\\dfrac{1}{x}${POUR}x > 0`);
+		expect(engine.execute('.diff f(x) avec x > 0').answer).toBe('\\dfrac{1}{x}');
+		expect(engine.execute('.diff g(x)').answer).toBe(`0${POUR}x > 0\\text{ et }x \\neq 1`);
+	});
+
 	it('les refus de lecture sont ceux de `.simplify`', () => {
 		expect(run('.diff x/x avec').error?.message).toBe('Il manque ce qui suit « avec ».');
 		expect(run('.diff x/x avec bla').error?.message).toBe(

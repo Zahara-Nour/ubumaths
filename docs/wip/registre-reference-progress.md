@@ -1,37 +1,33 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR H-a mergée (#3415), PR H-b (.dériver lit avec, dit la restriction) à faire
+status: PR H-b ouverte (.dériver lit avec, dit la restriction), puis Q1 (étape 3)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3415._
+_Mis à jour le 2026-11-29, PR H-b ouverte (pas encore mergée)._
 
-- **État** : #3360, #3364, #3380, #3394 et #3415 mergées. #3415 (PR H-a) : le registre lit
-  `avec` / `dans` pour `.simplify` et une expression seule (champs `note`, `underCondition`) ;
-  lecture et calcul descendus dans `mathAST/hypotheses/` et
-  `pedagogical-simplify/under-condition.ts` ; l'Atelier appelle le même module.
-- **Prochaine action** : PR H-b — `.dériver` lit `avec` / `dans` et dit la restriction effacée
-  (lignes 13 à 18 du corpus des hypothèses, VALIDÉES ; règle : conditions de
-  `domainChanges(f, f′)` non vides et `narrows: false` → « , pour … » ; § Mesure du choix A).
-  Tests rouges d'abord. Nouveau worktree depuis `origin/main`.
-- **En attente de David** : rien.
-- **Ordre validé** (David, 2026-11-29) : hypothèses (H-a faite, H-b) → Q1 (3) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Q-H1 à Q-H5 et les 18 lignes (§ Étape H, § Réponses de David) :
-  note « On peut simplifier davantage » au registre ; `√(x²) avec x ≥ 0` → registre des écarts
-  (à INSCRIRE, pas encore fait) ; `.dériver ln(x)` → `1/x, pour x > 0` ; `.dériver x/x avec
-x > -1` → `0, pour x ≠ 0` sans note. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1,
-  N2 et les trois réponses en degrés ; refus gardé pour `dans` + paramètre ; V141, V142 ;
-  `unitChoice: 'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ; `signes-06` ; `.résoudre` : S.
-- **Non tranché** : étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` (ma seule
-  recommandation : non pour l'instant) — à reposer si le sujet revient.
-- **Pièges** : `.s` est `.solve`, pas `.simplify` ; `docs:check-a-jour` local ne voit que le
-  COMMITÉ ; commitlint refuse un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ;
-  ne pas toucher `exactValueToShow` ni `readExactValue` ; sonder par `execute` / `executeTyped` /
-  `runInput` (test vitest jetable), jamais `pnpm math` ; premier chargement de `/atelier` sur un
-  serveur de dev froid : ~50 s, relancer `test:verifs`.
-- **Worktree / branche** : aucun (retirés après #3415) ; à créer pour H-b.
+- **État** : #3360, #3364, #3380, #3394 et #3415 mergées. PR H-b ouverte (branche
+  `feat/registre-reference-deriver-avec`) : `.dériver` dit la restriction effacée (`1/x, pour
+x > 0`) et lit `avec` / `dans` ; lignes 13 à 18 du corpus justes, registre et Atelier.
+- **Prochaine action** : merger H-b (`pnpm pr:merger`), réécrire ce bloc, puis Q1 (étape 3).
+- **En attente de David** (§ PR H-b, « Questions ») : (1) `.dériver ln(sin(x)+2)` dit « pour
+  sin(x) + 2 > 0 », vrai mais creux : laisser, ou taire une condition toujours vraie ? (2) une
+  hypothèse sans effet sur `.dériver` (`.dériver x^2 avec x > 0`) ne dit rien — choisi par défaut,
+  à confirmer ; (3) la carte `f′` ne porte pas la mention (le bouton, si).
+- **Ordre validé** (David, 2026-11-29) : hypothèses (H-a et H-b faites) → Q1 (3) → `pnpm math` (4).
+- **Tranché — NE PAS reposer** : Q-H1 à Q-H5 et les 18 lignes (§ Étape H, § Réponses de David) ;
+  `√(x²) avec x ≥ 0` → registre des écarts (à INSCRIRE, pas encore fait). Plus anciens : Q-F1 à
+  Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 et les trois réponses en degrés ; refus gardé pour `dans` +
+  paramètre ; V141, V142 ; `unitChoice: 'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ;
+  `signes-06` ; `.résoudre` : S.
+- **Non tranché** : étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine`.
+- **Pièges** : `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint
+  refuse un corps > 100 colonnes ; le juge du corpus compare la condition (« pour … ») au texte
+  près, ordre compris ; sonder par `execute` / `runInput` (test jetable), jamais `pnpm math`.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-deriver`,
+  `feat/registre-reference-deriver-avec`.
 
 ---
 
@@ -1412,3 +1408,54 @@ changent ; `x/x + ln(x)` → `1 + ln(x)`, comme l'Atelier).
   dans les deux cas, message peu clair.
 - **Vu en route, antérieur** : `0,5x/x avec x ≠ 0` → `1/2` (Atelier et registre), alors que
   `domain-guard` disait « un décimal tapé reste décimal ». Non traité.
+
+## PR H-b — `.dériver` dit la restriction effacée, lit `avec` / `dans` (2026-11-29)
+
+Worktree `ubumaths-wt-registre-reference-deriver`, branche `feat/registre-reference-deriver-avec`.
+
+- **Règle** (`erasedRestriction`, `pedagogical-simplify/under-condition.ts`) : `domainChanges(f,
+f′)` rend des conditions et `narrows: false` → dites avec la réponse, à la forme du bouton
+  (`answerForConditions`, partagée avec `domain-guard.ts`). Toutes les conditions perdues sont
+  dites (`ln(x)/ln(x)` → `0, pour x > 0 et x ≠ 1`).
+- **Registre** : `DiffCommand` met la mention dans `answer` et dans la sortie texte, et rend le
+  champ `restriction` (conditions, dérivée seule). `WebReplEngine` : `diff` rejoint les commandes à
+  hypothèse ; `derivativeUnder` ôte les conditions que l'hypothèse garantit (`conditionsLeft`,
+  `mathAST/hypotheses`), garde les autres, sans note. La variable tapée (`; y`, `pour t`) est lue
+  avant l'hypothèse, `dans` vaut pour elle. La porte écrit `restriction.answer` à la virgule.
+- **Atelier** : `hypothesisOf` lit l'hypothèse de `.dériver`, `derivativeUnder` (`calcul.ts`) refait
+  le même tri ; la ligne garde ses étapes (qui aboutissent à la dérivée seule) et sa saisie
+  entière. Le bouton « Dériver » d'une carte dit la même mention ; la carte `f′` non.
+- **Corpus** : `hypotheses-13` à `18` ; le juge lit « réponse, pour condition » (statut
+  `condition`). Registre et Atelier justes sur les 6, aucune « connue fausse ».
+- **Preuve rouge** : corpus et tests écrits avant le code — 33 tests rouges (12 du corpus, 21 de
+  `hypotheses.test.ts`), puis verts.
+- **Tests existants adaptés** (prévu par Q-H5) : `deriver-registre.test.ts` compare la dernière
+  étape à la dérivée seule (`restriction.answer`) ; `diff-tidy`, `diff-variable` (`ln` : « , pour
+  x > 0 » dans la sortie texte) ; `carte-derivee-forme-finale` (bouton avec mention, carte sans).
+- **Tests** : `src/lib/atelier`, `mathAST/cli`, `pedagogical-simplify`, `tidy`, `hypotheses` : 346
+  fichiers, 11 768 verts ; `check:incremental` 0 erreur ; cliquet tenu.
+- **Vu à l'écran** : `e2e/verifs/atelier-deriver-restriction.spec.ts` (Chrome), captures lues :
+  « 1/x, pour x > 0 » se lit sur la ligne.
+- **Doc** : `systeme/atelier.md`, `atelier-syntaxe.md`, `mathast/README.md`,
+  `mathast/panel-simplifications.md`.
+
+### Revue de la PR H-b (`code-reviewer` Opus, 2026-11-29)
+
+Aucune mention fausse sur ~110 lignes sondées (quotients, ln, racines, hypothèses partielles,
+autres variables, porte à virgule) ; registre et Atelier identiques.
+
+- **Corrigé** : `.def f(x) = ln(x)` puis `.diff f(x)` ne disait rien (le domaine était lu sur
+  l'appel `f(x)`) : la formule est dépliée avant la comparaison (`unfolded`, `diff.command.ts`).
+- **Laissé, dit** : `.diff sin(x°)/sin(x°)` écrit la condition en radians (`sin(πx/180) ≠ 0`),
+  comme f′ l'était déjà ; le bouton « Dériver » ne passe pas l'ensemble d'une fonction posée
+  `sur [1;5]` (elle dirait encore « pour x > 0 » — non vérifié).
+
+### Questions à David (PR H-b)
+
+1. `.dériver ln(sin(x)+2)` → `cos(x)/(sin(x)+2), pour sin(x) + 2 > 0` : condition vraie mais
+   toujours vraie (le moteur ne sait pas que sin(x) + 2 > 0). La règle validée est appliquée telle
+   quelle ; la mesure du choix A ne l'avait pas vu. Paramètres : `ln(ax+b)` → « pour ax + b > 0 »,
+   `e^(kx)/k` → « pour k ≠ 0 ».
+2. Hypothèse sans effet (`.dériver x^2 avec x > 0`) : rien n'est dit (pas de « ne change rien
+   ici ») — choix par défaut, dans la ligne de la ligne 18 (« sans note »).
+3. La carte `f′` de f(x) = (x²−1)/(x+1) montre `1`, sans la restriction (antérieur).

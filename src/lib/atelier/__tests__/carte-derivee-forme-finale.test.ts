@@ -39,15 +39,21 @@ describe('carte f′ = bouton « Dériver », au rendu', () => {
 		[['f(x) = (x-1)/(x^2-2x+1)'], '-\\dfrac{1}{x^2 - 2 x + 1}'],
 		[['g(x) = 1/x', 'f(x) = g(2x)'], '-\\dfrac{1}{2 x^2}'],
 		[['f(x) = x^2/(x-1)^2'], '-\\dfrac{2 x}{\\left( x - 1 \\right)^3}'],
-		// Le bouton dit en plus la restriction effacée (PR H-b), la carte porte l'expression seule
-		[['f(x) = (x^2-1)/(x+1)'], '1', '\\text{,}\\quad\\text{pour }x \\neq -1'],
 		// `2x/(x^2-9)` se lit 2·(x/(x²−9)) : le coefficient entre au numérateur (rat-18)
 		[['f(x) = 2x/(x^2-9)'], '-\\dfrac{2 x^2 + 18}{\\left( x^2 - 9 \\right)^2}'],
 		[['f(x) = 3x/(x+1)'], '\\dfrac{3}{\\left( x + 1 \\right)^2}'],
 		[['f(x) = x*e^x'], '\\left( x + 1 \\right) \\exponentialE^x'],
 		[['f(x) = x*exp(x)'], '\\left( x + 1 \\right) \\exp\\left( x \\right)']
-	] as readonly (readonly [string[], string, string?])[])('%j', (lines, expected, said = '') => {
-		expect(button(lines)).toBe(expected + said);
+	])('%j', (lines, expected) => {
+		expect(button(lines)).toBe(expected);
 		expect(card(lines)).toBe(expected);
+	});
+
+	it('le bouton dit en plus la restriction effacée, la carte porte l’expression seule', () => {
+		// PR H-b de registre-reference : `1, pour x ≠ −1` au bouton, comme `.dériver`
+		const lines = ['f(x) = (x^2-1)/(x+1)'];
+		expect(button(lines)).toBe('1\\text{,}\\quad\\text{pour }x \\neq -1');
+		expect(card(lines)).toBe('1');
+		expect(button(['f(x) = ln(x)'])).toBe('\\dfrac{1}{x}\\text{,}\\quad\\text{pour }x > 0');
 	});
 });
