@@ -395,7 +395,7 @@
 				"answers": ["z*(-3)*3"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["signs", "products", "form"]
+					"constraintViolations": ["signs", "numberFirst", "form"]
 				}
 			},
 			{
@@ -422,7 +422,7 @@
 				"answers": ["(-3)*z*3"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["brackets", "products", "form"]
+					"constraintViolations": ["brackets", "numberFirst", "products", "form"]
 				}
 			},
 			{
@@ -476,7 +476,7 @@
 				"answers": ["z*3*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["signs", "products", "form"]
+					"constraintViolations": ["signs", "numberFirst", "form"]
 				}
 			},
 			{
@@ -503,7 +503,7 @@
 				"answers": ["3*z*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["signs", "products", "form"]
+					"constraintViolations": ["signs", "numberFirst", "products", "form"]
 				}
 			},
 			{
@@ -557,7 +557,7 @@
 				"answers": ["z*(-3)*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["signs", "products", "form"]
+					"constraintViolations": ["signs", "numberFirst", "form"]
 				}
 			},
 			{
@@ -584,7 +584,7 @@
 				"answers": ["(-3)*z*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["brackets", "signs", "products", "form"]
+					"constraintViolations": ["brackets", "signs", "numberFirst", "products", "form"]
 				}
 			},
 			{
@@ -638,7 +638,7 @@
 				"answers": ["(-z)*(-3)*3"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["brackets", "signs", "products", "form"]
+					"constraintViolations": ["brackets", "signs", "numberFirst", "form"]
 				}
 			},
 			{
@@ -665,7 +665,7 @@
 				"answers": ["(-3)*(-z)*3"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["brackets", "signs", "products", "form"]
+					"constraintViolations": ["brackets", "signs", "numberFirst", "products", "form"]
 				}
 			},
 			{
@@ -719,7 +719,7 @@
 				"answers": ["(-z)*3*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["brackets", "signs", "products", "form"]
+					"constraintViolations": ["brackets", "signs", "numberFirst", "form"]
 				}
 			},
 			{
@@ -746,7 +746,7 @@
 				"answers": ["3*(-z)*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["signs", "products", "form"]
+					"constraintViolations": ["signs", "numberFirst", "products", "form"]
 				}
 			},
 			{
@@ -800,7 +800,7 @@
 				"answers": ["(-z)*(-3)*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["brackets", "signs", "products", "form"]
+					"constraintViolations": ["brackets", "signs", "numberFirst", "form"]
 				}
 			},
 			{
@@ -827,7 +827,7 @@
 				"answers": ["(-3)*(-z)*(-3)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["brackets", "signs", "products", "form"]
+					"constraintViolations": ["brackets", "signs", "numberFirst", "products", "form"]
 				}
 			},
 			{

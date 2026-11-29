@@ -63,7 +63,11 @@ import { bareDecimalCommaToPoint } from './decimal-comma';
 import { toLatex } from './latex-generator';
 import { compareNodes } from './normal';
 import { digitsWouldTouch } from './superflu/transforms';
-import { SUPERFLU_AST_RULES, type SuperfluRuleId } from './superflu/rules';
+import {
+	SUPERFLU_AST_RULES,
+	withInheritedSuperfluSettings,
+	type SuperfluRuleId
+} from './superflu/rules';
 
 // =============================================================================
 // Re-exports from transforms.ts
@@ -790,11 +794,24 @@ export function unifyComplexAlgebraicNotationAST(ast: MathNode): MathNode {
 	});
 }
 
-/** Facteur littéral d'un monôme : lettre, constante, ou puissance de l'une d'elles (`x^3`, `e^{2x}`) */
+/** Facteur littéral d'un monôme : lettre, constante, puissance de l'une d'elles (`x^3`, `e^{2x}`), racine d'un nombre */
 function isLiteralFactor(node: MathNode): boolean {
 	const letter = (n: MathNode): boolean =>
 		n.type === 'variable' || n.type === 'greek' || n.type === 'constant';
-	return letter(node) || (node.type === 'superscript' && letter(node.base));
+	return letter(node) || (node.type === 'superscript' && letter(node.base)) || isNumberRoot(node);
+}
+
+/**
+ * Racine carrée d'un nombre (`\\sqrt{2}`) : elle se range comme une lettre, `\\frac{-3\\sqrt{2}}{2}`
+ * s'écrit `-\\frac{3\\sqrt{2}}{2}` sans remarque, comme `\\frac{-2x}{3}` (outil n° 95)
+ */
+function isNumberRoot(node: MathNode): boolean {
+	return (
+		node.type === 'function' &&
+		node.name === 'sqrt' &&
+		node.args.length === 1 &&
+		isNumber(node.args[0])
+	);
 }
 
 /** Partie littérale d'un monôme : produit IMPLICITE de facteurs littéraux (`x`, `x^2y`) */
@@ -1392,7 +1409,7 @@ export function isQuantityValueLatex(latex: string): boolean {
  * unreduced fractions or superfluous brackets.
  *
  * @param answerLatex - Student's answer in LaTeX
- * @param constraints - Constraint configuration (id → 'strict' | 'warn' | 'off')
+ * @param templateConstraints - Constraint configuration (id → 'strict' | 'warn' | 'off'), réglages hérités complétés (`inheritsFrom`)
  * @param options - Pipeline options (e.g. allowFirstNegative)
  * @returns List of detected violations. Empty array if the answer cannot be
  *          parsed (we don't surface a "bad_form" here — parse failures are the
@@ -1400,9 +1417,10 @@ export function isQuantityValueLatex(latex: string): boolean {
  */
 export function cosmeticViolations(
 	answerLatex: string,
-	constraints: Record<string, ConstraintSeverity>,
+	templateConstraints: Record<string, ConstraintSeverity>,
 	options: CheckFormOptions = {}
 ): Array<{ id: string; severity: 'strict' | 'warn' }> {
+	const constraints = withInheritedSuperfluSettings(templateConstraints);
 	const violations: Array<{ id: string; severity: 'strict' | 'warn' }> = [];
 
 	// === Phase string (pre-AST) ===
@@ -1483,15 +1501,16 @@ function spacesThreshold(options: CheckFormOptions): number {
  *
  * @param answerLatex - Student's answer in LaTeX
  * @param expectedLatex - Expected answer in LaTeX
- * @param constraints - Constraint configuration (id → 'strict' | 'warn' | 'off')
+ * @param templateConstraints - Constraint configuration (id → 'strict' | 'warn' | 'off'), réglages hérités complétés (`inheritsFrom`)
  * @returns CheckFormResult with validity, status, and violations
  */
 export function checkForm(
 	answerLatex: string,
 	expectedLatex: string,
-	constraints: Record<string, ConstraintSeverity>,
+	templateConstraints: Record<string, ConstraintSeverity>,
 	options: CheckFormOptions = {}
 ): CheckFormResult {
+	const constraints = withInheritedSuperfluSettings(templateConstraints);
 	const violations: Array<{ id: string; severity: 'strict' | 'warn' }> = [];
 	const messages: string[] = [];
 

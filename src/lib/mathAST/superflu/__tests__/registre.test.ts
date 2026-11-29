@@ -26,6 +26,7 @@ describe('registre des règles de superflu', () => {
 			'brackets',
 			'signs',
 			'factorOne',
+			'numberFirst',
 			'products'
 		]);
 	});
@@ -36,7 +37,7 @@ describe('registre des règles de superflu', () => {
 		);
 		expect(withTransform).not.toContain('zeros');
 		expect(withTransform).not.toContain('spaces');
-		expect(withTransform).toHaveLength(8);
+		expect(withTransform).toHaveLength(9);
 	});
 
 	it.each(SUPERFLU_RULES.map((rule) => [rule.id, rule] as const))(
