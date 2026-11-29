@@ -1,32 +1,37 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: hypothèses (H) — PR H-a écrite, à merger ; PR H-b (.dériver) ensuite
+status: PR H-a mergée (#3415), PR H-b (.dériver lit avec, dit la restriction) à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3394._
+_Mis à jour le 2026-11-29, après #3415._
 
-- **État** : #3360, #3364, #3380 et #3394 mergées. #3394 : le registre écrit la réponse de
-  `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
-  `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
-- **Prochaine action** : PR H-a (lignes 1-12 du corpus des hypothèses) écrite, à relire, ouvrir
-  et merger ; puis PR H-b : `.dériver` lit `avec` / `dans` et dit la restriction effacée (lignes
-  13-18, § Réponses de David et § Mesure du choix A), tests rouges d'abord.
-- **En attente de David** : rien (18 lignes du corpus des hypothèses validées, Q-H1 à Q-H5 tranchées). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
-à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
-  `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
-- **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
-  (#3380) → `.intégrer` (#3394) → hypothèses (H) → Q1 (3) → `pnpm math` (4).
-- **Tranché** (§ Réponses de David) : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 ; refus gardé
-  pour `dans` + paramètre ; V141, V142 au registre des écarts ; `unitChoice: 'school'` ; Q9 ; A-D
-  du lot 2 ; `plafond-02` → 1000 ; Q24 ; `signes-06` ; `.résoudre` : S partout — NE PAS reposer.
-- **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et
-  un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` et juge « valeur » `cos(π/9)`
-  face à `cos(20°)` ; ne pas toucher `exactValueToShow` ni `readExactValue` ; sonder par
-  `execute` / `executeTyped` / `runInput` (test vitest jetable), jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-hypotheses`, `feat/registre-reference-hypotheses`.
+- **État** : #3360, #3364, #3380, #3394 et #3415 mergées. #3415 (PR H-a) : le registre lit
+  `avec` / `dans` pour `.simplify` et une expression seule (champs `note`, `underCondition`) ;
+  lecture et calcul descendus dans `mathAST/hypotheses/` et
+  `pedagogical-simplify/under-condition.ts` ; l'Atelier appelle le même module.
+- **Prochaine action** : PR H-b — `.dériver` lit `avec` / `dans` et dit la restriction effacée
+  (lignes 13 à 18 du corpus des hypothèses, VALIDÉES ; règle : conditions de
+  `domainChanges(f, f′)` non vides et `narrows: false` → « , pour … » ; § Mesure du choix A).
+  Tests rouges d'abord. Nouveau worktree depuis `origin/main`.
+- **En attente de David** : rien.
+- **Ordre validé** (David, 2026-11-29) : hypothèses (H-a faite, H-b) → Q1 (3) → `pnpm math` (4).
+- **Tranché — NE PAS reposer** : Q-H1 à Q-H5 et les 18 lignes (§ Étape H, § Réponses de David) :
+  note « On peut simplifier davantage » au registre ; `√(x²) avec x ≥ 0` → registre des écarts
+  (à INSCRIRE, pas encore fait) ; `.dériver ln(x)` → `1/x, pour x > 0` ; `.dériver x/x avec
+x > -1` → `0, pour x ≠ 0` sans note. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1,
+  N2 et les trois réponses en degrés ; refus gardé pour `dans` + paramètre ; V141, V142 ;
+  `unitChoice: 'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ; `signes-06` ; `.résoudre` : S.
+- **Non tranché** : étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` (ma seule
+  recommandation : non pour l'instant) — à reposer si le sujet revient.
+- **Pièges** : `.s` est `.solve`, pas `.simplify` ; `docs:check-a-jour` local ne voit que le
+  COMMITÉ ; commitlint refuse un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ;
+  ne pas toucher `exactValueToShow` ni `readExactValue` ; sonder par `execute` / `executeTyped` /
+  `runInput` (test vitest jetable), jamais `pnpm math` ; premier chargement de `/atelier` sur un
+  serveur de dev froid : ~50 s, relancer `test:verifs`.
+- **Worktree / branche** : aucun (retirés après #3415) ; à créer pour H-b.
 
 ---
 
