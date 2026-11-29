@@ -1,0 +1,1729 @@
+{
+	"migration": "supabase/migrations/20261129071355_questions_2de_nombres_c1_contenu.sql",
+	"modeles": [
+		{
+			"id": "f8736002-2920-444f-973f-b365e1c429d5",
+			"title": "Notation puissance",
+			"fichier": "03-notation-puissance.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Repère le facteur répété (la base) et compte combien de fois il apparaît (l'exposant).",
+						"blanks": [
+							{
+								"expectedAnswer": "{{a}}^{ {{n}} }",
+								"expectedErrors": [
+									{
+										"label": "Base et exposant échangés",
+										"answer": "{{n}}^{ {{a}} }",
+										"message": "Tu as échangé la base et l'exposant : la base est le facteur répété."
+									},
+									{
+										"label": "a × n",
+										"answer": "{{eval:(a)*(n)}}",
+										"message": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance."
+									},
+									{
+										"label": "Exposant = nombre de signes ×",
+										"answer": "{{a}}^{ {{eval:(n)-1}} }",
+										"message": "Tu as compté les signes × au lieu de compter les facteurs."
+									}
+								]
+							}
+						],
+						"statement": "Écris sous la forme d'une puissance.\n\n$${{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==5|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==6|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}}=?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..9"
+							},
+							{
+								"name": "n",
+								"expression": "3..7"
+							}
+						],
+						"correction": {
+							"steps": [
+								"$a^n$ est le produit de $n$ facteurs tous égaux à $a$ : la base est le facteur répété, l'exposant est le nombre de facteurs.",
+								"Le facteur ${{a}}$ est répété ${{n}}$ fois : ${{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==5|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==6|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}}=\\textcolor{{{color:primary.0}}}{{{a}}^{ {{n}} }}$."
+							]
+						}
+					},
+					{
+						"hint": "Repère le facteur répété et compte combien de fois il apparaît ; attention, ce facteur est négatif.",
+						"blanks": [
+							{
+								"expectedAnswer": "(-{{a}})^{ {{n}} }",
+								"expectedErrors": [
+									{
+										"label": "Parenthèses oubliées (−aⁿ)",
+										"answer": "-{{a}}^{ {{n}} }",
+										"message": "Sans parenthèses, l'exposant ne porte pas sur le signe « − » : le facteur répété doit rester entre parenthèses."
+									},
+									{
+										"label": "Signe oublié (aⁿ)",
+										"answer": "{{a}}^{ {{n}} }",
+										"message": "Tu as perdu le signe « − » : le facteur répété est un nombre négatif."
+									},
+									{
+										"label": "Exposant = nombre de signes ×",
+										"answer": "(-{{a}})^{ {{eval:(n)-1}} }",
+										"message": "Tu as compté les signes × au lieu de compter les facteurs."
+									},
+									{
+										"label": "(−a) × n",
+										"answer": "{{eval:-(a)*(n)}}",
+										"message": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance."
+									}
+								]
+							}
+						],
+						"statement": "Écris sous la forme d'une puissance de $(-{{a}})$.\n\n$${{if:n==2|(-{{a}})\\times (-{{a}})|{{if:n==3|(-{{a}})\\times (-{{a}})\\times (-{{a}})|{{if:n==4|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})}}}}}}=?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..9"
+							},
+							{
+								"name": "n",
+								"expression": "2..5"
+							}
+						],
+						"correction": {
+							"steps": [
+								"$a^n$ est le produit de $n$ facteurs tous égaux à $a$ ; ici le facteur répété est $-{{a}}$, il reste entre parenthèses.",
+								"Le facteur $(-{{a}})$ est répété ${{n}}$ fois : ${{if:n==2|(-{{a}})\\times (-{{a}})|{{if:n==3|(-{{a}})\\times (-{{a}})\\times (-{{a}})|{{if:n==4|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})}}}}}}=\\textcolor{{{color:primary.0}}}{(-{{a}})^{ {{n}} }}$.",
+								"Sans parenthèses, $-{{a}}^{ {{n}} }$ serait l'opposé de ${{a}}^{ {{n}} }$ : ce n'est pas le même nombre quand l'exposant est pair."
+							]
+						}
+					},
+					{
+						"hint": "Écris d'abord le dénominateur comme une puissance de ${{a}}$, puis pense à l'écriture de l'inverse d'une puissance.",
+						"blanks": [
+							{
+								"expectedAnswer": "{{a}}^{-{{n}} }",
+								"expectedErrors": [
+									{
+										"label": "Inverse oublié (aⁿ)",
+										"answer": "{{a}}^{ {{n}} }",
+										"message": "Tu as oublié la fraction : l'inverse d'une puissance s'écrit avec un exposant négatif."
+									},
+									{
+										"label": "−aⁿ au lieu de a⁻ⁿ",
+										"answer": "-{{a}}^{ {{n}} }",
+										"message": "Le signe « − » ne se met pas devant le nombre : un inverse n'est pas un nombre négatif."
+									},
+									{
+										"label": "Exposant = nombre de signes ×",
+										"answer": "{{a}}^{-{{eval:(n)-1}} }",
+										"message": "Tu as compté les signes × au lieu de compter les facteurs."
+									}
+								]
+							}
+						],
+						"statement": "Écris sous la forme d'une puissance de ${{a}}$.\n\n$$\\dfrac{1}{{{if:n==2|{{a}}\\times {{a}}|{{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}=?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..9"
+							},
+							{
+								"name": "n",
+								"expression": "2..5"
+							}
+						],
+						"correction": {
+							"steps": [
+								"$a^{-n}=\\dfrac{1}{a^n}$ : l'inverse d'une puissance s'écrit avec un exposant négatif.",
+								"$$\\dfrac{1}{{{if:n==2|{{a}}\\times {{a}}|{{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}=\\dfrac{1}{ {{a}}^{ {{n}} } }=\\textcolor{{{color:primary.0}}}{{{a}}^{-{{n}} }}$$"
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["7^4"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"description": "7 × 7 × 7 × 7 = 7⁴",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["4^7"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as échangé la base et l'exposant : la base est le facteur répété."
+						},
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"description": "Erreur : base et exposant échangés (4⁷)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["28"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance."
+						},
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"description": "Erreur : 7 × 4 = 28",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["2\\,401"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						},
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"description": "Forme : 2 401 calculé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["(-2)^4"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"description": "(−2) × (−2) × (−2) × (−2) = (−2)⁴",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["-2^4"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Sans parenthèses, l'exposant ne porte pas sur le signe « − » : le facteur répété doit rester entre parenthèses."
+						},
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"description": "Erreur : parenthèses oubliées (−2⁴)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["(-3)^3"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"n": "3"
+						},
+						"description": "(−3) × (−3) × (−3) = (−3)³",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["5^{-3}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"description": "1/(5 × 5 × 5) = 5⁻³",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["5^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as oublié la fraction : l'inverse d'une puissance s'écrit avec un exposant négatif."
+						},
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"description": "Erreur : 5³ (inverse oublié)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["-5^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Le signe « − » ne se met pas devant le nombre : un inverse n'est pas un nombre négatif."
+						},
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"description": "Erreur : −5³",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["7^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté les signes × au lieu de compter les facteurs."
+						},
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"description": "Erreur prévue : Exposant = nombre de signes ×",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["3^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as perdu le signe « − » : le facteur répété est un nombre négatif."
+						},
+						"variables": {
+							"a": "3",
+							"n": "3"
+						},
+						"description": "Erreur prévue : Signe oublié (aⁿ)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["(-2)^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté les signes × au lieu de compter les facteurs."
+						},
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"description": "Erreur prévue : Exposant = nombre de signes ×",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["-9"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance."
+						},
+						"variables": {
+							"a": "3",
+							"n": "3"
+						},
+						"description": "Erreur prévue : (−a) × n",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["5^{-2}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté les signes × au lieu de compter les facteurs."
+						},
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"description": "Erreur prévue : Exposant = nombre de signes ×",
+						"variationIndex": 2
+					}
+				],
+				"description": "Écrire un produit de facteurs égaux, ou son inverse, sous la forme aⁿ ou a⁻ⁿ (pièges : 4⁷ pour 7⁴, −2⁴ pour (−2)⁴, 5³ pour 1/5³)"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "Écris sous la forme d'une puissance.\n\n$${{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==5|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==6|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}}=?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..9"
+							},
+							{
+								"name": "n",
+								"expression": "3..7"
+							}
+						],
+						"blanks": [
+							{
+								"expectedAnswer": "{{a}}^{ {{n}} }",
+								"expectedErrors": [
+									{
+										"answer": "{{n}}^{ {{a}} }",
+										"message": "Tu as échangé la base et l'exposant : la base est le facteur répété.",
+										"label": "Base et exposant échangés"
+									},
+									{
+										"answer": "{{eval:(a)*(n)}}",
+										"message": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance.",
+										"label": "a × n"
+									},
+									{
+										"answer": "{{a}}^{ {{eval:(n)-1}} }",
+										"message": "Tu as compté les signes × au lieu de compter les facteurs.",
+										"label": "Exposant = nombre de signes ×"
+									}
+								]
+							}
+						],
+						"correction": {
+							"steps": [
+								"$a^n$ est le produit de $n$ facteurs tous égaux à $a$ : la base est le facteur répété, l'exposant est le nombre de facteurs.",
+								"Le facteur ${{a}}$ est répété ${{n}}$ fois : ${{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==5|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{if:n==6|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}}=\\textcolor{{{color:primary.0}}}{{{a}}^{ {{n}} }}$."
+							]
+						},
+						"hint": "Repère le facteur répété (la base) et compte combien de fois il apparaît (l'exposant)."
+					},
+					{
+						"statement": "Écris sous la forme d'une puissance de $(-{{a}})$.\n\n$${{if:n==2|(-{{a}})\\times (-{{a}})|{{if:n==3|(-{{a}})\\times (-{{a}})\\times (-{{a}})|{{if:n==4|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})}}}}}}=?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..9"
+							},
+							{
+								"name": "n",
+								"expression": "2..5"
+							}
+						],
+						"blanks": [
+							{
+								"expectedAnswer": "(-{{a}})^{ {{n}} }",
+								"expectedErrors": [
+									{
+										"answer": "-{{a}}^{ {{n}} }",
+										"message": "Sans parenthèses, l'exposant ne porte pas sur le signe « − » : le facteur répété doit rester entre parenthèses.",
+										"label": "Parenthèses oubliées (−aⁿ)"
+									},
+									{
+										"answer": "{{a}}^{ {{n}} }",
+										"message": "Tu as perdu le signe « − » : le facteur répété est un nombre négatif.",
+										"label": "Signe oublié (aⁿ)"
+									},
+									{
+										"answer": "(-{{a}})^{ {{eval:(n)-1}} }",
+										"message": "Tu as compté les signes × au lieu de compter les facteurs.",
+										"label": "Exposant = nombre de signes ×"
+									},
+									{
+										"answer": "{{eval:-(a)*(n)}}",
+										"message": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance.",
+										"label": "(−a) × n"
+									}
+								],
+								"requiredForm": {
+									"pattern": "(-{{a}})^n:integer",
+									"message": "C'est égal, mais on demande une puissance de $(-{{a}})$ : chaque facteur vaut $-{{a}}$."
+								}
+							}
+						],
+						"correction": {
+							"steps": [
+								"$a^n$ est le produit de $n$ facteurs tous égaux à $a$ ; ici le facteur répété est $-{{a}}$, il reste entre parenthèses.",
+								"Le facteur $(-{{a}})$ est répété ${{n}}$ fois : ${{if:n==2|(-{{a}})\\times (-{{a}})|{{if:n==3|(-{{a}})\\times (-{{a}})\\times (-{{a}})|{{if:n==4|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})|(-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})\\times (-{{a}})}}}}}}=\\textcolor{{{color:primary.0}}}{(-{{a}})^{ {{n}} }}$.",
+								"Sans parenthèses, $-{{a}}^{ {{n}} }$ serait l'opposé de ${{a}}^{ {{n}} }$ : ce n'est pas le même nombre quand l'exposant est pair."
+							]
+						},
+						"hint": "Repère le facteur répété et compte combien de fois il apparaît ; attention, ce facteur est négatif."
+					},
+					{
+						"statement": "Écris sous la forme d'une puissance de ${{a}}$.\n\n$$\\dfrac{1}{{{if:n==2|{{a}}\\times {{a}}|{{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}=?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "2..9"
+							},
+							{
+								"name": "n",
+								"expression": "2..5"
+							}
+						],
+						"blanks": [
+							{
+								"expectedAnswer": "{{a}}^{-{{n}} }",
+								"expectedErrors": [
+									{
+										"answer": "{{a}}^{ {{n}} }",
+										"message": "Tu as oublié la fraction : l'inverse d'une puissance s'écrit avec un exposant négatif.",
+										"label": "Inverse oublié (aⁿ)"
+									},
+									{
+										"answer": "-{{a}}^{ {{n}} }",
+										"message": "Le signe « − » ne se met pas devant le nombre : un inverse n'est pas un nombre négatif.",
+										"label": "−aⁿ au lieu de a⁻ⁿ"
+									},
+									{
+										"answer": "{{a}}^{-{{eval:(n)-1}} }",
+										"message": "Tu as compté les signes × au lieu de compter les facteurs.",
+										"label": "Exposant = nombre de signes ×"
+									}
+								],
+								"requiredForm": {
+									"pattern": "{{a}}^n:integer & lt(0)",
+									"message": "C'est égal, mais on demande une puissance de ${{a}}$ avec un exposant négatif : $\\dfrac{1}{a^n}=a^{-n}$."
+								}
+							}
+						],
+						"correction": {
+							"steps": [
+								"$a^{-n}=\\dfrac{1}{a^n}$ : l'inverse d'une puissance s'écrit avec un exposant négatif.",
+								"$$\\dfrac{1}{{{if:n==2|{{a}}\\times {{a}}|{{if:n==3|{{a}}\\times {{a}}\\times {{a}}|{{if:n==4|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}|{{a}}\\times {{a}}\\times {{a}}\\times {{a}}\\times {{a}}}}}}}}}=\\dfrac{1}{ {{a}}^{ {{n}} } }=\\textcolor{{{color:primary.0}}}{{{a}}^{-{{n}} }}$$"
+							]
+						},
+						"hint": "Écris d'abord le dénominateur comme une puissance de ${{a}}$, puis pense à l'écriture de l'inverse d'une puissance."
+					}
+				],
+				"testSpecs": [
+					{
+						"description": "7 × 7 × 7 × 7 = 7⁴",
+						"variationIndex": 0,
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"answers": ["7^4"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Erreur : base et exposant échangés (4⁷)",
+						"variationIndex": 0,
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"answers": ["4^7"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as échangé la base et l'exposant : la base est le facteur répété."
+						}
+					},
+					{
+						"description": "Erreur : 7 × 4 = 28",
+						"variationIndex": 0,
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"answers": ["28"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance."
+						}
+					},
+					{
+						"description": "Forme : 2 401 calculé",
+						"variationIndex": 0,
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"answers": ["2\\,401"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "(−2) × (−2) × (−2) × (−2) = (−2)⁴",
+						"variationIndex": 1,
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"answers": ["(-2)^4"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Erreur : parenthèses oubliées (−2⁴)",
+						"variationIndex": 1,
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"answers": ["-2^4"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Sans parenthèses, l'exposant ne porte pas sur le signe « − » : le facteur répété doit rester entre parenthèses."
+						}
+					},
+					{
+						"description": "(−3) × (−3) × (−3) = (−3)³",
+						"variationIndex": 1,
+						"variables": {
+							"a": "3",
+							"n": "3"
+						},
+						"answers": ["(-3)^3"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "1/(5 × 5 × 5) = 5⁻³",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"answers": ["5^{-3}"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Erreur : 5³ (inverse oublié)",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"answers": ["5^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as oublié la fraction : l'inverse d'une puissance s'écrit avec un exposant négatif."
+						}
+					},
+					{
+						"description": "Erreur : −5³",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"answers": ["-5^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Le signe « − » ne se met pas devant le nombre : un inverse n'est pas un nombre négatif."
+						}
+					},
+					{
+						"description": "Erreur prévue : Exposant = nombre de signes ×",
+						"variationIndex": 0,
+						"variables": {
+							"a": "7",
+							"n": "4"
+						},
+						"answers": ["7^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté les signes × au lieu de compter les facteurs."
+						}
+					},
+					{
+						"description": "Erreur prévue : Signe oublié (aⁿ)",
+						"variationIndex": 1,
+						"variables": {
+							"a": "3",
+							"n": "3"
+						},
+						"answers": ["3^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as perdu le signe « − » : le facteur répété est un nombre négatif."
+						}
+					},
+					{
+						"description": "Erreur prévue : Exposant = nombre de signes ×",
+						"variationIndex": 1,
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"answers": ["(-2)^3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté les signes × au lieu de compter les facteurs."
+						}
+					},
+					{
+						"description": "Erreur prévue : (−a) × n",
+						"variationIndex": 1,
+						"variables": {
+							"a": "3",
+							"n": "3"
+						},
+						"answers": ["-9"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance."
+						}
+					},
+					{
+						"description": "Erreur prévue : Exposant = nombre de signes ×",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"answers": ["5^{-2}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté les signes × au lieu de compter les facteurs."
+						}
+					},
+					{
+						"description": "Forme : 4² pour une puissance de (−2)",
+						"variationIndex": 1,
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"answers": ["4^2"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : (−4)² pour une puissance de (−2)",
+						"variationIndex": 1,
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"answers": ["(-4)^2"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : 16 calculé",
+						"variationIndex": 1,
+						"variables": {
+							"a": "2",
+							"n": "4"
+						},
+						"answers": ["16"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : 1/5³ pour 5⁻³",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"answers": ["\\frac{1}{5^3}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : 0,008 calculé",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"n": "3"
+						},
+						"answers": ["0,008"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : 2⁻⁴ pour une puissance de 4",
+						"variationIndex": 2,
+						"variables": {
+							"a": "4",
+							"n": "2"
+						},
+						"answers": ["2^{-4}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					}
+				],
+				"description": "Écrire un produit de facteurs égaux, ou son inverse, sous la forme aⁿ ou a⁻ⁿ (pièges : 4⁷ pour 7⁴, −2⁴ pour (−2)⁴, 5³ pour 1/5³)"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [2, 3],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "a80f1a52-d7ad-414e-ad42-6f0f2fe4e761",
+			"title": "Écriture scientifique",
+			"fichier": "07-ecriture-scientifique.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Place la virgule juste après le premier chiffre non nul, puis compte de combien de rangs elle s'est déplacée, et dans quel sens.",
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:(M)/10;d}}\\times10^{ {{p}} }",
+								"expectedErrors": [
+									{
+										"label": "Signe de l'exposant",
+										"answer": "{{eval:(M)/10;d}}\\times10^{ {{eval:-(p)}} }",
+										"message": "Le signe de ton exposant n'est pas le bon : regarde si le nombre est plus grand ou plus petit que 1."
+									},
+									{
+										"label": "Exposant décalé d'un rang (+1)",
+										"answer": "{{eval:(M)/10;d}}\\times10^{ {{eval:(p)+1}} }",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+									},
+									{
+										"label": "Exposant décalé d'un rang (−1)",
+										"answer": "{{eval:(M)/10;d}}\\times10^{ {{eval:(p)-1}} }",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+									}
+								]
+							}
+						],
+						"statement": "Donne l'écriture scientifique de ce nombre.\n\n$${{eval:(M)*10^((p)-1);d}}=?$$",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "p",
+								"expression": "-6|-5|-4|-3|-2|3|4|5|6|7"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Écriture scientifique** : $a\\times10^{n}$ avec $1\\leqslant a<10$ (un seul chiffre, non nul, avant la virgule) et $n$ entier relatif.",
+								"On place la virgule juste après le premier chiffre non nul : $a=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}}$.",
+								"{{if:p<0|Pour passer de ${{eval:(M)/10;d}}$ à ${{eval:(M)*10^((p)-1);d}}$, la virgule recule de ${{eval:-(p)}}$ rangs vers la gauche : on divise par $10^{ {{eval:-(p)}} }$, l'exposant est négatif.|Pour passer de ${{eval:(M)/10;d}}$ à ${{eval:(M)*10^((p)-1);d}}$, la virgule avance de ${{p}}$ rangs vers la droite : on multiplie par $10^{ {{p}} }$.}}",
+								"$${{eval:(M)*10^((p)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}}\\times10^{\\textcolor{{{color:primary.1}}}{{{p}}}}$$",
+								"${{M}}\\times10^{ {{eval:(p)-1}} }$ a la même valeur, mais n'est pas une écriture scientifique : ${{M}}$ n'est pas compris entre $1$ et $10$."
+							]
+						}
+					},
+					{
+						"hint": "Le signe de l'exposant dit dans quel sens déplacer la virgule, et l'exposant dit de combien de rangs.",
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:(M)*10^((p)-1);d}}",
+								"expectedErrors": [
+									{
+										"label": "Virgule décalée d'un rang de trop",
+										"answer": "{{eval:(M)*10^(p);d}}",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+									},
+									{
+										"label": "Virgule décalée d'un rang de moins",
+										"answer": "{{eval:(M)*10^((p)-2);d}}",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+									},
+									{
+										"label": "Virgule déplacée dans le mauvais sens",
+										"answer": "{{eval:(M)*10^(-(p)-1);d}}",
+										"message": "Tu as déplacé la virgule dans le mauvais sens : regarde le signe de l'exposant."
+									},
+									{
+										"label": "Zéros ajoutés après la virgule",
+										"answer": "{{eval:(M)/10;d}}",
+										"message": "Ajouter des zéros après la virgule ne change pas la valeur du nombre : il faut déplacer la virgule."
+									}
+								]
+							}
+						],
+						"statement": "Donne l'écriture décimale de ce nombre.\n\n$${{eval:(M)/10;d}}\\times10^{ {{p}} }=?$$",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "p",
+								"expression": "-4|-3|-2|2|3|4|5"
+							}
+						],
+						"correction": {
+							"steps": [
+								"Multiplier par $10^{n}$ ($n>0$), c'est décaler la virgule de $n$ rangs vers la droite ; multiplier par $10^{-n}$, c'est la décaler de $n$ rangs vers la gauche.",
+								"{{if:p<0|L'exposant vaut ${{p}}$ : la virgule de ${{eval:(M)/10;d}}$ recule de ${{eval:-(p)}}$ rangs vers la gauche, on complète par des zéros.|L'exposant vaut ${{p}}$ : la virgule de ${{eval:(M)/10;d}}$ avance de ${{p}}$ rangs vers la droite, on complète par des zéros.}}",
+								"$${{eval:(M)/10;d}}\\times10^{ {{p}} }=\\textcolor{{{color:primary.0}}}{{{eval:(M)*10^((p)-1);d}}}$$"
+							]
+						}
+					},
+					{
+						"hint": "Une écriture scientifique a un seul chiffre non nul avant la virgule ; vérifie aussi qu'elle a la même valeur que le nombre.",
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Quelle est l'écriture scientifique de ${{eval:(M)*10^((p)-1);d}}$ ?\n\n```choix\n- ${{eval:(M)/10;d}}\\times10^{ {{p}} }$\n- ${{M}}\\times10^{ {{eval:(p)-1}} }$\n- ${{eval:(M)/10;d}}\\times10^{ {{eval:-(p)}} }$\n- ${{eval:(M)/10;d}}\\times10^{ {{eval:(p)+1}} }$\n```",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "p",
+								"expression": "-5|-4|-3|-2|3|4|5|6"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Écriture scientifique** : $a\\times10^{n}$ avec $1\\leqslant a<10$ (un seul chiffre, non nul, avant la virgule) et $n$ entier relatif.",
+								"$${{eval:(M)*10^((p)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{p}} }}$$",
+								"${{M}}\\times10^{ {{eval:(p)-1}} }$ a la même valeur mais ${{M}}\\geqslant10$ : ce n'est pas une écriture scientifique. Les deux autres n'ont pas la bonne valeur."
+							]
+						}
+					},
+					{
+						"hint": "Regarde d'abord si le nombre est plus grand que $10$ ou plus petit que $1$ (signe de l'exposant), puis compte de combien de rangs la virgule se déplace.",
+						"statement": "Associe chaque nombre à son écriture scientifique. Une étiquette est en trop.\n\n````associer\n- ${{eval:(M)*10^((e1)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e1}} }$\n- ${{eval:(M)*10^((e2)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e2}} }$\n- ${{eval:(M)*10^((e3)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e3}} }$\n- ${{eval:(M)*10^((e4)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e4}} }$\n- -> ${{eval:(M)/10;d}}\\times10^{ {{e5}} }$\n````",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "q",
+								"expression": "2..4"
+							},
+							{
+								"name": "e1",
+								"expression": "eval:-(q)"
+							},
+							{
+								"name": "e2",
+								"expression": "eval:q"
+							},
+							{
+								"name": "e3",
+								"expression": "eval:(q)+1"
+							},
+							{
+								"name": "e4",
+								"expression": "eval:-((q)-1)"
+							},
+							{
+								"name": "e5",
+								"expression": "eval:-((q)+1)"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Écriture scientifique** : $a\\times10^{n}$ avec $1\\leqslant a<10$ ; l'exposant $n$ dit de combien de rangs se déplace la virgule de $a$ : vers la droite si $n>0$, vers la gauche si $n<0$.",
+								"Un nombre plus grand que $10$ a un exposant positif, un nombre plus petit que $1$ un exposant négatif.",
+								"${{eval:(M)*10^((e1)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e1}} }}$ ; ${{eval:(M)*10^((e4)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e4}} }}$.",
+								"${{eval:(M)*10^((e2)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e2}} }}$ ; ${{eval:(M)*10^((e3)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e3}} }}$.",
+								"${{eval:(M)/10;d}}\\times10^{ {{e5}} }={{eval:(M)*10^((e5)-1);d}}$ ne correspond à aucun des nombres."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["5,2\\times10^{-4}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "0,000 52 = 5,2 × 10⁻⁴",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["52\\times10^{-5}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Forme : 52 × 10⁻⁵ (pas scientifique)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0,52\\times10^{-3}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Forme : 0,52 × 10⁻³ (pas scientifique)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["5,2\\times10^{4}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Le signe de ton exposant n'est pas le bon : regarde si le nombre est plus grand ou plus petit que 1."
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Erreur : signe de l'exposant (5,2 × 10⁴)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["5,2\\times10^{-3}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Erreur : décalage d'un rang (5,2 × 10⁻³)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["3,1\\times10^{4}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "31 000 = 3,1 × 10⁴",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["12\\times10^{3}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						},
+						"variables": {
+							"M": "12",
+							"p": "4"
+						},
+						"description": "Forme : 12 × 10³ pour 12 000",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["31\\,000"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "Forme : 31 000 recopié",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["31\\,000"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "3,1 × 10⁴ = 31 000",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["310\\,000"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "Erreur : 3,1 × 10⁴ = 310 000",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["3,10000"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Ajouter des zéros après la virgule ne change pas la valeur du nombre : il faut déplacer la virgule."
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "Erreur : 3,1 × 10⁴ = 3,100 00",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0,000\\,52"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "5,2 × 10⁻⁴ = 0,000 52",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0,0052"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Erreur : 5,2 × 10⁻⁴ = 0,0052",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Choix : 0,000 52 = 5,2 × 10⁻⁴",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Choix, erreur : 52 × 10⁻⁵ (pas scientifique)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"description": "Choix, erreur : signe de l'exposant",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["3,1\\times10^{3}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "Erreur prévue : Exposant décalé d'un rang (−1)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["3\\,100"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "Erreur prévue : Virgule décalée d'un rang de moins",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0,000\\,31"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as déplacé la virgule dans le mauvais sens : regarde le signe de l'exposant."
+						},
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"description": "Erreur prévue : Virgule déplacée dans le mauvais sens",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["520000"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "52",
+							"p": "5"
+						},
+						"description": "5,2 × 10⁵ = 520000 sans espace (espaces non exigées)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["520\\,000"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "52",
+							"p": "5"
+						},
+						"description": "5,2 × 10⁵ = 520 000",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["4", "0", "1", "2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"M": "52",
+							"q": "3"
+						},
+						"description": "Toutes bien associées",
+						"variationIndex": 3
+					},
+					{
+						"answers": ["2", "0", "1", "4"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"M": "52",
+							"q": "3"
+						},
+						"description": "Erreur : 0,0052 et 0,52 échangés",
+						"variationIndex": 3
+					}
+				],
+				"description": "Passer de l'écriture décimale à l'écriture scientifique et inversement ; reconnaître la bonne (pièges : 52 × 10⁻⁵ refusé, signe de l'exposant, décalage d'un rang)"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "Donne l'écriture scientifique de ce nombre.\n\n$${{eval:(M)*10^((p)-1);d}}=?$$",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "p",
+								"expression": "-6|-5|-4|-3|-2|3|4|5|6|7"
+							}
+						],
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:(M)/10;d}}\\times10^{ {{p}} }",
+								"expectedErrors": [
+									{
+										"answer": "{{eval:(M)/10;d}}\\times10^{ {{eval:-(p)}} }",
+										"message": "Le signe de ton exposant n'est pas le bon : regarde si le nombre est plus grand ou plus petit que 1.",
+										"label": "Signe de l'exposant"
+									},
+									{
+										"answer": "{{eval:(M)/10;d}}\\times10^{ {{eval:(p)+1}} }",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace.",
+										"label": "Exposant décalé d'un rang (+1)"
+									},
+									{
+										"answer": "{{eval:(M)/10;d}}\\times10^{ {{eval:(p)-1}} }",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace.",
+										"label": "Exposant décalé d'un rang (−1)"
+									}
+								],
+								"requiredForm": {
+									"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+									"message": "C'est égal, mais le nombre devant $10^n$ doit être compris entre $1$ et $10$ : ${{eval:(M)/10;d}}\\times10^{ {{p}} }$."
+								}
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Écriture scientifique** : $a\\times10^{n}$ avec $1\\leqslant a<10$ (un seul chiffre, non nul, avant la virgule) et $n$ entier relatif.",
+								"On place la virgule juste après le premier chiffre non nul : $a=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}}$.",
+								"{{if:p<0|Pour passer de ${{eval:(M)/10;d}}$ à ${{eval:(M)*10^((p)-1);d}}$, la virgule recule de ${{eval:-(p)}}$ rangs vers la gauche : on divise par $10^{ {{eval:-(p)}} }$, l'exposant est négatif.|Pour passer de ${{eval:(M)/10;d}}$ à ${{eval:(M)*10^((p)-1);d}}$, la virgule avance de ${{p}}$ rangs vers la droite : on multiplie par $10^{ {{p}} }$.}}",
+								"$${{eval:(M)*10^((p)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}}\\times10^{\\textcolor{{{color:primary.1}}}{{{p}}}}$$",
+								"${{M}}\\times10^{ {{eval:(p)-1}} }$ a la même valeur, mais n'est pas une écriture scientifique : ${{M}}$ n'est pas compris entre $1$ et $10$."
+							]
+						},
+						"hint": "Place la virgule juste après le premier chiffre non nul, puis compte de combien de rangs elle s'est déplacée, et dans quel sens."
+					},
+					{
+						"statement": "Donne l'écriture décimale de ce nombre.\n\n$${{eval:(M)/10;d}}\\times10^{ {{p}} }=?$$",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "p",
+								"expression": "-4|-3|-2|2|3|4|5"
+							}
+						],
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:(M)*10^((p)-1);d}}",
+								"expectedErrors": [
+									{
+										"answer": "{{eval:(M)*10^(p);d}}",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace.",
+										"label": "Virgule décalée d'un rang de trop"
+									},
+									{
+										"answer": "{{eval:(M)*10^((p)-2);d}}",
+										"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace.",
+										"label": "Virgule décalée d'un rang de moins"
+									},
+									{
+										"answer": "{{eval:(M)*10^(-(p)-1);d}}",
+										"message": "Tu as déplacé la virgule dans le mauvais sens : regarde le signe de l'exposant.",
+										"label": "Virgule déplacée dans le mauvais sens"
+									},
+									{
+										"answer": "{{eval:(M)/10;d}}",
+										"message": "Ajouter des zéros après la virgule ne change pas la valeur du nombre : il faut déplacer la virgule.",
+										"label": "Zéros ajoutés après la virgule"
+									}
+								]
+							}
+						],
+						"correction": {
+							"steps": [
+								"Multiplier par $10^{n}$ ($n>0$), c'est décaler la virgule de $n$ rangs vers la droite ; multiplier par $10^{-n}$, c'est la décaler de $n$ rangs vers la gauche.",
+								"{{if:p<0|L'exposant vaut ${{p}}$ : la virgule de ${{eval:(M)/10;d}}$ recule de ${{eval:-(p)}}$ rangs vers la gauche, on complète par des zéros.|L'exposant vaut ${{p}}$ : la virgule de ${{eval:(M)/10;d}}$ avance de ${{p}}$ rangs vers la droite, on complète par des zéros.}}",
+								"$${{eval:(M)/10;d}}\\times10^{ {{p}} }=\\textcolor{{{color:primary.0}}}{{{eval:(M)*10^((p)-1);d}}}$$"
+							]
+						},
+						"hint": "Le signe de l'exposant dit dans quel sens déplacer la virgule, et l'exposant dit de combien de rangs."
+					},
+					{
+						"statement": "Quelle est l'écriture scientifique de ${{eval:(M)*10^((p)-1);d}}$ ?\n\n```choix\n- ${{eval:(M)/10;d}}\\times10^{ {{p}} }$\n- ${{M}}\\times10^{ {{eval:(p)-1}} }$\n- ${{eval:(M)/10;d}}\\times10^{ {{eval:-(p)}} }$\n- ${{eval:(M)/10;d}}\\times10^{ {{eval:(p)+1}} }$\n```",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "p",
+								"expression": "-5|-4|-3|-2|3|4|5|6"
+							}
+						],
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Écriture scientifique** : $a\\times10^{n}$ avec $1\\leqslant a<10$ (un seul chiffre, non nul, avant la virgule) et $n$ entier relatif.",
+								"$${{eval:(M)*10^((p)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{p}} }}$$",
+								"${{M}}\\times10^{ {{eval:(p)-1}} }$ a la même valeur mais ${{M}}\\geqslant10$ : ce n'est pas une écriture scientifique. Les deux autres n'ont pas la bonne valeur."
+							]
+						},
+						"hint": "Une écriture scientifique a un seul chiffre non nul avant la virgule ; vérifie aussi qu'elle a la même valeur que le nombre."
+					},
+					{
+						"statement": "Associe chaque nombre à son écriture scientifique. Une étiquette est en trop.\n\n````associer\n- ${{eval:(M)*10^((e1)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e1}} }$\n- ${{eval:(M)*10^((e2)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e2}} }$\n- ${{eval:(M)*10^((e3)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e3}} }$\n- ${{eval:(M)*10^((e4)-1);d}}$ -> ${{eval:(M)/10;d}}\\times10^{ {{e4}} }$\n- -> ${{eval:(M)/10;d}}\\times10^{ {{e5}} }$\n````",
+						"variables": [
+							{
+								"name": "M",
+								"expression": "11..99!m(10)"
+							},
+							{
+								"name": "q",
+								"expression": "2..4"
+							},
+							{
+								"name": "e1",
+								"expression": "eval:-(q)"
+							},
+							{
+								"name": "e2",
+								"expression": "eval:q"
+							},
+							{
+								"name": "e3",
+								"expression": "eval:(q)+1"
+							},
+							{
+								"name": "e4",
+								"expression": "eval:-((q)-1)"
+							},
+							{
+								"name": "e5",
+								"expression": "eval:-((q)+1)"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Écriture scientifique** : $a\\times10^{n}$ avec $1\\leqslant a<10$ ; l'exposant $n$ dit de combien de rangs se déplace la virgule de $a$ : vers la droite si $n>0$, vers la gauche si $n<0$.",
+								"Un nombre plus grand que $10$ a un exposant positif, un nombre plus petit que $1$ un exposant négatif.",
+								"${{eval:(M)*10^((e1)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e1}} }}$ ; ${{eval:(M)*10^((e4)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e4}} }}$.",
+								"${{eval:(M)*10^((e2)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e2}} }}$ ; ${{eval:(M)*10^((e3)-1);d}}=\\textcolor{{{color:primary.0}}}{{{eval:(M)/10;d}}\\times10^{ {{e3}} }}$.",
+								"${{eval:(M)/10;d}}\\times10^{ {{e5}} }={{eval:(M)*10^((e5)-1);d}}$ ne correspond à aucun des nombres."
+							]
+						},
+						"hint": "Regarde d'abord si le nombre est plus grand que $10$ ou plus petit que $1$ (signe de l'exposant), puis compte de combien de rangs la virgule se déplace."
+					}
+				],
+				"testSpecs": [
+					{
+						"description": "0,000 52 = 5,2 × 10⁻⁴",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["5,2\\times10^{-4}"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Forme : 52 × 10⁻⁵ (pas scientifique)",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["52\\times10^{-5}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : 0,52 × 10⁻³ (pas scientifique)",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["0,52\\times10^{-3}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Erreur : signe de l'exposant (5,2 × 10⁴)",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["5,2\\times10^{4}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Le signe de ton exposant n'est pas le bon : regarde si le nombre est plus grand ou plus petit que 1."
+						}
+					},
+					{
+						"description": "Erreur : décalage d'un rang (5,2 × 10⁻³)",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["5,2\\times10^{-3}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						}
+					},
+					{
+						"description": "31 000 = 3,1 × 10⁴",
+						"variationIndex": 0,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["3,1\\times10^{4}"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Forme : 12 × 10³ pour 12 000",
+						"variationIndex": 0,
+						"variables": {
+							"M": "12",
+							"p": "4"
+						},
+						"answers": ["12\\times10^{3}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : 31 000 recopié",
+						"variationIndex": 0,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["31\\,000"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "3,1 × 10⁴ = 31 000",
+						"variationIndex": 1,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["31\\,000"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Erreur : 3,1 × 10⁴ = 310 000",
+						"variationIndex": 1,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["310\\,000"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						}
+					},
+					{
+						"description": "Erreur : 3,1 × 10⁴ = 3,100 00",
+						"variationIndex": 1,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["3,10000"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Ajouter des zéros après la virgule ne change pas la valeur du nombre : il faut déplacer la virgule."
+						}
+					},
+					{
+						"description": "5,2 × 10⁻⁴ = 0,000 52",
+						"variationIndex": 1,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["0,000\\,52"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Erreur : 5,2 × 10⁻⁴ = 0,0052",
+						"variationIndex": 1,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["0,0052"],
+						"expected": {
+							"status": "incorrect"
+						}
+					},
+					{
+						"description": "Choix : 0,000 52 = 5,2 × 10⁻⁴",
+						"variationIndex": 2,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Choix, erreur : 52 × 10⁻⁵ (pas scientifique)",
+						"variationIndex": 2,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						}
+					},
+					{
+						"description": "Choix, erreur : signe de l'exposant",
+						"variationIndex": 2,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						}
+					},
+					{
+						"description": "Erreur prévue : Exposant décalé d'un rang (−1)",
+						"variationIndex": 0,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["3,1\\times10^{3}"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						}
+					},
+					{
+						"description": "Erreur prévue : Virgule décalée d'un rang de moins",
+						"variationIndex": 1,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["3\\,100"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace."
+						}
+					},
+					{
+						"description": "Erreur prévue : Virgule déplacée dans le mauvais sens",
+						"variationIndex": 1,
+						"variables": {
+							"M": "31",
+							"p": "4"
+						},
+						"answers": ["0,000\\,31"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as déplacé la virgule dans le mauvais sens : regarde le signe de l'exposant."
+						}
+					},
+					{
+						"description": "5,2 × 10⁵ = 520000 sans espace (espaces non exigées)",
+						"variationIndex": 1,
+						"variables": {
+							"M": "52",
+							"p": "5"
+						},
+						"answers": ["520000"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "5,2 × 10⁵ = 520 000",
+						"variationIndex": 1,
+						"variables": {
+							"M": "52",
+							"p": "5"
+						},
+						"answers": ["520\\,000"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Toutes bien associées",
+						"variationIndex": 3,
+						"variables": {
+							"M": "52",
+							"q": "3"
+						},
+						"answers": ["4", "0", "1", "2"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Erreur : 0,0052 et 0,52 échangés",
+						"variationIndex": 3,
+						"variables": {
+							"M": "52",
+							"q": "3"
+						},
+						"answers": ["2", "0", "1", "4"],
+						"expected": {
+							"status": "incorrect"
+						}
+					},
+					{
+						"description": "5,2 · 10⁻⁴ (point de multiplication)",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["5,2\\cdot10^{-4}"],
+						"expected": {
+							"status": "correct"
+						}
+					},
+					{
+						"description": "Forme : 0,000 52 recopié",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["0,000\\,52"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					},
+					{
+						"description": "Forme : 52/10⁵",
+						"variationIndex": 0,
+						"variables": {
+							"M": "52",
+							"p": "-4"
+						},
+						"answers": ["\\frac{52}{10^5}"],
+						"expected": {
+							"status": "bad_form",
+							"constraintViolations": ["form"]
+						}
+					}
+				],
+				"description": "Passer de l'écriture décimale à l'écriture scientifique et inversement ; reconnaître la bonne (pièges : 52 × 10⁻⁵ refusé, signe de l'exposant, décalage d'un rang)"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		}
+	]
+}

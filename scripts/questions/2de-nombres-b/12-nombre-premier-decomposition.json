@@ -292,7 +292,8 @@
 							"message": "Ton produit vaut ${{eval:n*s}}$, pas ${{n}}$ : un facteur est écrit une fois de trop.",
 							"label": "Facteur en trop"
 						}
-					]
+					],
+					"requiredForm": "primeFactorsPowers"
 				}
 			],
 			"correction": {
@@ -348,7 +349,8 @@
 							"message": "Ton produit vaut ${{eval:n*p}}$, pas ${{n}}$ : un facteur est écrit une fois de trop.",
 							"label": "Facteur en trop"
 						}
-					]
+					],
+					"requiredForm": "primeFactorsPowers"
 				}
 			],
 			"correction": {
@@ -742,7 +744,7 @@
 			}
 		},
 		{
-			"description": "Une case : 2 × 2 × 3 × 7 refusé (puissance demandée)",
+			"description": "Une case : 2 × 2 × 3 × 7 perfectible (puissance demandée)",
 			"variationIndex": 3,
 			"variables": {
 				"a": "2",
@@ -752,7 +754,7 @@
 			},
 			"answers": ["2\\times2\\times3\\times7"],
 			"expected": {
-				"status": "bad_form",
+				"status": "unoptimal_form",
 				"constraintViolations": ["form"]
 			}
 		},
@@ -853,7 +855,7 @@
 			}
 		},
 		{
-			"description": "Une case : 2 × 2 × 2 × 7 refusé",
+			"description": "Une case : 2 × 2 × 2 × 7 perfectible (puissance demandée)",
 			"variationIndex": 4,
 			"variables": {
 				"p": "2",
@@ -861,7 +863,7 @@
 			},
 			"answers": ["2\\times2\\times2\\times7"],
 			"expected": {
-				"status": "bad_form",
+				"status": "unoptimal_form",
 				"constraintViolations": ["form"]
 			}
 		},
@@ -982,8 +984,6 @@
 		}
 	],
 	"options": {
-		"constraints": {
-			"products": "off"
-		}
+		"constraints": {}
 	}
 }

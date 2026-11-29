@@ -315,7 +315,8 @@
 				{
 					"expectedAnswer": "{{b}}\\times{{q}}+{{r}}",
 					"requiredForm": {
-						"pattern": "{{b}}*k:integer + r:integer & gte(0) & lt({{b}})"
+						"pattern": "{{b}}*k:integer + r:integer & gte(0) & lt({{b}})",
+						"message": "C'est égal, mais on demande la division euclidienne : ${{n}}={{b}}\\times q+r$ avec un reste $r$ plus petit que ${{b}}$."
 					},
 					"expectedErrors": [
 						{
@@ -332,6 +333,11 @@
 							"answer": "{{b}}\\times{{r}}+{{q}}",
 							"message": "Tu as inversé le quotient et le reste de la division.",
 							"label": "Quotient et reste inversés"
+						},
+						{
+							"answer": "{{b}}\\times{{eval:q-1}}+{{eval:r+b}}",
+							"message": "${{eval:r+b}}$ est plus grand que ${{b}}$ : tu peux encore faire un paquet de ${{b}}$.",
+							"label": "Reste plus grand que le diviseur"
 						}
 					]
 				}
@@ -949,6 +955,26 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La dernière rangée ne serait pas complète : il ne reste que $3$ chaises."
+			}
+		},
+		{
+			"description": "Message : 12 × 12 + 13 (reste ≥ diviseur)",
+			"variationIndex": 3,
+			"variables": {
+				"w": "0",
+				"b": "12",
+				"q": "13",
+				"r": "1",
+				"n": "157",
+				"bq": "156",
+				"q1": "14",
+				"bq1": "168"
+			},
+			"answers": ["12\\times12+13"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"],
+				"expectedErrorMessage": "$13$ est plus grand que $12$ : tu peux encore faire un paquet de $12$."
 			}
 		}
 	]
