@@ -1,7 +1,7 @@
 """Écrit les 3 modèles du lot 2 « programmes Python à écrire, avec hasard » de la seconde
 dans scripts/questions/2de-programmes-2/, puis VÉRIFIE chaque variation en vrai Python.
 
-Chantier « questions-2de-programmes » (journal docs/wip/questions-2de-programmes-progress.md),
+Chantier « questions-2de-programmes » (journal docs/archive/wip/questions-2de-programmes-progress.md),
 décisions D1 et D2 de David (2026-11-29) : un modèle par point, rangé sur le nœud du point ;
 énoncé en mots, début de fonction fourni (`depart:`), 3 variations ; la ligne qui tire au hasard
 est DONNÉE dans le départ et l'énoncé demande de la garder (D2, case retouchée par #3390).
@@ -22,7 +22,7 @@ cherchée) pour passer par toutes les branches. La vérification joue la graine 
 case : la solution répond, le départ et chaque erreur typique ratent au moins un essai ; elle
 compte aussi, pour information, les graines 1 à 29 où une erreur passerait.
 
-    python3 docs/wip/questions/lot-2de-programmes-2.py scripts/questions/2de-programmes-2
+    python3 docs/archive/wip/questions-2de-programmes/lot-2de-programmes-2.py scripts/questions/2de-programmes-2
 """
 import itertools
 import json
