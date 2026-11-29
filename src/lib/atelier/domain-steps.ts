@@ -289,7 +289,7 @@ function hasApproximateValue(domain: Domain): boolean {
 		for (const i of domain.intervals) nodes.push(i.lower.value, i.upper.value);
 		for (const p of domain.excludedPoints) nodes.push(p.value);
 	} else if (domain.kind === 'periodic_exclusion') {
-		nodes.push(domain.basePoint, domain.period);
+		nodes.push(...domain.basePoints, domain.period, ...domain.isolatedPoints);
 	}
 	return nodes.some(isApproximate);
 }

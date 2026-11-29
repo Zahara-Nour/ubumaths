@@ -330,7 +330,9 @@ function collectDiscontinuityCandidates(
 		// Ces points sont hors du domaine réel, même si la famille « contient » :
 		// un point effaçable n'y casse pas la continuité. Un point de la famille
 		// (1/(x − π/2) à côté de tan) y est déjà, sous une autre écriture.
-		for (const point of isolatedPointsBesidePeriodic(expr, variable)) {
+		// Les points isolés du domaine lui-même (ADR 0047) passent par le même chemin
+		const isolated = [...periodic.isolatedPoints, ...isolatedPointsBesidePeriodic(expr, variable)];
+		for (const point of isolated) {
 			const key = getPointKey(point);
 			if (seenPoints.has(key) || onPeriodicFamily(periodic, point)) continue;
 			seenPoints.add(key);
@@ -657,32 +659,43 @@ function analyzeKnownJumpDiscontinuity(
 }
 
 /**
- * Enumerate periodic discontinuity points within a standard interval.
+ * Enumerate periodic discontinuity points within a standard interval,
+ * famille par famille (une par point de base, ADR 0047).
  */
 function enumeratePeriodicPoints(
 	periodic: PeriodicExclusion,
 	opts: Required<ContinuityOptions>
 ): DiscontinuityCandidate[] {
 	const candidates: DiscontinuityCandidate[] = [];
+	for (const basePoint of periodic.basePoints) {
+		candidates.push(...enumerateFamilyPoints(basePoint, periodic.period, opts));
+	}
+	return candidates;
+}
+
+/** Les points `basePoint + k·period` de l'intervalle standard. */
+function enumerateFamilyPoints(
+	basePoint: MathNode,
+	period: MathNode,
+	opts: Required<ContinuityOptions>
+): DiscontinuityCandidate[] {
+	const candidates: DiscontinuityCandidate[] = [];
 
 	// Try to evaluate base point and period numerically
-	const baseValue = computeNumericValue(periodic.basePoint);
-	const periodValue = computeNumericValue(periodic.period);
+	const baseValue = computeNumericValue(basePoint);
+	const periodValue = computeNumericValue(period);
 
 	if (baseValue === null || periodValue === null || periodValue <= 0) {
 		// Can't enumerate, just return the base point
+		const source = detectSourceFromPeriodicFamily(basePoint, period);
 		return [
 			{
-				point: periodic.basePoint,
-				source: detectSourceFromPeriodicExclusion(periodic),
+				point: basePoint,
+				source,
 				periodic: {
-					basePoint: periodic.basePoint,
-					period: periodic.period,
-					description: describePeriodicPattern(
-						periodic.basePoint,
-						periodic.period,
-						detectSourceFromPeriodicExclusion(periodic)
-					)
+					basePoint,
+					period,
+					description: describePeriodicPattern(basePoint, period, source)
 				}
 			}
 		];
@@ -700,14 +713,14 @@ function enumeratePeriodicPoints(
 		if (pointValue > max) break;
 
 		if (pointValue >= min) {
-			const source = detectSourceFromPeriodicExclusion(periodic);
+			const source = detectSourceFromPeriodicFamily(basePoint, period);
 			candidates.push({
 				point: { type: 'number', value: formatNumber(pointValue) },
 				source,
 				periodic: {
-					basePoint: periodic.basePoint,
-					period: periodic.period,
-					description: describePeriodicPattern(periodic.basePoint, periodic.period, source)
+					basePoint,
+					period,
+					description: describePeriodicPattern(basePoint, period, source)
 				}
 			});
 			count++;
@@ -715,7 +728,6 @@ function enumeratePeriodicPoints(
 
 		k++;
 	}
-
 	return candidates;
 }
 
@@ -841,14 +853,17 @@ function findPeriodicFunctionDiscontinuities(
 	return candidates;
 }
 
-/** Le point est-il un membre base + k·période de la famille ? */
+/** Le point est-il un membre base + k·période d'une des familles (points isolés exclus) ? */
 function onPeriodicFamily(periodic: PeriodicExclusion, point: MathNode): boolean {
 	const value = computeNumericValue(point);
-	const base = computeNumericValue(periodic.basePoint);
 	const period = computeNumericValue(periodic.period);
-	if (value === null || base === null || period === null || period === 0) return false;
-	const k = (value - base) / period;
-	return Math.abs(k - Math.round(k)) < ZERO_TOLERANCE;
+	if (value === null || period === null || period === 0) return false;
+	return periodic.basePoints.some((basePoint) => {
+		const base = computeNumericValue(basePoint);
+		if (base === null) return false;
+		const k = (value - base) / period;
+		return Math.abs(k - Math.round(k)) < ZERO_TOLERANCE;
+	});
 }
 
 /**
@@ -1059,12 +1074,15 @@ function detectSourceFromExpression(
 }
 
 /**
- * Detect source from periodic exclusion pattern.
+ * Detect source from one periodic family (base point and period).
  */
-function detectSourceFromPeriodicExclusion(periodic: PeriodicExclusion): DiscontinuitySource {
+function detectSourceFromPeriodicFamily(
+	basePoint: MathNode,
+	period: MathNode
+): DiscontinuitySource {
 	// Heuristic based on base point and period
-	const baseValue = computeNumericValue(periodic.basePoint);
-	const periodValue = computeNumericValue(periodic.period);
+	const baseValue = computeNumericValue(basePoint);
+	const periodValue = computeNumericValue(period);
 
 	if (periodValue !== null && Math.abs(periodValue - Math.PI) < 0.01) {
 		// Period is π

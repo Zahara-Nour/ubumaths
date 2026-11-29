@@ -1,0 +1,436 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > variations",
+		"point": "2-355"
+	},
+	"title": "Encadrer le carré d'un nombre",
+	"description": "Déduire un encadrement de x² d'un encadrement de x : bornes positives, négatives, ou de part et d'autre de 0 ; pièges : ordre gardé pour des négatifs, 0 oublié quand l'intervalle le contient, bornes non mises au carré",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Soit $x$ un nombre réel tel que ${{a}} < x < {{b}}$.\n\nComplète l'encadrement :\n\n$? < x^2 < ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "dd",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+dd"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:a^2"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:b^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié la borne : il faut l'élever au carré.",
+							"label": "Borne non mise au carré"
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"message": "Tu as multiplié par $2$ : le carré de ${{a}}$ est ${{a}} \\times {{a}}$.",
+							"label": "Carré pris pour le double"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Tu as recopié la borne : il faut l'élever au carré.",
+							"label": "Borne non mise au carré"
+						},
+						{
+							"answer": "{{eval:2*b}}",
+							"message": "Tu as multiplié par $2$ : le carré de ${{b}}$ est ${{b}} \\times {{b}}$.",
+							"label": "Carré pris pour le double"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ et ${{b}}$ sont positifs. La fonction carré est $\\textcolor{{{color:primary.0}}}{\\text{croissante}}$ sur $\\left[0\\,;+\\infty\\right[$ : elle garde l'ordre.",
+					"De ${{a}} < x < {{b}}$, on déduit ${{a}}^2 < x^2 < {{b}}^2$, soit $\\textcolor{{{color:primary.0}}}{{{a2}}} < x^2 < \\textcolor{{{color:primary.0}}}{{{b2}}}$."
+				]
+			},
+			"hint": "Sur quel intervalle la fonction carré est-elle croissante ? Les deux bornes y sont-elles ?"
+		},
+		{
+			"statement": "Soit $x$ un nombre réel tel que $-{{q}} < x < -{{p}}$.\n\nComplète l'encadrement :\n\n$? < x^2 < ?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "dd",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+dd"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:p^2"
+				},
+				{
+					"name": "q2",
+					"expression": "eval:q^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q2}}",
+							"message": "Sur les nombres négatifs, la fonction carré est décroissante : elle renverse l'ordre.",
+							"label": "Ordre gardé pour des négatifs"
+						},
+						{
+							"answer": "{{eval:-q2}}",
+							"message": "Un carré n'est jamais négatif : $(-{{q}})^2 = {{q2}}$.",
+							"label": "Carré négatif"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p2}}",
+							"message": "Sur les nombres négatifs, la fonction carré est décroissante : elle renverse l'ordre.",
+							"label": "Ordre gardé pour des négatifs"
+						},
+						{
+							"answer": "{{eval:-p2}}",
+							"message": "Un carré n'est jamais négatif : $(-{{p}})^2 = {{p2}}$.",
+							"label": "Carré négatif"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{q}}$ et $-{{p}}$ sont négatifs. La fonction carré est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ sur $\\left]-\\infty\\,;0\\right]$ : elle renverse l'ordre.",
+					"De $-{{q}} < x < -{{p}}$, on déduit $(-{{p}})^2 < x^2 < (-{{q}})^2$, soit $\\textcolor{{{color:primary.0}}}{{{p2}}} < x^2 < \\textcolor{{{color:primary.0}}}{{{q2}}}$."
+				]
+			},
+			"hint": "Les deux bornes sont négatives : que fait la fonction carré à l'ordre de deux nombres négatifs ?"
+		},
+		{
+			"statement": "Soit $x$ un nombre réel tel que $-{{p}} < x < {{b}}$.\n\nComplète l'encadrement :\n\n$? \\leqslant x^2 < ?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:p^2"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:b^2"
+				},
+				{
+					"name": "mx",
+					"expression": "eval:max(p2,b2)"
+				},
+				{
+					"name": "mn",
+					"expression": "eval:min(p2,b2)"
+				}
+			],
+			"conditions": ["p != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{mn}}",
+							"message": "$x$ peut valoir $0$, entre $-{{p}}$ et ${{b}}$ : le plus petit carré possible est $0$.",
+							"label": "0 oublié"
+						},
+						{
+							"answer": "{{eval:-p2}}",
+							"message": "Un carré n'est jamais négatif : $(-{{p}})^2 = {{p2}}$.",
+							"label": "Carré négatif"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{mx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b2}}",
+							"message": "Compare les carrés des deux bornes : le plus grand n'est pas forcément celui de la borne de droite.",
+							"label": "Carré de la borne de droite"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ peut être négatif, nul ou positif : l'intervalle contient $0$, où la fonction carré change de sens de variation.",
+					"Sur $\\left]-{{p}}\\,;0\\right]$, $x^2$ va de ${{p2}}$ (exclu) à $0$ ; sur $\\left[0\\,;{{b}}\\right[$, de $0$ à ${{b2}}$ (exclu).",
+					"Le plus petit carré est $0$, atteint en $x = 0$ ; le plus grand est approché du côté de la borne la plus éloignée de $0$ : $\\textcolor{{{color:primary.0}}}{0} \\leqslant x^2 < \\textcolor{{{color:primary.0}}}{{{mx}}}$."
+				]
+			},
+			"hint": "L'intervalle contient $0$ : la fonction carré n'a pas le même sens de variation des deux côtés. Quel est le plus petit carré possible ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "3 < x < 5 : 9 < x² < 25",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"dd": "2",
+				"b": "5",
+				"a2": "9",
+				"b2": "25"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9", "25"]
+		},
+		{
+			"description": "Erreur : bornes recopiées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"dd": "2",
+				"b": "5",
+				"a2": "9",
+				"b2": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la borne : il faut l'élever au carré."
+			},
+			"answers": ["3", "25"]
+		},
+		{
+			"description": "Erreur : double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"dd": "2",
+				"b": "5",
+				"a2": "9",
+				"b2": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $2$ : le carré de $3$ est $3 \\times 3$."
+			},
+			"answers": ["6", "25"]
+		},
+		{
+			"description": "Erreur : bornes recopiées (droite)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"dd": "2",
+				"b": "5",
+				"a2": "9",
+				"b2": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la borne : il faut l'élever au carré."
+			},
+			"answers": ["9", "5"]
+		},
+		{
+			"description": "Erreur : double (droite)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"dd": "2",
+				"b": "5",
+				"a2": "9",
+				"b2": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $2$ : le carré de $5$ est $5 \\times 5$."
+			},
+			"answers": ["9", "10"]
+		},
+		{
+			"description": "−5 < x < −2 : 4 < x² < 25",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"dd": "3",
+				"q": "5",
+				"p2": "4",
+				"q2": "25"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4", "25"]
+		},
+		{
+			"description": "Erreur : ordre gardé (25 < x² < 4)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"dd": "3",
+				"q": "5",
+				"p2": "4",
+				"q2": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur les nombres négatifs, la fonction carré est décroissante : elle renverse l'ordre."
+			},
+			"answers": ["25", "4"]
+		},
+		{
+			"description": "Erreur : carré négatif (gauche)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"dd": "3",
+				"q": "5",
+				"p2": "4",
+				"q2": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : $\\left( -5 \\right)^2 = 25$."
+			},
+			"answers": ["-25", "25"]
+		},
+		{
+			"description": "Erreur : carré négatif (droite)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"dd": "3",
+				"q": "5",
+				"p2": "4",
+				"q2": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : $\\left( -2 \\right)^2 = 4$."
+			},
+			"answers": ["4", "-4"]
+		},
+		{
+			"description": "−2 < x < 5 : 0 ⩽ x² < 25",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "5",
+				"p2": "4",
+				"b2": "25",
+				"mx": "25",
+				"mn": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "25"]
+		},
+		{
+			"description": "Erreur : 4 < x² < 25 (0 oublié)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "5",
+				"p2": "4",
+				"b2": "25",
+				"mx": "25",
+				"mn": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ peut valoir $0$, entre $-2$ et $5$ : le plus petit carré possible est $0$."
+			},
+			"answers": ["4", "25"]
+		},
+		{
+			"description": "Erreur : carré négatif",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "5",
+				"p2": "4",
+				"b2": "25",
+				"mx": "25",
+				"mn": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : $\\left( -2 \\right)^2 = 4$."
+			},
+			"answers": ["-4", "25"]
+		},
+		{
+			"description": "−6 < x < 3 : 0 ⩽ x² < 36",
+			"variationIndex": 2,
+			"variables": {
+				"p": "6",
+				"b": "3",
+				"p2": "36",
+				"b2": "9",
+				"mx": "36",
+				"mn": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "36"]
+		},
+		{
+			"description": "Erreur : carré de la borne de droite",
+			"variationIndex": 2,
+			"variables": {
+				"p": "6",
+				"b": "3",
+				"p2": "36",
+				"b2": "9",
+				"mx": "36",
+				"mn": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les carrés des deux bornes : le plus grand n'est pas forcément celui de la borne de droite."
+			},
+			"answers": ["0", "9"]
+		}
+	]
+}

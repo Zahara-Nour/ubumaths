@@ -1,0 +1,360 @@
+{
+	"id": "1048e462-5585-4cf1-8915-2c6d7bf95244",
+	"title": "La fonction inverse",
+	"description": "Reconnaître l'hyperbole de x ↦ 1/x ; ensemble de définition ℝ \\ {0} ; image d'une fraction (pièges : hyperbole de −1/x, 0 compris, signe changé, opposé au lieu de l'inverse)",
+	"grades": ["2", "T_TECHNO"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quelle figure représente la fonction inverse $x\\mapsto\\dfrac{1}{x}$ ?\n\n````choix\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = 1/x   bleu\n  taille: petite\n  description: Hyperbole en deux branches, l'une pour x > 0 au-dessus de l'axe des abscisses, l'autre pour x < 0 en dessous ; passe par (1 ; 1) et (−1 ; −1).\n  ```\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = -1/x   bleu\n  taille: petite\n  description: Hyperbole en deux branches, l'une pour x > 0 sous l'axe des abscisses, l'autre pour x < 0 au-dessus ; passe par (1 ; −1) et (−1 ; 1).\n  ```\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = x^2   bleu\n  taille: petite\n  description: Parabole tournée vers le haut, sommet à l'origine.\n  ```\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = abs(x)   bleu\n  taille: petite\n  description: Courbe en V, pointe à l'origine.\n  ```\n````",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{x}$ n'existe pas pour $x=0$ : la courbe a **deux branches**. $\\dfrac{1}{x}$ est du signe de $x$ : la branche des $x>0$ est au-dessus de l'axe des abscisses, celle des $x<0$ en dessous.",
+					"```courbe\nx: -4 ; 4\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = 1/x   bleu   nom=C_f\npoints: A(1 ; 1), B(-1 ; -1)\ntaille: moyenne\ndescription: Hyperbole de la fonction inverse, passant par (1 ; 1), (2 ; 0,5), (−1 ; −1) et (−2 ; −0,5).\n```"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{0\\}"
+				}
+			],
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$.\n\nSur quel ensemble la fonction $f$ est-elle définie ?\n\n$\\mathcal{D}_f=?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On ne peut pas diviser par $0$ : $0$ n'a pas d'image, tout autre réel en a une.",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\mathbb{R}\\setminus\\{0\\}}$, qu'on écrit aussi $\\left]-\\infty\\,;0\\right[\\cup\\left]0\\,;+\\infty\\right[$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(sg)*(q)/(p)}}"
+				}
+			],
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$.\n\nCalcule l'image de ${{if:sg<0|-}}\\dfrac{ {{p}} }{ {{q}} }$ par $f$.\n\n$f\\left({{if:sg<0|-}}\\dfrac{ {{p}} }{ {{q}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1", "p != q"],
+			"correction": {
+				"steps": [
+					"L'inverse d'une fraction s'obtient en échangeant numérateur et dénominateur ; le signe ne change pas.",
+					"$$f\\left({{if:sg<0|-}}\\dfrac{ {{p}} }{ {{q}} }\\right)=\\dfrac{1}{ {{if:sg<0|-}}\\dfrac{ {{p}} }{ {{q}} } }=\\textcolor{{{color:primary.0}}}{{{eval:(sg)*(q)/(p)}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$. Elle n'est pas définie en $0$ (double barre).\n\nComplète son tableau de variations : le sens des deux flèches.\n\n```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nvariation: 1/x\n  -inf: , top\n  0: ||, , bottom, , top\n  +inf: , bottom\n  -inf,0: ?flèche\n  0,+inf: ?flèche\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0$ n'a pas d'image : la fonction inverse est définie sur $\\left]-\\infty\\,;0\\right[$ et sur $\\left]0\\,;+\\infty\\right[$, séparés par une **double barre** en $0$.",
+					"Sur chacun de ces deux intervalles, elle est **décroissante** : plus $x$ est grand, plus $\\dfrac{1}{x}$ est petit (par exemple $\\dfrac{1}{2}>\\dfrac{1}{4}$ et $-1<-\\dfrac{1}{2}$, soit $\\dfrac{1}{-1}>\\dfrac{1}{-2}$). Les deux flèches descendent.",
+					"```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nvariation: 1/x\n  -inf: , top\n  0: ||, , bottom, , top\n  +inf: , bottom\n```"
+				]
+			},
+			"hint": "Compare $\\dfrac{1}{2}$ et $\\dfrac{1}{4}$, puis $\\dfrac{1}{-1}$ et $\\dfrac{1}{-2}$ : l'image diminue-t-elle quand $x$ augmente ?"
+		},
+		{
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$.\n\nCalcule l'image de ${{eval:(sg)/(n);d}}$ par $f$.\n\n$f({{eval:(sg)/(n);d}})=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(sg)*(n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(sg)*(n)/10}}",
+							"message": "Vérifie : un nombre multiplié par son inverse donne $1$.",
+							"label": "Chiffres retournés (1/0,25 = 0,4)"
+						},
+						{
+							"answer": "{{if:sg<0|{{n}}|{{eval:(sg)*(n)}}}}",
+							"message": "L'inverse d'un nombre négatif est négatif : il a le même signe que lui.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "{{eval:-(sg)/(n)}}",
+							"message": "Tu as donné l'opposé : l'inverse de $x$ est $\\dfrac{1}{x}$.",
+							"label": "Opposé au lieu de l'inverse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit ce décimal sous forme de fraction : ${{eval:(sg)/(n);d}}={{if:sg<0|-}}\\dfrac{1}{ {{n}} }$.",
+					"L'inverse de $\\dfrac{1}{ {{n}} }$ est ${{n}}$ ; le signe ne change pas :",
+					"$$f({{eval:(sg)/(n);d}})=\\dfrac{1}{{{eval:(sg)/(n);d}}}=\\textcolor{{{color:primary.0}}}{{{eval:(sg)*(n)}}}$$",
+					"Vérification : ${{eval:(sg)*(n)}}\\times{{eval:(sg)/(n);d;()}}=1$."
+				]
+			},
+			"hint": "Écris d'abord ce nombre décimal sous forme de fraction, puis prends son inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "L'hyperbole de 1/x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : hyperbole de −1/x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "ℝ \\ {0}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]-\\infty;0[\\cup]0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réunion ]−∞ ; 0[ ∪ ]0 ; +∞[",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : ℝ",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : ]0 ; +∞[",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"sg": "-1"
+			},
+			"description": "1/(−2/3) = −3/2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"sg": "-1"
+			},
+			"description": "Erreur : signe (3/2)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"sg": "-1"
+			},
+			"description": "Erreur : opposé (2/3)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Deux flèches descendantes",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["↘", "↘"]
+		},
+		{
+			"description": "Erreur : deux flèches montantes",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["↗", "↗"]
+		},
+		{
+			"description": "Erreur : montante puis descendante (comme une bosse)",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["↗", "↘"]
+		},
+		{
+			"description": "Erreur : descendante puis montante (comme le carré)",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["↘", "↗"]
+		},
+		{
+			"description": "1/0,25 = 4",
+			"variationIndex": 4,
+			"variables": {
+				"n": "4",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Erreur : 1/0,25 = 0,4",
+			"variationIndex": 4,
+			"variables": {
+				"n": "4",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : un nombre multiplié par son inverse donne $1$."
+			},
+			"answers": ["0{,}4"]
+		},
+		{
+			"description": "Erreur : opposé −0,25",
+			"variationIndex": 4,
+			"variables": {
+				"n": "4",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'opposé : l'inverse de $x$ est $\\dfrac{1}{x}$."
+			},
+			"answers": ["-0{,}25"]
+		},
+		{
+			"description": "1/(−0,125) = −8",
+			"variationIndex": 4,
+			"variables": {
+				"n": "8",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-8"]
+		},
+		{
+			"description": "Erreur : signe oublié (8)",
+			"variationIndex": 4,
+			"variables": {
+				"n": "8",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse d'un nombre négatif est négatif : il a le même signe que lui."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Erreur : 1/(−0,125) = −0,8",
+			"variationIndex": 4,
+			"variables": {
+				"n": "8",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : un nombre multiplié par son inverse donne $1$."
+			},
+			"answers": ["-0{,}8"]
+		},
+		{
+			"description": "1/0,2 = 5",
+			"variationIndex": 4,
+			"variables": {
+				"n": "5",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		}
+	]
+}

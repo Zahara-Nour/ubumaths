@@ -14,16 +14,21 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 
 ## Seconde
 
-| Rubrique                                      | Codes          | Exercices | État                                                       | Sujet / session             |
-| --------------------------------------------- | -------------- | --------- | ---------------------------------------------------------- | --------------------------- |
-| Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`             |
-| Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | prise (2026-11-29)                                         | `idees-2de-calcul-litteral` |
-| Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`       |
-| Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`       |
-| Statistiques                                  | 2S             | 19        | prise (2026-11-29)                                         | `idees-2de-statistiques`    |
-| Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`    |
-| Algorithmique et programmation                | 2I             | 10        | prise (2026-11-29)                                         | `idees-2de-algorithmique`   |
-| Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                             |
+| Rubrique                                      | Codes          | Exercices | État                                                       | Sujet / session                  |
+| --------------------------------------------- | -------------- | --------- | ---------------------------------------------------------- | -------------------------------- |
+| Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`                  |
+| Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | prise (2026-11-29)                                         | `idees-2de-calcul-litteral`      |
+| Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`            |
+| Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`            |
+| Statistiques                                  | 2S             | 19        | prise (2026-11-29)                                         | `idees-2de-statistiques`         |
+| Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`         |
+| Informations chiffrées                        | 2I             | 10        | prise (2026-11-29)                                         | `idees-2de-information-chiffree` |
+| Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
+
+⚠️ **Python de Seconde (rubriques 2I et 2P)** : les points 414, 225, 226, 227 et 231 (écrire du Python sans
+hasard) sont publiés par le chantier `questions-2de-programmes` (5 modèles) ; les points 230, 234 et 392
+(programmes qui tirent au hasard) y sont réservés (lot 2). Ne pas créer de modèle dessus : voir
+`docs/wip/questions-2de-programmes-progress.md`.
 
 ## Première
 
@@ -160,53 +165,58 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                                        | Session                     | Depuis     | Idées laissées par d'autres sessions |
-| --------------------------------------------------------------- | --------------------------- | ---------- | ------------------------------------ |
-| 7a56029d Lire un polygone des fréquences cumulées               | `idees-2de-statistiques`    | 2026-11-29 |                                      |
-| 6b2b7055 Comparer deux séries : médiane et EIQ                  | `idees-2de-statistiques`    | 2026-11-29 |                                      |
-| ef92701a Écart type d'une série                                 | `idees-2de-statistiques`    | 2026-11-29 |                                      |
-| 6acde723 Effectifs cumulés croissants                           | `idees-2de-statistiques`    | 2026-11-29 |                                      |
-| 4604b429 Calculer une étendue                                   | `idees-2de-statistiques`    | 2026-11-29 |                                      |
-| 593cb70b Lire un diagramme circulaire                           | `idees-2de-statistiques`    | 2026-11-29 |                                      |
-| b73677c8 Comparer deux séries sur leurs boîtes à moustaches     | `idees-2de-statistiques`    | 2026-11-29 |                                      |
-| 9723b1e4 Ensemble de définition d'un quotient                   | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 345beb60 Lire l'ensemble de définition sur une courbe           | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 37f39db3 Antécédents par la fonction carré                      | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| ddc60d24 Coordonnées d'un point de la courbe                    | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| bcfbf5f8 Un point est-il sur la courbe ? (par le calcul)        | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 08c059b8 Résoudre graphiquement une inéquation x² < k           | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 17809937 Déterminer graphiquement des antécédents               | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 406fd9a8 Résoudre graphiquement une équation f(x) = g(x)        | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 7efd2e76 Résoudre graphiquement une inéquation f(x) < g(x)      | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 39154ac5 Extremums lus sur une courbe                           | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| e372112e Maximum et minimum sur un intervalle                   | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 4f887f53 Comparer des images par le sens de variation           | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 7c0ee046 Déterminer le sens de variation d'une fonction affine  | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 8725107f Déterminer une fonction affine par deux images         | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 9414e0a3 Lire les coefficients d'une affine sur son expression  | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| b213f446 Représenter graphiquement une fonction affine          | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 1048e462 La fonction inverse                                    | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 0f673c27 Tableau de signes d'une expression du premier degré    | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 95ee57c8 Résoudre graphiquement f(x) < k sur une courbe         | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| 7f82d15a Dresser le tableau de variations lu sur sa courbe      | `idees-2de-fonctions`       | 2026-11-29 |                                      |
-| d1648508 Factoriser une expression du second degré              | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| c1c9cfc3 Application numérique d'une formule                    | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| ec690625 Isoler une grandeur dans une formule                   | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| 834c734f Résoudre une équation ax + b = cx + d                  | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| bb3b8e76 Résoudre une équation produit nul                      | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| ac9579d6 Résoudre une équation x² = a                           | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| 9ed8c72e Résoudre une équation quotient                         | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| ab668c94 Mettre un problème en inéquation                       | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| bb5fa6ef Résoudre une inéquation ax + b ⩾ cx + d                | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| d15b096f Multiplier une inégalité par un réel                   | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| 71174c9c Résoudre A(x) > 0 avec un tableau de signes            | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| 118c4696 Résoudre B(x) > 0 avec un tableau de signes (quotient) | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
-| 610a25fb Choisir la forme adaptée d'une expression              | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
+| Modèle (id court, titre)                                        | Session                          | Depuis     | Idées laissées par d'autres sessions |
+| --------------------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
+| 7a56029d Lire un polygone des fréquences cumulées               | `idees-2de-statistiques`         | 2026-11-29 |                                      |
+| 6b2b7055 Comparer deux séries : médiane et EIQ                  | `idees-2de-statistiques`         | 2026-11-29 |                                      |
+| ef92701a Écart type d'une série                                 | `idees-2de-statistiques`         | 2026-11-29 |                                      |
+| 6acde723 Effectifs cumulés croissants                           | `idees-2de-statistiques`         | 2026-11-29 |                                      |
+| 4604b429 Calculer une étendue                                   | `idees-2de-statistiques`         | 2026-11-29 |                                      |
+| 593cb70b Lire un diagramme circulaire                           | `idees-2de-statistiques`         | 2026-11-29 |                                      |
+| b73677c8 Comparer deux séries sur leurs boîtes à moustaches     | `idees-2de-statistiques`         | 2026-11-29 |                                      |
+| 9723b1e4 Ensemble de définition d'un quotient                   | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 345beb60 Lire l'ensemble de définition sur une courbe           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 37f39db3 Antécédents par la fonction carré                      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| ddc60d24 Coordonnées d'un point de la courbe                    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| bcfbf5f8 Un point est-il sur la courbe ? (par le calcul)        | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 08c059b8 Résoudre graphiquement une inéquation x² < k           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 17809937 Déterminer graphiquement des antécédents               | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 406fd9a8 Résoudre graphiquement une équation f(x) = g(x)        | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 7efd2e76 Résoudre graphiquement une inéquation f(x) < g(x)      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 39154ac5 Extremums lus sur une courbe                           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| e372112e Maximum et minimum sur un intervalle                   | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 4f887f53 Comparer des images par le sens de variation           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 7c0ee046 Déterminer le sens de variation d'une fonction affine  | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 8725107f Déterminer une fonction affine par deux images         | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 9414e0a3 Lire les coefficients d'une affine sur son expression  | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| b213f446 Représenter graphiquement une fonction affine          | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 1048e462 La fonction inverse                                    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 0f673c27 Tableau de signes d'une expression du premier degré    | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 95ee57c8 Résoudre graphiquement f(x) < k sur une courbe         | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| 7f82d15a Dresser le tableau de variations lu sur sa courbe      | `idees-2de-fonctions`            | 2026-11-29 |                                      |
+| d1648508 Factoriser une expression du second degré              | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| c1c9cfc3 Application numérique d'une formule                    | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| ec690625 Isoler une grandeur dans une formule                   | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| 834c734f Résoudre une équation ax + b = cx + d                  | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| bb3b8e76 Résoudre une équation produit nul                      | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| ac9579d6 Résoudre une équation x² = a                           | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| 9ed8c72e Résoudre une équation quotient                         | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| ab668c94 Mettre un problème en inéquation                       | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| bb5fa6ef Résoudre une inéquation ax + b ⩾ cx + d                | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| 71174c9c Résoudre A(x) > 0 avec un tableau de signes            | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| 118c4696 Résoudre B(x) > 0 avec un tableau de signes (quotient) | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| 610a25fb Choisir la forme adaptée d'une expression              | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
+| 36abc642 Composer deux évolutions successives                   | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
+| 11f91d46 Pourcentage d'un pourcentage                           | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
+| 5b3bef9f Effectifs, proportions et pourcentages                 | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
 
 ## Idées en attente
 
 Ce sont des idées notées pour un modèle déjà réservé, ou reportées par David (« plus tard »).
 
+- `idees-2de-information-chiffree` (2026-11-29, David, pour le chantier `automatismes-1spe`) : proportions de moins
+  de 1 % sous plusieurs écritures (0,0035 = 35/10 000 = 0,35 %, 2I10-1), à ajouter au brouillon 23751c95
+  « Écrire une proportion sous une autre forme ».
 - `idees-6e-angles` (2026-11-28, pour la session de la rubrique « Espace » 6G8) : 6G41, « compléter une
   représentation en perspective cavalière » (cube ou pavé), rangé sous le préfixe 6G4 mais exercice de solides.
 - `ensembles-2de` (plus tard, David, 2026-11-28) : fiche 17, écrire en Python le test « x ∈ [2 ; 5[ »,

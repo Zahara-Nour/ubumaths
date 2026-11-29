@@ -45,7 +45,7 @@ import { compile } from '../eval/compile';
 import { isOddRootIndex, oddDenominatorExponent } from '../eval/real-root';
 import { numericNode } from '../common/numeric';
 import { intersect, intersectExact, excludePoints, union, isEmpty } from './algebra';
-import { piMultipleNode } from './periodic-families';
+import { piMultipleNode } from '../periodic-points';
 import {
 	exactZeros,
 	solveRationalInequality,

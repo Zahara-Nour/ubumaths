@@ -1,0 +1,485 @@
+{
+	"id": "5b3bef9f-f2b0-49e0-8b15-9ef7d19c9c4b",
+	"title": "Effectifs, proportions et pourcentages",
+	"description": "Passer de l'effectif à la proportion (décimale ou en pourcentage) et de la proportion à l'effectif",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}"
+				}
+			],
+			"statement": "Dans un club de ${{n}}$ adhérents, ${{k}}$ ont moins de $18$ ans.\n\nQuel pourcentage des adhérents ont moins de $18$ ans ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|40|60|80|200|400|500"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|15|20|25|30|35|40|45|55|60|65|70|75|80|85|90|95"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(n)*(p)/100"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La proportion est $\\dfrac{\\text{effectif de la partie}}{\\text{effectif total}}=\\dfrac{ {{k}} }{ {{n}} }={{eval:(k)/(n);d}}$.",
+					"En pourcentage : ${{eval:(k)/(n);d}}=\\dfrac{ {{p}} }{100}$, soit $\\textcolor{{{color:primary.0}}}{{{p}}\\,\\%}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)*(p)/100}}"
+				}
+			],
+			"statement": "Dans un club de ${{n}}$ adhérents, ${{p}}\\,\\%$ ont moins de $18$ ans.\n\nCombien d'adhérents ont moins de $18$ ans ?\n\n$?$ adhérents",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "40|50|80|120|150|200|300|400|500"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|15|20|25|30|35|40|45|60|65|70|75"
+				}
+			],
+			"conditions": ["mod((n)*(p),100) == 0"],
+			"correction": {
+				"steps": [
+					"Effectif de la partie $=$ proportion $\\times$ effectif total.",
+					"$\\dfrac{ {{p}} }{100}\\times {{n}}={{eval:(p)/100;d}}\\times{{n}}=\\textcolor{{{color:primary.0}}}{{{eval:(n)*(p)/100}}}$ adhérents."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p)/100;d}}"
+				}
+			],
+			"statement": "Dans un club de ${{n}}$ adhérents, ${{k}}$ ont moins de $18$ ans.\n\nQuelle est la proportion d'adhérents de moins de $18$ ans, en écriture décimale ?\n\nProportion : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|40|60|80|200|400"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|15|20|25|30|35|40|45|55|60|65|70|75|80|85|90|95"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(n)*(p)/100"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Proportion $=\\dfrac{\\text{effectif de la partie}}{\\text{effectif total}}=\\dfrac{ {{k}} }{ {{n}} }=\\textcolor{{{color:primary.0}}}{{{eval:(p)/100;d}}}$.",
+					"Soit ${{p}}\\,\\%$."
+				]
+			}
+		},
+		{
+			"statement": "Parmi les ${{N}}$ spectateurs d'un match, ${{k}}$ ont moins de $20$ ans.\n\nQuel pourcentage des spectateurs ont moins de $20$ ans ? Arrondis à l'unité.\n\n$\\approx ?\\,\\%$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "400..3000"
+				},
+				{
+					"name": "k",
+					"expression": "30..2900"
+				},
+				{
+					"name": "q",
+					"expression": "eval:100*k/N"
+				}
+			],
+			"conditions": ["k < N", "q > 3", "q < 97", "abs(q-floor(q)-0.5) > 0.05", "mod(100*k,N) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(q)}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(q)}}",
+							"message": "Pour arrondir à l'unité, regarde le chiffre des dixièmes : à partir de $5$, on arrondit au-dessus.",
+							"label": "Valeur tronquée"
+						},
+						{
+							"answer": "{{eval:100-round(q)}}",
+							"message": "Tu as calculé le pourcentage des spectateurs de $20$ ans ou plus : relis la question.",
+							"label": "Pourcentage des autres spectateurs"
+						},
+						{
+							"answer": "{{eval:round(100*N/k)}}",
+							"message": "Divise l'effectif de la partie par l'effectif total, et pas l'inverse.",
+							"label": "Division inversée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La proportion est $\\dfrac{\\text{effectif de la partie}}{\\text{effectif total}}=\\dfrac{ {{k}} }{ {{N}} }\\approx{{eval:round(10000*k/N)/10000;d}}$.",
+					"En pourcentage : $\\approx{{eval:round(10000*k/N)/100;d}}\\,\\%$, soit $\\textcolor{{{color:primary.0}}}{{{eval:round(q)}}\\,\\%}$ arrondi à l'unité."
+				]
+			},
+			"hint": "Divise l'effectif de la partie par l'effectif total, écris le résultat en pourcentage, puis arrondis à l'unité."
+		},
+		{
+			"statement": "Une entreprise compte ${{N}}$ salariés, répartis en trois catégories : ${{n1}}$ sont des cadres, les $\\dfrac{ {{fa}} }{ {{fb}} }$ des salariés sont des techniciens, et les autres sont des ouvriers.\n\nQuel pourcentage des salariés sont des ouvriers ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6..50"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "ix",
+					"expression": "0..3"
+				},
+				{
+					"name": "fa",
+					"expression": "eval:(1)*(1-min(abs(ix-0),1))+(3)*(1-min(abs(ix-1),1))+(3)*(1-min(abs(ix-2),1))+(4)*(1-min(abs(ix-3),1))"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:(2)*(1-min(abs(ix-0),1))+(5)*(1-min(abs(ix-1),1))+(4)*(1-min(abs(ix-2),1))+(5)*(1-min(abs(ix-3),1))"
+				},
+				{
+					"name": "pf",
+					"expression": "eval:(50)*(1-min(abs(ix-0),1))+(60)*(1-min(abs(ix-1),1))+(75)*(1-min(abs(ix-2),1))+(80)*(1-min(abs(ix-3),1))"
+				},
+				{
+					"name": "p1",
+					"expression": "5|10|15|20|25|30|35|40|45"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:m*p1/5"
+				},
+				{
+					"name": "p3",
+					"expression": "eval:100-pf-p1"
+				}
+			],
+			"conditions": ["p3 >= 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100-p1}}",
+							"message": "Tu as enlevé les cadres seulement : les techniciens font aussi partie des salariés qui ne sont pas ouvriers.",
+							"label": "Techniciens oubliés"
+						},
+						{
+							"answer": "{{eval:100-pf}}",
+							"message": "Tu as enlevé les techniciens seulement : enlève aussi la part des cadres.",
+							"label": "Cadres oubliés"
+						},
+						{
+							"answer": "{{eval:N*p3/100}}",
+							"message": "Tu as donné le nombre d'ouvriers : la question demande leur pourcentage.",
+							"label": "Effectif au lieu du pourcentage"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les cadres représentent $\\dfrac{ {{n1}} }{ {{N}} }={{eval:p1/100;d}}$, soit ${{p1}}\\,\\%$ des salariés ; les techniciens $\\dfrac{ {{fa}} }{ {{fb}} }={{eval:pf/100;d}}$, soit ${{pf}}\\,\\%$.",
+					"Les trois catégories font $100\\,\\%$ : les ouvriers représentent $100-{{p1}}-{{pf}}=\\textcolor{{{color:primary.0}}}{{{p3}}\\,\\%}$ des salariés."
+				]
+			},
+			"hint": "Écris d'abord la part des cadres et celle des techniciens en pourcentage ; ensemble, les trois catégories font $100\\,\\%$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "28",
+				"n": "80",
+				"p": "35"
+			},
+			"description": "28 sur 80 : 35 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["285.7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "28",
+				"n": "80",
+				"p": "35"
+			},
+			"description": "Erreur : 80/28 en %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.35"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "28",
+				"n": "80",
+				"p": "35"
+			},
+			"description": "Erreur : 0,35 au lieu de 35",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["105"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "300",
+				"p": "35"
+			},
+			"description": "35 % de 300 : 105",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["265"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "300",
+				"p": "35"
+			},
+			"description": "Erreur : 300 − 35",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.35"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "14",
+				"n": "40",
+				"p": "35"
+			},
+			"description": "14 sur 40 : 0,35",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\dfrac{7}{20}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "14",
+				"n": "40",
+				"p": "35"
+			},
+			"description": "Fraction 7/20 : écriture décimale demandée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "14",
+				"n": "40",
+				"p": "35"
+			},
+			"description": "Erreur : 35 (pourcentage)",
+			"variationIndex": 2
+		},
+		{
+			"description": "v4 : 367 sur 1 350 ≈ 27 %",
+			"variationIndex": 3,
+			"variables": {
+				"N": "1350",
+				"k": "367",
+				"q": "27.18518519"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["27"]
+		},
+		{
+			"description": "v4 : les autres, 73",
+			"variationIndex": 3,
+			"variables": {
+				"N": "1350",
+				"k": "367",
+				"q": "27.18518519"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le pourcentage des spectateurs de $20$ ans ou plus : relis la question."
+			},
+			"answers": ["73"]
+		},
+		{
+			"description": "v4 : division inversée",
+			"variationIndex": 3,
+			"variables": {
+				"N": "1350",
+				"k": "367",
+				"q": "27.18518519"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise l'effectif de la partie par l'effectif total, et pas l'inverse."
+			},
+			"answers": ["368"]
+		},
+		{
+			"description": "v4 : 213 sur 800 ≈ 27 % (26,625)",
+			"variationIndex": 3,
+			"variables": {
+				"N": "800",
+				"k": "213",
+				"q": "26.625"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["27"]
+		},
+		{
+			"description": "v4 : 26 tronqué",
+			"variationIndex": 3,
+			"variables": {
+				"N": "800",
+				"k": "213",
+				"q": "26.625"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour arrondir à l'unité, regarde le chiffre des dixièmes : à partir de $5$, on arrondit au-dessus."
+			},
+			"answers": ["26"]
+		},
+		{
+			"description": "v4 : arrondi non fait 26,6",
+			"variationIndex": 3,
+			"variables": {
+				"N": "800",
+				"k": "213",
+				"q": "26.625"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["rounding"]
+			},
+			"answers": ["26{,}6"]
+		},
+		{
+			"description": "v5 : 90 cadres sur 600, 3/5 techniciens : 25 %",
+			"variationIndex": 4,
+			"variables": {
+				"m": "30",
+				"N": "600",
+				"ix": "1",
+				"fa": "3",
+				"fb": "5",
+				"pf": "60",
+				"p1": "15",
+				"n1": "90",
+				"p3": "25"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "v5 : techniciens oubliés 85",
+			"variationIndex": 4,
+			"variables": {
+				"m": "30",
+				"N": "600",
+				"ix": "1",
+				"fa": "3",
+				"fb": "5",
+				"pf": "60",
+				"p1": "15",
+				"n1": "90",
+				"p3": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé les cadres seulement : les techniciens font aussi partie des salariés qui ne sont pas ouvriers."
+			},
+			"answers": ["85"]
+		},
+		{
+			"description": "v5 : cadres oubliés 40",
+			"variationIndex": 4,
+			"variables": {
+				"m": "30",
+				"N": "600",
+				"ix": "1",
+				"fa": "3",
+				"fb": "5",
+				"pf": "60",
+				"p1": "15",
+				"n1": "90",
+				"p3": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as enlevé les techniciens seulement : enlève aussi la part des cadres."
+			},
+			"answers": ["40"]
+		},
+		{
+			"description": "v5 : effectif 150",
+			"variationIndex": 4,
+			"variables": {
+				"m": "30",
+				"N": "600",
+				"ix": "1",
+				"fa": "3",
+				"fb": "5",
+				"pf": "60",
+				"p1": "15",
+				"n1": "90",
+				"p3": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre d'ouvriers : la question demande leur pourcentage."
+			},
+			"answers": ["150"]
+		}
+	]
+}

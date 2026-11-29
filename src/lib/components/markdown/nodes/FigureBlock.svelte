@@ -72,9 +72,13 @@
 	// Promesses créées au premier besoin seulement : rien n'est chargé pour l'autre vue
 	let staticView: Promise<typeof import('./FigureBlockView.svelte')> | undefined;
 	let completerView: Promise<typeof import('./FigureACompleterView.svelte')> | undefined;
+	let codesView: Promise<typeof import('./FigureCodesView.svelte')> | undefined;
 	let canvasView: Promise<typeof import('./FigureCanvasView.svelte')> | undefined;
 	const loadStaticView = () => (staticView ??= import('./FigureBlockView.svelte'));
 	const loadCompleterView = () => (completerView ??= import('./FigureACompleterView.svelte'));
+	const loadCodesView = () => (codesView ??= import('./FigureCodesView.svelte'));
+	/** Codes et noms à poser (outil n° 86) : leur vue, rien n'y est tracé */
+	let posingCodes = $derived(node.construction?.checks.some((c) => c.kind === 'codes') === true);
 	const loadCanvasView = () => (canvasView ??= import('./FigureCanvasView.svelte'));
 </script>
 
@@ -93,7 +97,15 @@
 {:else if !admitted}
 	<FigureErrors errors={[{ message: OVER_BUDGET_MESSAGE }]} {errorsVisible} class={className} />
 {:else}
-	{#if completing}
+	{#if completing && posingCodes}
+		{#await loadCodesView()}
+			{@render loading()}
+		{:then module}
+			<module.default {node} {errorsVisible} {answer} {showSolution} class={className} />
+		{:catch}
+			<FigureErrors errors={[]} errorsVisible={false} class={className} />
+		{/await}
+	{:else if completing}
 		{#await loadCompleterView()}
 			{@render loading()}
 		{:then module}

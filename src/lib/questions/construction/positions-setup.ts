@@ -19,7 +19,11 @@ import { registerConstructionPositions, type ConstructionGeometry } from './posi
 import type { ExpectedCircle, ExpectedLine, ExpectedPoints } from './point';
 import type { FigureLine, FigureSegment, FigureShapes } from './symmetry';
 import type { FigureHeader } from '#lib/ubumark/types/figure.ts';
-import { centeredCircleOf, type ConstructionCheck } from '#lib/ubumark/types/construction.ts';
+import {
+	centeredCircleOf,
+	regionCircles,
+	type ConstructionCheck
+} from '#lib/ubumark/types/construction.ts';
 
 /** Position de chaque point NOMMÉ d'une scène (le nom affiché : A, B…) */
 export function namedPointPositions(scene: FigureScene): Map<string, Position> {
@@ -153,7 +157,9 @@ export function expectedPoints(
 	const lines = new Map<string, ExpectedLine>();
 	const circles = new Map<string, ExpectedCircle>();
 	const errors = new Map<string, string>();
-	for (const check of checks) {
+	// Région à colorier (outil n° 82) : ses cercles, sous leurs noms internes
+	const expanded = checks.flatMap((c) => (c.kind === 'colorier' ? regionCircles(c) : [c]));
+	for (const check of expanded) {
 		if (check.kind !== 'point' && check.kind !== 'droite' && check.kind !== 'cercle') continue;
 		// `cercle(O, rayon=4 cm)` (chantier `regle-graduee`, PR 3) : le langage des figures
 		// n'a pas d'unité ; 1 unité = 1 cm (ADR 0036), le centre est un point de la figure
