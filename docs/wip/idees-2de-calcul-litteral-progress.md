@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit (`75da8491b7`)._
+_Mis à jour le 2026-11-29, revue corrigée et essai local fait._
 
-- **État** : lot écrit et vert (`question:specs` sur les 21 fichiers) : 36 variations sur 13 modèles publiés (`scripts/questions/idees-2de-calcul-litteral-publies/`), 8 modèles neufs (`-neufs/`, sans id). Revue `code-reviewer` (Opus) en cours.
-- **Prochaine action** : corriger d'après la revue ; essai en base locale (`create-questions --publier` en local, puis `git restore` des ids) ; David publie les brouillons en prod ; migrations de rangement et de contenu.
-- **En attente de David** : F10 (variation en double ?) et N3 (signe − devant la barre).
-- **Pièges en cours** : `create-questions` en simulation ne juge pas un modèle déjà en base (« CONTENU DIFFÉRENT ») → `question:specs --file` fait foi ; un `checkTemplate` direct ne voit pas le `\textcolor` hors `$` ; le pre-commit reformate les JSON : `pnpm format` avant de commiter.
+- **État** : lot écrit, revu (`code-reviewer` Opus) et corrigé ; 21 fichiers verts (`question:specs`) ; 8 modèles neufs créés en base LOCALE et vus dans l'aperçu (`/dashboard/admin/questions/<id>/preview`, ids dans le scratchpad, fichiers restaurés).
+- **Prochaine action** : appliquer les réponses de David (F10, N3) ; puis David lance `create-questions --publier` (neufs) en prod ; je commite les ids, j'écris les migrations de rangement et de contenu, `security-auditor`, PR.
+- **En attente de David** : F10 (retirer la variation en double ? recommandé) et N3 (signe − devant la barre : (a) consigne + ½ point recommandé, ou (b) reporter).
+- **Pièges en cours** : les scripts lisent `.env` (PROD) : pour la base locale, `set -a; . ./.env.local; set +a` avant ; relancer un script Python écrase le formatage des JSON (`pnpm format` après) ; header de commit ≤ 100 caractères.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-calcul-litteral`, `feat/idees-2de-calcul-litteral`.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
@@ -84,3 +84,15 @@ deux variations neuves d'ab668c94. Écarts notables des agents :
   même variation. F14 : deux erreurs prévues sur f(0). N6 : quatre erreurs tirées (une par étape).
   N7 : « intervalle de g au-dessus » fusionnée avec « sens non changé ». N8 v3 : on demande la longueur.
 - Messages d'erreur prévue écrits sous leur forme réécrite par le moteur (`\left( … \right)`).
+
+## Revue (2026-11-29)
+
+`code-reviewer` (Opus) : 5 points à corriger, tous corrigés par les agents auteurs puis rejoués par moi.
+Facteurs sans diviseur commun en d1648508 v2 et v4 (une factorisation plus poussée était refusée) ;
+ab668c94 : la moitié des tirages tombe sur la borne (strict et large donnaient le même nombre) ; messages
+d'erreur prévue alignés (N2 v0, ec690625 v8) ; erreurs prévues qui tombaient sur la bonne réponse rendues
+impossibles (N2, d15b096f) ; lettres absentes de l'énoncé remplacées par les valeurs (N6, N7) ; division
+par ±1 exclue (N6) ; ligne en double (834c734f v3) ; consignes complétées (71174c9c v6 : point isolé ;
+834c734f v4 : fraction irréductible). Reste N3 (signe − devant la barre), en attente de David.
+Essai local : 8 brouillons créés, aperçus N3, N5, N6 relus (rendu et réponses justes), 0 erreur de console
+hors analytics de Vercel.
