@@ -2,18 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3368._
+_Mis à jour le 2026-11-29, PR des migrations ouverte._
 
-- **État** : lot mergé (#3368) : 8 variations sur 7 publiés dans `scripts/questions/idees-2de-statistiques-publies/`,
-  N1 neuf dans `…-neufs/`. Rien en prod encore.
-- **Prochaine action** : quand David a créé le brouillon N1 en prod, nouveau worktree sur `origin/main` (sujet
-  inchangé), commiter l'id écrit dans `n1-vocabulaire-statistique.json`, générer les migrations
-  (`migration-rangement.ts --dir …-neufs`, N1 sans point ; `migration-contenu.ts --dir …-publies`), fixtures,
-  `security-auditor`, PR, puis `db:migrate` (4 conditions ; `migration list --linked` d'abord).
-- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-statistiques-neufs --publier`
-  depuis le dépôt principal à jour (brouillon N1 en prod).
+- **État** : N1 en brouillon en prod (7c28efae, créé par David). Migrations générées : rangement de N1 (sans point,
+  effectifs et fréquences, niveau 7) et contenu des 7 publiés (+8 variations). Fixtures vertes, rouges sans les
+  migrations. `security-auditor` passé.
+- **Prochaine action** : PR mergée → `db:migrate` depuis `main` (4 conditions ; `migration list --linked` d'abord,
+  stop si une autre migration attend) → vérifier en prod (nœud, statuts, nombres de variations) → relecture.
+- **En attente de David** : relecture dans `/dev/modeles` après la migration.
 - **Pièges en cours** : messages d'erreurs prévues sous leur forme réécrite (`$360 °$`) ; variable `e` interdite.
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-statistiques`, `feat/idees-2de-statistiques-migrations`.
 
 Page à cocher : https://claude.ai/artifact/QbtQFRcsvbZeNKZ9coZzvC (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -57,3 +55,5 @@ personne ne gagne d'accès (variations ajoutées, un modèle rangé).
   « Statistiques > Représenter des données > effectifs et fréquences », niveau 7.
 - Relu à l'écran (`/dev/modeles`, WebKit) : deux défauts corrigés (« le étain » en F6 ; notes jusqu'à 21 en F3).
 - #3368 mergée (CI verte), worktree retiré.
+- David crée le brouillon N1 en prod (7c28efae). Migrations générées (20261129142450 rangement,
+  20261129142453 contenu), fixtures vertes, rouges sans les migrations (vérifié en les retirant).
