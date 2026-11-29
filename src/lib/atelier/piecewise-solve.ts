@@ -55,6 +55,7 @@ import { intervalText, pieceDomainsOf, piecesNamesOf, type IntervalValues } from
 import { escaped, piecewiseCommandMessage, piecewiseFunctionsCitedIn } from './piecewise-refusals';
 import {
 	inequalityStepsWithin,
+	withoutStrayExclusions,
 	solveSteps,
 	solutionsSetLatex,
 	type SolvedSteps
@@ -87,7 +88,7 @@ const NOT_A_PLAIN_RELATION = /≠|!=|\\neq?(?![a-z])|\bdans\b|;/;
 const SPACED_SIGNS: ReadonlySet<string> = new Set(['=', '<', '>', '<=', '>=']);
 
 /** Les signes de relation : il en faut un seul (`0 < f(x) < 4` est refusée). */
-const RELATION_SIGNS = /<=|>=|[<>≤≥=]|\\[lg]eq?(?![a-z])/g;
+const RELATION_SIGNS = /<=|>=|[<>≤≥=]|\\[lg]eq?(?:slant)?(?![a-z])/g;
 
 // =============================================================================
 // Fonctions
@@ -177,7 +178,9 @@ export function solvePiecewiseEquation(
 		if (hasDecimalLiteral(node)) decimal = true;
 		const constant = variablesOf(node, atelier.functionNames).size === 0;
 		const argument = letter === INTERNAL_LETTER ? text : `${text} ; ${letter}`;
-		if (node.relation !== '=' && !constant) {
+		// `x ≥ x + 2` sur le morceau x : vraie ou fausse pour tout nombre (revue PR 3)
+		const identity = node.relation !== '=' && !constant ? identityHolds(node, letter) : null;
+		if (node.relation !== '=' && !constant && identity === null) {
 			// Une inéquation : résolue sur ℝ, puis les nombres du morceau gardés
 			const within = inequalityStepsWithin(argument, piece.domain);
 			if (within === null) {
@@ -198,11 +201,11 @@ export function solvePiecewiseEquation(
 			});
 			continue;
 		}
-		const solved = constant ? null : solveSteps(argument, piece.domain);
+		const solved = constant || identity !== null ? null : solveSteps(argument, piece.domain);
 		if (solved === null || solved.kept === undefined) {
 			// `2 = 2`, `2 < 4` (morceau constant), `x = x` (f(x) = x sur le morceau x) :
 			// vraie ou fausse pour tous les nombres du morceau
-			const holds = constant ? relationHolds(node) : identityHolds(node, letter);
+			const holds = constant ? relationHolds(node) : (identity ?? identityHolds(node, letter));
 			if (holds === null) {
 				return {
 					ok: false,
@@ -326,8 +329,9 @@ function singlePoint(domain: Domain): MathNode | null {
 }
 
 /**
- * Une équation vraie pour tout nombre (`x = x`, `2(x + 1) = 2x + 2`) : `true` ;
- * fausse pour tout nombre (`x = x + 1` : la différence est un nombre non nul) :
+ * Une (in)équation vraie pour tout nombre (`x = x`, `2(x + 1) = 2x + 2`,
+ * `x < x + 1`) : `true` ; fausse pour tout nombre (`x = x + 1`, `x ≥ x + 2` : la
+ * différence est un nombre qui ne convient pas) :
  * `false` ; `null` quand on ne sait pas le dire. « Vraie » seulement sans
  * dénominateur ni racine (ensemble de définition ℝ) : `x/x = 1` n'est pas
  * vraie en 0.
@@ -335,7 +339,8 @@ function singlePoint(domain: Domain): MathNode | null {
 function identityHolds(node: RelationNode, letter: string): boolean | null {
 	const difference = exactDifference(node.left, node.right);
 	if (difference === null) return null;
-	if (difference !== 0) return false;
+	const holds = differenceHolds(node.relation, difference);
+	if (holds !== true) return holds;
 	for (const side of [node.left, node.right]) {
 		const domain = computeDomain(side, letter);
 		if (domain.unresolved !== undefined || !isUniversal(domain.domain)) return null;
@@ -347,8 +352,14 @@ function identityHolds(node: RelationNode, letter: string): boolean | null {
 function relationHolds(node: RelationNode): boolean | null {
 	if (node.relation === '=') return equalityHolds(node.left, node.right);
 	const difference = signedDifference(node.left, node.right);
-	if (difference === null) return null;
-	switch (node.relation) {
+	return difference === null ? null : differenceHolds(node.relation, difference);
+}
+
+/** La relation est-elle vraie quand `gauche − droite` vaut `difference` ? */
+function differenceHolds(relation: RelationNode['relation'], difference: number): boolean | null {
+	switch (relation) {
+		case '=':
+			return difference === 0;
 		case '<':
 			return difference < 0;
 		case '<=':
@@ -428,7 +439,7 @@ function answerOf(points: readonly MathNode[], whole: Domain | null, decimal: bo
 		(set, point) => union(set, intervalSet([closedInterval(point, point)])),
 		whole
 	);
-	return setLatex(all, decimal);
+	return setLatex(withoutStrayExclusions(all), decimal);
 }
 
 /**

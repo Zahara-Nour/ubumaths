@@ -143,6 +143,31 @@ describe('.résoudre f(x) < … : cas limites', () => {
 	});
 });
 
+describe('.résoudre f(x) < … : revue', () => {
+	it('un point exclu hors des intervalles ne s’écrit pas (1/x > 1 sur x ≠ 0)', () => {
+		const s = session(['f', '1/x pour x \\neq 0, 0 sinon']);
+
+		const { latex, steps } = solved(runInput(s, '.résoudre f(x) > 1'));
+		expect(latex).toBe('S = ]0 ; 1[');
+		expect(steps[0].subSteps?.at(-1)?.expressionLatex).toBe('S = ]0 ; 1[');
+	});
+
+	it('une inéquation qui ne dépend plus de x : vraie ou fausse pour tout le morceau', () => {
+		const s = session(['f', PIECEWISE], ['g', 'x + 2']);
+
+		// x < 0 : x ≥ x + 2 fausse ; x ≥ 0 : x² ≥ x + 2 donne [2 ; +∞[
+		expect(answer(s, '.résoudre f(x) \\geq g(x)')).toBe('S = [2 ; +\\infty[');
+		// x < 0 : x < x + 1 vraie ; x ≥ 0 : x² < x + 1
+		expect(answer(s, '.résoudre f(x) < x + 1')).toMatch(/^S = \]-\\infty ; /);
+	});
+
+	it('\\leqslant, comme l’écrivent les étapes', () => {
+		const s = session(['f', PIECEWISE]);
+
+		expect(answer(s, '.résoudre f(x) \\leqslant 4')).toBe('S = ]-\\infty ; 2]');
+	});
+});
+
 // =============================================================================
 // Refus gardés
 // =============================================================================

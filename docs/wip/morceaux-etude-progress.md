@@ -1,17 +1,17 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 codée, revue à faire
+status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 revue, à merger
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 3 codée (pas encore poussée)._
+_Mis à jour le 2026-11-29, PR 3 revue et corrigée, à pousser._
 
 - **État** : PR 1 (#3377) et PR 2 (#3387) mergées, non déployées. PR 3 (inéquations) codée et commitée sur sa branche, NON poussée : tests verts (atelier serveur 7 408), `check:incremental` 0, cliquet tenu, vérif à l'écran verte (§ PR 3).
-- **Prochaine action** : revue `code-reviewer` (Opus) lancée avant le `/clear` : son rapport est perdu → la relancer (brief : réponses fausses sur entrées réalistes, sondes `zz-*.test.ts` jetables), corriger, cocher dans § PR 3, puis UN push + PR + `pnpm pr:merger <n>`.
+- **Prochaine action** : revue faite et corrigée (§ PR 3) ; UN push + PR + `pnpm pr:merger <n>` (si pas déjà fait : `gh pr list --search head:feat/morceaux-inequations`).
 - **En attente de David** : rien. (b) `ℝ \ {k}` (ancien chantier `fonctions-morceaux`) seule ouverte, hors chantier ; (a) faite par #3303.
 - **Pièges en cours** : édition par heredoc Python long bloquée → script dans le scratchpad, `python3 -I`. `toCustom` écrit `x<-2`, illisible par `astOf` (d'où `relationText`). `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable).
 - **Worktree / branche** : `../ubumaths-wt-morceaux-inequations` · `feat/morceaux-inequations`.
@@ -147,6 +147,6 @@ garde les nombres du morceau. Ça te va ?
 - [x] `piecewise-solve.ts` : un seul signe de relation (`<`, `>`, `≤`, `≥`, `\le`, `>=`…) ; `≠`, double inéquation, `dans`, `;` → refus Q3. Morceau constant : `relationHolds`. Texte de chaque morceau écrit `x < -2` (`relationText`) : `toCustom` donnait `x<-2`, que `astOf` ne relit pas (dans Calcul, `.résoudre x<-2` marche).
 - Écart à la phase 0 : un point isolé s'écrit `\{0\}` (écriture de `inequalitySolutionLatex`, la même qu'à la PR 2 pour `S = ]−∞ ; 0] ∪ {1}`) ; le refus « je ne sais pas encore résoudre » écrit `x^5+x<-2` (comme la PR 2 : `x^5+x=-2`).
 - Anciennes lignes `.résoudre f(x) < 4` des tests Q3 / tabuler / résoudre remplacées par `.résoudre f(x) \neq 4` (toujours refusée).
-- [x] atelier serveur 7 408 verts ; `check:incremental` 0 ; cliquet tenu.
+- [x] atelier serveur 7 411 verts après revue ; `check:incremental` 0 ; cliquet tenu.
 - [x] à l'écran : `e2e/verifs/atelier-morceaux-inequations.spec.ts` (ordi Chrome, vert) ; capture regardée : une étape par morceau, `S = ]−∞ ; 4[` puis « On ne garde que les nombres de ]−∞ ; 0[ » → `S = ]−∞ ; 0[`.
-- [ ] revue `code-reviewer` (Opus).
+- [x] revue `code-reviewer` (Opus, 95 entrées) : aucun ensemble faux. Corrigé : `1/x > 1` sur x ≠ 0 écrivait `]0 ; 1[ \setminus \{0\}` (`withoutStrayExclusions`) ; `x ≥ x + 2` sur un morceau refusé → vraie / fausse pour tout le morceau (`identityHolds` étendu) ; `\leqslant` / `\geqslant` comptés. Laissé, dans la doc : morceaux sans étapes sur ℝ (`\sqrt{x-1}`, `\ln`, `|x|`, `e^x`) refusés ; `; x` refusé ; parenthèses parasites `\left( x + 6 \right)` (comme la PR 2) ; `summary` non affiché par morceau.

@@ -765,6 +765,10 @@ l'ensemble gardé est `solveInequality` ∩ l'ensemble du morceau (celui de `.r�
 ensembles gardés se réunissent (`]−∞ ; 0[` et `{0}` → `]−∞ ; 0]`). Un morceau constant (`2 < 4`) :
 vraie, tout le morceau ; fausse, rien. Le texte de chaque morceau est écrit le signe entouré d'espaces
 (`relationText`) : `toCustom` donne `x<-2`, que le parseur ne relit pas. Tests :
+Une inéquation qui ne dépend plus de x (`x ≥ x + 2` sur le morceau x) : `identityHolds`, comme
+l'équation. Les points exclus hors des intervalles sont retirés (`withoutStrayExclusions` :
+`]0 ; 1[`, pas `]0 ; 1[ \setminus \{0\}`). Refus connus : un morceau sans étapes sur ℝ (`\sqrt{x-1}`,
+`\ln(x)`, `|x|`, `e^x` : « Pour … : je ne sais pas encore résoudre … »), `; x`. Tests :
 `atelier/__tests__/morceaux-inequations.test.ts`, `e2e/verifs/atelier-morceaux-inequations.spec.ts`.
 
 **Morceau en un point** (PR 3, phase 0 validée par David le 2026-11-28) : `f(x) = sin(x)/x pour

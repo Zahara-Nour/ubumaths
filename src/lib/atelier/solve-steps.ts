@@ -57,6 +57,7 @@ import { summaryOf } from './steps-summary';
 import { approximateSolutionsLatex } from '#lib/mathAST/cli/approximation.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import { containsValue, intersect } from '#lib/mathAST/domain/algebra.ts';
+import { intervalSet } from '#lib/mathAST/domain/factory.ts';
 import { evaluate } from '#lib/mathAST/eval/index.ts';
 import { conditionText, intervalText, type ComposedCondition } from './interval';
 
@@ -559,7 +560,7 @@ export function inequalityStepsWithin(
 		if (inequality.type !== 'relation') return null;
 		const result = solveInequality(inequality, { variable });
 		if (result.status === 'partial') return null;
-		const kept = intersect(result.solution, within);
+		const kept = withoutStrayExclusions(intersect(result.solution, within));
 		const answer = inequalitySolutionLatex(kept, undefined, {
 			...PLAIN_WRITING,
 			decimal: hasDecimalLiteral(node)
@@ -585,6 +586,22 @@ export function inequalityStepsWithin(
 	} catch {
 		return null;
 	}
+}
+
+/**
+ * Un ensemble sans les points exclus qui ne sont dans aucun de ses intervalles
+ * (revue PR 3 : `1/x > 1` sur ℝ \ {0} écrivait `]0 ; 1[ \setminus \{0\}`).
+ */
+export function withoutStrayExclusions(domain: Domain): Domain {
+	if (domain.kind !== 'interval_set' || domain.excludedPoints.length === 0) return domain;
+	const intervals = intervalSet(domain.intervals);
+	const inside = domain.excludedPoints.filter((point) => {
+		const value = numericValueOf(point.value);
+		return value === null || containsValue(intervals, value);
+	});
+	return inside.length === domain.excludedPoints.length
+		? domain
+		: intervalSet(domain.intervals, inside);
 }
 
 /**
