@@ -567,6 +567,8 @@ export interface CommandArguments {
 	readonly assignments: readonly Assignment[];
 	/** `dans INTERVALLE` (`.résoudre`, `.variations`) */
 	readonly interval: string | null;
+	/** L'ensemble de `dans` tel que tapé (virgule gardée) : cité dans un refus */
+	readonly intervalTyped?: string;
 	/** `et EXPR` (`.équivalent`) */
 	readonly other: string | null;
 }
@@ -792,9 +794,11 @@ function applyKeyword(
 			const swallowed = /^(.*\S)\s+pour\s+(\S+)$/s.exec(value);
 			if (swallowed !== null) {
 				result.interval = decimalPoint(swallowed[1]);
+				result.intervalTyped = swallowed[1];
 				return applyKeyword(command, 'pour', swallowed[2], result);
 			}
 			result.interval = decimalPoint(value);
+			result.intervalTyped = value;
 			return null;
 		}
 		case 'et':
