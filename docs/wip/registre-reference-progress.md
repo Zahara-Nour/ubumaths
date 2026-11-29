@@ -796,3 +796,48 @@ corrigée, à confirmer).
 - **Hors PR, déjà sur main, FAUX** : `.solve x^2=a dans [0;1]` → `S = ∅` (a = 0,25 : x = 0,5) ;
   V57 ne le voit pas (coefficient dominant 1, ni condition ni dénominateur). À traiter. Aussi :
   le message de `dans [-3,3]` cite « [-3.3] ».
+
+## PR « dans + paramètre » — `S = ∅` faux et citation « [-3.3] » (2026-11-29)
+
+Reprise du chantier ; David : « on suit ton ordre », PR à part avant `.intégrer`. Branche
+`fix/registre-reference-dans-parametre`.
+
+### Phase 0 — comportements
+
+- **Nominal** : `.résoudre x^2=a dans [0;1]` (a non posé) → refus « Le résultat dépend de a :
+  donne-lui une valeur (a = 2) pour l'étudier. », le message de V57, dans le registre et l'Atelier.
+  Même refus pour `x=a`, `x+a=0`, `ln(x)=a`, `(x-a)(x-1)=0 dans [0;2]` (répondait `S = {1}` : la
+  solution `a` disparaissait en silence), et avec une autre inconnue (`t^2=b dans [0;1] ; t`).
+- **Limites** : une solution qui ne cite aucun paramètre reste résolue (`x-1=a-a dans [0;2]` →
+  `S = {1}`, `a=a dans [0;1]` → `S = [0 ; 1]`) ; une lettre posée est une valeur (`a := 0.25` →
+  `S = {0,5}`) ; sans `dans`, `x^2=a` garde sa réponse « si a ⩾ 0 ».
+- **Erreurs** : le refus d'un intervalle mal écrit cite la ligne tapée — `dans [-3,3]` → « pas
+  « [-3,3] » » (le registre citait « [-3.3] ») ; une borne à virgule (`[0 ; 0,8]`) se lit toujours.
+- **Choix du refus plutôt qu'une réponse sous condition** (« S = {√a} si 0 ⩽ a ⩽ 1 ») : règle
+  « faux exotique → refus honnête » ; aucun cas réel d'élève. À rouvrir si David le veut.
+
+### Écriture
+
+- **Cause** : `findZerosWithStatus` écarte toute solution sans valeur numérique
+  (`filterSolutionsInDomain`) ; V57 ne voyait rien (pas de division par le paramètre).
+- **Code** : `parameterIntervalRefusal` (`core/parameter-refusal.ts`), appelé par
+  `refusedForParameter` quand la ligne porte `dans` : une solution du solveur qui cite un paramètre
+  → refus `PARAMETER_DEPENDS`. Citation : `CommandArguments.intervalTyped` (`variable-argument.ts`,
+  l'ensemble avant `decimalPoint`), porté jusqu'à `readSolvingDomain`.
+- **Tests** : `commands/__tests__/solve-dans-parametre.test.ts` (15 cas ; preuve rouge : 8 échecs
+  avec les sources de `main`) ; 2 lignes dans la garde R5 `resoudre-registre.test.ts`. Corpus non
+  touché (une ligne n'y entre que validée par David, Q6).
+- **Mesures** : `atelier` + `mathAST/cli` 9 005 verts ; `mathAST` + `questions` + `routes` 36 716
+  verts ; `check:incremental` 0 erreur.
+- **Vu, hors périmètre** : `x=x+a dans [0;1]` → `S = ∅` (vrai sauf a = 0, comme sans `dans`) ;
+  `x>a dans [0;1]` → « Je ne sais pas encore résoudre cette inéquation » (refus, pas faux).
+
+### Revue (2026-11-29)
+
+- Revue `code-reviewer` (opus) : aucun bloquant, aucune réponse fausse introduite ; ~45 lignes
+  sondées (refus à bon droit, familles périodiques, inéquations, degrés, lettre posée, autre
+  inconnue, pas de refus en trop). Mineur pris : commentaire sur `intervalTyped`.
+- **Restent FAUX, déjà sur main, cause dans le solveur (hors PR)** : `.solve sqrt(x+a)=1` → `S = ∅`
+  avec ou sans `dans` (a = 0,5 : x = 0,5 ; `solve()` rend `no-solution`) ; `.solve x-x=a` et
+  `0x=a` → `S = ∅` (faux pour a = 0 ; `parameterSolveRefusal` sort sur le degré 0). À porter au
+  registre des écarts.
