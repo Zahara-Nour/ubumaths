@@ -8,13 +8,19 @@ status: phase 0 de l'outil 84 écrite, en attente de David
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant toute PR._
+_Mis à jour le 2026-11-29, avant la PR de l'outil 84._
 
-- **État** : lot réservé (542f0780ea) ; phase 0 de l'outil 84 validée (§ 1 bis) ; code en cours.
-- **Prochaine action** : tests rouges, puis juge, geste du Compas, correction.
-- **En attente de David** : rien.
-- **Pièges en cours** : `colorier-region` touche aussi la case « figure » : `merge origin/main` avant la PR.
-- **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs`.
+- **État** : outil 84 codé (4037da48db) et doc système à jour (ef0873cc3b) ; rendu vu à l'écran (aperçu,
+  juste, mauvais côté) ; revue faite : reprise d'un arc en deux morceaux impossible au geste (aimantation du
+  départ), clavier sur papier uni limité à 180°, `d` du SVG non testé — corrections confiées à un agent le 2026-11-29 : à la reprise, `git status` (ses
+  changements peuvent être là, non commités) ; s'ils manquent, refaire ces trois corrections.
+- **Prochaine action** : corrections de la revue, puis PR et `pnpm pr:merger` ; ensuite l'outil 83.
+- **En attente de David** : supprimer ou non `src/lib/questions/construction/__tests__/zz-exemple-arc.test.ts`
+  (brouillon non suivi d'un agent, contenu repris dans `construction-arc.test.ts`).
+- **Pièges en cours** : `colorier-region` touche aussi la case « figure » : `merge origin/main` avant la PR ;
+  capture d'écran du navigateur de test cassée (`page.screenshot`) : exporter le DOM par `console.warn` en
+  morceaux de 6 000 caractères, puis Playwright sur le fichier.
+- **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs` · serveur de dev 5177.
 
 ## 1. Outil 84 — arcs de cercle : phase 0
 
@@ -74,5 +80,7 @@ tout de suite ; l'écriture du programme hors de l'outil.
 
 ## Journal
 
+- 2026-11-29 : outil 84 codé (agent), tests verts (59 juge, 11 parseur, 5 navigateur) ; rendu vu ; revue
+  Opus : 1 important, 2 mineurs, juge sans faux faux sur 660 cas tirés au hasard.
 - 2026-11-29 : phase 0 validée (« je te suis »).
 - 2026-11-29 : session ouverte ; phase 0 de l'outil 84 écrite.
