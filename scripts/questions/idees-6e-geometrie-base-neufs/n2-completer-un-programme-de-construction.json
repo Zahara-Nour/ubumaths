@@ -1,0 +1,242 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > constructions",
+		"point": "CM2-096"
+	},
+	"title": "Compléter un programme de construction",
+	"description": "Compléter, avec des étiquettes, le programme de construction d'une figure faite de droites, de segments et de demi-droites ; pièges : la demi-droite dans l'autre sens, une droite pour un segment",
+	"grades": ["CM2", "6"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "{{if:k==0|{{if:o==0|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 2, etiquette=\"gauche\")\nB = point(6, 6, etiquette=\"haut\")\nC = point(8, 2, etiquette=\"bas-droite\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\nsegment(B, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, A, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [la droite $(AB)$].\nAvec $B$ et $C$, trace [le segment $[BC]$].\nAvec $A$ et $C$, trace [la demi-droite $[CA)$].\nintrus: le segment $[AB]$ ; la droite $(BC)$ ; la demi-droite $[AC)$ ; le segment $[AC]$\n```|{{if:o==1|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 5, etiquette=\"gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 6, etiquette=\"haut-droite\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\nsegment(B, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, A, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [la droite $(AB)$].\nAvec $B$ et $C$, trace [le segment $[BC]$].\nAvec $A$ et $C$, trace [la demi-droite $[CA)$].\nintrus: le segment $[AB]$ ; la droite $(BC)$ ; la demi-droite $[AC)$ ; le segment $[AC]$\n```|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(3, 1, etiquette=\"bas\")\nB = point(1, 6, etiquette=\"haut-gauche\")\nC = point(8, 4, etiquette=\"droite\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\nsegment(B, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, A, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [la droite $(AB)$].\nAvec $B$ et $C$, trace [le segment $[BC]$].\nAvec $A$ et $C$, trace [la demi-droite $[CA)$].\nintrus: le segment $[AB]$ ; la droite $(BC)$ ; la demi-droite $[AC)$ ; le segment $[AC]$\n```}}}}|{{if:k==1|{{if:o==0|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 2, etiquette=\"gauche\")\nB = point(6, 6, etiquette=\"haut\")\nC = point(8, 2, etiquette=\"bas-droite\")\nsegment(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(B, C, couleur=\"bleu\", epaisseur=2)\ndroite(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [le segment $[AB]$].\nAvec $B$ et $C$, trace [la demi-droite $[BC)$].\nAvec $A$ et $C$, trace [la droite $(AC)$].\nintrus: la droite $(AB)$ ; la demi-droite $[CB)$ ; le segment $[AC]$ ; le segment $[BC]$\n```|{{if:o==1|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 5, etiquette=\"gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 6, etiquette=\"haut-droite\")\nsegment(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(B, C, couleur=\"bleu\", epaisseur=2)\ndroite(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [le segment $[AB]$].\nAvec $B$ et $C$, trace [la demi-droite $[BC)$].\nAvec $A$ et $C$, trace [la droite $(AC)$].\nintrus: la droite $(AB)$ ; la demi-droite $[CB)$ ; le segment $[AC]$ ; le segment $[BC]$\n```|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(3, 1, etiquette=\"bas\")\nB = point(1, 6, etiquette=\"haut-gauche\")\nC = point(8, 4, etiquette=\"droite\")\nsegment(A, B, couleur=\"bleu\", epaisseur=2)\ndemidroite(B, C, couleur=\"bleu\", epaisseur=2)\ndroite(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [le segment $[AB]$].\nAvec $B$ et $C$, trace [la demi-droite $[BC)$].\nAvec $A$ et $C$, trace [la droite $(AC)$].\nintrus: la droite $(AB)$ ; la demi-droite $[CB)$ ; le segment $[AC]$ ; le segment $[BC]$\n```}}}}|{{if:o==0|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 2, etiquette=\"gauche\")\nB = point(6, 6, etiquette=\"haut\")\nC = point(8, 2, etiquette=\"bas-droite\")\ndemidroite(B, A, couleur=\"bleu\", epaisseur=2)\ndroite(B, C, couleur=\"bleu\", epaisseur=2)\nsegment(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [la demi-droite $[BA)$].\nAvec $B$ et $C$, trace [la droite $(BC)$].\nAvec $A$ et $C$, trace [le segment $[AC]$].\nintrus: la demi-droite $[AB)$ ; le segment $[BC]$ ; la droite $(AC)$ ; le segment $[AB]$\n```|{{if:o==1|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 5, etiquette=\"gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 6, etiquette=\"haut-droite\")\ndemidroite(B, A, couleur=\"bleu\", epaisseur=2)\ndroite(B, C, couleur=\"bleu\", epaisseur=2)\nsegment(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [la demi-droite $[BA)$].\nAvec $B$ et $C$, trace [la droite $(BC)$].\nAvec $A$ et $C$, trace [le segment $[AC]$].\nintrus: la demi-droite $[AB)$ ; le segment $[BC]$ ; la droite $(AC)$ ; le segment $[AB]$\n```|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(3, 1, etiquette=\"bas\")\nB = point(1, 6, etiquette=\"haut-gauche\")\nC = point(8, 4, etiquette=\"droite\")\ndemidroite(B, A, couleur=\"bleu\", epaisseur=2)\ndroite(B, C, couleur=\"bleu\", epaisseur=2)\nsegment(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace trois points $A$, $B$ et $C$ non alignés.\nAvec $A$ et $B$, trace [la demi-droite $[BA)$].\nAvec $B$ et $C$, trace [la droite $(BC)$].\nAvec $A$ et $C$, trace [le segment $[AC]$].\nintrus: la demi-droite $[AB)$ ; le segment $[BC]$ ; la droite $(AC)$ ; le segment $[AB]$\n```}}}}}}}}",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On regarde chaque trait : s'arrête-t-il aux deux points (segment), à un seul (demi-droite) ou à aucun (droite) ?",
+					"{{if:k==0|Le programme : la droite $(AB)$, le segment $[BC]$ et la demi-droite $[CA)$.|{{if:k==1|Le programme : le segment $[AB]$, la demi-droite $[BC)$ et la droite $(AC)$.|Le programme : la demi-droite $[BA)$, la droite $(BC)$ et le segment $[AC]$.}}}}",
+					"Pour une demi-droite, la première lettre est son origine : là où elle commence."
+				]
+			},
+			"hint": "Pour chaque paire de points, regarde où le trait s'arrête : aux deux points, à un seul, ou nulle part."
+		},
+		{
+			"statement": "{{if:k==0|{{if:o==0|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(1, 2, etiquette=\"bas-gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 4, etiquette=\"droite\")\nD = point(3, 7, etiquette=\"haut\")\nsegment(A, B, couleur=\"bleu\", epaisseur=2)\ndroite(B, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)\nsegment(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace les points $A$, $B$, $C$ et $D$, sans que trois d'entre eux soient alignés.\nAvec $A$ et $B$, trace [le segment $[AB]$].\nAvec $B$ et $C$, trace [la droite $(BC)$].\nAvec $C$ et $D$, trace [la demi-droite $[CD)$].\nAvec $A$ et $C$, trace [le segment $[AC]$].\nintrus: la droite $(AB)$ ; le segment $[BC]$ ; la demi-droite $[DC)$ ; la droite $(AC)$ ; le segment $[CD]$\n```|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 6, etiquette=\"haut-gauche\")\nB = point(1, 2, etiquette=\"bas-gauche\")\nC = point(6, 1, etiquette=\"bas-droite\")\nD = point(8, 6, etiquette=\"haut-droite\")\nsegment(A, B, couleur=\"bleu\", epaisseur=2)\ndroite(B, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(C, D, couleur=\"bleu\", epaisseur=2)\nsegment(A, C, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace les points $A$, $B$, $C$ et $D$, sans que trois d'entre eux soient alignés.\nAvec $A$ et $B$, trace [le segment $[AB]$].\nAvec $B$ et $C$, trace [la droite $(BC)$].\nAvec $C$ et $D$, trace [la demi-droite $[CD)$].\nAvec $A$ et $C$, trace [le segment $[AC]$].\nintrus: la droite $(AB)$ ; le segment $[BC]$ ; la demi-droite $[DC)$ ; la droite $(AC)$ ; le segment $[CD]$\n```}}|{{if:o==0|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(1, 2, etiquette=\"bas-gauche\")\nB = point(5, 1, etiquette=\"bas\")\nC = point(8, 4, etiquette=\"droite\")\nD = point(3, 7, etiquette=\"haut\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\nsegment(B, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(B, D, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace les points $A$, $B$, $C$ et $D$, sans que trois d'entre eux soient alignés.\nAvec $A$ et $B$, trace [la droite $(AB)$].\nAvec $B$ et $C$, trace [le segment $[BC]$].\nAvec $C$ et $D$, trace [la demi-droite $[DC)$].\nAvec $B$ et $D$, trace [la demi-droite $[BD)$].\nintrus: le segment $[AB]$ ; la droite $(BC)$ ; la demi-droite $[CD)$ ; la demi-droite $[DB)$ ; le segment $[CD]$ ; le segment $[BD]$\n```|Voici une figure. Complète son programme de construction avec les étiquettes.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 8\ndescription: Des points reliés par des droites, des segments ou des demi-droites. Pour savoir lesquels, il faut observer la figure.\n---\nA = point(2, 6, etiquette=\"haut-gauche\")\nB = point(1, 2, etiquette=\"bas-gauche\")\nC = point(6, 1, etiquette=\"bas-droite\")\nD = point(8, 6, etiquette=\"haut-droite\")\ndroite(A, B, couleur=\"bleu\", epaisseur=2)\nsegment(B, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(D, C, couleur=\"bleu\", epaisseur=2)\ndemidroite(B, D, couleur=\"bleu\", epaisseur=2)\n```\n\n```trous\nPlace les points $A$, $B$, $C$ et $D$, sans que trois d'entre eux soient alignés.\nAvec $A$ et $B$, trace [la droite $(AB)$].\nAvec $B$ et $C$, trace [le segment $[BC]$].\nAvec $C$ et $D$, trace [la demi-droite $[DC)$].\nAvec $B$ et $D$, trace [la demi-droite $[BD)$].\nintrus: le segment $[AB]$ ; la droite $(BC)$ ; la demi-droite $[CD)$ ; la demi-droite $[DB)$ ; le segment $[CD]$ ; le segment $[BD]$\n```}}}}",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On regarde chaque trait : s'arrête-t-il aux deux points (segment), à un seul (demi-droite) ou à aucun (droite) ?",
+					"{{if:k==0|Le programme : le segment $[AB]$, la droite $(BC)$, la demi-droite $[CD)$ et le segment $[AC]$.|Le programme : la droite $(AB)$, le segment $[BC]$, la demi-droite $[DC)$ et la demi-droite $[BD)$.}}",
+					"Pour une demi-droite, la première lettre est son origine : là où elle commence."
+				]
+			},
+			"hint": "Pour chaque paire de points, regarde où le trait s'arrête : aux deux points, à un seul, ou nulle part."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "config 0 : le programme juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6", "5", "1"]
+		},
+		{
+			"description": "Erreur (config 0) : la demi-droite dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6", "5", "3"]
+		},
+		{
+			"description": "Erreur (config 0) : une droite et un segment confondus",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2", "5", "1"]
+		},
+		{
+			"description": "config 1 : le programme juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6", "5", "1"]
+		},
+		{
+			"description": "Erreur (config 1) : la demi-droite dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6", "0", "1"]
+		},
+		{
+			"description": "Erreur (config 1) : une droite et un segment confondus",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2", "5", "1"]
+		},
+		{
+			"description": "config 2 : le programme juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6", "5", "1"]
+		},
+		{
+			"description": "Erreur (config 2) : la demi-droite dans l'autre sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2", "5", "1"]
+		},
+		{
+			"description": "Erreur (config 2) : une droite et un segment confondus",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6", "0", "1"]
+		},
+		{
+			"description": "quatre points, config 0 : le programme juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8", "7", "5", "0"]
+		},
+		{
+			"description": "Erreur (quatre points, config 0) : la demi-droite dans l'autre sens",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["8", "7", "2", "0"]
+		},
+		{
+			"description": "Erreur (quatre points, config 0) : une droite et un segment confondus",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3", "7", "5", "0"]
+		},
+		{
+			"description": "quatre points, config 1 : le programme juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9", "7", "8", "6"]
+		},
+		{
+			"description": "Erreur (quatre points, config 1) : la demi-droite dans l'autre sens",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["9", "7", "5", "6"]
+		},
+		{
+			"description": "Erreur (quatre points, config 1) : une droite et un segment confondus",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "7", "8", "6"]
+		}
+	]
+}

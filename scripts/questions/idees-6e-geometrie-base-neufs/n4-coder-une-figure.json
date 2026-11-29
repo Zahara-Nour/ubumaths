@@ -1,0 +1,252 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > propriétés",
+		"point": "CM2-088"
+	},
+	"title": "Coder une figure d'après l'énoncé",
+	"description": "Nommer les sommets d'un triangle ou d'un quadrilatère tracé et poser ses codes (côtés de même longueur, angles droits) d'après l'énoncé : isocèle, équilatéral, rectangle, carré, losange ; pièges : un angle droit codé à tort, un côté oublié, le sommet principal mal placé",
+	"grades": ["CM2", "6"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle {{if:t==0|isocèle en $A$|{{if:t==1|équilatéral|{{if:t==2|rectangle en $A$|rectangle et isocèle en $A$}}}}}}. Écris le nom de chaque sommet, puis code la figure : ses côtés de même longueur et ses angles droits.\n\n```figure-a-completer\n{{if:t==0|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = AC\n---\nA = point(5, 6)\nB = point(2, 1)\nC = point(8, 1)\npolygone(A, B, C)|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = AC\n---\nA = point(1.5, 3.5)\nB = point(8, 6.5)\nC = point(8, 0.5)\npolygone(A, B, C)}}|{{if:t==1|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = AC = BC\n---\nA = point(5, 6.196)\nB = point(2, 1)\nC = point(8, 1)\npolygone(A, B, C)|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = AC = BC\n---\nA = point(2, 3.5)\nB = point(7.196, 0.5)\nC = point(7.196, 6.5)\npolygone(A, B, C)}}|{{if:t==2|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes angle droit A\n---\nA = point(2, 1)\nB = point(8, 1)\nC = point(2, 5.5)\npolygone(A, B, C)|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes angle droit A\n---\nA = point(7, 6)\nB = point(2, 6)\nC = point(7, 1.5)\npolygone(A, B, C)}}|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = AC ; angle droit A\n---\nA = point(2, 1)\nB = point(7.5, 1)\nC = point(2, 6.5)\npolygone(A, B, C)|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = AC ; angle droit A\n---\nA = point(5, 6)\nB = point(1, 2)\nC = point(9, 2)\npolygone(A, B, C)}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On place d'abord les noms : chaque fait de l'énoncé doit être vrai sur le dessin.",
+					"{{if:t==0|Isocèle en $A$ : les côtés $[AB]$ et $[AC]$ ont la même longueur, on les $\\textcolor{{{color:primary.0}}}{\\text{code de la même façon}}$ (un petit trait chacun).|{{if:t==1|Équilatéral : ses trois côtés ont la même longueur, on les $\\textcolor{{{color:primary.0}}}{\\text{code tous les trois}}$ de la même façon.|{{if:t==2|Rectangle en $A$ : l'angle en $A$ est droit, on le code par un $\\textcolor{{{color:primary.0}}}{\\text{petit carré}}$.|Rectangle et isocèle en $A$ : un $\\textcolor{{{color:primary.0}}}{\\text{petit carré}}$ en $A$, et $[AB]$, $[AC]$ codés de la même façon.}}}}}}"
+				]
+			},
+			"hint": "Lis l'énoncé mot par mot : quels côtés ont la même longueur ? quel angle est droit ? Place les noms pour que ce soit vrai sur le dessin."
+		},
+		{
+			"statement": "$ABCD$ est {{if:t==0|un carré|{{if:t==1|un rectangle|un losange}}}}. Écris le nom de chaque sommet, puis code la figure : ses côtés de même longueur et ses angles droits.\n\n```figure-a-completer\n{{if:t==0|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = BC = CD = AD ; angle droit A ; angle droit B ; angle droit C ; angle droit D\n---\nA = point(2, 1)\nB = point(7, 1)\nC = point(7, 6)\nD = point(2, 6)\npolygone(A, B, C, D)|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = BC = CD = AD ; angle droit A ; angle droit B ; angle droit C ; angle droit D\n---\nA = point(5, 0.5)\nB = point(8, 3.5)\nC = point(5, 6.5)\nD = point(2, 3.5)\npolygone(A, B, C, D)}}|{{if:t==1|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes angle droit A ; angle droit B ; angle droit C ; angle droit D\n---\nA = point(1.5, 1.5)\nB = point(8.5, 1.5)\nC = point(8.5, 5.5)\nD = point(1.5, 5.5)\npolygone(A, B, C, D)|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes angle droit A ; angle droit B ; angle droit C ; angle droit D\n---\nA = point(2, 1)\nB = point(8, 4)\nC = point(6.7, 6.6)\nD = point(0.7, 3.6)\npolygone(A, B, C, D)}}|{{if:o==0|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = BC = CD = AD\n---\nA = point(5, 0.5)\nB = point(7.5, 3.5)\nC = point(5, 6.5)\nD = point(2.5, 3.5)\npolygone(A, B, C, D)|fenetre: 0 ; 10 ; 0 ; 7\noutils: noms, codes\nverifier: codes AB = BC = CD = AD\n---\nA = point(1, 3.5)\nB = point(5, 5.5)\nC = point(9, 3.5)\nD = point(5, 1.5)\npolygone(A, B, C, D)}}}}}}\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On nomme les sommets dans l'ordre, en faisant le tour de la figure.",
+					"{{if:t==0|Un carré a ses quatre côtés de même longueur et ses quatre angles droits : quatre côtés $\\textcolor{{{color:primary.0}}}{\\text{codés pareil}}$ et quatre $\\textcolor{{{color:primary.0}}}{\\text{petits carrés}}$.|{{if:t==1|Un rectangle a ses quatre angles droits : quatre $\\textcolor{{{color:primary.0}}}{\\text{petits carrés}}$.|Un losange a ses quatre côtés de même longueur : quatre côtés $\\textcolor{{{color:primary.0}}}{\\text{codés pareil}}$, et aucun angle droit.}}}}"
+				]
+			},
+			"hint": "Que sais-tu des côtés et des angles de cette figure ? Code seulement ce qui est vrai."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Triangle isocèle en $A$ : noms et codes",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["nom(A;5;6)|nom(B;2;1)|nom(C;8;1)|trait(5;6;2;1;1)|trait(5;6;8;1;1)"]
+		},
+		{
+			"description": "Triangle équilatéral : noms et codes",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"nom(A;2;3.5)|nom(B;7.196;0.5)|nom(C;7.196;6.5)|trait(2;3.5;7.196;0.5;1)|trait(2;3.5;7.196;6.5;1)|trait(7.196;0.5;7.196;6.5;1)"
+			]
+		},
+		{
+			"description": "Triangle rectangle en $A$ : noms et codes",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["nom(A;2;1)|nom(B;8;1)|nom(C;2;5.5)|droit(2;1)"]
+		},
+		{
+			"description": "Triangle rectangle et isocèle en $A$ : noms et codes",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["nom(A;5;6)|nom(B;1;2)|nom(C;9;2)|trait(5;6;1;2;1)|trait(5;6;9;2;1)|droit(5;6)"]
+		},
+		{
+			"description": "Limite : isocèle, B et C échangés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["nom(A;5;6)|nom(C;2;1)|nom(B;8;1)|trait(5;6;2;1;1)|trait(5;6;8;1;1)"]
+		},
+		{
+			"description": "Erreur : isocèle, A posé au mauvais sommet",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["nom(B;5;6)|nom(A;2;1)|nom(C;8;1)|trait(5;6;2;1;1)|trait(5;6;8;1;1)"]
+		},
+		{
+			"description": "Erreur : isocèle, un seul côté codé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["nom(A;5;6)|nom(B;2;1)|nom(C;8;1)|trait(5;6;2;1;1)"]
+		},
+		{
+			"description": "Erreur : rectangle, l'angle droit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["nom(A;2;1)|nom(B;8;1)|nom(C;2;5.5)"]
+		},
+		{
+			"description": "Erreur : rectangle, angle droit codé en B",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["nom(A;2;1)|nom(B;8;1)|nom(C;2;5.5)|droit(8;1)"]
+		},
+		{
+			"description": "un carré : noms et codes",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"nom(A;5;0.5)|nom(B;8;3.5)|nom(C;5;6.5)|nom(D;2;3.5)|trait(5;0.5;8;3.5;1)|trait(8;3.5;5;6.5;1)|trait(5;6.5;2;3.5;1)|trait(2;3.5;5;0.5;1)|droit(5;0.5)|droit(8;3.5)|droit(5;6.5)|droit(2;3.5)"
+			]
+		},
+		{
+			"description": "un rectangle : noms et codes",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"nom(A;1.5;1.5)|nom(B;8.5;1.5)|nom(C;8.5;5.5)|nom(D;1.5;5.5)|droit(1.5;1.5)|droit(8.5;1.5)|droit(8.5;5.5)|droit(1.5;5.5)"
+			]
+		},
+		{
+			"description": "un losange : noms et codes",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"nom(A;1;3.5)|nom(B;5;5.5)|nom(C;9;3.5)|nom(D;5;1.5)|trait(1;3.5;5;5.5;1)|trait(5;5.5;9;3.5;1)|trait(9;3.5;5;1.5;1)|trait(5;1.5;1;3.5;1)"
+			]
+		},
+		{
+			"description": "Erreur : losange, un angle codé droit",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"nom(A;5;0.5)|nom(B;7.5;3.5)|nom(C;5;6.5)|nom(D;2.5;3.5)|trait(5;0.5;7.5;3.5;1)|trait(7.5;3.5;5;6.5;1)|trait(5;6.5;2.5;3.5;1)|trait(2.5;3.5;5;0.5;1)|droit(5;0.5)"
+			]
+		},
+		{
+			"description": "Erreur : losange, noms dans le désordre",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"nom(A;5;0.5)|nom(C;7.5;3.5)|nom(B;5;6.5)|nom(D;2.5;3.5)|trait(5;0.5;7.5;3.5;1)|trait(7.5;3.5;5;6.5;1)|trait(5;6.5;2.5;3.5;1)|trait(2.5;3.5;5;0.5;1)"
+			]
+		},
+		{
+			"description": "Erreur : carré, côtés codés mais pas les angles droits",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"nom(A;2;1)|nom(B;7;1)|nom(C;7;6)|nom(D;2;6)|trait(2;1;7;1;1)|trait(7;1;7;6;1)|trait(7;6;2;6;1)|trait(2;6;2;1;1)"
+			]
+		}
+	]
+}
