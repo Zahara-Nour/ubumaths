@@ -1,0 +1,234 @@
+{
+	"id": "5db370fc-6573-4398-aaee-7014947e25b9",
+	"title": "Connaître le centimètre cube",
+	"description": "Savoir qu'un cube de 1 cm d'arête a un volume de 1 cm³, compter les cubes d'un pavé pour trouver son volume, distinguer cm, cm² et cm³",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quel est le volume d'un cube de $1~\\unit{cm}$ d'arête ?\n\n```choix\n- $1~\\unit{cm^3}$\n- $1~\\unit{cm}$\n- $1~\\unit{cm^2}$\n- $1~\\unit{dm^3}$\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+					"Son volume est $\\textcolor{{{color:primary.0}}}{1~\\unit{cm^3}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}"
+				}
+			],
+			"statement": "Un {{if:c==0|pavé|{{if:c==1|bloc|mur}}}} est formé de ${{n}}$ cubes de $1~\\unit{cm}$ d'arête, sans trou.\n\nQuel est son volume ?\n\n$$?~\\text{cm}^3$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "8..60"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+					"Chaque cube a un volume de $1~\\unit{cm^3}$ : ${{n}}$ cubes font $\\textcolor{{{color:primary.0}}}{{{n}}~\\unit{cm^3}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quelle unité choisir pour exprimer le volume {{if:c==0|d'une boîte à chaussures|{{if:c==1|d'un dé à jouer|d'une brique de lait}}}} ?\n\n```choix\n- $\\unit{cm^3}$\n- $\\unit{cm}$\n- $\\unit{cm^2}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+					"Un volume s'exprime en $\\textcolor{{{color:primary.0}}}{\\unit{cm^3}}$ ; $\\unit{cm}$ mesure une longueur, $\\unit{cm^2}$ une aire."
+				]
+			}
+		},
+		{
+			"statement": "Complète la définition avec les étiquettes.\n\n```trous\n{{if:k==0|$1~\\unit{cm^3}$ est [le volume] d'un [cube] de [$1~\\unit{cm}$] d'arête.|Le volume d'un [cube] de $1~\\unit{cm}$ d'arête est [$1~\\unit{cm^3}$].}}\n{{if:k==0|intrus: l'aire ; le périmètre ; carré ; pavé ; $1~\\unit{mm}$|intrus: carré ; pavé ; $1~\\unit{cm}$ ; $1~\\unit{cm^2}$}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+					"{{if:k==0|$1~\\unit{cm^3}$ est $\\textcolor{{{color:primary.0}}}{\\text{le volume}}$ d'un $\\textcolor{{{color:primary.0}}}{\\text{cube}}$ de $\\textcolor{{{color:primary.0}}}{1~\\unit{cm}}$ d'arête : pas une aire (c'est le $\\unit{cm^2}$, pour un carré), pas une longueur.|Le volume d'un $\\textcolor{{{color:primary.0}}}{\\text{cube}}$ de $1~\\unit{cm}$ d'arête est $\\textcolor{{{color:primary.0}}}{1~\\unit{cm^3}}$ : le $\\unit{cm^2}$ mesure l'aire d'un carré, le $\\unit{cm}$ une longueur.}}"
+				]
+			},
+			"hint": "Un volume se mesure avec des unités « cube », et on remplit l'espace avec des cubes, pas avec des carrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0"
+			},
+			"description": "Cube de 1 cm : 1 cm³",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0"
+			},
+			"description": "Erreur : 1 cm²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0",
+				"n": "24"
+			},
+			"description": "24 cubes : 24 cm³",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0",
+				"n": "24"
+			},
+			"description": "Erreur : 6 (arête comptée)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0"
+			},
+			"description": "Volume d'une boîte : cm³",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0"
+			},
+			"description": "Erreur : cm²",
+			"variationIndex": 2
+		},
+		{
+			"description": "Définition : le volume, cube, 1 cm",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7", "6", "4"]
+		},
+		{
+			"description": "Erreur : l'aire",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "6", "4"]
+		},
+		{
+			"description": "Erreur : un carré",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["7", "0", "4"]
+		},
+		{
+			"description": "Erreur : 1 mm",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["7", "6", "5"]
+		},
+		{
+			"description": "Le volume d'un cube : 1 cm³",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5", "4"]
+		},
+		{
+			"description": "Erreur : un carré",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "4"]
+		},
+		{
+			"description": "Erreur : une longueur ou une aire",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "3"]
+		}
+	]
+}
