@@ -1,0 +1,82 @@
+# Chantier « questions-1spe-programmes » — les programmes Python à écrire de la 1re spé, en modèles de questions
+
+> Suite de `questions-2de-programmes` (clos le 2026-11-29, journal `docs/archive/wip/questions-2de-programmes-progress.md`,
+> même démarche, mêmes pièges de la case). Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md)
+> (skill `couvrir-niveau`). Outil : case « programme Python » (bloc ` ```python-a-ecrire `, outil 49, #3318 ; même
+> graine pour l'élève et la solution, #3390, en prod depuis la v0.120.0) — [ubumark.md](../systeme/ubumark.md)
+> § « Programme Python exécuté ». Bornes : `docs/systeme/programmes/bornes/lycee/1spe.json` (§ Algorithmique :
+> listes seulement comme collection) ; BO : `src/lib/server/programmes/transcriptions/`.
+
+## Reprendre ici
+
+_Mis à jour le 2026-11-29, ouverture du chantier (tri validé par David)._
+
+- **État** : tri des 21 points d'algorithme validé (D1, § 2) : 19 en modèles de questions, 2 en exercices Python
+  (309, 360, hors de ce chantier). Rien d'écrit.
+- **Prochaine action** : poser à David les questions de forme du § 3 (Q1 à Q3, recos = décisions de la seconde),
+  puis lot 1 (listes).
+- **En attente de David** : les réponses à Q1 à Q3 du § 3.
+- **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
+  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
+  chaque appel : les essais font varier leurs arguments. Pas de dictionnaire (bornes : listes seules).
+- **Worktree / branche** : aucun (le premier lot ouvrira `ubumaths-wt-questions-1spe-programmes`).
+
+## 1. Relevé (prod, 2026-11-29)
+
+Hors seconde, **aucun** modèle de questions n'a la case « programme Python » (ni publié ni brouillon). Les 21 points
+`algorithme` de 1re spé ont chacun un modèle publié, mais « lire, compléter, faire tourner un programme »
+(`questions-1spe-demonstrations`, 13 exemples d'algorithmes ; listes dans `questions-1spe`). Sauf les 6 points de
+listes, ce sont des **approfondissements** du BO, « en aucun cas obligatoires » (BO 1re spé p.3).
+
+Les 36 exercices Python (`python_exercises`) ne sont rattachés à aucun point du programme (seuils et termes de
+suites surtout).
+
+## 2. Tri — D1 (David, 2026-11-29, « je valide »)
+
+Question posée : pour chaque point, modèle de question (petite fonction de 3 à 8 lignes, valeurs tirées, rattachée
+à son point, dans les séries et révisions) ou exercice Python (`/python-exercises`, vrai programme, sans point).
+
+**Modèles de questions (19)** — exemple d'énoncé pour chacun :
+
+| Lot            | Point | Libellé                            | Exemple                                                    |
+| -------------- | ----- | ---------------------------------- | ---------------------------------------------------------- |
+| 1 listes       | 206   | liste en extension                 | « crée la liste des 5 premiers multiples de 7 »            |
+| 1              | 207   | liste en compréhension             | « renvoie la liste des diviseurs de n »                    |
+| 1              | 208   | éléments et indices                | « supprime le dernier élément, échange les deux premiers » |
+| 1              | 209   | parcourir une liste                | « renvoie le plus grand élément de L »                     |
+| 1              | 210   | itérer sur les éléments            | « renvoie la somme des éléments de L »                     |
+| 1              | 367   | ajouts successifs                  | « renvoie la liste u₀, …, uₙ avec `append` »               |
+| 2 suites       | 236   | terme d'une suite                  | « u₀ = 3, uₙ₊₁ = 2uₙ − 1, renvoie uₙ »                     |
+| 2              | 237   | seuil                              | « premier n tel que uₙ > 1000 »                            |
+| 2              | 238   | factorielle                        | « renvoie n! »                                             |
+| 2              | 239   | Syracuse, Fibonacci                | « renvoie la liste des n premiers termes »                 |
+| 2              | 380   | somme de termes                    | « renvoie u₀ + … + uₙ »                                    |
+| 3 analyse      | 279   | coefficients des sécantes          | « liste des (f(a+h) − f(a))/h pour h = 1 ; 0,1 ; 0,01 »    |
+| 3              | 288   | Newton (cas favorables)            | « f et f′ données ; n fois x ← x − f(x)/f′(x) »            |
+| 3              | 298   | Euler pour l'exponentielle         | « y ← y × (1 + h), n fois »                                |
+| 3              | 299   | e par (1 + 1/n)ⁿ                   | « premier n tel que (1 + 1/n)ⁿ approche e à 10⁻³ près »    |
+| 4 probabilités | 359   | espérance                          | « liste des valeurs et des probabilités → espérance »      |
+| 4              | 431   | variance, écart type               | même départ → variance ou écart type                       |
+| 4              | 344   | Monte-Carlo, aire sous la parabole | ligne du hasard donnée, même graine (comme 2de)            |
+| 4              | 427   | Monte-Carlo, π                     | idem                                                       |
+
+**Exercices Python (2), hors de ce chantier** : 309 (π par Archimède : récurrence des périmètres trop longue pour
+une case) ; 360 (fréquence des lettres d'un texte : un vrai texte, 26 compteurs sans dictionnaire). Les exercices
+Python n'ont pas de lien vers les points : à créer à part, ou ces deux points restent sans exercice « écrire ».
+**Déjà tranché** (`questions-1spe`) : 362, 365 (simuler avec Python ou un tableur) → exercices Python.
+
+## 3. Questions de forme à poser (recos = décisions D1 et D2 de la seconde)
+
+- **Q1 — Forme.** Un modèle par point, 3 variations, énoncé en mots, début de fonction fourni, `exiger: boucle`
+  quand le point est une boucle (seuil, sommes, Newton, Euler) ; niveau du modèle : au-dessus des « lire un
+  programme » du même nœud ?
+- **Q2 — Rangement.** Sur le nœud du point, aucun nœud neuf.
+- **Q3 — Accès** : « qui pourra lire quoi, qu'il ne pouvait pas lire avant ? » — personne avant la publication
+  (brouillons, migration de nœud et de tags) ; à la publication, les élèves de 1re spé voient les modèles.
+- Info, pas à trancher : la case n'entre ni en évaluation notée ni en combat.
+
+## 4. Chantiers suivants (même travail, un par niveau)
+
+Points `algorithme` sans aucun modèle « écrire » (prod, 2026-11-29) : 1re techno 23, Tle spé 22, Tle techno 13,
+Tle complémentaires 13 (aucun modèle du tout), Tle expertes 4 (niveau sans aucun modèle). Ordre proposé : Tle spé,
+1re techno, Tle techno ; Tle complémentaires et expertes avec leur chantier `couvrir-niveau`.
