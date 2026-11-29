@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après `db:migrate` et la relecture._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : #3397 mergée et migrée (avec `motifs-construire`, accord de David). Garde des niveaux à 0. David a validé la relecture ; aucun verdict en base.
-- **Prochaine action** : David lance `publier-lot.ts --dir <chemin absolu>/scripts/questions/idees-2de-geometrie-neufs --publier` (7 brouillons) ; je vérifie `status = published` en prod, puis fin de chantier (§ 6 de la skill : tableau de répartition, versement du journal).
-- **En attente de David** : (1) la publication ; (2) garder ou non les 3 fichiers de série de relecture (non suivis, worktree `ubumaths-wt-idees-2de-geometrie-relecture`), devenus inutiles.
-- **Pièges** : `--dir` en chemin ABSOLU pour toute commande `--publier` ; ma simulation de `publier-lot` est refusée par le classifieur (prod) : David la lance.
-- **Worktree / branche** : `ubumaths-wt-idees-2de-geometrie-relecture` · `feat/idees-2de-geometrie-relecture` (rien de commité).
+- **État** : clos. #3392 et #3397 mergées et migrées : 7 neufs (N1–N5, deux systèmes sans point) rangés et publiés (vérifiés `published` par MCP), 32 variations sur 19 publiés, niveau 2 sur f5585668 (exception de la garde retirée, garde à 0). Relecture validée par David le 2026-11-29 (séries préparées, non publiées). Rubrique « publiée » dans `idees-ailleurs-repartition.md`, 19 réservations rendues. Outil n° 93 (O1) dans `outils-manquants.md`.
+- **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -149,6 +146,10 @@ tableau de répartition avant d'écrire), **O** = outil manquant, **R** = rien, 
 « Je te suis » : toutes les recommandations sont suivies. N1 à N5 : oui. V1 à V17 : oui. O1 : noté (`outils-manquants.md` n° 93), pas maintenant. Q1 : oui (niveau 2 ajouté à f5585668, plus une variation « x = a »). Q2 : oui, deux modèles sans point. Q3 : non. La page à cocher est restée vide.
 
 ## Historique
+
+### 2026-11-29 — clôture
+
+- Brouillons publiés par David (`publier-lot.ts --publier`), les 7 vérifiés `published` par MCP. Rubrique publiée, réservations rendues, journal archivé (rien de durable à verser dans `couvrir-un-niveau.md`, hormis la règle du `--dir` absolu déjà écrite par une autre session).
 
 ### 2026-11-29 — mise en prod et relecture
 

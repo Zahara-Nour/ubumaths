@@ -1,20 +1,19 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 revue, à merger
+status: clos le 2026-11-29 (PR 1 #3377, PR 2 #3387, PR 3 #3400 mergées)
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 3 revue et corrigée, à pousser._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : PR 1 (#3377) et PR 2 (#3387) mergées, non déployées. PR 3 (inéquations) codée et commitée sur sa branche, NON poussée : tests verts (atelier serveur 7 408), `check:incremental` 0, cliquet tenu, vérif à l'écran verte (§ PR 3).
-- **Prochaine action** : revue faite et corrigée (§ PR 3) ; UN push + PR + `pnpm pr:merger <n>` (si pas déjà fait : `gh pr list --search head:feat/morceaux-inequations`).
-- **En attente de David** : rien. (b) `ℝ \ {k}` (ancien chantier `fonctions-morceaux`) seule ouverte, hors chantier ; (a) faite par #3303.
-- **Pièges en cours** : édition par heredoc Python long bloquée → script dans le scratchpad, `python3 -I`. `toCustom` écrit `x<-2`, illisible par `astOf` (d'où `relationText`). `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable).
-- **Worktree / branche** : `../ubumaths-wt-morceaux-inequations` · `feat/morceaux-inequations`.
+- **État** : clos. Les 3 PR du découpage mergées : #3377 (Tabuler), #3387 (`.résoudre f(x) = …`), #3400 (`.résoudre f(x) < …`). Durable dans `docs/systeme/atelier.md`. Non déployées à la clôture (`deploy:prod` sur demande de David).
+- **Prochaine action** : aucune · **En attente de David** : rien.
+- **Non fait, hors chantier** : point 4 (`.dériver`, `.variations`, `.limite` d'une fonction par morceaux), un chantier à part si David le veut ; (b) `ℝ \ {k}` (ancien chantier `fonctions-morceaux`) toujours refusé.
+- **Pièges** : refus connus dans `docs/systeme/atelier.md` (morceaux sans étapes sur ℝ, `; x`). **Worktree / branche** : aucun.
 
 ## Contexte
 
