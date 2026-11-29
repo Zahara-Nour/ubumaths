@@ -46,4 +46,19 @@ describe('figure à compléter → Typst', () => {
 		expect(work.errors).toEqual([]);
 		expect(generateFigureTypst(work)).toBe(generateFigureTypst(plain));
 	});
+
+	it('arcs de cercle (outil n° 84) : la figure de départ seule, rien de l’élève', () => {
+		const script = ['---', 'O = point(4, 4)', 'A = point(6, 4)', 'B = point(4, 6)', '```'];
+		const completer = figureNode([
+			'```figure-a-completer',
+			'fenetre: 0 ; 10 ; 0 ; 8',
+			'grille: 1',
+			'verifier: arc(A, O, B)',
+			'case: 0',
+			...script
+		]);
+		const plain = figureNode(['```figure', 'fenetre: 0 ; 10 ; 0 ; 8', 'grille: 1', ...script]);
+		expect(completer.errors).toEqual([]);
+		expect(generateFigureTypst(completer)).toBe(generateFigureTypst(plain));
+	});
 });

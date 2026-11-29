@@ -10,9 +10,9 @@ status: phase 0 de l'outil 84 écrite, en attente de David
 
 _Mis à jour le 2026-11-29, avant toute PR._
 
-- **État** : lot réservé (542f0780ea) ; phase 0 de l'outil 84 écrite (§ 1), rien de codé.
-- **Prochaine action** : réponses de David aux questions du § 1, puis tests rouges.
-- **En attente de David** : les 6 questions du § 1.
+- **État** : lot réservé (542f0780ea) ; phase 0 de l'outil 84 validée (§ 1 bis) ; code en cours.
+- **Prochaine action** : tests rouges, puis juge, geste du Compas, correction.
+- **En attente de David** : rien.
 - **Pièges en cours** : `colorier-region` touche aussi la case « figure » : `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs`.
 
@@ -66,6 +66,13 @@ centre D de C à E ».
 6. « Ou en écrire le programme » (la ligne de l'outil) : l'élève écrit « arc de centre B de A à C » ;
    je le laisse hors de cet outil (c'est une case texte ou un choix, pas un tracé) ? Reco : hors de l'outil.
 
+### 1 bis. Décisions (2026-11-29)
+
+David : « je te suis » sur les 6 questions : l'arc suit le doigt ; le Compas seul (un tour complet = le
+cercle entier) ; un arc de trop = faux ; deux morceaux qui se suivent = juste ; quadrillage et papier uni
+tout de suite ; l'écriture du programme hors de l'outil.
+
 ## Journal
 
+- 2026-11-29 : phase 0 validée (« je te suis »).
 - 2026-11-29 : session ouverte ; phase 0 de l'outil 84 écrite.
