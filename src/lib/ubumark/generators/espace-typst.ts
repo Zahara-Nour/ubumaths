@@ -121,6 +121,11 @@ function sceneTypst(spec: CubesSpec, view: CubesView): string {
 	);
 }
 
+/** Un assemblage en perspective, d'après ses seules hauteurs (étapes d'un ```motif de cubes) */
+export function cubesPerspectiveTypst(heights: number[][]): string {
+	return sceneTypst({ kind: 'cubes', heights, view: 'perspective' }, 'perspective');
+}
+
 /** Carré de 1 × 1 au coin (x, y) */
 const unitSquare = (x: number, y: number) => [
 	{ x, y },
