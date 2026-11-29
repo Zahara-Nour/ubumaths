@@ -21,7 +21,7 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Géométrie, vecteurs, repérage                 | 2G             | 57        | publiée (2026-11-29)                                       | `idees-2de-geometrie`            |
 | Fonctions                                     | 2F             | 38        | publiée (2026-11-29)                                       | `idees-2de-fonctions`            |
 | Statistiques                                  | 2S             | 19        | publiée (2026-11-29)                                       | `idees-2de-statistiques`         |
-| Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`         |
+| Probabilités                                  | 2P             | 9         | publiée (2026-11-29)                                       | `idees-2de-probabilites`         |
 | Informations chiffrées                        | 2I             | 10        | publiée (2026-11-29)                                       | `idees-2de-information-chiffree` |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
 
@@ -168,8 +168,6 @@ de contenu appliquée en prod.
 | Modèle (id court, titre)                       | Session                     | Depuis     | Idées laissées par d'autres sessions      |
 | ---------------------------------------------- | --------------------------- | ---------- | ----------------------------------------- |
 | 834c734f Résoudre une équation ax + b = cx + d | `idees-2de-calcul-litteral` | 2026-11-29 | v6 « résolution » en attente du correctif |
-| cd2ffd9b Probabilité de A ou B, de A et B      | `idees-2de-probabilites`    | 2026-11-29 |                                           |
-| 247fddd1 Évènement contraire                   | `idees-2de-probabilites`    | 2026-11-29 |                                           |
 
 ## Idées en attente
 
