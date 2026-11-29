@@ -2,21 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit, PR des fichiers._
+_Mis à jour le 2026-11-29, après #3372._
 
-- **État** : lot écrit et vérifié : 30 variations ajoutées en fin de 17 publiés et du brouillon 5eec6d7d
-  (originaux identiques à la prod, vérifié par réexport), 4 neufs N1–N4 (18, 14, 46, 17 specs), G1 =
-  `rangement.niveauxAjoutes ["2"]`. `create-questions` (simulation) vert sur les deux dossiers, `sonde-courbes`
-  0 problème, rendu vu en base locale (`/dev/modeles`, copies « (essai local) »).
-- **Prochaine action** : PR des fichiers (revue : aucune, contenu), CI, merge. Puis David : `create-questions
---dir scripts/questions/idees-2de-fonctions-neufs --publier` (crée N1–N4, met à jour 5eec6d7d avec
-  `--mettre-a-jour`) ; je commite les ids ; puis migrations générées (rangement : neufs + G1 ; contenu : publiés),
-  `security-auditor`, PR, `db:migrate` ; relecture dans `/dev/modeles` ; `publier-lot.ts`.
-- **En attente de David** : son accord pour supprimer `scripts/tmp-sonde-v7.ts` (vide, laissé par un agent, non suivi).
-- **Pièges en cours** : choix de 1048e462 à 6 colonnes coupés dans la grille de choix à 2 colonnes
-  (MultipleChoiceInput ≥ 640 px) → V17 en tableau à compléter. N3 : attendus en décimal (`zeros: off`), 203/2 refusé
-  pour sa forme. V13 : consigne « coefficients en fractions » (forme stricte du modèle). Variables `e` et `i` interdites.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-fonctions`, `docs/idees-2de-fonctions`.
+- **État** : lot mergé (#3372) : fichiers seuls, rien en prod. 30 variations en fin de 17 publiés et du brouillon
+  5eec6d7d, 4 neufs N1–N4, G1 (`rangement.niveauxAjoutes ["2"]` sur 0f673c27, 95ee57c8, 7f82d15a).
+- **Prochaine action** : après le geste de David, commiter les ids écrits dans les fichiers des neufs, puis dans un
+  NOUVEAU worktree sur `origin/main` : `migration-rangement.ts --dir …-neufs --dir …-publies` (neufs + G1) et
+  `migration-contenu.ts --dir …-publies` (publiés), fixtures rejouées, `security-auditor`, PR, `db:migrate`
+  (4 conditions, `migration list --linked` avant) ; relecture dans `/dev/modeles` (série de relecture pour les publiés) ;
+  `publier-lot.ts --dir …-neufs`.
+- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-fonctions-neufs
+--publier --mettre-a-jour` depuis le dépôt principal (crée N1–N4 en brouillon, met à jour 5eec6d7d) ; son accord
+  pour supprimer `scripts/tmp-sonde-v7.ts` du worktree (vide, laissé par un agent : il bloque le retrait du worktree).
+- **Pièges en cours** : 1048e462 : un choix entre tableaux à 6 colonnes est coupé dans la grille à 2 colonnes
+  (MultipleChoiceInput ≥ 640 px), d'où V17 en tableau à compléter. N3 : attendus décimaux (`zeros: off`), 203/2 refusé.
+  V13 : consigne « coefficients en fractions ». Variables `e` et `i` interdites.
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-fonctions` (branche mergée, à retirer après accord sur le fichier).
 
 ## Historique
 
