@@ -137,8 +137,10 @@ changent le domaine passent au bouton « Simplifier pour … ». La réponse de 
 `simplifyKeepingDomain` (`pedagogical-simplify/keep-domain.ts`, 2026-11-03 ; à côté, la
 simplification SOUS CONDITION que `avec` / `dans` permettent, `simplifyWithCondition` de
 `under-condition.ts`, 2026-11-29) : le domaine gardé, pas
-la colonne `simplify` ni `auto` telles quelles. Hors panel : aucune ligne ci-dessus ne
-change.
+la colonne `simplify` ni `auto` telles quelles. Le calcul du bouton est fini sous condition
+(`finish.ts`, 2026-11-29 : `ln(6x) − ln(2x)` → `ln 3`, pour x > 0) et `e^{ln a} = a` se lit
+avant l'intérieur (`e^{\ln(x^2)}` → `x^2` sans passer par `2 ln x`, L63). Hors panel : aucune
+ligne ci-dessus ne change.
 
 ## Trigonométrie
 
