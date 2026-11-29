@@ -1,20 +1,20 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 revue, à merger
+status: PR 1 (#3377), PR 2 (#3387) et PR 3 (#3400) mergées, clôture à décider par David
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 3 revue et corrigée, à pousser._
+_Mis à jour le 2026-11-29, après #3400 (PR 3, Résoudre une inéquation)._
 
-- **État** : PR 1 (#3377) et PR 2 (#3387) mergées, non déployées. PR 3 (inéquations) codée et commitée sur sa branche, NON poussée : tests verts (atelier serveur 7 408), `check:incremental` 0, cliquet tenu, vérif à l'écran verte (§ PR 3).
-- **Prochaine action** : revue faite et corrigée (§ PR 3) ; UN push + PR + `pnpm pr:merger <n>` (si pas déjà fait : `gh pr list --search head:feat/morceaux-inequations`).
-- **En attente de David** : rien. (b) `ℝ \ {k}` (ancien chantier `fonctions-morceaux`) seule ouverte, hors chantier ; (a) faite par #3303.
-- **Pièges en cours** : édition par heredoc Python long bloquée → script dans le scratchpad, `python3 -I`. `toCustom` écrit `x<-2`, illisible par `astOf` (d'où `relationText`). `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable).
-- **Worktree / branche** : `../ubumaths-wt-morceaux-inequations` · `feat/morceaux-inequations`.
+- **État** : les 3 PR du découpage mergées : #3377 (Tabuler), #3387 (`.résoudre f(x) = …`), #3400 (`.résoudre f(x) < …`). Non déployées (`deploy:prod` sur demande de David seulement).
+- **Prochaine action** : aucune dans le découpage. À David : clore le chantier (versement : le durable est déjà dans `docs/systeme/atelier.md`, archiver ce journal) ou ouvrir le point 4 hors chantier (`.dériver`, `.variations`, `.limite` d'une fonction par morceaux).
+- **En attente de David** : clôture ou suite (point 4). (b) `ℝ \ {k}` (ancien chantier `fonctions-morceaux`) seule ouverte, hors chantier ; (a) faite par #3303.
+- **Pièges en cours** : édition par heredoc Python long bloquée → script dans le scratchpad, `python3 -I`. `toCustom` écrit `x<-2`, illisible par `astOf` (d'où `relationText`). Refus connus : morceaux sans étapes sur ℝ (`\sqrt{x-1}`, `\ln`, `|x|`), `; x`. `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable).
+- **Worktree / branche** : aucun (celui de la PR 3 retiré).
 
 ## Contexte
 
