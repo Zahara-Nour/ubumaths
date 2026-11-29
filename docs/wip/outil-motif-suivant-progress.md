@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils motif-suivant (n° 72)
 date: 2026-11-29
-status: phase 0 tranchée le 2026-11-29 ; PR 1 (jetons, allumettes) en cours
+status: PR 1 (jetons, allumettes) mergée, #3354 ; PR 2 (cubes) à faire
 ---
 
 # Lot `motif-suivant` — construire l'étape suivante d'un motif (outil n° 72)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant toute PR._
+_Mis à jour le 2026-11-29, après #3354._
 
-- **État** : phase 0 tranchée (Q1 à Q4 comme recommandé) ; PR 1 (`jetons`, `allumettes`) en cours.
-- **Prochaine action** : PR 1 ouverte (revue Opus faite, 3 points corrigés) : la merger ; ensuite PR 2 (`cubes`).
+- **État** : PR 1 mergée (#3354) : bloc ` ```motif `, `pieces: jetons | allumettes` ; `cubes` refusé « arrive bientôt ».
+- **Prochaine action** : PR 2, `pieces: cubes` (saisie des hauteurs sur une vue de dessus vide, comme `retrouver:` de ` ```cubes `, empilement en perspective dessiné à côté au fil de la saisie ; jugé à une translation près, mêmes messages, « cubes » au lieu de « jetons »). Recréer le worktree `../ubumaths-wt-outil-motif-suivant` (branche `feat/outil-motif-suivant`) depuis `origin/main`. Après son merge : ligne 72 d'`outils-manquants.md` au § 4 « Livré », lot clos dans `outils-lots.md`.
 - **En attente de David** : rien.
-- **Pièges en cours** : le port 5176 sert à une autre session : `VERIFS_PORT=5178` ; avertissements `ResizeObserver loop` de l'aperçu admin déjà là avant (yohaku aussi).
-- **Worktree / branche** : `../ubumaths-wt-outil-motif-suivant` · `feat/outil-motif-suivant`.
+- **Pièges en cours** : le port 5176 sert à une autre session (`VERIFS_PORT=5178` ou un port libre) ; avertissements `ResizeObserver loop` de l'aperçu admin déjà là avant (yohaku aussi) ; CI : un job d'intégration peut tomber sur « failed to set up container networking » (Docker), relancer le job.
+- **Worktree / branche** : à recréer pour la PR 2.
 
 ## Contexte
 
