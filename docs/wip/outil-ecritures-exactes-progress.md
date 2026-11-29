@@ -1,21 +1,23 @@
 ---
 title: Lot d'outils ecritures-exactes (n° 62, puis 77)
 date: 2026-11-29
-status: outil 62 codé, revue puis PR
+status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 ---
 
 # Lot `ecritures-exactes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3352._
+_Mis à jour le 2026-11-29, après #3355._
 
-- **État** : outil 62 livré (#3352) ; correctif « puissances de 10 » en PR (branche
-  `fix/outil-ecritures-exactes-puissances`) · **Prochaine action** : merger ce correctif, passer le 62
-  au § 4 « Livré » d'`outils-manquants.md`, puis phase 0 de l'outil 77 (sans racine au dénominateur,
-  à bâtir sur `analyzeExactReduced`) · **En attente de David** : rien · **Pièges en cours** :
-  `'reduite'` = équation y = mx + p, d'où `exactReduced` · **Worktree / branche** :
-  `../ubumaths-wt-outil-ecritures-exactes`, `fix/outil-ecritures-exactes-puissances`.
+- **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
+  action** : outil 77 (forme « sans racine au dénominateur », 2de), vérifier qu'il manque, puis phase 0 ;
+  à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
+  barre » ; journal de la revue de Seconde cité dans la ligne 77 · **En attente de David** : rien
+  (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
+  à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
+  `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
+  aucun (à recréer : `../ubumaths-wt-outil-ecritures-exactes`, `feat/outil-ecritures-exactes-77`).
 
 ## Outil 62 — plusieurs écritures exactes justes
 
@@ -69,6 +71,7 @@ Questions à David : (1) π/2 − 0,5 juste ? (2) écriture non réduite : refus
   0 × 10³, 1 × 10³, 10^{−0} acceptés à tort, 3 × 10^99999999 + 1 → 34 s ; corrigé : vraie notation
   scientifique (un chiffre de 2 à 9 avant la virgule), exposant nul refusé, exposant > 1000 refusé
   sans calcul.
+- #3355 mergée le 2026-11-29 ; n° 62 passé au § 4 « Livré » (f631f6e469).
 - Remarque hors outil : (π − 1) × 0,5 est juste mais orange (« symboles de multiplication »), règle
   `products` existante.
 
