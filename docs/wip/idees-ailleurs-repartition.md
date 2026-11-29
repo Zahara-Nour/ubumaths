@@ -123,7 +123,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Médiatrices                        | 6G3   | 5         | libre                |                             |
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
 | Bissectrices                       | 6G5   | 3         | libre                |                             |
-| Triangles                          | 6G6   | 16        | libre                |                             |
+| Triangles                          | 6G6   | 16        | prise (2026-11-29)   | `idees-6e-triangles`        |
 | Symétrie axiale                    | 6G7   | 13        | publiée (2026-11-29) | `idees-6e-symetrie`         |
 | Espace                             | 6G8   | 4         | libre                |                             |
 | Organisation et gestion de données | 6P1   | 6         | libre                |                             |
