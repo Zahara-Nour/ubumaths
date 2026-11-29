@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR « condition toujours vraie » mergée (#3428), prochaine : Q1 (étape 3)
+status: Q1 (étape 3), famille factoriser / développer — phase 0 à valider
 ---
 
 ## Reprendre ici
@@ -12,9 +12,10 @@ _Mis à jour le 2026-11-29, après #3428._
   toujours vraie ») : le moteur lit les bornes exactes de sin et cos (`tidy/bounds.ts`),
   `.dériver ln(sin(x)+2)` ne dit plus « pour sin(x) + 2 > 0 », `(sin(x)+2)/(sin(x)+2) → 1`.
   Lignes 19 et 20 du corpus des hypothèses.
-- **Prochaine action** : Q1 (étape 3), puis `pnpm math` (étape 4). Relire dans le journal ce que
-  Q1 demande avant de commencer (phase 0 si rien n'est tranché).
-- **En attente de David** : rien.
+- **Prochaine action** : Q1 (étape 3), 1re famille : `.factoriser` / `.développer`. Phase 0
+  écrite en fin de journal (« Q1 — `.factoriser` / `.développer` »), **à valider par David**
+  avant tout code. Familles suivantes : `.limite`, `.réciproque`, `f(x) = …` ; puis `pnpm math`.
+- **En attente de David** : la phase 0, ses 2 questions (Q-FD1, Q-FD2) et les 24 lignes de corpus.
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
@@ -29,7 +30,8 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun (retirés après #3428) ; à créer pour la prochaine PR.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-factoriser` /
+  `feat/registre-factoriser-developper`.
 
 ---
 
@@ -1506,3 +1508,138 @@ Réponse 1 de David à la PR H-b. Aucune question nouvelle.
 - **Laissé** : `tidy` et `tidyWithConditions` ne s'accordent pas toujours sur des cas à 10⁻²⁰
   (antérieur, aucune sortie fausse) ; pas de cache des bornes par nœud (19 ms sur une somme de
   14 sinus).
+
+## Q1 — `.factoriser` / `.développer` — phase 0 (2026-11-29, validée par David)
+
+Première famille de l'étape 3 (Q1, validée le 2026-11-01 : `factoriser`, `développer`, `limite`,
+`réciproque`, `f(x) = …`, une PR par famille). Lu : `atelier/factor-steps.ts`, `atelier/expand.ts`,
+`calcul.ts` (`runAtelierCommand`, `runExpandCommand`), `cli/commands/simplify.command.ts`.
+
+### Aujourd'hui
+
+Le registre n'a ni `factor` ni `expand` (« Commande inconnue »). L'Atelier sert les deux seul :
+`factorSteps` (intention `factoriser` de `pedagogical-simplify`, domaine gardé) et
+`expandExpression` (`explainExpansion`). Réponse et étapes sortent du même appel.
+
+### Sonde (vitest jetable, `runInput`, 59 lignes, supprimée)
+
+- **Réponses** : `x^2-4` → `(x−2)(x+2)` · `3x+6` → `3(x+2)` · `x^2+2x+1` → `(x+1)²` ·
+  `x^2-5x+6` → `(x−2)(x−3)` · `4x^2-9` → `(2x−3)(2x+3)` · `2x^2-8` → `2(x−2)(x+2)` ·
+  `(x+1)(x+2)+(x+1)(x-3)` → `(2x−1)(x+1)` · `x^3-x` → `x(x−1)(x+1)` · `9x^2-12x+4` → `(3x−2)²` ·
+  `2x^2+3x-2` → `(2x−1)(x+2)` · `x^2-2` → `(x−√2)(x+√2)` · `x*e^x+e^x` → `(x+1)eˣ` ·
+  `a*b+a*c` → `a(b+c)` · `x^4-1` → `(x−1)(x+1)(x²+1)`.
+  `.développer (2x-1)(x+3)` → `2x²+5x−3` · `(x+1)^2` → `x²+2x+1` · `(a+b)^2` → `a²+2ab+b²` ·
+  `(x-3)(x+3)` → `x²−9` · `3(x+2)` → `3x+6` · `(x+1)^3` → `x³+3x²+3x+1` · `x(x+1)-2(x-3)` →
+  `x²−x+6` · `-(x-2)` → `−x+2` · `(x+1)(x+2)(x+3)` → `x³+6x²+11x+6` · `(sqrt(2)+1)^2` → `3+2√2` ·
+  `e^x(e^x+1)` → `e^{2x}+eˣ` · `(2x+1)^2-(x-3)^2` → `3x²+10x−8` · `(0.5x+1)^2` → `0,25x²+x+1` ·
+  `(1/2x+3)^2` → `¼x²+3x+9` · `sin(x)(1+cos(x))` → `sin(x)+cos(x)sin(x)`.
+- **Une phrase, pas de réponse (ligne non rouge)** : `.factoriser x^2+1`, `x^2+x+1`, `0.5x+1` →
+  « Je ne sais pas factoriser « … ». » · `(x+1)(x-1)`, `6` → « « … » n'est pas une somme : il n'y a
+  rien à factoriser. » · `.développer 2x+3`, `5` → « « … » est déjà développée et réduite. » ·
+  `(x+1)/(x-1)` → « Il n'y a rien à développer dans « … ». » · `(x+1)^n` → « … l'exposant n'est pas
+  un nombre. » · `(x+1)^2000` → « … le calcul serait trop long. ».
+- **Domaine gardé** : `.factoriser (x^2-x)/x` → `x(x−1)/x` + « On peut simplifier davantage pour
+  x ≠ 0 : ajoute « avec x ≠ 0 » » ; `.développer x(1/x-1)` → `−x + x/x` + la même phrase ;
+  `.développer x(1/x-1) avec x ≠ 0` → `−x+1` ; `… avec x > 0` sans effet → « « x > 0 » ne change
+  rien ici. ».
+- **Refus** : ligne vide (« Il manque l'expression à … ») ; `.factoriser 2x<4` ;
+  `.développer (x+1)^2=4` et `2x<4` (« On développe une expression, pas une (in)équation. Pour la
+  résoudre : .résoudre … »).
+- **Trouvé** :
+  1. `.factoriser 3x+6=0` → `3(x+2)=0` (accepté), alors que `.développer (x+1)^2=4` est refusé.
+  2. `.développer (x+1)(x-1)/(x+1)` → `(x²−1)/(x+1)`, sans la phrase « on peut simplifier
+     davantage pour x ≠ −1 » (que `.simplifier` propose pour la même fraction).
+  3. `.développer x(1/x-1) avec x ≠ 0` : la ligne affiche `−x+1` mais son texte (historique,
+     export) dit encore `-x+x/x`, et il n'y a pas d'étapes.
+
+### Comportements proposés
+
+- **FD1 (nominal)** Le registre connaît `.factoriser` (`factor`) et `.développer` (`expand`) et
+  rend la réponse de l'Atelier d'aujourd'hui (liste « Réponses »). L'Atelier demande la réponse au
+  registre et n'ajoute que les étapes, le bouton et le réglage ; un test garde que les étapes
+  finissent sur la réponse du registre (R5).
+- **FD2 (limite)** Rien à faire ou pas su : le registre rend la même phrase qu'aujourd'hui, sans
+  réponse, et ce n'est pas un refus (la ligne de l'Atelier reste non rouge).
+- **FD3 (limite)** Domaine gardé, `avec` / `dans` lus par le registre comme pour `.simplifier`
+  (mêmes notes, mêmes refus de lecture).
+- **FD4 (limite)** Décimaux : le registre reçoit et rend le point (`0.25x²+x+1`), l'Atelier
+  affiche la virgule (règle R-point) ; le mode décimal de la session est lu par `.développer`.
+- **FD5 (erreur)** Mêmes refus, mêmes messages, venus du registre ; un message qui cite la ligne
+  la cite telle que tapée.
+- **FD6** Trouvé 3 corrigé dans cette PR (le texte de la ligne suit la réponse affichée).
+
+### Questions à David
+
+- **Q-FD1** `.factoriser 3x+6=0` répond `3(x+2)=0`, `.développer (x+1)^2=4` refuse. Laisser les
+  deux comme aujourd'hui, ou faire pareil des deux côtés (et alors lequel) ?
+- **Q-FD2** `.développer (x+1)(x-1)/(x+1)` ne dit pas qu'on peut simplifier pour x ≠ −1 : registre
+  des écarts, ou à corriger ici ?
+
+### Corpus — 24 lignes (validées par David le 2026-11-29)
+
+`.factoriser` : `x^2-4` → `(x-2)(x+2)` · `3x+6` → `3(x+2)` · `x^2+2x+1` → `(x+1)^2` ·
+`x^2-5x+6` → `(x-2)(x-3)` · `4x^2-9` → `(2x-3)(2x+3)` · `2x^2-8` → `2(x-2)(x+2)` ·
+`(x+1)(x+2)+(x+1)(x-3)` → `(2x-1)(x+1)` · `x^3-x` → `x(x-1)(x+1)` · `x*e^x+e^x` → `(x+1)e^x` ·
+`x^2+1` → phrase « Je ne sais pas factoriser « x^2+1 ». » · `(x+1)(x-1)` → phrase « … n'est pas
+une somme : il n'y a rien à factoriser. » · `(x^2-x)/x` → `x(x-1)/x` + phrase « On peut simplifier
+davantage pour x ≠ 0 … ».
+
+`.développer` : `(2x-1)(x+3)` → `2x^2+5x-3` · `(x+1)^2` → `x^2+2x+1` · `(a+b)^2` →
+`a^2+2ab+b^2` · `(x-3)(x+3)` → `x^2-9` · `3(x+2)` → `3x+6` · `(x+1)^3` → `x^3+3x^2+3x+1` ·
+`x(x+1)-2(x-3)` → `x^2-x+6` · `(2x+1)^2-(x-3)^2` → `3x^2+10x-8` · `(0.5x+1)^2` → `0.25x^2+x+1` ·
+`2x+3` → phrase « « 2x+3 » est déjà développée et réduite. » · `(x+1)^2=4` → refus « On développe
+une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4 » ·
+`x(1/x-1) avec x ≠ 0` → `-x+1`.
+
+### Réponses de David (2026-11-29 : « je valide », sur mes recos)
+
+- Comportements FD1 à FD6 et les 24 lignes de corpus : validés.
+- **Q-FD1 → laisser les deux comme aujourd'hui** : `.factoriser 3x+6=0` → `3(x+2)=0`,
+  `.développer (x+1)^2=4` refusé. L'aligner serait une décision à part.
+- **Q-FD2 → registre des écarts** : V152 (`.développer (x+1)(x-1)/(x+1)` sans la phrase).
+
+### Écriture (2026-11-29)
+
+- **Calcul commun** : `mathAST/pedagogical-simplify/factor-answer.ts` (`factorAnswer`) et
+  `expand-answer.ts` (`expandAnswer`), descendus de `atelier/factor-steps.ts` et
+  `atelier/expand.ts` sans changer une phrase. Ils reçoivent l'arbre déjà lu et rendent la
+  réponse, la phrase ou le refus, plus la simplification sous condition (`UnderCondition`).
+- **Registre** : commandes `factor` et `expand` (`cli/commands/`), `requiresAst = false` (la
+  commande dit elle-même « n'est pas une expression valide »), refus `INPUT_REFUSED` ajouté à
+  `ErrorCode`. Tapée seule, la commande est refusée même s'il reste une « dernière expression »
+  dans le terminal. `expand` lit le mode décimal de la session. `factor` et `expand` ajoutés à
+  `HYPOTHESIS_COMMANDS` du moteur web : `avec` / `dans` et la note « On peut simplifier
+  davantage » viennent du registre.
+- **Atelier** : appelle le même calcul (comme #3415 pour `avec` / `dans`), y ajoute le résumé des
+  étapes et le bouton (`conditionAlternative`, qui remplace `domainAlternative`). Il ne passe pas
+  par `engine.execute` : il substitue les noms d'objets et cite la ligne tapée avant.
+- **Phrase sans réponse** : `success: true`, pas d'`answer`, la phrase dans `output`. Corpus :
+  champ `phrase: true` (`attendu` = la phrase), jugé dans `compare.ts`.
+- **Trouvé 3 corrigé** : `withHypotheses` (`calcul.ts`) écrit le texte de la ligne d'après la
+  réponse sous hypothèse (`-x+1`, plus `-x+x/x`).
+- **Tests** : corpus (24 lignes, rouges côté registre avant le code : « Commande inconnue ») ;
+  `atelier/__tests__/factoriser-developper-registre.test.ts` (61 lignes de la sonde : même
+  réponse, même phrase, même refus, même note des deux côtés ; étapes qui finissent sur la
+  réponse ; registre seul : commande nue, mode décimal, hypothèses). Suite serveur entière :
+  73 123 verts ; `check:incremental` 0 erreur.
+- **Rendu à l'écran** : inchangé par construction (l'Atelier garde son chemin, le test compare
+  son `latex` à la réponse du registre) ; pas de page revue.
+
+### Fusion de `main` et revue (2026-11-29)
+
+- **Fusion** : #3432 (écart V80) avait changé `factorSteps` sur `main` pendant l'écriture (bouton
+  par `engineAlternative`, étapes passées par `collapseRepeats`). Reporté dans le calcul commun :
+  `factorAnswer` appelle `engineUnderCondition`, `rawSteps` de la condition devient optionnel
+  (absent quand les étapes ne valent pas sous la condition), l'Atelier garde `collapseRepeats`.
+- **Revue** (`code-reviewer` Opus) : ni bloquant ni « à corriger », quatre mineurs.
+  1. `expandExpression` : bouton et résumé n'étaient plus sous `try` → remis (un refus, jamais
+     une ligne absente). **Corrigé.**
+  2. Le juge du corpus ne lisait pas `message` sur une ligne `phrase` → note portée par
+     `sans-reponse`, jugée ; test dans `compare.test.ts`. **Corrigé.**
+  3. Le correctif `output` de `withHypotheses` ne vaut que pour une commande : une expression
+     tapée (`x/x avec x ≠ 0`) garde `output: "x/x"` sous `latex: "1"`. Antérieur, **laissé**.
+  4. Le registre resserre les espaces de la ligne citée (`2x  +  3` → « 2x + 3 »), pas
+     l'Atelier. **Laissé** (aucun effet sur une ligne tapée normalement).
+- Le test de parité compare deux appels au même calcul : ce sont les anciens tests de l'Atelier
+  (`factoriser-commande`, `developper-commande`, `domaine-garde*`), verts, qui montrent que le
+  déplacement n'a rien changé.

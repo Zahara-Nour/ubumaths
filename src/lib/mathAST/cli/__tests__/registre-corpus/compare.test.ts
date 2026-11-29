@@ -135,4 +135,18 @@ describe('Le juge du corpus', () => {
 		);
 		expect(describeVerdict(judge(c, { kind: 'reponse', latex: '1' }))).toBe('accepte : 1');
 	});
+
+	it('juge une phrase rendue à la place d’une réponse, et la note dite à côté', () => {
+		const c: RegistreCase = { id: 't', ligne: '', attendu: 'Rien à faire.', phrase: true };
+		const said = { kind: 'sans-reponse', detail: 'Rien à faire.' } as const;
+		expect(describeVerdict(judge(c, said))).toBe('juste');
+		expect(describeVerdict(judge(c, { kind: 'sans-reponse', detail: 'Autre.' }))).toBe(
+			'message : Autre.'
+		);
+		expect(describeVerdict(judge(c, { kind: 'reponse', latex: '1' }))).toBe('accepte : 1');
+		expect(describeVerdict(judge(c, { kind: 'refus', message: 'Non.' }))).toBe('refus : Non.');
+		const noted: RegistreCase = { ...c, message: 'À côté.' };
+		expect(describeVerdict(judge(noted, said))).toBe('note : (aucune)');
+		expect(describeVerdict(judge(noted, { ...said, note: 'À côté.' }))).toBe('juste');
+	});
 });

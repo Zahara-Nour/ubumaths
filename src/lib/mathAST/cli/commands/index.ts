@@ -15,6 +15,8 @@ export { LatexCommand } from './latex.command';
 export { CustomCommand } from './custom.command';
 export { HelpCommand } from './help.command';
 export { SimplifyCommand } from './simplify.command';
+export { FactorCommand } from './factor.command';
+export { ExpandCommand } from './expand.command';
 export { NormalCommand } from './normal.command';
 export { HashCommand } from './hash.command';
 export { EquivCommand } from './equiv.command';
@@ -61,6 +63,8 @@ import { LatexCommand } from './latex.command';
 import { CustomCommand } from './custom.command';
 import { HelpCommand } from './help.command';
 import { SimplifyCommand } from './simplify.command';
+import { FactorCommand } from './factor.command';
+import { ExpandCommand } from './expand.command';
 import { NormalCommand } from './normal.command';
 import { HashCommand } from './hash.command';
 import { EquivCommand } from './equiv.command';
@@ -121,6 +125,8 @@ export function createDefaultRegistry(): CommandRegistry {
 
 	// Normalization commands
 	registry.register(new SimplifyCommand());
+	registry.register(new FactorCommand());
+	registry.register(new ExpandCommand());
 	registry.register(new NormalCommand());
 	registry.register(new HashCommand());
 	registry.register(new EquivCommand());

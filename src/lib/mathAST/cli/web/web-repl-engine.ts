@@ -279,7 +279,7 @@ const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 const ASSIGNMENT_ARROW = /^[a-zA-Z_][a-zA-Z0-9_]*\s*(?:\([^)]*\))?\s*<-/;
 
 /** Les commandes qui lisent `avec` / `dans` comme une hypothèse (étape H). */
-const HYPOTHESIS_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'diff']);
+const HYPOTHESIS_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', 'expand', 'diff']);
 
 /** Les commandes d'écriture : elles montrent l'expression telle que tapée, sans la calculer. */
 const WRITING_COMMANDS: ReadonlySet<string> = new Set([
