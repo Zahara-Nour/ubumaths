@@ -105,3 +105,18 @@ hors analytics de Vercel.
   (`'-u/v'` se lit (−u)/v et ne reconnaît pas le signe devant la barre). Une réponse juste avec le − devant
   la barre vaut ½ point, avec la phrase par défaut : ni le `message` du motif ni une erreur prévue de même
   valeur ne s'affichent pour une forme `acceptable` (`expected-errors.ts` ne les lit que sur `bad_form`).
+
+## Migrations (2026-11-29)
+
+- `rangement` ajouté aux 8 neufs, chemins relevés en prod (`curriculum_points.node_id`) : N1 à N4 →
+  `Algèbre > Calcul littéral` (2-262) ; N6, N8 → `Algèbre > Équations : premier degré > ax + b = cx + d`
+  (2-279) ; N7 → `Algèbre > Inéquations : premier degré` (2-280) ; N5 → `Algèbre > Équations : premier
+degré`, `"point": null` (forme acceptée par `lireRangement`).
+- `20261129141831_…_neufs_rangement_tags.sql` (8 modèles) et `20261129141841_…_publies_contenu.sql`
+  (12 modèles, 36 variations : le « 35 » du bloc précédent était une faute de compte ; F2 en a 1, F10
+  retirée, F11 abandonnée).
+- Tests `migrations-rangement-tags`, `migrations-contenu-publie` : 685 verts ; corps des deux migrations
+  vidé (rollback gardé) → 9 rouges ; restaurées d'une copie (`cmp` identique), de nouveau vertes.
+- `security-auditor` (Opus) : aucun finding bloquant, ni élevé, ni moyen ; personne ne gagne ni ne perd
+  d'accès. Deux faibles : vérifier après `db:migrate` que le trigger `updated_at` est réactivé
+  (`tgenabled = 'O'`) ; la migration de contenu tolère un modèle absent (les 12 existent en prod).
