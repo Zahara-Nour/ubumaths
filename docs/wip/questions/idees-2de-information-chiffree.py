@@ -1,7 +1,7 @@
 """Lot du chantier idees-2de-information-chiffree (rubrique « Informations chiffrées » de Seconde).
 
 Phase 0 validée par David le 2026-11-29 (toutes les fiches : oui ; journal
-docs/wip/idees-2de-information-chiffree-progress.md) :
+docs/archive/wip/idees-2de-information-chiffree/idees-2de-information-chiffree-progress.md) :
 - F1 → modèle NEUF « Calculer un taux d'évolution entre deux valeurs » (2de, 2-367, nœud
   Proportionnalité > Évolutions > variations en pourcentage, niveau 13, après « Variation absolue
   d'une grandeur », niveau 12 en prod le 2026-11-29). Taux SIGNÉ (Q1) : une baisse sans signe est

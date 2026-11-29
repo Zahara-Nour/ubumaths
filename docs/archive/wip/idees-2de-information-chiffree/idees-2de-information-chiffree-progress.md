@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après `db:migrate` (#3375), PR de la série de relecture ouverte._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : 3 migrations poussées par un seul `db:migrate` sur go de David (dont `20261129104855` d'`idees-2de-probabilites`, session prévenue). Vérifié en prod : F1 `60fbf773` brouillon, niveau 13, nœud « variations en pourcentage », tag 2-367 ; 11f91d46 (4 variations, `reducedFractions: strict`), 36abc642 (4), 5b3bef9f (5) ; points 2-497 à 2-500 présents.
-- **Prochaine action** : PR de la série mergée → David lance `pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/2-relecture-idees-2de-information-chiffree-publies.json --publier` → commiter l'id ; relecture de David dans `/dev/modeles` (F1 par `?noeud=` « variations en pourcentage », les 3 publiés par la série) ; lire les verdicts « À revoir », corriger, `publier-lot.ts --dir …-neufs` en simulation.
-- **En attente de David** : la commande `creer-serie --publier` ci-dessus (après merge), puis la relecture.
-- **Pièges en cours** : `e` et `i` réservés (variables `h`, `ix`, `jx`).
-- **Worktree / branche** : `ubumaths-wt-idees-2de-information-chiffree-serie` · `feat/idees-2de-information-chiffree-serie`.
+- **État** : clos. Rubrique « Informations chiffrées » (2I) publiée : F1 `60fbf773` publié (niveau 13, 2-367), 5 variations en prod sur 36abc642, 11f91d46, 5b3bef9f, validées par David (« je valide tout »). · **Prochaine action** : aucune (idée Q2 restée dans « Idées en attente » du tableau). · **En attente de David** : rien. · **Worktree / branche** : aucun.
 
 ## Historique
+
+### 2026-11-29 — clôture
+
+- David valide la relecture (« je valide tout », aucun verdict « À revoir » en base) ; la série de
+  relecture (#3381) n'a pas été enregistrée, inutile. `publier-lot` en simulation vert, F1 publié
+  par David, vérifié en prod. Journal versé dans `docs/archive/wip/idees-2de-information-chiffree/`.
 
 ### 2026-11-29 — en prod
 
