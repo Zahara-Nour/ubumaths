@@ -1,0 +1,80 @@
+---
+title: Lot d'outils ecritures-exactes (n° 62, puis 77)
+date: 2026-11-29
+status: outil 62 livré (#3352, #3355) ; outil 77 à faire
+---
+
+# Lot `ecritures-exactes`
+
+## Reprendre ici
+
+_Mis à jour le 2026-11-29, après #3355._
+
+- **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
+  action** : outil 77 (forme « sans racine au dénominateur », 2de), vérifier qu'il manque, puis phase 0 ;
+  à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
+  barre » ; journal de la revue de Seconde cité dans la ligne 77 · **En attente de David** : rien
+  (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
+  à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
+  `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
+  aucun (à recréer : `../ubumaths-wt-outil-ecritures-exactes`, `feat/outil-ecritures-exactes-77`).
+
+## Outil 62 — plusieurs écritures exactes justes
+
+### Constat (2026-11-29, `checkForm` sans réglage, attendu π/2 − 1/2)
+
+| Réponse         | Aujourd'hui            |
+| --------------- | ---------------------- |
+| π/2 − 1/2       | juste                  |
+| −1/2 + π/2      | juste                  |
+| (π − 1)/2       | mauvaise forme         |
+| ½(π − 1)        | mauvaise forme         |
+| π/2 − 0,5       | mauvaise forme         |
+| π/2 − 2/4       | perfectible (fraction) |
+| (2π − 2)/4      | mauvaise forme         |
+| π/2 − 1/4 − 1/4 | mauvaise forme         |
+| π/4 + π/4 − 1/2 | mauvaise forme         |
+
+### Phase 0 proposée
+
+Nouvelle forme exigée de la case, « toute écriture exacte réduite » (`requiredForm: 'reduced'`) ;
+l'attendu ne sert plus de modèle de forme. Juste : même valeur et plus rien à calculer. Refusé avec
+un message : fraction à réduire, calcul entre nombres non fait, termes semblables non regroupés,
+racine à simplifier. Valeur approchée : fausse.
+
+Questions à David : (1) π/2 − 0,5 juste ? (2) écriture non réduite : refusée ou perfectible ?
+(3) nom de l'option dans l'éditeur.
+
+### Réponse de David (2026-11-29)
+
+« je te suis », en réponse aux trois questions et à mes recommandations : (1) π/2 − 0,5 juste ;
+(2) écriture non réduite refusée, avec son message ; (3) libellé « Toute écriture exacte réduite ».
+
+### Fait
+
+- Forme exigée `exactReduced` : juge `analyzeExactReduced` (valeur exacte des morceaux lue par
+  `exactRational`), messages « Réduis la fraction. », « Il reste un calcul à faire. », « Regroupe
+  les termes semblables. », « Simplifie la racine. » ; branchée dans `judgeRequiredForm`, le schéma,
+  l'éditeur (`form-options.ts`). 53 tests (`required-form-exact-reduced.test.ts`) ; preuve rouge :
+  juge neutralisé → 27 échecs. Doc : `docs/systeme/questions.md` § `requiredForm`.
+- Vu à l'écran (Playwright, admin local, port 5177) : option dans la liste « Forme requise » des
+  champs partagés, puis affichée une fois choisie. Message de l'élève vu par les tests seulement
+  (même rendu que le produit de facteurs premiers).
+- Revue `code-reviewer` (Opus) : 1 bloquant (racine d'un entier de 40 chiffres → juge bloqué,
+  recherche de facteur carré bornée à k ≤ 10⁴) et 4 corrigés (−5/3 refusé à tort ; π/2 × 2,
+  π¹, π²/π, −(−π), π/(−2) acceptés à tort). Question posée à David : 10⁻³, 2¹⁰, 3⁻¹ refusés
+  (« calcul »).
+- #3352 mergée le 2026-11-29.
+- Puissances (David, 2026-11-29, « je te suis » sur ma recommandation, option 2 sur 3) : puissances
+  de 10 justes (10⁻³, 10⁶), 2¹⁰ et 3⁻¹ refusés. Ajouté : notation scientifique (3 × 10⁻³) gardée
+  aussi — extension de ma part, à signaler à David. Revue (Opus) : −3 × 10⁻³ refusé à tort,
+  0 × 10³, 1 × 10³, 10^{−0} acceptés à tort, 3 × 10^99999999 + 1 → 34 s ; corrigé : vraie notation
+  scientifique (un chiffre de 2 à 9 avant la virgule), exposant nul refusé, exposant > 1000 refusé
+  sans calcul.
+- #3355 mergée le 2026-11-29 ; n° 62 passé au § 4 « Livré » (f631f6e469).
+- Remarque hors outil : (π − 1) × 0,5 est juste mais orange (« symboles de multiplication »), règle
+  `products` existante.
+
+## Historique
+
+- 2026-11-29 : lot réservé par `pnpm outils lancer` (542f0780ea), worktree ouvert.

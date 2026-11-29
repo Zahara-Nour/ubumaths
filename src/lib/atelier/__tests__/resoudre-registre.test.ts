@@ -117,7 +117,10 @@ const LINES: readonly string[] = [
 	'x^2>0.25',
 	'x=x',
 	'x=x dans [0;1]',
-	'x=x+1 dans [0;1]'
+	'x=x+1 dans [0;1]',
+	// Paramètre dans un intervalle (2026-11-29) : refusé des deux côtés, plus de `S = ∅`
+	'x^2=a dans [0;1]',
+	'(x-a)(x-1)=0 dans [0;2]'
 ];
 
 /**

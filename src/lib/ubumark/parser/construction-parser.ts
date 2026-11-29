@@ -55,6 +55,7 @@ import {
 	compositeStepPalette,
 	compositeStepTools,
 	isCompositeFigure,
+	arcText,
 	type ConstructionCheck,
 	type ConstructionCheckKind,
 	type ConstructionSpec,
@@ -135,7 +136,8 @@ type NamedKind =
 	| 'mesure'
 	| 'segment'
 	| 'mesure_segment'
-	| 'segment_par';
+	| 'segment_par'
+	| 'arc';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -689,7 +691,42 @@ function readSegmentThrough(rest: string, line: number): ConstructionCheck {
 	return { kind: 'segment_par', points: [match[1], match[2]], line };
 }
 
+const ARC_EXAMPLE = 'arc(A, O, B)';
+const ARC_NAME = "([A-Za-z][A-Za-z0-9_']*)";
+/** `arc(A, O, B)` : trois points nommés, le centre au milieu (outil n° 84) */
+const ARC_REGEX = new RegExp(
+	`^arc\\(\\s*${ARC_NAME}\\s*,\\s*${ARC_NAME}\\s*,\\s*${ARC_NAME}\\s*\\)$`
+);
+/** `arc(…` ou `arc …` : la vérification d'un arc, même mal écrite */
+const ARC_START_REGEX = /^arc\b/;
+
+/**
+ * `arc(A, O, B)` (outil n° 84) : centre O, de A à B dans le sens trigonométrique ;
+ * trois noms, A et B différents, O différent des deux (le reste, OA = OB, se vérifie
+ * sur la figure : `assertArcs`)
+ */
+function readArc(value: string, line: number): ConstructionCheck {
+	const match = ARC_REGEX.exec(value.trim());
+	if (!match) {
+		throw new LineError(
+			`arc attend trois points, le centre au milieu : « ${ARC_EXAMPLE} » (centre O, de A à B dans le sens inverse des aiguilles d’une montre)`
+		);
+	}
+	const points: [string, string, string] = [match[1], match[2], match[3]];
+	const [a, o, b] = points;
+	if (a === b) {
+		throw new LineError(
+			`${arcText(points)} : les deux extrémités doivent être différentes (le cercle entier : « verifier: cercle c = cercle(${o}, passant=${a}) »)`
+		);
+	}
+	if (o === a || o === b) {
+		throw new LineError(`${arcText(points)} : le centre ${o} doit être différent des extrémités`);
+	}
+	return { kind: 'arc', points, line };
+}
+
 function readCheck(value: string, line: number): ConstructionCheck {
+	if (ARC_START_REGEX.test(value.trim())) return readArc(value, line);
 	const [rawWord = '', ...rest] = value.split(/\s+/);
 	// `symétrique` accentué, comme `vérifier:`
 	const word = rawWord.toLowerCase() === 'symétrique' ? 'symetrique' : rawWord;
@@ -1087,6 +1124,18 @@ function coherenceError(
 				return `cercle ${check.name} : le rayon se reporte sur papier uni ; retirer « grille: » (ou écrire « grille: non »), ou écrire cercle(${centered.center}, passant=…)`;
 			}
 		}
+	} else if (check.kind === 'arc') {
+		// Outil n° 84 : les arcs forment une forme, jugée seule ; au compas seul
+		const name = arcText(check.points);
+		if (spec.checks.some((c) => c.kind !== 'arc')) {
+			return `${name} : un arc de cercle ne se mêle pas à d’autres vérifications`;
+		}
+		const first = spec.checks.find(
+			(c) => c.kind === 'arc' && c.points.join(',') === check.points.join(',')
+		);
+		if (first !== check) return `deux fois le même arc ${name}`;
+		const other = spec.tools.find((t) => t !== 'compas');
+		if (other) return `${name} : outil ${other} hors de la palette (compas)`;
 	} else if (check.kind === 'point') {
 		const first = spec.checks.find((c) => c.kind === 'point' && c.name === check.name);
 		if (first !== check) return `deux points nommés ${check.name.replace("'", '’')}`;

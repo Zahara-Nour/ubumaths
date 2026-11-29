@@ -58,6 +58,11 @@ import {
 	primeFactorsVerdict,
 	type PrimeFactorsAnalysis
 } from './prime-factors-form';
+import {
+	analyzeExactReduced,
+	EXACT_REDUCED_FEEDBACK,
+	type ExactReducedAnalysis
+} from './exact-reduced-form';
 
 // =============================================================================
 // CONSTANTS
@@ -79,6 +84,8 @@ export const REQUIRED_FORM_FEEDBACK = {
 	// Produit de facteurs premiers : phrase de repli, le juge nomme d'habitude le facteur
 	primeFactors: PRIME_FACTORS_FEEDBACK.other,
 	primeFactorsPowers: PRIME_FACTORS_FEEDBACK.other,
+	// Écriture exacte réduite : phrase de repli, le juge dit d'habitude ce qu'il reste à faire
+	exactReduced: EXACT_REDUCED_FEEDBACK.calculation,
 	pattern: 'La réponse ne respecte pas la forme demandée.',
 	acceptable: 'La réponse est juste, mais pas écrite sous la forme demandée.'
 } as const;
@@ -228,6 +235,8 @@ function matchesPredefinedForm(
 		case 'primeFactors':
 		case 'primeFactorsPowers':
 			return primeFactorsVerdict(analyzePrimeFactors(node), formType) === 'ok';
+		case 'exactReduced':
+			return analyzeExactReduced(node).kind === 'ok';
 	}
 }
 
@@ -692,6 +701,17 @@ export function judgeRequiredForm(
 		return verdict === 'ok'
 			? { verdict: 'ok' }
 			: { verdict, feedback: primeFactorsFeedback(analysis) };
+	}
+	if (requiredForm === 'exactReduced') {
+		let analysis: ExactReducedAnalysis;
+		try {
+			analysis = analyzeExactReduced(parseFormAnswer(answerLatex, options));
+		} catch {
+			return { verdict: 'violated', feedback: getRequiredFormFeedback(requiredForm, false) };
+		}
+		return analysis.kind === 'ok'
+			? { verdict: 'ok' }
+			: { verdict: 'violated', feedback: EXACT_REDUCED_FEEDBACK[analysis.kind] };
 	}
 	const verdict = requiredFormVerdict(answerLatex, requiredForm, options);
 	if (verdict === 'violated') {

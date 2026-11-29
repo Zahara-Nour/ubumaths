@@ -17,6 +17,8 @@ export const REQUIRED_FORM_OPTIONS = [
 	// Produit de facteurs premiers (outils-manquants n° 76)
 	{ value: 'primeFactors', label: 'Produit de facteurs premiers (2 × 2 × 3 ou 2² × 3)' },
 	{ value: 'primeFactorsPowers', label: 'Produit de facteurs premiers, avec puissances (2² × 3)' },
+	// Écriture exacte réduite (outils-manquants n° 62)
+	{ value: 'exactReduced', label: 'Toute écriture exacte réduite ((π − 1)/2 ou π/2 − 1/2)' },
 	{ value: 'custom', label: 'Pattern personnalisé' }
 ] as const;
 

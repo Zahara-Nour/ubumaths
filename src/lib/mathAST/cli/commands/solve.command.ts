@@ -45,7 +45,7 @@ import {
 	radiansInTrigonometry,
 	remarkableValuesInTrigonometry
 } from '../core/angle-radians';
-import { parameterSolveRefusal } from '../core/parameter-refusal';
+import { parameterIntervalRefusal, parameterSolveRefusal } from '../core/parameter-refusal';
 import { hasDecimalLiteral } from '../../tidy/decimal';
 // La virgule décimale lue comme dans l'Atelier (registre-reference, PR 2c, Q3)
 import { decimalCommaInput } from '#lib/atelier/decimal-comma.ts';
@@ -950,6 +950,9 @@ export class SolveCommand extends BaseCommand {
 				error: { code: 'COMMAND_SYNTAX', message: reading.message }
 			};
 		}
+		// L'ensemble de `dans` tel que TAPÉ, avant la lecture de la virgule décimale
+		const typedReading = readCommandArguments('solve', options.input);
+		const typedInterval = typedReading.ok ? (typedReading.args.intervalTyped ?? null) : null;
 		const { variable: explicitVariable } = reading.args;
 		// `<-` est l'affectation du terminal (`x <- 5`, lue par le REPL avant le
 		// parseur) : dans une inéquation, c'est « < » suivi d'un moins. Sans ça,
@@ -1050,9 +1053,12 @@ export class SolveCommand extends BaseCommand {
 			verbosity,
 			ctx,
 			hint,
-			writing
+			writing,
+			typedInterval
 		});
-		return this.refusedForParameter(solved, relation, chosen.variable, ctx);
+		return this.refusedForParameter(solved, relation, chosen.variable, ctx, {
+			inInterval: reading.args.interval !== null
+		});
 	}
 
 	/** La relation lue, résolue : dans un intervalle, inéquation, équation. */
@@ -1066,12 +1072,20 @@ export class SolveCommand extends BaseCommand {
 			readonly ctx: CommandContext;
 			readonly hint: string | null;
 			readonly writing: SolutionWriting;
+			/** L'ensemble écrit après `dans`, tel que tapé (cité dans un refus) */
+			readonly typedInterval: string | null;
 		}
 	): CommandResult {
-		const { parserOptions, verbosity, ctx, hint, writing } = how;
+		const { parserOptions, verbosity, ctx, hint, writing, typedInterval } = how;
 		// `dans [a ; b]` : les solutions dans l'intervalle (décision de David, 2026-10-08)
 		if (interval !== null) {
-			return this.solveInInterval(relation, variable, interval, parserOptions, writing);
+			return this.solveInInterval(
+				relation,
+				variable,
+				{ read: interval, typed: typedInterval ?? interval },
+				parserOptions,
+				writing
+			);
 		}
 
 		if (relation.relation !== '=') {
@@ -1154,11 +1168,19 @@ export class SolveCommand extends BaseCommand {
 		result: CommandResult,
 		relation: RelationNode,
 		variable: string,
-		ctx: CommandContext
+		ctx: CommandContext,
+		where: { readonly inInterval: boolean }
 	): CommandResult {
 		if (!result.success && result.error?.code !== INEQUALITY_UNSOLVED) return result;
 		if (isRelation(relation.left)) return result;
 		const parameters = parameterLetters(relation, variable, ctx.evalState?.bindings.keys());
+		// Dans un intervalle : une solution qui dépend d'un paramètre ne s'y place pas
+		const placed = where.inInterval
+			? parameterIntervalRefusal(relation, variable, parameters)
+			: null;
+		if (placed !== null) {
+			return { success: false, output: '', error: { code: PARAMETER_DEPENDS, message: placed } };
+		}
 		const message = parameterSolveRefusal(
 			relation,
 			variable,
@@ -1258,7 +1280,7 @@ export class SolveCommand extends BaseCommand {
 	 * `docs/archive/wip/atelier-intervalle-phase0.md`).
 	 */
 	private readSolvingDomain(
-		text: string,
+		asked: { readonly read: string; readonly typed: string },
 		variable: string,
 		parserOptions: Parameters<typeof parse>[1]
 	):
@@ -1271,6 +1293,10 @@ export class SolveCommand extends BaseCommand {
 				bounded: boolean;
 		  }
 		| { ok: false; message: string } {
+		// `text` : la lecture (virgule décimale en point) ; un refus cite la ligne
+		// TAPÉE — `dans [-3,3]` était cité « [-3.3] » (registre-reference, 2026-11-29)
+		const text = asked.read;
+		const typed = asked.typed.trim();
 		const written = /^([[\]])\s*(.+?)\s*;\s*(.+?)\s*([[\]])$/s.exec(text.trim());
 		const lower = written === null ? undefined : parse(written[2], parserOptions).ast;
 		const upper = written === null ? undefined : parse(written[3], parserOptions).ast;
@@ -1304,8 +1330,8 @@ export class SolveCommand extends BaseCommand {
 				ok: false,
 				message:
 					written === null
-						? `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${text} ».`
-						: `Les bornes de l'intervalle doivent être des nombres : « ${text} ».`
+						? `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${typed} ».`
+						: `Les bornes de l'intervalle doivent être des nombres : « ${typed} ».`
 			};
 		}
 		const lowerNumber = evaluate(lower, { mode: 'decimal' });
@@ -1341,7 +1367,7 @@ export class SolveCommand extends BaseCommand {
 	private solveInInterval(
 		equation: RelationNode,
 		variable: string,
-		text: string,
+		asked: { readonly read: string; readonly typed: string },
 		parserOptions: Parameters<typeof parse>[1],
 		writing: SolutionWriting
 	): CommandResult {
@@ -1350,7 +1376,7 @@ export class SolveCommand extends BaseCommand {
 			output: '',
 			error: { code: 'COMMAND_SYNTAX', message }
 		});
-		const read = this.readSolvingDomain(text, variable, parserOptions);
+		const read = this.readSolvingDomain(asked, variable, parserOptions);
 		if (!read.ok) return fail(read.message);
 		const { intervalLatex, intervalText, bounded } = read;
 		// V129 (David, 2026-11-26) : quand la réponse s'écrit en degrés, l'intervalle
