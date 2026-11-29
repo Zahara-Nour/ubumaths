@@ -160,8 +160,11 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                              | Session              | Depuis     | Idées laissées par d'autres sessions |
+| ----------------------------------------------------- | -------------------- | ---------- | ------------------------------------ |
+| f06e45e8 Construire un triangle                       | `idees-6e-distances` | 2026-11-29 |                                      |
+| 5f2c283f Nommer une figure : du triangle à l'hexagone | `idees-6e-distances` | 2026-11-29 |                                      |
+| f521ccf8 Les axes de symétrie des figures usuelles    | `idees-6e-distances` | 2026-11-29 |                                      |
 
 ## Idées en attente
 
