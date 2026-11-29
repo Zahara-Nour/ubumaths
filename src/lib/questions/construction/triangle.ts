@@ -113,6 +113,12 @@ export const wrongRuledLengthFeedback = (
 	expected: { length: number; unit: LengthUnit }
 ) =>
 	`Ton côté [${p}${c}] mesure ${formatLength(measured, expected.unit)} au lieu de ${formatLength(expected.length, expected.unit)}.`;
+/**
+ * Hypoténuse donnée (outil n° 96, décision de David du 2026-11-29) : le compas (ou
+ * le Report) piqué au sommet de l'angle droit, l'élève confond [VC] et [WC]
+ */
+export const compassAtRightVertexFeedback = (v: string, w: string, c: string, given: string) =>
+	`Ton compas est piqué en ${v} : c’est [${w}${c}] qui mesure ${given}, pique-le en ${w}.`;
 export const severalTrianglesFeedback = (a: string, b: string, c: string) =>
 	`Trace un seul triangle ${a}${b}${c}.`;
 const squaresText = (n: number) => `${n} carreau${n > 1 ? 'x' : ''}`;
@@ -825,10 +831,20 @@ function judgeHypotenuse(
 		const trait = traitOf(o);
 		return trait && distanceToTrait(v, trait) <= tolerance(v, w) ? [trait] : [];
 	});
-	const reports = constructedCircles(objects, construction).filter(
+	const circlesBuilt = constructedCircles(objects, construction);
+	const reports = circlesBuilt.filter(
 		(t) => t.kind === 'circle' && near(t.center, w, tolerance(w))
 	);
+	const reportsAtV = circlesBuilt.filter(
+		(t) => t.kind === 'circle' && near(t.center, v, tolerance(v))
+	);
 	const vertexName = hypotenuse.side[0];
+	const given = ruled
+		? formatLength(ruled.length, ruled.unit)
+		: 'source' in hypotenuse
+			? hypotenuse.source.join('')
+			: '';
+	const atRightVertex = compassAtRightVertexFeedback(right.vertex, vertexName, nameC, given);
 	const verdictOf = (c: Position): { rank: number; feedback: string | null } => {
 		const eps = tolerance(v, w, c);
 		const carriers = lines.filter((t) => distanceToTrait(c, t) <= eps);
@@ -849,7 +865,17 @@ function judgeHypotenuse(
 				const through = near(center, w, tolerance(w)) && Math.abs(distance(w, c) - radius) <= close;
 				return through ? [{ i, circle: o }] : [];
 			});
-			if (circles.length === 0) return { rank: 2, feedback: vertexEyeballedFeedback(nameC) };
+			if (circles.length === 0) {
+				// Un compas piqué en V qui passe par C : l'élève a confondu [VC] et [WC]
+				const atV = objects.some((o) => {
+					if (o.kind !== 'cercle') return false;
+					const center = { x: o.cx, y: o.cy };
+					const radius = distance(center, { x: o.x, y: o.y });
+					const close = tolerance(center, c, { x: o.x, y: o.y });
+					return near(center, v, tolerance(v)) && Math.abs(distance(v, c) - radius) <= close;
+				});
+				return { rank: 2, feedback: atV ? atRightVertex : vertexEyeballedFeedback(nameC) };
+			}
 			const mms = circles.flatMap(({ i, circle }) => {
 				const rulers = objects.slice(0, i).filter((o): o is DrawnRegle => o.kind === 'regle');
 				const mm = compassGraduationOf(circle, rulers, rulerLength);
@@ -870,7 +896,13 @@ function judgeHypotenuse(
 		const crossed = carriers.some((t) =>
 			reports.some((k) => intersectTraits(t, k).some((q) => near(q, c, tolerance(q, c))))
 		);
-		if (!crossed) return { rank: 2, feedback: vertexEyeballedFeedback(nameC) };
+		if (!crossed) {
+			// Un Report centré en V qui croise la perpendiculaire en C : [VC] et [WC] confondus
+			const atV = carriers.some((t) =>
+				reportsAtV.some((k) => intersectTraits(t, k).some((q) => near(q, c, tolerance(q, c))))
+			);
+			return { rank: 2, feedback: atV ? atRightVertex : vertexEyeballedFeedback(nameC) };
+		}
 		if (Math.abs(distance(w, c) - expected) > eps) {
 			return { rank: 3, feedback: wrongLengthFeedback(vertexName, nameC) };
 		}
