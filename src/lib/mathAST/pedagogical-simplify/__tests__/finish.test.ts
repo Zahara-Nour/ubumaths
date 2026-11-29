@@ -30,7 +30,7 @@ describe('finir sous condition ce que tidy a gardé', () => {
 		expect(rules.slice(-4)).toEqual([
 			'expand-remove-parentheses',
 			'tidy-collect-like-terms',
-			'ln-quotient',
+			'ln-quotient-combine',
 			'tidy-terms'
 		]);
 	});

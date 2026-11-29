@@ -307,6 +307,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['ln-pow', 'identites-log-exp'],
 	['ln-product', 'identites-log-exp'],
 	['ln-quotient', 'identites-log-exp'],
+	['ln-quotient-combine', 'identites-log-exp'],
 	// normalize-side log/exp steps
 	['exp-ln-inverse', 'identites-log-exp'],
 	['ln-exp-inverse', 'identites-log-exp'],

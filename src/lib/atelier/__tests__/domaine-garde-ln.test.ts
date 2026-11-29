@@ -108,3 +108,38 @@ describe('V80 : .factoriser ln(xy) − ln(xy)', () => {
 		expect(new Set(lines).size).toBe(lines.length);
 	});
 });
+
+/** Le départ et l'arrivée d'une étape rendue (`\textcolor{blue}{…} & \\ = …`). */
+function endsOf(expressionLatex: string | undefined): { from: string; to: string } {
+	const [from, to] = (expressionLatex ?? '').split('\\\\');
+	return { from: flat(from), to: flat(to) };
+}
+
+// Revue Opus du 2026-11-29 : deux règles d'une même passe partageaient la
+// même image de départ
+describe('jamais deux étapes qui partent de la même expression ou rendent la même', () => {
+	it.each(['.factoriser \\ln(2x)-\\ln(2x)', '.simplifier \\ln(xy^3)-\\ln(y^3)'])('%s', (input) => {
+		const steps = alternativeOf(input)?.steps ?? [];
+		expect(steps.length).toBeGreaterThan(0);
+		const ends = steps.map((step) => endsOf(step.expressionLatex));
+		expect(new Set(ends.map((e) => e.from)).size).toBe(ends.length);
+		expect(new Set(ends.map((e) => e.to)).size).toBe(ends.length);
+	});
+});
+
+describe('revue Opus : rendu et écriture tapée', () => {
+	it('L62 : ln-product n’écrit pas ln((x + y))', () => {
+		const steps = alternativeOf('.simplifier \\ln((x+y)z)')?.steps ?? [];
+		expect(steps.length).toBeGreaterThan(0);
+		for (const step of steps) {
+			// L'arrivée : le départ est l'écriture tapée, `ln((x+y)z)`
+			expect(endsOf(step.expressionLatex).to).not.toContain('\\ln\\left(\\left(');
+		}
+	});
+
+	it('la ligne ramenée à la saisie garde l’ordre tapé', () => {
+		expect(flat(latexOf('.simplifier \\ln(6y)-\\ln(2y)+\\frac{x}{x}'))).toBe(
+			flat('\\ln\\left( 6 y \\right) - \\ln\\left( 2 y \\right) + \\dfrac{x}{x}')
+		);
+	});
+});

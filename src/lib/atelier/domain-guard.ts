@@ -30,7 +30,6 @@ import {
 	guardedKeepingDomain,
 	literalKeepingDomain,
 	tidyUnderCondition,
-	underCondition,
 	type KeptWithCondition,
 	type UnderCondition
 } from '#lib/mathAST/pedagogical-simplify/under-condition.ts';
@@ -108,19 +107,6 @@ function guardedOf(kept: KeptWithCondition): Guarded {
 		shown: kept.shown,
 		...(kept.under !== undefined && { alternative: alternativeOf(kept.under) })
 	};
-}
-
-/**
- * Le bouton d'une simplification qui change le domaine : la réponse, puis sa
- * condition, `1\text{,}\quad\text{pour } x \neq 0`.
- */
-export function domainAlternative(
-	answer: MathNode,
-	conditions: readonly TidyCondition[],
-	steps?: ButtonSteps,
-	narrows = false
-): DomainAlternative {
-	return alternativeOf(underCondition(answer, conditions, narrows), steps);
 }
 
 /**

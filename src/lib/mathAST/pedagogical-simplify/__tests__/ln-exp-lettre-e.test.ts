@@ -87,3 +87,18 @@ describe('une réciproque se lit avant son intérieur', () => {
 		expect(r.steps.map((step) => step.rule)).toEqual(['exp-ln']);
 	});
 });
+
+// Revue Opus du 2026-11-29 : deux règles d'une même passe partageaient l'image
+// du passage (`ln-product` puis `ln-pow` partaient de la même expression)
+describe('chaque étape d’une passe a son image', () => {
+	it.each(['\\ln(xy^3)-\\ln(y^3)', '\\ln(2x)-\\ln(2x)'])('%s', (input) => {
+		const r = generatePedagogicalSimplifySteps(parseLatex(input), {
+			intent: 'auto',
+			schoolLevel: 'lycee'
+		});
+		const before = r.steps.map((step) => toLatex(step.globalBefore ?? step.before));
+		const after = r.steps.map((step) => toLatex(step.globalAfter ?? step.after));
+		expect(new Set(before).size).toBe(before.length);
+		expect(new Set(after).size).toBe(after.length);
+	});
+});

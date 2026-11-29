@@ -20,7 +20,7 @@
 import { P } from '../builder';
 import { createRule } from '../rule';
 import { isMathNodeBinding, type MatchBindings, type Rule } from '../types';
-import { euler, superscript } from '../../factory';
+import { add, euler, func, multiply, subtract, superscript } from '../../factory';
 import { extractRational, numericNode } from '../../common/numeric';
 import type { MathNode } from '../../types';
 import { getVariables } from '../../eval/substitute';
@@ -130,24 +130,37 @@ const lnE = createRule(P.func('ln', [P.lit(euler())]), P.num(1), {
 // Logarithm Properties
 // =============================================================================
 
+/**
+ * `ln` de la liaison `name`, sans ses parenthèses de groupement : `ln((x+y)z)`
+ * donnait `ln((x+y)) + ln(z)`, écrit `\ln\left(\left(x+y\right)\right)`
+ * (revue Opus du 2026-11-29) ; l'argument de ln a déjà ses parenthèses.
+ */
+function lnOf(bindings: MatchBindings, name: string): MathNode {
+	let arg = bindings.get(name) as MathNode;
+	while (arg.type === 'delimiter' && (arg.semantic === undefined || arg.semantic === 'grouping')) {
+		arg = arg.content;
+	}
+	return func('ln', [arg]);
+}
+
 /** ln(x^n) = n * ln(x) */
 const lnPow = createRule(
 	P.func('ln', [P.pow(P._('x'), P._('n'))]),
-	P.mul(P._('n'), P.func('ln', [P._('x')])),
+	(bindings) => multiply(bindings.get('n') as MathNode, lnOf(bindings, 'x'), 'implicit'),
 	{ name: 'ln-pow' }
 );
 
 /** ln(x * y) = ln(x) + ln(y) */
 const lnProduct = createRule(
 	P.func('ln', [P.mul(P._('x'), P._('y'))]),
-	P.add(P.func('ln', [P._('x')]), P.func('ln', [P._('y')])),
+	(bindings) => add(lnOf(bindings, 'x'), lnOf(bindings, 'y')),
 	{ name: 'ln-product' }
 );
 
 /** ln(x / y) = ln(x) - ln(y) */
 const lnQuotient = createRule(
 	P.func('ln', [P.div(P._('x'), P._('y'))]),
-	P.sub(P.func('ln', [P._('x')]), P.func('ln', [P._('y')])),
+	(bindings) => subtract(lnOf(bindings, 'x'), lnOf(bindings, 'y')),
 	{ name: 'ln-quotient' }
 );
 

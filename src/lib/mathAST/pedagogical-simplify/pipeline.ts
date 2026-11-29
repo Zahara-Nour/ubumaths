@@ -34,7 +34,7 @@
 
 import type { MathNode } from '../types';
 import type { Rule } from '../pattern/types';
-import { applyRule, applyRulesDeepOnceTracked } from '../pattern/rule';
+import { applyRule, applyRulesDeepOnceLimited, applyRulesDeepOnceTracked } from '../pattern/rule';
 import { nodesEqual } from '../pattern/match';
 import { canonicalForm } from '../normal';
 import { segmentLengthOracle } from '../assumptions';
@@ -241,17 +241,38 @@ type StepFactory = ReturnType<typeof createStepFactory>;
  * (`sin(π/6) + cos(π/3)` : « On utilise des valeurs remarquables : … et … »,
  * phase 0 de valeurs-remarquables). Les paires sont dans `bindings`
  * (`before0`, `after0`, `before1`…), que lit le titre (`descriptions-fr.ts`).
+ *
+ * Hors valeurs remarquables, une étape par suite de réécritures d'une même
+ * règle (`ln(2x) − ln(2x)` : les deux `ln-product` en une), chacune avec son
+ * image : elle part de l'arbre laissé par la précédente (`snapshot`, l'arbre
+ * après n réécritures du passage). Partager l'image du passage montrait deux
+ * étapes qui partaient de la même expression (revue Opus du 2026-11-29 :
+ * `ln(xy³) − ln(y³)`, `ln-product` puis `ln-pow`).
  */
 function withValuesTogether(
 	ruleSteps: readonly { ruleName: string; before: MathNode; after: MathNode }[],
 	globalBefore: MathNode,
 	globalAfter: MathNode,
-	makeStep: StepFactory
+	makeStep: StepFactory,
+	snapshot: (fired: number) => MathNode
 ): PedagogicalSimplifyStep[] {
 	const values = ruleSteps.filter((rs) => TRIG_VALUE_RULE_NAMES.has(rs.ruleName));
 	const steps: PedagogicalSimplifyStep[] = [];
+	if (values.length < 2) {
+		let from = globalBefore;
+		for (let start = 0; start < ruleSteps.length;) {
+			let end = start + 1;
+			while (end < ruleSteps.length && ruleSteps[end].ruleName === ruleSteps[start].ruleName) end++;
+			const to = end === ruleSteps.length ? globalAfter : snapshot(end);
+			const rs = ruleSteps[start];
+			steps.push(makeStep(rs.ruleName, rs.before, rs.after, from, to));
+			from = to;
+			start = end;
+		}
+		return steps;
+	}
 	for (const rs of ruleSteps) {
-		if (values.length < 2 || !TRIG_VALUE_RULE_NAMES.has(rs.ruleName)) {
+		if (!TRIG_VALUE_RULE_NAMES.has(rs.ruleName)) {
 			steps.push(makeStep(rs.ruleName, rs.before, rs.after, globalBefore, globalAfter));
 			continue;
 		}
@@ -283,12 +304,14 @@ const OUTER_FIRST_RULE_NAMES: ReadonlySet<string> = new Set(['exp-ln', 'exp-ln-i
  */
 function applyOuterFirst(
 	rules: readonly Rule[],
-	node: MathNode
+	node: MathNode,
+	limit = Infinity
 ): { result: MathNode; steps: { ruleName: string; before: MathNode; after: MathNode }[] } {
 	const outer = rules.filter((rule) => OUTER_FIRST_RULE_NAMES.has(rule.name));
 	const steps: { ruleName: string; before: MathNode; after: MathNode }[] = [];
 	if (outer.length === 0) return { result: node, steps };
 	const result = mapNodeTopDown(node, (n) => {
+		if (steps.length >= limit) return n;
 		for (const rule of outer) {
 			const transformed = applyRule(rule, n);
 			if (transformed !== null) {
@@ -331,20 +354,20 @@ function runPatternLoop(
 		const before = current;
 		// Les réciproques d'abord, de haut en bas ; sinon le passage remontant
 		const outer = applyOuterFirst(rules, current);
-		const { result: after, steps: ruleSteps } =
-			outer.steps.length > 0 ? outer : applyRulesDeepOnceTracked(rules, current);
+		const outerFirst = outer.steps.length > 0;
+		const { result: after, steps: ruleSteps } = outerFirst
+			? outer
+			: applyRulesDeepOnceTracked(rules, current);
+		// L'arbre après n réécritures du passage : l'image de chaque étape
+		const snapshot = (fired: number) =>
+			outerFirst
+				? applyOuterFirst(rules, current, fired).result
+				: applyRulesDeepOnceLimited(rules, current, fired);
 
-		// Each rule firing in this iteration produces one step. We snapshot
-		// `before` (current at iter start) and `after` (whole tree after
-		// applying ALL rules in the deep pass) for the global context;
-		// the per-rule before/after are the local sub-tree changes.
-		// V1 limitation: when several rules fire in the same deep pass on
-		// disjoint sub-trees, all emitted steps share the same iteration
-		// `globalBefore`/`globalAfter` snapshot — the renderer cannot show
-		// "the tree as it stood after the first rule but before the second"
-		// because the engine collapses them into one iteration. Acceptable
-		// for V1 ; revisit when the renderer needs intermediate snapshots.
-		steps.push(...withValuesTogether(ruleSteps, before, after, makeStep));
+		// Une étape par suite de réécritures d'une même règle, chacune avec
+		// l'image de l'arbre entre deux règles du passage (`snapshot`, revue Opus
+		// du 2026-11-29) : `globalBefore` / `globalAfter` ne sont plus partagés.
+		steps.push(...withValuesTogether(ruleSteps, before, after, makeStep, snapshot));
 
 		if (nodesEqual(after, before)) break;
 		current = after;

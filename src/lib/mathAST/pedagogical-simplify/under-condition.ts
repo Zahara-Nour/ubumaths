@@ -18,15 +18,13 @@ import {
 	domainChange,
 	domainChanges,
 	plainConditions,
-	TidyStepRecorder,
 	tidyWithConditions,
 	type DomainChangeDetail,
 	type TidyCondition,
 	type TidyOptions
 } from '../tidy';
 import { add } from '../factory';
-import { createStepFactory } from './pipeline';
-import { finishedUnderCondition } from './finish';
+import { finishedUnderCondition, tidiedWithConditions } from './finish';
 import { toLatex } from '../latex-generator';
 import { computeCost } from '../simplify/cost';
 import { simplify } from '../simplify/simplify';
@@ -170,14 +168,8 @@ function candidate(input: MathNode, calc: PedagogicalSimplifyResult): Candidate 
  * condition (`ln(xy) − ln(xy) → 0`, pour xy > 0) ; `undefined` sans condition.
  */
 function tidiedUnderCondition(input: MathNode): PedagogicalSimplifyResult | undefined {
-	const makeStep = createStepFactory();
-	const recorder = new TidyStepRecorder();
-	const direct = tidyWithConditions(input, { recorder });
-	if (direct.conditions.length === 0) return undefined;
-	const steps = recorder
-		.getSteps()
-		.map((step) => makeStep(step.rule, step.before, step.after, step.before, step.after));
-	return { result: direct.result, steps };
+	const direct = tidiedWithConditions(input);
+	return direct.changesDomain ? { result: direct.result, steps: direct.steps } : undefined;
 }
 
 /**

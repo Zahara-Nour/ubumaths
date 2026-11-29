@@ -42,7 +42,7 @@ const lnNumbersQuotient = createRule(
 	(bindings) =>
 		func('ln', [divide(bindings.get('a') as MathNode, bindings.get('b') as MathNode, 'fraction')]),
 	{
-		name: 'ln-quotient',
+		name: 'ln-quotient-combine',
 		condition: (bindings) => {
 			const a = positiveInteger(bindings, 'a');
 			const b = positiveInteger(bindings, 'b');
@@ -88,17 +88,21 @@ function withoutParenthesesAfterMinus(node: MathNode): MathNode {
 	);
 }
 
-/** `tidy` qui simplifie aussi ce qui change le domaine, ses gestes en étapes. */
-function tidiedWithConditions(
+/**
+ * `tidy` qui simplifie aussi ce qui change le domaine (`tidyWithConditions`),
+ * ses gestes en étapes ; `changesDomain` : il a posé une condition. Lu aussi
+ * par `under-condition.ts` sur l'expression tapée.
+ */
+export function tidiedWithConditions(
 	node: MathNode,
-	makeStep: ReturnType<typeof createStepFactory>
+	makeStep: ReturnType<typeof createStepFactory> = createStepFactory()
 ): { result: MathNode; steps: PedagogicalSimplifyStep[]; changesDomain: boolean } {
 	const recorder = new TidyStepRecorder();
 	const { result, conditions } = tidyWithConditions(node, { recorder });
 	const steps = recorder
 		.getSteps()
 		.map((step) => makeStep(step.rule, step.before, step.after, step.before, step.after));
-	return { result: withValueInRegister(result, node), steps, changesDomain: conditions.length > 0 };
+	return { result, steps, changesDomain: conditions.length > 0 };
 }
 
 /**
@@ -116,7 +120,7 @@ export function finishedUnderCondition(full: PedagogicalSimplifyResult): Pedagog
 	const direct = tidiedWithConditions(start, makeStep);
 	if (direct.changesDomain) {
 		finishing = direct.steps;
-		end = direct.result;
+		end = withValueInRegister(direct.result, start);
 	} else {
 		// `ln 6 + ln x − (ln x + ln 2)` : les parenthèses que `ln-product` a laissées
 		const opened = withoutParenthesesAfterMinus(start);
@@ -129,7 +133,7 @@ export function finishedUnderCondition(full: PedagogicalSimplifyResult): Pedagog
 			description: 'On enlève les parenthèses précédées d’un −'
 		};
 		finishing = [opening, ...tidied.steps];
-		end = tidied.result;
+		end = withValueInRegister(tidied.result, start);
 	}
 
 	// `ln 6 − ln 2 = ln(6/2)`, puis le quotient calculé
