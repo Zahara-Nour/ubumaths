@@ -578,6 +578,24 @@ def decrit_genre(l):
 COURT = {'v': 'un axe, vertical', 'h': 'un axe, horizontal', 'vh': 'deux axes, un vertical et un horizontal'}
 
 
+# messages des erreurs prévues de (3), selon le nombre d'axes z (résolus comme le corrigé)
+MSG_PLUS = ('Tu as compté un axe de trop : plie la figure le long de chaque droite que tu as trouvée, '
+            'les deux moitiés doivent se superposer exactement.')
+MOINS = [
+    'Cette figure n\'a aucun axe : pliée à la verticale, à l\'horizontale ou en biais, ses deux '
+    'moitiés ne se superposent pas. Revenir en place après un demi-tour, ce n\'est pas un pliage.',
+    'Tu n\'as pas vu son axe : essaie de plier la figure à la verticale, puis à l\'horizontale.',
+    'Tu as oublié un axe : essaie de plier la figure à la verticale, puis à l\'horizontale.']
+DEUX = [
+    'Cette figure n\'a aucun axe : plie-la le long de chaque droite que tu as comptée, ses deux '
+    'moitiés ne se superposent jamais exactement.',
+    'Tu as compté trop de droites : plie la figure le long de chacune, seules celles qui '
+    'superposent exactement les deux moitiés sont des axes.',
+    'Tu as compté les diagonales : pliée en biais, la figure ne se superpose pas, ce ne sont pas '
+    'des axes. Plie pour vérifier.']
+MSG_MOINS, MSG_DEUX = selon('z', MOINS), selon('z', DEUX)
+
+
 # (3) une lettre ou un chiffre dessiné : combien d'axes ?
 F3_A = variation(
     'Combien d\'axes de symétrie a ' + selon('l', [('ce chiffre' if x[0].isdigit() else 'cette lettre')
@@ -585,15 +603,16 @@ F3_A = variation(
     + figure_lettre('l', LETTRES) + '\n\nNombre d\'axes : $?$',
     [var('l', f'0..{len(LETTRES) - 1}'),
      var('z', 'eval:' + sel('l', [str(nombre_axes(x[1])) for x in LETTRES])),
-     var('zm', 'eval:z-1'), var('zp', 'eval:z+1'), var('zd', 'eval:z+2')],
+     # erreurs prévues selon le nombre d'axes z : jamais de « −1 », trois réponses distinctes
+     #   z = 0 : 1 (un axe vu à tort), 2 (le demi-tour de N, S, Z pris pour deux axes), 3
+     #   z = 1 : 2 (un axe de trop), 0 (l'axe pas vu), 3
+     #   z = 2 : 3 (un axe de trop), 1 (un axe oublié), 4 (les diagonales comptées)
+     var('zp', 'eval:z+1'), var('zm', 'eval:' + sel('z', ['2', '0', '1'])),
+     var('zd', 'eval:' + sel('z', ['3', '3', '4']))],
     [case('{{z}}', [
-        erreur('{{zm}}', 'Tu as oublié un axe : essaie de plier la figure à la verticale, puis à '
-               'l\'horizontale.', 'Un axe oublié'),
-        erreur('{{zp}}', 'Tu as compté un axe de trop : plie la figure le long de chaque droite que tu '
-               'as trouvée, les deux moitiés doivent se superposer exactement.', 'Un axe de trop'),
-        erreur('{{zd}}', 'Tu as compté des droites qui ne sont pas des axes : une figure qui revient en '
-               'place après un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier.',
-               'Demi-tour ou diagonales pris pour des axes'),
+        erreur('{{zp}}', MSG_PLUS, 'Un axe de trop'),
+        erreur('{{zm}}', MSG_MOINS, 'Un axe oublié, ou le demi-tour pris pour des axes'),
+        erreur('{{zd}}', MSG_DEUX, 'Diagonales ou droites en trop comptées'),
     ])],
     ['Une droite est un axe de symétrie quand, en pliant la figure le long de cette droite, les deux '
      'moitiés se superposent exactement.',
@@ -605,24 +624,22 @@ F3_A = variation(
     'superposent-elles exactement ?',
 )
 I_LETTRE = {x[0]: k for k, x in enumerate(LETTRES)}
-MSG_MOINS = ('Tu as oublié un axe : essaie de plier la figure à la verticale, puis à '
-             'l\'horizontale.')
-MSG_PLUS = ('Tu as compté un axe de trop : plie la figure le long de chaque droite que tu as trouvée, '
-            'les deux moitiés doivent se superposer exactement.')
-MSG_DEUX = ('Tu as compté des droites qui ne sont pas des axes : une figure qui revient en place après '
-            'un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier.')
 SPECS_F3_A = [
     spec('A : 1', 3, {'l': str(I_LETTRE['A'])}, 'correct', ['1']),
+    spec('Erreur : A, 2 (un axe de trop)', 3, {'l': str(I_LETTRE['A'])}, 'incorrect', ['2'], MSG_PLUS),
     spec('K : 1 (horizontal)', 3, {'l': str(I_LETTRE['K'])}, 'correct', ['1']),
+    spec('Erreur : K, 0 (l\'axe horizontal pas vu)', 3, {'l': str(I_LETTRE['K'])}, 'incorrect', ['0'],
+         MOINS[1]),
     spec('H : 2', 3, {'l': str(I_LETTRE['H'])}, 'correct', ['2']),
-    spec('Erreur : H, 1 (le second axe oublié)', 3, {'l': str(I_LETTRE['H'])}, 'incorrect', ['1'], MSG_MOINS),
+    spec('Erreur : H, 1 (le second axe oublié)', 3, {'l': str(I_LETTRE['H'])}, 'incorrect', ['1'], MOINS[2]),
     spec('N : 0', 3, {'l': str(I_LETTRE['N'])}, 'correct', ['0']),
     spec('Erreur : N, 2 (le demi-tour pris pour des axes)', 3, {'l': str(I_LETTRE['N'])}, 'incorrect', ['2'],
-         MSG_DEUX),
-    spec('Erreur : S, 1', 3, {'l': str(I_LETTRE['S'])}, 'incorrect', ['1'], MSG_PLUS),
+         MOINS[0]),
+    spec('Erreur : S, 1 (un axe vu à tort)', 3, {'l': str(I_LETTRE['S'])}, 'incorrect', ['1'], MSG_PLUS),
+    spec('Erreur : F, 3', 3, {'l': str(I_LETTRE['F'])}, 'incorrect', ['3'], DEUX[0]),
     spec('X : 2', 3, {'l': str(I_LETTRE['X'])}, 'correct', ['2']),
     spec('Erreur : X, 4 (les diagonales prises pour des axes)', 3, {'l': str(I_LETTRE['X'])}, 'incorrect',
-         ['4'], MSG_DEUX),
+         ['4'], DEUX[2]),
     spec('8 : 2', 3, {'l': str(I_LETTRE['8'])}, 'correct', ['2']),
 ]
 

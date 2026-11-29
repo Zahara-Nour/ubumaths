@@ -92,16 +92,16 @@
 					"expression": "eval:(1)*(1-min(abs(l-0),1))+(1)*(1-min(abs(l-1),1))+(1)*(1-min(abs(l-2),1))+(1)*(1-min(abs(l-3),1))+(1)*(1-min(abs(l-4),1))+(1)*(1-min(abs(l-5),1))+(1)*(1-min(abs(l-6),1))+(1)*(1-min(abs(l-7),1))+(1)*(1-min(abs(l-8),1))+(1)*(1-min(abs(l-9),1))+(1)*(1-min(abs(l-10),1))+(1)*(1-min(abs(l-11),1))+(2)*(1-min(abs(l-12),1))+(2)*(1-min(abs(l-13),1))+(2)*(1-min(abs(l-14),1))+(2)*(1-min(abs(l-15),1))+(0)*(1-min(abs(l-16),1))+(0)*(1-min(abs(l-17),1))+(0)*(1-min(abs(l-18),1))+(0)*(1-min(abs(l-19),1))+(0)*(1-min(abs(l-20),1))+(0)*(1-min(abs(l-21),1))+(0)*(1-min(abs(l-22),1))"
 				},
 				{
-					"name": "zm",
-					"expression": "eval:z-1"
-				},
-				{
 					"name": "zp",
 					"expression": "eval:z+1"
 				},
 				{
+					"name": "zm",
+					"expression": "eval:(2)*(1-min(abs(z-0),1))+(0)*(1-min(abs(z-1),1))+(1)*(1-min(abs(z-2),1))"
+				},
+				{
 					"name": "zd",
-					"expression": "eval:z+2"
+					"expression": "eval:(3)*(1-min(abs(z-0),1))+(3)*(1-min(abs(z-1),1))+(4)*(1-min(abs(z-2),1))"
 				}
 			],
 			"blanks": [
@@ -109,19 +109,19 @@
 					"expectedAnswer": "{{z}}",
 					"expectedErrors": [
 						{
-							"answer": "{{zm}}",
-							"message": "Tu as oublié un axe : essaie de plier la figure à la verticale, puis à l'horizontale.",
-							"label": "Un axe oublié"
-						},
-						{
 							"answer": "{{zp}}",
 							"message": "Tu as compté un axe de trop : plie la figure le long de chaque droite que tu as trouvée, les deux moitiés doivent se superposer exactement.",
 							"label": "Un axe de trop"
 						},
 						{
+							"answer": "{{zm}}",
+							"message": "{{if:z==0|Cette figure n'a aucun axe : pliée à la verticale, à l'horizontale ou en biais, ses deux moitiés ne se superposent pas. Revenir en place après un demi-tour, ce n'est pas un pliage.|{{if:z==1|Tu n'as pas vu son axe : essaie de plier la figure à la verticale, puis à l'horizontale.|Tu as oublié un axe : essaie de plier la figure à la verticale, puis à l'horizontale.}}}}",
+							"label": "Un axe oublié, ou le demi-tour pris pour des axes"
+						},
+						{
 							"answer": "{{zd}}",
-							"message": "Tu as compté des droites qui ne sont pas des axes : une figure qui revient en place après un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier.",
-							"label": "Demi-tour ou diagonales pris pour des axes"
+							"message": "{{if:z==0|Cette figure n'a aucun axe : plie-la le long de chaque droite que tu as comptée, ses deux moitiés ne se superposent jamais exactement.|{{if:z==1|Tu as compté trop de droites : plie la figure le long de chacune, seules celles qui superposent exactement les deux moitiés sont des axes.|Tu as compté les diagonales : pliée en biais, la figure ne se superpose pas, ce ne sont pas des axes. Plie pour vérifier.}}}}",
+							"label": "Diagonales ou droites en trop comptées"
 						}
 					]
 				}
@@ -294,6 +294,18 @@
 			"answers": ["1"]
 		},
 		{
+			"description": "Erreur : A, 2 (un axe de trop)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un axe de trop : plie la figure le long de chaque droite que tu as trouvée, les deux moitiés doivent se superposer exactement."
+			},
+			"answers": ["2"]
+		},
+		{
 			"description": "K : 1 (horizontal)",
 			"variationIndex": 3,
 			"variables": {
@@ -303,6 +315,18 @@
 				"status": "correct"
 			},
 			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : K, 0 (l'axe horizontal pas vu)",
+			"variationIndex": 3,
+			"variables": {
+				"l": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas vu son axe : essaie de plier la figure à la verticale, puis à l'horizontale."
+			},
+			"answers": ["0"]
 		},
 		{
 			"description": "H : 2",
@@ -346,12 +370,12 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté des droites qui ne sont pas des axes : une figure qui revient en place après un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier."
+				"expectedErrorMessage": "Cette figure n'a aucun axe : pliée à la verticale, à l'horizontale ou en biais, ses deux moitiés ne se superposent pas. Revenir en place après un demi-tour, ce n'est pas un pliage."
 			},
 			"answers": ["2"]
 		},
 		{
-			"description": "Erreur : S, 1",
+			"description": "Erreur : S, 1 (un axe vu à tort)",
 			"variationIndex": 3,
 			"variables": {
 				"l": "21"
@@ -361,6 +385,18 @@
 				"expectedErrorMessage": "Tu as compté un axe de trop : plie la figure le long de chaque droite que tu as trouvée, les deux moitiés doivent se superposer exactement."
 			},
 			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : F, 3",
+			"variationIndex": 3,
+			"variables": {
+				"l": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette figure n'a aucun axe : plie-la le long de chaque droite que tu as comptée, ses deux moitiés ne se superposent jamais exactement."
+			},
+			"answers": ["3"]
 		},
 		{
 			"description": "X : 2",
@@ -381,7 +417,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as compté des droites qui ne sont pas des axes : une figure qui revient en place après un demi-tour, ou des traits en biais, ne font pas un axe. Plie pour vérifier."
+				"expectedErrorMessage": "Tu as compté les diagonales : pliée en biais, la figure ne se superpose pas, ce ne sont pas des axes. Plie pour vérifier."
 			},
 			"answers": ["4"]
 		},
