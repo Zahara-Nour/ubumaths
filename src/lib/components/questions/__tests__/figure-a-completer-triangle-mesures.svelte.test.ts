@@ -112,6 +112,22 @@ describe('case « figure » : triangle puis mesures', () => {
 			.toContain('Au degré près : tape un nombre entier.');
 	});
 
+	it('la virgule tient pendant la frappe (« 3, », « 3,0 ») et après avoir effacé la décimale', async () => {
+		const container = await rendered();
+		const length = input(container, 'Longueur du segment [MC], en cm');
+		type(length, '3,');
+		await new Promise((resolve) => setTimeout(resolve, 50));
+		expect(length.value).toBe('3,');
+		type(length, '3,4');
+		await expect.poll(() => length.value).toBe('3,4');
+		type(length, '3,');
+		await new Promise((resolve) => setTimeout(resolve, 50));
+		expect(length.value).toBe('3,');
+		type(length, '3,0');
+		await new Promise((resolve) => setTimeout(resolve, 50));
+		expect(length.value).toBe('3,0');
+	});
+
 	it('mesures tapées sans triangle : le message du triangle, et sa correction', async () => {
 		const container = await rendered();
 		type(input(container, 'Longueur du segment [MC], en cm'), '3,4');

@@ -232,6 +232,8 @@
 	);
 	/** Les mesures tapées, une par case (null : case vide) */
 	let typedMeasures = $derived(measured?.measures ?? []);
+	/** Outil n° 97 : le texte tapé dans chaque case de mesure, virgule comprise */
+	let measureTexts = $state<Record<number, string>>({});
 	let typedMeasure = $derived(typedMeasures[0] ?? null);
 	/**
 	 * Outil n° 97 : la règle graduée ne sert qu'à mesurer (le triangle ne s'en sert pas) :
@@ -545,14 +547,26 @@
 			text = raw.split(/[,.]/)[0].replace(/\D/g, '').slice(0, 3);
 		}
 		event.currentTarget.value = text;
-		const value = text.replace(',', '.');
+		measureTexts[index] = text;
 		const next = [...typedMeasures];
-		next[index] = /\d/.test(value) ? Number(value.replace(/\.$/, '')) : null;
+		next[index] = measureOfText(text);
 		answer?.onChange(serializeMeasuredAnswers(objects, next));
 	}
 
-	/** Une mesure dans sa case : à la française (3,4) ; vide si rien de tapé */
-	function shownMeasure(value: number | null | undefined): string {
+	/** Le nombre d'un texte de case (« 3,4 », « 3, ») ; null si aucun chiffre */
+	function measureOfText(text: string): number | null {
+		const value = text.replace(',', '.').replace(/\.$/, '');
+		return /\d/.test(value) ? Number(value) : null;
+	}
+
+	/**
+	 * Une mesure dans sa case : le texte tapé tant qu'il dit le nombre de la réponse
+	 * (« 3, » ou « 3,0 » gardent leur virgule), sinon le nombre à la française (3,4)
+	 */
+	function shownMeasure(index: number): string {
+		const value = typedMeasures[index];
+		const text = measureTexts[index];
+		if (text !== undefined && measureOfText(text) === (value ?? null)) return text;
 		return value === null || value === undefined ? '' : String(value).replace('.', ',');
 	}
 
@@ -2129,7 +2143,7 @@
 						maxlength={6}
 						data-testid="mesure-segment"
 						aria-label="Longueur du segment [{name}], en {measure.unit}"
-						value={shownMeasure(typedMeasures[i])}
+						value={shownMeasure(i)}
 						disabled={!interactive}
 						aria-invalid={answer.isCorrect === false || undefined}
 						oninput={(event) => typeTriangleMeasure(event, i, true)}
@@ -2147,7 +2161,7 @@
 						maxlength={3}
 						data-testid="mesure-angle"
 						aria-label="Mesure de l’angle {name}, en degrés"
-						value={shownMeasure(typedMeasures[i])}
+						value={shownMeasure(i)}
 						disabled={!interactive}
 						aria-invalid={answer.isCorrect === false || undefined}
 						oninput={(event) => typeTriangleMeasure(event, i, false)}
