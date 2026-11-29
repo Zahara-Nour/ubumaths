@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 validée._
+_Mis à jour le 2026-11-29, F1 et F2 écrites, migration de contenu générée._
 
-- **État** : phase 0 validée par David (toutes les fiches, sans note) ; ce3c4e11 et b80d1619 réservés ; outils
-  n° 100, 101, 102 ajoutés à `outils-manquants.md` ; 6G41 passé à la session de 5e (« Idées en attente »).
-- **Prochaine action** : dans le worktree remis sur `origin/main`, exporter ce3c4e11 et b80d1619 de prod dans
-  `scripts/questions/idees-6e-espace-publies/`, écrire F1 et F2 à la fin, specs, essai local, migration de contenu.
+- **État** : sur `feat/idees-6e-espace` : ce3c4e11 v4 (F1) et b80d1619 v5 (F2, case texte sans erreurs prévues)
+  écrites, specs vertes ; migration `20261129180111_questions_idees_6e_espace_publies_contenu.sql` et sa fixture.
+- **Prochaine action** : test d'intégration `migrations-contenu-publie` (pile de test prise à 19 h 04), essai
+  en base locale et à l'écran, revue `code-reviewer`, PR, merge, `db:migrate`, puis relecture dans `/dev/modeles`.
 - **En attente de David** : rien.
-- **Pièges en cours** : bloc ` ```cubes ` à un seul angle de vue : piles plus basses devant (F1). Case texte à
-  une seule réponse : F2 sans pavé ni prisme, case « Nom du solide : », sans article.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-espace`, à renommer en `feat/idees-6e-espace` avant le code.
+- **Pièges en cours** : une variable qui vaut un mot seul est lue comme un nom de variable (mettre le mot dans
+  l'attendu). zsh : tableaux indexés à partir de 1.
+- **Worktree / branche** : `../ubumaths-wt-idees-6e-espace`, `feat/idees-6e-espace`.
 
 Page à cocher : https://claude.ai/artifact/PHzjfwrSGn6jn4XgzU5kvY (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -38,3 +38,8 @@ de plus. Question d'accès : personne ne gagne d'accès (variations de modèles 
   ` ```solide `, bloc ` ```cubes ` et juge des cases texte lus dans le code. Page à cocher publiée.
 - 2026-11-29 : David valide la phase 0 (« je valide », aucune note sur la page). Modèles réservés, outils
   100 à 102 notés (le n° 99 venait d'être pris par une autre session), 6G41 rendu à la 5e.
+- 2026-11-29 : F1 écrite sur `feat/idees-6e-espace` (ce3c4e11 v4, 3 erreurs prévues, 15 specs vertes, 1 200
+  tirages). F2 bloquée : le générateur refuse les erreurs prévues sur une case texte ; question posée à David.
+- 2026-11-29 : question F2 : David répond « je te suis » à la question à deux choix → option 1 (ma
+  recommandation) : case texte sans erreurs prévues, outil n° 103. F2 écrite (29 specs vertes, 1 000 tirages),
+  migration de contenu générée pour les deux modèles.

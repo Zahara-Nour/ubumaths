@@ -25,10 +25,9 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Informations chiffrées                        | 2I             | 10        | publiée (2026-11-29)                                       | `idees-2de-information-chiffree` |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
 
-⚠️ **Python de Seconde (rubriques 2I et 2P)** : les points 414, 225, 226, 227 et 231 (écrire du Python sans
-hasard) sont publiés par le chantier `questions-2de-programmes` (5 modèles) ; les points 230, 234 et 392
-(programmes qui tirent au hasard) y sont réservés (lot 2). Ne pas créer de modèle dessus : voir
-`docs/wip/questions-2de-programmes-progress.md`.
+⚠️ **Python de Seconde (rubriques 2I et 2P)** : les 8 points « écrire un programme »
+(414, 225, 226, 227, 231, 230, 234, 392) sont publiés par le chantier `questions-2de-programmes` (clos le
+2026-11-29, 8 modèles). Ne pas refaire : voir `docs/archive/wip/questions-2de-programmes-progress.md`.
 
 ## Première
 
@@ -183,6 +182,8 @@ de contenu appliquée en prod.
 | 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 | ce3c4e11 Compter les cubes d'un assemblage                         | `idees-6e-espace`         | 2026-11-29 |                                      |
 | b80d1619 Nommer un solide, prisme droit compris                    | `idees-6e-espace`         | 2026-11-29 |                                      |
+| e60b68f8 Définition de la bissectrice d'un angle                   | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
+| 03bf0d26 Construire la bissectrice d'un angle                      | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
 
 ## Idées en attente
 
