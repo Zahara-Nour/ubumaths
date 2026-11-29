@@ -2,31 +2,24 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, code commencé (types + parseur, ni testés ni typecheckés)._
+_Mis à jour le 2026-11-29, tout le code écrit et testé, PR pas encore ouverte._
 
-- **État** : phase 0 validée ; commit WIP : `RegionCheck` (`kind: 'colorier'`, `disc` = cercle interne
-  `__disque`, `within?` = sommets du polygone), outil `colorier`, `regionTools`, `readRegion` + `regionError` du
-  parseur · **Prochaine action** : ajouter la couronne au parseur (`sauf disque(O, rayon=2 cm)`, même centre, rayon
-  plus petit ; champ `hole?`), puis le plan ci-dessous · **En attente de David** : Q3 (enclos rectangle ou
-  polygone ?) non tranchée, `polygone(…)` par défaut · **Pièges** : même module que `compas-arcs` →
-  `merge origin/main` avant la PR · **Worktree / branche** : `../ubumaths-wt-outil-colorier-region`,
-  `feat/outil-colorier-region`.
-
-### Plan du code (reste à faire)
-
-1. `answer.ts` : objet `colorier(x;y)` (graine du pot de peinture), compte dans les 20 objets.
-2. `construction/region.ts` : grille de ~0,05 u sur la fenêtre ; cases « bord » = à moins de ~0,06 u d'un trait
-   (`shapes.traits` + cercles de l'élève) ; remplissage 4-voisins depuis chaque graine, parité (retoucher décolore) ;
-   attendu = disque (∖ trou) ∩ polygone ; bande de ~0,15 u ignorée autour des bords attendus. Juge : d'abord
-   `judgeCircles` sur `disc` (et `hole`) avec les objets sans les graines, puis le coloriage ; messages : rien →
-   « Colorie la région demandée. », touche le bord de la fenêtre → « Trace d'abord le bord de la région. »,
-   extérieur seul → « Tu as colorié l'extérieur du disque. », hors du polygone → « … au-delà des côtés de ABCD »,
-   manque → « il en manque une partie ». Auteur : côtés du polygone non tracés, région vide ou qui touche la fenêtre.
-3. `judge.ts` (dispatch + `assertConstructionChecks`), `positions-setup.ts` (cercles attendus de `disc`/`hole`),
-   `drawing.ts` `addTap` (outil `colorier`, sans aimantation), `FigureACompleterView.svelte` (libellé, rendu du
-   masque en rectangles par ligne, correction hachurée).
-4. Tests (parseur, juge, rendu), `check-template-figure`, doc `questions.md` (case figure) + ligne « Nouvelle
-   vérification ».
+- **État** : `merge origin/main` fait (conflits avec `compas-arcs` résolus). Écrits : la couronne (`sauf disque(…)`,
+  `hole`, `REGION_HOLE_NAME`, `regionCircles`), `colorier(x;y)` (`answer.ts`), `construction/region.ts` (grille,
+  zones, `judgeRegion`, `assertRegion`, `coloredRuns`, `regionSolution`), les branchements (`judge.ts`,
+  `positions-setup.ts`, `drawing.ts`, `instruments.ts`, `composite.ts`, `instance-generator.ts`), l'écran
+  (`FigureACompleterView.svelte` : outil Colorier, consigne, zone coloriée, correction hachurée), la doc
+  (`questions.md`, `ubumark.md`). Tests : `construction-region.test.ts` (41), rendu (4), `check-template-figure`
+  (2) verts ; rendu vu par capture (disque juste, couronne dans l'enclos, correction hachurée).
+- **Prochaine action** : corriger les 2 tests de `construction-parser.test.ts` (« outil inconnu », « vérification
+  inconnue » : la liste des outils et des vérifications du message gagne `colorier`), puis `check:incremental`
+  (verrou pris par une autre session à 11 h), `types:cliquet`, revue `code-reviewer` (Opus : correction des
+  réponses), un seul push, PR, `pr:merger`.
+- **En attente de David** : Q3 (enclos rectangle ou polygone ?) jamais tranchée ; `polygone(…)` couvre le
+  rectangle (choix qui ne change rien).
+- **Pièges** : les zones se calculent sur les traits de la FIN (un cercle tracé après coup coupe la zone
+  coloriée) ; le cercle entier doit tenir dans la fenêtre, même dans un enclos.
+- **Worktree / branche** : `../ubumaths-wt-outil-colorier-region`, `feat/outil-colorier-region`.
 
 ## Phase 0 (2026-11-29)
 
@@ -49,3 +42,4 @@ polygone) : sans réponse explicite.
 
 - 2026-11-29 : lot déjà réservé (542f0780ea) ; phase 0 posée, « je te suis ».
 - 2026-11-29 : types et parseur écrits (WIP) ; David demande la couronne aussi.
+- 2026-11-29 : couronne, juge, écran, tests et doc écrits ; reste 2 tests du parseur, la revue et la PR.
