@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR des migrations ouverte._
+_Mis à jour le 2026-11-29, après #3378 et son `db:migrate` (lancé par David)._
 
-- **État** : N1 en brouillon en prod (7c28efae, créé par David). Migrations générées : rangement de N1 (sans point,
-  effectifs et fréquences, niveau 7) et contenu des 7 publiés (+8 variations). Fixtures vertes, rouges sans les
-  migrations. `security-auditor` passé.
-- **Prochaine action** : PR mergée → `db:migrate` depuis `main` (4 conditions ; `migration list --linked` d'abord,
-  stop si une autre migration attend) → vérifier en prod (nœud, statuts, nombres de variations) → relecture.
-- **En attente de David** : relecture dans `/dev/modeles` après la migration.
+- **État** : tout le lot est en prod, vérifié par MCP. N1 (7c28efae) en brouillon, rangé sans point (effectifs et
+  fréquences, niveau 7) ; +8 variations publiées : 7a56029d (indices 2, 3), 6b2b7055 (2), ef92701a (3), 6acde723 (3),
+  4604b429 (3), 593cb70b (2), b73677c8 (3). Garde des niveaux verte.
+- **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, `reviewed_at` après le
+  2026-11-29 15:30), corriger, puis `publier-lot.ts --dir scripts/questions/idees-2de-statistiques-neufs` en
+  simulation ; David le lance avec `--publier`. Puis : rubrique « publiée », réservations levées, journal versé.
+- **En attente de David** : relecture dans `/dev/modeles` (`?titre=Vocabulaire statistique` ; publiés : `?titre=` de
+  chacun des 7, pas de série possible : quatre niveaux, 2de, 3e, 4e, 5e).
 - **Pièges en cours** : messages d'erreurs prévues sous leur forme réécrite (`$360 °$`) ; variable `e` interdite.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-statistiques`, `feat/idees-2de-statistiques-migrations`.
+- **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/QbtQFRcsvbZeNKZ9coZzvC (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -57,3 +59,6 @@ personne ne gagne d'accès (variations ajoutées, un modèle rangé).
 - #3368 mergée (CI verte), worktree retiré.
 - David crée le brouillon N1 en prod (7c28efae). Migrations générées (20261129142450 rangement,
   20261129142453 contenu), fixtures vertes, rouges sans les migrations (vérifié en les retirant).
+- #3378 mergée ; `db:migrate` lancé par David (avec les migrations de `idees-2de-fonctions` et c2-07, en attente
+  avant les nôtres). Vérifié en prod : nœud et niveau de N1, sans point ; nombres de variations et de specs des
+  7 publiés ; tags inchangés. Garde des niveaux : aucun niveau manquant.
