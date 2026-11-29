@@ -74,13 +74,17 @@ publiés jusqu'au 2026-11-06, puis du 2026-11-06 au 2026-11-29 `questions-2de-de
     modèles de 1re spé réemployés, sans modèle neuf : `d4db2207` (médianes, 2-309) et `64f54fc1` (équidistance,
     2-323), `grades = ['1_SPE', '2']`. 2-307 et 2-310 déplacés sous Figures planes (triangles ; médiatrice et
     bissectrice) ; 307 par la preuve vectorielle (hauteurs d'un triangle = médiatrices du triangle des milieux).
-- **15 points sans modèle** :
+- **8 programmes Python à écrire** (414, 225, 226, 227, 231, 230, 234, 392) : tranchés en octobre « aux
+  exercices Python », qui ne les couvraient pas ; modèles de questions avec la case « programme Python » (#3318),
+  chantier `questions-2de-programmes` (2026-11-29, journal `docs/archive/wip/questions-2de-programmes-progress.md`,
+  scripts `docs/archive/wip/questions-2de-programmes/`). Un modèle par point, 3 variations, début de fonction
+  fourni, boucle exigée pour 226-227. Hasard (230, 234, 392) : la ligne qui tire au hasard est donnée, et la case
+  refixe la graine 0 avant chaque appel, de l'élève comme de la solution (#3390) ; les essais font varier leurs
+  arguments, sinon tous tirent la même suite. Ces modèles n'entrent ni en évaluation notée ni en combat.
+- **7 points sans modèle** au relevé du matin (2026-11-29) ; relevé MCP du soir, d'autres chantiers étant passés :
+  351, 353, 452, 454, 493 et 497 sans modèle publié :
   - **Points-compétences** (4) — 353, 493, 494, 495 : hors questions. 216 et 217 (disjonction des cas,
     absurde) sont couverts depuis par `questions-1spe-raisonnements` (`grades = ['2', '1_SPE']`).
-  - **Programmes à écrire** (8) — 414, 225, 226, 227, 231, 230, 234 et 392 (observer une simulation) : tranchés
-    en octobre « aux exercices Python », mais aucun exercice Python ne les couvre ; depuis la case « programme
-    Python » (#3318), chantier `questions-2de-programmes` ouvert le 2026-11-29 pour en faire des modèles de
-    questions (journal `docs/wip/questions-2de-programmes-progress.md`).
   - **Hors appli** (3) — 452, 454, 351 (« à l'aide d'un outil numérique »).
 
 ## Seconde (292 points, 213 avec une borne propre)
