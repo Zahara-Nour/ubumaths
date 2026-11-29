@@ -8,15 +8,15 @@ status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3355 (phase 0 du 77 posée)._
+_Mis à jour le 2026-11-29, outil 77 codé, PR ouverte._
 
 - **État** : outil 62 livré (#3352, #3355), passé au § 4 « Livré » d'`outils-manquants.md` · **Prochaine
-  action** : outil 77 : phase 0 posée (§ Outil 77), attendre la réponse de David, puis tests rouges ;
+  action** : outil 77 codé et relu (§ Outil 77), PR en cours ;
   à bâtir sur `analyzeExactReduced` (`questions/exact-reduced-form.ts`) + « pas de racine sous une
   barre » ; journal de la revue de Seconde cité dans la ligne 77 ; **77 livré → cette session
   reprend la fiche c2-07-0** (décision de David, 2026-11-29) : la variation de son modèle passe à la
   nouvelle forme, specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles`
-  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : phase 0 du 77 (2 questions)
+  (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) · **En attente de David** : `3 × √2/2` refusé (hérité du 62) : accepter, ou message « Écris-le en une seule fraction » ?
   (signalé : la notation scientifique 3 × 10⁻³ gardée est une extension de ma part, sans objection
   à ce jour) · **Pièges en cours** : `'reduite'` = équation y = mx + p, d'où `exactReduced` ;
   `isScientificMantissa` exige un chiffre de 2 à 9 avant la virgule · **Worktree / branche** :
@@ -49,6 +49,25 @@ racine d'abord. Valeur fausse : fausse, comme aujourd'hui.
 
 Questions à David : (1) 1,5√2 juste (décimal exact, comme π/2 − 0,5 à l'outil 62) ? recommandé :
 oui. (2) libellé de l'éditeur : « Toute écriture exacte réduite, sans racine au dénominateur » ?
+
+### Réponse de David (2026-11-29)
+
+« oui » aux deux questions : 1,5√2 juste ; libellé « Toute écriture exacte réduite, sans racine au
+dénominateur ».
+
+### Fait
+
+- Forme exigée `exactNoRadicalDenominator` (`analyzeExactNoRadicalDenominator`,
+  `exact-reduced-form.ts`) : racine (carrée ou d'indice n) sous une barre, à toute profondeur →
+  « Il reste une racine au dénominateur. », dit d'abord ; sinon `analyzeExactReduced`. `EXACT_FORMS`
+  (types) lu par les schémas Zod et l'éditeur. 45 tests ; preuve rouge : règle neutralisée → 12
+  échecs ; 109 fichiers de `questions/__tests__` verts. Doc : `docs/systeme/questions.md`.
+- Vu à l'écran (Playwright, admin local, port 5179) : option dans « Forme requise » des champs
+  partagés, affichée une fois choisie, aucune erreur de console.
+- Revue `code-reviewer` (Opus) : aucun bloquant, branchement complet. Hérités de l'outil 62, à
+  trancher par David : (1) `3 × √2/2` refusé (« Il reste un calcul à faire. ») alors que
+  `√2 × 3/2` est juste ; (2) `(3 × √2)/2` et `−3√2/2` écrit `(−3√2)/2` : perfectibles avec
+  « La fraction peut être simplifiée. », message faux (contraintes cosmétiques, sans forme aussi).
 
 ## Outil 62 — plusieurs écritures exactes justes
 
