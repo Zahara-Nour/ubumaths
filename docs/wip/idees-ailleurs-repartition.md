@@ -21,7 +21,7 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`       |
 | Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`       |
 | Statistiques                                  | 2S             | 19        | prise (2026-11-29)                                         | `idees-2de-statistiques`    |
-| Probabilités                                  | 2P             | 9         | libre                                                      |                             |
+| Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`    |
 | Algorithmique et programmation                | 2I             | 10        | libre                                                      |                             |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                             |
 
