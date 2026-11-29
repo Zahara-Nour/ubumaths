@@ -1509,7 +1509,7 @@ Réponse 1 de David à la PR H-b. Aucune question nouvelle.
   (antérieur, aucune sortie fausse) ; pas de cache des bornes par nœud (19 ms sur une somme de
   14 sinus).
 
-## Q1 — `.factoriser` / `.développer` — phase 0 (2026-11-29, À VALIDER par David)
+## Q1 — `.factoriser` / `.développer` — phase 0 (2026-11-29, validée par David)
 
 Première famille de l'étape 3 (Q1, validée le 2026-11-01 : `factoriser`, `développer`, `limite`,
 `réciproque`, `f(x) = …`, une PR par famille). Lu : `atelier/factor-steps.ts`, `atelier/expand.ts`,
@@ -1575,7 +1575,7 @@ Le registre n'a ni `factor` ni `expand` (« Commande inconnue »). L'Atelier ser
 - **Q-FD2** `.développer (x+1)(x-1)/(x+1)` ne dit pas qu'on peut simplifier pour x ≠ −1 : registre
   des écarts, ou à corriger ici ?
 
-### Corpus proposé — 24 lignes (À VALIDER)
+### Corpus — 24 lignes (validées par David le 2026-11-29)
 
 `.factoriser` : `x^2-4` → `(x-2)(x+2)` · `3x+6` → `3(x+2)` · `x^2+2x+1` → `(x+1)^2` ·
 `x^2-5x+6` → `(x-2)(x-3)` · `4x^2-9` → `(2x-3)(2x+3)` · `2x^2-8` → `2(x-2)(x+2)` ·
@@ -1590,3 +1590,37 @@ davantage pour x ≠ 0 … ».
 `2x+3` → phrase « « 2x+3 » est déjà développée et réduite. » · `(x+1)^2=4` → refus « On développe
 une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4 » ·
 `x(1/x-1) avec x ≠ 0` → `-x+1`.
+
+### Réponses de David (2026-11-29 : « je valide », sur mes recos)
+
+- Comportements FD1 à FD6 et les 24 lignes de corpus : validés.
+- **Q-FD1 → laisser les deux comme aujourd'hui** : `.factoriser 3x+6=0` → `3(x+2)=0`,
+  `.développer (x+1)^2=4` refusé. L'aligner serait une décision à part.
+- **Q-FD2 → registre des écarts** : V152 (`.développer (x+1)(x-1)/(x+1)` sans la phrase).
+
+### Écriture (2026-11-29)
+
+- **Calcul commun** : `mathAST/pedagogical-simplify/factor-answer.ts` (`factorAnswer`) et
+  `expand-answer.ts` (`expandAnswer`), descendus de `atelier/factor-steps.ts` et
+  `atelier/expand.ts` sans changer une phrase. Ils reçoivent l'arbre déjà lu et rendent la
+  réponse, la phrase ou le refus, plus la simplification sous condition (`UnderCondition`).
+- **Registre** : commandes `factor` et `expand` (`cli/commands/`), `requiresAst = false` (la
+  commande dit elle-même « n'est pas une expression valide »), refus `INPUT_REFUSED` ajouté à
+  `ErrorCode`. Tapée seule, la commande est refusée même s'il reste une « dernière expression »
+  dans le terminal. `expand` lit le mode décimal de la session. `factor` et `expand` ajoutés à
+  `HYPOTHESIS_COMMANDS` du moteur web : `avec` / `dans` et la note « On peut simplifier
+  davantage » viennent du registre.
+- **Atelier** : appelle le même calcul (comme #3415 pour `avec` / `dans`), y ajoute le résumé des
+  étapes et le bouton (`conditionAlternative`, qui remplace `domainAlternative`). Il ne passe pas
+  par `engine.execute` : il substitue les noms d'objets et cite la ligne tapée avant.
+- **Phrase sans réponse** : `success: true`, pas d'`answer`, la phrase dans `output`. Corpus :
+  champ `phrase: true` (`attendu` = la phrase), jugé dans `compare.ts`.
+- **Trouvé 3 corrigé** : `withHypotheses` (`calcul.ts`) écrit le texte de la ligne d'après la
+  réponse sous hypothèse (`-x+1`, plus `-x+x/x`).
+- **Tests** : corpus (24 lignes, rouges côté registre avant le code : « Commande inconnue ») ;
+  `atelier/__tests__/factoriser-developper-registre.test.ts` (61 lignes de la sonde : même
+  réponse, même phrase, même refus, même note des deux côtés ; étapes qui finissent sur la
+  réponse ; registre seul : commande nue, mode décimal, hypothèses). Suite serveur entière :
+  73 123 verts ; `check:incremental` 0 erreur.
+- **Rendu à l'écran** : inchangé par construction (l'Atelier garde son chemin, le test compare
+  son `latex` à la réponse du registre) ; pas de page revue.

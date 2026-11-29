@@ -163,6 +163,13 @@ function judgeAnswer(c: RegistreCase, produced: Produced): Verdict {
 			: { status: 'sans-reponse', rendu: produced.detail };
 	}
 	if (produced.kind === 'refus') return { status: 'refus', rendu: produced.message };
+	if (c.phrase === true) {
+		// Une phrase à la place d'une réponse : ni refus ni écriture mathématique
+		if (produced.kind === 'reponse') return { status: 'accepte', rendu: produced.latex };
+		return produced.detail === c.attendu
+			? { status: 'juste' }
+			: { status: 'message', rendu: produced.detail };
+	}
 	if (produced.kind === 'sans-reponse') return { status: 'sans-reponse', rendu: produced.detail };
 
 	const rendu = produced.latex;
@@ -208,7 +215,7 @@ export function expectedProblem(c: RegistreCase): string | null {
 	if (c.decimal !== undefined && readDecimal(c.decimal) === null) {
 		return `écriture décimale illisible : ${c.decimal}`;
 	}
-	if (c.refus === true || isText(c.attendu)) return null;
+	if (c.refus === true || c.phrase === true || isText(c.attendu)) return null;
 	const conditional = splitCondition(c.attendu);
 	if (conditional.condition !== null) {
 		return readable(conditional.answer) ? null : `attendu illisible : ${c.attendu}`;
