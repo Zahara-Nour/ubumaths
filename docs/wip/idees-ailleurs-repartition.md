@@ -181,7 +181,6 @@ de contenu appliquée en prod.
 | 118c4696 Résoudre B(x) > 0 avec un tableau de signes (quotient) | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
 | 610a25fb Choisir la forme adaptée d'une expression              | `idees-2de-calcul-litteral` | 2026-11-29 |                                      |
 | cd2ffd9b Probabilité de A ou B, de A et B                       | `idees-2de-probabilites`    | 2026-11-29 |                                      |
-| e73b947f Probabilité d'un évènement                             | `idees-2de-probabilites`    | 2026-11-29 |                                      |
 | 247fddd1 Évènement contraire                                    | `idees-2de-probabilites`    | 2026-11-29 |                                      |
 | 576e8aed Distance entre deux points                             | `idees-2de-geometrie`       | 2026-11-29 |                                      |
 | 59f818c4 Coordonnées du milieu d'un segment                     | `idees-2de-geometrie`       | 2026-11-29 |                                      |
