@@ -2,8 +2,8 @@
 scripts/questions/idees-2de-calcul-litteral-neufs/ (n5 à n8 : script -neufs-b.py).
 
 Phase 0 validée par David le 2026-11-29 (« je te suis » ; journal
-docs/wip/idees-2de-calcul-litteral-progress.md, § Décisions de David). Fiches N1 à N4 dans
-docs/wip/idees-2de-calcul-litteral-fiches.md. Tous en Seconde (grades ["2"]), point prévu 2-262
+docs/archive/wip/idees-2de-calcul-litteral/idees-2de-calcul-litteral-progress.md, § Décisions de David). Fiches N1 à N4 dans
+docs/archive/wip/idees-2de-calcul-litteral/idees-2de-calcul-litteral-fiches.md. Tous en Seconde (grades ["2"]), point prévu 2-262
 (rangement par migration, après la création en brouillon) :
 N1 2-262, N2 2-262, N3 2-262, N4 2-262.
 

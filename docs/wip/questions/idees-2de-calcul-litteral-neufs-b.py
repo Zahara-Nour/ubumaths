@@ -1,7 +1,7 @@
 """Écrit les modèles neufs N5 à N8 du chantier idees-2de-calcul-litteral dans
 scripts/questions/idees-2de-calcul-litteral-neufs/ (n1 à n4 : `-neufs-a.py`, autre session).
 
-Phase 0 validée par David le 2026-11-29 (« je te suis », journal docs/wip/idees-2de-calcul-litteral-progress.md
+Phase 0 validée par David le 2026-11-29 (« je te suis », journal docs/archive/wip/idees-2de-calcul-litteral/idees-2de-calcul-litteral-progress.md
 § Décisions de David) : N5 rangé SANS point ; N6 2-279 ; N7 2-280 ; N8 2-279.
 
 Ni theme, ni domain, ni subdomain, ni id : create-questions --publier écrit l'id.

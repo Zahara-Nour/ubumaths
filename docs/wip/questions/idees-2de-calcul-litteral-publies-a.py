@@ -2,7 +2,7 @@
 scripts/questions/idees-2de-calcul-litteral-publies/ (chantier idees-2de-calcul-litteral, partie A).
 
 Phase 0 validée par David le 2026-11-29 (« je te suis ») : fiches F1, F3, F4, F5, F6, F7 de
-docs/wip/idees-2de-calcul-litteral-fiches.md. La partie B (autres modèles du même dossier) est dans
+docs/archive/wip/idees-2de-calcul-litteral/idees-2de-calcul-litteral-fiches.md. La partie B (autres modèles du même dossier) est dans
 idees-2de-calcul-litteral-publies-b.py : ce script ne réécrit que ses 6 fichiers.
 Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de leur variation) ;
 seuls `variations` et `testSpecs` changent, jamais `shared` ni `options`.

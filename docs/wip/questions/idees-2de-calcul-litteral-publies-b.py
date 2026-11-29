@@ -2,7 +2,7 @@
 scripts/questions/idees-2de-calcul-litteral-publies/ (chantier idees-2de-calcul-litteral, lot b).
 
 Phase 0 validée par David le 2026-11-29 (« je te suis ») : fiches F2, F8, F9, F10, F12, F13, F14
-(docs/wip/idees-2de-calcul-litteral-fiches.md, § Décisions de David du journal : F2 réduite aux
+(docs/archive/wip/idees-2de-calcul-litteral/idees-2de-calcul-litteral-fiches.md, § Décisions de David du journal : F2 réduite aux
 résistances en parallèle, F8 aux tarifs et à la figure, F10 à une seule variation).
 Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de leur variation) ;
 seuls `variations` et `testSpecs` changent (les `options` et `shared` ne sont pas touchés : ils

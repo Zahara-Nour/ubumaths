@@ -165,13 +165,12 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                       | Session                     | Depuis     | Idées laissées par d'autres sessions      |
-| ---------------------------------------------- | --------------------------- | ---------- | ----------------------------------------- |
-| 834c734f Résoudre une équation ax + b = cx + d | `idees-2de-calcul-litteral` | 2026-11-29 | v6 « résolution » en attente du correctif |
-| f06e45e8 Construire un triangle                | `idees-6e-triangles`        | 2026-11-29 |                                           |
-| e4b77481 Les angles des triangles particuliers | `idees-6e-triangles`        | 2026-11-29 |                                           |
-| 7a3e2bc9 Calculer un angle d'un triangle       | `idees-6e-triangles`        | 2026-11-29 |                                           |
-| 4a86db27 Distance entre deux points            | `idees-6e-triangles`        | 2026-11-29 |                                           |
+| Modèle (id court, titre)                       | Session              | Depuis     | Idées laissées par d'autres sessions |
+| ---------------------------------------------- | -------------------- | ---------- | ------------------------------------ |
+| f06e45e8 Construire un triangle                | `idees-6e-triangles` | 2026-11-29 |                                      |
+| e4b77481 Les angles des triangles particuliers | `idees-6e-triangles` | 2026-11-29 |                                      |
+| 7a3e2bc9 Calculer un angle d'un triangle       | `idees-6e-triangles` | 2026-11-29 |                                      |
+| 4a86db27 Distance entre deux points            | `idees-6e-triangles` | 2026-11-29 |                                      |
 
 ## Idées en attente
 

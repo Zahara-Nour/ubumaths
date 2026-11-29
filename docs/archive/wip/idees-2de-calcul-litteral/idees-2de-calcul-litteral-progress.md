@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, v6 de 834c734f rajoutée, PR à ouvrir._
+_Mis à jour le 2026-11-29, après #3401 : chantier clos, journal archivé._
 
-- **État** : rubrique publiée ; correctif #3399 mergé ; v6 de 834c734f rajoutée sur `feat/idees-2de-calcul-litteral-v6` (migration `20261129170643`, vue à l'écran, `\dots` → `\ldots`).
-- **Prochaine action** : PR → CI → merge → `db:migrate` (4 conditions : accès tranché, preuve rouge, `security-auditor`, additive) → vérifier 7 variations en prod → lever la réservation 834c734f (`idees-ailleurs-repartition.md`) → verser le journal (archive comme `idees-3e-calcul-litteral`).
-- **En attente de David** : rien.
-- **Pièges en cours** : scripts sur `.env` (PROD) ; `db push` « inserted before » → `--dry-run --include-all` d'abord ; `migration list --linked` avant `db:migrate`.
-- **Worktree / branche** : `ubumaths-wt-idees-2de-calcul-litteral-v6` · `feat/idees-2de-calcul-litteral-v6`.
+- **État** : rubrique publiée (8 neufs + 36 variations, relecture validée) ; correctif d'affichage #3399 ; v6 de 834c734f (case « résolution ») mergée (#3401) et migrée en prod (7 variations, 30 specs, triggers actifs vérifiés) ; réservation 834c734f levée.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. À lui signaler : 64 `\dots` hors chantier dans `scripts/questions/` (MathLive ne les rend pas).
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -128,7 +127,7 @@ degré`, `"point": null` (forme acceptée par `lireRangement`).
   passe toute la valeur à `neutralizeStudentLatex`, qui retire `\\` hors matrice → le corrigé affiche
   `2x=4\\x=2` en « 2x = 4 = 2 ». Le jugement n'est pas touché, seul l'affichage.
 - Option (a) suivie : v6 retirée du lot (mise de côté, specs comprises, dans
-  `docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`) ; correctif de l'affichage
+  `docs/archive/wip/idees-2de-calcul-litteral/idees-2de-calcul-litteral-834c734f-resolution.json`) ; correctif de l'affichage
   (ligne par ligne, chaque ligne neutralisée) dans une PR à part, avec `code-reviewer` + `security-auditor`,
   puis v6 rajoutée.
 - Migration de contenu régénérée : `20261129151928_…_publies_contenu.sql` (35 variations, 834c734f +3) ;
@@ -165,3 +164,5 @@ degré`, `"point": null` (forme acceptée par `lireRangement`).
   `2de-programmes-11a/08` à `10`), à signaler à David.
 - Base locale : rollback de la 1ʳᵉ génération (`…170029`, remplacée) joué en local seulement, sa
   ligne d'historique retirée, puis `db:a-jour` (7 variations, `\ldots`).
+- #3401 mergée, `db:migrate` joué (seule migration en attente) ; prod : 834c734f à 7 variations,
+  30 specs, `\ldots` dans la consigne, triggers `O`. Réservation levée, journal archivé.
