@@ -259,14 +259,20 @@ describe('domainChange par ensembles (§ 4.2)', () => {
 		['ln(x/y)', 'ln(x)-ln(y)', ['x > 0', 'y > 0']],
 		['sqrt(x y)', 'sqrt(x)sqrt(y)', ['x ≥ 0', 'y ≥ 0']],
 		['ln(x^2 y)', '2ln(x)+ln(y)', ['x > 0', 'y > 0']],
-		['ln(x y)+1/(y-1)', 'ln(x)+ln(y)+1/(y-1)', ['x > 0', 'y > 0']]
+		['ln(x y)+1/(y-1)', 'ln(x)+ln(y)+1/(y-1)', ['x > 0', 'y > 0']],
+		// L62 : une condition affine sur deux lettres (x + y > 0), sans lettre commune
+		// avec les autres, garde un point ; `(x+y)z > 0` s'en déduit par les signes
+		['ln((x+y)z)', 'ln(x+y)+ln(z)', ['x+y > 0', 'z > 0']]
 	])('plusieurs lettres, %s → %s : « %s »', (before, after, conditions) => {
 		expect(change(before, after)).toEqual(conditions);
 	});
 
 	it.each([
-		// une condition d'après sur deux lettres : on ne voit pas s'il reste un point
-		['ln((x+y)z)', 'ln(x+y)+ln(z)'],
+		// une condition d'après sur deux lettres qui n'est pas affine : on ne voit
+		// pas s'il reste un point
+		['ln((x^2+y^2)z)', 'ln(x^2+y^2)+ln(z)'],
+		// deux conditions d'après qui partagent une lettre : idem
+		['ln((x+y)x)', 'ln(x+y)+ln(x)'],
 		// `x > 0 et −y > 0` ne donne pas `xy > 0` : jamais une condition fausse
 		['ln(x y)', 'ln(x)+ln(-y)'],
 		// x > 0 et −x > 0 : plus aucun point
@@ -279,6 +285,24 @@ describe('domainChange par ensembles (§ 4.2)', () => {
 
 	it('plusieurs lettres, domaine élargi : la perte, sans élagage', () => {
 		expect(change('x/x+y/y', '2')).toEqual(['x ≠ 0', 'y ≠ 0']);
+	});
+
+	// V81, L65 : les conditions se lisent lettre par lettre, `xy > 0` déduit des
+	// autres (`y > 0` et `xy > 0` disent `x > 0`) ; la condition est le domaine
+	// de l'écriture d'avant, pour les lettres que la perte touche
+	it.each([
+		['ln(x)+ln(y)-ln(x y)', '0', ['x > 0', 'y > 0']],
+		['ln(x y)-ln(y)', 'ln(x)', ['x > 0', 'y > 0']],
+		['ln(x)+y/y', 'ln(x)+1', ['y ≠ 0']]
+	])('plusieurs lettres, domaine élargi, %s → %s : « %s »', (before, after, conditions) => {
+		expect(change(before, after)).toEqual(conditions);
+	});
+
+	it.each([
+		['ln(x y)-ln(y)', 'ln(x)+ln(y)-ln(y)'],
+		['ln(x)+ln(y)-ln(x y)', 'ln(x)+ln(y)-(ln(x)+ln(y))']
+	])('plusieurs lettres, même domaine lu lettre par lettre, %s → %s : rien', (before, after) => {
+		expect(change(before, after)).toEqual([]);
 	});
 
 	// Revue Opus : `ln(x²) + ln(−x)` n'est défini que pour x < 0

@@ -171,6 +171,7 @@ P.rule(P.div(P._('x'), P._('x')), P.num(1), {
 | `RuleIterationLimitError`                                 | erreur exportée : `maxIterations`, `lastRules`                                    |
 | `applyRulesDeepOnce(règles, nœud, ctx?)`                  | une passe ascendante, première règle qui tire par nœud                            |
 | `applyRulesDeepOnceTracked(…)`                            | idem, avec les étapes                                                             |
+| `applyRulesDeepOnceLimited(règles, nœud, n, ctx?)`        | la même passe, arrêtée après n réécritures (l'image entre deux règles)            |
 | `applyRulesWithSteps(règles, nœud, maxIterations?, ctx?)` | point fixe + `{ result, changed, steps: RuleStep[] }`                             |
 
 `RuleStep = { ruleName, before, after }` : c'est la matière des étapes pédagogiques.

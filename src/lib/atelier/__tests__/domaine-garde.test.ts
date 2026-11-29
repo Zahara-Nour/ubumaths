@@ -171,9 +171,11 @@ describe('plusieurs lettres : une réécriture qui rétrécit le domaine n’a p
 		}
 	);
 
-	it('.simplifier ln((x+y)z) : x + y > 0 porte sur deux lettres, ni bouton ni simplification', () => {
+	// L62 (David, 2026-11-29) : `x + y > 0` est affine, sans lettre commune avec
+	// `z > 0` : il reste un point, le bouton vient comme pour `ln(xy)`
+	it('.simplifier ln((x+y)z) : la ligne garde l’écriture, le bouton « pour x+y > 0 et z > 0 »', () => {
 		const result = line('.simplifier ln((x+y)z)');
-		expect(result.alternative).toBeUndefined();
+		expect(result.alternative?.label).toBe('Simplifier pour x+y > 0 et z > 0');
 		expect(flat(result.latex)).not.toContain('+\\ln\\left(z\\right)');
 	});
 });

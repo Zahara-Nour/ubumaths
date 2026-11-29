@@ -1513,12 +1513,19 @@ les lignes se comportent comme une expression tapée et `.développer` — une s
 que si le domaine ne change pas (`domainLoss` de `mathAST/tidy`). `.simplifier` et `.factoriser`
 coupent le calcul du moteur pédagogique avant la première étape qui change le domaine
 (`keepingDomain` : `fraction-cancel`, `square-sqrt`, `exp-ln`, `reduce-factors`… ; la factorisation
-qui ne servait qu'à simplifier la fraction part avec elle) ; le repli du moteur de calcul
+qui ne servait qu'à simplifier la fraction part avec elle, le développement d'un logarithme qui ne
+servait qu'à une annulation aussi : `.simplifier ln(2x) − ln(2x)` garde l'écriture tapée, V82) ; le repli du moteur de calcul
 (`.simplifier ln(x) − ln(x)` → `0`) et l'expression tapée (`1/(1/x)`) sont gardés de même
 (`guardedAnswer`). La simplification qui change le domaine passe par le **bouton de la ligne**,
 « Simplifier pour x ≠ 0 » (« Sans simplifier » une fois basculé) : la réponse et sa condition,
 `1\text{,}\quad\text{pour } x \neq 0`, et les étapes du calcul entier, montrées à la place de celles de la
-ligne (`Alternative.steps`). Une expression tapée ou développée y gagne ce que `tidy` refuse
+ligne (`Alternative.steps`). Le calcul entier va jusqu'au bout (`finishedUnderCondition`,
+2026-11-29) : `ln(6x) − ln(2x)` → `ln 3` en étapes (V84) ; la condition est le domaine de
+l'écriture tapée (`ln x + ln y − ln(xy)` : « pour x > 0 et y > 0 », V81 ; `ln(xy) − ln y` →
+`ln x`, L65) ou, quand il rétrécit, celui du résultat (`ln((x+y)z)` : « pour x+y > 0 et z > 0 »,
+L62) ; à égalité de longueur, le geste de `tidy` seul l'emporte quand les étapes du moteur ne
+valent pas sous la condition. `.factoriser` prend le même bouton (`engineAlternative`,
+`.factoriser ln(xy) − ln(xy)` : « pour xy > 0 » → `0`, V80). Tests : `domaine-garde-ln.test.ts`. Une expression tapée ou développée y gagne ce que `tidy` refuse
 (`tidyWithConditions` : `x/x`, `−x + x/x → −x + 1`). Le domaine ne change pas
 (`.simplifier x/x + ln(x)` → `ln(x) + 1`) : la simplification a lieu, sans bouton. Une condition
 qui ne s'écrit pas (`tan(x)/tan(x)`) : ni simplification, ni bouton. Mesuré avant :
