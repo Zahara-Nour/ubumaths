@@ -1,0 +1,606 @@
+{
+	"id": "17809937-5109-4af9-87a6-988f33bb33fc",
+	"title": "Déterminer graphiquement des antécédents",
+	"description": "Antécédents de k lus sur une courbe : deux, trois, un seul (sommet) ou aucun",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} ; {{q}} \\}"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(p)-1}}\\,;{{eval:(q)+1}}\\right]$.\n\n```courbe\nx: {{eval:(p)-2}} ; {{eval:max(1,(q)+2)}}\ny: {{eval:floor(min(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))-1}} ; {{eval:ceil(max(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))+1}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe en forme de parabole d'une fonction f.\n```\n\nDétermine graphiquement les antécédents de ${{k}}$ par $f$, c'est-à-dire les solutions de l'équation $f(x)={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(p)+(d)"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les antécédents de ${{k}}$ sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: {{eval:(p)-2}} ; {{eval:max(1,(q)+2)}}\ny: {{eval:floor(min(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))-1}} ; {{eval:ceil(max(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))+1}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{p}} ; {{k}}), B({{q}} ; {{k}}){{if:k==0| |, A'({{p}} ; 0)}}{{if:k==0| |, B'({{q}} ; 0)}}\ntaille: moyenne\ndescription: Courbe de f et droite horizontale y = {{k}}, qui la coupe en deux points A et B. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"La droite coupe $\\mathcal{C}_f$ en $A({{p}}\\,;{{k}})$ et $B({{q}}\\,;{{k}})$ : ${{k}}$ a deux antécédents, leurs abscisses, lues sur l'axe des abscisses. $S=\\textcolor{{{color:primary.0}}}{\\{ {{p}} ; {{q}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} ; {{q}} ; {{r}} \\}"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(p)-0.5;d}}\\,;{{eval:(r)+0.5;d}}\\right]$.\n\n```courbe\nx: {{eval:(p)-1}} ; {{eval:(r)+1}}\ny: {{eval:min(-1,(k)-4)}} ; {{eval:max(1,(k)+4)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{eval:(p)-0.5}} ; {{eval:(r)+0.5}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui monte et descend plusieurs fois.\n```\n\nDétermine graphiquement les antécédents de ${{k}}$ par $f$, c'est-à-dire les solutions de l'équation $f(x)={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-3..-1"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "h",
+					"expression": "1|2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(p)+(g)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(q)+(h)"
+				},
+				{
+					"name": "c",
+					"expression": "0.5|-0.5"
+				},
+				{
+					"name": "k",
+					"expression": "-2..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les antécédents de ${{k}}$ sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: {{eval:(p)-1}} ; {{eval:(r)+1}}\ny: {{eval:min(-1,(k)-4)}} ; {{eval:max(1,(k)+4)}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}}))*(x-({{r}})) sur [{{eval:(p)-0.5}} ; {{eval:(r)+0.5}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{p}} ; {{k}}), B({{q}} ; {{k}}), C({{r}} ; {{k}}){{if:k==0| |, A'({{p}} ; 0)}}{{if:k==0| |, B'({{q}} ; 0)}}{{if:k==0| |, C'({{r}} ; 0)}}\ntaille: moyenne\ndescription: Courbe de f et droite horizontale y = {{k}}, qui la coupe en trois points A, B et C. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"La droite coupe $\\mathcal{C}_f$ en trois points : ${{k}}$ a trois antécédents, leurs abscisses, lues sur l'axe des abscisses. $S=\\textcolor{{{color:primary.0}}}{\\{ {{p}} ; {{q}} ; {{r}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\{ {{a}} \\}|\\varnothing}}"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(a)-3}}\\,;{{eval:(a)+3}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,(a)-4)}} ; {{eval:max(1,(a)+4)}}\ny: {{eval:min(0,(m),(m)+9*(c),(k))-1}} ; {{eval:max(0,(m),(m)+9*(c),(k))+1}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{a}}))^2 sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole d'une fonction f, de sommet ({{a}} ; {{m}}).\n```\n\nDétermine graphiquement les antécédents de ${{k}}$ par $f$, c'est-à-dire les solutions de l'équation $f(x)={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(m)-(t)*(c)*(u)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les antécédents de ${{k}}$ sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: {{eval:min(-1,(a)-4)}} ; {{eval:max(1,(a)+4)}}\ny: {{eval:min(0,(m),(m)+9*(c),(k))-1}} ; {{eval:max(0,(m),(m)+9*(c),(k))+1}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{a}}))^2 sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: {{if:t==0|S({{a}} ; {{m}}){{if:m==0| |, S'({{a}} ; 0)}}| }}\ntaille: moyenne\ndescription: Courbe de f et droite horizontale y = {{k}}.\n```",
+					"{{if:t==0|La droite touche $\\mathcal{C}_f$ en un seul point, le sommet $({{a}}\\,;{{m}})$ : ${{k}}$ a un seul antécédent. $S=\\textcolor{{{color:primary.0}}}{\\{ {{a}} \\}}$.|La droite est {{if:c>0|sous|au-dessus de}} la courbe et ne la coupe pas : ${{k}}$ n'a aucun antécédent. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.}}"
+				]
+			}
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(o)-3}}\\,;{{eval:(o)+4}}{,}2\\right]$.\n\n```courbe\nx: {{eval:(o)-4}} ; {{eval:(o)+5}}\ny: {{eval:(m)-7}} ; {{eval:(m)+9}}\ngrille: 1 ; 1\nf(x) = {{m}}+2*(((x-({{o}}))/2)^3-3*((x-({{o}}))/2)) sur [{{eval:(o)-3}} ; {{eval:(o)+4.2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui monte, descend puis remonte.\n```\n\nCombien de solutions l'équation $f(x)={{k}}$ a-t-elle ?\n\nNombre de solutions : $?$",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "-1..1"
+				},
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "n",
+					"expression": "0..3"
+				},
+				{
+					"name": "r",
+					"expression": "0..4"
+				},
+				{
+					"name": "w",
+					"expression": "-6|-5|7|8"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(m)+(((w))*(1-min(abs((n)-(0)),1))+(5)*(1-min(abs((n)-(1)),1))+((r)-3)*(1-min(abs((n)-(2)),1))+(3)*(1-min(abs((n)-(3)),1)))"
+				}
+			],
+			"blankDefaults": {
+				"acceptDecimal": true
+			},
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-min(1,max(0,(o)-3-(k))+max(0,ceil((k)-(o)-4.2)))}}",
+							"message": "On ne cherche pas les points d'abscisse ${{k}}$, mais ceux d'ordonnée ${{k}}$ : trace la droite horizontale $y={{k}}$.",
+							"label": "Abscisse k au lieu de l'ordonnée"
+						},
+						{
+							"answer": "{{eval:max(0,(n)-1)}}",
+							"message": "Un point d'intersection t'a échappé : suis la droite $y={{k}}$ sur toute la largeur de la courbe.",
+							"label": "Un point oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : chaque point où elle coupe $\\mathcal{C}_f$ donne une solution, son abscisse. On compte ces points.",
+					"```courbe\nx: {{eval:(o)-4}} ; {{eval:(o)+5}}\ny: {{eval:(m)-7}} ; {{eval:(m)+9}}\ngrille: 1 ; 1\nf(x) = {{m}}+2*(((x-({{o}}))/2)^3-3*((x-({{o}}))/2)) sur [{{eval:(o)-3}} ; {{eval:(o)+4.2}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe d'une fonction f qui monte, descend puis remonte, et droite horizontale y = {{k}} en pointillé.\n```",
+					"{{if:n==0|La droite ne coupe pas $\\mathcal{C}_f$ : elle passe {{if:k>m|au-dessus de|sous}} la courbe. L'équation a $\\textcolor{{{color:primary.0}}}{0}$ solution.|{{if:n==1|La droite coupe $\\mathcal{C}_f$ en un seul point, sur la dernière montée : l'équation a $\\textcolor{{{color:primary.0}}}{1}$ solution.|{{if:n==2|La droite coupe $\\mathcal{C}_f$ en deux points : l'équation a $\\textcolor{{{color:primary.0}}}{2}$ solutions.|La droite coupe $\\mathcal{C}_f$ en trois points, un sur chaque montée ou descente : l'équation a $\\textcolor{{{color:primary.0}}}{3}$ solutions.}}}}}}"
+				]
+			},
+			"hint": "Trace la droite horizontale d'équation $y={{k}}$ et compte ses points communs avec la courbe."
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(o)-3}}\\,;{{eval:(o)+4}}{,}2\\right]$.\n\n```courbe\nx: {{eval:(o)-4}} ; {{eval:(o)+5}}\ny: {{eval:(m)-7}} ; {{eval:(m)+9}}\ngrille: 1 ; 1\nf(x) = {{m}}+2*(((x-({{o}}))/2)^3-3*((x-({{o}}))/2)) sur [{{eval:(o)-3}} ; {{eval:(o)+4.2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f qui monte, descend puis remonte.\n```\n\nDétermine graphiquement les solutions de l'équation $f(x)={{k}}$. S'il n'y en a aucune, écris $\\varnothing$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "-1..1"
+				},
+				{
+					"name": "m",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "-6|-5|7|8"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(m)+(w)"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}} \\}",
+							"message": "${{k}}$ est l'ordonnée de la droite tracée ; les solutions seraient des abscisses, et ici la droite ne coupe pas la courbe.",
+							"label": "k recopié"
+						},
+						{
+							"answer": "\\{0\\}",
+							"message": "« Aucune solution » s'écrit $\\varnothing$ : $\\{0\\}$ voudrait dire que $0$ est une solution.",
+							"label": "{0} pour ∅"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : chaque point où elle coupe $\\mathcal{C}_f$ donne une solution, son abscisse.",
+					"```courbe\nx: {{eval:(o)-4}} ; {{eval:(o)+5}}\ny: {{eval:(m)-7}} ; {{eval:(m)+9}}\ngrille: 1 ; 1\nf(x) = {{m}}+2*(((x-({{o}}))/2)^3-3*((x-({{o}}))/2)) sur [{{eval:(o)-3}} ; {{eval:(o)+4.2}}]   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe d'une fonction f qui monte, descend puis remonte, et droite horizontale y = {{k}} en pointillé.\n```",
+					"{{if:k>m|La droite passe au-dessus du point le plus haut de la courbe|La droite passe sous le point le plus bas de la courbe}} : elle ne coupe pas $\\mathcal{C}_f$, l'équation n'a aucune solution. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$."
+				]
+			},
+			"hint": "Trace la droite $y={{k}}$ : coupe-t-elle la courbe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-3;1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1",
+				"d": "4",
+				"k": "2",
+				"p": "-3",
+				"q": "1"
+			},
+			"description": "Antécédents de 2 : S = {−3 ; 1}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{1;-3\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1",
+				"d": "4",
+				"k": "2",
+				"p": "-3",
+				"q": "1"
+			},
+			"description": "Dans l'autre ordre",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1",
+				"d": "4",
+				"k": "2",
+				"p": "-3",
+				"q": "1"
+			},
+			"description": "Erreur : un seul antécédent ({1})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1",
+				"d": "4",
+				"k": "2",
+				"p": "-3",
+				"q": "1"
+			},
+			"description": "Erreur : k recopié ({2})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3;1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1",
+				"d": "4",
+				"k": "2",
+				"p": "-3",
+				"q": "1"
+			},
+			"description": "Erreur : sans accolades",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-2;-1;1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0.5",
+				"g": "1",
+				"h": "2",
+				"k": "1",
+				"p": "-2",
+				"q": "-1",
+				"r": "1"
+			},
+			"description": "Trois antécédents de 1 : S = {−2 ; −1 ; 1}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-2;1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0.5",
+				"g": "1",
+				"h": "2",
+				"k": "1",
+				"p": "-2",
+				"q": "-1",
+				"r": "1"
+			},
+			"description": "Erreur : deux sur trois",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"k": "-1",
+				"m": "-1",
+				"t": "0",
+				"u": "2"
+			},
+			"description": "Sommet : S = {1}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{-1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"k": "-1",
+				"m": "-1",
+				"t": "0",
+				"u": "2"
+			},
+			"description": "Erreur : l'ordonnée du sommet ({−1})",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"k": "-3",
+				"m": "-1",
+				"t": "1",
+				"u": "2"
+			},
+			"description": "Aucun antécédent : S = ∅",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"k": "-3",
+				"m": "-1",
+				"t": "1",
+				"u": "2"
+			},
+			"description": "Erreur : {0} pour « aucun »",
+			"variationIndex": 2
+		},
+		{
+			"description": "k = m + 3 : 3 solutions",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"m": "0",
+				"n": "3",
+				"r": "0",
+				"w": "7",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : un point oublié (2)",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"m": "0",
+				"n": "3",
+				"r": "0",
+				"w": "7",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point d'intersection t'a échappé : suis la droite $y = 3$ sur toute la largeur de la courbe."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "k = −2 : 2 solutions",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"m": "0",
+				"n": "2",
+				"r": "1",
+				"w": "7",
+				"k": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : abscisse −2 (1)",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"m": "0",
+				"n": "2",
+				"r": "1",
+				"w": "7",
+				"k": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne cherche pas les points d'abscisse $-2$, mais ceux d'ordonnée $-2$ : trace la droite horizontale $y = -2$."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "k = m + 5 : 1 solution",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"m": "-1",
+				"n": "1",
+				"r": "0",
+				"w": "7",
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : 0 (point oublié)",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"m": "-1",
+				"n": "1",
+				"r": "0",
+				"w": "7",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point d'intersection t'a échappé : suis la droite $y = 4$ sur toute la largeur de la courbe."
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "k = m + 7 : 0 solution",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"m": "-1",
+				"n": "0",
+				"r": "0",
+				"w": "7",
+				"k": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : 1 pour 0",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"m": "-1",
+				"n": "0",
+				"r": "0",
+				"w": "7",
+				"k": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "k = 8 au-dessus : S = ∅",
+			"variationIndex": 4,
+			"variables": {
+				"o": "0",
+				"m": "1",
+				"w": "7",
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\varnothing"]
+		},
+		{
+			"description": "Erreur : {8}",
+			"variationIndex": 4,
+			"variables": {
+				"o": "0",
+				"m": "1",
+				"w": "7",
+				"k": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$8$ est l'ordonnée de la droite tracée ; les solutions seraient des abscisses, et ici la droite ne coupe pas la courbe."
+			},
+			"answers": ["\\{8\\}"]
+		},
+		{
+			"description": "Erreur : {0}",
+			"variationIndex": 4,
+			"variables": {
+				"o": "0",
+				"m": "1",
+				"w": "7",
+				"k": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Aucune solution » s'écrit $\\varnothing$ : $\\{0\\}$ voudrait dire que $0$ est une solution."
+			},
+			"answers": ["\\{0\\}"]
+		},
+		{
+			"description": "k = −7 en dessous : S = ∅",
+			"variationIndex": 4,
+			"variables": {
+				"o": "1",
+				"m": "-1",
+				"w": "-6",
+				"k": "-7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\varnothing"]
+		}
+	]
+}

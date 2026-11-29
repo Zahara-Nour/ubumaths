@@ -220,23 +220,38 @@ function isBoundedSet(domain: Domain): boolean {
 }
 
 /**
- * Un point de `base + k·période` tombe-t-il dans `imposed` (bornes comprises) ?
- * Dans le doute (borne ou période non évaluable, domaine non intervalle) : oui.
+ * Un point de `base + k·période` (pour l'une des bases) ou un point isolé
+ * exclu tombe-t-il dans `imposed` (bornes comprises) ? Dans le doute (borne
+ * ou période non évaluable, domaine non intervalle) : oui.
  */
 function periodicPoleInside(periodic: PeriodicExclusion, imposed: Domain): boolean {
 	if (imposed.kind === 'empty') return false;
 	if (imposed.kind !== 'interval_set') return true;
-	const base = computeNumericValueOrInfinity(periodic.basePoint);
 	const period = computeNumericValueOrInfinity(periodic.period);
-	if (base === null || period === null || period <= 0) return true;
+	if (period === null || period <= 0) return true;
+	const bases: number[] = [];
+	for (const basePoint of periodic.basePoints) {
+		const base = computeNumericValueOrInfinity(basePoint);
+		if (base === null) return true;
+		bases.push(base);
+	}
+	const isolated: number[] = [];
+	for (const point of periodic.isolatedPoints) {
+		const value = computeNumericValueOrInfinity(point);
+		if (value === null) return true;
+		isolated.push(value);
+	}
 	for (const piece of imposed.intervals) {
 		const lo = computeNumericValueOrInfinity(piece.lower.value);
 		const hi = computeNumericValueOrInfinity(piece.upper.value);
 		if (lo === null || hi === null) return true;
 		if (!Number.isFinite(lo) || !Number.isFinite(hi)) return true;
-		// Premier pôle ≥ lo, à une tolérance près (un pôle sur une borne compte)
-		const first = base + Math.ceil((lo - base) / period - 1e-9) * period;
-		if (first <= hi + 1e-9) return true;
+		for (const base of bases) {
+			// Premier pôle ≥ lo, à une tolérance près (un pôle sur une borne compte)
+			const first = base + Math.ceil((lo - base) / period - 1e-9) * period;
+			if (first <= hi + 1e-9) return true;
+		}
+		if (isolated.some((x) => x >= lo - 1e-9 && x <= hi + 1e-9)) return true;
 	}
 	return false;
 }

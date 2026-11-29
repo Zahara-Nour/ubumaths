@@ -385,3 +385,63 @@ describe('checkTemplate — point à construire sur papier uni (lot 2b)', () => 
 		expect(report.passed).toBe(false);
 	});
 });
+
+/** Outil n° 82 : « Colorie le disque de centre O et de rayon OA » ; `r` = le rayon */
+function regionTemplate(r: string): QuestionTemplate {
+	return {
+		id: 'tmp',
+		title: 'Colorier un disque',
+		status: 'draft',
+		variations: [
+			{
+				statement: templateMarkdown(
+					[
+						'Colorie le disque de centre $O$ passant par $A$.',
+						'',
+						'```figure-a-completer',
+						'fenetre: 0 ; 10 ; 0 ; 10',
+						'verifier: colorier disque(O, passant=A)',
+						'---',
+						'O = point(5, 5)',
+						'A = point(5 + {{r}}, 5)',
+						'```'
+					].join('\n')
+				),
+				variables: [{ name: 'r', expression: r }]
+			}
+		],
+		grades: ['6'],
+		level: 1,
+		testSpecs: [
+			{
+				description: 'le cercle au compas, puis un toucher dedans',
+				variables: { r: '3' },
+				answers: ['cercle(5;5;8;5)|colorier(5;6)'],
+				expected: { status: 'correct' }
+			},
+			{
+				description: 'l’extérieur colorié',
+				variables: { r: '3' },
+				answers: ['cercle(5;5;8;5)|colorier(1;1)'],
+				expected: { status: 'incorrect' }
+			}
+		]
+	} as QuestionTemplate;
+}
+
+describe('checkTemplate — région à colorier (outil n° 82)', () => {
+	it('modèle juste : importable, specs jugées par le vrai juge', () => {
+		const report = checkTemplate(regionTemplate('2..4'), { instances: 10 });
+		expect(report.reasons).toEqual([]);
+		expect(report.specs.every((spec) => spec.passed)).toBe(true);
+		expect(report.passed).toBe(true);
+	});
+
+	it('disque qui sort de la fenêtre à certains tirages : NON importable', () => {
+		const report = checkTemplate(regionTemplate('3..6'), { instances: 10 });
+		expect(
+			report.figures.failures.some((f) => f.errors[0].includes('le cercle sort de la fenêtre'))
+		).toBe(true);
+		expect(report.passed).toBe(false);
+	});
+});

@@ -661,6 +661,34 @@ describe('V138 — intersect perd le point exclu à côté d’une famille péri
 	});
 });
 
+describe('V143 — résoudre : un point isolé à côté d’une famille périodique', () => {
+	it('témoin : cos x = 0 rend les π/2 + kπ', () => {
+		expect(latexOf(run('.résoudre \\cos(x)=0'))).toBe(
+			'S = \\left\\{ \\dfrac{\\pi}{2} + k\\pi ,\\; k \\in \\mathbb{Z} \\right\\}'
+		);
+	});
+
+	// Aujourd'hui : S = {π/2 + kπ, k ∈ ℤ}, la solution x = 1 manque.
+	it('(x − 1) cos x = 0 rend 1 et les π/2 + kπ', () => {
+		expect(latexOf(run('.résoudre (x-1)\\cos(x)=0'))).toBe(
+			'S = \\left\\{ 1 \\,;\\, \\dfrac{\\pi}{2} + k\\pi ,\\; k \\in \\mathbb{Z} \\right\\}'
+		);
+	});
+});
+
+describe('V144 — résoudre : une famille périodique moins les valeurs interdites', () => {
+	it('témoin : sin 2x = 0 rend les kπ/2', () => {
+		expect(latexOf(run('.résoudre \\sin(2x)=0'))).toContain('k \\in \\mathbb{Z}');
+	});
+
+	// Aujourd'hui : S = {π/2}, une seule solution pour une infinité.
+	it('sin 2x / sin x = 0 rend les π/2 + kπ', () => {
+		expect(latexOf(run('.résoudre \\frac{\\sin(2x)}{\\sin(x)}=0'))).toBe(
+			'S = \\left\\{ \\dfrac{\\pi}{2} + k\\pi ,\\; k \\in \\mathbb{Z} \\right\\}'
+		);
+	});
+});
+
 describe('L76 — limite exacte par choix écrit, pas par lacune de l’évaluateur flottant', () => {
 	// Écart latent : la valeur exacte tenait à ce que `evaluateNumeric` ne lit
 	// pas π. Verte avant comme après le bon correctif (quotient exact écrit dans

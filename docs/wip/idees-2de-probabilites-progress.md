@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la première PR._
+_Mis à jour le 2026-11-29, phase 0 validée._
 
-- **État** : rubrique 2P réservée sur `main` (`3bd7afc52e`). Relevé écrit ([idees-2de-probabilites-releve.md](idees-2de-probabilites-releve.md)). Phase 0 posée sur la page à cocher https://claude.ai/artifact/3BJykquwwVysS5E3yPSbBk (Q1, N1, N2, F1 à F4, R ; collection `verdicts`, vide le 2026-11-29).
-- **Prochaine action** : lire les verdicts (`ArtifactData list verdicts`), puis écrire le gros lot (`docs/wip/questions/idees-2de-probabilites-*.py`). Si Q1 = oui : PR de référentiel à part d'abord (4 points « Automatismes > Probabilités » + section de bornes).
-- **En attente de David** : les verdicts de la page, Q1 d'abord.
-- **Pièges en cours** : 2-392 (simulation Python, loi des grands nombres), 2-230 et 2-234 réservés par `questions-2de-programmes` (message du 2026-11-29) : aucun modèle ici. Somme de chemins hors programme en 2de (l2-4) ; F1 à F4 touchent des modèles publiés de 3e et 4e, à réserver dans le tableau avant d'y écrire.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites`, `docs/idees-2de-probabilites`.
+- **État** : phase 0 **validée en bloc** par David (« je valide », 2026-11-29) : toutes mes recommandations, Q1 = oui, N1, N2 et F1 à F4 = oui, R = rien. Verdicts recopiés dans la page (collection `verdicts`). Rien n'est encore écrit.
+- **Prochaine action** : PR de référentiel d'abord (Q1). Elle ajoute 4 points de Seconde « Automatismes > Probabilités » (entre 0 et 1, contraire, somme des issues, Card(A)/Card(Ω)) et une section de bornes dans `bornes/lycee/2de.md`. Question d'accès de sa migration : personne ne lit rien de neuf. Voir comment les points 2-401/2-489 ont été créés (`git log -S "2-489" -- supabase/migrations`). Ensuite le gros lot : N1, N2 neufs (`docs/wip/questions/idees-2de-probabilites-neufs.py`) ; F1 à F4 = variations de cd2ffd9b, e73b947f, 247fddd1, **à réserver dans le tableau d'abord**.
+- **En attente de David** : rien avant la PR de référentiel.
+- **Pièges en cours** : 2-392 (simulation Python, loi des grands nombres), 2-230 et 2-234 réservés par `questions-2de-programmes` : aucun modèle ici. Somme de chemins hors programme en 2de (l2-4). N2 v4 (réponse en n) : vérifier que l'équivalence de deux fractions rationnelles en n est jugée juste.
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites`, `docs/idees-2de-probabilites` (à jour sur `origin/main` le 2026-11-29). Une PR = un worktree : la PR de référentiel peut prendre celui-ci, le lot un nouveau.
 
 ## Phase 0 (2026-11-29)
 
@@ -31,7 +31,7 @@ ci-dessous est renuméroté de même.
   une section de bornes, dans une PR de référentiel à part, avant la migration de rangement. On y rangerait alors N1, et
   les variations F2 à F4 donneraient le niveau 2 à leurs modèles de 4e.
   Sinon : N1 serait rangé sans point, et F2 à F4 resteraient en 4e seulement.
-- **Q2. Verdict de chaque fiche** (page à cocher).
+- **Q2. Verdict de chaque fiche** (page à cocher). → **Tranché le 2026-11-29** : David valide toutes les recommandations, Q1 comprise.
 - **Q3. Question d'accès** de la migration : personne ne lira rien de neuf. On range des modèles de
   questions, qui sont publics comme les autres modèles publiés.
 

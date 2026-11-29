@@ -32,21 +32,22 @@ describe('PeriodicExclusion type', () => {
 				{ type: 'constant', constant: 'pi' }
 			);
 			expect(pe.kind).toBe('periodic_exclusion');
-			expect(pe.basePoint).toEqual({ type: 'number', value: '0' });
+			expect(pe.basePoints).toEqual([{ type: 'number', value: '0' }]);
+			expect(pe.isolatedPoints).toEqual([]);
 			expect(pe.period).toEqual({ type: 'constant', constant: 'pi' });
 		});
 
 		it('tanDomain() creates ℝ \\ {π/2 + kπ}', () => {
 			const d = tanDomain();
 			expect(d.kind).toBe('periodic_exclusion');
-			expect(d.basePoint.type).toBe('division');
+			expect(d.basePoints.map((b) => b.type)).toEqual(['division']);
 			expect(d.period).toEqual({ type: 'constant', constant: 'pi' });
 		});
 
 		it('cotDomain() creates ℝ \\ {kπ}', () => {
 			const d = cotDomain();
 			expect(d.kind).toBe('periodic_exclusion');
-			expect(d.basePoint).toEqual({ type: 'number', value: '0' });
+			expect(d.basePoints).toEqual([{ type: 'number', value: '0' }]);
 			expect(d.period).toEqual({ type: 'constant', constant: 'pi' });
 		});
 

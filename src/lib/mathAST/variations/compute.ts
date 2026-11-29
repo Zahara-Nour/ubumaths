@@ -34,12 +34,14 @@ import { expandOddRootPowers } from '../common/odd-root-power';
 import { tidyTerms } from '../tidy/terms';
 import { computeDomain, normalizeExcludedPoints } from '../domain/compute';
 import { formatCondition } from '../domain/format';
+import { singlePeriodicFamily } from '../domain/periodic-families';
 import { containsValue, excludePoints, intersect, isEmpty } from '../domain/algebra';
 import { assertDomainResolved, DomainUnresolvedError } from '../domain/errors';
 import { analyzeSign } from '../sign';
 import { findCriticalPointsWithStatus, sortCriticalPoints } from './critical-points';
 import {
 	buildMonotonicIntervals,
+	type PeriodicCuts,
 	cutAtPeriodicExclusions,
 	mergeMonotonicIntervals
 } from './monotonicity';
@@ -290,7 +292,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 	const cut =
 		periodicCuts === undefined
 			? { intervals: merged, truncated: false }
-			: cutAtPeriodicExclusions(merged, periodicCuts);
+			: cutAtPeriodicExclusions(merged, singleCuts(periodicCuts, expr));
 	const monotonicIntervals = naturalDomainUndetermined
 		? withoutClaimsWhereUndefined(cut.intervals, expr, variable)
 		: cut.intervals;
@@ -651,6 +653,24 @@ function recordStep(
 }
 
 /**
+ * Les coupures d'UNE famille de valeurs interdites. Plusieurs bases ou des
+ * points isolés : refus explicite (ADR 0047), plutôt qu'un tableau qui ne
+ * couperait qu'à la première famille.
+ */
+function singleCuts(periodic: PeriodicExclusion, expr: MathNode): PeriodicCuts {
+	const family = singlePeriodicFamily(periodic);
+	if (family === null) {
+		throw new VariationError(
+			'Periodic exclusions with several families are not supported',
+			expr,
+			'derivative',
+			'Valeurs interdites en plusieurs familles périodiques ou avec des points isolés'
+		);
+	}
+	return family;
+}
+
+/**
  * Format a domain for display.
  */
 function formatDomain(domain: Domain): string {
@@ -673,8 +693,15 @@ function formatDomain(domain: Domain): string {
 		}
 		case 'condition_domain':
 			return 'domaine conditionnel';
-		case 'periodic_exclusion':
-			return `R \\ {${toCustom(domain.basePoint)} + k*${toCustom(domain.period)}, k entier}`;
+		case 'periodic_exclusion': {
+			// Une écriture par point de base, puis les points isolés (ADR 0047)
+			const period = toCustom(domain.period);
+			const members = [
+				...domain.basePoints.map((basePoint) => `${toCustom(basePoint)} + k*${period}`),
+				...domain.isolatedPoints.map((point) => toCustom(point))
+			];
+			return `R \\ {${members.join(', ')}, k entier}`;
+		}
 	}
 }
 
