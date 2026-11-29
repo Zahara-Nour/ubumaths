@@ -716,8 +716,8 @@ accepté, `f(0,5)` dedans refusé par le message habituel. Il est recalculé à 
 `parameterInterval` (`#parameterIntervalsNow`) : `k` attendu s'il manque, curseur qui fait
 chevaucher → carte en erreur suffixée « (k = 3) », retour quand k revient. `syncEngine` (`engine.ts`)
 passe l'ARBRE substitué au moteur : le texte maison (`toCustom`, `{ x si x<2, … }`) ne se relit pas.
-Q3 (`piecewise-refusals.ts`) : toute commande sauf `.domaine` et `.tabuler` (`.évaluer` compris),
-`f′` et les boutons sauf « Image » et « Tabuler » refusent une fonction par morceaux ou qui en cite une (« f est définie par
+Q3 (`piecewise-refusals.ts`) : toute commande sauf `.domaine`, `.tabuler` et `.résoudre` d'une équation
+(`.évaluer` compris), `f′` et les boutons sauf « Image », « Tabuler » et « Résoudre » refusent une fonction par morceaux ou qui en cite une (« f est définie par
 morceaux : .variations ne l'étudie pas encore… ») ; `.domaine f` dit « (réunion des conditions de
 ses morceaux) ». La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
 `\begin{cases}`. `interval-words.ts` porte les mots « sur »/« pour » lus sans cycle par
@@ -729,6 +729,20 @@ et le bouton « Tabuler » écrivent le tableau d'une fonction par morceaux, ou 
 morceau ; hors de l'ensemble, la case est en erreur ; une fonction en attente est refusée (« Le
 résultat dépend de k… »). Tests : `atelier/__tests__/morceaux-tabuler.test.ts`,
 `components/atelier/__tests__/morceaux-tabuler-carte.svelte.test.ts`.
+
+**Résoudre une équation** (chantier `morceaux-etude`, PR 2, phase 0 validée par David le
+2026-11-29, Q1 : une étape par morceau) : `.résoudre f(x) = 4`, `f(x) + 1 = 5`, `f(x) = g(x)` (g
+ordinaire) et le bouton « Résoudre f(x) = 0 » se résolvent morceau par morceau
+(`piecewise-solve.ts`) : l'appel `f(x)` est remplacé dans l'ARBRE de l'équation par la formule de
+chaque morceau (le texte gardait `(x) = 4`), puis `solveSteps` résout sur l'ensemble du morceau
+(`pieceDomainsOf`, `interval.ts` ; « sinon » = le reste) et rend les solutions gardées (`kept`).
+Une étape par morceau (« Pour x < 0, $f(x) = x$ », ses étapes en sous-étapes), puis « On réunit les
+solutions des morceaux ». Une égalité sans inconnue (`2 = 2`, morceau constant ou en un point) ou
+vraie pour tout nombre (`x = x`, sans dénominateur ni racine) prend tout le morceau ;
+`S = ]-\infty ; 0] \cup \{1\}` mêle ensembles et points. Refus : deux fonctions par morceaux
+(« f et g sont définies par morceaux… »), un morceau que `solveSteps` ne sait pas résoudre (« Pour
+x ≠ 0 : je ne sais pas encore résoudre … ») ; le refus Q3 pour une inéquation (PR 3), `dans`, `;`,
+`f(2x)`, `f′` ou une fonction qui en cite une. Tests : `atelier/__tests__/morceaux-resoudre.test.ts`.
 
 **Morceau en un point** (PR 3, phase 0 validée par David le 2026-11-28) : `f(x) = sin(x)/x pour
 x ≠ 0, 1 pour x = 0`, `0 pour x = 0 ou x = 1`, `7 pour x = 0` entre deux morceaux, `x = k` qui suit
