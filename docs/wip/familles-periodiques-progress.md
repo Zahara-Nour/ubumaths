@@ -1,20 +1,20 @@
 ---
 title: Familles périodiques — une forme commune au domaine et au solveur
 date: 2026-11-29
-status: PR 1 (brique + changement de forme) ouverte ; PR 2 domaine et PR 3 solveur à faire
+status: PR 1 mergée (#3371) ; PR 2 domaine et PR 3 solveur à faire
 ---
 
 # Familles périodiques : une forme commune au domaine et au solveur
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture de la PR 1._
+_Mis à jour le 2026-11-29, après #3371._
 
-- **État** : phase 0 et ADR 0047 validés par David le 2026-11-29. PR 1 ouverte : brique `src/lib/mathAST/periodic-points/`, `PeriodicExclusion` à `basePoints` + `isolatedPoints`, `PeriodicSolutionFamily.isolatedSolutions`, les deux `mergePeriodicFamilies` passent par la brique ; **aucune réponse ne change** (suites mathAST et Atelier vertes, mêmes 49 preuves rouges). Revue Opus sans bloquant. L117, V138, V143, V144 toujours rouges, comme prévu.
-- **Prochaine action** : PR 1 mergée → PR 2, le domaine (L117, V138) : `compute.ts`/`algebra.ts` fabriquent plusieurs bases et des points isolés ; puis PR 3, le solveur (V143, V144). Notes de l'étape 1 à lire avant, section « Notes pour les étapes 2 et 3 » en bas.
-- **En attente de David** : rien.
-- **Pièges en cours** : le domaine n'appelle pas le solveur (le solveur appelle déjà `computeDomain` : boucle) ; deux `mergePeriodicFamilies` (`solve/periodic.ts` en valeurs approchées, `domain/periodic-families.ts` en fractions exactes) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; sondes par `runInput` dans un test vitest (l'Atelier a besoin des runes), jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
-- **Worktree / branche** : `../ubumaths-wt-familles-periodiques` · `feat/familles-periodiques`.
+- **État** : phase 0 et ADR 0047 validés par David le 2026-11-29. PR 1 mergée (#3371) : brique `src/lib/mathAST/periodic-points/`, `PeriodicExclusion` à `basePoints` + `isolatedPoints`, `PeriodicSolutionFamily.isolatedSolutions`, les deux `mergePeriodicFamilies` passent par la brique ; aucune réponse n'a changé. L117, V138, V143, V144 toujours rouges, comme prévu.
+- **Prochaine action** : PR 2, le domaine (L117, V138), dans un worktree neuf : `compute.ts`/`algebra.ts` fabriquent plusieurs bases et des points isolés. **Avant de coder** : montrer à David les réponses existantes que change la règle d'écriture commune (base la plus proche de 0 ; cas connu : `tan(1 − 2x)` et `cot(1 − 2x)` réunis, 1/2 − π/4 au lieu de 1/2) et attendre son oui. Puis PR 3, le solveur (V143, V144). Lire d'abord « Notes pour les étapes 2 et 3 » en bas.
+- **En attente de David** : rien avant la liste des réponses qui changent d'écriture (PR 2).
+- **Pièges en cours** : le domaine n'appelle pas le solveur (le solveur appelle déjà `computeDomain` : boucle) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; le repli approché de la brique est pour le solveur seul ; sondes par `runInput` dans un test vitest, jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
+- **Worktree / branche** : aucun (retirés après #3371) ; PR 2 : `../ubumaths-wt-familles-periodiques-domaine` · `feat/familles-periodiques-domaine`.
 
 ## Pourquoi
 
