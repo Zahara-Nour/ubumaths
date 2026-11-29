@@ -6,26 +6,37 @@ status: PR 2c mergée (#2501), .intégrer à préparer
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3350, l'ADR 0046 et l'inventaire de la frontière._
+_Mis à jour le 2026-11-29, frontière de la virgule écrite, revue en cours, PR pas encore ouverte._
 
-- **État** : #3350 mergée. Faits : 0, 1, 1 bis, 2a, 2b, 2c. Frontière point / virgule validée par
-  David le 2026-11-29, écrite dans l'ADR 0046 et `CONTEXT.md`. Inventaire et phase 0 écrits
-  (§ Frontière de la virgule — inventaire et phase 0, en fin de journal). **Aucun code.**
-- **Prochaine action** : coder la frontière — tests rouges, la porte (à partir de `readTypedLine`,
-  `cli/core/typed-line.ts`), retrait des traductions des commandes et de l'Atelier, fichier de
-  traduction sorti de `atelier/`. Puis `.intégrer` (réponses Q-a à Q-e en fin de journal).
-- **En attente de David** : rien (tout validé le 2026-11-29, § Réponses de David).
+- **État** : #3350 mergée. Faits : 0, 1, 1 bis, 2a, 2b, 2c. Frontière point / virgule (ADR 0046)
+  CODÉE et commitée sur la branche, poussée sans PR : porte `cli/core/door.ts`,
+  `WebReplEngine.executeTyped`, registre en langue interne (§ PR frontière de la virgule —
+  écriture, en fin de journal). 45 029 tests verts, `check:incremental` 0 erreur, cliquet et lint
+  rapide tenus, `docs:check-a-jour` vert.
+- **Prochaine action** : (1) la revue `code-reviewer` (opus) a été lancée en tâche de fond le
+  2026-11-29 ; si son rapport est perdu (session vidée), la RELANCER sur
+  `git diff origin/main...HEAD -- src` avec les 5 points du journal (appelants d'`execute` à
+  virgule, consommateurs de `solve-latex.ts`, `writeTyped`, `readTyped`, refus de `dans [-3,3]`) ;
+  (2) corriger ses findings, noter la revue ici ; (3) `git merge origin/main`, push, ouvrir la PR,
+  `pnpm pr:merger <n>` ; (4) après merge : ce bloc, puis `.intégrer` (réponses Q-a à Q-e,
+  § Réponses de David).
+- **En attente de David** : rien de bloquant. Lui ont été dites, sans réponse demandée : les 4
+  limites de la PR (texte de `.stats` / `.linreg` encore à la virgule dans le registre ; quatre
+  appels de traduction dans `calcul.ts` ; `°` et `π` lus dans `execute` ; pas de vérification à
+  l'écran).
 - **Ordre validé** : frontière de la virgule → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
-- **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `plafond-02` → 1000 ;
-  Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S partout) — NE PAS reposer.
-  Q3 de la PR 2c et « `answer` à la virgule » : REMPLACÉS par l'ADR 0046.
+- **Tranché** (2026-11-29, § Réponses de David) : Q-F1 « ; » des commandes gardé ; Q-F2 objets de
+  l'Atelier sur le même fichier de traduction ; Q-F3 `pnpm math` à l'étape 4 ; `.intégrer` Q-a à
+  Q-e ; refus gardé pour `dans` + paramètre ; V141, V142 au registre des écarts. Plus l'ancien :
+  `unitChoice: 'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` → 1000 ; Q24 ; `signes-06` ;
+  `.résoudre` : S partout — NE PAS reposer.
 - **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et
   un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
-  `exactValueToShow` ; `interval` est une fabrique importée dans `solve.command.ts` ; sonder par
-  `WebReplEngine.execute` (script `tsx`), jamais `pnpm math`.
+  `exactValueToShow` ; sonder par `WebReplEngine.execute` / `executeTyped` (script `tsx`), jamais
+  `pnpm math` ; `readExactValue` (`statistics/`) lit la virgule, partagé avec le bloc : ne pas le
+  changer ; ADR et glossaire sont sur la BRANCHE, pas encore sur `main`.
 - **Worktree / branche** : `../ubumaths-wt-registre-reference`,
-  `refactor/registre-reference-frontiere-virgule` (ADR, glossaire et journal commités dessus : le
-  dépôt principal avait un fichier modifié par une autre session, pull impossible).
+  `refactor/registre-reference-frontiere-virgule`.
 
 ---
 
@@ -1010,3 +1021,37 @@ Comportements de la phase 0 validés, et :
   Q-e lignes de corpus validées par la liste (8 lignes).
 - `sqrt(x+a)=1` et `x-x=a` → `S = ∅` : portés au registre des écarts, pas corrigés maintenant.
 - `dans` + paramètre : le refus est gardé ; à rouvrir sur un cas réel.
+
+## PR frontière de la virgule — écriture (2026-11-29)
+
+Branche `refactor/registre-reference-frontiere-virgule`. V141 et V142 inscrits au registre des écarts.
+
+- **La porte** : `cli/core/door.ts` — `readTyped` (ligne tapée → langue interne, ou refus de
+  `1,2,3` et `max(1,5)` avec la forme corrigée) et `writeTyped` (réponse → virgule, messages
+  compris). `WebReplEngine.executeTyped` les réunit ; `execute` reste en langue interne (c'est lui
+  que juge le corpus et qu'appelle l'Atelier après ses substitutions).
+- **Fichier de traduction** : `atelier/decimal-comma.ts` → `cli/core/decimal-comma.ts` (déplacé tel
+  quel). Plus aucun import de `atelier/` dans `cli/`.
+- **Sorti des commandes** : `decimalCommaInput` de `.solve` ; `decimalPoint` des mots-clés (`en`,
+  `dans`, `de … à`) et la virgule du centre de `.taylor` ; `frenchDecimals` de `solve-latex.ts`
+  (réponses au point) ; la virgule décimale de `.stats` et `.linreg`. `intervalTyped` (#3350) retiré :
+  la citation de la ligne tapée est le travail de la porte (`[-3.3]` redit `[-3,3]`).
+- **Ajouté derrière la porte** : `dans [-3,3]` refusé (une virgule entre deux chiffres n'est ni
+  décimale ni séparatrice ; sans ce refus, le parseur des ensembles d'élève la lisait à la française).
+- **Tests** : `cli/web/__tests__/porte-virgule.test.ts` (33 cas ; preuve rouge : 27 échecs avant le
+  code) ; réécrits en langue interne : `solve-lecture`, `solve-dans-parametre`,
+  `web-repl-engine-statistics` ; la garde R5 `resoudre-registre` compare l'Atelier au registre
+  passé par la porte. Corpus et « connues fausses » : aucune retouche.
+- **Mesures** : `mathAST` + `questions` + `routes` + `atelier` + `components` 45 029 verts ;
+  `check:incremental` 0 erreur ; cliquet tenu ; lint rapide propre.
+- **Limites, dites à David** :
+  1. Le texte de `.stats` et `.linreg` est celui du bloc de statistiques, écrit en français dans le
+     registre (`Moyenne = 7,75`) ; seul leur `latex` est au point. Le passer au point demande de
+     séparer les nombres des phrases dans `statistics/` et `ubumark/utils/scatter-lines.ts`.
+  2. L'Atelier appelle encore les fonctions de traduction à quatre endroits de `calcul.ts` (l. 2234,
+     2269, 4459, 4525) et retraduit ses propres résultats (`resultWithDecimalComma`) : il fait ses
+     substitutions entre la lecture et l'appel au registre. Une lecture unique en tête de
+     `runInput` est une PR à part.
+  3. `°` et `π` restent lus par `readTypedLine`, à l'intérieur d'`execute` (inchangé).
+  4. Pas de vérification à l'écran : aucun `.svelte` touché, les réponses de l'Atelier sont
+     celles de `runInput`, couvertes par ses tests.
