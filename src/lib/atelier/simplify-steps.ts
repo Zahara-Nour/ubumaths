@@ -69,7 +69,7 @@ export interface SimplifiedSteps {
  * qu'elles disent deux choses — sur `√12 + √3`, « on simplifie le radical »
  * puis « on regroupe les termes semblables ».
  */
-function collapseRepeats(steps: readonly RenderedStep[]): readonly RenderedStep[] {
+export function collapseRepeats(steps: readonly RenderedStep[]): readonly RenderedStep[] {
 	return steps.filter((step, index) => {
 		if (index === 0) return true;
 		const previous = steps[index - 1];
@@ -133,7 +133,7 @@ export function simplifySteps(expression: string): SimplifiedSteps | null {
 		const simplified = simplifiedKeepingDomain(node);
 		if (simplified === null) return null;
 		const { full, domain } = simplified;
-		const alternative = engineAlternative(node, full, () => rendered(full) ?? undefined);
+		const alternative = engineAlternative(node, full, (calc) => rendered(calc) ?? undefined);
 		// Des étapes, mais aucune qui garde le domaine : la ligne garde
 		// l'expression, sans étapes
 		const shown = rendered(domain.kept);

@@ -38,7 +38,7 @@ import { applyRule, applyRulesDeepOnceTracked } from '../pattern/rule';
 import { nodesEqual } from '../pattern/match';
 import { canonicalForm } from '../normal';
 import { segmentLengthOracle } from '../assumptions';
-import { findNodes, mapNode } from '../transforms';
+import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { isFunction } from '../guards';
 import type { SchoolLevel } from '../common/step-renderer-base';
 import { getPedagogicalSimplifyRuleDescription } from './descriptions-fr';
@@ -209,7 +209,7 @@ function rejectUnsupported(node: MathNode): void {
  * state is avoided so concurrent calls (e.g. parallel server requests) do
  * not corrupt each other's IDs.
  */
-function createStepFactory(): (
+export function createStepFactory(): (
 	rule: string,
 	before: MathNode,
 	after: MathNode,
@@ -270,6 +270,38 @@ function withValuesTogether(
 }
 
 /**
+ * Les réciproques qui se lisent avant ce qu'elles contiennent (L63, David
+ * 2026-11-29) : `e^{ln(x²)} = x²`, car e^{ln a} = a. Le passage remontant
+ * récrivait d'abord `ln(x²)` en `2 ln x`, qui ne vaut que pour x > 0 : le
+ * calcul arrivait à x² par une étape fausse pour x < 0.
+ */
+const OUTER_FIRST_RULE_NAMES: ReadonlySet<string> = new Set(['exp-ln', 'exp-ln-inverse']);
+
+/**
+ * Un passage descendant des réciproques de `OUTER_FIRST_RULE_NAMES` ; l'arbre
+ * d'entrée (même référence) si aucune ne s'applique.
+ */
+function applyOuterFirst(
+	rules: readonly Rule[],
+	node: MathNode
+): { result: MathNode; steps: { ruleName: string; before: MathNode; after: MathNode }[] } {
+	const outer = rules.filter((rule) => OUTER_FIRST_RULE_NAMES.has(rule.name));
+	const steps: { ruleName: string; before: MathNode; after: MathNode }[] = [];
+	if (outer.length === 0) return { result: node, steps };
+	const result = mapNodeTopDown(node, (n) => {
+		for (const rule of outer) {
+			const transformed = applyRule(rule, n);
+			if (transformed !== null) {
+				steps.push({ ruleName: rule.name, before: n, after: transformed });
+				return transformed;
+			}
+		}
+		return n;
+	});
+	return steps.length === 0 ? { result: node, steps } : { result, steps };
+}
+
+/**
  * Apply pattern rules to fixpoint, recording one `PedagogicalSimplifyStep`
  * per rule firing. Each iteration calls `applyRulesDeepOnceTracked`, which
  * is a single bottom-up pass that fires the highest-priority matching rule
@@ -297,7 +329,10 @@ function runPatternLoop(
 			return { result: current, steps, aborted: true };
 		}
 		const before = current;
-		const { result: after, steps: ruleSteps } = applyRulesDeepOnceTracked(rules, current);
+		// Les réciproques d'abord, de haut en bas ; sinon le passage remontant
+		const outer = applyOuterFirst(rules, current);
+		const { result: after, steps: ruleSteps } =
+			outer.steps.length > 0 ? outer : applyRulesDeepOnceTracked(rules, current);
 
 		// Each rule firing in this iteration produces one step. We snapshot
 		// `before` (current at iter start) and `after` (whole tree after

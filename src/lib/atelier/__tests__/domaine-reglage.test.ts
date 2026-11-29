@@ -414,13 +414,15 @@ describe('restes de la revue du § 4.2', () => {
 		expect(line('.simplifier ln(x)/ln(x)+sqrt(-x)').alternative).toBeUndefined();
 	});
 
-	// `ln(x²) → 2 ln x` ne vaut que pour x > 0 : pas d'étapes sous « pour x ≠ 0 »
-	it.each(['.simplifier ln(x^2)-ln(x^2)', '.simplifier e^(ln(x^2))'])(
-		'%s : le bouton ne montre pas d’étape fausse pour x < 0',
-		(input) => {
-			expect(line(input).alternative?.steps).toBeUndefined();
-		}
-	);
+	// `ln(x²) → 2 ln x` ne vaut que pour x > 0 : pas cette étape sous « pour x ≠ 0 ».
+	// Depuis le 2026-11-29 (L63, V80), le bouton montre le geste qui vaut :
+	// `ln(x²) − ln(x²) = 0` d'un coup, `e^{ln(x²)} = x²` car e^{ln a} = a
+	it.each([
+		['.simplifier ln(x^2)-ln(x^2)', ['tidy-collect-like-terms']],
+		['.simplifier e^(ln(x^2))', ['exp-ln']]
+	])('%s : le bouton ne montre pas d’étape fausse pour x < 0', (input, rules) => {
+		expect(line(input).alternative?.steps?.map((step) => step.rule)).toEqual(rules);
+	});
 
 	it('.simplifier e^(ln(x)) : les étapes restent', () => {
 		expect(line('.simplifier e^(ln(x))').alternative?.steps?.length).toBeGreaterThan(0);

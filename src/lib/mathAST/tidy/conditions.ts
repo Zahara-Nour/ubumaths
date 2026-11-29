@@ -427,6 +427,12 @@ export function domainChanges(
 	const setBefore = letter === null ? null : setOf(was, letter);
 	const setAfter = letter === null ? null : setOf(now, letter);
 	const readable = setBefore !== null && setAfter !== null;
+	// Plusieurs lettres, lues lettre par lettre (V81, L65) : le même domaine, ou
+	// élargi, se voit sur les ensembles et non sur l'écriture des conditions
+	if (letter === null) {
+		const byLetters = widenedByLetters(was, now, lost, [...letters]);
+		if (byLetters !== undefined) return byLetters;
+	}
 	const narrows = readable ? !isIncluded(setBefore, setAfter) : gained.length > 0;
 	if (narrows && letter === null) return narrowedByLetters(was, now, lost, gained);
 	// Le domaine rétrécit sans qu'on lise les ensembles (une lettre, famille périodique) :
@@ -446,11 +452,13 @@ export function domainChanges(
 
 /**
  * Plusieurs lettres, le domaine rétrécit (§ 5, L5) : accepté quand chaque
- * condition d'après porte sur une seule lettre (l'ensemble d'après est alors
- * un produit, non vide si chaque lettre garde un point) et que chaque
- * condition perdue s'en déduit par les signes de ses facteurs (`xy > 0` ⇐
- * `x > 0 et y > 0`). La condition : celles gagnées, élaguées lettre par
- * lettre. Sinon `null`, comme avant : jamais une condition fausse.
+ * condition d'après porte sur une seule lettre, ou est affine en plusieurs
+ * lettres qu'aucune autre condition ne partage (`x + y > 0` avec `z > 0`, L62)
+ * — l'ensemble d'après est alors un produit, non vide si chaque morceau garde
+ * un point — et que chaque condition perdue s'en déduit par les signes de ses
+ * facteurs (`xy > 0` ⇐ `x > 0 et y > 0`, `(x+y)z > 0` ⇐ `x + y > 0 et z > 0`).
+ * La condition : celles gagnées, élaguées lettre par lettre. Sinon `null`,
+ * comme avant : jamais une condition fausse.
  */
 function narrowedByLetters(
 	was: readonly DomainCondition[],
@@ -459,16 +467,27 @@ function narrowedByLetters(
 	gained: readonly DomainCondition[]
 ): DomainChangeDetail | null {
 	const sets = new Map<string, Domain>();
+	const atoms = new Map<string, number>();
+	const atomLetters: string[] = [];
 	for (const condition of now) {
 		const where = conditionSet(condition);
-		if (where === null) return null;
-		sets.set(
-			where.letter,
-			intersect(sets.get(where.letter) ?? { kind: 'universal' }, where.domain)
-		);
+		if (where !== null) {
+			sets.set(
+				where.letter,
+				intersect(sets.get(where.letter) ?? { kind: 'universal' }, where.domain)
+			);
+			continue;
+		}
+		const atom = affineAtom(condition);
+		if (atom === null) return null;
+		atoms.set(atom.key, atom.signs);
+		atomLetters.push(...getVariables(condition.expression));
 	}
+	// Un morceau affine ne partage aucune lettre : sinon on ne voit plus s'il reste un point
+	const letters = [...atomLetters, ...sets.keys()];
+	if (new Set(letters).size !== letters.length) return null;
 	if ([...sets.values()].some(isEmpty)) return null;
-	if (!lost.every((condition) => impliedBySigns(condition, sets))) return null;
+	if (!lost.every((condition) => impliedBySigns(condition, sets, atoms))) return null;
 	const written = writable(gained);
 	if (written === null) return null;
 	const common = was.filter((c) => !lost.includes(c));
@@ -480,7 +499,170 @@ function narrowedByLetters(
 			letter
 		)
 	);
-	return { conditions: written.filter((c) => conditions.includes(c)), narrows: true };
+	return {
+		conditions: written.filter((c) => byLetter(c) === undefined || conditions.includes(c)),
+		narrows: true
+	};
+}
+
+/**
+ * Plusieurs lettres, lues lettre par lettre (V81, L65) : chaque condition porte
+ * sur une lettre, ou s'en déduit par les signes (`xy > 0` avec `x > 0` et
+ * `y > 0`), ou en fait déduire une (`xy > 0` avec `y > 0` dit `x > 0`). Les deux
+ * domaines sont alors des produits, comparés lettre par lettre : le même →
+ * `[]` ; élargi → le domaine d'avant, pour chaque lettre que la perte touche
+ * (`ln(xy) − ln y → ln x` : « x > 0 et y > 0 », l'écriture tapée le dit).
+ * `undefined` : ni l'un ni l'autre, la lecture d'avant décide.
+ */
+function widenedByLetters(
+	was: readonly DomainCondition[],
+	now: readonly DomainCondition[],
+	lost: readonly DomainCondition[],
+	letters: readonly string[]
+): DomainChangeDetail | null | undefined {
+	const before = byLetters(was);
+	const after = byLetters(now);
+	if (before === null || after === null) return undefined;
+	const setIn = (read: ByLetters, letter: string): Domain =>
+		read.sets.get(letter) ?? { kind: 'universal' };
+	// Jamais définie : aucune condition n'a de sens
+	if (letters.some((letter) => isEmpty(setIn(before, letter)))) return null;
+	const widens = letters.every((letter) => isIncluded(setIn(before, letter), setIn(after, letter)));
+	if (!widens) return undefined;
+	const same = letters.every((letter) => isIncluded(setIn(after, letter), setIn(before, letter)));
+	if (same) return { conditions: [], narrows: false };
+	const touched = new Set(lost.flatMap((c) => [...getVariables(c.expression)]));
+	const conditions: TidyCondition[] = [];
+	for (const letter of letters) {
+		if (!touched.has(letter)) continue;
+		const written = writable(before.conditions.get(letter) ?? []);
+		if (written === null) return null;
+		conditions.push(...pruned(written, [], letter));
+	}
+	return { conditions, narrows: false };
+}
+
+/** Des conditions lues lettre par lettre : l'ensemble de chaque lettre, et ses conditions. */
+interface ByLetters {
+	readonly sets: ReadonlyMap<string, Domain>;
+	readonly conditions: ReadonlyMap<string, readonly DomainCondition[]>;
+}
+
+/**
+ * Les conditions lues lettre par lettre, `null` si l'une ne s'y ramène pas :
+ * celles d'une lettre donnent son ensemble ; une condition de plusieurs lettres
+ * est impliquée par les signes des autres (`xy > 0` ⇐ `x > 0 et y > 0`), ou
+ * en fait déduire une d'une lettre (`xy > 0` et `y > 0` → `x > 0`), qui la
+ * remplace : elles disent le même ensemble.
+ */
+function byLetters(conditions: readonly DomainCondition[]): ByLetters | null {
+	const sets = new Map<string, Domain>();
+	const perLetter = new Map<string, DomainCondition[]>();
+	const add = (condition: DomainCondition): boolean => {
+		const where = conditionSet(condition);
+		if (where === null) return false;
+		sets.set(
+			where.letter,
+			intersect(sets.get(where.letter) ?? { kind: 'universal' }, where.domain)
+		);
+		perLetter.set(where.letter, [...(perLetter.get(where.letter) ?? []), condition]);
+		return true;
+	};
+	let pending = conditions.filter((condition) => !add(condition));
+	let progress = pending.length > 0;
+	while (progress) {
+		progress = false;
+		pending = pending.filter((condition) => {
+			if (impliedBySigns(condition, sets)) {
+				progress = true;
+				return false;
+			}
+			const deduced = deducedFactor(condition, sets);
+			if (deduced !== null && add(deduced)) {
+				progress = true;
+				return false;
+			}
+			return true;
+		});
+	}
+	return pending.length === 0 ? { sets, conditions: perLetter } : null;
+}
+
+/** Les facteurs d'un produit, parenthèses traversées : `x(2y)` → x, 2, y. */
+function factorsOf(node: MathNode): MathNode[] {
+	if (node.type === 'delimiter') return factorsOf(node.content);
+	if (node.type === 'multiplication') return [...factorsOf(node.left), ...factorsOf(node.right)];
+	return [node];
+}
+
+/**
+ * Un produit dont tous les facteurs sauf un ont un signe connu, strict : la
+ * condition sur le facteur qui reste, d'une seule lettre (`xy > 0` et `y > 0`
+ * → `x > 0` ; `y < 0` → `−x > 0`). `null` sinon.
+ */
+function deducedFactor(
+	condition: DomainCondition,
+	sets: ReadonlyMap<string, Domain>
+): DomainCondition | null {
+	if (condition.relation === 'defined') return null;
+	const factors = factorsOf(condition.expression);
+	if (factors.length < 2) return null;
+	let unknown: MathNode | null = null;
+	let negative = false;
+	for (const factor of factors) {
+		const signs = signsOf(factor, sets);
+		if (signs === POSITIVE) continue;
+		if (signs === NEGATIVE) {
+			negative = !negative;
+			continue;
+		}
+		if (unknown !== null) return null;
+		unknown = factor;
+	}
+	if (unknown === null || getVariables(unknown).size !== 1) return null;
+	const expression = negative && condition.relation !== 'nonzero' ? opposite(unknown) : unknown;
+	return { ...condition, expression };
+}
+
+/**
+ * Une condition affine en plusieurs lettres (`x + y > 0`, `2x − y ≠ 0`) : elle
+ * garde toujours un point (un coefficient n'est pas nul). Sa clé et les signes
+ * qu'elle laisse à son expression ; `null` sinon.
+ */
+function affineAtom(condition: DomainCondition): { key: string; signs: number } | null {
+	if (condition.relation === 'defined') return null;
+	if (getVariables(condition.expression).size < 2 || !isAffine(condition.expression)) return null;
+	const signs =
+		condition.relation === 'positive'
+			? POSITIVE
+			: condition.relation === 'nonnegative'
+				? POSITIVE | ZERO
+				: NEGATIVE | POSITIVE;
+	return { key: hashMathNode(canonical(condition.expression)), signs };
+}
+
+/** Une somme de nombres et de lettres au premier degré, chacune seule dans son terme. */
+function isAffine(node: MathNode): boolean {
+	switch (node.type) {
+		case 'number':
+		case 'variable':
+			return true;
+		case 'delimiter':
+			return isAffine(node.content);
+		case 'opposite':
+		case 'positive':
+			return isAffine(node.operand);
+		case 'addition':
+		case 'subtraction':
+			return isAffine(node.left) && isAffine(node.right);
+		case 'multiplication': {
+			const letters = getVariables(node).size;
+			const numbers = [node.left, node.right].filter((side) => getVariables(side).size === 0);
+			return letters === 1 && numbers.length === 1 && isAffine(node.left) && isAffine(node.right);
+		}
+		default:
+			return false;
+	}
 }
 
 /** Les signes qu'une expression peut prendre : −, 0, + (masque). */
@@ -490,8 +672,12 @@ const POSITIVE = 4;
 const ANY_SIGN = NEGATIVE | ZERO | POSITIVE;
 
 /** La condition vaut-elle partout où chaque lettre est dans son ensemble ? */
-function impliedBySigns(condition: DomainCondition, sets: ReadonlyMap<string, Domain>): boolean {
-	const signs = signsOf(condition.expression, sets);
+function impliedBySigns(
+	condition: DomainCondition,
+	sets: ReadonlyMap<string, Domain>,
+	atoms?: ReadonlyMap<string, number>
+): boolean {
+	const signs = signsOf(condition.expression, sets, atoms);
 	switch (condition.relation) {
 		case 'positive':
 			return signs === POSITIVE;
@@ -510,8 +696,17 @@ function impliedBySigns(condition: DomainCondition, sets: ReadonlyMap<string, Do
  * seule lettre se lit sur son ensemble, un nombre par sa valeur. Ce qu'on ne
  * sait pas lire (`x + y`) : tous les signes.
  */
-function signsOf(node: MathNode, sets: ReadonlyMap<string, Domain>): number {
+function signsOf(
+	node: MathNode,
+	sets: ReadonlyMap<string, Domain>,
+	atoms?: ReadonlyMap<string, number>
+): number {
 	const letters = getVariables(node);
+	// Une expression de plusieurs lettres dont une condition dit le signe (`x + y > 0`)
+	if (atoms !== undefined && atoms.size > 0 && letters.size > 1) {
+		const known = atoms.get(hashMathNode(canonical(node)));
+		if (known !== undefined) return known;
+	}
 	if (letters.size === 0) {
 		const value = decimalValue(node);
 		if (value === null) return ANY_SIGN;
@@ -524,18 +719,21 @@ function signsOf(node: MathNode, sets: ReadonlyMap<string, Domain>): number {
 	}
 	switch (node.type) {
 		case 'delimiter':
-			return signsOf(node.content, sets);
+			return signsOf(node.content, sets, atoms);
 		case 'opposite':
-			return negated(signsOf(node.operand, sets));
+			return negated(signsOf(node.operand, sets, atoms));
 		case 'multiplication':
-			return product(signsOf(node.left, sets), signsOf(node.right, sets));
+			return product(signsOf(node.left, sets, atoms), signsOf(node.right, sets, atoms));
 		case 'division':
 			// Le dénominateur nul est exclu par sa propre condition
-			return product(signsOf(node.numerator, sets), signsOf(node.denominator, sets) & ~ZERO);
+			return product(
+				signsOf(node.numerator, sets, atoms),
+				signsOf(node.denominator, sets, atoms) & ~ZERO
+			);
 		case 'superscript': {
 			const exponent = extractRational(node.superscript);
 			if (exponent === null || exponent.d !== 1n || exponent.n === 0n) return ANY_SIGN;
-			const base = signsOf(node.base, sets) & (exponent.n < 0n ? ~ZERO : ANY_SIGN);
+			const base = signsOf(node.base, sets, atoms) & (exponent.n < 0n ? ~ZERO : ANY_SIGN);
 			const odd = (exponent.n < 0n ? -exponent.n : exponent.n) % 2n === 1n;
 			if (odd) return base;
 			return (base & ZERO) | (base & (NEGATIVE | POSITIVE) ? POSITIVE : 0);

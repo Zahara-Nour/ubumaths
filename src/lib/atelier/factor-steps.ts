@@ -26,7 +26,8 @@ import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { astOf } from './parse';
 import { summaryOf } from './steps-summary';
 import { keepingDomain } from '#lib/mathAST/pedagogical-simplify/keep-domain.ts';
-import { domainAlternative, type DomainAlternative } from './domain-guard';
+import { engineAlternative, type DomainAlternative } from './domain-guard';
+import { collapseRepeats } from './simplify-steps';
 
 // =============================================================================
 // Types
@@ -112,10 +113,13 @@ function renderedSteps(steps: Parameters<PedagogicalSimplifyRenderer['renderAll'
 	summary?: readonly RenderedStep[];
 } {
 	const renderer = new PedagogicalSimplifyRenderer();
-	const detailed = renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'detailed' });
+	// Deux étapes d'une même passe (`ln(xy)` deux fois) se rendent pareil : une seule (V80)
+	const detailed = collapseRepeats(
+		renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'detailed' })
+	);
 	const summary = summaryOf(
 		detailed,
-		renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'summarized' })
+		collapseRepeats(renderer.renderAll(steps, { schoolLevel: 'lycee', verbosity: 'summarized' }))
 	);
 	return { steps: detailed, ...(summary !== undefined && { summary }) };
 }
@@ -145,11 +149,10 @@ export function factorSteps(expression: string): FactoredOutcome {
 		});
 		// Le domaine est gardé (David, 2026-10-26) : `x/x` n'a rien à factoriser,
 		// la simplification par x passe par le bouton, avec sa condition
-		const { kept: result, lost, narrows } = keepingDomain(node, full);
-		const alternative =
-			lost === null || lost.length === 0 || full.steps.length === 0
-				? undefined
-				: domainAlternative(full.result, lost, renderedSteps(full.steps), narrows);
+		// Le bouton : le calcul entier, fini sous condition (V80 : `ln(xy) − ln(xy)`
+		// → `0`, pour xy > 0), comme celui de `.simplifier`
+		const { kept: result } = keepingDomain(node, full);
+		const alternative = engineAlternative(node, full, (calc) => renderedSteps(calc.steps));
 		const withAlternative = alternative === undefined ? {} : { alternative };
 
 		const latex = toLatex(result.result);

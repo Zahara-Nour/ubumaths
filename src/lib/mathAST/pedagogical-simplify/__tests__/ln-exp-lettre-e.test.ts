@@ -70,3 +70,20 @@ describe('factoriser calcule nombre × nombre', () => {
 		expect(toLatex(r.result)).toBe(expected);
 	});
 });
+
+// L63 (David, 2026-11-29) : `e^{ln a} = a` se lit avant ce qu'il y a dedans.
+// Le passage remontant récrivait d'abord `ln(x²)` en `2 ln x`, qui ne vaut que
+// pour x > 0 : le bouton « pour x ≠ 0 » n'avait plus d'étape à montrer
+describe('une réciproque se lit avant son intérieur', () => {
+	it.each([
+		['e^{\\ln(x^2)}', 'x^2'],
+		['e^{\\ln(3x^2)}', '3 x^2']
+	])('%s → %s en une étape exp-ln', (input, expected) => {
+		const r = generatePedagogicalSimplifySteps(parseLatex(input), {
+			intent: 'auto',
+			schoolLevel: 'lycee'
+		});
+		expect(toLatex(r.result)).toBe(expected);
+		expect(r.steps.map((step) => step.rule)).toEqual(['exp-ln']);
+	});
+});
