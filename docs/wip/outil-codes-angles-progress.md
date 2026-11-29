@@ -1,21 +1,22 @@
 ---
 title: Lot codes-angles — angles égaux (n° 91) et angle droit à un sommet de trois côtés (n° 92)
 date: 2026-11-29
-status: outil 91 livré (#3407), outil 92 à faire
+status: outils 91 (#3407) et 92 (#3424) livrés, lot fini
 ---
 
 # Lot `codes-angles`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3407._
+_Mis à jour le 2026-11-29, après #3424._
 
-- **État** : outil 91 livré (#3407, mergée) ; 92 codé et relu, PR ouverte.
-  · **Prochaine action** : merge de la PR, puis passer le 92 au § 4 « Livré » d'`outils-manquants.md`
-  et clore le lot `codes-angles` (`outils-lots.md`). · **En attente de David** : rien. · **Pièges en cours** :
-  un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs) ; coin rentrant
-  mesuré sous 180° (limite connue). · **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`,
-  `feat/outil-codes-angles-92`.
+- **État** : lot fini : outil 91 (#3407) et outil 92 (#3424) livrés, passés au § 4 « Livré »
+  d'`outils-manquants.md` ; lot `codes-angles` marqué fait dans `outils-lots.md`. · **Prochaine
+  action** : aucune ; journal à verser (archive) quand David clôt le chantier. Le lot suivant sur
+  `codes.ts` est `codes-symetrique` (n° 94). · **En attente de David** : rien. · **Pièges en
+  cours** : un coin porte un seul code ; coin rentrant mesuré sous 180° ; un point où se croisent
+  deux segments n'est un sommet que s'il est le bout d'un côté. · **Worktree / branche** : retirés
+  par `pr:merger`.
 
 ## Outil n° 91 — phase 0 (2026-11-29)
 
