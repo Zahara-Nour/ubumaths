@@ -108,6 +108,14 @@ function paveGeometry(check: PaveCheck, points: ReadonlyMap<string, Position>): 
 			`verifier: ${name} : la fuyante [${check.points[0]}${check.points[4]}] doit être oblique (ni horizontale ni verticale)`
 		);
 	}
+	// Fuyante aussi large ou aussi haute que la face : une arête du fond tombe sur une de devant
+	const width = Math.abs(ab.x) + Math.abs(bc.x);
+	const height = Math.abs(ab.y) + Math.abs(bc.y);
+	if (Math.abs(Math.abs(u.x) - width) <= eps || Math.abs(Math.abs(u.y) - height) <= eps) {
+		throw new PaveAuthorError(
+			`verifier: ${name} : la fuyante [${check.points[0]}${check.points[4]}] fait se chevaucher deux arêtes ; la raccourcir ou l’allonger`
+		);
+	}
 	const vertices = [...front, ...front.map((p) => ({ x: p.x + u.x + 0, y: p.y + u.y + 0 }))];
 	// Le coin de devant d'où la fuyante entre dans la face : son sommet du fond est caché
 	const xMin = Math.min(...front.map((p) => p.x));
@@ -267,22 +275,44 @@ function strayFeedback(
 	eps: number
 ): string {
 	const { vertices, given, missing } = geometry;
-	const edges: Segment[] = [...given, ...missing];
-	if (edges.some((edge) => sameCarrier(s, edge, eps))) return PAVE_OVERSHOOT_FEEDBACK;
 	const onVertex = (p: Position) => vertices.findIndex((v) => near(v, p, eps));
 	const [i, j] = [onVertex(s.a), onVertex(s.b)];
-	// Une diagonale : entre deux sommets, pas une arête
+	// Une diagonale : entre deux sommets, pas une arête (même sur la droite d'une fuyante)
 	if (i !== -1 && j !== -1) return NOT_AN_EDGE_FEEDBACK;
-	// Une fuyante de travers : elle part d'un coin de devant (B, C ou D)
+	const edges: Edge[] = [
+		...given.map((g, k): Edge => ({ ...g, ends: k < 4 ? FRONT_EDGES[k] : [0, 4], hidden: false })),
+		...missing
+	];
+	const overlapped = edges.filter((edge) => overlaps(s, edge, eps));
+	// Une fuyante de travers, trop longue : elle part d'un coin de devant (B, C ou D) et
+	// ne recouvre aucune autre arête (sinon elle prolonge un côté de la face)
 	const from = [i, j].find((k) => k >= 1 && k <= 3);
-	if (from !== undefined) {
-		const name = edgeName(check, [from, from + 4], named);
-		const first = edgeName(check, [0, 4], named);
-		return name && first
-			? `${name} doit être parallèle à ${first} et de la même longueur.`
-			: FUYANTE_FEEDBACK;
+	if (from !== undefined && overlapped.every((edge) => isFuyanteOf(edge, from))) {
+		return fuyanteFeedback(check, from, named);
 	}
+	if (edges.some((edge) => sameCarrier(s, edge, eps))) return PAVE_OVERSHOOT_FEEDBACK;
 	return NOT_AN_EDGE_FEEDBACK;
+}
+
+const isFuyanteOf = (edge: Edge, from: number) =>
+	edge.ends[0] === from && edge.ends[1] === from + 4;
+
+function fuyanteFeedback(check: PaveCheck, from: number, named: boolean): string {
+	const name = edgeName(check, [from, from + 4], named);
+	const first = edgeName(check, [0, 4], named);
+	return name && first
+		? `${name} doit être parallèle à ${first} et de la même longueur.`
+		: FUYANTE_FEEDBACK;
+}
+
+/** Le segment recouvre-t-il une partie (de longueur non nulle) de l'arête ? */
+function overlaps(s: Segment, edge: Segment, eps: number): boolean {
+	if (!sameCarrier(s, edge, eps)) return false;
+	const d = sub(edge.b, edge.a);
+	const length = Math.hypot(d.x, d.y);
+	const along = (p: Position) => ((p.x - edge.a.x) * d.x + (p.y - edge.a.y) * d.y) / length;
+	const [t0, t1] = [along(s.a), along(s.b)].sort((x, y) => x - y);
+	return Math.min(t1, length) - Math.max(t0, 0) > eps;
 }
 
 /**
@@ -315,7 +345,13 @@ export function judgePave(
 	const pieces = mergeSegments([...given, ...drawn], eps);
 	for (const edge of missing) {
 		if (!coveringPiece(edge, pieces, eps)) {
-			return { status: 'incorrect', feedback: missingFeedback(check, edge, vertices, named) };
+			// Une fuyante commencée mais trop courte : sa longueur, pas « il manque »
+			const [from] = edge.ends;
+			const started = from < 4 && drawn.some((s) => liesOn(s, edge, eps));
+			const feedback = started
+				? fuyanteFeedback(check, from, named)
+				: missingFeedback(check, edge, vertices, named);
+			return { status: 'incorrect', feedback };
 		}
 	}
 	// 3. Le style : les cachées en tirets, les autres en trait plein

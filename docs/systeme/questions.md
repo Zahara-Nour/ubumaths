@@ -1145,9 +1145,11 @@ A ; B ; C ; D ; E` (`; F ; G ; H` en plus : les noms du fond, absents de la figu
    L'élève trace les sept autres arêtes au segment, avec un interrupteur Trait plein · Tirets (`dashedChoice`
    de l'écran, `TapOptions.dashed`) : réponse `segment(…;tirets)`. Segments fusionnés par droite porteuse comme
    pour le carré (une arête en morceaux compte pour une) ; une arête donnée repassée ne compte pas. Messages,
-   dans l'ordre : trait qui n'est pas une arête (« Un de tes traits dépasse du pavé. » sur la droite d'une
-   arête ; « [CG] doit être parallèle à [AE] et de la même longueur. » pour un trait qui part de B, C ou D ;
-   « Ce trait n'est pas une arête du pavé. » sinon, diagonale comprise), arête oubliée (« Il manque une arête :
+   dans l'ordre : trait qui n'est pas une arête (diagonale entre deux sommets : « Ce trait n'est pas une arête
+   du pavé. » ; trait qui part de B, C ou D sans recouvrir une autre arête, de travers ou trop long : « [CG]
+   doit être parallèle à [AE] et de la même longueur. » ; sur la droite d'une arête : « Un de tes traits
+   dépasse du pavé. » ; sinon « Ce trait n'est pas une arête du pavé. »), arête oubliée (fuyante commencée
+   mais trop courte : le message de longueur) (« Il manque une arête :
    celle qui part de C. », « Il manque l'arête [FG]. »), arête dans le mauvais style (« [EF] est cachée :
    trace-la en tirets. », « [FG] se voit : trace-la en trait plein. »). Sommets A à E en `visible=faux`, ou
    sans F, G, H : les messages disent le coin (« celle qui part du coin en haut à droite de la face de

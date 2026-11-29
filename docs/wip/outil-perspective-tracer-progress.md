@@ -10,7 +10,7 @@ status: outil 102 codé, PR à ouvrir
 
 _Mis à jour le 2026-11-30, avant la PR de l'outil 102._
 
-- **État** : outil 102 codé et testé (commit 3bbb516e91), revue `code-reviewer` (Opus) lancée, résultat à lire (après un `/clear` : la relancer sur `origin/main...HEAD`), PR pas ouverte.
+- **État** : outil 102 codé et testé (commit 3bbb516e91), revue `code-reviewer` (Opus) faite et corrigée (fuyante de travers, trop longue ou trop courte → message de longueur ; diagonale d'abord ; fuyante qui fait se chevaucher deux arêtes refusée), PR pas ouverte.
 - **Prochaine action** : corriger la revue, `merge origin/main`, PR, `pnpm pr:merger`, ligne 102 au § 4 « Livré » d'`outils-manquants.md`, clore le lot.
 - **En attente de David** : rien.
 - **Pièges en cours** : la figure à compléter est aussi touchée par `triangle-losange` et `figure-composee-plus` (en cours) : `merge origin/main` avant la PR.

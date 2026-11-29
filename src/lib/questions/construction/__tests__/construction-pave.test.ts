@@ -284,20 +284,41 @@ describe('pave — erreurs', () => {
 		});
 	});
 
-	it('une fuyante trop courte (même direction) : dépasse pas, mais n’arrive pas', () => {
+	const CG_LENGTH = '[CG] doit être parallèle à [AE] et de la même longueur.';
+
+	it('une fuyante trop courte (même direction) : sa longueur', () => {
 		const answer = [BF, seg(8, 6, 9, 7), DH, EF, FG, GH, HE];
-		expect(judge(UP_RIGHT, answer)).toEqual({
-			status: 'incorrect',
-			feedback: 'Il manque une arête : celle qui part de C.'
-		});
+		expect(judge(UP_RIGHT, answer)).toEqual({ status: 'incorrect', feedback: CG_LENGTH });
 	});
 
-	it('une fuyante trop longue : dépasse du pavé', () => {
+	it('une fuyante trop longue : sa longueur', () => {
 		const answer = [BF, seg(8, 6, 11, 9), DH, EF, FG, GH, HE];
-		expect(judge(UP_RIGHT, answer)).toEqual({
+		expect(judge(UP_RIGHT, answer)).toEqual({ status: 'incorrect', feedback: CG_LENGTH });
+	});
+
+	it('une fuyante verticale, sur la droite de [BC] : sa direction', () => {
+		const answer = [BF, seg(8, 6, 8, 8), DH, EF, FG, GH, HE];
+		expect(judge(UP_RIGHT, answer)).toEqual({ status: 'incorrect', feedback: CG_LENGTH });
+	});
+
+	it('un côté de la face prolongé : dépasse du pavé', () => {
+		expect(judge(UP_RIGHT, [...UP_RIGHT_ANSWER, seg(8, 2, 8, 9)])).toEqual({
 			status: 'incorrect',
 			feedback: PAVE_OVERSHOOT_FEEDBACK
 		});
+	});
+
+	it('cube à fuyante (2 ; 2) : la diagonale [AC], sur la droite (AE), n’est pas une arête', () => {
+		const cube = figure('pave A ; B ; C ; D ; E', [
+			'A = point(3, 2)',
+			'B = point(7, 2)',
+			'C = point(7, 6)',
+			'D = point(3, 6)',
+			'E = point(5, 4)',
+			'polygone(A, B, C, D)',
+			'segment(A, E, trait="tirets")'
+		]);
+		expect(judge(cube, [seg(3, 2, 7, 6)]).feedback).toBe(NOT_AN_EDGE_FEEDBACK);
 	});
 
 	it('une diagonale de face : pas une arête', () => {
@@ -397,6 +418,11 @@ describe('pave — refus à l’écriture', () => {
 	it('sommet du fond hors des nœuds', () => {
 		const body = UP_RIGHT_BODY.map((l) => (l.startsWith('E =') ? 'E = point(4.5, 3.5)' : l));
 		expect(refused(body)).toThrow('nœuds');
+	});
+
+	it('fuyante aussi large que la face : deux arêtes se chevauchent', () => {
+		const body = UP_RIGHT_BODY.map((l) => (l.startsWith('E =') ? 'E = point(8, 4)' : l));
+		expect(refused(body)).toThrow('se chevaucher');
 	});
 
 	it('pavé qui sort de la fenêtre', () => {
