@@ -2,18 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit (PR des fichiers à ouvrir)._
+_Mis à jour le 2026-11-29, après #3408 (PR de rangement ouverte)._
 
-- **État** : phase 0 validée par David (« je valide », toutes les recommandations, outils 106 et 107
-  compris). Lot écrit : 4 modèles neufs (`scripts/questions/idees-6e-geometrie-base-neufs/`, 65
-  specs vertes) et 6 variations de 4 publiés (`…-publies/`, migration de contenu générée).
-- **Prochaine action** : PR des fichiers, CI, merge ; puis worktree de rangement, `create-questions
---publier` des 4 neufs par David (chemin absolu), migration de rangement, `db:migrate`.
+- **État** : 4 brouillons créés en prod par David (6fd368e5, e2a67ab0, 9a0f5acb, ee6f2ff8). La
+  migration de contenu des 4 publiés est déjà en prod (emportée par le `db:migrate --include-all`
+  d'une autre session) : 6 variations vues à l'écran sur des copies locales, toutes justes.
+  Migration de rangement générée (20261129201236), intégration verte, preuve rouge faite.
+- **Prochaine action** : `security-auditor`, merge de la PR de rangement, `migration list --linked`,
+  `db:migrate` ; puis relecture de David dans `/dev/modeles?point=CM2-088` (et CM2-095, CM2-096).
 - **En attente de David** : rien avant le merge.
-- **Pièges en cours** : le texte à trous (N2) se juge sur la position AFFICHÉE des étiquettes ; le
-  script Python écrit « =étiquette », `scripts/questions/trous-attendus.ts` les place (relancer après
-  le Python). Modèles réservés : 7685b599, 464b1661, 5834743b, 82351474.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-geometrie-base`, `docs/idees-6e-geometrie-base`.
+- **Pièges en cours** : texte à trous (N2) jugé sur la position AFFICHÉE (`trous-attendus.ts`) ;
+  noms des points petits sur téléphone = outil n° 37, pas un défaut du lot. Modèles réservés :
+  7685b599, 464b1661, 5834743b, 82351474.
+- **Worktree / branche** : `../ubumaths-wt-idees-6e-geometrie-base-rangement`,
+  `feat/idees-6e-geometrie-base-rangement`.
 
 Page à cocher : https://claude.ai/artifact/TLLGHdSyT5tZziiiRerwaz (Oui / Non / Autrement + note,
 collection `verdicts`).
@@ -51,3 +53,7 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles).
   Codes de N4) ; ids locaux retirés des fichiers.
 - Erreurs prévues : les cases sont des choix, des trous ou des figures à compléter ; leurs erreurs
   typiques sont dans les specs, et les messages des figures sont ceux des juges (outils 85, 86).
+- 2026-11-29 : #3408 mergée. David crée les 4 brouillons en prod. Migration de contenu trouvée déjà
+  jouée en prod (variations comptées par MCP : 5, 5, 4, 3). Essai local des 6 variations publiées
+  (copies « (essai local) ») : justes ; noms des points à ~6 px sur téléphone (outil n° 37, déjà noté).
+  Migration de rangement générée, garde des niveaux verte, intégration verte et rouge sans le SQL.
