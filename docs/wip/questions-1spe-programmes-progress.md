@@ -9,15 +9,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3435 (lot 1 mergé)._
+_Mis à jour le 2026-11-30, PR de rangement du lot 1 ouverte._
 
-- **État** : lot 1 (6 modèles de listes, points 206-210, 367) mergé (#3435). Captures relues : juste / faux /
-  solution, clair et sombre, propres.
-- **Prochaine action** : David lance `create-questions --publier` avec le chemin ABSOLU de ce worktree ; puis
-  commiter les ids écrits en tête des fichiers, générer la migration de rangement (couvrir-un-niveau.md § 6.3),
-  `security-auditor`, PR, `db:migrate` par David, relecture `/dev/modeles?statut=draft&titre=Python`, publication.
-  Ensuite lot 2 (suites).
-- **En attente de David** : `! pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-questions-1spe-programmes-rangement/scripts/questions/1spe-programmes-1 --publier`
+- **État** : lot 1 mergé (#3435) ; brouillons créés en prod par David ; migration de rangement
+  `20261129230104_questions_1spe_programmes_1_rangement_tags` (générée, test vert, `security-auditor` sans bloquant) : § 3 ter.
+- **Prochaine action** : CI verte, `pnpm check:migrations --pr <n>`, merge ; `migration list --linked` (aucune
+  autre en attente) ; `db:migrate` lancé par David ; vérifier en prod (nœud, un tag, brouillon) ; relecture
+  `/dev/modeles?statut=draft&titre=Python` ; publication (`publier-lot.ts`). Ensuite lot 2 (suites).
+- **En attente de David** : `db:migrate` après le merge, puis sa relecture.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
   chaque appel. Pas de dictionnaire. La case compare SANS tolérance ; `exiger: boucle` ne voit pas une liste en
@@ -107,6 +106,15 @@ Vérifications :
 - **Base locale + aperçu admin** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; essai temporaire
   `e2e/verifs/lot-1spe-programmes.spec.ts` + `lot-1spe-cas.json`, non commités, effacés avec l'accord de David) : les 18
   solutions → « Juste », les 54 erreurs typiques → « Faux » : 72/72 (6,0 min).
+
+## 3 ter. Lot 1 en prod : brouillons et rangement (2026-11-30)
+
+Lot 1 mergé (#3435). Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de
+rangement) : 2190563d (206), bfa71107 (207), 372b299a (208), 663021b5 (209), 11d71cdb (210), 359d806a (367) ;
+relevés en prod par le générateur et le `security-auditor` (draft, sans nœud ni tag). Migration générée
+`20261129230104_questions_1spe_programmes_1_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local
+(5 cas du lot) ; `security-auditor` : rien de bloquant (aucune règle d'accès, statut inchangé, gardes tout-ou-rien,
+`updated_at` préservé, rollback gardé). Accès : personne de plus (brouillons).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
