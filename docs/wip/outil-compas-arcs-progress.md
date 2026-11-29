@@ -1,32 +1,23 @@
 ---
 title: Chantier outil-compas-arcs — arcs de cercle (n° 84), puis reports bout à bout (n° 83)
 date: 2026-11-29
-status: phase 0 de l'outil 84 écrite, en attente de David
+status: outils 84 (#3353) et 83 livrés
 ---
 
 # Chantier `outil-compas-arcs`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la PR de l'outil 84._
+_Mis à jour le 2026-11-29, outil 83 prêt pour la PR._
 
-- **État** : outil 84 codé (4037da48db) et doc système à jour (ef0873cc3b) ; rendu vu à l'écran (aperçu,
-  juste, mauvais côté) ; revue faite : reprise d'un arc en deux morceaux impossible au geste (aimantation du
-  départ), clavier sur papier uni limité à 180°, `d` du SVG non testé — corrections confiées à un agent le 2026-11-29 : à la reprise, `git status` (ses
-  changements peuvent être là, non commités) ; s'ils manquent, refaire ces trois corrections.
-- **Prochaine action** : corrections de la revue, puis PR et `pnpm pr:merger` ; ensuite l'outil 83.
-- **En attente de David** : supprimer ou non `src/lib/questions/construction/__tests__/zz-exemple-arc.test.ts`
-  (brouillon non suivi d'un agent, contenu repris dans `construction-arc.test.ts`).
-- **Pièges en cours** : `colorier-region` touche aussi la case « figure » : `merge origin/main` avant la PR ;
-  capture d'écran du navigateur de test cassée (`page.screenshot`) : exporter le DOM par `console.warn` en
-  morceaux de 6 000 caractères, puis Playwright sur le fichier.
-- **À la clôture du lot** (demande de la session « outils », 2026-11-29) : dans le même commit de doc sur
-  `main`, retirer de « Notes » du lot `demi-droite` (`outils-lots.md`) le début « attend la fin de
-  `compas-arcs` (même code : figure composée) ; » (garder « CM2-095 sans modèle, CM2-088 ») et y ajouter en
-  une ligne : nouveau genre `arc` (`verifier: arc(A, O, B)`, `ArcCheck`) dans `CONSTRUCTION_CHECK_KINDS` /
-  `CHECK_TOOL`, hors figure composée (refus dans `coherenceError`) ; touchés : `types/construction.ts`,
-  `construction-parser.ts`, `judge.ts`, `drawing.ts`, `FigureACompleterView.svelte`, `answer.ts`.
-- **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs` · serveur de dev 5177.
+- **État** : outil 84 livré (#3353) ; outil 83 codé, revu (Opus), corrigé, rendu vu (juste / trop court) ;
+  PR de `feat/outil-compas-arcs-83` ouverte. Les deux outils du lot sont faits.
+- **Prochaine action** : CI verte → `pnpm pr:merger` ; puis clôture du chantier (versement, journal archivé).
+- **En attente de David** : rien.
+- **Pièges en cours** : `colorier-region` et `figure-codes` touchent la case « figure » : `merge origin/main`
+  avant la PR ; capture d'écran du navigateur de test cassée : DOM par `console.warn` en morceaux de 6 000
+  caractères, puis Playwright sur le fichier (CSS : animations à 0 s, sinon image pâle).
+- **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs-83`.
 
 ## 1. Outil 84 — arcs de cercle : phase 0
 
@@ -84,8 +75,59 @@ David : « je te suis » sur les 6 questions : l'arc suit le doigt ; le Compas s
 cercle entier) ; un arc de trop = faux ; deux morceaux qui se suivent = juste ; quadrillage et papier uni
 tout de suite ; l'écriture du programme hors de l'outil.
 
+## 2. Outil 83 — reports bout à bout au compas : phase 0
+
+**Le besoin** (6G2C-2, CE2-043 « comparer des périmètres au compas », 6-148) : une figure est tracée (un
+triangle DEF, par exemple), avec une demi-droite [Ax). L'élève reporte au compas, sur [Ax), le côté [DE],
+puis [EF] à la suite, puis [FD] ; il obtient un point B tel que AB = le périmètre de DEF, et trace [AB].
+
+**Ce qui existe déjà** : le Report (prendre un écartement, piquer ailleurs, un cercle entier), l'aimant sur les
+intersections, et la règle « un point est construit s'il vient d'une intersection de traits construits ».
+Piquer le Report en A coupe [Ax) en un point construit ; piquer en ce point, etc. Il manque seulement **la
+vérification** (aucune ne juge une somme de longueurs) et son écriture.
+
+**Comportements proposés**
+
+- Nominal : DE = 3 cm, EF = 4 cm, FD = 2,5 cm. L'élève fait trois reports à la suite sur [Ax), trace [AB] :
+  AB = 9,5 cm, B construit → juste.
+- Limite : il reporte dans un autre ordre (FD, puis DE, puis EF) → juste (la longueur est la même).
+- Erreur, trop court : il oublie [FD] → AB = 7 cm → faux, « Ton segment est trop court : as-tu reporté tous
+  les côtés ? ».
+- Erreur, à l'œil : il trace [AB] de 9,5 cm sans compas (bout posé à l'œil) → faux, « Reporte les côtés au
+  compas, l'un après l'autre, sur [Ax). ».
+- Erreur, hors de la demi-droite : « Trace ton segment sur la demi-droite [Ax). » (message existant).
+
+**Questions à David**
+
+1. **Jugé sur la longueur totale seulement** (recommandé) : on regarde que B est construit et que AB = la
+   somme, pas l'ordre des reports. Cas rare : un triangle 3-4-5 dont l'élève reporte trois fois le côté de 4
+   (4 + 4 + 4 = 12 = 3 + 4 + 5) serait compté juste. Ou bien vérifier aussi que chaque côté a été reporté une fois ?
+2. **Ce que l'élève rend** : le segment [AB] tracé à la fin (recommandé, comme leur « tracer en bleu »), ou
+   seulement le point B placé ?
+3. **Écriture de l'auteur** (recommandé) : `verifier: segment AB = DE + EF + FD sur [Ax)` — la liste des
+   segments à mettre bout à bout ; marche pour un triangle, un rectangle (4 côtés), une ligne brisée, et pour
+   comparer deux figures (deux questions). Ou un raccourci `= perimetre(DEF)` en plus ?
+4. **Outils proposés** : Report · Segment (recommandé), sans règle graduée (sinon on mesure au lieu de
+   reporter) ni compas libre.
+5. **Papier** : papier uni seulement (recommandé : sur quadrillage, on compterait les carreaux).
+
+### 2 bis. Décisions (2026-11-29)
+
+David : « je te suis » sur les 5 questions : longueur totale seulement (B construit, AB = la somme) ; l'élève
+trace [AB] ; écriture `verifier: segment AB = DE + EF + FD sur [Ax)`, sans raccourci `perimetre` ; outils
+Report · Segment ; papier uni seulement.
+
 ## Journal
 
+- 2026-11-29 : outil 83 codé (agent Opus, genre `segment_somme`, module `segment-sum.ts`, 30 tests juge + 13
+  parseur) ; rendu vu par les gestes réels (juste, trop court) ; revue Opus : 1 important corrigé (écartement
+  de la figure déjà égal à la somme → erreur d'auteur, test rouge puis vert), 2 mineurs écrits dans
+  `docs/systeme/questions.md` (point caché non refusé, noms d'une lettre).
+- 2026-11-29 : phase 0 de l'outil 83 validée (« je te suis »).
+- 2026-11-29 : branche `feat/outil-compas-arcs-83` ; outil 83 vérifié manquant ; phase 0 écrite (§ 2).
+- 2026-11-29 : 84 passé au § 4 « Livré », lot `demi-droite` débloqué (958f882c8f) ; brouillon
+  `zz-exemple-arc.test.ts` supprimé (accord de David).
+- 2026-11-29 : #3353 mergée (outil 84) ; corrections de la revue dans 846ba6cde5.
 - 2026-11-29 : outil 84 codé (agent), tests verts (59 juge, 11 parseur, 5 navigateur) ; rendu vu ; revue
   Opus : 1 important, 2 mineurs, juge sans faux faux sur 660 cas tirés au hasard.
 - 2026-11-29 : phase 0 validée (« je te suis »).

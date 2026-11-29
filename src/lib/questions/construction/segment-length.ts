@@ -84,7 +84,7 @@ function labelOf(check: SegmentLengthCheck): string {
 }
 
 /** Longueur de la demi-droite issue de `o`, de direction `d` (unitaire), dans la fenêtre */
-function roomAlong(o: Position, d: Position, window: FigureShapes['window']): number {
+export function roomAlong(o: Position, d: Position, window: FigureShapes['window']): number {
 	if (!window) return Infinity;
 	let exit = Infinity;
 	if (d.x > 0) exit = Math.min(exit, (window.xMax - o.x) / d.x);
@@ -213,9 +213,12 @@ function assertNoCrossingAt(
 	}
 }
 
-/** Direction (unitaire) de la demi-droite `name` d'origine A ; erreur d'AUTEUR sinon */
-function rayOf(
-	check: SegmentLengthCheck,
+/**
+ * Direction (unitaire) de la demi-droite `name` d'origine A ; erreur d'AUTEUR sinon
+ * (aussi pour les reports bout à bout, outil n° 83)
+ */
+export function rayOf(
+	check: { point: string },
 	name: string,
 	a: Position,
 	shapes: FigureShapes,
@@ -258,7 +261,7 @@ export function assertSegmentLength(
 }
 
 /** `p` sur la demi-droite d'origine `a`, de direction `u` (unitaire), hors de `a` */
-function onRay(p: Position, a: Position, u: Position, eps: number): boolean {
+export function onRay(p: Position, a: Position, u: Position, eps: number): boolean {
 	const t = (p.x - a.x) * u.x + (p.y - a.y) * u.y;
 	const off = Math.abs((p.x - a.x) * u.y - (p.y - a.y) * u.x);
 	return t > eps && off <= eps;
@@ -283,7 +286,7 @@ export const SAME_DIRECTION = (2 * Math.PI) / 180;
  * Demi-droite donnée (Q15, David, 2026-11-09) : la règle s'y aimante exactement ;
  * deux traits ne fusionnent qu'à la tolérance de calcul près (radians)
  */
-const SAME_DIRECTION_ON_RAY = 1e-6;
+export const SAME_DIRECTION_ON_RAY = 1e-6;
 
 /** Un segment vu depuis A : sa direction, son bout le plus loin ; `throughA` si A est au milieu */
 export interface SeenSegment {
