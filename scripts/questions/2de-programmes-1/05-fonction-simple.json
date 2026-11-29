@@ -1,0 +1,66 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Fonctions Python > définir une fonction",
+		"point": "2-231"
+	},
+	"title": "Écrire une fonction simple en Python",
+	"description": "Écrire en Python une fonction simple : fonction polynôme du second degré, plus grand de deux nombres, tarif selon l'âge",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On considère la fonction $f$ définie par $f(x)={{a}}x^2-{{b}}x+{{c}}$.\n\nÉcris la fonction Python `f(x)` qui renvoie $f(x)$.\n\n```python-a-ecrire\nfonction: f\ndepart: |\n  def f(x):\n      return ...\nsolution: |\n  def f(x):\n      return {{a}} * x**2 - {{b}} * x + {{c}}\nessais: f(0) ; f(1) ; f(-2) ; f(3)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En Python, $x^2$ s'écrit `x**2` (ou `x * x`) ; `x^2` ne calcule pas un carré. La fonction renvoie `{{a}} * x**2 - {{b}} * x + {{c}}`."
+				]
+			},
+			"hint": "Attention : en Python, la puissance s'écrit `**`, et le signe × doit être écrit (`*`)."
+		},
+		{
+			"statement": "Écris la fonction `plus_grand(a, b)` qui renvoie le plus grand des deux nombres `a` et `b` (sans utiliser `max`).\n\n```python-a-ecrire\nfonction: plus_grand\ndepart: |\n  def plus_grand(a, b):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def plus_grand(a, b):\n      if a > b:\n          return a\n      else:\n          return b\nessais: plus_grand(3, 8) ; plus_grand(9, 2) ; plus_grand(5, 5) ; plus_grand(-4, -1)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On compare les deux nombres avec `if a > b:`. Si c'est vrai, on renvoie `a` ; sinon (`else`), on renvoie `b`."
+				]
+			},
+			"hint": "Une instruction `if … else` choisit entre deux réponses selon une comparaison."
+		},
+		{
+			"statement": "Dans un cinéma, la place coûte ${{p1}}~\\unit{€}$ pour les moins de $18$ ans et ${{p2}}~\\unit{€}$ à partir de $18$ ans.\n\nÉcris la fonction `tarif(age)` qui renvoie le prix de la place pour une personne d'âge `age`.\n\n```python-a-ecrire\nfonction: tarif\ndepart: |\n  def tarif(age):\n      if ...:\n          return ...\n      else:\n          return ...\nsolution: |\n  def tarif(age):\n      if age < 18:\n          return {{p1}}\n      else:\n          return {{p2}}\nessais: tarif(12) ; tarif(17) ; tarif(18) ; tarif(40)\n```",
+			"variables": [
+				{
+					"name": "p1",
+					"expression": "4..7"
+				},
+				{
+					"name": "p2",
+					"expression": "8..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Moins de $18$ ans » s'écrit `age < 18` : à $18$ ans, on paie déjà ${{p2}}~\\unit{€}$. Si la condition est vraie, on renvoie `{{p1}}` ; sinon, `{{p2}}`."
+				]
+			},
+			"hint": "Une personne de $18$ ans tout juste paie-t-elle le tarif réduit ? Choisis bien entre `<` et `<=`."
+		}
+	]
+}

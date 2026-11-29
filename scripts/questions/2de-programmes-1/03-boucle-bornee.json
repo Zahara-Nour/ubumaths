@@ -1,0 +1,54 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle bornée",
+		"point": "2-226"
+	},
+	"title": "Écrire une boucle bornée en Python",
+	"description": "Écrire en Python une fonction avec une boucle for : somme des entiers de 1 à n, capital au bout de n années, puissance par multiplications",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris la fonction `somme(n)` qui renvoie la somme $1+2+3+\\dots+n$ des entiers de $1$ à $n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: somme\ndepart: |\n  def somme(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def somme(n):\n      s = 0\n      for k in range(1, n + 1):\n          s = s + k\n      return s\nessais: somme(1) ; somme(4) ; somme(10)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`range(1, n + 1)` donne les entiers de $1$ à $n$ : la borne de droite est exclue. À chaque tour, `s = s + k` ajoute l'entier `k` à la somme."
+				]
+			},
+			"hint": "`range(a, b)` s'arrête juste avant `b` : quelle borne faut-il pour aller jusqu'à `n` ?"
+		},
+		{
+			"statement": "On place ${{c}}~\\unit{€}$ sur un compte qui rapporte ${{t}}~\\%$ d'intérêts par an : chaque année, le capital augmente de ${{t}}~\\%$.\n\nÉcris la fonction `capital(n)` qui renvoie le capital au bout de `n` années. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: capital\ndepart: |\n  def capital(n):\n      c = {{c}}\n      for k in range(n):\n          ...\n      return c\nsolution: |\n  def capital(n):\n      c = {{c}}\n      for k in range(n):\n          c = c * (1 + {{t}} / 100)\n      return c\nessais: capital(0) ; capital(1) ; capital(5)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "200|300|500|800"
+				},
+				{
+					"name": "t",
+					"expression": "2|4|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{t}}~\\%$, c'est multiplier par $1+\\dfrac{ {{t}} }{100}$. La boucle répète `n` fois `c = c * (1 + {{t}} / 100)`.",
+					"Chaque année, les intérêts se calculent sur le capital de l'année, pas sur le capital de départ."
+				]
+			},
+			"hint": "Augmenter de ${{t}}~\\%$ revient à multiplier par un même nombre : lequel ?"
+		},
+		{
+			"statement": "Écris la fonction `puissance(x, n)` qui renvoie $x^n$ en multipliant `n` fois le nombre `x` (sans utiliser `**`). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: puissance\ndepart: |\n  def puissance(x, n):\n      p = ...\n      for k in range(n):\n          ...\n      return p\nsolution: |\n  def puissance(x, n):\n      p = 1\n      for k in range(n):\n          p = p * x\n      return p\nessais: puissance(2, 0) ; puissance(3, 4) ; puissance(-2, 5) ; puissance(10, 1)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`p` commence à $1$ : multiplier par $1$ ne change rien, et $x^0=1$. La boucle répète `n` fois `p = p * x`."
+				]
+			},
+			"hint": "Par quel nombre faut-il commencer pour qu'une suite de multiplications ne soit pas faussée ?"
+		}
+	]
+}

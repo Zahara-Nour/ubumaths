@@ -1,0 +1,62 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions > variables et affectation",
+		"point": "2-225"
+	},
+	"title": "Écrire une formule en Python",
+	"description": "Écrire en Python une fonction qui renvoie une formule de plusieurs variables : prix TTC, aire d'un trapèze, moyenne pondérée",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le prix toutes taxes comprises (TTC) d'un article s'obtient en ajoutant au prix hors taxes (HT) une taxe de ${{t}}~\\%$ du prix HT.\n\nÉcris la fonction `prix_ttc(ht)` qui renvoie le prix TTC d'un article de prix HT `ht`.\n\n```python-a-ecrire\nfonction: prix_ttc\ndepart: |\n  def prix_ttc(ht):\n      return ...\nsolution: |\n  def prix_ttc(ht):\n      return ht * (1 + {{t}} / 100)\nessais: prix_ttc(100) ; prix_ttc(15) ; prix_ttc(0)\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La taxe vaut `ht * {{t}} / 100`. Le prix TTC est `ht + ht * {{t}} / 100`, c'est-à-dire `ht * (1 + {{t}} / 100)`."
+				]
+			},
+			"hint": "Ajouter ${{t}}~\\%$, c'est ajouter `ht * {{t}} / 100` à `ht`."
+		},
+		{
+			"statement": "L'aire d'un trapèze de grande base $B$, de petite base $b$ et de hauteur $h$ est $\\dfrac{(B+b)\\times h}{2}$.\n\nÉcris la fonction `aire_trapeze(B, b, h)` qui renvoie cette aire.\n\n```python-a-ecrire\nfonction: aire_trapeze\ndepart: |\n  def aire_trapeze(B, b, h):\n      return ...\nsolution: |\n  def aire_trapeze(B, b, h):\n      return (B + b) * h / 2\nessais: aire_trapeze(5, 3, 4) ; aire_trapeze(10, 6, 3) ; aire_trapeze(7, 2, 5)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les parenthèses sont nécessaires : `(B + b) * h / 2`. Sans elles, `B + b * h / 2` ne multiplierait que `b` par `h`."
+				]
+			},
+			"hint": "Python respecte les priorités de calcul : place des parenthèses autour de la somme des bases."
+		},
+		{
+			"statement": "À un contrôle, la note d'écrit compte ${{p}}$ fois et la note d'oral compte ${{q}}$ fois.\n\nÉcris la fonction `moyenne(ecrit, oral)` qui renvoie la moyenne pondérée des deux notes.\n\n```python-a-ecrire\nfonction: moyenne\ndepart: |\n  def moyenne(ecrit, oral):\n      return ...\nsolution: |\n  def moyenne(ecrit, oral):\n      return ({{p}} * ecrit + {{q}} * oral) / {{pq}}\nessais: moyenne(10, 10) ; moyenne(12, 18) ; moyenne(20, 5)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|4"
+				},
+				{
+					"name": "q",
+					"expression": "1|2"
+				},
+				{
+					"name": "pq",
+					"expression": "eval:p+q"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie chaque note par son coefficient, on ajoute, puis on divise par la somme des coefficients, ${{p}}+{{q}}={{pq}}$ : `({{p}} * ecrit + {{q}} * oral) / {{pq}}`."
+				]
+			},
+			"hint": "Une moyenne pondérée : somme des notes multipliées par leur coefficient, divisée par la somme des coefficients."
+		}
+	]
+}

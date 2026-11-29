@@ -8,15 +8,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 posée._
+_Mis à jour le 2026-11-29, lot 1 écrit (PR des fichiers)._
 
-- **État** : worktree créé, rien de codé ; case vérifiée dans l'aperçu admin (`test:verifs case-python`, 3/3) ;
-  phase 0 posée à David (§ 3).
-- **Prochaine action** : attendre ses réponses à la phase 0 (§ 3), puis relevé et lot 1.
-- **En attente de David** : la phase 0 (§ 3).
-- **Pièges en cours** : le juge ne refixe pas la graine avant le programme de l'élève (§ 3, Q3) → tout
-  programme avec `random` est jugé faux aujourd'hui ; aucun Python côté serveur (solution jamais exécutée au
-  tirage : l'essayer dans l'aperçu) ; écritures en prod → David avec `!`.
+- **État** : lot 1 (5 modèles sans hasard : 414, 225, 226, 227, 231) écrit et vérifié (§ 4) ; PR des fichiers
+  ouverte.
+- **Prochaine action** : CI verte → merge ; puis David crée les brouillons en prod
+  (`! pnpm tsx scripts/create-questions.ts --dir scripts/questions/2de-programmes-1 --publier`), commit des `id`,
+  migration de rangement générée, relecture dans `/dev/modeles`. Ensuite : retouche de la case (même graine,
+  chantier à part, D2) puis lot 2 (230, 234, 392).
+- **En attente de David** : rien pour l'instant (création en prod après le merge).
+- **Pièges en cours** : un départ `while ...:` boucle sans fin (vérif du script : délai par essai) ; aucun Python
+  côté serveur ; écritures en prod → David avec `!`.
 - **Worktree / branche** : `ubumaths-wt-questions-2de-programmes` · `feat/questions-2de-programmes`.
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
@@ -96,3 +98,29 @@ Q4 sur le nœud du point, 231 → Fonctions Python › définir une fonction ; Q
 (230, 392 : presque rien à écrire). Nouvelle piste : la ligne qui tire au hasard est DONNÉE dans le départ, et la
 case donne la même graine à l'élève et à la solution (retouche de l'outil 49 : `runOneGeneratorRefCase` refixe
 la graine avant l'appel de l'élève). Reposée à David avant d'écrire 230, 234, 392.
+
+**D2 (David, 2026-11-29, « je te suis »)** : (1) écrire d'abord les 5 modèles sans hasard (414, 225, 226, 227, 231) ; (2) hasard : retouche de la case (même graine pour l'élève et la solution, ligne du hasard donnée dans le
+départ), petit chantier à part après les 5 modèles, puis les 3 modèles 230, 234, 392.
+
+## 4. Lot 1 : programmes sans hasard (2026-11-29)
+
+Script `docs/wip/questions/lot-2de-programmes-1.py` → `scripts/questions/2de-programmes-1/` (5 modèles, 3
+variations chacun, niveau 4, `rangement` posé dans chaque fichier) :
+
+| Modèle                                    | Point | Nœud                                                 | Variations                                                              |
+| ----------------------------------------- | ----- | ---------------------------------------------------- | ----------------------------------------------------------------------- |
+| Écrire une suite d'instructions en Python | 414   | Algorithmique › Variables et instructions (notion)   | programme de calcul ; avec un carré ; remise + frais                    |
+| Écrire une formule en Python              | 225   | Variables et instructions › variables et affectation | prix TTC ; aire du trapèze ; moyenne pondérée                           |
+| Écrire une boucle bornée en Python        | 226   | Boucles › boucle bornée                              | somme 1..n ; capital ; puissance (`exiger: boucle`)                     |
+| Écrire une boucle non bornée en Python    | 227   | Boucles › boucle non bornée                          | années pour dépasser S ; rang où 1+…+n > S ; rebonds (`exiger: boucle`) |
+| Écrire une fonction simple en Python      | 231   | Fonctions Python › définir une fonction              | f(x) = ax² − bx + c ; plus grand ; tarif selon l'âge                    |
+
+Vérifications :
+
+- **Vrai Python** (`verifier` du script) : sur TOUS les tirages, la solution répond à chaque essai ; le départ et
+  3 erreurs typiques par variation ratent au moins un essai. Deux trous trouvés et bouchés : remise de 50 % (le
+  prix remisé égale la remise) retirée ; coefficients égaux de la moyenne (la moyenne simple est juste) exclus.
+- **`create-questions` en simulation** : 5/5 importables.
+- **Base locale + aperçu admin** (Playwright, ordi Chrome, clair et sombre) : les 15 variations, une réponse
+  juste → « Juste », une erreur typique → « Faux » avec l'essai raté cité : 30/30. Captures regardées (énoncé,
+  case, verdict).

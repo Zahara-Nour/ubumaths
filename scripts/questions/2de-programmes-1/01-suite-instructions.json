@@ -1,0 +1,78 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "2-414"
+	},
+	"title": "Écrire une suite d'instructions en Python",
+	"description": "Écrire en Python une fonction qui enchaîne plusieurs instructions : programme de calcul, programme avec un carré, prix après remise et frais de livraison",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- lui ajouter ${{a}}$ ;\n- multiplier le résultat par ${{b}}$ ;\n- soustraire ${{c}}$ au résultat.\n\nÉcris la fonction `programme(x)` qui renvoie le résultat obtenu en partant du nombre `x`.\n\n```python-a-ecrire\nfonction: programme\ndepart: |\n  def programme(x):\n      ...\n      return ...\nsolution: |\n  def programme(x):\n      y = x + {{a}}\n      y = y * {{b}}\n      y = y - {{c}}\n      return y\nessais: programme(0) ; programme(3) ; programme(-2) ; programme(10)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque étape devient une affectation qui remplace la valeur de `y` : `y = x + {{a}}`, puis `y = y * {{b}}`, puis `y = y - {{c}}`. La fonction renvoie `y`.",
+					"Attention à l'ordre : `x + {{a}} * {{b}}` multiplierait ${{a}}$ seulement, pas la somme."
+				]
+			},
+			"hint": "Range le résultat de chaque étape dans une variable : `y = x + …`, puis `y = y * …`."
+		},
+		{
+			"statement": "Voici un programme de calcul :\n\n- choisir un nombre ;\n- calculer son carré ;\n- ajouter au résultat ${{a}}$ fois le nombre de départ ;\n- soustraire ${{c}}$.\n\nÉcris la fonction `programme(x)` qui renvoie le résultat obtenu en partant du nombre `x`.\n\n```python-a-ecrire\nfonction: programme\ndepart: |\n  def programme(x):\n      ...\n      return ...\nsolution: |\n  def programme(x):\n      y = x * x\n      y = y + {{a}} * x\n      y = y - {{c}}\n      return y\nessais: programme(0) ; programme(1) ; programme(-3) ; programme(5)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`y = x * x` range le carré. Le nombre de départ est toujours dans `x` : `y = y + {{a}} * x` ajoute ${{a}}$ fois le nombre de départ, puis `y = y - {{c}}`.",
+					"Écrire `{{a}} * y` à la deuxième étape multiplierait le carré, pas le nombre de départ."
+				]
+			},
+			"hint": "Garde le nombre de départ dans `x` et le résultat dans une autre variable : tu as besoin de `x` à la troisième étape."
+		},
+		{
+			"statement": "Dans une boutique en ligne, on applique une remise de ${{r}}~\\%$ sur le prix d'un article, puis on ajoute ${{f}}~\\unit{€}$ de frais de livraison.\n\nÉcris la fonction `total(prix)` qui renvoie la somme à payer pour un article de prix `prix` (en euros).\n\n```python-a-ecrire\nfonction: total\ndepart: |\n  def total(prix):\n      ...\n      return ...\nsolution: |\n  def total(prix):\n      p = prix - prix * {{r}} / 100\n      p = p + {{f}}\n      return p\nessais: total(100) ; total(40) ; total(0)\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "10|20|25|30|40"
+				},
+				{
+					"name": "f",
+					"expression": "3..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La remise vaut `prix * {{r}} / 100` : `p = prix - prix * {{r}} / 100` donne le prix remisé. Puis `p = p + {{f}}` ajoute les frais. La fonction renvoie `p`.",
+					"L'ordre compte : les frais de livraison ne sont pas remisés."
+				]
+			},
+			"hint": "Calcule d'abord le prix après la remise, range-le dans une variable, puis ajoute les frais."
+		}
+	]
+}
