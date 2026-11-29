@@ -18,7 +18,7 @@ import {
 	decimalCommaLatex,
 	decimalCommaProse,
 	decimalCommaText
-} from '../decimal-comma';
+} from '#lib/mathAST/cli/core/decimal-comma.ts';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 
 // =============================================================================

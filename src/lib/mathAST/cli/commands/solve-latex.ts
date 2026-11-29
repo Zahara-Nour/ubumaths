@@ -14,7 +14,7 @@
  * `S = \mathbb{R}`, et les familles périodiques
  * `S = \left\{ a + 2k\pi \,;\, b + 2k\pi ,\; k \in \mathbb{Z} \right\}` (David,
  * 2026-11-03). La valeur approchée d'une solution en ln va au bouton ≈ ; seul
- * le seuil d'une suite la garde (`n > … \approx 10{,}32`, David, 2026-11-03).
+ * le seuil d'une suite la garde (`n > … \approx 10.32`, David, 2026-11-03).
  *
  * @module mathAST/cli/commands/solve-latex
  */
@@ -76,7 +76,7 @@ const MAX_PERIOD_INTEGER = 1000;
 // Solutions en ln : décimaux gardés, valeur approchée (décision de David,
 // 2026-10-09 — seuils des suites géométriques, 1re / Tle). Depuis le
 // 2026-11-03 (registre-reference), seul le SEUIL d'une inéquation la garde
-// (`n > … \approx 10{,}32`) ; une solution d'équation la laisse au bouton ≈.
+// (`n > … \approx 10.32`) ; une solution d'équation la laisse au bouton ≈.
 // =============================================================================
 
 /** Les logarithmes : une valeur qui en contient se lit avec sa valeur approchée. */
@@ -101,18 +101,13 @@ function hasLogarithm(node: MathNode): boolean {
 	);
 }
 
-/** Les décimaux d'une écriture LaTeX, à la française : `0.8` → `0{,}8`. */
-function frenchDecimals(latex: string): string {
-	return latex.replace(/(\d)\.(\d)/g, '$1{,}$2');
-}
-
 /**
  * Une valeur de la réponse en LaTeX : angles et registre décimal de la ligne
- * tapée, décimaux à la française (`1{,}5`).
+ * tapée, décimaux au point (`1.5`, langue interne : la porte écrit `1{,}5`).
  */
 export function solutionValueLatex(value: MathNode, writing: SolutionWriting): string {
 	const shown = writing.angles(value);
-	return frenchDecimals(toLatex(exactValueToShow(shown, { decimal: writing.decimal })));
+	return toLatex(exactValueToShow(shown, { decimal: writing.decimal }));
 }
 
 /** La valeur approchée à 2 décimales, point décimal (`10.32`). */
@@ -122,28 +117,26 @@ function rounded(value: number): string {
 }
 
 /**
- * Une valeur qui contient un ln, en LaTeX : décimaux gardés, à la française,
- * suivie de sa valeur approchée — `\dfrac{\ln(0{,}1)}{\ln(0{,}8)} \approx 10{,}32`.
+ * Une valeur qui contient un ln, en LaTeX : décimaux gardés,
+ * suivie de sa valeur approchée — `\dfrac{\ln(0.1)}{\ln(0.8)} \approx 10.32`.
  * `null` sans ln : l'appelant garde son écriture.
  */
 export function logarithmicValueLatex(value: MathNode, approximate?: number): string | null {
 	const tidied = exactValueToShow(value);
 	if (!hasLogarithm(tidied)) return null;
-	const written = frenchDecimals(toLatex(tidied));
+	const written = toLatex(tidied);
 	const approximation = approximate ?? computeNumericValue(value);
-	return approximation === null
-		? written
-		: `${written} \\approx ${frenchDecimals(rounded(approximation))}`;
+	return approximation === null ? written : `${written} \\approx ${rounded(approximation)}`;
 }
 
 /**
  * Une valeur qui contient un ln, en LaTeX, SANS sa valeur approchée (élément
- * d'un ensemble de solutions : le bouton ≈ la donne) — `\ln\left( 0{,}5 \right)`.
+ * d'un ensemble de solutions : le bouton ≈ la donne) — `\ln\left( 0.5 \right)`.
  * `null` sans ln.
  */
 export function logarithmicExactLatex(value: MathNode): string | null {
 	const tidied = exactValueToShow(value);
-	return hasLogarithm(tidied) ? frenchDecimals(toLatex(tidied)) : null;
+	return hasLogarithm(tidied) ? toLatex(tidied) : null;
 }
 
 /**
@@ -182,7 +175,7 @@ function thresholdOf(
 	return { bound: end.value, latexSign: open ? '>' : '\\geq', textSign: open ? '>' : '≥' };
 }
 
-/** Un seuil en LaTeX (`n > \dfrac{…}{…} \approx 10{,}32`), ou `null`. */
+/** Un seuil en LaTeX (`n > \dfrac{…}{…} \approx 10.32`), ou `null`. */
 function thresholdLatex(domain: Domain, variable: string): string | null {
 	const threshold = thresholdOf(domain);
 	if (threshold === null) return null;
@@ -299,7 +292,7 @@ function degreeAngle(radians: number, decimal: boolean): MathNode | null {
 		if (Math.abs(degrees * q - p) > allowed * q) continue;
 		const g = gcd(Math.abs(p), q);
 		const [top, bottom] = [p / g, q / g];
-		// Une écriture décimale finie (dénominateur 2^a·5^b) : `22.5`, à la française plus loin
+		// Une écriture décimale finie (dénominateur 2^a·5^b) : `22.5`
 		const finite = primeFactors(bottom).every((factor) => factor === 2 || factor === 5);
 		const magnitude = Math.abs(top);
 		const measure: MathNode = finite
@@ -328,7 +321,7 @@ export function degreeValues(
 		angles.push(angle);
 	}
 	return {
-		latex: angles.map((angle) => frenchDecimals(toLatex(angle))),
+		latex: angles.map((angle) => toLatex(angle)),
 		text: angles.map((angle) => toCustom(angle))
 	};
 }
@@ -373,15 +366,13 @@ function degreeMembers(
 		if (base === null) return null;
 		bases.push(base);
 	}
-	const periodLatex = frenchDecimals(toLatex(period));
+	const periodLatex = toLatex(period);
 	const periodText = toCustom(period);
 	// Une solution nulle : la période seule (`k \cdot 180°`), comme `kπ`
 	const isZero = (base: MathNode) => computeNumericValue(base) === 0;
 	return {
 		latex: bases.map((base) =>
-			isZero(base)
-				? `k \\cdot ${periodLatex}`
-				: `${frenchDecimals(toLatex(base))} + k \\cdot ${periodLatex}`
+			isZero(base) ? `k \\cdot ${periodLatex}` : `${toLatex(base)} + k \\cdot ${periodLatex}`
 		),
 		text: bases.map((base) =>
 			isZero(base) ? `k·${periodText}` : `${toCustom(base)} + k·${periodText}`
@@ -413,9 +404,7 @@ function familyMembers(
 	const member = (written: string, isZero: boolean, k: string) =>
 		isZero ? k : `${written} + ${k}`;
 	return {
-		latex: bases.map(({ base, isZero }) =>
-			member(frenchDecimals(toLatex(base)), isZero, term.latex)
-		),
+		latex: bases.map(({ base, isZero }) => member(toLatex(base), isZero, term.latex)),
 		text: bases.map(({ base, isZero }) => member(toCustom(base), isZero, term.text))
 	};
 }
@@ -565,7 +554,7 @@ export function solutionsLatex(
 			if (result.periodicSolutions !== undefined) return null;
 			const ordered = sorted(result.solutions);
 			const common = commonCondition(ordered);
-			// Une solution en ln garde ses décimaux (`\ln(0{,}5)`, S1), qu'elle soit
+			// Une solution en ln garde ses décimaux (`\ln(0.5)`, S1), qu'elle soit
 			// seule ou non (revue de la PR 2b)
 			const written = (value: MathNode) =>
 				logarithmicExactLatex(value) ?? solutionValueLatex(value, writing);
@@ -598,7 +587,7 @@ export function solutionsLatex(
  *
  * `null` quand il n'y a rien à montrer : solutions déjà entières ou décimales,
  * famille périodique, paramètre, ensemble infini, seuil qui donne déjà sa
- * valeur approchée (`n > \dfrac{\ln…}{\ln…} \approx 10{,}32`).
+ * valeur approchée (`n > \dfrac{\ln…}{\ln…} \approx 10.32`).
  */
 export function solutionsApproximationLatex(result: SolveResult): string | null {
 	if (result.status !== 'unique' && result.status !== 'multiple') return null;
@@ -613,17 +602,15 @@ export function solutionsApproximationLatex(result: SolveResult): string | null 
 /** Une borne d'intervalle : `+\infty`, `-\infty`, sinon la valeur mise au propre. */
 function boundLatex(value: MathNode, writing: SolutionWriting): string {
 	if (isInfinity(value)) return value.sign === 'negative' ? '-\\infty' : '+\\infty';
-	// Décimaux gardés dans les ln (`\ln(0{,}1)`, S1), à la française comme un seuil
+	// Décimaux gardés dans les ln (`\ln(0.1)`, S1), comme un seuil
 	const tidied = exactValueToShow(value);
-	return hasLogarithm(tidied)
-		? frenchDecimals(toLatex(tidied))
-		: solutionValueLatex(value, writing);
+	return hasLogarithm(tidied) ? toLatex(tidied) : solutionValueLatex(value, writing);
 }
 
 /**
  * Les bornes FINIES qui contiennent un ln, avec leur valeur approchée — dites
- * après un ensemble borné : `… \text{ avec } \dfrac{\ln(0{,}1)}{\ln(0{,}8)}
- * \approx 10{,}32`. Une borne qui revient n'est dite qu'une fois.
+ * après un ensemble borné : `… \text{ avec } \dfrac{\ln(0.1)}{\ln(0.8)}
+ * \approx 10.32`. Une borne qui revient n'est dite qu'une fois.
  */
 export function logarithmicBounds(domain: Domain): { latex: string; text: string }[] {
 	if (domain.kind !== 'interval_set') return [];

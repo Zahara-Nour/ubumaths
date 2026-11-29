@@ -4,7 +4,7 @@
  * paramètre ne se place pas dans l'intervalle. Elle était écartée en silence
  * — `x^2 = a dans [0 ; 1]` répondait `S = ∅`, faux pour a = 0,25 (x = 0,5).
  * Refus honnête, celui de V57. Et le refus d'un intervalle mal écrit cite la
- * ligne TAPÉE (`[-3,3]`), pas sa lecture (`[-3.3]`).
+ * ligne (`[-3,3]`) ; la porte (ADR 0046) rend sa virgule à `[-3.3]`.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -48,7 +48,7 @@ describe('.solve dans un intervalle : une solution qui dépend d’un paramètre
 
 	it('une lettre posée est une valeur : a := 0.25 puis x^2 = a dans [0 ; 1]', () => {
 		expect(flat(solved('a := 0.25', 'x^2=a dans [0;1]').answer)).toBe(
-			flat('S = \\left\\{ 0{,}5 \\right\\}')
+			flat('S = \\left\\{ 0.5 \\right\\}')
 		);
 	});
 
@@ -70,9 +70,34 @@ describe('.solve dans un intervalle mal écrit : le refus cite la ligne tapée',
 		);
 	});
 
-	it('une borne à virgule décimale se lit toujours', () => {
-		expect(flat(solved('x^2=0,25 dans [0 ; 0,8]').answer)).toBe(
+	it('une borne décimale se lit au point ; à la virgule, par la porte (ADR 0046)', () => {
+		expect(flat(solved('x^2=0.25 dans [0 ; 0.8]').answer)).toBe(
+			flat('S = \\left\\{ 0.5 \\right\\}')
+		);
+		expect(solved('x^2=0,25 dans [0 ; 0,8]').success).toBe(false);
+		expect(flat(new WebReplEngine().executeTyped('.solve x^2=0,25 dans [0 ; 0,8]').answer)).toBe(
 			flat('S = \\left\\{ 0{,}5 \\right\\}')
 		);
+	});
+
+	it('la porte cite la ligne tapée : dans [-3,3]', () => {
+		expect(new WebReplEngine().executeTyped('.solve x^2=4 dans [-3,3]').error?.message).toBe(
+			"Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « [-3,3] »."
+		);
+	});
+});
+
+// Revue de la PR (2026-11-29) : le refus visait aussi la virgule SUIVIE d'une
+// espace, qui sépare. `dans [0, 2π]` répondait sur `main` : il doit répondre encore
+describe('.solve dans un intervalle : une virgule suivie d’une espace sépare, elle est lue', () => {
+	it.each([
+		['sin(x)=0 dans [0, 2\\pi]', 'S=\\left\\{0\\,;\\,\\pi\\,;\\,2\\pi\\right\\}'],
+		['x^2=2 dans [0, 2]', 'S=\\left\\{\\sqrt{2}\\right\\}'],
+		['x^2=4 dans {1, 2}', 'S=\\left\\{2\\right\\}'],
+		['x^2=2 dans [0 , 1.5]', 'S=\\left\\{\\sqrt{2}\\right\\}']
+	])('%s', (line, answer) => {
+		const result = solved(line);
+		expect(result.success).toBe(true);
+		expect(flat(result.answer)).toBe(answer);
 	});
 });

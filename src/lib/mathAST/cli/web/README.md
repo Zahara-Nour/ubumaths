@@ -13,12 +13,12 @@ mènent à `/atelier`.
 
 ## Fichiers
 
-| Fichier              | Rôle                                                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| `web-repl-engine.ts` | `WebReplEngine` : `execute`, `getCommands`, `getEvalState`, `getState`, `getFunctions`      |
-| `types.ts`           | `ReplExecutionResult` (texte, arbre, LaTeX, valeurs exacte et approchée), `WebFunctionInfo` |
-| `french-errors.ts`   | Messages d'erreur du moteur traduits en français                                            |
-| `index.ts`           | Export de `WebReplEngine`                                                                   |
+| Fichier              | Rôle                                                                                                                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web-repl-engine.ts` | `WebReplEngine` : `execute` (langue interne), `executeTyped` (la porte : virgule décimale lue et écrite, ADR 0046), `getCommands`, `getEvalState`, `getState`, `getFunctions` |
+| `types.ts`           | `ReplExecutionResult` (texte, arbre, LaTeX, valeurs exacte et approchée), `WebFunctionInfo`                                                                                   |
+| `french-errors.ts`   | Messages d'erreur du moteur traduits en français                                                                                                                              |
+| `index.ts`           | Export de `WebReplEngine`                                                                                                                                                     |
 
 ## Lecteurs
 

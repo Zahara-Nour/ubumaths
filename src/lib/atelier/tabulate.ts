@@ -20,7 +20,7 @@ import { intervalDomainOf } from './interval';
 import { INTERNAL_LETTER } from './letter';
 import { readListValue } from '#lib/statistics/read-value.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
-import { decimalCommaText } from './decimal-comma';
+import { decimalCommaText } from '#lib/mathAST/cli/core/decimal-comma.ts';
 
 // =============================================================================
 // Types
