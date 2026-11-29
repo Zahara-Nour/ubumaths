@@ -18,6 +18,7 @@ import {
 	subRational,
 	mulRational,
 	divRational,
+	ceilRational,
 	negRational,
 	isZero as isRationalZero,
 	isNegative as isRationalNegative
@@ -78,6 +79,26 @@ export function isIntegerRatio(a: Rational, b: Rational): boolean {
 // =============================================================================
 // Lecture
 // =============================================================================
+
+/**
+ * Le nombre de périodes `p·π` à retirer de `q·π` pour l'amener dans
+ * ]−p/2 ; p/2] (au plus près de 0, le positif à égalité).
+ */
+export function turnsToCentre(q: Rational, p: Rational): bigint {
+	return ceilRational(subRational(divRational(q, p), { n: 1n, d: 2n }));
+}
+
+/**
+ * La base a un décalage sans π (c ≠ 0) et une des bases de même décalage
+ * s'écrit sans π modulo la période (`−2 + kπ` pour `π − 2 + kπ`). Sa famille
+ * s'écrit alors « en u, puis décalée » : la valeur sans π est la base, les
+ * autres de part et d'autre d'elle (`−3 − π/4 ; −3 ; π/4 − 3`), comme la
+ * réponse sans décalage (`−π/4 ; 0 ; π/4`). ADR 0047, amendement du 2026-11-29.
+ */
+export function hasPiFreeSibling(base: PiAffine, all: readonly PiAffine[], p: Rational): boolean {
+	if (isRationalZero(base.c)) return false;
+	return all.some((other) => sameRational(other.c, base.c) && isIntegerRatio(other.q, p));
+}
 
 /** `c + q·π` lu sur un nœud (`π/4`, `1 + π/2`, `−3π/2`) ; `null` sinon. */
 export function piAffineParts(node: MathNode): PiAffine | null {

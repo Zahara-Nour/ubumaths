@@ -12,7 +12,7 @@
 
 import type { MathNode } from '../types';
 import type { PeriodicSolutionFamily, Solution } from './types';
-import { add, divide, multiply, number } from '../factory';
+import { add, divide, multiply, number, subtract } from '../factory';
 import { canonicalForm } from '../normal';
 import { computeNumericValue } from '../eval/numeric-value';
 import { type PointKit, unionPeriodicPoints } from '../periodic-points';
@@ -44,6 +44,12 @@ const MAX_COMMON_MULTIPLE = 12;
 // Les solutions, points de la brique `periodic-points`
 // =============================================================================
 
+/** `x₀ + k·T` (k ≠ 0), écrit comme le solveur écrit ses solutions. */
+function shiftedValue(value: MathNode, k: number, period: MathNode): MathNode {
+	const turns = multiply(number(String(Math.abs(k))), period, 'implicit');
+	return canonicalForm(k < 0 ? subtract(value, turns) : add(value, turns));
+}
+
 /**
  * Une recopie `x₀ + k·T` garde les autres champs de la solution (exactitude,
  * condition) ; sa valeur approchée est celle calculée par la brique.
@@ -53,10 +59,7 @@ const SOLUTION_KIT: PointKit<Solution> = {
 	numeric: (solution) => solution.approximate ?? computeNumericValue(solution.value),
 	translate: (solution, k, period, numeric) => ({
 		...solution,
-		value:
-			k === 0
-				? solution.value
-				: canonicalForm(add(solution.value, multiply(number(String(k)), period.node, 'implicit'))),
+		value: k === 0 ? solution.value : shiftedValue(solution.value, k, period.node),
 		approximate: numeric
 	}),
 	multiplyPeriod: (period: MathNode, m: number) =>
@@ -78,7 +81,8 @@ const SOLUTION_KIT: PointKit<Solution> = {
  * chaque famille sont recopiées sur la période commune (`x₀ + k·T` pour
  * k = 0 … L/T − 1), dédoublonnées modulo cette période, puis la période est
  * réduite si l'ensemble le permet (diviseurs `options.divisors`, au plus
- * quatre divisions) ; de chaque orbite réunie, la base la plus proche de 0.
+ * quatre divisions) ; de chaque orbite réunie, la base la plus proche de 0,
+ * ou la valeur sans π de la famille quand il y en a une (`−2 + kπ`).
  */
 export function mergePeriodicFamilies(
 	families: readonly PeriodicSolutionFamily[],

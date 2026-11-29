@@ -39,8 +39,10 @@ export interface PointKit<P> {
 	/** Sa valeur approchée, `null` si on ne la connaît pas. */
 	readonly numeric: (point: P) => number | null;
 	/**
-	 * Le point `point + k·period` (k ≥ 0), de valeur approchée `numeric`.
+	 * Le point `point + k·period` (k ∈ ℤ), de valeur approchée `numeric`.
 	 * k = 0 : le point lui-même, recopié tel quel sur la période commune.
+	 * k < 0 : seulement pour ramener une base près de la valeur sans π de sa
+	 * famille (`5π/4 − 3` → `π/4 − 3`).
 	 */
 	readonly translate: (point: P, k: number, period: Period, numeric: number) => P;
 	/** `m·period` (m ≥ 2). */
