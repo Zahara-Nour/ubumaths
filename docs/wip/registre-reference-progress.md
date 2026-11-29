@@ -6,32 +6,30 @@ status: PR 2c mergée (#2501), .intégrer à préparer
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3350 et la décision « frontière de la virgule »._
+_Mis à jour le 2026-11-29, après #3350, l'ADR 0046 et l'inventaire de la frontière._
 
-- **État** : #3350 mergée (`dans` + paramètre). Faits : 0, 1, 1 bis, 2a, 2b, 2c. **David a validé le
-  2026-11-29 la frontière point / virgule** (§ Frontière de la virgule décimale, en fin de journal) :
-  commandes du registre en langue interne (point) en entrée ET en sortie, une porte unique devant
-  le registre traduit dans les deux sens, les outils ne traduisent plus rien. « Je me moque de
-  revenir sur un autre travail, je veux un code propre. »
-- **Prochaine action** : (1) écrire l'ADR qui complète le 0031 (skill `domain-modeling`) ;
-  (2) INVENTAIRE sans coder : qui traduit quoi, où (≈ 15 dossiers utilisent `decimalCommaInput` /
-  `toFrenchDecimal`, saisie des exercices comprise), cas piégeux (`.stats 1,2,3`, `max(1,5 ; 2)`,
-  `dans [0,1;1]`) ; (3) le rendre à David avec la phase 0, en mots simples. Puis seulement le code.
-- **En attente de David** : rien pour la frontière. Pour `.intégrer` (APRÈS la frontière) : Q-a à
-  Q-e de sa phase 0, sans réponse — les reposer ; la question des décimaux (écart 5) tombe avec la
-  frontière. Aussi sans réponse : porter `sqrt(x+a)=1` et `x-x=a` → `S = ∅` au registre des écarts ?
-  et refus plutôt que réponse sous condition pour `dans` + paramètre (choisi sans lui, dit).
+- **État** : #3350 mergée. Faits : 0, 1, 1 bis, 2a, 2b, 2c. Frontière point / virgule validée par
+  David le 2026-11-29, écrite dans l'ADR 0046 et `CONTEXT.md`. Inventaire et phase 0 écrits
+  (§ Frontière de la virgule — inventaire et phase 0, en fin de journal). **Aucun code.**
+- **Prochaine action** : attendre les réponses à Q-F1, Q-F2, Q-F3 et la validation des
+  comportements ; puis tests rouges, la porte (à partir de `readTypedLine`,
+  `cli/core/typed-line.ts`), retrait des traductions des commandes et de l'Atelier.
+- **En attente de David** : Q-F1 (le « ; » des commandes reste ?), Q-F2 (objets de l'Atelier hors
+  registre : même fichier de traduction ?), Q-F3 (`pnpm math` à son tour ?). Pour `.intégrer`
+  (APRÈS la frontière) : Q-a à Q-e de sa phase 0, sans réponse — les reposer. Aussi sans réponse :
+  porter `sqrt(x+a)=1` et `x-x=a` → `S = ∅` au registre des écarts ? et refus plutôt que réponse
+  sous condition pour `dans` + paramètre (choisi sans lui, dit).
 - **Ordre validé** : frontière de la virgule → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `plafond-02` → 1000 ;
   Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S partout) — NE PAS reposer.
-  ⚠️ Q3 de la PR 2c (virgule lue DANS `.résoudre`) et `decimal` au point / `answer` à la virgule sont
-  REMPLACÉS par la frontière.
+  Q3 de la PR 2c et « `answer` à la virgule » : REMPLACÉS par l'ADR 0046.
 - **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et
   un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
-  `exactValueToShow` (evaluation-numerique) ; `interval` est une fabrique importée dans
-  `solve.command.ts`.
-- **Worktree / branche** : aucun ; à recréer : `../ubumaths-wt-registre-reference`, branche
-  `refactor/registre-reference-frontiere-virgule`.
+  `exactValueToShow` ; `interval` est une fabrique importée dans `solve.command.ts` ; sonder par
+  `WebReplEngine.execute` (script `tsx`), jamais `pnpm math`.
+- **Worktree / branche** : `../ubumaths-wt-registre-reference`,
+  `refactor/registre-reference-frontiere-virgule` (ADR, glossaire et journal commités dessus : le
+  dépôt principal avait un fichier modifié par une autre session, pull impossible).
 
 ---
 
@@ -907,3 +905,98 @@ l'Atelier avant et après l'appel disparaissent ; le fichier de traduction quitt
 
 **Aussi validé** : un nouvel ADR qui complète le 0031 ; ce travail AVANT `.intégrer` ; inventaire
 complet d'abord, sans coder, rendu à David avec la phase 0.
+
+## Frontière de la virgule — inventaire et phase 0 (2026-11-29, À VALIDER par David)
+
+ADR écrit : [0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md) ; glossaire :
+« langue interne », « langue de saisie », « registre des commandes » (`CONTEXT.md`). Aucun code.
+
+### Qui traduit quoi aujourd'hui (grep du 2026-11-29, hors tests)
+
+**Dans le périmètre — le registre et ses entrées**
+
+| Où                                                   | Sens   | Ce qui est fait                                                                                               |
+| ---------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+| `cli/commands/solve.command.ts:921`                  | entrée | `decimalCommaInput`, importé de `atelier/` (dépendance à l'envers)                                            |
+| `cli/core/variable-argument.ts:548` (`decimalPoint`) | entrée | valeurs de `en`, bornes de `de … à`, intervalle de `dans` ; `CENTER` de `.taylor` lit `[.,]`                  |
+| `cli/web/web-repl-engine.ts:1682` (`.stats`)         | entrée | « ; » présent → virgule décimale ; sinon ancienne écriture, virgule séparatrice                               |
+| `cli/web/web-repl-engine.ts:1729` (`.linreg`)        | entrée | pareil, et un message qui réécrit la ligne à la virgule (l. 1743)                                             |
+| `cli/core/typed-line.ts` (`readTypedLine`)           | entrée | `°`, `π`, refus de `pi` : **l'embryon de la porte**, déjà appelé par `WebReplEngine.execute`, sans la virgule |
+| `atelier/calcul.ts:2234, 2269, 4459, 4525`           | entrée | `decimalCommaInput` avant l'appel ; `commaRefusal` l. 2262, 4337, 4453 (`1,2,3`, `max(1,5)`)                  |
+| `cli/commands/solve-latex.ts:106`                    | sortie | `0.3` → `0{,}3` dans `answer` et `latex` de `.solve` ; son texte reste au point                               |
+| `atelier/calcul.ts:4022-4111`                        | sortie | `resultWithDecimalComma` : texte, LaTeX, étapes, tableaux, notes                                              |
+| `cli/cli.ts`, `cli/repl.ts` (`pnpm math`)            | —      | aucune traduction, et pas de `readTypedLine` : appellent `registry.get` directement                           |
+
+**L'Atelier hors registre — même fichier de traduction (`atelier/decimal-comma.ts`, 373 lignes)**
+
+`parse.ts:272` (définitions : `decimalCommaInput` pour ce que tape l'élève, `legacyDecimalCommas`
+pour les textes rangés) ; affichage des objets : `formula.ts` (7 appels), `construction.ts` (3),
+`tabulate.ts` (2) ; champ MathLive : `mathfield.ts` `withDecimalCommas`, `DefinitionField.svelte`.
+
+**Hors périmètre — autres frontières, régies par l'ADR 0031, à ne pas toucher**
+
+- Réponse de l'élève à un exercice : `mathAST/decimal-comma.ts` (`bareDecimalCommaToPoint`,
+  `expectsSeparatorComma`) dans `answer-validator`, `required-form-validator`, `expected-errors`,
+  `correction-generator`, `math/index.ts` ; `normalizeDecimalComma` (`cosmetic-transforms`,
+  `error-kind`).
+- Affichage des exercices : `toFrenchDecimal` (`utils/french-math.ts`, 14 fichiers : cases
+  préremplies, `instance-generator`, `variable-resolver`, opérations posées, page à cocher) ;
+  `decimalPointToComma` (`mathAST/structure/`) ; `probability-tree-typst`.
+- Géométrie et textes rangés : `legacyDecimalCommas` (5 fichiers) ; bloc courbe : `courbe-parser`.
+
+### Mesuré sur `WebReplEngine.execute` (sonde du 2026-11-29)
+
+| Ligne                             | Aujourd'hui                             |
+| --------------------------------- | --------------------------------------- |
+| `.solve 2x = 0,6` / `2x = 0.6`    | `S = {0{,}3}` les deux ; texte au point |
+| `.simplify 0,5x + 0,5x`           | refus « , inattendu ici »               |
+| `.diff 0,5x^2`, `.integrate 0,5x` | refus (message vide)                    |
+| `.variations 0,5x^2`, `.domain …` | refus (message vide)                    |
+| `0,5 + 1`                         | refus ; `0.5 + 1` → `1.5`               |
+| `.eval 2a en a=1,5`               | 3                                       |
+| `.integrate x de 0,5 à 1`         | 3/8                                     |
+| `.taylor exp(x) en 0,5 ordre 2`   | lu, réponse au point                    |
+| `.solve x^2=0,25 dans [0;1]`      | `S = {0{,}5}`                           |
+| `.solve x^2=2 dans [0,1;1]`       | `S = ∅` (intervalle de 0,1 à 1)         |
+| `.solve x^2=0.25 dans [0,1]`      | refus (message vide)                    |
+| `max(1,5 ; 2)`                    | refus « Sépare … par une virgule »      |
+| `max(1,5)`                        | 5 (lecture interne : deux arguments)    |
+| `.stats 1,2,3` / `1;2;3`          | 3 valeurs                               |
+| `.stats 1,5 ; 2,5` / `1.5, 2.5`   | 2 valeurs                               |
+| `.linreg 1;2;3 : 2,1;3,9;6`       | `y = 1.95x + 0.1` (point)               |
+
+Corpus du registre (211 entrées) : **déjà en langue interne** — 25 lignes et 15 réponses au point,
+aucune virgule décimale ; 10 lignes portent un « ; » de commande (`dans [0;1]`, `; t`).
+
+### Comportements proposés (phase 0)
+
+Derrière la porte (registre, langue interne) :
+
+- `.solve 2x = 0.6` → `S = {0.3}`, texte et LaTeX au point. `.solve 2x = 0,6` → refus, comme les
+  autres commandes.
+- `.eval 2a en a=1.5`, `.integrate x de 0.5 à 1`, `.stats 1.5 ; 2.5` : point seul.
+
+Devant la porte (ce que tape et lit un humain) :
+
+- **Nominal** : `.résoudre 2x = 0,6` → `S = {0,3}` ; `.intégrer 0,5x`, `.dériver 0,5x^2`,
+  `.simplifier 0,5x + 0,5x`, `.variations 0,5x^2`, `.domaine 1/(x-0,5)`, `0,5 + 1` : lus, réponse à
+  la virgule ; `max(1,5 ; 2)` → 2 ; `.ajustement …` → `y = 1,95x + 0,1`.
+- **Limite** : `dans [0,1;1]` = de 0,1 à 1 ; `.stats 1,5 ; 2,5` = 2 valeurs ; un point tapé
+  (`2x = 0.6`) reste lu, la réponse revient à la virgule.
+- **Erreur** (règles de David du 2026-10-09, reprises telles quelles de l'Atelier) : `.stats 1,2,3`
+  → « Pour séparer des valeurs, utilise « ; » : .stats 1 ; 2 ; 3 » ; `max(1,5)` → « Sépare les
+  valeurs avec « ; » : max(1 ; 5) » ; `dans [0,1]` → refus qui cite la ligne tapée.
+
+Critère de fin : les tests de l'Atelier ne changent pas (rien de visible pour l'élève), le corpus
+reste vert sans retouche d'attendu, plus aucun import de `atelier/` dans `cli/`.
+
+### Questions à David
+
+- **Q-F1** Le « ; » des commandes (`dans [0;1]`, `en a=1 ; b=2`, `.dériver x^2 ; t`, `.stats 1 ; 2`)
+  reste-t-il tel quel en langue interne, ou devient-il une virgule (`dans [0,1]`) ? Reco : il
+  reste — c'est la ponctuation de la commande, pas du calcul ; le corpus l'écrit déjà ainsi.
+- **Q-F2** Les objets propres à l'Atelier (définition `f(x) = 0,5x`, formules, tableaux, figures) ne
+  passent pas par le registre. Reco : ils appellent le MÊME fichier de traduction, sorti de
+  `atelier/` ; seul ce qui entre dans le registre passe par la porte.
+- **Q-F3** `pnpm math` : branchée sur la porte maintenant, ou à son tour (étape 4 de l'ordre
+  validé) ? Reco : à son tour ; d'ici là elle parle la langue interne.
