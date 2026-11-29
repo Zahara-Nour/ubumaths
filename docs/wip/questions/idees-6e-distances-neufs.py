@@ -209,7 +209,7 @@ TRIANGLES = [
      (RECT_ISO, BCA, [c(0), s(0, 1), s(0, 2)])],  # rectangle isocèle en B
 ]
 NATURES_TRI = ['isocèle en $A$', 'équilatéral', 'rectangle en $A$', 'rectangle isocèle en $A$']
-ENTETE_TRI = ['fenetre: -3.4 ; 3.4 ; -3.2 ; 3.2', 'taille: grande',
+ENTETE_TRI = ['fenetre: -3.4 ; 3.4 ; -3.2 ; 3.2', 'taille: petite',
               'description: Un triangle ABC avec des codes.']
 
 
@@ -292,7 +292,7 @@ QUADRILATERES = [
      (LOSANGE, ABCD, OPPOSES),                 # côtés opposés seulement
      (LOSANGE, ACBD, QUATRE_COTES)],           # sommets pas dans l'ordre du tour
 ]
-ENTETE_QUAD = ['fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3', 'taille: grande',
+ENTETE_QUAD = ['fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3', 'taille: petite',
                'description: Un quadrilatère ABCD avec des codes.']
 
 N1_B = variation(
@@ -690,7 +690,7 @@ def corps_n3(f, a, image):
             + lignes_polygone('q', ims[image], 'orange'))
 
 
-ENTETE_N3 = [f'fenetre: -{FENETRE_N3} ; {FENETRE_N3} ; -{FENETRE_N3} ; {FENETRE_N3}', 'taille: grande',
+ENTETE_N3 = [f'fenetre: -{FENETRE_N3} ; {FENETRE_N3} ; -{FENETRE_N3} ; {FENETRE_N3}', 'taille: petite',
              'description: Une figure bleue, une figure orange et une droite (d).']
 verifier_n3()
 

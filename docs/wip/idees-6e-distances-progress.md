@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant toute PR._
+_Mis à jour le 2026-11-29, PR du lot en cours d'ouverture._
 
-- **État** : lot écrit et commité sur la branche (pas de PR) : 6 variations ajoutées à f06e45e8, 5f2c283f,
-  f521ccf8 (`docs/wip/questions/idees-6e-distances-publies.py`) et 3 modèles neufs N1 à N3
-  (`idees-6e-distances-neufs.py`). Simulation, `question:specs` et sonde des figures verts.
-- **Prochaine action** : relire le lot dans le code ; essai en base locale (aperçu à l'écran, choix de
-  figures sur téléphone, virgule des décimaux de F2) ; revue ; PR.
-- **En attente de David** : rien avant la PR ; ensuite `create-questions --publier` des brouillons N1 à N3.
-- **Pièges en cours** : à la relecture, vérifier qu'aucun leurre de N1 n'est un rectangle bien codé
-  autrement (côtés opposés codés) ; erreurs prévues de f521ccf8 indice 3 imprécises (« −1 » pour une lettre sans axe ;
-  message « demi-tour » aussi pour 3 sur une lettre à un axe), à resserrer ; équilibre de F2 un peu en
-  défaveur de « quelconque » ; N3 au point 6-180 (rubrique 6G7) ; priorité des outils 85, 86 non tranchée.
+- **État** : lot relu, corrigé (erreurs prévues de f521ccf8 indice 3 selon le nombre d'axes ; figures
+  des choix de N1 et N3 en `taille: petite`, noms lisibles sur iPhone) et essayé en base locale
+  (6 aperçus sans erreur, virgule de F2 vue). PR « contenu », sans revue.
+- **Prochaine action** : PR mergée → David lance `create-questions --dir scripts/questions/idees-6e-distances-neufs --publier`
+  (brouillons N1 à N3), je commite les ids ; puis migrations de rangement et de contenu (`idees-rubrique` § 4).
+- **En attente de David** : `create-questions --publier` des neufs après le merge.
+- **Pièges en cours** : un dessin dans un choix est plafonné à 12rem de haut : `taille: grande` y
+  rapetisse les noms (illisibles) ; équilibre de F2 mesuré : « quelconque » 21 % au lieu de 25 % (F2 a),
+  29 % au lieu de 33 % (F2 b), gardé ; N3 au point 6-180 (rubrique 6G7) ; priorité des outils 85, 86 non tranchée.
 - **Worktree / branche** : `../ubumaths-wt-idees-6e-distances`, `docs/idees-6e-distances`.
 
 Page à cocher : https://claude.ai/artifact/999uMVftBBwPc7oxQ1rSrS (Oui / Non / Autrement + note, collection `verdicts`).
@@ -54,3 +53,10 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles, variation
   = 4 angles droits + 4 côtés codés, rectangle juste = 4 angles droits sans traits, copie « tournée » de
   N3 = demi-tour ; trou de `sonde-figures` ajouté à `outils-manquants.md` (n° 87, 6a38c9dedd), non corrigé
   dans cette PR.
+- 2026-11-29 : relecture du lot. Leurres de N1 vérifiés : aucun n'est la figure demandée bien codée
+  (le rectangle codé « côtés opposés » n'apparaît que comme leurre du carré, sans angle droit dans la
+  question du rectangle). f521ccf8 indice 3 : erreurs prévues choisies selon le nombre d'axes z
+  (0 → 1, 2, 3 ; 1 → 2, 0, 3 ; 2 → 3, 1, 4), messages résolus selon z, plus de « −1 » ; 13 specs.
+  Essai en base locale : copies des trois publiés en brouillons homonymes « (essai local) » (un modèle
+  publié n'est pas réécrit par le script), aperçus `pnpm voir` sans erreur. N1 en `taille: grande` :
+  noms des sommets illisibles dans un choix → `taille: petite` pour N1 et N3.
