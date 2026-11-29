@@ -10,7 +10,7 @@ status: en cours
 
 _Mis à jour le 2026-11-29, à l'ouverture du lot._
 
-- **État** : 8 écarts corrigés (commit 99f6966a3d), preuves vertes ; revue `code-reviewer` Opus en cours.
+- **État** : 8 écarts corrigés (commit 99f6966a3d), preuves vertes ; revue `code-reviewer` Opus faite (aucun bloquant), PR à ouvrir.
 - **Écarts (8)** : V40, V93, V94, V95, V96, L70, L71, L120.
 - **Prochaine action** : traiter la revue, PR, merge ; puis barrer les lignes au registre et clore le lot.
 - **En attente de David** : rien pour l'instant.
@@ -30,3 +30,8 @@ _Mis à jour le 2026-11-29, à l'ouverture du lot._
   - Effet visible de V40 : l'Atelier répond désormais `|x|=x+1` → {−1/2}, `|x²−1|=3` → {−2 ; 2}, `|x|>x` → ]−∞ ; 0[ (avant : refus), sans « Comment ? ».
   - L70 : commande de preuve périmée (numéros de lignes), réécrite au registre.
   - `valeur-absolue.test.ts` assertait le refus de V40 : cas sortis du bloc des refus.
+- 2026-11-29 : revue Opus, aucun bloquant. Corrigé : `4*(-1)` au lieu de `4*-1` dans le Δ des étapes. **Laissés (antérieurs à la PR, pas de cas réel, à dire à David)** :
+  - `√(12ab)` et `2√(3ab)` non reconnus équivalents par `normalFormsEquivalent` (même chose sur main) ;
+  - lettres grecques : `x²+α=0` → √(−4α)/2, `x²−αβ=0` → « 4αβ ⩾ 0 » (justes, mal écrits) ;
+  - `ax²+a=0` par l'API : `no-real-solution` sans condition (a = 0 : tout x) ; l'Atelier refuse en amont ;
+  - `|1/x|=2`, `|x/(x+1)|=x` : débordement de pile dans `solve` (même sur main).
