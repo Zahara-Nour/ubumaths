@@ -143,7 +143,8 @@ const ends = (line: DrawnLine): [Position, Position] => [
 ];
 
 /** `p` est-il sur la droite (a, b), au calcul flottant près ? */
-function isOnLine(p: Position, { a, b }: ExpectedLine): boolean {
+/** p est-il sur la droite ? (aussi : deux étapes pour la même droite, `composite.ts`) */
+export function isOnLine(p: Position, { a, b }: ExpectedLine): boolean {
 	const u = sub(b, a);
 	return Math.abs(cross(u, sub(p, a))) / Math.hypot(u.x, u.y) <= tolerance(p, a, b);
 }
@@ -540,13 +541,17 @@ function closest(
  * Verdict : chaque droite attendue prend une droite de l'élève qui la recouvre
  * (construite, sur papier uni) ; les autres traits sont ignorés. Une réponse
  * avec un point ou un segment (outils absents de la palette) est forgée.
+ *
+ * `others` (figure composée, outil n° 99) : les droites des autres étapes ; une droite
+ * tracée qui en recouvre une n'est pas un essai de celle-ci.
  */
 export function judgeLines(
 	checks: readonly LineCheck[],
 	expected: ExpectedPoints | undefined,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined,
-	objects: readonly DrawnObject[]
+	objects: readonly DrawnObject[],
+	{ others = [] }: { others?: readonly ExpectedLine[] } = {}
 ): ConstructionVerdict {
 	const withBissectrice = checks.some((check) => bissectriceOf(check.expression) !== null);
 	// Outil n° 38 : la règle graduée posée et le milieu marqué, pour une médiatrice seulement
@@ -573,7 +578,9 @@ export function judgeLines(
 			: null;
 	const lineIndexes = objects.flatMap((o, i) => (o.kind === 'droite' ? [i] : []));
 	const built = (i: number) => !construction || construction.built.has(i);
-	const taken = new Set<number>();
+	const taken = new Set<number>(
+		lineIndexes.filter((i) => others.some((o) => coincides(objects[i] as DrawnLine, o)))
+	);
 	for (const check of checks) {
 		const target = expectedOf(check, expected);
 		const bissectrice = bissectriceOf(check.expression);

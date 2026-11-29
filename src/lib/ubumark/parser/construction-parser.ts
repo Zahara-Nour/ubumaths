@@ -60,6 +60,7 @@ import {
 	compositeStepPalette,
 	compositeStepTools,
 	isCompositeFigure,
+	namedLinesIntersectionOf,
 	arcText,
 	codesText,
 	type CodesCheck,
@@ -1581,7 +1582,7 @@ function coherenceError(
 
 /** Ce qui se mêle à une figure composée (outil n° 45), pour les messages */
 const COMPOSITE_FAMILIES_TEXT =
-	'segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), demi-droite [CD), cercle, point';
+	'segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point';
 
 /**
  * Outil n° 85 : les étapes d'une figure composée sur quadrillage (traits droits par des
@@ -1626,13 +1627,31 @@ function compositeCoherenceError(
 	if (spec.checks.every((c) => c.kind === 'segment_par')) {
 		return 'segment [AC] ne sert que dans une figure composée, avec d’autres étapes (carré, cercle…)';
 	}
-	if (check.kind === 'point' || check.kind === 'cercle' || check.kind === 'point_sur') {
-		const twin = spec.checks.find(
-			(c) =>
-				(c.kind === 'point' || c.kind === 'cercle' || c.kind === 'point_sur') &&
-				c.name === check.name
+	// Outil n° 99 : une droite aussi, reprise par son nom à une étape d'après
+	const named = (c: ConstructionCheck) =>
+		c.kind === 'point' || c.kind === 'cercle' || c.kind === 'point_sur' || c.kind === 'droite';
+	if (named(check) && 'name' in check) {
+		const twin = spec.checks.find((c) => named(c) && 'name' in c && c.name === check.name);
+		if (twin !== check) return `deux étapes nommées ${check.name.replace(/'/g, '’')}`;
+	}
+	// Outil n° 99 : `point O = intersection(m, m')` reprend des droites des étapes d'avant
+	const crossed = check.kind === 'point' ? namedLinesIntersectionOf(check.expression) : null;
+	if (check.kind === 'point' && crossed) {
+		const at = spec.checks.indexOf(check);
+		const later = crossed.find((name) =>
+			spec.checks.some((c, i) => i > at && c.kind === 'droite' && c.name === name)
 		);
-		if (twin !== check) return `deux étapes nommées ${check.name.replace("'", '’')}`;
+		if (later) {
+			return `point ${check.name} : la droite ${later} est construite à une étape d’après ; mettre sa ligne verifier: avant celle du point`;
+		}
+		// Revue : une droite d'étape et un trait de la figure ne se mêlent pas (rien n'est résolu)
+		const steps = crossed.filter((name) =>
+			spec.checks.some((c) => c.kind === 'droite' && c.name === name)
+		);
+		if (steps.length === 1) {
+			const other = crossed.find((name) => name !== steps[0]) ?? steps[0];
+			return `point ${check.name} : ${other} n’est pas une droite à construire ; les deux droites de intersection(…) sont des étapes (verifier: droite …)`;
+		}
 	}
 	if (check.kind === 'segment_par') {
 		return spec.tools.includes('segment')

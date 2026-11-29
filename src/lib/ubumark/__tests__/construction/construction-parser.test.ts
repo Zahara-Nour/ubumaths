@@ -455,7 +455,7 @@ describe('arc de cercle (outil n° 84, chantier `outil-compas-arcs`, 2026-11-29)
 				)
 			)
 		).toContain(
-			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), demi-droite [CD), cercle, point)'
+			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point)'
 		);
 	});
 });

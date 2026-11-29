@@ -185,11 +185,11 @@ describe('figure composée : lecture de l’en-tête', () => {
 		);
 	});
 
-	it('une droite à construire avec un segment : refusée (pas une figure composée en V1)', () => {
+	it('une droite à construire après un segment : une étape (outil n° 99)', () => {
 		const steps = ['verifier: segment AB = 6 cm', 'verifier: droite m = mediatrice(A, B)'];
-		expect(
-			errorsOf(figureA(steps, ['outils: segment, regle, droite, equerre, point'])).join('\n')
-		).toMatch(/ne se mêle pas/);
+		const source = figureA(steps, ['outils: segment, regle, droite, equerre, point']);
+		expect(errorsOf(source)).toEqual([]);
+		expect(() => assertChecks(source)).not.toThrow();
 	});
 
 	it('un outil qui ne sert à aucune étape : refusé', () => {
