@@ -769,7 +769,8 @@ export type CompositeFamily =
 	| 'point'
 	| 'droite_par'
 	| 'demidroite_par'
-	| 'point_sur';
+	| 'point_sur'
+	| 'droite';
 
 export function compositeFamilyOf(check: ConstructionCheck): CompositeFamily | null {
 	if (check.kind === 'segment' || check.kind === 'segment_par') return check.kind;
@@ -777,6 +778,8 @@ export function compositeFamilyOf(check: ConstructionCheck): CompositeFamily | n
 	if (check.kind === 'droite_par' || check.kind === 'demidroite_par') return check.kind;
 	if (check.kind === 'point_sur') return check.kind;
 	if (check.kind === 'cercle' || check.kind === 'point') return check.kind;
+	// Outil n° 99 : une droite à construire (médiatrice…), reprise par son nom à une étape d'après
+	if (check.kind === 'droite') return check.kind;
 	if (isRuledPolygonCheck(check)) return 'polygone';
 	return null;
 }
@@ -816,6 +819,13 @@ export function compositeStepPalette(check: ConstructionCheck): ConstructionTool
 		const tools = [...(PLAIN_PAPER_TOOLS.point ?? [])];
 		return rulerMidpointOf(check) ? [...tools, 'regle'] : tools;
 	}
+	// Outil n° 99 : la palette de la droite seule ; le rapporteur pour une bissectrice, la
+	// règle graduée et le point pour une médiatrice (milieu marqué, outil n° 38)
+	if (check.kind === 'droite') {
+		const tools = [...(PLAIN_PAPER_TOOLS.droite ?? [])];
+		if (bissectriceOf(check.expression)) return [...tools, 'rapporteur'];
+		return rulerMidpointOf(check) ? [...tools, 'regle', 'point'] : tools;
+	}
 	return [];
 }
 
@@ -836,7 +846,10 @@ export function compositeStepTools(
 	tools: readonly ConstructionTool[]
 ): ConstructionTool[] {
 	const palette = compositeStepPalette(check);
-	return tools.filter((t) => palette.includes(t));
+	// Outil n° 99 : le point d'une médiatrice est son milieu marqué sur la règle graduée ;
+	// sans la règle, le point est celui d'une autre étape
+	const ownPoint = check.kind !== 'droite' || tools.includes('regle');
+	return tools.filter((t) => palette.includes(t) && (t !== 'point' || ownPoint));
 }
 
 export interface ConstructionSpec {
@@ -854,4 +867,62 @@ export interface ConstructionSpec {
 	 * `checks` vide ; refusé dans un modèle
 	 */
 	masked?: true;
+}
+
+/** Un nom de droite d'une vérification (`m`, `m'`, `m''`) */
+const LINE_NAME = String.raw`([A-Za-z][A-Za-z0-9_]*'*)`;
+/** `intersection(m, m')` : le croisement de deux droites nommées (outil n° 99) */
+const NAMED_LINES_INTERSECTION_REGEX = new RegExp(
+	String.raw`^intersection\(\s*${LINE_NAME}\s*,\s*${LINE_NAME}\s*\)$`
+);
+
+/**
+ * Outil n° 99 (chantier `outil-figure-composee-plus`) : les deux noms de
+ * `point O = intersection(m, m')` ; null pour une autre expression
+ */
+export function namedLinesIntersectionOf(expression: string): [string, string] | null {
+	const match = NAMED_LINES_INTERSECTION_REGEX.exec(expression.trim());
+	return match ? [match[1], match[2]] : null;
+}
+
+/**
+ * `intersection(m, m')` avec les droites des étapes d'avant (`lines` : nom → expression)
+ * → `intersection(mediatrice(A, B), mediatrice(A, C))` ; l'expression telle quelle sinon
+ */
+export function resolveNamedLines(expression: string, lines: ReadonlyMap<string, string>): string {
+	const names = namedLinesIntersectionOf(expression);
+	if (!names || !names.every((name) => lines.has(name))) return expression;
+	const [first, second] = names.map((name) => lines.get(name));
+	return `intersection(${first}, ${second})`;
+}
+
+/** Une droite à construire sur papier uni : médiatrice, bissectrice, perpendiculaire, parallèle */
+function isConstructedLine(expression: string): boolean {
+	const text = expression.trim();
+	return (
+		RULER_MIDPOINT_REGEX.droite.test(text) ||
+		bissectriceOf(text) !== null ||
+		throughLineOf(text) !== null
+	);
+}
+
+/**
+ * Outil n° 99 : `intersection(mediatrice(A, B), mediatrice(A, C))` (les noms des droites
+ * déjà remplacés, `resolveNamedLines`) → les deux droites ; null pour une autre expression
+ */
+export function constructedLinesIntersectionOf(expression: string): [string, string] | null {
+	const match = /^intersection\((.*)\)$/.exec(expression.trim());
+	if (!match) return null;
+	// La virgule qui sépare les deux droites : hors de toute parenthèse
+	let depth = 0;
+	const inner = match[1];
+	for (let i = 0; i < inner.length; i++) {
+		if (inner[i] === '(') depth++;
+		else if (inner[i] === ')') depth--;
+		else if (inner[i] === ',' && depth === 0) {
+			const parts: [string, string] = [inner.slice(0, i).trim(), inner.slice(i + 1).trim()];
+			return parts.every(isConstructedLine) ? parts : null;
+		}
+	}
+	return null;
 }

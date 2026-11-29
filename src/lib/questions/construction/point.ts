@@ -32,7 +32,11 @@
  * @module questions/construction/point
  */
 
-import type { ConstructionCheck, PointCheck } from '#lib/ubumark/types/construction.ts';
+import {
+	constructedLinesIntersectionOf,
+	type ConstructionCheck,
+	type PointCheck
+} from '#lib/ubumark/types/construction.ts';
 import { isDrawnPoint, type DrawnObject } from './answer';
 import { basePointsOf, constructionOf, intersectTraits, isInFrame } from './instruments';
 import {
@@ -212,6 +216,9 @@ function assertPlainPaper(
 		}
 		return;
 	}
+	// Outil n° 99 : le croisement de deux droites construites (deux médiatrices…) ; chaque
+	// droite a sa garde à son étape, le croisement dans la fenêtre est vérifié plus bas
+	if (constructedLinesIntersectionOf(check.expression)) return;
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry || !symmetry.target) {
 		throw new PointAuthorError(

@@ -18,6 +18,11 @@
  * `demidroite [CD)` et le point sous condition `point F sur (AB) hors de [AB]` (`ray.ts`) ;
  * une figure composée faite de traits droits et de points se prend sur quadrillage.
  *
+ * Outil n° 99 (chantier `outil-figure-composee-plus`) : la droite à construire
+ * `droite m = mediatrice(A, B)` est une étape ; `point O = intersection(m, m')` reprend les
+ * droites des étapes d'avant par leur nom (remplacé par leur expression, `resolveNamedLines`).
+ * Une droite d'une autre étape n'est pas l'essai de celle-ci (`others` de `judgeLines`).
+ *
  * Verdict : celui de la PREMIÈRE étape fausse, « Étape n : … » (décision 3). Chaque
  * juge ne reçoit que les objets qu'il sait lire ; les traits des autres étapes ne sont
  * ni « de trop » ni « forgés ». Forgé : un objet dont l'outil n'est pas dans `outils:`.
@@ -29,7 +34,9 @@ import {
 	centeredCircleOf,
 	compositeFamilyOf,
 	compositeStepTools,
+	bissectriceOf,
 	isRuledPolygonCheck,
+	resolveNamedLines,
 	rulerMidpointOf,
 	type ConstructionCheck,
 	type ConstructionTool,
@@ -38,6 +45,7 @@ import {
 import { isDrawnLine, parseConstructionAnswer, type DrawnLine, type DrawnObject } from './answer';
 import { judgeCircles } from './circle';
 import { isInFrame } from './instruments';
+import { isOnLine, judgeLines } from './line';
 import {
 	ConstructionAuthorError,
 	asAuthorError,
@@ -46,7 +54,7 @@ import {
 	type ConstructionVerdict,
 	type Position
 } from './judge';
-import { POINT_EXTRA_FEEDBACK, judgePoints, type ExpectedPoints } from './point';
+import { POINT_EXTRA_FEEDBACK, judgePoints, type ExpectedLine, type ExpectedPoints } from './point';
 import { coveringPiece, mergeSegments, tolerance } from './polygon';
 import { constructionExpected, constructionPositions, constructionShapes } from './positions';
 import { judgeRuledPolygon, ruledPolygonCorners, ruledPolygonSolution } from './ruled-polygon';
@@ -110,13 +118,16 @@ export function stepSource(
 	source: string,
 	check: ConstructionCheck,
 	tools: readonly ConstructionTool[],
-	built: readonly [string, Position][]
+	built: readonly [string, Position][],
+	checkLine?: string
 ): string {
 	const lines = source.split('\n');
 	const separator = lines.findIndex((l) => /^\s*---\s*$/.test(l));
 	const headerEnd = separator === -1 ? lines.length : separator;
 	const header = lines.slice(0, headerEnd).flatMap((line, i) => {
-		if (/^\s*(verifier|vérifier)\s*:/i.test(line)) return i === check.line - 1 ? [line] : [];
+		if (/^\s*(verifier|vérifier)\s*:/i.test(line)) {
+			return i === check.line - 1 ? [checkLine ?? line] : [];
+		}
 		if (/^\s*outils\s*:/i.test(line)) return [`outils: ${tools.join(', ')}`];
 		return [line];
 	});
@@ -127,14 +138,40 @@ export function stepSource(
 	return [...header, ...body, ...points].join('\n');
 }
 
+/** Les droites à construire des étapes d'avant : nom → expression (outil n° 99) */
+function linesBefore(checks: readonly ConstructionCheck[], index: number): Map<string, string> {
+	return new Map(
+		checks.slice(0, index).flatMap((c) => (c.kind === 'droite' ? [[c.name, c.expression]] : []))
+	);
+}
+
+/**
+ * L'étape avec les droites des étapes d'avant reprises par leur expression :
+ * `point O = intersection(m, m')` → `intersection(mediatrice(A, B), mediatrice(A, C))`
+ */
+function resolvedCheck(
+	check: ConstructionCheck,
+	lines: ReadonlyMap<string, string>
+): ConstructionCheck {
+	if (check.kind !== 'point') return check;
+	const expression = resolveNamedLines(check.expression, lines);
+	return expression === check.expression ? check : { ...check, expression };
+}
+
 function stepAt(
 	source: string,
-	check: ConstructionCheck,
+	written: ConstructionCheck,
 	index: number,
 	tools: readonly ConstructionTool[],
-	built: readonly [string, Position][]
+	built: readonly [string, Position][],
+	lines: ReadonlyMap<string, string> = new Map()
 ): CompositeStep {
-	const own = stepSource(source, check, compositeStepTools(check, tools), built);
+	const check = resolvedCheck(written, lines);
+	const checkLine =
+		check !== written && check.kind === 'point'
+			? `verifier: point ${check.name} = ${check.expression}`
+			: undefined;
+	const own = stepSource(source, check, compositeStepTools(check, tools), built, checkLine);
 	return {
 		check,
 		index,
@@ -173,6 +210,19 @@ function objectsFor(
 	if (check.kind === 'demidroite_par') return keep('demidroite', 'droite', 'segment');
 	if (check.kind === 'point_sur') return keep('point');
 	if (isRuledPolygonCheck(check)) return keep('segment', 'droite', 'regle');
+	// Outil n° 99 : les traits de la droite seule (le repère pour une bissectrice, la règle et
+	// le milieu marqué pour une médiatrice à la règle graduée)
+	if (check.kind === 'droite') {
+		const withRuler = rulerMidpointOf(check) !== null && objects.some((o) => o.kind === 'regle');
+		return objects.filter(
+			(o) =>
+				o.kind === 'droite' ||
+				o.kind === 'cercle' ||
+				o.kind === 'report' ||
+				(o.kind === 'repere' && bissectriceOf(check.expression) !== null) ||
+				(withRuler && (o.kind === 'regle' || o.kind === 'point'))
+		);
+	}
 	if (check.kind === 'cercle') {
 		return centeredCircleOf(check.expression)?.kind === 'longueur'
 			? keep('cercle', 'regle')
@@ -213,7 +263,8 @@ function judgeSegmentThrough(
 function judgeStep(
 	step: CompositeStep,
 	objects: readonly DrawnObject[],
-	built: readonly [string, Position][]
+	built: readonly [string, Position][],
+	others: readonly ExpectedLine[] = []
 ): ConstructionVerdict {
 	const { check, points, shapes, expected } = step;
 	const own = objectsFor(check, objects, points);
@@ -221,6 +272,9 @@ function judgeStep(
 		if (check.kind === 'segment') return judgeSegmentLength(check, points, shapes, own);
 		if (check.kind === 'segment_par') return judgeSegmentThrough(check, points, own);
 		if (check.kind === 'droite_par') return judgeDroitePar(check, points, own.filter(isDrawnLine));
+		if (check.kind === 'droite') {
+			return judgeLines([check], expected, points, shapes, own, { others });
+		}
 		if (check.kind === 'demidroite_par') return judgeRay(check, points, own);
 		if (check.kind === 'point_sur') {
 			return judgePointOn(
@@ -322,7 +376,7 @@ export function compositeSteps(
 ): CompositeStep[] {
 	const built: [string, Position][] = [];
 	return checks.map((check, index) => {
-		const step = stepAt(source, check, index, tools, built);
+		const step = stepAt(source, check, index, tools, built, linesBefore(checks, index));
 		const own = solutionPoints(step, drawn);
 		built.push(...own);
 		// Outil n° 85 : le point sous condition de la correction, avec les points attendus
@@ -366,8 +420,10 @@ export function assertComposite(
 	tools: readonly ConstructionTool[]
 ): void {
 	const built: [string, Position][] = [];
-	checks.forEach((check, index) => {
-		const step = stepAt(source, check, index, tools, built);
+	const lines: { name: string; line: ExpectedLine }[] = [];
+	checks.forEach((written, index) => {
+		const step = stepAt(source, written, index, tools, built, linesBefore(checks, index));
+		const { check } = step;
 		try {
 			if (
 				check.kind === 'segment_par' ||
@@ -402,6 +458,17 @@ export function assertComposite(
 				pointOnSolution(check, step.points, step.shapes);
 			} else {
 				assertConstructionChecks([check], step.points, step.shapes, step.expected);
+				// Outil n° 99 : deux étapes pour la même droite
+				const line = check.kind === 'droite' ? step.expected.lines.get(check.name) : undefined;
+				if (check.kind === 'droite' && line) {
+					const twin = lines.find((o) => isOnLine(line.a, o.line) && isOnLine(line.b, o.line));
+					if (twin) {
+						throw new ConstructionAuthorError(
+							`les droites ${twin.name} et ${check.name} sont la même droite`
+						);
+					}
+					lines.push({ name: check.name, line });
+				}
 				if (check.kind === 'point') {
 					const at = step.expected.positions.get(check.name);
 					assertStraightIntersection(check.name, check.expression, at, step.points, source);
@@ -431,10 +498,17 @@ export function judgeComposite(
 	const allowed = new Set(tools.flatMap((t) => TOOL_OBJECTS[t]));
 	if (objects.some((o) => !allowed.has(o.kind))) return { status: 'incorrect' };
 	const built: [string, Position][] = [];
+	// Outil n° 99 : les droites attendues de chaque étape droite (une droite qui en recouvre une
+	// n'est pas l'essai d'une autre étape)
+	const expectedLines = compositeSteps(checks, source, tools).flatMap((s) => {
+		const line = s.check.kind === 'droite' ? s.expected.lines.get(s.check.name) : undefined;
+		return line ? [{ index: s.index, line }] : [];
+	});
 	for (const [index, check] of checks.entries()) {
 		if (!compositeFamilyOf(check)) return { status: 'incorrect' };
-		const step = stepAt(source, check, index, tools, built);
-		const verdict = judgeStep(step, objects, built);
+		const step = stepAt(source, check, index, tools, built, linesBefore(checks, index));
+		const others = expectedLines.filter((l) => l.index !== index).map((l) => l.line);
+		const verdict = judgeStep(step, objects, built, others);
 		if (verdict.status !== 'correct') {
 			// Une seule étape (une demi-droite seule, outil n° 85) : pas de « Étape 1 : »
 			const feedback =
