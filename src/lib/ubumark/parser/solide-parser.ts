@@ -16,6 +16,10 @@
  *   `cone r h`, `boule r` ; nombres > 0 (virgule ou point), au plus 1000 et
  *   3 décimales, au plus 10 fois plus grands les uns que les autres ; cône :
  *   hauteur > 0,5 × rayon. Les dimensions sont des proportions.
+ * - `forme: assemblage <base> a` + `etages:` (outil n° 107) : solides empilés
+ *   sur une base régulière (`triangle`, `carre`, 5 à 8 côtés) de côté a, du bas
+ *   vers le haut, 1 à 3 étages `prisme h`, `pyramide h` (premier ou dernier),
+ *   `tronc h c` ; pas creux ; ni `cotes:`, ni `pose:`, ni `section:`.
  * - `sommets:` (facultatif) : un nom par sommet, dans l'ordre documenté
  *   (`solideTopology`) ; `-` : sommet sans nom.
  * - `marquer:` (facultatif) : `face ABCD` ou `face dessus` (place, sans
@@ -64,11 +68,13 @@
  */
 
 import {
+	SOLIDE_ASSEMBLAGE_SIDES,
 	SOLIDE_FORMS,
 	SOLIDE_KEYS,
 	SOLIDE_MAX_DECIMALS,
 	SOLIDE_MAX_DIMENSION,
 	SOLIDE_MAX_DROITES,
+	SOLIDE_MAX_ETAGES,
 	SOLIDE_MAX_PLANS,
 	SOLIDE_MAX_POINTS,
 	SOLIDE_MAX_RATIO,
@@ -102,6 +108,7 @@ import {
 	frenchNumber,
 	polyhedronVertices,
 	solidePoints3,
+	isAssemblage,
 	solideTopology,
 	type Point3,
 	type SolidePlace,
@@ -190,9 +197,32 @@ const RIGHT_ANGLE_COS = 1e-9;
 /** Un point est sur une droite quand il en est à moins de cette part de la plus grande dimension */
 const SAME_LINE = 1e-9;
 
-const FIRST_WORDS = ['cube', 'pave', 'prisme', 'pyramide', 'cylindre', 'cone', 'boule'];
+const FIRST_WORDS = [
+	'cube',
+	'pave',
+	'prisme',
+	'pyramide',
+	'cylindre',
+	'cone',
+	'boule',
+	'assemblage'
+];
 const PRISM_BASES = ['triangle', 'triangle-rectangle', ...Object.keys(SOLIDE_POLYGON_SIDES)];
 const PYRAMID_BASES = ['carree', 'rectangle', 'triangle', ...Object.keys(SOLIDE_POLYGON_SIDES)];
+const ASSEMBLAGE_BASES = Object.keys(SOLIDE_ASSEMBLAGE_SIDES);
+
+/** Écriture d'un étage de `etages:` (outil n° 107), pour les messages */
+const ETAGE_USAGE = 'prisme h, pyramide h ou tronc h c';
+
+/** Sorte d'un étage d'assemblage : son nom au singulier, pour les messages */
+const ETAGE_NAMES = {
+	prisme: 'un seul prisme',
+	pyramide: 'une seule pyramide',
+	tronc: 'un seul tronc'
+} as const;
+
+/** Deux pentes sont égales en deçà de cet écart (arrondis des nombres à virgule) */
+const SAME_SLOPE = 1e-9;
 
 /** `pose:` d'un prisme (outil n° 100) */
 const POSES = ['debout', 'couche'] as const;
@@ -222,7 +252,13 @@ const DIMENSION_HINTS: Record<SolideForm, string> = {
 	'pyramide-octogone': 'côté hauteur',
 	cylindre: 'rayon hauteur',
 	cone: 'rayon hauteur',
-	boule: 'rayon'
+	boule: 'rayon',
+	'assemblage-triangle': 'côté',
+	'assemblage-carre': 'côté',
+	'assemblage-pentagone': 'côté',
+	'assemblage-hexagone': 'côté',
+	'assemblage-heptagone': 'côté',
+	'assemblage-octogone': 'côté'
 };
 
 /** Écritures de `section:` permises, pour les messages */
@@ -262,8 +298,10 @@ export function readForm(value: string): { form: SolideForm; dims: number[] } | 
 	}
 	let form: SolideForm;
 	let rest: string[];
-	if (first === 'prisme' || first === 'pyramide') {
-		const bases = first === 'prisme' ? PRISM_BASES : PYRAMID_BASES;
+	if (first === 'prisme' || first === 'pyramide' || first === 'assemblage') {
+		const bases = { prisme: PRISM_BASES, pyramide: PYRAMID_BASES, assemblage: ASSEMBLAGE_BASES }[
+			first
+		];
 		const base = plain(words[1] ?? '');
 		if (!bases.includes(base)) {
 			return `${first} « ${words[1] ?? ''} » : base inconnue (bases possibles : ${bases.join(', ')})`;
@@ -280,26 +318,132 @@ export function readForm(value: string): { form: SolideForm; dims: number[] } | 
 	if (rest.length !== count) {
 		return `${topology.indefinite} a ${count} dimension${count > 1 ? 's' : ''} (${usage})`;
 	}
-	const bad = rest.find((w) => !DIMENSION_REGEX.test(w) || Number(w.replace(',', '.')) === 0);
-	if (bad !== undefined) {
-		return `« ${bad} » : une dimension est un nombre positif (ex. 4 ou 2,5)`;
-	}
-	const tooPrecise = rest.find((w) => (w.split(/[.,]/)[1]?.length ?? 0) > SOLIDE_MAX_DECIMALS);
-	if (tooPrecise !== undefined) {
-		return `« ${tooPrecise} » : au plus ${SOLIDE_MAX_DECIMALS} chiffres après la virgule`;
-	}
-	const dims = rest.map((w) => Number(w.replace(',', '.')));
-	const tooBig = rest.find((_, i) => !(dims[i] <= SOLIDE_MAX_DIMENSION));
-	if (tooBig !== undefined) {
-		return `« ${tooBig.length > 12 ? `${tooBig.slice(0, 12)}…` : tooBig} » : une dimension vaut au plus ${SOLIDE_MAX_DIMENSION} (ce sont des proportions)`;
-	}
+	const dims = readDimensions(rest);
+	if (typeof dims === 'string') return dims;
 	if (form === 'cone' && dims[1] <= SOLIDE_FLAT_CONE * dims[0]) {
 		return `cône trop plat : sa hauteur doit dépasser ${String(SOLIDE_FLAT_CONE).replace('.', ',')} fois son rayon (sinon son sommet ne se voit pas)`;
 	}
-	if (Math.max(...dims) / Math.min(...dims) > SOLIDE_MAX_RATIO) {
-		return `dimensions trop différentes (plus de ${SOLIDE_MAX_RATIO} fois plus grandes les unes que les autres)`;
+	return tooDifferent(dims) ?? { form, dims };
+}
+
+/** Des nombres écrits : positifs, au plus 3 décimales et 1000 ; une phrase d'erreur sinon */
+function readDimensions(words: string[]): number[] | string {
+	const bad = words.find((w) => !DIMENSION_REGEX.test(w) || Number(w.replace(',', '.')) === 0);
+	if (bad !== undefined) {
+		return `« ${bad} » : une dimension est un nombre positif (ex. 4 ou 2,5)`;
 	}
-	return { form, dims };
+	const tooPrecise = words.find((w) => (w.split(/[.,]/)[1]?.length ?? 0) > SOLIDE_MAX_DECIMALS);
+	if (tooPrecise !== undefined) {
+		return `« ${tooPrecise} » : au plus ${SOLIDE_MAX_DECIMALS} chiffres après la virgule`;
+	}
+	const dims = words.map((w) => Number(w.replace(',', '.')));
+	const tooBig = words.find((_, i) => !(dims[i] <= SOLIDE_MAX_DIMENSION));
+	if (tooBig !== undefined) {
+		return `« ${tooBig.length > 12 ? `${tooBig.slice(0, 12)}…` : tooBig} » : une dimension vaut au plus ${SOLIDE_MAX_DIMENSION} (ce sont des proportions)`;
+	}
+	return dims;
+}
+
+/** Des dimensions plus de 10 fois plus grandes les unes que les autres : la phrase d'erreur */
+function tooDifferent(dims: number[]): string | null {
+	return Math.max(...dims) / Math.min(...dims) > SOLIDE_MAX_RATIO
+		? `dimensions trop différentes (plus de ${SOLIDE_MAX_RATIO} fois plus grandes les unes que les autres)`
+		: null;
+}
+
+/** La `forme:` du bloc qui dessine un étage seul (prisme ou pyramide d'un assemblage) */
+function singleForm(
+	shape: { form: SolideForm; dims: number[] },
+	kind: 'prisme' | 'pyramide',
+	height: number
+): string {
+	const base = shape.form.slice('assemblage-'.length);
+	const [a, h] = [frenchNumber(shape.dims[0]), frenchNumber(height)];
+	if (kind === 'pyramide') return `forme: pyramide ${base === 'carre' ? 'carree' : base} ${a} ${h}`;
+	if (base === 'carre') return `forme: pave ${a} ${a} ${h}`;
+	if (base === 'triangle') return 'forme: prisme triangle base hauteur longueur';
+	return `forme: prisme ${base} ${a} ${h}`;
+}
+
+/**
+ * Le profil d'un assemblage (outil n° 107) lu dans `etages:`, du bas vers le
+ * haut : côté du niveau 0, puis hauteur et côté du haut de chaque étage (0 :
+ * une pointe). Refusés : une pyramide au milieu, un étage seul qui est déjà un
+ * solide du bloc, deux étages sur la même pente (ils n'en font qu'un), un
+ * solide creux (le dessin des arêtes cachées suppose un solide bombé : la pente
+ * des faces latérales décroît en montant) ; une phrase d'erreur sinon
+ */
+function readEtages(value: string, shape: { form: SolideForm; dims: number[] }): number[] | string {
+	// Une virgule suivie d'un mot sépare deux étages ; suivie d'un chiffre, c'est un nombre à virgule
+	const items = value
+		.split(/,\s*(?=[A-Za-zÀ-ÿ])/)
+		.map((item) => item.trim())
+		.filter((item) => item !== '');
+	if (items.length === 0 || items.length > SOLIDE_MAX_ETAGES) {
+		return `de 1 à ${SOLIDE_MAX_ETAGES} étages, séparés par des virgules (ex. etages: prisme 3, pyramide 2)`;
+	}
+	const kinds: (keyof typeof ETAGE_NAMES)[] = [];
+	const numbers: number[] = [];
+	const levels: { height: number; side: number | null }[] = [];
+	for (const item of items) {
+		const words = item.split(/\s+/);
+		const kind = plain(words[0]);
+		const expected = kind === 'tronc' ? 3 : 2;
+		if (
+			!(kind === 'prisme' || kind === 'pyramide' || kind === 'tronc') ||
+			words.length !== expected
+		) {
+			return `étage « ${item} » : ${ETAGE_USAGE}`;
+		}
+		const read = readDimensions(words.slice(1));
+		if (typeof read === 'string') return read;
+		kinds.push(kind);
+		numbers.push(...read);
+		levels.push({ height: read[0], side: kind === 'tronc' ? read[1] : null });
+	}
+	const different = tooDifferent([shape.dims[0], ...numbers]);
+	if (different !== null) return different;
+	const middle = kinds.findIndex((k, i) => k === 'pyramide' && i > 0 && i < kinds.length - 1);
+	if (middle >= 0) {
+		return 'une pyramide ferme le solide : seulement en premier ou en dernier étage';
+	}
+	if (kinds.length === 1 && kinds[0] !== 'tronc') {
+		return `${ETAGE_NAMES[kinds[0]]} : ${singleForm(shape, kinds[0], levels[0].height)}`;
+	}
+	// Côtés des niveaux : une pyramide en premier part d'une pointe et monte au côté de forme:
+	const side = shape.dims[0];
+	const profile: number[] = [kinds[0] === 'pyramide' ? 0 : side];
+	let current = side;
+	for (const [i, kind] of kinds.entries()) {
+		const { height } = levels[i];
+		if (kind === 'pyramide' && i === 0) {
+			profile.push(height, side);
+			continue;
+		}
+		if (kind === 'tronc' && levels[i].side === current) {
+			return `étage ${i + 1} : un tronc aux deux bases égales est un prisme`;
+		}
+		current = kind === 'pyramide' ? 0 : kind === 'tronc' ? (levels[i].side ?? current) : current;
+		profile.push(height, current);
+	}
+	// Pente de chaque étage : variation du côté par unité de hauteur ; elle décroît strictement en montant
+	const slopes = kinds.map((_, i) => (profile[2 * i + 2] - profile[2 * i]) / profile[2 * i + 1]);
+	for (let i = 0; i + 1 < slopes.length; i++) {
+		const pair = `étages ${i + 1} et ${i + 2}`;
+		if (Math.abs(slopes[i + 1] - slopes[i]) < SAME_SLOPE) {
+			const merged =
+				slopes[i] === 0
+					? 'prisme'
+					: kinds[i + 1] === 'pyramide' || kinds[i] === 'pyramide'
+						? 'pyramide'
+						: 'tronc';
+			return `${pair} : ils forment ${ETAGE_NAMES[merged]} (même pente)`;
+		}
+		if (slopes[i + 1] > slopes[i]) {
+			return `${pair} : le solide rentre puis ressort (creux) ; l’élève verrait de fausses arêtes cachées`;
+		}
+	}
+	return profile;
 }
 
 /**
@@ -1395,7 +1539,26 @@ export function parseSolideContent(source: string): {
 		if (typeof posed === 'string') fail(poseEntry.line, posed);
 		else shape = { ...shape, form: posed.form };
 	}
-	const topology = solideTopology(shape.form);
+	// Assemblage (outil n° 107) : son profil vient de `etages:`, sans lui rien ne se dessine
+	const etagesEntry = seen.get('etages');
+	if (isAssemblage(shape.form)) {
+		if (etagesEntry === undefined) {
+			fail(
+				formEntry.line,
+				'un assemblage se décrit par ses étages (ex. etages: prisme 3, pyramide 2)'
+			);
+			return { spec: null, errors };
+		}
+		const profile = readEtages(etagesEntry.value, shape);
+		if (typeof profile === 'string') {
+			fail(etagesEntry.line, profile);
+			return { spec: null, errors };
+		}
+		shape = { ...shape, dims: profile };
+	} else if (etagesEntry !== undefined) {
+		fail(etagesEntry.line, 'etages : seulement pour un assemblage (ex. forme: assemblage carre 2)');
+	}
+	const topology = solideTopology(shape.form, shape.dims);
 
 	let names: (string | null)[] | null = null;
 	const namesEntry = seen.get('sommets');
@@ -1420,7 +1583,9 @@ export function parseSolideContent(source: string): {
 	const cotesEntry = seen.get('cotes');
 	if (cotesEntry !== undefined) {
 		const value = plain(cotesEntry.value);
-		if ((SOLIDE_UNITS as readonly string[]).includes(value)) {
+		if (value !== 'non' && isAssemblage(shape.form)) {
+			fail(cotesEntry.line, 'cotes : pas sur un assemblage (on y compte faces et arêtes)');
+		} else if ((SOLIDE_UNITS as readonly string[]).includes(value)) {
 			cotes = { unit: value as (typeof SOLIDE_UNITS)[number] };
 		} else if (value === 'oui') {
 			cotes = { unit: '' };

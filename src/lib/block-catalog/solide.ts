@@ -23,10 +23,10 @@ export const solideEntry: BlockCatalogEntry = {
 				{
 					key: 'forme',
 					values:
-						'cube a | pave l p h | prisme triangle b h L | prisme triangle-rectangle a b L | prisme pentagone a L (ou hexagone, heptagone, octogone) | pyramide carree a h | pyramide rectangle l p h | pyramide triangle a h | pyramide pentagone a h (ou hexagone, heptagone, octogone) | cylindre r h | cone r h | boule r',
+						'cube a | pave l p h | prisme triangle b h L | prisme triangle-rectangle a b L | prisme pentagone a L (ou hexagone, heptagone, octogone) | pyramide carree a h | pyramide rectangle l p h | pyramide triangle a h | pyramide pentagone a h (ou hexagone, heptagone, octogone) | cylindre r h | cone r h | boule r | assemblage hexagone a (ou triangle, carre, pentagone, heptagone, octogone)',
 					defaultValue: null,
 					description:
-						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon.'
+						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Assemblage : des solides empilés sur une base régulière de côté a (celui du bas), décrits par etages:. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon.'
 				},
 				{
 					key: 'pose',
@@ -36,25 +36,33 @@ export const solideEntry: BlockCatalogEntry = {
 						'Prisme seulement. debout : une base posée au sol, l’axe vertical. couche : une base devant, le prisme posé sur une face rectangulaire, l’axe en fuyante (pour reconnaître un prisme qui n’est pas dans sa position habituelle).'
 				},
 				{
+					key: 'etages',
+					values:
+						'prisme h | pyramide h | tronc h c (de 1 à 3, du bas vers le haut, séparés par des virgules)',
+					defaultValue: null,
+					description:
+						'Assemblage seulement (obligatoire). Chaque étage part du côté où s’arrête le précédent : prisme garde le côté sur la hauteur h ; tronc (tronc de pyramide) le fait passer à c ; pyramide ferme le solide en pointe, seulement en premier (pointe en bas, sa base au côté a) ou en dernier (pointe en haut). Pour compter faces, arêtes et sommets : prisme 3, pyramide 2 (prisme surmonté d’une pyramide) ; pyramide 2, pyramide 2 (deux pyramides accolées par leur base) ; tronc 1 3, tronc 1 1 avec forme: assemblage carre 1 (deux troncs accolés par leur grande base). Refusés : une pyramide au milieu, un étage seul qui est déjà un solide (un prisme, une pyramide), deux étages qui n’en font qu’un (même pente), un solide creux (qui rentre puis ressort).'
+				},
+				{
 					key: 'sommets',
 					values: 'des noms séparés par des espaces : A B C D E F G H',
 					defaultValue: null,
 					description:
-						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme couché : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A) ; prisme debout : la base du bas (A devant à gauche, puis B devant à droite, en tournant vers le fond ; prisme triangulaire isocèle debout : A au fond à gauche, B devant, C au fond à droite), puis celle du haut (la première sur A). Une base de 5 à 8 côtés suit le même ordre (ABCDEF puis GHIJKL pour un hexagone). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O. Un centre nommé est marqué d’un point.'
+						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme couché : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A) ; prisme debout : la base du bas (A devant à gauche, puis B devant à droite, en tournant vers le fond ; prisme triangulaire isocèle debout : A au fond à gauche, B devant, C au fond à droite), puis celle du haut (la première sur A). Une base de 5 à 8 côtés suit le même ordre (ABCDEF puis GHIJKL pour un hexagone). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Assemblage : étage par étage, du bas vers le haut, chaque base dans le même ordre que celle d’un prisme debout, une pointe en un seul nom (S A B C D T pour deux pyramides accolées à base carrée). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O. Un centre nommé est marqué d’un point.'
 				},
 				{
 					key: 'marquer',
 					values: 'face ABCD | face dessus | arete AE | sommet G (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme triangulaire couché ; prisme debout : dessous, dessus, devant (sauf le triangulaire isocèle) ; prisme couché à base de 5 à 8 côtés : devant, derriere, dessous ; dessous pour une pyramide). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
+						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme triangulaire couché ; prisme debout : dessous, dessus, devant (sauf le triangulaire isocèle) ; prisme couché à base de 5 à 8 côtés : devant, derriere, dessous ; dessous pour une pyramide ; dessous, dessus pour un assemblage qui ne finit pas en pointe). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
 				},
 				{
 					key: 'cotes',
 					values: 'cm | mm | m | oui | non',
 					defaultValue: 'non',
 					description:
-						'Écrit les dimensions de forme: sur le dessin, avec l’unité (oui : sans unité). Pavé : longueur sous l’arête du bas, largeur le long de la fuyante, hauteur à droite. Pyramide, cône : la hauteur est tracée en tirets. Cylindre : un rayon sur le dessus ; cône, boule : un rayon en tirets.'
+						'Écrit les dimensions de forme: sur le dessin, avec l’unité (oui : sans unité). Pavé : longueur sous l’arête du bas, largeur le long de la fuyante, hauteur à droite. Pyramide, cône : la hauteur est tracée en tirets. Cylindre : un rayon sur le dessus ; cône, boule : un rayon en tirets. Pas sur un assemblage : on y compte faces et arêtes.'
 				},
 				{
 					key: 'cachees',
@@ -199,6 +207,23 @@ export const solideEntry: BlockCatalogEntry = {
 			title: 'Une pyramide à base hexagonale',
 			source: fence('solide', 'forme: pyramide hexagone 2 4', 'cotes: cm'),
 			explanation: 'Le sommet est au-dessus du centre de l’hexagone régulier.'
+		},
+		{
+			title: 'Un prisme surmonté d’une pyramide',
+			source: fence('solide', 'forme: assemblage hexagone 2', 'etages: prisme 3, pyramide 2'),
+			explanation:
+				'Un assemblage : le prisme debout, puis la pyramide posée sur sa base du haut (6 + 6 + 1 = 13 faces).'
+		},
+		{
+			title: 'Deux pyramides accolées par leur base',
+			source: fence('solide', 'forme: assemblage carre 3', 'etages: pyramide 2, pyramide 2'),
+			explanation: 'La première pointe vers le bas, la seconde vers le haut : 8 faces, 12 arêtes.'
+		},
+		{
+			title: 'Deux troncs de pyramide accolés par leur grande base',
+			source: fence('solide', 'forme: assemblage carre 2', 'etages: tronc 1,5 3, tronc 1,5 2'),
+			explanation:
+				'Le côté passe de 2 à 3, puis revient à 2 : deux bases, huit faces latérales (10 faces).'
 		},
 		{
 			title: 'Un cylindre',
@@ -582,6 +607,13 @@ export const solideEntry: BlockCatalogEntry = {
 			),
 			message: 'demandent un repère',
 			explanation: 'Les coordonnées se lisent dans un repère : ajoute repere: A ; AB, AD, AE.'
+		},
+		{
+			title: 'Un assemblage creux',
+			source: fence('solide', 'forme: assemblage carre 2', 'etages: tronc 2 1, tronc 2 3'),
+			message: 'creux',
+			explanation:
+				'Le solide rentre (2 → 1) puis ressort (1 → 3) : ses arêtes cachées seraient fausses. Un assemblage reste bombé : en montant, il peut s’élargir puis se resserrer, jamais l’inverse.'
 		},
 		{
 			title: 'Un plan qui ne coupe pas le solide',

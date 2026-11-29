@@ -70,6 +70,7 @@ export const CUBES_KEYS = [
 export const SOLIDE_KEYS = [
 	'forme',
 	'pose',
+	'etages',
 	'sommets',
 	'marquer',
 	'cotes',
@@ -114,7 +115,9 @@ export const SOLIDE_MAX_TERMS = 6;
  * la pose d'un prisme quand elle n'est pas celle par défaut) et le nombre de
  * leurs dimensions. Prisme triangulaire : couché sans `pose:` (`-debout` sinon) ;
  * prisme à base de 5 à 8 côtés : debout sans `pose:` (`-couche` sinon) — outil
- * n° 100 d'`outils-manquants.md`.
+ * n° 100 d'`outils-manquants.md`. Assemblage (outil n° 107) : un seul nombre
+ * sur `forme:` (le côté du bas), le reste vient de `etages:` (`dims` = profil,
+ * voir `SolideSpec.dims`).
  */
 export const SOLIDE_FORMS = {
 	cube: 1,
@@ -140,7 +143,13 @@ export const SOLIDE_FORMS = {
 	'pyramide-octogone': 2,
 	cylindre: 2,
 	cone: 2,
-	boule: 1
+	boule: 1,
+	'assemblage-triangle': 1,
+	'assemblage-carre': 1,
+	'assemblage-pentagone': 1,
+	'assemblage-hexagone': 1,
+	'assemblage-heptagone': 1,
+	'assemblage-octogone': 1
 } as const;
 
 export type SolideForm = keyof typeof SOLIDE_FORMS;
@@ -154,6 +163,16 @@ export const SOLIDE_POLYGON_SIDES = {
 } as const;
 
 export type SolidePolygon = keyof typeof SOLIDE_POLYGON_SIDES;
+
+/** Bases régulières d'un assemblage (outil n° 107), et leur nombre de côtés */
+export const SOLIDE_ASSEMBLAGE_SIDES = {
+	triangle: 3,
+	carre: 4,
+	...SOLIDE_POLYGON_SIDES
+} as const;
+
+/** Étages d'un assemblage (`etages:`) : au plus */
+export const SOLIDE_MAX_ETAGES = 3;
 
 /** Unités de `cotes:` (`''` : `cotes: oui`, nombres sans unité) */
 export const SOLIDE_UNITS = ['cm', 'mm', 'm'] as const;
@@ -257,7 +276,12 @@ export interface CubesSpec {
 export interface SolideSpec {
 	kind: 'solide';
 	form: SolideForm;
-	/** Dans l'ordre de `forme:` (proportions : le dessin est mis à l'échelle) */
+	/**
+	 * Dans l'ordre de `forme:` (proportions : le dessin est mis à l'échelle).
+	 * Assemblage : le profil, du bas vers le haut — côté du niveau 0, puis pour
+	 * chaque étage sa hauteur et le côté de son niveau du haut (0 : une pointe),
+	 * ex. `[0, 2, 2, 3, 2, 2, 0]` pour `etages: pyramide 2, prisme 3, pyramide 2`
+	 */
 	dims: number[];
 	/** Nom de chaque sommet (`null` : sans nom, `-`) ; `null` : aucun nom */
 	names: (string | null)[] | null;

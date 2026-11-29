@@ -10,10 +10,10 @@ status: outil 100 livré (#3433), outil 107 à faire
 
 _Mis à jour le 2026-11-29, après #3433._
 
-- **État** : outil 100 livré (#3433), passé au § 4 « Livré » d'`outils-manquants.md`. Outil 107 pas commencé.
-- **Prochaine action** : réponses de David à la phase 0 de l'outil 107 (Q1 à Q4, § Outil 107), puis tests rouges.
-- **En attente de David** : Q1 à Q4 de la phase 0 de l'outil 107.
-- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`) ; un assemblage touchera `polyhedronVertices` et `solideTopology`, et ` ```patron ` refuse toute forme hors `PATRON_SOLIDS`.
+- **État** : outil 100 livré (#3433) ; outil 107 (assemblage) codé et commité, tests verts, typecheck 0, rendu vu ; revue `code-reviewer` (Sonnet) lancée avant un /clear, résultat non noté ici.
+- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur `git diff origin/main`, corriger, puis PR et merge ; ensuite passer le 107 au § 4 « Livré » d'`outils-manquants.md` et clore le lot.
+- **En attente de David** : rien (phase 0 du 107 validée le 2026-11-29).
+- **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`) ; un assemblage range son profil dans `dims`, d'où `solideTopology(form, dims)` ; ` ```patron ` refuse toute forme hors `PATRON_SOLIDS`.
 - **Worktree / branche** : `../ubumaths-wt-outil-solides-plus` · `feat/outil-solides-plus`.
 
 ## Outil 100 — prisme et pyramide à base de 5 à 8 côtés, prisme couché
@@ -137,3 +137,23 @@ etages: pyramide 2, prisme 3, pyramide 2
 - **Q3** : pas de `cotes:` sur un assemblage (on y compte faces et arêtes, on n'y mesure rien) ?
 - **Q4** : refuser le solide creux plutôt que le dessiner faux ? (Le dessin des arêtes cachées
   ne sait faire que les solides « bombés ».)
+
+### Réponse de David (2026-11-29)
+
+« Je te suis » : Q1 à Q4 comme recommandées (deux clés `forme:` + `etages:` ; prisme, pyramide,
+tronc, 3 étages au plus, bases régulières de 3 à 8 côtés ; pas de `cotes:` ; solide creux refusé).
+
+### Fait (branche `feat/outil-solides-plus`)
+
+- Formes `assemblage-<base>` ; `dims` = profil (côté du niveau 0, puis hauteur et côté du haut de
+  chaque étage, 0 = pointe) ; `solideTopology(form, dims)` (dims en option, seul l'assemblage en a
+  besoin). `polygonSides` ne répond plus que pour un prisme ou une pyramide.
+- Correction de la phase 0 : le côté de `forme:` est celui du **bas** ; l'exemple « deux troncs
+  accolés » s'écrit `forme: assemblage carre 1` + `etages: tronc 1 3, tronc 1 1`. Une virgule
+  suivie d'un chiffre reste un nombre à virgule (`pyramide 1,5`).
+- Refus en plus de la phase 0 : un étage seul qui est déjà un solide (« un seul prisme : forme:
+  prisme hexagone 2 3 »), un tronc aux deux bases égales.
+- Rendu vu à l'écran (page d'aide, WebKit) : 3 exemples et un cas d'erreur ; l'exemple des deux
+  troncs passé à une base carrée (le pentagone était illisible).
+- Tests : `solide-assemblage.test.ts` (61 : les 7 assemblages de leur 6G0-9 × 6 bases, faces et
+  arêtes comptées) ; deux assemblages de plus dans `solide-bord-en-butee.test.ts`.
