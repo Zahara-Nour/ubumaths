@@ -598,12 +598,21 @@ domaine (`\sqrt{\ln x - 1}` → [e ; +∞[, `\ln(e^x-2)` → ]ln 2 ; +∞[). San
 `analysis/__tests__/continuity-denominateurs-transcendants.test.ts` (discontinuité `infinite` à
 la valeur exacte) ; oracle : `comp-16` (1/(1 − ln x)) n'est plus un refus connu.
 
-**Pôle isolé à côté d'une famille périodique** (L60, 2026-11-28). `intersect` ne sait pas écrire
-« famille périodique + points isolés » (`isUniversalInterval` ignore les points exclus) : le domaine
-de tan(x) + 1/(x − 3) perd x = 3. `analyzeContinuity` (`analysis/continuity.ts`,
-`isolatedPointsBesidePeriodic`) le rattrape quand le domaine est une exclusion périodique : les
-points exclus des plus grandes sous-expressions sans fonction périodique deviennent candidats
-(x = 3 → `infinite`). Le domaine lui-même reste incomplet. Tests : `analysis/__tests__/continuity.test.ts`.
+**Pôle isolé à côté d'une famille périodique** (L60, 2026-11-28 ; V138, L117, 2026-11-29,
+ADR 0047). Le domaine sait écrire « plusieurs familles + points isolés » : `PeriodicExclusion`
+porte `basePoints`, `period` et `isolatedPoints`, fabriqués en calcul exact par la brique
+`periodic-points` (`domain/periodic-families.ts` : `asExclusion`, `excludeIsolatedPoints` ;
+`algebra.ts` : `intersectPeriodicExact`, `excludePoints`). `tan(x) + 1/(x − 3)` rend
+ℝ ∖ {3 ; π/2 + kπ}, `1/((x − 1) cos x)` rend ℝ ∖ {1 ; π/2 + kπ}, `1/(sin x cos 2x)` rend
+ℝ ∖ {−π/4 + kπ ; kπ ; π/4 + kπ}. Écriture : celle du solveur (points isolés d'abord, bases en
+ordre croissant, base la plus proche de 0 pour des familles réunies ; une famille d'origine garde
+son écriture). Refus gardés : famille à côté d'un intervalle (`tan x + √x`), périodes sans commune
+mesure, plus de 512 points, point qui ne se lit pas `c + qπ`. Les lecteurs d'une seule famille
+(`singlePeriodicFamily` : variations, réciproque, inéquations, intégrale bornée, étapes du
+domaine) refusent la nouvelle forme ; `.variations` le dit par `VARIATIONS_UNSUPPORTED`.
+`analyzeContinuity` (`analysis/continuity.ts`, `isolatedPointsBesidePeriodic`) garde son
+rattrapage des points exclus à côté d'une exclusion périodique. Tests :
+`domain/__tests__/familles-et-points-isoles.test.ts`, `analysis/__tests__/continuity.test.ts`.
 
 Écart V45 (2026-10-13, en partie) : quand `computeDomain` ne résout pas une contrainte
 (`unresolved` : `x^5 − x + 1 ≠ 0`, deux exclusions périodiques croisées), `solve` le dit dans
@@ -1873,9 +1882,9 @@ Doublons qui restent, chacun pour un autre besoin :
     (`computeDomain(1/(sin x cos x))` rendait kπ au lieu de kπ/2 : corrigé, V85, 2026-11-24 —
     deux familles périodiques se réunissent en une quand c'est possible (`intersectExact`,
     `domain/periodic-families.ts`, appelé par `nonZeroSet` et par `intersect` / `union`,
-    L119, 2026-11-28), `1/(sin x cos x)` et `1/sin x + 1/cos x` → kπ/2, et refusent sinon : `1/(sin x cos(2x))` (kπ et π/4 + kπ/2, deux
-    familles sans écriture) et `1/((x − 1) cos x)` (un point hors de la famille) ne sont plus
-    ℝ privé de la seule première famille) ;
+    L119, 2026-11-28), `1/(sin x cos x)` et `1/sin x + 1/cos x` → kπ/2 ; depuis le 2026-11-29 (ADR 0047), `1/(sin x cos(2x))`
+    s'écrit en plusieurs bases et `1/((x − 1) cos x)` avec un point isolé, cf. « Pôle isolé à
+    côté d'une famille périodique ») ;
     libellés bruts (« pour x^2y > 0 », « 2xy > 0 ») et conditions redondantes (« xy > 0 et
     x > 0 et y > 0 », « x/y > 0 et y ≠ 0 ») ; condition écrite sur le facteur
     (`ln(ln(x) y)` → « pour ln(x) > 0 et y > 0 », sans `avec` proposé) ; `ln(xy) − ln y` sans

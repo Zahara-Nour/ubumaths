@@ -2979,6 +2979,13 @@ même de `domain.command.ts`), dans la variable de la ligne (`; t`, `pour t`, de
 du moteur (`DOMAIN_UNRESOLVED` : `\sqrt{\sin x}`) sortent plus haut, inchangés, sans étapes ;
 `.domaine f` d'une fonction à ensemble garde sa phrase (décision a).
 
+- **Plusieurs familles périodiques, points isolés** (ADR 0047, 2026-11-29) : `.domaine 1/(sin x cos 2x)`
+  rend `D = ℝ ∖ {−π/4 + kπ ; kπ ; π/4 + kπ, k ∈ ℤ}`, `.domaine tan x + 1/(x − 3)` rend
+  `D = ℝ ∖ {3 ; π/2 + kπ, k ∈ ℤ}` : points isolés d'abord, séparateur du solveur, sans étapes
+  (« Comment ? » ne lit qu'une famille). Une valeur approchée à côté d'une famille reste un refus.
+  `.variations` d'une telle fonction refuse en français (`VARIATIONS_UNSUPPORTED`, dans
+  `STUDENT_FACING_ERRORS`). Vérifié à l'écran : `e2e/verifs/atelier-familles-periodiques.spec.ts`.
+
 - **Valeur connue seulement en décimal** (plus de 6 décimales, même critère que le pipeline :
   `\frac{1}{x^3-2}`) : pas d'étapes, et la valeur est NOMMÉE dans l'ensemble puis arrondie —
   `D = ℝ \ {α} avec α ≈ 1,26` (écriture validée par David ; lettres α, β, γ, δ par valeurs

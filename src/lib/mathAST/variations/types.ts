@@ -379,3 +379,16 @@ export class VariationError extends Error {
 		this.name = 'VariationError';
 	}
 }
+
+/**
+ * Ce que l'étude des variations ne sait pas encore faire, dit à l'élève en
+ * français (code `VARIATIONS_UNSUPPORTED` de la commande) : des valeurs
+ * interdites en plusieurs familles périodiques ou avec des points isolés
+ * (ADR 0047), `1/((x − 1) cos x)`. Jamais « Je n'ai pas su lire ».
+ */
+export class VariationUnsupportedError extends VariationError {
+	constructor(message: string, expression?: MathNode, phase?: VariationPhase) {
+		super(message, expression, phase);
+		this.name = 'VariationUnsupportedError';
+	}
+}
