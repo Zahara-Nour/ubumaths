@@ -255,6 +255,7 @@
 									width="1"
 									height="1"
 									stroke-width="0.03"
+									data-motif-place="{y},{x}"
 									role="button"
 									tabindex={locked ? -1 : 0}
 									aria-label={tileName(y, x)}
@@ -286,6 +287,7 @@
 							<polygon
 								class="motif-zone-trait"
 								points={losange(t)}
+								data-motif-place="{t.y},{t.x}"
 								role="button"
 								tabindex={locked ? -1 : 0}
 								aria-label={stickName(t)}
