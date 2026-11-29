@@ -11,7 +11,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (`.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (`.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -89,7 +89,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/piece-lines.ts`            | La carte d'une fonction par morceaux au repos : un morceau par ligne, derrière l'accolade (`restingLinesOf`, LaTeX régénéré depuis l'arbre)                                                                                |
 | `src/lib/atelier/draft-hint.ts`             | Le « Modèle : » d'une définition de fonction sous le champ de la console : `g(t) = t² sur [0;3]`, puis, « sur » tapé, `[a;b], ]a;b[, [0;+∞[`                                                                               |
 | `src/lib/atelier/reciprocal.ts`             | La carte `f⁻¹` et `.réciproque` : f passée au moteur, paramètres gardés en lettres, refus en français                                                                                                                      |
-| `src/lib/atelier/limit.ts`                  | `.limite EXPR en POINT` : point lu (côté, infini, `en x=1`), `evaluateLimit`, réponse en formule                                                                                                                           |
+| `src/lib/atelier/limit.ts`                  | `.limite EXPR en POINT` : ce que l'Atelier ajoute (fonction ou suite citée, ensemble choisi, valeur après `en`, étapes) au calcul du registre (`mathAST/cli/core/limit-answer.ts`) ; réponse en formule                    |
 | `src/lib/atelier/limit-steps.ts`            | `.limite` : « Comment ? » (`limitSteps`), garde de concordance dans `limit-steps-check.ts`                                                                                                                                 |
 | `src/lib/atelier/constant.ts`               | La valeur d'une constante (curseurs, premier terme d'une suite)                                                                                                                                                            |
 | `src/lib/atelier/list-cited.ts`             | Refus d'une liste citée comme un nombre (`listCitedMessage`)                                                                                                                                                               |
@@ -3154,9 +3154,17 @@ la réponse et les étapes. Tests : `developper-commande.test.ts`,
 `pedagogical-simplify/__tests__/expand-steps.test.ts`, `expand-explained.test.ts`.
 
 **`.limite` en détail** (`limit.ts`, PR 2 de `.limite`, syntaxe tranchée par David le
-2026-10-14, L1-L6). Servie par l'atelier (`ATELIER_ONLY_COMMANDS`), lue **avant** la substitution
+2026-10-14, L1-L6). **Au registre depuis le 2026-11-30** (`registre-reference`, Q1) : la lecture de
+`EXPR en POINT`, le calcul, les phrases et les refus vivent dans
+`mathAST/cli/core/limit-answer.ts`, que la commande `limit` du registre appelle aussi ; le registre
+rend la **valeur seule** (`2`, `+\infty`, Q-L1), l'Atelier la formule, et le texte des deux lignes
+dit la formule (`limite-registre.test.ts` garde que les deux rendent la même chose). `limit.ts` ne
+garde que ce qui est propre à l'Atelier : fonction ou suite citée par son nom, ensemble choisi,
+valeur lue après `en`, étapes. Une équation ou une inéquation est refusée (« On cherche la limite
+d'une expression, pas d'une équation. », Q-L2) ; `avec` / `dans` ne sont pas lus (écart V153).
+Servie par l'atelier (`ATELIER_ONLY_COMMANDS`), lue **avant** la substitution
 des noms : `en 0 à droite` n'est pas une expression, et `a` y serait le mot `à`. Le point
-(`readPoint`) : un nombre ou une valeur de l'atelier (`en 0,5`, `en a`, `en 1/2` écrit
+(`readLimitPoint`) : un nombre ou une valeur de l'atelier (`en 0,5`, `en a`, `en 1/2` écrit
 `\frac{1}{2}`), `en x=1` toléré ; le côté `0+`, `0^+`, `0^{+}`, `0 à droite` (et `-`,
 `à gauche`) ; l'infini `+∞`, `+inf`, `-∞`, `-inf`, `\infty`, et `∞` / `inf` seuls = +∞ (pas de
 côté à l'infini : refus). Un côté sur un point qui n'est pas un nombre seul s'écrit
