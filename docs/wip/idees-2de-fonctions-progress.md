@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 publiée._
+_Mis à jour le 2026-11-29, lot en écriture._
 
-- **État** : relevé écrit (`idees-2de-fonctions-releve.md`, verdicts relus en prod : ✅ 5 · 🟡 26 · ❌ 7) ;
-  page à cocher publiée : https://claude.ai/artifact/PjWyTF2UiFx6TFo5JtRDYx (collection `verdicts`,
-  23 fiches : G1, V1 à V17, N1 à N4, O1, R).
-- **Prochaine action** : lire les verdicts (`ArtifactData list verdicts`), consigner les réponses ici, ajouter O1
-  à `outils-manquants.md` s'il est accepté (sur `main`, fichier partagé), puis écrire le gros lot (§ 3 du skill
-  `idees-rubrique`) : réserver les 16 modèles publiés dans `idees-ailleurs-repartition.md` avant de les exporter.
-- **En attente de David** : les verdicts de la page à cocher.
-- **Pièges en cours** : bornes de 2de (l2-2 racine et cube pour résoudre seulement ; l2-1 |x| = k, |x| < k ;
-  pas de second degré). 0f673c27, 95ee57c8, 7f82d15a sont tagués sur un point de 2de sans le niveau 2 (G1) :
-  la garde `garde-niveaux-tags.ts` devrait les voir, à vérifier. Une fiche sans réponse n'est pas tranchée.
+- **État** : phase 0 validée en entier (« je valide tout », 23 fiches). 20 publiés réservés sur `main`
+  (26221556d3), outil O1 = n° 90 de `outils-manquants.md` (14e1f6e80a). Export de prod :
+  `scripts/questions/idees-2de-fonctions-publies/` (20 fichiers ; G1 : `rangement.niveauxAjoutes ["2"]`
+  sur 0f673c27, 95ee57c8, 7f82d15a) et le brouillon 5eec6d7d dans `…-neufs/`. Trois agents écrivent :
+  `docs/wip/questions/idees-2de-fonctions-publies-a.py` (V1–V8), `-publies-b.py` (V9–V17), `-neufs.py` (N1–N4).
+- **Prochaine action** : relire le travail des agents dans les fichiers (pas leur résumé), `create-questions`
+  en simulation sur les deux dossiers, `sonde-courbes`, aperçus ; essai en base locale ; PR des fichiers.
+- **En attente de David** : rien (après la PR : `create-questions --publier` des neufs, `--mettre-a-jour` de 5eec6d7d).
+- **Pièges en cours** : bornes de 2de (l2-1, l2-2, pas de second degré). Le brouillon 5eec6d7d se met à jour
+  par `--mettre-a-jour`, pas par la migration de contenu. Page de phase 0 : 18 modèles complétés, pas 17
+  (V8 en touche deux).
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-fonctions`, `docs/idees-2de-fonctions`.
 
 ## Historique
@@ -37,3 +38,5 @@ _Mis à jour le 2026-11-29, phase 0 publiée._
 - Le bloc `variation` sait la double barre et les limites : pas d'outil pour 2F40-1. Seul outil : O1 (case jugée
   par appartenance à un ensemble, 2F32-1 c), à ajouter à `outils-manquants.md` après le verdict.
 - Page à cocher publiée (23 fiches) ; collection `verdicts` vide à la publication.
+- David : « je valide tout » (2026-11-29) : les 23 fiches telles que recommandées. Réservations sur `main`,
+  outil n° 90. Export de prod des 20 publiés et du brouillon 5eec6d7d.
