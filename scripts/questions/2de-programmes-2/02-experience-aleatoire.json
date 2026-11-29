@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "2-234"
+	},
+	"title": "Programmer en Python une expérience aléatoire",
+	"description": "Compléter en Python une fonction qui renvoie le résultat numérique d'une expérience aléatoire ou d'une répétition : points marqués avec deux dés, gain total sur n parties, nombre de lancers pour obtenir un nombre",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On lance deux dés à six faces. Si la somme des deux dés est supérieure ou égale à `s`, on marque autant de points que cette somme ; sinon, on marque $0$ point.\n\nComplète la fonction `points(s)` qui renvoie le nombre de points marqués. Garde telle quelle la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: points\ndepart: |\n  from random import randint\n\n  def points(s):\n      de1 = randint(1, 6)\n      de2 = randint(1, 6)\n      ...\nsolution: |\n  from random import randint\n\n  def points(s):\n      de1 = randint(1, 6)\n      de2 = randint(1, 6)\n      if de1 + de2 >= s:\n          return de1 + de2\n      else:\n          return 0\nessais: points(2) ; points(8) ; points(9) ; points(12)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La somme des deux dés est `de1 + de2`. « Supérieure ou égale » s'écrit `>=` : `if de1 + de2 >= s:`.",
+					"Si la condition est vraie, la fonction renvoie la somme ; sinon (`else`), elle renvoie `0`."
+				]
+			},
+			"hint": "Compare `de1 + de2` à `s` avec un `if … else` : que renvoyer dans chaque cas ?"
+		},
+		{
+			"statement": "À un jeu, on lance un dé à six faces : si on obtient $6$, on gagne ${{g}}~\\unit{€}$ ; sinon, on perd ${{p}}~\\unit{€}$.\n\nComplète la fonction `gain_total(n)` qui joue `n` parties et renvoie le gain total (négatif si on a perdu de l'argent). Garde telle quelle la ligne qui tire au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: gain_total\ndepart: |\n  from random import randint\n\n  def gain_total(n):\n      total = 0\n      for k in range(n):\n          de = randint(1, 6)\n          ...\n      return total\nsolution: |\n  from random import randint\n\n  def gain_total(n):\n      total = 0\n      for k in range(n):\n          de = randint(1, 6)\n          if de == 6:\n              total = total + {{g}}\n          else:\n              total = total - {{p}}\n      return total\nessais: gain_total(1) ; gain_total(10) ; gain_total(100)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "3..10"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque partie, on lance le dé. S'il donne $6$ (`if de == 6:`), le total augmente de ${{g}}$ ; sinon (`else`), il diminue de ${{p}}$.",
+					"`total = total + {{g}}` et `total = total - {{p}}` ajoutent le résultat de chaque partie à ceux des parties précédentes."
+				]
+			},
+			"hint": "Dans la boucle, un `if … else` sur la valeur du dé : ajoute le gain, ou retire la perte."
+		},
+		{
+			"statement": "On lance un dé à six faces jusqu'à obtenir le nombre `k`.\n\nComplète la fonction `attente(k)` qui renvoie le nombre de lancers effectués, le dernier compris. Dans la boucle, relance le dé avec la même ligne `de = randint(1, 6)`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: attente\ndepart: |\n  from random import randint\n\n  def attente(k):\n      de = randint(1, 6)\n      n = 1\n      while ...:\n          ...\n      return n\nsolution: |\n  from random import randint\n\n  def attente(k):\n      de = randint(1, 6)\n      n = 1\n      while de != k:\n          de = randint(1, 6)\n          n = n + 1\n      return n\nessais: attente(4) ; attente(1) ; attente(5) ; attente(2) ; attente(6)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le premier lancer est déjà fait, d'où `n = 1`. Tant que le dé ne donne pas `k` (`while de != k:`), on relance le dé et on compte un lancer de plus.",
+					"Il faut relancer le dé dans la boucle : sinon `de` ne change jamais et la boucle ne s'arrête pas."
+				]
+			},
+			"hint": "La boucle continue tant que le dé ne donne pas `k` : en Python, « différent de » s'écrit `!=`."
+		}
+	]
+}
