@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR de l'outil 99 ouverte._
+_Mis à jour le 2026-11-29, après #3430._
 
-- **État** : outil 99 codé, testé, revu (PR ouverte) · **Prochaine action** : après le merge, ligne 99 au § 4
-  « Livré » d'`outils-manquants.md`, puis phase 0 de l'outil 98 (le triangle puis son cercle circonscrit) ·
-  **En attente de David** : rien · **Pièges en cours** :
-  même module que `triangle-losange`, `construire-mesurer`, `codes-symetrique` : `merge origin/main` avant la PR ·
-  **Worktree / branche** : `../ubumaths-wt-outil-figure-composee-plus`, `feat/outil-figure-composee-plus`
+- **État** : outil 99 livré (#3430, au § 4 « Livré » d'`outils-manquants.md`) · **Prochaine action** : phase 0
+  de l'outil 98 (le triangle puis son cercle circonscrit, 6-207) dans un worktree neuf ·
+  **En attente de David** : rien · **Pièges en cours** : même module que `triangle-losange`,
+  `construire-mesurer`, `codes-symetrique` : `merge origin/main` avant la PR ; le typecheck est souvent pris
+  par une autre session (exit 2 = attendre) · **Worktree / branche** : à recréer
+  (`../ubumaths-wt-outil-figure-composee-plus`, `feat/outil-figure-composee-plus`)
 
 Lot pris le 2026-11-29 (`docs/wip/outils-lots.md`). Outils, dans l'ordre : **99** (plusieurs droites et leur point
 d'intersection), puis **98** (le triangle puis son cercle circonscrit). Une PR par outil.
@@ -72,3 +73,4 @@ intersection(m, m')` résolu par `resolveNamedLines` dans `stepAt`, `judgeLines`
   gardes des droites (accepté seulement pour des droites d'étapes d'avant) ; une règle donnée pour
   `segment AB = 4,5 cm` imposait la médiatrice à la règle ; message pour `intersection(m, c)` avec c un trait
   de la figure ; droites des autres étapes prises du côté de l'élève.
+- 2026-11-29 : #3430 mergée (conflit sur la ligne « Vérifié » de deux docs, résolu) ; worktree retiré.
