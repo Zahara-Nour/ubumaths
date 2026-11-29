@@ -11,8 +11,8 @@ status: outil 62 codé, revue puis PR
 _Mis à jour le 2026-11-29, avant la première PR._
 
 - **État** : outil 62 codé (`exactReduced`, `questions/exact-reduced-form.ts`), tests verts, option vue
-  dans l'éditeur · **Prochaine action** : revue `code-reviewer` (Opus) → PR → merge → outil 77 ·
-  **En attente de David** : rien · **Pièges en cours** : `'reduite'` existe déjà (équation y = mx + p),
+  dans l'éditeur · **Prochaine action** : PR → merge → outil 77 ·
+  **En attente de David** : 10⁻³ juste ou refusé (refusé aujourd'hui) · **Pièges en cours** : `'reduite'` existe déjà (équation y = mx + p),
   d'où l'identifiant `exactReduced` · **Worktree / branche** : `../ubumaths-wt-outil-ecritures-exactes`,
   `feat/outil-ecritures-exactes`.
 
@@ -57,6 +57,10 @@ Questions à David : (1) π/2 − 0,5 juste ? (2) écriture non réduite : refus
 - Vu à l'écran (Playwright, admin local, port 5177) : option dans la liste « Forme requise » des
   champs partagés, puis affichée une fois choisie. Message de l'élève vu par les tests seulement
   (même rendu que le produit de facteurs premiers).
+- Revue `code-reviewer` (Opus) : 1 bloquant (racine d'un entier de 40 chiffres → juge bloqué,
+  recherche de facteur carré bornée à k ≤ 10⁴) et 4 corrigés (−5/3 refusé à tort ; π/2 × 2,
+  π¹, π²/π, −(−π), π/(−2) acceptés à tort). Question laissée à David : 10⁻³, 2¹⁰, 3⁻¹ refusés
+  (« calcul »).
 - Remarque hors outil : (π − 1) × 0,5 est juste mais orange (« symboles de multiplication »), règle
   `products` existante.
 

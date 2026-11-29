@@ -98,6 +98,14 @@ describe('écriture exacte réduite : juge de forme', () => {
 		'\\frac{\\pi^{2}}{4}',
 		'\\pi+\\pi^{2}',
 		'-\\frac{5}{3}',
+		'\\frac{-5}{3}',
+		'\\frac{-\\pi}{2}',
+		'-\\frac{\\pi}{2}',
+		'\\frac{1+\\sqrt{5}}{2}',
+		'\\frac{\\ln(2)}{2}',
+		'\\frac{1}{e}',
+		'e^{-1}',
+		'\\sqrt{7}',
 		'7',
 		'0,25'
 	])('nominal : %s juste', (latex) => {
@@ -130,7 +138,18 @@ describe('écriture exacte réduite : juge de forme', () => {
 		'\\pi+0',
 		'1\\times\\pi',
 		'\\frac{\\pi}{1}',
-		'\\frac{\\frac{\\pi}{2}}{3}'
+		'\\frac{\\frac{\\pi}{2}}{3}',
+		'\\frac{\\pi}{2}\\times2',
+		'\\frac{\\pi}{2}\\cdot4',
+		'\\frac{1}{2}\\times\\frac{\\pi}{3}',
+		'\\pi^{1}',
+		'e^{1}',
+		'\\frac{\\pi^{2}}{\\pi}',
+		'\\frac{e^{2}}{e}',
+		'--\\pi',
+		'-(-\\pi)',
+		'\\frac{\\pi}{-2}',
+		'\\frac{-\\pi}{-2}'
 	])('calcul non fait : %s refusé', (latex) => {
 		expect(verdict(latex)).toEqual({
 			verdict: 'violated',
@@ -157,6 +176,13 @@ describe('écriture exacte réduite : juge de forme', () => {
 			});
 		}
 	);
+
+	it('racine d’un très grand entier : jugée vite, sans bloquer', () => {
+		const start = performance.now();
+		verdict('\\sqrt{100000000000000000000000000000000000001}');
+		verdict('\\sqrt{100000000000031}');
+		expect(performance.now() - start).toBeLessThan(1000);
+	});
 
 	it('réponse illisible : refusée pour la forme', () => {
 		expect(verdict('\\frac{').verdict).toBe('violated');

@@ -13,7 +13,13 @@
  */
 
 import type { MathNode, Rational } from '#lib/mathAST/index.ts';
-import { divide, flattenProductShallow, flattenSumShallow, isNumber } from '#lib/mathAST/index.ts';
+import {
+	divide,
+	flattenProductShallow,
+	flattenSumShallow,
+	isNumber,
+	toLatex
+} from '#lib/mathAST/index.ts';
 import { extractExactRational } from '#lib/mathAST/common/numeric.ts';
 import { exactRational } from '#lib/mathAST/normal/canonical-form.ts';
 
@@ -43,6 +49,12 @@ export const EXACT_REDUCED_FEEDBACK = {
 	radical: 'Simplifie la racine.'
 } as const satisfies Record<Fault, string>;
 
+/**
+ * Plus grand k essayé pour trouver un facteur carré k² sous une racine : au-delà, la
+ * racine est tenue pour simplifiée (une saisie de 40 chiffres ne doit pas bloquer le juge).
+ */
+const MAX_SQUARE_FACTOR_ROOT = 10_000n;
+
 // =============================================================================
 // FONCTIONS
 // =============================================================================
@@ -68,16 +80,23 @@ function gcd(a: bigint, b: bigint): bigint {
 	return x;
 }
 
+/** Entier positif, ou son opposé (`−5`) : la valeur absolue, sinon `null` */
+function signedIntegerMagnitude(node: MathNode): bigint | null {
+	const n = unwrap(node);
+	return n.type === 'opposite' ? positiveInteger(n.operand) : positiveInteger(n);
+}
+
 /**
- * Rationnel écrit sans calcul : `3`, `0,25`, `−5`, `5/3` (fraction irréductible d'entiers).
- * `6/4`, `6/1`, `0,5/2` n'en sont pas.
+ * Rationnel écrit sans calcul : `3`, `0,25`, `−5`, `5/3`, `−5/3` (fraction irréductible
+ * d'entiers, signe devant ou au numérateur). `6/4`, `6/1`, `0,5/2`, `5/−3` n'en sont pas.
  */
 function isRationalLiteral(node: MathNode): boolean {
 	const n = unwrap(node);
 	if (isNumber(n)) return true;
-	if (n.type === 'opposite') return isRationalLiteral(n.operand);
+	if (n.type === 'opposite')
+		return unwrap(n.operand).type !== 'opposite' && isRationalLiteral(n.operand);
 	if (n.type === 'division') {
-		const num = positiveInteger(n.numerator);
+		const num = signedIntegerMagnitude(n.numerator);
 		const den = positiveInteger(n.denominator);
 		return num !== null && den !== null && den > 1n && gcd(num, den) === 1n;
 	}
@@ -157,17 +176,30 @@ function faultHere(node: MathNode): Fault | null {
 		const radicand = extractExactRational(node.args[0]);
 		if (radicand !== null) {
 			if (radicand.d !== 1n) return 'radical';
-			for (let k = 2n; k * k <= radicand.n; k++) {
+			for (let k = 2n; k <= MAX_SQUARE_FACTOR_ROOT && k * k <= radicand.n; k++) {
 				if (radicand.n % (k * k) === 0n) return 'radical';
 			}
 		}
 		if (exactRational(node) !== null) return 'radical';
 	}
 
+	// Signe double : −(−π)
+	if (node.type === 'opposite' && unwrap(node.operand).type === 'opposite') return 'calculation';
+
+	// Exposant qui vaut 1 : π¹
+	if (node.type === 'superscript') {
+		const exponent = exactRational(node.superscript);
+		if (exponent !== null && exponent.n === 1n && exponent.d === 1n) return 'calculation';
+	}
+
 	if (node.type === 'division') {
-		const num = positiveInteger(node.numerator);
+		const num = signedIntegerMagnitude(node.numerator);
 		const den = positiveInteger(node.denominator);
 		if (num !== null && den !== null && den > 1n && gcd(num, den) > 1n) return 'fraction';
+		// Dénominateur négatif : π/(−2)
+		if (isNegativeWriting(node.denominator)) return 'calculation';
+		// Même base en haut et en bas : π²/π, e²/e
+		if (sharesBase(node.numerator, node.denominator)) return 'calculation';
 		if (holdsFraction(node.numerator) || holdsFraction(node.denominator)) return 'calculation';
 		const denominator = exactRational(node.denominator);
 		if (denominator !== null && denominator.n === denominator.d) return 'calculation';
@@ -202,12 +234,45 @@ function faultHere(node: MathNode): Fault | null {
 		const rational = factors.filter((f) => exactRational(f) !== null);
 		if (rational.length > 1) return 'calculation';
 		if (rational.some((f) => isUnit(exactRational(f)))) return 'calculation';
+		// Fraction multipliée par un nombre ou une autre fraction : π/2 × 2, ½ × π/3
+		const fractions = factors.filter((f) => unwrap(f).type === 'division');
+		if (fractions.length > 1) return 'calculation';
+		if (fractions.length === 1 && rational.some((f) => f !== fractions[0])) return 'calculation';
 		const symbolic = factors.filter((f) => exactRational(f) === null);
 		if (symbolic.filter(isNumericRadical).length > 1) return 'calculation';
 		if (somePair(symbolic, differByRationalFactor)) return 'calculation';
 	}
 
 	return null;
+}
+
+/** Écriture qui commence par un signe moins (`−2`, `−π`) */
+function isNegativeWriting(node: MathNode): boolean {
+	return unwrap(node).type === 'opposite';
+}
+
+/** Base d'un facteur : `π` pour `π²`, le facteur lui-même sinon (en LaTeX, pour comparer) */
+function baseLatex(factor: MathNode): string {
+	const f = unwrap(factor);
+	return toLatex(f.type === 'superscript' ? f.base : f);
+}
+
+/** Bases non numériques des facteurs d'une écriture (`2π²` → π) */
+function symbolicBases(node: MathNode): Set<string> {
+	const n = unwrap(node);
+	const factors = flattenProductShallow(n.type === 'opposite' ? unwrap(n.operand) : n);
+	return new Set(
+		factors
+			.map(({ factor }) => factor)
+			.filter((f) => exactRational(f) === null)
+			.map(baseLatex)
+	);
+}
+
+/** Le numérateur et le dénominateur ont un facteur de même base (π²/π) */
+function sharesBase(numerator: MathNode, denominator: MathNode): boolean {
+	const top = symbolicBases(numerator);
+	return [...symbolicBases(denominator)].some((base) => top.has(base));
 }
 
 /** 1 ou −1 */
