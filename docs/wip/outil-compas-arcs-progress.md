@@ -20,6 +20,12 @@ _Mis à jour le 2026-11-29, avant la PR de l'outil 84._
 - **Pièges en cours** : `colorier-region` touche aussi la case « figure » : `merge origin/main` avant la PR ;
   capture d'écran du navigateur de test cassée (`page.screenshot`) : exporter le DOM par `console.warn` en
   morceaux de 6 000 caractères, puis Playwright sur le fichier.
+- **À la clôture du lot** (demande de la session « outils », 2026-11-29) : dans le même commit de doc sur
+  `main`, retirer de « Notes » du lot `demi-droite` (`outils-lots.md`) le début « attend la fin de
+  `compas-arcs` (même code : figure composée) ; » (garder « CM2-095 sans modèle, CM2-088 ») et y ajouter en
+  une ligne : nouveau genre `arc` (`verifier: arc(A, O, B)`, `ArcCheck`) dans `CONSTRUCTION_CHECK_KINDS` /
+  `CHECK_TOOL`, hors figure composée (refus dans `coherenceError`) ; touchés : `types/construction.ts`,
+  `construction-parser.ts`, `judge.ts`, `drawing.ts`, `FigureACompleterView.svelte`, `answer.ts`.
 - **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs` · serveur de dev 5177.
 
 ## 1. Outil 84 — arcs de cercle : phase 0
