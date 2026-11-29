@@ -131,3 +131,11 @@ programme de la solution comme une réponse d'élève (`answer-complexity-corpus
 `student-answer-safety.render` : liste blanche LaTeX). Cases Python exclues des deux corpus, comme tortue / calcul /
 robot (jugées avant la garde ; code jamais rendu en LaTeX). `code-reviewer` (Sonnet) : exclusions justes en prod,
 rien de bloquant.
+
+## 5. Lot 1 en prod : brouillons et rangement (2026-11-29)
+
+Brouillons créés par David (`create-questions --publier`) : 9d41aaa0 (414), c84a1b13 (225), 333c2268 (226),
+5a0a2ea8 (227), 6afa0305 (231) ; vérifiés en prod (draft, niveau 4, sans nœud ni tag). Migration générée
+`20261129083232_questions_2de_programmes_1_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
+`security-auditor` : rien de bloquant (aucune règle d'accès touchée, gardes tout-ou-rien, `updated_at` préservé,
+gardes mesurées en prod). Accès : personne de plus (brouillons).
