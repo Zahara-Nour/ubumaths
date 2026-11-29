@@ -1237,8 +1237,10 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    ses segments (`triangleSolution`, `triangleVertex`), à la correction aussi. La garde de l'auteur vérifie
    les étapes d'après pour CHAQUE C possible dans la fenêtre (`triangleVertices`, `assertStepsFrom`) : un
    cercle qui sort de la fenêtre pour un seul des deux C est refusé (« … avec C à gauche de (AB) … »).
-   Refusés par le parseur : l'angle droit seul (C pas fixé), et le triangle suivi de ses mesures mêlé à
-   d'autres étapes. Tests : `construction-triangle-cercle-circonscrit.test.ts`,
+   Le C repris est celui dont l'élève a tracé [AC] et [BC] (`drawnVertices` ; un essai laissé vers
+   l'autre C ne compte pas) ; les deux triangles tracés : « Trace un seul triangle ABC. ». Refusés par le
+   parseur : l'angle droit seul suivi d'une étape (C pas fixé), A ou B construit à une étape d'avant (le
+   triangle part de [AB] tracé), et le triangle suivi de ses mesures mêlé à d'autres étapes. Tests : `construction-triangle-cercle-circonscrit.test.ts`,
    `figure-a-completer-triangle-cercle.svelte.test.ts`.
    Seules (sans autre famille), plusieurs `droite` restent jugées ensemble ; une
    `droite` ne se mêle à aucune vérification hors d'une figure composée (mesure, triangle…),

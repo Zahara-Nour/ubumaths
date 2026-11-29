@@ -73,7 +73,12 @@ import { constructionExpected, constructionPositions, constructionShapes } from 
 import { judgeRuledPolygon, ruledPolygonCorners, ruledPolygonSolution } from './ruled-polygon';
 import { judgeSegmentLength, segmentLengthEnd, segmentLengthSolution } from './segment-length';
 import type { FigureShapes } from './symmetry';
-import { judgeTriangle, triangleSolution, triangleVertices } from './triangle';
+import {
+	judgeTriangle,
+	severalTrianglesFeedback,
+	triangleSolution,
+	triangleVertices
+} from './triangle';
 import {
 	assertStraightIntersection,
 	judgePointOn,
@@ -314,7 +319,15 @@ function judgeStep(
 		if (isRuledPolygonCheck(check)) {
 			return judgeRuledPolygon(check, points, shapes, own, { composite: true });
 		}
-		if (check.kind === 'triangle') return judgeTriangle(check, points, shapes, own);
+		if (check.kind === 'triangle') {
+			const verdict = judgeTriangle(check, points, shapes, own);
+			// Revue : deux triangles tracés (un de chaque côté de (AB)) ; les étapes d'après ne
+			// sauraient pas lequel reprendre
+			if (verdict.status === 'correct' && drawnVertices(step, own).length > 1) {
+				return { status: 'incorrect', feedback: severalTrianglesFeedback(...check.points) };
+			}
+			return verdict;
+		}
 		if (check.kind === 'cercle') {
 			return judgeCircles([check], expected, points, shapes, own, { composite: true });
 		}
@@ -359,12 +372,35 @@ function drawnPoints(
 				]
 			: [];
 	}
-	if (check.kind === 'triangle') return triangleVertex(step, own);
+	if (check.kind === 'triangle') {
+		// Revue : le C dont l'élève a tracé [AC] et [BC] (un essai laissé vers l'autre C ne compte pas)
+		const [c] = drawnVertices(step, own);
+		return c ? [[check.points[2], c]] : triangleVertex(step, own);
+	}
 	if (check.kind === 'point') {
 		const at = expected.positions.get(check.name);
 		return at ? [[check.name, at]] : [];
 	}
 	return [];
+}
+
+/** Outil n° 98 : les C possibles où l'élève a tracé [AC] et [BC] (un segment de chaque sommet) */
+function drawnVertices(step: CompositeStep, drawn: readonly DrawnObject[]): Position[] {
+	const { check, points, shapes } = step;
+	if (check.kind !== 'triangle') return [];
+	const [a, b] = check.points.slice(0, 2).map((name) => points.get(name));
+	if (!a || !b) return [];
+	const segments = drawn.filter((o): o is DrawnLine => o.kind === 'segment');
+	const near = (p: Position, q: Position) => Math.hypot(p.x - q.x, p.y - q.y) <= tolerance(p, q);
+	const joins = (p: Position, c: Position) =>
+		segments.some((s) => {
+			const [u, v] = [
+				{ x: s.x1, y: s.y1 },
+				{ x: s.x2, y: s.y2 }
+			];
+			return (near(u, p) && near(v, c)) || (near(u, c) && near(v, p));
+		});
+	return triangleVertices(check, points, shapes).filter((c) => joins(a, c) && joins(b, c));
 }
 
 /**

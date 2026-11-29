@@ -183,4 +183,18 @@ describe('case « figure » : le triangle puis son cercle circonscrit (outil n°
 		const cy = Number(trait?.getAttribute('cy'));
 		expect(cy / bottom).toBeCloseTo((13 - 6.378) / 13, 2);
 	});
+
+	it('C placé à l’œil : « Étape 1 : … » ; la correction dessine le triangle et son cercle', async () => {
+		const { container, rect } = await rendered();
+		tool(container, 'segment');
+		tap(rect, 3.05, 6.05);
+		tap(rect, 6.5, 9.5);
+		tap(rect, 9.05, 6.05);
+		tap(rect, 6.5, 9.5);
+		await expect.poll(() => all(container, 'segment-eleve').length).toBe(2);
+		button(container, 'Valider').click();
+		await expect.poll(() => container.textContent).toContain('Étape 1 : ');
+		await expect.poll(() => all(container, 'bon-triangle').length).toBeGreaterThan(0);
+		expect(all(container, 'bon-cercle')).toHaveLength(1);
+	});
 });

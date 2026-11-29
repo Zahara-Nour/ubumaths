@@ -11,7 +11,7 @@ import '../positions-setup';
 import { constructionExpected, constructionPositions, constructionShapes } from '../positions';
 import { assertConstructionChecks, judgeConstruction, type Position } from '../judge';
 import { CIRCLE_EYEBALLED_FEEDBACK } from '../circle';
-import { vertexEyeballedFeedback } from '../triangle';
+import { severalTrianglesFeedback, vertexEyeballedFeedback } from '../triangle';
 import { serializeConstructionAnswer, type DrawnObject } from '../answer';
 import { intersectTraits, perpendicularThrough, traitOf, type Trait } from '../instruments';
 import { readConstructionHeader } from '#lib/ubumark/parser/construction-parser.ts';
@@ -228,6 +228,56 @@ describe('outil n° 98 : le triangle puis son cercle circonscrit', () => {
 				cercle(o, a)
 			])
 		).toEqual({ status: 'correct' });
+	});
+});
+
+// Revue de code (2026-11-30) : un cas rouge par constat
+describe('outil n° 98 : revue', () => {
+	it('un essai abandonné vers l’autre C ne change pas le C de l’élève', () => {
+		// Triangle construit sous (AB), [AC] commencé d'abord vers le C du haut puis laissé
+		expect(
+			judge(TRIANGLE_PUIS_CERCLE, [...triangle(C_LOW), segment(A, C_HIGH), ...circumcircle(C_LOW)])
+		).toEqual({ status: 'correct' });
+	});
+
+	it('les deux triangles tracés : « Étape 1 : Trace un seul triangle ABC. »', () => {
+		expect(
+			judge(TRIANGLE_PUIS_CERCLE, [
+				...triangle(C_LOW),
+				segment(A, C_HIGH),
+				segment(B, C_HIGH),
+				...circumcircle(C_LOW)
+			])
+		).toEqual({
+			status: 'incorrect',
+			feedback: `Étape 1 : ${severalTrianglesFeedback('A', 'B', 'C')}`
+		});
+	});
+
+	it('A ou B construit à une étape d’avant : refusé (le triangle part de [AB] tracé)', () => {
+		const errors = errorsOf(
+			figure(
+				['segment AB = 6 cm', 'triangle ABC : AC = u ; BC = v'],
+				['outils: regle, segment, droite, compas, report'],
+				[
+					'A = point(3, 6)',
+					'u = segment(point(1, 12.5), point(6, 12.5))',
+					'v = segment(point(7, 12.5), point(11, 12.5))'
+				]
+			)
+		);
+		expect(errors.join('\n')).toMatch(/B est construit à une étape d’avant/);
+	});
+
+	it('l’angle droit seul en dernière étape : rien ne reprend C, pas de refus « pas fixé »', () => {
+		const errors = errorsOf(
+			figure(
+				['cercle c = cercle_circonscrit(A, B, D)', 'triangle ABC : CAB = 90'],
+				['outils: segment, equerre, droite, compas, report'],
+				['A = point(3, 6)', 'B = point(9, 6)', 'D = point(6, 9)', 's = segment(A, B)']
+			)
+		);
+		expect(errors.join('\n')).not.toMatch(/pas fixé/);
 	});
 });
 

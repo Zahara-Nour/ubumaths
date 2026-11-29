@@ -133,3 +133,8 @@ intersection(m, m')` résolu par `resolveNamedLines` dans `stepAt`, `judgeLines`
   pour chaque C possible (`assertStepsFrom`). 3 tests anciens qui assertaient « le triangle ne se mêle à
   rien » réécrits. Rendu vu (capture du navigateur de test) : juste ; « Étape 2 : Trace le cercle
   circonscrit au triangle ABC. » avec le cercle du C de l'élève et deux médiatrices à la correction.
+- 2026-11-30 : revue (`code-reviewer`, Opus), corrigé avec un test chacun : C repris par l'heuristique
+  des bouts de segments (un essai abandonné vers l'autre C faisait juger faux le bon cercle) → C dont
+  [AC] et [BC] sont tracés, deux triangles → « Trace un seul triangle ABC. » ; `segment AB = 6 cm` puis
+  triangle accepté mais élève juste jugé faux → refusé au parseur (A ou B construit avant) ; refus
+  « C pas fixé » seulement si une étape suit ; rendu du triangle à la correction asserté.

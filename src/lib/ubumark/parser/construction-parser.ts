@@ -62,6 +62,7 @@ import {
 	isSquaresLength,
 	DIAGONAL_RECTANGLE_TOOLS,
 	RULED_POLYGON_TOOLS,
+	compositeBuiltNames,
 	compositeFamilyOf,
 	compositeStepPalette,
 	compositeStepTools,
@@ -1785,9 +1786,21 @@ function compositeCoherenceError(
 	if (check.kind === 'droite_par' && !spec.tools.includes('droite')) {
 		return `droite_par ${check.points.join(' ; ')} se trace avec l’outil droite (outils: droite)`;
 	}
-	// Outil n° 98 : les étapes d'après reprennent C, qui doit être fixé par les données
-	if (check.kind === 'triangle' && check.lengths.length === 0 && rightAngleOf(check)) {
-		return `triangle ${check.points.join('')} : ${check.points[2]} n’est pas fixé (l’angle droit seul le laisse n’importe où sur la perpendiculaire) ; donner aussi la longueur d’un côté de l’angle droit pour le reprendre à une étape d’après`;
+	if (check.kind === 'triangle') {
+		const at = spec.checks.indexOf(check);
+		const name = check.points.join('');
+		// Revue : le triangle part de [AB] tracé dans la figure ; un A ou un B construit avant
+		// ferait prendre le côté [AC] pour un second essai de l'étape d'avant
+		const built = check.points
+			.slice(0, 2)
+			.find((p) => spec.checks.slice(0, at).some((c) => compositeBuiltNames(c).includes(p)));
+		if (built) {
+			return `triangle ${name} : ${built} est construit à une étape d’avant ; le triangle part du côté [${check.points[0]}${check.points[1]}] tracé dans la figure`;
+		}
+		// Outil n° 98 : les étapes d'après reprennent C, qui doit être fixé par les données
+		if (at < spec.checks.length - 1 && check.lengths.length === 0 && rightAngleOf(check)) {
+			return `triangle ${name} : ${check.points[2]} n’est pas fixé (l’angle droit seul le laisse n’importe où sur la perpendiculaire) ; donner aussi la longueur d’un côté de l’angle droit pour le reprendre à une étape d’après`;
+		}
 	}
 	if (check.kind === 'point_sur') {
 		if (!grid) {
