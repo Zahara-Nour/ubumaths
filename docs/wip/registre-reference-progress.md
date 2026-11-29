@@ -1,22 +1,22 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR « condition toujours vraie » ouverte, puis Q1 (étape 3)
+status: PR « condition toujours vraie » mergée (#3428), prochaine : Q1 (étape 3)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR « condition toujours vraie » ouverte (numéro : voir `gh pr list`)._
+_Mis à jour le 2026-11-29, après #3428._
 
-- **État** : #3360, #3364, #3380, #3394, #3415 et #3422 mergées. PR « condition toujours vraie »
-  (branche `feat/registre-reference-toujours-vraie`) : le moteur lit les bornes exactes de sin et
-  cos (`tidy/bounds.ts`), `.dériver ln(sin(x)+2)` ne dit plus « pour sin(x) + 2 > 0 »,
-  `(sin(x)+2)/(sin(x)+2) → 1`. Lignes 19 et 20 du corpus des hypothèses.
-- **Prochaine action** : si la PR n'est pas mergée, `pnpm pr:merger <n>` (CI verte) ; puis Q1
-  (étape 3), puis `pnpm math` (étape 4).
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422 et #3428 mergées. #3428 (« condition
+  toujours vraie ») : le moteur lit les bornes exactes de sin et cos (`tidy/bounds.ts`),
+  `.dériver ln(sin(x)+2)` ne dit plus « pour sin(x) + 2 > 0 », `(sin(x)+2)/(sin(x)+2) → 1`.
+  Lignes 19 et 20 du corpus des hypothèses.
+- **Prochaine action** : Q1 (étape 3), puis `pnpm math` (étape 4). Relire dans le journal ce que
+  Q1 demande avant de commencer (phase 0 si rien n'est tranché).
 - **En attente de David** : rien.
-- **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie (PR
-  ouverte) → Q1 (3) → `pnpm math` (4).
+- **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
+  (faite) → Q1 (3) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
   (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
   effet sur `.dériver` : ne rien dire ; carte `f′` : pas maintenant, écart D46). `√(x²) avec
@@ -29,8 +29,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-toujours-vraie` ·
-  `feat/registre-reference-toujours-vraie` (retirés par `pnpm pr:merger`).
+- **Worktree / branche** : aucun (retirés après #3428) ; à créer pour la prochaine PR.
 
 ---
 
