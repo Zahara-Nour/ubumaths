@@ -8,13 +8,14 @@ status: outil 62 codé, revue puis PR
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la première PR._
+_Mis à jour le 2026-11-29, après #3352._
 
-- **État** : outil 62 codé (`exactReduced`, `questions/exact-reduced-form.ts`), tests verts, option vue
-  dans l'éditeur · **Prochaine action** : PR → merge → outil 77 ·
-  **En attente de David** : 10⁻³ juste ou refusé (refusé aujourd'hui) · **Pièges en cours** : `'reduite'` existe déjà (équation y = mx + p),
-  d'où l'identifiant `exactReduced` · **Worktree / branche** : `../ubumaths-wt-outil-ecritures-exactes`,
-  `feat/outil-ecritures-exactes`.
+- **État** : outil 62 livré (#3352) ; correctif « puissances de 10 » en PR (branche
+  `fix/outil-ecritures-exactes-puissances`) · **Prochaine action** : merger ce correctif, passer le 62
+  au § 4 « Livré » d'`outils-manquants.md`, puis phase 0 de l'outil 77 (sans racine au dénominateur,
+  à bâtir sur `analyzeExactReduced`) · **En attente de David** : rien · **Pièges en cours** :
+  `'reduite'` = équation y = mx + p, d'où `exactReduced` · **Worktree / branche** :
+  `../ubumaths-wt-outil-ecritures-exactes`, `fix/outil-ecritures-exactes-puissances`.
 
 ## Outil 62 — plusieurs écritures exactes justes
 
@@ -59,8 +60,12 @@ Questions à David : (1) π/2 − 0,5 juste ? (2) écriture non réduite : refus
   (même rendu que le produit de facteurs premiers).
 - Revue `code-reviewer` (Opus) : 1 bloquant (racine d'un entier de 40 chiffres → juge bloqué,
   recherche de facteur carré bornée à k ≤ 10⁴) et 4 corrigés (−5/3 refusé à tort ; π/2 × 2,
-  π¹, π²/π, −(−π), π/(−2) acceptés à tort). Question laissée à David : 10⁻³, 2¹⁰, 3⁻¹ refusés
+  π¹, π²/π, −(−π), π/(−2) acceptés à tort). Question posée à David : 10⁻³, 2¹⁰, 3⁻¹ refusés
   (« calcul »).
+- #3352 mergée le 2026-11-29.
+- Puissances (David, 2026-11-29, « je te suis » sur ma recommandation, option 2 sur 3) : puissances
+  de 10 justes (10⁻³, 10⁶), 2¹⁰ et 3⁻¹ refusés. Ajouté : notation scientifique (3 × 10⁻³) gardée
+  aussi — extension de ma part, à signaler à David.
 - Remarque hors outil : (π − 1) × 0,5 est juste mais orange (« symboles de multiplication »), règle
   `products` existante.
 

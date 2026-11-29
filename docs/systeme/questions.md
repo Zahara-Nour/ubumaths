@@ -1514,7 +1514,9 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    → « Il reste un calcul à faire. » ; deux termes qui ne
    diffèrent que d'un facteur rationnel (`π/4 + π/4`, `√2 + 3√2`) → « Regroupe les termes
    semblables. » ; racine rationnelle, d'une fraction ou d'un entier à facteur carré (`√8`, facteurs carrés cherchés k² ≤ 10⁸ seulement : une saisie de 40 chiffres ne bloque pas) →
-   « Simplifie la racine. ». `1/√2` reste juste (rationaliser = outil n° 77). Pas de `message`
+   « Simplifie la racine. ». Puissance de 10 d'exposant entier (`10^{-3}`, `10^6`) et notation
+   scientifique (`3 × 10^{-3}`) gardées telles quelles ; `2^{10}`, `3^{-1}`, `10^1`, `10^0` refusées
+   (calcul). `1/√2` reste juste (rationaliser = outil n° 77). Pas de `message`
    d'auteur. Décisions de David du 2026-11-29 (journal `outil-ecritures-exactes`).
    Virgule nue (`0,5n`) décimale comme `0{,}5n`, sauf écriture à virgule séparatrice
    (`mathAST/decimal-comma`). Même relecture dans `correction-generator.ts` : une formule du modèle

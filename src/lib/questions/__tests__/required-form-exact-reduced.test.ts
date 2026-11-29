@@ -106,6 +106,12 @@ describe('écriture exacte réduite : juge de forme', () => {
 		'\\frac{1}{e}',
 		'e^{-1}',
 		'\\sqrt{7}',
+		'10^{-3}',
+		'10^{6}',
+		'-10^{-2}',
+		'3\\times10^{-3}',
+		'2,5\\times10^{6}',
+		'\\pi\\times10^{-3}',
 		'7',
 		'0,25'
 	])('nominal : %s juste', (latex) => {
@@ -149,7 +155,13 @@ describe('écriture exacte réduite : juge de forme', () => {
 		'--\\pi',
 		'-(-\\pi)',
 		'\\frac{\\pi}{-2}',
-		'\\frac{-\\pi}{-2}'
+		'\\frac{-\\pi}{-2}',
+		'2^{10}',
+		'3^{-1}',
+		'10^{1}',
+		'10^{0}',
+		'1+10^{-3}',
+		'10^{2}\\times10^{-3}'
 	])('calcul non fait : %s refusé', (latex) => {
 		expect(verdict(latex)).toEqual({
 			verdict: 'violated',

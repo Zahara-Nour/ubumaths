@@ -92,7 +92,7 @@ function signedIntegerMagnitude(node: MathNode): bigint | null {
  */
 function isRationalLiteral(node: MathNode): boolean {
 	const n = unwrap(node);
-	if (isNumber(n)) return true;
+	if (isNumber(n) || isPowerOfTen(n) || isScientificNotation(n)) return true;
 	if (n.type === 'opposite')
 		return unwrap(n.operand).type !== 'opposite' && isRationalLiteral(n.operand);
 	if (n.type === 'division') {
@@ -101,6 +101,30 @@ function isRationalLiteral(node: MathNode): boolean {
 		return num !== null && den !== null && den > 1n && gcd(num, den) === 1n;
 	}
 	return false;
+}
+
+/**
+ * Puissance de 10 d'exposant entier autre que 0 et 1 (`10^{-3}`, `10^{6}`) : écriture exacte
+ * usuelle, gardée telle quelle (décision de David du 2026-11-29). `2^{10}`, `3^{-1}` ne le sont pas.
+ */
+function isPowerOfTen(node: MathNode): boolean {
+	const n = unwrap(node);
+	if (n.type !== 'superscript') return false;
+	const base = unwrap(n.base);
+	if (!isNumber(base) || base.value !== '10') return false;
+	const exponent = signedIntegerMagnitude(n.superscript);
+	return exponent !== null && !(unwrap(n.superscript).type !== 'opposite' && exponent === 1n);
+}
+
+/**
+ * Notation scientifique : un nombre écrit sans calcul fois une puissance de 10
+ * (`3 \times 10^{-3}`, `2,5 \times 10^{6}`)
+ */
+function isScientificNotation(node: MathNode): boolean {
+	const n = unwrap(node);
+	if (n.type !== 'multiplication') return false;
+	const factors = flattenProductShallow(n).map(({ factor }) => factor);
+	return factors.length === 2 && isNumber(unwrap(factors[0])) && isPowerOfTen(factors[1]);
 }
 
 /** Racine carrée d'un nombre rationnel (`√2`, `√(1/2)`) */
@@ -229,7 +253,7 @@ function faultHere(node: MathNode): Fault | null {
 		if (somePair(symbolic, differByRationalFactor)) return 'likeTerms';
 	}
 
-	if (node.type === 'multiplication') {
+	if (node.type === 'multiplication' && !isScientificNotation(node)) {
 		const factors = flattenProductShallow(node).map(({ factor }) => factor);
 		const rational = factors.filter((f) => exactRational(f) !== null);
 		if (rational.length > 1) return 'calculation';
