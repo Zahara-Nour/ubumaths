@@ -203,7 +203,6 @@ de contenu appliquée en prod.
 | 9ed8c72e Résoudre une équation quotient                         | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | ab668c94 Mettre un problème en inéquation                       | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | bb5fa6ef Résoudre une inéquation ax + b ⩾ cx + d                | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
-| d15b096f Multiplier une inégalité par un réel                   | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | 71174c9c Résoudre A(x) > 0 avec un tableau de signes            | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | 118c4696 Résoudre B(x) > 0 avec un tableau de signes (quotient) | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
 | 610a25fb Choisir la forme adaptée d'une expression              | `idees-2de-calcul-litteral`      | 2026-11-29 |                                      |
