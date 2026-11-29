@@ -1,0 +1,52 @@
+{
+	"migration": "supabase/migrations/20261129083232_questions_2de_programmes_1_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9d41aaa0-a54c-4b29-85ba-212aac7e77d4",
+			"title": "Écrire une suite d'instructions en Python",
+			"fichier": "01-suite-instructions.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["2-414"]
+		},
+		{
+			"id": "c84a1b13-294a-4f13-b4cd-01fda1b981ff",
+			"title": "Écrire une formule en Python",
+			"fichier": "02-formule.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["2-225"]
+		},
+		{
+			"id": "333c2268-ded8-4f0e-a049-a2bc3049dcd3",
+			"title": "Écrire une boucle bornée en Python",
+			"fichier": "03-boucle-bornee.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle bornée",
+			"points": ["2-226"]
+		},
+		{
+			"id": "5a0a2ea8-545e-435d-addb-47b6180cb04f",
+			"title": "Écrire une boucle non bornée en Python",
+			"fichier": "04-boucle-non-bornee.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle non bornée",
+			"points": ["2-227"]
+		},
+		{
+			"id": "6afa0305-d8cd-4847-88e9-36ab8c21a26e",
+			"title": "Écrire une fonction simple en Python",
+			"fichier": "05-fonction-simple.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-231"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
