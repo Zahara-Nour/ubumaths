@@ -26,6 +26,7 @@ import { stripUnnecessaryBrackets } from '../transforms';
 import { tidyNode } from './collect';
 import type { Domain } from '../domain/types';
 import { computeDomain } from '../domain/compute';
+import { singlePeriodicFamily } from '../domain/periodic-families';
 import { difference, excludePoints, intersect, isEmpty } from '../domain/algebra';
 import { expandExcludedPoints } from '../domain/validation/compare-domains';
 import { divide, func, number, opposite, subtract, variable } from '../factory';
@@ -330,8 +331,11 @@ export function avoidsPeriodicPoints(condition: DomainCondition, assumed: Domain
 	const computed = computeDomain(divide(number(1), condition.expression, 'fraction'), letter);
 	if ((computed.unresolved?.length ?? 0) > 0) return false;
 	if (computed.domain.kind !== 'periodic_exclusion') return false;
-	const base = decimalValue(computed.domain.basePoint);
-	const period = decimalValue(computed.domain.period);
+	// Une seule famille sans point isolé ; sinon, refus (ADR 0047)
+	const family = singlePeriodicFamily(computed.domain);
+	if (family === null) return false;
+	const base = decimalValue(family.basePoint);
+	const period = decimalValue(family.period);
 	if (base === null || period === null || period <= 0) return false;
 	const epsilon = 1e-9;
 	// Seule une borne écrite avec π peut tomber sur un point a + kπ : la tolérance

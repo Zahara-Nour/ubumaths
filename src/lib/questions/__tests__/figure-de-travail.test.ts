@@ -129,7 +129,16 @@ describe('lecture du bloc ```figure-de-travail', () => {
 			['```figure-de-travail', BODY[0], 'outils: crayon', ...BODY.slice(2), '```'].join('\n')
 		);
 		expect(node.errors.map((e) => e.message)).toEqual([
-			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle)'
+			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle, colorier, noms, codes)'
+		]);
+	});
+
+	it('outils noms et codes refusés (outil n° 86 : ils se jugent)', () => {
+		const node = figureNode(
+			['```figure-de-travail', BODY[0], 'outils: codes', ...BODY.slice(2), '```'].join('\n')
+		);
+		expect(node.errors.map((e) => e.message)).toEqual([
+			'Ligne 2 : outil codes : il pose des codes ou des noms jugés ; une figure de travail n’est pas notée'
 		]);
 	});
 
