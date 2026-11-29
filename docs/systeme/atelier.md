@@ -86,6 +86,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/letter.ts`                 | `f(t) = t^2` : la lettre de l'élève à l'affichage, la définition rangée en x                                                                                                                                               |
 | `src/lib/atelier/interval.ts`               | `f(x) = x^2 sur [0;+∞[`, `f(x) = x pour x > 2` : coupe au mot « sur » ou « pour », lit l'ensemble, juge I3 (domaine) et I4 (`f(5)`)                                                                                        |
 | `src/lib/atelier/piecewise.ts`              | Fonction par morceaux : `piecesOf` coupe l'écriture en morceaux, `piecewiseNodeOf` en fait un nœud `piecewise` ; `piecewise-refusals.ts` refuse les commandes d'étude (Q3) ; `interval-words.ts` les mots « sur »/« pour » |
+| `src/lib/atelier/piece-lines.ts`            | La carte d'une fonction par morceaux au repos : un morceau par ligne, derrière l'accolade (`restingLinesOf`, LaTeX régénéré depuis l'arbre)                                                                                |
 | `src/lib/atelier/draft-hint.ts`             | Le « Modèle : » d'une définition de fonction sous le champ de la console : `g(t) = t² sur [0;3]`, puis, « sur » tapé, `[a;b], ]a;b[, [0;+∞[`                                                                               |
 | `src/lib/atelier/reciprocal.ts`             | La carte `f⁻¹` et `.réciproque` : f passée au moteur, paramètres gardés en lettres, refus en français                                                                                                                      |
 | `src/lib/atelier/limit.ts`                  | `.limite EXPR en POINT` : point lu (côté, infini, `en x=1`), `evaluateLimit`, réponse en formule                                                                                                                           |
@@ -1726,6 +1727,17 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   l'erreur est sur le champ (`aria-invalid`, message relié par `aria-describedby`) ; **Échap**
   rétablit l'ancienne valeur (et ne ferme alors pas la console). La lettre (`f(t)`) et
   l'intervalle (`sur [0 ; 1]`) se règlent toujours dans le champ.
+- **Fonction par morceaux au repos** (chantier `carte-morceaux-lignes`, phase 0 validée par David
+  le 2026-11-29) : un morceau par ligne derrière l'accolade (`\begin{cases}`, « pour » devant
+  chaque condition, « sinon » en dernier) — sur une ligne, `… pour x ≠ 0, 1 pour x = 0` se lisait
+  « x ≠ 0,1 ». `restingLinesOf` (`piece-lines.ts`) régénère le LaTeX par `toLatex` depuis l'arbre
+  (jamais le texte rangé, il part dans `{@html}`) ; `null` pour un seul morceau, une fonction
+  ordinaire, une carte vide ou une fonction par morceaux qui porte aussi un ensemble (`sur …`).
+  Les lignes sont un bouton « Modifier la définition de f » ; clic, tape ou Tab → le champ d'une
+  ligne, montré PUIS focalisé dans le même geste (`flushSync` : le clavier de l'iPhone s'ouvre),
+  curseur à la fin. Le champ reste monté, caché au repos (sa sortie range comme avant). Pas de
+  lignes pendant la frappe ni après un refus : celles de l'ancienne définition feraient croire la
+  saisie rangée.
 - **Le point de couleur** (`CurveStylePopover.svelte`) ouvre couleur, épaisseur et style du
   trait (`setDisplay`) ; une fonction jamais tracée propose « Tracer f ».
 - **Le menu** (`DropdownMenu`) : **Affichage** — « Tangente », « Aire sous la courbe »

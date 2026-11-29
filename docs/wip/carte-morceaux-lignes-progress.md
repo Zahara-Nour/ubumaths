@@ -1,19 +1,19 @@
 ---
 title: Carte d'une fonction par morceaux sur plusieurs lignes
 date: 2026-11-29
-status: phase 0 validée le 2026-11-29
+status: en cours (revue à corriger) le 2026-11-29
 ---
 
 # Chantier `carte-morceaux-lignes` — la carte d'une fonction par morceaux, une ligne par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 validée._
+_Mis à jour le 2026-11-29, code commité sur la branche, revue faite, PAS encore poussé._
 
-- **État** : phase 0 validée par David le 2026-11-29 (« je te suis ») : Q1 accolade **oui**, Q2 curseur **à la fin**. Rien codé.
-- **Prochaine action** : tests rouges (carte au repos en lignes avec accolade, clic → une ligne curseur à la fin, refus → reste sur une ligne, un seul morceau inchangé), puis code dans `FunctionCard.svelte` / `DefinitionField.svelte`, vérif à l'écran (Chrome + iPhone, `pnpm voir`).
-- **En attente de David** : rien.
-- **Pièges en cours** : la carte EST le champ MathLive (`DefinitionField`, mode `validate`) : tout changement d'affichage touche la saisie. Sur iPhone, le focus du champ doit partir du geste (tape) pour ouvrir le clavier.
+- **État** : code + tests + doc système commités sur la branche (non poussée, pas de PR). Rendu vu sur iPhone (WebKit) et ordinateur. Revue `code-reviewer` faite : 2 points à corriger.
+- **Prochaine action** : corriger la revue : (1) `piece-lines.ts` écrit les décimaux à la façon de `toLatex` (`2.5`) alors que le champ écrit `2,5` (`coordinateLatex` de `mathfield.ts`, à exporter et réutiliser ; conditions comme `conditionFieldLatex`) : test rouge d'abord avec `2,5x pour x < 1,5, x sinon` ; (2) l'`aria-label` du bouton masque `spoken` : mettre « Modifier la définition de f : <spoken> » et tester. Mineur : un seul écouteur `blur` (`try/finally`), commentaire sur l'ordre `flushSync` → `focus()`. Puis push, PR, `pnpm pr:merger`.
+- **En attente de David** : rien de bloquant. À lui dire : (a) sur ordinateur, panneau étroit, les lignes passent sous `f(x) =` ; (b) « sinon » tapé au clavier de la carte devient `\sin on`, refusé (hors chantier).
+- **Pièges en cours** : tests navigateur locaux avec `--browser.headless` (`pnpm exec vitest run --project=client --browser.headless <fichier>`) : sans, Chromium plante sur le Mac mini (« Browser connection was closed »), même sur `main`. Serveur de dev du worktree sur 5177 (à arrêter).
 - **Worktree / branche** : `../ubumaths-wt-carte-morceaux-lignes` · `feat/carte-morceaux-lignes`.
 
 ## Demande
@@ -82,3 +82,18 @@ d'écran lit les morceaux un par un (« sin x sur x pour x différent de 0 ; 1 p
 - **Q2 — le curseur au clic.** En repassant sur une ligne, où se met le curseur ?
   Reco : **à la fin** de la ligne. Le mettre dans le morceau cliqué demanderait de retrouver la
   position cliquée dans le texte d'une autre forme : fragile pour un gain faible.
+
+## PR 1 — lignes au repos (`feat/carte-morceaux-lignes`)
+
+- [x] tests rouges : `src/lib/atelier/__tests__/carte-morceaux-lignes.test.ts` (lignes, `sinon`, lecture
+      d'écran, lettre t, cas d'une ligne) ; `src/lib/components/atelier/__tests__/carte-morceaux-lignes.svelte.test.ts`
+      (repos, clic → curseur à la fin, Tab, Entrée → lignes, Calcul → lignes suivent, refus → une ligne, Échap)
+- [x] `restingLinesOf` (`piece-lines.ts`) : `\begin{cases}` régénéré par `toLatex` depuis l'arbre (jamais le
+      texte rangé : `{@html}`) ; « pour » / « sinon » en mots ; lecture d'écran morceau par morceau (« ; »)
+- [x] `DefinitionField` : bouton des lignes, champ monté mais caché (`display: none`) ; `startEditing` montre
+      puis focalise dans le même geste (`flushSync`, iPhone) ; `dirty` devenu `$state`
+- [x] vu : iPhone (WebKit, tape → une ligne, curseur à la fin 33/33, clavier ouvert, retour aux lignes),
+      ordinateur (`pnpm voir --ordi`) ; 0 erreur de console
+- Limite choisie : fonction par morceaux qui porte aussi un ensemble (`sur …`) → une ligne.
+- Défaut vu en chemin, hors chantier : « sinon » tapé au clavier de la carte → `\sin on` (MathLive), refusé
+  (« Chaque morceau a sa condition… »). Depuis Calcul, « sinon » marche.
