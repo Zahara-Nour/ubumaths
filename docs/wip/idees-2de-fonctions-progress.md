@@ -6,18 +6,17 @@ _Mis à jour le 2026-11-29, après #3372._
 
 - **État** : lot mergé (#3372) : fichiers seuls, rien en prod. 30 variations en fin de 17 publiés et du brouillon
   5eec6d7d, 4 neufs N1–N4, G1 (`rangement.niveauxAjoutes ["2"]` sur 0f673c27, 95ee57c8, 7f82d15a).
-- **Prochaine action** : après le geste de David, commiter les ids écrits dans les fichiers des neufs, puis dans un
-  NOUVEAU worktree sur `origin/main` : `migration-rangement.ts --dir …-neufs --dir …-publies` (neufs + G1) et
-  `migration-contenu.ts --dir …-publies` (publiés), fixtures rejouées, `security-auditor`, PR, `db:migrate`
-  (4 conditions, `migration list --linked` avant) ; relecture dans `/dev/modeles` (série de relecture pour les publiés) ;
-  `publier-lot.ts --dir …-neufs`.
-- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-fonctions-neufs
---publier --mettre-a-jour` depuis le dépôt principal (crée N1–N4 en brouillon, met à jour 5eec6d7d) ; son accord
-  pour supprimer `scripts/tmp-sonde-v7.ts` du worktree (vide, laissé par un agent : il bloque le retrait du worktree).
+- **Prochaine action** : geste de David fait : N1–N4 créés en brouillon (ids 852e04db, 70828a15, 2d014bcb,
+  af6aa5ef), écrits dans les fichiers des neufs du dépôt principal, NON commités (code → PR). Dans un NOUVEAU worktree
+  sur `origin/main` : y reporter ces 4 ids (puis `git checkout --` des 4 fichiers du dépôt principal après le merge),
+  `migration-rangement.ts --dir …-neufs --dir …-publies` (neufs + G1), `migration-contenu.ts --dir …-publies`,
+  fixtures rejouées, `security-auditor`, PR, `db:migrate` (4 conditions, `migration list --linked` avant) ; relecture
+  dans `/dev/modeles` ; `publier-lot.ts --dir …-neufs`.
+- **En attente de David** : rien.
 - **Pièges en cours** : 1048e462 : un choix entre tableaux à 6 colonnes est coupé dans la grille à 2 colonnes
   (MultipleChoiceInput ≥ 640 px), d'où V17 en tableau à compléter. N3 : attendus décimaux (`zeros: off`), 203/2 refusé.
   V13 : consigne « coefficients en fractions ». Variables `e` et `i` interdites.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-fonctions` (branche mergée, à retirer après accord sur le fichier).
+- **Worktree / branche** : aucun (l'ancien est retiré, `tmp-sonde-v7.ts` supprimé avec l'accord de David).
 
 ## Historique
 
