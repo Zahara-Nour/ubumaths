@@ -635,6 +635,8 @@ export function addTap(
 	tool: ConstructionTool = 'droite',
 	options: TapOptions = {}
 ): Drawing {
+	// Outil n° 86 : codes et noms se posent ailleurs (`codes.ts`), jamais tracés
+	if (tool === 'noms' || tool === 'codes') return drawing;
 	if (tool === 'rapporteur' && drawing.protractor) {
 		const deg = markDegree(drawing.protractor, position);
 		return deg === null ? drawing : withObject(drawing, markOf(drawing.protractor, deg));
@@ -779,7 +781,8 @@ export function solutionLines(
 			check.kind === 'cercle' ||
 			check.kind === 'mesure' ||
 			check.kind === 'mesure_segment' ||
-			check.kind === 'arc'
+			check.kind === 'arc' ||
+			check.kind === 'codes'
 		) {
 			return [];
 		}

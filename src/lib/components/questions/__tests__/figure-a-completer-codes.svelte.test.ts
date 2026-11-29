@@ -1,0 +1,196 @@
+/**
+ * Case « figure » : poser les codes et les noms des sommets (outil n° 86)
+ * =====================================================================
+ *
+ * Chantier `outil-figure-codes`, phase 0 validée par David le 2026-11-29
+ * (`docs/wip/outil-figure-codes-progress.md`) : `verifier: codes AB = AC`. Outil Noms : les
+ * noms des sommets sont cachés, l'élève touche une lettre puis un sommet. Outil Codes :
+ * toucher un côté fait 1, 2, 3 traits puis rien ; toucher un coin pose l'angle droit. À la
+ * correction, les noms et les codes attendus.
+ */
+import { describe, it, expect, afterEach } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+import FlashCard from '../FlashCard.svelte';
+import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
+import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
+import { templateMarkdown } from '#lib/ubumark/index.ts';
+
+// ============================================================================
+// Constantes
+// ============================================================================
+
+/** Triangle isocèle en A : A en haut (sommet 1), B en bas à gauche (2), C en bas à droite (3) */
+function block(tools: string, verifier = 'codes AB = AC'): string {
+	return [
+		'```figure-a-completer',
+		'fenetre: 0 ; 10 ; 0 ; 7',
+		`outils: ${tools}`,
+		`verifier: ${verifier}`,
+		'---',
+		'A = point(5, 6)',
+		'B = point(2, 1)',
+		'C = point(8, 1)',
+		'polygone(A, B, C)',
+		'```'
+	].join('\n');
+}
+
+// ============================================================================
+// Functions
+// ============================================================================
+
+function instance(source: string): QuestionInstance {
+	const template = {
+		id: 'test-codes',
+		title: 'Coder un triangle',
+		status: 'draft',
+		type: 'fill_in_blanks',
+		variations: [
+			{ statement: templateMarkdown(`ABC est isocèle en A. Nomme-le et code-le.\n\n${source}`) }
+		],
+		grades: ['CM1'],
+		level: 1
+	} as unknown as QuestionTemplate;
+	const result = generateInstance(template, 42);
+	if (!result.success) throw new Error(result.errors.join(' ; '));
+	return result.instance;
+}
+
+let mains: HTMLElement[] = [];
+function mainElement(): HTMLElement {
+	const main = document.body.appendChild(document.createElement('main'));
+	mains.push(main);
+	return main;
+}
+afterEach(() => {
+	for (const m of mains) m.remove();
+	mains = [];
+});
+
+const all = (container: HTMLElement, testid: string) =>
+	[...container.querySelectorAll(`[data-testid="${testid}"]`)] as SVGElement[];
+
+function button(container: HTMLElement, text: string): HTMLButtonElement {
+	const found = [...container.querySelectorAll('button')].find(
+		(b) => b.textContent?.trim() === text
+	);
+	if (!found) throw new Error(`bouton ${text} absent`);
+	return found as HTMLButtonElement;
+}
+
+function side(container: HTMLElement, from: number, to: number): SVGElement {
+	const found = all(container, 'cote').find((s) =>
+		s.getAttribute('aria-label')?.startsWith(`Côté du sommet ${from} au sommet ${to},`)
+	);
+	if (!found) throw new Error(`côté ${from}-${to} absent`);
+	return found;
+}
+
+const click = (el: Element) => el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+async function rendered(source: string) {
+	const { container } = await render(FlashCard, {
+		target: mainElement(),
+		props: { instance: instance(source), interactive: true }
+	});
+	await expect
+		.poll(() => container.querySelector('.figure-codes'), { timeout: 5000 })
+		.not.toBeNull();
+	return container;
+}
+
+/** Les noms des points dessinés par la figure elle-même */
+const figureNames = (container: HTMLElement) =>
+	[...container.querySelectorAll('text.figure-etiquette')].map((t) => t.textContent);
+
+// ============================================================================
+// Tests
+// ============================================================================
+
+describe('case « figure » : codes et noms à poser (outil n° 86)', () => {
+	it('outil Codes : noms affichés, un trait sur [AB] et [AC] → juste, en vert', async () => {
+		const container = await rendered(block('codes'));
+		expect(figureNames(container)).toEqual(expect.arrayContaining(['A', 'B', 'C']));
+		click(side(container, 1, 2));
+		click(side(container, 1, 3));
+		await expect.poll(() => all(container, 'trait-eleve').length).toBe(2);
+		button(container, 'Valider').click();
+		await expect.poll(() => container.querySelectorAll('.code-juste').length).toBe(2);
+	});
+
+	it('un côté touché deux fois : deux traits ; quatre fois : plus rien', async () => {
+		const container = await rendered(block('codes'));
+		click(side(container, 2, 3));
+		await expect.poll(() => all(container, 'trait-eleve').length).toBe(1);
+		click(side(container, 2, 3));
+		await expect.poll(() => all(container, 'trait-eleve').length).toBe(2);
+		click(side(container, 2, 3));
+		click(side(container, 2, 3));
+		await expect.poll(() => all(container, 'trait-eleve').length).toBe(0);
+	});
+
+	it('un coin touché : le petit carré ; faux, avec son message et la correction', async () => {
+		const container = await rendered(block('codes'));
+		click(side(container, 1, 2));
+		click(side(container, 1, 3));
+		const corners = all(container, 'coin');
+		expect(corners).toHaveLength(3);
+		click(corners[1]);
+		await expect.poll(() => all(container, 'angle-droit-eleve').length).toBe(1);
+		button(container, 'Valider').click();
+		await expect
+			.poll(() => container.textContent)
+			.toContain('L’angle en B n’est pas droit : retire son code.');
+		await expect.poll(() => all(container, 'bons-codes').length).toBe(1);
+	});
+
+	it('outil Noms : noms cachés ; lettres posées, B et C échangés → juste', async () => {
+		const container = await rendered(block('noms, codes'));
+		expect(figureNames(container)).not.toEqual(expect.arrayContaining(['A']));
+		const vertices = all(container, 'sommet');
+		expect(vertices).toHaveLength(3);
+		button(container, 'A').click();
+		await expect.poll(() => container.textContent).toContain('Touche le sommet où poser A.');
+		click(vertices[0]);
+		button(container, 'C').click();
+		click(all(container, 'sommet')[1]);
+		button(container, 'B').click();
+		click(all(container, 'sommet')[2]);
+		await expect
+			.poll(() => all(container, 'nom-eleve').map((t) => t.textContent))
+			.toEqual(['A', 'C', 'B']);
+		button(container, 'Codes').click();
+		await expect.poll(() => all(container, 'cote').length).toBe(3);
+		click(side(container, 1, 2));
+		click(side(container, 1, 3));
+		button(container, 'Valider').click();
+		await expect.poll(() => container.querySelectorAll('.nom-juste').length).toBe(3);
+	});
+
+	it('outil Noms : A en bas, faux ; la correction montre les bons noms', async () => {
+		const container = await rendered(block('noms'));
+		button(container, 'A').click();
+		click(all(container, 'sommet')[1]);
+		button(container, 'B').click();
+		click(all(container, 'sommet')[0]);
+		button(container, 'C').click();
+		click(all(container, 'sommet')[2]);
+		await expect.poll(() => all(container, 'nom-eleve').length).toBe(3);
+		button(container, 'Valider').click();
+		await expect
+			.poll(() => container.textContent)
+			.toContain('Sur la figure, [AB] et [AC] n’ont pas la même longueur.');
+		await expect
+			.poll(() => all(container, 'bon-nom').map((t) => t.textContent))
+			.toEqual(['A', 'B', 'C']);
+	});
+
+	it('un sommet nommé touché sans lettre choisie : la lettre s’en va', async () => {
+		const container = await rendered(block('noms'));
+		button(container, 'A').click();
+		click(all(container, 'sommet')[0]);
+		await expect.poll(() => all(container, 'nom-eleve').length).toBe(1);
+		click(all(container, 'sommet')[0]);
+		await expect.poll(() => all(container, 'nom-eleve').length).toBe(0);
+	});
+});

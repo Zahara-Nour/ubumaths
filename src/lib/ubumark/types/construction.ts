@@ -33,7 +33,10 @@ export const CONSTRUCTION_TOOLS = [
 	'rapporteur',
 	'regle',
 	// Outil n° 82 (chantier `outil-colorier-region`) : un toucher colore la zone fermée qui l'entoure
-	'colorier'
+	'colorier',
+	// Outil n° 86 : poser les noms des sommets, poser les codes (traits, angle droit)
+	'noms',
+	'codes'
 ] as const;
 export type ConstructionTool = (typeof CONSTRUCTION_TOOLS)[number];
 
@@ -226,7 +229,8 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'segment_par',
 	'arc',
 	'segment_somme',
-	'colorier'
+	'colorier',
+	'codes'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -623,9 +627,35 @@ export function arcText(points: readonly [string, string, string]): string {
 	return `arc(${points.join(', ')})`;
 }
 
+/**
+ * `codes AB = AC ; angle droit A` (outil n° 86, chantier `outil-figure-codes`, phase 0
+ * validée par David le 2026-11-29) : les faits de l'énoncé sur un polygone tracé. Avec
+ * l'outil `codes`, l'élève les code (traits de longueurs égales, petit carré de l'angle
+ * droit) ; avec l'outil `noms`, il nomme les sommets, et les faits doivent être vrais
+ * sur le dessin avec SES noms. Un code juste que l'énoncé ne demande pas est accepté ;
+ * seul un code faux fait perdre. `equal` : groupes de côtés de même longueur, chaque côté
+ * par ses deux bouts ; `rightAngles` : les sommets des angles droits. Seul dans la figure.
+ */
+export interface CodesCheck {
+	kind: 'codes';
+	equal: [string, string][][];
+	rightAngles: string[];
+	line: number;
+}
+
+/** L'écriture des faits dans les messages à l'auteur : `codes AB = AC ; angle droit A` */
+export function codesText(check: Pick<CodesCheck, 'equal' | 'rightAngles'>): string {
+	const facts = [
+		...check.equal.map((group) => group.map((side) => side.join('')).join(' = ')),
+		...check.rightAngles.map((vertex) => `angle droit ${vertex}`)
+	];
+	return `codes ${facts.join(' ; ')}`;
+}
+
 export type ConstructionCheck =
 	| RegionCheck
 	| DroiteParCheck
+	| CodesCheck
 	| ArcCheck
 	| SegmentThroughCheck
 	| SegmentFigureCheck
@@ -661,7 +691,8 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	arc: 'compas',
 	// Le segment est exigé aussi (cohérence du parseur) ; le Report est l'outil de départ
 	segment_somme: 'report',
-	colorier: 'colorier'
+	colorier: 'colorier',
+	codes: 'codes'
 };
 
 /** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */

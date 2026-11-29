@@ -52,6 +52,7 @@ import { shuffleChoices } from './choice-shuffler';
 import { assignBlankIndices } from './assign-blank-indices';
 import { parseOperationContent } from '#lib/ubumark/parser/operation-parser.ts';
 import {
+	codesText,
 	compositeBuiltNames,
 	isDiagonalRectangleCheck,
 	isRuledPolygonCheck
@@ -1032,31 +1033,36 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 								// cercle, est calculé à la publication (`check-template`)
 								check.kind === 'colorier'
 								? (check.within ?? [])
-								: check.kind === 'segment_par'
-									? check.points.filter((name) => !builtBefore.has(name))
-									: isRuledPolygonCheck(check)
-										? check.points.slice(0, 2)
-										: // Rectangle sans équerre : A et C (la diagonale), B et D sont à construire
-											isDiagonalRectangleCheck(check)
-											? [check.points[0], check.points[2]]
-											: check.kind === 'segment'
-												? [check.point]
-												: // Reports bout à bout (outil n° 83) : A et les segments à reporter, B est à tracer
-													check.kind === 'segment_somme'
-													? [check.point, ...check.sides.flat()]
-													: check.kind === 'symetrique'
-														? [...(check.points ?? []), check.by]
-														: check.kind === 'triangle'
-															? check.model
-																? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
-																	[...check.model, check.points[0]]
-																: [
-																		check.points[0],
-																		check.points[1],
-																		// En carreaux (n° 20), rien à nommer
-																		...check.lengths.flatMap((l) => ('source' in l ? l.source : []))
-																	]
-															: check.points;
+								: // Codes à poser (outil n° 86) : les sommets des faits
+									check.kind === 'codes'
+									? [...new Set([...check.equal.flat(2), ...check.rightAngles])]
+									: check.kind === 'segment_par'
+										? check.points.filter((name) => !builtBefore.has(name))
+										: isRuledPolygonCheck(check)
+											? check.points.slice(0, 2)
+											: // Rectangle sans équerre : A et C (la diagonale), B et D sont à construire
+												isDiagonalRectangleCheck(check)
+												? [check.points[0], check.points[2]]
+												: check.kind === 'segment'
+													? [check.point]
+													: // Reports bout à bout (outil n° 83) : A et les segments à reporter, B est à tracer
+														check.kind === 'segment_somme'
+														? [check.point, ...check.sides.flat()]
+														: check.kind === 'symetrique'
+															? [...(check.points ?? []), check.by]
+															: check.kind === 'triangle'
+																? check.model
+																	? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
+																		[...check.model, check.points[0]]
+																	: [
+																			check.points[0],
+																			check.points[1],
+																			// En carreaux (n° 20), rien à nommer
+																			...check.lengths.flatMap((l) =>
+																				'source' in l ? l.source : []
+																			)
+																		]
+																: check.points;
 					for (const name of compositeBuiltNames(check)) builtBefore.add(name);
 					for (const name of names) {
 						if (!named.has(name)) {
@@ -1504,7 +1510,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 														? `segment(${check.point}${check.end};${check.length}mm)`
 														: check.kind === 'segment_somme'
 															? `segment(${check.point}${check.end};${check.sides.map((s) => s.join('')).join('+')})`
-															: `droite(${check.points[0]};${check.points[1]})`
+															: check.kind === 'codes'
+																? codesText(check)
+																: `droite(${check.points[0]};${check.points[1]})`
 							)
 							.join('|'),
 						type: 'graphical',

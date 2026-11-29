@@ -763,7 +763,10 @@
 		report: 'Report',
 		rapporteur: 'Rapporteur',
 		regle: 'Règle graduée',
-		colorier: 'Colorier'
+		colorier: 'Colorier',
+		// Outil n° 86 : jamais dans cette vue (`FigureCodesView`)
+		noms: 'Noms',
+		codes: 'Codes'
 	};
 
 	/**

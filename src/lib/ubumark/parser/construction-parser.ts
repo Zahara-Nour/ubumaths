@@ -60,6 +60,8 @@ import {
 	compositeStepTools,
 	isCompositeFigure,
 	arcText,
+	codesText,
+	type CodesCheck,
 	type ConstructionCheck,
 	type ConstructionCheckKind,
 	type ConstructionSpec,
@@ -147,7 +149,8 @@ type NamedKind =
 	| 'segment_par'
 	| 'arc'
 	| 'segment_somme'
-	| 'colorier';
+	| 'colorier'
+	| 'codes';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -889,12 +892,93 @@ function readArc(value: string, line: number): ConstructionCheck {
 	return { kind: 'arc', points, line };
 }
 
+const CODES_EXAMPLE = 'codes AB = AC ; angle droit A';
+/** Un côté : deux sommets d'une lettre, crochets admis (`AB`, `[AB]`) */
+const CODES_SIDE_REGEX = /^\[?\s*([A-Z])\s*([A-Z])\s*\]?$/;
+const CODES_RIGHT_ANGLE_REGEX = /^angle\s+droit\s+(?:en\s+)?([A-Z])$/;
+/** 1, 2 ou 3 traits : trois égalités de côtés au plus */
+const CODES_MAX_GROUPS = 3;
+/** Les outils de l'outil n° 86 : rien d'autre dans la palette */
+const CODES_TOOLS: readonly ConstructionTool[] = ['noms', 'codes'];
+
+/**
+ * `codes AB = AC ; angle droit A` (outil n° 86) : des faits séparés par `;`, une égalité
+ * de côtés (deux au moins, `AB = AC = BC`) ou un angle droit ; chaque côté dans un seul
+ * groupe, chaque angle une fois. Le reste (côtés tracés, faits vrais sur le dessin) se
+ * vérifie sur la figure : `assertCodes`.
+ */
+function readCodes(rest: string, line: number): CodesCheck {
+	const facts = rest
+		.split(';')
+		.map((fact) => fact.trim())
+		.filter((fact) => fact !== '');
+	if (facts.length === 0) {
+		throw new LineError(`codes attend les faits de l’énoncé : « ${CODES_EXAMPLE} »`);
+	}
+	const equal: [string, string][][] = [];
+	const rightAngles: string[] = [];
+	const seenSides = new Set<string>();
+	for (const fact of facts) {
+		const right = CODES_RIGHT_ANGLE_REGEX.exec(fact);
+		if (right) {
+			if (rightAngles.includes(right[1])) {
+				throw new LineError(`codes : angle droit ${right[1]} écrit deux fois`);
+			}
+			rightAngles.push(right[1]);
+			continue;
+		}
+		const parts = fact.split('=').map((part) => part.trim());
+		const sides = parts.map((part) => CODES_SIDE_REGEX.exec(part));
+		if (parts.length < 2 || sides.some((side) => side === null)) {
+			throw new LineError(
+				`codes : « ${fact} » illisible ; écrire des côtés égaux (« AB = AC ») ou un angle droit (« angle droit A ») : « ${CODES_EXAMPLE} »`
+			);
+		}
+		const group: [string, string][] = [];
+		for (const side of sides) {
+			if (!side) continue;
+			const [a, b] = [side[1], side[2]];
+			if (a === b) throw new LineError(`codes : le côté ${a}${b} a deux fois le même sommet`);
+			const key = [a, b].sort().join('');
+			if (seenSides.has(key)) {
+				throw new LineError(
+					`codes : le côté ${a}${b} est écrit deux fois ; tous les côtés égaux vont dans une seule égalité (« AB = AC = BC »)`
+				);
+			}
+			seenSides.add(key);
+			group.push([a, b]);
+		}
+		equal.push(group);
+	}
+	if (equal.length > CODES_MAX_GROUPS) {
+		throw new LineError(
+			`codes : ${CODES_MAX_GROUPS} égalités au plus (1, 2 ou 3 traits pour les distinguer)`
+		);
+	}
+	return { kind: 'codes', equal, rightAngles, line };
+}
+
+/** Outil n° 86 : seul dans la figure, une seule ligne, palette Noms · Codes */
+function codesError(check: CodesCheck, spec: ConstructionSpec): string | null {
+	const name = codesText(check);
+	if (spec.checks.some((c) => c.kind !== 'codes')) {
+		return `${name} : les codes ne se mêlent pas à d’autres vérifications`;
+	}
+	if (spec.checks.find((c) => c.kind === 'codes') !== check) {
+		return 'codes écrit deux fois : tous les faits vont sur une seule ligne, séparés par « ; »';
+	}
+	const other = spec.tools.find((t) => !CODES_TOOLS.includes(t));
+	if (other) return `${name} : outil ${other} hors de la palette (${CODES_TOOLS.join(', ')})`;
+	return null;
+}
+
 function readCheck(value: string, line: number): ConstructionCheck {
 	if (ARC_START_REGEX.test(value.trim())) return readArc(value, line);
 	const [rawWord = '', ...rest] = value.split(/\s+/);
 	// `symétrique` accentué, comme `vérifier:`
 	const word = rawWord.toLowerCase() === 'symétrique' ? 'symetrique' : rawWord;
 	if (word === 'symetrique') return readSymetrique(rest.join(' '), line);
+	if (word === 'codes') return readCodes(rest.join(' '), line);
 	if (word === 'triangle') return readTriangle(rest.join(' '), line);
 	if (word === 'angle') return readAngle(rest.join(' '), line);
 	if (word === 'mesure') return readMeasure(rest.join(' '), line);
@@ -1077,6 +1161,13 @@ function coherenceError(
 	spec: ConstructionSpec,
 	grid: boolean
 ): string | null {
+	// Outil n° 86 : ses propres règles (seul, palette Noms · Codes) ; ces deux outils ne
+	// servent à rien d'autre
+	if (check.kind === 'codes') return codesError(check, spec);
+	const codesTool = spec.tools.find((t) => CODES_TOOLS.includes(t));
+	if (codesTool) {
+		return `l’outil ${codesTool} ne sert qu’à poser des codes ou des noms (« verifier: ${CODES_EXAMPLE} ») ; le retirer de outils:`;
+	}
 	if (check.kind === 'colorier') return regionError(check, spec, grid);
 	const tool = CHECK_TOOL[check.kind];
 	// Lot 5 (§ 16) : le rapporteur ne sert qu'à l'angle (ses repères construisent des points) ;
@@ -1456,6 +1547,13 @@ export function readConstructionHeader(
 				if (toolsSeen) throw new LineError('outils: écrit deux fois');
 				toolsSeen = true;
 				spec.tools = readTools(value);
+				// Outil n° 86 : poser des codes ou des noms se juge, une figure de travail ne l'est pas
+				const codesTool = work ? spec.tools.find((t) => CODES_TOOLS.includes(t)) : undefined;
+				if (codesTool) {
+					throw new LineError(
+						`outil ${codesTool} : il pose des codes ou des noms jugés ; une figure de travail n’est pas notée`
+					);
+				}
 			} else if (key === 'case') {
 				if (!CASE_INDEX_REGEX.test(value)) {
 					throw new LineError('case: attend un numéro de case (0, 1, 2…)');

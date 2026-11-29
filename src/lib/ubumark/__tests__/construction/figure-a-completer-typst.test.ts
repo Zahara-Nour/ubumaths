@@ -75,4 +75,31 @@ describe('figure à compléter → Typst', () => {
 		expect(completer.errors).toEqual([]);
 		expect(generateFigureTypst(completer)).toBe(generateFigureTypst(plain));
 	});
+
+	it('codes et noms (outil n° 86) : sans l’outil noms, les noms ; avec, ni noms ni codes', () => {
+		const script = [
+			'---',
+			'A = point(5, 6)',
+			'B = point(2, 1)',
+			'C = point(8, 1)',
+			'polygone(A, B, C)',
+			'```'
+		];
+		const header = (tools: string) => [
+			'```figure-a-completer',
+			'fenetre: 0 ; 10 ; 0 ; 7',
+			`outils: ${tools}`,
+			'verifier: codes AB = AC',
+			'case: 0',
+			...script
+		];
+		const plain = figureNode(['```figure', 'fenetre: 0 ; 10 ; 0 ; 7', ...script]);
+		const codes = figureNode(header('codes'));
+		expect(codes.errors).toEqual([]);
+		expect(generateFigureTypst(codes)).toBe(generateFigureTypst(plain));
+		const names = generateFigureTypst(figureNode(header('noms, codes')));
+		expect(generateFigureTypst(plain)).toContain('"A"');
+		expect(names).not.toContain('"A"');
+		expect(names).not.toContain('"B"');
+	});
 });
