@@ -2,21 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3372._
+_Mis à jour le 2026-11-29, après #3374._
 
-- **État** : lot mergé (#3372) : fichiers seuls, rien en prod. 30 variations en fin de 17 publiés et du brouillon
-  5eec6d7d, 4 neufs N1–N4, G1 (`rangement.niveauxAjoutes ["2"]` sur 0f673c27, 95ee57c8, 7f82d15a).
-- **Prochaine action** : geste de David fait : N1–N4 créés en brouillon (ids 852e04db, 70828a15, 2d014bcb,
-  af6aa5ef), écrits dans les fichiers des neufs du dépôt principal, NON commités (code → PR). Dans un NOUVEAU worktree
-  sur `origin/main` : y reporter ces 4 ids (puis `git checkout --` des 4 fichiers du dépôt principal après le merge),
-  `migration-rangement.ts --dir …-neufs --dir …-publies` (neufs + G1), `migration-contenu.ts --dir …-publies`,
-  fixtures rejouées, `security-auditor`, PR, `db:migrate` (4 conditions, `migration list --linked` avant) ; relecture
-  dans `/dev/modeles` ; `publier-lot.ts --dir …-neufs`.
-- **En attente de David** : rien.
+- **État** : #3374 mergée (migrations `20261129140514` rangement N1–N4 + niveau 2 de G1, `20261129140536` 29 variations
+  sur 17 publiés), **pas encore en prod**. Question d'accès validée par David (« je valide », 2026-11-29).
+- **Prochaine action** : David lance `pnpm db:migrate` (pousse aussi `20261129104607` de #3367, session
+  `outil-ecritures-exactes`) ; vérifier `migration list --linked` vide et 4 brouillons rangés au MCP ; puis relecture
+  dans `/dev/modeles` (brouillons : `?noeud=` / `?point=` ; publiés complétés : série de relecture) ; enfin
+  `publier-lot.ts --dir scripts/questions/idees-2de-fonctions-neufs` en simulation, David avec `--publier`.
+- **En attente de David** : `pnpm db:migrate`.
 - **Pièges en cours** : 1048e462 : un choix entre tableaux à 6 colonnes est coupé dans la grille à 2 colonnes
   (MultipleChoiceInput ≥ 640 px), d'où V17 en tableau à compléter. N3 : attendus décimaux (`zeros: off`), 203/2 refusé.
   V13 : consigne « coefficients en fractions ». Variables `e` et `i` interdites.
-- **Worktree / branche** : aucun (l'ancien est retiré, `tmp-sonde-v7.ts` supprimé avec l'accord de David).
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## Historique
 
@@ -55,3 +53,5 @@ _Mis à jour le 2026-11-29, après #3372._
 - `20261129140536_questions_idees_2de_fonctions_publies_contenu.sql` : 29 variations sur 17 publiés. La 30ᵉ
   (brouillon 5eec6d7d, 3 variations) est déjà en prod par le `create-questions --publier` de David (relu au MCP).
 - Fixtures rejouées : 687 verts ; corps des deux migrations vidé sur copie → 10 rouges ; restauré à l'identique.
+- #3374 mergée ; `security-auditor` : 0 bloquant (2 mineurs du générateur laissés : `updated_at` mis à jour par la
+  migration de contenu, mention générique d'`options`). `db:migrate` non lancé : migration d'une autre session en attente.
