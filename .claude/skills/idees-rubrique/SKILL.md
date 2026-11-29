@@ -141,8 +141,14 @@ Tout le lot part d'un coup, pas un cycle par modèle (mémoire `feedback_gros-lo
 
 ## 4. En prod (David écrit, je vérifie)
 
-1. David lance `create-questions --publier` (brouillons). Je commite les ids écrits en tête des
-   fichiers.
+1. **J'ouvre d'abord le worktree de rangement** (sur `origin/main`, la PR des fichiers mergée), puis
+   je donne à David la commande **avec le chemin absolu de ce worktree** :
+   `pnpm tsx scripts/create-questions.ts --dir /…/ubumaths-wt-<sujet>/scripts/questions/<lot> --publier`
+   (brouillons). Le script écrit les ids en tête des fichiers du dossier donné : ils arrivent ainsi
+   sur ma branche, où je les commite. ⛔ Jamais un `--dir` relatif : la commande `!` de David tourne
+   dans le dépôt principal, les ids s'y écriraient et bloqueraient le `git pull` de toutes les
+   sessions (2026-11-29, trois rubriques). Après son lancement : `git status -sb` du dépôt
+   principal, sans aucun de mes fichiers.
 2. Migrations de rangement (nœud + tag) et de contenu, **générées** toutes les deux, avec leur
    fixture (aucun test à écrire) : champ `rangement` dans les fichiers puis
    `scripts/questions/migration-rangement.ts --dir …` (modèle neuf : `{ noeud, point }` ; modèle

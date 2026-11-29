@@ -68,8 +68,9 @@ couvre (ce niveau et les suivants) et sa place dans l'ordre des lots. David déc
    `create-questions` en simulation tout vert ; essai en base **locale** (`.env.local` chargé) et
    modèles joués dans l'aperçu admin. PR des fichiers (revue : aucune, contenu), merge.
 3. **Prod** : `deploy:prod` si un bloc neuf l'exige (David seul) ; **David** lance
-   `create-questions --publier` (brouillons) ; l'`id` de chaque modèle est écrit en tête de son
-   fichier : commiter les fichiers. Un fichier ne porte ni `theme`, ni `domain`, ni `subdomain`
+   `create-questions --publier` (brouillons), avec en `--dir` le **chemin absolu du worktree** de
+   la suite, ouvert avant (doc, § 6 : jamais un chemin relatif, qui écrirait dans le dépôt
+   principal) ; l'`id` de chaque modèle est écrit en tête de son fichier : commiter les fichiers. Un fichier ne porte ni `theme`, ni `domain`, ni `subdomain`
    (refusés, ADR 0035).
 4. **Migration nœud + tag, générée** (doc, § 6) : champ `rangement` dans chaque fichier du lot
    (`{ "noeud": "Branche > Notion > Sous-notion", "point": "6-115" }`), puis

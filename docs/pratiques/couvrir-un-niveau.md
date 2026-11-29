@@ -300,6 +300,14 @@ principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    cet id que page à cocher, publication et corrections retrouvent le modèle ; relancer ne crée
    rien. Un fichier sans id dont le titre et le niveau existent déjà en base **bloque le lot**
    avant toute écriture (`--malgre-homonyme` pour un homonyme voulu).
+   **Où les ids s'écrivent** : dans les fichiers du dossier donné à `--dir`. La commande que David
+   lance par `!` tourne dans le dépôt principal : avec un `--dir` relatif, les ids s'y écrivent,
+   hors de toute branche, et ces fichiers modifiés bloquent le `git pull --rebase` de toutes les
+   sessions (vécu trois fois le 2026-11-29 : probabilités, motifs, géométrie de 2de). Donc :
+   **ouvrir le worktree de la suite avant** de demander le lancement, et donner à David la
+   commande avec le **chemin absolu** de ce worktree
+   (`--dir /…/ubumaths-wt-<sujet>/scripts/questions/<lot>`) ; vérifier ensuite que
+   `git status -sb` du dépôt principal ne montre aucun de ces fichiers.
 3. Migration nœud + tag : **générée** pour tout le lot, jamais écrite à la main (depuis le
    2026-11-22). Écrire dans chaque fichier du lot le champ `rangement` (le nœud et le point
    restent une décision de la session, prise en phase 0 du lot), puis lancer :
@@ -361,7 +369,7 @@ principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
 Relevé MCP (contenu complet, md5, nœuds, points, tags, **0 donnée d'élève**) ; instantané dans
 `docs/wip/<chantier>/etat-prod-<date>/` (ses md5 = prod) ; nouveau contenu écrit par le script
 de lot, `checkTemplate` vert ; **David** lance `create-questions --publier --mettre-a-jour`
-(remplace contenu, description et délai). Le script de lot réécrit les fichiers **sans leur `id`** :
+(remplace contenu, description et délai ; `--dir` en chemin absolu du worktree, cf. § 6). Le script de lot réécrit les fichiers **sans leur `id`** :
 le remettre (`git diff`) avant de lancer, sinon le lot est bloqué (homonyme en base). Niveau ou tag **ajouté** à un modèle déjà rangé → `rangement: { niveauxAjoutes, pointsAjoutes }` et la migration générée du § 6 ; retrait de tag ou de niveau → migration à la main.
 
 Modèle **publié** (`--mettre-a-jour` ne le touche pas) : **contenu** (variations, specs,
@@ -625,5 +633,6 @@ couvert` dans un **commit** de la PR, pas dans son corps.
 - Migration qui change l'arbre ou les points : `LATER` + copies figées dans le test.
 - `gh pr checks --watch` peut rendre la main avant le job d'intégration : suivre le **run**.
 - Écriture en prod (`create-questions --publier`, publication) : **David** la lance (`!`), je
-  vérifie ensuite en base.
+  vérifie ensuite en base. Sa commande tourne dans le dépôt principal : `--dir` en chemin absolu
+  du worktree, toujours (§ 6).
 - Cas réels des élèves d'abord : pas de chasse aux cas exotiques.
