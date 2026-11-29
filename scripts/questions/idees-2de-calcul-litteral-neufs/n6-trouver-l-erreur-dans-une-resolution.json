@@ -1,0 +1,671 @@
+{
+	"title": "Trouver l'erreur dans une résolution",
+	"description": "Une résolution d'équation du premier degré en cinq étapes contient une erreur : choisir l'étape fausse, puis donner la bonne solution S = { … } (ax + b = cx + d : signe gardé, a + c au lieu de a − c, division par le mauvais nombre, signe perdu ; k(ux + v) = wx + z : distribution oubliée, signe gardé, somme au lieu de différence, division par le mauvais nombre ; pièges : désigner la ligne qui suit l'erreur, donner la solution de la résolution fausse)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un élève résout l'équation ${{eval:(a)*x+(b)}}={{eval:(c)*x+(d)}}$. Une seule de ses étapes est fausse ; les étapes suivantes sont ensuite écrites **correctement à partir de la ligne fausse**.\n\n- **Étape 1** : ${{if:er==0|{{eval:(a)*x}}{{eval:-(c)*x;+}}={{eval:(d)+(b)}}|{{if:er==1|{{eval:(a)*x}}{{eval:-(c)*x;+}}={{eval:(d)-(b)}}|{{if:er==2|{{eval:(a)*x}}{{eval:-(c)*x;+}}={{eval:(d)-(b)}}|{{eval:(a)*x}}{{eval:-(c)*x;+}}={{eval:(d)-(b)}}}}}}}}$\n- **Étape 2** : ${{if:er==0|{{eval:((a)-(c))*x}}={{eval:(d)+(b)}}|{{if:er==1|{{eval:((a)+(c))*x}}={{eval:(d)-(b)}}|{{if:er==2|{{eval:((a)-(c))*x}}={{eval:(d)-(b)}}|{{eval:((a)-(c))*x}}={{eval:(d)-(b)}}}}}}}}$\n- **Étape 3** : ${{if:er==0|x=\\frac{ {{eval:(d)+(b)}} }{ {{eval:(a)-(c)}} }|{{if:er==1|x=\\frac{ {{eval:(d)-(b)}} }{ {{eval:(a)+(c)}} }|{{if:er==2|x=\\frac{ {{eval:(d)-(b)}} }{ {{a}} }|x=\\frac{ {{eval:(d)-(b)}} }{ {{eval:(a)-(c)}} }}}}}}}$\n- **Étape 4** : ${{if:er==0|x={{xf0}}|{{if:er==1|x={{xf1}}|{{if:er==2|x={{xf2}}|x={{xf3}}}}}}}}$\n- **Étape 5** : ${{if:er==0|S=\\{ {{xf0}} \\}|{{if:er==1|S=\\{ {{xf1}} \\}|{{if:er==2|S=\\{ {{xf2}} \\}|S=\\{ {{xf3}} \\}}}}}}}$\n\nQuelle est l'étape fausse ? Indique la **première** ligne qui contient une erreur.\n\n```choix\nmelanger: non\n- Étape 1\n- Étape 2\n- Étape 3\n- Étape 4\n- Étape 5\n```\n\nL'ensemble des solutions de l'équation est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "x0",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±!a"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:((a)-(c))*(x0)+(b)"
+				},
+				{
+					"name": "xf0",
+					"expression": "eval:((d)+(b))/((a)-(c))"
+				},
+				{
+					"name": "xf1",
+					"expression": "eval:((d)-(b))/((a)+(c))"
+				},
+				{
+					"name": "xf2",
+					"expression": "eval:((d)-(b))/(a)"
+				},
+				{
+					"name": "xf3",
+					"expression": "eval:-(x0)"
+				},
+				{
+					"name": "er",
+					"expression": "0..3"
+				}
+			],
+			"conditions": ["(a)+(c)!=0", "xf0!=x0", "xf1!=x0", "xf2!=x0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{er}}"
+				},
+				{
+					"expectedAnswer": "\\{ {{x0}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "{{if:er==0|\\{ {{xf0}} \\}|{{if:er==1|\\{ {{xf1}} \\}|{{if:er==2|\\{ {{xf2}} \\}|\\{ {{xf3}} \\}}}}}}}",
+							"message": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là.",
+							"label": "Solution de la résolution fausse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Résolution juste.** $$\\begin{align}{{eval:(a)*x+(b)}}={{eval:(c)*x+(d)}}&\\iff {{eval:(a)*x}}{{eval:-(c)*x;+}}={{eval:(d)-(b)}}\\\\&\\iff {{eval:((a)-(c))*x}}={{eval:(d)-(b)}}\\\\&\\iff x=\\frac{ {{eval:(d)-(b)}} }{ {{eval:(a)-(c)}} }={{x0}}\\end{align}$$",
+					"**Étape fausse.** L'erreur se trouve ici : {{if:er==0|à l'étape 1, on a déplacé $b$ vers le membre de droite sans changer son signe : $+b$ devient $-b$ (on obtient $d-b$, pas $d+b$).|{{if:er==1|à l'étape 2, on a écrit $a+c$ : en factorisant $ax-cx$, le coefficient de $x$ est $a-c$.|{{if:er==2|à l'étape 3, on a divisé par $a$ : il faut diviser par le coefficient de $x$ obtenu, $a-c={{eval:(a)-(c)}}$.|à l'étape 4, le signe a été perdu : ${{eval:(d)-(b)}}$ divisé par ${{eval:(a)-(c)}}$ vaut ${{x0}}$, pas ${{xf3}}$ (le quotient de deux nombres de même signe est positif, de signes contraires négatif).}}}}}}",
+					"Les lignes suivantes reprennent le résultat de la ligne fausse : leur solution n'est donc pas celle de l'équation. La bonne solution est $\\textcolor{{{color:primary.0}}}{S=\\{ {{x0}} \\}}$."
+				]
+			},
+			"hint": "Refais toi-même la résolution de l'équation, ligne par ligne, puis compare tes lignes à celles de l'élève : la première qui diffère est la ligne fausse."
+		},
+		{
+			"statement": "Un élève résout l'équation ${{k}}({{eval:(u)*x+(v)}})={{eval:(w)*x+(z)}}$. Une seule de ses étapes est fausse ; les étapes suivantes sont ensuite écrites **correctement à partir de la ligne fausse**.\n\n- **Étape 1** : ${{if:er==0|{{eval:(k)*(u)*x}}{{eval:(v);+}}={{eval:(w)*x+(z)}}|{{if:er==1|{{eval:(k)*(u)*x}}{{eval:(k)*(v);+}}={{eval:(w)*x+(z)}}|{{if:er==2|{{eval:(k)*(u)*x}}{{eval:(k)*(v);+}}={{eval:(w)*x+(z)}}|{{eval:(k)*(u)*x}}{{eval:(k)*(v);+}}={{eval:(w)*x+(z)}}}}}}}}$\n- **Étape 2** : ${{if:er==0|{{eval:(k)*(u)*x}}{{eval:-(w)*x;+}}={{eval:(z)-(v)}}|{{if:er==1|{{eval:(k)*(u)*x}}{{eval:-(w)*x;+}}={{eval:(z)+(k)*(v)}}|{{if:er==2|{{eval:(k)*(u)*x}}{{eval:-(w)*x;+}}={{eval:(z)-(k)*(v)}}|{{eval:(k)*(u)*x}}{{eval:-(w)*x;+}}={{eval:(z)-(k)*(v)}}}}}}}}$\n- **Étape 3** : ${{if:er==0|{{eval:((k)*(u)-(w))*x}}={{eval:(z)-(v)}}|{{if:er==1|{{eval:((k)*(u)-(w))*x}}={{eval:(z)+(k)*(v)}}|{{if:er==2|{{eval:((k)*(u)+(w))*x}}={{eval:(z)-(k)*(v)}}|{{eval:((k)*(u)-(w))*x}}={{eval:(z)-(k)*(v)}}}}}}}}$\n- **Étape 4** : ${{if:er==0|x=\\frac{ {{eval:(z)-(v)}} }{ {{eval:(k)*(u)-(w)}} }|{{if:er==1|x=\\frac{ {{eval:(z)+(k)*(v)}} }{ {{eval:(k)*(u)-(w)}} }|{{if:er==2|x=\\frac{ {{eval:(z)-(k)*(v)}} }{ {{eval:(k)*(u)+(w)}} }|x=\\frac{ {{eval:(z)-(k)*(v)}} }{ {{eval:(k)*(u)}} }}}}}}}$\n- **Étape 5** : ${{if:er==0|x={{yf0}}|{{if:er==1|x={{yf1}}|{{if:er==2|x={{yf2}}|x={{yf3}}}}}}}}$\n\nQuelle est l'étape fausse ? Indique la **première** ligne qui contient une erreur.\n\n```choix\nmelanger: non\n- Étape 1\n- Étape 2\n- Étape 3\n- Étape 4\n- Étape 5\n```\n\nL'ensemble des solutions de l'équation est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "x0",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "z",
+					"expression": "eval:((k)*(u)-(w))*(x0)+(k)*(v)"
+				},
+				{
+					"name": "yf0",
+					"expression": "eval:((z)-(v))/((k)*(u)-(w))"
+				},
+				{
+					"name": "yf1",
+					"expression": "eval:((z)+(k)*(v))/((k)*(u)-(w))"
+				},
+				{
+					"name": "yf2",
+					"expression": "eval:((z)-(k)*(v))/((k)*(u)+(w))"
+				},
+				{
+					"name": "yf3",
+					"expression": "eval:((z)-(k)*(v))/((k)*(u))"
+				},
+				{
+					"name": "er",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [
+				"(k)*(u)-(w)!=0",
+				"(k)*(u)+(w)!=0",
+				"yf0!=x0",
+				"yf1!=x0",
+				"yf2!=x0",
+				"yf3!=x0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{er}}"
+				},
+				{
+					"expectedAnswer": "\\{ {{x0}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "{{if:er==0|\\{ {{yf0}} \\}|{{if:er==1|\\{ {{yf1}} \\}|{{if:er==2|\\{ {{yf2}} \\}|\\{ {{yf3}} \\}}}}}}}",
+							"message": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là.",
+							"label": "Solution de la résolution fausse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Résolution juste.** $$\\begin{align}{{k}}({{eval:(u)*x+(v)}})={{eval:(w)*x+(z)}}&\\iff {{eval:(k)*(u)*x}}{{eval:(k)*(v);+}}={{eval:(w)*x+(z)}}\\\\&\\iff {{eval:(k)*(u)*x}}{{eval:-(w)*x;+}}={{eval:(z)-(k)*(v)}}\\\\&\\iff {{eval:((k)*(u)-(w))*x}}={{eval:(z)-(k)*(v)}}\\\\&\\iff x=\\frac{ {{eval:(z)-(k)*(v)}} }{ {{eval:(k)*(u)-(w)}} }={{x0}}\\end{align}$$",
+					"**Étape fausse.** L'erreur se trouve ici : {{if:er==0|à l'étape 1, la distribution est oubliée : $k$ multiplie $ux$ **et** $v$, on obtient ${{eval:(k)*(v)}}$ et non ${{v}}$.|{{if:er==1|à l'étape 2, le terme ${{eval:(k)*(v)}}$ passe dans l'autre membre **sans changer de signe**.|{{if:er==2|à l'étape 3, on a écrit $ku+w$ : le coefficient de $x$ est $ku-w={{eval:(k)*(u)-(w)}}$.|à l'étape 4, on a divisé par ${{eval:(k)*(u)}}$ seulement : il faut diviser par le coefficient de $x$ obtenu, ${{eval:(k)*(u)-(w)}}$.}}}}}}",
+					"Les lignes suivantes reprennent le résultat de la ligne fausse : leur solution n'est donc pas celle de l'équation. La bonne solution est $\\textcolor{{{color:primary.0}}}{S=\\{ {{x0}} \\}}$."
+				]
+			},
+			"hint": "Commence par développer $k(ux+v)$, puis refais toi-même la résolution : la première de tes lignes qui diffère de celle de l'élève est la ligne fausse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : signe gardé → étape 1",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "4",
+				"a": "5",
+				"c": "2",
+				"b": "3",
+				"d": "15",
+				"er": "0",
+				"xf0": "6",
+				"xf1": "\\frac{12}{7}",
+				"xf2": "\\frac{12}{5}",
+				"xf3": "-4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "\\{ 4 \\}"]
+		},
+		{
+			"description": "v0 : signe gardé : étape qui suit l'erreur désignée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "4",
+				"a": "5",
+				"c": "2",
+				"b": "3",
+				"d": "15",
+				"er": "0",
+				"xf0": "6",
+				"xf1": "\\frac{12}{7}",
+				"xf2": "\\frac{12}{5}",
+				"xf3": "-4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "\\{ 4 \\}"]
+		},
+		{
+			"description": "v0 : signe gardé : bonne étape, solution de la résolution fausse",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "4",
+				"a": "5",
+				"c": "2",
+				"b": "3",
+				"d": "15",
+				"er": "0",
+				"xf0": "6",
+				"xf1": "\\frac{12}{7}",
+				"xf2": "\\frac{12}{5}",
+				"xf3": "-4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["0", "\\{ 6 \\}"]
+		},
+		{
+			"description": "v0 : a + c → étape 2",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"a": "3",
+				"c": "-2",
+				"b": "-5",
+				"d": "5",
+				"er": "1",
+				"xf0": "0",
+				"xf1": "10",
+				"xf2": "\\frac{10}{3}",
+				"xf3": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "\\{ 2 \\}"]
+		},
+		{
+			"description": "v0 : a + c : étape qui suit l'erreur désignée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"a": "3",
+				"c": "-2",
+				"b": "-5",
+				"d": "5",
+				"er": "1",
+				"xf0": "0",
+				"xf1": "10",
+				"xf2": "\\frac{10}{3}",
+				"xf3": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2", "\\{ 2 \\}"]
+		},
+		{
+			"description": "v0 : a + c : bonne étape, solution de la résolution fausse",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"a": "3",
+				"c": "-2",
+				"b": "-5",
+				"d": "5",
+				"er": "1",
+				"xf0": "0",
+				"xf1": "10",
+				"xf2": "\\frac{10}{3}",
+				"xf3": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["1", "\\{ 10 \\}"]
+		},
+		{
+			"description": "v0 : division par a → étape 3",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-3",
+				"a": "4",
+				"c": "1",
+				"b": "6",
+				"d": "-3",
+				"er": "2",
+				"xf0": "1",
+				"xf1": "-\\frac{9}{5}",
+				"xf2": "-\\frac{9}{4}",
+				"xf3": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2", "\\{ -3 \\}"]
+		},
+		{
+			"description": "v0 : division par a : étape qui suit l'erreur désignée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-3",
+				"a": "4",
+				"c": "1",
+				"b": "6",
+				"d": "-3",
+				"er": "2",
+				"xf0": "1",
+				"xf1": "-\\frac{9}{5}",
+				"xf2": "-\\frac{9}{4}",
+				"xf3": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3", "\\{ -3 \\}"]
+		},
+		{
+			"description": "v0 : division par a : bonne étape, solution de la résolution fausse",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-3",
+				"a": "4",
+				"c": "1",
+				"b": "6",
+				"d": "-3",
+				"er": "2",
+				"xf0": "1",
+				"xf1": "-\\frac{9}{5}",
+				"xf2": "-\\frac{9}{4}",
+				"xf3": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["2", "\\{ -\\frac{9}{4} \\}"]
+		},
+		{
+			"description": "v0 : signe perdu → étape 4",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "3",
+				"a": "6",
+				"c": "2",
+				"b": "-4",
+				"d": "8",
+				"er": "3",
+				"xf0": "1",
+				"xf1": "\\frac{3}{2}",
+				"xf2": "2",
+				"xf3": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "\\{ 3 \\}"]
+		},
+		{
+			"description": "v0 : signe perdu : étape qui suit l'erreur désignée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "3",
+				"a": "6",
+				"c": "2",
+				"b": "-4",
+				"d": "8",
+				"er": "3",
+				"xf0": "1",
+				"xf1": "\\frac{3}{2}",
+				"xf2": "2",
+				"xf3": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4", "\\{ 3 \\}"]
+		},
+		{
+			"description": "v0 : signe perdu : bonne étape, solution de la résolution fausse",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "3",
+				"a": "6",
+				"c": "2",
+				"b": "-4",
+				"d": "8",
+				"er": "3",
+				"xf0": "1",
+				"xf1": "\\frac{3}{2}",
+				"xf2": "2",
+				"xf3": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["3", "\\{ -3 \\}"]
+		},
+		{
+			"description": "v1 : distribution oubliée → étape 1",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "2",
+				"k": "3",
+				"u": "2",
+				"v": "4",
+				"w": "5",
+				"z": "14",
+				"er": "0",
+				"yf0": "10",
+				"yf1": "26",
+				"yf2": "\\frac{2}{11}",
+				"yf3": "\\frac{1}{3}"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "\\{ 2 \\}"]
+		},
+		{
+			"description": "v1 : distribution oubliée : étape qui suit l'erreur désignée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "2",
+				"k": "3",
+				"u": "2",
+				"v": "4",
+				"w": "5",
+				"z": "14",
+				"er": "0",
+				"yf0": "10",
+				"yf1": "26",
+				"yf2": "\\frac{2}{11}",
+				"yf3": "\\frac{1}{3}"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "\\{ 2 \\}"]
+		},
+		{
+			"description": "v1 : distribution oubliée : bonne étape, solution de la résolution fausse",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "2",
+				"k": "3",
+				"u": "2",
+				"v": "4",
+				"w": "5",
+				"z": "14",
+				"er": "0",
+				"yf0": "10",
+				"yf1": "26",
+				"yf2": "\\frac{2}{11}",
+				"yf3": "\\frac{1}{3}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["0", "\\{ 10 \\}"]
+		},
+		{
+			"description": "v1 : signe gardé → étape 2",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"k": "2",
+				"u": "3",
+				"v": "-2",
+				"w": "4",
+				"z": "-10",
+				"er": "1",
+				"yf0": "-4",
+				"yf1": "-7",
+				"yf2": "-\\frac{3}{5}",
+				"yf3": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "\\{ -3 \\}"]
+		},
+		{
+			"description": "v1 : signe gardé : étape qui suit l'erreur désignée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"k": "2",
+				"u": "3",
+				"v": "-2",
+				"w": "4",
+				"z": "-10",
+				"er": "1",
+				"yf0": "-4",
+				"yf1": "-7",
+				"yf2": "-\\frac{3}{5}",
+				"yf3": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2", "\\{ -3 \\}"]
+		},
+		{
+			"description": "v1 : signe gardé : bonne étape, solution de la résolution fausse",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"k": "2",
+				"u": "3",
+				"v": "-2",
+				"w": "4",
+				"z": "-10",
+				"er": "1",
+				"yf0": "-4",
+				"yf1": "-7",
+				"yf2": "-\\frac{3}{5}",
+				"yf3": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["1", "\\{ -7 \\}"]
+		},
+		{
+			"description": "v1 : k·u + w → étape 3",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "2",
+				"k": "4",
+				"u": "1",
+				"v": "3",
+				"w": "2",
+				"z": "16",
+				"er": "2",
+				"yf0": "\\frac{13}{2}",
+				"yf1": "14",
+				"yf2": "\\frac{2}{3}",
+				"yf3": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2", "\\{ 2 \\}"]
+		},
+		{
+			"description": "v1 : k·u + w : étape qui suit l'erreur désignée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "2",
+				"k": "4",
+				"u": "1",
+				"v": "3",
+				"w": "2",
+				"z": "16",
+				"er": "2",
+				"yf0": "\\frac{13}{2}",
+				"yf1": "14",
+				"yf2": "\\frac{2}{3}",
+				"yf3": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3", "\\{ 2 \\}"]
+		},
+		{
+			"description": "v1 : k·u + w : bonne étape, solution de la résolution fausse",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "2",
+				"k": "4",
+				"u": "1",
+				"v": "3",
+				"w": "2",
+				"z": "16",
+				"er": "2",
+				"yf0": "\\frac{13}{2}",
+				"yf1": "14",
+				"yf2": "\\frac{2}{3}",
+				"yf3": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["2", "\\{ \\frac{2}{3} \\}"]
+		},
+		{
+			"description": "v1 : division par k·u → étape 4",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"k": "-3",
+				"u": "2",
+				"v": "2",
+				"w": "5",
+				"z": "-17",
+				"er": "3",
+				"yf0": "\\frac{19}{11}",
+				"yf1": "\\frac{23}{11}",
+				"yf2": "11",
+				"yf3": "\\frac{11}{6}"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "\\{ 1 \\}"]
+		},
+		{
+			"description": "v1 : division par k·u : étape qui suit l'erreur désignée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"k": "-3",
+				"u": "2",
+				"v": "2",
+				"w": "5",
+				"z": "-17",
+				"er": "3",
+				"yf0": "\\frac{19}{11}",
+				"yf1": "\\frac{23}{11}",
+				"yf2": "11",
+				"yf3": "\\frac{11}{6}"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4", "\\{ 1 \\}"]
+		},
+		{
+			"description": "v1 : division par k·u : bonne étape, solution de la résolution fausse",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "1",
+				"k": "-3",
+				"u": "2",
+				"v": "2",
+				"w": "5",
+				"z": "-17",
+				"er": "3",
+				"yf0": "\\frac{19}{11}",
+				"yf1": "\\frac{23}{11}",
+				"yf2": "11",
+				"yf3": "\\frac{11}{6}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la solution de la résolution de l'élève, qui contient une erreur : repère d'abord l'étape fausse, puis recommence la résolution à partir de là."
+			},
+			"answers": ["3", "\\{ \\frac{11}{6} \\}"]
+		}
+	]
+}

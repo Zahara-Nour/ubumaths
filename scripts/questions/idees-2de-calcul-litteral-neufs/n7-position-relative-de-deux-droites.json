@@ -1,0 +1,436 @@
+{
+	"title": "Position relative de deux droites",
+	"description": "Position de la droite C_f par rapport à C_g (f et g affines) par le calcul de f(x) > g(x) (strictement au-dessus) ou f(x) ⩽ g(x) (en dessous ou sur) : réponse en intervalle (pièges : sens non changé en divisant par un nombre négatif, borne incluse ou exclue à tort, signe de la borne)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère les droites $\\mathcal{C}_f$ et $\\mathcal{C}_g$ représentant les fonctions $f(x)={{eval:(a)*x+(b)}}$ et $g(x)={{eval:(c)*x+(d)}}$.\n\nSur quel ensemble la droite $\\mathcal{C}_f$ est-elle **strictement au-dessus** de $\\mathcal{C}_g$ ? Réponds par un intervalle (ou une réunion d'intervalles) : une inégalité ($x>3$) est refusée.\n\nOn trouve $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(c)+(m)*(2*(s)-1)"
+				},
+				{
+					"name": "k",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(b)+(m)*(2*(s)-1)*(k)"
+				}
+			],
+			"conditions": ["a!=0", "c!=0", "d!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|]{{k}};+\\infty[|]-\\infty;{{k}}[}}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|]-\\infty;{{k}}[|]{{k}};+\\infty[}}",
+							"message": "{{if:s==1|On divise par un nombre positif : le sens de l'inégalité ne change pas.|On divise par un nombre négatif : le sens de l'inégalité change.}}",
+							"label": "Sens de l'inégalité"
+						},
+						{
+							"answer": "{{if:s==1|[{{k}};+\\infty[|]-\\infty;{{k}}]}}",
+							"message": "« Strictement au-dessus » : l'inégalité est stricte, la borne est exclue (crochet ouvert).",
+							"label": "Borne incluse"
+						},
+						{
+							"answer": "{{if:s==1|]{{eval:-(k)}};+\\infty[|]-\\infty;{{eval:-(k)}}[}}",
+							"message": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c.",
+							"label": "Signe de la borne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{C}_f$ est strictement au-dessus de $\\mathcal{C}_g$ lorsque $f(x)>g(x)$.",
+					"$$\\begin{align}{{eval:(a)*x+(b)}}&>{{eval:(c)*x+(d)}}\\\\{{eval:((a)-(c))*x}}&>{{eval:(d)-(b)}}\\end{align}$$",
+					"On divise par ${{eval:(a)-(c)}}$, nombre {{if:s==1|**positif** : le sens ne change pas|**négatif** : le sens **change**}}. $x{{if:s==1|>|<}}{{k}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==1|\\left]{{k}}\\,;+\\infty\\right[|\\left]-\\infty\\,;{{k}}\\right[}}}$."
+				]
+			},
+			"hint": "Écris l'inégalité $f(x)>g(x)$, regroupe les $x$ d'un côté et les nombres de l'autre, puis divise par le coefficient de $x$ : regarde son signe."
+		},
+		{
+			"statement": "Dans un repère, on considère les droites $\\mathcal{C}_f$ et $\\mathcal{C}_g$ représentant les fonctions $f(x)={{eval:(a)*x+(b)}}$ et $g(x)={{eval:(c)*x+(d)}}$.\n\nSur quel ensemble la droite $\\mathcal{C}_f$ est-elle **en dessous de** $\\mathcal{C}_g$ ou **sur** $\\mathcal{C}_g$ ? Réponds par un intervalle (ou une réunion d'intervalles) : une inégalité ($x>3$) est refusée.\n\nOn trouve $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(c)+(m)*(2*(s)-1)"
+				},
+				{
+					"name": "k",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(b)+(m)*(2*(s)-1)*(k)"
+				}
+			],
+			"conditions": ["a!=0", "c!=0", "d!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|]-\\infty;{{k}}]|[{{k}};+\\infty[}}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|[{{k}};+\\infty[|]-\\infty;{{k}}]}}",
+							"message": "{{if:s==1|On divise par un nombre positif : le sens de l'inégalité ne change pas.|On divise par un nombre négatif : le sens de l'inégalité change.}}",
+							"label": "Sens de l'inégalité"
+						},
+						{
+							"answer": "{{if:s==1|]-\\infty;{{k}}[|]{{k}};+\\infty[}}",
+							"message": "« En dessous ou sur » : l'inégalité est large, la borne est comprise (crochet fermé).",
+							"label": "Borne exclue"
+						},
+						{
+							"answer": "{{if:s==1|]-\\infty;{{eval:-(k)}}]|[{{eval:-(k)}};+\\infty[}}",
+							"message": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c.",
+							"label": "Signe de la borne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{C}_f$ est en dessous de $\\mathcal{C}_g$ ou sur $\\mathcal{C}_g$ lorsque $f(x)\\leqslant g(x)$.",
+					"$$\\begin{align}{{eval:(a)*x+(b)}}&\\leqslant {{eval:(c)*x+(d)}}\\\\{{eval:((a)-(c))*x}}&\\leqslant {{eval:(d)-(b)}}\\end{align}$$",
+					"On divise par ${{eval:(a)-(c)}}$, nombre {{if:s==1|**positif** : le sens ne change pas|**négatif** : le sens **change**}}. $x{{if:s==1|\\leqslant |\\geqslant }}{{k}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==1|\\left]-\\infty\\,;{{k}}\\right]|\\left[{{k}}\\,;+\\infty\\right[}}}$."
+				]
+			},
+			"hint": "Écris l'inégalité $f(x)\\leqslant g(x)$, isole $x$ : quand tu divises par un nombre négatif, que devient le sens ? Et la borne est-elle comprise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 (a−c > 0) : C_f strictement au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"s": "1",
+				"a": "5",
+				"k": "4",
+				"b": "1",
+				"d": "13"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]4;+\\infty["]
+		},
+		{
+			"description": "v0 (a−c > 0) : sens",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"s": "1",
+				"a": "5",
+				"k": "4",
+				"b": "1",
+				"d": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par un nombre positif : le sens de l'inégalité ne change pas."
+			},
+			"answers": ["]-\\infty;4["]
+		},
+		{
+			"description": "v0 (a−c > 0) : borne incluse",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"s": "1",
+				"a": "5",
+				"k": "4",
+				"b": "1",
+				"d": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Strictement au-dessus » : l'inégalité est stricte, la borne est exclue (crochet ouvert)."
+			},
+			"answers": ["[4;+\\infty["]
+		},
+		{
+			"description": "v0 (a−c > 0) : signe de la borne",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"s": "1",
+				"a": "5",
+				"k": "4",
+				"b": "1",
+				"d": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+			},
+			"answers": ["]-4;+\\infty["]
+		},
+		{
+			"description": "v0 (a−c < 0) : C_f strictement au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"s": "0",
+				"a": "1",
+				"k": "-2",
+				"b": "4",
+				"d": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;-2["]
+		},
+		{
+			"description": "v0 (a−c < 0) : sens",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"s": "0",
+				"a": "1",
+				"k": "-2",
+				"b": "4",
+				"d": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par un nombre négatif : le sens de l'inégalité change."
+			},
+			"answers": ["]-2;+\\infty["]
+		},
+		{
+			"description": "v0 (a−c < 0) : borne incluse",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"s": "0",
+				"a": "1",
+				"k": "-2",
+				"b": "4",
+				"d": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Strictement au-dessus » : l'inégalité est stricte, la borne est exclue (crochet ouvert)."
+			},
+			"answers": ["]-\\infty;-2]"]
+		},
+		{
+			"description": "v0 (a−c < 0) : signe de la borne",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "2",
+				"s": "0",
+				"a": "1",
+				"k": "-2",
+				"b": "4",
+				"d": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+			},
+			"answers": ["]-\\infty;2["]
+		},
+		{
+			"description": "v1 (a−c > 0) : C_f en dessous ou sur",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3",
+				"m": "2",
+				"s": "1",
+				"a": "-1",
+				"k": "3",
+				"b": "5",
+				"d": "11"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;3]"]
+		},
+		{
+			"description": "v1 (a−c > 0) : sens",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3",
+				"m": "2",
+				"s": "1",
+				"a": "-1",
+				"k": "3",
+				"b": "5",
+				"d": "11"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par un nombre positif : le sens de l'inégalité ne change pas."
+			},
+			"answers": ["[3;+\\infty["]
+		},
+		{
+			"description": "v1 (a−c > 0) : borne exclue",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3",
+				"m": "2",
+				"s": "1",
+				"a": "-1",
+				"k": "3",
+				"b": "5",
+				"d": "11"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« En dessous ou sur » : l'inégalité est large, la borne est comprise (crochet fermé)."
+			},
+			"answers": ["]-\\infty;3["]
+		},
+		{
+			"description": "v1 (a−c > 0) : signe de la borne",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-3",
+				"m": "2",
+				"s": "1",
+				"a": "-1",
+				"k": "3",
+				"b": "5",
+				"d": "11"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+			},
+			"answers": ["]-\\infty;-3]"]
+		},
+		{
+			"description": "v1 (a−c < 0) : C_f en dessous ou sur",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"m": "1",
+				"s": "0",
+				"a": "3",
+				"k": "-1",
+				"b": "-3",
+				"d": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["[-1;+\\infty["]
+		},
+		{
+			"description": "v1 (a−c < 0) : sens",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"m": "1",
+				"s": "0",
+				"a": "3",
+				"k": "-1",
+				"b": "-3",
+				"d": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par un nombre négatif : le sens de l'inégalité change."
+			},
+			"answers": ["]-\\infty;-1]"]
+		},
+		{
+			"description": "v1 (a−c < 0) : borne exclue",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"m": "1",
+				"s": "0",
+				"a": "3",
+				"k": "-1",
+				"b": "-3",
+				"d": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« En dessous ou sur » : l'inégalité est large, la borne est comprise (crochet fermé)."
+			},
+			"answers": ["]-1;+\\infty["]
+		},
+		{
+			"description": "v1 (a−c < 0) : signe de la borne",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"m": "1",
+				"s": "0",
+				"a": "3",
+				"k": "-1",
+				"b": "-3",
+				"d": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la borne : elle vaut la différence d − b divisée par la différence a − c."
+			},
+			"answers": ["[1;+\\infty["]
+		}
+	]
+}

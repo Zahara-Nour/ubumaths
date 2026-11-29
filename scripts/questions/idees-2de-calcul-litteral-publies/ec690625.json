@@ -99,6 +99,190 @@
 					"Un rayon est **positif** : $r$ est la racine carrée positive, $\\textcolor{{{color:primary.0}}}{r=\\sqrt{\\dfrac{S}{\\pi}}}$."
 				]
 			}
+		},
+		{
+			"statement": "L'aire d'un trapèze de grande base $B$, de petite base $b$ et de hauteur $h$ est $A=\\dfrac{(B+b)\\times h}{2}$. Exprime {{if:w==0|$h$|$B$}} en fonction des autres grandeurs (toutes non nulles).\n\n{{if:w==0|$h|$B}}=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==0|\\frac{2A}{B+b}|\\frac{2A}{h}-b}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|\\frac{2A}{B}+b|\\frac{2A}{h}+b}}",
+							"message": "{{if:w==0|Quand on divise par $B + b$, la somme est un seul diviseur : elle reste entière dans le dénominateur.|Pour passer $b$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas).}}",
+							"label": "Parenthèses oubliées ou signe perdu"
+						},
+						{
+							"answer": "{{if:w==0|\\frac{A}{B+b}|\\frac{A}{h}-b}}",
+							"message": "{{if:w==0|Le facteur $2$ du dénominateur de la formule passe de l'autre côté : on multiplie par $2$ avant de diviser.|Il y a un $2$ dans la formule : c'est $2 A$, et non $A$, qui est divisé par $h$.}}",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "{{if:w==0|\\frac{B+b}{2A}|\\frac{2A-b}{h}}}",
+							"message": "{{if:w==0|Tu as inversé le quotient : $h$ est multiplié par $B + b$ dans la formule, donc on divise par $B + b$ (et non l'inverse).|On ne divise que $2 A$ par $h$ : le terme $b$ se retranche ensuite, sans être divisé.}}",
+							"label": "Quotient inversé ou terme mal divisé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $A=\\dfrac{(B+b)\\times h}{2}$ et on isole {{if:w==0|$h|$B}}$ en défaisant les opérations dans l'ordre inverse.",
+					"{{if:w==0|On multiplie par $2$ : $2A=(B+b)h$. On divise par la somme $B+b$ (non nulle) : $\\textcolor{{{color:primary.0}}}{h=\\dfrac{2A}{B+b}}$.|On multiplie par $2$ : $2A=(B+b)h$. On divise par $h$ : $B+b=\\dfrac{2A}{h}$. On retranche $b$ : $\\textcolor{{{color:primary.0}}}{B=\\dfrac{2A}{h}-b}$.}}"
+				]
+			},
+			"hint": "Défais les opérations de la formule dans l'ordre inverse de celui où on les effectue pour calculer $A$."
+		},
+		{
+			"statement": "Un rectangle de côtés $a$ et $b$ a pour périmètre $P=2(a+b)$. Exprime {{if:w==0|$b$|$a$}} en fonction de $P$ et de {{if:w==0|$a$|$b$}}.\n\n{{if:w==0|$b|$a}}=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==0|\\frac{P}{2}-a|\\frac{P}{2}-b}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|\\frac{P}{2}+a|\\frac{P}{2}+b}}",
+							"message": "Pour passer $a$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas) : $\\dfrac{P}{2} = a + b$.",
+							"label": "Signe perdu en changeant de membre"
+						},
+						{
+							"answer": "{{if:w==0|\\frac{P-a}{2}|\\frac{P-b}{2}}}",
+							"message": "Le $2$ divise tout le périmètre, mais $a$ se retranche ensuite sans être divisé : $\\dfrac{P}{2} - a$.",
+							"label": "Seul le périmètre divisé par 2"
+						},
+						{
+							"answer": "{{if:w==0|P-2a|P-2b}}",
+							"message": "Tu as oublié de diviser par $2$ : le périmètre est $2$ fois la somme des côtés.",
+							"label": "Division par 2 oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise les deux membres par $2$ : $\\dfrac{P}{2}=a+b$.",
+					"On retranche {{if:w==0|$a$|$b$}} aux deux membres : $\\textcolor{{{color:primary.0}}}{{{if:w==0|b=\\dfrac{P}{2}-a|a=\\dfrac{P}{2}-b}}}$."
+				]
+			},
+			"hint": "Commence par te débarrasser du facteur $2$, puis isole la grandeur cherchée."
+		},
+		{
+			"statement": "Le taux d'évolution $t$ d'une grandeur qui passe de la valeur $V_0$ à la valeur $V_1$ est $t=\\dfrac{V_1-V_0}{V_0}$ (avec $V_0\\neq 0$). Exprime {{if:w==0|$V_1$|$V_0$}} en fonction des autres grandeurs.\n\n{{if:w==0|$V_1|$V_0}}=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==0|V_0(1+t)|\\frac{V_1}{1+t}}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|tV_0|V_1-tV_0}}",
+							"message": "{{if:w==0|Il manque la valeur de départ : $V_1 = V_0 + t V_0$, pas seulement $t V_0$.|$V_0$ est encore dans ta réponse : regroupe d'abord les termes en $V_0$ pour obtenir un produit.}}",
+							"label": "Valeur de départ oubliée ou V₀ resté à droite"
+						},
+						{
+							"answer": "{{if:w==0|V_0+t|\\frac{V_1}{1-t}}}",
+							"message": "{{if:w==0|Le taux est une proportion de $V_0$ : $t V_0$ s'ajoute à $V_0$, on n'ajoute pas $t$ tout seul.|Le facteur est $1 + t$ : on divise $V_1$ par $1 + t$, pas par $1 - t$.}}",
+							"label": "Facteur t mal placé ou 1 − t"
+						},
+						{
+							"answer": "{{if:w==0|V_0(1-t)|V_1(1+t)}}",
+							"message": "{{if:w==0|Une augmentation de taux $t$ s'ajoute à $V_0$ : le facteur est $1 + t$, pas $1 - t$.|Pour isoler $V_0$ dans un produit, on divise par l'autre facteur : on ne multiplie pas.}}",
+							"label": "Signe inversé ou multiplication"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:w==0|On multiplie par $V_0$ : $tV_0=V_1-V_0$, puis on ajoute $V_0$ : $V_1=V_0+tV_0$.|On multiplie par $V_0$ : $tV_0=V_1-V_0$. On regroupe les termes en $V_0$ : $V_1=V_0+tV_0=V_0(1+t)$.}}",
+					"{{if:w==0|$\\textcolor{{{color:primary.0}}}{V_1=V_0(1+t)}$ (ou $V_0+tV_0$).|On divise par $1+t$ (non nul) : $\\textcolor{{{color:primary.0}}}{V_0=\\dfrac{V_1}{1+t}}$.}}"
+				]
+			},
+			"hint": "Libère d'abord la grandeur du dénominateur en multipliant les deux membres par $V_0$."
+		},
+		{
+			"statement": "Exprime ${{gc}}$ en fonction des autres lettres (toutes non nulles), sachant que\n\n$${{if:w==0|{{ga}} = {{gb}} - {{gc}} {{gd}}|{{ga}} = \\dfrac{ {{gb}} + {{gc}} }{ {{gd}} }}}$$\n\n${{gc}}=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..1"
+				},
+				{
+					"name": "ga",
+					"expression": "a|p|u"
+				},
+				{
+					"name": "gb",
+					"expression": "b|q|v"
+				},
+				{
+					"name": "gc",
+					"expression": "c|r|m"
+				},
+				{
+					"name": "gd",
+					"expression": "d|s|n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==0|\\frac{ {{gb}}-{{ga}} }{ {{gd}} }|{{ga}} {{gd}}-{{gb}}}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|\\frac{ {{ga}}-{{gb}} }{ {{gd}} }|{{ga}} {{gd}}+{{gb}}}}",
+							"message": "{{if:w==0|Dans ${{ga}} = {{gb}} - {{gc}} {{gd}}$, on isole ${{gc}} {{gd}} = {{gb}} - {{ga}}$ (et non ${{ga}} - {{gb}}$), puis on divise par ${{gd}}$.|Pour isoler ${{gc}}$, on retranche ${{gb}}$ aux deux membres (on ne l'ajoute pas).}}",
+							"label": "Signe perdu en changeant de membre"
+						},
+						{
+							"answer": "{{if:w==0|{{gb}}-\\frac{ {{ga}} }{ {{gd}} }|\\frac{ {{ga}} }{ {{gd}} }-{{gb}}}}",
+							"message": "{{if:w==0|Après avoir isolé ${{gc}} {{gd}} = {{gb}} - {{ga}}$, on divise le membre entier par ${{gd}}$ : ${{gb}}$ est lui aussi divisé.|Le dénominateur ${{gd}}$ passe de l'autre côté en multipliant (et non en divisant).}}",
+							"label": "Mauvais terme divisé"
+						},
+						{
+							"answer": "{{if:w==0|\\frac{ {{gb}}+{{ga}} }{ {{gd}} }|{{ga}} ( {{gd}}-{{gb}} )}}",
+							"message": "{{if:w==0|Pour passer ${{gb}}$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas).|Le nombre ${{gb}}$ ne se multiplie pas par ${{gd}}$ : on multiplie d'abord les deux membres par ${{gd}}$, puis on retranche ${{gb}}$.}}",
+							"label": "Opération inverse mal choisie"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole ${{gc}}$ en défaisant les opérations dans l'ordre inverse.",
+					"{{if:w==0|${{ga}} = {{gb}} - {{gc}} {{gd}}$ donne ${{gc}} {{gd}} = {{gb}} - {{ga}}$, puis on divise par ${{gd}}$ (non nul) : $\\textcolor{{{color:primary.0}}}{{{gc}} = \\dfrac{ {{gb}} - {{ga}} }{ {{gd}} }}$.|On multiplie par ${{gd}}$ : ${{ga}} {{gd}} = {{gb}} + {{gc}}$, puis on retranche ${{gb}}$ : $\\textcolor{{{color:primary.0}}}{{{gc}} = {{ga}} {{gd}} - {{gb}}}$.}}"
+				]
+			},
+			"hint": "Repère ce qu'on fait à la lettre cherchée dans la formule, puis défais ces opérations dans l'ordre inverse."
 		}
 	],
 	"testSpecs": [
@@ -225,6 +409,478 @@
 			"variables": {},
 			"description": "Erreur : racine oubliée",
 			"variationIndex": 4
+		},
+		{
+			"description": "F3 trapèze : h = 2A/(B+b)",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2A}{B+b}"]
+		},
+		{
+			"description": "F3 trapèze : somme dans l'autre ordre",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2A}{b+B}"]
+		},
+		{
+			"description": "F3 trapèze : parenthèses oubliées",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on divise par $B + b$, la somme est un seul diviseur : elle reste entière dans le dénominateur."
+			},
+			"answers": ["\\frac{2A}{B}+b"]
+		},
+		{
+			"description": "F3 trapèze : facteur 2 oublié",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $2$ du dénominateur de la formule passe de l'autre côté : on multiplie par $2$ avant de diviser."
+			},
+			"answers": ["\\frac{A}{B+b}"]
+		},
+		{
+			"description": "F3 trapèze : quotient inversé",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : $h$ est multiplié par $B + b$ dans la formule, donc on divise par $B + b$ (et non l'inverse)."
+			},
+			"answers": ["\\frac{B+b}{2A}"]
+		},
+		{
+			"description": "F3 trapèze : B = 2A/h − b",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2A}{h}-b"]
+		},
+		{
+			"description": "F3 trapèze : B = (2A − bh)/h",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2A-bh}{h}"]
+		},
+		{
+			"description": "F3 trapèze : signe de b perdu",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer $b$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas)."
+			},
+			"answers": ["\\frac{2A}{h}+b"]
+		},
+		{
+			"description": "F3 trapèze : 2 oublié pour B",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un $2$ dans la formule : c'est $2 A$, et non $A$, qui est divisé par $h$."
+			},
+			"answers": ["\\frac{A}{h}-b"]
+		},
+		{
+			"description": "F3 trapèze : b divisé aussi",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise que $2 A$ par $h$ : le terme $b$ se retranche ensuite, sans être divisé."
+			},
+			"answers": ["\\frac{2A-b}{h}"]
+		},
+		{
+			"description": "F3 rectangle : b = P/2 − a",
+			"variationIndex": 6,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{P}{2}-a"]
+		},
+		{
+			"description": "F3 rectangle : b = (P − 2a)/2",
+			"variationIndex": 6,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{P-2a}{2}"]
+		},
+		{
+			"description": "F3 rectangle : signe perdu",
+			"variationIndex": 6,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer $a$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas) : $\\dfrac{P}{2} = a + b$."
+			},
+			"answers": ["\\frac{P}{2}+a"]
+		},
+		{
+			"description": "F3 rectangle : a non divisé... mal placé",
+			"variationIndex": 6,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $2$ divise tout le périmètre, mais $a$ se retranche ensuite sans être divisé : $\\dfrac{P}{2} - a$."
+			},
+			"answers": ["\\frac{P-a}{2}"]
+		},
+		{
+			"description": "F3 rectangle : division par 2 oubliée",
+			"variationIndex": 6,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par $2$ : le périmètre est $2$ fois la somme des côtés."
+			},
+			"answers": ["P-2a"]
+		},
+		{
+			"description": "F3 rectangle : a = P/2 − b",
+			"variationIndex": 6,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{P}{2}-b"]
+		},
+		{
+			"description": "F3 taux : V₁ = V₀(1 + t)",
+			"variationIndex": 7,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["V_0(1+t)"]
+		},
+		{
+			"description": "F3 taux : V₁ = V₀ + tV₀",
+			"variationIndex": 7,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["V_0+tV_0"]
+		},
+		{
+			"description": "F3 taux : V₁ = (1 + t)V₀",
+			"variationIndex": 7,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(1+t)V_0"]
+		},
+		{
+			"description": "F3 taux : valeur de départ oubliée",
+			"variationIndex": 7,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur de départ : $V_1 = V_0 + t V_0$, pas seulement $t V_0$."
+			},
+			"answers": ["tV_0"]
+		},
+		{
+			"description": "F3 taux : t ajouté seul",
+			"variationIndex": 7,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le taux est une proportion de $V_0$ : $t V_0$ s'ajoute à $V_0$, on n'ajoute pas $t$ tout seul."
+			},
+			"answers": ["V_0+t"]
+		},
+		{
+			"description": "F3 taux : 1 − t",
+			"variationIndex": 7,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une augmentation de taux $t$ s'ajoute à $V_0$ : le facteur est $1 + t$, pas $1 - t$."
+			},
+			"answers": ["V_0(1-t)"]
+		},
+		{
+			"description": "F3 taux : V₀ = V₁/(1 + t)",
+			"variationIndex": 7,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{V_1}{1+t}"]
+		},
+		{
+			"description": "F3 taux : V₀ resté à droite",
+			"variationIndex": 7,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$V_0$ est encore dans ta réponse : regroupe d'abord les termes en $V_0$ pour obtenir un produit."
+			},
+			"answers": ["V_1-tV_0"]
+		},
+		{
+			"description": "F3 taux : divisé par 1 − t",
+			"variationIndex": 7,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur est $1 + t$ : on divise $V_1$ par $1 + t$, pas par $1 - t$."
+			},
+			"answers": ["\\frac{V_1}{1-t}"]
+		},
+		{
+			"description": "F3 taux : multiplié au lieu de divisé",
+			"variationIndex": 7,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $V_0$ dans un produit, on divise par l'autre facteur : on ne multiplie pas."
+			},
+			"answers": ["V_1(1+t)"]
+		},
+		{
+			"description": "F3 littéral : a = b − cd → c = (b − a)/d",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "a|a",
+				"gb": "b|b",
+				"gc": "c|c",
+				"gd": "d|d",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{b-a}{d}"]
+		},
+		{
+			"description": "F3 littéral : c = b/d − a/d",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "a|a",
+				"gb": "b|b",
+				"gc": "c|c",
+				"gd": "d|d",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{b}{d}-\\frac{a}{d}"]
+		},
+		{
+			"description": "F3 littéral : signe perdu",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "a|a",
+				"gb": "b|b",
+				"gc": "c|c",
+				"gd": "d|d",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $a = b - c d$, on isole $c d = b - a$ (et non $a - b$), puis on divise par $d$."
+			},
+			"answers": ["\\frac{a-b}{d}"]
+		},
+		{
+			"description": "F3 littéral : mauvais terme divisé",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "a|a",
+				"gb": "b|b",
+				"gc": "c|c",
+				"gd": "d|d",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après avoir isolé $c d = b - a$, on divise le membre entier par $d$ : $b$ est lui aussi divisé."
+			},
+			"answers": ["b-\\frac{a}{d}"]
+		},
+		{
+			"description": "F3 littéral : b ajouté",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "a|a",
+				"gb": "b|b",
+				"gc": "c|c",
+				"gd": "d|d",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer $b$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas)."
+			},
+			"answers": ["\\frac{b+a}{d}"]
+		},
+		{
+			"description": "F3 littéral : p = (q + r)/s → r = ps − q",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "p|p",
+				"gb": "q|q",
+				"gc": "r|r",
+				"gd": "s|s",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["ps-q"]
+		},
+		{
+			"description": "F3 littéral : r = sp − q",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "p|p",
+				"gb": "q|q",
+				"gc": "r|r",
+				"gd": "s|s",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["sp-q"]
+		},
+		{
+			"description": "F3 littéral : q ajouté",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "p|p",
+				"gb": "q|q",
+				"gc": "r|r",
+				"gd": "s|s",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $r$, on retranche $q$ aux deux membres (on ne l'ajoute pas)."
+			},
+			"answers": ["ps+q"]
+		},
+		{
+			"description": "F3 littéral : dénominateur passé en divisant",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "p|p",
+				"gb": "q|q",
+				"gc": "r|r",
+				"gd": "s|s",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur $s$ passe de l'autre côté en multipliant (et non en divisant)."
+			},
+			"answers": ["\\frac{p}{s}-q"]
+		},
+		{
+			"description": "F3 littéral : q multiplié",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "p|p",
+				"gb": "q|q",
+				"gc": "r|r",
+				"gd": "s|s",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $q$ ne se multiplie pas par $s$ : on multiplie d'abord les deux membres par $s$, puis on retranche $q$."
+			},
+			"answers": ["p(s-q)"]
+		},
+		{
+			"description": "F3 littéral : u = v − mn → m = (v − u)/n",
+			"variationIndex": 8,
+			"variables": {
+				"ga": "u|u",
+				"gb": "v|v",
+				"gc": "m|m",
+				"gd": "n|n",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{v-u}{n}"]
 		}
 	]
 }

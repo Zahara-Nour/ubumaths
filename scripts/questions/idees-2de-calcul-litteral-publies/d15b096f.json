@@ -118,6 +118,84 @@
 					"C'est le **sens de variation** de la fonction affine $f$ : son coefficient ${{m}}$ est positif, $f$ est **croissante**, donc $f({{eval:a}})\\leqslant f(x)\\leqslant f({{b}})$."
 				]
 			}
+		},
+		{
+			"statement": "On sait que ${{a}}<x<{{b}}$.\n\nEncadre $f(x)={{p}}-{{k}}x$.\n\n$$?<{{p}}-{{k}}x<?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..3"
+				},
+				{
+					"name": "d",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(d)"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p)-(k)*(b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p)-(k)*(a)}}",
+							"message": "Multiplier par un nombre négatif change le sens des inégalités : la plus petite valeur de l'expression correspond à la plus grande valeur de $x$.",
+							"label": "Bornes dans le désordre (sens non changé)"
+						},
+						{
+							"answer": "{{eval:-(k)*(b)}}",
+							"message": "Après la multiplication, il faut aussi ajouter ${{p}}$ à chaque borne.",
+							"label": "Terme constant oublié"
+						},
+						{
+							"answer": "{{eval:(p)+(k)*(b)}}",
+							"message": "Ici on retranche le terme en $x$ : le signe $-$ compte dans le calcul de chaque borne.",
+							"label": "Signe − du terme en x oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(p)-(k)*(a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p)-(k)*(b)}}",
+							"message": "Multiplier par un nombre négatif change le sens des inégalités : la plus petite valeur de l'expression correspond à la plus grande valeur de $x$.",
+							"label": "Bornes dans le désordre (sens non changé)"
+						},
+						{
+							"answer": "{{eval:-(k)*(a)}}",
+							"message": "Après la multiplication, il faut aussi ajouter ${{p}}$ à chaque borne.",
+							"label": "Terme constant oublié"
+						},
+						{
+							"answer": "{{eval:(p)+(k)*(a)}}",
+							"message": "Ici on retranche le terme en $x$ : le signe $-$ compte dans le calcul de chaque borne.",
+							"label": "Signe − du terme en x oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit ${{p}}-{{k}}x={{p}}+({{eval:-(k)}})x$ et on multiplie d'abord l'encadrement par ${{eval:-(k)}}$, un réel **négatif** : **le sens des inégalités change**.",
+					"$${{eval:-(k)*(a)}}>{{eval:-(k)}}x>{{eval:-(k)*(b)}}$$",
+					"On ajoute ${{p}}$ à chaque membre (le sens ne change pas) :",
+					"$$\\textcolor{{{color:primary.0}}}{{{eval:(p)-(k)*(b)}}}<{{p}}-{{k}}x<\\textcolor{{{color:primary.1}}}{{{eval:(p)-(k)*(a)}}}$$",
+					"C'est le **sens de variation** de la fonction affine $f$ : son coefficient ${{eval:-(k)}}$ est négatif, $f$ est **décroissante**, donc $f({{b}})<f(x)<f({{a}})$ : l'ordre des images est inversé."
+				]
+			},
+			"hint": "Pars de l'encadrement de $x$ : multiplie-le par ${{eval:-(k)}}$ (attention au sens des inégalités), puis ajoute ${{p}}$."
 		}
 	],
 	"testSpecs": [
@@ -243,6 +321,132 @@
 			},
 			"description": "Erreur : sens changé pour un positif",
 			"variationIndex": 2
+		},
+		{
+			"description": "F10b : −1 < x < 4 : −5 < 7 − 3x < 10",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"d": "5",
+				"b": "4",
+				"k": "3",
+				"p": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-5", "10"]
+		},
+		{
+			"description": "F10b : bornes dans le désordre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"d": "5",
+				"b": "4",
+				"k": "3",
+				"p": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un nombre négatif change le sens des inégalités : la plus petite valeur de l'expression correspond à la plus grande valeur de $x$."
+			},
+			"answers": ["10", "10"]
+		},
+		{
+			"description": "F10b : bornes dans le désordre (borne haute)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"d": "5",
+				"b": "4",
+				"k": "3",
+				"p": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un nombre négatif change le sens des inégalités : la plus petite valeur de l'expression correspond à la plus grande valeur de $x$."
+			},
+			"answers": ["-5", "-5"]
+		},
+		{
+			"description": "F10b : terme constant oublié (borne basse)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"d": "5",
+				"b": "4",
+				"k": "3",
+				"p": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après la multiplication, il faut aussi ajouter $7$ à chaque borne."
+			},
+			"answers": ["-12", "10"]
+		},
+		{
+			"description": "F10b : terme constant oublié (borne haute)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"d": "5",
+				"b": "4",
+				"k": "3",
+				"p": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après la multiplication, il faut aussi ajouter $7$ à chaque borne."
+			},
+			"answers": ["-5", "3"]
+		},
+		{
+			"description": "F10b : signe − oublié (borne basse)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"d": "5",
+				"b": "4",
+				"k": "3",
+				"p": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici on retranche le terme en $x$ : le signe $-$ compte dans le calcul de chaque borne."
+			},
+			"answers": ["19", "10"]
+		},
+		{
+			"description": "F10b : signe − oublié (borne haute)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"d": "5",
+				"b": "4",
+				"k": "3",
+				"p": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici on retranche le terme en $x$ : le signe $-$ compte dans le calcul de chaque borne."
+			},
+			"answers": ["-5", "4"]
+		},
+		{
+			"description": "F10b : −4 < x < 1 : 5 − 2x",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-4",
+				"d": "5",
+				"b": "1",
+				"k": "2",
+				"p": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "13"]
 		}
 	]
 }

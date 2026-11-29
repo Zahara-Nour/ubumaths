@@ -1,0 +1,423 @@
+{
+	"title": "Ces nombres sont-ils solutions ?",
+	"description": "Cocher, parmi quatre nombres, ceux qui sont solutions : équation du second degré mise sous la forme ax² + bx + c = dx + k (deux solutions), inéquation stricte ax² + bx + c < d dont un des nombres donne l'égalité (pièges : ne tester qu'un membre, compter l'égalité comme solution, carré d'un nombre négatif)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On considère l'équation ${{eval:(a)*x^2+(b)*x+(c)}}={{eval:(d)*x+(k)}}$.\n\nParmi les nombres suivants, lesquels sont solutions de cette équation ? Coche **tous** les nombres qui sont solutions. Pour chacun, remplace $x$ par le nombre dans les **deux** membres, puis compare.\n\n```choix\nplusieurs: oui\n- $x={{r1}}$\n- $x={{r2}}$\n- $x={{w1}}$\n- $x={{w2}}$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "r2",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-(a)*((r1)+(r2))+(d)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)*(r1)*(r2)+(k)"
+				},
+				{
+					"name": "w1",
+					"expression": "eval:-(r1)"
+				},
+				{
+					"name": "w2",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["r2!=r1", "w1!=r2", "w2!=r1", "w2!=r2", "w2!=w1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Principe.** Un nombre est solution si, en remplaçant $x$ par ce nombre, les deux membres de l'équation sont **égaux**. On teste chaque nombre dans le membre de gauche **et** dans celui de droite.",
+					"$x={{r1}}$ : à gauche, ${{eval:(a)*(r1)^2+(b)*(r1)+(c)}}$ ; à droite, ${{eval:(d)*(r1)+(k)}}$. Les deux membres sont égaux : **solution**.",
+					"$x={{r2}}$ : à gauche, ${{eval:(a)*(r2)^2+(b)*(r2)+(c)}}$ ; à droite, ${{eval:(d)*(r2)+(k)}}$. Les deux membres sont égaux : **solution**.",
+					"$x={{w1}}$ : à gauche, ${{eval:(a)*(w1)^2+(b)*(w1)+(c)}}$ ; à droite, ${{eval:(d)*(w1)+(k)}}$. Les deux membres sont différents : **pas une solution**.",
+					"$x={{w2}}$ : à gauche, ${{eval:(a)*(w2)^2+(b)*(w2)+(c)}}$ ; à droite, ${{eval:(d)*(w2)+(k)}}$. Les deux membres sont différents : **pas une solution**.",
+					"Les solutions parmi ces nombres sont $\\textcolor{{{color:primary.0}}}{{{r1}}}$ et $\\textcolor{{{color:primary.0}}}{{{r2}}}$."
+				]
+			},
+			"hint": "Pour un nombre donné, calcule le membre de gauche, puis celui de droite, en remplaçant $x$ partout. Attention au carré d'un nombre négatif : $(-3)^2 = 9$."
+		},
+		{
+			"statement": "On considère l'inéquation ${{eval:(a)*x^2+(b)*x+(c)}}<{{d}}$.\n\nParmi les nombres suivants, lesquels sont solutions de cette inéquation ? Coche **tous** les nombres qui sont solutions. Pour chacun, remplace $x$ par le nombre dans les **deux** membres, puis compare. Rappel : l'inégalité est **stricte**.\n\n```choix\nplusieurs: oui\n- $x={{n0}}$\n- $x={{n1}}$\n- $x={{n2}}$\n- $x={{n3}}$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "-5..5"
+				},
+				{
+					"name": "g",
+					"expression": "3..6"
+				},
+				{
+					"name": "r1",
+					"expression": "-4..1"
+				},
+				{
+					"name": "r2",
+					"expression": "eval:(r1)+(g)"
+				},
+				{
+					"name": "u",
+					"expression": "1..{{eval:g-1}}"
+				},
+				{
+					"name": "w",
+					"expression": "1..{{eval:g-1}}"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "n0",
+					"expression": "eval:(r1)+(u)"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:(r1)+(s)*(g)"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:(r1)-1"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:(1-(t))*((r1)+(w))+(t)*((r2)+1)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-(a)*((r1)+(r2))"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)*(r1)*(r2)+(d)"
+				}
+			],
+			"conditions": ["u!=w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|0;3|0}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Principe.** Un nombre est solution si, en remplaçant $x$ par ce nombre, l'inégalité est **vraie**. L'inégalité est stricte : si le membre de gauche est **égal** à ${{d}}$, le nombre n'est pas solution.",
+					"$x={{n0}}$ : ${{eval:(a)*(n0)^2+(b)*(n0)+(c)}}<{{d}}$ est vrai : **solution**.",
+					"$x={{n1}}$ : le membre de gauche vaut ${{eval:(a)*(n1)^2+(b)*(n1)+(c)}}$, c'est **égal** à ${{d}}$ : l'inégalité stricte est fausse, **pas une solution**.",
+					"$x={{n2}}$ : le membre de gauche vaut ${{eval:(a)*(n2)^2+(b)*(n2)+(c)}}$, ce qui est **supérieur** à ${{d}}$ : **pas une solution**.",
+					"$x={{n3}}$ : le membre de gauche vaut ${{eval:(a)*(n3)^2+(b)*(n3)+(c)}}$ : {{if:t==0|c'est **inférieur** à ${{d}}$, **solution**.|c'est **supérieur** à ${{d}}$, **pas une solution**.}}"
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre dans le membre de gauche et compare le résultat à ${{d}}$. Un résultat égal à ${{d}}$ ne vérifie pas une inégalité stricte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : x = 2 et x = −3 sont solutions",
+			"variationIndex": 0,
+			"variables": {
+				"r1": "2",
+				"r2": "-3",
+				"a": "2",
+				"d": "3",
+				"k": "4",
+				"w1": "-2",
+				"w2": "1",
+				"b": "5",
+				"c": "-8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "v0 : ordre de coche différent",
+			"variationIndex": 0,
+			"variables": {
+				"r1": "2",
+				"r2": "-3",
+				"a": "2",
+				"d": "3",
+				"k": "4",
+				"w1": "-2",
+				"w2": "1",
+				"b": "5",
+				"c": "-8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1;0"]
+		},
+		{
+			"description": "v0 : un nombre faux coché en plus",
+			"variationIndex": 0,
+			"variables": {
+				"r1": "2",
+				"r2": "-3",
+				"a": "2",
+				"d": "3",
+				"k": "4",
+				"w1": "-2",
+				"w2": "1",
+				"b": "5",
+				"c": "-8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "v0 : une solution oubliée (½)",
+			"variationIndex": 0,
+			"variables": {
+				"r1": "2",
+				"r2": "-3",
+				"a": "2",
+				"d": "3",
+				"k": "4",
+				"w1": "-2",
+				"w2": "1",
+				"b": "5",
+				"c": "-8"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "v0 : un seul nombre, faux",
+			"variationIndex": 0,
+			"variables": {
+				"r1": "2",
+				"r2": "-3",
+				"a": "2",
+				"d": "3",
+				"k": "4",
+				"w1": "-2",
+				"w2": "1",
+				"b": "5",
+				"c": "-8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "v0 : x = −1 et x = 0 (racine nulle)",
+			"variationIndex": 0,
+			"variables": {
+				"r1": "-1",
+				"r2": "0",
+				"a": "1",
+				"d": "2",
+				"k": "3",
+				"w1": "1",
+				"w2": "4",
+				"b": "3",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "v1 : 2x² − 2x − 11 < 1 sur ]−2 ; 3[ : −1 et 1 solutions",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "1",
+				"g": "5",
+				"r1": "-2",
+				"r2": "3",
+				"u": "1",
+				"w": "3",
+				"s": "0",
+				"t": "0",
+				"n0": "-1",
+				"n1": "-2",
+				"n2": "-3",
+				"n3": "1",
+				"b": "-2",
+				"c": "-11"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;3"]
+		},
+		{
+			"description": "v1 : l'égalité cochée à tort (−2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "1",
+				"g": "5",
+				"r1": "-2",
+				"r2": "3",
+				"u": "1",
+				"w": "3",
+				"s": "0",
+				"t": "0",
+				"n0": "-1",
+				"n1": "-2",
+				"n2": "-3",
+				"n3": "1",
+				"b": "-2",
+				"c": "-11"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;3"]
+		},
+		{
+			"description": "v1 : un nombre hors de l'intervalle coché",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "1",
+				"g": "5",
+				"r1": "-2",
+				"r2": "3",
+				"u": "1",
+				"w": "3",
+				"s": "0",
+				"t": "0",
+				"n0": "-1",
+				"n1": "-2",
+				"n2": "-3",
+				"n3": "1",
+				"b": "-2",
+				"c": "-11"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;2;3"]
+		},
+		{
+			"description": "v1 : une solution oubliée (½)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"d": "1",
+				"g": "5",
+				"r1": "-2",
+				"r2": "3",
+				"u": "1",
+				"w": "3",
+				"s": "0",
+				"t": "0",
+				"n0": "-1",
+				"n1": "-2",
+				"n2": "-3",
+				"n3": "1",
+				"b": "-2",
+				"c": "-11"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "v1 : x² + 2x − 6 < −3 : −1 seule solution (t = 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "-3",
+				"g": "4",
+				"r1": "-3",
+				"r2": "1",
+				"s": "1",
+				"t": "1",
+				"u": "2",
+				"w": "1",
+				"n0": "-1",
+				"n1": "1",
+				"n2": "-4",
+				"n3": "2",
+				"b": "2",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "v1 : l'égalité (x = 1) cochée à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "-3",
+				"g": "4",
+				"r1": "-3",
+				"r2": "1",
+				"s": "1",
+				"t": "1",
+				"u": "2",
+				"w": "1",
+				"n0": "-1",
+				"n1": "1",
+				"n2": "-4",
+				"n3": "2",
+				"b": "2",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1"]
+		}
+	]
+}

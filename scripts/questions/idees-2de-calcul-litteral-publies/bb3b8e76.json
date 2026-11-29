@@ -74,6 +74,171 @@
 					"L'équation a deux solutions. $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:-(b)/(a)}} ; {{eval:-(d)/(c)}} \\}}$."
 				]
 			}
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation ${{eval:a*x}}({{eval:b*x+(c)}})=0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 ; {{eval:-(c)/(b)}} \\}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Un produit est nul si et seulement si l'un au moins de ses facteurs est nul.** Ici les facteurs sont ${{eval:a*x}}$ et ${{eval:b*x+(c)}}$.",
+					"$$\\begin{align} {{eval:a*x}}({{eval:b*x+(c)}})=0 & \\iff {{eval:a*x}}=0 \\text{ ou } {{eval:b*x+(c)}}=0 \\\\ & \\iff x=0 \\text{ ou } x={{eval:-(c)/(b)}} \\end{align}$$",
+					"L'équation a deux solutions. $S=\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{eval:-(c)/(b)}} \\}}$."
+				]
+			},
+			"hint": "Le membre de gauche est déjà un produit : écris que chaque facteur peut être nul. Ne divise pas par $x$ : tu perdrais une solution."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $({{eval:a*x+(b)}})({{eval:c*x+(d)}})+({{eval:a*x+(b)}})({{eval:m*x+(n)}})=0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "g",
+					"expression": "eval:c+m"
+				},
+				{
+					"name": "h",
+					"expression": "eval:d+n"
+				}
+			],
+			"conditions": ["g != 0", "g*b != h*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-(b)/(a)}} ; {{eval:-(h)/(g)}} \\}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux termes ont un facteur commun, $({{eval:a*x+(b)}})$ : on le met en facteur pour se ramener à un produit.",
+					"$$({{eval:a*x+(b)}})({{eval:c*x+(d)}})+({{eval:a*x+(b)}})({{eval:m*x+(n)}})=({{eval:a*x+(b)}})\\big(({{eval:c*x+(d)}})+({{eval:m*x+(n)}})\\big)=({{eval:a*x+(b)}})({{eval:g*x+(h)}})$$",
+					"$$\\begin{align} ({{eval:a*x+(b)}})({{eval:g*x+(h)}})=0 & \\iff {{eval:a*x+(b)}}=0 \\text{ ou } {{eval:g*x+(h)}}=0 \\\\ & \\iff x={{eval:-(b)/(a)}} \\text{ ou } x={{eval:-(h)/(g)}} \\end{align}$$",
+					"L'équation a deux solutions. $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:-(b)/(a)}} ; {{eval:-(h)/(g)}} \\}}$."
+				]
+			},
+			"hint": "Ne développe pas : repère le facteur commun aux deux termes et mets-le en facteur pour obtenir un produit égal à $0$."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation ${{eval:a*x^2}}={{eval:b*x}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "a",
+					"expression": "eval:1+t*u"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0 ; {{eval:(b)/(a)}} \\}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout dans le même membre pour obtenir $0$ à droite, puis on factorise : $$\\begin{align} {{eval:a*x^2}}={{eval:b*x}} & \\iff {{eval:a*x^2-(b)*x}}=0 \\\\ & \\iff x({{eval:a*x-(b)}})=0 \\end{align}$$",
+					"Un produit est nul si et seulement si l'un de ses facteurs est nul : $x=0$ ou ${{eval:a*x-(b)}}=0$, c'est-à-dire $x={{eval:(b)/(a)}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{eval:(b)/(a)}} \\}}$."
+				]
+			},
+			"hint": "Ne simplifie pas par $x$ : passe tout dans un membre, factorise, puis annule chaque facteur."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $({{eval:a*x+(b)}})^2-{{c}}^2=0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(-(b)-(c))/(a)}} ; {{eval:(-(b)+(c))/(a)}} \\}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une différence de deux carrés, $A^2-B^2=(A-B)(A+B)$, avec $A={{eval:a*x+(b)}}$ et $B={{c}}$.",
+					"$$\\begin{align} ({{eval:a*x+(b)}})^2-{{c}}^2=0 & \\iff ({{eval:a*x+(b)}}-{{c}})({{eval:a*x+(b)}}+{{c}})=0 \\\\ & \\iff {{eval:a*x+(b)-(c)}}=0 \\text{ ou } {{eval:a*x+(b)+(c)}}=0 \\\\ & \\iff x={{eval:(-(b)+(c))/(a)}} \\text{ ou } x={{eval:(-(b)-(c))/(a)}} \\end{align}$$",
+					"L'équation a deux solutions. $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:(-(b)-(c))/(a)}} ; {{eval:(-(b)+(c))/(a)}} \\}}$."
+				]
+			},
+			"hint": "Factorise le membre de gauche avec $A^2-B^2=(A-B)(A+B)$, puis annule chaque facteur."
 		}
 	],
 	"testSpecs": [
@@ -166,6 +331,284 @@
 			},
 			"description": "Erreur : signes changés seulement {3 ; −1}",
 			"variationIndex": 1
+		},
+		{
+			"description": "F5 ax(bx+c) : 3x(2x − 5) = 0 : S = {0 ; 5/2}",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{0;\\frac{5}{2}\\}"]
+		},
+		{
+			"description": "F5 ax(bx+c) : ordre inverse",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{\\frac{5}{2};0\\}"]
+		},
+		{
+			"description": "F5 ax(bx+c) : division par x, 0 perdu",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{\\frac{5}{2}\\}"]
+		},
+		{
+			"description": "F5 ax(bx+c) : signe de la seconde solution",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{0;-\\frac{5}{2}\\}"]
+		},
+		{
+			"description": "F5 ax(bx+c) : a pris pour solution",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{3;\\frac{5}{2}\\}"]
+		},
+		{
+			"description": "F5 ax(bx+c) : 2x(3x + 6) = 0 : S = {0 ; −2}",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{0;-2\\}"]
+		},
+		{
+			"description": "F5 commun : (2x+3)(x−2) + (2x+3)(3x+4) = 0 : S = {−3/2 ; −1/2}",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-\\frac{3}{2};-\\frac{1}{2}\\}"]
+		},
+		{
+			"description": "F5 commun : facteur commun perdu",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-\\frac{1}{2}\\}"]
+		},
+		{
+			"description": "F5 commun : une seule solution, l'autre facteur",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-\\frac{3}{2}\\}"]
+		},
+		{
+			"description": "F5 commun : somme des facteurs mal faite",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-\\frac{3}{2};-3\\}"]
+		},
+		{
+			"description": "F5 x² = kx : x² = −4x : S = {0 ; −4}",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"u": "1",
+				"b": "-4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{0;-4\\}"]
+		},
+		{
+			"description": "F5 x² = kx : division par x, 0 perdu",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"u": "1",
+				"b": "-4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-4\\}"]
+		},
+		{
+			"description": "F5 ax² = bx : 3x² = 5x : S = {0 ; 5/3}",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"u": "2",
+				"b": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{0;\\frac{5}{3}\\}"]
+		},
+		{
+			"description": "F5 ax² = bx : a/b au lieu de b/a",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"u": "2",
+				"b": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{0;\\frac{3}{5}\\}"]
+		},
+		{
+			"description": "F5 ax² = bx : 0 perdu",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"u": "2",
+				"b": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{\\frac{5}{3}\\}"]
+		},
+		{
+			"description": "F5 carré : (2x+1)² − 3² = 0 : S = {−2 ; 1}",
+			"variationIndex": 5,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-2;1\\}"]
+		},
+		{
+			"description": "F5 carré : une seule racine",
+			"variationIndex": 5,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{1\\}"]
+		},
+		{
+			"description": "F5 carré : signe de b",
+			"variationIndex": 5,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-1;2\\}"]
+		},
+		{
+			"description": "F5 carré : x = ±c, sans (ax + b)",
+			"variationIndex": 5,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-3;3\\}"]
 		}
 	]
 }

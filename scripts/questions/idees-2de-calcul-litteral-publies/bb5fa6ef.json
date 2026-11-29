@@ -145,6 +145,138 @@
 					"$S=\\textcolor{{{color:primary.0}}}{{{if:t==0|\\varnothing|\\mathbb{R}}}}$."
 				]
 			}
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation ${{a}}({{eval:(b)*x+(c)}}){{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(d)*x+(g)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "g",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				},
+				{
+					"name": "h",
+					"expression": "0..1"
+				},
+				{
+					"name": "u",
+					"expression": "eval:(a)*(b)-(d)"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(g)-(a)*(c)"
+				},
+				{
+					"name": "sp",
+					"expression": "eval:(s)+2*(h)-4*floor(((s)+2*(h))/4)"
+				}
+			],
+			"conditions": ["(1-2*(h))*(u) > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:sp==0|]-\\infty;{{eval:((g)-(a)*(c))/((a)*(b)-(d))}}[|{{if:sp==1|]-\\infty;{{eval:((g)-(a)*(c))/((a)*(b)-(d))}}]|{{if:sp==2|]{{eval:((g)-(a)*(c))/((a)*(b)-(d))}};+\\infty[|[{{eval:((g)-(a)*(c))/((a)*(b)-(d))}};+\\infty[}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le membre de gauche : ${{a}}({{eval:(b)*x+(c)}})={{eval:(a)*(b)*x+(a)*(c)}}$.",
+					"$${{eval:(a)*(b)*x+(a)*(c)}}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(d)*x+(g)}}\\iff {{eval:(u)*x}}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{n}}$$",
+					"On regroupe les termes en $x$ d'un côté et les nombres de l'autre, puis on divise par ${{u}}$, un nombre {{if:h==0|**positif** : le sens **ne change pas**.|**négatif** : le sens **change**.}} $x{{if:sp==0|<|{{if:sp==1|\\leqslant |{{if:sp==2|>|\\geqslant }}}}}}{{eval:((g)-(a)*(c))/((a)*(b)-(d))}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:sp==0|\\left]-\\infty\\,;{{eval:((g)-(a)*(c))/((a)*(b)-(d))}}\\right[|{{if:sp==1|\\left]-\\infty\\,;{{eval:((g)-(a)*(c))/((a)*(b)-(d))}}\\right]|{{if:sp==2|\\left]{{eval:((g)-(a)*(c))/((a)*(b)-(d))}}\\,;+\\infty\\right[|\\left[{{eval:((g)-(a)*(c))/((a)*(b)-(d))}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			},
+			"hint": "Développe d'abord le membre de gauche, puis regroupe les termes en $x$ d'un côté et les nombres de l'autre. Regarde le signe du nombre par lequel tu divises."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $\\dfrac{ {{eval:(a)*x+(b)}} }{ {{c}} }{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{d}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "ha",
+					"expression": "0..1"
+				},
+				{
+					"name": "hc",
+					"expression": "0..1"
+				},
+				{
+					"name": "m",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(1-2*(ha))*(m)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(1-2*(hc))*(k)"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				},
+				{
+					"name": "s1",
+					"expression": "eval:(s)+2*(hc)-4*floor(((s)+2*(hc))/4)"
+				},
+				{
+					"name": "sp",
+					"expression": "eval:(s)+2*(hc)+2*(ha)-4*floor(((s)+2*(hc)+2*(ha))/4)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:sp==0|]-\\infty;{{eval:((c)*(d)-(b))/(a)}}[|{{if:sp==1|]-\\infty;{{eval:((c)*(d)-(b))/(a)}}]|{{if:sp==2|]{{eval:((c)*(d)-(b))/(a)}};+\\infty[|[{{eval:((c)*(d)-(b))/(a)}};+\\infty[}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par ${{c}}$, un nombre {{if:hc==0|**positif** : le sens **ne change pas**.|**négatif** : le sens **change**.}}",
+					"$$\\dfrac{ {{eval:(a)*x+(b)}} }{ {{c}} }{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{d}}\\iff {{eval:(a)*x+(b)}}{{if:s1==0|<|{{if:s1==1|\\leqslant |{{if:s1==2|>|\\geqslant }}}}}}{{eval:(c)*(d)}}\\iff {{eval:(a)*x}}{{if:s1==0|<|{{if:s1==1|\\leqslant |{{if:s1==2|>|\\geqslant }}}}}}{{eval:(c)*(d)-(b)}}$$",
+					"On divise par ${{a}}$, un nombre {{if:ha==0|**positif** : le sens **ne change pas**.|**négatif** : le sens **change**.}} $x{{if:sp==0|<|{{if:sp==1|\\leqslant |{{if:sp==2|>|\\geqslant }}}}}}{{eval:((c)*(d)-(b))/(a)}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:sp==0|\\left]-\\infty\\,;{{eval:((c)*(d)-(b))/(a)}}\\right[|{{if:sp==1|\\left]-\\infty\\,;{{eval:((c)*(d)-(b))/(a)}}\\right]|{{if:sp==2|\\left]{{eval:((c)*(d)-(b))/(a)}}\\,;+\\infty\\right[|\\left[{{eval:((c)*(d)-(b))/(a)}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			},
+			"hint": "Pour supprimer le dénominateur, multiplie les deux membres par le même nombre. Le sens de l'inégalité change chaque fois que ce nombre est négatif."
 		}
 	],
 	"testSpecs": [
@@ -302,6 +434,227 @@
 			},
 			"description": "Erreur : ∅ au lieu de ℝ",
 			"variationIndex": 2
+		},
+		{
+			"description": "F9a : 2(3x − 1) ⩽ 4x + 5 : S = ]−∞ ; 7/2]",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"g": "5",
+				"s": "1",
+				"h": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;\\frac{7}{2}]"]
+		},
+		{
+			"description": "F9a : écriture décimale ]−∞ ; 3,5]",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"g": "5",
+				"s": "1",
+				"h": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;3{,}5]"]
+		},
+		{
+			"description": "F9a : distribution oubliée sur c",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"g": "5",
+				"s": "1",
+				"h": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["]-\\infty;3]"]
+		},
+		{
+			"description": "F9a : crochet ouvert",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"g": "5",
+				"s": "1",
+				"h": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["]-\\infty;\\frac{7}{2}["]
+		},
+		{
+			"description": "F9a : sens inversé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"g": "5",
+				"s": "1",
+				"h": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["[\\frac{7}{2};+\\infty["]
+		},
+		{
+			"description": "F9a : 2(x + 5) < 6x + 1 : division par −4, S = ]9/4 ; +∞[",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5",
+				"d": "6",
+				"g": "1",
+				"s": "0",
+				"h": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]\\frac{9}{4};+\\infty["]
+		},
+		{
+			"description": "F9a : sens gardé après division par un négatif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5",
+				"d": "6",
+				"g": "1",
+				"s": "0",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["]-\\infty;\\frac{9}{4}["]
+		},
+		{
+			"description": "F9a : crochet fermé pour une inégalité stricte",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "5",
+				"d": "6",
+				"g": "1",
+				"s": "0",
+				"h": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["[\\frac{9}{4};+\\infty["]
+		},
+		{
+			"description": "F9b : (3x − 5)/(−2) > 4 : S = ]−∞ ; −1[",
+			"variationIndex": 4,
+			"variables": {
+				"ha": "0",
+				"hc": "1",
+				"m": "3",
+				"k": "2",
+				"b": "-5",
+				"d": "4",
+				"s": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;-1["]
+		},
+		{
+			"description": "F9b : multiplication par −2 sans changer le sens",
+			"variationIndex": 4,
+			"variables": {
+				"ha": "0",
+				"hc": "1",
+				"m": "3",
+				"k": "2",
+				"b": "-5",
+				"d": "4",
+				"s": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["]-1;+\\infty["]
+		},
+		{
+			"description": "F9b : (−2x + 1)/3 ⩾ 2 : S = ]−∞ ; −5/2]",
+			"variationIndex": 4,
+			"variables": {
+				"ha": "1",
+				"hc": "0",
+				"m": "2",
+				"k": "3",
+				"b": "1",
+				"d": "2",
+				"s": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;-\\frac{5}{2}]"]
+		},
+		{
+			"description": "F9b : division par −2 sans changer le sens",
+			"variationIndex": 4,
+			"variables": {
+				"ha": "1",
+				"hc": "0",
+				"m": "2",
+				"k": "3",
+				"b": "1",
+				"d": "2",
+				"s": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["[-\\frac{5}{2};+\\infty["]
+		},
+		{
+			"description": "F9b : b ajouté au lieu d'être retiré",
+			"variationIndex": 4,
+			"variables": {
+				"ha": "1",
+				"hc": "0",
+				"m": "2",
+				"k": "3",
+				"b": "1",
+				"d": "2",
+				"s": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["]-\\infty;-\\frac{7}{2}]"]
 		}
 	]
 }
