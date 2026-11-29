@@ -20,7 +20,7 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | prise (2026-11-29)                                         | `idees-2de-calcul-litteral`      |
 | Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`            |
 | Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`            |
-| Statistiques                                  | 2S             | 19        | prise (2026-11-29)                                         | `idees-2de-statistiques`         |
+| Statistiques                                  | 2S             | 19        | publiée (2026-11-29)                                       | `idees-2de-statistiques`         |
 | Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`         |
 | Informations chiffrées                        | 2I             | 10        | prise (2026-11-29)                                         | `idees-2de-information-chiffree` |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
@@ -168,13 +168,6 @@ de contenu appliquée en prod.
 | Modèle (id court, titre)                                        | Session                          | Depuis     | Idées laissées par d'autres sessions |
 | --------------------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
 | 59694d66 Construire le symétrique d'une figure                  | `idees-6e-symetrie`              | 2026-11-29 |                                      |
-| 7a56029d Lire un polygone des fréquences cumulées               | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 6b2b7055 Comparer deux séries : médiane et EIQ                  | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| ef92701a Écart type d'une série                                 | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 6acde723 Effectifs cumulés croissants                           | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 4604b429 Calculer une étendue                                   | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| 593cb70b Lire un diagramme circulaire                           | `idees-2de-statistiques`         | 2026-11-29 |                                      |
-| b73677c8 Comparer deux séries sur leurs boîtes à moustaches     | `idees-2de-statistiques`         | 2026-11-29 |                                      |
 | 9723b1e4 Ensemble de définition d'un quotient                   | `idees-2de-fonctions`            | 2026-11-29 |                                      |
 | 345beb60 Lire l'ensemble de définition sur une courbe           | `idees-2de-fonctions`            | 2026-11-29 |                                      |
 | 37f39db3 Antécédents par la fonction carré                      | `idees-2de-fonctions`            | 2026-11-29 |                                      |

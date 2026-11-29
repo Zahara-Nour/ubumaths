@@ -2,17 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, relecture validée par David._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : lot en prod ; relecture validée par David (« je valide la relecture », 2026-11-29). `publier-lot.ts`
-  en simulation : N1 (7c28efae) passe le contrôle.
-- **Prochaine action** : vérifier par MCP que 7c28efae est `published` ; puis finir : rubrique Statistiques
-  « publiée » et 7 réservations levées dans `idees-ailleurs-repartition.md`, journal versé (`couvrir-un-niveau.md`).
-- **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/idees-2de-statistiques-neufs --publier`.
-- **Pièges en cours** : —
-- **Worktree / branche** : aucun.
-
-Page à cocher : https://claude.ai/artifact/QbtQFRcsvbZeNKZ9coZzvC (Oui / Non / Autrement + note, collection `verdicts`).
+- **État** : clos. #3368 et #3378 mergées et migrées (10 variations sur 7 modèles publiés, nouveau modèle N1
+  7c28efae publié, vérifié par MCP). Relecture validée par David le 2026-11-29. Rubrique « publiée » dans
+  `idees-ailleurs-repartition.md`, 7 réservations rendues. Outil n° 88 (semi-circulaire) dans `outils-manquants.md`.
+- **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -60,3 +55,5 @@ personne ne gagne d'accès (variations ajoutées, un modèle rangé).
   avant les nôtres). Vérifié en prod : nœud et niveau de N1, sans point ; nombres de variations et de specs des
   7 publiés ; tags inchangés. Garde des niveaux : aucun niveau manquant.
 - David valide la relecture. `publier-lot.ts` en simulation : 1 brouillon passe le contrôle.
+- N1 publié par David (`publier-lot.ts --publier`), vérifié `published` par MCP. Rubrique publiée,
+  réservations rendues, journal archivé (rien de durable à verser dans `couvrir-un-niveau.md`).
