@@ -96,7 +96,10 @@ function answersOf(template: QuestionTemplate): string[] {
  *   par son interpréteur et borné par `LONGUEUR_MAX_PROGRAMME` ; un programme de quatre étapes
  *   dépasse 150 caractères (lot 11 de la 5e) ;
  * - code de robot (```robot + `produire: oui`) : rejoué sur la scène, 15 instructions au plus
- *   (« avance de 9, » × 15 dépasse 150 caractères).
+ *   (« avance de 9, » × 15 dépasse 150 caractères) ;
+ * - programme Python (```python-a-ecrire) : jugé dans le navigateur, son verdict est lu avant
+ *   la garde (`pythonAnswerVerdict`) ; une fonction de cinq lignes dépasse 80 caractères (lot 1
+ *   des programmes de la 2de).
  */
 function isJudgedBeforeGuard(
 	template: QuestionTemplate,
@@ -113,10 +116,13 @@ function isJudgedBeforeGuard(
 	);
 }
 
-/** Case programme (tortue, calcul, robot) : jugée par son interpréteur, avant la garde */
+/** Case programme (tortue, calcul, robot, Python) : jugée par son interpréteur, avant la garde */
 function isProgramBlank(blank: { construire?: string }): boolean {
 	return (
-		blank.construire === 'tortue' || blank.construire === 'calcul' || blank.construire === 'robot'
+		blank.construire === 'tortue' ||
+		blank.construire === 'calcul' ||
+		blank.construire === 'robot' ||
+		blank.construire === 'python'
 	);
 }
 

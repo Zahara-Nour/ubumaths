@@ -8,18 +8,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, ouverture du chantier (session `questions-2de-demonstrations`)._
+_Mis à jour le 2026-11-29, lot 1 écrit (PR des fichiers)._
 
-- **État** : chantier ouvert, rien de codé. Aucun worktree ni branche.
-- **Prochaine action** : créer le worktree (`git worktree add -b feat/questions-2de-programmes
-../ubumaths-wt-questions-2de-programmes origin/main`), relire le § 1, vérifier la case sur un exemple dans
-  l'aperçu admin, puis **poser la phase 0 du § 2 à David** (mots simples + un exemple par question) et attendre
-  sa réponse avant tout fichier de modèle.
-- **En attente de David** : la phase 0 (§ 2), pas encore posée.
-- **Pièges en cours** : la case compare la fonction de l'élève à la solution sur les mêmes essais → une fonction
-  aléatoire (230, 234, 392) ne peut pas être jugée telle quelle ; aucun Python côté serveur (solution jamais
-  exécutée au tirage : l'essayer dans l'aperçu) ; écritures en prod → David avec `!`.
-- **Worktree / branche** : aucun pour l'instant (voir « Prochaine action »).
+- **État** : lot 1 (5 modèles sans hasard : 414, 225, 226, 227, 231) écrit et vérifié (§ 4) ; PR des fichiers
+  ouverte.
+- **Prochaine action** : CI verte → merge ; puis David crée les brouillons en prod
+  (`! pnpm tsx scripts/create-questions.ts --dir scripts/questions/2de-programmes-1 --publier`), commit des `id`,
+  migration de rangement générée, relecture dans `/dev/modeles`. Ensuite : retouche de la case (même graine,
+  chantier à part, D2) puis lot 2 (230, 234, 392).
+- **En attente de David** : rien pour l'instant (création en prod après le merge).
+- **Pièges en cours** : un départ `while ...:` boucle sans fin (vérif du script : délai par essai) ; aucun Python
+  côté serveur ; écritures en prod → David avec `!`.
+- **Worktree / branche** : `ubumaths-wt-questions-2de-programmes` · `feat/questions-2de-programmes`.
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
@@ -49,7 +49,7 @@ Voisins déjà publiés (à ne pas refaire) : les 13 points « lire un programme
 (`questions-2de-demonstrations`, lots 4-6). Modèles de terminale avec la case : TSA1-35, TSPE-392, 393 (sessions
 « questions »).
 
-## 2. Phase 0 — questions à poser à David (pas encore posées)
+## 2. Phase 0 — brouillon des questions (avant vérifications)
 
 - **Q1 — Périmètre.** Les 7 points d'algorithmique (414, 225, 226, 227, 231, 230, 234), et 392 en plus ?
 - **Q2 — Forme.** Un modèle par point, 2-3 variations : énoncé en mots (« Écris une fonction `prix_ttc(ht)` qui
@@ -65,3 +65,68 @@ Voisins déjà publiés (à ne pas refaire) : les 13 points « lire un programme
   de tags seulement ; à la publication, les élèves de seconde voient les modèles).
 - **Q6 — Évaluation.** La case n'entre jamais en évaluation notée ni en combat (verdict du navigateur) : ces
   modèles restent en entraînement et en séries. À dire à David, pas à trancher.
+
+## 3. Phase 0 posée à David (2026-11-29)
+
+Vérifications faites avant de la poser :
+
+- **Case essayée** dans l'aperçu admin (`VERIFS_PORT=5178 … pnpm test:verifs case-python --project=ordi-chrome`) :
+  3/3 verts (juste, cas du bord raté, erreur de syntaxe), captures vues.
+- **Marque « algorithme »** : elle est sur le POINT du programme (`curriculum_points.kind`, migration
+  `20261007230000`), affichée par la carte du programme ; un modèle l'hérite en étant rattaché à son point. Les 7
+  points d'algorithmique sont `algorithme` en prod ; 392 est `savoir_faire` (conforme au BO). Rien à ajouter.
+  Aucun modèle de questions ne porte de tag transversal (`resource_tags`, kind `question` : 0 ligne).
+- **Aléatoire** : `runOneGeneratorRefCase` (`src/lib/shared/python/validation-core/runners.ts`) fixe la graine
+  AVANT la solution, pas avant le programme de l'élève → avec `random`, les deux tirent des nombres différents.
+  Même en refixant la graine, `randint(1, 6)` et `int(random() * 6) + 1` ne tirent pas la même suite : un élève
+  juste serait déclaré faux.
+- **Relevé prod (MCP)** : aucun modèle rattaché aux 8 points. Nœuds : 414 sur la notion Variables et instructions
+  (14 modèles publiés directement dessus) ; 231 sur la notion Fonctions Python (aucun modèle dessus ; sous-notion
+  « définir une fonction » : 4 modèles de 2de).
+
+Questions posées (mots simples, un exemple chacune) : Q1 périmètre (7 points + 392) ; Q2 forme (énoncé en mots,
+début de fonction fourni, 2-3 variations, boucle exigée pour 226-227) ; Q3 hasard (faire écrire la partie sans
+hasard, ex. compter les 6 d'une liste de lancers) ; Q4 rangement (sur le nœud du point ; 231 → « définir une
+fonction ») ; Q5 accès (personne de plus) ; info : pas d'évaluation notée ni de combat.
+
+**D1 (David, 2026-11-29, « je te suis »)** : toutes les recos du § 3. Q1 les 8 points ; Q2 énoncé en mots, début
+de fonction fourni, un modèle par point, 2-3 variations, boucle exigée pour 226-227 ; Q3 la partie sans hasard ;
+Q4 sur le nœud du point, 231 → Fonctions Python › définir une fonction ; Q5 personne de plus avant la publication.
+
+**Q3 à reposer (2026-11-29)** : l'exemple de la reco (« compter les 6 d'une liste de lancers ») sort des bornes :
+`2de.json`, « Aucune connaissance sur les listes n'est exigée ». Sans liste, la partie sans hasard est mince
+(230, 392 : presque rien à écrire). Nouvelle piste : la ligne qui tire au hasard est DONNÉE dans le départ, et la
+case donne la même graine à l'élève et à la solution (retouche de l'outil 49 : `runOneGeneratorRefCase` refixe
+la graine avant l'appel de l'élève). Reposée à David avant d'écrire 230, 234, 392.
+
+**D2 (David, 2026-11-29, « je te suis »)** : (1) écrire d'abord les 5 modèles sans hasard (414, 225, 226, 227, 231) ; (2) hasard : retouche de la case (même graine pour l'élève et la solution, ligne du hasard donnée dans le
+départ), petit chantier à part après les 5 modèles, puis les 3 modèles 230, 234, 392.
+
+## 4. Lot 1 : programmes sans hasard (2026-11-29)
+
+Script `docs/wip/questions/lot-2de-programmes-1.py` → `scripts/questions/2de-programmes-1/` (5 modèles, 3
+variations chacun, niveau 4, `rangement` posé dans chaque fichier) :
+
+| Modèle                                    | Point | Nœud                                                 | Variations                                                              |
+| ----------------------------------------- | ----- | ---------------------------------------------------- | ----------------------------------------------------------------------- |
+| Écrire une suite d'instructions en Python | 414   | Algorithmique › Variables et instructions (notion)   | programme de calcul ; avec un carré ; remise + frais                    |
+| Écrire une formule en Python              | 225   | Variables et instructions › variables et affectation | prix TTC ; aire du trapèze ; moyenne pondérée                           |
+| Écrire une boucle bornée en Python        | 226   | Boucles › boucle bornée                              | somme 1..n ; capital ; puissance (`exiger: boucle`)                     |
+| Écrire une boucle non bornée en Python    | 227   | Boucles › boucle non bornée                          | années pour dépasser S ; rang où 1+…+n > S ; rebonds (`exiger: boucle`) |
+| Écrire une fonction simple en Python      | 231   | Fonctions Python › définir une fonction              | f(x) = ax² − bx + c ; plus grand ; tarif selon l'âge                    |
+
+Vérifications :
+
+- **Vrai Python** (`verifier` du script) : sur TOUS les tirages, la solution répond à chaque essai ; le départ et
+  3 erreurs typiques par variation ratent au moins un essai. Deux trous trouvés et bouchés : remise de 50 % (le
+  prix remisé égale la remise) retirée ; coefficients égaux de la moyenne (la moyenne simple est juste) exclus.
+- **`create-questions` en simulation** : 5/5 importables.
+- **Base locale + aperçu admin** (Playwright, ordi Chrome, clair et sombre) : les 15 variations, une réponse
+  juste → « Juste », une erreur typique → « Faux » avec l'essai raté cité : 30/30. Captures regardées (énoncé,
+  case, verdict).
+
+**CI rouge sur #3348 (2026-11-29)** : premiers modèles Python du dépôt → deux tests de corpus mesuraient le
+programme de la solution comme une réponse d'élève (`answer-complexity-corpus` : marge de longueur ;
+`student-answer-safety.render` : liste blanche LaTeX). Cases Python exclues des deux corpus, comme tortue / calcul /
+robot (jugées avant la garde ; code jamais rendu en LaTeX). `code-reviewer` (Sonnet) : exclusions justes en prod,
+rien de bloquant.
