@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR du lot en cours d'ouverture._
+_Mis à jour le 2026-11-29, après #3357._
 
 - **État** : lot relu, corrigé (erreurs prévues de f521ccf8 indice 3 selon le nombre d'axes ; figures
   des choix de N1 et N3 en `taille: petite`, noms lisibles sur iPhone) et essayé en base locale
-  (6 aperçus sans erreur, virgule de F2 vue). PR « contenu », sans revue.
-- **Prochaine action** : PR mergée → David lance `create-questions --dir scripts/questions/idees-6e-distances-neufs --publier`
+  (6 aperçus sans erreur, virgule de F2 vue). Fichiers du lot mergés sur `main` (#3357).
+- **Prochaine action** : David lance `create-questions --dir scripts/questions/idees-6e-distances-neufs --publier`
   (brouillons N1 à N3), je commite les ids ; puis migrations de rangement et de contenu (`idees-rubrique` § 4).
 - **En attente de David** : `create-questions --publier` des neufs après le merge.
 - **Pièges en cours** : un dessin dans un choix est plafonné à 12rem de haut : `taille: grande` y
   rapetisse les noms (illisibles) ; équilibre de F2 mesuré : « quelconque » 21 % au lieu de 25 % (F2 a),
   29 % au lieu de 33 % (F2 b), gardé ; N3 au point 6-180 (rubrique 6G7) ; priorité des outils 85, 86 non tranchée.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-distances`, `docs/idees-6e-distances`.
+- **Worktree / branche** : aucun ; nouveau worktree sur `origin/main` pour la PR des ids et des migrations.
 
 Page à cocher : https://claude.ai/artifact/999uMVftBBwPc7oxQ1rSrS (Oui / Non / Autrement + note, collection `verdicts`).
 
