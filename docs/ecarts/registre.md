@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V149 · L143 · M60 · C44 · D45 · T38 · E92
+Derniers numéros : V150 · L143 · M60 · C44 · D45 · T38 · E92
 
 ## Écarts
 
@@ -378,3 +378,4 @@ Derniers numéros : V149 · L143 · M60 · C44 · D45 · T38 · E92
 - V147 · bug visible · mathAST solveur · la famille périodique d'un produit n'est pas filtrée par le domaine : `.résoudre √(x − 2) cos x = 0` rend π/2 + kπ (π/2 < 2 n'est pas solution), `ln(x) sin(x) = 0` rend kπ avec k ≤ 0 ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
 - V148 · bug visible · mathAST solveur · des membres d'une famille de solutions tombent sur des pôles : `.résoudre (x − π/2) tan x cos x = 0` rend kπ/2 (tan n'est pas définie en π/2 + kπ), `tan(x − 1) sin(2x − 2) = 0` rend 1 + kπ/2 ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
 - V149 · bug visible · mathAST solveur · une famille privée d'un seul point ne s'écrit pas, la réponse est une liste finie : `.résoudre sin x / x = 0` rend S = {π} (attendu kπ, k ≠ 0), `sin 2x / (√x sin x) = 0` rend {π/2}, `sin 2x / (sin x (x − π/2)) = 0` rend ∅ (attendu π/2 + kπ, k ≠ 0) ; relevé par la revue de #3393 (chantier familles-periodiques), antérieur à la PR, sans cas réel d'élève · preuve : à la main · à faire
+- V150 · bug visible · mathAST · |1/x| = 2 et |x/(x+1)| = x font déborder la pile de solve (RangeError) ; l'Atelier affiche « Je n'ai pas su lire cette expression » au lieu d'un refus honnête ou de la réponse ({−1/2 ; 1/2} pour la première) · preuve : à la main · à faire
