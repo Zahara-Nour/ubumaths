@@ -167,6 +167,7 @@ de contenu appliquée en prod.
 
 | Modèle (id court, titre)                                        | Session                          | Depuis     | Idées laissées par d'autres sessions |
 | --------------------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
+| 59694d66 Construire le symétrique d'une figure                  | `idees-6e-symetrie`              | 2026-11-29 |                                      |
 | 7a56029d Lire un polygone des fréquences cumulées               | `idees-2de-statistiques`         | 2026-11-29 |                                      |
 | 6b2b7055 Comparer deux séries : médiane et EIQ                  | `idees-2de-statistiques`         | 2026-11-29 |                                      |
 | ef92701a Écart type d'une série                                 | `idees-2de-statistiques`         | 2026-11-29 |                                      |
