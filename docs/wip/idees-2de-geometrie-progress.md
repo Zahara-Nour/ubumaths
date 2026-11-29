@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 écrite, en attente de David._
+_Mis à jour le 2026-11-29, phase 0 validée par David (« je te suis »)._
 
-- **État** : relevé des 57 exercices relu dans le code ([`idees-2de-geometrie-releve.md`](idees-2de-geometrie-releve.md), section « Relecture » en tête, qui fait foi) : A 2 ✅ 10 🟡 2 ❌ · B 4 ✅ 12 🟡 2 ❌ · C 3 ✅ 7 🟡 2 ❌ · D 0 ✅ 5 🟡 8 ❌ (dont 5 hors programme)
-- **Prochaine action** : lire les réponses de la page à cocher (`ArtifactData list verdicts`, https://claude.ai/artifact/AgZq3RWxdTgRJcYAeiKWHZ), les compter (27 fiches), les consigner ici, puis réserver les modèles des V dans le tableau de répartition et écrire le lot
-- **Manques nets au programme de 2de** : 4e sommet par coordonnées · quadrilatère en repère (parallélogramme, trapèze, nature : sous 2-493/2-494, sans modèle) · cercle et médiatrice par les distances · parallèle passant par un point · tracer par point + pente ou vecteur directeur · intersection lue sur un graphique
-- **Tranché par la relecture** : f5585668 = exception voulue par David (garde verte) ; la question des automatismes tombe (liste en base → points de collège 4-034, 3-060, 3-061, volumes) ; repère quelconque et perpendiculaire hors programme de 2de
-- **En attente de David** : validation des 27 fiches de la § Phase 0 (N1-N5, V1-V17, O1, R) et réponses à Q1-Q3
-- **Pièges** : exports de prod dans le scratchpad (perdus au `/clear`, à refaire par `scripts/export-question-templates.ts --ids` depuis le dépôt principal)
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-geometrie`, `docs/idees-2de-geometrie`
+- **État** : phase 0 validée, toutes les recommandations suivies (§ « Réponse de David »). 19 modèles publiés réservés dans `idees-ailleurs-repartition.md` (main, 2026-11-29) ; outil 93 (extrémité imposée) noté, pas maintenant.
+- **Prochaine action** : écrire le gros lot d'un coup (skill `idees-rubrique` § 3) :
+  - 7 modèles neufs (N1 à N5 ; Q2 : « Résoudre un système » et « Problème à deux inconnues », sans point) par script `docs/wip/questions/idees-2de-geometrie-<x>.py` → `scripts/questions/idees-2de-geometrie-<x>/` ;
+  - variations des 19 réservés (V1 à V17, plus Q1 : f5585668 gagne le niveau 2 et une variation « x = a ») : export dans `scripts/questions/idees-2de-geometrie-publies/`, ajouts à la fin, `migration-contenu.ts` ;
+  - testSpecs, erreurs prévues (3 par case), coup de pouce par variation ; `question:specs`, sondes, essai en base locale.
+- **En attente de David** : rien
+- **Pièges** : bornes avant d'écrire (`bornes/lycee/2de.md`, collège pour V13 à V17) ; Q1 contredit l'exception du 2026-11-06 de `garde-niveaux-tags` (la retirer pour f5585668) ; niveaux numérotés relevés en prod juste avant la migration
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-geometrie`, `docs/idees-2de-geometrie` (à renommer en branche de code, ou nouveau worktree `feat/…` sur `origin/main` pour la PR du lot)
 
 ## Phase 0 (2026-11-29)
 
@@ -145,6 +146,10 @@ tableau de répartition avant d'écrire), **O** = outil manquant, **R** = rien, 
 - **Q3 — Droites confondues** (2G33-2, 2G34-1, 2G34-7) : un 3e choix « confondues » dans `c23f5a94` ?
   Recommandation : **non**. Le BO dit « parallèles ou sécantes », et des droites confondues sont parallèles. Le
   modèle exclut déjà ce cas au tirage.
+
+### Réponse de David (2026-11-29)
+
+« Je te suis » : toutes les recommandations sont suivies. N1 à N5 : oui. V1 à V17 : oui. O1 : noté (`outils-manquants.md` n° 93), pas maintenant. Q1 : oui (niveau 2 ajouté à f5585668, plus une variation « x = a »). Q2 : oui, deux modèles sans point. Q3 : non. La page à cocher est restée vide.
 
 ## Historique
 
