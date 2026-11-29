@@ -839,12 +839,21 @@ function judgeHypotenuse(
 		(t) => t.kind === 'circle' && near(t.center, v, tolerance(v))
 	);
 	const vertexName = hypotenuse.side[0];
-	const given = ruled
-		? formatLength(ruled.length, ruled.unit)
-		: 'source' in hypotenuse
+	const given =
+		'source' in hypotenuse
 			? hypotenuse.source.join('')
-			: '';
+			: isSquaresLength(hypotenuse)
+				? squaresText(hypotenuse.squares)
+				: formatLength(hypotenuse.length, hypotenuse.unit);
 	const atRightVertex = compassAtRightVertexFeedback(right.vertex, vertexName, nameC, given);
+	/** Un compas piqué en `center` dont le cercle passe par C */
+	const throughFrom = (o: DrawnObject, center: Position, c: Position): o is DrawnCircle => {
+		if (o.kind !== 'cercle') return false;
+		const at = { x: o.cx, y: o.cy };
+		const radius = distance(at, { x: o.x, y: o.y });
+		const close = tolerance(at, c, { x: o.x, y: o.y });
+		return near(at, center, tolerance(center)) && Math.abs(distance(center, c) - radius) <= close;
+	};
 	const verdictOf = (c: Position): { rank: number; feedback: string | null } => {
 		const eps = tolerance(v, w, c);
 		const carriers = lines.filter((t) => distanceToTrait(c, t) <= eps);
@@ -857,23 +866,10 @@ function judgeHypotenuse(
 		if (ruled) {
 			// Les compas piqués en W qui passent par C, et leurs ouvertures sur une règle
 			// posée en W avant eux (revue de #2494)
-			const circles = objects.flatMap((o, i) => {
-				if (o.kind !== 'cercle') return [];
-				const center = { x: o.cx, y: o.cy };
-				const radius = distance(center, { x: o.x, y: o.y });
-				const close = tolerance(center, c, { x: o.x, y: o.y });
-				const through = near(center, w, tolerance(w)) && Math.abs(distance(w, c) - radius) <= close;
-				return through ? [{ i, circle: o }] : [];
-			});
+			const circles = objects.flatMap((o, i) => (throughFrom(o, w, c) ? [{ i, circle: o }] : []));
 			if (circles.length === 0) {
 				// Un compas piqué en V qui passe par C : l'élève a confondu [VC] et [WC]
-				const atV = objects.some((o) => {
-					if (o.kind !== 'cercle') return false;
-					const center = { x: o.cx, y: o.cy };
-					const radius = distance(center, { x: o.x, y: o.y });
-					const close = tolerance(center, c, { x: o.x, y: o.y });
-					return near(center, v, tolerance(v)) && Math.abs(distance(v, c) - radius) <= close;
-				});
+				const atV = objects.some((o) => throughFrom(o, v, c));
 				return { rank: 2, feedback: atV ? atRightVertex : vertexEyeballedFeedback(nameC) };
 			}
 			const mms = circles.flatMap(({ i, circle }) => {

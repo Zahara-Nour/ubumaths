@@ -341,6 +341,20 @@ describe('hypoténuse à reporter : verdict', () => {
 		});
 	});
 
+	it('report de EF (deux points) piqué en A : la longueur nommée par ses deux points', () => {
+		const source = figure(
+			'triangle ABC : CAB = 90 ; BC = EF',
+			[],
+			[...BODY, 'E = point(5, 7)', 'F = point(10, 7)']
+		);
+		const atA = report(A, W[0], W[1]);
+		const [, c] = cross(SQUARE_A, atA);
+		expect(judge(source, [SQUARE_A, atA, segment(A, c), segment(B, c)])).toMatchObject({
+			status: 'incorrect',
+			feedback: 'Ton compas est piqué en A : c’est [BC] qui mesure EF, pique-le en B.'
+		});
+	});
+
 	it('report piqué en A, d’un écartement pris hors de la figure : C placé à l’œil', () => {
 		const atA = report(A, W[0], { x: 8, y: 7 });
 		expect(judge(HYP_W, [SQUARE_A, atA, segment(A, C), segment(B, C)])).toMatchObject({
