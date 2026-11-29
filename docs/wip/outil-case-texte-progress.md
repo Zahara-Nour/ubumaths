@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils case-texte — journal
 date: 2026-11-29
-status: outil 101 codé, revue puis PR
+status: 101 livré (#3440) ; 103 à faire
 ---
 
 # Lot `case-texte` (outils 101, puis 103)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, outil 101 codé._
+_Mis à jour le 2026-11-30, après #3440._
 
-- **État** : 101 codé (`alsoAccepted`), revue Opus faite et corrigée (6 constats), tests verts ; PR à ouvrir.
-- **Prochaine action** : PR du 101 → `pnpm pr:merger` ; puis phase 0 du 103 (erreurs prévues sur une case texte).
+- **État** : 101 livré (#3440, `alsoAccepted`), passé au § 4 « Livré » d'`outils-manquants.md`. Reste le 103.
+- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-case-texte ../ubumaths-wt-outil-case-texte origin/main`), puis phase 0 du 103 (erreurs prévues sur une case texte : « sphère » pour une boule, « pyramide » pour un cône ; refus dans `instance-generator.ts`, « une erreur prévue ne va que… »).
 - **En attente de David** : rien.
-- **Pièges en cours** : `{{if:…}}` utilise `|` : jamais de séparateur `|` dans une réponse ; champ de l'Atelier mis à jour à la sortie (`onchange`), sinon le « ; » final disparaît pendant la frappe.
-- **Worktree / branche** : `../ubumaths-wt-outil-case-texte`, `feat/outil-case-texte`.
+- **Pièges en cours** : `{{if:…}}` utilise `|` ; case texte tapée = `isTypedTextCase` (`assign-blank-indices.ts`) ; comparaison des réponses texte = `normalizeForFuzzy` (`src/lib/utils/text-answer.ts`).
+- **Worktree / branche** : retirés après #3440 (à recréer pour le 103).
 
 ## Lot
 
