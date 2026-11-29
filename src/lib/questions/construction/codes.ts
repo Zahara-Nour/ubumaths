@@ -13,11 +13,17 @@
  *   longueur) et le petit carré de l'angle droit ; chaque fait doit être codé, et aucun
  *   code ne doit être faux. Un code juste que l'énoncé ne demande pas est accepté (Q1).
  *
+ * Outil n° 91 (chantier `outil-codes-angles`, phase 0 validée le 2026-11-29) : les angles de
+ * même mesure (`angle B = angle C`) se codent de petits arcs (1, 2 ou 3 : même nombre = même
+ * mesure), jugés comme les traits. Un coin porte un seul code, le carré ou des arcs ; deux
+ * angles droits dont l'énoncé dit seulement l'égalité se codent d'arcs (Q2).
+ *
  * Ordre des messages : les noms (toutes les lettres, l'ordre, les faits sur le dessin),
  * puis les codes faux, puis les codes qui manquent. Tout-ou-rien.
  *
  * Réponse : `nom(A;x;y)` (une lettre sur un sommet), `trait(x1;y1;x2;y2;n)` (n traits sur
- * le côté de ces deux bouts), `droit(x;y)` (angle droit au sommet), séparés par `|`. Les
+ * le côté de ces deux bouts), `droit(x;y)` (angle droit au sommet), `arc(x;y;n)` (n arcs
+ * au sommet), séparés par `|`. Les
  * coordonnées sont celles des sommets de la figure (l'écran les écrit telles quelles).
  *
  * Pur : les traits de la figure (`FigureShapes.segments`) sont donnés par l'appelant.
@@ -67,7 +73,13 @@ export interface PlacedRightAngle {
 	x: number;
 	y: number;
 }
-export type PlacedCode = PlacedName | PlacedTicks | PlacedRightAngle;
+export interface PlacedArcs {
+	kind: 'arc';
+	x: number;
+	y: number;
+	count: 1 | 2 | 3;
+}
+export type PlacedCode = PlacedName | PlacedTicks | PlacedRightAngle | PlacedArcs;
 
 // ============================================================================
 // Constantes
@@ -90,6 +102,7 @@ const TICKS_REGEX = new RegExp(
 	`^trait\\(${Array.from({ length: 4 }, () => `\\s*(${NUMBER})\\s*`).join(';')};\\s*([123])\\s*\\)$`
 );
 const RIGHT_REGEX = new RegExp(`^droit\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`);
+const ARCS_REGEX = new RegExp(`^arc\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*([123])\\s*\\)$`);
 
 const coordinate = z.number().finite().min(-1e6).max(1e6);
 
@@ -109,6 +122,12 @@ export const codesMissingEqualFeedback = (s: string, t: string) =>
 export const codesMissingEqualAloneFeedback = (s: string) =>
 	`Code [${s}] : il a la même longueur qu’un autre côté.`;
 export const codesMissingRightFeedback = (v: string) => `L’angle en ${v} est droit : code-le.`;
+export const codesUnequalAnglesOnFigureFeedback = (v: string, w: string) =>
+	`Sur la figure, les angles en ${v} et en ${w} n’ont pas la même mesure.`;
+export const codesWrongEqualAnglesFeedback = (v: string, w: string) =>
+	`Les angles en ${v} et en ${w} n’ont pas la même mesure : ne les code pas de la même façon.`;
+export const codesMissingEqualAnglesFeedback = (v: string, w: string) =>
+	`Les angles en ${v} et en ${w} ont la même mesure : code-les de la même façon.`;
 
 /** Erreur de l'AUTEUR, levée sous le nom de la classe du juge par l'appelant */
 export class CodesAuthorError extends Error {}
@@ -180,6 +199,11 @@ export function cornerAngleDeg(
 const isRight = (deg: number | null) =>
 	deg !== null && Math.abs(deg - 90) <= CODES_ANGLE_TOLERANCE_DEG;
 
+/** Deux mesures d'angle « égales » du dessin (même écart que l'angle droit) */
+function sameAngle(u: number | null, v: number | null): boolean {
+	return u !== null && v !== null && Math.abs(u - v) <= CODES_ANGLE_TOLERANCE_DEG;
+}
+
 function sameLength(u: number, v: number): boolean {
 	return Math.abs(u - v) <= CODES_LENGTH_TOLERANCE * Math.max(u, v);
 }
@@ -215,6 +239,13 @@ export function parseCodesAnswer(value: string): PlacedCode[] | null {
 			placed.push({ kind: 'droit', x, y });
 			continue;
 		}
+		const arcs = ARCS_REGEX.exec(part);
+		if (arcs) {
+			const [x, y] = [Number(arcs[1]), Number(arcs[2])];
+			if (!coordinate.safeParse(x).success || !coordinate.safeParse(y).success) return null;
+			placed.push({ kind: 'arc', x, y, count: Number(arcs[3]) as 1 | 2 | 3 });
+			continue;
+		}
 		return null;
 	}
 	return placed;
@@ -225,6 +256,7 @@ export function serializeCodesAnswer(placed: readonly PlacedCode[]): string {
 		.map((p) => {
 			if (p.kind === 'nom') return `nom(${p.letter};${p.x};${p.y})`;
 			if (p.kind === 'trait') return `trait(${p.x1};${p.y1};${p.x2};${p.y2};${p.count})`;
+			if (p.kind === 'arc') return `arc(${p.x};${p.y};${p.count})`;
 			return `droit(${p.x};${p.y})`;
 		})
 		.join('|');
@@ -324,6 +356,26 @@ export function assertCodes(check: CodesCheck, shapes: FigureShapes | undefined)
 			const [s, t] = [group[0], group[differs]].map((side) => side.join(''));
 			throw new CodesAuthorError(
 				`${name} : sur la figure, [${s}] et [${t}] n’ont pas la même longueur`
+			);
+		}
+	}
+	for (const group of check.equalAngles) {
+		const degrees = group.map((vertex) => {
+			const position = at.get(vertex);
+			if (!position) {
+				throw new CodesAuthorError(`${name} : ${vertex} n’est pas un sommet tracé de la figure`);
+			}
+			if (!cornerSidesOf(vertex, sides)) {
+				throw new CodesAuthorError(
+					`${name} : le sommet ${vertex} doit avoir exactement deux côtés tracés`
+				);
+			}
+			return cornerAngleDeg(vertex, position, sides);
+		});
+		const differs = degrees.findIndex((deg) => !sameAngle(deg, degrees[0]));
+		if (differs > 0) {
+			throw new CodesAuthorError(
+				`${name} : sur la figure, les angles en ${group[0]} et en ${group[differs]} n’ont pas la même mesure`
 			);
 		}
 	}
@@ -428,6 +480,17 @@ export function judgeCodes(
 			return { status: 'incorrect', feedback: codesUnequalOnFigureFeedback(s, t) };
 		}
 	}
+	for (const group of check.equalAngles) {
+		const degrees = group.map(angleAtLetter);
+		const differs = degrees.findIndex((deg) => !sameAngle(deg, degrees[0]));
+		if (differs > 0 || degrees[0] === null) {
+			const other = group[differs > 0 ? differs : 1];
+			return {
+				status: 'incorrect',
+				feedback: codesUnequalAnglesOnFigureFeedback(group[0], other)
+			};
+		}
+	}
 	for (const letter of check.rightAngles) {
 		if (!isRight(angleAtLetter(letter))) {
 			return { status: 'incorrect', feedback: codesNotRightOnFigureFeedback(letter) };
@@ -438,6 +501,13 @@ export function judgeCodes(
 	// Les codes de l'élève, lus sur les côtés et les coins
 	const ticksOf = new Map<string, number>();
 	const rightCorners = new Set<string>();
+	const arcsOf = new Map<string, number>();
+	/** Un coin de deux côtés, pas encore codé */
+	const freeCorner = (vertex: string | null): vertex is string =>
+		vertex !== null &&
+		cornerSidesOf(vertex, sides) !== null &&
+		!rightCorners.has(vertex) &&
+		!arcsOf.has(vertex);
 	for (const p of placed) {
 		if (p.kind === 'trait') {
 			const side = sideAt(vertices, sides, p);
@@ -446,12 +516,19 @@ export function judgeCodes(
 			ticksOf.set(sideKey(...side.ends), p.count);
 		} else if (p.kind === 'droit') {
 			const vertex = vertexAt(vertices, p.x, p.y);
-			if (!vertex || !cornerSidesOf(vertex, sides) || rightCorners.has(vertex)) {
-				return { status: 'incorrect' };
-			}
+			// Un coin porte un seul code (carré ou arcs) : sinon réponse forgée
+			if (!freeCorner(vertex)) return { status: 'incorrect' };
 			rightCorners.add(vertex);
+		} else if (p.kind === 'arc') {
+			const vertex = vertexAt(vertices, p.x, p.y);
+			if (!freeCorner(vertex)) return { status: 'incorrect' };
+			arcsOf.set(vertex, p.count);
 		}
 	}
+	const angleOf = (vertex: string) => {
+		const position = at.get(vertex);
+		return position ? cornerAngleDeg(vertex, position, sides) : null;
+	};
 	// Codes faux d'abord : un angle droit qui ne l'est pas, des côtés de même code inégaux
 	for (const vertex of [...rightCorners].sort()) {
 		const position = at.get(vertex);
@@ -474,7 +551,15 @@ export function judgeCodes(
 			};
 		}
 	}
-	// Puis ce qui manque : chaque égalité codée d'un même nombre de traits, chaque angle droit
+	for (const count of [1, 2, 3]) {
+		const same = vertices.filter((v) => arcsOf.get(v.name) === count).map((v) => v.name);
+		const differs = same.findIndex((vertex) => !sameAngle(angleOf(vertex), angleOf(same[0])));
+		if (differs > 0) {
+			const [v, w] = [same[0], same[differs]].map((vertex) => letterOf.get(vertex) ?? vertex);
+			return { status: 'incorrect', feedback: codesWrongEqualAnglesFeedback(v, w) };
+		}
+	}
+	// Puis ce qui manque : chaque égalité codée d'un même nombre de traits (d'arcs), chaque angle droit
 	for (const group of check.equal) {
 		const own = group.map(([p, q]) => sideNamed(p, q)).filter((s): s is CodesSide => s !== null);
 		const counts = own.map((side) => ticksOf.get(sideKey(...side.ends)));
@@ -483,6 +568,18 @@ export function judgeCodes(
 		if (first === undefined || broken > 0) {
 			const [s, t] = [group[0], group[broken > 0 ? broken : 1]].map((side) => side.join(''));
 			return { status: 'incorrect', feedback: codesMissingEqualFeedback(s, t) };
+		}
+	}
+	for (const group of check.equalAngles) {
+		const counts = group.map((letter) => {
+			const vertex = vertexOf.get(letter);
+			return vertex ? arcsOf.get(vertex) : undefined;
+		});
+		const first = counts[0];
+		const broken = counts.findIndex((count) => count === undefined || count !== first);
+		if (first === undefined || broken > 0) {
+			const other = group[broken > 0 ? broken : 1];
+			return { status: 'incorrect', feedback: codesMissingEqualAnglesFeedback(group[0], other) };
 		}
 	}
 	for (const letter of check.rightAngles) {
@@ -496,7 +593,8 @@ export function judgeCodes(
 
 /**
  * La correction, une réponse juste : avec l'outil noms, les noms de l'auteur ; avec l'outil
- * codes, les codes des faits (une égalité = un nombre de traits, dans l'ordre des égalités)
+ * codes, les codes des faits (une égalité = un nombre de traits ou d'arcs, dans l'ordre des
+ * égalités)
  */
 export function codesSolution(check: CodesCheck, shapes: FigureShapes | undefined): PlacedCode[] {
 	const tools = shapes?.tools ?? ['codes'];
@@ -520,6 +618,13 @@ export function codesSolution(check: CodesCheck, shapes: FigureShapes | undefine
 					y2: side.b.y,
 					count
 				});
+		}
+	});
+	check.equalAngles.forEach((group, index) => {
+		const count = (Math.min(index, 2) + 1) as 1 | 2 | 3;
+		for (const vertex of group) {
+			const position = at.get(vertex);
+			if (position) placed.push({ kind: 'arc', x: position.x, y: position.y, count });
 		}
 	});
 	for (const vertex of check.rightAngles) {

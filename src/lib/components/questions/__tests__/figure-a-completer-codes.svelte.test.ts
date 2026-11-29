@@ -5,8 +5,8 @@
  * Chantier `outil-figure-codes`, phase 0 validée par David le 2026-11-29
  * (`docs/wip/outil-figure-codes-progress.md`) : `verifier: codes AB = AC`. Outil Noms : les
  * noms des sommets sont cachés, l'élève touche une lettre puis un sommet. Outil Codes :
- * toucher un côté fait 1, 2, 3 traits puis rien ; toucher un coin pose l'angle droit. À la
- * correction, les noms et les codes attendus.
+ * toucher un côté fait 1, 2, 3 traits puis rien ; toucher un coin pose l'angle droit, puis
+ * 1, 2, 3 arcs (outil n° 91), puis rien. À la correction, les noms et les codes attendus.
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -183,6 +183,37 @@ describe('case « figure » : codes et noms à poser (outil n° 86)', () => {
 		await expect
 			.poll(() => all(container, 'bon-nom').map((t) => t.textContent))
 			.toEqual(['A', 'B', 'C']);
+	});
+
+	it('n° 91 : un coin tourne carré → 1, 2, 3 arcs → rien', async () => {
+		const container = await rendered(block('codes', 'codes angle B = angle C'));
+		const corner = () => all(container, 'coin')[1];
+		click(corner());
+		await expect.poll(() => all(container, 'angle-droit-eleve').length).toBe(1);
+		click(corner());
+		await expect.poll(() => all(container, 'arc-eleve').length).toBe(1);
+		expect(all(container, 'angle-droit-eleve')).toHaveLength(0);
+		expect(corner().getAttribute('aria-label')).toBe('Angle au sommet 2, codé de 1 arc');
+		click(corner());
+		click(corner());
+		await expect.poll(() => all(container, 'arc-eleve').length).toBe(3);
+		click(corner());
+		await expect.poll(() => all(container, 'arc-eleve').length).toBe(0);
+	});
+
+	it('n° 91 : un arc en B et en C → juste ; un arc en B seul → message et correction', async () => {
+		const container = await rendered(block('codes', 'codes angle B = angle C'));
+		const corners = () => all(container, 'coin');
+		click(corners()[1]);
+		click(corners()[1]);
+		await expect.poll(() => all(container, 'arc-eleve').length).toBe(1);
+		button(container, 'Valider').click();
+		await expect
+			.poll(() => container.textContent)
+			.toContain('Les angles en B et en C ont la même mesure : code-les de la même façon.');
+		await expect
+			.poll(() => container.querySelectorAll('[data-testid="bons-codes"] path').length)
+			.toBe(2);
 	});
 
 	it('un sommet nommé touché sans lettre choisie : la lettre s’en va', async () => {

@@ -1035,7 +1035,13 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 								? (check.within ?? [])
 								: // Codes à poser (outil n° 86) : les sommets des faits
 									check.kind === 'codes'
-									? [...new Set([...check.equal.flat(2), ...check.rightAngles])]
+									? [
+											...new Set([
+												...check.equal.flat(2),
+												...check.equalAngles.flat(),
+												...check.rightAngles
+											])
+										]
 									: check.kind === 'segment_par' ||
 										  check.kind === 'demidroite_par' ||
 										  check.kind === 'droite_par'
