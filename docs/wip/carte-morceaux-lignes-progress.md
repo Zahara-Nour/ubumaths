@@ -1,18 +1,18 @@
 ---
 title: Carte d'une fonction par morceaux sur plusieurs lignes
 date: 2026-11-29
-status: PR 2 codée, à pousser
+status: PR 2 ouverte
 ---
 
 # Chantier `carte-morceaux-lignes` — la carte d'une fonction par morceaux, une ligne par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 2 codée, pas encore poussée._
+_Mis à jour le 2026-11-29, PR 2 poussée (captures retirées avec l'accord de David)._
 
 - **État** : PR 2 (« sinon » dans la carte, virgule de l'ensemble) codée, testée, vue à l'écran, revue faite ; commitée sur la branche.
-- **Prochaine action** : retirer les captures d'échec `src/lib/components/atelier/__tests__/__screenshots__/` (accord de David : fichiers non suivis), puis push, PR, `pnpm pr:merger`, et clore le chantier (versement).
-- **En attente de David** : son accord pour retirer ce dossier de captures (il fait planter `lint:fast`, donc le pre-push).
+- **Prochaine action** : PR ouverte → `pnpm pr:merger <n>` ; après le merge, clore le chantier (versement du durable, journal archivé).
+- **En attente de David** : rien.
 - **Pièges en cours** : tests navigateur locaux avec `--browser.headless`. Un test rouge laisse un DOSSIER `__screenshots__/<test>.svelte.test.ts/` que `check-await-render.ts` essaie de lire (EISDIR).
 - **Worktree / branche** : `../ubumaths-wt-carte-morceaux-lignes-sinon`, `fix/carte-sinon-virgule-ensemble`.
 
