@@ -2,21 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3420._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : tout est en prod. 4 brouillons rangés et tagués (6fd368e5 CM2-095, e2a67ab0 CM2-096,
-  9a0f5acb et ee6f2ff8 CM2-088), vérifiés par MCP ; 6 variations des 4 publiés en prod et vues à
-  l'écran (justes).
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`, après le
-  2026-11-29), corriger, `publier-lot.ts --dir scripts/questions/idees-6e-geometrie-base-neufs` en
-  simulation (nouveau worktree), puis David `--publier` ; fin : tableau de répartition, réservations
-  levées, journal versé.
-- **En attente de David** : relecture dans `/dev/modeles?point=CM2-088`, `?point=CM2-095`,
-  `?point=CM2-096` (et les 6 variations des publiés).
-- **Pièges en cours** : texte à trous (N2) jugé sur la position AFFICHÉE (`trous-attendus.ts`) ;
-  noms des points petits sur téléphone = outil n° 37. Modèles réservés : 7685b599, 464b1661,
-  5834743b, 82351474.
-- **Worktree / branche** : aucun (le prochain sur `origin/main`, sujet `idees-6e-geometrie-base`).
+- **État** : rubrique 6G0 publiée. 4 modèles neufs publiés (6fd368e5, e2a67ab0, 9a0f5acb, ee6f2ff8),
+  6 variations de 4 modèles publiés en prod ; réservations levées.
+- **Reste** : outils n° 106 (losange à construire) et 107 (assemblage de solides) dans
+  `docs/wip/outils-manquants.md` ; noms des points sur téléphone = outil n° 37.
 
 Page à cocher : https://claude.ai/artifact/TLLGHdSyT5tZziiiRerwaz (Oui / Non / Autrement + note,
 collection `verdicts`).
@@ -61,3 +52,6 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles).
 
 - 2026-11-29 : #3420 mergée (security-auditor sans finding bloquant). `db:migrate --include-all`
   (refus « inserted before », essai à blanc : seule notre migration) ; rangement vérifié en prod.
+- 2026-11-29 : David valide les 4 brouillons (« je valide les modeles ») et les publie
+  (`publier-lot.ts --publier`) ; publication vérifiée par MCP. Rubrique « publiée », réservations
+  levées, journal et relevé archivés.

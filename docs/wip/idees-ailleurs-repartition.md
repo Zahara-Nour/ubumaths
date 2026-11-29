@@ -116,7 +116,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Aires                              | 6M2   | 17        | publiée (2026-11-27) | `idees-6e-aires`            |
 | Volumes                            | 6M3   | 3         | publiée (2026-11-29) | `idees-6e-volumes`          |
 | Durées                             | 6M4   | 11        | publiée (2026-11-27) | `idees-6e-durees`           |
-| Géométrie de base                  | 6G0   | 10        | prise (2026-11-29)   | `idees-6e-geometrie-base`   |
+| Géométrie de base                  | 6G0   | 10        | publiée (2026-11-29) | `idees-6e-geometrie-base`   |
 | Distances                          | 6G1   | 6         | publiée (2026-11-29) | `idees-6e-distances`        |
 | Cercles et disques                 | 6G2   | 9         | publiée (2026-11-29) | `idees-6e-cercles`          |
 | Médiatrices                        | 6G3   | 5         | publiée (2026-11-29) | `idees-6e-mediatrices`      |
@@ -164,14 +164,10 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                                           | Session                   | Depuis     | Idées laissées par d'autres sessions |
-| ------------------------------------------------------------------ | ------------------------- | ---------- | ------------------------------------ |
-| 7685b599 Droite, segment, demi-droite                              | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
-| 464b1661 Les symboles ⊥, //, ∈, ∉                                  | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
-| 5834743b Les codes : angles et longueurs égaux                     | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
-| 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
-| 78dcb478 Une probabilité est comprise entre 0 et 1                 | `idees-6e-probabilites`   | 2026-11-29 |                                      |
-| 101cd4bd Probabilité simple                                        | `idees-6e-probabilites`   | 2026-11-29 |                                      |
+| Modèle (id court, titre)                           | Session                 | Depuis     | Idées laissées par d'autres sessions |
+| -------------------------------------------------- | ----------------------- | ---------- | ------------------------------------ |
+| 78dcb478 Une probabilité est comprise entre 0 et 1 | `idees-6e-probabilites` | 2026-11-29 |                                      |
+| 101cd4bd Probabilité simple                        | `idees-6e-probabilites` | 2026-11-29 |                                      |
 
 ## Idées en attente
 
