@@ -143,13 +143,18 @@
 	});
 
 	/**
-	 * Une hauteur de 1 à 6, sinon la case est vide ; un caractère refusé est effacé de la
-	 * case (sinon l'élève le verrait alors qu'il compte pour une case vide)
+	 * Une hauteur de 1 à 6 ; case effacée (ou 0) : pas de pile. Un autre caractère est refusé :
+	 * la case reprend la hauteur qu'elle avait (sinon l'élève le verrait alors qu'il ne compte pas)
 	 */
 	function writeHeight(r: number, c: number, input: HTMLInputElement) {
 		if (locked) return;
 		const typed = input.value.trim();
-		const digit = /^[1-6]$/.test(typed) ? Number(typed) : 0;
+		const before = hauteurs[r][c];
+		if (typed !== '' && typed !== '0' && !/^[1-6]$/.test(typed)) {
+			input.value = before > 0 ? String(before) : '';
+			return;
+		}
+		const digit = typed === '' ? 0 : Number(typed);
 		if (digit === 0) input.value = '';
 		const next = hauteurs.map((row) => [...row]);
 		next[r][c] = digit;
@@ -283,7 +288,9 @@
 		<div
 			class="motif-piles grid"
 			role="group"
-			aria-label="Étape {numero} : vue de dessus où écrire le nombre de cubes de chaque pile"
+			aria-label={editable
+				? `Étape ${numero} : vue de dessus où écrire le nombre de cubes de chaque pile`
+				: `Étape ${numero} : vue de dessus, nombre de cubes de chaque pile`}
 			style:grid-template-columns="repeat({cols}, {unit}px)"
 			style:grid-auto-rows="{unit}px"
 		>
@@ -305,6 +312,8 @@
 						<div
 							class="motif-pile motif-pile-lue flex items-center justify-center text-lg"
 							data-motif-pile={h > 0 ? h : undefined}
+							role="img"
+							aria-label="{pileName(r, c)} : {h}"
 						>
 							{h > 0 ? h : ''}
 						</div>

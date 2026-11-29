@@ -11,13 +11,15 @@
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */
 import { describe, it, expect, afterEach } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import Motif from '../Motif.svelte';
 import FillBlanksInput from '#lib/components/question-inputs/FillBlanksInput.svelte';
 import BuildAnswer from '#lib/components/questions/BuildAnswer.svelte';
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
-import type { QuestionTemplate } from '#lib/questions/types.ts';
+import type { InstanceBlank, QuestionTemplate } from '#lib/questions/types.ts';
+import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
 import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { expectedMotifAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 
@@ -263,6 +265,26 @@ describe('motif : dans la question (FillBlanksInput)', () => {
 		cases[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
 		expect(props.values[0]).toBe('100000/000000/000000');
 	});
+	it('cubes : Entrée dans une case remplie met le curseur dans la vue de dessus vide', async () => {
+		const blanks: InstanceBlank[] = [
+			{ type: 'text', expectedAnswer: 'un' },
+			{ type: 'text', construire: 'motif', expectedAnswer: 'cubes : 1 2 3' }
+		];
+		const screen = await render(FillBlanksInput, {
+			target: mainElement(),
+			props: {
+				statement:
+					`Écris un : {{blank:0}}\n\n\`\`\`motif\ncase: 1\n${CUBES}\n\`\`\`` as ResolvedMarkdown,
+				blanks,
+				values: [] as string[],
+				validationResults: []
+			}
+		});
+		const texte = screen.container.querySelector<HTMLInputElement>('input[type="text"]')!;
+		await userEvent.type(texte, 'un');
+		await userEvent.keyboard('{Enter}');
+		await expect.poll(() => document.activeElement).toBe(piles(screen.container)[0]);
+	});
 });
 
 describe('motif : le corrigé (BuildAnswer)', () => {
@@ -340,9 +362,12 @@ describe('motif de cubes : l’écran', () => {
 		await expect
 			.poll(() => screen.container.querySelector('[data-motif-empilement] svg'))
 			.not.toBeNull();
-		// Un caractère refusé est effacé, la case compte vide ; tout vide = case non répondue
-		ecrire(cases[6], 'x');
-		expect(cases[6].value).toBe('');
+		// Un caractère refusé : la case garde sa hauteur
+		ecrire(cases[6], '7');
+		expect(cases[6].value).toBe('2');
+		expect(reponses.at(-1)).toBe('0 0 0 0 0 / 0 2 0 0 0 / 0 0 0 0 0');
+		// Effacée (ou 0) : pas de pile ; tout vide = case non répondue
+		ecrire(cases[6], '');
 		expect(reponses.at(-1)).toBe('');
 	});
 
