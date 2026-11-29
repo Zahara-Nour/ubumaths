@@ -8,10 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, après #3287._
+_Mis à jour le 2026-11-29, après #3287 et sa mise en prod._
 
-- **État** : le bouton « Agrandir » du bloc solide est mergé (#3287, une seule PR) ; pas en prod sans
-  `deploy:prod` demandé par David.
+- **État** : le bouton « Agrandir » du bloc solide est mergé (#3287, une seule PR) et en prod
+  (0.118.0, vérifié dans la branche `production` le 2026-11-29).
 - **Prochaine action** : après l'essai de David, clore le chantier (journal archivé, lien de
   `docs/systeme/ubumark.md` vers l'archive).
 - **En attente de David** : l'essai sur son téléphone (doigt réel, fenêtre ouverte en Safari) ; dire si le

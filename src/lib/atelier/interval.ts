@@ -621,9 +621,15 @@ export function plotRestrictionOf(object: AtelierObject | undefined): CurvePiece
 	return pieces.sort((a, b) => a.from - b.from);
 }
 
-/** L'ensemble à l'écran : `[0 ; +∞[`, signe moins typographique. */
+/**
+ * L'ensemble à l'écran : `[0 ; +∞[`, signe moins typographique, virgule
+ * décimale (`]1,5 ; +∞[` — le moteur écrit `1.5`). Les bornes sont séparées
+ * par « ; » : la virgule ne s'y confond pas.
+ */
 export function intervalText(domain: Domain): string {
-	return formatInterval(domain).replace(/-/g, '−');
+	return formatInterval(domain)
+		.replace(/-/g, '−')
+		.replace(/(\d)\.(\d)/g, '$1,$2');
 }
 
 /** L'ensemble d'une fonction à l'écran, ou `null`. */
