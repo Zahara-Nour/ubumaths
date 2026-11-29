@@ -270,6 +270,8 @@ const CARD_WORDS = ['pour', 'sur', 'ou', 'et'] as const;
  * comme dans la console (`definitionWord`) : `f(x) = e t` reste e·t.
  */
 export function cardWordAtCaret(before: string): { latex: string; atoms: number } | null {
+	const sinon = sinonAtCaret(before);
+	if (sinon !== null) return sinon;
 	// Les lettres d'une commande (`\infty`) ne sont pas un mot
 	const run = new RegExp(`(?<![\\\\${LETTER}])[${LETTER}]+$`).exec(before)?.[0];
 	if (run === undefined) return null;
@@ -278,6 +280,18 @@ export function cardWordAtCaret(before: string): { latex: string; atoms: number 
 	// L'espace tapée juste avant (`x\,pour`, `mathModeSpace`) : le mot a déjà ses blancs
 	const spaced = run === word && before.slice(0, -word.length).endsWith('\\,');
 	return { latex: String.raw`\text{ ${word} }`, atoms: word.length + (spaced ? 1 : 0) };
+}
+
+/**
+ * « sinon » dans la carte : MathLive a fait de « sin » le sinus (`\sin on`,
+ * trois atomes : `\sin`, o, n). Le mot seulement après un « pour » — le
+ * dernier morceau d'une écriture par morceaux ; `f(x) = 2x sinon` seule reste
+ * un sinus.
+ */
+function sinonAtCaret(before: string): { latex: string; atoms: number } | null {
+	const found = /(\\,)?\\sin\s*o\s*n$/.exec(before);
+	if (found === null || !/\\text\{\s*pour\s*\}/.test(before)) return null;
+	return { latex: String.raw`\text{ sinon }`, atoms: 3 + (found[1] === undefined ? 0 : 1) };
 }
 
 /**

@@ -1,19 +1,19 @@
 ---
 title: Carte d'une fonction par morceaux sur plusieurs lignes
 date: 2026-11-29
-status: PR 2 — phase 0 écrite, en attente de validation
+status: PR 2 codée, à pousser
 ---
 
 # Chantier `carte-morceaux-lignes` — la carte d'une fonction par morceaux, une ligne par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 de la PR 2 écrite._
+_Mis à jour le 2026-11-29, PR 2 codée, pas encore poussée._
 
-- **État** : #3351 mergée. Phase 0 de (1) « sinon » dans la carte et (2) virgule dans le libellé d'ensemble écrite ci-dessous (§ PR 2). Rien codé.
-- **Prochaine action** : la validation de David, puis tests rouges → code → vu à l'écran → PR, et clore le chantier.
-- **En attente de David** : validation de la phase 0 de la PR 2 et réponse à sa question Q1.
-- **Pièges en cours** : tests navigateur locaux avec `--browser.headless` (sans, Chromium plante sur le Mac mini). MathLive fait de « sin » la commande `\sin` dès la 3e lettre : « sinon » arrive en `\sin on`.
+- **État** : PR 2 (« sinon » dans la carte, virgule de l'ensemble) codée, testée, vue à l'écran, revue faite ; commitée sur la branche.
+- **Prochaine action** : retirer les captures d'échec `src/lib/components/atelier/__tests__/__screenshots__/` (accord de David : fichiers non suivis), puis push, PR, `pnpm pr:merger`, et clore le chantier (versement).
+- **En attente de David** : son accord pour retirer ce dossier de captures (il fait planter `lint:fast`, donc le pre-push).
+- **Pièges en cours** : tests navigateur locaux avec `--browser.headless`. Un test rouge laisse un DOSSIER `__screenshots__/<test>.svelte.test.ts/` que `check-await-render.ts` essaie de lire (EISDIR).
 - **Worktree / branche** : `../ubumaths-wt-carte-morceaux-lignes-sinon`, `fix/carte-sinon-virgule-ensemble`.
 
 ## Demande
@@ -143,3 +143,14 @@ Aujourd'hui `f(x) = 2x pour x > 1,5` affiche l'ensemble `]1.5 ; +∞[`, dans la 
 **Q1 (David)** : le champ « ensemble » de la carte, quand on l'ouvre pour le modifier, montre-t-il aussi
 `]1,5 ; +∞[` (virgule), ou je le laisse tel qu'il est aujourd'hui ? Je propose de le laisser : seule
 l'étiquette affichée change dans cette PR, le champ est relu par un autre chemin.
+
+### Avancement
+
+- Phase 0 : « go » de David (2026-11-29) ; Q1 sans réponse → le choix qui ne change rien : le champ « ensemble » reste tel quel.
+- [x] tests rouges : `carte-mot-sinon.svelte.test.ts` (4 rouges sans le correctif), `ensemble-virgule-decimale.test.ts` (4 rouges sans), propriétés (`properties.test.ts`, borne décimale en LaTeX)
+- [x] `withSinonWord` (`piecewise.ts`), appliqué au `flush` de la carte : `\sin on` en FIN d'écriture par morceaux → `\text{ sinon}`. `sinonAtCaret` (`natural-input.ts`) : le mot à l'espace, après un « pour ».
+- [x] `intervalText` : virgule décimale ; `setLatex` (`properties.ts`) la protège en `{,}` (revue)
+- [x] vu dans Chrome par le lien du tailnet : « sinon » en mot dès l'espace, lignes au repos `x pour x < 0` / `2x sinon`, courbe juste, 0 erreur de console ; console `g(x) = 2x sur ]1,5 ; +∞[`
+- [x] serveur atelier 7 930 verts ; navigateur atelier 703 verts + 1 instable sous charge (`CurveSettings`, 15/15 seul)
+- Mesuré : `f(x) = 2x sinon` seule était déjà acceptée (2x·sin(o·n)) : elle le reste.
+- Revue `code-reviewer` (Sonnet) : `setLatex` → corrigé ; « pour » cherché dans toute la ligne par `sinonAtCaret` → laissé (la lecture revérifie).

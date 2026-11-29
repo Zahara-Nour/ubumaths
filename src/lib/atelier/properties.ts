@@ -41,15 +41,19 @@ function wordRow(label: string, text: string): PropertyRow {
 
 /** Un ensemble écrit par `intervalText` (`ℝ \ {0}`, `[0 ; +∞[`), en LaTeX. */
 function setLatex(text: string): string {
-	return text
-		.replace(/\\/g, '\\setminus ')
-		.replace(/\{/g, '\\{')
-		.replace(/\}/g, '\\}')
-		.replace(/ℝ/g, '\\mathbb{R}')
-		.replace(/∪/g, '\\cup ')
-		.replace(/∞/g, '\\infty ')
-		.replace(/−/g, '-')
-		.replace(/;/g, '\\,;\\,');
+	return (
+		text
+			.replace(/\\/g, '\\setminus ')
+			.replace(/\{/g, '\\{')
+			.replace(/\}/g, '\\}')
+			.replace(/ℝ/g, '\\mathbb{R}')
+			.replace(/∪/g, '\\cup ')
+			.replace(/∞/g, '\\infty ')
+			.replace(/−/g, '-')
+			// La virgule décimale d'`intervalText` (`1,5`) : nue, le LaTeX l'espacerait (« 1, 5 »)
+			.replace(/(\d),(\d)/g, '$1{,}$2')
+			.replace(/;/g, '\\,;\\,')
+	);
 }
 
 /**

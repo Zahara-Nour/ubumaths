@@ -58,10 +58,7 @@ describe('la virgule entre deux chiffres est décimale, comme dans la console', 
 
 	it('condition d’une fonction : x pour x > 1,5', async () => {
 		const { atelier, card } = await typeInCard('function', 'g', 'x pour x>1,5');
-		// (le libellé écrit `]1.5 ; +∞[`, depuis la console aussi : défaut d'affichage à part)
-		await vi.waitFor(() =>
-			expect(intervalLabelOf(atelier.get('g')!)).toMatch(/^\]1[.,]5 ; \+∞\[$/)
-		);
+		await vi.waitFor(() => expect(intervalLabelOf(atelier.get('g')!)).toBe(']1,5 ; +∞['));
 		expect(card.querySelector('[role="alert"]')).toBeNull();
 	});
 
