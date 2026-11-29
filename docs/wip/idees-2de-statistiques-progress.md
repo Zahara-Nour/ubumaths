@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit (avant la PR des fichiers)._
+_Mis à jour le 2026-11-29, après #3368._
 
-- **État** : phase 0 validée en bloc par David (« je valide tout »). Lot écrit : 8 variations sur 7 publiés
-  (`scripts/questions/idees-2de-statistiques-publies/`, script `docs/wip/questions/idees-2de-statistiques-publies.py`)
-  et N1 neuf (`…-neufs/`, script `…-neufs.py`). `create-questions` en simulation vert, `sonde-courbes` 0 problème,
-  rendu vu dans `/dev/modeles` (copies « (essai local) » en base locale). 7 modèles réservés et outil n° 88 sur `main`.
-- **Prochaine action** : PR des fichiers (revue : aucune, contenu) → merge → David lance `create-questions
---publier` sur `…-neufs` → commiter l'id → migrations de rangement (N1 sans point) et de contenu (7 publiés),
-  `security-auditor`, `db:migrate`.
-- **En attente de David** : rien avant le merge.
-- **Pièges en cours** : messages d'erreurs prévues écrits sous leur forme réécrite (`$360 °$`, pas de `- (…)`) ;
-  variable `e` interdite (Euler).
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-statistiques`, `docs/idees-2de-statistiques` ; serveur de dev 5176.
+- **État** : lot mergé (#3368) : 8 variations sur 7 publiés dans `scripts/questions/idees-2de-statistiques-publies/`,
+  N1 neuf dans `…-neufs/`. Rien en prod encore.
+- **Prochaine action** : quand David a créé le brouillon N1 en prod, nouveau worktree sur `origin/main` (sujet
+  inchangé), commiter l'id écrit dans `n1-vocabulaire-statistique.json`, générer les migrations
+  (`migration-rangement.ts --dir …-neufs`, N1 sans point ; `migration-contenu.ts --dir …-publies`), fixtures,
+  `security-auditor`, PR, puis `db:migrate` (4 conditions ; `migration list --linked` d'abord).
+- **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-statistiques-neufs --publier`
+  depuis le dépôt principal à jour (brouillon N1 en prod).
+- **Pièges en cours** : messages d'erreurs prévues sous leur forme réécrite (`$360 °$`) ; variable `e` interdite.
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 Page à cocher : https://claude.ai/artifact/QbtQFRcsvbZeNKZ9coZzvC (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -57,3 +56,4 @@ personne ne gagne d'accès (variations ajoutées, un modèle rangé).
 - N1 « Vocabulaire statistique : population, caractère » : 3 variations, 6 enquêtes, 19 specs ; rangé sans point,
   « Statistiques > Représenter des données > effectifs et fréquences », niveau 7.
 - Relu à l'écran (`/dev/modeles`, WebKit) : deux défauts corrigés (« le étain » en F6 ; notes jusqu'à 21 en F3).
+- #3368 mergée (CI verte), worktree retiré.
