@@ -63,6 +63,7 @@ import {
 	reducedExponents
 } from '../core/integral-parameters';
 import { PARAMETER_DEPENDS } from './solve.command';
+import { getVariables, substitute } from '../../eval/substitute';
 
 /**
  * Le refus d'une intégrale que le moteur ne sait pas calculer, en français :
@@ -137,13 +138,43 @@ function withConditionsText(output: string, conditions: string): string {
 	return lines.join('\n');
 }
 
+/** Un angle en degrés : `90 °`, `x °`. */
+function isDegreeUnit(node: MathNode): boolean {
+	return isUnit(node) && formatUnit(node.unit, 'original') === '°';
+}
+
 /** Une borne tapée en degrés (`90°`), en nombre de radians ; toute autre telle quelle. */
 function boundInRadians(bound: MathNode): MathNode {
-	const degrees = findNodes(
-		bound,
-		(node) => isUnit(node) && formatUnit(node.unit, 'original') === '°'
-	);
+	const degrees = findNodes(bound, isDegreeUnit);
 	return degrees.length === 0 ? bound : (degreeBoundInRadians(bound) ?? bound);
+}
+
+/** Les écritures du signe degré dans une borne lue : `90[°]`, `90\unit{°}`, `90°`. */
+const DEGREE_IN_BOUND = /\s*(?:\[°\]|\\unit\s*\{°\}|°)/g;
+
+/**
+ * Le refus d'une variable comptée en degrés ET d'une borne en degrés :
+ * `sin(x°) de 0 à 90°` lisait 90° comme π/2, un nombre de degrés de x (≈ 0,02,
+ * faux). `null` si la variable n'est pas en degrés ou si aucune borne ne l'est —
+ * `sin(x°) de 0 à 90` (180/π) et `cos(x) de 0 à 90°` (1) répondent.
+ */
+function degreesCountedTwice(
+	integrand: MathNode,
+	variable: string,
+	typedBounds: { readonly lower: string; readonly upper: string },
+	bounds: readonly MathNode[]
+): string | null {
+	const variableInDegrees = findNodes(
+		integrand,
+		(node) => isUnit(node) && isDegreeUnit(node) && getVariables(node.expression).has(variable)
+	);
+	if (variableInDegrees.length === 0) return null;
+	const inDegrees = bounds.filter((bound) => findNodes(bound, isDegreeUnit).length > 0);
+	if (inDegrees.length === 0) return null;
+	const lower = typedBounds.lower.replace(DEGREE_IN_BOUND, '').trim();
+	const upper = typedBounds.upper.replace(DEGREE_IN_BOUND, '').trim();
+	const which = inDegrees.length === 1 ? 'la borne' : 'les bornes';
+	return `${variable} est déjà compté en degrés : écris ${which} sans °, de ${lower} à ${upper}.`;
 }
 
 /** Ajouter l'indication de variable (`otherVariableHint`) à la fin de la sortie. */
@@ -266,10 +297,17 @@ export class IntegrateCommand extends BaseCommand {
 		// calculée (`cos(60°)x` → `½x`), un angle quelconque est calculé en radians
 		// et réécrit comme tapé dans la réponse (`cos(20°)`), une variable en degrés
 		// (`cos(x°)`) devient `cos(πx/180)`
-		const typed = parseResult.ast;
+		// Une lettre posée (`.let a = 2`) vaut sa valeur, dans l'intégrande et les
+		// bornes, comme pour `.solve` (PR 2c) : `1/x de 1 à a` avec a = −1 répondait
+		// ln|a| là où l'intégrale diverge (revue de la PR `.intégrer`)
+		const values = Object.fromEntries(
+			[...(ctx.evalState?.bindings ?? [])].filter(([name]) => name !== variable)
+		);
+		const given = (node: MathNode): MathNode => substitute(node, values);
+		const typed = given(parseResult.ast);
 		const read = remarkableValuesInTrigonometry(typed);
 		const integrand = radiansInTrigonometry(read);
-		const posed = [...(ctx.evalState?.bindings.keys() ?? [])];
+		const posed = Object.keys(values);
 		const writing = {
 			integrand: typed,
 			variable,
@@ -289,13 +327,25 @@ export class IntegrateCommand extends BaseCommand {
 
 			if (bounds) {
 				// Definite integral - create MathNode bounds
-				const typedLower = this.boundNode(bounds.lower, parserOptions);
-				const typedUpper = this.boundNode(bounds.upper, parserOptions);
-				if (typedLower === null || typedUpper === null) {
+				const readLower = this.boundNode(bounds.lower, parserOptions);
+				const readUpper = this.boundNode(bounds.upper, parserOptions);
+				if (readLower === null || readUpper === null) {
 					return {
 						success: false,
 						output: '',
 						error: { code: 'PARSE_ERROR', message: "Bornes d'intégration illisibles" }
+					};
+				}
+				const typedLower = given(readLower);
+				const typedUpper = given(readUpper);
+				// `sin(x°) de 0 à 90°` : x compte déjà des degrés, la borne en degrés
+				// le compterait deux fois (π/2 « degrés ») — refus (revue de la PR)
+				const twice = degreesCountedTwice(typed, variable, bounds, [typedLower, typedUpper]);
+				if (twice !== null) {
+					return {
+						success: false,
+						output: '',
+						error: { code: 'COMMAND_SYNTAX', message: twice }
 					};
 				}
 				// `de 0 à 90°` : 90° est π/2 (une borne sans degrés reste telle quelle)

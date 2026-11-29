@@ -347,3 +347,87 @@ describe('un angle gardé en degrés : les étapes l’écrivent comme la répon
 		expect(flat(last?.expressionLatex)).toContain(lastWritten);
 	});
 });
+
+// =============================================================================
+// Valeurs attendues, écrites en dur (revue de la PR) : la garde ci-dessus compare
+// l'Atelier au registre, celle-ci compare les deux à la réponse voulue
+// =============================================================================
+
+/** Un refus attendu : son message. */
+interface Refusal {
+	readonly refus: string;
+}
+
+const DEPENDS_ON_A = "Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier.";
+
+/** Ligne tapée → réponse affichée (LaTeX de l'écran, espaces ignorés) ou refus. */
+const EXPECTED: readonly (readonly [string, string | Refusal])[] = [
+	// Les 8 comportements du corpus (integrer-11 à 17, taylor-07)
+	['.intégrer 0,5x de 0 à 1', '0{,}25'],
+	['.intégrer e^(a x) de 0 à 1', '\\dfrac{\\exponentialE^a - 1}{a} \\quad (a \\neq 0)'],
+	['.intégrer 1/x de 1 à a', { refus: DEPENDS_ON_A }],
+	['.intégrer cos(60°)*x', '\\dfrac{1}{4} x^2 + C'],
+	['.intégrer cos(20°)*x', '\\dfrac{1}{2} x^2 \\cos\\left( 20{}^{\\circ} \\right) + C'],
+	['.intégrer cos(x) de 0 à 90°', '1'],
+	['.intégrer cos(x°)', '\\dfrac{180 \\sin\\left( \\dfrac{1}{180} \\pi x \\right)}{\\pi} + C'],
+	['.taylor cos(60°)*x 2', '\\dfrac{1}{2} x'],
+	// Variable comptée en degrés ET borne en degrés : refus (revue de la PR)
+	[
+		'.intégrer sin(x°) de 0 à 90°',
+		{ refus: 'x est déjà compté en degrés : écris la borne sans °, de 0 à 90.' }
+	],
+	[
+		'.intégrer cos(x°) de 0 à 90°',
+		{ refus: 'x est déjà compté en degrés : écris la borne sans °, de 0 à 90.' }
+	],
+	[
+		'.intégrer cos(t°) de 0 à 90° pour t',
+		{ refus: 't est déjà compté en degrés : écris la borne sans °, de 0 à 90.' }
+	],
+	// … ses deux voisines répondent
+	['.intégrer sin(x°) de 0 à 90', '\\dfrac{180}{\\pi}'],
+	['.intégrer cos(x) de 0 à 90°', '1']
+];
+
+/** La réponse du registre (par sa porte) ou de l'Atelier, réduite à ce qui se compare. */
+function outcome(result: { latex?: string } | Refusal): string {
+	return 'refus' in result ? `refus : ${result.refus}` : flat(result.latex);
+}
+
+function expectedOutcome(expected: string | Refusal): string {
+	return typeof expected === 'string' ? flat(expected) : `refus : ${expected.refus}`;
+}
+
+describe('valeurs attendues : registre et Atelier', () => {
+	it.each(EXPECTED)('%s', (typed, expected) => {
+		const registre = new WebReplEngine().executeTyped(resolveCommand(typed));
+		const fromRegistre: { latex?: string } | Refusal = registre.success
+			? { latex: asShown(registre.answer ?? '') }
+			: { refus: registre.error?.message ?? '' };
+		expect(outcome(fromRegistre), 'registre').toBe(expectedOutcome(expected));
+
+		const shown = runInput({ atelier: new Atelier(), engine: new WebReplEngine() }, typed);
+		const fromAtelier: { latex?: string } | Refusal =
+			shown.kind === 'commande'
+				? { latex: shown.latex }
+				: { refus: shown.kind === 'refus' ? shown.message : shown.kind };
+		expect(outcome(fromAtelier), 'Atelier').toBe(expectedOutcome(expected));
+	});
+});
+
+describe('valeurs attendues : Atelier rempli', () => {
+	it.each([
+		[['f(x) = a x^2'], '.intégrer f de 0 à 1', '\\dfrac{a}{3}'],
+		[['a = 2'], '.intégrer 1/x de 1 à a', '\\ln\\left( 2 \\right)'],
+		[['f(x) = 1/x'], '.intégrer f de 1 à a', { refus: DEPENDS_ON_A }]
+	] as const)('%s puis %s', (definitions, typed, expected) => {
+		const session = { atelier: new Atelier(), engine: new WebReplEngine() };
+		for (const definition of definitions) runInput(session, definition);
+		const shown = runInput(session, typed);
+		const got: { latex?: string } | Refusal =
+			shown.kind === 'commande'
+				? { latex: shown.latex }
+				: { refus: shown.kind === 'refus' ? shown.message : shown.kind };
+		expect(outcome(got)).toBe(expectedOutcome(expected));
+	});
+});
