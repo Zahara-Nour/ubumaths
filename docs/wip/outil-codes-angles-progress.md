@@ -1,20 +1,20 @@
 ---
 title: Lot codes-angles — angles égaux (n° 91) et angle droit à un sommet de trois côtés (n° 92)
 date: 2026-11-29
-status: phase 0 de l'outil 91 écrite, en attente de David
+status: outil 91 codé, PR à ouvrir
 ---
 
 # Lot `codes-angles`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, ouverture du lot._
+_Mis à jour le 2026-11-29, outil 91 codé, avant la PR._
 
-- **État** : phase 0 de l'outil 91 écrite (ci-dessous), rien codé. · **Prochaine action** : coder
-  le 91 dès la réponse de David, puis phase 0 du 92. · **En attente de David** : Q1 à Q4 du 91. ·
-  **Pièges en cours** : un seul lot à la fois sur `codes.ts` ; vue à part
-  `FigureCodesView.svelte`. · **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`,
-  `feat/outil-codes-angles`.
+- **État** : outil 91 codé et commité (aadda3ae5a), tests verts, `check:incremental` 0, cliquet tenu,
+  rendu vu (captures). · **Prochaine action** : revue `code-reviewer` (Opus) du commit aadda3ae5a —
+  lancée avant un `/clear`, rapport non lu : la relancer — puis PR du 91, merge, phase 0 du 92. · **En attente de David** : rien. · **Pièges en
+  cours** : un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs). ·
+  **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`, `feat/outil-codes-angles`.
 
 ## Outil n° 91 — phase 0 (2026-11-29)
 
@@ -86,3 +86,13 @@ polygone(A, B, C)
 - 2026-11-29 : lot réservé (5b3981110b) ; worktree ouvert par `pnpm outils lancer`. Code lu :
   `construction/codes.ts` (juge, garde de l'auteur, correction), geste des coins dans
   `FigureCodesView.svelte`. Phase 0 du 91 écrite.
+- 2026-11-29 : David : « je te suis » (Q1 carré → 1, 2, 3 arcs → rien ; Q2 angles droits égaux codés
+  d'arcs acceptés ; Q3 nom à trois lettres laissé au 92 ; Q4 arcs comme `arc`, `arcs2`, `arcs3`).
+- 2026-11-29 : outil 91 codé. Ajout : `equalAngles` dans `CodesCheck` ; `angle B = angle C` lu par
+  `readCodes` (refus : angle seul, angle dans deux égalités ou aussi en `angle droit`, plus de trois
+  égalités) ; réponse `arc(x;y;n)` ; garde d'auteur (coin de deux côtés, égalité vraie à 1,5°) ;
+  jugement comme les traits ; correction 1, 2, 3 arcs. Écran : coin qui tourne, arcs de 14 px (11
+  trop petits aux coins aigus) et cible du coin éloignée à 28 px pour ne pas les couvrir. Rendu vu
+  dans le navigateur des tests (losange, arcs posés puis correction). Reste vu : les noms des points
+  de la figure (B en bas) touchent les arcs, comme ils touchaient déjà le carré (placement des
+  étiquettes du langage des figures, hors de ce lot).
