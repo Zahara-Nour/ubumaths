@@ -209,3 +209,68 @@ describe('V124 — la solution du cas où une lettre sortie de la racine est nul
 		);
 	});
 });
+
+describe('V94 — Δ = −k·(lettres) : le signe moins reste sous la racine', () => {
+	it('x² + a = 0 : ±√(−a) si a ⩽ 0', () => {
+		expect(latexOf(run('.résoudre x^2+a=0'))).toBe(
+			'S = \\left\\{ \\sqrt{-a} \\,;\\, -\\sqrt{-a} \\right\\} \\quad \\text{si } a \\leqslant 0'
+		);
+	});
+
+	it('x² + 9a = 0 : ±3√(−a) si a ⩽ 0', () => {
+		expect(latexOf(run('.résoudre x^2+9a=0'))).toBe(
+			'S = \\left\\{ 3 \\sqrt{-a} \\,;\\, -3 \\sqrt{-a} \\right\\} \\quad \\text{si } a \\leqslant 0'
+		);
+	});
+});
+
+describe('V95 — Δ = −k·(carrés) : seule la racine double quand la lettre est nulle', () => {
+	it('x³ + a²x = 0 : S = {0}, sans condition', () => {
+		expect(latexOf(run('.résoudre x^3+a^2x=0'))).toBe('S = \\left\\{ 0 \\right\\}');
+	});
+
+	it('x² + 4a² = 0 : 0 si a = 0, et rien d’autre', () => {
+		const result = solveByApi('x^2+4a^2=0');
+
+		expect(result.solutions).toHaveLength(1);
+		expect(toLatex(result.solutions[0].value)).toBe('0');
+		expect(result.solutions[0].condition && toLatex(result.solutions[0].condition)).toBe('a = 0');
+	});
+});
+
+describe('V93 — une lettre grecque se réduit comme une lettre latine', () => {
+	it('x² − 4α = 0 : ±2√α si α ⩾ 0', () => {
+		expect(latexOf(run('.résoudre x^2-4\\alpha=0'))).toBe(
+			'S = \\left\\{ 2 \\sqrt{\\alpha} \\,;\\, -2 \\sqrt{\\alpha} \\right\\} \\quad \\text{si } \\alpha \\geqslant 0'
+		);
+	});
+});
+
+describe('L71 — un coefficient de x² littéral est non nul', () => {
+	it('3ax² − 1 = 0 : chaque racine porte a > 0', () => {
+		const conditions = solveByApi('3ax^2-1=0').solutions.map((solution) =>
+			solution.condition ? toLatex(solution.condition) : ''
+		);
+
+		expect(conditions).toEqual(['a > 0', 'a > 0']);
+	});
+});
+
+describe('V96 — un paramètre a, b ou c ne se confond pas avec les coefficients', () => {
+	/** La sortie texte d'une réponse de l'Atelier. */
+	function outputOf(result: CalcResult): string {
+		return 'output' in result && result.output ? result.output : '';
+	}
+
+	it('x² − 3ab = 0 : coefficients nommés par leur rôle, Δ avec leurs valeurs', () => {
+		const output = outputOf(run('.résoudre x^2-3ab=0'));
+
+		expect(output).toContain('coefficient de x^2 : 1, coefficient de x : 0, terme constant : -3ab');
+		expect(output).toContain('Delta = (0)^2 - 4*1*(-3ab) = 12ab');
+		expect(output).not.toContain('a = 1');
+	});
+
+	it('x² − 3k = 0 : sans collision, le texte reste « a = 1, b = 0, c = -3k »', () => {
+		expect(outputOf(run('.résoudre x^2-3k=0'))).toContain('a = 1, b = 0, c = -3k');
+	});
+});

@@ -61,7 +61,7 @@ import {
 	isVariable
 } from '../../guards';
 import type { MathNode, RelationNode } from '../../types';
-import { preprocess } from '../../normal';
+import { canonicalForm, preprocess } from '../../normal';
 import { number, opposite, add, subtract } from '../../factory';
 import { findZerosWithStatus } from '../../sign/helpers/zeros';
 import { closedEndpoint, interval, intervalSet, openEndpoint } from '../../domain/factory';
@@ -742,6 +742,34 @@ function extractQuadraticCoeff(term: MathNode, variable: string, degree: number)
 }
 
 /**
+ * Les deux premières étapes du second degré quand un paramètre s'appelle a, b
+ * ou c (V96) : coefficients nommés par leur rôle, Δ calculé avec leurs
+ * valeurs. Le signe de Δ dépend alors du paramètre : on s'arrête à Δ, comme
+ * pour tout Δ littéral.
+ */
+function quadraticStepsWithoutLetterNames(
+	standardExpr: MathNode,
+	variable: string,
+	{ a, b, c }: { a: string; b: string; c: string }
+): PedagogicalStep[] {
+	const formula = `(${b})^2 - 4*${a}*(${c})`;
+	const parsed = parse(formula).ast;
+	const value = parsed ? toCustom(canonicalForm(parsed)) : null;
+	return [
+		{
+			description: 'On identifie les coefficients',
+			transformation: `${toCustom(standardExpr)} = 0`,
+			result: `coefficient de ${variable}^2 : ${a}, coefficient de ${variable} : ${b}, terme constant : ${c}`
+		},
+		{
+			description: 'On calcule le discriminant',
+			transformation: `Delta = ${formula}`,
+			result: value === null ? `Delta = ${formula}` : `Delta = ${formula} = ${value}`
+		}
+	];
+}
+
+/**
  * Generate pedagogical steps for a quadratic equation.
  * Shows: identify coefficients, compute discriminant, interpret, apply formula.
  */
@@ -763,6 +791,15 @@ function generateQuadraticPedagogicalSteps(
 	if (!coeffs) return steps;
 
 	const { a, b, c } = coeffs;
+
+	// V96 : un paramètre qui s'appelle a, b ou c (x² − ab = 0) se confondrait
+	// avec les coefficients (« a = 1, b = 0, c = -ab ») : on les nomme alors par
+	// leur rôle, et Δ s'écrit avec leurs valeurs, jamais avec les lettres.
+	const parameters = getVariables(standardExpr);
+	parameters.delete(variable);
+	if (['a', 'b', 'c'].some((letter) => parameters.has(letter))) {
+		return quadraticStepsWithoutLetterNames(standardExpr, variable, { a, b, c });
+	}
 
 	// Step 1: Identify coefficients
 	steps.push({

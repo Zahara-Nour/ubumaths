@@ -15,7 +15,7 @@
  */
 
 import { reservedVariableRefusal } from '../../common/reserved-letters';
-import type { MathNode, RelationNode } from '../../types';
+import type { FunctionNode, MathNode, RelationNode } from '../../types';
 import type { Domain, PeriodicExclusion } from '../../domain/types';
 import { computeNumericValueOrInfinity } from '../../eval/numeric-value';
 import type { SignAnalysisResult, SignedInterval } from '../../sign/types';
@@ -27,10 +27,12 @@ import {
 	type SolveInequalityResult,
 	type InequalityStatus
 } from './types';
-import { isRelation } from '../../guards';
+import { isFunction, isRelation } from '../../guards';
 import { analyzeSign } from '../../sign';
 import { detectVariable } from '../classify';
-import { subtract } from '../../factory';
+import { number, opposite, relation as relationNode, subtract } from '../../factory';
+import { findNodes, replaceNode } from '../../transforms';
+import { nodesEqual } from '../../normal/hash';
 import { canonicalForm } from '../../normal';
 import { getVariables } from '../../eval/substitute';
 import { isEmpty as isDomainEmpty, union, difference, intersect } from '../../domain/algebra';
@@ -117,6 +119,12 @@ export function solveInequality(
 	// si aucun pôle ne tombe dans le domaine imposé (\tan x ≥ 0 sur [-1 ; 1]), ou
 	// si le domaine imposé est BORNÉ : `intersect` y énumère alors les pôles
 	// (\tan x > 0 sur [0 ; π] → ]0 ; π/2[, complet)
+	// Valeur absolue d'une expression en x (|x| > x) : le signe de |x| − x ne se
+	// lit pas sur ses zéros (|x| = x vaut pour tout x ⩾ 0), le résultat était
+	// partiel et vide (V40). On découpe : |u| vaut u où u ⩾ 0, −u où u < 0.
+	const split = solveSplittingAbsoluteValue(relation, inequalityOp, variable, domain, options);
+	if (split !== null) return split;
+
 	const periodicDomain =
 		definition.domain.kind === 'condition_domain' ||
 		(definition.domain.kind === 'periodic_exclusion' &&
@@ -205,6 +213,75 @@ function resolveConstantInequality(expression: MathNode, op: InequalityOp): Solv
 		status,
 		signTable: signResult
 	};
+}
+
+/** Une valeur absolue dont l'argument contient l'inconnue. */
+function isAbsoluteValueIn(node: MathNode, variable: string): node is FunctionNode {
+	return (
+		isFunction(node) &&
+		node.name === 'abs' &&
+		node.args.length === 1 &&
+		getVariables(node.args[0]).has(variable)
+	);
+}
+
+/**
+ * L'inéquation résolue en découpant sur le signe de l'argument u de sa
+ * première valeur absolue : sur {u ⩾ 0}, |u| est remplacée par u ; sur
+ * {u < 0}, par −u ; les deux ensembles solutions sont réunis. Chaque morceau
+ * repasse par `solveInequality` (une autre valeur absolue s'y découpe à son
+ * tour). `null` sans valeur absolue en x, ou dès qu'un morceau n'est pas
+ * conclu (partiel, ou refus) : le chemin ordinaire reprend la main.
+ */
+function solveSplittingAbsoluteValue(
+	inequality: RelationNode,
+	op: InequalityOp,
+	variable: string,
+	domain: Domain,
+	options: SolveInequalityOptions
+): SolveInequalityResult | null {
+	const [first] = findNodes(inequality, (node) => isAbsoluteValueIn(node, variable));
+	if (first === undefined || !isFunction(first)) return null;
+	const argument = first.args[0];
+	const sub: SolveInequalityOptions = { ...options, variable, strictMode: false };
+	try {
+		const nonNegative = solveInequality(relationNode('>=', argument, number('0')), {
+			...sub,
+			domain
+		});
+		const negative = solveInequality(relationNode('<', argument, number('0')), { ...sub, domain });
+		if (nonNegative.status === 'partial' || negative.status === 'partial') return null;
+
+		let solution: Domain = emptyDomain();
+		for (const [part, replacement] of [
+			[nonNegative.solution, argument],
+			[negative.solution, opposite(argument)]
+		] as const) {
+			if (isDomainEmpty(part)) continue;
+			const replaced = replaceNode(
+				inequality,
+				(node) => isAbsoluteValueIn(node, variable) && nodesEqual(node.args[0], argument),
+				replacement
+			);
+			if (!isRelation(replaced)) return null;
+			const piece = solveInequality(replaced, { ...sub, domain: part });
+			if (piece.status === 'partial') return null;
+			// Points exclus écrits en intervalles : la réunion ne les garde pas en double
+			solution = union(solution, normalizeExcludedPoints(piece.solution));
+		}
+		// Chaque morceau est déjà dans le domaine : `part` y a été résolue
+		return {
+			variable,
+			relation: op,
+			expression: canonicalForm(subtract(inequality.left, inequality.right)),
+			domain,
+			solution,
+			status: computeStatus(domain, solution, false, false)
+		};
+	} catch {
+		// Un morceau non résolu : le chemin ordinaire décide
+		return null;
+	}
 }
 
 /** Un ensemble d'intervalles aux bornes toutes finies. */

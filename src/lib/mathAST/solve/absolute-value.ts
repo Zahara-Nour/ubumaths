@@ -14,8 +14,11 @@
  * en t, qui doit être du premier degré et sans autre lettre. Le signe de c se
  * lit sur sa valeur (`constantSign`) : `\ln\frac12 < 0` donne ∅.
  *
- * Périmètre volontairement étroit (cas des élèves) : u et v AFFINES en
- * l'inconnue. Tout le reste — `|x² − 1| = 3`, `|x| = x + 1`, un paramètre
+ * Périmètre de la rédaction (`analyzeAbsoluteValue`, cas des élèves) : u et
+ * v AFFINES en l'inconnue. Hors de ce périmètre, `solve` seul (sans
+ * rédaction) sait encore |u| = v, v dépendant de l'inconnue ou u non affine
+ * (`|x| = x + 1`, `|x² − 1| = 3`) : |u| = v ⇔ (u = v ou u = −v) et v ≥ 0
+ * (V40, le moteur y répondait « aucune solution »). Le reste — un paramètre
  * littéral, deux valeurs absolues hors de la forme |u| = |v| — rend la main
  * (`null`), donc reste un refus : jamais une valeur fausse.
  *
@@ -23,9 +26,17 @@
  */
 
 import type { FunctionNode, MathNode, RelationNode } from '../types';
-import type { Solution, SolveOptions, SolveResult } from './types';
+import type { Solution, SolveOptions, SolveResult, SolveStep } from './types';
 import { isSolverFailure } from './types';
-import { add, equals, number, opposite, subtract, variable as variableNode } from '../factory';
+import {
+	add,
+	equals,
+	fraction,
+	number,
+	opposite,
+	subtract,
+	variable as variableNode
+} from '../factory';
 import { isFunction } from '../guards';
 import { canonicalForm } from '../normal';
 import { nodesEqual } from '../normal/hash';
@@ -110,7 +121,9 @@ function sameSolution(a: Solution, aValue: number, b: Solution, bValue: number):
 }
 
 /** Solutions réunies, sans doublon, dans l'ordre croissant. */
-function merged(results: readonly SolveResult[]): Solution[] | null {
+function merged(
+	results: readonly { readonly solutions: readonly Solution[] }[]
+): Solution[] | null {
 	const solutions: { readonly solution: Solution; readonly value: number }[] = [];
 	for (const result of results) {
 		for (const solution of result.solutions) {
@@ -255,7 +268,7 @@ export function tryAbsoluteValue(
 	solve: SolveFn
 ): SolveResult | null {
 	const shape = analyzeAbsoluteValue(expr, variable, solve);
-	if (shape === null) return null;
+	if (shape === null) return solveAbsoluteEqualsExpression(expr, variable, opts, solve);
 
 	if (shape.kind === 'equal') {
 		const { left: u, right: v } = shape;
@@ -288,4 +301,77 @@ export function tryAbsoluteValue(
 			? [equals(argument, number('0'))]
 			: [equals(argument, opposite(c)), equals(argument, c)];
 	return solveBranches(expr, branches, variable, opts, solve, 'absolute-value');
+}
+
+/**
+ * k·|u| + r(x) = 0, k constante non nulle : |u| = v avec v = −r/k, qui dépend
+ * de l'inconnue (`|x| = x + 1`), ou u non affine (`|x² − 1| = 3`) — écart V40,
+ * le moteur répondait « aucune solution ». |u| = v ⇔ (u = v ou u = −v) et
+ * v ≥ 0 : chaque solution d'une branche est gardée si v y est positif ou nul,
+ * DÉMONTRÉ sur sa valeur exacte. `null` (refus) dès qu'une branche ne se
+ * conclut pas, qu'un signe ne se lit pas, ou qu'il y a un paramètre littéral.
+ *
+ * Réservé à `solve` : la rédaction (`analyzeAbsoluteValue`) garde son
+ * périmètre affine, aucune étape n'est écrite pour ces équations.
+ */
+function solveAbsoluteEqualsExpression(
+	expr: MathNode,
+	variable: string,
+	opts: SolveOptions,
+	solve: SolveFn
+): SolveResult | null {
+	const arguments_ = absArguments(expr, variable);
+	if (arguments_ === null || arguments_.length !== 1) return null;
+	const [u] = arguments_;
+	const parameters = getVariables(expr);
+	parameters.delete(variable);
+	if (parameters.size > 0) return null;
+
+	const names = freshNames(expr, 1);
+	if (names === null) return null;
+	const [t] = names;
+	const isolated = withAbsReplaced(expr, [u], names);
+	if (getPolynomialDegree(isolated, t) !== 1) return null;
+	// k·t + r = 0 : r = g(0), k = g(1) − g(0), constante (x·|x| = 1 : refus)
+	const rest = canonicalForm(substitute(isolated, { [t]: 0 }));
+	const k = canonicalForm(subtract(substitute(isolated, { [t]: 1 }), rest));
+	if (getVariables(k).size > 0) return null;
+	const kSign = constantSign(k);
+	if (kSign === null || kSign === 0) return null;
+	const v = canonicalForm(opposite(fraction(rest, k)));
+
+	const kept: Solution[] = [];
+	const branchSteps: SolveStep[] = [];
+	for (const branch of [equals(subtract(u, v), number('0')), equals(add(u, v), number('0'))]) {
+		const result = solve(branch, { variable, verbosity: opts.verbosity });
+		if (isSolverFailure(result) || result.periodicSolutions || result.status === 'infinite') {
+			return null;
+		}
+		branchSteps.push(...result.steps);
+		for (const solution of result.solutions) {
+			if (solution.condition !== undefined || !solution.exact) return null;
+			const sign = constantSign(canonicalForm(substitute(v, { [variable]: solution.value })));
+			if (sign === null) return null;
+			if (sign >= 0) kept.push(solution);
+		}
+	}
+
+	const solutions = merged([{ solutions: kept }]);
+	if (solutions === null) return null;
+	const recorder = createStepRecorder();
+	recorder.recordStep(
+		'absolute-value-expression',
+		getRuleDescription('absolute-value-expression'),
+		expr,
+		expr,
+		'summarized'
+	);
+	return {
+		variable,
+		status: solutions.length === 0 ? 'no-solution' : solutions.length === 1 ? 'unique' : 'multiple',
+		solutions,
+		equationType: 'mixed',
+		strategy: 'algebraic',
+		steps: [...recorder.getStepsFiltered(opts.verbosity ?? 'summarized'), ...branchSteps]
+	};
 }
