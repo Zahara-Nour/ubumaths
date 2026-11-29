@@ -8,12 +8,12 @@ status: ouvert, lot écrit
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3396._
+_Mis à jour le 2026-11-29, après #3396 et la migration jouée en prod._
 
-- **État** : #3391 et #3396 mergées. Brouillons en prod (`557f32a9` CM1, `dcb448fb` CM2, `974dd27b` 6e) ; migration de rangement `20261129161339` mergée, SEULE en attente en prod (`migration list --linked`), pas encore jouée.
-- **Prochaine action** : après le `db:migrate` de David, vérifier nœud et tags en prod (MCP : jeton absent ce jour → requête par David ou `/dev/modeles?point=CM1-066`) → relecture de David → publication (`publier-lot.ts --dir <chemin absolu>`, lancée par David).
-- **En attente de David** : `! pnpm db:migrate` depuis le dépôt principal (écriture en prod refusée au mode auto), puis relecture dans `/dev/modeles?titre=construire%20l'étape`.
-- **Pièges en cours** : `create-questions`/`publier-lot` : `--dir` en chemin ABSOLU du worktree (règle du 2026-11-29, d1272dab3d) ; la règle de lot (gros lot, tout d'un coup, cf. mémoire « gros lots de modèles ») ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
+- **État** : #3391 et #3396 mergées. Migration `20261129161339` jouée en prod le 2026-11-29 (par la session idees-2de-geometrie, avec ses deux migrations). Vérifié en prod : les 3 brouillons (`557f32a9` CM1, `dcb448fb` CM2, `974dd27b` 6e) sont sur « Algèbre > Premiers pas algébriques > suites de motifs », tags CM1-066 / CM2-069 / 6-143, `updated_at` préservé, toujours `draft`.
+- **Prochaine action** : relecture de David → publication (`publier-lot.ts --dir <chemin absolu>`, lancée par David).
+- **En attente de David** : relecture dans `/dev/modeles?titre=construire%20l'étape`.
+- **Pièges en cours** : `create-questions`/`publier-lot` : `--dir` en chemin ABSOLU du worktree (règle du 2026-11-29, d1272dab3d) ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
 - **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Contexte
