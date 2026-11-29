@@ -1033,13 +1033,15 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 								// cercle, est calculé à la publication (`check-template`)
 								check.kind === 'colorier'
 								? (check.within ?? [])
-								: // Codes à poser (outil n° 86) : les sommets des faits
+								: // Codes à poser (outil n° 86) : les sommets des faits ; un angle à trois
+									// lettres (`AHB`, outil n° 92) nomme trois points
 									check.kind === 'codes'
 									? [
 											...new Set([
 												...check.equal.flat(2),
-												...check.equalAngles.flat(),
-												...check.rightAngles
+												...[...check.equalAngles.flat(), ...check.rightAngles].flatMap(
+													(angle) => angle.match(/[A-Z]'?/g) ?? []
+												)
 											])
 										]
 									: check.kind === 'segment_par' ||

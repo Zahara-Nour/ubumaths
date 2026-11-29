@@ -10,12 +10,12 @@ status: outil 91 livré (#3407), outil 92 à faire
 
 _Mis à jour le 2026-11-29, après #3407._
 
-- **État** : outil 91 livré (#3407, mergée) ; outil 92 pas commencé. · **Prochaine action** : phase 0
-  du 92 (angle droit à un sommet de trois côtés, « AHB rectangle en H » : nommer l'angle par trois
-  points), puis `pnpm prevenir question`. · **En attente de David** : rien. · **Pièges en cours** :
+- **État** : outil 91 livré (#3407, mergée) ; 92 codé et relu, PR ouverte.
+  · **Prochaine action** : merge de la PR, puis passer le 92 au § 4 « Livré » d'`outils-manquants.md`
+  et clore le lot `codes-angles` (`outils-lots.md`). · **En attente de David** : rien. · **Pièges en cours** :
   un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs) ; coin rentrant
-  mesuré sous 180° (limite connue). · **Worktree / branche** : retirés par `pr:merger` ; en recréer
-  un (`../ubumaths-wt-outil-codes-angles`, `feat/outil-codes-angles-92`).
+  mesuré sous 180° (limite connue). · **Worktree / branche** : `../ubumaths-wt-outil-codes-angles`,
+  `feat/outil-codes-angles-92`.
 
 ## Outil n° 91 — phase 0 (2026-11-29)
 
@@ -82,6 +82,71 @@ polygone(A, B, C)
 - **Q4** — Arcs dessinés : un, deux ou trois petits arcs concentriques dans le coin, comme
   `angle(…, marque=…)` les dessine déjà dans le langage des figures. D'accord ?
 
+## Outil n° 92 — phase 0 (2026-11-29)
+
+Points : 5-131 (tracer une hauteur), 5-062 (hauteur), CM1-100 et CM2-089 (droites
+perpendiculaires). Aujourd'hui le petit carré ne se pose qu'au coin d'un sommet qui a **deux**
+côtés. Au pied H d'une hauteur, il y en a trois ([HA], [HB], [HC]) : `angle droit H` est refusé à
+l'auteur, et l'élève n'a aucun coin à toucher en H.
+
+### Ce que voit l'élève
+
+La même figure, le même outil **Codes**. En H, **chaque coin a sa propre cible** (dans le coin,
+comme aujourd'hui) : le coin AHB et le coin AHC sont deux cibles. Toucher un coin fait tourner son
+code comme au 91 (carré → 1, 2, 3 arcs → rien). Le coin « plat » BHC (les deux moitiés de [BC])
+n'a pas de cible. Deux segments qui se croisent en O : quatre coins, quatre cibles.
+
+Le pied H **posé sur le côté** [BC] (l'auteur écrit le triangle, puis la hauteur [AH]) compte
+comme s'il coupait [BC] en deux : l'auteur n'a pas à tracer [BH] et [HC] à part. Pour les traits,
+[BC] reste un seul côté.
+
+### Comment c'est jugé
+
+- **Nominal** — « Trace la hauteur issue de A… AHB est rectangle en H : code-le. » (énoncé
+  `angle droit AHB`). L'élève pose le carré dans le coin AHB → juste.
+- **Limite** — il le pose dans le coin AHC (droit lui aussi) → voir Q1. Il code AHB et AHC → juste
+  (le second est vrai, un code juste en plus est accepté).
+- **Erreur** — aucun carré en H → faux, « L'angle AHB est droit : code-le. » Un carré dans un coin
+  qui n'est pas droit (en B) → faux, « L'angle en B n'est pas droit : retire son code. » ; dans un
+  coin de H qui n'est pas droit, « L'angle AHB n'est pas droit : retire son code. »
+
+### Syntaxe d'auteur proposée
+
+````text
+```figure-a-completer
+outils: codes
+verifier: codes angle droit AHB
+---
+A = point(3, 6)
+B = point(0, 1)
+C = point(9, 1)
+H = point(3, 1)
+polygone(A, B, C)
+segment(A, H)
+```
+````
+
+- `angle droit AHB` : trois lettres, le sommet au milieu (comme \(\widehat{AHB}\)). `angle
+droit A` reste juste pour un sommet de deux côtés.
+- Refusé à l'écriture, avec sa ligne : `angle droit H` quand H a plus de deux côtés (« écrire
+  `angle droit AHB` ») ; [HA] ou [HB] qui n'est pas tracé ; un angle qui n'est pas droit sur le
+  dessin de l'auteur.
+- Correction : le carré dans le coin AHB.
+- Avec l'outil **noms**, l'angle est lu avec les lettres de l'élève, comme aujourd'hui.
+- PDF : rien de neuf.
+
+### Questions à David
+
+- **Q1** — Énoncé « AHB rectangle en H », l'élève met le carré dans le coin **AHC** au lieu de AHB :
+  **je propose d'accepter** (un seul carré au pied suffit à dire que (AH) et (BC) sont
+  perpendiculaires ; c'est ce que fait un élève au cahier). Autre choix : exiger le coin nommé.
+- **Q2** — Les arcs aussi à trois lettres : `angle BAD = angle DAC` (une bissectrice [AD] : deux
+  coins en A, un arc dans chacun). **Je propose de le faire dans la même PR** (même mécanique ; c'est
+  le Q3 du 91, laissé au 92). Autre choix : le carré seul.
+- **Q3** — Un sommet où passe une hauteur, comme A ci-dessus, a trois côtés ([AB], [AH], [AC]) :
+  on ne peut plus y coder le grand angle BAC (il couvre deux coins). **Je propose de le laisser**
+  (aucun point du programme ne code BAC et la hauteur à la fois). D'accord ?
+
 ## Journal
 
 - 2026-11-29 : lot réservé (5b3981110b) ; worktree ouvert par `pnpm outils lancer`. Code lu :
@@ -103,3 +168,22 @@ polygone(A, B, C)
   cas juste et forme des arcs à l'écran). Laissé : coin rentrant d'un polygone concave mesuré sous
   180° (`acos`), déjà vrai pour l'angle droit (#3369) ; aucune figure usuelle du programme n'en a.
 - 2026-11-29 : #3407 mergée (outil 91), passé au § 4 « Livré » d'`outils-manquants.md`.
+- 2026-11-29 : worktree recréé (`feat/outil-codes-angles-92`). Code relu : `cornerSidesOf` (coin =
+  sommet de deux côtés exactement), réponse `droit(x;y)` (un sommet, pas un coin). Phase 0 du 92
+  écrite.
+- 2026-11-29 : David : « je te suis » (Q1 carré dans un autre coin droit au même pied, entre les
+  mêmes deux droites : accepté ; Q2 arcs à trois lettres dans la même PR ; Q3 grand angle coupé par
+  un côté : laissé).
+- 2026-11-29 : outil 92 codé. `codesCorners` (coins entre côtés voisins ; pied posé sur un côté =
+  côté coupé en deux pour les coins) ; angles à trois lettres lus par `readCodes` (droit et arcs) ;
+  réponse `droit(x;y;x1;y1;x2;y2)` / `arc(…;n)` au sommet de plusieurs coins ; Q1 par `sameLines`.
+  Écran : une cible par coin, plus loin du sommet dans un coin étroit. Rendu vu (captures du
+  navigateur des tests) : deux cibles en H et en A, carré au pied, arcs de bissectrice justes.
+  Limite : le point où se croisent deux segments n'est un sommet que s'il est le bout d'un côté
+  tracé (`segment(O, C)`). Reste vu : la lettre H touche le carré (placement des étiquettes, déjà
+  noté au 91).
+- 2026-11-29 : revue `code-reviewer` (Opus) : aucun bug de correction. Corrigé : message à l'auteur
+  pour deux segments croisés sans être coupés (« écrire segment(O, …) ») ; aide du catalogue
+  (`figure-a-completer.ts`) ; coin dit à voix haute par les sommets de ses côtés (« Angle au sommet
+  3, entre les sommets 1 et 2 ») ; test qui vérifie le coin où la correction dessine le carré.
+  `utilitaires-et-demos.md` inchangée (elle décrit le catalogue, pas le texte d'aide d'un bloc).

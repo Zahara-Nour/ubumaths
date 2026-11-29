@@ -953,9 +953,10 @@ function readArc(value: string, line: number): ConstructionCheck {
 const CODES_EXAMPLE = 'codes AB = AC ; angle droit A';
 /** Un côté : deux sommets d'une lettre, crochets admis (`AB`, `[AB]`) */
 const CODES_SIDE_REGEX = /^\[?\s*([A-Z])\s*([A-Z])\s*\]?$/;
-const CODES_RIGHT_ANGLE_REGEX = /^angle\s+droit\s+(?:en\s+)?([A-Z])$/;
+/** Un angle : son sommet (`B`, `en B`) ou trois lettres, le sommet au milieu (`AHB`, outil n° 92) */
+const CODES_RIGHT_ANGLE_REGEX = /^angle\s+droit\s+(?:en\s+([A-Z])|([A-Z]{3}|[A-Z]))$/;
 /** Un angle d'une égalité d'angles (outil n° 91) : `angle B`, `angle en B` */
-const CODES_ANGLE_REGEX = /^angle\s+(?:en\s+)?([A-Z])$/;
+const CODES_ANGLE_REGEX = /^angle\s+(?:en\s+([A-Z])|([A-Z]{3}|[A-Z]))$/;
 /** 1, 2 ou 3 traits (ou arcs) : trois égalités de côtés, et trois d'angles, au plus */
 const CODES_MAX_GROUPS = 3;
 /** Les outils de l'outil n° 86 : rien d'autre dans la palette */
@@ -967,6 +968,22 @@ const CODES_TOOLS: readonly ConstructionTool[] = ['noms', 'codes'];
  * `angle B = angle C`) ou un angle droit ; chaque côté et chaque angle dans un seul groupe. Le reste (côtés tracés, faits vrais sur le dessin) se
  * vérifie sur la figure : `assertCodes`.
  */
+/**
+ * L'angle lu (`B` ou `AHB`) et sa clé (`AHB` et `BHA` : le même angle) ; erreur si les trois
+ * lettres ne disent pas un angle (sommet répété)
+ */
+function codesAngle(match: RegExpExecArray): { angle: string; key: string } {
+	const angle = match[1] ?? match[2];
+	if (angle.length === 1) return { angle, key: angle };
+	const [p, v, q] = angle;
+	if (p === v || q === v || p === q) {
+		throw new LineError(
+			`codes : « ${angle} » n’est pas un angle ; trois sommets différents, celui de l’angle au milieu (« angle droit AHB »)`
+		);
+	}
+	return { angle, key: `${v}|${[p, q].sort().join('')}` };
+}
+
 function readCodes(rest: string, line: number): CodesCheck {
 	const facts = rest
 		.split(';')
@@ -980,13 +997,16 @@ function readCodes(rest: string, line: number): CodesCheck {
 	const rightAngles: string[] = [];
 	const seenSides = new Set<string>();
 	const seenAngles = new Set<string>();
+	const rightKeys = new Set<string>();
 	for (const fact of facts) {
 		const right = CODES_RIGHT_ANGLE_REGEX.exec(fact);
 		if (right) {
-			if (rightAngles.includes(right[1])) {
-				throw new LineError(`codes : angle droit ${right[1]} écrit deux fois`);
+			const { angle, key } = codesAngle(right);
+			if (rightKeys.has(key)) {
+				throw new LineError(`codes : angle droit ${angle} écrit deux fois`);
 			}
-			rightAngles.push(right[1]);
+			rightKeys.add(key);
+			rightAngles.push(angle);
 			continue;
 		}
 		const parts = fact.split('=').map((part) => part.trim());
@@ -1001,13 +1021,14 @@ function readCodes(rest: string, line: number): CodesCheck {
 			const group: string[] = [];
 			for (const angle of angles) {
 				if (!angle) continue;
-				if (seenAngles.has(angle[1])) {
+				const read = codesAngle(angle);
+				if (seenAngles.has(read.key)) {
 					throw new LineError(
-						`codes : l’angle ${angle[1]} est écrit deux fois ; tous les angles égaux vont dans une seule égalité (« angle A = angle B = angle C »)`
+						`codes : l’angle ${read.angle} est écrit deux fois ; tous les angles égaux vont dans une seule égalité (« angle A = angle B = angle C »)`
 					);
 				}
-				seenAngles.add(angle[1]);
-				group.push(angle[1]);
+				seenAngles.add(read.key);
+				group.push(read.angle);
 			}
 			equalAngles.push(group);
 			continue;
@@ -1040,7 +1061,7 @@ function readCodes(rest: string, line: number): CodesCheck {
 		);
 	}
 	// Un coin porte un seul code : le carré, ou des arcs (phase 0 du n° 91, Q1)
-	const both = rightAngles.find((vertex) => seenAngles.has(vertex));
+	const both = rightAngles.find((_, i) => seenAngles.has([...rightKeys][i]));
 	if (both) {
 		throw new LineError(
 			`codes : l’angle ${both} est droit (petit carré) ; il ne va pas aussi dans une égalité d’angles (petits arcs)`

@@ -1098,7 +1098,8 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    `verifier: codes AB = AC ; angle droit A`, les faits de l'énoncé sur un polygone tracé ; jugé avant toute
    lecture de tracé (sa réponse n'en est pas un). Réponse `nom(L;x;y)` (une lettre sur un sommet),
    `trait(x1;y1;x2;y2;n)` (n = 1, 2 ou 3 traits sur un côté), `droit(x;y)` (petit carré au coin), `arc(x;y;n)`
-   (n = 1, 2 ou 3 petits arcs au coin, outil n° 91 : `angle B = angle C`), positions
+   (n = 1, 2 ou 3 petits arcs au coin, outil n° 91 : `angle B = angle C`), au coin d'un sommet de plusieurs
+   coins les autres bouts de ses deux côtés en plus (outil n° 92), positions
    des sommets à 10⁻³ près ; illisible, sommet inconnu, lettre posée deux fois, côté ou coin codé deux fois (un coin porte le carré OU des arcs), ou geste hors de la palette
    (`FigureShapes.tools`) : réponse forgée. Outil `noms` : toutes les lettres posées (« Place toutes les
    lettres sur les sommets. »), les côtés de l'élève sont ceux de la figure et chaque polygone se lit dans l'ordre, tourné ou retourné (`codesContours` : des diagonales tracées ne suffisent pas à relier tout le monde ; « Nomme les sommets dans l'ordre,
@@ -1112,7 +1113,15 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    mesure (« Les angles en A et en B n'ont pas la même mesure : ne les code pas de la même façon. », « Les angles
    en B et en C ont la même mesure : code-les de la même façon. », avec `noms` : « Sur la figure, les angles en B
    et en C n'ont pas la même mesure. ») ; deux angles droits dont l'énoncé ne dit que l'égalité se codent d'arcs,
-   le carré n'y suffit pas (« Les angles en A et en B ont la même mesure : code-les du même nombre de petits arcs. »). Tolérances du dessin : 1,5 % sur les longueurs, 1,5° sur les angles.
+   le carré n'y suffit pas (« Les angles en A et en B ont la même mesure : code-les du même nombre de petits arcs. »). Tolérances du dessin : 1,5 % sur les longueurs, 1,5° sur les angles ; coins
+   d'un sommet de plus de deux côtés (outil n° 92, `codesCorners`) : pied H d'une hauteur, segments qui se
+   croisent ; un coin entre chaque paire de côtés voisins, sans coin plat ni rentrant, un sommet posé sur un
+   côté le coupant en deux pour ses coins (pas pour les traits) ; l'énoncé nomme l'angle par trois lettres
+   (`angle droit AHB`, `angle BAD = angle DAC`), la réponse dit le coin par les autres bouts de ses côtés
+   (`droit(x;y;x1;y1;x2;y2)`, `arc(x;y;x1;y1;x2;y2;n)`, `placedCorner`) ; `droit(x;y)` sans eux à un sommet de
+   plusieurs coins : réponse forgée ; le carré d'un autre coin droit du même sommet, entre les deux mêmes
+   droites, vaut celui de l'énoncé (AHC pour AHB, décision de David, 2026-11-29) ; messages à trois lettres
+   (« L'angle AHB est droit : code-le. », « L'angle AKC n'est pas droit : retire son code. »).
    Garde de l'auteur (`assertCodes`). Correction : les noms et les codes attendus (`codesSolution`, une
    égalité = 1, 2, 3 traits ou arcs dans l'ordre), dessinés par `FigureCodesView.svelte`.
    **Région à colorier** (outil n° 82, `construction/region.ts`, `judgeRegion`) : `verifier: colorier

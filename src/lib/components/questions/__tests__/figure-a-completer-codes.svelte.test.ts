@@ -6,7 +6,8 @@
  * (`docs/wip/outil-figure-codes-progress.md`) : `verifier: codes AB = AC`. Outil Noms : les
  * noms des sommets sont cachés, l'élève touche une lettre puis un sommet. Outil Codes :
  * toucher un côté fait 1, 2, 3 traits puis rien ; toucher un coin pose l'angle droit, puis
- * 1, 2, 3 arcs (outil n° 91), puis rien. À la correction, les noms et les codes attendus.
+ * 1, 2, 3 arcs (outil n° 91), puis rien. Au pied d'une hauteur, une cible par coin (outil
+ * n° 92). À la correction, les noms et les codes attendus.
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -239,5 +240,58 @@ describe('case « figure » : codes et noms à poser (outil n° 86)', () => {
 		await expect.poll(() => all(container, 'nom-eleve').length).toBe(1);
 		click(all(container, 'sommet')[0]);
 		await expect.poll(() => all(container, 'nom-eleve').length).toBe(0);
+	});
+});
+
+describe('case « figure » : coin d’un sommet de trois côtés (outil n° 92)', () => {
+	/** Triangle ABC et sa hauteur [AH] ; ordre de lecture : A (1), B (2), H (3), C (4) */
+	const hauteur = [
+		'```figure-a-completer',
+		'fenetre: 0 ; 10 ; 0 ; 7',
+		'outils: codes',
+		'verifier: codes angle droit AHB',
+		'---',
+		'A = point(3, 6)',
+		'B = point(0, 1)',
+		'C = point(9, 1)',
+		'H = point(3, 1)',
+		'polygone(A, B, C)',
+		'segment(A, H)',
+		'```'
+	].join('\n');
+
+	const corner = (container: HTMLElement, label: string) => {
+		const found = all(container, 'coin').find((c) =>
+			c.getAttribute('aria-label')?.startsWith(label)
+		);
+		if (!found) throw new Error(`coin « ${label} » absent`);
+		return found;
+	};
+
+	it('deux cibles en H et en A ; le carré dans un coin de H → juste', async () => {
+		const container = await rendered(hauteur);
+		expect(all(container, 'coin')).toHaveLength(6);
+		click(corner(container, 'Angle au sommet 3, entre les sommets 1 et 4'));
+		await expect.poll(() => all(container, 'angle-droit-eleve').length).toBe(1);
+		button(container, 'Valider').click();
+		await expect.poll(() => container.querySelectorAll('.code-juste').length).toBe(1);
+	});
+
+	it('le carré en B : faux, la correction pose le carré au pied', async () => {
+		const container = await rendered(hauteur);
+		click(corner(container, 'Angle au sommet 2'));
+		await expect.poll(() => all(container, 'angle-droit-eleve').length).toBe(1);
+		// Les cibles des deux coins du pied, avant que « Valider » les retire
+		const spot = (label: string) => Number(corner(container, label).getAttribute('cx'));
+		const towardB = spot('Angle au sommet 3, entre les sommets 1 et 2');
+		const towardC = spot('Angle au sommet 3, entre les sommets 1 et 4');
+		button(container, 'Valider').click();
+		await expect
+			.poll(() => container.querySelectorAll('[data-testid="bons-codes"] path').length)
+			.toBe(1);
+		// Le coin du carré de la correction (son 2e point) est dans le coin AHB, côté B
+		const d = container.querySelector('[data-testid="bons-codes"] path')?.getAttribute('d') ?? '';
+		const cornerX = Number((d.match(/-?\d+(?:\.\d+)?/g) ?? [])[2]);
+		expect(Math.abs(cornerX - towardB)).toBeLessThan(Math.abs(cornerX - towardC));
 	});
 });
