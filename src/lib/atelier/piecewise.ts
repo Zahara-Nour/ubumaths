@@ -76,6 +76,9 @@ const SINON_AS_TEXT = /\\(?:text|textrm|mathrm|operatorname)\s*\{\s*sinon\s*\}/g
 const SINON_AT_END_LATEX = /(?<!\\)sinon\s*$/;
 const SINON_AT_END_TEXT = /(?<![A-Za-z\\])sinon\s*$/;
 
+/** « sinon » tapé dans un champ MathLive, où « sin » devient le sinus dès la 3e lettre. */
+const SINON_AS_SINE = /\\sin\s*o\s*n\s*$/;
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -118,6 +121,17 @@ export function piecesOf(typed: string, mode: ReadingMode): WrittenPieces | null
 		} else pieces.push({ body: r.body, condition: r.condition });
 	}
 	return { ok: true, pieces, otherwise };
+}
+
+/**
+ * Le LaTeX d'un champ MathLive avec « sinon » en mot : MathLive a fait du
+ * « sin » de « sinon » le sinus (`x^2\sin on`, x² fois sinus de o·n). À la FIN
+ * d'une écriture par morceaux seulement — `f(x) = 2x\sin on` seule reste un
+ * sinus. Le refus éventuel est ensuite celui de `piecesOf`.
+ */
+export function withSinonWord(latex: string): string {
+	if (!SINON_AS_SINE.test(latex) || piecesOf(latex, 'latex') === null) return latex;
+	return latex.replace(SINON_AS_SINE, String.raw`\text{ sinon}`);
 }
 
 /**
