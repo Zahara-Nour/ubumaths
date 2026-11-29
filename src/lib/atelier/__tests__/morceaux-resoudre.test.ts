@@ -168,6 +168,32 @@ describe('.résoudre f(x) = … : cas limites', () => {
 		expect(steps[1].title).toBe('Pour t ≥ 0, $f(t) = t^2$');
 	});
 
+	it('revue : une contradiction sur un morceau (x = x + 1) n’y donne aucune solution', () => {
+		const s = session(['f', PIECEWISE]);
+
+		// x < 0 : x = x + 1, jamais ; x ≥ 0 : x² = x + 1 → (1 + √5)/2 seule
+		const { latex, steps } = solved(runInput(s, '.résoudre f(x) = x + 1'));
+
+		expect(steps[0].subSteps?.at(-1)?.expressionLatex).toBe('S = \\emptyset');
+		expect(latex).not.toBe('S = \\emptyset');
+	});
+
+	it('revue : 1/3 n’est pas 0,333333333333 (comparaison exacte)', () => {
+		const s = session(['f', '1/3 pour x < 0, x sinon']);
+
+		expect(solved(runInput(s, '.résoudre f(x) = 0,333333333333')).latex).toBe(
+			'S = \\left\\{ 0{,}333333333333 \\right\\}'
+		);
+	});
+
+	it('revue : réponse mêlée (ensemble et point) gardée en décimaux', () => {
+		const s = session(['f', '2,25 pour x < 0, x^2 sinon']);
+
+		expect(solved(runInput(s, '.résoudre f(x) = 2,25')).latex).toBe(
+			'S = ]-\\infty ; 0[ \\cup \\{1{,}5\\}'
+		);
+	});
+
 	it('une valeur dans une condition (x < k)', () => {
 		const s = session(['k', '1'], ['f', 'x pour x < k, x^2 sinon']);
 

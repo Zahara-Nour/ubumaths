@@ -32,8 +32,9 @@ import { subtract } from '#lib/mathAST/factory.ts';
 import { hasDecimalLiteral } from '#lib/mathAST/tidy/decimal.ts';
 import { closedInterval, intervalSet } from '#lib/mathAST/domain/factory.ts';
 import { formatCondition } from '#lib/mathAST/domain/format.ts';
-import { inequalitySolutionLatex } from '#lib/mathAST/cli/commands/solve-latex.ts';
+import { inequalitySolutionLatex, PLAIN_WRITING } from '#lib/mathAST/cli/commands/solve-latex.ts';
 import { evaluate } from '#lib/mathAST/eval/index.ts';
+import { getVariables } from '#lib/mathAST/eval/substitute.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { transformAST } from '#lib/mathAST/visitor.ts';
@@ -67,7 +68,7 @@ interface Piece {
 // =============================================================================
 
 /** Ce qui fait d'une saisie autre chose qu'une équation seule (`<`, `dans`, `;`). */
-const NOT_A_PLAIN_EQUATION = /[<>≤≥≠]|\\[lg]e|\\neq|\bdans\b|;/;
+const NOT_A_PLAIN_EQUATION = /[<>≤≥≠]|\\[lg]eq?(?![a-z])|\\neq|\bdans\b|;/;
 
 // =============================================================================
 // Fonctions
@@ -187,7 +188,7 @@ export function solvePiecewiseEquation(
 						title: holds
 							? `$${latex}$ est vraie${constant ? '' : ' pour tout nombre'} : tous les nombres de ${where} sont solutions`
 							: `$${latex}$ est fausse : aucun nombre de ${where} n'est solution`,
-						expressionLatex: holds ? setLatex(piece.domain) : 'S = \\emptyset'
+						expressionLatex: holds ? setLatex(piece.domain, decimal) : 'S = \\emptyset'
 					}
 				]
 			});
@@ -286,25 +287,48 @@ function singlePoint(domain: Domain): MathNode | null {
 }
 
 /**
- * Une équation vraie pour tout nombre (`x = x`, `2(x + 1) = 2x + 2`) : `true`,
- * ou `null` quand on ne sait pas le dire. Seulement sans dénominateur ni
- * racine (ensemble de définition ℝ) : `x/x = 1` n'est pas vraie en 0.
+ * Une équation vraie pour tout nombre (`x = x`, `2(x + 1) = 2x + 2`) : `true` ;
+ * fausse pour tout nombre (`x = x + 1` : la différence est un nombre non nul) :
+ * `false` ; `null` quand on ne sait pas le dire. « Vraie » seulement sans
+ * dénominateur ni racine (ensemble de définition ℝ) : `x/x = 1` n'est pas
+ * vraie en 0.
  */
-function identityHolds(node: RelationNode, letter: string): true | null {
+function identityHolds(node: RelationNode, letter: string): boolean | null {
+	const difference = exactDifference(node.left, node.right);
+	if (difference === null) return null;
+	if (difference !== 0) return false;
 	for (const side of [node.left, node.right]) {
 		const domain = computeDomain(side, letter);
 		if (domain.unresolved !== undefined || !isUniversal(domain.domain)) return null;
 	}
-	const difference = simplify(subtract(node.left, node.right)).result;
-	return difference.type === 'number' && Number(difference.value) === 0 ? true : null;
+	return true;
 }
 
-/** Une égalité sans inconnue (`1 = 1`, `2 = 4`) : vraie, fausse, ou `null`. */
+/**
+ * Une égalité sans inconnue (`1 = 1`, `2 = 4`) : vraie, fausse, ou `null`.
+ * Exacte d'abord (revue : `1/3` n'est pas `0,333333333333`), le décimal en repli.
+ */
 function equalityHolds(left: MathNode, right: MathNode): boolean | null {
+	const difference = exactDifference(left, right);
+	if (difference !== null) return difference === 0;
 	const a = numberOf(left);
 	const b = numberOf(right);
 	if (a === null || b === null) return null;
 	return Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(a), Math.abs(b));
+}
+
+/**
+ * `gauche − droite` simplifiée (exacte : `1/3 − 0,333333333333` donne
+ * `1/3000000000000`), quand elle ne porte plus de lettre : 0 si elle s'écrit 0,
+ * sa valeur sinon ; `null` quand on ne sait pas trancher.
+ */
+function exactDifference(left: MathNode, right: MathNode): number | null {
+	const difference = simplify(subtract(left, right)).result;
+	if (getVariables(difference).size > 0) return null;
+	if (difference.type === 'number' && Number(difference.value) === 0) return 0;
+	const value = numberOf(difference);
+	// Non nulle à l'écriture, nulle en décimal : on ne tranche pas
+	return value === null || value === 0 ? null : value;
 }
 
 function numberOf(node: MathNode): number | null {
@@ -317,8 +341,11 @@ function numberOf(node: MathNode): number | null {
 }
 
 /** `S = ]−∞ ; 0[` : l'ensemble d'un morceau, en LaTeX. */
-function setLatex(domain: Domain): string {
-	return inequalitySolutionLatex(domain) ?? `S = ${intervalText(domain)}`;
+function setLatex(domain: Domain, decimal: boolean): string {
+	return (
+		inequalitySolutionLatex(domain, undefined, { ...PLAIN_WRITING, decimal }) ??
+		`S = ${intervalText(domain)}`
+	);
 }
 
 /**
@@ -331,7 +358,7 @@ function answerOf(points: readonly MathNode[], whole: Domain | null, decimal: bo
 		(set, point) => union(set, intervalSet([closedInterval(point, point)])),
 		whole
 	);
-	return setLatex(all);
+	return setLatex(all, decimal);
 }
 
 /** f citée (`f`, `f'`, `f(2x)`) : le nom seul, comme `piecewiseCitedIn` le cherche. */
