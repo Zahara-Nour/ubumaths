@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, Q4 tranchée (PR `feat/idees-2de-probabilites-n3` à venir)._
+_Mis à jour le 2026-11-29, après #3388 (N3) et la création de N1, N2 en prod._
 
-- **État** : #3385 mergée (lot N1, N2, F1 à F4, aucune migration). Q4 tranchée par David (« je te suis », voie d) : F2 et F3 deviennent le modèle neuf **N3** « Urne numérotée : dénombrer, retrouver un effectif » (2de, « équiprobabilité », 2-500, niveau 1) ; e73b947f n'est plus touché (fichier retiré, réservation levée).
-- **Prochaine action** : PR N3 mergée → David lance `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-probabilites-neufs --publier` (N1, N2, N3 en brouillon), je commite les ids → PR de rangement (N1, N2, N3, 247fddd1 : niveau 2 + 2-498) et de contenu (cd2ffd9b, 247fddd1), `security-auditor`.
-- **En attente de David** : la création des brouillons, après le merge de la PR N3.
-- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). Dans `{{eval}}`, `i` est l'unité imaginaire : ne jamais nommer une variable `i`. Pas de longue chaîne de `{{if}}` dans une réponse attendue (plafond d'imbrication de `student-answer-safety`) : la calculer dans une variable.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites-n3`, `feat/idees-2de-probabilites-n3`.
+- **État** : #3385 (lot) et #3388 (F2, F3 devenus le modèle neuf **N3**, Q4 voie d) mergées. N1 (`1b8ae7a8`) et N2 (`6ddd7dfc`) créés en brouillon en prod par David ; leurs ids sont écrits dans le dépôt principal, **pas encore commités**. N3 pas encore en base. Réservation de e73b947f levée.
+- **Prochaine action** : David relance `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-probabilites-neufs --publier` (crée N3 ; N1 et N2 déjà en base) → worktree neuf : commiter les trois ids, rangement (N1 2-499, N2 2-390, N3 2-500, 247fddd1 niveau 2 + 2-498) et contenu (cd2ffd9b, 247fddd1) par `migration-rangement.ts` et `migration-contenu.ts`, `security-auditor`.
+- **En attente de David** : la commande ci-dessus, pour N3.
+- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). Dans `{{eval}}`, `i` est l'unité imaginaire : ne jamais nommer une variable `i`. Pas de longue chaîne de `{{if}}` dans une réponse attendue (plafond d'imbrication de `student-answer-safety`) : la calculer dans une variable. Les ids de N1 et N2 ne vivent que dans le dépôt principal : ne pas les perdre.
+- **Worktree / branche** : aucun.
 
 ## Gros lot (2026-11-29)
 
