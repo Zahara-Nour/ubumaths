@@ -2,17 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3378 et son `db:migrate` (lancé par David)._
+_Mis à jour le 2026-11-29, relecture validée par David._
 
-- **État** : tout le lot est en prod, vérifié par MCP. N1 (7c28efae) en brouillon, rangé sans point (effectifs et
-  fréquences, niveau 7) ; +8 variations publiées : 7a56029d (indices 2, 3), 6b2b7055 (2), ef92701a (3), 6acde723 (3),
-  4604b429 (3), 593cb70b (2), b73677c8 (3). Garde des niveaux verte.
-- **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, `reviewed_at` après le
-  2026-11-29 15:30), corriger, puis `publier-lot.ts --dir scripts/questions/idees-2de-statistiques-neufs` en
-  simulation ; David le lance avec `--publier`. Puis : rubrique « publiée », réservations levées, journal versé.
-- **En attente de David** : relecture dans `/dev/modeles` (`?titre=Vocabulaire statistique` ; publiés : `?titre=` de
-  chacun des 7, pas de série possible : quatre niveaux, 2de, 3e, 4e, 5e).
-- **Pièges en cours** : messages d'erreurs prévues sous leur forme réécrite (`$360 °$`) ; variable `e` interdite.
+- **État** : lot en prod ; relecture validée par David (« je valide la relecture », 2026-11-29). `publier-lot.ts`
+  en simulation : N1 (7c28efae) passe le contrôle.
+- **Prochaine action** : vérifier par MCP que 7c28efae est `published` ; puis finir : rubrique Statistiques
+  « publiée » et 7 réservations levées dans `idees-ailleurs-repartition.md`, journal versé (`couvrir-un-niveau.md`).
+- **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/idees-2de-statistiques-neufs --publier`.
+- **Pièges en cours** : —
 - **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/QbtQFRcsvbZeNKZ9coZzvC (Oui / Non / Autrement + note, collection `verdicts`).
@@ -62,3 +59,4 @@ personne ne gagne d'accès (variations ajoutées, un modèle rangé).
 - #3378 mergée ; `db:migrate` lancé par David (avec les migrations de `idees-2de-fonctions` et c2-07, en attente
   avant les nôtres). Vérifié en prod : nœud et niveau de N1, sans point ; nombres de variations et de specs des
   7 publiés ; tags inchangés. Garde des niveaux : aucun niveau manquant.
+- David valide la relecture. `publier-lot.ts` en simulation : 1 brouillon passe le contrôle.
