@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3399 (correctif du corrigé de la case « résolution »)._
+_Mis à jour le 2026-11-29, v6 de 834c734f rajoutée, PR à ouvrir._
 
-- **État** : rubrique publiée (8 neufs + 35 variations, relecture validée). Correctif du corrigé de la case « résolution » (lignes l'une sous l'autre, chacune neutralisée et groupée) mergé (#3399) : `code-reviewer` sans finding, `security-auditor` : 1 bloquant (`[999em]` en tête de ligne) corrigé et revérifié.
-- **Prochaine action** : nouveau worktree (`ubumaths-wt-idees-2de-calcul-litteral-v6`) : rajouter 834c734f v6 (`docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`) dans `scripts/questions/idees-2de-calcul-litteral-publies/834c734f.json` + migration de contenu (le test de corpus la tient déjà, essai fait) ; voir le corrigé à l'écran ; lever la réservation 834c734f ; verser le journal.
-- **En attente de David** : rien (plafond cumulé ~97em accepté et figé, voir la section du 2026-11-29 « correctif »).
-- **Pièges en cours** : scripts sur `.env` (PROD) ; `--dir` en chemin ABSOLU du worktree pour tout `--publier` lancé par David ; dépôt principal : `git commit -- <mes fichiers>`, pull bloqué par d'autres → `git merge --ff-only origin/main` ; `db push` « inserted before » → `--dry-run --include-all` d'abord.
-- **Worktree / branche** : aucun (celui de #3399 retiré).
+- **État** : rubrique publiée ; correctif #3399 mergé ; v6 de 834c734f rajoutée sur `feat/idees-2de-calcul-litteral-v6` (migration `20261129170643`, vue à l'écran, `\dots` → `\ldots`).
+- **Prochaine action** : PR → CI → merge → `db:migrate` (4 conditions : accès tranché, preuve rouge, `security-auditor`, additive) → vérifier 7 variations en prod → lever la réservation 834c734f (`idees-ailleurs-repartition.md`) → verser le journal (archive comme `idees-3e-calcul-litteral`).
+- **En attente de David** : rien.
+- **Pièges en cours** : scripts sur `.env` (PROD) ; `db push` « inserted before » → `--dry-run --include-all` d'abord ; `migration list --linked` avant `db:migrate`.
+- **Worktree / branche** : `ubumaths-wt-idees-2de-calcul-litteral-v6` · `feat/idees-2de-calcul-litteral-v6`.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -149,3 +149,19 @@ degré`, `"point": null` (forme acceptée par `lireRangement`).
   chaque ligne groupée, test `< 50em` (rouge avant : 1001em). **Moyen** : hauteurs cumulées (20 lignes
   profondes ≈ 97em, contre 34em pour une réponse ordinaire), sans blocage de page → accepté, écrit en
   commentaire et figé par un test (`< 120em`). Faible : constante renommée `MULTILINE_INERT_PREVIEW`.
+
+### 834c734f v6 rajoutée (2026-11-29, worktree `ubumaths-wt-idees-2de-calcul-litteral-v6`)
+
+- v6 (case « résolution ») remise à la fin de `834c734f.json`, 7 specs comprises ; `question:specs` :
+  30 specs, 350/350 tirages. Migration générée : `20261129170643_…_publies_contenu.sql` (834c734f
+  seul, +1 variation ; les 11 autres déjà identiques à la prod).
+- **Vu à l'écran** (`/dev/modeles`, onglet « Contrôle blanc », Playwright, compte admin local) :
+  résolution juste → « Juste », trois lignes l'une sous l'autre ; ligne 1 fausse → « Faux », lignes
+  en rouge l'une sous l'autre, remarque « La ligne 1 n'a pas les mêmes solutions que la précédente » ;
+  0 erreur de console.
+- **Trouvé à l'écran** : `x=\dots` de la consigne rendu en commande brute (MathLive ne connaît pas
+  `\dots`, seulement `\ldots` / `\cdots`) → `\ldots`, revu à l'écran (« x = … »). Hors chantier : 64
+  autres `\dots` dans `scripts/questions/` (ex. `logique-1spe/A-05`, `suites-1spe/4-07`,
+  `2de-programmes-11a/08` à `10`), à signaler à David.
+- Base locale : rollback de la 1ʳᵉ génération (`…170029`, remplacée) joué en local seulement, sa
+  ligne d'historique retirée, puis `db:a-jour` (7 variations, `\ldots`).
