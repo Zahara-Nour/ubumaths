@@ -2,10 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la première PR._
+_Mis à jour le 2026-11-29, PR de l'outil 99 ouverte._
 
-- **État** : phase 0 de l'outil 99 écrite (§ 1), rien codé · **Prochaine action** : coder le 99 après la
-  réponse de David · **En attente de David** : la phase 0 du 99 (§ 1, questions Q1 à Q3) · **Pièges en cours** :
+- **État** : outil 99 codé, testé, revu (PR ouverte) · **Prochaine action** : après le merge, ligne 99 au § 4
+  « Livré » d'`outils-manquants.md`, puis phase 0 de l'outil 98 (le triangle puis son cercle circonscrit) ·
+  **En attente de David** : rien · **Pièges en cours** :
   même module que `triangle-losange`, `construire-mesurer`, `codes-symetrique` : `merge origin/main` avant la PR ·
   **Worktree / branche** : `../ubumaths-wt-outil-figure-composee-plus`, `feat/outil-figure-composee-plus`
 
@@ -56,6 +57,18 @@ il voit que la troisième passe aussi par O.
   seulement pour ce PR.
 - **Q3** : les trois médiatrices concourantes (6-177) : la troisième est une étape comme les autres (jugée), d'accord ?
 
+Réponse de David (2026-11-29) : « je te suis » : Q1 oui, Q2 papier uni seulement, Q3 oui.
+
 ## Journal
 
 - 2026-11-29 : lot repris (réservé par `pnpm outils lancer`), worktree mis à jour, phase 0 du 99 écrite.
+- 2026-11-29 : outil 99 codé : `droite` famille de figure composée (`compositeFamilyOf`), `point O =
+intersection(m, m')` résolu par `resolveNamedLines` dans `stepAt`, `judgeLines` avec `others`. 4 tests
+  anciens qui assertaient « une droite ne se mêle à rien » réécrits (une mesure à la place). Rendu vu
+  (capture du navigateur de test) : juste ; « Étape 2 : Trace la médiatrice de [AC]. » avec les deux
+  médiatrices en pointillés et O à la correction.
+- 2026-11-29 : revue (`code-reviewer`, Opus), corrigé avec un test chacun : milieu marqué à la règle pris
+  pour un point de trop ou pour l'essai de O ; `intersection(mediatrice…, mediatrice…)` seul sautait les
+  gardes des droites (accepté seulement pour des droites d'étapes d'avant) ; une règle donnée pour
+  `segment AB = 4,5 cm` imposait la médiatrice à la règle ; message pour `intersection(m, c)` avec c un trait
+  de la figure ; droites des autres étapes prises du côté de l'élève.

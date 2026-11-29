@@ -1206,8 +1206,12 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    `outil-figure-composee-plus`) : `droite m = mediatrice(A, B)` (et toute `droite` acceptée seule) est une
    étape d'une figure composée, papier uni ; `point O = intersection(m, m')` reprend les droites des étapes
    d'avant par leur nom (`resolveNamedLines` : remplacées par leur expression dans le bloc de l'étape,
-   `stepAt`), et `intersection(mediatrice(A, B), mediatrice(A, C))` se lit aussi
-   (`constructedLinesIntersectionOf`, accepté sur papier uni par `assertPlainPaper`). L'étape droite est
+   `stepAt`), et `intersection(mediatrice(A, B), mediatrice(A, C))` se lit aussi quand ses deux droites
+   sont celles d'étapes d'avant (`constructedLinesIntersectionOf`, `CompositeStep.stepLines` ; seul, ce
+   point reste refusé sur papier uni : il sauterait les gardes des droites). Médiatrice à la règle
+   graduée dans une figure composée : seulement si `outils:` a la règle, le point et l'équerre (sinon la
+   règle est celle d'une autre étape, `compositeStepTools`) ; son milieu marqué n'est ni l'essai d'un
+   point ni un point de trop (`judgeComposite`, `marks`). L'étape droite est
    jugée par `judgeLines` avec `others` : une droite tracée qui recouvre celle d'une autre étape n'est pas
    l'essai de celle-ci. Gardes : deux étapes pour la même droite (`assertComposite`), deux étapes du même
    nom, une droite nommée par le point mais construite à une étape d'après (parseur). Tests :

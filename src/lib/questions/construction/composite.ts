@@ -35,6 +35,7 @@ import {
 	compositeFamilyOf,
 	compositeStepTools,
 	bissectriceOf,
+	constructedLinesIntersectionOf,
 	isRuledPolygonCheck,
 	resolveNamedLines,
 	rulerMidpointOf,
@@ -54,7 +55,13 @@ import {
 	type ConstructionVerdict,
 	type Position
 } from './judge';
-import { POINT_EXTRA_FEEDBACK, judgePoints, type ExpectedLine, type ExpectedPoints } from './point';
+import {
+	POINT_EXTRA_FEEDBACK,
+	assertPoints,
+	judgePoints,
+	type ExpectedLine,
+	type ExpectedPoints
+} from './point';
 import { coveringPiece, mergeSegments, tolerance } from './polygon';
 import { constructionExpected, constructionPositions, constructionShapes } from './positions';
 import { judgeRuledPolygon, ruledPolygonCorners, ruledPolygonSolution } from './ruled-polygon';
@@ -102,6 +109,11 @@ export interface CompositeStep {
 	points: ReadonlyMap<string, Position>;
 	shapes: FigureShapes;
 	expected: ExpectedPoints;
+	/**
+	 * Outil n° 99 : un point qui coupe deux droites d'étapes d'avant (`intersection(m, m')`, ou
+	 * leurs expressions écrites en entier) ; ces droites sont gardées à leur étape
+	 */
+	stepLines: boolean;
 }
 
 /** Un nombre écrit pour le langage des figures (sans notation exponentielle) */
@@ -172,13 +184,16 @@ function stepAt(
 			? `verifier: point ${check.name} = ${check.expression}`
 			: undefined;
 	const own = stepSource(source, check, compositeStepTools(check, tools), built, checkLine);
+	const crossed = check.kind === 'point' ? constructedLinesIntersectionOf(check.expression) : null;
+	const before = [...lines.values()].map((e) => e.replace(/\s+/g, ''));
 	return {
 		check,
 		index,
 		source: own,
 		points: constructionPositions(own),
 		shapes: constructionShapes(own),
-		expected: constructionExpected(own)
+		expected: constructionExpected(own),
+		stepLines: crossed !== null && crossed.every((e) => before.includes(e.replace(/\s+/g, '')))
 	};
 }
 
@@ -456,10 +471,13 @@ export function assertComposite(
 				}
 				// Un nœud qui remplit la condition (sinon : erreur d'auteur), `solutionPoints` ci-dessous
 				pointOnSolution(check, step.points, step.shapes);
+			} else if (check.kind === 'point' && step.stepLines) {
+				// Outil n° 99 : le croisement de deux droites d'étapes d'avant (gardées à leur étape)
+				assertPoints([check], step.expected, step.points, step.shapes, { stepLines: true });
 			} else {
 				assertConstructionChecks([check], step.points, step.shapes, step.expected);
 				// Outil n° 99 : deux étapes pour la même droite
-				const line = check.kind === 'droite' ? step.expected.lines.get(check.name) : undefined;
+				const line = check.kind === 'droite' ? step.expected.lines?.get(check.name) : undefined;
 				if (check.kind === 'droite' && line) {
 					const twin = lines.find((o) => isOnLine(line.a, o.line) && isOnLine(line.b, o.line));
 					if (twin) {
@@ -498,17 +516,29 @@ export function judgeComposite(
 	const allowed = new Set(tools.flatMap((t) => TOOL_OBJECTS[t]));
 	if (objects.some((o) => !allowed.has(o.kind))) return { status: 'incorrect' };
 	const built: [string, Position][] = [];
-	// Outil n° 99 : les droites attendues de chaque étape droite (une droite qui en recouvre une
-	// n'est pas l'essai d'une autre étape)
-	const expectedLines = compositeSteps(checks, source, tools).flatMap((s) => {
-		const line = s.check.kind === 'droite' ? s.expected.lines.get(s.check.name) : undefined;
+	// Outil n° 99 : les droites attendues de chaque étape droite, du côté où l'élève a tracé (une
+	// droite qui en recouvre une n'est pas l'essai d'une autre étape) ; les milieux marqués sur
+	// la règle graduée d'une médiatrice (revue) : ni l'essai d'un point, ni un point de trop
+	const correction = compositeSteps(checks, source, tools, objects);
+	const expectedLines = correction.flatMap((s) => {
+		const line = s.check.kind === 'droite' ? s.expected.lines?.get(s.check.name) : undefined;
 		return line ? [{ index: s.index, line }] : [];
 	});
+	const marks = correction.flatMap((s): [string, Position][] => {
+		const ends = rulerMidpointOf(s.check);
+		if (s.check.kind !== 'droite' || !ends) return [];
+		if (!compositeStepTools(s.check, tools).includes('regle')) return [];
+		const [a, b] = ends.map((name) => s.points.get(name));
+		return a && b ? [[`milieu ${ends.join('')}`, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }]] : [];
+	});
+	const markSet = new Map(marks);
+	const notMark = (o: DrawnObject) => o.kind !== 'point' || !isKnown({ x: o.x, y: o.y }, markSet);
 	for (const [index, check] of checks.entries()) {
 		if (!compositeFamilyOf(check)) return { status: 'incorrect' };
 		const step = stepAt(source, check, index, tools, built, linesBefore(checks, index));
 		const others = expectedLines.filter((l) => l.index !== index).map((l) => l.line);
-		const verdict = judgeStep(step, objects, built, others);
+		const seen = check.kind === 'droite' ? objects : objects.filter(notMark);
+		const verdict = judgeStep(step, seen, built, others);
 		if (verdict.status !== 'correct') {
 			// Une seule étape (une demi-droite seule, outil n° 85) : pas de « Étape 1 : »
 			const feedback =
@@ -521,7 +551,7 @@ export function judgeComposite(
 	}
 	// Points en trop (revue) : un point marqué qui n'est ni un point de la figure, ni un point
 	// construit (B, C, D, le point d'une étape) ; les autres juges ne les voient pas
-	const known = new Map([...constructionPositions(source), ...built]);
+	const known = new Map([...constructionPositions(source), ...built, ...marks]);
 	const stray = objects.some((o) => o.kind === 'point' && !isKnown({ x: o.x, y: o.y }, known));
 	return stray ? { status: 'incorrect', feedback: POINT_EXTRA_FEEDBACK } : { status: 'correct' };
 }

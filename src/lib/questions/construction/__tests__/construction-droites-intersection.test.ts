@@ -14,6 +14,7 @@ import { ConstructionAuthorError, assertConstructionChecks, judgeConstruction } 
 import { LINE_EYEBALLED_FEEDBACK } from '../line';
 import { POINT_EYEBALLED_FEEDBACK, POINT_NOT_IN_PLACE_FEEDBACK } from '../point';
 import { serializeConstructionAnswer, type DrawnObject } from '../answer';
+import { perpendicularThrough, rulerGraduation, isStraight } from '../instruments';
 import { readConstructionHeader } from '#lib/ubumark/parser/construction-parser.ts';
 import { isCompositeFigure } from '#lib/ubumark/types/construction.ts';
 
@@ -227,5 +228,92 @@ describe('outil n° 99 : refus à la publication', () => {
 			['outils: droite, compas, segment, regle']
 		);
 		expect(errorsOf(source).join(' ; ')).toMatch(/ne se mêle pas/);
+	});
+});
+
+// Revue de code (2026-11-29) : un cas rouge par constat
+describe('outil n° 99 : revue', () => {
+	// [AB] : A(3 ; 3), B(7 ; 3) mesure 4 cm ; milieu (5 ; 3) marqué à 20 mm sur la règle
+	const RULER_TOOLS = 'outils: droite, compas, point, regle, equerre';
+	const regle = (ox: number, oy: number, bx: number, by: number): DrawnObject => ({
+		kind: 'regle',
+		ox,
+		oy,
+		bx,
+		by,
+		sens: 1
+	});
+
+	/** Règle de A vers B, milieu marqué à 20 mm, puis l'équerre le long de [AB] par ce point */
+	function rulerAB(source: string): DrawnObject[] {
+		const r = regle(3, 3, 7, 3);
+		if (r.kind !== 'regle') throw new Error('règle');
+		const m = rulerGraduation(r, 20);
+		const guide = constructionShapes(source).traits.filter(isStraight)[0];
+		if (!guide) throw new Error('pas de trait droit');
+		return [r, point(m.x, m.y), perpendicularThrough(guide, m)];
+	}
+
+	it('médiatrice à la règle graduée puis (BC) : juste, le milieu marqué n’est pas de trop', () => {
+		const source = figure(
+			['droite m = mediatrice(A, B)', 'droite_par B ; C'],
+			['outils: droite, point, regle, equerre']
+		);
+		expect(errorsOf(source)).toEqual([]);
+		const verdict = judge(source, [...rulerAB(source), droite(7, 3, 3, 7)]);
+		expect(verdict).toEqual({ status: 'correct' });
+	});
+
+	it('médiatrice à la règle, médiatrice au compas, puis O : juste ; sans O, « Étape 3 » point manquant', () => {
+		const source = figure(
+			[
+				'droite m = mediatrice(A, B)',
+				"droite m' = mediatrice(A, C)",
+				"point O = intersection(m, m')"
+			],
+			[RULER_TOOLS]
+		);
+		expect(errorsOf(source)).toEqual([]);
+		const ab = rulerAB(source);
+		expect(judge(source, [...ab, ...MEDIATRICE_AC, point(5, 5)])).toEqual({ status: 'correct' });
+		const verdict = judge(source, [...ab, ...MEDIATRICE_AC]);
+		expect(verdict.status).toBe('incorrect');
+		expect(verdict.feedback).not.toContain('pas à sa place');
+		expect(verdict.feedback).toMatch(/^Étape 3 : /);
+	});
+
+	it('un point seul au croisement de deux médiatrices écrites en entier : refusé (gardes des droites)', () => {
+		const source = [
+			'fenetre: 0 ; 10 ; 0 ; 10',
+			'outils: droite, compas, point',
+			'verifier: point O = intersection(mediatrice(A, B), mediatrice(A, C))',
+			'---',
+			'A = point(3, 3)',
+			'B = point(7, 3, visible=faux)',
+			'C = point(3, 7)'
+		].join('\n');
+		expect(() => assertChecks(source)).toThrow(ConstructionAuthorError);
+	});
+
+	it('segment de 4,5 cm puis sa médiatrice au compas : publiable (la règle sert au segment)', () => {
+		const source = [
+			'fenetre: 0 ; 12 ; 0 ; 10',
+			'outils: segment, regle, droite, compas',
+			'verifier: segment AB = 4,5 cm',
+			'verifier: droite m = mediatrice(A, B)',
+			'---',
+			'A = point(4, 4)'
+		].join('\n');
+		expect(errorsOf(source)).toEqual([]);
+		expect(() => assertChecks(source)).not.toThrow();
+	});
+
+	it('une droite d’étape et un trait de la figure : message clair', () => {
+		const source = figure([
+			'droite m = mediatrice(A, B)',
+			"droite m' = mediatrice(A, C)",
+			'point O = intersection(m, c)'
+		]);
+		expect(errorsOf(source).join(' ; ')).toContain('c n’est pas une droite à construire');
 	});
 });

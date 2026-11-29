@@ -172,7 +172,8 @@ function expectedOf(check: PointCheck, expected: ExpectedPoints | undefined): Po
 function assertPlainPaper(
 	check: PointCheck,
 	points: ReadonlyMap<string, Position>,
-	shapes: FigureShapes
+	shapes: FigureShapes,
+	stepLines = false
 ): void {
 	const label = `verifier: point ${check.name}`;
 	// Lot 3 (§ 9) : le milieu se construit par la médiatrice (compas, règle)
@@ -216,9 +217,10 @@ function assertPlainPaper(
 		}
 		return;
 	}
-	// Outil n° 99 : le croisement de deux droites construites (deux médiatrices…) ; chaque
-	// droite a sa garde à son étape, le croisement dans la fenêtre est vérifié plus bas
-	if (constructedLinesIntersectionOf(check.expression)) return;
+	// Outil n° 99 : le croisement de deux droites d'étapes d'avant (deux médiatrices…), chacune
+	// gardée à son étape (revue : seul, ou hors des étapes, il sauterait leurs gardes) ; le
+	// croisement dans la fenêtre est vérifié par l'appelant
+	if (stepLines && constructedLinesIntersectionOf(check.expression)) return;
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry || !symmetry.target) {
 		throw new PointAuthorError(
@@ -236,12 +238,16 @@ function assertPlainPaper(
  * figure (rien à placer), hors de la fenêtre, hors des nœuds du quadrillage ou,
  * sans quadrillage, autre chose qu'un symétrique (l'élève ne pourrait pas
  * l'atteindre), deux points au même endroit.
+ *
+ * `stepLines` (figure composée, outil n° 99) : le point coupe deux droites d'étapes d'avant,
+ * gardées à leur étape ; seul ce cas accepte `intersection(<droite>, <droite>)`.
  */
 export function assertPoints(
 	checks: readonly PointCheck[],
 	expected: ExpectedPoints | undefined,
 	points: ReadonlyMap<string, Position>,
-	shapes: FigureShapes | undefined
+	shapes: FigureShapes | undefined,
+	{ stepLines = false }: { stepLines?: boolean } = {}
 ): void {
 	const placed: { name: string; at: Position }[] = [];
 	for (const check of checks) {
@@ -260,7 +266,7 @@ export function assertPoints(
 		if (window && !isInFrame(at, window)) {
 			throw new PointAuthorError(`${label} : le point attendu est hors de la fenêtre`);
 		}
-		if (!grid) assertPlainPaper(check, points, shapes);
+		if (!grid) assertPlainPaper(check, points, shapes, stepLines);
 		else if (!isOnGrid(at.x, grid.x, eps) || !isOnGrid(at.y, grid.y, eps)) {
 			throw new PointAuthorError(
 				`${label} : le point attendu n’est pas sur un nœud du quadrillage (l’élève ne peut pas l’atteindre)`

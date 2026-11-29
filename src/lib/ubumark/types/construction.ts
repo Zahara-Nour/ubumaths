@@ -846,10 +846,13 @@ export function compositeStepTools(
 	tools: readonly ConstructionTool[]
 ): ConstructionTool[] {
 	const palette = compositeStepPalette(check);
-	// Outil n° 99 : le point d'une médiatrice est son milieu marqué sur la règle graduée ;
-	// sans la règle, le point est celui d'une autre étape
-	const ownPoint = check.kind !== 'droite' || tools.includes('regle');
-	return tools.filter((t) => palette.includes(t) && (t !== 'point' || ownPoint));
+	// Outil n° 99 : la règle graduée et le point d'une médiatrice servent au milieu marqué, à
+	// l'équerre ensuite ; sans les trois, la règle ou le point sont ceux d'une autre étape
+	// (revue : `segment AB = 4,5 cm` puis la médiatrice au compas)
+	const ruled =
+		check.kind !== 'droite' ||
+		['regle', 'point', 'equerre'].every((t) => tools.some((u) => u === t));
+	return tools.filter((t) => palette.includes(t) && ((t !== 'point' && t !== 'regle') || ruled));
 }
 
 export interface ConstructionSpec {

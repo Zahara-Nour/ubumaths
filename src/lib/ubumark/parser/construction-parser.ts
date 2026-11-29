@@ -1642,6 +1642,14 @@ function compositeCoherenceError(
 		if (later) {
 			return `point ${check.name} : la droite ${later} est construite à une étape d’après ; mettre sa ligne verifier: avant celle du point`;
 		}
+		// Revue : une droite d'étape et un trait de la figure ne se mêlent pas (rien n'est résolu)
+		const steps = crossed.filter((name) =>
+			spec.checks.some((c) => c.kind === 'droite' && c.name === name)
+		);
+		if (steps.length === 1) {
+			const other = crossed.find((name) => name !== steps[0]) ?? steps[0];
+			return `point ${check.name} : ${other} n’est pas une droite à construire ; les deux droites de intersection(…) sont des étapes (verifier: droite …)`;
+		}
 	}
 	if (check.kind === 'segment_par') {
 		return spec.tools.includes('segment')
