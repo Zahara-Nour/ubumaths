@@ -2,11 +2,11 @@
 
 Chantier [`idees-2de-fonctions`](idees-2de-fonctions-progress.md). Il porte sur les 38 exercices 2F de l’autre
 plateforme (2F13 à 2F42, sans les `-old`). 2F21-11 n’est qu’un relais vers 3F20-2, un exercice de 3e, lu lui aussi. Ils ont été
-lus dans la copie locale par trois agents (notes brutes : [`idees-2de-fonctions/`](idees-2de-fonctions/)), puis
+lus dans la copie locale par trois agents (notes brutes : [`notes/`](notes/)), puis
 comparés à nos modèles de prod (MCP, lecture seule). J'ai relu en prod les variations des modèles dont le verdict
 n'était tiré que du titre ; les verdicts ci-dessous sont ceux d'après cette relecture.
 
-Bornes : [`bornes/lycee/2de.md`](../systeme/programmes/bornes/lycee/2de.md). Trois décisions comptent ici :
+Bornes : [`bornes/lycee/2de.md`](../../../systeme/programmes/bornes/lycee/2de.md). Trois décisions comptent ici :
 
 - **l2-2** : racine carrée et cube servent seulement à résoudre f(x) = k et f(x) < k. Ailleurs, les fonctions
   de référence sont les affines, la valeur absolue, le carré et l'inverse.
