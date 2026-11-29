@@ -584,10 +584,11 @@ N2 = modele(
 
 MSG_QUOTIENT = ('Écris le résultat en un seul quotient : une seule barre de fraction, avec le '
                 'numérateur en haut et le dénominateur en bas.')
-FORME_QUOTIENT = {'pattern': 'u/v', 'message': MSG_QUOTIENT}
+FORME_QUOTIENT = {'pattern': 'u/v', 'acceptable': '-(u/v)', 'message': MSG_QUOTIENT}
 CONSIGNE_N3 = ('Écris cette expression comme **un seul quotient** (une seule barre de fraction). '
                'Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux '
-               'fractions côte à côte sont refusées.')
+               'fractions côte à côte sont refusées. Si le résultat est négatif, écris le signe − au '
+               'numérateur, pas devant la barre de fraction.')
 
 M3_X_OUBLIE = ('Tu n\'as pas mis le terme sans fraction sur le même dénominateur : $x$ multiplie '
                'aussi ce terme-là, pour que son dénominateur devienne celui de la fraction.')
@@ -726,6 +727,12 @@ def specs_n3():
     s += forme(0, v, 'v0 : 3x + 2/x', '\\frac{3x^2+2}{x}',
                [('barre à la main', '(3x^2+2)/x')],
                '\\frac{3x^2}{x}+\\frac{2}{x}')
+    v_neg = {'b': -3, 's': 1, 'a': 2}
+    s += [
+        spec('v0 : − devant la barre', 0, v_neg, 'unoptimal_form', ['-\\frac{3x^2-2}{x}'],
+             violations=['form']),
+        spec('v0 : − au numérateur', 0, v_neg, 'correct', ['\\frac{-3x^2+2}{x}']),
+    ]
     s += specs_erreurs(0, v, [
         ('\\frac{3x+2}{x}', M3_X_OUBLIE, 'terme sans fraction non multiplié'),
         ('\\frac{3x^2+2x}{x}', M3_X_FRAC, 'fraction multipliée par x'),
@@ -751,6 +758,11 @@ def specs_n3():
                [('dénominateur développé', '\\frac{-x+10}{x^2+5x}'),
                 ('numérateur non réduit', '\\frac{2(x+5)-3x}{x(x+5)}')],
                '\\frac{2}{x}-\\frac{3}{x+5}')
+    s += [
+        spec('v2 : − devant la barre', 2, v, 'unoptimal_form', ['-\\frac{x-10}{x(x+5)}'],
+             violations=['form']),
+        spec('v2 : − au numérateur', 2, v, 'correct', ['\\frac{-x+10}{x(x+5)}']),
+    ]
     s += specs_erreurs(2, v, [
         ('\\frac{-1}{x(x+5)}', M3_SOUSTRAIT, 'numérateurs soustraits'),
         ('\\frac{5x+10}{x(x+5)}', M3_PLUS_AU_LIEU, 'fraction ajoutée'),

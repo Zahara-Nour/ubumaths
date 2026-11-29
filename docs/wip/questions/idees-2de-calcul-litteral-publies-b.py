@@ -599,7 +599,9 @@ SPECS_D15 = [
          ['3', '13']),
 ]
 
-ajouter('d15b096f', [F10_STRICT], SPECS_D15)
+# F10 retirée par David le 2026-11-29 (« je te suis ») : la variation « m négatif » existe déjà
+# (v2 de d15b096f), la voisine écrite n'apportait presque rien. d15b096f n'est pas modifié.
+# ajouter('d15b096f', [F10_STRICT], SPECS_D15)
 
 
 # =============================================================================================

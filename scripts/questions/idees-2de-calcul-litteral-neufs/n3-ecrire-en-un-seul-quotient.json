@@ -7,7 +7,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. ($x\\neq0$)\n\n$${{eval:b*x}}{{if:s==1|+|-}}\\dfrac{ {{a}} }{x}$$\n\n$?$",
+			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. Si le résultat est négatif, écris le signe − au numérateur, pas devant la barre de fraction. ($x\\neq0$)\n\n$${{eval:b*x}}{{if:s==1|+|-}}\\dfrac{ {{a}} }{x}$$\n\n$?$",
 			"variables": [
 				{
 					"name": "x",
@@ -32,6 +32,7 @@
 					"expectedAnswer": "\\frac{ {{eval:b*x^2+s*a}} }{x}",
 					"requiredForm": {
 						"pattern": "u/v",
+						"acceptable": "-(u/v)",
 						"message": "Écris le résultat en un seul quotient : une seule barre de fraction, avec le numérateur en haut et le dénominateur en bas."
 					},
 					"expectedErrors": [
@@ -63,7 +64,7 @@
 			"hint": "Le terme sans fraction peut s'écrire sur le dénominateur $x$ : multiplie son numérateur par $x$ en même temps que son dénominateur. Additionne ensuite les numérateurs."
 		},
 		{
-			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. ($x\\neq{{eval:-d/c}}$)\n\n$${{a}}{{if:sb==1|+|-}}\\dfrac{ {{b}} }{ {{eval:c*x+d}} }$$\n\n$?$",
+			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. Si le résultat est négatif, écris le signe − au numérateur, pas devant la barre de fraction. ($x\\neq{{eval:-d/c}}$)\n\n$${{a}}{{if:sb==1|+|-}}\\dfrac{ {{b}} }{ {{eval:c*x+d}} }$$\n\n$?$",
 			"variables": [
 				{
 					"name": "x",
@@ -96,6 +97,7 @@
 					"expectedAnswer": "\\frac{ {{eval:a*c*x+a*d+sb*b}} }{ {{eval:c*x+d}} }",
 					"requiredForm": {
 						"pattern": "u/v",
+						"acceptable": "-(u/v)",
 						"message": "Écris le résultat en un seul quotient : une seule barre de fraction, avec le numérateur en haut et le dénominateur en bas."
 					},
 					"expectedErrors": [
@@ -127,7 +129,7 @@
 			"hint": "Écris ${{a}}$ comme une fraction de dénominateur ${{eval:c*x+d}}$ : multiplie son numérateur par cette expression, entre parenthèses."
 		},
 		{
-			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. ($x\\neq0$ et $x\\neq{{eval:-d/c}}$)\n\n$$\\dfrac{ {{a}} }{x}-\\dfrac{ {{b}} }{ {{eval:c*x+d}} }$$\n\n$?$",
+			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. Si le résultat est négatif, écris le signe − au numérateur, pas devant la barre de fraction. ($x\\neq0$ et $x\\neq{{eval:-d/c}}$)\n\n$$\\dfrac{ {{a}} }{x}-\\dfrac{ {{b}} }{ {{eval:c*x+d}} }$$\n\n$?$",
 			"variables": [
 				{
 					"name": "x",
@@ -156,6 +158,7 @@
 					"expectedAnswer": "\\frac{ {{eval:(a*c-b)*x+a*d}} }{x({{eval:c*x+d}})}",
 					"requiredForm": {
 						"pattern": "u/v",
+						"acceptable": "-(u/v)",
 						"message": "Écris le résultat en un seul quotient : une seule barre de fraction, avec le numérateur en haut et le dénominateur en bas."
 					},
 					"expectedErrors": [
@@ -187,7 +190,7 @@
 			"hint": "Prends pour dénominateur commun le produit des deux dénominateurs ; multiplie chaque numérateur par le dénominateur de l'autre fraction, puis soustrais."
 		},
 		{
-			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. ($x\\neq{{eval:-p}}$ et $x\\neq{{eval:-q}}$)\n\n$$\\dfrac{ {{a}} }{ {{eval:x+p}} }{{if:sb==1|+|-}}\\dfrac{ {{b}} }{ {{eval:x+q}} }$$\n\n$?$",
+			"statement": "Écris cette expression comme **un seul quotient** (une seule barre de fraction). Le numérateur et le dénominateur peuvent être développés ou factorisés ; deux fractions côte à côte sont refusées. Si le résultat est négatif, écris le signe − au numérateur, pas devant la barre de fraction. ($x\\neq{{eval:-p}}$ et $x\\neq{{eval:-q}}$)\n\n$$\\dfrac{ {{a}} }{ {{eval:x+p}} }{{if:sb==1|+|-}}\\dfrac{ {{b}} }{ {{eval:x+q}} }$$\n\n$?$",
 			"variables": [
 				{
 					"name": "x",
@@ -220,6 +223,7 @@
 					"expectedAnswer": "\\frac{ {{eval:(a+sb*b)*x+a*q+sb*b*p}} }{({{eval:x+p}})({{eval:x+q}})}",
 					"requiredForm": {
 						"pattern": "u/v",
+						"acceptable": "-(u/v)",
 						"message": "Écris le résultat en un seul quotient : une seule barre de fraction, avec le numérateur en haut et le dénominateur en bas."
 					},
 					"expectedErrors": [
@@ -291,6 +295,33 @@
 				"constraintViolations": ["form"]
 			},
 			"answers": ["\\frac{3x^2}{x}+\\frac{2}{x}"]
+		},
+		{
+			"description": "v0 : − devant la barre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-3",
+				"s": "1",
+				"a": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["-\\frac{3x^2-2}{x}"]
+		},
+		{
+			"description": "v0 : − au numérateur",
+			"variationIndex": 0,
+			"variables": {
+				"b": "-3",
+				"s": "1",
+				"a": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{-3x^2+2}{x}"]
 		},
 		{
 			"description": "v0 : terme sans fraction non multiplié",
@@ -512,6 +543,35 @@
 				"constraintViolations": ["form"]
 			},
 			"answers": ["\\frac{2}{x}-\\frac{3}{x+5}"]
+		},
+		{
+			"description": "v2 : − devant la barre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["-\\frac{x-10}{x(x+5)}"]
+		},
+		{
+			"description": "v2 : − au numérateur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{-x+10}{x(x+5)}"]
 		},
 		{
 			"description": "v2 : numérateurs soustraits",
