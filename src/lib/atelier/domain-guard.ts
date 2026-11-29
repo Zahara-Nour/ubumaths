@@ -29,7 +29,6 @@ import {
 	engineUnderCondition,
 	guardedKeepingDomain,
 	literalKeepingDomain,
-	tidyFurtherKeepingDomain,
 	tidyUnderCondition,
 	underCondition,
 	type KeptWithCondition,
@@ -134,16 +133,6 @@ export function tidyAlternative(
 ): DomainAlternative | undefined {
 	const under = tidyUnderCondition(shown, options);
 	return under === undefined ? undefined : alternativeOf(under);
-}
-
-/**
- * Une expression tapée, déjà écrite sans perte de domaine : ce que `tidy` a
- * refusé par prudence et qui garde pourtant le domaine passe sur la ligne
- * (`x/x + ln(x)` → `ln(x) + 1`, ln dit déjà x > 0) ; ce qui le change passe
- * au bouton.
- */
-export function tidyFurther(shown: MathNode, options?: TidyOptions): Guarded {
-	return guardedOf(tidyFurtherKeepingDomain(shown, options));
 }
 
 /**

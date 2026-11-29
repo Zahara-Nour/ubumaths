@@ -94,9 +94,18 @@ describe('le registre lit avec / dans', () => {
 		expect(run('.simplify x/x dans ]0.5;2[').answer).toBe('1');
 	});
 
-	it('la porte traduit la virgule de l’hypothèse', () => {
+	it('la porte traduit la virgule de l’hypothèse, à l’entrée et dans la note', () => {
 		const engine = new WebReplEngine();
 		expect(engine.executeTyped('.simplify x/x avec x > 0,5').answer).toBe('1');
+		// Revue : la note citait l'hypothèse au point (`x ≠ 0.5`)
+		expect(engine.executeTyped('.simplify x/x avec x ≠ 0,5').note).toBe(
+			atelier('.simplifier x/x avec x ≠ 0,5').note
+		);
+	});
+
+	it('une affectation à la flèche ne lit pas d’hypothèse', () => {
+		// Revue : `y <- x/x avec x ≠ 0` rangeait `x/x` avec une note
+		expect(run('y <- x/x avec x ≠ 0').note).toBeUndefined();
 	});
 
 	it('une hypothèse illisible est refusée, avec la forme à écrire', () => {

@@ -164,12 +164,16 @@ export function engineUnderCondition(
 }
 
 /**
- * La simplification sous condition de `.simplifier`, à côté de sa réponse
- * brute (`simplifyKeepingDomain`) : le calcul entier du moteur pédagogique ;
- * à défaut, celui du moteur de calcul. `undefined` : rien de plus à simplifier.
+ * `.simplifier` : la réponse brute, qui garde le domaine (celle de
+ * `simplifyKeepingDomain`), et à côté la simplification sous condition — le
+ * calcul entier du moteur pédagogique ; à défaut, celui du moteur de calcul.
+ * Un seul calcul du moteur pour les deux.
  */
-export function simplifyUnderCondition(node: MathNode): UnderCondition | undefined {
+export function simplifyWithCondition(node: MathNode): KeptWithCondition {
 	const simplified = simplifiedKeepingDomain(node);
-	if (simplified !== null) return engineUnderCondition(node, simplified.full)?.under;
-	return guardedKeepingDomain(writtenKeepingDomain(node), simplify(node).result).under;
+	if (simplified !== null) {
+		const under = engineUnderCondition(node, simplified.full)?.under;
+		return { shown: simplified.answer, ...(under !== undefined && { under }) };
+	}
+	return guardedKeepingDomain(writtenKeepingDomain(node), simplify(node).result);
 }

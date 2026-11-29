@@ -270,6 +270,9 @@ function decimalFields(digits: ApproximateDigits | null): {
  */
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 
+/** `y <- …`, `f(x) <- …` : une affectation à la flèche, qui ne lit pas d'hypothèse. */
+const ASSIGNMENT_ARROW = /^[a-zA-Z_][a-zA-Z0-9_]*\s*(?:\([^)]*\))?\s*<-/;
+
 /** Les commandes qui lisent `avec` / `dans` comme une hypothèse (étape H). */
 const HYPOTHESIS_COMMANDS: ReadonlySet<string> = new Set(['simplify']);
 
@@ -394,7 +397,7 @@ export class WebReplEngine {
 			const name = this.registry.get(command[1].toLowerCase())?.name;
 			if (name === undefined || !HYPOTHESIS_COMMANDS.has(name)) return null;
 			expression = command[2];
-		} else if (expression.includes('=')) {
+		} else if (expression.includes('=') || ASSIGNMENT_ARROW.test(expression)) {
 			return null;
 		}
 		const read = readTypedLine(expression);

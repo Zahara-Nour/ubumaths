@@ -99,6 +99,14 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 		...result,
 		output: result.success ? decimalCommaText(result.output) : decimalCommaProse(result.output),
 		...Object.fromEntries(Object.entries(written).filter(([, value]) => value !== undefined)),
+		// La phrase d'à côté cite l'hypothèse tapée (`x ≠ 0,5 ne garantit pas …`)
+		...(result.note !== undefined && { note: decimalCommaProse(result.note) }),
+		...(result.underCondition !== undefined && {
+			underCondition: {
+				...result.underCondition,
+				answer: decimalCommaLatex(result.underCondition.answer)
+			}
+		}),
 		...(result.error !== undefined && {
 			error: { ...result.error, message: decimalCommaProse(result.error.message) }
 		})

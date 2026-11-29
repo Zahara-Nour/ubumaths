@@ -1388,3 +1388,22 @@ Worktree `ubumaths-wt-registre-reference-hypotheses`, branche `feat/registre-ref
   11 719 tests verts ; `check:incremental` 0 erreur.
 - **Non fait, dit** : le registre ne dit pas la phrase « pour simplifier, écris « .simplifier … » »
   d'une expression seule (il dit « ne change rien ici ») — elle cite une commande de l'Atelier.
+
+### Revue de la PR H-a (`code-reviewer` Opus, 2026-11-29)
+
+Aucun bloquant. Comparé : 39 lignes de l'Atelier avant / après (seule différence, voulue : `x/x
+avec` refusé) ; 786 lignes du registre avant / après (hors notes, seules les lignes à `avec`
+changent ; `x/x + ln(x)` → `1 + ln(x)`, comme l'Atelier).
+
+- **Corrigé** : (1) la porte (`writeTyped`) ne traduisait pas `note` ni `underCondition.answer` :
+  `executeTyped('.simplify x/x avec x ≠ 0,5')` citait `x ≠ 0.5` ; (2) `y <- x/x avec x ≠ 0` était
+  coupée comme une hypothèse (`ASSIGNMENT_ARROW`) ; (5) `.simplify` calculait deux fois le moteur
+  pédagogique : `simplifyWithCondition` rend réponse et condition d'un seul calcul ; (6)
+  `tidyFurther` de `domain-guard.ts`, sans appelant, retiré.
+- **Laissé, dit** : (3) la note « inutile » d'une expression seule diffère de l'Atelier (« ne
+  change rien ici. » contre « … pour simplifier, écris « .simplifier … » ») — prévu ; (4) sous
+  hypothèse appliquée, `output` (texte du terminal) est la réponse seule, sans le bloc
+  « Simplified: … » — à reprendre à l'étape 4 (`pnpm math`) ; (7) `\text{ avec }` en LaTeX : refus
+  dans les deux cas, message peu clair.
+- **Vu en route, antérieur** : `0,5x/x avec x ≠ 0` → `1/2` (Atelier et registre), alors que
+  `domain-guard` disait « un décimal tapé reste décimal ». Non traité.
