@@ -43,6 +43,8 @@ export type ErrorCode =
 	| 'COMMAND_SYNTAX'
 	/** Fonction usuelle sans parenthèses (`sin x`) : message en français, destiné à l'élève */
 	| 'BARE_FUNCTION'
+	/** Ligne refusée par la commande (`.factor` seule, `.expand` d'une équation) : message en français, destiné à l'élève */
+	| 'INPUT_REFUSED'
 	/** `.taylor` : ordre au-delà de la limite — message en français, destiné à l'élève */
 	| 'TAYLOR_ORDER'
 	/** Dérivée refusée (`floor`, `abs`…) : message en français, destiné à l'élève */
