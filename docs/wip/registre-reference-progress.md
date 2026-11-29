@@ -11,8 +11,8 @@ _Mis à jour le 2026-11-29, après #3360, vérification à l'écran faite, PR le
 - **État** : #3360 mergée (frontière point / virgule, ADR 0046). Vérifiée à l'écran après coup :
   `e2e/verifs/atelier-frontiere-virgule.spec.ts` (15 lignes tapées, 2 tests verts, captures lues),
   commité sur la branche, pas encore de PR. Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière.
-- **Prochaine action** : PR « lecture de l'Atelier » CODÉE sur la branche (§ PR lecture de
-  l'Atelier, en fin de journal) : revue `code-reviewer`, `git merge origin/main`, push, PR,
+- **Prochaine action** : PR « lecture de l'Atelier » codée ET relue (§ PR lecture de l'Atelier, en
+  fin de journal) : si elle n'est pas ouverte, `git merge origin/main`, push, PR,
   `pnpm pr:merger <n>`. Ensuite PR « `.stats` / `.linreg` au point », puis `.intégrer`.
 - **En attente de David** : rien. Q-L1 et Q-L2 : « je te suis » (2026-11-29) = les deux
   recommandations de Claude, (a) et « laisser `°` et `π` » ; ce sont aussi les choix qui ne
@@ -1119,3 +1119,6 @@ nouvelle : rien ne change à l'écran, le corpus n'est pas touché.
   l'écran vérifie qu'un refus ne montre aucun antislash.
 - **Mesures** : `mathAST/cli` + `atelier` 9 064 verts ; `check:incremental` 0 erreur ;
   `test:verifs atelier-frontiere-virgule` 2 verts.
+- **Revue** (`code-reviewer`, Sonnet) : aucun bloquant ni important ; équivalence avant / après
+  lue aux deux sites. Corrigés : `docs/systeme/atelier-syntaxe.md` citait encore `2\pi` ; les tests
+  de `readTyped` comparaient la fonction à elle-même, remplacés par des attendus littéraux.

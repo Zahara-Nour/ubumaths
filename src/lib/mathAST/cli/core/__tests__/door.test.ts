@@ -44,12 +44,26 @@ describe('readTypedPart : un morceau de ligne, le refus cite la ligne entière',
 	});
 });
 
-describe('readTyped : la ligne entière, par la même lecture', () => {
-	it.each(['.solve 2x = 0,6', 'max(1,5 ; 2)', 'max(1,5)', '.stats 1,2,3', '1,2,3'])(
-		'%s',
-		(line) => {
-			const series = /^\s*\.(?:stats|linreg)(?:\s|$)/i.test(line);
-			expect(readTyped(line)).toEqual(readTypedPart(line, line.trim(), { series }));
-		}
-	);
+describe('readTyped : la ligne entière', () => {
+	it('virgule décimale → point, commande comprise', () => {
+		expect(readTyped('.solve 2x = 0,6')).toEqual({ ok: true, text: '.solve 2x = 0.6' });
+	});
+
+	it('.stats 1,2,3 : commande de séries, forme corrigée', () => {
+		expect(readTyped('.stats 1,2,3')).toEqual({
+			ok: false,
+			message: 'Pour séparer des valeurs, utilise « ; » : .stats 1 ; 2 ; 3'
+		});
+	});
+
+	it('max(1,5) : refus avec la forme corrigée', () => {
+		expect(readTyped('max(1,5)')).toEqual({
+			ok: false,
+			message: 'Sépare les valeurs avec « ; » : max(1 ; 5)'
+		});
+	});
+
+	it('ligne vide : lue, vide', () => {
+		expect(readTypedPart('', '.aide')).toEqual({ ok: true, text: '' });
+	});
 });
