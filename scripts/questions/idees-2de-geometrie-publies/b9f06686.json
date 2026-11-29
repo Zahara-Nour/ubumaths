@@ -1,0 +1,940 @@
+{
+	"id": "b9f06686-9c65-4fe6-bb38-aa787fea30a1",
+	"title": "Coordonnées d'une somme de vecteurs",
+	"description": "u + v, u − v, AB + BC (Chasles) et 2u − 3v coordonnée par coordonnée (pièges : signe de v dans la différence, A − C)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u1)+(v1)}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(u2)+(v2)}}"
+				}
+			],
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\end{pmatrix}$.\n\nDonne les coordonnées du vecteur $\\vec{u}+\\vec{v}$.\n\n$$\\vec{u}+\\vec{v}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "-9..9"
+				},
+				{
+					"name": "u2",
+					"expression": "-9..9"
+				},
+				{
+					"name": "v1",
+					"expression": "-9..9"
+				},
+				{
+					"name": "v2",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["abs(u1)+abs(u2) > 0", "abs(v1)+abs(v2) > 0"],
+			"correction": {
+				"steps": [
+					"On calcule **coordonnée par coordonnée** : abscisse avec abscisse, ordonnée avec ordonnée.",
+					"$\\vec{u}+\\vec{v}\\begin{pmatrix}{{u1}}+{{v1;()}}\\\\{{u2}}+{{v2;()}}\\end{pmatrix}$, soit $\\vec{u}+\\vec{v}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}{{eval:(u1)+(v1)}}\\\\{{eval:(u2)+(v2)}}\\end{pmatrix}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u1)-(v1)}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(u2)-(v2)}}"
+				}
+			],
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\end{pmatrix}$.\n\nDonne les coordonnées du vecteur $\\vec{u}-\\vec{v}$.\n\n$$\\vec{u}-\\vec{v}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "-9..9"
+				},
+				{
+					"name": "u2",
+					"expression": "-9..9"
+				},
+				{
+					"name": "v1",
+					"expression": "-9..9"
+				},
+				{
+					"name": "v2",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["abs(u1)+abs(u2) > 0", "abs(v1)+abs(v2) > 0", "v1 < 0 || v2 < 0"],
+			"correction": {
+				"steps": [
+					"On calcule **coordonnée par coordonnée** : abscisse avec abscisse, ordonnée avec ordonnée. On retranche les coordonnées de $\\vec{v}$, avec leur signe.",
+					"$\\vec{u}-\\vec{v}\\begin{pmatrix}{{u1}}-{{v1;()}}\\\\{{u2}}-{{v2;()}}\\end{pmatrix}$, soit $\\vec{u}-\\vec{v}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}{{eval:(u1)-(v1)}}\\\\{{eval:(u2)-(v2)}}\\end{pmatrix}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(cx)-(ax)}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(cy)-(ay)}}"
+				}
+			],
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$ et $C({{cx}}\\,;\\,{{cy}})$.\n\nDonne les coordonnées du vecteur $\\overrightarrow{AB}+\\overrightarrow{BC}$.\n\n$$\\overrightarrow{AB}+\\overrightarrow{BC}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-9..9"
+				},
+				{
+					"name": "ay",
+					"expression": "-9..9"
+				},
+				{
+					"name": "bx",
+					"expression": "-9..9"
+				},
+				{
+					"name": "by",
+					"expression": "-9..9"
+				},
+				{
+					"name": "cx",
+					"expression": "-9..9"
+				},
+				{
+					"name": "cy",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["cx != ax", "cy != ay", "bx != ax", "bx != cx"],
+			"correction": {
+				"steps": [
+					"**Relation de Chasles** : $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$. (On peut aussi calculer $\\overrightarrow{AB}$ et $\\overrightarrow{BC}$, puis les additionner.)",
+					"$\\overrightarrow{AC}\\begin{pmatrix}{{cx}}-{{ax;()}}\\\\{{cy}}-{{ay;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}+\\overrightarrow{BC}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}{{eval:(cx)-(ax)}}\\\\{{eval:(cy)-(ay)}}\\end{pmatrix}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p)*(u1)+(q)*(v1)}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(p)*(u2)+(q)*(v2)}}"
+				}
+			],
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\end{pmatrix}$.\n\nDonne les coordonnées du vecteur $\\vec{w}={{p}}\\vec{u}{{q;+}}\\vec{v}$.\n\n$$\\vec{w}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "-9..9"
+				},
+				{
+					"name": "u2",
+					"expression": "-9..9"
+				},
+				{
+					"name": "v1",
+					"expression": "-9..9"
+				},
+				{
+					"name": "v2",
+					"expression": "-9..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [
+				"abs(u1)+abs(u2) > 0",
+				"abs(v1)+abs(v2) > 0",
+				"abs(u1) <= 6",
+				"abs(u2) <= 6",
+				"abs(v1) <= 6",
+				"abs(v2) <= 6"
+			],
+			"correction": {
+				"steps": [
+					"On calcule **coordonnée par coordonnée** : abscisse avec abscisse, ordonnée avec ordonnée. Chaque coordonnée est multipliée par le nombre devant le vecteur.",
+					"$\\vec{w}\\begin{pmatrix}{{p}}\\times{{u1;()}}+{{q;()}}\\times{{v1;()}}\\\\{{p}}\\times{{u2;()}}+{{q;()}}\\times{{v2;()}}\\end{pmatrix}$",
+					"$\\vec{w}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}{{eval:(p)*(u1)+(q)*(v1)}}\\\\{{eval:(p)*(u2)+(q)*(v2)}}\\end{pmatrix}}$"
+				]
+			}
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{xa}}\\,;\\,{{ya}})$, $B({{xb}}\\,;\\,{{yb}})$, $C({{xc}}\\,;\\,{{yc}})$ et $D({{xd}}\\,;\\,{{yd}})$.\n\nDonne les coordonnées du vecteur $\\overrightarrow{AB}+\\overrightarrow{CD}$.\n\n$$\\overrightarrow{AB}+\\overrightarrow{CD}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xb",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yb",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xc",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yc",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xd",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yd",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["xb != xa", "yb != ya", "xd != xc", "yd != yc", "xc != xb"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(xb)-(xa)+(xd)-(xc)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((xb)-(xa))+((xc)-(xd))}}",
+							"message": "$\\overrightarrow{CD}$ se calcule extrémité moins origine : $x_D - x_C$.",
+							"label": "CD à l'envers"
+						},
+						{
+							"answer": "{{eval:(xd)-(xa)}}",
+							"message": "Pas de relation de Chasles ici : $B$ et $C$ sont différents, la somme n'est pas $\\overrightarrow{AD}$.",
+							"label": "Chasles appliquée à tort"
+						},
+						{
+							"answer": "{{eval:((xa)-(xb))+((xc)-(xd))}}",
+							"message": "Tu as calculé les deux vecteurs à l'envers : extrémité moins origine.",
+							"label": "Deux vecteurs à l'envers"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(yb)-(ya)+(yd)-(yc)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((yb)-(ya))+((yc)-(yd))}}",
+							"message": "$\\overrightarrow{CD}$ se calcule extrémité moins origine : $y_D - y_C$.",
+							"label": "CD à l'envers"
+						},
+						{
+							"answer": "{{eval:(yd)-(ya)}}",
+							"message": "Pas de relation de Chasles ici : $B$ et $C$ sont différents, la somme n'est pas $\\overrightarrow{AD}$.",
+							"label": "Chasles appliquée à tort"
+						},
+						{
+							"answer": "{{eval:((ya)-(yb))+((yc)-(yd))}}",
+							"message": "Tu as calculé les deux vecteurs à l'envers : extrémité moins origine.",
+							"label": "Deux vecteurs à l'envers"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ et $C$ sont différents : pas de relation de Chasles. On calcule les coordonnées de chaque vecteur, puis on les additionne **coordonnée par coordonnée**.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{xb}}-{{xa;()}}\\\\{{yb}}-{{ya;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}\\begin{pmatrix}{{eval:(xb)-(xa)}}\\\\{{eval:(yb)-(ya)}}\\end{pmatrix}$, et $\\overrightarrow{CD}\\begin{pmatrix}{{xd}}-{{xc;()}}\\\\{{yd}}-{{yc;()}}\\end{pmatrix}$, soit $\\overrightarrow{CD}\\begin{pmatrix}{{eval:(xd)-(xc)}}\\\\{{eval:(yd)-(yc)}}\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}+\\overrightarrow{CD}\\begin{pmatrix}{{eval:(xb)-(xa)}}+{{eval:(xd)-(xc);()}}\\\\{{eval:(yb)-(ya)}}+{{eval:(yd)-(yc);()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}+\\overrightarrow{CD}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}{{eval:(xb)-(xa)+(xd)-(xc)}}\\\\{{eval:(yb)-(ya)+(yd)-(yc)}}\\end{pmatrix}}$."
+				]
+			},
+			"hint": "Les deux vecteurs ne se suivent pas : calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{CD}$ (extrémité moins origine), puis additionne-les."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{xa}}\\,;\\,{{ya}})$, $B({{xb}}\\,;\\,{{yb}})$, $C({{xc}}\\,;\\,{{yc}})$ et $D({{xd}}\\,;\\,{{yd}})$.\n\nDonne les coordonnées du vecteur $\\overrightarrow{AB}-\\overrightarrow{CD}$.\n\n$$\\overrightarrow{AB}-\\overrightarrow{CD}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xb",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yb",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xc",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yc",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xd",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yd",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["xb != xa", "yb != ya", "xd != xc", "yd != yc", "xc != xb"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(xb)-(xa)-((xd)-(xc))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((xb)-(xa))+((xd)-(xc))}}",
+							"message": "Tu as additionné : ici, on retranche les coordonnées de $\\overrightarrow{CD}$.",
+							"label": "Somme au lieu de la différence"
+						},
+						{
+							"answer": "{{eval:((xd)-(xc))-((xb)-(xa))}}",
+							"message": "Tu as calculé $\\overrightarrow{CD}-\\overrightarrow{AB}$ : l'ordre compte.",
+							"label": "CD − AB"
+						},
+						{
+							"answer": "{{eval:((xb)-(xa))-(xd)-(xc)}}",
+							"message": "Retrancher $x_D - x_C$, c'est retrancher $x_D$ et ajouter $x_C$ : mets des parenthèses.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(yb)-(ya)-((yd)-(yc))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((yb)-(ya))+((yd)-(yc))}}",
+							"message": "Tu as additionné : ici, on retranche les coordonnées de $\\overrightarrow{CD}$.",
+							"label": "Somme au lieu de la différence"
+						},
+						{
+							"answer": "{{eval:((yd)-(yc))-((yb)-(ya))}}",
+							"message": "Tu as calculé $\\overrightarrow{CD}-\\overrightarrow{AB}$ : l'ordre compte.",
+							"label": "CD − AB"
+						},
+						{
+							"answer": "{{eval:((yb)-(ya))-(yd)-(yc)}}",
+							"message": "Retrancher $y_D - y_C$, c'est retrancher $y_D$ et ajouter $y_C$ : mets des parenthèses.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule les coordonnées de chaque vecteur, puis on retranche **coordonnée par coordonnée** celles de $\\overrightarrow{CD}$, avec leur signe.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{xb}}-{{xa;()}}\\\\{{yb}}-{{ya;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}\\begin{pmatrix}{{eval:(xb)-(xa)}}\\\\{{eval:(yb)-(ya)}}\\end{pmatrix}$, et $\\overrightarrow{CD}\\begin{pmatrix}{{xd}}-{{xc;()}}\\\\{{yd}}-{{yc;()}}\\end{pmatrix}$, soit $\\overrightarrow{CD}\\begin{pmatrix}{{eval:(xd)-(xc)}}\\\\{{eval:(yd)-(yc)}}\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}-\\overrightarrow{CD}\\begin{pmatrix}{{eval:(xb)-(xa)}}-{{eval:(xd)-(xc);()}}\\\\{{eval:(yb)-(ya)}}-{{eval:(yd)-(yc);()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}-\\overrightarrow{CD}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}{{eval:(xb)-(xa)-((xd)-(xc))}}\\\\{{eval:(yb)-(ya)-((yd)-(yc))}}\\end{pmatrix}}$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{CD}$ (extrémité moins origine), puis retranche-les, abscisse avec abscisse, ordonnée avec ordonnée."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{if:u1<0|-}}\\dfrac{ {{eval:abs(u1)}} }{ {{q1}} }\\\\{{if:u2<0|-}}\\dfrac{ {{eval:abs(u2)}} }{ {{q1}} }\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{if:v1<0|-}}\\dfrac{ {{eval:abs(v1)}} }{ {{q2}} }\\\\{{if:v2<0|-}}\\dfrac{ {{eval:abs(v2)}} }{ {{q2}} }\\end{pmatrix}$.\n\nDonne les coordonnées du vecteur $\\vec{u}+\\vec{v}$, en valeurs exactes.\n\n$$\\vec{u}+\\vec{v}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "q1",
+					"expression": "2..4"
+				},
+				{
+					"name": "dq",
+					"expression": "1..2"
+				},
+				{
+					"name": "q2",
+					"expression": "eval:2+((q1)-2+(dq))-3*floor(((q1)-2+(dq))/3)"
+				},
+				{
+					"name": "L",
+					"expression": "eval:(q1)*(q2)/(1+(1-((q1)-2*floor((q1)/2)))*(1-((q2)-2*floor((q2)/2))))"
+				},
+				{
+					"name": "su1",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ku1",
+					"expression": "0..1"
+				},
+				{
+					"name": "ru1",
+					"expression": "0|1"
+				},
+				{
+					"name": "u1",
+					"expression": "eval:(su1)*((q1)*(ku1)+1+(ru1)*((q1)-2))"
+				},
+				{
+					"name": "su2",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ku2",
+					"expression": "0..1"
+				},
+				{
+					"name": "ru2",
+					"expression": "0|1"
+				},
+				{
+					"name": "u2",
+					"expression": "eval:(su2)*((q1)*(ku2)+1+(ru2)*((q1)-2))"
+				},
+				{
+					"name": "sv1",
+					"expression": "1|-1"
+				},
+				{
+					"name": "kv1",
+					"expression": "0..1"
+				},
+				{
+					"name": "rv1",
+					"expression": "0|1"
+				},
+				{
+					"name": "v1",
+					"expression": "eval:(sv1)*((q2)*(kv1)+1+(rv1)*((q2)-2))"
+				},
+				{
+					"name": "sv2",
+					"expression": "1|-1"
+				},
+				{
+					"name": "kv2",
+					"expression": "0..1"
+				},
+				{
+					"name": "rv2",
+					"expression": "0|1"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:(sv2)*((q2)*(kv2)+1+(rv2)*((q2)-2))"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(u1)/(q1)+(v1)/(q2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u1)+(v1))/((q1)+(q2))}}",
+							"message": "On n'additionne pas les dénominateurs : réduis d'abord les deux fractions au même dénominateur.",
+							"label": "Numérateurs et dénominateurs additionnés"
+						},
+						{
+							"answer": "{{eval:((u1)+(v1))/(L)}}",
+							"message": "Au même dénominateur, multiplie aussi les numérateurs.",
+							"label": "Numérateurs non multipliés"
+						},
+						{
+							"answer": "{{eval:(u1)/(q1)-(v1)/(q2)}}",
+							"message": "Tu as soustrait : pour $\\vec{u}+\\vec{v}$, on additionne les coordonnées.",
+							"label": "Différence au lieu de la somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(u2)/(q1)+(v2)/(q2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u2)+(v2))/((q1)+(q2))}}",
+							"message": "On n'additionne pas les dénominateurs : réduis d'abord les deux fractions au même dénominateur.",
+							"label": "Numérateurs et dénominateurs additionnés"
+						},
+						{
+							"answer": "{{eval:((u2)+(v2))/(L)}}",
+							"message": "Au même dénominateur, multiplie aussi les numérateurs.",
+							"label": "Numérateurs non multipliés"
+						},
+						{
+							"answer": "{{eval:(u2)/(q1)-(v2)/(q2)}}",
+							"message": "Tu as soustrait : pour $\\vec{u}+\\vec{v}$, on additionne les coordonnées.",
+							"label": "Différence au lieu de la somme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule **coordonnée par coordonnée** : abscisse avec abscisse, ordonnée avec ordonnée. Les fractions s'additionnent au même dénominateur ${{L}}$.",
+					"Abscisse : ${{if:u1<0|-}}\\dfrac{ {{eval:abs(u1)}} }{ {{q1}} }+{{if:v1<0|\\left(-\\dfrac{ {{eval:abs(v1)}} }{ {{q2}} }\\right)|\\dfrac{ {{v1}} }{ {{q2}} }}}=\\dfrac{ {{eval:(u1)*(L)/(q1)}}+{{eval:(v1)*(L)/(q2);()}} }{ {{L}} }=\\textcolor{{{color:primary.0}}}{{{eval:(u1)/(q1)+(v1)/(q2)}}}$.",
+					"Ordonnée : ${{if:u2<0|-}}\\dfrac{ {{eval:abs(u2)}} }{ {{q1}} }+{{if:v2<0|\\left(-\\dfrac{ {{eval:abs(v2)}} }{ {{q2}} }\\right)|\\dfrac{ {{v2}} }{ {{q2}} }}}=\\dfrac{ {{eval:(u2)*(L)/(q1)}}+{{eval:(v2)*(L)/(q2);()}} }{ {{L}} }=\\textcolor{{{color:primary.1}}}{{{eval:(u2)/(q1)+(v2)/(q2)}}}$."
+				]
+			},
+			"hint": "Additionne abscisse avec abscisse, ordonnée avec ordonnée. Pour additionner deux fractions, mets-les d'abord au même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "-2",
+				"v1": "-5",
+				"v2": "4"
+			},
+			"description": "(3 ; −2) + (−5 ; 4) = (−2 ; 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8", "-6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "-2",
+				"v1": "-5",
+				"v2": "4"
+			},
+			"description": "Erreur : différence (8 ; −6)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8", "-6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "-2",
+				"v1": "-5",
+				"v2": "4"
+			},
+			"description": "(3 ; −2) − (−5 ; 4) = (8 ; −6)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u1": "3",
+				"u2": "-2",
+				"v1": "-5",
+				"v2": "4"
+			},
+			"description": "Erreur : signe de v oublié (−2 ; 2)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3", "-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"bx": "-3",
+				"by": "5",
+				"cx": "4",
+				"cy": "-1"
+			},
+			"description": "AB + BC = AC = (3 ; −3)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-3", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"bx": "-3",
+				"by": "5",
+				"cx": "4",
+				"cy": "-1"
+			},
+			"description": "Erreur : A − C (−3 ; 3)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9", "-16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"u1": "3",
+				"u2": "-2",
+				"v1": "-1",
+				"v2": "4"
+			},
+			"description": "2u − 3v = (9 ; −16)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3", "8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"u1": "3",
+				"u2": "-2",
+				"v1": "-1",
+				"v2": "4"
+			},
+			"description": "Erreur : 2u + 3v (3 ; 8)",
+			"variationIndex": 3
+		},
+		{
+			"description": "AB(3 ; −3) + CD(2 ; 2) = (5 ; −1)",
+			"variationIndex": 4,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5", "-1"]
+		},
+		{
+			"description": "Erreur : CD à l'envers (1)",
+			"variationIndex": 4,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CD}$ se calcule extrémité moins origine : $x_D - x_C$."
+			},
+			"answers": ["1", "-1"]
+		},
+		{
+			"description": "Erreur : AD (−1)",
+			"variationIndex": 4,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pas de relation de Chasles ici : $B$ et $C$ sont différents, la somme n'est pas $\\overrightarrow{AD}$."
+			},
+			"answers": ["-1", "-1"]
+		},
+		{
+			"description": "Erreur : les deux à l'envers (−5)",
+			"variationIndex": 4,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé les deux vecteurs à l'envers : extrémité moins origine."
+			},
+			"answers": ["-5", "-1"]
+		},
+		{
+			"description": "Erreur : y, CD à l'envers (−5)",
+			"variationIndex": 4,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CD}$ se calcule extrémité moins origine : $y_D - y_C$."
+			},
+			"answers": ["5", "-5"]
+		},
+		{
+			"description": "AB(3 ; −3) − CD(2 ; 2) = (1 ; −5)",
+			"variationIndex": 5,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "-5"]
+		},
+		{
+			"description": "Erreur : somme (5)",
+			"variationIndex": 5,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : ici, on retranche les coordonnées de $\\overrightarrow{CD}$."
+			},
+			"answers": ["5", "-5"]
+		},
+		{
+			"description": "Erreur : CD − AB (−1)",
+			"variationIndex": 5,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\overrightarrow{CD}-\\overrightarrow{AB}$ : l'ordre compte."
+			},
+			"answers": ["-1", "-5"]
+		},
+		{
+			"description": "Erreur : 3 − 0 − (−2) = 5… y : −3 − 5 − 3 = −11",
+			"variationIndex": 5,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"xb": "4",
+				"yb": "-1",
+				"xc": "-2",
+				"yc": "3",
+				"xd": "0",
+				"yd": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retrancher $y_D - y_C$, c'est retrancher $y_D$ et ajouter $y_C$ : mets des parenthèses."
+			},
+			"answers": ["1", "-11"]
+		},
+		{
+			"description": "u(2/3 ; −1/3) + v(3/4 ; 5/4) = (17/12 ; 11/12)",
+			"variationIndex": 6,
+			"variables": {
+				"q1": "3",
+				"dq": "1",
+				"q2": "4",
+				"L": "12",
+				"su1": "1",
+				"ku1": "0",
+				"ru1": "1",
+				"u1": "2",
+				"su2": "-1",
+				"ku2": "0",
+				"ru2": "0",
+				"u2": "-1",
+				"sv1": "1",
+				"kv1": "0",
+				"rv1": "1",
+				"v1": "3",
+				"sv2": "1",
+				"kv2": "1",
+				"rv2": "0",
+				"v2": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{17}{12}", "\\frac{11}{12}"]
+		},
+		{
+			"description": "Erreur : (2 + 3)/(3 + 4) = 5/7",
+			"variationIndex": 6,
+			"variables": {
+				"q1": "3",
+				"dq": "1",
+				"q2": "4",
+				"L": "12",
+				"su1": "1",
+				"ku1": "0",
+				"ru1": "1",
+				"u1": "2",
+				"su2": "-1",
+				"ku2": "0",
+				"ru2": "0",
+				"u2": "-1",
+				"sv1": "1",
+				"kv1": "0",
+				"rv1": "1",
+				"v1": "3",
+				"sv2": "1",
+				"kv2": "1",
+				"rv2": "0",
+				"v2": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les dénominateurs : réduis d'abord les deux fractions au même dénominateur."
+			},
+			"answers": ["\\frac{5}{7}", "\\frac{11}{12}"]
+		},
+		{
+			"description": "Erreur : (2 + 3)/12 = 5/12",
+			"variationIndex": 6,
+			"variables": {
+				"q1": "3",
+				"dq": "1",
+				"q2": "4",
+				"L": "12",
+				"su1": "1",
+				"ku1": "0",
+				"ru1": "1",
+				"u1": "2",
+				"su2": "-1",
+				"ku2": "0",
+				"ru2": "0",
+				"u2": "-1",
+				"sv1": "1",
+				"kv1": "0",
+				"rv1": "1",
+				"v1": "3",
+				"sv2": "1",
+				"kv2": "1",
+				"rv2": "0",
+				"v2": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au même dénominateur, multiplie aussi les numérateurs."
+			},
+			"answers": ["\\frac{5}{12}", "\\frac{11}{12}"]
+		},
+		{
+			"description": "Erreur : différence (−1/12)",
+			"variationIndex": 6,
+			"variables": {
+				"q1": "3",
+				"dq": "1",
+				"q2": "4",
+				"L": "12",
+				"su1": "1",
+				"ku1": "0",
+				"ru1": "1",
+				"u1": "2",
+				"su2": "-1",
+				"ku2": "0",
+				"ru2": "0",
+				"u2": "-1",
+				"sv1": "1",
+				"kv1": "0",
+				"rv1": "1",
+				"v1": "3",
+				"sv2": "1",
+				"kv2": "1",
+				"rv2": "0",
+				"v2": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : pour $\\vec{u}+\\vec{v}$, on additionne les coordonnées."
+			},
+			"answers": ["-\\frac{1}{12}", "\\frac{11}{12}"]
+		},
+		{
+			"description": "Erreur : y, (−1 + 5)/7 = 4/7",
+			"variationIndex": 6,
+			"variables": {
+				"q1": "3",
+				"dq": "1",
+				"q2": "4",
+				"L": "12",
+				"su1": "1",
+				"ku1": "0",
+				"ru1": "1",
+				"u1": "2",
+				"su2": "-1",
+				"ku2": "0",
+				"ru2": "0",
+				"u2": "-1",
+				"sv1": "1",
+				"kv1": "0",
+				"rv1": "1",
+				"v1": "3",
+				"sv2": "1",
+				"kv2": "1",
+				"rv2": "0",
+				"v2": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les dénominateurs : réduis d'abord les deux fractions au même dénominateur."
+			},
+			"answers": ["\\frac{17}{12}", "\\frac{4}{7}"]
+		}
+	]
+}

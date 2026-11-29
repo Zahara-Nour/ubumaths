@@ -8,6 +8,8 @@
  *
  * Vérifie les messages réels du worker (essai raté, `None`, syntaxe, fonction absente,
  * erreur à l'exécution, boucle sans fin) : le test simulé suppose leur forme.
+ *
+ * Hasard : la solution et l'élève tirent les mêmes nombres (graine refixée avant chaque appel).
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
@@ -94,6 +96,47 @@ describe('judgePythonCase — vrai Pyodide', () => {
 			"seuil(2) : ton programme s’arrête sur une erreur ligne 5 : NameError: name 'q' is not defined."
 		);
 	}, 30_000);
+
+	describe('hasard : la solution et l’élève tirent les mêmes dés', () => {
+		const SOLUTION_DE = [
+			'from random import randint',
+			'',
+			'def lancer(n):',
+			'    compte = 0',
+			'    for i in range(n):',
+			'        de = randint(1, 6)',
+			'        if de == 6:',
+			'            compte = compte + 1',
+			'    return compte'
+		].join('\n');
+		const ATTENDU_DE: PythonExpected = {
+			fonction: 'lancer',
+			solution: SOLUTION_DE,
+			essais: ['lancer(10)', 'lancer(50)', 'lancer(200)'],
+			exiger: ['boucle']
+		};
+
+		it('l’élève garde la ligne du dé et compte les 6 : juste', async () => {
+			const eleve = SOLUTION_DE.replace('compte = compte + 1', 'compte += 1');
+			expect(await judgePythonCase(SOLUTION_DE, ATTENDU_DE, executor)).toEqual({ juste: true });
+			expect(await judgePythonCase(eleve, ATTENDU_DE, executor)).toEqual({ juste: true });
+		}, 30_000);
+
+		it('`import random` et `random.randint` au lieu de `from random import randint` : juste', async () => {
+			const eleve = SOLUTION_DE.replace('from random import randint', 'import random').replace(
+				'de = randint(1, 6)',
+				'de = random.randint(1, 6)'
+			);
+			expect(await judgePythonCase(eleve, ATTENDU_DE, executor)).toEqual({ juste: true });
+		}, 30_000);
+
+		it('l’élève compte les 5 : faux, avec le message d’un essai raté', async () => {
+			const faux = SOLUTION_DE.replace('if de == 6', 'if de == 5');
+			const verdict = await judgePythonCase(faux, ATTENDU_DE, executor);
+			expect(verdict.juste).toBe(false);
+			expect(verdict.message).toMatch(/^lancer\(\d+\) : ta fonction rend \d+, on attendait \d+\.$/);
+		}, 30_000);
+	});
 
 	it('boucle sans fin : « ne s’arrête pas », le worker est signalé bloqué', async () => {
 		let stuck = false;

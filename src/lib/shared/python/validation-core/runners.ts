@@ -1017,7 +1017,13 @@ _chiphre_fc_passed = _chiphre_compare(_chiphre_fc_actual, _chiphre_fc_expected, 
 /**
  * Run a single generated case: seed RNG, build args via the teacher's
  * generator code, deep-copy them, call reference and student
- * side-by-side, compare. Reference-side failures (bad generator,
+ * side-by-side, compare.
+ *
+ * Le hasard est refixé (même graine) juste avant l'appel de la solution
+ * et juste avant celui de l'élève : un programme qui tire au hasard
+ * (`randint`…) voit les mêmes nombres des deux côtés. Sans cela, l'élève
+ * tirait la suite des nombres de la solution et un programme juste était
+ * compté faux. Reference-side failures (bad generator,
  * reference throws) are flagged `teacher_error`; student-side failures
  * are `student_error`.
  */
@@ -1045,6 +1051,7 @@ if not isinstance(_chiphre_args, tuple):
     raise TypeError('Le générateur doit renvoyer un tuple d\\'arguments (une virgule est nécessaire, ex: (x,))')
 
 _chiphre_ref_args = _chiphre_copy.deepcopy(_chiphre_args)
+_chiphre_random.seed(_chiphre_seed_value)
 _chiphre_expected = _chiphre_ref_func(*_chiphre_ref_args)
 {'args_repr': repr(_chiphre_args), 'expected_repr': repr(_chiphre_expected)}
 `,
@@ -1062,6 +1069,7 @@ _chiphre_expected = _chiphre_ref_func(*_chiphre_ref_args)
 			const phaseB = (await pyodide.runPythonAsync(
 				`
 _chiphre_stu_args = _chiphre_copy.deepcopy(_chiphre_args)
+_chiphre_random.seed(_chiphre_seed_value)
 _chiphre_actual = ${fnName}(*_chiphre_stu_args)
 _chiphre_passed = _chiphre_compare(_chiphre_actual, _chiphre_expected, _chiphre_eps_abs, _chiphre_eps_rel)
 {'passed': _chiphre_passed, 'actual_repr': repr(_chiphre_actual)}

@@ -1,0 +1,1378 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-319"
+	},
+	"title": "Point d'intersection de deux droites lu sur un graphique",
+	"description": "Coordonnées du point d'intersection de deux droites tracées : lu quand il est à coordonnées entières, calculé à partir des équations réduites lues quand ses coordonnées sont demi-entières ou qu'il est hors de la fenêtre ; pièges : coordonnées inversées, lecture à une graduation près, pente lue à l'envers, signe en résolvant",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les droites $d_1$ et $d_2$ sont tracées dans le repère ci-dessous. Elles se coupent en un point $I$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m1}})*(x-({{a}}))+({{b}})   bleu   nom=d_1\ng(x) = ({{n2}})*(x-({{a}}))/({{q2}})+({{b}})   rouge   nom=d_2\ntaille: moyenne\ndescription: Deux droites sécantes d_1 et d_2 dans un repère gradué de 1 en 1, de −6 à 6.\n```\n\nLis les coordonnées du point $I$.\n\n$I(?\\,;?)$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "m1",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "n2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "q2",
+					"expression": "1|2|3"
+				}
+			],
+			"conditions": [
+				"gcd(abs(n2), q2) == 1",
+				"abs(n2/q2) <= 3",
+				"abs(n2/q2 - m1) >= 1/2",
+				"abs(a-b) >= 2",
+				"(abs(a+q2) <= 6 and abs(b+n2) <= 6) or (abs(a-q2) <= 6 and abs(b-n2) <= 6)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Tu as échangé l'abscisse et l'ordonnée : l'abscisse se lit sur l'axe horizontal.",
+							"label": "Coordonnées inversées"
+						},
+						{
+							"answer": "{{eval:a+1}}",
+							"message": "Relis l'abscisse : suis la ligne verticale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des abscisses.",
+							"label": "Abscisse lue une graduation trop loin"
+						},
+						{
+							"answer": "{{eval:a-1}}",
+							"message": "Relis l'abscisse : suis la ligne verticale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des abscisses.",
+							"label": "Abscisse lue une graduation trop tôt"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as échangé l'abscisse et l'ordonnée : l'ordonnée se lit sur l'axe vertical.",
+							"label": "Coordonnées inversées"
+						},
+						{
+							"answer": "{{eval:b+1}}",
+							"message": "Relis l'ordonnée : suis la ligne horizontale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des ordonnées.",
+							"label": "Ordonnée lue une graduation trop haut"
+						},
+						{
+							"answer": "{{eval:b-1}}",
+							"message": "Relis l'ordonnée : suis la ligne horizontale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des ordonnées.",
+							"label": "Ordonnée lue une graduation trop bas"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $I$ est le seul point commun aux deux droites.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m1}})*(x-({{a}}))+({{b}})   bleu   nom=d_1\ng(x) = ({{n2}})*(x-({{a}}))/({{q2}})+({{b}})   rouge   nom=d_2\npoints: I({{a}} ; {{b}})\ntaille: moyenne\ndescription: Les droites d_1 et d_2 et leur point d'intersection I.\n```",
+					"Son abscisse se lit sur l'axe horizontal, son ordonnée sur l'axe vertical : $I(\\textcolor{{{color:primary.0}}}{{{a}}}\\,;\\textcolor{{{color:primary.0}}}{{{b}}})$."
+				]
+			},
+			"hint": "Repère le point où les deux droites se croisent, puis lis son abscisse sur l'axe horizontal et son ordonnée sur l'axe vertical."
+		},
+		{
+			"statement": "Les droites $d_1$ et $d_2$ sont tracées dans le repère ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m1}})*x+({{p1}})   bleu   nom=d_1\ng(x) = ({{m2}})*x+({{p2}})   rouge   nom=d_2\ntaille: moyenne\ndescription: Deux droites sécantes d_1 et d_2 dans un repère gradué de 1 en 1, de −6 à 6.\n```\n\n1. Lis l'**équation réduite** de chacune des deux droites.\n\nÉquation réduite de $d_1$ : $?$\n\nÉquation réduite de $d_2$ : $?$\n\n2. Les droites se coupent en un point $I$. Ses coordonnées ne sont pas entières : on ne peut pas les lire avec précision. Calcule ses coordonnées à partir des deux équations.\n\n$I(?\\,;?)$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1|3"
+				},
+				{
+					"name": "sg",
+					"expression": "-1|1"
+				},
+				{
+					"name": "m1",
+					"expression": "eval:sg*u"
+				},
+				{
+					"name": "s",
+					"expression": "-1|1"
+				},
+				{
+					"name": "m2",
+					"expression": "eval:m1-2*s"
+				},
+				{
+					"name": "p1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "dp",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "t",
+					"expression": "-1|1"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:p1+t*dp"
+				}
+			],
+			"conditions": [
+				"abs(m2) <= 3",
+				"p2 != 0",
+				"abs(p2) <= 4",
+				"m1 != 1",
+				"abs((p2-p1)/(m1-m2)) <= 5",
+				"abs(m1*((p2-p1)/(m1-m2))+p1) <= 5",
+				"((p2-p1)/(m1-m2))+(m1*((p2-p1)/(m1-m2))+p1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{m1}}x{{p1;+}}",
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:p1}}x{{eval:m1;+}}",
+							"message": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$.",
+							"label": "Pente et ordonnée à l'origine échangées"
+						},
+						{
+							"answer": "y={{eval:-(m1)}}x{{eval:p1;+}}",
+							"message": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative.",
+							"label": "Signe de la pente"
+						},
+						{
+							"answer": "y={{eval:1/m1}}x{{eval:p1;+}}",
+							"message": "La pente, c'est le déplacement vertical divisé par le déplacement horizontal, pas l'inverse.",
+							"label": "Pente horizontal sur vertical"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "y={{m2}}x{{p2;+}}",
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:p2}}x{{eval:m2;+}}",
+							"message": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$.",
+							"label": "Pente et ordonnée à l'origine échangées"
+						},
+						{
+							"answer": "y={{eval:-(m2)}}x{{eval:p2;+}}",
+							"message": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative.",
+							"label": "Signe de la pente"
+						},
+						{
+							"answer": "y={{eval:1/m2}}x{{eval:p2;+}}",
+							"message": "La pente, c'est le déplacement vertical divisé par le déplacement horizontal, pas l'inverse.",
+							"label": "Pente horizontal sur vertical"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(p2-p1)/(m1-m2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m1*((p2-p1)/(m1-m2))+p1}}",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point $I$.",
+							"label": "Coordonnées inversées"
+						},
+						{
+							"answer": "{{eval:-((p2-p1)/(m1-m2))}}",
+							"message": "Vérifie les signes : regroupe les termes en $x$ d'un côté du signe égal et les nombres de l'autre, en changeant le signe de ce qui change de côté.",
+							"label": "Signe de l'abscisse"
+						},
+						{
+							"answer": "{{eval:p2-p1}}",
+							"message": "Il reste à diviser par le coefficient de $x$ pour trouver l'abscisse.",
+							"label": "Division oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m1*((p2-p1)/(m1-m2))+p1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p2-p1)/(m1-m2)}}",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point $I$.",
+							"label": "Coordonnées inversées"
+						},
+						{
+							"answer": "{{eval:(m1)*((p2-p1)/(m1-m2))}}",
+							"message": "Pour trouver l'ordonnée, remplace $x$ dans l'équation de $d_1$ sans oublier l'ordonnée à l'origine.",
+							"label": "Ordonnée à l'origine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d_1$ coupe l'axe des ordonnées en ${{p1}}$ ; quand on avance de $1$, elle {{if:m1>0|monte|descend}} de ${{eval:abs(m1)}}$ : $d_1 : y = \\textcolor{{{color:primary.0}}}{{{if:m1==1|x}}{{if:m1==-1|-x}}{{if:abs(m1)!=1|{{eval:m1}}x}} {{p1;+}}}$.",
+					"$d_2$ coupe l'axe des ordonnées en ${{p2}}$ ; quand on avance de $1$, elle {{if:m2>0|monte|descend}} de ${{eval:abs(m2)}}$ : $d_2 : y = \\textcolor{{{color:primary.0}}}{{{if:m2==1|x}}{{if:m2==-1|-x}}{{if:abs(m2)!=1|{{eval:m2}}x}} {{p2;+}}}$.",
+					"$I$ est sur les deux droites : son abscisse vérifie ${{m1}}x {{p1;+}} = {{m2}}x {{p2;+}}$, soit ${{eval:m1-m2}}x = {{eval:p2-p1}}$, donc $x = \\textcolor{{{color:primary.0}}}{{{eval:(p2-p1)/(m1-m2)}}}$.",
+					"Son ordonnée : $y = {{m1}} \\times \\left( {{eval:(p2-p1)/(m1-m2)}} \\right) {{p1;+}} = \\textcolor{{{color:primary.0}}}{{{eval:m1*((p2-p1)/(m1-m2))+p1}}}$.",
+					"Donc $I\\left( \\textcolor{{{color:primary.0}}}{{{eval:(p2-p1)/(m1-m2)}}}\\,;\\textcolor{{{color:primary.0}}}{{{eval:m1*((p2-p1)/(m1-m2))+p1}}} \\right)$."
+				]
+			},
+			"hint": "Pour chaque droite, lis l'ordonnée à l'origine sur l'axe des ordonnées, puis la pente en avançant de $1$. Le point $I$ vérifie les deux équations à la fois."
+		},
+		{
+			"statement": "Les droites $d_1$ et $d_2$ sont tracées dans le repère ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n1}})/({{q}})*x+({{p1}})   bleu   nom=d_1\ng(x) = ({{n2}})/({{q}})*x+({{p2}})   rouge   nom=d_2\ntaille: moyenne\ndescription: Deux droites d_1 et d_2 dans un repère gradué de 1 en 1, de −6 à 6 ; elles ne se coupent pas dans la fenêtre.\n```\n\n1. Lis l'**équation réduite** de chacune des deux droites.\n\nÉquation réduite de $d_1$ : $?$\n\nÉquation réduite de $d_2$ : $?$\n\n2. Les droites se coupent en un point $I$. Ce point n'est pas dans la fenêtre du graphique. Calcule ses coordonnées à partir des deux équations.\n\n$I(?\\,;?)$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "n1",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "s",
+					"expression": "-1|1"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:n1-s*(q-1)"
+				},
+				{
+					"name": "p1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "p2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "X",
+					"expression": "eval:s*q*(p2-p1)/(q-1)"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:n1*X/q+p1"
+				}
+			],
+			"conditions": [
+				"abs(n1) <= 2*q",
+				"n2 != 0",
+				"abs(n2) <= 2*q",
+				"n1 != q",
+				"mod(abs(p2-p1), q-1) == 0",
+				"abs(X) > 6 or abs(Y) > 6",
+				"abs(X) <= 15",
+				"abs(Y) <= 15",
+				"X + Y != 0",
+				"Y != p2-p1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:n1/q}}x{{p1;+}}",
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:p1}}x{{eval:n1/q;+}}",
+							"message": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$.",
+							"label": "Pente et ordonnée à l'origine échangées"
+						},
+						{
+							"answer": "y={{eval:-(n1/q)}}x{{eval:p1;+}}",
+							"message": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative.",
+							"label": "Signe de la pente"
+						},
+						{
+							"answer": "y={{eval:q/n1}}x{{eval:p1;+}}",
+							"message": "La pente, c'est le déplacement vertical divisé par le déplacement horizontal, pas l'inverse.",
+							"label": "Pente horizontal sur vertical"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "y={{eval:n2/q}}x{{p2;+}}",
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:p2}}x{{eval:n2/q;+}}",
+							"message": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$.",
+							"label": "Pente et ordonnée à l'origine échangées"
+						},
+						{
+							"answer": "y={{eval:-(n2/q)}}x{{eval:p2;+}}",
+							"message": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative.",
+							"label": "Signe de la pente"
+						},
+						{
+							"answer": "y={{eval:q/n2}}x{{eval:p2;+}}",
+							"message": "La pente, c'est le déplacement vertical divisé par le déplacement horizontal, pas l'inverse.",
+							"label": "Pente horizontal sur vertical"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:X}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Y}}",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point $I$.",
+							"label": "Coordonnées inversées"
+						},
+						{
+							"answer": "{{eval:-(X)}}",
+							"message": "Vérifie les signes : regroupe les termes en $x$ d'un côté du signe égal et les nombres de l'autre, en changeant le signe de ce qui change de côté.",
+							"label": "Signe de l'abscisse"
+						},
+						{
+							"answer": "{{eval:p2-p1}}",
+							"message": "Il reste à diviser par le coefficient de $x$ pour trouver l'abscisse.",
+							"label": "Division oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:Y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:X}}",
+							"message": "Tu as échangé l'abscisse et l'ordonnée du point $I$.",
+							"label": "Coordonnées inversées"
+						},
+						{
+							"answer": "{{eval:(n1/q)*(X)}}",
+							"message": "Pour trouver l'ordonnée, remplace $x$ dans l'équation de $d_1$ sans oublier l'ordonnée à l'origine.",
+							"label": "Ordonnée à l'origine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d_1$ coupe l'axe des ordonnées en ${{p1}}$ ; quand on avance de ${{q}}$, elle {{if:n1>0|monte|descend}} de ${{eval:abs(n1)}}$ : sa pente est ${{eval:n1/q}}$ et $d_1 : y = \\textcolor{{{color:primary.0}}}{{{if:n1/q==1|x}}{{if:n1/q==-1|-x}}{{if:abs(n1/q)!=1|{{eval:n1/q}}x}} {{p1;+}}}$.",
+					"$d_2$ coupe l'axe des ordonnées en ${{p2}}$ ; quand on avance de ${{q}}$, elle {{if:n2>0|monte|descend}} de ${{eval:abs(n2)}}$ : sa pente est ${{eval:n2/q}}$ et $d_2 : y = \\textcolor{{{color:primary.0}}}{{{if:n2/q==1|x}}{{if:n2/q==-1|-x}}{{if:abs(n2/q)!=1|{{eval:n2/q}}x}} {{p2;+}}}$.",
+					"$I$ est sur les deux droites : son abscisse vérifie ${{eval:n1/q}}x {{p1;+}} = {{eval:n2/q}}x {{p2;+}}$, soit ${{eval:(n1-n2)/q}}x = {{eval:p2-p1}}$, donc $x = \\textcolor{{{color:primary.0}}}{{{X}}}$.",
+					"Son ordonnée : $y = {{eval:n1/q}} \\times \\left( {{X}} \\right) {{p1;+}} = \\textcolor{{{color:primary.0}}}{{{Y}}}$. Donc $I\\left( \\textcolor{{{color:primary.0}}}{{{X}}}\\,;\\textcolor{{{color:primary.0}}}{{{Y}}} \\right)$.",
+					"Dans une fenêtre plus grande, on voit les deux droites se couper en $I$ :",
+					"```courbe\nx: {{eval:min(-6,X-3)}} ; {{eval:max(6,X+3)}}\ny: {{eval:min(-6,Y-3)}} ; {{eval:max(6,Y+3)}}\nf(x) = ({{n1}})/({{q}})*x+({{p1}})   bleu   nom=d_1\ng(x) = ({{n2}})/({{q}})*x+({{p2}})   rouge   nom=d_2\npoints: I({{X}} ; {{Y}})\ntaille: moyenne\ndescription: Les droites d_1 et d_2 dans une fenêtre agrandie, et leur point d'intersection I.\n```"
+				]
+			},
+			"hint": "Pour chaque droite, lis l'ordonnée à l'origine, puis la pente entre deux points du quadrillage. Le point $I$ n'est pas visible : il se calcule, il vérifie les deux équations à la fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Lu : I(2 ; -1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"m1": "-2",
+				"n2": "1",
+				"q2": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2", "-1"]
+		},
+		{
+			"description": "Erreur : abscisse et ordonnée inversées (x)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"m1": "-2",
+				"n2": "1",
+				"q2": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée : l'abscisse se lit sur l'axe horizontal."
+			},
+			"answers": ["-1", "-1"]
+		},
+		{
+			"description": "Erreur : abscisse une graduation trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"m1": "-2",
+				"n2": "1",
+				"q2": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'abscisse : suis la ligne verticale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des abscisses."
+			},
+			"answers": ["3", "-1"]
+		},
+		{
+			"description": "Erreur : abscisse une graduation trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"m1": "-2",
+				"n2": "1",
+				"q2": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'abscisse : suis la ligne verticale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des abscisses."
+			},
+			"answers": ["1", "-1"]
+		},
+		{
+			"description": "Erreur : abscisse et ordonnée inversées (y)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"m1": "-2",
+				"n2": "1",
+				"q2": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée : l'ordonnée se lit sur l'axe vertical."
+			},
+			"answers": ["2", "2"]
+		},
+		{
+			"description": "Erreur : ordonnée une graduation trop haut",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"m1": "-2",
+				"n2": "1",
+				"q2": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'ordonnée : suis la ligne horizontale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des ordonnées."
+			},
+			"answers": ["2", "0"]
+		},
+		{
+			"description": "Erreur : ordonnée une graduation trop bas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"m1": "-2",
+				"n2": "1",
+				"q2": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'ordonnée : suis la ligne horizontale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des ordonnées."
+			},
+			"answers": ["2", "-2"]
+		},
+		{
+			"description": "Lu : I(-3 ; 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"m1": "1",
+				"n2": "-2",
+				"q2": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3", "1"]
+		},
+		{
+			"description": "Erreur : abscisse et ordonnée inversées (x)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"m1": "1",
+				"n2": "-2",
+				"q2": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée : l'abscisse se lit sur l'axe horizontal."
+			},
+			"answers": ["1", "1"]
+		},
+		{
+			"description": "Erreur : abscisse une graduation trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"m1": "1",
+				"n2": "-2",
+				"q2": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'abscisse : suis la ligne verticale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des abscisses."
+			},
+			"answers": ["-2", "1"]
+		},
+		{
+			"description": "Erreur : abscisse une graduation trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"m1": "1",
+				"n2": "-2",
+				"q2": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'abscisse : suis la ligne verticale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des abscisses."
+			},
+			"answers": ["-4", "1"]
+		},
+		{
+			"description": "Erreur : abscisse et ordonnée inversées (y)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"m1": "1",
+				"n2": "-2",
+				"q2": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée : l'ordonnée se lit sur l'axe vertical."
+			},
+			"answers": ["-3", "-3"]
+		},
+		{
+			"description": "Erreur : ordonnée une graduation trop haut",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"m1": "1",
+				"n2": "-2",
+				"q2": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'ordonnée : suis la ligne horizontale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des ordonnées."
+			},
+			"answers": ["-3", "2"]
+		},
+		{
+			"description": "Erreur : ordonnée une graduation trop bas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"m1": "1",
+				"n2": "-2",
+				"q2": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'ordonnée : suis la ligne horizontale du quadrillage qui passe par le point d'intersection jusqu'à l'axe des ordonnées."
+			},
+			"answers": ["-3", "0"]
+		},
+		{
+			"description": "Calculé : y=3x-2, y=x+1, I(\\frac{3}{2} ; \\frac{5}{2})",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=3x-2", "y=x+1", "\\frac{3}{2}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Coordonnées en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=3x-2", "y=x+1", "1,5", "2,5"]
+		},
+		{
+			"description": "Équation de d1 écrite p + mx",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-2+3x", "y=x+1", "\\frac{3}{2}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Erreur : pente et ordonnée à l'origine échangées",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$."
+			},
+			"answers": ["y=-2x+3", "y=x+1", "\\frac{3}{2}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative."
+			},
+			"answers": ["y=-3x-2", "y=x+1", "\\frac{3}{2}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (x)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=3x-2", "y=x+1", "\\frac{5}{2}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Erreur : signe de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : regroupe les termes en $x$ d'un côté du signe égal et les nombres de l'autre, en changeant le signe de ce qui change de côté."
+			},
+			"answers": ["y=3x-2", "y=x+1", "-\\frac{3}{2}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de $x$ pour trouver l'abscisse."
+			},
+			"answers": ["y=3x-2", "y=x+1", "3", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (y)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=3x-2", "y=x+1", "\\frac{3}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3",
+				"sg": "1",
+				"m1": "3",
+				"s": "1",
+				"m2": "1",
+				"p1": "-2",
+				"dp": "3",
+				"t": "1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour trouver l'ordonnée, remplace $x$ dans l'équation de $d_1$ sans oublier l'ordonnée à l'origine."
+			},
+			"answers": ["y=3x-2", "y=x+1", "\\frac{3}{2}", "\\frac{9}{2}"]
+		},
+		{
+			"description": "Calculé : y=-x+2, y=x+1, I(\\frac{1}{2} ; \\frac{3}{2})",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-x+2", "y=x+1", "\\frac{1}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Coordonnées en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-x+2", "y=x+1", "0,5", "1,5"]
+		},
+		{
+			"description": "Équation de d1 écrite p + mx",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=2-x", "y=x+1", "\\frac{1}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : pente et ordonnée à l'origine échangées",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$."
+			},
+			"answers": ["y=2x-1", "y=x+1", "\\frac{1}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative."
+			},
+			"answers": ["y=x+2", "y=x+1", "\\frac{1}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (x)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=-x+2", "y=x+1", "\\frac{3}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : signe de l'abscisse",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : regroupe les termes en $x$ d'un côté du signe égal et les nombres de l'autre, en changeant le signe de ce qui change de côté."
+			},
+			"answers": ["y=-x+2", "y=x+1", "-\\frac{1}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de $x$ pour trouver l'abscisse."
+			},
+			"answers": ["y=-x+2", "y=x+1", "-1", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (y)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=-x+2", "y=x+1", "\\frac{1}{2}", "\\frac{1}{2}"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"sg": "-1",
+				"m1": "-1",
+				"s": "-1",
+				"m2": "1",
+				"p1": "2",
+				"dp": "1",
+				"t": "-1",
+				"p2": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour trouver l'ordonnée, remplace $x$ dans l'équation de $d_1$ sans oublier l'ordonnée à l'origine."
+			},
+			"answers": ["y=-x+2", "y=x+1", "\\frac{1}{2}", "-\\frac{1}{2}"]
+		},
+		{
+			"description": "Hors fenêtre : y=\\frac{1}{2}x+3, y=x-1, I(8 ; 7)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=\\frac{1}{2}x+3", "y=x-1", "8", "7"]
+		},
+		{
+			"description": "Pente en écriture décimale",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=0,5x+3", "y=x-1", "8", "7"]
+		},
+		{
+			"description": "Erreur : pente et ordonnée à l'origine échangées",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$."
+			},
+			"answers": ["y=3x+\\frac{1}{2}", "y=x-1", "8", "7"]
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative."
+			},
+			"answers": ["y=-\\frac{1}{2}x+3", "y=x-1", "8", "7"]
+		},
+		{
+			"description": "Erreur : pente horizontal sur vertical",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente, c'est le déplacement vertical divisé par le déplacement horizontal, pas l'inverse."
+			},
+			"answers": ["y=2x+3", "y=x-1", "8", "7"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (x)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=\\frac{1}{2}x+3", "y=x-1", "7", "7"]
+		},
+		{
+			"description": "Erreur : signe de l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : regroupe les termes en $x$ d'un côté du signe égal et les nombres de l'autre, en changeant le signe de ce qui change de côté."
+			},
+			"answers": ["y=\\frac{1}{2}x+3", "y=x-1", "-8", "7"]
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de $x$ pour trouver l'abscisse."
+			},
+			"answers": ["y=\\frac{1}{2}x+3", "y=x-1", "-4", "7"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (y)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=\\frac{1}{2}x+3", "y=x-1", "8", "8"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2",
+				"n1": "1",
+				"s": "-1",
+				"n2": "2",
+				"p1": "3",
+				"p2": "-1",
+				"X": "8",
+				"Y": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour trouver l'ordonnée, remplace $x$ dans l'équation de $d_1$ sans oublier l'ordonnée à l'origine."
+			},
+			"answers": ["y=\\frac{1}{2}x+3", "y=x-1", "8", "4"]
+		},
+		{
+			"description": "Hors fenêtre : y=-\\frac{2}{3}x-3, y=-\\frac{4}{3}x+1, I(6 ; -7)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "6", "-7"]
+		},
+		{
+			"description": "Hors fenêtre, réponse redonnée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "6", "-7"]
+		},
+		{
+			"description": "Erreur : pente et ordonnée à l'origine échangées",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la pente et l'ordonnée à l'origine : l'ordonnée à l'origine se lit là où la droite coupe l'axe des ordonnées, elle s'ajoute au terme en $x$."
+			},
+			"answers": ["y=-3x-\\frac{2}{3}", "y=-\\frac{4}{3}x+1", "6", "-7"]
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de la pente : une droite qui monte quand on va vers la droite a une pente positive, une droite qui descend a une pente négative."
+			},
+			"answers": ["y=\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "6", "-7"]
+		},
+		{
+			"description": "Erreur : pente horizontal sur vertical",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente, c'est le déplacement vertical divisé par le déplacement horizontal, pas l'inverse."
+			},
+			"answers": ["y=-\\frac{3}{2}x-3", "y=-\\frac{4}{3}x+1", "6", "-7"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (x)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=-\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "-7", "-7"]
+		},
+		{
+			"description": "Erreur : signe de l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : regroupe les termes en $x$ d'un côté du signe égal et les nombres de l'autre, en changeant le signe de ce qui change de côté."
+			},
+			"answers": ["y=-\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "-6", "-7"]
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de $x$ pour trouver l'abscisse."
+			},
+			"answers": ["y=-\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "4", "-7"]
+		},
+		{
+			"description": "Erreur : coordonnées inversées (y)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé l'abscisse et l'ordonnée du point $I$."
+			},
+			"answers": ["y=-\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "6", "6"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"n1": "-2",
+				"s": "1",
+				"n2": "-4",
+				"p1": "-3",
+				"p2": "1",
+				"X": "6",
+				"Y": "-7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour trouver l'ordonnée, remplace $x$ dans l'équation de $d_1$ sans oublier l'ordonnée à l'origine."
+			},
+			"answers": ["y=-\\frac{2}{3}x-3", "y=-\\frac{4}{3}x+1", "6", "-4"]
+		}
+	]
+}

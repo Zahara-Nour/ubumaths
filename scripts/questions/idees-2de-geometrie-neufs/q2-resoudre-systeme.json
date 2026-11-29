@@ -1,0 +1,902 @@
+{
+	"rangement": {
+		"noeud": "Matrices > Systèmes linéaires > résolution",
+		"point": null
+	},
+	"title": "Résoudre un système de deux équations",
+	"description": "Résoudre un système de deux équations linéaires à deux inconnues, à solution entière : par substitution (une équation déjà résolue en y ou en x) ou par combinaison ; pièges : distributivité oubliée en substituant, signe en changeant de membre, seconds membres additionnés, couple inversé. Hors programme de Seconde.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Résous le système suivant par **substitution**.\n\n$$\\begin{cases} y = {{a}}x {{b;+}} \\\\ {{c}}x {{d;+}}y = {{r}} \\end{cases}$$\n\nDonne la solution du système.\n\n$(x\\,;y)=(?\\,;?)$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-6..6"
+				},
+				{
+					"name": "y0",
+					"expression": "-6..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:y0-a*x0"
+				},
+				{
+					"name": "r",
+					"expression": "eval:c*x0+d*y0"
+				}
+			],
+			"conditions": [
+				"b != 0",
+				"abs(b) <= 12",
+				"c + d*a != 0",
+				"x0 != y0",
+				"y0 != (r-b)/(c+d*a)",
+				"y0 != (r+d*b)/(c+d*a)",
+				"x0 != a*((r-b)/(c+d*a))+b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y0}}",
+							"message": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$.",
+							"label": "Couple inversé"
+						},
+						{
+							"answer": "{{eval:(r-b)/(c+d*a)}}",
+							"message": "En remplaçant, multiplie toute l'expression par ${{d}}$, le nombre seul compris.",
+							"label": "Distributivité oubliée"
+						},
+						{
+							"answer": "{{eval:(r+d*b)/(c+d*a)}}",
+							"message": "Attention au signe : un nombre qui passe de l'autre côté du signe égal change de signe.",
+							"label": "Signe en changeant de membre"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"message": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$.",
+							"label": "Couple inversé"
+						},
+						{
+							"answer": "{{eval:a*((r-b)/(c+d*a))+b}}",
+							"message": "Ton $y$ vient d'un $x$ faux : en remplaçant $y$ dans la seconde équation, multiplie toute son expression par ${{d}}$.",
+							"label": "y calculé avec un x faux (distributivité)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première équation donne $y$ en fonction de $x$ : on remplace $y$ par ${{a}}x {{b;+}}$ dans la seconde.",
+					"${{c}}x {{d;+}}\\left( {{a}}x {{b;+}} \\right) = {{r}}$, soit ${{eval:c+d*a}}x {{eval:d*b;+}} = {{r}}$.",
+					"Donc ${{eval:c+d*a}}x = {{eval:r-d*b}}$ et $x = \\textcolor{{{color:primary.0}}}{{{x0}}}$.",
+					"Puis $y = {{a}} \\times \\left( {{x0}} \\right) {{b;+}} = \\textcolor{{{color:primary.0}}}{{{y0}}}$.",
+					"La solution du système est le couple $(\\textcolor{{{color:primary.0}}}{{{x0}}}\\,;\\textcolor{{{color:primary.0}}}{{{y0}}})$."
+				]
+			},
+			"hint": "Remplace $y$ par son expression dans la seconde équation : il ne reste qu'une équation en $x$."
+		},
+		{
+			"statement": "Résous le système suivant par **substitution**.\n\n$$\\begin{cases} x = {{a}}y {{b;+}} \\\\ {{c}}x {{d;+}}y = {{r}} \\end{cases}$$\n\nDonne la solution du système.\n\n$(x\\,;y)=(?\\,;?)$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-6..6"
+				},
+				{
+					"name": "y0",
+					"expression": "-6..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:x0-a*y0"
+				},
+				{
+					"name": "r",
+					"expression": "eval:c*x0+d*y0"
+				}
+			],
+			"conditions": [
+				"b != 0",
+				"abs(b) <= 12",
+				"c*a + d != 0",
+				"x0 != y0",
+				"x0 != (r-b)/(c*a+d)",
+				"x0 != (r+c*b)/(c*a+d)",
+				"y0 != a*((r-b)/(c*a+d))+b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y0}}",
+							"message": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$.",
+							"label": "Couple inversé"
+						},
+						{
+							"answer": "{{eval:a*((r-b)/(c*a+d))+b}}",
+							"message": "Ton $x$ vient d'un $y$ faux : en remplaçant $x$ dans la seconde équation, multiplie toute son expression par ${{c}}$.",
+							"label": "x calculé avec un y faux (distributivité)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"message": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$.",
+							"label": "Couple inversé"
+						},
+						{
+							"answer": "{{eval:(r-b)/(c*a+d)}}",
+							"message": "En remplaçant, multiplie toute l'expression par ${{c}}$, le nombre seul compris.",
+							"label": "Distributivité oubliée"
+						},
+						{
+							"answer": "{{eval:(r+c*b)/(c*a+d)}}",
+							"message": "Attention au signe : un nombre qui passe de l'autre côté du signe égal change de signe.",
+							"label": "Signe en changeant de membre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première équation donne $x$ en fonction de $y$ : on remplace $x$ par ${{a}}y {{b;+}}$ dans la seconde.",
+					"${{c}}\\left( {{a}}y {{b;+}} \\right) {{d;+}}y = {{r}}$, soit ${{eval:c*a+d}}y {{eval:c*b;+}} = {{r}}$.",
+					"Donc ${{eval:c*a+d}}y = {{eval:r-c*b}}$ et $y = \\textcolor{{{color:primary.0}}}{{{y0}}}$.",
+					"Puis $x = {{a}} \\times \\left( {{y0}} \\right) {{b;+}} = \\textcolor{{{color:primary.0}}}{{{x0}}}$.",
+					"La solution du système est le couple $(\\textcolor{{{color:primary.0}}}{{{x0}}}\\,;\\textcolor{{{color:primary.0}}}{{{y0}}})$."
+				]
+			},
+			"hint": "Remplace $x$ par son expression dans la seconde équation : il ne reste qu'une équation en $y$."
+		},
+		{
+			"statement": "Résous le système suivant par **combinaison**.\n\n$$\\begin{cases} {{a1}}x {{b1;+}}y = {{e1}} \\\\ {{a2}}x {{b2;+}}y = {{e2}} \\end{cases}$$\n\nDonne la solution du système.\n\n$(x\\,;y)=(?\\,;?)$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-6..6"
+				},
+				{
+					"name": "y0",
+					"expression": "-6..6"
+				},
+				{
+					"name": "a1",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b1",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a2",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b2",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "e1",
+					"expression": "eval:a1*x0+b1*y0"
+				},
+				{
+					"name": "e2",
+					"expression": "eval:a2*x0+b2*y0"
+				}
+			],
+			"conditions": [
+				"(a1*b2-a2*b1) != 0",
+				"abs(b1) != abs(b2)",
+				"x0 != y0",
+				"y0 != (e1*b2+e2*b1)/(a1*b2-a2*b1)",
+				"x0 != (e1+a1*x0)/b1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y0}}",
+							"message": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$.",
+							"label": "Couple inversé"
+						},
+						{
+							"answer": "{{eval:(e1*b2+e2*b1)/(a1*b2-a2*b1)}}",
+							"message": "En soustrayant les deux équations, soustrais aussi les seconds membres : tu les as additionnés.",
+							"label": "Seconds membres additionnés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"message": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$.",
+							"label": "Couple inversé"
+						},
+						{
+							"answer": "{{eval:(e1+a1*x0)/b1}}",
+							"message": "Attention au signe quand tu isoles $y$ : le terme en $x$ change de signe en passant de l'autre côté du signe égal.",
+							"label": "Signe en isolant y"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élimine $y$ : on multiplie la première équation par ${{b2}}$ et la seconde par ${{b1}}$.",
+					"$$\\begin{cases} {{eval:a1*b2}}x {{eval:b1*b2;+}}y = {{eval:e1*b2}} \\\\ {{eval:a2*b1}}x {{eval:b1*b2;+}}y = {{eval:e2*b1}} \\end{cases}$$",
+					"On soustrait la seconde équation de la première : ${{eval:a1*b2-a2*b1}}x = {{eval:e1*b2-e2*b1}}$, donc $x = \\textcolor{{{color:primary.0}}}{{{x0}}}$.",
+					"On remplace dans la première équation : ${{a1}} \\times {{if:x0<0|\\left( {{x0}} \\right)|{{x0}}}} {{b1;+}}y = {{e1}}$, donc ${{b1}}y = {{eval:e1-a1*x0}}$ et $y = \\textcolor{{{color:primary.0}}}{{{y0}}}$.",
+					"La solution du système est le couple $(\\textcolor{{{color:primary.0}}}{{{x0}}}\\,;\\textcolor{{{color:primary.0}}}{{{y0}}})$."
+				]
+			},
+			"hint": "Multiplie chaque équation par un nombre bien choisi pour que les termes en $y$ aient le même coefficient, puis soustrais-les : $y$ disparaît."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Substitution : (2 ; -3)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"a": "-2",
+				"c": "3",
+				"d": "2",
+				"b": "1",
+				"r": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2", "-3"]
+		},
+		{
+			"description": "Erreur : couple inversé (x)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"a": "-2",
+				"c": "3",
+				"d": "2",
+				"b": "1",
+				"r": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["-3", "-3"]
+		},
+		{
+			"description": "Erreur : distributivité oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"a": "-2",
+				"c": "3",
+				"d": "2",
+				"b": "1",
+				"r": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En remplaçant, multiplie toute l'expression par $2$, le nombre seul compris."
+			},
+			"answers": ["1", "-3"]
+		},
+		{
+			"description": "Erreur : signe en changeant de membre",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"a": "-2",
+				"c": "3",
+				"d": "2",
+				"b": "1",
+				"r": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : un nombre qui passe de l'autre côté du signe égal change de signe."
+			},
+			"answers": ["-2", "-3"]
+		},
+		{
+			"description": "Erreur : couple inversé (y)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"a": "-2",
+				"c": "3",
+				"d": "2",
+				"b": "1",
+				"r": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["2", "2"]
+		},
+		{
+			"description": "Erreur : y calculé avec un x faux",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "2",
+				"y0": "-3",
+				"a": "-2",
+				"c": "3",
+				"d": "2",
+				"b": "1",
+				"r": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton $y$ vient d'un $x$ faux : en remplaçant $y$ dans la seconde équation, multiplie toute son expression par $2$."
+			},
+			"answers": ["2", "-1"]
+		},
+		{
+			"description": "Substitution : (-1 ; 5)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "5",
+				"a": "3",
+				"c": "-2",
+				"d": "3",
+				"b": "8",
+				"r": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-1", "5"]
+		},
+		{
+			"description": "Erreur : couple inversé (x)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "5",
+				"a": "3",
+				"c": "-2",
+				"d": "3",
+				"b": "8",
+				"r": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["5", "5"]
+		},
+		{
+			"description": "Erreur : distributivité oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "5",
+				"a": "3",
+				"c": "-2",
+				"d": "3",
+				"b": "8",
+				"r": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En remplaçant, multiplie toute l'expression par $3$, le nombre seul compris."
+			},
+			"answers": ["\\frac{9}{7}", "5"]
+		},
+		{
+			"description": "Erreur : signe en changeant de membre",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "5",
+				"a": "3",
+				"c": "-2",
+				"d": "3",
+				"b": "8",
+				"r": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : un nombre qui passe de l'autre côté du signe égal change de signe."
+			},
+			"answers": ["\\frac{41}{7}", "5"]
+		},
+		{
+			"description": "Erreur : couple inversé (y)",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "5",
+				"a": "3",
+				"c": "-2",
+				"d": "3",
+				"b": "8",
+				"r": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["-1", "-1"]
+		},
+		{
+			"description": "Erreur : y calculé avec un x faux",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "-1",
+				"y0": "5",
+				"a": "3",
+				"c": "-2",
+				"d": "3",
+				"b": "8",
+				"r": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton $y$ vient d'un $x$ faux : en remplaçant $y$ dans la seconde équation, multiplie toute son expression par $3$."
+			},
+			"answers": ["-1", "\\frac{83}{7}"]
+		},
+		{
+			"description": "Substitution en x : (5 ; -1)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"y0": "-1",
+				"a": "2",
+				"c": "3",
+				"d": "-4",
+				"b": "7",
+				"r": "19"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5", "-1"]
+		},
+		{
+			"description": "Erreur : couple inversé (x)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"y0": "-1",
+				"a": "2",
+				"c": "3",
+				"d": "-4",
+				"b": "7",
+				"r": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["-1", "-1"]
+		},
+		{
+			"description": "Erreur : x calculé avec un y faux",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"y0": "-1",
+				"a": "2",
+				"c": "3",
+				"d": "-4",
+				"b": "7",
+				"r": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton $x$ vient d'un $y$ faux : en remplaçant $x$ dans la seconde équation, multiplie toute son expression par $3$."
+			},
+			"answers": ["19", "-1"]
+		},
+		{
+			"description": "Erreur : couple inversé (y)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"y0": "-1",
+				"a": "2",
+				"c": "3",
+				"d": "-4",
+				"b": "7",
+				"r": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["5", "5"]
+		},
+		{
+			"description": "Erreur : distributivité oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"y0": "-1",
+				"a": "2",
+				"c": "3",
+				"d": "-4",
+				"b": "7",
+				"r": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En remplaçant, multiplie toute l'expression par $3$, le nombre seul compris."
+			},
+			"answers": ["5", "6"]
+		},
+		{
+			"description": "Erreur : signe en changeant de membre",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "5",
+				"y0": "-1",
+				"a": "2",
+				"c": "3",
+				"d": "-4",
+				"b": "7",
+				"r": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : un nombre qui passe de l'autre côté du signe égal change de signe."
+			},
+			"answers": ["5", "20"]
+		},
+		{
+			"description": "Substitution en x : (-3 ; 2)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"y0": "2",
+				"a": "-2",
+				"c": "-2",
+				"d": "5",
+				"b": "1",
+				"r": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3", "2"]
+		},
+		{
+			"description": "Erreur : couple inversé (x)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"y0": "2",
+				"a": "-2",
+				"c": "-2",
+				"d": "5",
+				"b": "1",
+				"r": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["2", "2"]
+		},
+		{
+			"description": "Erreur : x calculé avec un y faux",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"y0": "2",
+				"a": "-2",
+				"c": "-2",
+				"d": "5",
+				"b": "1",
+				"r": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton $x$ vient d'un $y$ faux : en remplaçant $x$ dans la seconde équation, multiplie toute son expression par $-2$."
+			},
+			"answers": ["-\\frac{7}{3}", "2"]
+		},
+		{
+			"description": "Erreur : couple inversé (y)",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"y0": "2",
+				"a": "-2",
+				"c": "-2",
+				"d": "5",
+				"b": "1",
+				"r": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["-3", "-3"]
+		},
+		{
+			"description": "Erreur : distributivité oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"y0": "2",
+				"a": "-2",
+				"c": "-2",
+				"d": "5",
+				"b": "1",
+				"r": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En remplaçant, multiplie toute l'expression par $-2$, le nombre seul compris."
+			},
+			"answers": ["-3", "\\frac{5}{3}"]
+		},
+		{
+			"description": "Erreur : signe en changeant de membre",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "-3",
+				"y0": "2",
+				"a": "-2",
+				"c": "-2",
+				"d": "5",
+				"b": "1",
+				"r": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : un nombre qui passe de l'autre côté du signe égal change de signe."
+			},
+			"answers": ["-3", "\\frac{14}{9}"]
+		},
+		{
+			"description": "Combinaison : (3 ; -2)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "3",
+				"y0": "-2",
+				"a1": "2",
+				"b1": "3",
+				"a2": "5",
+				"b2": "-4",
+				"e1": "0",
+				"e2": "23"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "-2"]
+		},
+		{
+			"description": "Erreur : couple inversé (x)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "3",
+				"y0": "-2",
+				"a1": "2",
+				"b1": "3",
+				"a2": "5",
+				"b2": "-4",
+				"e1": "0",
+				"e2": "23"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["-2", "-2"]
+		},
+		{
+			"description": "Erreur : seconds membres additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "3",
+				"y0": "-2",
+				"a1": "2",
+				"b1": "3",
+				"a2": "5",
+				"b2": "-4",
+				"e1": "0",
+				"e2": "23"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En soustrayant les deux équations, soustrais aussi les seconds membres : tu les as additionnés."
+			},
+			"answers": ["-3", "-2"]
+		},
+		{
+			"description": "Erreur : couple inversé (y)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "3",
+				"y0": "-2",
+				"a1": "2",
+				"b1": "3",
+				"a2": "5",
+				"b2": "-4",
+				"e1": "0",
+				"e2": "23"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["3", "3"]
+		},
+		{
+			"description": "Erreur : signe en isolant y",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "3",
+				"y0": "-2",
+				"a1": "2",
+				"b1": "3",
+				"a2": "5",
+				"b2": "-4",
+				"e1": "0",
+				"e2": "23"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe quand tu isoles $y$ : le terme en $x$ change de signe en passant de l'autre côté du signe égal."
+			},
+			"answers": ["3", "2"]
+		},
+		{
+			"description": "Combinaison : (-1 ; 4)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-1",
+				"y0": "4",
+				"a1": "-3",
+				"b1": "2",
+				"a2": "4",
+				"b2": "5",
+				"e1": "11",
+				"e2": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-1", "4"]
+		},
+		{
+			"description": "Erreur : couple inversé (x)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-1",
+				"y0": "4",
+				"a1": "-3",
+				"b1": "2",
+				"a2": "4",
+				"b2": "5",
+				"e1": "11",
+				"e2": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["4", "4"]
+		},
+		{
+			"description": "Erreur : seconds membres additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-1",
+				"y0": "4",
+				"a1": "-3",
+				"b1": "2",
+				"a2": "4",
+				"b2": "5",
+				"e1": "11",
+				"e2": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En soustrayant les deux équations, soustrais aussi les seconds membres : tu les as additionnés."
+			},
+			"answers": ["-\\frac{87}{23}", "4"]
+		},
+		{
+			"description": "Erreur : couple inversé (y)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-1",
+				"y0": "4",
+				"a1": "-3",
+				"b1": "2",
+				"a2": "4",
+				"b2": "5",
+				"e1": "11",
+				"e2": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $x$ et $y$ : le couple donne d'abord $x$, puis $y$."
+			},
+			"answers": ["-1", "-1"]
+		},
+		{
+			"description": "Erreur : signe en isolant y",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-1",
+				"y0": "4",
+				"a1": "-3",
+				"b1": "2",
+				"a2": "4",
+				"b2": "5",
+				"e1": "11",
+				"e2": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe quand tu isoles $y$ : le terme en $x$ change de signe en passant de l'autre côté du signe égal."
+			},
+			"answers": ["-1", "7"]
+		}
+	]
+}
