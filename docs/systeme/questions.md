@@ -1480,6 +1480,26 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    l'énoncé masqué, seuls les points sont réécrits (un `rayon=6` d'un objet caché reste écrit, la garde ne
    cherche que `angle=` et `rotation(`). L'énoncé PDF n'est pas encore à l'échelle 1 unité = 1 cm (PR 2
    du n° 26).
+
+   Triangle puis mesures (`construction/triangle-measures.ts`, outil n° 97, phase 0 du 2026-11-29,
+   `triangleMeasuresOf`) : `verifier: triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC` — un seul
+   `triangle` (toutes ses variantes de papier uni), puis une à trois `mesure` (`TRIANGLE_MEASURES_MAX`),
+   séparées par « · » sur la ligne (ou sur d'autres lignes `verifier:`). Une mesure nomme des points
+   visibles de la figure ou le C du triangle. Palette : celle du triangle, plus la règle graduée (une
+   longueur) et le rapporteur (un angle) (`triangleMeasureTools`). Juge (`judgeTriangleWithMeasures`,
+   `judge.ts`) : règles et repères d'un outil que le triangle n'a pas retirés (jamais notés), le triangle
+   jugé seul, ses messages ; faux : son verdict, mesures non jugées ; juste : chaque mesure dans l'ordre,
+   **calculée sur le C de l'élève** (`studentVertexOf` = le C de `triangleSolution`, le plus proche de ses
+   traits) : longueur arrondie au mm, juste à 1 mm près (case en cm décimale, ou en mm) ; angle arrondi au
+   degré, juste à 1° près (180 − a : mauvaise graduation). Messages de `segment-measure.ts` et
+   `measure.ts` (nombres à virgule). Réponse : `…|mesure(3.4)|mesure()|mesure(75)`, une part par case
+   (`splitMeasuredAnswers` / `serializeMeasuredAnswers`, lit aussi `mesure(6)` à une case). Refusés à la
+   lecture : mesure avec une autre vérification qu'un triangle, plus d'une construction, plus de trois
+   mesures, mesure avant le triangle, rapporteur posé, quadrillage, outil de lecture absent d'`outils:` ;
+   à la publication (`assertTriangleMeasures`) : point ni visible ni sommet, deux points confondus.
+   Correction (`solutionTriangleMeasures`) : longueurs écrites le long du segment, angles codés, sur le C
+   de la correction ; règles de la correction : celles du triangle. Énoncé masqué : `verifier: ? · mesure
+MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriangleMeasures` pour la garde).
    Vérification `segment AB = 6 cm` (`construction/segment-length.ts`, chantier `regle-graduee`,
    CE2-039, [ADR 0036](../adr/0036-le-cm-de-la-figure.md)) : A est un point de la figure (nommé, visible,
    dans la fenêtre), B nomme l'autre bout (messages seulement, absent de la figure) ; la longueur
@@ -1577,6 +1597,7 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    affiché ; le navigateur envoie des positions affichées, que le serveur ramène aux indices
    d'origine avant de corriger et d'enregistrer (`toOriginalChoiceValues`, dans
    `submitEvaluationAttempt`) ; illisible → 400, rien d'écrit.
+
 1. **Bouton « impossible »** (case à `impossibleLabel`) : jugé en premier, sur la marque
    `IMPOSSIBLE_ANSWER` (jamais sur ce qui est tapé), sans rien lire ;
    l'attendue `impossible` n'atteint jamais le parseur (ni normalisation, ni `{{eval:}}`, ni unité

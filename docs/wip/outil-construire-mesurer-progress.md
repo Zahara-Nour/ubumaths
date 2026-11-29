@@ -1,7 +1,7 @@
 ---
 title: Outil 97 — construire puis mesurer sa figure
 date: 2026-11-29
-status: phase 0 écrite, en attente de David
+status: phase 0 validée, code en cours
 ---
 
 # Lot `construire-mesurer` (outil 97)
@@ -10,9 +10,9 @@ status: phase 0 écrite, en attente de David
 
 _Mis à jour le 2026-11-29, avant la première PR._
 
-- **État** : phase 0 de l'outil 97 écrite ci-dessous, rien de codé.
-- **Prochaine action** : réponse de David aux questions Q1 à Q4, puis tests rouges.
-- **En attente de David** : Q1 à Q4 (§ Phase 0).
+- **État** : phase 0 validée (Q1 à Q4 : les recommandations), code en cours.
+- **Prochaine action** : tests rouges (parseur, juge), puis code.
+- **En attente de David** : rien.
 - **Pièges en cours** : même module que les autres lots de figure à compléter (`triangle-losange`,
   `figure-composee-plus`, `codes-symetrique`) : `merge origin/main` avant la PR. Aujourd'hui
   `mesure AB` et `mesure AOB` sont seuls dans la figure (parseur) et jugés à part dans `judge.ts`.
@@ -70,3 +70,5 @@ Questions à David :
 ## Journal
 
 - 2026-11-29 : lot réservé (2add3f7b7d), worktree ouvert, phase 0 écrite.
+- 2026-11-29 : David « je te suis » : Q1 M donné par l'auteur ; Q2 1 mm et 1° ; Q3 la règle posée
+  suffit, [MC] pas exigé ; Q4 après un triangle seulement.

@@ -48,6 +48,12 @@ import {
 	regionCircles,
 	regionTools,
 	triangleTools,
+	triangleMeasureTools,
+	triangleMeasuresOf,
+	isFigureMeasureCheck,
+	measureText,
+	TRIANGLE_MEASURES_MAX,
+	type FigureMeasureCheck,
 	rightAngleOf,
 	isRuledLength,
 	isDiagonalRectangleCheck,
@@ -208,6 +214,8 @@ const TRIANGLE_COPY_EXAMPLE = 'triangle ABC : reproduit DEF';
 const TRIANGLE_COPY_REGEX = /^reproduit\b\s*(.*)$/;
 const TRIANGLE_MODEL_REGEX = /^([A-Z])([A-Z])([A-Z])$/;
 const RULER_TRIANGLE_EXAMPLE = 'triangle ABC : CAB = 90 ; AC = 4 cm';
+/** Outil n° 97 : un triangle à construire, puis ses mesures, séparées par « · » */
+const TRIANGLE_MEASURE_EXAMPLE = 'triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC';
 /** `AC = 3 carreaux` (n° 20) : une longueur sur quadrillage, l'unité obligatoire */
 const TRIANGLE_SQUARES_REGEX = /^([A-Z])([A-Z])\s*=\s*(\d{1,3})\s*carreaux?$/;
 /** `AC = 4 cm`, `AC = 3 cm 5 mm`, `AC = 35 mm` (PR 4 de `regle-graduee`) : lue par `readLengthText` */
@@ -1277,6 +1285,54 @@ function regionError(check: RegionCheck, spec: ConstructionSpec, grid: boolean):
 	return null;
 }
 
+/**
+ * Outil n° 97 : une mesure dans une figure qui a d'autres vérifications, seulement
+ * après un seul triangle à construire, sur papier uni, trois au plus, avec l'outil qui
+ * la lit ; undefined si les autres vérifications sont des mesures (la mesure seule garde
+ * ses règles d'avant)
+ */
+function measureAfterTriangleError(
+	check: FigureMeasureCheck,
+	spec: ConstructionSpec,
+	grid: boolean
+): string | null | undefined {
+	const others = spec.checks.filter((c) => !isFigureMeasureCheck(c));
+	if (others.length === 0) return undefined;
+	const name = measureText(check);
+	const triangle = others.find((c) => c.kind === 'triangle');
+	if (!triangle) {
+		return `${name} : une mesure ne se mêle pas à d’autres vérifications, sauf après un triangle à construire (« verifier: ${TRIANGLE_MEASURE_EXAMPLE} »)`;
+	}
+	if (others.length > 1) {
+		return `${name} : une seule construction avant les mesures (un triangle à construire)`;
+	}
+	if (triangle.model) {
+		return `${name} : on mesure un triangle à construire, pas un triangle à reproduire`;
+	}
+	if (spec.checks.indexOf(check) < spec.checks.indexOf(triangle)) {
+		return `${name} : écrire les mesures après le triangle (« verifier: ${TRIANGLE_MEASURE_EXAMPLE} »)`;
+	}
+	const rank = spec.checks.filter(isFigureMeasureCheck).indexOf(check);
+	if (rank >= TRIANGLE_MEASURES_MAX) {
+		return `${name} : ${TRIANGLE_MEASURES_MAX} mesures au plus après le triangle`;
+	}
+	if (check.kind === 'mesure' && check.posed) {
+		return `${name}, rapporteur posé : après un triangle, l’élève pose le rapporteur lui-même ; écrire « ${name} »`;
+	}
+	if (grid) {
+		return check.kind === 'mesure_segment'
+			? `${name} : la règle graduée sert sur papier uni (sur quadrillage, le carreau fait l’unité) ; retirer « grille: » (ou écrire « grille: non »)`
+			: `${name} : l’angle se mesure sur papier uni ; retirer « grille: » (ou écrire « grille: non »)`;
+	}
+	if (check.kind === 'mesure_segment' && !spec.tools.includes('regle')) {
+		return `${name} : la longueur se lit à la règle graduée (ajouter regle à outils:)`;
+	}
+	if (check.kind === 'mesure' && !spec.tools.includes('rapporteur')) {
+		return `${name} : l’angle se lit au rapporteur (ajouter rapporteur à outils:)`;
+	}
+	return null;
+}
+
 function coherenceError(
 	check: ConstructionCheck,
 	spec: ConstructionSpec,
@@ -1290,6 +1346,13 @@ function coherenceError(
 		return `l’outil ${codesTool} ne sert qu’à poser des codes ou des noms (« verifier: ${CODES_EXAMPLE} ») ; le retirer de outils:`;
 	}
 	if (check.kind === 'colorier') return regionError(check, spec, grid);
+	// Outil n° 97 : une mesure après un triangle a ses propres règles
+	if (isFigureMeasureCheck(check)) {
+		const message = measureAfterTriangleError(check, spec, grid);
+		if (message !== undefined) return message;
+	}
+	// … et le triangle suivi de mesures : leur règle graduée, leur rapporteur
+	const measures = check.kind === 'triangle' ? (triangleMeasuresOf(spec)?.measures ?? []) : [];
 	const tool = CHECK_TOOL[check.kind];
 	// Lot 5 (§ 16) : le rapporteur ne sert qu'à l'angle (ses repères construisent des points) ;
 	// lot 6 (§ 19) : ou à le mesurer
@@ -1299,13 +1362,16 @@ function coherenceError(
 		check.kind === 'angle' ||
 		check.kind === 'mesure' ||
 		(check.kind === 'triangle' && check.angles.length > 0 && !rightAngleOf(check)) ||
+		measures.some((m) => m.kind === 'mesure') ||
 		(check.kind === 'droite' && bissectriceOf(check.expression) !== null);
 	// Chantier `regle-graduee` (ADR 0036) : la règle graduée ne sert qu'au segment de longueur
 	// donnée, au cercle de rayon donné en cm (PR 3) et au triangle coté en cm (PR 4, rectangle ;
 	// chantier `triangle-cote-cm`, quelconque)
 	const rulerCircle =
 		check.kind === 'cercle' && centeredCircleOf(check.expression)?.kind === 'longueur';
-	const rulerTriangle = check.kind === 'triangle' && check.lengths.some(isRuledLength);
+	const rulerTriangle =
+		check.kind === 'triangle' &&
+		(check.lengths.some(isRuledLength) || measures.some((m) => m.kind === 'mesure_segment'));
 	// … et au milieu marqué sur la règle (outil n° 38) : médiatrice ou milieu, papier uni
 	const rulerMidpoint = rulerMidpointOf(check) !== null && spec.tools.includes('regle');
 	if (rulerMidpoint && grid && (check.kind === 'droite' || check.kind === 'point')) {
@@ -1390,7 +1456,8 @@ function coherenceError(
 	} else if (check.kind === 'triangle') {
 		// Lot 4 (§ 13) : seul dans la figure, papier uni, palette du triangle
 		const name = check.points.join('');
-		if (spec.checks.length > 1) {
+		// Outil n° 97 : suivi de ses mesures (leurs règles : `measureAfterTriangleError`)
+		if (spec.checks.some((c) => c !== check && !isFigureMeasureCheck(c))) {
 			return `triangle ${name} : un triangle à construire ne se mêle pas à d’autres vérifications`;
 		}
 		// Outil n° 47 : sur quadrillage, au segment seul
@@ -1437,9 +1504,10 @@ function coherenceError(
 			}
 		}
 		const allowed = triangleTools(check, grid);
-		const other = spec.tools.find((t) => !allowed.includes(t));
+		const palette = measures.length > 0 ? triangleMeasureTools(check, measures, grid) : allowed;
+		const other = spec.tools.find((t) => !palette.includes(t));
 		if (other)
-			return `triangle ${name} : outil ${other} hors de la palette (${allowed.join(', ')})`;
+			return `triangle ${name} : outil ${other} hors de la palette (${palette.join(', ')})`;
 		if (right) {
 			// N° 20 : l'angle droit à l'équerre (papier uni), la longueur au Report ; le segment
 			const missing = allowed.find((t) => !spec.tools.includes(t));
@@ -1722,8 +1790,19 @@ export function readConstructionHeader(
 				// Énoncé masqué d'une évaluation (chantier `fuite-enonce`) : rien à vérifier ici
 				spec.masked = true;
 			} else {
+				// Outil n° 97 : plusieurs vérifications sur une ligne, séparées par « · »
+				// (`triangle ABC : … · mesure MC`) ; masqué : `? · mesure MC`, les cases restent
+				const parts = value.split('·').map((part) => part.trim());
+				const masked = parts.length > 1 && isMaskedValue(parts[0]);
+				if (masked) spec.masked = true;
 				try {
-					spec.checks.push(readCheck(value, line));
+					for (const part of masked ? parts.slice(1) : parts) {
+						const check = readCheck(part, line);
+						if (masked && !isFigureMeasureCheck(check)) {
+							throw new LineError('après « ? · », seulement des mesures (« ? · mesure MC »)');
+						}
+						spec.checks.push(check);
+					}
 				} catch (error) {
 					checkErrors++;
 					throw error;
@@ -1764,7 +1843,7 @@ export function readConstructionHeader(
 					: isDiagonalRectangleCheck(first)
 						? DIAGONAL_RECTANGLE_TOOLS
 						: first.kind === 'triangle'
-							? triangleTools(first, grid)
+							? triangleMeasureTools(first, triangleMeasuresOf(spec)?.measures ?? [], grid)
 							: first.kind === 'colorier'
 								? regionTools(first)
 								: centered
@@ -1780,6 +1859,11 @@ export function readConstructionHeader(
 		for (const message of compositeToolErrors(spec)) errors.push({ message });
 	}
 	for (const check of spec.checks) {
+		// Énoncé masqué (outil n° 97, `? · mesure MC`) : les cases seules, rien à vérifier
+		if (spec.masked) {
+			coherent.push(check);
+			continue;
+		}
 		// Rapporteur déjà posé (lot 8) : l'élève n'a aucun outil, `outils:` ne dirait rien de vrai
 		const posedMessage =
 			check.kind === 'mesure' && check.posed && toolsSeen

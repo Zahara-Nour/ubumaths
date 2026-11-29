@@ -67,6 +67,8 @@
 		INSTRUMENT_TOOLS,
 		isCompositeFigure,
 		isDiagonalRectangleCheck,
+		triangleMeasuresOf,
+		triangleTools,
 		type ConstructionCheck,
 		type ConstructionTool
 	} from '#lib/ubumark/types/construction.ts';
@@ -96,7 +98,8 @@
 		parseConstructionAnswer,
 		serializeConstructionAnswer,
 		serializeMeasuredAnswer,
-		splitMeasuredAnswer,
+		serializeMeasuredAnswers,
+		splitMeasuredAnswers,
 		type DrawnLine,
 		type DrawnRay,
 		type DrawnRegle
@@ -142,6 +145,7 @@
 		solutionRulers,
 		solutionSegmentMeasure,
 		solutionThroughLines,
+		solutionTriangleMeasures,
 		solutionTriangle,
 		type ConstructionAnswerInput,
 		type Drawing,
@@ -204,16 +208,41 @@
 	let hint = $state.raw<{ node: FigureNode; text: string } | null>(null);
 
 	let interactive = $derived(answer !== undefined && !answer.disabled);
+	/**
+	 * Outil n° 97 : un triangle à construire, puis ses mesures (une case chacune, sous la
+	 * figure) ; dans l'énoncé masqué, `verifier: ? · mesure MC` (les cases seules)
+	 */
+	let triangleMeasures = $derived(node.construction ? triangleMeasuresOf(node.construction) : null);
 	/** Angle à mesurer (lot 6, § 19) : la mesure se tape sous la figure, à part des repères */
-	let measureCheck = $derived(node.construction?.checks.find((c) => c.kind === 'mesure') ?? null);
+	let measureCheck = $derived(
+		triangleMeasures ? null : (node.construction?.checks.find((c) => c.kind === 'mesure') ?? null)
+	);
 	/** Segment à mesurer (n° 26) : la longueur se tape sous la figure, à part des règles posées */
 	let segmentMeasure = $derived(
-		node.construction?.checks.find((c) => c.kind === 'mesure_segment') ?? null
+		triangleMeasures
+			? null
+			: (node.construction?.checks.find((c) => c.kind === 'mesure_segment') ?? null)
 	);
 	/** Une case à taper sous la figure (angle ou segment) : la réponse finit par `mesure(n)` */
-	let typed = $derived(measureCheck !== null || segmentMeasure !== null);
-	let measured = $derived(typed ? splitMeasuredAnswer(answer?.value ?? '') : null);
-	let typedMeasure = $derived(measured?.measure ?? null);
+	let typed = $derived(
+		measureCheck !== null || segmentMeasure !== null || triangleMeasures !== null
+	);
+	let measured = $derived(
+		typed ? splitMeasuredAnswers(answer?.value ?? '', triangleMeasures?.measures.length ?? 1) : null
+	);
+	/** Les mesures tapées, une par case (null : case vide) */
+	let typedMeasures = $derived(measured?.measures ?? []);
+	let typedMeasure = $derived(typedMeasures[0] ?? null);
+	/**
+	 * Outil n° 97 : la règle graduée ne sert qu'à mesurer (le triangle ne s'en sert pas) :
+	 * posée sans rien régler, les segments ne s'arrêtent pas sur ses graduations. Énoncé
+	 * masqué (triangle inconnu) : la règle garde son rôle de construction
+	 */
+	let measuringRuler = $derived(
+		triangleMeasures?.triangle
+			? !triangleTools(triangleMeasures.triangle, Boolean(node.header.grid)).includes('regle')
+			: false
+	);
 	/** Rapporteur déjà posé (lot 8, § 23) : figé, aucun outil ; l'élève tape seulement la mesure */
 	let posedMeasure = $derived(measureCheck?.posed === true);
 	/** L'élève peut-il tracer ? (pas quand le rapporteur est déjà posé) */
@@ -330,6 +359,10 @@
 			if (ruler && rulerMarksPoint) {
 				return 'Règle posée : touche Point pour marquer une graduation. Pour la reposer, touche où mettre le 0.';
 			}
+			// Segment à mesurer (n° 26), ou mesure après un triangle (outil n° 97)
+			if (ruler && (segmentMeasure || measuringRuler)) {
+				return 'Règle posée : lis la longueur du segment, puis tape-la sous la figure. Pour la reposer, touche où mettre le 0.';
+			}
 			// Triangle coté en cm : le compas s'ouvre sur la règle ; avec l'angle (rapporteur), le
 			// côté se trace aussi le long de la règle (revue de #2658), comme au rectangle sans
 			// équerre (O à 3 cm, D à 6 cm de B)
@@ -340,9 +373,6 @@
 					isCompositeFigure(checks)
 					? 'Règle posée : touche Compas pour l’ouvrir sur la règle, ou Segment pour tracer le long de la règle. Pour la reposer, touche où mettre le 0.'
 					: 'Règle posée : touche Compas pour l’ouvrir sur la règle. Pour la reposer, touche où mettre le 0.';
-			}
-			if (ruler && segmentMeasure) {
-				return 'Règle posée : lis la longueur du segment, puis tape-la sous la figure. Pour la reposer, touche où mettre le 0.';
 			}
 			if (ruler) {
 				return 'Règle posée : touche Segment pour tracer le long de la règle. Pour la reposer, touche où mettre le 0.';
@@ -468,15 +498,17 @@
 		hint = null;
 		if (next.objects !== drawing.objects) {
 			answer?.onChange(
-				typed
-					? serializeMeasuredAnswer(next.objects, typedMeasure)
-					: serializeConstructionAnswer(next.objects)
+				triangleMeasures
+					? serializeMeasuredAnswers(next.objects, typedMeasures)
+					: typed
+						? serializeMeasuredAnswer(next.objects, typedMeasure)
+						: serializeConstructionAnswer(next.objects)
 			);
 		}
 	}
 
 	/** « Au degré près » : une virgule a été tapée (lot 6), liée au bloc */
-	let measureHint = $state.raw<FigureNode | null>(null);
+	let measureHint = $state.raw<{ node: FigureNode; index: number } | null>(null);
 
 	/**
 	 * Mesure tapée (lot 6) : chiffres seulement, trois au plus ; vide = rien de
@@ -485,10 +517,43 @@
 	function typeMeasure(event: Event & { currentTarget: HTMLInputElement }) {
 		const raw = event.currentTarget.value;
 		const decimal = /[,.]/.test(raw);
-		measureHint = decimal ? node : null;
+		measureHint = decimal ? { node, index: 0 } : null;
 		const digits = raw.split(/[,.]/)[0].replace(/\D/g, '').slice(0, 3);
 		event.currentTarget.value = digits;
 		answer?.onChange(serializeMeasuredAnswer(objects, digits === '' ? null : Number(digits)));
+	}
+
+	/**
+	 * Outil n° 97 : la mesure tapée dans la case `index`. Longueur : chiffres et une
+	 * virgule (le point devient virgule), deux décimales au plus ; angle : chiffres
+	 * seulement, comme `typeMeasure`. Vide = rien de tapé.
+	 */
+	function typeTriangleMeasure(
+		event: Event & { currentTarget: HTMLInputElement },
+		index: number,
+		length: boolean
+	) {
+		const raw = event.currentTarget.value;
+		let text: string;
+		if (length) {
+			const [whole = '', ...rest] = raw.replace(/\./g, ',').split(',');
+			const decimals = rest.join('').replace(/\D/g, '').slice(0, 2);
+			text = whole.replace(/\D/g, '').slice(0, 3) + (rest.length > 0 ? `,${decimals}` : '');
+			measureHint = null;
+		} else {
+			measureHint = /[,.]/.test(raw) ? { node, index } : null;
+			text = raw.split(/[,.]/)[0].replace(/\D/g, '').slice(0, 3);
+		}
+		event.currentTarget.value = text;
+		const value = text.replace(',', '.');
+		const next = [...typedMeasures];
+		next[index] = /\d/.test(value) ? Number(value.replace(/\.$/, '')) : null;
+		answer?.onChange(serializeMeasuredAnswers(objects, next));
+	}
+
+	/** Une mesure dans sa case : à la française (3,4) ; vide si rien de tapé */
+	function shownMeasure(value: number | null | undefined): string {
+		return value === null || value === undefined ? '' : String(value).replace('.', ',');
 	}
 
 	/** Rayon du rapporteur à poser (unités de la figure), choisi par l'écran au premier toucher */
@@ -513,7 +578,7 @@
 	/** ‹ › et flèches : décaler d'un millimètre le bout du segment le long de la règle */
 	function nudgeRuler(delta: number) {
 		// Segment à mesurer (n° 26) : rien à tracer, la règle seule
-		if (!drawable || segmentMeasure) return;
+		if (!drawable || segmentMeasure || measuringRuler) return;
 		apply(
 			nudgeRulerEnd(drawing, delta, {
 				rulerLength,
@@ -885,7 +950,7 @@
 		// Règle posée : le départ va d'abord à un point (A, le 0) ; le bout, sur le bord de la
 		// règle, à la graduation du mm la plus proche avant tout point (revue de #2485 : sinon
 		// A, tout proche, avale les petites longueurs)
-		if ((tool === 'segment' || tool === 'compas') && ruler) {
+		if ((tool === 'segment' || tool === 'compas') && ruler && !measuringRuler) {
 			const onRuler = rulerGraduationNear(math, ruler, rulerLength, radius, scene.viewport);
 			const onPoint = snapInstrument(
 				math,
@@ -1405,7 +1470,7 @@
 				<Protractor x={p.x} y={p.y} rotation={p.rotation} pixelsPerUnit={p.pixelsPerUnit} />
 			</g>
 		{/if}
-		{#if ruler && segmentMeasure}
+		{#if ruler && (segmentMeasure || measuringRuler)}
 			{@const r = rulerOnScreen(ruler, scene, width, height)}
 			<!-- Segment à mesurer (n° 26) : la règle posée, rien à régler au clavier -->
 			<g
@@ -1729,6 +1794,32 @@
 				{/if}
 			{/if}
 			{#if corrected}
+				<!-- Outil n° 97 : les mesures du triangle, écrites sur la figure corrigée -->
+				{@const triangleMeasured = solutionTriangleMeasures(
+					step.checks,
+					step.points,
+					step.shapes,
+					lines
+				)}
+				{#each triangleMeasured.segments as measuredSegment, i (i)}
+					{@const l = segmentLabel(measuredSegment, scene, width, height)}
+					<g data-testid="bonne-longueur" class="bon-point">
+						<text x={l.x} y={l.y} text-anchor="middle" dominant-baseline="middle"
+							>{measuredSegment.text}</text
+						>
+					</g>
+				{/each}
+				{#each triangleMeasured.angles as measuredAngle, i (i)}
+					{@const a = angleArc(measuredAngle, scene, width, height)}
+					<g data-testid="bonne-mesure" class="bon-point">
+						<path class="bon-point-codage" d={a.d} />
+						<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
+							>{a.text}</text
+						>
+					</g>
+				{/each}
+			{/if}
+			{#if corrected}
 				<!-- Angle à construire (lot 5) : l'arc de l'angle, codé de sa mesure -->
 				{@const arc = solutionAngle(step.checks, step.points, step.shapes, lines)}
 				{#if arc}
@@ -1932,7 +2023,7 @@
 			{/if}
 			{#if ruler}
 				<div class="palette" role="group" aria-label="Règle graduée">
-					{#if !segmentMeasure}
+					{#if !segmentMeasure && !measuringRuler}
 						<Button
 							variant="outline"
 							size="sm"
@@ -1991,7 +2082,7 @@
 			/>
 			<span aria-hidden="true">°</span>
 		</label>
-		{#if interactive && measureHint === node}
+		{#if interactive && measureHint?.node === node}
 			<p class="figure-a-completer-consigne" data-testid="mesure-consigne">
 				Au degré près : tape un nombre entier.
 			</p>
@@ -2017,11 +2108,59 @@
 			/>
 			<span aria-hidden="true">{segmentMeasure.unit}</span>
 		</label>
-		{#if interactive && measureHint === node}
+		{#if interactive && measureHint?.node === node}
 			<p class="figure-a-completer-consigne" data-testid="mesure-consigne">
 				Tape un nombre entier de {segmentMeasure.unit}.
 			</p>
 		{/if}
+	{/if}
+	{#if triangleMeasures && answer !== undefined}
+		<!-- Outil n° 97 : une case par mesure, dans l'ordre de verifier: -->
+		{#each triangleMeasures.measures as measure, i (i)}
+			{@const name = measure.points.join('')}
+			{#if measure.kind === 'mesure_segment'}
+				<label class="figure-a-completer-mesure">
+					<span>Longueur du segment [{name}] :</span>
+					<Input
+						class="w-20 text-center"
+						type="text"
+						inputmode="decimal"
+						autocomplete="off"
+						maxlength={6}
+						data-testid="mesure-segment"
+						aria-label="Longueur du segment [{name}], en {measure.unit}"
+						value={shownMeasure(typedMeasures[i])}
+						disabled={!interactive}
+						aria-invalid={answer.isCorrect === false || undefined}
+						oninput={(event) => typeTriangleMeasure(event, i, true)}
+					/>
+					<span aria-hidden="true">{measure.unit}</span>
+				</label>
+			{:else}
+				<label class="figure-a-completer-mesure">
+					<span>Mesure de l’angle {name} :</span>
+					<Input
+						class="w-20 text-center"
+						type="text"
+						inputmode="numeric"
+						autocomplete="off"
+						maxlength={3}
+						data-testid="mesure-angle"
+						aria-label="Mesure de l’angle {name}, en degrés"
+						value={shownMeasure(typedMeasures[i])}
+						disabled={!interactive}
+						aria-invalid={answer.isCorrect === false || undefined}
+						oninput={(event) => typeTriangleMeasure(event, i, false)}
+					/>
+					<span aria-hidden="true">°</span>
+				</label>
+				{#if interactive && measureHint?.node === node && measureHint.index === i}
+					<p class="figure-a-completer-consigne" data-testid="mesure-consigne">
+						Au degré près : tape un nombre entier.
+					</p>
+				{/if}
+			{/if}
+		{/each}
 	{/if}
 	<!-- Zone toujours présente : une zone live insérée déjà remplie est souvent tue -->
 	<p class="sr-only" role="status">

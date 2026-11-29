@@ -67,6 +67,20 @@ const GESTURES: [string, string][] = [
 			'x = demidroite(O, A)',
 			'y = demidroite(O, B)'
 		)
+	],
+	// Triangle puis mesures (outil n° 97) : le triangle dit comment construire C
+	[
+		'figure-a-completer',
+		block(
+			'figure-a-completer',
+			'fenetre: 0 ; 12 ; 0 ; 9',
+			'verifier: triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC',
+			'---',
+			'A = point(3, 4)',
+			'B = point(9, 4)',
+			's = segment(A, B)',
+			'M = milieu(A, B)'
+		)
 	]
 ];
 

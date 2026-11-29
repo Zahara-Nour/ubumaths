@@ -855,3 +855,53 @@ export interface ConstructionSpec {
 	 */
 	masked?: true;
 }
+
+/** Une mesure à taper sous la figure : un angle (`mesure AOB`) ou un segment (`mesure AB`) */
+export type FigureMeasureCheck = MeasureCheck | SegmentMeasureCheck;
+
+export function isFigureMeasureCheck(check: ConstructionCheck): check is FigureMeasureCheck {
+	return check.kind === 'mesure' || check.kind === 'mesure_segment';
+}
+
+/** Outil n° 97 : trois mesures au plus après le triangle */
+export const TRIANGLE_MEASURES_MAX = 3;
+
+/** Le texte d'auteur d'une mesure : `mesure MC`, `mesure MC en mm`, `mesure ACB` */
+export function measureText(check: FigureMeasureCheck): string {
+	const name = check.points.join('');
+	return check.kind === 'mesure_segment' && check.unit === 'mm'
+		? `mesure ${name} en mm`
+		: `mesure ${name}`;
+}
+
+/**
+ * Outil n° 97 (« construire puis mesurer sa figure », phase 0 validée par David le
+ * 2026-11-29) : un triangle à construire suivi de ses mesures, dans le même
+ * `verifier:` (`triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC`). Le triangle
+ * (null dans l'énoncé masqué, `verifier: ? · mesure MC`) et les mesures ; null hors de
+ * ce cas (`mesure AB` seul garde son juge à lui).
+ */
+export function triangleMeasuresOf(spec: {
+	checks: readonly ConstructionCheck[];
+	masked?: true;
+}): { triangle: TriangleCheck | null; measures: FigureMeasureCheck[] } | null {
+	const measures = spec.checks.filter(isFigureMeasureCheck);
+	if (measures.length === 0) return null;
+	if (spec.masked) return { triangle: null, measures };
+	const triangle = spec.checks.find((c): c is TriangleCheck => c.kind === 'triangle');
+	return triangle ? { triangle, measures } : null;
+}
+
+/** Outil n° 97 : la palette du triangle, plus la règle graduée et le rapporteur des mesures */
+export function triangleMeasureTools(
+	triangle: TriangleCheck,
+	measures: readonly FigureMeasureCheck[],
+	grid = false
+): ConstructionTool[] {
+	const tools = triangleTools(triangle, grid);
+	const extra: ConstructionTool[] = [
+		...(measures.some((m) => m.kind === 'mesure_segment') ? (['regle'] as const) : []),
+		...(measures.some((m) => m.kind === 'mesure') ? (['rapporteur'] as const) : [])
+	];
+	return [...tools, ...extra.filter((t) => !tools.includes(t))];
+}
