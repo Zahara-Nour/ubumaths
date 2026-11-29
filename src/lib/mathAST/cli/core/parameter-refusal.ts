@@ -131,6 +131,36 @@ export function parameterSolveRefusal(
 }
 
 /**
+ * `.résoudre … dans [a ; b]` : une solution dont la valeur dépend d'un
+ * paramètre ne se place pas dans l'intervalle — `x^2 = a dans [0 ; 1]`
+ * répondait `S = ∅` (la solution `√a`, sans valeur, était écartée en silence),
+ * faux pour a = 0,25. Refus, comme V57 (registre-reference, 2026-11-29).
+ * `x - 1 = a - a` reste résolu : sa solution ne cite aucun paramètre.
+ *
+ * @param parameters - Les lettres non posées (ni l'inconnue, ni `.let a = 2`)
+ * @returns Le refus à dire, ou `null`
+ */
+export function parameterIntervalRefusal(
+	relation: RelationNode,
+	unknown: string,
+	parameters: readonly string[]
+): string | null {
+	if (parameters.length === 0 || relation.relation !== '=') return null;
+	let solutions: readonly { readonly value: MathNode }[];
+	try {
+		solutions = solveRelation(relation, { variable: unknown }).solutions;
+	} catch {
+		return null;
+	}
+	const found = new Set<string>();
+	for (const solution of solutions) {
+		for (const p of citedParameters(solution.value, parameters)) found.add(p);
+	}
+	const depending = parameters.filter((p) => found.has(p));
+	return depending.length === 0 ? null : dependsOnMessage(depending);
+}
+
+/**
  * Équation rationnelle (revue de 0d3d9beea) : les paramètres pour lesquels une
  * solution tombe sur une valeur interdite. `x/(x-a) = 0` → x = 0, interdite si
  * a = 0 ; `(x-a)/(x-1) = 0` → x = a, interdite si a = 1 ; `a/x = 1` → x = a.
