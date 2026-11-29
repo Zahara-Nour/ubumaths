@@ -8,19 +8,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3398._
+_Mis à jour le 2026-11-29, PR du rangement du lot 2 (après #3398 et la v0.120.0)._
 
-- **État** : lot 1 publié (414, 225, 226, 227, 231). Lot 2 écrit (§ 6) : 230, 234, 392, 3 modèles × 3
-  variations, fichiers mergés (#3398) ; vérifié en vrai Python (graine 0 de la case) et
-  joué dans l'aperçu local avec Pyodide (35/35).
-- **Prochaine action** : `deploy:prod` (demande de David : la case avec la
-  même graine, #3390, n'est pas en prod), puis `create-questions --publier` par David (`--dir` = chemin
-  absolu du worktree de la suite), rangement, relecture, publication.
-- **En attente de David** : le `deploy:prod` qui livre #3390.
+- **État** : lot 1 publié (414, 225, 226, 227, 231). Lot 2 (230, 234, 392) en prod en brouillon depuis la
+  v0.120.0 (82607a3c, 92efdd46, 1ade63d6) ; migration `20261129173012_questions_2de_programmes_2_rangement_tags`
+  dans la PR du rangement (§ 7).
+- **Prochaine action** : merge de cette PR, puis `db:migrate` par David (refusé au mode auto), vérification en
+  prod, relecture par David dans `/dev/modeles?statut=draft&titre=Python`, `publier-lot.ts` (simulation par moi,
+  publication par David).
+- **En attente de David** : `db:migrate` après le merge, puis la relecture.
 - **Pièges en cours** : un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases Python hors
-  des corpus de garde (#3348) ; écritures en prod → David avec `!` ; tous les essais partent de la graine 0 :
-  un essai sans argument donne toujours le même tirage (les essais varient leurs arguments).
-- **Worktree / branche** : aucun (le prochain, pour `--publier` et le rangement, à ouvrir).
+  des corpus de garde (#3348) ; écritures en prod → David avec `!` ; graine 0 refixée avant chaque essai.
+- **Worktree / branche** : `ubumaths-wt-questions-2de-programmes-2-rangement` ·
+  `feat/questions-2de-programmes-2-rangement`.
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
@@ -172,3 +172,13 @@ Vérifications :
 - **Base locale + aperçu admin** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; essai temporaire non
   commité) : les 9 solutions → « Juste », 26 erreurs typiques → « Faux » avec l'essai raté cité (35/35 ; l'erreur
   « dé jamais relancé » d'`attente` boucle sans fin, non jouée). Captures regardées.
+
+## 7. Lot 2 en prod : brouillons et rangement (2026-11-29)
+
+`deploy:prod` → v0.120.0 (livre #3390, la case avec la même graine). Brouillons créés par David
+(`create-questions --publier`) : 82607a3c (230), 92efdd46 (234), 1ade63d6 (392) ; vérifiés en prod (draft,
+niveau 4, sans nœud ni tag). Migration générée `20261129173012_questions_2de_programmes_2_rangement_tags` +
+fixture ; `migrations-rangement-tags` vert en local (281 tests). Accès : personne de plus (brouillons, même
+réponse que le lot 1).
+`security-auditor` : rien de bloquant (SQL identique au lot 1 hors données, aucune règle d'accès, gardes
+tout-ou-rien, `updated_at` préservé, état de la prod relevé).
