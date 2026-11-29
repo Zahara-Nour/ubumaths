@@ -1727,13 +1727,19 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   l'erreur est sur le champ (`aria-invalid`, message relié par `aria-describedby`) ; **Échap**
   rétablit l'ancienne valeur (et ne ferme alors pas la console). La lettre (`f(t)`) et
   l'intervalle (`sur [0 ; 1]`) se règlent toujours dans le champ.
+- **Virgule décimale dans la carte d'une fonction ou d'une suite** : le champ rend une virgule NUE
+  (`3,5`), que la lecture LaTeX prenait pour un séparateur (« « 3,5 » n'est pas une expression
+  valide », signalé par David le 2026-11-29). `withDecimalCommas` (`mathfield.ts`) en fait `3{,}5`
+  entre deux chiffres, avant le découpage de « pour » / « sur » — la règle de la console, où
+  `max(1,2)` est refusé (« ; » sépare les valeurs).
 - **Fonction par morceaux au repos** (chantier `carte-morceaux-lignes`, phase 0 validée par David
   le 2026-11-29) : un morceau par ligne derrière l'accolade (`\begin{cases}`, « pour » devant
   chaque condition, « sinon » en dernier) — sur une ligne, `… pour x ≠ 0, 1 pour x = 0` se lisait
   « x ≠ 0,1 ». `restingLinesOf` (`piece-lines.ts`) régénère le LaTeX par `toLatex` depuis l'arbre
   (jamais le texte rangé, il part dans `{@html}`) ; `null` pour un seul morceau, une fonction
   ordinaire, une carte vide ou une fonction par morceaux qui porte aussi un ensemble (`sur …`).
-  Les lignes sont un bouton « Modifier la définition de f » ; clic, tape ou Tab → le champ d'une
+  Écrit comme le champ (`coordinateLatex` : `2,5x`, pas `2.5x`). Les lignes sont un bouton
+  « Modifier la définition de f : <les morceaux lus un par un> » ; clic, tape ou Tab → le champ d'une
   ligne, montré PUIS focalisé dans le même geste (`flushSync` : le clavier de l'iPhone s'ouvre),
   curseur à la fin. Le champ reste monté, caché au repos (sa sortie range comme avant). Pas de
   lignes pendant la frappe ni après un refus : celles de l'ancienne définition feraient croire la

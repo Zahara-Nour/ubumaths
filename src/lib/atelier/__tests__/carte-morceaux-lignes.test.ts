@@ -59,6 +59,13 @@ describe('au repos, un morceau par ligne', () => {
 		expect(lines?.spoken).toContain('sinon');
 	});
 
+	it('la virgule de l’élève, pas le point de toLatex', () => {
+		const lines = linesOf(atelierWith('f(x) = 2,5x pour x < 1,5, x sinon'));
+		expect(lines?.latex).toContain('2{,}5');
+		expect(lines?.latex).toContain('1{,}5');
+		expect(lines?.latex).not.toMatch(/\d\.\d/);
+	});
+
 	it('lettre de l’élève : les lignes sont en t', () => {
 		const lines = linesOf(atelierWith('f(t) = t pour t < 0, t^2 pour t ≥ 0'), 't');
 		expect(lines?.latex).toContain('t');

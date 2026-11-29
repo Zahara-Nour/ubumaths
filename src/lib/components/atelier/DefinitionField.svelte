@@ -14,7 +14,7 @@
 	import type { MathfieldElement } from 'mathlive';
 	import MathField from '#lib/components/MathField.svelte';
 	import { useAtelier } from '#lib/atelier/context.ts';
-	import { definitionFromField, fieldLatexOf } from '#lib/atelier/mathfield.ts';
+	import { definitionFromField, fieldLatexOf, withDecimalCommas } from '#lib/atelier/mathfield.ts';
 	import { internalDefinition, typedLetterOf } from '#lib/atelier/letter.ts';
 	import {
 		intervalWord,
@@ -177,7 +177,12 @@
 		dirty = false;
 		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part (`interval.ts`)
 		// L'espace tapée d'une fonction (`x\,+\,1`) se voit dans le champ, sans être rangée
-		const shown = object.kind === 'function' ? withoutTypedSpaces(latex) : latex;
+		const shown =
+			object.kind === 'function'
+				? withDecimalCommas(withoutTypedSpaces(latex))
+				: object.kind === 'sequence'
+					? withDecimalCommas(latex)
+					: latex;
 		const { body, written } = splitInterval(shown, 'latex');
 		if (written !== null && object.kind !== 'function') {
 			refusal = ONLY_FUNCTIONS;
@@ -293,6 +298,7 @@
 		flushSync(() => {
 			focused = true;
 		});
+		// Après `flushSync` seulement : caché (`display: none`), le champ refuse le focus
 		element.focus();
 		element.position = element.lastOffset;
 	}
@@ -390,9 +396,18 @@
 		}
 		if (element && commit === 'validate') {
 			stops.push(on(element, 'keydown', handleKeydown, { capture: true }));
-			stops.push(on(element, 'blur', commitNow));
 			stops.push(on(element, 'focus', () => (focused = true)));
-			stops.push(on(element, 'blur', () => (focused = false)));
+			// Ranger D'ABORD : un refus (`refusal`) doit être posé avant que les lignes
+			// ne reviennent ; `finally` : une exception ne laisse pas le champ montré
+			stops.push(
+				on(element, 'blur', () => {
+					try {
+						commitNow();
+					} finally {
+						focused = false;
+					}
+				})
+			);
 		}
 		const stopWatching = () => stops.forEach((stop) => stop());
 		// C9 : une carte neuve est prête à taper
@@ -412,7 +427,7 @@
 	<button
 		type="button"
 		class="lignes"
-		aria-label={`Modifier la définition de ${object.name}`}
+		aria-label={`Modifier la définition de ${object.name} : ${resting.spoken}`}
 		onclick={startEditing}
 		onfocus={startEditing}
 	>
@@ -424,7 +439,6 @@
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- LaTeX regénéré par toLatex, voir `resting` -->
 			{@html resting.markup}
 		</span>
-		<span class="sr-only">{resting.spoken}</span>
 	</button>
 {/if}
 <div class="champ" class:cache={resting !== null}>

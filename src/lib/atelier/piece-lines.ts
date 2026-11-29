@@ -8,13 +8,14 @@
  *
  * ⚠️ Le LaTeX est REGÉNÉRÉ par `toLatex` depuis l'arbre, jamais le texte rangé :
  * il part dans `{@html}` (même règle que les autres cartes, voir `ObjectCard`).
+ * Écrit comme le champ (`coordinateLatex`) : `2,5x`, pas le `2.5` de `toLatex`
+ * (revue) — sinon le clic changerait l'écriture des nombres.
  */
 
 import type { AtelierObject } from './types';
 import { astOf } from './parse';
-import { forMathlive } from './mathfield';
+import { coordinateLatex } from './mathfield';
 import { INTERNAL_LETTER, renameVariableIn } from './letter';
-import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { speakLatexInFrench } from '#lib/utils/formula-speech/french.ts';
 
 // =============================================================================
@@ -51,10 +52,10 @@ export function restingLinesOf(
 	const ast = letter !== INTERNAL_LETTER ? renameVariableIn(read, INTERNAL_LETTER, letter) : read;
 	if (ast.type !== 'piecewise') return null;
 	const rows = ast.pieces.map((piece) => ({
-		formula: forMathlive(toLatex(piece.value)),
-		condition: forMathlive(toLatex(piece.condition))
+		formula: coordinateLatex(piece.value),
+		condition: coordinateLatex(piece.condition)
 	}));
-	const otherwise = ast.otherwise !== undefined ? forMathlive(toLatex(ast.otherwise)) : null;
+	const otherwise = ast.otherwise !== undefined ? coordinateLatex(ast.otherwise) : null;
 	if (rows.length + (otherwise !== null ? 1 : 0) < 2) return null;
 
 	const written = rows.map((row) => `${row.formula} & \\text{pour } ${row.condition}`);

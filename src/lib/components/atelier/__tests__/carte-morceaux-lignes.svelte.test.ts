@@ -42,7 +42,7 @@ function fieldOf(card: HTMLElement): MathfieldElement {
 
 /** Le bouton des lignes au repos, ou `null` (la carte montre le champ). */
 function linesOf(card: HTMLElement): HTMLButtonElement | null {
-	return card.querySelector<HTMLButtonElement>('button[aria-label="Modifier la définition de f"]');
+	return card.querySelector<HTMLButtonElement>('button[aria-label^="Modifier la définition de f"]');
 }
 
 function isShown(element: Element): boolean {
@@ -63,8 +63,11 @@ describe('au repos : un morceau par ligne', () => {
 			/^\\begin\{cases\}/
 		);
 		expect(isShown(field)).toBe(false);
-		// Le lecteur d'écran lit les morceaux un par un
-		expect(lines!.textContent).toContain(' ; ');
+		// Le lecteur d'écran lit les morceaux un par un : dans le NOM du bouton (un
+		// `aria-label` masque le contenu, revue)
+		expect(lines!.getAttribute('aria-label')).toMatch(
+			/^Modifier la définition de f : .+ pour .+ ; .+ pour /
+		);
 	});
 
 	it('clic : une ligne, le curseur à la fin, prêt à taper', async () => {
