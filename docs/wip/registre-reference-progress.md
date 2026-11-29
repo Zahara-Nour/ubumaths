@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .limite, phase 0 écrite, en attente de David (Q-L1 à Q-L3, 28 lignes)
+status: Q1 (étape 3) : .limite, phase 0 validée, écriture en cours
 ---
 
 ## Reprendre ici
@@ -12,14 +12,14 @@ _Mis à jour le 2026-11-29, après #3434._
   famille de Q1, `.factoriser` et `.développer` sont au registre (`factor`, `expand`), calcul
   commun avec l'Atelier (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`), 24 lignes
   de corpus, champ `phrase` pour une ligne sans réponse ni refus. Écart V152 inscrit.
-- **Prochaine action** : Q1, famille `.limite` : phase 0 écrite (section « Q1 — `.limite` » en
-  fin de journal), à faire valider avant tout code ; puis tests rouges, calcul commun, registre.
-  Ensuite `.réciproque`, `f(x) = …` (une PR par famille), puis `pnpm math` (étape 4).
-- **En attente de David** : Q-L1 (réponse du registre : valeur seule ou formule), Q-L2
-  (`.limite x=2 en 0` : refuser ici ou écart), Q-L3 (`… avec x > 0` : écart ?), les 28 lignes.
+- **Prochaine action** : Q1, famille `.limite` : phase 0 validée (section « Q1 — `.limite` » en
+  fin de journal) ; écrire les tests rouges, le calcul commun, la commande du registre, puis
+  revue et PR. Ensuite `.réciproque`, `f(x) = …` (une PR par famille), puis `pnpm math` (étape 4).
+- **En attente de David** : rien.
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Q-FD1 (`.factoriser` accepte une équation, `.développer` la
+- **Tranché — NE PAS reposer** : Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
+en 0` refusée dans la PR), Q-L3 (`.limite … avec x > 0` : écart) ; Q-FD1 (`.factoriser` accepte une équation, `.développer` la
   refuse : laissé), Q-FD2 (V152) ; Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
   (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
   effet sur `.dériver` : ne rien dire ; carte `f′` : pas maintenant, écart D46). `√(x²) avec
@@ -1645,7 +1645,7 @@ une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4 » �
   (`factoriser-commande`, `developper-commande`, `domaine-garde*`), verts, qui montrent que le
   déplacement n'a rien changé.
 
-## Q1 — `.limite` — phase 0 (2026-11-29, en attente de David)
+## Q1 — `.limite` — phase 0 (2026-11-29, validée par David le 2026-11-30)
 
 Deuxième famille de l'étape 3. Lu : `atelier/limit.ts` (831 lignes : lecture de `EXPR en POINT`,
 calcul par `evaluateLimit`, phrases, formule), `atelier/limit-steps.ts`, `calcul.ts` (branche
@@ -1720,7 +1720,7 @@ qui est de l'Atelier (fonction ou suite citée par son nom, ensemble choisi `sur
 - **Q-L3** `.limite 1/x en 0 avec x > 0` : laisser le refus d'aujourd'hui et l'inscrire au
   registre des écarts, ou autre chose ? Reco : écart (étendre `avec` est une décision à part).
 
-### Corpus proposé — 28 lignes (à valider)
+### Corpus — 28 lignes (validées par David le 2026-11-30)
 
 Valeurs : `(x^2-1)/(x-1) en 1` → `2` · `sin(x)/x en 0` → `1` · `1/x en 0+` → `+\infty` ·
 `1/x en 0-` → `-\infty` · `1/x en +∞` → `0` · `1/x^2 en 0` → `+\infty` · `e^x en -∞` → `0` ·
@@ -1739,3 +1739,13 @@ Refus : `.limite 1/x` → « Il manque le point : .limite 1/x en 0, par exemple.
 `1/x en +∞ à droite` → « À l'infini, pas de côté à préciser : .limite 1/x en +∞. » ·
 `a*t en 2` → « Plusieurs lettres (« a », « t ») : écris la variable après « en », par exemple
 « .limite … en t=2 ». ».
+
+### Réponses de David (2026-11-30 : « je valide tout », sur mes recos)
+
+- Comportements L1 à L7 et les 28 lignes de corpus : validés. `(x+1)/(x^2-1) en -1` → `−1/2`
+  relue avec lui (forme 0/0, `1/(x−1)` après simplification).
+- **Q-L1 → la valeur seule** (`2`, `+∞`) ; l'Atelier garde la formule autour, le texte de la
+  ligne dit la formule.
+- **Q-L2 → refuser dans cette PR** : « On cherche la limite d'une expression, pas d'une
+  équation. ».
+- **Q-L3 → registre des écarts** : `.limite 1/x en 0 avec x > 0` garde son refus d'aujourd'hui.
