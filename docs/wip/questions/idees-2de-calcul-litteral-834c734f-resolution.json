@@ -1,0 +1,175 @@
+{
+	"templateId": "834c734f-7887-4b08-8758-9f5002011f3f",
+	"raison": "case résolution : lignes collées dans le corrigé (neutralizeStudentLatex sur toute la valeur), à rajouter après le correctif",
+	"variation": {
+		"statement": "Résous l'équation ${{a}}({{eval:b*x+(c)}})={{eval:d*x+(r)}}$ en écrivant ta résolution ligne par ligne (une équation par ligne, la dernière sous la forme $x=\\dots$ avec la valeur de $x$ : un nombre entier ou une fraction irréductible).\n\n$$?$$",
+		"variables": [
+			{
+				"name": "x",
+				"expression": "x|x"
+			},
+			{
+				"name": "a",
+				"expression": "2..4"
+			},
+			{
+				"name": "b",
+				"expression": "1..3;±"
+			},
+			{
+				"name": "c",
+				"expression": "1..6;±"
+			},
+			{
+				"name": "d",
+				"expression": "1..6;±"
+			},
+			{
+				"name": "k",
+				"expression": "1..6;±"
+			},
+			{
+				"name": "r",
+				"expression": "eval:((a)*(b)-(d))*(k)+(a)*(c)"
+			}
+		],
+		"conditions": ["a*b != d", "r != 0", "abs(r) <= 30"],
+		"blanks": [
+			{
+				"expectedAnswer": "x={{k}}",
+				"answerKind": "resolution",
+				"minLines": 2,
+				"equation": "{{a}}({{eval:b*x+(c)}})={{eval:d*x+(r)}}"
+			}
+		],
+		"correction": {
+			"generatedSteps": {
+				"kind": "linear-equation",
+				"equation": "{{a}}({{eval:b*x+(c)}})={{eval:d*x+(r)}}"
+			}
+		},
+		"hint": "Développe d'abord la parenthèse, puis regroupe les termes en $x$ d'un côté et les nombres de l'autre. Écris une équation par ligne."
+	},
+	"testSpecs": [
+		{
+			"description": "F4 résolution : 2(3x − 1) = 4x + 2, toutes les étapes",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"k": "2",
+				"r": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2(3x-1)=4x+2\\\\6x-2=4x+2\\\\2x=4\\\\x=2"]
+		},
+		{
+			"description": "F4 résolution : étapes réduites à deux lignes",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"k": "2",
+				"r": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2x=4\\\\x=2"]
+		},
+		{
+			"description": "F4 résolution : x = 4/2 non simplifié",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"k": "2",
+				"r": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["2x=4\\\\x=\\frac{4}{2}"]
+		},
+		{
+			"description": "F4 résolution : x = 2 seul, sans étape",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"k": "2",
+				"r": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["x=2"]
+		},
+		{
+			"description": "F4 résolution : distribution oubliée sur c (ligne fausse)",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"k": "2",
+				"r": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6x-1=4x+2\\\\2x=3\\\\x=\\frac{3}{2}"]
+		},
+		{
+			"description": "F4 résolution : deux erreurs qui se compensent",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"k": "2",
+				"r": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6x-2=4x+2\\\\2x=6\\\\x=2"]
+		},
+		{
+			"description": "F4 résolution : conclusion fausse",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"a": "2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"k": "2",
+				"r": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6x-2=4x+2\\\\2x=4\\\\x=-2"]
+		}
+	]
+}

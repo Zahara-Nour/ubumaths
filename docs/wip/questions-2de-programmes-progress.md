@@ -8,18 +8,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot 1 publié._
+_Mis à jour le 2026-11-29, après #3390._
 
-- **État** : lot 1 publié (5 modèles : 414, 225, 226, 227, 231 ; relu et validé par David, publié par lui,
-  `published` relu en base). Reste : les 3 points du hasard (230, 234, 392).
-- **Prochaine action** : retouche de la case Python (D2) dans un chantier à part : refixer la graine avant
-  l'appel de l'élève (`runOneGeneratorRefCase`, `src/lib/shared/python/validation-core/runners.ts`), phase 0
-  courte avec exemple, tests, PR ; puis lot 2 (230, 234, 392 : ligne du hasard donnée dans le départ, consigne
-  « garde la ligne qui lance le dé »).
+- **État** : lot 1 publié (414, 225, 226, 227, 231). Case Python retouchée (#3390, mergée, pas encore en prod) :
+  la solution et l'élève tirent les mêmes nombres (graine refixée avant chaque appel ; journal archivé
+  `docs/archive/wip/python-meme-graine-progress.md`).
+- **Prochaine action** : lot 2 (230, 234, 392) : ligne `randint` donnée dans le départ, consigne « garde la
+  ligne qui lance le dé ». Les modèles ne marcheront en prod qu'après un `deploy:prod` (demande de David).
 - **En attente de David** : rien.
-- **Pièges en cours** : un départ `while ...:` boucle sans fin (vérif du script : délai par essai) ; aucun Python
-  côté serveur ; cases Python hors des corpus de garde (#3348) ; écritures en prod (`db:migrate` compris) →
-  David avec `!` ; aucun verdict de relecture en base (validation donnée dans la session).
+- **Pièges en cours** : un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases Python hors
+  des corpus de garde (#3348) ; écritures en prod → David avec `!`. Points 230, 234, 392 réservés dans
+  `idees-ailleurs-repartition.md` (sessions `idees-2de-probabilites` prévenue, `idees-2de-algorithmique` par la note).
 - **Worktree / branche** : aucun.
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)

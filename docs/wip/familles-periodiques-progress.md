@@ -8,13 +8,13 @@ status: PR 1 (#3371) et PR 2 (#3384) mergées ; PR 3 solveur à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3384._
+_Mis à jour le 2026-11-29, après #3393._
 
-- **État** : PR 1 mergée (#3371). PR 2 mergée (#3384, domaine, L117 et V138 barrés au registre) : `.domaine` écrit plusieurs familles et des points isolés, règle d'écriture commune branchée (6 écritures changées, validées par David), « + − » corrigé. V143, V144 toujours rouges, comme prévu.
-- **Prochaine action** : PR 3, le solveur (V143, V144), worktree neuf. **Avant de coder la PR 3** : sonder le solveur et montrer à David la liste des réponses que changerait la règle « quand une valeur de la famille s'écrit sans π, c'est elle la base » (−1 + kπ/2 plutôt que π/2 − 1 + kπ/2) ; s'il dit oui, la règle change dans la brique pour le domaine et le solveur ensemble, ADR 0047 amendé. Lire « Notes pour les étapes 2 et 3 » et « PR 2 — fait ».
-- **En attente de David** : rien avant cette liste (PR 3).
-- **Pièges en cours** : le domaine n'appelle pas le solveur (boucle) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; le repli approché de la brique est pour le solveur seul, le domaine refuse une valeur approchée à côté d'une famille ; sondes par `runInput` dans un test vitest, jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
-- **Worktree / branche** : aucun (retirés après #3384) ; PR 3 : `../ubumaths-wt-familles-periodiques-solveur` · `feat/familles-periodiques-solveur`.
+- **État** : les trois PR sont mergées (#3371 brique, #3384 domaine, #3393 solveur). L117, V138, V143, V144 barrés au registre. Règle d'écriture « la valeur sans π est la base, les autres bases de part et d'autre » en place pour `.domaine` et `.résoudre` (ADR 0047 amendé). Défauts antérieurs relevés en route inscrits au registre : V145 à V149.
+- **Prochaine action** : clôture du chantier, si David dit oui : recompter le découpage de l'ADR 0047 contre les PR mergées, vérifier que le durable est dans `docs/systeme/mathast/README.md`, archiver ce journal, passer l'ADR à « réalisée », libérer le lot `mathast-second-degre` (`docs/wip/ecarts-lots.md`).
+- **En attente de David** : (1) oui ou non à la clôture ; (2) rien n'est déployé : `pnpm deploy:prod` sur sa demande seulement.
+- **Pièges en cours** : aucun en cours ; pour un chantier voisin : le domaine n'appelle pas le solveur (boucle), `displayFamilies` (2kπ/3) reste prioritaire, sondes par `runInput`, jamais `pnpm math`.
+- **Worktree / branche** : aucun (retirés après #3393).
 
 ## Pourquoi
 
@@ -171,3 +171,87 @@ et le solveur ensemble, et l'ADR 0047 est amendé une seule fois.
 - « Comment ? » n'a pas d'étapes pour les réponses nouvelles (`sameSet` de
   `pedagogical-domain/dispatch.ts` ne lit qu'une famille) : la réponse sort seule.
 - `detect-mistakes` ne voit pas un point isolé oublié par l'élève.
+
+## PR 3 (solveur) — sonde de la règle « base sans π », relevé du 2026-11-29
+
+Règle sondée : quand une valeur de la famille s'écrit sans π, c'est elle la base. Sonde : 6 785
+saisies par `runInput` (5 459 `.résoudre`, 1 326 `.domaine` ; sin, cos, tan, cot sur `ax + b`,
+seuls, en produit, au carré, en égalité, en quotient), avec et sans la règle.
+
+- `.résoudre` : 3 771 réponses, **155 changent**. `.domaine` : 864 réponses, **150 changent**.
+  Toutes : un argument décalé d'un nombre sans π, et la valeur sans π devient la base.
+- Suite `src/lib/mathAST` + `src/lib/atelier` avec la règle : seuls les six tests d'écriture de la
+  PR 2 (`familles-et-points-isoles.test.ts`) tombent.
+
+| Genre (u = ax + b, b sans π)                                     | Saisie exemple             | Aujourd'hui                       | Avec la règle                      |
+| ---------------------------------------------------------------- | -------------------------- | --------------------------------- | ---------------------------------- |
+| `sin u cos u = 0`, `cos u tan u = 0`, `sin 2u = 0` (78)          | `cos(x+1) sin(x+1) = 0`    | π/2 − 1 + kπ/2                    | −1 + kπ/2                          |
+| `sin u = 0`, `sin u tan u = 0`, `cos² u = 1`, `x sin u = 0` (48) | `sin(x+2) = 0`             | π − 2 + kπ                        | −2 + kπ                            |
+| `cos 2u = cos u` (10)                                            | `cos(2(x+2)) = cos(x+2)`   | 2π/3 − 2 + 2kπ/3                  | −2 + 2kπ/3                         |
+| `tan u = tan x` (7)                                              | `tan(2x+2) = tan x`        | π − 2 + kπ                        | −2 + kπ                            |
+| `sin u cos 2u = 0` (12)                                          | `sin(x+2) cos(2(x+2)) = 0` | π/4 − 2 ; 3π/4 − 2 ; π − 2 (+ kπ) | −2 ; π/4 − 2 ; 3π/4 − 2 (+ kπ)     |
+| `.domaine` de deux fonctions du même u (150)                     | `tan(x+1) + cot(x+1)`      | π/2 − 1 + kπ/2                    | −1 + kπ/2 (retour à avant la PR 2) |
+
+Le solveur n'est pas d'accord avec lui-même aujourd'hui : `sin(x+1) = 0` rend −1 + kπ,
+`sin(x+2) = 0` rend π − 2 + kπ, `sin(x−2) = 0` rend 2 + kπ, `tan(x+2) = 0` rend −2 + kπ. La règle
+les met d'accord (−1, −2, 2, −2).
+
+**Vu en passant, hors de la règle, pas au registre** :
+
+- `.résoudre tan x + 1/tan x = 2` rend S = {π/4}, sans « + kπ » (54 saisies de la sonde, avec ou
+  sans décalage).
+- `.domaine 1/sin(2(x))` rend un texte brut avec « k·1,5707963267948966 » (54 saisies, toutes de
+  la forme `1/sin(2(…))`).
+
+**Réponses de David (2026-11-29)** : oui à la règle « base sans π » ; les deux défauts au registre,
+hors de la PR 3 (vérifier d'abord si `1/sin(2x)` sans la parenthèse a le même défaut).
+
+## PR 3 — deuxième sonde : les autres bases, à côté d'une base sans π (2026-11-29)
+
+Même corpus (6 785 saisies), règle « base sans π » branchée, trois écritures des AUTRES bases :
+
+| Écriture des autres bases            | `sin(x−1) cos(2(x−1)) = 0` | `sin(x+3) cos(2(x+3)) = 0` | Change face à la règle seule |
+| ------------------------------------ | -------------------------- | -------------------------- | ---------------------------- |
+| au plus près de 0 (règle seule)      | 1 − π/4 ; 1 ; 1 + π/4      | −3 ; 3π/4 − 3 ; 5π/4 − 3   | —                            |
+| à la suite de la base sans π         | 1 ; 1 + π/4 ; 1 + 3π/4     | −3 ; π/4 − 3 ; 3π/4 − 3    | 84 `.résoudre`               |
+| de part et d'autre de la base sans π | 1 − π/4 ; 1 ; 1 + π/4      | −3 − π/4 ; −3 ; π/4 − 3    | 16 `.résoudre`               |
+
+- « À la suite » touche aussi `2cos²u − cos u − 1 = 0` (48 saisies) : −1 − 2π/3 ; −1 ; 2π/3 − 1
+  devient −1 ; 2π/3 − 1 ; 4π/3 − 1. Elle s'écarte de l'écriture sans décalage, validée
+  (−π/4 ; 0 ; π/4 et −2π/3 ; 0 ; 2π/3).
+- « De part et d'autre » rend l'écriture sans décalage, décalée : ne change que les décalages plus
+  grands qu'une demi-période.
+- `.domaine` : 0 changement, mais le corpus n'y a aucune réponse à plusieurs bases décalées
+  (`1/(sin(x+1) cos(2(x+1)))` est refusé, forme `2(…)`).
+
+**Réponse de David (2026-11-29)** : « de part et d'autre » (troisième ligne), dans la PR 3.
+
+## PR 3 (solveur) — fait le 2026-11-29
+
+- **Écriture** : la valeur sans π d'une famille est sa base ; les bases de même décalage de part et
+  d'autre d'elle. Corpus de 6 785 saisies rejoué : 163 `.résoudre` et 150 `.domaine` changent, la
+  liste des sondes exactement. ADR 0047 amendé.
+- **V143** : le produit nul, les sous-équations (`e^{…} = 1`) et le changement de variable rangent
+  les solutions sans famille en points isolés ; `.résoudre` les écrit d'abord.
+  `(x − 1) cos x = 0` rend S = {1 ; π/2 + kπ}.
+- **V144** : un quotient dont la famille du numérateur touche les pôles en est privé.
+  `sin 2x / sin x = 0` rend π/2 + kπ ; `sin 2x / cos x = 0` rend kπ ; `sin 3x / sin x = 0` rend
+  π/3 + kπ ; 2π/3 + kπ.
+- **Revue (`code-reviewer` Opus)** : un point isolé écarté par le domaine restait affiché
+  (`(x − π/2) tan x = 0` rendait {π/2 ; kπ}) : corrigé (`withoutExcludedIsolated`) ; garde du
+  changement de variable rétablie ; un point isolé sans mesure en degrés met toute la réponse en
+  radians.
+- **V145, V146** inscrits au registre (hors PR).
+
+**Laissé, défauts antérieurs à la PR relevés par la revue, à inscrire au registre** :
+
+- la famille d'un produit n'est pas filtrée par le domaine : `√(x − 2) cos x = 0` rend π/2 + kπ
+  (π/2 < 2), `ln(x) sin(x) = 0` rend kπ avec k ≤ 0 ;
+- des membres d'une famille tombent sur des pôles : `(x − π/2) tan x cos x = 0` rend kπ/2,
+  `tan(x − 1) sin(2x − 2) = 0` rend 1 + kπ/2 ;
+- `sin x / x = 0` rend {π} (kπ privé de 0 ne s'écrit pas), `sin 2x / (√x sin x) = 0` rend {π/2} ;
+- `sin 2x / (sin x (x − π/2)) = 0` rend ∅ (attendu π/2 + kπ, k ≠ 0).
+
+**Lecteurs de la famille du solveur non repris** (ils lisent `solutions`, déjà filtrées, ou
+refusent toute famille) : `sign/helpers/zeros.ts`, `analysis/roots.ts`,
+`analysis/critical-points.ts`, `reciprocal`, `absolute-value`, `literal-parameter`.

@@ -22,6 +22,7 @@
 import type { MathNode, RelationNode } from '../types';
 import type { PeriodicSolutionFamily, Solution, SolveResult, SolveOptions } from './types';
 import { isSolverFailure } from './types';
+import { differencePeriodicFamily } from './periodic';
 import type { SolveStepRecorder } from './types';
 import { canonicalForm } from '../normal';
 import { equals, number } from '../factory';
@@ -187,12 +188,40 @@ export function tryRationalDecomposition(
 	// 3π/2, 5π/2… Seulement quand numérateur et dénominateurs sont définis sur ℝ
 	// et qu'AUCUN membre n'annule un dénominateur : la liste ci-dessus est
 	// filtrée, une famille ne peut pas l'être membre à membre.
+	// Les points isolés de la famille (`(x − 1) cos x`, ADR 0047) sont filtrés
+	// comme la liste : un pôle n'en est pas un.
+	const numeratorFamily =
+		numResult.periodicSolutions === undefined
+			? undefined
+			: withoutExtraneousIsolated(numResult.periodicSolutions, (solution) =>
+					denominatorsToCheck.some((d) => annulsAt(d, variable, ensureApproximate(solution)))
+				);
+	const defined =
+		numeratorFamily !== undefined &&
+		definedEverywhere([numerator, ...denominatorsToCheck], variable);
 	const family =
-		numResult.periodicSolutions !== undefined &&
-		definedEverywhere([numerator, ...denominatorsToCheck], variable) &&
-		familyAvoidsDenominators(numResult.periodicSolutions, denominatorsToCheck, variable, solveFn)
-			? numResult.periodicSolutions
+		defined && familyAvoidsDenominators(numeratorFamily, denominatorsToCheck, variable, solveFn)
+			? numeratorFamily
 			: undefined;
+	// Des membres annulent un dénominateur : la famille privée des pôles, quand
+	// le reste est encore une famille (`sin 2x / sin x` : kπ/2 ∖ kπ → π/2 + kπ,
+	// V144). L'écriture du manuel, celle de la famille entière, ne vaut plus.
+	const reduced =
+		defined && family === undefined
+			? familyWithoutPoles(numeratorFamily, denominatorsToCheck, variable, solveFn)
+			: null;
+
+	if (reduced !== null) {
+		return {
+			variable,
+			status: 'multiple',
+			solutions: validSolutions,
+			equationType: 'rational',
+			strategy: 'algebraic',
+			steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
+			periodicSolutions: reduced
+		};
+	}
 
 	return {
 		variable,
@@ -213,6 +242,54 @@ export function tryRationalDecomposition(
 			})
 		})
 	};
+}
+
+/** La famille sans ceux de ses points isolés qui sont rejetés (`extraneous`). */
+function withoutExtraneousIsolated(
+	family: PeriodicSolutionFamily,
+	extraneous: (solution: Solution) => boolean
+): PeriodicSolutionFamily {
+	if (family.isolatedSolutions === undefined) return family;
+	const kept = family.isolatedSolutions.filter((solution) => !extraneous(solution));
+	if (kept.length === family.isolatedSolutions.length) return family;
+	return {
+		baseSolutions: family.baseSolutions,
+		period: family.period,
+		periodNumeric: family.periodNumeric,
+		...(kept.length > 0 ? { isolatedSolutions: kept } : {})
+	};
+}
+
+/**
+ * La famille privée des zéros de chaque dénominateur, calculée par la brique
+ * (`differencePeriodicFamily`) — `null` si un dénominateur ne se résout pas
+ * ou si le reste ne s'écrit pas en famille (`sin x / x` : kπ privé de 0).
+ */
+function familyWithoutPoles(
+	family: PeriodicSolutionFamily,
+	denominators: readonly MathNode[],
+	variable: string,
+	solveFn: (eq: RelationNode, options?: SolveOptions) => SolveResult
+): PeriodicSolutionFamily | null {
+	let rest: PeriodicSolutionFamily | null = family;
+	for (const denominator of denominators) {
+		if (rest === null) return null;
+		let poles: SolveResult;
+		try {
+			poles = solveFn(equals(denominator, number('0')), { variable, verbosity: 'result' });
+		} catch {
+			return null;
+		}
+		if (isSolverFailure(poles) || poles.status === 'infinite') return null;
+		if (poles.periodicSolutions === undefined && poles.droppedPeriodicSolutions !== undefined) {
+			return null;
+		}
+		rest =
+			poles.periodicSolutions === undefined
+				? differencePeriodicFamily(rest, undefined, poles.solutions)
+				: differencePeriodicFamily(rest, poles.periodicSolutions, []);
+	}
+	return rest;
 }
 
 // =============================================================================

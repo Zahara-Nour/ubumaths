@@ -415,7 +415,9 @@ export function trySubstitution(
 
 		const solutions: Solution[] = [];
 		const families: PeriodicSolutionFamily[] = [];
-		let withoutFamily = false;
+		// Solutions d'un retour à x sans famille : points isolés de la famille
+		// réunie (ADR 0047)
+		const isolated: Solution[] = [];
 
 		for (const uSolution of uResult.solutions) {
 			// Racine PARAMÉTRÉE (y = eˣ/(eˣ + 1) : u₀ = y/(1 − y)) : pas de valeur,
@@ -455,7 +457,7 @@ export function trySubstitution(
 			if (kept === null) return null;
 			solutions.push(...kept);
 			if (backResult.periodicSolutions) families.push(backResult.periodicSolutions);
-			else if (backResult.solutions.length > 0) withoutFamily = true;
+			else isolated.push(...kept);
 		}
 
 		const steps = [...recorder.getStepsFiltered(opts.verbosity)];
@@ -477,13 +479,15 @@ export function trySubstitution(
 			};
 		}
 
-		// Familles périodiques : on les réunit. Si la réunion échoue, ou si un
-		// retour à x a rendu des solutions sans famille, on n'attache RIEN —
-		// une famille partielle ferait perdre des zéros au module de signe.
-		const merged = families.length > 0 && !withoutFamily ? mergePeriodicFamilies(families) : null;
+		// Familles périodiques : on les réunit, avec les solutions sans famille
+		// pour points isolés. Si la réunion échoue on n'attache RIEN — une
+		// famille partielle ferait perdre des zéros au module de signe.
+		const merged = mergedWithIsolated(families, isolated);
 		if (families.length > 0 && merged === null) return null;
 
-		const finalSolutions = merged ? [...merged.baseSolutions] : dedupe(solutions);
+		const finalSolutions = merged
+			? [...(merged.isolatedSolutions ?? []), ...merged.baseSolutions]
+			: dedupe(solutions);
 		return {
 			variable,
 			// Une famille périodique, c'est une infinité de solutions.
@@ -497,6 +501,24 @@ export function trySubstitution(
 	} finally {
 		substitutionDepth--;
 	}
+}
+
+/**
+ * La réunion des familles des retours à x, avec pour points isolés les
+ * solutions des retours sans famille — `null` sans famille ou si la réunion
+ * ne s'écrit pas.
+ */
+function mergedWithIsolated(
+	families: readonly PeriodicSolutionFamily[],
+	isolated: readonly Solution[]
+): PeriodicSolutionFamily | null {
+	const [first, ...others] = families;
+	if (first === undefined) return null;
+	if (isolated.length === 0) return mergePeriodicFamilies(families);
+	return mergePeriodicFamilies([
+		{ ...first, isolatedSolutions: [...(first.isolatedSolutions ?? []), ...isolated] },
+		...others
+	]);
 }
 
 /**

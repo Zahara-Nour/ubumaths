@@ -70,7 +70,7 @@ describe('la porte : la langue de saisie', () => {
 
 	it.each([
 		['.simplify 0,5x + 0,5x', 'x'],
-		['.integrate 0,5x', '\\dfrac{1}{4} x^2 + C'],
+		['.integrate 0,5x', '0{,}25 x^2 + C'],
 		['.eval 2a en a=1,5', '3'],
 		['.integrate x de 0,5 à 1', '\\dfrac{3}{8}'],
 		['.solve x^2=0,25 dans [0;1]', 'S = \\left\\{ 0{,}5 \\right\\}'],

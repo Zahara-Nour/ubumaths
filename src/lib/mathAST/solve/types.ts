@@ -192,8 +192,9 @@ export interface SolveResult {
 	/**
 	 * Une famille périodique trouvée puis ÉCARTÉE de `periodicSolutions` :
 	 * quotient dont un membre de la famille du numérateur sort du domaine ou
-	 * annule le dénominateur (`cos x/√x` : −π/2 ; `sin x/x` : 0 ;
-	 * `sin 2x/sin x` : kπ). `solutions` ne liste alors que les solutions d'une
+	 * annule le dénominateur, quand la famille privée des pôles ne s'écrit pas
+	 * en famille (`cos x/√x` : −π/2 ; `sin x/x` : 0 ; `sin 2x/sin x`, lui, rend
+	 * π/2 + kπ, V144). `solutions` ne liste alors que les solutions d'une
 	 * période : sur un intervalle qui en contient d'autres, la liste est
 	 * INCOMPLÈTE. Le tableau de signes énumère cette famille en écartant les
 	 * membres hors du domaine de l'expression (`sign/helpers/zeros.ts`) ; elle

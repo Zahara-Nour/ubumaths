@@ -380,6 +380,32 @@ function checkReadPieces(
 	return { ok: true, domain: null };
 }
 
+/**
+ * L'ensemble de chaque morceau d'une définition par morceaux, dans l'ordre
+ * écrit, puis celui de « sinon » (les nombres qu'aucun autre morceau ne prend,
+ * `null` sans « sinon » ou quand il ne reste rien), comme `checkReadPieces`
+ * les lit. `null` : pas une définition par morceaux, ou une condition illisible.
+ * Chantier morceaux-etude, PR 2 (`piecewise-solve.ts`).
+ */
+export function pieceDomainsOf(
+	definition: string,
+	provenance: Provenance,
+	values: IntervalValues | undefined
+): { readonly pieces: readonly Domain[]; readonly otherwise: Domain | null } | null {
+	const written = piecesOf(definition, readingMode(provenance));
+	if (written === null || !written.ok) return null;
+	const pieces: Domain[] = [];
+	for (const piece of written.pieces) {
+		const read = readInterval(piece.condition, INTERNAL_LETTER, values, true);
+		if (!read.ok) return null;
+		pieces.push(read.domain ?? UNIVERSAL_DOMAIN);
+	}
+	if (written.otherwise === null) return { pieces, otherwise: null };
+	const covered = pieces.reduce(union);
+	const rest = complement(expandExcludedPoints(covered));
+	return { pieces, otherwise: isEmpty(rest) ? null : rest };
+}
+
 /** Q1 : « Les conditions se chevauchent sur ]2 ; 3[ : … » */
 function overlapMessage(common: Domain): string {
 	return `Les conditions se chevauchent sur ${intervalText(common)} : chaque nombre doit appartenir à un seul morceau.`;

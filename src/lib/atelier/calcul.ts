@@ -72,6 +72,7 @@ import {
 	piecewiseCommandRefusal,
 	pendingPiecewiseRefusal
 } from './piecewise-refusals';
+import { piecewiseEquationOf, solvePiecewiseEquation } from './piecewise-solve';
 import {
 	chosenDomainAnswer,
 	citedIntervalDomain,
@@ -85,18 +86,7 @@ import {
 	splitInterval,
 	valueOutsideRefusal
 } from './interval';
-import {
-	containsValue,
-	difference as domainDifference,
-	intersect,
-	isEmpty,
-	isUniversal
-} from '#lib/mathAST/domain/algebra.ts';
-import { closedInterval, intervalSet } from '#lib/mathAST/domain/factory.ts';
-import { expandExcludedPoints } from '#lib/mathAST/domain/validation/compare-domains.ts';
-import { add, divide, number, opposite } from '#lib/mathAST/factory.ts';
-import { compile } from '#lib/mathAST/eval/compile.ts';
-import { computeDomain } from '#lib/mathAST/domain/compute.ts';
+import { containsValue, intersect, isEmpty } from '#lib/mathAST/domain/algebra.ts';
 import { formatInterval } from '#lib/mathAST/domain/format.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student-domain.ts';
@@ -104,11 +94,6 @@ import { UNREADABLE_STUDY_DOMAIN } from '#lib/mathAST/domain/study.ts';
 import { MAX_SEQUENCE_TERMS } from '#lib/grapheur/sequence.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { simplify } from '#lib/mathAST/simplify/simplify.ts';
-import { tidy } from '#lib/mathAST/tidy/index.ts';
-import {
-	withUniformCoefficients,
-	withValueInRegister
-} from '#lib/mathAST/integration/coefficient-register.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes, mapNode } from '#lib/mathAST/transforms.ts';
 import { parse as parseUnit } from '#lib/mathAST/units/parser.ts';
@@ -222,10 +207,10 @@ import {
 import type { DomainMode } from './domain-mode';
 import { expandExpression, type ExpandMode } from './expand';
 import { integrateRefusalSteps, integrateSteps } from './integrate-steps';
+import { typedAngleWriting } from './steps-angles';
 import { calculationSteps, evaluateSteps } from './evaluate-steps';
 import { domainLine } from './domain-steps';
 import { limitCommand } from './limit';
-import { collapseLnAbs } from '#lib/mathAST/pedagogical-integration/latex.ts';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import {
@@ -1558,11 +1543,6 @@ function brokenObjectRefusal(atelier: Atelier, typed: string): string | null {
 	return null;
 }
 
-/** La saisie cite-t-elle une fonction à paramètre ? */
-function citesParameterized(session: CalcSession, typed: string): boolean {
-	return session.atelier.objects.some((o) => parametersOf(o) !== null && citesName(typed, o.name));
-}
-
 /**
  * Les commandes dont la réponse dépend du SIGNE ou de la valeur d'un
  * paramètre : `.résoudre a x = 0` (a = 0 ?), `.limite e^{a x}`, `.variations`
@@ -2037,7 +2017,14 @@ const WRITING_COMMANDS: ReadonlySet<string> = new Set([
  * remarquable (`cos(60°) = 1/2`, chantier valeurs-remarquables) : l'argument
  * leur arrive en degrés, pas converti en radians.
  */
-const DEGREES_READ: ReadonlySet<string> = new Set(['simplify', 'expand', 'solve']);
+const DEGREES_READ: ReadonlySet<string> = new Set([
+	'simplify',
+	'expand',
+	'solve',
+	'integrate',
+	'diff',
+	'taylor'
+]);
 
 /** Le résultat de `.évaluer`, un angle pris par un sin, cos, tan calculé en radians. */
 function evaluatedInRadians(result: ReplExecutionResult): ReplExecutionResult {
@@ -2046,6 +2033,11 @@ function evaluatedInRadians(result: ReplExecutionResult): ReplExecutionResult {
 	if (converted === null) return result;
 	// `ast` porte la VALEUR pour `.évaluer` (`evaluatedLine`)
 	return { ...result, latex: converted.latex, output: converted.text, ast: converted.ast };
+}
+
+/** La réponse du registre telle que l'Atelier l'écrit : unités lisibles, degré en exposant. */
+function answerShown(answer: string): string {
+	return degreeSignWritten(displayUnitsInLatex(answer));
 }
 
 function runCommand(session: CalcSession, input: string): CalcResult {
@@ -2101,7 +2093,20 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore,
 	// seuls son ensemble (`.domaine f`) et son tableau de valeurs (`.tabuler f`,
 	// chantier morceaux-etude, PR 1 : la grille calcule chaque image dans son morceau)
-	if (name !== 'domain' && name !== 'tabulate' && space !== -1) {
+	// `.résoudre f(x) = 4` se résout morceau par morceau (PR 2, `piecewise-solve.ts`)
+	const piecewiseEquation =
+		name === 'solve' && space !== -1
+			? piecewiseEquationOf(session.atelier, resolved.slice(space + 1))
+			: null;
+	if (piecewiseEquation?.kind === 'refusal') {
+		return { kind: 'refus', message: piecewiseEquation.message };
+	}
+	if (
+		name !== 'domain' &&
+		name !== 'tabulate' &&
+		piecewiseEquation?.kind !== 'solvable' &&
+		space !== -1
+	) {
 		const piecewise = piecewiseCommandRefusal(
 			session.atelier,
 			known.french,
@@ -2297,6 +2302,10 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 		text === null || WRITING_COMMANDS.has(name) || DEGREES_READ.has(name)
 			? text
 			: radiansInText(text, session.atelier.functionNames);
+	// Les étapes de `.intégrer` et `.dériver` lisent un angle en nombre de radians,
+	// comme le moteur les lisait avant que le registre ne lise les degrés lui-même
+	const stepsInRadians = (text: string): string =>
+		radiansInText(text, session.atelier.functionNames);
 	const substitute = (text: string): string | null =>
 		inRadians(
 			!text.includes("'") && !citesReciprocal(session.atelier, text)
@@ -2312,6 +2321,22 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 			input,
 			rawArgument
 		);
+	}
+	if (piecewiseEquation?.kind === 'solvable') {
+		const outcome = solvePiecewiseEquation(
+			session.atelier,
+			piecewiseEquation,
+			rawArgument,
+			substitute
+		);
+		if (!outcome.ok) return { kind: 'refus', message: outcome.message };
+		return {
+			kind: 'commande',
+			input,
+			output: outcome.solved.answer,
+			latex: outcome.solved.answer,
+			steps: outcome.solved.steps
+		};
 	}
 	const argument = substitute(rawArgument);
 	if (argument === null) return { kind: 'refus', message: UNREADABLE_COMMAND };
@@ -2512,28 +2537,15 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// pour a = 0) refuse plutôt que de répondre (Q5, David, 2026-10-14). Le refus
 	// vit dans le registre depuis la PR 2c (registre-reference) : l'Atelier dit le
 	// sien, avant les étapes — les valeurs posées sont celles du même moteur
-	if (name === 'solve' && !result.success && result.error?.code === PARAMETER_DEPENDS) {
+	// De même pour une intégrale bornée qui dépend du paramètre sans le dire
+	// (`1/x de 1 à a` → ln|a|, faux si a ⩽ 0 ; `1/(x-a) de 0 à 1` ; `x^a de 0 à 1`),
+	// refusée par le registre depuis la PR `.intégrer` (`integral-parameters.ts`)
+	if (
+		(name === 'solve' || name === 'integrate') &&
+		!result.success &&
+		result.error?.code === PARAMETER_DEPENDS
+	) {
 		return { kind: 'refus', message: result.error.message, ...notesOf(letterNote) };
-	}
-	// Une borne à paramètre sur un pôle (`1/x de 1 à a` → ln|a|, faux si
-	// a ⩽ 0), un pôle qui dépend du paramètre (`1/(x-a) de 0 à 1`), ou `x^a`
-	// jusqu'en 0 (diverge pour a ⩽ −1) : refus, que le moteur ait répondu ou
-	// non (`1/(x^2-a)` : « Unable to factor denominator »)
-	const boundedIntegrand =
-		name === 'integrate' && finalArgs?.bounds != null
-			? parseCommandExpression(finalArgs.expression).ast
-			: undefined;
-	const boundsRefusal =
-		boundedIntegrand === undefined || finalArgs?.bounds == null
-			? null
-			: parameterBoundsRefusal(
-					session,
-					boundedIntegrand,
-					finalArgs.variable ?? DEFAULT_VARIABLE,
-					finalArgs.bounds
-				);
-	if (boundsRefusal !== null) {
-		return { kind: 'refus', message: boundsRefusal, ...notesOf(letterNote) };
 	}
 	// `fromCommand` : pour une commande, `result.ast` porte l'ENTRÉE. Le rendre
 	// afficherait « x^2 » là où `.dériver x^2` répond « 2x » (voir `render.ts`).
@@ -2599,11 +2611,15 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 			? derivativeNote(session.atelier.createDerivative(diffTarget))
 			: null;
 		const notes = notesOf(letterNote, note);
-		// Les étapes dérivent la même chose que le moteur, variable comprise
+		// Les étapes dérivent la même chose que le moteur, variable comprise ; elles
+		// lisent un angle en nombre de radians (le registre lit les degrés lui-même),
+		// et l'écrivent comme tapé, `cos(20°)`, comme la réponse
+		const derivedExpression = finalArgs?.expression ?? argument;
 		const derived = deriveSteps(
-			finalArgs?.expression ?? argument,
+			stepsInRadians(derivedExpression),
 			undefined,
-			finalArgs?.variable ?? undefined
+			finalArgs?.variable ?? undefined,
+			typedAngleWriting(derivedExpression, finalArgs?.variable ?? DEFAULT_VARIABLE)
 		);
 		if (derived !== null) {
 			return {
@@ -2612,20 +2628,22 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 				output: rendered.text,
 				// La réponse du registre, qui fait foi (registre-reference, D1) ; les
 				// étapes y aboutissent (R5, `deriver-registre.test.ts`)
-				latex: result.success && result.answer !== undefined ? result.answer : derived.answer,
+				latex:
+					result.success && result.answer !== undefined
+						? answerShown(result.answer)
+						: derived.answer,
 				steps: derived.steps,
 				...summaryField(derived),
 				...notes
 			};
 		}
-		// Pas d'étapes (`sec(3x)`) : la dérivée du moteur, en LaTeX — son `ast`
-		// est la DÉRIVÉE (`diff.command`), pas l'entrée
-		if (result.success && result.ast !== undefined) {
+		// Pas d'étapes (`sec(3x)`) : la réponse du registre
+		if (result.success && result.answer !== undefined) {
 			return {
 				kind: 'commande',
 				input,
 				output: rendered.text,
-				latex: toLatex(result.ast),
+				latex: answerShown(result.answer),
 				...notes
 			};
 		}
@@ -2781,12 +2799,13 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// `.taylor` : l'exception à `fromCommand` — son `result.ast` est le
 	// POLYNÔME rendu, pas l'entrée (voir `taylor.command.ts`). Sans lui, la
 	// ligne montrait le texte du terminal, « 1+x+{1/2}x^2 » (2026-10-06).
-	if (name === 'taylor' && result.success && result.ast !== undefined) {
+	if (name === 'taylor' && result.success && result.answer !== undefined) {
 		return {
 			kind: 'commande',
 			input,
 			output: rendered.text,
-			latex: toLatex(result.ast),
+			// La réponse du registre, qui fait foi (registre-reference, D1)
+			latex: answerShown(result.answer),
 			...noted
 		};
 	}
@@ -2813,63 +2832,29 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// (`integrate-steps.ts`) — sinon la ligne reste celle du moteur, seule.
 	// Un pôle dans [a ; b] sort plus haut, en refus, avec les étapes du refus
 	// rédigé quand elles concordent (`integrateRefusalSteps`).
-	if (name === 'integrate' && result.success && result.ast !== undefined) {
+	if (name === 'integrate' && result.success && result.answer !== undefined) {
 		const integrated =
-			finalArgs === null
+			finalArgs === null || result.ast === undefined
 				? null
 				: integrateSteps(
 						{
-							expression: finalArgs.expression,
+							expression: stepsInRadians(finalArgs.expression),
 							variable: finalArgs.variable,
 							bounds: finalArgs.bounds
 						},
-						result.ast
+						result.ast,
+						// L'angle tapé en degrés, écrit comme dans la réponse (`cos(20°)`)
+						typedAngleWriting(finalArgs.expression, finalArgs.variable ?? DEFAULT_VARIABLE)
 					);
-		// Une fonction à paramètre (V56) : le moteur laisse la valeur en l'état
-		// quand une lettre y reste (`e^{a * 0}`) — réduite ici, pour l'affichage
-		const integrationVariable = finalArgs?.variable ?? DEFAULT_VARIABLE;
-		const integrand =
-			finalArgs === null ? undefined : parseCommandExpression(finalArgs.expression).ast;
-		const parameters =
-			integrand === undefined ? [] : freeParameters(session, integrand, integrationVariable);
-		const reduced =
-			finalArgs?.bounds != null &&
-			(citesParameterized(session, typedArgument) || parameters.length > 0)
-				? tidy(result.ast)
-				: result.ast;
-		const exponents =
-			parameters.length > 0 ? reducedExponents(reduced, integrationVariable) : reduced;
-		// Une primitive d'une fonction à décimaux : un seul registre, comme les
-		// corrections (R5, Q42 b — David, 2026-10-24) ; la valeur d'une intégrale
-		// à bornes aussi (Q49 — David, 2026-10-25)
-		const shown =
-			integrand === undefined
-				? exponents
-				: finalArgs?.bounds != null
-					? withValueInRegister(exponents, integrand)
-					: withUniformCoefficients(exponents, integrand);
-		// Q3 (David, 2026-10-14) : une primitive qui DIVISE par le paramètre
-		// (`e^{ax}` → `e^{ax}/a`) le dit — « (a ≠ 0) »
-		const conditions =
-			finalArgs === null
-				? []
-				: introducedConditions(
-						shown,
-						finalArgs.expression,
-						integrationVariable,
-						parameters,
-						finalArgs.bounds != null
-					);
+		// La réponse du registre, qui fait foi (registre-reference, PR `.intégrer`) :
+		// forme réduite d'une valeur à paramètre (V56), un seul registre pour les
+		// décimaux (R5, Q42 b, Q49), conditions « (a ≠ 0) » (Q3, V61), `ln|x|`,
+		// angle gardé en degrés — écrits par `integrate.command.ts`
 		return {
 			kind: 'commande',
 			input,
-			output:
-				conditions.length === 0
-					? rendered.text
-					: `${rendered.text} (${conditions.map((c) => c.text).join(', ')})`,
-			latex:
-				integralLatex(shown, rendered.text) +
-				(conditions.length === 0 ? '' : ` \\quad (${conditions.map((c) => c.latex).join(',\\ ')})`),
+			output: rendered.text,
+			latex: answerShown(result.answer),
 			...(integrated !== null && { steps: integrated.steps, ...summaryField(integrated) }),
 			...noted
 		};
@@ -3033,604 +3018,6 @@ function evaluatedCallLatex(functionName: string | null, typedValue: string | nu
 	const argument = typedValueLatex(value);
 	const plain = isNumber(value) || (isOpposite(value) && isNumber(value.operand));
 	return plain ? `${functionName}(${argument})` : `${functionName}\\left(${argument}\\right)`;
-}
-
-// =============================================================================
-// Paramètres : lettres non posées (Q3, Q5 — David, 2026-10-14)
-// =============================================================================
-
-/**
- * Les lettres non posées d'un arbre : ni la variable, ni une valeur de
- * l'atelier (`a = 2` posé n'est plus un paramètre).
- */
-function freeParameters(session: CalcSession, ast: MathNode, variable: string): string[] {
-	const bound = new Set(session.engine.getEvalState().bindings.keys());
-	return [...variablesOf(ast, session.atelier.functionNames)].filter(
-		(v) => v !== variable && !bound.has(v)
-	);
-}
-
-/** Les lettres de `parameters` qu'un arbre contient. */
-function citedParameters(ast: MathNode, parameters: readonly string[]): string[] {
-	const letters = variablesOf(ast, undefined);
-	return parameters.filter((p) => letters.has(p));
-}
-
-/** Une relation d'une condition sur une lettre : `a ≠ 1`, `a ⩾ 0`, `a > -2`. */
-type ConditionRelation = '≠' | '⩾' | '>' | '⩽' | '<';
-
-/**
- * Une condition « a ≠ 0 », écrite pour la ligne (LaTeX) et pour le texte.
- * `bound` : la lettre, la relation et la valeur quand la condition porte sur
- * une lettre seule — ce qui permet de fusionner « a ⩾ 0 » et « a ≠ 0 ».
- */
-interface Condition {
-	readonly latex: string;
-	readonly text: string;
-	readonly bound?: {
-		readonly letter: string;
-		readonly relation: ConditionRelation;
-		readonly value: string;
-	};
-}
-
-const RELATION_LATEX: Record<ConditionRelation, string> = {
-	'≠': '\\neq',
-	'⩾': '\\geqslant',
-	'>': '>',
-	'⩽': '\\leqslant',
-	'<': '<'
-};
-
-/** La condition « lettre relation valeur », écrite pour la ligne et le texte. */
-function boundCondition(letter: string, relation: ConditionRelation, value: string): Condition {
-	return {
-		latex: `${letter} ${RELATION_LATEX[relation]} ${value}`,
-		text: `${letter} ${relation} ${value}`,
-		bound: { letter, relation, value }
-	};
-}
-
-/** `a ± n` ou `n ± a` : la lettre et le nombre, et le côté de la lettre. */
-function letterAndNumber(
-	node: MathNode
-): { letter: string; number: string; letterFirst: boolean } | null {
-	if (node.type !== 'addition' && node.type !== 'subtraction') return null;
-	const { left, right } = node;
-	if (left.type === 'variable' && isNumber(right)) {
-		return { letter: left.name, number: right.value, letterFirst: true };
-	}
-	if (right.type === 'variable' && isNumber(left)) {
-		return { letter: right.name, number: left.value, letterFirst: false };
-	}
-	return null;
-}
-
-/**
- * Les facteurs d'un dénominateur faits de paramètres seulement : `2a` → a,
- * `a x` → a (x est la variable), `(a-1)^2` → a − 1.
- */
-function parameterFactors(
-	node: MathNode,
-	variable: string,
-	parameters: readonly string[]
-): MathNode[] {
-	if (node.type === 'delimiter') return parameterFactors(node.content, variable, parameters);
-	if (node.type === 'opposite') return parameterFactors(node.operand, variable, parameters);
-	if (node.type === 'multiplication') {
-		return [
-			...parameterFactors(node.left, variable, parameters),
-			...parameterFactors(node.right, variable, parameters)
-		];
-	}
-	if (node.type === 'superscript' && isNumber(node.superscript)) {
-		return parameterFactors(node.base, variable, parameters);
-	}
-	if (getVariables(node).has(variable) || citedParameters(node, parameters).length === 0) return [];
-	return [node];
-}
-
-/**
- * La forme la plus lisible de « facteur ≠ 0 » : `a ≠ 0`, `a − 1` → `a ≠ 1`,
- * `a + 1` → `a ≠ −1` ; sinon le facteur entier, `a^2 + 1 ≠ 0`.
- */
-function conditionOf(factor: MathNode): Condition | null {
-	const node = factor.type === 'delimiter' ? factor.content : factor;
-	// Toujours vraie (`a^2 + 1 ≠ 0`) : rien à dire
-	if (isPositive(node)) return null;
-	// √u ≠ 0, |u| ≠ 0 : u ≠ 0 (lot 3 : √a au dénominateur, fusionné avec a ⩾ 0)
-	if (isEvenRoot(node) || (node.type === 'function' && node.name === 'abs')) {
-		return node.args.length === 1 ? conditionOf(node.args[0]) : null;
-	}
-	if (node.type === 'variable') return boundCondition(node.name, '≠', '0');
-	const pair = letterAndNumber(node);
-	if (pair !== null) {
-		// a − n, n − a → a ≠ n ; a + n, n + a → a ≠ −n
-		return boundCondition(
-			pair.letter,
-			'≠',
-			node.type === 'addition' ? `-${pair.number}` : pair.number
-		);
-	}
-	return { latex: `${toLatex(node)} \\neq 0`, text: `${toCustom(node)} ≠ 0` };
-}
-
-/** Les conditions « ≠ 0 » des dénominateurs d'un arbre qui contiennent un paramètre. */
-function denominatorConditions(
-	ast: MathNode,
-	variable: string,
-	parameters: readonly string[]
-): Condition[] {
-	const found: Condition[] = [];
-	mapNode(ast, (node) => {
-		if (node.type === 'division') {
-			for (const factor of parameterFactors(node.denominator, variable, parameters)) {
-				const condition = conditionOf(factor);
-				if (condition !== null && !found.some((c) => c.latex === condition.latex)) {
-					found.push(condition);
-				}
-			}
-		}
-		return node;
-	});
-	return found;
-}
-
-/**
- * Q3 : les conditions qu'une primitive ou une intégrale INTRODUIT en divisant
- * par un paramètre (`e^{ax}` → `e^{ax}/a`, « a ≠ 0 »). Une division déjà dans
- * l'expression de départ (`1/(a x)`) n'est pas redite : la condition vient
- * d'elle, pas du calcul — comme pour `.dériver`.
- *
- * V61 : une intégrale BORNÉE dit toutes ses conditions, celles de l'intégrande
- * comprises — `1/(a x) de 1 à 2` → (ln 2)/a (a ≠ 0) : l'intégrande n'est plus
- * sur la ligne, et la valeur n'a de sens que pour a ≠ 0.
- */
-function introducedConditions(
-	answer: MathNode,
-	typed: string,
-	variable: string,
-	parameters: readonly string[],
-	bounded: boolean
-): Condition[] {
-	if (parameters.length === 0) return [];
-	const input = parseCommandExpression(typed).ast;
-	const conditionsIn = (ast: MathNode): Condition[] =>
-		unique([
-			...argumentConditions(ast, variable, parameters),
-			...denominatorConditions(ast, variable, parameters)
-		]);
-	const already = input === undefined ? [] : conditionsIn(input);
-	const answered = conditionsIn(answer);
-	if (!bounded) {
-		return mergedConditions(answered.filter((c) => !already.some((a) => a.latex === c.latex)));
-	}
-	return mergedConditions(unique([...answered, ...already]));
-}
-
-/** Une condition par écriture, dans l'ordre de la première rencontre. */
-function unique(conditions: readonly Condition[]): Condition[] {
-	return conditions.filter((c, i) => conditions.findIndex((d) => d.latex === c.latex) === i);
-}
-
-/** `\sqrt{u}`, `\sqrt[4]{u}` : une racine d'indice pair (u ⩾ 0) ; `\sqrt[3]{u}` non. */
-function isEvenRoot(node: MathNode): node is MathNode & { type: 'function' } {
-	if (node.type !== 'function' || node.name !== 'sqrt') return false;
-	if (node.base === undefined) return true;
-	if (!isNumber(node.base)) return false;
-	const index = Number(node.base.value);
-	return Number.isInteger(index) && index % 2 === 0;
-}
-
-/**
- * Lot 3 (`ecarts-conditions`, 2026-11-01) : les conditions « u ⩾ 0 » des
- * racines d'indice pair et « u > 0 » des `\ln` / `\log` dont l'argument u
- * est fait de paramètres seulement — `\sqrt{a}` → a ⩾ 0, `\ln(a+2)` → a > −2.
- * Un argument qui contient la variable porte une condition sur x : pas ici.
- */
-function argumentConditions(
-	ast: MathNode,
-	variable: string,
-	parameters: readonly string[]
-): Condition[] {
-	const found: Condition[] = [];
-	mapNode(ast, (node) => {
-		if (node.type !== 'function' || node.args.length !== 1) return node;
-		const strict = node.name === 'ln' || node.name === 'log';
-		if (!strict && !isEvenRoot(node)) return node;
-		const argument = node.args[0];
-		if (
-			getVariables(argument).has(variable) ||
-			citedParameters(argument, parameters).length === 0
-		) {
-			return node;
-		}
-		const condition = signConditionOf(argument, strict);
-		if (condition !== null) found.push(condition);
-		return node;
-	});
-	return found;
-}
-
-/**
- * La forme la plus lisible de « u ⩾ 0 » (`strict` : « u > 0 ») : `a` → a ⩾ 0,
- * `a − 1` → a ⩾ 1, `3 − a` → a ⩽ 3, `a²` → a ≠ 0 (strict) ; toujours vraie
- * (`a² + 1`) → rien ; sinon l'argument entier, `a³ − a ⩾ 0`.
- */
-function signConditionOf(argument: MathNode, strict: boolean): Condition | null {
-	const node = argument.type === 'delimiter' ? argument.content : argument;
-	if (isPositive(node)) return null;
-	if (!strict && isNonNegative(node)) return null;
-	const isAbs = node.type === 'function' && node.name === 'abs';
-	if (!strict && isAbs) return null;
-	// u² > 0, |u| > 0 : u ≠ 0
-	if (strict && isNonNegative(node) && node.type === 'superscript') return conditionOf(node.base);
-	if (strict && isAbs) return node.args.length === 1 ? conditionOf(node.args[0]) : null;
-	if (node.type === 'variable') return boundCondition(node.name, strict ? '>' : '⩾', '0');
-	const pair = letterAndNumber(node);
-	if (pair !== null) {
-		// n − a ⩾ 0 : a ⩽ n ; a − n : a ⩾ n ; a + n, n + a : a ⩾ −n
-		const below = !pair.letterFirst && node.type === 'subtraction';
-		const relation: ConditionRelation = below ? (strict ? '<' : '⩽') : strict ? '>' : '⩾';
-		const value = node.type === 'subtraction' ? pair.number : `-${pair.number}`;
-		return boundCondition(pair.letter, relation, value);
-	}
-	return {
-		latex: `${toLatex(node)} ${strict ? '>' : '\\geqslant'} 0`,
-		text: `${toCustom(node)} ${strict ? '>' : '⩾'} 0`
-	};
-}
-
-/**
- * Q2 (David, 2026-11-01) : « a ⩾ v » et « a ≠ v » ensemble → « a > v » ; une
- * condition « a > v » rend « a ⩾ v » et « a ≠ v » inutiles. De même de l'autre
- * côté (revue de #2118) : « a ⩽ v » et « a ≠ v » → « a < v ». Les deux côtés
- * ensemble (`a ⩾ 1`, `a ⩽ 1`) restent écrits tels quels.
- */
-function mergedConditions(conditions: readonly Condition[]): Condition[] {
-	const merged: Condition[] = [];
-	for (const condition of conditions) {
-		const { bound } = condition;
-		const index =
-			bound === undefined
-				? -1
-				: merged.findIndex(
-						(c) => c.bound?.letter === bound.letter && c.bound.value === bound.value
-					);
-		const previous = index === -1 ? undefined : merged[index].bound;
-		const relation =
-			bound === undefined || previous === undefined
-				? null
-				: combinedRelation(previous.relation, bound.relation);
-		if (bound === undefined || relation === null) {
-			merged.push(condition);
-			continue;
-		}
-		merged[index] = boundCondition(bound.letter, relation, bound.value);
-	}
-	return merged;
-}
-
-/** La relation qui dit les deux à la fois, `null` si on garde les deux écrites. */
-function combinedRelation(
-	first: ConditionRelation,
-	second: ConditionRelation
-): ConditionRelation | null {
-	const both = new Set([first, second]);
-	if (both.size === 1) return first;
-	const above = [...both].every((r) => r === '≠' || r === '⩾' || r === '>');
-	if (above) return '>';
-	const below = [...both].every((r) => r === '≠' || r === '⩽' || r === '<');
-	if (below) return '<';
-	return null;
-}
-
-/** Positif ou nul quelle que soit la valeur des lettres : `a^2`, `a^2 + b^2`, 3. */
-function isNonNegative(node: MathNode): boolean {
-	if (node.type === 'delimiter') return isNonNegative(node.content);
-	if (isNumber(node)) return Number(node.value) >= 0;
-	if (node.type === 'superscript' && isNumber(node.superscript)) {
-		const exponent = Number(node.superscript.value);
-		return Number.isInteger(exponent) && exponent % 2 === 0;
-	}
-	if (node.type === 'addition' || node.type === 'multiplication') {
-		return isNonNegative(node.left) && isNonNegative(node.right);
-	}
-	return false;
-}
-
-/** Strictement positif quelle que soit la valeur des lettres : `a^2 + 1`. */
-function isPositive(node: MathNode): boolean {
-	if (node.type === 'delimiter') return isPositive(node.content);
-	if (isNumber(node)) return Number(node.value) > 0;
-	if (node.type === 'addition') {
-		return (
-			(isPositive(node.left) && isNonNegative(node.right)) ||
-			(isNonNegative(node.left) && isPositive(node.right))
-		);
-	}
-	if (node.type === 'multiplication') return isPositive(node.left) && isPositive(node.right);
-	return false;
-}
-
-/** `x^{a-1+1}` → `x^a` : l'exposant à paramètre d'une puissance de la variable, réduit. */
-function reducedExponents(ast: MathNode, variable: string): MathNode {
-	return mapNode(ast, (node) =>
-		node.type === 'superscript' &&
-		node.base.type === 'variable' &&
-		node.base.name === variable &&
-		!isNumber(node.superscript)
-			? { ...node, superscript: simplify(node.superscript).result }
-			: node
-	);
-}
-
-/** La valeur d'une borne écrite en nombre (`2`, `-1`), sinon `null`. */
-function numericBound(ast: MathNode | undefined): number | null {
-	if (ast === undefined) return null;
-	if (isNumber(ast)) return Number(ast.value);
-	if (isOpposite(ast) && isNumber(ast.operand)) return -Number(ast.operand.value);
-	return null;
-}
-
-/**
- * Une intégrale bornée qui dépend du paramètre sans le dire (revue de
- * 0d3d9beea) :
- * - une borne à paramètre et une intégrande qui n'est pas définie partout
- *   (`1/x de 1 à a` → ln|a|, faux dès que 0 est entre 1 et a) ;
- * - `x^a` sur un segment qui touche 0 ou une borne à paramètre
- *   (`x^a de 0 à 1` diverge pour a ⩽ −1).
- * - un pôle qui dépend du paramètre, même entre deux nombres (`1/(x-a) de 0 à 1`).
- * `x^2 de 0 à a` (définie partout) reste : a³/3.
- */
-function parameterBoundsRefusal(
-	session: CalcSession,
-	integrand: MathNode,
-	variable: string,
-	bounds: { readonly lower: string; readonly upper: string }
-): string | null {
-	const lower = parseCommandExpression(bounds.lower).ast;
-	const upper = parseCommandExpression(bounds.upper).ast;
-	const inBounds = [lower, upper].flatMap((b) =>
-		b === undefined ? [] : freeParameters(session, b, variable)
-	);
-	const integrandParameters = freeParameters(session, integrand, variable);
-	const exponents = new Set<string>();
-	mapNode(integrand, (node) => {
-		if (node.type === 'superscript' && getVariables(node.base).has(variable)) {
-			for (const p of citedParameters(node.superscript, integrandParameters)) exponents.add(p);
-		}
-		return node;
-	});
-	if (exponents.size > 0) {
-		const low = numericBound(lower);
-		const high = numericBound(upper);
-		if (inBounds.length > 0 || (low !== null && high !== null && Math.min(low, high) <= 0)) {
-			return dependsOnMessage([...new Set([...exponents, ...inBounds])]);
-		}
-	}
-	// Un pôle qui dépend du paramètre, bornes en nombres compris
-	// (`1/(x-a) de 0 à 1`, faux pour a dans [0 ; 1]) ; pas `1/(x^2+a^2+1)`,
-	// toujours positif, ni `1/(x^2+a^2)` ou `1/(a x)` sur [1 ; 2] (V61)
-	const a = numericBound(lower);
-	const b = numericBound(upper);
-	const segment =
-		inBounds.length === 0 && a !== null && b !== null
-			? { low: Math.min(a, b), high: Math.max(a, b) }
-			: null;
-	const poles = new Set<string>();
-	mapNode(integrand, (node) => {
-		if (
-			node.type === 'division' &&
-			getVariables(node.denominator).has(variable) &&
-			!isPositive(node.denominator) &&
-			(segment === null ||
-				!nonZeroOnSegment(node.denominator, variable, integrandParameters, segment))
-		) {
-			for (const p of citedParameters(node.denominator, integrandParameters)) poles.add(p);
-		}
-		// Revue de V61 : les pôles et les domaines qui ne passent pas par une
-		// division — `(x-a)^(-1) de 0 à 1` rendait ln|1 − a| − ln|a|, faux pour a = 0,5
-		for (const p of domainParameters(node, variable, integrandParameters, segment)) poles.add(p);
-		return node;
-	});
-	if (poles.size > 0) return dependsOnMessage([...new Set([...poles, ...inBounds])]);
-	if (inBounds.length === 0) return null;
-	const domain = computeDomain(integrand, variable);
-	if (isUniversal(domain.domain) && (domain.unresolved?.length ?? 0) === 0) return null;
-	return dependsOnMessage([...new Set(inBounds)]);
-}
-
-/** Les fonctions définies sur ℝ : leur argument n'a rien à prouver. */
-const DEFINED_EVERYWHERE: ReadonlySet<string> = new Set([
-	'sin',
-	'cos',
-	'exp',
-	'arctan',
-	'sinh',
-	'cosh',
-	'tanh',
-	'abs'
-]);
-
-/** Les fonctions définies pour un argument strictement positif (au moins) : ln, log, √. */
-const POSITIVE_ARGUMENT: ReadonlySet<string> = new Set(['ln', 'log', 'sqrt']);
-
-/**
- * Revue de V61 : les paramètres d'un nœud qui peut sortir de son domaine sur le
- * segment selon leur valeur (ou tous ceux qu'il cite, dans le doute) :
- * - puissance d'une base en x à paramètre — exposant entier négatif : base non
- *   nulle (`nonZeroOnSegment`) ; exposant non entier : base positive ;
- * - exposant à paramètre d'une base en x : base positive (`(x-1)^a de 0 à 2`) ;
- * - fonction d'un argument en x à paramètre : ln, log, √ exigent un argument
- *   positif (`\ln(x + a^2)` sur [1 ; 2] gardé, `\ln(x-a)` refusé) ; sin, cos, exp,
- *   arctan, |·|… rien ; toute autre (tan, arcsin…) refuse.
- * `segment` nul (borne à paramètre ou écrite autrement qu'en nombre) : refus.
- */
-function domainParameters(
-	node: MathNode,
-	variable: string,
-	parameters: readonly string[],
-	segment: Segment | null
-): string[] {
-	const positive = (n: MathNode) =>
-		isPositive(n) || (segment !== null && positiveOnSegment(n, variable, parameters, segment));
-	if (node.type === 'superscript' && getVariables(node.base).has(variable)) {
-		const cited = citedParameters(node, parameters);
-		if (cited.length === 0) return [];
-		if (citedParameters(node.superscript, parameters).length > 0) {
-			return positive(node.base) ? [] : cited;
-		}
-		if (getVariables(node.superscript).size > 0) return positive(node.base) ? [] : cited;
-		let exponent: number;
-		try {
-			exponent = compile(node.superscript)({});
-		} catch {
-			return cited;
-		}
-		if (Number.isInteger(exponent) && exponent >= 0) return [];
-		if (Number.isInteger(exponent)) {
-			const nonZero =
-				isPositive(node.base) ||
-				(segment !== null && nonZeroOnSegment(node.base, variable, parameters, segment));
-			return nonZero ? [] : cited;
-		}
-		return positive(node.base) ? [] : cited;
-	}
-	if (node.type === 'function') {
-		const argument = node.args[0];
-		const cited = citedParameters(node, parameters);
-		if (argument === undefined || cited.length === 0) return [];
-		if (!node.args.some((arg) => getVariables(arg).has(variable))) return [];
-		if (DEFINED_EVERYWHERE.has(node.name)) return [];
-		if (POSITIVE_ARGUMENT.has(node.name) && node.args.length === 1) {
-			return positive(argument) ? [] : cited;
-		}
-		return cited;
-	}
-	return [];
-}
-
-/** Un segment [low ; high] de nombres, low ⩽ high. */
-interface Segment {
-	readonly low: number;
-	readonly high: number;
-}
-
-/**
- * V61 : un dénominateur qui ne s'annule sur le segment pour AUCUNE valeur des
- * paramètres, hors facteurs faits de paramètres seuls (`a` dans `a x`) — ceux-là,
- * la condition « a ≠ 0 » de la ligne les écarte. Chaque autre facteur est :
- * - sans paramètre, et non nul sur le segment (`x` sur [1 ; 2]) ;
- * - ou une somme P + Q, P sans paramètre et > 0 sur le segment, Q ⩾ 0 quelle
- *   que soit la valeur des paramètres (`x^2 + a^2` sur [1 ; 2]).
- * Dans le doute, `false` : le refus reste (`x^2 - a`, `a x^2 + 1`, `x - a`).
- */
-function nonZeroOnSegment(
-	denominator: MathNode,
-	variable: string,
-	parameters: readonly string[],
-	segment: Segment
-): boolean {
-	return variableFactors(denominator, variable).every((factor) =>
-		citedParameters(factor, parameters).length === 0
-			? nonZeroOn(factor, variable, segment)
-			: positiveSumOnSegment(factor, variable, parameters, segment)
-	);
-}
-
-/**
- * Strictement positive sur le segment pour toute valeur des paramètres :
- * toujours positive (`a^2 + 1`), sans paramètre et > 0 sur le segment, ou une
- * somme P + Q (voir `positiveSumOnSegment`). Dans le doute, `false`.
- */
-function positiveOnSegment(
-	node: MathNode,
-	variable: string,
-	parameters: readonly string[],
-	segment: Segment
-): boolean {
-	if (isPositive(node)) return true;
-	if (citedParameters(node, parameters).length === 0) return positiveOn(node, variable, segment);
-	return positiveSumOnSegment(node, variable, parameters, segment);
-}
-
-/** P + Q, P sans paramètre et > 0 sur le segment, Q sans x et ⩾ 0 (`x^2 + a^2` sur [1 ; 2]). */
-function positiveSumOnSegment(
-	node: MathNode,
-	variable: string,
-	parameters: readonly string[],
-	segment: Segment
-): boolean {
-	const terms = signedTerms(node);
-	const withVariable = terms.filter((t) => getVariables(t).has(variable));
-	const constant = terms.filter((t) => !getVariables(t).has(variable));
-	if (withVariable.length === 0) return false;
-	if (withVariable.some((t) => citedParameters(t, parameters).length > 0)) return false;
-	if (!constant.every(isNonNegative)) return false;
-	return positiveOn(
-		withVariable.reduce((sum, term) => add(sum, term)),
-		variable,
-		segment
-	);
-}
-
-/** Les facteurs d'un produit qui contiennent la variable : `a x (x+1)^2` → x, x + 1. */
-function variableFactors(node: MathNode, variable: string): MathNode[] {
-	if (node.type === 'delimiter') return variableFactors(node.content, variable);
-	if (node.type === 'opposite') return variableFactors(node.operand, variable);
-	if (node.type === 'multiplication') {
-		return [...variableFactors(node.left, variable), ...variableFactors(node.right, variable)];
-	}
-	if (node.type === 'superscript' && isNumber(node.superscript)) {
-		return variableFactors(node.base, variable);
-	}
-	return getVariables(node).has(variable) ? [node] : [];
-}
-
-/** Les termes d'une somme, une soustraction lue comme l'ajout de l'opposé. */
-function signedTerms(node: MathNode): MathNode[] {
-	if (node.type === 'delimiter') return signedTerms(node.content);
-	if (node.type === 'addition') return [...signedTerms(node.left), ...signedTerms(node.right)];
-	if (node.type === 'subtraction') {
-		return [...signedTerms(node.left), ...signedTerms(node.right).map((t) => opposite(t))];
-	}
-	return [node];
-}
-
-/** Une expression sans paramètre, définie et non nulle en tout point du segment. */
-function nonZeroOn(factor: MathNode, variable: string, segment: Segment): boolean {
-	const result = computeDomain(divide(number('1'), factor, 'fraction'), variable);
-	if ((result.unresolved?.length ?? 0) > 0) return false;
-	const inside = intervalSet([closedInterval(numericNode(segment.low), numericNode(segment.high))]);
-	return isEmpty(domainDifference(inside, expandExcludedPoints(result.domain)));
-}
-
-/**
- * Strictement positive sur le segment : non nulle en tout point (donc d'un seul
- * signe, l'expression étant continue là où elle est définie), positive au milieu.
- */
-function positiveOn(node: MathNode, variable: string, segment: Segment): boolean {
-	if (!nonZeroOn(node, variable, segment)) return false;
-	try {
-		return compile(node)({ [variable]: (segment.low + segment.high) / 2 }) > 0;
-	} catch {
-		return false;
-	}
-}
-
-/**
- * Le LaTeX du résultat de `.intégrer`, lu sur la première ligne du moteur :
- * `∫[a→b] … = v` (valeur exacte), `∫[a→b] … ≈ v` (approchée), sinon une
- * primitive, `∫ … = F + C` — la constante y reste, comme dans le texte.
- */
-function integralLatex(ast: MathNode, text: string): string {
-	const firstLine = text.split('\n')[0] ?? '';
-	// `\ln\left| u \right|`, comme les étapes (revue du 2026-10-13) — affichage
-	// seul : la garde de concordance compare `ast`, des valeurs
-	const latex = collapseLnAbs(toLatex(ast));
-	if (!firstLine.startsWith('∫[')) return `${latex} + C`;
-	return / ≈ /.test(firstLine) ? `\\approx ${latex}` : latex;
 }
 
 /**
@@ -4697,6 +4084,28 @@ function computeAction(
 	const substituted = expressionOf(atelier, name, { forDerivation: parameters !== null });
 	// Le message vient de l'objet : le panneau et l'action disent la même chose.
 	if (!substituted.ok) return { ok: false, message: substituted.message };
+	// « Résoudre f(x) = 0 » d'une fonction par morceaux : morceau par morceau,
+	// comme `.résoudre f(x) = 0` (PR 2, `piecewise-solve.ts`)
+	if (actionId === 'solve') {
+		const letter = (object?.kind === 'function' ? object.letter : undefined) ?? INTERNAL_LETTER;
+		const equation = piecewiseEquationOf(atelier, `${name}(${letter}) = 0`);
+		if (equation.kind === 'refusal') return { ok: false, message: equation.message };
+		if (equation.kind === 'solvable') {
+			const outcome = solvePiecewiseEquation(
+				atelier,
+				equation,
+				`${name}(${equation.letter}) = 0`,
+				(text) => substituteNames(session, text)
+			);
+			if (!outcome.ok) return { ok: false, message: outcome.message };
+			return {
+				ok: true,
+				output: outcome.solved.answer,
+				latex: outcome.solved.answer,
+				steps: outcome.solved.steps
+			};
+		}
+	}
 	// Q3 (fonctions-par-morceaux) : seule l'image d'une fonction par morceaux se calcule
 	if (actionId !== 'image') {
 		const piecewise = piecewiseCitedIn(atelier, name);

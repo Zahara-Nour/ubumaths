@@ -5,9 +5,10 @@
  * fonction par morceaux, et une fonction qui en cite une. Un second chantier
  * les fera morceau par morceau.
  *
- * Seules les images (`f(3)`, l'action « Image »), l'ensemble (`.domaine f`) et
+ * Seules les images (`f(3)`, l'action « Image »), l'ensemble (`.domaine f`),
  * le tableau de valeurs (`.tabuler f`, « Tabuler » : chantier `morceaux-etude`,
- * PR 1) se calculent.
+ * PR 1) et une équation (`.résoudre f(x) = 4`, « Résoudre » : PR 2,
+ * `piecewise-solve.ts`) se calculent.
  *
  * @module atelier/piecewise-refusals
  */
@@ -31,18 +32,29 @@ export function piecewiseCitedIn(
 	atelier: Atelier,
 	text: string
 ): { readonly name: string; readonly itself: boolean } | null {
+	return piecewiseFunctionsCitedIn(atelier, text)[0] ?? null;
+}
+
+/** Toutes les fonctions de `piecewiseCitedIn`, dans l'ordre de l'atelier. */
+export function piecewiseFunctionsCitedIn(
+	atelier: Atelier,
+	text: string
+): Array<{ readonly name: string; readonly itself: boolean }> {
+	const found: Array<{ readonly name: string; readonly itself: boolean }> = [];
 	for (const object of atelier.objects) {
 		if (object.kind !== 'function' || object.status === 'error') continue;
 		const name = object.name.replace(/['′]+$/, '');
+		if (found.some((f) => f.name === name)) continue;
 		const cited = new RegExp(`(?<![A-Za-z_\\\\])${escaped(name)}(?![A-Za-z0-9_])`);
 		if (!cited.test(text)) continue;
 		if (piecesOf(object.definition, readingMode(object.provenance ?? 'url')) !== null) {
-			return { name, itself: true };
+			found.push({ name, itself: true });
+			continue;
 		}
 		const substituted = substitutedAstOf(atelier, object.name);
-		if (substituted.ok && hasPiecewise(substituted.ast)) return { name, itself: false };
+		if (substituted.ok && hasPiecewise(substituted.ast)) found.push({ name, itself: false });
 	}
-	return null;
+	return found;
 }
 
 /** « f est définie par morceaux : .résoudre ne l'étudie pas encore. … » */
@@ -95,6 +107,6 @@ function hasPiecewise(node: unknown): boolean {
 	return Object.values(node).some(hasPiecewise);
 }
 
-function escaped(name: string): string {
+export function escaped(name: string): string {
 	return name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

@@ -25,6 +25,11 @@ import { differentiate, DifferentiationError } from '../../differentiation';
 import { finalDerivative } from '../../pedagogical-differentiation/final-form';
 import { variable as variableNode } from '../../factory';
 import {
+	anglesAsTyped,
+	radiansInTrigonometry,
+	remarkableValuesInTrigonometry
+} from '../core/angle-radians';
+import {
 	bareFunctionMessage,
 	bareFunctionName,
 	chosenVariable,
@@ -117,9 +122,15 @@ export class DiffCommand extends BaseCommand {
 			};
 		}
 
+		// Les degrés lus comme par `.solve` (PR 2c) : une valeur remarquable est
+		// calculée (`cos(60°)x` → `½x`), un angle quelconque est dérivé en radians
+		// et réécrit comme tapé (`cos(20°)`), une variable en degrés (`sin(x°)`)
+		// devient `sin(πx/180)` (registre-reference, PR `.intégrer`)
+		const read = remarkableValuesInTrigonometry(parseResult.ast);
+
 		// Variables indicées (`x_1`) réécrites en variables simples le temps du
 		// calcul : la dérivation traite un indice en constante
-		const indexed = indexVariables(parseResult.ast);
+		const indexed = indexVariables(radiansInTrigonometry(read));
 
 		const chosen = chosenVariable(explicitVariable, parserOptions, {
 			node: parseResult.ast,
@@ -149,15 +160,18 @@ export class DiffCommand extends BaseCommand {
 			// l'Atelier : le registre fait foi (chantier registre-reference, D1).
 			// Le domaine de f est acquis pour f′ (S3) : `x·(1/x)` s'y simplifie.
 			const f = indexed.restore(indexed.node);
-			const derivative = finalDerivative(
-				indexed.restore(
-					differentiate(indexed.node, {
-						variable,
-						simplify: true,
-						functions
-					})
-				),
-				f
+			const writtenAngles = anglesAsTyped(read, variable);
+			const derivative = writtenAngles(
+				finalDerivative(
+					indexed.restore(
+						differentiate(indexed.node, {
+							variable,
+							simplify: true,
+							functions
+						})
+					),
+					f
+				)
 			);
 
 			// Format output

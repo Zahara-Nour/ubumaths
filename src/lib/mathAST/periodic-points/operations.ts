@@ -14,6 +14,9 @@
  * ainsi réunie, la base la plus proche de 0 (la positive à égalité) ; les
  * bases et les points isolés en ordre croissant. Une base recopiée sur la
  * période commune garde l'écriture de l'appelant (`PointKit.translate`).
+ * Amendement du 2026-11-29 : quand une valeur de la famille s'écrit sans π
+ * (`−2 + kπ`), c'est elle la base, et les bases de même décalage s'écrivent
+ * de part et d'autre d'elle (`aroundPiFreeBase`).
  *
  * Garde-fous : périodes sans commune mesure → `null` ; plus de 512 points sur
  * la période commune → `null`.
@@ -32,11 +35,13 @@ import {
 } from '../normal/rational';
 import {
 	type PiAffine,
+	hasPiFreeSibling,
 	isIntegerRatio,
 	lcmBig,
 	piAffineParts,
 	piPeriodParts,
-	sameRational
+	sameRational,
+	turnsToCentre
 } from './exact';
 
 // =============================================================================
@@ -340,6 +345,35 @@ function reduce<P>(
 	return { bases: current, period: currentPeriod };
 }
 
+/**
+ * La famille d'un décalage sans π écrite « en u, puis décalée » : la valeur
+ * sans π est la base (`π − 2 + kπ` → `−2 + kπ`), les bases de même décalage de
+ * part et d'autre d'elle (`{−3 ; 3π/4 − 3 ; 5π/4 − 3} + kπ` →
+ * `{−3 − π/4 ; −3 ; π/4 − 3} + kπ`). En exact seulement ; les autres bases
+ * gardent leur écriture.
+ */
+function aroundPiFreeBase<P>(
+	bases: readonly Located<P>[],
+	period: LocatedPeriod,
+	kit: PointKit<P>
+): readonly Located<P>[] {
+	const p = period.exact;
+	if (p === null) return bases;
+	const exacts = bases.flatMap((b) => (b.exact === null ? [] : [b.exact]));
+	return bases.map((base) => {
+		const exact = base.exact;
+		if (exact === null || !hasPiFreeSibling(exact, exacts, p)) return base;
+		const turns = turnsToCentre(exact.q, p);
+		if (turns === 0n) return base;
+		const numeric = base.numeric - Number(turns) * period.period.numeric;
+		return {
+			point: kit.translate(base.point, -Number(turns), period.period, numeric),
+			numeric,
+			exact: { c: exact.c, q: subRational(exact.q, mulRational(p, { n: turns, d: 1n })) }
+		};
+	});
+}
+
 function ascending<P>(points: readonly Located<P>[]): Located<P>[] {
 	return [...points].sort((a, b) => a.numeric - b.numeric);
 }
@@ -378,7 +412,7 @@ function written<P>(
 	const r = reduce(bases, period, kit, options);
 	const family: LocatedSet<P> = { bases: r.bases, period: r.period, isolated: [] };
 	return {
-		bases: ascending(r.bases).map((b) => b.point),
+		bases: ascending(aroundPiFreeBase(r.bases, r.period, kit)).map((b) => b.point),
 		period: r.period.period,
 		isolated: cleanIsolated(isolated, family, options).map((p) => p.point)
 	};

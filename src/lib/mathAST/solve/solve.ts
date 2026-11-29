@@ -387,8 +387,9 @@ const MAX_PRODUCT_DECOMPOSITION_DEPTH = 5;
  *
  * ⚠️ Recopier les SEULES solutions de base sans leur famille rendait
  * `e^{sin²x} = 1` → « x = 0 », complet en apparence, au lieu de x = kπ.
- * Si une sous-équation a des solutions sans famille et une autre une famille,
- * aucune famille ne décrit tout : `'incomplete'`, l'appelant rend la main.
+ * Les solutions d'une sous-équation sans famille, à côté d'une autre qui en a
+ * une, sont les points isolés de la famille réunie (ADR 0047) ; si la réunion
+ * ne s'écrit pas : `'incomplete'`, l'appelant rend la main.
  */
 function familyOfSubResults(
 	subResults: readonly SolveResult[]
@@ -396,8 +397,38 @@ function familyOfSubResults(
 	const withSolutions = subResults.filter((r) => r.solutions.length > 0);
 	const families = withSolutions.flatMap((r) => (r.periodicSolutions ? [r.periodicSolutions] : []));
 	if (families.length === 0) return null;
-	if (families.length !== withSolutions.length) return 'incomplete';
-	return mergePeriodicFamilies(families) ?? 'incomplete';
+	const isolated = withSolutions.flatMap((r) => (r.periodicSolutions ? [] : r.solutions));
+	const [first, ...others] = families;
+	const withIsolated =
+		isolated.length === 0
+			? families
+			: [
+					{ ...first, isolatedSolutions: [...(first.isolatedSolutions ?? []), ...isolated] },
+					...others
+				];
+	return mergePeriodicFamilies(withIsolated) ?? 'incomplete';
+}
+
+/**
+ * La famille d'un produit nul : la réunion des familles des facteurs, avec
+ * pour points isolés les solutions des facteurs sans famille ; un point déjà
+ * dans la famille ne se redit pas (`x sin x = 0` → kπ). `null` sans famille,
+ * ou si la réunion des familles ne s'écrit pas.
+ */
+function productFamily(
+	families: readonly PeriodicSolutionFamily[],
+	isolated: readonly Solution[]
+): PeriodicSolutionFamily | null {
+	const [first] = families;
+	if (first === undefined) return null;
+	const merged = families.length === 1 ? first : mergePeriodicFamilies(families);
+	if (merged === null || isolated.length === 0) return merged;
+	const withIsolated: PeriodicSolutionFamily = {
+		...merged,
+		isolatedSolutions: [...(merged.isolatedSolutions ?? []), ...isolated]
+	};
+	// Points indécidables : la famille seule, comme avant les points isolés
+	return mergePeriodicFamilies([withIsolated]) ?? merged;
 }
 
 function tryProductDecomposition(
@@ -430,6 +461,9 @@ function tryProductDecomposition(
 
 	const allSolutions: Solution[] = [];
 	const periodicFamilies: PeriodicSolutionFamily[] = [];
+	// Solutions des facteurs sans famille (`x − 1` dans `(x − 1) cos x`) : les
+	// points isolés de la famille réunie (V143, ADR 0047)
+	const isolatedSolutions: Solution[] = [];
 
 	productDecompositionDepth++;
 	try {
@@ -451,6 +485,8 @@ function tryProductDecomposition(
 
 			if (factorResult.periodicSolutions) {
 				periodicFamilies.push(factorResult.periodicSolutions);
+			} else {
+				isolatedSolutions.push(...factorResult.solutions.map(ensureApproximate));
 			}
 		}
 	} finally {
@@ -471,12 +507,7 @@ function tryProductDecomposition(
 	// Plusieurs familles (sin x · cos x) : on les RÉUNIT — n'attacher que la
 	// première faisait perdre des zéros au module de signe. Sans période
 	// commune, on rend la main : jamais de famille partielle.
-	const family =
-		periodicFamilies.length === 0
-			? null
-			: periodicFamilies.length === 1
-				? periodicFamilies[0]
-				: mergePeriodicFamilies(periodicFamilies);
+	const family = productFamily(periodicFamilies, isolatedSolutions);
 	if (periodicFamilies.length > 0 && family === null) return null;
 
 	const deduplicated = deduplicateSolutions(allSolutions);
@@ -1846,7 +1877,37 @@ function filterSolutionsByDomain(
 	const newStatus: import('./types').SolutionStatus =
 		kept.length === 0 ? 'no-solution' : kept.length === 1 ? 'unique' : result.status;
 
-	return { ...result, solutions: kept, status: newStatus, domain };
+	return {
+		...withoutExcludedIsolated(result, kept),
+		solutions: kept,
+		status: newStatus,
+		domain
+	};
+}
+
+/**
+ * Les points isolés de la famille suivent le filtre des solutions : un point
+ * écarté de `solutions` (hors du domaine, pôle) ne reste pas dans
+ * `periodicSolutions.isolatedSolutions`, d'où l'affichage le relirait
+ * (`(x − π/2) tan x = 0` affichait π/2 à côté des kπ, revue de la PR 3 du
+ * chantier familles-periodiques).
+ */
+function withoutExcludedIsolated(result: SolveResult, kept: readonly Solution[]): SolveResult {
+	const family = result.periodicSolutions;
+	const isolated = family?.isolatedSolutions;
+	if (family === undefined || isolated === undefined || isolated.length === 0) return result;
+	const excluded = result.solutions.filter((s) => !kept.includes(s));
+	if (excluded.length === 0) return result;
+
+	const valueOf = (s: Solution): number | null => s.approximate ?? computeNumericValue(s.value);
+	const sameValue = (a: Solution, b: Solution): boolean => {
+		const [x, y] = [valueOf(a), valueOf(b)];
+		if (x === null || y === null) return nodesEqual(a.value, b.value);
+		return Math.abs(x - y) < 1e-9 * Math.max(1, Math.abs(x));
+	};
+	const remaining = isolated.filter((point) => !excluded.some((s) => sameValue(s, point)));
+	if (remaining.length === isolated.length) return result;
+	return { ...result, periodicSolutions: { ...family, isolatedSolutions: remaining } };
 }
 
 /**
@@ -1919,7 +1980,7 @@ function filterSolutionsByDefinition(
 
 	const status: import('./types').SolutionStatus =
 		kept.length === 0 ? 'no-solution' : kept.length === 1 ? 'unique' : result.status;
-	return { ...result, solutions: kept, status };
+	return { ...withoutExcludedIsolated(result, kept), solutions: kept, status };
 }
 
 type DefinitionVerdict = 'defined' | 'forbidden' | 'pole' | 'unknown';

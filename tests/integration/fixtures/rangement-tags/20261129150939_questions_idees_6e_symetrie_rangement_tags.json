@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261129150939_questions_idees_6e_symetrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "62f506d2-b56e-4df8-bf32-e0d4427db0eb",
+			"title": "Placer les symétriques de points",
+			"fichier": "n1-placer-les-symetriques-de-points.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "e9b966de-109a-4238-baaf-5b6782c72b5c",
+			"title": "Propriétés de la symétrie axiale",
+			"fichier": "n2-proprietes-de-la-symetrie-axiale.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "e781301f-8e34-42e3-8fdd-c311b7f0995b",
+			"title": "Nommer l'image d'une figure par une symétrie axiale",
+			"fichier": "n3-nommer-l-image-d-une-figure.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		},
+		{
+			"id": "44b44f53-50fb-4121-a9be-f7e4aa6bfa7c",
+			"title": "Retrouver l'image d'une figure dans un pavage",
+			"fichier": "n4-image-d-une-figure-dans-un-pavage.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

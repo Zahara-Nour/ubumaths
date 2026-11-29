@@ -1,35 +1,30 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .stats / .linreg au point mergée (#3380), .intégrer à faire
+status: .intégrer mergée (#3394), hypothèses (H) à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3380._
+_Mis à jour le 2026-11-29, après #3394._
 
-- **État** : #3360 (frontière point / virgule, ADR 0046), #3364 (l'Atelier lit par la porte) et
-  #3380 (`.stats` / `.linreg` au point : écriture `'internal'` de `statistics/format.ts`, la porte
-  rend la virgule) mergées. Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière, lecture de l'Atelier,
-  `.stats` / `.linreg`. Plus aucune exception connue à la langue interne du registre.
-- **Prochaine action** : `.intégrer` (réponses Q-a à Q-e, § Réponses de David) : phase 0 d'abord.
-  Nouveau worktree depuis `origin/main`.
-- **En attente de David** : rien. Dit, non retenu (option (b) de Q-L1) : `.réciproque` et
-  « Comment ? » traduisent sans refuser ; le corps d'une définition garde son écriture à la
-  virgule ; `°` et `π` restent lus dans `execute` (Q-L2).
-- **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (faite, #3364) → `.stats` /
-  `.linreg` au point (fait, #3380) → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
-- **Tranché** (2026-11-29, § Réponses de David) : Q-F1 « ; » des commandes gardé ; Q-F2 objets de
-  l'Atelier sur le même fichier de traduction ; Q-F3 `pnpm math` à l'étape 4 ; `.intégrer` Q-a à
-  Q-e ; refus gardé pour `dans` + paramètre ; V141, V142 au registre des écarts. Plus l'ancien :
-  `unitChoice: 'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` → 1000 ; Q24 ; `signes-06` ;
-  `.résoudre` : S partout — NE PAS reposer.
+- **État** : #3360, #3364, #3380 et #3394 mergées. #3394 : le registre écrit la réponse de
+  `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
+  `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
+- **Prochaine action** : hypothèses (H) : phase 0 d'abord. Nouveau worktree depuis `origin/main`.
+- **En attente de David** : confirmer le refus de `.intégrer sin(x°) de 0 à 90°` (« x est déjà
+  compté en degrés : écris la borne sans ° ») plutôt qu'une réponse `180/π` ; deux réponses hors
+  liste : `cos(x) de 0° à 180°` → `0`, `sin(20°) de 0 à 1` → `sin(20°)`.
+- **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
+  (#3380) → `.intégrer` (#3394) → hypothèses (H) → Q1 (3) → `pnpm math` (4).
+- **Tranché** (§ Réponses de David) : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 ; refus gardé
+  pour `dans` + paramètre ; V141, V142 au registre des écarts ; `unitChoice: 'school'` ; Q9 ; A-D
+  du lot 2 ; `plafond-02` → 1000 ; Q24 ; `signes-06` ; `.résoudre` : S partout — NE PAS reposer.
 - **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et
-  un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
-  `exactValueToShow` ; sonder par `WebReplEngine.execute` / `executeTyped` (script `tsx`), jamais
-  `pnpm math` ; `readExactValue` (`statistics/`) lit la virgule, partagé avec le bloc : ne pas le
-  changer ; un refus qui cite un nombre tapé sort déjà au point du registre.
-- **Worktree / branche** : aucun (retirés après #3380) ; à créer pour `.intégrer`.
+  un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` et juge « valeur » `cos(π/9)`
+  face à `cos(20°)` ; ne pas toucher `exactValueToShow` ni `readExactValue` ; sonder par
+  `execute` / `executeTyped` / `runInput` (test vitest jetable), jamais `pnpm math`.
+- **Worktree / branche** : aucun (retirés après #3394) ; à créer pour les hypothèses (H).
 
 ---
 
@@ -1152,3 +1147,45 @@ remettre), les refus sont les mêmes.
   le fichier de référence le détecterait.
 - **Docs** : `docs/systeme/mathast/README.md` (l'exception de `.stats` / `.linreg` retirée),
   `docs/systeme/statistiques.md` (`StatWriting`).
+
+## PR `.intégrer` — sonde élargie (2026-11-29, complément de phase 0 À VALIDER)
+
+Branche `feat/registre-reference-integrer`, worktree `ubumaths-wt-registre-reference-integrer`.
+Sonde jetable (290 lignes : les `.intégrer` et `.taylor` des tests de l'Atelier + les 26 de la
+phase 0, registre par `executeTyped` contre `runInput`) : 188 pareilles, **102 écarts**. La phase 0
+validée n'en voyait que 7 familles sur 22 lignes. Familles :
+
+- **Déjà tranchées** (Q-a à Q-e) : degrés (remarquable, quelconque, borne, variable), `.taylor` en
+  degrés, décimaux tapés (13 lignes : `0,5x de 0 à 1` → registre `1/4`, Atelier `0,25`), forme
+  réduite et condition (35 lignes : `e^{a x}` → `… + C (a ≠ 0)`).
+- **N1, refus de paramètre** (19 lignes) : l'Atelier refuse (« Le résultat dépend de a :
+  donne-lui une valeur »), le registre répond, parfois FAUX : `1/(a x) de -1 à 1` → `0`,
+  `x^a de 0 à 1` → `(−0^{a+1} + 1)/(a+1)`, `1/x de 1 à a` → `ln|a|`.
+- **N2, écriture** (~35 lignes) : `ln(|x|)` / `ln|x|` ; `½ ln(a)` / `ln(a)/2` ; `−a + 1` / `1 − a` ;
+  `a ln(2)` / `ln(2) a` ; `x^{a−1+1}` / `x^a`.
+- `.intégrer 0,5x` n'est plus refusé (la porte, #3360).
+
+Le code de l'Atelier qui fait la différence : `calcul.ts` (réduction, `reducedExponents`,
+conditions Q3 / V61, refus d'une intégrale bornée à paramètre, `collapseLnAbs`).
+
+**Réponses de David (2026-11-29)** : N1 oui (le registre refuse comme l'Atelier, même message) ;
+N2 oui (le registre prend l'écriture de l'Atelier). Garde R5 écrite d'abord,
+`src/lib/atelier/__tests__/integrer-registre.test.ts` (261 lignes, 106 rouges avant l'écriture).
+
+## PR `.intégrer` — écriture (2026-11-29)
+
+- **Registre** : `cli/core/integral-parameters.ts` (≈ 600 lignes DÉPLACÉES de `calcul.ts` : refus
+  d'une intégrale bornée à paramètre, conditions Q3 / V61, `reducedExponents`) ; `writtenAnswer`
+  d'`integrate.command.ts` (forme réduite, décimaux, conditions, `ln|x|`) ; degrés lus par
+  `integrate`, `diff`, `taylor` (`anglesAsTyped`) ; une lettre posée (`.let a = 2`) est remplacée
+  avant le calcul, comme `.solve`.
+- **Atelier** : `runInput` montre `result.answer` ; garde ses objets (`segmentOutsideRefusal`,
+  étapes). Étapes réécrites en degrés (`atelier/steps-angles.ts`, méthode de `.résoudre`).
+- **Revue** (Opus) : 2 importants corrigés — lettre posée non remplacée (`.let a = -1` puis
+  `1/x de 1 à a` → `ln|a|`) ; variable ET borne en degrés (`sin(x°) de 0 à 90°` ≈ 0,02) → refus.
+- **Laissés** (mineurs) : le texte de terminal écrit encore `cos(π/9)` ; `.taylor cos(20°)*x 2`
+  décimal sans `≈` ; `.integrate cos(20°)*0.5x` → `1/4` ; `.diff` / `.taylor` ne remplacent pas
+  une lettre posée (réponse juste, en `a`) ; `e^(0 x)` non intégré ; dernière étape
+  `cos(20°)x²/2` contre réponse `½x²cos(20°)` (ordre, comme sans degrés).
+- **Tests** : garde `integrer-registre.test.ts` (261 lignes + valeurs attendues + Atelier rempli),
+  `integrate-valeurs-liees.test.ts`, corpus `integrer-11` à `17` et `taylor-07`, `test:verifs`.

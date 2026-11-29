@@ -39,6 +39,7 @@ import {
 } from '../core/variable-argument';
 import { taylorExpand, TaylorError, MAX_TAYLOR_ORDER } from '../../taylor';
 import { getVariables } from '../../eval/substitute';
+import { radiansInTrigonometry } from '../core/angle-radians';
 
 // =============================================================================
 // Taylor Command
@@ -211,9 +212,13 @@ export class TaylorCommand extends BaseCommand {
 			// calculé en x) : le développement est l'expression elle-même — comme
 			// `.diff t^2` répond 0 —, là où `taylorExpand` échouait sur la
 			// lettre libre
-			const taylor = getVariables(parseResult.ast).has(varName)
+			// Un angle en degrés, en nombre de radians : `cos(60°)` → ½, `cos(20°)` →
+			// cos(π/9), `sin(x°)` → sin(πx/180) — le développement calculait
+			// `cos(20)`, en radians (registre-reference, PR `.intégrer`)
+			const expanded = radiansInTrigonometry(parseResult.ast);
+			const taylor = getVariables(expanded).has(varName)
 				? taylorExpand(
-						parseResult.ast,
+						expanded,
 						{
 							variable: varName,
 							center,

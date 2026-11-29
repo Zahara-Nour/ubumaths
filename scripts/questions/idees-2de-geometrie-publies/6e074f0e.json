@@ -1,0 +1,404 @@
+{
+	"id": "6e074f0e-0c3a-41b8-b70a-82cb402494b3",
+	"title": "Équation d'une droite passant par deux points",
+	"description": "Équation de (AB) : pente puis ordonnée à l'origine, pente fractionnaire (par le déterminant), droite x = c quand x_A = x_B ; forme libre (pièges : droite par un seul des deux points, pente Δx/Δy)",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "y={{k}}x{{eval:(ay)-(k)*(ax);+}}"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{eval:(ay)+(dy)}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				},
+				{
+					"name": "dx",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:(k)*(dx)"
+				},
+				{
+					"name": "p0",
+					"expression": "eval:(ay)-(k)*(ax)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x_A\\neq x_B$ : la droite $(AB)$ a une équation de la forme $y=mx+p$, de pente :",
+					"$$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{dy}} }{ {{dx}} }={{k}}$$",
+					"Elle passe par $A$ : ${{ay}}={{k}}\\times{{ax;()}}+p$, donc $p={{eval:(ay)-(k)*(ax)}}$.",
+					"Une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{y={{if:k==1|x}}{{if:k==-1|-x}}{{if:k>1|{{k}}x}}{{if:k< -1|{{k}}x}}{{if:p0>0|+{{p0}}}}{{if:p0< 0|{{p0}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "{{dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ay)-(dy)*(ax);+}}=0"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{eval:(ay)+(dy)}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "dx",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "dy",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "mdx",
+					"expression": "eval:-(dx)"
+				},
+				{
+					"name": "c0",
+					"expression": "eval:(dx)*(ay)-(dy)*(ax)"
+				}
+			],
+			"conditions": ["mod(dy, dx) != 0"],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{dx}}\\\\{{dy}}\\end{pmatrix}$ dirige $(AB)$. Le point $M(x\\,;\\,y)$ est sur $(AB)$ si et seulement si $\\overrightarrow{AM}\\begin{pmatrix}x{{eval:-(ax);+}}\\\\y{{eval:-(ay);+}}\\end{pmatrix}$ et $\\overrightarrow{AB}$ sont colinéaires :",
+					"$$\\det\\left(\\overrightarrow{AM},\\overrightarrow{AB}\\right)={{dy;()}}(x{{eval:-(ax);+}})-{{dx;()}}(y{{eval:-(ay);+}})=0$$",
+					"Une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{{{if:dy==1|x}}{{if:dy==-1|-x}}{{if:dy>1|{{dy}}x}}{{if:dy< -1|{{dy}}x}}{{if:mdx==1|+y}}{{if:mdx==-1|-y}}{{if:mdx>1|+{{mdx}}y}}{{if:mdx< -1|{{mdx}}y}}{{if:c0>0|+{{c0}}}}{{if:c0< 0|{{c0}}}}=0}$, soit $y={{eval:(dy)/(dx)}}x{{eval:(ay)-(dy)*(ax)/(dx);+}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "x={{ax}}"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{ax}}\\,;\\,{{eval:(ay)+(dy)}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				},
+				{
+					"name": "dy",
+					"expression": "1..6;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même abscisse ${{ax}}$ : la droite $(AB)$ est parallèle à l'axe des ordonnées, elle n'a pas de pente.",
+					"Une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{x={{ax}}}$."
+				]
+			}
+		},
+		{
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{ay}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "dx",
+					"expression": "1..6;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{ay}}",
+					"answerKind": "equation",
+					"expectedErrors": [
+						{
+							"answer": "x={{ay}}",
+							"message": "La droite est horizontale : tous ses points ont la même ordonnée, son équation est de la forme $y = c$.",
+							"label": "x = c au lieu de y = c"
+						},
+						{
+							"answer": "y=0",
+							"message": "La pente est nulle, mais pas l'ordonnée à l'origine : la droite passe par $A$.",
+							"label": "Pente nulle prise pour l'équation"
+						},
+						{
+							"answer": "x={{ax}}",
+							"message": "$A$ et $B$ n'ont pas la même abscisse : la droite n'est pas verticale.",
+							"label": "Droite verticale par A"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même ordonnée ${{ay}}$ : la droite $(AB)$ est parallèle à l'axe des abscisses. Sa pente est nulle : $m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{0}{ {{dx}} }=0$.",
+					"Tous ses points ont pour ordonnée ${{ay}}$ : une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{y={{ay}}}$."
+				]
+			},
+			"hint": "Compare les ordonnées de $A$ et de $B$ : que vaut la pente de $(AB)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["y=3x-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "A(1 ; 2), B(3 ; 8) → y = 3x − 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3x-y-1=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "Cartésienne 3x − y − 1 = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=3x+2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "Erreur : p = y_A (y = 3x + 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=\\frac{1}{3}x+\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "Erreur : pente Δx/Δy",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-6x-4y+6=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "A(−1 ; 3), B(3 ; −3) → −6x − 4y + 6 = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y=-\\frac{3}{2}x+\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "Réduite y = −3/2 x + 3/2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3x+2y-3=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "Simplifiée 3x + 2y − 3 = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3x+2y-4=0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "Erreur : c faux (3x + 2y − 4 = 0)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x=2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "2",
+				"ay": "-1",
+				"dy": "4"
+			},
+			"description": "x_A = x_B = 2 → x = 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["y=2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ax": "2",
+				"ay": "-1",
+				"dy": "4"
+			},
+			"description": "Erreur : y = 2",
+			"variationIndex": 2
+		},
+		{
+			"description": "y_A = y_B = 3 → y = 3",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=3"]
+		},
+		{
+			"description": "Cartésienne y − 3 = 0",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y-3=0"]
+		},
+		{
+			"description": "Réduite y = 0x + 3",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=0x+3"]
+		},
+		{
+			"description": "Erreur : x = 3",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite est horizontale : tous ses points ont la même ordonnée, son équation est de la forme $y = c$."
+			},
+			"answers": ["x=3"]
+		},
+		{
+			"description": "Erreur : y = 0",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente est nulle, mais pas l'ordonnée à l'origine : la droite passe par $A$."
+			},
+			"answers": ["y=0"]
+		},
+		{
+			"description": "Erreur : x = −2",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A$ et $B$ n'ont pas la même abscisse : la droite n'est pas verticale."
+			},
+			"answers": ["x=-2"]
+		}
+	]
+}

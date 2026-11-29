@@ -246,7 +246,50 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 		{ id: 'integrer-07', ligne: '.intégrer x^2 de 0 à 1', attendu: '\\frac{1}{3}' },
 		{ id: 'integrer-08', ligne: '.intégrer e^x de 0 à 1', attendu: 'e-1' },
 		{ id: 'integrer-09', ligne: '.intégrer 1/x de 1 à e', attendu: '1' },
-		{ id: 'integrer-10', ligne: '.intégrer 2x+1 de -1 à 2', attendu: '6' }
+		{ id: 'integrer-10', ligne: '.intégrer 2x+1 de -1 à 2', attendu: '6' },
+		{
+			id: 'integrer-11',
+			ligne: '.intégrer 0.5x de 0 à 1',
+			attendu: '0.25',
+			note: 'Un décimal tapé reste décimal, comme `.résoudre` (R5, Q49).'
+		},
+		{
+			id: 'integrer-12',
+			ligne: '.intégrer e^(a x) de 0 à 1',
+			attendu: '\\frac{e^a-1}{a} \\quad (a \\neq 0)',
+			note: 'Forme réduite, et la condition que le calcul introduit (V56, Q3).'
+		},
+		{
+			id: 'integrer-13',
+			ligne: '.intégrer 1/x de 1 à a',
+			refus: true,
+			attendu: "Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier.",
+			note: 'ln|a|, faux dès que 0 est entre 1 et a (N1, David, 2026-11-29).'
+		},
+		{
+			id: 'integrer-14',
+			ligne: '.intégrer cos(60°)*x',
+			attendu: '\\frac{1}{4}x^2 + C',
+			note: 'Angle remarquable : la valeur est calculée.'
+		},
+		{
+			id: 'integrer-15',
+			ligne: '.intégrer cos(20°)*x',
+			attendu: '\\frac{1}{2}x^2\\cos(20~\\unit{°}) + C',
+			note: 'Angle quelconque : gardé en degrés, comme `.simplifier` (`\\unit{°}` : le juge ne lit `{}^{\\circ}` qu’en fin de réponse).'
+		},
+		{
+			id: 'integrer-16',
+			ligne: '.intégrer cos(x) de 0 à 90°',
+			attendu: '1',
+			note: 'Une borne en degrés : 90° est π/2.'
+		},
+		{
+			id: 'integrer-17',
+			ligne: '.intégrer cos(x°)',
+			attendu: '\\frac{180\\sin\\left(\\frac{1}{180}\\pi x\\right)}{\\pi} + C',
+			note: 'Une variable en degrés : cos(x°) = cos(πx/180).'
+		}
 	],
 
 	évaluer: [
@@ -291,6 +334,12 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			id: 'taylor-06',
 			ligne: '.taylor sqrt(1+x) 2',
 			attendu: '1+\\frac{1}{2}x-\\frac{1}{8}x^2'
+		},
+		{
+			id: 'taylor-07',
+			ligne: '.taylor cos(60°)*x 2',
+			attendu: '\\frac{1}{2}x',
+			note: 'cos(60°) = ½ : le développement calculait cos(60), en radians.'
 		}
 	],
 
