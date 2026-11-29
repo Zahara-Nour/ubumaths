@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 publiée._
+_Mis à jour le 2026-11-29, lot écrit._
 
-- **État** : relevé fait ([relevé](idees-6e-bissectrices-releve.md)) ; phase 0 sur la page à cocher, verdicts vides.
-- **Prochaine action** : lire les verdicts de la page à cocher (collection `verdicts`), puis réserver e60b68f8 et
-  03bf0d26 dans le tableau de répartition, exporter les deux modèles de prod et écrire les 3 variations.
-- **En attente de David** : les verdicts des fiches F1, F2, F3, R.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-bissectrices`, `docs/idees-6e-bissectrices` (à remettre sur
-  `origin/main` avant d'écrire).
+- **État** : fiches validées par David (« je valide »). e60b68f8 et 03bf0d26 réservés. Lot écrit sur la branche :
+  +2 variations à e60b68f8 (F1, F2), +1 à 03bf0d26 (F3), specs 18/18 et 10/10, 1 400 tirages, migration de
+  contenu générée ; rendu vu en base locale (copies « (essai local) »).
+- **Prochaine action** : PR, revue, CI, merge ; puis `db:migrate` (4 conditions) et relecture dans `/dev/modeles`.
+- **En attente de David** : rien.
+- **Pièges en cours** : copies « (essai local) » des deux modèles dans la base locale (brouillons, sans point).
+- **Worktree / branche** : `../ubumaths-wt-idees-6e-bissectrices`, `docs/idees-6e-bissectrices`.
 
 Page à cocher : https://claude.ai/artifact/NafJRGzjpENcGUBtykygPR (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -32,3 +32,6 @@ Aucun outil ne manque. Question d'accès : personne ne gagne d'accès (variation
 - 2026-11-29 : rubrique réservée sur `main` (fdb3d92e9a). Les 3 exercices 6G5 lus dans la copie locale ; nos
   modèles relevés en prod (6-171, 6-172, et recherche « bissectrice » dans tous les modèles : seuls e60b68f8 et
   03bf0d26). Page à cocher publiée.
+- 2026-11-29 : David valide toutes les fiches (« je valide », page à cocher vide). e60b68f8 et 03bf0d26 réservés,
+  exportés de prod, variations ajoutées à la fin. Essai local : tableau de F2 tourné (une ligne par cas : à
+  4 colonnes il débordait sur téléphone) ; figure de F1 descendue (O et A coupés pour un angle très ouvert).

@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-11-29, lot écrit (PR des fichiers à ouvrir)._
 
-- **État** : phase 0 validée par David (« je valide », toutes les recommandations, outils 99 et 100
+- **État** : phase 0 validée par David (« je valide », toutes les recommandations, outils 104 et 105
   compris). Lot écrit : 4 modèles neufs (`scripts/questions/idees-6e-geometrie-base-neufs/`, 65
   specs vertes) et 6 variations de 4 publiés (`…-publies/`, migration de contenu générée).
 - **Prochaine action** : PR des fichiers, CI, merge ; puis worktree de rangement, `create-questions
@@ -31,7 +31,7 @@ collection `verdicts`).
 | F5    | ∈ / ∉ avec un segment, une demi-droite                 | v4, v5 de 464b1661                 | CM2-088          |
 | F8    | Lire les codes d'une figure composée                   | v4 de 5834743b                     | CM2-088          |
 | F10   | Carré, rectangle d'après un schéma codé                | v3 de 82351474                     | CM2-094          |
-| F9    | Faces et arêtes d'un solide composé                    | rien maintenant, outil O2 (n° 100) | CM2-099          |
+| F9    | Faces et arêtes d'un solide composé                    | rien maintenant, outil O2 (n° 105) | CM2-099          |
 | F11   | Points alignés à l'œil                                 | rien (cycle 2, Oui / Non)          | —                |
 
 Question d'accès : personne ne gagne d'accès (rangement de modèles).
@@ -39,7 +39,7 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles).
 ## Lot (2026-11-29)
 
 - Phase 0 validée par David dans la conversation (« je valide ») : les 11 recommandations telles
-  quelles ; outils 99 (losange) et 100 (assemblage de solides) passés à « À faire ».
+  quelles ; outils 104 (losange) et 105 (assemblage de solides) passés à « À faire ».
 - Modèles neufs (`docs/wip/questions/idees-6e-geometrie-base-neufs.py`) : N1 tracer (CM2-095,
   22 specs), N2 programme de construction en texte à trous (CM2-096, 15), N3 nommer un polygone
   (CM2-088, 13), N4 coder une figure (CM2-088, outil 86, 15). Niveaux CM2 et 6e.

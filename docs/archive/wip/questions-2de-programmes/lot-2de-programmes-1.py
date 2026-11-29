@@ -1,7 +1,7 @@
 """Écrit les 5 modèles du lot 1 « programmes Python à écrire, sans hasard » de la seconde
 dans scripts/questions/2de-programmes-1/, puis VÉRIFIE chaque variation en vrai Python.
 
-Chantier « questions-2de-programmes » (journal docs/wip/questions-2de-programmes-progress.md),
+Chantier « questions-2de-programmes » (journal docs/archive/wip/questions-2de-programmes-progress.md),
 décisions D1 et D2 de David (2026-11-29) : un modèle par point, rangé sur le nœud du point ;
 énoncé en mots, début de fonction fourni (`depart:`), 2-3 variations ; boucle exigée pour 226
 et 227 ; niveaux après ceux déjà présents sur le nœud (relevé prod du 2026-11-29).
@@ -23,7 +23,7 @@ déjà juste n'est pas une réponse). `{{…}}` est collé tel quel dans le code
 seulement. Flottants : le juge compare avec une tolérance ; les seuils des boucles non bornées
 sont choisis pour qu'aucun essai ne tombe sur une égalité exacte.
 
-    python3 docs/wip/questions/lot-2de-programmes-1.py scripts/questions/2de-programmes-1
+    python3 docs/archive/wip/questions-2de-programmes/lot-2de-programmes-1.py scripts/questions/2de-programmes-1
 """
 import itertools
 import json
