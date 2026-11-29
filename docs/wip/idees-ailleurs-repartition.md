@@ -18,7 +18,7 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | --------------------------------------------- | -------------- | --------- | ---------------------------------------------------------- | -------------------------------- |
 | Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`                  |
 | Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | publiée (2026-11-29)                                       | `idees-2de-calcul-litteral`      |
-| Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`            |
+| Géométrie, vecteurs, repérage                 | 2G             | 57        | publiée (2026-11-29)                                       | `idees-2de-geometrie`            |
 | Fonctions                                     | 2F             | 38        | publiée (2026-11-29)                                       | `idees-2de-fonctions`            |
 | Statistiques                                  | 2S             | 19        | publiée (2026-11-29)                                       | `idees-2de-statistiques`         |
 | Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`         |
@@ -165,30 +165,11 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                                       | Session                     | Depuis     | Idées laissées par d'autres sessions      |
-| -------------------------------------------------------------- | --------------------------- | ---------- | ----------------------------------------- |
-| 834c734f Résoudre une équation ax + b = cx + d                 | `idees-2de-calcul-litteral` | 2026-11-29 | v6 « résolution » en attente du correctif |
-| cd2ffd9b Probabilité de A ou B, de A et B                      | `idees-2de-probabilites`    | 2026-11-29 |                                           |
-| 247fddd1 Évènement contraire                                   | `idees-2de-probabilites`    | 2026-11-29 |                                           |
-| 576e8aed Distance entre deux points                            | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 59f818c4 Coordonnées du milieu d'un segment                    | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 5a97d95a Coordonnées du vecteur AB                             | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| b9f06686 Coordonnées d'une somme de vecteurs                   | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| da5554a9 Vecteurs colinéaires, sur la figure                   | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 51192dc4 Représenter la somme de deux vecteurs                 | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 6e074f0e Équation d'une droite passant par deux points         | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| e6552232 Équation d'une droite par un point et sa pente        | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 7d605742 Reconnaître des vecteurs directeurs d'une droite      | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 2cfae58d Tracer une droite donnée par une équation cartésienne | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 7c0f1c1a Équation cartésienne d'une droite                     | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| f381c646 Lire la pente d'une droite sur un graphique           | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| f5585668 Lire l'équation réduite d'une droite sur un graphique | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| d4f38d30 Lire les coordonnées d'un point                       | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| d4d56c1b Placer un point de coordonnées données                | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| a69eb7f7 Angles et droites parallèles                          | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| bd4bc904 Rectangle, losange, carré : propriétés                | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 22d947f4 Calculer une longueur avec Pythagore                  | `idees-2de-geometrie`       | 2026-11-29 |                                           |
-| 6a770d04 Volume d'une pyramide                                 | `idees-2de-geometrie`       | 2026-11-29 |                                           |
+| Modèle (id court, titre)                       | Session                     | Depuis     | Idées laissées par d'autres sessions      |
+| ---------------------------------------------- | --------------------------- | ---------- | ----------------------------------------- |
+| 834c734f Résoudre une équation ax + b = cx + d | `idees-2de-calcul-litteral` | 2026-11-29 | v6 « résolution » en attente du correctif |
+| cd2ffd9b Probabilité de A ou B, de A et B      | `idees-2de-probabilites`    | 2026-11-29 |                                           |
+| 247fddd1 Évènement contraire                   | `idees-2de-probabilites`    | 2026-11-29 |                                           |
 
 ## Idées en attente
 
