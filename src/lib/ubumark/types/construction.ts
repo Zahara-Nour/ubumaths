@@ -798,7 +798,8 @@ export type CompositeFamily =
 	| 'droite_par'
 	| 'demidroite_par'
 	| 'point_sur'
-	| 'droite';
+	| 'droite'
+	| 'triangle';
 
 export function compositeFamilyOf(check: ConstructionCheck): CompositeFamily | null {
 	if (check.kind === 'segment' || check.kind === 'segment_par') return check.kind;
@@ -808,6 +809,9 @@ export function compositeFamilyOf(check: ConstructionCheck): CompositeFamily | n
 	if (check.kind === 'cercle' || check.kind === 'point') return check.kind;
 	// Outil n° 99 : une droite à construire (médiatrice…), reprise par son nom à une étape d'après
 	if (check.kind === 'droite') return check.kind;
+	// Outil n° 98 : un triangle de papier uni, son sommet C repris aux étapes d'après (le
+	// triangle à reproduire sur quadrillage, n° 47, reste seul)
+	if (check.kind === 'triangle' && !check.model) return check.kind;
 	if (isRuledPolygonCheck(check)) return 'polygone';
 	return null;
 }
@@ -839,6 +843,8 @@ export function compositeStepPalette(check: ConstructionCheck): ConstructionTool
 	if (check.kind === 'demidroite_par') return ['demidroite'];
 	if (check.kind === 'point_sur') return ['point'];
 	if (isRuledPolygonCheck(check)) return [...RULED_POLYGON_TOOLS];
+	// Outil n° 98 : la palette du triangle seul (papier uni)
+	if (check.kind === 'triangle') return triangleTools(check);
 	if (check.kind === 'cercle') {
 		const centered = centeredCircleOf(check.expression);
 		return centered ? centeredCircleTools(centered) : [...(PLAIN_PAPER_TOOLS.cercle ?? [])];
@@ -864,6 +870,7 @@ export function compositeStepPalette(check: ConstructionCheck): ConstructionTool
 export function compositeBuiltNames(check: ConstructionCheck): string[] {
 	if (check.kind === 'segment') return [check.end];
 	if (isRuledPolygonCheck(check)) return check.points.slice(2);
+	if (check.kind === 'triangle') return [check.points[2]];
 	if (check.kind === 'point' || check.kind === 'point_sur') return [check.name];
 	return [];
 }

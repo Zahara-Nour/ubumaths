@@ -273,9 +273,19 @@ describe('hypoténuse en cm : verdict', () => {
 		});
 	});
 
-	it('compas piqué en A (le mauvais sommet) : C placé à l’œil', () => {
+	it('compas ouvert sur 5 cm mais piqué en A (le mauvais sommet) : pique-le en B', () => {
 		const rulerA = regle(A, { x: 3, y: 8 });
-		const arcA = opened(rulerA, 30);
+		const arcA = opened(rulerA, 50);
+		const [, c] = cross(SQUARE_A, arcA);
+		expect(judge(HYP, [SQUARE_A, rulerA, arcA, segment(A, c), segment(B, c)])).toMatchObject({
+			status: 'incorrect',
+			feedback: 'Ton compas est piqué en A : c’est [BC] qui mesure 5 cm, pique-le en B.'
+		});
+	});
+
+	it('compas piqué en A qui ne passe pas par C : C placé à l’œil', () => {
+		const rulerA = regle(A, { x: 3, y: 8 });
+		const arcA = opened(rulerA, 20);
 		expect(judge(HYP, [SQUARE_A, rulerA, arcA, segment(A, C), segment(B, C)])).toMatchObject({
 			status: 'incorrect',
 			feedback: vertexEyeballedFeedback('C')
@@ -322,7 +332,30 @@ describe('hypoténuse à reporter : verdict', () => {
 		});
 	});
 
-	it('report piqué en A : C placé à l’œil', () => {
+	it('report de w piqué en A (le mauvais sommet) : pique-le en B', () => {
+		const atA = report(A, W[0], W[1]);
+		const [, c] = cross(SQUARE_A, atA);
+		expect(judge(HYP_W, [SQUARE_A, atA, segment(A, c), segment(B, c)])).toMatchObject({
+			status: 'incorrect',
+			feedback: 'Ton compas est piqué en A : c’est [BC] qui mesure w, pique-le en B.'
+		});
+	});
+
+	it('report de EF (deux points) piqué en A : la longueur nommée par ses deux points', () => {
+		const source = figure(
+			'triangle ABC : CAB = 90 ; BC = EF',
+			[],
+			[...BODY, 'E = point(5, 7)', 'F = point(10, 7)']
+		);
+		const atA = report(A, W[0], W[1]);
+		const [, c] = cross(SQUARE_A, atA);
+		expect(judge(source, [SQUARE_A, atA, segment(A, c), segment(B, c)])).toMatchObject({
+			status: 'incorrect',
+			feedback: 'Ton compas est piqué en A : c’est [BC] qui mesure EF, pique-le en B.'
+		});
+	});
+
+	it('report piqué en A, d’un écartement pris hors de la figure : C placé à l’œil', () => {
 		const atA = report(A, W[0], { x: 8, y: 7 });
 		expect(judge(HYP_W, [SQUARE_A, atA, segment(A, C), segment(B, C)])).toMatchObject({
 			status: 'incorrect',
