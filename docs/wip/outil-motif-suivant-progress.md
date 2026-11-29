@@ -1,0 +1,98 @@
+---
+title: Lot d'outils motif-suivant (n° 72)
+date: 2026-11-29
+status: phase 0 envoyée à David, rien codé
+---
+
+# Lot `motif-suivant` — construire l'étape suivante d'un motif (outil n° 72)
+
+## Reprendre ici
+
+_Mis à jour le 2026-11-29, avant toute PR._
+
+- **État** : phase 0 écrite ci-dessous, envoyée à David (`pnpm prevenir question`) ; rien codé.
+- **Prochaine action** : lire la réponse de David aux questions Q1 à Q4, puis tests rouges.
+- **En attente de David** : Q1 à Q4 (§ Phase 0).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : `../ubumaths-wt-outil-motif-suivant` · `feat/outil-motif-suivant`.
+
+## Contexte
+
+Outil n° 72 d'`outils-manquants.md` : points 6-143, CM1-066, CM2-069 (motifs évolutifs). Décidé
+dans `idees-6e-algebre` (Q1, « je te suis », 2026-11-28). Aujourd'hui les motifs sont des
+` ```figure ` (jetons = cercles, allumettes = segments) : rien à poser ; ` ```cubes ` `dessiner:`
+colorie une vue, pas un empilement.
+
+## Phase 0 (proposée le 2026-11-29)
+
+Un **bloc neuf ` ```motif `**, qui dessine les étapes données et met à côté une grille vide où
+l'élève construit l'étape suivante. Dans une question, le bloc est la case.
+
+Trois sortes de pièces : `jetons`, `allumettes`, `cubes`.
+
+### Syntaxe d'auteur proposée
+
+L'auteur écrit **toutes les étapes, y compris celle à construire** (la dernière, cachée) :
+
+````
+```motif
+pieces: jetons
+etape:
+  . o .
+  o o o
+  . o .
+etape:
+  . . o . .
+  . . o . .
+  o o o o o
+  . . o . .
+  . . o . .
+etape:
+  …            (étape 3, 9 jetons)
+etape:
+  …            (étape 4, 17 jetons : celle que l'élève construit)
+```
+````
+
+- `jetons` : `o` = un jeton, `.` = rien.
+- `allumettes` : dessin à la main, `+` = un coin, `-` et `|` = une allumette :
+  ```
+  +-+-+
+  | | |
+  +-+-+
+  ```
+- `cubes` : les hauteurs comme dans ` ```cubes ` (`1 2 / 0 1`).
+
+### Ce que voit l'élève
+
+- **Nominal** (jetons, croix) : il voit « Étape 1 », « Étape 2 », « Étape 3 » dessinées, puis
+  « Étape 4 » : un quadrillage vide, un peu plus grand que l'étape attendue (un carreau de plus de
+  chaque côté). Il touche un carreau : un jeton y apparaît ; il le retouche : le jeton part. Il
+  pose sa croix de 13 jetons, valide : juste **où que soit la croix dans la grille** (comme
+  `dessiner:` de ` ```cubes `).
+- **Allumettes** : une grille de points ; il touche le trait entre deux points voisins pour poser
+  ou retirer une allumette.
+- **Cubes** : une vue de dessus vide ; il touche une case et tape le nombre de cubes de la pile
+  (comme `retrouver:`), et l'empilement se dessine en perspective à côté, au fur et à mesure.
+- **Limite** : il construit la bonne forme **retournée ou tournée** (par exemple une rangée
+  verticale au lieu d'horizontale) → voir Q2.
+- **Erreur** : il pose 12 jetons au lieu de 13 → faux, message « Il manque 1 jeton. » ; 14 → « 1
+  jeton de trop. » ; 13 mais pas la bonne forme → « Le bon nombre de jetons, mais pas la bonne
+  forme. » Rien posé → la case est vide (non répondue).
+- **Correction** : l'étape attendue dessinée. **Fiche PDF** : la grille vide (quadrillage, grille
+  de points pour les allumettes), l'élève dessine au crayon.
+
+### Questions à David
+
+- **Q1** — Un seul bloc ` ```motif ` pour les trois sortes de pièces, l'auteur écrivant toutes les
+  étapes, la dernière étant à construire ? (Recommandé : oui. Autre choix : un geste ajouté à
+  ` ```figure ` et à ` ```cubes `, mais les motifs ne se dessinent pas bien avec des points
+  nommés.)
+- **Q2** — La forme tournée ou retournée est-elle juste ? (Recommandé : non, faux avec le message
+  « La bonne forme, mais tournée : garde le même sens que les étapes d'avant. » — le motif dit dans
+  quel sens il grandit.)
+- **Q3** — Les messages « il manque N jetons / N de trop / pas la bonne forme » : d'accord ?
+  (Recommandé : oui.)
+- **Q4** — Les trois sortes de pièces dans la même PR, ou d'abord `jetons` + `allumettes`, puis
+  `cubes` dans une seconde PR ? (Recommandé : deux PR, la seconde réutilise la saisie de
+  `retrouver:`.)
