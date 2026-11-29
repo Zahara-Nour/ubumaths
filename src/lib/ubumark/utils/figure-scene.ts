@@ -48,7 +48,7 @@ import { DslParseError, DslRuntimeError } from '#lib/geometry-core/dsl/errors.ts
 import { DslTokenizerError } from '#lib/geometry-core/dsl/tokenizer.ts';
 import type { DslExpr, DslProgram, DslStatement } from '#lib/geometry-core/dsl/types.ts';
 import { Figure, FigureElementLimitError } from '#lib/geometry-core/graph/figure.ts';
-import type { GeoElement } from '#lib/geometry-core/types/elements.ts';
+import type { GeoElement, LabelPosition } from '#lib/geometry-core/types/elements.ts';
 import {
 	isAngle,
 	isArcByAngles,
@@ -895,4 +895,23 @@ export function buildFigureScene(
 		errors: [],
 		warnings
 	};
+}
+
+/**
+ * La scène, les noms des points posés de ces côtés (par nom affiché) : figure à coder, chantier
+ * `etiquettes-codes`. Un côté choisi par l'auteur (`etiquette=`) garde sa place. La figure de la
+ * scène est modifiée : à n'appeler que sur une scène que l'on vient de construire
+ */
+export function withLabelPositions(
+	scene: FigureScene,
+	byName: ReadonlyMap<string, LabelPosition>
+): FigureScene {
+	if (byName.size === 0) return scene;
+	const elements = scene.elements.map((el) => {
+		const position = isPointElement(el) && !el.labelPosition && el.label && byName.get(el.label);
+		if (!position) return el;
+		scene.figure.setLabelPosition(el.id, position);
+		return { ...el, labelPosition: position } as GeoElement;
+	});
+	return { ...scene, elements };
 }
