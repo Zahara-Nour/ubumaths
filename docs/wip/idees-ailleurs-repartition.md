@@ -122,10 +122,10 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Cercles et disques                 | 6G2   | 9         | publiée (2026-11-29) | `idees-6e-cercles`          |
 | Médiatrices                        | 6G3   | 5         | prise (2026-11-29)   | `idees-6e-mediatrices`      |
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
-| Bissectrices                       | 6G5   | 3         | libre                |                             |
+| Bissectrices                       | 6G5   | 3         | prise (2026-11-29)   | `idees-6e-bissectrices`     |
 | Triangles                          | 6G6   | 16        | prise (2026-11-29)   | `idees-6e-triangles`        |
 | Symétrie axiale                    | 6G7   | 13        | publiée (2026-11-29) | `idees-6e-symetrie`         |
-| Espace                             | 6G8   | 4         | libre                |                             |
+| Espace                             | 6G8   | 4         | prise (2026-11-29)   | `idees-6e-espace`           |
 | Organisation et gestion de données | 6P1   | 6         | prise (2026-11-29)   | `idees-6e-donnees`          |
 | Probabilités                       | 6P2   | 3         | libre                |                             |
 | Proportionnalité                   | 6P3   | 16        | publiée (2026-11-26) | `idees-6e-proportionnalite` |
@@ -165,12 +165,22 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                       | Session              | Depuis     | Idées laissées par d'autres sessions |
-| ---------------------------------------------- | -------------------- | ---------- | ------------------------------------ |
-| f06e45e8 Construire un triangle                | `idees-6e-triangles` | 2026-11-29 |                                      |
-| e4b77481 Les angles des triangles particuliers | `idees-6e-triangles` | 2026-11-29 |                                      |
-| 7a3e2bc9 Calculer un angle d'un triangle       | `idees-6e-triangles` | 2026-11-29 |                                      |
-| 4a86db27 Distance entre deux points            | `idees-6e-triangles` | 2026-11-29 |                                      |
+| Modèle (id court, titre)                                           | Session                   | Depuis     | Idées laissées par d'autres sessions |
+| ------------------------------------------------------------------ | ------------------------- | ---------- | ------------------------------------ |
+| f06e45e8 Construire un triangle                                    | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| e4b77481 Les angles des triangles particuliers                     | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| 7a3e2bc9 Calculer un angle d'un triangle                           | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| 4a86db27 Distance entre deux points                                | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| 9d601156 Lis le diagramme en barres                                | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| ebd55761 Que dit le diagramme circulaire ?                         | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| b371908d Filtrer les données d'un tableau                          | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| 6cabd2db Construire un tableau pour présenter des données          | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| 7685b599 Droite, segment, demi-droite                              | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| 464b1661 Les symboles ⊥, //, ∈, ∉                                  | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| 5834743b Les codes : angles et longueurs égaux                     | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| ed444b1d Construire la médiatrice d'un segment                     | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
+| 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 
 ## Idées en attente
 
