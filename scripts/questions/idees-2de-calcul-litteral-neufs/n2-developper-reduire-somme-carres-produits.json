@@ -1,5 +1,9 @@
 {
 	"id": "9c51a729-917d-41e7-b410-9e5a7fae160d",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
 	"title": "Développer et réduire une somme de produits et de carrés",
 	"description": "Développement réduit d'une somme ou d'une différence de carrés et de produits : 5 − (2x + 3)², (2x − 3)² − (x + 4)², (3x − 2)² − (2x − 5)(2x + 5), 3(2x − 1) + (x + 4)(2x − 3), (x/3 + 2)(x − 4) − x (pièges : le moins ne change que le premier terme du carré, double produit oublié, produits croisés oubliés, facteur extérieur sur un seul terme)",
 	"grades": ["2"],

@@ -1,5 +1,9 @@
 {
 	"id": "f3665dda-3b8e-498f-a46d-2c2e60b97450",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
 	"title": "Écrire une expression en un seul quotient",
 	"description": "Réduire au même dénominateur et écrire un seul quotient : 3x + 2/x, 3 − 2/(x + 4), 2/x − 3/(x + 5), 2/(x + 1) − 3/(x − 4) (pièges : terme sans fraction non multiplié, numérateurs ou dénominateurs additionnés, numérateur non multiplié par le dénominateur de l'autre fraction, signe)",
 	"grades": ["2"],
