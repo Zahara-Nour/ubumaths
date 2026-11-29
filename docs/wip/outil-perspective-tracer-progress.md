@@ -103,3 +103,4 @@ sans noms, avec par défaut ; pas de couleurs pour les arêtes parallèles.
   `questions.md` et `ubumark.md`.
 - Vu à l'écran : page d'aide du bloc (`pnpm voir`, figure de départ) ; captures du navigateur des
   tests (tracé en tirets, juste, faux + correction).
+- Pre-push : `utilitaires-et-demos.md` couvre le catalogue des blocs ; un exemple de plus n'en change pas la description (`Doc-inchangée:`).
