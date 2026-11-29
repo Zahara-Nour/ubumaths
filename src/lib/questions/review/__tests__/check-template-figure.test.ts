@@ -410,7 +410,7 @@ function regionTemplate(r: string): QuestionTemplate {
 				variables: [{ name: 'r', expression: r }]
 			}
 		],
-		grades: ['6e'],
+		grades: ['6'],
 		level: 1,
 		testSpecs: [
 			{
