@@ -10,7 +10,7 @@ status: outil 101 codé, revue puis PR
 
 _Mis à jour le 2026-11-30, outil 101 codé._
 
-- **État** : 101 codé (`alsoAccepted`), tests verts, rendu de l'Atelier vu ; revue puis PR.
+- **État** : 101 codé (`alsoAccepted`), revue Opus faite et corrigée (6 constats), tests verts ; PR à ouvrir.
 - **Prochaine action** : PR du 101 → `pnpm pr:merger` ; puis phase 0 du 103 (erreurs prévues sur une case texte).
 - **En attente de David** : rien.
 - **Pièges en cours** : `{{if:…}}` utilise `|` : jamais de séparateur `|` dans une réponse ; champ de l'Atelier mis à jour à la sortie (`onchange`), sinon le « ; » final disparaît pendant la frappe.
@@ -58,3 +58,13 @@ Réponse de David (2026-11-30) : « je te suis » → validé tel quel.
 - Tests : `generation-case-texte-reponses.test.ts` (15, 8 rouges avant le code), `AnswerEditor-autres-reponses.svelte.test.ts` (3).
 - Rendu vu : `pnpm voir` de l'édition d'un modèle à case texte (champ sous la réponse, 0 erreur de console).
 - Doc : `docs/systeme/questions.md`, ligne « Texte » du tableau des cases.
+
+Revue `code-reviewer` (Opus), 6 constats, tous corrigés :
+
+1. champ montré sur les cases de bloc et de tableau → `isTypedTextCase` (`assign-blank-indices.ts`), commun au générateur et à l'Atelier (`typedTextCases`) ;
+2. `alsoAccepted` ignoré sans rien dire sur une case choix, figure ou tableau → refus dans la passe d'après (comme les erreurs prévues) ;
+3. champ resté sur une case devenue calcul → bandeau « Retirer » dans l'Atelier ;
+4. entrée tirée qui déplaçait les autres tirages → `errorRandom` ;
+5. doublons jugés à la casse seule → `normalizeForFuzzy` (sorti dans `src/lib/utils/text-answer.ts`), contre l'attendu et entre entrées ;
+6. entrée vide permise par Zod → `.trim().min(1)`.
+   Preuve rouge : 5 nouveaux cas rouges sur le générateur d'avant.

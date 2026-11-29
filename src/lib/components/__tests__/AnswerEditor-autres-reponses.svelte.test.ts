@@ -51,4 +51,25 @@ describe('AnswerEditor — autres réponses justes', () => {
 		});
 		expect(page.getByLabelText(LABEL).elements()).toHaveLength(0);
 	});
+
+	it('case d’un bloc à ranger : pas de champ', async () => {
+		await render(AnswerEditorChoiceHarness, {
+			props: { initialStatement: '```ranger\n- 1\n- 2\n```', initialAnswers: ['', ''] }
+		});
+		expect(page.getByLabelText(LABEL).elements()).toHaveLength(0);
+	});
+
+	it('case devenue calcul : bandeau, « Retirer » efface les réponses', async () => {
+		await render(AnswerEditorChoiceHarness, {
+			props: {
+				initialStatement: 'Calcule $2+3=?$',
+				initialBlanks: [{ expectedAnswer: '5', alsoAccepted: ['cinq'] }]
+			}
+		});
+		const banner = page.getByTestId('autres-reponses-orphelines');
+		await expect.element(banner).toBeVisible();
+		await banner.getByRole('button', { name: 'Retirer' }).click();
+		expect(readAlso()).toEqual([null]);
+		expect(banner.elements()).toHaveLength(0);
+	});
 });

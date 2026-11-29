@@ -174,7 +174,9 @@ const EXPECTED_ERRORS_MAX = 10;
 /** Autres réponses justes d'une case texte (`alsoAccepted`) */
 const ALSO_ACCEPTED_MAX = 10;
 const ALSO_ACCEPTED_TEXT_MAX = 500;
-const alsoAcceptedSchema = z.array(z.string().max(ALSO_ACCEPTED_TEXT_MAX)).max(ALSO_ACCEPTED_MAX);
+const alsoAcceptedSchema = z
+	.array(z.string().trim().min(1).max(ALSO_ACCEPTED_TEXT_MAX))
+	.max(ALSO_ACCEPTED_MAX);
 
 /** Erreur prévue d'une case (cf. `ExpectedError`) ; message et réponse non vides */
 const expectedErrorSchema = z

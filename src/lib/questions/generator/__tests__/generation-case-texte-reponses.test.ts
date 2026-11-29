@@ -128,6 +128,37 @@ describe('Case texte : erreurs de l’auteur', () => {
 		expect(result.errors.join(' ')).toMatch(/ne vont que dans une case texte/);
 	});
 
+	it.each([
+		['une case choix', '```choix\n- Oui\n- Non\n```', ['0']],
+		['une case d’un bloc à ranger', '```ranger\n- 1\n- 2\n- 3\n```', ['', '', '']]
+	])('refusé sur %s', (_, statement, answers) => {
+		const blanks: TemplateBlank[] = answers.map((expectedAnswer) => ({ expectedAnswer }));
+		blanks[0] = { ...blanks[0], alsoAccepted: ['zzz'] };
+		const result = generateInstance(makeTemplate(statement, blanks), 42);
+		expect(result.success).toBe(false);
+		if (result.success) return;
+		expect(result.errors.join(' ')).toMatch(/ne vont que dans une case texte/);
+	});
+
+	it.each([
+		['accents seuls', ['pave droit'], /répète la réponse attendue/],
+		['espaces seuls', ['pavédroit'], /répète la réponse attendue/],
+		['deux entrées pareilles', ['pavé', 'Pave'], /« Pave » répète « pavé »/]
+	])('doublon refusé (%s)', (_, alsoAccepted, message) => {
+		const t = makeTemplate('Nom du solide : [_]', [{ expectedAnswer: 'pavé droit', alsoAccepted }]);
+		const result = generateInstance(t, 42);
+		expect(result.success).toBe(false);
+		if (result.success) return;
+		expect(result.errors.join(' ')).toMatch(message);
+	});
+
+	it('une lettre d’écart n’est pas un doublon', () => {
+		const t = makeTemplate('Nom du solide : [_]', [
+			{ expectedAnswer: 'pavé droit', alsoAccepted: ['pavé droite'] }
+		]);
+		expect(generateInstance(t, 42).success).toBe(true);
+	});
+
 	it('refusé quand une entrée répète l’attendu', () => {
 		const doublon = makeTemplate('Nom du solide : [_]', [
 			{ expectedAnswer: 'pavé droit', alsoAccepted: ['Pavé droit'] }
@@ -136,5 +167,25 @@ describe('Case texte : erreurs de l’auteur', () => {
 		expect(result.success).toBe(false);
 		if (result.success) return;
 		expect(result.errors.join(' ')).toMatch(/répète la réponse attendue/);
+	});
+});
+
+describe('Case texte : réponses acceptées et hasard', () => {
+	it('une entrée tirée ne déplace aucun tirage des autres cases', () => {
+		const sans = makeTemplate('Nom : [_] puis $?$', [
+			{ expectedAnswer: 'pavé droit' },
+			{ expectedAnswer: '{{random:1..1000}}' }
+		]);
+		const avec = makeTemplate('Nom : [_] puis $?$', [
+			{ expectedAnswer: 'pavé droit', alsoAccepted: ['{{random:1..1000}}'] },
+			{ expectedAnswer: '{{random:1..1000}}' }
+		]);
+		for (let seed = 1; seed <= 20; seed++) {
+			const a = generateInstance(sans, seed);
+			const b = generateInstance(avec, seed);
+			expect(a.success && b.success).toBe(true);
+			if (!a.success || !b.success) continue;
+			expect(b.instance.blanks?.[1]?.expectedAnswer).toBe(a.instance.blanks?.[1]?.expectedAnswer);
+		}
 	});
 });

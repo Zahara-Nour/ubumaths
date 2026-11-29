@@ -8,6 +8,7 @@
  * @module utils/answer-validator
  */
 
+import { normalizeForFuzzy } from './text-answer.ts';
 import { isCombinatorialNotationLatex } from '#lib/questions/combinatorial-notation.ts';
 import type {
 	QuestionInstance,
@@ -437,22 +438,6 @@ function levenshteinDistance(a: string, b: string): number {
 	}
 
 	return dp[m][n];
-}
-
-/**
- * Normalize string for fuzzy comparison: lowercase + strip accents.
- * Le bruit de saisie n'est pas une faute : espaces supprimés, ponctuation finale
- * retirée, virgule décimale lue comme un point (« 3cm » = « 3 cm », « oui. » = « Oui »).
- */
-function normalizeForFuzzy(s: string): string {
-	return s
-		.trim()
-		.toLowerCase()
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.replace(/[.!?;:]+$/u, '')
-		.replace(/\s+/gu, '')
-		.replace(/,/g, '.');
 }
 
 /**
