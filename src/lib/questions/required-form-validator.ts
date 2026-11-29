@@ -59,8 +59,12 @@ import {
 	type PrimeFactorsAnalysis
 } from './prime-factors-form';
 import {
+	analyzeExactNoRadicalDenominator,
 	analyzeExactReduced,
+	EXACT_NO_RADICAL_DENOMINATOR_FEEDBACK,
 	EXACT_REDUCED_FEEDBACK,
+	exactNoRadicalDenominatorFeedback,
+	type ExactNoRadicalDenominatorAnalysis,
 	type ExactReducedAnalysis
 } from './exact-reduced-form';
 
@@ -86,6 +90,7 @@ export const REQUIRED_FORM_FEEDBACK = {
 	primeFactorsPowers: PRIME_FACTORS_FEEDBACK.other,
 	// Écriture exacte réduite : phrase de repli, le juge dit d'habitude ce qu'il reste à faire
 	exactReduced: EXACT_REDUCED_FEEDBACK.calculation,
+	exactNoRadicalDenominator: EXACT_NO_RADICAL_DENOMINATOR_FEEDBACK,
 	pattern: 'La réponse ne respecte pas la forme demandée.',
 	acceptable: 'La réponse est juste, mais pas écrite sous la forme demandée.'
 } as const;
@@ -237,6 +242,8 @@ function matchesPredefinedForm(
 			return primeFactorsVerdict(analyzePrimeFactors(node), formType) === 'ok';
 		case 'exactReduced':
 			return analyzeExactReduced(node).kind === 'ok';
+		case 'exactNoRadicalDenominator':
+			return analyzeExactNoRadicalDenominator(node).kind === 'ok';
 	}
 }
 
@@ -712,6 +719,17 @@ export function judgeRequiredForm(
 		return analysis.kind === 'ok'
 			? { verdict: 'ok' }
 			: { verdict: 'violated', feedback: EXACT_REDUCED_FEEDBACK[analysis.kind] };
+	}
+	if (requiredForm === 'exactNoRadicalDenominator') {
+		let analysis: ExactNoRadicalDenominatorAnalysis;
+		try {
+			analysis = analyzeExactNoRadicalDenominator(parseFormAnswer(answerLatex, options));
+		} catch {
+			return { verdict: 'violated', feedback: getRequiredFormFeedback(requiredForm, false) };
+		}
+		return analysis.kind === 'ok'
+			? { verdict: 'ok' }
+			: { verdict: 'violated', feedback: exactNoRadicalDenominatorFeedback(analysis) };
 	}
 	const verdict = requiredFormVerdict(answerLatex, requiredForm, options);
 	if (verdict === 'violated') {
