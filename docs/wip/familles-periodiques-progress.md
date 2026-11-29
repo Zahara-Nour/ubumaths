@@ -1,20 +1,20 @@
 ---
 title: Familles périodiques — une forme commune au domaine et au solveur
 date: 2026-11-29
-status: PR 1 mergée (#3371) ; PR 2 domaine ouverte ; PR 3 solveur à faire
+status: PR 1 (#3371) et PR 2 (#3384) mergées ; PR 3 solveur à faire
 ---
 
 # Familles périodiques : une forme commune au domaine et au solveur
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 2 ouverte (domaine)._
+_Mis à jour le 2026-11-29, après #3384._
 
-- **État** : PR 1 mergée (#3371). PR 2 (domaine, L117, V138) ouverte depuis `feat/familles-periodiques-domaine` : `.domaine` écrit plusieurs familles et des points isolés, règle d'écriture commune branchée (6 écritures changées, validées par David), « + − » corrigé. V143, V144 toujours rouges, comme prévu.
-- **Prochaine action** : merger la PR 2 à CI verte (`pnpm pr:merger`), puis passer L117 et V138 à « corrigé » au registre. Ensuite PR 3, le solveur (V143, V144), worktree neuf. **Avant de coder la PR 3** : sonder le solveur et montrer à David la liste des réponses que changerait la règle « quand une valeur de la famille s'écrit sans π, c'est elle la base » (−1 + kπ/2 plutôt que π/2 − 1 + kπ/2) ; s'il dit oui, la règle change dans la brique pour le domaine et le solveur ensemble, ADR 0047 amendé. Lire « Notes pour les étapes 2 et 3 » et « PR 2 — fait ».
+- **État** : PR 1 mergée (#3371). PR 2 mergée (#3384, domaine, L117 et V138 barrés au registre) : `.domaine` écrit plusieurs familles et des points isolés, règle d'écriture commune branchée (6 écritures changées, validées par David), « + − » corrigé. V143, V144 toujours rouges, comme prévu.
+- **Prochaine action** : PR 3, le solveur (V143, V144), worktree neuf. **Avant de coder la PR 3** : sonder le solveur et montrer à David la liste des réponses que changerait la règle « quand une valeur de la famille s'écrit sans π, c'est elle la base » (−1 + kπ/2 plutôt que π/2 − 1 + kπ/2) ; s'il dit oui, la règle change dans la brique pour le domaine et le solveur ensemble, ADR 0047 amendé. Lire « Notes pour les étapes 2 et 3 » et « PR 2 — fait ».
 - **En attente de David** : rien avant cette liste (PR 3).
 - **Pièges en cours** : le domaine n'appelle pas le solveur (boucle) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; le repli approché de la brique est pour le solveur seul, le domaine refuse une valeur approchée à côté d'une famille ; sondes par `runInput` dans un test vitest, jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
-- **Worktree / branche** : `../ubumaths-wt-familles-periodiques-domaine` · `feat/familles-periodiques-domaine` (retirés au merge) ; PR 3 : `../ubumaths-wt-familles-periodiques-solveur` · `feat/familles-periodiques-solveur`.
+- **Worktree / branche** : aucun (retirés après #3384) ; PR 3 : `../ubumaths-wt-familles-periodiques-solveur` · `feat/familles-periodiques-solveur`.
 
 ## Pourquoi
 
