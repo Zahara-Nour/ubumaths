@@ -1,20 +1,21 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: PR 1 codée
+status: PR 1 mergée (#3377), PR 2 à faire
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 1 (Tabuler) poussée._
+_Mis à jour le 2026-11-29, après #3377 (PR 1, Tabuler)._
 
-- **État** : phase 0 validée (« je te suis », 2026-11-29) ; PR 1 codée et testée, revue faite, doc `atelier.md` à jour.
-- **Prochaine action** : PR 1 → `pnpm pr:merger <n>` ; puis PR 2 (`.résoudre` d'une équation, une étape par morceau : Q1 tranchée), phase 0 de la PR 2 déjà validée.
-- **En attente de David** : rien.
-- **Pièges en cours** : lancer les tests navigateur avec `--browser.headless --browser.screenshotFailures=false` (sinon un échec laisse un dossier `__screenshots__/` qui fait planter `lint:fast`). `.tabuler` avec bornes exige `pas`.
-- **Worktree / branche** : `../ubumaths-wt-morceaux-etude`, `feat/morceaux-tabuler`.
+- **État** : PR 1 mergée (#3377) : `.tabuler` d'une fonction par morceaux. Phase 0 de la PR 2 validée, **Q1 tranchée : une étape par morceau**.
+- **Prochaine action** : PR 2, `.résoudre f(x) = …` (+ bouton « Résoudre f(x) = 0 ») : worktree neuf `../ubumaths-wt-morceaux-etude-resoudre`, branche `feat/morceaux-resoudre` ; tests rouges d'abord (§ Phase 0, PR 2). Revue `code-reviewer` en `model: opus` (correction des réponses).
+- **Pistes de code (lues, pas codées)** : par morceau, `solveSteps("<formule> = <second membre>", <ensemble du morceau>)` (`solve-steps.ts`, `restrictedSteps` garde les solutions de l'ensemble) ; ensembles comme `checkReadPieces` (`interval.ts` : `readInterval(condition, …, true)`, « sinon » = complémentaire de la réunion) ; une étape par morceau avec `subSteps` (`RenderedStep`) ; morceau en un point (`1 pour x = 0`) : `solveSteps("1 = 1")` ne conclut pas → l'évaluer en a ; refus actuel dans `calcul.ts` (`piecewiseCommandRefusal`) et `computeAction` (`'solve'`).
+- **En attente de David** : rien. (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
+- **Pièges en cours** : tests navigateur avec `--browser.headless --browser.screenshotFailures=false`. `CurveSettings.svelte.test.ts` instable sous charge (passe seul).
+- **Worktree / branche** : aucun (celui de la PR 1 retiré).
 
 ## Contexte
 
