@@ -207,6 +207,7 @@ import {
 import type { DomainMode } from './domain-mode';
 import { expandExpression, type ExpandMode } from './expand';
 import { integrateRefusalSteps, integrateSteps } from './integrate-steps';
+import { typedAngleWriting } from './steps-angles';
 import { calculationSteps, evaluateSteps } from './evaluate-steps';
 import { domainLine } from './domain-steps';
 import { limitCommand } from './limit';
@@ -2611,11 +2612,14 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 			: null;
 		const notes = notesOf(letterNote, note);
 		// Les étapes dérivent la même chose que le moteur, variable comprise ; elles
-		// lisent un angle en nombre de radians (le registre lit les degrés lui-même)
+		// lisent un angle en nombre de radians (le registre lit les degrés lui-même),
+		// et l'écrivent comme tapé, `cos(20°)`, comme la réponse
+		const derivedExpression = finalArgs?.expression ?? argument;
 		const derived = deriveSteps(
-			stepsInRadians(finalArgs?.expression ?? argument),
+			stepsInRadians(derivedExpression),
 			undefined,
-			finalArgs?.variable ?? undefined
+			finalArgs?.variable ?? undefined,
+			typedAngleWriting(derivedExpression, finalArgs?.variable ?? DEFAULT_VARIABLE)
 		);
 		if (derived !== null) {
 			return {
@@ -2838,7 +2842,9 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 							variable: finalArgs.variable,
 							bounds: finalArgs.bounds
 						},
-						result.ast
+						result.ast,
+						// L'angle tapé en degrés, écrit comme dans la réponse (`cos(20°)`)
+						typedAngleWriting(finalArgs.expression, finalArgs.variable ?? DEFAULT_VARIABLE)
 					);
 		// La réponse du registre, qui fait foi (registre-reference, PR `.intégrer`) :
 		// forme réduite d'une valeur à paramètre (V56), un seul registre pour les

@@ -29,6 +29,7 @@ import {
 import { DEFAULT_VARIABLE } from '#lib/mathAST/cli/core/variable-argument.ts';
 import { astOf } from './parse';
 import { summaryOf } from './steps-summary';
+import { renderedStepShown, stepWithTrees, type AngleWriting } from './steps-angles';
 import {
 	citesForbiddenPoint,
 	hasUnexplainedCoefficient,
@@ -73,10 +74,14 @@ export interface IntegratedSteps {
  * @param args - Les arguments de la commande, noms d'objets DÉJÀ substitués.
  * @param engineAnswer - La réponse du moteur : la primitive (sans `+ C`), ou la
  *   valeur de l'intégrale définie. Les étapes doivent la confirmer.
+ * @param angles - L'écriture des angles tapés en degrés (`typedAngleWriting`) :
+ *   les étapes, comparées au moteur en radians, s'écrivent ensuite `cos(20°)`
+ *   comme la réponse du registre, de bout en bout
  */
 export function integrateSteps(
 	args: IntegralArguments,
-	engineAnswer: MathNode
+	engineAnswer: MathNode,
+	angles?: AngleWriting
 ): IntegratedSteps | null {
 	try {
 		const read = readArguments(args);
@@ -89,7 +94,14 @@ export function integrateSteps(
 		);
 		if (!agreesWithEngine(result, definite !== undefined, engineAnswer, variable)) return null;
 		if (hasUnexplainedCoefficient(result.steps)) return null;
-		return rendered(result.steps);
+		if (angles === undefined) return rendered(result.steps);
+		const shown = rendered(result.steps.map((step) => stepWithTrees(step, angles)));
+		return shown === null
+			? null
+			: {
+					steps: shown.steps.map(renderedStepShown),
+					...(shown.summary !== undefined && { summary: shown.summary.map(renderedStepShown) })
+				};
 	} catch {
 		// `PedagogicalIntegrationNotImplemented` (`\frac{1}{x^2}`), plusieurs
 		// variables, renderer qui refuse : repli sur la réponse du moteur

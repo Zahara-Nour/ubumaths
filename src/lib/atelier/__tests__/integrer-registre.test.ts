@@ -17,6 +17,7 @@ import { Atelier } from '../atelier.svelte';
 import { runInput } from '../calcul';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
+import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 
 const LINES: readonly string[] = [
 	'.intégrer cos(60°)*x',
@@ -291,6 +292,26 @@ function flat(latex: string | undefined): string {
 	return (latex ?? '').replace(/\s+/g, '');
 }
 
+/** Toutes les étapes, sous-étapes comprises. */
+function allSteps(steps: readonly RenderedStep[] | undefined): RenderedStep[] {
+	return (steps ?? []).flatMap((step) => [step, ...allSteps(step.subSteps)]);
+}
+
+/** Ce que l'élève lit d'une étape : titre, LaTeX, explication. */
+function stepTexts(step: RenderedStep): string[] {
+	return [step.title, step.expressionLatex ?? '', step.explanation ?? ''];
+}
+
+/**
+ * Une réponse qui garde un angle en degrés (`cos(20°)`) : ses étapes et leur
+ * résumé l'écrivent aussi, de bout en bout — jamais `π` à sa place (`cos(π/9)`).
+ */
+function expectStepsInDegrees(shown: ReturnType<typeof runInput>): void {
+	if (shown.kind !== 'commande' || !(shown.latex ?? '').includes('^{\\circ}')) return;
+	const steps = [...allSteps(shown.steps), ...allSteps(shown.summary)];
+	for (const text of steps.flatMap(stepTexts)) expect(text).not.toContain('\\pi');
+}
+
 describe('.intégrer, .taylor : l’Atelier montre la réponse du registre', () => {
 	it.each(LINES)('%s', (typed) => {
 		// La ligne est tapée par un humain : le registre la reçoit par sa porte (ADR 0046)
@@ -306,5 +327,23 @@ describe('.intégrer, .taylor : l’Atelier montre la réponse du registre', () 
 		}
 		expect(answered, 'l’Atelier répond, le registre non').toBe(true);
 		expect(flat(shown.latex)).toBe(flat(asShown(registre.answer ?? '')));
+		expectStepsInDegrees(shown);
+	});
+});
+
+describe('un angle gardé en degrés : les étapes l’écrivent comme la réponse', () => {
+	it.each([
+		['.dériver cos(20°)*x', '\\cos\\left(20{}^{\\circ}\\right)'],
+		['.intégrer cos(20°)*x', '\\cos\\left(20{}^{\\circ}\\right)x^2'],
+		['.intégrer sin(20°) de 0 à 1', '\\sin\\left(20{}^{\\circ}\\right)']
+	])('%s', (typed, lastWritten) => {
+		const shown = runInput({ atelier: new Atelier(), engine: new WebReplEngine() }, typed);
+		if (shown.kind !== 'commande') throw new Error(`attendu une réponse : ${shown.kind}`);
+		const steps = allSteps(shown.steps);
+		expect(steps.length).toBeGreaterThan(0);
+		expectStepsInDegrees(shown);
+		// La dernière étape conclut sur l'angle tapé, comme la réponse
+		const last = shown.steps?.at(-1);
+		expect(flat(last?.expressionLatex)).toContain(lastWritten);
 	});
 });
