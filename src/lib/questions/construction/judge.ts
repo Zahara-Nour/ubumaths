@@ -20,14 +20,20 @@ import {
 	isCompositeFigure,
 	isRuledPolygonCheck,
 	rulerMidpointOf,
+	triangleMeasuresOf,
+	triangleTools,
 	type ConstructionCheck,
 	type DroiteParCheck,
-	type PolygonCheck
+	type FigureMeasureCheck,
+	type PolygonCheck,
+	type TriangleCheck
 } from '#lib/ubumark/types/construction.ts';
 import {
 	isDrawnLine,
 	parseConstructionAnswer,
+	serializeConstructionAnswer,
 	splitMeasuredAnswer,
+	splitMeasuredAnswers,
 	type DrawnLine
 } from './answer';
 import {
@@ -58,7 +64,17 @@ import {
 	judgeDiagonalRectangle
 } from './diagonal-rectangle';
 import { SymmetryAuthorError, assertSymmetry, judgeSymmetry, type FigureShapes } from './symmetry';
-import { TriangleAuthorError, assertTriangle, judgeTriangle } from './triangle';
+import {
+	TriangleAuthorError,
+	assertTriangle,
+	judgeTriangle,
+	missingSidesFeedback
+} from './triangle';
+import {
+	TriangleMeasureAuthorError,
+	assertTriangleMeasures,
+	judgeTriangleMeasures
+} from './triangle-measures';
 import { assertCopy, isCopyCheck, judgeCopy } from './triangle-copy';
 import { AngleAuthorError, assertAngle, judgeAngle } from './angle';
 import { MeasureAuthorError, assertMeasure, judgeMeasure } from './measure';
@@ -207,7 +223,8 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof MeasureAuthorError ||
 		error instanceof SegmentLengthAuthorError ||
 		error instanceof SegmentSumAuthorError ||
-		error instanceof SegmentMeasureAuthorError
+		error instanceof SegmentMeasureAuthorError ||
+		error instanceof TriangleMeasureAuthorError
 	) {
 		return new ConstructionAuthorError(error.message);
 	}
@@ -232,6 +249,18 @@ export function assertConstructionChecks(
 	// Figure composée (outil n° 45) : chaque étape sur sa figure, points construits compris
 	if (source !== undefined && isCompositeFigure(checks)) {
 		assertComposite(checks, source, shapes?.tools ?? []);
+		return;
+	}
+	// Outil n° 97 : un triangle, puis ses mesures (un seul triangle, garanti par le parseur)
+	const triangleMeasures = triangleMeasuresOf({ checks });
+	if (triangleMeasures?.triangle) {
+		const { triangle, measures } = triangleMeasures;
+		try {
+			assertTriangle(triangle, points, shapes);
+			assertTriangleMeasures(triangle, measures, points, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
 		return;
 	}
 	const pointChecks = checks.filter(isPointCheck);
@@ -422,6 +451,19 @@ export function judgeConstruction(
 		} catch (error) {
 			throw asAuthorError(error);
 		}
+	}
+	// Outil n° 97 : un triangle à construire, puis ses mesures
+	const triangleMeasures = triangleMeasuresOf({ checks: allChecks });
+	if (triangleMeasures?.triangle) {
+		return judgeTriangleWithMeasures(
+			triangleMeasures.triangle,
+			triangleMeasures.measures,
+			points,
+			answer,
+			shapes,
+			expected,
+			source
+		);
 	}
 	// Angle à mesurer (lot 6) : seul dans la figure (garanti par le parseur) ; les repères ne
 	// sont pas notés, la mesure tapée l'est
@@ -641,4 +683,49 @@ export function judgeConstruction(
 	}
 	if (unused.length > 0) return { status: 'incorrect', feedback: EXTRA_LINE_FEEDBACK };
 	return { status: 'correct' };
+}
+
+/**
+ * Outil n° 97 : le triangle d'abord, jugé comme seul (ses messages) ; faux, son verdict
+ * (les mesures ne sont pas jugées) ; juste, chaque mesure dans l'ordre, sur le C de
+ * l'élève. Les règles et repères posés pour mesurer ne sont pas notés : ceux d'un outil
+ * que le triangle n'a pas sont retirés avant de juger le triangle.
+ */
+function judgeTriangleWithMeasures(
+	triangle: TriangleCheck,
+	measures: readonly FigureMeasureCheck[],
+	points: ReadonlyMap<string, Position>,
+	answer: string,
+	shapes: FigureShapes | undefined,
+	expected: ExpectedPoints | undefined,
+	source: string | undefined
+): ConstructionVerdict {
+	if (answer.trim() === '') return { status: 'empty' };
+	const split = splitMeasuredAnswers(answer, measures.length);
+	const drawn = split ? parseConstructionAnswer(split.drawn) : null;
+	if (!split || !drawn) return { status: 'incorrect' };
+	const own = triangleTools(triangle, Boolean(shapes?.grid));
+	const kept = drawn.filter(
+		(o) =>
+			!(o.kind === 'regle' && !own.includes('regle')) &&
+			!(o.kind === 'repere' && !own.includes('rapporteur'))
+	);
+	const verdict = judgeConstruction(
+		[triangle],
+		points,
+		serializeConstructionAnswer(kept),
+		shapes,
+		expected,
+		source
+	);
+	if (verdict.status === 'empty') {
+		const [a, b, c] = triangle.points;
+		return { status: 'incorrect', feedback: missingSidesFeedback(a, b, c) };
+	}
+	if (verdict.status !== 'correct') return verdict;
+	try {
+		return judgeTriangleMeasures(triangle, measures, points, shapes, kept, split.measures);
+	} catch (error) {
+		throw asAuthorError(error);
+	}
 }

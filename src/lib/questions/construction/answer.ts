@@ -399,3 +399,44 @@ export function serializeMeasuredAnswer(
 	if (measure === null) return drawn;
 	return drawn === '' ? `mesure(${measure})` : `${drawn}|mesure(${measure})`;
 }
+
+/** Outil n° 97 : une mesure tapée, décimale permise (point), ou vide (`mesure()`) */
+const MEASURES_PART_REGEX = /^mesure\(\s*(\d{1,3}(?:\.\d{1,3})?)?\s*\)$/;
+
+/**
+ * Réponse d'un triangle suivi de mesures (outil n° 97) : les objets tracés, puis une
+ * part `mesure(…)` par case, dans l'ordre des mesures (`mesure()` : case vide) ; rien
+ * de tapé : aucune part. Lit aussi la réponse d'une seule mesure (`mesure(6)`, lot 6
+ * et n° 26). null si la réponse est illisible (une mesure ailleurs qu'à la fin, ou pas
+ * autant de parts que de cases).
+ */
+export function splitMeasuredAnswers(
+	answer: string,
+	count: number
+): { drawn: string; measures: (number | null)[] } | null {
+	const parts = answer.trim() === '' ? [] : answer.split('|').map((part) => part.trim());
+	let first = parts.length;
+	while (first > 0 && MEASURES_PART_REGEX.test(parts[first - 1])) first--;
+	const drawnParts = parts.slice(0, first);
+	if (drawnParts.some((part) => part.startsWith('mesure'))) return null;
+	const typed = parts.slice(first).map((part) => {
+		const value = MEASURES_PART_REGEX.exec(part)?.[1];
+		return value === undefined ? null : Number(value);
+	});
+	if (typed.length !== 0 && typed.length !== count) return null;
+	return {
+		drawn: drawnParts.join('|'),
+		measures: typed.length === 0 ? Array.from({ length: count }, () => null) : typed
+	};
+}
+
+/** Écrire les objets tracés suivis des mesures tapées (outil n° 97) */
+export function serializeMeasuredAnswers(
+	objects: readonly DrawnObject[],
+	measures: readonly (number | null)[]
+): string {
+	const drawn = serializeConstructionAnswer(objects);
+	if (measures.every((m) => m === null)) return drawn;
+	const typed = measures.map((m) => `mesure(${m === null ? '' : m})`);
+	return [...(drawn === '' ? [] : [drawn]), ...typed].join('|');
+}

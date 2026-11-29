@@ -221,6 +221,25 @@ describe('figure à compléter (```figure-a-completer)', () => {
 		expect(masked).not.toMatch(/milieu/);
 	});
 
+	it('triangle puis mesures (outil n° 97) : verifier: ? · mesure MC, rien du triangle', () => {
+		const { full, statement } = sent(
+			`Construis C, puis mesure [MC] et l’angle ACB.\n\n${block('figure-a-completer', 'fenetre: 0 ; 12 ; 0 ; 9', 'verifier: triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC · mesure ACB', '---', 'A = point(3, 4)', 'B = point(9, 4)', 's = segment(A, B)', 'M = milieu(A, B)')}`
+		);
+		const masked = body(statement, 'figure-a-completer');
+		expect(masked).not.toMatch(/triangle|4 cm|5 cm/);
+		expect(masked).toMatch(/^verifier: \? · mesure MC · mesure ACB$/m);
+		const header = readConstructionHeader(masked);
+		expect(header.errors).toEqual([]);
+		expect(header.spec.masked).toBe(true);
+		expect(header.spec.tools).toEqual(['segment', 'compas', 'regle', 'rapporteur']);
+		expect(header.spec.checks.map((c) => c.kind)).toEqual(['mesure_segment', 'mesure']);
+		expect(header.figureSource.split('---')[1]).toBe(
+			readConstructionHeader(body(full.statement, 'figure-a-completer')).figureSource.split(
+				'---'
+			)[1]
+		);
+	});
+
 	it('papier uni : la palette des instruments est écrite (lot 2b)', () => {
 		const { statement } = sent(
 			`Construis le symétrique de A.\n\n${block('figure-a-completer', 'fenetre: 0 ; 10 ; 0 ; 6', "verifier: point A' = symetrie(A, axe=d)", '---', 'P = point(0, 0)', 'Q = point(6, 6)', 'd = droite(P, Q)', 'A = point(1, 4)')}`

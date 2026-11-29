@@ -90,6 +90,7 @@ import {
 	parseEspaceContent
 } from '#lib/ubumark/parser/espace-parser.ts';
 import { readConstructionHeader } from '#lib/ubumark/parser/construction-parser.ts';
+import { measureText, triangleMeasuresOf } from '#lib/ubumark/types/construction.ts';
 import {
 	constructionPositions,
 	constructionShapes,
@@ -463,6 +464,14 @@ function findFiguresACompleter(lines: string[]): FoundBlock[] {
  */
 const MEASURE_CHECK =
 	/^mesure\s+(?:[A-Z]{3}(?:\s*,\s*rapporteur\s+pos[ée])?|[A-Z]{2}(?:\s+en\s+(?:cm|mm))?)$/;
+/**
+ * Triangle puis mesures, masqué (outil n° 97) : `? · mesure MC · mesure ACB` ; le
+ * triangle (comment construire C) est caché, les cases restent
+ */
+function isMaskedTriangleMeasures(value: string): boolean {
+	const [first, ...rest] = value.split('·').map((part) => part.trim());
+	return first === MASKED_VALUE && rest.length > 0 && rest.every((v) => MEASURE_CHECK.test(v));
+}
 /** Définition d'un point nommé : `B = <expression>` */
 const POINT_DEFINITION = /^\s*([A-Za-z][A-Za-z0-9_']*)\s*=\s*(.+)$/;
 /** Une expression qui peut porter la mesure d'un angle (garde de l'énoncé masqué) */
@@ -512,10 +521,19 @@ function maskMeasureFigure(block: FoundBlock): MaskLine {
 function maskFigure(block: FoundBlock): MaskLine {
 	const header = readConstructionHeader(block.body.join('\n'));
 	if (header.spec.masked || header.spec.checks.length === 0) return () => null;
+	// Triangle puis mesures (outil n° 97) : `verifier: ? · mesure MC`, la palette écrite ;
+	// C n'est pas dans la figure, rien d'autre à réécrire
+	const triangleMeasures = triangleMeasuresOf(header.spec);
+	const maskedValue = triangleMeasures
+		? [MASKED_VALUE, ...triangleMeasures.measures.map(measureText)].join(' · ')
+		: MASKED_VALUE;
 	// Angle à mesurer (lot 6) : `verifier: mesure AOB` reste (l'écran en tire la case) ; les
 	// points calculés sont écrits en coordonnées (`B = rotation(A, angle=50, …)` dirait la réponse)
 	// Segment à mesurer (n° 26) : de même, `mesure AB` reste ; `B = milieu(A, C)` dirait la longueur
-	if (header.spec.checks.some((c) => c.kind === 'mesure' || c.kind === 'mesure_segment')) {
+	if (
+		!triangleMeasures &&
+		header.spec.checks.some((c) => c.kind === 'mesure' || c.kind === 'mesure_segment')
+	) {
 		return maskMeasureFigure(block);
 	}
 	const separator = block.body.findIndex((line) => FIGURE_SEPARATOR.test(line.trim()));
@@ -529,8 +547,8 @@ function maskFigure(block: FoundBlock): MaskLine {
 		if (!first) return [];
 		first = false;
 		return toolsWritten
-			? `verifier: ${MASKED_VALUE}`
-			: [`outils: ${tools}`, `verifier: ${MASKED_VALUE}`];
+			? `verifier: ${maskedValue}`
+			: [`outils: ${tools}`, `verifier: ${maskedValue}`];
 	};
 }
 
@@ -832,7 +850,13 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		...leaks('figure-a-completer', findFiguresACompleter(lines), (block) => {
 			const values = valuesOf(block.body, ['verifier']);
 			if (values.every(allMasked)) return true;
-			if (!values.every((v) => allMasked(v) || MEASURE_CHECK.test(v.trim()))) return false;
+			if (
+				!values.every(
+					(v) => allMasked(v) || MEASURE_CHECK.test(v.trim()) || isMaskedTriangleMeasures(v)
+				)
+			) {
+				return false;
+			}
 			const separator = block.body.findIndex((line) => FIGURE_SEPARATOR.test(line.trim()));
 			return block.body.slice(separator + 1).every((line) => !ANGLE_IN_FIGURE.test(line));
 		}),
