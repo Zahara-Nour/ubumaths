@@ -1,0 +1,67 @@
+# Chantier « questions-2de-programmes » — les programmes Python à écrire de la seconde, en modèles de questions
+
+> Suite des chantiers `questions-2de` et `questions-2de-demonstrations` (clos le 2026-11-29, journaux dans
+> `docs/archive/wip/`). Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md) (skill `couvrir-niveau`).
+> Outil : case « programme Python » (bloc ` ```python-a-ecrire `, outil 49, #3318, en prod depuis la v0.118.0) —
+> [ubumark.md](../systeme/ubumark.md) § « Programme Python exécuté ».
+> Bornes : `docs/systeme/programmes/bornes/lycee/2de.json` ; BO : `src/lib/server/programmes/transcriptions/2.md`.
+
+## Reprendre ici
+
+_Mis à jour le 2026-11-29, ouverture du chantier (session `questions-2de-demonstrations`)._
+
+- **État** : chantier ouvert, rien de codé. Aucun worktree ni branche.
+- **Prochaine action** : créer le worktree (`git worktree add -b feat/questions-2de-programmes
+../ubumaths-wt-questions-2de-programmes origin/main`), relire le § 1, vérifier la case sur un exemple dans
+  l'aperçu admin, puis **poser la phase 0 du § 2 à David** (mots simples + un exemple par question) et attendre
+  sa réponse avant tout fichier de modèle.
+- **En attente de David** : la phase 0 (§ 2), pas encore posée.
+- **Pièges en cours** : la case compare la fonction de l'élève à la solution sur les mêmes essais → une fonction
+  aléatoire (230, 234, 392) ne peut pas être jugée telle quelle ; aucun Python côté serveur (solution jamais
+  exécutée au tirage : l'essayer dans l'aperçu) ; écritures en prod → David avec `!`.
+- **Worktree / branche** : aucun pour l'instant (voir « Prochaine action »).
+
+## 1. Point de départ (relevé prod MCP, 2026-11-29)
+
+En octobre (`questions-2de`, Q3), David avait tranché : « lire un programme » en questions, « écrire » aux
+exercices Python. Mais **aucun exercice Python ne couvre ces points** : 36 exercices en prod (`python_exercises`,
+presque tous des seuils de suites de terminale), et la table n'a aucun lien vers les points du programme. Depuis
+#3318, la case « programme Python » permet des modèles de questions : David a choisi le 2026-11-29 des
+**modèles de questions** (pas des exercices Python), dans ce chantier à part, lancé dans une nouvelle session.
+
+| Point | Libellé (BO)                                                                 | Nœud du point (prod)                                 | Modèles publiés sur le nœud |
+| ----- | ---------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------- |
+| 414   | Concevoir et écrire une séquence d'instructions                              | **notion** Algorithmique › Variables et instructions | 14                          |
+| 225   | Écrire une formule permettant un calcul combinant des variables              | Variables et instructions › variables et affectation | 9                           |
+| 226   | Programmer, dans des cas simples, une boucle bornée                          | Boucles › boucle bornée                              | 3                           |
+| 227   | Programmer, dans des cas simples, une boucle non bornée                      | Boucles › boucle non bornée                          | 4                           |
+| 231   | Écrire des fonctions simples                                                 | **notion** Algorithmique › Fonctions Python          | 0                           |
+| 230   | Fonction renvoyant un nombre aléatoire ; série statistique par répétition    | Échantillonnage › simulation                         | 6                           |
+| 234   | Fonctions renvoyant le résultat d'une expérience aléatoire, d'une répétition | Échantillonnage › simulation                         | 6                           |
+| 392   | Observer par simulation (Python ou tableur) la loi des grands nombres        | Échantillonnage › simulation                         | 6                           |
+
+Bornes (`2de.json`) : 226, 227 « dans des cas simples » ; 231 « fonctions simples » ; 392 « simulation sur Python
+ou tableur » ; les autres héritent des bornes générales. 392 est un savoir-faire de probabilités, les 7 autres
+des points d'algorithmique ; il est listé ici parce qu'il passe aussi par une simulation Python.
+
+Voisins déjà publiés (à ne pas refaire) : les 13 points « lire un programme » (`questions-2de`, A de son § 3.2),
+224 et 415 « compléter une ligne » (affectation, condition), les 10 exemples d'algorithmes
+(`questions-2de-demonstrations`, lots 4-6). Modèles de terminale avec la case : TSA1-35, TSPE-392, 393 (sessions
+« questions »).
+
+## 2. Phase 0 — questions à poser à David (pas encore posées)
+
+- **Q1 — Périmètre.** Les 7 points d'algorithmique (414, 225, 226, 227, 231, 230, 234), et 392 en plus ?
+- **Q2 — Forme.** Un modèle par point, 2-3 variations : énoncé en mots (« Écris une fonction `prix_ttc(ht)` qui
+  renvoie le prix avec 20 % de TVA »), départ fourni ou éditeur vide, valeurs tirées, `exiger: boucle` pour 226 et
+  227 ? Exemple à montrer pour chaque forme.
+- **Q3 — L'aléatoire (230, 234, 392).** La case compare les résultats de l'élève et de la solution : avec
+  `random`, ils diffèrent. Pistes à présenter avec un exemple : fixer la graine (`random.seed`) dans les essais ;
+  ne juger que des propriétés (valeur dans les bornes, fréquence proche) — demanderait un outil neuf ; ou faire
+  écrire la partie déterministe (compter les succès d'une liste donnée) ; ou laisser ces points sans modèle.
+- **Q4 — Rangement.** Sur la sous-notion du point ; 414 et 231 (points sur une notion) : sur une sous-notion
+  existante de leur notion (231 : la notion Fonctions Python n'a aucun modèle, à regarder) ; aucun nœud neuf ?
+- **Q5 — Accès** : « qui pourra lire quoi, qu'il ne pouvait pas lire avant ? » (brouillons, migration de nœud et
+  de tags seulement ; à la publication, les élèves de seconde voient les modèles).
+- **Q6 — Évaluation.** La case n'entre jamais en évaluation notée ni en combat (verdict du navigateur) : ces
+  modèles restent en entraînement et en séries. À dire à David, pas à trancher.

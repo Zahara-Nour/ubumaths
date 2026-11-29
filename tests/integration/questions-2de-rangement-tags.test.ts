@@ -5,13 +5,13 @@
  * Migration `20261027192100_questions_2de_rangement_tags` : 6 modèles de 1re spé tagués d'un point
  * de seconde passent en [2, 1_SPE] (tag gardé) ; a26e6e50, 68db64b0, f96d3e43 partent en terminale
  * spé (tag de seconde → TSPE-306 / TSPE-599, nœud de leur point) ; 4cc21ccd et c7cdca01 perdent
- * 2-328. Décisions de David du 2026-10-27 (journal docs/wip/questions-2de-progress.md §§ 5-6).
+ * 2-328. Décisions de David du 2026-10-27 (journal docs/archive/wip/questions-2de-progress.md §§ 5-6).
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, à leur nœud, à leurs niveaux, à leur statut et avec
  * leurs tags d'avant — puis rejoue la migration **depuis son fichier**, dans une transaction
  * annulée à la fin. Les triggers de garde des tags restent actifs : chaque tag posé a passé la
- * règle du nœud. Le lot (fixture) est écrit par docs/wip/questions-2de/lot-rangement-2de.py, avec
+ * règle du nœud. Le lot (fixture) est écrit par docs/archive/wip/questions-2de/lot-rangement-2de.py, avec
  * la migration, depuis le relevé de la prod du 2026-10-27.
  *
  * @vitest-environment node

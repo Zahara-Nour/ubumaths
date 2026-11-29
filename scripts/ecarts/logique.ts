@@ -92,8 +92,18 @@ export function isVitestReport(value: unknown): value is VitestReport {
 }
 
 /**
+ * Un écart dont le code est corrigé mais qui attend un geste de David (secret, réglage
+ * chez un fournisseur) : le défaut dure en prod tant que le geste manque, donc une
+ * preuve verte ne le ferme pas. La session qui constate le geste le barre à la main.
+ */
+export function waitsForDavid(entry: Pick<Entry, 'state'>): boolean {
+	return /^en attente de David\b/i.test(entry.state);
+}
+
+/**
  * Les identifiants à barrer dans le registre RELU juste avant d'écrire : ceux dont la
- * preuve est verte, encore ouverts, et dont la preuve n'a pas changé pendant le rejeu.
+ * preuve est verte, encore ouverts, pas en attente de David, et dont la preuve n'a pas
+ * changé pendant le rejeu.
  */
 export function idsToStrike(results: ReplayResult[], fresh: Registry): string[] {
 	return results
@@ -103,6 +113,7 @@ export function idsToStrike(results: ReplayResult[], fresh: Registry): string[] 
 			return (
 				now !== undefined &&
 				!now.closed &&
+				!waitsForDavid(now) &&
 				JSON.stringify(now.proof) === JSON.stringify(r.entry.proof)
 			);
 		})
@@ -396,9 +407,14 @@ export function formatReport(results: ReplayResult[]): string {
 	for (const [title, outcome] of sections) {
 		const group = results.filter((r) => r.outcome === outcome);
 		if (group.length === 0) continue;
-		const lines = group.map(
-			(r) => `  ${formatEntry(r.entry)}${r.detail ? `\n      → ${r.detail}` : ''}`
-		);
+		const lines = group.map((r) => {
+			const detail =
+				r.detail ??
+				(r.outcome === 'green' && waitsForDavid(r.entry)
+					? 'en attente de David : pas barré'
+					: undefined);
+			return `  ${formatEntry(r.entry)}${detail ? `\n      → ${detail}` : ''}`;
+		});
 		blocks.push(`${title} (${group.length})\n${lines.join('\n')}`);
 	}
 	return blocks.join('\n\n');

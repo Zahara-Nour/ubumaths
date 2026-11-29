@@ -98,7 +98,7 @@ const DERIVATION: readonly string[] = [
 	'74d77343-34b9-4259-94c2-c9e2c473b052' // Apprivoiser › calculer une dérivée 2 — attendu sans variable x, variations k√x, kxⁿ, kx + b
 ];
 
-/** Seconde : `\textcolor` écrit hors `$…$` s'affichait en LaTeX brut (docs/wip/questions-2de-progress.md,
+/** Seconde : `\textcolor` écrit hors `$…$` s'affichait en LaTeX brut (docs/archive/wip/questions-2de-progress.md,
  *  § 56, § 59) ; seules les variations changent, régénérées par les générateurs du lot */
 const TEXTCOLOR_2DE: readonly string[] = [
 	'7ca1d2da-5519-4968-b903-5003ed4b1502', // classes-c › Lire un histogramme
@@ -176,7 +176,7 @@ const TEXTCOLOR_HORS_2DE: readonly string[] = [
 ];
 
 /** Seconde, 2-316 et 2-445 : la droite se trace au geste ` ```courbe tracer: ` au lieu d'un choix
- *  entre 4 figures (docs/wip/questions-2de-progress.md, § 61, § 64) ; variations, description, specs */
+ *  entre 4 figures (docs/archive/wip/questions-2de-progress.md, § 61, § 64) ; variations, description, specs */
 const TRACER_DROITES_2DE: readonly string[] = [
 	'8d4bd94d-73f7-4589-8b3f-67c84edcf778', // droites-b › Tracer une droite donnée par son équation réduite
 	'2cfae58d-7fdb-45f7-8ea1-777a4a307b5a' // droites-b › Tracer une droite donnée par une équation cartésienne

@@ -85,7 +85,11 @@
 							"message": "Tu as multiplié le facteur par le nombre de facteurs : ce n'est pas une puissance.",
 							"label": "(−a) × n"
 						}
-					]
+					],
+					"requiredForm": {
+						"pattern": "(-{{a}})^n:integer",
+						"message": "C'est égal, mais on demande une puissance de $(-{{a}})$ : chaque facteur vaut $-{{a}}$."
+					}
 				}
 			],
 			"correction": {
@@ -128,7 +132,11 @@
 							"message": "Tu as compté les signes × au lieu de compter les facteurs.",
 							"label": "Exposant = nombre de signes ×"
 						}
-					]
+					],
+					"requiredForm": {
+						"pattern": "{{a}}^n:integer & lt(0)",
+						"message": "C'est égal, mais on demande une puissance de ${{a}}$ avec un exposant négatif : $\\dfrac{1}{a^n}=a^{-n}$."
+					}
 				}
 			],
 			"correction": {
@@ -330,6 +338,84 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as compté les signes × au lieu de compter les facteurs."
+			}
+		},
+		{
+			"description": "Forme : 4² pour une puissance de (−2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "4"
+			},
+			"answers": ["4^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Forme : (−4)² pour une puissance de (−2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "4"
+			},
+			"answers": ["(-4)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Forme : 16 calculé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Forme : 1/5³ pour 5⁻³",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["\\frac{1}{5^3}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Forme : 0,008 calculé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"n": "3"
+			},
+			"answers": ["0,008"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Forme : 2⁻⁴ pour une puissance de 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"n": "2"
+			},
+			"answers": ["2^{-4}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
 			}
 		}
 	]

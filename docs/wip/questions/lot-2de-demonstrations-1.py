@@ -2,7 +2,7 @@
 seconde dans scripts/questions/2de-demonstrations-1/.
 
 Phase 0 validée par David le 2026-11-06 (« je valide », D1 du journal
-« docs/wip/questions-2de-demonstrations-progress.md », § 2), un point par modèle :
+« docs/archive/wip/questions-2de-demonstrations-progress.md », § 2), un point par modèle :
 
 | # | Point | Titre                                              | Sous-notion du point (prod), niveau              |
 | 1 | 2-239 | Démontrer que la somme de deux multiples de a…     | Divisibilité › multiples et diviseurs, 11         |

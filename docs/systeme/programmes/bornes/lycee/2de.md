@@ -50,6 +50,39 @@ l2-1 à l2-10 tranchées par David le 2026-10-22, chaque fois la recommandation.
 - **l2-9** — Croisement de variables : « données réelles » est-il une borne ? → **methode** : Pas une borne : une consigne de mise en œuvre ; les effectifs tirés au hasard sont admis
 - **l2-10** — « Construire un arbre pondéré ou un tableau » : quel tableau ? → **libelle** : Le libellé : tableau croisé d'effectifs seulement ; le tableau de probabilités n'a pas de point en 2de
 
+## Couverture en modèles de questions (prod, 2026-11-29)
+
+Chantier `questions-2de` (démarche [couvrir-un-niveau.md](../../../../pratiques/couvrir-un-niveau.md)), lots 1 à 12
+publiés jusqu'au 2026-11-06, puis du 2026-11-06 au 2026-11-29 `questions-2de-demonstrations` pour les points P
+(démonstrations, exemples d'algorithmes, approfondissements) ; journaux et scripts de lot dans `docs/archive/wip/`
+(`questions-2de-progress.md`, `questions-2de-demonstrations-progress.md`, dossier `questions-2de/`) et
+`docs/wip/questions/lot-2de-*.py`.
+
+- **348 modèles publiés** de niveau `2` ; **278 points sur 293** ont au moins un modèle publié (relevé MCP du
+  2026-11-29). Les 2 brouillons `2` restants viennent d'autres chantiers (`associer`, `automatismes-1spe`).
+- **Points P couverts par `questions-2de-demonstrations`** (36, un modèle par point, tagué sur son point, ADR 0020,
+  rangé sur une sous-notion existante, aucun nœud neuf) :
+  - **12 démonstrations** (239, 240, 255, 256, 282, 304, 438, 320, 357-360) : démonstration à trous (étape clé en
+    case, ou justification en case choix à 4 propositions), plus une variation « étapes à ranger » (bloc
+    ` ```ranger ` avec `signe: aucun`).
+  - **10 exemples d'algorithmes** (241, 242, 257, 283, 321, 322, 361, 362, 387, 388) : Python seulement ; faire
+    tourner un programme (jamais un programme aléatoire), compléter une ligne (case choix), interpréter la valeur
+    renvoyée. Ce sont des exemples d'algorithmes au BO, pas des approfondissements (`remarque` corrigée dans
+    `2de.json` le 2026-11-08).
+  - **14 approfondissements** (258, 259, 284-286, 305-310, 323, 324, 363) : preuves (286, 306, 307, 309, 310, en
+    partie 308) traitées comme les démonstrations, les autres en exercices d'application à valeurs tirées. Deux
+    modèles de 1re spé réemployés, sans modèle neuf : `d4db2207` (médianes, 2-309) et `64f54fc1` (équidistance,
+    2-323), `grades = ['1_SPE', '2']`. 2-307 et 2-310 déplacés sous Figures planes (triangles ; médiatrice et
+    bissectrice) ; 307 par la preuve vectorielle (hauteurs d'un triangle = médiatrices du triangle des milieux).
+- **15 points sans modèle** :
+  - **Points-compétences** (4) — 353, 493, 494, 495 : hors questions. 216 et 217 (disjonction des cas,
+    absurde) sont couverts depuis par `questions-1spe-raisonnements` (`grades = ['2', '1_SPE']`).
+  - **Programmes à écrire** (8) — 414, 225, 226, 227, 231, 230, 234 et 392 (observer une simulation) : tranchés
+    en octobre « aux exercices Python », mais aucun exercice Python ne les couvre ; depuis la case « programme
+    Python » (#3318), chantier `questions-2de-programmes` ouvert le 2026-11-29 pour en faire des modèles de
+    questions (journal `docs/wip/questions-2de-programmes-progress.md`).
+  - **Hors appli** (3) — 452, 454, 351 (« à l'aide d'un outil numérique »).
+
 ## Seconde (292 points, 213 avec une borne propre)
 
 ### Bornes générales (héritées par tous les points du niveau)

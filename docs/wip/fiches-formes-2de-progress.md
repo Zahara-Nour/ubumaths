@@ -1,23 +1,25 @@
 ---
 title: Fiches de la revue de Seconde qui attendaient un outil (formes et messages)
 date: 2026-11-28
-status: préparé, pas commencé
+status: lot appliqué, PR ouverte
 ---
 
 # Fiches `fiches-formes-2de` : les fiches qui attendaient un outil
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-28, à l'ouverture (rien de fait)._
+_Mis à jour le 2026-11-29, lot appliqué, PR ouverte._
 
-- **État** : chantier préparé. Les 6 fiches sont validées par David (passe 2, 2026-11-28) et leurs
-  outils sont livrés (n° 75 #3329, n° 76 #3337, n° 79 #3331).
-- **Prochaine action** : phase 0 courte (§ « Points à trancher »), puis un seul lot : JSON des 6
-  modèles, specs, migration de contenu, relecture dans `/dev/modeles`.
-- **En attente de David** : les réponses de la phase 0.
-- **Pièges en cours** : modèles publiés en prod → migration de contenu, les specs déjà en prod
-  restent vertes ; une erreur prévue de même valeur ne se lit que si l'élève l'écrit telle quelle.
-- **Worktree / branche** : aucun. À créer : `ubumaths-wt-fiches-formes-2de`, `feat/fiches-formes-2de`.
+- **État** : phase 0 tranchée (« je te suis », 2026-11-29). Lot appliqué sur la branche : 6 modèles,
+  3 migrations de contenu (`…071351` a, `…071355` c1, `…071936` b), vérif `fiches-formes-2de.spec.ts`
+  (9 vertes, captures vues). PR ouverte, merge à CI verte.
+- **Prochaine action** : après le merge, `db:migrate` **par David** (écriture en prod), puis
+  `migration-contenu.ts` sur les 3 dossiers (attendu : « inchangé ») ; série de relecture des 6
+  modèles (`scripts/series/`, David la publie), relecture dans `/dev/modeles`.
+- **En attente de David** : `db:migrate` après le merge, puis la relecture.
+- **Pièges en cours** : motif d'écriture scientifique : `m:number & gte(1)…`, sans `:number` il
+  refuse tout ; gras autour d'une formule dans un message (`**… $1$**`) affiché tel quel.
+- **Worktree / branche** : `ubumaths-wt-fiches-formes-2de`, `feat/fiches-formes-2de`.
 
 ## Origine
 
@@ -68,3 +70,40 @@ Rien à refaire sur les erreurs prévues de b-04 et b-10 : celles de même valeu
 Chantier ouvert à la demande de David (« On va clôturer, prépare le chantier pour les fiches de
 reprendre »), à la clôture du lot `formes-messages`. Relevé : statut et variations des 6 JSON lus
 sur `main` ; contenu des fiches tiré de la page à cocher.
+
+### 2026-11-29 — phase 0 et lot
+
+**Essai avant les questions** (sonde du statut et du message lu par l'élève) :
+
+- c1-03 : la case passe à un motif sans rien casser (16 specs d'origine vertes), à condition de
+  fixer la base du tirage dans le motif (`(-{{a}})^n:integer`, `{{a}}^n:integer & lt(0)`) :
+  sinon `(−4)²` passe pour une puissance de (−2), `2⁻⁴` pour une puissance de 4.
+- c1-07 : le motif de la fiche (`m & gte(1) & lt(10) * 10^n:integer`) refuse aussi `5,2 × 10⁻⁴` ;
+  il faut `m:number`. Avec lui, 23 specs vertes.
+- b-12 : `primeFactorsPowers` met `2 × 2 × 3 × 7` à ½ point (2 specs de prod changent) ; le réglage
+  « produits » rallumé ne change aucune spec.
+- a-05 : `|x − 5|`, `|5 − x|`, `|−x + 5|` justes ; `|x + 5|`, `x − 5`, `−|x − 5|` faux.
+
+**Phase 0 tranchée** (David : « je te suis », mes recommandations) :
+
+1. c1-03, `3²` pour (−3)² : l'erreur prévue « Tu as perdu le signe » garde la main (elle passe
+   avant le message de forme) ; le message de la fiche se lit sur `9`, `4²`, `(−4)²`.
+2. c1-03 v2 : message « C'est égal, mais on demande une puissance de 5 avec un exposant négatif :
+   1/aⁿ = a⁻ⁿ. »
+3. b-12 : `primeFactorsPowers` (½ point et message de regroupement), les 2 specs de prod suivent.
+4. b-12 : réglage « produits » rallumé (`options` gardé, `constraints` vide : retirer le champ
+   effacerait la prod, la migration le refuse).
+
+**Lot** (script de scratchpad, pas de fichier de lot) :
+
+- Messages des fiches écrits pour un tirage précis (`2 + 7/5`) : chacun devient **une erreur prévue
+  de même valeur** au texte de la fiche (`{{eval:q-1}} + (r+d)/d`, `b × (q−1) + (r+b)`) plus **un
+  message de forme général** pour les autres écritures (`17/5`, `3,4`, `157`, `12 × 14 − 11`).
+- a-05 v6 (nouvelle) : distance entre x et ±c, trois erreurs prévues (signe, valeur absolue
+  oubliée, `|x| − c`).
+- Gras retiré des messages de forme : `**plus petite que $1$**` s'affichait avec ses étoiles
+  (vu à l'écran). Migration b régénérée (`…071936`) ; base locale remise par le bloc de retour de
+  l'ancienne (`…071406`, jamais poussée) puis `db:a-jour`.
+- `question:specs` verts (6 modèles) ; `migrations-contenu-publie` vert ; `check:incremental` 0.
+- Vu à l'écran (base locale, aperçu admin) : 9 cas de `e2e/verifs/fiches-formes-2de.spec.ts`, en
+  clair et en sombre (virgule décimale du message de c1-07, parenthèses de (−3), ½ point de b-12).

@@ -286,6 +286,48 @@
 				]
 			},
 			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$. Écris l'expression sous cette forme."
+		},
+		{
+			"statement": "Écris, avec une valeur absolue, la distance entre $x$ et ${{if:s==0|{{c}}|-{{c}}}}$.\n\n$d=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\lvert x{{if:s==0|-|+}}{{c}}\\rvert",
+					"expectedErrors": [
+						{
+							"answer": "\\lvert x{{if:s==0|+|-}}{{c}}\\rvert",
+							"message": "Attention au signe : la distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$, on soustrait le nombre.",
+							"label": "Signe du nombre inversé"
+						},
+						{
+							"answer": "x{{if:s==0|-|+}}{{c}}",
+							"message": "Une distance n'est jamais négative : il faut la valeur absolue, $\\lvert x{{if:s==0|-|+}}{{c}}\\rvert$.",
+							"label": "Valeur absolue oubliée"
+						},
+						{
+							"answer": "\\lvert x\\rvert{{if:s==0|-|+}}{{c}}",
+							"message": "La valeur absolue porte sur toute la différence : $\\lvert x{{if:s==0|-|+}}{{c}}\\rvert$, pas $\\lvert x\\rvert{{if:s==0|-|+}}{{c}}$.",
+							"label": "Valeur absolue sur x seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance entre deux nombres $a$ et $b$ est $\\lvert a-b\\rvert$ (ou $\\lvert b-a\\rvert$, c'est la même).",
+					"{{if:s==0|La distance entre $x$ et ${{c}}$ est $\\textcolor{{{color:primary.0}}}{\\lvert x-{{c}}\\rvert}$.|La distance entre $x$ et $-{{c}}$ est $\\lvert x-(-{{c}})\\rvert=\\textcolor{{{color:primary.0}}}{\\lvert x+{{c}}\\rvert}$.}}"
+				]
+			},
+			"hint": "La distance entre deux nombres $a$ et $b$ s'écrit $\\lvert a-b\\rvert$."
 		}
 	],
 	"testSpecs": [
@@ -634,6 +676,105 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Attention au signe : $\\lvert x-a\\rvert$ est la distance entre $x$ et $a$. Écris l'expression sous la forme $x - a$."
+			}
+		},
+		{
+			"description": "Distance entre x et 5 : |x − 5|",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"s": "0"
+			},
+			"answers": ["\\lvert x-5\\rvert"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance entre x et 5 : |5 − x| (à l’envers, juste)",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"s": "0"
+			},
+			"answers": ["\\lvert5-x\\rvert"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance entre x et −3 : |x + 3|",
+			"variationIndex": 6,
+			"variables": {
+				"c": "3",
+				"s": "1"
+			},
+			"answers": ["\\lvert x+3\\rvert"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance entre x et −3 : |−3 − x| (à l’envers, juste)",
+			"variationIndex": 6,
+			"variables": {
+				"c": "3",
+				"s": "1"
+			},
+			"answers": ["\\lvert-3-x\\rvert"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : |x − 3| pour la distance à −3",
+			"variationIndex": 6,
+			"variables": {
+				"c": "3",
+				"s": "1"
+			},
+			"answers": ["\\lvert x-3\\rvert"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : la distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$, on soustrait le nombre."
+			}
+		},
+		{
+			"description": "Erreur : x − 5 sans valeur absolue",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"s": "0"
+			},
+			"answers": ["x-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une distance n'est jamais négative : il faut la valeur absolue, $\\lvert x-5\\rvert$."
+			}
+		},
+		{
+			"description": "Erreur : |x| − 5",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"s": "0"
+			},
+			"answers": ["\\lvert x\\rvert-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur absolue porte sur toute la différence : $\\lvert x-5\\rvert$, pas $\\lvert x\\rvert-5$."
+			}
+		},
+		{
+			"description": "Erreur : −|x − 5|",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"s": "0"
+			},
+			"answers": ["-\\lvert x-5\\rvert"],
+			"expected": {
+				"status": "incorrect"
 			}
 		}
 	]
