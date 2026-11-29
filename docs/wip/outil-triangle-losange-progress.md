@@ -8,13 +8,13 @@ status: outil 96 livré (#3429) ; outil 106 ensuite
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR du message « compas piqué en A » ouverte (branche `fix/outil-triangle-losange-compas`)._
+_Mis à jour le 2026-11-30, après #3436._
 
-- **État** : outil 96 livré (#3429). Message « Ton compas est piqué en A : c'est [BC] qui mesure 5 cm, pique-le en B. » en PR (§ 1 bis). Outil 106 (losange à construire, `verifier: losange A ; B ; C ; D`) pas commencé.
-- **Prochaine action** : PR du message mergée → vérifier que le 106 manque encore (`ruled-polygon.ts` : `carre` et `rectangle` seulement), écrire sa phase 0 (§ 2) et `pnpm prevenir question`.
+- **État** : outil 96 livré (#3429) ; message « Ton compas est piqué en A : c'est [BC] qui mesure 5 cm, pique-le en B. » livré (#3436, § 1 bis). Outil 106 (losange à construire, `verifier: losange A ; B ; C ; D`) pas commencé.
+- **Prochaine action** : vérifier que le 106 manque encore (`ruled-polygon.ts` : `carre` et `rectangle` seulement), écrire sa phase 0 (§ 2) et `pnpm prevenir question`.
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR. Pour le 106 : worktree neuf sur `feat/outil-triangle-losange-106`.
-- **Worktree / branche** : `ubumaths-wt-outil-triangle-losange` · `fix/outil-triangle-losange-compas` (retiré par `pr:merger` au merge).
+- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR.
+- **Worktree / branche** : à créer, `ubumaths-wt-outil-triangle-losange` sur `feat/outil-triangle-losange-106`.
 
 ## 1. Outil 96 — triangle rectangle dont l'hypoténuse est donnée (phase 0)
 
