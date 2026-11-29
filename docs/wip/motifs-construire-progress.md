@@ -8,13 +8,13 @@ status: ouvert, lot écrit
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit, PR des fichiers._
+_Mis à jour le 2026-11-29, après #3391._
 
-- **État** : phase 0 validée (« je te suis »). Lot écrit (`docs/wip/questions/motifs-construire.py` → `scripts/questions/motifs-construire/`, 3 modèles, 13 variations, 91 specs), simulation verte, joué en base locale.
-- **Prochaine action** : PR des fichiers mergée → David lance `create-questions --dir scripts/questions/motifs-construire --publier` (brouillons en prod ; bloc ` ```motif ` déjà en prod) → commiter les id → migration nœud + tag (`migration-rangement.ts`) → relecture `/dev/modeles?titre=construire%20l'étape`.
-- **En attente de David** : rien avant le merge de la PR des fichiers.
+- **État** : #3391 mergée (3 modèles, 13 variations, fichiers dans `scripts/questions/motifs-construire/` ; test de la garde de complexité : case motif exclue, jugée avant la garde). Rien en prod.
+- **Prochaine action** : quand David a créé les brouillons, commiter les `id` écrits en tête des fichiers (commit direct sur `main`, JSON seuls → branche si hors docs), puis migration nœud + tag (`pnpm tsx scripts/questions/migration-rangement.ts --dir scripts/questions/motifs-construire`, worktree neuf, `security-auditor`), puis relecture dans `/dev/modeles?titre=construire%20l'étape`.
+- **En attente de David** : `! pnpm tsx scripts/create-questions.ts --dir scripts/questions/motifs-construire --publier` depuis le dépôt principal (brouillons en prod ; bloc ` ```motif ` déjà en prod).
 - **Pièges en cours** : la règle de lot (gros lot, tout d'un coup, cf. mémoire « gros lots de modèles ») ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
-- **Worktree / branche** : `../ubumaths-wt-motifs-construire`, `feat/motifs-construire`.
+- **Worktree / branche** : aucun (retiré par `pr:merger`) ; le prochain pour la migration.
 
 ## Contexte
 
