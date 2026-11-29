@@ -1,18 +1,18 @@
 ---
 title: Écarts — lot mathast-second-degre
 date: 2026-11-29
-status: en cours
+status: clos le 2026-11-29 (#3417)
 ---
 
 # Écarts — lot `mathast-second-degre`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture du lot._
+_Mis à jour le 2026-11-29, après #3417._
 
-- **État** : 8 écarts corrigés (commit 99f6966a3d), preuves vertes ; revue `code-reviewer` Opus faite (aucun bloquant), PR à ouvrir.
+- **État** : lot clos, 8 écarts corrigés (#3417), lignes barrées au registre.
 - **Écarts (8)** : V40, V93, V94, V95, V96, L70, L71, L120.
-- **Prochaine action** : traiter la revue, PR, merge ; puis barrer les lignes au registre et clore le lot.
+- **Prochaine action** : aucune ; points laissés par la revue en bas de l'historique.
 - **En attente de David** : rien pour l'instant.
 - **Pièges en cours** : sondes par le chemin de l'Atelier (`runInput`), jamais `pnpm math` ; un seul lot mathAST à la fois.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-second-degre` · `fix/ecarts-mathast-second-degre`.
@@ -35,3 +35,4 @@ _Mis à jour le 2026-11-29, à l'ouverture du lot._
   - lettres grecques : `x²+α=0` → √(−4α)/2, `x²−αβ=0` → « 4αβ ⩾ 0 » (justes, mal écrits) ;
   - `ax²+a=0` par l'API : `no-real-solution` sans condition (a = 0 : tout x) ; l'Atelier refuse en amont ;
   - `|1/x|=2`, `|x/(x+1)|=x` : débordement de pile dans `solve` (même sur main).
+- 2026-11-29 : #3417 mergée ; lot clos, journal archivé.
