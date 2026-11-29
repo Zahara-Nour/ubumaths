@@ -2,13 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 validée._
+_Mis à jour le 2026-11-29, PR de référentiel ouverte._
 
-- **État** : phase 0 **validée en bloc** par David (« je valide », 2026-11-29) : toutes mes recommandations, Q1 = oui, N1, N2 et F1 à F4 = oui, R = rien. Verdicts recopiés dans la page (collection `verdicts`). Rien n'est encore écrit.
-- **Prochaine action** : PR de référentiel d'abord (Q1). Elle ajoute 4 points de Seconde « Automatismes > Probabilités » (entre 0 et 1, contraire, somme des issues, Card(A)/Card(Ω)) et une section de bornes dans `bornes/lycee/2de.md`. Question d'accès de sa migration : personne ne lit rien de neuf. Voir comment les points 2-401/2-489 ont été créés (`git log -S "2-489" -- supabase/migrations`). Ensuite le gros lot : N1, N2 neufs (`docs/wip/questions/idees-2de-probabilites-neufs.py`) ; F1 à F4 = variations de cd2ffd9b, e73b947f, 247fddd1, **à réserver dans le tableau d'abord**.
-- **En attente de David** : rien avant la PR de référentiel.
-- **Pièges en cours** : 2-392 (simulation Python, loi des grands nombres), 2-230 et 2-234 réservés par `questions-2de-programmes` : aucun modèle ici. Somme de chemins hors programme en 2de (l2-4). N2 v4 (réponse en n) : vérifier que l'équivalence de deux fractions rationnelles en n est jugée juste.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites`, `docs/idees-2de-probabilites` (à jour sur `origin/main` le 2026-11-29). Une PR = un worktree : la PR de référentiel peut prendre celui-ci, le lot un nouveau.
+- **État** : phase 0 validée en bloc (2026-11-29). PR de référentiel (Q1) sur la branche `docs/idees-2de-probabilites` : migration `20261129104855_idees_2de_probabilites_points_automatismes` (points **2-497 à 2-500**, « Automatismes > Probabilités », rangs 57 à 60), bornes dans `bornes/lycee/2de.{md,json}`, fixture du seed de 2de (299 points). Rouge prouvé sans la migration.
+- **Prochaine action** : CI verte → merge → `db:migrate` (4 conditions : accès tranché, rouge prouvé, `security-auditor`, rollback écrit) → gros lot dans un worktree neuf : N1 (rangé sur 2-499), N2 neufs (`docs/wip/questions/idees-2de-probabilites-neufs.py`) ; F1 à F4 = variations de cd2ffd9b, e73b947f, 247fddd1, **à réserver dans le tableau d'abord** ; F2 à F4 prennent aussi un point de 2de (2-500 pour F2/F3, 2-498 pour F4).
+- **En attente de David** : rien.
+- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes` : aucun modèle ici. Somme de chemins hors programme en 2de (l2-4). N2 v4 (réponse en n) : vérifier que l'équivalence de deux fractions rationnelles en n est jugée juste. Une migration de données plus récente qui touche les points de 2de doit s'inscrire en tête de `LATER` (`tests/helpers/database/later-migrations.ts`).
+- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites`, `docs/idees-2de-probabilites` (porte du code malgré son nom). Une PR = un worktree : le lot en prendra un neuf.
+
+## PR de référentiel (2026-11-29)
+
+- Points : 2-497 « entre 0 et 1 » (connaissance, probabilité simple), 2-498 contraire (probabilité simple, comme 4-079), 2-499 somme des issues (événements), 2-500 Card(A)/Card(Ω) (équiprobabilité) ; nœuds sous « Probabilités > Expériences aléatoires ». Références d'automatismes : 2, 1_SPE, 1_GEN, 1_TECHNO (C16 : la 1re reprend la liste de 2de), T_SPE, T_COMP (A1 : elles reprennent celle de 1re spé) ; pas T_TECHNO (T4). Les seeds de 1re et de Tle le vérifient (CI rouge au premier passage : la suite complète locale datait d'avant).
+- Source BO : p.6 (pas p.5 comme écrit en phase 0).
+- Revues : `code-reviewer` (page du BO corrigée), `security-auditor` sans finding bloquant ; son point moyen (rollback qui effacerait en CASCADE des drapeaux anti-fraude ou détacherait une bête) → garde en tête du rollback, testée table par table.
+- `passe-points-lycee.test.ts` défait les migrations postérieures par `LATER` : la nouvelle y est inscrite.
 
 ## Phase 0 (2026-11-29)
 
