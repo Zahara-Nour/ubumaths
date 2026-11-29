@@ -1,0 +1,1167 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "2-494"
+	},
+	"title": "Quatrième sommet d'un parallélogramme",
+	"description": "Calculer les coordonnées du quatrième sommet d'un parallélogramme par l'égalité de deux vecteurs (ou le milieu commun des diagonales) : entiers, décimaux, parallélogramme ABDC, chasse au trésor ; pièges : égalité de vecteurs à l'envers, mauvais sommet opposé, parenthèses oubliées",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$ et $C({{cx}}\\,;\\,{{cy}})$.\n\nDonne les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme.\n\n$$D(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ux",
+					"expression": "3..5;±"
+				},
+				{
+					"name": "uy",
+					"expression": "3..5;±"
+				},
+				{
+					"name": "vx",
+					"expression": "-5..5"
+				},
+				{
+					"name": "vy",
+					"expression": "-5..5"
+				},
+				{
+					"name": "loax",
+					"expression": "eval:-5-(min(min(min(0,ux),ux+vx),vx))"
+				},
+				{
+					"name": "hiax",
+					"expression": "eval:max(loax,5-(max(max(max(0,ux),ux+vx),vx)))"
+				},
+				{
+					"name": "ax",
+					"expression": "{{loax}}..{{hiax}}"
+				},
+				{
+					"name": "loay",
+					"expression": "eval:-5-(min(min(min(0,uy),uy+vy),vy))"
+				},
+				{
+					"name": "hiay",
+					"expression": "eval:max(loay,5-(max(max(max(0,uy),uy+vy),vy)))"
+				},
+				{
+					"name": "ay",
+					"expression": "{{loay}}..{{hiay}}"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+ux"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+uy"
+				},
+				{
+					"name": "cx",
+					"expression": "eval:ax+ux+vx"
+				},
+				{
+					"name": "cy",
+					"expression": "eval:ay+uy+vy"
+				},
+				{
+					"name": "dx",
+					"expression": "eval:ax+vx"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:ay+vy"
+				}
+			],
+			"conditions": [
+				"abs(ux*vy-uy*vx) >= 4",
+				"(max(max(max(0,ux),ux+vx),vx))-(min(min(min(0,ux),ux+vx),vx)) <= 10",
+				"(max(max(max(0,uy),uy+vy),vy))-(min(min(min(0,uy),uy+vy),vy)) <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:cx-(bx-ax)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cx+(bx-ax)}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:ax+bx-cx}}",
+							"message": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$.",
+							"label": "Mauvais sommet opposé"
+						},
+						{
+							"answer": "{{eval:cx-bx-ax}}",
+							"message": "Attention aux parenthèses : $x_D = x_C - \\left( x_B - x_A \\right)$.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:cy-(by-ay)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:cy+(by-ay)}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:ay+by-cy}}",
+							"message": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$.",
+							"label": "Mauvais sommet opposé"
+						},
+						{
+							"answer": "{{eval:cy-by-ay}}",
+							"message": "Attention aux parenthèses : $y_D = y_C - \\left( y_B - y_A \\right)$.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{DC}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{bx}}-{{ax;()}}\\\\{{by}}-{{ay;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx-ax;d}}\\\\{{eval:by-ay;d}}\\end{pmatrix}$.",
+					"$\\overrightarrow{DC}\\begin{pmatrix}x_C-x_D\\\\y_C-y_D\\end{pmatrix}$ a les mêmes coordonnées, donc $x_D=x_C-{{eval:bx-ax;d;()}}={{cx}}-{{eval:bx-ax;d;()}}={{eval:cx-(bx-ax);d}}$ et $y_D=y_C-{{eval:by-ay;d;()}}={{cy}}-{{eval:by-ay;d;()}}={{eval:cy-(by-ay);d}}$. D'où $\\textcolor{{{color:primary.0}}}{D({{eval:cx-(bx-ax);d}}\\,;\\,{{eval:cy-(by-ay);d}})}$.",
+					"Autre méthode : les diagonales $[AC]$ et $[BD]$ d'un parallélogramme ont le même milieu $K$, avec $K\\left(\\dfrac{{{ax}}+{{cx;()}}}{2}\\,;\\,\\dfrac{{{ay}}+{{cy;()}}}{2}\\right)$. $D$ est le symétrique de $B$ par rapport à $K$ : $x_D = 2x_K - x_B$ et $y_D = 2y_K - y_B$, on retrouve $D({{eval:cx-(bx-ax);d}}\\,;\\,{{eval:cy-(by-ay);d}})$."
+				]
+			},
+			"hint": "$ABCD$ est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{DC}$ : écris cette égalité coordonnée par coordonnée."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:ax/10;d}}\\,;\\,{{eval:ay/10;d}})$, $B({{eval:bx/10;d}}\\,;\\,{{eval:by/10;d}})$ et $C({{eval:cx/10;d}}\\,;\\,{{eval:cy/10;d}})$.\n\nDonne les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme.\n\n$$D(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ux",
+					"expression": "30..50;±"
+				},
+				{
+					"name": "uy",
+					"expression": "30..50;±"
+				},
+				{
+					"name": "vx",
+					"expression": "-50..50"
+				},
+				{
+					"name": "vy",
+					"expression": "-50..50"
+				},
+				{
+					"name": "loax",
+					"expression": "eval:-50-(min(min(min(0,ux),ux+vx),vx))"
+				},
+				{
+					"name": "hiax",
+					"expression": "eval:max(loax,50-(max(max(max(0,ux),ux+vx),vx)))"
+				},
+				{
+					"name": "ax",
+					"expression": "{{loax}}..{{hiax}}"
+				},
+				{
+					"name": "loay",
+					"expression": "eval:-50-(min(min(min(0,uy),uy+vy),vy))"
+				},
+				{
+					"name": "hiay",
+					"expression": "eval:max(loay,50-(max(max(max(0,uy),uy+vy),vy)))"
+				},
+				{
+					"name": "ay",
+					"expression": "{{loay}}..{{hiay}}"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+ux"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+uy"
+				},
+				{
+					"name": "cx",
+					"expression": "eval:ax+ux+vx"
+				},
+				{
+					"name": "cy",
+					"expression": "eval:ay+uy+vy"
+				},
+				{
+					"name": "dx",
+					"expression": "eval:ax+vx"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:ay+vy"
+				}
+			],
+			"conditions": [
+				"abs(ux*vy-uy*vx) >= 400",
+				"(max(max(max(0,ux),ux+vx),vx))-(min(min(min(0,ux),ux+vx),vx)) <= 100",
+				"(max(max(max(0,uy),uy+vy),vy))-(min(min(min(0,uy),uy+vy),vy)) <= 100"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(cx-(bx-ax))/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cx+(bx-ax))/10}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:(ax+bx-cx)/10}}",
+							"message": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$.",
+							"label": "Mauvais sommet opposé"
+						},
+						{
+							"answer": "{{eval:(cx-bx-ax)/10}}",
+							"message": "Attention aux parenthèses : $x_D = x_C - \\left( x_B - x_A \\right)$.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(cy-(by-ay))/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cy+(by-ay))/10}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:(ay+by-cy)/10}}",
+							"message": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$.",
+							"label": "Mauvais sommet opposé"
+						},
+						{
+							"answer": "{{eval:(cy-by-ay)/10}}",
+							"message": "Attention aux parenthèses : $y_D = y_C - \\left( y_B - y_A \\right)$.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{DC}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx/10;d}}-{{eval:ax/10;d;()}}\\\\{{eval:by/10;d}}-{{eval:ay/10;d;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}\\begin{pmatrix}{{eval:(bx-ax)/10;d}}\\\\{{eval:(by-ay)/10;d}}\\end{pmatrix}$.",
+					"$\\overrightarrow{DC}\\begin{pmatrix}x_C-x_D\\\\y_C-y_D\\end{pmatrix}$ a les mêmes coordonnées, donc $x_D=x_C-{{eval:(bx-ax)/10;d;()}}={{eval:cx/10;d}}-{{eval:(bx-ax)/10;d;()}}={{eval:(cx-(bx-ax))/10;d}}$ et $y_D=y_C-{{eval:(by-ay)/10;d;()}}={{eval:cy/10;d}}-{{eval:(by-ay)/10;d;()}}={{eval:(cy-(by-ay))/10;d}}$. D'où $\\textcolor{{{color:primary.0}}}{D({{eval:(cx-(bx-ax))/10;d}}\\,;\\,{{eval:(cy-(by-ay))/10;d}})}$.",
+					"Autre méthode : les diagonales $[AC]$ et $[BD]$ d'un parallélogramme ont le même milieu $K$, avec $K\\left(\\dfrac{{{eval:ax/10;d}}+{{eval:cx/10;d;()}}}{2}\\,;\\,\\dfrac{{{eval:ay/10;d}}+{{eval:cy/10;d;()}}}{2}\\right)$. $D$ est le symétrique de $B$ par rapport à $K$ : $x_D = 2x_K - x_B$ et $y_D = 2y_K - y_B$, on retrouve $D({{eval:(cx-(bx-ax))/10;d}}\\,;\\,{{eval:(cy-(by-ay))/10;d}})$."
+				]
+			},
+			"hint": "$ABCD$ est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{DC}$ : écris cette égalité coordonnée par coordonnée."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$ et $C({{dx}}\\,;\\,{{dy}})$.\n\nDonne les coordonnées du point $D$ tel que $ABDC$ soit un parallélogramme. Attention à l'ordre des lettres.\n\n$$D(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ux",
+					"expression": "3..5;±"
+				},
+				{
+					"name": "uy",
+					"expression": "3..5;±"
+				},
+				{
+					"name": "vx",
+					"expression": "-5..5"
+				},
+				{
+					"name": "vy",
+					"expression": "-5..5"
+				},
+				{
+					"name": "loax",
+					"expression": "eval:-5-(min(min(min(0,ux),ux+vx),vx))"
+				},
+				{
+					"name": "hiax",
+					"expression": "eval:max(loax,5-(max(max(max(0,ux),ux+vx),vx)))"
+				},
+				{
+					"name": "ax",
+					"expression": "{{loax}}..{{hiax}}"
+				},
+				{
+					"name": "loay",
+					"expression": "eval:-5-(min(min(min(0,uy),uy+vy),vy))"
+				},
+				{
+					"name": "hiay",
+					"expression": "eval:max(loay,5-(max(max(max(0,uy),uy+vy),vy)))"
+				},
+				{
+					"name": "ay",
+					"expression": "{{loay}}..{{hiay}}"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+ux"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+uy"
+				},
+				{
+					"name": "cx",
+					"expression": "eval:ax+ux+vx"
+				},
+				{
+					"name": "cy",
+					"expression": "eval:ay+uy+vy"
+				},
+				{
+					"name": "dx",
+					"expression": "eval:ax+vx"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:ay+vy"
+				}
+			],
+			"conditions": [
+				"abs(ux*vy-uy*vx) >= 4",
+				"(max(max(max(0,ux),ux+vx),vx))-(min(min(min(0,ux),ux+vx),vx)) <= 10",
+				"(max(max(max(0,uy),uy+vy),vy))-(min(min(min(0,uy),uy+vy),vy)) <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:dx+(bx-ax)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dx-(bx-ax)}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, et non $\\overrightarrow{AB} = \\overrightarrow{DC}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:ax+bx-dx}}",
+							"message": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABDC$, le sommet opposé à $D$ est $A$.",
+							"label": "Mauvais sommet opposé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:dy+(by-ay)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dy-(by-ay)}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, et non $\\overrightarrow{AB} = \\overrightarrow{DC}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:ay+by-dy}}",
+							"message": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABDC$, le sommet opposé à $D$ est $A$.",
+							"label": "Mauvais sommet opposé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABDC$ est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{CD}$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{bx}}-{{ax;()}}\\\\{{by}}-{{ay;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}\\begin{pmatrix}{{eval:bx-ax;d}}\\\\{{eval:by-ay;d}}\\end{pmatrix}$.",
+					"$\\overrightarrow{CD}\\begin{pmatrix}x_D-x_C\\\\y_D-y_C\\end{pmatrix}$ a les mêmes coordonnées, donc $x_D=x_C+{{eval:bx-ax;d;()}}={{dx}}+{{eval:bx-ax;d;()}}={{eval:dx+(bx-ax);d}}$ et $y_D=y_C+{{eval:by-ay;d;()}}={{dy}}+{{eval:by-ay;d;()}}={{eval:dy+(by-ay);d}}$. D'où $\\textcolor{{{color:primary.0}}}{D({{eval:dx+(bx-ax);d}}\\,;\\,{{eval:dy+(by-ay);d}})}$.",
+					"Autre méthode : les diagonales $[BC]$ et $[AD]$ d'un parallélogramme ont le même milieu $K$, avec $K\\left(\\dfrac{{{bx}}+{{dx;()}}}{2}\\,;\\,\\dfrac{{{by}}+{{dy;()}}}{2}\\right)$. $D$ est le symétrique de $A$ par rapport à $K$ : $x_D = 2x_K - x_A$ et $y_D = 2y_K - y_A$, on retrouve $D({{eval:dx+(bx-ax);d}}\\,;\\,{{eval:dy+(by-ay);d}})$."
+				]
+			},
+			"hint": "$ABDC$ est un parallélogramme si et seulement si $\\overrightarrow{AB} = \\overrightarrow{CD}$ : suis l'ordre des lettres pour écrire l'égalité."
+		},
+		{
+			"statement": "Pour une chasse au trésor, on a tracé un repère $(O\\,;\\vec{i},\\vec{j})$ sur le plan d'une ferme. La maison, la grange et l'écurie sont aux points $M({{cx}}\\,;\\,{{cy}})$, $G({{bx}}\\,;\\,{{by}})$ et $E({{ax}}\\,;\\,{{ay}})$.\n\nLe trésor est caché au point $T$ tel que $TEGM$ soit un parallélogramme. Donne les coordonnées de $T$.\n\n$$T(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ux",
+					"expression": "3..5;±"
+				},
+				{
+					"name": "uy",
+					"expression": "3..5;±"
+				},
+				{
+					"name": "vx",
+					"expression": "-5..5"
+				},
+				{
+					"name": "vy",
+					"expression": "-5..5"
+				},
+				{
+					"name": "loax",
+					"expression": "eval:-5-(min(min(min(0,ux),ux+vx),vx))"
+				},
+				{
+					"name": "hiax",
+					"expression": "eval:max(loax,5-(max(max(max(0,ux),ux+vx),vx)))"
+				},
+				{
+					"name": "ax",
+					"expression": "{{loax}}..{{hiax}}"
+				},
+				{
+					"name": "loay",
+					"expression": "eval:-5-(min(min(min(0,uy),uy+vy),vy))"
+				},
+				{
+					"name": "hiay",
+					"expression": "eval:max(loay,5-(max(max(max(0,uy),uy+vy),vy)))"
+				},
+				{
+					"name": "ay",
+					"expression": "{{loay}}..{{hiay}}"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+ux"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+uy"
+				},
+				{
+					"name": "cx",
+					"expression": "eval:ax+ux+vx"
+				},
+				{
+					"name": "cy",
+					"expression": "eval:ay+uy+vy"
+				},
+				{
+					"name": "dx",
+					"expression": "eval:ax+vx"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:ay+vy"
+				}
+			],
+			"conditions": [
+				"abs(ux*vy-uy*vx) >= 4",
+				"(max(max(max(0,ux),ux+vx),vx))-(min(min(min(0,ux),ux+vx),vx)) <= 10",
+				"(max(max(max(0,uy),uy+vy),vy))-(min(min(min(0,uy),uy+vy),vy)) <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax-(bx-cx)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax+(bx-cx)}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{MG} = \\overrightarrow{TE}$, et non $\\overrightarrow{MG} = \\overrightarrow{ET}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:cx+bx-ax}}",
+							"message": "Avec ce point, $T$ serait le sommet opposé à $E$ : dans $TEGM$, le sommet opposé à $T$ est $G$.",
+							"label": "Mauvais sommet opposé"
+						},
+						{
+							"answer": "{{eval:ax-bx-cx}}",
+							"message": "Attention aux parenthèses : $x_T = x_E - \\left( x_G - x_M \\right)$.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay-(by-cy)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay+(by-cy)}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{MG} = \\overrightarrow{TE}$, et non $\\overrightarrow{MG} = \\overrightarrow{ET}$.",
+							"label": "Égalité de vecteurs à l'envers"
+						},
+						{
+							"answer": "{{eval:cy+by-ay}}",
+							"message": "Avec ce point, $T$ serait le sommet opposé à $E$ : dans $TEGM$, le sommet opposé à $T$ est $G$.",
+							"label": "Mauvais sommet opposé"
+						},
+						{
+							"answer": "{{eval:ay-by-cy}}",
+							"message": "Attention aux parenthèses : $y_T = y_E - \\left( y_G - y_M \\right)$.",
+							"label": "Parenthèses oubliées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$TEGM$ est un parallélogramme si et seulement si $\\overrightarrow{MG} = \\overrightarrow{TE}$.",
+					"$\\overrightarrow{MG}\\begin{pmatrix}{{bx}}-{{cx;()}}\\\\{{by}}-{{cy;()}}\\end{pmatrix}$, soit $\\overrightarrow{MG}\\begin{pmatrix}{{eval:bx-cx;d}}\\\\{{eval:by-cy;d}}\\end{pmatrix}$.",
+					"$\\overrightarrow{TE}\\begin{pmatrix}x_E-x_T\\\\y_E-y_T\\end{pmatrix}$ a les mêmes coordonnées, donc $x_T=x_E-{{eval:bx-cx;d;()}}={{ax}}-{{eval:bx-cx;d;()}}={{eval:ax-(bx-cx);d}}$ et $y_T=y_E-{{eval:by-cy;d;()}}={{ay}}-{{eval:by-cy;d;()}}={{eval:ay-(by-cy);d}}$. D'où $\\textcolor{{{color:primary.0}}}{T({{eval:ax-(bx-cx);d}}\\,;\\,{{eval:ay-(by-cy);d}})}$.",
+					"Autre méthode : les diagonales $[EM]$ et $[GT]$ d'un parallélogramme ont le même milieu $K$, avec $K\\left(\\dfrac{{{ax}}+{{cx;()}}}{2}\\,;\\,\\dfrac{{{ay}}+{{cy;()}}}{2}\\right)$. $T$ est le symétrique de $G$ par rapport à $K$ : $x_T = 2x_K - x_G$ et $y_T = 2y_K - y_G$, on retrouve $T({{eval:ax-(bx-cx);d}}\\,;\\,{{eval:ay-(by-cy);d}})$."
+				]
+			},
+			"hint": "$TEGM$ est un parallélogramme si et seulement si $\\overrightarrow{MG} = \\overrightarrow{TE}$ : écris cette égalité coordonnée par coordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : D(0 ; 4)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "3",
+				"uy": "-4",
+				"vx": "2",
+				"vy": "3",
+				"ax": "-2",
+				"ay": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "4"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "3",
+				"uy": "-4",
+				"vx": "2",
+				"vy": "3",
+				"ax": "-2",
+				"ay": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$."
+			},
+			"answers": ["6", "4"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "3",
+				"uy": "-4",
+				"vx": "2",
+				"vy": "3",
+				"ax": "-2",
+				"ay": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$."
+			},
+			"answers": ["0", "-4"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "3",
+				"uy": "-4",
+				"vx": "2",
+				"vy": "3",
+				"ax": "-2",
+				"ay": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$."
+			},
+			"answers": ["-4", "4"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "3",
+				"uy": "-4",
+				"vx": "2",
+				"vy": "3",
+				"ax": "-2",
+				"ay": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$."
+			},
+			"answers": ["0", "-2"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "3",
+				"uy": "-4",
+				"vx": "2",
+				"vy": "3",
+				"ax": "-2",
+				"ay": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $x_D = x_C - \\left( x_B - x_A \\right)$."
+			},
+			"answers": ["4", "4"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "3",
+				"uy": "-4",
+				"vx": "2",
+				"vy": "3",
+				"ax": "-2",
+				"ay": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $y_D = y_C - \\left( y_B - y_A \\right)$."
+			},
+			"answers": ["0", "2"]
+		},
+		{
+			"description": "Juste : D(2 ; -5)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "-5",
+				"uy": "3",
+				"vx": "-2",
+				"vy": "-4",
+				"ax": "4",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2", "-5"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "-5",
+				"uy": "3",
+				"vx": "-2",
+				"vy": "-4",
+				"ax": "4",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$."
+			},
+			"answers": ["-8", "-5"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "-5",
+				"uy": "3",
+				"vx": "-2",
+				"vy": "-4",
+				"ax": "4",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$."
+			},
+			"answers": ["2", "1"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "-5",
+				"uy": "3",
+				"vx": "-2",
+				"vy": "-4",
+				"ax": "4",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$."
+			},
+			"answers": ["6", "-5"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "-5",
+				"uy": "3",
+				"vx": "-2",
+				"vy": "-4",
+				"ax": "4",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$."
+			},
+			"answers": ["2", "3"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "-5",
+				"uy": "3",
+				"vx": "-2",
+				"vy": "-4",
+				"ax": "4",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $x_D = x_C - \\left( x_B - x_A \\right)$."
+			},
+			"answers": ["-6", "-5"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "-5",
+				"uy": "3",
+				"vx": "-2",
+				"vy": "-4",
+				"ax": "4",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $y_D = y_C - \\left( y_B - y_A \\right)$."
+			},
+			"answers": ["2", "-3"]
+		},
+		{
+			"description": "Juste : D(-0.8 ; 4.4)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-0.8", "4.4"]
+		},
+		{
+			"description": "Juste, autre écriture : -\\frac{4}{5} ; \\frac{22}{5}",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-\\frac{4}{5}", "\\frac{22}{5}"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$."
+			},
+			"answers": ["6.6", "4.4"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, et non $\\overrightarrow{AB} = \\overrightarrow{CD}$."
+			},
+			"answers": ["-0.8", "-4"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$."
+			},
+			"answers": ["-3.8", "4.4"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABCD$, le sommet opposé à $D$ est $B$."
+			},
+			"answers": ["-0.8", "-1.2"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $x_D = x_C - \\left( x_B - x_A \\right)$."
+			},
+			"answers": ["3.8", "4.4"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "37",
+				"uy": "-42",
+				"vx": "15",
+				"vy": "28",
+				"ax": "-23",
+				"ay": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $y_D = y_C - \\left( y_B - y_A \\right)$."
+			},
+			"answers": ["-0.8", "1.2"]
+		},
+		{
+			"description": "Juste : D(0 ; -1)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "4",
+				"uy": "3",
+				"vx": "-1",
+				"vy": "-6",
+				"ax": "-3",
+				"ay": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "-1"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (abscisse)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "4",
+				"uy": "3",
+				"vx": "-1",
+				"vy": "-6",
+				"ax": "-3",
+				"ay": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, et non $\\overrightarrow{AB} = \\overrightarrow{DC}$."
+			},
+			"answers": ["-8", "-1"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (ordonnée)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "4",
+				"uy": "3",
+				"vx": "-1",
+				"vy": "-6",
+				"ax": "-3",
+				"ay": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, et non $\\overrightarrow{AB} = \\overrightarrow{DC}$."
+			},
+			"answers": ["0", "-7"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (abscisse)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "4",
+				"uy": "3",
+				"vx": "-1",
+				"vy": "-6",
+				"ax": "-3",
+				"ay": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABDC$, le sommet opposé à $D$ est $A$."
+			},
+			"answers": ["2", "-1"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (ordonnée)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "4",
+				"uy": "3",
+				"vx": "-1",
+				"vy": "-6",
+				"ax": "-3",
+				"ay": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABDC$, le sommet opposé à $D$ est $A$."
+			},
+			"answers": ["0", "11"]
+		},
+		{
+			"description": "Juste : D(1 ; 0)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "-3",
+				"uy": "-5",
+				"vx": "5",
+				"vy": "2",
+				"ax": "-1",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "0"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (abscisse)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "-3",
+				"uy": "-5",
+				"vx": "5",
+				"vy": "2",
+				"ax": "-1",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, et non $\\overrightarrow{AB} = \\overrightarrow{DC}$."
+			},
+			"answers": ["7", "0"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (ordonnée)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "-3",
+				"uy": "-5",
+				"vx": "5",
+				"vy": "2",
+				"ax": "-1",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, et non $\\overrightarrow{AB} = \\overrightarrow{DC}$."
+			},
+			"answers": ["1", "10"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (abscisse)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "-3",
+				"uy": "-5",
+				"vx": "5",
+				"vy": "2",
+				"ax": "-1",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABDC$, le sommet opposé à $D$ est $A$."
+			},
+			"answers": ["-9", "0"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (ordonnée)",
+			"variationIndex": 2,
+			"variables": {
+				"ux": "-3",
+				"uy": "-5",
+				"vx": "5",
+				"vy": "2",
+				"ax": "-1",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $D$ serait le sommet opposé à $C$ : dans $ABDC$, le sommet opposé à $D$ est $A$."
+			},
+			"answers": ["1", "-4"]
+		},
+		{
+			"description": "Juste : T(-4 ; -3)",
+			"variationIndex": 3,
+			"variables": {
+				"ux": "3",
+				"uy": "4",
+				"vx": "-5",
+				"vy": "2",
+				"ax": "1",
+				"ay": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4", "-3"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (abscisse)",
+			"variationIndex": 3,
+			"variables": {
+				"ux": "3",
+				"uy": "4",
+				"vx": "-5",
+				"vy": "2",
+				"ax": "1",
+				"ay": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{MG} = \\overrightarrow{TE}$, et non $\\overrightarrow{MG} = \\overrightarrow{ET}$."
+			},
+			"answers": ["6", "-3"]
+		},
+		{
+			"description": "Erreur : égalité à l'envers (ordonnée)",
+			"variationIndex": 3,
+			"variables": {
+				"ux": "3",
+				"uy": "4",
+				"vx": "-5",
+				"vy": "2",
+				"ax": "1",
+				"ay": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{MG} = \\overrightarrow{TE}$, et non $\\overrightarrow{MG} = \\overrightarrow{ET}$."
+			},
+			"answers": ["-4", "-7"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (abscisse)",
+			"variationIndex": 3,
+			"variables": {
+				"ux": "3",
+				"uy": "4",
+				"vx": "-5",
+				"vy": "2",
+				"ax": "1",
+				"ay": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $T$ serait le sommet opposé à $E$ : dans $TEGM$, le sommet opposé à $T$ est $G$."
+			},
+			"answers": ["2", "-3"]
+		},
+		{
+			"description": "Erreur : mauvais sommet opposé (ordonnée)",
+			"variationIndex": 3,
+			"variables": {
+				"ux": "3",
+				"uy": "4",
+				"vx": "-5",
+				"vy": "2",
+				"ax": "1",
+				"ay": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, $T$ serait le sommet opposé à $E$ : dans $TEGM$, le sommet opposé à $T$ est $G$."
+			},
+			"answers": ["-4", "5"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (abscisse)",
+			"variationIndex": 3,
+			"variables": {
+				"ux": "3",
+				"uy": "4",
+				"vx": "-5",
+				"vy": "2",
+				"ax": "1",
+				"ay": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $x_T = x_E - \\left( x_G - x_M \\right)$."
+			},
+			"answers": ["-2", "-3"]
+		},
+		{
+			"description": "Erreur : parenthèses oubliées (ordonnée)",
+			"variationIndex": 3,
+			"variables": {
+				"ux": "3",
+				"uy": "4",
+				"vx": "-5",
+				"vy": "2",
+				"ax": "1",
+				"ay": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux parenthèses : $y_T = y_E - \\left( y_G - y_M \\right)$."
+			},
+			"answers": ["-4", "-5"]
+		}
+	]
+}

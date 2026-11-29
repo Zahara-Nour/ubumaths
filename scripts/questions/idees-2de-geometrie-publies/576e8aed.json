@@ -1,0 +1,806 @@
+{
+	"id": "576e8aed-3ea2-4bdd-8584-89d247fd3f03",
+	"title": "Distance entre deux points",
+	"description": "AB en repère orthonormé (entière, √n), puis « ABC isocèle en A ? » par AB² et AC² (pièges : racine oubliée, différences non élevées au carré)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(sx)*(x)}}\\,;\\,{{eval:(ay)+(sy)*(y)}})$.\n\nCalcule la distance $AB$ (valeur exacte, sous la forme la plus simple).\n\n$$AB=?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..4"
+				},
+				{
+					"name": "sx",
+					"expression": "1|-1"
+				},
+				{
+					"name": "sy",
+					"expression": "1|-1"
+				},
+				{
+					"name": "x",
+					"expression": "{{if:t==0|3|{{if:t==1|6|{{if:t==2|5|{{if:t==3|4|8}}}}}}}}"
+				},
+				{
+					"name": "y",
+					"expression": "{{if:t==0|4|{{if:t==1|8|{{if:t==2|12|{{if:t==3|3|6}}}}}}}}"
+				},
+				{
+					"name": "c",
+					"expression": "{{if:t==0|25|{{if:t==1|100|{{if:t==2|169|{{if:t==3|25|100}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:t==0|5|{{if:t==1|10|{{if:t==2|13|{{if:t==3|5|10}}}}}}}}"
+				},
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En repère orthonormé, $AB=\\|\\overrightarrow{AB}\\|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.",
+					"$$AB=\\sqrt{\\left({{eval:(ax)+(sx)*(x)}}-{{ax;()}}\\right)^2+\\left({{eval:(ay)+(sy)*(y)}}-{{ay;()}}\\right)^2}=\\sqrt{{{if:sx==1|{{x}}|(-{{x}})}}^2+{{if:sy==1|{{y}}|(-{{y}})}}^2}=\\sqrt{ {{c}} }$$",
+					"${{c}}={{r}}^2$, donc $AB=\\textcolor{{{color:primary.0}}}{{{r}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{c}} }"
+				}
+			],
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(sx)*(x)}}\\,;\\,{{eval:(ay)+(sy)*(y)}})$.\n\nCalcule la distance $AB$ (valeur exacte, sous la forme la plus simple).\n\n$$AB=?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..9"
+				},
+				{
+					"name": "sx",
+					"expression": "1|-1"
+				},
+				{
+					"name": "sy",
+					"expression": "1|-1"
+				},
+				{
+					"name": "x",
+					"expression": "{{if:t==0|2|{{if:t==1|1|{{if:t==2|2|{{if:t==3|3|{{if:t==4|1|{{if:t==5|4|{{if:t==6|1|{{if:t==7|1|{{if:t==8|2|3}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "y",
+					"expression": "{{if:t==0|3|{{if:t==1|4|{{if:t==2|5|{{if:t==3|5|{{if:t==4|6|{{if:t==5|5|{{if:t==6|2|{{if:t==7|3|{{if:t==8|7|7}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "c",
+					"expression": "{{if:t==0|13|{{if:t==1|17|{{if:t==2|29|{{if:t==3|34|{{if:t==4|37|{{if:t==5|41|{{if:t==6|5|{{if:t==7|10|{{if:t==8|53|58}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En repère orthonormé, $AB=\\|\\overrightarrow{AB}\\|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.",
+					"$$AB=\\sqrt{\\left({{eval:(ax)+(sx)*(x)}}-{{ax;()}}\\right)^2+\\left({{eval:(ay)+(sy)*(y)}}-{{ay;()}}\\right)^2}=\\sqrt{{{if:sx==1|{{x}}|(-{{x}})}}^2+{{if:sy==1|{{y}}|(-{{y}})}}^2}=\\sqrt{ {{c}} }$$",
+					"${{c}}$ n'a aucun facteur carré autre que $1$ : $AB=\\textcolor{{{color:primary.0}}}{\\sqrt{ {{c}} }}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}"
+				}
+			],
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{eval:(ax)+(p)}}\\,;\\,{{eval:(ay)+(q)}})$ et $C({{eval:(ax)+(sx)*(q)}}\\,;\\,{{eval:(ay)+(sy)*(p)+(w)*(sy)}})$.\n\nLe triangle $ABC$ est-il isocèle en $A$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "sx",
+					"expression": "1|-1"
+				},
+				{
+					"name": "sy",
+					"expression": "1|-1"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["abs(p) != abs(q)", "p+w != 0", "(p)*(sy)*((p)+(w)) - (q)*(sx)*(q) != 0"],
+			"correction": {
+				"steps": [
+					"Le triangle est isocèle en $A$ si $AB=AC$ : on compare $AB^2$ et $AC^2$ (sans racine, c'est plus simple).",
+					"$AB^2={{p;()}}^2+{{q;()}}^2=\\textcolor{{{color:primary.0}}}{{{eval:(p)^2+(q)^2}}}$ et $AC^2={{eval:(sx)*(q);()}}^2+{{eval:(sy)*(p)+(w)*(sy);()}}^2=\\textcolor{{{color:primary.1}}}{{{eval:(q)^2+((p)+(w))^2}}}$.",
+					"{{if:w==0|$AB^2=AC^2$, donc $AB=AC$ : **le triangle est isocèle en $A$**.|$AB^2\\neq AC^2$, donc $AB\\neq AC$ : **le triangle n'est pas isocèle en $A$**.}}"
+				]
+			}
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{eval:(ax)+(p)}}\\,;\\,{{eval:(ay)+(q)}})$ et $C({{eval:(ax)-(s)*(q)}}\\,;\\,{{eval:(ay)+(s)*(p)+(w)}})$.\n\nPour savoir si le point $C$ est sur le cercle de centre $A$ passant par $B$, calcule $AB^2$ et $AC^2$.\n\n$AB^2=?$ et $AC^2=?$\n\nLe point $C$ est-il sur ce cercle ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "z",
+					"expression": "0|1"
+				},
+				{
+					"name": "h",
+					"expression": "1|-1"
+				},
+				{
+					"name": "w",
+					"expression": "eval:(z)*(h)"
+				},
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p)^2+(q)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{eval:(p)^2+(q)^2}} }",
+							"message": "Tu as calculé $AB$ ; on demande $AB^2$, sans racine carrée.",
+							"label": "Racine carrée prise"
+						},
+						{
+							"answer": "{{eval:(p)+(q)}}",
+							"message": "Élève chaque différence au carré avant d'additionner.",
+							"label": "Différences non élevées au carré"
+						},
+						{
+							"answer": "{{eval:((p)+(q))^2}}",
+							"message": "On additionne les carrés des différences, pas le carré de leur somme.",
+							"label": "Carré de la somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(-(s)*(q))^2+((s)*(p)+(w))^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{eval:(-(s)*(q))^2+((s)*(p)+(w))^2}} }",
+							"message": "Tu as calculé $AC$ ; on demande $AC^2$, sans racine carrée.",
+							"label": "Racine carrée prise"
+						},
+						{
+							"answer": "{{eval:(-(s)*(q))+((s)*(p)+(w))}}",
+							"message": "Élève chaque différence au carré avant d'additionner.",
+							"label": "Différences non élevées au carré"
+						},
+						{
+							"answer": "{{eval:((-(s)*(q))+((s)*(p)+(w)))^2}}",
+							"message": "On additionne les carrés des différences, pas le carré de leur somme.",
+							"label": "Carré de la somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{z}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle de centre $A$ passant par $B$ a pour rayon $AB$ : $C$ est sur ce cercle si et seulement si $AC=AB$. On compare $AB^2$ et $AC^2$ (sans racine, c'est plus simple).",
+					"$AB^2=(x_B-x_A)^2+(y_B-y_A)^2={{p;()}}^2+{{q;()}}^2=\\textcolor{{{color:primary.0}}}{{{eval:(p)^2+(q)^2}}}$ et $AC^2={{eval:-(s)*(q);()}}^2+{{eval:(s)*(p)+(w);()}}^2=\\textcolor{{{color:primary.1}}}{{{eval:(-(s)*(q))^2+((s)*(p)+(w))^2}}}$.",
+					"{{if:z==0|$AB^2=AC^2$, donc $AC=AB$ : **le point $C$ est sur le cercle**.|$AB^2\\neq AC^2$, donc $AC\\neq AB$ : **le point $C$ n'est pas sur le cercle**.}}"
+				]
+			},
+			"hint": "Tous les points du cercle sont à la distance $AB$ de son centre $A$. En repère orthonormé, $AB^2=(x_B-x_A)^2+(y_B-y_A)^2$."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{eval:(cx)+(p)}}\\,;\\,{{eval:(cy)+(q)}})$, $B({{eval:(cx)-(s)*(q)}}\\,;\\,{{eval:(cy)+(s)*(p)+(w)}})$ et $C({{cx}}\\,;\\,{{cy}})$.\n\nPour savoir si le point $C$ est sur la médiatrice du segment $[AB]$, calcule $CA^2$ et $CB^2$.\n\n$CA^2=?$ et $CB^2=?$\n\nLe point $C$ est-il sur la médiatrice de $[AB]$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "z",
+					"expression": "0|1"
+				},
+				{
+					"name": "h",
+					"expression": "1|-1"
+				},
+				{
+					"name": "w",
+					"expression": "eval:(z)*(h)"
+				},
+				{
+					"name": "cx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "cy",
+					"expression": "-4..4"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p)^2+(q)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{eval:(p)^2+(q)^2}} }",
+							"message": "Tu as calculé $CA$ ; on demande $CA^2$, sans racine carrée.",
+							"label": "Racine carrée prise"
+						},
+						{
+							"answer": "{{eval:(p)+(q)}}",
+							"message": "Élève chaque différence au carré avant d'additionner.",
+							"label": "Différences non élevées au carré"
+						},
+						{
+							"answer": "{{eval:((p)+(q))^2}}",
+							"message": "On additionne les carrés des différences, pas le carré de leur somme.",
+							"label": "Carré de la somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(-(s)*(q))^2+((s)*(p)+(w))^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{eval:(-(s)*(q))^2+((s)*(p)+(w))^2}} }",
+							"message": "Tu as calculé $CB$ ; on demande $CB^2$, sans racine carrée.",
+							"label": "Racine carrée prise"
+						},
+						{
+							"answer": "{{eval:(-(s)*(q))+((s)*(p)+(w))}}",
+							"message": "Élève chaque différence au carré avant d'additionner.",
+							"label": "Différences non élevées au carré"
+						},
+						{
+							"answer": "{{eval:((-(s)*(q))+((s)*(p)+(w)))^2}}",
+							"message": "On additionne les carrés des différences, pas le carré de leur somme.",
+							"label": "Carré de la somme"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{z}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiatrice de $[AB]$ est l'ensemble des points **à égale distance** de $A$ et de $B$ : $C$ est sur la médiatrice si et seulement si $CA=CB$. On compare $CA^2$ et $CB^2$ (sans racine, c'est plus simple).",
+					"$CA^2=(x_A-x_C)^2+(y_A-y_C)^2={{p;()}}^2+{{q;()}}^2=\\textcolor{{{color:primary.0}}}{{{eval:(p)^2+(q)^2}}}$ et $CB^2={{eval:-(s)*(q);()}}^2+{{eval:(s)*(p)+(w);()}}^2=\\textcolor{{{color:primary.1}}}{{{eval:(-(s)*(q))^2+((s)*(p)+(w))^2}}}$.",
+					"{{if:z==0|$CA^2=CB^2$, donc $CA=CB$ : **le point $C$ est sur la médiatrice de $[AB]$**.|$CA^2\\neq CB^2$, donc $CA\\neq CB$ : **le point $C$ n'est pas sur la médiatrice de $[AB]$**.}}"
+				]
+			},
+			"hint": "Un point est sur la médiatrice de $[AB]$ quand il est à la même distance de $A$ et de $B$. En repère orthonormé, $CA^2=(x_A-x_C)^2+(y_A-y_C)^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "25",
+				"r": "5",
+				"t": "0",
+				"x": "3",
+				"y": "4",
+				"ax": "1",
+				"ay": "2",
+				"sx": "1",
+				"sy": "-1"
+			},
+			"description": "A(1 ; 2), B(4 ; −2) → 5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "25",
+				"r": "5",
+				"t": "0",
+				"x": "3",
+				"y": "4",
+				"ax": "1",
+				"ay": "2",
+				"sx": "1",
+				"sy": "-1"
+			},
+			"description": "Erreur : racine oubliée (25)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "25",
+				"r": "5",
+				"t": "0",
+				"x": "3",
+				"y": "4",
+				"ax": "1",
+				"ay": "2",
+				"sx": "1",
+				"sy": "-1"
+			},
+			"description": "Erreur : somme des différences (−1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\sqrt{13}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "13",
+				"t": "0",
+				"x": "2",
+				"y": "3",
+				"ax": "1",
+				"ay": "-2",
+				"sx": "-1",
+				"sy": "1"
+			},
+			"description": "A(1 ; −2), B(−1 ; 1) → √13",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "13",
+				"t": "0",
+				"x": "2",
+				"y": "3",
+				"ax": "1",
+				"ay": "-2",
+				"sx": "-1",
+				"sy": "1"
+			},
+			"description": "Erreur : √(2 + 3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"w": "0",
+				"ax": "0",
+				"ay": "0",
+				"sx": "-1",
+				"sy": "1"
+			},
+			"description": "AB² = AC² = 10 : oui",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"w": "0",
+				"ax": "0",
+				"ay": "0",
+				"sx": "-1",
+				"sy": "1"
+			},
+			"description": "AB² = AC² : « non » faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"w": "1",
+				"ax": "0",
+				"ay": "0",
+				"sx": "-1",
+				"sy": "1"
+			},
+			"description": "AB² = 10, AC² = 17 : non",
+			"variationIndex": 2
+		},
+		{
+			"description": "AB² = AC² = 10 : sur le cercle",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"ax": "0",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10", "10", "0"]
+		},
+		{
+			"description": "Erreur : « Non »",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"ax": "0",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10", "10", "1"]
+		},
+		{
+			"description": "Erreur : AB (√10)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"ax": "0",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $AB$ ; on demande $AB^2$, sans racine carrée."
+			},
+			"answers": ["\\sqrt{10}", "10", "0"]
+		},
+		{
+			"description": "Erreur : 3 + 1 = 4",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"ax": "0",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque différence au carré avant d'additionner."
+			},
+			"answers": ["4", "10", "0"]
+		},
+		{
+			"description": "Erreur : (3 + 1)² = 16",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"ax": "0",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On additionne les carrés des différences, pas le carré de leur somme."
+			},
+			"answers": ["16", "10", "0"]
+		},
+		{
+			"description": "AB² = 13, AC² = 18 : pas sur le cercle",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"s": "-1",
+				"z": "1",
+				"h": "-1",
+				"w": "-1",
+				"ax": "1",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["13", "18", "1"]
+		},
+		{
+			"description": "Erreur : AC (√18)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"s": "-1",
+				"z": "1",
+				"h": "-1",
+				"w": "-1",
+				"ax": "1",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $AC$ ; on demande $AC^2$, sans racine carrée."
+			},
+			"answers": ["13", "3\\sqrt{2}", "1"]
+		},
+		{
+			"description": "Erreur : −3 − 3 = −6",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"s": "-1",
+				"z": "1",
+				"h": "-1",
+				"w": "-1",
+				"ax": "1",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque différence au carré avant d'additionner."
+			},
+			"answers": ["13", "-6", "1"]
+		},
+		{
+			"description": "Erreur : (−6)² = 36",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"q": "-3",
+				"s": "-1",
+				"z": "1",
+				"h": "-1",
+				"w": "-1",
+				"ax": "1",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On additionne les carrés des différences, pas le carré de leur somme."
+			},
+			"answers": ["13", "36", "1"]
+		},
+		{
+			"description": "CA² = CB² = 20 : sur la médiatrice",
+			"variationIndex": 4,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"cx": "1",
+				"cy": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20", "20", "0"]
+		},
+		{
+			"description": "Erreur : « Non »",
+			"variationIndex": 4,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"cx": "1",
+				"cy": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["20", "20", "1"]
+		},
+		{
+			"description": "Erreur : CA (√20)",
+			"variationIndex": 4,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"cx": "1",
+				"cy": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $CA$ ; on demande $CA^2$, sans racine carrée."
+			},
+			"answers": ["2\\sqrt{5}", "20", "0"]
+		},
+		{
+			"description": "Erreur : 2 + 4 = 6",
+			"variationIndex": 4,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"cx": "1",
+				"cy": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élève chaque différence au carré avant d'additionner."
+			},
+			"answers": ["6", "20", "0"]
+		},
+		{
+			"description": "Erreur : (2 + 4)² = 36",
+			"variationIndex": 4,
+			"variables": {
+				"p": "2",
+				"q": "4",
+				"s": "1",
+				"z": "0",
+				"h": "1",
+				"w": "0",
+				"cx": "1",
+				"cy": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On additionne les carrés des différences, pas le carré de leur somme."
+			},
+			"answers": ["36", "20", "0"]
+		},
+		{
+			"description": "CA² = 10, CB² = 9 : pas sur la médiatrice",
+			"variationIndex": 4,
+			"variables": {
+				"p": "-1",
+				"q": "3",
+				"s": "1",
+				"z": "1",
+				"h": "1",
+				"w": "1",
+				"cx": "0",
+				"cy": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10", "9", "1"]
+		},
+		{
+			"description": "Erreur : « Oui »",
+			"variationIndex": 4,
+			"variables": {
+				"p": "-1",
+				"q": "3",
+				"s": "1",
+				"z": "1",
+				"h": "1",
+				"w": "1",
+				"cx": "0",
+				"cy": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10", "9", "0"]
+		},
+		{
+			"description": "Erreur : CB = 3",
+			"variationIndex": 4,
+			"variables": {
+				"p": "-1",
+				"q": "3",
+				"s": "1",
+				"z": "1",
+				"h": "1",
+				"w": "1",
+				"cx": "0",
+				"cy": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $CB$ ; on demande $CB^2$, sans racine carrée."
+			},
+			"answers": ["10", "3", "1"]
+		}
+	]
+}

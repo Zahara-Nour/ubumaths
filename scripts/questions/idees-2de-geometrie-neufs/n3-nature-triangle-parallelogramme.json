@@ -1,0 +1,2605 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > norme",
+		"point": "2-494"
+	},
+	"title": "Nature d'un triangle ou d'un parallélogramme",
+	"description": "Dans un repère orthonormé, calculer des carrés de longueurs pour dire si un triangle est rectangle ou isocèle en A, ou si un parallélogramme est un losange, un rectangle ou un carré (plusieurs réponses : un carré est aussi losange et rectangle) ; pièges : écarts non élevés au carré, carré de la somme des écarts, carré coché seul",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$ et $C({{cx}}\\,;\\,{{cy}})$.\n\n**1.** Calcule les carrés des longueurs $AB^2$, $AC^2$ et $BC^2$.\n\n$AB^2=?$, $AC^2=?$ et $BC^2=?$\n\n**2.** Que peut-on dire du triangle $ABC$ ?\n\n```choix\nmelanger: non\n- Le triangle $ABC$ est rectangle en $A$, mais pas isocèle en $A$.\n- Le triangle $ABC$ est isocèle en $A$, mais pas rectangle en $A$.\n- Le triangle $ABC$ est rectangle et isocèle en $A$.\n- Le triangle $ABC$ n'est ni rectangle en $A$, ni isocèle en $A$.\n```",
+			"variables": [
+				{
+					"name": "gen",
+					"expression": "0..3"
+				},
+				{
+					"name": "w1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "w2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "kk",
+					"expression": "1..2"
+				},
+				{
+					"name": "mm",
+					"expression": "1..2"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ep",
+					"expression": "1|-1"
+				},
+				{
+					"name": "li",
+					"expression": "0..5"
+				},
+				{
+					"name": "sl1",
+					"expression": "1|-1"
+				},
+				{
+					"name": "sl2",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ta",
+					"expression": "0..3"
+				},
+				{
+					"name": "pp",
+					"expression": "{{if:li==0|1|{{if:li==1|2|{{if:li==2|1|{{if:li==3|3|{{if:li==4|2|3}}}}}}}}}}"
+				},
+				{
+					"name": "qq",
+					"expression": "{{if:li==0|2|{{if:li==1|1|{{if:li==2|3|{{if:li==3|1|{{if:li==4|3|2}}}}}}}}}}"
+				},
+				{
+					"name": "u1",
+					"expression": "{{if:gen==0|{{eval:kk*w1}}|{{if:gen==1|{{eval:sl1*pp}}|{{if:gen==2|{{eval:kk*w1}}|{{eval:kk*w1}}}}}}}}"
+				},
+				{
+					"name": "u2",
+					"expression": "{{if:gen==0|{{eval:kk*w2}}|{{if:gen==1|{{eval:sl2*qq}}|{{if:gen==2|{{eval:kk*w2}}|{{eval:kk*w2}}}}}}}}"
+				},
+				{
+					"name": "v1",
+					"expression": "{{if:gen==0|{{eval:sg*(3-kk)*(-w2)}}|{{if:gen==1|{{if:ta==0|{{u2}}|{{if:ta==1|{{eval:-u2}}|{{if:ta==2|{{u1}}|{{eval:-u1}}}}}}}}|{{if:gen==2|{{eval:sg*kk*(-w2)}}|{{eval:sg*mm*(-w2)+ep*w1}}}}}}}}"
+				},
+				{
+					"name": "v2",
+					"expression": "{{if:gen==0|{{eval:sg*(3-kk)*w1}}|{{if:gen==1|{{if:ta==0|{{u1}}|{{if:ta==1|{{eval:-u1}}|{{if:ta==2|{{eval:-u2}}|{{u2}}}}}}}}|{{if:gen==2|{{eval:sg*kk*w1}}|{{eval:sg*mm*w1+ep*w2}}}}}}}}"
+				},
+				{
+					"name": "frect",
+					"expression": "{{if:gen==0|1|{{if:gen==1|0|{{if:gen==2|1|0}}}}}}"
+				},
+				{
+					"name": "fiso",
+					"expression": "{{if:gen==0|0|{{if:gen==1|1|{{if:gen==2|1|0}}}}}}"
+				},
+				{
+					"name": "loax",
+					"expression": "eval:-5-(min(min(0,u1),v1))"
+				},
+				{
+					"name": "hiax",
+					"expression": "eval:max(loax,5-(max(max(0,u1),v1)))"
+				},
+				{
+					"name": "ax",
+					"expression": "{{loax}}..{{hiax}}"
+				},
+				{
+					"name": "loay",
+					"expression": "eval:-5-(min(min(0,u2),v2))"
+				},
+				{
+					"name": "hiay",
+					"expression": "eval:max(loay,5-(max(max(0,u2),v2)))"
+				},
+				{
+					"name": "ay",
+					"expression": "{{loay}}..{{hiay}}"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+u1"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+u2"
+				},
+				{
+					"name": "cx",
+					"expression": "eval:ax+v1"
+				},
+				{
+					"name": "cy",
+					"expression": "eval:ay+v2"
+				},
+				{
+					"name": "ab2",
+					"expression": "eval:u1^2+u2^2"
+				},
+				{
+					"name": "ac2",
+					"expression": "eval:v1^2+v2^2"
+				},
+				{
+					"name": "bc2",
+					"expression": "eval:(v1-u1)^2+(v2-u2)^2"
+				}
+			],
+			"conditions": [
+				"w1*w1+w2*w2 != 0",
+				"(max(max(0,u1),v1))-(min(min(0,u1),v1)) <= 10",
+				"(max(max(0,u2),v2))-(min(min(0,u2),v2)) <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(bx-ax)^2+(by-ay)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bx-ax)+(by-ay)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((bx-ax)+(by-ay))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(ax+bx)^2+(ay+by)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(cx-ax)^2+(cy-ay)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cx-ax)+(cy-ay)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((cx-ax)+(cy-ay))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(ax+cx)^2+(ay+cy)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(cx-bx)^2+(cy-by)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cx-bx)+(cy-by)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((cx-bx)+(cy-by))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(bx+cx)^2+(by+cy)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{gen}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En repère orthonormé, $AB^2=\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2$ (on compare les carrés des longueurs : pas de racine à calculer). $AB^2=\\left({{bx}}-{{ax;()}}\\right)^2+\\left({{by}}-{{ay;()}}\\right)^2={{eval:bx-ax;()}}^2+{{eval:by-ay;()}}^2={{eval:(bx-ax)^2+(by-ay)^2}}$ ; $AC^2=\\left({{cx}}-{{ax;()}}\\right)^2+\\left({{cy}}-{{ay;()}}\\right)^2={{eval:cx-ax;()}}^2+{{eval:cy-ay;()}}^2={{eval:(cx-ax)^2+(cy-ay)^2}}$ ; $BC^2=\\left({{cx}}-{{bx;()}}\\right)^2+\\left({{cy}}-{{by;()}}\\right)^2={{eval:cx-bx;()}}^2+{{eval:cy-by;()}}^2={{eval:(cx-bx)^2+(cy-by)^2}}$.",
+					"{{if:fiso==1|$AB^2=AC^2$, donc $AB=AC$ : le triangle est isocèle en $A$.|$AB^2\\neq AC^2$, donc $AB\\neq AC$ : le triangle n'est pas isocèle en $A$.}}",
+					"$AB^2+AC^2={{ab2}}+{{ac2}}={{eval:ab2+ac2}}$ et $BC^2={{bc2}}$. {{if:frect==1|Ils sont égaux : d'après la réciproque du théorème de Pythagore, le triangle est rectangle en $A$.|Ils sont différents : d'après le théorème de Pythagore, le triangle n'est pas rectangle en $A$.}}",
+					"Conclusion : {{if:gen==0|$ABC$ est $\\textcolor{{{color:primary.0}}}{\\text{rectangle en }A}$, mais pas isocèle en $A$.|{{if:gen==1|$ABC$ est $\\textcolor{{{color:primary.0}}}{\\text{isocèle en }A}$, mais pas rectangle en $A$.|{{if:gen==2|$ABC$ est $\\textcolor{{{color:primary.0}}}{\\text{rectangle et isocèle en }A}$.|$ABC$ n'est $\\textcolor{{{color:primary.0}}}{\\text{ni rectangle en }A\\text{, ni isocèle en }A}$.}}}}}}"
+				]
+			},
+			"hint": "Compare $AB^2$ et $AC^2$ pour savoir si le triangle est isocèle en $A$. Pour l'angle droit en $A$, pense à la réciproque du théorème de Pythagore."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère le parallélogramme $ABCD$ avec $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$, $C({{cx}}\\,;\\,{{cy}})$ et $D({{dx}}\\,;\\,{{dy}})$.\n\n**1.** Calcule les carrés des longueurs des diagonales, $AC^2$ et $BD^2$, puis ceux de deux côtés consécutifs, $AB^2$ et $AD^2$.\n\n$AC^2=?$, $BD^2=?$, $AB^2=?$ et $AD^2=?$\n\n**2.** Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $ABCD$ est un losange.\n- $ABCD$ est un rectangle.\n- $ABCD$ est un carré.\n- Aucun des trois.\n```",
+			"variables": [
+				{
+					"name": "gen",
+					"expression": "0..3"
+				},
+				{
+					"name": "w1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "w2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "kk",
+					"expression": "1..2"
+				},
+				{
+					"name": "mm",
+					"expression": "1..2"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ep",
+					"expression": "1|-1"
+				},
+				{
+					"name": "li",
+					"expression": "0..5"
+				},
+				{
+					"name": "sl1",
+					"expression": "1|-1"
+				},
+				{
+					"name": "sl2",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ta",
+					"expression": "0..3"
+				},
+				{
+					"name": "pp",
+					"expression": "{{if:li==0|1|{{if:li==1|2|{{if:li==2|1|{{if:li==3|3|{{if:li==4|2|3}}}}}}}}}}"
+				},
+				{
+					"name": "qq",
+					"expression": "{{if:li==0|2|{{if:li==1|1|{{if:li==2|3|{{if:li==3|1|{{if:li==4|3|2}}}}}}}}}}"
+				},
+				{
+					"name": "u1",
+					"expression": "{{if:gen==0|{{eval:kk*w1}}|{{if:gen==1|{{eval:sl1*pp}}|{{if:gen==2|{{eval:kk*w1}}|{{eval:kk*w1}}}}}}}}"
+				},
+				{
+					"name": "u2",
+					"expression": "{{if:gen==0|{{eval:kk*w2}}|{{if:gen==1|{{eval:sl2*qq}}|{{if:gen==2|{{eval:kk*w2}}|{{eval:kk*w2}}}}}}}}"
+				},
+				{
+					"name": "v1",
+					"expression": "{{if:gen==0|{{eval:sg*(3-kk)*(-w2)}}|{{if:gen==1|{{if:ta==0|{{u2}}|{{if:ta==1|{{eval:-u2}}|{{if:ta==2|{{u1}}|{{eval:-u1}}}}}}}}|{{if:gen==2|{{eval:sg*kk*(-w2)}}|{{eval:sg*mm*(-w2)+ep*w1}}}}}}}}"
+				},
+				{
+					"name": "v2",
+					"expression": "{{if:gen==0|{{eval:sg*(3-kk)*w1}}|{{if:gen==1|{{if:ta==0|{{u1}}|{{if:ta==1|{{eval:-u1}}|{{if:ta==2|{{eval:-u2}}|{{u2}}}}}}}}|{{if:gen==2|{{eval:sg*kk*w1}}|{{eval:sg*mm*w1+ep*w2}}}}}}}}"
+				},
+				{
+					"name": "frect",
+					"expression": "{{if:gen==0|1|{{if:gen==1|0|{{if:gen==2|1|0}}}}}}"
+				},
+				{
+					"name": "fiso",
+					"expression": "{{if:gen==0|0|{{if:gen==1|1|{{if:gen==2|1|0}}}}}}"
+				},
+				{
+					"name": "loax",
+					"expression": "eval:-5-(min(min(min(0,u1),v1),u1+v1))"
+				},
+				{
+					"name": "hiax",
+					"expression": "eval:max(loax,5-(max(max(max(0,u1),v1),u1+v1)))"
+				},
+				{
+					"name": "ax",
+					"expression": "{{loax}}..{{hiax}}"
+				},
+				{
+					"name": "loay",
+					"expression": "eval:-5-(min(min(min(0,u2),v2),u2+v2))"
+				},
+				{
+					"name": "hiay",
+					"expression": "eval:max(loay,5-(max(max(max(0,u2),v2),u2+v2)))"
+				},
+				{
+					"name": "ay",
+					"expression": "{{loay}}..{{hiay}}"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+u1"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+u2"
+				},
+				{
+					"name": "cx",
+					"expression": "eval:ax+u1+v1"
+				},
+				{
+					"name": "cy",
+					"expression": "eval:ay+u2+v2"
+				},
+				{
+					"name": "dx",
+					"expression": "eval:ax+v1"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:ay+v2"
+				},
+				{
+					"name": "ab2",
+					"expression": "eval:u1^2+u2^2"
+				},
+				{
+					"name": "ad2",
+					"expression": "eval:v1^2+v2^2"
+				},
+				{
+					"name": "ac2",
+					"expression": "eval:(u1+v1)^2+(u2+v2)^2"
+				},
+				{
+					"name": "bd2",
+					"expression": "eval:(v1-u1)^2+(v2-u2)^2"
+				},
+				{
+					"name": "rep",
+					"expression": "{{if:gen==0|1|{{if:gen==1|0|{{if:gen==2|0;1;2|3}}}}}}"
+				}
+			],
+			"conditions": [
+				"w1*w1+w2*w2 != 0",
+				"(max(max(max(0,u1),v1),u1+v1))-(min(min(min(0,u1),v1),u1+v1)) <= 10",
+				"(max(max(max(0,u2),v2),u2+v2))-(min(min(min(0,u2),v2),u2+v2)) <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(cx-ax)^2+(cy-ay)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cx-ax)+(cy-ay)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((cx-ax)+(cy-ay))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(ax+cx)^2+(ay+cy)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(dx-bx)^2+(dy-by)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(dx-bx)+(dy-by)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((dx-bx)+(dy-by))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(bx+dx)^2+(by+dy)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(bx-ax)^2+(by-ay)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bx-ax)+(by-ay)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((bx-ax)+(by-ay))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(ax+bx)^2+(ay+by)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(dx-ax)^2+(dy-ay)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(dx-ax)+(dy-ay)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((dx-ax)+(dy-ay))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(ax+dx)^2+(ay+dy)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{rep}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En repère orthonormé, $AB^2=\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2$ (on compare les carrés des longueurs : pas de racine à calculer). $AC^2=\\left({{cx}}-{{ax;()}}\\right)^2+\\left({{cy}}-{{ay;()}}\\right)^2={{eval:cx-ax;()}}^2+{{eval:cy-ay;()}}^2={{eval:(cx-ax)^2+(cy-ay)^2}}$ ; $BD^2=\\left({{dx}}-{{bx;()}}\\right)^2+\\left({{dy}}-{{by;()}}\\right)^2={{eval:dx-bx;()}}^2+{{eval:dy-by;()}}^2={{eval:(dx-bx)^2+(dy-by)^2}}$ ; $AB^2=\\left({{bx}}-{{ax;()}}\\right)^2+\\left({{by}}-{{ay;()}}\\right)^2={{eval:bx-ax;()}}^2+{{eval:by-ay;()}}^2={{eval:(bx-ax)^2+(by-ay)^2}}$ ; $AD^2=\\left({{dx}}-{{ax;()}}\\right)^2+\\left({{dy}}-{{ay;()}}\\right)^2={{eval:dx-ax;()}}^2+{{eval:dy-ay;()}}^2={{eval:(dx-ax)^2+(dy-ay)^2}}$.",
+					"{{if:frect==1|$AC^2=BD^2$ : les diagonales ont la même longueur, le parallélogramme $ABCD$ est un rectangle.|$AC^2\\neq BD^2$ : les diagonales n'ont pas la même longueur, $ABCD$ n'est pas un rectangle.}}",
+					"{{if:fiso==1|$AB^2=AD^2$ : deux côtés consécutifs ont la même longueur, le parallélogramme $ABCD$ est un losange.|$AB^2\\neq AD^2$ : deux côtés consécutifs n'ont pas la même longueur, $ABCD$ n'est pas un losange.}}",
+					"Conclusion : {{if:gen==0|$ABCD$ est un $\\textcolor{{{color:primary.0}}}{\\text{rectangle}}$, pas un losange, donc pas un carré.|{{if:gen==1|$ABCD$ est un $\\textcolor{{{color:primary.0}}}{\\text{losange}}$, pas un rectangle, donc pas un carré.|{{if:gen==2|$ABCD$ est à la fois un losange et un rectangle : c'est un $\\textcolor{{{color:primary.0}}}{\\text{carré}}$. On coche les trois réponses : losange, rectangle et carré.|$ABCD$ n'est ni un losange, ni un rectangle (donc pas un carré) : $\\textcolor{{{color:primary.0}}}{\\text{aucun des trois}}$.}}}}}}"
+				]
+			},
+			"hint": "Un parallélogramme dont les diagonales ont la même longueur est un rectangle ; un parallélogramme qui a deux côtés consécutifs de même longueur est un losange."
+		},
+		{
+			"statement": "Dans un repère orthonormé $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{bx}}\\,;\\,{{by}})$, $C({{cx}}\\,;\\,{{cy}})$ et $D({{dx}}\\,;\\,{{dy}})$.\n\n**1.** Calcule les coordonnées du milieu $I$ de $[AC]$ et du milieu $J$ de $[BD]$.\n\n$I(?\\,;\\,?)$ et $J(?\\,;\\,?)$\n\n**2.** Calcule $AB^2$, $AD^2$ et $BD^2$.\n\n$AB^2=?$, $AD^2=?$ et $BD^2=?$\n\n**3.** Que peut-on dire du parallélogramme $ABCD$ ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $ABCD$ est un losange.\n- $ABCD$ est un rectangle.\n- $ABCD$ est un carré.\n- Aucun des trois.\n```",
+			"variables": [
+				{
+					"name": "gen",
+					"expression": "0..3"
+				},
+				{
+					"name": "w1",
+					"expression": "-2..2"
+				},
+				{
+					"name": "w2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "kk",
+					"expression": "1..2"
+				},
+				{
+					"name": "mm",
+					"expression": "1..2"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ep",
+					"expression": "1|-1"
+				},
+				{
+					"name": "li",
+					"expression": "0..5"
+				},
+				{
+					"name": "sl1",
+					"expression": "1|-1"
+				},
+				{
+					"name": "sl2",
+					"expression": "1|-1"
+				},
+				{
+					"name": "ta",
+					"expression": "0..3"
+				},
+				{
+					"name": "pp",
+					"expression": "{{if:li==0|1|{{if:li==1|2|{{if:li==2|1|{{if:li==3|3|{{if:li==4|2|3}}}}}}}}}}"
+				},
+				{
+					"name": "qq",
+					"expression": "{{if:li==0|2|{{if:li==1|1|{{if:li==2|3|{{if:li==3|1|{{if:li==4|3|2}}}}}}}}}}"
+				},
+				{
+					"name": "u1",
+					"expression": "{{if:gen==0|{{eval:kk*w1}}|{{if:gen==1|{{eval:sl1*pp}}|{{if:gen==2|{{eval:kk*w1}}|{{eval:kk*w1}}}}}}}}"
+				},
+				{
+					"name": "u2",
+					"expression": "{{if:gen==0|{{eval:kk*w2}}|{{if:gen==1|{{eval:sl2*qq}}|{{if:gen==2|{{eval:kk*w2}}|{{eval:kk*w2}}}}}}}}"
+				},
+				{
+					"name": "v1",
+					"expression": "{{if:gen==0|{{eval:sg*(3-kk)*(-w2)}}|{{if:gen==1|{{if:ta==0|{{u2}}|{{if:ta==1|{{eval:-u2}}|{{if:ta==2|{{u1}}|{{eval:-u1}}}}}}}}|{{if:gen==2|{{eval:sg*kk*(-w2)}}|{{eval:sg*mm*(-w2)+ep*w1}}}}}}}}"
+				},
+				{
+					"name": "v2",
+					"expression": "{{if:gen==0|{{eval:sg*(3-kk)*w1}}|{{if:gen==1|{{if:ta==0|{{u1}}|{{if:ta==1|{{eval:-u1}}|{{if:ta==2|{{eval:-u2}}|{{u2}}}}}}}}|{{if:gen==2|{{eval:sg*kk*w1}}|{{eval:sg*mm*w1+ep*w2}}}}}}}}"
+				},
+				{
+					"name": "frect",
+					"expression": "{{if:gen==0|1|{{if:gen==1|0|{{if:gen==2|1|0}}}}}}"
+				},
+				{
+					"name": "fiso",
+					"expression": "{{if:gen==0|0|{{if:gen==1|1|{{if:gen==2|1|0}}}}}}"
+				},
+				{
+					"name": "loax",
+					"expression": "eval:-5-(min(min(min(0,u1),v1),u1+v1))"
+				},
+				{
+					"name": "hiax",
+					"expression": "eval:max(loax,5-(max(max(max(0,u1),v1),u1+v1)))"
+				},
+				{
+					"name": "ax",
+					"expression": "{{loax}}..{{hiax}}"
+				},
+				{
+					"name": "loay",
+					"expression": "eval:-5-(min(min(min(0,u2),v2),u2+v2))"
+				},
+				{
+					"name": "hiay",
+					"expression": "eval:max(loay,5-(max(max(max(0,u2),v2),u2+v2)))"
+				},
+				{
+					"name": "ay",
+					"expression": "{{loay}}..{{hiay}}"
+				},
+				{
+					"name": "bx",
+					"expression": "eval:ax+u1"
+				},
+				{
+					"name": "by",
+					"expression": "eval:ay+u2"
+				},
+				{
+					"name": "cx",
+					"expression": "eval:ax+u1+v1"
+				},
+				{
+					"name": "cy",
+					"expression": "eval:ay+u2+v2"
+				},
+				{
+					"name": "dx",
+					"expression": "eval:ax+v1"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:ay+v2"
+				},
+				{
+					"name": "ab2",
+					"expression": "eval:u1^2+u2^2"
+				},
+				{
+					"name": "ad2",
+					"expression": "eval:v1^2+v2^2"
+				},
+				{
+					"name": "ac2",
+					"expression": "eval:(u1+v1)^2+(u2+v2)^2"
+				},
+				{
+					"name": "bd2",
+					"expression": "eval:(v1-u1)^2+(v2-u2)^2"
+				},
+				{
+					"name": "rep",
+					"expression": "{{if:gen==0|1|{{if:gen==1|0|{{if:gen==2|0;1;2|3}}}}}}"
+				}
+			],
+			"conditions": [
+				"w1*w1+w2*w2 != 0",
+				"(max(max(max(0,u1),v1),u1+v1))-(min(min(min(0,u1),v1),u1+v1)) <= 10",
+				"(max(max(max(0,u2),v2),u2+v2))-(min(min(min(0,u2),v2),u2+v2)) <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(ax+cx)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cx-ax)/2}}",
+							"message": "Le milieu a pour coordonnées la demi-somme des coordonnées, pas la demi-différence.",
+							"label": "Demi-différence"
+						},
+						{
+							"answer": "{{eval:ax+cx}}",
+							"message": "N'oublie pas de diviser la somme des coordonnées par $2$.",
+							"label": "Somme non divisée par 2"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(ay+cy)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cy-ay)/2}}",
+							"message": "Le milieu a pour coordonnées la demi-somme des coordonnées, pas la demi-différence.",
+							"label": "Demi-différence"
+						},
+						{
+							"answer": "{{eval:ay+cy}}",
+							"message": "N'oublie pas de diviser la somme des coordonnées par $2$.",
+							"label": "Somme non divisée par 2"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(bx+dx)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(dx-bx)/2}}",
+							"message": "Le milieu a pour coordonnées la demi-somme des coordonnées, pas la demi-différence.",
+							"label": "Demi-différence"
+						},
+						{
+							"answer": "{{eval:bx+dx}}",
+							"message": "N'oublie pas de diviser la somme des coordonnées par $2$.",
+							"label": "Somme non divisée par 2"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(by+dy)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(dy-by)/2}}",
+							"message": "Le milieu a pour coordonnées la demi-somme des coordonnées, pas la demi-différence.",
+							"label": "Demi-différence"
+						},
+						{
+							"answer": "{{eval:by+dy}}",
+							"message": "N'oublie pas de diviser la somme des coordonnées par $2$.",
+							"label": "Somme non divisée par 2"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(bx-ax)^2+(by-ay)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bx-ax)+(by-ay)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((bx-ax)+(by-ay))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(ax+bx)^2+(ay+by)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(dx-ax)^2+(dy-ay)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(dx-ax)+(dy-ay)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((dx-ax)+(dy-ay))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(ax+dx)^2+(ay+dy)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(dx-bx)^2+(dy-by)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(dx-bx)+(dy-by)}}",
+							"message": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées.",
+							"label": "Écarts non élevés au carré"
+						},
+						{
+							"answer": "{{eval:((dx-bx)+(dy-by))^2}}",
+							"message": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée.",
+							"label": "Carré de la somme des écarts"
+						},
+						{
+							"answer": "{{eval:(bx+dx)^2+(by+dy)^2}}",
+							"message": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré.",
+							"label": "Sommes au lieu de différences"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{rep}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I\\left(\\dfrac{ {{ax}}+{{cx;()}} }{2}\\,;\\,\\dfrac{ {{ay}}+{{cy;()}} }{2}\\right)$, soit $I({{eval:(ax+cx)/2;d}}\\,;\\,{{eval:(ay+cy)/2;d}})$ ; $J\\left(\\dfrac{ {{bx}}+{{dx;()}} }{2}\\,;\\,\\dfrac{ {{by}}+{{dy;()}} }{2}\\right)$, soit $J({{eval:(bx+dx)/2;d}}\\,;\\,{{eval:(by+dy)/2;d}})$. $I$ et $J$ sont confondus : les diagonales ont le même milieu, $ABCD$ est un parallélogramme.",
+					"En repère orthonormé, $AB^2=\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2$ (on compare les carrés des longueurs : pas de racine à calculer). $AB^2=\\left({{bx}}-{{ax;()}}\\right)^2+\\left({{by}}-{{ay;()}}\\right)^2={{eval:bx-ax;()}}^2+{{eval:by-ay;()}}^2={{eval:(bx-ax)^2+(by-ay)^2}}$ ; $AD^2=\\left({{dx}}-{{ax;()}}\\right)^2+\\left({{dy}}-{{ay;()}}\\right)^2={{eval:dx-ax;()}}^2+{{eval:dy-ay;()}}^2={{eval:(dx-ax)^2+(dy-ay)^2}}$ ; $BD^2=\\left({{dx}}-{{bx;()}}\\right)^2+\\left({{dy}}-{{by;()}}\\right)^2={{eval:dx-bx;()}}^2+{{eval:dy-by;()}}^2={{eval:(dx-bx)^2+(dy-by)^2}}$.",
+					"{{if:fiso==1|$AB^2=AD^2$ : deux côtés consécutifs ont la même longueur, le parallélogramme $ABCD$ est un losange.|$AB^2\\neq AD^2$ : deux côtés consécutifs n'ont pas la même longueur, $ABCD$ n'est pas un losange.}}",
+					"$AB^2+AD^2={{ab2}}+{{ad2}}={{eval:ab2+ad2}}$ et $BD^2={{bd2}}$. {{if:frect==1|Ils sont égaux : d'après la réciproque du théorème de Pythagore, $\\widehat{BAD}$ est droit. Un parallélogramme qui a un angle droit est un rectangle.|Ils sont différents : $\\widehat{BAD}$ n'est pas droit, le parallélogramme $ABCD$ n'est pas un rectangle.}}",
+					"Conclusion : {{if:gen==0|$ABCD$ est un $\\textcolor{{{color:primary.0}}}{\\text{rectangle}}$, pas un losange, donc pas un carré.|{{if:gen==1|$ABCD$ est un $\\textcolor{{{color:primary.0}}}{\\text{losange}}$, pas un rectangle, donc pas un carré.|{{if:gen==2|$ABCD$ est à la fois un losange et un rectangle : c'est un $\\textcolor{{{color:primary.0}}}{\\text{carré}}$. On coche les trois réponses : losange, rectangle et carré.|$ABCD$ n'est ni un losange, ni un rectangle (donc pas un carré) : $\\textcolor{{{color:primary.0}}}{\\text{aucun des trois}}$.}}}}}}"
+				]
+			},
+			"hint": "Un quadrilatère dont les diagonales ont le même milieu est un parallélogramme. Compare ensuite $AB^2$ et $AD^2$, puis $AB^2+AD^2$ et $BD^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "V0 genre 0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5", "20", "25", "0"]
+		},
+		{
+			"description": "V0 genre 0, choix 1",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "20", "25", "1"]
+		},
+		{
+			"description": "V0 genre 0, choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "20", "25", "2"]
+		},
+		{
+			"description": "V0 genre 0, choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "20", "25", "3"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AB²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["3", "20", "25", "0"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (AB²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["9", "20", "25", "0"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (BC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["5", "20", "-1", "0"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (BC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["5", "20", "1", "0"]
+		},
+		{
+			"description": "V0 genre 1 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "2",
+				"sl1": "-1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10", "10", "32", "1"]
+		},
+		{
+			"description": "V0 genre 1, choix 0",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "2",
+				"sl1": "-1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10", "10", "32", "0"]
+		},
+		{
+			"description": "V0 genre 1, choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "2",
+				"sl1": "-1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10", "10", "32", "2"]
+		},
+		{
+			"description": "V0 genre 1, choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "2",
+				"sl1": "-1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10", "10", "32", "3"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "2",
+				"sl1": "-1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["10", "2", "32", "1"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (AC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "2",
+				"sl1": "-1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["10", "4", "32", "1"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "2",
+				"sl1": "-1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["10", "74", "32", "1"]
+		},
+		{
+			"description": "V0 genre 2 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20", "20", "40", "2"]
+		},
+		{
+			"description": "V0 genre 2, choix 0",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["20", "20", "40", "0"]
+		},
+		{
+			"description": "V0 genre 2, choix 1",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["20", "20", "40", "1"]
+		},
+		{
+			"description": "V0 genre 2, choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["20", "20", "40", "3"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["20", "2", "40", "2"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (AC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["20", "4", "40", "2"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["20", "52", "40", "2"]
+		},
+		{
+			"description": "V0 genre 3 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5", "25", "40", "3"]
+		},
+		{
+			"description": "V0 genre 3, choix 0",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "25", "40", "0"]
+		},
+		{
+			"description": "V0 genre 3, choix 1",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "25", "40", "1"]
+		},
+		{
+			"description": "V0 genre 3, choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "25", "40", "2"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AB²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["1", "25", "40", "3"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AB²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["17", "25", "40", "3"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (BC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["5", "25", "4", "3"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (BC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["5", "25", "16", "3"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (BC²)",
+			"variationIndex": 0,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "-1",
+				"kk": "1",
+				"mm": "2",
+				"sg": "1",
+				"ep": "-1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["5", "25", "32", "3"]
+		},
+		{
+			"description": "V1 genre 0 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["25", "25", "5", "20", "1"]
+		},
+		{
+			"description": "V1 rectangle : losange",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["25", "25", "5", "20", "0"]
+		},
+		{
+			"description": "V1 rectangle : carré coché à tort",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["25", "25", "5", "20", "1;2"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AC²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["5", "25", "5", "20", "1"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AC²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "0",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-3",
+				"ay": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["37", "25", "5", "20", "1"]
+		},
+		{
+			"description": "V1 genre 1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "4",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "2",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["16", "36", "13", "13", "0"]
+		},
+		{
+			"description": "V1 losange : carré coché à tort",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "4",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "2",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["16", "36", "13", "13", "0;2"]
+		},
+		{
+			"description": "V1 losange : rectangle",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "4",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "2",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["16", "36", "13", "13", "1"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (BD²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "4",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "2",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["16", "-6", "13", "13", "0"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (BD²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "4",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "2",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["16", "4", "13", "13", "0"]
+		},
+		{
+			"description": "V1 genre 2 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10", "10", "5", "5", "0;1;2"]
+		},
+		{
+			"description": "V1 carré : ordre de coche différent",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10", "10", "5", "5", "2;0;1"]
+		},
+		{
+			"description": "V1 carré coché seul (losange et rectangle oubliés)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["10", "10", "5", "5", "2"]
+		},
+		{
+			"description": "V1 carré : losange et rectangle sans carré",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["10", "10", "5", "5", "0;1"]
+		},
+		{
+			"description": "V1 carré : aucun des trois",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10", "10", "5", "5", "3"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AB²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["10", "10", "3", "5", "0;1;2"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (AB²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["10", "10", "9", "5", "0;1;2"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AB²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "2",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["10", "10", "25", "5", "0;1;2"]
+		},
+		{
+			"description": "V1 genre 3 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "0",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["40", "8", "16", "8", "3"]
+		},
+		{
+			"description": "V1 quelconque : rectangle",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "0",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["40", "8", "16", "8", "1"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AD²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "0",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["40", "8", "16", "4", "3"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (AD²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "0",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["40", "8", "16", "16", "3"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AD²)",
+			"variationIndex": 1,
+			"variables": {
+				"gen": "3",
+				"w1": "2",
+				"w2": "0",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["40", "8", "16", "36", "3"]
+		},
+		{
+			"description": "V2 genre 0 : juste",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "0",
+				"w1": "-1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3", "-1.5", "-3", "-1.5", "20", "5", "25", "1"]
+		},
+		{
+			"description": "V2 genre 0 : carré coché",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "0",
+				"w1": "-1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-3", "-1.5", "-3", "-1.5", "20", "5", "25", "2"]
+		},
+		{
+			"description": "V2 : demi-différence (x_I)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "0",
+				"w1": "-1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le milieu a pour coordonnées la demi-somme des coordonnées, pas la demi-différence."
+			},
+			"answers": ["-2", "-1.5", "-3", "-1.5", "20", "5", "25", "1"]
+		},
+		{
+			"description": "V2 : somme non divisée (y_J)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "0",
+				"w1": "-1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme des coordonnées par $2$."
+			},
+			"answers": ["-3", "-1.5", "-3", "-3", "20", "5", "25", "1"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AB²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "0",
+				"w1": "-1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["-3", "-1.5", "-3", "-1.5", "2", "5", "25", "1"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (AB²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "0",
+				"w1": "-1",
+				"w2": "2",
+				"kk": "2",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-1",
+				"ay": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["-3", "-1.5", "-3", "-1.5", "4", "5", "25", "1"]
+		},
+		{
+			"description": "V2 genre 1 : juste",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "1",
+				"sl1": "1",
+				"sl2": "-1",
+				"ta": "3",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3", "-1", "-3", "-1", "5", "5", "16", "0"]
+		},
+		{
+			"description": "V2 genre 1 : carré coché",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "1",
+				"sl1": "1",
+				"sl2": "-1",
+				"ta": "3",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-3", "-1", "-3", "-1", "5", "5", "16", "2"]
+		},
+		{
+			"description": "V2 : demi-différence (x_I)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "1",
+				"sl1": "1",
+				"sl2": "-1",
+				"ta": "3",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le milieu a pour coordonnées la demi-somme des coordonnées, pas la demi-différence."
+			},
+			"answers": ["0", "-1", "-3", "-1", "5", "5", "16", "0"]
+		},
+		{
+			"description": "V2 : somme non divisée (y_J)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "1",
+				"sl1": "1",
+				"sl2": "-1",
+				"ta": "3",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme des coordonnées par $2$."
+			},
+			"answers": ["-3", "-1", "-3", "-2", "5", "5", "16", "0"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AD²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "1",
+				"sl1": "1",
+				"sl2": "-1",
+				"ta": "3",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["-3", "-1", "-3", "-1", "5", "-3", "16", "0"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (AD²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "1",
+				"sl1": "1",
+				"sl2": "-1",
+				"ta": "3",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["-3", "-1", "-3", "-1", "5", "9", "16", "0"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AD²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "1",
+				"w1": "1",
+				"w2": "2",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "1",
+				"sl1": "1",
+				"sl2": "-1",
+				"ta": "3",
+				"ax": "-3",
+				"ay": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["-3", "-1", "-3", "-1", "5", "65", "16", "0"]
+		},
+		{
+			"description": "V2 genre 2 : juste",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "2",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-1.5", "0.5", "-1.5", "0.5", "5", "5", "10", "0;1;2"]
+		},
+		{
+			"description": "V2 carré coché seul",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "2",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["-1.5", "0.5", "-1.5", "0.5", "5", "5", "10", "2"]
+		},
+		{
+			"description": "V2 : demi-différence (x_I)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "2",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le milieu a pour coordonnées la demi-somme des coordonnées, pas la demi-différence."
+			},
+			"answers": ["0.5", "0.5", "-1.5", "0.5", "5", "5", "10", "0;1;2"]
+		},
+		{
+			"description": "V2 : somme non divisée (y_J)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "2",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme des coordonnées par $2$."
+			},
+			"answers": ["-1.5", "0.5", "-1.5", "1", "5", "5", "10", "0;1;2"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (BD²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "2",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["-1.5", "0.5", "-1.5", "0.5", "5", "5", "-2", "0;1;2"]
+		},
+		{
+			"description": "Erreur : carré de la somme des écarts (BD²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "2",
+				"w1": "2",
+				"w2": "1",
+				"kk": "1",
+				"mm": "1",
+				"sg": "1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "-2",
+				"ay": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré la somme des écarts : il faut additionner les carrés des écarts, un par coordonnée."
+			},
+			"answers": ["-1.5", "0.5", "-1.5", "0.5", "5", "5", "4", "0;1;2"]
+		},
+		{
+			"description": "V2 genre 3 : juste",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "3",
+				"w1": "1",
+				"w2": "-1",
+				"kk": "2",
+				"mm": "2",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.5", "0.5", "0.5", "0.5", "8", "10", "10", "3"]
+		},
+		{
+			"description": "V2 genre 3 : carré coché",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "3",
+				"w1": "1",
+				"w2": "-1",
+				"kk": "2",
+				"mm": "2",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0.5", "0.5", "0.5", "0.5", "8", "10", "10", "2"]
+		},
+		{
+			"description": "V2 : somme non divisée (y_J)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "3",
+				"w1": "1",
+				"w2": "-1",
+				"kk": "2",
+				"mm": "2",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser la somme des coordonnées par $2$."
+			},
+			"answers": ["0.5", "0.5", "0.5", "1", "8", "10", "10", "3"]
+		},
+		{
+			"description": "Erreur : écarts non élevés au carré (AB²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "3",
+				"w1": "1",
+				"w2": "-1",
+				"kk": "2",
+				"mm": "2",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas élevé les écarts au carré : on additionne les carrés des écarts de coordonnées."
+			},
+			"answers": ["0.5", "0.5", "0.5", "0.5", "0", "10", "10", "3"]
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences (AB²)",
+			"variationIndex": 2,
+			"variables": {
+				"gen": "3",
+				"w1": "1",
+				"w2": "-1",
+				"kk": "2",
+				"mm": "2",
+				"sg": "-1",
+				"ep": "1",
+				"li": "0",
+				"sl1": "1",
+				"sl2": "1",
+				"ta": "0",
+				"ax": "0",
+				"ay": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coordonnées des deux points : ce sont leurs différences qu'on élève au carré."
+			},
+			"answers": ["0.5", "0.5", "0.5", "0.5", "20", "10", "10", "3"]
+		}
+	]
+}
