@@ -119,7 +119,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Géométrie de base                  | 6G0   | 10        | prise (2026-11-29)   | `idees-6e-geometrie-base`   |
 | Distances                          | 6G1   | 6         | publiée (2026-11-29) | `idees-6e-distances`        |
 | Cercles et disques                 | 6G2   | 9         | publiée (2026-11-29) | `idees-6e-cercles`          |
-| Médiatrices                        | 6G3   | 5         | prise (2026-11-29)   | `idees-6e-mediatrices`      |
+| Médiatrices                        | 6G3   | 5         | publiée (2026-11-29) | `idees-6e-mediatrices`      |
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
 | Bissectrices                       | 6G5   | 3         | publiée (2026-11-29) | `idees-6e-bissectrices`     |
 | Triangles                          | 6G6   | 16        | publiée (2026-11-29) | `idees-6e-triangles`        |
@@ -170,8 +170,6 @@ de contenu appliquée en prod.
 | 464b1661 Les symboles ⊥, //, ∈, ∉                                  | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | 5834743b Les codes : angles et longueurs égaux                     | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
 | 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
-| ed444b1d Construire la médiatrice d'un segment                     | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
-| 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 | 78dcb478 Une probabilité est comprise entre 0 et 1                 | `idees-6e-probabilites`   | 2026-11-29 |                                      |
 | 101cd4bd Probabilité simple                                        | `idees-6e-probabilites`   | 2026-11-29 |                                      |
 

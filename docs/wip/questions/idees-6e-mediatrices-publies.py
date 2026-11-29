@@ -6,7 +6,7 @@ dans scripts/questions/idees-6e-mediatrices-publies/ (chantier idees-6e-mediatri
 - 9e90342c « Propriété caractéristique de la médiatrice » : fiches F2 (d, e, f) et F3 (g).
 
 Phase 0 validée par David le 2026-11-29 (« je valide », journal
-docs/wip/idees-6e-mediatrices-progress.md).
+docs/archive/wip/idees-6e-mediatrices/idees-6e-mediatrices-progress.md).
 
 Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de leur variation) ;
 la migration de contenu est générée par scripts/questions/migration-contenu.ts. Seuls `variations`

@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3409._
+_Mis à jour le 2026-11-29, chantier clos et versé._
 
-- **État** : #3409 mergée (5 variations, migration de contenu 20261129180441 jouée en prod : ed444b1d a 2
-  variations, 9e90342c en a 7) ; série de relecture `scripts/series/6-relecture-idees-6e-mediatrices-publies.json`
-  enregistrée en prod (96912504) · **Prochaine action** : lire les verdicts de `question_template_reviews` après la
-  relecture de David, corriger, puis rubrique « publiée » et réservations levées · **En attente de David** : la
-  relecture de la série dans `/dev/modeles` · **Pièges en cours** : le dépôt principal porte des modifications
-  d'autres sessions (pull refusé) : journal mis à jour dans le worktree · **Worktree / branche** :
-  `../ubumaths-wt-idees-6e-mediatrices-relecture`, `chore/idees-6e-mediatrices-relecture`
+- **État** : clos. ed444b1d v2 et 9e90342c v4 à v7 en prod (#3409, migration 20261129180441), série de relecture
+  96912504 (#3418), relecture validée par David (dans la conversation, aucun verdict en base). Rubrique
+  « publiée », réservations levées. Outil O1 → n° 99 de `outils-manquants.md`.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun.
 
 ## Phase 0 (fiches, recommandations)
 
@@ -52,6 +52,8 @@ personne ne gagne d'accès (contenu de modèles).
 
 ## Journal
 
+- 2026-11-29 : #3418 mergée (série 96912504). David valide la relecture ; rubrique « publiée », réservations levées,
+  journal versé.
 - 2026-11-29 : #3409 mergée ; `db:migrate` lancé par David (deux migrations en attente, la mienne et celle de
   `questions-2de`) ; contenu vérifié en prod. Série de relecture écrite et enregistrée par David
   (96912504).
