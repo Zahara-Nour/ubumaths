@@ -48,6 +48,7 @@ import {
 	regionCircles,
 	regionTools,
 	triangleTools,
+	hypotenuseOf,
 	rightAngleOf,
 	isRuledLength,
 	isDiagonalRectangleCheck,
@@ -333,19 +334,15 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 		}
 		lengths.push(read);
 	}
-	// Triangle rectangle (n° 20) : l'angle droit, seul ou avec la longueur du côté qui le porte
+	// Triangle rectangle (n° 20) : l'angle droit, seul ou avec la longueur d'un côté vers C,
+	// celui qui le porte ou l'hypoténuse (outil n° 96 : `CAB = 90 ; BC = 5 cm`)
 	const right = angles.find((g) => g.measure === 90);
 	if (right) {
 		const vertex = right.vertex;
 		const leg = `${vertex}${c}`;
 		if (angles.length === 2) {
 			throw new LineError(
-				`triangle ${name} : l’angle droit en ${vertex} se construit à l’équerre ; il se donne seul ou avec la longueur de [${leg}], pas avec un autre angle`
-			);
-		}
-		if (lengths.length === 1 && lengths[0].side[0] !== vertex) {
-			throw new LineError(
-				`triangle ${name} : l’angle droit en ${vertex} se donne avec la longueur de [${leg}] (le côté qui le porte), pas celle de [${lengths[0].side.join('')}]`
+				`triangle ${name} : l’angle droit en ${vertex} se construit à l’équerre ; il se donne seul, avec la longueur de [${leg}] ou avec celle de l’hypoténuse [${right.base}${c}], pas avec un autre angle`
 			);
 		}
 		return { kind: 'triangle', points: [a, b, c], lengths, angles: [right], line };
@@ -1405,6 +1402,11 @@ function coherenceError(
 			return null;
 		}
 		const right = rightAngleOf(check);
+		// Outil n° 96 (Q3, 2026-11-29) : l'hypoténuse au compas, sur papier uni seulement
+		const hypotenuse = hypotenuseOf(check);
+		if (hypotenuse && grid) {
+			return `triangle ${name} : l’hypoténuse [${hypotenuse.side.join('')}] se construit au compas sur papier uni (sur quadrillage, ${check.points[2]} ne tombe pas sur un nœud) ; retirer « grille: » (ou écrire « grille: non »)`;
+		}
 		// PR 4 de `regle-graduee` (triangle rectangle) et chantier `triangle-cote-cm` (quelconque) :
 		// les cm, sur papier uni seulement ; toutes les longueurs en cm, ou aucune (décision de
 		// David du 2026-11-14 : une seule façon de prendre les longueurs par question)
@@ -1446,7 +1448,7 @@ function coherenceError(
 			if (missing) {
 				return grid
 					? `triangle ${name} : sur quadrillage, les côtés se tracent au segment (outils: segment)`
-					: `triangle ${name} : l’angle droit se construit à l’équerre${check.lengths.length === 0 ? '' : check.lengths.some(isRuledLength) ? ', la longueur à la règle graduée' : ', la longueur au report'}, puis les côtés au segment (outils: ${allowed.join(', ')})`;
+					: `triangle ${name} : l’angle droit se construit à l’équerre${check.lengths.length === 0 ? '' : hypotenuse && check.lengths.some(isRuledLength) ? ', l’hypoténuse au compas ouvert sur la règle graduée' : check.lengths.some(isRuledLength) ? ', la longueur à la règle graduée' : ', la longueur au report'}, puis les côtés au segment (outils: ${allowed.join(', ')})`;
 			}
 			return null;
 		}

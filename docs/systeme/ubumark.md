@@ -958,7 +958,9 @@ longueurs de [AC] et [BC] (dans n'importe quel ordre, `CA` admis) par un segment
 un angle par trois lettres, le sommet A ou B au milieu (`triangle ABC : CAB = 40 ; ABC = 65`, somme < 180 ;
 `triangle ABC : AC = u ; CAB = 40`, l'angle au bout du côté donné), palette `triangleTools` (Rapporteur ·
 Règle · Segment, plus Report · Compas avec une longueur) ; ou le triangle rectangle (n° 20) : un angle de 90°
-(`rightAngleOf`), seul ou avec la longueur du côté qui le porte (`triangle ABC : CAB = 90 ; AC = u`), palette
+(`rightAngleOf`), seul ou avec la longueur du côté qui le porte (`triangle ABC : CAB = 90 ; AC = u`) ou de
+l'hypoténuse (`CAB = 90 ; BC = 5 cm` ou `BC = w`, `hypotenuseOf`, outil n° 96 : papier uni seulement, palette
+Segment · Équerre · Compas · Règle graduée en cm, Segment · Équerre · Report à reporter), palette
 Segment · Équerre (· Report) sur papier uni, Segment seul sur quadrillage, où la longueur s'écrit
 `AC = 3 carreaux` (`TRIANGLE_SQUARES_REGEX`, unité obligatoire, 1..50, `TriangleLength.squares`) ou par deux
 points ; ou, sur papier uni, en cm (`AC = 4 cm`, `TRIANGLE_RULED_REGEX` lue par `readLengthText`, au mm

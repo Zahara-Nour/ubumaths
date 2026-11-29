@@ -348,6 +348,20 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 				'Le côté [AB] est tracé ; « CAB = 90 » demande l’angle droit en A, à l’équerre, et « AC = 4 cm » la longueur de [AC] à la règle graduée (aussi « 3,5 cm », « 3 cm 5 mm », « 35 mm » : au millimètre près ; une unité de la figure vaut 1 cm). L’élève reçoit le segment, l’équerre et la règle graduée : équerre le long de (AB) en A, règle posée le 0 en A le long de la perpendiculaire, [AC] arrêté sur la graduation, puis [BC]. Les deux côtés de (AB) sont justes. Messages : « Ton côté [AC] est tracé à l’œil : utilise l’équerre » ; un C hors d’une graduation d’une règle posée en A avant le côté : « Ton point C est placé à l’œil : arrête [AC] sur une graduation de la règle » ; « Ton côté [AC] mesure 3,8 cm au lieu de 4 cm » (lu au bout du trait : [AC] prolongé au-delà de C mesure ce qu’il montre) ; plusieurs C : « Trace un seul triangle ABC ». Papier uni seulement ; refusés à la publication : un côté plus long que la règle, C hors de la fenêtre des deux côtés. À la correction, la perpendiculaire, la règle posée en A et l’angle droit codé.'
 		},
 		{
+			title: 'Construire un triangle rectangle dont l’hypoténuse est donnée (équerre et compas)',
+			source: fence(
+				'figure-a-completer',
+				'fenetre: 0 ; 12 ; 0 ; 8',
+				'verifier: triangle ABC : CAB = 90 ; BC = 5 cm',
+				'---',
+				'A = point(3, 2)',
+				'B = point(7, 2)',
+				's = segment(A, B)'
+			),
+			explanation:
+				'Le côté [AB] est tracé ; « CAB = 90 » demande l’angle droit en A, à l’équerre, et « BC = 5 cm » la longueur de l’hypoténuse [BC], le côté opposé à l’angle droit. L’élève reçoit le segment, l’équerre, le compas et la règle graduée : équerre le long de (AB) en A, compas ouvert sur 5 cm à la règle et piqué en B, C au croisement de l’arc et de la perpendiculaire, puis [AC] et [BC]. Aussi « BC = w » (un segment de la figure à reporter : segment, équerre et report, report de w piqué en B). Les deux côtés de (AB) sont justes. Messages : « Ton côté [AC] est tracé à l’œil : utilise l’équerre » ; C sans arc du compas piqué en B (la règle tournée autour de B, par exemple) : « Ton sommet C est placé à l’œil : construis-le avec ton compas » ; compas ouvert sans la règle : le message du compas ; « Ton côté [BC] mesure 6 cm au lieu de 5 cm » ; plusieurs C : « Trace un seul triangle ABC ». Papier uni seulement ; refusés à la publication : une hypoténuse pas plus longue que [AB], plus longue que la règle, C hors de la fenêtre des deux côtés. À la correction, la perpendiculaire, l’arc du compas, la règle posée en B et l’angle droit codé.'
+		},
+		{
 			title: 'Construire un triangle de trois longueurs en cm (compas et règle graduée)',
 			source: fence(
 				'figure-a-completer',
