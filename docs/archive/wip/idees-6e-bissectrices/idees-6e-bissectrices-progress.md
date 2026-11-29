@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3406._
+_Mis à jour le 2026-11-29, chantier clos et versé._
 
-- **État** : #3406 mergée, `db:migrate` fait (seule migration en attente) ; en prod, e60b68f8 a 5 variations et
-  18 specs, 03bf0d26 en a 2 et 10 specs, toujours publiés.
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews` des deux modèles, `reviewed_at`
-  après le 2026-11-29 19 h), corriger les « À revoir », puis rubrique « publiée » et réservations levées.
-- **En attente de David** : relecture dans `/dev/modeles?titre=bissectrice` (variations 4 et 5 de e60b68f8,
-  variation 2 de 03bf0d26).
+- **État** : clos. e60b68f8 (5 variations) et 03bf0d26 (2 variations) en prod (#3406), relecture validée par
+  David (de vive voix). Rubrique « publiée », réservations levées. Aucun outil manquant.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges en cours** : copies « (essai local) » des deux modèles dans la base locale (brouillons, sans point).
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/NafJRGzjpENcGUBtykygPR (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -38,3 +36,4 @@ Aucun outil ne manque. Question d'accès : personne ne gagne d'accès (variation
   4 colonnes il débordait sur téléphone) ; figure de F1 descendue (O et A coupés pour un angle très ouvert).
 - 2026-11-29 : #3406 mergée (f64e8fcee9). `migration list --linked` : seule 20261129180344 en attente ;
   `db:migrate` fait, vérifié en prod (5 et 2 variations, 18 et 10 specs, statuts publiés).
+- 2026-11-29 : David valide la relecture (« je valide la relecture »). Rubrique publiée, journal versé.
