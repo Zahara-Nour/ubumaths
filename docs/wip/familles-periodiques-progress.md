@@ -11,8 +11,8 @@ status: PR 1 (#3371) et PR 2 (#3384) mergées ; PR 3 solveur à faire
 _Mis à jour le 2026-11-29, après #3384 (PR 3 ouverte en worktree, sonde faite)._
 
 - **État** : PR 1 (#3371) et PR 2 (#3384) mergées. PR 3 (solveur, V143, V144) : worktree créé, **sonde de la règle « base sans π » faite**, relevé en bas du journal (« PR 3 — sonde »). Rien de codé.
-- **Prochaine action** : attendre la réponse de David à la liste. Oui → la règle change dans la brique (`closestToZero` de `periodic-points/operations.ts`) et dans `domain/periodic-families.ts` (`closestToZero`), ADR 0047 amendé, les six tests d'écriture de la PR 2 réécrits ; puis V143, V144. Non → retirer la sonde, coder V143, V144 seuls.
-- **En attente de David** : (1) oui ou non à la règle « base sans π » (305 réponses de la sonde changent) ; (2) deux défauts vus en passant, à inscrire au registre ou non.
+- **Prochaine action** : attendre la réponse de David sur l'écriture à plusieurs bases (« PR 3 — deuxième sonde », en bas). Puis : règle dans la brique (`closestToZero` de `periodic-points/operations.ts`) et dans `domain/periodic-families.ts` (`closestToZero`), ADR 0047 amendé, six tests d'écriture de la PR 2 réécrits, deux écarts inscrits au registre (`tan x + 1/tan x = 2`, `1/sin(2(x))`), puis V143, V144.
+- **En attente de David** : plusieurs bases à côté d'une base sans π : au plus près de 0 (règle seule), à la suite de la base sans π, ou de part et d'autre d'elle. **Tranché le 2026-11-29** : oui à la règle « base sans π » ; oui aux deux écarts au registre, hors PR 3.
 - **Pièges en cours** : la sonde est dans l'arbre, **non commitée** (drapeau `SONDE_SANS_PI` dans les deux `closestToZero`, `src/lib/atelier/__tests__/zz-sonde-familles.test.ts`) : à retirer avant tout commit de code ; le domaine n'appelle pas le solveur (boucle) ; `displayFamilies` (2kπ/3) à ne pas casser ; repli approché pour le solveur seul ; sondes par `runInput`, jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
 - **Worktree / branche** : `../ubumaths-wt-familles-periodiques-solveur` · `feat/familles-periodiques-solveur`.
 
@@ -202,3 +202,24 @@ les met d'accord (−1, −2, 2, −2).
   sans décalage).
 - `.domaine 1/sin(2(x))` rend un texte brut avec « k·1,5707963267948966 » (54 saisies, toutes de
   la forme `1/sin(2(…))`).
+
+**Réponses de David (2026-11-29)** : oui à la règle « base sans π » ; les deux défauts au registre,
+hors de la PR 3 (vérifier d'abord si `1/sin(2x)` sans la parenthèse a le même défaut).
+
+## PR 3 — deuxième sonde : les autres bases, à côté d'une base sans π (2026-11-29)
+
+Même corpus (6 785 saisies), règle « base sans π » branchée, trois écritures des AUTRES bases :
+
+| Écriture des autres bases            | `sin(x−1) cos(2(x−1)) = 0` | `sin(x+3) cos(2(x+3)) = 0` | Change face à la règle seule |
+| ------------------------------------ | -------------------------- | -------------------------- | ---------------------------- |
+| au plus près de 0 (règle seule)      | 1 − π/4 ; 1 ; 1 + π/4      | −3 ; 3π/4 − 3 ; 5π/4 − 3   | —                            |
+| à la suite de la base sans π         | 1 ; 1 + π/4 ; 1 + 3π/4     | −3 ; π/4 − 3 ; 3π/4 − 3    | 84 `.résoudre`               |
+| de part et d'autre de la base sans π | 1 − π/4 ; 1 ; 1 + π/4      | −3 − π/4 ; −3 ; π/4 − 3    | 16 `.résoudre`               |
+
+- « À la suite » touche aussi `2cos²u − cos u − 1 = 0` (48 saisies) : −1 − 2π/3 ; −1 ; 2π/3 − 1
+  devient −1 ; 2π/3 − 1 ; 4π/3 − 1. Elle s'écarte de l'écriture sans décalage, validée
+  (−π/4 ; 0 ; π/4 et −2π/3 ; 0 ; 2π/3).
+- « De part et d'autre » rend l'écriture sans décalage, décalée : ne change que les décalages plus
+  grands qu'une demi-période.
+- `.domaine` : 0 changement, mais le corpus n'y a aucune réponse à plusieurs bases décalées
+  (`1/(sin(x+1) cos(2(x+1)))` est refusé, forme `2(…)`).
