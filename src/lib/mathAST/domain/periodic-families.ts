@@ -158,7 +158,7 @@ function piAffineValue(x: PiAffine): number {
  *   fonction, `tan(x + 1)` : −1 + π/2 + kπ) ; rien d'ajouté : elle-même ;
  * - sinon, règle commune de l'ADR 0047 (celle du solveur) : période la plus
  *   courte, chaque base au plus près de 0, en ordre croissant,
- *   `{−π/4 ; 0 ; π/4} + kπ`, `π/2 − 1 + kπ/2` ;
+ *   `{−π/4 ; 0 ; π/4} + kπ` ; la valeur sans π d'une famille est sa base, `−1 + kπ/2` ;
  * - les points isolés (hors des familles, distincts) en ordre croissant,
  *   écrits comme l'appelant.
  */

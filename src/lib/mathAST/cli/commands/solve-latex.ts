@@ -410,15 +410,56 @@ function familyMembers(
 }
 
 /**
+ * Les points isolés d'une famille (`(x − 1) cos x = 0` : 1, V143), en ordre
+ * croissant, écrits comme les solutions d'un ensemble fini — ou `null` si
+ * l'un ne s'écrit pas en degrés quand la ligne les demande.
+ */
+function isolatedMembers(
+	periodic: PeriodicSolutionFamily,
+	writing: SolutionWriting
+): { readonly latex: readonly string[]; readonly text: readonly string[] } | null {
+	const isolated = sorted(periodic.isolatedSolutions ?? []);
+	if (writing.degrees === true) {
+		const inDegrees = degreeValues(
+			isolated.map((s) => s.value),
+			writing
+		);
+		if (inDegrees !== null) return inDegrees;
+	}
+	return {
+		latex: isolated.map((s) => solutionValueLatex(s.value, writing)),
+		text: isolated.map((s) =>
+			toCustom(exactValueToShow(writing.angles(s.value), { decimal: writing.decimal }))
+		)
+	};
+}
+
+/**
  * Les membres d'une solution périodique, en LaTeX et en texte — ou `null`.
- * L'écriture du manuel d'abord (`displayFamilies` : une période par famille,
- * `sin 2x = sin x` → 2kπ ou π/3 + 2kπ/3), sinon la famille réunie.
+ * Les points isolés d'abord, puis l'écriture du manuel (`displayFamilies` :
+ * une période par famille, `sin 2x = sin x` → 2kπ ou π/3 + 2kπ/3), sinon la
+ * famille réunie.
  */
 function periodicMembers(
 	result: SolveResult,
 	writing: SolutionWriting
 ): { readonly latex: readonly string[]; readonly text: readonly string[] } | null {
 	if (result.periodicSolutions === undefined) return null;
+	const isolated = isolatedMembers(result.periodicSolutions, writing);
+	const members = familiesMembers(result, result.periodicSolutions, writing);
+	if (isolated === null || members === null) return null;
+	return {
+		latex: [...isolated.latex, ...members.latex],
+		text: [...isolated.text, ...members.text]
+	};
+}
+
+/** Les membres des familles seules : l'écriture du manuel d'abord, sinon la famille réunie. */
+function familiesMembers(
+	result: SolveResult,
+	periodic: PeriodicSolutionFamily,
+	writing: SolutionWriting
+): { readonly latex: readonly string[]; readonly text: readonly string[] } | null {
 	if (result.displayFamilies !== undefined && result.displayFamilies.length > 0) {
 		const parts = result.displayFamilies.map((f) => familyMembers(f, writing));
 		if (parts.every((p) => p !== null)) {
@@ -428,7 +469,7 @@ function periodicMembers(
 			};
 		}
 	}
-	return familyMembers(result.periodicSolutions, writing);
+	return familyMembers(periodic, writing);
 }
 
 /**

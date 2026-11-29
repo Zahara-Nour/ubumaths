@@ -15,7 +15,13 @@ import type { PeriodicSolutionFamily, Solution } from './types';
 import { add, divide, multiply, number, subtract } from '../factory';
 import { canonicalForm } from '../normal';
 import { computeNumericValue } from '../eval/numeric-value';
-import { type PointKit, unionPeriodicPoints } from '../periodic-points';
+import {
+	type PeriodicOptions,
+	type PeriodicPoints,
+	type PointKit,
+	differencePeriodicPoints,
+	unionPeriodicPoints
+} from '../periodic-points';
 
 // =============================================================================
 // Constantes
@@ -90,27 +96,61 @@ export function mergePeriodicFamilies(
 ): PeriodicSolutionFamily | null {
 	if (families.length === 0) return null;
 
-	const merged = unionPeriodicPoints(
-		families.map((f) => ({
-			bases: f.baseSolutions,
-			period: { node: f.period, numeric: f.periodNumeric },
-			isolated: f.isolatedSolutions ?? []
-		})),
-		SOLUTION_KIT,
-		{
-			approximate: true,
-			divisors: options.divisors ?? DEFAULT_DIVISORS,
-			maxDivisions: MAX_DIVISIONS,
-			maxCommonMultiple: MAX_COMMON_MULTIPLE,
-			maxPoints: Number.POSITIVE_INFINITY
-		}
-	);
-	if (merged === null || merged.period === null || merged.bases.length === 0) return null;
+	const merged = unionPeriodicPoints(families.map(pointsOf), SOLUTION_KIT, brickOptions(options));
+	return merged === null ? null : familyOf(merged);
+}
 
+/**
+ * La famille privée d'autres solutions : une famille (`removed`) et des
+ * points (`points`) — `sin 2x / sin x = 0` : kπ/2 privé des kπ → π/2 + kπ
+ * (V144). `null` si le reste ne s'écrit pas en famille : vide, ou famille
+ * privée d'un de ses points (`sin x / x` : kπ privé de 0), ou indécidable.
+ */
+export function differencePeriodicFamily(
+	family: PeriodicSolutionFamily,
+	removed: PeriodicSolutionFamily | undefined,
+	points: readonly Solution[]
+): PeriodicSolutionFamily | null {
+	const removedPoints: PeriodicPoints<Solution> =
+		removed === undefined
+			? { bases: [], period: null, isolated: points }
+			: { ...pointsOf(removed), isolated: [...(removed.isolatedSolutions ?? []), ...points] };
+	const rest = differencePeriodicPoints(
+		pointsOf(family),
+		removedPoints,
+		SOLUTION_KIT,
+		brickOptions({})
+	);
+	return rest === null ? null : familyOf(rest);
+}
+
+/** Une famille du solveur, ensemble de points de la brique. */
+function pointsOf(family: PeriodicSolutionFamily): PeriodicPoints<Solution> {
 	return {
-		baseSolutions: merged.bases,
-		period: merged.period.node,
-		periodNumeric: merged.period.numeric,
-		...(merged.isolated.length > 0 ? { isolatedSolutions: merged.isolated } : {})
+		bases: family.baseSolutions,
+		period: { node: family.period, numeric: family.periodNumeric },
+		isolated: family.isolatedSolutions ?? []
+	};
+}
+
+/** Un ensemble de la brique, famille du solveur — `null` sans famille. */
+function familyOf(points: PeriodicPoints<Solution>): PeriodicSolutionFamily | null {
+	if (points.period === null || points.bases.length === 0) return null;
+	return {
+		baseSolutions: points.bases,
+		period: points.period.node,
+		periodNumeric: points.period.numeric,
+		...(points.isolated.length > 0 ? { isolatedSolutions: points.isolated } : {})
+	};
+}
+
+/** Les réglages de la brique pour le solveur : approché permis, sans borne de points. */
+function brickOptions(options: MergeOptions): PeriodicOptions {
+	return {
+		approximate: true,
+		divisors: options.divisors ?? DEFAULT_DIVISORS,
+		maxDivisions: MAX_DIVISIONS,
+		maxCommonMultiple: MAX_COMMON_MULTIPLE,
+		maxPoints: Number.POSITIVE_INFINITY
 	};
 }
