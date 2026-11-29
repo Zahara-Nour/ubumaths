@@ -25,6 +25,11 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Algorithmique et programmation                | 2I             | 10        | prise (2026-11-29)                                         | `idees-2de-algorithmique`   |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                             |
 
+⚠️ **Python de Seconde (rubriques 2I et 2P)** : les points 414, 225, 226, 227 et 231 (écrire du Python sans
+hasard) sont publiés par le chantier `questions-2de-programmes` (5 modèles) ; les points 230, 234 et 392
+(programmes qui tirent au hasard) y sont réservés (lot 2). Ne pas créer de modèle dessus : voir
+`docs/wip/questions-2de-programmes-progress.md`.
+
 ## Première
 
 Leurs rubriques telles quelles, une ligne chacune. Comptes relevés le 2026-11-22, sans les
