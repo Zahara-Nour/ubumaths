@@ -228,26 +228,26 @@ function periodicMembers(pe: PeriodicExclusion): string[] {
 	});
 }
 
+/** Les points isolés d'abord, puis les membres des familles (ADR 0047, écriture du solveur). */
+function excludedMembers(pe: PeriodicExclusion): string[] {
+	return [...pe.isolatedPoints.map(formatMathNode), ...periodicMembers(pe)];
+}
+
 /**
  * Format a periodic exclusion as interval notation.
- * Example: "ℝ \ {π/2 + kπ : k ∈ ℤ}" ; plusieurs bases et des points isolés
- * (ADR 0047) : "ℝ \ ({k·π ; π/4 + k·π : k ∈ ℤ} ∪ {1})".
+ * Example: "ℝ \ {π/2 + k·π : k ∈ ℤ}" ; plusieurs bases et des points isolés
+ * (ADR 0047) : "ℝ \ {1 ; k·π ; π/4 + k·π : k ∈ ℤ}".
  */
 function formatPeriodicExclusionInterval(pe: PeriodicExclusion): string {
-	// ℝ \ {base + k·period : k ∈ ℤ}
-	const families = `{${periodicMembers(pe).join(' ; ')} : k ∈ ℤ}`;
-	if (pe.isolatedPoints.length === 0) return `ℝ \\ ${families}`;
-	const isolated = `{${pe.isolatedPoints.map(formatMathNode).join(' ; ')}}`;
-	return `ℝ \\ (${families} ∪ ${isolated})`;
+	return `ℝ \\ {${excludedMembers(pe).join(' ; ')} : k ∈ ℤ}`;
 }
 
 /**
  * Format a periodic exclusion as condition notation.
  * Example: "x ≠ π/2 + kπ, k ∈ ℤ" ; plusieurs bases et des points isolés :
- * "x ≠ k·π, x ≠ π/4 + k·π, x ≠ 1, k ∈ ℤ".
+ * "x ≠ 1, x ≠ k·π, x ≠ π/4 + k·π, k ∈ ℤ".
  */
 function formatPeriodicExclusionCondition(pe: PeriodicExclusion, variable: string): string {
-	// x ≠ base + kπ, k ∈ ℤ
-	const members = [...periodicMembers(pe), ...pe.isolatedPoints.map(formatMathNode)];
+	const members = excludedMembers(pe);
 	return `${members.map((m) => `${variable} ≠ ${m}`).join(', ')}, k ∈ ℤ`;
 }

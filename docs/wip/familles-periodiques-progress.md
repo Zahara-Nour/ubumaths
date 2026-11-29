@@ -1,20 +1,20 @@
 ---
 title: Familles périodiques — une forme commune au domaine et au solveur
 date: 2026-11-29
-status: PR 1 mergée (#3371) ; PR 2 domaine et PR 3 solveur à faire
+status: PR 1 mergée (#3371) ; PR 2 domaine ouverte ; PR 3 solveur à faire
 ---
 
 # Familles périodiques : une forme commune au domaine et au solveur
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3371._
+_Mis à jour le 2026-11-29, PR 2 ouverte (domaine)._
 
-- **État** : phase 0 et ADR 0047 validés par David le 2026-11-29. PR 1 mergée (#3371) : brique `src/lib/mathAST/periodic-points/`, `PeriodicExclusion` à `basePoints` + `isolatedPoints`, `PeriodicSolutionFamily.isolatedSolutions`, les deux `mergePeriodicFamilies` passent par la brique ; aucune réponse n'a changé. L117, V138, V143, V144 toujours rouges, comme prévu.
-- **Prochaine action** : PR 2, le domaine (L117, V138), dans un worktree neuf : `compute.ts`/`algebra.ts` fabriquent plusieurs bases et des points isolés. **Avant de coder** : montrer à David les réponses existantes que change la règle d'écriture commune (base la plus proche de 0 ; cas connu : `tan(1 − 2x)` et `cot(1 − 2x)` réunis, 1/2 − π/4 au lieu de 1/2) et attendre son oui. Puis PR 3, le solveur (V143, V144). Lire d'abord « Notes pour les étapes 2 et 3 » en bas.
-- **En attente de David** : rien avant la liste des réponses qui changent d'écriture (PR 2).
-- **Pièges en cours** : le domaine n'appelle pas le solveur (le solveur appelle déjà `computeDomain` : boucle) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; le repli approché de la brique est pour le solveur seul ; sondes par `runInput` dans un test vitest, jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
-- **Worktree / branche** : aucun (retirés après #3371) ; PR 2 : `../ubumaths-wt-familles-periodiques-domaine` · `feat/familles-periodiques-domaine`.
+- **État** : PR 1 mergée (#3371). PR 2 (domaine, L117, V138) ouverte depuis `feat/familles-periodiques-domaine` : `.domaine` écrit plusieurs familles et des points isolés, règle d'écriture commune branchée (6 écritures changées, validées par David), « + − » corrigé. V143, V144 toujours rouges, comme prévu.
+- **Prochaine action** : merger la PR 2 à CI verte (`pnpm pr:merger`), puis passer L117 et V138 à « corrigé » au registre. Ensuite PR 3, le solveur (V143, V144), worktree neuf. **Avant de coder la PR 3** : sonder le solveur et montrer à David la liste des réponses que changerait la règle « quand une valeur de la famille s'écrit sans π, c'est elle la base » (−1 + kπ/2 plutôt que π/2 − 1 + kπ/2) ; s'il dit oui, la règle change dans la brique pour le domaine et le solveur ensemble, ADR 0047 amendé. Lire « Notes pour les étapes 2 et 3 » et « PR 2 — fait ».
+- **En attente de David** : rien avant cette liste (PR 3).
+- **Pièges en cours** : le domaine n'appelle pas le solveur (boucle) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; le repli approché de la brique est pour le solveur seul, le domaine refuse une valeur approchée à côté d'une famille ; sondes par `runInput` dans un test vitest, jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
+- **Worktree / branche** : `../ubumaths-wt-familles-periodiques-domaine` · `feat/familles-periodiques-domaine` (retirés au merge) ; PR 3 : `../ubumaths-wt-familles-periodiques-solveur` · `feat/familles-periodiques-solveur`.
 
 ## Pourquoi
 
@@ -116,3 +116,58 @@ pas encore au registre (à inscrire selon la réponse à la question 3).
 - `nodeKit.dividePeriod` écrit `2/2` pour une période sans π en mode approché (chemin pris par
   personne aujourd'hui).
 - Une famille de solveur sans base ne compte plus dans la période commune (aucun appelant).
+
+## PR 2 (domaine) — réponses qui changent d'écriture, relevé du 2026-11-29
+
+Sonde : 3 786 saisies `.domaine` par `runInput` (tan, cot, 1/sin, 1/cos sur `ax + b`, seuls, en
+somme, en produit), avec et sans la règle commune branchée dans `asSingleExclusion`. 398 ont une
+réponse aujourd'hui, **64 changent**, toutes du même genre : deux fonctions du même argument décalé
+d'un nombre sans π, réunies en une famille. La règle commune rend l'écriture que `.résoudre
+sin(u)cos(u) = 0` rend déjà.
+
+| Saisie                    | Avant       | Après (= solveur) |
+| ------------------------- | ----------- | ----------------- |
+| `tan(x+1) + cot(x+1)`     | −1 + kπ/2   | π/2 − 1 + kπ/2    |
+| `tan(1−x) + cot(1−x)`     | 1 + kπ/2    | 1 − π/2 + kπ/2    |
+| `tan(2x+1) + cot(2x+1)`   | −1/2 + kπ/4 | π/4 − 1/2 + kπ/4  |
+| `tan(1−2x) + cot(1−2x)`   | 1/2 + kπ/4  | 1/2 − π/4 + kπ/4  |
+| `tan(3x+1) + cot(3x+1)`   | −1/3 + kπ/6 | π/6 − 1/3 + kπ/6  |
+| `tan(x/2+1) + cot(x/2+1)` | −2 + kπ     | π − 2 + kπ        |
+
+Rien d'autre ne bouge (cas sans décalage, cas à une fonction). Aucun test existant n'affirmait ces
+écritures (suite `src/lib/mathAST` + `src/lib/atelier` verte avec la règle branchée).
+
+**Réponse de David (2026-11-29)** : « oui dedans ». Lu comme : oui à la liste (règle commune de
+l'ADR 0047, déjà décidée), et le défaut d'affichage ci-dessous corrigé dans la PR 2.
+
+**Défaut vu en passant, à corriger dans la PR 2** : `.domaine tan(1−x)` s'affiche
+« 1 + −π/2 + kπ » (de même `tan(1−2x)` : « 1/2 + −π/4 + kπ/2 ») au lieu de « 1 − π/2 + kπ ».
+Présent sur `main`, pas au registre.
+
+**Écriture, tranché par David le 2026-11-29 (« ok on fait comme ça »)** : PR 2 avec la règle
+commune telle quelle (les 64 réponses prennent l'écriture du solveur). **À la PR 3, avant de
+coder** : sonder le solveur et montrer à David la liste des réponses que changerait la règle
+« quand une valeur de la famille s'écrit sans π, c'est elle la base » (−1 + kπ/2 plutôt que
+π/2 − 1 + kπ/2, l'écriture du prof). S'il dit oui : la règle change dans la brique, pour le domaine
+et le solveur ensemble, et l'ADR 0047 est amendé une seule fois.
+
+## PR 2 (domaine) — fait le 2026-11-29
+
+- `.domaine` rend `1/(sin x cos 2x)` (ℝ ∖ {−π/4 + kπ ; kπ ; π/4 + kπ}), `1/((x − 1) cos x)`
+  (ℝ ∖ {1 ; π/2 + kπ}), `tan x + 1/(x − 3)` (ℝ ∖ {3 ; π/2 + kπ}). L117 et V138 verts. Les 6
+  écritures de la table ci-dessus ont changé, « 1 + −π/2 » est corrigé (`piAffineNode`, terme
+  positif d'abord). Séparateur `\,;\,` comme le solveur. Vu à l'écran :
+  `e2e/verifs/atelier-familles-periodiques.spec.ts` (LaTeX affiché + captures).
+- `.variations` sur la nouvelle forme : refus en français (`VARIATIONS_UNSUPPORTED`).
+- Revue (`code-reviewer` Opus) : une valeur interdite approchée à côté d'une famille
+  (`ln|x³ − 2| + tan x`) sortait avec seize décimales ; refus rétabli (`excludeIsolatedPoints`).
+
+**Laissé, sans saisie de l'Atelier qui y mène** (revue) :
+
+- `union` de deux exclusions dont les seuls points communs sont des isolés rend la première
+  (`algebra.ts`, repli après `commonPeriodicPoints` → `null`) ; attendu ℝ ∖ {ces isolés}.
+- `intersect(tan, ℝ ∖ {√2})` rend la famille sans √2 (repli approché, déjà sur `main`) ;
+  `excludePoints(tan, [3, √2])` garde √2 mais ne range pas le texte.
+- « Comment ? » n'a pas d'étapes pour les réponses nouvelles (`sameSet` de
+  `pedagogical-domain/dispatch.ts` ne lit qu'une famille) : la réponse sort seule.
+- `detect-mistakes` ne voit pas un point isolé oublié par l'élève.

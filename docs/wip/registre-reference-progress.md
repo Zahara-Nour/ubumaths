@@ -1,28 +1,24 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: lecture de l'Atelier mergée (#3364), .stats / .linreg au point à faire
+status: .stats / .linreg au point mergée (#3380), .intégrer à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3364._
+_Mis à jour le 2026-11-29, après #3380._
 
-- **État** : #3360 (frontière point / virgule, ADR 0046) et #3364 (l'Atelier lit par la porte,
-  `readTypedPart` ; message `dans [0 ; 2π]` ; test à l'écran
-  `e2e/verifs/atelier-frontiere-virgule.spec.ts`) mergées. Faits : 0, 1, 1 bis, 2a, 2b, 2c,
-  frontière, lecture de l'Atelier.
-- **Prochaine action** : PR « `.stats` / `.linreg` au point » — leur TEXTE est encore écrit à la
-  virgule dans le registre (`Moyenne = 7,75`), seul leur `latex` est au point. Demande de séparer
-  les nombres des phrases dans `statistics/` et `ubumark/utils/scatter-lines.ts`, PARTAGÉS avec le
-  bloc de statistiques des exercices : phase 0 d'abord (ce que l'élève voit ne doit pas changer,
-  ni dans l'Atelier ni dans un bloc). Nouveau worktree depuis `origin/main`. Ensuite `.intégrer`
-  (réponses Q-a à Q-e, § Réponses de David).
+- **État** : #3360 (frontière point / virgule, ADR 0046), #3364 (l'Atelier lit par la porte) et
+  #3380 (`.stats` / `.linreg` au point : écriture `'internal'` de `statistics/format.ts`, la porte
+  rend la virgule) mergées. Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière, lecture de l'Atelier,
+  `.stats` / `.linreg`. Plus aucune exception connue à la langue interne du registre.
+- **Prochaine action** : `.intégrer` (réponses Q-a à Q-e, § Réponses de David) : phase 0 d'abord.
+  Nouveau worktree depuis `origin/main`.
 - **En attente de David** : rien. Dit, non retenu (option (b) de Q-L1) : `.réciproque` et
   « Comment ? » traduisent sans refuser ; le corps d'une définition garde son écriture à la
   virgule ; `°` et `π` restent lus dans `execute` (Q-L2).
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (faite, #3364) → `.stats` /
-  `.linreg` au point → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
+  `.linreg` au point (fait, #3380) → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** (2026-11-29, § Réponses de David) : Q-F1 « ; » des commandes gardé ; Q-F2 objets de
   l'Atelier sur le même fichier de traduction ; Q-F3 `pnpm math` à l'étape 4 ; `.intégrer` Q-a à
   Q-e ; refus gardé pour `dans` + paramètre ; V141, V142 au registre des écarts. Plus l'ancien :
@@ -32,8 +28,8 @@ _Mis à jour le 2026-11-29, après #3364._
   un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
   `exactValueToShow` ; sonder par `WebReplEngine.execute` / `executeTyped` (script `tsx`), jamais
   `pnpm math` ; `readExactValue` (`statistics/`) lit la virgule, partagé avec le bloc : ne pas le
-  changer.
-- **Worktree / branche** : aucun (retirés après #3364) ; à créer pour `.stats` / `.linreg`.
+  changer ; un refus qui cite un nombre tapé sort déjà au point du registre.
+- **Worktree / branche** : aucun (retirés après #3380) ; à créer pour `.intégrer`.
 
 ---
 
@@ -1125,3 +1121,34 @@ nouvelle : rien ne change à l'écran, le corpus n'est pas touché.
 - **Revue** (`code-reviewer`, Sonnet) : aucun bloquant ni important ; équivalence avant / après
   lue aux deux sites. Corrigés : `docs/systeme/atelier-syntaxe.md` citait encore `2\pi` ; les tests
   de `readTyped` comparaient la fonction à elle-même, remplacés par des attendus littéraux.
+
+## PR `.stats` / `.linreg` au point (2026-11-29)
+
+Phase 0 validée par David (« je valide ») : le registre répond au point (`Moyenne = 7.75`,
+`y = 1.95x + 0.1`), l'élève lit le même texte qu'avant par la porte, les blocs et la vue Données ne
+changent pas, l'espace des milliers reste (`G(2000 ; 40 000.167)` : la porte ne saurait pas la
+remettre), les refus sont les mêmes.
+
+- **Code** : écriture `'internal'` (`StatWriting` de `statistics/format.ts` : phrases françaises,
+  nombres au point), reçue par `formatSummary`, `formatStatNumber`, `formatApproxValue` et les
+  fonctions de `ubumark/utils/scatter-lines.ts` ; `writingLocale` (langue des phrases) et
+  `withDecimalMark` (séparateur). Seul le registre la passe (11 appels de `web-repl-engine.ts`).
+  `readExactValue` non touché ; `formatLawApproxValue` et `formatLawIndicators` restent en
+  `StatLocale` (les lois ne sont pas des commandes du registre).
+- **Tests** : `statistics-commands.golden.json` porte deux textes par ligne — `output` (registre, au
+  point) et `typedOutput` (ce que rend la porte, capturé AVANT le code) — et passe de 9 à 19 lignes
+  (grands nombres, effectifs décimaux, négatifs, prévisions, deux changements de variable, deux
+  refus). Preuve rouge : 24 échecs avant le code. Quatre attentes de `web-repl-engine.test.ts`
+  passées au point.
+- **Piège vu** : un refus qui cite un nombre tapé (`y = -1.5 au point 2`) sortait DÉJÀ au point du
+  registre ; son `typedOutput` est donc à la virgule, pas l'ancien `output`.
+- **Mesures** : `mathAST/cli` + `statistics` + `ubumark` + `atelier` 16 649 verts ;
+  `check:incremental` 0 erreur ; cliquet tenu.
+- **À l'écran** : `VERIFS_PORT=5177 pnpm test:verifs atelier-frontiere-virgule` (Chrome) — `.stats`
+  et `.ajustement` dans l'Atelier, aucun point décimal affiché ; 2 tests verts.
+- **Revue** (`code-reviewer`, Sonnet) : aucun finding. 32 commandes comparées entre `origin/main`
+  et la branche, réponse entière passée par la porte : identiques. Risque noté, sans cas réel : une
+  future phrase du bloc du type « 4.5, soit… » verrait sa virgule changée en « ; » par la porte ;
+  le fichier de référence le détecterait.
+- **Docs** : `docs/systeme/mathast/README.md` (l'exception de `.stats` / `.linreg` retirée),
+  `docs/systeme/statistiques.md` (`StatWriting`).

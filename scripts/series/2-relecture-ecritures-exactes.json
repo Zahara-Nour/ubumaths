@@ -1,0 +1,14 @@
+{
+	"id": "3d35e145-4a05-45ba-ab8e-dd4b0e3bc736",
+	"title": "Relecture — rationaliser un dénominateur (forme sans racine au dénominateur)",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles du modèle publié « Rationaliser un dénominateur », passé à la forme exigée « toute écriture exacte réduite, sans racine au dénominateur » (#3367).",
+	"items": [
+		{
+			"modele": "Rationaliser un dénominateur",
+			"templateId": "96ede34c-259b-43f0-b920-d9e90003576e",
+			"quantity": 3,
+			"delay": 60
+		}
+	]
+}

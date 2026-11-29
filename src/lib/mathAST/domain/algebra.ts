@@ -18,7 +18,11 @@ import { ZERO_TOLERANCE } from '../common';
 import { subtract, divide } from '#lib/mathAST/factory.ts';
 import { numericNode } from '../common/numeric';
 import { tidyPeriodicMember } from '../common/periodic-member';
-import { commonPeriodicPoints, mergePeriodicFamilies } from './periodic-families';
+import {
+	commonPeriodicPoints,
+	excludeIsolatedPoints,
+	mergePeriodicFamilies
+} from './periodic-families';
 import type { Endpoint, IntervalDomain } from '#lib/math/intervals/types.ts';
 import {
 	isEmptyInterval as intervalsIsEmpty,
@@ -39,7 +43,8 @@ import {
 	intervalDomain,
 	intervalSet,
 	excludedPoint as createExcludedPoint,
-	closedInterval
+	closedInterval,
+	periodicExclusionPoints
 } from './factory';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
@@ -525,10 +530,10 @@ export function containsNode(d: Domain, value: MathNode): boolean {
 /**
  * Compute the intersection of two domains.
  *
- * Quand le résultat ne s'écrit pas (deux familles périodiques qui ne se
- * rangent pas en une seule, une famille et un point qui n'en fait pas partie,
- * une famille sur un ensemble non borné), rend une APPROXIMATION : l'un des
- * deux domaines. `intersectExact` dit `null` dans ces cas-là.
+ * Quand le résultat ne s'écrit pas (deux familles périodiques hors du calcul
+ * exact ou sans commune mesure, une famille et un point qui ne s'écrit pas
+ * c + qπ, une famille sur un ensemble non borné), rend une APPROXIMATION :
+ * l'un des deux domaines. `intersectExact` dit `null` dans ces cas-là.
  */
 export function intersect(a: Domain, b: Domain): Domain {
 	// Condition non convertible : repli sûr
@@ -543,8 +548,9 @@ export function intersect(a: Domain, b: Domain): Domain {
 	const exact = intersectExact(a, b);
 	if (exact !== null) return exact;
 
-	// Approximations connues (L119, V138) : la première famille, ou l'ensemble
-	// d'intervalles tel quel à côté d'une famille
+	// Approximations connues (L119) : la première famille quand leur réunion
+	// n'est pas exacte, ou l'ensemble d'intervalles tel quel à côté d'une
+	// famille (tan x sur [0 ; +∞[)
 	if (a.kind === 'periodic_exclusion') {
 		if (b.kind === 'periodic_exclusion') return a;
 		return intervalsIsUniversal(b) ? a : b;
@@ -556,10 +562,12 @@ export function intersect(a: Domain, b: Domain): Domain {
 /**
  * L'intersection de deux domaines quand elle s'écrit EXACTEMENT, `null` sinon.
  *
- * - deux familles périodiques : réunies en une seule quand c'est possible
- *   (ℝ ∖ {kπ} ∩ ℝ ∖ {π/2 + kπ} = ℝ ∖ {kπ/2}), sinon `null` ;
- * - une famille et ℝ privé de points : la famille, si chaque point en fait
- *   déjà partie (ℝ ∖ {kπ} ∩ ℝ ∖ {π}), sinon `null` (tan x + 1/(x − 3)) ;
+ * - deux familles périodiques : leurs points réunis sur une période commune
+ *   (ℝ ∖ {kπ} ∩ ℝ ∖ {π/2 + kπ} = ℝ ∖ {kπ/2} ; kπ et π/4 + kπ/2 →
+ *   {−π/4 ; 0 ; π/4} + kπ), `null` hors du calcul exact (ADR 0047) ;
+ * - une famille et ℝ privé de points : les points hors de la famille
+ *   deviennent des points isolés (ℝ ∖ {3 ; π/2 + kπ}), `null` pour un point
+ *   qui ne s'écrit pas c + qπ ;
  * - une famille et un ensemble borné : ses membres deviennent des points exclus ;
  *   sur un ensemble non borné autre que ℝ privé de points : `null`.
  */
@@ -597,8 +605,15 @@ function intersectPeriodicExact(
 	if (other.kind === 'universal') return pe;
 	const holes = realLineHoles(other);
 	if (holes !== null) {
-		// ℝ privé de points : chacun doit déjà être un membre de la famille
-		return holes.every((x) => isExcludedByPeriodic(pe, x)) ? pe : null;
+		// ℝ privé de points : ceux qui ne sont pas déjà des membres de la
+		// famille deviennent des points isolés (tan x + 1/(x − 3)), en calcul
+		// exact ; un point qui ne s'écrit pas c + qπ fait refuser (x − √2)
+		const outside = holes.filter((hole) => !isExcludedByPeriodic(pe, hole.value));
+		if (outside.length === 0) return pe;
+		return excludeIsolatedPoints(
+			pe,
+			outside.map((hole) => hole.node)
+		);
 	}
 	return restrictPeriodicExclusion(pe, other);
 }
@@ -607,11 +622,12 @@ function intersectPeriodicExact(
  * Les points qui manquent à ℝ quand `d` est ℝ privé d'un nombre fini de points
  * (`ℝ ∖ {3}`, `]−∞ ; π[ ∪ ]π ; +∞[`), `null` pour tout autre ensemble.
  */
-function realLineHoles(d: IntervalSet): number[] | null {
+function realLineHoles(d: IntervalSet): { node: MathNode; value: number }[] | null {
 	const pieces = d.intervals
 		.map((int) => ({
 			lo: endpointToNumber(int.lower.value),
 			hi: endpointToNumber(int.upper.value),
+			node: int.upper.value,
 			loClosed: int.lower.type === 'closed',
 			hiClosed: int.upper.type === 'closed'
 		}))
@@ -620,17 +636,17 @@ function realLineHoles(d: IntervalSet): number[] | null {
 		return null;
 	}
 	if (pieces[0].lo !== -Infinity || pieces[pieces.length - 1].hi !== Infinity) return null;
-	const holes: number[] = [];
+	const holes: { node: MathNode; value: number }[] = [];
 	for (let i = 0; i + 1 < pieces.length; i++) {
 		const left = pieces[i];
 		const right = pieces[i + 1];
 		if (Math.abs(left.hi - right.lo) >= ZERO_TOLERANCE) return null;
-		if (!left.hiClosed && !right.loClosed) holes.push(left.hi);
+		if (!left.hiClosed && !right.loClosed) holes.push({ node: left.node, value: left.hi });
 	}
 	for (const point of d.excludedPoints ?? []) {
 		const value = endpointToNumber(point.value);
 		if (!Number.isFinite(value)) return null;
-		holes.push(value);
+		holes.push({ node: point.value, value });
 	}
 	return holes;
 }
@@ -842,10 +858,7 @@ export function excludePoints(d: Domain, values: MathNode[]): Domain {
 		// Cannot add excluded points to condition domain easily
 		return d;
 	}
-	if (d.kind === 'periodic_exclusion') {
-		// Already has infinite exclusions, adding finite more doesn't change structure
-		return d;
-	}
+	if (d.kind === 'periodic_exclusion') return excludePointsFromPeriodic(d, values);
 	if (d.kind === 'empty') return EMPTY_SET;
 
 	const newExcluded = values.map((v) => createExcludedPoint(v));
@@ -860,6 +873,30 @@ export function excludePoints(d: Domain, values: MathNode[]): Domain {
 	}
 
 	return d;
+}
+
+/**
+ * Une exclusion périodique privée en plus de `values` (V138) : chaque point
+ * qui n'est pas déjà un membre de la famille devient un point isolé (calcul
+ * exact par la brique). Un point qui ne s'écrit pas c + qπ (√2) est ajouté
+ * tel quel, sauf s'il tombe sur la famille ou sur un point isolé à 10⁻¹⁰
+ * près : l'ensemble reste juste, seule son écriture n'est pas réduite.
+ */
+function excludePointsFromPeriodic(d: PeriodicExclusion, values: MathNode[]): PeriodicExclusion {
+	const outside = values.filter((value) => {
+		const x = evaluateNodeToApproximatedNumber(value);
+		return !isFinite(x) || !isExcludedByPeriodic(d, x);
+	});
+	if (outside.length === 0) return d;
+	const exact = excludeIsolatedPoints(d, outside);
+	if (exact !== null) return exact;
+	const added: MathNode[] = [];
+	for (const value of outside) {
+		const x = evaluateNodeToApproximatedNumber(value);
+		if (isFinite(x) && added.some((point) => isSameValue(point, x))) continue;
+		added.push(value);
+	}
+	return periodicExclusionPoints(d.basePoints, d.period, [...d.isolatedPoints, ...added]);
 }
 
 /**

@@ -2,15 +2,25 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3375._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : brouillon F1 créé en prod par David (`60fbf773`, id commité). Migrations générées : rangement (`20261129141250`, F1 niveau 13 libre, point 2-367) et contenu (`20261129141329`, +5 variations, option `reducedFractions: strict` sur 11f91d46). Intégration verte (683), rouge sans elles (9 échecs).
-- **Prochaine action** : #3375 mergée ; `db:migrate` BLOQUÉ : `20261129104855_idees_2de_probabilites_points_automatismes` (autre chantier) est aussi en attente. Quand elle est jouée (ou sur go de David), `migration list --linked` puis `db:migrate` depuis `main` → relecture dans `/dev/modeles` (`?noeud=` pour F1, série de relecture pour les 3 publiés).
-- **En attente de David** : décider pour la migration en attente de `idees-2de-probabilites` (la laisser jouer par sa session, ou go pour tout pousser).
-- **Pièges en cours** : `e` et `i` réservés (variables `h`, `ix`, `jx`). « ⚠️ options » de 11f91d46 attendu (les réponses de v1/v2 sont des pourcentages décimaux, la fraction réduite ne les touche pas).
-- **Worktree / branche** : aucun (retiré au merge de #3375).
+- **État** : clos. Rubrique « Informations chiffrées » (2I) publiée : F1 `60fbf773` publié (niveau 13, 2-367), 5 variations en prod sur 36abc642, 11f91d46, 5b3bef9f, validées par David (« je valide tout »). · **Prochaine action** : aucune (idée Q2 restée dans « Idées en attente » du tableau). · **En attente de David** : rien. · **Worktree / branche** : aucun.
 
 ## Historique
+
+### 2026-11-29 — clôture
+
+- David valide la relecture (« je valide tout », aucun verdict « À revoir » en base) ; la série de
+  relecture (#3381) n'a pas été enregistrée, inutile. `publier-lot` en simulation vert, F1 publié
+  par David, vérifié en prod. Journal versé dans `docs/archive/wip/idees-2de-information-chiffree/`.
+
+### 2026-11-29 — en prod
+
+- `migration list --linked` : 3 en attente (`20261129104855` d'`idees-2de-probabilites` + les 2 du
+  lot), les deux sessions s'attendaient. David : « je te suis » → un seul `db:migrate`, vérifié en
+  prod (voir « Reprendre ici »), session `idees-2de-probabilites` prévenue.
+- Série de relecture `scripts/series/2-relecture-idees-2de-information-chiffree-publies.json`
+  (3 modèles, 3 min), simulation verte.
 
 ### 2026-11-29 — brouillon en prod, migrations
 
