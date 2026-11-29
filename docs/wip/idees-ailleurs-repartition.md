@@ -182,6 +182,8 @@ de contenu appliquée en prod.
 | 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
 | ce3c4e11 Compter les cubes d'un assemblage                         | `idees-6e-espace`         | 2026-11-29 |                                      |
 | b80d1619 Nommer un solide, prisme droit compris                    | `idees-6e-espace`         | 2026-11-29 |                                      |
+| e60b68f8 Définition de la bissectrice d'un angle                   | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
+| 03bf0d26 Construire la bissectrice d'un angle                      | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
 
 ## Idées en attente
 
