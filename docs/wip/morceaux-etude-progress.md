@@ -1,19 +1,19 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: phase 0 écrite, en attente de validation
+status: PR 1 codée
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 écrite._
+_Mis à jour le 2026-11-29, PR 1 (Tabuler) codée, commitée, pas encore poussée._
 
-- **État** : chantier ouvert (suite de `fonctions-par-morceaux` Q3 et de `carte-morceaux-lignes`, piste choisie par David le 2026-11-29 : « je te suis »). Rien codé.
-- **Prochaine action** : la validation de la phase 0 par David (comportements + Q1, Q2), puis PR 1 (Tabuler).
-- **En attente de David** : phase 0 ci-dessous, Q1 et Q2.
-- **Pièges en cours** : tests navigateur locaux avec `--browser.headless`. Un test rouge laisse un dossier `__screenshots__/` qui fait planter `lint:fast` (le retirer avec l'accord de David).
+- **État** : phase 0 validée (« je te suis », 2026-11-29) ; PR 1 codée et testée, revue faite, doc `atelier.md` à jour.
+- **Prochaine action** : retirer `src/lib/components/atelier/__tests__/__screenshots__/` (capture d'échec d'un test instable, accord de David), puis push, PR, `pnpm pr:merger`. Ensuite PR 2 (`.résoudre`).
+- **En attente de David** : (1) accord pour retirer ce dossier ; (2) **Q1 pas tranchée** (étapes par morceau ou réponse seule pour `.résoudre`) — ne pas appliquer la recommandation. Q2 : PR 1 seule d'abord (le choix qui ne change rien).
+- **Pièges en cours** : lancer les tests navigateur avec `--browser.headless --browser.screenshotFailures=false` (sinon un échec laisse un dossier `__screenshots__/` qui fait planter `lint:fast`). `.tabuler` avec bornes exige `pas`.
 - **Worktree / branche** : `../ubumaths-wt-morceaux-etude`, `feat/morceaux-tabuler`.
 
 ## Contexte
@@ -89,3 +89,13 @@ réponse à Q1 ? Ou les deux d'un coup ?
 ### PR 3 — Résoudre une inéquation (pour mémoire, détaillée après la PR 2)
 
 - `.résoudre f(x) < 4` → `S = ]−∞ ; 2[` : tout x < 0 (x < 4 toujours vrai), et 0 ≤ x < 2.
+
+## PR 1 — Tabuler (`feat/morceaux-tabuler`)
+
+- Phase 0 : « je te suis » de David (2026-11-29). Q1 et Q2 sans réponse : Q2 → PR 1 seule (ne change rien) ; Q1 reposée avant la PR 2.
+- [x] tests : `morceaux-tabuler.test.ts` (rouges sans : refus Q3) ; `morceaux-tabuler-carte.svelte.test.ts` (vert avant aussi : le bouton passait déjà par `atelier.tabulate`, sans le refus — garde).
+- [x] `calcul.ts` : `.tabuler` exempté du refus Q3 ; l'ancienne ligne `.tabuler f` du test Q3 retirée.
+- Écart à la phase 0 : une fonction en attente refuse avec le message de toute fonction en attente (« Le résultat dépend de k : donne-lui une valeur… »), pas « f attend k… » ; rien n'est écrit.
+- [x] serveur atelier 7 071 verts (+ la ligne Q3 retirée) ; navigateur atelier 704 verts + `CurveSettings` instable sous charge (15/15 seul) ; `check:incremental` 0, cliquet tenu.
+- [x] revue `code-reviewer` (Sonnet) : aucun bug ; `g(x) = f(2x)`, `f(x)·f(x)`, `f′` se tabulent juste ; commentaire de `piecewise-refusals.ts` et doc `atelier.md` mis à jour.
+- Pas de vérification dans Chrome : rendu identique à toute fonction tabulée (grille), couvert par le test navigateur de la carte.
