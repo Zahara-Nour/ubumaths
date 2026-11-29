@@ -252,7 +252,7 @@ import {
 	decimalCommaText,
 	commaRefusal,
 	coupleOrSetRefusal
-} from './decimal-comma';
+} from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { listCitedMessage } from './list-cited';
 import { cellCitedIn, cellInCalculMessage } from './grid';
 import { functionsListing, valuesListing } from './listing';

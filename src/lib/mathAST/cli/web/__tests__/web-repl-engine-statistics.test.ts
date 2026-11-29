@@ -113,8 +113,9 @@ describe('`.stats` en français', () => {
 		expect(output.join('\n')).not.toMatch(/mean|stdev|Mediane\b/);
 	});
 
-	it('avec « ; », la virgule est décimale', () => {
-		const output = lines('.stats 12,5 ; 3');
+	// Langue interne (ADR 0046) : le décimal s'écrit au point, la porte traduit `12,5 ; 3`
+	it('avec « ; », le décimal s’écrit au point', () => {
+		const output = lines('.stats 12.5 ; 3');
 
 		expect(output).toContain('Effectif : 2');
 		expect(output).toContain('Moyenne = 7,75');
@@ -138,11 +139,14 @@ describe('`.stats` en français', () => {
 		expect(new WebReplEngine().execute(command).success).toBe(false);
 	});
 
-	// `3,4` après « : » était lu 3 et 4 alors que la virgule est décimale à gauche
+	// `3,4` après « : » était lu 3 et 4 alors que « ; » sépare à gauche
 	it('un « ; » fixe la convention pour tout l’argument, effectifs compris', () => {
-		expect(lines('.stats 1 ; 2 : 3,5 ; 4')).toContain('Effectif : 7,5');
-		// 3,4 est UN effectif (décimal) : un seul pour deux valeurs, refusé
+		expect(lines('.stats 1 ; 2 : 3.5 ; 4')).toContain('Effectif : 7,5');
+		// 3.4 est UN effectif (décimal) : un seul pour deux valeurs, refusé
+		expect(new WebReplEngine().execute('.stats 1 ; 2 : 3.4').success).toBe(false);
+		// Avec « ; », une virgule n'est plus lue : ni décimale (la porte), ni séparatrice
 		expect(new WebReplEngine().execute('.stats 1 ; 2 : 3,4').success).toBe(false);
+		expect(new WebReplEngine().execute('.stats 12,5 ; 3').success).toBe(false);
 	});
 
 	it('le message d’usage montre « ; » et les effectifs', () => {
@@ -183,7 +187,7 @@ describe('`.ajustement` complété : mêmes calculs et mêmes textes que le bloc
 	const lines = (command: string) => new WebReplEngine().execute(command).output.split('\n');
 	const SERIES = '.linreg 1,2,3,4,5,6 : 12,15,19,22,27,30';
 	// Valeurs décimales : « ; » entre les valeurs (2026-10-08, la virgule est décimale)
-	const EXPONENTIAL = '.linreg 0 ; 1 ; 2 ; 3 ; 4 ; 5 : 2,1 ; 3 ; 4,6 ; 6,9 ; 10,2 ; 15,4';
+	const EXPONENTIAL = '.linreg 0 ; 1 ; 2 ; 3 ; 4 ; 5 : 2.1 ; 3 ; 4.6 ; 6.9 ; 10.2 ; 15.4';
 
 	it('point moyen, droite arrondie au millième, r (plus de R²)', () => {
 		const output = lines(SERIES);

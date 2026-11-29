@@ -71,6 +71,7 @@ import {
 	assertSegmentLength,
 	judgeSegmentLength
 } from './segment-length';
+import { SegmentSumAuthorError, assertSegmentSum, judgeSegmentSum } from './segment-sum';
 
 export {
 	EXTRA_SEGMENT_FEEDBACK,
@@ -189,6 +190,7 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof AngleAuthorError ||
 		error instanceof MeasureAuthorError ||
 		error instanceof SegmentLengthAuthorError ||
+		error instanceof SegmentSumAuthorError ||
 		error instanceof SegmentMeasureAuthorError
 	) {
 		return new ConstructionAuthorError(error.message);
@@ -287,6 +289,15 @@ export function assertConstructionChecks(
 		if (check.kind === 'segment') {
 			try {
 				assertSegmentLength(check, points, shapes);
+			} catch (error) {
+				throw asAuthorError(error);
+			}
+			continue;
+		}
+		// Reports bout à bout (outil n° 83) : seul dans la figure (garanti par le parseur)
+		if (check.kind === 'segment_somme') {
+			try {
+				assertSegmentSum(check, points, shapes);
 			} catch (error) {
 				throw asAuthorError(error);
 			}
@@ -469,6 +480,16 @@ export function judgeConstruction(
 	if (segmentLength) {
 		try {
 			return judgeSegmentLength(segmentLength, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
+	// Reports bout à bout (outil n° 83) : seul dans la figure (garanti par le parseur) ; une
+	// règle graduée y est déjà une réponse forgée (ci-dessus), le juge refuse le reste
+	const segmentSum = allChecks.find((c) => c.kind === 'segment_somme');
+	if (segmentSum) {
+		try {
+			return judgeSegmentSum(segmentSum, points, shapes, objects);
 		} catch (error) {
 			throw asAuthorError(error);
 		}

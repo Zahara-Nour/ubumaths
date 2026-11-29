@@ -77,6 +77,7 @@ import { generateTortueTypst } from './tortue-typst';
 import { generateRobotTypst } from './robot-typst';
 import { generateLabyrintheTypst } from './labyrinthe-typst';
 import { generateYohakuTypst } from './yohaku-typst';
+import { generateMotifTypst } from './motif-typst';
 import { generateCalculTypst } from './calcul-typst';
 import { generatePythonAEcrireTypst } from './python-a-ecrire-typst';
 import { generatePartageTypst } from './partage-typst';
@@ -594,6 +595,9 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'yohaku':
 			// Grille yohaku : cases à remplir vides, totaux au bord ; en solution, la solution écrite
 			return generateYohakuTypst(node);
+		case 'motif':
+			// Motif : les étapes données, la grille vide ; en solution, l'étape attendue dessinée
+			return generateMotifTypst(node);
 
 		default:
 			return '';

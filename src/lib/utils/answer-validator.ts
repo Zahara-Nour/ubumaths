@@ -106,6 +106,7 @@ import {
 	labyrintheAnswerVerdict
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { isYohakuAnswerCorrect, yohakuAnswerVerdict } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { isMotifAnswerCorrect, motifAnswerVerdict } from '#lib/ubumark/utils/motif-answer.ts';
 import {
 	isLineToRepresentBlank,
 	isRepresentedIntervalCorrect
@@ -903,6 +904,8 @@ function validateBlankValue(
 	if (blank.construire === 'robot') return isRobotAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Grille yohaku : chaque ligne et chaque colonne donne son total, quel que soit le remplissage
 	if (blank.construire === 'yohaku') return isYohakuAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Motif à continuer : l'étape attendue, à une translation près
+	if (blank.construire === 'motif') return isMotifAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Labyrinthe : le chemin de l'élève, de l'entrée à une sortie par des cases qui suivent la règle
 	if (blank.construire === 'labyrinthe')
 		return isLabyrintheAnswerCorrect(userAnswer, blank.expectedAnswer);
@@ -1672,6 +1675,13 @@ function judgeSingleBlank(
 	// Labyrinthe : faux, le chemin dit pourquoi (entrée, case sautée, intrus, sortie manquée)
 	if (blank.construire === 'labyrinthe') {
 		const verdict = labyrintheAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
+	// Motif à continuer : faux, le message dit ce qui manque, ce qui est en trop, ou la forme
+	if (blank.construire === 'motif') {
+		const verdict = motifAnswerVerdict(userAnswer, blank.expectedAnswer);
 		if (verdict.juste) return { isCorrect: true, status: 'correct' };
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}

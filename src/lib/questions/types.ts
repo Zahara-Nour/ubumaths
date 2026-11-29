@@ -806,6 +806,7 @@ export type BuildKind =
 	| 'robot'
 	| 'labyrinthe'
 	| 'yohaku'
+	| 'motif'
 	| 'python';
 
 /** Nom du bloc pour les messages au prof : « bloc collection », « droite graduée », « horloge » */
@@ -827,6 +828,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'robot') return 'robot à produire';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	if (kind === 'yohaku') return 'grille à remplir';
+	if (kind === 'motif') return 'motif à continuer';
 	if (kind === 'python') return 'programme Python';
 	return kind === 'horloge' ? 'horloge' : `bloc ${kind}`;
 }
@@ -1294,7 +1296,8 @@ export interface ConstraintOptions extends Partial<Record<SuperfluRuleId, Constr
  *
  * Écriture exacte (`'exactReduced'`, outils-manquants n° 62, `questions/exact-reduced-form.ts`) :
  * toute écriture de même valeur où il ne reste rien à calculer ((π − 1)/2 comme π/2 − 1/2) ;
- * l'attendue n'est pas un modèle de forme
+ * l'attendue n'est pas un modèle de forme ; `'exactNoRadicalDenominator'` (n° 77) : idem, sans
+ * racine sous une barre de fraction (3√2/2 ou 3/2 × √2, pas 3/√2)
  *
  * Custom pattern: Use a pattern string with placeholders
  * - { pattern: 'a:integer * b:integer' }
@@ -1314,7 +1317,7 @@ export type RequiredForm =
 	| EquationForm
 	| ComplexForm
 	| PrimeFactorForm
-	| 'exactReduced'
+	| ExactForm
 	| {
 			pattern: string;
 			/** Forme juste mais pas celle demandée : perfectible (`(z-7)(z-7)` pour un carré) */
@@ -1343,6 +1346,15 @@ export const PRIME_FACTOR_FORMS = [
 	'primeFactors',
 	'primeFactorsPowers'
 ] as const satisfies readonly PrimeFactorForm[];
+
+/** Écriture exacte (cf. `RequiredForm`, `questions/exact-reduced-form.ts`) */
+export type ExactForm = 'exactReduced' | 'exactNoRadicalDenominator';
+
+/** Valeurs de `ExactForm` (schémas Zod, éditeur) */
+export const EXACT_FORMS = [
+	'exactReduced',
+	'exactNoRadicalDenominator'
+] as const satisfies readonly ExactForm[];
 
 /** Forme exigeable d'une équation (cf. `RequiredForm`) */
 export type EquationForm = 'reduite' | 'cartesienne' | 'centre-rayon';

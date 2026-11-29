@@ -10,6 +10,10 @@
  *
  * La valeur exacte d'un morceau d'écriture est lue par `exactRational` (forme canonique) :
  * √2 × √2, cos(π/3), ln 1, e⁰ valent un rationnel, donc un calcul reste à faire.
+ *
+ * Variante « sans racine au dénominateur » (outils-manquants n° 77, phase 0 du 2026-11-29) :
+ * même lecture, plus aucune racine sous une barre de fraction (3/√2, 1/(√5 − 2)) ; ce défaut est
+ * dit en premier.
  */
 
 import type { MathNode, Rational } from '#lib/mathAST/index.ts';
@@ -37,6 +41,10 @@ export type ExactReducedAnalysis =
 
 type Fault = Exclude<ExactReducedAnalysis['kind'], 'ok'>;
 
+/** Ce qu'il reste à faire pour la forme « sans racine au dénominateur » */
+export type ExactNoRadicalDenominatorAnalysis =
+	ExactReducedAnalysis | { kind: 'radicalDenominator' };
+
 // =============================================================================
 // CONSTANTES
 // =============================================================================
@@ -48,6 +56,9 @@ export const EXACT_REDUCED_FEEDBACK = {
 	likeTerms: 'Regroupe les termes semblables.',
 	radical: 'Simplifie la racine.'
 } as const satisfies Record<Fault, string>;
+
+/** Message lu par l'élève quand une racine reste sous une barre de fraction */
+export const EXACT_NO_RADICAL_DENOMINATOR_FEEDBACK = 'Il reste une racine au dénominateur.';
 
 /**
  * Plus grand k essayé pour trouver un facteur carré k² sous une racine : au-delà, la
@@ -371,4 +382,36 @@ export function analyzeExactReduced(node: MathNode): ExactReducedAnalysis {
 	if (hasHugeExponent(node)) return { kind: 'calculation' };
 	const fault = firstFault(node);
 	return fault === null ? { kind: 'ok' } : { kind: fault };
+}
+
+/** Racine (carrée ou d'indice n) écrite quelque part dans `node` */
+function containsRoot(node: MathNode): boolean {
+	if (node.type === 'function' && node.name === 'sqrt') return true;
+	return childrenOf(node).some(containsRoot);
+}
+
+/** Une racine est écrite sous une barre de fraction, à quelque profondeur que ce soit */
+function hasRadicalInDenominator(node: MathNode): boolean {
+	if (node.type === 'division' && containsRoot(node.denominator)) return true;
+	return childrenOf(node).some(hasRadicalInDenominator);
+}
+
+/**
+ * Comme `analyzeExactReduced`, avec en plus aucune racine au dénominateur (dite d'abord :
+ * 6/(2√2) → racine au dénominateur, pas fraction à réduire).
+ */
+export function analyzeExactNoRadicalDenominator(
+	node: MathNode
+): ExactNoRadicalDenominatorAnalysis {
+	if (hasRadicalInDenominator(node)) return { kind: 'radicalDenominator' };
+	return analyzeExactReduced(node);
+}
+
+/** Message de l'élève pour une analyse « sans racine au dénominateur » refusée */
+export function exactNoRadicalDenominatorFeedback(
+	analysis: Exclude<ExactNoRadicalDenominatorAnalysis, { kind: 'ok' }>
+): string {
+	return analysis.kind === 'radicalDenominator'
+		? EXACT_NO_RADICAL_DENOMINATOR_FEEDBACK
+		: EXACT_REDUCED_FEEDBACK[analysis.kind];
 }

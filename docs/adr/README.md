@@ -54,6 +54,7 @@ contourner en silence.
 | 0043 | [Noms anglais des nœuds de l'arbre](0043-noms-anglais-des-noeuds-de-l-arbre.md)                                                          | 2026-11-23 |
 | 0044 | [Versions d'un exercice : un historique, la fiche choisit la sienne](0044-versions-d-un-exercice.md)                                     | 2026-11-25 |
 | 0045 | [Figures de l'espace qui tournent : moteur maison en SVG, cavalière au repos](0045-figures-de-l-espace-qui-tournent.md)                  | 2026-11-26 |
+| 0046 | [Le registre des commandes parle la langue interne ; une porte unique traduit](0046-registre-en-langue-interne-une-porte-traduit.md)     | 2026-11-29 |
 
 ## Écrire un ADR
 

@@ -118,33 +118,33 @@ Ceux du code et de l'interface :
 
 **Vue Calcul** (saisie, commandes, historique) :
 
-| Fichier                                 | Rôle                                                                                                                                       |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/lib/atelier/calcul.ts`             | **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`)                                 |
-| `src/lib/atelier/desk.svelte.ts`        | `CalcDesk`, le pupitre : historique, actions venues du panneau, garder une ligne, rejeu                                                    |
-| `src/lib/atelier/commands.ts`           | Catalogue français des commandes (`commandCatalog`, `resolveCommand`, `suggestFor`)                                                        |
-| `src/lib/atelier/help.ts`               | `.aide` pour l'élève (`studentHelpText`) ; l'aide du moteur derrière `.aide dev`                                                           |
-| `src/lib/atelier/listing.ts`            | `.valeurs` et `.fonctions` : les cartes du panneau, en français (`valuesListing`, `functionsListing`)                                      |
-| `src/lib/atelier/render.ts`             | Rendu d'un résultat du moteur en LaTeX, sans jamais reparser la sortie texte                                                               |
-| `src/lib/atelier/decimal-comma.ts`      | Virgule décimale à l'affichage, refus des virgules ambiguës à la saisie                                                                    |
-| `src/lib/atelier/simplify-steps.ts`     | `.simplifier` par étapes (`simplifySteps`)                                                                                                 |
-| `src/lib/atelier/factor-steps.ts`       | `.factoriser` par étapes (`factorSteps`)                                                                                                   |
-| `src/lib/atelier/expand.ts`             | `.développer` : refus et messages (`expandExpression`) ; réponse et « Comment ? » par `explainExpansion`                                   |
-| `src/lib/atelier/derive-steps.ts`       | `.dériver` et « Dériver » expliqués (`deriveSteps`)                                                                                        |
-| `src/lib/atelier/solve-steps.ts`        | `.résoudre` par étapes (`solveSteps`)                                                                                                      |
-| `src/lib/atelier/solve-steps-check.ts`  | Garde-fou : une conclusion d'étapes que les nombres démentent n'est pas montrée                                                            |
-| `src/lib/atelier/variations-steps.ts`   | `.variations` et « Variations » : tableau et détail (`variationsRendering`)                                                                |
-| `src/lib/atelier/steps-summary.ts`      | Interrupteur « Résumé / Détaillé » : `summaryOf`, choix retenu dans le navigateur                                                          |
-| `src/lib/atelier/steps-loader.ts`       | Le composant des étapes (`GeneratedStepsCorrection`) chargé au premier « Comment ? » (`lazyLoader`, `src/lib/utils/lazy-loader.svelte.ts`) |
-| `src/lib/atelier/copy-text.ts`          | « Copier » d'une ligne : la réponse en texte lisible depuis son LaTeX (`readableText`, `answerToCopy`)                                     |
-| `src/lib/atelier/point-drag-mode.ts`    | Réglage « Déplacement des points » (aimanté / fluide), retenu dans le navigateur                                                           |
-| `src/lib/atelier/input-mode.ts`         | Réglage « Saisie dans Calcul » (texte / écriture mathématique), retenu dans le navigateur                                                  |
-| `src/lib/atelier/console-key.ts`        | Raccourcis de la console : touche sous Échap (par `event.code`, hors d'un champ), Ctrl+Entrée                                              |
-| `src/lib/atelier/natural-input.ts`      | Écriture mathématique : règles des mots, complétion, LaTeX du champ ↔ texte de Calcul (`calcTextOf`)                                       |
-| `src/lib/atelier/virtual-keyboard.ts`   | Clavier virtuel de l'écriture mathématique : onglets « Calcul » et « Commandes »                                                           |
-| `src/lib/atelier/domain-steps.ts`       | `.domaine` : réponse `D = …` et « Comment ? » (`domainLine`)                                                                               |
-| `src/lib/atelier/domain-steps-check.ts` | Garde-fou : l'ensemble conclu par les étapes est, par valeur, le domaine du moteur (`sameDomainByValue`)                                   |
-| `src/lib/atelier/tidy-terms.ts`         | Ré-export de `tidyTerms` (vit dans `src/lib/mathAST/tidy/terms.ts`)                                                                        |
+| Fichier                                     | Rôle                                                                                                                                                                                                                        |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/atelier/calcul.ts`                 | **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`)                                                                                                                  |
+| `src/lib/atelier/desk.svelte.ts`            | `CalcDesk`, le pupitre : historique, actions venues du panneau, garder une ligne, rejeu                                                                                                                                     |
+| `src/lib/atelier/commands.ts`               | Catalogue français des commandes (`commandCatalog`, `resolveCommand`, `suggestFor`)                                                                                                                                         |
+| `src/lib/atelier/help.ts`                   | `.aide` pour l'élève (`studentHelpText`) ; l'aide du moteur derrière `.aide dev`                                                                                                                                            |
+| `src/lib/atelier/listing.ts`                | `.valeurs` et `.fonctions` : les cartes du panneau, en français (`valuesListing`, `functionsListing`)                                                                                                                       |
+| `src/lib/atelier/render.ts`                 | Rendu d'un résultat du moteur en LaTeX, sans jamais reparser la sortie texte                                                                                                                                                |
+| `src/lib/mathAST/cli/core/decimal-comma.ts` | Virgule décimale à l'affichage, refus des virgules ambiguës à la saisie : la traduction commune à la porte du registre (`cli/core/door.ts`, ADR 0046) et aux objets propres à l'atelier ; sorti de `atelier/` le 2026-11-29 |
+| `src/lib/atelier/simplify-steps.ts`         | `.simplifier` par étapes (`simplifySteps`)                                                                                                                                                                                  |
+| `src/lib/atelier/factor-steps.ts`           | `.factoriser` par étapes (`factorSteps`)                                                                                                                                                                                    |
+| `src/lib/atelier/expand.ts`                 | `.développer` : refus et messages (`expandExpression`) ; réponse et « Comment ? » par `explainExpansion`                                                                                                                    |
+| `src/lib/atelier/derive-steps.ts`           | `.dériver` et « Dériver » expliqués (`deriveSteps`)                                                                                                                                                                         |
+| `src/lib/atelier/solve-steps.ts`            | `.résoudre` par étapes (`solveSteps`)                                                                                                                                                                                       |
+| `src/lib/atelier/solve-steps-check.ts`      | Garde-fou : une conclusion d'étapes que les nombres démentent n'est pas montrée                                                                                                                                             |
+| `src/lib/atelier/variations-steps.ts`       | `.variations` et « Variations » : tableau et détail (`variationsRendering`)                                                                                                                                                 |
+| `src/lib/atelier/steps-summary.ts`          | Interrupteur « Résumé / Détaillé » : `summaryOf`, choix retenu dans le navigateur                                                                                                                                           |
+| `src/lib/atelier/steps-loader.ts`           | Le composant des étapes (`GeneratedStepsCorrection`) chargé au premier « Comment ? » (`lazyLoader`, `src/lib/utils/lazy-loader.svelte.ts`)                                                                                  |
+| `src/lib/atelier/copy-text.ts`              | « Copier » d'une ligne : la réponse en texte lisible depuis son LaTeX (`readableText`, `answerToCopy`)                                                                                                                      |
+| `src/lib/atelier/point-drag-mode.ts`        | Réglage « Déplacement des points » (aimanté / fluide), retenu dans le navigateur                                                                                                                                            |
+| `src/lib/atelier/input-mode.ts`             | Réglage « Saisie dans Calcul » (texte / écriture mathématique), retenu dans le navigateur                                                                                                                                   |
+| `src/lib/atelier/console-key.ts`            | Raccourcis de la console : touche sous Échap (par `event.code`, hors d'un champ), Ctrl+Entrée                                                                                                                               |
+| `src/lib/atelier/natural-input.ts`          | Écriture mathématique : règles des mots, complétion, LaTeX du champ ↔ texte de Calcul (`calcTextOf`)                                                                                                                        |
+| `src/lib/atelier/virtual-keyboard.ts`       | Clavier virtuel de l'écriture mathématique : onglets « Calcul » et « Commandes »                                                                                                                                            |
+| `src/lib/atelier/domain-steps.ts`           | `.domaine` : réponse `D = …` et « Comment ? » (`domainLine`)                                                                                                                                                                |
+| `src/lib/atelier/domain-steps-check.ts`     | Garde-fou : l'ensemble conclu par les étapes est, par valeur, le domaine du moteur (`sameDomainByValue`)                                                                                                                    |
+| `src/lib/atelier/tidy-terms.ts`             | Ré-export de `tidyTerms` (vit dans `src/lib/mathAST/tidy/terms.ts`)                                                                                                                                                         |
 
 **Statistiques et probabilités** (commandes servies par l'atelier, pas par le moteur) :
 
@@ -769,7 +769,9 @@ collé se lit `ℝ \ {1}`. **d)** Une fonction qui CITE une fonction à ensemble
 `citedIntervals` (points fixes, dans `recomputeAll`) range l'héritage dans
 `FunctionObject.inheritedInterval`, jamais sauvegardé, et `intervalDomainOf` le croise avec le
 `sur` propre de g — calculs, refus de `g(−2)`, étiquette de la carte et tracé suivent ; le champ
-de la carte garde ce que l'élève a écrit. `.résoudre g(x)=5` et `.résoudre f(x)+1=5` donnent
+de la carte garde ce que l'élève a écrit. L'ensemble écrit en français (`intervalText` : étiquette, console,
+messages, Propriétés) a la virgule décimale (`]1,5 ; +∞[`, #3363 ; le moteur écrit `1.5`), protégée
+en `{,}` par `setLatex` (`properties.ts`) ; le champ « ensemble » de la carte n'est pas touché. `.résoudre g(x)=5` et `.résoudre f(x)+1=5` donnent
 tous deux 2. `g(x) = f(2x)` hérite de {x : 2x ∈ I} (`citedIntervals` rend aussi les **conditions**, rangées dans `FunctionObject.inheritedConditions`, jamais sauvegardées) : `.domaine g` dit « (ensemble hérité : 2x doit être dans [0 ; +∞[) » (Q2 du chantier composees). `g(x) = f(x^2)` (u non affine) ou un héritage vide passent g en **erreur**, en français.
 **e)** `.variations … dans [a;b]` inchangé. **f)** Dans « Sur le graphique » (`CurveSettings`),
 une tangente hors de l'ensemble (une borne fermée est dedans) et une aire dont [a ; b] sort
@@ -1744,6 +1746,11 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   curseur à la fin. Le champ reste monté, caché au repos (sa sortie range comme avant). Pas de
   lignes pendant la frappe ni après un refus : celles de l'ancienne définition feraient croire la
   saisie rangée.
+- **« sinon » tapé dans la carte** (PR 2 du chantier, #3363) : MathLive fait de « sin » le sinus
+  dès la 3e lettre (`x^2\sin on`). `sinonAtCaret` (`natural-input.ts`) en fait le mot
+  `\text{ sinon }` à l'espace qui suit, après un « pour » seulement ; au rangement,
+  `withSinonWord` (`piecewise.ts`) réécrit `\sin on` final quand `piecesOf` voit une écriture par
+  morceaux (Entrée sans espace). `f(x) = 2x sinon` seule reste un sinus.
 - **Le point de couleur** (`CurveStylePopover.svelte`) ouvre couleur, épaisseur et style du
   trait (`setDisplay`) ; une fonction jamais tracée propose « Tracer f ».
 - **Le menu** (`DropdownMenu`) : **Affichage** — « Tangente », « Aire sous la courbe »

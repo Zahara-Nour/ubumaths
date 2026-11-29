@@ -232,6 +232,9 @@ export type { EngrenagesNode, EngrenagesIssue, EngrenagesWheel } from './engrena
 // YOHAKU (bloc ```yohaku)
 export type { YohakuNode, YohakuIssue, YohakuSpec, YohakuCase, YohakuOperation } from './yohaku';
 
+// MOTIF (bloc ```motif)
+export type { MotifNode, MotifIssue, MotifSpec, MotifGrille, MotifPieces } from './motif';
+
 // PYTHON À ÉCRIRE (bloc ```python-a-ecrire)
 export type {
 	PythonAEcrireNode,

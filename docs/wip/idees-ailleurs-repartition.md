@@ -14,16 +14,16 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 
 ## Seconde
 
-| Rubrique                                      | Codes          | Exercices | État                                                       | Sujet / session |
-| --------------------------------------------- | -------------- | --------- | ---------------------------------------------------------- | --------------- |
-| Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de` |
-| Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | libre                                                      |                 |
-| Géométrie, vecteurs, repérage                 | 2G             | 57        | libre                                                      |                 |
-| Fonctions                                     | 2F             | 38        | libre                                                      |                 |
-| Statistiques                                  | 2S             | 19        | libre                                                      |                 |
-| Probabilités                                  | 2P             | 9         | libre                                                      |                 |
-| Algorithmique et programmation                | 2I             | 10        | libre                                                      |                 |
-| Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                 |
+| Rubrique                                      | Codes          | Exercices | État                                                       | Sujet / session             |
+| --------------------------------------------- | -------------- | --------- | ---------------------------------------------------------- | --------------------------- |
+| Nombres et calculs                            | 2N10 à 2N51    | ~70       | publiée (2026-11-20), revue faite (#3319, 2026-11-28)      | `ensembles-2de`             |
+| Calcul littéral, équations, inéquations       | 2L, 2N52, 2N61 | ~60       | prise (2026-11-29)                                         | `idees-2de-calcul-litteral` |
+| Géométrie, vecteurs, repérage                 | 2G             | 57        | prise (2026-11-29)                                         | `idees-2de-geometrie`       |
+| Fonctions                                     | 2F             | 38        | prise (2026-11-29)                                         | `idees-2de-fonctions`       |
+| Statistiques                                  | 2S             | 19        | prise (2026-11-29)                                         | `idees-2de-statistiques`    |
+| Probabilités                                  | 2P             | 9         | prise (2026-11-29)                                         | `idees-2de-probabilites`    |
+| Algorithmique et programmation                | 2I             | 10        | libre                                                      |                             |
+| Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                             |
 
 ## Première
 
@@ -113,7 +113,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Volumes                            | 6M3   | 3         | publiée (2026-11-29) | `idees-6e-volumes`          |
 | Durées                             | 6M4   | 11        | publiée (2026-11-27) | `idees-6e-durees`           |
 | Géométrie de base                  | 6G0   | 10        | libre                |                             |
-| Distances                          | 6G1   | 6         | prise (2026-11-29)   | `idees-6e-distances`        |
+| Distances                          | 6G1   | 6         | publiée (2026-11-29) | `idees-6e-distances`        |
 | Cercles et disques                 | 6G2   | 9         | publiée (2026-11-29) | `idees-6e-cercles`          |
 | Médiatrices                        | 6G3   | 5         | libre                |                             |
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
@@ -160,11 +160,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                              | Session              | Depuis     | Idées laissées par d'autres sessions |
-| ----------------------------------------------------- | -------------------- | ---------- | ------------------------------------ |
-| f06e45e8 Construire un triangle                       | `idees-6e-distances` | 2026-11-29 |                                      |
-| 5f2c283f Nommer une figure : du triangle à l'hexagone | `idees-6e-distances` | 2026-11-29 |                                      |
-| f521ccf8 Les axes de symétrie des figures usuelles    | `idees-6e-distances` | 2026-11-29 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 
