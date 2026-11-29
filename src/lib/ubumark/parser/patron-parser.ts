@@ -39,6 +39,7 @@ import {
 	PATRON_COMPLETE_MAX,
 	PATRON_GRID_LIMITS,
 	PATRON_KEYS,
+	PATRON_SOLIDS,
 	PATRON_TURNS,
 	SOLIDE_UNITS,
 	type PatronMark,
@@ -114,6 +115,10 @@ function readSolid(
 	if (plain(value.trim()) === 'cube') return { solid: 'cube', dims: [1], written: false };
 	const shape = readForm(value);
 	if (typeof shape === 'string') return shape.replace('(forme: ', '(solide: ');
+	// Prisme, pyramide à base de 5 à 8 côtés (outil n° 100) : dessinés par ```solide, sans patron
+	if (!(PATRON_SOLIDS as readonly string[]).includes(shape.form)) {
+		return `ce solide n’a pas encore de patron dans ce bloc (prisme triangle ou triangle-rectangle, pyramide carree, rectangle ou triangle)`;
+	}
 	return { solid: shape.form as PatronSolid, dims: shape.dims, written: true };
 }
 

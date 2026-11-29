@@ -117,6 +117,10 @@ describe('```solide — prisme triangulaire debout', () => {
 		expect(v[1].z).toBeCloseTo(0);
 		expect(v[0].z).toBeCloseTo(3);
 		expect(solideTopology(s.form).places.dessus).toEqual([3, 4, 5]);
+		// B devant, AC au fond : aucune face de devant (la face ABED est de biais)
+		expect(
+			errors('forme: prisme triangle 4 3 5', 'pose: debout', 'marquer: face devant')
+		).toHaveLength(1);
 	});
 
 	it('triangle rectangle debout aussi', () => {

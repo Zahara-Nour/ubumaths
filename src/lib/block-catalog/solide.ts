@@ -40,14 +40,14 @@ export const solideEntry: BlockCatalogEntry = {
 					values: 'des noms séparés par des espaces : A B C D E F G H',
 					defaultValue: null,
 					description:
-						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme couché : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A) ; prisme debout : la base du bas (A devant à gauche, puis B devant à droite, en tournant vers le fond), puis celle du haut (la première sur A). Une base de 5 à 8 côtés suit le même ordre (ABCDEF puis GHIJKL pour un hexagone). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O. Un centre nommé est marqué d’un point.'
+						'Un nom par sommet (une majuscule, puis éventuellement ’ ou un nombre), - pour un sommet sans nom. Cube, pavé : ABCD la face du bas (A devant à gauche, B devant à droite, C au fond à droite, D au fond à gauche), EFGH au-dessus (E sur A). Prisme couché : ABC la face de devant (A en bas à gauche), DEF derrière (D derrière A) ; prisme debout : la base du bas (A devant à gauche, puis B devant à droite, en tournant vers le fond ; prisme triangulaire isocèle debout : A au fond à gauche, B devant, C au fond à droite), puis celle du haut (la première sur A). Une base de 5 à 8 côtés suit le même ordre (ABCDEF puis GHIJKL pour un hexagone). Pyramide : le sommet, puis la base comme celle du pavé (S A B C D). Cône : S puis O, le centre de la base ; cylindre : O (bas) puis O’ (haut) ; boule : O. Un centre nommé est marqué d’un point.'
 				},
 				{
 					key: 'marquer',
 					values: 'face ABCD | face dessus | arete AE | sommet G (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme triangulaire couché ; prisme debout : dessous, dessus, devant ; prisme couché à base de 5 à 8 côtés : devant, derriere, dessous ; dessous pour une pyramide). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
+						'face : teintée en gris (les arêtes cachées restent visibles) ; une face se désigne par ses sommets, ou sans noms par sa place : devant, derriere, dessus, dessous, gauche, droite (cube, pavé, prisme triangulaire couché ; prisme debout : dessous, dessus, devant (sauf le triangulaire isocèle) ; prisme couché à base de 5 à 8 côtés : devant, derriere, dessous ; dessous pour une pyramide). arete : tracée épaisse. sommet : marqué d’un point. Cylindre, cône, boule : seuls les sommets nommés se marquent.'
 				},
 				{
 					key: 'cotes',

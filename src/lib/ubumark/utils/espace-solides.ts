@@ -401,6 +401,13 @@ export function polygonSides(form: SolideForm): number | null {
 		: null;
 }
 
+/** Nombre de côtés d'une forme qui en a forcément (5 à 8) : une forme oubliée lève une erreur */
+function sidesOf(form: SolideForm): number {
+	const sides = polygonSides(form);
+	if (sides === null) throw new Error(`${form} : pas une base de 5 à 8 côtés`);
+	return sides;
+}
+
 /**
  * Prisme à n côtés : une base (0 … n−1), puis l'autre (n … 2n−1) dans le même
  * sens ; la face latérale [0 1] est celle de devant (debout) ou du dessous
@@ -465,7 +472,12 @@ export function solideTopology(form: SolideForm): SolideTopology {
 		case 'prisme-triangle':
 		case 'prisme-triangle-rectangle':
 			return polyhedron(PRISM_TOPOLOGY, 'un prisme', 'du prisme');
-		case 'prisme-triangle-debout':
+		case 'prisme-triangle-debout': {
+			// B devant, AC au fond : aucune face n'est « devant » (la face ABED est de biais)
+			const shape = prismTopology(3, false);
+			const { dessous, dessus } = shape.places;
+			return polyhedron({ ...shape, places: { dessous, dessus } }, 'un prisme', 'du prisme');
+		}
 		case 'prisme-triangle-rectangle-debout':
 			return polyhedron(prismTopology(3, false), 'un prisme', 'du prisme');
 		case 'prisme-pentagone':
@@ -477,7 +489,7 @@ export function solideTopology(form: SolideForm): SolideTopology {
 		case 'prisme-heptagone-couche':
 		case 'prisme-octogone-couche':
 			return polyhedron(
-				prismTopology(polygonSides(form) ?? 0, form.endsWith('-couche')),
+				prismTopology(sidesOf(form), form.endsWith('-couche')),
 				'un prisme',
 				'du prisme'
 			);
@@ -485,7 +497,7 @@ export function solideTopology(form: SolideForm): SolideTopology {
 		case 'pyramide-hexagone':
 		case 'pyramide-heptagone':
 		case 'pyramide-octogone':
-			return polyhedron(pyramidTopology(polygonSides(form) ?? 0), 'une pyramide', 'de la pyramide');
+			return polyhedron(pyramidTopology(sidesOf(form)), 'une pyramide', 'de la pyramide');
 		case 'pyramide-carree':
 		case 'pyramide-rectangle':
 			return polyhedron(SQUARE_PYRAMID_TOPOLOGY, 'une pyramide', 'de la pyramide');

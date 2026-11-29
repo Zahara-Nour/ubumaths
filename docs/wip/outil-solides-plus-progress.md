@@ -10,8 +10,8 @@ status: outil 100 codé, PR à ouvrir
 
 _Mis à jour le 2026-11-29, outil 100 codé (PR à ouvrir)._
 
-- **État** : outil 100 codé, tests verts, rendu vu à l'écran ; revue en cours, PR pas encore ouverte.
-- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur le diff de la branche si son rapport est perdu, corriger, `pnpm types:cliquet`, PR de l'outil 100 (`Doc-inchangée:` inutile : `ubumark.md` à jour), `pnpm pr:merger`, puis phase 0 de l'outil 107. Serveur de dev sur 5176 à arrêter.
+- **État** : outil 100 codé, revue `code-reviewer` faite (patron refusé pour les bases de 5 à 8 côtés, face « devant » retirée du prisme triangulaire debout), PR ouverte.
+- **Prochaine action** : merge de la PR de l'outil 100 par `pnpm pr:merger`, outil 100 passé au § 4 « Livré » d'`outils-manquants.md`, puis phase 0 de l'outil 107.
 - **En attente de David** : rien.
 - **Pièges en cours** : la pose est rangée dans la forme (`prisme-hexagone-couche`, `prisme-triangle-debout`).
 - **Worktree / branche** : `../ubumaths-wt-outil-solides-plus` · `feat/outil-solides-plus`.
