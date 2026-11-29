@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, 8 modèles neufs publiés en brouillon en prod par David (ids : `e3a66f6a37`)._
+_Mis à jour le 2026-11-29, après #3376 (mergée, 2 migrations jouées en prod)._
 
-- **État** : 8 brouillons en prod, vérifiés par MCP (grades 2, sans nœud ni point) ; 12 modèles publiés complétés dans `-publies/` (35 variations), pas encore migrés ; 20 fichiers verts (`question:specs`).
-- **Prochaine action** : ajouter le champ `rangement` aux 8 fichiers neufs (`{ "noeud": "<chemin>", "point": "<code>" }`, gabarit `scripts/questions/idees-6e-distances-neufs/`) : N1 à N4 → 2-262, N6 et N8 → 2-279, N7 → 2-280, N5 sans point (nœud seul, celui des équations) ; chemins des nœuds à relever en prod (`curriculum_points.node_id`, `classification_nodes`). Puis `pnpm tsx scripts/questions/migration-rangement.ts --dir scripts/questions/idees-2de-calcul-litteral-neufs` et `migration-contenu.ts --dir scripts/questions/idees-2de-calcul-litteral-publies`, garde des niveaux, `security-auditor`, PR, `db:migrate` (4 conditions).
+- **État** : 8 neufs rangés et tagués en prod, toujours brouillons ; 35 variations ajoutées aux 12 publiés (en ligne) ; trigger `updated_at` réactivé (`O`), garde des niveaux verte. 834c734f v6 (case « résolution ») retirée : le corrigé colle ses lignes (`blankViews` → `neutralizeStudentLatex` sur toute la valeur), mise de côté dans `docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`.
+- **Prochaine action** : relecture dans `/dev/modeles` (skill `idees-rubrique` § 5) : série de relecture des 12 publiés (`scripts/series/creer-serie.ts`, David la publie), brouillons par `?noeud=` / `?point=` ; lire les verdicts en base, corriger, `publier-lot.ts --dir scripts/questions/idees-2de-calcul-litteral-neufs` en simulation, David lance `--publier`. En parallèle, PR à part : affichage ligne par ligne de la case « résolution » dans le corrigé (`code-reviewer` + `security-auditor`), puis v6 rajoutée à 834c734f.
 - **En attente de David** : rien.
-- **Pièges en cours** : les scripts lisent `.env` (PROD) ; base locale : `set -a; . ./.env.local; set +a` ; relancer un script Python écrase le formatage (`pnpm format`) ; header de commit ≤ 100 caractères ; N5 sans point : vérifier que `migration-rangement` accepte un `rangement` sans `point` ; dépôt principal : fichiers d'ids d'autres sessions modifiés, `git commit -- <mes fichiers>`.
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-calcul-litteral`, `feat/idees-2de-calcul-litteral`.
+- **Pièges en cours** : scripts sur `.env` (PROD) ; base locale : `set -a; . ./.env.local; set +a` ; dépôt principal : fichiers d'autres sessions modifiés, `git commit -- <mes fichiers>`, pull impossible → `git merge --ff-only origin/main` ; `db push` « inserted before » → `--dry-run --include-all` d'abord.
+- **Worktree / branche** : aucun (retiré par `pr:merger`) ; prochaine PR : nouveau worktree.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
 
