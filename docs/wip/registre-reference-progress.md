@@ -6,18 +6,18 @@ status: frontière de la virgule mergée (#3360), .intégrer à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3360._
+_Mis à jour le 2026-11-29, après #3360, vérification à l'écran faite, question posée sur la lecture unique._
 
-- **État** : #3360 mergée (frontière point / virgule, ADR 0046 : porte `cli/core/door.ts`,
-  `WebReplEngine.executeTyped`, registre en langue interne ; revue opus faite, § Revue de la PR en
-  fin de journal). Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière de la virgule.
-- **Prochaine action** : `.intégrer` (réponses Q-a à Q-e, § Réponses de David) — nouveau worktree
-  depuis `origin/main`.
-- **En attente de David** : rien de bloquant. Lui ont été dites, sans réponse demandée : les 4
-  limites de la PR (texte de `.stats` / `.linreg` encore à la virgule dans le registre ; quatre
-  appels de traduction dans `calcul.ts` ; `°` et `π` lus dans `execute` ; pas de vérification à
-  l'écran).
-- **Ordre validé** : frontière de la virgule → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
+- **État** : #3360 mergée (frontière point / virgule, ADR 0046). Vérifiée à l'écran après coup :
+  `e2e/verifs/atelier-frontiere-virgule.spec.ts` (15 lignes tapées, 2 tests verts, captures lues),
+  commité sur la branche, pas encore de PR. Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière.
+- **Prochaine action** : attendre la réponse de David à Q-L1 et Q-L2 (§ Après #3360, en fin de
+  journal), puis PR « lecture de l'Atelier » sur cette branche ; ensuite PR « `.stats` / `.linreg`
+  au point » ; ensuite `.intégrer`.
+- **En attente de David** : Q-L1 (lecture de l'Atelier : même fonction aux trois endroits, ou une
+  seule lecture en tête) et Q-L2 (`°` et `π` : les sortir d'`execute` ou les y laisser).
+- **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (`calcul.ts`, `°`, `π`) → `.stats` /
+  `.linreg` au point → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** (2026-11-29, § Réponses de David) : Q-F1 « ; » des commandes gardé ; Q-F2 objets de
   l'Atelier sur le même fichier de traduction ; Q-F3 `pnpm math` à l'étape 4 ; `.intégrer` Q-a à
   Q-e ; refus gardé pour `dans` + paramètre ; V141, V142 au registre des écarts. Plus l'ancien :
@@ -28,7 +28,8 @@ _Mis à jour le 2026-11-29, après #3360._
   `exactValueToShow` ; sonder par `WebReplEngine.execute` / `executeTyped` (script `tsx`), jamais
   `pnpm math` ; `readExactValue` (`statistics/`) lit la virgule, partagé avec le bloc : ne pas le
   changer.
-- **Worktree / branche** : aucun (retirés après #3360) ; à créer pour `.intégrer`.
+- **Worktree / branche** : `../ubumaths-wt-registre-reference`,
+  `refactor/registre-reference-lecture-unique`.
 
 ---
 
@@ -1068,3 +1069,31 @@ Branche `refactor/registre-reference-frontiere-virgule`. V141 et V142 inscrits a
   de `solve-latex.ts` n'affiche un point ; `writeTyped` traduit tous les champs de texte ;
   `readTyped` sans faux refus ; `formatInterval` n'écrit jamais de virgule entre chiffres.
 - **Mesures après correction** : `mathAST/cli` + `atelier` 9 054 verts ; `check:incremental` 0 erreur.
+
+## Après #3360 — limites reprises (2026-11-29)
+
+David, au bilan : « pourquoi tu n'as pas traité les points connus ? ». Les quatre limites de la PR
+n'avaient jamais été tranchées, seulement dites. Ordre validé par lui : (1) vérification à l'écran,
+(2) PR lecture de l'Atelier (`calcul.ts`, `°`, `π`), (3) PR `.stats` / `.linreg` au point, puis
+`.intégrer`.
+
+- **(1) Vérification à l'écran — faite.** `e2e/verifs/atelier-frontiere-virgule.spec.ts`
+  (`VERIFS_PORT=5177 pnpm test:verifs atelier-frontiere-virgule`, ordinateur Chrome) : 12 lignes à
+  la virgule répondent sans aucun point décimal à l'écran (formule et texte) ; `max(1,5)`,
+  `.stats 1,2,3`, `dans [-3,3]` refusés avec la forme à écrire. Captures lues.
+  Vu au passage, antérieur à #3360 : le refus de `dans` montre `\pi` brut à l'élève
+  (« dans [0 ; 2\pi] »). À corriger dans la PR (2) : `2π`.
+- **(2) Lecture de l'Atelier — lu, pas codé.** La SORTIE est déjà unique (`resultWithDecimalComma`
+  en fin de `runInput`, `outcomeWithDecimalComma` pour les actions). L'ENTRÉE se lit à trois
+  endroits, chacun après ses propres refus : argument d'une commande (l. 2262-2269, refus
+  `series`), `.réciproque` (l. 2234), ligne de calcul (l. 4453-4459, refus `couples`) ; plus
+  « Comment ? » (l. 4525) et le corps d'une définition (l. 4337, refus seul). Entre la ligne tapée
+  et ces lectures, l'Atelier travaille sur le texte À LA VIRGULE : hypothèses (`avec`, `dans`),
+  refus qui citent la ligne, `decimalRankMessage`, corps des objets tels qu'écrits.
+  - **Q-L1** : (a) garder les trois endroits mais leur faire appeler LA fonction de la porte
+    (`readTyped` avec ses options) — rien de visible ne change ; ou (b) une seule lecture en tête
+    de `runInput` — tout l'Atelier travaille alors au point, ce qui touche ce que les objets
+    gardent comme écriture et les messages qui citent la ligne.
+  - **Q-L2** : `°` et `π` sont lus dans `execute` (`readTypedLine`). Les sortir vers la porte
+    veut dire qu'`execute` ne lit plus `5π/6` ni `cos(60°)` : le corpus, qui juge `execute`, est à
+    retoucher. Les laisser = le registre garde deux écritures de saisie.
