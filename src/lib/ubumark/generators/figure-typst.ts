@@ -22,12 +22,13 @@
 
 import type { FigureNode, FigureWindow } from '../types/figure';
 import { FIGURE_WIDTH_CM } from '../types/figure';
-import { buildFigureScene, type FigureFrame } from '../utils/figure-scene';
+import { buildFigureScene, withLabelPositions, type FigureFrame } from '../utils/figure-scene';
 import { exportToTypst } from '#lib/geometry-core/rendering/export-typst.ts';
 import { localizeFigureText } from '../utils/figure-text-locale';
 import { FIGURE_TYPST_UNAVAILABLE, type FigureTypstOptions } from './figure-typst-registry';
 import { protractorTypst } from './protractor-typst';
 import { posedProtractorOf } from '#lib/questions/construction/measure.ts';
+import { codesNamePositions, isCodesCheck } from '#lib/questions/construction/codes.ts';
 import {
 	allNamedPointPositions,
 	figureShapes
@@ -124,10 +125,11 @@ function posedProtractorLines(node: FigureNode, scene: FigureScene, unitCm: numb
 }
 
 export function generateFigureTypst(node: FigureNode, options: FigureTypstOptions = {}): string {
-	const { scene } = buildFigureScene(node, {
+	const built = buildFigureScene(node, {
 		locale: options.language === 'en' ? 'en' : 'fr'
-	});
-	if (!scene) return FIGURE_TYPST_UNAVAILABLE;
+	}).scene;
+	if (!built) return FIGURE_TYPST_UNAVAILABLE;
+	const scene = withCodesNames(node, built);
 
 	const v = scene.viewport;
 	const unitCm = Math.round((FIGURE_WIDTH_CM[node.header.size] / (v.xMax - v.xMin)) * 1e4) / 1e4;
@@ -155,6 +157,16 @@ export function generateFigureTypst(node: FigureNode, options: FigureTypstOption
 		? atRealScale(canvasAt(1), canvasAt(unitCm))
 		: canvasAt(unitCm);
 	return `#import "@preview/cetz:0.3.0"\n\n#align(center)[\n${body}\n]`;
+}
+
+/**
+ * Figure à coder sans l'outil Noms : les noms des sommets hors des coins, là où l'élève code au
+ * crayon (chantier `etiquettes-codes`, même règle qu'à l'écran)
+ */
+function withCodesNames(node: FigureNode, scene: FigureScene): FigureScene {
+	const check = node.construction?.checks.find(isCodesCheck);
+	if (!check || node.construction?.tools.includes('noms')) return scene;
+	return withLabelPositions(scene, codesNamePositions(check, figureShapes(scene, node.header)));
 }
 
 /** `verifier: mesure AB` : l'élève mesure le segment à la règle */
