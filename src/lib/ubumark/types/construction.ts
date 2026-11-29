@@ -221,6 +221,7 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'segment',
 	'mesure_segment',
 	'segment_par',
+	'arc',
 	'colorier'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
@@ -561,9 +562,29 @@ export interface RegionCheck {
 /** Nom interne du cercle d'une région (pas un nom de point : jamais écrit par l'auteur) */
 export const REGION_DISC_NAME = '__disque';
 
+/**
+ * `arc(A, O, B)` (outil n° 84, chantier `outil-compas-arcs`, phase 0 validée par David le
+ * 2026-11-29) : l'élève trace au compas l'arc de centre O, de A à B dans le sens
+ * trigonométrique (la convention de `arc(A, O, B)` du langage des figures). `points` : A,
+ * O, B, dans l'ordre de l'auteur (les messages les disent ainsi). Plusieurs arcs forment
+ * une forme, jugée d'un bloc ; seuls dans la figure, au compas seul (quadrillage ou
+ * papier uni).
+ */
+export interface ArcCheck {
+	kind: 'arc';
+	points: [string, string, string];
+	line: number;
+}
+
+/** L'écriture d'un arc dans les messages à l'auteur : `arc(A, O, B)` */
+export function arcText(points: readonly [string, string, string]): string {
+	return `arc(${points.join(', ')})`;
+}
+
 export type ConstructionCheck =
 	| RegionCheck
 	| DroiteParCheck
+	| ArcCheck
 	| SegmentThroughCheck
 	| SegmentFigureCheck
 	| RuledPolygonCheck
@@ -594,6 +615,7 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	segment: 'regle',
 	mesure_segment: 'regle',
 	segment_par: 'segment',
+	arc: 'compas',
 	colorier: 'colorier'
 };
 

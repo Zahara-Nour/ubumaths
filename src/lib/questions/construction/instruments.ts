@@ -44,7 +44,15 @@ export function isStraight(trait: Trait): trait is StraightTrait {
 
 /** Le trait que dessine un objet de l'élève ; null pour un point (ou un repère du rapporteur, une règle posée) */
 export function traitOf(object: DrawnObject): Trait | null {
-	if (object.kind === 'point' || object.kind === 'repere' || object.kind === 'regle') return null;
+	// Arc de cercle (outil n° 84) : un trait de la forme, jamais de construction
+	if (
+		object.kind === 'point' ||
+		object.kind === 'repere' ||
+		object.kind === 'regle' ||
+		object.kind === 'arc'
+	) {
+		return null;
+	}
 	if (object.kind === 'cercle') {
 		const radius = Math.hypot(object.x - object.cx, object.y - object.cy);
 		return { kind: 'circle', center: { x: object.cx, y: object.cy }, radius };
@@ -435,7 +443,14 @@ function isSupported(
 	marks: readonly DrawnRepere[],
 	eyeballed: readonly EyeballedArc[] = []
 ): boolean {
-	if (object.kind === 'point' || object.kind === 'repere' || object.kind === 'regle') return false;
+	if (
+		object.kind === 'point' ||
+		object.kind === 'repere' ||
+		object.kind === 'regle' ||
+		object.kind === 'arc'
+	) {
+		return false;
+	}
 	if (object.kind === 'cercle' || object.kind === 'report') {
 		const trait = traitOf(object);
 		// Exception 4 : le cercle à l'œil, refait sur SES propres points (même centre, même

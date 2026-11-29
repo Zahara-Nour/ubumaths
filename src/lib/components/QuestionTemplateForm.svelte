@@ -418,7 +418,8 @@
 		'power',
 		...EQUATION_FORMS,
 		...COMPLEX_FORMS,
-		...PRIME_FACTOR_FORMS
+		...PRIME_FACTOR_FORMS,
+		'exactReduced'
 	] as const;
 
 	// Help dialog states

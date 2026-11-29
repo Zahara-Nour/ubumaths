@@ -6,32 +6,32 @@ status: PR 2c mergée (#2501), .intégrer à préparer
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, étude de reprise (après #2501, rien codé depuis)._
+_Mis à jour le 2026-11-29, après #3350 et la décision « frontière de la virgule »._
 
-- **État** : étude faite, en attente de validation par David. Corpus (211 entrées) et ses deux tests
-  verts sur `main` (433 tests). Connues fausses : registre 3 (`equivalent-04`, `refus-01/02`),
-  Atelier 7 (`equivalent-01…05`, `refus-02/03`) — inchangé depuis le 2026-11-09. Faits : 0, 1, 1 bis,
-  2a, 2b, 2c. Restent : `.intégrer` (2), Q1 (3), `pnpm math` (4), hypothèses (H). Aucun des deux
-  chantiers voisins n'a codé (fusion-moteurs : ouverture seule ; evaluation-numerique : phase 0).
-- **Prochaine action** : David valide l'étude, puis phase 0 de la PR `.intégrer` (lecture des degrés
-  par le registre : `.intégrer cos(60°)*x` → registre `½x²cos(π/3 rad)+C`, Atelier `¼x²+C`) ; garde R5
-  `integrer-registre.test.ts` à écrire. Worktree `../ubumaths-wt-registre-reference`, branche
-  `feat/registre-reference-integrer` créés (vides).
-- **Restes mesurés le 2026-11-29** : `.solve x^2=a dans [0;1]` → `S = ∅` FAUX, encore vrai (registre
-  et Atelier ; avec `a` posé à 0,25 : juste) ; `dans [-3,3]` : le registre cite « [-3.3] »
-  (l'Atelier « [-3,3] » : écart de lecture, pas de message) ; `.diff cos(60°)*x` corrigé (`1/2`) ;
-  `.intégrer` et `.taylor` sur degrés encore faux ; `2 ≈ 2` refusé, `(t>1)` : relation, ces
-  deux limites sont levées ; `5 m * 25!/24!` : registre `5 25! m/24!`, Atelier refuse ; `20000!/19999!`
-  écriture gardée ; `2×π` → `2π×` encore faux ; M2 corrigé (`S = {1}`), M3 et M4 non remesurés.
-- **En attente de David** : (1) valider l'étude ; (2) `S = ∅` : PR à part (reco) ; (3) étape 4 et
-  `pnpm math` : écart D30 du registre des écarts (rappel du 2026-11-24).
-- **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `decimal` en LaTeX ;
-  `plafond-02` → 1000 ; Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S
-  partout) — NE PAS reposer.
-- **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et un
-  corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; `evaluation-numerique` touche
-  `exactValueToShow` (14 fichiers) : ne pas y toucher ici.
-- **Worktree / branche** : `../ubumaths-wt-registre-reference` · `feat/registre-reference-integrer`.
+- **État** : #3350 mergée (`dans` + paramètre). Faits : 0, 1, 1 bis, 2a, 2b, 2c. **David a validé le
+  2026-11-29 la frontière point / virgule** (§ Frontière de la virgule décimale, en fin de journal) :
+  commandes du registre en langue interne (point) en entrée ET en sortie, une porte unique devant
+  le registre traduit dans les deux sens, les outils ne traduisent plus rien. « Je me moque de
+  revenir sur un autre travail, je veux un code propre. »
+- **Prochaine action** : (1) écrire l'ADR qui complète le 0031 (skill `domain-modeling`) ;
+  (2) INVENTAIRE sans coder : qui traduit quoi, où (≈ 15 dossiers utilisent `decimalCommaInput` /
+  `toFrenchDecimal`, saisie des exercices comprise), cas piégeux (`.stats 1,2,3`, `max(1,5 ; 2)`,
+  `dans [0,1;1]`) ; (3) le rendre à David avec la phase 0, en mots simples. Puis seulement le code.
+- **En attente de David** : rien pour la frontière. Pour `.intégrer` (APRÈS la frontière) : Q-a à
+  Q-e de sa phase 0, sans réponse — les reposer ; la question des décimaux (écart 5) tombe avec la
+  frontière. Aussi sans réponse : porter `sqrt(x+a)=1` et `x-x=a` → `S = ∅` au registre des écarts ?
+  et refus plutôt que réponse sous condition pour `dans` + paramètre (choisi sans lui, dit).
+- **Ordre validé** : frontière de la virgule → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
+- **Tranché** : inchangé (`unitChoice: 'school'` gardée ; Q9 ; A-D du lot 2 ; `plafond-02` → 1000 ;
+  Q24 ; `signes-06` ; fraction devant ou division après ; `.résoudre` : S partout) — NE PAS reposer.
+  ⚠️ Q3 de la PR 2c (virgule lue DANS `.résoudre`) et `decimal` au point / `answer` à la virgule sont
+  REMPLACÉS par la frontière.
+- **Pièges** : `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse « merge … » et
+  un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` ; ne pas toucher
+  `exactValueToShow` (evaluation-numerique) ; `interval` est une fabrique importée dans
+  `solve.command.ts`.
+- **Worktree / branche** : aucun ; à recréer : `../ubumaths-wt-registre-reference`, branche
+  `refactor/registre-reference-frontiere-virgule`.
 
 ---
 
@@ -796,3 +796,114 @@ corrigée, à confirmer).
 - **Hors PR, déjà sur main, FAUX** : `.solve x^2=a dans [0;1]` → `S = ∅` (a = 0,25 : x = 0,5) ;
   V57 ne le voit pas (coefficient dominant 1, ni condition ni dénominateur). À traiter. Aussi :
   le message de `dans [-3,3]` cite « [-3.3] ».
+
+## PR « dans + paramètre » — `S = ∅` faux et citation « [-3.3] » (2026-11-29)
+
+Reprise du chantier ; David : « on suit ton ordre », PR à part avant `.intégrer`. Branche
+`fix/registre-reference-dans-parametre`.
+
+### Phase 0 — comportements
+
+- **Nominal** : `.résoudre x^2=a dans [0;1]` (a non posé) → refus « Le résultat dépend de a :
+  donne-lui une valeur (a = 2) pour l'étudier. », le message de V57, dans le registre et l'Atelier.
+  Même refus pour `x=a`, `x+a=0`, `ln(x)=a`, `(x-a)(x-1)=0 dans [0;2]` (répondait `S = {1}` : la
+  solution `a` disparaissait en silence), et avec une autre inconnue (`t^2=b dans [0;1] ; t`).
+- **Limites** : une solution qui ne cite aucun paramètre reste résolue (`x-1=a-a dans [0;2]` →
+  `S = {1}`, `a=a dans [0;1]` → `S = [0 ; 1]`) ; une lettre posée est une valeur (`a := 0.25` →
+  `S = {0,5}`) ; sans `dans`, `x^2=a` garde sa réponse « si a ⩾ 0 ».
+- **Erreurs** : le refus d'un intervalle mal écrit cite la ligne tapée — `dans [-3,3]` → « pas
+  « [-3,3] » » (le registre citait « [-3.3] ») ; une borne à virgule (`[0 ; 0,8]`) se lit toujours.
+- **Choix du refus plutôt qu'une réponse sous condition** (« S = {√a} si 0 ⩽ a ⩽ 1 ») : règle
+  « faux exotique → refus honnête » ; aucun cas réel d'élève. À rouvrir si David le veut.
+
+### Écriture
+
+- **Cause** : `findZerosWithStatus` écarte toute solution sans valeur numérique
+  (`filterSolutionsInDomain`) ; V57 ne voyait rien (pas de division par le paramètre).
+- **Code** : `parameterIntervalRefusal` (`core/parameter-refusal.ts`), appelé par
+  `refusedForParameter` quand la ligne porte `dans` : une solution du solveur qui cite un paramètre
+  → refus `PARAMETER_DEPENDS`. Citation : `CommandArguments.intervalTyped` (`variable-argument.ts`,
+  l'ensemble avant `decimalPoint`), porté jusqu'à `readSolvingDomain`.
+- **Tests** : `commands/__tests__/solve-dans-parametre.test.ts` (15 cas ; preuve rouge : 8 échecs
+  avec les sources de `main`) ; 2 lignes dans la garde R5 `resoudre-registre.test.ts`. Corpus non
+  touché (une ligne n'y entre que validée par David, Q6).
+- **Mesures** : `atelier` + `mathAST/cli` 9 005 verts ; `mathAST` + `questions` + `routes` 36 716
+  verts ; `check:incremental` 0 erreur.
+- **Vu, hors périmètre** : `x=x+a dans [0;1]` → `S = ∅` (vrai sauf a = 0, comme sans `dans`) ;
+  `x>a dans [0;1]` → « Je ne sais pas encore résoudre cette inéquation » (refus, pas faux).
+
+### Revue (2026-11-29)
+
+- Revue `code-reviewer` (opus) : aucun bloquant, aucune réponse fausse introduite ; ~45 lignes
+  sondées (refus à bon droit, familles périodiques, inéquations, degrés, lettre posée, autre
+  inconnue, pas de refus en trop). Mineur pris : commentaire sur `intervalTyped`.
+- **Restent FAUX, déjà sur main, cause dans le solveur (hors PR)** : `.solve sqrt(x+a)=1` → `S = ∅`
+  avec ou sans `dans` (a = 0,5 : x = 0,5 ; `solve()` rend `no-solution`) ; `.solve x-x=a` et
+  `0x=a` → `S = ∅` (faux pour a = 0 ; `parameterSolveRefusal` sort sur le degré 0). À porter au
+  registre des écarts.
+
+## PR `.intégrer` — phase 0 (2026-11-29, À VALIDER par David)
+
+**Sonde** (22 lignes, registre contre Atelier, `main` après #3350). Pareil : `x*e^x`, `x^2 de 0 à 1`,
+`2·x`, `(1/2)x`, `t^2 pour t`, `a x`, bornes à virgule (`de 0 à 0,5`), refus du pôle (`1/x de -1 à
+1`) et de la primitive non trouvée. `ln(|x|)` contre `ln|x|` : habillage, accepté par le juge.
+
+**Écarts** :
+
+1. Angle remarquable : `.intégrer cos(60°)*x` → registre `½x²cos(π/3 rad) + C`, Atelier `¼x² + C` ;
+   `x*sin(30°) de 0 à 2` → registre `2 sin(π/6 rad)`, Atelier `1`.
+2. Angle quelconque : `.intégrer cos(20°)*x` → registre `½x²cos(π/9 rad) + C`, Atelier
+   `½x²cos(π/9) + C`. Et `.dériver cos(20°)*x` → registre `cos(20°)`, Atelier `cos(π/9)`.
+3. Borne en degrés : `.intégrer cos(x) de 0 à 90°` → `sin(π/2 rad)` dans les deux outils (non calculé).
+4. Variable en degrés : `.intégrer cos(x°)` → registre refuse, Atelier `180 sin(πx/180)/π + C` ;
+   `.dériver sin(x°)` → registre « Écriture non reconnue », Atelier `π cos(πx/180)/180`.
+5. Décimaux : `.intégrer 0,5x` → registre refuse la virgule ; `0.5x` → registre `¼x² + C`, Atelier
+   `0,25x² + C`.
+6. Paramètre : `.intégrer e^(a x) de 0 à 1` → registre `(−e^{a·0} + e^{a·1})/a`, Atelier
+   `(eᵃ − 1)/a (a ≠ 0)`.
+7. `.taylor` en degrés, FAUX au registre : `.taylor cos(60°)*x 2` → `−0,95 x` (cosinus de 60
+   radians), Atelier `½x` ; `.taylor cos(20°)*e^x 2` → `0,408 + …`, Atelier `0,9397 + …`.
+
+**Comportements proposés** (l'Atelier fait foi a priori) : (1) le registre calcule la valeur
+remarquable, comme `.simplifier` et `.résoudre` ; (5) la virgule est lue et le décimal tapé reste
+décimal (Q46, comme `.résoudre`) ; (6) le registre rend la forme réduite et sa condition `(a ≠ 0)`.
+Garde R5 `integrer-registre.test.ts` : réponse de l'Atelier = réponse du registre sur les lignes
+`.intégrer` des tests de l'Atelier.
+
+**Questions à David** :
+
+- **Q-a** Angle quelconque : garder les degrés, `½x²cos(20°) + C`, comme `.résoudre` (Q1 de la
+  PR 2c) ? L'Atelier changerait (`cos(π/9)` aujourd'hui), pour `.intégrer` ET `.dériver`. Reco : oui.
+- **Q-b** Borne en degrés (`de 0 à 90°`) : lire 90° comme π/2 et répondre `1`, ou refuser ? Reco :
+  lire et répondre `1`.
+- **Q-c** Variable en degrés (`cos(x°)`, `sin(x°)`) : le registre répond comme l'Atelier ? Reco : oui.
+- **Q-d** `.taylor` en degrés dans cette PR (même cause, réponse fausse) ou PR à part ? Reco :
+  même PR.
+- **Q-e** Lignes de corpus (une par écart, attendu = réponse de l'Atelier, sauf Q-a) : validées par
+  cette liste, ou page à cocher ? Reco : cette liste (8 lignes).
+
+## Frontière de la virgule décimale (David, 2026-11-29 : « je valide tout »)
+
+**Constat** (mesuré) : l'ADR 0031 fixe la langue interne du parseur (point seul, virgule
+séparatrice, « ; » refusé) et dit que le français est traduit « avant, par qui le reçoit », sans
+dire de quel côté est le registre. Aujourd'hui : `.solve` traduit la virgule dans la commande
+(`decimalCommaInput`, importé de `atelier/` — PR 2c), les mots-clés la traduisent dans
+`variable-argument.ts` (`decimalPoint` : `dans`, `en`, `de … à`), `.intégrer 0,5x` est refusé, et
+l'Atelier traduit de son côté. En sortie : `answer` de `.solve` à la virgule (`S = {0{,}5}`), champ
+`decimal` au point.
+
+**Décision** :
+
+1. **Langue interne** (point) : le parseur ET toutes les commandes du registre, en entrée comme en
+   sortie. Aucune commande ne voit une virgule décimale : `.solve 2x = 0.6` → `S = {0.3}`.
+2. **Langue de saisie** (virgule, « ; », `°`, `π`) : ce que tape et lit un humain.
+3. **Une porte unique devant le registre** traduit dans les deux sens : la ligne tapée vers la
+   langue interne, la réponse vers l'écriture française (`.résoudre 2x = 0,6` → `S = {0,3}`).
+4. **Les outils** (Atelier, console, calculatrice) passent par cette porte et ne traduisent rien.
+
+**Ce que ça défait** (accepté) : la virgule lue dans `.solve` et dans les mots-clés sort des
+commandes ; les réponses de `.solve` repassent au point à l'intérieur ; les traductions de
+l'Atelier avant et après l'appel disparaissent ; le fichier de traduction quitte `atelier/`.
+
+**Aussi validé** : un nouvel ADR qui complète le 0031 ; ce travail AVANT `.intégrer` ; inventaire
+complet d'abord, sans coder, rendu à David avec la phase 0.
