@@ -5,7 +5,7 @@
  * Migration `20261105055243_questions_2de_lot12b2_rangement_tags` : les 5 brouillons du lot 12 b-2
  * (vecteurs, suite, et périmètre), créés le 2026-11-05 par scripts/create-questions.ts (sans nœud ni
  * tag), vont sur leur nœud — sous-notion de Vecteurs, ou la notion Périmètres pour 2-401 — et
- * reçoivent leur point, un seul (ADR 0020), posé sur ce nœud. Journal docs/wip/questions-2de-progress.md § 77.
+ * reçoivent leur point, un seul (ADR 0020), posé sur ce nœud. Journal docs/archive/wip/questions-2de-progress.md § 77.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

@@ -5,7 +5,7 @@
  * Migration `20261103135331_questions_2de_lot9_rangement_tags` : les 18 brouillons du lot 9 (nombres
  * réels, arithmétique, intervalles), créés le 2026-11-03 par scripts/create-questions.ts (sans nœud ni
  * tag), vont sur le nœud de leur point et reçoivent ce point, un seul (ADR 0020). Journal
- * docs/wip/questions-2de-progress.md § 66.
+ * docs/archive/wip/questions-2de-progress.md § 66.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

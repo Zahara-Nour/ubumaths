@@ -2,7 +2,7 @@
 seconde dans scripts/questions/2de-approfondissements-9/.
 
 Phase 0 validée par David le 2026-11-09 (« je suis tes recos », D5 du journal
-« docs/wip/questions-2de-demonstrations-progress.md », § 13), un point par modèle ; 2-323 n'a
+« docs/archive/wip/questions-2de-demonstrations-progress.md », § 13), un point par modèle ; 2-323 n'a
 pas de modèle neuf : réemploi de `64f54fc1` (équidistance, 1re spé), qui reçoit le niveau seconde
 et le tag par la migration du lot.
 

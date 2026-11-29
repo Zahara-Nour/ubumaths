@@ -5,7 +5,7 @@
  * Migration `20261101213600_questions_2de_fonctions_rangement_tags` : les 20 brouillons
  * « fonctions de référence, résolutions » (lots 6 A, 6 B et 6 C) créés le 2026-11-01 par scripts/create-questions.ts
  * (sans nœud ni tag) vont sur le nœud de leur point et reçoivent ce point, un seul (ADR 0020).
- * Phase 0 : journal docs/wip/questions-2de-progress.md § 37.
+ * Phase 0 : journal docs/archive/wip/questions-2de-progress.md § 37.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la
