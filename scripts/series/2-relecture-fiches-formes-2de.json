@@ -1,0 +1,43 @@
+{
+	"title": "Relecture — fiches de forme de Seconde (6 modèles)",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles des 6 modèles publiés complétés par le chantier fiches-formes-2de (#3345) : messages de forme, facteurs premiers avec puissances, distance écrite avec une valeur absolue.",
+	"items": [
+		{
+			"modele": "Entier + fraction plus petite que 1",
+			"templateId": "9882dc64-40cd-48ce-9681-4e7a3be923c8",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Division euclidienne",
+			"templateId": "2be2c495-9f07-4d76-8e21-65e189c8345d",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Nombre premier, décomposition en facteurs premiers",
+			"templateId": "73bceb97-6f47-4e93-97c4-70606e8813a7",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Notation puissance",
+			"templateId": "f8736002-2920-444f-973f-b365e1c429d5",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Écriture scientifique",
+			"templateId": "a80f1a52-d7ad-414e-ad42-6f0f2fe4e761",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Distance entre deux nombres",
+			"templateId": "a0018475-8694-4bfb-8823-b722394687d0",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}
