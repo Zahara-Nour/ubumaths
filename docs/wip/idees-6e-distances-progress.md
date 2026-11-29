@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR des migrations en cours._
+_Mis à jour le 2026-11-29, après #3358 et son `db:migrate`._
 
-- **État** : brouillons N1 à N3 publiés en prod par David (ids 050cfad9, 7685b599, 5110b71f, commités) ;
-  migrations générées : rangement des neufs (20261129095002) et contenu des publiés (20261129095008),
-  tests d'intégration des fixtures verts.
-- **Prochaine action** : `security-auditor`, PR, `check:migrations --pr`, merge, `db:migrate` (4 conditions),
-  vérification en prod ; puis relecture dans `/dev/modeles` (brouillons `?point=CM2-088`, `?point=6-180`,
-  série de relecture pour les publiés) et `publier-lot.ts`.
-- **En attente de David** : rien avant le `db:migrate` ; ensuite la relecture dans `/dev/modeles`.
+- **État** : tout le lot est en prod. N1 à N3 en brouillon, rangés (CM2-088, CM2-088, 6-180) ;
+  +2 variations publiées sur f06e45e8 (indices 6, 7), 5f2c283f (3, 4), f521ccf8 (3, 4). Vérifié par MCP.
+- **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, `reviewed_at`
+  après le 2026-11-29 10:55), corriger, puis `publier-lot.ts --dir scripts/questions/idees-6e-distances-neufs`
+  en simulation ; David le lance avec `--publier`.
+- **En attente de David** : relecture dans `/dev/modeles` (`?point=CM2-088`, `?point=6-180` ; publiés :
+  `?titre=Construire un triangle`, `?titre=Nommer une figure`, `?titre=Les axes de symétrie`, pas de
+  série possible : trois niveaux différents).
 - **Pièges en cours** : un dessin dans un choix est plafonné à 12rem de haut (`taille: petite` y garde les
   noms lisibles) ; équilibre de F2 un peu en défaveur de « quelconque », gardé ; outils 85, 86 non tranchés.
-- **Worktree / branche** : `../ubumaths-wt-idees-6e-distances-rangement`, `feat/idees-6e-distances-rangement`.
+- **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/999uMVftBBwPc7oxQ1rSrS (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -63,3 +64,5 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles, variation
 - 2026-11-29 : #3357 mergée. David publie les brouillons N1 à N3 en prod ; ids commités. Migrations
   générées (rangement des neufs : CM2-088 ×2, 6-180 ; contenu des publiés : +2 variations chacun),
   fixtures rejouées vertes en local.
+- 2026-11-29 : #3358 mergée, `db:migrate` (seules nos deux migrations en attente), vérifié en prod :
+  nœuds, points, statuts et nombres de variations attendus.
