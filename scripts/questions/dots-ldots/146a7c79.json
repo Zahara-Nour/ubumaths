@@ -30,7 +30,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On lit les termes sur l'axe des abscisses : chaque marche de l'escalier fait passer de $u_n$ à $u_{n+1}$. Les marches vont **vers la droite** : $u_0<u_1<u_2<\\dots$, la suite semble **croissante**.",
+					"On lit les termes sur l'axe des abscisses : chaque marche de l'escalier fait passer de $u_n$ à $u_{n+1}$. Les marches vont **vers la droite** : $u_0<u_1<u_2<\\cdots$, la suite semble **croissante**.",
 					"L'escalier se resserre vers le point d'intersection de $\\mathcal{C}_f$ et de la droite $y=x$, d'abscisse ${{L}}$ : les termes s'en rapprochent de plus en plus, la suite semble **converger** vers ${{L}}$.",
 					"```courbe\nx: -1 ; {{eval:2*b+2}}\ny: -1 ; {{eval:2*b+2}}\nu(0) = {{u0}} ; u(n+1) = 0.5*u(n)+{{b}} pour n de 0 à 5   rouge   escalier termes   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction f, droite d'équation y = x et escalier de la suite (u_n) construit à partir de u_0 sur l'axe des abscisses.\n```",
 					"Conclusion : $(u_n)$ semble croissante et converger."
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On lit les termes sur l'axe des abscisses : chaque marche de l'escalier fait passer de $u_n$ à $u_{n+1}$. Les marches vont **vers la gauche** : $u_0>u_1>u_2>\\dots$, la suite semble **décroissante**.",
+					"On lit les termes sur l'axe des abscisses : chaque marche de l'escalier fait passer de $u_n$ à $u_{n+1}$. Les marches vont **vers la gauche** : $u_0>u_1>u_2>\\cdots$, la suite semble **décroissante**.",
 					"L'escalier se resserre vers le point d'intersection de $\\mathcal{C}_f$ et de la droite $y=x$, d'abscisse ${{L}}$ : les termes s'en rapprochent de plus en plus, la suite semble **converger** vers ${{L}}$.",
 					"```courbe\nx: -1 ; {{eval:2*b+5}}\ny: -1 ; {{eval:2*b+5}}\nu(0) = {{eval:2*b+d}} ; u(n+1) = 0.5*u(n)+{{b}} pour n de 0 à 5   rouge   escalier termes   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction f, droite d'équation y = x et escalier de la suite (u_n) construit à partir de u_0 sur l'axe des abscisses.\n```",
 					"Conclusion : $(u_n)$ semble décroissante et converger."

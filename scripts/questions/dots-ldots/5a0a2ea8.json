@@ -37,7 +37,7 @@
 		},
 		{
 			"hint": "Quand la boucle s'arrête, la somme doit être strictement plus grande que `S` : la condition du `while` dit quand continuer.",
-			"statement": "Écris la fonction `rang(S)` qui renvoie le plus petit entier $n$ tel que $1+2+\\dots+n>S$. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: rang\ndepart: |\n  def rang(S):\n      s = 0\n      n = 0\n      while ...:\n          ...\n      return n\nsolution: |\n  def rang(S):\n      s = 0\n      n = 0\n      while s <= S:\n          n = n + 1\n          s = s + n\n      return n\nessais: rang(0) ; rang(10) ; rang(100)\nexiger: boucle\n```",
+			"statement": "Écris la fonction `rang(S)` qui renvoie le plus petit entier $n$ tel que $1+2+\\cdots+n>S$. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: rang\ndepart: |\n  def rang(S):\n      s = 0\n      n = 0\n      while ...:\n          ...\n      return n\nsolution: |\n  def rang(S):\n      s = 0\n      n = 0\n      while s <= S:\n          n = n + 1\n          s = s + n\n      return n\nessais: rang(0) ; rang(10) ; rang(100)\nexiger: boucle\n```",
 			"variables": [],
 			"correction": {
 				"steps": [

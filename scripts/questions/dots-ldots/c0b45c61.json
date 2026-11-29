@@ -27,7 +27,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Un mot binaire de longueur ${{n}}$ est un ${{n}}$-uplet de $\\{0,1\\}$ (c'est aussi une partie de $\\{1,\\dots,{{n}}\\}$ : les positions des $1$).",
+					"Un mot binaire de longueur ${{n}}$ est un ${{n}}$-uplet de $\\{0,1\\}$ (c'est aussi une partie de $\\{1,\\ldots,{{n}}\\}$ : les positions des $1$).",
 					"$2^{ {{n}} }=\\textcolor{{{color:primary.0}}}{{{eval:2^n}}}$."
 				]
 			}

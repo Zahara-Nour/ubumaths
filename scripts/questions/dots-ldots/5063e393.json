@@ -70,7 +70,7 @@
 			"correction": {
 				"steps": [
 					"Le théorème demande **deux** hypothèses : croissante **et** non majorée.",
-					"{{if:k==0|$u_n=(-1)^n n$ prend les valeurs $0,-1,2,-3,4,\\dots$ : elle n'est pas majorée, mais ses termes impairs tendent vers $-\\infty$.}}{{if:k==1|$u_n=n\\left(1+(-1)^n\\right)$ prend les valeurs $0,0,4,0,8,\\dots$ : elle n'est pas majorée, mais elle revient à $0$ une fois sur deux.}}",
+					"{{if:k==0|$u_n=(-1)^n n$ prend les valeurs $0,-1,2,-3,4,\\ldots$ : elle n'est pas majorée, mais ses termes impairs tendent vers $-\\infty$.}}{{if:k==1|$u_n=n\\left(1+(-1)^n\\right)$ prend les valeurs $0,0,4,0,8,\\ldots$ : elle n'est pas majorée, mais elle revient à $0$ une fois sur deux.}}",
 					"Réponse : $\\textcolor{{{color:primary.0}}}{\\text{non}}$, elle n'a pas de limite. ($n^2$ et $2n$ tendent vers $+\\infty$ ; $\\dfrac{1}{n+1}$ est majorée.)"
 				]
 			}

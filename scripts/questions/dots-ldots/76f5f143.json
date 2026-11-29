@@ -270,7 +270,7 @@
 			}
 		},
 		{
-			"hint": "Écris ${{x}}$ sous la forme $1 - \\dots$",
+			"hint": "Écris ${{x}}$ sous la forme $1 - \\ldots$",
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:100-K}}",

@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"L'écart type est la racine carrée de la moyenne des carrés des écarts à la moyenne : $\\sigma=\\sqrt{\\dfrac{(x_1-\\overline{x})^2+\\dots+(x_n-\\overline{x})^2}{n}}$.",
+					"L'écart type est la racine carrée de la moyenne des carrés des écarts à la moyenne : $\\sigma=\\sqrt{\\dfrac{(x_1-\\overline{x})^2+\\cdots+(x_n-\\overline{x})^2}{n}}$.",
 					"Écarts à la moyenne : $-{{eval:4*(k)}}$ (une fois) et ${{k}}$ (quatre fois) ; carrés : ${{eval:16*(k)*(k)}}$ et ${{eval:(k)*(k)}}$.",
 					"Moyenne des carrés : $\\dfrac{ {{eval:16*(k)*(k)}}+4\\times{{eval:(k)*(k)}} }{5}=\\dfrac{ {{eval:20*(k)*(k)}} }{5}={{eval:4*(k)*(k)}}$.",
 					"$\\sigma=\\sqrt{ {{eval:4*(k)*(k)}} }=\\textcolor{{{color:primary.0}}}{{{eval:2*(k)}}}$."
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"L'écart type est la racine carrée de la moyenne des carrés des écarts à la moyenne : $\\sigma=\\sqrt{\\dfrac{(x_1-\\overline{x})^2+\\dots+(x_n-\\overline{x})^2}{n}}$.",
+					"L'écart type est la racine carrée de la moyenne des carrés des écarts à la moyenne : $\\sigma=\\sqrt{\\dfrac{(x_1-\\overline{x})^2+\\cdots+(x_n-\\overline{x})^2}{n}}$.",
 					"Écarts à la moyenne : $-{{eval:3*(k)}}$, $-{{k}}$ (trois fois), $0$ (deux fois), ${{eval:2*(k)}}$ et ${{eval:4*(k)}}$.",
 					"Somme des carrés : ${{eval:9*(k)*(k)}}+3\\times{{eval:(k)*(k)}}+0+{{eval:4*(k)*(k)}}+{{eval:16*(k)*(k)}}={{eval:32*(k)*(k)}}$ ; moyenne des carrés : $\\dfrac{ {{eval:32*(k)*(k)}} }{8}={{eval:4*(k)*(k)}}$.",
 					"$\\sigma=\\sqrt{ {{eval:4*(k)*(k)}} }=\\textcolor{{{color:primary.0}}}{{{eval:2*(k)}}}$."

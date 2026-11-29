@@ -55,7 +55,7 @@
 			"variables": [],
 			"correction": {
 				"steps": [
-					"$V(X)=p_1(x_1-m)^2+p_2(x_2-m)^2+\\dots+p_n(x_n-m)^2$, où $m=E(X)$.",
+					"$V(X)=p_1(x_1-m)^2+p_2(x_2-m)^2+\\cdots+p_n(x_n-m)^2$, où $m=E(X)$.",
 					"Chaque carré d'écart à $m$ est multiplié par sa probabilité ; sans le carré, la somme vaudrait toujours $0$.",
 					"La ligne est donc `v = v + probas[k] * (valeurs[k] - m)**2`."
 				]

@@ -71,7 +71,7 @@
 			"variables": [],
 			"correction": {
 				"steps": [
-					"$E(X)=x_1\\,p_1+x_2\\,p_2+\\dots+x_n\\,p_n$ : chaque valeur est multipliée par sa probabilité.",
+					"$E(X)=x_1\\,p_1+x_2\\,p_2+\\cdots+x_n\\,p_n$ : chaque valeur est multipliée par sa probabilité.",
 					"Il faut AJOUTER chaque produit à la somme `s` : `s = valeurs[k] * probas[k]` remplacerait la somme par le dernier produit.",
 					"La ligne est donc `s = s + valeurs[k] * probas[k]`."
 				]

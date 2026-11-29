@@ -26,7 +26,7 @@
 					"expectedAnswer": "{{eval:k*q/20}}"
 				}
 			],
-			"statement": "Le tableau ci-dessous donne la loi de probabilité d'une variable aléatoire $X$, dont deux probabilités sont effacées.\n\n| $x_k$ | ${{u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ |\n|---|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/20;d}}$ | ${{eval:b/20;d}}$ | $\\dots$ | $\\dots$ |\n\nOn sait de plus que $P(X={{eval:u+s+t}})={{k}}\\times P(X={{eval:u+s+t+w}})$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(X={{eval:u+s+t+w}})=?$\n\n$P(X={{eval:u+s+t}})=?$",
+			"statement": "Le tableau ci-dessous donne la loi de probabilité d'une variable aléatoire $X$, dont deux probabilités sont effacées.\n\n| $x_k$ | ${{u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ |\n|---|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/20;d}}$ | ${{eval:b/20;d}}$ | $\\ldots$ | $\\ldots$ |\n\nOn sait de plus que $P(X={{eval:u+s+t}})={{k}}\\times P(X={{eval:u+s+t+w}})$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(X={{eval:u+s+t+w}})=?$\n\n$P(X={{eval:u+s+t}})=?$",
 			"variables": [
 				{
 					"name": "u",
@@ -128,7 +128,7 @@
 					"expectedAnswer": "{{eval:z/20}}"
 				}
 			],
-			"statement": "Le tableau ci-dessous donne la loi de probabilité d'une variable aléatoire $X$, dont deux probabilités sont effacées.\n\n| $x_k$ | ${{u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ |\n|---|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/20;d}}$ | $\\dots$ | ${{eval:c/20;d}}$ | $\\dots$ |\n\nOn sait de plus que $P(X\\leqslant {{eval:u+s}})={{eval:(a+y)/20;d}}$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(X={{eval:u+s}})=?$\n\n$P(X={{eval:u+s+t+w}})=?$",
+			"statement": "Le tableau ci-dessous donne la loi de probabilité d'une variable aléatoire $X$, dont deux probabilités sont effacées.\n\n| $x_k$ | ${{u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ |\n|---|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/20;d}}$ | $\\ldots$ | ${{eval:c/20;d}}$ | $\\ldots$ |\n\nOn sait de plus que $P(X\\leqslant {{eval:u+s}})={{eval:(a+y)/20;d}}$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(X={{eval:u+s}})=?$\n\n$P(X={{eval:u+s+t+w}})=?$",
 			"variables": [
 				{
 					"name": "u",

@@ -9,7 +9,7 @@
 	"variations": [
 		{
 			"hint": "`range(a, b)` s'arrête juste avant `b` : quelle borne faut-il pour aller jusqu'à `n` ?",
-			"statement": "Écris la fonction `somme(n)` qui renvoie la somme $1+2+3+\\dots+n$ des entiers de $1$ à $n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: somme\ndepart: |\n  def somme(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def somme(n):\n      s = 0\n      for k in range(1, n + 1):\n          s = s + k\n      return s\nessais: somme(1) ; somme(4) ; somme(10)\nexiger: boucle\n```",
+			"statement": "Écris la fonction `somme(n)` qui renvoie la somme $1+2+3+\\cdots+n$ des entiers de $1$ à $n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: somme\ndepart: |\n  def somme(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def somme(n):\n      s = 0\n      for k in range(1, n + 1):\n          s = s + k\n      return s\nessais: somme(1) ; somme(4) ; somme(10)\nexiger: boucle\n```",
 			"variables": [],
 			"correction": {
 				"steps": [

@@ -69,7 +69,7 @@
 			"correction": {
 				"steps": [
 					"La liste contient les entiers $x$ de $0$ à ${{eval:3*q+s}}$ qui **vérifient la condition** `x % {{eval:q}} == {{eval:s}}` : le reste de la division de $x$ par ${{eval:q}}$ vaut ${{eval:s}}$.",
-					"C'est l'ensemble $\\{x\\in\\{0,\\dots,{{eval:3*q+s}}\\}\\ :\\ x \\text{ a pour reste } {{eval:s}} \\text{ dans la division par } {{eval:q}}\\}$.",
+					"C'est l'ensemble $\\{x\\in\\{0,\\ldots,{{eval:3*q+s}}\\}\\ :\\ x \\text{ a pour reste } {{eval:s}} \\text{ dans la division par } {{eval:q}}\\}$.",
 					"$$L=[\\textcolor{{{color:primary.0}}}{{{eval:0*q+s}}},\\ \\textcolor{{{color:primary.0}}}{{{eval:1*q+s}}},\\ \\textcolor{{{color:primary.0}}}{{{eval:2*q+s}}},\\ \\textcolor{{{color:primary.0}}}{{{eval:3*q+s}}}]$$"
 				]
 			}
@@ -80,7 +80,7 @@
 					"expectedAnswer": "0"
 				}
 			],
-			"statement": "On veut la liste `L` des carrés des entiers de $1$ à ${{eval:n}}$ (inclus) : $L=[1, 4, \\dots, {{eval:n^2}}]$.\n\nQuelle instruction Python crée cette liste ?\n\n```choix\n- `L = [x**2 for x in range(1, {{eval:n+1}})]`\n- `L = [x**2 for x in range(1, {{eval:n}})]`\n- `L = [x**2 for x in range({{eval:n}})]`\n- `L = [2*x for x in range(1, {{eval:n+1}})]`\n```",
+			"statement": "On veut la liste `L` des carrés des entiers de $1$ à ${{eval:n}}$ (inclus) : $L=[1, 4, \\ldots, {{eval:n^2}}]$.\n\nQuelle instruction Python crée cette liste ?\n\n```choix\n- `L = [x**2 for x in range(1, {{eval:n+1}})]`\n- `L = [x**2 for x in range(1, {{eval:n}})]`\n- `L = [x**2 for x in range({{eval:n}})]`\n- `L = [2*x for x in range(1, {{eval:n+1}})]`\n```",
 			"variables": [
 				{
 					"name": "n",
@@ -89,7 +89,7 @@
 			],
 			"correction": {
 				"steps": [
-					"C'est la liste en compréhension de l'ensemble $\\{x^2\\ :\\ x\\in\\{1,\\dots,{{eval:n}}\\}\\}$ : la formule est `x**2`, et `x` doit parcourir $1, 2, \\dots, {{eval:n}}$.",
+					"C'est la liste en compréhension de l'ensemble $\\{x^2\\ :\\ x\\in\\{1,\\ldots,{{eval:n}}\\}\\}$ : la formule est `x**2`, et `x` doit parcourir $1, 2, \\ldots, {{eval:n}}$.",
 					"`range(1, {{eval:n+1}})` donne les entiers de $1$ à ${{eval:n}}$ (la borne ${{eval:n+1}}$ est exclue) ; `range({{eval:n}})` irait de $0$ à ${{eval:n-1}}$.",
 					"D'où $\\textcolor{{{color:primary.0}}}{\\texttt{L = [x**2 for x in range(1, {{eval:n+1}})]}}$."
 				]

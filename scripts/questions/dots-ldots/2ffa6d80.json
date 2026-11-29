@@ -36,7 +36,7 @@
 				"steps": [
 					"`for i in range(n)` répète le bloc $n$ fois, avec `i` qui vaut $0$, $1$, …, $n-1$ ; `range(a, b)` donne $a$, $a+1$, …, $b-1$ (la borne $b$ est **exclue**).",
 					"{{if:t==0|`i` prend les valeurs $0$, $1$, …, ${{eval:(n)-1}}$ (et non ${{n}}$) : la boucle tourne ${{n}}$ fois.|{{if:t==1|`i` prend les valeurs $1$, $2$, …, ${{n}}$ : la borne ${{eval:(n)+1}}$ est exclue.|La boucle tourne ${{n}}$ fois et ajoute ${{k}}$ à chaque tour (la valeur de `i` ne sert pas).}}}}",
-					"{{if:t==0|$s=0+1+\\dots+{{eval:(n)-1}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.|{{if:t==1|$s=1+2+\\dots+{{n}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.|$s={{n}}\\times{{k}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.}}}}"
+					"{{if:t==0|$s=0+1+\\cdots+{{eval:(n)-1}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.|{{if:t==1|$s=1+2+\\cdots+{{n}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.|$s={{n}}\\times{{k}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.}}}}"
 				]
 			}
 		},

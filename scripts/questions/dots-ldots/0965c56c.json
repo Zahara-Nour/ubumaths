@@ -32,7 +32,7 @@
 			],
 			"correction": {
 				"steps": [
-					"L'ordre compte et les chiffres sont distincts : on compte des ${{k}}$-uplets d'éléments distincts de $\\{0,\\dots,9\\}$.",
+					"L'ordre compte et les chiffres sont distincts : on compte des ${{k}}$-uplets d'éléments distincts de $\\{0,\\ldots,9\\}$.",
 					"$\\dfrac{10!}{ {{eval:10-k}}! }=\\textcolor{{{color:primary.0}}}{{{eval:factorial(n)/factorial(n-k)}}}$ (et non $10^{ {{k}} }$, qui autorise les répétitions)."
 				]
 			}

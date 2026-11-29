@@ -21,7 +21,7 @@
 					"expectedAnswer": "{{eval:(k+1)^2}}"
 				}
 			],
-			"statement": "On considère les ensembles $A=\\{1;2;\\dots;{{m}}\\}$ et $B=\\{0;1;\\dots;{{k}}\\}$.\n\n$\\mathrm{Card}(A\\times B)=?$\n\n$\\mathrm{Card}(B\\times B)=?$",
+			"statement": "On considère les ensembles $A=\\{1;2;\\ldots;{{m}}\\}$ et $B=\\{0;1;\\ldots;{{k}}\\}$.\n\n$\\mathrm{Card}(A\\times B)=?$\n\n$\\mathrm{Card}(B\\times B)=?$",
 			"variables": [
 				{
 					"name": "m",

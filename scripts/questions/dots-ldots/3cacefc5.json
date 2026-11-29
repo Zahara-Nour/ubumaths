@@ -38,7 +38,7 @@
 			"correction": {
 				"steps": [
 					"`while condition:` répète le bloc **tant que** la condition est vraie ; la boucle s'arrête dès que la condition est fausse au moment du test.",
-					"À chaque tour, `n` augmente de $1$ et `s` reçoit $1+2+\\dots+n$.",
+					"À chaque tour, `n` augmente de $1$ et `s` reçoit $1+2+\\cdots+n$.",
 					"Pour $n={{eval:(N)-1}}$ : $s={{Sp}}<{{A}}$, la boucle continue. Pour $n={{N}}$ : $s={{S}}$, et ${{S}}<{{A}}$ est faux : la boucle s'arrête.",
 					"À la fin, $\\textcolor{{{color:primary.0}}}{n={{N}}}$ et $\\textcolor{{{color:primary.0}}}{s={{S}}}$."
 				]

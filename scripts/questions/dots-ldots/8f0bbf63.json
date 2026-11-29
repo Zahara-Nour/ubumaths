@@ -40,7 +40,7 @@
 				"steps": [
 					"Pour lire un programme, on suit les variables **tour par tour** ; on cherche ensuite ce que le programme calcule.",
 					"`k` prend les valeurs $1$ à ${{n}}$ ; la condition est vraie quand `k` est un multiple de ${{d}}$ : ${{d}}$, ${{eval:2*(d)}}$, …, ${{eval:(m)*(d)}}$, soit ${{m}}$ valeurs.",
-					"{{if:t==0|À chacune, `s` augmente de $1$ : le programme **compte** les multiples, $s=\\textcolor{{{color:primary.0}}}{{{rep}}}$.|À chacune, `s` augmente de `k` : le programme **additionne** les multiples, $s={{d}}+{{eval:2*(d)}}+\\dots+{{eval:(m)*(d)}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.}}"
+					"{{if:t==0|À chacune, `s` augmente de $1$ : le programme **compte** les multiples, $s=\\textcolor{{{color:primary.0}}}{{{rep}}}$.|À chacune, `s` augmente de `k` : le programme **additionne** les multiples, $s={{d}}+{{eval:2*(d)}}+\\cdots+{{eval:(m)*(d)}}=\\textcolor{{{color:primary.0}}}{{{rep}}}$.}}"
 				]
 			}
 		},
