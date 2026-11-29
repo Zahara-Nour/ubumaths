@@ -1,20 +1,19 @@
 ---
 title: Lot d'outils motif-suivant (n° 72)
 date: 2026-11-29
-status: PR 1 (jetons, allumettes) mergée, #3354 ; PR 2 (cubes) en cours
+status: clos (#3354, #3361, 2026-11-29)
 ---
 
 # Lot `motif-suivant` — construire l'étape suivante d'un motif (outil n° 72)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR 2 (cubes) en cours._
+_Mis à jour le 2026-11-29, après #3361 : chantier clos._
 
-- **État** : PR 1 mergée (#3354, jetons et allumettes) ; PR 2 `pieces: cubes` écrite, testée (unitaires, écran, PDF, `bloc-motif.spec.ts` 6/6 ordi + 2/2 iPhone), revue puis PR.
-- **Prochaine action** : merger la PR 2 ; puis ligne 72 d'`outils-manquants.md` au § 4 « Livré » et lot `motif-suivant` « fait (#3354, #PR2, 2026-11-29) » dans `outils-lots.md` (commit de doc sur `main`) ; chantier clos → versement (journal archivé).
-- **En attente de David** : rien.
-- **Pièges en cours** : port 5176 pris par une autre session (serveur de ce worktree : 5178) ; `outils-manquants.md` modifié non commité dans le dépôt principal par une autre session : ne pas le commiter depuis là.
-- **Worktree / branche** : `../ubumaths-wt-outil-motif-suivant`, `feat/outil-motif-suivant`.
+- **État** : clos. PR 1 (#3354, jetons et allumettes) et PR 2 (#3361, cubes) mergées ; outil n° 72 au § 4 « Livré » d'`outils-manquants.md`, lot `motif-suivant` fait dans `outils-lots.md`. Le durable est dans `docs/systeme/ubumark.md` (§ Motif à continuer), `questions.md` et `utilitaires-et-demos.md`.
+- **Prochaine action** : aucune. Les modèles 6-143, CM1-066, CM2-069 peuvent maintenant être écrits (chantiers de modèles).
+- **En attente de David** : rien. Pas de mise en prod demandée.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Contexte
 

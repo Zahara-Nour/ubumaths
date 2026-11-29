@@ -1500,7 +1500,7 @@ remplissages sont justes. ». PDF (`yohaku-typst.ts`, `generateYohakuTypst`) : l
 les totaux, cases à remplir vides ; `solution: oui` y écrit la solution. Bloc en erreur : « Grille
 indisponible ». Fiche du catalogue : `block-catalog/yohaku.ts`.
 
-**Motif à continuer** (outil n° 72, chantier [outil-motif-suivant](../wip/outil-motif-suivant-progress.md),
+**Motif à continuer** (outil n° 72, chantier [outil-motif-suivant](../archive/wip/outil-motif-suivant-progress.md),
 PR 1 : `jetons` et `allumettes` ; PR 2 : `cubes`) — `src/lib/ubumark/__tests__/motif/`
 (`motif-parser`, `motif-answer`, `motif-typst`), `questions/generator/__tests__/generation-motif.test.ts`,
 `components/markdown/nodes/__tests__/Motif.svelte.test.ts`, parcours `e2e/verifs/bloc-motif.spec.ts` :
