@@ -71,7 +71,11 @@ function answersOf(template: QuestionTemplate): string[] {
 			const result = generateInstance(single, seed);
 			if (!result.success) continue;
 			for (const blank of result.instance.blanks ?? []) {
-				if (blank.answerKind !== 'intervalles' && !isProgramBlank(blank)) {
+				if (
+					blank.answerKind !== 'intervalles' &&
+					!isProgramBlank(blank) &&
+					blank.construire !== 'motif'
+				) {
 					answers.push(blank.expectedAnswer);
 				}
 			}
@@ -100,6 +104,9 @@ function answersOf(template: QuestionTemplate): string[] {
  * - programme Python (```python-a-ecrire) : jugé dans le navigateur, son verdict est lu avant
  *   la garde (`pythonAnswerVerdict`) ; une fonction de cinq lignes dépasse 80 caractères (lot 1
  *   des programmes de la 2de).
+ * - motif à continuer (```motif) : grille fine de l'élève, `0`/`1`, jugée par
+ *   `isMotifAnswerCorrect` ; une étape de 4 colonnes de carrés d'allumettes dans sa grille
+ *   (13 × 13 places) dépasse 180 caractères (chantier motifs-construire).
  */
 function isJudgedBeforeGuard(
 	template: QuestionTemplate,
@@ -111,7 +118,11 @@ function isJudgedBeforeGuard(
 	return (
 		result.success &&
 		(result.instance.blanks ?? []).some(
-			(b) => b.construire === 'partage' || b.construction || isProgramBlank(b)
+			(b) =>
+				b.construire === 'partage' ||
+				b.construire === 'motif' ||
+				b.construction ||
+				isProgramBlank(b)
 		)
 	);
 }
