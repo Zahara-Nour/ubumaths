@@ -115,7 +115,14 @@ describe('écriture exacte réduite : juge de forme', () => {
 		'3,2\\cdot10^{-3}',
 		'\\pi\\times10^{-3}',
 		'7',
-		'0,25'
+		'0,25',
+		// Entier × fraction sans rien à simplifier (David, 2026-11-29, « je te suis »)
+		'3\\times\\frac{\\sqrt{2}}{2}',
+		'3\\cdot\\frac{\\sqrt{2}}{2}',
+		'\\frac{\\sqrt{2}}{2}\\times3',
+		'3\\times\\frac{\\pi}{2}',
+		'-3\\times\\frac{\\sqrt{2}}{2}',
+		'3\\times\\frac{\\pi-1}{2}'
 	])('nominal : %s juste', (latex) => {
 		expect(verdict(latex)).toEqual({ verdict: 'ok' });
 	});
@@ -150,6 +157,11 @@ describe('écriture exacte réduite : juge de forme', () => {
 		'\\frac{\\pi}{2}\\times2',
 		'\\frac{\\pi}{2}\\cdot4',
 		'\\frac{1}{2}\\times\\frac{\\pi}{3}',
+		'2\\times\\frac{\\pi}{4}',
+		'3\\times\\frac{2\\sqrt{2}}{5}',
+		'1,5\\times\\frac{\\sqrt{2}}{2}',
+		'4\\times\\frac{\\pi-1}{2}',
+		'3\\times\\frac{2\\pi-2}{5}',
 		'\\pi^{1}',
 		'e^{1}',
 		'\\frac{\\pi^{2}}{\\pi}',
