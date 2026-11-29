@@ -1,20 +1,20 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 à préparer
+status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 codée, revue à faire
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3387 (PR 2, Résoudre une équation)._
+_Mis à jour le 2026-11-29, PR 3 codée (pas encore poussée)._
 
-- **État** : PR 1 (#3377, Tabuler) et PR 2 (#3387, `.résoudre f(x) = …` + bouton « Résoudre », une étape par morceau) mergées. Non déployées (`deploy:prod` sur demande de David seulement).
-- **Prochaine action** : PR 3, inéquations (`.résoudre f(x) < 4` → `S = ]−∞ ; 2[`) : phase 0 écrite (§ Phase 0, PR 3), attendre la validation de David (et Q1) AVANT tout code. Piste : `piecewise-solve.ts` (même découpage), `solveSteps` d'une inéquation sur l'ensemble du morceau (aujourd'hui `restrictedSteps` ne prend que des solutions isolées : à étendre aux ensembles).
-- **En attente de David** : validation de la phase 0 de la PR 3 et sa Q1 (ligne « on garde les nombres du morceau »). (a) faite (#3303, chantier `fonctions-morceaux-images`) ; (b) `ℝ \ {k}` seule ouverte, hors de ce chantier.
-- **Pièges en cours** : édition par heredoc Python long bloquée par une garde de sécurité → script dans le scratchpad, `python3 -I <script>`. `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable aujourd'hui).
-- **Worktree / branche** : aucun (celui de la PR 2 retiré).
+- **État** : PR 1 (#3377) et PR 2 (#3387) mergées, non déployées. PR 3 (inéquations) codée et commitée sur sa branche, NON poussée : tests verts (atelier serveur 7 408), `check:incremental` 0, cliquet tenu, vérif à l'écran verte (§ PR 3).
+- **Prochaine action** : revue `code-reviewer` (Opus) lancée avant le `/clear` : son rapport est perdu → la relancer (brief : réponses fausses sur entrées réalistes, sondes `zz-*.test.ts` jetables), corriger, cocher dans § PR 3, puis UN push + PR + `pnpm pr:merger <n>`.
+- **En attente de David** : rien. (b) `ℝ \ {k}` (ancien chantier `fonctions-morceaux`) seule ouverte, hors chantier ; (a) faite par #3303.
+- **Pièges en cours** : édition par heredoc Python long bloquée → script dans le scratchpad, `python3 -I`. `toCustom` écrit `x<-2`, illisible par `astOf` (d'où `relationText`). `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable).
+- **Worktree / branche** : `../ubumaths-wt-morceaux-inequations` · `feat/morceaux-inequations`.
 
 ## Contexte
 
@@ -138,3 +138,15 @@ garde les nombres du morceau. Ça te va ?
 - [x] à l'écran : `e2e/verifs/atelier-morceaux-resoudre.spec.ts` (ordi Chrome, vert) ; capture des étapes dépliées regardée : une étape par morceau, sous-étapes imbriquées, `S = ∅` puis `S = {2}`.
 - [x] revue `code-reviewer` (Opus, ~110 entrées essayées) : aucune réponse fausse sur une entrée réaliste. Corrigé : morceau constant comparé EXACTEMENT au second membre (`1/3` ≠ `0,333333333333`, l'ancienne tolérance gardait tout le morceau) ; contradiction sur un morceau (`f(x) = x + 1` sur le morceau `x`) → aucune solution sur ce morceau au lieu d'un refus ; réponse mêlée gardée en décimaux (`]−∞ ; 0[ ∪ {1,5}`) ; `\left(` n'est plus pris pour `\le`. Laissé : `x^2 = \left( 3 \right)` (une valeur `a` substituée garde ses parenthèses, cosmétique). À garder en tête : `pieceDomainsOf` ignore un ensemble « sur » posé sur une fonction par morceaux — inatteignable aujourd'hui (la carte et Calcul ne le permettent pas), à revoir si un lien le permettait.
 - [x] après corrections : 26 tests de la PR, atelier serveur 7 097 verts, `check:incremental` 0.
+
+## PR 3 — Résoudre une inéquation (`feat/morceaux-inequations`)
+
+- Phase 0 et Q1 validées par David le 2026-11-29 (« je te suis ») : une étape par morceau, l'inéquation résolue sur ℝ puis « On ne garde que les nombres de I ».
+- [x] tests rouges d'abord : `morceaux-inequations.test.ts` (16 rouges sur 23 avant, tous sur le refus Q3 ; les 7 autres sont des refus gardés).
+- [x] `solve-steps.ts` : `inequalityStepsWithin` (étapes de `solveSteps` sur ℝ + étape « On ne garde que les nombres de I » ; ensemble = `solveInequality` ∩ morceau, comme `.résoudre … dans I`). `.résoudre … dans I` lui-même inchangé (toujours sans étapes, hors chantier).
+- [x] `piecewise-solve.ts` : un seul signe de relation (`<`, `>`, `≤`, `≥`, `\le`, `>=`…) ; `≠`, double inéquation, `dans`, `;` → refus Q3. Morceau constant : `relationHolds`. Texte de chaque morceau écrit `x < -2` (`relationText`) : `toCustom` donnait `x<-2`, que `astOf` ne relit pas (dans Calcul, `.résoudre x<-2` marche).
+- Écart à la phase 0 : un point isolé s'écrit `\{0\}` (écriture de `inequalitySolutionLatex`, la même qu'à la PR 2 pour `S = ]−∞ ; 0] ∪ {1}`) ; le refus « je ne sais pas encore résoudre » écrit `x^5+x<-2` (comme la PR 2 : `x^5+x=-2`).
+- Anciennes lignes `.résoudre f(x) < 4` des tests Q3 / tabuler / résoudre remplacées par `.résoudre f(x) \neq 4` (toujours refusée).
+- [x] atelier serveur 7 408 verts ; `check:incremental` 0 ; cliquet tenu.
+- [x] à l'écran : `e2e/verifs/atelier-morceaux-inequations.spec.ts` (ordi Chrome, vert) ; capture regardée : une étape par morceau, `S = ]−∞ ; 4[` puis « On ne garde que les nombres de ]−∞ ; 0[ » → `S = ]−∞ ; 0[`.
+- [ ] revue `code-reviewer` (Opus).
