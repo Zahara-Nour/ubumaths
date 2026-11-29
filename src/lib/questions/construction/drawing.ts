@@ -66,6 +66,7 @@ import {
 } from './line';
 import { circleLengthRulers, circleSolution, isCircleCheck, type CircleSolution } from './circle';
 import { arcSolution, isArcCheck, type ArcSolution } from './arc';
+import { segmentSumReports, segmentSumSolution } from './segment-sum';
 import { polygonSolution } from './polygon';
 import { ruledPolygonCorrection, ruledPolygonRulers, ruledPolygonSolution } from './ruled-polygon';
 import { diagonalRectangleCorrection, diagonalRectangleSolution } from './diagonal-rectangle';
@@ -788,6 +789,8 @@ export function solutionLines(
 		}
 		if (check.kind === 'angle') return angleSolution(check, points, shapes, drawn);
 		if (check.kind === 'segment') return segmentLengthSolution(check, points, shapes, drawn);
+		// Outil n° 83 : [AB] le long de [Ax), de la somme des longueurs
+		if (check.kind === 'segment_somme') return segmentSumSolution(check, points, shapes);
 		if (isRuledPolygonCheck(check)) return ruledPolygonSolution(check, points, shapes, drawn);
 		if (isDiagonalRectangleCheck(check)) {
 			return diagonalRectangleSolution(check, points, shapes, drawn);
@@ -865,6 +868,13 @@ export function solutionTriangle(
 	// Rectangle sans équerre : le cercle de diamètre [AC], l'arc en A, la diagonale [BD]
 	const diagonal = checks.find(isDiagonalRectangleCheck);
 	if (diagonal) return diagonalRectangleCorrection(diagonal, points, shapes, drawn);
+	// Reports bout à bout (outil n° 83) : les cercles de report à la suite sur [Ax), en traits
+	// fins (le même dessin que les arcs de report d'un triangle)
+	const sum = checks.find((c) => c.kind === 'segment_somme');
+	if (sum) {
+		const arcs = segmentSumReports(sum, points, shapes);
+		return arcs.length === 0 ? null : { arcs, marks: [], angles: [], rightAngles: [], guides: [] };
+	}
 	const check = checks.find((c) => c.kind === 'triangle');
 	if (check && isCopyCheck(check)) return copyCorrection();
 	return check ? triangleCorrection(check, points, shapes, drawn) : null;

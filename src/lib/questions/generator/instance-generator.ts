@@ -1033,19 +1033,22 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 										? [check.points[0], check.points[2]]
 										: check.kind === 'segment'
 											? [check.point]
-											: check.kind === 'symetrique'
-												? [...(check.points ?? []), check.by]
-												: check.kind === 'triangle'
-													? check.model
-														? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
-															[...check.model, check.points[0]]
-														: [
-																check.points[0],
-																check.points[1],
-																// En carreaux (n° 20), rien à nommer
-																...check.lengths.flatMap((l) => ('source' in l ? l.source : []))
-															]
-													: check.points;
+											: // Reports bout à bout (outil n° 83) : A et les segments à reporter, B est à tracer
+												check.kind === 'segment_somme'
+												? [check.point, ...check.sides.flat()]
+												: check.kind === 'symetrique'
+													? [...(check.points ?? []), check.by]
+													: check.kind === 'triangle'
+														? check.model
+															? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
+																[...check.model, check.points[0]]
+															: [
+																	check.points[0],
+																	check.points[1],
+																	// En carreaux (n° 20), rien à nommer
+																	...check.lengths.flatMap((l) => ('source' in l ? l.source : []))
+																]
+														: check.points;
 					for (const name of compositeBuiltNames(check)) builtBefore.add(name);
 					for (const name of names) {
 						if (!named.has(name)) {
@@ -1485,7 +1488,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 												? `symetrique(${[...(check.points ?? []), check.by].join(';')})`
 												: check.kind === 'segment'
 													? `segment(${check.point}${check.end};${check.length}mm)`
-													: `droite(${check.points[0]};${check.points[1]})`
+													: check.kind === 'segment_somme'
+														? `segment(${check.point}${check.end};${check.sides.map((s) => s.join('')).join('+')})`
+														: `droite(${check.points[0]};${check.points[1]})`
 							)
 							.join('|'),
 						type: 'graphical',
