@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .intégrer mergée (#3394), hypothèses (H) — phase 0 tranchée, corpus à valider
+status: hypothèses (H) — corpus validé, PR H-a en écriture
 ---
 
 ## Reprendre ici
@@ -13,8 +13,9 @@ _Mis à jour le 2026-11-29, après #3394._
   `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
 - **Prochaine action** : hypothèses (H) : étude et phase 0 écrites (§ Étape H — étude et phase 0),
   Q-H1 à Q-H4 tranchées (§ Réponses de David, `.dériver` lit `avec` et dit la restriction effacée) ;
-  suite : page à cocher du corpus, puis worktree depuis `origin/main`.
-- **En attente de David** : validation des 18 lignes du corpus des hypothèses (fin du journal). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
+  suite : PR H-a (lignes 1-12) puis PR H-b (`.dériver`, 13-18), worktree
+  `ubumaths-wt-registre-reference-hypotheses`, tests rouges d.abord.
+- **En attente de David** : rien (18 lignes du corpus des hypothèses validées, Q-H1 à Q-H5 tranchées). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
 à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
   `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
@@ -26,7 +27,7 @@ _Mis à jour le 2026-11-29, après #3394._
   un corps > 100 colonnes ; le juge du corpus confond `{,}` et `.` et juge « valeur » `cos(π/9)`
   face à `cos(20°)` ; ne pas toucher `exactValueToShow` ni `readExactValue` ; sonder par
   `execute` / `executeTyped` / `runInput` (test vitest jetable), jamais `pnpm math`.
-- **Worktree / branche** : aucun (retirés après #3394) ; à créer pour les hypothèses (H).
+- **Worktree / branche** : `ubumaths-wt-registre-reference-hypotheses`, `feat/registre-reference-hypotheses`.
 
 ---
 
@@ -1346,3 +1347,13 @@ Présentées dans la conversation (précédent : 8 lignes de la frontière de la
 17. `.dériver ln(2x+1)` → `2/(2x+1), pour x > −1/2`
 18. `.dériver x/x avec x > -1` → `0, pour x ≠ 0`, sans note (la mention dit déjà ce qui manque) —
     comportement PROPOSÉ, jamais mesuré ni tranché.
+
+**→ Les 18 lignes validées par David le 2026-11-29 (« je valide tout »)**, ligne 18 comprise
+(`.dériver x/x avec x > -1` → `0, pour x ≠ 0`, sans note) — NE PAS reposer.
+
+**Découpage de l'écriture** (deux PR, même worktree `ubumaths-wt-registre-reference-hypotheses`) :
+
+- **PR H-a** — lignes 1 à 12 : `mathAST/hypotheses/` (lecture, décision), calcul sous condition à
+  côté de `keep-domain.ts`, champ de note dans `CommandResult`, `.simplifier` et l'expression nue
+  du registre lisent `avec` / `dans`, l'Atelier appelle le registre ; bug de la ligne 10.
+- **PR H-b** — lignes 13 à 18 : `.dériver` lit `avec` / `dans` et dit la restriction effacée.

@@ -25,10 +25,9 @@ qui travaillent en parallèle. On y voit une rubrique par ligne et chaque modèl
 | Informations chiffrées                        | 2I             | 10        | publiée (2026-11-29)                                       | `idees-2de-information-chiffree` |
 | Sujets d'automatismes (mélange des rubriques) | 2A             | 13        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
 
-⚠️ **Python de Seconde (rubriques 2I et 2P)** : les points 414, 225, 226, 227 et 231 (écrire du Python sans
-hasard) sont publiés par le chantier `questions-2de-programmes` (5 modèles) ; les points 230, 234 et 392
-(programmes qui tirent au hasard) y sont réservés (lot 2). Ne pas créer de modèle dessus : voir
-`docs/wip/questions-2de-programmes-progress.md`.
+⚠️ **Python de Seconde (rubriques 2I et 2P)** : les 8 points « écrire un programme »
+(414, 225, 226, 227, 231, 230, 234, 392) sont publiés par le chantier `questions-2de-programmes` (clos le
+2026-11-29, 8 modèles). Ne pas refaire : voir `docs/archive/wip/questions-2de-programmes-progress.md`.
 
 ## Première
 
@@ -165,16 +164,26 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                                  | Session              | Depuis     | Idées laissées par d'autres sessions |
-| --------------------------------------------------------- | -------------------- | ---------- | ------------------------------------ |
-| f06e45e8 Construire un triangle                           | `idees-6e-triangles` | 2026-11-29 |                                      |
-| e4b77481 Les angles des triangles particuliers            | `idees-6e-triangles` | 2026-11-29 |                                      |
-| 7a3e2bc9 Calculer un angle d'un triangle                  | `idees-6e-triangles` | 2026-11-29 |                                      |
-| 4a86db27 Distance entre deux points                       | `idees-6e-triangles` | 2026-11-29 |                                      |
-| 9d601156 Lis le diagramme en barres                       | `idees-6e-donnees`   | 2026-11-29 |                                      |
-| ebd55761 Que dit le diagramme circulaire ?                | `idees-6e-donnees`   | 2026-11-29 |                                      |
-| b371908d Filtrer les données d'un tableau                 | `idees-6e-donnees`   | 2026-11-29 |                                      |
-| 6cabd2db Construire un tableau pour présenter des données | `idees-6e-donnees`   | 2026-11-29 |                                      |
+| Modèle (id court, titre)                                           | Session                   | Depuis     | Idées laissées par d'autres sessions |
+| ------------------------------------------------------------------ | ------------------------- | ---------- | ------------------------------------ |
+| f06e45e8 Construire un triangle                                    | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| e4b77481 Les angles des triangles particuliers                     | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| 7a3e2bc9 Calculer un angle d'un triangle                           | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| 4a86db27 Distance entre deux points                                | `idees-6e-triangles`      | 2026-11-29 |                                      |
+| 9d601156 Lis le diagramme en barres                                | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| ebd55761 Que dit le diagramme circulaire ?                         | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| b371908d Filtrer les données d'un tableau                          | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| 6cabd2db Construire un tableau pour présenter des données          | `idees-6e-donnees`        | 2026-11-29 |                                      |
+| 7685b599 Droite, segment, demi-droite                              | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| 464b1661 Les symboles ⊥, //, ∈, ∉                                  | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| 5834743b Les codes : angles et longueurs égaux                     | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| 82351474 Construire un rectangle ou un carré de dimensions données | `idees-6e-geometrie-base` | 2026-11-29 |                                      |
+| ed444b1d Construire la médiatrice d'un segment                     | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
+| 9e90342c Propriété caractéristique de la médiatrice                | `idees-6e-mediatrices`    | 2026-11-29 |                                      |
+| ce3c4e11 Compter les cubes d'un assemblage                         | `idees-6e-espace`         | 2026-11-29 |                                      |
+| b80d1619 Nommer un solide, prisme droit compris                    | `idees-6e-espace`         | 2026-11-29 |                                      |
+| e60b68f8 Définition de la bissectrice d'un angle                   | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
+| 03bf0d26 Construire la bissectrice d'un angle                      | `idees-6e-bissectrices`   | 2026-11-29 |                                      |
 
 ## Idées en attente
 
@@ -184,7 +193,7 @@ Ce sont des idées notées pour un modèle déjà réservé, ou reportées par D
   de 1 % sous plusieurs écritures (0,0035 = 35/10 000 = 0,35 %, 2I10-1), à ajouter au brouillon 23751c95
   « Écrire une proportion sous une autre forme ».
 - `idees-6e-angles` (2026-11-28, pour la session de la rubrique « Espace » 6G8) : 6G41, « compléter une
-  représentation en perspective cavalière » (cube ou pavé), rangé sous le préfixe 6G4 mais exercice de solides.
+  représentation en perspective cavalière » (cube ou pavé), rangé sous le préfixe 6G4 mais exercice de solides. Repris par `idees-6e-espace` (2026-11-29) : point de 5e (5-048), **pour la session de 5e** ; le geste de tracé est l'outil n° 102.
 - `ensembles-2de` (plus tard, David, 2026-11-28) : fiche 17, écrire en Python le test « x ∈ [2 ; 5[ »,
   attend la case « programme Python » (outil n° 49, lot `python`). Les fiches 34 et 52 sont faites (#3319), la 16 refusée.
 - `idees-6e-entiers` (plus tard, David, 2026-11-22) : la rose des sommes (6N0A-2), en attente d'un outil
