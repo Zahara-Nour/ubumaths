@@ -239,7 +239,8 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'colorier',
 	'codes',
 	'demidroite_par',
-	'point_sur'
+	'point_sur',
+	'pave'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -339,6 +340,22 @@ export interface SymetriqueCheck {
 	by: string;
 	/** Points listés (forme facultative) ; absent : tout le tracé */
 	points?: string[];
+	line: number;
+}
+
+/**
+ * `pave A ; B ; C ; D ; E` (outil n° 102, chantier `outil-perspective-tracer`, phase 0
+ * validée par David le 2026-11-30) : la perspective cavalière d'un pavé (ou d'un cube)
+ * à compléter sur quadrillage. La face de devant ABCD (un rectangle aux bords du
+ * quadrillage, sommets dans l'ordre) et la fuyante [AE] sont tracées ; l'élève trace
+ * les sept autres arêtes au segment, les cachées en tirets. `back` : les noms de F, G,
+ * H (derrière B, C, D), absents de la figure, pour les messages et la correction ;
+ * sans eux, les messages disent où est l'arête. Seule dans la figure.
+ */
+export interface PaveCheck {
+	kind: 'pave';
+	points: [string, string, string, string, string];
+	back?: [string, string, string];
 	line: number;
 }
 
@@ -749,7 +766,8 @@ export type ConstructionCheck =
 	| MeasureCheck
 	| SegmentLengthCheck
 	| SegmentSumCheck
-	| SegmentMeasureCheck;
+	| SegmentMeasureCheck
+	| PaveCheck;
 
 /** L'outil avec lequel se trace chaque vérification */
 export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
@@ -774,7 +792,8 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	colorier: 'colorier',
 	codes: 'codes',
 	demidroite_par: 'demidroite',
-	point_sur: 'point'
+	point_sur: 'point',
+	pave: 'segment'
 };
 
 /** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */

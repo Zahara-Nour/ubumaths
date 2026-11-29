@@ -70,6 +70,7 @@ import { circleLengthRulers, circleSolution, isCircleCheck, type CircleSolution 
 import { arcSolution, isArcCheck, type ArcSolution } from './arc';
 import { segmentSumReports, segmentSumSolution } from './segment-sum';
 import { polygonSolution } from './polygon';
+import { paveSolution } from './pave';
 import { ruledPolygonCorrection, ruledPolygonRulers, ruledPolygonSolution } from './ruled-polygon';
 import { diagonalRectangleCorrection, diagonalRectangleSolution } from './diagonal-rectangle';
 import {
@@ -150,6 +151,8 @@ export interface TapOptions {
 	protractorRadius?: number;
 	/** Question d'arcs (outil n° 84) : le Compas trace des arcs */
 	arcs?: boolean;
+	/** Outil n° 102 : le segment se trace en tirets (arête cachée) */
+	dashed?: boolean;
 }
 
 export interface FigureWindow {
@@ -727,7 +730,8 @@ export function addTap(
 		x1: start.x,
 		y1: start.y,
 		x2: position.x,
-		y2: position.y
+		y2: position.y,
+		...(tool === 'segment' && options.dashed && { dashed: true as const })
 	});
 }
 
@@ -817,6 +821,8 @@ export function solutionLines(
 		}
 		// Outil n° 82 : la région hachurée et son cercle, à part (`solutionRegion`)
 		if (check.kind === 'colorier') return [];
+		// Outil n° 102 : les sept arêtes du pavé, les cachées en tirets
+		if (check.kind === 'pave') return paveSolution(check, points);
 		if (check.kind !== 'droite_par')
 			return polygonSolution(check, points, drawn.filter(isDrawnLine));
 		const a = points.get(check.points[0]);
