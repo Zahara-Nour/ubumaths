@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Chantier « idees-2de-probabilites » : quatre points neufs, automatismes de probabilités de 2de
 -- ============================================================================
---   Le BO de 2de (automatismes, p. 5, bloc « Probabilités ») liste quatre puces qu'aucun point de
+--   Le BO de 2de (automatismes, p. 6, bloc « Probabilités ») liste quatre puces qu'aucun point de
 --   2de ne portait (relevé de la prod du 2026-11-29, MCP : 295 points de 2de, code maximal 2-496,
 --   aucune rubrique « Automatismes > Probabilités ») :
 --     2-497 « Savoir qu'une probabilité est un nombre entre 0 et 1 » (connaissance)
