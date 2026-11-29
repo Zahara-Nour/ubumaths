@@ -1,20 +1,18 @@
 ---
 title: Familles périodiques — une forme commune au domaine et au solveur
 date: 2026-11-29
-status: PR 1 (#3371) et PR 2 (#3384) mergées ; PR 3 solveur à faire
+status: clos
 ---
 
 # Familles périodiques : une forme commune au domaine et au solveur
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3393._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : les trois PR sont mergées (#3371 brique, #3384 domaine, #3393 solveur). L117, V138, V143, V144 barrés au registre. Règle d'écriture « la valeur sans π est la base, les autres bases de part et d'autre » en place pour `.domaine` et `.résoudre` (ADR 0047 amendé). Défauts antérieurs relevés en route inscrits au registre : V145 à V149.
-- **Prochaine action** : clôture du chantier, si David dit oui : recompter le découpage de l'ADR 0047 contre les PR mergées, vérifier que le durable est dans `docs/systeme/mathast/README.md`, archiver ce journal, passer l'ADR à « réalisée », libérer le lot `mathast-second-degre` (`docs/wip/ecarts-lots.md`).
-- **En attente de David** : (1) oui ou non à la clôture ; (2) rien n'est déployé : `pnpm deploy:prod` sur sa demande seulement.
-- **Pièges en cours** : aucun en cours ; pour un chantier voisin : le domaine n'appelle pas le solveur (boucle), `displayFamilies` (2kπ/3) reste prioritaire, sondes par `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun (retirés après #3393).
+- **État** : clos. Les trois étapes de l'ADR 0047 sont mergées (#3371 brique, #3384 domaine, #3393 solveur), recomptées contre le code à la clôture. L117, V138, V143, V144 barrés au registre. Le durable est dans `docs/systeme/mathast/README.md` (« Pôle isolé à côté d'une famille périodique », « Solution isolée à côté d'une famille, famille privée de ses pôles »). Défauts antérieurs relevés en route, ouverts au registre et hors lots : V145 à V149. Lot `mathast-second-degre` libéré.
+- **Prochaine action** : aucune · **En attente de David** : rien (mise en prod sur sa demande seulement) · **Worktree / branche** : aucun.
+- **Pièges durables, pour un chantier voisin** : le domaine n'appelle pas le solveur (boucle), `displayFamilies` (2kπ/3) reste prioritaire, sondes par `runInput`, jamais `pnpm math`.
 
 ## Pourquoi
 

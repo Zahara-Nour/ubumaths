@@ -1,7 +1,8 @@
 # 0047 — Familles périodiques : une forme commune au domaine et au solveur
 
-- **Statut** : acceptée — chantier `familles-periodiques`,
-  journal [`docs/wip/familles-periodiques-progress.md`](../wip/familles-periodiques-progress.md)
+- **Statut** : acceptée, réalisée (#3371, #3384, #3393) — chantier `familles-periodiques`, clos le
+  2026-11-29, journal
+  [`docs/archive/wip/familles-periodiques-progress.md`](../archive/wip/familles-periodiques-progress.md)
 - **Date** : 2026-11-29 · **Décidée par** : David (« je te suis »)
 - Écarts visés : L117, V138 (domaine), V143, V144 (solveur).
 
@@ -90,6 +91,6 @@ et 3.
 
 - Un gros diff mécanique à l'étape 1 (une quarantaine de lectures à reprendre), relu par
   `code-reviewer` en Opus.
-- Le lot `mathast-second-degre` reste en attente jusqu'à la fin du chantier (un seul lot mathAST à
-  la fois).
+- Le lot `mathast-second-degre` est resté en attente jusqu'à la fin du chantier (un seul lot
+  mathAST à la fois) ; libéré à la clôture, le 2026-11-29.
 - `tan x + √x` et les périodes sans commune mesure restent des refus honnêtes.
