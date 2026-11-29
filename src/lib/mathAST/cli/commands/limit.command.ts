@@ -14,6 +14,9 @@
 
 import { BaseCommand } from './base-command';
 import type { CommandContext, CommandResult } from '../types';
+import type { MathNode } from '../../types';
+import { substitute } from '../../eval/substitute';
+import { substituteFunction } from '../../eval/function-bindings';
 import { parse } from '../core/pipeline';
 import {
 	concludeLimit,
@@ -47,17 +50,22 @@ export class LimitCommand extends BaseCommand {
 		const unreadable = typedExpressionRefusal(line.expression);
 		if (unreadable !== null) return refusal(unreadable);
 
-		const ast = parse(line.expression).ast;
+		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const ast = parse(line.expression, parserOptions).ast;
 		if (ast === undefined) return refusal(LIMIT_UNREADABLE);
 		const relation = relationRefusal(ast);
 		if (relation !== null) return refusal(relation);
 
+		// Les fonctions et les valeurs de la session valent leur définition, comme pour
+		// `.integrate` : sans elles, `h(x)` (h(x) = 1/x) était une fonction inconnue,
+		// supposée continue — « lim h(x) = h(0) » (revue du 2026-11-30)
 		const { point, side, variable } = reading.value;
-		const letter = limitLetter(ast, variable, reading.pointText, line.expression);
+		const computed = withSessionValues(ast, ctx, variable);
+		const letter = limitLetter(computed, variable, reading.pointText, line.expression);
 		if (!letter.ok) return refusal(letter.message);
 
 		const conclusion = concludeLimit({
-			ast,
+			ast: computed,
 			variable: letter.letter,
 			letter: letter.letter,
 			point,
@@ -66,7 +74,9 @@ export class LimitCommand extends BaseCommand {
 			body: expressionBody(ast),
 			subject: null
 		});
-		if (conclusion.kind === 'phrase') return { success: true, output: conclusion.output };
+		// Une phrase rend l'expression lue : sans `ast`, le moteur reprendrait sa lecture
+		// de toute la ligne, « en 0 » compris
+		if (conclusion.kind === 'phrase') return { success: true, output: conclusion.output, ast };
 		return {
 			success: true,
 			output: conclusion.output,
@@ -79,6 +89,23 @@ export class LimitCommand extends BaseCommand {
 // =============================================================================
 // Fonctions
 // =============================================================================
+
+/**
+ * L'expression calculée : les fonctions de la session remplacées par leur
+ * définition, ses valeurs par leur nombre — sauf la lettre tapée après `en`.
+ */
+function withSessionValues(ast: MathNode, ctx: CommandContext, variable: string | null): MathNode {
+	const state = ctx.evalState;
+	if (state === undefined) return ast;
+	let expanded = ast;
+	try {
+		expanded = substituteFunction(ast, state.functions);
+	} catch {
+		// Une définition qui ne se compose pas : l'expression telle quelle
+	}
+	const values = Object.fromEntries([...state.bindings].filter(([name]) => name !== variable));
+	return substitute(expanded, values);
+}
 
 function refusal(message: string): CommandResult {
 	return { success: false, output: '', error: { code: 'INPUT_REFUSED', message } };

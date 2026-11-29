@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .limite, phase 0 validée, écriture en cours
+status: Q1 (étape 3) : .limite écrite et relue, PR ouverte (branche feat/registre-limite)
 ---
 
 ## Reprendre ici
@@ -12,9 +12,9 @@ _Mis à jour le 2026-11-29, après #3434._
   famille de Q1, `.factoriser` et `.développer` sont au registre (`factor`, `expand`), calcul
   commun avec l'Atelier (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`), 24 lignes
   de corpus, champ `phrase` pour une ligne sans réponse ni refus. Écart V152 inscrit.
-- **Prochaine action** : Q1, famille `.limite` : phase 0 validée (section « Q1 — `.limite` » en
-  fin de journal) ; écrire les tests rouges, le calcul commun, la commande du registre, puis
-  revue et PR. Ensuite `.réciproque`, `f(x) = …` (une PR par famille), puis `pnpm math` (étape 4).
+- **Prochaine action** : PR de `.limite` (branche `feat/registre-limite`) : attendre la CI,
+  merger (`pnpm pr:merger`), puis réécrire ce bloc. Ensuite `.réciproque`, `f(x) = …` (une PR par
+  famille, phase 0 d'abord), puis `pnpm math` (étape 4).
 - **En attente de David** : rien.
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
@@ -1749,3 +1749,45 @@ Refus : `.limite 1/x` → « Il manque le point : .limite 1/x en 0, par exemple.
 - **Q-L2 → refuser dans cette PR** : « On cherche la limite d'une expression, pas d'une
   équation. ».
 - **Q-L3 → registre des écarts** : `.limite 1/x en 0 avec x > 0` garde son refus d'aujourd'hui.
+
+### Écriture (2026-11-30)
+
+- **Calcul commun** : `mathAST/cli/core/limit-answer.ts`, descendu de `atelier/limit.ts` sans
+  changer une phrase : `splitLimitLine`, `readLimitPoint`, `typedExpressionRefusal`,
+  `limitLetter`, `expressionBody`, puis `concludeLimit`, qui rend la valeur (réponse brute,
+  formule en texte et en LaTeX, côté imposé) ou une phrase (« Pas de limite … », « Je ne sais
+  pas … », avec les deux limites latérales quand la phrase les écrit).
+- **Registre** : commande `limit` (`cli/commands/limit.command.ts`), `requiresAst = false`.
+  `answer` = la valeur seule (Q-L1), `output` = la formule en texte ; une phrase : `success:
+true`, pas d'`answer`. Les fonctions (`.def`) et les valeurs (`a := 2`) de la session sont lues.
+- **Atelier** : `limit.ts` (831 → ~330 lignes) garde la fonction ou la suite citée, l'ensemble
+  choisi, la valeur lue après `en`, les étapes ; il appelle `concludeLimit` et écrit la formule.
+- **Q-L2** : `relationRefusal`, dans le calcul commun (« On cherche la limite d'une expression,
+  pas d'une équation. » / « … inéquation. »). **Q-L3** : écart V153, commité sur `main`.
+- **L7** : `plainText` (`limits/parametric.ts`) écrit `/` et plus `:/` dans le texte d'une
+  condition.
+- **Corpus** : 28 lignes `limite-01` à `limite-28` ; `produce.ts` juge l'Atelier sur le membre de
+  droite de sa formule, et lit « Pas de limite … » comme une phrase.
+- **Différence gardée** : `.limite ln x en 0` → registre « Écris ln(x) avec des parenthèses. »,
+  Atelier « « ln x » : écris ln(x) avec des parenthèses. » (règle V59, commune à toutes les
+  commandes ; testée des deux côtés).
+- **Tests** : `atelier/__tests__/limite-registre.test.ts` (66 lignes de la sonde en parité,
+  Q-L1, L3, L4, Q-L2, L7, R5, ce qui reste à l'Atelier, registre seul). Preuve rouge : sans la
+  commande enregistrée, 100 échecs (corpus + parité). Suite serveur entière : 73 404 verts (2
+  dépassements de 5 s dans `scripts/__tests__`, verts rejoués seuls) ; `check:incremental` 0.
+- **Rendu à l'écran** : inchangé par construction (formule de l'Atelier identique, gardée par
+  `limite-commande.test.ts` et les tests d'étapes, non modifiés) ; pas de page revue.
+
+### Revue (`code-reviewer` Opus, 2026-11-30)
+
+Aucune régression de l'Atelier trouvée (comparé ligne à ligne à l'ancien `limitCommand`).
+
+1. **À corriger, corrigé** : la commande du registre ne lisait pas les fonctions de la session :
+   `.def h(x) = 1/x` puis `.limit h(x) en 0` répondait `h(0)`. `withSessionValues` remplace
+   fonctions et valeurs avant le calcul ; deux tests.
+2. **Mineur, corrigé** : une phrase rend maintenant l'expression lue en `ast` (le moteur
+   reprenait sa lecture de toute la ligne, « en 0 » compris) ; un test.
+3. **Mineur, corrigé** : commentaire d'en-tête d'`ATELIER_ONLY_COMMANDS`.
+4. **Noté** : le test de parité compare deux appels au même calcul ; la non-régression de
+   l'Atelier repose sur ses anciens tests (`limite-commande`, `limite-etapes*`,
+   `limite-parametre-condition`), verts et non modifiés.

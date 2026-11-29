@@ -239,6 +239,26 @@ describe('ce qui reste à l’Atelier', () => {
 });
 
 describe('le registre seul', () => {
+	it('une fonction de la session est lue, pas supposée continue (revue)', () => {
+		const engine = new WebReplEngine();
+		engine.execute('.def h(x) = 1/x');
+		expect(registre('.limite h(x) en 0', engine)).toEqual({
+			texte: 'Pas de limite en 0 : à gauche -∞, à droite +∞.'
+		});
+		expect(registre('.limite h(x) en +∞', engine).reponse).toBe('0');
+	});
+
+	it('une valeur de la session est lue', () => {
+		const engine = new WebReplEngine();
+		engine.execute('a := 2');
+		expect(registre('.limite a*x en 1', engine).reponse).toBe('2');
+	});
+
+	it('une phrase rend l’expression lue, pas la ligne entière', () => {
+		const result = new WebReplEngine().execute(resolveCommand('.limite 1/x en 0'));
+		expect(result.ast).toMatchObject({ type: 'division' });
+	});
+
 	it('une commande tapée seule est refusée, même après une expression', () => {
 		const engine = new WebReplEngine();
 		engine.execute('1/x');
