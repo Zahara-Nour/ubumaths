@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3404._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : 10 variations EN PROD (#3404 mergée, `db:migrate` joué, vérifié : 4/5/7/12 variations) ; série de
-  relecture `scripts/series/6-relecture-idees-6e-triangles-publies.json` (4 modèles) simulée, pas encore écrite ·
-  **Prochaine action** : David publie la série (commande `!` avec le chemin absolu du worktree), commit de l'id,
-  PR ; puis relecture par David dans `/dev/modeles`, lecture des verdicts « À revoir », corrections, levée des
-  réservations (modèles et rubrique) · **En attente de David** : la commande `--publier` de la série, puis la
-  relecture · **Pièges en cours** : croquis à main levée = `rendu: croquis` dans l'en-tête ; texte à
-  `ancre="droite"` près du bord coupé · **Worktree / branche** : `ubumaths-wt-idees-6e-triangles-relecture` ·
-  `feat/idees-6e-triangles-relecture`.
+- **État** : chantier clos : 10 variations en prod (#3404), série de relecture publiée par David
+  (386de28b), modèles validés par David le 2026-11-29 ; réservations levées, journal archivé ·
+  **Prochaine action** : aucune ; les outils 96 à 98 restent dans `docs/wip/outils-manquants.md` ·
+  **En attente de David** : rien · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -81,3 +77,4 @@ CAB = a ; ABC = b`, l'obtus en $A$ ou en $B$ (95 à 120°), l'autre de 20 à 35�
 - 2026-11-29 : migration de contenu fabriquée (`migration-contenu.ts`, relevé en prod : 4 migrés, 0 refusé). Test d'intégration `migrations-contenu-publie` vert (523), rouge sans le fichier de migration ; `security-auditor` : aucun finding bloquant (contenu attendu = md5 de la prod).
 - 2026-11-29 : #3404 mergée, `db:migrate` joué (seule migration en attente), 4 modèles vérifiés en prod. Série de
   relecture des 4 modèles simulée.
+- 2026-11-29 : série de relecture publiée par David (386de28b) ; David : « je valide les modèles ». Chantier clos.
