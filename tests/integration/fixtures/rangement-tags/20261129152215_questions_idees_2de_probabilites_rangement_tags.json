@@ -1,0 +1,51 @@
+{
+	"migration": "supabase/migrations/20261129152215_questions_idees_2de_probabilites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "1b8ae7a8-c66c-4856-b099-f945290b520c",
+			"title": "Loi d'un dé truqué",
+			"fichier": "idees-2de-probabilites-neufs/n1-loi-d-un-de-truque.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["2-499"]
+		},
+		{
+			"id": "6ddd7dfc-891d-4173-b33e-b52049325622",
+			"title": "Deux tirages sans remise",
+			"fichier": "idees-2de-probabilites-neufs/n2-deux-tirages-sans-remise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "52796a6c-7be5-49f7-a01b-489c646db95e",
+			"title": "Urne numérotée : dénombrer, retrouver un effectif",
+			"fichier": "idees-2de-probabilites-neufs/n3-urne-numerotee-et-effectifs.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["2-500"]
+		}
+	],
+	"niveaux": [
+		{
+			"id": "247fddd1-1467-46db-888a-0871b02617c5",
+			"title": "Évènement contraire",
+			"fichier": "idees-2de-probabilites-publies/247fddd1.json",
+			"avant": ["4"],
+			"apres": ["4", "2"]
+		}
+	],
+	"tags": [
+		{
+			"id": "247fddd1-1467-46db-888a-0871b02617c5",
+			"title": "Évènement contraire",
+			"fichier": "idees-2de-probabilites-publies/247fddd1.json",
+			"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+			"avant": ["4-079"],
+			"ajoutes": ["2-498"]
+		}
+	]
+}
