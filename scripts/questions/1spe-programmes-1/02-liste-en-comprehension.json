@@ -1,0 +1,54 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Listes > liste en compréhension",
+		"point": "1SPE-207"
+	},
+	"title": "Écrire une liste en compréhension en Python",
+	"description": "Écrire en Python une liste en compréhension : diviseurs d'un entier, carrés des entiers, termes d'une suite géométrique",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris la fonction `diviseurs(n)` qui renvoie la liste des diviseurs positifs de l'entier `n` (de $1$ à `n` compris), construite en compréhension.\n\nRappel : `d` divise `n` quand `n % d == 0`.\n\n```python-a-ecrire\nfonction: diviseurs\ndepart: |\n  def diviseurs(n):\n      return [d for d in range(...) if ...]\nsolution: |\n  def diviseurs(n):\n      return [d for d in range(1, n + 1) if n % d == 0]\nessais: diviseurs(1) ; diviseurs(12) ; diviseurs(13) ; diviseurs(36)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`range(1, n + 1)` parcourt les entiers de $1$ à `n` : la borne de droite est exclue, d'où le `+ 1`. On garde `d` quand `n % d == 0` : `[d for d in range(1, n + 1) if n % d == 0]`."
+				]
+			},
+			"hint": "`n` est un diviseur de lui-même : `range` doit aller jusqu'à `n` compris."
+		},
+		{
+			"statement": "Écris la fonction `carres(n)` qui renvoie la liste des carrés des entiers de $0$ à `n` (compris), construite en compréhension.\n\nPar exemple, `carres(3)` renvoie `[0, 1, 4, 9]`.\n\n```python-a-ecrire\nfonction: carres\ndepart: |\n  def carres(n):\n      return [... for k in range(...)]\nsolution: |\n  def carres(n):\n      return [k**2 for k in range(n + 1)]\nessais: carres(0) ; carres(3) ; carres(6)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`range(n + 1)` parcourt $0, 1, \\ldots, n$. Pour chaque `k`, on met `k**2` dans la liste : `[k**2 for k in range(n + 1)]`."
+				]
+			},
+			"hint": "`range(n)` s'arrête à `n - 1` : pour aller jusqu'à `n`, il faut `range(n + 1)`."
+		},
+		{
+			"statement": "La suite $(u_k)$ est définie par $u_k = {{a}} \\times {{q}}^k$.\n\nÉcris la fonction `termes(n)` qui renvoie la liste $[u_0, u_1, \\ldots, u_n]$, construite en compréhension.\n\n```python-a-ecrire\nfonction: termes\ndepart: |\n  def termes(n):\n      return [... for k in range(...)]\nsolution: |\n  def termes(n):\n      return [{{a}} * {{q}}**k for k in range(n + 1)]\nessais: termes(0) ; termes(2) ; termes(5)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de rang `k` est `{{a}} * {{q}}**k`. Les rangs vont de $0$ à `n`, donc `range(n + 1)` : `[{{a}} * {{q}}**k for k in range(n + 1)]`.",
+					"En Python, `**` passe avant `*` : `{{a}} * {{q}}**k` calcule bien ${{a}} \\times {{q}}^k$."
+				]
+			},
+			"hint": "La liste a `n + 1` termes, de $u_0$ à $u_n$."
+		}
+	]
+}

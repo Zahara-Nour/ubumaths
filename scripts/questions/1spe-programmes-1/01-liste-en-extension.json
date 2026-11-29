@@ -1,0 +1,45 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Listes > créer une liste",
+		"point": "1SPE-206"
+	},
+	"title": "Écrire une liste en extension en Python",
+	"description": "Écrire en Python une fonction qui renvoie une liste écrite en extension : premiers multiples d'un nombre, coordonnées d'un milieu, puissances de x",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris la fonction `multiples(n)` qui renvoie la liste des $4$ premiers multiples non nuls de `n`, écrite en extension (élément par élément, entre crochets).\n\nPar exemple, pour $n = 2$, la liste commence par `[2, 4, …]`.\n\n```python-a-ecrire\nfonction: multiples\ndepart: |\n  def multiples(n):\n      return [...]\nsolution: |\n  def multiples(n):\n      return [n, 2 * n, 3 * n, 4 * n]\nessais: multiples(2) ; multiples(7) ; multiples(-3)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les $4$ premiers multiples non nuls de `n` sont `n`, `2 * n`, `3 * n` et `4 * n`. En extension, on les écrit tous entre crochets : `[n, 2 * n, 3 * n, 4 * n]`."
+				]
+			},
+			"hint": "Le premier multiple non nul de `n` est `n` lui-même, pas $0$."
+		},
+		{
+			"statement": "Dans un repère, $A$ a pour coordonnées $(x_A\\,;\\,y_A)$ et $B$ a pour coordonnées $(x_B\\,;\\,y_B)$.\n\nÉcris la fonction `milieu(xA, yA, xB, yB)` qui renvoie la liste `[x, y]` des coordonnées du milieu du segment $[AB]$.\n\n```python-a-ecrire\nfonction: milieu\ndepart: |\n  def milieu(xA, yA, xB, yB):\n      return [..., ...]\nsolution: |\n  def milieu(xA, yA, xB, yB):\n      return [(xA + xB) / 2, (yA + yB) / 2]\nessais: milieu(0, 0, 4, 6) ; milieu(1, 5, 3, -1) ; milieu(-2, 3, 7, 3)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le milieu a pour coordonnées $\\left(\\dfrac{x_A+x_B}{2}\\,;\\,\\dfrac{y_A+y_B}{2}\\right)$ : la liste est `[(xA + xB) / 2, (yA + yB) / 2]`.",
+					"Les parenthèses sont nécessaires : `xA + xB / 2` ne diviserait que `xB` par $2$."
+				]
+			},
+			"hint": "Abscisse du milieu : la moyenne des abscisses ; ordonnée : la moyenne des ordonnées."
+		},
+		{
+			"statement": "Écris la fonction `puissances(x)` qui renvoie la liste `[1, x, x², x³]` des puissances de `x` d'exposant $0$ à $3$, écrite en extension.\n\n```python-a-ecrire\nfonction: puissances\ndepart: |\n  def puissances(x):\n      return [...]\nsolution: |\n  def puissances(x):\n      return [1, x, x**2, x**3]\nessais: puissances(2) ; puissances(-3) ; puissances(10)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$x^0 = 1$ : la liste commence par `1`. En Python, la puissance s'écrit `**` : `[1, x, x**2, x**3]`."
+				]
+			},
+			"hint": "Que vaut $x^0$ ? Et attention : en Python, $x^2$ s'écrit `x**2`, pas `x * 2`."
+		}
+	]
+}
