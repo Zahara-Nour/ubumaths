@@ -716,12 +716,19 @@ accepté, `f(0,5)` dedans refusé par le message habituel. Il est recalculé à 
 `parameterInterval` (`#parameterIntervalsNow`) : `k` attendu s'il manque, curseur qui fait
 chevaucher → carte en erreur suffixée « (k = 3) », retour quand k revient. `syncEngine` (`engine.ts`)
 passe l'ARBRE substitué au moteur : le texte maison (`toCustom`, `{ x si x<2, … }`) ne se relit pas.
-Q3 (`piecewise-refusals.ts`) : toute commande sauf `.domaine` (`.évaluer` compris), `f′` et les
-boutons sauf « Image » refusent une fonction par morceaux ou qui en cite une (« f est définie par
+Q3 (`piecewise-refusals.ts`) : toute commande sauf `.domaine` et `.tabuler` (`.évaluer` compris),
+`f′` et les boutons sauf « Image » et « Tabuler » refusent une fonction par morceaux ou qui en cite une (« f est définie par
 morceaux : .variations ne l'étudie pas encore… ») ; `.domaine f` dit « (réunion des conditions de
 ses morceaux) ». La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
 `\begin{cases}`. `interval-words.ts` porte les mots « sur »/« pour » lus sans cycle par
 `parse.ts`.
+
+**Tabuler** (chantier `morceaux-etude`, PR 1, phase 0 validée par David le 2026-11-29) : `.tabuler f`
+et le bouton « Tabuler » écrivent le tableau d'une fonction par morceaux, ou qui en cite une
+(`g(x) = f(2x)`), comme pour toute fonction : la grille appelle `=f(A1)` et chaque image vient de son
+morceau ; hors de l'ensemble, la case est en erreur ; une fonction en attente est refusée (« Le
+résultat dépend de k… »). Tests : `atelier/__tests__/morceaux-tabuler.test.ts`,
+`components/atelier/__tests__/morceaux-tabuler-carte.svelte.test.ts`.
 
 **Morceau en un point** (PR 3, phase 0 validée par David le 2026-11-28) : `f(x) = sin(x)/x pour
 x ≠ 0, 1 pour x = 0`, `0 pour x = 0 ou x = 1`, `7 pour x = 0` entre deux morceaux, `x = k` qui suit

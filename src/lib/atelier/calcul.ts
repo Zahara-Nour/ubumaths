@@ -2099,8 +2099,9 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	const stray = calculation && space !== -1 ? strayDegreeRefusal(resolved.slice(space + 1)) : null;
 	if (stray !== null) return { kind: 'refus', message: stray };
 	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore,
-	// seul son ensemble se dit (`.domaine f`)
-	if (name !== 'domain' && space !== -1) {
+	// seuls son ensemble (`.domaine f`) et son tableau de valeurs (`.tabuler f`,
+	// chantier morceaux-etude, PR 1 : la grille calcule chaque image dans son morceau)
+	if (name !== 'domain' && name !== 'tabulate' && space !== -1) {
 		const piecewise = piecewiseCommandRefusal(
 			session.atelier,
 			known.french,

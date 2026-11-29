@@ -373,6 +373,62 @@
 					}
 				]
 			},
+			"2-497": {
+				"libelle": "Savoir qu'une probabilité est un nombre entre 0 et 1",
+				"rubrique": "Automatismes > Probabilités",
+				"bornes": [
+					{
+						"aspect": "nombres",
+						"borne": "Probabilité entre 0 et 1, bornes comprises (évènement impossible, évènement certain) ; valeur écrite sous forme décimale, fractionnaire ou de pourcentage.",
+						"source": "BO 2de p.6",
+						"force": "déduite"
+					}
+				],
+				"remarque": "Lecture déduite (texte implicite) : les trois écritures viennent de la puce « Proportions et pourcentages » du même bloc d'automatismes (une proportion sous forme décimale, fractionnaire, pourcentage)."
+			},
+			"2-498": {
+				"libelle": "Calculer la probabilité de l'évènement contraire",
+				"rubrique": "Automatismes > Probabilités",
+				"bornes": [
+					{
+						"aspect": "autre",
+						"borne": "P(Ā) = 1 − P(A) ; contraire noté Ā (BO 2de p.4) ou dit en langage naturel (« ne pas … »).",
+						"source": "BO 2de p.6",
+						"force": "BO"
+					}
+				]
+			},
+			"2-499": {
+				"libelle": "Calculer la probabilité d'un évènement comme somme des probabilités des issues qui le composent",
+				"rubrique": "Automatismes > Probabilités",
+				"bornes": [
+					{
+						"aspect": "autre",
+						"borne": "Expérience à un nombre fini d'issues, loi donnée (liste ou tableau des probabilités des issues) ; une probabilité manquante se retrouve par la somme des issues égale à 1.",
+						"source": "BO 2de p.6",
+						"force": "BO"
+					},
+					{
+						"aspect": "autre",
+						"borne": "Pas de somme des chemins d'un arbre (probabilités totales).",
+						"source": "BO 2de p.6",
+						"force": "BO"
+					}
+				],
+				"remarque": "Décision l2-4 pour les arbres."
+			},
+			"2-500": {
+				"libelle": "Utiliser la relation $P(A) = \\tfrac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$ dans le cas de l'équiprobabilité",
+				"rubrique": "Automatismes > Probabilités",
+				"bornes": [
+					{
+						"aspect": "autre",
+						"borne": "Équiprobabilité donnée ou induite par l'énoncé (dé équilibré, tirage au hasard) ; Card(A) et Card(Ω) par dénombrement direct (liste, tableau à double entrée) ; ni factorielle ni coefficient binomial (absents du BO de 2de).",
+						"source": "BO 2de p.6",
+						"force": "BO"
+					}
+				]
+			},
 			"2-490": {
 				"libelle": "Utiliser une proportion pour calculer le tout connaissant une partie",
 				"rubrique": "Automatismes > Proportions et pourcentages",

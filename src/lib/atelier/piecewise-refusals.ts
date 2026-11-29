@@ -5,8 +5,9 @@
  * fonction par morceaux, et une fonction qui en cite une. Un second chantier
  * les fera morceau par morceau.
  *
- * Seules les images (`f(3)`, l'action « Image ») et l'ensemble (`.domaine f`)
- * se calculent.
+ * Seules les images (`f(3)`, l'action « Image »), l'ensemble (`.domaine f`) et
+ * le tableau de valeurs (`.tabuler f`, « Tabuler » : chantier `morceaux-etude`,
+ * PR 1) se calculent.
  *
  * @module atelier/piecewise-refusals
  */

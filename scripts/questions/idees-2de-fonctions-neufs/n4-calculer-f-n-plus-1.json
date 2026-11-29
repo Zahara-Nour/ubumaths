@@ -1,6 +1,8 @@
 {
+	"id": "af6aa5ef-764d-4c7b-9c18-16cbdbd36050",
 	"rangement": {
-		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents"
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": null
 	},
 	"title": "Calculer f(n + 1)",
 	"description": "Exprimer f(n + 1), f(2n), f(n − k) en fonction de n, sous forme développée et réduite, pour f affine ou f(x) = ax² + c ; pièges : f(n) + 1 pour f(n + 1), (n + 1)² = n² + 1, 2f(n) pour f(2n)",

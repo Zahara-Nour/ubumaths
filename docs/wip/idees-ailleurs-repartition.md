@@ -124,7 +124,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Angles                             | 6G4   | 12        | publiée (2026-11-28) | `idees-6e-angles`           |
 | Bissectrices                       | 6G5   | 3         | libre                |                             |
 | Triangles                          | 6G6   | 16        | libre                |                             |
-| Symétrie axiale                    | 6G7   | 13        | libre                |                             |
+| Symétrie axiale                    | 6G7   | 13        | prise (2026-11-29)   | `idees-6e-symetrie`         |
 | Espace                             | 6G8   | 4         | libre                |                             |
 | Organisation et gestion de données | 6P1   | 6         | libre                |                             |
 | Probabilités                       | 6P2   | 3         | libre                |                             |
@@ -167,6 +167,7 @@ de contenu appliquée en prod.
 
 | Modèle (id court, titre)                                        | Session                          | Depuis     | Idées laissées par d'autres sessions |
 | --------------------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
+| 59694d66 Construire le symétrique d'une figure                  | `idees-6e-symetrie`              | 2026-11-29 |                                      |
 | 7a56029d Lire un polygone des fréquences cumulées               | `idees-2de-statistiques`         | 2026-11-29 |                                      |
 | 6b2b7055 Comparer deux séries : médiane et EIQ                  | `idees-2de-statistiques`         | 2026-11-29 |                                      |
 | ef92701a Écart type d'une série                                 | `idees-2de-statistiques`         | 2026-11-29 |                                      |
@@ -209,6 +210,9 @@ de contenu appliquée en prod.
 | 36abc642 Composer deux évolutions successives                   | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
 | 11f91d46 Pourcentage d'un pourcentage                           | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
 | 5b3bef9f Effectifs, proportions et pourcentages                 | `idees-2de-information-chiffree` | 2026-11-29 |                                      |
+| cd2ffd9b Probabilité de A ou B, de A et B                       | `idees-2de-probabilites`         | 2026-11-29 |                                      |
+| e73b947f Probabilité d'un évènement                             | `idees-2de-probabilites`         | 2026-11-29 |                                      |
+| 247fddd1 Évènement contraire                                    | `idees-2de-probabilites`         | 2026-11-29 |                                      |
 
 ## Idées en attente
 
