@@ -1,18 +1,18 @@
 ---
 title: Modèles « construis l'étape suivante » (bloc ```motif) pour 6-143, CM1-066, CM2-069
 date: 2026-11-29
-status: ouvert, phase 0 proposée
+status: ouvert, lot écrit
 ---
 
 # Chantier `motifs-construire`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 écrite._
+_Mis à jour le 2026-11-29, lot écrit, PR des fichiers._
 
-- **État** : relevé fait, phase 0 proposée (§ Phase 0 : 3 modèles neufs, 13 variations), rien codé.
-- **Prochaine action** : réponses de David à Q1-Q4, puis script de lot, JSON, simulation, essai local, PR des fichiers.
-- **En attente de David** : Q1-Q4 de la phase 0.
+- **État** : phase 0 validée (« je te suis »). Lot écrit (`docs/wip/questions/motifs-construire.py` → `scripts/questions/motifs-construire/`, 3 modèles, 13 variations, 91 specs), simulation verte, joué en base locale.
+- **Prochaine action** : PR des fichiers mergée → David lance `create-questions --dir scripts/questions/motifs-construire --publier` (brouillons en prod ; bloc ` ```motif ` déjà en prod) → commiter les id → migration nœud + tag (`migration-rangement.ts`) → relecture `/dev/modeles?titre=construire%20l'étape`.
+- **En attente de David** : rien avant le merge de la PR des fichiers.
 - **Pièges en cours** : la règle de lot (gros lot, tout d'un coup, cf. mémoire « gros lots de modèles ») ; relecture dans `/dev/modeles` (série de relecture), pas la page à cocher seule.
 - **Worktree / branche** : `../ubumaths-wt-motifs-construire`, `feat/motifs-construire`.
 
@@ -115,3 +115,21 @@ Exemple d'élève (V1) : il remplit le carré 6 × 6 (36) → « 16 jetons de tr
 Question d'accès de la migration (nœud + tag) : **personne ne gagne d'accès** ; trois modèles sont
 rangés sous un nœud existant et tagués à un point existant, comme les lots précédents.
 Livraison : un seul lot (13 variations), brouillons en prod, relecture dans `/dev/modeles`.
+
+**Tranchée par David le 2026-11-29** (« je te suis ») : Q1 trois modèles neufs ; Q2 dessins fixes,
+4 ou 5 variations ; Q3 niveaux CM1 1, CM2 1, 6e 2 ; Q4 motifs tels que proposés.
+
+## Lot écrit (2026-11-29)
+
+- Script `docs/wip/questions/motifs-construire.py` : les dessins sont calculés (jetons, carrés
+  d'allumettes, hauteurs), les specs aussi (juste, juste décalée, étape 3 refaite, trois erreurs
+  typiques, vide). Toutes les réponses fausses tiennent dans la grille de l'élève.
+- Titre du CM2 changé en « Motif qui grandit dans plusieurs sens : construire l'étape suivante » :
+  même titre et même niveau que le CM1 refusés par `create-questions` (homonyme).
+- `create-questions` en simulation : 3 modèles, 91 specs, tout vert. Message de chaque réponse
+  fausse relu (manque N, N de trop, tournée, pas la bonne forme) : tous ceux attendus. Seule
+  surprise : CM1 V3 « 4 carrés en carré » (12 allumettes) reçoit « Il manque 1 allumette. »
+  (le juge compte avant la forme), gardé.
+- Base locale (copie du dossier, pour ne pas écrire d'id local dans les fichiers) : créés, vus
+  dans `/dev/modeles?titre=construire l'étape` (13 variations dessinées, 0 erreur de console) ;
+  alertes « sans point / sans nœud » seulement, levées par la migration.

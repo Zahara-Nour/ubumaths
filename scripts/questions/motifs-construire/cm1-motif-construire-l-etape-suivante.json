@@ -1,0 +1,324 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > suites de motifs",
+		"point": "CM1-066"
+	},
+	"title": "Motif évolutif : construire l'étape suivante",
+	"description": "Trois étapes d'un motif qui grandit dans un seul sens (jetons, allumettes, cubes) : construire l'étape 4",
+	"grades": ["CM1"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Voici les trois premières étapes d'un motif de jetons.\n\nConstruis l'étape $4$ : touche un carreau pour y poser un jeton.\n\n```motif\npieces: jetons\netape:\n  o\n  o\n  o\netape:\n  o o\n  o o\n  o o\netape:\n  o o o\n  o o o\n  o o o\netape:\n  o o o o\n  o o o o\n  o o o o\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"À chaque étape, on ajoute une colonne de $3$ jetons.",
+					"L'étape $4$ a $4$ colonnes de $3$ jetons : $4 \\times 3 = 12$ jetons."
+				]
+			},
+			"hint": "Regarde ce qui change de l'étape $2$ à l'étape $3$."
+		},
+		{
+			"statement": "Voici les trois premières étapes d'un motif de jetons.\n\nConstruis l'étape $4$ : touche un carreau pour y poser un jeton.\n\n```motif\npieces: jetons\netape:\n  o\netape:\n  . o\n  o o\netape:\n  . . o\n  . o o\n  o o o\netape:\n  . . . o\n  . . o o\n  . o o o\n  o o o o\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"À chaque étape, on ajoute à droite une colonne qui a un jeton de plus que la dernière.",
+					"L'étape $4$ a des colonnes de $1$, $2$, $3$ et $4$ jetons : $10$ jetons."
+				]
+			},
+			"hint": "Compte les jetons de la colonne ajoutée à chaque étape."
+		},
+		{
+			"statement": "Voici les trois premières étapes d'un motif d'allumettes.\n\nConstruis l'étape $4$ : touche l'espace entre deux points pour y poser une allumette.\n\n```motif\npieces: allumettes\netape:\n  +-+\n  | |\n  +-+\netape:\n  +-+-+\n  | | |\n  +-+-+\netape:\n  +-+-+-+\n  | | | |\n  +-+-+-+\netape:\n  +-+-+-+-+\n  | | | | |\n  +-+-+-+-+\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"À chaque étape, on accole un carré à droite avec $3$ allumettes : son côté de gauche est déjà là.",
+					"L'étape $4$ a $4$ carrés accolés : $4 + 3 + 3 + 3 = 13$ allumettes."
+				]
+			},
+			"hint": "Pour accoler un carré au dernier, un de ses côtés est déjà posé."
+		},
+		{
+			"statement": "Voici les trois premières étapes d'un motif de cubes.\n\nConstruis l'étape $4$ : sur la vue de dessus, écris dans chaque case le nombre de cubes de sa pile.\n\n```motif\npieces: cubes\netape:\n  1\netape:\n  1 2\netape:\n  1 2 3\netape:\n  1 2 3 4\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"À chaque étape, on ajoute à droite une pile qui a un cube de plus que la dernière.",
+					"L'étape $4$ a des piles de $1$, $2$, $3$ et $4$ cubes : $10$ cubes."
+				]
+			},
+			"hint": "Regarde la pile ajoutée à chaque étape."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étape 4 juste",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1111/1111/1111"]
+		},
+		{
+			"description": "Étape 4 juste, posée au milieu de la grille",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["000000/011110/011110/011110/000000"]
+		},
+		{
+			"description": "Erreur : l'étape 3 refaite",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["00000/01110/01110/01110/00000"]
+		},
+		{
+			"description": "Erreur : 4 rangées de 4 (une rangée de trop)",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1111/1111/1111/1111"]
+		},
+		{
+			"description": "Erreur : 11 jetons, un oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1111/1111/1110"]
+		},
+		{
+			"description": "Erreur : posée tournée : 4 rangées de 3",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["111/111/111/111"]
+		},
+		{
+			"description": "Rien posé : vide",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Étape 4 juste",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0001/0011/0111/1111"]
+		},
+		{
+			"description": "Étape 4 juste, posée au milieu de la grille",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["000000/000010/000110/001110/011110/000000"]
+		},
+		{
+			"description": "Erreur : l'étape 3 refaite",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["00000/00010/00110/01110/00000"]
+		},
+		{
+			"description": "Erreur : une colonne de 3 ajoutée au lieu de 4",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0011/0111/1111"]
+		},
+		{
+			"description": "Erreur : 9 jetons, un oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0001/0011/0111/1110"]
+		},
+		{
+			"description": "Erreur : l'escalier qui descend (retourné)",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1000/1100/1110/1111"]
+		},
+		{
+			"description": "Rien posé : vide",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Étape 4 juste",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["010101010/101010101/010101010"]
+		},
+		{
+			"description": "Étape 4 juste, posée au milieu de la grille",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"0000000000000/0000000000000/0001010101000/0010101010100/0001010101000/0000000000000/0000000000000"
+			]
+		},
+		{
+			"description": "Erreur : l'étape 3 refaite",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"00000000000/00000000000/00010101000/00101010100/00010101000/00000000000/00000000000"
+			]
+		},
+		{
+			"description": "Erreur : 12 allumettes, le dernier côté oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["010101010/101010100/010101010"]
+		},
+		{
+			"description": "Erreur : 5 carrés (l'étape 5)",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["01010101010/10101010101/01010101010"]
+		},
+		{
+			"description": "Erreur : 4 carrés en carré (12 allumettes)",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["01010/10101/01010/10101/01010"]
+		},
+		{
+			"description": "Rien posé : vide",
+			"variationIndex": 2,
+			"variables": {},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Étape 4 juste",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1 2 3 4"]
+		},
+		{
+			"description": "Étape 4 juste, posée au milieu de la grille",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0 0 0 0 0 0 / 0 1 2 3 4 0 / 0 0 0 0 0 0"]
+		},
+		{
+			"description": "Erreur : l'étape 3 refaite",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0 0 0 0 0 / 0 1 2 3 0 / 0 0 0 0 0"]
+		},
+		{
+			"description": "Erreur : une pile de 3 ajoutée au lieu de 4",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1 2 3 3"]
+		},
+		{
+			"description": "Erreur : 4 piles de 4",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4 4 4 4"]
+		},
+		{
+			"description": "Erreur : l'escalier qui descend (retourné)",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4 3 2 1"]
+		},
+		{
+			"description": "Rien posé : vide",
+			"variationIndex": 3,
+			"variables": {},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		}
+	]
+}
