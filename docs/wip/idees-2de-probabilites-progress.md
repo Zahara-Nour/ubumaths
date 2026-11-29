@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR de référentiel ouverte._
+_Mis à jour le 2026-11-29, après #3373._
 
-- **État** : phase 0 validée en bloc (2026-11-29). PR de référentiel (Q1) sur la branche `docs/idees-2de-probabilites` : migration `20261129104855_idees_2de_probabilites_points_automatismes` (points **2-497 à 2-500**, « Automatismes > Probabilités », rangs 57 à 60), bornes dans `bornes/lycee/2de.{md,json}`, fixture du seed de 2de (299 points). Rouge prouvé sans la migration.
-- **Prochaine action** : CI verte → merge → `db:migrate` (4 conditions : accès tranché, rouge prouvé, `security-auditor`, rollback écrit) → gros lot dans un worktree neuf : N1 (rangé sur 2-499), N2 neufs (`docs/wip/questions/idees-2de-probabilites-neufs.py`) ; F1 à F4 = variations de cd2ffd9b, e73b947f, 247fddd1, **à réserver dans le tableau d'abord** ; F2 à F4 prennent aussi un point de 2de (2-500 pour F2/F3, 2-498 pour F4).
-- **En attente de David** : rien.
-- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes` : aucun modèle ici. Somme de chemins hors programme en 2de (l2-4). N2 v4 (réponse en n) : vérifier que l'équivalence de deux fractions rationnelles en n est jugée juste. Une migration de données plus récente qui touche les points de 2de doit s'inscrire en tête de `LATER` (`tests/helpers/database/later-migrations.ts`).
-- **Worktree / branche** : `../ubumaths-wt-idees-2de-probabilites`, `docs/idees-2de-probabilites` (porte du code malgré son nom). Une PR = un worktree : le lot en prendra un neuf.
+- **État** : #3373 mergée (points **2-497 à 2-500**, « Automatismes > Probabilités », références 2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP ; bornes dans `bornes/lycee/2de.{md,json}`). **Migration `20261129104855` PAS encore en prod** : au moment du `db:migrate`, deux migrations d'`idees-2de-information-chiffree` (#3375 : `20261129141250`, `20261129141329`) attendaient aussi ; `db:migrate` les aurait poussées → arrêt.
+- **Prochaine action** : `pnpm exec supabase migration list --linked` ; si seules les miennes restent (ou si l'autre session a migré les siennes), `pnpm db:migrate` depuis le dépôt principal (4 conditions réunies : accès tranché, rouge prouvé, `security-auditor` sans bloquant, rollback écrit). Puis le gros lot dans un worktree neuf : N1 (rangé sur 2-499), N2 (`docs/wip/questions/idees-2de-probabilites-neufs.py`) ; F1 à F4 = variations de cd2ffd9b, e73b947f, 247fddd1, **à réserver dans le tableau d'abord** ; F2/F3 prennent aussi 2-500, F4 2-498.
+- **En attente de David** : dire si je pousse aussi les deux migrations d'`idees-2de-information-chiffree`, ou si j'attends que sa session le fasse.
+- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Somme de chemins hors programme en 2de (l2-4). N2 v4 (réponse en n) : vérifier l'équivalence de deux fractions rationnelles en n. Les lots de modèles ne touchent pas les points : pas de `LATER` à tenir.
+- **Worktree / branche** : aucun (retiré par `pr:merger`) ; le lot en ouvrira un neuf.
 
 ## PR de référentiel (2026-11-29)
 
