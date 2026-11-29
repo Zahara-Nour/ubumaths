@@ -2,19 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot en écriture._
+_Mis à jour le 2026-11-29, lot écrit, PR des fichiers._
 
-- **État** : phase 0 validée en entier (« je valide tout », 23 fiches). 20 publiés réservés sur `main`
-  (26221556d3), outil O1 = n° 90 de `outils-manquants.md` (14e1f6e80a). Export de prod :
-  `scripts/questions/idees-2de-fonctions-publies/` (20 fichiers ; G1 : `rangement.niveauxAjoutes ["2"]`
-  sur 0f673c27, 95ee57c8, 7f82d15a) et le brouillon 5eec6d7d dans `…-neufs/`. Trois agents écrivent :
-  `docs/wip/questions/idees-2de-fonctions-publies-a.py` (V1–V8), `-publies-b.py` (V9–V17), `-neufs.py` (N1–N4).
-- **Prochaine action** : relire le travail des agents dans les fichiers (pas leur résumé), `create-questions`
-  en simulation sur les deux dossiers, `sonde-courbes`, aperçus ; essai en base locale ; PR des fichiers.
-- **En attente de David** : rien (après la PR : `create-questions --publier` des neufs, `--mettre-a-jour` de 5eec6d7d).
-- **Pièges en cours** : bornes de 2de (l2-1, l2-2, pas de second degré). Le brouillon 5eec6d7d se met à jour
-  par `--mettre-a-jour`, pas par la migration de contenu. Page de phase 0 : 18 modèles complétés, pas 17
-  (V8 en touche deux).
+- **État** : lot écrit et vérifié : 30 variations ajoutées en fin de 17 publiés et du brouillon 5eec6d7d
+  (originaux identiques à la prod, vérifié par réexport), 4 neufs N1–N4 (18, 14, 46, 17 specs), G1 =
+  `rangement.niveauxAjoutes ["2"]`. `create-questions` (simulation) vert sur les deux dossiers, `sonde-courbes`
+  0 problème, rendu vu en base locale (`/dev/modeles`, copies « (essai local) »).
+- **Prochaine action** : PR des fichiers (revue : aucune, contenu), CI, merge. Puis David : `create-questions
+--dir scripts/questions/idees-2de-fonctions-neufs --publier` (crée N1–N4, met à jour 5eec6d7d avec
+  `--mettre-a-jour`) ; je commite les ids ; puis migrations générées (rangement : neufs + G1 ; contenu : publiés),
+  `security-auditor`, PR, `db:migrate` ; relecture dans `/dev/modeles` ; `publier-lot.ts`.
+- **En attente de David** : son accord pour supprimer `scripts/tmp-sonde-v7.ts` (vide, laissé par un agent, non suivi).
+- **Pièges en cours** : choix de 1048e462 à 6 colonnes coupés dans la grille de choix à 2 colonnes
+  (MultipleChoiceInput ≥ 640 px) → V17 en tableau à compléter. N3 : attendus en décimal (`zeros: off`), 203/2 refusé
+  pour sa forme. V13 : consigne « coefficients en fractions » (forme stricte du modèle). Variables `e` et `i` interdites.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-fonctions`, `docs/idees-2de-fonctions`.
 
 ## Historique
@@ -40,3 +41,7 @@ _Mis à jour le 2026-11-29, lot en écriture._
 - Page à cocher publiée (23 fiches) ; collection `verdicts` vide à la publication.
 - David : « je valide tout » (2026-11-29) : les 23 fiches telles que recommandées. Réservations sur `main`,
   outil n° 90. Export de prod des 20 publiés et du brouillon 5eec6d7d.
+- Lot écrit par trois agents (scripts `docs/wip/questions/idees-2de-fonctions-{publies-a,publies-b,neufs}.py`),
+  relu par la session : corrections demandées et faites (N3 forme stricte puis attendus décimaux, N1 positions tirées,
+  V9 courbe lisible à ±8, V13 consigne en fractions, V16 specs à graine fixe comme les originales, V17 tableau à
+  compléter). Rendu vérifié à l'écran en base locale (22 copies « (essai local) », test Playwright jetable retiré).

@@ -1,0 +1,1116 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "2-495"
+	},
+	"title": "Modéliser une situation par une fonction affine",
+	"description": "Écrire l'expression d'une fonction affine à partir d'une situation (salle de sport, location de voiture, facture d'eau), calculer une image et un antécédent dans le contexte ; pièges : partie fixe et prix unitaire inversés, partie fixe oubliée, image donnée pour l'antécédent",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une salle de sport propose un abonnement de ${{A}}~\\unit{€}$ par mois, plus ${{s}}~\\unit{€}$ par séance. On note $f(x)$ le prix payé en un mois, en euros, pour $x$ séances.\n\n1. Exprime $f(x)$ en fonction de $x$.\n\n$f(x)=?$\n\n2. Combien paie-t-on pour ${{n}}$ séances dans le mois ?\n\n$f({{n}})=?$\n\n3. Ce mois-ci, Léa a payé ${{B}}~\\unit{€}$. Combien de séances a-t-elle faites ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "A",
+					"expression": "15..30"
+				},
+				{
+					"name": "s",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "4..12"
+				},
+				{
+					"name": "kk",
+					"expression": "6..20"
+				},
+				{
+					"name": "B",
+					"expression": "eval:A+s*kk"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s;d}}x+{{A}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*x+s}}",
+							"message": "Tu as inversé les deux montants : c'est le prix de la séance qui est multiplié par $x$.",
+							"label": "Fixe et prix unitaire inversés"
+						},
+						{
+							"answer": "{{eval:s*x}}",
+							"message": "Tu as oublié la partie fixe, payée une seule fois.",
+							"label": "Partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:(s+A)*x}}",
+							"message": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée par $x$.",
+							"label": "Partie fixe multipliée par x"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:s*n+A;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s*n}}",
+							"message": "Tu as oublié la partie fixe, payée une seule fois.",
+							"label": "Partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:A*n+s}}",
+							"message": "Tu as inversé les deux montants : c'est le prix de la séance qui est multiplié.",
+							"label": "Fixe et prix unitaire inversés"
+						},
+						{
+							"answer": "{{eval:(s+A)*n}}",
+							"message": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée.",
+							"label": "Partie fixe multipliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{kk}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B/(s)}}",
+							"message": "Tu as oublié de retirer d'abord la partie fixe du montant payé.",
+							"label": "Partie fixe non retirée"
+						},
+						{
+							"answer": "{{eval:(B+A)/(s)}}",
+							"message": "Il faut retirer la partie fixe du montant, pas l'ajouter.",
+							"label": "Partie fixe ajoutée"
+						},
+						{
+							"answer": "{{eval:s*B+A}}",
+							"message": "Tu as calculé l'image du montant : on cherche $x$ tel que $f\\left( x \\right)$ soit égal au montant payé.",
+							"label": "Image au lieu de l'antécédent"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque séance coûte ${{s}}~\\unit{€}$ : $x$ séances coûtent ${{s}}x$ euros ; on ajoute l'abonnement, payé une fois : $f(x) = \\textcolor{{{color:primary.0}}}{{{s}}x + {{A}}}$.",
+					"$f({{n}}) = {{s}} \\times {{n}} + {{A}} = \\textcolor{{{color:primary.0}}}{{{eval:s*n+A}}}$ : ${{n}}$ séances coûtent ${{eval:s*n+A}}~\\unit{€}$.",
+					"On résout $f(x) = {{B}}$ : ${{s}}x + {{A}} = {{B}}$, donc ${{s}}x = {{eval:B-A}}$ et $x = \\dfrac{ {{eval:B-A}} }{ {{s}} } = \\textcolor{{{color:primary.0}}}{{{kk}}}$ séances."
+				]
+			},
+			"hint": "Le montant payé est une partie fixe, payée une seule fois, plus un prix qui se répète pour chaque séance. Pour la question 3, résous l'équation $f(x) = $ montant payé."
+		},
+		{
+			"statement": "Une agence loue une voiture pour une journée : un forfait de ${{F}}~\\unit{€}$, plus ${{eval:(pc/100)[€]}}$ par kilomètre parcouru. On note $f(x)$ le prix payé, en euros, pour $x$ kilomètres.\n\n1. Exprime $f(x)$ en fonction de $x$.\n\n$f(x)=?$\n\n2. Combien paie-t-on pour ${{n}}$ km ?\n\n$f({{n}})=?$\n\n3. Hugo a payé ${{eval:(T)[€]}}$ pour sa journée. Combien de kilomètres a-t-il parcourus ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "F",
+					"expression": "35..60"
+				},
+				{
+					"name": "j",
+					"expression": "0..3"
+				},
+				{
+					"name": "pc",
+					"expression": "eval:10*j+15"
+				},
+				{
+					"name": "q",
+					"expression": "5..25"
+				},
+				{
+					"name": "n",
+					"expression": "eval:10*q"
+				},
+				{
+					"name": "m",
+					"expression": "8..30"
+				},
+				{
+					"name": "km",
+					"expression": "eval:10*m"
+				},
+				{
+					"name": "T",
+					"expression": "eval:F+pc*km/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:pc/100;d}}x+{{F}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:F*x+pc/100}}",
+							"message": "Tu as inversé les deux montants : c'est le prix du kilomètre qui est multiplié par $x$.",
+							"label": "Fixe et prix unitaire inversés"
+						},
+						{
+							"answer": "{{eval:pc/100*x}}",
+							"message": "Tu as oublié la partie fixe, payée une seule fois.",
+							"label": "Partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:(pc/100+F)*x}}",
+							"message": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée par $x$.",
+							"label": "Partie fixe multipliée par x"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pc/100*n+F;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:pc/100*n}}",
+							"message": "Tu as oublié la partie fixe, payée une seule fois.",
+							"label": "Partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:F*n+pc/100}}",
+							"message": "Tu as inversé les deux montants : c'est le prix du kilomètre qui est multiplié.",
+							"label": "Fixe et prix unitaire inversés"
+						},
+						{
+							"answer": "{{eval:(pc/100+F)*n}}",
+							"message": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée.",
+							"label": "Partie fixe multipliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{km}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/(pc/100)}}",
+							"message": "Tu as oublié de retirer d'abord la partie fixe du montant payé.",
+							"label": "Partie fixe non retirée"
+						},
+						{
+							"answer": "{{eval:(T+F)/(pc/100)}}",
+							"message": "Il faut retirer la partie fixe du montant, pas l'ajouter.",
+							"label": "Partie fixe ajoutée"
+						},
+						{
+							"answer": "{{eval:pc/100*T+F}}",
+							"message": "Tu as calculé l'image du montant : on cherche $x$ tel que $f\\left( x \\right)$ soit égal au montant payé.",
+							"label": "Image au lieu de l'antécédent"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque kilomètre coûte ${{eval:(pc/100)[€]}}$ : $x$ kilomètres coûtent ${{eval:pc/100;d}}x$ euros ; on ajoute le forfait, payé une fois : $f(x) = \\textcolor{{{color:primary.0}}}{{{eval:pc/100;d}}x + {{F}}}$.",
+					"$f({{n}}) = {{eval:pc/100;d}} \\times {{n}} + {{F}} = \\textcolor{{{color:primary.0}}}{{{eval:pc*n/100+F;d}}}$ : ${{n}}$ km coûtent ${{eval:(pc*n/100+F)[€]}}$.",
+					"On résout $f(x) = {{eval:T;d}}$ : ${{eval:pc/100;d}}x + {{F}} = {{eval:T;d}}$, donc ${{eval:pc/100;d}}x = {{eval:T-F;d}}$ et $x = \\dfrac{ {{eval:T-F;d}} }{ {{eval:pc/100;d}} } = \\textcolor{{{color:primary.0}}}{{{km}}}$ km."
+				]
+			},
+			"hint": "Le montant payé est une partie fixe, payée une seule fois, plus un prix qui se répète pour chaque kilomètre. Pour la question 3, résous l'équation $f(x) = $ montant payé."
+		},
+		{
+			"statement": "Une facture d'eau annuelle comprend un abonnement de ${{A}}~\\unit{€}$, plus ${{eval:(pt/10)[€]}}$ par mètre cube consommé. On note $f(x)$ le montant de la facture, en euros, pour $x$ mètres cubes.\n\n1. Exprime $f(x)$ en fonction de $x$.\n\n$f(x)=?$\n\n2. Quel est le montant de la facture pour ${{n}}~\\unit{m^3}$ ?\n\n$f({{n}})=?$\n\n3. La famille Martin a reçu une facture de ${{eval:(T)[€]}}$. Combien de mètres cubes a-t-elle consommés ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "A",
+					"expression": "40..80"
+				},
+				{
+					"name": "pt",
+					"expression": "35..45"
+				},
+				{
+					"name": "n",
+					"expression": "60..120"
+				},
+				{
+					"name": "vol",
+					"expression": "50..150"
+				},
+				{
+					"name": "T",
+					"expression": "eval:A+pt*vol/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:pt/10;d}}x+{{A}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*x+pt/10}}",
+							"message": "Tu as inversé les deux montants : c'est le prix du mètre cube qui est multiplié par $x$.",
+							"label": "Fixe et prix unitaire inversés"
+						},
+						{
+							"answer": "{{eval:pt/10*x}}",
+							"message": "Tu as oublié la partie fixe, payée une seule fois.",
+							"label": "Partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:(pt/10+A)*x}}",
+							"message": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée par $x$.",
+							"label": "Partie fixe multipliée par x"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pt/10*n+A;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:pt/10*n}}",
+							"message": "Tu as oublié la partie fixe, payée une seule fois.",
+							"label": "Partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:A*n+pt/10}}",
+							"message": "Tu as inversé les deux montants : c'est le prix du mètre cube qui est multiplié.",
+							"label": "Fixe et prix unitaire inversés"
+						},
+						{
+							"answer": "{{eval:(pt/10+A)*n}}",
+							"message": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée.",
+							"label": "Partie fixe multipliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{vol}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/(pt/10)}}",
+							"message": "Tu as oublié de retirer d'abord la partie fixe du montant payé.",
+							"label": "Partie fixe non retirée"
+						},
+						{
+							"answer": "{{eval:(T+A)/(pt/10)}}",
+							"message": "Il faut retirer la partie fixe du montant, pas l'ajouter.",
+							"label": "Partie fixe ajoutée"
+						},
+						{
+							"answer": "{{eval:pt/10*T+A}}",
+							"message": "Tu as calculé l'image du montant : on cherche $x$ tel que $f\\left( x \\right)$ soit égal au montant payé.",
+							"label": "Image au lieu de l'antécédent"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque mètre cube coûte ${{eval:(pt/10)[€]}}$ : $x$ mètres cubes coûtent ${{eval:pt/10;d}}x$ euros ; on ajoute l'abonnement, payé une fois : $f(x) = \\textcolor{{{color:primary.0}}}{{{eval:pt/10;d}}x + {{A}}}$.",
+					"$f({{n}}) = {{eval:pt/10;d}} \\times {{n}} + {{A}} = \\textcolor{{{color:primary.0}}}{{{eval:pt*n/10+A;d}}}$ : la facture est de ${{eval:(pt*n/10+A)[€]}}$.",
+					"On résout $f(x) = {{eval:T;d}}$ : ${{eval:pt/10;d}}x + {{A}} = {{eval:T;d}}$, donc ${{eval:pt/10;d}}x = {{eval:T-A;d}}$ et $x = \\dfrac{ {{eval:T-A;d}} }{ {{eval:pt/10;d}} } = \\textcolor{{{color:primary.0}}}{{{vol}}}$ m³."
+				]
+			},
+			"hint": "Le montant payé est une partie fixe, payée une seule fois, plus un prix qui se répète pour chaque mètre cube. Pour la question 3, résous l'équation $f(x) = $ montant payé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Salle : 4x + 20, 52, 12 séances",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4x+20", "52", "12"]
+		},
+		{
+			"description": "Salle : 20 + 4x écrit à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20+4x", "52", "12"]
+		},
+		{
+			"description": "Salle : image laissée en calcul (4 × 8 + 20)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["4x+20", "4\\times8+20", "12"]
+		},
+		{
+			"description": "Erreur : montants inversés",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux montants : c'est le prix de la séance qui est multiplié par $x$."
+			},
+			"answers": ["20x+4", "52", "12"]
+		},
+		{
+			"description": "Erreur : abonnement oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe, payée une seule fois."
+			},
+			"answers": ["4x", "52", "12"]
+		},
+		{
+			"description": "Erreur : abonnement multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée par $x$."
+			},
+			"answers": ["24x", "52", "12"]
+		},
+		{
+			"description": "Erreur : image sans abonnement",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe, payée une seule fois."
+			},
+			"answers": ["4x+20", "32", "12"]
+		},
+		{
+			"description": "Erreur : image montants inversés",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux montants : c'est le prix de la séance qui est multiplié."
+			},
+			"answers": ["4x+20", "164", "12"]
+		},
+		{
+			"description": "Erreur : image abonnement multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée."
+			},
+			"answers": ["4x+20", "192", "12"]
+		},
+		{
+			"description": "Erreur : 68 / 4 sans retirer l'abonnement",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer d'abord la partie fixe du montant payé."
+			},
+			"answers": ["4x+20", "52", "17"]
+		},
+		{
+			"description": "Erreur : (68 + 20) / 4",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer la partie fixe du montant, pas l'ajouter."
+			},
+			"answers": ["4x+20", "52", "22"]
+		},
+		{
+			"description": "Erreur : f(68) au lieu de l'antécédent",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"s": "4",
+				"n": "8",
+				"kk": "12",
+				"B": "68"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image du montant : on cherche $x$ tel que $f\\left( x \\right)$ soit égal au montant payé."
+			},
+			"answers": ["4x+20", "52", "292"]
+		},
+		{
+			"description": "Location : 0,25x + 40, 70, 200 km",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,25x+40", "70", "200"]
+		},
+		{
+			"description": "Location : 40 + 0,25x écrit à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["40+0,25x", "70", "200"]
+		},
+		{
+			"description": "Location : image laissée en calcul (0,25 × 120 + 40)",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["0,25x+40", "0,25\\times120+40", "200"]
+		},
+		{
+			"description": "Erreur : montants inversés",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux montants : c'est le prix du kilomètre qui est multiplié par $x$."
+			},
+			"answers": ["40x+0,25", "70", "200"]
+		},
+		{
+			"description": "Erreur : forfait oublié",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe, payée une seule fois."
+			},
+			"answers": ["0,25x", "70", "200"]
+		},
+		{
+			"description": "Erreur : forfait multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée par $x$."
+			},
+			"answers": ["40,25x", "70", "200"]
+		},
+		{
+			"description": "Erreur : image sans forfait",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe, payée une seule fois."
+			},
+			"answers": ["0,25x+40", "30", "200"]
+		},
+		{
+			"description": "Erreur : 90 / 0,25 sans retirer le forfait",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer d'abord la partie fixe du montant payé."
+			},
+			"answers": ["0,25x+40", "70", "360"]
+		},
+		{
+			"description": "Erreur : (90 + 40) / 0,25",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer la partie fixe du montant, pas l'ajouter."
+			},
+			"answers": ["0,25x+40", "70", "520"]
+		},
+		{
+			"description": "Erreur : f(90)",
+			"variationIndex": 1,
+			"variables": {
+				"F": "40",
+				"j": "1",
+				"pc": "25",
+				"q": "12",
+				"n": "120",
+				"m": "20",
+				"km": "200",
+				"T": "90"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image du montant : on cherche $x$ tel que $f\\left( x \\right)$ soit égal au montant payé."
+			},
+			"answers": ["0,25x+40", "70", "62,5"]
+		},
+		{
+			"description": "Eau : 4x + 50, 370, 100 m³",
+			"variationIndex": 2,
+			"variables": {
+				"A": "50",
+				"pt": "40",
+				"n": "80",
+				"vol": "100",
+				"T": "450"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4x+50", "370", "100"]
+		},
+		{
+			"description": "Erreur : montants inversés",
+			"variationIndex": 2,
+			"variables": {
+				"A": "50",
+				"pt": "40",
+				"n": "80",
+				"vol": "100",
+				"T": "450"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux montants : c'est le prix du mètre cube qui est multiplié par $x$."
+			},
+			"answers": ["50x+4", "370", "100"]
+		},
+		{
+			"description": "Erreur : 450 / 4",
+			"variationIndex": 2,
+			"variables": {
+				"A": "50",
+				"pt": "40",
+				"n": "80",
+				"vol": "100",
+				"T": "450"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer d'abord la partie fixe du montant payé."
+			},
+			"answers": ["4x+50", "370", "112,5"]
+		},
+		{
+			"description": "Erreur : image sans abonnement",
+			"variationIndex": 2,
+			"variables": {
+				"A": "50",
+				"pt": "40",
+				"n": "80",
+				"vol": "100",
+				"T": "450"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe, payée une seule fois."
+			},
+			"answers": ["4x+50", "320", "100"]
+		},
+		{
+			"description": "Eau : 3,7x + 62, 395, 80 m³",
+			"variationIndex": 2,
+			"variables": {
+				"A": "62",
+				"pt": "37",
+				"n": "90",
+				"vol": "80",
+				"T": "358"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3,7x+62", "395", "80"]
+		},
+		{
+			"description": "Eau : 62 + 3,7x écrit à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"A": "62",
+				"pt": "37",
+				"n": "90",
+				"vol": "80",
+				"T": "358"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["62+3,7x", "395", "80"]
+		},
+		{
+			"description": "Erreur : (358 + 62) / 3,7",
+			"variationIndex": 2,
+			"variables": {
+				"A": "62",
+				"pt": "37",
+				"n": "90",
+				"vol": "80",
+				"T": "358"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer la partie fixe du montant, pas l'ajouter."
+			},
+			"answers": ["3,7x+62", "395", "\\frac{4200}{37}"]
+		},
+		{
+			"description": "Location : f(170) = 101,5",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,35x+42", "101,5", "130"]
+		},
+		{
+			"description": "Location : f(170) = 101,50",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,35x+42", "101,50", "130"]
+		},
+		{
+			"description": "Location : f(170) = 203/2, fraction refusée (montant en euros)",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["0,35x+42", "\\frac{203}{2}", "130"]
+		},
+		{
+			"description": "Erreur décimale : image sans forfait (59,5)",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe, payée une seule fois."
+			},
+			"answers": ["0,35x+42", "59,5", "130"]
+		},
+		{
+			"description": "Erreur décimale : image forfait multiplié (7199,5)",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La partie fixe ne se paie qu'une fois : elle n'est pas multipliée."
+			},
+			"answers": ["0,35x+42", "7199,5", "130"]
+		},
+		{
+			"description": "Erreur décimale : 87,5 / 0,35 (250)",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer d'abord la partie fixe du montant payé."
+			},
+			"answers": ["0,35x+42", "101,5", "250"]
+		},
+		{
+			"description": "Erreur décimale : (87,5 + 42) / 0,35 (370)",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer la partie fixe du montant, pas l'ajouter."
+			},
+			"answers": ["0,35x+42", "101,5", "370"]
+		},
+		{
+			"description": "Erreur décimale : f(87,5) = 72,625",
+			"variationIndex": 1,
+			"variables": {
+				"F": "42",
+				"j": "2",
+				"pc": "35",
+				"q": "17",
+				"n": "170",
+				"m": "13",
+				"km": "130",
+				"T": "\\frac{175}{2}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image du montant : on cherche $x$ tel que $f\\left( x \\right)$ soit égal au montant payé."
+			},
+			"answers": ["0,35x+42", "101,5", "72,625"]
+		},
+		{
+			"description": "Eau : f(104) = 502,6",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4,4x+45", "502,6", "119"]
+		},
+		{
+			"description": "Eau : f(104) = 502,60",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4,4x+45", "502,60", "119"]
+		},
+		{
+			"description": "Eau : f(104) = 2513/5, fraction refusée (montant en euros)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["4,4x+45", "\\frac{2513}{5}", "119"]
+		},
+		{
+			"description": "Eau : 45 + 4,4x",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["45+4,4x", "502,6", "119"]
+		},
+		{
+			"description": "Erreur décimale : image sans abonnement (457,6)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe, payée une seule fois."
+			},
+			"answers": ["4,4x+45", "457,6", "119"]
+		},
+		{
+			"description": "Erreur décimale : image montants inversés (4684,4)",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux montants : c'est le prix du mètre cube qui est multiplié."
+			},
+			"answers": ["4,4x+45", "4684,4", "119"]
+		},
+		{
+			"description": "Erreur décimale : 568,6 / 4,4",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer d'abord la partie fixe du montant payé."
+			},
+			"answers": ["4,4x+45", "502,6", "\\frac{2843}{22}"]
+		},
+		{
+			"description": "Erreur décimale : (568,6 + 45) / 4,4",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer la partie fixe du montant, pas l'ajouter."
+			},
+			"answers": ["4,4x+45", "502,6", "\\frac{1534}{11}"]
+		},
+		{
+			"description": "Erreur décimale : f(568,6) = 2546,84",
+			"variationIndex": 2,
+			"variables": {
+				"A": "45",
+				"pt": "44",
+				"n": "104",
+				"vol": "119",
+				"T": "\\frac{2843}{5}"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'image du montant : on cherche $x$ tel que $f\\left( x \\right)$ soit égal au montant payé."
+			},
+			"answers": ["4,4x+45", "502,6", "2546,84"]
+		}
+	]
+}

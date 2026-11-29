@@ -1,0 +1,568 @@
+{
+	"id": "37f39db3-985b-4ee9-84e1-ad28afeb59df",
+	"title": "Antécédents par la fonction carré",
+	"description": "Antécédents de k par x ↦ x² : k fraction (9/4), décimal (1,44), puis f(x) = x² + c = k ; deux antécédents opposés, symétrie de la parabole (pièges : l'antécédent négatif oublié, k/2, c oublié, 1,2² = 1,44 pris pour 0,12)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{eval:-(p)/(q)}} ; {{eval:(p)/(q)}} \\}"
+				}
+			],
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$.\n\nDétermine les antécédents de $\\dfrac{ {{eval:(p)^2}} }{ {{eval:(q)^2}} }$ par $f$, c'est-à-dire résous dans $\\mathbb{R}$ l'équation $x^2=\\dfrac{ {{eval:(p)^2}} }{ {{eval:(q)^2}} }$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["gcd(p, q) == 1"],
+			"correction": {
+				"steps": [
+					"La parabole de la fonction carré est **symétrique** par rapport à l'axe des ordonnées : $(-a)^2=a^2$, donc si $a$ est un antécédent, $-a$ aussi. La droite $y=k$ (avec $k>0$) coupe la parabole en **deux** points symétriques.",
+					"$\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2=\\dfrac{ {{eval:(p)^2}} }{ {{eval:(q)^2}} }$ : $\\dfrac{ {{p}} }{ {{q}} }$ est un antécédent, et son opposé $-\\dfrac{ {{p}} }{ {{q}} }$ aussi.",
+					"```courbe\nx: -3 ; 3\ny: -1 ; 7\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{eval:(p)^2}}/{{eval:(q)^2}}   rouge   pointillé\npoints: A(-({{p}}/{{q}}) ; {{eval:(p)^2}}/{{eval:(q)^2}}), B({{p}}/{{q}} ; {{eval:(p)^2}}/{{eval:(q)^2}})\ntaille: moyenne\ndescription: Parabole de la fonction carré et droite horizontale en pointillé, qui la coupe en deux points A et B symétriques par rapport à l'axe des ordonnées.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{ -\\dfrac{ {{p}} }{ {{q}} }\\,;\\dfrac{ {{p}} }{ {{q}} } \\right\\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{eval:-(n)/10;d}} ; {{eval:(n)/10;d}} \\}"
+				}
+			],
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$.\n\nDétermine les antécédents de ${{eval:(n)^2/100;d}}$ par $f$, c'est-à-dire résous dans $\\mathbb{R}$ l'équation $x^2={{eval:(n)^2/100;d}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..15!10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La parabole de la fonction carré est **symétrique** par rapport à l'axe des ordonnées : $(-a)^2=a^2$, donc si $a$ est un antécédent, $-a$ aussi. La droite $y=k$ (avec $k>0$) coupe la parabole en **deux** points symétriques.",
+					"${{eval:(n)/10;d}}^2={{eval:(n)^2/100;d}}$ : ${{eval:(n)/10;d}}$ est un antécédent, et son opposé ${{eval:-(n)/10;d}}$ aussi. (Le carré a deux fois plus de chiffres après la virgule.)",
+					"```courbe\nx: -2 ; 2\ny: -0.5 ; 2.5\nf(x) = x^2   bleu   nom=C_f\ng(x) = ({{n}}/10)^2   rouge   pointillé\npoints: A(-({{n}}/10) ; ({{n}}/10)^2), B({{n}}/10 ; ({{n}}/10)^2)\ntaille: moyenne\ndescription: Parabole de la fonction carré et droite horizontale en pointillé, qui la coupe en deux points A et B symétriques par rapport à l'axe des ordonnées.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:-(n)/10;d}}\\,;{{eval:(n)/10;d}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{eval:-(r)}} ; {{r}} \\}"
+				}
+			],
+			"statement": "On considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2{{c;+}}$.\n\nDétermine les antécédents de ${{k}}$ par $f$, c'est-à-dire résous dans $\\mathbb{R}$ l'équation $f(x)={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(r)^2+(c)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On se ramène à la fonction carré :",
+					"$$x^2{{c;+}}={{k}}\\iff x^2={{eval:(r)^2}}$$",
+					"Les antécédents de ${{eval:(r)^2}}$ par la fonction carré sont ${{r}}$ et $-{{r}}$ (la parabole est symétrique par rapport à l'axe des ordonnées).",
+					"```courbe\nx: -4 ; 4\ny: {{eval:min(0,(c))-2}} ; {{eval:(k)+2}}\nf(x) = x^2+({{c}})   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{eval:-(r)}} ; {{k}}), B({{r}} ; {{k}})\ntaille: moyenne\ndescription: Parabole de f et droite horizontale y = {{k}} en pointillé, qui la coupe en deux points A et B symétriques par rapport à l'axe des ordonnées.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ -{{r}}\\,;{{r}} \\}}$."
+				]
+			}
+		},
+		{
+			"statement": "On considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2{{c;+}}$.\n\nDétermine les antécédents de ${{k}}$ par $f$, c'est-à-dire résous dans $\\mathbb{R}$ l'équation $f(x)={{k}}$. S'il n'y en a aucun, écris $\\varnothing$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(c)+((-(u))*(1-min(abs((t)-(0)),1))+(0)*(1-min(abs((t)-(1)),1))+((r)^2)*(1-min(abs((t)-(2)),1)))"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\varnothing|{{if:t==1|\\{0\\}|\\{ {{eval:-(r)}} ; {{r}} \\}}}}}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\{ -\\sqrt{ {{u}} } ; \\sqrt{ {{u}} } \\}|{{if:t==1|\\{0\\}|\\{ {{eval:-(r)}} ; {{r}} \\}}}}}",
+							"message": "$x^2={{eval:(k)-(c)}}$ n'a pas de solution : un carré n'est jamais négatif.",
+							"label": "Racine d'un nombre négatif"
+						},
+						{
+							"answer": "{{if:t==0|\\varnothing|{{if:t==1|\\{0\\}|\\{ {{r}} \\}}}}}",
+							"message": "$-{{r}}$ est aussi une solution : $(-{{r}})^2={{eval:(r)^2}}$.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "{{if:t==0|\\varnothing|{{if:t==1|\\{0\\}|\\{ {{eval:-(r)^2/2}} ; {{eval:(r)^2/2}} \\}}}}}",
+							"message": "Pour résoudre $x^2={{eval:(r)^2}}$, on prend la racine carrée, on ne divise pas par $2$.",
+							"label": "Divisé par 2 au lieu de la racine"
+						},
+						{
+							"answer": "{{if:t==0|\\varnothing|{{if:t==1|\\varnothing|\\{ {{eval:-(r)}} ; {{r}} \\}}}}}",
+							"message": "$x^2 = 0$ a une solution : $x = 0$.",
+							"label": "∅ pour x² = 0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On se ramène à la fonction carré :",
+					"$$x^2{{c;+}}={{k}}\\iff x^2={{eval:(k)-(c)}}$$",
+					"{{if:t==0|Un carré n'est jamais négatif : $x^2={{eval:(k)-(c)}}$ n'a **aucune solution** ; la droite $y={{k}}$ passe sous la parabole.|{{if:t==1|$x^2=0$ a une seule solution, $x=0$ : la droite $y={{k}}$ touche la parabole en son sommet.|Les antécédents de ${{eval:(r)^2}}$ par la fonction carré sont ${{r}}$ et $-{{r}}$ (la parabole est symétrique par rapport à l'axe des ordonnées).}}}}",
+					"```courbe\nx: -4 ; 4\ny: {{eval:min(0,(k),(c))-2}} ; {{eval:max(0,(k),(c))+5}}\nf(x) = x^2+({{c}})   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: {{if:t==0| |{{if:t==1|T(0 ; {{k}})|A({{eval:-(r)}} ; {{k}}), B({{r}} ; {{k}})}}}}\ntaille: moyenne\ndescription: Parabole de f et droite horizontale y = {{k}} en pointillé, {{if:t==0|qui passe sous la parabole sans la toucher.|{{if:t==1|qui touche la parabole en son sommet T.|qui la coupe en deux points A et B symétriques par rapport à l'axe des ordonnées.}}}}\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:t==0|\\varnothing|{{if:t==1|\\{0\\}|\\{ -{{r}}\\,;{{r}} \\}}}}}}$."
+				]
+			},
+			"hint": "Ramène-toi à une équation $x^2=\\ldots$, puis regarde le signe du nombre obtenu."
+		},
+		{
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$.\n\nDétermine les antécédents de ${{k}}$ par $f$, c'est-à-dire résous dans $\\mathbb{R}$ l'équation $x^2={{k}}$. Donne les valeurs exactes.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|8|12"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{if:k==8|2\\sqrt{2}|{{if:k==12|2\\sqrt{3}|\\sqrt{ {{k}} }}}}} ; {{if:k==8|2\\sqrt{2}|{{if:k==12|2\\sqrt{3}|\\sqrt{ {{k}} }}}}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\sqrt{ {{k}} } \\}",
+							"message": "$-\\sqrt{ {{k}} }$ est aussi une solution : $\\left(-\\sqrt{ {{k}} }\\right)^2={{k}}$.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:-(k)/2}} ; {{eval:(k)/2}} \\}",
+							"message": "Pour résoudre $x^2={{k}}$, on prend la racine carrée, on ne divise pas par $2$.",
+							"label": "Divisé par 2 au lieu de la racine"
+						},
+						{
+							"answer": "\\varnothing",
+							"message": "${{k}}$ n'est pas le carré d'un entier, mais il est positif : l'équation a deux solutions.",
+							"label": "∅ quand k n'est pas un carré parfait"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La parabole de la fonction carré est **symétrique** par rapport à l'axe des ordonnées : $(-a)^2=a^2$, donc si $a$ est un antécédent, $-a$ aussi. La droite $y=k$ (avec $k>0$) coupe la parabole en **deux** points symétriques.",
+					"${{k}}$ n'est pas le carré d'un entier, mais il a une racine carrée : $\\left(\\sqrt{ {{k}} }\\right)^2={{k}}$. Donc $\\sqrt{ {{k}} }$ est un antécédent, et son opposé $-\\sqrt{ {{k}} }$ aussi.{{if:k==8| On peut simplifier : $\\sqrt{8}=\\sqrt{4\\times2}=2\\sqrt{2}$.|}}{{if:k==12| On peut simplifier : $\\sqrt{12}=\\sqrt{4\\times3}=2\\sqrt{3}$.|}}",
+					"```courbe\nx: -4 ; 4\ny: -1 ; 14\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A(-sqrt({{k}}) ; {{k}}), B(sqrt({{k}}) ; {{k}})\ntaille: moyenne\ndescription: Parabole de la fonction carré et droite horizontale y = {{k}} en pointillé, qui la coupe en deux points A et B symétriques par rapport à l'axe des ordonnées.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{ -{{if:k==8|2\\sqrt{2}|{{if:k==12|2\\sqrt{3}|\\sqrt{ {{k}} }}}}}\\,;{{if:k==8|2\\sqrt{2}|{{if:k==12|2\\sqrt{3}|\\sqrt{ {{k}} }}}}} \\right\\}}$."
+				]
+			},
+			"hint": "Quels nombres ont pour carré ${{k}}$ ? Pense à la racine carrée, et à la symétrie de la parabole."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-\\frac{3}{2};\\frac{3}{2}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "x² = 9/4 : S = {−3/2 ; 3/2}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-1{,}5;1{,}5\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "En décimal {−1,5 ; 1,5}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{3}{2}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur : l'antécédent négatif oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-\\frac{9}{8};\\frac{9}{8}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"description": "Erreur : k/2 {−9/8 ; 9/8}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-1{,}2;1{,}2\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "x² = 1,44 : S = {−1,2 ; 1,2}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{1{,}2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "Erreur : {1,2}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-0{,}12;0{,}12\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "Erreur : virgule {−0,12 ; 0,12}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "-3",
+				"k": "1",
+				"r": "2"
+			},
+			"description": "x² − 3 = 1 : S = {−2 ; 2}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{-1;1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-3",
+				"k": "1",
+				"r": "2"
+			},
+			"description": "Erreur : c oublié {−1 ; 1}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-3",
+				"k": "1",
+				"r": "2"
+			},
+			"description": "Erreur : {2}",
+			"variationIndex": 2
+		},
+		{
+			"description": "x² + 2 = −3 : S = ∅",
+			"variationIndex": 3,
+			"variables": {
+				"c": "2",
+				"t": "0",
+				"u": "5",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\varnothing"]
+		},
+		{
+			"description": "Erreur : ±√5",
+			"variationIndex": 3,
+			"variables": {
+				"c": "2",
+				"t": "0",
+				"u": "5",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 = -5$ n'a pas de solution : un carré n'est jamais négatif."
+			},
+			"answers": ["\\{-\\sqrt{5};\\sqrt{5}\\}"]
+		},
+		{
+			"description": "Erreur : {0} pour ∅",
+			"variationIndex": 3,
+			"variables": {
+				"c": "2",
+				"t": "0",
+				"u": "5",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{0\\}"]
+		},
+		{
+			"description": "x² − 3 = −3 : S = {0}",
+			"variationIndex": 3,
+			"variables": {
+				"c": "-3",
+				"t": "1",
+				"u": "1",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{0\\}"]
+		},
+		{
+			"description": "Erreur : ∅ pour x² = 0",
+			"variationIndex": 3,
+			"variables": {
+				"c": "-3",
+				"t": "1",
+				"u": "1",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 = 0$ a une solution : $x = 0$."
+			},
+			"answers": ["\\varnothing"]
+		},
+		{
+			"description": "x² − 1 = 8 : S = {−3 ; 3}",
+			"variationIndex": 3,
+			"variables": {
+				"c": "-1",
+				"t": "2",
+				"u": "1",
+				"r": "3",
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-3;3\\}"]
+		},
+		{
+			"description": "Dans l'autre ordre",
+			"variationIndex": 3,
+			"variables": {
+				"c": "-1",
+				"t": "2",
+				"u": "1",
+				"r": "3",
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{3;-3\\}"]
+		},
+		{
+			"description": "Erreur : {3}",
+			"variationIndex": 3,
+			"variables": {
+				"c": "-1",
+				"t": "2",
+				"u": "1",
+				"r": "3",
+				"k": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3$ est aussi une solution : $\\left( -3 \\right)^2 = 9$."
+			},
+			"answers": ["\\{3\\}"]
+		},
+		{
+			"description": "Erreur : ±9/2",
+			"variationIndex": 3,
+			"variables": {
+				"c": "-1",
+				"t": "2",
+				"u": "1",
+				"r": "3",
+				"k": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour résoudre $x^2 = 9$, on prend la racine carrée, on ne divise pas par $2$."
+			},
+			"answers": ["\\{-\\frac{9}{2};\\frac{9}{2}\\}"]
+		},
+		{
+			"description": "x² = 5 : S = {−√5 ; √5}",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-\\sqrt{5};\\sqrt{5}\\}"]
+		},
+		{
+			"description": "Dans l'autre ordre",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{\\sqrt{5};-\\sqrt{5}\\}"]
+		},
+		{
+			"description": "Erreur : {√5}",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-\\sqrt{5}$ est aussi une solution : $\\left(-\\sqrt{ 5 }\\right)^2=5$."
+			},
+			"answers": ["\\{\\sqrt{5}\\}"]
+		},
+		{
+			"description": "Erreur : ±5/2",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour résoudre $x^2 = 5$, on prend la racine carrée, on ne divise pas par $2$."
+			},
+			"answers": ["\\{-\\frac{5}{2};\\frac{5}{2}\\}"]
+		},
+		{
+			"description": "Erreur : ∅",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$ n'est pas le carré d'un entier, mais il est positif : l'équation a deux solutions."
+			},
+			"answers": ["\\varnothing"]
+		},
+		{
+			"description": "Erreur : valeurs approchées",
+			"variationIndex": 4,
+			"variables": {
+				"k": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-2{,}24;2{,}24\\}"]
+		},
+		{
+			"description": "x² = 8 : S = {−2√2 ; 2√2}",
+			"variationIndex": 4,
+			"variables": {
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-2\\sqrt{2};2\\sqrt{2}\\}"]
+		},
+		{
+			"description": "x² = 8 : {−√8 ; √8} pas simplifié",
+			"variationIndex": 4,
+			"variables": {
+				"k": "8"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["intervalForm"]
+			},
+			"answers": ["\\{-\\sqrt{8};\\sqrt{8}\\}"]
+		},
+		{
+			"description": "x² = 12 : {−2√3 ; 2√3}",
+			"variationIndex": 4,
+			"variables": {
+				"k": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-2\\sqrt{3};2\\sqrt{3}\\}"]
+		}
+	]
+}
