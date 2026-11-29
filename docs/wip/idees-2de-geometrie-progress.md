@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot en cours d'écriture (4 agents)._
+_Mis à jour le 2026-11-29, lot écrit et vérifié, 1re PR (fichiers) ouverte._
 
-- **État** : phase 0 validée. Branche renommée `feat/idees-2de-geometrie` (à jour d'`origin/main`) ; 19 publiés exportés de prod dans `scripts/questions/idees-2de-geometrie-publies/` (0036cc58c0). Lot écrit par 4 agents : `docs/wip/questions/idees-2de-geometrie-{neufs-a,neufs-b,publies-a,publies-b}.py` → `scripts/questions/idees-2de-geometrie-{neufs,publies}/`.
-- **Prochaine action** : relire le lot (tirages, specs, sondes), essai en base locale, PR des fichiers (1re PR) ; puis David : `create-questions --publier` des 7 neufs ; 2e PR : migrations de rangement (neufs + niveau 2 de f5585668) et de contenu (publiés).
-- **En attente de David** : rien
-- **Pièges** : bornes (`bornes/lycee/2de.md`, collège pour V13 à V17) ; Q1 : retirer l'exception du 2026-11-06 de `garde-niveaux-tags` pour f5585668 (2e PR) ; niveaux numérotés relevés en prod juste avant la migration.
-- **Nœuds relevés en prod** : N1 `Géométrie > Vecteurs > égalité de vecteurs`, N2 `… > colinéarité`, N3 `… > norme` (2-494 est sur la notion Vecteurs) ; N4 `Géométrie > Géométrie repérée > intersection de deux droites` (2-319) ; N5 `Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine` (2-313) ; Q2 (2 modèles, sans point) `Matrices > Systèmes linéaires > résolution`.
+- **État** : lot écrit (2414e607a5) : 7 neufs dans `scripts/questions/idees-2de-geometrie-neufs/` (N1 à N5, 2 × Q2), 33 variations ajoutées à 19 publiés dans `…-publies/`. Simulation `create-questions` verte (26 fichiers), sondes courbes et figures à 0, rendu vu en base locale (26 copies « (essai local) », `/dev/modeles`).
+- **Prochaine action** : CI verte → merge de la 1re PR ; puis David lance `create-questions --publier` sur `…-neufs/` (prod) ; 2e PR (nouveau worktree sur `origin/main`) : ids des neufs commités, `level` relevés en prod, `rangement` (neufs + `niveauxAjoutes: ["2"]` pour f5585668), `migration-rangement.ts` et `migration-contenu.ts`, exception de `garde-niveaux-tags` retirée pour f5585668, `security-auditor`.
+- **En attente de David** : la droite verticale de Q1 (f5585668, variation 3) est dessinée en pointillés gris par `asymptotes:` (le bloc ` ```courbe ` ne trace pas de droite verticale pleine ; l'énoncé dit « en pointillés »). La garder, ou noter l'outil et retirer la variation ?
+- **Pièges** : niveaux numérotés (`level` provisoires) relevés en prod juste avant la migration ; nœuds relevés en prod (§ Historique, 2026-11-29 — écriture).
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-geometrie`, `feat/idees-2de-geometrie`
 
 ## Phase 0 (2026-11-29)
@@ -150,6 +149,14 @@ tableau de répartition avant d'écrire), **O** = outil manquant, **R** = rien, 
 « Je te suis » : toutes les recommandations sont suivies. N1 à N5 : oui. V1 à V17 : oui. O1 : noté (`outils-manquants.md` n° 93), pas maintenant. Q1 : oui (niveau 2 ajouté à f5585668, plus une variation « x = a »). Q2 : oui, deux modèles sans point. Q3 : non. La page à cocher est restée vide.
 
 ## Historique
+
+### 2026-11-29 — écriture du lot
+
+- Branche renommée `feat/idees-2de-geometrie`, à jour d'`origin/main` ; 19 publiés exportés de prod (0036cc58c0).
+- Nœuds relevés en prod : N1 `Géométrie > Vecteurs > égalité de vecteurs`, N2 `… > colinéarité`, N3 `… > norme` (2-494 est sur la notion Vecteurs) ; N4 `Géométrie > Géométrie repérée > intersection de deux droites` (2-319) ; N5 `Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine` (2-313) ; Q2 sans point, `Matrices > Systèmes linéaires > résolution` (aucun nœud de systèmes plus proche).
+- Quatre agents : `docs/wip/questions/idees-2de-geometrie-{neufs-a,neufs-b,publies-a,publies-b}.py`. Specs : N1 39, N2 48, N3 78, N4 54, N5 24, système 34, problème 32 ; publiés : +17 variations (V1–V8), +16 (V9–V17, Q1). Écarts aux fiches (docstrings) : N2 (c) deux cases de déterminant ; N3 (c) rectangle par Pythagore dans ABD ; N4 (b) pentes impaires d'écart 2, (c) pentes en demis ou tiers ; systèmes sans coefficient ±1 ; 2 erreurs prévues au lieu de 3 quand une 3e n'existe pas (Q2, N2, V13 e, V14, V16 h, Q1) ; V5 et V15 : réponse partielle = demi-point (`unoptimal_form`).
+- Vérifié : `create-questions` (simulation) 26 fichiers verts ; `sonde-courbes` et `sonde-figures` 0 problème ; relance des scripts des publiés sans effet ; diff des publiés = ajouts seuls. Rendu vu en base locale (WebKit, cartes de N4, N5, V5, V6, V9, V10, V12, V13, V14, V15, Q1, Q2) : figures, choix, prix « 14,80 € » justes.
+- Question pour David : la verticale de Q1 en pointillés (`asymptotes:`).
 
 ### 2026-11-29 — relecture des verdicts
 
