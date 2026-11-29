@@ -8,20 +8,19 @@ status: outil 62 livré (#3352, #3355) ; outil 77 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3362 (PR « entier × fraction » en cours)._
+_Mis à jour le 2026-11-29, après #3365._
 
-- **État** : outils 62 et 77 livrés (#3352, #3355, #3362), 77 passé au § 4 « Livré »
-  d'`outils-manquants.md` ; `3 × √2/2` accepté (David, « je te suis »), PR `fix/exact-entier-fois-fraction`
-  · **Prochaine action** : la fiche c2-07-0 (décision de David, 2026-11-29) : les variations du
-  modèle `scripts/questions/2de-nombres-c2/07-rationaliser-denominateur.json` passent à
-  `exactNoRadicalDenominator`, specs, série de relecture `scripts/series/`, relecture par David dans
-  `/dev/modeles` (méthode : [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) ; puis
-  clore le lot dans `outils-lots.md` · **En attente de David** : rien (signalé : notation
-  scientifique 3 × 10⁻³ gardée, extension de ma part ; défauts de présentation hérités, à verser
-  dans un autre lot : `3 × √2/2` et `√2 × 3/2` orange « symboles de multiplication », `(3 × √2)/2` et
-  `(−3√2)/2` « La fraction peut être simplifiée. ») · **Pièges en cours** : `'reduite'` = équation
-  y = mx + p, d'où `exactReduced` · **Worktree / branche** : `../ubumaths-wt-outil-ecritures-exactes-produit`,
-  `fix/exact-entier-fois-fraction`.
+- **État** : outils 62 et 77 livrés (#3352, #3355, #3362), `3 × √2/2` accepté (#3365) ; 77 au § 4
+  « Livré » d'`outils-manquants.md` · **Prochaine action** : la fiche c2-07-0 (décision de David,
+  2026-11-29) : les variations de `scripts/questions/2de-nombres-c2/07-rationaliser-denominateur.json`
+  passent à `exactNoRadicalDenominator` (motif `u/v:integer` à retirer, v2 sans forme à équiper),
+  specs, série de relecture `scripts/series/`, relecture par David dans `/dev/modeles` (méthode :
+  [fiches-formes-2de](../archive/wip/fiches-formes-2de-progress.md)) ; puis clore le lot dans
+  `outils-lots.md` et verser le journal · **En attente de David** : rien (signalé : notation
+  scientifique 3 × 10⁻³ gardée, extension de ma part ; défauts de présentation hérités pour un autre
+  lot : `3 × √2/2` et `√2 × 3/2` orange « symboles de multiplication », `(3 × √2)/2` et `(−3√2)/2`
+  « La fraction peut être simplifiée. ») · **Pièges en cours** : `'reduite'` = équation y = mx + p,
+  d'où `exactReduced` · **Worktree / branche** : aucun (à recréer pour la fiche).
 
 ## Outil 77 — forme « sans racine au dénominateur »
 
