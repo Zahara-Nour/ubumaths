@@ -67,7 +67,9 @@ const POINTS = [
 ].map(([code, nom, sorte, rang, noeud]) =>
 	[code, '2', nom, sorte, 'attendu', 'fluence', RUBRIQUE, rang, noeud].join('§')
 );
-const REFERENCES = CODES.map((c) => `${c}§2`);
+const REFERENCES = CODES.flatMap((c) =>
+	['1_GEN', '1_SPE', '1_TECHNO', '2'].map((g) => `${c}§${g}`)
+);
 
 // ============================================================================
 // FONCTIONS
@@ -150,7 +152,7 @@ describe('Automatismes de probabilités de 2de : points 2-497 à 2-500 (migratio
 		expect(apres.points).toEqual(POINTS);
 	});
 
-	it('chaque point est rattaché aux automatismes de la 2de seulement', () => {
+	it('chaque point est rattaché aux automatismes de la 2de et des trois 1res (C16)', () => {
 		expect(apres.references).toEqual(REFERENCES);
 	});
 
@@ -187,6 +189,41 @@ describe('Automatismes de probabilités de 2de : les branches d’échec de la m
 		} finally {
 			await pg.query('rollback');
 		}
+	}
+
+	// Une ligne par table qui vise un point sans bloquer son `delete` (ou en le bloquant), accrochée
+	// au point `$1` ; triggers et clés étrangères coupés le temps de l'insertion.
+	const LIGNES: Record<string, string> = {
+		question_template_points: `insert into public.question_template_points (template_id, point_id)
+			values (gen_random_uuid(), $1)`,
+		student_point_state: `insert into public.student_point_state (student_id, point_id)
+			values (gen_random_uuid(), $1)`,
+		journal_entry_points: `insert into public.journal_entry_points (entry_id, point_id)
+			values (gen_random_uuid(), $1)`,
+		exercise_curriculum_points: `insert into public.exercise_curriculum_points (exercise_id, point_id)
+			values (gen_random_uuid(), $1)`,
+		srs_anti_fraud_flags: `insert into public.srs_anti_fraud_flags
+			(student_id, capacity_point_id, flag_type, severity, score, window_start, window_end, sample_size)
+			values (gen_random_uuid(), $1, 'burst', 1, 0.5, now() - interval '1 hour', now(), 0)`,
+		student_beasts: `insert into public.student_beasts
+			(student_id, point_id, beast_key, kind, province, hp, max_hp)
+			values (gen_random_uuid(), $1, 'bete-fictive', 'ordinary', 'nombrilie', 1, 1)`
+	};
+
+	for (const [table, sql] of Object.entries(LIGNES)) {
+		it(`une ligne de ${table} sur un des points fait refuser le rollback`, async () => {
+			await enTransaction(async () => {
+				const { rows } = await pg.query<{ id: string }>(
+					`select id from public.curriculum_points where code = '2-499'`
+				);
+				await pg.query(`set local session_replication_role = replica`);
+				await pg.query(sql, [rows[0]?.id]);
+				await pg.query(`set local session_replication_role = origin`);
+				await expect(pg.query(extractRollback(MIGRATION))).rejects.toThrow(
+					/rollback refuse : un contenu ou un suivi vise un des points 2-497 a 2-500/
+				);
+			});
+		});
 	}
 
 	it('un code déjà pris fait échouer la migration', async () => {

@@ -12,8 +12,9 @@ _Mis à jour le 2026-11-29, PR de référentiel ouverte._
 
 ## PR de référentiel (2026-11-29)
 
-- Points : 2-497 « entre 0 et 1 » (connaissance, probabilité simple), 2-498 contraire (probabilité simple, comme 4-079), 2-499 somme des issues (événements), 2-500 Card(A)/Card(Ω) (équiprobabilité) ; nœuds sous « Probabilités > Expériences aléatoires ». Références d'automatismes : 2 seulement (les automatismes de probabilités de 1re portent d'autres puces).
+- Points : 2-497 « entre 0 et 1 » (connaissance, probabilité simple), 2-498 contraire (probabilité simple, comme 4-079), 2-499 somme des issues (événements), 2-500 Card(A)/Card(Ω) (équiprobabilité) ; nœuds sous « Probabilités > Expériences aléatoires ». Références d'automatismes : 2, 1_SPE, 1_GEN, 1_TECHNO (décision C16 : la 1re reprend la liste de 2de ; les seeds de 1re le vérifient), pas la Terminale.
 - Source BO : p.6 (pas p.5 comme écrit en phase 0).
+- Revues : `code-reviewer` (page du BO corrigée), `security-auditor` sans finding bloquant ; son point moyen (rollback qui effacerait en CASCADE des drapeaux anti-fraude ou détacherait une bête) → garde en tête du rollback, testée table par table.
 - `passe-points-lycee.test.ts` défait les migrations postérieures par `LATER` : la nouvelle y est inscrite.
 
 ## Phase 0 (2026-11-29)

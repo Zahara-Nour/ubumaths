@@ -16,8 +16,9 @@
 --   Rangs d'affichage 57 à 60, juste après 2-402 (rang 56, dernier automatisme) : les points de
 --   2de de rang ⩾ 57 descendent de quatre rangs (l'ordre de chaque niveau reste 1..N, sans trou ni
 --   doublon, ce qu'exige tests/integration/passe-points-lycee.test.ts).
---   Références d'automatismes : 2 seulement (les automatismes de probabilités de 1re portent
---   d'autres puces : probabilités conditionnelles, P(A ∩ B), P_A(B), P_B(A)).
+--   Références d'automatismes : 2, 1_SPE, 1_GEN, 1_TECHNO (décision C16 : la 1re reprend toute la
+--   liste des automatismes de 2de, comme pour 2-496) ; pas la Terminale (son BO ne liste pas ces
+--   puces).
 -- Points validés par David le 2026-11-29 (question Q1, journal docs/wip/idees-2de-probabilites-progress.md).
 --
 -- Aucun modèle n'est rangé ni tagué ici : le rangement viendra avec le lot de modèles du chantier.
@@ -32,12 +33,28 @@
 -- quatre points de plus au programme de 2de (lus par les mêmes personnes que les autres).
 --
 -- Rollback (aucune donnée d'élève). Il supprime les références et les points, puis remonte de
--- quatre rangs les points de 2de qui suivaient (un contenu tagué entre-temps sur un de ces points
--- fait échouer le `delete` sur sa clé étrangère : rien n'est perdu en silence). Bloc éprouvé par
--- le test d'intégration, à jouer dans UNE transaction (`psql -1 -v ON_ERROR_STOP=1 -f`, ou
--- l'éditeur SQL en un seul envoi) :
+-- quatre rangs les points de 2de qui suivaient. Toutes les tables qui visent un point ne bloquent
+-- pas son `delete` (relevé de la prod du 2026-11-29 : srs_anti_fraud_flags et
+-- exercise_curriculum_points en CASCADE, student_beasts en SET NULL) : une garde refuse donc le
+-- rollback dès qu'une ligne, hors références d'automatismes, vise un des quatre points. Bloc
+-- éprouvé par le test d'intégration, à jouer dans UNE transaction (`psql -1 -v ON_ERROR_STOP=1 -f`,
+-- ou l'éditeur SQL en un seul envoi) :
 -- ROLLBACK:BEGIN
 -- set local lock_timeout = '5s';
+-- do $garde_rollback$
+-- declare v_ids uuid[];
+-- begin
+-- 	select array_agg(id) into v_ids from public.curriculum_points
+-- 	 where code in ('2-497', '2-498', '2-499', '2-500');
+-- 	if exists (select 1 from public.question_template_points where point_id = any(v_ids))
+-- 	   or exists (select 1 from public.student_point_state where point_id = any(v_ids))
+-- 	   or exists (select 1 from public.journal_entry_points where point_id = any(v_ids))
+-- 	   or exists (select 1 from public.exercise_curriculum_points where point_id = any(v_ids))
+-- 	   or exists (select 1 from public.srs_anti_fraud_flags where capacity_point_id = any(v_ids))
+-- 	   or exists (select 1 from public.student_beasts where point_id = any(v_ids)) then
+-- 		raise exception 'rollback refuse : un contenu ou un suivi vise un des points 2-497 a 2-500';
+-- 	end if;
+-- end $garde_rollback$;
 -- delete from public.curriculum_point_automatismes a
 --  using public.curriculum_points p
 --  where p.id = a.point_id and p.code in ('2-497', '2-498', '2-499', '2-500');
@@ -103,15 +120,16 @@ end $points$;
 
 -- ---- 3. Références d'automatismes ---------------------------------------------------
 insert into public.curriculum_point_automatismes (point_id, grade)
-select p.id, '2'
-  from public.curriculum_points p
+select p.id, g.grade
+  from public.curriculum_points p,
+       (values ('2'), ('1_SPE'), ('1_GEN'), ('1_TECHNO')) as g(grade)
  where p.code in ('2-497', '2-498', '2-499', '2-500');
 
 do $check$
 begin
 	if (select count(*) from public.curriculum_point_automatismes a
 	      join public.curriculum_points p on p.id = a.point_id
-	     where p.code in ('2-497', '2-498', '2-499', '2-500')) <> 4 then
+	     where p.code in ('2-497', '2-498', '2-499', '2-500')) <> 16 then
 		raise exception 'references d''automatismes incompletes pour 2-497 a 2-500';
 	end if;
 end $check$;
