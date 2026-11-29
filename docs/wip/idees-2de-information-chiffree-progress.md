@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, PR des migrations ouverte._
+_Mis à jour le 2026-11-29, après #3375._
 
 - **État** : brouillon F1 créé en prod par David (`60fbf773`, id commité). Migrations générées : rangement (`20261129141250`, F1 niveau 13 libre, point 2-367) et contenu (`20261129141329`, +5 variations, option `reducedFractions: strict` sur 11f91d46). Intégration verte (683), rouge sans elles (9 échecs).
-- **Prochaine action** : PR mergée → `migration list --linked` (aucune autre en attente) → `db:migrate` depuis `main` → relecture dans `/dev/modeles` (`?noeud=` pour F1, série de relecture pour les 3 publiés).
-- **En attente de David** : rien.
+- **Prochaine action** : #3375 mergée ; `db:migrate` BLOQUÉ : `20261129104855_idees_2de_probabilites_points_automatismes` (autre chantier) est aussi en attente. Quand elle est jouée (ou sur go de David), `migration list --linked` puis `db:migrate` depuis `main` → relecture dans `/dev/modeles` (`?noeud=` pour F1, série de relecture pour les 3 publiés).
+- **En attente de David** : décider pour la migration en attente de `idees-2de-probabilites` (la laisser jouer par sa session, ou go pour tout pousser).
 - **Pièges en cours** : `e` et `i` réservés (variables `h`, `ix`, `jx`). « ⚠️ options » de 11f91d46 attendu (les réponses de v1/v2 sont des pourcentages décimaux, la fraction réduite ne les touche pas).
-- **Worktree / branche** : `ubumaths-wt-idees-2de-information-chiffree` · `feat/idees-2de-information-chiffree-migrations`.
+- **Worktree / branche** : aucun (retiré au merge de #3375).
 
 ## Historique
 
