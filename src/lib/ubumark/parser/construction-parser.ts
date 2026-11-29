@@ -78,6 +78,7 @@ import {
 	readLengthText,
 	type DiagonalRectangleCheck,
 	type RegionCheck,
+	type PaveCheck,
 	type CircleCheck,
 	type CenteredCircle,
 	type RuledPolygonCheck,
@@ -161,7 +162,8 @@ type NamedKind =
 	| 'colorier'
 	| 'codes'
 	| 'demidroite_par'
-	| 'point_sur';
+	| 'point_sur'
+	| 'pave';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -1145,6 +1147,44 @@ function codesError(check: CodesCheck, spec: ConstructionSpec): string | null {
 	return null;
 }
 
+const PAVE_EXAMPLE = 'pave A ; B ; C ; D ; E';
+
+/**
+ * `pave A ; B ; C ; D ; E` ou `pave A ; B ; C ; D ; E ; F ; G ; H` (outil n° 102) : la
+ * face de devant, le bout de la fuyante, puis les noms des sommets du fond
+ */
+function readPave(rest: string, line: number): PaveCheck {
+	const points = splitPoints(rest);
+	if (
+		(points.length !== 5 && points.length !== 8) ||
+		!points.every((name) => POINT_NAME_REGEX.test(name))
+	) {
+		throw new LineError(
+			`pave attend cinq sommets (la face de devant ABCD, puis le bout de la fuyante [AE]) : « ${PAVE_EXAMPLE} », ou huit pour nommer ceux du fond : « ${PAVE_EXAMPLE} ; F ; G ; H »`
+		);
+	}
+	if (new Set(points).size !== points.length)
+		throw new LineError('pave attend des sommets différents');
+	const [a, b, c, d, e, f, g, h] = points;
+	return {
+		kind: 'pave',
+		points: [a, b, c, d, e],
+		...(f !== undefined && { back: [f, g, h] as [string, string, string] }),
+		line
+	};
+}
+
+/** Outil n° 102 : seul dans la figure, sur quadrillage, au segment seul */
+function paveError(spec: ConstructionSpec, grid: boolean): string | null {
+	if (spec.checks.length > 1) {
+		return 'pave : une perspective à compléter ne se mêle pas à d’autres vérifications';
+	}
+	if (!grid) return 'pave : la perspective se complète sur quadrillage (ajouter « grille: 1 »)';
+	const other = spec.tools.find((t) => t !== 'segment');
+	if (other) return `pave : outil ${other} hors de la palette (segment)`;
+	return null;
+}
+
 function readCheck(value: string, line: number): ConstructionCheck {
 	if (ARC_START_REGEX.test(value.trim())) return readArc(value, line);
 	const [rawWord = '', ...rest] = value.split(/\s+/);
@@ -1156,6 +1196,7 @@ function readCheck(value: string, line: number): ConstructionCheck {
 	if (word === 'angle') return readAngle(rest.join(' '), line);
 	if (word === 'mesure') return readMeasure(rest.join(' '), line);
 	if (word === 'colorier') return readRegion(rest.join(' '), line);
+	if (word === 'pave' || word === 'pavé') return readPave(rest.join(' '), line);
 	if (word === 'segment') {
 		const text = rest.join(' ');
 		return text.trim().startsWith('[')
@@ -1394,6 +1435,7 @@ function coherenceError(
 		return `l’outil ${codesTool} ne sert qu’à poser des codes ou des noms (« verifier: ${CODES_EXAMPLE} ») ; le retirer de outils:`;
 	}
 	if (check.kind === 'colorier') return regionError(check, spec, grid);
+	if (check.kind === 'pave') return paveError(spec, grid);
 	// Outil n° 97 : une mesure après un triangle a ses propres règles
 	if (isFigureMeasureCheck(check)) {
 		const message = measureAfterTriangleError(check, spec, grid);

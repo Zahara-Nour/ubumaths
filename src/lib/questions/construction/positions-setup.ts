@@ -91,16 +91,19 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 	};
 	const label = (id: string) => scene.figure.getElementById(id)?.label || null;
 	const segments: FigureSegment[] = [];
-	const addSegment = (owner: string, from: string, to: string) => {
+	const addSegment = (owner: string, from: string, to: string, dashed: boolean) => {
 		const a = position(from);
 		const b = position(to);
-		if (a && b) segments.push({ a, b, ends: [label(from), label(to)], owner });
+		if (a && b)
+			segments.push({ a, b, ends: [label(from), label(to)], owner, ...(dashed && { dashed }) });
 	};
 	for (const element of scene.elements) {
-		if (element.type === 'segment') addSegment(element.id, element.startId, element.endId);
+		// Outil n° 102 : un trait en tirets (arête cachée d'une perspective)
+		const dashed = element.style?.dash === 'dashed' || element.style?.dash === 'dotted';
+		if (element.type === 'segment') addSegment(element.id, element.startId, element.endId, dashed);
 		if (element.type === 'polygon') {
 			const ids = element.dependsOn;
-			ids.forEach((id, i) => addSegment(element.id, id, ids[(i + 1) % ids.length]));
+			ids.forEach((id, i) => addSegment(element.id, id, ids[(i + 1) % ids.length], dashed));
 		}
 	}
 	const traits: Trait[] = segments.map(({ a, b }) => ({ kind: 'segment', a, b }));

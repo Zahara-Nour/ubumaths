@@ -1535,9 +1535,11 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 															? `segment(${check.point}${check.end};${check.sides.map((s) => s.join('')).join('+')})`
 															: check.kind === 'codes'
 																? codesText(check)
-																: check.kind === 'demidroite_par'
-																	? `demidroite(${check.points[0]};${check.points[1]})`
-																	: `droite(${check.points[0]};${check.points[1]})`
+																: check.kind === 'pave'
+																	? `pave(${[...check.points, ...(check.back ?? [])].join(';')})`
+																	: check.kind === 'demidroite_par'
+																		? `demidroite(${check.points[0]};${check.points[1]})`
+																		: `droite(${check.points[0]};${check.points[1]})`
 							)
 							.join('|'),
 						type: 'graphical',

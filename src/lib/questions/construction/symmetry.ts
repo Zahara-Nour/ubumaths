@@ -57,6 +57,8 @@ export interface FigureSegment extends Segment {
 	ends: [string | null, string | null];
 	/** Identifiant de l'objet qui le trace (segment ou polygone) */
 	owner: string;
+	/** Tracé en tirets ou en pointillés (outil n° 102) */
+	dashed?: true;
 }
 
 /** Droite, segment ou demi-droite NOMMÉ de la figure (un axe possible) */

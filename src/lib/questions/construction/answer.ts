@@ -3,7 +3,8 @@
  * ====================================================
  *
  * Ce que l'élève a tracé, écrit en coordonnées : `droite(x1;y1;x2;y2)` ou
- * `segment(x1;y1;x2;y2)` (par ses deux bouts), `point(x;y)` (outil point,
+ * `segment(x1;y1;x2;y2)` (par ses deux bouts ; `segment(x1;y1;x2;y2;tirets)` en tirets, outil
+ * n° 102), `point(x;y)` (outil point,
  * chantier `controles-figure` lot 2a), `cercle(cx;cy;x;y)` (compas : le centre
  * et un point du cercle, lot 2b), `report(cx;cy;ax;ay;bx;by)` (report de
  * longueur : le centre, puis les deux points de l'écartement, lot 4),
@@ -39,7 +40,7 @@ const SAME_POINT_EPSILON = 1e-9;
 
 const NUMBER = String.raw`-?\d+(?:\.\d+)?(?:e[+-]?\d+)?`;
 const LINE_REGEX = new RegExp(
-	`^(droite|segment)\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`
+	`^(droite|segment)\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*(;\\s*tirets\\s*)?\\)$`
 );
 const RAY_REGEX = new RegExp(
 	`^demidroite\\(\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*;\\s*(${NUMBER})\\s*\\)$`
@@ -81,9 +82,12 @@ const drawnLineSchema = z
 		x1: coordinate,
 		y1: coordinate,
 		x2: coordinate,
-		y2: coordinate
+		y2: coordinate,
+		/** Segment en tirets (outil n° 102 : arête cachée d'une perspective), `;tirets` */
+		dashed: z.literal(true).optional()
 	})
-	.refine((l) => Math.hypot(l.x2 - l.x1, l.y2 - l.y1) > SAME_POINT_EPSILON);
+	.refine((l) => Math.hypot(l.x2 - l.x1, l.y2 - l.y1) > SAME_POINT_EPSILON)
+	.refine((l) => !l.dashed || l.kind === 'segment');
 
 /** Droite (par deux de ses points) ou segment (par ses deux bouts) tracé par l'élève */
 export type DrawnLine = z.infer<typeof drawnLineSchema>;
@@ -333,7 +337,8 @@ function parseObject(part: string): DrawnObject | null {
 		x1: Number(match[2]),
 		y1: Number(match[3]),
 		x2: Number(match[4]),
-		y2: Number(match[5])
+		y2: Number(match[5]),
+		...(match[6] !== undefined && { dashed: true })
 	});
 	return parsed.success ? parsed.data : null;
 }
@@ -358,6 +363,7 @@ export function parseConstructionAnswer(answer: string): DrawnObject[] | null {
 export function serializeConstructionAnswer(objects: readonly DrawnObject[]): string {
 	return objects
 		.map((o) => {
+			if (isDrawnLine(o) && o.dashed) return `segment(${o.x1};${o.y1};${o.x2};${o.y2};tirets)`;
 			if (isDrawnLine(o) || isDrawnRay(o)) return `${o.kind}(${o.x1};${o.y1};${o.x2};${o.y2})`;
 			if (isDrawnCircle(o)) return `cercle(${o.cx};${o.cy};${o.x};${o.y})`;
 			if (isDrawnReport(o)) return `report(${o.cx};${o.cy};${o.ax};${o.ay};${o.bx};${o.by})`;

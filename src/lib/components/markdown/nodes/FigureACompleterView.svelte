@@ -111,6 +111,7 @@
 	} from '#lib/questions/construction/positions.ts';
 	import type { ExpectedPoints, PointSolution } from '#lib/questions/construction/point.ts';
 	import { compositeSteps, type CompositeStep } from '#lib/questions/construction/composite.ts';
+	import { paveBackLabels } from '#lib/questions/construction/pave.ts';
 	import type { FigureShapes } from '#lib/questions/construction/symmetry.ts';
 	import {
 		SNAP_RADIUS_PX,
@@ -204,6 +205,8 @@
 	} | null>(null);
 	/** Outil choisi dans la palette, lié au bloc comme `pending` */
 	let chosen = $state.raw<{ node: FigureNode; tool: ConstructionTool } | null>(null);
+	/** Outil n° 102 : le segment en tirets (arête cachée), lié au bloc comme `chosen` */
+	let dashedChoice = $state.raw<{ node: FigureNode; dashed: boolean } | null>(null);
 	/** « Touche d'abord une droite. » (équerre), lié au bloc */
 	let hint = $state.raw<{ node: FigureNode; text: string } | null>(null);
 
@@ -289,6 +292,9 @@
 	let checks = $derived(node.construction?.checks ?? []);
 	/** Question d'arcs (outil n° 84) : le Compas trace des arcs */
 	let arcCheck = $derived(checks.some((c) => c.kind === 'arc'));
+	/** Pavé en perspective (outil n° 102) : le segment se trace en trait plein ou en tirets */
+	let paveCheck = $derived(checks.some((c) => c.kind === 'pave'));
+	let dashedStroke = $derived(paveCheck && dashedChoice?.node === node && dashedChoice.dashed);
 	let tools = $derived<ConstructionTool[]>(node.construction?.tools ?? ['droite']);
 	/** Palette au compas sans segment : le cercle de rayon donné en cm (PR 3) */
 	/**
@@ -451,6 +457,16 @@
 			}
 		];
 	}
+	/** Outil n° 102 : les noms des sommets du fond (F, G, H), écrits à la correction */
+	let paveLabels = $derived.by(() => {
+		const check = checks.find((c) => c.kind === 'pave');
+		if (!corrected || !check) return [];
+		try {
+			return paveBackLabels(check, constructionPositions(node.source));
+		} catch {
+			return [];
+		}
+	});
 	/** Points à placer, montrés à la correction (calculés à part : jamais aimantés) */
 	let pointSolutions = $derived.by((): PointSolution[] => {
 		if (!corrected || !checks.some((c) => c.kind === 'point' || c.kind === 'point_sur')) return [];
@@ -577,7 +593,13 @@
 
 	function tapAt(position: Position) {
 		if (!drawable) return;
-		apply(addTap(drawing, position, tool, { protractorRadius, arcs: arcCheck }));
+		apply(
+			addTap(drawing, position, tool, {
+				protractorRadius,
+				arcs: arcCheck,
+				dashed: dashedStroke
+			})
+		);
 	}
 
 	/** ‹ › et flèches : décaler le repère du rapporteur */
@@ -788,6 +810,11 @@
 			y2: c.y + m.y * (r + 5)
 		};
 		return { d: arc.d, tick };
+	}
+
+	/** Outil n° 102 : trait plein ou tirets pour les prochains segments */
+	function selectStroke(dashed: boolean) {
+		dashedChoice = { node, dashed };
 	}
 
 	function selectTool(next: ConstructionTool) {
@@ -1383,6 +1410,7 @@
 					class="droite-eleve"
 					class:droite-juste={answer?.isCorrect === true}
 					class:droite-travail={workDone}
+					class:trait-tirets={line.kind === 'segment' && line.dashed}
 					x1={s.x1}
 					y1={s.y1}
 					x2={s.x2}
@@ -1573,6 +1601,8 @@
 									? 'bonne-demi-droite'
 									: 'bonne-droite'}
 							class="bonne-droite"
+							class:arete-vue={paveCheck && !(line.kind === 'segment' && line.dashed)}
+							class:arete-cachee={paveCheck && line.kind === 'segment' && line.dashed}
 							x1={s.x1}
 							y1={s.y1}
 							x2={s.x2}
@@ -1860,6 +1890,12 @@
 				{/if}
 			{/if}
 		{/each}
+		{#each paveLabels as label (label.name)}
+			{@const p = transformer.mathToSvg(label.at.x, label.at.y)}
+			<g data-testid="nom-sommet-pave" class="bon-point">
+				<text x={p.x + 7} y={p.y - 7}>{label.name.replaceAll("'", '’')}</text>
+			</g>
+		{/each}
 		{#each pointSolutions as solution (solution.name)}
 			{@const p = transformer.mathToSvg(solution.at.x, solution.at.y)}
 			{@const c = codage(solution, scene, width, height)}
@@ -2079,6 +2115,28 @@
 					</Button>
 				</div>
 			{/if}
+			{#if paveCheck}
+				<div class="palette" role="group" aria-label="Trait">
+					<Button
+						variant={dashedStroke ? 'outline' : 'default'}
+						size="sm"
+						aria-pressed={!dashedStroke}
+						data-testid="trait-plein"
+						onclick={() => selectStroke(false)}
+					>
+						Trait plein
+					</Button>
+					<Button
+						variant={dashedStroke ? 'default' : 'outline'}
+						size="sm"
+						aria-pressed={dashedStroke}
+						data-testid="trait-tirets"
+						onclick={() => selectStroke(true)}
+					>
+						Tirets
+					</Button>
+				</div>
+			{/if}
 			<Button variant="outline" size="sm" onclick={erase} disabled={!canErase(drawing)}>
 				Effacer
 			</Button>
@@ -2231,6 +2289,21 @@
 		stroke-width: 2.5;
 		stroke-dasharray: 8 5;
 		pointer-events: none;
+	}
+
+	/* Outil n° 102 : un segment en tirets (arête cachée d'une perspective) */
+	.trait-tirets {
+		stroke-dasharray: 6 5;
+		stroke-linecap: butt;
+	}
+
+	/* … et la correction du pavé : les arêtes qui se voient en trait plein, les cachées en tirets */
+	.bonne-droite.arete-vue {
+		stroke-dasharray: none;
+	}
+
+	.bonne-droite.arete-cachee {
+		stroke-dasharray: 6 5;
 	}
 
 	.point-eleve line {

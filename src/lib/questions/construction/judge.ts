@@ -57,6 +57,7 @@ import { ArcAuthorError, assertArcs, isArcCheck, judgeArcs } from './arc';
 import { RegionAuthorError, assertRegion, judgeRegion } from './region';
 import { CodesAuthorError, assertCodes, isCodesCheck, judgeCodes } from './codes';
 import { PolygonAuthorError, givenVertices, judgePolygon } from './polygon';
+import { PaveAuthorError, assertPave, judgePave } from './pave';
 import { RuledPolygonAuthorError, assertRuledPolygon, judgeRuledPolygon } from './ruled-polygon';
 import {
 	DiagonalRectangleAuthorError,
@@ -209,6 +210,7 @@ function isPolygonCheck(check: ConstructionCheck): check is PolygonCheck {
 export function asAuthorError(error: unknown): unknown {
 	if (
 		error instanceof PolygonAuthorError ||
+		error instanceof PaveAuthorError ||
 		error instanceof RuledPolygonAuthorError ||
 		error instanceof DiagonalRectangleAuthorError ||
 		error instanceof SymmetryAuthorError ||
@@ -286,6 +288,16 @@ export function assertConstructionChecks(
 		} catch (error) {
 			throw asAuthorError(error);
 		}
+	}
+	// Pavé en perspective (outil n° 102) : seul dans la figure (garanti par le parseur)
+	const paveCheck = checks.find((c) => c.kind === 'pave');
+	if (paveCheck) {
+		try {
+			assertPave(paveCheck, points, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+		return;
 	}
 	// Région à colorier (outil n° 82) : seule dans la figure (garanti par le parseur)
 	const regionCheck = checks.find((c) => c.kind === 'colorier');
@@ -661,6 +673,17 @@ export function judgeConstruction(
 	const lines = objects.filter(isDrawnLine);
 	if (lines.length !== objects.length) return { status: 'incorrect' };
 
+	// Pavé en perspective (outil n° 102) : seul dans la figure (garanti par le parseur) ;
+	// sommets écrits sur la figure → les messages les nomment
+	const pave = allChecks.find((c) => c.kind === 'pave');
+	if (pave) {
+		const named = !shapes || pave.points.every((name) => shapes.visiblePoints.has(name));
+		try {
+			return judgePave(pave, points, lines, named);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	const polygon = allChecks.find(isPolygonCheck);
 	if (polygon) {
 		try {
