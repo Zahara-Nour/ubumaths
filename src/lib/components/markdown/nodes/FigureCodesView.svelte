@@ -12,7 +12,8 @@
 	- outil Codes : toucher un côté pose un trait ; le toucher encore : deux, trois, puis
 	  rien. Toucher un coin, à l'intérieur du polygone, fait tourner son code : petit carré de
 	  l'angle droit, un, deux, trois petits arcs (angles de même mesure, outil n° 91), puis
-	  rien ;
+	  rien. Un sommet de plus de deux côtés (pied d'une hauteur, outil n° 92) a une cible par
+	  coin ;
 	- clavier : sommets, côtés et coins sont des boutons (Tab, puis Entrée ou Espace) ;
 	- « Effacer » retire le dernier code ou le dernier nom posé ;
 	- correction (`showSolution`, ou réponse fausse) : les noms et les codes attendus seuls,
@@ -33,12 +34,15 @@
 	import { constructionShapes } from '#lib/questions/construction/positions.ts';
 	import type { FigureShapes } from '#lib/questions/construction/symmetry.ts';
 	import {
+		codesCorners,
 		codesSides,
 		codesSolution,
 		codesVertices,
-		cornerSidesOf,
+		cornerPlacement,
 		parseCodesAnswer,
+		placedCorner,
 		serializeCodesAnswer,
+		type CodesCorner,
 		type CodesSide,
 		type CodesVertex,
 		type PlacedCode,
@@ -78,8 +82,11 @@
 	/** Rayon du premier petit arc d'un coin, écart entre deux arcs (px) */
 	const ARC_RADIUS = 14;
 	const ARC_GAP = 3;
-	/** Distance du bouton d'un coin à son sommet, vers l'intérieur (px) */
+	/** Distance du bouton d'un coin à son sommet, vers l'intérieur (px) ; plus loin dans un coin étroit */
 	const CORNER_OFFSET = 28;
+	const CORNER_OFFSET_MAX = 60;
+	/** Rayon du bouton d'un coin (px) */
+	const CORNER_RADIUS = 12;
 	const TOOL_LABELS: Record<CodesTool, string> = { noms: 'Noms', codes: 'Codes' };
 
 	/** Outil et lettre choisis, liés au bloc (la vue peut passer d'une question à l'autre) */
@@ -126,7 +133,8 @@
 		};
 		// Ordre de lecture à l'écran (haut en bas, gauche à droite) : jamais celui des noms
 		const reading = [...vertices].sort((u, v) => v.at.y - u.at.y || u.at.x - v.at.x);
-		return { sides, vertices, center, reading };
+		const corners = codesCorners(sides);
+		return { sides, vertices, center, reading, corners };
 	}
 
 	const same = (p: Position, q: Position) => Math.hypot(p.x - q.x, p.y - q.y) < 1e-9;
@@ -144,13 +152,22 @@
 		return found?.count ?? 0;
 	}
 
-	function rightAt(vertex: CodesVertex, from: readonly PlacedCode[]): boolean {
-		return from.some((p) => p.kind === 'droit' && same(p, vertex.at));
+	/** Le code posé dans ce coin (carré ou arcs) ; undefined sinon */
+	function codeAt(corner: CodesCorner, from: readonly PlacedCode[]): PlacedCode | undefined {
+		return from.find(
+			(p) =>
+				(p.kind === 'droit' || p.kind === 'arc') &&
+				placedCorner(geometry.corners, p)?.key === corner.key
+		);
+	}
+
+	function rightAt(corner: CodesCorner, from: readonly PlacedCode[]): boolean {
+		return codeAt(corner, from)?.kind === 'droit';
 	}
 
 	/** Nombre de petits arcs d'un coin (0 sans arc) */
-	function arcsAt(vertex: CodesVertex, from: readonly PlacedCode[]): number {
-		const found = from.find((p) => p.kind === 'arc' && same(p, vertex.at));
+	function arcsAt(corner: CodesCorner, from: readonly PlacedCode[]): number {
+		const found = codeAt(corner, from);
 		return found?.kind === 'arc' ? found.count : 0;
 	}
 
@@ -203,18 +220,17 @@
 	}
 
 	/** Un coin tourne : rien → carré → 1 arc → 2 arcs → 3 arcs → rien (phase 0 du n° 91, Q1) */
-	function tapCorner(vertex: CodesVertex) {
+	function tapCorner(corner: CodesCorner) {
 		if (!interactive) return;
-		const kept = placed.filter(
-			(p) => !((p.kind === 'droit' || p.kind === 'arc') && same(p, vertex.at))
-		);
-		const { x, y } = vertex.at;
-		const arcs = arcsAt(vertex, placed);
-		if (rightAt(vertex, placed)) commit([...kept, { kind: 'arc', x, y, count: 1 }]);
+		const own = codeAt(corner, placed);
+		const kept = placed.filter((p) => p !== own);
+		const at = cornerPlacement(corner);
+		const arcs = arcsAt(corner, placed);
+		if (rightAt(corner, placed)) commit([...kept, { kind: 'arc', ...at, count: 1 }]);
 		else if (arcs === 1 || arcs === 2) {
-			commit([...kept, { kind: 'arc', x, y, count: (arcs + 1) as 2 | 3 }]);
+			commit([...kept, { kind: 'arc', ...at, count: (arcs + 1) as 2 | 3 }]);
 		} else if (arcs === 3) commit(kept);
-		else commit([...kept, { kind: 'droit', x, y }]);
+		else commit([...kept, { kind: 'droit', ...at }]);
 	}
 
 	function erase() {
@@ -252,38 +268,33 @@
 		});
 	}
 
-	/** Le petit carré d'un coin, en SVG ; null sans coin */
+	/** Le sommet d'un coin et la direction de ses deux côtés, en SVG ; null si un côté est nul */
+	function cornerFrame(corner: CodesCorner, toSvg: (x: number, y: number) => Position) {
+		const o = toSvg(corner.at.x, corner.at.y);
+		const [u, v] = corner.rays.map((ray) => unit(o, toSvg(ray.to.x, ray.to.y)));
+		return u && v ? { o, u, v } : null;
+	}
+
+	/** Le petit carré d'un coin, en SVG */
 	function cornerSquare(
-		vertex: CodesVertex,
-		sides: readonly CodesSide[],
+		corner: CodesCorner,
 		toSvg: (x: number, y: number) => Position
 	): string | null {
-		const corner = cornerSidesOf(vertex.name, sides);
-		if (!corner) return null;
-		const o = toSvg(vertex.at.x, vertex.at.y);
-		const [u, v] = corner.map((side) => {
-			const end = side.ends[0] === vertex.name ? side.b : side.a;
-			return unit(o, toSvg(end.x, end.y));
-		});
-		if (!u || !v) return null;
+		const frame = cornerFrame(corner, toSvg);
+		if (!frame) return null;
+		const { o, u, v } = frame;
 		return `M ${o.x + u.x * MARK} ${o.y + u.y * MARK} L ${o.x + (u.x + v.x) * MARK} ${o.y + (u.y + v.y) * MARK} L ${o.x + v.x * MARK} ${o.y + v.y * MARK}`;
 	}
 
 	/** Les petits arcs d'un coin, en SVG (du premier côté au second, par l'intérieur) */
 	function cornerArcs(
-		vertex: CodesVertex,
+		corner: CodesCorner,
 		count: number,
-		sides: readonly CodesSide[],
 		toSvg: (x: number, y: number) => Position
 	): string[] {
-		const corner = cornerSidesOf(vertex.name, sides);
-		if (!corner || count === 0) return [];
-		const o = toSvg(vertex.at.x, vertex.at.y);
-		const [u, v] = corner.map((side) => {
-			const end = side.ends[0] === vertex.name ? side.b : side.a;
-			return unit(o, toSvg(end.x, end.y));
-		});
-		if (!u || !v) return [];
+		const frame = cornerFrame(corner, toSvg);
+		if (!frame || count === 0) return [];
+		const { o, u, v } = frame;
 		const sweep = u.x * v.y - u.y * v.x > 0 ? 1 : 0;
 		return Array.from({ length: count }, (_, k) => {
 			const r = ARC_RADIUS + k * ARC_GAP;
@@ -292,28 +303,39 @@
 	}
 
 	/** Le code d'un coin, dit à voix haute */
-	function cornerLabel(vertex: CodesVertex): string {
-		if (rightAt(vertex, placed)) return ', codé droit';
-		const arcs = arcsAt(vertex, placed);
+	function cornerLabel(corner: CodesCorner): string {
+		if (rightAt(corner, placed)) return ', codé droit';
+		const arcs = arcsAt(corner, placed);
 		return arcs > 0 ? `, codé de ${arcs} arc${arcs > 1 ? 's' : ''}` : '';
 	}
 
-	/** Où toucher un coin : sur la bissectrice, vers l'intérieur */
+	/** Le nom d'un coin, dit à voix haute : son sommet, et son rang s'il en a plusieurs */
+	function cornerName(corner: CodesCorner): string {
+		const index = geometry.reading.findIndex((v) => v.name === corner.vertex) + 1;
+		if (corner.alone) return `Angle au sommet ${index}`;
+		const own = geometry.corners.filter((c) => c.vertex === corner.vertex);
+		return `Angle ${own.indexOf(corner) + 1} sur ${own.length} au sommet ${index}`;
+	}
+
+	/**
+	 * Où toucher un coin : sur la bissectrice, vers l'intérieur ; dans un coin étroit, assez loin
+	 * pour que le bouton ne déborde pas sur le coin voisin
+	 */
 	function cornerSpot(
-		vertex: CodesVertex,
-		sides: readonly CodesSide[],
+		corner: CodesCorner,
 		toSvg: (x: number, y: number) => Position
 	): Position | null {
-		const corner = cornerSidesOf(vertex.name, sides);
-		if (!corner) return null;
-		const o = toSvg(vertex.at.x, vertex.at.y);
-		const [u, v] = corner.map((side) => {
-			const end = side.ends[0] === vertex.name ? side.b : side.a;
-			return unit(o, toSvg(end.x, end.y));
-		});
-		if (!u || !v) return null;
+		const frame = cornerFrame(corner, toSvg);
+		if (!frame) return null;
+		const { o, u, v } = frame;
 		const w = unit({ x: 0, y: 0 }, { x: u.x + v.x, y: u.y + v.y });
-		return w ? { x: o.x + w.x * CORNER_OFFSET, y: o.y + w.y * CORNER_OFFSET } : null;
+		if (!w) return null;
+		const half = Math.acos(Math.max(-1, Math.min(1, u.x * w.x + u.y * w.y)));
+		const offset = Math.min(
+			CORNER_OFFSET_MAX,
+			Math.max(CORNER_OFFSET, CORNER_RADIUS / Math.max(Math.sin(half), 1e-3))
+		);
+		return { x: o.x + w.x * offset, y: o.y + w.y * offset };
 	}
 
 	/** Où écrire le nom d'un sommet : à l'opposé du centre de la figure */
@@ -355,9 +377,9 @@
 					/>
 				{/each}
 			{/each}
-			{#each geometry.vertices as vertex (vertex.name)}
-				{#if rightAt(vertex, placed)}
-					{@const d = cornerSquare(vertex, geometry.sides, toSvg)}
+			{#each geometry.corners as corner (corner.key)}
+				{#if rightAt(corner, placed)}
+					{@const d = cornerSquare(corner, toSvg)}
 					{#if d}
 						<path
 							data-testid="angle-droit-eleve"
@@ -367,7 +389,7 @@
 						/>
 					{/if}
 				{/if}
-				{#each cornerArcs(vertex, arcsAt(vertex, placed), geometry.sides, toSvg) as d, j (j)}
+				{#each cornerArcs(corner, arcsAt(corner, placed), toSvg) as d, j (j)}
 					<path
 						data-testid="arc-eleve"
 						class="code-eleve"
@@ -404,12 +426,12 @@
 						<line {...t} />
 					{/each}
 				{/each}
-				{#each geometry.vertices as vertex (vertex.name)}
-					{#if rightAt(vertex, solution)}
-						{@const d = cornerSquare(vertex, geometry.sides, toSvg)}
+				{#each geometry.corners as corner (corner.key)}
+					{#if rightAt(corner, solution)}
+						{@const d = cornerSquare(corner, toSvg)}
 						{#if d}<path {d} />{/if}
 					{/if}
-					{#each cornerArcs(vertex, arcsAt(vertex, solution), geometry.sides, toSvg) as d, j (j)}
+					{#each cornerArcs(corner, arcsAt(corner, solution), toSvg) as d, j (j)}
 						<path {d} />
 					{/each}
 				{/each}
@@ -440,23 +462,25 @@
 						onkeydown={(event) => onKey(event, () => tapSide(side))}
 					/>
 				{/each}
-				{#each geometry.reading as vertex, i (vertex.name)}
-					{@const spot = cornerSpot(vertex, geometry.sides, toSvg)}
-					{#if spot}
-						<circle
-							data-testid="coin"
-							class="cible-coin"
-							cx={spot.x}
-							cy={spot.y}
-							r="12"
-							role="button"
-							tabindex="0"
-							aria-label="Angle au sommet {i + 1}{cornerLabel(vertex)}"
-							aria-pressed={rightAt(vertex, placed) || arcsAt(vertex, placed) > 0}
-							onclick={() => tapCorner(vertex)}
-							onkeydown={(event) => onKey(event, () => tapCorner(vertex))}
-						/>
-					{/if}
+				{#each geometry.reading as vertex (vertex.name)}
+					{#each geometry.corners.filter((c) => c.vertex === vertex.name) as corner (corner.key)}
+						{@const spot = cornerSpot(corner, toSvg)}
+						{#if spot}
+							<circle
+								data-testid="coin"
+								class="cible-coin"
+								cx={spot.x}
+								cy={spot.y}
+								r={CORNER_RADIUS}
+								role="button"
+								tabindex="0"
+								aria-label="{cornerName(corner)}{cornerLabel(corner)}"
+								aria-pressed={rightAt(corner, placed) || arcsAt(corner, placed) > 0}
+								onclick={() => tapCorner(corner)}
+								onkeydown={(event) => onKey(event, () => tapCorner(corner))}
+							/>
+						{/if}
+					{/each}
 				{/each}
 			{:else}
 				{#each geometry.reading as vertex, i (vertex.name)}

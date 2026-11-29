@@ -10,9 +10,8 @@ status: outil 91 livré (#3407), outil 92 à faire
 
 _Mis à jour le 2026-11-29, après #3407._
 
-- **État** : outil 91 livré (#3407, mergée) ; phase 0 du 92 écrite (§ « Outil n° 92 — phase 0 »).
-  · **Prochaine action** : coder le 92 après la réponse de David. · **En attente de David** :
-  Q1 à Q3 de la phase 0 du 92. · **Pièges en cours** :
+- **État** : outil 91 livré (#3407, mergée) ; phase 0 du 92 validée (Q1 à Q3 comme
+  proposé). · **Prochaine action** : coder le 92. · **En attente de David** : rien. · **Pièges en cours** :
   un seul lot à la fois sur `codes.ts` ; un coin porte un seul code (carré OU arcs) ; coin rentrant
   mesuré sous 180° (limite connue). · **Worktree / branche** : retirés par `pr:merger` ; en recréer
   un (`../ubumaths-wt-outil-codes-angles`, `feat/outil-codes-angles-92`).
@@ -171,3 +170,6 @@ droit A` reste juste pour un sommet de deux côtés.
 - 2026-11-29 : worktree recréé (`feat/outil-codes-angles-92`). Code relu : `cornerSidesOf` (coin =
   sommet de deux côtés exactement), réponse `droit(x;y)` (un sommet, pas un coin). Phase 0 du 92
   écrite.
+- 2026-11-29 : David : « je te suis » (Q1 carré dans un autre coin droit au même pied, entre les
+  mêmes deux droites : accepté ; Q2 arcs à trois lettres dans la même PR ; Q3 grand angle coupé par
+  un côté : laissé).

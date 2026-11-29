@@ -678,7 +678,9 @@ export function arcText(points: readonly [string, string, string]): string {
  * seul un code faux fait perdre. `equal` : groupes de côtés de même longueur, chaque côté
  * par ses deux bouts ; `rightAngles` : les sommets des angles droits ; `equalAngles`
  * (outil n° 91, `angle B = angle C`) : groupes d'angles de même mesure, chaque angle par son
- * sommet (un coin de deux côtés), codés de petits arcs. Seul dans la figure.
+ * sommet (un coin de deux côtés), codés de petits arcs. Outil n° 92 : un angle d'un sommet de
+ * plusieurs coins (pied d'une hauteur) s'écrit par trois lettres, le sommet au milieu (`AHB`),
+ * dans `rightAngles` comme dans `equalAngles`. Seul dans la figure.
  */
 export interface CodesCheck {
 	kind: 'codes';
