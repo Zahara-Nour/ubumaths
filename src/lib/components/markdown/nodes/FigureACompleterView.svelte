@@ -751,7 +751,10 @@
 		compas: 'Compas',
 		report: 'Report',
 		rapporteur: 'Rapporteur',
-		regle: 'Règle graduée'
+		regle: 'Règle graduée',
+		// Outil n° 86 : jamais dans cette vue (`FigureCodesView`)
+		noms: 'Noms',
+		codes: 'Codes'
 	};
 
 	/**

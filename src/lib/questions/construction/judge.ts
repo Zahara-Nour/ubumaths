@@ -48,6 +48,7 @@ import {
 import { assertComposite, judgeComposite } from './composite';
 import { CircleAuthorError, assertCircles, isCircleCheck, judgeCircles } from './circle';
 import { ArcAuthorError, assertArcs, isArcCheck, judgeArcs } from './arc';
+import { CodesAuthorError, assertCodes, isCodesCheck, judgeCodes } from './codes';
 import { PolygonAuthorError, givenVertices, judgePolygon } from './polygon';
 import { RuledPolygonAuthorError, assertRuledPolygon, judgeRuledPolygon } from './ruled-polygon';
 import {
@@ -184,6 +185,7 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof LineAuthorError ||
 		error instanceof CircleAuthorError ||
 		error instanceof ArcAuthorError ||
+		error instanceof CodesAuthorError ||
 		error instanceof TriangleAuthorError ||
 		error instanceof AngleAuthorError ||
 		error instanceof MeasureAuthorError ||
@@ -240,6 +242,16 @@ export function assertConstructionChecks(
 			throw asAuthorError(error);
 		}
 	}
+	// Codes et noms à poser (outil n° 86) : seuls dans la figure (garanti par le parseur)
+	const codesCheck = checks.find(isCodesCheck);
+	if (codesCheck) {
+		try {
+			assertCodes(codesCheck, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+		return;
+	}
 	// Arcs de cercle (outil n° 84) : seuls dans la figure (garanti par le parseur)
 	const arcChecks = checks.filter(isArcCheck);
 	if (arcChecks.length > 0) {
@@ -254,7 +266,8 @@ export function assertConstructionChecks(
 			check.kind === 'point' ||
 			check.kind === 'droite' ||
 			check.kind === 'cercle' ||
-			check.kind === 'arc'
+			check.kind === 'arc' ||
+			check.kind === 'codes'
 		) {
 			continue;
 		}
@@ -370,6 +383,16 @@ export function judgeConstruction(
 	// Figure composée (outil n° 45) : un programme d'étapes, `composite.ts`
 	if (source !== undefined && isCompositeFigure(allChecks)) {
 		return judgeComposite(allChecks, source, shapes?.tools ?? [], answer);
+	}
+	// Codes et noms à poser (outil n° 86) : seuls dans la figure (garanti par le parseur) ;
+	// sa réponse n'est pas un tracé (`codes.ts`)
+	const codesCheck = allChecks.find(isCodesCheck);
+	if (codesCheck) {
+		try {
+			return judgeCodes(codesCheck, shapes, answer);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
 	}
 	// Angle à mesurer (lot 6) : seul dans la figure (garanti par le parseur) ; les repères ne
 	// sont pas notés, la mesure tapée l'est

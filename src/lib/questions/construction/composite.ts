@@ -62,7 +62,10 @@ const TOOL_OBJECTS: Record<ConstructionTool, readonly DrawnObject['kind'][]> = {
 	compas: ['cercle'],
 	report: ['report'],
 	rapporteur: ['repere'],
-	regle: ['regle']
+	regle: ['regle'],
+	// Outil n° 86 : rien de tracé (codes et noms posés, `codes.ts`)
+	noms: [],
+	codes: []
 };
 
 /** Une étape, avec la figure où elle se juge (points construits avant elle compris) */
