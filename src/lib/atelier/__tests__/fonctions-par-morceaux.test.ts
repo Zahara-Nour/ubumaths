@@ -300,7 +300,7 @@ describe('Q3 : les commandes d’étude sont refusées clairement', () => {
 	it.each([
 		// `.résoudre f(x) = 4` se résout depuis la PR 2 de morceaux-etude (`morceaux-resoudre.test.ts`) ;
 		// une inéquation, pas encore (PR 3)
-		['.résoudre f(x) < 4', 'résoudre'],
+		['.résoudre f(x) \\neq 4', 'résoudre'],
 		['.variations f', 'variations'],
 		['.dériver f', 'dériver'],
 		// `.tabuler f` se tabule depuis le chantier morceaux-etude (PR 1, `morceaux-tabuler.test.ts`)

@@ -108,7 +108,7 @@ describe('ensemble et morceau en un point', () => {
 // =============================================================================
 
 describe('le reste refuse toujours', () => {
-	it.each(['.dériver f(x)', '.variations f', '.résoudre f(x) < 4'])('%s', (line) => {
+	it.each(['.dériver f(x)', '.variations f', '.résoudre f(x) \\neq 4'])('%s', (line) => {
 		const s = session(['f', PIECEWISE]);
 
 		expect(outputOf(runInput(s, line))).toMatch(/^refus : f est définie par morceaux/);

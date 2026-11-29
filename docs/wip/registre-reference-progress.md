@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .intégrer mergée (#3394), hypothèses (H) — étude et phase 0 à valider
+status: .intégrer mergée (#3394), hypothèses (H) — phase 0 tranchée, corpus à valider
 ---
 
 ## Reprendre ici
@@ -12,8 +12,9 @@ _Mis à jour le 2026-11-29, après #3394._
   `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
   `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
 - **Prochaine action** : hypothèses (H) : étude et phase 0 écrites (§ Étape H — étude et phase 0),
-  Q-H1 à Q-H4 posées à David ; puis page à cocher du corpus, puis worktree depuis `origin/main`.
-- **En attente de David** : Q-H1 à Q-H4 (§ Étape H — étude et phase 0). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
+  Q-H1 à Q-H4 tranchées (§ Réponses de David, `.dériver` lit `avec` et dit la restriction effacée) ;
+  suite : page à cocher du corpus, puis worktree depuis `origin/main`.
+- **En attente de David** : validation des 18 lignes du corpus des hypothèses (fin du journal). Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
 à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
   `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
@@ -1272,3 +1273,76 @@ N2 oui (le registre prend l'écriture de l'Atelier). Garde R5 écrite d'abord,
   ou viser `x` dans ce chantier ?
 - **Q-H4** Le module partagé : `src/lib/mathAST/hypotheses/` (lecture + décision), le calcul sous
   condition à côté de `pedagogical-simplify/keep-domain.ts` ?
+
+### Réponses de David (2026-11-29)
+
+- **Q-H1 → registre** (« je valide tout sauf Q-H2 ») : la phrase « On peut simplifier davantage
+  pour x ≠ 0 : ajoute « avec x ≠ 0 » » vient du registre ; bouton et réglage restent à l'Atelier.
+- **Q-H3 → registre des écarts**, pas ce chantier : `.simplifier sqrt(x^2) avec x ≥ 0` → `|x|`,
+  avec `.dériver abs(x) avec x > 0` (refus) et `.dériver sqrt(x^2) avec x > 0` (`x/|x|`).
+- **Q-H4 → validé** : `src/lib/mathAST/hypotheses/` (lecture, décision) ; calcul sous condition à
+  côté de `pedagogical-simplify/keep-domain.ts`.
+- **Q-H2 → refusée telle que posée** (« pourquoi .dériver ne devrait pas accepter avec ? »).
+  Mesuré : `.dériver` simplifie sans rien dire (S3, « le domaine de f est acquis pour f′ ») :
+  `x/x` → 0, `(x^2-1)/(x+1)` → 1, `ln(x)-ln(x)` → 0, `e^(ln(x))` → 1 ; `sqrt(x)` → `1/(2√x)`,
+  `1/x` → `−1/x²`, `sqrt(x^2)` → `x/|x|` (la restriction se lit encore) ; `abs(x)` refusé.
+  **Tranché (choix A)** :
+  - `.dériver` lit `avec` / `dans` (mêmes refus de lecture). Pas d'extension à `.intégrer`,
+    `.taylor`, `.variations`, `.domaine` dans ce chantier (non mesurées ; non tranché par David,
+    seulement ma recommandation — à reposer si le sujet revient).
+  - La dérivée reste simplifiée ; quand la réponse a EFFACÉ une restriction de f, elle la dit, à
+    la forme du bouton : `.dériver (x^2-1)/(x+1)` → `1, pour x ≠ −1` ; `.dériver x/x` →
+    `0, pour x ≠ 0`. Avec l'hypothèse qui la garantit (`avec x ≠ -1`) → `1` seul.
+  - Inchangées : les dérivées dont l'écriture montre encore la restriction (`sqrt(x)`, `1/x`,
+    `x*ln(x)`) ; les 23 lignes `deriver-*` du corpus ne doivent pas bouger (à vérifier par test).
+  - À mesurer avant de coder : le coût de la comparaison de domaines (`domainChanges`) sur
+    `.dériver` ; le dire à David s'il est plus gros que prévu.
+
+### Mesure du choix A sur `.dériver` (sonde du 2026-11-29, supprimée)
+
+`domainChanges(f, f′)` sur 53 lignes (30 sondées + les 23 `deriver-*` du corpus), < 3 ms par ligne.
+
+- **La règle tient en un champ** : conditions non vides et `narrows: false` = restriction effacée,
+  à dire ; `narrows: true` = l'écriture de f′ la montre encore (`sqrt(x)` → `1/(2√x)`,
+  `sqrt(x^2)`, `sqrt(x^2-1)`), rien à dire.
+- **Les 23 `deriver-*` ne bougent pas** (seule `sqrt(x)` a une condition, `narrows: true`).
+- **Effacées, comme prévu** : `x/x` (x ≠ 0), `(x^2-1)/(x+1)` (x ≠ −1), `ln(x)-ln(x)` (x > 0),
+  `e^(ln(x))` (x > 0), `ln(x)/ln(x)` (x > 0, x ≠ 1), `1/(x-1)-1/(x-1)` (x ≠ 1),
+  `(x^2-4)/(x-2)+ln(x)` → `1 + 1/x` (x > 0, x ≠ 2), `x/x+y/y` (x ≠ 0, y ≠ 0).
+- **⚠️ Non annoncé à David, lignes COURANTES touchées** : le logarithme. `ln(x)` → `1/x`
+  (x > 0), `ln(3x)` → `1/x` (x > 0), `ln(2x+1)` → `2/(2x+1)` (x > −1/2),
+  `ln(x-1)-ln(x+1)` (x > 1) : `1/x` existe pour x < 0, f non. Pas touchées : `x*ln(x)`,
+  `ln(x)/x`, `x^2*ln(x)`, `ln(x)^2`, `e^x*ln(x)` (un `ln` reste dans f′), `ln(x^2)`, `ln(x^2+1)`.
+  **Q-H5 posée à David** : `.dériver ln(x)` → `1/x, pour x > 0`, ou `1/x` seul ?
+
+**Q-H5 → choix 1** (David, 2026-11-29) : `.dériver ln(x)` → `1/x, pour x > 0` ; une seule règle,
+pas d'exception pour le logarithme ; `.dériver ln(x) avec x > 0` → `1/x` seul.
+
+### Corpus des hypothèses — 18 lignes proposées à David (2026-11-29, À VALIDER)
+
+Présentées dans la conversation (précédent : 8 lignes de la frontière de la virgule). Attendus de
+1 à 12 = l'Atelier d'aujourd'hui (sonde), sauf 10 (bug corrigé) ; 13 à 18 = choix A et Q-H5.
+
+1. `x/x avec x ≠ 0` → `1`
+2. `.simplifier (x^2-1)/(x+1) avec x ≠ -1` → `x − 1`
+3. `.simplifier ln(x^2) avec x > 0` → `2 ln(x)`
+4. `.simplifier ln(x^2) avec x > 1` → `2 ln(x)`
+5. `.simplifier ln(x)-ln(x) dans ]0;+∞[` → `0`
+6. `x/x+y/y avec x > 0 et y ≠ 0` → `2`
+7. `.simplifier x/x avec x > -1` → `x/x` + « x > -1 ne garantit pas x ≠ 0 : la ligne garde
+   l'écriture. »
+8. `.simplifier 2x+3x avec x > 0` → `5x` + « « x > 0 » ne change rien ici. »
+9. `.simplifier x/x` → `x/x` + « On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 »
+   (ou « dans ℝ \ {0} »). »
+10. `.simplifier x/x avec` → refus « Il manque ce qui suit « avec ». »
+11. `.simplifier x/x avec x > 0 et x < 5 ou x > 9` → refus « « et » et « ou » ensemble ne se
+    lisent pas : écris l'ensemble avec des intervalles, ∪ et ∩ (…). »
+12. `.simplifier x/x+y/y dans ]0;+∞[` → refus « « dans » vaut pour une seule lettre : avec
+    plusieurs, écris par exemple « avec x > 0 et y ≠ 0 ». »
+13. `.dériver (x^2-1)/(x+1)` → `1, pour x ≠ −1`
+14. `.dériver (x^2-1)/(x+1) avec x ≠ -1` → `1`
+15. `.dériver ln(x)` → `1/x, pour x > 0`
+16. `.dériver ln(x) avec x > 0` → `1/x`
+17. `.dériver ln(2x+1)` → `2/(2x+1), pour x > −1/2`
+18. `.dériver x/x avec x > -1` → `0, pour x ≠ 0`, sans note (la mention dit déjà ce qui manque) —
+    comportement PROPOSÉ, jamais mesuré ni tranché.

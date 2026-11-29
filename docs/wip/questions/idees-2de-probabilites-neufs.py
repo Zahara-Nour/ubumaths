@@ -1,7 +1,7 @@
 """Écrit les modèles neufs du chantier idees-2de-probabilites dans
 scripts/questions/idees-2de-probabilites-neufs/.
 
-Phase 0 : fiches de docs/wip/idees-2de-probabilites-progress.md, validées par David le 2026-11-29
+Phase 0 : fiches de docs/archive/wip/idees-2de-probabilites/idees-2de-probabilites-progress.md, validées par David le 2026-11-29
 (« je valide », Q1 comprise) :
 - N1 « Loi d'un dé truqué » (2P10-7), point 2-499 (automatisme « somme des probabilités des
   issues », ajouté par #3373), 3 variations ;

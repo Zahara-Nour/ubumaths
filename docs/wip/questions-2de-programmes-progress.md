@@ -8,18 +8,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3390._
+_Mis à jour le 2026-11-29, après #3398._
 
-- **État** : lot 1 publié (414, 225, 226, 227, 231). Case Python retouchée (#3390, mergée, pas encore en prod) :
-  la solution et l'élève tirent les mêmes nombres (graine refixée avant chaque appel ; journal archivé
-  `docs/archive/wip/python-meme-graine-progress.md`).
-- **Prochaine action** : lot 2 (230, 234, 392) : ligne `randint` donnée dans le départ, consigne « garde la
-  ligne qui lance le dé ». Les modèles ne marcheront en prod qu'après un `deploy:prod` (demande de David).
-- **En attente de David** : rien.
+- **État** : lot 1 publié (414, 225, 226, 227, 231). Lot 2 écrit (§ 6) : 230, 234, 392, 3 modèles × 3
+  variations, fichiers mergés (#3398) ; vérifié en vrai Python (graine 0 de la case) et
+  joué dans l'aperçu local avec Pyodide (35/35).
+- **Prochaine action** : `deploy:prod` (demande de David : la case avec la
+  même graine, #3390, n'est pas en prod), puis `create-questions --publier` par David (`--dir` = chemin
+  absolu du worktree de la suite), rangement, relecture, publication.
+- **En attente de David** : le `deploy:prod` qui livre #3390.
 - **Pièges en cours** : un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases Python hors
-  des corpus de garde (#3348) ; écritures en prod → David avec `!`. Points 230, 234, 392 réservés dans
-  `idees-ailleurs-repartition.md` (sessions `idees-2de-probabilites` prévenue, `idees-2de-algorithmique` par la note).
-- **Worktree / branche** : aucun.
+  des corpus de garde (#3348) ; écritures en prod → David avec `!` ; tous les essais partent de la graine 0 :
+  un essai sans argument donne toujours le même tirage (les essais varient leurs arguments).
+- **Worktree / branche** : aucun (le prochain, pour `--publier` et le rangement, à ouvrir).
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
 
@@ -144,3 +145,30 @@ son seul point, `updated_at` inchangé. Relecture : `/dev/modeles?statut=draft&t
 
 Relecture : David « j'ai relu je valide » (2026-11-29, aucun verdict enregistré en base). `publier-lot.ts` en
 simulation (5/5), publié par David ; vérifié : les 5 `published`.
+
+## 6. Lot 2 : programmes avec hasard (2026-11-29)
+
+Script `docs/wip/questions/lot-2de-programmes-2.py` → `scripts/questions/2de-programmes-2/` (3 modèles, 3
+variations chacun, niveau 4 : le nœud porte 6 modèles publiés de niveaux 1 à 3 ; `rangement` posé). Les trois
+sur Statistiques › Échantillonnage › simulation (nœud des trois points en prod). Ligne `randint` donnée dans le
+départ (D2) ; consigne « Garde telle quelle la ligne qui tire au hasard ».
+
+| Modèle                                                         | Point | Variations                                                          |
+| -------------------------------------------------------------- | ----- | ------------------------------------------------------------------- |
+| Répéter en Python une fonction qui renvoie un nombre aléatoire | 230   | moyenne de n lancers ; effectif d'une somme de deux dés ; maximum   |
+| Programmer en Python une expérience aléatoire                  | 234   | points avec deux dés (seuil s) ; gain total sur n parties ; attente |
+| Observer la loi des grands nombres en Python                   | 392   | fréquence d'une face ; fréquence de la somme 7 ; écart à 0,5        |
+
+Sans liste (bornes). Graine : la case refixe la graine 0 avant chaque appel (`judge-python-case.ts`), donc tous
+les essais tirent la même suite : un essai sans argument ne passerait que par une branche. Les essais font varier
+le nombre de répétitions, le seuil ou la valeur cherchée.
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, graine 0 refixée avant chaque appel comme la case) : sur tous les tirages, la
+  solution répond ; le départ et les 3 erreurs typiques ratent au moins un essai. Pour information, graines 1 à
+  29 : « points(s) » est fragile (un seul lancer, 24 passages d'une erreur), sans effet avec la graine 0.
+- **`create-questions` en simulation** : 3/3 importables.
+- **Base locale + aperçu admin** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; essai temporaire non
+  commité) : les 9 solutions → « Juste », 26 erreurs typiques → « Faux » avec l'essai raté cité (35/35 ; l'erreur
+  « dé jamais relancé » d'`attente` boucle sans fin, non jouée). Captures regardées.

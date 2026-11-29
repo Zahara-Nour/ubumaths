@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3392 (lot écrit, fichiers mergés)._
+_Mis à jour le 2026-11-29 : chantier clos, journal archivé._
 
-- **État** : #3392 mergée : 7 neufs dans `scripts/questions/idees-2de-geometrie-neufs/` (N1 à N5, 2 × Q2), 33 variations ajoutées à 19 publiés dans `…-publies/` (rien en base). Worktree et branche retirés.
-- **Prochaine action** : quand David a lancé `create-questions --publier` sur `…-neufs/` (prod) : nouveau worktree sur `origin/main` pour la 2e PR : ids des neufs commités, `level` relevés en prod, `rangement` (neufs + `niveauxAjoutes: ["2"]` pour f5585668), `migration-rangement.ts` et `migration-contenu.ts`, exception de `garde-niveaux-tags` retirée pour f5585668, `security-auditor`.
-- **En attente de David** : (1) `create-questions --publier` des 7 neufs ; (2) la droite verticale de Q1 (f5585668, variation 3) est dessinée en pointillés gris par `asymptotes:` (pas de droite verticale pleine dans ` ```courbe ` ; l'énoncé dit « en pointillés ») : la garder, ou noter l'outil et retirer la variation ?
-- **Pièges** : `pr:merger` refuse une PR de plus de 20 000 lignes de diff (merge à la main après grep des contrôles non verts) ; `level` provisoires, relevés en prod juste avant la migration ; nœuds relevés en prod (§ Historique, écriture).
-- **Worktree / branche** : aucun (à créer pour la 2e PR, sujet `idees-2de-geometrie`)
+- **État** : clos. #3392 et #3397 mergées et migrées : 7 neufs (N1–N5, deux systèmes sans point) rangés et publiés (vérifiés `published` par MCP), 32 variations sur 19 publiés, niveau 2 sur f5585668 (exception de la garde retirée, garde à 0). Relecture validée par David le 2026-11-29 (séries préparées, non publiées). Rubrique « publiée » dans `idees-ailleurs-repartition.md`, 19 réservations rendues. Outil n° 93 (O1) dans `outils-manquants.md`.
+- **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ## Phase 0 (2026-11-29)
 
@@ -149,6 +146,28 @@ tableau de répartition avant d'écrire), **O** = outil manquant, **R** = rien, 
 « Je te suis » : toutes les recommandations sont suivies. N1 à N5 : oui. V1 à V17 : oui. O1 : noté (`outils-manquants.md` n° 93), pas maintenant. Q1 : oui (niveau 2 ajouté à f5585668, plus une variation « x = a »). Q2 : oui, deux modèles sans point. Q3 : non. La page à cocher est restée vide.
 
 ## Historique
+
+### 2026-11-29 — clôture
+
+- Brouillons publiés par David (`publier-lot.ts --publier`), les 7 vérifiés `published` par MCP. Rubrique publiée, réservations rendues, journal archivé (rien de durable à verser dans `couvrir-un-niveau.md`, hormis la règle du `--dir` absolu déjà écrite par une autre session).
+
+### 2026-11-29 — mise en prod et relecture
+
+- `db:migrate` : 20261129161339 (motifs-construire), 20261129162233, 20261129162242 appliquées. Prod : 7 neufs rangés (points 2-494 ×3, 2-319, 2-313, deux sans point), f5585668 `[1_SPE, 1_TECHNO, 2]`. `garde-niveaux-tags` : aucun niveau manquant.
+- Séries de relecture préparées (2de 13, 4e 2, 5e 4, simulation verte), puis David a validé la relecture sans elles.
+
+### 2026-11-29 — #3397 mergée
+
+- CI : un échec intermittent hors du diff (`carnet-courriels-exception.test.ts`, vert sur `main`), job relancé, vert. `check:migrations --pr 3397` vert.
+- `db:migrate` non lancé : une migration d'une autre session (`motifs-construire`) en attente.
+
+### 2026-11-29 — 2e PR : rangement et contenu
+
+- David a lancé `create-questions --publier` : 9bc52d3e (N1), 67c491ca (N2), f60d5079 (N3), b04072b2 (N4), 1354f768 (N5), db4220a5 (problème), 17ebe187 (système), en brouillon ; `level` de prod = ceux des fichiers, aucune autre session dans ces sous-notions.
+- Q1 : la verticale en pointillés (`asymptotes:`) est gardée (recommandation suivie par David).
+- Compte corrigé : **32** variations ajoutées (la phase 0 en prévoyait 32 ; « 33 » venait de « +17 » pour V1–V8, qui en font 16).
+- Migrations générées depuis la prod ; exception `EXCEPTIONS_NIVEAUX` de f5585668 retirée (test : 11 exceptions).
+- Fixtures rejouées : 4 fichiers verts (804 tests) ; corps des deux migrations vidé sur copie → 12 rouges ; restauré à l'identique. `security-auditor` : aucun bloquant (rien sur policies ni droits, rollback gardé, anciennes variations inchangées en tête).
 
 ### 2026-11-29 — écriture du lot
 

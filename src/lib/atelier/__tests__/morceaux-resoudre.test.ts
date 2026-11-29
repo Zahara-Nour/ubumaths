@@ -269,10 +269,10 @@ describe('.résoudre f(x) = … : refus', () => {
 		);
 	});
 
-	it('une inéquation : pas encore (PR 3)', () => {
+	it('≠ : pas encore', () => {
 		const s = session(['f', PIECEWISE]);
 
-		expect(refusal(runInput(s, '.résoudre f(x) < 4'))).toMatch(
+		expect(refusal(runInput(s, '.résoudre f(x) \\neq 4'))).toMatch(
 			/^f est définie par morceaux : \.résoudre ne l'étudie pas encore/
 		);
 	});

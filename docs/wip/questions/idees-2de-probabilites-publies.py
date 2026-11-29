@@ -1,7 +1,7 @@
 """Ajoute les variations validées aux 2 modèles publiés exportés de prod dans
 scripts/questions/idees-2de-probabilites-publies/ (chantier idees-2de-probabilites).
 
-Phase 0 : fiches de docs/wip/idees-2de-probabilites-progress.md, validées par David le 2026-11-29 :
+Phase 0 : fiches de docs/archive/wip/idees-2de-probabilites/idees-2de-probabilites-progress.md, validées par David le 2026-11-29 :
 - F1 : 3 variations de cd2ffd9b « Probabilité de A ou B, de A et B » (3-033) : P(A) depuis
   P(A ∪ B), A et B incompatibles, depuis P(Ā) et P(B̄) (2P10-6, cas 3 à 5) ;
 - F2, F3 : écrites d'abord comme variations de e73b947f, devenues le modèle neuf N3 (Q4, David,

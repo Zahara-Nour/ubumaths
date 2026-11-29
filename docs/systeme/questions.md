@@ -749,7 +749,13 @@ lignes partent dans UNE valeur, séparées par `\\` (`formatResolutionAnswer`). 
 validée, chaque ligne porte ✓ ou ✗ jusqu'à la première fausse, la suite sans marque
 (`judgeResolutionAnswer` côté navigateur, avec l'équation de la case) ; jamais pendant la saisie, et jamais dans une évaluation notée (la version publique n'a
 pas l'équation). Le corrigé affiche l'attendue (`x = 4`) dans le bloc ; les étapes, par le mode B
-(`generatedSteps: linear-equation`). ⚠️ `read-only` n'est posé que sur une case verrouillée :
+(`generatedSteps: linear-equation`). La réponse de l'élève y est montrée ligne sous ligne
+(`resolutionStudentLatex`, `expected-result.ts`, `\begin{array}{l}{…}\\{…}\end{array}`) : chaque
+ligne neutralisée à part (neutralisée entière, la valeur perdait ses `\\` : « 2x = 4 = 2 ») puis
+mise dans un groupe (un `[999em]` en tête de ligne serait sinon l'espacement du tableau), `&`
+rendus inertes, bornes de rendu mesurées sur la réponse ENTIÈRE ; au-delà, ou plus de 20 lignes,
+texte inerte. Hauteurs cumulées admises : ~97em au pire (20 lignes profondes), figé par un test. Le test du corpus (`student-answer-safety.render.test.ts`) lit de même les réponses des
+specs d'une case « résolution » ligne par ligne. ⚠️ `read-only` n'est posé que sur une case verrouillée :
 `read-only="false"` laisse MathLive en lecture seule. « Aller à la première case vide » vise la
 ligne marquée `data-resolution-focus` (la première vide, sinon la dernière).
 

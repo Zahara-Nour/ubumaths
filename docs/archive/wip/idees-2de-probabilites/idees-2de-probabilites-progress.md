@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3395 et son `db:migrate`._
+_Mis à jour le 2026-11-29, chantier clos._
 
-- **État** : N1 (`1b8ae7a8`, 2-499), N2 (`6ddd7dfc`, 2-390), N3 (`52796a6c`, 2-500) rangés en brouillon en prod ; 247fddd1 en 4e et 2de (+ 2-498, 6 variations), cd2ffd9b à 7 variations. Migrations jouées, vérifiées en base ; garde des niveaux ✅.
-- **Prochaine action** : lire les verdicts de relecture en base (`question_template_reviews`, `reviewed_at` postérieur au 2026-11-29 15 h), corriger, `publier-lot.ts --dir scripts/questions/idees-2de-probabilites-neufs` en simulation, David lance `--publier`.
-- **En attente de David** : relecture dans `/dev/modeles` : `?point=2-499`, `?point=2-390`, `?point=2-500` (brouillons), `?point=2-498` (247fddd1) et `?point=3-033` (cd2ffd9b, variations 5 à 7).
-- **Pièges en cours** : 2-392, 2-230 et 2-234 réservés par `questions-2de-programmes`. Dans `{{eval}}`, `i` est l'unité imaginaire. Pas de longue chaîne de `{{if}}` dans une réponse attendue : la calculer dans une variable.
-- **Worktree / branche** : aucun.
+- **État** : rubrique publiée : 3 modèles neufs publiés (1b8ae7a8 « Loi d'un dé truqué », 2-499 ; 6ddd7dfc « Deux
+  tirages sans remise », 2-390 ; 52796a6c « Urne numérotée », 2-500), 247fddd1 en 4e et 2de (+ 2-498, 6
+  variations), cd2ffd9b à 7 variations ; relecture validée par David le 2026-11-29 ; journal archivé ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : aucun.
 
 ## PR de rangement et de contenu (2026-11-29)
 
