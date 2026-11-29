@@ -343,6 +343,27 @@ describe('idsToStrike', () => {
 		const changed = REGISTRY.replace('stix.otf', 'autre.otf');
 		expect(idsToStrike(green, parseRegistry(changed))).toEqual([]);
 	});
+
+	it('ne barre pas une preuve verte en attente de David : le défaut dure en prod tant que son geste manque', () => {
+		const waiting = REGISTRY.replace(
+			'stix.otf` · à faire',
+			'stix.otf` · en attente de David (secret Vercel)'
+		);
+		const fresh = parseRegistry(waiting);
+		const results = [{ entry: fresh.entries[1], outcome: 'green' as const }];
+		expect(idsToStrike(results, fresh)).toEqual([]);
+	});
+
+	it('relit l’état dans le registre relu : une attente posée pendant le rejeu compte', () => {
+		const waiting = REGISTRY.replace('stix.otf` · à faire', 'stix.otf` · en attente de David');
+		expect(idsToStrike(green, parseRegistry(waiting))).toEqual([]);
+	});
+
+	it('barre une ligne dont l’état parle de David sans être en attente de lui', () => {
+		const other = REGISTRY.replace('stix.otf` · à faire', 'stix.otf` · à faire (vu avec David)');
+		const fresh = parseRegistry(other);
+		expect(idsToStrike([{ entry: fresh.entries[1], outcome: 'green' }], fresh)).toEqual(['L9']);
+	});
 });
 
 describe('isVitestReport', () => {
@@ -370,6 +391,12 @@ describe('formatReport', () => {
 		expect(text).toMatch(/Preuves cassées \(1\)[^]*V40[^]*aucun test trouvé/);
 		expect(text).toMatch(/Toujours ouverts \(1\)[^]*V35/);
 		expect(text).toMatch(/À la main, jamais rejoués \(1\)[^]*D6/);
+	});
+
+	it('signale une preuve verte en attente de David, qui reste ouverte', () => {
+		const waiting = { ...l9, state: 'en attente de David (secret Vercel)' };
+		const text = formatReport([{ entry: waiting, outcome: 'green' }]);
+		expect(text).toMatch(/Preuves vertes \(1\)[^]*L9[^]*en attente de David : pas barré/);
 	});
 
 	it('dit quand il n’y a rien à rejouer', () => {
