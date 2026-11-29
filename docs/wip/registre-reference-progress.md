@@ -1,23 +1,27 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: frontière de la virgule mergée (#3360), .intégrer à faire
+status: lecture de l'Atelier mergée (#3364), .stats / .linreg au point à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3360, vérification à l'écran faite, PR lecture de l'Atelier codée._
+_Mis à jour le 2026-11-29, après #3364._
 
-- **État** : #3360 mergée (frontière point / virgule, ADR 0046). Vérifiée à l'écran après coup :
-  `e2e/verifs/atelier-frontiere-virgule.spec.ts` (15 lignes tapées, 2 tests verts, captures lues),
-  commité sur la branche, pas encore de PR. Faits : 0, 1, 1 bis, 2a, 2b, 2c, frontière.
-- **Prochaine action** : PR « lecture de l'Atelier » codée ET relue (§ PR lecture de l'Atelier, en
-  fin de journal) : si elle n'est pas ouverte, `git merge origin/main`, push, PR,
-  `pnpm pr:merger <n>`. Ensuite PR « `.stats` / `.linreg` au point », puis `.intégrer`.
-- **En attente de David** : rien. Q-L1 et Q-L2 : « je te suis » (2026-11-29) = les deux
-  recommandations de Claude, (a) et « laisser `°` et `π` » ; ce sont aussi les choix qui ne
-  changent rien à l'écran.
-- **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (`calcul.ts`, `°`, `π`) → `.stats` /
+- **État** : #3360 (frontière point / virgule, ADR 0046) et #3364 (l'Atelier lit par la porte,
+  `readTypedPart` ; message `dans [0 ; 2π]` ; test à l'écran
+  `e2e/verifs/atelier-frontiere-virgule.spec.ts`) mergées. Faits : 0, 1, 1 bis, 2a, 2b, 2c,
+  frontière, lecture de l'Atelier.
+- **Prochaine action** : PR « `.stats` / `.linreg` au point » — leur TEXTE est encore écrit à la
+  virgule dans le registre (`Moyenne = 7,75`), seul leur `latex` est au point. Demande de séparer
+  les nombres des phrases dans `statistics/` et `ubumark/utils/scatter-lines.ts`, PARTAGÉS avec le
+  bloc de statistiques des exercices : phase 0 d'abord (ce que l'élève voit ne doit pas changer,
+  ni dans l'Atelier ni dans un bloc). Nouveau worktree depuis `origin/main`. Ensuite `.intégrer`
+  (réponses Q-a à Q-e, § Réponses de David).
+- **En attente de David** : rien. Dit, non retenu (option (b) de Q-L1) : `.réciproque` et
+  « Comment ? » traduisent sans refuser ; le corps d'une définition garde son écriture à la
+  virgule ; `°` et `π` restent lus dans `execute` (Q-L2).
+- **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (faite, #3364) → `.stats` /
   `.linreg` au point → `.intégrer` → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** (2026-11-29, § Réponses de David) : Q-F1 « ; » des commandes gardé ; Q-F2 objets de
   l'Atelier sur le même fichier de traduction ; Q-F3 `pnpm math` à l'étape 4 ; `.intégrer` Q-a à
@@ -29,8 +33,7 @@ _Mis à jour le 2026-11-29, après #3360, vérification à l'écran faite, PR le
   `exactValueToShow` ; sonder par `WebReplEngine.execute` / `executeTyped` (script `tsx`), jamais
   `pnpm math` ; `readExactValue` (`statistics/`) lit la virgule, partagé avec le bloc : ne pas le
   changer.
-- **Worktree / branche** : `../ubumaths-wt-registre-reference`,
-  `refactor/registre-reference-lecture-unique`.
+- **Worktree / branche** : aucun (retirés après #3364) ; à créer pour `.stats` / `.linreg`.
 
 ---
 

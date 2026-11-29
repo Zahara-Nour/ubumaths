@@ -1,0 +1,488 @@
+{
+	"id": "6b2b7055-f935-4481-98b2-f0704be3a0f3",
+	"title": "Comparer deux séries : médiane et écart interquartile",
+	"description": "Deux séries résumées par (Q1, médiane, Q3) : écarts interquartiles, la plus dispersée",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{ia}}"
+				},
+				{
+					"expectedAnswer": "{{ib}}"
+				}
+			],
+			"statement": "On a relevé les temps de trajet (en minutes) des élèves de deux lycées A et B.\n\n| | $Q_1$ | Médiane | $Q_3$ |\n|---|---|---|---|\n| Lycée A | ${{qa}}$ | ${{ma}}$ | ${{ra}}$ |\n| Lycée B | ${{qb}}$ | ${{mb}}$ | ${{rb}}$ |\n\nCalcule l'écart interquartile des temps de chaque lycée.\n\nLycée A : $?$ ; lycée B : $?$",
+			"variables": [
+				{
+					"name": "qa",
+					"expression": "5..12"
+				},
+				{
+					"name": "ga",
+					"expression": "1..6"
+				},
+				{
+					"name": "ha",
+					"expression": "1..8"
+				},
+				{
+					"name": "ma",
+					"expression": "eval:(qa)+(ga)"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:(ma)+(ha)"
+				},
+				{
+					"name": "qb",
+					"expression": "5..12"
+				},
+				{
+					"name": "gb",
+					"expression": "1..6"
+				},
+				{
+					"name": "hb",
+					"expression": "1..8"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:(qb)+(gb)"
+				},
+				{
+					"name": "rb",
+					"expression": "eval:(mb)+(hb)"
+				},
+				{
+					"name": "ia",
+					"expression": "eval:(ra)-(qa)"
+				},
+				{
+					"name": "ib",
+					"expression": "eval:(rb)-(qb)"
+				}
+			],
+			"conditions": ["ia != ib"],
+			"correction": {
+				"steps": [
+					"Écart interquartile $=Q_3-Q_1$.",
+					"Lycée A : ${{ra}}-{{qa}}=\\textcolor{{{color:primary.0}}}{{{ia}}}$ ; lycée B : ${{rb}}-{{qb}}=\\textcolor{{{color:primary.0}}}{{{ib}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:ia>ib|0|1}}"
+				}
+			],
+			"statement": "On a relevé les temps de trajet (en minutes) des élèves de deux lycées A et B.\n\n| | $Q_1$ | Médiane | $Q_3$ |\n|---|---|---|---|\n| Lycée A | ${{qa}}$ | ${{ma}}$ | ${{ra}}$ |\n| Lycée B | ${{qb}}$ | ${{mb}}$ | ${{rb}}$ |\n\nSelon l'écart interquartile, quel lycée a les temps les plus dispersés ?\n\n```choix\nmelanger: non\n- le lycée A\n- le lycée B\n- aussi dispersés l'un que l'autre\n```",
+			"variables": [
+				{
+					"name": "qa",
+					"expression": "5..12"
+				},
+				{
+					"name": "ga",
+					"expression": "1..6"
+				},
+				{
+					"name": "ha",
+					"expression": "1..8"
+				},
+				{
+					"name": "ma",
+					"expression": "eval:(qa)+(ga)"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:(ma)+(ha)"
+				},
+				{
+					"name": "qb",
+					"expression": "5..12"
+				},
+				{
+					"name": "gb",
+					"expression": "1..6"
+				},
+				{
+					"name": "hb",
+					"expression": "1..8"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:(qb)+(gb)"
+				},
+				{
+					"name": "rb",
+					"expression": "eval:(mb)+(hb)"
+				},
+				{
+					"name": "ia",
+					"expression": "eval:(ra)-(qa)"
+				},
+				{
+					"name": "ib",
+					"expression": "eval:(rb)-(qb)"
+				}
+			],
+			"conditions": ["ia != ib"],
+			"correction": {
+				"steps": [
+					"L'**écart interquartile** $Q_3-Q_1$ mesure la dispersion de la moitié centrale des valeurs.",
+					"Lycée A : ${{ra}}-{{qa}}={{ia}}$ ; lycée B : ${{rb}}-{{qb}}={{ib}}$. Les temps les plus dispersés sont ceux du $\\textcolor{{{color:primary.0}}}{\\text{lycée {{if:ia>ib|A|B}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{E}}",
+					"expectedErrors": [
+						{
+							"answer": "{{ET}}",
+							"message": "Tu as calculé l'étendue (plus grande valeur moins plus petite). L'écart interquartile est $Q_3 - Q_1$.",
+							"label": "Étendue au lieu de l'écart interquartile"
+						},
+						{
+							"answer": "{{Q3}}",
+							"message": "Tu as donné $Q_3$. L'écart interquartile est la différence $Q_3 - Q_1$.",
+							"label": "$Q_3$ seul"
+						},
+						{
+							"answer": "{{R}}",
+							"message": "Tu as additionné $Q_1$ et $Q_3$. L'écart interquartile est leur différence $Q_3 - Q_1$.",
+							"label": "Somme des quartiles"
+						}
+					]
+				}
+			],
+			"statement": "On a relevé la durée (en minutes) du trajet entre le domicile et le lycée des élèves de 2de.\n\n```effectifs\ntitre: Durée du trajet (min)\n{{eval:d+s*0}} = {{n0}}\n{{eval:d+s*1}} = {{n1}}\n{{eval:d+s*2}} = {{n2}}\n{{eval:d+s*3}} = {{n3}}\n{{eval:d+s*4}} = {{n4}}\n{{eval:d+s*5}} = {{n5}}\n{{eval:d+s*6}} = {{n6}}\nlignes: effectifs\n```\n\nCalcule l'écart interquartile de cette série.\n\nÉcart interquartile : $?$ minutes",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5|10|15"
+				},
+				{
+					"name": "s",
+					"expression": "5"
+				},
+				{
+					"name": "n0",
+					"expression": "1..4"
+				},
+				{
+					"name": "n1",
+					"expression": "3..7"
+				},
+				{
+					"name": "n2",
+					"expression": "5..10"
+				},
+				{
+					"name": "n3",
+					"expression": "6..12"
+				},
+				{
+					"name": "n4",
+					"expression": "5..10"
+				},
+				{
+					"name": "n5",
+					"expression": "3..7"
+				},
+				{
+					"name": "n6",
+					"expression": "1..4"
+				},
+				{
+					"name": "C0",
+					"expression": "eval:n0"
+				},
+				{
+					"name": "C1",
+					"expression": "eval:n0+n1"
+				},
+				{
+					"name": "C2",
+					"expression": "eval:n0+n1+n2"
+				},
+				{
+					"name": "C3",
+					"expression": "eval:n0+n1+n2+n3"
+				},
+				{
+					"name": "C4",
+					"expression": "eval:n0+n1+n2+n3+n4"
+				},
+				{
+					"name": "C5",
+					"expression": "eval:n0+n1+n2+n3+n4+n5"
+				},
+				{
+					"name": "C6",
+					"expression": "eval:n0+n1+n2+n3+n4+n5+n6"
+				},
+				{
+					"name": "N",
+					"expression": "eval:C6"
+				},
+				{
+					"name": "i1",
+					"expression": "eval:min(1,max(0,N-4*C0))+min(1,max(0,N-4*C1))+min(1,max(0,N-4*C2))+min(1,max(0,N-4*C3))+min(1,max(0,N-4*C4))+min(1,max(0,N-4*C5))"
+				},
+				{
+					"name": "i3",
+					"expression": "eval:min(1,max(0,3*N-4*C0))+min(1,max(0,3*N-4*C1))+min(1,max(0,3*N-4*C2))+min(1,max(0,3*N-4*C3))+min(1,max(0,3*N-4*C4))+min(1,max(0,3*N-4*C5))"
+				},
+				{
+					"name": "Q1",
+					"expression": "eval:d+s*i1"
+				},
+				{
+					"name": "Q3",
+					"expression": "eval:d+s*i3"
+				},
+				{
+					"name": "E",
+					"expression": "eval:Q3-Q1"
+				},
+				{
+					"name": "ET",
+					"expression": "eval:6*s"
+				},
+				{
+					"name": "R",
+					"expression": "eval:Q3+Q1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif total est $N = {{N}}$. On calcule les effectifs cumulés croissants :\n\n```effectifs\ntitre: Durée du trajet (min)\n{{eval:d+s*0}} = {{n0}}\n{{eval:d+s*1}} = {{n1}}\n{{eval:d+s*2}} = {{n2}}\n{{eval:d+s*3}} = {{n3}}\n{{eval:d+s*4}} = {{n4}}\n{{eval:d+s*5}} = {{n5}}\n{{eval:d+s*6}} = {{n6}}\nlignes: effectifs ; effectifs cumulés\n```",
+					"$\\dfrac{N}{4} = \\dfrac{{{N}}}{4} = {{eval:N/4}}$ : $Q_1$ est la plus petite valeur dont l'effectif cumulé atteint ${{eval:N/4}}$, soit $Q_1 = {{Q1}}$.",
+					"$\\dfrac{3N}{4} = {{eval:3*N/4}}$ : $Q_3$ est la plus petite valeur dont l'effectif cumulé atteint ${{eval:3*N/4}}$, soit $Q_3 = {{Q3}}$.",
+					"Écart interquartile : $Q_3 - Q_1 = {{Q3}} - {{Q1}} = \\textcolor{{{color:primary.0}}}{{{E}}}$ minutes."
+				]
+			},
+			"hint": "Calcule les effectifs cumulés : $Q_1$ est la première valeur dont l'effectif cumulé atteint le quart de l'effectif total, $Q_3$ les trois quarts."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7", "12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ga": "4",
+				"gb": "4",
+				"ha": "3",
+				"hb": "8",
+				"ia": "7",
+				"ib": "12",
+				"ma": "12",
+				"mb": "10",
+				"qa": "8",
+				"qb": "6",
+				"ra": "15",
+				"rb": "18"
+			},
+			"description": "A : 15 − 8 = 7 ; B : 18 − 6 = 12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ga": "4",
+				"gb": "4",
+				"ha": "3",
+				"hb": "8",
+				"ia": "7",
+				"ib": "12",
+				"ma": "12",
+				"mb": "10",
+				"qa": "8",
+				"qb": "6",
+				"ra": "15",
+				"rb": "18"
+			},
+			"description": "Erreur : médiane − Q1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ga": "4",
+				"gb": "4",
+				"ha": "3",
+				"hb": "8",
+				"ia": "7",
+				"ib": "12",
+				"ma": "12",
+				"mb": "10",
+				"qa": "8",
+				"qb": "6",
+				"ra": "15",
+				"rb": "18"
+			},
+			"description": "B plus dispersée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ga": "4",
+				"gb": "4",
+				"ha": "3",
+				"hb": "8",
+				"ia": "7",
+				"ib": "12",
+				"ma": "12",
+				"mb": "10",
+				"qa": "8",
+				"qb": "6",
+				"ra": "15",
+				"rb": "18"
+			},
+			"description": "Erreur : A (meilleure médiane)",
+			"variationIndex": 1
+		},
+		{
+			"description": "N = 35 : 30 − 20 = 10",
+			"variationIndex": 2,
+			"variables": {
+				"d": "10",
+				"s": "5",
+				"n0": "2",
+				"n1": "5",
+				"n2": "7",
+				"n3": "9",
+				"n4": "6",
+				"n5": "4",
+				"n6": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Erreur : étendue (30)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "10",
+				"s": "5",
+				"n0": "2",
+				"n1": "5",
+				"n2": "7",
+				"n3": "9",
+				"n4": "6",
+				"n5": "4",
+				"n6": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'étendue (plus grande valeur moins plus petite). L'écart interquartile est $Q_3 - Q_1$."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Erreur : Q3 seul (30) — même valeur que l'étendue",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"s": "5",
+				"n0": "4",
+				"n1": "7",
+				"n2": "10",
+				"n3": "12",
+				"n4": "5",
+				"n5": "3",
+				"n6": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $Q_3$. L'écart interquartile est la différence $Q_3 - Q_1$."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Erreur : Q1 + Q3 (50)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "10",
+				"s": "5",
+				"n0": "2",
+				"n1": "5",
+				"n2": "7",
+				"n3": "9",
+				"n4": "6",
+				"n5": "4",
+				"n6": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné $Q_1$ et $Q_3$. L'écart interquartile est leur différence $Q_3 - Q_1$."
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "N = 42 : 20 − 10 = 10",
+			"variationIndex": 2,
+			"variables": {
+				"d": "5",
+				"s": "5",
+				"n0": "4",
+				"n1": "7",
+				"n2": "10",
+				"n3": "12",
+				"n4": "5",
+				"n5": "3",
+				"n6": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "N = 36, effectif cumulé égal à N/4 : 40 − 25 = 15",
+			"variationIndex": 2,
+			"variables": {
+				"d": "15",
+				"s": "5",
+				"n0": "1",
+				"n1": "3",
+				"n2": "5",
+				"n3": "6",
+				"n4": "10",
+				"n5": "7",
+				"n6": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15"]
+		}
+	]
+}
