@@ -66,6 +66,50 @@
 					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{eval:-(a)}})/({{b}})*x+({{p}})   bleu   nom=d\npoints: A(0 ; {{p}}), B({{eval:abs(b)}} ; {{eval:(p)-(a)*abs(b)/(b)}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B, d'abscisses 0 et {{eval:abs(b)}}.\n```"
 				]
 			}
+		},
+		{
+			"statement": "Dans un repère du plan, on considère la droite $d$ d'équation ${{b}}y{{eval:-(p)*(b);+}}=0$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{b}}y + {{eval:-(p)*(b)}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..5;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation ne contient pas $x$ ($a=0$) : on isole $y$.",
+					"$${{b}}y={{eval:(p)*(b)}}\\quad\\text{donc}\\quad y={{p}}$$",
+					"Tous les points de $d$ ont pour ordonnée ${{p}}$, quelle que soit leur abscisse : $d$ est la droite **horizontale** qui passe par $\\textcolor{{{color:primary.0}}}{(0\\,;\\,{{p}})}$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{p}}   bleu   nom=d\npoints: A(0 ; {{p}}), B(1 ; {{p}})\ntaille: moyenne\ndescription: Droite horizontale d et deux de ses points, A et B, d'abscisses 0 et 1.\n```"
+				]
+			},
+			"hint": "Il n'y a pas de $x$ dans l'équation : isole $y$, puis demande-toi quels points ont cette ordonnée."
+		},
+		{
+			"statement": "Dans un repère du plan, on considère la droite $d$ d'équation ${{a}}x{{eval:-(p)*(a);+}}=0$.\n\nTrace la droite $d$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: {{a}}x + {{eval:-(p)*(a)}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..5;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation ne contient pas $y$ ($b=0$) : on isole $x$.",
+					"$${{a}}x={{eval:(p)*(a)}}\\quad\\text{donc}\\quad x={{p}}$$",
+					"Tous les points de $d$ ont pour abscisse ${{p}}$, quelle que soit leur ordonnée : $d$ est la droite **verticale** qui passe par $\\textcolor{{{color:primary.0}}}{({{p}}\\,;\\,0)}$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: x = {{p}}\nsolution: oui\ntaille: moyenne\ndescription: Droite verticale d, d'équation x = {{p}}, et deux de ses points.\n```"
+				]
+			},
+			"hint": "Il n'y a pas de $y$ dans l'équation : isole $x$, puis demande-toi quels points ont cette abscisse."
 		}
 	],
 	"testSpecs": [
@@ -211,6 +255,126 @@
 			},
 			"description": "Erreur : signe de p",
 			"variationIndex": 1
+		},
+		{
+			"description": "2y − 6 = 0 : y = 3",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;3/2;3"]
+		},
+		{
+			"description": "2y − 6 = 0 : deux autres points",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4;3/5;3"]
+		},
+		{
+			"description": "Erreur : signe (y = −3)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;-3/1;-3"]
+		},
+		{
+			"description": "Erreur : verticale x = 3",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;0/3;1"]
+		},
+		{
+			"description": "Erreur : pas divisé par b (y = 6)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;6/1;6"]
+		},
+		{
+			"description": "3x + 6 = 0 : x = −2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2;0/-2;3"]
+		},
+		{
+			"description": "3x + 6 = 0 : deux autres points",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2;-5/-2;4"]
+		},
+		{
+			"description": "Erreur : signe (x = 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2;0/2;1"]
+		},
+		{
+			"description": "Erreur : horizontale y = −2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;-2/1;-2"]
+		},
+		{
+			"description": "Erreur : pas divisé par a (x = −6)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-6;0/-6;1"]
 		}
 	]
 }

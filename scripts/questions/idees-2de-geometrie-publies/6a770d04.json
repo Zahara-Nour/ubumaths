@@ -205,6 +205,54 @@
 					"$$\\mathcal{V} = \\dfrac{{{eval:a^2}} \\times {{h}}}{3} = \\dfrac{{{eval:a^2*h}}}{3} = \\textcolor{{{color:primary.0}}}{{{eval:a^2*h/3}}~\\unit{cm^3}}$$"
 				]
 			}
+		},
+		{
+			"statement": "Une pyramide a pour base un triangle : un côté de ce triangle mesure ${{b}}~\\unit{cm}$ et la hauteur relative à ce côté mesure ${{t}}~\\unit{cm}$. La hauteur de la pyramide mesure ${{h}}~\\unit{cm}$. Calcule son volume.\n\n$\\mathcal{V} = ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..12"
+				},
+				{
+					"name": "t",
+					"expression": "2..10"
+				},
+				{
+					"name": "h",
+					"expression": "3..15"
+				}
+			],
+			"conditions": ["((b)*(t)*(h)) % 6 == 0", "b != t", "h != 3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b)*(t)*(h)/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b)*(t)*(h)/3}}",
+							"message": "Tu as oublié de diviser par 2 l'aire du triangle : son aire est côté × hauteur relative ÷ 2.",
+							"label": "Aire du triangle sans ÷ 2"
+						},
+						{
+							"answer": "{{eval:(b)*(t)*(h)/2}}",
+							"message": "Tu as oublié de diviser par 3 : c'est le volume du prisme de même base et de même hauteur, la pyramide en est le tiers.",
+							"label": "÷ 3 oublié"
+						},
+						{
+							"answer": "{{eval:(b)*(t)*(h)}}",
+							"message": "Tu as oublié les deux divisions : l'aire du triangle ÷ 2, puis le volume ÷ 3.",
+							"label": "÷ 2 et ÷ 3 oubliés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Volume d'une pyramide : $$\\mathcal{V} = \\dfrac{\\text{aire de la base} \\times \\text{hauteur}}{3}$$",
+					"Aire de la base (triangle) : $\\dfrac{ {{b}} \\times {{t}} }{2} = {{eval:(b)*(t)/2;d}}~\\unit{cm^2}$.",
+					"$$\\mathcal{V} = \\dfrac{ {{eval:(b)*(t)/2;d}} \\times {{h}} }{3} = \\textcolor{{{color:primary.0}}}{{{eval:(b)*(t)*(h)/6}}~\\unit{cm^3}}$$"
+				]
+			},
+			"hint": "Calcule d'abord l'aire du triangle de base (côté × hauteur relative ÷ 2), puis applique la formule du volume d'une pyramide."
 		}
 	],
 	"testSpecs": [
@@ -434,6 +482,74 @@
 			},
 			"description": "Erreur : mm converti ÷100, 6",
 			"variationIndex": 6
+		},
+		{
+			"description": "Côté 6, hauteur relative 4, hauteur 5 : 20",
+			"variationIndex": 7,
+			"variables": {
+				"b": "6",
+				"t": "4",
+				"h": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Erreur : aire sans ÷ 2, 40",
+			"variationIndex": 7,
+			"variables": {
+				"b": "6",
+				"t": "4",
+				"h": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 l'aire du triangle : son aire est côté × hauteur relative ÷ 2."
+			},
+			"answers": ["40"]
+		},
+		{
+			"description": "Erreur : ÷ 3 oublié, 60",
+			"variationIndex": 7,
+			"variables": {
+				"b": "6",
+				"t": "4",
+				"h": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 3 : c'est le volume du prisme de même base et de même hauteur, la pyramide en est le tiers."
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Erreur : rien divisé, 120",
+			"variationIndex": 7,
+			"variables": {
+				"b": "6",
+				"t": "4",
+				"h": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les deux divisions : l'aire du triangle ÷ 2, puis le volume ÷ 3."
+			},
+			"answers": ["120"]
+		},
+		{
+			"description": "Côté 5, hauteur relative 3, hauteur 8 : 20",
+			"variationIndex": 7,
+			"variables": {
+				"b": "5",
+				"t": "3",
+				"h": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
 		}
 	]
 }

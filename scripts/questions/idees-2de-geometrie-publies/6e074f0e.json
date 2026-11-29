@@ -127,6 +127,53 @@
 					"Une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{x={{ax}}}$."
 				]
 			}
+		},
+		{
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{ay}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "dx",
+					"expression": "1..6;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{ay}}",
+					"answerKind": "equation",
+					"expectedErrors": [
+						{
+							"answer": "x={{ay}}",
+							"message": "La droite est horizontale : tous ses points ont la même ordonnée, son équation est de la forme $y = c$.",
+							"label": "x = c au lieu de y = c"
+						},
+						{
+							"answer": "y=0",
+							"message": "La pente est nulle, mais pas l'ordonnée à l'origine : la droite passe par $A$.",
+							"label": "Pente nulle prise pour l'équation"
+						},
+						{
+							"answer": "x={{ax}}",
+							"message": "$A$ et $B$ n'ont pas la même abscisse : la droite n'est pas verticale.",
+							"label": "Droite verticale par A"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même ordonnée ${{ay}}$ : la droite $(AB)$ est parallèle à l'axe des abscisses. Sa pente est nulle : $m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{0}{ {{dx}} }=0$.",
+					"Tous ses points ont pour ordonnée ${{ay}}$ : une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{y={{ay}}}$."
+				]
+			},
+			"hint": "Compare les ordonnées de $A$ et de $B$ : que vaut la pente de $(AB)$ ?"
 		}
 	],
 	"testSpecs": [
@@ -271,6 +318,87 @@
 			},
 			"description": "Erreur : y = 2",
 			"variationIndex": 2
+		},
+		{
+			"description": "y_A = y_B = 3 → y = 3",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=3"]
+		},
+		{
+			"description": "Cartésienne y − 3 = 0",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y-3=0"]
+		},
+		{
+			"description": "Réduite y = 0x + 3",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=0x+3"]
+		},
+		{
+			"description": "Erreur : x = 3",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite est horizontale : tous ses points ont la même ordonnée, son équation est de la forme $y = c$."
+			},
+			"answers": ["x=3"]
+		},
+		{
+			"description": "Erreur : y = 0",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente est nulle, mais pas l'ordonnée à l'origine : la droite passe par $A$."
+			},
+			"answers": ["y=0"]
+		},
+		{
+			"description": "Erreur : x = −2",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A$ et $B$ n'ont pas la même abscisse : la droite n'est pas verticale."
+			},
+			"answers": ["x=-2"]
 		}
 	]
 }

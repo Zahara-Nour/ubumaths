@@ -74,6 +74,50 @@
 					"La droite $d$ a pour équation réduite $y={{if:n<0|-}}\\frac{ {{eval:abs(n)}} }{ {{q}} }x{{if:p!=0|{{p;+}}}}$."
 				]
 			}
+		},
+		{
+			"statement": "La droite $d$ est tracée en pointillés dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nasymptotes: x={{a}}\npoints: A({{a}} ; {{ya}}), B({{a}} ; {{yb}})\ntaille: moyenne\ndescription: Droite verticale d tracée dans un repère gradué de 1 en 1, passant par les points A et B, qui ont la même abscisse.\n```\n\nDonne l'**équation réduite** de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yb",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["yb - ya >= 3", "ya != a", "ya != -(a)", "yb != a", "yb != -(a)"],
+			"blanks": [
+				{
+					"expectedAnswer": "x={{a}}",
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedErrors": [
+						{
+							"answer": "y={{a}}",
+							"message": "Tu as donné une droite horizontale : $d$ est verticale, tous ses points ont la même abscisse.",
+							"label": "Horizontale au lieu de verticale"
+						},
+						{
+							"answer": "x={{ya}}",
+							"message": "Tu as écrit l'ordonnée d'un point : l'équation d'une droite verticale donne l'abscisse commune à tous ses points.",
+							"label": "Ordonnée de A au lieu de l'abscisse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même abscisse, ${{a}}$ : la droite $d$ est **verticale**. Elle n'a pas de pente, son équation réduite n'est pas de la forme $y=mx+p$.",
+					"Tous les points de $d$, et eux seuls, ont pour abscisse ${{a}}$ : $d$ a pour équation réduite $\\textcolor{{{color:primary.0}}}{x={{a}}}$."
+				]
+			},
+			"hint": "Compare les coordonnées de $A$ et de $B$ : laquelle ne change pas quand on se déplace sur la droite ?"
 		}
 	],
 	"testSpecs": [
@@ -213,6 +257,73 @@
 			},
 			"description": "Erreur : pente renversée (3/2 au lieu de 2/3)",
 			"variationIndex": 1
+		},
+		{
+			"description": "Verticale par A(3 ; −2) et B(3 ; 4) : x = 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["x=3"]
+		},
+		{
+			"description": "Erreur : horizontale y = 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une droite horizontale : $d$ est verticale, tous ses points ont la même abscisse."
+			},
+			"answers": ["y=3"]
+		},
+		{
+			"description": "Erreur : ordonnée de A, x = −2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'ordonnée d'un point : l'équation d'une droite verticale donne l'abscisse commune à tous ses points."
+			},
+			"answers": ["x=-2"]
+		},
+		{
+			"description": "Verticale par (−3 ; −2) et (−3 ; 4) : x = −3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["x=-3"]
+		},
+		{
+			"description": "Erreur : x = 3 sur la droite x = −3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["x=3"]
 		}
 	]
 }

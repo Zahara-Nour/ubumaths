@@ -119,6 +119,359 @@
 					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:(bx)/2;d}}-{{eval:(ax)/2;d;()}}\\\\{{eval:(by)/2;d}}-{{ay;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}{{eval:((bx)-(ax))/2;d}}\\\\{{eval:(by)/2-(ay);d}}\\end{pmatrix}}$."
 				]
 			}
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A\\left({{if:xa<0|-}}\\dfrac{ {{eval:abs(xa)}} }{ {{q3}} }\\,;\\,{{if:ya<0|-}}\\dfrac{ {{eval:abs(ya)}} }{ {{q3}} }\\right)$ et $B\\left({{if:xb<0|-}}\\dfrac{ {{eval:abs(xb)}} }{ {{q4}} }\\,;\\,{{if:yb<0|-}}\\dfrac{ {{eval:abs(yb)}} }{ {{q4}} }\\right)$.\n\nDonne les coordonnées du vecteur $\\overrightarrow{AB}$, en valeurs exactes.\n\n$$\\overrightarrow{AB}\\begin{pmatrix}?\\\\?\\end{pmatrix}$$",
+			"variables": [
+				{
+					"name": "q3",
+					"expression": "3"
+				},
+				{
+					"name": "q4",
+					"expression": "4"
+				},
+				{
+					"name": "sxa",
+					"expression": "1|-1"
+				},
+				{
+					"name": "kxa",
+					"expression": "0..2"
+				},
+				{
+					"name": "rxa",
+					"expression": "0|1"
+				},
+				{
+					"name": "xa",
+					"expression": "eval:(sxa)*((q3)*(kxa)+1+(rxa)*((q3)-2))"
+				},
+				{
+					"name": "sya",
+					"expression": "1|-1"
+				},
+				{
+					"name": "kya",
+					"expression": "0..2"
+				},
+				{
+					"name": "rya",
+					"expression": "0|1"
+				},
+				{
+					"name": "ya",
+					"expression": "eval:(sya)*((q3)*(kya)+1+(rya)*((q3)-2))"
+				},
+				{
+					"name": "sxb",
+					"expression": "1|-1"
+				},
+				{
+					"name": "kxb",
+					"expression": "0..2"
+				},
+				{
+					"name": "rxb",
+					"expression": "0|1"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:(sxb)*((q4)*(kxb)+1+(rxb)*((q4)-2))"
+				},
+				{
+					"name": "syb",
+					"expression": "1|-1"
+				},
+				{
+					"name": "kyb",
+					"expression": "0..2"
+				},
+				{
+					"name": "ryb",
+					"expression": "0|1"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:(syb)*((q4)*(kyb)+1+(ryb)*((q4)-2))"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(xb)/4-(xa)/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(xa)/3-(xb)/4}}",
+							"message": "Tu as calculé les coordonnées de $A$ moins celles de $B$ : c'est l'origine qu'on retranche à l'extrémité.",
+							"label": "A − B"
+						},
+						{
+							"answer": "{{eval:(xb)-(xa)}}",
+							"message": "On ne soustrait pas les dénominateurs : réduis d'abord les deux fractions au dénominateur $12$.",
+							"label": "Numérateurs et dénominateurs soustraits"
+						},
+						{
+							"answer": "{{eval:((xb)-(xa))/12}}",
+							"message": "Pour passer au dénominateur $12$, multiplie aussi les numérateurs : par $3$ pour les quarts, par $4$ pour les tiers.",
+							"label": "Numérateurs non multipliés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(yb)/4-(ya)/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ya)/3-(yb)/4}}",
+							"message": "Tu as calculé les coordonnées de $A$ moins celles de $B$ : c'est l'origine qu'on retranche à l'extrémité.",
+							"label": "A − B"
+						},
+						{
+							"answer": "{{eval:(yb)-(ya)}}",
+							"message": "On ne soustrait pas les dénominateurs : réduis d'abord les deux fractions au dénominateur $12$.",
+							"label": "Numérateurs et dénominateurs soustraits"
+						},
+						{
+							"answer": "{{eval:((yb)-(ya))/12}}",
+							"message": "Pour passer au dénominateur $12$, multiplie aussi les numérateurs : par $3$ pour les quarts, par $4$ pour les tiers.",
+							"label": "Numérateurs non multipliés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}$ : on retranche les coordonnées de l'origine $A$ à celles de l'extrémité $B$. Les tiers et les quarts se retranchent au même dénominateur $12$.",
+					"$x_B-x_A={{if:xb<0|-}}\\dfrac{ {{eval:abs(xb)}} }{ {{q4}} }-{{if:xa<0|\\left(-\\dfrac{ {{eval:abs(xa)}} }{ {{q3}} }\\right)|\\dfrac{ {{xa}} }{ {{q3}} }}}=\\dfrac{ {{eval:3*(xb)}}-{{eval:4*(xa);()}} }{12}=\\textcolor{{{color:primary.0}}}{{{eval:(xb)/4-(xa)/3}}}$.",
+					"$y_B-y_A={{if:yb<0|-}}\\dfrac{ {{eval:abs(yb)}} }{ {{q4}} }-{{if:ya<0|\\left(-\\dfrac{ {{eval:abs(ya)}} }{ {{q3}} }\\right)|\\dfrac{ {{ya}} }{ {{q3}} }}}=\\dfrac{ {{eval:3*(yb)}}-{{eval:4*(ya);()}} }{12}=\\textcolor{{{color:primary.1}}}{{{eval:(yb)/4-(ya)/3}}}$."
+				]
+			},
+			"hint": "Les coordonnées de $\\overrightarrow{AB}$ sont $x_B-x_A$ et $y_B-y_A$. Pour soustraire des tiers et des quarts, mets-les d'abord au même dénominateur."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère le point $A({{ax}}\\,;\\,{{ay}})$ et le vecteur $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$.\n\nDonne les coordonnées du point $A'$, image de $A$ par la translation de vecteur $\\vec{u}$.\n\n$$A'(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6"
+				},
+				{
+					"name": "ay",
+					"expression": "-6..6"
+				},
+				{
+					"name": "u1",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["abs(ax+u1) <= 9", "abs(ay+u2) <= 9"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(ax)+(u1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ax)-(u1)}}",
+							"message": "Tu as soustrait : on ajoute les coordonnées de $\\vec{u}$ à celles de $A$.",
+							"label": "Soustraction"
+						},
+						{
+							"answer": "{{eval:(u1)-(ax)}}",
+							"message": "On cherche un point, pas un vecteur : ajoute les coordonnées de $\\vec{u}$ à celles de $A$.",
+							"label": "u − A"
+						},
+						{
+							"answer": "{{eval:(ax)+(u2)}}",
+							"message": "Abscisse avec abscisse : l'abscisse de $A'$ utilise la première coordonnée de $\\vec{u}$.",
+							"label": "Coordonnées de u échangées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(ay)+(u2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ay)-(u2)}}",
+							"message": "Tu as soustrait : on ajoute les coordonnées de $\\vec{u}$ à celles de $A$.",
+							"label": "Soustraction"
+						},
+						{
+							"answer": "{{eval:(u2)-(ay)}}",
+							"message": "On cherche un point, pas un vecteur : ajoute les coordonnées de $\\vec{u}$ à celles de $A$.",
+							"label": "u − A"
+						},
+						{
+							"answer": "{{eval:(ay)+(u1)}}",
+							"message": "Ordonnée avec ordonnée : l'ordonnée de $A'$ utilise la seconde coordonnée de $\\vec{u}$.",
+							"label": "Coordonnées de u échangées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A'$ est l'image de $A$ par la translation de vecteur $\\vec{u}$ : $\\overrightarrow{AA'}=\\vec{u}$, donc $x_{A'}-x_A={{u1}}$ et $y_{A'}-y_A={{u2}}$. On **ajoute** les coordonnées de $\\vec{u}$ à celles de $A$.",
+					"$x_{A'}={{ax}}+{{u1;()}}=\\textcolor{{{color:primary.0}}}{{{eval:(ax)+(u1)}}}$ et $y_{A'}={{ay}}+{{u2;()}}=\\textcolor{{{color:primary.1}}}{{{eval:(ay)+(u2)}}}$."
+				]
+			},
+			"hint": "Translater $A$ de vecteur $\\vec{u}$, c'est le déplacer de $\\vec{u}$ : $\\overrightarrow{AA'}=\\vec{u}$."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, le point $A'({{bx}}\\,;\\,{{by}})$ est l'image d'un point $A$ par la translation de vecteur $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$.\n\nDonne les coordonnées du point $A$.\n\n$$A(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "bx",
+					"expression": "-6..6"
+				},
+				{
+					"name": "by",
+					"expression": "-6..6"
+				},
+				{
+					"name": "u1",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["abs(bx-u1) <= 9", "abs(by-u2) <= 9"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(bx)-(u1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(bx)+(u1)}}",
+							"message": "Tu as appliqué la translation à $A'$ : c'est $A$ qu'elle envoie sur $A'$, il faut donc retirer $\\vec{u}$.",
+							"label": "A' + u"
+						},
+						{
+							"answer": "{{eval:(u1)-(bx)}}",
+							"message": "Tu as calculé $x_{\\vec{u}}-x_{A'}$ : c'est l'inverse, $x_A=x_{A'}-x_{\\vec{u}}$.",
+							"label": "u − A'"
+						},
+						{
+							"answer": "{{eval:(bx)-(u2)}}",
+							"message": "Abscisse avec abscisse : l'abscisse de $A$ utilise la première coordonnée de $\\vec{u}$.",
+							"label": "Coordonnées de u échangées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(by)-(u2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(by)+(u2)}}",
+							"message": "Tu as appliqué la translation à $A'$ : c'est $A$ qu'elle envoie sur $A'$, il faut donc retirer $\\vec{u}$.",
+							"label": "A' + u"
+						},
+						{
+							"answer": "{{eval:(u2)-(by)}}",
+							"message": "Tu as calculé $y_{\\vec{u}}-y_{A'}$ : c'est l'inverse, $y_A=y_{A'}-y_{\\vec{u}}$.",
+							"label": "u − A'"
+						},
+						{
+							"answer": "{{eval:(by)-(u1)}}",
+							"message": "Ordonnée avec ordonnée : l'ordonnée de $A$ utilise la seconde coordonnée de $\\vec{u}$.",
+							"label": "Coordonnées de u échangées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La translation de vecteur $\\vec{u}$ envoie $A$ sur $A'$ : $\\overrightarrow{AA'}=\\vec{u}$, donc $x_{A'}-x_A={{u1}}$, soit $x_A=x_{A'}-({{u1}})$. On **retranche** les coordonnées de $\\vec{u}$ à celles de $A'$.",
+					"$x_A={{bx}}-{{u1;()}}=\\textcolor{{{color:primary.0}}}{{{eval:(bx)-(u1)}}}$ et $y_A={{by}}-{{u2;()}}=\\textcolor{{{color:primary.1}}}{{{eval:(by)-(u2)}}}$."
+				]
+			},
+			"hint": "La translation envoie $A$ sur $A'$ : $\\overrightarrow{AA'}=\\vec{u}$. On connaît l'extrémité $A'$, on cherche l'origine $A$."
+		},
+		{
+			"statement": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, on considère les points $A({{ax}}\\,;\\,{{ay}})$, $B({{eval:(ax)+(u1)}}\\,;\\,{{eval:(ay)+(u2)}})$ et $C({{cx}}\\,;\\,{{cy}})$.\n\nDonne les coordonnées du point $D$ tel que $\\overrightarrow{CD}={{k}}\\overrightarrow{AB}$.\n\n$$D(?\\,;\\,?)$$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				},
+				{
+					"name": "u1",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "cx",
+					"expression": "-5..5"
+				},
+				{
+					"name": "cy",
+					"expression": "-5..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": ["abs(cx+(k)*(u1)) <= 14", "abs(cy+(k)*(u2)) <= 14"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(cx)+(k)*(u1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cx)+(u1)}}",
+							"message": "N'oublie pas le coefficient : $\\overrightarrow{CD}$ vaut ${{k}}$ fois $\\overrightarrow{AB}$.",
+							"label": "Coefficient oublié"
+						},
+						{
+							"answer": "{{eval:(k)*(u1)}}",
+							"message": "Ce sont les coordonnées du vecteur $\\overrightarrow{CD}$ : ajoute-les à celles de $C$ pour avoir le point $D$.",
+							"label": "Vecteur au lieu du point"
+						},
+						{
+							"answer": "{{eval:(cx)-(k)*(u1)}}",
+							"message": "$\\overrightarrow{AB}$ se calcule $x_B-x_A$ : extrémité moins origine.",
+							"label": "AB à l'envers"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(cy)+(k)*(u2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(cy)+(u2)}}",
+							"message": "N'oublie pas le coefficient : $\\overrightarrow{CD}$ vaut ${{k}}$ fois $\\overrightarrow{AB}$.",
+							"label": "Coefficient oublié"
+						},
+						{
+							"answer": "{{eval:(k)*(u2)}}",
+							"message": "Ce sont les coordonnées du vecteur $\\overrightarrow{CD}$ : ajoute-les à celles de $C$ pour avoir le point $D$.",
+							"label": "Vecteur au lieu du point"
+						},
+						{
+							"answer": "{{eval:(cy)-(k)*(u2)}}",
+							"message": "$\\overrightarrow{AB}$ se calcule $y_B-y_A$ : extrémité moins origine.",
+							"label": "AB à l'envers"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}$ : on retranche les coordonnées de l'origine $A$ à celles de l'extrémité $B$. $\\overrightarrow{AB}\\begin{pmatrix}{{eval:(ax)+(u1)}}-{{ax;()}}\\\\{{eval:(ay)+(u2)}}-{{ay;()}}\\end{pmatrix}$, soit $\\overrightarrow{AB}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$.",
+					"$\\overrightarrow{CD}={{k}}\\overrightarrow{AB}$ a pour coordonnées $\\begin{pmatrix}{{k}}\\times{{u1;()}}\\\\{{k}}\\times{{u2;()}}\\end{pmatrix}=\\begin{pmatrix}{{eval:(k)*(u1)}}\\\\{{eval:(k)*(u2)}}\\end{pmatrix}$.",
+					"$x_D-x_C={{eval:(k)*(u1)}}$, donc $x_D={{cx}}+{{eval:(k)*(u1);()}}=\\textcolor{{{color:primary.0}}}{{{eval:(cx)+(k)*(u1)}}}$ ; de même, $y_D={{cy}}+{{eval:(k)*(u2);()}}=\\textcolor{{{color:primary.1}}}{{{eval:(cy)+(k)*(u2)}}}$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$, puis celles de $\\overrightarrow{CD}$ : $D$ s'obtient en les ajoutant à celles de $C$."
 		}
 	],
 	"testSpecs": [
@@ -233,6 +586,387 @@
 			},
 			"description": "Erreur : A − B",
 			"variationIndex": 2
+		},
+		{
+			"description": "A(1/3 ; −4/3), B(3/4 ; −1/4) → (5/12 ; 13/12)",
+			"variationIndex": 3,
+			"variables": {
+				"q3": "3",
+				"q4": "4",
+				"sxa": "1",
+				"kxa": "0",
+				"rxa": "0",
+				"xa": "1",
+				"sya": "-1",
+				"kya": "1",
+				"rya": "0",
+				"ya": "-4",
+				"sxb": "1",
+				"kxb": "0",
+				"rxb": "1",
+				"xb": "3",
+				"syb": "-1",
+				"kyb": "0",
+				"ryb": "0",
+				"yb": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{5}{12}", "\\frac{13}{12}"]
+		},
+		{
+			"description": "Erreur : A − B",
+			"variationIndex": 3,
+			"variables": {
+				"q3": "3",
+				"q4": "4",
+				"sxa": "1",
+				"kxa": "0",
+				"rxa": "0",
+				"xa": "1",
+				"sya": "-1",
+				"kya": "1",
+				"rya": "0",
+				"ya": "-4",
+				"sxb": "1",
+				"kxb": "0",
+				"rxb": "1",
+				"xb": "3",
+				"syb": "-1",
+				"kyb": "0",
+				"ryb": "0",
+				"yb": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé les coordonnées de $A$ moins celles de $B$ : c'est l'origine qu'on retranche à l'extrémité."
+			},
+			"answers": ["-\\frac{5}{12}", "\\frac{13}{12}"]
+		},
+		{
+			"description": "Erreur : (3 − 1)/(4 − 3) = 2",
+			"variationIndex": 3,
+			"variables": {
+				"q3": "3",
+				"q4": "4",
+				"sxa": "1",
+				"kxa": "0",
+				"rxa": "0",
+				"xa": "1",
+				"sya": "-1",
+				"kya": "1",
+				"rya": "0",
+				"ya": "-4",
+				"sxb": "1",
+				"kxb": "0",
+				"rxb": "1",
+				"xb": "3",
+				"syb": "-1",
+				"kyb": "0",
+				"ryb": "0",
+				"yb": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les dénominateurs : réduis d'abord les deux fractions au dénominateur $12$."
+			},
+			"answers": ["2", "\\frac{13}{12}"]
+		},
+		{
+			"description": "Erreur : (3 − 1)/12 = 1/6",
+			"variationIndex": 3,
+			"variables": {
+				"q3": "3",
+				"q4": "4",
+				"sxa": "1",
+				"kxa": "0",
+				"rxa": "0",
+				"xa": "1",
+				"sya": "-1",
+				"kya": "1",
+				"rya": "0",
+				"ya": "-4",
+				"sxb": "1",
+				"kxb": "0",
+				"rxb": "1",
+				"xb": "3",
+				"syb": "-1",
+				"kyb": "0",
+				"ryb": "0",
+				"yb": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer au dénominateur $12$, multiplie aussi les numérateurs : par $3$ pour les quarts, par $4$ pour les tiers."
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{13}{12}"]
+		},
+		{
+			"description": "Erreur : y, (−1 + 4)/12 = 1/4",
+			"variationIndex": 3,
+			"variables": {
+				"q3": "3",
+				"q4": "4",
+				"sxa": "1",
+				"kxa": "0",
+				"rxa": "0",
+				"xa": "1",
+				"sya": "-1",
+				"kya": "1",
+				"rya": "0",
+				"ya": "-4",
+				"sxb": "1",
+				"kxb": "0",
+				"rxb": "1",
+				"xb": "3",
+				"syb": "-1",
+				"kyb": "0",
+				"ryb": "0",
+				"yb": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer au dénominateur $12$, multiplie aussi les numérateurs : par $3$ pour les quarts, par $4$ pour les tiers."
+			},
+			"answers": ["\\frac{5}{12}", "\\frac{1}{4}"]
+		},
+		{
+			"description": "A(2 ; −3), u(−5 ; 4) → A'(−3 ; 1)",
+			"variationIndex": 4,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"u1": "-5",
+				"u2": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3", "1"]
+		},
+		{
+			"description": "Erreur : A − u (7 ; …)",
+			"variationIndex": 4,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"u1": "-5",
+				"u2": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : on ajoute les coordonnées de $\\vec{u}$ à celles de $A$."
+			},
+			"answers": ["7", "1"]
+		},
+		{
+			"description": "Erreur : u − A (−7 ; …)",
+			"variationIndex": 4,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"u1": "-5",
+				"u2": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche un point, pas un vecteur : ajoute les coordonnées de $\\vec{u}$ à celles de $A$."
+			},
+			"answers": ["-7", "1"]
+		},
+		{
+			"description": "Erreur : 2 + 4 = 6",
+			"variationIndex": 4,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"u1": "-5",
+				"u2": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Abscisse avec abscisse : l'abscisse de $A'$ utilise la première coordonnée de $\\vec{u}$."
+			},
+			"answers": ["6", "1"]
+		},
+		{
+			"description": "Erreur : y, −3 − 4 = −7",
+			"variationIndex": 4,
+			"variables": {
+				"ax": "2",
+				"ay": "-3",
+				"u1": "-5",
+				"u2": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : on ajoute les coordonnées de $\\vec{u}$ à celles de $A$."
+			},
+			"answers": ["-3", "-7"]
+		},
+		{
+			"description": "A'(1 ; −2), u(3 ; −5) → A(−2 ; 3)",
+			"variationIndex": 5,
+			"variables": {
+				"bx": "1",
+				"by": "-2",
+				"u1": "3",
+				"u2": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2", "3"]
+		},
+		{
+			"description": "Erreur : A' + u (4 ; −7)",
+			"variationIndex": 5,
+			"variables": {
+				"bx": "1",
+				"by": "-2",
+				"u1": "3",
+				"u2": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué la translation à $A'$ : c'est $A$ qu'elle envoie sur $A'$, il faut donc retirer $\\vec{u}$."
+			},
+			"answers": ["4", "3"]
+		},
+		{
+			"description": "Erreur : u − A' (2)",
+			"variationIndex": 5,
+			"variables": {
+				"bx": "1",
+				"by": "-2",
+				"u1": "3",
+				"u2": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $x_{\\vec{u}}-x_{A'}$ : c'est l'inverse, $x_A=x_{A'}-x_{\\vec{u}}$."
+			},
+			"answers": ["2", "3"]
+		},
+		{
+			"description": "Erreur : 1 − (−5) = 6",
+			"variationIndex": 5,
+			"variables": {
+				"bx": "1",
+				"by": "-2",
+				"u1": "3",
+				"u2": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Abscisse avec abscisse : l'abscisse de $A$ utilise la première coordonnée de $\\vec{u}$."
+			},
+			"answers": ["6", "3"]
+		},
+		{
+			"description": "Erreur : y, A' + u (−7)",
+			"variationIndex": 5,
+			"variables": {
+				"bx": "1",
+				"by": "-2",
+				"u1": "3",
+				"u2": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué la translation à $A'$ : c'est $A$ qu'elle envoie sur $A'$, il faut donc retirer $\\vec{u}$."
+			},
+			"answers": ["-2", "-7"]
+		},
+		{
+			"description": "CD = −3 AB → D(−7 ; 7)",
+			"variationIndex": 6,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "2",
+				"u2": "-1",
+				"cx": "-1",
+				"cy": "4",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-7", "7"]
+		},
+		{
+			"description": "Erreur : coefficient oublié (1 ; 3)",
+			"variationIndex": 6,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "2",
+				"u2": "-1",
+				"cx": "-1",
+				"cy": "4",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le coefficient : $\\overrightarrow{CD}$ vaut $-3$ fois $\\overrightarrow{AB}$."
+			},
+			"answers": ["1", "7"]
+		},
+		{
+			"description": "Erreur : vecteur CD (−6 ; 3)",
+			"variationIndex": 6,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "2",
+				"u2": "-1",
+				"cx": "-1",
+				"cy": "4",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur $\\overrightarrow{CD}$ : ajoute-les à celles de $C$ pour avoir le point $D$."
+			},
+			"answers": ["-6", "7"]
+		},
+		{
+			"description": "Erreur : AB à l'envers (5 ; 1)",
+			"variationIndex": 6,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "2",
+				"u2": "-1",
+				"cx": "-1",
+				"cy": "4",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AB}$ se calcule $x_B - x_A$ : extrémité moins origine."
+			},
+			"answers": ["5", "7"]
+		},
+		{
+			"description": "Erreur : y, AB à l'envers (1)",
+			"variationIndex": 6,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "2",
+				"u2": "-1",
+				"cx": "-1",
+				"cy": "4",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AB}$ se calcule $y_B - y_A$ : extrémité moins origine."
+			},
+			"answers": ["-7", "1"]
 		}
 	]
 }

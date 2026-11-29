@@ -1,0 +1,761 @@
+{
+	"rangement": {
+		"noeud": "Matrices > Systèmes linéaires > résolution",
+		"point": null
+	},
+	"title": "Problème à deux inconnues",
+	"description": "Mettre en équation un problème à deux inconnues (têtes et pattes, deux achats, âges) et résoudre le système obtenu ; pièges : inconnues échangées, division oubliée, montants additionnés en combinant, âge futur sans les années. Hors programme de Seconde.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans une basse-cour, il n'y a que des poules et des lapins. Charlie compte ${{T}}$ têtes et ${{P}}$ pattes.\n\nCombien y a-t-il de poules ? de lapins ?\n\nNombre de poules : $?$\n\nNombre de lapins : $?$",
+			"variables": [
+				{
+					"name": "n1",
+					"expression": "6..20"
+				},
+				{
+					"name": "n2",
+					"expression": "4..15"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n1+n2"
+				},
+				{
+					"name": "P",
+					"expression": "eval:2*n1+4*n2"
+				}
+			],
+			"conditions": ["n1 != n2", "n1 != 2*n2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n2}}",
+							"message": "Tu as échangé les poules et les lapins.",
+							"label": "Poules et lapins échangés"
+						},
+						{
+							"answer": "{{eval:n1-n2}}",
+							"message": "Ton nombre de poules vient d'un nombre de lapins faux : chaque lapin a $2$ pattes de plus qu'une poule, divise les pattes en trop par $2$.",
+							"label": "Lapins non divisés par 2, puis poules"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n1}}",
+							"message": "Tu as échangé les poules et les lapins.",
+							"label": "Poules et lapins échangés"
+						},
+						{
+							"answer": "{{eval:2*n2}}",
+							"message": "Tu as trouvé le nombre de pattes en trop des lapins : chaque lapin en a $2$ de plus qu'une poule, il reste à diviser par $2$.",
+							"label": "Division par 2 oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $p$ le nombre de poules et $\\ell$ le nombre de lapins. Chaque animal a une tête ; une poule a $2$ pattes, un lapin $4$ :",
+					"$$\\begin{cases} p + \\ell = {{T}} \\\\ 2p + 4\\ell = {{P}} \\end{cases}$$",
+					"On multiplie la première équation par $2$ et on la soustrait de la seconde : $2\\ell = {{P}} - {{eval:2*T}} = {{eval:P-2*T}}$, donc $\\ell = \\textcolor{{{color:primary.0}}}{{{n2}}}$.",
+					"Puis $p = {{T}} - {{n2}} = \\textcolor{{{color:primary.0}}}{{{n1}}}$.",
+					"Vérification : ${{n1}} \\times 2 + {{n2}} \\times 4 = {{P}}$ pattes. Il y a $\\textcolor{{{color:primary.0}}}{{{n1}}}$ poules et $\\textcolor{{{color:primary.0}}}{{{n2}}}$ lapins."
+				]
+			},
+			"hint": "Choisis deux inconnues, le nombre de poules et le nombre de lapins, puis écris une équation pour les têtes et une pour les pattes."
+		},
+		{
+			"statement": "Dans une papeterie, Camille achète ${{u1}}$ cahiers et ${{v1}}$ stylos pour ${{eval:(T1/10)[€]}}$. Sacha achète ${{u2}}$ cahiers et ${{v2}}$ stylos, les mêmes, pour ${{eval:(T2/10)[€]}}$.\n\nQuel est le prix d'un cahier ? d'un stylo ?\n\nUn cahier coûte $?$ €.\n\nUn stylo coûte $?$ €.",
+			"variables": [
+				{
+					"name": "pc",
+					"expression": "15..40"
+				},
+				{
+					"name": "ps",
+					"expression": "5..15"
+				},
+				{
+					"name": "u1",
+					"expression": "2..5"
+				},
+				{
+					"name": "v1",
+					"expression": "2..4"
+				},
+				{
+					"name": "u2",
+					"expression": "2..4"
+				},
+				{
+					"name": "v2",
+					"expression": "2..6"
+				},
+				{
+					"name": "T1",
+					"expression": "eval:u1*pc+v1*ps"
+				},
+				{
+					"name": "T2",
+					"expression": "eval:u2*pc+v2*ps"
+				}
+			],
+			"conditions": [
+				"(u1*v2-u2*v1) != 0",
+				"u1 != u2",
+				"pc != ps",
+				"ps*10*(u1*v2-u2*v1) != T1*v2+T2*v1",
+				"pc*10*v1 != T1+u1*pc"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:pc/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ps/10;d}}",
+							"message": "Tu as échangé le prix d'un cahier et celui d'un stylo.",
+							"label": "Prix échangés"
+						},
+						{
+							"answer": "{{eval:(T1*v2+T2*v1)/(10*(u1*v2-u2*v1))}}",
+							"message": "En soustrayant les deux équations, soustrais aussi les montants payés : tu les as additionnés.",
+							"label": "Montants additionnés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ps/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:pc/10;d}}",
+							"message": "Tu as échangé le prix d'un cahier et celui d'un stylo.",
+							"label": "Prix échangés"
+						},
+						{
+							"answer": "{{eval:(T1+u1*pc)/(10*v1)}}",
+							"message": "Attention au signe : pour isoler le prix des stylos, retire le prix des cahiers du montant payé.",
+							"label": "Signe en isolant le prix du stylo"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $c$ le prix d'un cahier et $s$ celui d'un stylo, en euros :",
+					"$$\\begin{cases} {{u1}}c + {{v1}}s = {{eval:T1/10;d}} \\\\ {{u2}}c + {{v2}}s = {{eval:T2/10;d}} \\end{cases}$$",
+					"On élimine $s$ : on multiplie la première équation par ${{v2}}$, la seconde par ${{v1}}$, et on soustrait : ${{eval:u1*v2-u2*v1}}c = {{eval:(T1*v2-T2*v1)/10;d}}$, donc $c = \\textcolor{{{color:primary.0}}}{{{eval:pc/10;d}}}$.",
+					"Puis ${{v1}}s = {{eval:T1/10;d}} - {{u1}} \\times {{eval:pc/10;d}} = {{eval:v1*ps/10;d}}$, donc $s = \\textcolor{{{color:primary.0}}}{{{eval:ps/10;d}}}$.",
+					"Un cahier coûte ${{eval:(pc/10)[€]}}$ et un stylo ${{eval:(ps/10)[€]}}$."
+				]
+			},
+			"hint": "Choisis deux inconnues, le prix d'un cahier et celui d'un stylo, et écris une équation par achat. Puis résous le système par combinaison."
+		},
+		{
+			"statement": "Aujourd'hui, Alex a ${{k}}$ fois l'âge de Lou. Dans ${{n}}$ ans, Alex aura le double de l'âge de Lou.\n\nQuel âge ont-ils aujourd'hui ?\n\nÂge d'Alex : $?$ ans\n\nÂge de Lou : $?$ ans",
+			"variables": [
+				{
+					"name": "y0",
+					"expression": "5..12"
+				},
+				{
+					"name": "k",
+					"expression": "3|4"
+				},
+				{
+					"name": "x0",
+					"expression": "eval:k*y0"
+				},
+				{
+					"name": "n",
+					"expression": "eval:y0*(k-2)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y0}}",
+							"message": "Tu as donné l'âge de Lou à la place de celui d'Alex.",
+							"label": "Âges échangés"
+						},
+						{
+							"answer": "{{eval:2*k*y0}}",
+							"message": "Ton âge d'Alex vient d'un âge de Lou faux : dans ${{n}}$ ans, Alex aussi aura vieilli de ${{n}}$ ans.",
+							"label": "Âge futur d'Alex sans les années, puis âge d'Alex"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"message": "Tu as donné l'âge d'Alex à la place de celui de Lou.",
+							"label": "Âges échangés"
+						},
+						{
+							"answer": "{{eval:2*y0}}",
+							"message": "Dans ${{n}}$ ans, Alex aussi aura vieilli : son âge futur est son âge d'aujourd'hui plus ${{n}}$.",
+							"label": "Âge futur d'Alex sans les années"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $a$ l'âge d'Alex et $\\ell$ celui de Lou aujourd'hui. Dans ${{n}}$ ans, ils auront $a + {{n}}$ et $\\ell + {{n}}$ ans :",
+					"$$\\begin{cases} a = {{k}}\\ell \\\\ a + {{n}} = 2\\left( \\ell + {{n}} \\right) \\end{cases}$$",
+					"On remplace $a$ par ${{k}}\\ell$ dans la seconde : ${{k}}\\ell + {{n}} = 2\\ell + {{eval:2*n}}$, donc {{if:k==3||${{eval:k-2}}\\ell = {{n}}$ et }}$\\ell = \\textcolor{{{color:primary.0}}}{{{y0}}}$.",
+					"Puis $a = {{k}} \\times {{y0}} = \\textcolor{{{color:primary.0}}}{{{x0}}}$.",
+					"Vérification : dans ${{n}}$ ans, Alex aura ${{eval:x0+n}}$ ans et Lou ${{eval:y0+n}}$ ans, la moitié. Alex a $\\textcolor{{{color:primary.0}}}{{{x0}}}$ ans et Lou $\\textcolor{{{color:primary.0}}}{{{y0}}}$ ans."
+				]
+			},
+			"hint": "Choisis deux inconnues, l'âge d'Alex et celui de Lou aujourd'hui. Dans quelques années, les deux auront vieilli du même nombre d'années."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "19 têtes, 52 pattes : 12 poules, 7 lapins",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "12",
+				"n2": "7",
+				"T": "19",
+				"P": "52"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12", "7"]
+		},
+		{
+			"description": "Erreur : poules et lapins échangés (poules)",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "12",
+				"n2": "7",
+				"T": "19",
+				"P": "52"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les poules et les lapins."
+			},
+			"answers": ["7", "7"]
+		},
+		{
+			"description": "Erreur : poules déduites de lapins non divisés",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "12",
+				"n2": "7",
+				"T": "19",
+				"P": "52"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton nombre de poules vient d'un nombre de lapins faux : chaque lapin a $2$ pattes de plus qu'une poule, divise les pattes en trop par $2$."
+			},
+			"answers": ["5", "7"]
+		},
+		{
+			"description": "Erreur : poules et lapins échangés (lapins)",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "12",
+				"n2": "7",
+				"T": "19",
+				"P": "52"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les poules et les lapins."
+			},
+			"answers": ["12", "12"]
+		},
+		{
+			"description": "Erreur : division par 2 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "12",
+				"n2": "7",
+				"T": "19",
+				"P": "52"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le nombre de pattes en trop des lapins : chaque lapin en a $2$ de plus qu'une poule, il reste à diviser par $2$."
+			},
+			"answers": ["12", "14"]
+		},
+		{
+			"description": "23 têtes, 74 pattes : 9 poules, 14 lapins",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "9",
+				"n2": "14",
+				"T": "23",
+				"P": "74"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9", "14"]
+		},
+		{
+			"description": "Erreur : poules et lapins échangés (poules)",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "9",
+				"n2": "14",
+				"T": "23",
+				"P": "74"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les poules et les lapins."
+			},
+			"answers": ["14", "14"]
+		},
+		{
+			"description": "Erreur : poules déduites de lapins non divisés",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "9",
+				"n2": "14",
+				"T": "23",
+				"P": "74"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton nombre de poules vient d'un nombre de lapins faux : chaque lapin a $2$ pattes de plus qu'une poule, divise les pattes en trop par $2$."
+			},
+			"answers": ["-5", "14"]
+		},
+		{
+			"description": "Erreur : poules et lapins échangés (lapins)",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "9",
+				"n2": "14",
+				"T": "23",
+				"P": "74"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les poules et les lapins."
+			},
+			"answers": ["9", "9"]
+		},
+		{
+			"description": "Erreur : division par 2 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n1": "9",
+				"n2": "14",
+				"T": "23",
+				"P": "74"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le nombre de pattes en trop des lapins : chaque lapin en a $2$ de plus qu'une poule, il reste à diviser par $2$."
+			},
+			"answers": ["9", "28"]
+		},
+		{
+			"description": "Achats : cahier 2,5 €, stylo 1,2 €",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "25",
+				"ps": "12",
+				"u1": "3",
+				"v1": "2",
+				"u2": "2",
+				"v2": "5",
+				"T1": "99",
+				"T2": "110"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2,5", "1,2"]
+		},
+		{
+			"description": "Achats : prix écrits avec deux décimales",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "25",
+				"ps": "12",
+				"u1": "3",
+				"v1": "2",
+				"u2": "2",
+				"v2": "5",
+				"T1": "99",
+				"T2": "110"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2,50", "1,20"]
+		},
+		{
+			"description": "Erreur : prix échangés (cahier)",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "25",
+				"ps": "12",
+				"u1": "3",
+				"v1": "2",
+				"u2": "2",
+				"v2": "5",
+				"T1": "99",
+				"T2": "110"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le prix d'un cahier et celui d'un stylo."
+			},
+			"answers": ["1,2", "1,2"]
+		},
+		{
+			"description": "Erreur : montants additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "25",
+				"ps": "12",
+				"u1": "3",
+				"v1": "2",
+				"u2": "2",
+				"v2": "5",
+				"T1": "99",
+				"T2": "110"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En soustrayant les deux équations, soustrais aussi les montants payés : tu les as additionnés."
+			},
+			"answers": ["\\frac{13}{2}", "1,2"]
+		},
+		{
+			"description": "Erreur : prix échangés (stylo)",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "25",
+				"ps": "12",
+				"u1": "3",
+				"v1": "2",
+				"u2": "2",
+				"v2": "5",
+				"T1": "99",
+				"T2": "110"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le prix d'un cahier et celui d'un stylo."
+			},
+			"answers": ["2,5", "2,5"]
+		},
+		{
+			"description": "Erreur : signe en isolant le prix du stylo",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "25",
+				"ps": "12",
+				"u1": "3",
+				"v1": "2",
+				"u2": "2",
+				"v2": "5",
+				"T1": "99",
+				"T2": "110"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : pour isoler le prix des stylos, retire le prix des cahiers du montant payé."
+			},
+			"answers": ["2,5", "\\frac{87}{10}"]
+		},
+		{
+			"description": "Achats : cahier 3,2 €, stylo 0,7 €",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "32",
+				"ps": "7",
+				"u1": "2",
+				"v1": "3",
+				"u2": "4",
+				"v2": "2",
+				"T1": "85",
+				"T2": "142"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3,2", "0,7"]
+		},
+		{
+			"description": "Achats : prix écrits avec deux décimales",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "32",
+				"ps": "7",
+				"u1": "2",
+				"v1": "3",
+				"u2": "4",
+				"v2": "2",
+				"T1": "85",
+				"T2": "142"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3,20", "0,70"]
+		},
+		{
+			"description": "Erreur : prix échangés (cahier)",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "32",
+				"ps": "7",
+				"u1": "2",
+				"v1": "3",
+				"u2": "4",
+				"v2": "2",
+				"T1": "85",
+				"T2": "142"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le prix d'un cahier et celui d'un stylo."
+			},
+			"answers": ["0,7", "0,7"]
+		},
+		{
+			"description": "Erreur : montants additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "32",
+				"ps": "7",
+				"u1": "2",
+				"v1": "3",
+				"u2": "4",
+				"v2": "2",
+				"T1": "85",
+				"T2": "142"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En soustrayant les deux équations, soustrais aussi les montants payés : tu les as additionnés."
+			},
+			"answers": ["-\\frac{149}{20}", "0,7"]
+		},
+		{
+			"description": "Erreur : prix échangés (stylo)",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "32",
+				"ps": "7",
+				"u1": "2",
+				"v1": "3",
+				"u2": "4",
+				"v2": "2",
+				"T1": "85",
+				"T2": "142"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le prix d'un cahier et celui d'un stylo."
+			},
+			"answers": ["3,2", "3,2"]
+		},
+		{
+			"description": "Erreur : signe en isolant le prix du stylo",
+			"variationIndex": 1,
+			"variables": {
+				"pc": "32",
+				"ps": "7",
+				"u1": "2",
+				"v1": "3",
+				"u2": "4",
+				"v2": "2",
+				"T1": "85",
+				"T2": "142"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : pour isoler le prix des stylos, retire le prix des cahiers du montant payé."
+			},
+			"answers": ["3,2", "\\frac{149}{30}"]
+		},
+		{
+			"description": "Âges : Alex 24 ans, Lou 8 ans",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "8",
+				"k": "3",
+				"x0": "24",
+				"n": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["24", "8"]
+		},
+		{
+			"description": "Erreur : âges échangés (Alex)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "8",
+				"k": "3",
+				"x0": "24",
+				"n": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'âge de Lou à la place de celui d'Alex."
+			},
+			"answers": ["8", "8"]
+		},
+		{
+			"description": "Erreur : âge d'Alex déduit d'un âge de Lou faux",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "8",
+				"k": "3",
+				"x0": "24",
+				"n": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton âge d'Alex vient d'un âge de Lou faux : dans $8$ ans, Alex aussi aura vieilli de $8$ ans."
+			},
+			"answers": ["48", "8"]
+		},
+		{
+			"description": "Erreur : âges échangés (Lou)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "8",
+				"k": "3",
+				"x0": "24",
+				"n": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'âge d'Alex à la place de celui de Lou."
+			},
+			"answers": ["24", "24"]
+		},
+		{
+			"description": "Erreur : âge futur d'Alex sans les années",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "8",
+				"k": "3",
+				"x0": "24",
+				"n": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $8$ ans, Alex aussi aura vieilli : son âge futur est son âge d'aujourd'hui plus $8$."
+			},
+			"answers": ["24", "16"]
+		},
+		{
+			"description": "Âges : Alex 24 ans, Lou 6 ans",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "6",
+				"k": "4",
+				"x0": "24",
+				"n": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["24", "6"]
+		},
+		{
+			"description": "Erreur : âges échangés (Alex)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "6",
+				"k": "4",
+				"x0": "24",
+				"n": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'âge de Lou à la place de celui d'Alex."
+			},
+			"answers": ["6", "6"]
+		},
+		{
+			"description": "Erreur : âge d'Alex déduit d'un âge de Lou faux",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "6",
+				"k": "4",
+				"x0": "24",
+				"n": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton âge d'Alex vient d'un âge de Lou faux : dans $12$ ans, Alex aussi aura vieilli de $12$ ans."
+			},
+			"answers": ["48", "6"]
+		},
+		{
+			"description": "Erreur : âges échangés (Lou)",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "6",
+				"k": "4",
+				"x0": "24",
+				"n": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'âge d'Alex à la place de celui de Lou."
+			},
+			"answers": ["24", "24"]
+		},
+		{
+			"description": "Erreur : âge futur d'Alex sans les années",
+			"variationIndex": 2,
+			"variables": {
+				"y0": "6",
+				"k": "4",
+				"x0": "24",
+				"n": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $12$ ans, Alex aussi aura vieilli : son âge futur est son âge d'aujourd'hui plus $12$."
+			},
+			"answers": ["24", "12"]
+		}
+	]
+}

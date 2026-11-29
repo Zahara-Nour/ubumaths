@@ -157,6 +157,61 @@
 					"$\\vec{u}={{k}}\\vec{v}$ : $\\vec{u}$ est un multiple de $\\vec{v}$, ils sont **colinéaires**. Le coefficient ${{k}}$ est {{if:k>0|positif : **même sens**|négatif : **sens contraires**}}."
 				]
 			}
+		},
+		{
+			"statement": "Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont représentés ci-dessous.\n\n```figure\nfenetre: 0 ; 20 ; 0 ; 12\naxes: non\ngrille: 1\ntaille: moyenne\ndescription: Quadrillage ; à gauche la flèche u, à droite la flèche v.\n---\nvecteur({{a}}, {{b}}, ancre=({{oxu}}, {{oyu}}))\ntexte({{eval:round(100*((oxu)+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((oyu)+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"u⃗\")\nvecteur({{vx}}, {{vy}}, ancre=({{oxv}}, {{oyv}}))\ntexte({{eval:round(100*((oxv)+(vx)/2-0.6*(vy)/sqrt((vx)^2+(vy)^2)))/100;d}}, {{eval:round(100*((oyv)+(vy)/2+0.6*(vx)/sqrt((vx)^2+(vy)^2)))/100;d}}, \"v⃗\")\n```\n\nCoche **toutes** les phrases vraies. Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont…\n\n```choix\nplusieurs: oui\n- égaux\n- opposés\n- colinéaires\n- de même norme\n- de même sens\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "vx",
+					"expression": "eval:(((a))*(1-min(abs((t)-(0)),1))+(-(a))*(1-min(abs((t)-(1)),1))+(2*(a))*(1-min(abs((t)-(2)),1))+(-2*(a))*(1-min(abs((t)-(3)),1))+((a)/abs(a)*abs(b))*(1-min(abs((t)-(4)),1)))"
+				},
+				{
+					"name": "vy",
+					"expression": "eval:(((b))*(1-min(abs((t)-(0)),1))+(-(b))*(1-min(abs((t)-(1)),1))+(2*(b))*(1-min(abs((t)-(2)),1))+(-2*(b))*(1-min(abs((t)-(3)),1))+((b)/abs(b)*abs(a))*(1-min(abs((t)-(4)),1)))"
+				},
+				{
+					"name": "oxu",
+					"expression": "eval:5-floor((a)/2)"
+				},
+				{
+					"name": "oyu",
+					"expression": "eval:6-floor((b)/2)"
+				},
+				{
+					"name": "oxv",
+					"expression": "eval:15-floor((vx)/2)"
+				},
+				{
+					"name": "oyv",
+					"expression": "eval:6-floor((vy)/2)"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|0;2;3;4|{{if:t==1|1;2;3|{{if:t==2|2;4|{{if:t==3|2|3}}}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Deux vecteurs non nuls sont colinéaires** lorsqu'ils ont **la même direction** (des flèches parallèles) : l'un est un multiple de l'autre. Le **sens** ne se compare que pour des vecteurs colinéaires ; la **norme** est la longueur de la flèche.",
+					"$\\vec{u}$ avance de ${{a}}$ horizontalement et de ${{b}}$ verticalement ; $\\vec{v}$ avance de ${{vx}}$ et de ${{vy}}$.",
+					"{{if:t==0|$\\vec{v}=\\vec{u}$ : même direction, même sens, même norme. Les vecteurs sont **égaux**, donc aussi **colinéaires**, **de même sens** et **de même norme**.|{{if:t==1|$\\vec{v}=-\\vec{u}$ : même direction, même norme, sens contraires. Les vecteurs sont **opposés**, donc aussi **colinéaires** et **de même norme**.|{{if:t==2|$\\vec{v}=2\\vec{u}$ : les vecteurs sont **colinéaires** et **de même sens**, mais $\\vec{v}$ est deux fois plus long : ni égaux, ni de même norme.|{{if:t==3|$\\vec{v}=-2\\vec{u}$ : les vecteurs sont **colinéaires**, de sens contraires, et $\\vec{v}$ est deux fois plus long : ni égaux, ni opposés, ni de même norme.|Les deux déplacements ne sont pas multipliés par le même nombre : les vecteurs **ne sont pas colinéaires** (ni égaux, ni opposés, ni de même sens, même si les flèches penchent du même côté). Mais $\\|\\vec{u}\\|^2={{eval:(a)^2}}+{{eval:(b)^2}}={{eval:(a)^2+(b)^2}}$ et $\\|\\vec{v}\\|^2={{eval:(vx)^2}}+{{eval:(vy)^2}}={{eval:(vx)^2+(vy)^2}}$ : ils sont **de même norme**.}}}}}}}}"
+				]
+			},
+			"hint": "Compare d'abord les directions : les deux déplacements de $\\vec{v}$ sont-ils ceux de $\\vec{u}$ multipliés par un même nombre ? Puis compare les longueurs des flèches."
 		}
 	],
 	"testSpecs": [
@@ -259,6 +314,196 @@
 			},
 			"description": "Erreur : sens contraires",
 			"variationIndex": 1
+		},
+		{
+			"description": "Égaux : égaux, colinéaires, même norme, même sens",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"a": "2",
+				"b": "-1",
+				"vx": "2",
+				"vy": "-1",
+				"oxu": "4",
+				"oyu": "7",
+				"oxv": "14",
+				"oyv": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;2;3;4"]
+		},
+		{
+			"description": "Incomplet (½) : « égaux » seul",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"a": "2",
+				"b": "-1",
+				"vx": "2",
+				"vy": "-1",
+				"oxu": "4",
+				"oyu": "7",
+				"oxv": "14",
+				"oyv": "7"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Opposés : opposés, colinéaires, même norme",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"a": "-3",
+				"b": "1",
+				"vx": "3",
+				"vy": "-1",
+				"oxu": "7",
+				"oyu": "6",
+				"oxv": "14",
+				"oyv": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1;2;3"]
+		},
+		{
+			"description": "Incomplet (½) : opposés sans « même norme »",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"a": "-3",
+				"b": "1",
+				"vx": "3",
+				"vy": "-1",
+				"oxu": "7",
+				"oyu": "6",
+				"oxv": "14",
+				"oyv": "7"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["1;2"]
+		},
+		{
+			"description": "Erreur : opposés pris pour égaux",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"a": "-3",
+				"b": "1",
+				"vx": "3",
+				"vy": "-1",
+				"oxu": "7",
+				"oyu": "6",
+				"oxv": "14",
+				"oyv": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;2;3"]
+		},
+		{
+			"description": "v = 2u : colinéaires, même sens",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2",
+				"a": "1",
+				"b": "2",
+				"vx": "2",
+				"vy": "4",
+				"oxu": "5",
+				"oyu": "5",
+				"oxv": "14",
+				"oyv": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;4"]
+		},
+		{
+			"description": "v = −2u : colinéaires seulement",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"a": "1",
+				"b": "-2",
+				"vx": "-2",
+				"vy": "4",
+				"oxu": "5",
+				"oyu": "7",
+				"oxv": "16",
+				"oyv": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : v = −2u pris pour l'opposé",
+			"variationIndex": 2,
+			"variables": {
+				"t": "3",
+				"a": "1",
+				"b": "-2",
+				"vx": "-2",
+				"vy": "4",
+				"oxu": "5",
+				"oyu": "7",
+				"oxv": "16",
+				"oyv": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;2"]
+		},
+		{
+			"description": "Même norme, non colinéaires",
+			"variationIndex": 2,
+			"variables": {
+				"t": "4",
+				"a": "3",
+				"b": "1",
+				"vx": "1",
+				"vy": "3",
+				"oxu": "4",
+				"oyu": "6",
+				"oxv": "15",
+				"oyv": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : même sens apparent",
+			"variationIndex": 2,
+			"variables": {
+				"t": "4",
+				"a": "3",
+				"b": "1",
+				"vx": "1",
+				"vy": "3",
+				"oxu": "4",
+				"oyu": "6",
+				"oxv": "15",
+				"oyv": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
 		}
 	]
 }

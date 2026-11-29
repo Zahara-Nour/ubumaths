@@ -91,6 +91,85 @@
 					"{{if:z==1|**Propriété réciproque.** Si deux droites coupées par une sécante forment deux angles {{if:q==1|alternes-internes|correspondants}} de même mesure, alors elles sont parallèles. Ici, les deux angles mesurent ${{a}}^\\circ$ : $\\textcolor{{{color:primary.0}}}{\\text{oui}}$, $(d)$ et $(d')$ sont parallèles.|Si $(d)$ et $(d')$ étaient parallèles, ces deux angles auraient la même mesure. Or ${{a}}^\\circ \\neq {{b}}^\\circ$ : $\\textcolor{{{color:primary.0}}}{\\text{non}}$, les droites ne sont pas parallèles.}}"
 				]
 			}
+		},
+		{
+			"statement": "Les droites $(d)$ et $(d')$ sont **parallèles** ; les droites $(AC)$ et $(BD)$ se coupent en $O$.\n\n```figure\nfenetre: -5 ; 5 ; -3.2 ; 3.2\ndescription: Deux droites parallèles (d) et (d') ; les droites (AC) et (BD) se coupent en O, entre les deux parallèles : deux triangles OAB et OCD, en papillon. Angle OAB : {{al}} degrés ; angle ODC : {{be}} degrés.\n---\nO = point(0, 0, etiquette=\"droite\")\nA = point(-2*cos({{al}})/sin({{al}}), 2, etiquette=\"haut-gauche\")\nB = point(2*cos({{be}})/sin({{be}}), 2, etiquette=\"haut-droite\")\nC = point(-(-2*cos({{al}})/sin({{al}})), -2, etiquette=\"bas-droite\")\nD = point(-(2*cos({{be}})/sin({{be}})), -2, etiquette=\"bas-gauche\")\nD1 = point(-5, 2, visible=faux)\nD2 = point(5, 2, visible=faux)\nD3 = point(-5, -2, visible=faux)\nD4 = point(5, -2, visible=faux)\ndroite(D1, D2)\ndroite(D3, D4)\ndroite(A, C)\ndroite(B, D)\ntexte(-4.4, 2.35, \"(d)\")\ntexte(-4.4, -1.65, \"(d')\")\nangle(B, A, O, couleur=\"bleu\")\nangle(O, D, C, couleur=\"bleu\")\nangle(O, B, A, couleur=\"rouge\")\nangle(O, C, D, couleur=\"rouge\")\nangle(A, O, B, couleur=\"rouge\")\ntexte(-2*cos({{al}})/sin({{al}}) + 1.05*cos({{al}}/2), 2 - 1.05*sin({{al}}/2), \"{{al}}°\", couleur=\"bleu\")\ntexte(-(2*cos({{be}})/sin({{be}})) + 1.05*cos({{be}}/2), -2 + 1.05*sin({{be}}/2), \"{{be}}°\", couleur=\"bleu\")\n```\n\nCalcule les mesures des angles marqués en rouge.\n\n$\\widehat{OBA} = ?^\\circ$\n\n$\\widehat{OCD} = ?^\\circ$\n\n$\\widehat{AOB} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "al",
+					"expression": "40..70"
+				},
+				{
+					"name": "be",
+					"expression": "40..70"
+				}
+			],
+			"conditions": [
+				"abs((al)-(be)) >= 6",
+				"2*(al)+(be) != 180",
+				"(al)+2*(be) != 180",
+				"(al)+(be) != 90"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{be}}",
+					"expectedErrors": [
+						{
+							"answer": "{{al}}",
+							"message": "L'angle en B est alterne-interne avec l'angle en D : ils sont sur la même sécante (BD). Tu as pris l'angle en A.",
+							"label": "Angle de l'autre sécante"
+						},
+						{
+							"answer": "{{eval:180-(be)}}",
+							"message": "Des angles alternes-internes formés par deux parallèles ont la même mesure : ils ne sont pas supplémentaires.",
+							"label": "Supplémentaire au lieu d'égal"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{al}}",
+					"expectedErrors": [
+						{
+							"answer": "{{be}}",
+							"message": "L'angle en C est alterne-interne avec l'angle en A : ils sont sur la même sécante (AC). Tu as pris l'angle en D.",
+							"label": "Angle de l'autre sécante"
+						},
+						{
+							"answer": "{{eval:180-(al)}}",
+							"message": "Des angles alternes-internes formés par deux parallèles ont la même mesure : ils ne sont pas supplémentaires.",
+							"label": "Supplémentaire au lieu d'égal"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:180-(al)-(be)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(al)+(be)}}",
+							"message": "Tu as additionné les deux angles : dans un triangle, la somme des trois angles vaut 180°, on retranche les deux autres de 180°.",
+							"label": "Somme des deux angles"
+						},
+						{
+							"answer": "{{eval:180-(al)}}",
+							"message": "Dans le triangle OAB, il faut retrancher de 180° les deux autres angles, en A et en B.",
+							"label": "Un seul angle retranché"
+						},
+						{
+							"answer": "{{eval:180-(be)}}",
+							"message": "Dans le triangle OAB, il faut retrancher de 180° les deux autres angles, en A et en B.",
+							"label": "Un seul angle retranché"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\widehat{OBA}$ et $\\widehat{ODC}$ sont **alternes-internes** : formés par les parallèles $(d)$ et $(d')$ et la sécante $(BD)$, entre les deux droites, de part et d'autre de la sécante. Ils ont donc la même mesure : $\\widehat{OBA} = \\textcolor{{{color:primary.0}}}{{{be}}^\\circ}$.",
+					"De même, avec la sécante $(AC)$ : $\\widehat{OCD}$ et $\\widehat{OAB}$ sont alternes-internes, donc $\\widehat{OCD} = \\textcolor{{{color:primary.0}}}{{{al}}^\\circ}$.",
+					"Dans le triangle $OAB$, la somme des angles vaut $180^\\circ$ : $\\widehat{AOB} = 180^\\circ - {{al}}^\\circ - {{be}}^\\circ = \\textcolor{{{color:primary.0}}}{{{eval:180-(al)-(be)}}^\\circ}$."
+				]
+			},
+			"hint": "Pour chaque angle en rouge, cherche l'angle donné qui lui est alterne-interne, sur la même sécante. Pour l'angle en $O$, pense à la somme des angles d'un triangle."
 		}
 	],
 	"testSpecs": [
@@ -225,6 +304,109 @@
 			},
 			"description": "Erreur : oui, à l'œil",
 			"variationIndex": 1
+		},
+		{
+			"description": "OAB = 50°, ODC = 60° : OBA = 60°, OCD = 50°, AOB = 70°",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["60", "50", "70"]
+		},
+		{
+			"description": "Erreur : angle en B pris égal à l'angle en A",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle en B est alterne-interne avec l'angle en D : ils sont sur la même sécante (BD). Tu as pris l'angle en A."
+			},
+			"answers": ["50", "50", "70"]
+		},
+		{
+			"description": "Erreur : 180 − 60 = 120 pour l'angle en B",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des angles alternes-internes formés par deux parallèles ont la même mesure : ils ne sont pas supplémentaires."
+			},
+			"answers": ["120", "50", "70"]
+		},
+		{
+			"description": "Erreur : angle en C pris égal à l'angle en D",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle en C est alterne-interne avec l'angle en A : ils sont sur la même sécante (AC). Tu as pris l'angle en D."
+			},
+			"answers": ["60", "60", "70"]
+		},
+		{
+			"description": "Erreur : 180 − 50 = 130 pour l'angle en C",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des angles alternes-internes formés par deux parallèles ont la même mesure : ils ne sont pas supplémentaires."
+			},
+			"answers": ["60", "130", "70"]
+		},
+		{
+			"description": "Erreur : AOB = 50 + 60 = 110",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux angles : dans un triangle, la somme des trois angles vaut 180°, on retranche les deux autres de 180°."
+			},
+			"answers": ["60", "50", "110"]
+		},
+		{
+			"description": "Erreur : AOB = 180 − 50 = 130",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le triangle OAB, il faut retrancher de 180° les deux autres angles, en A et en B."
+			},
+			"answers": ["60", "50", "130"]
+		},
+		{
+			"description": "Erreur : AOB = 180 − 60 = 120",
+			"variationIndex": 2,
+			"variables": {
+				"al": "50",
+				"be": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le triangle OAB, il faut retrancher de 180° les deux autres angles, en A et en B."
+			},
+			"answers": ["60", "50", "120"]
 		}
 	]
 }

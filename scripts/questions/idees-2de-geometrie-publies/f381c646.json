@@ -67,6 +67,44 @@
 					"De $A(0\\,;{{p}})$ à $B({{q}}\\,;{{eval:(p)+(n)}})$ : on avance de ${{q}}$, on {{if:n>0|monte|descend}} de ${{eval:abs(n)}}$, donc $m=\\dfrac{ {{n}} }{ {{q}} }=\\textcolor{{{color:primary.0}}}{{{eval:(n)/(q)}}}$."
 				]
 			}
+		},
+		{
+			"statement": "Relie chaque droite à son équation réduite.\n\n````associer\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = ({{M}})*x+({{p}})   bleu\n  description: Droite qui {{if:M>0|monte|descend}} et coupe l'axe des ordonnées en (0 ; {{p}}) ; elle passe par (1 ; {{eval:(M)+(p)}}).\n  ```\n  -> $y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:p!=0|{{p;+}}|}}$\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = ({{Mn}})*x+({{p}})   bleu\n  description: Droite qui {{if:M>0|descend|monte}} et coupe l'axe des ordonnées en (0 ; {{p}}) ; elle passe par (1 ; {{eval:(Mn)+(p)}}).\n  ```\n  -> $y={{if:Mn==1|x|}}{{if:Mn==-1|-x|}}{{if:Mn*Mn>1|{{Mn}}x|}}{{if:p!=0|{{p;+}}|}}$\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = ({{M}})*x+({{pn}})   bleu\n  description: Droite qui {{if:M>0|monte|descend}} et coupe l'axe des ordonnées en (0 ; {{pn}}) ; elle passe par (1 ; {{eval:(M)+(pn)}}).\n  ```\n  -> $y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:pn!=0|{{pn;+}}|}}$\n````",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "M",
+					"expression": "eval:(sg)*(m)"
+				},
+				{
+					"name": "Mn",
+					"expression": "eval:-(M)"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:-(p)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chaque droite, on lit l'**ordonnée à l'origine** (là où elle coupe l'axe des ordonnées) et le **sens** : une droite qui monte a une pente positive, une droite qui descend une pente négative.",
+					"Droite 1 : elle coupe l'axe des ordonnées en $(0\\,;\\,{{p}})$ et {{if:M>0|monte|descend}} de ${{m}}$ quand on avance de $1$ : $\\textcolor{{{color:primary.0}}}{y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:p!=0|{{p;+}}|}}}$.",
+					"Droite 2 : même ordonnée à l'origine ${{p}}$, mais elle {{if:M>0|descend|monte}} : $\\textcolor{{{color:primary.0}}}{y={{if:Mn==1|x|}}{{if:Mn==-1|-x|}}{{if:Mn*Mn>1|{{Mn}}x|}}{{if:p!=0|{{p;+}}|}}}$.",
+					"Droite 3 : même sens que la droite 1, mais elle coupe l'axe des ordonnées en $(0\\,;\\,{{pn}})$ : $\\textcolor{{{color:primary.0}}}{y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:pn!=0|{{pn;+}}|}}}$."
+				]
+			},
+			"hint": "Lis d'abord où chaque droite coupe l'axe des ordonnées, puis si elle monte ou descend : deux droites ont la même ordonnée à l'origine, deux autres le même sens."
 		}
 	],
 	"testSpecs": [
@@ -131,6 +169,45 @@
 			},
 			"description": "Erreur : horizontal sur vertical (3/2)",
 			"variationIndex": 1
+		},
+		{
+			"description": "Les trois droites bien reliées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"sg": "1",
+				"p": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2", "0", "1"]
+		},
+		{
+			"description": "Erreur : sens de la pente (droites 1 et 2 échangées)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"sg": "1",
+				"p": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "2", "1"]
+		},
+		{
+			"description": "Erreur : signe de l'ordonnée à l'origine (droites 1 et 3 échangées)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"sg": "1",
+				"p": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "0", "2"]
 		}
 	]
 }
