@@ -12,9 +12,9 @@ _Mis à jour le 2026-11-29, après #3394._
   `.intégrer`, `.taylor`, `.dériver` (décimaux, forme réduite et condition, refus de paramètre,
   `ln|x|`, degrés, lettre posée remplacée) ; l'Atelier montre `result.answer` ; étapes en degrés.
 - **Prochaine action** : hypothèses (H) : phase 0 d'abord. Nouveau worktree depuis `origin/main`.
-- **En attente de David** : confirmer le refus de `.intégrer sin(x°) de 0 à 90°` (« x est déjà
-  compté en degrés : écris la borne sans ° ») plutôt qu'une réponse `180/π` ; deux réponses hors
-  liste : `cos(x) de 0° à 180°` → `0`, `sin(20°) de 0 à 1` → `sin(20°)`.
+- **En attente de David** : rien. Validé le 2026-11-29 (« je te suis ») : `.intégrer sin(x°) de 0
+à 90°` reste REFUSÉE (« x est déjà compté en degrés : écris la borne sans ° ») ;
+  `cos(x) de 0° à 180°` → `0` ; `sin(20°) de 0 à 1` → `sin(20°)` — NE PAS reposer.
 - **Ordre validé** (David, 2026-11-29) : lecture de l'Atelier (#3364) → `.stats` / `.linreg`
   (#3380) → `.intégrer` (#3394) → hypothèses (H) → Q1 (3) → `pnpm math` (4).
 - **Tranché** (§ Réponses de David) : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 ; refus gardé
