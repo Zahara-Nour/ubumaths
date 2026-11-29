@@ -541,13 +541,8 @@ const TRAILING_ASSIGNMENT =
 /** L'ordre de `.taylor` : un entier. */
 const ORDER = /^\d+$/;
 
-/** Le point de `.taylor` : un nombre, virgule ou point décimal, ou une fraction `p/q`. */
-const CENTER = /^[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:\/\d+)?$/;
-
-/** La virgule décimale (#880) d'une valeur ou d'une borne : `1,5` → `1.5`. */
-function decimalPoint(text: string): string {
-	return text.replace(/(\d),(\d)/g, '$1.$2');
-}
+/** Le point de `.taylor` : un nombre au point décimal (langue interne, ADR 0046), ou `p/q`. */
+const CENTER = /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/\d+)?$/;
 
 /** L'argument d'une commande à mots-clés, lu. */
 export interface CommandArguments {
@@ -567,12 +562,6 @@ export interface CommandArguments {
 	readonly assignments: readonly Assignment[];
 	/** `dans INTERVALLE` (`.résoudre`, `.variations`) */
 	readonly interval: string | null;
-	/**
-	 * L'ensemble de `dans` tel que tapé (virgule gardée) : cité dans un refus.
-	 * Lu par `.solve` seul, sur SA lecture de la ligne ; jamais réécrit par
-	 * `writeCommandArguments` ni substitué par l'Atelier.
-	 */
-	readonly intervalTyped?: string;
 	/** `et EXPR` (`.équivalent`) */
 	readonly other: string | null;
 }
@@ -695,7 +684,7 @@ export function readCommandArguments(
 					message: `Une borne s'écrit d'un seul bloc, sans espace (« 1/2 », « \\pi », « a ») : « ${trimmed.slice(words[index + 3].start, words[next].end)} » ?`
 				};
 			}
-			result.bounds = { lower: decimalPoint(lower), upper: decimalPoint(upper) };
+			result.bounds = { lower, upper };
 			index = next;
 			continue;
 		}
@@ -762,7 +751,7 @@ function applyKeyword(
 			if (assignments.some((known) => known.name === assignment[1])) {
 				return `La valeur de ${assignment[1]} est donnée deux fois.`;
 			}
-			assignments.push({ name: assignment[1], value: decimalPoint(assignment[2].trim()) });
+			assignments.push({ name: assignment[1], value: assignment[2].trim() });
 		}
 		result.assignments = assignments;
 		return null;
@@ -787,7 +776,7 @@ function applyKeyword(
 			if (!CENTER.test(value)) {
 				return `Le point doit être un nombre décimal ou une fraction (en 1, en 1/2), pas « ${value} ».`;
 			}
-			const [numerator, denominator] = value.replace(',', '.').split('/');
+			const [numerator, denominator] = value.split('/');
 			result.center =
 				parseFloat(numerator) / (denominator === undefined ? 1 : parseFloat(denominator));
 			return null;
@@ -797,12 +786,10 @@ function applyKeyword(
 			// restait dans l'intervalle (revue du lot 2 de l'intervalle)
 			const swallowed = /^(.*\S)\s+pour\s+(\S+)$/s.exec(value);
 			if (swallowed !== null) {
-				result.interval = decimalPoint(swallowed[1]);
-				result.intervalTyped = swallowed[1];
+				result.interval = swallowed[1];
 				return applyKeyword(command, 'pour', swallowed[2], result);
 			}
-			result.interval = decimalPoint(value);
-			result.intervalTyped = value;
+			result.interval = value;
 			return null;
 		}
 		case 'et':

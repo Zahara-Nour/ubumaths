@@ -101,18 +101,13 @@ function hasLogarithm(node: MathNode): boolean {
 	);
 }
 
-/** Les décimaux d'une écriture LaTeX, à la française : `0.8` → `0{,}8`. */
-function frenchDecimals(latex: string): string {
-	return latex.replace(/(\d)\.(\d)/g, '$1{,}$2');
-}
-
 /**
  * Une valeur de la réponse en LaTeX : angles et registre décimal de la ligne
  * tapée, décimaux à la française (`1{,}5`).
  */
 export function solutionValueLatex(value: MathNode, writing: SolutionWriting): string {
 	const shown = writing.angles(value);
-	return frenchDecimals(toLatex(exactValueToShow(shown, { decimal: writing.decimal })));
+	return toLatex(exactValueToShow(shown, { decimal: writing.decimal }));
 }
 
 /** La valeur approchée à 2 décimales, point décimal (`10.32`). */
@@ -129,11 +124,9 @@ function rounded(value: number): string {
 export function logarithmicValueLatex(value: MathNode, approximate?: number): string | null {
 	const tidied = exactValueToShow(value);
 	if (!hasLogarithm(tidied)) return null;
-	const written = frenchDecimals(toLatex(tidied));
+	const written = toLatex(tidied);
 	const approximation = approximate ?? computeNumericValue(value);
-	return approximation === null
-		? written
-		: `${written} \\approx ${frenchDecimals(rounded(approximation))}`;
+	return approximation === null ? written : `${written} \\approx ${rounded(approximation)}`;
 }
 
 /**
@@ -143,7 +136,7 @@ export function logarithmicValueLatex(value: MathNode, approximate?: number): st
  */
 export function logarithmicExactLatex(value: MathNode): string | null {
 	const tidied = exactValueToShow(value);
-	return hasLogarithm(tidied) ? frenchDecimals(toLatex(tidied)) : null;
+	return hasLogarithm(tidied) ? toLatex(tidied) : null;
 }
 
 /**
@@ -328,7 +321,7 @@ export function degreeValues(
 		angles.push(angle);
 	}
 	return {
-		latex: angles.map((angle) => frenchDecimals(toLatex(angle))),
+		latex: angles.map((angle) => toLatex(angle)),
 		text: angles.map((angle) => toCustom(angle))
 	};
 }
@@ -373,15 +366,13 @@ function degreeMembers(
 		if (base === null) return null;
 		bases.push(base);
 	}
-	const periodLatex = frenchDecimals(toLatex(period));
+	const periodLatex = toLatex(period);
 	const periodText = toCustom(period);
 	// Une solution nulle : la période seule (`k \cdot 180°`), comme `kπ`
 	const isZero = (base: MathNode) => computeNumericValue(base) === 0;
 	return {
 		latex: bases.map((base) =>
-			isZero(base)
-				? `k \\cdot ${periodLatex}`
-				: `${frenchDecimals(toLatex(base))} + k \\cdot ${periodLatex}`
+			isZero(base) ? `k \\cdot ${periodLatex}` : `${toLatex(base)} + k \\cdot ${periodLatex}`
 		),
 		text: bases.map((base) =>
 			isZero(base) ? `k·${periodText}` : `${toCustom(base)} + k·${periodText}`
@@ -413,9 +404,7 @@ function familyMembers(
 	const member = (written: string, isZero: boolean, k: string) =>
 		isZero ? k : `${written} + ${k}`;
 	return {
-		latex: bases.map(({ base, isZero }) =>
-			member(frenchDecimals(toLatex(base)), isZero, term.latex)
-		),
+		latex: bases.map(({ base, isZero }) => member(toLatex(base), isZero, term.latex)),
 		text: bases.map(({ base, isZero }) => member(toCustom(base), isZero, term.text))
 	};
 }
@@ -615,9 +604,7 @@ function boundLatex(value: MathNode, writing: SolutionWriting): string {
 	if (isInfinity(value)) return value.sign === 'negative' ? '-\\infty' : '+\\infty';
 	// Décimaux gardés dans les ln (`\ln(0{,}1)`, S1), à la française comme un seuil
 	const tidied = exactValueToShow(value);
-	return hasLogarithm(tidied)
-		? frenchDecimals(toLatex(tidied))
-		: solutionValueLatex(value, writing);
+	return hasLogarithm(tidied) ? toLatex(tidied) : solutionValueLatex(value, writing);
 }
 
 /**

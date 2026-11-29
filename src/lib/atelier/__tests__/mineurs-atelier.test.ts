@@ -16,7 +16,7 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcResult, type CalcSession } from '../calcul';
-import { COUPLE_MESSAGE, SET_MESSAGE } from '../decimal-comma';
+import { COUPLE_MESSAGE, SET_MESSAGE } from '#lib/mathAST/cli/core/decimal-comma.ts';
 
 const LIST_MESSAGE = 'L est une liste : utilise .stats L';
 

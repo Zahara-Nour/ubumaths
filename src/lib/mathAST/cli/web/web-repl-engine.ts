@@ -14,6 +14,7 @@ import type { EvalState } from '../core';
 import type { PipelineOptions } from '../core/pipeline';
 import { createDefaultRegistry } from '../commands';
 import { readTypedLine } from '../core/typed-line';
+import { readTyped, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
 import type { ReplExecutionResult, WebFunctionInfo } from './types';
 import {
@@ -318,6 +319,27 @@ export class WebReplEngine {
 		// Les messages d'erreur en français, à la sortie : les parseurs et le moteur répondent en
 		// anglais (« Unexpected token: EOF ») — 2026-10-12
 		return withFrenchErrors(this.executeInput(input));
+	}
+
+	/**
+	 * La porte du registre (ADR 0046) : la ligne telle que la tape un humain
+	 * (virgule décimale), la réponse telle qu'il la lit. `execute`, lui, reçoit
+	 * et rend la langue interne.
+	 *
+	 * @example
+	 * engine.executeTyped('.solve 2x = 0,6').answer  // S = {0{,}3}
+	 * engine.execute('.solve 2x = 0.6').answer       // S = {0.3}
+	 */
+	executeTyped(input: string): ReplExecutionResult {
+		const read = readTyped(input);
+		if (!read.ok) {
+			return {
+				success: false,
+				output: read.message,
+				error: { code: 'INPUT_REFUSED', message: read.message }
+			};
+		}
+		return writeTyped(this.execute(read.text));
 	}
 
 	private executeInput(input: string): ReplExecutionResult {
@@ -1500,7 +1522,11 @@ export class WebReplEngine {
 
 		// Exact values, read like the block (`readExactValue`): `Infinity`, `3abc`,
 		// 16 digits or more are refused instead of being half read by `parseFloat`
-		const unreadable = [...xRaw, ...yRaw].find((text) => readExactValue(text) === null);
+		// Langue interne (ADR 0046) : `readExactValue`, partagé avec le bloc, lit aussi
+		// la virgule décimale ; le registre ne la lit pas
+		const unreadable = [...xRaw, ...yRaw].find(
+			(text) => text.includes(',') || readExactValue(text) === null
+		);
 		if (unreadable !== undefined) {
 			const reason = invalidValueReason(unreadable);
 			return {
@@ -1682,9 +1708,9 @@ function parseStatsNumbers(part: string, decimalComma: boolean): number[] | null
 	const tokens = (decimalComma ? part.split(';') : part.split(','))
 		.map((s) => s.trim())
 		.filter((s) => s.length > 0);
-	const plain = decimalComma ? /^-?\d+(?:[.,]\d+)?$/ : /^-?\d+(?:\.\d+)?$/;
+	const plain = /^-?\d+(?:\.\d+)?$/;
 	if (!tokens.every((token) => plain.test(token))) return null;
-	return tokens.map((token) => Number(token.replace(',', '.')));
+	return tokens.map((token) => Number(token));
 }
 
 /** A coefficient of `.ajustement` for its LaTeX: rounded once, dot, ASCII minus. */
