@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, avant la première PR._
+_Mis à jour le 2026-11-29, après #3347._
 
-- **État** : phase 0 validée, 3 variations écrites (une par modèle publié), migration de contenu générée, PR à ouvrir. · **Prochaine action** : PR, CI, merge, puis `db:migrate` (4 conditions) et relecture des 3 modèles dans `/dev/modeles` (David). · **En attente de David** : relecture après la migration. · **Pièges en cours** : bornes de 6e = cm³ seulement ; bloc `cubes` ≤ 6 × 6, hauteur ≤ 6 ; positions des étiquettes d'un texte à trous dans les specs = ordre affiché (sonde `generateInstanceWithFixedVariables`). · **Worktree / branche** : `../ubumaths-wt-idees-6e-volumes` / `chore/idees-6e-volumes`.
+- **État** : #3347 mergée, migration de contenu appliquée en prod (3 modèles à 4 variations), réservations levées. · **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, après le 2026-11-29), corriger les « À revoir », puis rubrique « publiée » dans le tableau et versement du journal. · **En attente de David** : relecture dans `/dev/modeles?point=6-153`, `6-154`, `6-155` (variation 4 de chaque modèle). · **Pièges en cours** : positions des étiquettes d'un texte à trous dans les specs = ordre affiché (sonde `generateInstanceWithFixedVariables`). · **Worktree / branche** : aucun (retiré par `pr:merger`) ; une correction = nouveau worktree sur `origin/main`, même sujet.
 
 ## Historique
+
+- 2026-11-29 : #3347 mergée (CI verte) ; `db:migrate` (seule migration en attente, 4 conditions réunies, `security-auditor` sans finding bloquant) ; prod relue : 5db370fc, 0464c3f6, 650dcfc6 à 4 variations. Réservations des 3 modèles levées.
 
 - 2026-11-29 : phase 0 validée par David (« oui » aux 3 fiches). Modèles réservés (691d5ec731), exportés de prod
   dans `scripts/questions/idees-6e-volumes-publies/`, variations ajoutées par
