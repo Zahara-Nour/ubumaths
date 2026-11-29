@@ -1,7 +1,7 @@
 ---
 title: Lot d'outils motif-suivant (n° 72)
 date: 2026-11-29
-status: phase 0 envoyée à David, rien codé
+status: phase 0 tranchée le 2026-11-29 ; PR 1 (jetons, allumettes) en cours
 ---
 
 # Lot `motif-suivant` — construire l'étape suivante d'un motif (outil n° 72)
@@ -10,10 +10,10 @@ status: phase 0 envoyée à David, rien codé
 
 _Mis à jour le 2026-11-29, avant toute PR._
 
-- **État** : phase 0 écrite ci-dessous, envoyée à David (`pnpm prevenir question`) ; rien codé.
-- **Prochaine action** : lire la réponse de David aux questions Q1 à Q4, puis tests rouges.
-- **En attente de David** : Q1 à Q4 (§ Phase 0).
-- **Pièges en cours** : aucun.
+- **État** : phase 0 tranchée (Q1 à Q4 comme recommandé) ; PR 1 (`jetons`, `allumettes`) en cours.
+- **Prochaine action** : PR 1 ouverte (revue Opus faite, 3 points corrigés) : la merger ; ensuite PR 2 (`cubes`).
+- **En attente de David** : rien.
+- **Pièges en cours** : le port 5176 sert à une autre session : `VERIFS_PORT=5178` ; avertissements `ResizeObserver loop` de l'aperçu admin déjà là avant (yohaku aussi).
 - **Worktree / branche** : `../ubumaths-wt-outil-motif-suivant` · `feat/outil-motif-suivant`.
 
 ## Contexte
@@ -96,3 +96,16 @@ etape:
 - **Q4** — Les trois sortes de pièces dans la même PR, ou d'abord `jetons` + `allumettes`, puis
   `cubes` dans une seconde PR ? (Recommandé : deux PR, la seconde réutilise la saisie de
   `retrouver:`.)
+
+**Tranchée par David le 2026-11-29** (« je te suis ») : Q1 oui (un bloc ` ```motif `), Q2 non (forme
+tournée ou retournée = faux, avec son message), Q3 oui (messages), Q4 deux PR (jetons + allumettes,
+puis cubes).
+
+## PR 1 : jetons et allumettes (2026-11-29)
+
+Bloc ` ```motif ` (`pieces: jetons | allumettes`, 2 à 5 `etape:`, la dernière à construire ;
+`pieces: cubes` refusé « arrive bientôt »). Réponse au format de `dessiner:` de ` ```cubes `
+(`drawingAnswer`). Évaluation masquée : `etape: ? LxH` (l'élève connaît la boîte, comme `dessiner:`).
+Étapes données, grille et correction à la même taille de carreau (34 px), réduites ensemble si un
+dessin dépasse. Vu à l'écran : `e2e/verifs/bloc-motif.spec.ts` (4/4), thèmes clair et sombre,
+page d'aide sur iPhone ; PDF compilé.
