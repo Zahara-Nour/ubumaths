@@ -44,6 +44,8 @@ import {
 	centeredCircleTools,
 	PLAIN_PAPER_TOOLS,
 	REGION_DISC_NAME,
+	REGION_HOLE_NAME,
+	regionCircles,
 	regionTools,
 	triangleTools,
 	rightAngleOf,
@@ -65,6 +67,8 @@ import {
 	readLengthText,
 	type DiagonalRectangleCheck,
 	type RegionCheck,
+	type CircleCheck,
+	type CenteredCircle,
 	type RuledPolygonCheck,
 	type TriangleAngle,
 	type TriangleLength
@@ -697,32 +701,66 @@ function readSegmentThrough(rest: string, line: number): ConstructionCheck {
 
 const REGION_EXAMPLE = 'colorier disque(O, rayon=3 cm)';
 const REGION_WITHIN_EXAMPLE = 'colorier disque(P, rayon=4 cm) dans polygone(A, B, C, D)';
-/** `disque(…)`, puis `dans polygone(…)` facultatif */
-const REGION_REGEX = /^disque(\([^()]*(?:\([^()]*\)[^()]*)?\))(?:\s+dans\s+polygone\(([^()]*)\))?$/;
+const REGION_RING_EXAMPLE = 'colorier disque(O, rayon=3 cm) sauf disque(O, rayon=2 cm)';
+/** `(…)` d'un disque : une parenthèse imbriquée au plus (`rayon=distance(D, E)`) */
+const DISC_ARGS = String.raw`(\([^()]*(?:\([^()]*\)[^()]*)?\))`;
+/** `disque(…)`, puis `sauf disque(…)` et `dans polygone(…)`, facultatifs, dans cet ordre */
+const REGION_REGEX = new RegExp(
+	String.raw`^disque${DISC_ARGS}(?:\s+sauf\s+disque${DISC_ARGS})?(?:\s+dans\s+polygone\(([^()]*)\))?$`
+);
 /** Un polygone a au plus tant de sommets (ligne d'en-tête, pas un script) */
 const REGION_MAX_VERTICES = 12;
 
-/**
- * `colorier disque(O, rayon=3 cm)` (outil n° 82) : le disque s'écrit comme un cercle de
- * centre donné (`rayon=4 cm`, `passant=A`, `rayon=distance(D, E)`) ; `dans polygone(A, B, C, D)`
- * en garde la partie commune avec un polygone de la figure
- */
-function readRegion(rest: string, line: number): RegionCheck {
-	const match = REGION_REGEX.exec(rest.trim());
-	if (!match) {
-		throw new LineError(
-			`colorier attend un disque : « ${REGION_EXAMPLE} » ou « ${REGION_WITHIN_EXAMPLE} »`
-		);
-	}
-	const expression = `cercle${match[1]}`;
+/** Le cercle d'un disque, de centre donné ; LineError sinon */
+function readDisc(args: string, name: string, line: number): CircleCheck {
+	const expression = `cercle${args}`;
 	if (expression.length > POINT_EXPRESSION_MAX_LENGTH || !centeredCircleOf(expression)) {
 		throw new LineError(
 			`colorier : disque de centre donné, « disque(O, rayon=3 cm) » ou « disque(O, passant=A) »`
 		);
 	}
-	const disc = { kind: 'cercle' as const, name: REGION_DISC_NAME, expression, line };
-	if (match[2] === undefined) return { kind: 'colorier', disc, line };
-	const within = match[2].split(',').map((name) => name.trim());
+	return { kind: 'cercle', name, expression, line };
+}
+
+/**
+ * `colorier disque(O, rayon=3 cm)` (outil n° 82) : le disque s'écrit comme un cercle de
+ * centre donné (`rayon=4 cm`, `passant=A`, `rayon=distance(D, E)`) ; `sauf disque(…)`
+ * en retire un petit disque de même centre (couronne) ; `dans polygone(A, B, C, D)` en
+ * garde la partie commune avec un polygone de la figure
+ */
+function readRegion(rest: string, line: number): RegionCheck {
+	const match = REGION_REGEX.exec(rest.trim());
+	if (!match) {
+		throw new LineError(
+			`colorier attend un disque : « ${REGION_EXAMPLE} », « ${REGION_RING_EXAMPLE} » ou « ${REGION_WITHIN_EXAMPLE} »`
+		);
+	}
+	const disc = readDisc(match[1], REGION_DISC_NAME, line);
+	const region: RegionCheck = { kind: 'colorier', disc, line };
+	if (match[2] !== undefined) {
+		const hole = readDisc(match[2], REGION_HOLE_NAME, line);
+		const outer = centeredCircleOf(disc.expression) as CenteredCircle;
+		const inner = centeredCircleOf(hole.expression) as CenteredCircle;
+		if (inner.center !== outer.center) {
+			throw new LineError(
+				`colorier : les deux disques d’une couronne ont le même centre (${outer.center})`
+			);
+		}
+		if (inner.kind !== outer.kind) {
+			throw new LineError(
+				'colorier : les deux rayons d’une couronne se donnent de la même façon (deux longueurs, deux « passant= » ou deux « distance(…) »)'
+			);
+		}
+		// Rayons illisibles (NaN) : `regionError` le dit
+		if (inner.kind === 'longueur' && outer.kind === 'longueur') {
+			if (inner.length >= outer.length) {
+				throw new LineError('colorier : le disque retiré (sauf) est plus petit que le disque');
+			}
+		}
+		region.hole = hole;
+	}
+	if (match[3] === undefined) return region;
+	const within = match[3].split(',').map((name) => name.trim());
 	if (
 		within.length < 3 ||
 		within.length > REGION_MAX_VERTICES ||
@@ -735,7 +773,7 @@ function readRegion(rest: string, line: number): RegionCheck {
 	if (new Set(within).size !== within.length) {
 		throw new LineError('colorier : polygone aux sommets différents');
 	}
-	return { kind: 'colorier', disc, within, line };
+	return { ...region, within };
 }
 
 const ARC_EXAMPLE = 'arc(A, O, B)';
@@ -936,8 +974,9 @@ function regionError(check: RegionCheck, spec: ConstructionSpec, grid: boolean):
 	if (spec.checks.length > 1) {
 		return 'colorier : une région à colorier ne se mêle pas à d’autres vérifications';
 	}
-	const centered = centeredCircleOf(check.disc.expression);
-	if (centered?.kind === 'longueur') {
+	for (const circle of regionCircles(check)) {
+		const centered = centeredCircleOf(circle.expression);
+		if (centered?.kind !== 'longueur') continue;
 		if (Number.isNaN(centered.length)) {
 			return 'colorier : rayon au millimètre près (3,5 cm, 3 cm 5 mm ou 35 mm)';
 		}

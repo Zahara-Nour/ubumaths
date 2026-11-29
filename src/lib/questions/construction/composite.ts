@@ -62,7 +62,9 @@ const TOOL_OBJECTS: Record<ConstructionTool, readonly DrawnObject['kind'][]> = {
 	compas: ['cercle'],
 	report: ['report'],
 	rapporteur: ['repere'],
-	regle: ['regle']
+	regle: ['regle'],
+	// Outil n° 82 : une région à colorier n'entre pas dans une figure composée (parseur)
+	colorier: ['colorier']
 };
 
 /** Une étape, avec la figure où elle se juge (points construits avant elle compris) */

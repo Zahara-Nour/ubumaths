@@ -643,6 +643,9 @@ export function addTap(
 		if (!drawing.guide) return drawing;
 		return withObject(drawing, perpendicularThrough(drawing.guide, position));
 	}
+	// Pot de peinture (outil n° 82) : un toucher, sans départ ; la zone se calcule à part (`region.ts`)
+	if (tool === 'colorier')
+		return withObject(drawing, { kind: 'colorier', x: position.x, y: position.y });
 	if (tool === 'point') {
 		// Toucher un point déjà posé (double toucher) ne fait rien, comme le départ d'un trait
 		const placed = drawing.objects.some(
@@ -797,6 +800,8 @@ export function solutionLines(
 			const [a, b] = check.points.map((name) => points.get(name));
 			return a && b ? [{ kind: 'segment', x1: a.x, y1: a.y, x2: b.x, y2: b.y }] : [];
 		}
+		// Outil n° 82 : la région hachurée et son cercle, à part (`solutionRegion`)
+		if (check.kind === 'colorier') return [];
 		if (check.kind !== 'droite_par')
 			return polygonSolution(check, points, drawn.filter(isDrawnLine));
 		const a = points.get(check.points[0]);

@@ -1024,28 +1024,32 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 					const names =
 						check.kind === 'point' || check.kind === 'droite' || check.kind === 'cercle'
 							? []
-							: check.kind === 'segment_par'
-								? check.points.filter((name) => !builtBefore.has(name))
-								: isRuledPolygonCheck(check)
-									? check.points.slice(0, 2)
-									: // Rectangle sans équerre : A et C (la diagonale), B et D sont à construire
-										isDiagonalRectangleCheck(check)
-										? [check.points[0], check.points[2]]
-										: check.kind === 'segment'
-											? [check.point]
-											: check.kind === 'symetrique'
-												? [...(check.points ?? []), check.by]
-												: check.kind === 'triangle'
-													? check.model
-														? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
-															[...check.model, check.points[0]]
-														: [
-																check.points[0],
-																check.points[1],
-																// En carreaux (n° 20), rien à nommer
-																...check.lengths.flatMap((l) => ('source' in l ? l.source : []))
-															]
-													: check.points;
+							: // Région à colorier (outil n° 82) : les sommets du polygone ; le disque, comme un
+								// cercle, est calculé à la publication (`check-template`)
+								check.kind === 'colorier'
+								? (check.within ?? [])
+								: check.kind === 'segment_par'
+									? check.points.filter((name) => !builtBefore.has(name))
+									: isRuledPolygonCheck(check)
+										? check.points.slice(0, 2)
+										: // Rectangle sans équerre : A et C (la diagonale), B et D sont à construire
+											isDiagonalRectangleCheck(check)
+											? [check.points[0], check.points[2]]
+											: check.kind === 'segment'
+												? [check.point]
+												: check.kind === 'symetrique'
+													? [...(check.points ?? []), check.by]
+													: check.kind === 'triangle'
+														? check.model
+															? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
+																[...check.model, check.points[0]]
+															: [
+																	check.points[0],
+																	check.points[1],
+																	// En carreaux (n° 20), rien à nommer
+																	...check.lengths.flatMap((l) => ('source' in l ? l.source : []))
+																]
+														: check.points;
 					for (const name of compositeBuiltNames(check)) builtBefore.add(name);
 					for (const name of names) {
 						if (!named.has(name)) {
@@ -1481,11 +1485,13 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 										? `droite(${check.name})`
 										: check.kind === 'cercle'
 											? `cercle(${check.name})`
-											: check.kind === 'symetrique'
-												? `symetrique(${[...(check.points ?? []), check.by].join(';')})`
-												: check.kind === 'segment'
-													? `segment(${check.point}${check.end};${check.length}mm)`
-													: `droite(${check.points[0]};${check.points[1]})`
+											: check.kind === 'colorier'
+												? `colorier(${check.disc.expression})`
+												: check.kind === 'symetrique'
+													? `symetrique(${[...(check.points ?? []), check.by].join(';')})`
+													: check.kind === 'segment'
+														? `segment(${check.point}${check.end};${check.length}mm)`
+														: `droite(${check.points[0]};${check.points[1]})`
 							)
 							.join('|'),
 						type: 'graphical',
