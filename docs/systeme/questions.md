@@ -1509,9 +1509,11 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    `(2π − 2)/4` : PGCD des coefficients entiers) → « Réduis la fraction. » ; morceau qui vaut un
    rationnel sans en être l'écriture (`2 × 3`, `√2 × √2`, `ln 1`, `cos(π/3)`, `e^0`, valeur lue par
    `exactRational`), deux nombres dans une somme ou un produit, terme nul, facteur ±1, fraction de
-   fractions, deux racines multipliées → « Il reste un calcul à faire. » ; deux termes qui ne
+   fractions, fraction multipliée par un nombre ou une fraction (`π/2 × 2`), deux racines
+   multipliées, exposant 1, même base en haut et en bas (`π²/π`), signe double (`−(−π)`, `π/(−2)`)
+   → « Il reste un calcul à faire. » ; deux termes qui ne
    diffèrent que d'un facteur rationnel (`π/4 + π/4`, `√2 + 3√2`) → « Regroupe les termes
-   semblables. » ; racine rationnelle, d'une fraction ou d'un entier à facteur carré (`√8`) →
+   semblables. » ; racine rationnelle, d'une fraction ou d'un entier à facteur carré (`√8`, facteurs carrés cherchés k² ≤ 10⁸ seulement : une saisie de 40 chiffres ne bloque pas) →
    « Simplifie la racine. ». `1/√2` reste juste (rationaliser = outil n° 77). Pas de `message`
    d'auteur. Décisions de David du 2026-11-29 (journal `outil-ecritures-exactes`).
    Virgule nue (`0,5n`) décimale comme `0{,}5n`, sauf écriture à virgule séparatrice
