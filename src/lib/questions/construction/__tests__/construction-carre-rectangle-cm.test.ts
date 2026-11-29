@@ -229,8 +229,9 @@ describe('carré et rectangle cotés : lecture de l’en-tête', () => {
 		const source = [
 			'fenetre: 0 ; 12 ; -7 ; 9',
 			'verifier: carre A ; B ; C ; D',
-			// droite_par se mêle à une figure composée depuis l'outil n° 85 : une médiatrice, non
-			'verifier: droite m = mediatrice(A, B)',
+			// droite_par (outil n° 85) et la droite à construire (outil n° 99) se mêlent à une
+			// figure composée : une mesure, non
+			'verifier: mesure AB',
 			'---',
 			...SQUARE_BODY
 		].join('\n');
