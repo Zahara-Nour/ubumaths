@@ -164,12 +164,24 @@ export function degreeBoundInRadians(bound: MathNode): MathNode | null {
  *
  * Sans degrés tapés : l'identité.
  *
+ * Un angle qui mesure la `variable` (`cos(x°)`, `.integrate`, `.diff`) n'est
+ * pas réécrit : la réponse est une fonction de x, écrite en radians
+ * (`cos(πx/180)`), où `cos(x°)` cacherait le facteur π/180 que le calcul a sorti.
+ *
  * @param typed - La ligne lue, valeurs remarquables déjà calculées
+ * @param variable - La variable du calcul, s'il y en a une
  */
-export function anglesAsTyped(typed: MathNode): (tree: MathNode) => MathNode {
+export function anglesAsTyped(typed: MathNode, variable?: string): (tree: MathNode) => MathNode {
+	const measuresVariable = (node: MathNode) =>
+		variable !== undefined &&
+		findNodes(
+			node,
+			(n) => isUnit(n) && isDegreeAngle(n) && getVariables(n.expression).has(variable)
+		).length > 0;
 	const typedAngles = findNodes(
 		typed,
-		(node) => isTrigonometric(node) && findNodes(node, isDegreeAngle).length > 0
+		(node) =>
+			isTrigonometric(node) && findNodes(node, isDegreeAngle).length > 0 && !measuresVariable(node)
 	).flatMap((node) => {
 		const opposite = withOppositeAngle(node);
 		return [node, ...(opposite === null ? [] : [opposite])].map((angle) => ({
@@ -183,7 +195,12 @@ export function anglesAsTyped(typed: MathNode): (tree: MathNode) => MathNode {
 			enterFunction: (node) => {
 				if (!isTrigonometric(node)) return undefined;
 				const radians = radiansInTrigonometry(node);
-				const typedAngle = typedAngles.find((angle) => nodesEqual(angle.radians, radians));
+				// Le calcul a pu récrire l'angle (`π/9` au lieu de `(1/9)π`, forme finale
+				// d'une dérivée) : comparé aussi sous sa forme exacte réduite
+				const reduced = simplifyExact(radians);
+				const typedAngle = typedAngles.find(
+					(angle) => nodesEqual(angle.radians, radians) || nodesEqual(angle.radians, reduced)
+				);
 				return { node: typedAngle?.node ?? radians, skip: true };
 			}
 		});

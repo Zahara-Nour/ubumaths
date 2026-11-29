@@ -395,12 +395,25 @@ typographique des angles), et `60{}^{\circ}` en LaTeX (`degreeSignWritten`, appl
 `runInput` : mesures d'angle comprises, `≈ 36,8699°`, la valeur approchée aussi). Un angle écrit
 en degrés pris par un sin, cos, tan devient un nombre de radians exact dans l'arbre substitué
 (`h(x) = cos(90°)·x` → `h(1) = 0`, `.variations h` constante, `f(x) = sin(30°) + x` → `f(0) = 1/2`)
-et dans l'argument d'une commande (`radiansInText` : `.évaluer cos(60°)*x en x=2` → 1). Sauf pour `.simplifier`, `.développer` et `.résoudre` (`DEGREES_READ`,
+et dans l'argument d'une commande (`radiansInText` : `.évaluer cos(60°)*x en x=2` → 1). Sauf pour `.simplifier`, `.développer`, `.résoudre`, et depuis la PR `.intégrer` de registre-reference (2026-11-29) `.intégrer`, `.dériver`, `.taylor` (`DEGREES_READ`,
 `calcul.ts`, chantier valeurs-remarquables, 2026-10-27) : leurs étapes lisent les degrés et disent
 la valeur remarquable (« On utilise une valeur remarquable : cos(60°) = 1/2 ») ; un angle hors
 table reste en degrés (`.simplifier cos(20°)x`, `.développer x(cos(20°)+1)`, et `.résoudre
 cos(20°)x=1` → `S = {1/cos(20°)}` depuis la PR 2c de registre-reference, 2026-11-09 : ses étapes
 calculent en radians exacts, `radiansInTrigonometry`, puis `anglesAsTyped` remet l'angle tapé).
+`.intégrer`, `.dériver`, `.taylor` : le registre lit les degrés comme `.résoudre` —
+`.intégrer cos(60°)*x` → ¼x² + C, `.intégrer cos(20°)*x` → ½x²cos(20°) + C et `.dériver
+cos(20°)*x` → cos(20°) (l'Atelier rendait `cos(π/9)`), une borne en degrés est lue en radians
+(`.intégrer cos(x) de 0 à 90°` → 1) — mais pas avec une variable déjà comptée en degrés :
+`.intégrer sin(x°) de 0 à 90°` est refusé, « x est déjà compté en degrés : écris la borne sans °,
+de 0 à 90. » (`degreesCountedTwice`, `integrate.command.ts` ; `sin(x°) de 0 à 90` → 180/π), une
+variable en degrés est calculée en radians
+(`.intégrer cos(x°)` → 180 sin(πx/180)/π + C, `.dériver sin(x°)` → π cos(πx/180)/180, sans
+réécriture en degrés : `anglesAsTyped(typed, variable)`), `.taylor cos(20°)*e^x 2` → 0,9397 + …
+(le registre calculait cos(20) en radians). Les étapes de `.intégrer` et `.dériver` calculent
+en radians (`stepsInRadians`, `calcul.ts`), puis écrivent l'angle tapé dans chaque arbre avant
+le rendu (`typedAngleWriting`, `stepWithTrees`, `atelier/steps-angles.ts`) : `cos(20°)` de la
+première étape à la dernière, comme la réponse.
 **Une famille périodique s'écrit en degrés** quand la ligne tapée mesure un angle en degrés dans
 un sin, cos, tan et rien en radians (E54, 2026-11-25 ; `familyInDegrees`, `angle-radians.ts`) :
 `.résoudre cos(x) = cos(20°)` → `S = {−20° + k·360° ; 20° + k·360°, k ∈ ℤ}`, `sin(x) = sin(20°)` →
@@ -2839,7 +2852,11 @@ recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer
   « Résoudre f(x) = 0 », « Variations », « Réciproque » sont désactivés avec « Le résultat dépend
   de a… » (`parameterReason`, `actions.ts`) ; « Tracer » garde le message de la carte. Le champ
   « image » rend `2a` pour f(2), comme la ligne tapée (`runAction` → `parameterizedLine`).
-- **Condition d'une primitive** (Q3) : `.intégrer` affiche « (a ≠ 0) » quand la réponse a un
+- **Condition d'une primitive** (Q3 ; écrite par le REGISTRE depuis la PR `.intégrer` de
+  registre-reference, 2026-11-29 : `mathAST/cli/core/integral-parameters.ts`, appelé par
+  `integrate.command.ts`, dont la réponse `answer` porte `… \quad (a \neq 0)` ; l'Atelier l'affiche
+  telle quelle, comme la forme réduite, le registre des décimaux et `\ln\left| x \right|`) :
+  `.intégrer` affiche « (a ≠ 0) » quand la réponse a un
   dénominateur fait d'un paramètre que l'expression de départ n'avait pas
   (`introducedConditions`) : `e^{ax}` → $\dfrac{e^{ax}}{a} + C \quad (a \neq 0)$, `x^a` →
   « (a ≠ −1) », `e^{(a-1)x}` → « (a ≠ 1) » (forme lisible : `conditionOf`). Rien pour
@@ -2877,7 +2894,9 @@ recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer
 - **Primitive non trouvée** (`.intégrer e^(x^2)`, `1/(x^2-2)`) : le refus du moteur en français,
   « Je ne sais pas calculer cette intégrale » — la ligne montrait sa sortie de terminal (« ∫ … : Non
   résolu / Technique tentée … ») jusqu'au 2026-10-14.
-- **Bornes à paramètre** (`parameterBoundsRefusal`) : `.intégrer` refuse (« dépend de a ») quand
+- **Bornes à paramètre** (`parameterBoundsRefusal`, refus du REGISTRE depuis la PR `.intégrer`
+  de registre-reference, 2026-11-29 : `mathAST/cli/core/integral-parameters.ts`, code
+  `PARAMETER_DEPENDS` comme `.résoudre`) : `.intégrer` refuse (« dépend de a ») quand
   une borne contient un paramètre et que l'intégrande n'est pas définie partout (`1/x de 1 à a`
   → ln|a|, `1/x^2 de 1 à a`), ou qu'une puissance de x a un exposant à paramètre sur un segment
   qui touche 0 ou a une borne à paramètre (`x^a de 0 à 1` diverge pour a ⩽ −1). Aussi, bornes en nombres, quand un dénominateur en x contient un paramètre et peut s'annuler sur le segment (`1/(x-a) de 0 à 1`, `1/(x^2-a) de 0 à 1`, `1/(x^2+a^2) de -1 à 1`). Gardés (V61, `nonZeroOnSegment`) : un dénominateur toujours positif (`1/(x^2+a^2+1)`), et, facteurs faits de paramètres seuls mis à part (leur condition « a ≠ 0 » est affichée), chaque facteur en x sans paramètre non nul sur le segment (`1/(a x) de 1 à 2`) ou somme P(x) + Q, P sans paramètre > 0 sur le segment et Q ⩾ 0 (`1/(x^2+a^2) de 1 à 2` → arctan, « (a ≠ 0) »). Même logique hors des divisions (`domainParameters`, revue de V61) : une puissance d'une base en x à paramètre — exposant entier négatif, base non nulle sur le segment (`(x-a)^(-1) de 0 à 1`, qui rendait ln|1 − a| − ln|a|, refusé) ; exposant non entier ou à paramètre, base positive (`(x-a)^{1/2}`, `(x-1)^a de 0 à 2` refusés) — et une fonction d'un argument en x à paramètre : ln, log, √ exigent un argument positif sur le segment (`\ln(x+a^2) de 1 à 2` gardé, `\ln(x-a)`, `\ln(a x)`, `\sqrt{x-a}` refusés) ; sin, cos, exp, arctan, sinh, cosh, tanh, |·| n'exigent rien ; toute autre (tan, arcsin…) refuse. Gardé aussi :
