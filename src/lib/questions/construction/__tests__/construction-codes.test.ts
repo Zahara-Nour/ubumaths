@@ -199,6 +199,15 @@ describe('verifier: codes — garde de l’auteur', () => {
 		expect(() => assertChecks(figure(verifier, 'codes', ISOCELES))).toThrow(message);
 	});
 
+	it('refuse, avec l’outil noms, un point visible qui n’est pas un sommet', () => {
+		expect(() =>
+			assertChecks(figure('codes AB = AC', 'noms', [...ISOCELES, 'O = point(5, 3)']))
+		).toThrow('n’est pas un sommet');
+		expect(() =>
+			assertChecks(figure('codes AB = AC', 'codes', [...ISOCELES, 'O = point(5, 3)']))
+		).not.toThrow();
+	});
+
 	it('refuse un sommet qui ne s’appelle pas d’une lettre, avec l’outil noms', () => {
 		const body = ['A = point(5, 6)', 'B = point(2, 1)', 'C1 = point(8, 1)', 'polygone(A, B, C1)'];
 		expect(() => assertChecks(figure('codes AB = BA', 'noms', body))).toThrow();
@@ -361,6 +370,24 @@ describe('verifier: codes — outil noms seul (codes déjà posés)', () => {
 	});
 });
 
+describe('verifier: codes — diagonales tracées (revue)', () => {
+	const source = figure('codes AC = BD', 'noms', [...RECTANGLE, 'segment(A, C)', 'segment(B, D)']);
+
+	it('noms en croix : faux, même si toutes les paires sont reliées', () => {
+		// L'élève tourne A, C, B, D : son [AC] et son [BD] sont deux côtés opposés égaux
+		expect(judge(source, [nom('A', R.A), nom('C', R.B), nom('B', R.C), nom('D', R.D)])).toEqual({
+			status: 'incorrect',
+			feedback: CODES_ORDER_FEEDBACK
+		});
+	});
+
+	it('noms dans l’ordre : juste', () => {
+		expect(judge(source, [nom('C', R.A), nom('D', R.B), nom('A', R.C), nom('B', R.D)]).status).toBe(
+			'correct'
+		);
+	});
+});
+
 describe('verifier: codes — angle droit et noms', () => {
 	it('erreur : l’angle droit de l’énoncé n’est pas au sommet nommé', () => {
 		const source = figure('codes angle droit A', 'noms', [
@@ -387,6 +414,28 @@ describe('réponse et correction', () => {
 			expect(parseCodesAnswer(value)).toBeNull();
 		}
 	);
+
+	it.each(['noms', 'codes', 'noms, codes'])(
+		'la correction est jugée juste (outils: %s)',
+		(tools) => {
+			const source = figure('codes AB = AC ; angle droit A', tools, [
+				'A = point(1, 1)',
+				'B = point(5, 1)',
+				'C = point(1, 5)',
+				'polygone(A, B, C)'
+			]);
+			const [check] = checksOf(source) as CodesCheck[];
+			expect(judge(source, codesSolution(check, constructionShapes(source))).status).toBe(
+				'correct'
+			);
+		}
+	);
+
+	it('un côté ou un coin posé deux fois : réponse forgée', () => {
+		const source = figure('codes AB = AC', 'codes', ISOCELES);
+		expect(judge(source, [trait(A, B, 2), trait(A, C), trait(A, B)]).status).toBe('incorrect');
+		expect(judge(source, [trait(A, B), trait(A, C), droit(A), droit(A)]).status).toBe('incorrect');
+	});
 
 	it('la correction est jugée juste', () => {
 		const source = figure('codes AB = AC ; angle droit A', 'noms, codes', [

@@ -101,3 +101,9 @@ polygone(A, B, C)
   d'`exportToTypst`). Outils `noms` / `codes` refusés ailleurs et dans une figure de travail. Rendu vu
   dans le navigateur des tests (captures iPhone : départ, noms, codes, corrigé) ; à la correction, les
   codes de l'élève se mêlaient aux codes attendus → seuls les attendus restent.
+- 2026-11-29 : revue `code-reviewer` (Opus). Corrigé : noms en croix acceptés quand les deux
+  diagonales sont tracées (ordre lu sur le contour de chaque polygone, `codesContours`) ; correction
+  avec l'outil noms seul sans codes dessinés ; `codesSolution` selon la palette (jugée juste pour les
+  trois palettes) ; point visible hors des sommets refusé avec `noms` ; côté ou coin codé deux fois =
+  réponse forgée. Laissé : angle droit à un sommet de trois côtés (« AHB rectangle en H ») ne s'écrit
+  pas, refusé à l'auteur avec un message clair ; à reprendre s'il sert à un modèle.

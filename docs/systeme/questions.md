@@ -1081,10 +1081,10 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    `verifier: codes AB = AC ; angle droit A`, les faits de l'énoncé sur un polygone tracé ; jugé avant toute
    lecture de tracé (sa réponse n'en est pas un). Réponse `nom(L;x;y)` (une lettre sur un sommet),
    `trait(x1;y1;x2;y2;n)` (n = 1, 2 ou 3 traits sur un côté), `droit(x;y)` (petit carré au coin), positions
-   des sommets à 10⁻³ près ; illisible, sommet inconnu, lettre posée deux fois, ou geste hors de la palette
+   des sommets à 10⁻³ près ; illisible, sommet inconnu, lettre posée deux fois, côté ou coin codé deux fois, ou geste hors de la palette
    (`FigureShapes.tools`) : réponse forgée. Outil `noms` : toutes les lettres posées (« Place toutes les
-   lettres sur les sommets. »), les côtés de l'élève sont ceux de la figure (« Nomme les sommets dans l'ordre,
-   en tournant autour de la figure. »), puis chaque fait vrai sur le dessin avec SES noms (« Sur la figure,
+   lettres sur les sommets. »), les côtés de l'élève sont ceux de la figure et chaque polygone se lit dans l'ordre, tourné ou retourné (`codesContours` : des diagonales tracées ne suffisent pas à relier tout le monde ; « Nomme les sommets dans l'ordre,
+   en tournant autour de la figure. »)), puis chaque fait vrai sur le dessin avec SES noms (« Sur la figure,
    [AB] et [AC] n'ont pas la même longueur. », « Sur la figure, l'angle en A n'est pas droit. ») : B et C
    échangés d'un triangle isocèle en A restent justes. Outil `codes` : d'abord aucun code faux (« L'angle en
    B n'est pas droit : retire son code. », « [AB] et [BC] n'ont pas la même longueur : ne les code pas de la

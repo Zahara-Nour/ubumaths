@@ -343,7 +343,7 @@
 			{/each}
 		{/if}
 		<!-- Correction : les codes attendus -->
-		{#if corrected}
+		{#if corrected && tools.includes('codes')}
 			<g data-testid="bons-codes" class="bons-codes" aria-hidden="true">
 				{#each geometry.sides as side, i (i)}
 					{#each tickLines(side, ticksOn(side, solution), toSvg) as t, j (j)}

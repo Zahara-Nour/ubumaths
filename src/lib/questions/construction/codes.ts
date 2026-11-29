@@ -230,6 +230,36 @@ export function serializeCodesAnswer(placed: readonly PlacedCode[]): string {
 		.join('|');
 }
 
+/**
+ * Le contour de chaque polygone de la figure : ses sommets dans l'ordre du tracé (côtés
+ * d'un même objet qui se suivent et se referment)
+ */
+export function codesContours(shapes: FigureShapes | undefined): string[][] {
+	const byOwner = new Map<string, (string | null)[][]>();
+	for (const segment of shapes?.segments ?? []) {
+		const own = byOwner.get(segment.owner) ?? [];
+		own.push([...segment.ends]);
+		byOwner.set(segment.owner, own);
+	}
+	const contours: string[][] = [];
+	for (const ends of byOwner.values()) {
+		if (ends.length < 3) continue;
+		const closed = ends.every((e, i) => e[1] !== null && e[1] === ends[(i + 1) % ends.length][0]);
+		if (closed) contours.push(ends.map((e) => e[0] as string));
+	}
+	return contours;
+}
+
+/** `named` est-il `contour` tourné ou retourné (mêmes sommets, mêmes voisins) ? */
+function sameCycle(contour: readonly string[], named: readonly string[]): boolean {
+	const n = contour.length;
+	const start = named.indexOf(contour[0]);
+	if (start < 0 || named.length !== n) return false;
+	const forward = contour.every((v, i) => named[(start + i) % n] === v);
+	const backward = contour.every((v, i) => named[(start - i + n) % n] === v);
+	return forward || backward;
+}
+
 /** Le sommet de la figure à cette position ; null sinon */
 function vertexAt(vertices: readonly CodesVertex[], x: number, y: number): string | null {
 	const found = vertices.find((v) => distance(v.at, { x, y }) <= SAME_VERTEX);
@@ -261,12 +291,20 @@ export function assertCodes(check: CodesCheck, shapes: FigureShapes | undefined)
 			`${name} : la figure n’a aucun côté tracé (écrire par exemple « polygone(A, B, C) »)`
 		);
 	}
-	// Outil noms : les étiquettes sont les noms des sommets, une lettre (prime admis)
+	// Outil noms : les étiquettes sont les noms des sommets, une lettre (prime admis) ; un
+	// autre point visible perdrait son nom (caché) sans que l'élève puisse le poser
 	if (shapes?.tools?.includes('noms')) {
 		const odd = vertices.find((v) => !/^[A-Z]'?$/.test(v.name));
 		if (odd) {
 			throw new CodesAuthorError(
 				`${name} : le sommet « ${odd.name} » doit s’appeler d’une lettre majuscule (l’élève pose les lettres)`
+			);
+		}
+		const names = new Set(vertices.map((v) => v.name));
+		const lone = [...(shapes.visiblePoints ?? [])].find((point) => !names.has(point));
+		if (lone) {
+			throw new CodesAuthorError(
+				`${name} : le point ${lone} n’est pas un sommet ; avec l’outil noms, son nom serait caché sans que l’élève puisse le poser`
 			);
 		}
 	}
@@ -348,11 +386,20 @@ export function judgeCodes(
 	const authorSides = new Set(sides.map((side) => sideKey(...side.ends)));
 	const lettered = (side: CodesSide) => side.ends.map((end) => letterOf.get(end) ?? end).join('');
 	// Les côtés de l'élève sont ceux de l'énoncé : les sommets se suivent autour de la figure
+	// (le contour de chaque polygone, tourné ou retourné : les diagonales tracées relient
+	// sinon tous les sommets entre eux, revue de l'outil n° 86)
 	if (withNames) {
-		const inOrder = sides.every((side) => {
-			const [p, q] = side.ends.map((end) => letterOf.get(end) ?? end);
-			return authorSides.has(sideKey(p, q));
-		});
+		const inOrder =
+			sides.every((side) => {
+				const [p, q] = side.ends.map((end) => letterOf.get(end) ?? end);
+				return authorSides.has(sideKey(p, q));
+			}) &&
+			codesContours(shapes).every((contour) =>
+				sameCycle(
+					contour,
+					contour.map((v) => letterOf.get(v) ?? v)
+				)
+			);
 		if (!inOrder) return { status: 'incorrect', feedback: CODES_ORDER_FEEDBACK };
 	}
 	/** Le côté du dessin que l'élève appelle [PQ] (P, Q : ses lettres) */
@@ -394,11 +441,14 @@ export function judgeCodes(
 	for (const p of placed) {
 		if (p.kind === 'trait') {
 			const side = sideAt(vertices, sides, p);
-			if (!side) return { status: 'incorrect' };
+			// Côté codé deux fois : réponse forgée (l'écran remplace le code)
+			if (!side || ticksOf.has(sideKey(...side.ends))) return { status: 'incorrect' };
 			ticksOf.set(sideKey(...side.ends), p.count);
 		} else if (p.kind === 'droit') {
 			const vertex = vertexAt(vertices, p.x, p.y);
-			if (!vertex || !cornerSidesOf(vertex, sides)) return { status: 'incorrect' };
+			if (!vertex || !cornerSidesOf(vertex, sides) || rightCorners.has(vertex)) {
+				return { status: 'incorrect' };
+			}
 			rightCorners.add(vertex);
 		}
 	}
@@ -445,19 +495,18 @@ export function judgeCodes(
 }
 
 /**
- * La correction : les noms de l'auteur et les codes des faits (une égalité = un nombre
- * de traits, dans l'ordre des égalités)
+ * La correction, une réponse juste : avec l'outil noms, les noms de l'auteur ; avec l'outil
+ * codes, les codes des faits (une égalité = un nombre de traits, dans l'ordre des égalités)
  */
 export function codesSolution(check: CodesCheck, shapes: FigureShapes | undefined): PlacedCode[] {
+	const tools = shapes?.tools ?? ['codes'];
 	const sides = codesSides(shapes);
 	const vertices = codesVertices(sides);
 	const at = new Map(vertices.map((v) => [v.name, v.at]));
-	const placed: PlacedCode[] = vertices.map((v) => ({
-		kind: 'nom',
-		letter: v.name,
-		x: v.at.x,
-		y: v.at.y
-	}));
+	const placed: PlacedCode[] = tools.includes('noms')
+		? vertices.map((v) => ({ kind: 'nom', letter: v.name, x: v.at.x, y: v.at.y }))
+		: [];
+	if (!tools.includes('codes')) return placed;
 	check.equal.forEach((group, index) => {
 		const count = (Math.min(index, 2) + 1) as 1 | 2 | 3;
 		for (const [p, q] of group) {
