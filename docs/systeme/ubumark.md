@@ -1637,6 +1637,12 @@ de `;` dans une chaîne d'un essai), et seuls les arguments par position sont co
 (`seuil(100)`, pas `seuil(A=100)`). Un départ laissé tel quel n'est pas une réponse (« Valider »
 reste grisé) : le départ ne doit pas être déjà juste.
 
+Hasard (`randint`…) : à chaque essai, la solution et le programme de l'élève partent de la même
+graine (refixée juste avant chacun des deux appels, `runOneGeneratorRefCase`), donc tirent les mêmes
+nombres s'ils tirent dans le même ordre ; tous les essais partent de la même graine. Mettre la ligne
+qui tire dans le départ et demander de la garder : un tirage de plus, ou écrit autrement
+(`random()` au lieu de `randint`), change les nombres et le programme est compté faux.
+
 Boucle sans fin de l'élève : le worker ne peut pas interrompre un programme qui tourne ; le fil
 principal abandonne au bout de ~10 s (délai de 5 s + marge), puis le worker est recréé (Pyodide
 rechargé, quelques secondes).

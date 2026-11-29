@@ -1042,6 +1042,37 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 		);
 
 		it(
+			'reference that draws at random — student drawing the same way passes (same seed for both)',
+			async () => {
+				const tirage = [
+					'import random',
+					'',
+					'def lancer(n):',
+					'    compte = 0',
+					'    for i in range(n):',
+					'        if random.randint(1, 6) == 6:',
+					'            compte = compte + 1',
+					'    return compte'
+				].join('\n');
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'lancer',
+						reference_code: tirage,
+						generator: {
+							code: '(__import__("random").randint(20, 60),)',
+							count: 3,
+							seed: 5
+						}
+					}
+				};
+				const result = await executor.validateExercise(tirage, config);
+				expect(result.valid).toBe(true);
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
 			'reproducibility — same seed yields the same counter-example',
 			async () => {
 				const config: ExerciseValidationConfig = {

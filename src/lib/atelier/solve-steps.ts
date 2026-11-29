@@ -37,7 +37,7 @@ import { getVariables } from '#lib/mathAST/eval/substitute.ts';
 import { hasDecimalLiteral } from '#lib/mathAST/tidy/decimal.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
-import type { SolutionWriting } from '#lib/mathAST/cli/commands/solve-latex.ts';
+import { PLAIN_WRITING, type SolutionWriting } from '#lib/mathAST/cli/commands/solve-latex.ts';
 import { stepsAsShown } from '#lib/mathAST/pedagogical-solve/shown-steps.ts';
 import {
 	DEFAULT_VARIABLE,
@@ -110,6 +110,12 @@ export interface SolvedSteps {
 	 * correspondaient plus à la ligne quand a < 0).
 	 */
 	readonly approximate?: string;
+	/**
+	 * Les solutions gardées dans l'ensemble `within`, en arbres : présentes
+	 * seulement avec `within`. Une fonction par morceaux réunit celles de
+	 * chaque morceau (`piecewise-solve.ts`, chantier morceaux-etude, PR 2).
+	 */
+	readonly kept?: readonly MathNode[];
 }
 
 /** Le type d'équation qu'annonce la première étape (`identify-equation`). */
@@ -515,8 +521,18 @@ function restrictedSteps(
 		steps: detailed,
 		answer,
 		...(summary !== undefined && { summary }),
-		...(approximate !== null && { approximate })
+		...(approximate !== null && { approximate }),
+		kept
 	};
+}
+
+/**
+ * `S = {a ; b}` : des solutions isolées dans l'ordre croissant, écrites comme
+ * la réponse de `.résoudre` (`S = \emptyset` sans solution), en décimaux si
+ * l'équation en porte (`0,25` → `0,5`).
+ */
+export function solutionsSetLatex(values: readonly MathNode[], decimal = false): string {
+	return solutionsLine(ascending(values), { ...PLAIN_WRITING, decimal });
 }
 
 /** La valeur décimale d'une solution, ou `null`. */

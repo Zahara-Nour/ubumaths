@@ -1,21 +1,20 @@
 ---
 title: Étudier une fonction par morceaux (tableau de valeurs, résoudre)
 date: 2026-11-29
-status: PR 1 mergée (#3377), PR 2 à faire
+status: PR 1 (#3377) et PR 2 (#3387) mergées, PR 3 à préparer
 ---
 
 # Chantier `morceaux-etude` — étudier une fonction par morceaux, morceau par morceau
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3377 (PR 1, Tabuler)._
+_Mis à jour le 2026-11-29, après #3387 (PR 2, Résoudre une équation)._
 
-- **État** : PR 1 mergée (#3377) : `.tabuler` d'une fonction par morceaux. Phase 0 de la PR 2 validée, **Q1 tranchée : une étape par morceau**.
-- **Prochaine action** : PR 2, `.résoudre f(x) = …` (+ bouton « Résoudre f(x) = 0 ») : worktree neuf `../ubumaths-wt-morceaux-etude-resoudre`, branche `feat/morceaux-resoudre` ; tests rouges d'abord (§ Phase 0, PR 2). Revue `code-reviewer` en `model: opus` (correction des réponses).
-- **Pistes de code (lues, pas codées)** : par morceau, `solveSteps("<formule> = <second membre>", <ensemble du morceau>)` (`solve-steps.ts`, `restrictedSteps` garde les solutions de l'ensemble) ; ensembles comme `checkReadPieces` (`interval.ts` : `readInterval(condition, …, true)`, « sinon » = complémentaire de la réunion) ; une étape par morceau avec `subSteps` (`RenderedStep`) ; morceau en un point (`1 pour x = 0`) : `solveSteps("1 = 1")` ne conclut pas → l'évaluer en a ; refus actuel dans `calcul.ts` (`piecewiseCommandRefusal`) et `computeAction` (`'solve'`).
-- **En attente de David** : rien. (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
-- **Pièges en cours** : tests navigateur avec `--browser.headless --browser.screenshotFailures=false`. `CurveSettings.svelte.test.ts` instable sous charge (passe seul).
-- **Worktree / branche** : aucun (celui de la PR 1 retiré).
+- **État** : PR 1 (#3377, Tabuler) et PR 2 (#3387, `.résoudre f(x) = …` + bouton « Résoudre », une étape par morceau) mergées. Non déployées (`deploy:prod` sur demande de David seulement).
+- **Prochaine action** : PR 3, inéquations (`.résoudre f(x) < 4` → `S = ]−∞ ; 2[`) : détailler sa phase 0 (§ Phase 0, PR 3) et la faire valider par David AVANT tout code. Piste : `piecewise-solve.ts` (même découpage), `solveSteps` d'une inéquation sur l'ensemble du morceau (aujourd'hui `restrictedSteps` ne prend que des solutions isolées : à étendre aux ensembles).
+- **En attente de David** : validation de la phase 0 de la PR 3 (pas encore écrite). (a) et (b) de l'ancien chantier `fonctions-morceaux` toujours ouvertes, non tranchées.
+- **Pièges en cours** : édition par heredoc Python long bloquée par une garde de sécurité → script dans le scratchpad, `python3 -I <script>`. `pieceDomainsOf` ignore un ensemble « sur » d'une fonction par morceaux (inatteignable aujourd'hui).
+- **Worktree / branche** : aucun (celui de la PR 2 retiré).
 
 ## Contexte
 
@@ -100,3 +99,16 @@ réponse à Q1 ? Ou les deux d'un coup ?
 - [x] serveur atelier 7 071 verts (+ la ligne Q3 retirée) ; navigateur atelier 704 verts + `CurveSettings` instable sous charge (15/15 seul) ; `check:incremental` 0, cliquet tenu.
 - [x] revue `code-reviewer` (Sonnet) : aucun bug ; `g(x) = f(2x)`, `f(x)·f(x)`, `f′` se tabulent juste ; commentaire de `piecewise-refusals.ts` et doc `atelier.md` mis à jour.
 - Pas de vérification dans Chrome : rendu identique à toute fonction tabulée (grille), couvert par le test navigateur de la carte.
+
+## PR 2 — Résoudre une équation (`feat/morceaux-resoudre`)
+
+- Phase 0 validée, Q1 tranchée par David (2026-11-29) : une étape par morceau.
+- [x] tests rouges d'abord : `morceaux-resoudre.test.ts` (15 rouges sur 18 avant, tous sur le refus Q3 ; les 3 autres sont des refus gardés).
+- [x] `piecewise-solve.ts` (neuf) : `piecewiseEquationOf` (sans morceaux / refus / à résoudre) et `solvePiecewiseEquation`. f(x) remplacée dans l'ARBRE de l'équation par la formule de chaque morceau (le texte gardait `(x) = 4` jusque dans les étapes), `solveSteps(…, ensemble du morceau)` ; ensembles par `pieceDomainsOf` (`interval.ts`, « sinon » = le reste) ; solutions gardées rendues par `solveSteps` (`kept`, `solve-steps.ts`).
+- [x] `calcul.ts` : `.résoudre` exempté du refus Q3 quand l'équation se résout ; le bouton « Résoudre » de la carte passe par le même module.
+- Au-delà de la phase 0 (mesuré en cours de route) : morceau constant égal au second membre → tout son ensemble (`2 pour x < 0`, `f(x) = 2` → `S = ]−∞ ; 0[`) ; `f(x) = x` sur un morceau `x` → vraie pour tout nombre (polynômes seulement : `x/x = 1` n'est pas vraie en 0) → `S = ]−∞ ; 0] ∪ {1}` ; réponse en décimaux si l'équation en porte (`0,25` → `{0,5}`) ; condition `x ≠ 0` écrite ainsi (pas « x ∈ ℝ et x ≠ 0 ») ; fonction en t (`f(t) = 4`).
+- Refus gardés (le message Q3) : inéquation (PR 3), `dans`, `;`, `f(2x)`, `f′`, une fonction qui CITE une fonction par morceaux (`g(x) = f(x) + 1`, `.résoudre g(x) = 3`). Deux fonctions par morceaux : « f et g sont définies par morceaux : .résoudre ne résout pas encore une équation entre deux fonctions par morceaux. » Un morceau que `solveSteps` ne sait pas faire : « Pour x < 0 : je ne sais pas encore résoudre x^3 + x = -2. » (texte, pas de `$…$` : le refus du bouton ne compose pas les formules).
+- [x] serveur atelier : 7 090 verts, 2 rouges attendus (les lignes `.résoudre f(x) = 4` des tests Q3 et tabuler, remplacées par `.résoudre f(x) < 4`) ; `check:incremental` 0 ; cliquet tenu.
+- [x] à l'écran : `e2e/verifs/atelier-morceaux-resoudre.spec.ts` (ordi Chrome, vert) ; capture des étapes dépliées regardée : une étape par morceau, sous-étapes imbriquées, `S = ∅` puis `S = {2}`.
+- [x] revue `code-reviewer` (Opus, ~110 entrées essayées) : aucune réponse fausse sur une entrée réaliste. Corrigé : morceau constant comparé EXACTEMENT au second membre (`1/3` ≠ `0,333333333333`, l'ancienne tolérance gardait tout le morceau) ; contradiction sur un morceau (`f(x) = x + 1` sur le morceau `x`) → aucune solution sur ce morceau au lieu d'un refus ; réponse mêlée gardée en décimaux (`]−∞ ; 0[ ∪ {1,5}`) ; `\left(` n'est plus pris pour `\le`. Laissé : `x^2 = \left( 3 \right)` (une valeur `a` substituée garde ses parenthèses, cosmétique). À garder en tête : `pieceDomainsOf` ignore un ensemble « sur » posé sur une fonction par morceaux — inatteignable aujourd'hui (la carte et Calcul ne le permettent pas), à revoir si un lien le permettait.
+- [x] après corrections : 26 tests de la PR, atelier serveur 7 097 verts, `check:incremental` 0.

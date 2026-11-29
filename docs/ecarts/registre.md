@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V144 · L143 · M60 · C44 · D45 · T38 · E92
+Derniers numéros : V146 · L143 · M60 · C44 · D45 · T38 · E92
 
 ## Écarts
 
@@ -373,3 +373,5 @@ Derniers numéros : V144 · L143 · M60 · C44 · D45 · T38 · E92
 - V142 · bug visible · mathAST · .résoudre x-x=a et 0x=a (a non posé) répondent S = ∅, faux pour a = 0 (tout réel est solution) : parameterSolveRefusal sort sur le degré 0 ; relevé par la revue de #3350, sans cas réel d'élève · preuve : à la main · à faire
 - V143 · bug visible · mathAST solveur · `.résoudre (x − 1) cos x = 0` rend S = {π/2 + kπ} : la solution x = 1 manque (un point isolé à côté d'une famille périodique n'a pas de forme) ; vu à l'Atelier le 2026-11-29, à l'ouverture du chantier familles-periodiques · preuve : test tests/ecarts/mathast.test.ts › V143 · à faire (chantier familles-periodiques)
 - V144 · bug visible · mathAST solveur · `.résoudre sin 2x / sin x = 0` rend S = {π/2} au lieu de {π/2 + kπ} : la famille du numérateur est écartée en entier parce que certains de ses membres (kπ) annulent le dénominateur ; vu à l'Atelier le 2026-11-29, à l'ouverture du chantier familles-periodiques · preuve : test tests/ecarts/mathast.test.ts › V144 · à faire (chantier familles-periodiques)
+- V145 · bug visible · mathAST solveur · `.résoudre tan x + 1/tan x = 2` rend S = {π/4}, sans « + kπ » (attendu π/4 + kπ ; de même avec un argument décalé, tan(x+1) + 1/tan(x+1) = 2 rend {π/4 − 1}) : la famille périodique est perdue ; vu à la sonde de la PR 3 du chantier familles-periodiques le 2026-11-29, sans cas réel d'élève · preuve : à la main · à faire
+- V146 · bug visible · mathAST domaine · `.domaine tan(2(x+1))` (de même 1/sin(2(x+1)), 1/cos(2(x+1)), 1/sin(2(x))) rend un texte brut à seize décimales, « ℝ \ {-0,21460183660255172 + k·1,5707963267948966 : k ∈ ℤ} », au lieu de D = ℝ ∖ {π/4 − 1 + kπ/2} ; l'argument écrit 2x+2 ou 2x rend la bonne réponse ; vu à la sonde de la PR 3 du chantier familles-periodiques le 2026-11-29 · preuve : à la main · à faire
