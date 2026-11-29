@@ -5,9 +5,9 @@
  *   pnpm tsx docs/archive/wip/questions-2de/apercu-fichiers.ts <dossier> [N]
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { generateInstance } from '../../../src/lib/questions/generator/instance-generator';
-import { readTemplateFile } from '../../../scripts/lib/template-file';
-import type { QuestionTemplate } from '../../../src/lib/questions/types';
+import { generateInstance } from '../../../../src/lib/questions/generator/instance-generator';
+import { readTemplateFile } from '../../../../scripts/lib/template-file';
+import type { QuestionTemplate } from '../../../../src/lib/questions/types';
 
 const [dossier, nombre] = process.argv.slice(2);
 const n = Number(nombre ?? 2);
