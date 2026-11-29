@@ -38,7 +38,11 @@
 							"message": "Tu t'es décalé d'un rang : compte de combien de rangs la virgule se déplace.",
 							"label": "Exposant décalé d'un rang (−1)"
 						}
-					]
+					],
+					"requiredForm": {
+						"pattern": "m:number & gte(1) & lt(10) * 10^n:integer",
+						"message": "C'est égal, mais le nombre devant $10^n$ doit être compris entre $1$ et $10$ : ${{eval:(M)/10;d}}\\times10^{ {{p}} }$."
+					}
 				}
 			],
 			"correction": {
@@ -456,6 +460,44 @@
 			"answers": ["2", "0", "1", "4"],
 			"expected": {
 				"status": "incorrect"
+			}
+		},
+		{
+			"description": "5,2 · 10⁻⁴ (point de multiplication)",
+			"variationIndex": 0,
+			"variables": {
+				"M": "52",
+				"p": "-4"
+			},
+			"answers": ["5,2\\cdot10^{-4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme : 0,000 52 recopié",
+			"variationIndex": 0,
+			"variables": {
+				"M": "52",
+				"p": "-4"
+			},
+			"answers": ["0,000\\,52"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Forme : 52/10⁵",
+			"variationIndex": 0,
+			"variables": {
+				"M": "52",
+				"p": "-4"
+			},
+			"answers": ["\\frac{52}{10^5}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
 			}
 		}
 	],

@@ -256,7 +256,8 @@
 				{
 					"expectedAnswer": "{{q}}+\\frac{ {{r}} }{ {{d}} }",
 					"requiredForm": {
-						"pattern": "e:integer + p:integer & gte(0) & lt(w) / w:integer"
+						"pattern": "e:integer + p:integer & gte(0) & lt(w) / w:integer",
+						"message": "C'est égal, mais on demande un entier plus une fraction plus petite que $1$ : s'il reste un entier dans ta fraction, sors-le."
 					},
 					"expectedErrors": [
 						{
@@ -273,6 +274,11 @@
 							"answer": "{{q}}+\\frac{ {{eval:d-r}} }{ {{d}} }",
 							"message": "Ta fraction est ce qui manque pour atteindre l'entier suivant, pas ce qui dépasse l'entier.",
 							"label": "Complément au lieu du reste"
+						},
+						{
+							"answer": "{{eval:q-1}}+\\frac{ {{eval:r+d}} }{ {{d}} }",
+							"message": "$\\dfrac{ {{eval:r+d}} }{ {{d}} }$ n'est pas plus petite que $1$ : il reste encore un entier dedans.",
+							"label": "Fraction plus grande que 1"
 						}
 					]
 				}
@@ -312,7 +318,8 @@
 				{
 					"expectedAnswer": "{{q}}+\\frac{ {{r}} }{ {{d}} }",
 					"requiredForm": {
-						"pattern": "e:integer + p:integer & gte(0) & lt(w) / w:integer"
+						"pattern": "e:integer + p:integer & gte(0) & lt(w) / w:integer",
+						"message": "C'est égal, mais on demande un entier plus une fraction plus petite que $1$ : s'il reste un entier dans ta fraction, sors-le."
 					},
 					"expectedErrors": [
 						{
@@ -329,6 +336,11 @@
 							"answer": "{{q}}+\\frac{ {{eval:d-r}} }{ {{d}} }",
 							"message": "Ta fraction est ce qui manque pour atteindre l'entier suivant, pas ce qui dépasse l'entier.",
 							"label": "Complément au lieu du reste"
+						},
+						{
+							"answer": "{{eval:q-1}}+\\frac{ {{eval:r+d}} }{ {{d}} }",
+							"message": "$\\dfrac{ {{eval:r+d}} }{ {{d}} }$ n'est pas plus petite que $1$ : il reste encore un entier dedans.",
+							"label": "Fraction plus grande que 1"
 						}
 					]
 				}
@@ -368,7 +380,8 @@
 				{
 					"expectedAnswer": "{{q}}+\\frac{ {{r}} }{ {{d}} }",
 					"requiredForm": {
-						"pattern": "e:integer + p:integer & gte(0) & lt(w) / w:integer"
+						"pattern": "e:integer + p:integer & gte(0) & lt(w) / w:integer",
+						"message": "C'est égal, mais on demande un entier plus une fraction plus petite que $1$ : s'il reste un entier dans ta fraction, sors-le."
 					},
 					"expectedErrors": [
 						{
@@ -385,6 +398,11 @@
 							"answer": "{{q}}+\\frac{ {{eval:d-r}} }{ {{d}} }",
 							"message": "Ta fraction est ce qui manque pour atteindre l'entier suivant, pas ce qui dépasse l'entier.",
 							"label": "Complément au lieu du reste"
+						},
+						{
+							"answer": "{{eval:q-1}}+\\frac{ {{eval:r+d}} }{ {{d}} }",
+							"message": "$\\dfrac{ {{eval:r+d}} }{ {{d}} }$ n'est pas plus petite que $1$ : il reste encore un entier dedans.",
+							"label": "Fraction plus grande que 1"
 						}
 					]
 				}
@@ -960,6 +978,37 @@
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Ton encadrement est vrai, mais les deux entiers doivent être consécutifs : ils se suivent."
+			}
+		},
+		{
+			"description": "Message : 2 + 7/5 (fraction ≥ 1)",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3",
+				"d": "5",
+				"r": "2",
+				"n": "17"
+			},
+			"answers": ["2+\\frac{7}{5}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"],
+				"expectedErrorMessage": "$\\dfrac{7}{5}$ n'est pas plus petite que $1$ : il reste encore un entier dedans."
+			}
+		},
+		{
+			"description": "Message de forme : 17/5 recopié",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3",
+				"d": "5",
+				"r": "2",
+				"n": "17"
+			},
+			"answers": ["\\frac{17}{5}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
 			}
 		}
 	]
