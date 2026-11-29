@@ -1,0 +1,463 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Retrouver l'image d'une figure dans un pavage",
+	"description": "Dans un pavage aux pièces numérotées (carrés, triangles équilatéraux), trouver le symétrique d'une pièce par rapport à une droite du pavage, horizontale, verticale ou sur une diagonale, ou après deux symétries de suite ; pièges : la pièce glissée, l'autre axe, une seule symétrie",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Quelle pièce est le symétrique de la pièce n° ${{eval:4*(3-q)+p+1}}$ par rapport à la droite ${{if:a==0|d|d'}}$ ?\n\n```figure\nfenetre: -1 ; 9.4 ; -1 ; 9.4\ndescription: Pavage de 16 carrés numérotés de 1 à 16, ligne par ligne depuis le haut à gauche ; une droite verticale d et une droite horizontale d', sur des lignes du pavage.\n---\nh0a = point(0, 0, visible=faux)\nh0b = point(8, 0, visible=faux)\nsegment(h0a, h0b)\nv0a = point(0, 0, visible=faux)\nv0b = point(0, 8, visible=faux)\nsegment(v0a, v0b)\nh1a = point(0, 2, visible=faux)\nh1b = point(8, 2, visible=faux)\nsegment(h1a, h1b)\nv1a = point(2, 0, visible=faux)\nv1b = point(2, 8, visible=faux)\nsegment(v1a, v1b)\nh2a = point(0, 4, visible=faux)\nh2b = point(8, 4, visible=faux)\nsegment(h2a, h2b)\nv2a = point(4, 0, visible=faux)\nv2b = point(4, 8, visible=faux)\nsegment(v2a, v2b)\nh3a = point(0, 6, visible=faux)\nh3b = point(8, 6, visible=faux)\nsegment(h3a, h3b)\nv3a = point(6, 0, visible=faux)\nv3b = point(6, 8, visible=faux)\nsegment(v3a, v3b)\nh4a = point(0, 8, visible=faux)\nh4b = point(8, 8, visible=faux)\nsegment(h4a, h4b)\nv4a = point(8, 0, visible=faux)\nv4b = point(8, 8, visible=faux)\nsegment(v4a, v4b)\ntexte(1, 1, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 1, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 1, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 1, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 3, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 3, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 3, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 3, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 5, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 5, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 5, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 5, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 7, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 7, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 7, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 7, \"4\", dx=0, dy=0, ancre=\"centre\")\na0m = point({{eval:2*cx}}, -0.6, visible=faux)\na0q = point({{eval:2*cx}}, 8.6, visible=faux)\ndroite(a0m, a0q, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte({{eval:2*cx+0.3}}, 8.8, \"d\", dx=0, dy=0, ancre=\"centre\")\na1m = point(-0.6, {{eval:2*cy}}, visible=faux)\na1q = point(8.6, {{eval:2*cy}}, visible=faux)\ndroite(a1m, a1q, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(8.8, {{eval:2*cy+0.3}}, \"d'\", dx=0, dy=0, ancre=\"centre\")\n```\n\nPièce n° $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..1"
+				},
+				{
+					"name": "cx",
+					"expression": "1..3"
+				},
+				{
+					"name": "cy",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				},
+				{
+					"name": "q",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [
+				"2*cx-1-p >= 0",
+				"2*cx-1-p <= 3",
+				"q >= 0",
+				"q <= 3",
+				"p >= 0",
+				"p <= 3",
+				"2*cy-1-q >= 0",
+				"2*cy-1-q <= 3",
+				"p+cx*(1-2*floor(p/cx)) >= 0",
+				"p+cx*(1-2*floor(p/cx)) <= 3",
+				"q >= 0",
+				"q <= 3",
+				"p >= 0",
+				"p <= 3",
+				"q+cy*(1-2*floor(q/cy)) >= 0",
+				"q+cy*(1-2*floor(q/cy)) <= 3",
+				"((1-a)*(4*(3-(q))+(2*cx-1-p)+1)+a*(4*(3-(2*cy-1-q))+(p)+1)) != ((1-a)*(4*(3-(2*cy-1-q))+(p)+1)+a*(4*(3-(q))+(2*cx-1-p)+1))",
+				"((1-a)*(4*(3-(q))+(2*cx-1-p)+1)+a*(4*(3-(2*cy-1-q))+(p)+1)) != ((1-a)*(4*(3-(q))+(p+cx*(1-2*floor(p/cx)))+1)+a*(4*(3-(q+cy*(1-2*floor(q/cy))))+(p)+1))",
+				"((1-a)*(4*(3-(2*cy-1-q))+(p)+1)+a*(4*(3-(q))+(2*cx-1-p)+1)) != ((1-a)*(4*(3-(q))+(p+cx*(1-2*floor(p/cx)))+1)+a*(4*(3-(q+cy*(1-2*floor(q/cy))))+(p)+1))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-a)*(4*(3-(q))+(2*cx-1-p)+1)+a*(4*(3-(2*cy-1-q))+(p)+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-a)*(4*(3-(2*cy-1-q))+(p)+1)+a*(4*(3-(q))+(2*cx-1-p)+1)}}",
+							"message": "Tu as pris le symétrique par rapport à l'autre droite : relis le nom de l'axe.",
+							"label": "L'autre axe"
+						},
+						{
+							"answer": "{{eval:(1-a)*(4*(3-(q))+(p+cx*(1-2*floor(p/cx)))+1)+a*(4*(3-(q+cy*(1-2*floor(q/cy))))+(p)+1)}}",
+							"message": "Tu as fait glisser la pièce de l'autre côté de l'axe : son symétrique est à la même distance de l'axe, la pièce la plus proche de l'axe reste la plus proche.",
+							"label": "Pièce glissée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite ${{if:a==0|d|d'}}$ est {{if:a==0|verticale|horizontale}} : le symétrique de la pièce est sur la même {{if:a==0|ligne|colonne}}, de l'autre côté de la droite, **à la même distance**.",
+					"C'est la pièce n° $\\textcolor{{{color:primary.0}}}{{{eval:(1-a)*(4*(3-(q))+(2*cx-1-p)+1)+a*(4*(3-(2*cy-1-q))+(p)+1)}}}$."
+				]
+			},
+			"hint": "Compte les pièces entre la pièce et la droite : son symétrique en a autant de l'autre côté."
+		},
+		{
+			"statement": "Quelle pièce est le symétrique de la pièce n° ${{eval:4*(3-q)+p+1}}$ par rapport à la droite ${{if:a==0|d|d'}}$ ?\n\n```figure\nfenetre: -1 ; 9.4 ; -1 ; 9.4\ndescription: Pavage de 16 carrés numérotés de 1 à 16, ligne par ligne depuis le haut à gauche ; les deux diagonales du grand carré, d qui monte et d' qui descend.\n---\nh0a = point(0, 0, visible=faux)\nh0b = point(8, 0, visible=faux)\nsegment(h0a, h0b)\nv0a = point(0, 0, visible=faux)\nv0b = point(0, 8, visible=faux)\nsegment(v0a, v0b)\nh1a = point(0, 2, visible=faux)\nh1b = point(8, 2, visible=faux)\nsegment(h1a, h1b)\nv1a = point(2, 0, visible=faux)\nv1b = point(2, 8, visible=faux)\nsegment(v1a, v1b)\nh2a = point(0, 4, visible=faux)\nh2b = point(8, 4, visible=faux)\nsegment(h2a, h2b)\nv2a = point(4, 0, visible=faux)\nv2b = point(4, 8, visible=faux)\nsegment(v2a, v2b)\nh3a = point(0, 6, visible=faux)\nh3b = point(8, 6, visible=faux)\nsegment(h3a, h3b)\nv3a = point(6, 0, visible=faux)\nv3b = point(6, 8, visible=faux)\nsegment(v3a, v3b)\nh4a = point(0, 8, visible=faux)\nh4b = point(8, 8, visible=faux)\nsegment(h4a, h4b)\nv4a = point(8, 0, visible=faux)\nv4b = point(8, 8, visible=faux)\nsegment(v4a, v4b)\ntexte(1, 1.55, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 1.55, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 1.55, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 1.55, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 3.55, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 3.55, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 3.55, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 3.55, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 5.55, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 5.55, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 5.55, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 5.55, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 7.55, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 7.55, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 7.55, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 7.55, \"4\", dx=0, dy=0, ancre=\"centre\")\na0m = point(-0.6, -0.6, visible=faux)\na0q = point(8.6, 8.6, visible=faux)\ndroite(a0m, a0q, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(8.9, 8.5, \"d\", dx=0, dy=0, ancre=\"centre\")\na1m = point(-0.6, 8.6, visible=faux)\na1q = point(8.6, -0.6, visible=faux)\ndroite(a1m, a1q, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(-0.3, 9.1, \"d'\", dx=0, dy=0, ancre=\"centre\")\n```\n\nPièce n° $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..1"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				},
+				{
+					"name": "q",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [
+				"((1-a)*(4*(3-(p))+(q)+1)+a*(4*(3-(3-p))+(3-q)+1)) != ((1-a)*(4*(3-(3-p))+(3-q)+1)+a*(4*(3-(p))+(q)+1))",
+				"((1-a)*(4*(3-(p))+(q)+1)+a*(4*(3-(3-p))+(3-q)+1)) != (4*(3-(q))+(3-p)+1)",
+				"((1-a)*(4*(3-(p))+(q)+1)+a*(4*(3-(3-p))+(3-q)+1)) != (4*(3-q)+p+1)",
+				"((1-a)*(4*(3-(3-p))+(3-q)+1)+a*(4*(3-(p))+(q)+1)) != (4*(3-(q))+(3-p)+1)",
+				"((1-a)*(4*(3-(3-p))+(3-q)+1)+a*(4*(3-(p))+(q)+1)) != (4*(3-q)+p+1)",
+				"(4*(3-(q))+(3-p)+1) != (4*(3-q)+p+1)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-a)*(4*(3-(p))+(q)+1)+a*(4*(3-(3-p))+(3-q)+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-a)*(4*(3-(3-p))+(3-q)+1)+a*(4*(3-(p))+(q)+1)}}",
+							"message": "Tu as pris le symétrique par rapport à l'autre droite : relis le nom de l'axe.",
+							"label": "L'autre axe"
+						},
+						{
+							"answer": "{{eval:4*(3-(q))+(3-p)+1}}",
+							"message": "Tu as pris le symétrique par rapport à une droite verticale : ici, l'axe est une diagonale du pavage.",
+							"label": "Axe vertical"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite ${{if:a==0|d|d'}}$ suit une diagonale : le symétrique d'une pièce carrée est la pièce carrée de l'autre côté de la diagonale, à la même distance, en suivant l'autre diagonale.",
+					"C'est la pièce n° $\\textcolor{{{color:primary.0}}}{{{eval:(1-a)*(4*(3-(p))+(q)+1)+a*(4*(3-(3-p))+(3-q)+1)}}}$."
+				]
+			},
+			"hint": "Plie le pavage le long de la diagonale : sur quelle pièce la pièce vient-elle se poser ?"
+		},
+		{
+			"statement": "Quelle pièce est le symétrique de la pièce n° ${{if:k==1|2|{{if:k==2|9|{{if:k==3|3|{{if:k==4|18|{{if:k==5|14|22}}}}}}}}}}$ par rapport à la droite $d$ ?\n\n{{if:k==1|```figure\nfenetre: -4.9 ; 4.9 ; -4.6 ; 4.6\ndescription: Hexagone régulier découpé en 24 triangles équilatéraux numérotés de 1 à 24, rangée par rangée depuis le haut, de gauche à droite ; une droite d suit une ligne du pavage et passe par le centre.\n---\ne0a = point(-4, 0.0, visible=faux)\ne0b = point(-3, -1.7321, visible=faux)\nsegment(e0a, e0b)\ne1a = point(-4, 0.0, visible=faux)\ne1b = point(-3, 1.7321, visible=faux)\nsegment(e1a, e1b)\ne2a = point(-4, 0.0, visible=faux)\ne2b = point(-2, 0.0, visible=faux)\nsegment(e2a, e2b)\ne3a = point(-3, -1.7321, visible=faux)\ne3b = point(-2, -3.4641, visible=faux)\nsegment(e3a, e3b)\ne4a = point(-3, -1.7321, visible=faux)\ne4b = point(-2, 0.0, visible=faux)\nsegment(e4a, e4b)\ne5a = point(-3, -1.7321, visible=faux)\ne5b = point(-1, -1.7321, visible=faux)\nsegment(e5a, e5b)\ne6a = point(-3, 1.7321, visible=faux)\ne6b = point(-2, 0.0, visible=faux)\nsegment(e6a, e6b)\ne7a = point(-3, 1.7321, visible=faux)\ne7b = point(-2, 3.4641, visible=faux)\nsegment(e7a, e7b)\ne8a = point(-3, 1.7321, visible=faux)\ne8b = point(-1, 1.7321, visible=faux)\nsegment(e8a, e8b)\ne9a = point(-2, -3.4641, visible=faux)\ne9b = point(-1, -1.7321, visible=faux)\nsegment(e9a, e9b)\ne10a = point(-2, -3.4641, visible=faux)\ne10b = point(0, -3.4641, visible=faux)\nsegment(e10a, e10b)\ne11a = point(-2, 0.0, visible=faux)\ne11b = point(-1, -1.7321, visible=faux)\nsegment(e11a, e11b)\ne12a = point(-2, 0.0, visible=faux)\ne12b = point(-1, 1.7321, visible=faux)\nsegment(e12a, e12b)\ne13a = point(-2, 0.0, visible=faux)\ne13b = point(0, 0.0, visible=faux)\nsegment(e13a, e13b)\ne14a = point(-2, 3.4641, visible=faux)\ne14b = point(-1, 1.7321, visible=faux)\nsegment(e14a, e14b)\ne15a = point(-2, 3.4641, visible=faux)\ne15b = point(0, 3.4641, visible=faux)\nsegment(e15a, e15b)\ne16a = point(-1, -1.7321, visible=faux)\ne16b = point(0, -3.4641, visible=faux)\nsegment(e16a, e16b)\ne17a = point(-1, -1.7321, visible=faux)\ne17b = point(0, 0.0, visible=faux)\nsegment(e17a, e17b)\ne18a = point(-1, -1.7321, visible=faux)\ne18b = point(1, -1.7321, visible=faux)\nsegment(e18a, e18b)\ne19a = point(-1, 1.7321, visible=faux)\ne19b = point(0, 0.0, visible=faux)\nsegment(e19a, e19b)\ne20a = point(-1, 1.7321, visible=faux)\ne20b = point(0, 3.4641, visible=faux)\nsegment(e20a, e20b)\ne21a = point(-1, 1.7321, visible=faux)\ne21b = point(1, 1.7321, visible=faux)\nsegment(e21a, e21b)\ne22a = point(0, -3.4641, visible=faux)\ne22b = point(1, -1.7321, visible=faux)\nsegment(e22a, e22b)\ne23a = point(0, -3.4641, visible=faux)\ne23b = point(2, -3.4641, visible=faux)\nsegment(e23a, e23b)\ne24a = point(0, 0.0, visible=faux)\ne24b = point(1, -1.7321, visible=faux)\nsegment(e24a, e24b)\ne25a = point(0, 0.0, visible=faux)\ne25b = point(1, 1.7321, visible=faux)\nsegment(e25a, e25b)\ne26a = point(0, 0.0, visible=faux)\ne26b = point(2, 0.0, visible=faux)\nsegment(e26a, e26b)\ne27a = point(0, 3.4641, visible=faux)\ne27b = point(1, 1.7321, visible=faux)\nsegment(e27a, e27b)\ne28a = point(0, 3.4641, visible=faux)\ne28b = point(2, 3.4641, visible=faux)\nsegment(e28a, e28b)\ne29a = point(1, -1.7321, visible=faux)\ne29b = point(2, -3.4641, visible=faux)\nsegment(e29a, e29b)\ne30a = point(1, -1.7321, visible=faux)\ne30b = point(2, 0.0, visible=faux)\nsegment(e30a, e30b)\ne31a = point(1, -1.7321, visible=faux)\ne31b = point(3, -1.7321, visible=faux)\nsegment(e31a, e31b)\ne32a = point(1, 1.7321, visible=faux)\ne32b = point(2, 0.0, visible=faux)\nsegment(e32a, e32b)\ne33a = point(1, 1.7321, visible=faux)\ne33b = point(2, 3.4641, visible=faux)\nsegment(e33a, e33b)\ne34a = point(1, 1.7321, visible=faux)\ne34b = point(3, 1.7321, visible=faux)\nsegment(e34a, e34b)\ne35a = point(2, -3.4641, visible=faux)\ne35b = point(3, -1.7321, visible=faux)\nsegment(e35a, e35b)\ne36a = point(2, 0.0, visible=faux)\ne36b = point(3, -1.7321, visible=faux)\nsegment(e36a, e36b)\ne37a = point(2, 0.0, visible=faux)\ne37b = point(3, 1.7321, visible=faux)\nsegment(e37a, e37b)\ne38a = point(2, 0.0, visible=faux)\ne38b = point(4, 0.0, visible=faux)\nsegment(e38a, e38b)\ne39a = point(2, 3.4641, visible=faux)\ne39b = point(3, 1.7321, visible=faux)\nsegment(e39a, e39b)\ne40a = point(3, -1.7321, visible=faux)\ne40b = point(4, 0.0, visible=faux)\nsegment(e40a, e40b)\ne41a = point(3, 1.7321, visible=faux)\ne41b = point(4, 0.0, visible=faux)\nsegment(e41a, e41b)\ntexte(-2.0, 2.309, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 2.887, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 2.309, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 2.887, \"4\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 2.309, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, 0.577, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, 1.155, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 0.577, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 1.155, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 0.577, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 1.155, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, 0.577, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, -0.577, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -1.155, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -0.577, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -1.155, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -0.577, \"17\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -1.155, \"18\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, -0.577, \"19\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -2.309, \"20\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -2.887, \"21\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -2.309, \"22\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -2.887, \"23\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -2.309, \"24\", dx=0, dy=0, ancre=\"centre\")\nam = point(-4.4, -0.0, visible=faux)\naq = point(4.4, 0.0, visible=faux)\ndroite(am, aq, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(4.7, 0.15, \"d\", dx=0, dy=0, ancre=\"centre\")\n```|{{if:k==2|```figure\nfenetre: -4.9 ; 4.9 ; -4.6 ; 4.6\ndescription: Hexagone régulier découpé en 24 triangles équilatéraux numérotés de 1 à 24, rangée par rangée depuis le haut, de gauche à droite ; une droite d suit une ligne du pavage et passe par le centre.\n---\ne0a = point(-4, 0.0, visible=faux)\ne0b = point(-3, -1.7321, visible=faux)\nsegment(e0a, e0b)\ne1a = point(-4, 0.0, visible=faux)\ne1b = point(-3, 1.7321, visible=faux)\nsegment(e1a, e1b)\ne2a = point(-4, 0.0, visible=faux)\ne2b = point(-2, 0.0, visible=faux)\nsegment(e2a, e2b)\ne3a = point(-3, -1.7321, visible=faux)\ne3b = point(-2, -3.4641, visible=faux)\nsegment(e3a, e3b)\ne4a = point(-3, -1.7321, visible=faux)\ne4b = point(-2, 0.0, visible=faux)\nsegment(e4a, e4b)\ne5a = point(-3, -1.7321, visible=faux)\ne5b = point(-1, -1.7321, visible=faux)\nsegment(e5a, e5b)\ne6a = point(-3, 1.7321, visible=faux)\ne6b = point(-2, 0.0, visible=faux)\nsegment(e6a, e6b)\ne7a = point(-3, 1.7321, visible=faux)\ne7b = point(-2, 3.4641, visible=faux)\nsegment(e7a, e7b)\ne8a = point(-3, 1.7321, visible=faux)\ne8b = point(-1, 1.7321, visible=faux)\nsegment(e8a, e8b)\ne9a = point(-2, -3.4641, visible=faux)\ne9b = point(-1, -1.7321, visible=faux)\nsegment(e9a, e9b)\ne10a = point(-2, -3.4641, visible=faux)\ne10b = point(0, -3.4641, visible=faux)\nsegment(e10a, e10b)\ne11a = point(-2, 0.0, visible=faux)\ne11b = point(-1, -1.7321, visible=faux)\nsegment(e11a, e11b)\ne12a = point(-2, 0.0, visible=faux)\ne12b = point(-1, 1.7321, visible=faux)\nsegment(e12a, e12b)\ne13a = point(-2, 0.0, visible=faux)\ne13b = point(0, 0.0, visible=faux)\nsegment(e13a, e13b)\ne14a = point(-2, 3.4641, visible=faux)\ne14b = point(-1, 1.7321, visible=faux)\nsegment(e14a, e14b)\ne15a = point(-2, 3.4641, visible=faux)\ne15b = point(0, 3.4641, visible=faux)\nsegment(e15a, e15b)\ne16a = point(-1, -1.7321, visible=faux)\ne16b = point(0, -3.4641, visible=faux)\nsegment(e16a, e16b)\ne17a = point(-1, -1.7321, visible=faux)\ne17b = point(0, 0.0, visible=faux)\nsegment(e17a, e17b)\ne18a = point(-1, -1.7321, visible=faux)\ne18b = point(1, -1.7321, visible=faux)\nsegment(e18a, e18b)\ne19a = point(-1, 1.7321, visible=faux)\ne19b = point(0, 0.0, visible=faux)\nsegment(e19a, e19b)\ne20a = point(-1, 1.7321, visible=faux)\ne20b = point(0, 3.4641, visible=faux)\nsegment(e20a, e20b)\ne21a = point(-1, 1.7321, visible=faux)\ne21b = point(1, 1.7321, visible=faux)\nsegment(e21a, e21b)\ne22a = point(0, -3.4641, visible=faux)\ne22b = point(1, -1.7321, visible=faux)\nsegment(e22a, e22b)\ne23a = point(0, -3.4641, visible=faux)\ne23b = point(2, -3.4641, visible=faux)\nsegment(e23a, e23b)\ne24a = point(0, 0.0, visible=faux)\ne24b = point(1, -1.7321, visible=faux)\nsegment(e24a, e24b)\ne25a = point(0, 0.0, visible=faux)\ne25b = point(1, 1.7321, visible=faux)\nsegment(e25a, e25b)\ne26a = point(0, 0.0, visible=faux)\ne26b = point(2, 0.0, visible=faux)\nsegment(e26a, e26b)\ne27a = point(0, 3.4641, visible=faux)\ne27b = point(1, 1.7321, visible=faux)\nsegment(e27a, e27b)\ne28a = point(0, 3.4641, visible=faux)\ne28b = point(2, 3.4641, visible=faux)\nsegment(e28a, e28b)\ne29a = point(1, -1.7321, visible=faux)\ne29b = point(2, -3.4641, visible=faux)\nsegment(e29a, e29b)\ne30a = point(1, -1.7321, visible=faux)\ne30b = point(2, 0.0, visible=faux)\nsegment(e30a, e30b)\ne31a = point(1, -1.7321, visible=faux)\ne31b = point(3, -1.7321, visible=faux)\nsegment(e31a, e31b)\ne32a = point(1, 1.7321, visible=faux)\ne32b = point(2, 0.0, visible=faux)\nsegment(e32a, e32b)\ne33a = point(1, 1.7321, visible=faux)\ne33b = point(2, 3.4641, visible=faux)\nsegment(e33a, e33b)\ne34a = point(1, 1.7321, visible=faux)\ne34b = point(3, 1.7321, visible=faux)\nsegment(e34a, e34b)\ne35a = point(2, -3.4641, visible=faux)\ne35b = point(3, -1.7321, visible=faux)\nsegment(e35a, e35b)\ne36a = point(2, 0.0, visible=faux)\ne36b = point(3, -1.7321, visible=faux)\nsegment(e36a, e36b)\ne37a = point(2, 0.0, visible=faux)\ne37b = point(3, 1.7321, visible=faux)\nsegment(e37a, e37b)\ne38a = point(2, 0.0, visible=faux)\ne38b = point(4, 0.0, visible=faux)\nsegment(e38a, e38b)\ne39a = point(2, 3.4641, visible=faux)\ne39b = point(3, 1.7321, visible=faux)\nsegment(e39a, e39b)\ne40a = point(3, -1.7321, visible=faux)\ne40b = point(4, 0.0, visible=faux)\nsegment(e40a, e40b)\ne41a = point(3, 1.7321, visible=faux)\ne41b = point(4, 0.0, visible=faux)\nsegment(e41a, e41b)\ntexte(-2.0, 2.309, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 2.887, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 2.309, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 2.887, \"4\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 2.309, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, 0.577, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, 1.155, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 0.577, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 1.155, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 0.577, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 1.155, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, 0.577, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, -0.577, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -1.155, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -0.577, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -1.155, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -0.577, \"17\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -1.155, \"18\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, -0.577, \"19\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -2.309, \"20\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -2.887, \"21\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -2.309, \"22\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -2.887, \"23\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -2.309, \"24\", dx=0, dy=0, ancre=\"centre\")\nam = point(-2.2, -3.8105, visible=faux)\naq = point(2.2, 3.8105, visible=faux)\ndroite(am, aq, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(2.5, 3.961, \"d\", dx=0, dy=0, ancre=\"centre\")\n```|{{if:k==3|```figure\nfenetre: -4.9 ; 4.9 ; -4.6 ; 4.6\ndescription: Hexagone régulier découpé en 24 triangles équilatéraux numérotés de 1 à 24, rangée par rangée depuis le haut, de gauche à droite ; une droite d suit une ligne du pavage et passe par le centre.\n---\ne0a = point(-4, 0.0, visible=faux)\ne0b = point(-3, -1.7321, visible=faux)\nsegment(e0a, e0b)\ne1a = point(-4, 0.0, visible=faux)\ne1b = point(-3, 1.7321, visible=faux)\nsegment(e1a, e1b)\ne2a = point(-4, 0.0, visible=faux)\ne2b = point(-2, 0.0, visible=faux)\nsegment(e2a, e2b)\ne3a = point(-3, -1.7321, visible=faux)\ne3b = point(-2, -3.4641, visible=faux)\nsegment(e3a, e3b)\ne4a = point(-3, -1.7321, visible=faux)\ne4b = point(-2, 0.0, visible=faux)\nsegment(e4a, e4b)\ne5a = point(-3, -1.7321, visible=faux)\ne5b = point(-1, -1.7321, visible=faux)\nsegment(e5a, e5b)\ne6a = point(-3, 1.7321, visible=faux)\ne6b = point(-2, 0.0, visible=faux)\nsegment(e6a, e6b)\ne7a = point(-3, 1.7321, visible=faux)\ne7b = point(-2, 3.4641, visible=faux)\nsegment(e7a, e7b)\ne8a = point(-3, 1.7321, visible=faux)\ne8b = point(-1, 1.7321, visible=faux)\nsegment(e8a, e8b)\ne9a = point(-2, -3.4641, visible=faux)\ne9b = point(-1, -1.7321, visible=faux)\nsegment(e9a, e9b)\ne10a = point(-2, -3.4641, visible=faux)\ne10b = point(0, -3.4641, visible=faux)\nsegment(e10a, e10b)\ne11a = point(-2, 0.0, visible=faux)\ne11b = point(-1, -1.7321, visible=faux)\nsegment(e11a, e11b)\ne12a = point(-2, 0.0, visible=faux)\ne12b = point(-1, 1.7321, visible=faux)\nsegment(e12a, e12b)\ne13a = point(-2, 0.0, visible=faux)\ne13b = point(0, 0.0, visible=faux)\nsegment(e13a, e13b)\ne14a = point(-2, 3.4641, visible=faux)\ne14b = point(-1, 1.7321, visible=faux)\nsegment(e14a, e14b)\ne15a = point(-2, 3.4641, visible=faux)\ne15b = point(0, 3.4641, visible=faux)\nsegment(e15a, e15b)\ne16a = point(-1, -1.7321, visible=faux)\ne16b = point(0, -3.4641, visible=faux)\nsegment(e16a, e16b)\ne17a = point(-1, -1.7321, visible=faux)\ne17b = point(0, 0.0, visible=faux)\nsegment(e17a, e17b)\ne18a = point(-1, -1.7321, visible=faux)\ne18b = point(1, -1.7321, visible=faux)\nsegment(e18a, e18b)\ne19a = point(-1, 1.7321, visible=faux)\ne19b = point(0, 0.0, visible=faux)\nsegment(e19a, e19b)\ne20a = point(-1, 1.7321, visible=faux)\ne20b = point(0, 3.4641, visible=faux)\nsegment(e20a, e20b)\ne21a = point(-1, 1.7321, visible=faux)\ne21b = point(1, 1.7321, visible=faux)\nsegment(e21a, e21b)\ne22a = point(0, -3.4641, visible=faux)\ne22b = point(1, -1.7321, visible=faux)\nsegment(e22a, e22b)\ne23a = point(0, -3.4641, visible=faux)\ne23b = point(2, -3.4641, visible=faux)\nsegment(e23a, e23b)\ne24a = point(0, 0.0, visible=faux)\ne24b = point(1, -1.7321, visible=faux)\nsegment(e24a, e24b)\ne25a = point(0, 0.0, visible=faux)\ne25b = point(1, 1.7321, visible=faux)\nsegment(e25a, e25b)\ne26a = point(0, 0.0, visible=faux)\ne26b = point(2, 0.0, visible=faux)\nsegment(e26a, e26b)\ne27a = point(0, 3.4641, visible=faux)\ne27b = point(1, 1.7321, visible=faux)\nsegment(e27a, e27b)\ne28a = point(0, 3.4641, visible=faux)\ne28b = point(2, 3.4641, visible=faux)\nsegment(e28a, e28b)\ne29a = point(1, -1.7321, visible=faux)\ne29b = point(2, -3.4641, visible=faux)\nsegment(e29a, e29b)\ne30a = point(1, -1.7321, visible=faux)\ne30b = point(2, 0.0, visible=faux)\nsegment(e30a, e30b)\ne31a = point(1, -1.7321, visible=faux)\ne31b = point(3, -1.7321, visible=faux)\nsegment(e31a, e31b)\ne32a = point(1, 1.7321, visible=faux)\ne32b = point(2, 0.0, visible=faux)\nsegment(e32a, e32b)\ne33a = point(1, 1.7321, visible=faux)\ne33b = point(2, 3.4641, visible=faux)\nsegment(e33a, e33b)\ne34a = point(1, 1.7321, visible=faux)\ne34b = point(3, 1.7321, visible=faux)\nsegment(e34a, e34b)\ne35a = point(2, -3.4641, visible=faux)\ne35b = point(3, -1.7321, visible=faux)\nsegment(e35a, e35b)\ne36a = point(2, 0.0, visible=faux)\ne36b = point(3, -1.7321, visible=faux)\nsegment(e36a, e36b)\ne37a = point(2, 0.0, visible=faux)\ne37b = point(3, 1.7321, visible=faux)\nsegment(e37a, e37b)\ne38a = point(2, 0.0, visible=faux)\ne38b = point(4, 0.0, visible=faux)\nsegment(e38a, e38b)\ne39a = point(2, 3.4641, visible=faux)\ne39b = point(3, 1.7321, visible=faux)\nsegment(e39a, e39b)\ne40a = point(3, -1.7321, visible=faux)\ne40b = point(4, 0.0, visible=faux)\nsegment(e40a, e40b)\ne41a = point(3, 1.7321, visible=faux)\ne41b = point(4, 0.0, visible=faux)\nsegment(e41a, e41b)\ntexte(-2.0, 2.309, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 2.887, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 2.309, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 2.887, \"4\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 2.309, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, 0.577, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, 1.155, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 0.577, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 1.155, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 0.577, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 1.155, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, 0.577, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, -0.577, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -1.155, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -0.577, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -1.155, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -0.577, \"17\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -1.155, \"18\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, -0.577, \"19\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -2.309, \"20\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -2.887, \"21\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -2.309, \"22\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -2.887, \"23\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -2.309, \"24\", dx=0, dy=0, ancre=\"centre\")\nam = point(2.2, -3.8105, visible=faux)\naq = point(-2.2, 3.8105, visible=faux)\ndroite(am, aq, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(-1.9, 3.961, \"d\", dx=0, dy=0, ancre=\"centre\")\n```|{{if:k==4|```figure\nfenetre: -4.9 ; 4.9 ; -4.6 ; 4.6\ndescription: Hexagone régulier découpé en 24 triangles équilatéraux numérotés de 1 à 24, rangée par rangée depuis le haut, de gauche à droite ; une droite d suit une ligne du pavage et passe par le centre.\n---\ne0a = point(-4, 0.0, visible=faux)\ne0b = point(-3, -1.7321, visible=faux)\nsegment(e0a, e0b)\ne1a = point(-4, 0.0, visible=faux)\ne1b = point(-3, 1.7321, visible=faux)\nsegment(e1a, e1b)\ne2a = point(-4, 0.0, visible=faux)\ne2b = point(-2, 0.0, visible=faux)\nsegment(e2a, e2b)\ne3a = point(-3, -1.7321, visible=faux)\ne3b = point(-2, -3.4641, visible=faux)\nsegment(e3a, e3b)\ne4a = point(-3, -1.7321, visible=faux)\ne4b = point(-2, 0.0, visible=faux)\nsegment(e4a, e4b)\ne5a = point(-3, -1.7321, visible=faux)\ne5b = point(-1, -1.7321, visible=faux)\nsegment(e5a, e5b)\ne6a = point(-3, 1.7321, visible=faux)\ne6b = point(-2, 0.0, visible=faux)\nsegment(e6a, e6b)\ne7a = point(-3, 1.7321, visible=faux)\ne7b = point(-2, 3.4641, visible=faux)\nsegment(e7a, e7b)\ne8a = point(-3, 1.7321, visible=faux)\ne8b = point(-1, 1.7321, visible=faux)\nsegment(e8a, e8b)\ne9a = point(-2, -3.4641, visible=faux)\ne9b = point(-1, -1.7321, visible=faux)\nsegment(e9a, e9b)\ne10a = point(-2, -3.4641, visible=faux)\ne10b = point(0, -3.4641, visible=faux)\nsegment(e10a, e10b)\ne11a = point(-2, 0.0, visible=faux)\ne11b = point(-1, -1.7321, visible=faux)\nsegment(e11a, e11b)\ne12a = point(-2, 0.0, visible=faux)\ne12b = point(-1, 1.7321, visible=faux)\nsegment(e12a, e12b)\ne13a = point(-2, 0.0, visible=faux)\ne13b = point(0, 0.0, visible=faux)\nsegment(e13a, e13b)\ne14a = point(-2, 3.4641, visible=faux)\ne14b = point(-1, 1.7321, visible=faux)\nsegment(e14a, e14b)\ne15a = point(-2, 3.4641, visible=faux)\ne15b = point(0, 3.4641, visible=faux)\nsegment(e15a, e15b)\ne16a = point(-1, -1.7321, visible=faux)\ne16b = point(0, -3.4641, visible=faux)\nsegment(e16a, e16b)\ne17a = point(-1, -1.7321, visible=faux)\ne17b = point(0, 0.0, visible=faux)\nsegment(e17a, e17b)\ne18a = point(-1, -1.7321, visible=faux)\ne18b = point(1, -1.7321, visible=faux)\nsegment(e18a, e18b)\ne19a = point(-1, 1.7321, visible=faux)\ne19b = point(0, 0.0, visible=faux)\nsegment(e19a, e19b)\ne20a = point(-1, 1.7321, visible=faux)\ne20b = point(0, 3.4641, visible=faux)\nsegment(e20a, e20b)\ne21a = point(-1, 1.7321, visible=faux)\ne21b = point(1, 1.7321, visible=faux)\nsegment(e21a, e21b)\ne22a = point(0, -3.4641, visible=faux)\ne22b = point(1, -1.7321, visible=faux)\nsegment(e22a, e22b)\ne23a = point(0, -3.4641, visible=faux)\ne23b = point(2, -3.4641, visible=faux)\nsegment(e23a, e23b)\ne24a = point(0, 0.0, visible=faux)\ne24b = point(1, -1.7321, visible=faux)\nsegment(e24a, e24b)\ne25a = point(0, 0.0, visible=faux)\ne25b = point(1, 1.7321, visible=faux)\nsegment(e25a, e25b)\ne26a = point(0, 0.0, visible=faux)\ne26b = point(2, 0.0, visible=faux)\nsegment(e26a, e26b)\ne27a = point(0, 3.4641, visible=faux)\ne27b = point(1, 1.7321, visible=faux)\nsegment(e27a, e27b)\ne28a = point(0, 3.4641, visible=faux)\ne28b = point(2, 3.4641, visible=faux)\nsegment(e28a, e28b)\ne29a = point(1, -1.7321, visible=faux)\ne29b = point(2, -3.4641, visible=faux)\nsegment(e29a, e29b)\ne30a = point(1, -1.7321, visible=faux)\ne30b = point(2, 0.0, visible=faux)\nsegment(e30a, e30b)\ne31a = point(1, -1.7321, visible=faux)\ne31b = point(3, -1.7321, visible=faux)\nsegment(e31a, e31b)\ne32a = point(1, 1.7321, visible=faux)\ne32b = point(2, 0.0, visible=faux)\nsegment(e32a, e32b)\ne33a = point(1, 1.7321, visible=faux)\ne33b = point(2, 3.4641, visible=faux)\nsegment(e33a, e33b)\ne34a = point(1, 1.7321, visible=faux)\ne34b = point(3, 1.7321, visible=faux)\nsegment(e34a, e34b)\ne35a = point(2, -3.4641, visible=faux)\ne35b = point(3, -1.7321, visible=faux)\nsegment(e35a, e35b)\ne36a = point(2, 0.0, visible=faux)\ne36b = point(3, -1.7321, visible=faux)\nsegment(e36a, e36b)\ne37a = point(2, 0.0, visible=faux)\ne37b = point(3, 1.7321, visible=faux)\nsegment(e37a, e37b)\ne38a = point(2, 0.0, visible=faux)\ne38b = point(4, 0.0, visible=faux)\nsegment(e38a, e38b)\ne39a = point(2, 3.4641, visible=faux)\ne39b = point(3, 1.7321, visible=faux)\nsegment(e39a, e39b)\ne40a = point(3, -1.7321, visible=faux)\ne40b = point(4, 0.0, visible=faux)\nsegment(e40a, e40b)\ne41a = point(3, 1.7321, visible=faux)\ne41b = point(4, 0.0, visible=faux)\nsegment(e41a, e41b)\ntexte(-2.0, 2.309, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 2.887, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 2.309, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 2.887, \"4\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 2.309, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, 0.577, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, 1.155, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 0.577, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 1.155, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 0.577, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 1.155, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, 0.577, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, -0.577, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -1.155, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -0.577, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -1.155, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -0.577, \"17\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -1.155, \"18\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, -0.577, \"19\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -2.309, \"20\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -2.887, \"21\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -2.309, \"22\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -2.887, \"23\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -2.309, \"24\", dx=0, dy=0, ancre=\"centre\")\nam = point(-4.4, -0.0, visible=faux)\naq = point(4.4, 0.0, visible=faux)\ndroite(am, aq, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(4.7, 0.15, \"d\", dx=0, dy=0, ancre=\"centre\")\n```|{{if:k==5|```figure\nfenetre: -4.9 ; 4.9 ; -4.6 ; 4.6\ndescription: Hexagone régulier découpé en 24 triangles équilatéraux numérotés de 1 à 24, rangée par rangée depuis le haut, de gauche à droite ; une droite d suit une ligne du pavage et passe par le centre.\n---\ne0a = point(-4, 0.0, visible=faux)\ne0b = point(-3, -1.7321, visible=faux)\nsegment(e0a, e0b)\ne1a = point(-4, 0.0, visible=faux)\ne1b = point(-3, 1.7321, visible=faux)\nsegment(e1a, e1b)\ne2a = point(-4, 0.0, visible=faux)\ne2b = point(-2, 0.0, visible=faux)\nsegment(e2a, e2b)\ne3a = point(-3, -1.7321, visible=faux)\ne3b = point(-2, -3.4641, visible=faux)\nsegment(e3a, e3b)\ne4a = point(-3, -1.7321, visible=faux)\ne4b = point(-2, 0.0, visible=faux)\nsegment(e4a, e4b)\ne5a = point(-3, -1.7321, visible=faux)\ne5b = point(-1, -1.7321, visible=faux)\nsegment(e5a, e5b)\ne6a = point(-3, 1.7321, visible=faux)\ne6b = point(-2, 0.0, visible=faux)\nsegment(e6a, e6b)\ne7a = point(-3, 1.7321, visible=faux)\ne7b = point(-2, 3.4641, visible=faux)\nsegment(e7a, e7b)\ne8a = point(-3, 1.7321, visible=faux)\ne8b = point(-1, 1.7321, visible=faux)\nsegment(e8a, e8b)\ne9a = point(-2, -3.4641, visible=faux)\ne9b = point(-1, -1.7321, visible=faux)\nsegment(e9a, e9b)\ne10a = point(-2, -3.4641, visible=faux)\ne10b = point(0, -3.4641, visible=faux)\nsegment(e10a, e10b)\ne11a = point(-2, 0.0, visible=faux)\ne11b = point(-1, -1.7321, visible=faux)\nsegment(e11a, e11b)\ne12a = point(-2, 0.0, visible=faux)\ne12b = point(-1, 1.7321, visible=faux)\nsegment(e12a, e12b)\ne13a = point(-2, 0.0, visible=faux)\ne13b = point(0, 0.0, visible=faux)\nsegment(e13a, e13b)\ne14a = point(-2, 3.4641, visible=faux)\ne14b = point(-1, 1.7321, visible=faux)\nsegment(e14a, e14b)\ne15a = point(-2, 3.4641, visible=faux)\ne15b = point(0, 3.4641, visible=faux)\nsegment(e15a, e15b)\ne16a = point(-1, -1.7321, visible=faux)\ne16b = point(0, -3.4641, visible=faux)\nsegment(e16a, e16b)\ne17a = point(-1, -1.7321, visible=faux)\ne17b = point(0, 0.0, visible=faux)\nsegment(e17a, e17b)\ne18a = point(-1, -1.7321, visible=faux)\ne18b = point(1, -1.7321, visible=faux)\nsegment(e18a, e18b)\ne19a = point(-1, 1.7321, visible=faux)\ne19b = point(0, 0.0, visible=faux)\nsegment(e19a, e19b)\ne20a = point(-1, 1.7321, visible=faux)\ne20b = point(0, 3.4641, visible=faux)\nsegment(e20a, e20b)\ne21a = point(-1, 1.7321, visible=faux)\ne21b = point(1, 1.7321, visible=faux)\nsegment(e21a, e21b)\ne22a = point(0, -3.4641, visible=faux)\ne22b = point(1, -1.7321, visible=faux)\nsegment(e22a, e22b)\ne23a = point(0, -3.4641, visible=faux)\ne23b = point(2, -3.4641, visible=faux)\nsegment(e23a, e23b)\ne24a = point(0, 0.0, visible=faux)\ne24b = point(1, -1.7321, visible=faux)\nsegment(e24a, e24b)\ne25a = point(0, 0.0, visible=faux)\ne25b = point(1, 1.7321, visible=faux)\nsegment(e25a, e25b)\ne26a = point(0, 0.0, visible=faux)\ne26b = point(2, 0.0, visible=faux)\nsegment(e26a, e26b)\ne27a = point(0, 3.4641, visible=faux)\ne27b = point(1, 1.7321, visible=faux)\nsegment(e27a, e27b)\ne28a = point(0, 3.4641, visible=faux)\ne28b = point(2, 3.4641, visible=faux)\nsegment(e28a, e28b)\ne29a = point(1, -1.7321, visible=faux)\ne29b = point(2, -3.4641, visible=faux)\nsegment(e29a, e29b)\ne30a = point(1, -1.7321, visible=faux)\ne30b = point(2, 0.0, visible=faux)\nsegment(e30a, e30b)\ne31a = point(1, -1.7321, visible=faux)\ne31b = point(3, -1.7321, visible=faux)\nsegment(e31a, e31b)\ne32a = point(1, 1.7321, visible=faux)\ne32b = point(2, 0.0, visible=faux)\nsegment(e32a, e32b)\ne33a = point(1, 1.7321, visible=faux)\ne33b = point(2, 3.4641, visible=faux)\nsegment(e33a, e33b)\ne34a = point(1, 1.7321, visible=faux)\ne34b = point(3, 1.7321, visible=faux)\nsegment(e34a, e34b)\ne35a = point(2, -3.4641, visible=faux)\ne35b = point(3, -1.7321, visible=faux)\nsegment(e35a, e35b)\ne36a = point(2, 0.0, visible=faux)\ne36b = point(3, -1.7321, visible=faux)\nsegment(e36a, e36b)\ne37a = point(2, 0.0, visible=faux)\ne37b = point(3, 1.7321, visible=faux)\nsegment(e37a, e37b)\ne38a = point(2, 0.0, visible=faux)\ne38b = point(4, 0.0, visible=faux)\nsegment(e38a, e38b)\ne39a = point(2, 3.4641, visible=faux)\ne39b = point(3, 1.7321, visible=faux)\nsegment(e39a, e39b)\ne40a = point(3, -1.7321, visible=faux)\ne40b = point(4, 0.0, visible=faux)\nsegment(e40a, e40b)\ne41a = point(3, 1.7321, visible=faux)\ne41b = point(4, 0.0, visible=faux)\nsegment(e41a, e41b)\ntexte(-2.0, 2.309, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 2.887, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 2.309, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 2.887, \"4\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 2.309, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, 0.577, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, 1.155, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 0.577, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 1.155, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 0.577, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 1.155, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, 0.577, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, -0.577, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -1.155, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -0.577, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -1.155, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -0.577, \"17\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -1.155, \"18\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, -0.577, \"19\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -2.309, \"20\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -2.887, \"21\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -2.309, \"22\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -2.887, \"23\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -2.309, \"24\", dx=0, dy=0, ancre=\"centre\")\nam = point(-2.2, -3.8105, visible=faux)\naq = point(2.2, 3.8105, visible=faux)\ndroite(am, aq, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(2.5, 3.961, \"d\", dx=0, dy=0, ancre=\"centre\")\n```|```figure\nfenetre: -4.9 ; 4.9 ; -4.6 ; 4.6\ndescription: Hexagone régulier découpé en 24 triangles équilatéraux numérotés de 1 à 24, rangée par rangée depuis le haut, de gauche à droite ; une droite d suit une ligne du pavage et passe par le centre.\n---\ne0a = point(-4, 0.0, visible=faux)\ne0b = point(-3, -1.7321, visible=faux)\nsegment(e0a, e0b)\ne1a = point(-4, 0.0, visible=faux)\ne1b = point(-3, 1.7321, visible=faux)\nsegment(e1a, e1b)\ne2a = point(-4, 0.0, visible=faux)\ne2b = point(-2, 0.0, visible=faux)\nsegment(e2a, e2b)\ne3a = point(-3, -1.7321, visible=faux)\ne3b = point(-2, -3.4641, visible=faux)\nsegment(e3a, e3b)\ne4a = point(-3, -1.7321, visible=faux)\ne4b = point(-2, 0.0, visible=faux)\nsegment(e4a, e4b)\ne5a = point(-3, -1.7321, visible=faux)\ne5b = point(-1, -1.7321, visible=faux)\nsegment(e5a, e5b)\ne6a = point(-3, 1.7321, visible=faux)\ne6b = point(-2, 0.0, visible=faux)\nsegment(e6a, e6b)\ne7a = point(-3, 1.7321, visible=faux)\ne7b = point(-2, 3.4641, visible=faux)\nsegment(e7a, e7b)\ne8a = point(-3, 1.7321, visible=faux)\ne8b = point(-1, 1.7321, visible=faux)\nsegment(e8a, e8b)\ne9a = point(-2, -3.4641, visible=faux)\ne9b = point(-1, -1.7321, visible=faux)\nsegment(e9a, e9b)\ne10a = point(-2, -3.4641, visible=faux)\ne10b = point(0, -3.4641, visible=faux)\nsegment(e10a, e10b)\ne11a = point(-2, 0.0, visible=faux)\ne11b = point(-1, -1.7321, visible=faux)\nsegment(e11a, e11b)\ne12a = point(-2, 0.0, visible=faux)\ne12b = point(-1, 1.7321, visible=faux)\nsegment(e12a, e12b)\ne13a = point(-2, 0.0, visible=faux)\ne13b = point(0, 0.0, visible=faux)\nsegment(e13a, e13b)\ne14a = point(-2, 3.4641, visible=faux)\ne14b = point(-1, 1.7321, visible=faux)\nsegment(e14a, e14b)\ne15a = point(-2, 3.4641, visible=faux)\ne15b = point(0, 3.4641, visible=faux)\nsegment(e15a, e15b)\ne16a = point(-1, -1.7321, visible=faux)\ne16b = point(0, -3.4641, visible=faux)\nsegment(e16a, e16b)\ne17a = point(-1, -1.7321, visible=faux)\ne17b = point(0, 0.0, visible=faux)\nsegment(e17a, e17b)\ne18a = point(-1, -1.7321, visible=faux)\ne18b = point(1, -1.7321, visible=faux)\nsegment(e18a, e18b)\ne19a = point(-1, 1.7321, visible=faux)\ne19b = point(0, 0.0, visible=faux)\nsegment(e19a, e19b)\ne20a = point(-1, 1.7321, visible=faux)\ne20b = point(0, 3.4641, visible=faux)\nsegment(e20a, e20b)\ne21a = point(-1, 1.7321, visible=faux)\ne21b = point(1, 1.7321, visible=faux)\nsegment(e21a, e21b)\ne22a = point(0, -3.4641, visible=faux)\ne22b = point(1, -1.7321, visible=faux)\nsegment(e22a, e22b)\ne23a = point(0, -3.4641, visible=faux)\ne23b = point(2, -3.4641, visible=faux)\nsegment(e23a, e23b)\ne24a = point(0, 0.0, visible=faux)\ne24b = point(1, -1.7321, visible=faux)\nsegment(e24a, e24b)\ne25a = point(0, 0.0, visible=faux)\ne25b = point(1, 1.7321, visible=faux)\nsegment(e25a, e25b)\ne26a = point(0, 0.0, visible=faux)\ne26b = point(2, 0.0, visible=faux)\nsegment(e26a, e26b)\ne27a = point(0, 3.4641, visible=faux)\ne27b = point(1, 1.7321, visible=faux)\nsegment(e27a, e27b)\ne28a = point(0, 3.4641, visible=faux)\ne28b = point(2, 3.4641, visible=faux)\nsegment(e28a, e28b)\ne29a = point(1, -1.7321, visible=faux)\ne29b = point(2, -3.4641, visible=faux)\nsegment(e29a, e29b)\ne30a = point(1, -1.7321, visible=faux)\ne30b = point(2, 0.0, visible=faux)\nsegment(e30a, e30b)\ne31a = point(1, -1.7321, visible=faux)\ne31b = point(3, -1.7321, visible=faux)\nsegment(e31a, e31b)\ne32a = point(1, 1.7321, visible=faux)\ne32b = point(2, 0.0, visible=faux)\nsegment(e32a, e32b)\ne33a = point(1, 1.7321, visible=faux)\ne33b = point(2, 3.4641, visible=faux)\nsegment(e33a, e33b)\ne34a = point(1, 1.7321, visible=faux)\ne34b = point(3, 1.7321, visible=faux)\nsegment(e34a, e34b)\ne35a = point(2, -3.4641, visible=faux)\ne35b = point(3, -1.7321, visible=faux)\nsegment(e35a, e35b)\ne36a = point(2, 0.0, visible=faux)\ne36b = point(3, -1.7321, visible=faux)\nsegment(e36a, e36b)\ne37a = point(2, 0.0, visible=faux)\ne37b = point(3, 1.7321, visible=faux)\nsegment(e37a, e37b)\ne38a = point(2, 0.0, visible=faux)\ne38b = point(4, 0.0, visible=faux)\nsegment(e38a, e38b)\ne39a = point(2, 3.4641, visible=faux)\ne39b = point(3, 1.7321, visible=faux)\nsegment(e39a, e39b)\ne40a = point(3, -1.7321, visible=faux)\ne40b = point(4, 0.0, visible=faux)\nsegment(e40a, e40b)\ne41a = point(3, 1.7321, visible=faux)\ne41b = point(4, 0.0, visible=faux)\nsegment(e41a, e41b)\ntexte(-2.0, 2.309, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 2.887, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 2.309, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 2.887, \"4\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 2.309, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, 0.577, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, 1.155, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, 0.577, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, 1.155, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, 0.577, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, 1.155, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, 0.577, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(-3.0, -0.577, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -1.155, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -0.577, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -1.155, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -0.577, \"17\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -1.155, \"18\", dx=0, dy=0, ancre=\"centre\")\ntexte(3.0, -0.577, \"19\", dx=0, dy=0, ancre=\"centre\")\ntexte(-2.0, -2.309, \"20\", dx=0, dy=0, ancre=\"centre\")\ntexte(-1.0, -2.887, \"21\", dx=0, dy=0, ancre=\"centre\")\ntexte(0.0, -2.309, \"22\", dx=0, dy=0, ancre=\"centre\")\ntexte(1.0, -2.887, \"23\", dx=0, dy=0, ancre=\"centre\")\ntexte(2.0, -2.309, \"24\", dx=0, dy=0, ancre=\"centre\")\nam = point(2.2, -3.8105, visible=faux)\naq = point(-2.2, 3.8105, visible=faux)\ndroite(am, aq, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(-1.9, 3.961, \"d\", dx=0, dy=0, ancre=\"centre\")\n```}}}}}}}}}}\n\nPièce n° $?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==1|21|{{if:k==2|10|{{if:k==3|7|{{if:k==4|11|{{if:k==5|22|18}}}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==1|23|{{if:k==2|16|{{if:k==3|22|{{if:k==4|7|{{if:k==5|11|3}}}}}}}}}}",
+							"message": "Tu as fait un demi-tour autour du centre de l'hexagone : le symétrique par rapport à $d$ est de l'autre côté de $d$, en face, à la même distance.",
+							"label": "Demi-tour"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le symétrique de la pièce est de l'autre côté de $d$, à la même distance de $d$ : on plie le pavage le long de $d$, la pièce vient se poser sur son symétrique.",
+					"C'est la pièce n° $\\textcolor{{{color:primary.0}}}{{{if:k==1|21|{{if:k==2|10|{{if:k==3|7|{{if:k==4|11|{{if:k==5|22|18}}}}}}}}}}}$."
+				]
+			},
+			"hint": "Plie le pavage le long de $d$ : sur quel triangle la pièce vient-elle se poser ?"
+		},
+		{
+			"statement": "On prend le symétrique de la pièce n° ${{eval:4*(3-q)+p+1}}$ par rapport à la droite $d$, puis le symétrique de la pièce obtenue par rapport à la droite $d'$.\n\nSur quelle pièce arrive-t-on ?\n\n```figure\nfenetre: -1 ; 9.4 ; -1 ; 9.4\ndescription: Pavage de 16 carrés numérotés de 1 à 16, ligne par ligne depuis le haut à gauche ; une droite verticale d et une droite horizontale d', sur des lignes du pavage.\n---\nh0a = point(0, 0, visible=faux)\nh0b = point(8, 0, visible=faux)\nsegment(h0a, h0b)\nv0a = point(0, 0, visible=faux)\nv0b = point(0, 8, visible=faux)\nsegment(v0a, v0b)\nh1a = point(0, 2, visible=faux)\nh1b = point(8, 2, visible=faux)\nsegment(h1a, h1b)\nv1a = point(2, 0, visible=faux)\nv1b = point(2, 8, visible=faux)\nsegment(v1a, v1b)\nh2a = point(0, 4, visible=faux)\nh2b = point(8, 4, visible=faux)\nsegment(h2a, h2b)\nv2a = point(4, 0, visible=faux)\nv2b = point(4, 8, visible=faux)\nsegment(v2a, v2b)\nh3a = point(0, 6, visible=faux)\nh3b = point(8, 6, visible=faux)\nsegment(h3a, h3b)\nv3a = point(6, 0, visible=faux)\nv3b = point(6, 8, visible=faux)\nsegment(v3a, v3b)\nh4a = point(0, 8, visible=faux)\nh4b = point(8, 8, visible=faux)\nsegment(h4a, h4b)\nv4a = point(8, 0, visible=faux)\nv4b = point(8, 8, visible=faux)\nsegment(v4a, v4b)\ntexte(1, 1, \"13\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 1, \"14\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 1, \"15\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 1, \"16\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 3, \"9\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 3, \"10\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 3, \"11\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 3, \"12\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 5, \"5\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 5, \"6\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 5, \"7\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 5, \"8\", dx=0, dy=0, ancre=\"centre\")\ntexte(1, 7, \"1\", dx=0, dy=0, ancre=\"centre\")\ntexte(3, 7, \"2\", dx=0, dy=0, ancre=\"centre\")\ntexte(5, 7, \"3\", dx=0, dy=0, ancre=\"centre\")\ntexte(7, 7, \"4\", dx=0, dy=0, ancre=\"centre\")\na0m = point({{eval:2*cx}}, -0.6, visible=faux)\na0q = point({{eval:2*cx}}, 8.6, visible=faux)\ndroite(a0m, a0q, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte({{eval:2*cx+0.3}}, 8.8, \"d\", dx=0, dy=0, ancre=\"centre\")\na1m = point(-0.6, {{eval:2*cy}}, visible=faux)\na1q = point(8.6, {{eval:2*cy}}, visible=faux)\ndroite(a1m, a1q, trait=\"tirets\", couleur=\"rouge\", epaisseur=2)\ntexte(8.8, {{eval:2*cy+0.3}}, \"d'\", dx=0, dy=0, ancre=\"centre\")\n```\n\nPièce n° $?$",
+			"variables": [
+				{
+					"name": "cx",
+					"expression": "1..3"
+				},
+				{
+					"name": "cy",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				},
+				{
+					"name": "q",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [
+				"2*cx-1-p >= 0",
+				"2*cx-1-p <= 3",
+				"2*cy-1-q >= 0",
+				"2*cy-1-q <= 3",
+				"2*cx-1-p >= 0",
+				"2*cx-1-p <= 3",
+				"q >= 0",
+				"q <= 3",
+				"p >= 0",
+				"p <= 3",
+				"2*cy-1-q >= 0",
+				"2*cy-1-q <= 3",
+				"(4*(3-(2*cy-1-q))+(2*cx-1-p)+1) != (4*(3-(q))+(2*cx-1-p)+1)",
+				"(4*(3-(2*cy-1-q))+(2*cx-1-p)+1) != (4*(3-(2*cy-1-q))+(p)+1)",
+				"(4*(3-(q))+(2*cx-1-p)+1) != (4*(3-(2*cy-1-q))+(p)+1)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*(3-(2*cy-1-q))+(2*cx-1-p)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*(3-(q))+(2*cx-1-p)+1}}",
+							"message": "Tu t'es arrêté après la première symétrie : il faut ensuite prendre le symétrique de cette pièce par rapport à $d'$.",
+							"label": "Une seule symétrie"
+						},
+						{
+							"answer": "{{eval:4*(3-(2*cy-1-q))+(p)+1}}",
+							"message": "Tu as fait seulement la symétrie par rapport à $d'$ : commence par celle par rapport à $d$.",
+							"label": "Seconde seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Par rapport à $d$** : la pièce n° ${{eval:4*(3-q)+p+1}}$ a pour symétrique la pièce n° ${{eval:4*(3-(q))+(2*cx-1-p)+1}}$, sur la même ligne, de l'autre côté de $d$.",
+					"**Par rapport à $d'$** : la pièce n° ${{eval:4*(3-(q))+(2*cx-1-p)+1}}$ a pour symétrique la pièce n° $\\textcolor{{{color:primary.0}}}{{{eval:4*(3-(2*cy-1-q))+(2*cx-1-p)+1}}}$, sur la même colonne, de l'autre côté de $d'$."
+				]
+			},
+			"hint": "Fais les deux symétries l'une après l'autre : note la pièce obtenue après la première."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(a) par d : pièce 1 → 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"cx": "2",
+				"cy": "2",
+				"p": "0",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "(a) erreur : par d' (13)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"cx": "2",
+				"cy": "2",
+				"p": "0",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le symétrique par rapport à l'autre droite : relis le nom de l'axe."
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "(a) erreur : glissée (3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"cx": "2",
+				"cy": "2",
+				"p": "0",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait glisser la pièce de l'autre côté de l'axe : son symétrique est à la même distance de l'axe, la pièce la plus proche de l'axe reste la plus proche."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "(a) par d' : pièce 1 → 13",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"cx": "2",
+				"cy": "2",
+				"p": "0",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "(b) par d : pièce 5 → 15",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"p": "0",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "(b) erreur : par d' (2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"p": "0",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le symétrique par rapport à l'autre droite : relis le nom de l'axe."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "(b) erreur : axe vertical (8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"p": "0",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le symétrique par rapport à une droite verticale : ici, l'axe est une diagonale du pavage."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "(b) par d' : pièce 5 → 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"p": "0",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "(c) k = 1 : pièce 2 → 21",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["21"]
+		},
+		{
+			"description": "(c) k = 2 : pièce 9 → 10",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "(c) k = 3 : pièce 3 → 7",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "(c) k = 4 : pièce 18 → 11",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["11"]
+		},
+		{
+			"description": "(c) k = 5 : pièce 14 → 22",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["22"]
+		},
+		{
+			"description": "(c) k = 6 : pièce 22 → 18",
+			"variationIndex": 2,
+			"variables": {
+				"k": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["18"]
+		},
+		{
+			"description": "(c) erreur : demi-tour (23)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait un demi-tour autour du centre de l'hexagone : le symétrique par rapport à $d$ est de l'autre côté de $d$, en face, à la même distance."
+			},
+			"answers": ["23"]
+		},
+		{
+			"description": "(d) pièce 1 → 4 → 16",
+			"variationIndex": 3,
+			"variables": {
+				"cx": "2",
+				"cy": "2",
+				"p": "0",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "(d) erreur : première symétrie seulement (4)",
+			"variationIndex": 3,
+			"variables": {
+				"cx": "2",
+				"cy": "2",
+				"p": "0",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté après la première symétrie : il faut ensuite prendre le symétrique de cette pièce par rapport à $d'$."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "(d) erreur : seconde seule (13)",
+			"variationIndex": 3,
+			"variables": {
+				"cx": "2",
+				"cy": "2",
+				"p": "0",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait seulement la symétrie par rapport à $d'$ : commence par celle par rapport à $d$."
+			},
+			"answers": ["13"]
+		}
+	]
+}
