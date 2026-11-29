@@ -1,7 +1,7 @@
 """Écrit le modèle neuf du chantier idees-6e-probabilites dans
 scripts/questions/idees-6e-probabilites-neufs/.
 
-Phase 0 du 2026-11-29 (« je valide », journal docs/wip/idees-6e-probabilites-progress.md) :
+Phase 0 du 2026-11-29 (« je valide », journal docs/archive/wip/idees-6e-probabilites/idees-6e-probabilites-progress.md) :
 - F3 → « Tirer au hasard : une sorte, ne pas, ou » (6-187, niveau 2, nœud de 101cd4bd
   « Probabilités > Expériences aléatoires > équiprobabilité ») : quatre sortes, de 1 à 8 chacune (2 au moins pour la
   sorte demandée : accords au pluriel),
