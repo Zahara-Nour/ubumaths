@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3376 (mergée, 2 migrations jouées en prod)._
+_Mis à jour le 2026-11-29, après #3376 et la publication des 8 neufs par David._
 
-- **État** : 8 neufs rangés et tagués en prod, toujours brouillons ; 35 variations ajoutées aux 12 publiés (en ligne) ; trigger `updated_at` réactivé (`O`), garde des niveaux verte. 834c734f v6 (case « résolution ») retirée : le corrigé colle ses lignes (`blankViews` → `neutralizeStudentLatex` sur toute la valeur), mise de côté dans `docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`.
-- **Prochaine action** : relecture dans `/dev/modeles` (skill `idees-rubrique` § 5) : série de relecture des 12 publiés (`scripts/series/creer-serie.ts`, David la publie), brouillons par `?noeud=` / `?point=` ; lire les verdicts en base, corriger, `publier-lot.ts --dir scripts/questions/idees-2de-calcul-litteral-neufs` en simulation, David lance `--publier`. En parallèle, PR à part : affichage ligne par ligne de la case « résolution » dans le corrigé (`code-reviewer` + `security-auditor`), puis v6 rajoutée à 834c734f.
+- **État** : rubrique publiée. 8 neufs `published` (relus en base), rangés et tagués ; 35 variations ajoutées aux 12 publiés ; garde des niveaux verte. Relecture validée par David (« je valide la relecture », aucun verdict en base). Réservations levées sauf 834c734f.
+- **Prochaine action** : PR à part (nouveau worktree) : affichage ligne par ligne de la case « résolution » dans le corrigé (`blankViews` de `expected-result.ts` passe toute la valeur à `neutralizeStudentLatex`, qui retire `\\` hors matrice ; découper par `parseResolutionAnswer`, neutraliser chaque ligne), `code-reviewer` + `security-auditor`, test de rendu. Puis rajouter 834c734f v6 (`docs/wip/questions/idees-2de-calcul-litteral-834c734f-resolution.json`) par migration de contenu, lever la réservation, verser le journal.
 - **En attente de David** : rien.
-- **Pièges en cours** : scripts sur `.env` (PROD) ; base locale : `set -a; . ./.env.local; set +a` ; dépôt principal : fichiers d'autres sessions modifiés, `git commit -- <mes fichiers>`, pull impossible → `git merge --ff-only origin/main` ; `db push` « inserted before » → `--dry-run --include-all` d'abord.
-- **Worktree / branche** : aucun (retiré par `pr:merger`) ; prochaine PR : nouveau worktree.
+- **Pièges en cours** : scripts sur `.env` (PROD) ; `--dir` en chemin ABSOLU du worktree pour tout `--publier` lancé par David ; dépôt principal : `git commit -- <mes fichiers>`, pull bloqué par d'autres → `git merge --ff-only origin/main` ; `db push` « inserted before » → `--dry-run --include-all` d'abord.
+- **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
 
