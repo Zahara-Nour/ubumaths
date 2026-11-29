@@ -24,9 +24,9 @@
 -->
 <script lang="ts">
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
-	import { buildFigureScene } from '#lib/ubumark/utils/figure-scene.ts';
+	import { buildFigureScene, withLabelPositions } from '#lib/ubumark/utils/figure-scene.ts';
 	import { accentTspans, figureToSvg, type FigureShape } from '#lib/ubumark/utils/figure-svg.ts';
-	import { isPointElement } from '#lib/geometry-core/types/elements.ts';
+	import { isPointElement, type LabelPosition } from '#lib/geometry-core/types/elements.ts';
 	import FigureErrors from './FigureErrors.svelte';
 	import { OVER_BUDGET_MESSAGE, readRenderBudget, withinBudget } from '../render-budget';
 	import { readContentLocale } from '../content-locale';
@@ -46,6 +46,11 @@
 		interactive?: boolean;
 		/** Noms des points cachés : l'élève les pose (outil n° 86, `FigureCodesView`) */
 		hidePointLabels?: boolean;
+		/**
+		 * Côté du nom de ces points (par nom affiché), sauf `etiquette=` de l'auteur : figure à
+		 * coder, noms hors des coins (`FigureCodesView`, chantier `etiquettes-codes`)
+		 */
+		labelPositions?: ReadonlyMap<string, LabelPosition>;
 	}
 
 	let {
@@ -54,7 +59,8 @@
 		class: className = '',
 		overlay,
 		interactive = false,
-		hidePointLabels = false
+		hidePointLabels = false,
+		labelPositions
 	}: Props = $props();
 
 	const budget = readRenderBudget();
@@ -63,7 +69,12 @@
 
 	/** Scène calculée sous le budget de temps du document ; épuisé → cadre neutre */
 	let result = $derived(
-		withinBudget(budget(), () => buildFigureScene(node, { locale: locale() })) ?? {
+		withinBudget(budget(), () => {
+			const built = buildFigureScene(node, { locale: locale() });
+			return built.scene && labelPositions
+				? { ...built, scene: withLabelPositions(built.scene, labelPositions) }
+				: built;
+		}) ?? {
 			scene: null,
 			errors: [{ message: OVER_BUDGET_MESSAGE }],
 			warnings: []

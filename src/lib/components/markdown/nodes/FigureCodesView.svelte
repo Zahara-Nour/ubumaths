@@ -37,6 +37,8 @@
 	import type { FigureShapes } from '#lib/questions/construction/symmetry.ts';
 	import {
 		codesCorners,
+		codesNameHeadings,
+		codesNamePositions,
 		codesSides,
 		codesSolution,
 		codesVertices,
@@ -121,6 +123,9 @@
 	/** Les étiquettes : les noms des sommets, dans l'ordre alphabétique */
 	let letters = $derived(geometry.vertices.map((v) => v.name));
 	let solution = $derived(corrected && check ? codesSolution(check, shapes) : []);
+	/** Noms hors des coins (chantier `etiquettes-codes`) : ceux de la figure, ceux de l'élève */
+	let nameHeadings = $derived(codesNameHeadings(check, shapes));
+	let figureNamePositions = $derived(withNames ? undefined : codesNamePositions(check, shapes));
 
 	// ==========================================================================
 	// Fonctions
@@ -369,15 +374,22 @@
 		return `Côté du sommet ${Math.min(ia, ib)} au sommet ${Math.max(ia, ib)}`;
 	}
 
-	/** Où écrire le nom d'un sommet : à l'opposé du centre de la figure */
+	/**
+	 * Où écrire le nom d'un sommet : au milieu du plus grand vide entre ses côtés
+	 * (`codesNameHeadings`), à défaut à l'opposé du centre de la figure
+	 */
 	function nameSpot(
 		vertex: CodesVertex,
 		center: Position,
 		toSvg: (x: number, y: number) => Position
 	) {
 		const o = toSvg(vertex.at.x, vertex.at.y);
-		const c = toSvg(center.x, center.y);
-		const w = unit(c, o) ?? { x: 0, y: -1 };
+		const deg = nameHeadings.get(vertex.name);
+		// Repère de l'écran : y vers le bas
+		const w =
+			deg === undefined
+				? (unit(toSvg(center.x, center.y), o) ?? { x: 0, y: -1 })
+				: { x: Math.cos((deg * Math.PI) / 180), y: -Math.sin((deg * Math.PI) / 180) };
 		return { x: o.x + w.x * NAME_OFFSET, y: o.y + w.y * NAME_OFFSET };
 	}
 
@@ -538,6 +550,7 @@
 		overlay={layer}
 		{interactive}
 		hidePointLabels={withNames}
+		labelPositions={figureNamePositions}
 	/>
 	{#if interactive}
 		<div class="figure-a-completer-outils">

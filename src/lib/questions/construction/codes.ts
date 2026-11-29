@@ -50,6 +50,7 @@
 
 import { z } from 'zod';
 import { codesText, type CodesCheck } from '#lib/ubumark/types/construction.ts';
+import type { LabelPosition } from '#lib/geometry-core/types/elements.ts';
 import type { ConstructionVerdict, Position } from './judge';
 import type { FigureLine, FigureShapes } from './symmetry';
 
@@ -377,6 +378,68 @@ export function codesCorners(sides: readonly CodesSide[]): CodesCorner[] {
 		for (const corner of own) corners.push({ ...corner, alone: own.length === 1 });
 	}
 	return corners;
+}
+
+/** Les huit côtés d'un nom (`etiquette=`), de 45° en 45° depuis la droite, sens direct */
+const NAME_SIDES: readonly LabelPosition[] = [
+	'right',
+	'top-right',
+	'top',
+	'top-left',
+	'left',
+	'bottom-left',
+	'bottom',
+	'bottom-right'
+];
+
+/**
+ * Où écrire le nom de chaque sommet, en degrés (chantier `etiquettes-codes`) : au milieu du plus
+ * grand vide entre ses côtés, pour ne toucher ni le carré ni les arcs. Un coin que la correction
+ * code n'est pris que s'il n'y a pas d'autre vide (point où se croisent deux segments)
+ */
+export function codesNameHeadings(
+	check: CodesCheck | null,
+	shapes: FigureShapes | undefined
+): Map<string, number> {
+	const sides = codesSides(shapes);
+	const vertices = codesVertices(sides);
+	const corners = codesCorners(sides);
+	const at = new Map(vertices.map((v) => [v.name, v.at]));
+	const coded = new Set<string>();
+	for (const angle of [...(check?.rightAngles ?? []), ...(check?.equalAngles.flat() ?? [])]) {
+		const corner = cornerNamed(corners, at, angle);
+		if (corner) coded.add(corner.key);
+	}
+	const headings = new Map<string, number>();
+	for (const vertex of vertices) {
+		const around = raysAt(vertex, sides)
+			.map((ray) => ({ ray, h: heading(vertex.at, ray.to) }))
+			.sort((r, t) => r.h - t.h);
+		if (around.length === 0) continue;
+		const gaps = around.map((r, i) => {
+			const next = around[(i + 1) % around.length];
+			const width = around.length === 1 ? 360 : (next.h - r.h + 360) % 360;
+			// Un vide de plus de 180° n'est pas un coin : l'extérieur d'un polygone
+			const isCoded = width < 180 && coded.has(cornerKey(vertex.name, [r.ray, next.ray]));
+			return { middle: (r.h + width / 2) % 360, width, isCoded };
+		});
+		const free = gaps.filter((g) => !g.isCoded);
+		const best = (free.length > 0 ? free : gaps).reduce((u, v) => (v.width > u.width ? v : u));
+		headings.set(vertex.name, best.middle);
+	}
+	return headings;
+}
+
+/** Les mêmes directions, arrondies au côté le plus proche des noms de la figure (écran et PDF) */
+export function codesNamePositions(
+	check: CodesCheck | null,
+	shapes: FigureShapes | undefined
+): Map<string, LabelPosition> {
+	const positions = new Map<string, LabelPosition>();
+	for (const [name, deg] of codesNameHeadings(check, shapes)) {
+		positions.set(name, NAME_SIDES[Math.round(deg / 45) % 8]);
+	}
+	return positions;
 }
 
 /** Le coin d'un sommet dont les côtés vont vers ces deux positions ; null sinon */

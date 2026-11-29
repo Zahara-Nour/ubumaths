@@ -119,6 +119,26 @@ describe('case « figure » : codes et noms à poser (outil n° 86)', () => {
 		await expect.poll(() => container.querySelectorAll('.code-juste').length).toBe(2);
 	});
 
+	it('noms de la figure hors des coins : B sous le point, à gauche (etiquettes-codes)', async () => {
+		const container = await rendered(block('codes'));
+		const nameOf = (v: string) =>
+			[...container.querySelectorAll('text.figure-etiquette')].find((t) => t.textContent === v);
+		const dotOf = (v: string) =>
+			container.querySelector(`circle[data-element="${nameOf(v)?.getAttribute('data-element')}"]`);
+		const at = (el: Element | null | undefined, x: string, y: string) => ({
+			x: Number(el?.getAttribute(x)),
+			y: Number(el?.getAttribute(y))
+		});
+		const name = at(nameOf('B'), 'x', 'y');
+		const dot = at(dotOf('B'), 'cx', 'cy');
+		// En haut à droite (le défaut), le nom tombait dans l'angle en B
+		expect(name.x).toBeLessThan(dot.x);
+		expect(name.y).toBeGreaterThan(dot.y);
+		const top = at(nameOf('A'), 'x', 'y');
+		const apex = at(dotOf('A'), 'cx', 'cy');
+		expect(top.y).toBeLessThan(apex.y);
+	});
+
 	it('un côté touché deux fois : deux traits ; quatre fois : plus rien', async () => {
 		const container = await rendered(block('codes'));
 		click(side(container, 2, 3));
