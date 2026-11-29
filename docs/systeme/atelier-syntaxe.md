@@ -33,23 +33,23 @@ L'expression s'arrête au **premier mot-clé**. Un mot-clé est un mot entier, e
 
 Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1`) est refusée avant toute lecture, avec le fragment tapé : « « ln x » : écris ln(x) avec des parenthèses. » (`bareFunctionRefusal`, détail : [atelier.md](atelier.md)). Collée à son argument aussi : `lnx`, `sinx`, `cost`, `ln2x` → « « ln2x » : écris ln(2x) avec des parenthèses. » ; touche de fonction du clavier MathLive suivie d'un nombre puis d'un facteur (`\cos2\pi`, `\sin 2x`, lus π·cos(2), sin(2)·x avant E1, 2026-11-23) → « « cos 2π » : écris cos(…) avec des parenthèses. » (`LATEX_FUNCTION_NUMBER`, facteur en liste blanche : lettres, lettre grecque, `(`, `\left`, `\sqrt`, `\frac`) ; `\cos 2` seul, `\cos2\cdot x`, une relation (`\ln 2 \approx 0,69`), un espace ou un `\text` après le nombre restent lus ; `sinus`, `lnxy`, `sinh` ne sont pas visés.
 
-| Commande                        | Nouvelle écriture                                         | Exemple                                                       |
-| ------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------- |
-| dériver                         | `.dériver EXPR [pour VAR]`                                | `.dériver f` · `.dériver a t^2 pour t`                        |
-| intégrer (primitive)            | `.intégrer EXPR [pour VAR]`                               | `.intégrer x^2`                                               |
-| intégrer (définie)              | `.intégrer EXPR de A à B [pour VAR]`                      | `.intégrer x de 3 à a` · `.intégrer sqrt(x) de 0 à 1/2`       |
-| résoudre                        | `.résoudre ÉQUATION [pour VAR] [dans INTERVALLE]`         | `.résoudre sin(x)=0 dans [0;2\pi]`                            |
-| évaluer                         | `.évaluer EXPR en VAR=VALEUR [; VAR=VALEUR…]`             | `.évaluer x^2 en x=3` · `.évaluer 2a+3b en a=1,5 ; b=2`       |
-| équivalent                      | `.équivalent EXPR et EXPR`                                | `.équivalent (x+1)^2 et x^2+2x+1`                             |
-| limite                          | `.limite EXPR en POINT[+\|-]`                             | `.limite (x^2-1)/(x-1) en 1` · `.limite 1/x en 0+`            |
-| taylor                          | `.taylor EXPR ordre N [en A] [pour VAR]`                  | `.taylor e^x ordre 3 en 1`                                    |
-| variations                      | `.variations EXPR [pour VAR] [dans ENSEMBLE]`             | `.variations x^2 dans [0;+∞[`                                 |
-| réciproque                      | `.réciproque FONCTION [sur INTERVALLE]`                   | `.réciproque f` · `.réciproque x^2 sur [0;+∞[`                |
-| tabuler (ordre fixe, lot 3)     | `.tabuler FONCTION [de A à B pas P]`                      | `.tabuler f de -2 à 3 pas 0,5` · `.tabuler f`                 |
-| relever (ordre fixe, géométrie) | `.relever E1 ; E2 quand T va de A à B pas P [dans X ; Y]` | `.relever AM ; S quand M va de 0 à 1 pas 0,05 dans X ; Y`     |
-| domaine                         | `.domaine EXPR [pour VAR]`                                | inchangé (un seul argument)                                   |
-| simplifier / factoriser         | `.commande EXPR [avec CONDITION \| dans ENSEMBLE]`        | `.simplifier (x^2-1)/(x+1) avec x ≠ -1`                       |
-| développer                      | `.développer EXPR [avec CONDITION \| dans ENSEMBLE]`      | `.développer (2x-1)(x+3)` · `.développer x(1/x-1) avec x ≠ 0` |
+| Commande                        | Nouvelle écriture                                            | Exemple                                                              |
+| ------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
+| dériver                         | `.dériver EXPR [pour VAR] [avec CONDITION \| dans ENSEMBLE]` | `.dériver f` · `.dériver a t^2 pour t` · `.dériver ln(x) avec x > 0` |
+| intégrer (primitive)            | `.intégrer EXPR [pour VAR]`                                  | `.intégrer x^2`                                                      |
+| intégrer (définie)              | `.intégrer EXPR de A à B [pour VAR]`                         | `.intégrer x de 3 à a` · `.intégrer sqrt(x) de 0 à 1/2`              |
+| résoudre                        | `.résoudre ÉQUATION [pour VAR] [dans INTERVALLE]`            | `.résoudre sin(x)=0 dans [0;2\pi]`                                   |
+| évaluer                         | `.évaluer EXPR en VAR=VALEUR [; VAR=VALEUR…]`                | `.évaluer x^2 en x=3` · `.évaluer 2a+3b en a=1,5 ; b=2`              |
+| équivalent                      | `.équivalent EXPR et EXPR`                                   | `.équivalent (x+1)^2 et x^2+2x+1`                                    |
+| limite                          | `.limite EXPR en POINT[+\|-]`                                | `.limite (x^2-1)/(x-1) en 1` · `.limite 1/x en 0+`                   |
+| taylor                          | `.taylor EXPR ordre N [en A] [pour VAR]`                     | `.taylor e^x ordre 3 en 1`                                           |
+| variations                      | `.variations EXPR [pour VAR] [dans ENSEMBLE]`                | `.variations x^2 dans [0;+∞[`                                        |
+| réciproque                      | `.réciproque FONCTION [sur INTERVALLE]`                      | `.réciproque f` · `.réciproque x^2 sur [0;+∞[`                       |
+| tabuler (ordre fixe, lot 3)     | `.tabuler FONCTION [de A à B pas P]`                         | `.tabuler f de -2 à 3 pas 0,5` · `.tabuler f`                        |
+| relever (ordre fixe, géométrie) | `.relever E1 ; E2 quand T va de A à B pas P [dans X ; Y]`    | `.relever AM ; S quand M va de 0 à 1 pas 0,05 dans X ; Y`            |
+| domaine                         | `.domaine EXPR [pour VAR]`                                   | inchangé (un seul argument)                                          |
+| simplifier / factoriser         | `.commande EXPR [avec CONDITION \| dans ENSEMBLE]`           | `.simplifier (x^2-1)/(x+1) avec x ≠ -1`                              |
+| développer                      | `.développer EXPR [avec CONDITION \| dans ENSEMBLE]`         | `.développer (2x-1)(x+3)` · `.développer x(1/x-1) avec x ≠ 0`        |
 
 - `[…]` = facultatif. Ordre des mots-clés libre (`en 1 ordre 3` accepté).
 - **`dans`** (`.résoudre`, `.variations`, lot 2 de l'intervalle, 2026-10-13) : un intervalle borné
@@ -61,7 +61,10 @@ x=…` et `.intégrer f de a à b` hors de cet ensemble sont refusés comme `f(5
 - **`avec` / `dans`** (`.simplifier`, `.factoriser`, `.développer`, et une expression tapée seule,
   tidy-conditions, 2026-10-26) : une hypothèse sur la lettre, qui permet les simplifications qui
   changent le domaine — `x/x avec x ≠ 0` → `1` ; `avec x > 0 et y ≠ 0` ; `dans ]0;+∞[ ∩ ]-∞;5]`
-  (une seule lettre). Détail : [atelier.md](atelier.md), « Le réglage, la note, `avec` / `dans` ».
+  (une seule lettre). `.dériver` les lit aussi (2026-11-29) : la dérivée dit la restriction de f
+  qu'elle n'écrit plus (`.dériver ln(x)` → `1/x, pour x > 0`), l'hypothèse qui la garantit l'ôte
+  (`.dériver ln(x) avec x > 0` → `1/x`). Détail : [atelier.md](atelier.md), « Le réglage, la note,
+  `avec` / `dans` ».
 - **`en`** (`.évaluer`) : la réponse est une formule, `f(3) = 9` ou la valeur seule ; une valeur
   décimale donne une réponse décimale, une valeur interdite un refus qui dit pourquoi (détail :
   [atelier.md](atelier.md), « `.évaluer` en détail », 2026-10-14). Plusieurs lettres (E6) : séparées

@@ -413,6 +413,15 @@ function parameterLines(entry: DerivativeCase, params: Params): string[] {
 	});
 }
 
+/**
+ * La dérivée seule : `.dériver` et le bouton disent en plus la restriction de f
+ * que f′ n'écrit plus (`\dfrac{1}{x}\text{,}\quad\text{pour }x > 0`,
+ * registre-reference, PR H-b), que l'oracle ne juge pas.
+ */
+function derivativeAlone(latex: string): string {
+	return latex.replace(/\\text\{,\}\\quad\\text\{pour \}.*$/s, '');
+}
+
 /** `.dériver …` : les paramètres restent des LETTRES (symbolique). */
 function command(entry: DerivativeCase): Verdict {
 	if (entry.custom === undefined) return ABSENT;
@@ -421,11 +430,12 @@ function command(entry: DerivativeCase): Verdict {
 	const suffix = entry.variable === undefined ? '' : ` ; ${entry.variable}`;
 	const result = runInput(session, `.dériver ${entry.custom}${suffix}`);
 	if (result.kind !== 'commande' || result.latex === undefined) return REFUS;
-	const reread = displayed(result.latex);
+	const latex = derivativeAlone(result.latex);
+	const reread = displayed(latex);
 	if (typeof reread === 'string') {
-		return { status: 'faux', detail: reread, residues: residuesOf(result.latex) };
+		return { status: 'faux', detail: reread, residues: residuesOf(latex) };
 	}
-	return judge(entry, 'commande', { node: reread, latex: result.latex }, true);
+	return judge(entry, 'commande', { node: reread, latex: latex }, true);
 }
 
 /**
@@ -455,7 +465,8 @@ function definedPaths(entry: DerivativeCase): {
 
 		if (bouton.status === 'ok') {
 			const outcome = runAction(session, 'derive', 'f');
-			const latex = outcome.ok ? outcome.latex?.replace(/^f'\(x\)\s*=\s*/, '') : undefined;
+			const said = outcome.ok ? outcome.latex?.replace(/^f'\(x\)\s*=\s*/, '') : undefined;
+			const latex = said === undefined ? undefined : derivativeAlone(said);
 			bouton =
 				latex === undefined ? REFUS : judgeTyped(single, 'bouton', latex, formChecked, bouton);
 		}

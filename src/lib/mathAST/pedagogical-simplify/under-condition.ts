@@ -15,6 +15,7 @@
 import type { MathNode } from '../types';
 import type { PedagogicalSimplifyResult } from './types';
 import {
+	describeConditions,
 	domainChange,
 	domainChanges,
 	plainConditions,
@@ -65,6 +66,52 @@ export function underCondition(
 	// `ln(x) ≠ 0` se dit `x ≠ 1` quand la réponse garantit x > 0 (revue du § 4.2)
 	const plain = plainConditions(conditions, cleaned);
 	return { conditions: plain, answer: toLatex(cleaned), ast: cleaned, narrows };
+}
+
+/** Les conditions écrites et reliées par « et » : `x ≠ 0 et y ≠ 0`. */
+export function conditionsWritten(conditions: readonly TidyCondition[]): {
+	readonly text: string;
+	readonly latex: string;
+} {
+	const written = describeConditions(conditions);
+	return {
+		text: written.map((c) => c.text).join(' et '),
+		latex: written.map((c) => c.latex).join('\\text{ et }')
+	};
+}
+
+/**
+ * Une réponse qui dit sa condition : `1\text{,}\quad\text{pour } x \neq 0`
+ * (le bouton de l'Atelier, la dérivée du registre) ; sans condition, la
+ * réponse seule.
+ */
+export function answerForConditions(answer: string, conditions: readonly TidyCondition[]): string {
+	if (conditions.length === 0) return answer;
+	// La virgule en texte : la virgule décimale lirait `0,5,` comme une liste (`0,5 ;`)
+	return `${answer}\\text{,}\\quad\\text{pour }${conditionsWritten(conditions).latex}`;
+}
+
+/** `, pour x ≠ 0` : la même mention dans une sortie texte ; rien sans condition. */
+export function restrictionSuffix(conditions: readonly TidyCondition[]): string {
+	return conditions.length === 0 ? '' : `, pour ${conditionsWritten(conditions).text}`;
+}
+
+/**
+ * La restriction de f que l'écriture de f′ a EFFACÉE (`x/x` → `0` : x ≠ 0 ;
+ * `ln(x)` → `1/x` : x > 0), à dire avec la dérivée (choix A, David,
+ * 2026-11-29). `undefined` : rien de perdu, ou f′ la montre encore
+ * (`√x` → `1/(2√x)`, le domaine rétrécit), ou elle ne s'écrit pas (`tan`).
+ */
+export function erasedRestriction(f: MathNode, derivative: MathNode): UnderCondition | undefined {
+	const change = domainChanges(f, derivative);
+	if (change === null || change.conditions.length === 0 || change.narrows) return undefined;
+	// L'écriture de f′ est celle de la commande : seules les conditions sont mises au propre
+	return {
+		conditions: plainConditions(change.conditions, derivative),
+		answer: toLatex(derivative),
+		ast: derivative,
+		narrows: false
+	};
 }
 
 /**

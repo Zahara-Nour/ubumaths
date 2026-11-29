@@ -30,8 +30,11 @@ function answers(
 		`.diff ${custom}${variable === undefined ? '' : ` ; ${variable}`}`
 	);
 	if (derived === null || !registre.success || registre.answer === undefined) return null;
+	// La dérivée seule : la restriction effacée que le registre dit avec elle
+	// (`1/x, pour x > 0`, PR H-b) n'est pas une étape du calcul
+	const answer = registre.restriction?.answer ?? registre.answer;
 	// La virgule décimale est l'habillage de l'Atelier, appliqué aux deux
-	return { steps: decimalCommaLatex(derived.answer), registre: decimalCommaLatex(registre.answer) };
+	return { steps: decimalCommaLatex(derived.answer), registre: decimalCommaLatex(answer) };
 }
 
 /** Les lignes où les deux répondent (sans étapes : `sec`, valeur absolue — R4). */

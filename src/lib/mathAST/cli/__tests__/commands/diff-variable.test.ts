@@ -157,7 +157,7 @@ describe('.diff : pas de fonction usuelle sans parenthèses (décision de David)
 			'd/dx(sin(x)+cos(x)) = cos(x)-sin(x)\nLaTeX: \\cos\\left( x \\right) - \\sin\\left( x \\right)'
 		],
 		['sin (x)', 'd/dx(sin(x)) = cos(x)\nLaTeX: \\cos\\left( x \\right)'],
-		['\\ln x', 'd/dx(ln(x)) = 1/x\nLaTeX: \\dfrac{1}{x}'],
+		['\\ln x', 'd/dx(ln(x)) = 1/x, pour x > 0\nLaTeX: \\dfrac{1}{x}'],
 		['\\sqrt{x}', 'd/dx(sqrt(x)) = 1/{2sqrt(x)}\nLaTeX: \\dfrac{1}{2 \\sqrt{x}}']
 	])('.diff %s est accepté', (input, expected) => {
 		expect(diff(input)).toBe(expected);

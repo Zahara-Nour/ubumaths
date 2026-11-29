@@ -132,6 +132,12 @@ export interface CommandResult {
 	 * (`mathAST/hypotheses`, étape H de `registre-reference`).
 	 */
 	readonly underCondition?: UnderCondition;
+	/**
+	 * `.diff` : la restriction de f que l'écriture de f′ a effacée, dite dans
+	 * `answer` (`0\text{,}\quad\text{pour }x \neq 0`) — ses conditions, et la
+	 * dérivée seule (`answer` du champ). Ce que `avec` / `dans` peuvent ôter.
+	 */
+	readonly restriction?: UnderCondition;
 	// Toggle support for exact/decimal display (like eval results)
 	/** Exact representation (e.g., "x = -1", "x = sqrt(2)") */
 	readonly exactOutput?: string;

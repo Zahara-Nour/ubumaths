@@ -20,12 +20,10 @@
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { PedagogicalSimplifyResult } from '#lib/mathAST/pedagogical-simplify/types.ts';
+import type { TidyCondition, TidyOptions } from '#lib/mathAST/tidy/index.ts';
 import {
-	describeConditions,
-	type TidyCondition,
-	type TidyOptions
-} from '#lib/mathAST/tidy/index.ts';
-import {
+	answerForConditions,
+	conditionsWritten,
 	engineUnderCondition,
 	guardedKeepingDomain,
 	literalKeepingDomain,
@@ -79,23 +77,12 @@ const BACK = 'Sans simplifier';
 // Fonctions
 // =============================================================================
 
-/** Les conditions écrites et reliées par « et » : `x ≠ 0 et y ≠ 0`. */
-function joined(conditions: readonly TidyCondition[]): { text: string; latex: string } {
-	const written = describeConditions(conditions);
-	return {
-		text: written.map((c) => c.text).join(' et '),
-		latex: written.map((c) => c.latex).join('\\text{ et }')
-	};
-}
-
 /** Le bouton d'une simplification sous condition : `1\text{,}\quad\text{pour } x \neq 0`. */
 function alternativeOf(under: UnderCondition, steps?: ButtonSteps): DomainAlternative {
-	const { text, latex } = joined(under.conditions);
 	return {
-		label: `Simplifier pour ${text}`,
+		label: `Simplifier pour ${conditionsWritten(under.conditions).text}`,
 		back: BACK,
-		// La virgule en texte : la virgule décimale lirait `0,5,` comme une liste (`0,5 ;`)
-		latex: `${under.answer}\\text{,}\\quad\\text{pour }${latex}`,
+		latex: answerForConditions(under.answer, under.conditions),
 		...(steps?.steps !== undefined && { steps: steps.steps }),
 		...(steps?.summary !== undefined && { summary: steps.summary }),
 		domain: under
