@@ -19,7 +19,8 @@
 
 import type { MathNode } from '../types';
 import type { LimitDirection, LimitResult } from './types';
-import type { Domain, PeriodicExclusion } from '../domain/types';
+import type { Domain } from '../domain/types';
+import { type SinglePeriodicFamily, singlePeriodicFamily } from '../domain/periodic-families';
 import { LimitError } from './types';
 import { evaluateLimit } from './evaluate';
 import { computeDomain } from '../domain/compute';
@@ -327,8 +328,11 @@ function definedCondition(
 		return { condition: writtenCondition(condition.node), domain };
 	}
 	if (condition === null && domain.kind === 'periodic_exclusion') {
+		// Une seule famille sans point isolé ; sinon, refus (ADR 0047)
+		const family = singlePeriodicFamily(domain);
+		if (family === null) return null;
 		const used = new Set(definedFor.flatMap((node) => [...getVariables(node)]));
-		return { condition: periodicCondition(letter, domain, used), domain };
+		return { condition: periodicCondition(letter, family, used), domain };
 	}
 	return null;
 }
@@ -402,11 +406,11 @@ function plainText(node: MathNode): string {
 /** `k ≠ π/2 + nπ, n ∈ ℤ` : une lettre hors d'une famille de points. */
 function periodicCondition(
 	letter: string,
-	domain: PeriodicExclusion,
+	family: SinglePeriodicFamily,
 	used: ReadonlySet<string>
 ): WrittenCondition {
 	const integer = INTEGER_LETTERS.find((name) => name !== letter && !used.has(name)) ?? 'n';
-	const member = add(domain.basePoint, implicitMultiply(variableNode(integer), domain.period));
+	const member = add(family.basePoint, implicitMultiply(variableNode(integer), family.period));
 	const written = writtenCondition(relation('!=', variableNode(letter), member));
 	return {
 		kind: 'when',
@@ -415,10 +419,17 @@ function periodicCondition(
 	};
 }
 
-/** Deux exclusions périodiques de même base et même période (valeurs décimales). */
+/**
+ * Deux exclusions d'une seule famille chacune, de même base et même période
+ * (valeurs décimales). Plusieurs bases ou des points isolés : `false` (traitées
+ * comme différentes, donc refusées plus loin).
+ */
 function samePeriodicFamily(a: Domain, b: Domain): boolean {
 	if (a.kind !== 'periodic_exclusion' || b.kind !== 'periodic_exclusion') return false;
-	const values = [a.basePoint, b.basePoint, a.period, b.period].map(numericValue);
+	const fa = singlePeriodicFamily(a);
+	const fb = singlePeriodicFamily(b);
+	if (fa === null || fb === null) return false;
+	const values = [fa.basePoint, fb.basePoint, fa.period, fb.period].map(numericValue);
 	if (values.some((v) => v === null)) return false;
 	const [baseA, baseB, periodA, periodB] = values as number[];
 	return Math.abs(baseA - baseB) < 1e-12 && Math.abs(periodA - periodB) < 1e-12;

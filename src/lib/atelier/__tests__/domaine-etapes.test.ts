@@ -309,13 +309,17 @@ describe('garde : étapes et moteur comparés par valeur', () => {
 	it('ℝ contre ℝ privé des π/2 + kπ : désaccord', () => {
 		const tan: Domain = {
 			kind: 'periodic_exclusion',
-			basePoint: {
-				type: 'division',
-				numerator: { type: 'constant', constant: 'pi' },
-				denominator: num('2')
-			},
-			period: { type: 'constant', constant: 'pi' }
-		} as Domain;
+			basePoints: [
+				{
+					type: 'division',
+					numerator: { type: 'constant', constant: 'pi' },
+					denominator: num('2'),
+					displayStyle: 'inline'
+				}
+			],
+			period: { type: 'constant', constant: 'pi' },
+			isolatedPoints: []
+		};
 		expect(sameDomainByValue(tan, { kind: 'universal' })).toBe(false);
 		expect(sameDomainByValue(tan, tan)).toBe(true);
 	});

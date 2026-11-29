@@ -1,0 +1,817 @@
+{
+	"id": "8725107f-da05-4044-a574-0fa76af92500",
+	"title": "Déterminer une fonction affine par deux images",
+	"description": "Expression de f(x) à partir de deux images : f(0) et une autre, deux nombres consécutifs, deux nombres quelconques, deux images égales (pièges : quotient renversé, b oublié, image prise pour l'ordonnée à l'origine)",
+	"grades": ["3", "2"],
+	"level": 2,
+	"delay": 120,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "L'image de $0$ donne directement l'ordonnée à l'origine. Pour le coefficient directeur, divise la différence des images par la différence des nombres de départ.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x+b}}",
+					"expectedErrors": [
+						{
+							"label": "Quotient renversé",
+							"answer": "{{eval:x/a+b}}",
+							"message": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse."
+						},
+						{
+							"label": "b oublié",
+							"answer": "{{eval:a*x}}",
+							"message": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f(x)=ax+b$."
+						},
+						{
+							"label": "b = y₀ sans retrancher a·x₀",
+							"answer": "{{eval:a*x+y0}}",
+							"message": "Tu as pris une image donnée pour l'ordonnée à l'origine : $b$ est l'image de $0$, calcule-le à partir de l'une des deux images."
+						}
+					]
+				}
+			],
+			"statement": "$f$ est une fonction affine telle que $f(0)={{b}}$ et $f({{x0}})={{y0}}$.\n\nDonne l'expression de $f(x)$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "x0",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:a*x0+b"
+				}
+			],
+			"conditions": ["abs(y0)<=5", "y0!=0"],
+			"correction": {
+				"steps": [
+					"$f(0)={{b}}$ : l'ordonnée à l'origine est $b=\\textcolor{{{color:primary.0}}}{{{b}}}$.",
+					"Le coefficient directeur :",
+					"$$a=\\dfrac{f({{x0}})-f(0)}{ {{x0}}-0 }=\\dfrac{ {{y0}}-{{eval:b;()}} }{ {{x0}} }=\\dfrac{ {{eval:y0-b}} }{ {{x0}} }=\\textcolor{{{color:primary.0}}}{{{a}}}$$",
+					"Donc $f(x)=\\textcolor{{{color:primary.0}}}{{{if:a==1|x|}}{{if:a==-1|-x|}}{{if:a*a>1|{{a}}x|}}{{b;+}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Le coefficient directeur se calcule avec les deux images : différence des images divisée par la différence des nombres de départ. Puis cherche $b$ avec l'une des deux images.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x+b}}",
+					"expectedErrors": [
+						{
+							"label": "Quotient renversé",
+							"answer": "{{eval:x/a+y1-x1/a}}",
+							"message": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse."
+						},
+						{
+							"label": "b oublié",
+							"answer": "{{eval:a*x}}",
+							"message": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f(x)=ax+b$."
+						},
+						{
+							"label": "b = y₁ sans retrancher a·x₁",
+							"answer": "{{eval:a*x+y1}}",
+							"message": "Tu as pris une image donnée pour l'ordonnée à l'origine : $b$ est l'image de $0$, calcule-le à partir de l'une des deux images."
+						}
+					]
+				}
+			],
+			"statement": "$f$ est une fonction affine telle que $f({{x1}})={{y1}}$ et $f({{x2}})={{y2}}$.\n\nDonne l'expression de $f(x)$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "x1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+1"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:a*x1+b"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:a*x2+b"
+				}
+			],
+			"conditions": ["x2!=0", "abs(y1)<=5", "abs(y2)<=5", "y1!=0"],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur : les nombres de départ ne diffèrent que de $1$.",
+					"$$a=\\dfrac{f({{x2}})-f({{x1}})}{{{x2}}-{{eval:x1;()}}}=\\dfrac{{{y2}}-{{eval:y1;()}}}{{{x2}}-{{eval:x1;()}}}=\\dfrac{ {{eval:y2-y1}} }{ {{eval:x2-x1}} }=\\textcolor{{{color:primary.0}}}{{{a}}}$$",
+					"Puis $f({{x1}})={{y1}}$ : ${{a}}\\times{{eval:x1;()}}+b={{y1}}$, donc $b={{y1}}-{{eval:a*x1;()}}=\\textcolor{{{color:primary.0}}}{{{b}}}$.",
+					"Donc $f(x)=\\textcolor{{{color:primary.0}}}{{{if:a==1|x|}}{{if:a==-1|-x|}}{{if:a*a>1|{{a}}x|}}{{b;+}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Le coefficient directeur se calcule avec les deux images : différence des images divisée par la différence des nombres de départ. Puis cherche $b$ avec l'une des deux images.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x+b}}",
+					"expectedErrors": [
+						{
+							"label": "Quotient renversé",
+							"answer": "{{eval:d/(y2-y1)*x+y1-d/(y2-y1)*x1}}",
+							"message": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse."
+						},
+						{
+							"label": "b oublié",
+							"answer": "{{eval:a*x}}",
+							"message": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f(x)=ax+b$."
+						},
+						{
+							"label": "b = y₁ sans retrancher a·x₁",
+							"answer": "{{eval:a*x+y1}}",
+							"message": "Tu as pris une image donnée pour l'ordonnée à l'origine : $b$ est l'image de $0$, calcule-le à partir de l'une des deux images."
+						}
+					]
+				}
+			],
+			"statement": "$f$ est une fonction affine telle que $f({{x1}})={{y1}}$ et $f({{x2}})={{y2}}$.\n\nDonne l'expression de $f(x)$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "x1",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:a*x1+b"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:a*x2+b"
+				}
+			],
+			"conditions": ["x2!=0", "abs(x2)<=5", "abs(y1)<=5", "abs(y2)<=5", "y1!=0"],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur :",
+					"$$a=\\dfrac{f({{x2}})-f({{x1}})}{{{x2}}-{{eval:x1;()}}}=\\dfrac{{{y2}}-{{eval:y1;()}}}{{{x2}}-{{eval:x1;()}}}=\\dfrac{ {{eval:y2-y1}} }{ {{eval:x2-x1}} }=\\textcolor{{{color:primary.0}}}{{{a}}}$$",
+					"Puis $f({{x1}})={{y1}}$ : ${{a}}\\times{{eval:x1;()}}+b={{y1}}$, donc $b={{y1}}-{{eval:a*x1;()}}=\\textcolor{{{color:primary.0}}}{{{b}}}$.",
+					"Donc $f(x)=\\textcolor{{{color:primary.0}}}{{{if:a==1|x|}}{{if:a==-1|-x|}}{{if:a*a>1|{{a}}x|}}{{b;+}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Le coefficient directeur se calcule avec les deux images : différence des images divisée par la différence des nombres de départ. Puis cherche $b$ avec l'une des deux images.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"label": "k pris pour le coefficient directeur",
+							"answer": "{{eval:k*x}}",
+							"message": "Les deux images sont égales : le coefficient directeur est nul, la fonction est constante."
+						},
+						{
+							"label": "b oublié",
+							"answer": "0",
+							"message": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f(x)=ax+b$."
+						}
+					]
+				}
+			],
+			"statement": "$f$ est une fonction affine telle que $f({{x1}})={{k}}$ et $f({{x2}})={{k}}$.\n\nDonne l'expression de $f(x)$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "x1",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+d"
+				}
+			],
+			"conditions": ["x2!=0", "abs(x2)<=5"],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur :",
+					"$$a=\\dfrac{f({{x2}})-f({{x1}})}{ {{x2}}-{{eval:x1;()}} }=\\dfrac{ {{k}}-{{eval:k;()}} }{ {{d}} }=\\dfrac{0}{ {{d}} }=\\textcolor{{{color:primary.0}}}{0}$$",
+					"Donc $f(x)=0\\times x+b=b$, et $f({{x1}})={{k}}$ donne $b={{k}}$ : $f(x)=\\textcolor{{{color:primary.0}}}{{{k}}}$ (la fonction est constante)."
+				]
+			}
+		},
+		{
+			"statement": "Dans un repère, la droite qui représente la fonction affine $f$ passe par les points $A({{x1}}\\,;{{y1}})$ et $B({{x2}}\\,;{{y2}})$.\n\nDonne l'expression de $f(x)$, coefficients écrits en fractions (pas en décimaux).\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "j",
+					"expression": "-2|1"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:q*j"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:p*j+b"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:x1+q"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y1+p"
+				}
+			],
+			"conditions": ["gcd(abs(p), q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q*x+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q/p*x+y1-q/p*x1}}",
+							"message": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse.",
+							"label": "Quotient renversé"
+						},
+						{
+							"answer": "{{eval:p/q*x}}",
+							"message": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f(x)=ax+b$.",
+							"label": "b oublié"
+						},
+						{
+							"answer": "{{eval:-p/q*x+y1+p/q*x1}}",
+							"message": "Soustrais les ordonnées et les abscisses dans le même ordre : de $A$ vers $B$ pour les deux. Ton coefficient directeur a le mauvais signe.",
+							"label": "Signe du coefficient directeur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur :",
+					"$$a=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{y2}}-{{eval:y1;()}} }{ {{x2}}-{{eval:x1;()}} }=\\dfrac{ {{p}} }{ {{q}} }=\\textcolor{{{color:primary.0}}}{{{eval:p/q}}}$$",
+					"Puis $A$ est sur la droite : $f({{x1}})={{y1}}$, soit ${{eval:p/q}}\\times{{eval:x1;()}}+b={{y1}}$, donc $b={{y1}}-{{eval:p*j;()}}=\\textcolor{{{color:primary.0}}}{{{b}}}$.",
+					"Donc $f(x)=\\textcolor{{{color:primary.0}}}{{{eval:p/q}}x{{b;+}}}$."
+				]
+			},
+			"hint": "Le coefficient directeur est le quotient de la différence des ordonnées par la différence des abscisses ; trouve ensuite $b$ avec les coordonnées de l'un des deux points."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2x+3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"x0": "2",
+				"y0": "-1"
+			},
+			"description": "v0 : f(x) = −2x + 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3-2x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"x0": "2",
+				"y0": "-1"
+			},
+			"description": "v0 : 3 − 2x juste aussi",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-x-x+3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"x0": "2",
+				"y0": "-1"
+			},
+			"description": "v0 : non réduite",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{1}{2}x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse."
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"x0": "2",
+				"y0": "-1"
+			},
+			"description": "v0 : quotient renversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f\\left( x \\right) = a x + b$."
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"x0": "2",
+				"y0": "-1"
+			},
+			"description": "v0 : b oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une image donnée pour l'ordonnée à l'origine : $b$ est l'image de $0$, calcule-le à partir de l'une des deux images."
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"x0": "2",
+				"y0": "-1"
+			},
+			"description": "v0 : b = y0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3x+5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"x1": "-3",
+				"x2": "-2",
+				"y1": "-4",
+				"y2": "-1"
+			},
+			"description": "v1 : f(x) = 3x + 5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{3}x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse."
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"x1": "-3",
+				"x2": "-2",
+				"y1": "-4",
+				"y2": "-1"
+			},
+			"description": "v1 : quotient renversé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f\\left( x \\right) = a x + b$."
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"x1": "-3",
+				"x2": "-2",
+				"y1": "-4",
+				"y2": "-1"
+			},
+			"description": "v1 : b oublié",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une image donnée pour l'ordonnée à l'origine : $b$ est l'image de $0$, calcule-le à partir de l'une des deux images."
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"x1": "-3",
+				"x2": "-2",
+				"y1": "-4",
+				"y2": "-1"
+			},
+			"description": "v1 : b = y1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-x+2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"x1": "1",
+				"x2": "2",
+				"y1": "1",
+				"y2": "0"
+			},
+			"description": "v1 : f(x) = −x + 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-2x+1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"d": "4",
+				"x1": "-1",
+				"x2": "3",
+				"y1": "3",
+				"y2": "-5"
+			},
+			"description": "v2 : f(x) = −2x + 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1-2x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"d": "4",
+				"x1": "-1",
+				"x2": "3",
+				"y1": "3",
+				"y2": "-5"
+			},
+			"description": "v2 : 1 − 2x",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-\\frac{1}{2}x+\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse."
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"d": "4",
+				"x1": "-1",
+				"x2": "3",
+				"y1": "3",
+				"y2": "-5"
+			},
+			"description": "v2 : quotient renversé",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f\\left( x \\right) = a x + b$."
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"d": "4",
+				"x1": "-1",
+				"x2": "3",
+				"y1": "3",
+				"y2": "-5"
+			},
+			"description": "v2 : b oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-2x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une image donnée pour l'ordonnée à l'origine : $b$ est l'image de $0$, calcule-le à partir de l'une des deux images."
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"d": "4",
+				"x1": "-1",
+				"x2": "3",
+				"y1": "3",
+				"y2": "-5"
+			},
+			"description": "v2 : b = y1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "3",
+				"k": "-4",
+				"x1": "-2",
+				"x2": "1"
+			},
+			"description": "v3 : f(x) = −4",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux images sont égales : le coefficient directeur est nul, la fonction est constante."
+			},
+			"variables": {
+				"d": "3",
+				"k": "-4",
+				"x1": "-2",
+				"x2": "1"
+			},
+			"description": "v3 : kx",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f\\left( x \\right) = a x + b$."
+			},
+			"variables": {
+				"d": "3",
+				"k": "-4",
+				"x1": "-2",
+				"x2": "1"
+			},
+			"description": "v3 : b oublié",
+			"variationIndex": 3
+		},
+		{
+			"description": "A(−6 ; −3), B(−3 ; −1) : f(x) = 2/3 x + 1",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"j": "-2",
+				"b": "1",
+				"x1": "-6",
+				"y1": "-3",
+				"x2": "-3",
+				"y2": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{3}x+1"]
+		},
+		{
+			"description": "Écrit 1 + 2x/3",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"j": "-2",
+				"b": "1",
+				"x1": "-6",
+				"y1": "-3",
+				"x2": "-3",
+				"y2": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1+\\frac{2x}{3}"]
+		},
+		{
+			"description": "Erreur : quotient renversé (3/2 x + 6)",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"j": "-2",
+				"b": "1",
+				"x1": "-6",
+				"y1": "-3",
+				"x2": "-3",
+				"y2": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur, c'est la différence des images divisée par la différence des nombres de départ, pas l'inverse."
+			},
+			"answers": ["\\frac{3}{2}x+6"]
+		},
+		{
+			"description": "Erreur : b oublié",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"j": "-2",
+				"b": "1",
+				"x1": "-6",
+				"y1": "-3",
+				"x2": "-3",
+				"y2": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f\\left( x \\right) = a x + b$."
+			},
+			"answers": ["\\frac{2}{3}x"]
+		},
+		{
+			"description": "Erreur : signe (−2/3 x − 7)",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"p": "2",
+				"j": "-2",
+				"b": "1",
+				"x1": "-6",
+				"y1": "-3",
+				"x2": "-3",
+				"y2": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les ordonnées et les abscisses dans le même ordre : de $A$ vers $B$ pour les deux. Ton coefficient directeur a le mauvais signe."
+			},
+			"answers": ["-\\frac{2}{3}x-7"]
+		},
+		{
+			"description": "A(4 ; −1), B(8 ; −4) : f(x) = −3/4 x + 2",
+			"variationIndex": 4,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"j": "1",
+				"b": "2",
+				"x1": "4",
+				"y1": "-1",
+				"x2": "8",
+				"y2": "-4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-\\frac{3}{4}x+2"]
+		},
+		{
+			"description": "Écrit 2 − 3/4 x",
+			"variationIndex": 4,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"j": "1",
+				"b": "2",
+				"x1": "4",
+				"y1": "-1",
+				"x2": "8",
+				"y2": "-4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2-\\frac{3}{4}x"]
+		},
+		{
+			"description": "Écrit en décimal : 2 − 0,75x, refusé (la consigne demande des fractions)",
+			"variationIndex": 4,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"j": "1",
+				"b": "2",
+				"x1": "4",
+				"y1": "-1",
+				"x2": "8",
+				"y2": "-4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["2-0{,}75x"]
+		},
+		{
+			"description": "Erreur en décimal : b oublié (−0,75x)",
+			"variationIndex": 4,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"j": "1",
+				"b": "2",
+				"x1": "4",
+				"y1": "-1",
+				"x2": "8",
+				"y2": "-4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'ordonnée à l'origine : une fonction affine s'écrit $f\\left( x \\right) = a x + b$."
+			},
+			"answers": ["-0{,}75x"]
+		},
+		{
+			"description": "Erreur : signe (3/4 x − 4)",
+			"variationIndex": 4,
+			"variables": {
+				"q": "4",
+				"p": "-3",
+				"j": "1",
+				"b": "2",
+				"x1": "4",
+				"y1": "-1",
+				"x2": "8",
+				"y2": "-4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les ordonnées et les abscisses dans le même ordre : de $A$ vers $B$ pour les deux. Ton coefficient directeur a le mauvais signe."
+			},
+			"answers": ["\\frac{3}{4}x-4"]
+		}
+	]
+}

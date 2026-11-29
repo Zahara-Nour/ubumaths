@@ -145,6 +145,8 @@ export function generateFigureTypst(node: FigureNode, options: FigureTypstOption
 			// Objets découpés à la fenêtre comme à l'écran ; repère, noms et textes entiers
 			clipToViewport: true,
 			annotate: true,
+			// Outil n° 86 : l'élève pose les noms des sommets au crayon
+			...(node.construction?.tools.includes('noms') && { hidePointLabels: true }),
 			// Nombres des textes : virgule en français, point en anglais (comme l'écran)
 			formatText: (text) => localizeFigureText(text, scene.locale)
 		});

@@ -365,11 +365,12 @@ function splitDomainAtZeros(domain: Domain, zeros: readonly ZeroInfo[]): SubInte
 	// Handle periodic_exclusion and condition_domain - convert to interval approximation
 	// For periodic exclusions, we'd need special handling; for now, treat as universal
 	if (domain.kind === 'periodic_exclusion' || domain.kind === 'condition_domain') {
-		// Fall back to treating as universal domain
+		// Fall back to treating as universal domain ; les points isolés d'une
+		// exclusion périodique (ADR 0047) y restent des points exclus
 		return splitIntervalAtPoints(
 			interval(negInfinityEndpoint(), posInfinityEndpoint()),
 			zeros.filter((z) => z.approximate !== undefined),
-			[]
+			domain.kind === 'periodic_exclusion' ? domain.isolatedPoints.map((value) => ({ value })) : []
 		);
 	}
 
