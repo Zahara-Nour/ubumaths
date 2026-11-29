@@ -8,17 +8,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3349 et `db:migrate`._
+_Mis à jour le 2026-11-29, lot 1 publié._
 
-- **État** : lot 1 (5 modèles : 414, 225, 226, 227, 231) en brouillon en prod, rangés et tagués (vérifié, § 5).
-- **Prochaine action** : relecture de David dans `/dev/modeles?statut=draft&titre=Python` (les 5 seuls
-  brouillons « Python »), lire ses verdicts en base (`question_template_reviews`), corriger, puis
-  `publier-lot.ts` en simulation et publication par David. Ensuite : retouche de la case (même graine, chantier à
-  part, D2), puis lot 2 (230, 234, 392).
-- **En attente de David** : la relecture du lot 1.
+- **État** : lot 1 publié (5 modèles : 414, 225, 226, 227, 231 ; relu et validé par David, publié par lui,
+  `published` relu en base). Reste : les 3 points du hasard (230, 234, 392).
+- **Prochaine action** : retouche de la case Python (D2) dans un chantier à part : refixer la graine avant
+  l'appel de l'élève (`runOneGeneratorRefCase`, `src/lib/shared/python/validation-core/runners.ts`), phase 0
+  courte avec exemple, tests, PR ; puis lot 2 (230, 234, 392 : ligne du hasard donnée dans le départ, consigne
+  « garde la ligne qui lance le dé »).
+- **En attente de David** : rien.
 - **Pièges en cours** : un départ `while ...:` boucle sans fin (vérif du script : délai par essai) ; aucun Python
   côté serveur ; cases Python hors des corpus de garde (#3348) ; écritures en prod (`db:migrate` compris) →
-  David avec `!`.
+  David avec `!` ; aucun verdict de relecture en base (validation donnée dans la session).
 - **Worktree / branche** : aucun.
 
 ## 1. Point de départ (relevé prod MCP, 2026-11-29)
@@ -141,3 +142,6 @@ gardes mesurées en prod). Accès : personne de plus (brouillons).
 
 `db:migrate` lancé par David (refusé au mode auto) ; vérifié en prod : les 5 brouillons sur leur nœud, chacun avec
 son seul point, `updated_at` inchangé. Relecture : `/dev/modeles?statut=draft&titre=Python`.
+
+Relecture : David « j'ai relu je valide » (2026-11-29, aucun verdict enregistré en base). `publier-lot.ts` en
+simulation (5/5), publié par David ; vérifié : les 5 `published`.
