@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, phase 0 envoyée, aucune PR._
+_Mis à jour le 2026-11-29, lot écrit, PR des fichiers ouverte._
 
-- **État** : relevé fait ([idees-2de-information-chiffree-releve.md](idees-2de-information-chiffree-releve.md)), fiches F1 à F4 + R + Q1, Q2 sur la page à cocher https://claude.ai/artifact/K8Ch5Gy9kTAeWwuxGQAuZf (collection `verdicts`).
-- **Prochaine action** : lire les verdicts (`ArtifactData list verdicts`), puis réserver 36abc642, 11f91d46, 5b3bef9f dans le tableau et écrire le lot.
-- **En attente de David** : verdicts de la phase 0.
-- **Pièges en cours** : la ligne « 2I » du tableau de répartition porte encore « Algorithmique et programmation » et le sujet `idees-2de-algorithmique` ; à corriger dès que les autres sessions ont poussé leurs modifications du tableau (index du dépôt principal occupé le 2026-11-29).
+- **État** : phase 0 validée (toutes les fiches : oui). Lot écrit par `docs/wip/questions/idees-2de-information-chiffree.py` : modèle neuf F1 (`-neufs/`) et 5 variations ajoutées à 36abc642, 11f91d46 et 5b3bef9f (`-publies/`). Specs vertes, 300 tirages par variation, essai dans la base locale. Modèles réservés dans le tableau, ligne 2I corrigée, idée Q2 notée dans « Idées en attente ».
+- **Prochaine action** : PR des fichiers mergée → David lance `create-questions --dir scripts/questions/idees-2de-information-chiffree-neufs --publier` ; commiter l'id, puis migrations de rangement (`-neufs`) et de contenu (`-publies`) dans une seconde PR (`security-auditor`), `db:migrate`, relecture dans `/dev/modeles`.
+- **En attente de David** : la publication du brouillon F1 en prod, après le merge.
+- **Pièges en cours** : `e` et `i` sont réservés (Euler, nombre imaginaire) : les variables s'appellent `h`, `ix`, `jx`. 11f91d46 reçoit l'option `reducedFractions: strict` (« ⚠️ options modifiées » attendu à la migration de contenu).
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-information-chiffree`, `docs/idees-2de-information-chiffree`.
 
 ## Historique
@@ -89,3 +89,19 @@ Page à cocher : https://claude.ai/artifact/K8Ch5Gy9kTAeWwuxGQAuZf (collection `
   message.
 - **Q2** : noter l'idée des proportions de moins de 1 % pour le chantier `automatismes-1spe`
   (« Idées en attente ») ? Recommandation : oui.
+
+## Lot (2026-11-29, phase 0 validée par David : « je valide », toutes les fiches oui)
+
+- F1 : modèle neuf, niveau 13 du nœud « variations en pourcentage » (après « Variation absolue
+  d'une grandeur », niveau 12), point 2-367, option `signs: off` (`+15` accepté). Erreurs prévues :
+  variation absolue, arrivée en % du départ (115), taux décimal (0,15) ; v2 : signe oublié ;
+  v3 : division par l'arrivée (comparée à l'arrondi au dixième), signe oublié ; v4 : 250, 2,5.
+  « Division par l'arrivée » n'est une erreur prévue qu'en v3 : ailleurs, sa valeur ne tombe pas juste.
+- F2 : v4 de 36abc642. Erreurs prévues : taux soustraits, coefficient 0,9, signe oublié (la
+  division g ÷ a de la fiche est remplacée par le signe oublié, erreur plus réelle).
+- F3 : v3 et v4 de 11f91d46, `requiredForm: fraction` + `reducedFractions: strict` (6/20 :
+  `bad_form`, 0,3 : `bad_form`). Erreurs prévues : somme, division, dénominateurs additionnés ;
+  v4 : proportions multipliées, division inversée, différence.
+- F4 : v4 et v5 de 5b3bef9f. v4 : l'erreur « 0,27 » ne se déclenche pas dans une case arrondie à
+  l'unité ; remplacée par « pourcentage des 20 ans ou plus » (100 − p). v5 : techniciens oubliés,
+  cadres oubliés, effectif au lieu du pourcentage.
