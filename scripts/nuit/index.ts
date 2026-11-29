@@ -23,6 +23,8 @@
  * David n'est prévenu (`pnpm prevenir`) que d'un rouge NOUVEAU par rapport aux
  * nuits d'avant ; une étape qui n'a pas pu tourner en est un, rappelé tous les
  * 7 jours tant qu'elle dure. Un second `--lancer` le même jour est refusé.
+ * Une nuit tuée en route (verrou laissé, aucun bilan) est dite par `pnpm nuit`,
+ * puis par le bilan et la notification de la nuit suivante.
  *
  * Variables : `NUIT_ETAT` (dossier des bilans), `NUIT_WORKTREE`, `NUIT_PORT`
  * (5190), `NUIT_REF` (`origin/main` ; une branche pour essayer avant un merge),
@@ -51,16 +53,20 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
 	LOAD_ERROR,
+	deadNight,
+	deadNightLine,
 	deliveredNotice,
 	formatSummary,
 	isNight,
 	lockIsStale,
+	lockText,
 	mergeReplay,
 	notificationPhrase,
 	notifiedOutages,
 	parseArgs,
 	playwrightTests,
 	processTree,
+	readLock,
 	readReplay,
 	redsToNotify,
 	staleDays,
@@ -486,35 +492,68 @@ async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
 // Fonctions : commandes
 // ============================================================================
 
-/**
- * `false` si une autre nuit tourne. Un verrou dont le processus a disparu, ou
- * plus vieux qu'une nuit (machine éteinte en route, PID repris par un autre
- * processus), est périmé : il est repris.
- */
-function takeLock(): boolean {
-	mkdirSync(OUTPUTS, { recursive: true });
-	if (existsSync(LOCK)) {
-		const pid = Number(readFileSync(LOCK, 'utf8').trim());
-		const ageMs = Date.now() - statSync(LOCK).mtimeMs;
-		let alive = false;
-		try {
-			if (Number.isInteger(pid) && pid > 0) {
-				process.kill(pid, 0);
-				alive = true;
-			}
-		} catch {
-			// Processus disparu.
+/** Le verrou laissé par un lancement, ou `null`. */
+function inspectLock(): {
+	pid: number;
+	alive: boolean;
+	ageMs: number;
+	date: string;
+	trial: boolean;
+} | null {
+	if (!existsSync(LOCK)) return null;
+	const mtime = statSync(LOCK).mtime;
+	const lock = readLock(readFileSync(LOCK, 'utf8'), mtime.toLocaleDateString('sv-SE'));
+	let alive = false;
+	try {
+		if (Number.isInteger(lock.pid) && lock.pid > 0) {
+			process.kill(lock.pid, 0);
+			alive = true;
 		}
-		if (!lockIsStale({ alive, ageMs })) return false;
-		rmSync(LOCK, { force: true });
+	} catch {
+		// Processus disparu.
 	}
+	return {
+		pid: lock.pid,
+		alive,
+		ageMs: Date.now() - mtime.getTime(),
+		date: lock.date,
+		trial: lock.trial
+	};
+}
+
+/** Les jours qui ont un bilan. */
+function nightDates(): string[] {
+	if (!existsSync(STATE)) return [];
+	return readdirSync(STATE)
+		.filter((name) => NIGHT_FILE.test(name))
+		.map((name) => name.replace(/\.json$/, ''));
+}
+
+/**
+ * `null` si une autre nuit tourne. Un verrou dont le processus a disparu, ou
+ * plus vieux qu'une nuit (machine éteinte en route, PID repris par un autre
+ * processus), est périmé : il est repris, et la nuit qu'il gardait, si elle n'a
+ * laissé aucun bilan, est rendue comme morte en route. Un essai ne la prend pas :
+ * il rend le verrou à remettre en partant (`release`), pour la nuit suivante.
+ */
+function takeLock(
+	date: string,
+	trial: boolean
+): { died: string | null; release: string | null } | null {
+	mkdirSync(OUTPUTS, { recursive: true });
+	const lock = inspectLock();
+	if (lock !== null && !lockIsStale(lock)) return null;
+	const dead = deadNight(lock, nightDates());
+	if (lock !== null) rmSync(LOCK, { force: true });
 	try {
 		// `wx` : deux lancements au même instant, un seul écrit le verrou.
-		writeFileSync(LOCK, `${process.pid}\n`, { flag: 'wx' });
-		return true;
+		writeFileSync(LOCK, lockText(process.pid, date, trial), { flag: 'wx' });
 	} catch {
-		return false;
+		return null;
 	}
+	if (!trial || lock === null || dead === null) return { died: dead, release: null };
+	// Écrit daté : un ancien verrou (le processus seul) perdrait sa date en changeant de fichier.
+	return { died: null, release: lockText(lock.pid, dead, false) };
 }
 
 function forget(): void {
@@ -558,14 +597,18 @@ async function launch(trial: boolean): Promise<void> {
 		);
 		process.exit(1);
 	}
-	if (!takeLock()) {
+	const date = today();
+	const lock = takeLock(date, trial);
+	if (lock === null) {
 		console.error('⛔ Une nuit tourne déjà.');
 		process.exit(1);
 	}
 	try {
-		const date = today();
 		const night = await play(date, trial);
 		const previous = pastNights(date);
+		// La nuit morte d'avant, ou celle dont la notification n'était pas partie.
+		const died = lock.died ?? previous.at(0)?.diedPending ?? null;
+		if (died !== null) night.died = died;
 		console.log(formatSummary(night, previous));
 		if (trial) {
 			writeFileSync(join(STATE, 'essai.json'), `${JSON.stringify(night, null, '\t')}\n`);
@@ -576,26 +619,34 @@ async function launch(trial: boolean): Promise<void> {
 		const reds = redsToNotify(previous, night);
 		const outages = notifiedOutages(previous, night);
 		if (outages.length > 0) night.outages = outages;
-		if (reds.length > 0) {
+		if (reds.length > 0 || died !== null) {
 			// Le message dit combien, rien du contenu : David lit le bilan par `pnpm nuit`.
+			const phrase = notificationPhrase(reds, died);
 			const sent = await run(
 				'pnpm',
-				['--silent', 'prevenir', 'geste', notificationPhrase(reds), '--session', 'tache-de-nuit'],
+				['--silent', 'prevenir', 'geste', phrase, '--session', 'tache-de-nuit'],
 				ROOT,
 				{ minutes: 2 }
 			);
 			const line = lastLines(sent.output, 1);
 			console.log(line);
-			if (!deliveredNotice(sent.status, line)) night.pending = reds;
+			if (!deliveredNotice(sent.status, line)) {
+				if (reds.length > 0) night.pending = reds;
+				if (died !== null) night.diedPending = died;
+			}
 		}
 		writeFileSync(join(STATE, `${date}.json`), `${JSON.stringify(night, null, '\t')}\n`);
 		forget();
 	} finally {
-		rmSync(LOCK, { force: true });
+		if (lock.release === null) rmSync(LOCK, { force: true });
+		else writeFileSync(LOCK, lock.release);
 	}
 }
 
 function show(): void {
+	// Dit dès le matin, avant la nuit suivante : une nuit tuée n'a rien notifié.
+	const died = deadNight(inspectLock(), nightDates());
+	if (died !== null) console.log(`${deadNightLine(died)}\n`);
 	const [latest, ...previous] = pastNights();
 	if (latest === undefined) {
 		console.log(`Aucune nuit jouée (${STATE}). Installation : pnpm surveillance:installer`);

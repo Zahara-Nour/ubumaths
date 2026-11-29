@@ -61,6 +61,18 @@ export interface Night {
 	pending?: string[];
 	/** Pannes notifiées cette nuit (la première fois, ou en rappel). */
 	outages?: OutageKey[];
+	/** Nuit d'avant tuée en route (verrou laissé, aucun bilan), AAAA-MM-JJ. */
+	died?: string;
+	/** Nuit morte dont la notification n'est pas partie : reprise la nuit suivante. */
+	diedPending?: string;
+}
+
+/** Ce que dit le fichier verrou d'une nuit lancée. */
+export interface LockContent {
+	pid: number;
+	/** Jour du lancement, AAAA-MM-JJ. */
+	date: string;
+	trial: boolean;
 }
 
 export interface ReplayLine {
@@ -239,6 +251,8 @@ export function isNight(value: unknown): value is Night {
 		isStep(value.verifs, isVerifsData) &&
 		isStep(value.guards, isGuards) &&
 		(value.pending === undefined || isStringArray(value.pending)) &&
+		(value.died === undefined || typeof value.died === 'string') &&
+		(value.diedPending === undefined || typeof value.diedPending === 'string') &&
 		(value.outages === undefined ||
 			(isStringArray(value.outages) &&
 				value.outages.every((k) => OUTAGE_KEYS.includes(k as OutageKey))))
@@ -376,9 +390,13 @@ export function mergeReplay(
 }
 
 /** La phrase de la notification : un nombre, rien du contenu (ntfy est un service extérieur). */
-export function notificationPhrase(reds: string[]): string {
+export function notificationPhrase(reds: string[], died: string | null = null): string {
 	const n = reds.length;
-	return `bilan de la nuit à lire (${n} ${n > 1 ? 'rouges nouveaux' : 'rouge nouveau'})`;
+	const bilan = `bilan de la nuit à lire (${n} ${n > 1 ? 'rouges nouveaux' : 'rouge nouveau'})`;
+	if (died === null) return bilan;
+	const [, month, day] = died.split('-');
+	const dead = `nuit du ${day}/${month} morte en route`;
+	return n === 0 ? `${dead}, sans bilan` : `${dead} ; ${bilan}`;
 }
 
 /**
@@ -398,6 +416,32 @@ export function struckIds(output: string): string[] | null {
 /** Un verrou dont le processus a disparu, ou plus vieux qu'une nuit, est périmé. */
 export function lockIsStale(lock: { alive: boolean; ageMs: number }): boolean {
 	return !lock.alive || lock.ageMs >= LOCK_MAX_MS;
+}
+
+/** Le verrou écrit au lancement : `<pid> <date>[ essai]`. */
+export function lockText(pid: number, date: string, trial: boolean): string {
+	return `${pid} ${date}${trial ? ' essai' : ''}\n`;
+}
+
+/**
+ * Lit un verrou. Un verrou écrit avant le 2026-11-29 ne porte que le processus : sa
+ * date est alors celle du fichier (`fileDate`, il est écrit au lancement).
+ */
+export function readLock(text: string, fileDate: string): LockContent {
+	const [pid = '', date = fileDate, mode = ''] = text.trim().split(/\s+/);
+	return { pid: Number(pid), date, trial: mode === 'essai' };
+}
+
+/**
+ * La nuit tuée en route (machine, session graphique ou processus arrêtés avant
+ * le bilan) : verrou périmé, pas un essai, aucun bilan à sa date. Sinon `null`.
+ */
+export function deadNight(
+	lock: { alive: boolean; ageMs: number; date: string; trial: boolean } | null,
+	nightDates: string[]
+): string | null {
+	if (lock === null || lock.trial || !lockIsStale(lock)) return null;
+	return nightDates.includes(lock.date) ? null : lock.date;
 }
 
 /** Ce dont David doit être prévenu : les rouges nouveaux, et ceux de la veille restés sans notification. */
@@ -485,6 +529,11 @@ function guardsBlock(current: Night): string {
 	return lines.join('\n');
 }
 
+/** La phrase du bilan et de `pnpm nuit` pour une nuit tuée en route. */
+export function deadNightLine(date: string): string {
+	return `⚠️ La nuit du ${date} est morte en route, sans bilan (cause : launchd.log, rapports de plantage de macOS).`;
+}
+
 /** Le bilan d'une nuit, tel que `pnpm nuit` l'affiche. `previous` : la plus récente d'abord. */
 export function formatSummary(current: Night, previous: Night[]): string {
 	const reds = newReds(previous, current);
@@ -494,8 +543,10 @@ export function formatSummary(current: Night, previous: Night[]): string {
 			: `Rouges nouveaux (${reds.length})\n${reds.map((r) => `  ${r}`).join('\n')}`;
 	const head =
 		previous.length === 0 ? `Première nuit : tout rouge compte comme nouveau.\n${list}` : list;
+	const died = current.died === undefined ? [] : [deadNightLine(current.died)];
 	return [
 		`Nuit du ${current.date} (main ${current.commit})`,
+		...died,
 		head,
 		proofsBlock(current, previous),
 		verifsBlock(current),

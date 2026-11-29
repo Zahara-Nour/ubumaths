@@ -18,6 +18,11 @@
  * - un rouge vert au second essai est « instable » : ni rouge ni notifié ;
  * - la notification dit combien de rouges nouveaux ; la première nuit le dit ;
  * - un second `--lancer` le même jour ne touche pas au bilan de la nuit.
+ *
+ * Défaut 10 (validé par David le 2026-11-29 : « oui fais le ») :
+ * - une nuit tuée en route (verrou laissé, aucun bilan à sa date) est dite par
+ *   `pnpm nuit` dès le matin, puis par le bilan et la notification de la nuit
+ *   suivante, même sans rouge nouveau ; un essai tué en route ne compte pas.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -27,9 +32,12 @@ import { join, resolve } from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
 import {
 	deliveredNotice,
+	deadNight,
 	formatSummary,
 	isNight,
 	lockIsStale,
+	lockText,
+	readLock,
 	mergeReplay,
 	notificationPhrase,
 	notifiedOutages,
@@ -554,6 +562,60 @@ describe('lockIsStale', () => {
 	});
 });
 
+describe('nuit morte en route (défaut 10)', () => {
+	const HOUR = 3_600_000;
+	const dead = { alive: false, ageMs: 6 * HOUR, date: '2026-11-29', trial: false };
+
+	it('le verrou garde le processus, la date et l’essai', () => {
+		expect(lockText(21004, '2026-11-29', false)).toBe('21004 2026-11-29\n');
+		expect(lockText(21004, '2026-11-29', true)).toBe('21004 2026-11-29 essai\n');
+		expect(readLock('21004 2026-11-29\n', '2026-11-30')).toEqual({
+			pid: 21004,
+			date: '2026-11-29',
+			trial: false
+		});
+		expect(readLock('21004 2026-11-29 essai\n', '2026-11-30').trial).toBe(true);
+	});
+
+	it('ancien verrou (le processus seul) : la date est celle du fichier', () => {
+		expect(readLock('21004\n', '2026-11-29')).toEqual({
+			pid: 21004,
+			date: '2026-11-29',
+			trial: false
+		});
+	});
+
+	it('verrou périmé sans bilan à sa date : la nuit est morte', () => {
+		expect(deadNight(dead, ['2026-11-27', '2026-11-28'])).toBe('2026-11-29');
+	});
+
+	it('nuit qui tourne, bilan écrit, ou essai : rien de mort', () => {
+		expect(deadNight({ ...dead, alive: true, ageMs: HOUR }, [])).toBeNull();
+		expect(deadNight(dead, ['2026-11-29'])).toBeNull();
+		expect(deadNight({ ...dead, trial: true }, [])).toBeNull();
+		expect(deadNight(null, [])).toBeNull();
+	});
+
+	it('la notification part même sans rouge nouveau, et dit la nuit morte', () => {
+		expect(notificationPhrase([], '2026-11-29')).toBe('nuit du 29/11 morte en route, sans bilan');
+		const both = notificationPhrase(Array.from({ length: 44 }, String), '2026-11-29');
+		expect(both).toBe(
+			'nuit du 29/11 morte en route ; bilan de la nuit à lire (44 rouges nouveaux)'
+		);
+		expect(both.length).toBeLessThanOrEqual(80);
+	});
+
+	it('le bilan de la nuit suivante le dit ; le fichier reste lisible', () => {
+		const current = night({ date: '2026-11-30', died: '2026-11-29' });
+		expect(formatSummary(current, [night()])).toContain(
+			'⚠️ La nuit du 2026-11-29 est morte en route, sans bilan'
+		);
+		expect(formatSummary(night(), [])).not.toContain('morte en route');
+		expect(isNight(current)).toBe(true);
+		expect(isNight({ ...current, died: 3 })).toBe(false);
+	});
+});
+
 describe('pnpm nuit (le script)', () => {
 	const TSX = resolve(__dirname, '../../node_modules/.bin/tsx');
 	const INDEX = resolve(__dirname, '../nuit/index.ts');
@@ -615,6 +677,42 @@ describe('pnpm nuit (le script)', () => {
 		expect(out).toContain('--essai');
 		expect(readFileSync(file, 'utf8')).toBe(written);
 		expect(readdirSync(state).sort()).toEqual([`${localToday()}.json`]);
+	});
+
+	it('verrou d’une nuit morte, sans bilan : `pnpm nuit` le dit', () => {
+		state = mkdtempSync(join(tmpdir(), 'nuit-'));
+		writeFileSync(join(state, '2026-11-28.json'), JSON.stringify(night({ date: '2026-11-28' })));
+		// PID 999999 : aucun processus (au-delà de la limite de macOS et de Linux).
+		writeFileSync(join(state, 'verrou'), '999999 2026-11-29\n');
+		const { status, out } = nuit([]);
+		expect(status).toBe(0);
+		expect(out).toContain('⚠️ La nuit du 2026-11-29 est morte en route, sans bilan');
+		expect(out).toContain('Nuit du 2026-11-28');
+	});
+
+	it('--lancer après une nuit morte : le bilan la dit, gardée si la notification échoue', () => {
+		state = mkdtempSync(join(tmpdir(), 'nuit-'));
+		writeFileSync(join(state, 'verrou'), '999999 2026-11-28\n');
+		const { out } = nuit(['--lancer']);
+		expect(out).toContain('⚠️ La nuit du 2026-11-28 est morte en route, sans bilan');
+		const written: unknown = JSON.parse(readFileSync(join(state, `${localToday()}.json`), 'utf8'));
+		expect(written).toMatchObject({ died: '2026-11-28', diedPending: '2026-11-28' });
+		expect(readdirSync(state)).not.toContain('verrou');
+	});
+
+	it('--lancer --essai après une nuit morte : la nuit morte reste à dire', () => {
+		state = mkdtempSync(join(tmpdir(), 'nuit-'));
+		writeFileSync(join(state, 'verrou'), '999999 2026-11-28\n');
+		expect(nuit(['--lancer', '--essai']).out).not.toContain('morte en route');
+		expect(readFileSync(join(state, 'verrou'), 'utf8')).toBe('999999 2026-11-28\n');
+		expect(nuit([]).out).toContain('⚠️ La nuit du 2026-11-28 est morte en route, sans bilan');
+	});
+
+	it('verrou d’un essai mort : `pnpm nuit` n’en dit rien', () => {
+		state = mkdtempSync(join(tmpdir(), 'nuit-'));
+		writeFileSync(join(state, '2026-11-28.json'), JSON.stringify(night({ date: '2026-11-28' })));
+		writeFileSync(join(state, 'verrou'), '999999 2026-11-29 essai\n');
+		expect(nuit([]).out).not.toContain('morte en route');
 	});
 
 	it('argument inconnu : usage, code 2', () => {
