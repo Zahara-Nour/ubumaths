@@ -1,29 +1,26 @@
 ---
 title: Fiches de la revue de Seconde qui attendaient un outil (formes et messages)
 date: 2026-11-28
-status: en prod, relecture à faire
+status: clos (relu et validé par David le 2026-11-29)
 ---
 
 # Fiches `fiches-formes-2de` : les fiches qui attendaient un outil
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3345 et le `db:migrate` de David._
+_Mis à jour le 2026-11-29, à la clôture (#3356)._
 
-- **État** : lot mergé (#3345) et en prod (`db:migrate` de David ; `migration-contenu.ts` :
-  les 6 modèles « inchangé »). Série de relecture `scripts/series/2-relecture-fiches-formes-2de.json`
-  (6 modèles) prête, simulation verte.
-- **Prochaine action** : David publie la série (`creer-serie.ts --publier`), je commite l'id ; puis
-  relecture dans `/dev/modeles`, verdicts « À revoir » lus en base et corrigés ; clôture du chantier.
-- **En attente de David** : publier la série, puis relire.
-- **Pièges en cours** : motif d'écriture scientifique : `m:number & gte(1)…`, sans `:number` il
-  refuse tout ; gras autour d'une formule dans un message (`**… $1$**`) affiché tel quel.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : **chantier clos**. Les 6 modèles sont en prod (#3345), relus dans `/dev/modeles`
+  (série `2d31a751-d8da-490f-b1cb-93dbae613717`, #3356) et validés par David.
+- **Prochaine action** : aucune. Reste hors chantier : c2-07-0 attend l'outil n° 77
+  (`docs/wip/outils-manquants.md`).
+- **Pièges versés** dans `docs/pratiques/couvrir-un-niveau.md` § 9 (motif `m:number`, gras dans un message).
+- **Worktree / branche** : aucun.
 
 ## Origine
 
 Revue de la forme du lot « nombres et calculs » de Seconde, passe 2
-([journal archivé](../archive/wip/idees-format/idees-format-progress.md), § « Passe 2 tranchée »,
+([journal archivé](idees-format/idees-format-progress.md), § « Passe 2 tranchée »,
 2026-11-28). Huit fiches attendaient un outil. Six outils sont livrés ; c2-07-0 attend encore le
 n° 77 (« sans racine au dénominateur », `outils-manquants.md`), et a-01-0 a été traitée par
 l'outil n° 78, trouvé déjà livré.
@@ -112,3 +109,9 @@ sur `main` ; contenu des fiches tiré de la page à cocher.
 #3345 mergée (CI verte). `db:migrate` lancé par David (seules ces 3 migrations attendaient).
 `migration-contenu.ts` après coup : les 6 modèles « inchangé ». Série de relecture écrite,
 simulation verte.
+
+### 2026-11-29 — relecture et clôture
+
+Série de relecture enregistrée par David (`--publier`), id commité par #3356. Relecture dans
+`/dev/modeles` : David « je valide » pour les 6 modèles. Verdicts non comptés en base (MCP Supabase
+sans jeton dans cette session). Pièges versés dans `couvrir-un-niveau.md` § 9 ; journal archivé.

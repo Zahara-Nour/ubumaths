@@ -12,7 +12,7 @@ _Mis à jour le 2026-11-28, après #3337 : chantier clos._
 
 - **État** : clos. N° 75 (#3329) et n° 76 (#3337) mergés ; doc durable dans `docs/systeme/questions.md`.
 - **Prochaine action** : aucune ici. Les fiches de modèles qui attendaient ces outils sont reprises
-  par le chantier `fiches-formes-2de` (`docs/wip/fiches-formes-2de-progress.md`).
+  par le chantier `fiches-formes-2de` (`docs/archive/wip/fiches-formes-2de-progress.md`).
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : retirés par `pr:merger`.

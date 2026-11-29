@@ -587,6 +587,11 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
   une fenêtre de rapport hauteur / largeur ≥ 1/4 (règle graduée : hauteur 3,6) ; coordonnées calculées en
   flottants → toujours arrondies (`0.20000000000000018` a fait dépasser la limite de longueur des réponses du
   corpus) ; contour `gris` invisible sur fond sombre.
+- **Pièges vus en Seconde** (fiches de forme, 2026-11-29) : dans un motif, une mantisse bornée
+  s'écrit `m:number & gte(1) & lt(10) * 10^n:integer` ; sans `:number`, le motif refuse aussi la
+  bonne écriture (`5,2 × 10⁻⁴`). Un motif de puissance fixe la base du tirage (`(-{{a}})^n:integer`),
+  sinon `(−4)²` passe pour une puissance de (−2). Le gras autour d'une formule dans le `message` d'un
+  motif (`**plus petite que $1$**`) s'affiche avec ses étoiles : pas de gras dans un message.
 - **Modèle commun à deux niveaux qu'un autre chantier couvre** (CM1 + CM2) : `grades` des deux niveaux, tag des deux
   points, et prévenir la session de l'autre niveau (message, plus une ligne dans son journal) pour qu'elle retire
   ces points de ses lots.
