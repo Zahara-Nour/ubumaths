@@ -1479,7 +1479,7 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    nombre devant, ou mets un signe × entre les deux. »), en ordre fixé (`validateSingleBlank`)
    comme en ordre libre ; le verdict reste faux (écart E76).
 4. **`requiredForm`** : `product`, `sum`, `additionOnly`, `fraction`, `power`, formes d'équation,
-   formes complexes (`exponentielle`, `algebrique`), ou motif `{ pattern, acceptable?, message? }`
+   formes complexes (`exponentielle`, `algebrique`), produit de facteurs premiers, écriture exacte réduite (`exactReduced`), ou motif `{ pattern, acceptable?, message? }`
    (motifs `mathAST/pattern`). Violée → `bad_form` ; forme `acceptable` → `unoptimal_form`.
    `message` (outils-manquants n° 75, motif seulement, 500 caractères au plus) : la phrase que
    l'élève lit quand le motif n'est pas respecté, à la place de « La réponse ne respecte pas la forme
@@ -1501,6 +1501,21 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    par la case seule, les cases appariées et `expected-result.ts` ; `getRequiredFormFeedback` ne
    donne que la phrase de repli. Pas de `message` d'auteur. La remarque « produits » est coupée
    pour une telle case (`requiredFormCosmetics`), quel que soit le réglage du modèle.
+   **Toute écriture exacte réduite** (outils-manquants n° 62, `exact-reduced-form.ts`,
+   `exactReduced`, éditeur « Toute écriture exacte réduite ») : l'attendue n'est plus un modèle de
+   forme ; toute écriture de même valeur où il ne reste rien à calculer est juste (attendu
+   π/2 − 1/2 : `(π − 1)/2`, `½(π − 1)`, `π/2 − 0,5`). Sinon refusée, avec ce qu'il reste à faire,
+   lu de l'extérieur vers l'intérieur (`analyzeExactReduced`) : fraction à réduire (`2/4`,
+   `(2π − 2)/4` : PGCD des coefficients entiers) → « Réduis la fraction. » ; morceau qui vaut un
+   rationnel sans en être l'écriture (`2 × 3`, `√2 × √2`, `ln 1`, `cos(π/3)`, `e^0`, valeur lue par
+   `exactRational`), deux nombres dans une somme ou un produit, terme nul, facteur ±1, fraction de
+   fractions, fraction multipliée par un nombre ou une fraction (`π/2 × 2`), deux racines
+   multipliées, exposant 1, même base en haut et en bas (`π²/π`), signe double (`−(−π)`, `π/(−2)`)
+   → « Il reste un calcul à faire. » ; deux termes qui ne
+   diffèrent que d'un facteur rationnel (`π/4 + π/4`, `√2 + 3√2`) → « Regroupe les termes
+   semblables. » ; racine rationnelle, d'une fraction ou d'un entier à facteur carré (`√8`, facteurs carrés cherchés k² ≤ 10⁸ seulement : une saisie de 40 chiffres ne bloque pas) →
+   « Simplifie la racine. ». `1/√2` reste juste (rationaliser = outil n° 77). Pas de `message`
+   d'auteur. Décisions de David du 2026-11-29 (journal `outil-ecritures-exactes`).
    Virgule nue (`0,5n`) décimale comme `0{,}5n`, sauf écriture à virgule séparatrice
    (`mathAST/decimal-comma`). Même relecture dans `correction-generator.ts` : une formule du modèle
    à virgule décimale nue (`0,6x^2-0,6`) que le parseur refuse est relue une seconde fois, sans toucher
