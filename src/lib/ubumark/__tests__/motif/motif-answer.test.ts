@@ -13,14 +13,21 @@ import {
 	isMotifAnswerCorrect,
 	motifAnswerVerdict,
 	MOTIF_TOURNE,
+	motifCubesAnswer,
+	motifSolutionAnswer,
 	readExpectedMotifAnswer,
-	solutionGrid
+	solutionGrid,
+	solutionHeights
 } from '#lib/ubumark/utils/motif-answer.ts';
 
 const body = (...lines: string[]) => lines.join('\n');
 
 /** Attendu d'un motif dont la dernière étape est `last` (lignes du dessin) */
-function attendu(pieces: 'jetons' | 'allumettes', first: string[], last: string[]): string {
+function attendu(
+	pieces: 'jetons' | 'allumettes' | 'cubes',
+	first: string[],
+	last: string[]
+): string {
 	const node = parseMotifContent(
 		body(
 			`pieces: ${pieces}`,
@@ -176,5 +183,80 @@ describe('solutionGrid : l’étape attendue dans la grille de l’élève, à u
 		expect(grid.length).toBe(spec.grille.rows);
 		expect(grid[2][3]).toBe(true);
 		expect(grid.flat().filter(Boolean)).toHaveLength(1);
+	});
+});
+
+describe('cubes (escalier 1, 1 2, puis 1 2 3)', () => {
+	const expected = attendu('cubes', ['1 2'], ['1 2 3']);
+	/** Réponse de l'élève : rangées de hauteurs (une case vide : `-` ou 0) */
+	const hauteurs = (...rows: string[]) => rows.join(' / ');
+
+	it('réponse attendue : les hauteurs recadrées', () => {
+		expect(expected).toBe('cubes : 1 2 3');
+		expect(attendu('cubes', ['1'], ['0 0 0', '0 2 1', '0 0 0'])).toBe('cubes : 2 1');
+		expect(readExpectedMotifAnswer(expected)).toEqual({
+			pieces: 'cubes',
+			grid: [[true, true, true]],
+			hauteurs: [[1, 2, 3]]
+		});
+	});
+
+	it('juste à une translation près, cases vides ou 0', () => {
+		expect(isMotifAnswerCorrect(hauteurs('0 0 0 0 0', '0 1 2 3 0', '0 0 0 0 0'), expected)).toBe(
+			true
+		);
+		expect(isMotifAnswerCorrect(hauteurs('- - - - -', '- - - - -', '1 2 3 - -'), expected)).toBe(
+			true
+		);
+	});
+
+	it('il manque, de trop : le total des cubes', () => {
+		expect(motifAnswerVerdict(hauteurs('0 1 2 2 0'), expected)).toEqual({
+			juste: false,
+			message: 'Il manque 1 cube.'
+		});
+		expect(motifAnswerVerdict(hauteurs('0 1 2 0 0'), expected).message).toBe('Il manque 3 cubes.');
+		expect(motifAnswerVerdict(hauteurs('1 2 3 1 0'), expected).message).toBe('1 cube de trop.');
+	});
+
+	it('tourné ou retourné : faux, avec son message', () => {
+		// L'escalier monte vers la gauche
+		expect(motifAnswerVerdict(hauteurs('0 3 2 1 0'), expected).message).toBe(MOTIF_TOURNE);
+		// En profondeur au lieu de la largeur
+		expect(motifAnswerVerdict(hauteurs('0 1 0', '0 2 0', '0 3 0'), expected).message).toBe(
+			MOTIF_TOURNE
+		);
+	});
+
+	it('le bon nombre de cubes, mais pas la forme', () => {
+		expect(motifAnswerVerdict(hauteurs('0 2 2 2 0'), expected).message).toBe(
+			'Le bon nombre de cubes, mais pas la bonne forme.'
+		);
+	});
+
+	it('rien posé ou illisible : faux, sans message', () => {
+		expect(motifAnswerVerdict('', expected)).toEqual({ juste: false });
+		expect(motifAnswerVerdict(hauteurs('0 0 0'), expected)).toEqual({ juste: false });
+		expect(motifAnswerVerdict(hauteurs('0 9 0'), expected)).toEqual({ juste: false });
+	});
+
+	it('motifSolutionAnswer : l’étape à une pile du bord, et elle est juste', () => {
+		const exemple = motifSolutionAnswer(expected);
+		expect(exemple).toBe('0 0 0 0 0 / 0 1 2 3 0 / 0 0 0 0 0');
+		expect(isMotifAnswerCorrect(exemple, expected)).toBe(true);
+	});
+
+	it('motifCubesAnswer : vide sans cube', () => {
+		expect(motifCubesAnswer([[0, 0]])).toBe('');
+		expect(motifCubesAnswer([[0, 2]])).toBe('0 2');
+	});
+
+	it('solutionHeights : dans la grille de l’élève', () => {
+		const node = parseMotifContent(body('pieces: cubes', 'etape:', '  1', 'etape:', '  2 1'));
+		expect(solutionHeights(node.spec!)).toEqual([
+			[0, 0, 0, 0],
+			[0, 2, 1, 0],
+			[0, 0, 0, 0]
+		]);
 	});
 });

@@ -253,6 +253,7 @@ import {
 	commaRefusal,
 	coupleOrSetRefusal
 } from '#lib/mathAST/cli/core/decimal-comma.ts';
+import { readTypedPart } from '#lib/mathAST/cli/core/door.ts';
 import { listCitedMessage } from './list-cited';
 import { cellCitedIn, cellInCalculMessage } from './grid';
 import { functionsListing, valuesListing } from './listing';
@@ -2259,14 +2260,11 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// une modalité comme une autre — `.filtrer L = π` (revue #911)
 	// La virgule décimale (`0,5x`) lue avant tout : l'atelier l'affiche, l'élève
 	// la recopie. `12,15,9` ou `max(1,2)` : refusés, avec la forme corrigée
-	const commaRefused = commaRefusal(typedArgument, input, {
+	const typedRead = readTypedPart(typedArgument, input, {
 		series: SERIES_COMMANDS.has(known.name)
 	});
-	if (commaRefused !== null) return { kind: 'refus', message: commaRefused };
-	const typedRaw =
-		space === -1
-			? ''
-			: withPiCommand(decimalCommaInput(resolved.slice(space + 1)).replace(/’/g, "'"));
+	if (!typedRead.ok) return { kind: 'refus', message: typedRead.message };
+	const typedRaw = space === -1 ? '' : withPiCommand(typedRead.text.replace(/’/g, "'"));
 	// `.dériver u_3 x^2` : le terme u_3, comme sur une ligne de calcul (2026-10-19) ;
 	// pas pour une commande d'écriture (`.latex u_3` écrit ce qui est tapé)
 	const rawArgument =
@@ -4450,13 +4448,13 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			message: `Pour définir un point, nomme-le : ${nextName('point', session.atelier.names)} = ${input.trim()}.`
 		};
 	}
-	const commaRefused = commaRefusal(withTerms.text, input, { couples: true });
-	if (commaRefused !== null) return { kind: 'refus', message: commaRefused };
+	const typedRead = readTypedPart(withTerms.text, input, { couples: true });
+	if (!typedRead.ok) return { kind: 'refus', message: typedRead.message };
 	const rank = decimalRankMessage(session.atelier, withTerms.text);
 	if (rank !== null) return { kind: 'refus', message: rank };
 
 	// « un nombre, une espace, une unité » est une grandeur (lot C des grandeurs)
-	const reading = readNaturalQuantities(decimalCommaInput(withTerms.text), session.atelier.names);
+	const reading = readNaturalQuantities(typedRead.text, session.atelier.names);
 	const misread = naturalReadingRefusal(session.atelier, reading);
 	if (misread !== null) return misread;
 	// `f(2)` d'une fonction à paramètre → `2a` (V56) ; AVANT `expandInput`,

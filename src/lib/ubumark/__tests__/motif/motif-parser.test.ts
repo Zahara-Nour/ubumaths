@@ -1,7 +1,7 @@
 /**
  * Bloc ```motif : parseur (chantier `outil-motif-suivant`, outil n° 72)
  *
- * Phase 0 : `pieces: jetons | allumettes`, puis 2 à 5 `etape:` suivies de leur dessin en
+ * Phase 0 : `pieces: jetons | allumettes | cubes`, puis 2 à 5 `etape:` suivies de leur dessin en
  * retrait ; la dernière étape est celle que l'élève construit. Erreurs d'auteur en français.
  */
 
@@ -132,19 +132,70 @@ describe('motif — allumettes', () => {
 	});
 });
 
+describe('motif — cubes', () => {
+	/** Escalier : 1, puis 1 2, puis 1 2 3 (une rangée) */
+	const ESCALIER = body('pieces: cubes', 'etape:', '  1', 'etape:', '  1 2', 'etape:', '  1 2 3');
+
+	it('lit les hauteurs : la boîte en piles, la grille de l’élève une pile de plus de chaque côté', () => {
+		const spec = parseMotifContent(ESCALIER).spec!;
+		expect(spec.pieces).toBe('cubes');
+		expect(spec.donnees.map((d) => d.hauteurs)).toEqual([[[1]], [[1, 2]]]);
+		expect(spec.attendue?.hauteurs).toEqual([[1, 2, 3]]);
+		expect(spec.attendue?.cases).toEqual([[true, true, true]]);
+		expect(spec.boite).toEqual({ rows: 1, cols: 3 });
+		expect(spec.grille).toEqual({ rows: 3, cols: 5 });
+	});
+
+	it('plusieurs rangées (la première au fond), 0 et . pour une case sans pile, collées ou séparées par /', () => {
+		const a = parseMotifContent(body('pieces: cubes', 'etape:', '  1', 'etape:', '  2 0', '  1 1'));
+		const b = parseMotifContent(body('pieces: cubes', 'etape:', '  1', 'etape:', '  2. / 11'));
+		expect(a.errors).toEqual([]);
+		expect(a.spec?.attendue?.hauteurs).toEqual([
+			[2, 0],
+			[1, 1]
+		]);
+		expect(b.spec?.attendue?.hauteurs).toEqual(a.spec?.attendue?.hauteurs);
+	});
+
+	it('la boîte est celle des piles, pas des 0 autour', () => {
+		const spec = parseMotifContent(
+			body('pieces: cubes', 'etape:', '  1', 'etape:', '  0 0 0', '  0 2 1', '  0 0 0')
+		).spec!;
+		expect(spec.boite).toEqual({ rows: 1, cols: 2 });
+	});
+
+	it('erreurs : caractère, hauteur, rangées inégales, trop large, étape sans cube', () => {
+		const step = (...rows: string[]) =>
+			messages(body('pieces: cubes', 'etape:', '  1', 'etape:', ...rows.map((l) => `  ${l}`)));
+		expect(step('1 x')).toMatch(/caractère « x » inconnu : une hauteur de 0 à 6 par pile/);
+		expect(step('1 7')).toMatch(/6 cubes de haut au plus par pile/);
+		expect(step('1 1', '1')).toMatch(/rangées inégales .* complète avec des 0/);
+		expect(step('1 1 1 1 1 1 1')).toMatch(/trop large : 6 piles de large au plus/);
+		expect(step('0 0')).toMatch(/étape 2 vide : dessine au moins un cube/);
+	});
+
+	it('énoncé masqué : `etape: ? 1x3` en piles', () => {
+		const spec = parseMotifContent(
+			body('pieces: cubes', 'etape:', '  1', 'etape:', '  1 2', 'etape: ? 1x3')
+		).spec!;
+		expect(spec.attendue).toBeNull();
+		expect(spec.grille).toEqual({ rows: 3, cols: 5 });
+		expect(messages(body('pieces: cubes', 'etape:', '  1', 'etape: ? 7x7'))).toMatch(
+			/6 rangées et 6 colonnes au plus/
+		);
+	});
+});
+
 describe('motif — erreurs d’auteur', () => {
 	it('pieces manquante', () => {
 		expect(messages(body('etape:', '  o', 'etape:', '  o o'))).toMatch(
-			/il manque la ligne pieces: \(jetons ou allumettes\)/
+			/il manque la ligne pieces: \(jetons, allumettes ou cubes\)/
 		);
 	});
 
-	it('pieces inconnue ; cubes pas encore', () => {
+	it('pieces inconnue', () => {
 		expect(messages(body('pieces: billes', 'etape:', '  o', 'etape:', '  o o'))).toMatch(
-			/pieces « billes » : jetons ou allumettes/
-		);
-		expect(messages(body('pieces: cubes', 'etape:', '  1', 'etape:', '  2'))).toMatch(
-			/cubes arrive bientôt/
+			/pieces « billes » : jetons, allumettes ou cubes/
 		);
 	});
 

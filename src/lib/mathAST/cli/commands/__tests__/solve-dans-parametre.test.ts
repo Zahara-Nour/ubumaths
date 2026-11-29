@@ -66,7 +66,7 @@ describe('.solve dans un intervalle mal écrit : le refus cite la ligne tapée',
 		const result = solved(line);
 		expect(result.success).toBe(false);
 		expect(result.error?.message).toBe(
-			`Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${cited} ».`
+			`Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2π], pas « ${cited} ».`
 		);
 	});
 
@@ -82,7 +82,7 @@ describe('.solve dans un intervalle mal écrit : le refus cite la ligne tapée',
 
 	it('la porte cite la ligne tapée : dans [-3,3]', () => {
 		expect(new WebReplEngine().executeTyped('.solve x^2=4 dans [-3,3]').error?.message).toBe(
-			"Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « [-3,3] »."
+			"Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2π], pas « [-3,3] »."
 		);
 	});
 });

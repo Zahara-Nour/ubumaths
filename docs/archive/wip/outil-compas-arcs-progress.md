@@ -1,23 +1,21 @@
 ---
 title: Chantier outil-compas-arcs — arcs de cercle (n° 84), puis reports bout à bout (n° 83)
 date: 2026-11-29
-status: outils 84 (#3353) et 83 livrés
+status: lot clos, outils 84 (#3353) et 83 (#3359) livrés (2026-11-29)
 ---
 
 # Chantier `outil-compas-arcs`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, outil 83 prêt pour la PR._
+_Mis à jour le 2026-11-29, après #3359 : chantier clos._
 
-- **État** : outil 84 livré (#3353) ; outil 83 codé, revu (Opus), corrigé, rendu vu (juste / trop court) ;
-  PR de `feat/outil-compas-arcs-83` ouverte. Les deux outils du lot sont faits.
-- **Prochaine action** : CI verte → `pnpm pr:merger` ; puis clôture du chantier (versement, journal archivé).
+- **État** : lot `compas-arcs` clos ; outils 84 (#3353) et 83 (#3359) livrés, journal archivé.
+- **Prochaine action** : aucune dans ce lot. Les modèles que l'outil 83 débloque (CE2-043, 6-148 :
+  périmètre reporté) et ceux de l'outil 84 (CM1-105, CM2-095) restent aux sessions « questions ».
 - **En attente de David** : rien.
-- **Pièges en cours** : `colorier-region` et `figure-codes` touchent la case « figure » : `merge origin/main`
-  avant la PR ; capture d'écran du navigateur de test cassée : DOM par `console.warn` en morceaux de 6 000
-  caractères, puis Playwright sur le fichier (CSS : animations à 0 s, sinon image pâle).
-- **Worktree / branche** : `../ubumaths-wt-outil-compas-arcs` · `feat/outil-compas-arcs-83`.
+- **Pièges versés** : capture d'un composant joué par ses gestes → `docs/pratiques/tests.md`
+  § Vérifier à l'écran ; limites de l'outil 83 → `docs/systeme/questions.md`.
 
 ## 1. Outil 84 — arcs de cercle : phase 0
 
@@ -119,6 +117,7 @@ Report · Segment ; papier uni seulement.
 
 ## Journal
 
+- 2026-11-29 : #3359 mergée ; chantier clos, journal archivé.
 - 2026-11-29 : outil 83 codé (agent Opus, genre `segment_somme`, module `segment-sum.ts`, 30 tests juge + 13
   parseur) ; rendu vu par les gestes réels (juste, trop court) ; revue Opus : 1 important corrigé (écartement
   de la figure déjà égal à la somme → erreur d'auteur, test rouge puis vert), 2 mineurs écrits dans

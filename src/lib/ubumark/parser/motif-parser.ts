@@ -12,7 +12,7 @@
  *   …
  * ```
  *
- * - `pieces:` (obligatoire) : `jetons` ou `allumettes` (`pièces` accepté).
+ * - `pieces:` (obligatoire) : `jetons`, `allumettes` ou `cubes` (`pièces` accepté).
  * - `etape:` (2 à 5 fois, `étape` accepté), suivie de son dessin sur les lignes suivantes,
  *   en retrait. La DERNIÈRE étape est celle que l'élève construit.
  *   - `jetons` : `o` = un jeton, `.` = rien, séparés par des espaces (ou collés) ; rangées
@@ -20,10 +20,13 @@
  *   - `allumettes` : le dessin à la main, `+` = un coin, `-` = une allumette horizontale
  *     (entre deux `+`), `|` = une allumette verticale (sous un `+`) ; le dessin commence et
  *     finit par une rangée de coins. Les espaces comptent : le retrait commun est retiré.
+ *   - `cubes` : les hauteurs des piles, vue de dessus, comme ```cubes : une rangée par ligne
+ *     (la première AU FOND), un nombre de 0 à 6 par pile, séparés par des espaces (ou collés),
+ *     `.` accepté pour 0 ; `/` sépare aussi les rangées (`1 2 / 0 1` sur une ligne).
  * - `solution: oui | non` (défaut `non`) : l'étape attendue dessinée (corrigé imprimé, cours).
  * - `case: N` : posée par le générateur (question seulement).
  * - Énoncé masqué d'une évaluation notée (`maskGestureAnswers`) : la dernière étape devient
- *   `etape: ? 3x5` (la taille de sa boîte, en cases ou en points) ; le dessin ne part pas
+ *   `etape: ? 3x5` (la taille de sa boîte, en cases, en points ou en piles) ; le dessin ne part pas
  *   au navigateur.
  *
  * Tout bloc lisible est une question (une case de réponse).
@@ -71,6 +74,7 @@ const ENTIER = /^\d+$/;
 
 const JETONS_CHARS = /^[o.]*$/;
 const ALLUMETTES_CHARS = /^[+\-| ]*$/;
+const CUBES_CHARS = /^[0-9.]$/;
 
 // ============================================================================
 // DÉTECTION
@@ -167,10 +171,7 @@ function lireOuiNon(value: string, key: string): boolean {
 function lirePieces(value: string): MotifPieces {
 	const v = value.toLowerCase();
 	if ((MOTIF_PIECES as readonly string[]).includes(v)) return v as MotifPieces;
-	if (v === 'cubes') {
-		throw new LineError('pieces « cubes » : jetons ou allumettes (cubes arrive bientôt)');
-	}
-	throw new LineError(`pieces « ${value} » : jetons ou allumettes`);
+	throw new LineError(`pieces « ${value} » : jetons, allumettes ou cubes`);
 }
 
 /** Une étape lue : son dessin (lignes du bloc) ou sa taille (étape masquée) */
@@ -267,24 +268,72 @@ function lireAllumettes(rows: EtapeLue['rows'], rang: number): MotifGrille {
 	return { rows: rows.length, cols, cases: grid };
 }
 
+/** Étape de cubes : une pile par chiffre (sa hauteur), `.` pour 0 ; `/` sépare aussi les rangées */
+function lireCubes(rows: EtapeLue['rows'], rang: number): MotifGrille {
+	const limits = MOTIF_LIMITS.cubes;
+	const lignes = rows.flatMap((r) => r.text.split('/'));
+	const hauteurs = lignes.map((ligne) => {
+		const text = ligne.replace(/\s+/g, '');
+		if (text === '') {
+			throw new LineError(`étape ${rang} : rangée vide (écris 0 pour une case sans pile)`);
+		}
+		const bad = [...text].find((ch) => !CUBES_CHARS.test(ch));
+		if (bad !== undefined) {
+			throw new LineError(
+				`caractère « ${bad} » inconnu : une hauteur de 0 à ${limits.hauteur} par pile`
+			);
+		}
+		return [...text].map((ch) => (ch === '.' ? 0 : Number(ch)));
+	});
+	const lengths = hauteurs.map((row) => row.length);
+	const unequal = lengths.findIndex((n) => n !== lengths[0]);
+	if (unequal > 0) {
+		throw new LineError(
+			`étape ${rang} : rangées inégales (${lengths[0]} piles rangée 1, ${lengths[unequal]} rangée ${unequal + 1}) ; complète avec des 0`
+		);
+	}
+	if (hauteurs.some((row) => row.some((h) => h > limits.hauteur))) {
+		throw new LineError(`étape ${rang} : ${limits.hauteur} cubes de haut au plus par pile`);
+	}
+	if (lengths[0] > limits.colonnes) {
+		throw new LineError(`étape ${rang} trop large : ${limits.colonnes} piles de large au plus`);
+	}
+	if (hauteurs.length > limits.rangees) {
+		throw new LineError(`étape ${rang} trop profonde : ${limits.rangees} rangées au plus`);
+	}
+	return {
+		rows: hauteurs.length,
+		cols: lengths[0],
+		cases: hauteurs.map((row) => row.map((h) => h > 0)),
+		hauteurs
+	};
+}
+
 /**
  * Taille d'une étape masquée hors bornes : la grille de l'élève en dépend (une taille énorme
- * figerait le navigateur). Jetons : en cases ; allumettes : en points (carrés + 1).
+ * figerait le navigateur). Jetons : en cases ; allumettes : en points (carrés + 1) ; cubes : en piles.
  */
 function maskedSizeError(size: { rows: number; cols: number }, kind: MotifPieces): string | null {
 	const ecrit = `etape: ? ${size.rows}x${size.cols}`;
 	if (size.rows < 1 || size.cols < 1) return `${ecrit} : au moins 1 rangée et 1 colonne`;
 	const limits = MOTIF_LIMITS[kind];
-	const extra = kind === 'jetons' ? 0 : 1;
+	const extra = kind === 'allumettes' ? 1 : 0;
 	const rows = limits.rangees + extra;
 	const cols = limits.colonnes + extra;
 	if (size.rows <= rows && size.cols <= cols) return null;
-	return `${ecrit} : ${rows} rangées et ${cols} colonnes${kind === 'jetons' ? '' : ' de points'} au plus`;
+	return `${ecrit} : ${rows} rangées et ${cols} colonnes${kind === 'allumettes' ? ' de points' : ''} au plus`;
 }
 
 const NOMS_VIDES: Record<MotifPieces, string> = {
 	jetons: 'un jeton (o)',
-	allumettes: 'une allumette (- ou |)'
+	allumettes: 'une allumette (- ou |)',
+	cubes: 'un cube (une hauteur de 1 à 6)'
+};
+
+const LECTEURS: Record<MotifPieces, (rows: EtapeLue['rows'], rang: number) => MotifGrille> = {
+	jetons: lireJetons,
+	allumettes: lireAllumettes,
+	cubes: lireCubes
 };
 
 /**
@@ -370,7 +419,7 @@ export function parseMotifContent(source: string): MotifNode {
 	});
 
 	if (!seen.has('pieces')) {
-		fail(1, 'il manque la ligne pieces: (jetons ou allumettes)');
+		fail(1, 'il manque la ligne pieces: (jetons, allumettes ou cubes)');
 	}
 	if (etapes.length < MOTIF_LIMITS.etapesMin) {
 		fail(
@@ -408,7 +457,7 @@ export function parseMotifContent(source: string): MotifNode {
 			return null;
 		}
 		try {
-			const grille = kind === 'jetons' ? lireJetons(rows, rang) : lireAllumettes(rows, rang);
+			const grille = LECTEURS[kind](rows, rang);
 			if (!grille.cases.some((row) => row.some(Boolean))) {
 				throw new LineError(`étape ${rang} vide : dessine au moins ${NOMS_VIDES[kind]}`);
 			}
