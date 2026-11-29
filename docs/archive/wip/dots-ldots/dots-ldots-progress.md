@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3411 (mergée, migration PAS encore jouée en prod)._
+_Mis à jour le 2026-11-29 : chantier clos, journal versé._
 
-- **État** : #3411 mergée (20 modèles, 34 `\dots` → 16 `\cdots` + 18 `\ldots`) ; migration `20261129175715_questions_dots_ldots_contenu.sql` prête, 4 conditions réunies (accès : personne ; preuve rouge faite ; `security-auditor` sans finding ; additive avec rollback).
-- **Prochaine action** : `db:migrate` dès que `migration list --linked` ne montre plus QUE `20261129175715` (ou que David accepte de tout pousser) → vérifier en prod 0 `\dots` dans `question_templates` → verser le journal (`docs/archive/wip/dots-ldots/`).
-- **En attente de David** : au merge, 5 migrations d'autres chantiers aussi en attente (`idees-6e-espace` 180111, `idees-6e-mediatrices` 180441, 2-497 181251, `idees-6e-donnees` 181411 + 181420) : `db:migrate` les pousserait toutes → pas joué.
-- **Pièges en cours** : `db:migrate` pousse TOUTES les migrations en attente ; la garde refuse si un des 20 modèles a changé en prod entre-temps (régénérer depuis un nouvel export).
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : clos. #3411 mergée ; migration `20261129175715` jouée en prod (poussée par le `db:migrate` d'`idees-6e-espace`) ; prod relue : 0 modèle avec `\dots`.
+- **Versé** : règle `\ldots` / `\cdots` dans `docs/systeme/questions.md` § 4.
+- **Reste possible** (non demandé) : une garde qui refuse `\dots` à l'écriture d'un modèle.
 
 ---
 
@@ -38,3 +36,4 @@ rendu en commande brute ; corrigé là-bas en `\ldots`. 64 autres `\dots` dans `
   `\ldots` sans erreur dans chaque contexte du lot (somme, chaîne d'inégalités, ensemble, `x=`).
   L'aperçu de `/dev/modeles` n'affiche pas les étapes `steps` après une réponse fausse (2ffa6d80).
 - #3411 mergée. `db:migrate` NON joué : 5 migrations d'autres chantiers en attente au même moment.
+- 2026-11-29 : migration trouvée jouée en prod (`migration list --linked` sans écart) ; requête de lecture : 0 `\dots` dans `question_templates`. Journal versé.
