@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, lot écrit, PR des fichiers à ouvrir._
+_Mis à jour le 2026-11-29, après #3386._
 
-- **État** : phase 0 validée telle quelle (« je valide », page à cocher vide) ; lot écrit et vert : 4 modèles
-  neufs (17 variations, 71 specs) dans `scripts/questions/idees-6e-symetrie-neufs/`, 2 variations ajoutées à
-  59694d66 (réservé dans le tableau) dans `scripts/questions/idees-6e-symetrie-publies/` ; joués en base locale et
-  vus à l'écran (`/dev/modeles`) ; O1 à O3 ajoutés à `outils-manquants.md` (n° 1, 30, 94) ·
-  **Prochaine action** : PR des fichiers (revue : aucune, contenu), merge ; puis **David** lance
-  `create-questions --dir scripts/questions/idees-6e-symetrie-neufs --publier` (brouillons), je commite les ids,
-  puis PR des migrations de rangement (neufs → « Géométrie > Symétrie axiale », 6-180) et de contenu (59694d66) ·
-  **En attente de David** : rien avant le merge · **Pièges en cours** : équerre dans une spec =
-  `droite(A ; A + (−uy ; ux))` (perpendicularThrough), pas `droite(A ; H)` ; réponses d'un associer = positions
-  affichées, relevées sur l'instance de la spec · **Worktree / branche** : `../ubumaths-wt-idees-6e-symetrie`,
-  `feat/idees-6e-symetrie`.
+- **État** : lot mergé (#3386) : 4 modèles neufs dans `scripts/questions/idees-6e-symetrie-neufs/`, 2 variations
+  ajoutées à 59694d66 dans `scripts/questions/idees-6e-symetrie-publies/` ; rien en base de prod ; worktree retiré ·
+  **Prochaine action** : quand David a lancé `create-questions --publier` sur les neufs, nouveau worktree
+  `../ubumaths-wt-idees-6e-symetrie-migrations` sur `origin/main`, commiter les ids écrits en tête des fichiers, puis
+  PR des migrations générées : rangement (`migration-rangement.ts`, neufs → « Géométrie > Symétrie axiale »,
+  6-180) et contenu (`migration-contenu.ts`, 59694d66) ; `security-auditor` ; `db:migrate` selon les 4 conditions ;
+  relecture dans `/dev/modeles` ; publication · **En attente de David** :
+  `! pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-6e-symetrie-neufs --publier` (depuis le
+  dépôt principal) · **Pièges en cours** : équerre dans une spec = `droite(A ; A + (−uy ; ux))`
+  (perpendicularThrough), pas `droite(A ; H)` ; réponses d'un associer = positions affichées, relevées sur
+  l'instance de la spec · **Worktree / branche** : aucun (à créer pour la PR des migrations).
 
 ## Phase 0 (2026-11-29)
 
@@ -115,3 +115,4 @@ Niveaux dans le nœud (relevés en prod) : 6e déjà aux niveaux 1, 1, 3 → N1 
   (verrou « deploy »), faite après ; relevé et fiches de phase 0 écrits ; page à cocher publiée.
 - 2026-11-29 : phase 0 validée ; 59694d66 réservé ; lot écrit, specs vertes, vu à l'écran en base locale ;
   outils O1 à O3 versés dans `outils-manquants.md`.
+- 2026-11-29 : #3386 mergée (fichiers du lot) ; en attente du `create-questions --publier` de David.
