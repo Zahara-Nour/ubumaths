@@ -36,7 +36,12 @@ const FORMS: [SolideSpec['form'], number[]][] = [
 	['prisme-triangle-rectangle', [3, 4, 6]],
 	['pyramide-carree', [4, 6]],
 	['pyramide-rectangle', [4, 2, 3]],
-	['pyramide-triangle', [4, 3]]
+	['pyramide-triangle', [4, 3]],
+	// Bases de 5 à 8 côtés, prismes debout et couchés (outil n° 100)
+	['prisme-hexagone', [2, 5]],
+	['prisme-octogone-couche', [1.5, 4]],
+	['pyramide-pentagone', [3, 4]],
+	['prisme-triangle-debout', [4, 3, 5]]
 ];
 
 /** Les butées : tirer jusqu'au bout vers le dessus (+) ou le dessous (−), tous les 15° de tour */
@@ -75,7 +80,7 @@ const area = (polygon: EspacePoint[]) =>
 	) / 2;
 
 describe('moteur de vue — un trait posé sur une arête a l’état de cette arête', () => {
-	it('aux butées de la vue de dessus et de dessous, sur 7 polyèdres', () => {
+	it('aux butées de la vue de dessus et de dessous, sur 11 polyèdres', () => {
 		let compared = 0;
 		for (const [form, dims] of FORMS) {
 			const vertices = polyhedronVertices(form, dims);

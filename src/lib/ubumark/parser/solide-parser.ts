@@ -78,6 +78,7 @@ import {
 	SOLIDE_MAX_SEGMENTS,
 	SOLIDE_MAX_TERMS,
 	SOLIDE_MAX_VECTORS,
+	SOLIDE_POLYGON_SIDES,
 	SOLIDE_UNITS,
 	type SolideDroite,
 	type SolideForm,
@@ -190,8 +191,11 @@ const RIGHT_ANGLE_COS = 1e-9;
 const SAME_LINE = 1e-9;
 
 const FIRST_WORDS = ['cube', 'pave', 'prisme', 'pyramide', 'cylindre', 'cone', 'boule'];
-const PRISM_BASES = ['triangle', 'triangle-rectangle'];
-const PYRAMID_BASES = ['carree', 'rectangle', 'triangle'];
+const PRISM_BASES = ['triangle', 'triangle-rectangle', ...Object.keys(SOLIDE_POLYGON_SIDES)];
+const PYRAMID_BASES = ['carree', 'rectangle', 'triangle', ...Object.keys(SOLIDE_POLYGON_SIDES)];
+
+/** `pose:` d'un prisme (outil n° 100) */
+const POSES = ['debout', 'couche'] as const;
 
 /** Ce que mesure chaque dimension, pour les messages */
 const DIMENSION_HINTS: Record<SolideForm, string> = {
@@ -202,6 +206,20 @@ const DIMENSION_HINTS: Record<SolideForm, string> = {
 	'pyramide-carree': 'côté hauteur',
 	'pyramide-rectangle': 'longueur largeur hauteur',
 	'pyramide-triangle': 'côté hauteur',
+	'prisme-triangle-debout': 'base hauteur longueur',
+	'prisme-triangle-rectangle-debout': 'côté côté longueur',
+	'prisme-pentagone': 'côté longueur',
+	'prisme-hexagone': 'côté longueur',
+	'prisme-heptagone': 'côté longueur',
+	'prisme-octogone': 'côté longueur',
+	'prisme-pentagone-couche': 'côté longueur',
+	'prisme-hexagone-couche': 'côté longueur',
+	'prisme-heptagone-couche': 'côté longueur',
+	'prisme-octogone-couche': 'côté longueur',
+	'pyramide-pentagone': 'côté hauteur',
+	'pyramide-hexagone': 'côté hauteur',
+	'pyramide-heptagone': 'côté hauteur',
+	'pyramide-octogone': 'côté hauteur',
 	cylindre: 'rayon hauteur',
 	cone: 'rayon hauteur',
 	boule: 'rayon'
@@ -282,6 +300,21 @@ export function readForm(value: string): { form: SolideForm; dims: number[] } | 
 		return `dimensions trop différentes (plus de ${SOLIDE_MAX_RATIO} fois plus grandes les unes que les autres)`;
 	}
 	return { form, dims };
+}
+
+/**
+ * La forme posée par `pose:` (prisme seulement) : le prisme triangulaire est
+ * couché par défaut, celui à base de 5 à 8 côtés debout ; une phrase d'erreur sinon
+ */
+function posedForm(form: SolideForm, value: string): { form: SolideForm } | string {
+	if (!form.startsWith('prisme')) return 'pose : seulement pour un prisme';
+	const pose = plain(value);
+	if (!(POSES as readonly string[]).includes(pose)) {
+		return `pose « ${value} » : debout ou couche`;
+	}
+	const triangle = form === 'prisme-triangle' || form === 'prisme-triangle-rectangle';
+	if (triangle) return { form: pose === 'debout' ? (`${form}-debout` as SolideForm) : form };
+	return { form: pose === 'couche' ? (`${form}-couche` as SolideForm) : form };
 }
 
 /** Les noms de `sommets:` ; une phrase d'erreur sinon */
@@ -1350,10 +1383,17 @@ export function parseSolideContent(source: string): {
 		fail(1, 'il manque la forme (ex. forme: pave 4 2 3)');
 		return { spec: null, errors };
 	}
-	const shape = readForm(formEntry.value);
-	if (typeof shape === 'string') {
-		fail(formEntry.line, shape);
+	const formRead = readForm(formEntry.value);
+	if (typeof formRead === 'string') {
+		fail(formEntry.line, formRead);
 		return { spec: null, errors };
+	}
+	let shape = formRead;
+	const poseEntry = seen.get('pose');
+	if (poseEntry !== undefined) {
+		const posed = posedForm(shape.form, poseEntry.value);
+		if (typeof posed === 'string') fail(poseEntry.line, posed);
+		else shape = { ...shape, form: posed.form };
 	}
 	const topology = solideTopology(shape.form);
 

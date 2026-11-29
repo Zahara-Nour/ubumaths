@@ -38,7 +38,13 @@
  * @module ubumark/utils/espace-solides
  */
 
-import type { SolideForm, SolidePoint, SolideSpec } from '../types/espace';
+import {
+	SOLIDE_POLYGON_SIDES,
+	type SolideForm,
+	type SolidePoint,
+	type SolidePolygon,
+	type SolideSpec
+} from '../types/espace';
 import { ESPACE_STROKE, type EspacePoint } from './espace-scene';
 import {
 	VUE_DE_DEPART,
@@ -384,6 +390,53 @@ const TRIANGLE_PYRAMID_TOPOLOGY = {
 // TOPOLOGIE
 // ============================================================================
 
+/**
+ * Nombre de côtés de la base d'un prisme ou d'une pyramide à base de 5 à 8
+ * côtés (outil n° 100) ; null pour les autres formes
+ */
+export function polygonSides(form: SolideForm): number | null {
+	const base = form.split('-')[1] ?? '';
+	return Object.hasOwn(SOLIDE_POLYGON_SIDES, base)
+		? SOLIDE_POLYGON_SIDES[base as SolidePolygon]
+		: null;
+}
+
+/** Nombre de côtés d'une forme qui en a forcément (5 à 8) : une forme oubliée lève une erreur */
+function sidesOf(form: SolideForm): number {
+	const sides = polygonSides(form);
+	if (sides === null) throw new Error(`${form} : pas une base de 5 à 8 côtés`);
+	return sides;
+}
+
+/**
+ * Prisme à n côtés : une base (0 … n−1), puis l'autre (n … 2n−1) dans le même
+ * sens ; la face latérale [0 1] est celle de devant (debout) ou du dessous
+ * (couché, posé dessus)
+ */
+function prismTopology(n: number, lying: boolean) {
+	const ring = [...Array(n).keys()];
+	const sides = ring.map((i) => [i, (i + 1) % n, n + ((i + 1) % n), n + i]);
+	const first = ring;
+	const second = ring.map((i) => n + i);
+	return {
+		vertexCount: 2 * n,
+		faces: [first, second, ...sides],
+		places: lying
+			? { devant: first, derriere: second, dessous: sides[0] }
+			: { dessous: first, dessus: second, devant: sides[0] }
+	};
+}
+
+/** Pyramide à n côtés : le sommet (0), puis la base (1 … n) */
+function pyramidTopology(n: number) {
+	const base = [...Array(n).keys()].map((i) => i + 1);
+	return {
+		vertexCount: n + 1,
+		faces: [base, ...base.map((v, i) => [0, v, base[(i + 1) % n]])],
+		places: { dessous: base }
+	};
+}
+
 /** Les arêtes d'une liste de faces (chaque paire une fois, la plus petite d'abord) */
 function edgesOf(faces: number[][]): [number, number][] {
 	const edges: [number, number][] = [];
@@ -419,6 +472,32 @@ export function solideTopology(form: SolideForm): SolideTopology {
 		case 'prisme-triangle':
 		case 'prisme-triangle-rectangle':
 			return polyhedron(PRISM_TOPOLOGY, 'un prisme', 'du prisme');
+		case 'prisme-triangle-debout': {
+			// B devant, AC au fond : aucune face n'est « devant » (la face ABED est de biais)
+			const shape = prismTopology(3, false);
+			const { dessous, dessus } = shape.places;
+			return polyhedron({ ...shape, places: { dessous, dessus } }, 'un prisme', 'du prisme');
+		}
+		case 'prisme-triangle-rectangle-debout':
+			return polyhedron(prismTopology(3, false), 'un prisme', 'du prisme');
+		case 'prisme-pentagone':
+		case 'prisme-hexagone':
+		case 'prisme-heptagone':
+		case 'prisme-octogone':
+		case 'prisme-pentagone-couche':
+		case 'prisme-hexagone-couche':
+		case 'prisme-heptagone-couche':
+		case 'prisme-octogone-couche':
+			return polyhedron(
+				prismTopology(sidesOf(form), form.endsWith('-couche')),
+				'un prisme',
+				'du prisme'
+			);
+		case 'pyramide-pentagone':
+		case 'pyramide-hexagone':
+		case 'pyramide-heptagone':
+		case 'pyramide-octogone':
+			return polyhedron(pyramidTopology(sidesOf(form)), 'une pyramide', 'de la pyramide');
 		case 'pyramide-carree':
 		case 'pyramide-rectangle':
 			return polyhedron(SQUARE_PYRAMID_TOPOLOGY, 'une pyramide', 'de la pyramide');
@@ -441,6 +520,20 @@ export function solideTopology(form: SolideForm): SolideTopology {
 export const solideTilt = (form: SolideForm): VueTilt =>
 	solideTopology(form).curved ? SOLIDE_ROUND_TILT : VUE_TILT;
 
+/**
+ * Polygone régulier de n côtés de longueur `side`, dans le sens direct, le
+ * premier côté de (0 ; 0) à (side ; 0)
+ */
+function regularPolygon(n: number, side: number): { u: number; v: number }[] {
+	const corners = [{ u: 0, v: 0 }];
+	for (let k = 0; k < n - 1; k++) {
+		const last = corners[k];
+		const angle = (2 * Math.PI * k) / n;
+		corners.push({ u: last.u + side * Math.cos(angle), v: last.v + side * Math.sin(angle) });
+	}
+	return corners;
+}
+
 /** Sommets 3D d'un polyèdre : x vers la droite, y vers le haut, z vers le fond */
 export function polyhedronVertices(form: SolideForm, dims: number[]): Point3[] {
 	const p = (x: number, y: number, z: number): Point3 => ({ x, y, z });
@@ -458,6 +551,26 @@ export function polyhedronVertices(form: SolideForm, dims: number[]): Point3[] {
 		...front,
 		...front.map((v) => p(v.x, v.y, length))
 	];
+	/** Base posée au sol (u vers la droite, v vers le fond), l'axe vertical */
+	const standing = (base: { u: number; v: number }[], length: number) => [
+		...base.map((q) => p(q.u, 0, q.v)),
+		...base.map((q) => p(q.u, length, q.v))
+	];
+	const sides = polygonSides(form);
+	if (sides !== null) {
+		const base = regularPolygon(sides, dims[0]);
+		if (form.startsWith('pyramide')) {
+			const cu = base.reduce((t, q) => t + q.u, 0) / sides;
+			const cv = base.reduce((t, q) => t + q.v, 0) / sides;
+			return [p(cu, dims[1], cv), ...base.map((q) => p(q.u, 0, q.v))];
+		}
+		return form.endsWith('-couche')
+			? prism(
+					base.map((q) => p(q.u, q.v, 0)),
+					dims[1]
+				)
+			: standing(base, dims[1]);
+	}
 	switch (form) {
 		case 'cube':
 			return box(dims[0], dims[0], dims[0]);
@@ -467,6 +580,26 @@ export function polyhedronVertices(form: SolideForm, dims: number[]): Point3[] {
 			return prism([p(0, 0, 0), p(dims[0], 0, 0), p(dims[0] / 2, dims[1], 0)], dims[2]);
 		case 'prisme-triangle-rectangle':
 			return prism([p(0, 0, 0), p(dims[0], 0, 0), p(0, dims[1], 0)], dims[2]);
+		case 'prisme-triangle-debout':
+			// Comme la pyramide triangulaire : un sommet devant (B), le côté de base au fond
+			// (AC) ; le côté de base devant, le sommet du fond tombait sur l'arête de droite
+			return standing(
+				[
+					{ u: 0, v: dims[1] },
+					{ u: dims[0] / 2, v: 0 },
+					{ u: dims[0], v: dims[1] }
+				],
+				dims[2]
+			);
+		case 'prisme-triangle-rectangle-debout':
+			return standing(
+				[
+					{ u: 0, v: 0 },
+					{ u: dims[0], v: 0 },
+					{ u: 0, v: dims[1] }
+				],
+				dims[2]
+			);
 		case 'pyramide-carree':
 		case 'pyramide-rectangle': {
 			const [l, d, h] = form === 'pyramide-carree' ? [dims[0], dims[0], dims[1]] : dims;
@@ -762,6 +895,42 @@ function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): Turn
 				cotes.push({ at: middle(v[2], v[3]), value: d1, side: 'bas-droite' });
 				pyramidHeight(d2);
 				break;
+			case 'prisme-triangle-debout':
+				// Sur la base du haut, vue en entier : celle du bas est à moitié cachée
+				cotes.push({ at: middle(v[3], v[5]), value: d0, side: 'dessus' });
+				// Hauteur du triangle en tirets ; sa cote renvoyée hors du solide : la base, vue
+				// en fuyante, est trop plate pour l'écrire dedans
+				lines.push(segment(v[4], middle(v[3], v[5]), true));
+				cotes.push({ at: middle(v[4], middle(v[3], v[5])), value: d1, side: 'renvoi' });
+				cotes.push({ at: middle(v[0], v[3]), value: d2, side: 'gauche' });
+				break;
+			case 'prisme-triangle-rectangle-debout':
+				cotes.push({ at: middle(v[0], v[1]), value: d0, side: 'dessous' });
+				// Sur la base du haut : au sol, l'arête [AC] est cachée et le texte tombait sur C
+				cotes.push({ at: middle(v[3], v[5]), value: d1, side: 'haut-gauche' });
+				cotes.push({ at: middle(v[1], v[4]), value: d2, side: 'droite' });
+				break;
+			case 'pyramide-pentagone':
+			case 'pyramide-hexagone':
+			case 'pyramide-heptagone':
+			case 'pyramide-octogone':
+				cotes.push({ at: middle(v[1], v[2]), value: d0, side: 'dessous' });
+				pyramidHeight(d1);
+				break;
+			default: {
+				// Prisme à base de 5 à 8 côtés : le côté de devant (debout) ou du dessous (couché)
+				const n = polygonSides(spec.form);
+				if (n === null) break;
+				cotes.push({ at: middle(v[0], v[1]), value: d0, side: 'dessous' });
+				if (spec.form.endsWith('-couche')) {
+					cotes.push({ at: middle(v[1], v[n + 1]), value: d1, side: 'bas-droite' });
+				} else {
+					// Contre l'arête verticale la plus à gauche du dessin : contre une autre, celle-ci
+					// passerait dans le texte
+					const left = [...Array(n).keys()].reduce((k, i) => (v[i].x < v[k].x ? i : k), 0);
+					cotes.push({ at: middle(v[left], v[n + left]), value: d1, side: 'gauche' });
+				}
+			}
 		}
 	}
 	const { section, sectionLabels } = boxSection(spec, topology, points3, lines, cotes, project);
