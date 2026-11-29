@@ -1,0 +1,318 @@
+{
+	"id": "08a3f943-6c02-448b-b157-32b19c568e76",
+	"title": "Réduire un produit",
+	"description": "Coefficients positifs",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "a|b|c|x|y|z"
+			},
+			{
+				"name": "q",
+				"expression": "2..9"
+			},
+			{
+				"name": "r",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "p*q*r"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{p}} \\times {{q}} \\times {{r}}               &= {{p}} \\times {{eval:q*r}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "q*p*r"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{q}} \\times {{p}} \\times {{r}}               &= {{q}} \\times {{r}} \\times {{p}} \\\\               &= {{eval:r*q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "r*q*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{r}} \\times {{q}} \\times {{p}}               &= {{eval:r*q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "p*q*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{p}} \\times {{q}} \\times {{p}}               &= {{q}} \\times {{p}} \\times {{p}} \\\\               &= {{q}} \\times {{p}}^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression5}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "p*p*q"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{p}} \\times {{p}} \\times {{q}}               &= {{p}}^2 \\times {{q}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression6}}}}"
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "q*p*p"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{q}} \\times {{p}} \\times {{p}}               &= {{q}} \\times {{p}}^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 9z",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["z*3*3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée z*3*3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["z9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "z9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 9z",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3*z*3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée 3*z*3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9z"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 9z",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3*3*z"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée 3*3*z",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 3z^2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["z*3*z"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée z*3*z",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 3z^2",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["z*z*3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée z*z*3",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["3z^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "bonne réponse 3z^2",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["3*z*z"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "z|z",
+				"q": "3",
+				"r": "3"
+			},
+			"description": "expression recopiée 3*z*z",
+			"variationIndex": 5
+		}
+	]
+}

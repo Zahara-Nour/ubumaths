@@ -1,21 +1,19 @@
 ---
 title: Lot d'outils remarques-ecritures-exactes (n° 95)
 date: 2026-11-29
-status: outil 95 livré (#3416), migration des specs #3419 ouverte
+status: lot clos (#3416, #3419)
 ---
 
 # Lot `remarques-ecritures-exactes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3416 ; #3419 ouverte._
+_Mis à jour le 2026-11-29, après #3416 et #3419. Lot clos._
 
-- **État** : outil 95 livré (#3416) ; #3419 (migration de contenu : 37 specs de 19 modèles
-  publiés) ouverte, `pnpm pr:merger 3419` lancé · **Prochaine action** : après le merge de #3419,
-  ligne 95 au § 4 « Livré », lot `fait (#3416, #3419, 2026-11-29)`, journal archivé ·
-  **En attente de David** : pousser la migration de #3419 en prod avant le prochain `deploy:prod` ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-95-specs`,
-  `chore/outil-95-specs-publies`.
+- **État** : outil 95 livré (#3416) ; specs de 19 modèles publiés corrigées par la migration de
+  contenu #3419 (mergée) · **Prochaine action** : aucune, lot clos · **En attente de David** :
+  `pnpm db:migrate` de #3419 en prod avant le prochain `deploy:prod` (sinon 37 specs rouges en
+  prod) · **Pièges en cours** : aucun · **Worktree / branche** : retirés.
 
 ## Outil 95 — remarques de présentation fausses
 
@@ -74,7 +72,7 @@ irréductible), `form` la juge toujours.
 
 ## Historique
 
-- 2026-11-29 : #3419 ouverte (migration de contenu) : specs de la prod rejouées avant et après
+- 2026-11-29 : #3419 mergée (migration de contenu) : specs de la prod rejouées avant et après
   #3416, 37 specs de 19 modèles publiés changent de remarque (22 comptés sur la base locale),
   une seule de statut (`3n+4\times\frac{…}`, juste). Lot clos.
 
