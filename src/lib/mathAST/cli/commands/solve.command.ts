@@ -47,7 +47,6 @@ import {
 } from '../core/angle-radians';
 import { parameterIntervalRefusal, parameterSolveRefusal } from '../core/parameter-refusal';
 import { hasDecimalLiteral } from '../../tidy/decimal';
-// La virgule décimale lue comme dans l'Atelier (registre-reference, PR 2c, Q3)
 import { solveInequality } from '../../solve/inequality';
 import { formatInterval } from '../../domain/format';
 import { parse } from '../core/pipeline';
@@ -1217,7 +1216,7 @@ export class SolveCommand extends BaseCommand {
 	 * `.résoudre 0,8^n < 0,1 dans [0 ; 100]` : l'ensemble de l'inéquation (celui
 	 * de `solveInequalityRelation`) intersecté avec l'intervalle. Une borne en
 	 * ln reçoit sa valeur approchée, comme un seuil (#980) :
-	 * `S = ]\dfrac{\ln(0{,}1)}{\ln(0{,}8)} ; 100] \text{ avec } … \approx 10{,}32`.
+	 * `S = ]\dfrac{\ln(0.1)}{\ln(0.8)} ; 100] \text{ avec } … \approx 10.32`.
 	 */
 	private solveInequalityInInterval(
 		inequality: RelationNode,
