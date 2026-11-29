@@ -1,0 +1,245 @@
+{
+	"id": "7d605742-cf00-4282-b56c-c99aee16ad14",
+	"title": "Reconnaître des vecteurs directeurs d'une droite",
+	"description": "Parmi des vecteurs, lesquels dirigent (AB) ou une droite de vecteur directeur u (case choix à plusieurs réponses) (pièges : coordonnées du point B, coordonnées échangées, u + (1 ; 1))",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0;2;4"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{eval:(ay)+(dy)}})$.\n\nQuels vecteurs sont des vecteurs directeurs de la droite $(AB)$ ?\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{dx}}\\\\{{dy}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:(ax)+(dx)}}\\\\{{eval:(ay)+(dy)}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-(dx)}}\\\\{{eval:-(dy)}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{dy}}\\\\{{dx}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:2*(dx)}}\\\\{{eval:2*(dy)}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{dx}}\\\\{{eval:-(dy)}}\\end{pmatrix}$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "dx",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "dy",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["abs(dx) != abs(dy)", "(dx)*((ay)+(dy)) - (dy)*((ax)+(dx)) != 0"],
+			"correction": {
+				"steps": [
+					"Un **vecteur directeur** de la droite $d$ est un vecteur non nul dont la direction est celle de $d$ : tout vecteur non nul **colinéaire** à $\\overrightarrow{AB}$, si $A$ et $B$ sont deux points distincts de $d$.",
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{dx}}\\\\{{dy}}\\end{pmatrix}$ est un vecteur directeur, comme ses multiples non nuls : $\\overrightarrow{BA}=-\\overrightarrow{AB}\\begin{pmatrix}{{eval:-(dx)}}\\\\{{eval:-(dy)}}\\end{pmatrix}$ et $2\\overrightarrow{AB}\\begin{pmatrix}{{eval:2*(dx)}}\\\\{{eval:2*(dy)}}\\end{pmatrix}$.",
+					"Les autres ne sont pas colinéaires à $\\overrightarrow{AB}$ (déterminant non nul) ; $\\begin{pmatrix}{{eval:(ax)+(dx)}}\\\\{{eval:(ay)+(dy)}}\\end{pmatrix}$ donne les coordonnées du **point** $B$, pas une direction."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0;2"
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ a pour vecteur directeur $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$.\n\nQuels vecteurs sont aussi des vecteurs directeurs de $d$ ?\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:-(u1)}}\\\\{{eval:-(u2)}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{u2}}\\\\{{u1}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:3*(u1)}}\\\\{{eval:3*(u2)}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-(u2)}}\\\\{{u1}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:(u1)+1}}\\\\{{eval:(u2)+1}}\\end{pmatrix}$\n```",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["abs(u1) != abs(u2)", "u1 != u2 + 1", "u2 != u1 + 1"],
+			"correction": {
+				"steps": [
+					"Un **vecteur directeur** de la droite $d$ est un vecteur non nul dont la direction est celle de $d$ : tout vecteur non nul **colinéaire** à $\\overrightarrow{AB}$, si $A$ et $B$ sont deux points distincts de $d$.",
+					"$-\\vec{u}\\begin{pmatrix}{{eval:-(u1)}}\\\\{{eval:-(u2)}}\\end{pmatrix}$ et $3\\vec{u}\\begin{pmatrix}{{eval:3*(u1)}}\\\\{{eval:3*(u2)}}\\end{pmatrix}$ sont colinéaires à $\\vec{u}$ : ce sont des vecteurs directeurs de $d$.",
+					"Les autres ne le sont pas : échanger les coordonnées, ou ajouter $1$ à chacune, change la direction."
+				]
+			}
+		},
+		{
+			"statement": "Dans un repère du plan, on considère le point $A({{ax}}\\,;\\,{{ay}})$ et le vecteur $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\end{pmatrix}$.\n\nTrace la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$ : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{ax}} ; {{ay}})\ntracer: {{u2}}x + {{eval:-(u1)}}y + {{eval:(u1)*(ay)-(u2)*(ax)}} = 0\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes, et le point A.\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ay",
+					"expression": "-3..3"
+				},
+				{
+					"name": "u1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["abs(u1) != abs(u2)", "abs((ax)+(u1)) <= 6", "abs((ay)+(u2)) <= 6"],
+			"correction": {
+				"steps": [
+					"Un **vecteur directeur** donne la direction de la droite : en partant d'un point de $d$ et en suivant $\\vec{u}$, on arrive sur un autre point de $d$.",
+					"Depuis $A$, on avance de ${{eval:abs(u1)}}$ vers la {{if:u1>0|droite|gauche}} et on {{if:u2>0|monte|descend}} de ${{eval:abs(u2)}}$ : le point $\\textcolor{{{color:primary.0}}}{B({{eval:(ax)+(u1)}}\\,;\\,{{eval:(ay)+(u2)}})}$ est sur $d$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{u2}})/({{u1}})*(x-({{ax}}))+({{ay}})   bleu   nom=d\npoints: A({{ax}} ; {{ay}}), B({{eval:(ax)+(u1)}} ; {{eval:(ay)+(u2)}})\ntaille: moyenne\ndescription: Droite d passant par A et par B, obtenu depuis A en suivant le vecteur u.\n```"
+				]
+			},
+			"hint": "Un vecteur directeur $\\vec{u}\\begin{pmatrix}a\\\\b\\end{pmatrix}$ se lit comme un déplacement : $a$ horizontalement, puis $b$ verticalement. Pars de $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0;2;4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "3"
+			},
+			"description": "AB, BA, 2AB",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "3"
+			},
+			"description": "Avec le point B",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0;2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u1": "2",
+				"u2": "-3"
+			},
+			"description": "−u et 3u",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u1": "2",
+				"u2": "-3"
+			},
+			"description": "Avec (u2 ; u1)",
+			"variationIndex": 1
+		},
+		{
+			"description": "A(1 ; 2), u(3 ; −2) : A et A + u = (4 ; 0)",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "3",
+				"u2": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1;2/4;0"]
+		},
+		{
+			"description": "Deux autres points : A − u = (−2 ; 4) et A + u",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "3",
+				"u2": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2;4/4;0"]
+		},
+		{
+			"description": "Erreur : coordonnées de u échangées (A + (−2 ; 3))",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "3",
+				"u2": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;2/-1;5"]
+		},
+		{
+			"description": "Erreur : signe de u2 (A + (3 ; 2))",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "3",
+				"u2": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;2/4;4"]
+		},
+		{
+			"description": "Erreur : u pris pour un point, droite (A, (3 ; −2))",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "3",
+				"u2": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;2/3;-2"]
+		},
+		{
+			"description": "Un seul point posé",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "2",
+				"u1": "3",
+				"u2": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;2/"]
+		}
+	]
+}
