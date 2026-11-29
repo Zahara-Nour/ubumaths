@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, F10 et N3 tranchés (« je te suis »)._
+_Mis à jour le 2026-11-29, 8 modèles neufs publiés en brouillon en prod par David (ids : `e3a66f6a37`)._
 
-- **État** : lot prêt : 12 modèles publiés complétés (35 variations, `-publies/`) et 8 modèles neufs (26 variations, `-neufs/`, sans id) ; 20 fichiers verts (`question:specs`). d15b096f retiré du lot et sa réservation levée (`b7eece2e1b`).
-- **Prochaine action** : David lance, depuis ce worktree, `pnpm tsx scripts/create-questions.ts --dir scripts/questions/idees-2de-calcul-litteral-neufs --publier` (prod, brouillons) ; je commite les ids, j'écris les migrations de rangement (N1 à N4 2-262, N5 sans point, N6 et N8 2-279, N7 2-280) et de contenu (12 publiés), `security-auditor`, PR.
-- **En attente de David** : la commande `--publier` ci-dessus.
-- **Pièges en cours** : les scripts lisent `.env` (PROD) ; base locale : `set -a; . ./.env.local; set +a` ; relancer un script Python écrase le formatage (`pnpm format`) ; header de commit ≤ 100 caractères ; une forme `acceptable` d'un motif ne peut pas avoir de message propre (N3 : ½ point avec la phrase par défaut).
+- **État** : 8 brouillons en prod, vérifiés par MCP (grades 2, sans nœud ni point) ; 12 modèles publiés complétés dans `-publies/` (35 variations), pas encore migrés ; 20 fichiers verts (`question:specs`).
+- **Prochaine action** : ajouter le champ `rangement` aux 8 fichiers neufs (`{ "noeud": "<chemin>", "point": "<code>" }`, gabarit `scripts/questions/idees-6e-distances-neufs/`) : N1 à N4 → 2-262, N6 et N8 → 2-279, N7 → 2-280, N5 sans point (nœud seul, celui des équations) ; chemins des nœuds à relever en prod (`curriculum_points.node_id`, `classification_nodes`). Puis `pnpm tsx scripts/questions/migration-rangement.ts --dir scripts/questions/idees-2de-calcul-litteral-neufs` et `migration-contenu.ts --dir scripts/questions/idees-2de-calcul-litteral-publies`, garde des niveaux, `security-auditor`, PR, `db:migrate` (4 conditions).
+- **En attente de David** : rien.
+- **Pièges en cours** : les scripts lisent `.env` (PROD) ; base locale : `set -a; . ./.env.local; set +a` ; relancer un script Python écrase le formatage (`pnpm format`) ; header de commit ≤ 100 caractères ; N5 sans point : vérifier que `migration-rangement` accepte un `rangement` sans `point` ; dépôt principal : fichiers d'ids d'autres sessions modifiés, `git commit -- <mes fichiers>`.
 - **Worktree / branche** : `../ubumaths-wt-idees-2de-calcul-litteral`, `feat/idees-2de-calcul-litteral`.
 
 Page à cocher : https://claude.ai/artifact/M97aisPBnJirojqH6FPKsg (Oui / Non / Autrement + note, collection `verdicts`).
