@@ -35,7 +35,7 @@ import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
 import { transformAST, visitAST } from '#lib/mathAST/visitor.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { tidyTerms } from './tidy-terms';
-import { decimalCommaLatex, decimalCommaText } from './decimal-comma';
+import { decimalCommaLatex, decimalCommaText } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { isUnit } from '#lib/mathAST/guards.ts';
 import { format as formatUnit } from '#lib/mathAST/units/index.ts';

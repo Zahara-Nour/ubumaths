@@ -138,10 +138,11 @@ function flat(latex: string | undefined): string {
 describe('.résoudre : l’Atelier conclut sur la réponse du registre', () => {
 	it.each(LINES)('%s', (line) => {
 		const typed = `.résoudre ${line}`;
-		const registre = new WebReplEngine().execute(resolveCommand(typed));
+		// La ligne est tapée par un humain : le registre la reçoit par sa porte (ADR 0046)
+		const registre = new WebReplEngine().executeTyped(resolveCommand(typed));
 		const shown = runInput({ atelier: new Atelier(), engine: new WebReplEngine() }, typed);
 		const answered = registre.success && registre.answer !== undefined;
-		// L'Atelier répond : le registre aussi (PR 2c — virgule, degrés, décimaux lus)
+		// L'Atelier répond : le registre aussi (PR 2c — degrés, décimaux lus ; virgule : la porte)
 		if (shown.kind === 'commande') expect(answered, 'l’Atelier répond, le registre non').toBe(true);
 		if (shown.kind !== 'commande') {
 			expect(answered, 'le registre répond, l’Atelier refuse').toBe(false);

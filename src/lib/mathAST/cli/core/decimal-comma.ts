@@ -1,17 +1,21 @@
 /**
- * Atelier — la virgule décimale à l'affichage
+ * La traduction entre la langue de saisie (virgule décimale, « ; ») et la
+ * langue interne (point décimal, virgule séparatrice) — ADR 0046.
  *
- * Décision de David (2026-10-09) : la vue Calcul écrit les décimaux à la
- * française, `0,5` en texte et `0{,}5` en LaTeX — l'écriture que produit
- * MathLive et que `solve-latex.ts` emploie déjà pour les réponses en ln.
+ * Écrite une seule fois, ici. Deux usages :
  *
- * ⚠️ **Seul l'affichage est converti.** Le moteur continue d'écrire et de lire
- * `0.5` : l'arbre gardé (`ast`), l'écho de la saisie et le rejeu n'y passent
- * pas. Le point de passage est la sortie de `runInput` et de `runAction`.
+ * - la **porte du registre** (`door.ts`) : ce qui entre dans une commande et
+ *   ce qui en sort ;
+ * - les **objets propres à un outil**, qui ne passent pas par le registre
+ *   (définition, formule, tableau, figure de l'Atelier) : mêmes fonctions.
+ *
+ * Décision de David (2026-10-09) : un humain lit `0,5` en texte et `0{,}5` en
+ * LaTeX (l'écriture de MathLive). ⚠️ Seule l'écriture est convertie : l'arbre
+ * (`ast`) reste au point.
  *
  * Ne touche QUE `chiffre . chiffre` : ni `\cdot`, ni `...`, ni `.évaluer`.
  *
- * @module atelier/decimal-comma
+ * @module cli/core/decimal-comma
  */
 
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';

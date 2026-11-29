@@ -30,7 +30,11 @@ import {
 import type { MissingReference, ObjectKind } from './types';
 import { readListValue, readNumber } from '#lib/statistics/read-value.ts';
 import { hasObjectNameShape } from './names';
-import { argumentSemicolonsLatex, coupleOrSetRefusal, decimalCommaInput } from './decimal-comma';
+import {
+	argumentSemicolonsLatex,
+	coupleOrSetRefusal,
+	decimalCommaInput
+} from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { objectKindOf, partsOf, specOf } from './construction-spec';
 import { hasMeasureCall, measureShapeRefusal, withoutMeasureCalls } from './measures-read';
 import { perfSwitches } from './perf-switches';

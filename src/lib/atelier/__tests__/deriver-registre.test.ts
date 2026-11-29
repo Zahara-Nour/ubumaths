@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { CORPUS } from '#lib/mathAST/differentiation/__tests__/oracle/derivatives-corpus.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { deriveSteps } from '../derive-steps';
-import { decimalCommaLatex } from '../decimal-comma';
+import { decimalCommaLatex } from '#lib/mathAST/cli/core/decimal-comma.ts';
 
 const CASES = CORPUS.filter((c) => c.custom !== undefined && c.setup === undefined).map(
 	(c) => [c.id, c.custom ?? '', c.variable] as const

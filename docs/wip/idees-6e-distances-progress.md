@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3357._
+_Mis à jour le 2026-11-29, après #3358 et son `db:migrate`._
 
-- **État** : lot relu, corrigé (erreurs prévues de f521ccf8 indice 3 selon le nombre d'axes ; figures
-  des choix de N1 et N3 en `taille: petite`, noms lisibles sur iPhone) et essayé en base locale
-  (6 aperçus sans erreur, virgule de F2 vue). Fichiers du lot mergés sur `main` (#3357).
-- **Prochaine action** : David lance `create-questions --dir scripts/questions/idees-6e-distances-neufs --publier`
-  (brouillons N1 à N3), je commite les ids ; puis migrations de rangement et de contenu (`idees-rubrique` § 4).
-- **En attente de David** : `create-questions --publier` des neufs après le merge.
-- **Pièges en cours** : un dessin dans un choix est plafonné à 12rem de haut : `taille: grande` y
-  rapetisse les noms (illisibles) ; équilibre de F2 mesuré : « quelconque » 21 % au lieu de 25 % (F2 a),
-  29 % au lieu de 33 % (F2 b), gardé ; N3 au point 6-180 (rubrique 6G7) ; priorité des outils 85, 86 non tranchée.
-- **Worktree / branche** : aucun ; nouveau worktree sur `origin/main` pour la PR des ids et des migrations.
+- **État** : tout le lot est en prod. N1 à N3 en brouillon, rangés (CM2-088, CM2-088, 6-180) ;
+  +2 variations publiées sur f06e45e8 (indices 6, 7), 5f2c283f (3, 4), f521ccf8 (3, 4). Vérifié par MCP.
+- **Prochaine action** : lire les verdicts de David en base (`question_template_reviews`, `reviewed_at`
+  après le 2026-11-29 10:55), corriger, puis `publier-lot.ts --dir scripts/questions/idees-6e-distances-neufs`
+  en simulation ; David le lance avec `--publier`.
+- **En attente de David** : relecture dans `/dev/modeles` (`?point=CM2-088`, `?point=6-180` ; publiés :
+  `?titre=Construire un triangle`, `?titre=Nommer une figure`, `?titre=Les axes de symétrie`, pas de
+  série possible : trois niveaux différents).
+- **Pièges en cours** : un dessin dans un choix est plafonné à 12rem de haut (`taille: petite` y garde les
+  noms lisibles) ; équilibre de F2 un peu en défaveur de « quelconque », gardé ; outils 85, 86 non tranchés.
+- **Worktree / branche** : aucun.
 
 Page à cocher : https://claude.ai/artifact/999uMVftBBwPc7oxQ1rSrS (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -60,3 +61,8 @@ Question d'accès : personne ne gagne d'accès (rangement de modèles, variation
   Essai en base locale : copies des trois publiés en brouillons homonymes « (essai local) » (un modèle
   publié n'est pas réécrit par le script), aperçus `pnpm voir` sans erreur. N1 en `taille: grande` :
   noms des sommets illisibles dans un choix → `taille: petite` pour N1 et N3.
+- 2026-11-29 : #3357 mergée. David publie les brouillons N1 à N3 en prod ; ids commités. Migrations
+  générées (rangement des neufs : CM2-088 ×2, 6-180 ; contenu des publiés : +2 variations chacun),
+  fixtures rejouées vertes en local.
+- 2026-11-29 : #3358 mergée, `db:migrate` (seules nos deux migrations en attente), vérifié en prod :
+  nœuds, points, statuts et nombres de variations attendus.
