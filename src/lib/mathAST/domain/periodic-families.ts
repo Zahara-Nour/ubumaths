@@ -128,6 +128,21 @@ export function mergePeriodicFamilies(
 }
 
 /**
+ * Aucun point commun, sans rien recopier sur une période commune : tout se lit
+ * `c + q·π` et aucune partie rationnelle `c` de `a` n'est celle d'un point de
+ * `b` (c + qπ = c' + q'π impose c = c', π irrationnel). Décidé AVANT le plafond
+ * des points : `1/2 + kπ/300` et `π/3 + 2kπ` sont disjoints, pas indécidables.
+ */
+function shiftsAllDiffer(a: PeriodicExclusion, b: PeriodicExclusion): boolean {
+	if (piPeriodParts(a.period) === null || piPeriodParts(b.period) === null) return false;
+	const partsA = [...a.basePoints, ...a.isolatedPoints].map(piAffineParts);
+	const partsB = [...b.basePoints, ...b.isolatedPoints].map(piAffineParts);
+	return partsA.every(
+		(x) => x !== null && partsB.every((y) => y !== null && subRational(x.c, y.c).n !== 0n)
+	);
+}
+
+/**
  * Les points communs aux deux familles : `'none'` quand il n'y en a aucun
  * (kπ et π/2 + kπ), la famille commune sinon (kπ et kπ/2 → kπ), `null` hors du
  * calcul exact ou quand le résultat n'est pas une seule famille.
@@ -137,6 +152,7 @@ export function commonPeriodicPoints(
 	b: PeriodicExclusion
 ): PeriodicExclusion | 'none' | null {
 	if (samePeriodicFamily(a, b)) return a;
+	if (shiftsAllDiffer(a, b)) return 'none';
 	const [pa, pb] = [toPoints(a), toPoints(b)];
 	if (pa === null || pb === null) return null;
 	const common = commonPoints(pa, pb, nodeKit);

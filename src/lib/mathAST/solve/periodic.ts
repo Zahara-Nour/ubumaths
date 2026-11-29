@@ -97,7 +97,8 @@ export function mergePeriodicFamilies(
 			approximate: true,
 			divisors: options.divisors ?? DEFAULT_DIVISORS,
 			maxDivisions: MAX_DIVISIONS,
-			maxCommonMultiple: MAX_COMMON_MULTIPLE
+			maxCommonMultiple: MAX_COMMON_MULTIPLE,
+			maxPoints: Number.POSITIVE_INFINITY
 		}
 	);
 	if (merged === null || merged.period === null || merged.bases.length === 0) return null;

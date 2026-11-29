@@ -68,4 +68,10 @@ export interface PeriodicOptions {
 	 * commune (par défaut : sans autre borne que celle des 512 points).
 	 */
 	readonly maxCommonMultiple?: number;
+	/**
+	 * Plus grand nombre de points recopiés sur la période commune (par défaut :
+	 * 512). Le solveur le lève (`Infinity`) : il n'a jamais eu que la borne du
+	 * multiple commun, et aucune de ses réponses ne doit changer (ADR 0047, étape 1).
+	 */
+	readonly maxPoints?: number;
 }

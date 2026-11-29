@@ -106,6 +106,8 @@ function locatePeriod(period: Period): LocatedPeriod {
 
 function locateSet<P>(set: PeriodicPoints<P>, kit: PointKit<P>): LocatedSet<P> {
 	const bases = set.bases.map((b) => locate(b, kit));
+	// Des bases sans période : les jeter en silence ferait disparaître des points
+	if (bases.length > 0 && set.period === null) throw new Undecidable();
 	const period = bases.length > 0 && set.period !== null ? locatePeriod(set.period) : null;
 	return {
 		bases: period === null ? [] : bases,
@@ -247,7 +249,7 @@ function layOut<P>(
 		total += copies * family.bases.length;
 		plan.push({ family, copies });
 	}
-	if (total > MAX_POINTS) return null;
+	if (total > (options.maxPoints ?? MAX_POINTS)) return null;
 
 	const points: Located<P>[] = [];
 	for (const { family, copies } of plan) {

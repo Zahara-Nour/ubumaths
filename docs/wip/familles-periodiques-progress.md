@@ -1,17 +1,17 @@
 ---
 title: Familles périodiques — une forme commune au domaine et au solveur
 date: 2026-11-29
-status: ADR 0047 accepté, preuves rouges écrites, étape 1 en cours
+status: PR 1 (brique + changement de forme) ouverte ; PR 2 domaine et PR 3 solveur à faire
 ---
 
 # Familles périodiques : une forme commune au domaine et au solveur
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après l'accord de David sur l'ADR 0047 et les preuves rouges._
+_Mis à jour le 2026-11-29, à l'ouverture de la PR 1._
 
-- **État** : phase 0 et ADR 0047 validés par David le 2026-11-29 (« je te suis » : forme changée sur place, trois PR). Preuves rouges écrites et vues rouges (L117 ×2, V138, V143, V144 dans `tests/ecarts/mathast.test.ts`). Aucun code du moteur encore.
-- **Prochaine action** : PR 1 = étape 1 du découpage de l'ADR 0047 : brique `src/lib/mathAST/periodic-points/` + `PeriodicExclusion` et `PeriodicSolutionFamily` à la nouvelle forme, **sans changement de réponse** (suite mathAST et registre identiques), par `mathast-expert` ; revue `code-reviewer` en Opus ; puis PR 2 (domaine : L117, V138) et PR 3 (solveur : V143, V144).
+- **État** : phase 0 et ADR 0047 validés par David le 2026-11-29. PR 1 ouverte : brique `src/lib/mathAST/periodic-points/`, `PeriodicExclusion` à `basePoints` + `isolatedPoints`, `PeriodicSolutionFamily.isolatedSolutions`, les deux `mergePeriodicFamilies` passent par la brique ; **aucune réponse ne change** (suites mathAST et Atelier vertes, mêmes 49 preuves rouges). Revue Opus sans bloquant. L117, V138, V143, V144 toujours rouges, comme prévu.
+- **Prochaine action** : PR 1 mergée → PR 2, le domaine (L117, V138) : `compute.ts`/`algebra.ts` fabriquent plusieurs bases et des points isolés ; puis PR 3, le solveur (V143, V144). Notes de l'étape 1 à lire avant, section « Notes pour les étapes 2 et 3 » en bas.
 - **En attente de David** : rien.
 - **Pièges en cours** : le domaine n'appelle pas le solveur (le solveur appelle déjà `computeDomain` : boucle) ; deux `mergePeriodicFamilies` (`solve/periodic.ts` en valeurs approchées, `domain/periodic-families.ts` en fractions exactes) ; écriture « du manuel » du solveur à ne pas casser (`displayFamilies`, 2kπ/3) ; sondes par `runInput` dans un test vitest (l'Atelier a besoin des runes), jamais `pnpm math` ; preuves par `ECARTS_PREUVES=1 pnpm exec vitest run --project ecarts …`.
 - **Worktree / branche** : `../ubumaths-wt-familles-periodiques` · `feat/familles-periodiques`.
@@ -89,3 +89,30 @@ pas encore au registre (à inscrire selon la réponse à la question 3).
 3. Les deux réponses fausses du solveur entrent dans le chantier ; inscrites au registre :
    V143 (`(x − 1) cos x = 0`), V144 (`sin 2x / sin x = 0`).
 4. `tan x + √x` reste refusé, hors chantier.
+
+## Notes pour les étapes 2 et 3 (rapports de l'agent et de la revue de la PR 1, 2026-11-29)
+
+**Étape 2 (domaine)**
+
+- Le domaine garde son ancienne écriture (base ramenée dans [0 ; p[, famille d'origine rendue telle
+  quelle) : la règle commune de l'ADR (base la plus proche de 0, `{−π/4 ; 0 ; π/4} + kπ`) reste à
+  brancher. La brique ne ramène vers 0 que les orbites réunies par une division de période, comme
+  le solveur ; une base recopiée garde l'écriture de l'appelant (3π/2 + 2kπ).
+- `excludePoints` sur un domaine périodique rend le domaine tel quel (cœur de V138) ; `union` avec
+  un intervalle, `difference`, `complement` (`algebra.ts`) et `sign/analyze.ts` (traite le domaine
+  comme ℝ) sont des approximations déjà là avec une famille.
+- `detect-mistakes.ts` ne verra pas un point isolé oublié par l'élève ;
+  `restrictPeriodicExclusion` empile les membres famille par famille sans les trier.
+- Lecteurs qui refusent plusieurs bases ou des points isolés par `singlePeriodicFamily` :
+  `reciprocal`, `variations/compute.ts` (`VariationError`), `limits/parametric`, `tidy/conditions`,
+  `pedagogical-domain/dispatch`.
+
+**Étape 3 (solveur)**
+
+- Personne ne lit `isolatedSolutions` : 15 fichiers lisent `periodicSolutions` et l'ignoreraient en
+  silence (`substitution.ts` : `finalSolutions = merged.baseSolutions`). À reprendre un par un.
+- La brique essaie l'exact avant l'approché, même avec `approximate: true` : un point isolé décimal
+  (résolution numérique) ne serait pas reconnu membre d'une famille en π, gardé en double.
+- `nodeKit.dividePeriod` écrit `2/2` pour une période sans π en mode approché (chemin pris par
+  personne aujourd'hui).
+- Une famille de solveur sans base ne compte plus dans la période commune (aucun appelant).
