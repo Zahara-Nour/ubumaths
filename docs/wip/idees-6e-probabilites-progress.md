@@ -7,8 +7,7 @@ _Mis à jour le 2026-11-29, après #3423 (fichiers du lot)._
 - **État** : brouillon F3 créé en prod par David (cc4bd4ba). Branche `feat/idees-6e-probabilites-rangement` :
   migrations de rangement (cc4bd4ba → équiprobabilité, 6-187) et de contenu (78dcb478 +2, 101cd4bd +1),
   générées sur la prod, tests verts et rouges sans elles.
-- **Prochaine action** : `security-auditor` sur les 2 migrations (lancé, verdict non lu : le relancer
-  après un `/clear`), pousser, ouvrir la PR ; mergée → `db:migrate --dry-run` (seules nos 2 migrations), `db:migrate`,
+- **Prochaine action** : PR mergée → `db:migrate --dry-run` (seules nos 2 migrations), `db:migrate`,
   vérifier en prod ; puis série de relecture des 2 publiés + `/dev/modeles?noeud=` pour F3.
 - **En attente de David** : la relecture dans `/dev/modeles`, après la migration.
 - **Pièges en cours** : spec d'un associer = position AFFICHÉE de l'étiquette ; `bad_form` d'un motif →
@@ -46,3 +45,5 @@ rangé).
 - 2026-11-29 : #3423 mergée (fichiers du lot seuls, CI verte). David crée le brouillon F3 en prod (cc4bd4ba,
   id écrit dans le worktree de rangement). Migrations de rangement et de contenu générées ; tests
   `migrations-rangement-tags` et `migrations-contenu-publie` verts, 8 échecs avec les deux migrations vidées.
+  `security-auditor` : aucun finding bloquant (non bloquant : un modèle absent passerait en silence →
+  vérifier en prod après `db:migrate`).
