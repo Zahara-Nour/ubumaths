@@ -606,10 +606,29 @@ porte `basePoints`, `period` et `isolatedPoints`, fabriqués en calcul exact par
 ℝ ∖ {3 ; π/2 + kπ}, `1/((x − 1) cos x)` rend ℝ ∖ {1 ; π/2 + kπ}, `1/(sin x cos 2x)` rend
 ℝ ∖ {−π/4 + kπ ; kπ ; π/4 + kπ}. Écriture : celle du solveur (points isolés d'abord, bases en
 ordre croissant, base la plus proche de 0 pour des familles réunies ; une famille d'origine garde
-son écriture). Refus gardés : famille à côté d'un intervalle (`tan x + √x`), périodes sans commune
+son écriture ; quand une valeur de la famille s'écrit sans π, c'est elle la base, et les bases de
+même décalage s'écrivent de part et d'autre d'elle : `tan(x + 1) + cot(x + 1)` rend
+ℝ ∖ {−1 + kπ/2}, `1/(sin(x + 3) cos(2x + 6))` rend ℝ ∖ {−3 − π/4 + kπ ; −3 + kπ ; π/4 − 3 + kπ},
+amendement de l'ADR 0047, `hasPiFreeSibling` de `periodic-points/exact.ts`). Refus gardés : famille à côté d'un intervalle (`tan x + √x`), périodes sans commune
 mesure, plus de 512 points, point qui ne se lit pas `c + qπ`. Les lecteurs d'une seule famille
 (`singlePeriodicFamily` : variations, réciproque, inéquations, intégrale bornée, étapes du
 domaine) refusent la nouvelle forme ; `.variations` le dit par `VARIATIONS_UNSUPPORTED`.
+
+**Solution isolée à côté d'une famille, famille privée de ses pôles** (V143, V144, 2026-11-29,
+ADR 0047). `PeriodicSolutionFamily` porte `isolatedSolutions`. Le produit nul (`productFamily`,
+`solve/solve.ts`), les sous-équations d'une décomposition (`familyOfSubResults`) et le retour d'un
+changement de variable (`mergedWithIsolated`, `solve/substitution.ts`) y rangent les solutions des
+branches sans famille, réunies à la famille par la brique : `(x − 1) cos x = 0` rend
+S = {1 ; π/2 + kπ}, `x sin x = 0` reste kπ (0 est un kπ). Réunion impossible : la famille seule,
+comme avant. Un quotient dont la famille du numérateur touche les pôles en est privé par la
+différence de la brique (`familyWithoutPoles`, `solve/rational.ts` ; `differencePeriodicFamily`,
+`solve/periodic.ts`) : `sin 2x / sin x = 0` rend π/2 + kπ, `sin 2x / cos x = 0` rend kπ. Différence
+impossible (`sin x / x` : kπ privé de 0 ne s'écrit pas) : `droppedPeriodicSolutions`, comme avant.
+L'affichage (`periodicMembers`, `cli/commands/solve-latex.ts`) écrit les solutions isolées d'abord,
+en ordre croissant, puis les familles ; `displayFamilies` reste prioritaire. Même règle d'écriture
+que le domaine : `sin(x + 2) = 0` rend −2 + kπ, `sin(x + 3) cos(2x + 6) = 0` rend
+{−3 − π/4 ; −3 ; π/4 − 3} + kπ (`aroundPiFreeBase`, `periodic-points/operations.ts`). Tests :
+`solve/__tests__/points-isoles-et-poles.test.ts`, `solve/__tests__/ecriture-base-sans-pi.test.ts`.
 `analyzeContinuity` (`analysis/continuity.ts`, `isolatedPointsBesidePeriodic`) garde son
 rattrapage des points exclus à côté d'une exclusion périodique. Tests :
 `domain/__tests__/familles-et-points-isoles.test.ts`, `analysis/__tests__/continuity.test.ts`.
@@ -732,7 +751,9 @@ cause :
    `cos x/tan x = 0` rendait « aucune solution » ET une famille) et qu'AUCUN membre n'annule un
    dénominateur, démontré en résolvant D = 0 (`familyAvoidsDenominators`) : pas de solution
    réelle (`x² + 1`, `2 + sin x`), solutions isolées hors famille, ou famille disjointe de périodes
-   commensurables (`sin²x` : kπ). Sinon la famille est rendue à part,
+   commensurables (`sin²x` : kπ). Sinon elle est d'abord privée des pôles par la brique
+   `periodic-points` (V144, 2026-11-29 : `sin 2x / sin x` → π/2 + kπ, cf. « Solution isolée à côté
+   d'une famille ») ; quand cette différence ne s'écrit pas, la famille est rendue à part,
    `droppedPeriodicSolutions` — jamais affichée comme ensemble de solutions — et le tableau de
    signes l'énumère membre à membre en ne gardant que ceux où l'expression est définie
    (`definedMemberFilter`, `sign/helpers/zeros.ts`) : `sin x/x` sur [0 ; 2π] a pour zéros π et
