@@ -64,6 +64,7 @@ import {
 	STAT_CHART_INDICATORS,
 	STAT_CHART_KINDS,
 	STAT_CHART_LABELS,
+	STAT_CHART_PIE_SHAPES,
 	STAT_CHART_LIMITS,
 	STAT_CHART_READINGS,
 	type StatChartBlockRange,
@@ -74,6 +75,7 @@ import {
 	type StatChartIssue,
 	type StatChartKind,
 	type StatChartLabels,
+	type StatChartPieShape,
 	type StatChartNode,
 	type StatChartReading,
 	type StatChartSpec,
@@ -115,6 +117,8 @@ interface Options {
 	showValues: boolean;
 	color: CourbeColor;
 	labels: StatChartLabels;
+	/** Circulaire : `forme:` (outil 88) */
+	pieShape: StatChartPieShape;
 	areaLegend: { value: number; unit: string | null } | null;
 	direction: StatChartDirection;
 	reading: StatChartReading;
@@ -237,6 +241,7 @@ const OPTION_KEYS = [
 	'valeurs',
 	'couleur',
 	'etiquettes',
+	'forme',
 	'legende',
 	'sens',
 	'lecture',
@@ -287,6 +292,7 @@ const OPTION_KINDS: Partial<Record<OptionKey, readonly StatChartKind[]>> = {
 	valeurs: ['barres', 'histogramme'],
 	couleur: ['barres', 'histogramme', 'frequences-cumulees'],
 	etiquettes: ['circulaire'],
+	forme: ['circulaire'],
 	legende: ['histogramme'],
 	sens: ['frequences-cumulees', 'effectifs'],
 	lecture: ['frequences-cumulees'],
@@ -783,6 +789,9 @@ function applyOption(kind: StatChartKind, key: OptionKey, value: string, options
 			return;
 		case 'etiquettes':
 			options.labels = oneOf(value, STAT_CHART_LABELS, 'étiquette');
+			return;
+		case 'forme':
+			options.pieShape = oneOf(value, STAT_CHART_PIE_SHAPES, 'forme');
 			return;
 		case 'sens':
 			options.direction = oneOf(value, STAT_CHART_DIRECTIONS, 'sens');
@@ -3451,6 +3460,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		showValues: false,
 		color: 'bleu',
 		labels: 'pourcentages',
+		pieShape: 'disque',
 		areaLegend: null,
 		direction: 'croissantes',
 		reading: 'aucune',
@@ -4131,7 +4141,8 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 					axis,
 					toPlace,
 					chooseScale,
-					...(solvedBars !== undefined && { solvedBars })
+					...(solvedBars !== undefined && { solvedBars }),
+					...(options.pieShape === 'demi-disque' && { pieShape: 'demi-disque' as const })
 				}
 			: null;
 

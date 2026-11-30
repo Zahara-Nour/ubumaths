@@ -81,6 +81,21 @@ describe('StatChart — barres', () => {
 });
 
 describe('StatChart — circulaire', () => {
+	// Outil 88 : diagramme semi-circulaire, le dessin s'arrête au diamètre
+	it('demi-disque : dessin moins haut que large, nommé « semi-circulaire »', async () => {
+		const node = parseStatChartContent('circulaire', `forme: demi-disque\n${PIE}`);
+		const screen = await render(StatChart, { target: mainElement(), props: { node } });
+		const svg = screen.container.querySelector('svg.stat-disque') as SVGSVGElement;
+		const [, , width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number);
+
+		expect(height).toBeLessThan(width * 0.7);
+		expect(svg.querySelector('title')?.textContent).toBe('Diagramme semi-circulaire');
+		expect(screen.container.querySelectorAll('.stat-secteur').length).toBe(3);
+		// Le rendu réel : le SVG affiché garde la proportion du dessin
+		const box = svg.getBoundingClientRect();
+		expect(box.height).toBeLessThan(box.width * 0.7);
+	});
+
 	it('autant de secteurs que la scène, une légende par catégorie', async () => {
 		const node = parseStatChartContent('circulaire', `${PIE}\nRien = 0`);
 		const scene = buildStatChartScene(node.spec!) as PieScene;

@@ -1058,6 +1058,14 @@ Danse = 7            ```                                     ```
 ```
 ````
 
+- ` ```circulaire ` en **demi-disque** (outil 88, 5-111, 5-113) : `forme: demi-disque` (défaut
+  `disque`, nœud : `spec.pieShape`, absent pour le disque) — diagramme semi-circulaire, diamètre en
+  bas, secteurs de gauche à droite par le haut (scène : de 270° à 450° depuis midi, `PieScene.half`),
+  chaque secteur fait sa part de 180° (`étiquettes: angles` → « Bus — 84° »). Repères extérieurs
+  gardés au-dessus du diamètre sans se chevaucher (`spreadHalfOutsideMarkers`) ; nom accessible
+  « Diagramme semi-circulaire » ; écran (`StatChart`, dessin coupé sous le diamètre) et PDF lisent la
+  même scène. `forme:` hors ` ```circulaire ` refusé —
+  `src/lib/ubumark/__tests__/stat-chart/demi-disque.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`
@@ -1637,8 +1645,9 @@ exiger: boucle
 
 `fonction:` (nom de fonction Python), `solution:` (doit définir la fonction, `def seuil(`) et `essais:`
 (1 à 20 appels séparés par `;`, chacun appelle la fonction) sont obligatoires ; `depart:` (ou
-`départ:`, éditeur vide sinon) et `exiger:` (`boucle`, `sans print`, séparées par `,` ou `;` :
-`PYTHON_EXIGENCES`) facultatifs ; `case: N` posé par le générateur. `depart:` et `solution:` en **bloc
+`départ:`, éditeur vide sinon), `exiger:` (`boucle`, `sans print`, séparées par `,` ou `;` :
+`PYTHON_EXIGENCES`) et `tolérance:` (ou `tolerance:`, nombre de ]0 ; 0,001], `1e-9`, virgule acceptée)
+facultatifs ; `case: N` posé par le générateur. `depart:` et `solution:` en **bloc
 littéral** : `|` puis les lignes en retrait, retrait commun retiré, lignes vides gardées (une valeur
 sur la même ligne vaut un programme d'une ligne). Les clés sont à la marge : une ligne en retrait
 appartient au bloc littéral au-dessus. `{{…}}` résolus au tirage comme partout (un décimal reste
@@ -1652,7 +1661,13 @@ donne à l'élève « Ton programme ne s'arrête pas » (piège d'auteur, à ess
 
 Pièges d'auteur : `{{…}}` est collé tel quel dans le code, sans calcul ni parenthèses (`{{q}} * u`
 avec `q = 0.5+1` donne `0.5+1 * u`) : tirer des nombres simples, ou écrire `({{q}}) * u`. Un
-`{{` littéral (f-string Python) serait pris pour une variable. Les essais sont coupés sur `;` (pas
+`{{` littéral (f-string Python) serait pris pour une variable. Sans `tolérance:`, les décimaux se comparent au
+dernier chiffre près : deux écritures justes d'un même calcul (`(x + a/x)/2` et `x - (x**2 - a)/(2*x)`,
+`y * (1 + h)` et `y + h*y`) ne rendent pas le même flottant, l'élève serait compté faux. Avec
+`tolérance: t`, deux nombres (et, dans une liste, chaque paire) sont égaux si leur écart est au plus
+`t`, ou au plus `t` fois le plus grand des deux (`eps_abs` = `eps_rel` = `t` du worker, chantier
+`questions-1spe-programmes`). Borne 0,001 (`MAX_TOLERANCE`) : la tolérance vaut pour tout
+le bloc, entiers compris, et relative (0,01 laisserait passer un seuil 151 pour 150). Les essais sont coupés sur `;` (pas
 de `;` dans une chaîne d'un essai), et seuls les arguments par position sont compris
 (`seuil(100)`, pas `seuil(A=100)`). Un départ laissé tel quel n'est pas une réponse (« Valider »
 reste grisé) : le départ ne doit pas être déjà juste.

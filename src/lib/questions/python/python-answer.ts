@@ -9,7 +9,7 @@
  * - Valeur de la case : `python1:` + JSON `{ code, verdict }` ; `verdict` vaut null tant que
  *   le programme n'a pas tourné (temps écoulé avant « Valider » : fausse).
  * - Réponse attendue (`expectedAnswer`) : `python-attendu1:` + JSON `{ fonction, solution,
- *   essais, exiger }`, la solution de l'auteur part au navigateur (Q2, entraînement seulement).
+ *   essais, exiger, tolerance? }`, la solution de l'auteur part au navigateur (Q2, entraînement seulement).
  *
  * Le verdict vient du navigateur : il n'est JAMAIS cru par une correction serveur (une case
  * Python n'entre pas dans une évaluation notée, et `gradeQuestion` la compte fausse).
@@ -18,7 +18,11 @@
  */
 
 import { z } from 'zod';
-import { PYTHON_EXIGENCES, type PythonExigence } from '#lib/ubumark/types/python-a-ecrire.ts';
+import {
+	MAX_TOLERANCE,
+	PYTHON_EXIGENCES,
+	type PythonExigence
+} from '#lib/ubumark/types/python-a-ecrire.ts';
 
 // ============================================================================
 // TYPES
@@ -43,6 +47,8 @@ export interface PythonExpected {
 	solution: string;
 	essais: string[];
 	exiger: PythonExigence[];
+	/** Écart toléré entre deux nombres, absolu ou relatif (`tolérance:`) ; absente : exact */
+	tolerance?: number;
 }
 
 // ============================================================================
@@ -72,7 +78,8 @@ const expectedSchema = z.object({
 	fonction: z.string().min(1).max(100),
 	solution: z.string().min(1).max(MAX_CODE_LENGTH),
 	essais: z.array(z.string().min(1).max(500)).min(1).max(50),
-	exiger: z.array(z.enum(PYTHON_EXIGENCES)).max(PYTHON_EXIGENCES.length)
+	exiger: z.array(z.enum(PYTHON_EXIGENCES)).max(PYTHON_EXIGENCES.length),
+	tolerance: z.number().positive().max(MAX_TOLERANCE).optional()
 });
 
 // ============================================================================

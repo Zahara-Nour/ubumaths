@@ -1587,8 +1587,8 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > lui-même (`derivativeNameOf` de `calcul.ts`), par le même module
 > (`mathAST/cli/core/derivative-name.ts` : `typedFunctionName`, `namesTheFunction`,
 > `namedDerivative`, qui préfixe aussi la réponse du champ `restriction`). Les étapes et la carte
-> `f′` ne changent pas. Tests : `deriver-nommee-registre.test.ts` ; écran :
-> `e2e/verifs/atelier-deriver-nommee.spec.ts`.
+> `f′` ne changent pas ; « Copier » rend la formule sans le nom (§ Copier une réponse). Tests :
+> `deriver-nommee-registre.test.ts` ; écran : `e2e/verifs/atelier-deriver-nommee.spec.ts`.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant
@@ -2259,8 +2259,10 @@ Chaque ligne qui a une réponse porte **« Copier »** (phase 0
 [atelier-copier-phase0.md](../archive/wip/atelier-copier-phase0.md), décisions de David du 2026-10-15) : la
 **réponse seule**, en **texte lisible** (`2√2`, `2x² + 5x − 3`, `S = ]−∞ ; −2[ ∪ ]2 ; +∞[`,
 `12,3 km`, `lim x→+∞ (1 + 1/x)ˣ = e`) ; la flèche ▾ propose **« Copier en LaTeX »**. La valeur
-approchée quand le bouton ≈ l'affiche (le « = » de tête tombe). Pas de bouton sur un refus ni sur
-une définition ; une ligne sans formule (`.stats`) copie son texte.
+approchée quand le bouton ≈ l'affiche (le « = » de tête tombe). Une dérivée nommée
+(`.dériver f` → `f′(x) = 2x`) copie la formule seule, `2x`, sans son nom ; sa condition
+(`, pour t > 0`) reste (`DERIVATIVE_HEADING`, demande de David du 2026-11-30). Pas de bouton sur un
+refus ni sur une définition ; une ligne sans formule (`.stats`) copie son texte.
 
 - Le texte vient du **LaTeX** de la ligne (`readableText`, `copy-text.ts`), jamais de `Entry.text`,
   souvent la sortie du terminal (`.résoudre` y met toute sa trace) ; la conversion de MathLive

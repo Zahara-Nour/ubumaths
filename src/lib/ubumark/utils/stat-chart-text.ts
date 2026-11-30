@@ -38,6 +38,8 @@ interface StatText {
 		'frequences-cumulees': string;
 		'tableau-croise': string;
 	};
+	/** Circulaire en `forme: demi-disque` (outil 88) */
+	halfPie: string;
 	/** Titres d'axe par défaut */
 	axis: { count: string; relative: string; cumulative: string };
 	/** Barre à construire (`placer:`), dans la description accessible : son effectif est tu */
@@ -176,6 +178,7 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			'frequences-cumulees': 'Polygone des fréquences cumulées',
 			'tableau-croise': 'Tableau croisé'
 		},
+		halfPie: 'Diagramme semi-circulaire',
 		axis: {
 			count: 'Effectif',
 			relative: 'Fréquence (%)',
@@ -298,6 +301,7 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			'frequences-cumulees': 'Cumulative relative frequency polygon',
 			'tableau-croise': 'Two-way table'
 		},
+		halfPie: 'Semicircular chart',
 		axis: {
 			count: 'Frequency',
 			relative: 'Relative frequency (%)',
