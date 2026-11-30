@@ -86,3 +86,6 @@ docs/session-transcripts/
 
 # Courriels capturés en local (src/lib/server/email/capture.ts) et captures de vérification
 /.captures/
+
+# Captures d'échec des tests navigateur de vitest (jamais commitées)
+__screenshots__/
