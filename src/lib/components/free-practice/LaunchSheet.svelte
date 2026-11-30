@@ -21,10 +21,12 @@
 		open: boolean;
 		notion: CatalogueNotion | null;
 		branchName: string;
+		/** « vu en classe il y a 5 jours », « pas encore vu en classe » ; absent : rien */
+		seenNote?: string | null;
 		onlaunch: (templates: QuestionTemplate[], mode: FreePracticeMode) => void;
 	}
 
-	let { open = $bindable(), notion, branchName, onlaunch }: Props = $props();
+	let { open = $bindable(), notion, branchName, seenNote = null, onlaunch }: Props = $props();
 
 	// Sous-notion choisie (`null` : toute la notion) et forme : réglables, remises
 	// à « Tout » et à la Saisie dès qu'une autre notion s'ouvre
@@ -62,7 +64,9 @@
 	<Sheet.Content side="bottom" class="mx-auto max-h-[85vh] max-w-xl overflow-y-auto rounded-t-2xl">
 		{#if notion}
 			<Sheet.Header class="pb-0">
-				<p class="text-sm text-muted-foreground">{branchName}</p>
+				<p class="text-sm text-muted-foreground">
+					{branchName}{seenNote ? ` · ${seenNote}` : ''}
+				</p>
 				<Sheet.Title class="text-2xl">{notion.name}</Sheet.Title>
 				<Sheet.Description>
 					{plural(questionCount, 'question')} · {plural(templates.length, 'modèle')}

@@ -3,29 +3,50 @@
 	=============================================================
 	Une bulle par notion, d'autant plus grosse qu'elle a de modèles publiés ;
 	un toucher (ou Entrée, Espace) ouvre la feuille de lancement.
+	« Vu en classe » (`showSeen`) : bulles vues au centre, vives, bordure orange
+	d'autant plus épaisse que la séance est récente ; les autres pâles.
 -->
 <script lang="ts">
 	import { packBubbles, wrapLabel } from './layout.ts';
+	import { seenLabel, seenStrokeWidth } from '#lib/questions/seen-in-class.ts';
 
 	interface CloudNotion {
 		id: string;
 		name: string;
 		templateCount: number;
+		/** Jours depuis la dernière séance qui l'a vue ; `null` : pas vue */
+		seenDays?: number | null;
 	}
 
 	interface Props {
 		notions: CloudNotion[];
 		color: string;
+		/** Montrer « vu en classe » (l'élève a au moins une notion vue) */
+		showSeen?: boolean;
 		onselect: (notionId: string) => void;
 	}
 
-	let { notions, color, onselect }: Props = $props();
+	let { notions, color, showSeen = false, onselect }: Props = $props();
 
 	const WIDTH = 360;
 	const HEIGHT = 440;
 	const MIN_RADIUS = 46;
 
-	let bubbles = $derived(packBubbles(notions, (n) => n.templateCount, WIDTH, HEIGHT, MIN_RADIUS));
+	let bubbles = $derived(
+		packBubbles(
+			notions,
+			(n) => n.templateCount,
+			WIDTH,
+			HEIGHT,
+			MIN_RADIUS,
+			// Vues en classe au centre, les plus récentes d'abord
+			(n) => (showSeen ? (n.seenDays ?? Number.MAX_SAFE_INTEGER) : 0)
+		)
+	);
+
+	function seenDaysOf(notion: CloudNotion): number | null {
+		return showSeen ? (notion.seenDays ?? null) : null;
+	}
 
 	/** Taille du texte selon la bulle ; lignes coupées pour tenir dedans */
 	function label(name: string, r: number) {
@@ -50,25 +71,27 @@
 >
 	{#each bubbles as bubble (bubble.item.id)}
 		{@const text = label(bubble.item.name, bubble.r)}
+		{@const days = seenDaysOf(bubble.item)}
 		<g
 			class="cloud-bubble cursor-pointer outline-none"
+			class:vivid={days !== null}
+			class:faded={showSeen && days === null}
 			role="button"
 			tabindex="0"
 			aria-label="{bubble.item.name}, {bubble.item.templateCount} modèle{bubble.item.templateCount >
 			1
 				? 's'
-				: ''}"
+				: ''}{days !== null ? `, ${seenLabel(days).toLowerCase()}` : ''}"
 			onclick={() => onselect(bubble.item.id)}
 			onkeydown={(event) => handleKeydown(event, bubble.item.id)}
 		>
 			<circle
 				cx={bubble.x}
 				cy={bubble.y}
-				r={bubble.r}
+				r={days !== null ? bubble.r - seenStrokeWidth(days) / 2 : bubble.r}
 				fill={color}
-				fill-opacity="0.3"
-				stroke={color}
-				stroke-width="1.5"
+				stroke={days !== null ? 'var(--color-fig-orange)' : color}
+				stroke-width={days !== null ? seenStrokeWidth(days) : 1.5}
 			/>
 			<text
 				x={bubble.x}
@@ -88,8 +111,23 @@
 </svg>
 
 <style>
+	.cloud-bubble circle {
+		fill-opacity: 0.3;
+	}
 	.cloud-bubble:hover circle {
 		fill-opacity: 0.5;
+	}
+	.cloud-bubble.vivid circle {
+		fill-opacity: 0.65;
+	}
+	.cloud-bubble.vivid:hover circle {
+		fill-opacity: 0.8;
+	}
+	.cloud-bubble.faded circle {
+		fill-opacity: 0.14;
+	}
+	.cloud-bubble.faded:hover circle {
+		fill-opacity: 0.3;
 	}
 	.cloud-bubble:focus-visible circle {
 		stroke: var(--color-ring);

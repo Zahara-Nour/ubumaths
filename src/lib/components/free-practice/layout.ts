@@ -20,6 +20,9 @@ export interface WheelSlice {
 	labelY: number;
 	/** Rotation de l'étiquette (degrés) : 0 si elle tient à l'horizontale */
 	labelRotation: number;
+	/** Pastille « vu en classe » : près du bord extérieur, au milieu de la part */
+	dotX: number;
+	dotY: number;
 }
 
 export interface Bubble<T> {
@@ -41,6 +44,11 @@ const BUBBLE_GAP = 6;
 
 /** Rétrécissement du nuage quand une bulle ne trouve pas sa place */
 const SHRINK = 0.92;
+
+// Distance de la pastille « vu en classe » au bord extérieur de la roue
+const DOT_INSET = 14;
+// Écart de la pastille à l'axe de la part (fraction de la part) quand l'étiquette suit le rayon
+const DOT_SHIFT = 0.32;
 
 // ============================================================================
 // FUNCTIONS
@@ -77,11 +85,17 @@ export function wheelSlices(count: number, size: number, inner: number, outer: n
 					`L${point(c, c, inner, a1)}A${inner},${inner} 0 ${large} 0 ${point(c, c, inner, a0)}Z`;
 		const mid = count === 1 ? -Math.PI / 2 : (a0 + a1) / 2;
 		const labelRadius = (inner + outer) / 2;
+		const dotRadius = outer - DOT_INSET;
+		const rotated = count > MAX_FLAT_LABELS;
+		// Étiquette le long du rayon : la pastille s'écarte de l'axe pour ne pas la toucher
+		const dotAngle = rotated ? mid + (a1 - a0) * DOT_SHIFT : mid;
 		return {
 			path,
 			labelX: round(c + labelRadius * Math.cos(mid)),
 			labelY: round(c + labelRadius * Math.sin(mid)),
-			labelRotation: count > MAX_FLAT_LABELS ? radialRotation(mid) : 0
+			labelRotation: rotated ? radialRotation(mid) : 0,
+			dotX: round(c + dotRadius * Math.cos(dotAngle)),
+			dotY: round(c + dotRadius * Math.sin(dotAngle))
 		};
 	});
 }
@@ -127,10 +141,12 @@ export function packBubbles<T>(
 	weight: (item: T) => number,
 	width: number,
 	height: number,
-	minRadius: number
+	minRadius: number,
+	// Rang (le plus petit au centre) avant le poids : « vu en classe » en tête
+	rank: (item: T) => number = () => 0
 ): Bubble<T>[] {
 	if (items.length === 0) return [];
-	const sorted = [...items].sort((a, b) => weight(b) - weight(a));
+	const sorted = [...items].sort((a, b) => rank(a) - rank(b) || weight(b) - weight(a));
 	const sizes = sorted.map((item) => Math.sqrt(Math.max(0, weight(item))) + 1.2);
 	// Échelle de départ : les bulles couvrent environ la moitié du cadre
 	const sumSquares = sizes.reduce((sum, s) => sum + s * s, 0);

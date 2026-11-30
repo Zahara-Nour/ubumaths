@@ -9,7 +9,9 @@
 	- Visiteur : choisit son niveau une fois (gardé dans le navigateur).
 	- Prof : la même page, et un lien vers le catalogue.
 	- Années d'avant : lien discret sous la roue.
-	« Vu en classe » viendra en PR 3.
+	- « Vu en classe » (PR 3) : pour l'élève dont le cahier de texte a des
+	  notions cochées, branches et bulles vues vives (pastille, bordure orange),
+	  les autres pâles mais touchables ; rien sans notion vue.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -32,6 +34,7 @@
 	} from '#lib/questions/free-practice.ts';
 	import { notionTemplateCount } from '#lib/questions/catalogue.ts';
 	import type { QuestionTemplate } from '#lib/questions/types.ts';
+	import { seenLabel, seenNotionDays } from '#lib/questions/seen-in-class.ts';
 	import { GRADE_CODES, GRADES, isGradeCode, type GradeCode } from '#lib/types/grades.ts';
 
 	// Niveau choisi par le visiteur (ou l'élève sans niveau), gardé dans le navigateur
@@ -48,6 +51,8 @@
 		'var(--color-fig-rouge)',
 		'var(--color-fig-gris)'
 	];
+
+	let { data } = $props();
 
 	let profile = $derived(page.data.profile ?? null);
 	let isTeacher = $derived(profile?.role === 'teacher' || profile?.role === 'admin');
@@ -78,12 +83,23 @@
 			? practiceBranches(questionTemplatesCache.templates, questionTemplatesCache.nodes, grade)
 			: []
 	);
+	// « Vu en classe » : jours depuis la dernière séance, par notion
+	let seenDays = $derived(
+		seenNotionDays(
+			data.seenInClass,
+			questionTemplatesCache.nodes,
+			new Date().toISOString().slice(0, 10)
+		)
+	);
+	let showSeen = $derived(branches.some((b) => b.notions.some((n) => seenDays.has(n.id))));
+
 	let wheelBranches = $derived(
 		branches.map((b, i) => ({
 			id: b.id,
 			name: b.name,
 			color: BRANCH_COLORS[i % BRANCH_COLORS.length],
-			notionCount: b.notions.length
+			notionCount: b.notions.length,
+			seen: b.notions.some((n) => seenDays.has(n.id))
 		}))
 	);
 
@@ -96,6 +112,11 @@
 	let openBranch = $derived(openBranchIndex >= 0 ? branches[openBranchIndex] : null);
 	let openNotionId = $state<string | null>(null);
 	let openNotion = $derived(openBranch?.notions.find((n) => n.id === openNotionId) ?? null);
+	let openNotionSeenNote = $derived.by(() => {
+		if (!showSeen || !openNotion) return null;
+		const days = seenDays.get(openNotion.id);
+		return days === undefined ? 'pas encore vu en classe' : seenLabel(days).toLowerCase();
+	});
 	let sheetOpen = $state(false);
 
 	let earlierGrades = $derived(
@@ -231,11 +252,14 @@
 				notions={openBranch.notions.map((n) => ({
 					id: n.id,
 					name: n.name,
-					templateCount: notionTemplateCount(n)
+					templateCount: notionTemplateCount(n),
+					seenDays: seenDays.get(n.id) ?? null
 				}))}
 				color={BRANCH_COLORS[openBranchIndex % BRANCH_COLORS.length]}
+				{showSeen}
 				onselect={handleNotionSelect}
 			/>
+			{@render seenLegend()}
 		</section>
 	{:else if grade}
 		<section aria-label="Branches du programme de {GRADES[grade].displayName}">
@@ -243,8 +267,10 @@
 			<BranchWheel
 				branches={wheelBranches}
 				gradeLabel={GRADES[grade].shortName}
+				{showSeen}
 				onselect={(id) => (openBranchId = id)}
 			/>
+			{@render seenLegend()}
 
 			<div class="mt-6 text-center text-sm">
 				{#if earlierGrade && ownGrade}
@@ -290,5 +316,29 @@
 	bind:open={sheetOpen}
 	notion={openNotion}
 	branchName={openBranch?.name ?? ''}
+	seenNote={openNotionSeenNote}
 	onlaunch={handleLaunch}
 />
+
+{#snippet seenLegend()}
+	{#if showSeen}
+		<div class="mt-2 flex justify-center gap-4 text-sm text-muted-foreground">
+			<span class="flex items-center gap-1.5">
+				<span
+					class="inline-block h-2.5 w-2.5 rounded-full"
+					style:background="var(--color-fig-orange)"
+					aria-hidden="true"
+				></span>
+				Vu en classe
+			</span>
+			<span class="flex items-center gap-1.5">
+				<span
+					class="inline-block h-2.5 w-2.5 rounded-full opacity-40"
+					style:background="var(--color-muted-foreground)"
+					aria-hidden="true"
+				></span>
+				Pas encore vu
+			</span>
+		</div>
+	{/if}
+{/snippet}

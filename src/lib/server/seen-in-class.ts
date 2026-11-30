@@ -15,16 +15,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
-
-// ============================================================================
-// TYPES
-// ============================================================================
-
-export interface SeenNode {
-	nodeId: string;
-	/** Date (AAAA-MM-JJ) de la séance la plus récente qui l'a travaillé */
-	lastDate: string;
-}
+import type { SeenNode } from '#lib/questions/seen-in-class.ts';
 
 // ============================================================================
 // CONSTANTS
