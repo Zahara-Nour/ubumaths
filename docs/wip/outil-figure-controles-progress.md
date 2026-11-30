@@ -1,23 +1,24 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis l'outil 71
+status: outil 1 livré (#3472, #3479, #3488, 2026-11-30) ; reste l'outil 71
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 1c commité sur sa branche (PR pas encore ouverte)._
+_Mis à jour le 2026-11-30, après #3488._
 
-- **État** : 1a (#3472) et 1b (#3479) mergés. Flèche déplacée + 1c faits et commités sur
-  `feat/outil-figure-controles-1c` (§ 4) : tests verts, `check:incremental` 0, cliquet, lint:fast.
-- **Prochaine action** : revue faite et corrigée (§ 4) ; ouvrir la PR (si pas encore ouverte),
-  `pnpm pr:merger <n>`. Puis la phase 0 de l'outil 71.
-- **En attente de David** : rien.
-- **Pièges en cours** : conflit de la ligne « Vérifié le… » de `docs/systeme/ubumark.md` à chaque
-  fusion (prendre celle de `main`, remettre ses mentions, aucun marqueur). Serveur de dev sur 5176.
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-1c`.
+- **État** : outil n° 1 fini : 1a (#3472), 1b (#3479), 1c + flèche déplacée (#3488, § 4).
+- **Prochaine action** : phase 0 de l'outil 71 (rotation et homothétie sur papier uni, § 0) : la
+  proposer à David et attendre sa validation avant de coder. Nouveau worktree
+  (`git worktree add -b feat/outil-figure-controles-71 ../ubumaths-wt-outil-figure-controles origin/main`).
+- **En attente de David** : rien ; mineurs laissés de la revue de 1c (§ 4) à lui signaler si utile.
+- **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
+  `docs/systeme/ubumark.md` est en conflit à chaque fusion (prendre celle de `main`, remettre ses
+  mentions, aucun marqueur). Une PR ouverte en conflit ne lance pas sa CI : fermer / rouvrir.
+- **Worktree / branche** : aucun (à recréer pour l'outil 71).
 
 ---
 
