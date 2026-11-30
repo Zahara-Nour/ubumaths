@@ -119,9 +119,12 @@
 		ChevronDown,
 		CircleQuestionMark,
 		Braces,
-		FlaskConical
+		FlaskConical,
+		BookOpen
 	} from '@lucide/svelte';
 	import QuestionTemplateHelpDialogs from './QuestionTemplateHelpDialogs.svelte';
+	import { page } from '$app/state';
+	import { resolvePath } from '#lib/navigation/resolve-path.ts';
 	import DisplayOptionsEditor from './DisplayOptionsEditor.svelte';
 	import ValidationOptionsEditor from './ValidationOptionsEditor.svelte';
 	import SharedFieldsEditor from './SharedFieldsEditor.svelte';
@@ -431,6 +434,8 @@
 	let categorizationHelpOpen = $state(false);
 	let variationsHelpOpen = $state(false);
 	let statementHelpOpen = $state(false);
+	// L'aide à l'écriture est réservée au prof (`reservedAreasHandle`) : un vrai admin y serait refusé
+	let isTeacher = $derived(page.data.profile?.role === 'teacher');
 	let answerHelpOpen = $state(false);
 	let correctionHelpOpen = $state(false);
 
@@ -1810,6 +1815,18 @@
 										</Collapsible.Trigger>
 										<Collapsible.Content>
 											<Card.Content>
+												{#if isTeacher}
+													<!-- Nouvel onglet : le modèle en cours d'écriture reste ouvert -->
+													<a
+														href={resolvePath('/aide-ecriture/blocs')}
+														target="_blank"
+														rel="noopener"
+														class="mb-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+													>
+														<BookOpen class="h-4 w-4" />
+														Aide à l’écriture : les blocs et les outils (nouvel onglet)
+													</a>
+												{/if}
 												<MarkdownEditor
 													bind:value={variation.statement}
 													showParameterization={true}
