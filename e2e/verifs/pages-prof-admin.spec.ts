@@ -776,7 +776,7 @@ test.describe('#1731 — présentation d’un carnet Python (/python-notebook/[i
 		).toContain('4 / 4');
 	});
 
-	test('« En classe » (/automaths) : la page s’ouvre sans erreur', async ({
+	test('« En classe » (/automaths/catalogue) : la page s’ouvre sans erreur', async ({
 		page,
 		browser
 	}, testInfo) => {
@@ -790,7 +790,7 @@ test.describe('#1731 — présentation d’un carnet Python (/python-notebook/[i
 		if (testInfo.project.name === 'ordi-safari' || testInfo.project.name === 'iphone') {
 			testInfo.annotations.push({
 				type: 'écart WebKit',
-				description: `${bag.errors.length} erreurs de console sur /automaths`
+				description: `${bag.errors.length} erreurs de console sur /automaths/catalogue`
 			});
 		} else {
 			const errors = bag.errors.filter((e) => !isNavigationAbortNoise(e, testInfo.project.name));
