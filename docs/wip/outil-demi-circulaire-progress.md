@@ -2,14 +2,27 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3461._
+_Mis à jour le 2026-11-30, PR de l'outil 44 en cours._
 
-- **État** : outil 88 livré (#3461, mergée ; `forme: demi-disque`). Le lot a gagné l'outil 44
-  (`étiquettes: fractions`, CM2-124, CM2-158) quand le tableau des lots a été réécrit le 2026-11-30 ·
-  **Prochaine action** : outil 44 — vérifier qu'il manque encore, phase 0 à David (rien de codé) ·
-  **En attente de David** : rien · **Pièges en cours** : 44 touche `STAT_CHART_LABELS`, comme le lot
-  `barres-echelles` : `merge origin/main` avant la PR · **Worktree / branche** : à recréer
-  (`ubumaths-wt-outil-demi-circulaire`, `feat/outil-demi-circulaire-44`), l'ancien est retiré.
+- **État** : 88 livré (#3461) ; 44 (`étiquettes: fractions`) codé, vu à l'écran et au PDF, PR ouverte ·
+  **Prochaine action** : CI verte → merge ; puis sur `main` : 44 en « Livré » de `outils-manquants.md`,
+  lot fini dans `outils-lots.md` ; ensuite PR séparée : retoucher CM2-124 et CM2-158 (fractions,
+  décision 4 de la phase 0) · **En attente de David** : rien · **Pièges en cours** : `merge origin/main`
+  avant la PR (`barres-echelles` touche aussi `STAT_CHART_LABELS`) · **Worktree / branche** :
+  `ubumaths-wt-outil-demi-circulaire`, `feat/outil-demi-circulaire-44`.
+
+## Phase 0 — outil 44, fractions dans la légende (2026-11-30)
+
+Proposée ce jour ; David : « je te suis » (les 4 recommandations).
+
+1. La fraction s'écrit **dans la légende**, à côté du nom (comme les pourcentages) ; le numéro reste dans la part.
+2. **Simplifiée** : 2 sur 10 → 1/5 (exemple de réussite du CM2 : 1/5, 3/10, 2/5).
+3. **En étage** à l'écran et au PDF.
+4. Modèles CM2-124 et CM2-158 **retouchés ensuite**, dans une PR séparée.
+
+Sans question : part ÷ total exacte ; 35 % → 7/20 ; part nulle 0, un seul secteur 1 ; demi-disque
+aussi ; description accessible = légende (« Orange 1/5 ») ; `étiquettes: fraction` refusé, le message
+liste `fractions`.
 
 ## Phase 0 — outil 88, diagramme semi-circulaire (2026-11-30)
 
@@ -36,3 +49,13 @@ pas son comportement : proposé ici.
 - Garde de doc au pre-push : `statistiques.md` (calcul seul) et `utilitaires-et-demos.md` (pages) inchangées, dit dans le commit.
 - Revue `code-reviewer` : un mineur (commentaire déplacé), corrigé. CI : contrôle SECURITY DEFINER
   rouge par panne Docker de la CI (base pas démarrée), relancé, vert. #3461 mergée.
+
+### 2026-11-30 — outil 44
+
+- Phase 0 validée (4 recommandations). Worktree recréé.
+- Code : `fractions` dans `STAT_CHART_LABELS` ; `exactShares` (scène, `Fraction` exacte) ;
+  `SceneLegendItem.fraction` ; écran : `.stat-fraction` en étage + « 1/5 » en `sr-only` ; PDF :
+  `$display(frac(1, 5))$`, lignes de légende à 10pt (à 4pt, les fractions se chevauchaient, vu sur
+  le PDF compilé) ; exemple « Cocktail » au catalogue. Tests : `etiquettes-fractions.test.ts` (10
+  rouges avant), un test navigateur. Vu à l'écran (WebKit iPhone, `/aide-ecriture/blocs/statistiques`)
+  et PDF compilé par typst.ts dans Chromium (inline `frac` trop petit → `display`).

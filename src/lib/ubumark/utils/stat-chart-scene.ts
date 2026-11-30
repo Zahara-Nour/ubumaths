@@ -260,6 +260,11 @@ export interface SceneLegendItem {
 	label: string;
 	/** Ligne affichée : « Bus — 46,7 % » selon `étiquettes:` */
 	text: string;
+	/**
+	 * `étiquettes: fractions` (outil 44) : la part simplifiée, écrite en étage
+	 * à l'écran et au PDF ; absente pour 0 et 1, écrits en entier
+	 */
+	fraction?: { num: string; den: string };
 	colorIndex: number;
 	marker: number;
 }
@@ -938,7 +943,8 @@ function shownValue(
 	labels: StatChartLabels,
 	value: string,
 	percent: string,
-	angle: string
+	angle: string,
+	fraction: string
 ): string | null {
 	switch (labels) {
 		case 'aucune':
@@ -949,7 +955,26 @@ function shownValue(
 			return angle;
 		case 'pourcentages':
 			return percent;
+		case 'fractions':
+			return fraction;
 	}
+}
+
+/**
+ * Parts exactes des catégories, part ÷ total, irréductibles (outil 44) :
+ * 2 sur 10 → 1/5 ; 35 % → 7/20. Les valeurs de l'auteur sont des entiers ou
+ * des pourcentages décimaux courts, que `fromNumber` retrouve exactement.
+ */
+function exactShares(values: readonly number[]): Fraction[] {
+	const exact = values.map((v) => {
+		const f = Fraction.fromNumber(v);
+		// Le parseur borne les valeurs : une valeur sans fraction est un bug
+		if (f === null) throw new Error(`Diagramme circulaire : valeur ${v} sans fraction exacte`);
+		return f;
+	});
+	const total = exact.reduce((sum, f) => sum.add(f), Fraction.ZERO);
+	const inverse = new Fraction(total.den, total.num);
+	return exact.map((f) => f.mul(inverse));
 }
 
 function scaled(point: ScenePoint, radius: number): ScenePoint {
@@ -1081,6 +1106,7 @@ function buildPieScene(spec: StatChartSpec, locale: ContentLocale): PieScene {
 		);
 	}
 	const frequencies = outcome.value;
+	const shares = spec.labels === 'fractions' ? exactShares(spec.data.map((d) => d.value)) : null;
 
 	const drawn = spec.data.filter((d) => d.value > 0).length;
 	const colors = sectorColors(drawn, !half);
@@ -1124,11 +1150,15 @@ function buildPieScene(spec: StatChartSpec, locale: ContentLocale): PieScene {
 		}
 
 		// Q24 : la description dit ce que la légende affiche, jamais une valeur cachée
-		const shown = shownValue(spec.labels, value, percent, angle);
+		const share = shares?.[i] ?? null;
+		const shown = shownValue(spec.labels, value, percent, angle, share?.toString() ?? '');
 		legend.push({
 			label: shownLabel(d.label, locale),
 			text:
 				shown === null ? shownLabel(d.label, locale) : `${shownLabel(d.label, locale)} — ${shown}`,
+			...(share !== null && share.den !== 1n
+				? { fraction: { num: String(share.num), den: String(share.den) } }
+				: {}),
 			colorIndex,
 			marker
 		});
