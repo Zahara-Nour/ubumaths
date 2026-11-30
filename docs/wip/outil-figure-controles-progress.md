@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: phase 0 de l'outil 1 validée (2026-11-30) ; 1a codé, en revue
+status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis l'outil 71
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 1a codé (pas encore de PR)._
+_Mis à jour le 2026-11-30, après #3472._
 
-- **État** : phase 0 de l'outil 1 validée (« je te suis » : Q1 à Q5 recommandées) ; 1a codé, revue Opus traitée, PR ouverte.
-- **Prochaine action** : PR de 1a, merge ; puis 1b (translation, quadrillage), puis 1c (angle non adjacent).
+- **État** : 1a livré (#3472 : symétrique d'une droite, d'une demi-droite, d'un cercle). Phase 0 de 1b et 1c déjà validée (§ 1, décisions de David).
+- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-figure-controles ../ubumaths-wt-outil-figure-controles origin/main`, retiré par `pr:merger`), puis 1b : `verifier: translation de A vers B` (et `translation E ; F ; G de A vers B`), quadrillage seulement, tests rouges d'abord. Puis 1c, puis la phase 0 de l'outil 71.
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que `figure-rendu` (en cours) : `merge origin/main` avant chaque PR. Machine chargée (charge ~47) : un test qui dépasse 5 s sur un `import` dynamique se relance seul avant de crier au bug.
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles`.
+- **Pièges en cours** : même module que `figure-rendu` (en cours) : `merge origin/main` avant chaque PR (conflit déjà eu deux fois sur la ligne « Vérifié le… » de `docs/systeme/ubumark.md` : prendre celle de `main`, y remettre sa mention). Le juge de 1b se calque sur `symmetry.ts` (`isImageOf`, `isSlid`) ; une image glissée dans l'autre sens / d'un autre vecteur / retournée a chacune son message (§ 1). Machine chargée : un test qui dépasse 5 s sur un `import` dynamique se relance seul ; la garde SECURITY DEFINER de la CI a coupé Postgres une fois (relance du job = verte).
+- **Worktree / branche** : à recréer, `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles`.
 
 ---
 
