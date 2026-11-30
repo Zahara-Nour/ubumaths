@@ -14,15 +14,9 @@ _Mis à jour le 2026-11-30, après #3455._
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
   Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
   à plusieurs variables est refusée (Q-R7).
-- **Prochaine action** : finir la PR `.dériver f` → `f'(x) = …` (branche poussée ? non : rien
-  n'est poussé). Code, tests, doc et vérif d'écran commités sur la branche (détail en fin de
-  journal, « Écriture (2026-11-30) »). Reste : (1) lire le rapport de la revue `code-reviewer`
-  Opus lancée le 2026-11-30 (si la session a été vidée avant son retour, la RELANCER : diff
-  `origin/main...HEAD -- src`) et corriger ; (2) `git merge origin/main` (branche 2 commits
-  derrière) ; (3) suite serveur entière `pnpm test:server src tests` ; (4) `check:incremental`,
-  `types:cliquet`, `docs:check-a-jour --depuis origin/main` ; (5) pousser, ouvrir la PR,
-  `pnpm pr:merger <n>`. Serveur de dev du worktree sur 5176 : l'arrêter (kill ciblé) à la fin.
-  Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
+- **Prochaine action** : PR `.dériver f` → `f'(x) = …` ouverte, revue faite et corrigée, suite
+  entière verte : `pnpm pr:merger <n>` attend la CI et merge. Après le merge : réécrire ce bloc,
+  dire à David les points listés ci-dessous. Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
 - **En attente de David** : rien de bloquant. À lui DIRE avec la PR : le calcul faux de
   `.dériver f(x,y) ; y` a été corrigé ici au lieu d'aller aux écarts (le refus propose cette
   commande) ; la vérif d'écran `atelier-calcul` #1620 est rouge depuis la PR H-b (ligne périmée :
@@ -2091,3 +2085,18 @@ est nommée, `.dériver 2x+3` → la dérivée seule.
   dire à David) ; au registre, `.def g(x) = f(2x)+f(x)` puis `.diff g` répond
   `2f'(2x)+f'(x)` (non déplié ; l'Atelier : `10x`) ; `.dériver g(x)` pour g définie en t crée
   la carte g′ alors que `.dériver g(t)` ne la crée pas.
+
+### Revue et vérifications (2026-11-30)
+
+- **`code-reviewer` Opus** : un point important, corrigé — `.def f(x) = a*x^2`, `a := 2x`,
+  `.diff f` rendait `f'(x) = 4x²` (la valeur posée dans la dérivée rangée par `.def`, calculée
+  avec a constant). Une valeur qui contient la lettre de f n'est plus posée : `f'(x) = 2ax`,
+  comme sur `main` ; 2 lignes de test. Lecteurs de `answer` / `restriction.answer` vérifiés un
+  par un, découpage au premier « = » sans défaut. ~90 lignes sondées registre et Atelier.
+- **À dire à David (décisions)** : avec `a := 2`, `.diff a*x+1` (formule tapée) rend toujours
+  `a`, `.diff f` rend 2 (L2) ; le bouton Copier copie `f′(x) = 2x` (le nom avec la réponse).
+- **Antérieurs, non touchés** : `.diff g` pour g(x) = f(2x)+f(x) non déplié au registre ;
+  `.def f(t) = x*t^2` puis `.diff f(x)` → `2x²` ; dans l'Atelier `h(x) = f⁻¹(x)` puis
+  `.dériver h` → `d/dh(h) = 1`.
+- **Suite serveur entière** après `merge origin/main` : 73 733 verts, 0 échec.
+  `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert.
