@@ -11,16 +11,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, gros lot en cours d'écriture (après #3458)._
+_Mis à jour le 2026-11-30, gros lot écrit, PR des fichiers ouverte (après #3458)._
 
-- **État** : worktree `ubumaths-wt-automatismes-lycee-calcul-lot` (branche `feat/automatismes-lycee-calcul-lot`) ;
-  fiches copiées dans [automatismes-lycee-calcul-fiches.md](automatismes-lycee-calcul-fiches.md) ; 14 publiés et
-  le brouillon 23751c95 exportés de prod ; quatre scripts `docs/wip/questions/automatismes-lycee-calcul-{neufs,publies}-{a,b}.py`
-  en écriture (§ 7) · **Prochaine action** : rejouer les quatre scripts, revue `code-reviewer`, essai en base
-  locale, PR des fichiers · **En attente de David** : rien · **Pièges en cours** : nom de l'autre plateforme
-  jamais écrit ; écritures en prod → David (`!`, `--dir` ABSOLU) ; retags (R1, 23751c95 6-106 → 2-501) refusés
-  par `migration-rangement.ts` (« déjà tagué autrement ») → migration écrite à la main (§ 7) ; N6 : 4-052 est
-  sur la notion « Vitesse » · **Worktree / branche** : ci-dessus.
+- **État** : lot écrit, relu, essayé en local (§ 7) ; PR des fichiers seuls ouverte, branche
+  `feat/automatismes-lycee-calcul-lot` · **Prochaine action** : CI verte → merge ; puis worktree de rangement
+  sur `origin/main` : David crée les 8 brouillons et met à jour 23751c95 (`create-questions --dir <ABSOLU>/scripts/questions/automatismes-lycee-calcul-neufs --publier --mettre-a-jour`) ;
+  niveaux relevés en prod ; migration de rangement (8 neufs) + migration de retag écrite à la main (R1 et
+  23751c95 6-106 → 2-501) + `migration-contenu.ts` (14 publiés) ; `security-auditor` · **En attente de David** :
+  rien · **Pièges en cours** : nom de l'autre plateforme jamais écrit ; écritures en prod → David (`!`, `--dir`
+  ABSOLU) ; retags refusés par `migration-rangement.ts` ; N6 : 4-052 est sur la notion « Vitesse » (débit et
+  masse volumique) ; écart du juge (3−x)(−5x−3) à inscrire au registre (§ 7) · **Worktree / branche** :
+  `ubumaths-wt-automatismes-lycee-calcul-lot`.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -150,3 +151,22 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
   tenue), 1SPE-438 sur « Algèbre > Calcul littéral », 3-058 sur « Calcul littéral > identités remarquables »,
   4-052 sur la notion « Proportionnalité > Vitesse ». Ces trois retags ne passent pas par
   `migration-rangement.ts` (refus « déjà tagué autrement ») : migration de retag écrite à la main.
+- Rejoué par moi : 23 fichiers verts (`question:specs --file`, anciennes specs des publiés comprises).
+- Revue `code-reviewer` (Opus) : 7 défauts corrigés par les agents auteurs, rejoués par moi. 36a37542 v5 : la lettre
+  `t` tirée heurtait la variable 0/1 (renommée `t0`) ; 34e569e7 v4 : `eval` réordonnait les termes (énoncé écrit
+  sans `eval`) ; N4 v1 : `0,5x^2` refusé par la contrainte `form` sans le dire (consigne : « un coefficient non
+  entier s'écrit en fraction ») ; N2 v4 : rapport des mantisses ramené entre 1 et 3 (cas ambigus) ; 0369c9ac v6 :
+  erreur « exposants soustraits » sur m + 6 ; N6 : tirages où les erreurs prévues tombent sur des décimaux finis,
+  erreur « division » remplacée ; 51f08367 v6 : coup de pouce et correction par comparaison, sans valeur exacte.
+  Points tranchés par moi : messages d'erreur réécrits en maths (H1, N4) ; N4 v2 consigne « avec $x - a$ en
+  facteur » ; H3 sans la promesse « sous la forme que tu veux » ; k = 1 rendu à P1 (fiche) ; collisions et
+  décimaux sans fin écartés (P1 v4, P12) ; N3 v2 : objets tirés, l'unité juste varie.
+- Écarts aux fiches gardés : N2 v1 « p/10 % » = « ÷10 » (même valeur, une seule entrée) ; N3 v2 trois cases choix
+  dans une variation ; H1 v2 choix à quatre (1, −1, 0, « on ne peut pas savoir ») ; P8 N jusqu'à 9×10³ (sinon
+  10⁰) ; P7 (1) à (3) case sur l'exposant ; P9 v1 sans bouton « impossible » (spec `incorrect` seule).
+- **Écart du juge, à inscrire au registre** : la forme factorisée refuse en `bad_form` `(3−x)(−5x−3)` et
+  `−(3−x)(5x+3)`, justes pour (x−3)(5x+3). Dépôt principal bloqué par l'index d'une autre session au moment de
+  l'inscrire (2026-11-30).
+- Essai en base locale : 8 brouillons créés, 23751c95 mis à jour ; aperçus N2, N3, N4, N5, N6, H1, H2, H3,
+  23751c95 sans erreur de console (seule requête en échec : analytics de Vercel) ; P14 (0f673c27) et P3
+  (51f08367) vus par une copie brouillon locale, retirée ensuite.
