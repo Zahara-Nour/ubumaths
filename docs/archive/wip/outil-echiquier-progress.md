@@ -1,21 +1,18 @@
 # Chantier `outil-echiquier` — outil n° 67 : l'échiquier d'un problème
 
-Lot `echiquier` de [outils-lots.md](outils-lots.md) ; ligne 67 d'[outils-manquants.md](outils-manquants.md).
-Relevé d'origine : [idees-6e-problemes-releve.md](../archive/wip/idees-6e-problemes/idees-6e-problemes-releve.md)
+Lot `echiquier` de [outils-lots.md](../../wip/outils-lots.md) ; ligne 67 d'[outils-manquants.md](../../wip/outils-manquants.md).
+Relevé d'origine : [idees-6e-problemes-releve.md](idees-6e-problemes/idees-6e-problemes-releve.md)
 (6N5-14 à 6N5-16), point 5-001 (et 6e, résolution de problèmes).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR 2 « griser » prête à ouvrir._
+_Mis à jour le 2026-11-30, après #3483 : chantier clos._
 
-- **État** : PR 1 « construire » mergée (#3474). PR 2 « griser » codée : `griser:` (parseur, juge,
-  masquage `griser: ?`, bouton « Griser » / « Réactiver », hachures écran et PDF, catalogue, doc
-  système) ; tests verts, `test:verifs` vert, revue Opus sans finding
-- **Prochaine action** : PR ouverte → CI → merge ; puis chantier clos (versement du journal)
-- **En attente de David** : rien (G2 non tranché, défaut : pas de variante « griser seulement ») ·
-  **Pièges en cours** : `VERIFS_PORT=5188` ; l'en-tête « Vérifié contre le code » de
-  `docs/systeme/ubumark.md` est en conflit à chaque merge (version de `main` + sa ligne)
-- **Worktree / branche** : `../ubumaths-wt-outil-echiquier-griser` · `feat/outil-echiquier-griser`
+- **État** : chantier fini — PR 1 « construire » (#3474) et PR 2 « griser » (#3483) livrées ·
+  **Prochaine action** : aucune ; durable versé dans `docs/systeme/ubumark.md`, `questions.md`,
+  `fiches-et-pdf.md`, `utilitaires-et-demos.md` (dans les PR), journal archivé · **En attente de
+  David** : rien (G2, variante « griser seulement », non tranché : pas faite) · **Pièges en cours** :
+  aucun · **Worktree / branche** : aucun (retirés par `pr:merger`)
 
 ## Décisions de David (2026-11-30, « je te suis » sur mes recommandations)
 
@@ -136,3 +133,6 @@ Exercice d'origine 6N5-15 (relu dans `extern/banque-exercices/`) : chaque en-tê
 - 2026-11-30 (PR 2) : phase 0 « griser » (G1-G4), « je te suis » ; tests rouges (juge, parseur,
   PDF, masquage) puis code ; `test:verifs` 4/4 (captures `griser-*`) ; revue Opus : rien de
   bloquant, un test ajouté (`Griser :` en tête du bloc, masqué).
+- 2026-11-30 : #3483 mergée après quatre fusions d'`origin/main` (en-têtes « Vérifié contre le code »
+  des docs système modifiés en même temps par d'autres sessions) ; ligne 67 passée au § 4
+  d'`outils-manquants.md`, lot « fait » dans `outils-lots.md`, journal archivé.
