@@ -11,7 +11,7 @@ status: outil 42 codé, PR à ouvrir
 _Mis à jour le 2026-11-30, outil 42 codé._
 
 - **État** : outil 42 codé, tests verts, rendu vu (test navigateur de `StatChart`) · **Prochaine
-  action** : revue, PR, `pnpm pr:merger` · **En attente de David** : rien · **Pièges en cours** :
+  action** : PR #3497, `pnpm pr:merger 3497` (revue faite, rien à corriger) · **En attente de David** : rien · **Pièges en cours** :
   le bloc refuse « 1 600 » (espace des milliers) dans `y:`, défaut hors lot, noté ci-dessous ·
   **Worktree / branche** : `../ubumaths-wt-outil-nuage-log`, `feat/outil-nuage-log`
 
