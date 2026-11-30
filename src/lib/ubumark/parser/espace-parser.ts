@@ -99,6 +99,9 @@ const PATRON_TASK_LINE_REGEX = /^(d[eé]signer|compl[eé]ter)\s*:/i;
 /** Une ligne de geste d'un solide (`tracer:`, chantier `solide-vecteur`, lot 2) */
 const SOLIDE_TASK_LINE_REGEX = /^tracer\s*:/i;
 
+/** `solution: oui` d'un solide : la flèche juste est dessinée, pas de geste (outil 24) */
+const SOLVED_LINE_REGEX = /^solution\s*:\s*oui$/i;
+
 // ============================================================================
 // DÉTECTION
 // ============================================================================
@@ -175,7 +178,9 @@ function findEspaceToBuild(markdown: string, genre: EspaceKind): EspaceToBuild[]
 				{ cubes: CUBES_KEYS, patron: PATRON_KEYS, solide: SOLIDE_KEYS }[genre]
 			);
 			const body = plainLines.slice(i + 1, closed ? endIndex : endIndex + 1);
-			if (body.some((line) => taskLine.test(line.trim()))) {
+			// Un solide résolu (`solution: oui`) n'est pas à construire : sa réponse est dessinée
+			const solved = genre === 'solide' && body.some((line) => SOLVED_LINE_REGEX.test(line.trim()));
+			if (body.some((line) => taskLine.test(line.trim())) && !solved) {
 				found.push({ startIndex: i, body, closed, nested: lines[i] !== plainLines[i] });
 			}
 			i = endIndex;

@@ -26,6 +26,8 @@
  * Point à placer (une question) : `placer: M = 2*pi/3 ; N = -pi/4`, chaque point
  * sur un cran de π/12 ; `case: N` est posée par le générateur
  * (`docs/wip/cercle-trotteuse-progress.md` § 4).
+ * Corrigé imprimé (outil 24) : `solution: oui` avec `placer:` dessine les points justes,
+ * en vert, sur le cercle à crans ; ni geste ni case (un tel cercle n'est pas « à placer »).
  *
  * @module ubumark/parser/trig-circle-parser
  */
@@ -77,6 +79,7 @@ const BLOCK_KEYS = [
 	'values',
 	'mesures',
 	'placer',
+	'solution',
 	'case'
 ];
 
@@ -140,7 +143,8 @@ const KNOWN_KEYS = [
 	'labels',
 	'values',
 	'mesures',
-	'placer'
+	'placer',
+	'solution'
 ];
 
 /** Nom de point : une lettre, des chiffres (indice), des primes (`'` ou `′`) */
@@ -189,6 +193,9 @@ export function findTrigCircleBlocks(lines: string[]): TrigCircleBlockRange[] {
 /** Ligne `placer:` d'un bloc */
 const PLACER_LINE_REGEX = /^\s*placer\s*:/i;
 
+/** `solution: oui` : la réponse est dessinée, l'élève n'a rien à faire (pas de case) */
+const SOLVED_LINE_REGEX = /^\s*solution\s*:\s*oui\s*$/i;
+
 /**
  * Les cercles à points à placer (`placer:`) d'un énoncé, délimités comme le
  * parseur : corps sans clôtures, fermeture, et `nested` pour un bloc en retrait
@@ -208,7 +215,10 @@ export function findTrigCirclesToPlace(markdown: string): {
 		if (isTrigCircleBlockStart(plain[i])) {
 			const { endIndex, closed } = specialBlockEnd(plain, i, isBlockEnd, BLOCK_KEYS);
 			const body = plain.slice(i + 1, closed ? endIndex : endIndex + 1);
-			if (body.some((line) => PLACER_LINE_REGEX.test(line))) {
+			if (
+				body.some((line) => PLACER_LINE_REGEX.test(line)) &&
+				!body.some((line) => SOLVED_LINE_REGEX.test(line))
+			) {
 				found.push({ startIndex: i, body, closed, nested: lines[i] !== plain[i] });
 			}
 			i = endIndex;
@@ -767,6 +777,8 @@ export function parseTrigCircleContent(content: string | string[]): TrigCirclePa
 	let placerLine: number | undefined;
 	let caseIndex: number | undefined;
 	let caseLine = 1;
+	/** `solution: oui` : les points de `placer:` dessinés justes (corrigé imprimé) */
+	let solutionLine: number | undefined;
 
 	/** Erreur située : « Ligne N : … », comme le bloc ```courbe */
 	const fail = (lineNum: number, message: string, line: string) =>
@@ -823,6 +835,14 @@ export function parseTrigCircleContent(content: string | string[]): TrigCirclePa
 			case 'placer':
 				placerLine = lineNum;
 				parsePlacerTargets(value, placer, masked, (message) => fail(lineNum, message, line));
+				break;
+
+			case 'solution':
+				if (value.toLowerCase() !== 'oui') {
+					fail(lineNum, `solution « ${value} » : seulement « oui »`, line);
+				} else {
+					solutionLine = lineNum;
+				}
 				break;
 
 			case 'case':
@@ -916,6 +936,14 @@ export function parseTrigCircleContent(content: string | string[]): TrigCirclePa
 	if (caseIndex !== undefined && placerLine === undefined) {
 		fail(caseLine, 'case: sans objet sans placer:', `case: ${caseIndex}`);
 	}
+	if (solutionLine !== undefined) {
+		const line = lines[solutionLine - 1].trim();
+		if (placerLine === undefined) fail(solutionLine, 'solution: oui sans objet sans placer:', line);
+		else if (caseIndex !== undefined)
+			fail(solutionLine, 'solution: oui ne se combine pas avec case:', line);
+		else if (masked.size > 0)
+			fail(solutionLine, 'solution: oui avec un angle masqué (M = ?)', line);
+	}
 	if (placerLine !== undefined && errors.length === 0) {
 		const problems = placerProblems(placer, masked, config, equation, points);
 		for (const problem of problems) fail(placerLine, problem, lines[placerLine - 1].trim());
@@ -992,7 +1020,8 @@ export function parseTrigCircleContent(content: string | string[]): TrigCirclePa
 		points,
 		errors: [],
 		...(placerLine !== undefined && { placer }),
-		...(caseIndex !== undefined && { caseIndex })
+		...(caseIndex !== undefined && { caseIndex }),
+		...(solutionLine !== undefined && { solved: true as const })
 	};
 
 	return { node, errors: [], warnings };

@@ -1,7 +1,7 @@
 ---
 title: Lot d'outils corrige-pdf (outil 24 : corrigé PDF des gestes de tracé)
 date: 2026-11-30
-status: phase 0 envoyée à David le 2026-11-30, en attente de sa réponse
+status: phase 0 validée le 2026-11-30 ; PR 1 (gestes du lycée) en cours
 ---
 
 # Lot `corrige-pdf` — outil 24
@@ -10,7 +10,7 @@ status: phase 0 envoyée à David le 2026-11-30, en attente de sa réponse
 
 _Mis à jour le 2026-11-30, avant la première PR._
 
-- **État** : outil vérifié dans le code et mesuré ; phase 0 posée (ci-dessous) · **Prochaine action** : coder selon la réponse de David · **En attente de David** : périmètre (questions A à C) · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
+- **État** : PR 1 codée, testée, PDF vu (intervalle, cercle, solide) · **Prochaine action** : revue, PR 1, puis PR 2 (```ranger) · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
 
 ## Ce qui reste de la ligne 24 (vérifié le 2026-11-30)
 
@@ -27,8 +27,8 @@ Mesure : chaque modèle publié de la base locale (2 676) figé en série avec 6
 | ```figure-a-completer                         | 42      | école, collège        |
 | question à programme (refus voulu)            | 22      | —                     |
 | ```operation posée                            | 21      | école, 6e             |
-| `partage, `monnaie, ```collection             | 21      | école, 4e             |
-| `patron, `cubes                               | 6       | CM, 6e, 4e            |
+| partage, monnaie, collection                  | 21      | école, 4e             |
+| patron, cubes                                 | 6       | CM, 6e, 4e            |
 | ```line `representer:` (intervalle)           | 2       | 2de                   |
 | ```trig `placer:`                             | 1       | 1re                   |
 | ```solide (vecteur à tracer)                  | 1       | Tle                   |
@@ -61,3 +61,31 @@ Questions à David :
   monnaie, collection, patron, cubes : ~90 modèles) : dans ce lot, ou une ligne neuve
   d'`outils-manquants.md` ?
 - **C.** Correction générée (mode B, 1 modèle) : la figer aussi, ou laisser le refus ?
+
+## Décisions de David (2026-11-30)
+
+David a validé mes recommandations :
+
+- **PR 1** : gestes 1 à 3 (intervalle, cercle trigonométrique, vecteur dans un solide).
+- **PR 2** : A, les démonstrations à remettre en ordre (```ranger) entrent dans les séries.
+- **B** : hors du lot ; une ligne neuve dans `outils-manquants.md` (gestes d'école et de
+  collège), à ranger dans `outils-lots.md` (la figure à compléter touche le lot
+  `figure-controles`, en cours).
+- **C** : la correction générée (mode B) reste refusée.
+
+Plan technique de la PR 1 : intervalle → au corrigé, `representer:` devient
+`segments: <intervalle> vert` (aucun rendu neuf) ; cercle et solide → `solution: oui` ajouté
+au corrigé, comme ```courbe (V109), appris par les deux blocs (parseur, écran, PDF).
+
+## PR 1 — gestes du lycée (2026-11-30)
+
+- `serie-automatismes.ts` : `droitesAPlacer` lit `representer:` (corrigé `segments: … vert`) ;
+  `cerclesAPlacer` et `solidesATracer` (via `reponsesDessinees`, `solution: oui`).
+- ``trig : clé `solution: oui` (nœud `solved`), écran `TrigCircle.svelte`, PDF en vert ;
+``solide : `solution: oui` (`SolideSpec.solution`), `Espace.svelte` → `SolideGeste solution`,
+  PDF : flèche juste en vert. Les deux blocs résolus ne sont plus « à construire » (aucune case).
+- Mesure après : 2 472 modèles publiés figés (+4 : les 2 intervalles, le cercle, le solide).
+- PDF compilé par `scripts/fiches/compile-prod.mjs` (compilateur de la prod) sur les 4 vrais
+  modèles : énoncé vide, corrigé juste (intervalle vert à crochets, M vert à π/6, flèche verte A→I).
+- Remarque pour David : le modèle de Tle « tracer une combinaison linéaire » écrit « Touche
+  l'extrémité de la flèche » (phrase d'écran), imprimée telle quelle dans la série.
