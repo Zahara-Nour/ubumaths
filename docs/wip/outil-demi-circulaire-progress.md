@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, ouverture._
+_Mis à jour le 2026-11-30, après le commit de l’outil 88 (avant PR)._
 
-- **État** : lot réservé (outil 88), phase 0 envoyée à David · **Prochaine action** : coder après sa
-  réponse (tests rouges d'abord) · **En attente de David** : réponse à la phase 0 ci-dessous ·
+- **État** : outil 88 codé (83f59fa893), tests verts, rendu vu à l'écran (WebKit) · **Prochaine
+  action** : revue `code-reviewer` (lancée, la relancer si perdue au /clear), puis PR et `pnpm pr:merger` · **En attente de David** : rien ·
   **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-outil-demi-circulaire`,
   `feat/outil-demi-circulaire`.
 
@@ -26,3 +26,8 @@ pas son comportement : proposé ici.
 ### 2026-11-30 — ouverture
 
 - Lot pris par `pnpm outils lancer` ; worktree prêt. Phase 0 envoyée.
+- David valide (`forme: demi-disque`, diamètre en bas, gauche → droite).
+- Code : option `forme:` (parseur, `spec.pieShape`), scène de 270° à 450° (`PieScene.half`,
+  `spreadHalfOutsideMarkers`), viewBox coupé sous le diamètre, nom « Diagramme semi-circulaire »,
+  fiche du catalogue (réglage + exemple). Tests : `demi-disque.test.ts` (15, rouges avant), un test
+  navigateur dans `StatChart.svelte.test.ts`. Vu à l'écran sur `/aide-ecriture/blocs/statistiques`.
