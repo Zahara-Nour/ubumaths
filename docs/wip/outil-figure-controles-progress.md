@@ -8,13 +8,13 @@ status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 1b codé, avant la PR._
+_Mis à jour le 2026-11-30, 1b revu, PR en cours._
 
-- **État** : 1a livré (#3472). 1b codé et commité sur la branche (§ 3) : tests verts (24 + 2 d'écran), typecheck 0, cliquet, lint:fast, docs à jour ; `main` fusionné. Revue `code-reviewer` (Opus) lancée, rapport pas encore lu.
-- **Prochaine action** : relancer la revue si son rapport est perdu (même brief : diff `origin/main...HEAD -- src`, réponses justes jugées fausses / fausses jugées justes, régression du symétrique), corriger, puis UN push, PR, `pnpm pr:merger <n>`. Puis 1c, puis la phase 0 de l'outil 71.
+- **État** : 1a livré (#3472). 1b codé, revu (Opus : bloquant et important corrigés, § 3), PR ouverte sur `feat/outil-figure-controles`.
+- **Prochaine action** : suivre la CI de la PR 1b, `pnpm pr:merger <n>`. Puis 1c (triangle avec un angle non adjacent, § 1c), puis la phase 0 de l'outil 71.
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que `figure-rendu` : `merge origin/main` avant chaque PR (ligne « Vérifié le… » de `docs/systeme/ubumark.md` : prendre celle de `main`, y remettre ses mentions 1a et 1b). Ligne `Doc-inchangée:` à mettre dans un commit pour `docs/systeme/utilitaires-et-demos.md` (le catalogue gagne un exemple, la doc du mécanisme ne change pas). Serveur de dev de la session sur 5177 (à arrêter).
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles`.
+- **Pièges en cours** : même module que `figure-rendu` : `merge origin/main` avant chaque PR (ligne « Vérifié le… » de `docs/systeme/ubumark.md` : prendre celle de `main`, y remettre ses mentions). Machine chargée : des tests à 5 s sur un `import` dynamique échouent en lot et passent seuls.
+- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles` (retiré par `pr:merger`).
 
 ---
 
@@ -143,3 +143,9 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
   `figure-a-completer-translation.svelte.test.ts` (2). Vu à l'écran (capture du navigateur du test) :
   flèche, tracé faux en orange, correction en pointillés verts, message. Aide à l'écriture : un exemple
   et une erreur (« Translation sans quadrillage »).
+- Revue Opus : 1 bloquant (un côté de polygone confondu avec la flèche : « triangle ABC par la translation
+  de A vers B », image juste jugée fausse et image sans [BB'] jugée juste) → la flèche n'est retirée que si
+  c'est un segment seul de l'auteur ; 1 important (« Il manque une partie du symétrique. » pour une
+  translation) → « Il manque une partie de l'image. » (`TRANSLATION_MISSING_FEEDBACK`). 3 tests rouges
+  avant. Laissés : image de la flèche tracée en plus → « pas à sa place » (la flèche n'est pas à
+  transformer, phase 0) ; quart de tour → message générique (hors phase 0).

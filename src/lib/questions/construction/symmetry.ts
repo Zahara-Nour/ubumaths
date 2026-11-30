@@ -80,6 +80,7 @@ export const TRANSLATION_REVERSED_FEEDBACK = (from: string, to: string) =>
 	`Tu as fait glisser dans le mauvais sens : la translation va de ${from} vers ${to}.`;
 export const TRANSLATION_OTHER_VECTOR_FEEDBACK = (from: string, to: string) =>
 	`Ta figure a bien glissé, mais pas de ${from} vers ${to} : compte les carreaux.`;
+export const TRANSLATION_MISSING_FEEDBACK = 'Il manque une partie de l’image.';
 export const TRANSLATION_FLIPPED_FEEDBACK =
 	'Une translation fait glisser la figure sans la retourner.';
 
@@ -278,7 +279,10 @@ function translationSettingOf(
 			`verifier: ${text} : la translation ne transforme que des segments et des polygones (la figure a une droite, une demi-droite ou un cercle ; lister les points : translation E ; F ; G de ${check.from} vers ${check.to})`
 		);
 	}
-	const traced = shapes.segments.filter((s) => !isArrow(s));
+	// Revue : seulement un segment seul de l'auteur, jamais un côté de polygone (triangle ABC
+	// par la translation de A vers B : [AB] se transforme)
+	const sides = (owner: string) => shapes.segments.filter((s) => s.owner === owner).length;
+	const traced = shapes.segments.filter((s) => !isArrow(s) || sides(s.owner) > 1);
 	const source: Segment[] = traced
 		.filter((s) => !listed || s.ends.every((name) => name !== null && listed.has(name)))
 		.map(({ a, b }) => ({ a, b }));
@@ -821,7 +825,11 @@ export function judgeSymmetry(
 
 	const pieces = mergeSegments([...figure, ...useful], eps);
 	if (expected.some((s) => coveringPiece(s, pieces, eps) === null)) {
-		return { status: 'incorrect', feedback: SYMMETRY_MISSING_FEEDBACK };
+		return {
+			status: 'incorrect',
+			feedback:
+				check.kind === 'translation' ? TRANSLATION_MISSING_FEEDBACK : SYMMETRY_MISSING_FEEDBACK
+		};
 	}
 	if (overshoot) return { status: 'incorrect', feedback: OVERSHOOT_FEEDBACK };
 	return { status: 'correct' };

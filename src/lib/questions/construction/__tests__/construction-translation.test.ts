@@ -14,10 +14,10 @@ import { constructionPositions, constructionShapes } from '../positions';
 import { assertConstructionChecks, judgeConstruction } from '../judge';
 import {
 	TRANSLATION_FLIPPED_FEEDBACK,
+	TRANSLATION_MISSING_FEEDBACK,
 	TRANSLATION_NOT_IN_PLACE_FEEDBACK,
 	TRANSLATION_OTHER_VECTOR_FEEDBACK,
-	TRANSLATION_REVERSED_FEEDBACK,
-	SYMMETRY_MISSING_FEEDBACK
+	TRANSLATION_REVERSED_FEEDBACK
 } from '../symmetry';
 import { OVERSHOOT_FEEDBACK } from '../polygon';
 import { solutionLines } from '../drawing';
@@ -129,6 +129,27 @@ describe('translation : juste', () => {
 		expect(judge(withSegment, answer(...IMAGE))).toEqual({ status: 'correct' });
 	});
 
+	it('revue : triangle ABC par la translation de A vers B, le côté [AB] se transforme aussi', () => {
+		const abc = [
+			'fenetre: 0 ; 12 ; 0 ; 8',
+			'grille: 1',
+			'verifier: translation de A vers B',
+			'---',
+			'A = point(1, 1)',
+			'B = point(4, 2)',
+			'C = point(2, 4)',
+			'polygone(A, B, C)'
+		].join('\n');
+		// Image : B(4 ; 2), B'(7 ; 3), C'(5 ; 5)
+		expect(judge(abc, answer(seg(4, 2, 7, 3), seg(7, 3, 5, 5), seg(5, 5, 4, 2)))).toEqual({
+			status: 'correct'
+		});
+		expect(judge(abc, answer(seg(7, 3, 5, 5), seg(5, 5, 4, 2)))).toEqual({
+			status: 'incorrect',
+			feedback: TRANSLATION_MISSING_FEEDBACK
+		});
+	});
+
 	it('liste de points : seulement les traits entre ces points', () => {
 		expect(judge(figure('translation E ; F de A vers B'), seg(7, 4, 10, 4))).toEqual({
 			status: 'correct'
@@ -192,7 +213,7 @@ describe('translation : erreurs', () => {
 	it('incomplète : « il manque » ; qui dépasse : message d’aujourd’hui', () => {
 		expect(judge(TRIANGLE, answer(IMAGE[0], IMAGE[1]))).toEqual({
 			status: 'incorrect',
-			feedback: SYMMETRY_MISSING_FEEDBACK
+			feedback: TRANSLATION_MISSING_FEEDBACK
 		});
 		expect(judge(TRIANGLE, answer(seg(7, 4, 11, 4), IMAGE[1], IMAGE[2]))).toEqual({
 			status: 'incorrect',
@@ -211,6 +232,7 @@ describe('translation : erreurs', () => {
 		expect(TRANSLATION_OTHER_VECTOR_FEEDBACK('A', 'B')).toBe(
 			'Ta figure a bien glissé, mais pas de A vers B : compte les carreaux.'
 		);
+		expect(TRANSLATION_MISSING_FEEDBACK).toBe('Il manque une partie de l’image.');
 		expect(TRANSLATION_FLIPPED_FEEDBACK).toBe(
 			'Une translation fait glisser la figure sans la retourner.'
 		);
