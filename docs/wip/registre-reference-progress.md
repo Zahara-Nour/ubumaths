@@ -1,27 +1,28 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .réciproque mergée (#3453) ; suite : .dériver f nommée
+status: Q1 (étape 3) : .dériver f nommée mergée (#3456) ; suite : petite PR (vérif #1620, Copier)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3455._
+_Mis à jour le 2026-11-30, après #3456._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453 et #3455 mergées.
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455 et #3456 mergées.
   #3453 : `.réciproque` est au registre (`reciprocal`), calcul commun avec l'Atelier
   (`mathAST/cli/core/reciprocal-answer.ts`), réponse « formule, départ → arrivée », 25 lignes
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
   Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
   à plusieurs variables est refusée (Q-R7).
-- **Prochaine action** : PR `.dériver f` → `f'(x) = …` ouverte, revue faite et corrigée, suite
-  entière verte : `pnpm pr:merger <n>` attend la CI et merge. Après le merge : réécrire ce bloc,
-  dire à David les points listés ci-dessous. Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
-- **En attente de David** : rien de bloquant. À lui DIRE avec la PR : le calcul faux de
-  `.dériver f(x,y) ; y` a été corrigé ici au lieu d'aller aux écarts (le refus propose cette
-  commande) ; la vérif d'écran `atelier-calcul` #1620 est rouge depuis la PR H-b (ligne périmée :
-  `.dériver \ln(3x)` → `1/x, pour x > 0`) ; `.diff g` avec g(x) = f(2x)+f(x) non déplié au
-  registre. Q-R6 (formes `√x/x` et `ln(x)/ln(10)`) non tranchée.
+- **Prochaine action** : (1) Petite PR validée par David le 2026-11-30 : vérif d'écran
+  `atelier-calcul` #1620, attendu `.dériver \ln(3x)` → `1/x, pour x > 0` (ligne périmée depuis la
+  PR H-b) ; bouton Copier d'une dérivée nommée : la formule seule, `2x`, sans `f′(x) = `
+  (`answerToCopy`, `copy-text.ts`). (2) PR à part, sonde d'abord (Atelier, `.intégrer`,
+  `.simplifier`) : avec `a := 2`, `.dériver a*x+1` doit répondre 2 comme `.dériver f` (validé
+  sur le principe). (3) Puis `f(x) = …` au registre, avec l'écart V155 (`.dériver g`,
+  g(x) = f(2x)+f(x), non déplié), puis `pnpm math` (étape 4).
+- **En attente de David** : rien. Validé le 2026-11-30 : le correctif de
+  `.dériver f(x,y) ; y` est resté dans #3456. Q-R6 (formes `√x/x` et `ln(x)/ln(10)`) non tranchée.
   Dits à David, sans réponse, à ne pas traiter sans lui : `.réciproque f+1` (f à deux
   variables) lit encore f comme une lettre ; `.réciproque f(x)+1` répond « Je ne sais pas
   calculer… ».
@@ -41,8 +42,10 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-deriver-f` ·
-  `feat/registre-deriver-fonction-nommee`.
+- **Worktree / branche** : à créer pour la petite PR. L'ancien,
+  `ubumaths-wt-registre-reference-deriver-f` (`feat/registre-deriver-fonction-nommee`, #3456
+  mergée), est gardé par `pr:merger` : il porte 1 commit local de journal (7e08852dd2), repris
+  dans ce bloc ; son retrait demande l'accord de David (suppression de branche non fusionnée).
 
 ---
 
