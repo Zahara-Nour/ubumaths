@@ -137,10 +137,10 @@ async function drawStraights(container: HTMLElement) {
 
 describe('case « figure » : symétrique d’une droite, d’une demi-droite, d’un cercle', () => {
 	it('tout juste : pas de message, pas de correction', async () => {
-		let { container, rect } = await rendered();
+		const { container } = await rendered();
 		await drawStraights(container);
 		tool(container, 'compas').click();
-		rect = await zone(container);
+		const rect = await zone(container);
 		tap(rect, 9.05, 6.05);
 		tap(rect, 9.05, 7.05);
 		await expect.poll(() => all(container, 'cercle-eleve').length).toBe(1);
@@ -151,10 +151,10 @@ describe('case « figure » : symétrique d’une droite, d’une demi-droite, d
 	});
 
 	it('cercle au bon centre, trop grand : message, la correction dessine les trois images', async () => {
-		let { container, rect } = await rendered();
+		const { container } = await rendered();
 		await drawStraights(container);
 		tool(container, 'compas').click();
-		rect = await zone(container);
+		const rect = await zone(container);
 		tap(rect, 9.05, 6.05);
 		tap(rect, 9.05, 7.95);
 		await expect.poll(() => all(container, 'cercle-eleve').length).toBe(1);
