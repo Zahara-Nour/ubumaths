@@ -26,6 +26,7 @@ import {
 	reciprocalLineRefusal,
 	reciprocalOfExpression,
 	reciprocalOfNamedFunction,
+	typedVariable,
 	type ReciprocalConclusion
 } from '../core/reciprocal-answer';
 
@@ -66,7 +67,9 @@ export class ReciprocalCommand extends BaseCommand {
 		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
 		const ast = parse(body, parserOptions).ast;
 		if (ast === undefined) return refusal(`Je n'ai pas su lire « ${body} ».`);
-		return resultOf(reciprocalOfExpression(withSessionValues(ast, ctx, null), on, body));
+		// La variable se lit sur ce qui est tapé : une valeur de la session ne la remplace pas
+		const computed = withSessionValues(ast, ctx, typedVariable(ast));
+		return resultOf(reciprocalOfExpression(computed, on, body));
 	}
 
 	/** La fonction de la session que la ligne cite par son nom (`f`, `f(x)`), ou `null`. */
@@ -94,7 +97,7 @@ export class ReciprocalCommand extends BaseCommand {
  * L'expression calculée : les fonctions de la session remplacées par leur
  * définition, ses valeurs par leur nombre — sauf la lettre de la fonction.
  */
-function withSessionValues(ast: MathNode, ctx: CommandContext, letter: string | null): MathNode {
+function withSessionValues(ast: MathNode, ctx: CommandContext, letter: string): MathNode {
 	const state = ctx.evalState;
 	if (state === undefined) return ast;
 	let expanded = ast;

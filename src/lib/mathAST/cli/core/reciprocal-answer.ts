@@ -103,6 +103,21 @@ export function reciprocalRelationRefusal(ast: MathNode): string | null {
 	return `On cherche la réciproque d'une fonction, pas d'une ${kind}.`;
 }
 
+/** La variable parmi les lettres d'une expression : x, sinon la seule lettre, sinon x. */
+function variableAmong(letters: readonly string[]): string {
+	if (letters.includes(DEFAULT_LETTER)) return DEFAULT_LETTER;
+	return letters.length === 1 ? letters[0] : DEFAULT_LETTER;
+}
+
+/**
+ * La variable de l'expression TAPÉE, à lire avant d'y remplacer les valeurs
+ * de la session : `x := 3` puis `.réciproque 2x+3` cherche la réciproque de
+ * x ↦ 2x+3, pas celle de la constante 9.
+ */
+export function typedVariable(ast: MathNode): string {
+	return variableAmong([...getVariables(hideIndexedNames(ast, latinBase).node)]);
+}
+
 /**
  * La réciproque d'une EXPRESSION tapée, sans nom (`.réciproque 2x+3 [sur I]`).
  *
@@ -121,11 +136,7 @@ export function reciprocalOfExpression(
 	// `x_1` est une autre lettre que x, et une variable pour le calcul (`.réciproque x_1^2 + 1`)
 	const expression = hideIndexedNames(ast, latinBase).node;
 	const letters = [...getVariables(expression)];
-	const letter = letters.includes(DEFAULT_LETTER)
-		? DEFAULT_LETTER
-		: letters.length === 1
-			? letters[0]
-			: DEFAULT_LETTER;
+	const letter = variableAmong(letters);
 	// Des lettres en plus de la variable (`.réciproque a x + b`) : le refus de
 	// toute commande à paramètres (mesuré le 2026-10-14)
 	const parameters = letters.filter((name) => name !== letter).sort();

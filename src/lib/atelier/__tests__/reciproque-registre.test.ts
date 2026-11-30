@@ -243,6 +243,10 @@ describe('.réciproque : la forme de la réponse (phase 0 du 2026-11-30)', () =>
 describe('.réciproque : ce que le registre lit de sa session', () => {
 	it('les valeurs et les fonctions de la session valent leur définition', () => {
 		expect(registre('.réciproque a*x+1', ['a := 2']).texte).toBe('(x-1)/2, ℝ → ℝ');
+		// La variable n'est pas une valeur : `x := 3` ne fait pas de 2x+3 une constante
+		expect(registre('.réciproque 2x+3', ['x := 3']).texte).toBe('(x-3)/2, ℝ → ℝ');
+		expect(registre('.réciproque 2t+3', ['t := 3']).texte).toBe('(t-3)/2, ℝ → ℝ');
+		expect(registre('.réciproque a*t+1', ['a := 2']).texte).toBe('(t-1)/2, ℝ → ℝ');
 		expect(registre('.réciproque f', ['a := 2', '.def f(x) = a*x+1']).texte).toBe(
 			'f⁻¹(x) = (x-1)/2, ℝ → ℝ'
 		);

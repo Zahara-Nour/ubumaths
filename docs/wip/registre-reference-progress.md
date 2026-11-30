@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .réciproque écrite sur la branche, suite entière verte, revue à faire
+status: Q1 (étape 3) : .réciproque écrite et revue, PR à merger
 ---
 
 ## Reprendre ici
@@ -12,15 +12,9 @@ _Mis à jour le 2026-11-30, après #3441 (écriture de `.réciproque` en cours).
   `.limite` est au registre (`limit`), calcul commun avec l'Atelier
   (`mathAST/cli/core/limit-answer.ts`), le registre rend la valeur seule, 28 lignes de corpus,
   une équation est refusée. Écart V153 inscrit (`avec` / `dans` non lus par `.limite`).
-- **Prochaine action** : `.réciproque` ÉCRITE et commitée sur la branche (section « Écriture »
-  en fin de journal), PR pas encore ouverte. Suite serveur ENTIÈRE passée le
-  2026-11-30 : 73 609 verts, 3 échecs corrigés ou rejoués verts (2 anciens tests de
-  `familles-et-points-isoles.test.ts` mis à jour, « de f » → « de cette fonction » ; 1
-  dépassement de 5 s dans `scripts/__tests__`, vert seul) ; `check:incremental` 0. Reste :
-  (2) `types:cliquet` ; (3) `git merge origin/main` (branche en retard) ; (4) revue
-  `code-reviewer` en Opus (mathAST) ; (5) `pnpm voir` d'une ligne `.réciproque` dans l'Atelier
-  (la forme affichée a changé) ; (6) `docs:check-a-jour --depuis origin/main`, PR, CI,
-  `pnpm pr:merger`. Puis montrer à David les messages de refus réécrits (textes entiers).
+- **Prochaine action** : `.réciproque` écrite, revue (Opus) et vue à l'écran : ouvrir la PR,
+  CI, `pnpm pr:merger`. Puis montrer à David les messages de refus réécrits (textes entiers)
+  et lui poser Q-R7 (section « Revue et vérifications » en fin de journal).
   Ensuite PR à part : `.dériver f` → `f′(x) = …` quand la fonction est nommée (sonde d'abord),
   puis `f(x) = …`, puis `pnpm math` (étape 4).
 - **En attente de David** : rien (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
@@ -1969,3 +1963,21 @@ valeur (a = 2) pour l'étudier. » · `.réciproque` → « Écris la fonction a
 - **Tests** : `atelier/__tests__/reciproque-registre.test.ts` (53 lignes de la sonde en parité,
   forme Q-R1, sans nom, nommée, Q-R2, Q-R3, R7, R5, session du registre, ce qui reste à
   l'Atelier). Preuve rouge : sans la commande enregistrée, 88 échecs (corpus + parité).
+
+### Revue et vérifications (2026-11-30)
+
+- **`code-reviewer` Opus** : aucun bloquant ; 49 lignes sondées registre et Atelier côte à côte,
+  ensembles et crochets vérifiés à la main. Un point important, corrigé : `x := 3` puis
+  `.réciproque 2x+3` répondait « Une fonction constante n'a pas de réciproque. » au registre
+  (la valeur de la session remplaçait la variable). La variable se lit maintenant sur
+  l'expression tapée (`typedVariable`), avant le remplacement des valeurs ; 3 lignes de test.
+  `ReadingMode` n'est plus déclaré deux fois (`atelier/parse.ts` réexporte celui du registre).
+- **Laissé, à dire à David (Q-R7)** : `.def f(x,y) = x+y` puis `.réciproque f` répond
+  `f, ℝ → ℝ` au registre (f lue comme une lettre) ; un refus serait plus juste. Texte du
+  registre `π x` (avec espace) pour `.réciproque x/π`, que l'Atelier ne lit pas : pas une
+  régression.
+- **Écran** : `e2e/verifs/atelier-reciproque.spec.ts` (2 tests, Chrome) : formule et ensembles
+  sur la ligne, carte f⁻¹, refus « pas bijective » aux formules composées. Captures lues.
+- **Suite serveur entière** après correctif : 73 713 verts, 1 dépassement de 5 s
+  (`scripts/__tests__/ci-lint-fichiers.test.ts`), vert rejoué seul. `check:incremental` 0,
+  `types:cliquet` tenu (1 erreur de type corrigée dans le nouveau test).
