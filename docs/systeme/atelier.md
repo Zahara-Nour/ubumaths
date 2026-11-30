@@ -1596,8 +1596,28 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > déplie lui-même une fonction de sa session dans toutes ses commandes
 > (`mathAST/cli/core/session-functions.ts`, détail dans
 > [mathast/README.md](mathast/README.md)) : `.intégrer f`, `.résoudre f(x) = 4`, `.domaine f`
-> répondent comme dans l'Atelier. « sur », « pour », « si » derrière la formule et les suites
-> récurrentes restent propres à l'Atelier. Tests : `definition-registre.test.ts`.
+> répondent comme dans l'Atelier. « sur », « pour », « si » derrière la formule restent propres
+> à l'Atelier. Tests : `definition-registre.test.ts`.
+>
+> **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
+> détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
+> comme une récurrence d'ordre 1 (rangée dans `EvalState.recurrences`, jamais reçue de
+> l'Atelier), calcule ses termes (`u(5)`, `u_5`), lit `u_n` et `u_{n+1}` comme `u(n)` et
+> `u(n+1)` dans les commandes et refuse une récurrence citée dans une commande, avec les
+> messages de l'Atelier. Trois écritures valent **aussi dans l'Atelier** (`calcul.ts`, mêmes
+> lecteurs de texte que le registre) : l'écriture du cours `u_n = 2n+1` et
+> `u_{n+1} = 0,5u_n+3` définit la suite (`withCallNotation` ; avant : `faux`) ; le premier terme
+> d'une récurrence s'écrit, sur la ligne (`u(n+1) = 2u(n)+1 avec u(0) = 3`) ou seul ensuite
+> (`u(0) = 3`, `u_0 = 3`, `recurrenceFirstTerm` : rang 0 ou 1 seulement, u déjà récurrente —
+> un autre rang ou une suite explicite restent un test d'égalité) ; `.limite u` sans « en … »
+> d'une suite explicite répond la limite en +∞ (`limit.ts` ; une récurrence : le refus de
+> `.limite u en +∞`). Un premier terme écrit sur la ligne est vérifié AVANT de créer la carte
+> (`firstTermValue`, règle S1 : un nombre ou le nom d'une valeur — `avec u(0) = 1/3` est refusé
+> et ne crée rien). Le registre, lui, accepte `1/3` et refuse comme l'Atelier un nom déjà pris
+> (« « f » est déjà une fonction… », « « a » est déjà un nombre… », « u_0 existe déjà… »), la
+> dérivée et la réciproque d'une suite (« « u » est une suite : elle ne se dérive pas. »). La
+> carte garde ses champs « premier terme » et « à partir du rang ». Tests :
+> `suites-registre.test.ts`.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant
