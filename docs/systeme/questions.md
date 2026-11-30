@@ -630,10 +630,12 @@ moins de 2 ou plus de 8 éléments, moins de 3 ou plus de 10 étiquettes différ
 élément sans étiquette quand d'autres en ont, `[_]` dans un élément, deux éléments identiques ; `case:`
 écrite ; « ordre indifférent ». Deux éléments (ou deux étiquettes écrites différemment) identiques après
 tirage : le tirage est refait (`associerTextsCollide`) ; après 100 essais → échec, message au prof.
-Courbe dans un élément (lot 2, ` ```courbe ` en retrait, clôture ```; détail
-[ubumark.md](ubumark.md)) : variables de la courbe résolues au tirage, comparaison des éléments sur leur
-texte entier ; une courbe à placer dans un élément n'est pas une case (`assignBlankIndices` l'écarte, le
-parseur associer la refuse) ; au plus 6 éléments.
+Bloc dans un élément (` ```courbe ` au lot 2, tout bloc d'affichage à l'outil 27 : figure, variation,
+horloge, diagrammes… ; en retrait, clôture ```; détail [ubumark.md](ubumark.md)) : variables du bloc
+résolues au tirage, comparaison des éléments sur leur texte entier ; un bloc à case dans un élément
+(courbe ou droite à placer, horloge à régler, tableau à compléter…) n'est pas une case :
+`assignBlankIndices` écarte tout bloc à case et tout tableau à compléter situé dans un associer FERMÉ
+(`inAssocierOf`), le parseur associer le refuse ; au plus 6 éléments.
 Texte à trous (``trous, chantier [`trous-etiquettes`](../archive/wip/trous-etiquettes-progress.md),
    outils-manquants n° 34 ; `trous-parser.ts`, `findTrousToPlace`) : le prof écrit son texte, chaque trou
    étant sa bonne étiquette entre crochets hors formule (`[arithmétique]`, `[$r$]`), et `intrus: a ; b` en
