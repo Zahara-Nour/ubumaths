@@ -9,12 +9,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3449._
+_Mis à jour le 2026-11-30, après #3449 et son `db:migrate`._
 
 - **État** : lot 1 (listes) en prod. Lot 2 (suites) : 5 brouillons en prod (ids dans les fichiers, § 3 quinquies),
-  migration de rangement mergée (#3449), pas encore jouée en prod (seule en attente).
-- **Prochaine action** : `db:migrate` (David, depuis le dépôt principal) et vérification en prod ; relecture
-  dans `/dev/modeles`, publication (`publier-lot.ts`, David). Ensuite lot 3 (analyse).
+  rangés en prod (#3449, `db:migrate` par David, vérifié).
+- **Prochaine action** : relecture par David dans `/dev/modeles?statut=draft&titre=Python` (les 5 seuls),
+  verdicts dans `question_template_reviews` ; publication (`publier-lot.ts`, David). Ensuite lot 3 (analyse).
 - **En attente de David** : effacer ou non les 2 fichiers d'essai non suivis du worktree
   `ubumaths-wt-questions-1spe-programmes-suites` (`e2e/verifs/lot-1spe-programmes.spec.ts`, `lot-1spe-cas.json`) ;
   le worktree et sa branche mergée restent là jusqu'à sa réponse.
@@ -154,7 +154,8 @@ Lot 2 mergé (#3446). Brouillons créés par David (`create-questions --publier`
 rangement) : 47213fe6 (236), 44196bc2 (237), 1534a5f4 (238, Dénombrement › factorielle), cb9886cf (239),
 e3835833 (380). Migration générée `20261130070719_questions_1spe_programmes_2_rangement_tags` + fixture ;
 `migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (prod lue : 5 `draft` sans nœud
-ni tag, points sur le nœud ou sa sous-notion). Accès : personne de plus (brouillons). Mergée (#3449).
+ni tag, points sur le nœud ou sa sous-notion). Accès : personne de plus (brouillons). Mergée (#3449). `db:migrate` lancé par David ; vérifié en prod : les 5
+brouillons sur leur nœud, chacun avec son seul point, `updated_at` inchangé.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
