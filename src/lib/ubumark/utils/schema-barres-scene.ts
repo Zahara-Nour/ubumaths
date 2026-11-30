@@ -240,7 +240,10 @@ export function buildSchemaBarresScene(
 		}
 		let x = left;
 		let plainEnd = left;
-		for (const segment of bar.segments) {
+		// Accolade partielle (`[? ; ?] = 48`) : du début du premier au bout du dernier segment couvert
+		let braceStart = left;
+		let braceEnd = left;
+		bar.segments.forEach((segment, index) => {
 			const width = segment.length * unit;
 			rects.push({ x, y: top, width, height: BAR_HEIGHT, dashed: segment.missing });
 			if (segment.label !== '') {
@@ -253,19 +256,23 @@ export function buildSchemaBarresScene(
 					width: Math.max(width, schemaBarresTextWidth(segment.label))
 				});
 			}
+			if (index === bar.braceSegments?.from) braceStart = x;
 			x += width;
 			if (!segment.missing) plainEnd = x;
-		}
+			if (index === bar.braceSegments?.to) braceEnd = x;
+		});
+		// Sans crochets : toute la barre, jusqu'au bout du dernier segment plein
+		if (bar.braceSegments === undefined) braceEnd = plainEnd;
 		lastBottom = top + BAR_HEIGHT;
 		let rowBottom = lastBottom;
 		if (bar.brace !== undefined) {
 			const braceTop = lastBottom + BRACE_OFFSET;
-			braces.push(horizontalBrace(left, plainEnd, braceTop));
+			braces.push(horizontalBrace(braceStart, braceEnd, braceTop));
 			const textY = braceTop + BRACE_HEIGHT + BRACE_TEXT_GAP + BRACE_TEXT_HEIGHT / 2;
 			braceTexts.push({
 				kind: 'brace',
 				text: bar.brace,
-				x: (left + plainEnd) / 2,
+				x: (braceStart + braceEnd) / 2,
 				y: textY,
 				anchor: 'middle',
 				width: schemaBarresTextWidth(bar.brace)

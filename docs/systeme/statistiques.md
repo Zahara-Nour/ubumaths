@@ -11,7 +11,7 @@ couvre:
 
 # Statistiques et probabilités (`src/lib/statistics/`)
 
-> Vérifié contre le code le 2026-10-10 ; espaces de groupement le 2026-10-23 ; barres à construire le 2026-10-28 ; échelle à choisir le 2026-10-29 ; boîte à moustaches le 2026-11-01, à construire le 2026-11-01 ; barres dessinées au corrigé (`solution: oui`) le 2026-11-28. Usage dans l'atelier : [atelier.md](atelier.md)
+> Vérifié contre le code le 2026-10-10 ; espaces de groupement le 2026-10-23 ; barres à construire le 2026-10-28 ; échelle à choisir le 2026-10-29, grandes échelles (outil 36) le 2026-11-30 ; boîte à moustaches le 2026-11-01, à construire le 2026-11-01 ; barres dessinées au corrigé (`solution: oui`) le 2026-11-28. Usage dans l'atelier : [atelier.md](atelier.md)
 > (§ « Liens avec `mathAST` et `statistics` ») ; syntaxe des blocs statistiques :
 > [ubumark.md](ubumark.md) (genres de `stat-chart`). Cette doc ne décrit que le **calcul**.
 
@@ -229,7 +229,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 - **Questions** : aucun import direct (`git grep` sur `src/lib/questions`, `src/lib/exercises`).
   Une question qui affiche un bloc statistique passe par ubumark ; un diagramme en barres à
   construire (`placer:`, `axe:` jusqu'à 100 au plus, `STAT_CHART_LIMITS.placeAxisMax`, ou
-  `axe: à choisir` : l'élève choisit l'échelle, case en plus — [ubumark.md](ubumark.md)) aussi : le
+  `axe: à choisir` : l'élève choisit l'échelle, case en plus, données jusqu'à 1000 —
+  [ubumark.md](ubumark.md)) aussi : le
   générateur lit ses barres par `parseStatChartContent` (`generator/build-answer.ts`), l'effectif
   attendu est celui que le parseur a compté. Au premier niveau de l'énoncé seulement : en retrait,
   cité ou ouvert sur la ligne d'un item (`- ```barres`), `findBarsToPlace` le marque imbriqué et le

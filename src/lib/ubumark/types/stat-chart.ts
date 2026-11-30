@@ -344,7 +344,13 @@ export const CLASS_INDICATORS: readonly StatChartIndicator[] = [
 ];
 
 /** Ce qu'affiche la légende d'un diagramme circulaire (`étiquettes:`) */
-export const STAT_CHART_LABELS = ['pourcentages', 'effectifs', 'angles', 'aucune'] as const;
+export const STAT_CHART_LABELS = [
+	'pourcentages',
+	'effectifs',
+	'angles',
+	'fractions',
+	'aucune'
+] as const;
 export type StatChartLabels = (typeof STAT_CHART_LABELS)[number];
 
 /** Forme d'un diagramme circulaire (`forme:`) : disque entier, ou demi-disque (outil 88) */

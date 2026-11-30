@@ -19,6 +19,7 @@ import { unitsAreCompatible } from '#lib/mathAST/units/conversion.ts';
 import type { Unit } from '#lib/mathAST/units/types.ts';
 import { extractUnitFromLatex, parseUnitExpression } from './parser';
 import { houseQuantityToLatex } from './validator';
+import { longDurationKeys } from './composite-duration';
 
 // ============================================================================
 // CONSTANTES
@@ -80,6 +81,7 @@ function magnitudeUnits(unit: Unit): readonly string[] | null {
  *
  * - les unités imposées (lisibles) d'abord ;
  * - puis les unités scolaires de la grandeur de chaque réponse attendue ;
+ * - jours et semaines, mois et années, quand la réponse attendue les écrit ;
  * - grandeur introuvable → un petit jeu générique ;
  * - aucun trou à unité → aucune touche.
  *
@@ -107,6 +109,8 @@ export function unitKeysFor(
 		const unit = expectedUnit(answer);
 		const group = unit ? magnitudeUnits(unit) : null;
 		(group ?? FALLBACK_UNITS).forEach(add);
+		// Jours, semaines, mois, années : seulement quand l'attendu les écrit
+		longDurationKeys(answer).forEach(add);
 	}
 
 	return keys;

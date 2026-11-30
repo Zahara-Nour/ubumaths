@@ -96,6 +96,25 @@ describe('StatChart — circulaire', () => {
 		expect(box.height).toBeLessThan(box.width * 0.7);
 	});
 
+	// Outil 44 : la part en étage dans la légende, « 1/5 » pour les lecteurs d'écran
+	it('étiquettes: fractions : numérateur au-dessus du dénominateur', async () => {
+		const node = parseStatChartContent(
+			'circulaire',
+			'étiquettes: fractions\nOrange = 2\nCitron = 8'
+		);
+		const screen = await render(StatChart, { target: mainElement(), props: { node } });
+		const fraction = screen.container.querySelector('.stat-fraction') as HTMLElement;
+		const [num, den] = [...fraction.children] as HTMLElement[];
+
+		expect(num.textContent).toBe('1');
+		expect(den.textContent).toBe('5');
+		expect(num.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+			den.getBoundingClientRect().top + 1
+		);
+		expect(fraction.getAttribute('aria-hidden')).toBe('true');
+		expect(screen.container.querySelector('.stat-legende .sr-only')?.textContent).toBe('1/5');
+	});
+
 	it('autant de secteurs que la scène, une légende par catégorie', async () => {
 		const node = parseStatChartContent('circulaire', `${PIE}\nRien = 0`);
 		const scene = buildStatChartScene(node.spec!) as PieScene;
