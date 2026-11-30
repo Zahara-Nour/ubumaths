@@ -1140,19 +1140,21 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 																? [check.point, ...check.sides.flat()]
 																: check.kind === 'symetrique'
 																	? [...(check.points ?? []), check.by]
-																	: check.kind === 'triangle'
-																		? check.model
-																			? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
-																				[...check.model, check.points[0]]
-																			: [
-																					check.points[0],
-																					check.points[1],
-																					// En carreaux (n° 20), rien à nommer
-																					...check.lengths.flatMap((l) =>
-																						'source' in l ? l.source : []
-																					)
-																				]
-																		: check.points;
+																	: check.kind === 'translation'
+																		? [...(check.points ?? []), check.from, check.to]
+																		: check.kind === 'triangle'
+																			? check.model
+																				? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
+																					[...check.model, check.points[0]]
+																				: [
+																						check.points[0],
+																						check.points[1],
+																						// En carreaux (n° 20), rien à nommer
+																						...check.lengths.flatMap((l) =>
+																							'source' in l ? l.source : []
+																						)
+																					]
+																			: check.points;
 					for (const name of compositeBuiltNames(check)) builtBefore.add(name);
 					for (const name of names) {
 						if (isFigureMeasureCheck(check) && name === measuredVertex) continue;
@@ -1610,17 +1612,19 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 												? `colorier(${check.disc.expression})`
 												: check.kind === 'symetrique'
 													? `symetrique(${[...(check.points ?? []), check.by].join(';')})`
-													: check.kind === 'segment'
-														? `segment(${check.point}${check.end};${check.length}mm)`
-														: check.kind === 'segment_somme'
-															? `segment(${check.point}${check.end};${check.sides.map((s) => s.join('')).join('+')})`
-															: check.kind === 'codes'
-																? codesText(check)
-																: check.kind === 'pave'
-																	? `pave(${[...check.points, ...(check.back ?? [])].join(';')})`
-																	: check.kind === 'demidroite_par'
-																		? `demidroite(${check.points[0]};${check.points[1]})`
-																		: `droite(${check.points[0]};${check.points[1]})`
+													: check.kind === 'translation'
+														? `translation(${[...(check.points ?? []), check.from, check.to].join(';')})`
+														: check.kind === 'segment'
+															? `segment(${check.point}${check.end};${check.length}mm)`
+															: check.kind === 'segment_somme'
+																? `segment(${check.point}${check.end};${check.sides.map((s) => s.join('')).join('+')})`
+																: check.kind === 'codes'
+																	? codesText(check)
+																	: check.kind === 'pave'
+																		? `pave(${[...check.points, ...(check.back ?? [])].join(';')})`
+																		: check.kind === 'demidroite_par'
+																			? `demidroite(${check.points[0]};${check.points[1]})`
+																			: `droite(${check.points[0]};${check.points[1]})`
 							)
 							.join('|'),
 						type: 'graphical',
