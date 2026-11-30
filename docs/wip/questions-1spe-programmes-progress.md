@@ -9,18 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3462 (lot 3 mergé)._
+_Mis à jour le 2026-11-30, après #3486 (rangement du lot 3, `db:migrate` fait)._
 
-- **État** : lots 1 et 2 en prod. Tolérance des décimaux (#3459) et lot 3 analyse (#3462) mergés, PAS en prod.
-- **Prochaine action** : après le `deploy:prod`, brouillons du lot 3 en prod comme au lot 2 (§ 3 septies).
-- **En attente de David** : `pnpm deploy:prod` AVANT les brouillons du lot 3 (sans lui, la prod lit
-  `tolérance:` comme une clé inconnue : blocs en erreur, relecture comprise).
+- **État** : lots 1 et 2 publiés. v0.121.0 en prod (tolérance #3459, lot 3 #3462). Lot 3 : 4 brouillons en prod
+  sur leur nœud avec leur point (§ 3 octies).
+- **Prochaine action** : relecture du lot 3 par David, puis garde des niveaux et `publier-lot.ts` (lancés par David).
+- **En attente de David** : relecture dans `/dev/modeles?statut=draft&titre=Python` (les 4 modèles, rien d'autre).
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
   `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
   du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
-  `create-questions` en simulation sur `.env` (prod) refusé par le mode auto : sourcer `.env.local` d'abord.
-- **Worktree / branche** : aucun (worktree du lot 3 retiré, essai temporaire effacé avec l'accord de David).
+  Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
+- **Worktree / branche** : aucun (celui du rangement retiré par `pr:merger`).
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -197,6 +197,16 @@ Vérifications :
 - **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome ; essai temporaire `e2e/verifs/lot-1spe-programmes.spec.ts`
   - `lot-1spe-cas.json`, non commités) : les 12 solutions et 24 variantes justes → « Juste », les 43 erreurs
     typiques → « Faux » : 79/79 (2,9 min).
+
+## 3 octies. Lot 3 en prod : brouillons et rangement (2026-11-30)
+
+`pnpm deploy:prod` (v0.121.0, demandé par David) : tolérance et lot 3 en prod. Brouillons créés par David
+(`create-questions --publier`, `--dir` absolu du worktree de rangement) : 4803228a (279), 49060516 (288),
+3907ac69 (298), 39028797 (299) ; relevés en prod (draft, sans nœud). Migration générée
+`20261130200604_questions_1spe_programmes_3_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
+`security-auditor` : rien de bloquant. Accès : personne de plus (brouillons). Mergée (#3486). `db:migrate` lancé par
+David ; vérifié en prod : les 4 brouillons sur leur nœud (taux de variation, tangente, Fonction exponentielle ×2),
+chacun avec son seul point, `updated_at` inchangé.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
