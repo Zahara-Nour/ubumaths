@@ -19,7 +19,7 @@
  * ```echiquier (`lignes:`, `colonnes:`, `cases:` et les `autres` deviennent `choix lignes:`,
  * `choix colonnes:` et `données:`, triés : le tableau attendu ne part pas),
  * ```yohaku (chaque case à remplir devient `[?]`, les totaux sont écrits en `totaux:` : ils
- * ne se calculent plus sans la solution), ```motif (la dernière étape devient `etape: ? 3x5`,
+ * ne se calculent plus sans la solution), ```tableur (`attendu B2: ?`, une ligne par cellule `?`), ```motif (la dernière étape devient `etape: ? 3x5`,
  * la taille de sa boîte : la grille vide de l'élève ne change pas, son dessin ne part pas).
  * Lot 2, des lignes réécrites (David, journal § 7) :
  * - ```cubes `retrouver:` : `hauteurs: ? ? / 0 ?` (l'empreinte est la vue de dessus,
@@ -69,6 +69,7 @@ import {
 	parseYohakuContent,
 	YOHAKU_MASQUEE
 } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
 import {
 	choixEcrits,
 	findEchiquiersAConstruire,
@@ -154,6 +155,8 @@ const MOTIF_ETAPE = /^[ée]tape\s*:\s*(.*)$/i;
 const MOTIF_KEY = /^[A-Za-zÀ-ÿ]+\s*:/;
 const COLORIER_LINE = /^(colorier\s*:)(.*)$/i;
 const ATTENDU_LINE = /^(attendu\s*:)(.*)$/i;
+/** Formule de l'auteur d'une cellule de tableur : `attendu B2: =A2*2` */
+const ATTENDU_CELLULE_LINE = /^(attendu\s+\$?[A-Za-z]+\$?\d+\s*:)(.*)$/i;
 const RESERVE_LINE = /^réserve\s*:/i;
 /** `A=3` sur une droite : le nom avant `=` */
 const NAMED_TARGET = /^([^=\s]+)\s*=/;
@@ -868,6 +871,13 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		...leaks('trous', own(findTrousToPlace(statement)), (block) => !trousHasFilledHole(block.body)),
 		// Grille yohaku : la solution de l'auteur est la réponse, où qu'il soit
 		...leaks('yohaku', findYohakusARemplir(statement), yohakuMasked),
+		// Formule de tableur : chaque `attendu B2:` est la réponse d'une case, où qu'il soit
+		...leaks('tableur', findTableursARemplir(statement), (block) =>
+			block.body.every((line) => {
+				const m = ATTENDU_CELLULE_LINE.exec(line.trim());
+				return m === null || m[2].trim() === MASKED_VALUE;
+			})
+		),
 		// Échiquier : le tableau de l'auteur est la réponse, où qu'il soit
 		...leaks('echiquier', findEchiquiersAConstruire(statement), echiquierMasked),
 		// Motif à continuer : la dernière étape est la réponse
@@ -952,6 +962,10 @@ export function maskGestureAnswers(statement: string): string {
 	maskBlocks(findCalculsToProgram(statement), () => keyLine(ATTENDU_LINE, () => MASKED_VALUE));
 	maskBlocks(findHorlogesToPlace(statement), () => keyLine(PLACER_LINE, maskedPlacerValue));
 	maskBlocks(findYohakusARemplir(statement), maskYohaku);
+	// Formule de tableur : `attendu B2: ?` ; la grille reste (elle ne dit pas la formule)
+	maskBlocks(findTableursARemplir(statement), () =>
+		keyLine(ATTENDU_CELLULE_LINE, () => MASKED_VALUE)
+	);
 	maskBlocks(findSchemasBarresACompleter(statement), () => (line) => maskSchemaBarresLine(line));
 	maskBlocks(findEchiquiersAConstruire(statement), maskEchiquier);
 	maskBlocks(

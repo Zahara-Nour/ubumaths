@@ -812,6 +812,7 @@ export type BuildKind =
 	| 'robot'
 	| 'labyrinthe'
 	| 'yohaku'
+	| 'tableur'
 	| 'echiquier'
 	| 'motif'
 	| 'python'
@@ -836,6 +837,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'robot') return 'robot à produire ou à exécuter';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	if (kind === 'yohaku') return 'grille à remplir';
+	if (kind === 'tableur') return 'formule de tableur';
 	if (kind === 'echiquier') return 'échiquier à construire';
 	if (kind === 'motif') return 'motif à continuer';
 	if (kind === 'python') return 'programme Python';

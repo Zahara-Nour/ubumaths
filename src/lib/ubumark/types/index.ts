@@ -232,6 +232,8 @@ export type { EngrenagesNode, EngrenagesIssue, EngrenagesWheel } from './engrena
 // YOHAKU (bloc ```yohaku)
 export type { YohakuNode, YohakuIssue, YohakuSpec, YohakuCase, YohakuOperation } from './yohaku';
 
+// TABLEUR (bloc ```tableur)
+export type { TableurNode, TableurIssue, TableurSpec } from './tableur';
 // ÉCHIQUIER (bloc ```echiquier)
 export type { EchiquierNode, EchiquierIssue, EchiquierSpec } from './echiquier';
 

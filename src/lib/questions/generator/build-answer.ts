@@ -78,6 +78,8 @@ import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts
 import { expectedLabyrintheAnswer } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { expectedYohakuAnswer } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
+import { expectedTableurAnswer } from '#lib/ubumark/utils/tableur-answer.ts';
 import { parseEchiquierContent } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { expectedEchiquierAnswer } from '#lib/ubumark/utils/echiquier-answer.ts';
 import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
@@ -128,6 +130,8 @@ export function buildCaseCount(kind: BuildKind, source: string): number {
 	if (kind === 'ranger') return Math.max(1, parseRangerContent(source).labels.length);
 	if (kind === 'associer') return Math.max(1, parseAssocierContent(source).items.length);
 	if (kind === 'trous') return Math.max(1, parseTrousContent(source).answers.length);
+	// Formule de tableur : une case par cellule `?`
+	if (kind === 'tableur') return Math.max(1, parseTableurContent(source).spec?.cases.length ?? 1);
 	if (kind === 'courbe') {
 		const spec = parseCourbeContent(source).spec;
 		// Escalier à construire : une case par terme
@@ -215,6 +219,22 @@ export function buildAnswerOf(
 		// `etape: ?` n'existe que dans l'énoncé masqué d'une évaluation : sans dessin, rien à juger
 		if (node.spec.attendue === null) return { errors: [MOTIF_MASQUEE_DANS_LE_MODELE] };
 		return { answer: expectedMotifAnswer(node.spec) };
+	}
+	if (kind === 'tableur') {
+		// Formule de tableur : la cellule de rang `point`, la grille et les formules de l'auteur (le
+		// juge recalcule les deux formules sur des grilles d'essai)
+		const node = parseTableurContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		const spec = node.spec;
+		if (spec.cases.some((adresse) => spec.attendus[adresse] === null)) {
+			return { errors: [MASKED_IN_TEMPLATE] };
+		}
+		const cible = spec.cases[point];
+		if (cible === undefined) return { errors: ['cellule ? absente'] };
+		return { answer: expectedTableurAnswer(spec, cible) };
 	}
 	if (kind === 'yohaku') {
 		// Grille yohaku à remplir : l'opération, la solution de l'auteur et les totaux (le juge
