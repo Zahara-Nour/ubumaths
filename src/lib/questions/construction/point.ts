@@ -36,10 +36,12 @@ import {
 	constructedLinesIntersectionOf,
 	homothetyOf,
 	rotationOf,
+	translationOf,
 	type ConstructionCheck,
 	type PointCheck,
 	type PointHomothety,
-	type PointRotation
+	type PointRotation,
+	type PointTranslation
 } from '#lib/ubumark/types/construction.ts';
 import { isDrawnPoint, type DrawnObject } from './answer';
 import { basePointsOf, constructionOf, intersectTraits, isInFrame } from './instruments';
@@ -113,6 +115,10 @@ export const homothetyDistanceFeedback = (
 	ratio: number
 ) =>
 	`${typographic(center)}${typographic(name)} doit mesurer ${String(Math.abs(ratio)).replace('.', ',')} fois ${typographic(center)}${typographic(source)}.`;
+
+/** Outil n° 71c : glissé de B vers A au lieu de A vers B (message de l'outil n° 1, § 1b) */
+export const translationDirectionFeedback = (from: string, to: string) =>
+	`Tu as fait glisser dans le mauvais sens : la translation va de ${typographic(from)} vers ${typographic(to)}.`;
 
 export const notPerpendicularFeedback = (source: string, name: string) =>
 	`Le segment [${typographic(source)}${typographic(name)}] doit être perpendiculaire à l’axe.`;
@@ -288,10 +294,17 @@ function assertPlainPaper(
 		if (message) throw new PointAuthorError(`${label} : ${message}`);
 		return;
 	}
+	// Outil n° 71c : l'image par une translation, 4e sommet du parallélogramme ABM'M
+	const translation = translationOf(check.expression);
+	if (translation) {
+		const message = translationSupportError(translation, points, shapes);
+		if (message) throw new PointAuthorError(`${label} : ${message}`);
+		return;
+	}
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry || !symmetry.target) {
 		throw new PointAuthorError(
-			`${label} : sans quadrillage, seulement un symétrique (symetrie(A, axe=d) ou symetrie(A, centre=O)), l’image par une rotation (rotation(A, centre=O, angle=50)) ou par une homothétie (homothetie(A, centre=O, rapport=1.5)), un milieu (milieu(A, B)), le centre d’un cercle circonscrit (centre(cercle_circonscrit(A, B, C))), le 4e sommet d’un parallélogramme (sommet(parallelogramme(A, B, C), 4)) ou un croisement (intersection(segment(A, C), segment(B, D))) ; sinon ajouter « grille: 1 »`
+			`${label} : sans quadrillage, seulement un symétrique (symetrie(A, axe=d) ou symetrie(A, centre=O)), l’image par une rotation (rotation(A, centre=O, angle=50)) ou par une homothétie (homothetie(A, centre=O, rapport=1.5)) ou par une translation (translation(M, vecteur=(A, B))), un milieu (milieu(A, B)), le centre d’un cercle circonscrit (centre(cercle_circonscrit(A, B, C))), le 4e sommet d’un parallélogramme (sommet(parallelogramme(A, B, C), 4)) ou un croisement (intersection(segment(A, C), segment(B, D))) ; sinon ajouter « grille: 1 »`
 		);
 	}
 	const axis = symmetry.by === 'axe' ? (shapes.lines.get(symmetry.target) ?? null) : null;
@@ -334,6 +347,31 @@ function rotationSupportError(
 	const radius = protractorRadiusOf(shapes.window);
 	if (!protractorFits(o, u, angle > 0 ? 1 : -1, radius, shapes.window)) {
 		return `le rapporteur posé en ${center} sur [${center}${source}) sort de la figure : éloigner ${center} du bord ou agrandir la fenêtre`;
+	}
+	return null;
+}
+
+/**
+ * Outil n° 71c : la translation se fait par deux reports (AM depuis B, AB depuis M) ;
+ * A, B, M visibles (le report s'y prend et s'y pique), M hors de (AB) (sinon le
+ * parallélogramme ABM'M est aplati : les deux arcs se touchent à peine) ; null si c'est faisable
+ */
+function translationSupportError(
+	translation: PointTranslation,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes
+): string | null {
+	const { source, from, to } = translation;
+	const hidden = [from, to, source].find((name) => !shapes.visiblePoints.has(name));
+	if (hidden)
+		return `${hidden} n’est pas visible (l’élève ne peut pas y prendre ni y piquer le report)`;
+	const [a, b, m] = [from, to, source].map((name) => points.get(name));
+	if (!a || !b || !m) return null;
+	const u = sub(b, a);
+	const v = sub(m, a);
+	const length = Math.hypot(u.x, u.y);
+	if (length > 0 && Math.abs(u.x * v.y - u.y * v.x) / length <= tolerance(a, b, m)) {
+		return `${source} est sur la droite (${from}${to}) : le parallélogramme ${from}${to}${source}’${source} serait aplati (les reports ne se croisent pas) ; prendre ${source} hors de (${from}${to})`;
 	}
 	return null;
 }
@@ -517,6 +555,10 @@ function wrongPointFeedback(
 ): string {
 	const parallelogram = parallelogramOf(check.expression);
 	if (parallelogram) return parallelogramFeedback(check, parallelogram, drawn, at, points);
+	// Outil n° 71c : sur papier uni, M' est le 4e sommet de ABM'M (sur quadrillage, le
+	// message d'avant)
+	const translation = shapes?.grid ? null : translationOf(check.expression);
+	if (translation) return translationFeedback(check, translation, drawn, at, points);
 	// Outil n° 71a : sur quadrillage, le message d'avant (on y compte les carreaux)
 	const rotation = shapes?.grid ? null : rotationOf(check.expression);
 	if (rotation) return rotationFeedback(check, rotation, drawn, points);
@@ -544,15 +586,46 @@ function wrongPointFeedback(
 }
 
 /**
+ * Outil n° 71c : pourquoi ce point n'est pas l'image par la translation (décisions de
+ * David, 2026-11-30, journal § 5) : glissé de B vers A, ou l'autre intersection des
+ * reports (ABM'M croisé) ; sinon « pas à sa place »
+ */
+function translationFeedback(
+	check: PointCheck,
+	{ source, from, to }: PointTranslation,
+	drawn: Position,
+	at: Position,
+	points: ReadonlyMap<string, Position>
+): string {
+	const [a, b, m] = [from, to, source].map((name) => points.get(name));
+	if (!a || !b || !m) return POINT_NOT_IN_PLACE_FEEDBACK;
+	const backward = { x: m.x + a.x - b.x, y: m.y + a.y - b.y };
+	if (near(drawn, backward, tolerance(a, b, m, drawn, at))) {
+		return translationDirectionFeedback(from, to);
+	}
+	// M' est le 4e sommet du parallélogramme MABM' : reports AB depuis M, AM depuis B
+	return parallelogramFeedback(
+		check,
+		[source, from, to],
+		drawn,
+		at,
+		points,
+		`${from}${to}${check.name}${source}`
+	);
+}
+
+/**
  * 4e sommet mal placé : à l'autre intersection des reports (cercle de centre A
- * et de rayon BC, cercle de centre C et de rayon AB), ABCD est croisé
+ * et de rayon BC, cercle de centre C et de rayon AB), ABCD est croisé ; `shown` : le
+ * nom du parallélogramme dans le message (ABCD par défaut)
  */
 function parallelogramFeedback(
 	check: PointCheck,
 	[nameA, nameB, nameC]: [string, string, string],
 	drawn: Position,
 	at: Position,
-	points: ReadonlyMap<string, Position>
+	points: ReadonlyMap<string, Position>,
+	shown = `${nameA}${nameB}${nameC}${check.name}`
 ): string {
 	const [a, b, c] = [nameA, nameB, nameC].map((name) => points.get(name));
 	if (!a || !b || !c) return POINT_NOT_IN_PLACE_FEEDBACK;
@@ -564,7 +637,7 @@ function parallelogramFeedback(
 		// Losange (AB = BC) : l'autre intersection est B lui-même, pas un ABCD croisé
 	).find((p) => !near(p, at, eps) && ![a, b, c].some((q) => near(p, q, eps)));
 	if (crossed && near(drawn, crossed, eps)) {
-		return crossedParallelogramFeedback(`${nameA}${nameB}${nameC}${check.name}`);
+		return crossedParallelogramFeedback(typographic(shown));
 	}
 	return POINT_NOT_IN_PLACE_FEEDBACK;
 }
@@ -705,6 +778,32 @@ export function pointSolution(
 						measure: Math.abs(rotation.angle),
 						sens: rotation.angle > 0 ? 1 : -1
 					}
+				}
+			];
+		}
+		// Outil n° 71c, papier uni : le parallélogramme ABM'M, [AM], [BM'] et [MM'] en
+		// pointillés, côtés opposés codés (sur quadrillage, le point seul)
+		const translation = grid ? null : translationOf(check.expression);
+		const corners = translation
+			? [translation.from, translation.to, translation.source].map((name) => points.get(name))
+			: [];
+		if (translation && corners.every((p) => p !== undefined)) {
+			const [ta, tb, tm] = corners as [Position, Position, Position];
+			return [
+				{
+					name: check.name,
+					at,
+					sides: [
+						[ta, tm],
+						[tb, at],
+						[tm, at]
+					],
+					marks: [
+						{ from: ta, to: tb, count: 1 },
+						{ from: tm, to: at, count: 1 },
+						{ from: ta, to: tm, count: 2 },
+						{ from: tb, to: at, count: 2 }
+					]
 				}
 			];
 		}
