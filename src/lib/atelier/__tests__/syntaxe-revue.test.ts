@@ -60,7 +60,7 @@ describe('bloquant 2 : variable tapée ≠ lettre de la fonction', () => {
 	});
 
 	it('f(t)=t^3, .dériver f pour t : 3t²', () => {
-		expect(latex('.dériver f pour t', ['f(t) = t^3'])).toBe('3t^2');
+		expect(latex('.dériver f pour t', ['f(t) = t^3'])).toBe("f'\\left(t\\right)=3t^2");
 	});
 });
 

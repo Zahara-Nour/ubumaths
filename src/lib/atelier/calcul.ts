@@ -243,6 +243,12 @@ import {
 	coupleOrSetRefusal
 } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readTypedPart } from '#lib/mathAST/cli/core/door.ts';
+import {
+	namedDerivative,
+	namesTheFunction,
+	typedFunctionName
+} from '#lib/mathAST/cli/core/derivative-name.ts';
+import type { DerivativeName } from '#lib/mathAST/cli/core/derivative-name.ts';
 import { listCitedMessage } from './list-cited';
 import { cellCitedIn, cellInCalculMessage } from './grid';
 import { functionsListing, valuesListing } from './listing';
@@ -1878,6 +1884,25 @@ function functionLetterOf(
 	return letter === INTERNAL_LETTER ? null : { kind: 'single', letter };
 }
 
+/**
+ * La dérivée à nommer quand la cible de `.dériver` est une fonction de
+ * l'atelier citée par son nom seul (`f`, `f(x)`, `f'`), dans sa lettre ;
+ * `null` pour une expression (`f(x)+1`, `f(t)` pour f en x — Q-D1).
+ */
+function derivativeNameOf(
+	session: CalcSession,
+	typedTarget: string,
+	typedVariable: string | null
+): DerivativeName | null {
+	const typed = typedFunctionName(typedTarget);
+	if (typed === null) return null;
+	const object = session.atelier.get(typed.name);
+	if (object?.kind !== 'function') return null;
+	const letter = typedLetterOf(session.atelier, object);
+	if (!namesTheFunction(typed, letter, typedVariable)) return null;
+	return { name: typed.name, order: typed.order + 1, letter };
+}
+
 /** Ce que répond `.mode`, en français. */
 const MODE_MESSAGES: Readonly<Record<'exact' | 'decimal', string>> = {
 	exact: 'Mode exact : les résultats restent exacts (fractions, racines).',
@@ -2540,7 +2565,16 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// `.évaluer sin(x) en x=30°` : le moteur remplace x et rend `sin((π/6)[rad])`,
 	// non calculé ; l'angle y devient un nombre de radians (revue de la PR « 60° »)
 	const executedResult = engine.execute(executed);
-	const result = name === 'eval' ? evaluatedInRadians(executedResult) : executedResult;
+	// `.dériver f` : la fonction citée par son nom seul garde son nom, `f'(x) = 2x`
+	// (David, 2026-11-30) ; l'Atelier a remplacé f par sa formule, il la nomme lui-même
+	const derivativeName =
+		name === 'diff' ? derivativeNameOf(session, typedTarget, typedArgs?.variable ?? null) : null;
+	const result =
+		name === 'eval'
+			? evaluatedInRadians(executedResult)
+			: derivativeName === null
+				? executedResult
+				: namedDerivative(executedResult, derivativeName);
 	// V57 : une résolution qui DIVISE par un paramètre (`a x = 0` → x = 0, faux
 	// pour a = 0) refuse plutôt que de répondre (Q5, David, 2026-10-14). Le refus
 	// vit dans le registre depuis la PR 2c (registre-reference) : l'Atelier dit le

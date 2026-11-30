@@ -132,9 +132,7 @@ describe('f(x) = a x, puis a(x) = x^2 : f est mal définie', () => {
 	it('f redéfinie avec une autre lettre : f repart', () => {
 		const desk = deskWith('f(x) = a x', 'a(x) = x^2', 'f(x) = k x');
 		expect(desk.atelier.get('f')?.status).toBe('pending');
-		expect(lastLine('f(x) = a x', 'a(x) = x^2', 'f(x) = k x', '.dériver f').text).toBe(
-			'd/dx((kx)) = k'
-		);
+		expect(lastLine('f(x) = a x', 'a(x) = x^2', 'f(x) = k x', '.dériver f').text).toBe("f'(x) = k");
 	});
 
 	it.each(['a_1 x', 'a_1*x', 'a_{1} x'])(
@@ -227,7 +225,7 @@ describe('une fonction à paramètre, en attente : inchangée', () => {
 	it('f(x) = a x seule : .dériver f répond a', () => {
 		expect(lastLine('f(x) = a x', '.dériver f')).toMatchObject({
 			failed: false,
-			text: 'd/dx((ax)) = a'
+			text: "f'(x) = a"
 		});
 	});
 });

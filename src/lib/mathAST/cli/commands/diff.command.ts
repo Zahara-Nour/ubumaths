@@ -9,6 +9,8 @@
  * - .diff x*y^2 ; y    -> 2xy  (explicit var: y)
  * - .diff t^3          -> 0, avec l'indication « … écris « ; t » »
  * - .diff f(x)         -> f'(x) or expanded if f is defined
+ * - .diff f            -> f'(x) = 2x : une fonction de la session, citée par son
+ *                         nom seul, garde son nom (`core/derivative-name.ts`)
  *
  * ⚠️ La variable est x, sauf si une autre est donnée après un POINT-VIRGULE —
  * jamais après un espace : `x^2 y` est le produit x²y, et rien n'est deviné
@@ -30,6 +32,7 @@ import {
 } from '../../pedagogical-simplify/under-condition';
 import { variable as variableNode } from '../../factory';
 import { applyFunction } from '../../eval/function-bindings';
+import { substitute } from '../../eval/substitute';
 import type { FunctionBindings } from '../../eval/function-bindings';
 import { isFunction } from '../../guards';
 import { mapNode } from '../../transforms';
@@ -39,6 +42,9 @@ import {
 	radiansInTrigonometry,
 	remarkableValuesInTrigonometry
 } from '../core/angle-radians';
+import { getFunction } from '../core/eval-state';
+import { namedDerivative, namesTheFunction, typedFunctionName } from '../core/derivative-name';
+import type { DerivativeName } from '../core/derivative-name';
 import {
 	bareFunctionMessage,
 	bareFunctionName,
@@ -69,6 +75,33 @@ function unfolded(node: MathNode, functions: FunctionBindings | undefined): Math
 		current = next;
 	}
 	return current;
+}
+
+/**
+ * Les fonctions de la session, leurs valeurs posées : avec `a := 2` et
+ * `f(x) = a·x + 1`, `.diff f` répond 2, comme `.diff a*x+1` (la lettre d'une
+ * fonction reste sa variable, même si la session lui donne une valeur).
+ */
+function functionsWithSessionValues(ctx: CommandContext): FunctionBindings | undefined {
+	const state = ctx.evalState;
+	if (state === undefined || state.bindings.size === 0) return state?.functions;
+	return Object.fromEntries(
+		Object.entries(state.functions).map(([name, definition]) => {
+			const values = Object.fromEntries(
+				[...state.bindings].filter(([bound]) => !definition.parameters.includes(bound))
+			);
+			return [
+				name,
+				{
+					...definition,
+					expression: substitute(definition.expression, values),
+					...(definition.derivative !== undefined && {
+						derivative: substitute(definition.derivative, values)
+					})
+				}
+			];
+		})
+	);
 }
 
 // =============================================================================
@@ -140,7 +173,19 @@ export class DiffCommand extends BaseCommand {
 				error: { code: 'COMMAND_SYNTAX', message: reading.message }
 			};
 		}
-		const { expression, variable: explicitVariable } = reading.args;
+		// `.diff f` : la fonction de la session citée par son nom seul (`f`, `f(x)`,
+		// `f'`) se dérive dans sa lettre et garde son nom, `f'(x) = 2x`
+		const cited = this.citedFunction(reading.args.expression, reading.args.variable, ctx);
+		if (cited?.refusal !== undefined) {
+			return {
+				success: false,
+				output: '',
+				error: { code: 'INPUT_REFUSED', message: cited.refusal }
+			};
+		}
+		const named = cited?.named ?? null;
+		const expression = cited?.expression ?? reading.args.expression;
+		const explicitVariable = named?.letter ?? reading.args.variable;
 
 		// Parse the expression with state-aware parser options
 		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
@@ -185,7 +230,7 @@ export class DiffCommand extends BaseCommand {
 
 		try {
 			// Get function bindings from state if available
-			const functions = ctx.evalState?.functions;
+			const functions = functionsWithSessionValues(ctx);
 
 			// La forme finale de f′ (ADR 0032, D1 ; `final-form.ts`) : numérateur
 			// réduit, facteur commun simplifié, exponentielle commune en facteur —
@@ -229,7 +274,7 @@ export class DiffCommand extends BaseCommand {
 				...(hint === null ? [] : [hint])
 			].join('\n');
 
-			return {
+			const result = {
 				success: true,
 				output,
 				ast: derivative,
@@ -239,6 +284,7 @@ export class DiffCommand extends BaseCommand {
 						: answerForConditions(derivLatex, restriction.conditions),
 				...(restriction !== undefined && { restriction })
 			};
+			return named === null ? result : namedDerivative(result, named);
 		} catch (err) {
 			if (err instanceof DifferentiationError && err.studentMessage !== undefined) {
 				return {
@@ -263,5 +309,40 @@ export class DiffCommand extends BaseCommand {
 				error: { code: 'UNKNOWN_ERROR', message }
 			};
 		}
+	}
+
+	/**
+	 * Ce que désigne un nom tapé seul (`f`, `f(x)`, `f'`) quand f est une
+	 * fonction de la session : la dérivée à nommer et l'appel à dériver, ou un
+	 * refus pour une fonction à plusieurs variables (Q-D3, David, 2026-11-30 :
+	 * la lettre f, lue comme une variable, répondait 1). `null` : une expression.
+	 */
+	private citedFunction(
+		typedExpression: string,
+		typedVariable: string | null | undefined,
+		ctx: CommandContext
+	): {
+		readonly named?: DerivativeName;
+		readonly expression?: string;
+		readonly refusal?: string;
+	} | null {
+		const typed = typedFunctionName(typedExpression);
+		if (typed === null || ctx.evalState === undefined) return null;
+		const definition = getFunction(ctx.evalState, typed.name);
+		if (definition === undefined) return null;
+		const { parameters } = definition;
+		if (parameters.length > 1) {
+			const said = parameters.length === 2 ? 'deux' : String(parameters.length);
+			const call = `${typed.name}(${parameters.join(',')})`;
+			return {
+				refusal: `${typed.name} a ${said} variables : écris par rapport à laquelle dériver, .dériver ${call} ; ${parameters[parameters.length - 1]}.`
+			};
+		}
+		const [letter] = parameters;
+		if (letter === undefined || !namesTheFunction(typed, letter, typedVariable)) return null;
+		return {
+			named: { name: typed.name, order: typed.order + 1, letter },
+			expression: `${typed.name}${"'".repeat(typed.order)}(${letter})`
+		};
 	}
 }
