@@ -1043,7 +1043,22 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    image hors de la fenêtre ou hors des nœuds (quadrillage), axe hors de la fenêtre (papier uni). Sur
    papier uni (lot 2b), seuls les segments sont jugés : droites de la règle et de l'équerre, cercles du
    compas (et reports, si l'auteur a mis le Report dans la palette) sont des traits de construction,
-   ignorés. Vérification `point A' = <expression>`
+   ignorés. **Outil n° 1** (chantier `outil-figure-controles`, 2026-11-30) : sans liste de points, les
+   droites, demi-droites et cercles VISIBLES de la figure (sauf l'axe ; `figureShapes` lit les cercles)
+   se transforment aussi : droite image à l'outil Droite (deux de ses points), demi-droite à l'outil
+   Demi-droite (origine = image de l'origine, même sens), cercle au compas (centre image, même rayon).
+   Une droite ou un cercle de l'élève qui n'est pas une image reste un trait de construction ; quand
+   l'image manque, il donne le message : segment posé sur la droite image (« Une droite ne s'arrête
+   pas… »), droite parallèle à celle de départ (« Ta figure a glissé… »), cercle au bon centre d'un autre
+   rayon (« …a le même rayon. »), cercle de même rayon ailleurs (« …son centre doit être le symétrique de
+   O. ») ; une demi-droite qui n'est pas une image est fausse (« …pas du bon côté. » si elle part du bon
+   point). Erreurs de l'auteur en plus : outil de l'image absent de `outils:`, droite image hors de la
+   fenêtre, origine ou centre image hors de la fenêtre ou des nœuds, et, sur quadrillage, droite image qui ne
+   passe pas par deux nœuds, demi-droite image par aucun nœud après son origine, cercle image par aucun nœud
+   (la Règle et le Compas de l'écran y vont). Une image invariante (droite perpendiculaire à l'axe, cercle
+   centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
+   des segments, droite tracée : trait de trop. Correction : droites et demi-droites
+   dans `solutionLines`, cercles dans `solutionCircles`. Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
    construction ignorés). L'expression (langage des figures : `symetrie`, `milieu`…) est calculée par le
