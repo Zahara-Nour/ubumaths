@@ -15,6 +15,8 @@
  *   seule (longueur 1). Longueur décimale à virgule ou à point, de 0,1 à 50.
  *   Une étiquette qui commence par `-` est une PARTIE MANQUANTE (pointillés).
  * - `= texte` en fin de ligne : accolade horizontale sous la barre.
+ *   Segments entre crochets (`? ; [? ; ?] = 48`) : accolade sous eux seuls
+ *   (outil n° 33) ; une paire de crochets par barre, toujours suivie de `= texte`.
  * - `total : texte` (casse indifférente) : accolade verticale à droite de toutes
  *   les barres. Une barre ne peut donc pas s'appeler « total ».
  * - Au plus 6 barres et 12 segments par barre.
@@ -131,6 +133,47 @@ function parseSegment(raw: string): SchemaBarresSegment {
 	return { label, length, missing };
 }
 
+const BRACKET_EXAMPLE = 'ex. ? ; [? ; ?] = 48';
+
+/**
+ * Segments d'une barre, crochets de l'accolade partielle retirés (outil n° 33) :
+ * `? ; [? ; ?]` → trois segments, accolade sur les rangs 1 à 2. Seuls comptent
+ * les crochets écrits AVANT le `=` : le texte de l'accolade peut en contenir
+ * (`= 48 [€]`). `braceText` = ce qui suit le `=`, pour repérer un `=` écrit
+ * dans les crochets (`[? ; ? = 48]`).
+ */
+function splitBracketedSegments(
+	segmentsText: string,
+	braceText: string | undefined
+): { parts: string[]; braceSegments?: { from: number; to: number } } {
+	const opens = (segmentsText.match(/\[/g) ?? []).length;
+	const closes = (segmentsText.match(/\]/g) ?? []).length;
+	if (opens === 0 && closes === 0) return { parts: segmentsText.split(';') };
+	if (opens > 1 || closes > 1) {
+		throw new LineError('une seule paire de crochets par barre (une seule accolade)');
+	}
+	const open = segmentsText.indexOf('[');
+	const close = segmentsText.indexOf(']');
+	if (opens === 1 && closes === 0 && braceText?.includes(']')) {
+		throw new LineError(`« = » dans les crochets : écris-le après, ${BRACKET_EXAMPLE}`);
+	}
+	if (opens !== 1 || closes !== 1 || close < open) {
+		throw new LineError(`crochet non fermé : entoure les parts de l’accolade, ${BRACKET_EXAMPLE}`);
+	}
+	if (segmentsText.slice(open + 1, close).trim() === '') {
+		throw new LineError('crochets vides : mets entre crochets les parts de l’accolade');
+	}
+	const parts = segmentsText.split(';').map((part) => part.trim());
+	const from = parts.findIndex((part) => part.includes('['));
+	const to = parts.findIndex((part) => part.includes(']'));
+	if (from === -1 || to === -1 || !parts[from].startsWith('[') || !parts[to].endsWith(']')) {
+		throw new LineError(`les crochets entourent des parts entières, ${BRACKET_EXAMPLE}`);
+	}
+	parts[from] = parts[from].slice(1);
+	parts[to] = parts[to].slice(0, -1);
+	return { parts, braceSegments: { from, to } };
+}
+
 /**
  * Analyser le texte d'un bloc (sans les clôtures).
  * Ligne 1 = première ligne après ```schema-barres.
@@ -176,7 +219,12 @@ export function parseSchemaBarresContent(source: string): SchemaBarresNode {
 			if (brace === '') {
 				throw new LineError('« = » sans texte : écris le texte de l’accolade, ex. = 9 €');
 			}
-			const parts = segmentsText.split(';');
+			const { parts, braceSegments } = splitBracketedSegments(segmentsText, brace);
+			if (braceSegments !== undefined && brace === undefined) {
+				throw new LineError(
+					'crochets sans accolade : écris le texte après la barre, ex. ? ; [? ; ?] = 48'
+				);
+			}
 			if (parts.length > SCHEMA_BARRES_SEGMENTS.max) {
 				throw new LineError(`au plus ${SCHEMA_BARRES_SEGMENTS.max} segments par barre`);
 			}
@@ -193,7 +241,12 @@ export function parseSchemaBarresContent(source: string): SchemaBarresNode {
 				}
 				return;
 			}
-			bars.push({ name, segments, ...(brace !== undefined && { brace }) });
+			bars.push({
+				name,
+				segments,
+				...(brace !== undefined && { brace }),
+				...(braceSegments !== undefined && { braceSegments })
+			});
 		} catch (e) {
 			if (!(e instanceof LineError)) throw e;
 			fail(lineNo, e.message);
