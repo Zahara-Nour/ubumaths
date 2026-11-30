@@ -6,19 +6,21 @@ status: Q1 (étape 3) : .réciproque mergée (#3453) ; suite : .dériver f nomm�
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3453._
+_Mis à jour le 2026-11-30, après #3455._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441 et #3453 mergées.
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453 et #3455 mergées.
   #3453 : `.réciproque` est au registre (`reciprocal`), calcul commun avec l'Atelier
   (`mathAST/cli/core/reciprocal-answer.ts`), réponse « formule, départ → arrivée », 25 lignes
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
-  Messages de refus réécrits montrés à David le 2026-11-30.
+  Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
+  à plusieurs variables est refusée (Q-R7).
 - **Prochaine action** : PR à part, `.dériver f` → `f′(x) = …` quand la fonction est nommée
   (sonde d'abord, phase 0 à faire valider), puis `f(x) = …`, puis `pnpm math` (étape 4).
   Nouveau worktree à créer depuis `origin/main`.
 - **En attente de David** : rien (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
-  Q-R7 tranchée le 2026-11-30 : refus pour une fonction à plusieurs variables (PR en cours,
-  worktree `ubumaths-wt-registre-reference-deux-variables`).
+  Dits à David, sans réponse, à ne pas traiter sans lui : `.réciproque f+1` (f à deux
+  variables) lit encore f comme une lettre ; `.réciproque f(x)+1` répond « Je ne sais pas
+  calculer… ».
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
