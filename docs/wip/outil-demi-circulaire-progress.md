@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR de l'outil 44 en cours._
+_Mis à jour le 2026-11-30, après #3466._
 
-- **État** : 88 livré (#3461) ; 44 (`étiquettes: fractions`) codé, vu à l'écran et au PDF, PR ouverte ·
-  **Prochaine action** : CI verte → merge ; puis sur `main` : 44 en « Livré » de `outils-manquants.md`,
-  lot fini dans `outils-lots.md` ; ensuite PR séparée : retoucher CM2-124 et CM2-158 (fractions,
-  décision 4 de la phase 0) · **En attente de David** : rien · **Pièges en cours** : `merge origin/main`
-  avant la PR (`barres-echelles` touche aussi `STAT_CHART_LABELS`) · **Worktree / branche** :
-  `ubumaths-wt-outil-demi-circulaire`, `feat/outil-demi-circulaire-44`.
+- **État** : lot fini — 88 (#3461) et 44 (#3466, `étiquettes: fractions`) livrés ; listes d'outils à jour ·
+  **Prochaine action** : retoucher les modèles CM2-124 et CM2-158 pour montrer les fractions (décision 4
+  de la phase 0), PR séparée, sur un nouveau worktree · **En attente de David** : rien ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## Phase 0 — outil 44, fractions dans la légende (2026-11-30)
 
@@ -62,3 +60,4 @@ pas son comportement : proposé ici.
 - Revue `code-reviewer` (Sonnet) : un mineur. `fromNumber` abandonnait au-delà de 4 décimales
   (`12,3456789 %` cassait le bloc). Corrigé : relecture exacte `Fraction.parse(String(v))`, repli sur
   les pourcentages si illisible ; test ajouté.
+- #3466 : CI verte, mergée par `pr:merger` ; worktree et branche retirés.
