@@ -14,10 +14,20 @@ _Mis à jour le 2026-11-30, après #3455._
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
   Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
   à plusieurs variables est refusée (Q-R7).
-- **Prochaine action** : PR `.dériver f` → `f′(x) = …` (fonction nommée). Sonde faite, phase 0
-  écrite en fin de journal (« Q1 — `.dériver f` nommée — phase 0 ») : **attendre les réponses de
-  David à Q-D1 à Q-D4 avant de coder**. Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
-- **En attente de David** : Q-D1 à Q-D4 (phase 0 de `.dériver f`). Aussi : (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
+- **Prochaine action** : finir la PR `.dériver f` → `f'(x) = …` (branche poussée ? non : rien
+  n'est poussé). Code, tests, doc et vérif d'écran commités sur la branche (détail en fin de
+  journal, « Écriture (2026-11-30) »). Reste : (1) lire le rapport de la revue `code-reviewer`
+  Opus lancée le 2026-11-30 (si la session a été vidée avant son retour, la RELANCER : diff
+  `origin/main...HEAD -- src`) et corriger ; (2) `git merge origin/main` (branche 2 commits
+  derrière) ; (3) suite serveur entière `pnpm test:server src tests` ; (4) `check:incremental`,
+  `types:cliquet`, `docs:check-a-jour --depuis origin/main` ; (5) pousser, ouvrir la PR,
+  `pnpm pr:merger <n>`. Serveur de dev du worktree sur 5176 : l'arrêter (kill ciblé) à la fin.
+  Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
+- **En attente de David** : rien de bloquant. À lui DIRE avec la PR : le calcul faux de
+  `.dériver f(x,y) ; y` a été corrigé ici au lieu d'aller aux écarts (le refus propose cette
+  commande) ; la vérif d'écran `atelier-calcul` #1620 est rouge depuis la PR H-b (ligne périmée :
+  `.dériver \ln(3x)` → `1/x, pour x > 0`) ; `.diff g` avec g(x) = f(2x)+f(x) non déplié au
+  registre. Q-R6 (formes `√x/x` et `ln(x)/ln(10)`) non tranchée.
   Dits à David, sans réponse, à ne pas traiter sans lui : `.réciproque f+1` (f à deux
   variables) lit encore f comme une lettre ; `.réciproque f(x)+1` répond « Je ne sais pas
   calculer… ».
@@ -1994,7 +2004,7 @@ variable. » (« 3 variables » au-delà de deux). `.réciproque f(x,2)` reste u
 (`f(x,y) = x+y` y est lue comme un calcul, sondé). Preuve rouge : le test Q-R7 échoue sans
 `severalVariablesRefusal`.
 
-## Q1 — `.dériver f` nommée — phase 0 (2026-11-30, À VALIDER)
+## Q1 — `.dériver f` nommée — phase 0 (2026-11-30, validée par David : « je te suis »)
 
 Demande de David (2026-11-30, avec `.réciproque`) : `.dériver f` → `f′(x) = …` quand la fonction
 est nommée, `.dériver 2x+3` → la dérivée seule.
@@ -2048,3 +2058,36 @@ est nommée, `.dériver 2x+3` → la dérivée seule.
   Reco : refus ici, le calcul faux au registre des écarts.
 - **Q-D4** `.dériver f(2x)` rend `4096x` au registre (l'Atelier : `8x`). Corriger dans cette PR,
   ou registre des écarts ? Reco : corriger ici si la cause est petite, sinon écart.
+
+### Réponses de David (2026-11-30 : « je te suis », sur les quatre recos)
+
+- **Q-D1 → oui** : `.dériver f(t)` pour f en x est une expression, `2t` sans nom.
+- **Q-D2 → `f''(x) = 6x`**, et le registre lit `f'` seul.
+- **Q-D3 → refus** au registre pour `.dériver f` (f à deux variables). Le calcul faux de
+  `.dériver f(x,y) ; y` devait aller au registre des écarts : **corrigé ici à la place** (le
+  message de refus propose cette commande, elle ne pouvait pas répondre 0 ; 13 lignes dans
+  `differentiate.ts`). À dire à David.
+- **Q-D4 → corrigé ici** : cause petite, cinq `substitute` sans `maxIterations: 1`.
+
+### Écriture (2026-11-30)
+
+- **Module commun** `mathAST/cli/core/derivative-name.ts` : `typedFunctionName` (`f`, `f(x)`,
+  `f'`, `u_1(t)`), `namesTheFunction` (argument et variable = la lettre de f), `namedDerivative`
+  (préfixe `answer`, la réponse du champ `restriction`, et remplace `d/dx(…)` dans le texte).
+- **Registre** (`diff.command.ts`) : `citedFunction` → appel `f(x)` dérivé dans la lettre de f,
+  résultat mis au nom ; refus pour plusieurs variables ; `functionsWithSessionValues` pose les
+  valeurs de la session dans les formules (`a := 2` → `f'(x) = 2`, L2 ; avant : `a`).
+- **Atelier** (`calcul.ts`) : `derivativeNameOf` sur la cible tapée, résultat mis au nom avant le
+  rendu. Étapes et carte f′ inchangées.
+- **`differentiate.ts`** : `ARGUMENT_ONCE` sur les cinq remplacements d'argument ; une fonction à
+  plusieurs variables se dérive depuis sa formule.
+- **Tests** : `atelier/__tests__/deriver-nommee-registre.test.ts` (18 tests, preuve rouge : 14
+  échecs avant le code). 15 anciens tests attendaient la dérivée sans nom pour `.dériver f` :
+  attendus mis au nom (7 fichiers). Écran : `e2e/verifs/atelier-deriver-nommee.spec.ts`, capture
+  lue (`g′(t) = 1/t, pour t > 0`, cartes f′ et f″ créées) ; trois vérifs existantes mises au nom
+  (`atelier-calcul` #1319 et #1365, `atelier-paquet3` #1656).
+- **Vu en passant, antérieur, non touché** : la vérif `atelier-calcul` #1620 attend
+  `.dériver \ln(3x)` → `1/x`, l'écran dit `1/x, pour x > 0` depuis la PR H-b (ligne périmée, à
+  dire à David) ; au registre, `.def g(x) = f(2x)+f(x)` puis `.diff g` répond
+  `2f'(2x)+f'(x)` (non déplié ; l'Atelier : `10x`) ; `.dériver g(x)` pour g définie en t crée
+  la carte g′ alors que `.dériver g(t)` ne la crée pas.

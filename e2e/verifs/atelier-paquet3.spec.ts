@@ -95,10 +95,12 @@ test('#1656 — carte « Dériver » : même chose que .dériver ; quotient réd
 }) => {
 	await calc(page, 'f(x) = x^2/(x-1)^2');
 	const derived = await calc(page, '.dériver f');
-	expect(derived.latex).not.toBeNull();
+	// La commande nomme la dérivée, `f'(x) = …` (David, 2026-11-30) ; la carte f′ porte la formule
+	const named = "f'\\left( x \\right) = ";
+	expect(derived.latex).toContain(named);
 	await cardAction(page, 'f', 'Dériver');
 	expect(normalizeLatex((await card(page, 'f′')).latex ?? '')).toBe(
-		normalizeLatex(derived.latex ?? '')
+		normalizeLatex((derived.latex ?? '').replace(named, ''))
 	);
 	// Dernière étape « On simplifie » : le signe devant la barre
 	const quotient = await calc(page, '.dériver (x+4)/(x-3)');
