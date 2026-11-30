@@ -235,7 +235,7 @@ describe('.réciproque : la forme de la réponse (phase 0 du 2026-11-30)', () =>
 			const [formula, sets] = (result.latex ?? '').split('\\text{,}\\quad ');
 			const [, renamed, written] = result.steps.map((s) => s.expressionLatex);
 			expect(renamed, line).toBe(formula);
-			expect(written.replace(/^f\^\{-1\} : /, ''), line).toBe(sets);
+			expect(written?.replace(/^f\^\{-1\} : /, ''), line).toBe(sets);
 		}
 	});
 });
