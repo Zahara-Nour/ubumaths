@@ -22,6 +22,7 @@ import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { readNodePaths } from '../helpers/database/classification-paths';
+import { POINTS_2DE_PROBABILITES, undoLaterMigrations } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -132,6 +133,7 @@ describe('Automatismes de probabilités de 2de : points 2-497 à 2-500 (migratio
 	beforeAll(async () => {
 		pg = await getPostgresClient();
 		await pg.query('begin');
+		await undoLaterMigrations(pg, POINTS_2DE_PROBABILITES);
 		await pg.query(extractRollback(MIGRATION));
 		avant = await lireEtat(pg);
 		await pg.query(readFileSync(MIGRATION, 'utf-8'));
@@ -185,6 +187,7 @@ describe('Automatismes de probabilités de 2de : les branches d’échec de la m
 	async function enTransaction(corps: () => Promise<void>): Promise<void> {
 		await pg.query('begin');
 		try {
+			await undoLaterMigrations(pg, POINTS_2DE_PROBABILITES);
 			await corps();
 		} finally {
 			await pg.query('rollback');

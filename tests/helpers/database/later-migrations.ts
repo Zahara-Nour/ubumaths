@@ -49,8 +49,12 @@ export const NOTION_AGRANDISSEMENT =
 /** Points 2-497 à 2-500, automatismes de probabilités de 2de, chantier idees-2de-probabilites. */
 export const POINTS_2DE_PROBABILITES =
 	'supabase/migrations/20261129104855_idees_2de_probabilites_points_automatismes.sql';
+/** Points 2-501 à 2-503 et 1SPE-438, renvois du bloc « calcul », chantier automatismes-lycee-calcul. */
+export const AUTOMATISMES_LYCEE_CALCUL =
+	'supabase/migrations/20261130101520_automatismes_lycee_calcul_points_et_renvois.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	AUTOMATISMES_LYCEE_CALCUL,
 	POINTS_2DE_PROBABILITES,
 	NOTION_AGRANDISSEMENT,
 	QUESTIONS_CM1_LOT8B,
