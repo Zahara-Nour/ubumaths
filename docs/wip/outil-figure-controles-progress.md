@@ -1,24 +1,26 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 livré (#3472, #3479, #3488, 2026-11-30) ; reste l'outil 71
+status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; restent 71b, 71c
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 71a en cours (PR à ouvrir)._
+_Mis à jour le 2026-11-30, après #3491._
 
 - **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : phase 0 validée (§ 5) ; 71a (rotation sur
-  papier uni) codée, testée, vue à l'écran (§ 6), PR à ouvrir.
-- **Prochaine action** : PR de 71a (revue Opus d'abord), puis 71b (homothétie à la règle graduée), puis
-  71c (translation d'un point au compas), une PR chacune.
+  papier uni) livré (#3491, § 6).
+- **Prochaine action** : 71b, homothétie sur papier uni à la règle graduée (§ 5, décisions validées :
+  points seulement, messages gardés), puis 71c (translation d'un point au compas). Nouveau worktree
+  (`git worktree add -b feat/outil-figure-controles-71b ../ubumaths-wt-outil-figure-controles origin/main`).
+  Reprendre les gardes de 71a : outil dans toute la figure, refus en figure composée, outil dans la fenêtre.
 - **En attente de David** : rien.
 - **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
-  `docs/systeme/ubumark.md` est en conflit à chaque fusion (prendre celle de `main`, remettre ses
-  mentions, aucun marqueur). Une PR ouverte en conflit ne lance pas sa CI : fermer / rouvrir.
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-71`.
+  `docs/systeme/ubumark.md` et de `docs/systeme/questions.md` est en conflit à chaque fusion (prendre celle de
+  `main`, remettre ses mentions). Commit : corps ≤ 100 caractères par ligne (commitlint).
+- **Worktree / branche** : aucun (à recréer pour 71b).
 
 ---
 
