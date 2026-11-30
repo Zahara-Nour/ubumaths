@@ -11,7 +11,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (`.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (`.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -1576,6 +1576,19 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > (`conditionsLeft`, `derivativeUnder` de `calcul.ts`), le bouton « Dériver » d'une carte dit la
 > même mention, la carte `f′` porte l'expression seule. Les étapes aboutissent à la dérivée seule.
 > Vérification à l'écran : `e2e/verifs/atelier-deriver-restriction.spec.ts`.
+>
+> **`.dériver f` garde le nom de la fonction (2026-11-30, demande de David)** : une fonction citée
+> par son nom **seul** (`f`, `f(x)`, `f'`, dans sa lettre) répond `f'(x) = 2x` — réponse et texte
+> de la ligne (plus de `d/dx((x^2)) = 2x`) ; `.dériver f'` répond `f''(x) = …`, g(t) = t³ répond
+> `g'(t) = 3t²`, la restriction suit (`f'(x) = 1/x, pour x > 0`, ôtée par `avec x > 0`). Une
+> **expression** rend la dérivée seule : `.dériver 2x+3`, `.dériver f(x)+1`, `.dériver f(2x)`,
+> `.dériver f(t)` pour f définie en x. Le registre fait de même pour les fonctions de sa session
+> (`.def f(x) = …`) ; l'Atelier, qui remplace f par sa formule avant de l'appeler, pose le nom
+> lui-même (`derivativeNameOf` de `calcul.ts`), par le même module
+> (`mathAST/cli/core/derivative-name.ts` : `typedFunctionName`, `namesTheFunction`,
+> `namedDerivative`, qui préfixe aussi la réponse du champ `restriction`). Les étapes et la carte
+> `f′` ne changent pas. Tests : `deriver-nommee-registre.test.ts` ; écran :
+> `e2e/verifs/atelier-deriver-nommee.spec.ts`.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant
