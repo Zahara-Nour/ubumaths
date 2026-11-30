@@ -1,18 +1,16 @@
 ---
 title: Lot d'outils duree-ecritures (outil 109)
 date: 2026-11-30
-status: en cours
+status: clos le 2026-11-30 (#3496)
 ---
 
 # Lot `duree-ecritures`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la PR de l'outil 109._
+_Mis à jour le 2026-11-30, après #3496._
 
-- **État** : outil 109 codé, vérifié au vrai clavier, revu · **Prochaine action** : PR, merge, puis clore le lot ·
-  **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-outil-duree-ecritures`, `feat/outil-duree-ecritures`
+- **État** : lot clos, outil 109 livré (#3496), journal archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : « M ∈ utes » affiché dans la case (raccourci MathLive, hors outil) · **Worktree / branche** : retirés
 
 ## Outil 109 : mots en majuscule et « et »
 
