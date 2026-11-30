@@ -245,7 +245,9 @@ Vérifications :
 Lot 4 mergé (#3493). Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de
 rangement) : f526526e (359), 5f74d207 (431), a58eb1f2 (344), 4b209669 (427) ; relevés en prod (draft, sans nœud
 ni point). Migration générée `20261130224450_questions_1spe_programmes_4_rangement_tags` + fixture ;
-`migrations-rangement-tags` vert en local. Accès : personne de plus (brouillons).
+`migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (même SQL que le lot 3 aux données
+près, aucune règle d'accès, statut inchangé, gardes tout-ou-rien, `updated_at` préservé, rollback juste ; prod lue :
+4 `draft` sans nœud ni tag, points sur leur nœud). Accès : personne de plus (brouillons).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
