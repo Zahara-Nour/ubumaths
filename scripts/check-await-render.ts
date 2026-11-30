@@ -25,7 +25,7 @@
  */
 
 import ts from 'typescript';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
 export interface UnawaitedCall {
@@ -90,10 +90,12 @@ export function findUnawaitedRender(source: string, fileName = 'test.ts'): Unawa
 	return found;
 }
 
-function testFiles(dir: string): string[] {
+/** Fichiers de test sous `dir` (un dossier au nom de test, capture d'échec de vitest, est écarté) */
+export function testFiles(dir: string): string[] {
 	return (readdirSync(dir, { recursive: true }) as string[])
 		.filter((f) => /\.svelte\.(test|spec)\.ts$/.test(f))
-		.map((f) => join(dir, f));
+		.map((f) => join(dir, f))
+		.filter((f) => statSync(f).isFile());
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
