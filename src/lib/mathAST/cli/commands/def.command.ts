@@ -11,18 +11,29 @@
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
 import type { CommandContext, CommandResult } from '../types';
-import { toCustom } from '../../index';
+import { toCustom, toLatex } from '../../index';
+import {
+	definesItself,
+	intervalWordRefusal,
+	reservedFunctionName
+} from '../core/session-functions';
 import { parse } from '../core/pipeline';
 import {
 	createFunctionBinding,
-	hasFunction,
 	setFunctionDerivative,
 	setFunctionDomain
 } from '../core/eval-state';
-import { differentiate, DifferentiationError } from '../../differentiation';
+import { differentiate } from '../../differentiation';
 import { computeDomain } from '../../domain/compute';
 import { isLogical, isLogicalNot, isRelation } from '../../guards';
-import { formatDomainCondition } from '../../domain/format';
+
+// =============================================================================
+// Fonctions
+// =============================================================================
+
+function refusal(message: string): CommandResult {
+	return { success: false, output: '', error: { code: 'INPUT_REFUSED', message } };
+}
 
 // =============================================================================
 // Def Command
@@ -37,10 +48,10 @@ import { formatDomainCondition } from '../../domain/format';
  * @example
  * ```
  * > .def f(x) = x^2
- * Defined: f(x) = x^2
+ * f(x) = x^2
  *
  * > .def g(x, y) = x + y
- * Defined: g(x, y) = x+y
+ * g(x, y) = x+y
  * ```
  */
 export class DefCommand extends BaseCommand {
@@ -129,6 +140,11 @@ export class DefCommand extends BaseCommand {
 			};
 		}
 
+		const reserved = reservedFunctionName(funcName);
+		if (reserved !== null) return refusal(reserved);
+		const interval = intervalWordRefusal(funcName, expressionStr);
+		if (interval !== null) return refusal(interval);
+
 		// Le corps lu avec les fonctions déjà liées : `.def m(x) = k(x)+1` (revue)
 		const parseResult = parse(expressionStr, { evalState: ctx.evalState });
 
@@ -141,8 +157,12 @@ export class DefCommand extends BaseCommand {
 			};
 		}
 
-		// Check if function already exists (for informational message)
-		const isOverwrite = hasFunction(ctx.evalState, funcName);
+		// Une fonction qui finit par se citer elle-même ne se déplierait jamais (E3)
+		if (definesItself(funcName, parseResult.ast, ctx.evalState.functions)) {
+			return refusal(
+				`${funcName} ne peut pas se définir à partir d'elle-même : sa formule cite ${funcName}.`
+			);
+		}
 
 		// Format parameters for display
 		const paramsDisplay = params.join(', ');
@@ -150,9 +170,9 @@ export class DefCommand extends BaseCommand {
 		// Store the function binding
 		createFunctionBinding(ctx.evalState, funcName, params, parseResult.ast);
 
-		// Auto-compute derivative (with respect to first parameter) — pas pour une définition
-		// booléenne (`f(x) = x == 2`) : « Cannot differentiate a relation », en anglais (2026-10-12)
-		let derivativeInfo = '';
+		// La dérivée (par rapport au premier paramètre), rangée pour `f'(3)` — pas pour une
+		// définition booléenne (`f(x) = x == 2`) : « Cannot differentiate a relation » (2026-10-12).
+		// Une dérivée qui ne se calcule pas n'empêche pas la définition
 		const booleanBody =
 			isRelation(parseResult.ast) || isLogical(parseResult.ast) || isLogicalNot(parseResult.ast);
 		if (!booleanBody) {
@@ -162,49 +182,28 @@ export class DefCommand extends BaseCommand {
 					simplify: true
 				});
 				setFunctionDerivative(ctx.evalState, funcName, derivative);
-				const derivStr = toCustom(derivative);
-				derivativeInfo =
-					'\n  ' + colors.dim(`${funcName}'(${paramsDisplay})`) + ' = ' + colors.dim(derivStr);
-			} catch (err) {
-				// Differentiation failed - show warning but continue
-				if (err instanceof DifferentiationError) {
-					derivativeInfo =
-						'\n  ' + colors.yellow(`Warning: Could not auto-compute derivative: ${err.message}`);
-				}
-				// For other errors, silently ignore (function is still defined)
+			} catch {
+				// f reste définie, sans dérivée rangée
 			}
 		}
 
-		// Auto-compute domain (with respect to first parameter)
-		let domainInfo = '';
+		// Le domaine (par rapport au premier paramètre), rangé de même
 		try {
 			const domainResult = computeDomain(parseResult.ast, params[0]);
 			setFunctionDomain(ctx.evalState, funcName, domainResult.domain);
-			const domainStr = formatDomainCondition(domainResult.domain, params[0]);
-			// Only show domain if it's not universal (x ∈ ℝ)
-			if (domainResult.domain.kind !== 'universal') {
-				domainInfo = '\n  ' + colors.dim('Domaine : ') + colors.dim(domainStr);
-			}
 		} catch {
-			// Domain computation failed - silently ignore
+			// f reste définie, sans domaine rangé
 		}
 
-		// Format output
-		const valueStr = toCustom(parseResult.ast);
-		const actionWord = isOverwrite ? 'Redefined' : 'Defined';
-		const output =
-			colors.green(`${actionWord}:`) +
-			' ' +
-			colors.bold(`${funcName}(${paramsDisplay})`) +
-			' = ' +
-			colors.cyan(valueStr) +
-			derivativeInfo +
-			domainInfo;
+		// La réponse : la formule seule, comme la carte de l'Atelier (David, 2026-11-30)
+		const heading = `${funcName}(${paramsDisplay})`;
+		const output = colors.bold(heading) + ' = ' + colors.cyan(toCustom(parseResult.ast));
 
 		return {
 			success: true,
 			output,
-			ast: parseResult.ast
+			ast: parseResult.ast,
+			answer: `${funcName}\\left( ${paramsDisplay} \\right) = ${toLatex(parseResult.ast)}`
 		};
 	}
 }

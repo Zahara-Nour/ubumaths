@@ -19,6 +19,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionFunctions } from '../core/session-functions';
 import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toCustom } from '../../custom-generator';
@@ -227,10 +228,18 @@ export class DiffCommand extends BaseCommand {
 			};
 		}
 		const variable = chosen.variable;
-		const given = withSessionValues(parseResult.ast, ctx.evalState, {
-			variable,
-			constantsOnly: true
-		});
+		// Une fonction définie à partir d'une autre se déplie avant le calcul : la
+		// dérivée rangée par `.def g(x) = f(2x)+f(x)` ne connaissait pas f, et
+		// `.diff g` répondait `2f'(2x)+f'(x)` (écart V155). Le texte de la ligne
+		// garde l'expression tapée
+		const given = withSessionValues(
+			withSessionFunctions(parseResult.ast, ctx.evalState),
+			ctx.evalState,
+			{
+				variable,
+				constantsOnly: true
+			}
+		);
 
 		// Les degrés lus comme par `.solve` (PR 2c) : une valeur remarquable est
 		// calculée (`cos(60°)x` → `½x`), un angle quelconque est dérivé en radians

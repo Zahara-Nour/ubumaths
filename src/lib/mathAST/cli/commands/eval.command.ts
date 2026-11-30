@@ -80,7 +80,10 @@ export class EvalCommand extends BaseCommand {
 					error: { code: 'COMMAND_SYNTAX', message: reading.message }
 				};
 			}
-			const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+			// Une fonction de la session se déplie : `.eval f(x) en x=2` répond f(2)
+			const parserOptions = ctx.evalState
+				? { evalState: ctx.evalState, expandFunctions: true }
+				: undefined;
 			const parsed = parse(reading.args.expression, parserOptions);
 			const { assignments } = reading.args;
 			const values = assignments.map((assignment) => parse(assignment.value, parserOptions));
