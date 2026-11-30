@@ -11,14 +11,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3473 (migrations jouées en prod)._
+_Mis à jour le 2026-11-30, lot publié par David._
 
-- **État** : #3473 mergée ; les trois migrations sont jouées en prod (`db:migrate`) et vérifiées par MCP : 9
-  brouillons aux niveaux prévus, rangés ; ca1a1201 → 2-503, 9f01ca57 → 2-502, 23751c95 → 2-501 ; H1-H3 sans
-  point · **Prochaine action** : relecture du lot par David dans `/dev/modeles` (série de relecture), puis
-  publication · **En attente de David** : la relecture ; ea76da91 (3e) proche de N5 v2 (signalé, § 8) ·
-  **Pièges en cours** : scripts `…-neufs-{a,b}.py` écrivent level 1 sans `rangement` : ne plus les relancer ;
-  écritures en prod → David · **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : les 24 fiches validées sont livrées : 9 modèles neufs publiés (relus et validés par David dans
+  `/dev/modeles`, publiés par `publier-lot.ts`, statut relu par MCP), 27 variations sur 14 publiés, R1 et retags
+  en prod ; écart du juge inscrit (V156) ; réservations levées dans `idees-ailleurs-repartition.md` ·
+  **Prochaine action** : clôture (versement du durable, journal archivé), sur le go de David · **En attente de
+  David** : go de clôture ; fiche d'automatismes de ce bloc ou non (cadrage § 1) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -199,3 +199,11 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
   Test : nouveau cas « présent en partie » ; 7 verts ; sans la garde, ce cas est rouge.
 - #3473 mergée et migrations jouées en prod le 2026-11-30 (`db:migrate`, seules ces trois en attente) ;
   état vérifié par MCP.
+
+## 9. Publication (2026-11-30)
+
+- David a validé le lot dans `/dev/modeles`, puis lancé `publier-lot.ts --publier` sur
+  `automatismes-lycee-calcul-neufs` : les 9 modèles relus `published` par MCP, aux niveaux de la migration.
+- Les 14 modèles publiés réservés (P1 à P14) sont retirés de `idees-ailleurs-repartition.md` ; rubrique « Calcul
+  numérique et algébrique » notée publiée.
+- ea76da91 (3e) proche de N5 v2 : sans réponse de David, laissé tel quel.
