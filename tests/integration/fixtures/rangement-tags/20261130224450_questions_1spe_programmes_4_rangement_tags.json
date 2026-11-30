@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261130224450_questions_1spe_programmes_4_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f526526e-0396-482f-b05c-7e870d9d6876",
+			"title": "Programmer le calcul d'une espérance en Python",
+			"fichier": "01-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": null,
+			"points": ["1SPE-359"]
+		},
+		{
+			"id": "5f74d207-169e-4692-8c55-df732c440e3a",
+			"title": "Programmer le calcul d'une variance et d'un écart type en Python",
+			"fichier": "02-variance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": null,
+			"points": ["1SPE-431"]
+		},
+		{
+			"id": "a58eb1f2-e9e3-40af-ab42-7bd395294a9e",
+			"title": "Estimer une aire sous une parabole par Monte-Carlo en Python",
+			"fichier": "03-monte-carlo-parabole.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["1SPE-344"]
+		},
+		{
+			"id": "4b209669-c7f0-4266-9619-22a02449d2c8",
+			"title": "Estimer π par la méthode de Monte-Carlo en Python",
+			"fichier": "04-monte-carlo-pi.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["1SPE-427"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
