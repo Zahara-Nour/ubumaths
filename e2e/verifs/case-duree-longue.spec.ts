@@ -56,6 +56,14 @@ const CAS: {
 	{ titre: 'jours', attendu: '{2[j]}{5[h]}', frappe: '2 j 5 h', badge: 'Juste' },
 	{ titre: 'semaines', attendu: '{6[semaine]}{3[j]}', frappe: '6 semaines 3 j', badge: 'Juste' },
 	{ titre: 'annees', attendu: '{3[an]}{5[mois]}', frappe: '3 années 5 mois', badge: 'Juste' },
+	{ titre: 'minutes', attendu: '{2[h]}{15[min]}', frappe: '2 h 15 minutes', badge: 'Juste' },
+	{
+		titre: 'annees-semaines',
+		attendu: '379[j]',
+		frappe: '1 an 2 semaines',
+		badge: 'Faux',
+		message: /Une année n'a pas toujours le même nombre de semaines/
+	},
 	{ titre: 'mois-seuls', attendu: '{3[an]}{5[mois]}', frappe: '41 mois', badge: 'Juste' },
 	{
 		titre: 'normaliser',

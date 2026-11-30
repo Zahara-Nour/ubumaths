@@ -32,6 +32,7 @@ import { cleanStudentQuantityLatex } from './student-input';
 import { parseLatexQuantity, parseUnitExpression } from './parser';
 import { isDuration } from './operations';
 import { numberToLatexSafe } from '#lib/mathAST/common/numeric.ts';
+import { decimalString } from '#lib/mathAST/tidy/decimal.ts';
 
 // ============================================================================
 // TYPES
@@ -153,8 +154,11 @@ const SHORTCUT_LETTERS: [RegExp, string][] = [
 	[/\\operatorname\{(?:\\mathrm\{)?mi\}?\}/g, 'mi']
 ];
 
-/** Lettres d'un nom d'unité séparées par un raccourci défait (`sema in es`) : recollées */
-const SPLIT_LETTERS = /([A-Za-zéÉ])\s+(?=[A-Za-zéÉ])/g;
+/**
+ * Groupes de lettres séparés par une espace : un nom d'unité coupé par un raccourci
+ * (`sema in es`, `min utes` — `\min` est déjà remis en lettres par le nettoyage)
+ */
+const LETTER_GROUPS = /[A-Za-zéÉ]+(?:\s+[A-Za-zéÉ]+)+/g;
 
 export const DURATION_FEEDBACK = {
 	abbreviation: "L'abréviation de minute est min.",
@@ -162,6 +166,34 @@ export const DURATION_FEEDBACK = {
 	mixedFamilies:
 		"Un mois n'a pas toujours le même nombre de jours : on ne mélange pas mois et jours."
 } as const;
+
+/** Noms des unités dans le message des familles mêlées */
+const MIXED_NAMES: Record<DurationUnit, { one: string; many: string; feminine: boolean }> = {
+	an: { one: 'année', many: 'années', feminine: true },
+	mois: { one: 'mois', many: 'mois', feminine: false },
+	semaine: { one: 'semaine', many: 'semaines', feminine: true },
+	j: { one: 'jour', many: 'jours', feminine: false },
+	h: { one: 'heure', many: 'heures', feminine: true },
+	min: { one: 'minute', many: 'minutes', feminine: true },
+	s: { one: 'seconde', many: 'secondes', feminine: true }
+};
+
+/**
+ * Message des familles mêlées, avec les unités écrites par l'élève : « 1 mois 3 j » →
+ * le message validé par David ; « 1 an 3 semaines » → « Une année n'a pas toujours le
+ * même nombre de semaines : on ne mélange pas années et semaines. »
+ */
+function mixedFamiliesFeedback(parts: DurationPart[]): string {
+	const calendar = parts.find((part) => FAMILY[part.unit] === 'calendar')?.unit ?? 'mois';
+	const clock = parts.find((part) => FAMILY[part.unit] === 'clock')?.unit ?? 'j';
+	const big = MIXED_NAMES[calendar];
+	const small = MIXED_NAMES[clock];
+	return (
+		`${big.feminine ? 'Une' : 'Un'} ${big.one} n'a pas toujours le même nombre ` +
+		`${/^[aeiouh]/.test(small.many) ? "d'" : 'de '}${small.many} : ` +
+		`on ne mélange pas ${big.many} et ${small.many}.`
+	);
+}
 
 // ============================================================================
 // HELPERS
@@ -218,7 +250,12 @@ function outOfOrder(parts: DurationPart[]): boolean {
 function undoShortcuts(latex: string): string {
 	let text = latex;
 	for (const [pattern, letters] of SHORTCUT_LETTERS) text = text.replace(pattern, letters);
-	return text === latex ? latex : cleanStudentQuantityLatex(text).replace(SPLIT_LETTERS, '$1');
+	if (text !== latex) text = cleanStudentQuantityLatex(text);
+	// Recollées seulement quand le mot entier est une écriture de durée
+	return text.replace(LETTER_GROUPS, (group) => {
+		const joined = group.replace(/\s+/g, '');
+		return Object.hasOwn(UNIT_WRITINGS, joined) ? joined : group;
+	});
 }
 
 /** Découpe la saisie nettoyée en termes ; null si ce n'est pas une suite « nombre lettres » */
@@ -320,7 +357,7 @@ export function readCompositeDuration(latex: string): CompositeDurationReading |
 
 	// « 1 mois 3 j » : un mois n'a pas toujours le même nombre de jours
 	if (new Set(parts.map((part) => FAMILY[part.unit])).size > 1) {
-		return { kind: 'mixed-families', feedback: DURATION_FEEDBACK.mixedFamilies };
+		return { kind: 'mixed-families', feedback: mixedFamiliesFeedback(parts) };
 	}
 
 	const total = parts.reduce((sum, part) => sum + part.value * SIZE[part.unit], 0);
@@ -387,6 +424,40 @@ export function singleExpectedDuration(expected: string): string {
 		0n
 	);
 	return `${total}[${smallest}]`;
+}
+
+/** Un attendu en syntaxe maison dans une unité années-mois : `3[an]`, `41[mois]` */
+const HOUSE_CALENDAR_QUANTITY = /^(\d+)(?:\.(\d+))?\[(an|ans|mois)\]$/;
+
+function gcd(a: bigint, b: bigint): bigint {
+	return b === 0n ? (a === 0n ? 1n : a) : gcd(b, a % b);
+}
+
+/** Mois dans une unité imposée années-mois, ou null */
+function calendarMonthsOfWriting(writing: string): number | null {
+	if (writing === 'mois') return 1;
+	return writing === 'an' || writing === 'ans' ? 12 : null;
+}
+
+/**
+ * Un attendu en années ou en mois réécrit dans l'unité imposée, années ou mois, avec
+ * 1 an = 12 mois (`3[an]` imposé `mois` → `36[mois]`) : l'analyseur d'unités compterait
+ * 365 j et 30 j (36,5 mois). Null si l'attendu ou l'unité imposée n'en sont pas. Valeur
+ * sans écriture décimale finie (`73[mois]` en années) : l'attendu est rendu tel quel, et la
+ * correction le compare avec 1 an = 12 mois (`calendarExpectedIn`).
+ */
+export function calendarExpectedInRequired(expected: string, required: string): string | null {
+	const target = calendarMonthsOfWriting(required);
+	const match = HOUSE_CALENDAR_QUANTITY.exec(singleExpectedDuration(expected).trim());
+	if (target === null || !match) return null;
+	const [, whole, fraction = '', unit] = match;
+	const months = calendarMonthsOfWriting(unit) ?? 1;
+	const n = BigInt(whole + fraction) * BigInt(months);
+	const d = 10n ** BigInt(fraction.length) * BigInt(target);
+	// `decimalString` veut une fraction irréductible (36/12 n'aurait pas d'écriture finie)
+	const divisor = gcd(n, d);
+	const text = decimalString({ n: n / divisor, d: d / divisor });
+	return text === null ? expected : `${text}[${required}]`;
 }
 
 /** Mois dans une unité de la famille années-mois, d'après son coefficient (mois = 30 j, an = 365 j) */
