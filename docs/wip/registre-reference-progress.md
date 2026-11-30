@@ -1,50 +1,43 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : valeurs de la session lues par sept commandes du registre (#3480) ; suite : f(x) = … au registre
+status: étape 3 (Q1) finie, f(x) = … au registre (#3495) ; suite : suites au registre, puis pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3480._
+_Mis à jour le 2026-11-30, après #3495._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455, #3456, #3460 et #3480 mergées.
-  #3453 : `.réciproque` est au registre (`reciprocal`), calcul commun avec l'Atelier
-  (`mathAST/cli/core/reciprocal-answer.ts`), réponse « formule, départ → arrivée », 25 lignes
-  de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
-  Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
-  à plusieurs variables est refusée (Q-R7). #3460 : Copier d'une dérivée nommée rend la formule
-  seule (`2x`, la condition « pour … » reste) ; vérif `atelier-calcul` #1620 à jour. #3480 : une
-  lettre posée (`a := 2`) est lue par `.dériver`, `.simplifier`, `.développer`, `.factoriser`,
-  `.taylor`, `.variations`, `.domaine` du registre (`cli/core/session-values.ts`).
-- **Prochaine action** : `f(x) = …` au registre (phase 0 d'abord), avec l'écart V155
-  (`.dériver g`, g(x) = f(2x)+f(x), non déplié) et `.intégrer f` qui lit f comme une lettre
-  (`f²/2 + C`, l'Atelier : `x²+x+C`), puis `pnpm math` (étape 4).
-- **En attente de David** : rien. Validé le 2026-11-30 : le correctif de
-  `.dériver f(x,y) ; y` est resté dans #3456. Q-R6 (formes `√x/x` et `ln(x)/ln(10)`) non tranchée.
-  Dits à David, sans réponse, à ne pas traiter sans lui : `.réciproque f+1` (f à deux
-  variables) lit encore f comme une lettre ; `.réciproque f(x)+1` répond « Je ne sais pas
-  calculer… ».
-- **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
-  (faite) → Q1 (3, en cours) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : avec une lettre posée, `.dériver a*x+1 ; a` (registre `x`, Atelier
-  `0`) et `a := 2x` (registre `a`, Atelier `4x`) sont laissés tels quels, sans écart (cas fabriqués,
-  David, 2026-11-30) ; Copier d'une dérivée nommée garde la condition (`(1/t), pour t > 0`),
-  David, 2026-11-30 ; Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
-en 0` refusée dans la PR), Q-L3 (`.limite … avec x > 0` : écart) ; Q-FD1 (`.factoriser` accepte une équation, `.développer` la
-  refuse : laissé), Q-FD2 (V152) ; Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
-  (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
-  effet sur `.dériver` : ne rien dire ; carte `f′` : pas maintenant, écart D46). `√(x²) avec
-x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 et les
-  trois réponses en degrés ; refus gardé pour `dans` + paramètre ; V141, V142 ; `unitChoice:
-'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ; `signes-06` ; `.résoudre` : S.
-- **Non tranché** : étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine`.
-- **Pièges** : avant de pousser, lancer TOUTE la suite serveur (`pnpm test:server src tests`,
-  ~3 min) ; machine chargée → des tests de `scripts/__tests__` dépassent leurs 5 s, les rejouer
-  seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
-  un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
-  la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3480 est retiré).
+- **État** : #3495 mergée — `f(x) = …` définit au registre (comme `.def`), une fonction de la
+  session se déplie à la lecture de la ligne dans toutes les commandes
+  (`cli/core/session-functions.ts`, option `expandFunctions` de `parse`), écart V155 clos,
+  `.def` / `.fns` / `.undef` en français. L'étape 3 (Q1 : `factoriser`, `développer`, `limite`,
+  `réciproque`, `f(x) = …`) est finie. Détail : dernière section du journal.
+- **Prochaine action** (ordre validé par David le 2026-11-30) : famille **« suites »** au
+  registre, phase 0 d'abord — sonder ce que fait l'Atelier (récurrence `u(n+1) = …` avec `u(0)`,
+  indice `u_3` et `u_n = …`, variations d'une suite, n entier), puis proposer les comportements.
+  **Ensuite** `pnpm math` (étape 4).
+- **En attente de David** : une décision pour la calculatrice, dite le 2026-11-30, sans réponse —
+  f définie, `f(x) = 0` REMPLACE f par 0 (comme l'Atelier) ; pistes : prévenir à la redéfinition,
+  ou lire `f(x) = nombre` comme une équation quand f existe. Ne pas traiter sans lui. De même :
+  `.réciproque f+1` lit f comme une lettre ; `.réciproque f(x)+1` (f à deux variables) répond
+  « Je ne sais pas calculer… ».
+- **Vus, non touchés, dits à David** : `f'` tapée seule refusée en anglais ; `f'(x) = 2x` répond
+  `faux` (l'Atelier refuse avec une phrase) ; `a = 2` ne pose pas de valeur au registre
+  (`a := 2`) ; écart V157 (`f(-x) = f(x)` répond `faux` pour f paire).
+- **Tranché — NE PAS reposer** : calculatrice de niveau lycée, donc fonctions nommées ; le
+  remplacement de f se fait à l'entrée du registre ; « sur » / « pour » / « si » refusés, à
+  descendre plus tard ; `u(n) = …` lue comme une fonction de n en attendant la famille suites ;
+  `f(x,y) = …` définit ; l'Atelier garde son propre remplacement. Plus anciens : sections du
+  journal et bloc d'après #3480 (historique git).
+- **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
+  retirer un jour le remplacement de l'Atelier.
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser (machine chargée → des tests de
+  `scripts/__tests__` dépassent leurs 5 s, sans lien) ; `docs:check-a-jour` ne voit que le
+  COMMITÉ ; commitlint : corps ≤ 100 colonnes, sujet en minuscule ; `MM` après un commit = index
+  laissé par lint-staged → `git restore --staged` ; sonder par `execute` / `runInput`, jamais
+  `pnpm math` ; un nouvel écart s'inscrit sur `main`, pas dans le worktree.
+- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3495 est retiré).
 
 ---
 
@@ -2187,3 +2180,138 @@ registre : il lit toujours la valeur. Le registre ne la lisait que dans `.intég
 - Vérifié sans finding : restriction calculée sur l'expression remplacée (`a := -1`,
   `.dériver ln(a*x)` → `1/x, pour x < 0`), variables indicées, valeur à unité, double remplacement
   de l'Atelier sans effet.
+
+## Q1 — `f(x) = …` au registre — phase 0 (2026-11-30, À VALIDER par David)
+
+Dernière famille de l'étape 3. Worktree `ubumaths-wt-registre-reference`, branche
+`feat/registre-reference-definition`. Lu : `cli/web/web-repl-engine.ts` (`executeInput`),
+`cli/commands/def.command.ts`, `atelier/calcul.ts` (`runInput`).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 60 lignes, supprimée)
+
+**La ligne de définition.** Le registre lit `f(x) = 2x+3` comme un test d'égalité et répond
+`faux` ; il ne définit que par `.def f(x) = …` ou `f(x) := …`. L'Atelier définit.
+
+| Ligne                        | Registre aujourd'hui               | Atelier                           |
+| ---------------------------- | ---------------------------------- | --------------------------------- |
+| `f(x) = 2x+3`, `f(x) = 0,5x` | `faux`                             | f définie                         |
+| `g(t) = t^3`                 | `faux`                             | g définie (rangée en x, lettre t) |
+| `f(x) = 2x+`                 | refus « Expression incomplète… »   | f créée, en erreur                |
+| `f(x) = x^2 sur [0;+∞[`      | refus « [ inattendu ici »          | f définie sur l'intervalle        |
+| `f(x) = x pour x > 2`        | **`f(x) = oprux² > 2`** (charabia) | f définie pour x > 2              |
+| `f(x,y) = x+y`               | `faux` (`.def` l'accepte)          | `faux`                            |
+| `e(x) = 2x`, `x(t) = 2t`     | `faux`                             | refus « e est réservé… »          |
+| `u(n) = 2n+1`                | `faux`                             | u définie, une SUITE              |
+| `a = 2`                      | `faux` (le registre veut `a := 2`) | a définie, une valeur             |
+| `f(2) = 4` (f(x) = x²)       | `vrai` (avec `.def`)               | `vrai`                            |
+| `f(x) = 4` (f déjà définie)  | `faux`                             | f redéfinie                       |
+| `f(x) = f(x)+1`              | `faux`                             | f en erreur                       |
+| `f(x) = g(x)+1` (g inconnue) | `faux` (`.def` l'accepte)          | f en attente de g                 |
+
+**Une fonction définie (par `.def`), citée dans une commande.** f(x) = x² sauf mention.
+
+| Ligne                                  | Registre aujourd'hui                   | Atelier               |
+| -------------------------------------- | -------------------------------------- | --------------------- |
+| `f(2)`, `f'(3)`                        | `4`, `6`                               | `4`, `6`              |
+| `f'(x)`                                | **`f'(x)`** (non calculée)             | `2x`                  |
+| `.dériver f`                           | `f'(x) = 2x`                           | `f'(x) = 2x`          |
+| `.intégrer f`                          | **`f²/2 + C`**                         | `x³/3 + C`            |
+| `.intégrer f(x)`                       | **refus**                              | `x³/3 + C`            |
+| `.intégrer f de 0 à 1`                 | **`1/2`** (faux)                       | `1/3`                 |
+| `.simplifier f(x)+x`                   | **`f(x)+x`**                           | `x²+x`                |
+| `.développer f(x+1)`                   | **« rien à développer »**              | `x²+2x+1`             |
+| `.factoriser f` (f(x) = x²−1)          | **« pas une somme »**                  | `(x−1)(x+1)`          |
+| `.résoudre f(x) = 4`                   | **refus**                              | `S = {−2 ; 2}`        |
+| `.résoudre f = 4`                      | **`S = {4}`** (faux)                   | `S = {−2 ; 2}`        |
+| `.limite f en +∞`                      | `+∞` par hasard (`lim f→+∞ f`)         | `+∞`                  |
+| `.limite f(x) en +∞`                   | `+∞`                                   | `+∞`                  |
+| `.variations f`, `.variations f(x)`    | **étude de la lettre f / non résolue** | étude de x²           |
+| `.domaine f`, `f(x)` (f(x) = ln(x))    | **`D = ℝ`** (faux)                     | `D = ]0 ; +∞[`        |
+| `.taylor f en 0 ordre 2` (eˣ)          | `1+x+x²/2`                             | `1+x+x²/2`            |
+| `.réciproque f` (2x+3)                 | `f⁻¹(x) = (x−3)/2, ℝ → ℝ`              | idem                  |
+| `.dériver g`, g(x) = f(2x)+f(x) (V155) | **`2f'(2x)+f'(x)`**                    | `g'(x) = 10x`         |
+| `.fns`, `.undef f`, réponse de `.def`  | en anglais (« Defined: », « Removed ») | « Tes fonctions : … » |
+
+### Comportements proposés
+
+- **N1** `f(x) = 2x+3` tapée au registre définit f, comme `.def` ; `g(t) = t^3` aussi ; `f(x) = 0,5x`
+  par la porte (`executeTyped`). Redire `f(x) = …` remplace f.
+- **N2** Une fonction définie se cite par son nom (`f`) ou son appel (`f(x)`, `f(x+1)`) dans
+  `.intégrer`, `.simplifier`, `.développer`, `.factoriser`, `.résoudre`, `.limite`, `.variations`,
+  `.domaine`, `.taylor` : le registre répond comme l'Atelier (colonne de droite).
+- **N3** (V155) Une fonction définie à partir d'une autre se déplie : `.dériver g` → `g'(x) = 10x`,
+  que f soit définie avant ou après g.
+- **N4** `f'(x)` tapée seule → `2x`.
+- **L1** `f(2) = 4` reste un test (`vrai`) ; `sin(x) = 2` aussi (`faux`).
+- **L2** Valeurs de la session : `a := 2`, `f(x) = a*x+1`, `.intégrer f` → `x²+x+C`.
+- **E1** `f(x) = 2x+` : refus, rien n'est défini (ni remplacé).
+- **E2** `e(x) = …`, `x(t) = …` : refus « … est réservé », le message de l'Atelier.
+- **E3** `f(x) = f(x)+1` : refus (f se cite elle-même), f garde sa formule.
+- L'Atelier ne change pas : il garde ses objets, ses cartes, ses étapes.
+
+### Réponses de David (2026-11-30)
+
+Discussion avant le code : « pourquoi le registre devrait lire f tout seul si l'Atelier est capable
+de remplacer f par son expression ? ». Réponse : pour l'Atelier, aucune raison ; la calculatrice
+et `pnpm math` n'ont pas d'Atelier devant eux. **David : « la calculatrice sera une calculatrice
+niveau lycée »** → fonctions nommées, l'étape se fait.
+
+- **Le remplacement se fait une fois, à l'entrée du registre**, pas commande par commande (idée
+  née de sa question).
+- **Une seule PR** : définir, lire f partout, réponses en français, refus.
+- **« sur », « pour », par morceaux** : refus clair, à descendre quand la calculatrice en aura
+  besoin.
+- **Suites** (« ça me va ») : dans cette PR, `u(n) = 2n+1` passe comme une fonction de n ;
+  **ensuite une famille « suites » à part, avec sa phase 0** (récurrence `u(n+1) = …`, indice
+  `u_3`, variations d'une suite), **avant `pnpm math`**. L'ordre validé le 2026-11-29 devient :
+  Q1 → suites → `pnpm math`.
+- Pris au choix qui change le moins, dits à David sans objection : `f(x,y) = x+y` définit,
+  comme `.def` ; `a = 2` n'est pas touché (le registre garde `a := 2`).
+
+### Écriture (2026-11-30)
+
+- **`cli/core/session-functions.ts`** (neuf) : `withSessionFunctions` (appel, `f'`, `f''`, nom
+  seul lu `f(x)` dans la lettre de f), `definesItself`, `reservedFunctionName`,
+  `intervalWordRefusal`, `citesSessionDerivative`.
+- **L'entrée** : option `expandFunctions` de `parse` (`cli/core/pipeline.ts`), demandée par
+  `.integrate`, `.solve`, `.limit`, `.variations`, `.domain`, `.taylor`, `.eval` ; par
+  `executeCommand` pour `.simplify`, `.expand`, `.factor` ; `.diff` déplie avant de dériver (V155),
+  son texte garde l'expression tapée. `.réciproque` garde son remplacement propre.
+- **Moteur** : `TYPED_DEFINITION` → `defineFunction` (la commande `.def`, aussi pour `:=`, qui
+  range maintenant la dérivée) ; `f'(x)`, `f''(2)` tapées seules se calculent.
+- **`.def`** répond la formule seule (`answer` `f\left( x \right) = 2 x + 3`), refuse un nom
+  réservé (x, y, n, e, i), une fonction qui se cite, « sur » / « pour » / « si ». `.fns`, `.undef`
+  en français.
+- **Tests** : `atelier/__tests__/definition-registre.test.ts` (73 tests, preuve rouge : 59 échecs
+  sur les 66 de départ avant le code). 11 anciens tests mis à jour : 10 attendaient les textes
+  anglais (`def`, `fns`, `undef`), 1 (`engine.test.ts`) prouvait que `.variations f(x)` ne savait
+  pas conclure sur le moteur — il conclut.
+- **Cas voisins pris dans la PR** (vus à la sonde d'après-code) : `f''(x)` restait écrite
+  (l'Atelier : `6x`), `f''(2)` était refusée, `.évaluer f(x) en x=2` répondait « Fonction
+  inconnue », `f(x) = x^2 si x > 0` définissait `x²·s·i·x > 0`.
+- **Vu, non touché** : `f'` tapée seule (sans `(x)`) est refusée en anglais (« Function 'f''
+  expects 1 argument(s) but got 0 », l'Atelier : `2x`) ; `f'(x) = 2x` répond `faux` (l'Atelier
+  refuse : « f′ est la dérivée de f… ») ; `f(x)=2x=3` définit une fonction booléenne, au registre
+  comme dans l'Atelier.
+- **Pas de ligne de corpus** : le corpus n'a pas de session (une ligne seule).
+
+### Revue et vérifications (2026-11-30)
+
+- **`code-reviewer` Opus** : aucune régression dans l'Atelier (29 lignes passées par `runInput`
+  sur `main` et sur la branche, sorties identiques : réciproque, morceaux, dérivées, suites,
+  curseur, fonction en attente), aucune réponse fausse née du dépliage (capture de lettre,
+  redéfinition, cycles par une dérivée). Corrigé d'après elle : `f\left(x\right)=2x+3` (les
+  parenthèses de MathLive) répondait `faux`, elle définit ; commentaire de `NOT_AN_EXPRESSION`
+  remis sur sa constante.
+- **À dire à David (décision pour la calculatrice)** : f définie, `f(x) = 0` REMPLACE f par 0
+  (comme l'Atelier, et comme validé : « la retaper remplace f ») ; un élève qui voulait résoudre
+  f(x) = 0 perd f sans le savoir. Pistes : prévenir à la redéfinition, ou lire `f(x) = nombre`
+  comme une équation quand f existe.
+- **Écart V157 inscrit** (sur `main`) : f(x) = x², `f(-x) = f(x)` répond `faux` (registre et
+  Atelier, antérieur).
+- **Laissés (cas fabriqués)** : `b(x) = x+1` puis `.intégrer x^2 de 0 à b` (réponse fausse, la
+  même que l'Atelier) ; `f(x) = 2x+3 = 5` définit une fonction booléenne ; `f(x) = f(-x)` refusée
+  (« ne peut pas se définir à partir d'elle-même »).
+- **Suite serveur entière** après `merge origin/main` : 74 556 verts, 2 échecs de délai (5 s)
+  dans `scripts/__tests__` (`ci-integration-exclusions`, `ci-lint-fichiers`), machine très chargée
+  (charge 38), sans lien avec la PR. `check:incremental` 0, `docs:check-a-jour` vert.

@@ -238,11 +238,20 @@ describe('rotation sur papier uni — jugement', () => {
 		expect(judge(source, objects)).toEqual({ status: 'correct' });
 	});
 
-	it('outils: sans rapporteur : un repère est une réponse forgée', () => {
+	// Le parseur refuse cette figure (revue de 71b) ; le juge reste une garde de plus
+	it('outils: sans l’instrument, juge seul : une réponse forgée', () => {
 		const source = figure("point A' = rotation(A, centre=O, angle=50)", BODY, [
 			'outils: point, droite, compas'
 		]);
-		expect(judge(source, construct(50))).toEqual({ status: 'incorrect' });
+		const { spec } = readConstructionHeader(source);
+		const verdict = judgeConstruction(
+			spec.checks,
+			constructionPositions(source),
+			serializeConstructionAnswer(construct(50)),
+			constructionShapes(source),
+			constructionExpected(source)
+		);
+		expect(verdict).toEqual({ status: 'incorrect' });
 	});
 
 	it('point posé pile au bon endroit sans construction → à l’œil', () => {
