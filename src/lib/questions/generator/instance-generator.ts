@@ -88,6 +88,7 @@ import { hasMotifAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { motifSolutionAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { readExpectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
+import { readEnsemble } from '#lib/questions/ensemble-rule.ts';
 import {
 	yohakuSolutionAnswer,
 	readExpectedYohakuAnswer
@@ -661,10 +662,26 @@ function resolveValidationRules(
 			case 'equivalent':
 			case 'custom':
 				return { ...rule, expression: resolve(rule.expression) };
+			case 'ensemble':
+				return { ...rule, ensemble: resolve(rule.ensemble) };
 			default:
 				return rule;
 		}
 	});
+}
+
+/** Première règle `ensemble` illisible ou vide d'une case, au tirage */
+function ensembleRulesError(
+	rules: ValidationRule[] | undefined,
+	resolvedVariables: ResolvedVariable[]
+): string | undefined {
+	const variables = Object.fromEntries(resolvedVariables.map((v) => [v.name, v.value]));
+	for (const rule of rules ?? []) {
+		if (rule.type !== 'ensemble') continue;
+		const read = readEnsemble(rule.ensemble, variables);
+		if (!read.ok) return read.error;
+	}
+	return undefined;
 }
 
 /** Noms affectés dans le script d'une figure (`A = point(1, 2)`), sans l'interpréter */
@@ -1951,6 +1968,11 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni choix, ni figure, ni case de tableau)`
 					);
 				}
+			});
+			// Règle `ensemble` (outil 90) : ensemble illisible ou vide = erreur du modèle
+			resolvedBlanks?.forEach((blank, i) => {
+				const error = ensembleRulesError(blank.validationRules, resolvedVariables);
+				if (error) throw new Error(`Case ${i + 1} : règle ensemble, ${error}`);
 			});
 
 			// Blocs ```choix de l'énoncé : choix dans l'ordre AFFICHÉ, `melanger:` retiré

@@ -1688,7 +1688,8 @@ export type ValidationRule =
 	| EquationRootRule
 	| EquivalenceRule
 	| PredicateRule
-	| CustomExpressionRule;
+	| CustomExpressionRule
+	| EnsembleRule;
 
 /**
  * Rule: answer must be a divisor of the dividend
@@ -1775,5 +1776,18 @@ export interface CustomExpressionRule {
 	/** Raw expression to evaluate (legacy fallback) */
 	expression: string;
 	/** Human-readable description for debugging */
+	description?: string;
+}
+
+/**
+ * Rule: answer must belong to a set written in class notation (outil 90)
+ *
+ * @example { type: 'ensemble', ensemble: ']{{m}};{{M}}[ \\setminus \\{{{a}}\\}' }
+ */
+export interface EnsembleRule {
+	type: 'ensemble';
+	/** Ensemble en notation de classe : intervalles, `\cup`, `\setminus`, `\{…\}` */
+	ensemble: string;
+	/** Message montré à l'élève quand sa valeur n'est pas dans l'ensemble */
 	description?: string;
 }
