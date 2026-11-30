@@ -362,3 +362,66 @@ describe('lot 2 — une courbe dans un élément', () => {
 		expect(result.errors.join(' ')).toMatch(/pas de placer: ni de tracer:/);
 	});
 });
+
+describe('Associer — autres blocs d’affichage dans un élément (outil 27)', () => {
+	const FIGURE = (c: string) => [
+		'- ```figure',
+		'  fenetre: -1 ; 8 ; -1 ; 6',
+		'  ---',
+		'  A = point(0, 0)',
+		'  B = point(5, 0)',
+		`  C = point(0, ${c})`,
+		'  p = polygone(A, B, C)',
+		'  ```'
+	];
+
+	it('figures dans les éléments : une seule case, celle du bloc associer', () => {
+		const instance = generate(
+			template({
+				statement: [
+					'````associer',
+					...FIGURE('4'),
+					'  -> haut',
+					...FIGURE('2'),
+					'  -> bas',
+					'- -> plat',
+					'````'
+				].join('\n')
+			})
+		);
+		expect(expectedOf(instance)).toHaveLength(2);
+		expect(findUnmaskedAnswers(String(instance.statement))).toEqual([]);
+	});
+
+	it.each([
+		[
+			'droite graduée à placer',
+			['- ```line', '  start: 0', '  end: 10', '  step: 1', '  placer: A=3', '  ```']
+		],
+		['horloge à régler', ['- ```horloge', '  heure: 9 h 30', '  placer: oui', '  ```']],
+		[
+			'tableau de signes à compléter',
+			[
+				'- ```variation',
+				'  variable: x',
+				'  domain: -inf, 2, +inf',
+				'',
+				'  sign: 2x-4',
+				'    -inf,2: ?',
+				'    2: z',
+				'    2,+inf: +',
+				'  ```'
+			]
+		]
+	])('%s dans un élément : refusé, sans case de plus', (_name, lines) => {
+		const result = generateInstance(
+			template({
+				statement: ['````associer', ...lines, '  -> a', '- b -> b', '- -> c', '````'].join('\n')
+			}),
+			42
+		);
+		expect(result.success).toBe(false);
+		if (result.success) return;
+		expect(result.errors.join(' ')).toMatch(/ne doit rien demander à l’élève/);
+	});
+});

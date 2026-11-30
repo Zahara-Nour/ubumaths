@@ -53,11 +53,25 @@ it('un document avec des blocs ```associer compile en PDF', async () => {
 				'- b -> 2',
 				'- -> 3',
 				'- -> 4',
-				'```'
+				'```',
+				'',
+				// Outil 27 : des horloges dans les éléments, ramenées à 4,5 cm (mesure + réduction)
+				'````associer',
+				'- ```horloge',
+				'  heure: 9 h 30',
+				'  ```',
+				'  -> 9 h 30',
+				'- ```horloge',
+				'  heure: 3 h 15',
+				'  ```',
+				'  -> 3 h 15',
+				'- -> 6 h 45',
+				'````'
 			].join('\n')
 		)
 	);
 	expect(source).toContain('2.5cm');
+	expect(source).toContain('measure(body)');
 	// Police des formules, posée par le gabarit des fiches (`correction-fonts.ts`)
 	const pdf = await $typst.pdf({
 		mainContent: `#show math.equation: set text(font: "Chiphre Math")\n${source}`

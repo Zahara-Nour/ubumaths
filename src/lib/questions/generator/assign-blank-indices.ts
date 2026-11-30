@@ -459,6 +459,11 @@ const NESTED_BLOCK_NAMES: Record<BuildKind, string> = {
 	'schema-barres': 'Un schéma en barres à compléter'
 };
 
+/** La ligne de rang `index` est-elle dans un bloc associer (entre ses clôtures) ? */
+const inAssocierOf =
+	(associers: readonly { startIndex: number; endIndex: number }[]) => (index: number) =>
+		associers.some((b) => index > b.startIndex && index < b.endIndex);
+
 const buildNestedMessage = (kind: BuildKind) =>
 	`${NESTED_BLOCK_NAMES[kind]} ${kind === 'ranger' || kind === 'associer' ? 'doivent' : 'doit'} être au premier niveau de l’énoncé (ni dans une liste, ni dans une citation)`;
 
@@ -565,9 +570,8 @@ function markBuildBlocks(statement: string): {
 	errors: string[];
 } {
 	const associers = findAssociersToPlace(statement);
-	/** Une courbe dans un élément à associer : le bloc associer la refuse, avec son message */
-	const inAssocier = (index: number) =>
-		associers.some((b) => index > b.startIndex && index < b.endIndex);
+	/** Un bloc à case dans un élément à associer : le bloc associer le refuse, avec son message */
+	const inAssocier = inAssocierOf(associers);
 	const found = [
 		...findBuildCollections(statement).map((b) => ({ ...b, kind: 'collection' as const })),
 		...findBuildMonnaies(statement).map((b) => ({ ...b, kind: 'monnaie' as const })),
@@ -584,9 +588,7 @@ function markBuildBlocks(statement: string): {
 		...findPartagesToColorier(statement).map((b) => ({ ...b, kind: 'partage' as const })),
 		...findCubesToBuild(statement).map((b) => ({ ...b, kind: 'cubes' as const })),
 		...findPatronsToBuild(statement).map((b) => ({ ...b, kind: 'patron' as const })),
-		...findCourbesToPlace(statement)
-			.filter((b) => !inAssocier(b.startIndex))
-			.map((b) => ({ ...b, kind: 'courbe' as const })),
+		...findCourbesToPlace(statement).map((b) => ({ ...b, kind: 'courbe' as const })),
 		...findTrigCirclesToPlace(statement).map((b) => ({ ...b, kind: 'trig' as const })),
 		...findSolidesToBuild(statement).map((b) => ({ ...b, kind: 'solide' as const })),
 		...findTortuesToProgram(statement).map((b) => ({ ...b, kind: 'tortue' as const })),
@@ -602,7 +604,9 @@ function markBuildBlocks(statement: string): {
 			...b,
 			kind: 'schema-barres' as const
 		}))
-	].sort((a, b) => a.startIndex - b.startIndex);
+	]
+		.filter((b) => b.kind === 'associer' || !inAssocier(b.startIndex))
+		.sort((a, b) => a.startIndex - b.startIndex);
 	const errors = found.filter((b) => b.nested).map((b) => buildNestedMessage(b.kind));
 	// Courbe dans un élément d'un bloc fermé par ``` : même message que l'aperçu
 	for (const block of associers) {
@@ -650,7 +654,9 @@ function markVariationBlocks(statement: string): {
 	blocks: VariationBlock[];
 	errors: string[];
 } {
-	const found = findVariationsToFill(statement);
+	// Tableau à compléter dans un élément à associer : le bloc associer le refuse
+	const inAssocier = inAssocierOf(findAssociersToPlace(statement));
+	const found = findVariationsToFill(statement).filter((b) => !inAssocier(b.startIndex));
 	const errors = found.filter((b) => b.nested).map(() => VARIATION_NESTED_MESSAGE);
 	const marked = found.filter((b) => !b.nested);
 	const markAfter = new Set(marked.map((b) => b.startIndex));
