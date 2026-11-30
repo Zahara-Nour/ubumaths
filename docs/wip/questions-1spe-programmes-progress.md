@@ -9,12 +9,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3438 et son `db:migrate`._
+_Mis à jour le 2026-11-30, lot 1 publié._
 
-- **État** : lot 1 (listes) en prod en brouillon, rangé (nœud + tag vérifiés en prod) : § 3 ter.
-- **Prochaine action** : relecture de David dans `/dev/modeles?statut=draft&titre=Python` ; sur son « je valide »,
-  `publier-lot.ts` en simulation puis publication lancée par David. Ensuite lot 2 (suites), nouveau worktree.
-- **En attente de David** : la relecture des 6 modèles.
+- **État** : lot 1 (listes, 6 modèles) publié en prod, vérifié (§ 3 ter). Reste du relevé : lot 2 (suites) et
+  suivants (§ 2).
+- **Prochaine action** : lot 2 (suites) : nouveau worktree `ubumaths-wt-questions-1spe-programmes-suites`, relevé
+  des points et des nœuds en prod, script de lot sur le gabarit du lot 1, vérifications (vrai Python, simulation,
+  aperçu), PR.
+- **En attente de David** : rien.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
   chaque appel. Pas de dictionnaire. La case compare SANS tolérance ; `exiger: boucle` ne voit pas une liste en
@@ -116,6 +118,9 @@ relevés en prod par le générateur et le `security-auditor` (draft, sans nœud
 
 Mergée (#3438). `db:migrate` lancé par David ; vérifié en prod : les 6 brouillons sur leur nœud, chacun avec
 son seul point, `updated_at` inchangé.
+
+Relecture : David « je valide les modèles » (2026-11-30). Garde des niveaux verte ; `publier-lot.ts` en
+simulation (6/6), publié par David ; vérifié : les 6 `published`.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
