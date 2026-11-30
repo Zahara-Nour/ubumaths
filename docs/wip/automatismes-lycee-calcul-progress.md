@@ -11,15 +11,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, mineurs de l'audit repris, PR ouverte._
+_Mis à jour le 2026-11-30, après #3473 (migrations jouées en prod)._
 
-- **État** : 8 brouillons créés en prod, 23751c95 mis à jour ; trois migrations (§ 8), mineurs de
-  `security-auditor` repris (verrou consultatif des tags, garde « tout ou rien »), test 7 verts, rouge sans la
-  garde ; PR ouverte · **Prochaine action** : CI verte → merge → `db:migrate` (4 conditions,
-  `migration list --linked` d'abord) → vérifier en prod (niveaux, tags) → relecture `/dev/modeles` ·
-  **En attente de David** : rien · **Pièges en cours** : scripts `…-neufs-{a,b}.py` écrivent level 1 sans
-  `rangement` : ne plus les relancer (les JSON font foi) ; écritures en prod → David · **Worktree / branche** :
-  `ubumaths-wt-automatismes-lycee-calcul-rangement` / `feat/automatismes-lycee-calcul-rangement`.
+- **État** : #3473 mergée ; les trois migrations sont jouées en prod (`db:migrate`) et vérifiées par MCP : 9
+  brouillons aux niveaux prévus, rangés ; ca1a1201 → 2-503, 9f01ca57 → 2-502, 23751c95 → 2-501 ; H1-H3 sans
+  point · **Prochaine action** : relecture du lot par David dans `/dev/modeles` (série de relecture), puis
+  publication · **En attente de David** : la relecture ; ea76da91 (3e) proche de N5 v2 (signalé, § 8) ·
+  **Pièges en cours** : scripts `…-neufs-{a,b}.py` écrivent level 1 sans `rangement` : ne plus les relancer ;
+  écritures en prod → David · **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -198,3 +197,5 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - Mineurs repris (2026-11-30) : verrou `pg_advisory_xact_lock('question_template_points:'||id)` sur les 11
   modèles avant le `for update` ; garde « tout ou rien » (0 ou 9 pour les niveaux, 0 ou 3 pour les points).
   Test : nouveau cas « présent en partie » ; 7 verts ; sans la garde, ce cas est rouge.
+- #3473 mergée et migrations jouées en prod le 2026-11-30 (`db:migrate`, seules ces trois en attente) ;
+  état vérifié par MCP.
