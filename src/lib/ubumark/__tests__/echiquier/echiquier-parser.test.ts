@@ -150,6 +150,15 @@ describe('parseEchiquierContent — erreurs d’auteur', () => {
 		).toMatch(/ne se mêle pas/);
 	});
 
+	it('énoncé masqué : 8 en-têtes proposés au plus, comme le bloc complet', () => {
+		const neuf = Array.from({ length: 9 }, (_, i) => `g${i}`).join(' ; ');
+		expect(
+			erreurs(`choix lignes: ${neuf}`, 'choix colonnes: x', 'données: 1', 'construire: oui').join(
+				' '
+			)
+		).toMatch(/8 en-têtes proposés au plus \(choix lignes:\)/);
+	});
+
 	it('clé inconnue, clé en double', () => {
 		expect(erreurs('lignes: a', 'colonnes: x', 'cases: 1', 'griser: a').join(' ')).toMatch(
 			/clé « griser » inconnue/

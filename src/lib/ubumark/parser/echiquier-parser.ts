@@ -338,6 +338,12 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 		if (errors.length === 0 && !construire) {
 			fail(1, 'énoncé masqué sans construire: oui');
 		}
+		// Mêmes bornes que le bloc complet : un énoncé masqué écrit à la main n'en propose pas plus
+		for (const k of ['choix lignes', 'choix colonnes'] as const) {
+			if ((valeurs.get(k)?.length ?? 0) > ECHIQUIER_MAX_CHOIX) {
+				fail(seen.get(k) ?? 1, `${ECHIQUIER_MAX_CHOIX} en-têtes proposés au plus (${k}:)`);
+			}
+		}
 		if (errors.length > 0) return enErreur();
 		return {
 			type: 'echiquier',

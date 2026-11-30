@@ -87,6 +87,20 @@ describe('échiquier : l’écran', () => {
 		});
 	});
 
+	it('« + Ligne » sur le tableau neuf, rien de choisi : la ligne est ajoutée', async () => {
+		const { answer, reponses } = caseQuestion();
+		const screen = await render(Echiquier, { target: mainElement(), props: { node, answer } });
+		await page.getByRole('button', { name: '+ Ligne' }).click();
+		expect(lireReponseEchiquier(reponses[reponses.length - 1])).toEqual({
+			lignes: ['', ''],
+			colonnes: [''],
+			cases: [[''], ['']]
+		});
+		await expect
+			.poll(() => screen.container.querySelectorAll('[data-echiquier-ligne]').length)
+			.toBe(2);
+	});
+
 	it('un en-tête déjà pris n’est plus proposé ailleurs', async () => {
 		const { answer } = caseQuestion();
 		answer.value = ecrireTableau({

@@ -73,8 +73,12 @@
 	});
 
 	function ecrire(tableau: TableauEchiquier) {
-		// Tableau revenu au départ : réponse vide (« Tu n'as rien construit. »), pas un tableau faux
-		answer?.onChange(tableauVide(tableau) ? '' : ecrireTableau(tableau));
+		// Tableau revenu au départ (une ligne, une colonne, rien de choisi) : réponse vide
+		// (« Tu n'as rien construit. »), pas un tableau faux. Une ligne ou une colonne ajoutée
+		// à vide reste écrite, sinon le bouton serait sans effet.
+		const depart =
+			tableau.lignes.length === 1 && tableau.colonnes.length === 1 && tableauVide(tableau);
+		answer?.onChange(depart ? '' : ecrireTableau(tableau));
 	}
 </script>
 
