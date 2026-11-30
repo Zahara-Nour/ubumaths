@@ -1,0 +1,122 @@
+-- ============================================================================
+-- automatismes-lycee-proportions : niveaux des brouillons du lot
+-- ============================================================================
+-- Niveaux (ordre d'affichage dans la sous-notion) des trois brouillons du lot, créés au niveau 1
+-- le 2026-12-01 : chacun prend le premier niveau après les modèles déjà rangés sur son nœud
+-- (relevé MCP du 2026-12-01, brouillons compris : aucun autre brouillon sur ces nœuds).
+-- `create-questions` crée au niveau 1 et `--mettre-a-jour` ne change pas le niveau, d'où cette
+-- migration (couvrir-un-niveau.md § 9). Les fichiers
+-- scripts/questions/automatismes-lycee-proportions-neufs/*.json portent les mêmes niveaux.
+--   7650255d Comparer des proportions écrites sous des formes différentes  effectifs et fréquences    1 → 8
+--   723c3b0b Reconnaître les calculs qui donnent p % de N ................ calculs de pourcentages    1 → 10
+--   5c9f9111 Comparer des pourcentages de quantités ...................... calculs de pourcentages    1 → 11
+-- Ni le contenu, ni le nœud, ni les tags, ni le statut, ni les niveaux scolaires (`grades`) ne
+-- changent ; `updated_at` est PRÉSERVÉ. Nœuds et tags : migration générée
+-- 20261130232656_questions_automatismes_lycee_proportions_neufs_rangement_tags (jouée avant).
+-- ============================================================================
+-- Chantier `automatismes-lycee-proportions` (journal docs/wip/automatismes-lycee-proportions-progress.md ;
+-- fiches docs/wip/automatismes-lycee-proportions-fiches.md).
+--
+-- Les modèles n'existent qu'en production : en base locale, la migration ne touche rien et ses
+-- vérifications le tolèrent. Elle est prouvée par
+-- tests/integration/questions-automatismes-lycee-proportions-niveaux.test.ts, qui fabrique des
+-- copies portant les vrais identifiants, dans l'état relevé, puis rejoue CE fichier.
+--
+-- Gardes : modèles présents tous ou aucun (aucun = base locale) ; chaque modèle présent est un
+-- brouillon au niveau 1 (relevé du 2026-12-01). Sinon : exception, rien n'est écrit.
+--
+-- Données d'élèves : aucune n'est modifiée (cartes, tentatives, devoirs non touchés).
+--
+-- Accès : aucune règle (policy) ne change ; personne ne gagne ni ne perd d'accès. Les modèles
+-- restent des brouillons, invisibles des élèves ; seul leur ordre dans l'admin change.
+--
+-- Rollback (aucune donnée d'élève). Il rend le niveau 1. Garde : il refuse si un modèle n'est plus
+-- au niveau posé par la migration ou n'est plus un brouillon.
+-- Bloc éprouvé par le test d'intégration, à jouer dans UNE transaction
+-- (`psql -1 -v ON_ERROR_STOP=1 -f`, ou l'éditeur SQL en un seul envoi) :
+-- ROLLBACK:BEGIN
+-- set local lock_timeout = '5s';
+-- drop table if exists pg_temp._alp_niveaux;
+-- create temporary table _alp_niveaux (id uuid primary key, avant integer not null, apres integer not null);
+-- insert into _alp_niveaux values
+-- 	('7650255d-9d11-4747-b1e3-d0c7c874c55d', 1, 8),
+-- 	('723c3b0b-1fce-4c9b-8f50-bed8d03a0849', 1, 10),
+-- 	('5c9f9111-64c4-4742-91b1-90c0b6ccf31d', 1, 11);
+-- select 1 from public.question_templates where id in (select id from _alp_niveaux) order by id for update;
+-- do $garde_rollback$
+-- declare v_presents integer; v_conformes integer;
+-- begin
+-- 	select count(*) into v_presents from _alp_niveaux r join public.question_templates q on q.id = r.id;
+-- 	select count(*) into v_conformes from _alp_niveaux r
+-- 	  join public.question_templates q on q.id = r.id and q.level = r.apres and q.status = 'draft';
+-- 	if v_conformes <> v_presents then
+-- 		raise exception 'rollback refusé : niveaux changés depuis la migration (% sur %)', v_conformes, v_presents;
+-- 	end if;
+-- end $garde_rollback$;
+-- alter table public.question_templates disable trigger update_question_templates_updated_at;
+-- update public.question_templates q set level = r.avant from _alp_niveaux r where q.id = r.id;
+-- alter table public.question_templates enable trigger update_question_templates_updated_at;
+-- drop table _alp_niveaux;
+-- ROLLBACK:END
+-- ============================================================================
+
+-- Pas de `lock table` : `supabase db push` n'ouvre pas de bloc de transaction, et LOCK TABLE y
+-- est refusé (25P01). Les lignes des modèles sont verrouillées après l'étape 1.
+set local lock_timeout = '5s';
+
+-- ---- 1. Le lot, en table temporaire -----------------------------------------------------
+drop table if exists pg_temp._alp_niveaux;
+create temporary table _alp_niveaux (
+	id uuid primary key,
+	avant integer not null,
+	apres integer not null
+);
+insert into _alp_niveaux values
+	('7650255d-9d11-4747-b1e3-d0c7c874c55d', 1, 8),
+	('723c3b0b-1fce-4c9b-8f50-bed8d03a0849', 1, 10),
+	('5c9f9111-64c4-4742-91b1-90c0b6ccf31d', 1, 11);
+
+select 1 from public.question_templates
+ where id in (select id from _alp_niveaux)
+ order by id
+   for update;
+
+-- ---- 2. Gardes : état du relevé ------------------------------------------------------------
+do $garde$
+declare v_presents integer; v_conformes integer;
+begin
+	-- présence TOUT ou RIEN (rien = base locale)
+	select count(*) into v_presents from _alp_niveaux r join public.question_templates q on q.id = r.id;
+	if v_presents not in (0, 3) then
+		raise exception 'identifiants partiellement présents : % modèle(s) sur 3', v_presents;
+	end if;
+
+	-- brouillons au niveau relevé
+	select count(*) into v_conformes from _alp_niveaux r
+	  join public.question_templates q on q.id = r.id and q.level = r.avant and q.status = 'draft';
+	if v_conformes <> v_presents then
+		raise exception 'niveaux différents du relevé : % sur % conformes', v_conformes, v_presents;
+	end if;
+end $garde$;
+
+-- ---- 3. Niveaux ------------------------------------------------------------------------------
+-- (en base locale, aucun modèle : la jointure ne rend rien et rien n'est écrit)
+alter table public.question_templates disable trigger update_question_templates_updated_at;
+update public.question_templates q set level = r.apres
+  from _alp_niveaux r
+ where q.id = r.id;
+alter table public.question_templates enable trigger update_question_templates_updated_at;
+
+-- ---- 4. Vérification ----------------------------------------------------------------------------
+do $check$
+declare v_presents integer; v_conformes integer;
+begin
+	select count(*) into v_presents from _alp_niveaux r join public.question_templates q on q.id = r.id;
+	select count(*) into v_conformes from _alp_niveaux r
+	  join public.question_templates q on q.id = r.id and q.level = r.apres and q.status = 'draft';
+	if v_conformes <> v_presents then
+		raise exception 'lot incohérent : niveaux % sur %', v_conformes, v_presents;
+	end if;
+end $check$;
+
+drop table _alp_niveaux;

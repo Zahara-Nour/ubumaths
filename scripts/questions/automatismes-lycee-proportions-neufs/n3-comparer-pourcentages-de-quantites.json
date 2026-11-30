@@ -7,7 +7,7 @@
 	"title": "Comparer des pourcentages de quantités",
 	"description": "Trouver le plus grand (ou le plus petit) de quatre résultats « p % de N » dont les valeurs sont proches, en utilisant les raccourcis (moitié, quart, cinquième, dixième, centième).",
 	"grades": ["4"],
-	"level": 1,
+	"level": 11,
 	"delay": 45,
 	"status": "draft",
 	"variations": [

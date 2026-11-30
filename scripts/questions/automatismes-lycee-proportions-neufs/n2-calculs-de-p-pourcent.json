@@ -7,7 +7,7 @@
 	"title": "Reconnaître les calculs qui donnent p % de N",
 	"description": "Cocher toutes les écritures qui donnent p % d'une quantité N, sans calculer : fractions, écriture décimale, raccourcis (moitié, quart, cinquième, dixième).",
 	"grades": ["4"],
-	"level": 1,
+	"level": 10,
 	"delay": 30,
 	"status": "draft",
 	"variations": [
