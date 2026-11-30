@@ -999,7 +999,7 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    (sinon B le plus haut), et (`solutionTriangle`) le cercle de diamètre [AC], l'arc de centre A de rayon
    AB, la diagonale [BD] ; ni règle ni codage. Vue : la Règle posée propose aussi le Segment (tracer le
    long de la règle). **Losange à construire** (outil n° 106, CM2-094, 6-170, phase 0 validée le
-   2026-11-30, `docs/wip/outil-triangle-losange-progress.md` § 2 ; `construction/losange.ts`) :
+   2026-11-30, `docs/archive/wip/outil-triangle-losange/outil-triangle-losange-progress.md` § 2 ; `construction/losange.ts`) :
    `LosangeCheck` (kind `losange`, `construction.by` : `diagonale` ou `angle`), papier uni, seul dans la
    figure, palette exactement `losangeTools`. **Par la diagonale**, `losange A ; B ; C ; D : AB = 5 cm ;
 AC = 8 cm` : [AC] tracée à la longueur écrite, B et D absents ; Segment · Compas · Règle graduée.

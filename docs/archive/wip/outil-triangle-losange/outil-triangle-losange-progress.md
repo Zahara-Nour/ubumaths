@@ -1,20 +1,20 @@
 ---
 title: Chantier outil-triangle-losange — outils 96 puis 106
 date: 2026-11-29
-status: outil 96 livré (#3429) ; outil 106 ensuite
+status: clos (#3429, #3436, #3448, 2026-11-30)
 ---
 
 # Chantier `outil-triangle-losange`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3436._
+_Mis à jour le 2026-11-30, après #3448._
 
-- **État** : outil 96 livré (#3429), message « compas piqué en A » livré (#3436). Outil 106 codé, revu (Opus) et corrigé sur la branche ; PR ouverte.
-- **Prochaine action** : CI verte → merge ; puis clore le lot (`outils-lots.md`, `outils-manquants.md` n° 106 « fait »), versement du journal.
+- **État** : lot clos. Outil 96 (#3429), message « compas piqué en A » (#3436), outil 106 losange (#3448), tous mergés ; versés dans `docs/systeme/questions.md` et `ubumark.md`.
+- **Prochaine action** : aucune (journal archivé).
 - **En attente de David** : rien (Q1 à Q5 tranchées le 2026-11-30).
-- **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR.
-- **Worktree / branche** : `ubumaths-wt-outil-triangle-losange` sur `feat/outil-triangle-losange-106`.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## 1. Outil 96 — triangle rectangle dont l'hypoténuse est donnée (phase 0)
 
