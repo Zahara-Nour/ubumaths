@@ -8,21 +8,21 @@ status: en cours, outil 36
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, code commité et branche poussée, PR pas encore ouverte._
+_Mis à jour le 2026-11-30, avant l'ouverture de la PR._
 
-- **État** : outil 36 codé et commité sur la branche (`barres-placer.ts` : `scaleStepsFor`, `scaleSnap`, `barSnap` ;
-  parseur : 1000 au plus, données multiples du pas ; `BarresPlacer.svelte` ; exemple du catalogue « Choisir une
-  grande échelle » ; doc `ubumark.md`, `statistiques.md`, `utilitaires-et-demos.md`). Tests stat-chart 896/896, `BarresPlacer` client 20/20,
-  `check:incremental` 0 erreur.
-- **Prochaine action** : (1) relancer seuls les 3 tests de `src/lib/questions` en échec (2 dépassements de 600 s sous
-  charge, 1 test « après inscription : positions des points nommés ») et vérifier qu'ils échouent aussi sur
-  `origin/main` ou passent seuls ; (2) voir le rendu : exemple « Choisir une grande échelle » de
-  `/aide-ecriture/blocs/statistiques` (prof), choisir 100, monter une barre (la page dépasse 6000 px : `pnpm voir`
-  la coupe, petit script Playwright à écrire) ; (3) `types:cliquet`, `code-reviewer` (Sonnet), `merge origin/main`,
-  PR, `pnpm pr:merger`.
-- **En attente de David** : rien · **Pièges en cours** : `demi-circulaire` (44) touche aussi `STAT_CHART_LABELS` :
-  `merge origin/main` avant la PR · **Worktree / branche** : `../ubumaths-wt-outil-barres-echelles`,
-  `feat/outil-barres-echelles`
+- **État** : outil 36 codé, `merge origin/main` fait (conflit de `ubumark.md` résolu). Stat-chart 910/910,
+  `BarresPlacer` client 20/20, `check:incremental` 0 erreur, `types:cliquet` tenu, garde de doc verte. Test « positions
+  des points nommés » vert seul (échec sous charge seulement, fichier hors branche). Rendu vu (WebKit iPhone, prof) :
+  échelle 100, axe 0-1000, lundi monté à 340 en 34 crans de 10. `code-reviewer` : rien de bloquant.
+- **Prochaine action** : PR, `pnpm pr:merger`, puis lot fini sur `main` (`outils-lots.md`, `outils-manquants.md`).
+- **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-outil-barres-echelles`, `feat/outil-barres-echelles`
+
+## Revue (2026-11-30)
+
+`code-reviewer` (Sonnet) : rien de bloquant. Mineurs laissés : une barre posée à un pas fin (347 avec l'échelle 10)
+reste telle quand l'élève passe à une échelle au pas plus gros (100) ; elle est fausse de toute façon et ▲ ▼ la
+recalent. Choisir 10 avec des données > 100 donne un pas de 1 ; l'échelle est déjà comptée fausse.
 
 ## Phase 0 (validée le 2026-11-30)
 
