@@ -1,0 +1,77 @@
+# Chantier « outil-cahier-automatismes » — automatismes d'une classe dans le cahier de texte
+
+> Lot `cahier-automatismes` de [outils-lots.md](outils-lots.md) : outil **108** d'[outils-manquants.md](outils-manquants.md).
+> Origine : chantier `automatismes-lycee-calcul` (archivé, § 1 « Cahier de texte »), décision de David du
+> 2026-11-30 : **un seul niveau par modèle**, les niveaux suivants passent par les listes d'automatismes.
+
+## Reprendre ici
+
+_Mis à jour le 2026-11-30, phase 0 validée._
+
+- **État** : phase 0 corrigée (§ 3) **validée par David** (« je valide », question d'accès comprise : seul le prof
+  voit la série d'une séance) · **Prochaine action** : tests rouges, migration additive `series_id` · **En attente
+  de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-outil-cahier-automatismes`, `feat/outil-cahier-automatismes`.
+
+## 1. Ce qui manque (lu dans le code, 2026-11-30)
+
+- Page `dashboard/teacher/cahier-texte/[classId]/[date]` : la carte « Programme travaillé » montre l'arbre des
+  points **du niveau de la classe** seulement (`getProgrammeTreeKeeping`, `.eq('grade', grade)`).
+- La liste « Question du système… » ne propose que les modèles dont `grades` contient le niveau de la classe.
+- La table `curriculum_point_automatismes` (point → liste d'automatismes d'un niveau) existe ; lisible par tout
+  compte connecté (policy `using (true)`) : **aucune migration, personne ne lit rien de neuf**.
+- La couverture automatique (une question ajoutée coche ses points) marche déjà pour un modèle de 2de travaillé en
+  1re : `keepLinksOfGrade` garde tous les points d'un modèle qui n'en a aucun du niveau de la classe.
+
+## 3. Phase 0 corrigée (David, 2026-11-30)
+
+David : « dans le cahier de texte, ce que je veux pouvoir ajouter, c'est une série de questions existante, voire
+une évaluation de questions qui sera gérée différemment. Pas de question une par une. » La phase 0 du § 2 est
+remplacée (Q2 et Q3 tombent).
+
+Validé par David le 2026-11-30 (« je valide »), question d'accès comprise :
+
+- Activités d'une séance : exercice, cours, manuel, **série** (neuf), évaluation (inchangée). Le menu « question
+  seule » disparaît ; les séances déjà enregistrées gardent leurs lignes (montrées, supprimables).
+- Le menu des séries propose les séries du niveau de la classe. Ajouter une série coche seule les points de ses
+  modèles, comme une évaluation aujourd'hui — y compris des points de 2de pour une série de 1re.
+- La liste des automatismes de la classe (fermée au départ, sous l'arbre) montre ces points de 2de cochés, et
+  permet d'en cocher à la main (travail sans série).
+- Migration additive : une colonne « série » sur les activités d'une séance. Question d'accès à David : les élèves
+  ne lisent pas les activités d'une séance ; seul le prof voit quelle série a été travaillée.
+- Série supprimée : sa ligne disparaît du cahier (comme une question supprimée aujourd'hui).
+
+## 2. Phase 0 (2026-11-30) — remplacée par le § 3
+
+Exemple : classe de **1re spé**, séance du 3 décembre. Le prof fait 10 minutes d'automatismes sur les puissances.
+
+**Nominal**
+
+- Dans « Programme travaillé », sous l'arbre de 1re spé, une **seconde partie repliée : « Automatismes de 1re
+  spé (159) »**, rangée comme l'arbre (branche → notion → points). Chaque point porte son niveau d'origine :
+  « Règles de calcul sur les puissances · 2de ». Le prof le coche comme un point ordinaire.
+- La liste « Question du système… » propose, **en plus** des modèles de 1re spé, les modèles attachés aux points
+  de la liste d'automatismes, marqués : « Puissance d'une puissance (automatisme · 2de) ». En l'ajoutant, son
+  point de 2de se coche tout seul (couverture automatique, déjà en place).
+
+**Limite**
+
+- Un point qui est à la fois dans l'arbre de 1re spé et dans la liste (auto-référence, ex. un point ⚙ de 1re) :
+  il apparaît aux deux endroits, et le cocher d'un côté le coche de l'autre (c'est le même point).
+- Un modèle déjà proposé comme modèle de 1re spé n'apparaît qu'une fois.
+- Classe d'un niveau sans liste (école, collège) : la partie « Automatismes » n'apparaît pas, rien ne change.
+- Point archivé : masqué, sauf s'il est déjà coché (même règle que l'arbre).
+
+**Erreur**
+
+- Liste d'automatismes illisible : la page s'ouvre quand même, sans la partie « Automatismes », avec une trace dans
+  les journaux (comme les listes d'exercices aujourd'hui) — ou page en erreur ? (Q4)
+
+**Questions**
+
+- **Q1** : la liste d'automatismes dans la même carte, en partie repliée sous l'arbre (proposé), ou une carte à
+  part « Automatismes » ?
+- **Q2** : les modèles d'automatismes dans la même liste « Question du système… » avec la mention
+  « automatisme · 2de » (proposé), ou une seconde liste « Automatisme… » à côté ?
+- **Q3** : brouillons compris, comme pour les modèles du niveau aujourd'hui (proposé), ou publiés seulement ?
+- **Q4** : liste illisible → page ouverte sans elle avec une trace (proposé), ou page en erreur ?
