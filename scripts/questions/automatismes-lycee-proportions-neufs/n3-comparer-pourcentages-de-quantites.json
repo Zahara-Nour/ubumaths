@@ -1,5 +1,9 @@
 {
 	"id": "5c9f9111-64c4-4742-91b1-90c0b6ccf31d",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
 	"title": "Comparer des pourcentages de quantités",
 	"description": "Trouver le plus grand (ou le plus petit) de quatre résultats « p % de N » dont les valeurs sont proches, en utilisant les raccourcis (moitié, quart, cinquième, dixième, centième).",
 	"grades": ["4"],

@@ -1,5 +1,9 @@
 {
 	"id": "723c3b0b-1fce-4c9b-8f50-bed8d03a0849",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
 	"title": "Reconnaître les calculs qui donnent p % de N",
 	"description": "Cocher toutes les écritures qui donnent p % d'une quantité N, sans calculer : fractions, écriture décimale, raccourcis (moitié, quart, cinquième, dixième).",
 	"grades": ["4"],
