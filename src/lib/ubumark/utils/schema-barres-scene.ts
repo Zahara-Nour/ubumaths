@@ -83,9 +83,9 @@ export const SCHEMA_BARRES_DASH = [5, 4] as const;
 const LABEL_PADDING = 4;
 
 /** Cadre d'une valeur cachée : largeur, hauteur, écart avant le texte qui le suit, en unités */
-export const SCHEMA_BARRES_CASE_WIDTH = 48;
-export const SCHEMA_BARRES_CASE_HEIGHT = 26;
-const CASE_GAP = 4;
+export const SCHEMA_BARRES_CASE_WIDTH = 60;
+export const SCHEMA_BARRES_CASE_HEIGHT = 28;
+const CASE_GAP = 12;
 
 const BAR_HEIGHT = 36;
 const BAR_GAP = 16;

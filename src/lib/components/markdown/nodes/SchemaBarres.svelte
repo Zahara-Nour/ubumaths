@@ -74,12 +74,9 @@
 				})
 	);
 
-	/** Teinte d'un nombre écrit d'après son verdict */
-	function verdictClass(rank: number | undefined): string {
-		if (rank === undefined) return '';
-		const verdict = verdicts?.[rank];
-		return verdict === true ? 'schema-barres-juste' : verdict === false ? 'schema-barres-faux' : '';
-	}
+	/** Verdict d'un nombre écrit (teinte) ; null : ni juste ni faux, ou texte ordinaire */
+	const verdictOf = (rank: number | undefined) =>
+		rank === undefined ? null : (verdicts?.[rank] ?? null);
 
 	/** Position d'un cadre en % de la scène (la case de saisie suit le dessin réduit) */
 	const percent = (value: number, total: number) => `${(value / total) * 100}%`;
@@ -148,7 +145,9 @@
 				{/each}
 				{#each scene.texts as item, i (i)}
 					<text
-						class="schema-barres-texte {verdictClass(item.caseRank)}"
+						class="schema-barres-texte"
+						class:schema-barres-juste={verdictOf(item.caseRank) === true}
+						class:schema-barres-faux={verdictOf(item.caseRank) === false}
 						x={item.x}
 						y={item.y}
 						text-anchor={ANCHORS[item.anchor]}
@@ -175,6 +174,7 @@
 						class="schema-barres-saisie"
 						style:left={percent(box.x + box.width / 2, scene.width)}
 						style:top={percent(box.y + box.height / 2, scene.height)}
+						style:width="max({percent(box.width, scene.width)}, 2.75rem)"
 					>
 						{@render cell(box.rank)}
 					</div>
@@ -201,7 +201,20 @@
 	.schema-barres-saisie {
 		position: absolute;
 		transform: translate(-50%, -50%);
-		min-width: 2.75rem;
+	}
+
+	/* Petite case MathLive : ni menu ni bouton clavier (la toucher ouvre le clavier au
+	   téléphone, « Fermer le clavier » le referme) ; un nombre de 4 chiffres y tient */
+	.schema-barres-saisie :global(math-field) {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		padding: 2px 4px;
+	}
+
+	.schema-barres-saisie :global(math-field::part(menu-toggle)),
+	.schema-barres-saisie :global(math-field::part(virtual-keyboard-toggle)) {
+		display: none;
 	}
 
 	.schema-barres-case {
@@ -209,12 +222,15 @@
 		stroke: currentColor;
 	}
 
-	.schema-barres-juste {
+	/* Après `.schema-barres-texte` en spécificité : le verdict l'emporte sur currentColor */
+	.schema-barres-texte.schema-barres-juste {
 		fill: var(--color-success);
+		font-weight: 600;
 	}
 
-	.schema-barres-faux {
+	.schema-barres-texte.schema-barres-faux {
 		fill: var(--color-destructive);
+		font-weight: 600;
 	}
 
 	/* Habillage sur les tokens du thème (light-dark() dans app.css) */

@@ -226,7 +226,9 @@ describe('SchemaBarres — nombres à écrire (outil n° 32)', () => {
 		expect(inputs.map((i) => i.dataset.rang)).toEqual(['0', '1']);
 		expect(screen.container.querySelectorAll('rect.schema-barres-case')).toHaveLength(0);
 		const frame = screen.container.querySelector('.schema-barres-cadre')?.getBoundingClientRect();
-		const box = inputs[0].getBoundingClientRect();
+		const box = screen.container.querySelector('.schema-barres-saisie')?.getBoundingClientRect();
+		expect(box).toBeDefined();
+		if (!box) return;
 		expect(frame).toBeDefined();
 		if (!frame) return;
 		expect(box.left).toBeGreaterThanOrEqual(frame.left);
