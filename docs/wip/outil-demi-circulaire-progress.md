@@ -31,3 +31,4 @@ pas son comportement : proposé ici.
   `spreadHalfOutsideMarkers`), viewBox coupé sous le diamètre, nom « Diagramme semi-circulaire »,
   fiche du catalogue (réglage + exemple). Tests : `demi-disque.test.ts` (15, rouges avant), un test
   navigateur dans `StatChart.svelte.test.ts`. Vu à l'écran sur `/aide-ecriture/blocs/statistiques`.
+- Garde de doc au pre-push : `statistiques.md` (calcul seul) et `utilitaires-et-demos.md` (pages) inchangées, dit dans le commit.

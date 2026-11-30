@@ -974,6 +974,12 @@ function sectorColors(count: number, closed: boolean): number[] {
 	return colors;
 }
 
+/** Écart angulaire voulu entre deux repères extérieurs : un diamètre de repère, et un peu d'air */
+function outsideMarkerStep(): number {
+	const chord = 2 * PIE_MARKER_RADIUS * 1.05;
+	return (2 * Math.asin(chord / (2 * MARKER_OUTSIDE_RADIUS)) * 180) / Math.PI;
+}
+
 /**
  * Écarter les repères extérieurs voisins (Q54) : deux petits secteurs
  * consécutifs plaçaient leurs repères l'un sur l'autre.
@@ -986,12 +992,6 @@ function sectorColors(count: number, closed: boolean): number[] {
  * @param angles milieux des secteurs, en degrés depuis midi, croissants
  * @returns les angles des repères, dans le même ordre
  */
-/** Écart angulaire voulu entre deux repères extérieurs : un diamètre de repère, et un peu d'air */
-function outsideMarkerStep(): number {
-	const chord = 2 * PIE_MARKER_RADIUS * 1.05;
-	return (2 * Math.asin(chord / (2 * MARKER_OUTSIDE_RADIUS)) * 180) / Math.PI;
-}
-
 function spreadOutsideMarkers(angles: readonly number[]): number[] {
 	const n = angles.length;
 	if (n < 2) return [...angles];
