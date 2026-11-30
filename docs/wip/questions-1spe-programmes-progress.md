@@ -9,17 +9,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3498._
+_Mis à jour le 2026-12-01, lot 4 publié._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4 : brouillons en prod (§ 3 decies), migration de rangement
-  mergée (#3498), seule migration en attente en prod (`migration list --linked` relu le 2026-12-01).
-- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (4 brouillons sur leur nœud, un seul point
-  chacun, `updated_at` inchangé) ; relecture dans `/dev/modeles` ; garde des niveaux ; publication par David
-  (`publier-lot.ts --publier`). Puis clore le chantier (versement, § 4 : chantiers suivants).
-- **En attente de David** : `pnpm db:migrate` (depuis le dépôt principal).
-- **Pièges en cours** : écritures en prod → David avec `!` (`publier-lot.ts` : le mode auto refuse même la
-  simulation). `db:migrate` pousse toutes les migrations en attente : relire `migration list --linked` avant.
-- **Worktree / branche** : aucun (celui du rangement retiré par `pr:merger`).
+- **État** : les 19 modèles du tri D1 publiés (lots 1 à 4 : 6 + 5 + 4 + 4). Restent hors chantier : 309 et 360
+  (exercices Python, § 2).
+- **Prochaine action** : clore le chantier avec l'accord de David : versement (ce qui dure dans
+  `docs/systeme/`, journal dans `docs/archive/wip/`) ; chantier suivant proposé en § 4 (Tle spé).
+- **En attente de David** : son accord pour clore.
+- **Pièges en cours** : aucun propre au chantier ; ceux de la case Python sont dans `docs/systeme/ubumark.md`.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -246,6 +244,10 @@ ni point). Migration générée `20261130224450_questions_1spe_programmes_4_rang
 `migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (même SQL que le lot 3 aux données
 près, aucune règle d'accès, statut inchangé, gardes tout-ou-rien, `updated_at` préservé, rollback juste ; prod lue :
 4 `draft` sans nœud ni tag, points sur leur nœud). Accès : personne de plus (brouillons).
+
+Mergée (#3498). `db:migrate` lancé par David ; vérifié en prod : les 4 brouillons sur leur nœud, chacun avec son
+seul point, `updated_at` inchangé. Relecture : David « je valide » (2026-12-01), aucun verdict en base. Garde des
+niveaux verte ; `publier-lot.ts --publier` lancé par David ; vérifié : les 4 `published`.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
