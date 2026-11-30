@@ -1,7 +1,7 @@
 ---
 title: Outil n° 105 — formule de tableur jugée en la recalculant
 date: 2026-11-30
-status: phase 0 validée le 2026-11-30, code en cours (décision C)
+status: clos le 2026-11-30 (#3490)
 ---
 
 # Lot `formule-tableur` (outil n° 105)
