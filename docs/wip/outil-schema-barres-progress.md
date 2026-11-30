@@ -1,22 +1,21 @@
 ---
 title: Lot d'outils schema-barres (outils 33, puis 32)
 date: 2026-11-30
-status: outil 33 livré (#3467) ; outil 32 à faire
+status: outil 33 livré (#3467) ; outil 32 en phase 0
 ---
 
 # Lot `schema-barres` — outils 33, puis 32
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3467._
+_Mis à jour le 2026-11-30, phase 0 de l'outil 32 posée._
 
-- **État** : outil 33 livré (#3467, mergé ; ligne passée au § 4 d'`outils-manquants.md`). Reste l'outil 32.
-- **Prochaine action** : phase 0 du 32 (l'élève écrit les étiquettes dans les barres : 6-142, CM1-063, CM2-066),
-  `pnpm prevenir question`, attendre David. Worktree à recréer (`pr:merger` l'a retiré).
-- **En attente de David** : rien.
+- **État** : outil 33 livré (#3467). Outil 32 : phase 0 écrite (§ 2), aucun code.
+- **Prochaine action** : réponse de David au § 2, puis tests rouges (parseur, cases, juge, scène).
+- **En attente de David** : les 5 questions du § 2.
 - **Pièges en cours** : `docs/systeme/ubumark.md` est touché par les autres lots d'outils (ligne des dates) :
   `merge origin/main` avant la PR.
-- **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres` (à recréer).
+- **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres`.
 
 ## 1. Outil 33 : accolade sur une partie de barre — phase 0
 
@@ -65,3 +64,55 @@ accolade par barre, toujours sous la barre ; le modèle 3 v2 reste aux sessions 
   accolade « 48 » sous les deux dernières parts de Léa.
 - **Pour les sessions « questions »** : le modèle 6e `03-n-fois-plus` v2 peut maintenant dessiner l'écart
   (`Léa : ? ; [? ; ?] = 48`) au lieu de le laisser dans l'énoncé seul.
+
+## 2. Outil 32 : l'élève écrit les nombres dans le schéma — phase 0
+
+Cas réels : 6-142 (lot 13, modèle 2 « schéma donné » : aujourd'hui les nombres de l'énoncé sont déjà dessinés,
+l'élève ne fait que calculer), CM1-063 et CM2-066 (le programme : « des relations faisant intervenir des nombres
+inconnus peuvent être représentées par des schémas en barre »). Le geste qui manque : **traduire l'énoncé en
+schéma**, c'est-à-dire mettre chaque nombre de l'énoncé à sa place (sur la bonne part, sur la bonne accolade).
+
+**Exemple** — « Léa et Tom ont 84 billes en tout ; Léa en a 12 de plus que Tom. Complète le schéma. »
+
+````text
+```schema-barres
+Tom : ?
+Léa : ? ; ?12
+total : ?84
+```
+````
+
+L'élève voit les deux barres avec leurs `?`, une case vide dans la part en plus de Léa et une case vide au bout de
+l'accolade du total ; il y tape 12 et 84.
+
+**Écriture proposée** : `?` suivi d'un nombre = **valeur cachée** (une case), comme dans le tableau de variations
+(`-2: ?4`). `?` seul garde son sens d'aujourd'hui (l'inconnue, dessinée « ? »). Partout où un texte s'écrit :
+dans une part (`?12`), une partie manquante (`-?80`), une accolade (`= ?9 €`, `[? ; ?] = ?48`), le total
+(`total : ?320 €`). Ce qui suit le nombre (`€`) reste écrit après la case.
+
+- **Nominal** : une case par valeur cachée, numérotées dans l'ordre de lecture (barres de haut en bas, parts de
+  gauche à droite, puis l'accolade de la barre, puis le total) ; seul le premier numéro s'écrit dans le bloc
+  (`case: N`), comme le tableau de variations. Réponse attendue tirée du bloc, jamais écrite dans les réponses du
+  modèle (refusée). Jugée comme un nombre (`1,5` = `1.5`, espaces de milliers admis).
+- **Écran** : la case est posée **dans le dessin**, à la place du texte (dans la part, sous l'accolade, au bout
+  du total). Sur téléphone, une part trop étroite pour la case s'élargit (le dessin n'est plus à l'échelle
+  exacte : les longueurs restent écrites par le prof, jamais calculées).
+- **PDF** : un petit cadre vide à la place du nombre ; corrigé : le schéma rempli.
+- **Limite** : une seule valeur cachée ; toutes les valeurs cachées ; une valeur cachée décimale (`?2,5`).
+- **Erreurs** (« Ligne N : … », pour le prof seul) : `?` suivi d'autre chose qu'un nombre (`?abc`) ; plus de 8
+  cases dans un schéma ; schéma à compléter en retrait, cité ou dans une case « choix » (comme le tableau de
+  variations) ; dans une carte de cours, le schéma s'affiche rempli, sans case.
+
+**Questions** :
+
+1. Écriture `?12` (valeur cachée = case), `?` seul = l'inconnue ? (recommandé : la même règle que le tableau de
+   variations, que tu connais déjà)
+2. Case **dans le dessin**, à la place du nombre ? Ou bien des lettres A, B… dans le dessin et les cases sous le
+   schéma (« A = … ») ? (recommandé : dans le dessin, c'est le geste du programme ; les lettres reviennent aux
+   cases sous le schéma qu'on a déjà)
+3. L'élève ne place que des **nombres** ; les `?` (l'inconnue) et les noms des barres restent écrits par le prof ?
+   (recommandé : oui ; placer aussi le `?` demanderait un autre geste)
+4. Sur téléphone, une part trop étroite s'élargit pour tenir la case, au prix de l'échelle ? (recommandé : oui ;
+   l'autre choix, une case plus petite que le doigt, est inutilisable)
+5. Les modèles qui s'en serviront (6-142 « complète le schéma », CM1-063, CM2-066) restent aux sessions
+   « questions » (règle 5 du lot) ? (recommandé : oui)
