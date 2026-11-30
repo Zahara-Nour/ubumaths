@@ -1067,7 +1067,19 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    (la Règle et le Compas de l'écran y vont). Une image invariante (droite perpendiculaire à l'axe, cercle
    centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
    des segments, droite tracée : trait de trop. Correction : droites et demi-droites
-   dans `solutionLines`, cercles dans `solutionCircles`. Vérification `point A' = <expression>`
+   dans `solutionLines`, cercles dans `solutionCircles`. **Translation** (outil n° 1, § 1b, 2026-11-30,
+   `TranslationCheck`) : `translation de A vers B` (ou `translation E ; F ; G de A vers B`), même juge
+   (`judgeSymmetry`, `translationSettingOf`), sur quadrillage, au segment seul (tout autre trait : réponse
+   forgée) ; l'image de tous les segments et côtés de polygones, sauf la flèche de A vers B (un segment
+   [AB] de l'auteur ; la flèche, vecteur ou segment, se repasse sans effet). Messages d'un trait hors de
+   l'image : tout le tracé glissé de B vers A (« …dans le mauvais sens : la translation va de A vers B. »),
+   glissé d'un autre vecteur (« …mais pas de A vers B : compte les carreaux. »), retourné — symétrie axiale
+   d'axe quelconque, demi-tour, ou retourné par un axe vertical, horizontal ou diagonal puis glissé
+   (`isFlipped`) — (« Une translation fait glisser la figure sans la retourner. »), sinon « …ce n'est pas
+   l'image par la translation. » ; puis image incomplète et trait qui dépasse, comme le symétrique.
+   Erreurs de l'auteur : A, B ou un point listé inconnu, rien à transformer, image hors de la fenêtre ou
+   des nœuds, droite, demi-droite ou cercle visible sans liste de points. Correction : `symmetrySolution`.
+   Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
    construction ignorés). L'expression (langage des figures : `symetrie`, `milieu`…) est calculée par le

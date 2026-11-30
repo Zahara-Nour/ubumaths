@@ -414,7 +414,7 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
-		if (check.kind === 'symetrique') {
+		if (check.kind === 'symetrique' || check.kind === 'translation') {
 			try {
 				assertSymmetry(check, points, shapes);
 			} catch (error) {
@@ -671,6 +671,17 @@ export function judgeConstruction(
 			return isCopyCheck(triangle)
 				? judgeCopy(triangle, points, shapes, objects)
 				: judgeTriangle(triangle, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
+	// Outil n° 1 (§ 1b) : la translation, au segment seul (sur quadrillage, garanti par le
+	// parseur) ; tout autre trait : réponse forgée
+	const translation = allChecks.find((c) => c.kind === 'translation');
+	if (translation) {
+		if (objects.some((o) => o.kind !== 'segment')) return { status: 'incorrect' };
+		try {
+			return judgeSymmetry(translation, points, shapes, objects);
 		} catch (error) {
 			throw asAuthorError(error);
 		}

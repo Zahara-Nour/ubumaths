@@ -1,23 +1,21 @@
 ---
 title: Chantier outil-figure-rendu — noms lisibles (37), papier pointé (30)
 date: 2026-11-30
-status: 37 livré (#3468, #3475) ; puis 30
+status: 37 livré (#3468, #3475) ; 30 livré (#3485)
 ---
 
 # Chantier `outil-figure-rendu`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3475._
+_Mis à jour le 2026-11-30, après #3485._
 
-- **État** : 37 livré (#3468, #3475). 30 (papier pointé carré) codé, testé, vu à l'écran et au PDF (§ 30).
-- **Prochaine action** : revue `code-reviewer`, PR, CI, merge ; puis clore le lot (triangulaire/hexagonal = outil à part).
-- **En attente de David** : rien.
-- **Pièges en cours** : la garde `block-css-vars.test.ts` refuse une variable CSS lue hors de son composant
-  (`--figure-zoom` est dans `HOOKS_WITH_FALLBACK`) ; même module que `figure-controles` et `decoupage-anime` :
-  `merge origin/main` avant chaque PR. `RobotCode.svelte.test.ts` a dépassé une fois son délai sur un clic
-  (vert seul).
-- **Worktree / branche** : `ubumaths-wt-outil-figure-rendu` · `feat/outil-figure-rendu-papier-pointe`.
+- **État** : lot `figure-rendu` fini : 37 (#3468, #3475) et 30 papier pointé carré (#3485). Rien en cours.
+- **Prochaine action** : clore le chantier (verser, archiver le journal) si David le veut ; papier pointé triangulaire
+  / hexagonal = outil neuf à écrire dans `outils-manquants.md` s'il le demande.
+- **En attente de David** : go pour clore le chantier.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés après #3485.
 
 ## Lot
 

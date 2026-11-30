@@ -796,7 +796,9 @@ export function solutionLines(
 			return [];
 		}
 		if (check.kind === 'droite') return lineSolution([check], expected);
-		if (check.kind === 'symetrique') return symmetrySolution(check, points, shapes);
+		if (check.kind === 'symetrique' || check.kind === 'translation') {
+			return symmetrySolution(check, points, shapes);
+		}
 		if (check.kind === 'triangle') {
 			return isCopyCheck(check)
 				? copySolution(check, points, shapes)
