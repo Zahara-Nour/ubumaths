@@ -9,21 +9,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3493._
+_Mis à jour le 2026-11-30, migration de rangement du lot 4 (PR à ouvrir)._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4, probabilités (359, 431, 344, 427), mergé (#3493, § 3 nonies) ;
-  pas encore en base de prod.
-- **Prochaine action** : après les brouillons créés par David, relever leurs `id` en prod, générer la migration de
-  rangement (worktree neuf, comme § 3 octies), puis relecture et publication. Aucun outil neuf : pas de
-  `deploy:prod` à attendre.
-- **En attente de David** : `create-questions --dir <absolu>/scripts/questions/1spe-programmes-4 --publier`
-  (écriture en prod, avec `!`).
-- **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Décimaux : `tolérance: 1e-9` ;
-  variable `i` ou `e` = nombre du moteur ; `\ldots`, pas `\dots` ; `eval:` rend un décimal en fraction ;
-  `$X - \text{mise}$` s'affiche collé : un mot hors formule. Essai Playwright hors du dépôt : `baseURL`
-  `localhost`. Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
-- **Worktree / branche** : aucun (celui du lot 4 retiré par `pr:merger`).
+- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4 mergé (#3493), brouillons créés en prod par David,
+  migration de rangement générée (§ 3 decies), PR sur `feat/questions-1spe-programmes-proba-rangement`.
+- **Prochaine action** : merger la PR de rangement ; David lance `db:migrate` ; vérifier en prod (nœud, point,
+  `updated_at`) ; relecture dans `/dev/modeles` ; garde des niveaux ; publication par David (`publier-lot.ts`).
+- **En attente de David** : `db:migrate` après le merge.
+- **Pièges en cours** : écritures en prod → David avec `!` (`create-questions`, `publier-lot.ts` : le mode auto
+  refuse même la simulation). `create-questions` lit `.env` (la prod) depuis le dépôt principal ; `--dir` absolu
+  du worktree de rangement (il écrit les `id` dans les fichiers, hors `docs/`). Migration de rangement :
+  `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-proba-rangement` ·
+  `feat/questions-1spe-programmes-proba-rangement`.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -241,6 +239,13 @@ Vérifications :
   scratchpad, rien dans le dépôt) : 12 solutions et 24 variantes justes → « Juste », 48 erreurs typiques →
   « Faux » : 84/84 (6,7 min). Captures regardées : « $X - \text{mise}$ » collé → « $X$ moins la mise »
   (7/7 rejoués après la retouche).
+
+## 3 decies. Lot 4 en prod : brouillons et rangement (2026-11-30)
+
+Lot 4 mergé (#3493). Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de
+rangement) : f526526e (359), 5f74d207 (431), a58eb1f2 (344), 4b209669 (427) ; relevés en prod (draft, sans nœud
+ni point). Migration générée `20261130224450_questions_1spe_programmes_4_rangement_tags` + fixture ;
+`migrations-rangement-tags` vert en local. Accès : personne de plus (brouillons).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
