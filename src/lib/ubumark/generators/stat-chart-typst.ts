@@ -38,6 +38,7 @@ import {
 	type SimulationScene,
 	type MeanScene,
 	type PieScene,
+	type SceneLegendItem,
 	type ScatterScene,
 	type ScenePoint,
 	type SceneTick,
@@ -91,6 +92,15 @@ function typstString(text: string): string {
 /** Contenu Typst `[#"…"]` d'un texte d'auteur. */
 function textContent(text: string): string {
 	return `[#${typstString(text)}]`;
+}
+
+/**
+ * Ligne de légende d'un diagramme circulaire ; `étiquettes: fractions` (outil
+ * 44) : la part en étage, `$frac(1, 5)$`, comme en classe.
+ */
+function pieLegendContent(item: SceneLegendItem): string {
+	if (item.fraction === undefined) return textContent(item.text);
+	return `[#${typstString(`${item.label} — `)}$display(frac(${item.fraction.num}, ${item.fraction.den}))$]`;
 }
 
 /**
@@ -237,11 +247,13 @@ function pieTypst(scene: PieScene, size: CourbeSize): string {
 
 	const legend = scene.legend.map(
 		(item) =>
-			`    // légende\n    [#box(width: 7pt, height: 7pt, fill: ${PIE_COLORS[item.colorIndex]}) #h(3pt) #text(size: 8pt, weight: "bold")[${item.marker}] #h(3pt) #text(size: 8pt)${textContent(item.text)}]`
+			`    // légende\n    [#box(width: 7pt, height: 7pt, fill: ${PIE_COLORS[item.colorIndex]}) #h(3pt) #text(size: 8pt, weight: "bold")[${item.marker}] #h(3pt) #text(size: 8pt)${pieLegendContent(item)}]`
 	);
 
 	const canvas = `cetz.canvas({\n${lines.join('\n')}\n  })`;
-	const stack = `align(left, stack(spacing: 4pt,\n${legend.join(',\n')}\n  ))`;
+	// Fractions en étage (outil 44) : plus d'air, sinon les lignes se chevauchent
+	const spacing = scene.legend.some((item) => item.fraction !== undefined) ? '10pt' : '4pt';
+	const stack = `align(left, stack(spacing: ${spacing},\n${legend.join(',\n')}\n  ))`;
 	return `${CETZ_IMPORT}\n\n${keptWithTitle(headOf(scene), `#align(center, grid(columns: 2, column-gutter: 14pt, align: horizon,\n  ${canvas},\n  ${stack}\n))`)}`;
 }
 
