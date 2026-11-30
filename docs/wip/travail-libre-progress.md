@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3471._
+_Mis à jour le 2026-11-30, PR 2 en cours (branche `feat/travail-libre-page`)._
 
-- **État** : phase 0 validée (décisions 1 à 4) ; PR 1 mergée (#3471) : catalogue à `/automaths/catalogue`, `/automaths` redirige en 307 avec ses paramètres. Rien en prod tant que David ne déploie pas.
-- **Prochaine action** : PR 2, la page de travail libre à `/automaths` (sans « Vu en classe ») ; nouveau worktree `../ubumaths-wt-travail-libre-page`.
+- **État** : PR 1 mergée (#3471). PR 2 écrite : page de travail libre à `/automaths` (roue → nuage → feuille de lancement, tirage de 10 questions), retour « Choisir un autre thème » des séries (`?depuis=travail-libre`), menu du prof → catalogue, visite du Royaume et plan du site repointés sur `/automaths`. Rien en prod tant que David ne déploie pas.
+- **Prochaine action** : merger la PR 2, puis PR 3 (« Vu en classe » : migration de lecture élève de `journal_entry_points`, tests d'intégration, revue sécurité).
 - **En attente de David** : rien.
-- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Liens de la visite du Royaume pointés sur le catalogue en PR 1 (les tests exigent un `+page.svelte`) : les ramener à `/automaths` en PR 2, avec le plan du site. Menu « Automaths » (`public-nav-items.ts`) laissé sur `/automaths` (passe par la redirection).
-- **Worktree / branche** : aucun (celui de la PR 1 retiré).
+- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Une capture WebKit d'une carte retournée est en miroir (artefact de Playwright, pas un bug).
+- **Worktree / branche** : `../ubumaths-wt-travail-libre-page` · `feat/travail-libre-page`.
 - **Tests** : tests navigateur du catalogue à lancer fichier par fichier (ensemble, Playwright plante : « route.fulfill … collected ») ; une redirection en dur s'écrit `'/chemin' + url.search` (garde `redirections-vers-pages-existantes`).
 
 ## Demande de David (2026-11-30)
@@ -88,3 +88,13 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
   ajouté à `catalogue-adresse-notion` (rouge avant). Doc : `questions.md`, carte des
   fonctionnalités, `CONTEXT.md`.
 - Pre-push : `utilitaires-et-demos.md` ne décrit pas la cible du lien « Composer sa propre série » de la démo → `Doc-inchangée`.
+
+### 2026-11-30 — PR 2, réalisation
+
+- `src/lib/questions/free-practice.ts` : `drawFreePracticeItems` (10 questions, 3 au plus par modèle, facile → difficile), `freePracticeHref`, `isCatalogueLink`, `practiceBranches`, `previousGrades`.
+- `src/lib/components/free-practice/` : `BranchWheel`, `NotionCloud`, `LaunchSheet`, `GradePicker`, `layout.ts` (parts de la roue, nuage de bulles, coupure des intitulés). Couleurs des branches : `--color-fig-*`.
+- `/automaths/+page.ts` : redirection gardée pour les liens à réglages du catalogue seulement.
+- `practiceReturn` (`return-links.ts`) : Saisie, Flash-cards et Contrôle blanc lancés du travail libre reviennent à `/automaths` ; `navItemsForRole` + `hrefByRole` (menu du prof → catalogue).
+- Mesures prod (2026-11-30) pour le dessin : 13 branches au plus (2de), 8 notions au plus par branche, noms de notion jusqu'à 34 caractères → étiquettes le long du rayon au-delà de 8 branches.
+- Tests rouges avant le code : redirection, `practiceReturn`, `navItemsForRole`. Écrits avec le code : tirage, placement, `LaunchSheet`, retour de la Saisie.
+- Vu à l'écran (WebKit iPhone, serveur du worktree) : visiteur (choix du niveau, gardé au rechargement), roue de 6e et de 2de, nuage, feuille (série normale et courte), série lancée puis « Quitter » → `/automaths`, ancien lien → catalogue, élève (roue de son niveau, années d'avant), prof (lien catalogue), mode sombre. 0 erreur de console.

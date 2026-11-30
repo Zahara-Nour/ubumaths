@@ -21,7 +21,8 @@
 	- loginNote?: boolean - false : pas de message « Connecte-toi… » (vitrine `/demo/questions`)
 	- onComplete: (result: TestResult) => void - Appelé une seule fois, à la fin du premier tour
 	- onRestart: () => void - Nouvelles questions (la page régénère)
-	- onBack: () => void - Retour à ma série
+	- onBack: () => void - Retour à l'origine de l'entraînement (`practice`)
+	- practice: page d'origine (panier par défaut, travail libre) et libellé du retour
 	- traceRecorder: élève connecté → une trace par question du premier tour,
 	  envoyée à « Valider » (ou à l'auto-évaluation d'une carte de cours), lieu
 	  `typing` (ADR 0038) ; `null` → rien. « Revoir » n'en laisse pas.
@@ -38,6 +39,7 @@
 	import MathouNewsCard from '#lib/components/mathoux/MathouNewsCard.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import { computeTestScore } from '#lib/utils/test-score.ts';
@@ -60,6 +62,7 @@
 		/** « Mêmes nombres pour tous » : Recommencer redonne les mêmes questions */
 		sameQuestions?: boolean;
 		onBack: () => void;
+		practice?: ReturnLink;
 		traceRecorder?: TraceRecorder | null;
 		buddyGain?: BuddyGainView | null;
 		mathouNews?: MathouNews | null;
@@ -73,6 +76,7 @@
 		onRestart,
 		sameQuestions = false,
 		onBack,
+		practice = CART_RETURN,
 		traceRecorder = null,
 		buddyGain = null,
 		mathouNews = null
@@ -265,7 +269,7 @@
 					</Button>
 					<Button variant="ghost" onclick={onBack}>
 						<ArrowLeft class="mr-2 h-4 w-4" aria-hidden="true" />
-						Retour à ma série
+						{practice.label}
 					</Button>
 				</div>
 			</Card.Content>
@@ -275,8 +279,8 @@
 		<BuddyGainCard gain={buddyGain} />
 		<MathouNewsCard news={mathouNews} />
 	{:else if currentInstance}
-		<!-- Saisie : entraînement seulement, jamais en contrôle → toujours le panier -->
-		<BackLink href="/automaths/panier" label="Quitter" kind="quit" class="mb-0" />
+		<!-- Saisie : entraînement seulement, jamais en contrôle → sa page d'origine -->
+		<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0" />
 		<div class="space-y-2">
 			<p class="text-sm text-muted-foreground" data-testid="typing-position">
 				Question {position + 1} / {round.length}
@@ -326,7 +330,7 @@
 				<p class="text-muted-foreground">Aucune question à afficher pour cette série.</p>
 				<Button variant="ghost" onclick={onBack}>
 					<ArrowLeft class="mr-2 h-4 w-4" aria-hidden="true" />
-					Retour à ma série
+					{practice.label}
 				</Button>
 			</Card.Content>
 		</Card.Root>

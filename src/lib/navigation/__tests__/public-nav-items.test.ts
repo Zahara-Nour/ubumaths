@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isNavItemActive } from '../public-nav-items.ts';
+import { isNavItemActive, navItemsForRole, PUBLIC_NAV_ITEMS } from '../public-nav-items.ts';
 
 describe('isNavItemActive', () => {
 	it('surligne le lien de la page même', () => {
@@ -17,5 +17,25 @@ describe('isNavItemActive', () => {
 	it("« Accueil » n'est surligné que sur la page d'accueil", () => {
 		expect(isNavItemActive('/', '/')).toBe(true);
 		expect(isNavItemActive('/', '/shtam')).toBe(false);
+	});
+});
+
+describe('navItemsForRole', () => {
+	it('Automaths : le prof (et l’admin) va au catalogue, l’élève et le visiteur au travail libre', () => {
+		const automaths = (role: string | null) =>
+			navItemsForRole(PUBLIC_NAV_ITEMS, role).find((item) => item.label === 'Automaths')?.href;
+		expect(automaths(null)).toBe('/automaths');
+		expect(automaths('student')).toBe('/automaths');
+		expect(automaths('teacher')).toBe('/automaths/catalogue');
+		expect(automaths('admin')).toBe('/automaths/catalogue');
+	});
+
+	it('un lien réservé n’apparaît qu’aux rôles qu’il nomme', () => {
+		const labels = (role: string | null) =>
+			navItemsForRole(PUBLIC_NAV_ITEMS, role).map((i) => i.label);
+		expect(labels(null)).not.toContain('Python');
+		expect(labels('student')).toContain('Python');
+		expect(labels('student')).not.toContain('Whiteboard');
+		expect(labels('teacher')).toContain('Whiteboard');
 	});
 });

@@ -62,7 +62,11 @@ beforeAll(async () => {
 	await customElements.whenDefined('math-field');
 });
 
-async function open(instances: QuestionInstance[], isLoggedIn = true) {
+async function open(
+	instances: QuestionInstance[],
+	isLoggedIn = true,
+	practice?: { href: string; label: string }
+) {
 	const main = document.body.appendChild(document.createElement('main'));
 	mains.push(main);
 	const onComplete = vi.fn<(result: TestResult) => void>();
@@ -77,6 +81,7 @@ async function open(instances: QuestionInstance[], isLoggedIn = true) {
 			onComplete,
 			onRestart,
 			onBack,
+			...(practice ? { practice } : {}),
 			traceRecorder: { record, settle: async () => ({ failed: 0 }) }
 		}
 	});
@@ -290,6 +295,20 @@ describe('TypingSeries — fin de série', () => {
 		await click(container, 'Recommencer avec de nouvelles questions');
 		await click(container, 'Retour à ma série');
 		expect(onRestart).toHaveBeenCalledTimes(1);
+		expect(onBack).toHaveBeenCalledTimes(1);
+	});
+
+	it('lancée par le travail libre : « Quitter » mène à /automaths, retour « Choisir un autre thème »', async () => {
+		const { container, onBack } = await open([question(0)], true, {
+			href: '/automaths',
+			label: 'Choisir un autre thème'
+		});
+		const quit = [...container.querySelectorAll('a')].find((a) =>
+			a.textContent?.includes('Quitter')
+		);
+		expect(quit?.getAttribute('href')).toBe('/automaths');
+		await answerAndNext(container);
+		await click(container, 'Choisir un autre thème');
 		expect(onBack).toHaveBeenCalledTimes(1);
 	});
 });

@@ -59,7 +59,13 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 	{ path: '/eleves', title: 'Pour les élèves', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/parents', title: 'Pour les parents', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/professeurs', title: 'Pour les professeurs', priority: 0.8, changefreq: 'monthly' },
-	{ path: '/automaths/catalogue', title: 'Automaths', priority: 0.9, changefreq: 'weekly' },
+	{ path: '/automaths', title: 'Automaths', priority: 0.9, changefreq: 'weekly' },
+	{
+		path: '/automaths/catalogue',
+		title: 'Catalogue d’Automaths',
+		priority: 0.7,
+		changefreq: 'weekly'
+	},
 	{ path: '/python', title: 'Python', priority: 0.8, changefreq: 'monthly' },
 	{
 		path: '/python-exercises',

@@ -32,6 +32,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/admin/questions/**'
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
+  - 'src/lib/components/free-practice/**'
 ---
 
 # Questions, exercices de fiche, validation des réponses
@@ -219,8 +220,24 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   vaut pour la page entière, la série d'abord. Enfin « Points sans aucun modèle » : points du niveau
   dans ces notions, non archivés, qu'aucun modèle ne tague (`pointsWithoutTemplate`, sur les points
   de `loadReviewOverview`). L'arbre des programmes se replie (préférence du navigateur).
-- Automaths : catalogue (`/automaths/catalogue` depuis le chantier `travail-libre` ; `/automaths`
-  y renvoie, réglages de l'adresse gardés, en attendant la page de travail libre de l'élève) rangé
+- Automaths, **travail libre** (`/automaths`, chantier `travail-libre`, PR 2, décisions de David
+  du 2026-11-30) : la page de l'élève et du visiteur. Roue des branches du niveau (`BranchWheel`),
+  nuage des notions d'une branche (`NotionCloud`, bulle d'autant plus grosse que la notion a de
+  modèles), feuille de lancement (`LaunchSheet` : sous-notion à affiner, forme **Saisie** par
+  défaut, **Flash-cards** ou **Contrôle blanc**) ; placements calculés dans
+  `src/lib/components/free-practice/layout.ts` (étiquettes le long du rayon au-delà de 8 branches).
+  Niveau : celui du profil de l'élève ; sinon (visiteur, prof, élève sans niveau) choisi une fois,
+  gardé dans le navigateur (`localStorage`, clé `chiphre_travail_libre_niveau`) ; « Revoir les
+  années d'avant » (`previousGrades`, arbre des prérequis) sous la roue ; le prof a un lien vers le
+  catalogue. Tirage (`src/lib/questions/free-practice.ts`, `drawFreePracticeItems`) : 10 questions
+  des modèles publiés de la notion, modèles tirés au hasard, répétés seulement s'il en manque,
+  **3 au plus par modèle** (moins de 4 modèles → série plus courte, annoncée), du plus facile au
+  plus difficile (`level`) ; aucune graine de série, tirage neuf à chaque lancement. La série part
+  sur `/automaths/test?…&depuis=travail-libre` : « Quitter » et le retour de fin (« Choisir un
+  autre thème ») ramènent à `/automaths` (`practiceReturn`, `#lib/navigation/return-links.ts`).
+  Un ancien lien du catalogue (`/automaths?niveau=…`, un réglage du catalogue dans l'adresse :
+  `isCatalogueLink`) renvoie à `/automaths/catalogue`, réglages gardés. « Vu en classe » : PR 3.
+- Automaths : catalogue (`/automaths/catalogue` depuis le chantier `travail-libre`) rangé
   dans le navigateur selon l'**arbre des notions**
   (`src/lib/questions/catalogue.ts` : `buildCatalogue`) — branches, notions et sous-notions
   (rubriques) dans l'ordre de l'arbre (`position`, puis nom), puis par niveau et titre. **Navigation**

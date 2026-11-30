@@ -28,14 +28,25 @@ export type NavItem = {
 	href: string;
 	icon: LucideIcon;
 	roles?: string[];
+	/** Adresse propre à un rôle (le prof va au catalogue d'Automaths) */
+	hrefByRole?: Record<string, string>;
 	section?: NavSection;
 };
+
+/** Catalogue d'Automaths : l'adresse du prof et de l'admin dans le menu */
+const CATALOGUE = '/automaths/catalogue';
 
 // Constantes
 export const PUBLIC_NAV_ITEMS: NavItem[] = [
 	{ label: 'Accueil', href: '/', icon: Home },
 	// D14 (décision de David, 2026-10-12) : les deux pages publiques les plus vivantes
-	{ label: 'Automaths', href: '/automaths', icon: Zap },
+	// Chantier `travail-libre` : l'élève et le visiteur s'entraînent, le prof compose ses séries
+	{
+		label: 'Automaths',
+		href: '/automaths',
+		icon: Zap,
+		hrefByRole: { teacher: CATALOGUE, admin: CATALOGUE }
+	},
 	{ label: 'Jeux', href: '/games', icon: Gamepad2 },
 	{
 		label: 'Python',
@@ -71,6 +82,19 @@ export const PUBLIC_NAV_ITEMS: NavItem[] = [
 ];
 
 // Functions
+/**
+ * Liens visibles pour un rôle (`null` : visiteur), à leur adresse pour ce rôle :
+ * un lien réservé (`roles`) n'apparaît qu'aux rôles qu'il nomme.
+ */
+export function navItemsForRole(items: readonly NavItem[], role: string | null): NavItem[] {
+	return items
+		.filter((item) => !item.roles || (role !== null && item.roles.includes(role)))
+		.map((item) => {
+			const href = role ? item.hrefByRole?.[role] : undefined;
+			return href ? { ...item, href } : item;
+		});
+}
+
 /**
  * Un lien est surligné si l'adresse est la sienne ou commence par elle + `/` : un article
  * du Shtam surligne « Le Shtam ». « Accueil » (`/`) ne l'est que sur `/`. Même règle pour
