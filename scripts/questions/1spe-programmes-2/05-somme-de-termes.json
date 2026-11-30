@@ -1,0 +1,68 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites",
+		"point": "1SPE-380"
+	},
+	"title": "Écrire le calcul d'une somme de termes en Python",
+	"description": "Écrire en Python une fonction qui renvoie la somme des termes d'une suite : forme explicite, récurrence, entiers impairs",
+	"grades": ["1_SPE"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La suite $(u_k)$ est définie par $u_k = {{a}} \\times {{q}}^k$.\n\nÉcris la fonction `somme(n)` qui renvoie $u_0 + u_1 + \\cdots + u_n$, sans utiliser `sum`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: somme\ndepart: |\n  def somme(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def somme(n):\n      s = 0\n      for k in range(n + 1):\n          s = s + {{a}} * {{q}}**k\n      return s\nessais: somme(0) ; somme(1) ; somme(5)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme a `n + 1` termes, de $u_0$ à $u_n$ : `range(n + 1)`. À chaque tour, on ajoute $u_k$ : `s = s + {{a}} * {{q}}**k`."
+				]
+			},
+			"hint": "De $u_0$ à $u_n$, il y a `n + 1` termes."
+		},
+		{
+			"statement": "La suite $(u_k)$ est définie par $u_0 = {{a}}$ et $u_{k+1} = {{q}}\\,u_k - {{r}}$.\n\nÉcris la fonction `somme(n)` qui renvoie $u_0 + u_1 + \\cdots + u_n$. Utilise une boucle `for` : à chaque tour, ajoute le terme puis calcule le suivant.\n\n```python-a-ecrire\nfonction: somme\ndepart: |\n  def somme(n):\n      u = {{a}}\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def somme(n):\n      u = {{a}}\n      s = 0\n      for k in range(n + 1):\n          s = s + u\n          u = {{q}} * u - {{r}}\n      return s\nessais: somme(0) ; somme(1) ; somme(4)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`u` part de $u_0 = {{a}}$. À chaque tour, on ajoute le terme courant (`s = s + u`), puis on calcule le suivant (`u = {{q}} * u - {{r}}`). Il y a `n + 1` termes : `range(n + 1)`.",
+					"Calculer le terme suivant avant de l'ajouter oublierait $u_0$."
+				]
+			},
+			"hint": "L'ordre compte : ajoute $u_k$ à la somme avant de calculer $u_{k+1}$."
+		},
+		{
+			"statement": "Écris la fonction `somme_impairs(n)` qui renvoie la somme des `n` premiers entiers impairs : $1 + 3 + 5 + \\cdots + (2n - 1)$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: somme_impairs\ndepart: |\n  def somme_impairs(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def somme_impairs(n):\n      s = 0\n      for k in range(n):\n          s = s + 2 * k + 1\n      return s\nessais: somme_impairs(1) ; somme_impairs(3) ; somme_impairs(10) ; somme_impairs(0)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour `k` de $0$ à $n - 1$ (`range(n)`), `2 * k + 1` parcourt $1, 3, 5, \\ldots, 2n - 1$ : on les ajoute un à un.",
+					"Le résultat vaut $n^2$ : $1 + 3 = 4$, $1 + 3 + 5 = 9$…"
+				]
+			},
+			"hint": "Le `k`-ième impair (en comptant à partir de $k = 0$) est $2k + 1$."
+		}
+	]
+}
