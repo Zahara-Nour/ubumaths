@@ -12,10 +12,14 @@
 	se réponde en QCM quand une série le demande (`neverChoice`, clé retirée si
 	décochée ou s'il ne reste aucune erreur prévue).
 
+	Outil 103 : sous une case texte tapée aussi (`textCase`) ; elle n'est jamais posée
+	en QCM, donc pas de « Jamais en QCM », et les exemples parlent de mots.
+
 	PROPS:
 	- errors: ExpectedError[] | undefined (bindable)
 	- neverChoice: boolean | undefined (bindable)
 	- caseNumber: numéro de la case (1, 2, …), pour les identifiants des champs
+	- textCase: case texte tapée (défaut : non)
 -->
 
 <script lang="ts">
@@ -30,9 +34,15 @@
 		errors?: ExpectedError[];
 		neverChoice?: boolean;
 		caseNumber: number;
+		textCase?: boolean;
 	}
 
-	let { errors = $bindable(), neverChoice = $bindable(), caseNumber }: Props = $props();
+	let {
+		errors = $bindable(),
+		neverChoice = $bindable(),
+		caseNumber,
+		textCase = false
+	}: Props = $props();
 
 	// Constantes
 	/** Plafond du schéma (`EXPECTED_ERRORS_MAX`) */
@@ -93,7 +103,7 @@
 				<Input
 					id="{id}-reponse"
 					class="font-mono"
-					placeholder={'{{eval:a-b}}'}
+					placeholder={textCase ? 'sphère' : '{{eval:a-b}}'}
 					maxlength={TEXT_MAX}
 					value={error.answer}
 					oninput={(event) => setField(index, 'answer', event.currentTarget.value)}
@@ -103,7 +113,9 @@
 				<Label for="{id}-message">Lui écrire</Label>
 				<Input
 					id="{id}-message"
-					placeholder="Tu as soustrait au lieu d'additionner."
+					placeholder={textCase
+						? 'Une sphère est creuse : le solide plein est une boule.'
+						: "Tu as soustrait au lieu d'additionner."}
 					maxlength={TEXT_MAX}
 					value={error.message}
 					oninput={(event) => setField(index, 'message', event.currentTarget.value)}
@@ -113,7 +125,7 @@
 				<Label for="{id}-nom">Nom court (pour vous, facultatif)</Label>
 				<Input
 					id="{id}-nom"
-					placeholder="Soustraction au lieu d'addition"
+					placeholder={textCase ? 'Sphère pour boule' : "Soustraction au lieu d'addition"}
 					maxlength={LABEL_MAX}
 					value={error.label ?? ''}
 					oninput={(event) => setLabel(index, event.currentTarget.value)}
@@ -127,7 +139,7 @@
 		</div>
 	{/each}
 
-	{#if (errors?.length ?? 0) > 0}
+	{#if (errors?.length ?? 0) > 0 && !textCase}
 		<div class="space-y-1">
 			<MyCheckbox checked={neverChoice === true} onchange={setNeverChoice} label="Jamais en QCM" />
 			<p class="text-xs text-muted-foreground">
