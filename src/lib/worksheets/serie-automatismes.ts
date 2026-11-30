@@ -79,6 +79,10 @@ import {
 } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir, parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import {
+	findSchemasBarresACompleter,
+	parseSchemaBarresContent
+} from '#lib/ubumark/parser/schema-barres-parser.ts';
+import {
 	findEchiquiersAConstruire,
 	parseEchiquierContent
 } from '#lib/ubumark/parser/echiquier-parser.ts';
@@ -779,6 +783,23 @@ function motifsAConstruire(modele: string, texte: string, corrige: boolean) {
 	);
 }
 
+/** Schémas en barres à compléter : cadres vides à l'énoncé, nombres écrits au corrigé ; une case par nombre caché */
+function schemasACompleter(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findSchemasBarresACompleter(texte),
+		'schéma en barres à compléter',
+		(corps) => {
+			const node = parseSchemaBarresContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.join(' ; ')
+				: node.spec.cases.length;
+		}
+	);
+}
+
 /** Horloges à régler (```horloge, `placer:`) : cadran vide à l'énoncé, aiguilles en vert au corrigé ; une case chacune */
 function horlogesARegler(modele: string, texte: string, corrige: boolean) {
 	return reponsesDessinees(
@@ -958,6 +979,9 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	const horlogesCorrige = horlogesARegler(template.id, motifsCorrige.texte, true);
 	const barresEnonce = barresAConstruire(template.id, horlogesEnonce.texte, false);
 	const barresCorrige = barresAConstruire(template.id, horlogesCorrige.texte, true);
+	// Schéma en barres à compléter : cadres vides à l'énoncé, nombres écrits au corrigé
+	const schemasEnonce = schemasACompleter(template.id, barresEnonce.texte, false);
+	const schemasCorrige = schemasACompleter(template.id, barresCorrige.texte, true);
 
 	// Chaque case attendue doit être remplacée, ni plus ni moins (un marqueur d'une
 	// autre convention, `<<expr:…>>`, laisserait sinon une question sans case)
@@ -976,17 +1000,18 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		echiquiersEnonce.cases +
 		motifsEnonce.cases +
 		horlogesEnonce.cases +
-		barresEnonce.cases;
+		barresEnonce.cases +
+		schemasEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {
 		throw new Error(
 			`${template.id} : ${cases} case(s) dans l'énoncé pour ${instance.blanks?.length ?? 0} réponse(s) attendue(s)`
 		);
 	}
 
-	const enonce = barresEnonce.texte
+	const enonce = schemasEnonce.texte
 		.replace(PLACEHOLDER, `\\text{${BLANK_TEXT}}`)
 		.replace(TEXT_BLANK, BLANK_TEXT);
-	const corrige = barresCorrige.texte
+	const corrige = schemasCorrige.texte
 		.replace(PLACEHOLDER, (_m, i: string) => reponse(instance, Number(i), true, minDigits))
 		.replace(TEXT_BLANK, (_m, i: string) => reponse(instance, Number(i), false, minDigits));
 

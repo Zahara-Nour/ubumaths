@@ -1,24 +1,25 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : Copier d'une dérivée nommée mergé (#3460) ; suite : .dériver a*x+1 avec a := 2
+status: Q1 (étape 3) : valeurs de la session lues par sept commandes du registre (#3480) ; suite : f(x) = … au registre
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3460._
+_Mis à jour le 2026-11-30, après #3480._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455, #3456 et #3460 mergées.
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455, #3456, #3460 et #3480 mergées.
   #3453 : `.réciproque` est au registre (`reciprocal`), calcul commun avec l'Atelier
   (`mathAST/cli/core/reciprocal-answer.ts`), réponse « formule, départ → arrivée », 25 lignes
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
   Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
   à plusieurs variables est refusée (Q-R7). #3460 : Copier d'une dérivée nommée rend la formule
-  seule (`2x`, la condition « pour … » reste) ; vérif `atelier-calcul` #1620 à jour.
-- **Prochaine action** : (1) PR à part, sonde d'abord (Atelier, `.intégrer`,
-  `.simplifier`) : avec `a := 2`, `.dériver a*x+1` doit répondre 2 comme `.dériver f` (validé
-  sur le principe). (2) Puis `f(x) = …` au registre, avec l'écart V155 (`.dériver g`,
-  g(x) = f(2x)+f(x), non déplié), puis `pnpm math` (étape 4).
+  seule (`2x`, la condition « pour … » reste) ; vérif `atelier-calcul` #1620 à jour. #3480 : une
+  lettre posée (`a := 2`) est lue par `.dériver`, `.simplifier`, `.développer`, `.factoriser`,
+  `.taylor`, `.variations`, `.domaine` du registre (`cli/core/session-values.ts`).
+- **Prochaine action** : `f(x) = …` au registre (phase 0 d'abord), avec l'écart V155
+  (`.dériver g`, g(x) = f(2x)+f(x), non déplié) et `.intégrer f` qui lit f comme une lettre
+  (`f²/2 + C`, l'Atelier : `x²+x+C`), puis `pnpm math` (étape 4).
 - **En attente de David** : rien. Validé le 2026-11-30 : le correctif de
   `.dériver f(x,y) ; y` est resté dans #3456. Q-R6 (formes `√x/x` et `ln(x)/ln(10)`) non tranchée.
   Dits à David, sans réponse, à ne pas traiter sans lui : `.réciproque f+1` (f à deux
@@ -26,7 +27,9 @@ _Mis à jour le 2026-11-30, après #3460._
   calculer… ».
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Copier d'une dérivée nommée garde la condition (`(1/t), pour t > 0`),
+- **Tranché — NE PAS reposer** : avec une lettre posée, `.dériver a*x+1 ; a` (registre `x`, Atelier
+  `0`) et `a := 2x` (registre `a`, Atelier `4x`) sont laissés tels quels, sans écart (cas fabriqués,
+  David, 2026-11-30) ; Copier d'une dérivée nommée garde la condition (`(1/t), pour t > 0`),
   David, 2026-11-30 ; Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
 en 0` refusée dans la PR), Q-L3 (`.limite … avec x > 0` : écart) ; Q-FD1 (`.factoriser` accepte une équation, `.développer` la
   refuse : laissé), Q-FD2 (V152) ; Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
@@ -41,7 +44,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3460 est retiré).
+- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3480 est retiré).
 
 ---
 
@@ -2122,3 +2125,65 @@ Validée par David le 2026-11-30. Worktree `ubumaths-wt-registre-reference`, bra
   commence par `f'\left( x \right) = ` hors `.dériver f`.
 - **Suite serveur entière** : 73 735 verts, 1 échec de délai (`ci-lint-fichiers`, 5,5 s, machine
   chargée), vert rejoué seul. `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert.
+
+## PR — les valeurs de la session lues par le registre (2026-11-30)
+
+Worktree `ubumaths-wt-registre-reference`, branche `fix/registre-reference-deriver-variable-session`.
+
+### Sonde (vitest jetable, `execute` et `runInput`, 32 lignes, supprimée)
+
+Avec `a := 2` (Atelier : `a = 2`). L'Atelier remplace ses noms dans le texte avant d'appeler le
+registre : il lit toujours la valeur. Le registre ne la lisait que dans `.intégrer`, `.limite`,
+`.résoudre`, `.réciproque` (chacune son remplacement) :
+
+| Ligne                          | Registre (avant)       | Atelier        |
+| ------------------------------ | ---------------------- | -------------- |
+| `.dériver a*x+1`               | `a`                    | `2`            |
+| `.dériver sin(a*x)`            | `a cos(ax)`            | `2cos(2x)`     |
+| `.simplifier a*x+x`            | `ax+x`                 | `3x`           |
+| `.développer (a*x+1)^2`        | `a²x²+2ax+1`           | `4x²+4x+1`     |
+| `.factoriser a*x^2-a`          | `a(x−1)(x+1)`          | `2(x−1)(x+1)`  |
+| `.taylor e^(a*x) en 0 ordre 2` | `1+ax+a²x²/2`          | `1+2x+2x²`     |
+| `.variations a*x^2`            | étude avec la lettre a | étude de `2x²` |
+| `.domaine ln(a*x)`             | refus                  | `D = ]0 ; +∞[` |
+
+### Tranché par David (2026-11-30) — NE PAS reposer
+
+- **Périmètre** : les sept commandes dans la même PR (« je te suis »).
+- **`.dériver a*x+1 ; a`** (a posée) : registre `x`, Atelier `0`. Cas fabriqué par la sonde, pas un
+  cas d'élève : **rien n'est touché**, ni registre ni Atelier, pas d'écart.
+- **`a := 2x`, `.dériver a*x+1`** : registre `a`, Atelier `4x`. Même raison : laissé tel quel.
+
+### Écriture
+
+- **`cli/core/session-values.ts`** : `withSessionValues(node, state, { variable, constantsOnly })`.
+  La variable du calcul reste une lettre ; `constantsOnly` (`.diff` seul) ne pose pas une valeur
+  qui contient la variable.
+- Appelé dans `diff`, `simplify`, `expand`, `factor`, `taylor`, `variations`, `domain`. Dans
+  `diff`, le choix de la variable remonte avant le remplacement (il se fait sur la ligne tapée).
+  Le texte de la ligne garde l'expression tapée (`d/dx(a*x+1) = 2`), comme `.intégrer`.
+- `.intégrer`, `.limite`, `.résoudre`, `.réciproque` gardent leur remplacement propre (non touchés).
+- **Tests** : `atelier/__tests__/valeurs-session-registre.test.ts` (20 tests, preuve rouge : 14
+  échecs avant le code ; les 6 verts sont « ce qui ne change pas »).
+- **Pas de ligne de corpus** : le corpus n'a pas de session (une ligne seule), et un attendu ne
+  s'y ajoute pas sans la page à cocher.
+- **Vu en passant, non touché** : au registre, `.intégrer f` (f définie) lit f comme une lettre
+  (`f²/2 + C`, l'Atelier : `x²+x+C`) — relève de l'étape « `f(x) = …` au registre » ; le registre
+  accepte `x := 2`, l'Atelier refuse (« x est réservé »).
+
+### Revue (`code-reviewer` Opus, 2026-11-30)
+
+- **Important, corrigé** : une valeur qui se cite (`a := a+1`, ou `a := b` et `b := a`) rendait
+  `a + 10` (les 10 passes de `substitute`). `withSessionValues` ne pose plus rien si une lettre
+  posée reste après le remplacement : la lettre reste, comme avant la PR. Le même défaut existe
+  dans `.intégrer` (remplacement propre, antérieur, non touché).
+- **Mineurs, corrigés** : `.taylor a en 0 ordre 2` rendait `a` (rend 2) ; la ligne « Expression : »
+  de `.variations` écrit l'expression tapée (elle écrivait `ln(-1*x)`).
+- **Mineurs, laissés (cas fabriqués)** : `x := 2` puis `.factoriser x^2-1` refuse en citant « 3 » ;
+  `a := 0` puis `.dériver ln(a*x)` répond 0.
+- **À dire à David** : dans l'Atelier, `x := 2` (écriture du registre, pas `x = 2` qui est refusé)
+  passe comme ligne de calcul et pose x dans le moteur ; `.simplifier x^2+1` y répond alors 5
+  (avant : `x^2+1`), comme la ligne `x^2+1` tapée seule.
+- Vérifié sans finding : restriction calculée sur l'expression remplacée (`a := -1`,
+  `.dériver ln(a*x)` → `1/x, pour x < 0`), variables indicées, valeur à unité, double remplacement
+  de l'Atelier sans effet.

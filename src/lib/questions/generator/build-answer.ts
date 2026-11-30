@@ -84,6 +84,7 @@ import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { expectedMotifAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { parsePythonAEcrireContent } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { expectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
+import { parseSchemaBarresContent } from '#lib/ubumark/parser/schema-barres-parser.ts';
 
 // Constantes
 
@@ -140,6 +141,10 @@ export function buildCaseCount(kind: BuildKind, source: string): number {
 	if (kind === 'boite-a-moustaches') {
 		const spec = parseStatChartContent('boite-a-moustaches', source).spec;
 		return Math.max(1, spec ? boxPlotCaseCount(spec) : 1);
+	}
+	// Schéma en barres : une case par nombre caché (`?12`)
+	if (kind === 'schema-barres') {
+		return Math.max(1, parseSchemaBarresContent(source).spec?.cases.length ?? 1);
 	}
 	return 1;
 }
@@ -328,6 +333,16 @@ export function buildAnswerOf(
 		const rank = node.spec.toPlace?.[point];
 		if (rank === undefined) return { errors: ['placer: absent'] };
 		return { answer: String(node.spec.data[rank].value) };
+	}
+	if (kind === 'schema-barres') {
+		// Nombre caché de rang `point` (`?2,5` → `2.5`, `?1 000` → `1000`)
+		const node = parseSchemaBarresContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.spec === null) return { errors: node.errors };
+		const value = node.spec.cases[point];
+		if (value === undefined) return { errors: ['nombre caché absent'] };
+		if (value === '') return { errors: [MASKED_IN_TEMPLATE] };
+		return { answer: value.replace(/\s/g, '').replace(',', '.') };
 	}
 	if (kind === 'boite-a-moustaches') {
 		const node = parseStatChartContent('boite-a-moustaches', source);

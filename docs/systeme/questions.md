@@ -506,7 +506,14 @@ une case par point, N, N + 1…, seul N posé (`buildBlanks[…].point`, rang du
 barres, une case par barre à construire, dans l'ordre des données (`point` : rang de la barre),
 précédées d'une case pour l'échelle avec `axe: à choisir` (`barsCaseCount`) ; une boîte à moustaches,
 cinq cases par boîte à construire (minimum, Q1, médiane, Q3, maximum, boîte après boîte ;
-`boxPlotCaseCount`) ;
+`boxPlotCaseCount`) ; un schéma en barres à compléter (```schema-barres à nombres cachés `?12`, outil n° 32,
+`findSchemasBarresACompleter`), une case `math` par nombre caché, dans l'ordre de lecture du schéma (`point` :
+rang du nombre), réponse = le nombre en point décimal sans espace (`?2,5` → `'2.5'`, `?1 000` → `'1000'`),
+`expectedAnswerLatex` à la virgule ; un `??` (forme de l'énoncé masqué) écrit par le prof est refusé ; à l'écran,
+les cases sont posées dans le dessin (`FillBlanksInput`, snippet `schemaCellContent`) ; copie corrigée : UNE ligne
+`build`, `answers` et `expected` par nombre, `SchemaBarres` avec les nombres de l'élève en vert ou rouge et, faux,
+« Le schéma juste : » dessous ; vide : « Tu n'as rien écrit dans le schéma. » ; série imprimée : cadres vides à
+l'énoncé, `solution: oui` au corrigé (`schemasACompleter`) ;
 nombre de cases : `buildCaseCount`. Sa réponse attendue
 est la valeur `N` du bloc (droite : la graduation du point, écrite par `placerAnswer` ; horloge : l'heure
 sur le cadran de 12, `'2 h 25'` pour `placer: 14 h 25`, `'2 h 25 min 40 s'` avec des secondes, écrite par `timeText` ; barres : l'effectif de
@@ -2210,7 +2217,7 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
    `domain:` et dans les clés des lignes, signe, marque ou flèche cachés → `?` seul, valeur cachée
    d'une ligne `variation:` → `?, position` ; valeurs qui encadrent une flèche cachée passées en
    `center`, comme la limite d'une double barre du côté d'une flèche cachée (`||, ?, center, +inf, top`),
-   bornes implicites de leur ligne écrites (`-inf: , top`), `maskVariation`) ; grille ` ```yohaku ` : cases à remplir → `[?]`, totaux écrits en `totaux: L1 ; L2 | C1 ; C2` (`maskYohaku`) ; ` ```echiquier ` : `lignes:`, `colonnes:`, `cases:` et les `autres` → `choix lignes:`, `choix colonnes:`, `données:` triés, `griser:` → `griser: ?` (`maskEchiquier`) ; ` ```motif ` : la dernière étape → `etape: ? 3x5` (taille de sa boîte), son dessin retiré (`maskMotif`) ; ` ```python-a-ecrire ` : jamais masqué (la solution juge dans le navigateur), toujours compté comme fuite par `findUnmaskedAnswers` — le modèle n'entre de toute façon pas dans un contrôle (invariant 9) ; la case
+   bornes implicites de leur ligne écrites (`-inf: , top`), `maskVariation`) ; schéma en barres à compléter : chaque nombre caché `?12` → `??` (`maskSchemaBarresLine`) ; grille ` ```yohaku ` : cases à remplir → `[?]`, totaux écrits en `totaux: L1 ; L2 | C1 ; C2` (`maskYohaku`) ; ` ```echiquier ` : `lignes:`, `colonnes:`, `cases:` et les `autres` → `choix lignes:`, `choix colonnes:`, `données:` triés, `griser:` → `griser: ?` (`maskEchiquier`) ; ` ```motif ` : la dernière étape → `etape: ? 3x5` (taille de sa boîte), son dessin retiré (`maskMotif`) ; ` ```python-a-ecrire ` : jamais masqué (la solution juge dans le navigateur), toujours compté comme fuite par `findUnmaskedAnswers` — le modèle n'entre de toute façon pas dans un contrôle (invariant 9) ; la case
    garde le genre de son bloc (`cellule` pour une case de tableau) (`construire`, ou `figure`
    pour une figure à compléter, jamais `construction`), pour le même écran qu'hors évaluation
    (chantier [fuite-enonce](../archive/wip/fuite-enonce-progress.md)). Limite : un point invisible
