@@ -180,3 +180,67 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
   flèche déplacée cache une image incomplète (corrigée au tour suivant) ; flèche déplacée trop longue
   → message générique ; 105° (180 − 75) en B → « mesure 105° au lieu de 65° » ; `labelOf` écrit
   toujours `ACB` (pas `BCA`).
+
+## 5. Phase 0 — outil n° 71 (proposée le 2026-11-30)
+
+Code lu : `construction/point.ts` (sur papier uni, `verifier: point` n'accepte que symétrique, milieu, centre
+du cercle circonscrit, 4e sommet, croisement : erreur d'auteur sinon), `instruments.ts` (ce qui est
+« construit » : un côté d'angle tiré du centre d'un repère du rapporteur ; un cercle centré sur un point
+construit et passant par un point construit ; un point sur une graduation d'une règle bien posée, outil 38,
+réservé au milieu). Sur quadrillage, `point A' = rotation(…)` / `homothetie(…)` sont déjà jugés (modèles
+`idees-3e-transformations-neufs`). Les pièces existent : il faut ouvrir la porte, et des messages.
+
+Découpage proposé : **trois PR**, 71a → 71b → 71c. Le réseau triangulaire (rotation de 60° / 120°) attend
+l'outil 111 (papier pointé triangulaire) : hors de ce lot.
+
+### 71a. Rotation sur papier uni (rapporteur et compas)
+
+`verifier: point A' = rotation(A, centre=O, angle=50)` sans `grille:`. Angle entier (le rapporteur lit des
+degrés), positif = sens inverse des aiguilles d'une montre, comme sur quadrillage. La palette gagne le
+rapporteur. Geste de l'élève : repère à 50° depuis [OA), demi-droite de O par le repère, cercle de centre O
+passant par A ; A' à l'intersection.
+
+- **Nominal** : A' à l'intersection du côté de l'angle et du cercle. Juste.
+- **Limite** : angle de 180° (A' = symétrique de A par O) accepté, construit au compas seul ; A' posé pile
+  au bon endroit sans construction → « placé à l'œil » (comme aujourd'hui).
+- **Erreurs** :
+  - tourné dans l'autre sens : « Tu as tourné dans le mauvais sens : la rotation tourne dans le sens
+    inverse des aiguilles d'une montre. » (ou « … dans le sens des aiguilles d'une montre. ») ;
+  - bonne distance, mauvais angle : « L'angle AOA' doit mesurer 50°. » ;
+  - bon angle, mauvaise distance : « OA' doit être égal à OA : garde l'écartement du compas. ».
+- Erreurs d'auteur : angle non entier ; A' hors de la fenêtre (comme aujourd'hui).
+
+### 71b. Homothétie sur papier uni (règle graduée)
+
+`verifier: point A' = homothetie(A, centre=O, rapport=1.5)` sans `grille:`. Geste : droite (OA), règle
+graduée posée avec son 0 en O le long de (OA), point marqué sur la graduation de OA' = 1,5 × OA (de
+l'autre côté de O si le rapport est négatif). La palette gagne la règle graduée.
+
+- **Nominal** : point sur la bonne graduation. Juste.
+- **Erreurs** :
+  - pas sur la droite (OA) : « O, A et A' doivent être alignés. » ;
+  - mauvais côté de O : « Le rapport est positif : A' est du même côté de O que A. » (ou « négatif :
+    A' est de l'autre côté de O. ») ;
+  - aligné, bon côté, mauvaise distance : « OA' doit mesurer 1,5 fois OA. ».
+- Erreur d'auteur : OA ou OA' qui ne tombe pas sur un millimètre (l'élève ne peut pas le mesurer).
+
+### 71c. Translation d'un point sur papier uni (compas : parallélogramme)
+
+`verifier: point M' = translation(M, vecteur=(A, B))` sans `grille:` (reste de la décision Q3 du § 1). Jugé
+comme le 4e sommet du parallélogramme ABM'M (reports au compas : AM depuis B, AB depuis M).
+
+- **Nominal** : M' à l'intersection des deux reports. Juste.
+- **Erreurs** :
+  - glissé dans l'autre sens (M − AB) : « Tu as fait glisser dans le mauvais sens : la translation va de
+    A vers B. » (message de 1b) ;
+  - autre intersection des reports (ABM'M croisé) : « Avec ce point, ABM'M est croisé : prends l'autre
+    intersection. » (message du 4e sommet).
+
+### Questions
+
+- **Q1** — Découpage 71a → 71b → 71c, une PR chacun (recommandé) ?
+- **Q2** — Points seulement (l'élève place A', B', C' ; les côtés du triangle image ne sont pas jugés,
+  comme sur quadrillage aujourd'hui) (recommandé), ou aussi l'image tracée d'un triangle ?
+- **Q3** — 71b : homothétie à la règle graduée (mesurer OA, multiplier, reporter) (recommandé), ou aussi
+  par Thalès (parallèles) ? Thalès = plus tard.
+- **Q4** — Les messages ci-dessus te vont ?
