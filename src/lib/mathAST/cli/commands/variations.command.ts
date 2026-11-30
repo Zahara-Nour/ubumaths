@@ -25,6 +25,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { parse } from '../core/pipeline';
 import {
@@ -200,18 +201,21 @@ export class VariationsCommand extends BaseCommand {
 
 		try {
 			// Compute variations
-			const result = computeVariations(parseResult.ast, {
-				variable,
-				verbosity: 'summarized',
-				includeBoundaryLimits: true,
-				...(studied !== null && { domain: studied.domain })
-			});
+			const result = computeVariations(
+				withSessionValues(parseResult.ast, ctx.evalState, { variable }),
+				{
+					variable,
+					verbosity: 'summarized',
+					includeBoundaryLimits: true,
+					...(studied !== null && { domain: studied.domain })
+				}
+			);
 
 			// Format output with colors
 			const lines: string[] = [];
 
 			// Expression header
-			lines.push(colors.bold('Expression :') + ' ' + colors.cyan(toCustom(result.expression)));
+			lines.push(colors.bold('Expression :') + ' ' + colors.cyan(toCustom(parseResult.ast)));
 			lines.push(
 				colors.bold('Dérivée :') +
 					` f'(${variable}) = ` +
