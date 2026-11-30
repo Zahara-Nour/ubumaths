@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR 3 en cours (pas encore poussée)._
+_Mis à jour le 2026-11-30, PR 3 ouverte._
 
-- **État** : PR 3 « Vu en classe » codée, testée (intégration 7/7, rouge sans migration ; unitaires verts ; cliquet tenu ; `check:incremental` 0), vue à l'écran, doc à jour, **commitée localement, pas poussée, pas de PR**. Migration jouée sur la base LOCALE (`db:a-jour`), pas en prod.
-- **Prochaine action** : revues `code-reviewer` (Sonnet) + `security-auditor` (Opus) lancées avant le /clear : leurs résultats sont perdus → les **relancer** sur `git diff origin/main...HEAD`, corriger, `git merge origin/main`, pousser, ouvrir la PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`. Après merge : `db:migrate` depuis main (4 conditions : question d'accès tranchée = décision 4 ✓, rouge sans migration ✓, audit sans bloquant, additive + rollback ✓).
+- **État** : PR 3 « Vu en classe » poussée et ouverte (voir `gh pr list --search head:feat/travail-libre-vu`). Revues faites : `code-reviewer` (plafond PostgREST de 1000 lignes → lecture par séance, corrigé) et `security-auditor` (aucun bloquant ; test d'écriture élève ajouté). Migration jouée en LOCAL seulement.
+- **Prochaine action** : CI verte → `pnpm check:migrations --pr <n>` puis `pnpm pr:merger <n>` ; après merge, `db:migrate` depuis main (4 conditions réunies : décision 4, rouge sans migration, audit sans bloquant, additive + rollback) en vérifiant `migration list --linked` d'abord. Puis PR 4 (listes préparées).
 - **En attente de David** : rien.
-- **Pièges en cours** : `journal_entry_points` vide en prod : « Vu en classe » invisible tant que les séances ne sont pas cochées. `pnpm voir` : `--chrome` (WebKit cassé sur macOS 27.2.1) ; clics = script Playwright à la main. Couleurs CSS en entier (garde `block-css-vars`).
-- **Worktree / branche** : `../ubumaths-wt-travail-libre-vu` · `feat/travail-libre-vu` (serveur de dev 5176 à arrêter).
+- **Pièges en cours** : `journal_entry_points` vide en prod : « Vu en classe » invisible tant que les séances ne sont pas cochées. `pnpm voir` : `--chrome` (WebKit cassé sur macOS 27.2.1). Couleurs CSS en entier (garde `block-css-vars`).
+- **Worktree / branche** : `../ubumaths-wt-travail-libre-vu` · `feat/travail-libre-vu`.
 
 ## Demande de David (2026-11-30)
 
@@ -105,3 +105,4 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
 - Lecture : `getSeenInClassNodes` (`#lib/server/seen-in-class.ts`) depuis `+page.server.ts`, élève seulement, liste vide en cas d'erreur ; `+page.ts` la transmet.
 - Rendu : `seenNotionDays` (sous-notion → notion, séance la plus récente), `seenStrokeWidth` (maquette : 7 px − jours/8, 2 px au moins), `localIsoDate` (jour du navigateur, pas UTC) ; roue : branche vive + pastille orange (écartée de l'axe quand l'étiquette suit le rayon) ; nuage : bulles vues au centre (`packBubbles`, paramètre `rank`) ; feuille : « vu en classe il y a N jours » / « pas encore vu en classe » ; légende.
 - Vu à l'écran (Chromium iPhone, base locale, `eleve01`, 1re spé) : roue, nuage Fonctions, feuille d'une notion vue et d'une notion pas vue, mode sombre ; visiteur et prof inchangés. 0 erreur de console. WebKit ne démarre plus sur macOS 27.2.1 (cf. `voir-une-page.md`).
+- Revues : plafond `max_rows` de PostgREST (1000) → lecture depuis `class_journal_entries` (une ligne par séance, triées de la plus récente, points imbriqués) ; audit sans bloquant, test « l'élève n'ajoute ni ne modifie » ajouté (8/8).

@@ -21,8 +21,11 @@ import type { SeenNode } from '#lib/questions/seen-in-class.ts';
 // CONSTANTS
 // ============================================================================
 
-// Une année de séances, largement (≈ 200 séances × quelques points)
-const MAX_ROWS = 3000;
+// Une ligne par SÉANCE (les points sont imbriqués) : le plafond de PostgREST
+// (`max_rows`, 1000) porte sur les séances, plusieurs années de cahier.
+// Tri du plus récent : si le plafond mord, ce sont les plus anciennes qui
+// manquent, jamais la date la plus récente d'une notion.
+const MAX_ENTRIES = 1000;
 
 // ============================================================================
 // FUNCTIONS
@@ -34,24 +37,23 @@ function todayIso(): string {
 
 export async function getSeenInClassNodes(supabase: SupabaseClient<Database>): Promise<SeenNode[]> {
 	const { data, error } = await supabase
-		.from('journal_entry_points')
-		.select(
-			'class_journal_entries!inner(entry_date, is_published), curriculum_points!inner(node_id)'
-		)
-		.eq('class_journal_entries.is_published', true)
-		.lte('class_journal_entries.entry_date', todayIso())
-		.not('curriculum_points.node_id', 'is', null)
-		.limit(MAX_ROWS);
+		.from('class_journal_entries')
+		.select('entry_date, journal_entry_points!inner(curriculum_points!inner(node_id))')
+		.eq('is_published', true)
+		.lte('entry_date', todayIso())
+		.order('entry_date', { ascending: false })
+		.limit(MAX_ENTRIES);
 
 	if (error || !data) return [];
 
 	const latest = new Map<string, string>();
-	for (const row of data) {
-		const nodeId = row.curriculum_points.node_id;
-		const date = row.class_journal_entries.entry_date;
-		if (!nodeId || !date) continue;
-		const known = latest.get(nodeId);
-		if (!known || date > known) latest.set(nodeId, date);
+	for (const entry of data) {
+		for (const point of entry.journal_entry_points) {
+			const nodeId = point.curriculum_points.node_id;
+			if (!nodeId) continue;
+			const known = latest.get(nodeId);
+			if (!known || entry.entry_date > known) latest.set(nodeId, entry.entry_date);
+		}
 	}
 	return [...latest].map(([nodeId, lastDate]) => ({ nodeId, lastDate }));
 }

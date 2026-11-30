@@ -265,6 +265,24 @@ describe('« Vu en classe » : ce que l’élève lit du cahier de texte', () =>
 		expect(restants).toHaveLength(1);
 	});
 
+	it('l’élève n’ajoute ni ne modifie aucun point', async () => {
+		const { error: ajout } = await eleve
+			.from('journal_entry_points')
+			.insert({ entry_id: PUBLIEE_ID, point_id: pointIds[1], source: 'manual' });
+		expect(ajout).not.toBeNull();
+		const { data: modifies } = await eleve
+			.from('journal_entry_points')
+			.update({ source: 'auto' })
+			.eq('entry_id', PUBLIEE_ID)
+			.select('id');
+		expect(modifies ?? []).toEqual([]);
+		const { data: lignes } = await service
+			.from('journal_entry_points')
+			.select('point_id, source')
+			.eq('entry_id', PUBLIEE_ID);
+		expect(lignes).toEqual([{ point_id: pointIds[0], source: 'manual' }]);
+	});
+
 	it('le professeur lit toujours tout', async () => {
 		expect(await seancesLues(prof)).toEqual([...TOUTES_LES_SEANCES].sort());
 	});
