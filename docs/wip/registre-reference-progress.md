@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .réciproque écrite sur la branche, suite entière et revue à faire
+status: Q1 (étape 3) : .réciproque écrite sur la branche, suite entière verte, revue à faire
 ---
 
 ## Reprendre ici
@@ -13,12 +13,11 @@ _Mis à jour le 2026-11-30, après #3441 (écriture de `.réciproque` en cours).
   (`mathAST/cli/core/limit-answer.ts`), le registre rend la valeur seule, 28 lignes de corpus,
   une équation est refusée. Écart V153 inscrit (`avec` / `dans` non lus par `.limite`).
 - **Prochaine action** : `.réciproque` ÉCRITE et commitée sur la branche (section « Écriture »
-  en fin de journal), PR pas encore ouverte. Reste : (1) relancer TOUTE la suite serveur
-  (`pnpm test:server src tests`) et mettre à jour les anciens tests qui attendent l'ancienne
-  forme — déjà vus : `mathAST/domain/__tests__/familles-et-points-isoles.test.ts` l. 209 et 213
-  (« de f » → « de cette fonction ») ; chercher aussi `f^{-1} :` et `,\\quad ` dans
-  `atelier/__tests__/reciproque-*.test.ts` et les tests `.svelte` ; (2) `check:incremental`,
-  `types:cliquet`, `lint:fast` ; (3) `git merge origin/main` (branche en retard) ; (4) revue
+  en fin de journal), PR pas encore ouverte. Suite serveur ENTIÈRE passée le
+  2026-11-30 : 73 609 verts, 3 échecs corrigés ou rejoués verts (2 anciens tests de
+  `familles-et-points-isoles.test.ts` mis à jour, « de f » → « de cette fonction » ; 1
+  dépassement de 5 s dans `scripts/__tests__`, vert seul) ; `check:incremental` 0. Reste :
+  (2) `types:cliquet` ; (3) `git merge origin/main` (branche en retard) ; (4) revue
   `code-reviewer` en Opus (mathAST) ; (5) `pnpm voir` d'une ligne `.réciproque` dans l'Atelier
   (la forme affichée a changé) ; (6) `docs:check-a-jour --depuis origin/main`, PR, CI,
   `pnpm pr:merger`. Puis montrer à David les messages de refus réécrits (textes entiers).
