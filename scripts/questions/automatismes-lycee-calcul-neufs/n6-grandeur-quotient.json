@@ -380,5 +380,9 @@
 			},
 			"answers": ["184", "0{,}184"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	}
 }

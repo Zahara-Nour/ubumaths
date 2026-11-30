@@ -244,5 +244,9 @@
 			},
 			"answers": ["2\\,484"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	}
 }

@@ -419,5 +419,9 @@
 			},
 			"answers": ["4"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-502"
+	}
 }

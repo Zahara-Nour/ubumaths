@@ -696,5 +696,9 @@
 			},
 			"answers": ["3"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "1SPE-438"
+	}
 }

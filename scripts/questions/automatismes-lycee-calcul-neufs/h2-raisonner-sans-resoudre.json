@@ -362,5 +362,9 @@
 			},
 			"answers": ["11"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": null
+	}
 }

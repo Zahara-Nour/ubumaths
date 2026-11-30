@@ -254,5 +254,9 @@
 			},
 			"answers": ["\\frac{uy}{5y-3u}"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": null
+	}
 }

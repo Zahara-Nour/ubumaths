@@ -330,5 +330,9 @@
 			},
 			"answers": ["5"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": null
+	}
 }
