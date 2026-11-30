@@ -26,7 +26,8 @@ _Mis à jour le 2026-11-30, après #3460._
   calculer… ».
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
+- **Tranché — NE PAS reposer** : Copier d'une dérivée nommée garde la condition (`(1/t), pour t > 0`),
+  David, 2026-11-30 ; Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
 en 0` refusée dans la PR), Q-L3 (`.limite … avec x > 0` : écart) ; Q-FD1 (`.factoriser` accepte une équation, `.développer` la
   refuse : laissé), Q-FD2 (V152) ; Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
   (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
