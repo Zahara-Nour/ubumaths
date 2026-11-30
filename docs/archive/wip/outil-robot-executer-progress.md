@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, outil 104 codé, avant la PR._
+_Mis à jour le 2026-11-30, après #3463._
 
-- **État** : phase 0 validée par David (« je valide », 2026-11-30) ; outil 104 codé et testé, rendu
-  vu à l'écran · **Prochaine action** : revue, PR, merge, puis clore le lot (un seul outil) ·
-  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-outil-robot-executer`, `feat/outil-robot-executer`
+- **État** : lot clos, outil 104 livré (#3463) · **Prochaine action** : aucune · **En attente de
+  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
-Lot `robot-executer` ([outils-lots.md](outils-lots.md)) : outil n° 104 seul. Idée d'origine : fiche F6
-du chantier [idees-6e-informatique](idees-6e-informatique-progress.md) (leurs 6I1B, 6I1B-1, 6I1B-2,
+Lot `robot-executer` ([outils-lots.md](../../wip/outils-lots.md)) : outil n° 104 seul. Idée d'origine : fiche F6
+du chantier [idees-6e-informatique](../../wip/idees-6e-informatique-progress.md) (leurs 6I1B, 6I1B-1, 6I1B-2,
 6I1B-8 ; points 6-195, 6-196).
 
 ## Phase 0 — outil 104 (2026-11-30)
@@ -88,3 +86,4 @@ au corrigé (bord vert épais), sinon « note la couleur » perdait la couleur.
   (réponse `4,3`, attendue `executer <scène> | <code>`), générateur (tirage refait si le robot sort
   ou bute), écran (cartes lues, cases à toucher, clavier), corrigé, PDF, série d'automatismes,
   catalogue, doc système. Rendu vu par captures du navigateur des tests et `pnpm voir`.
+- 2026-11-30 : revue (Opus) : corrigé PDF d'un robot ramené au départ, couleur gardée au PDF, couleurs du robot à produire, libellés d'auteur ; tout corrigé. #3463 mergée, lot clos.

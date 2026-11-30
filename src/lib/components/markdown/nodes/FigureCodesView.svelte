@@ -634,7 +634,8 @@
 	.nom-pose {
 		fill: var(--color-primary);
 		font-style: italic;
-		font-size: 15px;
+		/* `--figure-zoom` : posé par FigureBlockView, la figure réduite (outil n° 37) */
+		font-size: calc(15px * var(--figure-zoom, 1));
 	}
 	.nom-pose.nom-juste,
 	.nom-pose.nom-corrige {

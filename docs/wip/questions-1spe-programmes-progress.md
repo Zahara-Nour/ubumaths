@@ -9,11 +9,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, tolérance mergée (#3459), lot 3 écrit._
+_Mis à jour le 2026-11-30, après #3462 (lot 3 mergé)._
 
-- **État** : lots 1 et 2 en prod. Tolérance des décimaux mergée (#3459, § 3 sexies), PAS encore en prod.
-  Lot 3 (analyse) écrit et vérifié (§ 3 septies, aperçu 79/79), PR ouverte.
-- **Prochaine action** : PR du lot 3 (fichiers seuls), merge ; puis brouillons en prod comme au lot 2.
+- **État** : lots 1 et 2 en prod. Tolérance des décimaux (#3459) et lot 3 analyse (#3462) mergés, PAS en prod.
+- **Prochaine action** : après le `deploy:prod`, brouillons du lot 3 en prod comme au lot 2 (§ 3 septies).
 - **En attente de David** : `pnpm deploy:prod` AVANT les brouillons du lot 3 (sans lui, la prod lit
   `tolérance:` comme une clé inconnue : blocs en erreur, relecture comprise).
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
@@ -21,7 +20,7 @@ _Mis à jour le 2026-11-30, tolérance mergée (#3459), lot 3 écrit._
   `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
   du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
   `create-questions` en simulation sur `.env` (prod) refusé par le mode auto : sourcer `.env.local` d'abord.
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-analyse`, `feat/questions-1spe-programmes-lot-3`.
+- **Worktree / branche** : aucun (worktree du lot 3 retiré, essai temporaire effacé avec l'accord de David).
 
 ## 1. Relevé (prod, 2026-11-29)
 
