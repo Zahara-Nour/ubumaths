@@ -1,16 +1,16 @@
 ---
 title: Chantier outil-duree-composee — case « durée composée » en jours, semaines, mois, années (outil 69)
 date: 2026-11-30
-status: outil 69 codé, PR à ouvrir
+status: lot clos (#3470, 2026-11-30)
 ---
 
 # Chantier outil-duree-composee
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture de la PR._
+_Mis à jour le 2026-11-30, après #3470._
 
-- **État** : outil 69 codé, revue Opus faite et corrigée (1 an = 12 mois au tirage d'une unité imposée, « minutes » au vrai clavier, message des familles mêlées), PR ouverte · **Prochaine action** : `pnpm pr:merger`, puis ligne 69 au § 4 « Livré » d'`outils-manquants.md` et lot clos · **En attente de David** : écritures « 3 Ans » (majuscule) et « 3 ans et 5 mois » (avec « et ») non lues, à trancher ; « 6 semaine 3 j » sans pluriel dans la bonne réponse affichée (hors outil) · **Pièges en cours** : `mois` = 30 j et `an` = 365 j dans `mathAST/units/definitions.ts` (d'où `calendarExpectedIn` et `calendarExpectedInRequired`) ; raccourcis MathLive au vrai clavier (`sema\in es`, `a\capées`, `\min utes`) défaits par `undoShortcuts` · **Worktree / branche** : `../ubumaths-wt-outil-duree-composee`, `feat/outil-duree-composee`
+- **État** : lot clos, outil 69 livré (#3470) · **En attente de David** : majuscules (« 3 Ans ») et « et » entre deux termes (« 3 ans et 5 mois »), non lus ; « 6 semaine 3 j » sans pluriel dans la bonne réponse affichée (hors outil)
 
 ## Outil 69
 
