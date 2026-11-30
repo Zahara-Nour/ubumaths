@@ -7,6 +7,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toLatex, toCustom } from '../../index';
 import { simplifyWithCondition } from '../../pedagogical-simplify/under-condition';
@@ -75,7 +76,9 @@ export class SimplifyCommand extends BaseCommand {
 			// que `toLatex` écrirait `1 / 2`
 			// À côté, ce qu'on écrirait en changeant le domaine (`1`, pour x ≠ 0) :
 			// `avec` / `dans` le permettent, lus par le registre (`mathAST/hypotheses`)
-			const { shown: result, under: underCondition } = simplifyWithCondition(typedSigns(ctx.ast));
+			const { shown: result, under: underCondition } = simplifyWithCondition(
+				typedSigns(withSessionValues(ctx.ast, ctx.evalState))
+			);
 
 			// Generate hash from normal form (for structural comparison)
 			const normalForm = normalize(preprocess(result));

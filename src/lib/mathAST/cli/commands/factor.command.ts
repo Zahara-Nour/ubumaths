@@ -9,6 +9,7 @@
  */
 
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { factorAnswer, FACTOR_MISSING } from '../../pedagogical-simplify/factor-answer';
 
@@ -29,7 +30,7 @@ export class FactorCommand extends BaseCommand {
 		// Tapée seule : un refus, jamais « la dernière expression » du terminal
 		if (typed === '') return refusal(FACTOR_MISSING);
 
-		const outcome = factorAnswer(ctx.ast ?? null, typed);
+		const outcome = factorAnswer(ctx.ast ? withSessionValues(ctx.ast, ctx.evalState) : null, typed);
 		switch (outcome.kind) {
 			case 'factorisee':
 				return {
