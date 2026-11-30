@@ -7,15 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la PR `acceptPercent`._
+_Mis à jour le 2026-11-30, après #3492._
 
-- **État** : lot mergé (#3487) ; option de case `acceptPercent` écrite avec 20 % dans N2/N3 et P3 v1 en
-  pourcentage (§ 7), sur `feat/accept-percent` · **Prochaine action** : revue Opus, PR, merge ; puis
-  **`deploy:prod` demandé à David** (le lot utilise `acceptPercent`, absent de la prod), puis brouillons en prod
-  (étape 6 de la skill) · **En attente de David** : rien (questions tranchées le 2026-11-30, § 7) ·
+- **État** : lot (#3487) et juge `acceptPercent` + 20 % dans N2/N3 + P3 v1 en % (#3492) mergés ; rien en
+  base · **Prochaine action** : après le `deploy:prod` de David, brouillons en prod (étape 6 de la skill :
+  worktree de rangement, commande `create-questions` à David) · **En attente de David** : `deploy:prod` (le lot
+  utilise `acceptPercent`) ; message « oubli du % » (`12,5` pour 1/8 : « faux » sans message) à faire ou non ·
   **Pièges en cours** : 4 modèles publiés réservés dans la répartition ; brouillons en prod seulement APRÈS le
-  `deploy:prod` · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-proportions-pourcent`
-  (`feat/accept-percent`).
+  `deploy:prod` · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -109,3 +108,4 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   pourcentage d'une proportion (12,5 % pour 1/8) ». Non repris, à voir avec David : message « oubli du % »
   (`12,5` pour 1/8 reste « faux » sans message).
 - Éditeur vu à l'écran (Playwright, compte admin local) : la case se coche dans « Paramètres des trous ».
+- #3492 mergée le 2026-11-30 (CI verte).
