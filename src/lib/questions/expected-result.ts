@@ -51,6 +51,7 @@ import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findEchiquiersAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import { findSchemasBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
 import { findRangersToPlace } from '#lib/ubumark/parser/ranger-parser.ts';
 import { findAssociersToPlace } from '#lib/ubumark/parser/associer-parser.ts';
 import { findTrousToPlace } from '#lib/ubumark/parser/trous-parser.ts';
@@ -244,6 +245,8 @@ export const EMPTY_ANSWER_TEXT = "Tu n'as rien répondu.";
 export const EMPTY_BUILD_TEXT = "Tu n'as rien posé.";
 /** Tableau de signes laissé vide (aucune cellule remplie) */
 export const EMPTY_SIGN_TABLE_TEXT = "Tu n'as rien rempli dans le tableau.";
+/** Schéma en barres à compléter laissé vide (aucun nombre écrit) */
+export const EMPTY_SCHEMA_TEXT = "Tu n'as rien écrit dans le schéma.";
 /** Droite à placer laissée vide (aucun point) */
 export const EMPTY_PLACE_TEXT = "Tu n'as rien placé.";
 /** Programme tortue, de calcul ou Python laissé vide (aucun bloc, aucun code) */
@@ -269,6 +272,7 @@ function emptyBuildText(kind: BuildKind, source: string): string {
 	}
 	if (kind === 'labyrinthe') return EMPTY_PATH_TEXT;
 	if (kind === 'yohaku') return EMPTY_GRID_TEXT;
+	if (kind === 'schema-barres') return EMPTY_SCHEMA_TEXT;
 	if (kind === 'echiquier') return EMPTY_TABLE_TEXT;
 	if (kind === 'motif') return EMPTY_MOTIF_TEXT;
 	if (kind === 'cubes') {
@@ -414,7 +418,11 @@ function buildCaseBlocks(statement: string): Map<number, BuildCaseBlock> {
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
 		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
 		...findMotifsAConstruire(statement).map((b) => ({ ...b, kind: 'motif' as const })),
-		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const }))
+		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const })),
+		...findSchemasBarresACompleter(statement).map((b) => ({
+			...b,
+			kind: 'schema-barres' as const
+		}))
 	];
 	const blocks = new Map<number, BuildCaseBlock>();
 	for (const block of found) {
@@ -894,7 +902,8 @@ function buildLines(
 			build.kind === 'yohaku' ||
 			build.kind === 'echiquier' ||
 			build.kind === 'motif' ||
-			build.kind === 'python') && {
+			build.kind === 'python' ||
+			build.kind === 'schema-barres') && {
 			expected: [view.expected]
 		})
 	};
@@ -932,7 +941,11 @@ function placeLines(
 		answer: answered ? answers.map((a) => a.answer).join(' ; ') : null,
 		status: answered ? (allAccepted ? 'correct' : 'incorrect') : 'solution',
 		...(answered && { answers }),
-		...((build.kind === 'ranger' || build.kind === 'associer' || build.kind === 'trous') && {
+		// Schéma à compléter : l'énoncé masqué d'une évaluation ne dit plus les nombres (`??`)
+		...((build.kind === 'ranger' ||
+			build.kind === 'associer' ||
+			build.kind === 'trous' ||
+			build.kind === 'schema-barres') && {
 			expected: points.map((p) => p.expected)
 		})
 	};
