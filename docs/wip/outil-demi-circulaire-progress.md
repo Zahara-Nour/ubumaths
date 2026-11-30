@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, branche commitée, PR pas encore ouverte._
+_Mis à jour le 2026-11-30, après #3476._
 
-- **État** : 4 variations ajoutées (d8a1484c V4-V5, ebd55761 V6-V7), migration de contenu
-  `20261130184459_questions_cm2_circulaire_fractions_contenu.sql` · **Prochaine action** : `git merge origin/main`, push, PR (aucune revue : contenu), merge, puis
-  le push en prod de la migration par David (`pnpm db:migrate` depuis le dépôt principal) ·
-  **En attente de David** : pousser la migration en prod · **Pièges en cours** : la base locale
-  porte déjà la migration (`db:a-jour` depuis la branche) · **Worktree / branche** :
-  `ubumaths-wt-outil-demi-circulaire-modeles` / `feat/demi-circulaire-modeles-fractions`.
+- **État** : chantier fini — outils 88 (#3461) et 44 (#3466), modèles CM2-124 et CM2-158 retouchés
+  (#3476, 4 variations à légende en fractions) · **Prochaine action** : aucune, chantier à verser
+  et journal à archiver · **En attente de David** : pousser en prod la migration
+  `20261130184459_questions_cm2_circulaire_fractions_contenu.sql` (`pnpm db:migrate` depuis le dépôt
+  principal, après `migration list --linked`) · **Pièges en cours** : la base locale la porte déjà ·
+  **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Phase 0 — modèles CM2-124 et CM2-158 avec les fractions (proposée le 2026-11-30)
 

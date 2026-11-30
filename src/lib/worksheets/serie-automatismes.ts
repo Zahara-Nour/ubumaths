@@ -78,6 +78,10 @@ import {
 	parseLabyrintheContent
 } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir, parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
+import {
+	findEchiquiersAConstruire,
+	parseEchiquierContent
+} from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire, parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { cheminDit } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import {
@@ -741,6 +745,23 @@ function yohakusARemplir(modele: string, texte: string, corrige: boolean) {
 	);
 }
 
+/** Échiquiers à construire : tableau vide et listes à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function echiquiersAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findEchiquiersAConstruire(texte),
+		'échiquier à construire',
+		(corps) => {
+			const node = parseEchiquierContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.map((e) => e.message).join(' ; ')
+				: 1;
+		}
+	);
+}
+
 /** Motifs à continuer : grille vide à l'énoncé, `solution: oui` au corrigé (une case chacun) */
 function motifsAConstruire(modele: string, texte: string, corrige: boolean) {
 	return reponsesDessinees(
@@ -926,8 +947,12 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 
 	// Horloge à régler, barres à construire : vides à l'énoncé, réponse en vert au corrigé
 	// Motif à continuer : grille vide à l'énoncé, l'étape attendue dessinée au corrigé
-	const motifsEnonce = motifsAConstruire(template.id, yohakusEnonce.texte, false);
-	const motifsCorrige = motifsAConstruire(template.id, yohakusCorrige.texte, true);
+	// Échiquier à construire : tableau vide et listes à l'énoncé, le tableau de l'auteur au corrigé
+	const echiquiersEnonce = echiquiersAConstruire(template.id, yohakusEnonce.texte, false);
+	const echiquiersCorrige = echiquiersAConstruire(template.id, yohakusCorrige.texte, true);
+
+	const motifsEnonce = motifsAConstruire(template.id, echiquiersEnonce.texte, false);
+	const motifsCorrige = motifsAConstruire(template.id, echiquiersCorrige.texte, true);
 
 	const horlogesEnonce = horlogesARegler(template.id, motifsEnonce.texte, false);
 	const horlogesCorrige = horlogesARegler(template.id, motifsCorrige.texte, true);
@@ -948,6 +973,7 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		robotsEnonce.cases +
 		labyrinthesEnonce.cases +
 		yohakusEnonce.cases +
+		echiquiersEnonce.cases +
 		motifsEnonce.cases +
 		horlogesEnonce.cases +
 		barresEnonce.cases;

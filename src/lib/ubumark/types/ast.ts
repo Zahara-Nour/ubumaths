@@ -578,6 +578,7 @@ export type { CalculNode } from './calcul';
 export type { RobotNode } from './robot';
 export type { LabyrintheNode } from './labyrinthe';
 export type { YohakuNode } from './yohaku';
+export type { EchiquierNode } from './echiquier';
 export type { MotifNode } from './motif';
 export type { PythonAEcrireNode } from './python-a-ecrire';
 export type { PartageNode } from './partage';
@@ -608,6 +609,7 @@ import type { CalculNode } from './calcul';
 import type { RobotNode } from './robot';
 import type { LabyrintheNode } from './labyrinthe';
 import type { YohakuNode } from './yohaku';
+import type { EchiquierNode } from './echiquier';
 import type { MotifNode } from './motif';
 import type { PythonAEcrireNode } from './python-a-ecrire';
 import type { PartageNode } from './partage';
@@ -651,6 +653,7 @@ export type BlockNode =
 	| RobotNode
 	| LabyrintheNode
 	| YohakuNode
+	| EchiquierNode
 	| MotifNode
 	| PythonAEcrireNode
 	| PartageNode
