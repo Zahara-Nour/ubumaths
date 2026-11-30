@@ -42,5 +42,11 @@ export function withSessionValues(
 				!(options.constantsOnly === true && variable !== null && hasVariable(value, variable))
 		)
 	);
-	return Object.keys(values).length === 0 ? node : substitute(node, values);
+	const names = Object.keys(values);
+	if (names.length === 0) return node;
+	const given = substitute(node, values);
+	// Une valeur qui se cite (`a := a+1`, ou `a := b` et `b := a`) ne finit
+	// jamais : la lettre reste, plutôt qu'un `a + 10` né des passes de
+	// `substitute` (revue, 2026-11-30)
+	return names.some((name) => hasVariable(given, name)) ? node : given;
 }

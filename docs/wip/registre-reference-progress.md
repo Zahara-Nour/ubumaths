@@ -2167,3 +2167,20 @@ registre : il lit toujours la valeur. Le registre ne la lisait que dans `.intég
 - **Vu en passant, non touché** : au registre, `.intégrer f` (f définie) lit f comme une lettre
   (`f²/2 + C`, l'Atelier : `x²+x+C`) — relève de l'étape « `f(x) = …` au registre » ; le registre
   accepte `x := 2`, l'Atelier refuse (« x est réservé »).
+
+### Revue (`code-reviewer` Opus, 2026-11-30)
+
+- **Important, corrigé** : une valeur qui se cite (`a := a+1`, ou `a := b` et `b := a`) rendait
+  `a + 10` (les 10 passes de `substitute`). `withSessionValues` ne pose plus rien si une lettre
+  posée reste après le remplacement : la lettre reste, comme avant la PR. Le même défaut existe
+  dans `.intégrer` (remplacement propre, antérieur, non touché).
+- **Mineurs, corrigés** : `.taylor a en 0 ordre 2` rendait `a` (rend 2) ; la ligne « Expression : »
+  de `.variations` écrit l'expression tapée (elle écrivait `ln(-1*x)`).
+- **Mineurs, laissés (cas fabriqués)** : `x := 2` puis `.factoriser x^2-1` refuse en citant « 3 » ;
+  `a := 0` puis `.dériver ln(a*x)` répond 0.
+- **À dire à David** : dans l'Atelier, `x := 2` (écriture du registre, pas `x = 2` qui est refusé)
+  passe comme ligne de calcul et pose x dans le moteur ; `.simplifier x^2+1` y répond alors 5
+  (avant : `x^2+1`), comme la ligne `x^2+1` tapée seule.
+- Vérifié sans finding : restriction calculée sur l'expression remplacée (`a := -1`,
+  `.dériver ln(a*x)` → `1/x, pour x < 0`), variables indicées, valeur à unité, double remplacement
+  de l'Atelier sans effet.

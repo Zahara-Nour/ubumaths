@@ -215,7 +215,7 @@ export class VariationsCommand extends BaseCommand {
 			const lines: string[] = [];
 
 			// Expression header
-			lines.push(colors.bold('Expression :') + ' ' + colors.cyan(toCustom(result.expression)));
+			lines.push(colors.bold('Expression :') + ' ' + colors.cyan(toCustom(parseResult.ast)));
 			lines.push(
 				colors.bold('Dérivée :') +
 					` f'(${variable}) = ` +

@@ -71,7 +71,6 @@ describe('le registre lit la valeur posée, comme l’Atelier', () => {
 		const read = registre('.variations a*x^2', A);
 		expect(read.refus).toBeUndefined();
 		expect(read.texte).toContain('4x');
-		expect(read.texte).not.toMatch(/\ba\b/);
 		expect(atelier('.variations a*x^2', A)).toBe("f'(x) = 4 x");
 	});
 
@@ -95,6 +94,20 @@ describe('ce qui ne change pas', () => {
 
 	it('`.dériver` ne pose pas une valeur qui contient la variable (laissé tel quel)', () => {
 		expect(registre('.dériver a*x+1', ['a := 2x']).reponse).toBe('a');
+	});
+
+	it('une valeur qui se cite elle-même n’est pas posée (revue)', () => {
+		expect(registre('.dériver a*x', ['a := a+1']).reponse).toBe('a');
+		expect(registre('.simplifier a+1', ['a := a+1']).reponse).toBe('a + 1');
+		expect(registre('.dériver a*x', ['a := b', 'b := a']).reponse).toBe('a');
+	});
+
+	it('`.taylor` sans la variable rend la valeur posée (revue)', () => {
+		expect(registre('.taylor a en 0 ordre 2', A).reponse).toBe('2');
+	});
+
+	it('`.variations` écrit l’expression tapée (revue)', () => {
+		expect(registre('.variations a*x^2', A).texte.split('\n')[0]).toBe('Expression : a*x^2');
 	});
 
 	it('une fonction nommée garde son nom', () => {
