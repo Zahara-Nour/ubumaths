@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .limite mergée (#3441), prochaine famille : .réciproque
+status: Q1 (étape 3) : .réciproque, phase 0 à valider par David
 ---
 
 ## Reprendre ici
@@ -12,10 +12,11 @@ _Mis à jour le 2026-11-30, après #3441._
   `.limite` est au registre (`limit`), calcul commun avec l'Atelier
   (`mathAST/cli/core/limit-answer.ts`), le registre rend la valeur seule, 28 lignes de corpus,
   une équation est refusée. Écart V153 inscrit (`avec` / `dans` non lus par `.limite`).
-- **Prochaine action** : Q1, famille suivante : `.réciproque` (puis `f(x) = …`), une PR par
-  famille, phase 0 à faire valider avant tout code (sonde de l'Atelier, questions, lignes de
-  corpus). Ensuite `pnpm math` (étape 4).
-- **En attente de David** : rien.
+- **Prochaine action** : `.réciproque`, phase 0 écrite (section en fin de journal), **à faire
+  valider par David avant tout code** ; puis tests rouges, calcul commun, PR. Ensuite
+  `f(x) = …`, puis `pnpm math` (étape 4).
+- **En attente de David** : comportements R1 à R8, questions Q-R1 à Q-R6, 26 lignes de corpus
+  (`.réciproque`).
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
@@ -32,7 +33,8 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun (retirés après #3441) ; à créer pour la prochaine PR.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-reciproque` / `feat/registre-reciproque`
+  (aucun code encore).
 
 ---
 
@@ -1791,3 +1793,117 @@ Aucune régression de l'Atelier trouvée (comparé ligne à ligne à l'ancien `l
 4. **Noté** : le test de parité compare deux appels au même calcul ; la non-régression de
    l'Atelier repose sur ses anciens tests (`limite-commande`, `limite-etapes*`,
    `limite-parametre-condition`), verts et non modifiés.
+
+## Q1 — `.réciproque` — phase 0 (2026-11-30, À VALIDER)
+
+Troisième famille de l'étape 3. Lu : `atelier/reciprocal.ts` (712 lignes : `reciprocalCommand`
+lit `EXPR [sur I]` ou un nom de fonction, `computeReciprocal` de `mathAST/reciprocal/` calcule,
+`outcomeOf` écrit formule, ensembles, étapes ; cartes `f⁻¹`, curseurs, `f⁻¹` citée à la volée),
+`cli/commands/limit.command.ts` (modèle de #3441), `cli/commands/inv.command.ts`.
+
+### Aujourd'hui
+
+Le registre n'a pas `reciprocal` (« Commande inconnue »). Il a `inv` (réciproque donnée à la
+main, jamais vérifiée ; Q4 du 2026-11-01 : à retirer). L'Atelier sert `.réciproque` seul.
+
+### Sonde (vitest jetable, `runInput`, 74 lignes, supprimée)
+
+- **Valeurs** (formule, puis `f⁻¹ : départ → arrivée`) : `2x+3` → `(x−3)/2`, ℝ → ℝ · `x^3` → `∛x`
+  · `x^2 sur [0;+∞[` → `√x`, [0;+∞[ → [0;+∞[ · `sur ]-∞;0]` → `−√x` · `sur [0;2]` → `√x`,
+  [0;4] → [0;2] · `e^x` → `ln(x)`, ]0;+∞[ → ℝ · `ln(x)` → `eˣ` · `1/x` → `1/x`, ℝ∖{0} → ℝ∖{0} ·
+  `sqrt(x)` → `x²`, [0;+∞[ → [0;+∞[ · `sqrt(x+2)` → `x²−2`, [0;+∞[ → [−2;+∞[ ·
+  `(2x+1)/(x-3)` → `(3x+1)/(x−2)`, ℝ∖{2} → ℝ∖{3} · `(x+1)/(x-1)` → elle-même ·
+  `x^2+2x+1 sur [-1;+∞[` → `√x−1` · `x^2-4x+1 sur [2;+∞[` → `√(x+3)+2` · `e^(2x)+1` →
+  `ln(x−1)/2` · `ln(x-1)` → `eˣ+1` · `x` → `x` · `-x` → `−x` · `x^(1/3)` → `x³` · `0,5x+1` et
+  `0.5x+1` → `2x−2` · `2^x` → `ln(x)/ln(2)` · `10^x` → `ln(x)/ln(10)` ·
+  `1/x^2 sur ]0;+∞[` → `√x/x` · `3t-1` → `f⁻¹(t) = (t+1)/3` · `x^2 pour x >= 0` → `√x` ·
+  `x^3 sur R` → `∛x`.
+- **Intervalle croisé avec le domaine, sans le dire** : `sqrt(x) sur [-1;1]` → `x²`,
+  [0;1] → [0;1] · `ln(x) sur [-1;1]` → `eˣ`, ]−∞;0] → ]0;1] · `1/x sur [-1;1]` → `1/x`.
+- **Refus (ligne rouge)** : `x^2`, `x^2 sur [-1;2]`, `x^2+1 sur ℝ`, `1/x^2` → « f n'est pas
+  bijective sur ℝ : f(-1) = f(1) = 1, donc 1 aurait deux antécédents … Mais f est bijective sur
+  chacun de ces intervalles … Choisis un intervalle, par exemple .réciproque f sur [0 ; +∞[. » ·
+  `sin(x)` → « … Sa réciproque y est la fonction arcsin, que Chiphre ne sait pas encore
+  calculer. » · `sin(x) sur [-π/2;π/2]`, `cos`, `tan`, `x^3+x`, `x^5+x+1`, `abs(x)`,
+  `abs(x) sur [0;+∞[` → « Je ne sais pas calculer la réciproque de f algébriquement. » · `5` →
+  « Une fonction constante n'a pas de réciproque. » · `a*x+b` → « Le résultat dépend de a et b :
+  donne-leur une valeur (a = 2) pour l'étudier. » · `a*t+b` → « Je ne sais pas quelle lettre est
+  la variable … » · `.réciproque`, `.réciproque sur [0;1]` → « Écris la fonction après la
+  commande … » · `sur [0` → « Je n'ai pas su lire l'intervalle … » · `sur [2;0]` →
+  « L'intervalle est vide. » · `sur [1;1]` → « … réduit à un point. » · `ln x`, `foo(x)`,
+  `(x+1` → illisible.
+- **Atelier seulement** : `f` citée par son nom (`.réciproque f`, `f(x)`, `f sur …`), carte `f⁻¹`
+  créée ou mise à jour (« f⁻¹ existe déjà. »), curseurs (`f(x) = a*x+1`, a = 2 → `(x−1)/a`, note
+  « Étapes faites avec a = 2 … »), `f^-1(5)` cité dans Calcul, `.réciproque f^-1` (« La
+  réciproque de f⁻¹, c'est f. »), `g` inconnue (« « g » n'existe pas dans l'atelier. »).
+- **Trouvé** :
+  1. `.réciproque x=2`, `x<2` → « Je ne sais pas calculer la réciproque de f algébriquement. » ;
+     `y=2x+3` → « Le résultat dépend de y … ». Une équation n'est pas reconnue.
+  2. `.réciproque x^2 sur` (rien après) → « Le résultat dépend de r, s et u … » : « sur » lu
+     comme trois lettres.
+  3. `.réciproque x^2 avec x > 0` → « Le résultat dépend de a, c et v … » ; `dans [0;+∞[` →
+     illisible. `sur` et `pour` sont lus, pas `avec` / `dans`.
+  4. `.réciproque 3t-1` : la formule affichée est en t, le TEXTE de la ligne en x (`{x+1}/3`).
+  5. Formes : `1/x^2 sur ]0;+∞[` → `√x/x` (et pas `1/√x`) ; `10^x` → `ln(x)/ln(10)` (et pas
+     `log(x)`).
+
+### Comportements proposés
+
+- **R1 (nominal)** Le registre connaît `.réciproque` (`reciprocal`) : même lecture de
+  `EXPR [sur I]`, même calcul, mêmes formules que l'Atelier d'aujourd'hui. L'Atelier appelle ce
+  calcul commun et garde ce qui lui est propre : cartes `f⁻¹`, curseurs, `f⁻¹` citée, étapes,
+  formule affichée avec ses ensembles. Un test garde que les étapes finissent sur la réponse du
+  registre (R5 du chantier).
+- **R2 (nominal)** Forme de la réponse du registre → **Q-R1**.
+- **R3 (nominal)** Une fonction de la session du registre se cite par son nom (`.def f(x) = 2x+3`
+  puis `.réciproque f`, `f(x)+1`), comme `.limite` depuis la revue de #3441 ; ses valeurs
+  (`a := 2`) sont lues. Le registre ne range rien (pas de `f⁻¹` gardée) → **Q-R5**.
+- **R4 (limite)** Pas bijective, pas su calculer, constante : un refus, comme aujourd'hui dans
+  l'Atelier (ligne rouge), mêmes messages.
+- **R5 (limite)** La lettre tapée est gardée → **Q-R2**. Décimaux : point au registre, virgule à
+  l'Atelier.
+- **R6 (erreur)** Mêmes refus, mêmes messages, venus du registre.
+- **R7** Trouvé 1 → **Q-R3**. Trouvé 2 corrigé dans cette PR : « Il manque l'intervalle après
+  « sur » : .réciproque x^2 sur [0;+∞[, par exemple. ».
+- **R8** Trouvé 3 → **Q-R4** ; trouvé 5 → **Q-R6**.
+
+### Questions à David
+
+- **Q-R1** Réponse du registre : la formule seule, ou avec ses ensembles ? Trois choix pour
+  `.réciproque sqrt(x)` : (a) `x²` ; (b) `x², pour x ≥ 0` (la condition seulement quand la formule
+  seule ferait croire à un ensemble plus grand ; `.réciproque 2x+3` → `(x−3)/2` sans rien) ;
+  (c) toujours `f⁻¹ : [0;+∞[ → [0;+∞[` en plus. Reco : (b), la règle « ne pas perdre le domaine »
+  de l'ADR 0032, écrite comme les autres conditions du corpus ; le texte de la ligne dit la
+  formule et les ensembles, l'Atelier garde son affichage.
+- **Q-R2** `.réciproque 3t-1` : réponse en t (`(t+1)/3`), texte de la ligne compris (aujourd'hui
+  en x) ? Reco : oui, en t partout.
+- **Q-R3** `.réciproque x=2` : refuser dans cette PR (« On cherche la réciproque d'une fonction,
+  pas d'une équation. ») ? Reco : oui, comme Q-L2.
+- **Q-R4** `.réciproque x^2 avec x > 0` / `dans [0;+∞[` : registre des écarts (comme Q-L3, V153),
+  ou les lire ici comme `sur` ? Reco : écart.
+- **Q-R5** `inv` (réciproque donnée à la main, retrait validé en Q4) : retirée dans cette PR, ou
+  à l'étape 4 avec `def'` ? Reco : étape 4.
+- **Q-R6** `√x/x` et `ln(x)/ln(10)` : formes voulues ? Reco : hors du corpus dans cette PR, un
+  écart par forme si David les juge fausses.
+
+### Corpus — 26 lignes (À VALIDER ; conditions écrites selon la reco (b) de Q-R1)
+
+Valeurs : `2x+3` → `\frac{x-3}{2}` · `x^3` → `\sqrt[3]{x}` · `x^2 sur [0;+∞[` → `\sqrt{x}` ·
+`x^2 sur ]-∞;0]` → `-\sqrt{x}` · `x^2 sur [0;2]` → `\sqrt{x}`, pour `0 ≤ x ≤ 4` · `e^x` →
+`\ln(x)` · `ln(x)` → `e^x` · `1/x` → `\frac{1}{x}` · `sqrt(x)` → `x^2`, pour `x ≥ 0` ·
+`sqrt(x+2)` → `x^2-2`, pour `x ≥ 0` · `(2x+1)/(x-3)` → `\frac{3x+1}{x-2}` ·
+`x^2-4x+1 sur [2;+∞[` → `\sqrt{x+3}+2` · `e^(2x)+1` → `\frac{\ln(x-1)}{2}` · `ln(x-1)` →
+`e^x+1` · `0.5x+1` → `2x-2` · `3t-1` → `\frac{t+1}{3}` · `x` → `x` · `2^x` →
+`\frac{\ln(x)}{\ln(2)}`.
+
+Refus : `x^2` → « f n'est pas bijective sur ℝ : f(-1) = f(1) = 1, donc 1 aurait deux antécédents
+et f⁻¹(1) ne saurait pas lequel choisir. Mais f est bijective sur chacun de ces intervalles, avec
+une réciproque différente : sur ]-∞ ; 0] : … ; sur [0 ; +∞[ : …. Choisis un intervalle, par
+exemple .réciproque f sur [0 ; +∞[. » · `sin(x)` → « f n'est pas bijective sur ℝ : f(0) = f(π) =
+0, donc 0 aurait plusieurs antécédents. Elle l'est sur une infinité d'intervalles, par exemple
+[−π/2 ; π/2]. Sa réciproque y est la fonction arcsin, que Chiphre ne sait pas encore calculer. » ·
+`x^3+x` → « Je ne sais pas calculer la réciproque de f algébriquement. » · `5` → « Une fonction
+constante n'a pas de réciproque. » · `a*x+b` → « Le résultat dépend de a et b : donne-leur une
+valeur (a = 2) pour l'étudier. » · `.réciproque` → « Écris la fonction après la commande :
+.réciproque f, ou .réciproque f sur [0;+∞[. » · `x^2 sur [2;0]` → « L'intervalle est vide. » ·
+`x=2` → « On cherche la réciproque d'une fonction, pas d'une équation. » (Q-R3).
