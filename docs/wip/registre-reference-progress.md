@@ -1,25 +1,23 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .dériver f nommée mergée (#3456) ; suite : petite PR (vérif #1620, Copier)
+status: Q1 (étape 3) : Copier d'une dérivée nommée mergé (#3460) ; suite : .dériver a*x+1 avec a := 2
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3456._
+_Mis à jour le 2026-11-30, après #3460._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455 et #3456 mergées.
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455, #3456 et #3460 mergées.
   #3453 : `.réciproque` est au registre (`reciprocal`), calcul commun avec l'Atelier
   (`mathAST/cli/core/reciprocal-answer.ts`), réponse « formule, départ → arrivée », 25 lignes
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
   Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
-  à plusieurs variables est refusée (Q-R7).
-- **Prochaine action** : (1) Petite PR validée par David le 2026-11-30 : vérif d'écran
-  `atelier-calcul` #1620, attendu `.dériver \ln(3x)` → `1/x, pour x > 0` (ligne périmée depuis la
-  PR H-b) ; bouton Copier d'une dérivée nommée : la formule seule, `2x`, sans `f′(x) = `
-  (`answerToCopy`, `copy-text.ts`). (2) PR à part, sonde d'abord (Atelier, `.intégrer`,
+  à plusieurs variables est refusée (Q-R7). #3460 : Copier d'une dérivée nommée rend la formule
+  seule (`2x`, la condition « pour … » reste) ; vérif `atelier-calcul` #1620 à jour.
+- **Prochaine action** : (1) PR à part, sonde d'abord (Atelier, `.intégrer`,
   `.simplifier`) : avec `a := 2`, `.dériver a*x+1` doit répondre 2 comme `.dériver f` (validé
-  sur le principe). (3) Puis `f(x) = …` au registre, avec l'écart V155 (`.dériver g`,
+  sur le principe). (2) Puis `f(x) = …` au registre, avec l'écart V155 (`.dériver g`,
   g(x) = f(2x)+f(x), non déplié), puis `pnpm math` (étape 4).
 - **En attente de David** : rien. Validé le 2026-11-30 : le correctif de
   `.dériver f(x,y) ; y` est resté dans #3456. Q-R6 (formes `√x/x` et `ln(x)/ln(10)`) non tranchée.
@@ -42,7 +40,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun, à créer pour la petite PR (celui de #3456 est retiré).
+- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3460 est retiré).
 
 ---
 
