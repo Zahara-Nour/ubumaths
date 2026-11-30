@@ -539,3 +539,29 @@ export function longDurationKeys(expected: string): string[] {
 	}
 	return keys;
 }
+
+/** Noms de durée tels qu'un élève peut les taper : minuscules, majuscule initiale, capitales */
+const DURATION_WORD_VARIANTS = Object.keys(UNIT_WRITINGS).flatMap((word) => [
+	word,
+	word[0].toUpperCase() + word.slice(1),
+	word.toUpperCase()
+]);
+
+/**
+ * Raccourcis d'un champ qui porte une case à unité : la table du champ moins ceux dont
+ * les lettres se trouvent dans un nom de durée (« Minutes » → `M\in utes`, affiché
+ * « M ∈ utes » ; « années » → `a\capées`), sauf `min`, qui s'affiche déjà « min ».
+ * Rend une nouvelle table, celle d'origine n'est pas modifiée.
+ */
+export function withoutDurationWordShortcuts<T>(
+	shortcuts: Readonly<Record<string, T>>
+): Record<string, T> {
+	return Object.fromEntries(
+		Object.entries(shortcuts).filter(
+			([key]) =>
+				key === 'min' ||
+				key.length < 2 ||
+				!DURATION_WORD_VARIANTS.some((word) => word.includes(key))
+		)
+	);
+}

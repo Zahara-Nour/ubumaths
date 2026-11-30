@@ -164,8 +164,8 @@ function nodeLines(node: ASTNode): number {
 			// (`signe: aucun`), une ligne par étiquette, puis une par place
 			return node.sign === 'aucun' ? 2 * node.labels.length : 2;
 		case 'associer': {
-			// Bloc ```associer : une ligne par rangée des deux colonnes ; une rangée à courbe
-			// (lot 2) compte pour une figure
+			// Bloc ```associer : une ligne par rangée des deux colonnes ; une rangée à bloc
+			// (courbe, figure, tableau… : outil 27) compte pour une figure
 			const rows = Math.max(node.items.length, node.labels.length);
 			const withBlock = node.items.filter(associerItemHasBlock).length;
 			return rows - withBlock + withBlock * FIGURE_LINES;

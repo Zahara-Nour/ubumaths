@@ -65,7 +65,7 @@ import { generateStatChartTypst } from './stat-chart-typst';
 import type { RangerNode } from '../types/ranger';
 import { displayedLabels } from '../utils/ranger';
 import type { AssocierNode } from '../types/associer';
-import { displayedAssocierLabels } from '../utils/associer';
+import { associerItemIsWide, displayedAssocierLabels } from '../utils/associer';
 import { associerItemHasBlock } from '../parser/associer-parser';
 import type { TrousNode } from '../types/trous';
 import { displayedTrousLabels, TROUS_RESERVE_COLUMNS } from '../utils/trous';
@@ -4020,6 +4020,23 @@ function inlineUbumarkTypst(text: string, options: ResolvedTypstTranspilerOption
 	return `#"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 }
 
+/** Largeur au plus d'un bloc dans un élément d'associer (celle d'une courbe `petite`) */
+const ASSOCIER_BLOCK_WIDTH = '4.5cm';
+/** Bloc large (tableau de variation, droite graduée…) : lisible à cette largeur */
+const ASSOCIER_WIDE_BLOCK_WIDTH = '7cm';
+
+/**
+ * Ramène le contenu d'un élément d'associer à `width` au plus : mesuré à la
+ * compilation, réduit d'un même facteur en largeur et en hauteur (texte compris),
+ * jamais agrandi. `reflow` : la place prise est celle du bloc réduit. Un bloc qui
+ * prend la largeur qu'on lui donne (tableau de variation : `block(width: 100%)`) se
+ * mesure nul : il reçoit une boîte de `width`, sinon il élargirait la colonne et
+ * éloignerait son numéro.
+ */
+function fitAssocierBlockTypst(body: string, width: string): string {
+	return `#context { let body = [${body}]; let w = measure(body).width; if w > ${width} { let r = ${width} / w * 100%; scale(x: r, y: r, reflow: true, body) } else if w == 0pt { box(width: ${width}, body) } else { body } }`;
+}
+
 /**
  * Bloc ```associer : deux colonnes à relier au crayon. À gauche les éléments, un
  * point « • » au bout de chacun ; à droite les étiquettes, dans l'ordre où l'élève
@@ -4031,22 +4048,25 @@ function generateAssocierTypst(
 	options: ResolvedTypstTranspilerOptions
 ): string {
 	if (node.errors.length > 0) return '';
-	// Un élément contient un bloc (```courbe, lot 2) : éléments numérotés (le corrigé
-	// d'une série dit « 1 → étiquette »), courbe en petit
+	// Un élément contient un bloc d'affichage (courbe, figure, tableau… : outil 27) :
+	// éléments numérotés (le corrigé d'une série dit « 1 → étiquette »), bloc en petit
 	const numbered = node.items.some(associerItemHasBlock);
 	const items = node.items.map((item, k) => {
 		if (!numbered) return inlineUbumarkTypst(item, options);
 		const body = associerItemHasBlock(item)
-			? parseMarkdown(item)
-					.children.map((block) =>
-						generateBlock(
-							block.type === 'courbe' && block.spec
-								? { ...block, spec: { ...block.spec, size: 'petite' } }
-								: block,
-							options
+			? fitAssocierBlockTypst(
+					parseMarkdown(item)
+						.children.map((block) =>
+							generateBlock(
+								block.type === 'courbe' && block.spec
+									? { ...block, spec: { ...block.spec, size: 'petite' } }
+									: block,
+								options
+							)
 						)
-					)
-					.join('\n\n')
+						.join('\n\n'),
+					associerItemIsWide(item) ? ASSOCIER_WIDE_BLOCK_WIDTH : ASSOCIER_BLOCK_WIDTH
+				)
 			: inlineUbumarkTypst(item, options);
 		return `#grid(columns: 2, column-gutter: 0.4em, align: horizon, [*${k + 1}.*], [${body}])`;
 	});
