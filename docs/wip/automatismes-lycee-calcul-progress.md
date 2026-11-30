@@ -11,10 +11,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, cadrage fait (aucune PR)._
+_Mis à jour le 2026-11-30, relevé fait (aucune PR)._
 
-- **État** : cadrage tranché par David (§ 1) ; rubrique réservée · **Prochaine action** : relevé ligne par ligne du
-  bloc (§ 2), puis phase 0 sur page à cocher · **En attente de David** : rien · **Pièges en cours** : ne jamais
+- **État** : cadrage tranché par David (§ 1) ; rubrique réservée ; relevé écrit (§ 2) · **Prochaine action** :
+  phase 0 (fiches par idée, page à cocher) une fois tranchées les questions de structure du § 2 · **En attente de
+  David** : questions Q1 à Q3 du § 2 · **Pièges en cours** : ne jamais
   écrire le nom de l'autre plateforme ; écritures en prod → David (`!`) · **Worktree / branche** : aucun (relevé en
   lecture seule, sur `main`).
 
@@ -46,4 +47,13 @@ le collège. Le critère « point sans modèle » ne trouve donc rien : on trava
 
 ## 2. Relevé
 
-_À faire._
+Fait le 2026-11-30 : [automatismes-lycee-calcul-releve.md](automatismes-lycee-calcul-releve.md) (12 lignes de 2de,
+2 de 1re ; 127 exercices de l'autre plateforme lus par 4 agents, verdicts relus).
+
+Questions de structure posées à David avant les fiches :
+
+- **Q1** : ajouter des renvois des lignes d'automatismes vers des points de 2de existants (2-260, 2-270, 2-262,
+  2-272, 2-264, 2-425, 2-266) et vers 3-013 (double distributivité) ?
+- **Q2** : points ⚙ proposés : L4 écritures (2de), L5 ordre de grandeur (2de), L9 développer au niveau de la 1re
+  (1re) ; L6 vraisemblance : renvoi à 5-001, point ⚙ ou transversal ? Exposant littéral (L3) : 2-260 ou ⚙ de 1re ?
+- **Q3** : taille du premier lot.
