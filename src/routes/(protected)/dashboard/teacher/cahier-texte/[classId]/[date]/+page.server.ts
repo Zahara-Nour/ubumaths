@@ -16,7 +16,8 @@ import {
 	validateCreateJournalEntry,
 	validateUpdateJournalEntry
 } from '#lib/server/validation/journal.ts';
-import { getProgrammeTreeKeeping } from '#lib/server/programme-tree.ts';
+import { getAutomatismesTreeKeeping, getProgrammeTreeKeeping } from '#lib/server/programme-tree.ts';
+import type { ProgrammeBranch } from '#lib/utils/programme-tree.ts';
 import { keepCheckablePointIds } from '#lib/server/curriculum-point-status.ts';
 import { reconcileAutoCoverage, type ReconcileReport } from '#lib/server/curriculum-coverage.ts';
 import { parsePendingActivities } from '#lib/server/journal-activities.ts';
@@ -111,6 +112,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		exercise_id: string | null;
 		question_template_id: string | null;
 		evaluation_id: string | null;
+		series_id: string | null;
 		chapter_id: string | null;
 		textbook_ref: unknown;
 		label: string | null;
@@ -131,7 +133,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		const { data: acts, error: actsError } = await locals.supabase
 			.from('journal_entry_activities')
 			.select(
-				'id, kind, exercise_id, question_template_id, evaluation_id, chapter_id, textbook_ref, label, display_order'
+				'id, kind, exercise_id, question_template_id, evaluation_id, series_id, chapter_id, textbook_ref, label, display_order'
 			)
 			.eq('entry_id', entry.id)
 			.order('display_order', { ascending: true })
@@ -154,6 +156,22 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			)
 		: [];
 
+	// Automatismes du niveau (outil 108) : la liste du programme de la classe,
+	// points d'autres niveaux compris. Illisible → la page s'ouvre sans elle :
+	// le prof doit pouvoir noter sa séance (David, 2026-11-30).
+	let automatismesTree: ProgrammeBranch[] = [];
+	if (classData.grade) {
+		try {
+			automatismesTree = await getAutomatismesTreeKeeping(
+				locals.supabase,
+				classData.grade,
+				coveredPoints.map((c) => c.point_id)
+			);
+		} catch (e) {
+			logger.error('Automatismes illisibles :', e);
+		}
+	}
+
 	// Exercises selectable for this class's grade (for the activity picker).
 	let exerciseOptions: { value: string; label: string }[] = [];
 	if (classData.grade) {
@@ -175,17 +193,16 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		}));
 	}
 
-	// Questions and evaluations selectable for this class's grade. Drafts are
-	// listed too: a session records what was worked on, and a question can be
-	// worked on before it is published.
-	let questionOptions: { value: string; label: string }[] = [];
+	// Séries et évaluations du niveau de la classe. Plus de question ajoutée une
+	// par une (outil 108, David 2026-11-30) : on note la SÉRIE travaillée.
+	let seriesOptions: { value: string; label: string }[] = [];
 	let evaluationOptions: { value: string; label: string }[] = [];
 	if (classData.grade) {
-		const [{ data: qs }, { data: evals }] = await Promise.all([
+		const [{ data: series, error: seriesError }, { data: evals }] = await Promise.all([
 			locals.supabase
-				.from('question_templates')
-				.select('id, title, level')
-				.contains('grades', [classData.grade])
+				.from('series')
+				.select('id, title')
+				.eq('grade', classData.grade)
 				.order('title', { ascending: true })
 				.limit(500),
 			// Q29 : une activité « évaluation » désigne l'ÉVALUATION (sa série donne
@@ -197,17 +214,55 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 				.neq('status', 'archived')
 				.limit(200)
 		]);
-		questionOptions = (qs ?? []).map((q) => ({
-			value: q.id,
-			// Un modèle neuf n'a plus de thème ni de domaine (ADR 0035) : titre et niveau
-			label: `${q.title} (niv. ${q.level})`
-		}));
+		if (seriesError) logger.error('Séries illisibles :', seriesError);
+		seriesOptions = (series ?? [])
+			.map((x) => ({ value: x.id, label: x.title }))
+			.sort((a, b) => a.label.localeCompare(b.label, 'fr'));
 		evaluationOptions = (evals ?? [])
 			.map((e) => ({
 				value: e.id,
 				label: `${e.series?.title ?? 'Contrôle'} (${formLabel(e.form)})`
 			}))
 			.sort((a, b) => a.label.localeCompare(b.label, 'fr'));
+	}
+
+	// Libellés des séries déjà notées : une série sortie du menu (niveau changé,
+	// au-delà des 500 premières) garde son titre au lieu de « Série ».
+	const offMenuSeries = [
+		...new Set(activities.map((a) => a.series_id).filter((id): id is string => id !== null))
+	].filter((id) => !seriesOptions.some((o) => o.value === id));
+	let seriesLabels: { value: string; label: string }[] = [...seriesOptions];
+	if (offMenuSeries.length > 0) {
+		const { data: extra, error: extraError } = await locals.supabase
+			.from('series')
+			.select('id, title')
+			.in('id', offMenuSeries);
+		if (extraError) logger.error('Libellés des séries illisibles :', extraError);
+		seriesLabels = [
+			...seriesLabels,
+			...(extra ?? []).map((x) => ({ value: x.id, label: x.title }))
+		];
+	}
+
+	// Libellés des questions notées avant l'outil 108 : elles restent affichées
+	// (et supprimables), mais on n'en ajoute plus.
+	let questionLabels: { value: string; label: string }[] = [];
+	const questionIds = [
+		...new Set(
+			activities.map((a) => a.question_template_id).filter((id): id is string => id !== null)
+		)
+	];
+	if (questionIds.length > 0) {
+		const { data: qs, error: qsError } = await locals.supabase
+			.from('question_templates')
+			.select('id, title, level')
+			.in('id', questionIds);
+		if (qsError) logger.error('Libellés des questions illisibles :', qsError);
+		questionLabels = (qs ?? []).map((q) => ({
+			value: q.id,
+			// Un modèle neuf n'a plus de thème ni de domaine (ADR 0035) : titre et niveau
+			label: `${q.title} (niv. ${q.level})`
+		}));
 	}
 
 	// Travaux à faire de la séance, et les dates qu'on pourra leur donner.
@@ -231,10 +286,13 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		sessionDates,
 		hasSchedule,
 		curriculumTree,
+		automatismesTree,
 		coveredPoints,
 		activities,
 		exerciseOptions,
-		questionOptions,
+		seriesOptions,
+		seriesLabels,
+		questionLabels,
 		evaluationOptions
 	};
 };
