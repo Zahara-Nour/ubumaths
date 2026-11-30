@@ -154,7 +154,9 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   `SelfAssessButtons.svelte` (« Pas réussi / Réussi », auto-évaluation commune aux cartes de cours,
   Flash-cards et révisions ; raccourcis 1 / 2 sur option), `TestSpecEditor.svelte`.
 - Éditeur : `src/lib/components/QuestionTemplateForm.svelte`, `SharedFieldsEditor.svelte`,
-  `exercises/VariationEditor.svelte`. Son mode « JSON brut » charge à la demande
+  `exercises/VariationEditor.svelte`. Au-dessus de l'énoncé, un lien vers le catalogue des blocs
+  (`/aide-ecriture/blocs`, nouvel onglet pour garder le modèle ouvert), affiché au prof seulement :
+  un vrai compte admin est refusé dans cet espace (`reservedAreasHandle`). Son mode « JSON brut » charge à la demande
   `src/lib/components/JsonEditor.svelte` (CodeMirror ; venu de l'ancien moteur de constructions,
   retiré le 2026-11-28). Ses sous-composants, à la racine de `src/lib/components/`
   (vérifié le 2026-10-13) : `questions/ClassificationNodePicker` (« Rangé dans » : branche →
@@ -843,7 +845,7 @@ Natures de réponse :
 | Grille à remplir (Yohaku)         | bloc ```yohaku (cases `[…]`)                                                                                                                    | `yohakuAnswerVerdict` (`ubumark/utils/yohaku-answer.ts`) : chaque ligne et chaque colonne de la grille de l'élève donne son total (`areEquivalent`), plusieurs remplissages justes ; attendu = JSON de l'opération, de la solution et des totaux ; raison : lignes et colonnes fausses nommées                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | <code le plus court>` (`flèches 8x5 2,1 6,4 4,1 \| → → …`) ; raison (sortie, case grise, arrivée manquée, instruction inconnue) en `feedback`; une case, jugée avant la garde de complexité ; labyrinthe à parcourir (bloc ```labyrinthe,`parcourir: oui`) : `labyrintheAnswerVerdict` (`ubumark/utils/labyrinthe-answer.ts`), chemin `2,1 2,2 …`de l'entrée à la dernière colonne par des cases voisines du bon chemin ; attendu =`6x4 2 \| 2,1 …`, graine posée dans le bloc par le générateur (`avecGraines`) ; `expectedAnswerLatex`= le bon chemin en texte (une réponse juste, comme pour le robot) ; « Sortie 3 : 73 → … » dit par`LabyrintheCorrige` et la série (`cheminDit`) ; raison (entrée, case sautée, intrus, sortie manquée) en `feedback` ; une case |
 | Motif à continuer                 | bloc ```motif (la dernière `etape:`)                                                                                                            | `motifAnswerVerdict` (`ubumark/utils/motif-answer.ts`) : les pièces posées sont la dernière étape à une translation près ; attendu = `jetons : 010/111/010`, ou `cubes : 1 2 3` (hauteurs des piles, comparées avec elles) ; raison : il manque N (des cubes : le total des hauteurs), N de trop, forme tournée ou retournée (faux), bon nombre mais pas la forme                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Programme Python                  | bloc ```python-a-ecrire (`fonction:`, `solution:`, `essais:`)                                                                                   | `pythonAnswerVerdict` (`questions/python/python-answer.ts`) : LIT le verdict rangé dans la valeur ; le programme a tourné AVANT la validation, dans le navigateur (`judgePythonCase`, worker Pyodide, un appel par essai contre la solution de l'auteur, arrêt au premier raté) ; sans verdict (temps écoulé) : faux, « Ton programme n'a pas été essayé. » ; jamais cru par le serveur (`gradeWithinBudget` : faux ; pas `gradeQuestion`, qui donne aussi le badge de la carte d'entraînement) ; trace de la tentative raccourcie sous 2 000 caractères (`pythonAnswerForTrace`) ; une case, jugée avant la garde de complexité                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Texte                             | `[_]` hors formule                                                                                                                              | casse et accents ignorés ; 1 lettre d'écart tolérée dès 5 lettres ; autres réponses justes : `alsoAccepted` (liste, `{{…}}` permis, entrée vide après tirage retirée ; correction = `expectedAnswer` ; tirée sur une source de hasard à part ; refusé hors case texte tapée (`isTypedTextCase` : ni bloc, ni choix, ni tableau) et en doublon, de l'attendu ou d'une autre entrée, au sens du juge (`normalizeForFuzzy`, `text-answer.ts`) ; Atelier : champ « Autres réponses justes », séparées par « ; », sous la réponse d'une case texte tapée, bandeau « Retirer » sur une case qui n'en est plus une)                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Texte                             | `[_]` hors formule                                                                                                                              | casse et accents ignorés ; 1 lettre d'écart tolérée dès 5 lettres ; autres réponses justes : `alsoAccepted` (liste, `{{…}}` permis, entrée vide après tirage retirée ; correction = `expectedAnswer` ; tirée sur une source de hasard à part ; refusé hors case texte tapée (`isTypedTextCase` : ni bloc, ni choix, ni tableau) et en doublon, de l'attendu ou d'une autre entrée, au sens du juge (`normalizeForFuzzy`, `text-answer.ts`) ; Atelier : champ « Autres réponses justes », séparées par « ; », sous la réponse d'une case texte tapée, bandeau « Retirer » sur une case qui n'en est plus une ; erreurs prévues (outil 103) : reconnues avec la même tolérance que la bonne réponse, refusées quand la correction les jugerait justes, sans « Jamais en QCM » dans l'Atelier)                                                                                                                                                                                                                                                                         |
 | Grandeur                          | `unit: { expected, required? }`                                                                                                                 | `validateQuantityAnswer` (conversion, unité imposée ; l'attendu est réécrit au tirage dans l'unité imposée, `expectedInRequiredUnit`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | Ensemble en intervalles           | `answerKind: 'intervalles'`                                                                                                                     | `interval-answer.ts` ; option `openableBounds` ; contrainte `intervalForm` (morceaux non réunis, fraction ou racine simplifiable : ½ ; [détail](mathast/convention-equivalence.md))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Équation de droite / cercle       | `answerKind: 'equation'`                                                                                                                        | `equation-answer.ts` (même ensemble de points) ; formes `reduite`, `cartesienne`, `centre-rayon`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -998,7 +1000,36 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    palette autre. Correction : [AB], [BC], [CD], [DA] du rectangle dont B est le plus près d'un bout tracé
    (sinon B le plus haut), et (`solutionTriangle`) le cercle de diamètre [AC], l'arc de centre A de rayon
    AB, la diagonale [BD] ; ni règle ni codage. Vue : la Règle posée propose aussi le Segment (tracer le
-   long de la règle). Vérification `symetrique par d` (outil segment,
+   long de la règle). **Losange à construire** (outil n° 106, CM2-094, 6-170, phase 0 validée le
+   2026-11-30, `docs/archive/wip/outil-triangle-losange/outil-triangle-losange-progress.md` § 2 ; `construction/losange.ts`) :
+   `LosangeCheck` (kind `losange`, `construction.by` : `diagonale` ou `angle`), papier uni, seul dans la
+   figure, palette exactement `losangeTools`. **Par la diagonale**, `losange A ; B ; C ; D : AB = 5 cm ;
+AC = 8 cm` : [AC] tracée à la longueur écrite, B et D absents ; Segment · Compas · Règle graduée.
+   Quadrilatère fermé A → X → C → Y, X et Y de part et d'autre de (AC) ; B et D se valent (symétrie) :
+   le message est celui de l'attribution dont l'erreur vient le plus tard. **Par un angle**, `losange A ;
+B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm près, sa longueur est le
+   côté ; Segment · Rapporteur · Compas · Règle graduée. Quadrilatère fermé A → D → C → B, D et C du même
+   côté de (AB) (diagonales tracées : l'ordre le plus près du losange). Le juge (`judgeLosange`) regarde
+   le RÉSULTAT : « construit » = `builtPredicate` du rectangle sans équerre ; par un angle, D l'est aussi
+   sur un côté d'angle construit parti de A, à une graduation d'une règle posée en A avant le côté
+   (`ruledGraduationOf`), et C se juge avec D construit. Messages, dans l'ordre : hors palette → faux sans
+   message ; rien autour de la droite donnée → « Trace les côtés du losange ABCD. » ; « Ta figure n'est
+   pas fermée. » ; « Trace un seul losange ABCD. » ; par la diagonale : B à l'œil (« Ton sommet B est
+   placé à l'œil : construis-le avec ton compas. »), [AB], [BC], D à l'œil, [CD], [DA] (« Ton côté [BC]
+   mesure 4,5 cm au lieu de 5 cm. », ou « … ne mesure pas exactement 5 cm. ») ; par un angle : D hors
+   d'un côté d'angle (« Ton sommet D est placé à l'œil : trace [AD] avec le rapporteur. ») ou sur lui sans graduation ni compas
+   (« Ton point D est placé à l'œil : arrête [AD] sur une graduation de la règle. »), angle DAB faux
+   (mauvaise graduation si 180 − a et un repère centré en A porte [AD)), [AD], C à l'œil, [BC], [DC] ; enfin trait de trop, trait qui dépasse
+   (admis : les diagonales dans leurs bouts et, par un angle, le côté d'angle prolongé au-delà de D sur
+   [AD)). Erreurs de l'auteur : point donné absent, sommet à construire déjà dans la figure, droite
+   donnée pas tracée, fenêtre absente, losange plus grand que la règle ou presque plat (hauteur sous
+   5 mm), B et D hors de la fenêtre (par la diagonale, les deux doivent tenir), C et D hors de la fenêtre
+   ou rapporteur qui ne tient pas des deux côtés (par un angle) ; parseur : côté pas plus long que la
+   moitié de la diagonale, autre côté que [AB], angle ailleurs qu'en A, mesure hors de 1° à 179°,
+   quadrillage, autre vérification, palette autre. Correction (`losangeSolution`, `losangeCorrection`) :
+   les côtés non tracés du losange le plus près d'un bout tracé (sinon le plus haut), les arcs du compas
+   (en A et en C, ou en B et en D), l'angle codé en A, les quatre côtés codés ; pas de règle.
+   Vérification `symetrique par d` (outil segment,
    `construction/symmetry.ts`, chantier `controles-figure`) : l'élève trace l'image de tout ce que la
    figure trace (segments, côtés des polygones visibles) sauf l'axe — ou des seuls traits entre les points
    listés (`symetrique A ; B ; C par d`) ; `par O` (un point) : symétrie centrale. Même fusion par droite
@@ -1686,8 +1717,13 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    bouton n'est jamais changée en QCM (`canBeChoice`) ; bouton réservé aux cases ordinaires de
    formule (ni opération, ni construction, ni bloc), sinon le tirage est en erreur.
 2. **`validationRules`** (précondition) : `divisor`, `multiple`, `range`, `equation_root`,
-   `equivalent`, `predicate` (`isPrime`, `isEven`…), `custom`. Une règle violée → faux, avec son
-   message français. `rulesSuffice` : les règles **décident seules**, `expectedAnswer` n'est plus
+   `equivalent`, `predicate` (`isPrime`, `isEven`…), `custom`, `ensemble`. Une règle violée → faux,
+   avec son message français. `ensemble` (outil 90, `ensemble-rule.ts`) : la réponse appartient à un
+   ensemble écrit en notation de classe, variables comprises (`]{{m}};{{M}}[ \setminus \{{{a}}\}`,
+   `]-1;0[ \cup ]2;3[`, `\{2;5\}`), lu par `readExpectedIntervals`, appartenance exacte
+   (`containsNode` : 1/3 ∉ ]0 ; 1/3[) ; message neutre « Cette valeur ne convient pas. » (jamais les
+   bornes) ou la `description` de l'auteur ; ensemble illisible, vide ou à variable inconnue → tirage
+   refusé (« Case n : règle ensemble, … »). `rulesSuffice` : les règles **décident seules**, `expectedAnswer` n'est plus
    qu'un exemple (« une réponse possible ») ; une case `rulesSuffice` sans règle est refusée
    (`rules-suffice.ts`).
 3. **Valeur** : équivalence (`areEquivalent`, avec les hypothèses `answerAssumptions` du modèle,
@@ -1878,8 +1914,14 @@ l'erreur prévue `1,4`). Sans forme exigée, une mauvaise forme n'est jamais une
 erreur prévue. Le générateur résout réponses et messages (variables,
 `{{solution}}`) sur une **source de hasard à part** (graine mélangée) : aucun tirage de l'instance
 ne bouge. Une erreur prévue qui ne se calcule pas sur un tirage (`1/(a-5)` pour `a = 5`) fait
-échouer ce tirage : le rejeu le voit, l'auteur pose une condition. Case autre qu'une écriture mathématique ordinaire (choix, geste, figure, case signe / marque / flèche
-d'un tableau, `rulesSuffice`, `orderIndependent`) : génération refusée, message situé. Case `valeur`
+échouer ce tirage : le rejeu le voit, l'auteur pose une condition. **Case texte tapée** (outil 103, 2026-11-30 ; `isTypedTextCase`) : erreurs prévues permises,
+résolues comme texte (variables, `{{if:…}}`, même source de hasard à part), reconnues avec la
+tolérance de la bonne réponse (`isFuzzyTextMatch`, `text-answer.ts` : casse, accents, une faute de
+frappe dès 5 lettres : « sphre » déclenche « sphère », « cine » ne déclenche pas « cône ») ; une erreur
+prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) fait
+échouer le tirage (« serait jugée juste »), une erreur prévue vide après tirage est retirée. Jamais posée en QCM. Autre case qu'une écriture
+mathématique ordinaire ou une case texte tapée (choix, geste, figure, case d'un bloc, case signe /
+marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`) : génération refusée, message situé. Case `valeur`
 d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`) : erreurs prévues
 résolues comme pour une case de calcul, un infini écrit en LaTeX par `infinityToken`. Le rejeu de
 `checkTemplate` répond chaque erreur prévue de chaque tirage et refuse le modèle si elle n'est pas
@@ -1893,8 +1935,8 @@ ligne « Types d'erreur » des erreurs d'une question ([evaluations.md](evaluati
 vide) ; la dernière erreur retirée remet `expectedErrors` à `undefined`. Ligne sans réponse ou
 sans message : signalée sur la ligne (Zod refuse l'enregistrement). Pas sur une case choix ni une
 figure de travail : une telle case qui garde des erreurs prévues (case devenue choix) le dit et offre
-« Retirer » (sinon la génération échoue) ; une case texte l'affiche mais la génération la refuse
-(message situé).
+« Retirer » (sinon la génération échoue) ; sous une case texte tapée (outil 103), l'éditeur
+s'affiche sans « Jamais en QCM » (`textCase`), avec un mot pour exemple (« sphère »).
 Garde : `AnswerEditor-erreurs-prevues.svelte.test.ts`.
 
 Case répondue en QCM (chantier `idees-format`, idée 4, `choice-from-errors.ts`) : quand le prof

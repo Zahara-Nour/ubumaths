@@ -1,0 +1,55 @@
+{
+	"id": "cb9886cf-2784-4d9e-97cb-b0d3b494d5cf",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites",
+		"point": "1SPE-239"
+	},
+	"title": "Écrire les premiers termes de Syracuse ou de Fibonacci en Python",
+	"description": "Écrire en Python la liste des premiers termes d'une suite de Syracuse ou de Fibonacci, ou un terme de type Fibonacci avec deux variables",
+	"grades": ["1_SPE"],
+	"level": 5,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La suite de Syracuse de départ $a$ est définie par $u_0 = a$ et :\n\n- $u_{n+1} = \\dfrac{u_n}{2}$ si $u_n$ est pair ;\n- $u_{n+1} = 3\\,u_n + 1$ si $u_n$ est impair.\n\nÉcris la fonction `syracuse(a, n)` qui renvoie la liste $[u_0, u_1, \\ldots, u_n]$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: syracuse\ndepart: |\n  def syracuse(a, n):\n      u = a\n      L = [u]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def syracuse(a, n):\n      u = a\n      L = [u]\n      for k in range(n):\n          if u % 2 == 0:\n              u = u // 2\n          else:\n              u = 3 * u + 1\n          L.append(u)\n      return L\nessais: syracuse(6, 0) ; syracuse(6, 8) ; syracuse(7, 5) ; syracuse(1, 3)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`u` est pair quand `u % 2 == 0` : on le divise par $2$ (`u // 2` garde un entier) ; sinon `u = 3 * u + 1`. La liste contient déjà $u_0$ : il reste `n` termes à ajouter, d'où `range(n)`."
+				]
+			},
+			"hint": "Un entier `u` est pair quand le reste `u % 2` vaut $0$."
+		},
+		{
+			"statement": "La suite de Fibonacci est définie par $u_0 = 1$, $u_1 = 1$ et $u_{n+2} = u_{n+1} + u_n$ : chaque terme est la somme des deux précédents.\n\nÉcris la fonction `fibonacci(n)` (avec $n \\geqslant 1$) qui renvoie la liste $[u_0, u_1, \\ldots, u_n]$. Utilise une boucle `for` et `append`.\n\n```python-a-ecrire\nfonction: fibonacci\ndepart: |\n  def fibonacci(n):\n      L = [1, 1]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def fibonacci(n):\n      L = [1, 1]\n      for k in range(n - 1):\n          L.append(L[len(L) - 1] + L[len(L) - 2])\n      return L\nessais: fibonacci(1) ; fibonacci(2) ; fibonacci(7)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les deux derniers éléments de `L` sont `L[len(L) - 1]` et `L[len(L) - 2]` (ou `L[-1]` et `L[-2]`) : on ajoute leur somme. La liste a déjà $u_0$ et $u_1$ ; pour finir à $u_n$, il reste $n - 1$ termes : `range(n - 1)`."
+				]
+			},
+			"hint": "La liste contient déjà deux termes : combien en faut-il en tout pour aller jusqu'à $u_n$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0 = {{a}}$, $u_1 = {{b}}$ et $u_{n+2} = u_{n+1} + u_n$ (comme la suite de Fibonacci).\n\nÉcris la fonction `terme(n)` qui renvoie $u_n$, sans liste : deux variables `x` et `y` gardent deux termes consécutifs. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: terme\ndepart: |\n  def terme(n):\n      x = {{a}}\n      y = {{b}}\n      for k in range(...):\n          ...\n      return x\nsolution: |\n  def terme(n):\n      x = {{a}}\n      y = {{b}}\n      for k in range(n):\n          x, y = y, x + y\n      return x\nessais: terme(0) ; terme(1) ; terme(2) ; terme(8)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, `x` vaut $u_0$ et `y` vaut $u_1$. À chaque tour, le couple $(u_k, u_{k+1})$ devient $(u_{k+1}, u_{k+2})$ : `x, y = y, x + y`. Après `n` tours, `x` vaut $u_n$.",
+					"Écrire `x = y` puis `y = x + y` perdrait l'ancienne valeur de `x` ; sinon, il faut une variable de plus : `t = x`, `x = y`, `y = t + y`."
+				]
+			},
+			"hint": "Mets à jour `x` et `y` en même temps : `x, y = …, …`."
+		}
+	]
+}

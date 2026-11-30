@@ -8,7 +8,7 @@
  * @module utils/answer-validator
  */
 
-import { normalizeForFuzzy } from './text-answer.ts';
+import { isFuzzyTextMatch } from './text-answer.ts';
 import { isCombinatorialNotationLatex } from '#lib/questions/combinatorial-notation.ts';
 import type {
 	QuestionInstance,
@@ -397,7 +397,7 @@ function evaluateValidationRules(
 			// Message de l'auteur : seulement si la règle a VRAIMENT jugé un nombre
 			// (une saisie illisible rend la règle inévaluable, pas « fausse »)
 			if (
-				rule.type === 'custom' &&
+				(rule.type === 'custom' || rule.type === 'ensemble') &&
 				rule.description &&
 				result.reason === rule.description &&
 				Number.isFinite(ctx.numericAnswer)
@@ -412,65 +412,11 @@ function evaluateValidationRules(
 	return undefined;
 }
 
-// ============================================================================
-// FUZZY TEXT MATCHING
-// ============================================================================
-
-/**
- * Compute Levenshtein distance between two strings
- */
-function levenshteinDistance(a: string, b: string): number {
-	const m = a.length;
-	const n = b.length;
-	const dp: number[][] = Array.from({ length: m + 1 }, () => Array<number>(n + 1).fill(0));
-
-	for (let i = 0; i <= m; i++) dp[i][0] = i;
-	for (let j = 0; j <= n; j++) dp[0][j] = j;
-
-	for (let i = 1; i <= m; i++) {
-		for (let j = 1; j <= n; j++) {
-			if (a[i - 1] === b[j - 1]) {
-				dp[i][j] = dp[i - 1][j - 1];
-			} else {
-				dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
-			}
-		}
-	}
-
-	return dp[m][n];
-}
-
-/**
- * Nombre minimal de lettres du mot attendu pour tolérer une faute de frappe.
- * En dessous, une faute change le mot (« A » / « B », « pair » / « paire »).
- */
-const FUZZY_MIN_LETTERS = 5;
-
 /** Nombre seul dont le séparateur décimal n'a pas de chiffre après (`58,`) ou avant (`,5`) */
 const MALFORMED_BARE_NUMBER = /^[+-]?(?:\d+(?: \d+)*[.,]|[.,]\d+)$/;
 
-/**
- * Fuzzy text matching: case insensitive, accents ignored ; Levenshtein distance
- * <= 1 only when the expected word has at least FUZZY_MIN_LETTERS letters.
- */
-function isFuzzyTextMatch(userAnswer: string, expected: string): boolean {
-	const normalizedUser = normalizeForFuzzy(userAnswer);
-	const normalizedExpected = normalizeForFuzzy(expected);
-
-	// Empty answers must match exactly (prevent "" fuzzy-matching "a")
-	if (!normalizedUser || !normalizedExpected) {
-		return normalizedUser === normalizedExpected;
-	}
-
-	if (normalizedUser === normalizedExpected) return true;
-	// Mot court : égalité exigée (casse et accents mis à part)
-	const letterCount = normalizedExpected.match(/\p{L}/gu)?.length ?? 0;
-	if (letterCount < FUZZY_MIN_LETTERS) return false;
-	return levenshteinDistance(normalizedUser, normalizedExpected) <= 1;
-}
-
 /** Case texte : l'attendu ou l'une des autres réponses justes (`alsoAccepted`, outil 101) */
-function isTextBlankMatch(userAnswer: string, blank: InstanceBlank): boolean {
+export function isTextBlankMatch(userAnswer: string, blank: InstanceBlank): boolean {
 	return [blank.expectedAnswer, ...(blank.alsoAccepted ?? [])].some((expected) =>
 		isFuzzyTextMatch(userAnswer, expected)
 	);

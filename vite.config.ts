@@ -254,6 +254,9 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 						// navigateur s'active par `browser.enabled` seul.
 						browser: {
 							enabled: true,
+							// Toujours sans fenêtre : le Mac mini n'a pas d'écran, Chromium à fenêtre
+							// s'y arrête au lancement (« Browser connection was closed », 2026-11-30)
+							headless: true,
 							provider: browserProvider,
 							instances: [{ browser: 'chromium' }]
 						},

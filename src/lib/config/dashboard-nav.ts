@@ -152,6 +152,9 @@ export function getNavLinks(
 			{ href: '/dashboard/teacher/programme', label: 'Programme', icon: ListTodo },
 			{ href: '/dashboard/teacher/avancement', label: 'Avancement', icon: Gauge },
 			{ href: '/dashboard/teacher/contenu', label: 'Mes contenus', icon: Layers },
+			// Aide pour écrire les modèles (blocs, outils de la figure à compléter) : prof seul,
+			// comme la garde de l'espace (`reservedAreasHandle`) ; demandé par David le 2026-11-30
+			{ href: '/aide-ecriture', label: 'Aide à l’écriture', icon: LibraryBig },
 			{ href: '/dashboard/teacher/recherche', label: 'Recherche', icon: Search },
 			{
 				href: '/dashboard/teacher/evaluation-tasks',

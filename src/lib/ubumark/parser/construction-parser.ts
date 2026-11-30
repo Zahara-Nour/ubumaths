@@ -61,6 +61,7 @@ import {
 	isRuledPolygonCheck,
 	isSquaresLength,
 	DIAGONAL_RECTANGLE_TOOLS,
+	losangeTools,
 	RULED_POLYGON_TOOLS,
 	compositeBuiltNames,
 	compositeFamilyOf,
@@ -78,6 +79,7 @@ import {
 	type ConstructionTool,
 	readLengthText,
 	type DiagonalRectangleCheck,
+	type LosangeCheck,
 	type RegionCheck,
 	type PaveCheck,
 	type CircleCheck,
@@ -164,7 +166,8 @@ type NamedKind =
 	| 'codes'
 	| 'demidroite_par'
 	| 'point_sur'
-	| 'pave';
+	| 'pave'
+	| 'losange';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -775,6 +778,80 @@ function readDiagonalRectangle(
 	return { kind: 'rectangle', points: [a, b, c, d], side, diagonal, line };
 }
 
+const LOSANGE_DIAGONAL_EXAMPLE = 'losange A ; B ; C ; D : AB = 5 cm ; AC = 8 cm';
+const LOSANGE_ANGLE_EXAMPLE = 'losange A ; B ; C ; D : DAB = 60';
+
+/**
+ * Losange à construire (outil n° 106, phase 0 du 2026-11-30) : quatre sommets, puis
+ * le côté [AB] et la diagonale [AC] (dans n'importe quel ordre, `BA` et `CA` admis),
+ * au mm près, le côté plus long que la moitié de la diagonale ; ou l'angle DAB
+ * (`BAD` admis), en degrés entiers de 1 à 179
+ */
+function readLosange(text: string, line: number): LosangeCheck {
+	const colon = text.indexOf(':');
+	const points = splitPoints(colon === -1 ? text : text.slice(0, colon));
+	const usage = `« ${LOSANGE_DIAGONAL_EXAMPLE} » ou « ${LOSANGE_ANGLE_EXAMPLE} »`;
+	if (points.length !== 4 || !points.every((name) => POINT_NAME_REGEX.test(name))) {
+		throw new LineError(`losange attend quatre sommets : ${usage}`);
+	}
+	if (new Set(points).size !== 4) throw new LineError('losange attend quatre sommets différents');
+	const [a, b, c, d] = points;
+	const name = `losange ${a}${b}${c}${d}`;
+	const given = colon === -1 ? '' : text.slice(colon + 1).trim();
+	const at = (named: string) => `« losange ${a} ; ${b} ; ${c} ; ${d} : ${named} »`;
+	const named = `${at(`${a}${b} = 5 cm ; ${a}${c} = 8 cm`)} ou ${at(`${d}${a}${b} = 60`)}`;
+	if (given === '') {
+		throw new LineError(`${name} : donner le côté et la diagonale, ou l’angle en ${a} : ${named}`);
+	}
+	const parts = given.split(';').map((part) => part.trim());
+	// Un angle : trois lettres, le sommet A au milieu
+	const angle =
+		parts.length === 1 ? /^([A-Z])([A-Z])([A-Z])\s*=\s*(\d+)\s*°?$/.exec(parts[0]) : null;
+	if (angle) {
+		const ends = [angle[1], angle[3]].sort().join('');
+		if (angle[2] !== a || ends !== [b, d].sort().join('')) {
+			throw new LineError(`${name} : l’angle donné est celui en ${a}, ${at(`${d}${a}${b} = 60`)}`);
+		}
+		const measure = Number(angle[4]);
+		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
+			throw new LineError(`${name} : mesure en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`);
+		}
+		return { kind: 'losange', points: [a, b, c, d], construction: { by: 'angle', measure }, line };
+	}
+	const read = parts.map((part) => /^([A-Z])([A-Z])\s*=\s*(.+)$/.exec(part));
+	const is = (match: RegExpExecArray | null, p: string, q: string) =>
+		match !== null && [match[1], match[2]].sort().join('') === [p, q].sort().join('');
+	const diagonalAt = read.findIndex((match) => is(match, a, c));
+	if (read.length !== 2 || diagonalAt === -1 || !is(read[1 - diagonalAt], a, b)) {
+		throw new LineError(
+			`${name} : donner le côté [${a}${b}] et la diagonale [${a}${c}], ou l’angle en ${a} : ${named}`
+		);
+	}
+	const lengthOf = (match: RegExpExecArray | null) => {
+		const length = match ? readLengthText(match[3].trim()) : null;
+		if (!length) throw new LineError(`${name} : longueur en cm ou en mm, ${named}`);
+		if (!Number.isInteger(length.length) || length.length <= 0) {
+			throw new LineError(
+				`${name} : une longueur à la règle graduée se donne au millimètre près (3 cm, 3 cm 5 mm ou 35 mm)`
+			);
+		}
+		return length;
+	};
+	const side = lengthOf(read[1 - diagonalAt]);
+	const diagonal = lengthOf(read[diagonalAt]);
+	if (2 * side.length <= diagonal.length) {
+		throw new LineError(
+			`${name} : le côté [${a}${b}] doit être plus long que la moitié de la diagonale [${a}${c}] (sinon les arcs ne se coupent pas)`
+		);
+	}
+	return {
+		kind: 'losange',
+		points: [a, b, c, d],
+		construction: { by: 'diagonale', side, diagonal },
+		line
+	};
+}
+
 /** Les mots de `verifier:` (le segment à mesurer s'écrit `mesure AB`) */
 const AUTHOR_CHECK_WORDS = [
 	...CONSTRUCTION_CHECK_KINDS.filter(
@@ -1211,6 +1288,7 @@ function readCheck(value: string, line: number): ConstructionCheck {
 	if (word === 'mesure_segment') {
 		throw new LineError(`pour mesurer un segment, écrire « ${SEGMENT_MEASURE_EXAMPLE} »`);
 	}
+	if (word === 'losange') return readLosange(rest.join(' '), line);
 	if (word === 'carre' || word === 'rectangle') {
 		const ruled = readRuledPolygon(word, rest.join(' '), line);
 		if (ruled) return ruled;
@@ -1344,6 +1422,33 @@ function diagonalRectangleError(
 }
 
 /**
+ * Losange à construire (outil n° 106) : seul dans la figure, papier uni, palette
+ * exactement celle de sa construction (`losangeTools`, Q5 de la phase 0)
+ */
+function losangeError(check: LosangeCheck, spec: ConstructionSpec, grid: boolean): string | null {
+	const name = `losange ${check.points.join('')}`;
+	if (spec.checks.length > 1) {
+		return `${name} : un losange à construire ne se mêle pas à d’autres vérifications`;
+	}
+	if (grid) {
+		return `${name} : le losange se construit sur papier uni ; retirer « grille: » (ou écrire « grille: non »)`;
+	}
+	const tools = losangeTools(check);
+	const palette = tools.join(', ');
+	const other = spec.tools.find((t) => !tools.includes(t));
+	if (other) return `${name} : outil ${other} hors de la palette (${palette})`;
+	const labels: Record<string, string> = {
+		segment: 'le segment',
+		rapporteur: 'le rapporteur',
+		compas: 'le compas',
+		regle: 'la règle graduée'
+	};
+	const missing = tools.find((t) => !spec.tools.includes(t));
+	if (missing) return `${name} : il faut ${labels[missing]} (outils: ${palette})`;
+	return null;
+}
+
+/**
  * Une vérification qui ne va pas avec les autres : son outil n'est pas celui
  * de la figure, ou c'est un second carré / rectangle (le juge compte les
  * segments en trop sur UN polygone).
@@ -1472,6 +1577,8 @@ function coherenceError(
 	if (isRuledPolygonCheck(check)) return ruledPolygonError(check, spec, grid);
 	// … et au rectangle sans équerre (chantier `rectangle-sans-equerre`)
 	if (isDiagonalRectangleCheck(check)) return diagonalRectangleError(check, spec, grid);
+	// … et au losange à construire (outil n° 106)
+	if (check.kind === 'losange') return losangeError(check, spec, grid);
 	// Outil n° 83 : reports bout à bout, ses propres règles (palette, papier uni)
 	if (check.kind === 'segment_somme') return segmentSumError(check, spec, grid);
 	// … et à mesurer un segment (n° 26)
@@ -1972,15 +2079,17 @@ export function readConstructionHeader(
 					? RULED_POLYGON_TOOLS
 					: isDiagonalRectangleCheck(first)
 						? DIAGONAL_RECTANGLE_TOOLS
-						: first.kind === 'triangle'
-							? triangleMeasureTools(first, triangleMeasuresOf(spec)?.measures ?? [], grid)
-							: first.kind === 'colorier'
-								? regionTools(first)
-								: centered
-									? centeredCircleTools(centered)
-									: kind === 'droite' && grid
-										? LINE_GRID_TOOLS
-										: PLAIN_PAPER_TOOLS[kind];
+						: first.kind === 'losange'
+							? losangeTools(first)
+							: first.kind === 'triangle'
+								? triangleMeasureTools(first, triangleMeasuresOf(spec)?.measures ?? [], grid)
+								: first.kind === 'colorier'
+									? regionTools(first)
+									: centered
+										? centeredCircleTools(centered)
+										: kind === 'droite' && grid
+											? LINE_GRID_TOOLS
+											: PLAIN_PAPER_TOOLS[kind];
 		spec.tools = plainPaper ? [...plainPaper] : [CHECK_TOOL[kind]];
 	}
 	const coherent: ConstructionCheck[] = [];

@@ -524,6 +524,10 @@ Règles d'écriture qui évitent un défaut :
   solutions dans ℂ : case `answerKind: "intervalles"` avec un ensemble fini (`\{1+i;1-i\}`).
 - Plusieurs bonnes réponses (contre-exemple à « pour tout réel x, x² > x ») : case
   `rulesSuffice: true` + règle (`{ "type": "custom", "expression": "answer^2 <= answer" }`).
+  Réponse juste dans un ensemble (« donne un k tel que f(x) = k ait exactement 2 solutions ») :
+  `{ "type": "ensemble", "ensemble": "]-1;0[ \\cup ]2;3[" }`, variables en `{{m}}`, valeurs exclues
+  par `\\setminus \\{…\\}` ; `description` = message de l'élève (sinon « Cette valeur ne convient
+  pas. », jamais les bornes). Une réponse en racine reste refusée (forme) en `rulesSuffice`.
   `isPrime(expr)` y vaut 1 si expr est un entier premier, 0 sinon (non entier, < 2) : contre-exemple
   à « n² + n + 41 est toujours premier » → `"isPrime(answer^2+answer+41) == 0"` ; seul,
   `"isPrime(answer)"` (non nul = vrai). Au-delà de 10^12, règle non évaluable (réponse fausse,
