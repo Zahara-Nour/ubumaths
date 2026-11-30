@@ -16,7 +16,7 @@ _Mis à jour le 2026-12-01, après #3500 — lot clos, journal archivé._
 
 Lot pris le 2026-11-30 (`docs/wip/outils-lots.md`). Outil 27 d'`outils-manquants.md` : aujourd'hui
 seul ` ```courbe ` peut aller dans un élément d'un bloc ` ```associer ` (lot 2 du chantier
-[`associer`](../archive/wip/associer-progress.md), décisions du 2026-11-14 : courbes à gauche
+[`associer`](associer-progress.md), décisions du 2026-11-14 : courbes à gauche
 seulement, au plus 6 éléments dès qu'un élément a un bloc, éléments numérotés dans une série).
 
 Ce que le code fait déjà (vérifié) :
