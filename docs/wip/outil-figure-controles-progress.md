@@ -8,13 +8,13 @@ status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 1b revu, PR en cours._
+_Mis à jour le 2026-11-30, après #3479._
 
-- **État** : 1a livré (#3472). 1b codé, revu (Opus : bloquant et important corrigés, § 3), PR ouverte sur `feat/outil-figure-controles`.
-- **Prochaine action** : suivre la CI de la PR 1b, `pnpm pr:merger <n>`. Puis 1c (triangle avec un angle non adjacent, § 1c), puis la phase 0 de l'outil 71.
-- **En attente de David** : rien.
-- **Pièges en cours** : même module que `figure-rendu` : `merge origin/main` avant chaque PR (ligne « Vérifié le… » de `docs/systeme/ubumark.md` : prendre celle de `main`, y remettre ses mentions). Machine chargée : des tests à 5 s sur un `import` dynamique échouent en lot et passent seuls.
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles` (retiré par `pr:merger`).
+- **État** : 1a livré (#3472), 1b livré (#3479 : `translation de A vers B`, quadrillage, segment ; § 3). Phase 0 de 1c déjà validée (§ 1, décisions de David).
+- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-figure-controles-1c ../ubumaths-wt-outil-figure-controles origin/main`), puis 1c : `triangle ABC : AB = 6 ; CAB = 40 ; ACB = 75` (angle non adjacent, l'élève calcule l'angle en B), message « 75°, c'est l'angle en C : calcule d'abord l'angle en B. », tests rouges d'abord. Puis la phase 0 de l'outil 71.
+- **En attente de David** : deux cas laissés de 1b, à trancher s'il le veut (§ 3) : image de la flèche tracée en plus (« pas à sa place » aujourd'hui) ; texte « Il manque une partie de l'image. » choisi sans lui.
+- **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de `docs/systeme/ubumark.md` est en conflit à CHAQUE fusion : prendre celle de `main`, y remettre ses mentions, et vérifier l'absence de marqueurs (le pre-commit les reformate en `> > > >` et les laisse passer). Lancer aussi `src/lib/ubumark/__tests__` (liste des vérifications connues figée dans un test). Machine chargée : tests à 5 s en lot, verts seuls.
+- **Worktree / branche** : à recréer, `../ubumaths-wt-outil-figure-controles`.
 
 ---
 
