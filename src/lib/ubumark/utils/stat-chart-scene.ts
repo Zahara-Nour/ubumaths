@@ -962,17 +962,20 @@ function shownValue(
 
 /**
  * Parts exactes des catégories, part ÷ total, irréductibles (outil 44) :
- * 2 sur 10 → 1/5 ; 35 % → 7/20. Les valeurs de l'auteur sont des entiers ou
- * des pourcentages décimaux courts, que `fromNumber` retrouve exactement.
+ * 2 sur 10 → 1/5 ; 35 % → 7/20. Chaque valeur est relue telle que l'auteur
+ * l'a écrite (`String(12.3456789)` redonne ses chiffres), sans passer par une
+ * approximation. Une valeur illisible (écriture 1e-7) → null : la légende
+ * retombe sur les pourcentages plutôt que de casser le bloc (revue).
  */
-function exactShares(values: readonly number[]): Fraction[] {
-	const exact = values.map((v) => {
-		const f = Fraction.fromNumber(v);
-		// Le parseur borne les valeurs : une valeur sans fraction est un bug
-		if (f === null) throw new Error(`Diagramme circulaire : valeur ${v} sans fraction exacte`);
-		return f;
-	});
+function exactShares(values: readonly number[]): Fraction[] | null {
+	const exact: Fraction[] = [];
+	for (const v of values) {
+		const f = Fraction.parse(String(v));
+		if (f === null) return null;
+		exact.push(f);
+	}
 	const total = exact.reduce((sum, f) => sum.add(f), Fraction.ZERO);
+	if (total.num === 0n) return null;
 	const inverse = new Fraction(total.den, total.num);
 	return exact.map((f) => f.mul(inverse));
 }
@@ -1151,7 +1154,9 @@ function buildPieScene(spec: StatChartSpec, locale: ContentLocale): PieScene {
 
 		// Q24 : la description dit ce que la légende affiche, jamais une valeur cachée
 		const share = shares?.[i] ?? null;
-		const shown = shownValue(spec.labels, value, percent, angle, share?.toString() ?? '');
+		// Fractions introuvables (`exactShares` null) : les pourcentages
+		const labels = spec.labels === 'fractions' && shares === null ? 'pourcentages' : spec.labels;
+		const shown = shownValue(labels, value, percent, angle, share?.toString() ?? '');
 		legend.push({
 			label: shownLabel(d.label, locale),
 			text:

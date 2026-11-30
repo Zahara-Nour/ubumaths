@@ -67,6 +67,15 @@ describe('étiquettes: fractions — légende', () => {
 		expect(legend.map((item) => item.text)).toEqual(['A — 1/8', 'B — 7/8']);
 	});
 
+	// Revue : fromNumber abandonnait au-delà de 4 décimales et le bloc cassait
+	it('pourcentages à 7 décimales : fractions exactes, sans erreur', () => {
+		const legend = pie('étiquettes: fractions\nA = 12,3456789 %\nB = 87,6543211 %').legend;
+		expect(legend.map((item) => item.text)).toEqual([
+			'A — 123456789/1000000000',
+			'B — 876543211/1000000000'
+		]);
+	});
+
 	it('une part nulle : 0, sans fraction en étage ; un seul secteur : 1', () => {
 		const legend = pie('étiquettes: fractions\nA = 0\nB = 4').legend;
 		expect(legend.map((item) => item.text)).toEqual(['A — 0', 'B — 1']);

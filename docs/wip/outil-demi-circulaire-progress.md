@@ -59,3 +59,6 @@ pas son comportement : proposé ici.
   le PDF compilé) ; exemple « Cocktail » au catalogue. Tests : `etiquettes-fractions.test.ts` (10
   rouges avant), un test navigateur. Vu à l'écran (WebKit iPhone, `/aide-ecriture/blocs/statistiques`)
   et PDF compilé par typst.ts dans Chromium (inline `frac` trop petit → `display`).
+- Revue `code-reviewer` (Sonnet) : un mineur. `fromNumber` abandonnait au-delà de 4 décimales
+  (`12,3456789 %` cassait le bloc). Corrigé : relecture exacte `Fraction.parse(String(v))`, repli sur
+  les pourcentages si illisible ; test ajouté.
