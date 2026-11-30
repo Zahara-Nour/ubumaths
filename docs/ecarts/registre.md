@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V154 · L143 · M60 · C44 · D46 · T38 · E93
+Derniers numéros : V155 · L143 · M60 · C44 · D46 · T38 · E93
 
 ## Écarts
 
@@ -385,3 +385,4 @@ Derniers numéros : V154 · L143 · M60 · C44 · D46 · T38 · E93
 - V153 · bug visible · mathAST · « .limite 1/x en 0 avec x > 0 » (ou « dans ]0;+∞[ ») est refusée par « Je n'ai pas su lire le point « 0 avec x > 0 » » : .limite ne lit ni avec ni dans, et le message ne le dit pas (registre et Atelier ; relevé à la phase 0 de .limite, registre-reference, Q-L3 ; faire lire avec à .limite est une décision à part) · preuve : à la main · à faire
 - V154 · bug visible · mathAST · « .réciproque x^2 avec x > 0 » est refusée par « Le résultat dépend de a, c et v » et « .réciproque x^2 dans [0;+∞[ » par « Je n'ai pas su lire » : .réciproque lit sur et pour, ni avec ni dans, et le message ne le dit pas (registre et Atelier ; relevé à la phase 0 de .réciproque, registre-reference, Q-R4 ; faire lire avec à .réciproque est une décision à part) · preuve : à la main · à faire
 - E93 · vérification à l'écran · blocs (solide) · sur l'exemple « Un cylindre coupé parallèlement à son axe » de /aide-ecriture/blocs/solide, la cote « 1 cm » (distance à l'axe) touche un trait du dessin depuis le correctif de V110 (#3270, bf2578be5a, cote posée « haut-gauche » au centre de la base) ; trouvé par blocs-divers.spec.ts « #2046 — les 4 exemples de section … cote hors des traits », rouge sur les cinq navigateurs depuis la nuit du 2026-11-28, rejoué seul le 2026-11-30 (ordi-chrome, android) · preuve : à la main · à faire
+- V155 · bug visible · mathAST · au registre, « .def f(x) = x^2 », « .def g(x) = f(2x)+f(x) » puis « .dériver g » répond « 2f'(2x)+f'(x) » au lieu de 10x (l'Atelier répond 10x) : .def range la dérivée de g sans connaître f, et .dériver la restitue sans la déplier ; de même g(x) = f(x^2) (relevé à la revue de .dériver f nommée, registre-reference, #3456 ; à corriger avec la PR de f(x) = … au registre, David, 2026-11-30) · preuve : à la main · à faire
