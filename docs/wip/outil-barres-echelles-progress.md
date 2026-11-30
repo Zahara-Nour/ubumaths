@@ -37,7 +37,7 @@ gagne d'accès, contenu de deux modèles déjà publiés seulement.
   ça, `migration-contenu.ts` refusait tout le lot.
 - Rendu vérifié en local (Playwright, `/dev/modeles?point=…`, compte admin fictif) : boutons de grande échelle,
   axe gradué jusqu'à 500 (échelle 50) et 1 000 (échelle 100), 0 erreur de console.
-- Revue : contenu → aucune ; migration → `security-auditor`.
+- Revue : contenu → aucune ; migration → `security-auditor` : aucun finding (une ligne par migration, colonnes de contenu seules, garde tout ou rien, rollback en commentaire).
 
 ## Revue (2026-11-30)
 
