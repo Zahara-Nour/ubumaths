@@ -9,18 +9,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 2 (suites) écrit et vérifié, PR à ouvrir._
+_Mis à jour le 2026-11-30, après #3446._
 
-- **État** : lot 1 (listes) en prod. Lot 2 (suites, 5 modèles, § 3 quater) écrit, vérifié en vrai Python,
-  en simulation et dans l'aperçu local ; PR des fichiers à ouvrir puis merger.
-- **Prochaine action** : après le merge, David lance `create-questions --dir <worktree>/scripts/questions/1spe-programmes-2 --publier`
-  (brouillons en prod) ; puis migration de rangement (gabarit § 3 ter), relecture, publication. Ensuite lot 3 (analyse).
-- **En attente de David** : la création des brouillons en prod (`!`), après le merge.
+- **État** : lot 1 (listes) en prod. Lot 2 (suites, 5 modèles, § 3 quater) mergé (#3446), pas encore en base.
+- **Prochaine action** : nouveau worktree de rangement `ubumaths-wt-questions-1spe-programmes-suites-rangement`
+  (branche depuis `origin/main`) ; David y lance `create-questions --dir <ce worktree>/scripts/questions/1spe-programmes-2
+--publier` (brouillons en prod, ids écrits dans les fichiers) ; puis migration de rangement (gabarit § 3 ter),
+  relecture, publication. Ensuite lot 3 (analyse).
+- **En attente de David** : effacer ou non les 2 fichiers d'essai non suivis du worktree
+  `ubumaths-wt-questions-1spe-programmes-suites` (`e2e/verifs/lot-1spe-programmes.spec.ts`, `lot-1spe-cas.json`) ;
+  le worktree et sa branche mergée restent là jusqu'à sa réponse.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. La case compare
   SANS tolérance ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre du moteur ;
   `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-suites` / `feat/questions-1spe-programmes-suites`.
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-suites` (branche mergée, à retirer après les fichiers d'essai).
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -123,7 +126,7 @@ simulation (6/6), publié par David ; vérifié : les 6 `published`.
 
 ## 3 quater. Lot 2 : suites (2026-11-30)
 
-Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-2.py` → `scripts/questions/1spe-programmes-2/`
+Mergé (#3446). Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-2.py` → `scripts/questions/1spe-programmes-2/`
 (5 modèles, 3 variations chacun, `rangement` posé, gabarit du lot 1). Nœuds relevés en prod (MCP) ; niveau = un
 au-dessus du modèle « lire » du même point. `exiger: boucle` partout (consigne « boucle `for` » ou « `while` »).
 
