@@ -22,10 +22,7 @@ import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { readNodePaths } from '../helpers/database/classification-paths';
-import {
-	AUTOMATISMES_LYCEE_CALCUL,
-	undoLaterMigrations
-} from '../helpers/database/later-migrations';
+import { undoLaterMigrations } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -46,7 +43,8 @@ interface Etat {
 // CONSTANTES
 // ============================================================================
 
-const MIGRATION = AUTOMATISMES_LYCEE_CALCUL;
+const MIGRATION =
+	'supabase/migrations/20261130101520_automatismes_lycee_calcul_points_et_renvois.sql';
 const NEUFS = ['1SPE-438', '2-501', '2-502', '2-503'];
 const RENVOYES = ['2-260', '2-262', '2-264', '2-266', '2-270', '2-272', '2-425', '3-013'];
 const RUBRIQUE = 'Automatismes > Calcul numérique et algébrique';
