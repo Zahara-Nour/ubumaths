@@ -8,14 +8,14 @@ status: en cours, retouche des modèles CM1-135 et CM2-121
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, retouche des modèles en cours (PR à ouvrir)._
+_Mis à jour le 2026-11-30, après #3478._
 
-- **État** : retouche CM1-135 / CM2-121 écrite (2 variations ajoutées à la fin de chacun + descriptions), 2
-  migrations de contenu générées, jouées en local, rendu vu dans `/dev/modeles`. · **Prochaine action** : PR, CI,
-  merge, `db:migrate` depuis le dépôt principal (`migration list --linked` avant), vérification en prod. · **En
-  attente de David** : rien (phase 0 et question d'accès tranchées) · **Pièges en cours** : la base locale porte
-  ces deux migrations dans l'état d'AVANT la retouche des descriptions (mêmes horodatages) · **Worktree /
-  branche** : `ubumaths-wt-outil-barres-echelles-modeles` · `feat/barres-echelles-modeles`.
+- **État** : retouche CM1-135 / CM2-121 mergée (#3478), migrations jouées en prod (5 variations chacun, contenu =
+  fichiers). ⚠️ Le code de l'outil 36 (#3469) n'est PAS en prod (`production` = 0.120.0) : les V4 et V5 y sont
+  infaisables (boutons 1 · 2 · 5 · 10, axe à 100). · **Prochaine action** : selon David, `deploy:prod` (livre
+  #3469) ou migration de retour (rollback en commentaire des deux migrations). · **En attente de David** : ce
+  choix. · **Pièges en cours** : vérifier `git merge-base --is-ancestor <merge de l'outil> origin/production` AVANT
+  le `db:migrate` d'une retouche qui dépend d'un outil neuf. · **Worktree / branche** : retirés.
 
 ## Retouche des modèles CM1-135 et CM2-121 (2026-11-30)
 
