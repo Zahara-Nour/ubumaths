@@ -6,19 +6,15 @@ Relevé d'origine : [idees-6e-problemes-releve.md](../archive/wip/idees-6e-probl
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR 1 (construire) codée, pas encore de PR._
+_Mis à jour le 2026-11-30, PR 1 (construire) prête, PR en cours d'ouverture._
 
-- **État** : PR 1 « construire » codée et commitée sur la branche : bloc ```echiquier (parseur,
-  juge, masquage, écran, corrigé, PDF, série, catalogue, doc système) ; tests verts (parseur,
-  juge, Typst, générateur, écran, série, éditeur riche) ; `check:incremental` 0 erreur ;
-  `test:verifs e2e/verifs/bloc-echiquier.spec.ts` vert sur ordi-chrome (captures vues : propre)
-- **Prochaine action** : relancer SEULS les 6 fichiers rouges de la suite large (11 échecs, délais
-  dépassés pendant que `test:verifs` tournait : `answer-complexity-corpus`, `student-answer-safety.render`,
-  `check-template-dots`, `negative-warnings`, `collection-construire`, `solide-sections-tourner`) et
-  vérifier qu'ils sont verts aussi sur `origin/main` s'ils restent rouges ; rejouer `bloc-echiquier` sur `iphone` et `android` (largeur) ; `types:cliquet` ;
-  `code-reviewer` (Sonnet) ; push + PR ; `pnpm pr:merger`. Puis PR 2 « griser ».
+- **État** : PR 1 « construire » (bloc ```echiquier) revue (`code-reviewer` Sonnet : « + Ligne »
+  sans effet sur un tableau neuf → corrigé + test ; choix bornés dans l'énoncé masqué → corrigé) ;
+  boutons d'ajout sous le tableau (coupés à droite sur téléphone) ; `check:incremental` 0,
+  `types:cliquet` tenu, `bloc-echiquier` vert ordi / iPhone / Android, captures vues
+- **Prochaine action** : suivre la PR jusqu'au merge (`pnpm pr:merger`), puis PR 2 « griser »
 - **En attente de David** : rien · **Pièges en cours** : `VERIFS_PORT=5188` (5176 peut être pris) ;
-  `.env` et `.env.local` copiés dans le worktree le 2026-11-30 (absents avant)
+  suite large en parallèle de `test:verifs` = délais dépassés (6 fichiers rouges, verts seuls)
 - **Worktree / branche** : `../ubumaths-wt-outil-echiquier`, `feat/outil-echiquier`
 
 ## Décisions de David (2026-11-30, « je te suis » sur mes recommandations)
@@ -83,3 +79,11 @@ tableau à cases `$?$`.
 - **Q4** PDF (série imprimée) : tableau vide de 3 × 3 cases avec la liste des en-têtes possibles
   dessous, l'élève écrit à la main. D'accord ?
 - **Q5** Nom du bloc : ` ```echiquier ` (le mot de la méthode) ?
+
+## Journal
+
+- 2026-11-30 (soir) : merge de `main` (conflits de doc `ubumark.md`, `utilitaires-et-demos.md`
+  résolus : version de `main` + ligne de l'échiquier) ; les 6 fichiers rouges de la suite large
+  verts seuls (225 tests, délais) ; « + Colonne » coupé à droite sur iPhone / Android → boutons
+  d'ajout sous le tableau, assertion de largeur dans la vérif ; revue Sonnet : 2 findings corrigés
+  (test rouge vu pour « + Ligne » à froid).
