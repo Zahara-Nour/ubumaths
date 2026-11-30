@@ -9,11 +9,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 2 : brouillons en prod, PR de rangement ouverte._
+_Mis à jour le 2026-11-30, après #3449._
 
 - **État** : lot 1 (listes) en prod. Lot 2 (suites) : 5 brouillons en prod (ids dans les fichiers, § 3 quinquies),
-  migration de rangement générée, PR ouverte.
-- **Prochaine action** : merge de la PR de rangement, puis `db:migrate` (David) et vérification en prod ; relecture
+  migration de rangement mergée (#3449), pas encore jouée en prod (seule en attente).
+- **Prochaine action** : `db:migrate` (David, depuis le dépôt principal) et vérification en prod ; relecture
   dans `/dev/modeles`, publication (`publier-lot.ts`, David). Ensuite lot 3 (analyse).
 - **En attente de David** : effacer ou non les 2 fichiers d'essai non suivis du worktree
   `ubumaths-wt-questions-1spe-programmes-suites` (`e2e/verifs/lot-1spe-programmes.spec.ts`, `lot-1spe-cas.json`) ;
@@ -22,8 +22,8 @@ _Mis à jour le 2026-11-30, lot 2 : brouillons en prod, PR de rangement ouverte.
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. La case compare
   SANS tolérance ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre du moteur ;
   `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-suites-rangement`
-  (`feat/questions-1spe-programmes-suites-rangement`) ; `…-suites` (mergée) en attente des fichiers d'essai.
+- **Worktree / branche** : aucun pour le lot 2 (rangement retiré par `pr:merger`) ; `…-suites` (mergée) en attente
+  des fichiers d'essai.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -154,7 +154,7 @@ Lot 2 mergé (#3446). Brouillons créés par David (`create-questions --publier`
 rangement) : 47213fe6 (236), 44196bc2 (237), 1534a5f4 (238, Dénombrement › factorielle), cb9886cf (239),
 e3835833 (380). Migration générée `20261130070719_questions_1spe_programmes_2_rangement_tags` + fixture ;
 `migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (prod lue : 5 `draft` sans nœud
-ni tag, points sur le nœud ou sa sous-notion). Accès : personne de plus (brouillons).
+ni tag, points sur le nœud ou sa sous-notion). Accès : personne de plus (brouillons). Mergée (#3449).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
