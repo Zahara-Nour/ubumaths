@@ -1,41 +1,43 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : f(x) = … au registre écrit, PR à ouvrir ; suite : suites, puis pnpm math
+status: étape 3 (Q1) finie, f(x) = … au registre (#3495) ; suite : suites au registre, puis pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR de `f(x) = …` en cours (pas encore ouverte), après #3480._
+_Mis à jour le 2026-11-30, après #3495._
 
-- **État** : `f(x) = …` au registre est ÉCRIT et commité sur `feat/registre-reference-definition`
-  (worktree `ubumaths-wt-registre-reference`), non poussé. 73 tests neufs verts
-  (`atelier/__tests__/definition-registre.test.ts`), `check:incremental` 0. Détail : dernière
-  section du journal (« Q1 — `f(x) = …` au registre »).
-- **Prochaine action** : suite serveur et revue faites, remarques corrigées. Reste : (1) `pnpm
-types:cliquet` (verrou de typecheck partagé, attendre) ; (2) ouvrir la PR, `pnpm pr:merger <n>` ;
-  (3) après le merge, barrer V155 au registre des écarts (commit de doc sur `main`, avec le
-  numéro de la PR) ; (4) vérif d'écran : rien à voir dans l'Atelier (il ne change pas), le dire.
-- **Ensuite** (ordre validé par David le 2026-11-30) : famille **« suites »** au registre, avec sa
-  phase 0 (récurrence `u(n+1) = …`, indice `u_3`, variations ; sonder d'abord ce que fait
-  l'Atelier), **puis** `pnpm math` (étape 4).
-- **En attente de David** : rien. Dits à David, sans réponse, à ne pas traiter sans lui :
+- **État** : #3495 mergée — `f(x) = …` définit au registre (comme `.def`), une fonction de la
+  session se déplie à la lecture de la ligne dans toutes les commandes
+  (`cli/core/session-functions.ts`, option `expandFunctions` de `parse`), écart V155 clos,
+  `.def` / `.fns` / `.undef` en français. L'étape 3 (Q1 : `factoriser`, `développer`, `limite`,
+  `réciproque`, `f(x) = …`) est finie. Détail : dernière section du journal.
+- **Prochaine action** (ordre validé par David le 2026-11-30) : famille **« suites »** au
+  registre, phase 0 d'abord — sonder ce que fait l'Atelier (récurrence `u(n+1) = …` avec `u(0)`,
+  indice `u_3` et `u_n = …`, variations d'une suite, n entier), puis proposer les comportements.
+  **Ensuite** `pnpm math` (étape 4).
+- **En attente de David** : une décision pour la calculatrice, dite le 2026-11-30, sans réponse —
+  f définie, `f(x) = 0` REMPLACE f par 0 (comme l'Atelier) ; pistes : prévenir à la redéfinition,
+  ou lire `f(x) = nombre` comme une équation quand f existe. Ne pas traiter sans lui. De même :
   `.réciproque f+1` lit f comme une lettre ; `.réciproque f(x)+1` (f à deux variables) répond
-  « Je ne sais pas calculer… ». À lui dire à la fin de la PR : f définie, `f(x) = 0` remplace f
-  (décision pour la calculatrice) ; `f'` seule refusée en anglais ; `f'(x) = 2x` répond `faux` ;
-  `a = 2` non touché ; écart V157.
+  « Je ne sais pas calculer… ».
+- **Vus, non touchés, dits à David** : `f'` tapée seule refusée en anglais ; `f'(x) = 2x` répond
+  `faux` (l'Atelier refuse avec une phrase) ; `a = 2` ne pose pas de valeur au registre
+  (`a := 2`) ; écart V157 (`f(-x) = f(x)` répond `faux` pour f paire).
 - **Tranché — NE PAS reposer** : calculatrice de niveau lycée, donc fonctions nommées ; le
   remplacement de f se fait à l'entrée du registre ; « sur » / « pour » / « si » refusés, à
-  descendre plus tard ; `u(n) = …` lue comme une fonction de n dans cette PR ; `f(x,y) = …`
-  définit ; l'Atelier garde son propre remplacement. Les « Tranché » plus anciens : bloc
-  d'après #3480 (historique git du journal) et sections du journal.
+  descendre plus tard ; `u(n) = …` lue comme une fonction de n en attendant la famille suites ;
+  `f(x,y) = …` définit ; l'Atelier garde son propre remplacement. Plus anciens : sections du
+  journal et bloc d'après #3480 (historique git).
 - **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
   retirer un jour le remplacement de l'Atelier.
-- **Pièges** : lancer TOUTE la suite serveur avant de pousser ; `docs:check-a-jour` ne voit que le
-  COMMITÉ ; commitlint : corps ≤ 100 colonnes, sujet en minuscule ; après un commit, `MM` sur un
-  fichier = index laissé par lint-staged → `git restore --staged` ; sonder par `execute` /
-  `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : `ubumaths-wt-registre-reference` · `feat/registre-reference-definition`.
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser (machine chargée → des tests de
+  `scripts/__tests__` dépassent leurs 5 s, sans lien) ; `docs:check-a-jour` ne voit que le
+  COMMITÉ ; commitlint : corps ≤ 100 colonnes, sujet en minuscule ; `MM` après un commit = index
+  laissé par lint-staged → `git restore --staged` ; sonder par `execute` / `runInput`, jamais
+  `pnpm math` ; un nouvel écart s'inscrit sur `main`, pas dans le worktree.
+- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3495 est retiré).
 
 ---
 
