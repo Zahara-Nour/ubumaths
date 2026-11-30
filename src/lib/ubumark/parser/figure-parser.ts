@@ -259,11 +259,12 @@ function parseStep(value: string, key: string): FigureStep {
 }
 
 /** Trop de lignes de grille ou de graduations pour la fenêtre ? */
-function tooManyLines(step: FigureStep, w: FigureWindow): boolean {
-	return (
-		(w.xMax - w.xMin) / step.x > FIGURE_LIMITS.gridLines ||
-		(w.yMax - w.yMin) / step.y > FIGURE_LIMITS.gridLines
-	);
+function tooManyLines(
+	step: FigureStep,
+	w: FigureWindow,
+	max: number = FIGURE_LIMITS.gridLines
+): boolean {
+	return (w.xMax - w.xMin) / step.x > max || (w.yMax - w.yMin) / step.y > max;
 }
 
 // ============================================================================
@@ -391,6 +392,16 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 		const tooSmall = `pas trop petit pour la fenêtre (plus de ${FIGURE_LIMITS.gridLines} lignes par axe)`;
 		if (keyLines.grille !== undefined && header.grid && tooManyLines(header.grid, w)) {
 			located(keyLines.grille, `grille : ${tooSmall}`);
+		} else if (
+			keyLines.papier !== undefined &&
+			header.paper === 'pointe' &&
+			header.grid &&
+			tooManyLines(header.grid, w, FIGURE_LIMITS.gridDots)
+		) {
+			located(
+				keyLines.papier,
+				`papier pointé : au plus ${FIGURE_LIMITS.gridDots} points par axe (un pas plus grand ou une fenêtre plus petite)`
+			);
 		}
 		if (keyLines.graduations !== undefined && header.ticks && tooManyLines(header.ticks, w)) {
 			located(keyLines.graduations, `graduations : ${tooSmall}`);

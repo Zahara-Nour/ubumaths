@@ -191,5 +191,10 @@ export const FIGURE_LIMITS = {
 	/** Rapport hauteur / largeur de la fenêtre, dans [1/aspect ; aspect] */
 	aspect: 4,
 	/** Lignes de grille ou graduations par axe (la borne de ```courbe) */
-	gridLines: 200
+	gridLines: 200,
+	/**
+	 * Papier pointé (outil 30) : points par axe. Au-delà, des milliers de points
+	 * ralentissent la toile et le PDF, et ils se touchent (petite : 280 px / 40 = 7 px)
+	 */
+	gridDots: 40
 } as const;

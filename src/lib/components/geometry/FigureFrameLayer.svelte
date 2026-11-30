@@ -41,11 +41,13 @@
 
 	let { header, size, viewport, width, height, margin, locale }: Props = $props();
 
-	function tooDense(step: FigureStep, w: FigureWindow): boolean {
-		return (
-			(w.xMax - w.xMin) / step.x > FIGURE_LIMITS.gridLines ||
-			(w.yMax - w.yMin) / step.y > FIGURE_LIMITS.gridLines
-		);
+	/** `max` : lignes par axe, ou points par axe sur papier pointé (outil 30) */
+	function tooDense(
+		step: FigureStep,
+		w: FigureWindow,
+		max: number = FIGURE_LIMITS.gridLines
+	): boolean {
+		return (w.xMax - w.xMin) / step.x > max || (w.yMax - w.yMin) / step.y > max;
 	}
 
 	const drawing = $derived.by(() => {
@@ -60,7 +62,8 @@
 			yMin: viewport.yMin + inset,
 			yMax: viewport.yMax - inset
 		};
-		const grid = header.grid && !tooDense(header.grid, w) ? header.grid : null;
+		const gridMax = header.paper === 'pointe' ? FIGURE_LIMITS.gridDots : FIGURE_LIMITS.gridLines;
+		const grid = header.grid && !tooDense(header.grid, w, gridMax) ? header.grid : null;
 		const tickStep =
 			header.ticks === false ? null : (header.ticks ?? header.grid ?? { x: 1, y: 1 });
 		// Pas explicite : la grille peut avoir disparu, son pas reste celui des graduations

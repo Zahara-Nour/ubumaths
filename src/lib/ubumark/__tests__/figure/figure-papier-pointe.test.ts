@@ -68,6 +68,18 @@ describe('papier pointé — en-tête', () => {
 		expect(node.header.paper).toBe('pointe');
 	});
 
+	it('plus de 40 points par axe → erreur située sur `papier:` ; 40 permis', () => {
+		const node = parseFigureContent(header('fenetre: 0 ; 41 ; 0 ; 20\ngrille: 1\npapier: pointé'));
+		expect(node.errors).toHaveLength(1);
+		expect(node.errors[0].line).toBe(3);
+		expect(node.errors[0].message).toMatch(/au plus 40 points/);
+		expect(
+			parseFigureContent(header('fenetre: 0 ; 40 ; 0 ; 20\ngrille: 1\npapier: pointé')).errors
+		).toEqual([]);
+		// Quadrillé : la borne reste celle des lignes
+		expect(parseFigureContent(header('fenetre: 0 ; 41 ; 0 ; 20\ngrille: 1')).errors).toEqual([]);
+	});
+
 	it('le message de clé inconnue cite `papier`', () => {
 		const node = parseFigureContent(header('fenetre: 0 ; 4 ; 0 ; 3\nfeuille: pointé'));
 		expect(node.errors[0].message).toMatch(/papier/);
@@ -122,6 +134,7 @@ describe('papier pointé — PDF', () => {
 		expect(lines.filter((l) => l.includes('luma(205)') && l.includes('line('))).toEqual([]);
 		const dots = lines.filter((l) => l.includes('circle(') && l.includes('luma(150)'));
 		expect(dots).toHaveLength(9 * 7);
+		expect(typst.indexOf('// element')).toBeGreaterThan(-1);
 		expect(typst.lastIndexOf('luma(150)')).toBeLessThan(typst.indexOf('// element'));
 	});
 });

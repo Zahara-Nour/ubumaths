@@ -143,3 +143,6 @@ fill: luma(150))`.
   (3 : points rendus, carré juste, rectangle faux).
 - Vu : iPhone/Safari (WebKit), exemple du catalogue, 117 points (13 × 9), aucune ligne ; PDF compilé par typst.ts +
   cetz 0.3.0 (essai hors dépôt, document cassé refusé), points discrets aux nœuds, axes par-dessus.
+- Revue `code-reviewer` (Sonnet) : rien de bloquant ; jusqu'à 40 000 points possibles avec une grille fine (toile et
+  PDF lents, points collés) → borne `FIGURE_LIMITS.gridDots` = 40 points par axe : refus à la publication sur la ligne
+  `papier:`, et la toile dézoomée retire les points au-delà (comme les lignes au-delà de 200). Test PDF durci.
