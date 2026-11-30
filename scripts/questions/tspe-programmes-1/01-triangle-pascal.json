@@ -1,0 +1,47 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > triangle de Pascal",
+		"point": "TSPE-323"
+	},
+	"title": "Construire le triangle de Pascal en Python",
+	"description": "Écrire en Python la relation de Pascal : ligne suivante d'une ligne, ligne n à partir de [1], liste des lignes 0 à n",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Les coefficients binomiaux vérifient la relation de Pascal : $\\dbinom{n+1}{k} = \\dbinom{n}{k-1} + \\dbinom{n}{k}$ pour $1 \\leqslant k \\leqslant n$, et $\\dbinom{n+1}{0} = \\dbinom{n+1}{n+1} = 1$. La ligne $n$ du triangle de Pascal est la liste $\\left[\\dbinom{n}{0}, \\dbinom{n}{1}, \\ldots, \\dbinom{n}{n}\\right]$.\n\nÉcris la fonction `suivante(L)` qui reçoit la ligne $n$ (une liste `L`) et renvoie la ligne $n+1$. Par exemple, `suivante([1, 2, 1])` renvoie `[1, 3, 3, 1]`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: suivante\ndepart: |\n  def suivante(L):\n      M = [1]\n      for k in range(...):\n          ...\n      ...\n      return M\nsolution: |\n  def suivante(L):\n      M = [1]\n      for k in range(1, len(L)):\n          M.append(L[k - 1] + L[k])\n      M.append(1)\n      return M\nessais: suivante([1]) ; suivante([1, 1]) ; suivante([1, 3, 3, 1]) ; suivante([1, 5, 10, 10, 5, 1])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La ligne $n+1$ commence par $1$, finit par $1$, et entre les deux chaque coefficient est la somme des deux coefficients voisins de la ligne $n$ : `L[k - 1] + L[k]` pour `k` de $1$ à `len(L) - 1`, soit `range(1, len(L))`.",
+					"On termine par `M.append(1)`, après la boucle."
+				]
+			},
+			"hint": "La ligne $n+1$ a un élément de plus que la ligne $n$ : les deux $1$ aux bouts, et les sommes de deux voisins au milieu."
+		},
+		{
+			"statement": "Les coefficients binomiaux vérifient la relation de Pascal : $\\dbinom{n+1}{k} = \\dbinom{n}{k-1} + \\dbinom{n}{k}$ pour $1 \\leqslant k \\leqslant n$, et $\\dbinom{n+1}{0} = \\dbinom{n+1}{n+1} = 1$.\n\nÉcris la fonction `ligne(n)` qui renvoie la liste $\\left[\\dbinom{n}{0}, \\dbinom{n}{1}, \\ldots, \\dbinom{n}{n}\\right]$ : pars de la ligne $0$, `[1]`, et construis les lignes suivantes une par une avec la relation de Pascal.\n\n```python-a-ecrire\nfonction: ligne\ndepart: |\n  def ligne(n):\n      L = [1]\n      for j in range(...):\n          ...\n      return L\nsolution: |\n  def ligne(n):\n      L = [1]\n      for j in range(n):\n          M = [1]\n          for k in range(1, len(L)):\n              M.append(L[k - 1] + L[k])\n          M.append(1)\n          L = M\n      return L\nessais: ligne(0) ; ligne(1) ; ligne(4) ; ligne(7)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part de `L = [1]` (ligne $0$) et on fabrique `n` fois la ligne suivante : `range(n)`.",
+					"Pour passer d'une ligne `L` à la suivante `M` : `M` commence par $1$, reçoit les sommes `L[k - 1] + L[k]` pour `k` de $1$ à `len(L) - 1`, puis finit par $1$. Enfin `L = M`."
+				]
+			},
+			"hint": "Combien de fois faut-il passer d'une ligne à la suivante pour aller de la ligne $0$ à la ligne $n$ ?"
+		},
+		{
+			"statement": "Les coefficients binomiaux vérifient la relation de Pascal : $\\dbinom{n+1}{k} = \\dbinom{n}{k-1} + \\dbinom{n}{k}$ pour $1 \\leqslant k \\leqslant n$, et $\\dbinom{n+1}{0} = \\dbinom{n+1}{n+1} = 1$.\n\nÉcris la fonction `triangle(n)` qui renvoie la liste des lignes $0$ à $n$ du triangle de Pascal, chaque ligne étant elle-même une liste. Par exemple, `triangle(2)` renvoie `[[1], [1, 1], [1, 2, 1]]`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: triangle\ndepart: |\n  def triangle(n):\n      T = [[1]]\n      for j in range(...):\n          L = T[-1]\n          ...\n      return T\nsolution: |\n  def triangle(n):\n      T = [[1]]\n      for j in range(n):\n          L = T[-1]\n          M = [1]\n          for k in range(1, len(L)):\n              M.append(L[k - 1] + L[k])\n          M.append(1)\n          T.append(M)\n      return T\nessais: triangle(0) ; triangle(1) ; triangle(3) ; triangle(6)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`T[-1]` est la dernière ligne construite. On fabrique la suivante `M` avec la relation de Pascal ($1$, les sommes `L[k - 1] + L[k]`, $1$), puis on l'ajoute au triangle : `T.append(M)`.",
+					"On répète `n` fois pour aller de la ligne $0$ à la ligne $n$ : `range(n)`."
+				]
+			},
+			"hint": "Chaque tour de boucle ajoute UNE ligne au triangle, calculée à partir de la dernière."
+		}
+	]
+}

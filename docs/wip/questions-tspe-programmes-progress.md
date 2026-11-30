@@ -9,12 +9,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01 : phase 0 validée, lot 1 en cours d'écriture._
+_Mis à jour le 2026-12-01 : lot 1 écrit et vérifié, PR ouverte._
 
-- **État** : tri D1 validé (22 modèles, 4 lots). Lot 1 (dénombrement : 323, 324, 325) en écriture dans le worktree.
-- **Prochaine action** : script du lot 1, vérification en vrai Python, simulation `create-questions`, aperçu admin local, PR.
-- **En attente de David** : rien.
-- **Pièges en cours** : la case ne sait pas interdire `math.comb` ni `itertools` (Q3) : `exiger: boucle` seulement.
+- **État** : tri D1 validé (22 modèles, 4 lots). Lot 1 (dénombrement : 323, 324, 325) écrit, vérifié, en PR (§ 4).
+- **Prochaine action** : merge de la PR du lot 1, puis David crée les brouillons en prod (`create-questions --publier`,
+  `--dir` absolu du worktree de rangement), puis migration de rangement générée.
+- **En attente de David** : création des brouillons du lot 1 après le merge.
+- **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule (consignes « boucle `for` ») ; la case
+  n'interdit ni `math.comb` ni `itertools` (Q3).
 - **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-1`.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
@@ -80,3 +82,30 @@ propositions Q1 à Q5 ci-dessous.
 - **Q5 — Accès** : personne de plus avant la publication (brouillons, migration de nœud et de tags) ; à la
   publication, les élèves de Tle spé voient les modèles.
 - Info : la case n'entre ni en évaluation notée ni en combat.
+
+## 4. Lot 1 : dénombrement (2026-12-01)
+
+Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-1.py` → `scripts/questions/tspe-programmes-1/`
+(3 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, pas de `tolérance:` : résultats entiers ou
+listes). Niveau = un au-dessus du modèle « lire » du même point.
+
+| Modèle                                                     | Point | Nœud (Dénombrement ›)                       | Niv. | Variations                                                     |
+| ---------------------------------------------------------- | ----- | ------------------------------------------- | ---- | -------------------------------------------------------------- |
+| Construire le triangle de Pascal en Python                 | 323   | Combinaisons › triangle de Pascal           | 4    | ligne suivante ; ligne n depuis `[1]` ; liste des lignes 0 à n |
+| Programmer des permutations en Python                      | 324   | Arrangements et permutations › permutations | 5    | tirage sans remise ; mélange par échanges ; permutations de 3  |
+| Écrire les parties à 2 ou 3 éléments d'une liste en Python | 325   | Combinaisons › combinaisons                 | 3    | paires i < j ; triplets ; paires de {1, …, n} de somme donnée  |
+
+Hasard (324, deux variations) : `randint` donné dans le départ, consigne « Garde telles quelles les lignes qui tirent au
+hasard », graine 0 refixée par la case avant chaque appel.
+
+Vérifications :
+
+- **Vrai Python** (`verifier`) : sur chaque variation, la solution répond ; le départ et 4 erreurs typiques ratent ;
+  2 variantes justes passent. Hasard : aucune erreur ne passe sur les graines 1 à 29.
+- **`create-questions` en simulation** (base locale) : 3/3 importables. Formules : 70, accolades équilibrées, 0 refusée
+  par `validateLatex` (`mathlive/ssr`).
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec et config dans le scratchpad,
+  rien dans le dépôt) : 9 solutions et 18 variantes justes → « Juste », 36 erreurs typiques → « Faux » : 63/63.
+  Trouvé : une liste en compréhension seule est refusée par `exiger: boucle` (« Ta fonction doit utiliser une boucle »),
+  conforme aux consignes qui demandent des boucles `for` ; les 4 variantes justes en compréhension remplacées par des
+  boucles. Une erreur 500 passagère du serveur de dev (aperçu non chargé) : cas rejoué, vert.
