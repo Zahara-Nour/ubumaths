@@ -11,16 +11,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR de rangement en préparation (après #3465)._
+_Mis à jour le 2026-11-30, migrations écrites et auditées, PR pas encore ouverte (après #3465)._
 
-- **État** : 8 brouillons créés en prod par David, 23751c95 mis à jour (ids commités) ; trois migrations écrites
-  (§ 8) : rangement (générée), contenu des 14 publiés (générée), niveaux + changements de point (à la main, test
-  vert, vu rouge) · **Prochaine action** : `security-auditor` → PR → CI verte → merge → `db:migrate` (4
-  conditions ; `migration list --linked` d'abord) → vérifier en prod → relecture dans `/dev/modeles` (brouillons
-  `?point=` / `?noeud=` ; série de relecture pour les 14 publiés) · **En attente de David** : rien · **Pièges en
-  cours** : les scripts `docs/wip/questions/automatismes-lycee-calcul-neufs-{a,b}.py` écrivent level 1 et pas de
-  `rangement` : ne plus les relancer sans reporter niveaux et `rangement` (les JSON font foi) ; écritures en prod
-  → David · **Worktree / branche** : `ubumaths-wt-automatismes-lycee-calcul-rangement` /
+- **État** : 8 brouillons créés en prod, 23751c95 mis à jour (ids commités) ; trois migrations écrites et
+  commitées (§ 8) ; `security-auditor` : 0 bloquant, 0 moyen, 2 mineurs sur la migration à la main
+  `20261130180239_…_niveaux_et_retags` · **Prochaine action** : (1) y reprendre le verrou consultatif par modèle
+  de la migration de rangement (`pg_advisory_xact_lock('question_template_points:'||id)`, l. 111 de
+  `20261130175529_…`) et la garde « 0 ou tous » (l. 151) ; (2) rejouer son test (vert, puis rouge sans la
+  migration) ; (3) PR → CI verte → merge → `db:migrate` (4 conditions, `migration list --linked` d'abord) →
+  vérifier en prod → relecture `/dev/modeles` · **En attente de David** : rien · **Pièges en cours** : scripts
+  `…-neufs-{a,b}.py` écrivent level 1 sans `rangement` : ne plus les relancer (les JSON font foi) ; écritures en
+  prod → David · **Worktree / branche** : `ubumaths-wt-automatismes-lycee-calcul-rangement` /
   `feat/automatismes-lycee-calcul-rangement`.
 
 ## 1. Cadrage (David, 2026-11-30)
@@ -194,3 +195,6 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - Repéré au relevé : ea76da91 (3e, « Calculer astucieusement avec une identité remarquable ») a une variation
   (A + b)(A − b) guidée par la décomposition, proche de N5 v2 (sans aide) ; N5 v1 (n² − m²) est neuve. Signalé à
   David.
+- `security-auditor` (2026-11-30) : 0 bloquant, 0 moyen. Mineurs sur la migration à la main : pas de verrou
+  consultatif par modèle (une suppression de tag concurrente n'est pas bloquée, résultat final inchangé) ; pas de
+  garde « 0 ou tous ». Contenu des publiés : préfixe exact, aucun HTML ni lien. À reprendre avant la PR.
