@@ -1,20 +1,26 @@
 ---
 title: Chantier outil-figure-rendu — noms lisibles (37), papier pointé (30)
 date: 2026-11-30
-status: 37 codé (A), PR à ouvrir ; puis 30
+status: 37 livré (#3468) ; graduations à faire, puis 30
 ---
 
 # Chantier `outil-figure-rendu`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la première PR._
+_Mis à jour le 2026-11-30, après #3468._
 
-- **État** : 37 codé (option A, « je te suis » de David), tests verts, PR à ouvrir.
-- **Prochaine action** : PR du 37 → merge → `outils-manquants.md` § 4 ; puis phase 0 du 30 (papier pointé).
-- **En attente de David** : graduations agrandies comme les noms, ou non (question reposée ; défaut : inchangées).
-- **Pièges en cours** : même module que `figure-controles` et `decoupage-anime` (en cours) : `merge origin/main` avant chaque PR.
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-rendu` · `feat/outil-figure-rendu`.
+- **État** : 37 livré (#3468, noms et textes à 13 px à l'écran). David : graduations agrandies aussi (« je te suis » à
+  la reco du 2026-11-30) → petite PR « graduations » à faire, rien codé.
+- **Prochaine action** : worktree `outil-figure-rendu` depuis `origin/main`, branche `feat/outil-figure-rendu-graduations` :
+  graduations à ~10 px à l'écran, écarts à l'axe × échelle, marge des axes × échelle (échelle = largeur fenêtre /
+  (largeur affichée − 2 × 26)), `labelScale` passé à `buildFigureScene` (un nombre sur deux quand ils se touchent) ;
+  tests : fenêtre 0 ; 12 grande → tous les nombres à 1, un sur deux à 2,5 ; rendu 340 px. Puis phase 0 du 30.
+- **En attente de David** : rien.
+- **Pièges en cours** : la garde `block-css-vars.test.ts` refuse une variable CSS lue hors de son composant
+  (`--figure-zoom` ajouté à `HOOKS_WITH_FALLBACK`) ; même module que `figure-controles` et `decoupage-anime` :
+  `merge origin/main` avant chaque PR.
+- **Worktree / branche** : retirés après #3468 ; à recréer.
 
 ## Lot
 
@@ -59,3 +65,10 @@ se chevauchent (même comportement qu'aujourd'hui à 13 px).
   ne s'en sert que pour cacher les graduations, `withLabelPositions` ne choisit qu'un côté). Gardé comme limite
   connue : un nom agrandi tout au bord de la fenêtre peut être coupé (`overflow: hidden`), comme à 13 px plus
   près du bord ; décalages fixes des noms posés par l'élève (+7 / +9) non agrandis.
+
+### Livré (2026-11-30)
+
+- #3468 mergée. 1re CI rouge : `block-css-vars.test.ts` (variable `--figure-zoom` lue par `FigureACompleterView` et
+  `FigureCodesView`, posée par `FigureBlockView`) → ajoutée aux crochets avec repli ; CI verte.
+- Graduations : reco de Claude (oui, ~10 px à l'écran, un nombre sur deux quand ils se touchent, marge agrandie),
+  David : « je te suis » (2026-11-30).
