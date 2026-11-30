@@ -9,18 +9,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 3 publié._
+_Mis à jour le 2026-11-30, après #3493._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Reste le lot 4, probabilités (359, 431, 344, 427 ; § 2).
-- **Prochaine action** : écrire le lot 4 (script `lot-1spe-programmes-4.py`, même gabarit que le lot 3), dans un
-  worktree neuf ; Monte-Carlo : ligne du hasard donnée, même graine (comme la 2de).
-- **En attente de David** : rien.
+- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4, probabilités (359, 431, 344, 427), mergé (#3493, § 3 nonies) ;
+  pas encore en base de prod.
+- **Prochaine action** : après les brouillons créés par David, relever leurs `id` en prod, générer la migration de
+  rangement (worktree neuf, comme § 3 octies), puis relecture et publication. Aucun outil neuf : pas de
+  `deploy:prod` à attendre.
+- **En attente de David** : `create-questions --dir <absolu>/scripts/questions/1spe-programmes-4 --publier`
+  (écriture en prod, avec `!`).
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
-  `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
-  du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
-  Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
-- **Worktree / branche** : aucun (celui du rangement retiré par `pr:merger`).
+  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Décimaux : `tolérance: 1e-9` ;
+  variable `i` ou `e` = nombre du moteur ; `\ldots`, pas `\dots` ; `eval:` rend un décimal en fraction ;
+  `$X - \text{mise}$` s'affiche collé : un mot hors formule. Essai Playwright hors du dépôt : `baseURL`
+  `localhost`. Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
+- **Worktree / branche** : aucun (celui du lot 4 retiré par `pr:merger`).
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -211,6 +214,33 @@ chacun avec son seul point, `updated_at` inchangé.
 Relecture : David « je valide la relecture » (2026-11-30), aucun verdict en base. Garde des niveaux verte
 (lancée par moi, lecture seule) ; `publier-lot.ts` refusé au mode auto même en simulation, lancé par David avec
 `--publier` ; vérifié : les 4 `published`.
+
+## 3 nonies. Lot 4 : probabilités (2026-11-30)
+
+Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-4.py` → `scripts/questions/1spe-programmes-4/`
+(4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
+niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point. Monte-Carlo : lignes
+`x = random()`, `y = random()` données dans le départ, consigne « Garde telles quelles les lignes qui tirent au
+hasard » (comme le lot 2 de la seconde) ; la case refixe la graine 0 avant chaque appel.
+
+| Modèle                                                           | Point | Nœud                                        | Niv. | Variations                                                               |
+| ---------------------------------------------------------------- | ----- | ------------------------------------------- | ---- | ------------------------------------------------------------------------ |
+| Programmer le calcul d'une espérance en Python                   | 359   | Probabilités › Variables aléatoires         | 6    | listes valeurs/probas ; gain moyen d'un dé ; jeu avec mise               |
+| Programmer le calcul d'une variance et d'un écart type en Python | 431   | Probabilités › Variables aléatoires         | 6    | variance (`esperance` donnée) ; écart type, deux boucles ; E(X²) − E(X)² |
+| Estimer une aire sous une parabole par Monte-Carlo en Python     | 344   | Statistiques › Échantillonnage › simulation | 3    | carré unité ; rectangle [0 ; a] × [0 ; a²] ; entre y = x et y = x²       |
+| Estimer π par la méthode de Monte-Carlo en Python                | 427   | Statistiques › Échantillonnage › simulation | 4    | quart de disque ; disque dans [−1 ; 1]² ; liste de m estimations         |
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, graine 0 avant chaque appel, tolérance 1e-9) : sur tous les tirages, la solution
+  répond ; le départ et 4 erreurs typiques par variation ratent ; 2 variantes justes par variation passent.
+  Monte-Carlo, pour information : aucune erreur ne passe sur les graines 1 à 29.
+- **`create-questions` en simulation** (base locale) : 4/4 importables. Aperçus (`question:specs --apercu 30`) :
+  1 107 formules (45 distinctes), accolades équilibrées, 0 refusée par `validateLatex`.
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec et config dans le
+  scratchpad, rien dans le dépôt) : 12 solutions et 24 variantes justes → « Juste », 48 erreurs typiques →
+  « Faux » : 84/84 (6,7 min). Captures regardées : « $X - \text{mise}$ » collé → « $X$ moins la mise »
+  (7/7 rejoués après la retouche).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 

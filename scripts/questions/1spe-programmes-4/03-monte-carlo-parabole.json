@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "1SPE-344"
+	},
+	"title": "Estimer une aire sous une parabole par Monte-Carlo en Python",
+	"description": "Écrire en Python la méthode de Monte-Carlo pour l'aire sous y = x² : dans le carré unité, dans un rectangle, entre la droite y = x et la parabole",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On note $\\mathcal{D}$ le domaine du carré $[0\\,;1]\\times[0\\,;1]$ situé sous la parabole d'équation $y = x^2$. `random()` renvoie un nombre au hasard dans $[0\\,;1[$ : le point $(x\\,;y)$ est donc pris au hasard dans le carré $[0\\,;1]\\times[0\\,;1]$.\n\nÉcris la fonction `aire(n)` qui tire `n` points au hasard dans le carré et renvoie la proportion de ceux qui sont dans $\\mathcal{D}$ : c'est une estimation de l'aire de $\\mathcal{D}$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: aire\ndepart: |\n  from random import random\n\n  def aire(n):\n      c = 0\n      for k in range(n):\n          x = random()\n          y = random()\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def aire(n):\n      c = 0\n      for k in range(n):\n          x = random()\n          y = random()\n          if y <= x**2:\n              c = c + 1\n      return c / n\nessais: aire(1) ; aire(10) ; aire(100) ; aire(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le point $(x\\,;y)$ est dans $\\mathcal{D}$ quand il est sous la parabole : $y \\leqslant x^2$. On compte ces points (`c = c + 1`), puis on renvoie la proportion `c / n`.",
+					"Pour $n$ grand, `aire(n)` est proche de l'aire de $\\mathcal{D}$, qui vaut $\\dfrac{1}{3}$."
+				]
+			},
+			"hint": "Un point est sous la courbe quand son ordonnée est plus petite que $x^2$."
+		},
+		{
+			"statement": "On note $\\mathcal{D}$ le domaine situé sous la parabole d'équation $y = x^2$, au-dessus de l'axe des abscisses, pour $0 \\leqslant x \\leqslant {{a}}$. Il est contenu dans le rectangle $[0\\,;{{a}}]\\times[0\\,;{{b}}]$. `random()` renvoie un nombre au hasard dans $[0\\,;1[$ : le point $(x\\,;y)$ est donc pris au hasard dans le rectangle.\n\nÉcris la fonction `aire(n)` qui tire `n` points au hasard dans le rectangle et renvoie une estimation de l'aire de $\\mathcal{D}$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: aire\ndepart: |\n  from random import random\n\n  def aire(n):\n      c = 0\n      for k in range(n):\n          x = {{a}} * random()\n          y = {{b}} * random()\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def aire(n):\n      c = 0\n      for k in range(n):\n          x = {{a}} * random()\n          y = {{b}} * random()\n          if y <= x**2:\n              c = c + 1\n      return {{a}} * {{b}} * c / n\nessais: aire(1) ; aire(10) ; aire(100) ; aire(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte les points sous la parabole ($y \\leqslant x^2$). La proportion `c / n` estime la part du rectangle occupée par $\\mathcal{D}$.",
+					"Le rectangle a pour aire ${{a}} \\times {{b}}$ : l'aire de $\\mathcal{D}$ est estimée par `{{a}} * {{b}} * c / n`."
+				]
+			},
+			"hint": "La proportion de points dans $\\mathcal{D}$ est une fraction de l'aire du rectangle, pas l'aire elle-même."
+		},
+		{
+			"statement": "On note $\\mathcal{D}$ le domaine compris entre la droite d'équation $y = x$ et la parabole d'équation $y = x^2$, pour $0 \\leqslant x \\leqslant 1$ (la droite est au-dessus de la parabole). `random()` renvoie un nombre au hasard dans $[0\\,;1[$ : le point $(x\\,;y)$ est donc pris au hasard dans le carré $[0\\,;1]\\times[0\\,;1]$.\n\nÉcris la fonction `aire(n)` qui tire `n` points au hasard dans le carré et renvoie la proportion de ceux qui sont dans $\\mathcal{D}$, estimation de son aire. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: aire\ndepart: |\n  from random import random\n\n  def aire(n):\n      c = 0\n      for k in range(n):\n          x = random()\n          y = random()\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def aire(n):\n      c = 0\n      for k in range(n):\n          x = random()\n          y = random()\n          if x**2 <= y and y <= x:\n              c = c + 1\n      return c / n\nessais: aire(1) ; aire(10) ; aire(100) ; aire(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le point est dans $\\mathcal{D}$ quand il est au-dessus de la parabole ET sous la droite : `x**2 <= y and y <= x`. On renvoie la proportion `c / n`.",
+					"Pour $n$ grand, on trouve environ $\\dfrac{1}{2} - \\dfrac{1}{3} = \\dfrac{1}{6}$."
+				]
+			},
+			"hint": "Deux conditions à la fois : `and`."
+		}
+	]
+}

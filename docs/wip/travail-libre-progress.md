@@ -5,8 +5,8 @@
 _Mis à jour le 2026-11-30, après #3489._
 
 - **État** : PR 1 (#3471), PR 2 (#3484), PR 3 (#3489, « Vu en classe ») mergées ; migration `20261130202122` jouée en prod (`db:migrate`, 2026-11-30). Code pas en prod tant que David ne déploie pas.
-- **Prochaine action** : PR 4, listes préparées (série rattachée à une notion) : phase 0 à poser à David (comportements, qui écrit les listes, forme en base) avant tout code ; nouveau worktree `../ubumaths-wt-travail-libre-listes`.
-- **En attente de David** : rien.
+- **Prochaine action** : PR 4, listes préparées : questions tranchées (Décisions § 5) ; comportements posés à David, attendre sa validation avant tout code ; nouveau worktree `../ubumaths-wt-travail-libre-listes`.
+- **En attente de David** : validation des comportements de la PR 4.
 - **Pièges en cours** : `journal_entry_points` vide en prod : « Vu en classe » invisible tant que les séances ne sont pas cochées. `pnpm voir` : `--chrome` (WebKit cassé sur macOS 27.2.1). Couleurs CSS en entier (garde `block-css-vars`). CI : « address already in use » sur 54322 = panne du runner, relancer le job.
 - **Worktree / branche** : aucun (celui de la PR 3 retiré par `pr:merger`).
 
@@ -63,6 +63,17 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
      - anciens liens `/automaths?niveau=…` → `/automaths/catalogue` avec les mêmes réglages ;
      - modèles non chargés : « Impossible de charger les questions » + « Réessayer » ; cahier
        illisible : page sans « vu », jamais bloquant.
+
+5. **PR 4, listes préparées : questions tranchées** (David, 2026-11-30, « je te suis pour 1, 2 et 4 », (b) choisi) :
+   - une liste = **sous-notions + nombre de questions** (« 4 de Simplifier, 3 de Comparer ») ; tirage parmi
+     les modèles publiés au lancement, donc un modèle neuf y entre seul. Pas de liste de modèles précis ;
+     `series` inchangée ;
+   - plusieurs listes par notion, chacune avec un titre ; « Au hasard » reste ; notion sans liste inchangée ;
+   - écrites par le prof (et l'admin) depuis la feuille de lancement, mode « Préparer une liste » (compteurs
+     sur les pastilles, titre, enregistrer ; renommer, modifier, supprimer) ;
+   - **question d'accès : oui.** Tout le monde, visiteur compris, lit les listes de travail libre (titre,
+     notion, sous-notions, nombres) ; aucune donnée d'élève ; les autres séries restent invisibles.
+   - Comportements détaillés : à valider (posés le 2026-11-30).
 
 ## Découpage
 

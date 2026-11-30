@@ -132,14 +132,40 @@ export function rotationOf(expression: string): PointRotation | null {
 	return { source: match[1], center, angle: Number(angle) };
 }
 
+/** Image d'un point par une homothétie : l'antécédent, le centre, le rapport */
+export interface PointHomothety {
+	source: string;
+	center: string;
+	ratio: number;
+}
+
+const HOMOTHETY_REGEX =
+	/^homothetie\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*(centre|rapport)\s*=\s*([^,()]+?)\s*,\s*(centre|rapport)\s*=\s*([^,()]+?)\s*\)$/;
+
+/**
+ * Outil n° 71b : `homothetie(A, centre=O, rapport=1.5)` (arguments nommés dans un ordre
+ * ou l'autre) ; null pour une autre expression. Le rapport peut ne pas être un nombre
+ * (NaN) : l'erreur d'auteur le dit.
+ */
+export function homothetyOf(expression: string): PointHomothety | null {
+	const match = HOMOTHETY_REGEX.exec(expression.trim());
+	if (!match || match[2] === match[4]) return null;
+	const [center, ratio] = match[2] === 'centre' ? [match[3], match[5]] : [match[5], match[3]];
+	if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(center)) return null;
+	return { source: match[1], center, ratio: Number(ratio) };
+}
+
 /**
  * Palette des points sur papier uni : celle de `PLAIN_PAPER_TOOLS`, plus le rapporteur
- * quand un point est l'image par une rotation (outil n° 71a)
+ * quand un point est l'image par une rotation (outil n° 71a), la règle graduée quand
+ * il est l'image par une homothétie (outil n° 71b)
  */
 export function plainPaperPointTools(checks: readonly ConstructionCheck[]): ConstructionTool[] {
 	const tools = [...(PLAIN_PAPER_TOOLS.point ?? [])];
-	const rotation = checks.some((c) => c.kind === 'point' && rotationOf(c.expression) !== null);
-	return rotation ? [...tools, 'rapporteur'] : tools;
+	const points = checks.filter((c) => c.kind === 'point');
+	if (points.some((c) => rotationOf(c.expression) !== null)) tools.push('rapporteur');
+	if (points.some((c) => homothetyOf(c.expression) !== null)) tools.push('regle');
+	return tools;
 }
 
 /**

@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V156 · L143 · M60 · C44 · D46 · T38 · E93
+Derniers numéros : V157 · L143 · M60 · C44 · D46 · T38 · E93
 
 ## Écarts
 
@@ -387,3 +387,4 @@ Derniers numéros : V156 · L143 · M60 · C44 · D46 · T38 · E93
 - E93 · vérification à l'écran · blocs (solide) · sur l'exemple « Un cylindre coupé parallèlement à son axe » de /aide-ecriture/blocs/solide, la cote « 1 cm » (distance à l'axe) touche un trait du dessin depuis le correctif de V110 (#3270, bf2578be5a, cote posée « haut-gauche » au centre de la base) ; trouvé par blocs-divers.spec.ts « #2046 — les 4 exemples de section … cote hors des traits », rouge sur les cinq navigateurs depuis la nuit du 2026-11-28, rejoué seul le 2026-11-30 (ordi-chrome, android) · preuve : à la main · à faire
 - V155 · bug visible · mathAST · au registre, « .def f(x) = x^2 », « .def g(x) = f(2x)+f(x) » puis « .dériver g » répond « 2f'(2x)+f'(x) » au lieu de 10x (l'Atelier répond 10x) : .def range la dérivée de g sans connaître f, et .dériver la restitue sans la déplier ; de même g(x) = f(x^2) (relevé à la revue de .dériver f nommée, registre-reference, #3456 ; à corriger avec la PR de f(x) = … au registre, David, 2026-11-30) · preuve : à la main · à faire
 - V156 · bug visible · mathAST · la forme factorisée exigée (contrainte form) refuse en bad_form (3−x)(−5x−3) et −(3−x)(5x+3), factorisations complètes et justes de (x−3)(5x+3) : un élève qui ne fait pas apparaître le facteur x − a perd la question (revue du lot automatismes-lycee-calcul, modèle N4 v2 de 1re, consigne précisée en attendant) · preuve : à la main · à faire
+- V157 · bug visible · mathAST · avec f(x) = x^2 définie, la ligne « f(-x) = f(x) » répond faux au lieu de vrai (registre, par .def, et Atelier ; relevé à la revue de f(x) = … au registre, registre-reference, 2026-11-30) · preuve : à la main · à faire
