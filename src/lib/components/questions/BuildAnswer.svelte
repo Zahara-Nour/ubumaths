@@ -74,6 +74,8 @@
 	import PythonCorrige from '#lib/components/markdown/nodes/PythonCorrige.svelte';
 	import { parsePythonAEcrireContent } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 	import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
+	import EchiquierCorrige from '#lib/components/markdown/nodes/EchiquierCorrige.svelte';
+	import { parseEchiquierContent } from '#lib/ubumark/parser/echiquier-parser.ts';
 	import Motif from '#lib/components/markdown/nodes/Motif.svelte';
 	import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 	import CalculCorrige from '#lib/components/markdown/nodes/CalculCorrige.svelte';
@@ -155,6 +157,7 @@
 	let robot = $derived(kind === 'robot' ? parseRobotContent(source) : null);
 	let labyrinthe = $derived(kind === 'labyrinthe' ? parseLabyrintheContent(source) : null);
 	let yohaku = $derived(kind === 'yohaku' ? parseYohakuContent(source) : null);
+	let echiquier = $derived(kind === 'echiquier' ? parseEchiquierContent(source) : null);
 	let motif = $derived(kind === 'motif' ? parseMotifContent(source) : null);
 	let python = $derived(kind === 'python' ? parsePythonAEcrireContent(source) : null);
 	let partage = $derived(kind === 'partage' ? parsePartageContent(source) : null);
@@ -374,6 +377,9 @@
 {:else if yohaku}
 	<!-- Grille yohaku : la grille de l'élève (lignes et colonnes fausses en rouge) ou une grille juste -->
 	<YohakuCorrige node={yohaku} {answer} correct={accepted(status)} expected={expected?.[0]} />
+{:else if echiquier}
+	<!-- Échiquier : le tableau de l'élève (en-têtes et cases fausses en rouge) ou celui de l'auteur -->
+	<EchiquierCorrige node={echiquier} {answer} correct={accepted(status)} expected={expected?.[0]} />
 {:else if python}
 	<!-- Programme Python : le programme de l'élève (et son message), la solution de l'auteur -->
 	<PythonCorrige node={python} {answer} correct={accepted(status)} expected={expected?.[0]} />

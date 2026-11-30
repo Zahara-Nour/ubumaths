@@ -61,6 +61,7 @@ import { findRobotsToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findSchemasBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
+import { findEchiquiersAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { findVariationsToFill } from '#lib/ubumark/parser/variation-table-parser.ts';
@@ -315,6 +316,9 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	if (findSchemasBarresACompleter(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('schema-barres')}`);
 	}
+	if (findEchiquiersAConstruire(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('echiquier')}`);
+	}
 	if (findMotifsAConstruire(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('motif')}`);
 	}
@@ -444,6 +448,7 @@ const NESTED_BLOCK_NAMES: Record<BuildKind, string> = {
 	robot: 'Un robot à produire',
 	labyrinthe: 'Un labyrinthe à parcourir',
 	yohaku: 'Une grille à remplir',
+	echiquier: 'Un échiquier à construire',
 	motif: 'Un motif à continuer',
 	python: 'Un programme Python',
 	'schema-barres': 'Un schéma en barres à compléter'
@@ -584,6 +589,7 @@ function markBuildBlocks(statement: string): {
 		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
 		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
+		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
 		...findMotifsAConstruire(statement).map((b) => ({ ...b, kind: 'motif' as const })),
 		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const })),
 		...findSchemasBarresACompleter(statement).map((b) => ({
@@ -852,6 +858,7 @@ export function assignBlankIndices(
 								build.kind === 'robot' ||
 								build.kind === 'labyrinthe' ||
 								build.kind === 'yohaku' ||
+								build.kind === 'echiquier' ||
 								build.kind === 'motif' ||
 								build.kind === 'python'
 								? 'text'

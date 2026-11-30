@@ -48,6 +48,7 @@ import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findRobotsToProduce, parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findEchiquiersAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { findSchemasBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
@@ -256,6 +257,8 @@ export const EMPTY_CODE_TEXT = "Tu n'as écrit aucun code.";
 export const EMPTY_TOUCH_TEXT = "Tu n'as touché aucune case.";
 /** Labyrinthe à parcourir laissé vide (aucune case touchée) */
 export const EMPTY_PATH_TEXT = "Tu n'as tracé aucun chemin.";
+/** Échiquier laissé au tableau de départ (rien de choisi) */
+export const EMPTY_TABLE_TEXT = "Tu n'as rien construit.";
 /** Grille yohaku laissée vide (aucune case remplie) */
 export const EMPTY_GRID_TEXT = "Tu n'as rien écrit dans la grille.";
 /** Motif à continuer laissé vide (aucune pièce posée) */
@@ -270,6 +273,7 @@ function emptyBuildText(kind: BuildKind, source: string): string {
 	if (kind === 'labyrinthe') return EMPTY_PATH_TEXT;
 	if (kind === 'yohaku') return EMPTY_GRID_TEXT;
 	if (kind === 'schema-barres') return EMPTY_SCHEMA_TEXT;
+	if (kind === 'echiquier') return EMPTY_TABLE_TEXT;
 	if (kind === 'motif') return EMPTY_MOTIF_TEXT;
 	if (kind === 'cubes') {
 		return parseEspaceContent(source).spec?.task?.kind === 'retrouver'
@@ -412,6 +416,7 @@ function buildCaseBlocks(statement: string): Map<number, BuildCaseBlock> {
 		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
 		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
+		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
 		...findMotifsAConstruire(statement).map((b) => ({ ...b, kind: 'motif' as const })),
 		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const })),
 		...findSchemasBarresACompleter(statement).map((b) => ({
@@ -895,6 +900,7 @@ function buildLines(
 			build.kind === 'robot' ||
 			build.kind === 'labyrinthe' ||
 			build.kind === 'yohaku' ||
+			build.kind === 'echiquier' ||
 			build.kind === 'motif' ||
 			build.kind === 'python' ||
 			build.kind === 'schema-barres') && {

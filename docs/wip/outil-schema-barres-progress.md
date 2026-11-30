@@ -8,14 +8,15 @@ status: outil 33 livré (#3467) ; outil 32 codé, PR à ouvrir
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, outil 32 codé sur la branche, avant la PR._
+_Mis à jour le 2026-11-30, après la revue de l'outil 32 (§ 2.2), avant la PR._
 
-- **État** : outil 33 livré (#3467). Outil 32 codé, testé, vu à l'écran (§ 2.1) ; revue puis PR.
-- **Prochaine action** : PR, CI, merge ; puis sur `main` : ligne 32 au § 4 d'`outils-manquants.md`, lot
-  `schema-barres` « fait » dans `outils-lots.md`, ce bloc réécrit (lot fini).
+- **État** : outil 33 livré (#3467). Outil 32 codé, revu (bloquant `?{{if:` corrigé), vu à l'écran ; fusion
+  d'`origin/main` faite (conflits avec le lot échiquier résolus, les deux gardés).
+- **Prochaine action** : suites de tests après la fusion vertes → push, PR, `pnpm pr:merger <n>` ; puis sur
+  `main` : ligne 32 au § 4 d'`outils-manquants.md`, lot `schema-barres` « fait » dans `outils-lots.md`, bloc réécrit.
 - **En attente de David** : rien.
-- **Pièges en cours** : `docs/systeme/ubumark.md` est touché par les autres lots d'outils (ligne des dates) :
-  `merge origin/main` avant la PR.
+- **Pièges en cours** : les lots échiquier et autres touchent les mêmes listes (`assign-blank-indices`,
+  `serie-automatismes`, docs) : `merge origin/main` juste avant le push.
 - **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres`.
 
 ## 1. Outil 33 : accolade sur une partie de barre — phase 0
@@ -145,3 +146,16 @@ sessions « questions ».
   la case, teintes juste / faux écrasées par `currentColor`, case du total sur « billes ».
 - **Pour les sessions « questions »** : 6-142 « complète le schéma » (lot 13, modèle 2 en variante), CM1-063,
   CM2-066 peuvent écrire `?12` dans le schéma.
+
+### 2.2 Revue `code-reviewer` (Opus, 2026-11-30)
+
+- **Bloquant corrigé** : `?{{if:n>3| ; ?|}}` (parts en nombre variable, modèle publié a9c37578 et 5 autres des
+  fichiers publiés) était pris pour un nombre caché dans l'énoncé non résolu → variations refusées. `?{{if:` n'est
+  plus jamais un nombre caché (test de non-régression).
+- Corrigés : valeur tirée qui n'est pas un nombre (`?-5`, `?\dfrac{3}{2}`) → erreur au prof (avant : question sans
+  case) ; nombres du schéma rempli à la française (`2{,}5`, `58\,578` et `2.5` du LaTeX ou de l'auteur →
+  `schemaBarresNumberText`) ; espace insécable ou fine entre les milliers (réponse et masquage).
+- Gardé tel que la phase 0 : `?` collé à un mot (`?abc`, `?€`) = erreur au prof. Aucun cas dans le contenu publié du
+  dépôt (`tests/integration/fixtures/contenu-publie/`, `scripts/`, `data/`) ; la base de prod n'a pas pu être lue
+  (MCP non connecté).
+- Écarté : `?1 0000` lu « 1 000 » puis « 0 » (faute d'écriture improbable, masquage cohérent).

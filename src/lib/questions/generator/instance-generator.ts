@@ -84,6 +84,7 @@ import {
 	readExpectedLabyrintheAnswer
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { hasYohakuARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { hasEchiquierAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { hasMotifAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { motifSolutionAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
@@ -432,6 +433,7 @@ function blockAnswerName(kind: BuildKind): string {
 	if (kind === 'robot') return 'le code du robot ou sa case d’arrivée (calculés d’après la scène)';
 	if (kind === 'labyrinthe') return 'le chemin du labyrinthe (tiré avec la grille)';
 	if (kind === 'yohaku') return 'les cases de la grille (la solution écrite dans le bloc)';
+	if (kind === 'echiquier') return 'le tableau de l’échiquier (écrit dans le bloc)';
 	if (kind === 'motif') return 'la dernière étape du motif (dessinée dans le bloc)';
 	if (kind === 'python') return 'le programme Python (solution: du bloc)';
 	if (kind === 'schema-barres') return 'le nombre caché du schéma (?12 dans le bloc)';
@@ -983,6 +985,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				hasRobotToProduce(String(resolvedStatement)) ||
 				hasLabyrintheAParcourir(String(resolvedStatement)) ||
 				hasYohakuARemplir(String(resolvedStatement)) ||
+				hasEchiquierAConstruire(String(resolvedStatement)) ||
 				hasMotifAConstruire(String(resolvedStatement)) ||
 				hasPythonAEcrire(String(resolvedStatement)) ||
 				hasSchemaBarresACompleter(String(resolvedStatement)) ||
@@ -1255,7 +1258,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				// Le juge apparierait une construction avec une autre case (34 tapé ailleurs)
 				if (template.options?.orderIndependent) {
 					errors.push(
-						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'yohaku' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
+						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'yohaku' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
 					);
 				}
 				if (errors.length > 0 || !('answer' in read)) {
@@ -1389,6 +1392,11 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 							const first = child.caseIndex;
 							if (child.spec === null || first === undefined) return [];
 							return child.spec.cases.map((_, k) => first + k);
+						}
+						if (child.type === 'echiquier') {
+							return child.spec?.construire && child.caseIndex !== undefined
+								? [child.caseIndex]
+								: [];
 						}
 						if (
 							child.type === 'yohaku' ||

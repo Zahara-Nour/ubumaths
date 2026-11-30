@@ -251,6 +251,37 @@ describe('buildSerie — grille yohaku à remplir (chantier `outil-yohaku`)', ()
 	});
 });
 
+describe('buildSerie — échiquier à construire (chantier `outil-echiquier`)', () => {
+	const echiquiers = new Map([
+		[
+			'echiquier',
+			modele(
+				'echiquier',
+				[
+					'Construis l’échiquier.',
+					'',
+					'```echiquier',
+					'lignes: prix unitaire ; masse ; prix total',
+					'colonnes: pommes',
+					'cases: 3 €/kg ; 5 kg ; ?',
+					'construire: oui',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('énoncé : le bloc sans case: ni solution: ; corrigé : solution: oui, une seule fois', () => {
+		const serie = buildSerie(echiquiers, [{ templateId: 'echiquier', seed: 1 }]);
+		expect(serie.statement).toContain('```echiquier');
+		expect(serie.statement).toContain('construire: oui');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.statement).not.toContain('solution');
+		expect(serie.solution.match(/solution\s*:/g)).toEqual(['solution:']);
+		expect(serie.solution).toContain('solution: oui');
+	});
+});
+
 describe('buildSerie — motif à continuer (chantier `outil-motif-suivant`)', () => {
 	const motifs = new Map([
 		[
