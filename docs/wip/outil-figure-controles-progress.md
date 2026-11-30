@@ -11,8 +11,8 @@ status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis
 _Mis à jour le 2026-11-30, après #3479._
 
 - **État** : 1a livré (#3472), 1b livré (#3479 : `translation de A vers B`, quadrillage, segment ; § 3). Phase 0 de 1c déjà validée (§ 1, décisions de David).
-- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-figure-controles-1c ../ubumaths-wt-outil-figure-controles origin/main`), puis 1c : `triangle ABC : AB = 6 ; CAB = 40 ; ACB = 75` (angle non adjacent, l'élève calcule l'angle en B), message « 75°, c'est l'angle en C : calcule d'abord l'angle en B. », tests rouges d'abord. Puis la phase 0 de l'outil 71.
-- **En attente de David** : deux cas laissés de 1b, à trancher s'il le veut (§ 3) : image de la flèche tracée en plus (« pas à sa place » aujourd'hui) ; texte « Il manque une partie de l'image. » choisi sans lui.
+- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-figure-controles-1c ../ubumaths-wt-outil-figure-controles origin/main`), puis, en tête de la PR de 1c, le message de la flèche (§ 3, décision 1), puis 1c : `triangle ABC : AB = 6 ; CAB = 40 ; ACB = 75` (angle non adjacent, l'élève calcule l'angle en B), message « 75°, c'est l'angle en C : calcule d'abord l'angle en B. », tests rouges d'abord. Puis la phase 0 de l'outil 71.
+- **En attente de David** : rien (cas de 1b tranchés le 2026-11-30, § 3).
 - **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de `docs/systeme/ubumark.md` est en conflit à CHAQUE fusion : prendre celle de `main`, y remettre ses mentions, et vérifier l'absence de marqueurs (le pre-commit les reformate en `> > > >` et les laisse passer). Lancer aussi `src/lib/ubumark/__tests__` (liste des vérifications connues figée dans un test). Machine chargée : tests à 5 s en lot, verts seuls.
 - **Worktree / branche** : à recréer, `../ubumaths-wt-outil-figure-controles`.
 
@@ -149,3 +149,7 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
   translation) → « Il manque une partie de l'image. » (`TRANSLATION_MISSING_FEEDBACK`). 3 tests rouges
   avant. Laissés : image de la flèche tracée en plus → « pas à sa place » (la flèche n'est pas à
   transformer, phase 0) ; quart de tour → message générique (hors phase 0).
+- **Décisions de David (2026-11-30, « je te suis »)** : (1) image de la flèche tracée en plus → message
+  à part, réponse fausse : « La flèche montre le glissement : elle ne se déplace pas. » (trait qui est
+  l'image de [AB] par la translation, ou qui part de B dans le sens de la flèche avec sa longueur ; à
+  faire en tête de la PR de 1c, test rouge d'abord) ; (2) « Il manque une partie de l'image. » gardé.
