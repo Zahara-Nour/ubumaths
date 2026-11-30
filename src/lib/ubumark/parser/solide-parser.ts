@@ -59,6 +59,8 @@
  *   extrémité qui ne tombe sur aucun point cliquable (sommets nommés, points
  *   déclarés) depuis l'origine imposée, ou depuis aucun point si elle est libre.
  *   `case: N` y est posée par le générateur de questions.
+ * - `solution: oui` (avec `tracer:`, sans `case:`) : la flèche juste est dessinée, sans
+ *   geste (corrigé d'une série imprimée, outil 24).
  * - `tourner:` (facultatif, `oui` ou `non`, chantier `solides-3d`) : l'élève peut
  *   faire tourner la figure à l'écran. Toutes les formes, coupées (`section:`)
  *   et cotées (`cotes:`) comprises, figure à geste (`tracer:`) aussi. Une
@@ -1880,6 +1882,18 @@ export function parseSolideContent(source: string): {
 		if (tracerEntry === undefined) fail(caseEntry.line, 'case: sans objet sans tracer:');
 	}
 	const withCase = caseIndex === undefined ? {} : { caseIndex };
+	// Corrigé (`solution: oui`) : la flèche juste dessinée ; seulement sur un geste, sans case
+	const solutionEntry = seen.get('solution');
+	let solved = false;
+	if (solutionEntry !== undefined) {
+		if (plain(solutionEntry.value) !== 'oui') {
+			fail(solutionEntry.line, `solution « ${solutionEntry.value} » : seulement « oui »`);
+		} else if (tracerEntry === undefined) {
+			fail(solutionEntry.line, 'solution: oui sans objet sans tracer:');
+		} else if (caseEntry !== undefined) {
+			fail(solutionEntry.line, 'solution: oui ne se combine pas avec case:');
+		} else solved = true;
+	}
 
 	const taken = points.find((p) => section?.kind === 'face' && section.names?.includes(p.name));
 	if (taken !== undefined && sectionEntry !== undefined) {
@@ -1919,6 +1933,7 @@ export function parseSolideContent(source: string): {
 			...(plans.length > 0 && { plans }),
 			...(repere !== undefined && { repere }),
 			...(task !== undefined && { task }),
+			...(solved && { solution: true as const }),
 			...(rotate && { rotate: true as const })
 		},
 		errors

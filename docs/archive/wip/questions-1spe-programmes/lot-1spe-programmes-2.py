@@ -1,7 +1,7 @@
 """Écrit les 5 modèles du lot 2 « programmes Python à écrire : suites » de la 1re spé
 dans scripts/questions/1spe-programmes-2/, puis VÉRIFIE chaque variation en vrai Python.
 
-Chantier « questions-1spe-programmes » (journal docs/wip/questions-1spe-programmes-progress.md),
+Chantier « questions-1spe-programmes » (journal docs/archive/wip/questions-1spe-programmes-progress.md),
 décisions D1 (tri) et D2 (forme, rangement, accès) de David (2026-11-29) : un modèle par point,
 rangé sur le nœud du point ; énoncé en mots, début de fonction fourni (`depart:`), 3 variations ;
 boucle exigée (tous les points du lot sont des boucles) ; niveau au-dessus du modèle « lire un
@@ -19,7 +19,7 @@ résultat est un entier, essais loin des égalités) ; jamais `i` ni `e` en vari
 `\\ldots`, pas `\\dots` ; suites jamais constantes (point fixe hors des tirages). `eval:` du moteur
 écrit la puissance `^` (traduite en `**` pour la vérification).
 
-    python3 docs/wip/questions-1spe-programmes/lot-1spe-programmes-2.py scripts/questions/1spe-programmes-2
+    python3 docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-2.py scripts/questions/1spe-programmes-2
 """
 import itertools
 import json
