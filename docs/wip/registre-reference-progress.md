@@ -1,24 +1,25 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : valeurs de la session lues par sept commandes du registre (PR en cours) ; suite : f(x) = … au registre
+status: Q1 (étape 3) : valeurs de la session lues par sept commandes du registre (#3480) ; suite : f(x) = … au registre
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3460._
+_Mis à jour le 2026-11-30, après #3480._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455, #3456 et #3460 mergées.
+- **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434, #3441, #3453, #3455, #3456, #3460 et #3480 mergées.
   #3453 : `.réciproque` est au registre (`reciprocal`), calcul commun avec l'Atelier
   (`mathAST/cli/core/reciprocal-answer.ts`), réponse « formule, départ → arrivée », 25 lignes
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
   Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
   à plusieurs variables est refusée (Q-R7). #3460 : Copier d'une dérivée nommée rend la formule
-  seule (`2x`, la condition « pour … » reste) ; vérif `atelier-calcul` #1620 à jour.
-- **Prochaine action** : (1) PR à part, sonde d'abord (Atelier, `.intégrer`,
-  `.simplifier`) : avec `a := 2`, `.dériver a*x+1` doit répondre 2 comme `.dériver f` (validé
-  sur le principe). (2) Puis `f(x) = …` au registre, avec l'écart V155 (`.dériver g`,
-  g(x) = f(2x)+f(x), non déplié), puis `pnpm math` (étape 4).
+  seule (`2x`, la condition « pour … » reste) ; vérif `atelier-calcul` #1620 à jour. #3480 : une
+  lettre posée (`a := 2`) est lue par `.dériver`, `.simplifier`, `.développer`, `.factoriser`,
+  `.taylor`, `.variations`, `.domaine` du registre (`cli/core/session-values.ts`).
+- **Prochaine action** : `f(x) = …` au registre (phase 0 d'abord), avec l'écart V155
+  (`.dériver g`, g(x) = f(2x)+f(x), non déplié) et `.intégrer f` qui lit f comme une lettre
+  (`f²/2 + C`, l'Atelier : `x²+x+C`), puis `pnpm math` (étape 4).
 - **En attente de David** : rien. Validé le 2026-11-30 : le correctif de
   `.dériver f(x,y) ; y` est resté dans #3456. Q-R6 (formes `√x/x` et `ln(x)/ln(10)`) non tranchée.
   Dits à David, sans réponse, à ne pas traiter sans lui : `.réciproque f+1` (f à deux
@@ -26,7 +27,9 @@ _Mis à jour le 2026-11-30, après #3460._
   calculer… ».
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Copier d'une dérivée nommée garde la condition (`(1/t), pour t > 0`),
+- **Tranché — NE PAS reposer** : avec une lettre posée, `.dériver a*x+1 ; a` (registre `x`, Atelier
+  `0`) et `a := 2x` (registre `a`, Atelier `4x`) sont laissés tels quels, sans écart (cas fabriqués,
+  David, 2026-11-30) ; Copier d'une dérivée nommée garde la condition (`(1/t), pour t > 0`),
   David, 2026-11-30 ; Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
 en 0` refusée dans la PR), Q-L3 (`.limite … avec x > 0` : écart) ; Q-FD1 (`.factoriser` accepte une équation, `.développer` la
   refuse : laissé), Q-FD2 (V152) ; Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
@@ -41,7 +44,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3460 est retiré).
+- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3480 est retiré).
 
 ---
 
