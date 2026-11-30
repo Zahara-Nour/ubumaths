@@ -1,24 +1,24 @@
 ---
 title: Chantier outil-figure-rendu — noms lisibles (37), papier pointé (30)
 date: 2026-11-30
-status: 37 livré (#3468) ; graduations en PR, puis 30
+status: 37 livré (#3468, #3475) ; puis 30
 ---
 
 # Chantier `outil-figure-rendu`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR graduations ouverte._
+_Mis à jour le 2026-11-30, après #3475._
 
-- **État** : 37 livré (#3468) ; graduations lisibles sur téléphone (§ 37 bis) en PR, branche
-  `feat/outil-figure-rendu-graduations`.
-- **Prochaine action** : merger la PR graduations quand la CI est verte, puis phase 0 du 30 (papier pointé).
+- **État** : 37 livré (#3468 noms, #3475 graduations lisibles sur téléphone, § 37 bis). Rien en cours.
+- **Prochaine action** : outil 30 (papier pointé) : worktree `outil-figure-rendu` depuis `origin/main`, constat dans
+  le code puis phase 0 à faire valider par David avant de coder.
 - **En attente de David** : rien.
 - **Pièges en cours** : la garde `block-css-vars.test.ts` refuse une variable CSS lue hors de son composant
   (`--figure-zoom` est dans `HOOKS_WITH_FALLBACK`) ; même module que `figure-controles` et `decoupage-anime` :
   `merge origin/main` avant chaque PR. `RobotCode.svelte.test.ts` a dépassé une fois son délai sur un clic
   (vert seul).
-- **Worktree / branche** : `ubumaths-wt-outil-figure-rendu` / `feat/outil-figure-rendu-graduations`.
+- **Worktree / branche** : retirés après #3475 ; à recréer.
 
 ## Lot
 

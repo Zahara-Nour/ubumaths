@@ -126,6 +126,14 @@ réservés eux aussi), la relecture dans `/dev/modeles` et la publication.
   `ensembles-2de`, appliquée à n'importe quel niveau.
 - Jamais le nom de la plateforme dans un commit (le hook le refuse), une branche ou une PR.
 
+## `automatismes` — un bloc des automatismes du lycée
+
+`/automatismes` seul : la session te liste les blocs des automatismes du lycée (libres, pris, publiés) et
+te demande lequel prendre (`/automatismes proportions` le prend directement). Elle le mène ensuite comme
+le bloc « calcul numérique et algébrique » : 2de, 1re et Tle d'un coup, relevé ligne du BO par ligne,
+questions de structure et phase 0 avec toi, points ⚙ et renvois, un gros lot, relecture dans
+`/dev/modeles`, publication. Elle ne s'arrête que là où il te faut trancher ou écrire en prod.
+
 ## `reprendre` — repartir d'un chantier après un `/clear`
 
 `/reprendre <sujet>` (ou « reprends », « on en était où ? ») : la session retrouve le journal
