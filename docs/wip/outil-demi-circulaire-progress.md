@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR des modèles ouverte._
+_Mis à jour le 2026-11-30, branche commitée, PR pas encore ouverte._
 
 - **État** : 4 variations ajoutées (d8a1484c V4-V5, ebd55761 V6-V7), migration de contenu
-  `20261130184459_questions_cm2_circulaire_fractions_contenu.sql` · **Prochaine action** : merge, puis
+  `20261130184459_questions_cm2_circulaire_fractions_contenu.sql` · **Prochaine action** : `git merge origin/main`, push, PR (aucune revue : contenu), merge, puis
   le push en prod de la migration par David (`pnpm db:migrate` depuis le dépôt principal) ·
   **En attente de David** : pousser la migration en prod · **Pièges en cours** : la base locale
   porte déjà la migration (`db:a-jour` depuis la branche) · **Worktree / branche** :
