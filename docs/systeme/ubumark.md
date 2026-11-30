@@ -1058,6 +1058,14 @@ Danse = 7            ```                                     ```
 ```
 ````
 
+- ` ```circulaire ` en **demi-disque** (outil 88, 5-111, 5-113) : `forme: demi-disque` (défaut
+  `disque`, nœud : `spec.pieShape`, absent pour le disque) — diagramme semi-circulaire, diamètre en
+  bas, secteurs de gauche à droite par le haut (scène : de 270° à 450° depuis midi, `PieScene.half`),
+  chaque secteur fait sa part de 180° (`étiquettes: angles` → « Bus — 84° »). Repères extérieurs
+  gardés au-dessus du diamètre sans se chevaucher (`spreadHalfOutsideMarkers`) ; nom accessible
+  « Diagramme semi-circulaire » ; écran (`StatChart`, dessin coupé sous le diamètre) et PDF lisent la
+  même scène. `forme:` hors ` ```circulaire ` refusé —
+  `src/lib/ubumark/__tests__/stat-chart/demi-disque.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`
