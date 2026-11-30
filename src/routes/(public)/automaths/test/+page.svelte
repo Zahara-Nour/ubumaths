@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { practiceReturn } from '#lib/navigation/return-links.ts';
 	import { goto, replaceState } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { buildSeriesItems, seriesSeedSequence } from '#lib/questions/series-items.ts';
@@ -48,6 +49,8 @@
 	// « En classe » et « Contrôle blanc » : chaque question porte sa durée et son modèle
 	let seriesItems = $state<ClassroomItem[]>([]);
 	let isLoading = $state(true);
+	// Origine de l'entraînement : panier, ou travail libre (`?depuis=travail-libre`)
+	let practice = $derived(practiceReturn(page.url.searchParams));
 	let error = $state<string | null>(null);
 	let assignmentId = $state<string | null>(null);
 	let assessmentTitle = $state<string | null>(null);
@@ -396,10 +399,11 @@
 	}
 
 	/**
-	 * Handle back to cart
+	 * Retour à l'origine de l'entraînement : le panier, ou la page de travail
+	 * libre qui l'a lancé (`?depuis=travail-libre`)
 	 */
 	function handleBackToCart() {
-		goto('/automaths/panier').then(() => {});
+		goto(practice.href).then(() => {});
 	}
 
 	/**
@@ -656,6 +660,7 @@
 					onRestart={handleSeriesRestart}
 					onStart={handleSeriesStarted}
 					onBack={handleBack}
+					{practice}
 					assessmentTitle={assignmentId ? assessmentTitle || undefined : undefined}
 					inEvaluation={!!assignmentId}
 					collectOnly={!!attemptId}
@@ -695,6 +700,7 @@
 					sameQuestions={seriesSeed !== undefined}
 					onRestart={handleFlashRestart}
 					onBack={handleBackToCart}
+					{practice}
 					traceRecorder={seriesTraceRecorder}
 				/>
 			{/key}
@@ -708,6 +714,7 @@
 					sameQuestions={seriesSeed !== undefined}
 					onRestart={handleFlashRestart}
 					onBack={handleBackToCart}
+					{practice}
 					traceRecorder={seriesTraceRecorder}
 					{buddyGain}
 					{mathouNews}
