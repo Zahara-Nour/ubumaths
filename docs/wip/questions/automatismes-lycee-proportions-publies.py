@@ -25,6 +25,8 @@ Décisions et pièges du lot :
   exigée par `requiredForm` : motif sur la fraction réduite `{{pn}}/{{pd}}` (le modèle n'a pas
   l'option `reducedFractions`, qu'on ne change pas ici) ; trois conditions écartent les tirages où
   deux erreurs prévues auraient la même valeur.
+- P3 (11f91d46) v4 : case `acceptPercent` (un pourcentage est une proportion, décision de David du
+  2026-11-30) : fraction irréductible, décimal ou pourcentage, la consigne le dit.
 - P3 (11f91d46) : le modèle porte `reducedFractions: strict` (option du modèle, inchangée) : une
   fraction non réduite vaut ½ point partout, la consigne le dit. (v4) deux proportions en mots,
   produit toujours décimal exact (`mod(pd,3) != 0`), pour que décimal et pourcentage puissent être
@@ -403,7 +405,7 @@ MSG_P3A_3 = 'Tu as donné la seconde proportion seulement : elle porte sur la pa
 P3_MOTS = variation(
     mot('s1', MOTS_MAJ) + ' des élèves d\'un collège sont en sixième ; parmi eux, ' + mot('s2', MOTS_MIN)
     + ' font de l\'escrime.\n\nQuelle proportion des élèves du collège sont des élèves de sixième '
-    'qui font de l\'escrime ? Réponds par une fraction irréductible ou un nombre décimal.\n\nProportion : $?$',
+    'qui font de l\'escrime ? Réponds par une fraction irréductible, un nombre décimal ou un pourcentage.\n\nProportion : $?$',
     [var('s1', '0..4'), var('s2', '0..4'), var('na1', choisir('s1', [1, 1, 1, 3, 1])),
      var('da1', choisir('s1', [2, 3, 4, 5, 10])), var('na2', choisir('s2', [1, 1, 1, 3, 1])),
      var('da2', choisir('s2', [2, 3, 4, 5, 10])), var('g3', 'eval:gcd((na1)*(na2),(da1)*(da2))'),
@@ -413,13 +415,13 @@ P3_MOTS = variation(
                'Proportions additionnées'),
         erreur('\\dfrac{ {{na1}} }{ {{da1}} }', MSG_P3A_2, 'Première proportion seule'),
         erreur('\\dfrac{ {{na2}} }{ {{da2}} }', MSG_P3A_3, 'Seconde proportion seule'),
-    ])],
+    ], {'acceptPercent': True})],
     [
         'Prendre ' + mot('s2', MOTS_MIN) + ' d\'une partie qui représente $\\dfrac{ {{na1}} }{ {{da1}} }$ '
         'du tout, c\'est multiplier les deux proportions.',
         '$\\dfrac{ {{na1}} }{ {{da1}} }\\times\\dfrac{ {{na2}} }{ {{da2}} }=\\dfrac{ '
         '{{eval:(na1)*(na2)}} }{ {{eval:(da1)*(da2)}} }{{if:g3>1|=\\dfrac{ {{pn}} }{ {{pd}} }|}}'
-        '$, soit $' + couleur('\\dfrac{ {{pn}} }{ {{pd}} }') + '={{eval:(pn)/(pd);d}}$.',
+        '$, soit $' + couleur('\\dfrac{ {{pn}} }{ {{pd}} }') + '={{eval:(pn)/(pd);d}}={{eval:100*(pn)/(pd);d}}\\,\\%$.',
     ],
     'Prendre une proportion d\'une partie du tout : quelle opération relie les deux proportions ?',
     ['s1 != s2', 'mod(pd,3) != 0'],
@@ -457,8 +459,10 @@ V3_E = {'p1': 25, 'p2': 80}
 SPECS_P3 = [
     spec('Un quart puis la moitié : 1/8', 0, {'s1': 2, 's2': 0}, 'correct', ['\\frac{1}{8}']),
     spec('Même proportion en décimal', 0, {'s1': 2, 's2': 0}, 'correct', ['0{,}125']),
-    spec('Pourcentage : refusé par le modèle (contrainte `percent`)', 0, {'s1': 2, 's2': 0}, 'bad_form',
+    spec('Même proportion en pourcentage (acceptPercent)', 0, {'s1': 2, 's2': 0}, 'correct',
          ['12{,}5\\%']),
+    spec('Pourcentage d\'une autre valeur : faux', 0, {'s1': 2, 's2': 0}, 'incorrect', ['1{,}25\\%']),
+    spec('1/5 en pourcentage', 0, {'s1': 3, 's2': 1}, 'correct', ['20\\%']),
     spec('Trois cinquièmes d\'un tiers : 1/5', 0, {'s1': 3, 's2': 1}, 'correct', ['\\frac{1}{5}']),
     spec('1/5 en décimal', 0, {'s1': 3, 's2': 1}, 'correct', ['0{,}2']),
     spec('Fraction non réduite 2/16 : refusée', 0, {'s1': 2, 's2': 0}, 'bad_form',

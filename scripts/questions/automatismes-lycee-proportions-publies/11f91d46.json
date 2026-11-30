@@ -224,7 +224,7 @@
 			"requiredForm": "fraction"
 		},
 		{
-			"statement": "{{if:s1==0|La moitié|{{if:s1==1|Un tiers|{{if:s1==2|Un quart|{{if:s1==3|Trois cinquièmes|Un dixième}}}}}}}} des élèves d'un collège sont en sixième ; parmi eux, {{if:s2==0|la moitié|{{if:s2==1|un tiers|{{if:s2==2|un quart|{{if:s2==3|trois cinquièmes|un dixième}}}}}}}} font de l'escrime.\n\nQuelle proportion des élèves du collège sont des élèves de sixième qui font de l'escrime ? Réponds par une fraction irréductible ou un nombre décimal.\n\nProportion : $?$",
+			"statement": "{{if:s1==0|La moitié|{{if:s1==1|Un tiers|{{if:s1==2|Un quart|{{if:s1==3|Trois cinquièmes|Un dixième}}}}}}}} des élèves d'un collège sont en sixième ; parmi eux, {{if:s2==0|la moitié|{{if:s2==1|un tiers|{{if:s2==2|un quart|{{if:s2==3|trois cinquièmes|un dixième}}}}}}}} font de l'escrime.\n\nQuelle proportion des élèves du collège sont des élèves de sixième qui font de l'escrime ? Réponds par une fraction irréductible, un nombre décimal ou un pourcentage.\n\nProportion : $?$",
 			"variables": [
 				{
 					"name": "s1",
@@ -267,6 +267,7 @@
 			"blanks": [
 				{
 					"expectedAnswer": "\\dfrac{ {{pn}} }{ {{pd}} }",
+					"acceptPercent": true,
 					"expectedErrors": [
 						{
 							"answer": "\\dfrac{ {{eval:(na1)*(da2)+(na2)*(da1)}} }{ {{eval:(da1)*(da2)}} }",
@@ -289,7 +290,7 @@
 			"correction": {
 				"steps": [
 					"Prendre {{if:s2==0|la moitié|{{if:s2==1|un tiers|{{if:s2==2|un quart|{{if:s2==3|trois cinquièmes|un dixième}}}}}}}} d'une partie qui représente $\\dfrac{ {{na1}} }{ {{da1}} }$ du tout, c'est multiplier les deux proportions.",
-					"$\\dfrac{ {{na1}} }{ {{da1}} }\\times\\dfrac{ {{na2}} }{ {{da2}} }=\\dfrac{ {{eval:(na1)*(na2)}} }{ {{eval:(da1)*(da2)}} }{{if:g3>1|=\\dfrac{ {{pn}} }{ {{pd}} }|}}$, soit $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{pn}} }{ {{pd}} }}={{eval:(pn)/(pd);d}}$."
+					"$\\dfrac{ {{na1}} }{ {{da1}} }\\times\\dfrac{ {{na2}} }{ {{da2}} }=\\dfrac{ {{eval:(na1)*(na2)}} }{ {{eval:(da1)*(da2)}} }{{if:g3>1|=\\dfrac{ {{pn}} }{ {{pd}} }|}}$, soit $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{pn}} }{ {{pd}} }}={{eval:(pn)/(pd);d}}={{eval:100*(pn)/(pd);d}}\\,\\%$."
 				]
 			},
 			"hint": "Prendre une proportion d'une partie du tout : quelle opération relie les deux proportions ?"
@@ -716,17 +717,40 @@
 			"answers": ["0{,}125"]
 		},
 		{
-			"description": "Pourcentage : refusé par le modèle (contrainte `percent`)",
+			"description": "Même proportion en pourcentage (acceptPercent)",
 			"variationIndex": 4,
 			"variables": {
 				"s1": "2",
 				"s2": "0"
 			},
 			"expected": {
-				"status": "bad_form",
-				"constraintViolations": ["form"]
+				"status": "correct"
 			},
 			"answers": ["12{,}5\\%"]
+		},
+		{
+			"description": "Pourcentage d'une autre valeur : faux",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1{,}25\\%"]
+		},
+		{
+			"description": "1/5 en pourcentage",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "3",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20\\%"]
 		},
 		{
 			"description": "Trois cinquièmes d'un tiers : 1/5",

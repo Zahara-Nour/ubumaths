@@ -28,12 +28,11 @@ Décisions et pièges :
 - N2 : écritures justes toutes équivalentes à p × N / 100 (fractions, décimal, raccourci). Le piège
   N / p vaut une écriture JUSTE quand p = 10 (N/10) : condition `t == 2 or p != 10`.
   v1 : p multiple de 5 (on ne calcule pas : « 35 % de 240 » n'est jamais calculé). v2 : p parmi
-  1, 10, 25, 50 (bornes de 4-056 ; 75 % et 20 % de la fiche sortent des bornes du cycle 4).
-- N3 : résultats = demi-entiers h/2 (h de 36 à 48), écrits par 50 % de h, 25 % de 2h, 10 % de 5h,
-  1 % de 50h : écart d'au moins 0,5 entre deux résultats, valeurs toutes distinctes, calcul
-  mental par ÷2, ÷4, ÷10, ÷100. p parmi 50, 25, 10, 1 (bornes de 4-056) : pas de 5 % ni de 20 %
-  (écart à la fiche, à trancher). Les quatre taux sont donc toujours les mêmes ; seules les
-  quantités changent, et leur ordre (donc le gagnant) est tiré au hasard.
+  1, 10, 20, 25, 50 (bornes de 4-056 : a = 100, 50, 25, 10, 1 et « 20 % de 120 » ; 75 % hors bornes).
+- N3 : résultats = demi-entiers h/2 (h de 36 à 48), écrits par 50 % de h, 25 % de 2h, 10 % de 5h et,
+  sur la 4e ligne, 1 % de 50h ou 20 % de 5h/2 (h pair : quantité entière) : écart d'au moins 0,5
+  entre deux résultats, valeurs toutes distinctes, calcul mental par ÷2, ÷4, ÷10 et ÷100 ou ÷5.
+  Pas de 5 % (hors bornes de 4-056). 20 % ajouté sur la décision de David du 2026-11-30.
 
 Usage : python3 docs/wip/questions/automatismes-lycee-proportions-neufs.py
 """
@@ -257,6 +256,8 @@ V2 = {1: ('\\dfrac{ {{N}} }{100}', '0{,}01\\times{{N}}', '\\dfrac{ {{N}} }{10}',
           'le centième'),
       10: ('\\dfrac{ {{N}} }{10}', '0{,}1\\times{{N}}', '\\dfrac{ {{N}} }{100}', '10\\times{{N}}',
            'le dixième'),
+      20: ('\\dfrac{ {{N}} }{5}', '0{,}2\\times{{N}}', '\\dfrac{ {{N}} }{20}', '0{,}02\\times{{N}}',
+           'le cinquième'),
       25: ('\\dfrac{ {{N}} }{4}', '0{,}25\\times{{N}}', '\\dfrac{ {{N}} }{25}', '0{,}4\\times{{N}}',
            'le quart'),
       50: ('\\dfrac{ {{N}} }{2}', '0{,}5\\times{{N}}', '\\dfrac{ {{N}} }{50}', '0{,}05\\times{{N}}',
@@ -272,13 +273,13 @@ def n2_v2():
             'écritures (sans les calculer).\n\n' + bloc_choix(*items, plusieurs=True))
     return variation(
         stmt,
-        [var('p', '1|10|25|50'), var('n', '6..30'), var('N', 'eval:20*n')],
+        [var('p', '1|10|20|25|50'), var('n', '6..30'), var('N', 'eval:20*n')],
         [{'expectedAnswer': '0;1;2'}],
         corrige_n2('Pour ce taux, prendre ' + chaine('p', [(k, V2[k][4]) for k in V2]) +
                    ' de la quantité est un raccourci : les trois premières écritures donnent le même '
                    'résultat. Les deux autres ne multiplient pas la quantité par $\\dfrac{ {{p}} }{100}$.'),
-        'Certains pourcentages se calculent par un raccourci (la moitié, le quart, le dixième, le '
-        'centième). Pour chaque écriture, demande-toi si elle revient à multiplier par $\\dfrac{p}{100}$.')
+        'Certains pourcentages se calculent par un raccourci (la moitié, le quart, le cinquième, le '
+        'dixième, le centième). Pour chaque écriture, demande-toi si elle revient à multiplier par $\\dfrac{p}{100}$.')
 
 
 def n2():
@@ -293,7 +294,7 @@ def n2():
     v = dict(v, p=45, pp=9, t=2, n=20, N=400)
     specs += [spec('45 % de 400 (N × 100 / p) : juste', 0, v, 'correct', ['0;1;2']),
               spec('Erreur : N × 100 / p cochée', 0, v, 'incorrect', ['0;1;2;3'])]
-    for p, ns in ((25, 16), (1, 30), (50, 8)):
+    for p, ns in ((25, 16), (1, 30), (50, 8), (20, 15)):
         v = {'p': p, 'n': ns, 'N': 20 * ns}
         specs += [spec(f'{p} % de {20 * ns} : raccourci, décimal et fraction', 1, v, 'correct', ['0;1;2']),
                   spec(f'{p} % : la première fausse cochée', 1, v, 'incorrect', ['0;1;2;3']),
@@ -304,7 +305,7 @@ def n2():
     ecrire('n2-calculs-de-p-pourcent', modele(
         'Reconnaître les calculs qui donnent p % de N',
         "Cocher toutes les écritures qui donnent p % d'une quantité N, sans calculer : fractions, "
-        "écriture décimale, raccourcis (moitié, quart, dixième).",
+        "écriture décimale, raccourcis (moitié, quart, cinquième, dixième).",
         ['4'], 30, vs, specs))
 
 
@@ -316,27 +317,29 @@ def n3_var(plus):
     ext = 'm' if plus else 'n'
     mot = 'plus grand' if plus else 'plus petit'
     items = ['$ 50\\,\\% $ de $ {{eval:x;d}} $', '$ 25\\,\\% $ de $ {{eval:2*y;d}} $',
-             '$ 10\\,\\% $ de $ {{eval:5*z;d}} $', '$ 1\\,\\% $ de $ {{eval:50*t;d}} $']
+             '$ 10\\,\\% $ de $ {{eval:5*z;d}} $', '$ {{r}}\\,\\% $ de $ {{eval:Q;d}} $']
     stmt = ('Sans calculatrice, lequel de ces quatre résultats est le ' + mot + ' ?\n\n' +
             bloc_choix(*items))
+    # 4e ligne : 1 % de 50t ou 20 % de 5t/2 (t pair : quantité entière), résultat t/2 dans les deux cas
     variables = [var('x', '36..48'), var('y', '36..48'), var('z', '36..48'), var('t', '36..48'),
+                 var('r', '1|20'), var('k4', 'eval:min(abs(r-1),1)'), var('Q', 'eval:t*(100-95*k4)/2'),
                  var('m', 'eval:max(max(x,y),max(z,t))'), var('n', 'eval:min(min(x,y),min(z,t))')]
-    conditions = ['x != y', 'x != z', 'x != t', 'y != z', 'y != t', 'z != t']
+    conditions = ['x != y', 'x != z', 'x != t', 'y != z', 'y != t', 'z != t', 'r == 1 or mod(t,2) == 0']
     gagnant = chaine_indices([('x', 0), ('y', 1), ('z', 2), ('t', 3)], ext)
     nom = chaine_indices([('x', '50\\,\\%\\text{ de } {{eval:x;d}}'), ('y', '25\\,\\%\\text{ de } {{eval:2*y;d}}'),
-                          ('z', '10\\,\\%\\text{ de } {{eval:5*z;d}}'), ('t', '1\\,\\%\\text{ de } {{eval:50*t;d}}')], ext)
+                          ('z', '10\\,\\%\\text{ de } {{eval:5*z;d}}'), ('t', '{{r}}\\,\\%\\text{ de } {{eval:Q;d}}')], ext)
     corrige = [
-        '$50\\,\\%$ d\'un nombre en est la moitié, $25\\,\\%$ le quart, $10\\,\\%$ le dixième et '
-        '$1\\,\\%$ le centième.',
+        '$50\\,\\%$ d\'un nombre en est la moitié, $25\\,\\%$ le quart, $20\\,\\%$ le cinquième, '
+        '$10\\,\\%$ le dixième et $1\\,\\%$ le centième.',
         '$$ \\begin{array}{rcl} 50\\,\\%\\text{ de } {{eval:x;d}} & = & {{eval:x/2;d}} \\\\ '
         '25\\,\\%\\text{ de } {{eval:2*y;d}} & = & {{eval:y/2;d}} \\\\ '
         '10\\,\\%\\text{ de } {{eval:5*z;d}} & = & {{eval:z/2;d}} \\\\ '
-        '1\\,\\%\\text{ de } {{eval:50*t;d}} & = & {{eval:t/2;d}} \\end{array} $$',
+        '{{r}}\\,\\%\\text{ de } {{eval:Q;d}} & = & {{eval:t/2;d}} \\end{array} $$',
         'Le ' + mot + ' résultat est celui de $' + couleur(nom) + '$.']
     return variation(
         stmt, variables, [{'expectedAnswer': gagnant}], corrige,
         'Les résultats sont proches : calcule-les tous. Pour chaque pourcentage, cherche un raccourci '
-        '(la moitié, le quart, le dixième, le centième) plutôt que de multiplier.',
+        '(la moitié, le quart, le cinquième, le dixième, le centième) plutôt que de multiplier.',
         conditions)
 
 
@@ -344,7 +347,7 @@ def n3():
     vs = [n3_var(True), n3_var(False)]
     specs = []
     # 20, 19, 22, 18,5 ; max = z (2), min = t (3)
-    v = {'x': 40, 'y': 38, 'z': 44, 't': 37, 'm': 44, 'n': 37}
+    v = {'x': 40, 'y': 38, 'z': 44, 't': 37, 'r': 1, 'k4': 0, 'Q': 1850, 'm': 44, 'n': 37}
     specs += [spec('20 ; 19 ; 22 ; 18,5 : le plus grand = 10 % de 220', 0, v, 'correct', ['2']),
               spec('Erreur : le plus grand taux (50 %)', 0, v, 'incorrect', ['0']),
               spec('Erreur : la plus grande quantité (1 % de 1 850)', 0, v, 'incorrect', ['3']),
@@ -352,14 +355,20 @@ def n3():
               spec('20 ; 19 ; 22 ; 18,5 : le plus petit = 1 % de 1 850', 1, v, 'correct', ['3']),
               spec('Erreur : le plus grand taux (50 %) pris pour le plus petit résultat', 1, v, 'incorrect', ['0']),
               spec('Erreur : 10 % de 220 (le plus grand) pour le plus petit', 1, v, 'incorrect', ['2'])]
-    v = {'x': 36, 'y': 47, 'z': 39, 't': 42, 'm': 47, 'n': 36}
+    v = {'x': 36, 'y': 47, 'z': 39, 't': 42, 'r': 1, 'k4': 0, 'Q': 2100, 'm': 47, 'n': 36}
     specs += [spec('18 ; 23,5 ; 19,5 ; 21 : le plus grand = 25 % de 94', 0, v, 'correct', ['1']),
               spec('18 ; 23,5 ; 19,5 ; 21 : le plus petit = 50 % de 36', 1, v, 'correct', ['0']),
               spec('Réponse vide : rien de coché', 0, v, 'empty', [''])]
+    # 4e ligne à 20 % : 20 % de 115 = 23 (t = 46) ; 19 ; 18 ; 22 ; 23 → max = 20 % de 115, min = 25 % de 72
+    v = {'x': 38, 'y': 36, 'z': 44, 't': 46, 'r': 20, 'k4': 1, 'Q': 115, 'm': 46, 'n': 36}
+    specs += [spec('19 ; 18 ; 22 ; 23 : le plus grand = 20 % de 115', 0, v, 'correct', ['3']),
+              spec('Erreur : 10 % de 220 pour le plus grand', 0, v, 'incorrect', ['2']),
+              spec('19 ; 18 ; 22 ; 23 : le plus petit = 25 % de 72', 1, v, 'correct', ['1']),
+              spec('Erreur : 20 % de 115 pour le plus petit', 1, v, 'incorrect', ['3'])]
     ecrire('n3-comparer-pourcentages-de-quantites', modele(
         'Comparer des pourcentages de quantités',
         "Trouver le plus grand (ou le plus petit) de quatre résultats « p % de N » dont les valeurs "
-        "sont proches, en utilisant les raccourcis (moitié, quart, dixième, centième).",
+        "sont proches, en utilisant les raccourcis (moitié, quart, cinquième, dixième, centième).",
         ['4'], 45, vs, specs))
 
 
