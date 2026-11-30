@@ -41,7 +41,7 @@ export class OutilsError extends Error {}
 
 // Constantes
 
-export const MAX_EN_COURS = 5;
+export const MAX_EN_COURS = 10;
 export const PREFIXE_SUJET = 'outil-';
 const NOM_DE_LOT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
