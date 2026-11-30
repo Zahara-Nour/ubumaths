@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant la PR._
+_Mis à jour le 2026-12-01, à l'ouverture de la PR._
 
-- **État** : correctif codé, vu au vrai clavier (ordi, iPhone) · **Prochaine action** : typecheck fait (0 erreur), relire la revue Sonnet (relancer `code-reviewer` si elle est perdue), regarder « minutes » en minuscules (`\min utes`, laissé tel quel), puis push, PR, `pnpm pr:merger` ·
+- **État** : correctif codé, revu (Sonnet, corrigé), vu au vrai clavier (ordi, iPhone), typecheck 0 erreur · **Prochaine action** : CI de la PR puis `pnpm pr:merger` ; « minutes » en minuscules reste `\min utes` (min droit + utes), laissé tel quel ·
   **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-case-unite-raccourcis`, `fix/case-unite-raccourcis`
 
@@ -25,8 +25,9 @@ Demandé par David le 2026-12-01 (« corrige le problème avec Minutes »), rele
 `withoutDurationWordShortcuts` (`composite-duration.ts`) retire de la table du champ les raccourcis dont
 les lettres se trouvent dans un nom de durée (minuscules, majuscule initiale, capitales), sauf `min` ;
 `FillBlanksInput.svelte` le pose sur les champs qui portent une case à unité, au `pointerdown` / `focusin`
-(avant l'ouverture du clavier, comme le `smartFence` des cases intervalles), et rend la table d'origine au
-démontage.
+(avant l'ouverture du clavier, comme le `smartFence` des cases intervalles). Revue Sonnet : restaurer la table au
+démontage réaffectait les raccourcis d'un champ focalisé à chaque relance de l'effet (clavier refermé, bug
+du 2026-10-01) → la table n'est jamais rendue, et rien n'est affecté quand le filtre ne retire rien.
 
 Vu : `e2e/verifs/durees-ecritures.spec.ts` (ordi Chrome et iPhone) : « 4 Heures 8 Minutes » rangé
 `4\,Heures\,8\,Minutes` et affiché tel quel, juste.

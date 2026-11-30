@@ -110,6 +110,11 @@ test('case à unité — les noms de durée restent en lettres (raccourcis de Ma
 		const result = await answer(page, typed);
 		expect(result.stored, typed).toContain(stored);
 		expect(result.state, typed).toBe('Case 1 : juste');
+		if (typed === '248 minutes') {
+			await page.screenshot({
+				path: '.captures/verifs/programme/case-unite-minutes-minuscules.png'
+			});
+		}
 		if (typed === '4 Heures 8 Minutes') {
 			await page.screenshot({ path: '.captures/verifs/programme/case-unite-minutes.png' });
 		}

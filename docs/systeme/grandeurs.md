@@ -220,7 +220,9 @@ unité (« 2 J 5 h » : J = joule, refusé). « et » (casse indifférente, « E
 avant l'ouverture du clavier, les raccourcis dont les lettres se trouvent dans un nom de durée
 (`withoutDurationWordShortcuts`, posé par `FillBlanksInput.svelte` comme le `smartFence` des cases
 intervalles) : « Minutes » s'affiche « Minutes », plus « M ∈ utes » (`in` → `\in`), « années » plus
-« a∩ées ». `min` est gardé (il s'affiche « min »). La lecture défait toujours ces raccourcis
+« a∩ées ». `min` est gardé (il s'affiche « min »). La table n'est jamais rendue (le champ disparaît avec la
+question) et rien n'est affecté quand le filtre ne retire rien : réaffecter les raccourcis d'un champ
+focalisé refermerait le clavier virtuel. La lecture défait toujours ces raccourcis
 (`undoShortcuts`) pour les autres champs.
 
 Nombre mal écrit devant l'unité (`36, mm`, `,036 m` : virgule sans décimale ou sans chiffre avant) : `malformedNumberQuantity` le relit sans rien deviner côté élève. Valeur relue juste → refus avec le message de forme (`numberWritingAtFault`, `bad_form`) ; valeur fausse → faux, comme la saisie bien écrite ; unité illisible → « Unité inconnue ».

@@ -541,7 +541,8 @@
 	 *
 	 * Case à unité : de même, le champ qui la contient perd les raccourcis de MathLive dont
 	 * les lettres se trouvent dans un nom de durée (`withoutDurationWordShortcuts` :
-	 * « Minutes » ne devient plus `M\in utes`, « années » plus `a\capées`).
+	 * « Minutes » ne devient plus `M\in utes`, « années » plus `a\capées`), une fois, et
+	 * ne les retrouve pas.
 	 *
 	 * ⚠️ Le réglage se pose AVANT que le clavier ne s'ouvre (`pointerdown` en capture,
 	 * puis `focusin` pour le Tab), une seule fois, et jamais au `focusout` : toute
@@ -567,16 +568,12 @@
 		let applied = false;
 		// Champs dont smartFence a été coupé → leur réglage d'origine
 		const smartFenceBefore = new Map<MathfieldElement, boolean>();
-		// Champs dont les raccourcis ont été filtrés → leur table d'origine
-		const shortcutsBefore = new Map<MathfieldElement, MathfieldElement['inlineShortcuts']>();
 
 		const restoreFieldOptions = () => {
 			for (const [field, value] of smartFenceBefore) {
 				if (field.smartFence !== value) field.smartFence = value;
 			}
 			smartFenceBefore.clear();
-			for (const [field, shortcuts] of shortcutsBefore) field.inlineShortcuts = shortcuts;
-			shortcutsBefore.clear();
 		};
 		const restoreDefault = () => {
 			if (!applied) return;
@@ -591,12 +588,18 @@
 			if (!smartFenceBefore.has(target)) smartFenceBefore.set(target, target.smartFence);
 			target.smartFence = false;
 		};
-		/** Raccourcis qui changent un nom de durée coupés sur un champ à case à unité, une fois */
+		/**
+		 * Raccourcis qui changent un nom de durée coupés sur un champ à case à unité. Jamais
+		 * rendus (le champ disparaît avec la question), et rien n'est affecté quand il n'y a
+		 * plus rien à retirer : une relance de l'effet sur un champ focalisé ne referme pas
+		 * le clavier.
+		 */
 		const removeDurationWordShortcuts = (target: EventTarget | null) => {
-			if (!isMathField(target) || shortcutsBefore.has(target)) return;
+			if (!isMathField(target)) return;
 			if (!target.getPrompts().some((id) => unitIds.includes(id))) return;
-			shortcutsBefore.set(target, target.inlineShortcuts);
-			target.inlineShortcuts = withoutDurationWordShortcuts(target.inlineShortcuts);
+			const filtered = withoutDurationWordShortcuts(target.inlineShortcuts);
+			if (Object.keys(filtered).length === Object.keys(target.inlineShortcuts).length) return;
+			target.inlineShortcuts = filtered;
 		};
 		const beforeKeyboardOpens = (event: PointerEvent) => {
 			disableSmartFence(event.target);
