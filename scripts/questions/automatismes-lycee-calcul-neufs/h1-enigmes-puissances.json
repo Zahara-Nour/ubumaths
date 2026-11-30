@@ -1,8 +1,9 @@
 {
+	"id": "62694d9b-38a2-459c-95df-a13027e241ad",
 	"title": "Énigmes de puissances",
 	"description": "Énigmes sur les puissances : exposant d'une somme de deux puissances égales, signe de (−1) puissance n + p selon la parité de n, mise en facteur dans b^(n+c) − b^n.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 13,
 	"delay": 45,
 	"status": "draft",
 	"variations": [
@@ -329,5 +330,9 @@
 			},
 			"answers": ["5"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": null
+	}
 }
