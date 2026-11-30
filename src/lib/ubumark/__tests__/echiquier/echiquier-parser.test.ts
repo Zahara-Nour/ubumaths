@@ -35,6 +35,9 @@ describe('parseEchiquierContent — nominal', () => {
 			choixColonnes: ['oranges', 'pommes', 'total'],
 			donnees: ['?', '3 €/kg', '5 kg'],
 			construire: true,
+			griser: false,
+			lignesGrises: [],
+			colonnesGrises: [],
 			solution: false,
 			masque: false
 		});
@@ -160,8 +163,8 @@ describe('parseEchiquierContent — erreurs d’auteur', () => {
 	});
 
 	it('clé inconnue, clé en double', () => {
-		expect(erreurs('lignes: a', 'colonnes: x', 'cases: 1', 'griser: a').join(' ')).toMatch(
-			/clé « griser » inconnue/
+		expect(erreurs('lignes: a', 'colonnes: x', 'cases: 1', 'colorier: a').join(' ')).toMatch(
+			/clé « colorier » inconnue/
 		);
 		expect(erreurs('lignes: a', 'lignes: b', 'colonnes: x', 'cases: 1').join(' ')).toMatch(
 			/déjà donnée ligne 1/

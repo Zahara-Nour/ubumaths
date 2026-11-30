@@ -186,3 +186,73 @@ describe('évaluation notée', () => {
 		expect(findUnmaskedAnswers(ENONCE)).toEqual(['echiquier']);
 	});
 });
+
+describe('griser (PR 2)', () => {
+	const GRISER = [
+		'lignes: prix unitaire ; masse ; prix total',
+		'colonnes: pommes ; poires',
+		'cases: 3 €/kg | 4 €/kg ; 5 kg | 2 kg ; ? | ',
+		'construire: oui',
+		'griser: poires'
+	];
+	const ENONCE_GRISER = `Construis l'échiquier, puis grise ce qui ne sert pas.\n\n${echiquier(...GRISER)}`;
+
+	it('réponse attendue : le tableau et sa colonne à griser ; juste seulement grisée', () => {
+		const instance = generate(template({ statement: ENONCE_GRISER }));
+		const attendu = instance.blanks![0].expectedAnswerLatex!;
+		expect(JSON.parse(attendu).colonnesGrises).toEqual([1]);
+		const tableau = {
+			lignes: ['prix unitaire', 'masse', 'prix total'],
+			colonnes: ['pommes', 'poires'],
+			cases: [
+				['3 €/kg', '4 €/kg'],
+				['5 kg', '2 kg'],
+				['?', '']
+			]
+		};
+		expect(isBlankValueCorrect(ecrireTableau(tableau), instance.blanks![0], instance)).toBe(false);
+		expect(
+			isBlankValueCorrect(
+				ecrireTableau({ ...tableau, colonnesGrises: [1] }),
+				instance.blanks![0],
+				instance
+			)
+		).toBe(true);
+	});
+
+	it('évaluation notée : `griser: ?`, les colonnes à griser ne partent pas', () => {
+		const full = generate(template({ statement: ENONCE_GRISER }));
+		const { statement } = toPublicQuestion(full, { position: 0, delaySeconds: 20 });
+		const corps = statement.split('```echiquier\n')[1].split('\n```')[0];
+		expect(corps).toMatch(/^griser: \?$/m);
+		expect(corps).not.toMatch(/griser: poires/);
+		const masque = parseEchiquierContent(corps);
+		expect(masque.errors).toEqual([]);
+		expect(masque.spec?.griser).toBe(true);
+		expect(findUnmaskedAnswers(statement)).toEqual([]);
+	});
+
+	it('`Griser :` écrit en tête du bloc, en majuscules : masqué aussi', () => {
+		const enTete = `Grise ce qui ne sert pas.\n\n${echiquier('Griser : poires', ...GRISER.slice(0, -1))}`;
+		const full = generate(template({ statement: enTete }));
+		const { statement } = toPublicQuestion(full, { position: 0, delaySeconds: 20 });
+		expect(statement).not.toMatch(/poires\s*$/m);
+		expect(statement).not.toMatch(/griser\s*:\s*poires/i);
+		expect(statement).toMatch(/^griser: \?$/m);
+		expect(findUnmaskedAnswers(statement)).toEqual([]);
+	});
+
+	it('la garde voit une ligne `griser:` restée en clair', () => {
+		const fuite = [
+			'```echiquier',
+			'case: 0',
+			'choix lignes: masse ; prix',
+			'choix colonnes: pommes ; poires',
+			'données: 2 kg ; ?',
+			'construire: oui',
+			'griser: poires',
+			'```'
+		].join('\n');
+		expect(findUnmaskedAnswers(fuite)).toEqual(['echiquier']);
+	});
+});
