@@ -1,7 +1,7 @@
 ---
 title: Outils manquants — lots pour des sessions en parallèle
 date: 2026-11-28
-status: lots écrits le 2026-11-28 ; aucun lot en cours
+status: lots écrits le 2026-11-28 ; 3 lots ouverts le 2026-11-30 (88, 104, 105), libres
 ---
 
 # Outils manquants : lots pour des sessions en parallèle
@@ -69,3 +69,6 @@ par lot (worktree + Claude avec Remote Control, dans tmux) ; chaque session suit
 | `valeur-absolue-distance`     | 79                                  | mathAST (équivalence)                                                    | fait (#3331, 2026-11-28)        | lot mathAST (règle 1) ; revue de Seconde                                                                                                                                                                                                                   |
 | `engrenages`                  | 52                                  | bloc neuf                                                                | fait (#3311, 2026-11-28)        | aucun point du programme : en dernier                                                                                                                                                                                                                      |
 | `remarques-ecritures-exactes` | 95                                  | mathAST (`superflu/rules.ts` : produits, fraction simplifiable)          | fait (#3416, #3419, 2026-11-29) | lot mathAST (règle 1) ; les remarques jugent toutes les cases, avec ou sans forme : mesurer ce qui change sur les specs en prod avant de toucher une règle                                                                                                 |
+| `demi-circulaire`             | 88                                  | ` ```circulaire ` (demi-disque, 180°)                                    |                                 | 5-111, 5-113 ; phase 0 validée par David le 2026-11-29                                                                                                                                                                                                     |
+| `robot-executer`              | 104                                 | ` ```robot ` (geste neuf : toucher la case d'arrivée)                    |                                 | 6-195, 6-196 ; phase 0 proposée le 2026-11-29 (journal `idees-6e-informatique`)                                                                                                                                                                            |
+| `formule-tableur`             | 105                                 | case neuve (formule de tableur rejouée sur d'autres valeurs)             |                                 | 3-032 ; phase 0 proposée le 2026-11-29 (journal `idees-6e-informatique`) ; touche peut-être mathAST : règle 1                                                                                                                                              |
