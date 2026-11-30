@@ -36,6 +36,7 @@ import {
 	constructionOf,
 	distanceToTrait,
 	isInFrame,
+	repereAt,
 	traitOf
 } from './instruments';
 import type { ConstructionVerdict, Position } from './judge';
@@ -56,7 +57,6 @@ import { formatLength, rulerLengthOf } from './segment-length';
 import type { FigureShapes } from './symmetry';
 import {
 	ruledGraduationOf,
-	vertexEyeballedAnglesFeedback,
 	vertexEyeballedFeedback,
 	vertexOffGraduationFeedback,
 	wrongAngleTriangleFeedback,
@@ -67,6 +67,8 @@ import {
 
 export const losangeSidesFeedback = (names: readonly string[]) =>
 	`Trace les côtés du losange ${names.join('')}.`;
+export const sideEyeballedAngleFeedback = (a: string, d: string) =>
+	`Ton sommet ${d} est placé à l’œil : trace [${a}${d}] avec le rapporteur.`;
 export const severalLosangesFeedback = (names: readonly string[]) =>
 	`Trace un seul losange ${names.join('')}.`;
 
@@ -421,7 +423,7 @@ export function judgeLosange(
 			isBuilt(d) ||
 			(angleSides.length > 0 && ruledGraduationOf(d, a, objects, setting.rulerLength) !== null);
 		if (!dBuilt) {
-			if (angleSides.length === 0) return incorrect(vertexEyeballedAnglesFeedback(nameD));
+			if (angleSides.length === 0) return incorrect(sideEyeballedAngleFeedback(nameA, nameD));
 			const opened = eyeballed(nameD, d, [a]);
 			return incorrect(
 				opened === centeredRulerEyeballedFeedback()
@@ -433,7 +435,13 @@ export function judgeLosange(
 		if (Math.abs(measured - measure) > ANGLE_EPSILON) {
 			const name = `${nameD}${nameA}${nameB}`;
 			return incorrect(
-				Math.abs(measured - (180 - measure)) <= ANGLE_EPSILON
+				// Mauvaise graduation seulement si le repère qui porte [AD) est centré en A (revue : le
+				// rapporteur posé en B, bien lu, donne aussi 180 − a en A, sans faute de lecture)
+				Math.abs(measured - (180 - measure)) <= ANGLE_EPSILON &&
+					marks.some(
+						(m) =>
+							near({ x: m.vx, y: m.vy }, a, tolerance(a)) && sideOf(a, d, repereAt(m), eps) === 0
+					)
 					? wrongScaleAngleFeedback(name, measured, measure)
 					: wrongAngleTriangleFeedback(name, measured, measure)
 			);

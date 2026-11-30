@@ -10,8 +10,8 @@ status: outil 96 livré (#3429) ; outil 106 ensuite
 
 _Mis à jour le 2026-11-30, après #3436._
 
-- **État** : outil 96 livré (#3429), message « compas piqué en A » livré (#3436). Outil 106 codé sur la branche (juge `losange.ts`, 40 tests, vu à l'écran), revue en cours, PR pas encore ouverte.
-- **Prochaine action** : revue (`code-reviewer` Opus), PR, merge ; puis clore le lot (`outils-lots.md`, `outils-manquants.md` n° 106).
+- **État** : outil 96 livré (#3429), message « compas piqué en A » livré (#3436). Outil 106 codé, revu (Opus) et corrigé sur la branche ; PR ouverte.
+- **Prochaine action** : CI verte → merge ; puis clore le lot (`outils-lots.md`, `outils-manquants.md` n° 106 « fait »), versement du journal.
 - **En attente de David** : rien (Q1 à Q5 tranchées le 2026-11-30).
 - **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR.
 - **Worktree / branche** : `ubumaths-wt-outil-triangle-losange` sur `feat/outil-triangle-losange-106`.
@@ -183,3 +183,10 @@ juge regarde le résultat, Q5 ni quadrillage ni codes — ses mots, appliqués a
   juste, B à l'œil, angle juste ; clair et sombre, `.captures/verifs/outil-losange/`). Limite vue, déjà
   vraie au rectangle sans équerre : les sommets que l'élève construit ne portent pas de lettre, « Ton
   sommet B » ne dit pas lequel est B.
+
+**Revue** (`code-reviewer`, Opus) : rien de bloquant. Corrigés : « mauvaise graduation » seulement si
+un repère centré en A porte [AD) (le rapporteur posé en B, 60° bien lus, donnait DAB = 120° et ce
+message à tort) ; D sans côté d'angle → « Ton sommet D est placé à l'œil : trace [AD] avec le
+rapporteur. » (au lieu de « trace ses côtés », faux : [DC] se fait au compas). Tests ajoutés (45) :
+rapporteur en B, angle obtus, angle sous (AB), côté d'angle d'un seul segment, compas à 4,5 cm en A et
+en C.

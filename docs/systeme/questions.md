@@ -1015,9 +1015,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    pas fermée. » ; « Trace un seul losange ABCD. » ; par la diagonale : B à l'œil (« Ton sommet B est
    placé à l'œil : construis-le avec ton compas. »), [AB], [BC], D à l'œil, [CD], [DA] (« Ton côté [BC]
    mesure 4,5 cm au lieu de 5 cm. », ou « … ne mesure pas exactement 5 cm. ») ; par un angle : D hors
-   d'un côté d'angle (« … trace ses côtés avec le rapporteur. ») ou sur lui sans graduation ni compas
+   d'un côté d'angle (« Ton sommet D est placé à l'œil : trace [AD] avec le rapporteur. ») ou sur lui sans graduation ni compas
    (« Ton point D est placé à l'œil : arrête [AD] sur une graduation de la règle. »), angle DAB faux
-   (mauvaise graduation si 180 − a), [AD], C à l'œil, [BC], [DC] ; enfin trait de trop, trait qui dépasse
+   (mauvaise graduation si 180 − a et un repère centré en A porte [AD)), [AD], C à l'œil, [BC], [DC] ; enfin trait de trop, trait qui dépasse
    (admis : les diagonales dans leurs bouts et, par un angle, le côté d'angle prolongé au-delà de D sur
    [AD)). Erreurs de l'auteur : point donné absent, sommet à construire déjà dans la figure, droite
    donnée pas tracée, fenêtre absente, losange plus grand que la règle ou presque plat (hauteur sous

@@ -18,10 +18,13 @@ import {
 	assertConstructionChecks,
 	judgeConstruction
 } from '../judge';
-import { losangeSidesFeedback, severalLosangesFeedback } from '../losange';
+import {
+	losangeSidesFeedback,
+	severalLosangesFeedback,
+	sideEyeballedAngleFeedback
+} from '../losange';
 import { centeredRulerEyeballedFeedback } from '../circle';
 import {
-	vertexEyeballedAnglesFeedback,
 	vertexEyeballedFeedback,
 	vertexOffGraduationFeedback,
 	wrongAngleTriangleFeedback,
@@ -269,6 +272,18 @@ describe('losange par un côté et une diagonale', () => {
 			});
 		});
 
+		it('compas ouvert à 4,5 cm en A et en C → « Ton côté [AB] mesure 4,5 cm au lieu de 5 cm »', () => {
+			const arcA = compasSurRegle(RULER_A, 45);
+			const arcC = compasSurRegle(RULER_C, 45);
+			const b = crossing(arcA, arcC, above);
+			const d = crossing(arcA, arcC, below);
+			const sides = [segment(A, b), segment(b, C), segment(C, d), segment(d, A)];
+			expect(judge(SOURCE, [RULER_A, arcA, RULER_C, arcC, ...sides])).toEqual({
+				status: 'incorrect',
+				feedback: wrongRuledLengthFeedback('A', 'B', 45, { length: 50, unit: 'cm' })
+			});
+		});
+
 		it('un côté manquant → figure pas fermée ; rien autour de [AC] → « Trace les côtés »', () => {
 			expect(judge(SOURCE, [...ARCS, ...SIDES.slice(0, 3)])).toEqual({
 				status: 'incorrect',
@@ -442,6 +457,52 @@ describe('losange par un côté et un angle', () => {
 			});
 		});
 
+		it('rapporteur posé en B, 60° bien lu (DAB = 120°) → angle faux, pas « mauvaise graduation »', () => {
+			const markB: DrawnRepere = { ...repere(60, -1), vx: B.x, vy: B.y, ax: A.x, ay: A.y };
+			const alongB = regle(B, repereAt(markB));
+			const c = rulerGraduation(alongB, 50);
+			const d = { x: c.x - 5, y: c.y };
+			const arcA = cercle(A, B);
+			const arcC = cercle(c, B);
+			const objects = [markB, alongB, segment(B, c), arcA, arcC, segment(c, d), segment(d, A)];
+			expect(judge(SOURCE, objects)).toEqual({
+				status: 'incorrect',
+				feedback: wrongAngleTriangleFeedback('DAB', 120, 60)
+			});
+		});
+
+		it('angle obtus (DAB = 120) → juste', () => {
+			const source = figure('losange A ; B ; C ; D : DAB = 120');
+			const mark = repere(120);
+			const along = regle(A, repereAt(mark));
+			const d = rulerGraduation(along, 50);
+			const arcD = cercle(d, A);
+			const c = crossing(ARC_B, arcD, notA);
+			const objects = [mark, along, segment(A, d), ARC_B, arcD, segment(d, c), segment(c, B)];
+			expect(judge(source, objects)).toEqual({ status: 'correct' });
+		});
+
+		it('angle tracé sous (AB) → juste (les deux côtés sont justes)', () => {
+			const body = ['A = point(4, 4.5)', 'B = point(9, 4.5)', 's = segment(A, B)'];
+			const source = figure(VERIFIER, [], body, '0 ; 13 ; 0 ; 9');
+			const a = { x: 4, y: 4.5 };
+			const b = { x: 9, y: 4.5 };
+			const mark: DrawnRepere = { ...repere(60, -1), vx: a.x, vy: a.y, ax: b.x, ay: b.y };
+			const along = regle(a, repereAt(mark));
+			const d = rulerGraduation(along, 50);
+			const arcB = cercle(b, a);
+			const arcD = cercle(d, a);
+			const c = crossing(arcB, arcD, (p) => Math.hypot(p.x - a.x, p.y - a.y) > 1e-6);
+			const objects = [mark, along, segment(a, d), arcB, arcD, segment(d, c), segment(c, b)];
+			expect(judge(source, objects)).toEqual({ status: 'correct' });
+		});
+
+		it('côté d’angle en un seul long segment, D au bout de [DC] sur la graduation 5 cm → juste', () => {
+			const side = segment(A, rulerGraduation(ALONG, 70));
+			const objects = [MARK, ALONG, side, ARC_B, ARC_D, segment(D, C), segment(C, B)];
+			expect(judge(SOURCE, objects)).toEqual({ status: 'correct' });
+		});
+
 		it('les diagonales tracées en plus → juste', () => {
 			expect(judge(SOURCE, [...NOMINAL, segment(A, C), segment(B, D)])).toEqual({
 				status: 'correct'
@@ -485,11 +546,11 @@ describe('losange par un côté et un angle', () => {
 			});
 		});
 
-		it('D sans rapporteur, à l’œil → « trace ses côtés avec le rapporteur »', () => {
+		it('D sans rapporteur, à l’œil → « trace [AD] avec le rapporteur »', () => {
 			const objects = [ALONG, segment(A, D), ARC_B, ARC_D, segment(D, C), segment(C, B)];
 			expect(judge(SOURCE, objects)).toEqual({
 				status: 'incorrect',
-				feedback: vertexEyeballedAnglesFeedback('D')
+				feedback: sideEyeballedAngleFeedback('A', 'D')
 			});
 		});
 
