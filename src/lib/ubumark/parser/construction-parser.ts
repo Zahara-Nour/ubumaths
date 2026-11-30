@@ -41,6 +41,8 @@ import {
 	throughLineOf,
 	centeredCircleOf,
 	rulerMidpointOf,
+	rotationOf,
+	plainPaperPointTools,
 	centeredCircleTools,
 	PLAIN_PAPER_TOOLS,
 	REGION_DISC_NAME,
@@ -1635,7 +1637,9 @@ function coherenceError(
 		check.kind === 'mesure' ||
 		(check.kind === 'triangle' && check.angles.length > 0 && !rightAngleOf(check)) ||
 		measures.some((m) => m.kind === 'mesure') ||
-		(check.kind === 'droite' && bissectriceOf(check.expression) !== null);
+		(check.kind === 'droite' && bissectriceOf(check.expression) !== null) ||
+		// Outil n° 71a : ou à l'image d'un point par une rotation, sur papier uni
+		(check.kind === 'point' && !grid && rotationOf(check.expression) !== null);
 	// Chantier `regle-graduee` (ADR 0036) : la règle graduée ne sert qu'au segment de longueur
 	// donnée, au cercle de rayon donné en cm (PR 3) et au triangle coté en cm (PR 4, rectangle ;
 	// chantier `triangle-cote-cm`, quelconque)
@@ -1669,7 +1673,7 @@ function coherenceError(
 		return `la règle graduée ne sert qu’à tracer un segment de longueur donnée (« verifier: ${SEGMENT_EXAMPLE} »), un cercle de rayon donné (« verifier: ${RULER_CIRCLE_EXAMPLE} »), un triangle coté en cm (« verifier: ${RULER_TRIANGLE_EXAMPLE} ») ou à mesurer un segment (« verifier: ${SEGMENT_MEASURE_EXAMPLE} ») ; la retirer de outils:`;
 	}
 	if (!protractorAllowed && spec.tools.includes('rapporteur')) {
-		return `le rapporteur ne sert qu’à construire un angle (« verifier: ${ANGLE_EXAMPLE} »), à le mesurer (« verifier: ${MEASURE_EXAMPLE} ») à construire un triangle dont un angle est donné (« verifier: ${TRIANGLE_ANGLES_EXAMPLE} ») ou une bissectrice (« verifier: droite d = bissectrice(A, O, B) ») ; le retirer de outils:`;
+		return `le rapporteur ne sert qu’à construire un angle (« verifier: ${ANGLE_EXAMPLE} »), à le mesurer (« verifier: ${MEASURE_EXAMPLE} ») à construire un triangle dont un angle est donné (« verifier: ${TRIANGLE_ANGLES_EXAMPLE} ») une bissectrice (« verifier: droite d = bissectrice(A, O, B) ») ou l’image d’un point par une rotation sur papier uni (« verifier: point A' = rotation(A, centre=O, angle=50) ») ; le retirer de outils:`;
 	}
 	if (!spec.tools.includes(tool))
 		return check.kind === 'point'
@@ -2165,7 +2169,9 @@ export function readConstructionHeader(
 										? centeredCircleTools(centered)
 										: kind === 'droite' && grid
 											? LINE_GRID_TOOLS
-											: PLAIN_PAPER_TOOLS[kind];
+											: kind === 'point'
+												? plainPaperPointTools(spec.checks)
+												: PLAIN_PAPER_TOOLS[kind];
 		spec.tools = plainPaper ? [...plainPaper] : [CHECK_TOOL[kind]];
 	}
 	const coherent: ConstructionCheck[] = [];

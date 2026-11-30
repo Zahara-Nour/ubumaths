@@ -34,8 +34,10 @@
 
 import {
 	constructedLinesIntersectionOf,
+	rotationOf,
 	type ConstructionCheck,
-	type PointCheck
+	type PointCheck,
+	type PointRotation
 } from '#lib/ubumark/types/construction.ts';
 import { isDrawnPoint, type DrawnObject } from './answer';
 import { basePointsOf, constructionOf, intersectTraits, isInFrame } from './instruments';
@@ -47,6 +49,7 @@ import {
 } from './line';
 import { rulerLengthOf } from './segment-length';
 import { circumcenterOf, circumcenterSupportError } from './circle';
+import type { AngleCorrection } from './angle';
 import type { ConstructionVerdict, Position } from './judge';
 import { dot, sub, tolerance } from './polygon';
 import { plainPaperSupportError, type FigureShapes } from './symmetry';
@@ -62,6 +65,23 @@ const typographic = (name: string) => name.replaceAll("'", '’');
 
 export const notImageFeedback = (source: string) =>
 	`Ce point n’est pas le symétrique de ${typographic(source)}.`;
+
+/** Outil n° 71a : tourné dans l'autre sens que celui de la rotation */
+export const rotationSenseFeedback = (angle: number) =>
+	`Tu as tourné dans le mauvais sens : la rotation tourne dans le sens ${angle > 0 ? 'inverse des' : 'des'} aiguilles d’une montre.`;
+
+/** Outil n° 71a : à la bonne distance du centre, mais pas avec le bon angle */
+export const rotationAngleFeedback = (
+	source: string,
+	center: string,
+	name: string,
+	angle: number
+) =>
+	`L’angle ${typographic(source)}${typographic(center)}${typographic(name)} doit mesurer ${Math.abs(angle)}°.`;
+
+/** Outil n° 71a : dans la bonne direction, mais pas à la bonne distance du centre */
+export const rotationDistanceFeedback = (center: string, source: string, name: string) =>
+	`${typographic(center)}${typographic(name)} doit être égal à ${typographic(center)}${typographic(source)} : garde l’écartement du compas.`;
 
 export const notPerpendicularFeedback = (source: string, name: string) =>
 	`Le segment [${typographic(source)}${typographic(name)}] doit être perpendiculaire à l’axe.`;
@@ -108,6 +128,8 @@ export interface PointSolution {
 	sides?: [Position, Position][];
 	/** 4e sommet : côtés opposés codés, `count` marques sur chaque */
 	marks?: { from: Position; to: Position; count: number }[];
+	/** Rotation sur papier uni (outil n° 71a) : l'arc de l'angle en son centre, codé de sa mesure */
+	angle?: AngleCorrection;
 }
 
 /** Le 4e sommet pris à l'autre intersection des deux reports (lot 4) */
@@ -221,15 +243,84 @@ function assertPlainPaper(
 	// gardée à son étape (revue : seul, ou hors des étapes, il sauterait leurs gardes) ; le
 	// croisement dans la fenêtre est vérifié par l'appelant
 	if (stepLines && constructedLinesIntersectionOf(check.expression)) return;
+	// Outil n° 71a : l'image par une rotation, au rapporteur et au compas
+	const rotation = rotationOf(check.expression);
+	if (rotation) {
+		const message = rotationSupportError(rotation, shapes);
+		if (message) throw new PointAuthorError(`${label} : ${message}`);
+		return;
+	}
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry || !symmetry.target) {
 		throw new PointAuthorError(
-			`${label} : sans quadrillage, seulement un symétrique (symetrie(A, axe=d) ou symetrie(A, centre=O)), un milieu (milieu(A, B)), le centre d’un cercle circonscrit (centre(cercle_circonscrit(A, B, C))), le 4e sommet d’un parallélogramme (sommet(parallelogramme(A, B, C), 4)) ou un croisement (intersection(segment(A, C), segment(B, D))) ; sinon ajouter « grille: 1 »`
+			`${label} : sans quadrillage, seulement un symétrique (symetrie(A, axe=d) ou symetrie(A, centre=O)), l’image par une rotation (rotation(A, centre=O, angle=50)), un milieu (milieu(A, B)), le centre d’un cercle circonscrit (centre(cercle_circonscrit(A, B, C))), le 4e sommet d’un parallélogramme (sommet(parallelogramme(A, B, C), 4)) ou un croisement (intersection(segment(A, C), segment(B, D))) ; sinon ajouter « grille: 1 »`
 		);
 	}
 	const axis = symmetry.by === 'axe' ? (shapes.lines.get(symmetry.target) ?? null) : null;
 	const message = plainPaperSupportError(symmetry.target, axis, points, shapes);
 	if (message) throw new PointAuthorError(`${label} : ${message}`);
+}
+
+/**
+ * Outil n° 71a : la rotation se fait au rapporteur (degrés entiers, au plus un demi-tour
+ * dans un sens ou l'autre), son centre et l'antécédent visibles (le rapporteur s'y pose,
+ * le compas s'y pique) ; null si c'est faisable
+ */
+function rotationSupportError(rotation: PointRotation, shapes: FigureShapes): string | null {
+	const { angle, center, source } = rotation;
+	if (!Number.isInteger(angle)) {
+		return 'l’angle d’une rotation sur papier uni se mesure au rapporteur, en degrés entiers (angle=50)';
+	}
+	if (angle === 0 || Math.abs(angle) > 180) {
+		return 'l’angle d’une rotation sur papier uni est entre -180 et 180 (sauf 0) : au-delà, le rapporteur ne le mesure pas';
+	}
+	const hidden = [center, source].find((name) => !shapes.visiblePoints.has(name));
+	if (hidden) {
+		return `${hidden} n’est pas visible (l’élève ne peut pas y poser le rapporteur ni y piquer le compas)`;
+	}
+	return null;
+}
+
+/** L'image de `p` par la rotation de centre `center` et d'angle `angle` (degrés) */
+function rotated(p: Position, center: Position, angle: number): Position {
+	const t = (angle * Math.PI) / 180;
+	const [c, s] = [Math.cos(t), Math.sin(t)];
+	const d = sub(p, center);
+	return { x: center.x + c * d.x - s * d.y, y: center.y + s * d.x + c * d.y };
+}
+
+/**
+ * Outil n° 71a : pourquoi ce point n'est pas l'image par la rotation (décisions de David,
+ * 2026-11-30, journal § 5) : tourné dans l'autre sens, à la bonne distance mais pas au bon
+ * angle, dans la bonne direction mais pas à la bonne distance ; sinon « pas à sa place »
+ */
+function rotationFeedback(
+	check: PointCheck,
+	rotation: PointRotation,
+	drawn: Position,
+	points: ReadonlyMap<string, Position>
+): string {
+	const source = points.get(rotation.source);
+	const center = points.get(rotation.center);
+	if (!source || !center) return POINT_NOT_IN_PLACE_FEEDBACK;
+	const radius = Math.hypot(source.x - center.x, source.y - center.y);
+	const distance = Math.hypot(drawn.x - center.x, drawn.y - center.y);
+	const eps = tolerance(drawn, source, center);
+	const sameDistance = Math.abs(distance - radius) <= eps;
+	/** `drawn` est-il sur la demi-droite de `center` vers l'image de A par la rotation d'angle `angle` ? */
+	const onSide = (angle: number) => {
+		const u = sub(rotated(source, center, angle), center);
+		const v = sub(drawn, center);
+		return distance > eps && Math.abs(u.x * v.y - u.y * v.x) <= eps * radius && dot(u, v) > 0;
+	};
+	if (sameDistance && onSide(-rotation.angle)) return rotationSenseFeedback(rotation.angle);
+	if (sameDistance) {
+		return rotationAngleFeedback(rotation.source, rotation.center, check.name, rotation.angle);
+	}
+	if (onSide(rotation.angle)) {
+		return rotationDistanceFeedback(rotation.center, rotation.source, check.name);
+	}
+	return POINT_NOT_IN_PLACE_FEEDBACK;
 }
 
 /**
@@ -301,6 +392,9 @@ function wrongPointFeedback(
 ): string {
 	const parallelogram = parallelogramOf(check.expression);
 	if (parallelogram) return parallelogramFeedback(check, parallelogram, drawn, at, points);
+	// Outil n° 71a : sur quadrillage, le message d'avant (on y compte les carreaux)
+	const rotation = shapes?.grid ? null : rotationOf(check.expression);
+	if (rotation) return rotationFeedback(check, rotation, drawn, points);
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry) return POINT_NOT_IN_PLACE_FEEDBACK;
 	const generic = notImageFeedback(symmetry.source);
@@ -416,7 +510,8 @@ export function judgePoints(
 export function pointSolution(
 	checks: readonly PointCheck[],
 	expected: ExpectedPoints | undefined,
-	points: ReadonlyMap<string, Position>
+	points: ReadonlyMap<string, Position>,
+	{ grid = false }: { grid?: boolean } = {}
 ): PointSolution[] {
 	return checks.flatMap((check): PointSolution[] => {
 		const at = expected?.positions.get(check.name);
@@ -439,6 +534,34 @@ export function pointSolution(
 						{ from: b, to: c, count: 2 },
 						{ from: at, to: a, count: 2 }
 					]
+				}
+			];
+		}
+		// Outil n° 71a, papier uni : [OA] et [OA'] en pointillés, codés égaux, et l'arc de
+		// l'angle (sur quadrillage, le point seul, comme avant)
+		const rotation = grid ? null : rotationOf(check.expression);
+		const center = rotation ? points.get(rotation.center) : undefined;
+		const source = rotation ? points.get(rotation.source) : undefined;
+		if (rotation && center && source) {
+			return [
+				{
+					name: check.name,
+					at,
+					sides: [
+						[center, source],
+						[center, at]
+					],
+					marks: [
+						{ from: center, to: source, count: 1 },
+						{ from: center, to: at, count: 1 }
+					],
+					angle: {
+						center,
+						from: source,
+						to: at,
+						measure: Math.abs(rotation.angle),
+						sens: rotation.angle > 0 ? 1 : -1
+					}
 				}
 			];
 		}
