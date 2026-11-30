@@ -128,7 +128,7 @@ P8_V0 = variation(
     [var('m', '2..3'), var('a', '2..9'), var('b', '8..12')],
     [case(P8_MANT + '\\times10^{ {{eval:(m)-4}} }', [
         erreur(P8_MANT + '\\times10^{ {{eval:(m)-1}} }', P8_MM, 'Millimètres non convertis en mètres'),
-        erreur(P8_MANT + '\\times10^{ {{eval:(m)+4}} }', P8_SOUSTRAIT, 'Exposants soustraits'),
+        erreur(P8_MANT + '\\times10^{ {{eval:(m)+6}} }', P8_SOUSTRAIT, 'Exposants soustraits'),
         erreur(P8_MANT + '\\times10^{ {{eval:(m)-3}} }', P8_CENT, 'Conversion par 100 au lieu de 1000'),
     ])],
     [
@@ -156,9 +156,9 @@ SPECS_0369 = [
     spec('P8 : forme, 54 × 10⁻³ (pas scientifique)', 0, V8B, 'bad_form', ['54\\times10^{-3}']),
     spec('P8 : forme, 0,054 (écriture décimale)', 0, V8B, 'bad_form', ['0,054']),
     spec('P8 : millimètres non convertis', 0, V8B, 'incorrect', ['5,4\\times10^{1}'], P8_MM),
-    spec('P8 : exposants soustraits', 0, V8B, 'incorrect', ['5,4\\times10^{6}'], P8_SOUSTRAIT),
+    spec('P8 : exposants soustraits', 0, V8B, 'incorrect', ['5,4\\times10^{8}'], P8_SOUSTRAIT),
     spec('P8 : conversion par 100', 0, V8B, 'incorrect', ['5,4\\times10^{-1}'], P8_CENT),
-    spec('P8 : exposants soustraits, mantisse entière', 0, V8, 'incorrect', ['5\\times10^{7}'],
+    spec('P8 : exposants soustraits, mantisse entière', 0, V8, 'incorrect', ['5\\times10^{9}'],
          P8_SOUSTRAIT),
 ]
 
@@ -190,32 +190,34 @@ P9_V0 = variation(
     'un nombre ?',
 )
 
-P9_AB_COPIE = ('Tu as recopié tout le numérateur : le facteur $a$ est déjà écrit devant la fraction, '
+FAC = '{{if:t0==0|{{p}}|{{a}}}}'
+P9_AB_COPIE = ('Tu as recopié tout le numérateur : le facteur $' + FAC + '$ est déjà écrit devant la fraction, '
                'il ne reste que l\'autre facteur.')
 P9_AB_DOUBLE = ('Le dénominateur est déjà écrit sous la case : il ne faut pas diviser une seconde '
                 'fois par lui.')
-P9_AB_A = 'Le facteur $a$ est déjà écrit devant : ce qui manque est l\'autre facteur du numérateur.'
+P9_AB_A = ('Le facteur $' + FAC + '$ est déjà écrit devant : ce qui manque est l\'autre facteur du '
+           'numérateur.')
 
 P9_V1 = variation(
-    '{{if:t==0|Complète : $\\dfrac{ {{p}}{{q}} }{ {{r}} }={{p}}\\times\\dfrac{?}{ {{r}} }$|'
+    '{{if:t0==0|Complète : $\\dfrac{ {{p}}{{q}} }{ {{r}} }={{p}}\\times\\dfrac{?}{ {{r}} }$|'
     'Complète : $\\dfrac{ {{a}}\\times{{b}} }{ {{c}} }={{a}}\\times\\dfrac{?}{ {{c}} }$}}',
-    [var('t', '0..1'), var('p', 'x|m|t'), var('q', 'y|n|k'), var('r', 'z|u|w'),
+    [var('t0', '0..1'), var('p', 'x|m|t'), var('q', 'y|n|k'), var('r', 'z|u|w'),
      var('a', '2..9'), var('b', '2..9'), var('c', '2..9')],
-    [case(si('t==0', '{{q}}', '{{b}}'), [
-        erreur(si('t==0', '{{p}}{{q}}', '{{eval:(a)*(b)}}'), P9_AB_COPIE,
+    [case(si('t0==0', '{{q}}', '{{b}}'), [
+        erreur(si('t0==0', '{{p}}{{q}}', '{{eval:(a)*(b)}}'), P9_AB_COPIE,
                'Numérateur recopié'),
-        erreur(si('t==0', '\\frac{ {{q}} }{ {{r}} }', '\\frac{ {{b}} }{ {{c}} }'), P9_AB_DOUBLE,
+        erreur(si('t0==0', '\\frac{ {{q}} }{ {{r}} }', '\\frac{ {{b}} }{ {{c}} }'), P9_AB_DOUBLE,
                'Division par le dénominateur en double'),
-        erreur(si('t==0', '{{p}}', '{{a}}'), P9_AB_A, 'Facteur déjà écrit'),
+        erreur(si('t0==0', '{{p}}', '{{a}}'), P9_AB_A, 'Facteur déjà écrit'),
     ])],
     [
         '**Fraction et produit.** On peut sortir un facteur du numérateur : $\\dfrac{ab}{c}='
         'a\\times\\dfrac{b}{c}$.',
-        '{{if:t==0|$$\\dfrac{ {{p}}{{q}} }{ {{r}} }=' + couleur('{{p}}') + '\\times\\dfrac{' +
+        '{{if:t0==0|$$\\dfrac{ {{p}}{{q}} }{ {{r}} }=' + couleur('{{p}}') + '\\times\\dfrac{' +
         couleur('{{q}}', P1) + '}{ {{r}} }$$|$$\\dfrac{ {{a}}\\times{{b}} }{ {{c}} }=' +
         couleur('{{a}}') + '\\times\\dfrac{' + couleur('{{b}}', P1) + '}{ {{c}} }$$}}',
     ],
-    'Dans le numérateur, $a$ est déjà sorti de la fraction : quel est l\'autre facteur qui reste '
+    'Dans le numérateur, $' + FAC + '$ est déjà sorti de la fraction : quel est l\'autre facteur qui reste '
     'au-dessus de la barre ?',
     ['a != b', 'b != c', 'a != c'],
 )
@@ -283,7 +285,7 @@ P9S = {'p': 'x|x', 'q': 'y|y'}
 
 
 def v9b(t, **kw):
-    d = {'t': t}
+    d = {'t0': t}
     d.update(kw)
     return d
 
@@ -302,14 +304,14 @@ SPECS_36A = [
     spec('P9 : « impossible » écrit pour 0/a (pas de bouton, pas d\'erreur prévue)', 0, P9S,
          'incorrect', ['impossible', '0']),
     spec('P9 : ab/c, lettres : ?=b', 1, V9L, 'correct', ['y']),
-    spec('P9 : ab/c, lettres : numérateur recopié', 1, V9L, 'incorrect', ['xy'], P9_AB_COPIE),
+    spec('P9 : ab/c, lettres : numérateur recopié', 1, V9L, 'incorrect', ['xy'], P9_AB_COPIE.replace(FAC, 'x')),
     spec('P9 : ab/c, lettres : divisé deux fois', 1, V9L, 'incorrect', ['\\frac{y}{z}'],
          P9_AB_DOUBLE),
-    spec('P9 : ab/c, lettres : facteur déjà écrit', 1, V9L, 'incorrect', ['x'], P9_AB_A),
+    spec('P9 : ab/c, lettres : facteur déjà écrit', 1, V9L, 'incorrect', ['x'], P9_AB_A.replace(FAC, 'x')),
     spec('P9 : 3 × 5 / 7 = 3 × 5/7 : ?=5', 1, V9N, 'correct', ['5']),
-    spec('P9 : 3 × 5 / 7 : produit recopié', 1, V9N, 'incorrect', ['15'], P9_AB_COPIE),
+    spec('P9 : 3 × 5 / 7 : produit recopié', 1, V9N, 'incorrect', ['15'], P9_AB_COPIE.replace(FAC, '3')),
     spec('P9 : 3 × 5 / 7 : divisé deux fois', 1, V9N, 'incorrect', ['\\frac{5}{7}'], P9_AB_DOUBLE),
-    spec('P9 : 3 × 5 / 7 : facteur déjà écrit', 1, V9N, 'incorrect', ['3'], P9_AB_A),
+    spec('P9 : 3 × 5 / 7 : facteur déjà écrit', 1, V9N, 'incorrect', ['3'], P9_AB_A.replace(FAC, '3')),
     spec('P9 : (3/4)/5 = 3/20', 2, V9C, 'correct', ['\\frac{3}{20}']),
     spec('P9 : (4/3)/6 = 2/9 (simplifiée)', 2, V9C2, 'correct', ['\\frac{2}{9}']),
     spec('P9 : (4/3)/6 = 4/18 (non simplifiée)', 2, V9C2, 'unoptimal_form', ['\\frac{4}{18}'],
@@ -364,7 +366,7 @@ P10_V0 = variation(
 )
 
 P10_V1 = variation(
-    'Écris sans parenthèses :\n\n$$-({{eval:(p)*u+(s)*(q)*w}})=?$$',
+    'Écris sans parenthèses :\n\n$$-({{p}}{{u}}{{if:t0==0|+|-}}{{q}}{{w}})=?$$',
     [var('u', 'x|m|t'), var('w', 'y|n|k'), var('p', '2..9'), var('q', '2..9'), var('t0', '0..1'),
      var('s', 'eval:1-2*t0')],
     [case('{{eval:-(p)*u-(s)*(q)*w}}', [
@@ -377,7 +379,7 @@ P10_V1 = variation(
         'On change le signe de chaque terme : $' + couleur('{{eval:(p)*u}}') + '$ devient $' +
         couleur('{{eval:-(p)*u}}', P1) + '$ et $' + couleur('{{eval:(s)*(q)*w;+}}') + '$ devient $' +
         couleur('{{eval:-(s)*(q)*w;+}}', P1) + '$.',
-        '$$-({{eval:(p)*u+(s)*(q)*w}})=' + couleur('{{eval:-(p)*u-(s)*(q)*w}}') + '$$',
+        '$$-({{p}}{{u}}{{if:t0==0|+|-}}{{q}}{{w}})=' + couleur('{{eval:-(p)*u-(s)*(q)*w}}') + '$$',
     ],
     'Il y a deux termes dans la parenthèse. Change le signe de chacun, sans oublier le signe '
     'du premier.',
@@ -529,7 +531,7 @@ P12_V1 = variation(
     'La résistance $R$ d\'un appareil, en ohms, se calcule par $R=\\dfrac{U^2}{P}$ : $U$ est la tension '
     '(en volts) et $P$ la puissance (en watts).\n\nCalcule la résistance $R$, en ohms, pour '
     '$U={{U}}$ et $P={{P}}$.\n\n$R=?$',
-    [var('t', '0..1'), var('Pa', '100|1000|2300'), var('Pb', '4|6|8|9|12|16|18|24|36|48'),
+    [var('t', '0..1'), var('Pa', '100|1000|2300'), var('Pb', '4|6|8|12|16|24|48'),
      var('U', 'eval:230-218*(t)'), var('P', 'eval:(1-(t))*(Pa)+(t)*(Pb)')],
     [case('{{eval:(U)^2/(P);d}}', [
         erreur('{{eval:(U)/(P);d}}', P12_R_CARRE, 'Carré oublié'),
@@ -554,7 +556,7 @@ P12_V2 = variation(
     '${{eval:(k)/10;a2}}~\\unit{€}$ le kWh.\n\nLe coût de fonctionnement, en euros, est donné par '
     '$\\text{coût}=P\\times t\\times\\text{prix du kWh}$, avec $P$ en **kW** et $t$ en h.\n\n'
     'Calcule ce coût, en euros.\n\n$\\text{coût}=?$',
-    [var('m', '2..6'), var('t', '2..8'), var('k', '1..3')],
+    [var('m', '2..6'), var('t', '2..8'), var('k', '2..3')],
     [case('{{eval:(m)*(t)*(k)/20;d}}', [
         erreur('{{eval:50*(m)*(t)*(k)}}', P12_C_W, 'Watts non convertis en kilowatts'),
         erreur('{{eval:(m)*(t)*(k)/2;d}}', P12_C_CENT, 'Conversion par 100 au lieu de 1000'),

@@ -7,7 +7,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "Exprime la lettre demandée en fonction des autres, sous la forme que tu veux (toutes les lettres sont non nulles et aucun dénominateur ne s'annule).\n\nPour une lentille, la distance focale $f$ et les distances $a$ et $b$ (objet et image) vérifient $\\dfrac{1}{f}=\\dfrac{1}{a}+\\dfrac{1}{b}$. Exprime ${{if:w==0|a|b}}$ en fonction de $f$ et ${{if:w==0|b|a}}$.\n\n${{if:w==0|a|b}}=?$",
+			"statement": "Exprime la lettre demandée en fonction des autres, sans signe « − » en début de numérateur ni de dénominateur (toutes les lettres sont non nulles et aucun dénominateur ne s'annule).\n\nPour une lentille, la distance focale $f$ et les distances $a$ et $b$ (objet et image) vérifient $\\dfrac{1}{f}=\\dfrac{1}{a}+\\dfrac{1}{b}$. Exprime ${{if:w==0|a|b}}$ en fonction de $f$ et ${{if:w==0|b|a}}$.\n\n${{if:w==0|a|b}}=?$",
 			"variables": [
 				{
 					"name": "w",
@@ -50,7 +50,7 @@
 			"hint": "Isole d'abord $\\dfrac{1}{ {{if:w==0|a|b}} }$ (c'est lui qui est dans l'égalité), réduis le second membre en un seul quotient, puis passe à l'inverse."
 		},
 		{
-			"statement": "Exprime la lettre demandée en fonction des autres, sous la forme que tu veux (toutes les lettres sont non nulles et aucun dénominateur ne s'annule).\n\nOn donne $\\dfrac{1}{x}+\\dfrac{ {{p}} }{y}=\\dfrac{ {{q}} }{u}$. Exprime $x$ en fonction de $y$ et $u$.\n\n$x=?$",
+			"statement": "Exprime la lettre demandée en fonction des autres, sans signe « − » en début de numérateur ni de dénominateur (toutes les lettres sont non nulles et aucun dénominateur ne s'annule).\n\nOn donne $\\dfrac{1}{x}+\\dfrac{ {{p}} }{y}=\\dfrac{ {{q}} }{u}$. Exprime $x$ en fonction de $y$ et $u$.\n\n$x=?$",
 			"variables": [
 				{
 					"name": "p",

@@ -192,7 +192,7 @@ M4_DP_OUBLI = ('Tu as oublié le double produit : le développement d\'un carré
                'deux.')
 M4_A_SEUL = ('Le nombre devant la parenthèse multiplie tous les termes du carré développé, pas '
              'seulement le premier.')
-M4_V2_SOUSTRAIT = ('L\'opposé de « a − x » est « x − a » : le signe « − » qui précède le produit '
+M4_V2_SOUSTRAIT = ('L\'opposé de ${{a}} - x$ est $x - {{a}}$ : le signe « − » qui précède le produit '
                    'se compense, donc les deux seconds facteurs s\'ajoutent, ils ne se soustraient '
                    'pas.')
 M4_V2_UN_TERME = ('Les deux seconds facteurs s\'additionnent terme à terme : le terme sans $x$ aussi, '
@@ -201,7 +201,7 @@ M4_V2_SIGNE = ('Vérifie le signe de ton facteur commun : en développant mental
                'l\'opposé de l\'expression de départ.')
 M4_V3_CARRE = ('Pour reconnaître l\'identité remarquable, prends la racine carrée du terme en $x^2$ : '
                'c\'est le premier terme du facteur commun, pas son carré.')
-M4_V3_SIGNE = ('L\'identité A² − B² = (A − B)(A + B) donne le facteur A − B : son terme constant est '
+M4_V3_SIGNE = ('L\'identité $A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ donne le facteur $A - B$ : son terme constant est '
                'précédé du signe « − ».')
 M4_V3_OUBLI = ('Tu as oublié le terme constant de l\'autre facteur de la différence de deux carrés : '
                'il faut le garder, avec son signe.')
@@ -209,7 +209,8 @@ M4_V3_OUBLI = ('Tu as oublié le terme constant de l\'autre facteur de la diffé
 # --- v1 : a(x − p)² + q, a négatif ou fractionnaire ---------------------------------------
 # den = 1 : a = −u (−2, −3, −4) ; den = 2 : a = ±1/2. p = den × pp : coefficients entiers.
 N4_V1 = variation(
-    CONSIGNE_DEV + '\n\n$${{eval:num/den}}(x{{eval:-p;+}})^2{{eval:q;+}}$$\n\n$?$',
+    CONSIGNE_DEV + ' Un coefficient non entier s\'écrit en fraction : l\'écriture décimale est '
+    'refusée.\n\n$${{eval:num/den}}(x{{eval:-p;+}})^2{{eval:q;+}}$$\n\n$?$',
     [X, var('den', '1|2'), var('u', '2..4'), var('sg', '1|-1'),
      var('num', 'eval:(2-den)*(-u)+(den-1)*sg'), var('pp', '1..4;±'), var('p', 'eval:den*pp'),
      var('q', '1..9;±')],
@@ -232,7 +233,7 @@ N4_V1 = variation(
 
 # --- v2 : (x − a)(bx + c) − (a − x)(dx + e) -----------------------------------------------
 N4_V2 = variation(
-    CONSIGNE_FACTO + '\n\n$$(x-{{a}})({{eval:b*x+c}})-({{a}}-x)({{eval:d*x+g}})$$\n\n$?$',
+    CONSIGNE_FACTO + ' Écris-le avec $x-{{a}}$ en facteur.\n\n$$(x-{{a}})({{eval:b*x+c}})-({{a}}-x)({{eval:d*x+g}})$$\n\n$?$',
     [X, var('a', '1..6'), var('b', '1..4'), var('c', '1..9;±'), var('d', '1..4'),
      var('g', '1..9;±')],
     [case('(x-{{a}})({{eval:(b+d)*x+c+g}})', [
@@ -324,6 +325,8 @@ def specs_n4():
     s += [
         spec('v1 : ½(x + 4)² − 3', 0, v, 'correct', [poly([(F(1, 2), 'x^2'), (4, 'x'), (5, '')])]),
         spec('v1 : x²/2 écrit en fraction de x', 0, v, 'correct', ['\\frac{x^2}{2}+4x+5']),
+        spec('v1 : coefficient décimal refusé (annoncé par la consigne)', 0, v, 'bad_form',
+             ['0,5x^2+4x+5'], violations=['form']),
     ]
     s += specs_erreurs(0, v, [
         (poly([(F(1, 4), 'x^2'), (2, 'x'), (1, '')]), M4_A_AU_CARRE,
@@ -484,8 +487,8 @@ M6_L_H = ('Tu as converti les minutes en heures, mais les litres sont encore des
 M6_H_OUBLIE = ('Tu as converti les litres en mètres cubes, mais il reste à passer des minutes aux '
                'heures : une heure vaut 60 minutes.')
 M6_VIRGULE = ('Un mètre cube vaut 1 000 litres : la virgule se décale de trois rangs, pas de deux.')
-M6_DIV = ('Pour trouver la masse, on multiplie le volume par la masse volumique : on ne divise '
-          'pas.')
+M6_DIX = ('Tu as multiplié par un nombre dix fois trop petit : un millilitre d\'huile pèse '
+          '0,92 g, un peu moins de 1 g.')
 M6_VOLUME = ('La masse n\'est pas égale au volume : chaque millilitre d\'huile pèse moins d\'un '
              'gramme, utilise la masse volumique.')
 M6_KG_TROP_TOT = ('Cette valeur est déjà en kilogrammes : la question demande d\'abord des '
@@ -500,7 +503,7 @@ M6_KG_MULT = ('Pour passer des grammes aux kilogrammes, on divise par 1 000 : on
 N6_V1 = variation(
     'Un cycliste roule à vitesse constante : il parcourt ${{d}}~\\unit{km}$ en ${{t}}~\\unit{min}$. '
     'Quelle est sa vitesse, en kilomètres par heure ?\n\n$v=?~\\unit{km/h}$',
-    [var('d', '1..9'), var('t', '6|10|12|15|20|30')],
+    [var('d', '3|6|9|12'), var('t', '6|10|12|15|20|30')],
     [case('{{eval:d*60/t;d}}', [
         erreur('{{eval:d/t;d}}', M6_MINUTES, 'Minutes non converties'),
         erreur('{{eval:100*d/t;d}}', M6_CENT, 'Minutes lues comme des centièmes d\'heure'),
@@ -543,7 +546,7 @@ N6_V3 = variation(
     'En kilogrammes : $?~\\unit{kg}$',
     [var('k', '2..20'), var('vol', 'eval:50*k')],
     [case('{{eval:46*k}}', [
-        erreur('{{eval:round(vol/0.92)}}', M6_DIV, 'Volume divisé par la masse volumique'),
+        erreur('{{eval:46*k/10;d}}', M6_DIX, 'Masse volumique dix fois trop petite'),
         erreur('{{eval:vol}}', M6_VOLUME, 'Masse égale au volume'),
         erreur('{{eval:46*k/1000;d}}', M6_KG_TROP_TOT, 'Résultat déjà converti en kilogrammes'),
     ]),
@@ -590,7 +593,7 @@ def specs_n6():
     s.append(spec('v3 : 750 mL', 2, v, 'correct', ['690', '0{,}69']))
     s += [spec('v3 : g : ' + nom, 2, v, 'incorrect', [rep, '0{,}69'], resoudre(msg, v))
           for rep, msg, nom in [
-              ('815', M6_DIV, 'division'),
+              ('69', M6_DIX, 'masse volumique dix fois trop petite'),
               ('750', M6_VOLUME, 'masse égale au volume'),
               ('0{,}69', M6_KG_TROP_TOT, 'déjà en kilogrammes'),
           ]]
@@ -726,8 +729,9 @@ N_H2 = modele(
 # Jugée par équivalence (requiredForm pattern 'u').
 # =============================================================================================
 
-CONSIGNE_H3 = ('Exprime la lettre demandée en fonction des autres, sous la forme que tu veux (toutes '
-               'les lettres sont non nulles et aucun dénominateur ne s\'annule).')
+CONSIGNE_H3 = ('Exprime la lettre demandée en fonction des autres, sans signe « − » en début '
+               'de numérateur ni de dénominateur (toutes les lettres sont non nulles et '
+               'aucun dénominateur ne s\'annule).')
 
 M_H3_SANS_INVERSE = ('Tu as isolé l\'inverse sans l\'inverser : ce que tu as écrit est la valeur de '
                      'l\'inverse de la lettre, pas de la lettre.')

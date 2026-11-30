@@ -402,7 +402,7 @@ def n2():
                  "on ne les additionne pas.",
         'sens': "Tu as divisé dans l'autre sens : le premier réseau est le plus grand, donc l'exposant "
                 "est positif.",
-        'rang': "Il y a un décalage d'un rang : le quotient des deux exposants suffit quand les premiers "
+        'rang': "Il y a un décalage d'un rang : la différence des deux exposants suffit quand les premiers "
                 "nombres sont proches ; vérifie combien de fois l'un contient l'autre.",
     }
     vs.append(variation(
@@ -417,13 +417,13 @@ def n2():
             erreur('{{eval:(e1)-(e2)+1}}', msgs['rang'], 'Un rang de trop'),
         ])],
         ['Les deux premiers nombres ${{eval:M1/10;d}}$ et ${{eval:M2/10;d}}$ sont proches (leur rapport est '
-         'entre $0{,}4$ et $3$) : ils ne changent pas la puissance de $10$ la plus proche.',
+         'entre $1$ et $3$) : ils ne changent pas la puissance de $10$ la plus proche.',
          'Pour comparer, on divise : $\\dfrac{10^{ {{e1}} }}{10^{ {{e2}} }}=10^{ {{e1}}-{{e2}} }$.',
          '$$\\dfrac{ {{eval:M1/10;d}}\\times10^{ {{e1}} } }{ {{eval:M2/10;d}}\\times10^{ {{e2}} } }\\approx'
          + couleur('10^{ {{k}} }') + ' $$'],
         'Pour savoir « combien de fois plus », on divise : regarde surtout les puissances de $10$, '
         'les premiers nombres sont proches.',
-        conditions=['e1 - e2 >= 2', 'M1 <= 3*M2', '5*M1 > 2*M2']))
+        conditions=['e1 - e2 >= 2', 'M1 >= M2', 'M1 <= 3*M2']))
     v = {'M1': 48, 'M2': 31, 'e1': 8, 'e2': 5, 'k': 3}
     specs += [
         spec('4,8e8 contre 3,1e5 : 10^3 fois plus', 3, v, 'correct', ['3']),
@@ -482,29 +482,45 @@ def n3():
         spec('1,3 × 2,7 = 3,51', 0, {'A': 13, 'B': 27, 'p': 1, 'q': 1, 'z': 1}, 'correct', ['3{,}51']),
     ]
 
-    # ---- v2 : trois grandeurs, l'unité vraisemblable (trois cases choix)
+    # ---- v2 : trois grandeurs tirées parmi quatre objets chacune, l'unité vraisemblable
+    def sel(nom, textes):
+        return ''.join(si(f'{nom}=={i + 1}', t, '') for i, t in enumerate(textes))
+
+    objv = ["d'un cycliste", "d'un sprinteur", "d'un escargot", 'de la Station spatiale']
+    valv = ['{{eval:15+2*uv}}', '{{eval:8+uv/3;d}}', '{{eval:1+uv/5;d}}', '{{eval:(70+uv)/10;d}}']
+    unv = ['km/h', 'm/s', 'mm/s', 'km/s']
+    objm = ["d'une fourmi", "d'une pomme", "d'un élève de $4^e$", "d'une voiture"]
+    valm = ['{{eval:2+um}}', '{{eval:120+10*um}}', '{{eval:40+um}}', '{{eval:(10+um)/10;d}}']
+    unm = ['mg', 'g', 'kg', 't']
+    obja = ["d'une tête d'épingle", "d'un timbre", "d'un terrain de football", 'de la France']
+    vala = ['{{eval:1+ua/5;d}}', '{{eval:3+ua}}', '{{eval:6000+100*ua}}', '{{eval:540000+5000*ua}}']
+    una = ['mm²', 'cm²', 'm²', 'km²']
     vs.append(variation(
         'Pour chaque grandeur, choisis l\'unité vraisemblable.\n\n'
-        'Vitesse d\'un cycliste : $ {{v}} $ …\n\n' +
-        bloc_choix('km/h', 'm/s', 'km/s', 'cm/min') +
-        '\n\nMasse d\'une pomme : $ {{g}} $ …\n\n' +
-        bloc_choix('g', 'kg', 'mg', 't') +
-        '\n\nAire d\'un terrain de football : $ {{eval:s*10;d}} $ …\n\n' +
-        bloc_choix('m²', 'cm²', 'km²', 'mm²'),
-        [var('v', '15..35'), var('g', '120..220!m(10)'), var('s', '600..800')],
-        [case('0'), case('0'), case('0')],
+        'Vitesse ' + sel('sv', objv) + ' : $ ' + sel('sv', valv) + ' $ …\n\n' +
+        bloc_choix(*unv) +
+        '\n\nMasse ' + sel('sm', objm) + ' : $ ' + sel('sm', valm) + ' $ …\n\n' +
+        bloc_choix(*unm) +
+        '\n\nAire ' + sel('sa', obja) + ' : $ ' + sel('sa', vala) + ' $ …\n\n' +
+        bloc_choix(*una),
+        [var('sv', '1..4'), var('uv', '0..9'), var('sm', '1..4'), var('um', '0..9'),
+         var('sa', '1..4'), var('ua', '0..9')],
+        [case('{{eval:sv-1}}'), case('{{eval:sm-1}}'), case('{{eval:sa-1}}')],
         ['**Pour juger une unité**, on compare avec ce qu\'on connaît : une voiture roule à environ '
          '$50~\\unit{km/h}$ en ville, un terrain de football fait environ $100$ mètres sur $70$.',
-         'Le cycliste roule en $\\textcolor{{{color:primary.0}}}{\\text{km/h}}$, la pomme se pèse en '
-         '$\\textcolor{{{color:primary.1}}}{\\text{g}}$ et le terrain se mesure en $\\textcolor{{{color:primary.2}}}{\\text{m}^2}$.'],
-        'Compare avec ce que tu connais : une pomme se tient dans la main, un terrain de football '
-        'se parcourt en quelques dizaines de pas.'))
-    v = {'v': 25, 'g': 150, 's': 714}
+         'La vitesse ' + sel('sv', objv) + ' s\'écrit en ' + sel('sv', unv) + ', la masse ' + sel('sm', objm) + ' en ' + sel('sm', unm) +
+         ' et l\'aire ' + sel('sa', obja) + ' en ' + sel('sa', una) + '.'],
+        'Compare avec ce que tu connais : demande-toi si la valeur serait raisonnable dans une unité '
+        'voisine, dix ou mille fois plus grande ou plus petite.'))
+    for t in (1, 2, 3, 4):
+        v = {'sv': t, 'uv': 3, 'sm': t, 'um': 3, 'sa': t, 'ua': 3}
+        b = str(t - 1)
+        specs.append(spec(f'Les trois unités justes (scénario {t})', 1, v, 'correct', [b, b, b]))
+    v = {'sv': 1, 'uv': 3, 'sm': 2, 'um': 3, 'sa': 3, 'ua': 3}
     specs += [
-        spec('Les trois unités justes', 1, v, 'correct', ['0', '0', '0']),
-        spec('Erreur : m/s pour le cycliste', 1, v, 'incorrect', ['1', '0', '0']),
-        spec('Erreur : kg pour la pomme', 1, v, 'incorrect', ['0', '1', '0']),
-        spec('Erreur : cm² pour le terrain', 1, v, 'incorrect', ['0', '0', '1']),
+        spec('Erreur : m/s pour le cycliste', 1, v, 'incorrect', ['1', '1', '2']),
+        spec('Erreur : kg pour la pomme', 1, v, 'incorrect', ['0', '2', '2']),
+        spec('Erreur : cm² pour le terrain', 1, v, 'incorrect', ['0', '1', '1']),
     ]
 
     # ---- v3 : lequel de ces résultats est forcément faux ?
@@ -556,12 +572,10 @@ def h1():
 
     # ---- v1 : 4^n + 4^n = 2^k (k impair)
     msgs = {
-        'huit': "Tu as additionné les bases : deux termes égaux font deux fois le terme, "
-                "pas une nouvelle base.",
-        'deux': "Tu as écrit quatre puissance n comme deux puissance n plus deux : la base quatre est "
-                "deux au carré, donc l'exposant double.",
-        'un': "Tu as pris quatre puissance n pour deux puissance n : la base quatre est deux au carré, "
-              "donc l'exposant double.",
+        'huit': "Tu as additionné $4^n + 4^n$ en $8^n$ : on n'additionne pas les bases, "
+                "deux termes égaux font deux fois le terme.",
+        'deux': "Tu as écrit $4^n = 2^{n + 2}$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$.",
+        'un': "Tu as pris $4^n$ pour $2^n$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$.",
     }
     vs.append(variation(
         'On sait que $4^{n}+4^{n}=2^{ {{k}} }$, où $n$ est un entier.\n\n$n=?$',

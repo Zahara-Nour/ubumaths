@@ -136,10 +136,13 @@ MSG_P1_VIRGULE = ('Vérifie la virgule : quand $a$ et $b$ ont à peu près la m�
 P1_RAPPORT = variation(
     'On veut comparer les nombres strictement positifs $a={{u}}$ et $b={{v}}$ en calculant leur '
     'rapport.\n\n$$\\dfrac{a}{b}=?$$\n\nOn en déduit :\n\n' + CHOIX_COMPARE,
-    [var('m', '5..19'), var('j', '2..9'), var('u', 'eval:(m)*(j)'), var('v', 'eval:10*(j)'),
-     var('t', 'eval:min(max((m)-10,0),1)')],
+    [var('z', '0..5'), var('m0', '5..19'),
+     var('m', 'eval:(m0)*min((z),1)+10*(1-min((z),1))'), var('j', '2..9'),
+     var('u', 'eval:(m)*(j)'), var('v', 'eval:10*(j)'),
+     var('t', 'eval:min(max((m)-10,0),1)+2*(1-min(abs((m)-10),1))'),
+     var('f', 'eval:1-min(abs(((m)-5)*((m)-8)*((m)-16)),1)')],
     [case('{{eval:(m)/10}}', [
-        erreur('{{eval:10/(m)}}', MSG_P1_INVERSE, 'Rapport b / a'),
+        erreur('{{if:f==1|{{eval:10/(m)}}|{{eval:(m)/10}}}}', MSG_P1_INVERSE, 'Rapport b / a'),
         erreur('{{eval:(u)-(v)}}', MSG_P1_DIFF, 'Différence au lieu du rapport'),
         erreur('{{m}}', MSG_P1_VIRGULE, 'Virgule oubliée'),
     ]), case('{{t}}')],
@@ -147,11 +150,10 @@ P1_RAPPORT = variation(
         P1_COMPARER,
         '$$\\dfrac{a}{b}=\\dfrac{ {{u}} }{ {{v}} }=\\dfrac{ {{m}}\\times{{j}} }{10\\times{{j}} }'
         '=\\dfrac{ {{m}} }{10}=' + couleur('{{eval:(m)/10;d}}') + '$$',
-        'Le rapport est {{if:t>0|plus grand|plus petit}} que $1$, donc $' + couleur(
-            'a{{if:t>0|>|<}}b', P1) + '$.',
+        'Le rapport est {{if:t==2|égal à|{{if:t==1|plus grand que|plus petit que}}}} $1$, donc $'
+        + couleur('a{{if:t==2|=|{{if:t==1|>|<}}}}b', P1) + '$.',
     ],
     'Simplifie la fraction $\\dfrac{a}{b}$ avant de la convertir en nombre décimal.',
-    ['m != 10'],
 )
 
 MSG_P1_EXPOSANTS = ('Tu as divisé les exposants entre eux : $x^{n + 1}$ s\'écrit $x^n \\times x$, '
@@ -161,10 +163,11 @@ P1_PUISSANCES = variation(
     'On veut comparer les nombres strictement positifs $a=\\left(' + Q + '\\right)^{ {{n}} }$ et '
     '$b=\\left(' + Q + '\\right)^{ {{eval:(n)+1}} }$ en calculant le rapport $\\dfrac{b}{a}$.'
     '\n\n$$\\dfrac{b}{a}=?$$\n\nOn en déduit :\n\n' + CHOIX_COMPARE,
-    [var('m', '2|3|4|5|6|7|8|9|11|12|13|14|15'), var('n', '2..5'),
-     var('t', 'eval:1-min(max((m)-10,0),1)')],
+    [var('m', '2|3|4|5|6|7|8|9|11|12|13|14|15'), var('n', '2|4|5'),
+     var('t', 'eval:1-min(max((m)-10,0),1)'),
+     var('f', 'eval:1-min(abs(((m)-2)*((m)-4)*((m)-5)*((m)-8)),1)')],
     [case('{{eval:(m)/10}}', [
-        erreur('{{eval:10/(m)}}', 'Tu as calculé $\\dfrac{a}{b}$ au lieu de $\\dfrac{b}{a}$.',
+        erreur('{{if:f==1|{{eval:10/(m)}}|{{eval:(m)/10}}}}', 'Tu as calculé $\\dfrac{a}{b}$ au lieu de $\\dfrac{b}{a}$.',
                'Rapport a / b'),
         erreur('\\frac{ {{eval:(n)+1}} }{ {{n}} }', MSG_P1_EXPOSANTS, 'Exposants divisés'),
         erreur('{{eval:((m)/10)^((n)+1)-((m)/10)^(n)}}', MSG_P1_DIFF,
@@ -183,9 +186,10 @@ P1_PUISSANCES = variation(
     'Rappel : $x^{n + 1}=x^n\\times x$. Simplifie le quotient avant de calculer.',
 )
 
-V1_RAP1 = {'m': 8, 'j': 4}
-V1_RAP2 = {'m': 14, 'j': 5}
-V1_PUI1 = {'m': 5, 'n': 3}
+V1_RAP1 = {'z': 1, 'm0': 8, 'j': 4}
+V1_RAP2 = {'z': 1, 'm0': 14, 'j': 5}
+V1_RAP3 = {'z': 0, 'm0': 7, 'j': 3}
+V1_PUI1 = {'m': 5, 'n': 2}
 V1_PUI2 = {'m': 12, 'n': 2}
 
 SPECS_P1 = [
@@ -194,22 +198,24 @@ SPECS_P1 = [
     spec('70 et 50 : 70 / 50 = 1,4 > 1, a > b', 0, V1_RAP2, 'correct', ['1,4', '1']),
     spec('Erreur : rapport < 1 lu « a > b »', 0, V1_RAP1, 'incorrect', ['0,8', '1']),
     spec('Erreur : égalité choisie quand le rapport est proche de 1 (27 / 30 = 0,9)', 0,
-         {'m': 9, 'j': 3}, 'incorrect', ['0,9', '2']),
+         {'z': 1, 'm0': 9, 'j': 3}, 'incorrect', ['0,9', '2']),
+    spec('30 et 30 : 30 / 30 = 1, a = b', 0, V1_RAP3, 'correct', ['1', '2']),
+    spec('Erreur : rapport 1 lu « a > b »', 0, V1_RAP3, 'incorrect', ['1', '1']),
     spec('Erreur prévue : rapport b / a (1,25)', 0, V1_RAP1, 'incorrect', ['1,25', '0'],
          MSG_P1_INVERSE),
     spec('Erreur prévue : différence 32 − 40', 0, V1_RAP1, 'incorrect', ['-8', '0'], MSG_P1_DIFF),
     spec('Erreur prévue : virgule oubliée (8)', 0, V1_RAP1, 'incorrect', ['8', '0'],
          MSG_P1_VIRGULE),
-    spec('0,5³ et 0,5⁴ : b / a = 0,5 < 1, donc a > b', 1, V1_PUI1, 'correct', ['0,5', '1']),
+    spec('0,5² et 0,5³ : b / a = 0,5 < 1, donc a > b', 1, V1_PUI1, 'correct', ['0,5', '1']),
     spec('Le même rapport en fraction (1/2)', 1, V1_PUI1, 'correct', ['\\frac{1}{2}', '1']),
     spec('1,2² et 1,2³ : b / a = 1,2 > 1, donc a < b', 1, V1_PUI2, 'correct', ['1,2', '0']),
     spec('Erreur : rapport < 1 lu « a < b »', 1, V1_PUI1, 'incorrect', ['0,5', '0']),
     spec('Erreur : égalité choisie', 1, V1_PUI2, 'incorrect', ['1,2', '2']),
     spec('Erreur prévue : rapport a / b (2)', 1, V1_PUI1, 'incorrect', ['2', '1'],
          'Tu as calculé $\\dfrac{a}{b}$ au lieu de $\\dfrac{b}{a}$.'),
-    spec('Erreur prévue : exposants divisés (4/3)', 1, V1_PUI1, 'incorrect', ['\\frac{4}{3}', '1'],
+    spec('Erreur prévue : exposants divisés (3/2)', 1, V1_PUI1, 'incorrect', ['\\frac{3}{2}', '1'],
          MSG_P1_EXPOSANTS),
-    spec('Erreur prévue : différence 0,5⁴ − 0,5³', 1, V1_PUI1, 'incorrect', ['-0,0625', '1'],
+    spec('Erreur prévue : différence 0,5³ − 0,5²', 1, V1_PUI1, 'incorrect', ['-0,125', '1'],
          MSG_P1_DIFF),
 ]
 
@@ -320,21 +326,27 @@ P3_COMPARER = variation(
     [var('k', '0..1'), var('q', '2..9'), var('p', '1..8'), var('s', '2..9'), var('r', '1..8'),
      var('Z', 'eval:(1-(k))*((p)*(s)+(r)*(q)-(q)*(s))+(k)*((p)*(s)-(q)*(r))'),
      var('idx', 'eval:2*min(max((Z),0),1)'), var('U', 'eval:(p)*(s)+(r)*(q)'),
-     var('V', 'eval:(q)*(s)'), var('X', 'eval:(p)*(s)'), var('Y', 'eval:(q)*(r)')],
+     var('V', 'eval:(q)*(s)'), var('X', 'eval:(p)*(s)'), var('Y', 'eval:(q)*(r)'),
+     var('R1', 'eval:(q)-(p)'), var('A1', 'eval:(r)*(q)'), var('B1', 'eval:((q)-(p))*(s)')],
     [{'expectedAnswer': '{{idx}}'}],
     [
-        '{{if:k==0|Pour une somme de fractions, on met au même dénominateur : $\\dfrac{ {{p}} }'
-        '{ {{q}} }+\\dfrac{ {{r}} }{ {{s}} }=\\dfrac{ {{eval:p*s}} }{ {{V}} }+\\dfrac{ {{eval:r*q}} }'
-        '{ {{V}} }=\\dfrac{ {{U}} }{ {{V}} }$.|Pour un produit de fractions, on multiplie les '
-        'numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{ {{p}} }{ {{q}} }\\times'
-        '\\dfrac{ {{s}} }{ {{r}} }=\\dfrac{ {{X}} }{ {{Y}} }$.}}',
-        '{{if:k==0|${{U}}$ est {{if:idx==0|**plus petit**|**plus grand**}} que ${{V}}$|${{X}}$ est '
-        '{{if:idx==0|**plus petit**|**plus grand**}} que ${{Y}}$}}, donc le nombre est '
-        '{{if:idx==0|plus petit|plus grand}} que $1$ : $' + couleur(
+        '{{if:k==0|Pour une somme, on regarde ce qu\'il manque à $\\dfrac{ {{p}} }{ {{q}} }$ pour '
+        'atteindre $1$ : $1-\\dfrac{ {{p}} }{ {{q}} }=\\dfrac{ {{R1}} }{ {{q}} }$. La somme dépasse $1$ '
+        'si $\\dfrac{ {{r}} }{ {{s}} }$ est plus grand que ce manque, elle reste sous $1$ sinon.|'
+        'Le premier facteur est plus petit que $1$ et le second plus grand que $1$ : on ne peut pas '
+        'conclure directement. Le produit est plus petit que $1$ quand $p\\times s$ est plus petit '
+        'que $q\\times r$ (produits en croix).}}',
+        '{{if:k==0|On compare $\\dfrac{ {{r}} }{ {{s}} }$ et $\\dfrac{ {{R1}} }{ {{q}} }$ par les produits '
+        'en croix : ${{r}}\\times{{q}}={{A1}}$ et ${{R1}}\\times{{s}}={{B1}}$, et ${{A1}}$ est '
+        '{{if:idx==0|**plus petit**|**plus grand**}} que ${{B1}}$.|Ici $p\\times s={{p}}\\times{{s}}'
+        '={{X}}$ et $q\\times r={{q}}\\times{{r}}={{Y}}$, et ${{X}}$ est '
+        '{{if:idx==0|**plus petit**|**plus grand**}} que ${{Y}}$.}}',
+        'Le nombre est donc {{if:idx==0|plus petit|plus grand}} que $1$ : $' + couleur(
             A_SOMME + '{{if:idx==0|<|>}}1') + '$.',
     ],
-    'Un nombre écrit en fraction est plus petit que $1$ quand son numérateur est plus petit que '
-    'son dénominateur. Mets d\'abord le calcul sous la forme d\'une seule fraction.',
+    'Pour une somme, regarde ce qu\'il manque à la première fraction pour atteindre $1$ et compare-le '
+    'à la seconde. Pour un produit, compare le numérateur et le dénominateur du résultat sans '
+    'chercher sa valeur.',
     ['p < q', 'r < s', 'gcd(p,q) == 1', 'gcd(r,s) == 1', 'Z != 0'],
 )
 

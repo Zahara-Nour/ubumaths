@@ -7,7 +7,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée.\n\n$${{eval:num/den}}(x{{eval:-p;+}})^2{{eval:q;+}}$$\n\n$?$",
+			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée. Un coefficient non entier s'écrit en fraction : l'écriture décimale est refusée.\n\n$${{eval:num/den}}(x{{eval:-p;+}})^2{{eval:q;+}}$$\n\n$?$",
 			"variables": [
 				{
 					"name": "x",
@@ -75,7 +75,7 @@
 			"hint": "Développe le carré $(x{{eval:-p;+}})^2$ en entier (trois termes), multiplie ensuite chaque terme par le nombre placé devant, puis ajoute le terme constant."
 		},
 		{
-			"statement": "Factorise. Écris le résultat sous forme d'un produit de facteurs : une expression développée, ou un produit dont un facteur peut encore se factoriser, est refusée.\n\n$$(x-{{a}})({{eval:b*x+c}})-({{a}}-x)({{eval:d*x+g}})$$\n\n$?$",
+			"statement": "Factorise. Écris le résultat sous forme d'un produit de facteurs : une expression développée, ou un produit dont un facteur peut encore se factoriser, est refusée. Écris-le avec $x-{{a}}$ en facteur.\n\n$$(x-{{a}})({{eval:b*x+c}})-({{a}}-x)({{eval:d*x+g}})$$\n\n$?$",
 			"variables": [
 				{
 					"name": "x",
@@ -109,7 +109,7 @@
 					"expectedErrors": [
 						{
 							"answer": "(x-{{a}})({{eval:(b-d)*x+c-g}})",
-							"message": "L'opposé de « a − x » est « x − a » : le signe « − » qui précède le produit se compense, donc les deux seconds facteurs s'ajoutent, ils ne se soustraient pas.",
+							"message": "L'opposé de ${{a}} - x$ est $x - {{a}}$ : le signe « − » qui précède le produit se compense, donc les deux seconds facteurs s'ajoutent, ils ne se soustraient pas.",
 							"label": "Seconds facteurs soustraits"
 						},
 						{
@@ -170,7 +170,7 @@
 						},
 						{
 							"answer": "({{eval:p*x+q}})({{eval:(m+p)*x+r+q}})",
-							"message": "L'identité A² − B² = (A − B)(A + B) donne le facteur A − B : son terme constant est précédé du signe « − ».",
+							"message": "L'identité $A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ donne le facteur $A - B$ : son terme constant est précédé du signe « − ».",
 							"label": "Signe du terme constant de A − B"
 						},
 						{
@@ -372,6 +372,24 @@
 			"answers": ["\\frac{x^2}{2}+4x+5"]
 		},
 		{
+			"description": "v1 : coefficient décimal refusé (annoncé par la consigne)",
+			"variationIndex": 0,
+			"variables": {
+				"den": "2",
+				"u": "2",
+				"sg": "1",
+				"num": "1",
+				"pp": "-2",
+				"p": "-4",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["0,5x^2+4x+5"]
+		},
+		{
 			"description": "v1 : nombre au carré (fraction)",
 			"variationIndex": 0,
 			"variables": {
@@ -483,7 +501,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'opposé de « a − x » est « x − a » : le signe « − » qui précède le produit se compense, donc les deux seconds facteurs s'ajoutent, ils ne se soustraient pas."
+				"expectedErrorMessage": "L'opposé de $3 - x$ est $x - 3$ : le signe « − » qui précède le produit se compense, donc les deux seconds facteurs s'ajoutent, ils ne se soustraient pas."
 			},
 			"answers": ["(x-3)(-x-5)"]
 		},
@@ -588,7 +606,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "L'identité A² − B² = (A − B)(A + B) donne le facteur A − B : son terme constant est précédé du signe « − »."
+				"expectedErrorMessage": "L'identité $A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ donne le facteur $A - B$ : son terme constant est précédé du signe « − »."
 			},
 			"answers": ["(2x+3)(3x+2)"]
 		},

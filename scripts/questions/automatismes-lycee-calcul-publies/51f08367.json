@@ -249,6 +249,18 @@
 				{
 					"name": "Y",
 					"expression": "eval:(q)*(r)"
+				},
+				{
+					"name": "R1",
+					"expression": "eval:(q)-(p)"
+				},
+				{
+					"name": "A1",
+					"expression": "eval:(r)*(q)"
+				},
+				{
+					"name": "B1",
+					"expression": "eval:((q)-(p))*(s)"
 				}
 			],
 			"conditions": ["p < q", "r < s", "gcd(p,q) == 1", "gcd(r,s) == 1", "Z != 0"],
@@ -259,11 +271,12 @@
 			],
 			"correction": {
 				"steps": [
-					"{{if:k==0|Pour une somme de fractions, on met au même dénominateur : $\\dfrac{ {{p}} }{ {{q}} }+\\dfrac{ {{r}} }{ {{s}} }=\\dfrac{ {{eval:p*s}} }{ {{V}} }+\\dfrac{ {{eval:r*q}} }{ {{V}} }=\\dfrac{ {{U}} }{ {{V}} }$.|Pour un produit de fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{ {{p}} }{ {{q}} }\\times\\dfrac{ {{s}} }{ {{r}} }=\\dfrac{ {{X}} }{ {{Y}} }$.}}",
-					"{{if:k==0|${{U}}$ est {{if:idx==0|**plus petit**|**plus grand**}} que ${{V}}$|${{X}}$ est {{if:idx==0|**plus petit**|**plus grand**}} que ${{Y}}$}}, donc le nombre est {{if:idx==0|plus petit|plus grand}} que $1$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{p}} }{ {{q}} }{{if:k==0|+\\dfrac{ {{r}} }{ {{s}} }|\\times\\dfrac{ {{s}} }{ {{r}} }}}{{if:idx==0|<|>}}1}$."
+					"{{if:k==0|Pour une somme, on regarde ce qu'il manque à $\\dfrac{ {{p}} }{ {{q}} }$ pour atteindre $1$ : $1-\\dfrac{ {{p}} }{ {{q}} }=\\dfrac{ {{R1}} }{ {{q}} }$. La somme dépasse $1$ si $\\dfrac{ {{r}} }{ {{s}} }$ est plus grand que ce manque, elle reste sous $1$ sinon.|Le premier facteur est plus petit que $1$ et le second plus grand que $1$ : on ne peut pas conclure directement. Le produit est plus petit que $1$ quand $p\\times s$ est plus petit que $q\\times r$ (produits en croix).}}",
+					"{{if:k==0|On compare $\\dfrac{ {{r}} }{ {{s}} }$ et $\\dfrac{ {{R1}} }{ {{q}} }$ par les produits en croix : ${{r}}\\times{{q}}={{A1}}$ et ${{R1}}\\times{{s}}={{B1}}$, et ${{A1}}$ est {{if:idx==0|**plus petit**|**plus grand**}} que ${{B1}}$.|Ici $p\\times s={{p}}\\times{{s}}={{X}}$ et $q\\times r={{q}}\\times{{r}}={{Y}}$, et ${{X}}$ est {{if:idx==0|**plus petit**|**plus grand**}} que ${{Y}}$.}}",
+					"Le nombre est donc {{if:idx==0|plus petit|plus grand}} que $1$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{p}} }{ {{q}} }{{if:k==0|+\\dfrac{ {{r}} }{ {{s}} }|\\times\\dfrac{ {{s}} }{ {{r}} }}}{{if:idx==0|<|>}}1}$."
 				]
 			},
-			"hint": "Un nombre écrit en fraction est plus petit que $1$ quand son numérateur est plus petit que son dénominateur. Mets d'abord le calcul sous la forme d'une seule fraction."
+			"hint": "Pour une somme, regarde ce qu'il manque à la première fraction pour atteindre $1$ et compare-le à la seconde. Pour un produit, compare le numérateur et le dénominateur du résultat sans chercher sa valeur."
 		}
 	],
 	"testSpecs": [

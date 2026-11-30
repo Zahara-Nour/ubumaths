@@ -248,7 +248,7 @@
 				},
 				{
 					"name": "Pb",
-					"expression": "4|6|8|9|12|16|18|24|36|48"
+					"expression": "4|6|8|12|16|24|48"
 				},
 				{
 					"name": "U",
@@ -303,7 +303,7 @@
 				},
 				{
 					"name": "k",
-					"expression": "1..3"
+					"expression": "2..3"
 				}
 			],
 			"conditions": [],

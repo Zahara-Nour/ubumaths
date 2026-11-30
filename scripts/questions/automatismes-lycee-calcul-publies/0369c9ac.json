@@ -323,7 +323,7 @@
 							"label": "Millimètres non convertis en mètres"
 						},
 						{
-							"answer": "{{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)+4}} }",
+							"answer": "{{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)+6}} }",
 							"message": "Tu as soustrait les exposants au lieu de les additionner : pour un produit de puissances de $10$, les exposants s'ajoutent.",
 							"label": "Exposants soustraits"
 						},
@@ -918,7 +918,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as soustrait les exposants au lieu de les additionner : pour un produit de puissances de $10$, les exposants s'ajoutent."
 			},
-			"answers": ["5,4\\times10^{6}"]
+			"answers": ["5,4\\times10^{8}"]
 		},
 		{
 			"description": "P8 : conversion par 100",
@@ -946,7 +946,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as soustrait les exposants au lieu de les additionner : pour un produit de puissances de $10$, les exposants s'ajoutent."
 			},
-			"answers": ["5\\times10^{7}"]
+			"answers": ["5\\times10^{9}"]
 		}
 	]
 }

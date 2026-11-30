@@ -63,40 +63,52 @@
 			"hint": "Remplace chaque facteur par un nombre plus simple (un seul chiffre qui compte) et estime le produit : où faut-il mettre la virgule des chiffres affichés pour s'en approcher ?"
 		},
 		{
-			"statement": "Pour chaque grandeur, choisis l'unité vraisemblable.\n\nVitesse d'un cycliste : $ {{v}} $ …\n\n```choix\n- km/h\n- m/s\n- km/s\n- cm/min\n```\n\nMasse d'une pomme : $ {{g}} $ …\n\n```choix\n- g\n- kg\n- mg\n- t\n```\n\nAire d'un terrain de football : $ {{eval:s*10;d}} $ …\n\n```choix\n- m²\n- cm²\n- km²\n- mm²\n```",
+			"statement": "Pour chaque grandeur, choisis l'unité vraisemblable.\n\nVitesse {{if:sv==1|d'un cycliste|}}{{if:sv==2|d'un sprinteur|}}{{if:sv==3|d'un escargot|}}{{if:sv==4|de la Station spatiale|}} : $ {{if:sv==1|{{eval:15+2*uv}}|}}{{if:sv==2|{{eval:8+uv/3;d}}|}}{{if:sv==3|{{eval:1+uv/5;d}}|}}{{if:sv==4|{{eval:(70+uv)/10;d}}|}} $ …\n\n```choix\n- km/h\n- m/s\n- mm/s\n- km/s\n```\n\nMasse {{if:sm==1|d'une fourmi|}}{{if:sm==2|d'une pomme|}}{{if:sm==3|d'un élève de $4^e$|}}{{if:sm==4|d'une voiture|}} : $ {{if:sm==1|{{eval:2+um}}|}}{{if:sm==2|{{eval:120+10*um}}|}}{{if:sm==3|{{eval:40+um}}|}}{{if:sm==4|{{eval:(10+um)/10;d}}|}} $ …\n\n```choix\n- mg\n- g\n- kg\n- t\n```\n\nAire {{if:sa==1|d'une tête d'épingle|}}{{if:sa==2|d'un timbre|}}{{if:sa==3|d'un terrain de football|}}{{if:sa==4|de la France|}} : $ {{if:sa==1|{{eval:1+ua/5;d}}|}}{{if:sa==2|{{eval:3+ua}}|}}{{if:sa==3|{{eval:6000+100*ua}}|}}{{if:sa==4|{{eval:540000+5000*ua}}|}} $ …\n\n```choix\n- mm²\n- cm²\n- m²\n- km²\n```",
 			"variables": [
 				{
-					"name": "v",
-					"expression": "15..35"
+					"name": "sv",
+					"expression": "1..4"
 				},
 				{
-					"name": "g",
-					"expression": "120..220!m(10)"
+					"name": "uv",
+					"expression": "0..9"
 				},
 				{
-					"name": "s",
-					"expression": "600..800"
+					"name": "sm",
+					"expression": "1..4"
+				},
+				{
+					"name": "um",
+					"expression": "0..9"
+				},
+				{
+					"name": "sa",
+					"expression": "1..4"
+				},
+				{
+					"name": "ua",
+					"expression": "0..9"
 				}
 			],
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "0"
+					"expectedAnswer": "{{eval:sv-1}}"
 				},
 				{
-					"expectedAnswer": "0"
+					"expectedAnswer": "{{eval:sm-1}}"
 				},
 				{
-					"expectedAnswer": "0"
+					"expectedAnswer": "{{eval:sa-1}}"
 				}
 			],
 			"correction": {
 				"steps": [
 					"**Pour juger une unité**, on compare avec ce qu'on connaît : une voiture roule à environ $50~\\unit{km/h}$ en ville, un terrain de football fait environ $100$ mètres sur $70$.",
-					"Le cycliste roule en $\\textcolor{{{color:primary.0}}}{\\text{km/h}}$, la pomme se pèse en $\\textcolor{{{color:primary.1}}}{\\text{g}}$ et le terrain se mesure en $\\textcolor{{{color:primary.2}}}{\\text{m}^2}$."
+					"La vitesse {{if:sv==1|d'un cycliste|}}{{if:sv==2|d'un sprinteur|}}{{if:sv==3|d'un escargot|}}{{if:sv==4|de la Station spatiale|}} s'écrit en {{if:sv==1|km/h|}}{{if:sv==2|m/s|}}{{if:sv==3|mm/s|}}{{if:sv==4|km/s|}}, la masse {{if:sm==1|d'une fourmi|}}{{if:sm==2|d'une pomme|}}{{if:sm==3|d'un élève de $4^e$|}}{{if:sm==4|d'une voiture|}} en {{if:sm==1|mg|}}{{if:sm==2|g|}}{{if:sm==3|kg|}}{{if:sm==4|t|}} et l'aire {{if:sa==1|d'une tête d'épingle|}}{{if:sa==2|d'un timbre|}}{{if:sa==3|d'un terrain de football|}}{{if:sa==4|de la France|}} en {{if:sa==1|mm²|}}{{if:sa==2|cm²|}}{{if:sa==3|m²|}}{{if:sa==4|km²|}}."
 				]
 			},
-			"hint": "Compare avec ce que tu connais : une pomme se tient dans la main, un terrain de football se parcourt en quelques dizaines de pas."
+			"hint": "Compare avec ce que tu connais : demande-toi si la valeur serait raisonnable dans une unité voisine, dix ou mille fois plus grande ou plus petite."
 		},
 		{
 			"statement": "Quatre élèves donnent un résultat. Un seul est forcément faux. Lequel ?\n\n```choix\n- Les notes de Léo vont de $ {{x}} $ à $ {{y}} $ ; sa moyenne est $ {{if:s==1|{{eval:y+j}}|{{eval:(x+y)/2;d}}}} $.\n- La probabilité d'un événement est $ {{if:s==2|{{eval:P/10;d}}|{{eval:Q/100;d}}}} $.\n- Après une remise de $ {{r}}\\,\\% $ sur un article à $ {{pr}}~\\unit{€} $, on paie $ {{if:s==3|{{eval:pr*(100+r)/100;d}}|{{eval:pr*(100-r)/100;d}}}}~\\unit{€} $.\n- Dans une classe de $ {{n}} $ élèves, $ {{k}} $ élèves sont demi-pensionnaires, soit $ {{eval:100*k/n}}\\,\\% $ de la classe.\n```",
@@ -237,12 +249,15 @@
 			"answers": ["3{,}51"]
 		},
 		{
-			"description": "Les trois unités justes",
+			"description": "Les trois unités justes (scénario 1)",
 			"variationIndex": 1,
 			"variables": {
-				"v": "25",
-				"g": "150",
-				"s": "714"
+				"sv": "1",
+				"uv": "3",
+				"sm": "1",
+				"um": "3",
+				"sa": "1",
+				"ua": "3"
 			},
 			"expected": {
 				"status": "correct"
@@ -250,43 +265,100 @@
 			"answers": ["0", "0", "0"]
 		},
 		{
+			"description": "Les trois unités justes (scénario 2)",
+			"variationIndex": 1,
+			"variables": {
+				"sv": "2",
+				"uv": "3",
+				"sm": "2",
+				"um": "3",
+				"sa": "2",
+				"ua": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "1", "1"]
+		},
+		{
+			"description": "Les trois unités justes (scénario 3)",
+			"variationIndex": 1,
+			"variables": {
+				"sv": "3",
+				"uv": "3",
+				"sm": "3",
+				"um": "3",
+				"sa": "3",
+				"ua": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2", "2", "2"]
+		},
+		{
+			"description": "Les trois unités justes (scénario 4)",
+			"variationIndex": 1,
+			"variables": {
+				"sv": "4",
+				"uv": "3",
+				"sm": "4",
+				"um": "3",
+				"sa": "4",
+				"ua": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "3", "3"]
+		},
+		{
 			"description": "Erreur : m/s pour le cycliste",
 			"variationIndex": 1,
 			"variables": {
-				"v": "25",
-				"g": "150",
-				"s": "714"
+				"sv": "1",
+				"uv": "3",
+				"sm": "2",
+				"um": "3",
+				"sa": "3",
+				"ua": "3"
 			},
 			"expected": {
 				"status": "incorrect"
 			},
-			"answers": ["1", "0", "0"]
+			"answers": ["1", "1", "2"]
 		},
 		{
 			"description": "Erreur : kg pour la pomme",
 			"variationIndex": 1,
 			"variables": {
-				"v": "25",
-				"g": "150",
-				"s": "714"
+				"sv": "1",
+				"uv": "3",
+				"sm": "2",
+				"um": "3",
+				"sa": "3",
+				"ua": "3"
 			},
 			"expected": {
 				"status": "incorrect"
 			},
-			"answers": ["0", "1", "0"]
+			"answers": ["0", "2", "2"]
 		},
 		{
 			"description": "Erreur : cm² pour le terrain",
 			"variationIndex": 1,
 			"variables": {
-				"v": "25",
-				"g": "150",
-				"s": "714"
+				"sv": "1",
+				"uv": "3",
+				"sm": "2",
+				"um": "3",
+				"sa": "3",
+				"ua": "3"
 			},
 			"expected": {
 				"status": "incorrect"
 			},
-			"answers": ["0", "0", "1"]
+			"answers": ["0", "1", "1"]
 		},
 		{
 			"description": "Le résultat faux est le n° 1",

@@ -142,7 +142,7 @@
 					"expression": "eval:(e1)-(e2)"
 				}
 			],
-			"conditions": ["e1 - e2 >= 2", "M1 <= 3*M2", "5*M1 > 2*M2"],
+			"conditions": ["e1 - e2 >= 2", "M1 >= M2", "M1 <= 3*M2"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{k}}",
@@ -159,7 +159,7 @@
 						},
 						{
 							"answer": "{{eval:(e1)-(e2)+1}}",
-							"message": "Il y a un décalage d'un rang : le quotient des deux exposants suffit quand les premiers nombres sont proches ; vérifie combien de fois l'un contient l'autre.",
+							"message": "Il y a un décalage d'un rang : la différence des deux exposants suffit quand les premiers nombres sont proches ; vérifie combien de fois l'un contient l'autre.",
 							"label": "Un rang de trop"
 						}
 					]
@@ -167,7 +167,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les deux premiers nombres ${{eval:M1/10;d}}$ et ${{eval:M2/10;d}}$ sont proches (leur rapport est entre $0{,}4$ et $3$) : ils ne changent pas la puissance de $10$ la plus proche.",
+					"Les deux premiers nombres ${{eval:M1/10;d}}$ et ${{eval:M2/10;d}}$ sont proches (leur rapport est entre $1$ et $3$) : ils ne changent pas la puissance de $10$ la plus proche.",
 					"Pour comparer, on divise : $\\dfrac{10^{ {{e1}} }}{10^{ {{e2}} }}=10^{ {{e1}}-{{e2}} }$.",
 					"$$\\dfrac{ {{eval:M1/10;d}}\\times10^{ {{e1}} } }{ {{eval:M2/10;d}}\\times10^{ {{e2}} } }\\approx\\textcolor{{{color:primary.0}}}{10^{ {{k}} }} $$"
 				]
@@ -414,7 +414,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Il y a un décalage d'un rang : le quotient des deux exposants suffit quand les premiers nombres sont proches ; vérifie combien de fois l'un contient l'autre."
+				"expectedErrorMessage": "Il y a un décalage d'un rang : la différence des deux exposants suffit quand les premiers nombres sont proches ; vérifie combien de fois l'un contient l'autre."
 			},
 			"answers": ["4"]
 		}

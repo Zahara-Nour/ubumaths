@@ -21,17 +21,17 @@
 					"expectedErrors": [
 						{
 							"answer": "{{eval:(k)/3}}",
-							"message": "Tu as additionné les bases : deux termes égaux font deux fois le terme, pas une nouvelle base.",
+							"message": "Tu as additionné $4^n + 4^n$ en $8^n$ : on n'additionne pas les bases, deux termes égaux font deux fois le terme.",
 							"label": "4ⁿ + 4ⁿ = 8ⁿ"
 						},
 						{
 							"answer": "{{eval:(k)-3}}",
-							"message": "Tu as écrit quatre puissance n comme deux puissance n plus deux : la base quatre est deux au carré, donc l'exposant double.",
+							"message": "Tu as écrit $4^n = 2^{n + 2}$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$.",
 							"label": "4ⁿ = 2ⁿ⁺²"
 						},
 						{
 							"answer": "{{eval:(k)-1}}",
-							"message": "Tu as pris quatre puissance n pour deux puissance n : la base quatre est deux au carré, donc l'exposant double.",
+							"message": "Tu as pris $4^n$ pour $2^n$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$.",
 							"label": "4ⁿ pris pour 2ⁿ"
 						}
 					]
@@ -155,7 +155,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as additionné les bases : deux termes égaux font deux fois le terme, pas une nouvelle base."
+				"expectedErrorMessage": "Tu as additionné $4^n + 4^n$ en $8^n$ : on n'additionne pas les bases, deux termes égaux font deux fois le terme."
 			},
 			"answers": ["3"]
 		},
@@ -167,7 +167,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as écrit quatre puissance n comme deux puissance n plus deux : la base quatre est deux au carré, donc l'exposant double."
+				"expectedErrorMessage": "Tu as écrit $4^n = 2^{n + 2}$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$."
 			},
 			"answers": ["6"]
 		},
@@ -179,7 +179,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris quatre puissance n pour deux puissance n : la base quatre est deux au carré, donc l'exposant double."
+				"expectedErrorMessage": "Tu as pris $4^n$ pour $2^n$ : la base quatre est $2^2$, donc $4^n = 2^{2 n}$."
 			},
 			"answers": ["8"]
 		},

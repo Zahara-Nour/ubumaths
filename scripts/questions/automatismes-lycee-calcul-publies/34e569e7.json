@@ -114,7 +114,7 @@
 			"hint": "Il y a deux termes dans la parenthèse : ${{u}}$ et $-{{w}}$. Change le signe de chacun."
 		},
 		{
-			"statement": "Écris sans parenthèses :\n\n$$-({{eval:(p)*u+(s)*(q)*w}})=?$$",
+			"statement": "Écris sans parenthèses :\n\n$$-({{p}}{{u}}{{if:t0==0|+|-}}{{q}}{{w}})=?$$",
 			"variables": [
 				{
 					"name": "u",
@@ -168,7 +168,7 @@
 				"steps": [
 					"**Opposé d'une expression.** On obtient l'opposé d'une expression en changeant le signe de chacun de ses termes : $-(a + b) = -a - b$ et $-(a - b) = -a + b$.",
 					"On change le signe de chaque terme : $\\textcolor{{{color:primary.0}}}{{{eval:(p)*u}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(p)*u}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:(s)*(q)*w;+}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(s)*(q)*w;+}}}$.",
-					"$$-({{eval:(p)*u+(s)*(q)*w}})=\\textcolor{{{color:primary.0}}}{{{eval:-(p)*u-(s)*(q)*w}}}$$"
+					"$$-({{p}}{{u}}{{if:t0==0|+|-}}{{q}}{{w}})=\\textcolor{{{color:primary.0}}}{{{eval:-(p)*u-(s)*(q)*w}}}$$"
 				]
 			},
 			"hint": "Il y a deux termes dans la parenthèse. Change le signe de chacun, sans oublier le signe du premier."

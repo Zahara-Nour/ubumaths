@@ -11,7 +11,7 @@
 			"variables": [
 				{
 					"name": "d",
-					"expression": "1..9"
+					"expression": "3|6|9|12"
 				},
 				{
 					"name": "t",
@@ -108,9 +108,9 @@
 					"expectedAnswer": "{{eval:46*k}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(vol/0.92)}}",
-							"message": "Pour trouver la masse, on multiplie le volume par la masse volumique : on ne divise pas.",
-							"label": "Volume divisé par la masse volumique"
+							"answer": "{{eval:46*k/10;d}}",
+							"message": "Tu as multiplié par un nombre dix fois trop petit : un millilitre d'huile pèse 0,92 g, un peu moins de 1 g.",
+							"label": "Masse volumique dix fois trop petite"
 						},
 						{
 							"answer": "{{eval:vol}}",
@@ -290,7 +290,7 @@
 			"answers": ["690", "0{,}69"]
 		},
 		{
-			"description": "v3 : g : division",
+			"description": "v3 : g : masse volumique dix fois trop petite",
 			"variationIndex": 2,
 			"variables": {
 				"k": "15",
@@ -298,9 +298,9 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Pour trouver la masse, on multiplie le volume par la masse volumique : on ne divise pas."
+				"expectedErrorMessage": "Tu as multiplié par un nombre dix fois trop petit : un millilitre d'huile pèse 0,92 g, un peu moins de 1 g."
 			},
-			"answers": ["815", "0{,}69"]
+			"answers": ["69", "0{,}69"]
 		},
 		{
 			"description": "v3 : g : masse égale au volume",
