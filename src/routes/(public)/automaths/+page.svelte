@@ -38,16 +38,16 @@
 	const STORED_GRADE_KEY = 'chiphre_travail_libre_niveau';
 	// Une teinte par branche, dans l'ordre de l'arbre (couleurs nommées, claires et sombres)
 	const BRANCH_COLORS = [
-		'bleu',
-		'vert',
-		'violet',
-		'rose',
-		'cyan',
-		'jaune',
-		'marron',
-		'rouge',
-		'gris'
-	].map((name) => `var(--color-fig-${name})`);
+		'var(--color-fig-bleu)',
+		'var(--color-fig-vert)',
+		'var(--color-fig-violet)',
+		'var(--color-fig-rose)',
+		'var(--color-fig-cyan)',
+		'var(--color-fig-jaune)',
+		'var(--color-fig-marron)',
+		'var(--color-fig-rouge)',
+		'var(--color-fig-gris)'
+	];
 
 	let profile = $derived(page.data.profile ?? null);
 	let isTeacher = $derived(profile?.role === 'teacher' || profile?.role === 'admin');
