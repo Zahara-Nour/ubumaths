@@ -1596,7 +1596,7 @@ remplissages sont justes. ». PDF (`yohaku-typst.ts`, `generateYohakuTypst`) : l
 les totaux, cases à remplir vides ; `solution: oui` y écrit la solution. Bloc en erreur : « Grille
 indisponible ». Fiche du catalogue : `block-catalog/yohaku.ts`.
 
-**Échiquier d'un problème** (outil n° 67, chantier [outil-echiquier](../wip/outil-echiquier-progress.md),
+**Échiquier d'un problème** (outil n° 67, chantier [outil-echiquier](../archive/wip/outil-echiquier-progress.md),
 5-001, 6e résolution de problèmes ; méthode de l'IREM de Lorraine) — `src/lib/ubumark/__tests__/echiquier/`
 (`echiquier-parser`, `echiquier-answer`, `echiquier-typst`, `echiquier-griser`), `questions/generator/__tests__/generation-echiquier.test.ts`,
 `components/markdown/nodes/__tests__/Echiquier.svelte.test.ts` :
