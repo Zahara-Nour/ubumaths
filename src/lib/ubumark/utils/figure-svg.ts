@@ -152,6 +152,8 @@ export interface FigureSvg {
 	frame?: FigureFrameSvg;
 	/** Pièces déplacées (`deplacer(…)`, outil n° 70) : l'écran rejoue leur déplacement */
 	moves?: FigureMoveSvg[];
+	/** Taille des noms et textes, en unités de la fenêtre (13 × `labelScale`) : `font-size` de la vue */
+	labelFontPx: number;
 }
 
 // ============================================================================
@@ -187,10 +189,10 @@ function runsOf(text: string): { runs?: TextRun[] } {
 	return hasCombiningAccent(text) ? { runs: splitCombiningAccents(text) } : {};
 }
 
-/** Chasse estimée d'une lettre à 13 px : majuscule plus large que minuscule */
-function letterAdvancePx(ch: string): number {
+/** Chasse estimée d'une lettre à 13 px × `scale` : majuscule plus large que minuscule */
+function letterAdvancePx(ch: string, scale: number): number {
 	const em = ch !== ch.toLowerCase() ? 0.68 : /\d/.test(ch) ? 0.55 : 0.52;
-	return em * FIGURE_LABEL_FONT_PX;
+	return em * FIGURE_LABEL_FONT_PX * scale;
 }
 
 export interface AccentTspan {
@@ -207,7 +209,11 @@ export interface AccentTspan {
  * suivant revient sur la ligne de base, juste après la lettre. La chasse totale
  * reste celle de la lettre (l'ancrage `middle` / `end` reste juste).
  */
-export function accentTspans(runs: readonly TextRun[]): AccentTspan[] {
+export function accentTspans(
+	runs: readonly TextRun[],
+	/** Agrandissement des noms et textes (`figureLabelScale`) : décalages en proportion */
+	scale = 1
+): AccentTspan[] {
 	const out: AccentTspan[] = [];
 	/** Retour à faire sur le morceau suivant (après une flèche) */
 	let pending: { dx: number; dy: number } | null = null;
@@ -219,16 +225,18 @@ export function accentTspans(runs: readonly TextRun[]): AccentTspan[] {
 			pending = null;
 			continue;
 		}
-		const base = letterAdvancePx(run.base);
+		const base = letterAdvancePx(run.base, scale);
+		const advance = ACCENT_ADVANCE_PX * scale;
+		const rise = ACCENT_RISE_PX * scale;
 		out.push(withPending({ text: run.base, className: 'figure-accent-base' }));
 		const r = (n: number) => Math.round(n * 100) / 100;
 		out.push({
 			text: ACCENT_GLYPH[run.accent],
 			className: 'figure-accent',
-			dx: r(-(base + ACCENT_ADVANCE_PX) / 2),
-			dy: -ACCENT_RISE_PX
+			dx: r(-(base + advance) / 2),
+			dy: -r(rise)
 		});
-		pending = { dx: r((base - ACCENT_ADVANCE_PX) / 2), dy: ACCENT_RISE_PX };
+		pending = { dx: r((base - advance) / 2), dy: r(rise) };
 	}
 	return out;
 }
@@ -314,8 +322,31 @@ function screenColor(color: string): string {
 	return colorForScreen(color) ?? SCREEN_DEFAULT_COLOR;
 }
 
-export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
+/** Agrandissement des noms au plus : une figure très réduite garde des noms à sa mesure */
+const MAX_LABEL_SCALE = 2.5;
+
+/**
+ * Outil n° 37 : agrandissement des noms et textes pour qu'ils gardent leur taille
+ * (13 px) à l'écran quand la figure est réduite (téléphone). `viewBoxWidth` =
+ * largeur dessinée (fenêtre + marges), `renderedWidth` = largeur affichée, en px ;
+ * inconnue (0, rendu serveur) → 1. Arrondi au vingtième : pas de nouveau dessin
+ * à chaque pixel de redimensionnement.
+ */
+export function figureLabelScale(viewBoxWidth: number, renderedWidth: number): number {
+	if (!(renderedWidth > 0) || !(viewBoxWidth > 0)) return 1;
+	const raw = viewBoxWidth / renderedWidth;
+	if (raw <= 1) return 1;
+	return Math.min(MAX_LABEL_SCALE, Math.round(raw * 20) / 20);
+}
+
+export function figureToSvg(
+	scene: FigureScene,
+	size: FigureSize,
+	/** `figureLabelScale` de la vue ; 1 = taille d'origine */
+	labelScale = 1
+): FigureSvg {
 	const { figure, viewport, elements } = scene;
+	const labelFontPx = FIGURE_LABEL_FONT_PX * labelScale;
 	const width = FIGURE_PIXEL_WIDTH[size];
 	const height = Math.round(
 		(width * (viewport.yMax - viewport.yMin)) / (viewport.xMax - viewport.xMin)
@@ -463,7 +494,7 @@ export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
 			const off = el.labelOffset
 				? { dx: el.labelOffset.dx, dy: -el.labelOffset.dy }
 				: labelOffset(dir, sty.pointSize + 3, sty.pointSize + 2);
-			const placed = svgTextPlacement(svg.cx + off.dx, svg.cy - off.dy, dir, FIGURE_LABEL_FONT_PX);
+			const placed = svgTextPlacement(svg.cx + off.dx, svg.cy - off.dy, dir, labelFontPx);
 			shapes.push({
 				elementId: el.id,
 				color,
@@ -486,12 +517,7 @@ export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
 		if (!svg) continue;
 		const text = localizeFigureText(svg.text, scene.locale);
 		const sty = resolveStyle(el, figure.defaults);
-		const placed = svgTextPlacement(
-			svg.x,
-			svg.y,
-			textAnchorDirection(el.textAnchor),
-			FIGURE_LABEL_FONT_PX
-		);
+		const placed = svgTextPlacement(svg.x, svg.y, textAnchorDirection(el.textAnchor), labelFontPx);
 		shapes.push({
 			elementId: el.id,
 			color: screenColor(sty.color),
@@ -508,11 +534,12 @@ export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
 
 	const moves = scene.moves?.map((m) => moveToSvg(m, (x, y) => transformer.mathToSvg(x, y)));
 	const withMoves = moves ? { moves } : {};
-	if (!scene.frame) return { width, height, shapes, ...withMoves };
+	if (!scene.frame) return { width, height, shapes, labelFontPx, ...withMoves };
 	return {
 		width,
 		height,
 		shapes,
+		labelFontPx,
 		...withMoves,
 		margin: scene.frame.axes ? FIGURE_AXES_MARGIN_PX : 0,
 		frame: frameToSvg(scene.frame, (x, y) => transformer.mathToSvg(x, y), width, height)

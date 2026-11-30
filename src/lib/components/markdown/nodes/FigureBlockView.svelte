@@ -17,6 +17,9 @@
 	  `role="group"` quand la couche porte des boutons (`interactive`).
 	- Repère (`axes:`, `grille:`) : grille puis axes SOUS les objets, marge pour
 	  les flèches et graduations ; les objets restent découpés à la fenêtre.
+	- Noms et textes à taille constante à l'écran (outil n° 37) : la figure réduite
+	  (téléphone) les agrandit d'autant (`figureLabelScale`, `--figure-zoom`) ;
+	  la couche `overlay` hérite de `--figure-zoom`.
 	- `overlay` : couche dessinée PAR-DESSUS les objets, dans la fenêtre (tracé
 	  de l'élève d'un bloc ```figure-a-completer, `FigureACompleterView`).
 	- Pièce déplacée (`deplacer(…)`, outil n° 70) : la pièce part de sa place
@@ -29,7 +32,13 @@
 <script lang="ts">
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
 	import { buildFigureScene, withLabelPositions } from '#lib/ubumark/utils/figure-scene.ts';
-	import { accentTspans, figureToSvg, type FigureShape } from '#lib/ubumark/utils/figure-svg.ts';
+	import {
+		accentTspans,
+		figureLabelScale,
+		figureToSvg,
+		type FigureShape
+	} from '#lib/ubumark/utils/figure-svg.ts';
+	import { FIGURE_AXES_MARGIN_PX, FIGURE_PIXEL_WIDTH } from '#lib/ubumark/types/figure.ts';
 	import { isPointElement, type LabelPosition } from '#lib/geometry-core/types/elements.ts';
 	import FigureErrors from './FigureErrors.svelte';
 	import { OVER_BUDGET_MESSAGE, readRenderBudget, withinBudget } from '../render-budget';
@@ -90,7 +99,18 @@
 			warnings: []
 		}
 	);
-	let svgDrawing = $derived(result.scene ? figureToSvg(result.scene, node.header.size) : null);
+	/** Largeur affichée de la figure, en px (0 avant le montage, et au rendu serveur) */
+	let renderedWidth = $state(0);
+	/** Outil n° 37 : agrandissement des noms, la figure étant réduite à `renderedWidth` */
+	let labelScale = $derived(
+		figureLabelScale(
+			FIGURE_PIXEL_WIDTH[node.header.size] + (node.header.axes ? 2 * FIGURE_AXES_MARGIN_PX : 0),
+			renderedWidth
+		)
+	);
+	let svgDrawing = $derived(
+		result.scene ? figureToSvg(result.scene, node.header.size, labelScale) : null
+	);
 	/** Outil n° 86 : sans les noms des points (les textes et les mesures restent) */
 	let drawing = $derived.by(() => {
 		if (!svgDrawing || !hidePointLabels || !result.scene) return svgDrawing;
@@ -243,7 +263,7 @@
 				style:fill={s.color}
 				text-anchor={s.anchor}
 				dominant-baseline={s.baseline === 'middle' ? 'middle' : undefined}
-				>{#if s.runs}{#each accentTspans(s.runs) as t, j (j)}<tspan
+				>{#if s.runs}{#each accentTspans(s.runs, labelScale) as t, j (j)}<tspan
 							class={t.className}
 							dx={t.dx}
 							dy={t.dy}>{t.text}</tspan
@@ -254,7 +274,11 @@
 {/snippet}
 
 {#if result.scene && drawing}
-	<figure class="figure-bloc {className}" {@attach playWhenVisible}>
+	<figure
+		class="figure-bloc {className}"
+		bind:clientWidth={renderedWidth}
+		{@attach playWhenVisible}
+	>
 		{#if drawing.frame}
 			{@const m = drawing.margin ?? 0}
 			{@const frame = drawing.frame}
@@ -264,6 +288,7 @@
 				aria-label={result.scene.ariaLabel}
 				viewBox="0 0 {drawing.width + 2 * m} {drawing.height + 2 * m}"
 				style:max-width="{drawing.width + 2 * m}px"
+				style:--figure-zoom={labelScale}
 				class="figure-svg"
 			>
 				<g class="figure-repere" aria-hidden="true" transform="translate({m}, {m})">
@@ -308,6 +333,7 @@
 				aria-label={result.scene.ariaLabel}
 				viewBox="0 0 {drawing.width} {drawing.height}"
 				style:max-width="{drawing.width}px"
+				style:--figure-zoom={labelScale}
 				class="figure-svg"
 			>
 				{@render shapesList(drawing.shapes)}
@@ -381,11 +407,11 @@
 		fill: none;
 	}
 
-	/* 13px = FIGURE_LABEL_FONT_PX (figure-svg.ts) : le placement des noms en dépend */
+	/* 13px × zoom = `labelFontPx` (figure-svg.ts) : le placement des noms en dépend */
 	.figure-etiquette {
-		font-size: 13px;
+		font-size: calc(13px * var(--figure-zoom, 1));
 		stroke: var(--color-background);
-		stroke-width: 3px;
+		stroke-width: calc(3px * var(--figure-zoom, 1));
 		paint-order: stroke;
 	}
 
@@ -399,6 +425,6 @@
 	}
 
 	.figure-accent {
-		font-size: 10px;
+		font-size: calc(10px * var(--figure-zoom, 1));
 	}
 </style>
