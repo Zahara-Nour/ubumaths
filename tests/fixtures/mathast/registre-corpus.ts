@@ -1172,6 +1172,151 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 		}
 	],
 
+	réciproque: [
+		// Q1 du chantier (phase 0 validée par David le 2026-11-30) : la réponse dit la formule
+		// ET ses deux ensembles, départ → arrivée (Q-R1) ; sans nom donné, ni `f` ni `f⁻¹`.
+		{
+			id: 'reciproque-01',
+			ligne: '.réciproque 2x+3',
+			attendu: '\\frac{x-3}{2}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-02',
+			ligne: '.réciproque x^3',
+			attendu: '\\sqrt[3]{x}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-03',
+			ligne: '.réciproque x^2 sur [0;+∞[',
+			attendu: '\\sqrt{x}\\text{,}\\quad [0 ; +\\infty[ \\to [0 ; +\\infty['
+		},
+		{
+			id: 'reciproque-04',
+			ligne: '.réciproque x^2 sur ]-∞;0]',
+			attendu: '-\\sqrt{x}\\text{,}\\quad [0 ; +\\infty[ \\to ]-\\infty ; 0]'
+		},
+		{
+			id: 'reciproque-05',
+			ligne: '.réciproque x^2 sur [0;2]',
+			attendu: '\\sqrt{x}\\text{,}\\quad [0 ; 4] \\to [0 ; 2]',
+			note: 'Départ f(I) = [0 ; 4], arrivée I = [0 ; 2].'
+		},
+		{
+			id: 'reciproque-06',
+			ligne: '.réciproque e^x',
+			attendu: '\\ln(x)\\text{,}\\quad ]0 ; +\\infty[ \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-07',
+			ligne: '.réciproque ln(x)',
+			attendu: 'e^x\\text{,}\\quad \\mathbb{R} \\to ]0 ; +\\infty['
+		},
+		{
+			id: 'reciproque-08',
+			ligne: '.réciproque 1/x',
+			attendu:
+				'\\frac{1}{x}\\text{,}\\quad \\mathbb{R} \\setminus \\left\\{ 0 \\right\\} \\to \\mathbb{R} \\setminus \\left\\{ 0 \\right\\}'
+		},
+		{
+			id: 'reciproque-09',
+			ligne: '.réciproque sqrt(x)',
+			attendu: 'x^2\\text{,}\\quad [0 ; +\\infty[ \\to [0 ; +\\infty[',
+			note: '`x²` seul ferait croire à ℝ : les ensembles font partie de la réponse (Q-R1).'
+		},
+		{
+			id: 'reciproque-10',
+			ligne: '.réciproque sqrt(x+2)',
+			attendu: 'x^2-2\\text{,}\\quad [0 ; +\\infty[ \\to [-2 ; +\\infty['
+		},
+		{
+			id: 'reciproque-11',
+			ligne: '.réciproque (2x+1)/(x-3)',
+			attendu:
+				'\\frac{3x+1}{x-2}\\text{,}\\quad \\mathbb{R} \\setminus \\left\\{ 2 \\right\\} \\to \\mathbb{R} \\setminus \\left\\{ 3 \\right\\}',
+			note: 'La fonction vit sur ℝ∖{3}, sa réciproque sur ℝ∖{2} (exemple de David, Q-R1).'
+		},
+		{
+			id: 'reciproque-12',
+			ligne: '.réciproque x^2-4x+1 sur [2;+∞[',
+			attendu: '\\sqrt{x+3}+2\\text{,}\\quad [-3 ; +\\infty[ \\to [2 ; +\\infty['
+		},
+		{
+			id: 'reciproque-13',
+			ligne: '.réciproque e^(2x)+1',
+			attendu: '\\frac{\\ln(x-1)}{2}\\text{,}\\quad ]1 ; +\\infty[ \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-14',
+			ligne: '.réciproque ln(x-1)',
+			attendu: 'e^x+1\\text{,}\\quad \\mathbb{R} \\to ]1 ; +\\infty['
+		},
+		{
+			id: 'reciproque-15',
+			ligne: '.réciproque 0.5x+1',
+			attendu: '2x-2\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-16',
+			ligne: '.réciproque 3t-1',
+			attendu: '\\frac{t+1}{3}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}',
+			note: 'La lettre tapée est gardée (Q-R2).'
+		},
+		{
+			id: 'reciproque-17',
+			ligne: '.réciproque x',
+			attendu: 'x\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-18',
+			ligne: '.réciproque x^2',
+			refus: true,
+			attendu:
+				"Cette fonction n'est pas bijective sur ℝ : -1 et 1 ont la même image, 1 : 1 aurait deux antécédents, et la réciproque ne saurait pas lequel choisir. Mais elle est bijective sur chacun de ces intervalles, avec une réciproque différente : sur ]-∞ ; 0] : $-\\sqrt{x}$ ; sur [0 ; +∞[ : $\\sqrt{x}$. Choisis un intervalle, par exemple .réciproque x^2 sur [0 ; +∞[."
+		},
+		{
+			id: 'reciproque-19',
+			ligne: '.réciproque sin(x)',
+			refus: true,
+			attendu:
+				"Cette fonction n'est pas bijective sur ℝ : 0 et π ont la même image, 0 : 0 aurait plusieurs antécédents. Elle l'est sur une infinité d'intervalles, par exemple [−π/2 ; π/2]. Sa réciproque y est la fonction arcsin, que Chiphre ne sait pas encore calculer."
+		},
+		{
+			id: 'reciproque-20',
+			ligne: '.réciproque x^3+x',
+			refus: true,
+			attendu: 'Je ne sais pas calculer la réciproque de cette fonction algébriquement.'
+		},
+		{
+			id: 'reciproque-21',
+			ligne: '.réciproque 5',
+			refus: true,
+			attendu: "Une fonction constante n'a pas de réciproque."
+		},
+		{
+			id: 'reciproque-22',
+			ligne: '.réciproque a*x+b',
+			refus: true,
+			attendu: "Le résultat dépend de a et b : donne-leur une valeur (a = 2) pour l'étudier."
+		},
+		{
+			id: 'reciproque-23',
+			ligne: '.réciproque',
+			refus: true,
+			attendu: 'Écris la fonction après la commande : .réciproque f, ou .réciproque f sur [0;+∞[.'
+		},
+		{
+			id: 'reciproque-24',
+			ligne: '.réciproque x^2 sur [2;0]',
+			refus: true,
+			attendu: "L'intervalle est vide."
+		},
+		{
+			id: 'reciproque-25',
+			ligne: '.réciproque x=2',
+			refus: true,
+			attendu: "On cherche la réciproque d'une fonction, pas d'une équation."
+		}
+	],
 	refus: [
 		{
 			id: 'refus-01',

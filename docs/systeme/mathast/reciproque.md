@@ -13,14 +13,29 @@ couvre:
 ## API
 
 ```ts
-computeReciprocal(f: MathNode, options?: { variable?: string; interval?: Domain; name?: string })
-  : ReciprocalResult
+computeReciprocal(f: MathNode, options?: {
+  variable?: string; interval?: Domain; name?: string | null; cited?: string | null
+}): ReciprocalResult
 ```
 
 - `variable` (défaut `x`) : f⁻¹ est écrite dans la même lettre (`f(t) = 2t + 3` → `(t − 3)/2`).
 - `interval` : I, un `Domain` (une écriture d'élève se lit avec `parseStudentDomain`) ; sans lui,
   le domaine de f. L'arrivée de f⁻¹ est I ∩ D_f.
-- `name` (défaut `f`) : le nom dans les messages et les étapes.
+- `name` (défaut `f`) : le nom dans les messages et les étapes. **`null` : une expression tapée
+  sans nom** (`.réciproque x^2`, décision de David, 2026-11-30) — ni `f` ni `f⁻¹` inventés : les
+  messages disent « Cette fonction n'est pas bijective sur ℝ : -1 et 1 ont la même image, 1 : 1
+  aurait deux antécédents, et la réciproque ne saurait pas lequel choisir. Mais elle est
+  bijective sur… », « Je ne sais pas calculer la réciproque de cette fonction algébriquement. »,
+  les réciproques par morceau sont écrites seules (`$-\sqrt{x}$`), et les étapes 2 et 3 rendent la
+  formule et les ensembles seuls.
+- `cited` (défaut : le nom) : ce qui s'écrit après `.réciproque` dans la commande qu'un refus
+  propose (« par exemple .réciproque x^2 sur [0 ; +∞[ ») ; `null` : l'intervalle seul.
+
+**La réponse d'une ligne** (`cli/core/reciprocal-answer.ts`, commune à la commande `reciprocal`
+du registre et à l'Atelier, chantier `registre-reference`, Q1) : la formule, puis **toujours** les
+deux ensembles, départ → arrivée (`reciprocalFormulaLatex`, `reciprocalSetsLatex`, exportées
+d'ici) — `\dfrac{x - 3}{2}\text{,}\quad \mathbb{R} \to \mathbb{R}` ; une fonction nommée :
+`f^{-1}\left( x \right) = …\text{,}\quad …`.
 
 Succès : `expression` (f⁻¹ écrite comme au manuel), `departure` = f(I), `arrival` = I, `steps`
 (`RenderedStep[]`, le format que l'atelier affiche déjà), `departureReadBy` (les chemins qui ont lu
@@ -115,7 +130,8 @@ Champs : `sameImage` (la paire entière), `suggestion`, `pieces`
 Trois `RenderedStep` : `reciprocal-solve` (`y = 2 x + 3 \iff x = \dfrac{y - 3}{2}` ; l'explication
 dit quelle solution on garde quand il y en a plusieurs, et la condition d'existence), puis
 `reciprocal-rename` (`f^{-1}\left( x \right) = …`), puis `reciprocal-sets`
-(`f^{-1} : [0 ; +\infty[ \to [0 ; +\infty[`).
+(`f^{-1} : [0 ; +\infty[ \to [0 ; +\infty[`). Sans nom (`name: null`) : la formule seule, puis
+`[0 ; +\infty[ \to [0 ; +\infty[`.
 
 ## Ce qui reste à l'écriture du solveur (mesuré le 2026-10-13)
 

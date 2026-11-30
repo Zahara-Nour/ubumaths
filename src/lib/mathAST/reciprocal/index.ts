@@ -54,8 +54,17 @@ export interface ReciprocalOptions {
 	readonly variable?: string;
 	/** L'intervalle I sur lequel on inverse f (défaut : le domaine de f). */
 	readonly interval?: Domain;
-	/** Le nom de la fonction dans les messages et les étapes (défaut `f`). */
-	readonly name?: string;
+	/**
+	 * Le nom de la fonction dans les messages et les étapes (défaut `f`).
+	 * `null` : une expression tapée sans nom (`.réciproque x^2`) — ni `f` ni
+	 * `f⁻¹` inventés, « cette fonction », et la formule seule (David, 2026-11-30).
+	 */
+	readonly name?: string | null;
+	/**
+	 * Ce qui s'écrit après `.réciproque` dans la commande proposée (« par exemple
+	 * .réciproque x^2 sur [0 ; +∞[ ») ; défaut : le nom.
+	 */
+	readonly cited?: string | null;
 }
 
 export interface ReciprocalSuccess {
@@ -134,8 +143,8 @@ function constant(): ReciprocalResult {
 	return { ok: false, refusal: { kind: 'constant', message } };
 }
 
-function unsolved(name: string): ReciprocalResult {
-	const message = `Je ne sais pas calculer la réciproque de ${name} algébriquement.`;
+function unsolved(name: string | null): ReciprocalResult {
+	const message = `Je ne sais pas calculer la réciproque de ${name ?? 'cette fonction'} algébriquement.`;
 	return { ok: false, refusal: { kind: 'unsolved', message } };
 }
 
@@ -143,7 +152,10 @@ function unsolved(name: string): ReciprocalResult {
 interface NonInjective {
 	readonly f: MathNode;
 	readonly variable: string;
-	readonly name: string;
+	/** `null` : une expression sans nom (« cette fonction ») */
+	readonly name: string | null;
+	/** Ce qui suit `.réciproque` dans la commande proposée, ou `null` : aucune commande */
+	readonly cited: string | null;
 	readonly domain: Domain;
 	/** Deux valeurs de même image (échantillons du solveur), ou null. */
 	readonly pair: readonly [number, number] | null;
@@ -172,15 +184,16 @@ function whyNotInjective(
 	{ f, variable, name }: NonInjective,
 	pair: readonly [number, number] | null
 ): string {
-	const choose = `${name}⁻¹ ne saurait pas lequel choisir.`;
+	const choose = `${name === null ? 'la réciproque' : `${name}⁻¹`} ne saurait pas lequel choisir.`;
 	if (pair === null) return `deux nombres différents ont la même image, et ${choose}`;
 	const [a, b] = pair;
-	const same = `${name}(${a}) = ${name}(${b})`;
+	const same = name === null ? `${a} et ${b} ont la même image` : `${name}(${a}) = ${name}(${b})`;
 	const image = valueAt(f, variable, a);
 	if (image === null || !isRound(image)) {
 		return `${same} : cette image aurait deux antécédents, et ${choose}`;
 	}
 	const y = Math.round(image) || 0;
+	if (name === null) return `${same}, ${y} : ${y} aurait deux antécédents, et ${choose}`;
 	return `${same} = ${y}, donc ${y} aurait deux antécédents et ${name}⁻¹(${y}) ne saurait pas lequel choisir.`;
 }
 
@@ -206,7 +219,9 @@ function listedPiece(context: NonInjective, piece: Interval): ReciprocalPiece {
 function pieceText({ name, variable }: NonInjective, piece: ReciprocalPiece): string {
 	const where = `sur ${formatInterval(piece.interval)}`;
 	if (piece.expression === null) return `${where} (formule que je ne sais pas calculer)`;
-	return `${where} : $${name}^{-1}\\left( ${variable} \\right) = ${toLatex(piece.expression)}$`;
+	const formula = toLatex(piece.expression);
+	if (name === null) return `${where} : $${formula}$`;
+	return `${where} : $${name}^{-1}\\left( ${variable} \\right) = ${formula}$`;
 }
 
 function refuseNotBijective(
@@ -214,7 +229,7 @@ function refuseNotBijective(
 	pieces: Pieces,
 	periodic?: { readonly suggestion: Domain | null }
 ): ReciprocalResult {
-	const { name, domain } = context;
+	const { name, cited, domain } = context;
 	const pair = context.pair ?? integerPair(context.f, context.variable, domain);
 	const round = pair?.every(isRound) ?? false;
 	const [a, b] = pair && round ? pair.map(Math.round).sort((p, q) => p - q) : [0, 0];
@@ -227,7 +242,7 @@ function refuseNotBijective(
 		pieces.every(({ piece }) => hasShortBounds(intervalSet([tidyInterval(piece)])));
 	const listed =
 		context.listPieces && listable ? pieces.map(({ piece }) => listedPiece(context, piece)) : null;
-	const mais = `Mais ${name} est bijective sur`;
+	const mais = `Mais ${name ?? 'elle'} est bijective sur`;
 	let byPiece = '';
 	if (periodic) byPiece = ` ${mais} une infinité d'intervalles, chacun avec sa réciproque.`;
 	else if (listed) {
@@ -267,15 +282,18 @@ function refuseNotBijective(
 	) {
 		return refusePeriodicWithoutFormula(context, suggestion, round ? [a, b] : null);
 	}
-	const advice = suggestion
-		? `Choisis un intervalle, par exemple .réciproque ${name} sur ${formatInterval(suggestion)}.`
-		: `Choisis un intervalle où ${name} est strictement monotone.`;
+	const example = suggestion ? formatInterval(suggestion) : '';
+	const advice = !suggestion
+		? `Choisis un intervalle où ${name ?? 'elle'} est strictement monotone.`
+		: cited === null
+			? `Choisis un intervalle, par exemple ${example}.`
+			: `Choisis un intervalle, par exemple .réciproque ${cited} sur ${example}.`;
 	const sameImage: readonly [MathNode, MathNode] = [numericNode(a), numericNode(b)];
 	return {
 		ok: false,
 		refusal: {
 			kind: 'not-bijective',
-			message: `${name} n'est pas bijective sur ${formatInterval(withRealLineWritten(domain))} : ${why}${byPiece} ${advice}`,
+			message: `${name ?? 'Cette fonction'} n'est pas bijective sur ${formatInterval(withRealLineWritten(domain))} : ${why}${byPiece} ${advice}`,
 			...(round && { sameImage }),
 			...(suggestion && { suggestion }),
 			...(listed && { pieces: listed }),
@@ -316,7 +334,7 @@ function refusePeriodicWithoutFormula(
 		arc === null
 			? `Chiphre ne sait pas encore calculer sa réciproque ${suggestion ? 'sur cet intervalle' : 'sur ces intervalles'}.`
 			: `Sa réciproque ${there} ${exact ? 'est' : "s'écrit avec"} la fonction ${arc}, que Chiphre ne sait pas encore calculer.`;
-	const notBijective = `${name} n'est pas bijective sur ${formatInterval(withRealLineWritten(domain))}`;
+	const notBijective = `${name ?? 'Cette fonction'} n'est pas bijective sur ${formatInterval(withRealLineWritten(domain))}`;
 	// L'explication d'abord, comme pour x² (décision de David, 2026-10-13)
 	const why = periodicWhy(context);
 	const opening =
@@ -357,6 +375,9 @@ function periodicWhy({ f, variable, name, domain }: NonInjective): string | null
 	});
 	if (found === undefined) return null;
 	const image = Math.round(y) || 0;
+	if (name === null) {
+		return `0 et ${found[1]} ont la même image, ${image} : ${image} aurait plusieurs antécédents.`;
+	}
 	return `${name}(0) = ${name}(${found[1]}) = ${image}, donc ${image} aurait plusieurs antécédents.`;
 }
 
@@ -579,7 +600,8 @@ function isCounterexample(
 // Étapes
 // =============================================================================
 
-function setLatex(domain: Domain): string {
+/** Un ensemble en LaTeX, comme l'écrivent les étapes (`[0 ; +\\infty[`, `\\mathbb{R}`). */
+export function setLatex(domain: Domain): string {
 	return (inequalitySolutionLatex(domain) ?? '').replace(/^S = /, '');
 }
 
@@ -597,7 +619,7 @@ interface Written {
 
 function stepsOf(
 	f: MathNode,
-	name: string,
+	name: string | null,
 	variable: string,
 	letter: string,
 	solved: SolvedFor,
@@ -622,15 +644,30 @@ function stepsOf(
 			id: 2,
 			rule: 'reciprocal-rename',
 			title: `On renomme ${letter} en ${variable}`,
-			expressionLatex: `${name}^{-1}\\left( ${variable} \\right) = ${toLatex(result.expression)}`
+			expressionLatex: reciprocalFormulaLatex(name, variable, result.expression)
 		},
 		{
 			id: 3,
 			rule: 'reciprocal-sets',
 			title: "Ensemble de départ et ensemble d'arrivée",
-			expressionLatex: `${name}^{-1} : ${setLatex(result.departure)} \\to ${setLatex(result.arrival)}`
+			expressionLatex: `${name === null ? '' : `${name}^{-1} : `}${reciprocalSetsLatex(result.departure, result.arrival)}`
 		}
 	];
+}
+
+/** `f^{-1}(x) = √x` pour une fonction nommée, la formule seule sinon. */
+export function reciprocalFormulaLatex(
+	name: string | null,
+	variable: string,
+	expression: MathNode
+): string {
+	const formula = toLatex(expression);
+	return name === null ? formula : `${name}^{-1}\\left( ${variable} \\right) = ${formula}`;
+}
+
+/** `[0 ; +∞[ → [0 ; +∞[` : l'ensemble de départ de la réciproque, puis celui d'arrivée. */
+export function reciprocalSetsLatex(departure: Domain, arrival: Domain): string {
+	return `${setLatex(departure)} \\to ${setLatex(arrival)}`;
 }
 
 // =============================================================================
@@ -653,7 +690,8 @@ function reciprocalOn(
 	listPieces: boolean
 ): ReciprocalResult {
 	const variable = options.variable ?? 'x';
-	const name = options.name ?? 'f';
+	const name = options.name === undefined ? 'f' : options.name;
+	const cited = options.cited === undefined ? name : options.cited;
 	const letters = getVariables(f);
 	if (!letters.has(variable)) return constant();
 	if (letters.size > 1) return unsolved(name);
@@ -666,7 +704,9 @@ function reciprocalOn(
 		options.interval ? intersect(definition.domain, options.interval) : definition.domain
 	);
 	if (domain.kind === 'periodic_exclusion') {
-		return refuseTangent({ f, variable, name, domain, pair: null, listPieces }) ?? unsolved(name);
+		return (
+			refuseTangent({ f, variable, name, cited, domain, pair: null, listPieces }) ?? unsolved(name)
+		);
 	}
 	if (domain.kind !== 'universal' && domain.kind !== 'interval_set') return unsolved(name);
 	// x − x : la lettre est écrite, la fonction est constante
@@ -681,7 +721,7 @@ function reciprocalOn(
 	const letter = PARAMETER_LETTERS.find((l) => l !== variable) ?? 'y';
 	const pieces = monotonePieces(f, variable, domain);
 	const cannotSolve = (): ReciprocalResult =>
-		notInjectiveAnyway({ f, variable, name, domain, pair: null, listPieces }, pieces) ??
+		notInjectiveAnyway({ f, variable, name, cited, domain, pair: null, listPieces }, pieces) ??
 		unsolved(name);
 	let solutions: readonly Solution[];
 	try {
@@ -710,7 +750,7 @@ function reciprocalOn(
 	}
 	const injective = injectiveByPieces(pieces);
 	if (pair !== null || injective === false) {
-		return refuseNotBijective({ f, variable, name, domain, pair, listPieces }, pieces);
+		return refuseNotBijective({ f, variable, name, cited, domain, pair, listPieces }, pieces);
 	}
 	// Injectivité PROUVÉE seulement : par les variations, ou parce que le
 	// solveur n'a qu'une solution pour tout y. Les échantillons ne prouvent
