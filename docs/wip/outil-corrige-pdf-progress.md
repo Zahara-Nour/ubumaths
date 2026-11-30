@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils corrige-pdf (outil 24 : corrigé PDF des gestes de tracé)
 date: 2026-11-30
-status: PR 1 mergée (#3501, 2026-12-01) ; PR 2 (```ranger) à faire
+status: PR 1 mergée (#3501) ; PR 2 (```ranger) codée et commitée sur la branche, pas encore poussée (2026-12-01)
 ---
 
 # Lot `corrige-pdf` — outil 24
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3501._
+_Mis à jour le 2026-12-01, PR 2 commitée sur la branche (non poussée)._
 
-- **État** : PR 1 (intervalle, cercle trigo, solide) mergée, #3501 · **Prochaine action** : PR 2, démonstrations à remettre en ordre (```ranger) dans une série : phase 0 de détail (énoncé / corrigé) à montrer à David avant de coder · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) ; PDF à regarder avec `scripts/fiches/compile-prod.mjs` (paquets cetz) · **Worktree / branche** : à recréer, `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
+- **État** : PR 1 mergée (#3501) ; PR 2 (```ranger dans les séries) codée, tests verts, `check:incremental` 0 erreur, cliquet tenu, PDF vérifié, doc à jour ; commitée sur `feat/outil-corrige-pdf`, **pas encore poussée** · **Prochaine action** : revue `code-reviewer` (Sonnet) sur `git diff origin/main` (lancée avant le /clear, résultat perdu : la relancer), corriger, `pnpm lint:fast`, push, PR, `pnpm pr:merger <n>` ; après le merge, fin de chantier : journal archivé (`docs/archive/`), lot `corrige-pdf` clos · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) ; PDF à regarder avec `scripts/fiches/compile-prod.mjs` (paquets cetz) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
 
 ## Ce qui reste de la ligne 24 (vérifié le 2026-11-30)
 
@@ -92,3 +92,21 @@ au corrigé, comme ```courbe (V109), appris par les deux blocs (parseur, écran,
 - Revue (`code-reviewer`, Sonnet) : rien de bloquant ; double JSDoc retiré ; test de la flèche
   juste du PDF passé du noir au vert (`solide-gestes.test.ts`). Laissé : un `solution: oui` écrit
   à la main dans un modèle évalué montre la réponse, comme ```courbe (choix de l'auteur).
+
+## PR 2 — démonstrations à remettre en ordre (2026-12-01)
+
+Phase 0 validée par David (« je te suis ») : lettres et ligne « Ordre ».
+
+- `serie-automatismes.ts` : `rangersAFiger` (après les solides). Démonstration (`signe: aucun`) :
+  énoncé = étapes mélangées `- **B.** …` puis `Ordre : …… → ……` ; corrigé = `Ordre : D → F → A …`
+  puis la démonstration rangée, numérotée, chaque étape avec sa lettre. Croissant / décroissant
+  (aucun modèle publié) : bloc sans `case:` à l'énoncé, suite rangée au corrigé (`$2$ < $5$`).
+  Une case par étiquette ; retrait, citation, bloc sans fin, illisible, réponse hors des
+  étiquettes → refus.
+- Tests : `serie-automatismes-ranger.test.ts` (7), rouges avant ; une clôture `laissée par le
+premier jet (vue au PDF, guillemets parasites) → assertion « aucun` » ajoutée, rouge puis verte.
+- Mesure : 2 676 modèles publiés, 2 561 figés (2 472 avant) ; les 90 modèles à ```ranger passent.
+  Restent refusés : gestes d'école et de collège (n° 112), questions à programme, mode B.
+- PDF compilé (`compile-prod.mjs`) sur cos(π/3) et dérivée d'un produit : énoncé et corrigé
+  justes ; au corrigé, la démonstration rangée sort en a) b) c) (liste dans un item de la série).
+- Doc : `fiches-et-pdf.md` ; outil 24 passé en « Livré » d'`outils-manquants.md`.

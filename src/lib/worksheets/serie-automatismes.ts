@@ -18,7 +18,8 @@
  * « 1 → étiquette ; 2 → étiquette »), robot à produire (le quadrillage et 15 cases vides /
  * le quadrillage et « Un code juste : … »), labyrinthe à parcourir (la grille / le bon chemin
  * teinté et « Sortie 3 : 73 → 89 → … »), motif à continuer (les étapes données et la grille
- * vide / l'étape attendue dessinée).
+ * vide / l'étape attendue dessinée), démonstration à remettre en ordre (les étapes lettrées et
+ * « Ordre : …… » / l'ordre des lettres et la démonstration rangée).
  *
  * Formules maison (`~…~`, `~~…~~`) : converties en LaTeX AU MOMENT DE FIGER, avec les
  * fonctions déclarées par le modèle de la question (`shared.genericFunctions`). L'écran
@@ -71,6 +72,8 @@ import {
 import { associerPlacedOf } from '#lib/ubumark/utils/associer.ts';
 import { findTrousToPlace, parseTrousContent } from '#lib/ubumark/parser/trous-parser.ts';
 import { trousPlacedOf } from '#lib/ubumark/utils/trous.ts';
+import { findRangersToPlace, parseRangerContent } from '#lib/ubumark/parser/ranger-parser.ts';
+import { placedOfAnswer } from '#lib/ubumark/utils/ranger.ts';
 import { findRobotsToProduce, parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 import { readExpectedRobotAnswer } from '#lib/ubumark/utils/robot-answer.ts';
 import {
@@ -620,6 +623,73 @@ function trousAFiger(
 }
 
 /**
+ * Étiquettes à ranger (```ranger, déjà mélangées dans l'ordre affiché, outil 24) :
+ * - démonstration (`signe: aucun`) : à l'énoncé, à la place du bloc, les étapes repérées
+ *   par une lettre (« - **B.** … ») et « Ordre : …… → …… » (l'élève n'écrit que les
+ *   lettres) ; au corrigé, « Ordre : B → A → C », puis la démonstration dans l'ordre,
+ *   numérotée, chaque étape avec sa lettre ;
+ * - croissant ou décroissant : à l'énoncé, le bloc sans `case:` (le PDF dessine étiquettes
+ *   et places) ; au corrigé, à sa place la suite rangée (« $2$ < $5$ < $9$ »).
+ * Une case par étiquette. Bloc en retrait ou cité, illisible, ou réponse attendue hors des
+ * étiquettes → refus, message à l'appui.
+ */
+function rangersAFiger(
+	modele: string,
+	texte: string,
+	corrige: boolean,
+	instance: QuestionInstance
+): { texte: string; cases: number } {
+	const lignes = texte.split('\n');
+	let cases = 0;
+	// Du dernier au premier : les rangs des blocs précédents restent justes
+	for (const bloc of [...findRangersToPlace(texte)].reverse()) {
+		const refus = (raison: string) => new Error(`${modele} : ${raison}`);
+		if (bloc.nested) throw refus('étiquettes à ranger en retrait ou citées');
+		if (!bloc.closed) throw refus('étiquettes à ranger sans fin de bloc');
+		const node = parseRangerContent(bloc.body.join('\n'));
+		if (node.errors.length > 0 || node.caseIndex === undefined) {
+			throw refus(`étiquettes à ranger illisibles (${node.errors.join(' ; ')})`);
+		}
+		cases += node.labels.length;
+		const first = node.caseIndex;
+		// Le bloc entier, clôture fermante comprise (bloc sans fin refusé plus haut)
+		const longueur = bloc.body.length + 2;
+		// Position affichée de l'étiquette attendue à chaque place, dans l'ordre juste
+		const positions = node.labels.map((_, k) => {
+			const attendue = instance.blanks?.[first + k]?.expectedAnswer ?? '';
+			const position = placedOfAnswer(attendue, node.labels.length);
+			if (position === null) throw refus(`place ${k + 1} : réponse attendue illisible`);
+			return position;
+		});
+		if (node.sign === 'aucun') {
+			const lettre = (position: number) => String.fromCharCode(65 + position);
+			const remplace = corrige
+				? [
+						`Ordre : ${positions.map(lettre).join(' → ')}`,
+						'',
+						...positions.map((p, k) => `${k + 1}. **${lettre(p)}.** ${node.labels[p]}`)
+					]
+				: [
+						...node.labels.map((etape, p) => `- **${lettre(p)}.** ${etape}`),
+						'',
+						`Ordre : ${node.labels.map(() => BLANK_TEXT).join(' → ')}`
+					];
+			lignes.splice(bloc.startIndex, longueur, ...remplace);
+			continue;
+		}
+		if (corrige) {
+			const signe = node.sign === '>' ? ' > ' : ' < ';
+			const suite = positions.map((p) => node.labels[p]).join(signe);
+			lignes.splice(bloc.startIndex, longueur, suite);
+			continue;
+		}
+		const corps = bloc.body.filter((ligne) => !CASE_LINE.test(ligne));
+		lignes.splice(bloc.startIndex + 1, bloc.body.length, ...corps);
+	}
+	return { texte: lignes.join('\n'), cases };
+}
+
+/**
  * Robots à produire (```robot, `produire: oui`) : à l'énoncé, le bloc sans `case:` (le PDF
  * dessine le quadrillage, puis « Écris le code : » et 15 cases vides) ; au corrigé
  * (`corrige`), le quadrillage seul (`produire:` retirée) et « Un code juste : … » dessous —
@@ -1083,6 +1153,10 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	const cerclesCorrige = cerclesAPlacer(template.id, schemasCorrige.texte, true);
 	const solidesEnonce = solidesATracer(template.id, cerclesEnonce.texte, false);
 	const solidesCorrige = solidesATracer(template.id, cerclesCorrige.texte, true);
+	// Étiquettes à ranger (outil 24) : étapes lettrées et « Ordre : …… » à l'énoncé, l'ordre
+	// et la démonstration rangée au corrigé ; un rangement croissant, la suite rangée
+	const rangersEnonce = rangersAFiger(template.id, solidesEnonce.texte, false, instance);
+	const rangersCorrige = rangersAFiger(template.id, solidesCorrige.texte, true, instance);
 
 	// Chaque case attendue doit être remplacée, ni plus ni moins (un marqueur d'une
 	// autre convention, `<<expr:…>>`, laisserait sinon une question sans case)
@@ -1105,17 +1179,18 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		barresEnonce.cases +
 		schemasEnonce.cases +
 		cerclesEnonce.cases +
-		solidesEnonce.cases;
+		solidesEnonce.cases +
+		rangersEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {
 		throw new Error(
 			`${template.id} : ${cases} case(s) dans l'énoncé pour ${instance.blanks?.length ?? 0} réponse(s) attendue(s)`
 		);
 	}
 
-	const enonce = solidesEnonce.texte
+	const enonce = rangersEnonce.texte
 		.replace(PLACEHOLDER, `\\text{${BLANK_TEXT}}`)
 		.replace(TEXT_BLANK, BLANK_TEXT);
-	const corrige = solidesCorrige.texte
+	const corrige = rangersCorrige.texte
 		.replace(PLACEHOLDER, (_m, i: string) => reponse(instance, Number(i), true, minDigits))
 		.replace(TEXT_BLANK, (_m, i: string) => reponse(instance, Number(i), false, minDigits));
 
