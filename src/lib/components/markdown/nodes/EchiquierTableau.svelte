@@ -8,7 +8,7 @@
 
 	- En lecture : du texte.
 	- En saisie (`saisie`) : chaque en-tête et chaque case est une liste (MySelect) ; une croix
-	  retire une ligne ou une colonne ; « + Ligne » et « + Colonne » en ajoutent. Un en-tête déjà
+	  retire une ligne ou une colonne ; « + Ligne » et « + Colonne », sous le tableau, en ajoutent. Un en-tête déjà
 	  pris ailleurs n'est plus proposé.
 	- `verdict` : bord vert (juste) ou rouge (faux) ; en-têtes et cases fausses en rouge.
 
@@ -136,126 +136,123 @@
 	}
 </script>
 
-<div class="echiquier-cadre" data-echiquier data-etat={etat}>
-	<table class="echiquier" aria-label={label}>
-		<thead>
-			<tr>
-				<td class="echiquier-coin" aria-hidden="true"></td>
-				{#each tableau.colonnes as colonne, c (c)}
-					<th
-						scope="col"
-						class="echiquier-entete"
-						class:echiquier-faux={colonnesFausses.includes(c)}
-						data-echiquier-colonne={c}
-					>
-						{#if saisie}
-							<div class="echiquier-entete-saisie">
-								<MySelect
-									value={colonne}
-									items={itemsEnTete(saisie.choixColonnes, tableau.colonnes, c)}
-									placeholder="Objet…"
-									fitContent
-									disabled={verrouille}
-									triggerAriaLabel="Colonne {c + 1} : {colonne || 'à choisir'}"
-									onValueChange={(v: string) => choisirColonne(c, v)}
-								/>
-								{#if tableau.colonnes.length > 1 && !verrouille}
-									<button
-										type="button"
-										class="echiquier-retirer"
-										aria-label="Retirer la colonne {nomColonne(c)}"
-										onclick={() => retirerColonne(c)}>×</button
-									>
-								{/if}
-							</div>
-						{:else}
-							{colonne}
-						{/if}
-					</th>
-				{/each}
-				{#if saisie && !verrouille}
-					<td class="echiquier-ajout">
-						<button
-							type="button"
-							class="echiquier-ajouter"
-							disabled={!peutAjouterColonne}
-							onclick={ajouterColonne}>+ Colonne</button
-						>
-					</td>
-				{/if}
-			</tr>
-		</thead>
-		<tbody>
-			{#each tableau.lignes as ligne, l (l)}
+<div data-echiquier data-etat={etat}>
+	<div class="echiquier-cadre">
+		<table class="echiquier" aria-label={label}>
+			<thead>
 				<tr>
-					<th
-						scope="row"
-						class="echiquier-entete"
-						class:echiquier-faux={lignesFausses.includes(l)}
-						data-echiquier-ligne={l}
-					>
-						{#if saisie}
-							<div class="echiquier-entete-saisie">
-								<MySelect
-									value={ligne}
-									items={itemsEnTete(saisie.choixLignes, tableau.lignes, l)}
-									placeholder="Grandeur…"
-									fitContent
-									disabled={verrouille}
-									triggerAriaLabel="Ligne {l + 1} : {ligne || 'à choisir'}"
-									onValueChange={(v: string) => choisirLigne(l, v)}
-								/>
-								{#if tableau.lignes.length > 1 && !verrouille}
-									<button
-										type="button"
-										class="echiquier-retirer"
-										aria-label="Retirer la ligne {nomLigne(l)}"
-										onclick={() => retirerLigne(l)}>×</button
-									>
-								{/if}
-							</div>
-						{:else}
-							{ligne}
-						{/if}
-					</th>
-					{#each tableau.colonnes as _, c (c)}
-						{@const donnee = tableau.cases[l]?.[c] ?? ''}
-						<td
-							class="echiquier-case"
-							class:echiquier-faux={caseFausse(l, c)}
-							data-echiquier-case="{l},{c}"
+					<td class="echiquier-coin" aria-hidden="true"></td>
+					{#each tableau.colonnes as colonne, c (c)}
+						<th
+							scope="col"
+							class="echiquier-entete"
+							class:echiquier-faux={colonnesFausses.includes(c)}
+							data-echiquier-colonne={c}
 						>
 							{#if saisie}
-								<MySelect
-									value={donnee === '' ? VIDE : donnee}
-									items={itemsDonnees}
-									placeholder="—"
-									fitContent
-									disabled={verrouille}
-									triggerAriaLabel="Case {nomLigne(l)}, {nomColonne(c)} : {donnee || 'vide'}"
-									onValueChange={(v: string) => choisirCase(l, c, v)}
-								/>
+								<div class="echiquier-entete-saisie">
+									<MySelect
+										value={colonne}
+										items={itemsEnTete(saisie.choixColonnes, tableau.colonnes, c)}
+										placeholder="Objet…"
+										fitContent
+										disabled={verrouille}
+										triggerAriaLabel="Colonne {c + 1} : {colonne || 'à choisir'}"
+										onValueChange={(v: string) => choisirColonne(c, v)}
+									/>
+									{#if tableau.colonnes.length > 1 && !verrouille}
+										<button
+											type="button"
+											class="echiquier-retirer"
+											aria-label="Retirer la colonne {nomColonne(c)}"
+											onclick={() => retirerColonne(c)}>×</button
+										>
+									{/if}
+								</div>
 							{:else}
-								{donnee}
+								{colonne}
 							{/if}
-						</td>
+						</th>
 					{/each}
 				</tr>
-			{/each}
-			{#if saisie && !verrouille}
-				<tr>
-					<td class="echiquier-ajout" colspan={tableau.colonnes.length + 1}>
-						<button
-							type="button"
-							class="echiquier-ajouter"
-							disabled={!peutAjouterLigne}
-							onclick={ajouterLigne}>+ Ligne</button
+			</thead>
+			<tbody>
+				{#each tableau.lignes as ligne, l (l)}
+					<tr>
+						<th
+							scope="row"
+							class="echiquier-entete"
+							class:echiquier-faux={lignesFausses.includes(l)}
+							data-echiquier-ligne={l}
 						>
-					</td>
-				</tr>
-			{/if}
-		</tbody>
-	</table>
+							{#if saisie}
+								<div class="echiquier-entete-saisie">
+									<MySelect
+										value={ligne}
+										items={itemsEnTete(saisie.choixLignes, tableau.lignes, l)}
+										placeholder="Grandeur…"
+										fitContent
+										disabled={verrouille}
+										triggerAriaLabel="Ligne {l + 1} : {ligne || 'à choisir'}"
+										onValueChange={(v: string) => choisirLigne(l, v)}
+									/>
+									{#if tableau.lignes.length > 1 && !verrouille}
+										<button
+											type="button"
+											class="echiquier-retirer"
+											aria-label="Retirer la ligne {nomLigne(l)}"
+											onclick={() => retirerLigne(l)}>×</button
+										>
+									{/if}
+								</div>
+							{:else}
+								{ligne}
+							{/if}
+						</th>
+						{#each tableau.colonnes as _, c (c)}
+							{@const donnee = tableau.cases[l]?.[c] ?? ''}
+							<td
+								class="echiquier-case"
+								class:echiquier-faux={caseFausse(l, c)}
+								data-echiquier-case="{l},{c}"
+							>
+								{#if saisie}
+									<MySelect
+										value={donnee === '' ? VIDE : donnee}
+										items={itemsDonnees}
+										placeholder="—"
+										fitContent
+										disabled={verrouille}
+										triggerAriaLabel="Case {nomLigne(l)}, {nomColonne(c)} : {donnee || 'vide'}"
+										onValueChange={(v: string) => choisirCase(l, c, v)}
+									/>
+								{:else}
+									{donnee}
+								{/if}
+							</td>
+						{/each}
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
+	{#if saisie && !verrouille}
+		<!-- Sous le tableau, pas à sa droite : visibles sur téléphone sans faire défiler -->
+		<div class="echiquier-ajout">
+			<button
+				type="button"
+				class="echiquier-ajouter"
+				disabled={!peutAjouterLigne}
+				onclick={ajouterLigne}>+ Ligne</button
+			>
+			<button
+				type="button"
+				class="echiquier-ajouter"
+				disabled={!peutAjouterColonne}
+				onclick={ajouterColonne}>+ Colonne</button
+			>
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -325,8 +322,11 @@
 	}
 
 	.echiquier-ajout {
-		padding: 0.3rem 0.5rem;
-		text-align: left;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
 	}
 
 	.echiquier-ajouter {

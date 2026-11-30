@@ -1616,7 +1616,8 @@ vide (« … la case « prix unitaire » – « pommes » n'est pas la bonne. »
 Écran (`Echiquier.svelte`, dessin `EchiquierTableau.svelte`, `<table>` qui défile seul sur un
 téléphone) : en question, chaque en-tête et chaque case est une liste `MySelect` (case : « — » pour
 la vider) ; un en-tête pris ailleurs n'est plus proposé ; une croix retire une ligne ou une colonne,
-« + Ligne » et « + Colonne » en ajoutent (autant que d'en-têtes proposés). Après la validation : bord
+« + Ligne » et « + Colonne », sous le tableau pour rester visibles sur un téléphone, en ajoutent
+(autant que d'en-têtes proposés). Après la validation : bord
 vert ou rouge, en-têtes et cases fausses barrés en rouge, la raison dessous, plus de boutons. Hors
 question : sans `construire:` (ou avec `solution: oui`) le tableau de l'auteur ; avec `construire:
 oui`, un tableau vide d'une ligne et d'une colonne de plus que l'attendu et les listes en texte.

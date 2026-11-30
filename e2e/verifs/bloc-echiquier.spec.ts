@@ -59,6 +59,12 @@ test('le tableau de l’auteur, lignes dans un autre ordre, est juste', async ({
 		['prix unitaire', '3 €/kg'],
 		['masse totale', '5 kg']
 	]);
+	// Les boutons d'ajout tiennent entiers dans la largeur de la carte, même sur téléphone
+	const bloc = await tableau(page).boundingBox();
+	for (const nom of ['+ Ligne', '+ Colonne']) {
+		const bouton = await tableau(page).getByRole('button', { name: nom }).boundingBox();
+		expect(bloc && bouton && bouton.x + bouton.width <= bloc.x + bloc.width, nom).toBe(true);
+	}
 	await shootThemes(page, tableau(page), 'saisie');
 	await validate(page);
 	await expect(tableau(page)).toHaveAttribute('data-etat', 'juste');
