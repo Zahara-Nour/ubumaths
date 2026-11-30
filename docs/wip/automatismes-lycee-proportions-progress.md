@@ -9,9 +9,9 @@
 
 _Mis à jour le 2026-11-30, après #3482._
 
-- **État** : renvoi 2-375 mergé (#3482), `db:migrate` à jouer (4 conditions réunies, § 5) ; gros lot écrit et
+- **État** : renvoi 2-375 mergé (#3482) et joué en prod, vérifié par MCP (§ 5) ; gros lot écrit et
   commité dans `../ubumaths-wt-automatismes-lycee-proportions-lot` (`feat/automatismes-lycee-proportions-lot`),
-  revue Opus faite (§ 6) · **Prochaine action** : `db:migrate` + vérif MCP ; corrections de la revue (§ 6),
+  revue Opus faite (§ 6) · **Prochaine action** : corrections de la revue (§ 6),
   rejouer les specs, essai en base locale, PR du lot · **En attente de David** : P3 v1 (garder « fraction ou
   décimal » ou autoriser le % sur 11f91d46) ; taux de N2/N3 (remettre 20 % et 5 %) ; N1 v3 à trois classes
   · **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** : voir État.
@@ -61,7 +61,8 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   contenu du BO) ; mineur repris : le commentaire du rollback dit qu'il efface aussi une référence ajoutée à la
   main plus tard. `code-reviewer` sans défaut (LATER, fixtures, anciens tests grepés : aucun ne compte 2-375).
 
-- #3482 mergée le 2026-11-30 (CI verte, après un `deploy:prod`).
+- #3482 mergée le 2026-11-30 (CI verte, après un `deploy:prod`) ; `db:migrate` le même jour (seule migration en
+  attente), vérifié par MCP : 2-375 dans les sept listes.
 
 ## 6. Gros lot (2026-11-30)
 
