@@ -19,6 +19,7 @@ import {
 	judgeConstruction
 } from '../judge';
 import { losangeSidesFeedback, severalLosangesFeedback } from '../losange';
+import { centeredRulerEyeballedFeedback } from '../circle';
 import {
 	vertexEyeballedAnglesFeedback,
 	vertexEyeballedFeedback,
@@ -237,6 +238,17 @@ describe('losange par un côté et une diagonale', () => {
 			expect(judge(SOURCE, [...objects, segment(B, D)])).toEqual({ status: 'correct' });
 		});
 
+		it('compas ouvert à l’œil en A → « Ton compas est ouvert à l’œil »', () => {
+			const arcA = cercle(A, { x: A.x, y: A.y + 5.04 });
+			const b = crossing(arcA, ARC_C, above);
+			const d = crossing(arcA, ARC_C, below);
+			const sides = [segment(A, b), segment(b, C), segment(C, d), segment(d, A)];
+			expect(judge(SOURCE, [RULER_C, ARC_C, arcA, ...sides])).toEqual({
+				status: 'incorrect',
+				feedback: centeredRulerEyeballedFeedback()
+			});
+		});
+
 		it('B placé à la règle seule, à l’œil → « construis-le avec ton compas »', () => {
 			const objects = [RULER_C, ARC_C, ...SIDES];
 			expect(judge(SOURCE, objects)).toEqual({
@@ -405,6 +417,29 @@ describe('losange par un côté et un angle', () => {
 			const c = crossing(ARC_B, arcD, notA);
 			const objects = [MARK, side, arcA, ARC_B, arcD, segment(d, c), segment(c, B)];
 			expect(judge(SOURCE, objects)).toEqual({ status: 'correct' });
+		});
+
+		it('arcs ouverts sur la règle : en B (règle vers A), en D (règle vers la droite) → juste', () => {
+			const rulerB = regle(B, A);
+			const arcB = compasSurRegle(rulerB, 50);
+			const rulerD = regle(D, { x: D.x + 3, y: D.y });
+			const arcD = compasSurRegle(rulerD, 50);
+			const c = crossing(arcB, arcD, notA);
+			const objects = [MARK, ALONG, segment(A, D), rulerB, arcB, rulerD, arcD];
+			expect(judge(SOURCE, [...objects, segment(D, c), segment(c, B)])).toEqual({
+				status: 'correct'
+			});
+		});
+
+		it('compas ouvert à l’œil en D (5,03 cm, vu à l’écran) → « Ton compas est ouvert à l’œil »', () => {
+			const rulerD = regle(D, { x: D.x + 3, y: D.y + 0.6 });
+			const arcD = cercle(D, { x: D.x + 5.03, y: D.y - 0.02 });
+			const c = crossing(ARC_B, arcD, (p) => p.x > 9);
+			const objects = [MARK, ALONG, segment(A, D), ARC_B, rulerD, arcD];
+			expect(judge(SOURCE, [...objects, segment(D, c), segment(c, B)])).toEqual({
+				status: 'incorrect',
+				feedback: centeredRulerEyeballedFeedback()
+			});
 		});
 
 		it('les diagonales tracées en plus → juste', () => {

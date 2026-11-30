@@ -27,7 +27,8 @@
 
 import type { LengthUnit, LosangeCheck } from '#lib/ubumark/types/construction.ts';
 import { protractorFits, protractorRadiusOf, protractorWindowError } from './angle';
-import type { DrawnLine, DrawnObject, DrawnRepere } from './answer';
+import type { DrawnLine, DrawnObject, DrawnRegle, DrawnRepere } from './answer';
+import { centeredRulerEyeballedFeedback, compassGraduationOf } from './circle';
 import { builtPredicate, notExactSideFeedback } from './diagonal-rectangle';
 import {
 	angleSideVertex,
@@ -358,15 +359,34 @@ export function judgeLosange(
 	const base = basePointsOf(points, figure.segments);
 	const isBuilt = builtPredicate(objects, base, figure.traits, setting.rulerLength);
 
+	/**
+	 * Sommet non construit : le compas a servi, ouvert à l'œil (un compas piqué en un des
+	 * `centers` passe par le sommet, ni ouvert sur une graduation d'une règle posée avant lui,
+	 * ni passant par un point de la figure), ou pas du tout
+	 */
+	const eyeballed = (name: string, vertex: Position, centers: readonly Position[]) =>
+		objects.some((o, i) => {
+			if (o.kind !== 'cercle') return false;
+			const center = { x: o.cx, y: o.cy };
+			const through = { x: o.x, y: o.y };
+			if (!centers.some((k) => near(center, k, eps))) return false;
+			if (Math.abs(distance(center, vertex) - distance(center, through)) > eps) return false;
+			if (base.some((k) => near(k, through, eps))) return false;
+			const rulers = objects.slice(0, i).filter((r): r is DrawnRegle => r.kind === 'regle');
+			return compassGraduationOf(o, rulers, setting.rulerLength) === null;
+		})
+			? centeredRulerEyeballedFeedback()
+			: vertexEyeballedFeedback(name);
+
 	let vertices4: [Position, Position, Position, Position];
 	if (!byAngle) {
 		// B et D se valent (symétrie du losange) : le message de l'essai le plus avancé
 		const attempt = (b: Position, d: Position): { rank: number; feedback: string | null } => {
 			const steps: (() => string | null)[] = [
-				() => (isBuilt(b) ? null : vertexEyeballedFeedback(nameB)),
+				() => (isBuilt(b) ? null : eyeballed(nameB, b, [p, q])),
 				() => sideFeedback(p, b, [nameA, nameB], setting, eps),
 				() => sideFeedback(b, q, [nameB, nameC], setting, eps),
-				() => (isBuilt(d) ? null : vertexEyeballedFeedback(nameD)),
+				() => (isBuilt(d) ? null : eyeballed(nameD, d, [p, q])),
 				() => sideFeedback(q, d, [nameC, nameD], setting, eps),
 				() => sideFeedback(d, p, [nameD, nameA], setting, eps)
 			];
@@ -401,9 +421,11 @@ export function judgeLosange(
 			isBuilt(d) ||
 			(angleSides.length > 0 && ruledGraduationOf(d, a, objects, setting.rulerLength) !== null);
 		if (!dBuilt) {
+			if (angleSides.length === 0) return incorrect(vertexEyeballedAnglesFeedback(nameD));
+			const opened = eyeballed(nameD, d, [a]);
 			return incorrect(
-				angleSides.length === 0
-					? vertexEyeballedAnglesFeedback(nameD)
+				opened === centeredRulerEyeballedFeedback()
+					? opened
 					: vertexOffGraduationFeedback(nameA, nameD)
 			);
 		}
@@ -419,7 +441,7 @@ export function judgeLosange(
 		const sideAD = sideFeedback(a, d, [nameA, nameD], setting, eps);
 		if (sideAD) return incorrect(sideAD);
 		const isBuiltFromD = builtPredicate(objects, [...base, d], figure.traits, setting.rulerLength);
-		if (!isBuiltFromD(c)) return incorrect(vertexEyeballedFeedback(nameC));
+		if (!isBuiltFromD(c)) return incorrect(eyeballed(nameC, c, [b, d]));
 		const sideError =
 			sideFeedback(b, c, [nameB, nameC], setting, eps) ??
 			sideFeedback(d, c, [nameD, nameC], setting, eps);
