@@ -1,26 +1,25 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; restent 71b, 71c
+status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b codé, avant PR ; reste 71c
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3491._
+_Mis à jour le 2026-11-30, 71b codé (commit 3def248025), avant la revue et la PR._
 
-- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : phase 0 validée (§ 5) ; 71a (rotation sur
-  papier uni) livré (#3491, § 6).
-- **Prochaine action** : 71b, homothétie sur papier uni à la règle graduée (§ 5, décisions validées :
-  points seulement, messages gardés), puis 71c (translation d'un point au compas). Nouveau worktree
-  (`git worktree add -b feat/outil-figure-controles-71b ../ubumaths-wt-outil-figure-controles origin/main`).
-  Reprendre les gardes de 71a : outil dans toute la figure, refus en figure composée, outil dans la fenêtre.
+- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : 71a livré (#3491) ; 71b (homothétie à la
+  règle graduée) codé, testé (24 + 3 écran), doc et aide à l'écriture à jour, rendu vu (§ 7). Pas de PR.
+- **Prochaine action** : revue `code-reviewer` (Opus) du commit 71b — lancée avant le /clear ; si son
+  rapport n'est pas revenu, la relancer (brief : bugs de jugement, figure mixte, composée, rapport négatif).
+  Corriger, puis PR → CI → `pnpm pr:merger`. Ensuite 71c (translation d'un point au compas).
 - **En attente de David** : rien.
 - **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
-  `docs/systeme/ubumark.md` et de `docs/systeme/questions.md` est en conflit à chaque fusion (prendre celle de
-  `main`, remettre ses mentions). Commit : corps ≤ 100 caractères par ligne (commitlint).
-- **Worktree / branche** : aucun (à recréer pour 71b).
+  `docs/systeme/ubumark.md` et `questions.md` est en conflit à chaque fusion (prendre celle de `main`,
+  remettre ses mentions). Commit : corps ≤ 100 caractères par ligne (commitlint).
+- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-71b`.
 
 ---
 
@@ -276,3 +275,22 @@ Q1 71a → 71b → 71c, une PR chacun · Q2 points seulement · Q3 homothétie �
   (`compositeCoherenceError`) ; (3) rapporteur hors de la fenêtre ou fenêtre trop allongée non vérifiés →
   `protractorWindowError` + `protractorFits` (sauf 180°) ; (4, mineur) repère accepté par le juge sans
   rapporteur dans `outils:` → exigé.
+
+## 7. 71b — homothétie sur papier uni (2026-11-30)
+
+- `homothetyOf` (`types/construction.ts`, arguments nommés dans un ordre ou l'autre) ; `plainPaperPointTools`
+  ajoute la règle graduée ; `outils:` l'admet pour une homothétie sur papier uni (`rulerHomothety` du
+  parseur) ; le juge aussi (`judge.ts`, sinon une règle posée = réponse forgée).
+- « Construit » : rien de neuf, l'option `rulerLength` de `constructionOf` (outil 38) — un point sur une
+  graduation d'une règle bien posée (0 sur un point construit, vers un point construit ou le long d'un trait
+  droit construit). Rapport négatif : la règle se pose le long de (OA) tracée, de l'autre côté de O.
+- `point.ts` : `homothetySupportError` (rapport numérique ni 0 ni 1 ; O et A visibles ; OA et OA' sur un
+  millimètre et sur la règle) ; `homothetyFeedback` : pas aligné, mauvais côté, sinon mauvaise distance.
+  Refusée en figure composée (`compositeCoherenceError`), comme la rotation.
+- Correction (papier uni) : [OA], [OA'] en pointillés, sans codage (choix : les longueurs diffèrent).
+- Tests : `construction-point-homothetie.test.ts` (24 ; 18 rouges avant le code, les verts : symétrique
+  sans règle, quadrillage inchangé, regle refusée sur quadrillage), écran
+  `figure-a-completer-point-homothetie-uni.svelte.test.ts` (3 : palette, juste à 1,5, côté à -0,5 avec la
+  correction). Capture vue : A' de l'autre côté de O, [OA] et [OA'] en pointillés, message du côté.
+  Aide à l'écriture : un exemple, valeurs et description de `verifier:` et `outils:`.
+- **Écart avec la phase 0** : aucun.
