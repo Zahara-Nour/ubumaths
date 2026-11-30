@@ -98,6 +98,9 @@ describe('.dériver : une fonction nommée garde son nom', () => {
 			reponse: "f'\\left( x \\right) = a",
 			texte: "f'(x) = a"
 		});
+		// Une valeur qui contient la lettre de f n'est pas posée : a reste (revue)
+		expect(registre('.dériver f', ['.def f(x) = a*x^2', 'a := 2x']).texte).toBe("f'(x) = 2ax");
+		expect(registre('.dériver f(x)+0', ['.def f(x) = a*x^2', 'a := x']).reponse).toBe('2 a x');
 		expect(atelier('.dériver f', ['f(x) = a*x+1'])).toEqual({
 			reponse: "f'\\left( x \\right) = a",
 			texte: "f'(x) = a"

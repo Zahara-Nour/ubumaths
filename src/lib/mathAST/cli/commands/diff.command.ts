@@ -32,7 +32,7 @@ import {
 } from '../../pedagogical-simplify/under-condition';
 import { variable as variableNode } from '../../factory';
 import { applyFunction } from '../../eval/function-bindings';
-import { substitute } from '../../eval/substitute';
+import { hasVariable, substitute } from '../../eval/substitute';
 import type { FunctionBindings } from '../../eval/function-bindings';
 import { isFunction } from '../../guards';
 import { mapNode } from '../../transforms';
@@ -79,8 +79,13 @@ function unfolded(node: MathNode, functions: FunctionBindings | undefined): Math
 
 /**
  * Les fonctions de la session, leurs valeurs posées : avec `a := 2` et
- * `f(x) = a·x + 1`, `.diff f` répond 2, comme `.diff a*x+1` (la lettre d'une
- * fonction reste sa variable, même si la session lui donne une valeur).
+ * `f(x) = a·x + 1`, `.diff f` répond 2 (L2, David, 2026-11-30). La lettre d'une
+ * fonction reste sa variable, même si la session lui donne une valeur.
+ *
+ * ⚠️ Une valeur qui contient la lettre de la fonction (`a := 2x`) n'est PAS
+ * posée : la dérivée rangée par `.def` a été calculée avec a constant, et y
+ * poser 2x rendait `f'(x) = 4x²` pour `f(x) = a·x²` (revue, 2026-11-30). La
+ * lettre a reste, comme dans `.diff a*x^2`.
  */
 function functionsWithSessionValues(ctx: CommandContext): FunctionBindings | undefined {
 	const state = ctx.evalState;
@@ -88,7 +93,11 @@ function functionsWithSessionValues(ctx: CommandContext): FunctionBindings | und
 	return Object.fromEntries(
 		Object.entries(state.functions).map(([name, definition]) => {
 			const values = Object.fromEntries(
-				[...state.bindings].filter(([bound]) => !definition.parameters.includes(bound))
+				[...state.bindings].filter(
+					([bound, value]) =>
+						!definition.parameters.includes(bound) &&
+						!definition.parameters.some((parameter) => hasVariable(value, parameter))
+				)
 			);
 			return [
 				name,
