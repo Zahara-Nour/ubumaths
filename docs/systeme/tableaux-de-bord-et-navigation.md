@@ -67,7 +67,7 @@ Couleur de fond selon le rôle du profil (élève, prof, admin).
   marché s'il est ouvert, la Chatterie (Mathoux, [mathoux.md](mathoux.md)), inventaire, Mes
   Signalements.
 - **Prof** : accueil, Classes, Mes cours, Cahier de textes, Programme, Avancement, Mes contenus,
-  Recherche, observations, export des compétences, Séries, Contrôles en ligne, Mes exercices
+  Aide à l'écriture (`/aide-ecriture`, espace réservé au prof : jamais chez l'élève ni l'admin), Recherche, observations, export des compétences, Séries, Contrôles en ligne, Mes exercices
   Python, Figures (figures géométriques stockées), Gamification (badge : demandes de cartes VIP en attente), Modération, Messages (pastille : messages non lus), amis, Chat,
   Administration. Ce dernier lien renvoie un prof non élevé vers l'écran d'élévation
   (`dashboard/admin/+layout.server.ts`).

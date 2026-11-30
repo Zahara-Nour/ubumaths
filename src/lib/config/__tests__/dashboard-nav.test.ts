@@ -93,6 +93,20 @@ describe('getNavLinks', () => {
 			expect(lbls).not.toContain('Gamification');
 		});
 
+		it('mène à l’aide à l’écriture, juste après « Mes contenus »', () => {
+			const links = getNavLinks('teacher');
+			const i = links.findIndex((l) => l.href === '/aide-ecriture');
+			expect(links[i]?.label).toBe('Aide à l’écriture');
+			expect(links[i - 1]?.label).toBe('Mes contenus');
+		});
+
+		// L'espace est refusé à l'élève et au vrai compte admin (`reservedAreasHandle`)
+		it('ne mène pas l’élève ni l’admin à l’aide à l’écriture', () => {
+			for (const role of ['student', 'admin']) {
+				expect(getNavLinks(role).some((l) => l.href === '/aide-ecriture')).toBe(false);
+			}
+		});
+
 		it('ajoute "Cahier de textes" pointant vers /dashboard/teacher/cahier-texte', () => {
 			const links = getNavLinks('teacher');
 			const cahier = links.find((l) => l.label === 'Cahier de textes');

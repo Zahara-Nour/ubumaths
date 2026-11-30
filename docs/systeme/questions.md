@@ -154,7 +154,9 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   `SelfAssessButtons.svelte` (« Pas réussi / Réussi », auto-évaluation commune aux cartes de cours,
   Flash-cards et révisions ; raccourcis 1 / 2 sur option), `TestSpecEditor.svelte`.
 - Éditeur : `src/lib/components/QuestionTemplateForm.svelte`, `SharedFieldsEditor.svelte`,
-  `exercises/VariationEditor.svelte`. Son mode « JSON brut » charge à la demande
+  `exercises/VariationEditor.svelte`. Au-dessus de l'énoncé, un lien vers le catalogue des blocs
+  (`/aide-ecriture/blocs`, nouvel onglet pour garder le modèle ouvert), affiché au prof seulement :
+  un vrai compte admin est refusé dans cet espace (`reservedAreasHandle`). Son mode « JSON brut » charge à la demande
   `src/lib/components/JsonEditor.svelte` (CodeMirror ; venu de l'ancien moteur de constructions,
   retiré le 2026-11-28). Ses sous-composants, à la racine de `src/lib/components/`
   (vérifié le 2026-10-13) : `questions/ClassificationNodePicker` (« Rangé dans » : branche →
