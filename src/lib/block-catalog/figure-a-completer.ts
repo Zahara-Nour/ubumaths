@@ -114,6 +114,23 @@ export const figureACompleterEntry: BlockCatalogEntry = {
 				'Le côté [AB] est tracé, ses sommets sont cachés. Un côté tracé en plusieurs morceaux est accepté ; un trait qui dépasse ou qui ne suit pas les lignes est faux.'
 		},
 		{
+			title: 'Terminer un carré sur papier pointé',
+			source: fence(
+				'figure-a-completer',
+				'fenetre: 0 ; 12 ; 0 ; 8',
+				'grille: 1',
+				'papier: pointé',
+				'outils: segment',
+				'verifier: carre A ; B',
+				'---',
+				'A = point(2, 4, visible=faux)',
+				'B = point(5, 4, visible=faux)',
+				'ab = segment(A, B)'
+			),
+			explanation:
+				'papier: pointé dessine un point à chaque nœud, sans lignes. Le reste est celui du quadrillage : chaque toucher va au point le plus proche, la correction et les messages sont les mêmes (les longueurs en carreaux). Toute vérification sur quadrillage se fait aussi sur papier pointé.'
+		},
+		{
 			title: 'Compléter un pavé en perspective cavalière, sur quadrillage',
 			source: fence(
 				'figure-a-completer',
