@@ -17,6 +17,15 @@
  * retourné par une verticale ou une horizontale), image incomplète, trait qui
  * dépasse.
  *
+ * Outil n° 1 (chantier `outil-figure-controles`, phase 0 validée par David le
+ * 2026-11-30, § 1a) : sans liste de points, les droites, demi-droites et cercles
+ * VISIBLES de la figure (sauf l'axe) se transforment aussi. La droite image se trace à
+ * l'outil Droite, la demi-droite à l'outil Demi-droite, le cercle au compas. Droites
+ * et cercles de l'élève qui ne sont pas une image : traits de construction, ignorés
+ * (papier uni) ; ils nourrissent seulement le message quand l'image manque
+ * (« une droite ne s'arrête pas », « ta figure a glissé », « même rayon », « son
+ * centre »).
+ *
  * Pur : positions et traits de la figure donnés par l'appelant (registre
  * `positions.ts`).
  *
@@ -25,7 +34,7 @@
 
 import type { ConstructionTool, SymetriqueCheck } from '#lib/ubumark/types/construction.ts';
 import type { FigureStep, FigureWindow } from '#lib/ubumark/types/figure.ts';
-import type { DrawnLine } from './answer';
+import type { DrawnCircle, DrawnLine, DrawnObject, DrawnRay } from './answer';
 import { isInFrame, lineCrossesFrame, type Trait } from './instruments';
 import type { ConstructionVerdict, Position } from './judge';
 import {
@@ -50,6 +59,15 @@ export const SYMMETRY_SLID_CENTRAL_FEEDBACK =
 export const SYMMETRY_OBLIQUE_FEEDBACK =
 	'L’axe est oblique : le symétrique n’est pas juste en face, à l’horizontale ou à la verticale.';
 export const SYMMETRY_MISSING_FEEDBACK = 'Il manque une partie du symétrique.';
+export const SYMMETRY_LINE_NOT_SEGMENT_FEEDBACK =
+	'Une droite ne s’arrête pas : trace-la avec l’outil Droite.';
+export const SYMMETRY_RAY_WRONG_SIDE_FEEDBACK =
+	'Ta demi-droite part du bon point mais pas du bon côté.';
+export const SYMMETRY_CIRCLE_RADIUS_FEEDBACK = 'Le symétrique d’un cercle a le même rayon.';
+export const SYMMETRY_CIRCLE_CENTER_FEEDBACK = (center: string | null) =>
+	center
+		? `Ce cercle n’est pas à sa place : son centre doit être le symétrique de ${center}.`
+		: 'Ce cercle n’est pas à sa place : son centre doit être le symétrique du centre du cercle de départ.';
 
 /** Trait de la figure de départ : un segment, ou un côté d'un polygone */
 export interface FigureSegment extends Segment {
@@ -70,6 +88,13 @@ export interface FigureLine extends Segment {
 	visible: boolean;
 }
 
+/** Cercle VISIBLE de la figure (outil n° 1 : son image se trace au compas) */
+export interface FigureCircle {
+	center: Position;
+	radius: number;
+	owner: string;
+}
+
 /** Ce que la figure de départ trace, pour le symétrique */
 export interface FigureShapes {
 	/** Traits visibles : segments et côtés des polygones (partagés : lecture seule) */
@@ -83,6 +108,8 @@ export interface FigureShapes {
 	readonly traits: readonly Trait[];
 	/** Noms des points VISIBLES (le compas ne se pique que sur ce qu'on voit) */
 	readonly visiblePoints: ReadonlySet<string>;
+	/** Cercles visibles (outil n° 1) ; absent : aucun */
+	readonly circles?: readonly FigureCircle[];
 	readonly grid: FigureStep | null;
 	readonly window: FigureWindow | null;
 	/**
@@ -97,9 +124,27 @@ export class SymmetryAuthorError extends Error {}
 
 type Transform = (p: Position) => Position;
 
+/** Droite ou demi-droite (d'origine `a`), de départ ou image */
+interface Straight extends Segment {
+	kind: 'line' | 'ray';
+}
+
+/** Cercle image attendu, avec le nom du centre de départ (messages) */
+interface ExpectedCircle {
+	center: Position;
+	radius: number;
+	sourceCenter: string | null;
+}
+
 interface Setting {
 	/** Traits à transformer */
 	source: Segment[];
+	/** Droites et demi-droites à transformer (outil n° 1) */
+	sourceStraights: Straight[];
+	expectedStraights: Straight[];
+	/** Cercles à transformer et leurs images (outil n° 1) */
+	sourceCircles: FigureCircle[];
+	expectedCircles: ExpectedCircle[];
 	/** Tous les traits de la figure sauf l'axe (repassés : sans effet) */
 	figure: Segment[];
 	expected: Segment[];
@@ -155,9 +200,12 @@ function settingOf(
 	const source: Segment[] = outsideAxis
 		.filter((s) => !listed || s.ends.every((name) => name !== null && listed.has(name)))
 		.map(({ a, b }) => ({ a, b }));
-	if (source.length === 0) {
+	// Outil n° 1 : droites, demi-droites et cercles visibles, sans liste de points
+	const sourceStraights: Straight[] = listed ? [] : straightsOf(shapes, line?.owner ?? null);
+	const sourceCircles: FigureCircle[] = listed ? [] : [...(shapes.circles ?? [])];
+	if (source.length + sourceStraights.length + sourceCircles.length === 0) {
 		throw new SymmetryAuthorError(
-			`verifier: symetrique par ${check.by} : rien à transformer (aucun segment ni polygone hors de l’axe)`
+			`verifier: symetrique par ${check.by} : rien à transformer (aucun segment, polygone, droite ni cercle hors de l’axe)`
 		);
 	}
 	const transform = line ? reflectOver(line) : halfTurn(center as Position);
@@ -165,9 +213,68 @@ function settingOf(
 		source,
 		figure,
 		expected: source.map(image(transform)),
+		sourceStraights,
+		expectedStraights: sourceStraights.map((s) => ({ ...image(transform)(s), kind: s.kind })),
+		sourceCircles,
+		expectedCircles: sourceCircles.map((c) => ({
+			center: transform(c.center),
+			radius: c.radius,
+			sourceCenter: nameAt(c.center, points)
+		})),
 		transform,
 		axis: line ?? null
 	};
+}
+
+/** Droites et demi-droites visibles de la figure, une fois chacune, sauf l'axe */
+function straightsOf(shapes: FigureShapes, axisOwner: string | null): Straight[] {
+	const seen = new Set<string>();
+	const straights: Straight[] = [];
+	for (const l of shapes.lines.values()) {
+		if (l.kind === 'segment' || !l.visible || l.owner === axisOwner || seen.has(l.owner)) continue;
+		seen.add(l.owner);
+		straights.push({ kind: l.kind, a: l.a, b: l.b });
+	}
+	return straights;
+}
+
+/** Le nom d'un point de la figure à cette position (centre d'un cercle), null sinon */
+function nameAt(p: Position, points: ReadonlyMap<string, Position>): string | null {
+	const eps = tolerance(p);
+	for (const [name, q] of points) {
+		if (Math.hypot(p.x - q.x, p.y - q.y) <= eps) return name;
+	}
+	return null;
+}
+
+const near = (p: Position, q: Position, eps: number) => Math.hypot(p.x - q.x, p.y - q.y) <= eps;
+
+/** Deux directions parallèles (vecteurs quelconques non nuls) */
+function parallel(u: Position, v: Position): boolean {
+	const cross = u.x * v.y - u.y * v.x;
+	return Math.abs(cross) <= 1e-9 * Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y);
+}
+
+/** Même demi-droite : même origine, même sens */
+function sameRay(p: Straight, q: Straight, eps: number): boolean {
+	const u = sub(p.b, p.a);
+	const v = sub(q.b, q.a);
+	return near(p.a, q.a, eps) && parallel(u, v) && dot(u, v) > 0;
+}
+
+const sameCircle = (
+	p: { center: Position; radius: number },
+	q: { center: Position; radius: number },
+	eps: number
+) => near(p.center, q.center, eps) && Math.abs(p.radius - q.radius) <= eps;
+
+/** Outils de la palette qui manquent pour tracer les images (outil n° 1) */
+function missingTools(setting: Setting, tools: readonly ConstructionTool[]): ConstructionTool[] {
+	const needed: ConstructionTool[] = [];
+	if (setting.expectedStraights.some((s) => s.kind === 'line')) needed.push('droite');
+	if (setting.expectedStraights.some((s) => s.kind === 'ray')) needed.push('demidroite');
+	if (setting.expectedCircles.length > 0) needed.push('compas');
+	return needed.filter((t) => !tools.includes(t));
 }
 
 const isOnGrid = (value: number, step: number, eps: number) =>
@@ -185,8 +292,16 @@ export function assertSymmetry(
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined
 ): void {
-	const { expected, figure, axis } = settingOf(check, points, shapes);
-	const { grid, window } = shapes as FigureShapes;
+	const setting = settingOf(check, points, shapes);
+	const { expected, figure, axis, expectedStraights, sourceStraights } = setting;
+	const { expectedCircles, sourceCircles } = setting;
+	const { grid, window, tools } = shapes as FigureShapes;
+	const missing = tools ? missingTools(setting, tools) : [];
+	if (missing.length > 0) {
+		throw new SymmetryAuthorError(
+			`verifier: symetrique par ${check.by} : la figure a une droite, une demi-droite ou un cercle dont l’image se trace avec l’outil ${missing.join(', ')} (outils: ${[...(tools ?? []), ...missing].join(', ')})`
+		);
+	}
 	// Papier uni (lot 2b) : construit aux instruments, sur l'axe ou le centre qu'on voit
 	if (!grid) {
 		const message = plainPaperSupportError(
@@ -197,7 +312,21 @@ export function assertSymmetry(
 		);
 		if (message) throw new SymmetryAuthorError(`verifier: symetrique par ${check.by} : ${message}`);
 	}
-	for (const p of expected.flatMap((s) => [s.a, s.b])) {
+	// Droite image : elle doit traverser la fenêtre ; demi-droite, cercle : origine et centre
+	// dedans (et sur un nœud du quadrillage, comme les sommets)
+	for (const s of expectedStraights) {
+		if (s.kind === 'line' && window && !lineCrossesFrame(s.a, s.b, window)) {
+			throw new SymmetryAuthorError(
+				`verifier: symetrique par ${check.by} : le symétrique sort de la fenêtre`
+			);
+		}
+	}
+	const anchors = [
+		...expected.flatMap((s) => [s.a, s.b]),
+		...expectedStraights.flatMap((s) => (s.kind === 'ray' ? [s.a] : [])),
+		...expectedCircles.map((c) => c.center)
+	];
+	for (const p of anchors) {
 		const eps = tolerance(p);
 		if (
 			window &&
@@ -218,7 +347,21 @@ export function assertSymmetry(
 	}
 	const eps = tolerance(...ends(figure), ...ends(expected));
 	const figurePieces = mergeSegments(figure, eps);
-	if (expected.every((s) => coveringPiece(s, figurePieces, eps) !== null)) {
+	const straightsThere = expectedStraights.every((s) =>
+		sourceStraights.some((t) =>
+			s.kind === 'line'
+				? t.kind === 'line' && sameLine(carrierOf(s), carrierOf(t), eps)
+				: t.kind === 'ray' && sameRay(s, t, eps)
+		)
+	);
+	const circlesThere = expectedCircles.every((c) =>
+		sourceCircles.some((t) => sameCircle(c, t, tolerance(c.center, t.center)))
+	);
+	if (
+		expected.every((s) => coveringPiece(s, figurePieces, eps) !== null) &&
+		straightsThere &&
+		circlesThere
+	) {
 		throw new SymmetryAuthorError(
 			`verifier: symetrique par ${check.by} : la figure est déjà symétrique, il n’y a rien à tracer`
 		);
@@ -345,26 +488,63 @@ function isAxisAligned(axis: Segment, eps: number): boolean {
 	return Math.abs(axis.a.x - axis.b.x) <= eps || Math.abs(axis.a.y - axis.b.y) <= eps;
 }
 
+const segmentOf = (l: DrawnLine | DrawnRay): Segment => ({
+	a: { x: l.x1, y: l.y1 },
+	b: { x: l.x2, y: l.y2 }
+});
+
+const circleOfDrawn = (c: DrawnCircle) => ({
+	center: { x: c.cx, y: c.cy },
+	radius: Math.hypot(c.x - c.cx, c.y - c.cy)
+});
+
+/**
+ * Ce que l'élève a tracé : segments (l'image des traits), droites, demi-droites et
+ * cercles (images de l'outil n° 1, ou traits de construction) ; le Report et les
+ * autres instruments : construction, ignorés
+ */
 export function judgeSymmetry(
 	check: SymetriqueCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined,
-	lines: readonly DrawnLine[]
+	objects: readonly DrawnObject[]
 ): ConstructionVerdict {
-	const { source, figure, expected, axis } = settingOf(check, points, shapes);
-	if (lines.some((l) => l.kind !== 'segment')) return { status: 'incorrect' };
-	const drawn: Segment[] = lines.map((l) => ({ a: { x: l.x1, y: l.y1 }, b: { x: l.x2, y: l.y2 } }));
-	const eps = tolerance(...ends(source), ...ends(expected), ...ends(drawn));
+	const setting = settingOf(check, points, shapes);
+	const { source, figure, expected, axis } = setting;
+	const { sourceStraights, expectedStraights, expectedCircles, sourceCircles } = setting;
+	const drawn: Segment[] = objects
+		.filter((o): o is DrawnLine => o.kind === 'segment')
+		.map(segmentOf);
+	const droites = objects.filter((o): o is DrawnLine => o.kind === 'droite').map(segmentOf);
+	const rays: Straight[] = objects
+		.filter((o): o is DrawnRay => o.kind === 'demidroite')
+		.map((r) => ({ ...segmentOf(r), kind: 'ray' }));
+	const circles = objects.filter((o): o is DrawnCircle => o.kind === 'cercle').map(circleOfDrawn);
+	const eps = tolerance(
+		...ends(source),
+		...ends(expected),
+		...ends(drawn),
+		...ends(expectedStraights),
+		...ends(droites),
+		...ends(rays),
+		...expectedCircles.map((c) => c.center),
+		...circles.map((c) => c.center)
+	);
 
 	// Un trait repassé sur l'axe ne compte pas
 	const axisCarrier = axis ? carrierOf(axis) : null;
+	const expectedLines = expectedStraights.filter((s) => s.kind === 'line').map(carrierOf);
+	// Outil n° 1 : un segment posé sur une droite image dit « une droite ne s'arrête pas »
+	const onImageLine = (s: Segment) => expectedLines.some((c) => sameLine(carrierOf(s), c, eps));
 	const useful = drawn.filter((s) => !axisCarrier || !sameLine(carrierOf(s), axisCarrier, eps));
+	const segmentsOnLines = useful.filter(onImageLine);
 	// Trait repassé sur la figure de départ (même hors de la liste) : sans effet
 	const allowed = mergeSegments([...expected, ...figure], eps);
 
 	let misplaced = false;
 	let overshoot = false;
 	for (const s of useful) {
+		if (segmentsOnLines.includes(s)) continue;
 		const c = carrierOf(s);
 		const covered = overlap(c, allowed, eps);
 		if (covered <= eps) misplaced = true;
@@ -392,6 +572,38 @@ export function judgeSymmetry(
 		return { status: 'incorrect', feedback: SYMMETRY_NOT_IN_PLACE_FEEDBACK };
 	}
 
+	// Outil n° 1 : demi-droites (seul l'outil Demi-droite en trace : jamais de construction)
+	const expectedRays = expectedStraights.filter((s) => s.kind === 'ray');
+	const sourceRays = sourceStraights.filter((s) => s.kind === 'ray');
+	for (const r of rays) {
+		if ([...expectedRays, ...sourceRays].some((e) => sameRay(r, e, eps))) continue;
+		const wrongSide = expectedRays.some(
+			(e) => near(r.a, e.a, eps) && parallel(sub(r.b, r.a), sub(e.b, e.a))
+		);
+		return {
+			status: 'incorrect',
+			feedback: wrongSide ? SYMMETRY_RAY_WRONG_SIDE_FEEDBACK : SYMMETRY_NOT_IN_PLACE_FEEDBACK
+		};
+	}
+	// … droites : celle qui manque, le segment posé dessus, ou une parallèle (glissée)
+	const lineFeedback = missingLineFeedback(setting, droites, segmentsOnLines, eps);
+	if (lineFeedback) return { status: 'incorrect', feedback: lineFeedback };
+	if (expectedRays.some((e) => !rays.some((r) => sameRay(r, e, eps)))) {
+		return { status: 'incorrect', feedback: SYMMETRY_MISSING_FEEDBACK };
+	}
+	// … cercles : même centre et autre rayon, ou même rayon et autre centre
+	for (const e of expectedCircles) {
+		if (circles.some((c) => sameCircle(c, e, eps))) continue;
+		const others = circles.filter((c) => !sourceCircles.some((s) => sameCircle(c, s, eps)));
+		if (others.some((c) => near(c.center, e.center, eps))) {
+			return { status: 'incorrect', feedback: SYMMETRY_CIRCLE_RADIUS_FEEDBACK };
+		}
+		if (others.some((c) => Math.abs(c.radius - e.radius) <= eps)) {
+			return { status: 'incorrect', feedback: SYMMETRY_CIRCLE_CENTER_FEEDBACK(e.sourceCenter) };
+		}
+		return { status: 'incorrect', feedback: SYMMETRY_MISSING_FEEDBACK };
+	}
+
 	const pieces = mergeSegments([...figure, ...useful], eps);
 	if (expected.some((s) => coveringPiece(s, pieces, eps) === null)) {
 		return { status: 'incorrect', feedback: SYMMETRY_MISSING_FEEDBACK };
@@ -400,22 +612,87 @@ export function judgeSymmetry(
 	return { status: 'correct' };
 }
 
-/** La bonne figure : l'image, sans ce que la figure de départ trace déjà */
-export function symmetrySolution(
+/** Une droite image qui manque : le message, null si toutes sont tracées */
+function missingLineFeedback(
+	setting: Setting,
+	droites: readonly Segment[],
+	segmentsOnLines: readonly Segment[],
+	eps: number
+): string | null {
+	const { expectedStraights, sourceStraights, axis } = setting;
+	for (const [i, e] of expectedStraights.entries()) {
+		if (e.kind !== 'line') continue;
+		const carrier = carrierOf(e);
+		if (droites.some((d) => sameLine(carrierOf(d), carrier, eps))) continue;
+		if (segmentsOnLines.some((s) => sameLine(carrierOf(s), carrier, eps))) {
+			return SYMMETRY_LINE_NOT_SEGMENT_FEEDBACK;
+		}
+		// Une parallèle à la droite de départ, ni elle ni l'image : la droite a glissé
+		const from = sourceStraights[i];
+		const slid = droites.some(
+			(d) =>
+				parallel(sub(d.b, d.a), sub(from.b, from.a)) &&
+				!sameLine(carrierOf(d), carrierOf(from), eps)
+		);
+		if (slid) return axis ? SYMMETRY_SLID_FEEDBACK : SYMMETRY_SLID_CENTRAL_FEEDBACK;
+		return SYMMETRY_MISSING_FEEDBACK;
+	}
+	return null;
+}
+
+/** Les cercles images (outil n° 1), sans ceux que la figure de départ trace déjà */
+export function symmetryCircles(
 	check: SymetriqueCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined
-): DrawnLine[] {
+): { center: Position; radius: number }[] {
 	let setting: Setting;
 	try {
 		setting = settingOf(check, points, shapes);
 	} catch {
 		return [];
 	}
-	const { figure, expected } = setting;
-	const eps = tolerance(...ends(figure), ...ends(expected));
+	return setting.expectedCircles
+		.filter(
+			(c) => !setting.sourceCircles.some((s) => sameCircle(c, s, tolerance(c.center, s.center)))
+		)
+		.map(({ center, radius }) => ({ center, radius }));
+}
+
+/** La bonne figure : l'image, sans ce que la figure de départ trace déjà */
+export function symmetrySolution(
+	check: SymetriqueCheck,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes | undefined
+): (DrawnLine | DrawnRay)[] {
+	let setting: Setting;
+	try {
+		setting = settingOf(check, points, shapes);
+	} catch {
+		return [];
+	}
+	const { figure, expected, expectedStraights, sourceStraights } = setting;
+	const eps = tolerance(...ends(figure), ...ends(expected), ...ends(expectedStraights));
 	const figurePieces = mergeSegments(figure, eps);
-	return expected
+	const segments: DrawnLine[] = expected
 		.filter((s) => coveringPiece(s, figurePieces, eps) === null)
 		.map((s) => ({ kind: 'segment', x1: s.a.x, y1: s.a.y, x2: s.b.x, y2: s.b.y }));
+	// Outil n° 1 : droites et demi-droites images, sauf celles déjà tracées
+	const straights = expectedStraights
+		.filter(
+			(s) =>
+				!sourceStraights.some((t) =>
+					s.kind === 'line'
+						? t.kind === 'line' && sameLine(carrierOf(s), carrierOf(t), eps)
+						: t.kind === 'ray' && sameRay(s, t, eps)
+				)
+		)
+		.map((s): DrawnLine | DrawnRay => ({
+			kind: s.kind === 'line' ? 'droite' : 'demidroite',
+			x1: s.a.x,
+			y1: s.a.y,
+			x2: s.b.x,
+			y2: s.b.y
+		}));
+	return [...segments, ...straights];
 }

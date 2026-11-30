@@ -1,19 +1,19 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: phase 0 de l'outil 1 proposée, en attente de David
+status: phase 0 de l'outil 1 validée (2026-11-30) ; 1a codé, en revue
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture du chantier._
+_Mis à jour le 2026-11-30, 1a codé (pas encore de PR)._
 
-- **État** : lot réservé (`pnpm outils lancer`), phase 0 de l'outil 1 proposée (§ 1), rien codé.
-- **Prochaine action** : réponse de David aux questions du § 1, puis tests rouges de 1a.
-- **En attente de David** : questions Q1 à Q5 du § 1.
-- **Pièges en cours** : même module que `figure-rendu` (en cours) : `merge origin/main` avant chaque PR.
+- **État** : phase 0 de l'outil 1 validée (« je te suis » : Q1 à Q5 recommandées) ; 1a codé, tests verts, revue Opus en cours.
+- **Prochaine action** : PR de 1a, merge ; puis 1b (translation, quadrillage), puis 1c (angle non adjacent).
+- **En attente de David** : rien.
+- **Pièges en cours** : même module que `figure-rendu` (en cours) : `merge origin/main` avant chaque PR. Machine chargée (charge ~47) : un test qui dépasse 5 s sur un `import` dynamique se relance seul avant de crier au bug.
 - **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles`.
 
 ---
@@ -96,3 +96,29 @@ construire comme aujourd'hui (rapporteur en A et en B).
 - **Q4** — 1c : on le fait quand même (recommandé : oui, petit, et le message « 75°, c'est l'angle en C » vaut la
   peine), ou on garde « pas d'outil » ?
 - **Q5** — Ordre 1a → 1b → 1c, une PR chacun (recommandé) ?
+
+### Décisions de David (2026-11-30, « je te suis »)
+
+Q1 messages de 1a gardés · Q2 `translation de A vers B` · Q3 translation sur quadrillage seulement (papier
+uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5 ordre 1a → 1b → 1c, une PR chacun.
+
+## 2. 1a — fait (2026-11-30)
+
+- `symmetry.ts` : sans liste de points, droites, demi-droites et cercles VISIBLES (sauf l'axe) transformés ;
+  `FigureShapes.circles` (lu par `figureShapes`). Droites et cercles de l'élève qui ne sont pas une image =
+  construction (papier uni) ; ils donnent le message quand l'image manque. Demi-droite de l'élève qui n'est
+  pas une image : fausse. Messages : « Une droite ne s'arrête pas… », « …pas du bon côté. », « …a le même
+  rayon. », « …son centre doit être le symétrique de O. », « Ta figure a glissé » (droite parallèle).
+- **Écart avec la phase 0** : la palette ne gagne pas seule Droite / Demi-droite / Compas ; l'auteur les écrit
+  dans `outils:` et le bloc le demande sinon (erreur d'auteur qui donne la ligne). Le parseur ne construit pas
+  la figure, il ne sait pas qu'elle a un cercle.
+- `judge.ts` : la demi-droite admise dans un symétrique. `FigureACompleterView.svelte` : sur quadrillage, la
+  Règle et le Compas vont aux nœuds dans un symétrique (sinon l'image exacte ne se trace pas : trouvé par le
+  test d'écran). Correction : droites et demi-droites (`symmetrySolution`), cercles (`solutionCircles`).
+- Mesure : les 7 modèles du dépôt qui utilisent `symetrique` (`scripts/questions/**`) n'ont que l'axe comme
+  droite, aucun cercle : rien ne change pour eux. La prod n'a pas pu être lue (accès refusé à la session) :
+  un modèle écrit à la main dans l'Atelier avec une droite ou un cercle en plus de l'axe exigerait désormais
+  leur image, ou recevrait l'erreur d'auteur « outils: ».
+- Tests : `construction-symetrique-droite-cercle.test.ts` (21, rouges avant le code), écran
+  `figure-a-completer-symetrique-droite-cercle.svelte.test.ts` (2 : geste complet, message et correction).
+  Aide à l'écriture : un exemple (vu à l'écran, `/aide-ecriture/blocs/figure-a-completer`, 0 erreur de console).
