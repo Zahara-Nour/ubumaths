@@ -716,7 +716,7 @@ multiple }` (choix dans l'ordre d'origine, `order[position]` = indice d'origine)
    statique à l'enregistrement : `choiceAnswerCountErrors` (« Variation 1, case 2 (bloc choix) : … »),
    bonne réponse dynamique vérifiée au tirage seulement.
 6. Chaque case reçoit ses réglages fusionnés : **case ▸ `blankDefaults`** pour `precision`,
-   `unit`, `answerKind`, `rulesSuffice`, `acceptDecimal`… ; `requiredForm` : case ▸
+   `unit`, `answerKind`, `rulesSuffice`, `acceptDecimal`, `acceptPercent`… ; `requiredForm` : case ▸
    `blankDefaults` ▸ `requiredForm` de la variation ; `validationRules` : case ▸ variation.
    ⚠️ Exception : une case de tableau de signes à compléter est construite à part, **sans** cet
    héritage (`answerKind: 'intervalles'` aurait jugé `-3` faux). Les cases ``operation et « à
@@ -1876,7 +1876,7 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    nombre seul ainsi mal écrit (`58,`, `,5`) que la chaîne refuse est relu par `validateSingleBlank`
    (`malformedBareNumber`) : valeur relue juste → `bad_form` et message de forme, valeur fausse → le
    refus d'origine (même règle que devant une unité, cf. [grandeurs.md](grandeurs.md)) ; `acceptCombinatorialNotation`,
-   `acceptDecimal`, `angleModulo` → exceptions documentées dans `types.ts` ; sinon **mode exact** :
+   `acceptDecimal`, `acceptPercent`, `angleModulo` → exceptions documentées dans `types.ts` ; sinon **mode exact** :
    `checkFormUnified` passe réponse et attendu dans le même pipeline de retouches cosmétiques
    (`cosmetic-transforms.ts`) puis les compare.
 
