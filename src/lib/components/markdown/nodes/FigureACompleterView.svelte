@@ -483,7 +483,11 @@
 		if (compositeCorrection) {
 			return compositeCorrection.flatMap((step): PointSolution[] => {
 				const { check } = step;
-				if (check.kind === 'point') return solutionPoints([check], step.expected, step.points);
+				if (check.kind === 'point') {
+					return solutionPoints([check], step.expected, step.points, {
+						grid: Boolean(node.header.grid)
+					});
+				}
 				// Outil n° 85 : un nœud qui remplit la condition (`compositeSteps`)
 				const at = check.kind === 'point_sur' ? step.expected.positions.get(check.name) : undefined;
 				return at && check.kind === 'point_sur' ? [{ name: check.name, at }] : [];
@@ -493,7 +497,8 @@
 			return solutionPoints(
 				checks,
 				constructionExpected(node.source),
-				constructionPositions(node.source)
+				constructionPositions(node.source),
+				{ grid: Boolean(node.header.grid) }
 			);
 		} catch {
 			// Figure qui ne se construit pas : l'erreur est celle de la figure
@@ -1928,6 +1933,14 @@
 						<line class="bon-point-codage" {...t} />
 					{/each}
 				{/each}
+				<!-- Rotation sur papier uni (outil n° 71a) : l'arc de l'angle, codé de sa mesure -->
+				{#if solution.angle}
+					{@const a = angleArc(solution.angle, scene, width, height)}
+					<path data-testid="bon-point-angle" class="bon-point-codage" d={a.d} />
+					<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
+						>{a.text}</text
+					>
+				{/if}
 				{#if c}
 					<line class="bon-point-segment" {...c.segment} />
 					{#if c.corner}<path class="bon-point-codage" d={c.corner} />{/if}

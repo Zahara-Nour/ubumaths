@@ -109,6 +109,39 @@ export function rulerMidpointOf(check: ConstructionCheck): [string, string] | nu
 	return match ? [match[1], match[2]] : null;
 }
 
+/** Image d'un point par une rotation : l'antécédent, le centre, l'angle (degrés, + = sens trigonométrique) */
+export interface PointRotation {
+	source: string;
+	center: string;
+	angle: number;
+}
+
+const ROTATION_REGEX =
+	/^rotation\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*(centre|angle)\s*=\s*([^,()]+?)\s*,\s*(centre|angle)\s*=\s*([^,()]+?)\s*\)$/;
+
+/**
+ * Outil n° 71a : `rotation(A, centre=O, angle=50)` (arguments nommés dans un ordre
+ * ou l'autre) ; null pour une autre expression. L'angle peut ne pas être un nombre
+ * (NaN) : l'erreur d'auteur le dit.
+ */
+export function rotationOf(expression: string): PointRotation | null {
+	const match = ROTATION_REGEX.exec(expression.trim());
+	if (!match || match[2] === match[4]) return null;
+	const [center, angle] = match[2] === 'centre' ? [match[3], match[5]] : [match[5], match[3]];
+	if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(center)) return null;
+	return { source: match[1], center, angle: Number(angle) };
+}
+
+/**
+ * Palette des points sur papier uni : celle de `PLAIN_PAPER_TOOLS`, plus le rapporteur
+ * quand un point est l'image par une rotation (outil n° 71a)
+ */
+export function plainPaperPointTools(checks: readonly ConstructionCheck[]): ConstructionTool[] {
+	const tools = [...(PLAIN_PAPER_TOOLS.point ?? [])];
+	const rotation = checks.some((c) => c.kind === 'point' && rotationOf(c.expression) !== null);
+	return rotation ? [...tools, 'rapporteur'] : tools;
+}
+
 /**
  * Perpendiculaire ou parallèle à un trait droit par un point (outil n° 40, chantier
  * `outil-equerre-uni`) : `perpendiculaire(A, d)`, `parallele(A, d)` ; à l'équerre

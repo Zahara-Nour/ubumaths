@@ -1017,9 +1017,10 @@ export function solutionTriangleMeasures(
 export function solutionPoints(
 	checks: readonly ConstructionCheck[],
 	expected: ExpectedPoints | undefined,
-	points: ReadonlyMap<string, Position>
+	points: ReadonlyMap<string, Position>,
+	options: { grid?: boolean } = {}
 ): PointSolution[] {
-	return pointSolution(checks.filter(isPointCheck), expected, points);
+	return pointSolution(checks.filter(isPointCheck), expected, points, options);
 }
 
 /**

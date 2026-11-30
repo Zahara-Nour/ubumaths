@@ -8,17 +8,17 @@ status: outil 1 livré (#3472, #3479, #3488, 2026-11-30) ; reste l'outil 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3488._
+_Mis à jour le 2026-11-30, 71a en cours (PR à ouvrir)._
 
-- **État** : outil n° 1 fini : 1a (#3472), 1b (#3479), 1c + flèche déplacée (#3488, § 4).
-- **Prochaine action** : phase 0 de l'outil 71 (rotation et homothétie sur papier uni, § 0) : la
-  proposer à David et attendre sa validation avant de coder. Nouveau worktree
-  (`git worktree add -b feat/outil-figure-controles-71 ../ubumaths-wt-outil-figure-controles origin/main`).
-- **En attente de David** : rien ; mineurs laissés de la revue de 1c (§ 4) à lui signaler si utile.
+- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : phase 0 validée (§ 5) ; 71a (rotation sur
+  papier uni) codée, testée, vue à l'écran (§ 6), PR à ouvrir.
+- **Prochaine action** : PR de 71a (revue Opus d'abord), puis 71b (homothétie à la règle graduée), puis
+  71c (translation d'un point au compas), une PR chacune.
+- **En attente de David** : rien.
 - **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
   `docs/systeme/ubumark.md` est en conflit à chaque fusion (prendre celle de `main`, remettre ses
   mentions, aucun marqueur). Une PR ouverte en conflit ne lance pas sa CI : fermer / rouvrir.
-- **Worktree / branche** : aucun (à recréer pour l'outil 71).
+- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-71`.
 
 ---
 
@@ -244,3 +244,33 @@ comme le 4e sommet du parallélogramme ABM'M (reports au compas : AM depuis B, A
 - **Q3** — 71b : homothétie à la règle graduée (mesurer OA, multiplier, reporter) (recommandé), ou aussi
   par Thalès (parallèles) ? Thalès = plus tard.
 - **Q4** — Les messages ci-dessus te vont ?
+
+### Décisions de David (2026-11-30, « je te suis »)
+
+Q1 71a → 71b → 71c, une PR chacun · Q2 points seulement · Q3 homothétie à la règle graduée seulement
+(Thalès plus tard) · Q4 messages gardés.
+
+## 6. 71a — rotation sur papier uni (2026-11-30)
+
+- `rotationOf` (`types/construction.ts`, arguments nommés dans un ordre ou l'autre) ; palette déduite
+  `plainPaperPointTools` (+ rapporteur) ; `outils:` admet le rapporteur pour une rotation sur papier uni ;
+  le juge aussi (`judge.ts`, sinon un repère = réponse forgée).
+- `point.ts` : `rotationSupportError` (angle entier, de -180 à 180 sauf 0 ; O et A visibles) ;
+  `rotationFeedback` : mauvais sens (même distance, sur le côté de l'angle opposé), mauvais angle (même
+  distance), mauvaise distance (sur le bon côté), sinon « pas à sa place ». Rien de neuf pour « construit » :
+  le côté tiré du repère et le cercle de centre O par A existaient déjà.
+- Correction (papier uni seulement, `pointSolution(…, { grid })`) : [OA], [OA'] en pointillés, codés
+  égaux, arc de l'angle (`angleArc` de la vue, `bon-point-angle`). Sur quadrillage, le point seul, comme avant.
+- **Écart avec la phase 0** : aucun. Remarque : sans trait [OA] dans la figure, la base du rapporteur doit
+  viser A (posée ailleurs, elle ne s'appuie sur rien → « placé à l'œil »), comme pour un angle.
+- Tests : `construction-point-rotation.test.ts` (20 ; 15 rouges avant le code, les verts : 180° et
+  quadrillage, inchangés), écran `figure-a-completer-point-rotation-uni.svelte.test.ts` (2 : mauvais sens
+  avec la correction, geste juste). Capture vue : [OA], [OA'] codés, arc 50°, message du sens.
+  Aide à l'écriture : un exemple, valeurs et description de `verifier:` et `outils:`.
+- Revue Opus : 3 importants, 1 mineur, tous corrigés (6 tests rouges avant, sauf le 180° déjà vert) :
+  (1) rotation + symétrique ou milieu dans la même figure refusée par le parseur (rapporteur jugé par
+  vérification, palette par figure) → `protractorAllowed` sur toute la figure ; (2) rotation en étape d'une
+  figure composée acceptée mais impossible à réussir (repères retirés par `objectsFor`) → refusée
+  (`compositeCoherenceError`) ; (3) rapporteur hors de la fenêtre ou fenêtre trop allongée non vérifiés →
+  `protractorWindowError` + `protractorFits` (sauf 180°) ; (4, mineur) repère accepté par le juge sans
+  rapporteur dans `outils:` → exigé.
