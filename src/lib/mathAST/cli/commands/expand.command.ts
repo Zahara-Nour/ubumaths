@@ -9,6 +9,7 @@
  */
 
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { expandAnswer, EXPAND_MISSING } from '../../pedagogical-simplify/expand-answer';
 
@@ -29,7 +30,11 @@ export class ExpandCommand extends BaseCommand {
 		// Tapée seule : un refus, jamais « la dernière expression » du terminal
 		if (typed === '') return refusal(EXPAND_MISSING);
 
-		const outcome = expandAnswer(ctx.ast ?? null, typed, ctx.evalState?.mode === 'decimal');
+		const outcome = expandAnswer(
+			ctx.ast ? withSessionValues(ctx.ast, ctx.evalState) : null,
+			typed,
+			ctx.evalState?.mode === 'decimal'
+		);
 		switch (outcome.kind) {
 			case 'developpee':
 				return {

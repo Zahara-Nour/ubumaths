@@ -242,7 +242,9 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'point_sur',
 	'pave',
 	// Outil n° 106 : losange à construire (`LosangeCheck`)
-	'losange'
+	'losange',
+	// Outil n° 1 (§ 1b) : image par une translation (`TranslationCheck`)
+	'translation'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -399,8 +401,28 @@ export interface PaveCheck {
 	line: number;
 }
 
+/**
+ * `translation de A vers B` (outil n° 1, chantier `outil-figure-controles`, phase 0
+ * validée par David le 2026-11-30, § 1b) : l'élève trace au segment, sur quadrillage,
+ * l'image de tout ce qui est tracé (sauf le vecteur) par la translation qui transforme
+ * A en B ; `translation E ; F ; G de A vers B` : seulement les traits entre ces points.
+ */
+export interface TranslationCheck {
+	kind: 'translation';
+	/** A : le point de départ du vecteur */
+	from: string;
+	/** B : son point d'arrivée */
+	to: string;
+	/** Points listés (forme facultative) ; absent : tout le tracé */
+	points?: string[];
+	line: number;
+}
+
+/** Image d'une figure par une transformation (jugée par `symmetry.ts`) */
+export type ImageCheck = SymetriqueCheck | TranslationCheck;
+
 /** Vérifications qui jugent l'ensemble des segments : une seule par figure */
-export type SegmentFigureCheck = PolygonCheck | SymetriqueCheck;
+export type SegmentFigureCheck = PolygonCheck | ImageCheck;
 
 /**
  * `point A' = symetrie(A, axe=d)` : l'élève place un point là où l'expression
@@ -835,7 +857,8 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	demidroite_par: 'demidroite',
 	point_sur: 'point',
 	pave: 'segment',
-	losange: 'segment'
+	losange: 'segment',
+	translation: 'segment'
 };
 
 /** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */

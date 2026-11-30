@@ -16,7 +16,7 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 	summary:
 		'Des barres l’une sous l’autre, découpées en segments, avec accolades : pour représenter un problème (somme, différence, partage) en 6e.',
 	intro:
-		'Une ligne, une barre : son nom, deux-points, puis ses segments séparés par des points-virgules. Chaque segment porte une étiquette (un nombre, un point d’interrogation, une lettre) et, entre parenthèses, sa longueur en unités : c’est vous qui la choisissez, elle ne se calcule jamais sur les nombres (? (4) est quatre fois plus long que ? ou ? (1)). Sans longueur, un segment vaut 1. Toutes les barres ont la même échelle : la plus longue occupe toute la largeur. Une étiquette qui commence par un tiret (-80) est une partie manquante : rectangle en pointillés, sans fond. = texte à la fin d’une ligne met une accolade sous la barre, ou sous les seuls segments écrits entre crochets ; une ligne total : texte met une accolade à droite de toutes les barres. Le schéma est seulement affiché : l’élève répond dans une case ordinaire de l’énoncé. Sur la fiche PDF, il est tracé en noir sur blanc.',
+		'Une ligne, une barre : son nom, deux-points, puis ses segments séparés par des points-virgules. Chaque segment porte une étiquette (un nombre, un point d’interrogation, une lettre) et, entre parenthèses, sa longueur en unités : c’est vous qui la choisissez, elle ne se calcule jamais sur les nombres (? (4) est quatre fois plus long que ? ou ? (1)). Sans longueur, un segment vaut 1. Toutes les barres ont la même échelle : la plus longue occupe toute la largeur. Une étiquette qui commence par un tiret (-80) est une partie manquante : rectangle en pointillés, sans fond. = texte à la fin d’une ligne met une accolade sous la barre, ou sous les seuls segments écrits entre crochets ; une ligne total : texte met une accolade à droite de toutes les barres. Pour que l’élève écrive lui-même un nombre dans le schéma, collez-le derrière le point d’interrogation (?12) : une case vide prend sa place, dans une part, sous une accolade ou au total, et 12 est la réponse attendue ; le point d’interrogation seul reste l’inconnue, écrite telle quelle. Sinon, le schéma est seulement affiché et l’élève répond dans une case ordinaire de l’énoncé. Sur la fiche PDF, il est tracé en noir sur blanc.',
 	settingsKind: 'instructions',
 	settingGroups: [
 		{
@@ -48,6 +48,13 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 					defaultValue: 'toute la barre',
 					description:
 						'Accolade sous les seuls segments entre crochets (parties manquantes comprises), avec le texte dessous : une seule accolade par barre, et les crochets demandent un = texte.'
+				},
+				{
+					key: '?nombre',
+					values: 'un nombre collé au point d’interrogation : ?12, ?2,5, ?1 000',
+					defaultValue: 'affiché',
+					description:
+						'Nombre à écrire par l’élève : une case vide à sa place (dans une part, sous une accolade ou au total), le texte qui suit (?9 €) reste écrit à côté. Une case par nombre, dans l’ordre de lecture : barres de haut en bas, parts de gauche à droite, accolade de la barre, puis total ; au plus 8 par schéma. Dans une question seulement, au premier niveau de l’énoncé (ni dans une liste, ni dans un choix) : la réponse vient du schéma, ne l’écrivez pas dans les réponses de la question.'
 				},
 				{
 					key: 'total : texte',
@@ -89,6 +96,12 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 			source: fence('schema-barres', 'Tom : ?', 'Léa : ? ; [? ; ?] = 48'),
 			explanation:
 				'L’accolade couvre les deux parts que Léa a en plus de Tom : elles valent 48 à elles deux.'
+		},
+		{
+			title: 'L’élève place les nombres',
+			source: fence('schema-barres', 'Tom : ?', 'Léa : ? ; ?12', 'total : ?84 billes'),
+			explanation:
+				'« Léa et Tom ont 84 billes ; Léa en a 12 de plus. » L’élève écrit 12 dans la part en plus de Léa et 84 au total ; les points d’interrogation seuls restent écrits.'
 		},
 		{
 			title: 'Pastèques et ananas',
@@ -140,6 +153,13 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 			source: fence('schema-barres', 'Or : -? (4)'),
 			message: 'parties manquantes',
 			explanation: 'Une barre a au moins un segment plein : sans cela, il n’y a rien à dessiner.'
+		},
+		{
+			title: 'Un point d’interrogation suivi d’un mot',
+			source: fence('schema-barres', 'Léa : ? ; ?douze'),
+			message: 'après « ? », un nombre à trouver',
+			explanation:
+				'Collé au point d’interrogation, un nombre devient une case à remplir (?12) ; pour l’inconnue, laissez le point d’interrogation seul.'
 		},
 		{
 			title: 'Deux totaux',

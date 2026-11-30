@@ -3,6 +3,7 @@ import {
 	assignmentPreviewHref,
 	assignmentPreviewReturn,
 	automathsQuitLink,
+	practiceReturn,
 	notionHref,
 	notionReturn,
 	studentFollowUpHref,
@@ -180,6 +181,25 @@ describe('« Quitter » un test d’automatismes', () => {
 			href: '/dashboard/student/assessments',
 			confirmLeave: undefined
 		});
+	});
+
+	it('entraînement lancé par le travail libre : retour à /automaths, pas au panier', () => {
+		const from = practiceReturn(params('mode=typing&depuis=travail-libre'));
+		expect(from).toEqual({ href: '/automaths', label: 'Choisir un autre thème' });
+		expect(
+			automathsQuitLink({
+				inEvaluation: false,
+				attemptOpen: false,
+				timed: false,
+				practiceHref: from.href
+			}).href
+		).toBe('/automaths');
+	});
+
+	it('sans origine, ou origine inconnue : le panier, « Retour à ma série »', () => {
+		const cart = { href: '/automaths/panier', label: 'Retour à ma série' };
+		expect(practiceReturn(params('mode=typing'))).toEqual(cart);
+		expect(practiceReturn(params('depuis=ailleurs'))).toEqual(cart);
 	});
 
 	it('contrôle sans chrono : confirmation, sans parler du temps', () => {

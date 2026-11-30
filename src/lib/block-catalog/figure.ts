@@ -52,6 +52,13 @@ export const figureEntry: BlockCatalogEntry = {
 					description: 'Quadrillage. oui = un pas de 1. Au plus 200 lignes par axe.'
 				},
 				{
+					key: 'papier',
+					values: 'quadrillé | pointé',
+					defaultValue: 'quadrillé',
+					description:
+						'pointé : un point à chaque nœud de la grille, sans lignes ; il faut grille:. Les touchers et la correction sont ceux du quadrillage.'
+				},
+				{
 					key: 'graduations',
 					values: 'oui | non | un pas | deux pas (x ; y)',
 					defaultValue: 'le pas de la grille, sinon 1',

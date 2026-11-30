@@ -1,28 +1,22 @@
 ---
 title: Chantier outil-figure-rendu — noms lisibles (37), papier pointé (30)
 date: 2026-11-30
-status: 37 livré (#3468, #3475) ; puis 30
+status: clos le 2026-11-30 — 37 (#3468, #3475) et 30 (#3485) livrés ; durable versé dans docs/systeme/ubumark.md, geometrie/ et utilitaires-et-demos.md
 ---
 
 # Chantier `outil-figure-rendu`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3475._
+_Mis à jour le 2026-11-30 : chantier clos (David), journal archivé._
 
-- **État** : 37 livré (#3468 noms, #3475 graduations lisibles sur téléphone, § 37 bis). Rien en cours.
-- **Prochaine action** : outil 30 (papier pointé) : worktree `outil-figure-rendu` depuis `origin/main`, constat dans
-  le code puis phase 0 à faire valider par David avant de coder.
-- **En attente de David** : rien.
-- **Pièges en cours** : la garde `block-css-vars.test.ts` refuse une variable CSS lue hors de son composant
-  (`--figure-zoom` est dans `HOOKS_WITH_FALLBACK`) ; même module que `figure-controles` et `decoupage-anime` :
-  `merge origin/main` avant chaque PR. `RobotCode.svelte.test.ts` a dépassé une fois son délai sur un clic
-  (vert seul).
-- **Worktree / branche** : retirés après #3475 ; à recréer.
+- **État** : clos. 37 (#3468, #3475) et 30 papier pointé carré (#3485) livrés ; la doc durable est dans
+  `docs/systeme/ubumark.md`, `docs/systeme/geometrie/` et `docs/systeme/utilitaires-et-demos.md`.
+- **Suite** : papier pointé triangulaire / hexagonal = outil n° 111 de `docs/wip/outils-manquants.md`.
 
 ## Lot
 
-Outils 37 puis 30 d'[outils-manquants.md](outils-manquants.md) ; une PR par outil.
+Outils 37 puis 30 d'[outils-manquants.md](../../wip/outils-manquants.md) ; une PR par outil.
 
 ## 37. Noms des points lisibles sur téléphone
 
@@ -96,3 +90,54 @@ se chevauchent (même comportement qu'aujourd'hui à 13 px).
   test `withScreenScale` = scène construite à la même échelle. Écarté : « `nameGap` non agrandi » (l'écart nom–point
   ne l'est pas non plus dans `figureToSvg`). Laissés : traits de graduation et flèches à leur taille.
 - `FigureBlockRepere.svelte.test.ts` : la taille des graduations se mesure à l'écran (10 px), plus en unités.
+
+## 30. Papier pointé
+
+### Constat dans le code (2026-11-30)
+
+- `grille:` (`figure-parser.ts`) donne `header.grid` (pas en x et en y). Ce même champ sert à la fois au **dessin** et
+  au **sens** : toucher aimanté au nœud le plus proche, jugement « sur les nœuds » (`questions/construction/*`, `shapes.grid`),
+  refus de la publication de ce qui se fait sur papier uni seulement (angle, mesure…), longueurs « en carreaux ».
+- Le dessin des lignes passe par trois endroits : `figure-svg.ts` (figure fixe à l'écran), `figure-typst.ts` (PDF) et
+  `FigureFrameLayer.svelte` (figure qu'on déplace, figure à compléter), tous à partir de `frame.grid.xs / ys`.
+- Rien n'existe pour un réseau triangulaire ou hexagonal : l'aimantation, le jugement « sur un nœud » et les longueurs en
+  carreaux supposent tous des nœuds en carré.
+- Points du BO : CP-060 (« construire … sur du papier quadrillé ou pointé »), CE2-073 (« compléter, sur une feuille
+  quadrillée ou pointée, une figure … symétrique »), 6-180.
+
+### Phase 0 proposée (2026-11-30)
+
+- **Nominal** : `grille: 1` puis `papier: pointé` → au lieu des lignes, un petit point à chaque nœud ; tout le reste est
+  celui du quadrillage (toucher aimanté au point le plus proche, jugement, messages). Pareil dans la figure fixe, la figure
+  à compléter, la figure de travail et le PDF. `papier: quadrillé` = l'actuel (défaut).
+- **Limite** : avec `axes: oui`, axes et graduations par-dessus les points ; vue trop dézoomée (> 200 points par axe) : les
+  points disparaissent comme les lignes aujourd'hui.
+- **Erreur** : `papier: pointé` sans `grille:` → refus à la publication (« papier pointé sans grille : ajouter grille: 1 ») ;
+  valeur inconnue → la liste des valeurs.
+- **Hors de cette PR** : papier pointé triangulaire et hexagonal (nouvelle aimantation, nouveau jugement des symétries).
+- **Questions** : (1) l'écriture `papier: pointé` ; (2) messages « 5 carreaux au lieu de 4 » gardés sur papier pointé ;
+  (3) triangulaire / hexagonal plus tard.
+
+### Décision (2026-11-30)
+
+David : « go » sur les trois recommandations — `papier: pointé` (accent facultatif, `quadrillé` par défaut) ; messages
+gardés « en carreaux » (compter les points piège l'élève d'une unité) ; triangulaire et hexagonal plus tard, outil à part.
+
+### Code (2026-11-30)
+
+- `FigureHeader.paper` (`FIGURE_PAPERS`), clé `papier:` lue par `figure-parser.ts` ; `papier: pointé` sans `grille:` →
+  « papier pointé sans grille : ajouter « grille: 1 » ».
+- `FigureFrame.grid.dotted` ; `frameToSvg` rend `gridDots` (un point par nœud) au lieu de `gridLines` ;
+  `FigureBlockView` et `FigureFrameLayer` les dessinent (`.figure-grille-point`, `--color-muted-foreground`), rayon
+  × `labelScale` dans `FigureBlockView` (le point garde sa taille sur téléphone). PDF : `circle(…, radius: 0,025 cm,
+fill: luma(150))`.
+- Rien à changer à l'aimantation ni au jugement : ils lisent `header.grid`, inchangé.
+- Catalogue : clé `papier` dans la fiche ```figure, exemple « Terminer un carré sur papier pointé » dans la figure à
+  compléter. Le formulaire des figures enregistrées n'a pas de champ `papier` (il s'écrit dans le texte).
+- Tests : `figure-papier-pointe.test.ts` (11, en-tête / scène / écran / PDF), `figure-a-completer-papier-pointe.svelte.test.ts`
+  (3 : points rendus, carré juste, rectangle faux).
+- Vu : iPhone/Safari (WebKit), exemple du catalogue, 117 points (13 × 9), aucune ligne ; PDF compilé par typst.ts +
+  cetz 0.3.0 (essai hors dépôt, document cassé refusé), points discrets aux nœuds, axes par-dessus.
+- Revue `code-reviewer` (Sonnet) : rien de bloquant ; jusqu'à 40 000 points possibles avec une grille fine (toile et
+  PDF lents, points collés) → borne `FIGURE_LIMITS.gridDots` = 40 points par axe : refus à la publication sur la ligne
+  `papier:`, et la toile dézoomée retire les points au-delà (comme les lignes au-delà de 200). Test PDF durci.

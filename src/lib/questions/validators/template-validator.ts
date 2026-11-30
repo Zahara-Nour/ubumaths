@@ -25,6 +25,7 @@ import { hasTrigCircleToPlace } from '#lib/ubumark/parser/trig-circle-parser.ts'
 import { hasTortueToProgram } from '#lib/ubumark/parser/tortue-parser.ts';
 import { hasCalculToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import { hasSchemaBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
 import { hasRobotToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { hasYohakuARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
@@ -214,6 +215,7 @@ function validateVariation(
 				!hasEchiquierAConstruire(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasMotifAConstruire(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasPythonAEcrire(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasSchemaBarresACompleter(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasRangerToPlace(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasAssocierToPlace(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasTrousToPlace(String(variation.statement ?? shared?.statement ?? '')) &&

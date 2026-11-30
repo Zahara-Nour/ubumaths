@@ -113,7 +113,7 @@ export const PROVINCES: Province[] = [
 		motto: 'Patron, la soustraction !',
 		scenery:
 			'Une station thermale de 1880. Sur la place principale, une grande gidouille de bronze.',
-		tools: [{ label: 'Automaths et sa Course aux nombres', href: '/automaths/catalogue' }]
+		tools: [{ label: 'Automaths et sa Course aux nombres', href: '/automaths' }]
 	},
 	{
 		id: 'bedonstan',
@@ -181,8 +181,8 @@ export const PLACES: Place[] = [
 		title: 'Automaths',
 		tagline: 'Des Corvées à la chaîne, et pas une de trop.',
 		description:
-			'Choisis tes questions, puis lance la série : en classe, en contrôle blanc, en Course aux nombres ou en Flash-cards.',
-		href: '/automaths/catalogue',
+			'Choisis un thème de ton année, puis lance dix questions : en saisie, en Flash-cards ou en contrôle blanc.',
+		href: '/automaths',
 		featured: true
 	},
 	{
@@ -352,7 +352,7 @@ export const HERO_CALLS: TourLink[] = [
 
 /** Les trois portes de la fin */
 export const FINAL_CALLS: TourLink[] = [
-	{ label: 'Essayer sans compte', href: '/automaths/catalogue' },
+	{ label: 'Essayer sans compte', href: '/automaths' },
 	{ label: 'J’ai un code de classe', href: '/auth/register' },
 	{ label: 'Me connecter', href: '/auth/login' }
 ];

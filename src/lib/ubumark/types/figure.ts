@@ -72,6 +72,18 @@ export interface FigureStep {
 	y: number;
 }
 
+/**
+ * `papier:` (outil 30) : mot de l'en-tête → dessin de la grille. Seul le dessin
+ * change : nœuds, aimantation et jugement sont ceux de `grille:`.
+ */
+export const FIGURE_PAPERS = {
+	quadrillé: 'quadrille',
+	quadrille: 'quadrille',
+	pointé: 'pointe',
+	pointe: 'pointe'
+} as const;
+export type FigurePaper = (typeof FIGURE_PAPERS)[keyof typeof FIGURE_PAPERS];
+
 export interface FigureHeader {
 	/** null : fenêtre absente ou invalide (erreur dans `errors`) */
 	window: FigureWindow | null;
@@ -81,6 +93,8 @@ export interface FigureHeader {
 	axes: boolean;
 	/** `grille:` : pas du quadrillage ; null = pas de grille */
 	grid: FigureStep | null;
+	/** `papier:` : dessin de la grille, des lignes (quadrillé) ou un point par nœud (pointé) */
+	paper: FigurePaper;
 	/**
 	 * `graduations:` : pas des graduations ; null = celui de la grille, sinon 1 ;
 	 * false = `graduations: non` (axes sans graduation)
@@ -177,5 +191,10 @@ export const FIGURE_LIMITS = {
 	/** Rapport hauteur / largeur de la fenêtre, dans [1/aspect ; aspect] */
 	aspect: 4,
 	/** Lignes de grille ou graduations par axe (la borne de ```courbe) */
-	gridLines: 200
+	gridLines: 200,
+	/**
+	 * Papier pointé (outil 30) : points par axe. Au-delà, des milliers de points
+	 * ralentissent la toile et le PDF, et ils se touchent (petite : 280 px / 40 = 7 px)
+	 */
+	gridDots: 40
 } as const;

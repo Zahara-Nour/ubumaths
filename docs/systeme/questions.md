@@ -32,6 +32,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/admin/questions/**'
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
+  - 'src/lib/components/free-practice/**'
 ---
 
 # Questions, exercices de fiche, validation des réponses
@@ -219,8 +220,24 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   vaut pour la page entière, la série d'abord. Enfin « Points sans aucun modèle » : points du niveau
   dans ces notions, non archivés, qu'aucun modèle ne tague (`pointsWithoutTemplate`, sur les points
   de `loadReviewOverview`). L'arbre des programmes se replie (préférence du navigateur).
-- Automaths : catalogue (`/automaths/catalogue` depuis le chantier `travail-libre` ; `/automaths`
-  y renvoie, réglages de l'adresse gardés, en attendant la page de travail libre de l'élève) rangé
+- Automaths, **travail libre** (`/automaths`, chantier `travail-libre`, PR 2, décisions de David
+  du 2026-11-30) : la page de l'élève et du visiteur. Roue des branches du niveau (`BranchWheel`),
+  nuage des notions d'une branche (`NotionCloud`, bulle d'autant plus grosse que la notion a de
+  modèles), feuille de lancement (`LaunchSheet` : sous-notion à affiner, forme **Saisie** par
+  défaut, **Flash-cards** ou **Contrôle blanc**) ; placements calculés dans
+  `src/lib/components/free-practice/layout.ts` (étiquettes le long du rayon au-delà de 8 branches).
+  Niveau : celui du profil de l'élève ; sinon (visiteur, prof, élève sans niveau) choisi une fois,
+  gardé dans le navigateur (`localStorage`, clé `chiphre_travail_libre_niveau`) ; « Revoir les
+  années d'avant » (`previousGrades`, arbre des prérequis) sous la roue ; le prof a un lien vers le
+  catalogue. Tirage (`src/lib/questions/free-practice.ts`, `drawFreePracticeItems`) : 10 questions
+  des modèles publiés de la notion, modèles tirés au hasard, répétés seulement s'il en manque,
+  **3 au plus par modèle** (moins de 4 modèles → série plus courte, annoncée), du plus facile au
+  plus difficile (`level`) ; aucune graine de série, tirage neuf à chaque lancement. La série part
+  sur `/automaths/test?…&depuis=travail-libre` : « Quitter » et le retour de fin (« Choisir un
+  autre thème ») ramènent à `/automaths` (`practiceReturn`, `#lib/navigation/return-links.ts`).
+  Un ancien lien du catalogue (`/automaths?niveau=…`, un réglage du catalogue dans l'adresse :
+  `isCatalogueLink`) renvoie à `/automaths/catalogue`, réglages gardés. « Vu en classe » : PR 3.
+- Automaths : catalogue (`/automaths/catalogue` depuis le chantier `travail-libre`) rangé
   dans le navigateur selon l'**arbre des notions**
   (`src/lib/questions/catalogue.ts` : `buildCatalogue`) — branches, notions et sous-notions
   (rubriques) dans l'ordre de l'arbre (`position`, puis nom), puis par niveau et titre. **Navigation**
@@ -506,7 +523,14 @@ une case par point, N, N + 1…, seul N posé (`buildBlanks[…].point`, rang du
 barres, une case par barre à construire, dans l'ordre des données (`point` : rang de la barre),
 précédées d'une case pour l'échelle avec `axe: à choisir` (`barsCaseCount`) ; une boîte à moustaches,
 cinq cases par boîte à construire (minimum, Q1, médiane, Q3, maximum, boîte après boîte ;
-`boxPlotCaseCount`) ;
+`boxPlotCaseCount`) ; un schéma en barres à compléter (```schema-barres à nombres cachés `?12`, outil n° 32,
+`findSchemasBarresACompleter`), une case `math` par nombre caché, dans l'ordre de lecture du schéma (`point` :
+rang du nombre), réponse = le nombre en point décimal sans espace (`?2,5` → `'2.5'`, `?1 000` → `'1000'`),
+`expectedAnswerLatex` à la virgule ; un `??` (forme de l'énoncé masqué) écrit par le prof est refusé ; à l'écran,
+les cases sont posées dans le dessin (`FillBlanksInput`, snippet `schemaCellContent`) ; copie corrigée : UNE ligne
+`build`, `answers` et `expected` par nombre, `SchemaBarres` avec les nombres de l'élève en vert ou rouge et, faux,
+« Le schéma juste : » dessous ; vide : « Tu n'as rien écrit dans le schéma. » ; série imprimée : cadres vides à
+l'énoncé, `solution: oui` au corrigé (`schemasACompleter`) ;
 nombre de cases : `buildCaseCount`. Sa réponse attendue
 est la valeur `N` du bloc (droite : la graduation du point, écrite par `placerAnswer` ; horloge : l'heure
 sur le cadran de 12, `'2 h 25'` pour `placer: 14 h 25`, `'2 h 25 min 40 s'` avec des secondes, écrite par `timeText` ; barres : l'effectif de
@@ -1060,7 +1084,19 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    (la Règle et le Compas de l'écran y vont). Une image invariante (droite perpendiculaire à l'axe, cercle
    centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
    des segments, droite tracée : trait de trop. Correction : droites et demi-droites
-   dans `solutionLines`, cercles dans `solutionCircles`. Vérification `point A' = <expression>`
+   dans `solutionLines`, cercles dans `solutionCircles`. **Translation** (outil n° 1, § 1b, 2026-11-30,
+   `TranslationCheck`) : `translation de A vers B` (ou `translation E ; F ; G de A vers B`), même juge
+   (`judgeSymmetry`, `translationSettingOf`), sur quadrillage, au segment seul (tout autre trait : réponse
+   forgée) ; l'image de tous les segments et côtés de polygones, sauf la flèche de A vers B (un segment
+   [AB] de l'auteur ; la flèche, vecteur ou segment, se repasse sans effet). Messages d'un trait hors de
+   l'image : tout le tracé glissé de B vers A (« …dans le mauvais sens : la translation va de A vers B. »),
+   glissé d'un autre vecteur (« …mais pas de A vers B : compte les carreaux. »), retourné — symétrie axiale
+   d'axe quelconque, demi-tour, ou retourné par un axe vertical, horizontal ou diagonal puis glissé
+   (`isFlipped`) — (« Une translation fait glisser la figure sans la retourner. »), sinon « …ce n'est pas
+   l'image par la translation. » ; puis image incomplète et trait qui dépasse, comme le symétrique.
+   Erreurs de l'auteur : A, B ou un point listé inconnu, rien à transformer, image hors de la fenêtre ou
+   des nœuds, droite, demi-droite ou cercle visible sans liste de points. Correction : `symmetrySolution`.
+   Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
    construction ignorés). L'expression (langage des figures : `symetrie`, `milieu`…) est calculée par le
@@ -2210,7 +2246,7 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
    `domain:` et dans les clés des lignes, signe, marque ou flèche cachés → `?` seul, valeur cachée
    d'une ligne `variation:` → `?, position` ; valeurs qui encadrent une flèche cachée passées en
    `center`, comme la limite d'une double barre du côté d'une flèche cachée (`||, ?, center, +inf, top`),
-   bornes implicites de leur ligne écrites (`-inf: , top`), `maskVariation`) ; grille ` ```yohaku ` : cases à remplir → `[?]`, totaux écrits en `totaux: L1 ; L2 | C1 ; C2` (`maskYohaku`) ; ` ```echiquier ` : `lignes:`, `colonnes:`, `cases:` et les `autres` → `choix lignes:`, `choix colonnes:`, `données:` triés (`maskEchiquier`) ; ` ```motif ` : la dernière étape → `etape: ? 3x5` (taille de sa boîte), son dessin retiré (`maskMotif`) ; ` ```python-a-ecrire ` : jamais masqué (la solution juge dans le navigateur), toujours compté comme fuite par `findUnmaskedAnswers` — le modèle n'entre de toute façon pas dans un contrôle (invariant 9) ; la case
+   bornes implicites de leur ligne écrites (`-inf: , top`), `maskVariation`) ; schéma en barres à compléter : chaque nombre caché `?12` → `??` (`maskSchemaBarresLine`) ; grille ` ```yohaku ` : cases à remplir → `[?]`, totaux écrits en `totaux: L1 ; L2 | C1 ; C2` (`maskYohaku`) ; ` ```echiquier ` : `lignes:`, `colonnes:`, `cases:` et les `autres` → `choix lignes:`, `choix colonnes:`, `données:` triés (`maskEchiquier`) ; ` ```motif ` : la dernière étape → `etape: ? 3x5` (taille de sa boîte), son dessin retiré (`maskMotif`) ; ` ```python-a-ecrire ` : jamais masqué (la solution juge dans le navigateur), toujours compté comme fuite par `findUnmaskedAnswers` — le modèle n'entre de toute façon pas dans un contrôle (invariant 9) ; la case
    garde le genre de son bloc (`cellule` pour une case de tableau) (`construire`, ou `figure`
    pour une figure à compléter, jamais `construction`), pour le même écran qu'hors évaluation
    (chantier [fuite-enonce](../archive/wip/fuite-enonce-progress.md)). Limite : un point invisible
