@@ -96,6 +96,9 @@ export const oppositeAnglesFeedback = (a: string, b: string) =>
 	`Tes deux angles sont tracés de part et d’autre de [${a}${b}] : trace-les du même côté.`;
 export const wrongScaleAngleFeedback = (name: string, measured: number, expected: number) =>
 	`Ton angle ${name} mesure ${degrees(measured)} au lieu de ${degrees(expected)} : tu as lu la mauvaise graduation du rapporteur.`;
+/** Outil n° 1, § 1c : l'angle en C (donné) posé au sommet de l'angle à calculer */
+export const thirdAngleFeedback = (measure: number, third: string, vertex: string) =>
+	`${measure}°, c’est l’angle en ${third} : calcule d’abord l’angle en ${vertex}.`;
 export const wrongAngleTriangleFeedback = (name: string, measured: number, expected: number) =>
 	`Ton angle ${name} mesure ${degrees(measured)} au lieu de ${degrees(expected)}.`;
 export const sideEyeballedFeedback = (p: string, c: string) =>
@@ -194,10 +197,12 @@ function labelOf(check: TriangleCheck): string {
 				? formatLength(l.length, l.unit)
 				: l.source.join('');
 	const side = (l: TriangleLength) => `${l.side.join('')} = ${valueOf(l)}`;
-	const data = [
-		...check.lengths.map(side),
-		...check.angles.map((g) => `${angleName(check, g)} = ${g.measure}`)
-	];
+	// Outil n° 1, § 1c : l'angle calculé se redit comme l'auteur l'a écrit (l'angle en C)
+	const angleText = (g: TriangleAngle) =>
+		g.thirdAngle === undefined
+			? `${angleName(check, g)} = ${g.measure}`
+			: `${a}${c}${b} = ${g.thirdAngle}`;
+	const data = [...check.lengths.map(side), ...check.angles.map(angleText)];
 	return `verifier: triangle ${a}${b}${c} : ${data.join(' ; ')}`;
 }
 
@@ -996,6 +1001,9 @@ function angleFeedbackOf(
 		const measured = angleBetween(v, at(g.base), c);
 		if (Math.abs(measured - g.measure) <= ANGLE_EPSILON) return [];
 		const name = angleName(check, g);
+		if (g.thirdAngle !== undefined && Math.abs(measured - g.thirdAngle) <= ANGLE_EPSILON) {
+			return [thirdAngleFeedback(g.thirdAngle, check.points[2], g.vertex)];
+		}
 		const sameSide = markSide(v) === sideOf(a, b, c);
 		if (sameSide && Math.abs(measured - (180 - g.measure)) <= ANGLE_EPSILON) {
 			return [wrongScaleAngleFeedback(name, measured, g.measure)];
