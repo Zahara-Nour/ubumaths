@@ -11,15 +11,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, relevé fait et questions de structure tranchées (aucune PR)._
+_Mis à jour le 2026-11-30, phase 0 posée (aucune PR)._
 
-- **État** : cadrage (§ 1) et structure (§ 3) tranchés par David ; relevé écrit (§ 2) · **Prochaine action** :
-  phase 0 = une fiche par idée du relevé (point, sous-notion, variations, plages, forme de réponse), page à cocher
-  (artefact `db`) ; puis worktree, migration des renvois et des 4 points ⚙ (§ 3), gros lot · **En attente de
-  David** : rien · **Pièges en cours** : ne jamais écrire le nom de l'autre plateforme ; écritures en prod → David
-  (`!`) ; vérifier en base les règles du tag (ADR 0020) avant la migration ; codes des points ⚙ et rangs
-  d'affichage relevés en prod juste avant (précédent : `20261129104855_idees_2de_probabilites_points_automatismes`)
-  · **Worktree / branche** : aucun.
+- **État** : 24 fiches de phase 0 publiées sur une page à cocher (§ 4) · **Prochaine action** : lire les verdicts
+  (`ArtifactData list verdicts`, les compter, croiser chaque fiche), puis worktree, migration des renvois et des 4
+  points ⚙ (§ 3), gros lot · **En attente de David** : les verdicts de la page
+  <https://claude.ai/artifact/Rwad6b7NVmKHH3iuJeDisL> · **Pièges en cours** : ne jamais écrire le nom de l'autre
+  plateforme ; écritures en prod → David (`!`) ; vérifier en base les règles du tag (ADR 0020) avant la migration,
+  R1 compris ; codes des points ⚙ et rangs d'affichage relevés en prod juste avant (précédent :
+  `20261129104855_idees_2de_probabilites_points_automatismes`) ; réserver les 14 modèles publiés de P1 à P14 dans
+  `idees-ailleurs-repartition.md` avant d'y toucher · **Worktree / branche** : aucun.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -79,3 +80,24 @@ Questions de structure posées à David avant les fiches :
 - **Exposant littéral** : sur 2-270 (décision l2-6 : toutes les règles) pour les calculs directs ((3ⁿ)², 2ⁿ + 2ⁿ) ;
   énigmes (4ⁿ + 4ⁿ = 2¹³, (−1)ⁿ⁺³) hors programme, sans point.
 - **Q3 — un seul gros lot** pour tout le bloc (environ 15 modèles neufs, une dizaine de modèles publiés complétés).
+
+## 4. Phase 0 (2026-11-30)
+
+Page à cocher : <https://claude.ai/artifact/Rwad6b7NVmKHH3iuJeDisL> (base `verdicts`, une entrée par fiche).
+Modèles relus en prod avant les fiches : la rubrique « calcul littéral » de 2de (publiée le 2026-11-29) couvre
+déjà une bonne part des 🟡 du relevé (c1c9cfc3 résistances en parallèle, ec690625 littéral pur, bb3b8e76
+ax² = bx et (ax + b)² − c², ac9579d6 (x − c)² = k, 834c734f k − (ax + b), a5f9a809 n/(m − c/d), 9c51a729,
+a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
+
+- **Points ⚙ et modèles neufs** : N1 brouillon 23751c95 + 4 var. (moins de 1 %, décimal > 1 en fraction,
+  sommes de fractions décimales ; tag 6-106 → ⚙ écritures) · N2 ordre de grandeur (4 var.) · N3 vraisemblance
+  (3 var.) · N4 développer/factoriser de 1re (4 var., niveau 1_SPE) · N5 identités en calcul mental (3-058,
+  niveau 3, 2 var.) · N6 conversions dans une grandeur quotient (4-052, niveau 4, 3 var.).
+- **Rangement** : R1 ca1a1201 → ⚙ vraisemblance, 9f01ca57 → ⚙ ordre de grandeur (tous deux sur 2-254 aujourd'hui).
+- **Variations de publiés** (27 sur 14 modèles) : P1 d8b9e814 (2), P2 9660771f (1), P3 51f08367 (2), P4 aece0612
+  (1), P5 3e4a8f6c (1), P6 46b95c39 (1), P7 777c5d31 exposant littéral (4), P8 0369c9ac (1), P9 36a37542 (4),
+  P10 34e569e7 (2), P11 ec690625 (3), P12 c1c9cfc3 (3), P13 bb3b8e76 (1), P14 0f673c27 (1 : réponse non unique
+  devenue case choix à plusieurs bonnes réponses, aucun outil manquant).
+- **Hors programme, sans point** : H1 énigmes de puissances (3), H2 raisonner sans tout résoudre (2), H3 somme
+  d'inverses (2).
+- Question d'accès : personne ne gagne d'accès.
