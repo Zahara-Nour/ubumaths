@@ -2187,3 +2187,80 @@ registre : il lit toujours la valeur. Le registre ne la lisait que dans `.intég
 - Vérifié sans finding : restriction calculée sur l'expression remplacée (`a := -1`,
   `.dériver ln(a*x)` → `1/x, pour x < 0`), variables indicées, valeur à unité, double remplacement
   de l'Atelier sans effet.
+
+## Q1 — `f(x) = …` au registre — phase 0 (2026-11-30, À VALIDER par David)
+
+Dernière famille de l'étape 3. Worktree `ubumaths-wt-registre-reference`, branche
+`feat/registre-reference-definition`. Lu : `cli/web/web-repl-engine.ts` (`executeInput`),
+`cli/commands/def.command.ts`, `atelier/calcul.ts` (`runInput`).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 60 lignes, supprimée)
+
+**La ligne de définition.** Le registre lit `f(x) = 2x+3` comme un test d'égalité et répond
+`faux` ; il ne définit que par `.def f(x) = …` ou `f(x) := …`. L'Atelier définit.
+
+| Ligne                        | Registre aujourd'hui               | Atelier                           |
+| ---------------------------- | ---------------------------------- | --------------------------------- |
+| `f(x) = 2x+3`, `f(x) = 0,5x` | `faux`                             | f définie                         |
+| `g(t) = t^3`                 | `faux`                             | g définie (rangée en x, lettre t) |
+| `f(x) = 2x+`                 | refus « Expression incomplète… »   | f créée, en erreur                |
+| `f(x) = x^2 sur [0;+∞[`      | refus « [ inattendu ici »          | f définie sur l'intervalle        |
+| `f(x) = x pour x > 2`        | **`f(x) = oprux² > 2`** (charabia) | f définie pour x > 2              |
+| `f(x,y) = x+y`               | `faux` (`.def` l'accepte)          | `faux`                            |
+| `e(x) = 2x`, `x(t) = 2t`     | `faux`                             | refus « e est réservé… »          |
+| `u(n) = 2n+1`                | `faux`                             | u définie, une SUITE              |
+| `a = 2`                      | `faux` (le registre veut `a := 2`) | a définie, une valeur             |
+| `f(2) = 4` (f(x) = x²)       | `vrai` (avec `.def`)               | `vrai`                            |
+| `f(x) = 4` (f déjà définie)  | `faux`                             | f redéfinie                       |
+| `f(x) = f(x)+1`              | `faux`                             | f en erreur                       |
+| `f(x) = g(x)+1` (g inconnue) | `faux` (`.def` l'accepte)          | f en attente de g                 |
+
+**Une fonction définie (par `.def`), citée dans une commande.** f(x) = x² sauf mention.
+
+| Ligne                                  | Registre aujourd'hui                   | Atelier               |
+| -------------------------------------- | -------------------------------------- | --------------------- |
+| `f(2)`, `f'(3)`                        | `4`, `6`                               | `4`, `6`              |
+| `f'(x)`                                | **`f'(x)`** (non calculée)             | `2x`                  |
+| `.dériver f`                           | `f'(x) = 2x`                           | `f'(x) = 2x`          |
+| `.intégrer f`                          | **`f²/2 + C`**                         | `x³/3 + C`            |
+| `.intégrer f(x)`                       | **refus**                              | `x³/3 + C`            |
+| `.intégrer f de 0 à 1`                 | **`1/2`** (faux)                       | `1/3`                 |
+| `.simplifier f(x)+x`                   | **`f(x)+x`**                           | `x²+x`                |
+| `.développer f(x+1)`                   | **« rien à développer »**              | `x²+2x+1`             |
+| `.factoriser f` (f(x) = x²−1)          | **« pas une somme »**                  | `(x−1)(x+1)`          |
+| `.résoudre f(x) = 4`                   | **refus**                              | `S = {−2 ; 2}`        |
+| `.résoudre f = 4`                      | **`S = {4}`** (faux)                   | `S = {−2 ; 2}`        |
+| `.limite f en +∞`                      | `+∞` par hasard (`lim f→+∞ f`)         | `+∞`                  |
+| `.limite f(x) en +∞`                   | `+∞`                                   | `+∞`                  |
+| `.variations f`, `.variations f(x)`    | **étude de la lettre f / non résolue** | étude de x²           |
+| `.domaine f`, `f(x)` (f(x) = ln(x))    | **`D = ℝ`** (faux)                     | `D = ]0 ; +∞[`        |
+| `.taylor f en 0 ordre 2` (eˣ)          | `1+x+x²/2`                             | `1+x+x²/2`            |
+| `.réciproque f` (2x+3)                 | `f⁻¹(x) = (x−3)/2, ℝ → ℝ`              | idem                  |
+| `.dériver g`, g(x) = f(2x)+f(x) (V155) | **`2f'(2x)+f'(x)`**                    | `g'(x) = 10x`         |
+| `.fns`, `.undef f`, réponse de `.def`  | en anglais (« Defined: », « Removed ») | « Tes fonctions : … » |
+
+### Comportements proposés
+
+- **N1** `f(x) = 2x+3` tapée au registre définit f, comme `.def` ; `g(t) = t^3` aussi ; `f(x) = 0,5x`
+  par la porte (`executeTyped`). Redire `f(x) = …` remplace f.
+- **N2** Une fonction définie se cite par son nom (`f`) ou son appel (`f(x)`, `f(x+1)`) dans
+  `.intégrer`, `.simplifier`, `.développer`, `.factoriser`, `.résoudre`, `.limite`, `.variations`,
+  `.domaine`, `.taylor` : le registre répond comme l'Atelier (colonne de droite).
+- **N3** (V155) Une fonction définie à partir d'une autre se déplie : `.dériver g` → `g'(x) = 10x`,
+  que f soit définie avant ou après g.
+- **N4** `f'(x)` tapée seule → `2x`.
+- **L1** `f(2) = 4` reste un test (`vrai`) ; `sin(x) = 2` aussi (`faux`).
+- **L2** Valeurs de la session : `a := 2`, `f(x) = a*x+1`, `.intégrer f` → `x²+x+C`.
+- **E1** `f(x) = 2x+` : refus, rien n'est défini (ni remplacé).
+- **E2** `e(x) = …`, `x(t) = …` : refus « … est réservé », le message de l'Atelier.
+- **E3** `f(x) = f(x)+1` : refus (f se cite elle-même), f garde sa formule.
+- L'Atelier ne change pas : il garde ses objets, ses cartes, ses étapes.
+
+### Questions à David
+
+- **Q-D1** `sur [0;+∞[`, `pour x > 2`, fonctions par morceaux.
+- **Q-D2** Ce que répond le registre à une définition.
+- **Q-D3** `a = 2` (une valeur).
+- **Q-D4** `u(n) = 2n+1` (une suite).
+- **Q-D5** `f(x,y) = x+y`.
+- **Q-D6** Deux PR (la ligne de définition ; les commandes qui lisent f) ou une seule.
