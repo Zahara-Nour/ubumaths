@@ -12,20 +12,18 @@ _Mis à jour le 2026-11-30, PR de `f(x) = …` en cours (pas encore ouverte), ap
   (worktree `ubumaths-wt-registre-reference`), non poussé. 73 tests neufs verts
   (`atelier/__tests__/definition-registre.test.ts`), `check:incremental` 0. Détail : dernière
   section du journal (« Q1 — `f(x) = …` au registre »).
-- **Prochaine action** : (1) lire le résultat de la suite serveur entière (`pnpm test:server src
-tests`, lancée après `merge origin/main` ; la relancer si le résultat est perdu) et de la revue
-  `code-reviewer` Opus (la relancer si perdue : brief = points a à e, régression Atelier d'abord) ;
-  (2) corriger ; (3) `pnpm types:cliquet`, `pnpm docs:check-a-jour --depuis origin/main` (docs
-  `atelier.md` et `mathast/README.md` déjà mises à jour) ; (4) ouvrir la PR, barrer V155 au
-  registre des écarts avec son numéro, `pnpm pr:merger <n>` ; (5) vérif d'écran : rien à voir dans
-  l'Atelier (il ne change pas), le dire.
+- **Prochaine action** : suite serveur et revue faites, remarques corrigées. Reste : (1) `pnpm
+types:cliquet` (verrou de typecheck partagé, attendre) ; (2) ouvrir la PR, `pnpm pr:merger <n>` ;
+  (3) après le merge, barrer V155 au registre des écarts (commit de doc sur `main`, avec le
+  numéro de la PR) ; (4) vérif d'écran : rien à voir dans l'Atelier (il ne change pas), le dire.
 - **Ensuite** (ordre validé par David le 2026-11-30) : famille **« suites »** au registre, avec sa
   phase 0 (récurrence `u(n+1) = …`, indice `u_3`, variations ; sonder d'abord ce que fait
   l'Atelier), **puis** `pnpm math` (étape 4).
 - **En attente de David** : rien. Dits à David, sans réponse, à ne pas traiter sans lui :
   `.réciproque f+1` lit f comme une lettre ; `.réciproque f(x)+1` (f à deux variables) répond
-  « Je ne sais pas calculer… ». À lui dire à la fin de la PR : `f'` seule refusée en anglais,
-  `f'(x) = 2x` répond `faux`, `a = 2` non touché.
+  « Je ne sais pas calculer… ». À lui dire à la fin de la PR : f définie, `f(x) = 0` remplace f
+  (décision pour la calculatrice) ; `f'` seule refusée en anglais ; `f'(x) = 2x` répond `faux` ;
+  `a = 2` non touché ; écart V157.
 - **Tranché — NE PAS reposer** : calculatrice de niveau lycée, donc fonctions nommées ; le
   remplacement de f se fait à l'entrée du registre ; « sur » / « pour » / « si » refusés, à
   descendre plus tard ; `u(n) = …` lue comme une fonction de n dans cette PR ; `f(x,y) = …`
@@ -2294,3 +2292,24 @@ niveau lycée »** → fonctions nommées, l'étape se fait.
   refuse : « f′ est la dérivée de f… ») ; `f(x)=2x=3` définit une fonction booléenne, au registre
   comme dans l'Atelier.
 - **Pas de ligne de corpus** : le corpus n'a pas de session (une ligne seule).
+
+### Revue et vérifications (2026-11-30)
+
+- **`code-reviewer` Opus** : aucune régression dans l'Atelier (29 lignes passées par `runInput`
+  sur `main` et sur la branche, sorties identiques : réciproque, morceaux, dérivées, suites,
+  curseur, fonction en attente), aucune réponse fausse née du dépliage (capture de lettre,
+  redéfinition, cycles par une dérivée). Corrigé d'après elle : `f\left(x\right)=2x+3` (les
+  parenthèses de MathLive) répondait `faux`, elle définit ; commentaire de `NOT_AN_EXPRESSION`
+  remis sur sa constante.
+- **À dire à David (décision pour la calculatrice)** : f définie, `f(x) = 0` REMPLACE f par 0
+  (comme l'Atelier, et comme validé : « la retaper remplace f ») ; un élève qui voulait résoudre
+  f(x) = 0 perd f sans le savoir. Pistes : prévenir à la redéfinition, ou lire `f(x) = nombre`
+  comme une équation quand f existe.
+- **Écart V157 inscrit** (sur `main`) : f(x) = x², `f(-x) = f(x)` répond `faux` (registre et
+  Atelier, antérieur).
+- **Laissés (cas fabriqués)** : `b(x) = x+1` puis `.intégrer x^2 de 0 à b` (réponse fausse, la
+  même que l'Atelier) ; `f(x) = 2x+3 = 5` définit une fonction booléenne ; `f(x) = f(-x)` refusée
+  (« ne peut pas se définir à partir d'elle-même »).
+- **Suite serveur entière** après `merge origin/main` : 74 556 verts, 2 échecs de délai (5 s)
+  dans `scripts/__tests__` (`ci-integration-exclusions`, `ci-lint-fichiers`), machine très chargée
+  (charge 38), sans lien avec la PR. `check:incremental` 0, `docs:check-a-jour` vert.

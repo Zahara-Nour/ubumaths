@@ -71,7 +71,9 @@ describe('la ligne `f(x) = …` définit la fonction au registre (N1)', () => {
 		['f(3)', ['f(x)=2x+1'], '7'],
 		['u(3)', ['u(n) = 2n+1'], '7'],
 		['f(1,2)', ['f(x,y) = x+y'], '3'],
-		['f(2)', ['f(x) = x^2', 'f(x) = x^3'], '8']
+		['f(2)', ['f(x) = x^2', 'f(x) = x^3'], '8'],
+		// Les parenthèses de MathLive
+		['f(3)', ['f\\left(x\\right)=2x+1'], '7']
 	])('%s après %j', (line, setup, attendu) => {
 		expect(registre(line, setup).reponse).toBe(attendu);
 	});

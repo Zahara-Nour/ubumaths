@@ -270,20 +270,21 @@ function decimalFields(digits: ApproximateDigits | null): {
 }
 
 /**
- * Les commandes qui ne lisent pas une expression : des valeurs (`.stats 1 ; 2`, `.linreg`) ou
- * une unité cible (`.convert °` — le `°` y est l'unité, pas un angle à porter), ou un nom de
- * commande (`.help`).
- */
-/**
  * `f(x) = …`, `g(x, y) = …` : un nom d'une lettre (indice possible), des
- * paramètres d'une lettre, un seul « = ».
+ * paramètres d'une lettre, puis « = » (ni `==` ni `=>`). Les parenthèses de
+ * MathLive aussi : `f\left(x\right)=2x+3`.
  */
 const TYPED_DEFINITION =
-	/^([A-Za-z](?:_\d+)?)\s*\(\s*([A-Za-z](?:\s*,\s*[A-Za-z])*)\s*\)\s*=(?![=>])\s*(\S.*)$/s;
+	/^([A-Za-z](?:_\d+)?)\s*(?:\\left)?\(\s*([A-Za-z](?:\s*,\s*[A-Za-z])*)\s*(?:\\right)?\)\s*=(?![=>])\s*(\S.*)$/s;
 
 /** Les commandes qui calculent sur `ctx.ast` : les fonctions de la session y sont dépliées. */
 const EXPANDING_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', 'expand']);
 
+/**
+ * Les commandes qui ne lisent pas une expression : des valeurs (`.stats 1 ; 2`, `.linreg`) ou
+ * une unité cible (`.convert °` — le `°` y est l'unité, pas un angle à porter), ou un nom de
+ * commande (`.help`).
+ */
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 
 /** `y <- …`, `f(x) <- …` : une affectation à la flèche, qui ne lit pas d'hypothèse. */
