@@ -176,7 +176,10 @@
 	</Tabs.Root>
 
 	<p>
-		<a href={resolve('automaths')} class="font-medium text-primary underline underline-offset-4">
+		<a
+			href={resolve('automaths/catalogue')}
+			class="font-medium text-primary underline underline-offset-4"
+		>
 			Composer sa propre série dans Automaths
 		</a>
 	</p>

@@ -12,7 +12,7 @@ import { page } from 'vitest/browser';
 
 // Adresse de la page simulée, et réécriture de l'adresse espionnée
 const pageState = vi.hoisted(() => ({
-	url: new URL('http://localhost:5175/automaths'),
+	url: new URL('http://localhost:5175/automaths/catalogue'),
 	state: {}
 }));
 const replaceState = vi.hoisted(() => vi.fn());
@@ -79,7 +79,7 @@ describe('Catalogue Automaths — filtre par niveau', () => {
 		// Le catalogue reprend la dernière adresse de la visite : chaque test part de zéro
 		sessionStorage.clear();
 		replaceState.mockClear();
-		pageState.url = new URL('http://localhost:5175/automaths');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue');
 		await seedTemplatesCache();
 	});
 
@@ -133,7 +133,7 @@ describe('Catalogue Automaths — filtre par niveau', () => {
 	});
 
 	it('adresse ?niveau=4&inferieurs=1 : le filtre est repris au chargement', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=4&inferieurs=1');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=4&inferieurs=1');
 
 		await render(Page);
 
@@ -143,7 +143,7 @@ describe('Catalogue Automaths — filtre par niveau', () => {
 	});
 
 	it('niveau inconnu dans l’adresse : ignoré, tous les niveaux', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=zzz');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=zzz');
 
 		await render(Page);
 

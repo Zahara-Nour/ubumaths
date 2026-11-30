@@ -13,7 +13,7 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 
 const pageState = vi.hoisted(() => ({
-	url: new URL('http://localhost:5175/automaths'),
+	url: new URL('http://localhost:5175/automaths/catalogue'),
 	state: {}
 }));
 const replaceState = vi.hoisted(() => vi.fn());
@@ -26,7 +26,7 @@ import Page from '../+page.svelte';
 import { branchButton, notionButton, useWideScreen } from './catalogue-helpers.ts';
 import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 // Modèle réel relu (Entiers #139) : son aperçu se calcule, sa carte s'affiche
-import fixture from '../../../../../data/relecture/entiers/139.json';
+import fixture from '../../../../../../data/relecture/entiers/139.json';
 
 const NODES = [
 	{ id: 'b-nombres', kind: 'branch', name: 'Nombres et calculs', parent_id: null, position: 0 },
@@ -90,7 +90,7 @@ function subnotionChip(name: string) {
 beforeEach(async () => {
 	replaceState.mockClear();
 	sessionStorage.clear();
-	pageState.url = new URL('http://localhost:5175/automaths');
+	pageState.url = new URL('http://localhost:5175/automaths/catalogue');
 	await seedTemplatesCache();
 });
 
@@ -171,7 +171,7 @@ describe('Catalogue Automaths — liste des notions (grand écran)', () => {
 	});
 
 	it('les compteurs suivent le niveau ; une notion sans question au niveau est absente', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=CE1');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=CE1');
 
 		await render(Page);
 
@@ -215,7 +215,7 @@ describe('Catalogue Automaths — sous-notions', () => {
 	});
 
 	it('une notion sans sous-notion n’a pas de pastilles', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?notion=n-frac');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?notion=n-frac');
 
 		await render(Page);
 

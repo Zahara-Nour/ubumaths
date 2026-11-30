@@ -14,7 +14,7 @@ import { page } from 'vitest/browser';
 
 // Adresse de la page simulée, et réécriture de l'adresse espionnée
 const pageState = vi.hoisted(() => ({
-	url: new URL('http://localhost:5175/automaths'),
+	url: new URL('http://localhost:5175/automaths/catalogue'),
 	state: {}
 }));
 const replaceState = vi.hoisted(() => vi.fn());
@@ -28,7 +28,7 @@ import { branchButton, notionButton, useWideScreen } from './catalogue-helpers.t
 import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 import { questionCart } from '#lib/stores/questionCart.svelte.ts';
 // Modèle réel relu (Entiers #139) : son aperçu se calcule, sa tuile s'affiche
-import fixture from '../../../../../data/relecture/entiers/139.json';
+import fixture from '../../../../../../data/relecture/entiers/139.json';
 
 const MEMORY_KEY = 'chiphre_automaths_adresse';
 
@@ -94,12 +94,12 @@ describe('Catalogue Automaths — notion dans l’adresse', () => {
 		replaceState.mockClear();
 		sessionStorage.clear();
 		questionCart.clearCart();
-		pageState.url = new URL('http://localhost:5175/automaths');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue');
 		await seedTemplatesCache();
 	});
 
 	it('choisir une notion : elle s’écrit dans l’adresse, niveau gardé', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=6&inferieurs=1');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=6&inferieurs=1');
 		await render(Page);
 
 		await notionButton('Fractions').click();
@@ -107,10 +107,12 @@ describe('Catalogue Automaths — notion dans l’adresse', () => {
 		expect(lastUrl().searchParams.get('notion')).toBe('n-frac');
 		expect(lastUrl().searchParams.get('niveau')).toBe('6');
 		expect(lastUrl().searchParams.get('inferieurs')).toBe('1');
+		// Chantier `travail-libre` : le catalogue vit à `/automaths/catalogue`
+		expect(lastUrl().pathname).toBe('/automaths/catalogue');
 	});
 
 	it('adresse ?notion=n-thales : la branche et la notion sont reprises', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?notion=n-thales');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?notion=n-thales');
 
 		await render(Page);
 
@@ -132,7 +134,7 @@ describe('Catalogue Automaths — notion dans l’adresse', () => {
 	});
 
 	it('notion absente au niveau choisi : première notion, et l’adresse suit', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?notion=n-thales');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?notion=n-thales');
 		await render(Page);
 
 		await chooseInCombobox(/^Niveau :/, '4ème');
@@ -142,7 +144,7 @@ describe('Catalogue Automaths — notion dans l’adresse', () => {
 	});
 
 	it('notion inconnue dans l’adresse : ignorée, première notion', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?notion=zzz');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?notion=zzz');
 
 		await render(Page);
 
@@ -161,7 +163,7 @@ describe('Catalogue Automaths — notion dans l’adresse', () => {
 
 	it('une adresse avec paramètres l’emporte sur celle retenue', async () => {
 		sessionStorage.setItem(MEMORY_KEY, '?notion=n-thales');
-		pageState.url = new URL('http://localhost:5175/automaths?notion=n-frac');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?notion=n-frac');
 
 		await render(Page);
 
@@ -170,7 +172,7 @@ describe('Catalogue Automaths — notion dans l’adresse', () => {
 
 	it('arrivée par un lien avec paramètres : la visite retient cette adresse', async () => {
 		sessionStorage.setItem(MEMORY_KEY, '?notion=n-thales');
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=6&notion=n-frac');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=6&notion=n-frac');
 
 		await render(Page);
 

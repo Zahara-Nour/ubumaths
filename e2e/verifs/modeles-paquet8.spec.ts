@@ -15,7 +15,7 @@ import { expectNoHorizontalOverflow, gotoSettled } from './helpers/pages';
  *
  * Les modèles de la base locale portent les identifiants de la prod : on joue le VRAI modèle
  * publié par le lien de série public (`/automaths/test?…&mode=typing&graine=…`), variation et
- * graine fixées, jamais une copie. Le catalogue se lit par `/automaths?niveau=CM1&vue=notions&…`.
+ * graine fixées, jamais une copie. Le catalogue se lit par `/automaths/catalogue?niveau=CM1&vue=notions&…`.
  * Rien n'est écrit en base (une seule lecture SQL : le dénombrement de modèles de #2698).
  *
  * Captures à l'œil : `.captures/verifs/modeles-paquet8/`.
@@ -232,7 +232,7 @@ test.describe('#2726 #2729 — numération au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_ENTIERS}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_ENTIERS}`
 		);
 		const expected: Record<string, string[]> = {
 			// dénombrement
@@ -262,7 +262,7 @@ test.describe('#2726 #2729 — numération au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_DECIMAUX}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_DECIMAUX}`
 		);
 		// décomposition
 		expect(sections.get('717c9f23-fbde-4444-804c-6fb51394ae9a')).toContain(
@@ -490,7 +490,7 @@ test.describe('#2706 — problèmes au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_PROBLEMES}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_PROBLEMES}`
 		);
 		const expected: Record<string, string[]> = {
 			// parties-tout ×2
@@ -582,7 +582,7 @@ test.describe('#2698 — périmètres au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_PERIMETRES}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_PERIMETRES}`
 		);
 		const all = [...sections.values()].flat();
 		for (const title of [
@@ -599,7 +599,7 @@ test.describe('#2698 — périmètres au CM1', () => {
 	test('#2698 — « Qu’est-ce que le périmètre ? » reste visible au CE2', async ({ page }) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CE2&vue=notions&notion=${NOTION_PERIMETRES}`
+			`/automaths/catalogue?niveau=CE2&vue=notions&notion=${NOTION_PERIMETRES}`
 		);
 		expect([...sections.values()].flat()).toContain("Qu'est-ce que le périmètre ?");
 		await shot(page, '2698-perimetres-ce2');

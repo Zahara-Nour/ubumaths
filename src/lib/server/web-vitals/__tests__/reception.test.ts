@@ -38,7 +38,7 @@ describe('routeIdFromPageFile', () => {
 describe('KNOWN_ROUTES', () => {
 	it('contient les pages du site, sous leur identifiant de route', () => {
 		expect(KNOWN_ROUTES.has('/(public)')).toBe(true); // l'accueil
-		expect(KNOWN_ROUTES.has('/(public)/automaths')).toBe(true);
+		expect(KNOWN_ROUTES.has('/(public)/automaths/catalogue')).toBe(true);
 		expect(KNOWN_ROUTES.size).toBeGreaterThan(300);
 	});
 

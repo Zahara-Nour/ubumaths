@@ -14,7 +14,7 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 
 const pageState = vi.hoisted(() => ({
-	url: new URL('http://localhost:5175/automaths'),
+	url: new URL('http://localhost:5175/automaths/catalogue'),
 	state: {}
 }));
 const replaceState = vi.hoisted(() => vi.fn());
@@ -27,7 +27,7 @@ import Page from '../+page.svelte';
 import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 import { questionCart } from '#lib/stores/questionCart.svelte.ts';
 // Modèle réel relu (Entiers #139) : son aperçu se calcule, sa tuile a son bouton
-import fixture from '../../../../../data/relecture/entiers/139.json';
+import fixture from '../../../../../../data/relecture/entiers/139.json';
 
 const NODES = [
 	{ id: 'b-nombres', kind: 'branch', name: 'Nombres et calculs', parent_id: null, position: 0 },
@@ -90,7 +90,7 @@ beforeEach(async () => {
 	replaceState.mockClear();
 	sessionStorage.clear();
 	questionCart.clearCart();
-	pageState.url = new URL('http://localhost:5175/automaths');
+	pageState.url = new URL('http://localhost:5175/automaths/catalogue');
 	await seedTemplatesCache();
 });
 

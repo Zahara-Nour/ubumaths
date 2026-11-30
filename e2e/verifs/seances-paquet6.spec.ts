@@ -1411,7 +1411,7 @@ test('#2544 — prof et visiteur : aucun Palotin, aucun écusson', async ({ page
 	const visitor = await browser.newContext(test.info().project.use);
 	try {
 		const visitorPage = await visitor.newPage();
-		await openStudentPage(visitorPage, '/automaths');
+		await openStudentPage(visitorPage, '/automaths/catalogue');
 		await visitorPage.waitForTimeout(2500);
 		await expect(badgeOf(visitorPage)).toHaveCount(0);
 		await expect(visitorPage.getByTestId('palotin-presence')).toHaveCount(0);
@@ -1421,7 +1421,7 @@ test('#2544 — prof et visiteur : aucun Palotin, aucun écusson', async ({ page
 	}
 	await login(page, TEACHER.email, TEACHER.password);
 	await page.waitForLoadState('networkidle');
-	for (const path of ['/dashboard/teacher', '/automaths']) {
+	for (const path of ['/dashboard/teacher', '/automaths/catalogue']) {
 		await openStudentPage(page, path);
 		await page.waitForTimeout(2500);
 		await expect(badgeOf(page), path).toHaveCount(0);
