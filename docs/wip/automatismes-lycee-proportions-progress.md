@@ -7,14 +7,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3482._
+_Mis à jour le 2026-11-30, avant la PR du lot._
 
-- **État** : renvoi 2-375 mergé (#3482) et joué en prod, vérifié par MCP (§ 5) ; gros lot écrit et
-  commité dans `../ubumaths-wt-automatismes-lycee-proportions-lot` (`feat/automatismes-lycee-proportions-lot`),
-  revue Opus faite (§ 6) · **Prochaine action** : corrections de la revue (§ 6),
-  rejouer les specs, essai en base locale, PR du lot · **En attente de David** : P3 v1 (garder « fraction ou
-  décimal » ou autoriser le % sur 11f91d46) ; taux de N2/N3 (remettre 20 % et 5 %) ; N1 v3 à trois classes
-  · **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** : voir État.
+- **État** : corrections de la revue faites, 7 fichiers importables, essai en base locale fait (§ 6) ; PR du
+  lot ouverte sur `feat/automatismes-lycee-proportions-lot` · **Prochaine action** : CI verte → merge, puis
+  brouillons en prod (étape 6 de la skill : worktree de rangement, commande à David) · **En attente de
+  David** : P3 v1 (garder « fraction ou décimal » ou autoriser le % sur 11f91d46) ; taux de N2/N3 (remettre
+  20 % et 5 %) ; N1 v3 à trois classes. Sans réponse, rien n'a changé : les fichiers gardent l'écriture des
+  agents · **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-proportions-lot`.
 
 ## 1. Cadrage
 
@@ -78,3 +79,11 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   N1 v1 (Hugo presque jamais gagnant), 39b4823d v5 (branche « le double » morte). `;d` (« 19.5 ») : pas un défaut,
   virgule posée au rendu. Le relecteur rappelle que 20 % est dans les bornes de 4-056.
 - Questions posées à David (2026-11-30) : P3 v1 et %, taux de N2/N3, N1 v3 à trois classes.
+- Corrections de la revue (2026-11-30, après le `/reprendre`) : N1 v3, k et a tirés entre le quart et les trois
+  quarts de n et b ; N1 v1, Hugo de 10 à 45 % (chaque candidat gagne environ une fois sur quatre, simulé) ;
+  39b4823d v5, la branche morte testait `k2==2` alors que le rapport vaut k2/2 : « le double » est k2 = 4 ;
+  11f91d46 v6, condition `p1*p2 != 100*abs(p1-p2)`. 7 fichiers rejoués : importables.
+- Formules des aperçus (40 tirages par fichier) : 2 663 formules, accolades équilibrées, `validateLatex` sans
+  problème hors `\unit` (macro du projet).
+- Essai en base locale : N1, N2, N3 créés en brouillon ; les 4 publiés vus par des copies « (essai) »,
+  retirées ensuite. Aperçus admin des 7 : 0 erreur de console, 0 requête en échec, rendu lu.
