@@ -112,6 +112,13 @@ describe('dessinerBlocs', () => {
 		expect(r.markdown).not.toContain('pat-attendue');
 		expect(r.solutions).toHaveLength(1);
 		expect(r.solutions[0].match(/class="pat-attendue"/g)).toHaveLength(1);
+		// Face marquée en haut de la croix, face opposée en bas
+		expect(r.markdown).toContain(
+			'class="pat-marquee" points="1.55,1.55 3.05,1.55 3.05,0.05 1.55,0.05"'
+		);
+		expect(r.solutions[0]).toContain(
+			'class="pat-attendue" points="1.55,3.05 3.05,3.05 3.05,4.55 1.55,4.55"'
+		);
 	});
 
 	it('patron à compléter : faces données et emplacements ; la solution pose la face qui manque', () => {
@@ -122,6 +129,8 @@ describe('dessinerBlocs', () => {
 		expect(r.solutions).toHaveLength(1);
 		expect(r.solutions[0].match(/class="pat-carre"/g)).toHaveLength(5);
 		expect(r.solutions[0].match(/class="pat-carre pat-pose"/g)).toHaveLength(1);
+		// La case 5 retirée de la croix : rangée 2, colonne 4 du quadrillage
+		expect(r.solutions[0]).toContain('class="pat-carre pat-pose" x="4.05" y="2.05"');
 		expect(r.solutions[0]).not.toContain('pat-emplacement');
 	});
 
@@ -146,7 +155,11 @@ describe('dessinerBlocs', () => {
 		expect(r.solutions).toHaveLength(1);
 		// 5 pas : 6 centres de case
 		const trace = r.solutions[0].match(/class="rb-attendu" points="([^"]*)"/);
-		expect(trace?.[1].split(' ')).toHaveLength(6);
+		const points = trace?.[1].split(' ');
+		expect(points).toHaveLength(6);
+		// (1, 1) en bas à gauche : départ en bas, arrivée colonne 4, ligne 3
+		expect(points?.[0]).toBe('0.5,3.5');
+		expect(points?.[5]).toBe('3.5,1.5');
 	});
 
 	it('robot à exécuter : le code en cartes, sans case verte ; la solution pose le robot à l’arrivée', () => {
