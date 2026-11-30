@@ -8,13 +8,13 @@ status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3472._
+_Mis à jour le 2026-11-30, 1b revu, PR en cours._
 
-- **État** : 1a livré (#3472 : symétrique d'une droite, d'une demi-droite, d'un cercle). Phase 0 de 1b et 1c déjà validée (§ 1, décisions de David).
-- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-figure-controles ../ubumaths-wt-outil-figure-controles origin/main`, retiré par `pr:merger`), puis 1b : `verifier: translation de A vers B` (et `translation E ; F ; G de A vers B`), quadrillage seulement, tests rouges d'abord. Puis 1c, puis la phase 0 de l'outil 71.
+- **État** : 1a livré (#3472). 1b codé, revu (Opus : bloquant et important corrigés, § 3), PR ouverte sur `feat/outil-figure-controles`.
+- **Prochaine action** : suivre la CI de la PR 1b, `pnpm pr:merger <n>`. Puis 1c (triangle avec un angle non adjacent, § 1c), puis la phase 0 de l'outil 71.
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que `figure-rendu` (en cours) : `merge origin/main` avant chaque PR (conflit déjà eu deux fois sur la ligne « Vérifié le… » de `docs/systeme/ubumark.md` : prendre celle de `main`, y remettre sa mention). Le juge de 1b se calque sur `symmetry.ts` (`isImageOf`, `isSlid`) ; une image glissée dans l'autre sens / d'un autre vecteur / retournée a chacune son message (§ 1). Machine chargée : un test qui dépasse 5 s sur un `import` dynamique se relance seul ; la garde SECURITY DEFINER de la CI a coupé Postgres une fois (relance du job = verte).
-- **Worktree / branche** : à recréer, `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles`.
+- **Pièges en cours** : même module que `figure-rendu` : `merge origin/main` avant chaque PR (ligne « Vérifié le… » de `docs/systeme/ubumark.md` : prendre celle de `main`, y remettre ses mentions). Machine chargée : des tests à 5 s sur un `import` dynamique échouent en lot et passent seuls.
+- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles` (retiré par `pr:merger`).
 
 ---
 
@@ -126,3 +126,26 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
   droite par le centre — exigée une seconde fois : réponse juste jugée fausse), 1 important (image intraçable
   aux nœuds acceptée : cercle de rayon 1,5, droite par un seul nœud), 2 mineurs (segment de trop sur la
   droite image toléré ; message qui nommait un centre caché). Tous corrigés, 8 tests rouges avant.
+
+## 3. 1b — fait (2026-11-30)
+
+- Nouvelle vérification `translation de A vers B` / `translation E ; F ; G de A vers B` (`TranslationCheck`,
+  `readTranslation`, `translationError` : seule dans la figure, quadrillage, segment seul). Juge : celui du
+  symétrique (`translationSettingOf` dans `symmetry.ts`) ; la flèche (vecteur, ou segment [AB] de l'auteur)
+  n'est pas transformée et se repasse sans effet. Tout autre trait que le segment : réponse forgée.
+- Messages : `slideOf` (vecteur du glissement) → « mauvais sens » si c'est −AB, sinon « compte les
+  carreaux » ; `isFlipped` → « sans la retourner » ; sinon « …ce n'est pas l'image par la translation. »
+- **Écart avec la phase 0** (trouvé par les tests) : « retournée » couvre aussi retournée **puis glissée**
+  (axe vertical, horizontal ou diagonal du quadrillage), et le demi-tour : c'est le geste réel de l'élève
+  (il retourne, puis pose ailleurs). Une droite, demi-droite ou un cercle visible sans liste de points =
+  erreur d'auteur (la translation ne transforme que segments et polygones ; lister les points sinon).
+- Tests : `construction-translation.test.ts` (24, rouges avant le code), écran
+  `figure-a-completer-translation.svelte.test.ts` (2). Vu à l'écran (capture du navigateur du test) :
+  flèche, tracé faux en orange, correction en pointillés verts, message. Aide à l'écriture : un exemple
+  et une erreur (« Translation sans quadrillage »).
+- Revue Opus : 1 bloquant (un côté de polygone confondu avec la flèche : « triangle ABC par la translation
+  de A vers B », image juste jugée fausse et image sans [BB'] jugée juste) → la flèche n'est retirée que si
+  c'est un segment seul de l'auteur ; 1 important (« Il manque une partie du symétrique. » pour une
+  translation) → « Il manque une partie de l'image. » (`TRANSLATION_MISSING_FEEDBACK`). 3 tests rouges
+  avant. Laissés : image de la flèche tracée en plus → « pas à sa place » (la flèche n'est pas à
+  transformer, phase 0) ; quart de tour → message générique (hors phase 0).

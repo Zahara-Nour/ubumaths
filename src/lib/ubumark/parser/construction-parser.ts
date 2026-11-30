@@ -151,6 +151,7 @@ function hasGrid(lines: readonly string[], headerEnd: number): boolean {
 /** Vérifications à forme propre (pas une liste de points) */
 type NamedKind =
 	| 'symetrique'
+	| 'translation'
 	| 'point'
 	| 'droite'
 	| 'cercle'
@@ -203,6 +204,43 @@ function readSymetrique(rest: string, line: number): ConstructionCheck {
 		throw new LineError('symetrique attend des points différents');
 	}
 	return { kind: 'symetrique', by, points, line };
+}
+
+const TRANSLATION_EXAMPLE = 'translation de A vers B';
+
+/**
+ * `translation de A vers B` ou `translation E ; F ; G de A vers B` (outil n° 1, § 1b
+ * du chantier `outil-figure-controles`)
+ */
+function readTranslation(rest: string, line: number): ConstructionCheck {
+	const match = /^(.*?)\s*\bde\s+(\S+)\s+vers\s+(\S+)\s*$/.exec(rest);
+	if (!match || !POINT_NAME_REGEX.test(match[2]) || !POINT_NAME_REGEX.test(match[3])) {
+		throw new LineError(`translation attend deux points : « ${TRANSLATION_EXAMPLE} »`);
+	}
+	const [, listed, from, to] = match;
+	if (from === to) throw new LineError('translation attend deux points différents (de A vers B)');
+	if (listed.trim() === '') return { kind: 'translation', from, to, line };
+	const points = splitPoints(listed);
+	if (points.length < 2 || !points.every((name) => POINT_NAME_REGEX.test(name))) {
+		throw new LineError(
+			'translation attend deux points au moins avant « de » : « translation E ; F de A vers B »'
+		);
+	}
+	if (new Set(points).size !== points.length) {
+		throw new LineError('translation attend des points différents');
+	}
+	return { kind: 'translation', from, to, points, line };
+}
+
+/** Outil n° 1 (§ 1b) : seule dans la figure, sur quadrillage, au segment seul */
+function translationError(spec: ConstructionSpec, grid: boolean): string | null {
+	if (spec.checks.length > 1) {
+		return 'translation : une image par translation ne se mêle pas à d’autres vérifications';
+	}
+	if (!grid) return 'translation : l’image se trace sur quadrillage (ajouter « grille: 1 »)';
+	const other = spec.tools.find((t) => t !== 'segment');
+	if (other) return `translation : outil ${other} hors de la palette (segment)`;
+	return null;
 }
 
 /** Mesure d'un angle à construire (lots 5 et 7), en degrés entiers */
@@ -1269,6 +1307,7 @@ function readCheck(value: string, line: number): ConstructionCheck {
 	// `symétrique` accentué, comme `vérifier:`
 	const word = rawWord.toLowerCase() === 'symétrique' ? 'symetrique' : rawWord;
 	if (word === 'symetrique') return readSymetrique(rest.join(' '), line);
+	if (word === 'translation') return readTranslation(rest.join(' '), line);
 	if (word === 'codes') return readCodes(rest.join(' '), line);
 	if (word === 'triangle') return readTriangle(rest.join(' '), line);
 	if (word === 'angle') return readAngle(rest.join(' '), line);
@@ -1542,6 +1581,7 @@ function coherenceError(
 	}
 	if (check.kind === 'colorier') return regionError(check, spec, grid);
 	if (check.kind === 'pave') return paveError(spec, grid);
+	if (check.kind === 'translation') return translationError(spec, grid);
 	// Outil n° 97 : une mesure après un triangle a ses propres règles
 	if (isFigureMeasureCheck(check)) {
 		const message = measureAfterTriangleError(check, spec, grid);
