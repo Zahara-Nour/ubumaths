@@ -26,13 +26,18 @@
  * (« une droite ne s'arrête pas », « ta figure a glissé », « même rayon », « son
  * centre »).
  *
+ * Outil n° 1, § 1b (phase 0 validée par David le 2026-11-30) : `translation de A vers
+ * B`, sur quadrillage, au segment ; même juge, la translation à la place de la symétrie.
+ * L'image glissée dans l'autre sens, d'un autre vecteur, ou retournée a chacune son
+ * message ; la flèche (vecteur, ou segment [AB]) n'est pas à transformer.
+ *
  * Pur : positions et traits de la figure donnés par l'appelant (registre
  * `positions.ts`).
  *
  * @module questions/construction/symmetry
  */
 
-import type { ConstructionTool, SymetriqueCheck } from '#lib/ubumark/types/construction.ts';
+import type { ConstructionTool, ImageCheck } from '#lib/ubumark/types/construction.ts';
 import type { FigureStep, FigureWindow } from '#lib/ubumark/types/figure.ts';
 import type { DrawnCircle, DrawnLine, DrawnObject, DrawnRay } from './answer';
 import { isInFrame, lineCrossesFrame, type Trait } from './instruments';
@@ -68,6 +73,15 @@ export const SYMMETRY_CIRCLE_CENTER_FEEDBACK = (center: string | null) =>
 	center
 		? `Ce cercle n’est pas à sa place : son centre doit être le symétrique de ${center}.`
 		: 'Ce cercle n’est pas à sa place : son centre doit être le symétrique du centre du cercle de départ.';
+
+export const TRANSLATION_NOT_IN_PLACE_FEEDBACK =
+	'Ce trait n’est pas à sa place : ce n’est pas l’image par la translation.';
+export const TRANSLATION_REVERSED_FEEDBACK = (from: string, to: string) =>
+	`Tu as fait glisser dans le mauvais sens : la translation va de ${from} vers ${to}.`;
+export const TRANSLATION_OTHER_VECTOR_FEEDBACK = (from: string, to: string) =>
+	`Ta figure a bien glissé, mais pas de ${from} vers ${to} : compte les carreaux.`;
+export const TRANSLATION_FLIPPED_FEEDBACK =
+	'Une translation fait glisser la figure sans la retourner.';
 
 /** Trait de la figure de départ : un segment, ou un côté d'un polygone */
 export interface FigureSegment extends Segment {
@@ -149,8 +163,10 @@ interface Setting {
 	figure: Segment[];
 	expected: Segment[];
 	transform: Transform;
-	/** L'axe (symétrie axiale), null pour un centre */
+	/** L'axe (symétrie axiale), null pour un centre ou une translation */
 	axis: Segment | null;
+	/** Translation (§ 1b) : son vecteur ; null pour une symétrie */
+	vector: Position | null;
 }
 
 function reflectOver(axis: Segment): Transform {
@@ -171,17 +187,25 @@ const ends = (segments: readonly Segment[]) => segments.flatMap((s) => [s.a, s.b
 
 const image = (transform: Transform) => (s: Segment) => ({ a: transform(s.a), b: transform(s.b) });
 
-/** L'axe, le centre et les traits à transformer ; erreur d'auteur sinon */
+/** La ligne de l'auteur, pour les messages d'erreur */
+function checkText(check: ImageCheck): string {
+	return check.kind === 'translation'
+		? `translation de ${check.from} vers ${check.to}`
+		: `symetrique par ${check.by}`;
+}
+
+/** L'axe, le centre ou le vecteur, et les traits à transformer ; erreur d'auteur sinon */
 function settingOf(
-	check: SymetriqueCheck,
+	check: ImageCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined
 ): Setting {
 	if (!shapes) {
 		throw new SymmetryAuthorError(
-			'Case « figure » : traits de la figure non fournis au juge (symetrique)'
+			`Case « figure » : traits de la figure non fournis au juge (${check.kind})`
 		);
 	}
+	if (check.kind === 'translation') return translationSettingOf(check, points, shapes);
 	const line = shapes.lines.get(check.by);
 	const center = line ? null : points.get(check.by);
 	if (!line && !center) {
@@ -222,7 +246,60 @@ function settingOf(
 			sourceCenter: nameAt(c.center, points, shapes.visiblePoints)
 		})),
 		transform,
-		axis: line ?? null
+		axis: line ?? null,
+		vector: null
+	};
+}
+
+/**
+ * Translation (§ 1b) : segments et côtés de polygones seulement ; la flèche de A vers B
+ * (un segment [AB] de l'auteur, ou la flèche d'un vecteur) se repasse sans effet
+ */
+function translationSettingOf(
+	check: Extract<ImageCheck, { kind: 'translation' }>,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes
+): Setting {
+	const text = checkText(check);
+	for (const name of [check.from, check.to, ...(check.points ?? [])]) {
+		if (!points.has(name)) {
+			throw new SymmetryAuthorError(`verifier: le point ${name} n’existe pas dans la figure`);
+		}
+	}
+	const from = points.get(check.from) as Position;
+	const to = points.get(check.to) as Position;
+	const arrow: Segment = { a: from, b: to };
+	const eps = tolerance(from, to);
+	const isArrow = (s: Segment) =>
+		(near(s.a, from, eps) && near(s.b, to, eps)) || (near(s.a, to, eps) && near(s.b, from, eps));
+	const listed = check.points ? new Set(check.points) : null;
+	if (!listed && (straightsOf(shapes, null).length > 0 || (shapes.circles ?? []).length > 0)) {
+		throw new SymmetryAuthorError(
+			`verifier: ${text} : la translation ne transforme que des segments et des polygones (la figure a une droite, une demi-droite ou un cercle ; lister les points : translation E ; F ; G de ${check.from} vers ${check.to})`
+		);
+	}
+	const traced = shapes.segments.filter((s) => !isArrow(s));
+	const source: Segment[] = traced
+		.filter((s) => !listed || s.ends.every((name) => name !== null && listed.has(name)))
+		.map(({ a, b }) => ({ a, b }));
+	if (source.length === 0) {
+		throw new SymmetryAuthorError(
+			`verifier: ${text} : rien à transformer (aucun segment ni polygone hors de la flèche)`
+		);
+	}
+	const vector = sub(to, from);
+	const transform: Transform = (p) => ({ x: p.x + vector.x + 0, y: p.y + vector.y + 0 });
+	return {
+		source,
+		figure: [...traced.map(({ a, b }) => ({ a, b })), arrow],
+		expected: source.map(image(transform)),
+		sourceStraights: [],
+		expectedStraights: [],
+		sourceCircles: [],
+		expectedCircles: [],
+		transform,
+		axis: null,
+		vector
 	};
 }
 
@@ -308,7 +385,7 @@ const isOnGrid = (value: number, step: number, eps: number) =>
  * (rien à tracer : repasser la figure serait juste).
  */
 export function assertSymmetry(
-	check: SymetriqueCheck,
+	check: ImageCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined
 ): void {
@@ -316,28 +393,29 @@ export function assertSymmetry(
 	const { expected, figure, axis, expectedStraights, sourceStraights } = setting;
 	const { expectedCircles, sourceCircles } = setting;
 	const { grid, window, tools } = shapes as FigureShapes;
+	const text = checkText(check);
 	const missing = tools ? missingTools(setting, tools) : [];
 	if (missing.length > 0) {
 		throw new SymmetryAuthorError(
-			`verifier: symetrique par ${check.by} : la figure a une droite, une demi-droite ou un cercle dont l’image se trace avec l’outil ${missing.join(', ')} (outils: ${[...(tools ?? []), ...missing].join(', ')})`
+			`verifier: ${text} : la figure a une droite, une demi-droite ou un cercle dont l’image se trace avec l’outil ${missing.join(', ')} (outils: ${[...(tools ?? []), ...missing].join(', ')})`
 		);
 	}
 	// Papier uni (lot 2b) : construit aux instruments, sur l'axe ou le centre qu'on voit
-	if (!grid) {
+	if (!grid && check.kind === 'symetrique') {
 		const message = plainPaperSupportError(
 			check.by,
 			axis ? (axis as FigureLine) : null,
 			points,
 			shapes as FigureShapes
 		);
-		if (message) throw new SymmetryAuthorError(`verifier: symetrique par ${check.by} : ${message}`);
+		if (message) throw new SymmetryAuthorError(`verifier: ${text} : ${message}`);
 	}
 	// Droite image : elle doit traverser la fenêtre ; demi-droite, cercle : origine et centre
 	// dedans (et sur un nœud du quadrillage, comme les sommets)
 	for (const s of expectedStraights) {
 		if (s.kind === 'line' && window && !lineCrossesFrame(s.a, s.b, window)) {
 			throw new SymmetryAuthorError(
-				`verifier: symetrique par ${check.by} : le symétrique sort de la fenêtre`
+				`verifier: ${text} : ${check.kind === 'translation' ? 'l’image' : 'le symétrique'} sort de la fenêtre`
 			);
 		}
 	}
@@ -356,12 +434,12 @@ export function assertSymmetry(
 				p.y > window.yMax + eps)
 		) {
 			throw new SymmetryAuthorError(
-				`verifier: symetrique par ${check.by} : le symétrique sort de la fenêtre`
+				`verifier: ${text} : ${check.kind === 'translation' ? 'l’image' : 'le symétrique'} sort de la fenêtre`
 			);
 		}
 		if (grid && (!isOnGrid(p.x, grid.x, eps) || !isOnGrid(p.y, grid.y, eps))) {
 			throw new SymmetryAuthorError(
-				`verifier: symetrique par ${check.by} : un sommet du symétrique n’est pas sur un nœud du quadrillage`
+				`verifier: ${text} : un sommet ${check.kind === 'translation' ? 'de l’image' : 'du symétrique'} n’est pas sur un nœud du quadrillage`
 			);
 		}
 	}
@@ -373,7 +451,7 @@ export function assertSymmetry(
 		const traceable = (ok: boolean) => {
 			if (!ok) {
 				throw new SymmetryAuthorError(
-					`verifier: symetrique par ${check.by} : l’image d’une droite, d’une demi-droite ou d’un cercle ne passe pas assez par les nœuds du quadrillage (la règle et le compas y vont)`
+					`verifier: ${text} : l’image d’une droite, d’une demi-droite ou d’un cercle ne passe pas assez par les nœuds du quadrillage (la règle et le compas y vont)`
 				);
 			}
 		};
@@ -417,7 +495,7 @@ export function assertSymmetry(
 		circlesThere
 	) {
 		throw new SymmetryAuthorError(
-			`verifier: symetrique par ${check.by} : la figure est déjà symétrique, il n’y a rien à tracer`
+			`verifier: ${text} : la figure est déjà ${check.kind === 'translation' ? 'son image' : 'symétrique'}, il n’y a rien à tracer`
 		);
 	}
 }
@@ -482,30 +560,36 @@ function samePieces(p: readonly Carrier[], q: readonly Carrier[], eps: number): 
  * et un bout du tracé est forcément l'image d'un bout de la figure — d'où les
  * candidates, construites depuis CE bout (coût borné, quelle que soit la figure).
  */
-function isImageOf(
+function imageBy(
 	drawn: readonly Segment[],
 	source: readonly Segment[],
 	candidates: (target: Position, from: Position) => Transform[],
 	eps: number
-): boolean {
+): Transform | null {
 	const drawnPieces = mergeSegments(drawn, eps);
 	const sourcePieces = mergeSegments(source, eps);
-	if (drawnPieces.length === 0 || drawnPieces.length !== sourcePieces.length) return false;
+	if (drawnPieces.length === 0 || drawnPieces.length !== sourcePieces.length) return null;
 	const base = sourcePieces.map(pieceSegment);
 	const target = pieceSegment(drawnPieces[0]).a;
 	for (const from of ends(base)) {
 		for (const transform of candidates(target, from)) {
 			if (samePieces(drawnPieces, mergeSegments(base.map(image(transform)), eps), eps)) {
-				return true;
+				return transform;
 			}
 		}
 	}
-	return false;
+	return null;
 }
 
-/** Tout ce qui est tracé est la figure de départ glissée (translation non nulle) */
-function isSlid(drawn: readonly Segment[], source: readonly Segment[], eps: number): boolean {
-	return isImageOf(
+const isImageOf = (...args: Parameters<typeof imageBy>) => imageBy(...args) !== null;
+
+/** Le vecteur dont tout ce qui est tracé est la figure de départ glissée ; null sinon */
+function slideOf(
+	drawn: readonly Segment[],
+	source: readonly Segment[],
+	eps: number
+): Position | null {
+	const transform = imageBy(
 		drawn,
 		source,
 		(target, from) => {
@@ -515,6 +599,67 @@ function isSlid(drawn: readonly Segment[], source: readonly Segment[], eps: numb
 		},
 		eps
 	);
+	return transform ? transform({ x: 0, y: 0 }) : null;
+}
+
+/** Tout ce qui est tracé est la figure de départ glissée (translation non nulle) */
+const isSlid = (drawn: readonly Segment[], source: readonly Segment[], eps: number) =>
+	slideOf(drawn, source, eps) !== null;
+
+/** Retournements par un axe vertical, horizontal ou diagonal passant par l'origine */
+const FLIPS: readonly Transform[] = [
+	(m) => ({ x: -m.x + 0, y: m.y }),
+	(m) => ({ x: m.x, y: -m.y + 0 }),
+	(m) => ({ x: m.y, y: m.x }),
+	(m) => ({ x: -m.y + 0, y: -m.x + 0 })
+];
+
+/**
+ * Translation (§ 1b) : tout ce qui est tracé est la figure retournée, par une symétrie
+ * axiale d'axe quelconque, par un demi-tour, ou retournée puis glissée (le geste de
+ * l'élève : il retourne, puis pose ailleurs ; axe vertical, horizontal ou diagonal du
+ * quadrillage)
+ */
+function isFlipped(drawn: readonly Segment[], source: readonly Segment[], eps: number): boolean {
+	return isImageOf(
+		drawn,
+		source,
+		(target, from) => {
+			const glides = FLIPS.map((flip): Transform => {
+				const t = sub(target, flip(from));
+				return (m) => {
+					const q = flip(m);
+					return { x: q.x + t.x + 0, y: q.y + t.y + 0 };
+				};
+			});
+			const u = sub(target, from);
+			if (Math.hypot(u.x, u.y) <= eps) return glides;
+			// L'axe qui envoie `from` sur `target` : la médiatrice
+			const middle = { x: (target.x + from.x) / 2, y: (target.y + from.y) / 2 };
+			const bisector = { a: middle, b: { x: middle.x - u.y, y: middle.y + u.x } };
+			return [reflectOver(bisector), halfTurn(middle), ...glides];
+		},
+		eps
+	);
+}
+
+/** Translation (§ 1b) : le message d'un tracé hors de l'image */
+function translationFeedback(
+	check: Extract<ImageCheck, { kind: 'translation' }>,
+	vector: Position,
+	drawings: readonly (readonly Segment[])[],
+	source: readonly Segment[],
+	eps: number
+): string {
+	for (const drawn of drawings) {
+		const slide = slideOf(drawn, source, eps);
+		if (!slide) continue;
+		return near(slide, { x: -vector.x, y: -vector.y }, eps)
+			? TRANSLATION_REVERSED_FEEDBACK(check.from, check.to)
+			: TRANSLATION_OTHER_VECTOR_FEEDBACK(check.from, check.to);
+	}
+	if (drawings.some((drawn) => isFlipped(drawn, source, eps))) return TRANSLATION_FLIPPED_FEEDBACK;
+	return TRANSLATION_NOT_IN_PLACE_FEEDBACK;
 }
 
 /** Tout ce qui est tracé est la figure retournée par une verticale ou une horizontale */
@@ -558,7 +703,7 @@ const circleOfDrawn = (c: DrawnCircle) => ({
  * autres instruments : construction, ignorés
  */
 export function judgeSymmetry(
-	check: SymetriqueCheck,
+	check: ImageCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined,
 	objects: readonly DrawnObject[]
@@ -615,6 +760,12 @@ export function judgeSymmetry(
 		// Les traits repassés sur la figure de départ ne disent rien de l'erreur
 		const figurePieces = mergeSegments(figure, eps);
 		const own = useful.filter((s) => coveringPiece(s, figurePieces, eps) === null);
+		if (check.kind === 'translation' && setting.vector) {
+			return {
+				status: 'incorrect',
+				feedback: translationFeedback(check, setting.vector, [useful, own], source, eps)
+			};
+		}
 		// Figure glissée sur elle-même (un côté commun) : tout le tracé ; sinon sans les traits repassés
 		if (isSlid(useful, source, eps) || isSlid(own, source, eps)) {
 			return {
@@ -708,7 +859,7 @@ function missingLineFeedback(
 
 /** Les cercles images (outil n° 1), sans ceux que la figure de départ trace déjà */
 export function symmetryCircles(
-	check: SymetriqueCheck,
+	check: ImageCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined
 ): { center: Position; radius: number }[] {
@@ -727,7 +878,7 @@ export function symmetryCircles(
 
 /** La bonne figure : l'image, sans ce que la figure de départ trace déjà */
 export function symmetrySolution(
-	check: SymetriqueCheck,
+	check: ImageCheck,
 	points: ReadonlyMap<string, Position>,
 	shapes: FigureShapes | undefined
 ): (DrawnLine | DrawnRay)[] {
