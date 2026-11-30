@@ -138,6 +138,7 @@ import {
 	isSignTableCell
 } from '#lib/questions/sign-table-case.ts';
 import { isImpossibleAnswer, isImpossibleExpected } from '#lib/questions/impossible-answer.ts';
+import { isRatioEqualityExpected, judgeRatioEquality } from '#lib/questions/ratio-equality.ts';
 
 // ============================================================================
 // CONSTRAINT CHECKING
@@ -926,6 +927,11 @@ function validateBlankValue(
 	// Réponse hostile ou démesurée : fausse, sans être lue (garde Q58)
 	if (isAnswerTooComplex(userAnswer)) return false;
 
+	// Égalité de rapports de longueurs (Thalès) : comparée en noms de segments
+	if (isRatioEqualityBlank(blank, instance)) {
+		return judgeRatioEquality(userAnswer, blank.expectedAnswer).status === 'correct';
+	}
+
 	// Équation (droite, cercle) : jugée sur l'ensemble de points, une écriture à
 	// simplifier ou une forme exigée non respectée garde une valeur juste
 	if (blank.answerKind === 'equation') {
@@ -1021,7 +1027,8 @@ function roundingOnlyFeedback(
 		blank.answerKind === 'resolution' ||
 		blank.answerKind === 'droite-parametrique' ||
 		isCalculusBlank(blank) ||
-		blank.type === 'text'
+		blank.type === 'text' ||
+		isRatioEqualityBlank(blank, instance)
 	) {
 		return undefined;
 	}
@@ -1159,6 +1166,31 @@ function intervalBlankResult(
 		default:
 			return feedback ? { isCorrect: false, feedback } : { isCorrect: false };
 	}
+}
+
+/**
+ * Case « égalité de rapports de longueurs » (outil 68) : case maths ordinaire dont
+ * l'attendue est une égalité de rapports de segments, modèle en mode longueur.
+ */
+function isRatioEqualityBlank(blank: InstanceBlank, instance: QuestionInstance): boolean {
+	return (
+		blank.type !== 'text' &&
+		blank.type !== 'choice' &&
+		blank.answerKind === undefined &&
+		blank.construire === undefined &&
+		isRatioEqualityExpected(blank.expectedAnswer, instance.capitalPairs)
+	);
+}
+
+/** Verdict de `judgeRatioEquality` dans la forme de `validateSingleBlank` */
+function ratioEqualityBlankResult(
+	answer: string,
+	blank: InstanceBlank
+): ReturnType<typeof validateSingleBlank> {
+	const { status, feedback } = judgeRatioEquality(answer, blank.expectedAnswer);
+	if (status === 'correct') return { isCorrect: true, status: 'correct' };
+	if (status === 'empty') return { isCorrect: false, status: 'empty' };
+	return feedback ? { isCorrect: false, feedback } : { isCorrect: false };
 }
 
 /**
@@ -1779,6 +1811,11 @@ function judgeSingleBlank(
 	// answer-complexity.ts). Le LaTeX sert aussi à juger la forme : il est mesuré.
 	if (isBlankAnswerTooComplex(userAnswer, userAnswerLatex)) {
 		return { isCorrect: false, feedback: ANSWER_TOO_COMPLEX_FEEDBACK };
+	}
+
+	// Égalité de rapports de longueurs (Thalès) : chaîne à part, cf. questions/ratio-equality.ts
+	if (isRatioEqualityBlank(blank, instance)) {
+		return ratioEqualityBlankResult(userAnswerLatex || userAnswer, blank);
 	}
 
 	// Équation de droite ou de cercle : chaîne à part, cf. equations/equation-answer.ts
@@ -2581,6 +2618,12 @@ function matchedAnswerForm(
 	if (isCalculusBlank(blank)) {
 		const result = calculusBlankResult(blankLatex || userAnswer, blank, instance);
 		return { status: result.status ?? 'incorrect', violations: result.constraintViolations ?? [] };
+	}
+
+	// Égalité de rapports appariée : sa forme est son verdict, jamais l'écriture de l'attendue
+	if (isRatioEqualityBlank(blank, instance)) {
+		const result = ratioEqualityBlankResult(blankLatex || userAnswer, blank);
+		return { status: result.status ?? 'incorrect', violations: [] };
 	}
 
 	// Grandeur appariée (valeur déjà juste) : même jugement qu'en mode positionnel
