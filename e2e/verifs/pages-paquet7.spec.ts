@@ -613,7 +613,7 @@ test.describe('#2577 — listes déroulantes', () => {
 	test('#2577 — catalogue Automaths : le filtre de niveau s’ouvre, choisit, se referme, et son nom ARIA annonce le niveau', async ({
 		page
 	}) => {
-		await gotoSettled(page, '/automaths');
+		await gotoSettled(page, '/automaths/catalogue');
 		const liste = page.getByRole('combobox', { name: /^Niveau :/ });
 		const choix = await choisirAutreOption(page, liste);
 		// Le nom ARIA du déclencheur est « Niveau : <niveau choisi> »

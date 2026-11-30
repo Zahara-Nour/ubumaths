@@ -37,7 +37,10 @@ const HOOKS_WITH_FALLBACK = [
 	'--expected-unoptimal',
 	// Plafond de largeur d'un assemblage de cubes dans un choix, posé par `ChoiceList` et
 	// `MultipleChoiceInput` ; `Cubes.svelte` le lit avec un repli `100%`
-	'--espace-taille'
+	'--espace-taille',
+	// Agrandissement des noms d'une figure réduite (outil n° 37), posé par `FigureBlockView` ;
+	// `FigureACompleterView` et `FigureCodesView` le lisent avec un repli `1`
+	'--figure-zoom'
 ];
 
 const COMPONENTS = [

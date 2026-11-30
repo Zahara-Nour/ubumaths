@@ -406,9 +406,18 @@
 	let workDone = $derived(node.construction?.work === true && answer !== undefined && !interactive);
 	/** Droite à construire (lot 3) : sur quadrillage, tous ses outils vont aux nœuds */
 	let lineCheck = $derived(checks.some((c) => c.kind === 'droite'));
+	/** Outil n° 1 : la droite et le cercle images d'un symétrique se tracent aux nœuds */
+	let symmetryImage = $derived(
+		(tool === 'droite' || tool === 'compas') && checks.some((c) => c.kind === 'symetrique')
+	);
 	/** Quadrillage + segment ou point (ou droite à construire) : touchers sur les nœuds (sinon aimantation sur les points) */
 	let grid = $derived(
-		tool === 'segment' || tool === 'point' || tool === 'demidroite' || lineCheck || arcCheck
+		tool === 'segment' ||
+			tool === 'point' ||
+			tool === 'demidroite' ||
+			lineCheck ||
+			arcCheck ||
+			symmetryImage
 			? node.header.grid
 			: // Outil n° 85 : figure composée sur quadrillage, la droite (AB) aussi aux nœuds
 				isCompositeFigure(checks)
@@ -2374,7 +2383,8 @@
 
 	.bon-point text {
 		fill: var(--color-success);
-		font-size: 15px;
+		/* `--figure-zoom` : posé par FigureBlockView, la figure réduite (outil n° 37) */
+		font-size: calc(15px * var(--figure-zoom, 1));
 		font-style: italic;
 	}
 

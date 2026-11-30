@@ -134,7 +134,7 @@ test.describe('#2536 #2538 — choix `<`, `=`, `>`', () => {
 	test('#2536 #2538 — catalogue : « Comparer deux nombres entiers » (CP, CE1, CE2, CM1) : A < , B = , C > en symboles, calés contre leur lettre, jamais `$$<$$` ; le verso aussi', async ({
 		page
 	}) => {
-		await gotoSettled(page, '/automaths');
+		await gotoSettled(page, '/automaths/catalogue');
 		await page
 			.getByRole('searchbox')
 			.or(page.getByPlaceholder(/echerch/))

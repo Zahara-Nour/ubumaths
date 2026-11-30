@@ -16,7 +16,7 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 	summary:
 		'Des barres l’une sous l’autre, découpées en segments, avec accolades : pour représenter un problème (somme, différence, partage) en 6e.',
 	intro:
-		'Une ligne, une barre : son nom, deux-points, puis ses segments séparés par des points-virgules. Chaque segment porte une étiquette (un nombre, un point d’interrogation, une lettre) et, entre parenthèses, sa longueur en unités : c’est vous qui la choisissez, elle ne se calcule jamais sur les nombres (? (4) est quatre fois plus long que ? ou ? (1)). Sans longueur, un segment vaut 1. Toutes les barres ont la même échelle : la plus longue occupe toute la largeur. Une étiquette qui commence par un tiret (-80) est une partie manquante : rectangle en pointillés, sans fond. = texte à la fin d’une ligne met une accolade sous la barre ; une ligne total : texte met une accolade à droite de toutes les barres. Le schéma est seulement affiché : l’élève répond dans une case ordinaire de l’énoncé. Sur la fiche PDF, il est tracé en noir sur blanc.',
+		'Une ligne, une barre : son nom, deux-points, puis ses segments séparés par des points-virgules. Chaque segment porte une étiquette (un nombre, un point d’interrogation, une lettre) et, entre parenthèses, sa longueur en unités : c’est vous qui la choisissez, elle ne se calcule jamais sur les nombres (? (4) est quatre fois plus long que ? ou ? (1)). Sans longueur, un segment vaut 1. Toutes les barres ont la même échelle : la plus longue occupe toute la largeur. Une étiquette qui commence par un tiret (-80) est une partie manquante : rectangle en pointillés, sans fond. = texte à la fin d’une ligne met une accolade sous la barre, ou sous les seuls segments écrits entre crochets ; une ligne total : texte met une accolade à droite de toutes les barres. Le schéma est seulement affiché : l’élève répond dans une case ordinaire de l’énoncé. Sur la fiche PDF, il est tracé en noir sur blanc.',
 	settingsKind: 'instructions',
 	settingGroups: [
 		{
@@ -41,6 +41,13 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 					defaultValue: 'pas d’accolade',
 					description:
 						'Accolade sous la barre, du début à la fin de son dernier segment plein, avec le texte dessous.'
+				},
+				{
+					key: '… [étiquette ; étiquette] = texte',
+					values: 'une paire de crochets autour de segments entiers',
+					defaultValue: 'toute la barre',
+					description:
+						'Accolade sous les seuls segments entre crochets (parties manquantes comprises), avec le texte dessous : une seule accolade par barre, et les crochets demandent un = texte.'
 				},
 				{
 					key: 'total : texte',
@@ -76,6 +83,12 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 			source: fence('schema-barres', 'Bleues : ?', 'Rouges : ? ; ? ; ? ; ?', 'total : 179'),
 			explanation:
 				'Les rouges sont quatre fois plus nombreuses que les bleues : quatre segments de même longueur contre un.'
+		},
+		{
+			title: 'Trois fois plus, soit 48 de plus',
+			source: fence('schema-barres', 'Tom : ?', 'Léa : ? ; [? ; ?] = 48'),
+			explanation:
+				'L’accolade couvre les deux parts que Léa a en plus de Tom : elles valent 48 à elles deux.'
 		},
 		{
 			title: 'Pastèques et ananas',
@@ -115,6 +128,12 @@ export const schemaBarresEntry: BlockCatalogEntry = {
 			source: fence('schema-barres', 'Or : ? (4) ='),
 			message: '« = » sans texte',
 			explanation: 'Après le signe =, écrivez ce que dit l’accolade : = 9 €.'
+		},
+		{
+			title: 'Des crochets sans accolade',
+			source: fence('schema-barres', 'Léa : ? ; [? ; ?]'),
+			message: 'crochets sans accolade',
+			explanation: 'Les crochets disent sous quels segments va l’accolade : écrivez ensuite = 48.'
 		},
 		{
 			title: 'Rien que des parties manquantes',

@@ -270,7 +270,7 @@ export const TEACHER_VIEW: AudienceView = {
 		}
 	],
 	calls: [
-		{ label: 'Essayer Automaths', href: '/automaths' },
+		{ label: 'Essayer Automaths', href: '/automaths/catalogue' },
 		{ label: 'Ouvrir l’Atelier', href: '/atelier' },
 		{ label: 'Voir les démonstrations', href: '/demo' }
 	]

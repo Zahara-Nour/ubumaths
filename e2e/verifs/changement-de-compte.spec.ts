@@ -150,7 +150,7 @@ test('#1303 — deux onglets : un autre compte dans l’un recharge l’autre', 
 
 test('#1308 — rapport de bug : aucune page de A, aucune adresse avec ? ou #', async ({ page }) => {
 	await login(page, STUDENT_A, PASSWORD);
-	for (const address of ['/python?verifs=a', '/pere-ubu#verifs-a', '/automaths']) {
+	for (const address of ['/python?verifs=a', '/pere-ubu#verifs-a', '/automaths/catalogue']) {
 		await open(page, address);
 		await page.locator('body').click({ position: { x: 5, y: 5 } });
 	}

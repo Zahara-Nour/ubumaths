@@ -262,7 +262,7 @@
 		const query = searchQuery.trim();
 		if (query) params.set(SEARCH_PARAM, query);
 		const search = params.size > 0 ? `?${params.toString()}` : '';
-		replaceState(`${resolve('automaths')}${search}`, page.state);
+		replaceState(`${resolve('automaths/catalogue')}${search}`, page.state);
 		rememberSearch(search);
 	}
 
@@ -342,7 +342,7 @@
 		// Dernière adresse de la visite reprise : l'adresse affichée la montre.
 		// Arrivée par un lien avec paramètres : c'est elle que la visite retient.
 		if (!page.url.search && initialParams.size > 0) {
-			replaceState(`${resolve('automaths')}?${initialParams.toString()}`, page.state);
+			replaceState(`${resolve('automaths/catalogue')}?${initialParams.toString()}`, page.state);
 		} else if (page.url.search) {
 			rememberSearch(page.url.search);
 		}
