@@ -42,10 +42,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : à créer pour la petite PR. L'ancien,
-  `ubumaths-wt-registre-reference-deriver-f` (`feat/registre-deriver-fonction-nommee`, #3456
-  mergée), est gardé par `pr:merger` : il porte 1 commit local de journal (7e08852dd2), repris
-  dans ce bloc ; son retrait demande l'accord de David (suppression de branche non fusionnée).
+- **Worktree / branche** : aucun, à créer pour la petite PR (celui de #3456 est retiré).
 
 ---
 
