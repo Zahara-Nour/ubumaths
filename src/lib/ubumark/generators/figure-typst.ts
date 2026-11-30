@@ -47,7 +47,9 @@ const FRAME_CM = {
 	arrowBase: 0.12,
 	arrowHalfWidth: 0.07,
 	tickHalf: 0.06,
-	labelGap: 0.1
+	labelGap: 0.1,
+	/** Papier pointé (outil 30) */
+	gridDotRadius: 0.025
 } as const;
 
 function num(n: number): string {
@@ -59,7 +61,17 @@ function num(n: number): string {
 function frameToTypst(frame: FigureFrame, w: FigureWindow, cm: number): string[] {
 	const p = (x: number, y: number) => `(${num(x)}, ${num(y)})`;
 	const out: string[] = [];
-	if (frame.grid) {
+	if (frame.grid?.dotted) {
+		// Papier pointé (outil 30) : un point par nœud, 0,5 mm de diamètre
+		out.push('  // grille pointée');
+		for (const x of frame.grid.xs) {
+			for (const y of frame.grid.ys) {
+				out.push(
+					`  circle(${p(x, y)}, radius: ${num(FRAME_CM.gridDotRadius * cm)}, fill: luma(150), stroke: none)`
+				);
+			}
+		}
+	} else if (frame.grid) {
 		out.push('  // grille');
 		for (const x of frame.grid.xs) {
 			out.push(`  line(${p(x, w.yMin)}, ${p(x, w.yMax)}, stroke: 0.3pt + luma(205))`);

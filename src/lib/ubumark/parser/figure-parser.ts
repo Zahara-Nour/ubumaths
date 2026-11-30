@@ -49,7 +49,7 @@ import type {
 	FigureSize,
 	FigureWindow
 } from '../types/figure';
-import { FIGURE_LIMITS, FIGURE_RENDER_MODES, FIGURE_SIZES } from '../types/figure';
+import { FIGURE_LIMITS, FIGURE_PAPERS, FIGURE_RENDER_MODES, FIGURE_SIZES } from '../types/figure';
 import type { FigureInteractiveSettings, FigureRenderWord } from '../types/figure';
 import { normalizeCourbeExpression } from './courbe-parser';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
@@ -77,14 +77,15 @@ const KNOWN_KEYS = [
 	'description',
 	'axes',
 	'grille',
-	'graduations'
+	'graduations',
+	'papier'
 ] as const;
 
 /** Réglages interactifs : la figure s'affiche dans la toile */
 const INTERACTIVE_KEYS = ['deplacable', 'déplaçable', 'rendu'] as const;
 
 /** Clés citées dans les messages (sans la variante accentuée) */
-const CONSTRUCTION_KEYS_HINT = 'fenetre, taille, description, axes, grille, graduations';
+const CONSTRUCTION_KEYS_HINT = 'fenetre, taille, description, axes, grille, papier, graduations';
 const KEYS_HINT = `${CONSTRUCTION_KEYS_HINT}, deplacable, rendu`;
 
 /** Nom de la figure dans les refus de `deplacable:` / `rendu:` */
@@ -288,10 +289,11 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 		description: null,
 		axes: false,
 		grid: null,
+		paper: 'quadrille',
 		ticks: null
 	};
 	/** Ligne de chaque clé du repère, pour les erreurs qui dépendent de la fenêtre */
-	const keyLines: { grille?: number; graduations?: number } = {};
+	const keyLines: { grille?: number; graduations?: number; papier?: number } = {};
 
 	const separator = findFigureSeparator(lines);
 	const headerLines = separator === -1 ? lines : lines.slice(0, separator);
@@ -354,6 +356,13 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 				keyLines.grille = line;
 				const on = yesNo(value);
 				header.grid = on === null ? parseStep(value, 'grille') : on ? { x: 1, y: 1 } : null;
+			} else if (key === 'papier') {
+				keyLines.papier = line;
+				const word = value.toLowerCase();
+				if (!Object.hasOwn(FIGURE_PAPERS, word)) {
+					throw new LineError(`papier « ${value} » inconnu : écrire quadrillé ou pointé`);
+				}
+				header.paper = FIGURE_PAPERS[word as keyof typeof FIGURE_PAPERS];
 			} else if (key === 'graduations') {
 				keyLines.graduations = line;
 				// `oui` : le pas par défaut (celui de la grille, sinon 1)
@@ -371,6 +380,9 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 	// Repère : cohérence entre clés, et nombre de lignes une fois la fenêtre connue
 	const located = (line: number, message: string) =>
 		errors.push({ message: `Ligne ${line} : ${message}`, line });
+	if (keyLines.papier !== undefined && header.paper === 'pointe' && header.grid === null) {
+		located(keyLines.papier, 'papier pointé sans grille : ajouter « grille: 1 »');
+	}
 	if (keyLines.graduations !== undefined && header.ticks && !header.axes) {
 		located(keyLines.graduations, 'graduations sans axes : ajouter « axes: oui »');
 	}

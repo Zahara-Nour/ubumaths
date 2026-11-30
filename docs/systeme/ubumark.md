@@ -893,7 +893,10 @@ A = point(1, 1)
 ````
 
 Clés de l'en-tête : `fenetre:` (obligatoire), `taille:`, `description:`, `axes:`, `grille:`,
-`graduations:`, et deux réglages qui font passer la figure **dans la toile** (chantier
+`papier: quadrillé|pointé` (outil 30, 2026-11-30 : `pointé` dessine un point à chaque nœud au lieu des lignes, à
+l'écran — `FigureFrameSvg.gridDots`, rayon gardé sur téléphone — comme au PDF ; exige `grille:` ; nœuds, aimantation,
+jugement et messages « en carreaux » sont ceux du quadrillage, figure à compléter comprise ; pas de papier
+triangulaire — `figure-papier-pointe.test.ts`), `graduations:`, et deux réglages qui font passer la figure **dans la toile** (chantier
 `figure-et-choix`, lot 6, 2026-10-29) : `deplacable: oui|non` (accent admis) et
 `rendu: normal|croquis|mixte`. Le nœud ne porte `interactive: { draggable, renderMode }` que si l'une
 des deux clés est écrite (figure stockée : toujours, option `interactive`, fenêtre facultative) —
