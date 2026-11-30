@@ -8,12 +8,16 @@ status: phase 0 des outils 73 et 74 validée par David le 2026-11-30 (« je te s
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture._
+_Mis à jour le 2026-11-30, outil 73 commité sur la branche (f32ce88c13), PR pas encore ouverte._
 
-- **État** : phase 0 des outils 73 et 74 validée (« je te suis » : chaque recommandation retenue) ; outil 73 en cours.
-- **Prochaine action** : tests rouges du 73, puis code.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
+- **État** : outil 73 codé, tests verts (21 neufs, 930 espace), `check:incremental`, `types:cliquet`,
+  `lint:fast`, garde de doc verts ; rendu vu à l'écran (§ 3). Rien de poussé depuis la phase 0.
+- **Prochaine action** : revue `code-reviewer` (opus) du commit f32ce88c13 — lancée avant le `/clear`, son
+  rapport est perdu avec lui : la relancer, corriger, puis push + PR + `pnpm pr:merger`. Ensuite l'outil 74.
+- **En attente de David** : rien (phase 0 des 73 et 74 validée).
+- **Pièges en cours** : serveur de dev du worktree sur le port 5176 (l'arrêter s'il tourne encore) ; script
+  de capture `.captures-repere.tmp.ts` non suivi à la racine du worktree (à moi, à ne pas commiter : le
+  déplacer dans le scratchpad ou le supprimer avant la PR).
 - **Worktree / branche** : `../ubumaths-wt-outil-solide-repere`, `feat/outil-solide-repere`.
 
 Sources : `outils-manquants.md` lignes 73 et 74 ; journal archivé
@@ -118,3 +122,27 @@ tourner: oui
   ouvrir dans la même PR ; (2) les laisser. Recommandation : (1), c'est le même refus de deux lignes.
 - **(b) Ordre.** (1) 73 puis 74 (ordre du lot), le 74 couvrant aussi `forme: repere` ; (2) 74 d'abord, plus
   petit. Recommandation : (1).
+
+## 3. Outil 73 — ce qui est fait (2026-11-30)
+
+- **Écriture** `forme: repere 4 4 4` (forme `repere` de `SOLIDE_FORMS`, `readRepereAxes`) : trois entiers de 1 à
+  `SOLIDE_REPERE_MAX` (10). O, I, J, K sont les quatre « sommets » de la forme (`SOLIDE_REPERE_NAMES`, nommés
+  d'office) ; les points à coordonnées se lisent dans (O ; I, J, K) sans `repere:`.
+- **Boîte du repère** : `solideHull` (`espace-solides.ts`), de 0 au bout de chaque axe ; elle sert aux droites
+  et aux plans (`chordInSolid`, `planeInSolid`, sans dépassement), au centre et au cadre de rotation, et au
+  refus d'un point hors du repère (`readPoints`, sans marge). Pour un polyèdre, `solideHull` rend le polyèdre :
+  rien ne change.
+- **Scène** : trois axes jusqu'à 0,6 unité après la dernière graduation (`repereAxes`), un petit trait à chaque
+  unité (les `graduations` de la scène), I, J, K en travers de leur axe (`besideAxis`) ; aucune face, tout en
+  trait plein. Rien de neuf dans `Solide.svelte` ni dans le PDF.
+- **Erreurs** : graduations, coordonnée négative, point hors du repère (coordonnées ou intersection), nom O, I,
+  J, K pris ; lignes sans objet (`NOT_ON_REPERE`), une erreur chacune ; `tracer:` refusé jusqu'à l'outil 74.
+- Catalogue (réglage `forme`, exemple « Un repère de l'espace sans solide », erreur « Un point hors du
+  repère »), doc `docs/systeme/ubumark.md` (paragraphe « Repère de l'espace sans solide »).
+- Tests : `solide-repere-espace.test.ts` (21, rouges avant le code : 21 sur 21) ; 930 tests espace verts.
+- **Vu à l'écran par la session** (Chromium, page d'aide du bloc, compte prof local) : l'exemple à la vue de
+  départ et tourné au clavier (axes, graduations, plan, droite, noms suivent). **Pas vu** : la fiche PDF
+  imprimée (le Typst est testé, pas compilé), le thème sombre, le doigt sur un vrai téléphone.
+- **À montrer à David** : en cavalière la fuyante est réduite de moitié, la graduation I est donc tout près de
+  O et les noms O, I, A s'y serrent ; la figure à tourner est petite dans son cadre (le cadre contient la
+  boîte sous tous les angles).
