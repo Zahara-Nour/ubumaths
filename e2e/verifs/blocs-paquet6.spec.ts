@@ -584,12 +584,14 @@ test('#2427 — « Volume d’une pyramide », plusieurs tirages : la hauteur re
 	page
 }) => {
 	await login(page, 'admin@local.test', 'local-admin');
-	// Des tirages de la forme « pyramide » (le modèle a aussi une question de formule, sans dessin)
+	// Des tirages de la forme « pyramide » cotée (le modèle a aussi une question de formule, sans
+	// dessin, et une variation sans cotes, hauteur en mm, ajoutée le 2026-11-27 : rien à mesurer)
 	const seeds: Array<{ seed: number; instance: Instance }> = [];
 	const seen = new Set<string>();
 	for (let seed = 1; seed <= 400 && seeds.length < 6; seed++) {
 		const instance = await generate(page, PYRAMIDE_ID, seed);
 		if (!/forme: pyramide (carree|rectangle)/.test(instance.statement)) continue;
+		if (!/^cotes:/m.test(instance.statement)) continue;
 		const key = JSON.stringify(instance.vars);
 		if (seen.has(key)) continue;
 		seen.add(key);
