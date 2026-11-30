@@ -311,9 +311,10 @@ const OPENERS = new Set(['(', '[', ']', '{']);
 
 /**
  * Le nom d'une dérivée nommée en tête de réponse, `f'\left( x \right) = ` —
- * `f''`, `u_1'`, `f^{(4)}` compris (`derivativeHeading`, `.dériver f`).
+ * `f''`, `u_1'`, `u_{12}'`, `f^{(4)}` compris (`derivativeHeading`, `.dériver f`).
  */
-const DERIVATIVE_HEADING = /^[A-Za-z](?:_\d+)?(?:'+|\^\{\(\d+\)\})\\left\( [A-Za-z] \\right\) = /;
+const DERIVATIVE_HEADING =
+	/^[A-Za-z](?:_\d+|_\{\d+\})?(?:'+|\^\{\(\d+\)\})\\left\( [A-Za-z] \\right\) = /;
 
 // =============================================================================
 // Lecture du LaTeX

@@ -132,6 +132,12 @@ describe('ce que copie une ligne : la réponse seule', () => {
 		// Au-delà de trois primes, le nom s'écrit f⁽⁴⁾
 		expect(copiedAfter(".dériver f'''")?.text).toBe('24');
 		expect(copiedAfter('.dériver u_1')?.text).toBe('3t²');
+		// Un indice à deux chiffres s'écrit `u_{12}` en LaTeX
+		desk.submit('u_12(t) = t^2');
+		expect(copiedAfter('.dériver u_12')?.text).toBe('2t');
+		// Le bouton ≈ basculé ne rend pas le nom non plus
+		desk.submit('.dériver f');
+		expect(answerToCopy(desk.entries.at(-1)!, true)?.text).toBe('4x³');
 		// La condition fait partie de la réponse : elle reste
 		expect(copiedAfter('.dériver g')?.text).toBe('(1/t), pour t > 0');
 		// Une dérivée sans nom ne perd rien

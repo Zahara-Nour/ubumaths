@@ -2117,3 +2117,9 @@ Validée par David le 2026-11-30. Worktree `ubumaths-wt-registre-reference`, bra
   nommée » (presse-papiers lu : `2x`, `2 x` en LaTeX, `(1/t), pour t > 0`) ; #1620 et #1417
   rejouées, vertes (Chrome, serveur de dev du worktree).
 - **Doc** : `docs/systeme/atelier.md` § Copier une réponse.
+- **Revue `code-reviewer`** : rien de bloquant ; un point corrigé, un nom à indice de deux
+  chiffres (`u_12`, écrit `u_{12}` en LaTeX) gardait son nom à la copie ; deux cas de test
+  ajoutés (`u_12`, bouton ≈ basculé). Faux positifs cherchés : aucun producteur de ligne ne
+  commence par `f'\left( x \right) = ` hors `.dériver f`.
+- **Suite serveur entière** : 73 735 verts, 1 échec de délai (`ci-lint-fichiers`, 5,5 s, machine
+  chargée), vert rejoué seul. `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert.
