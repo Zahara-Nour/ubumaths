@@ -2374,7 +2374,8 @@
 
 	.bon-point text {
 		fill: var(--color-success);
-		font-size: 15px;
+		/* `--figure-zoom` : posé par FigureBlockView, la figure réduite (outil n° 37) */
+		font-size: calc(15px * var(--figure-zoom, 1));
 		font-style: italic;
 	}
 

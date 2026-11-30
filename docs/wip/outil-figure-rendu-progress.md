@@ -1,7 +1,7 @@
 ---
 title: Chantier outil-figure-rendu — noms lisibles (37), papier pointé (30)
 date: 2026-11-30
-status: phase 0 du 37 proposée, en attente de David
+status: 37 codé (A), PR à ouvrir ; puis 30
 ---
 
 # Chantier `outil-figure-rendu`
@@ -10,9 +10,9 @@ status: phase 0 du 37 proposée, en attente de David
 
 _Mis à jour le 2026-11-30, avant la première PR._
 
-- **État** : lot réservé (`pnpm outils lancer`) ; phase 0 de l'outil 37 proposée à David (§ 37 ci-dessous), rien codé.
-- **Prochaine action** : réponse de David sur le 37 → tests rouges → code → PR ; puis phase 0 du 30.
-- **En attente de David** : choix A / B / C du 37.
+- **État** : 37 codé (option A, « je te suis » de David), tests verts, PR à ouvrir.
+- **Prochaine action** : PR du 37 → merge → `outils-manquants.md` § 4 ; puis phase 0 du 30 (papier pointé).
+- **En attente de David** : graduations agrandies comme les noms, ou non (question reposée ; défaut : inchangées).
 - **Pièges en cours** : même module que `figure-controles` et `decoupage-anime` (en cours) : `merge origin/main` avant chaque PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-figure-rendu` · `feat/outil-figure-rendu`.
 
@@ -42,3 +42,16 @@ Exemple : CM1-089, figure `grande` sur iPhone : aujourd'hui « A », « B », «
 l'énoncé. Limite : figure `petite` sur ordinateur (pas réduite) → rien ne change. Erreur : noms trop gros qui
 se chevauchent sur une petite figure dense → le placement les écarte comme aujourd'hui ; s'il n'y arrive pas, ils
 se chevauchent (même comportement qu'aujourd'hui à 13 px).
+
+### Décision et code (2026-11-30)
+
+- David : « je te suis » → **A**. La question des graduations (agrandies aussi ?) est restée sans réponse :
+  reposée ; défaut de Claude, non tranché : **inchangées**.
+- `figureLabelScale(largeur dessinée, largeur affichée)` (`figure-svg.ts`) : arrondi au vingtième, plafonné à 2,5,
+  1 au rendu serveur. `figureToSvg(scene, size, labelScale)` place noms et textes à 13 × échelle
+  (`labelFontPx`), flèches d'accent comprises (`accentTspans(runs, scale)`).
+- `FigureBlockView` mesure sa largeur (`bind:clientWidth`) et pose `--figure-zoom` sur le SVG ; les noms posés par
+  l'élève ou le corrigé (`.bon-point text` de `FigureACompleterView`, `.nom-pose` de `FigureCodesView`) le suivent.
+- Graduations cachées par un nom : non touchées, elles se jugent aussi aux tailles du PDF, au moins aussi grandes.
+- Preuves : `figure-noms-lisibles.test.ts` (6) ; `FigureBlockNomsLisibles.svelte.test.ts` rouge sur `main`
+  (« expected 7.89 to be greater than 12 »), vert avec le code ; capture Chromium à 340 px : noms à la taille du texte.
