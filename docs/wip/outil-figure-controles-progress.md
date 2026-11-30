@@ -8,13 +8,16 @@ status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3479._
+_Mis à jour le 2026-11-30, 1c commité sur sa branche (PR pas encore ouverte)._
 
-- **État** : 1a livré (#3472), 1b livré (#3479 : `translation de A vers B`, quadrillage, segment ; § 3). Phase 0 de 1c déjà validée (§ 1, décisions de David).
-- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-figure-controles-1c ../ubumaths-wt-outil-figure-controles origin/main`), puis, en tête de la PR de 1c, le message de la flèche (§ 3, décision 1), puis 1c : `triangle ABC : AB = 6 ; CAB = 40 ; ACB = 75` (angle non adjacent, l'élève calcule l'angle en B), message « 75°, c'est l'angle en C : calcule d'abord l'angle en B. », tests rouges d'abord. Puis la phase 0 de l'outil 71.
-- **En attente de David** : rien (cas de 1b tranchés le 2026-11-30, § 3).
-- **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de `docs/systeme/ubumark.md` est en conflit à CHAQUE fusion : prendre celle de `main`, y remettre ses mentions, et vérifier l'absence de marqueurs (le pre-commit les reformate en `> > > >` et les laisse passer). Lancer aussi `src/lib/ubumark/__tests__` (liste des vérifications connues figée dans un test). Machine chargée : tests à 5 s en lot, verts seuls.
-- **Worktree / branche** : à recréer, `../ubumaths-wt-outil-figure-controles`.
+- **État** : 1a (#3472) et 1b (#3479) mergés. Flèche déplacée + 1c faits et commités sur
+  `feat/outil-figure-controles-1c` (§ 4) : tests verts, `check:incremental` 0, cliquet, lint:fast.
+- **Prochaine action** : revue faite et corrigée (§ 4) ; ouvrir la PR (si pas encore ouverte),
+  `pnpm pr:merger <n>`. Puis la phase 0 de l'outil 71.
+- **En attente de David** : rien.
+- **Pièges en cours** : conflit de la ligne « Vérifié le… » de `docs/systeme/ubumark.md` à chaque
+  fusion (prendre celle de `main`, remettre ses mentions, aucun marqueur). Serveur de dev sur 5176.
+- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-1c`.
 
 ---
 
@@ -153,3 +156,26 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
   à part, réponse fausse : « La flèche montre le glissement : elle ne se déplace pas. » (trait qui est
   l'image de [AB] par la translation, ou qui part de B dans le sens de la flèche avec sa longueur ; à
   faire en tête de la PR de 1c, test rouge d'abord) ; (2) « Il manque une partie de l'image. » gardé.
+
+## 4. 1c et flèche de la translation — fait (2026-11-30)
+
+- **Flèche déplacée** (décision 1 du § 3) : `Setting.arrow` = image de [AB] par la translation ; les
+  traits mal placés tous dessus → « La flèche montre le glissement : elle ne se déplace pas. »
+  (`TRANSLATION_ARROW_MOVED_FEEDBACK`) ; avec d'autres traits faux, ignorés et message des autres.
+- **1c** : `triangle ABC : CAB = 40 ; ACB = 75` (`BCA` admis) ; le parseur remplace l'angle en C par
+  l'angle adjacent calculé (`thirdAngle` sur `TriangleAngle`) : tout le reste (juge, palette,
+  correction) est celui du triangle par un côté et deux angles. Angle en C avec une longueur :
+  refusé. `thirdAngleFeedback` dans `angleFeedbackOf` ; `labelOf` redit `ACB = 75`.
+- **Écart avec la phase 0** : la syntaxe n'a pas `AB = 6` (le côté [AB] est tracé dans la figure,
+  comme pour tous les triangles) : `triangle ABC : CAB = 40 ; ACB = 75`.
+- Tests : `construction-triangle-angle-non-adjacent.test.ts` (11, rouges avant), flèche dans
+  `construction-translation.test.ts` (3 rouges avant), écran
+  `figure-a-completer-triangle-angle-non-adjacent.svelte.test.ts` (capture vue : message, 40° et 65°
+  codés). Aide à l'écriture : un exemple. Chrome (Claude dans Chrome) ne répondait pas.
+- Revue Opus : aucun bloquant ; 1 important (angle calculé droit, `CAB = 40 ; ACB = 50` : message
+  d'auteur « l'angle droit en B … pas avec un autre angle » alors que l'auteur n'a pas écrit d'angle en
+  B) → message propre ; mineurs corrigés : message de la flèche seulement si la flèche est tracée
+  (`FigureShapes.vectors`), test « calcule d'abord l'angle en A ». 2 tests rouges avant. Laissés : la
+  flèche déplacée cache une image incomplète (corrigée au tour suivant) ; flèche déplacée trop longue
+  → message générique ; 105° (180 − 75) en B → « mesure 105° au lieu de 65° » ; `labelOf` écrit
+  toujours `ACB` (pas `BCA`).
