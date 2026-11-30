@@ -1,20 +1,20 @@
 ---
 title: Chantier outil-relecture-outils — sonde des figures en choix (87), page à cocher qui dessine patron et robot (43)
 date: 2026-11-30
-status: en cours — outil 87 codé, PR à ouvrir
+status: en cours — 87 livré (#3503), reste 43
 ---
 
 # Chantier `outil-relecture-outils`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture._
+_Mis à jour le 2026-12-01, après #3503._
 
-- **État** : outil 87 codé (`scripts/lib/lignes-a-sonder.ts`, partagé par `sonde-figures` et `sonde-courbes`), tests verts, PR à ouvrir.
-- **Prochaine action** : PR du 87 → merge → outil 43 (phase 0).
+- **État** : outil 87 livré (#3503, `scripts/lib/lignes-a-sonder.ts`). Reste l'outil 43.
+- **Prochaine action** : outil 43 (page à cocher qui dessine ` ```patron ` et ` ```robot `) : vérifier qu'il manque encore, lire `docs/archive/wip/questions-cm1-progress.md` § 25 undecies, puis phase 0.
 - **En attente de David** : rien.
-- **Pièges en cours** : `sonde-courbes.ts` (`lignesASonder`) fait déjà la même chose pour les courbes : s'en servir, pas réinventer.
-- **Worktree / branche** : `../ubumaths-wt-outil-relecture-outils` · `feat/outil-relecture-outils`.
+- **Pièges en cours** : 43 dessine ` ```robot ` : `robot-executer` est fini (#3463).
+- **Worktree / branche** : à recréer pour le 43 (`../ubumaths-wt-outil-relecture-outils`, `feat/outil-relecture-outils-43`).
 
 ## Outils du lot
 
