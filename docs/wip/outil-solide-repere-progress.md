@@ -1,21 +1,25 @@
 ---
 title: Lot d'outils `solide-repere` (outils 73, puis 74)
 date: 2026-11-30
-status: phase 0 des outils 73 et 74 validée par David le 2026-11-30 (« je te suis ») ; outil 73 en cours
+status: outil 73 livré (#3502, 2026-12-01) ; outil 74 à faire (phase 0 validée)
 ---
 
 # Lot `solide-repere` — repère de l'espace sans solide (73), vecteur à tracer avec droites, plans, repère (74)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, outil 73 : PR ouverte après la revue._
+_Mis à jour le 2026-12-01, après #3502._
 
-- **État** : outil 73 fait, revu (`code-reviewer` opus), PR ouverte, `pnpm pr:merger` lancé.
-- **Prochaine action** : après le merge de l'outil 73, ligne 73 dans « Livré » d'`outils-manquants.md`, puis
-  l'outil 74 (phase 0 validée, § 2) : tests rouges, puis lever les refus de `tracer:`.
+- **État** : outil 73 livré (#3502, mergé ; ligne passée dans « Livré » d'`outils-manquants.md`). Worktree
+  et branche retirés par `pr:merger`.
+- **Prochaine action** : outil 74 (phase 0 validée, § 2 : lever les refus de `tracer:` avec `droites:`,
+  `plans:`, `repere:`, `intersection`, `segments:`, `angles-droits:` et `forme: repere`). Recréer le worktree
+  `../ubumaths-wt-outil-solide-repere` sur une branche neuve `feat/outil-solide-repere-74` depuis origin/main,
+  tests rouges d'abord.
 - **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-outil-solide-repere`, `feat/outil-solide-repere`.
+- **Pièges en cours** : la ligne « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque
+  merge (toutes les sessions y écrivent) : reprendre celle de `main` et y rajouter la sienne.
+- **Worktree / branche** : à recréer (voir ci-dessus).
 
 Sources : `outils-manquants.md` lignes 73 et 74 ; journal archivé
 [`solides-3d`](../archive/wip/solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
