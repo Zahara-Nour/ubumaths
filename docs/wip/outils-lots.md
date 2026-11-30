@@ -19,7 +19,7 @@ par lot (worktree + Claude avec Remote Control, dans tmux) ; chaque session suit
 
 ## Règles
 
-1. **Au plus cinq lots en cours, dont un seul « mathAST »** (même bibliothèque de correction). Le
+1. **Au plus dix lots en cours, dont un seul « mathAST »** (même bibliothèque de correction). Le
    typecheck et la pile de test se font un à la fois : exit 2 = attendre.
 2. **Prendre un lot** : depuis le dépôt principal, `git pull --rebase`, écrire dans « Pris par »
    `outil-<lot> (AAAA-MM-JJ)`, commiter ce seul fichier et pousser **avant** tout travail
