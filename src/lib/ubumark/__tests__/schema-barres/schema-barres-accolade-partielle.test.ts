@@ -48,6 +48,14 @@ describe('accolade partielle — analyse', () => {
 		expect(bar && 'braceSegments' in bar).toBe(false);
 	});
 
+	it('crochets dans le texte de l’accolade : ni crochets d’accolade partielle, ni erreur', () => {
+		const bar = parse('B : ? ; ? = 48 [€]').spec?.bars[0];
+		expect(bar?.brace).toBe('48 [€]');
+		expect(bar && 'braceSegments' in bar).toBe(false);
+		expect(parse('B : ? ; ? = [0 ; 1]').errors).toEqual([]);
+		expect(parse('B : ? ; [?] = [0 ; 1]').spec?.bars[0].braceSegments).toEqual({ from: 1, to: 1 });
+	});
+
 	it('erreurs : crochet non fermé ou orphelin', () => {
 		expect(parse('A : ? ; [? ; ? = 4').errors).toEqual([
 			'Ligne 1 : crochet non fermé : entoure les parts de l’accolade, ex. ? ; [? ; ?] = 48'

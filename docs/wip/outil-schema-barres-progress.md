@@ -1,18 +1,18 @@
 ---
 title: Lot d'outils schema-barres (outils 33, puis 32)
 date: 2026-11-30
-status: phase 0 de l'outil 33 posée, en attente de David
+status: outil 33 codé (phase 0 validée le 2026-11-30), PR à ouvrir
 ---
 
 # Lot `schema-barres` — outils 33, puis 32
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture._
+_Mis à jour le 2026-11-30, avant la PR du 33._
 
-- **État** : lot réservé (5f22d5fe4e) ; outil 33 vérifié manquant (`= texte` couvre toute la barre, `schema-barres-parser.ts`) ; phase 0 du 33 ci-dessous.
-- **Prochaine action** : réponse de David à la phase 0 du 33, puis tests rouges (parseur, scène, Typst).
-- **En attente de David** : questions 1 à 4 du § 1.
+- **État** : outil 33 codé (§ 1.1), revue en cours, PR à ouvrir.
+- **Prochaine action** : PR du 33 → `pnpm pr:merger` ; puis phase 0 du 32 (étiquettes à écrire dans les barres).
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres`.
 
@@ -46,3 +46,20 @@ Léa : ? ; [? ; ?] = 48
    chevauchent)
 3. Accolade toujours **sous** la barre, comme aujourd'hui ? (recommandé)
 4. Le modèle 3 v2 qui s'en servirait n'est pas dans le lot (règle 5) : le noter pour les sessions « questions » ?
+
+**Réponse de David (2026-11-30)** : « je te suis » (recommandations retenues) : crochets `[? ; ?] = 48`, une seule
+accolade par barre, toujours sous la barre ; le modèle 3 v2 reste aux sessions « questions ».
+
+### 1.1 Livré sur la branche (2026-11-30)
+
+- `braceSegments` { from, to } dans la barre (`types/schema-barres.ts`) ; `splitBracketedSegments` du parseur ;
+  la scène prend l'accolade du début du premier au bout du dernier segment couvert (écran et PDF lisent la même
+  scène). Fiche du catalogue : réglage, exemple « Trois fois plus, soit 48 de plus », erreur « crochets sans accolade ».
+- Revue `code-reviewer` : un défaut corrigé (crochets dans le texte de l'accolade, `= 48 [€]`, refusés : seuls
+  comptent les crochets avant le `=`), test ajouté. Assumé : une étiquette `[1]` sans `=` est refusée (crochets
+  sans accolade) ; aucun modèle publié n'a de crochet dans un schéma.
+- Tests : 11 rouges puis verts (`schema-barres-accolade-partielle.test.ts`), 80/80 sur le dossier, catalogue 493/493.
+- Vu à l'écran : `pnpm voir /aide-ecriture/blocs/schema-barres --compte prof` (iPhone, 0 erreur de console),
+  accolade « 48 » sous les deux dernières parts de Léa.
+- **Pour les sessions « questions »** : le modèle 6e `03-n-fois-plus` v2 peut maintenant dessiner l'écart
+  (`Léa : ? ; [? ; ?] = 48`) au lieu de le laisser dans l'énoncé seul.

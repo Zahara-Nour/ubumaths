@@ -137,29 +137,30 @@ const BRACKET_EXAMPLE = 'ex. ? ; [? ; ?] = 48';
 
 /**
  * Segments d'une barre, crochets de l'accolade partielle retirés (outil n° 33) :
- * `? ; [? ; ?]` → trois segments, accolade sur les rangs 1 à 2. `line` = la ligne
- * après le `:` (accolade comprise), pour repérer un `=` écrit dans les crochets.
+ * `? ; [? ; ?]` → trois segments, accolade sur les rangs 1 à 2. Seuls comptent
+ * les crochets écrits AVANT le `=` : le texte de l'accolade peut en contenir
+ * (`= 48 [€]`). `braceText` = ce qui suit le `=`, pour repérer un `=` écrit
+ * dans les crochets (`[? ; ? = 48]`).
  */
 function splitBracketedSegments(
 	segmentsText: string,
-	line: string
+	braceText: string | undefined
 ): { parts: string[]; braceSegments?: { from: number; to: number } } {
-	const opens = (line.match(/\[/g) ?? []).length;
-	const closes = (line.match(/\]/g) ?? []).length;
+	const opens = (segmentsText.match(/\[/g) ?? []).length;
+	const closes = (segmentsText.match(/\]/g) ?? []).length;
 	if (opens === 0 && closes === 0) return { parts: segmentsText.split(';') };
 	if (opens > 1 || closes > 1) {
 		throw new LineError('une seule paire de crochets par barre (une seule accolade)');
 	}
-	const open = line.indexOf('[');
-	const close = line.indexOf(']');
+	const open = segmentsText.indexOf('[');
+	const close = segmentsText.indexOf(']');
+	if (opens === 1 && closes === 0 && braceText?.includes(']')) {
+		throw new LineError(`« = » dans les crochets : écris-le après, ${BRACKET_EXAMPLE}`);
+	}
 	if (opens !== 1 || closes !== 1 || close < open) {
 		throw new LineError(`crochet non fermé : entoure les parts de l’accolade, ${BRACKET_EXAMPLE}`);
 	}
-	const inside = line.slice(open + 1, close);
-	if (inside.includes('=')) {
-		throw new LineError(`« = » dans les crochets : écris-le après, ${BRACKET_EXAMPLE}`);
-	}
-	if (inside.trim() === '') {
+	if (segmentsText.slice(open + 1, close).trim() === '') {
 		throw new LineError('crochets vides : mets entre crochets les parts de l’accolade');
 	}
 	const parts = segmentsText.split(';').map((part) => part.trim());
@@ -218,7 +219,7 @@ export function parseSchemaBarresContent(source: string): SchemaBarresNode {
 			if (brace === '') {
 				throw new LineError('« = » sans texte : écris le texte de l’accolade, ex. = 9 €');
 			}
-			const { parts, braceSegments } = splitBracketedSegments(segmentsText, rest);
+			const { parts, braceSegments } = splitBracketedSegments(segmentsText, brace);
 			if (braceSegments !== undefined && brace === undefined) {
 				throw new LineError(
 					'crochets sans accolade : écris le texte après la barre, ex. ? ; [? ; ?] = 48'
