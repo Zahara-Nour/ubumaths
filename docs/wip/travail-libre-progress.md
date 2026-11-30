@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR 1 en cours._
+_Mis à jour le 2026-11-30, PR 1 ouverte._
 
-- **État** : phase 0 validée (décisions 1 à 4) ; PR 1 (catalogue déplacé à `/automaths/catalogue`) codée et commitée sur la branche, pas poussée ; tests serveur verts (196) ; tests navigateur (`automaths/`, démo, Sidebar) à RELANCER : leur sortie a été perdue.
-- **Prochaine action** : finir la DoD de la PR 1 (autofix, `check:incremental`, cliquet, `voir`), ouvrir la PR, merger ; puis PR 2 (page de travail libre, sans « Vu en classe »).
+- **État** : phase 0 validée (décisions 1 à 4) ; PR 1 (catalogue déplacé à `/automaths/catalogue`, `/automaths` redirige en 307 avec ses paramètres) poussée, DoD faite : tests navigateur 159 verts FICHIER PAR FICHIER (ensemble, Playwright plante : « route.fulfill … collected »), `check:incremental` 0, cliquet, `voir` (catalogue, redirection, panier), revue `code-reviewer` sans finding (nit e2e repointé).
+- **Prochaine action** : merger la PR 1 à CI verte ; puis PR 2 (page de travail libre, sans « Vu en classe »).
 - **En attente de David** : rien.
-- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Liens de la visite du Royaume pointés sur le catalogue en PR 1 (les tests exigent un `+page.svelte`) : les ramener à `/automaths` en PR 2, avec le plan du site.
+- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Liens de la visite du Royaume pointés sur le catalogue en PR 1 (les tests exigent un `+page.svelte`) : les ramener à `/automaths` en PR 2, avec le plan du site. Menu « Automaths » (`public-nav-items.ts`) laissé sur `/automaths` (passe par la redirection).
 - **Worktree / branche** : `../ubumaths-wt-travail-libre` · `feat/travail-libre-catalogue`.
 
 ## Demande de David (2026-11-30)
