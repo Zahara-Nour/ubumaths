@@ -19,7 +19,9 @@
 	  les flèches et graduations ; les objets restent découpés à la fenêtre.
 	- Noms et textes à taille constante à l'écran (outil n° 37) : la figure réduite
 	  (téléphone) les agrandit d'autant (`figureLabelScale`, `--figure-zoom`) ;
-	  la couche `overlay` hérite de `--figure-zoom`.
+	  la couche `overlay` hérite de `--figure-zoom`. Les graduations aussi, avec
+	  leurs écarts à l'axe et la marge des axes ; le repère est recalculé
+	  (`withScreenScale`) pour espacer les nombres qui se toucheraient.
 	- `overlay` : couche dessinée PAR-DESSUS les objets, dans la fenêtre (tracé
 	  de l'élève d'un bloc ```figure-a-completer, `FigureACompleterView`).
 
@@ -27,7 +29,11 @@
 -->
 <script lang="ts">
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
-	import { buildFigureScene, withLabelPositions } from '#lib/ubumark/utils/figure-scene.ts';
+	import {
+		buildFigureScene,
+		withLabelPositions,
+		withScreenScale
+	} from '#lib/ubumark/utils/figure-scene.ts';
 	import {
 		accentTspans,
 		figureLabelScale,
@@ -91,20 +97,23 @@
 	);
 	/** Largeur affichée de la figure, en px (0 avant le montage, et au rendu serveur) */
 	let renderedWidth = $state(0);
-	/** Outil n° 37 : agrandissement des noms, la figure étant réduite à `renderedWidth` */
+	/** Outil n° 37 : agrandissement des noms et graduations, la figure étant réduite à `renderedWidth` */
 	let labelScale = $derived(
 		figureLabelScale(
-			FIGURE_PIXEL_WIDTH[node.header.size] + (node.header.axes ? 2 * FIGURE_AXES_MARGIN_PX : 0),
-			renderedWidth
+			FIGURE_PIXEL_WIDTH[node.header.size],
+			renderedWidth,
+			node.header.axes ? FIGURE_AXES_MARGIN_PX : 0
 		)
 	);
-	let svgDrawing = $derived(
-		result.scene ? figureToSvg(result.scene, node.header.size, labelScale) : null
+	/** Repère refait à cet agrandissement (nombres espacés), sans réinterpréter la figure */
+	let scene = $derived(
+		result.scene ? withScreenScale(result.scene, node.header, labelScale) : null
 	);
+	let svgDrawing = $derived(scene ? figureToSvg(scene, node.header.size, labelScale) : null);
 	/** Outil n° 86 : sans les noms des points (les textes et les mesures restent) */
 	let drawing = $derived.by(() => {
-		if (!svgDrawing || !hidePointLabels || !result.scene) return svgDrawing;
-		const pointIds = new Set(result.scene.elements.filter(isPointElement).map((e) => e.id));
+		if (!svgDrawing || !hidePointLabels || !scene) return svgDrawing;
+		const pointIds = new Set(scene.elements.filter(isPointElement).map((e) => e.id));
 		return {
 			...svgDrawing,
 			shapes: svgDrawing.shapes.filter((s) => !(s.kind === 'label' && pointIds.has(s.elementId)))
@@ -213,7 +222,7 @@
 	{/each}
 {/snippet}
 
-{#if result.scene && drawing}
+{#if scene && drawing}
 	<figure class="figure-bloc {className}" bind:clientWidth={renderedWidth}>
 		{#if drawing.frame}
 			{@const m = drawing.margin ?? 0}
@@ -221,9 +230,9 @@
 			<!-- Repère : grille, puis axes et graduations, SOUS les objets ; marge pour les flèches -->
 			<svg
 				role={interactive ? 'group' : 'img'}
-				aria-label={result.scene.ariaLabel}
+				aria-label={scene.ariaLabel}
 				viewBox="0 0 {drawing.width + 2 * m} {drawing.height + 2 * m}"
-				style:max-width="{drawing.width + 2 * m}px"
+				style:max-width="{drawing.width + 2 * FIGURE_AXES_MARGIN_PX}px"
 				style:--figure-zoom={labelScale}
 				class="figure-svg"
 			>
@@ -257,7 +266,7 @@
 				>
 					{@render shapesList(drawing.shapes)}
 					{@render overlay?.({
-						scene: result.scene,
+						scene,
 						width: drawing.width,
 						height: drawing.height
 					})}
@@ -266,14 +275,14 @@
 		{:else}
 			<svg
 				role={interactive ? 'group' : 'img'}
-				aria-label={result.scene.ariaLabel}
+				aria-label={scene.ariaLabel}
 				viewBox="0 0 {drawing.width} {drawing.height}"
 				style:max-width="{drawing.width}px"
 				style:--figure-zoom={labelScale}
 				class="figure-svg"
 			>
 				{@render shapesList(drawing.shapes)}
-				{@render overlay?.({ scene: result.scene, width: drawing.width, height: drawing.height })}
+				{@render overlay?.({ scene, width: drawing.width, height: drawing.height })}
 			</svg>
 		{/if}
 
@@ -323,9 +332,10 @@
 		stroke-width: 1;
 	}
 
+	/* 10px × zoom : `screenMetrics` (figure-scene.ts) espace les nombres à cette taille */
 	.figure-graduation-texte {
 		fill: var(--color-foreground);
-		font-size: 10px;
+		font-size: calc(10px * var(--figure-zoom, 1));
 	}
 
 	/* Croix et cercle vide : trait de 1,5 comme au PDF (1,5 pt) */

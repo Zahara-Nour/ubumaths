@@ -247,7 +247,9 @@ export function frameToSvg(
 	frame: NonNullable<FigureScene['frame']>,
 	toPx: (x: number, y: number) => { x: number; y: number },
 	width: number,
-	height: number
+	height: number,
+	/** Agrandissement des graduations (`figureLabelScale`) : écarts à l'axe en proportion */
+	scale = 1
 ): FigureFrameSvg {
 	const out: FigureFrameSvg = {
 		gridLines: [],
@@ -281,7 +283,12 @@ export function frameToSvg(
 		const x = r(toPx(t.value, 0).x);
 		out.tickLines.push({ x1: x, y1: ax - TICK_HALF_PX, x2: x, y2: ax + TICK_HALF_PX });
 		if (t.label !== null) {
-			out.tickLabels.push({ x, y: ax + X_TICK_LABEL_DY_PX, text: t.label, anchor: 'middle' });
+			out.tickLabels.push({
+				x,
+				y: r(ax + X_TICK_LABEL_DY_PX * scale),
+				text: t.label,
+				anchor: 'middle'
+			});
 		}
 	}
 	for (const t of axes.ticks.y) {
@@ -289,8 +296,8 @@ export function frameToSvg(
 		out.tickLines.push({ x1: ay - TICK_HALF_PX, y1: y, x2: ay + TICK_HALF_PX, y2: y });
 		if (t.label !== null) {
 			out.tickLabels.push({
-				x: ay - Y_TICK_LABEL_DX_PX,
-				y: y + Y_TICK_LABEL_DY_PX,
+				x: r(ay - Y_TICK_LABEL_DX_PX * scale),
+				y: r(y + Y_TICK_LABEL_DY_PX * scale),
 				text: t.label,
 				anchor: 'end'
 			});
@@ -298,8 +305,8 @@ export function frameToSvg(
 	}
 	if (axes.originLabel) {
 		out.tickLabels.push({
-			x: ay - Y_TICK_LABEL_DX_PX,
-			y: ax + X_TICK_LABEL_DY_PX,
+			x: r(ay - Y_TICK_LABEL_DX_PX * scale),
+			y: r(ax + X_TICK_LABEL_DY_PX * scale),
 			text: 'O',
 			anchor: 'end'
 		});
@@ -323,15 +330,19 @@ function screenColor(color: string): string {
 const MAX_LABEL_SCALE = 2.5;
 
 /**
- * Outil n° 37 : agrandissement des noms et textes pour qu'ils gardent leur taille
- * (13 px) à l'écran quand la figure est réduite (téléphone). `viewBoxWidth` =
- * largeur dessinée (fenêtre + marges), `renderedWidth` = largeur affichée, en px ;
- * inconnue (0, rendu serveur) → 1. Arrondi au vingtième : pas de nouveau dessin
- * à chaque pixel de redimensionnement.
+ * Outil n° 37 : agrandissement des noms, textes et graduations pour qu'ils gardent
+ * leur taille (13 px, 10 px) à l'écran quand la figure est réduite (téléphone).
+ * `windowWidth` = largeur dessinée de la fenêtre, `renderedWidth` = largeur
+ * affichée, en px ; inconnue (0, rendu serveur) → 1. `marginPx` = marge des axes :
+ * agrandie elle aussi, elle garde sa taille à l'écran et seule la fenêtre est
+ * réduite. Arrondi au vingtième : pas de nouveau dessin à chaque pixel de
+ * redimensionnement.
  */
-export function figureLabelScale(viewBoxWidth: number, renderedWidth: number): number {
-	if (!(renderedWidth > 0) || !(viewBoxWidth > 0)) return 1;
-	const raw = viewBoxWidth / renderedWidth;
+export function figureLabelScale(windowWidth: number, renderedWidth: number, marginPx = 0): number {
+	if (!(renderedWidth > 0) || !(windowWidth > 0)) return 1;
+	const room = renderedWidth - 2 * marginPx;
+	if (room <= 0) return MAX_LABEL_SCALE;
+	const raw = windowWidth / room;
 	if (raw <= 1) return 1;
 	return Math.min(MAX_LABEL_SCALE, Math.round(raw * 20) / 20);
 }
@@ -535,7 +546,7 @@ export function figureToSvg(
 		height,
 		shapes,
 		labelFontPx,
-		margin: scene.frame.axes ? FIGURE_AXES_MARGIN_PX : 0,
-		frame: frameToSvg(scene.frame, (x, y) => transformer.mathToSvg(x, y), width, height)
+		margin: scene.frame.axes ? FIGURE_AXES_MARGIN_PX * labelScale : 0,
+		frame: frameToSvg(scene.frame, (x, y) => transformer.mathToSvg(x, y), width, height, labelScale)
 	};
 }
