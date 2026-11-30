@@ -100,6 +100,44 @@ export async function getProgrammeTreeKeeping(
 	return hideArchivedPoints(tree, new Set(keep));
 }
 
+/** Taille d'un lot d'identifiants dans un filtre `in` (longueur de l'URL PostgREST). */
+const ID_BATCH = 200;
+
+/**
+ * La liste d'automatismes d'un niveau (outil 108), rangée comme l'arbre :
+ * branche > notion > points. Les points y viennent de leur niveau d'origine
+ * (2de, collège…) : chacun garde son `grade`, que l'écran affiche. Archivés
+ * masqués, sauf ceux de `keep` (déjà cochés), comme l'arbre du niveau.
+ */
+export async function getAutomatismesTreeKeeping(
+	supabase: App.Locals['supabase'],
+	grade: string,
+	keep: Iterable<string>
+): Promise<ProgrammeBranch[]> {
+	const { data: listed, error: listError } = await supabase
+		.from('curriculum_point_automatismes')
+		.select('point_id')
+		.eq('grade', grade);
+	if (listError) throw new Error(`Liste d'automatismes illisible : ${listError.message}`);
+
+	const ids = [...new Set((listed ?? []).map((r) => r.point_id))];
+	if (ids.length === 0) return [];
+
+	const points: ProgrammePointRow[] = [];
+	for (let i = 0; i < ids.length; i += ID_BATCH) {
+		const { data, error } = await supabase
+			.from('curriculum_points')
+			.select(PROGRAMME_POINT_COLS)
+			.in('id', ids.slice(i, i + ID_BATCH));
+		if (error) throw new Error(`Points des automatismes illisibles : ${error.message}`);
+		points.push(...((data ?? []) as ProgrammePointRow[]));
+	}
+
+	const nodeIds = points.map((p) => p.node_id).filter((id): id is string => id !== null);
+	const nodes = await loadNodesWithAncestors(supabase, nodeIds);
+	return hideArchivedPoints(buildProgrammeTree(points, nodes), new Set(keep));
+}
+
 /** Tous les nœuds actifs de l'arbre, page par page. */
 async function loadActiveNodes(supabase: App.Locals['supabase']): Promise<ClassificationNode[]> {
 	const all: ClassificationNode[] = [];

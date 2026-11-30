@@ -42,6 +42,7 @@
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
+	import { formatGradeShort, isValidGradeCode } from '#lib/utils/grades.ts';
 
 	interface Props {
 		data: PageData;
@@ -245,11 +246,42 @@
 	let coveredSource = $state<Record<string, string>>(initialCovered);
 	let openProgBranches = $state<Record<string, boolean>>({});
 	let openProgNotions = $state<Record<string, boolean>>({});
+	// Liste d'automatismes (outil 108) : fermée au départ, pour ne pas cacher
+	// les points du niveau sous une liste de cent cinquante points.
+	let automatismesOpen = $state(false);
+	let openAutoBranches = $state<Record<string, boolean>>({});
+	let openAutoNotions = $state<Record<string, boolean>>({});
 	// Seuls les points de l'arbre comptent : un ancien point coché (thème →
 	// objectif) n'est plus affiché, il ne doit pas gonfler le total.
+	// Un point de la liste d'automatismes compte aussi, une seule fois s'il est
+	// aux deux endroits.
 	let treePointIds = $derived(
-		new Set(data.curriculumTree.flatMap((b) => b.notions.flatMap((n) => n.points.map((p) => p.id))))
+		new Set(
+			[...data.curriculumTree, ...data.automatismesTree].flatMap((b) =>
+				b.notions.flatMap((n) => n.points.map((p) => p.id))
+			)
+		)
 	);
+	let automatismesCount = $derived(
+		new Set(
+			data.automatismesTree.flatMap((b) => b.notions.flatMap((n) => n.points.map((p) => p.id)))
+		).size
+	);
+	// Points cochés de la liste : le compte reste visible liste fermée.
+	let automatismesCovered = $derived(
+		data.automatismesTree.reduce((n, b) => n + coveredInBranch(b), 0)
+	);
+	let classGradeLabel = $derived(
+		data.classData.grade && isValidGradeCode(data.classData.grade)
+			? formatGradeShort(data.classData.grade)
+			: (data.classData.grade ?? '')
+	);
+
+	/** Niveau d'origine d'un point de la liste d'automatismes (« 2de », « 3e »…). */
+	function pointGradeLabel(grade: string | null): string {
+		if (!grade) return '';
+		return isValidGradeCode(grade) ? formatGradeShort(grade) : grade;
+	}
 	let coveredCount = $derived(
 		Object.keys(coveredSource).filter((id) => treePointIds.has(id)).length
 	);
@@ -340,7 +372,7 @@
 	// --- Activités (5b) -------------------------------------------------------
 	let activities = $state(initialData.activities);
 	let selectedExercise = $state('');
-	let selectedQuestion = $state('');
+	let selectedSeries = $state('');
 	let selectedAssessment = $state('');
 
 	/**
@@ -351,7 +383,8 @@
 	 * fois la séance enregistrée — donc jamais, personne ne revenant sur une
 	 * séance déjà notée.
 	 */
-	type PendingActivity = { kind: 'exercise' | 'question' | 'assessment'; id: string };
+	type PendingKind = 'exercise' | 'series' | 'assessment';
+	type PendingActivity = { kind: PendingKind; id: string };
 	let pendingActivities = $state<PendingActivity[]>([]);
 
 	/** Retrouve le libellé d'une référence dans la liste qui l'a proposée. */
@@ -368,7 +401,8 @@
 		if (a.kind === 'exercise')
 			return optionLabel(data.exerciseOptions, a.exercise_id, lore.learning.exercise);
 		if (a.kind === 'question')
-			return optionLabel(data.questionOptions, a.question_template_id, 'Question');
+			return optionLabel(data.questionLabels, a.question_template_id, 'Question');
+		if (a.kind === 'series') return optionLabel(data.seriesOptions, a.series_id, 'Série');
 		if (a.kind === 'assessment')
 			return optionLabel(data.evaluationOptions, a.evaluation_id, lore.learning.exam);
 		if (a.kind === 'textbook')
@@ -379,20 +413,21 @@
 	function pendingLabel(a: PendingActivity): string {
 		if (a.kind === 'exercise')
 			return optionLabel(data.exerciseOptions, a.id, lore.learning.exercise);
-		if (a.kind === 'question') return optionLabel(data.questionOptions, a.id, 'Question');
+		if (a.kind === 'series') return optionLabel(data.seriesOptions, a.id, 'Série');
 		return optionLabel(data.evaluationOptions, a.id, lore.learning.exam);
 	}
 
 	function kindShort(kind: string): string {
 		if (kind === 'exercise') return 'Exo';
 		if (kind === 'question') return 'Question';
+		if (kind === 'series') return 'Série';
 		if (kind === 'assessment') return lore.learning.exam;
 		if (kind === 'textbook') return 'Manuel';
 		return 'Cours';
 	}
 
 	/** Les types qui portent des tags de programme : eux seuls bougent la couverture. */
-	const TAGGED_KINDS = new Set(['exercise', 'question', 'assessment']);
+	const TAGGED_KINDS = new Set(['exercise', 'question', 'assessment', 'series']);
 
 	async function refreshActivities() {
 		const entryId = data.entry?.id;
@@ -419,7 +454,7 @@
 	 * en `auto`, sans toucher les cases cochées à la main.
 	 */
 	async function addActivity(
-		kind: 'exercise' | 'question' | 'assessment',
+		kind: PendingKind,
 		reference: string,
 		successMessage: string
 	): Promise<boolean> {
@@ -438,11 +473,7 @@
 		}
 
 		const column =
-			kind === 'exercise'
-				? 'exercise_id'
-				: kind === 'question'
-					? 'question_template_id'
-					: 'evaluation_id';
+			kind === 'exercise' ? 'exercise_id' : kind === 'series' ? 'series_id' : 'evaluation_id';
 		const ok = await covApi('/api/teacher/curriculum/activities', 'POST', {
 			entry_id: entryId,
 			kind,
@@ -462,9 +493,9 @@
 		}
 	}
 
-	async function addQuestion() {
-		if (await addActivity('question', selectedQuestion, 'Question ajoutée')) {
-			selectedQuestion = '';
+	async function addSeries() {
+		if (await addActivity('series', selectedSeries, 'Série ajoutée')) {
+			selectedSeries = '';
 		}
 	}
 
@@ -889,21 +920,16 @@
 								</Button>
 							</div>
 						{/if}
-						{#if data.questionOptions.length > 0}
+						{#if data.seriesOptions.length > 0}
 							<div class="flex gap-2">
 								<MySelect
 									type="single"
-									bind:value={selectedQuestion}
-									items={data.questionOptions}
-									placeholder="Question du système…"
+									bind:value={selectedSeries}
+									items={data.seriesOptions}
+									placeholder="Série travaillée…"
 									triggerClass="flex-1"
 								/>
-								<Button
-									variant="outline"
-									size="sm"
-									disabled={!selectedQuestion}
-									onclick={addQuestion}
-								>
+								<Button variant="outline" size="sm" disabled={!selectedSeries} onclick={addSeries}>
 									<Plus class="h-4 w-4" />
 								</Button>
 							</div>
@@ -984,10 +1010,13 @@
 																checked={isCovered(point.id)}
 																onchange={() => togglePoint(point)}
 															>
-																<ProgrammePointLabel {point} />
-																{#if coveredSource[point.id] === 'auto'}
-																	<span class="text-muted-foreground">(auto)</span>
-																{/if}
+																<!-- Passe à la ligne : une étiquette longue débordait sur téléphone -->
+																<span class="inline-flex flex-wrap items-center gap-1">
+																	<ProgrammePointLabel {point} />
+																	{#if coveredSource[point.id] === 'auto'}
+																		<span class="text-muted-foreground">(auto)</span>
+																	{/if}
+																</span>
 															</MyCheckbox>
 														{/each}
 													</div>
@@ -998,6 +1027,100 @@
 								{/if}
 							</div>
 						{/each}
+					</div>
+				{/if}
+				{#if data.automatismesTree.length > 0}
+					<!-- Automatismes du niveau (outil 108) : points d'autres niveaux compris,
+					     chacun marqué de son niveau d'origine. Même case que dans l'arbre :
+					     un point présent aux deux endroits se coche des deux côtés. -->
+					<div class="mt-4 rounded-md border">
+						<button
+							class="flex w-full items-center gap-2 p-2 text-left font-medium"
+							onclick={() => (automatismesOpen = !automatismesOpen)}
+						>
+							{#if automatismesOpen}
+								<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
+							{:else}
+								<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
+							{/if}
+							Automatismes de {classGradeLabel} ({automatismesCount})
+							{#if automatismesCovered > 0}
+								<Badge class="ml-auto shrink-0">{automatismesCovered}</Badge>
+							{/if}
+						</button>
+						{#if automatismesOpen}
+							<div class="space-y-1 border-t p-2 pl-4">
+								{#each data.automatismesTree as branch (branch.id)}
+									<div>
+										<button
+											class="flex w-full items-center gap-2 py-1 text-left text-sm font-medium"
+											onclick={() => (openAutoBranches[branch.id] = !openAutoBranches[branch.id])}
+										>
+											{#if openAutoBranches[branch.id]}
+												<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
+											{:else}
+												<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
+											{/if}
+											{branch.name}
+											{#if coveredInBranch(branch) > 0}
+												<Badge class="ml-auto shrink-0">{coveredInBranch(branch)}</Badge>
+											{/if}
+										</button>
+										{#if openAutoBranches[branch.id]}
+											<div class="space-y-1 pl-4">
+												{#each branch.notions as notion (notion.id)}
+													{@const couverts = notion.points.filter((p) => isCovered(p.id)).length}
+													<div>
+														<button
+															class="flex w-full items-center gap-2 py-1 text-left text-sm"
+															onclick={() =>
+																(openAutoNotions[notion.id] = !openAutoNotions[notion.id])}
+														>
+															{#if openAutoNotions[notion.id]}
+																<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
+															{:else}
+																<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
+															{/if}
+															<span>{notion.name}</span>
+															<span
+																class="text-xs {couverts > 0
+																	? 'font-medium text-primary'
+																	: 'text-muted-foreground'}"
+															>
+																({couverts}/{notion.points.length})
+															</span>
+														</button>
+														{#if openAutoNotions[notion.id]}
+															<div class="space-y-1 py-1 pl-6">
+																{#each notion.points as point (point.id)}
+																	<MyCheckbox
+																		checked={isCovered(point.id)}
+																		onchange={() => togglePoint(point)}
+																	>
+																		<span class="inline-flex flex-wrap items-center gap-1">
+																			<ProgrammePointLabel {point} />
+																			<Badge
+																				variant="outline"
+																				class="ml-1 align-middle text-[10px]"
+																			>
+																				{pointGradeLabel(point.grade)}
+																			</Badge>
+																			{#if coveredSource[point.id] === 'auto'}
+																				<span class="text-muted-foreground">(auto)</span>
+																			{/if}
+																		</span>
+																	</MyCheckbox>
+																{/each}
+															</div>
+														{/if}
+													</div>
+												{/each}
+											</div>
+										{/if}
+									</div>
+								{/each}
+							</div>
+						{/if}
 					</div>
 				{/if}
 			</Card.Content>

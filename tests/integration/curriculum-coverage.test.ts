@@ -262,12 +262,9 @@ async function makeTaggedTemplate(
 	return { id };
 }
 
-/**
- * Une évaluation dont la SÉRIE porte les modèles donnés (un par template
- * attendu). Rend l'identifiant de l'ÉVALUATION (Q29).
- */
-async function makeAssessment(teacherId: string, templateIds: string[]): Promise<string> {
-	const { data: series, error: seriesError } = await service
+/** Une série du niveau de test qui porte les modèles donnés. Rend son identifiant. */
+async function makeSeries(teacherId: string, templateIds: string[]): Promise<string> {
+	const { data, error } = await service
 		.from('series' as never)
 		.insert({
 			title: 'Série de test',
@@ -277,11 +274,20 @@ async function makeAssessment(teacherId: string, templateIds: string[]): Promise
 		} as never)
 		.select('id')
 		.single();
-	if (seriesError) throw new Error(`series: ${seriesError.message}`);
+	if (error) throw new Error(`series: ${error.message}`);
+	return (data as { id: string }).id;
+}
+
+/**
+ * Une évaluation dont la SÉRIE porte les modèles donnés (un par template
+ * attendu). Rend l'identifiant de l'ÉVALUATION (Q29).
+ */
+async function makeAssessment(teacherId: string, templateIds: string[]): Promise<string> {
+	const seriesId = await makeSeries(teacherId, templateIds);
 	const { data, error } = await service
 		.from('evaluations' as never)
 		.insert({
-			series_id: (series as { id: string }).id,
+			series_id: seriesId,
 			form: 'interactive',
 			status: 'published',
 			created_by: teacherId
@@ -1164,6 +1170,120 @@ describe('Assessment activities', () => {
 		const ctx = await setup();
 		const res = await addActivity(ctx, { kind: 'assessment', evaluation_id: crypto.randomUUID() });
 		expect(res.status).toBe(400);
+	});
+});
+
+// ============================================================================
+// 7bis. Séries comme activités (outil 108)
+// ============================================================================
+
+/**
+ * David, 2026-11-30 : dans le cahier de texte, on note une SÉRIE travaillée
+ * (jamais les questions une par une). Ses modèles publiés apportent leurs
+ * points, y compris ceux d'un autre niveau que la classe (automatismes de 2de
+ * travaillés en 1re).
+ */
+describe('Series activities', () => {
+	it('apporte les points des modèles publiés de la série, et les retire avec elle', async () => {
+		expect.assertions(5);
+		const ctx = await setup();
+		const notion = await makeNotion();
+		const [own, older] = [
+			await svcNewPoint(notion, 'Niveau de la classe', '5'),
+			await svcNewPoint(notion, 'Automatisme d’un autre niveau', '6')
+		];
+		const t1 = await makeTaggedTemplate([own], { notionId: notion });
+		const t2 = await makeTaggedTemplate([older], { notionId: notion });
+		const series = await makeSeries(ctx.teacher.id, [t1.id, t2.id]);
+
+		const activity = await addActivityId(ctx, { kind: 'series', series_id: series });
+		let cov = await coverageMap(ctx);
+		expect(cov.size).toBe(2);
+		expect(cov.get(own)).toBe('auto');
+		expect(cov.get(older)).toBe('auto');
+
+		await actDELETE({
+			locals: buildLocals(ctx.teacherUser),
+			params: { activityId: activity }
+		} as never);
+		cov = await coverageMap(ctx);
+		expect(cov.size).toBe(0);
+		expect(cov.has(older)).toBe(false);
+	});
+
+	it('un brouillon de la série n’apporte rien, comme pour une évaluation', async () => {
+		expect.assertions(2);
+		const ctx = await setup();
+		const notion = await makeNotion();
+		const [p1, p2] = [await svcNewPoint(notion, 'P1'), await svcNewPoint(notion, 'P2')];
+		const live = await makeTaggedTemplate([p1], { notionId: notion });
+		const draft = await makeTaggedTemplate([p2], { status: 'draft', notionId: notion });
+		const series = await makeSeries(ctx.teacher.id, [live.id, draft.id]);
+
+		await addActivityId(ctx, { kind: 'series', series_id: series });
+		const cov = await coverageMap(ctx);
+		expect(cov.size).toBe(1);
+		expect(cov.get(p1)).toBe('auto');
+	});
+
+	it('la liste des activités rend la série', async () => {
+		expect.assertions(2);
+		const ctx = await setup();
+		// Une série ne peut pas être vide (CHECK `series_items_non_empty`)
+		const { id: template } = await makeTaggedTemplate([]);
+		const series = await makeSeries(ctx.teacher.id, [template]);
+		await addActivityId(ctx, { kind: 'series', series_id: series });
+
+		const res = await actGET({
+			url: urlWith({ entry_id: ctx.entryId }),
+			locals: buildLocals(ctx.teacherUser)
+		} as never);
+		const { activities } = (await res.json()) as {
+			activities: { kind: string; series_id: string | null }[];
+		};
+		expect(activities).toHaveLength(1);
+		expect(activities[0]).toMatchObject({ kind: 'series', series_id: series });
+	});
+
+	it('série supprimée : sa ligne part du cahier, et ses points avec elle', async () => {
+		expect.assertions(2);
+		const ctx = await setup();
+		const notion = await makeNotion();
+		const point = await svcNewPoint(notion, 'P');
+		const template = await makeTaggedTemplate([point], { notionId: notion });
+		const series = await makeSeries(ctx.teacher.id, [template.id]);
+		await addActivityId(ctx, { kind: 'series', series_id: series });
+
+		const { error } = await service
+			.from('series' as never)
+			.delete()
+			.eq('id', series);
+		if (error) throw new Error(`suppression de la série : ${error.message}`);
+
+		const { data } = await service
+			.from('journal_entry_activities')
+			.select('id')
+			.eq('entry_id', ctx.entryId);
+		expect(data ?? []).toHaveLength(0);
+		// La couverture se recalcule au prochain enregistrement de la séance
+		await reconcileAutoCoverage(service as unknown as App.Locals['supabase'], ctx.entryId);
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	it('refuse une série inconnue (400)', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const res = await addActivity(ctx, { kind: 'series', series_id: crypto.randomUUID() });
+		expect(res.status).toBe(400);
+	});
+
+	it('refuse kind=series sans série, en base (CHECK)', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const { error } = await service
+			.from('journal_entry_activities' as never)
+			.insert({ entry_id: ctx.entryId, kind: 'series' } as never);
+		expect(error?.code).toBe('23514');
 	});
 });
 

@@ -9,7 +9,8 @@
  *
  * Idempotent set-reconcile: the desired auto set = union of the curriculum
  * points tagged on everything the entry references — exercises, questions, and
- * the questions an evaluation's series designates. We delete stale `source='auto'` rows
+ * the questions a series designates (a series worked in class, or the series of
+ * an evaluation). We delete stale `source='auto'` rows
  * and insert missing ones, never touching `source='manual'` rows (the teacher's
  * explicit choices).
  *
@@ -32,14 +33,24 @@ import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 
 type Sb = App.Locals['supabase'];
 
-/** The activity kinds that carry curriculum tags. */
-const TAGGED_KINDS = ['exercise', 'question', 'assessment'];
+/**
+ * Les types d'activité qui portent des points du programme : en ajouter ou en
+ * retirer un relance la réconciliation. Liste unique, lue par les routes
+ * d'activités.
+ */
+export const TAGGED_ACTIVITY_KINDS: readonly string[] = [
+	'exercise',
+	'question',
+	'assessment',
+	'series'
+];
 
 interface ActivityRef {
 	kind: string;
 	exercise_id: string | null;
 	question_template_id: string | null;
 	evaluation_id: string | null;
+	series_id: string | null;
 }
 
 /** Distinct non-null references of one kind. */
@@ -120,11 +131,39 @@ export async function evaluationCurriculumPoints(
 		.or(`id.in.(${list}),legacy_assessment_id.in.(${list})`);
 	if (evalErr) throw new Error(`reconcileAutoCoverage evaluations: ${evalErr.message}`);
 
-	// Compositions relues comme partout (ADR 0035) ;
-	// une composition illisible est ignorée, pas fatale
-	const read = readStoredSeriesMany(
-		(evaluations ?? []).flatMap((e) => (e.series ? [{ id: e.id, items: e.series.items }] : []))
+	return compositionPoints(
+		supabase,
+		(evaluations ?? []).flatMap((e) => (e.series ? [{ id: e.id, items: e.series.items }] : [])),
+		grade,
+		'evaluation'
 	);
+}
+
+/**
+ * Points du programme couverts par des séries travaillées en classe (outil
+ * 108) : même règle qu'une évaluation, les modèles PUBLIÉS de la composition.
+ */
+async function seriesCurriculumPoints(
+	supabase: Sb,
+	ids: string[],
+	grade: string | null
+): Promise<string[]> {
+	const { data, error } = await supabase.from('series').select('id, items').in('id', ids);
+	if (error) throw new Error(`reconcileAutoCoverage series: ${error.message}`);
+	return compositionPoints(supabase, data ?? [], grade, 'series');
+}
+
+/**
+ * Points des modèles PUBLIÉS de compositions de séries. Une composition
+ * illisible est ignorée, pas fatale (relue comme partout, ADR 0035).
+ */
+async function compositionPoints(
+	supabase: Sb,
+	compositions: { id: string; items: unknown }[],
+	grade: string | null,
+	context: string
+): Promise<string[]> {
+	const read = readStoredSeriesMany(compositions);
 	const templateIds = [...new Set([...read.values()].flatMap((r) => r.map((i) => i.templateId)))];
 	if (templateIds.length === 0) return [];
 
@@ -139,7 +178,7 @@ export async function evaluationCurriculumPoints(
 			.in('id', templateIds)
 			.order('id', { ascending: true })
 			.range(from, from + TEMPLATES_PAGE_SIZE - 1);
-		if (tplErr) throw new Error(`reconcileAutoCoverage evaluation templates: ${tplErr.message}`);
+		if (tplErr) throw new Error(`reconcileAutoCoverage ${context} templates: ${tplErr.message}`);
 		matching.push(...(page ?? []));
 		if (!page || page.length < TEMPLATES_PAGE_SIZE) break;
 	}
@@ -149,7 +188,7 @@ export async function evaluationCurriculumPoints(
 		supabase,
 		matching.map((t) => t.id),
 		grade,
-		'evaluation tags'
+		`${context} tags`
 	);
 }
 
@@ -171,9 +210,9 @@ export async function reconcileAutoCoverage(
 	// 1. what this entry's tagged activities point at
 	const { data: acts, error: actErr } = await supabase
 		.from('journal_entry_activities')
-		.select('kind, exercise_id, question_template_id, evaluation_id')
+		.select('kind, exercise_id, question_template_id, evaluation_id, series_id')
 		.eq('entry_id', entryId)
-		.in('kind', TAGGED_KINDS);
+		.in('kind', TAGGED_ACTIVITY_KINDS);
 	if (actErr) throw new Error(`reconcileAutoCoverage activities: ${actErr.message}`);
 
 	const activities = (acts ?? []) as ActivityRef[];
@@ -181,6 +220,8 @@ export async function reconcileAutoCoverage(
 	const templateIds = new Set(refsOf(activities, 'question', 'question_template_id'));
 	// Q29 : une activité « évaluation » pointe vers l'ÉVALUATION
 	const evaluationIds = new Set(refsOf(activities, 'assessment', 'evaluation_id'));
+	// Outil 108 : la série travaillée en classe
+	const seriesIds = refsOf(activities, 'series', 'series_id');
 
 	// 1bis. ce que le PROF A ÉCRIT dans la séance.
 	//
@@ -284,6 +325,12 @@ export async function reconcileAutoCoverage(
 			[...evaluationIds],
 			classGrade
 		)) {
+			desiredSet.add(pointId);
+		}
+	}
+
+	if (seriesIds.length > 0) {
+		for (const pointId of await seriesCurriculumPoints(supabase, seriesIds, classGrade)) {
 			desiredSet.add(pointId);
 		}
 	}
