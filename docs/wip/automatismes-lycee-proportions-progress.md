@@ -9,11 +9,10 @@
 
 _Mis à jour le 2026-11-30, chantier ouvert._
 
-- **État** : structure tranchée (§ 3), fiches de phase 0 publiées (§ 4) · **Prochaine action** : PR de
-  référentiel (renvoi 2-375) et gros lot, une fois les fiches tranchées · **En attente de David** : verdicts de
-  la page à cocher (§ 4) · **Pièges en cours** :
+- **État** : fiches validées (§ 4), PR de référentiel en cours (§ 5) · **Prochaine action** : revues, PR,
+  merge, `db:migrate`, puis gros lot (étape 5) · **En attente de David** : rien · **Pièges en cours** :
   aucun · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-proportions`,
-  `docs/automatismes-lycee-proportions`.
+  `feat/automatismes-lycee-proportions-renvoi`.
 
 ## 1. Cadrage
 
@@ -47,4 +46,12 @@ Page à cocher : <https://claude.ai/artifact/QnEJGyAfcVMVUvnHWcRfQB> (base `verd
 copie : [automatismes-lycee-proportions-fiches.md](automatismes-lycee-proportions-fiches.md). N1 comparer des
 proportions (2-375, niveau 2) · N2 reconnaître les calculs de p % de N et N3 comparer des p % de N (4-056,
 niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) · P4 `44a3062b` (1) · R rien.
-En attente des verdicts de David.
+**Verdict (David, 2026-11-30, « je valide »)** : les 8 fiches telles qu'écrites.
+
+## 5. PR de référentiel (2026-11-30)
+
+- Migration `20261130192051_automatismes_lycee_proportions_renvoi` : 2-375 dans les sept listes (2, 1_SPE,
+  1_GEN, 1_TECHNO, T_SPE, T_COMP, T_TECHNO) ; gardes (2-375 présent, sans référence avant) ; rollback écrit.
+- Test `automatismes-lycee-proportions-renvoi.test.ts` (6 cas) ; vu rouge en retirant T_TECHNO de la migration.
+  Migration inscrite dans `later-migrations.ts` ; fixtures des sept seeds de lycée complétées (une référence
+  chacune), comptes de 1gen (152) et ttechno (127). Aucun point neuf : bornes inchangées.
