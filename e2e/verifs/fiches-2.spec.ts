@@ -527,13 +527,15 @@ test('numérotation 1) a) i) — à l’écran, élève et prof : 1) puis a) pui
 	await student.goto(`/dashboard/student/worksheets/${decor.assignment}`);
 	await student.waitForLoadState('networkidle');
 	await student.getByRole('button', { name: /^Ouvrir la Corvée 1/ }).click();
-	await expect(student.getByText('Verifs2 première question').first()).toBeVisible();
+	await expect(
+		student.getByText('Verifs2 première question').locator('visible=true').first()
+	).toBeVisible();
 	expectRepeated(await displayedNumbers(student, 'body'), nested);
 	await student.screenshot({ path: `${SHOTS}/numerotation-eleve.png`, fullPage: true });
 	await student.goto(`/dashboard/student/worksheets/${decor.assignment}`);
 	await student.waitForLoadState('networkidle');
 	await student.getByRole('button', { name: /^Ouvrir la Corvée 2/ }).click();
-	await expect(student.getByText('Verifs2 plat un').first()).toBeVisible();
+	await expect(student.getByText('Verifs2 plat un').locator('visible=true').first()).toBeVisible();
 	expectRepeated(await displayedNumbers(student, 'body'), flat);
 	await student.context().close();
 
@@ -543,12 +545,14 @@ test('numérotation 1) a) i) — à l’écran, élève et prof : 1) puis a) pui
 	await page.goto(preview);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: /Corvée 1/ }).click();
-	await expect(page.getByText('Verifs2 première question').first()).toBeVisible();
+	await expect(
+		page.getByText('Verifs2 première question').locator('visible=true').first()
+	).toBeVisible();
 	await page.screenshot({ path: `${SHOTS}/numerotation-prof.png`, fullPage: true });
 	expectRepeated(await displayedNumbers(page, 'body'), nested);
 	await page.goto(preview);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: /Corvée 2/ }).click();
-	await expect(page.getByText('Verifs2 plat un').first()).toBeVisible();
+	await expect(page.getByText('Verifs2 plat un').locator('visible=true').first()).toBeVisible();
 	expectRepeated(await displayedNumbers(page, 'body'), flat);
 });

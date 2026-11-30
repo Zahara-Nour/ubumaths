@@ -1494,14 +1494,14 @@ test('#2023 — « retrouver: face, droite » : pas de perspective, une case par
 	page
 }, info) => {
 	await openBloc(page, CUBES_PATH);
-	const zone = rendered(page, 'Retrouver l’assemblage d’après ses vues (geste)');
+	const zone = rendered(page, 'Retrouver l’assemblage d’après deux vues (geste, plus difficile)');
 	// Pas de perspective : les vues de dessus, de face et de droite seulement
 	await expect(zone.locator('svg[aria-label="Assemblage de cubes en perspective"]')).toHaveCount(0);
 	await expect(zone.getByText('Vue de dessus')).toBeVisible();
 	await expect(zone.getByText('Vue de face')).toBeVisible();
 	await expect(zone.getByText('Vue de droite')).toBeVisible();
 	const inputs = zone.locator('input.cubes-saisie-entree');
-	// hauteurs 2 1 / 1 2 : quatre carreaux
+	// hauteurs 3 1 / 1 2 : quatre carreaux
 	await expect(inputs).toHaveCount(4);
 	for (let i = 0; i < 4; i++) {
 		await expect(inputs.nth(i), 'clavier numérique').toHaveAttribute('inputmode', 'numeric');
