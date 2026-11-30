@@ -10,6 +10,7 @@ couvre:
   - scripts/questions/sonde-collections.ts
   - scripts/lib/page-a-cocher.ts
   - scripts/lib/lot-questions.ts
+  - scripts/lib/lignes-a-sonder.ts
   - scripts/lib/migration-contenu.ts
   - scripts/questions/migration-contenu.ts
   - scripts/lib/migration-rangement.ts
@@ -286,6 +287,9 @@ Lot qui dessine des figures : `pnpm tsx scripts/questions/sonde-figures.ts --dir
 principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    `buildFigureScene`) → **0 problème** avant la page à cocher (erreurs de construction et textes
    refusés, `mtexte()` par exemple, qu'aucune spec ne voit).
+   Les deux sondes lisent aussi les figures et courbes posées dans un élément d'un bloc choix ou
+   associer (`scripts/lib/lignes-a-sonder.ts`, outil 87 : avant, une figure en choix n'était
+   jamais lue et la sonde rendait « 0 problème »).
    Lot de cubes ou de solides : `pnpm tsx scripts/questions/sonde-cubes.ts --dir …`, même principe,
    chaque bloc `cubes, `solide et ``patron (énoncé, options d'un choix, corrigé) passé à
    `parseEspaceContent` avec son genre → **0 problème** (un bloc d'affichage en erreur, « Solide
@@ -588,7 +592,6 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
   ` ```trig `, `{{p}}*pi/6` s'affiche sans simplification (précalculer la fraction). Étiquette de
   ` ```probtree ` : `G_1` s'écrit tel quel (indicé à l'écran et dans le PDF depuis le 2026-11-05) ;
   `\mathrm{G}_1` reste juste.
-- **`sonde-courbes` ne voit pas les courbes d'une case choix** : les relire dans l'aperçu.
 - **Pièges vus au CM1** (2026-10-27 au 2026-11-19) : ` ```tableau-croise ` affiche ses totaux par défaut →
   `totaux: non` dès que le total donne la réponse ; une case à « 04 » (minutes) est jugée « forme non optimale » par
   la règle `zeros` → `constraints.zeros: off` ; une plage négative (`-12..12`) ne se tire pas → tirer `x0`, puis
