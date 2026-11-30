@@ -50,7 +50,9 @@ export class LimitCommand extends BaseCommand {
 		const unreadable = typedExpressionRefusal(line.expression);
 		if (unreadable !== null) return refusal(unreadable);
 
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const ast = parse(line.expression, parserOptions).ast;
 		if (ast === undefined) return refusal(LIMIT_UNREADABLE);
 		const relation = relationRefusal(ast);

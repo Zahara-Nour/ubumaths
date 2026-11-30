@@ -9,7 +9,7 @@ import type { MathNode, RelationNode } from '../../types';
 import type { CommandContext, ErrorCode } from '../types';
 import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
 import { hideIndexedNames } from '../../common/indexed-names';
-import { createFunctionBinding, getFunctionNames, getFunction } from '../core/eval-state';
+import { getFunctionNames, getFunction } from '../core/eval-state';
 import type { EvalState } from '../core';
 import type { PipelineOptions } from '../core/pipeline';
 import { createDefaultRegistry } from '../commands';
@@ -87,6 +87,7 @@ import {
 import { rationalToNode } from '../../common/numeric';
 import { boundedComparison } from '../bounded-comparison';
 import { withFrenchErrors } from './french-errors';
+import { citesSessionDerivative, withSessionFunctions } from '../core/session-functions';
 import {
 	approximateDigitsOf,
 	approximateLatexOf,
@@ -273,6 +274,16 @@ function decimalFields(digits: ApproximateDigits | null): {
  * une unité cible (`.convert °` — le `°` y est l'unité, pas un angle à porter), ou un nom de
  * commande (`.help`).
  */
+/**
+ * `f(x) = …`, `g(x, y) = …` : un nom d'une lettre (indice possible), des
+ * paramètres d'une lettre, un seul « = ».
+ */
+const TYPED_DEFINITION =
+	/^([A-Za-z](?:_\d+)?)\s*\(\s*([A-Za-z](?:\s*,\s*[A-Za-z])*)\s*\)\s*=(?![=>])\s*(\S.*)$/s;
+
+/** Les commandes qui calculent sur `ctx.ast` : les fonctions de la session y sont dépliées. */
+const EXPANDING_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', 'expand']);
+
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 
 /** `y <- …`, `f(x) <- …` : une affectation à la flèche, qui ne lit pas d'hypothèse. */
@@ -517,11 +528,13 @@ export class WebReplEngine {
 			/^([a-zA-Z_][a-zA-Z0-9_]*)\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\s*\)\s*(:=|<-)\s*(.+)$/
 		);
 		if (funcDefMatch) {
-			const funcName = funcDefMatch[1];
-			const params = funcDefMatch[2].split(',').map((p) => p.trim());
-			const bodyExpr = funcDefMatch[4];
-			return this.executeInlineFunctionDefinition(funcName, params, bodyExpr);
+			return this.defineFunction(`${funcDefMatch[1]}(${funcDefMatch[2]}) = ${funcDefMatch[4]}`);
 		}
+
+		// `f(x) = 2x+3` définit f, comme dans l'Atelier (registre-reference, 2026-11-30) ;
+		// `f(2) = 4` et `sin(x) = 2` restent des tests d'égalité
+		const definition = this.typedDefinition(trimmedInput);
+		if (definition !== null) return this.defineFunction(definition);
 
 		// Handle equality/equivalence syntax: expr1 = expr2
 		// Matches = not preceded by <, >, !, :, = and not followed by =, >
@@ -688,7 +701,10 @@ export class WebReplEngine {
 			}
 
 			// For other commands, parse the argument as an expression
-			const parseResult = parse(args, this.parseOptions());
+			const parseResult = parse(args, {
+				...this.parseOptions(),
+				expandFunctions: EXPANDING_COMMANDS.has(command.name)
+			});
 
 			if (parseResult.ast) {
 				// La valeur remarquable d'un angle mesuré (`.simplify cos(420°)` → 1/2) : le moteur
@@ -777,45 +793,44 @@ export class WebReplEngine {
 	}
 
 	/**
-	 * Execute inline function definition: "f(x) := x^2" or "f(x) <- x^2"
-	 * Parses the body expression and stores it in evalState.functions.
+	 * La ligne `f(x) = …` qui DÉFINIT une fonction, écrite pour `.def` — ou
+	 * `null` : ce n'est pas une définition.
+	 *
+	 * La forme de l'Atelier (`DEFINITION`, `atelier/calcul.ts`) : un nom d'une
+	 * lettre, indice possible (`u_1`), des paramètres d'une lettre. Un nom de
+	 * plusieurs lettres (`sin(x) = 2`) reste un test, et se définit par `.def`.
+	 * Un paramètre qui a une valeur dans la session (`a := 2`, `f(a) = 4`) fait
+	 * de la ligne un test : f(2) vaut-il 4 ?
 	 */
-	private executeInlineFunctionDefinition(
-		funcName: string,
-		parameters: string[],
-		bodyExpr: string
-	): ReplExecutionResult {
-		const parseResult = parse(bodyExpr, this.parseOptions());
+	private typedDefinition(line: string): string | null {
+		const match = TYPED_DEFINITION.exec(line);
+		if (match === null) return null;
+		const [, name, typedParameters, body] = match;
+		const parameters = typedParameters.split(',').map((p) => p.trim());
+		if (parameters.some((parameter) => this.evalState.bindings.has(parameter))) return null;
+		return `${name}(${parameters.join(', ')}) = ${body}`;
+	}
 
-		if (parseResult.errors.length > 0 || !parseResult.ast) {
-			const error = parseResult.errors[0];
-
+	/** Définir une fonction par la commande `.def` : une seule écriture pour `f(x) = …`, `:=` et `.def`. */
+	private defineFunction(definition: string): ReplExecutionResult {
+		const command = this.registry.get('def');
+		if (!command) {
 			return {
 				success: false,
-				output: error?.message || 'Failed to parse expression',
-				error: {
-					code: error?.code || 'PARSE_ERROR',
-					message: error?.message || 'Failed to parse expression',
-					position: error?.position
-				}
+				output: 'Unknown command: def',
+				error: { code: 'UNKNOWN_COMMAND', message: 'Unknown command: def' }
 			};
 		}
-
-		// Par `createFunctionBinding` : le nom entre dans `functionNames`, et
-		// `k(x) := x+1` puis `k(1)` se calcule (revue)
-		createFunctionBinding(this.evalState, funcName, parameters, parseResult.ast);
-		this.lastAst = parseResult.ast;
-
-		// Format output
-		const paramsStr = parameters.join(', ');
-		const bodyStr = toCustom(parseResult.ast);
-		const output = `${funcName}(${paramsStr}) = ${bodyStr}`;
-
-		return {
-			success: true,
-			output,
-			ast: parseResult.ast
-		};
+		const result = command.execute({
+			ast: undefined,
+			input: definition,
+			format: 'latex',
+			options: {},
+			isRepl: true,
+			evalState: this.evalState
+		});
+		if (result.success && result.ast !== undefined) this.lastAst = result.ast;
+		return this.commandResultToReplResult(result);
 	}
 
 	/**
@@ -1039,6 +1054,12 @@ export class WebReplEngine {
 			}
 		}
 
+		// `f'(x)` tapée seule se calcule (`2x`), comme dans l'Atelier, et `f''(2)` aussi
+		// (le moteur ne connaît que la dérivée première) ; `f(x)` reste écrite
+		const read = citesSessionDerivative(result.ast, this.evalState)
+			? withSessionFunctions(result.ast, this.evalState)
+			: result.ast;
+
 		// Check if expression has variables and all are bound - auto-evaluate
 		const bindings = bindingsToRecord(this.evalState.bindings);
 		// `a_1` se nomme en entier, comme dans `getMissingBindings` (« variables: a_1 »)
@@ -1051,11 +1072,11 @@ export class WebReplEngine {
 
 		if (canAutoEvaluate) {
 			// Auto-evaluate since all variables are bound (or no variables)
-			return this.createAutoEvaluationResult(result.ast);
+			return this.createAutoEvaluationResult(read);
 		}
 
 		// Expression has unbound variables - show simple output
-		return this.createExpressionDisplayResult(result.ast, variables);
+		return this.createExpressionDisplayResult(read, variables);
 	}
 
 	/**

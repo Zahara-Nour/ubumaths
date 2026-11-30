@@ -55,11 +55,11 @@ export class FnsCommand extends BaseCommand {
 		if (funcNames.length === 0) {
 			return {
 				success: true,
-				output: colors.dim('No functions defined')
+				output: colors.dim('Aucune fonction définie.')
 			};
 		}
 
-		const lines: string[] = [colors.bold('Functions:')];
+		const lines: string[] = [colors.bold('Fonctions :')];
 
 		// Sort function names alphabetically
 		const sortedNames = [...funcNames].sort();
