@@ -1,0 +1,47 @@
+{
+	"id": "39028797-99c5-44b9-bda7-6a2bca3f2857",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle",
+		"point": "1SPE-299"
+	},
+	"title": "Approcher e avec la suite (1 + 1/n)^n en Python",
+	"description": "Écrire en Python le terme (1 + 1/n)^n par des multiplications, le premier rang où il approche e à eps près, la liste des termes de rang 1, 10, 100…",
+	"grades": ["1_SPE"],
+	"level": 9,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La suite $u_n = \\left(1 + \\dfrac{1}{n}\\right)^n$ (pour $n \\geqslant 1$) donne des valeurs approchées du nombre $\\mathrm{e}$.\n\nÉcris la fonction `u(n)` qui calcule $u_n$ SANS l'opérateur `**` : en multipliant $n$ fois par $1 + \\dfrac{1}{n}$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: u\ndepart: |\n  def u(n):\n      p = ...\n      for k in range(...):\n          ...\n      return p\nsolution: |\n  def u(n):\n      p = 1\n      for k in range(n):\n          p = p * (1 + 1 / n)\n      return p\nessais: u(1) ; u(2) ; u(10) ; u(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part de `p = 1` et on multiplie `n` fois par $1 + \\dfrac{1}{n}$ : `p = p * (1 + 1 / n)`. Le facteur ne change pas d'un tour à l'autre : c'est `n`, pas `k`, qui y figure.",
+					"Les parenthèses comptent : `p * 1 + 1 / n` ajoute $\\dfrac{1}{n}$ au lieu de multiplier."
+				]
+			},
+			"hint": "Une puissance $n$-ième, c'est $n$ multiplications par le même nombre."
+		},
+		{
+			"statement": "La suite $u_n = \\left(1 + \\dfrac{1}{n}\\right)^n$ est croissante et tend vers $\\mathrm{e} \\approx 2{,}718$ ; le programme importe la valeur de $\\mathrm{e}$ (`e`).\n\nÉcris la fonction `rang(eps)` qui renvoie le plus petit entier $n \\geqslant 1$ tel que $\\mathrm{e} - u_n <$ `eps`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: rang\ndepart: |\n  from math import e\n\n  def rang(eps):\n      n = 1\n      while ...:\n          ...\n      return n\nsolution: |\n  from math import e\n\n  def rang(eps):\n      n = 1\n      while e - (1 + 1 / n)**n >= eps:\n          n = n + 1\n      return n\nessais: rang(1) ; rang(0.5) ; rang(0.1) ; rang(0.01) ; rang(0.001)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Tant que l'écart $\\mathrm{e} - u_n$ est au moins `eps`, on passe au rang suivant : `while e - (1 + 1 / n)**n >= eps: n = n + 1`. La boucle s'arrête au premier $n$ où l'écart passe sous `eps`.",
+					"Comme $u_n < \\mathrm{e}$, l'écart $\\mathrm{e} - u_n$ est positif : pas besoin de `abs`."
+				]
+			},
+			"hint": "La boucle tourne tant que la précision n'est PAS atteinte."
+		},
+		{
+			"statement": "La suite $u_n = \\left(1 + \\dfrac{1}{n}\\right)^n$ donne des valeurs approchées de $\\mathrm{e}$.\n\nÉcris la fonction `approximations(p)` qui renvoie la liste $[u_1, u_{10}, u_{100}, \\ldots, u_{10^p}]$ ($p + 1$ termes). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: approximations\ndepart: |\n  def approximations(p):\n      L = []\n      for k in range(...):\n          n = ...\n          ...\n      return L\nsolution: |\n  def approximations(p):\n      L = []\n      for k in range(p + 1):\n          n = 10**k\n          L.append((1 + 1 / n)**n)\n      return L\nessais: approximations(0) ; approximations(2) ; approximations(5)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour `k` de $0$ à $p$ (`range(p + 1)`), le rang vaut $n = 10^k$ : `n = 10**k`. On ajoute $u_n$ : `(1 + 1 / n)**n`, avec ses parenthèses."
+				]
+			},
+			"hint": "Les rangs $1, 10, 100, \\ldots$ sont les puissances $10^k$ pour $k = 0, 1, \\ldots, p$."
+		}
+	]
+}

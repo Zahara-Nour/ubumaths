@@ -251,6 +251,37 @@ describe('buildSerie — grille yohaku à remplir (chantier `outil-yohaku`)', ()
 	});
 });
 
+describe('buildSerie — échiquier à construire (chantier `outil-echiquier`)', () => {
+	const echiquiers = new Map([
+		[
+			'echiquier',
+			modele(
+				'echiquier',
+				[
+					'Construis l’échiquier.',
+					'',
+					'```echiquier',
+					'lignes: prix unitaire ; masse ; prix total',
+					'colonnes: pommes',
+					'cases: 3 €/kg ; 5 kg ; ?',
+					'construire: oui',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('énoncé : le bloc sans case: ni solution: ; corrigé : solution: oui, une seule fois', () => {
+		const serie = buildSerie(echiquiers, [{ templateId: 'echiquier', seed: 1 }]);
+		expect(serie.statement).toContain('```echiquier');
+		expect(serie.statement).toContain('construire: oui');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.statement).not.toContain('solution');
+		expect(serie.solution.match(/solution\s*:/g)).toEqual(['solution:']);
+		expect(serie.solution).toContain('solution: oui');
+	});
+});
+
 describe('buildSerie — motif à continuer (chantier `outil-motif-suivant`)', () => {
 	const motifs = new Map([
 		[
@@ -314,5 +345,92 @@ describe('buildSerie — formule de tableur (chantier `outil-formule-tableur`)',
 		expect(serie.statement).not.toContain('solution');
 		expect(serie.solution).toContain('solution: oui');
 		expect(serie.solution.match(/solution\s*:/g)).toEqual(['solution:']);
+	});
+});
+
+describe('buildSerie — robot à exécuter (outil n° 104)', () => {
+	const MODELE = new Map([
+		[
+			'executer',
+			modele(
+				'executer',
+				[
+					'Où s’arrête le robot ?',
+					'',
+					'```robot',
+					'quadrillage: 6 x 5',
+					'codage: avance-pivote',
+					'départ: 1, 1, droite',
+					'executer: avance de 3, pivote à gauche, avance de 2',
+					'couleurs: rouge 4, 3',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('énoncé : le bloc et son code, sans case: ; corrigé : la case d’arrivée en vert, le code dessous', () => {
+		const serie = buildSerie(MODELE, [{ templateId: 'executer', seed: 1 }]);
+		expect(serie.statement).toContain('executer: avance de 3');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.solution).not.toContain('executer:');
+		expect(serie.solution).toContain('arrivée: 4, 3');
+		expect(serie.solution).toContain('couleurs: rouge 4, 3');
+		expect(serie.solution).toMatch(
+			/Code : \*\*avance de 3, pivote à gauche, avance de 2\*\*, le robot s’arrête sur la case verte\./
+		);
+	});
+
+	it('corrigé : robot ramené à son départ, le quadrillage reste lisible (pas d’arrivée sur le départ)', () => {
+		const retour = new Map([
+			[
+				'retour',
+				modele(
+					'retour',
+					[
+						'Où ?',
+						'',
+						'```robot',
+						'quadrillage: 4 x 4',
+						'départ: 2, 2',
+						'executer: → ↑ ← ↓',
+						'```'
+					].join('\n')
+				)
+			]
+		]);
+		const serie = buildSerie(retour, [{ templateId: 'retour', seed: 1 }]);
+		expect(serie.solution).not.toContain('arrivée:');
+		expect(serie.solution).not.toContain('executer:');
+		expect(serie.solution).toContain('le robot revient sur sa case de départ.');
+	});
+});
+
+describe('buildSerie — schéma en barres à compléter (outil n° 32)', () => {
+	const schema = new Map([
+		[
+			'schema',
+			modele(
+				'schema',
+				[
+					'Complète le schéma.',
+					'',
+					'```schema-barres',
+					'Tom : ?',
+					'Léa : ? ; ?12',
+					'total : ?84',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('deux cases ; énoncé : le bloc sans case: ni solution: ; corrigé : solution: oui', () => {
+		const serie = buildSerie(schema, [{ templateId: 'schema', seed: 1 }]);
+		expect(serie.statement).toContain('```schema-barres');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.statement).not.toContain('solution');
+		expect(serie.solution).toContain('solution: oui');
+		expect(serie.solution).not.toMatch(/case\s*:/);
 	});
 });

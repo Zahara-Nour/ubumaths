@@ -1,0 +1,47 @@
+{
+	"id": "3907ac69-1528-4be0-8c81-328271db631b",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle",
+		"point": "1SPE-298"
+	},
+	"title": "Programmer la méthode d'Euler pour l'exponentielle en Python",
+	"description": "Écrire en Python la méthode d'Euler pour l'exponentielle : valeur après n pas, liste des valeurs, approximation de exp(x) en n pas",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La fonction exponentielle vérifie $\\exp' = \\exp$ et $\\exp(0) = 1$ ; pour $h$ petit, $\\exp(x + h) \\approx \\exp(x) + h\\,\\exp(x)$. La méthode d'Euler part de $y = 1$ (en $x = 0$) et remplace $n$ fois $y$ par $y + h\\,y$.\n\nÉcris la fonction `euler(h, n)` qui renvoie la valeur de $y$ obtenue, valeur approchée de $\\exp(n h)$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: euler\ndepart: |\n  def euler(h, n):\n      y = 1\n      for k in range(...):\n          ...\n      return y\nsolution: |\n  def euler(h, n):\n      y = 1\n      for k in range(n):\n          y = y + h * y\n      return y\nessais: euler(0.5, 1) ; euler(0.1, 10) ; euler(0.01, 100) ; euler(-0.2, 5)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part de `y = 1`, c'est $\\exp(0)$. Chaque étape avance de $h$ : $\\exp(x + h) \\approx y + h\\,y$, d'où `y = y + h * y`, répété `n` fois.",
+					"`y + h * y` revient à multiplier `y` par $1 + h$."
+				]
+			},
+			"hint": "Comme $\\exp' = \\exp$, la pente en $x$ vaut $y$ lui-même : $y$ augmente de $h \\times y$."
+		},
+		{
+			"statement": "Méthode d'Euler pour l'exponentielle : on part de $y_0 = 1$ et $y_{k+1} = y_k + h\\,y_k$, où $y_k$ est une valeur approchée de $\\exp(k h)$.\n\nÉcris la fonction `euler(h, n)` qui renvoie la liste $[y_0, y_1, \\ldots, y_n]$. Utilise une boucle `for` et `append`.\n\n```python-a-ecrire\nfonction: euler\ndepart: |\n  def euler(h, n):\n      y = 1\n      L = [y]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def euler(h, n):\n      y = 1\n      L = [y]\n      for k in range(n):\n          y = y + h * y\n          L.append(y)\n      return L\nessais: euler(0.5, 0) ; euler(0.5, 3) ; euler(0.1, 10) ; euler(-0.25, 4)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La liste contient déjà $y_0 = 1$. À chaque tour, on calcule le terme suivant (`y = y + h * y`) puis on l'ajoute (`L.append(y)`) : $n$ tours pour finir à $y_n$."
+				]
+			},
+			"hint": "Calcule le nouveau `y` avant de l'ajouter : la liste commence déjà par $y_0$."
+		},
+		{
+			"statement": "Pour approcher $\\exp(x)$ par la méthode d'Euler en $n$ étapes, on prend le pas $h = \\dfrac{x}{n}$, on part de $y = 1$ et on remplace $n$ fois $y$ par $y + h\\,y$.\n\nÉcris la fonction `approche(x, n)` qui renvoie la valeur de $y$ obtenue. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: approche\ndepart: |\n  def approche(x, n):\n      h = ...\n      y = 1\n      for k in range(...):\n          ...\n      return y\nsolution: |\n  def approche(x, n):\n      h = x / n\n      y = 1\n      for k in range(n):\n          y = y + h * y\n      return y\nessais: approche(1, 1) ; approche(1, 10) ; approche(2, 4) ; approche(-1, 1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour aller de $0$ à $x$ en $n$ pas égaux, le pas vaut $h = \\dfrac{x}{n}$ : `h = x / n`.",
+					"Puis $n$ étapes d'Euler : `y = y + h * y`."
+				]
+			},
+			"hint": "Combien mesure chacun des $n$ pas pour aller de $0$ à $x$ ?"
+		}
+	]
+}

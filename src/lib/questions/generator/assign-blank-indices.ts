@@ -61,6 +61,8 @@ import { findRobotsToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import { findSchemasBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
+import { findEchiquiersAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { findVariationsToFill } from '#lib/ubumark/parser/variation-table-parser.ts';
@@ -315,6 +317,12 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	if (findTableursARemplir(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('tableur')}`);
 	}
+	if (findSchemasBarresACompleter(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('schema-barres')}`);
+	}
+	if (findEchiquiersAConstruire(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('echiquier')}`);
+	}
 	if (findMotifsAConstruire(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('motif')}`);
 	}
@@ -445,8 +453,10 @@ const NESTED_BLOCK_NAMES: Record<BuildKind, string> = {
 	labyrinthe: 'Un labyrinthe à parcourir',
 	yohaku: 'Une grille à remplir',
 	tableur: 'Une formule de tableur',
+	echiquier: 'Un échiquier à construire',
 	motif: 'Un motif à continuer',
-	python: 'Un programme Python'
+	python: 'Un programme Python',
+	'schema-barres': 'Un schéma en barres à compléter'
 };
 
 const buildNestedMessage = (kind: BuildKind) =>
@@ -585,8 +595,13 @@ function markBuildBlocks(statement: string): {
 		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
 		...findTableursARemplir(statement).map((b) => ({ ...b, kind: 'tableur' as const })),
+		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
 		...findMotifsAConstruire(statement).map((b) => ({ ...b, kind: 'motif' as const })),
-		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const }))
+		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const })),
+		...findSchemasBarresACompleter(statement).map((b) => ({
+			...b,
+			kind: 'schema-barres' as const
+		}))
 	].sort((a, b) => a.startIndex - b.startIndex);
 	const errors = found.filter((b) => b.nested).map((b) => buildNestedMessage(b.kind));
 	// Courbe dans un élément d'un bloc fermé par ``` : même message que l'aperçu
@@ -822,7 +837,8 @@ export function assignBlankIndices(
 								build.kind === 'trous' ||
 								build.kind === 'courbe' ||
 								build.kind === 'trig' ||
-								build.kind === 'tableur') && {
+								build.kind === 'tableur' ||
+								build.kind === 'schema-barres') && {
 								point
 							})
 						};
@@ -850,6 +866,7 @@ export function assignBlankIndices(
 								build.kind === 'labyrinthe' ||
 								build.kind === 'yohaku' ||
 								build.kind === 'tableur' ||
+								build.kind === 'echiquier' ||
 								build.kind === 'motif' ||
 								build.kind === 'python'
 								? 'text'

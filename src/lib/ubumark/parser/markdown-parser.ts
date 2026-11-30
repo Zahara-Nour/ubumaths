@@ -145,6 +145,12 @@ import {
 	parseTableurContent,
 	isTableurBlockStart
 } from './tableur-parser';
+import {
+	findEchiquierBlocks,
+	parseEchiquier,
+	parseEchiquierContent,
+	isEchiquierBlockStart
+} from './echiquier-parser';
 import { findMotifBlocks, parseMotif, parseMotifContent, isMotifBlockStart } from './motif-parser';
 import {
 	findPartageBlocks,
@@ -576,6 +582,7 @@ function parseBlocks(
 	const labyrintheBlocks = findLabyrintheBlocks(lines);
 	const yohakuBlocks = findYohakuBlocks(lines);
 	const tableurBlocks = findTableurBlocks(lines);
+	const echiquierBlocks = findEchiquierBlocks(lines);
 	const motifBlocks = findMotifBlocks(lines);
 	const pythonAEcrireBlocks = findPythonAEcrireBlocks(lines);
 	const engrenagesBlocks = findEngrenagesBlocks(lines);
@@ -616,6 +623,7 @@ function parseBlocks(
 		{ ranges: labyrintheBlocks, parse: parseLabyrinthe, language: 'labyrinthe' },
 		{ ranges: yohakuBlocks, parse: parseYohaku, language: 'yohaku' },
 		{ ranges: tableurBlocks, parse: parseTableur, language: 'tableur' },
+		{ ranges: echiquierBlocks, parse: parseEchiquier, language: 'echiquier' },
 		{ ranges: motifBlocks, parse: parseMotif, language: 'motif' },
 		{
 			ranges: pythonAEcrireBlocks,
@@ -703,6 +711,7 @@ function parseBlocks(
 			...labyrintheBlocks,
 			...yohakuBlocks,
 			...tableurBlocks,
+			...echiquierBlocks,
 			...motifBlocks,
 			...pythonAEcrireBlocks,
 			...engrenagesBlocks,
@@ -736,6 +745,7 @@ function parseBlocks(
 			...findLabyrintheBlocks(originalLines),
 			...findYohakuBlocks(originalLines),
 			...findTableurBlocks(originalLines),
+			...findEchiquierBlocks(originalLines),
 			...findMotifBlocks(originalLines),
 			...findPythonAEcrireBlocks(originalLines),
 			...findEngrenagesBlocks(originalLines),
@@ -1953,6 +1963,12 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'tableur'
 	},
 	{
+		is: isEchiquierBlockStart,
+		find: findEchiquierBlocks,
+		parse: parseEchiquier,
+		language: 'echiquier'
+	},
+	{
 		is: isMotifBlockStart,
 		find: findMotifBlocks,
 		parse: parseMotif,
@@ -2264,6 +2280,10 @@ function parseContentWithCodeBlocks(
 			// Feuille de tableur dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
 			blocks.push(parseTableurContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'echiquier') {
+			// Échiquier dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseEchiquierContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'motif') {
 			// Motif dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans case
 			// (bloc en retrait), l'élève n'y répond pas

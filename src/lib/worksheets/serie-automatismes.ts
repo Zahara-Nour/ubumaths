@@ -79,6 +79,14 @@ import {
 } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir, parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findTableursARemplir, parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
+import {
+	findSchemasBarresACompleter,
+	parseSchemaBarresContent
+} from '#lib/ubumark/parser/schema-barres-parser.ts';
+import {
+	findEchiquiersAConstruire,
+	parseEchiquierContent
+} from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire, parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { cheminDit } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import {
@@ -204,6 +212,8 @@ function reponse(
 const CASE_LINE = /^\s*case\s*:/;
 /** `produire: oui` d'un robot : retirée au corrigé (le quadrillage seul) */
 const PRODUIRE_LINE = /^\s*produire\s*:/i;
+/** `executer:` d'un robot à exécuter : `arrivée:` au corrigé (la case d'arrivée en vert) */
+const EXECUTER_LINE = /^(\s*)ex[ée]cuter\s*:/i;
 /** `parcourir: oui` d'un labyrinthe : `solution: oui` au corrigé (le bon chemin teinté) */
 const PARCOURIR_LINE = /^\s*parcourir\s*:/i;
 const SOLUTION_LINE = /^\s*solution\s*:/i;
@@ -582,7 +592,10 @@ function trousAFiger(
  * Robots à produire (```robot, `produire: oui`) : à l'énoncé, le bloc sans `case:` (le PDF
  * dessine le quadrillage, puis « Écris le code : » et 15 cases vides) ; au corrigé
  * (`corrige`), le quadrillage seul (`produire:` retirée) et « Un code juste : … » dessous —
- * le CODE de la réponse attendue, jamais la scène qui le précède. Une case par robot. Bloc en
+ * le CODE de la réponse attendue, jamais la scène qui le précède. Robot à exécuter
+ * (`executer:`, outil n° 104) : à l'énoncé, le bloc sans `case:` (le PDF écrit le code et « Fais
+ * une croix… ») ; au corrigé, `executer:` devient `arrivée:` (la case où il s'arrête, en vert) et
+ * « Code : …, le robot s'arrête sur la case verte. » dessous. Une case par robot. Bloc en
  * retrait ou cité, sans fin, illisible, ou réponse attendue illisible → refus.
  */
 function robotsAFiger(
@@ -604,15 +617,32 @@ function robotsAFiger(
 			throw refus(`robot à produire illisible (${node.errors.map((e) => e.message).join(' ; ')})`);
 		}
 		cases += 1;
-		const corps = bloc.body.filter(
-			(ligne) => !CASE_LINE.test(ligne) && !(corrige && PRODUIRE_LINE.test(ligne))
-		);
+		const attendue = instance.blanks?.[node.caseIndex]?.expectedAnswer ?? '';
+		const lu = corrige ? readExpectedRobotAnswer(attendue) : null;
+		if (corrige && lu === null) throw refus('robot à produire : réponse attendue illisible');
+		const arrivee = lu?.mode === 'executer' ? lu.scene.arrivee : null;
+		// Robot ramené à son départ : pas d'`arrivée:` (refusée sur le départ), le texte le dit
+		const auDepart =
+			arrivee !== null &&
+			lu !== null &&
+			arrivee.col === lu.scene.depart.col &&
+			arrivee.ligne === lu.scene.depart.ligne;
+		const corps = bloc.body
+			.filter((ligne) => !CASE_LINE.test(ligne) && !(corrige && PRODUIRE_LINE.test(ligne)))
+			.filter((ligne) => !(auDepart && EXECUTER_LINE.test(ligne)))
+			.map((ligne) => {
+				const executer = EXECUTER_LINE.exec(ligne);
+				if (!executer || arrivee === null) return ligne;
+				return `${executer[1]}arrivée: ${arrivee.col}, ${arrivee.ligne}`;
+			});
 		const suite: string[] = [];
-		if (corrige) {
-			const attendue = instance.blanks?.[node.caseIndex]?.expectedAnswer ?? '';
-			const lu = readExpectedRobotAnswer(attendue);
-			if (lu === null) throw refus('robot à produire : réponse attendue illisible');
-			suite.push('', `Un code juste : **${lu.solution}**`);
+		if (lu !== null) {
+			suite.push(
+				'',
+				lu.mode === 'executer'
+					? `Code : **${lu.solution}**, le robot ${auDepart ? 'revient sur sa case de départ' : 's’arrête sur la case verte'}.`
+					: `Un code juste : **${lu.solution}**`
+			);
 		}
 		// Corps du bloc, sa fin (```), puis le code juste au corrigé
 		const fin = bloc.startIndex + bloc.body.length + 1;
@@ -740,6 +770,23 @@ function tableursARemplir(modele: string, texte: string, corrige: boolean) {
 	);
 }
 
+/** Échiquiers à construire : tableau vide et listes à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function echiquiersAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findEchiquiersAConstruire(texte),
+		'échiquier à construire',
+		(corps) => {
+			const node = parseEchiquierContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.map((e) => e.message).join(' ; ')
+				: 1;
+		}
+	);
+}
+
 /** Motifs à continuer : grille vide à l'énoncé, `solution: oui` au corrigé (une case chacun) */
 function motifsAConstruire(modele: string, texte: string, corrige: boolean) {
 	return reponsesDessinees(
@@ -753,6 +800,23 @@ function motifsAConstruire(modele: string, texte: string, corrige: boolean) {
 			return node.errors.length > 0 || node.spec === null
 				? node.errors.map((e) => e.message).join(' ; ')
 				: 1;
+		}
+	);
+}
+
+/** Schémas en barres à compléter : cadres vides à l'énoncé, nombres écrits au corrigé ; une case par nombre caché */
+function schemasACompleter(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findSchemasBarresACompleter(texte),
+		'schéma en barres à compléter',
+		(corps) => {
+			const node = parseSchemaBarresContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.join(' ; ')
+				: node.spec.cases.length;
 		}
 	);
 }
@@ -927,15 +991,22 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	const tableursEnonce = tableursARemplir(template.id, yohakusEnonce.texte, false);
 	const tableursCorrige = tableursARemplir(template.id, yohakusCorrige.texte, true);
 
-	// Horloge à régler, barres à construire : vides à l'énoncé, réponse en vert au corrigé
-	// Motif à continuer : grille vide à l'énoncé, l'étape attendue dessinée au corrigé
-	const motifsEnonce = motifsAConstruire(template.id, tableursEnonce.texte, false);
-	const motifsCorrige = motifsAConstruire(template.id, tableursCorrige.texte, true);
+	// Échiquier à construire : tableau vide et listes à l'énoncé, le tableau de l'auteur au corrigé
+	const echiquiersEnonce = echiquiersAConstruire(template.id, tableursEnonce.texte, false);
+	const echiquiersCorrige = echiquiersAConstruire(template.id, tableursCorrige.texte, true);
 
+	// Motif à continuer : grille vide à l'énoncé, l'étape attendue dessinée au corrigé
+	const motifsEnonce = motifsAConstruire(template.id, echiquiersEnonce.texte, false);
+	const motifsCorrige = motifsAConstruire(template.id, echiquiersCorrige.texte, true);
+
+	// Horloge à régler, barres à construire : vides à l'énoncé, réponse en vert au corrigé
 	const horlogesEnonce = horlogesARegler(template.id, motifsEnonce.texte, false);
 	const horlogesCorrige = horlogesARegler(template.id, motifsCorrige.texte, true);
 	const barresEnonce = barresAConstruire(template.id, horlogesEnonce.texte, false);
 	const barresCorrige = barresAConstruire(template.id, horlogesCorrige.texte, true);
+	// Schéma en barres à compléter : cadres vides à l'énoncé, nombres écrits au corrigé
+	const schemasEnonce = schemasACompleter(template.id, barresEnonce.texte, false);
+	const schemasCorrige = schemasACompleter(template.id, barresCorrige.texte, true);
 
 	// Chaque case attendue doit être remplacée, ni plus ni moins (un marqueur d'une
 	// autre convention, `<<expr:…>>`, laisserait sinon une question sans case)
@@ -952,19 +1023,21 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		labyrinthesEnonce.cases +
 		yohakusEnonce.cases +
 		tableursEnonce.cases +
+		echiquiersEnonce.cases +
 		motifsEnonce.cases +
 		horlogesEnonce.cases +
-		barresEnonce.cases;
+		barresEnonce.cases +
+		schemasEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {
 		throw new Error(
 			`${template.id} : ${cases} case(s) dans l'énoncé pour ${instance.blanks?.length ?? 0} réponse(s) attendue(s)`
 		);
 	}
 
-	const enonce = barresEnonce.texte
+	const enonce = schemasEnonce.texte
 		.replace(PLACEHOLDER, `\\text{${BLANK_TEXT}}`)
 		.replace(TEXT_BLANK, BLANK_TEXT);
-	const corrige = barresCorrige.texte
+	const corrige = schemasCorrige.texte
 		.replace(PLACEHOLDER, (_m, i: string) => reponse(instance, Number(i), true, minDigits))
 		.replace(TEXT_BLANK, (_m, i: string) => reponse(instance, Number(i), false, minDigits));
 

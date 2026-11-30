@@ -18,6 +18,7 @@ import { FIGURE_AXES_MARGIN_PX, FIGURE_LABEL_FONT_PX, FIGURE_PIXEL_WIDTH } from 
 import { colorForScreen } from '#lib/theme/named-colors.ts';
 import { FIGURE_DEFAULT_COLOR, type FigureScene } from './figure-scene';
 import { localizeFigureText } from './figure-text-locale';
+import { moveToSvg, type FigureMoveSvg } from './figure-moves';
 import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
 import {
 	angleToSVG,
@@ -125,6 +126,9 @@ export interface FrameSegment {
 	y2: number;
 }
 
+/** Rayon d'un point du papier pointé, en px de la fenêtre (outil 30) */
+export const GRID_DOT_RADIUS_PX = 1.6;
+
 /**
  * Repère à l'écran (mêmes mesures que ```courbe), en px de la FENÊTRE : les
  * flèches et les étiquettes peuvent sortir de [0 ; width] × [0 ; height], dans
@@ -132,6 +136,8 @@ export interface FrameSegment {
  */
 export interface FigureFrameSvg {
 	gridLines: FrameSegment[];
+	/** Papier pointé : un point par nœud (centres en px), à la place des lignes */
+	gridDots: { cx: number; cy: number }[];
 	axisLines: FrameSegment[];
 	/** Pointes de flèche (attribut `points` d'un polygone) */
 	arrowheads: string[];
@@ -149,6 +155,10 @@ export interface FigureSvg {
 	margin?: number;
 	/** Axes et grille ; absent sans repère (rendu historique inchangé) */
 	frame?: FigureFrameSvg;
+	/** Pièces déplacées (`deplacer(…)`, outil n° 70) : l'écran rejoue leur déplacement */
+	moves?: FigureMoveSvg[];
+	/** Taille des noms et textes, en unités de la fenêtre (13 × `labelScale`) : `font-size` de la vue */
+	labelFontPx: number;
 }
 
 // ============================================================================
@@ -184,10 +194,10 @@ function runsOf(text: string): { runs?: TextRun[] } {
 	return hasCombiningAccent(text) ? { runs: splitCombiningAccents(text) } : {};
 }
 
-/** Chasse estimée d'une lettre à 13 px : majuscule plus large que minuscule */
-function letterAdvancePx(ch: string): number {
+/** Chasse estimée d'une lettre à 13 px × `scale` : majuscule plus large que minuscule */
+function letterAdvancePx(ch: string, scale: number): number {
 	const em = ch !== ch.toLowerCase() ? 0.68 : /\d/.test(ch) ? 0.55 : 0.52;
-	return em * FIGURE_LABEL_FONT_PX;
+	return em * FIGURE_LABEL_FONT_PX * scale;
 }
 
 export interface AccentTspan {
@@ -204,7 +214,11 @@ export interface AccentTspan {
  * suivant revient sur la ligne de base, juste après la lettre. La chasse totale
  * reste celle de la lettre (l'ancrage `middle` / `end` reste juste).
  */
-export function accentTspans(runs: readonly TextRun[]): AccentTspan[] {
+export function accentTspans(
+	runs: readonly TextRun[],
+	/** Agrandissement des noms et textes (`figureLabelScale`) : décalages en proportion */
+	scale = 1
+): AccentTspan[] {
 	const out: AccentTspan[] = [];
 	/** Retour à faire sur le morceau suivant (après une flèche) */
 	let pending: { dx: number; dy: number } | null = null;
@@ -216,16 +230,18 @@ export function accentTspans(runs: readonly TextRun[]): AccentTspan[] {
 			pending = null;
 			continue;
 		}
-		const base = letterAdvancePx(run.base);
+		const base = letterAdvancePx(run.base, scale);
+		const advance = ACCENT_ADVANCE_PX * scale;
+		const rise = ACCENT_RISE_PX * scale;
 		out.push(withPending({ text: run.base, className: 'figure-accent-base' }));
 		const r = (n: number) => Math.round(n * 100) / 100;
 		out.push({
 			text: ACCENT_GLYPH[run.accent],
 			className: 'figure-accent',
-			dx: r(-(base + ACCENT_ADVANCE_PX) / 2),
-			dy: -ACCENT_RISE_PX
+			dx: r(-(base + advance) / 2),
+			dy: -r(rise)
 		});
-		pending = { dx: r((base - ACCENT_ADVANCE_PX) / 2), dy: ACCENT_RISE_PX };
+		pending = { dx: r((base - advance) / 2), dy: r(rise) };
 	}
 	return out;
 }
@@ -239,17 +255,27 @@ export function frameToSvg(
 	frame: NonNullable<FigureScene['frame']>,
 	toPx: (x: number, y: number) => { x: number; y: number },
 	width: number,
-	height: number
+	height: number,
+	/** Agrandissement des graduations (`figureLabelScale`) : écarts à l'axe en proportion */
+	scale = 1
 ): FigureFrameSvg {
 	const out: FigureFrameSvg = {
 		gridLines: [],
+		gridDots: [],
 		axisLines: [],
 		arrowheads: [],
 		tickLines: [],
 		tickLabels: []
 	};
 	const r = (n: number) => Math.round(n * 100) / 100;
-	if (frame.grid) {
+	if (frame.grid?.dotted) {
+		for (const x of frame.grid.xs) {
+			for (const y of frame.grid.ys) {
+				const p = toPx(x, y);
+				out.gridDots.push({ cx: r(p.x), cy: r(p.y) });
+			}
+		}
+	} else if (frame.grid) {
 		for (const x of frame.grid.xs) {
 			const px = r(toPx(x, 0).x);
 			out.gridLines.push({ x1: px, y1: 0, x2: px, y2: height });
@@ -273,7 +299,12 @@ export function frameToSvg(
 		const x = r(toPx(t.value, 0).x);
 		out.tickLines.push({ x1: x, y1: ax - TICK_HALF_PX, x2: x, y2: ax + TICK_HALF_PX });
 		if (t.label !== null) {
-			out.tickLabels.push({ x, y: ax + X_TICK_LABEL_DY_PX, text: t.label, anchor: 'middle' });
+			out.tickLabels.push({
+				x,
+				y: r(ax + X_TICK_LABEL_DY_PX * scale),
+				text: t.label,
+				anchor: 'middle'
+			});
 		}
 	}
 	for (const t of axes.ticks.y) {
@@ -281,8 +312,8 @@ export function frameToSvg(
 		out.tickLines.push({ x1: ay - TICK_HALF_PX, y1: y, x2: ay + TICK_HALF_PX, y2: y });
 		if (t.label !== null) {
 			out.tickLabels.push({
-				x: ay - Y_TICK_LABEL_DX_PX,
-				y: y + Y_TICK_LABEL_DY_PX,
+				x: r(ay - Y_TICK_LABEL_DX_PX * scale),
+				y: r(y + Y_TICK_LABEL_DY_PX * scale),
 				text: t.label,
 				anchor: 'end'
 			});
@@ -290,8 +321,8 @@ export function frameToSvg(
 	}
 	if (axes.originLabel) {
 		out.tickLabels.push({
-			x: ay - Y_TICK_LABEL_DX_PX,
-			y: ax + X_TICK_LABEL_DY_PX,
+			x: r(ay - Y_TICK_LABEL_DX_PX * scale),
+			y: r(ax + X_TICK_LABEL_DY_PX * scale),
 			text: 'O',
 			anchor: 'end'
 		});
@@ -311,8 +342,35 @@ function screenColor(color: string): string {
 	return colorForScreen(color) ?? SCREEN_DEFAULT_COLOR;
 }
 
-export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
+/** Agrandissement des noms au plus : une figure très réduite garde des noms à sa mesure */
+const MAX_LABEL_SCALE = 2.5;
+
+/**
+ * Outil n° 37 : agrandissement des noms, textes et graduations pour qu'ils gardent
+ * leur taille (13 px, 10 px) à l'écran quand la figure est réduite (téléphone).
+ * `windowWidth` = largeur dessinée de la fenêtre, `renderedWidth` = largeur
+ * affichée, en px ; inconnue (0, rendu serveur) → 1. `marginPx` = marge des axes :
+ * agrandie elle aussi, elle garde sa taille à l'écran et seule la fenêtre est
+ * réduite. Arrondi au vingtième : pas de nouveau dessin à chaque pixel de
+ * redimensionnement.
+ */
+export function figureLabelScale(windowWidth: number, renderedWidth: number, marginPx = 0): number {
+	if (!(renderedWidth > 0) || !(windowWidth > 0)) return 1;
+	const room = renderedWidth - 2 * marginPx;
+	if (room <= 0) return MAX_LABEL_SCALE;
+	const raw = windowWidth / room;
+	if (raw <= 1) return 1;
+	return Math.min(MAX_LABEL_SCALE, Math.round(raw * 20) / 20);
+}
+
+export function figureToSvg(
+	scene: FigureScene,
+	size: FigureSize,
+	/** `figureLabelScale` de la vue ; 1 = taille d'origine */
+	labelScale = 1
+): FigureSvg {
 	const { figure, viewport, elements } = scene;
+	const labelFontPx = FIGURE_LABEL_FONT_PX * labelScale;
 	const width = FIGURE_PIXEL_WIDTH[size];
 	const height = Math.round(
 		(width * (viewport.yMax - viewport.yMin)) / (viewport.xMax - viewport.xMin)
@@ -460,7 +518,7 @@ export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
 			const off = el.labelOffset
 				? { dx: el.labelOffset.dx, dy: -el.labelOffset.dy }
 				: labelOffset(dir, sty.pointSize + 3, sty.pointSize + 2);
-			const placed = svgTextPlacement(svg.cx + off.dx, svg.cy - off.dy, dir, FIGURE_LABEL_FONT_PX);
+			const placed = svgTextPlacement(svg.cx + off.dx, svg.cy - off.dy, dir, labelFontPx);
 			shapes.push({
 				elementId: el.id,
 				color,
@@ -483,12 +541,7 @@ export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
 		if (!svg) continue;
 		const text = localizeFigureText(svg.text, scene.locale);
 		const sty = resolveStyle(el, figure.defaults);
-		const placed = svgTextPlacement(
-			svg.x,
-			svg.y,
-			textAnchorDirection(el.textAnchor),
-			FIGURE_LABEL_FONT_PX
-		);
+		const placed = svgTextPlacement(svg.x, svg.y, textAnchorDirection(el.textAnchor), labelFontPx);
 		shapes.push({
 			elementId: el.id,
 			color: screenColor(sty.color),
@@ -503,12 +556,16 @@ export function figureToSvg(scene: FigureScene, size: FigureSize): FigureSvg {
 		});
 	}
 
-	if (!scene.frame) return { width, height, shapes };
+	const moves = scene.moves?.map((m) => moveToSvg(m, (x, y) => transformer.mathToSvg(x, y)));
+	const withMoves = moves ? { moves } : {};
+	if (!scene.frame) return { width, height, shapes, labelFontPx, ...withMoves };
 	return {
 		width,
 		height,
 		shapes,
-		margin: scene.frame.axes ? FIGURE_AXES_MARGIN_PX : 0,
-		frame: frameToSvg(scene.frame, (x, y) => transformer.mathToSvg(x, y), width, height)
+		labelFontPx,
+		...withMoves,
+		margin: scene.frame.axes ? FIGURE_AXES_MARGIN_PX * labelScale : 0,
+		frame: frameToSvg(scene.frame, (x, y) => transformer.mathToSvg(x, y), width, height, labelScale)
 	};
 }

@@ -32,6 +32,7 @@ import { robotEntry } from './robot';
 import { labyrintheEntry } from './labyrinthe';
 import { yohakuEntry } from './yohaku';
 import { tableurEntry } from './tableur';
+import { echiquierEntry } from './echiquier';
 import { motifEntry } from './motif';
 import { pythonAEcrireEntry } from './python-a-ecrire';
 import { boxPlotEntry, statChartEntry } from './stat-chart';
@@ -72,6 +73,7 @@ export const BLOCK_CATALOG: BlockCatalogEntry[] = [
 	labyrintheEntry,
 	yohakuEntry,
 	tableurEntry,
+	echiquierEntry,
 	motifEntry,
 	pythonAEcrireEntry,
 	engrenagesEntry

@@ -80,10 +80,13 @@ import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { expectedYohakuAnswer } from '#lib/ubumark/utils/yohaku-answer.ts';
 import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
 import { expectedTableurAnswer } from '#lib/ubumark/utils/tableur-answer.ts';
+import { parseEchiquierContent } from '#lib/ubumark/parser/echiquier-parser.ts';
+import { expectedEchiquierAnswer } from '#lib/ubumark/utils/echiquier-answer.ts';
 import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { expectedMotifAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { parsePythonAEcrireContent } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { expectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
+import { parseSchemaBarresContent } from '#lib/ubumark/parser/schema-barres-parser.ts';
 
 // Constantes
 
@@ -143,6 +146,10 @@ export function buildCaseCount(kind: BuildKind, source: string): number {
 		const spec = parseStatChartContent('boite-a-moustaches', source).spec;
 		return Math.max(1, spec ? boxPlotCaseCount(spec) : 1);
 	}
+	// Schéma en barres : une case par nombre caché (`?12`)
+	if (kind === 'schema-barres') {
+		return Math.max(1, parseSchemaBarresContent(source).spec?.cases.length ?? 1);
+	}
 	return 1;
 }
 
@@ -183,12 +190,15 @@ export function buildAnswerOf(
 		return { answer: expectedCalculAnswer(node.spec.essais, node.spec.attendu, node.spec.niveau) };
 	}
 	if (kind === 'robot') {
-		// Robot à produire : la scène et un code le plus court (le juge rejoue celui de l'élève)
+		// Robot à produire : la scène et un code le plus court (le juge rejoue celui de l'élève) ;
+		// à exécuter (outil n° 104) : la scène, la case où le robot s'arrête et son code
 		const node = parseRobotContent(source);
 		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
 		if (node.errors.length > 0) return { errors: node.errors.map((e) => e.message) };
-		if (node.spec?.solution == null) return { errors: ['arrivée: absente'] };
-		return { answer: expectedRobotAnswer(node.spec, node.spec.solution) };
+		if (node.spec === null || (node.spec.solution === null && node.spec.executer === null)) {
+			return { errors: ['arrivée: absente'] };
+		}
+		return { answer: expectedRobotAnswer(node.spec) };
 	}
 	if (kind === 'labyrinthe') {
 		// Labyrinthe à parcourir : la grille, l'entrée et le bon chemin (le juge suit la règle)
@@ -236,16 +246,35 @@ export function buildAnswerOf(
 		}
 		return { answer: expectedYohakuAnswer(node.spec) };
 	}
+	if (kind === 'echiquier') {
+		// Échiquier à construire : le tableau de l'auteur (en-têtes et données)
+		const node = parseEchiquierContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		if (node.spec.masque)
+			return { errors: ['échiquier masqué : écris lignes:, colonnes:, cases:'] };
+		return { answer: expectedEchiquierAnswer(node.spec) };
+	}
 	if (kind === 'python') {
-		// Programme Python : la fonction, la solution de l'auteur, les essais et les exigences
-		// (le navigateur rejoue les deux programmes sur chaque essai)
+		// Programme Python : la fonction, la solution de l'auteur, les essais, les exigences et
+		// la tolérance (le navigateur rejoue les deux programmes sur chaque essai)
 		const node = parsePythonAEcrireContent(source);
 		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
 		if (node.errors.length > 0 || node.spec === null) {
 			return { errors: node.errors.map((e) => e.message) };
 		}
-		const { fonction, solution, essais, exiger } = node.spec;
-		return { answer: expectedPythonAnswer({ fonction, solution, essais, exiger }) };
+		const { fonction, solution, essais, exiger, tolerance } = node.spec;
+		return {
+			answer: expectedPythonAnswer({
+				fonction,
+				solution,
+				essais,
+				exiger,
+				...(tolerance !== undefined && { tolerance })
+			})
+		};
 	}
 	if (kind === 'line') {
 		const { node, errors } = parseNumberLineContent(source);
@@ -324,6 +353,16 @@ export function buildAnswerOf(
 		const rank = node.spec.toPlace?.[point];
 		if (rank === undefined) return { errors: ['placer: absent'] };
 		return { answer: String(node.spec.data[rank].value) };
+	}
+	if (kind === 'schema-barres') {
+		// Nombre caché de rang `point` (`?2,5` → `2.5`, `?1 000` → `1000`)
+		const node = parseSchemaBarresContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.spec === null) return { errors: node.errors };
+		const value = node.spec.cases[point];
+		if (value === undefined) return { errors: ['nombre caché absent'] };
+		if (value === '') return { errors: [MASKED_IN_TEMPLATE] };
+		return { answer: value.replace(/\s/g, '').replace(',', '.') };
 	}
 	if (kind === 'boite-a-moustaches') {
 		const node = parseStatChartContent('boite-a-moustaches', source);

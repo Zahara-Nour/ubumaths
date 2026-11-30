@@ -321,6 +321,63 @@ describe('Échelle choisie par l’élève (axe: à choisir, § 24-25)', () => {
 		expect(probe.values).toEqual(['2', '', '', '18']);
 	});
 
+	it('petites données : les boutons 1, 2, 5, 10 seulement', async () => {
+		const screen = await render(BarresPlacer, {
+			target: mainElement(),
+			props: { node: node(...VILLES) }
+		});
+		const choices = [
+			...screen.container.querySelectorAll('[role="group"][aria-label="Échelle"] button')
+		];
+		expect(choices.map((b) => b.textContent?.trim())).toEqual(['1', '2', '5', '10']);
+	});
+
+	describe('grandes données (outil 36)', () => {
+		const CANTINES = [
+			'lundi = 340',
+			'mardi = 520',
+			'jeudi = 760',
+			'vendredi = 410',
+			'axe: à choisir',
+			'placer: toutes'
+		];
+
+		it('boutons 10, 20, 25, 50, 100 ; choisir 100 : axe jusqu’à 1000, barres de 10 en 10', async () => {
+			const { probe, answers } = answersProbe(5);
+			const screen = await render(BarresPlacer, {
+				target: mainElement(),
+				props: { node: node(...CANTINES), answers: answers() }
+			});
+			const root = screen.container;
+			const choices = [...root.querySelectorAll('[role="group"][aria-label="Échelle"] button')];
+			expect(choices.map((b) => b.textContent?.trim())).toEqual(['10', '20', '25', '50', '100']);
+			await userEvent.click(button(root, 'Une graduation vaut 100'));
+			expect(probe.values[0]).toBe('100');
+			await expect.poll(() => tickLabels(root).at(-1)).toBe('1000');
+			tapAt(root, 'lundi', 343, 1000);
+			await expect.poll(() => probe.values[1]).toBe('340');
+			await userEvent.click(button(root, 'Monter la barre lundi de 10'));
+			await userEvent.click(button(root, 'Monter la barre lundi de 10'));
+			await userEvent.click(button(root, 'Descendre la barre lundi de 10'));
+			expect(probe.values[1]).toBe('350');
+		});
+
+		it('échelle 100 au lieu de 50 : le pas reste celui de l’échelle juste (5)', async () => {
+			const { probe, answers } = answersProbe(3);
+			const screen = await render(BarresPlacer, {
+				target: mainElement(),
+				props: {
+					node: node('A = 345', 'B = 120', 'axe: à choisir', 'placer: toutes'),
+					answers: answers()
+				}
+			});
+			const root = screen.container;
+			await userEvent.click(button(root, 'Une graduation vaut 100'));
+			await userEvent.click(button(root, 'Monter la barre A de 5'));
+			expect(probe.values[1]).toBe('5');
+		});
+	});
+
 	it('correction : la phrase de l’échelle et le diagramme juste à son échelle', async () => {
 		const statement = ['```barres', 'case: 0', ...VILLES, '```'].join('\n') as ResolvedMarkdown;
 		const blanks: InstanceBlank[] = ['5', '42', '35', '18'].map((v) => ({

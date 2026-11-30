@@ -9,18 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 2 publié._
+_Mis à jour le 2026-11-30, après #3486 (rangement du lot 3, `db:migrate` fait)._
 
-- **État** : lots 1 (listes) et 2 (suites) publiés en prod (§ 3 ter, § 3 quinquies). Aucun worktree ouvert.
-- **Prochaine action** : lot 3 (analyse : 279, 288, 298, 299, table du § 2), forme et rangement déjà tranchés
-  (D1, D2) ; nouveau worktree `ubumaths-wt-questions-1spe-programmes-analyse` depuis `origin/main`, même démarche
-  que le lot 2 (§ 3 quater). Puis lot 4 (probabilités).
-- **En attente de David** : rien.
+- **État** : lots 1 et 2 publiés. v0.121.0 en prod (tolérance #3459, lot 3 #3462). Lot 3 : 4 brouillons en prod
+  sur leur nœud avec leur point (§ 3 octies).
+- **Prochaine action** : relecture du lot 3 par David, puis garde des niveaux et `publier-lot.ts` (lancés par David).
+- **En attente de David** : relecture dans `/dev/modeles?statut=draft&titre=Python` (les 4 modèles, rien d'autre).
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. La case compare
-  SANS tolérance ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre du moteur ;
-  `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
-- **Worktree / branche** : aucun (ceux du lot 2 retirés, fichiers d'essai effacés à la demande de David).
+  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
+  `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
+  du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
+  Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
+- **Worktree / branche** : aucun (celui du rangement retiré par `pr:merger`).
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -156,6 +156,57 @@ brouillons sur leur nœud, chacun avec son seul point, `updated_at` inchangé.
 
 Relecture : David « je valide la relecture » (2026-11-30), aucun « À revoir » en base. Garde des niveaux et
 `publier-lot.ts` lancés par David (le mode auto refuse même la simulation) ; vérifié : les 5 `published`.
+
+## 3 sexies. Lot 3 : tolérance des décimaux (2026-11-30)
+
+Blocage trouvé avant d'écrire le lot : le juge de la case (`reference_solution` du worker) compare les nombres
+avec `eps_abs = eps_rel = 0`. Mesuré en Python : Newton `x - (x**2 - 2)/(2*x)` → `1.4142135623730951`,
+`(x + 2/x)/2` → `1.414213562373095` ; Euler `y * (1 + h)` → `2.5937424601000023`, `y + h*y` → `2.5937424601` ;
+sécantes avec `10**-k` ou `0.1**k` : listes différentes. Trois choix posés (tolérance dans la case, `round(x, 6)`
+imposé, résultats entiers seulement) ; David : « je te suis » → la tolérance.
+
+Outil : clé `tolérance:` (ou `tolerance:`, nombre de ]0 ; 0,001], virgule acceptée ; borne baissée de 1 à 0,001 après la revue :
+absolue ET relative, elle vaut aussi pour les entiers, 0,01 laissait passer 151 pour 150) du bloc ` ```python-a-ecrire ` →
+`spec.tolerance` → réponse attendue (`tolerance`, Zod `positive().max(MAX_TOLERANCE)`, absente : exact comme avant) → le juge
+passe `tolerance: { eps_abs: t, eps_rel: t }` au worker (déjà prêt, validé par son schéma). Tests : parseur,
+réponse attendue, juge simulé, génération ; vrai Pyodide (`judge-python-case-real`, `RUN_PYODIDE_REAL=1`) :
+Newton écrit autrement faux sans tolérance, juste avec, Newton faux toujours faux. Catalogue (réglage + exemple
+Newton), `ubumark.md`, `questions.md`, `outils-manquants.md` § 4.
+
+## 3 septies. Lot 3 : analyse (2026-11-30)
+
+Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-3.py` → `scripts/questions/1spe-programmes-3/`
+(4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
+niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point.
+
+| Modèle                                                       | Point | Nœud                                       | Niv. | Variations                                                            |
+| ------------------------------------------------------------ | ----- | ------------------------------------------ | ---- | --------------------------------------------------------------------- |
+| Écrire la liste des pentes des sécantes en Python            | 279   | Fonctions › Dérivation › taux de variation | 6    | liste de pas donnée ; pas 1, 0,1, …, 10⁻ⁿ ; pas divisé par 2          |
+| Programmer la méthode de Newton en Python                    | 288   | Fonctions › Dérivation › tangente          | 6    | n étapes (x² − c) ; dérivée de x³ − c à écrire ; arrêt \|f(x)\| < eps |
+| Programmer la méthode d'Euler pour l'exponentielle en Python | 298   | Fonctions › Fonction exponentielle         | 3    | y après n pas ; liste [y₀, …, yₙ] ; exp(x) en n pas (h = x/n)         |
+| Approcher e avec la suite (1 + 1/n)^n en Python              | 299   | Fonctions › Fonction exponentielle         | 9    | uₙ par n multiplications ; premier n avec e − uₙ < eps ; u₁, u₁₀, …   |
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, même règle que le worker avec `tolérance: 1e-9`) : sur tous les tirages, la
+  solution répond ; le départ et 3 ou 4 erreurs typiques par variation ratent ; **2 variantes justes** par
+  variation (autre écriture) passent. Contre-épreuve à tolérance nulle : ces variantes sont refusées sur 279,
+  288 et 298 (Newton `(x + c/x)/2`, Euler `y * (1 + h)`, `0.1**k`…) : la tolérance sert.
+- **`create-questions` en simulation** (base locale) : 4/4 importables. Aperçus (`question:specs --apercu 30`) :
+  1 235 formules (97 distinctes), accolades équilibrées, 0 refusée par `validateLatex`.
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome ; essai temporaire `e2e/verifs/lot-1spe-programmes.spec.ts`
+  - `lot-1spe-cas.json`, non commités) : les 12 solutions et 24 variantes justes → « Juste », les 43 erreurs
+    typiques → « Faux » : 79/79 (2,9 min).
+
+## 3 octies. Lot 3 en prod : brouillons et rangement (2026-11-30)
+
+`pnpm deploy:prod` (v0.121.0, demandé par David) : tolérance et lot 3 en prod. Brouillons créés par David
+(`create-questions --publier`, `--dir` absolu du worktree de rangement) : 4803228a (279), 49060516 (288),
+3907ac69 (298), 39028797 (299) ; relevés en prod (draft, sans nœud). Migration générée
+`20261130200604_questions_1spe_programmes_3_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
+`security-auditor` : rien de bloquant. Accès : personne de plus (brouillons). Mergée (#3486). `db:migrate` lancé par
+David ; vérifié en prod : les 4 brouillons sur leur nœud (taux de variation, tangente, Fonction exponentielle ×2),
+chacun avec son seul point, `updated_at` inchangé.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 

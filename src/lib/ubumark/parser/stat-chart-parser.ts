@@ -64,6 +64,7 @@ import {
 	STAT_CHART_INDICATORS,
 	STAT_CHART_KINDS,
 	STAT_CHART_LABELS,
+	STAT_CHART_PIE_SHAPES,
 	STAT_CHART_LIMITS,
 	STAT_CHART_READINGS,
 	type StatChartBlockRange,
@@ -74,6 +75,7 @@ import {
 	type StatChartIssue,
 	type StatChartKind,
 	type StatChartLabels,
+	type StatChartPieShape,
 	type StatChartNode,
 	type StatChartReading,
 	type StatChartSpec,
@@ -99,7 +101,7 @@ import { BINOMIAL_MAX_N } from '#lib/statistics/binomial.ts';
 import { GEOMETRIC_MAX_K } from '#lib/statistics/geometric.ts';
 import { UNIFORM_MAX_VALUES } from '#lib/statistics/uniform.ts';
 import { carreauGrid, usesCarreaux } from '../utils/stat-chart-carreaux';
-import { SCALE_STEPS, adaptedScale, scaleAxis } from '../utils/barres-placer';
+import { adaptedScale, largestChosenAxis, scaleAxis, scaleSnap } from '../utils/barres-placer';
 import { isMaskedValue } from '../utils/masked-value';
 import { isOnGraduation } from '../utils/boxplot-placer';
 
@@ -115,6 +117,8 @@ interface Options {
 	showValues: boolean;
 	color: CourbeColor;
 	labels: StatChartLabels;
+	/** Circulaire : `forme:` (outil 88) */
+	pieShape: StatChartPieShape;
 	areaLegend: { value: number; unit: string | null } | null;
 	direction: StatChartDirection;
 	reading: StatChartReading;
@@ -237,6 +241,7 @@ const OPTION_KEYS = [
 	'valeurs',
 	'couleur',
 	'etiquettes',
+	'forme',
 	'legende',
 	'sens',
 	'lecture',
@@ -287,6 +292,7 @@ const OPTION_KINDS: Partial<Record<OptionKey, readonly StatChartKind[]>> = {
 	valeurs: ['barres', 'histogramme'],
 	couleur: ['barres', 'histogramme', 'frequences-cumulees'],
 	etiquettes: ['circulaire'],
+	forme: ['circulaire'],
 	legende: ['histogramme'],
 	sens: ['frequences-cumulees', 'effectifs'],
 	lecture: ['frequences-cumulees'],
@@ -784,6 +790,9 @@ function applyOption(kind: StatChartKind, key: OptionKey, value: string, options
 		case 'etiquettes':
 			options.labels = oneOf(value, STAT_CHART_LABELS, 'étiquette');
 			return;
+		case 'forme':
+			options.pieShape = oneOf(value, STAT_CHART_PIE_SHAPES, 'forme');
+			return;
 		case 'sens':
 			options.direction = oneOf(value, STAT_CHART_DIRECTIONS, 'sens');
 			return;
@@ -1053,12 +1062,22 @@ function checkBarsToPlace(
 				'axe : à choisir seulement avec placer: toutes (l’élève construit tout le diagramme)'
 			);
 		}
-		const highest = scaleAxis(SCALE_STEPS[SCALE_STEPS.length - 1]).max;
+		const highest = largestChosenAxis();
 		const over = data.find((d) => d.value > highest);
 		if (over) {
 			return fail(
 				over.line,
-				`la barre ${over.label} (${formatForMessage(over.value)}) dépasse ${highest} : aucune échelle à choisir ne rentre`
+				`la barre ${over.label} (${groupNumberText(String(over.value), ' ')}) dépasse ${groupNumberText(String(highest), ' ')} : aucune échelle à choisir ne rentre`
+			);
+		}
+		// Outil 36 : sur l'échelle juste, les barres montent de son pas (100 : de 10 en 10)
+		const best = adaptedScale(data.map((d) => d.value));
+		const snap = best === null ? 1 : scaleSnap(best);
+		const unreachable = data.find((d) => d.value % snap !== 0);
+		if (best !== null && unreachable) {
+			return fail(
+				unreachable.line,
+				`avec une graduation de ${best}, les barres vont de ${snap} en ${snap} : la barre ${unreachable.label} (${formatForMessage(unreachable.value)}) est impossible à construire`
 			);
 		}
 	}
@@ -3451,6 +3470,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		showValues: false,
 		color: 'bleu',
 		labels: 'pourcentages',
+		pieShape: 'disque',
 		areaLegend: null,
 		direction: 'croissantes',
 		reading: 'aucune',
@@ -4131,7 +4151,8 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 					axis,
 					toPlace,
 					chooseScale,
-					...(solvedBars !== undefined && { solvedBars })
+					...(solvedBars !== undefined && { solvedBars }),
+					...(options.pieShape === 'demi-disque' && { pieShape: 'demi-disque' as const })
 				}
 			: null;
 

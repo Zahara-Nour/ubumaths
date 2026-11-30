@@ -86,7 +86,7 @@ import { measureCorrection } from './measure';
 import { segmentMeasureCorrection, segmentMeasureRuler } from './segment-measure';
 import { triangleMeasureCorrection, type TriangleMeasureCorrection } from './triangle-measures';
 import { segmentLengthRuler, segmentLengthSolution } from './segment-length';
-import { symmetrySolution, type FigureShapes } from './symmetry';
+import { symmetryCircles, symmetrySolution, type FigureShapes } from './symmetry';
 
 /** Rayon d'aimantation, en pixels À L'ÉCRAN (un doigt d'enfant sur tablette) */
 export const SNAP_RADIUS_PX = 24;
@@ -796,7 +796,9 @@ export function solutionLines(
 			return [];
 		}
 		if (check.kind === 'droite') return lineSolution([check], expected);
-		if (check.kind === 'symetrique') return symmetrySolution(check, points, shapes);
+		if (check.kind === 'symetrique' || check.kind === 'translation') {
+			return symmetrySolution(check, points, shapes);
+		}
 		if (check.kind === 'triangle') {
 			return isCopyCheck(check)
 				? copySolution(check, points, shapes)
@@ -870,7 +872,17 @@ export function solutionCircles(
 	points: ReadonlyMap<string, Position>,
 	shapes?: FigureShapes
 ): CircleSolution[] {
-	return circleSolution(checks.filter(isCircleCheck), expected, points, shapes);
+	// Outil n° 1 : les cercles images d'un symétrique, sans médiatrices
+	const symmetric = checks.flatMap((check) =>
+		check.kind === 'symetrique'
+			? symmetryCircles(check, points, shapes).map((c, i) => ({
+					name: `symetrique-${i}`,
+					...c,
+					mediatrices: []
+				}))
+			: []
+	);
+	return [...circleSolution(checks.filter(isCircleCheck), expected, points, shapes), ...symmetric];
 }
 
 /** Les arcs à tracer (outil n° 84) : centre, départ, angle balayé (sens trigonométrique) */

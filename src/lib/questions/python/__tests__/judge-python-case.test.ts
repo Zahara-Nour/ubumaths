@@ -87,6 +87,17 @@ describe('judgePythonCase — nominal', () => {
 		expect(calls[2].behavior).toMatchObject({ generator: { code: '(10000,)' } });
 	});
 
+	it('tolérance : écart absolu ou relatif passé au worker à chaque essai ; sans : aucune', async () => {
+		const avec = executor([]);
+		await judgePythonCase(CODE, { ...ATTENDU, tolerance: 1e-9 }, avec.exec);
+		for (const call of avec.calls) {
+			expect(call.behavior).toMatchObject({ tolerance: { eps_abs: 1e-9, eps_rel: 1e-9 } });
+		}
+		const sans = executor([]);
+		await judgePythonCase(CODE, ATTENDU, sans.exec);
+		expect(sans.calls[0].behavior).not.toHaveProperty('tolerance');
+	});
+
 	it('plusieurs arguments, aucun argument : le tuple des arguments', async () => {
 		const { exec, calls } = executor([]);
 		await judgePythonCase(

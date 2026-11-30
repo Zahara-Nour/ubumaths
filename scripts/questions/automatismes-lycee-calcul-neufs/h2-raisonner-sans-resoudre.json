@@ -1,0 +1,370 @@
+{
+	"id": "911fab6d-e392-4789-a819-29666ed9c082",
+	"title": "Raisonner sans tout résoudre",
+	"description": "Utiliser une égalité ou une inégalité sans calculer l'inconnue : la valeur de 6x + 10 quand 3x + 5 = 14 (le multiple d'une égalité), le plus petit entier n tel que an − b > c (seuil non entier) (pièges : second membre non multiplié, terme sans x oublié, borne stricte)",
+	"grades": ["2"],
+	"level": 8,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On sait que ${{a}}x+{{b}}={{c}}$.\n\nSans chercher à calculer $x$, donne la valeur de ${{eval:k*a}}x+{{eval:k*b}}{{if:w==1|+{{d}}|}}$.\n\n${{eval:k*a}}x+{{eval:k*b}}{{if:w==1|+{{d}}|}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*q+r+b"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["r<a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*c+w*d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+w*d}}",
+							"message": "Si on multiplie le membre de gauche par un nombre, il faut multiplier celui de droite par le même nombre.",
+							"label": "Second membre non multiplié"
+						},
+						{
+							"answer": "{{eval:k*c-k*b+b+w*d}}",
+							"message": "Le terme sans $x$ est multiplié lui aussi : tout le membre de gauche est multiplié par le même nombre.",
+							"label": "Terme sans x non multiplié"
+						},
+						{
+							"answer": "{{eval:k*c+k*b+w*d}}",
+							"message": "Le terme sans $x$ est déjà compris dans le membre de gauche : tu l'as compté deux fois.",
+							"label": "Terme sans x compté deux fois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Inutile de calculer $x$ (ce n'est pas un entier). ${{eval:k*a}}x+{{eval:k*b}}$ est le produit par ${{k}}$ de ${{a}}x+{{b}}$ :",
+					"${{eval:k*a}}x+{{eval:k*b}}={{k}}\\times({{a}}x+{{b}})={{k}}\\times{{c}}={{eval:k*c}}$.",
+					"{{if:w==1|On ajoute ensuite ${{d}}$ : ${{eval:k*c}}+{{d}}$.|Le résultat est donc ${{eval:k*c}}$.}}",
+					"${{eval:k*a}}x+{{eval:k*b}}{{if:w==1|+{{d}}|}}=\\textcolor{{{color:primary.0}}}{{{solution}}}$"
+				]
+			},
+			"hint": "Compare l'expression demandée à ${{a}}x+{{b}}$ : par quel nombre faut-il multiplier le membre de gauche pour passer de l'une à l'autre ?"
+		},
+		{
+			"statement": "Quel est le plus petit entier $n$ tel que ${{a}}n-{{b}}>{{c}}$ ?\n\n$n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "6..20"
+				},
+				{
+					"name": "q",
+					"expression": "8..20"
+				},
+				{
+					"name": "r",
+					"expression": "1..7"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*q+r-b"
+				}
+			],
+			"conditions": ["r<a", "c>b", "b>=2*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q}}",
+							"message": "Le seuil n'est pas un entier : sa partie entière ne convient pas, l'entier d'après est le premier qui convient.",
+							"label": "Partie entière du seuil"
+						},
+						{
+							"answer": "{{eval:floor(c/a)+1}}",
+							"message": "Le nombre retranché à gauche passe de l'autre côté en s'ajoutant : tu l'as oublié.",
+							"label": "Nombre retranché oublié"
+						},
+						{
+							"answer": "{{eval:floor((c-b)/a)+1}}",
+							"message": "Le nombre retranché à gauche passe de l'autre côté en s'ajoutant, il ne s'y retranche pas.",
+							"label": "Nombre retranché des deux côtés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute ${{b}}$ aux deux membres : ${{a}}n>{{eval:b+c}}$, soit $n>\\dfrac{ {{eval:b+c}} }{ {{a}} }$.",
+					"${{a}}\\times{{q}}={{eval:a*q}}$ et ${{a}}\\times{{eval:q+1}}={{eval:a*(q+1)}}$ : ${{eval:b+c}}$ est compris entre ces deux nombres, donc le seuil est entre ${{q}}$ et ${{eval:q+1}}$. Le seuil n'est pas entier : ${{q}}$ est trop petit, ${{eval:q+1}}$ convient.",
+					"Le plus petit entier est $\\textcolor{{{color:primary.0}}}{{{solution}}}$."
+				]
+			},
+			"hint": "Isole $n$ en ajoutant ${{b}}$ aux deux membres, puis repère entre quels entiers se trouve le seuil."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v1 : 4x + 3 = 12, 12x + 9 = 36",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"q": "2",
+				"r": "1",
+				"c": "12",
+				"k": "3",
+				"w": "0",
+				"d": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "v1 : second membre non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"q": "2",
+				"r": "1",
+				"c": "12",
+				"k": "3",
+				"w": "0",
+				"d": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si on multiplie le membre de gauche par un nombre, il faut multiplier celui de droite par le même nombre."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "v1 : terme sans x non multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"q": "2",
+				"r": "1",
+				"c": "12",
+				"k": "3",
+				"w": "0",
+				"d": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ est multiplié lui aussi : tout le membre de gauche est multiplié par le même nombre."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "v1 : terme sans x compté deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"q": "2",
+				"r": "1",
+				"c": "12",
+				"k": "3",
+				"w": "0",
+				"d": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ est déjà compris dans le membre de gauche : tu l'as compté deux fois."
+			},
+			"answers": ["45"]
+		},
+		{
+			"description": "v1 : 7x + 4 = 20, 14x + 8 + 3 = 43",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"q": "2",
+				"r": "2",
+				"c": "20",
+				"k": "2",
+				"w": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["43"]
+		},
+		{
+			"description": "v1 : second membre non multiplié (avec d)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"q": "2",
+				"r": "2",
+				"c": "20",
+				"k": "2",
+				"w": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si on multiplie le membre de gauche par un nombre, il faut multiplier celui de droite par le même nombre."
+			},
+			"answers": ["23"]
+		},
+		{
+			"description": "v1 : terme sans x non multiplié (avec d)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"q": "2",
+				"r": "2",
+				"c": "20",
+				"k": "2",
+				"w": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ est multiplié lui aussi : tout le membre de gauche est multiplié par le même nombre."
+			},
+			"answers": ["39"]
+		},
+		{
+			"description": "v1 : terme sans x compté deux fois (avec d)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"q": "2",
+				"r": "2",
+				"c": "20",
+				"k": "2",
+				"w": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ est déjà compris dans le membre de gauche : tu l'as compté deux fois."
+			},
+			"answers": ["51"]
+		},
+		{
+			"description": "v2 : 4n − 9 > 42, n > 12,75",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"q": "12",
+				"r": "3",
+				"c": "42"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "v2 : partie entière",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"q": "12",
+				"r": "3",
+				"c": "42"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil n'est pas un entier : sa partie entière ne convient pas, l'entier d'après est le premier qui convient."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "v2 : nombre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"q": "12",
+				"r": "3",
+				"c": "42"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre retranché à gauche passe de l'autre côté en s'ajoutant : tu l'as oublié."
+			},
+			"answers": ["11"]
+		},
+		{
+			"description": "v2 : nombre retranché",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"q": "12",
+				"r": "3",
+				"c": "42"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre retranché à gauche passe de l'autre côté en s'ajoutant, il ne s'y retranche pas."
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "v2 : 5n − 11 > 41",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "11",
+				"q": "10",
+				"r": "2",
+				"c": "41"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["11"]
+		}
+	],
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": null
+	}
+}

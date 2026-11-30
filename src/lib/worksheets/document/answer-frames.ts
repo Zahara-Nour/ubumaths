@@ -146,6 +146,7 @@ function nodeLines(node: ASTNode): number {
 		case 'labyrinthe':
 		case 'yohaku':
 		case 'tableur':
+		case 'echiquier':
 		case 'motif':
 		case 'python-a-ecrire':
 		case 'partage':

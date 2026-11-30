@@ -344,8 +344,18 @@ export const CLASS_INDICATORS: readonly StatChartIndicator[] = [
 ];
 
 /** Ce qu'affiche la légende d'un diagramme circulaire (`étiquettes:`) */
-export const STAT_CHART_LABELS = ['pourcentages', 'effectifs', 'angles', 'aucune'] as const;
+export const STAT_CHART_LABELS = [
+	'pourcentages',
+	'effectifs',
+	'angles',
+	'fractions',
+	'aucune'
+] as const;
 export type StatChartLabels = (typeof STAT_CHART_LABELS)[number];
+
+/** Forme d'un diagramme circulaire (`forme:`) : disque entier, ou demi-disque (outil 88) */
+export const STAT_CHART_PIE_SHAPES = ['disque', 'demi-disque'] as const;
+export type StatChartPieShape = (typeof STAT_CHART_PIE_SHAPES)[number];
 
 /** Effectifs entiers, ou pourcentages (`35 %`) — jamais mélangés (Q10) */
 export type StatChartUnit = 'effectifs' | 'pourcentages';
@@ -454,6 +464,11 @@ export interface StatChartSpec {
 	 * d'une série d'automatismes, V109). Absent ailleurs.
 	 */
 	solvedBars?: number[];
+	/**
+	 * Circulaire : `forme: demi-disque` — diagramme semi-circulaire (180°, diamètre
+	 * en bas, secteurs de gauche à droite). Absent = disque entier.
+	 */
+	pieShape?: 'demi-disque';
 }
 
 /** Axe vertical d'un diagramme en barres, de 0 à `max`, gradué de `step` en `step` */

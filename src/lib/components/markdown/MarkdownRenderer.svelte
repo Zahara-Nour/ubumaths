@@ -70,6 +70,7 @@
 	import Labyrinthe from './nodes/Labyrinthe.svelte';
 	import Yohaku from './nodes/Yohaku.svelte';
 	import Tableur from './nodes/Tableur.svelte';
+	import Echiquier from './nodes/Echiquier.svelte';
 	import Motif from './nodes/Motif.svelte';
 	import PythonAEcrire from './nodes/PythonAEcrire.svelte';
 	import CalculProgramme from './nodes/CalculProgramme.svelte';
@@ -447,6 +448,8 @@
 					<Yohaku {node} />
 				{:else if node.type === 'tableur'}
 					<Tableur {node} />
+				{:else if node.type === 'echiquier'}
+					<Echiquier {node} />
 				{:else if node.type === 'motif'}
 					<Motif {node} />
 				{:else if node.type === 'python-a-ecrire'}

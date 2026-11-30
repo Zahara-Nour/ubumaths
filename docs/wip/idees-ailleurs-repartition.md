@@ -51,16 +51,16 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 
 ### Automatismes de l'épreuve anticipée
 
-| Rubrique                                     | Codes | Exercices | État                                                       | Sujet / session             |
-| -------------------------------------------- | ----- | --------- | ---------------------------------------------------------- | --------------------------- |
-| Calcul numérique et algébrique               | 1A-C  | 127       | phase 0 (2026-11-30), 2de, 1re et Tle d'un coup            | `automatismes-lycee-calcul` |
-| Proportions et pourcentages                  | 1A-R  | 19        | libre                                                      |                             |
-| Évolutions et variations                     | 1A-E  | 22        | libre                                                      |                             |
-| Fonctions et représentations                 | 1A-F  | 58        | libre                                                      |                             |
-| Géométrie                                    | 1A-G  | 29        | libre                                                      |                             |
-| Statistiques                                 | 1A-S  | 36        | libre                                                      |                             |
-| Probabilités                                 | 1A-P  | 27        | libre                                                      |                             |
-| Annales (sujets 2026, mélange des rubriques) | 1A-A  | 14        | libre ; **à faire en dernier**, après les autres rubriques |                             |
+| Rubrique                                     | Codes | Exercices | État                                                       | Sujet / session                  |
+| -------------------------------------------- | ----- | --------- | ---------------------------------------------------------- | -------------------------------- |
+| Calcul numérique et algébrique               | 1A-C  | 127       | publiée (2026-11-30), 2de, 1re et Tle d'un coup            | `automatismes-lycee-calcul`      |
+| Proportions et pourcentages                  | 1A-R  | 19        | prise (2026-11-30), 2de, 1re et Tle d'un coup              | `automatismes-lycee-proportions` |
+| Évolutions et variations                     | 1A-E  | 22        | libre                                                      |                                  |
+| Fonctions et représentations                 | 1A-F  | 58        | libre                                                      |                                  |
+| Géométrie                                    | 1A-G  | 29        | libre                                                      |                                  |
+| Statistiques                                 | 1A-S  | 36        | libre                                                      |                                  |
+| Probabilités                                 | 1A-P  | 27        | libre                                                      |                                  |
+| Annales (sujets 2026, mélange des rubriques) | 1A-A  | 14        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
 
 ## Terminale
 
@@ -164,22 +164,12 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                                                | Session                     | Depuis     | Idées laissées par d'autres sessions |
-| ----------------------------------------------------------------------- | --------------------------- | ---------- | ------------------------------------ |
-| `d8b9e814` Comparer deux nombres positifs par leur rapport              | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `9660771f` Comparer deux nombres par leur différence                    | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `51f08367` Comparer une fraction à 1, un entier et une fraction, ranger | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `aece0612` Somme et différence de fractions                             | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `3e4a8f6c` Produit de fractions, en simplifiant avant                   | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `46b95c39` Problème : une fraction du reste                             | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `777c5d31` Réduire une expression avec des puissances                   | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `0369c9ac` Calculer avec des puissances de 10                           | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `36a37542` Calcul littéral multiplicatif                                | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `34e569e7` Opposé d'une expression                                      | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `ec690625` Isoler une grandeur dans une formule                         | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `c1c9cfc3` Application numérique d'une formule                          | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `bb3b8e76` Résoudre une équation produit nul                            | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
-| `0f673c27` Tableau de signes d'une expression du premier degré          | `automatismes-lycee-calcul` | 2026-11-30 |                                      |
+| Modèle (id court, titre)                           | Session                          | Depuis     | Idées laissées par d'autres sessions |
+| -------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
+| `39b4823d` Calculer le tout connaissant une partie | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
+| `5b3bef9f` Effectifs, proportions et pourcentages  | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
+| `11f91d46` Pourcentage d'un pourcentage            | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
+| `44a3062b` Calculer une quatrième proportionnelle  | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
 
 ## Idées en attente
 

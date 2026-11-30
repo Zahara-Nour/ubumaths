@@ -234,6 +234,8 @@ export type { YohakuNode, YohakuIssue, YohakuSpec, YohakuCase, YohakuOperation }
 
 // TABLEUR (bloc ```tableur)
 export type { TableurNode, TableurIssue, TableurSpec } from './tableur';
+// ÉCHIQUIER (bloc ```echiquier)
+export type { EchiquierNode, EchiquierIssue, EchiquierSpec } from './echiquier';
 
 // MOTIF (bloc ```motif)
 export type { MotifNode, MotifIssue, MotifSpec, MotifGrille, MotifPieces } from './motif';

@@ -1,0 +1,79 @@
+{
+	"migration": "supabase/migrations/20261130175529_questions_automatismes_lycee_calcul_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "62694d9b-38a2-459c-95df-a13027e241ad",
+			"title": "Énigmes de puissances",
+			"fichier": "h1-enigmes-puissances.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "911fab6d-e392-4789-a819-29666ed9c082",
+			"title": "Raisonner sans tout résoudre",
+			"fichier": "h2-raisonner-sans-resoudre.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": []
+		},
+		{
+			"id": "304f7238-a67b-43ba-b615-c8982f92a8f3",
+			"title": "Isoler une lettre dans une somme d'inverses",
+			"fichier": "h3-somme-inverses.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "isoler une variable",
+			"points": []
+		},
+		{
+			"id": "76fad8ba-c075-4dac-8c8c-4185a61af099",
+			"title": "Estimer un ordre de grandeur",
+			"fichier": "n2-ordre-de-grandeur.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-502"]
+		},
+		{
+			"id": "c1efaedb-a44e-48b7-b9a4-0705fa76adce",
+			"title": "S'assurer de la vraisemblance d'un résultat",
+			"fichier": "n3-vraisemblance.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-503"]
+		},
+		{
+			"id": "5d8d9436-ea94-4e63-9470-21015b6e385e",
+			"title": "Développer, factoriser, réduire (1re)",
+			"fichier": "n4-developper-factoriser-1re.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["1SPE-438"]
+		},
+		{
+			"id": "b3f6aaf8-12f5-4c10-a5ac-7d546963a073",
+			"title": "Calculer mentalement avec une identité remarquable",
+			"fichier": "n5-identites-calcul-mental.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "1f44f932-d96c-41d9-aba8-079f41cd7040",
+			"title": "Convertir dans une grandeur quotient",
+			"fichier": "n6-grandeur-quotient.json",
+			"branche": "Proportionnalité",
+			"notion": "Vitesse",
+			"sousNotion": null,
+			"points": ["4-052"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

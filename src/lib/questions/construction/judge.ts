@@ -414,7 +414,7 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
-		if (check.kind === 'symetrique') {
+		if (check.kind === 'symetrique' || check.kind === 'translation') {
 			try {
 				assertSymmetry(check, points, shapes);
 			} catch (error) {
@@ -555,8 +555,10 @@ export function judgeConstruction(
 	// Le pot de peinture hors d'une région à colorier : sans son outil, réponse forgée
 	if (!regionCheck && objects.some((o) => o.kind === 'colorier')) return { status: 'incorrect' };
 	// Revue (outil n° 85) : une demi-droite ne se trace que dans une figure composée (une seule
-	// demi-droite en est une d'une étape) ; ailleurs, réponse forgée
-	if (objects.some((o) => o.kind === 'demidroite')) return { status: 'incorrect' };
+	// demi-droite en est une d'une étape) ou dans un symétrique (outil n° 1 : image d'une
+	// demi-droite, jugée par `symmetry.ts`) ; ailleurs, réponse forgée
+	const rayAllowed = allChecks.some((c) => c.kind === 'symetrique');
+	if (!rayAllowed && objects.some((o) => o.kind === 'demidroite')) return { status: 'incorrect' };
 	// … ou d'un triangle rectangle coté en cm (PR 4), seul dans la figure (garanti par le parseur)
 	const rulerTriangle = allChecks.some(
 		(c) => c.kind === 'triangle' && c.lengths.some(isRuledLength)
@@ -673,18 +675,34 @@ export function judgeConstruction(
 			throw asAuthorError(error);
 		}
 	}
+	// Outil n° 1 (§ 1b) : la translation, au segment seul (sur quadrillage, garanti par le
+	// parseur) ; tout autre trait : réponse forgée
+	const translation = allChecks.find((c) => c.kind === 'translation');
+	if (translation) {
+		if (objects.some((o) => o.kind !== 'segment')) return { status: 'incorrect' };
+		try {
+			return judgeSymmetry(translation, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	const symmetry = allChecks.find((c) => c.kind === 'symetrique');
 	if (symmetry) {
 		// Papier uni (lot 2b) : droites de la règle et de l'équerre, cercles du compas = construction
-		const segments = objects.filter((o): o is DrawnLine => o.kind === 'segment');
-		// Report (revue du lot 4) : construction aussi, si l'auteur l'a mis dans la palette
-		const constructions = objects.filter(
-			(o) => o.kind === 'droite' || o.kind === 'cercle' || o.kind === 'report'
+		// (ou images, outil n° 1) ; Report (revue du lot 4) : construction aussi, si l'auteur l'a
+		// mis dans la palette ; demi-droite : image (outil n° 1)
+		const traced = objects.filter(
+			(o) =>
+				o.kind === 'segment' ||
+				o.kind === 'droite' ||
+				o.kind === 'demidroite' ||
+				o.kind === 'cercle' ||
+				o.kind === 'report'
 		);
 		// Un point placé sans outil point : réponse forgée
-		if (segments.length + constructions.length !== objects.length) return { status: 'incorrect' };
+		if (traced.length !== objects.length) return { status: 'incorrect' };
 		try {
-			return judgeSymmetry(symmetry, points, shapes, segments);
+			return judgeSymmetry(symmetry, points, shapes, objects);
 		} catch (error) {
 			throw asAuthorError(error);
 		}

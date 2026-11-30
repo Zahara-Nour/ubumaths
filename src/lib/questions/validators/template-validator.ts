@@ -25,10 +25,12 @@ import { hasTrigCircleToPlace } from '#lib/ubumark/parser/trig-circle-parser.ts'
 import { hasTortueToProgram } from '#lib/ubumark/parser/tortue-parser.ts';
 import { hasCalculToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import { hasSchemaBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
 import { hasRobotToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { hasYohakuARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { hasTableurARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import { hasEchiquierAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { hasMotifAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { hasRangerToPlace } from '#lib/ubumark/parser/ranger-parser.ts';
 import { hasAssocierToPlace } from '#lib/ubumark/parser/associer-parser.ts';
@@ -212,8 +214,10 @@ function validateVariation(
 				!hasLabyrintheAParcourir(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasYohakuARemplir(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasTableurARemplir(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasEchiquierAConstruire(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasMotifAConstruire(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasPythonAEcrire(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasSchemaBarresACompleter(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasRangerToPlace(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasAssocierToPlace(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasTrousToPlace(String(variation.statement ?? shared?.statement ?? '')) &&

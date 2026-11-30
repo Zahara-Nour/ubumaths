@@ -91,6 +91,7 @@
 	import Labyrinthe from '#lib/components/markdown/nodes/Labyrinthe.svelte';
 	import Yohaku from '#lib/components/markdown/nodes/Yohaku.svelte';
 	import Tableur from '#lib/components/markdown/nodes/Tableur.svelte';
+	import Echiquier from '#lib/components/markdown/nodes/Echiquier.svelte';
 	import Motif from '#lib/components/markdown/nodes/Motif.svelte';
 	import CalculProgramme from '#lib/components/markdown/nodes/CalculProgramme.svelte';
 	import PythonCaseInput from './PythonCaseInput.svelte';
@@ -103,6 +104,8 @@
 	import FigureBlock from '#lib/components/markdown/nodes/FigureBlock.svelte';
 	import ChoiceBlock from '#lib/components/markdown/nodes/ChoiceBlock.svelte';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
+	import SchemaBarres from '#lib/components/markdown/nodes/SchemaBarres.svelte';
+	import type { SchemaBarresNode } from '#lib/ubumark/types/schema-barres.ts';
 	import SignCellPicker from './SignCellPicker.svelte';
 	import ResolutionInput from './ResolutionInput.svelte';
 	import ParametricLineInput from './ParametricLineInput.svelte';
@@ -260,10 +263,19 @@
 		if (node.type === 'labyrinthe') return node.caseIndex !== undefined;
 		if (node.type === 'yohaku') return node.caseIndex !== undefined;
 		if (node.type === 'tableur') return node.caseIndex !== undefined;
+		if (node.type === 'echiquier') return node.caseIndex !== undefined;
 		if (node.type === 'motif') return node.caseIndex !== undefined;
 		if (node.type === 'python-a-ecrire') return node.caseIndex !== undefined;
 		if (node.type === 'variation-table') return isTableToFill(node);
+		if (node.type === 'schema-barres') return isSchemaToFill(node);
 		return false;
+	}
+
+	/** Schéma en barres à compléter : des nombres cachés et leur première case posée */
+	function isSchemaToFill(node: SchemaBarresNode): node is SchemaBarresNode & {
+		caseIndex: number;
+	} {
+		return node.caseIndex !== undefined && (node.spec?.cases.length ?? 0) > 0;
 	}
 
 	/** Tableau de signes à compléter : des cellules cachées et leur première case posée */
@@ -641,7 +653,7 @@
 			// Plan vide : le premier bouton de la réserve ; droite à placer : la droite
 			slot.build
 				.querySelector<HTMLElement>(
-					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), input[data-tableur-focus]:not(:disabled), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
+					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), input[data-tableur-focus]:not(:disabled), [data-echiquier-colonne="0"] button:not(:disabled), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
 				)
 				?.focus();
 			return;
@@ -949,6 +961,24 @@
 			/>
 		</span>
 	{/if}
+{/snippet}
+
+<!--
+	Nombre caché d'un schéma en barres, case `caseIndex` de la question : petite case
+	MathLive (prompt N), posée dans le dessin
+-->
+{#snippet schemaCellContent(caseIndex: number)}
+	<MathPrompt
+		expression={`\\placeholder[${caseIndex}]{}`}
+		syntax="latex"
+		inputs={inputStates.filter((s) => s.type === 'math')}
+		onPromptChange={handleInputChange}
+		disabled={effectiveDisabled}
+		prefilledValues={interactivePrefilledValues}
+		{mathModeSpace}
+		{capitalPairs}
+		{genericFunctions}
+	/>
 {/snippet}
 
 <div class="fill-blanks-container" bind:this={container}>
@@ -1563,6 +1593,36 @@
 						{/key}
 					</div>
 				{/if}
+			{:else if node.type === 'echiquier' && node.caseIndex !== undefined && node.spec !== null}
+				<!-- Échiquier : l'élève construit le tableau avec des listes, le tableau en JSON est la réponse -->
+				{@const caseIndex = node.caseIndex}
+				{@const state = inputStates[caseIndex]}
+				{@const expected = blanks[caseIndex]?.expectedAnswer}
+				{#if showCorrectAnswers}
+					<!-- Bonne réponse : le tableau de l'auteur, l'ordre ne compte pas -->
+					<BuildAnswer
+						kind="echiquier"
+						source={node.source}
+						answer={null}
+						status="solution"
+						expected={expected === undefined ? undefined : [expected]}
+					/>
+				{:else}
+					<div data-construire-case={caseIndex}>
+						{#key node.source}
+							<Echiquier
+								{node}
+								expected={flashMode ? undefined : expected}
+								answer={{
+									value: state?.value ?? '',
+									isCorrect: flashMode ? null : (state?.isCorrect ?? null),
+									disabled: flashMode || effectiveDisabled,
+									onChange: (value) => handleInputChange(caseIndex, value)
+								}}
+							/>
+						{/key}
+					</div>
+				{/if}
 			{:else if node.type === 'python-a-ecrire' && node.caseIndex !== undefined && node.spec !== null}
 				<!-- Programme Python : l'élève écrit sa fonction ; « Valider » la fait tourner avant de juger -->
 				{@const caseIndex = node.caseIndex}
@@ -1826,6 +1886,30 @@
 							{@render signTableCellContent(first, hidden)}
 						{/snippet}
 					</VariationTable>
+				{/if}
+			{:else if node.type === 'schema-barres' && isSchemaToFill(node)}
+				<!-- Schéma en barres à compléter : une case par nombre caché (N, N + 1…, ordre
+				     de lecture), posée dans le dessin. Flash : cadres vides ; bonne réponse :
+				     nombres écrits -->
+				{#if flashMode}
+					<SchemaBarres {node} />
+				{:else if showCorrectAnswers}
+					<SchemaBarres
+						{node}
+						fill={(node.spec?.cases ?? []).map(
+							(_, k) =>
+								blanks[node.caseIndex + k]?.expectedAnswerLatex ??
+								blanks[node.caseIndex + k]?.expectedAnswer ??
+								''
+						)}
+					/>
+				{:else}
+					{@const first = node.caseIndex}
+					<SchemaBarres {node}>
+						{#snippet cell(rank: number)}
+							{@render schemaCellContent(first + rank)}
+						{/snippet}
+					</SchemaBarres>
 				{/if}
 			{:else if node.type === 'image'}
 				<ImageDisplay
