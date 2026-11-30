@@ -131,7 +131,7 @@ def n1_election(plus):
             ' des voix, Hugo $ {{q}}\\,\\% $ des voix, Inès ' + chaine('u', MOTS_TABLE) +
             ' des voix, et Karim obtient le reste.\n\nQui a eu ' + qui + ' de voix ?\n\n' +
             bloc_choix(*NOMS))
-    variables = [var('w', PARTS), var('u', PARTS), var('q', '10..30'),
+    variables = [var('w', PARTS), var('u', PARTS), var('q', '10..45'),
                  var('r', 'eval:100-w-u-q'),
                  var('m', 'eval:max(max(w,q),max(u,r))'), var('n', 'eval:min(min(w,q),min(u,r))')]
     conditions = ['w != u', 'w != q', 'u != q', 'r >= 5', 'r != w', 'r != q', 'r != u']
@@ -159,8 +159,12 @@ def n1_classes():
             '- Dans la classe C, les $ \\dfrac{ {{a}} }{ {{b}} } $ des élèves sont des filles.\n\n'
             'Quelle classe a la plus grande proportion de filles ?\n\n' +
             bloc_choix('la classe A', 'la classe B', 'la classe C'))
-    variables = [var('n', '20|25|40|50'), var('k', '5..45'), var('pp', '6..14'),
-                 var('p', 'eval:5*pp'), var('b', '5|8|10|20'), var('a', '1..19'),
+    # k et a tirés entre le quart et les trois quarts de n et b (bornes exclues) : tirés sans lien
+    # avec n et b, un tirage sur 80 ne passait pas les conditions (revue du lot).
+    variables = [var('n', '20|25|40|50'),
+                 var('k', '{{eval:floor(n/4)+1}}..{{eval:floor((3*n-1)/4)}}'), var('pp', '6..14'),
+                 var('p', 'eval:5*pp'), var('b', '5|8|10|20'),
+                 var('a', '{{eval:floor(b/4)+1}}..{{eval:floor((3*b-1)/4)}}'),
                  var('va', 'eval:100*k/n'), var('vc', 'eval:100*a/b'),
                  var('m', 'eval:max(max(va,p),vc)')]
     conditions = ['4*k > n', '4*k < 3*n', '4*a > b', '4*a < 3*b', 'gcd(a,b) = 1',

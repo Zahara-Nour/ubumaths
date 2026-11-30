@@ -198,7 +198,7 @@ P1_RAPPORT = variation(
         erreur('\\dfrac{ {{eval:(v)*(p1)}} }{ {{p2}} }', MSG_P1C_3, 'Rapport inversé'),
     ])],
     [
-        '${{p2}}\\,\\%$ est {{if:k2==2|le double|$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$ fois}} '
+        '${{p2}}\\,\\%$ est {{if:k2==4|le double|$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$ fois}} '
         '${{p1}}\\,\\%$ : on multiplie la valeur par ce rapport.',
         '$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$, donc ${{v}}\\times{{eval:(k2)/2;d}}='
         + couleur('{{R}}') + '$ élèves.',
@@ -449,7 +449,8 @@ P3_EXPRESSIONS = variation(
         'multiplient quelle que soit la durée.',
     ],
     'Prendre une proportion d\'une partie du tout : quelle opération relie les deux proportions ?',
-    ['p1 != p2'],
+    # {p1, p2} = {20, 25} : 25 % − 20 % = 5 % = 20 % × 25 %, la différence serait juste (revue du lot)
+    ['p1 != p2', 'p1*p2 != 100*abs(p1-p2)'],
 )
 
 V3_E = {'p1': 25, 'p2': 80}

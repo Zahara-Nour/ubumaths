@@ -19,7 +19,7 @@
 				},
 				{
 					"name": "q",
-					"expression": "10..30"
+					"expression": "10..45"
 				},
 				{
 					"name": "r",
@@ -62,7 +62,7 @@
 				},
 				{
 					"name": "q",
-					"expression": "10..30"
+					"expression": "10..45"
 				},
 				{
 					"name": "r",
@@ -101,7 +101,7 @@
 				},
 				{
 					"name": "k",
-					"expression": "5..45"
+					"expression": "{{eval:floor(n/4)+1}}..{{eval:floor((3*n-1)/4)}}"
 				},
 				{
 					"name": "pp",
@@ -117,7 +117,7 @@
 				},
 				{
 					"name": "a",
-					"expression": "1..19"
+					"expression": "{{eval:floor(b/4)+1}}..{{eval:floor((3*b-1)/4)}}"
 				},
 				{
 					"name": "va",

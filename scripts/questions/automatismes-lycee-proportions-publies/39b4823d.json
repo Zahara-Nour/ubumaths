@@ -291,7 +291,7 @@
 			],
 			"correction": {
 				"steps": [
-					"${{p2}}\\,\\%$ est {{if:k2==2|le double|$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$ fois}} ${{p1}}\\,\\%$ : on multiplie la valeur par ce rapport.",
+					"${{p2}}\\,\\%$ est {{if:k2==4|le double|$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$ fois}} ${{p1}}\\,\\%$ : on multiplie la valeur par ce rapport.",
 					"$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$, donc ${{v}}\\times{{eval:(k2)/2;d}}=\\textcolor{{{color:primary.0}}}{{{R}}}$ élèves.",
 					"Autre méthode : ${{p1}}\\,\\%$ font ${{v}}$, donc $1\\,\\%$ fait $\\dfrac{ {{v}} }{ {{p1}} }$ ; on le multiplie par ${{p2}}$."
 				]
