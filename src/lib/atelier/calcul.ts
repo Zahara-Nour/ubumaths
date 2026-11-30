@@ -178,6 +178,13 @@ import {
 	strayDegreeRefusal,
 	withDegreeUnits
 } from '#lib/mathAST/cli/core/degrees.ts';
+import {
+	isFirstIndex,
+	readFirstTermClause,
+	readTermLine,
+	splitFirstTerm,
+	withCallNotation
+} from '#lib/mathAST/cli/core/session-sequences.ts';
 import { radiansInLatex, radiansInText } from './angle-radians';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
 import {
@@ -565,6 +572,27 @@ function recurrenceTermsIn(
 		return `(${Number(term.value.toPrecision(15))})`;
 	});
 	return failure === null ? { ok: true, text } : { ok: false, message: failure };
+}
+
+/**
+ * `u(0) = 3`, `u_1 = 5` tapé seul quand u est une RÉCURRENCE : son premier terme,
+ * au rang 0 ou 1 — la calculatrice n'a pas de carte, l'Atelier lit la même ligne
+ * (phase 0 des suites au registre, question 1). `null` pour toute autre ligne :
+ * un autre rang, une suite explicite, restent des tests d'égalité.
+ */
+function recurrenceFirstTerm(session: CalcSession, input: string): CalcResult | null {
+	const term = readTermLine(input.trim());
+	if (term === null || !isFirstIndex(term.index)) return null;
+	const object = session.atelier.get(term.name);
+	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
+	const set = session.atelier.setSequence(term.name, {
+		firstIndex: term.index,
+		firstTerm: term.termText.trim()
+	});
+	if (!set.ok) return { kind: 'refus', message: set.message };
+	syncEngine(session.atelier, session.engine);
+	const updated = session.atelier.get(term.name) ?? object;
+	return { kind: 'definition', name: term.name, object: updated };
 }
 
 /**
@@ -3732,17 +3760,32 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		};
 	}
 
-	// S3 : `u(n+1) = 0,5u(n) + 3` crée (ou modifie) une suite RÉCURRENTE
+	// `u_n = …`, `u_{n+1} = 0,5u_n+3` : l'écriture du cours définit comme `u(n) = …`
+	// (phase 0 des suites au registre, question 2, David, 2026-12-01)
+	const courseNotation = withCallNotation(input);
+	if (courseNotation !== input) return computeInput(session, courseNotation, provenance);
+
+	// S3 : `u(n+1) = 0,5u(n) + 3` crée (ou modifie) une suite RÉCURRENTE ; son premier
+	// terme peut suivre sur la ligne (`avec u(0) = 3`, question 1)
 	const recurrence = RECURRENCE_DEFINITION.exec(input);
 	if (recurrence !== null) {
-		const [, name, body] = recurrence;
+		const [, name] = recurrence;
+		const { relation: body, clause } = splitFirstTerm(recurrence[2]);
+		const first = clause === null ? null : readFirstTermClause(clause, name);
+		if (first !== null && !first.ok) return { kind: 'refus', message: first.message };
 		// Une suite se règle par son premier indice, pas par un ensemble
 		if (splitInterval(body, readingMode(provenance)).written !== null) {
 			return { kind: 'refus', message: ONLY_FUNCTIONS };
 		}
 		const result = defineObject(session, name, 'n', body, provenance);
 		if (result.kind === 'definition' && session.atelier.get(name)?.kind === 'sequence') {
-			const set = session.atelier.setSequence(name, { mode: 'recurrence' });
+			const set = session.atelier.setSequence(name, {
+				mode: 'recurrence',
+				...(first !== null && {
+					firstIndex: first.value.index,
+					firstTerm: first.value.termText.trim()
+				})
+			});
 			if (!set.ok) return { kind: 'refus', message: set.message };
 		}
 		syncEngine(session.atelier, session.engine);
@@ -3750,6 +3793,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			? { ...result, object: session.atelier.get(name) ?? result.object }
 			: result;
 	}
+
+	// `u(0) = 3`, `u_0 = 3` quand u est une récurrence : son premier terme (question 1)
+	const firstTerm = recurrenceFirstTerm(session, input);
+	if (firstTerm !== null) return firstTerm;
 
 	// Géométrie : `d : y = 3x − 2` (G0, G5), avant d'y lire une division
 	const curve = defineCurve(session, input, provenance);

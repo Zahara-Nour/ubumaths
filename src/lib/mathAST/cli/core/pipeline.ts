@@ -90,11 +90,17 @@ export function getParserOptions(state?: EvalState): LatexParserOptions {
  * restait `k(0)` (2026-10-13).
  */
 function genericFunctionsOf(state?: EvalState): GenericFunctionConfig | undefined {
+	// Une suite récurrente se lit comme un appel (`a(5)`, pas a·5), sans être une fonction
+	const recurrences = state === undefined ? [] : [...state.recurrences.keys()];
 	const bound = getParserOptions(state).genericFunctions;
-	if (!bound) return undefined;
+	if (!bound && recurrences.length === 0) return undefined;
 	return {
+		allowDerivatives: true,
+		allowInverse: true,
 		...bound,
-		names: [...new Set([...DEFAULT_GENERIC_FUNCTIONS.names, ...bound.names])]
+		names: [
+			...new Set([...DEFAULT_GENERIC_FUNCTIONS.names, ...(bound?.names ?? []), ...recurrences])
+		]
 	};
 }
 

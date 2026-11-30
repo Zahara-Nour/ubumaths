@@ -87,7 +87,25 @@ import {
 import { rationalToNode } from '../../common/numeric';
 import { boundedComparison } from '../bounded-comparison';
 import { withFrenchErrors } from './french-errors';
-import { citesSessionDerivative, withSessionFunctions } from '../core/session-functions';
+import {
+	citesSessionDerivative,
+	reservedFunctionName,
+	withSessionFunctions
+} from '../core/session-functions';
+import {
+	citedRecurrence,
+	defineRecurrence,
+	firstTermLine,
+	readRecurrenceLine,
+	recurrenceAnswer,
+	recurrenceInCommandMessage,
+	selfCitingExplicitRefusal,
+	rankedTermsAsCalls,
+	setFirstTerm,
+	withCallNotation,
+	withRecurrenceTerms,
+	type SequenceRead
+} from '../core/session-sequences';
 import {
 	approximateDigitsOf,
 	approximateLatexOf,
@@ -256,6 +274,11 @@ export const RELATION_UNDECIDABLE = 'RELATION_UNDECIDABLE' satisfies ErrorCode;
  * `\text{faux}` dans `answer` (décision C du lot 2). Le texte reste `true` / `false`
  * (une chaîne s'arrête au premier maillon qui n'est pas `true`).
  */
+/** Un refus en français, dit tel quel. */
+function refusedResult(message: string): ReplExecutionResult {
+	return { success: false, output: message, error: { code: 'INPUT_REFUSED', message } };
+}
+
 function booleanResult(value: boolean): ReplExecutionResult {
 	const latex = value ? '\\text{vrai}' : '\\text{faux}';
 	return { success: true, output: String(value), ast: boolean(value), latex, answer: latex };
@@ -532,9 +555,14 @@ export class WebReplEngine {
 			return this.defineFunction(`${funcDefMatch[1]}(${funcDefMatch[2]}) = ${funcDefMatch[4]}`);
 		}
 
+		// Les suites : `u(n+1) = …`, son premier terme `u(0) = 3`, l'écriture du cours
+		// `u_n = …` (registre-reference, famille suites, 2026-12-01)
+		const sequence = this.executeSequenceLine(trimmedInput);
+		if (sequence !== null) return sequence;
+
 		// `f(x) = 2x+3` définit f, comme dans l'Atelier (registre-reference, 2026-11-30) ;
 		// `f(2) = 4` et `sin(x) = 2` restent des tests d'égalité
-		const definition = this.typedDefinition(trimmedInput);
+		const definition = this.typedDefinition(withCallNotation(trimmedInput));
 		if (definition !== null) return this.defineFunction(definition);
 
 		// Handle equality/equivalence syntax: expr1 = expr2
@@ -682,6 +710,12 @@ export class WebReplEngine {
 			};
 		}
 
+		// Une récurrence ne se lit dans aucune commande de calcul : ses termes s'itèrent
+		const recurrence = WRITING_COMMANDS.has(command.name)
+			? null
+			: citedRecurrence(this.evalState, args);
+		if (recurrence !== null) return refusedResult(recurrenceInCommandMessage(recurrence));
+
 		// Handle command with arguments
 		let ast = this.lastAst;
 		let cmdInput = args;
@@ -791,6 +825,69 @@ export class WebReplEngine {
 			output,
 			ast: parseResult.ast
 		};
+	}
+
+	/**
+	 * Une ligne de suite, ou `null` : `u(n+1) = … [avec u(0) = 3]` définit une
+	 * récurrence, `u(0) = 3` tapé seul pose son premier terme, `u(n) = u(n-1)+2`
+	 * est refusée. `u_n`, `u_{n+1}` en tête de ligne s'écrivent d'abord en appels.
+	 */
+	private executeSequenceLine(line: string): ReplExecutionResult | null {
+		const written = withCallNotation(line);
+		const selfCiting = selfCitingExplicitRefusal(written);
+		if (selfCiting !== null) return refusedResult(selfCiting);
+
+		const recurrence = readRecurrenceLine(written, this.evalState, (text, name) =>
+			this.parseNaming(text, name)
+		);
+		if (recurrence !== null) {
+			if (!recurrence.ok) return refusedResult(recurrence.message);
+			const reserved = reservedFunctionName(recurrence.value.name);
+			if (reserved !== null) return refusedResult(reserved);
+			return this.sequenceResult(
+				recurrence.value.name,
+				defineRecurrence(this.evalState, recurrence.value)
+			);
+		}
+
+		const first = firstTermLine(written, this.evalState);
+		if (first === null) return null;
+		const term = this.parseNaming(first.termText, first.name);
+		if (!term.ok) return refusedResult(term.message);
+		const set = setFirstTerm(this.evalState, first.name, first.index, term.value);
+		return set === null ? null : this.sequenceResult(first.name, set);
+	}
+
+	/** La réponse d'une récurrence définie (ou de son premier terme posé). */
+	private sequenceResult(
+		name: string,
+		sequence: Parameters<typeof recurrenceAnswer>[1]
+	): ReplExecutionResult {
+		const shown = recurrenceAnswer(name, sequence);
+		this.lastAst = shown.ast;
+		return { success: true, output: shown.output, ast: shown.ast, answer: shown.answer };
+	}
+
+	/** Lire un texte où la lettre `name` est une suite : `a(n)` y est un appel, pas a·n. */
+	private parseNaming(text: string, name: string): SequenceRead<MathNode> {
+		const evalState = {
+			...this.evalState,
+			functionNames: new Set([...this.evalState.functionNames, name])
+		};
+		const read = parse(text, { evalState });
+		if (read.ast === undefined || read.errors.length > 0) {
+			return { ok: false, message: read.errors[0]?.message ?? 'Failed to parse expression' };
+		}
+		return { ok: true, value: read.ast };
+	}
+
+	/**
+	 * Les termes des suites de la session dans une expression lue : `u_5` est
+	 * `u(5)` (`u_n` seul reste écrit), et le terme d'une récurrence vaut le
+	 * nombre qu'on itère.
+	 */
+	private withSequenceTerms(ast: MathNode): SequenceRead<MathNode> {
+		return withRecurrenceTerms(rankedTermsAsCalls(ast, this.evalState), this.evalState);
 	}
 
 	/**
@@ -914,8 +1011,13 @@ export class WebReplEngine {
 
 		// La valeur remarquable d'un angle mesuré, comme une commande : sans elle,
 		// `cos(60°) = 1/2` répondait faux (revue de la PR 3 du lot 2)
-		const left = remarkableValuesInTrigonometry(result1.ast);
-		const right = remarkableValuesInTrigonometry(result2.ast);
+		// `u_5 = 11`, `u(3) = 24` : les termes des suites de la session
+		const leftTerms = this.withSequenceTerms(result1.ast);
+		if (!leftTerms.ok) return refusedResult(leftTerms.message);
+		const rightTerms = this.withSequenceTerms(result2.ast);
+		if (!rightTerms.ok) return refusedResult(rightTerms.message);
+		const left = remarkableValuesInTrigonometry(leftTerms.value);
+		const right = remarkableValuesInTrigonometry(rightTerms.value);
 
 		// Substitute bound variables before comparison
 		const bindings = bindingsToRecord(this.evalState.bindings);
@@ -1055,21 +1157,26 @@ export class WebReplEngine {
 			}
 		}
 
+		// `u_5`, `2u_3`, `u(5)` d'une récurrence : les termes des suites de la session
+		const terms = this.withSequenceTerms(result.ast);
+		if (!terms.ok) return refusedResult(terms.message);
+		const typed = terms.value;
+
 		// `f'(x)` tapée seule se calcule (`2x`), comme dans l'Atelier, et `f''(2)` aussi
 		// (le moteur ne connaît que la dérivée première) ; `f(x)` reste écrite
-		const read = citesSessionDerivative(result.ast, this.evalState)
-			? withSessionFunctions(result.ast, this.evalState)
-			: result.ast;
+		const read = citesSessionDerivative(typed, this.evalState)
+			? withSessionFunctions(typed, this.evalState)
+			: typed;
 
 		// Check if expression has variables and all are bound - auto-evaluate
 		const bindings = bindingsToRecord(this.evalState.bindings);
 		// `a_1` se nomme en entier, comme dans `getMissingBindings` (« variables: a_1 »)
-		const variables = getVariables(hideIndexedNames(result.ast).node);
+		const variables = getVariables(hideIndexedNames(typed).node);
 
 		// Auto-evaluate when:
 		// 1. All variables are bound (if any), OR
 		// 2. No variables and expression is evaluable (like sqrt(2))
-		const canAutoEvaluate = variables.size === 0 || hasAllBindings(result.ast, bindings);
+		const canAutoEvaluate = variables.size === 0 || hasAllBindings(typed, bindings);
 
 		if (canAutoEvaluate) {
 			// Auto-evaluate since all variables are bound (or no variables)
