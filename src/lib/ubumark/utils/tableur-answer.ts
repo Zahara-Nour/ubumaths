@@ -72,6 +72,11 @@ export const TABLEUR_AUCUNE_FORMULE = 'Tu n’as écrit aucune formule.';
 export const TABLEUR_SANS_EGAL = 'Une formule commence par =.';
 export const TABLEUR_PROPRE_CELLULE = 'Ta formule utilise sa propre cellule.';
 const NE_DONNE_RIEN = 'Ta formule ne donne rien.';
+/** Longueur maximale d'une formule tapée (le champ la borne aussi, `maxlength`) */
+export const TABLEUR_FORMULE_MAX = 200;
+export const TABLEUR_TROP_LONGUE = `Ta formule est trop longue : ${TABLEUR_FORMULE_MAX} caractères au plus.`;
+/** Une formule qui n'est qu'un texte : `="admis"` */
+const MOT_SEUL = /^=\s*"([^"]*)"\s*$/;
 const CELLULES_NOMMEES_MAX = 3;
 
 // ============================================================================
@@ -194,11 +199,20 @@ export function jugerFormuleTableur(reponse: string, attendu: TableurAttendu): V
 	const texte = reponse.trim();
 	if (texte === '') return { juste: false, message: TABLEUR_AUCUNE_FORMULE, essais: [] };
 	if (!estFormule(texte)) return { juste: false, message: TABLEUR_SANS_EGAL, essais: [] };
+	if (texte.length > TABLEUR_FORMULE_MAX) {
+		return { juste: false, message: TABLEUR_TROP_LONGUE, essais: [] };
+	}
 
 	const formule = formuleTableur(texte);
 	const reference = formuleTableur(attendu.attendus[attendu.cible]);
 	const utiles = cellulesUtiles(attendu);
-	const grilles = [attendu.cellules, ...grillesEssais(attendu.cellules)];
+	const grilles = [
+		attendu.cellules,
+		...grillesEssais(attendu.cellules, Object.values(attendu.attendus))
+	];
+	// `="admis"` : le tableur refuse un texte seul (hors SI) ; c'est une formule constante,
+	// jugée comme `=14`
+	const motSeul = MOT_SEUL.exec(formule);
 
 	const essais: EssaiTableur[] = [];
 	/** Valeurs de l'élève, rang par rang (les problèmes se disent depuis elles) */
@@ -211,7 +225,9 @@ export function jugerFormuleTableur(reponse: string, attendu: TableurAttendu): V
 			if (rang === 0) return { juste: false, essais: [] };
 			continue;
 		}
-		const valeurEleve = calculerFeuille(feuille(grille, attendu, formule)).get(attendu.cible);
+		const valeurEleve: CellValue | undefined = motSeul
+			? { kind: 'word', text: motSeul[1] }
+			: calculerFeuille(feuille(grille, attendu, formule)).get(attendu.cible);
 		valeursEleve.push(valeurEleve);
 		essais.push({
 			rang,

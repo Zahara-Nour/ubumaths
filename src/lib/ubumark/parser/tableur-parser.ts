@@ -356,7 +356,10 @@ function verifierAttendus(
 		return calculerFeuille(textes);
 	};
 	const ici = feuille(cellules);
-	const essais = grillesEssais(cellules).map(feuille);
+	const essais = grillesEssais(
+		cellules,
+		cases.map((adresse) => attendus[adresse] ?? '')
+	).map(feuille);
 	for (const adresse of cases) {
 		const ligne = ligneAttendu.get(adresse) ?? 1;
 		const valeur = ici.get(adresse);

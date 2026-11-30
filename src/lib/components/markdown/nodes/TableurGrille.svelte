@@ -25,6 +25,7 @@
 
 <script lang="ts">
 	import type { TableurSpec } from '#lib/ubumark/types/tableur.ts';
+	import { TABLEUR_FORMULE_MAX } from '#lib/ubumark/utils/tableur-answer.ts';
 
 	interface Props {
 		spec: TableurSpec;
@@ -76,6 +77,7 @@
 										class="tableur-champ"
 										value={c.texte}
 										disabled={verrouille}
+										maxlength={TABLEUR_FORMULE_MAX}
 										autocomplete="off"
 										autocapitalize="off"
 										spellcheck="false"

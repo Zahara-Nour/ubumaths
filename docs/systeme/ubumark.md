@@ -1563,10 +1563,15 @@ dans un modèle : refusé (`MASKED_IN_TEMPLATE`).
 
 Calcul (`utils/tableur-moteur.ts`) : **le tableur de l'Atelier**, pas un second moteur —
 `computeGrid` (`atelier/formula.ts`) appelé avec un Atelier vide construit une fois à la demande
-(aucun objet ni liste), sur le serveur comme dans le navigateur. Formule tapée (`formuleTableur`) :
+(aucun objet ni liste ; `AtelierDuJuge`, graine des tirages `ALEA` fixe : mêmes valeurs sur le
+serveur et dans le navigateur) ; une exception du moteur (garde de profondeur de mathAST) devient
+une erreur de cellule « Je n'ai pas su lire cette formule. », jamais une exception. Formule tapée (`formuleTableur`) :
 `×` → `*`, `÷` → `/`, `−` → `-`, puis `normalizeFormula` (minuscules → capitales) ; espaces et
-virgule décimale lus par le tableur. Grilles d'essai (`grillesEssais`, `TABLEUR_ESSAIS` = 5) :
-chaque cellule nombre reçoit un autre nombre de même genre (entier ; décimal au même nombre de
+virgule décimale lus par le tableur. Grilles d'essai (`grillesEssais`) : d'abord les grilles **au
+seuil** (6 au plus) — chaque cellule nombre prend tour à tour les constantes des formules de
+l'auteur et leurs voisins (c − 1, c, c + 1, et c ± un dernier chiffre pour un décimal), dans son
+genre et son signe (`constantesDe`, `valeursAuSeuil` : `>=10` contre `>10` se départagent à 10) ;
+puis `TABLEUR_ESSAIS` = 5 grilles tirées, où chaque cellule nombre reçoit un autre nombre de même genre (entier ; décimal au même nombre de
 chiffres après la virgule, sans zéro final ; même signe), mots inchangés ; graine = empreinte de la
 grille (FNV-1a) : mêmes essais partout. Valeurs comparées (`memeValeur`) : exactes (arbre égal, ou
 même flottant), approchées à 10⁻⁹ près, mots égaux.
@@ -1577,7 +1582,9 @@ besoin du bloc). Juge (`jugerFormuleTableur`, `tableurAnswerVerdict`) : la formu
 celle de l'auteur calculées sur la grille affichée puis sur les 5 grilles d'essai, les autres
 cellules `?` prenant la formule de l'auteur (**valeurs justes** : une erreur en B1 ne rend pas C1
 fausse) ; mêmes valeurs partout → juste (`=2*A2`, `=A2+A2`, `=$A$2*2`, `=SOMME(B2:B8)/7` pour
-`=MOYENNE(B2:B8)`). Messages : case vide « Tu n'as écrit aucune formule. » ; sans `=` « Une
+`=MOYENNE(B2:B8)`). Messages : case vide « Tu n'as écrit aucune formule. » ; plus de 200 caractères
+(`TABLEUR_FORMULE_MAX`, aussi `maxlength` du champ) « Ta formule est trop longue : 200 caractères
+au plus. » ; `="admis"` (un texte seul) jugé comme une constante ; sans `=` « Une
 formule commence par =. » ; illisible, fonction inconnue, cellule qui contient un mot : le message
 du tableur ; cycle « Ta formule utilise sa propre cellule. » ; cellule vide citée « La cellule C2
 est vide. » ; faux ici « Ta formule donne 21 au lieu de 14. » ; faux sur un essai « Si A2 vaut 3,

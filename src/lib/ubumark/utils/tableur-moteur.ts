@@ -43,15 +43,38 @@ const PRECISION_APPROCHEE = 1e-9;
 /** Deux valeurs exactes écrites autrement : seulement la même valeur au flottant près */
 const PRECISION_EXACTE = 1e-15;
 
+/** Graine fixe des tirages du tableur dans le juge (`AtelierDuJuge`) */
+const GRAINE_DU_JUGE = 1;
+
+/** Au plus autant de grilles « au seuil » (constantes de la formule de l'auteur et voisins) */
+const ESSAIS_AU_SEUIL_MAX = 6;
+
+/** Un nombre écrit dans une formule (`10`, `2,5`), jamais le numéro d'une cellule (`A2`, `$B$3`) */
+const CONSTANTE = /(?<![A-Za-z$\d.,])\d+(?:[.,]\d+)?(?!\d)/g;
+
+/** Ce que vaut une formule que le tableur n'a pas su lire (exception du moteur) */
+export const TABLEUR_ILLISIBLE = 'Je n’ai pas su lire cette formule.';
+
 // ============================================================================
 // L'ATELIER VIDE
 // ============================================================================
+
+/**
+ * L'Atelier du juge : sa graine des tirages (`ALEA`, `ALEA.ENTRE.BORNES`) est FIXE — celle de
+ * l'Atelier est tirée au hasard à sa construction, et le serveur et le navigateur jugeraient
+ * autrement la même formule.
+ */
+class AtelierDuJuge extends Atelier {
+	override get gridSeed(): number {
+		return GRAINE_DU_JUGE;
+	}
+}
 
 let atelierVide: Atelier | null = null;
 
 /** L'Atelier sans objet que demande `computeGrid`, construit une seule fois */
 function atelier(): Atelier {
-	atelierVide ??= new Atelier();
+	atelierVide ??= new AtelierDuJuge();
 	return atelierVide;
 }
 
@@ -133,7 +156,19 @@ export function lireAdresse(adresse: string): { colonne: string; ligne: number }
 export function calculerFeuille(
 	textes: ReadonlyMap<string, string>
 ): ReadonlyMap<string, CellValue> {
-	return computeGrid(textes, atelier()).values;
+	try {
+		return computeGrid(textes, atelier()).values;
+	} catch {
+		// Le moteur lève sur une formule trop profonde ou trop longue (garde de mathAST) : chaque
+		// formule de la feuille vaut alors une erreur, jamais une exception pour l'appelant
+		const erreurs = new Map<string, CellValue>();
+		for (const [adresse, texte] of textes) {
+			if (estFormule(texte)) {
+				erreurs.set(adresse, { kind: 'error', label: 'erreur', message: TABLEUR_ILLISIBLE });
+			}
+		}
+		return erreurs;
+	}
 }
 
 /** La valeur d'une cellule qui n'est pas une formule : un nombre, ou null */
@@ -204,17 +239,73 @@ function ecrireNombre(nombre: number, decimales: number): string {
 	return nombre.toFixed(decimales).replace('.', ',');
 }
 
+/** Les nombres écrits dans des formules (`=SI(A2>=10;…)` → 10), sans doublon */
+export function constantesDe(formules: readonly string[]): number[] {
+	const vus = new Set<number>();
+	for (const formule of formules) {
+		const texte = formuleTableur(formule).replace(/"[^"]*"/g, '""');
+		for (const m of texte.matchAll(CONSTANTE)) vus.add(Number(m[0].replace(',', '.')));
+	}
+	return [...vus];
+}
+
 /**
- * Les grilles d'essai : chaque cellule nombre de `cellules` reçoit un autre nombre de même
- * genre ; les mots ne changent pas. Même grille → mêmes essais.
+ * Les valeurs « au seuil » d'une cellule : chaque constante c, c − 1 et c + 1 (et c ± un
+ * dernier chiffre pour un décimal), dans le genre de la cellule (entier ou décimal à ses
+ * décimales, même signe : ni 0 ni négatif pour une cellule positive), autres que sa valeur.
+ */
+function valeursAuSeuil(texte: string, valeur: number, constantes: readonly number[]): string[] {
+	const decimales = /\//.test(texte) ? 1 : decimalesEcrites(texte);
+	const unite = 10 ** decimales;
+	const pas = decimales > 0 ? [-1, -1 / unite, 0, 1 / unite, 1] : [-1, 0, 1];
+	const vues = new Set<string>();
+	for (const c of constantes) {
+		for (const d of pas) {
+			const nombre = Math.round((c + d) * unite) / unite;
+			const memeSigne = valeur > 0 ? nombre > 0 : valeur < 0 ? nombre < 0 : nombre >= 0;
+			if (!memeSigne || nombre === valeur) continue;
+			vues.add(ecrireNombre(nombre, decimales));
+		}
+	}
+	return [...vues];
+}
+
+/**
+ * Les grilles d'essai. D'abord les grilles « au seuil » : chaque cellule nombre prend tour à
+ * tour les constantes des formules de l'auteur et leurs voisins (`>=10` contre `>10` se
+ * départagent à 10) ; puis `nombre` grilles tirées, où chaque cellule nombre reçoit un autre
+ * nombre de même genre. Les mots ne changent pas. Même grille → mêmes essais.
  */
 export function grillesEssais(
 	cellules: Readonly<Record<string, string>>,
+	formules: readonly string[] = [],
 	nombre = TABLEUR_ESSAIS
 ): Record<string, string>[] {
 	const entrees = Object.entries(cellules).sort(([a], [b]) => a.localeCompare(b));
 	const hasard = createRandomSource(graineDe(JSON.stringify(entrees)));
 	const grilles: Record<string, string>[] = [];
+
+	const constantes = constantesDe(formules);
+	const seuils = new Map<string, string[]>();
+	for (const [adresse, texte] of entrees) {
+		const valeur = estFormule(texte) ? null : nombreDe(texte);
+		if (valeur !== null) seuils.set(adresse, valeursAuSeuil(texte, valeur, constantes));
+	}
+	const auSeuil = Math.min(
+		ESSAIS_AU_SEUIL_MAX,
+		Math.max(0, ...[...seuils.values()].map((v) => v.length))
+	);
+	for (let k = 0; k < auSeuil; k++) {
+		const grille: Record<string, string> = {};
+		for (const [adresse, texte] of entrees) {
+			const valeurs = seuils.get(adresse);
+			if (valeurs === undefined) grille[adresse] = texte;
+			else if (valeurs.length > 0) grille[adresse] = valeurs[k % valeurs.length];
+			else grille[adresse] = autreNombre(texte, nombreDe(texte) ?? 0, hasard);
+		}
+		grilles.push(grille);
+	}
+
 	for (let k = 0; k < nombre; k++) {
 		const grille: Record<string, string> = {};
 		for (const [adresse, texte] of entrees) {

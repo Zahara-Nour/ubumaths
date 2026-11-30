@@ -4,7 +4,7 @@
  * l'Atelier sur la grille affichée puis sur 5 grilles d'essai.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
 import {
 	expectedTableurAnswer,
@@ -13,9 +13,14 @@ import {
 	tableurAnswerVerdict,
 	TABLEUR_AUCUNE_FORMULE,
 	TABLEUR_PROPRE_CELLULE,
-	TABLEUR_SANS_EGAL
+	TABLEUR_SANS_EGAL,
+	TABLEUR_TROP_LONGUE
 } from '#lib/ubumark/utils/tableur-answer.ts';
-import { grillesEssais } from '#lib/ubumark/utils/tableur-moteur.ts';
+import {
+	calculerFeuille,
+	grillesEssais,
+	TABLEUR_ILLISIBLE
+} from '#lib/ubumark/utils/tableur-moteur.ts';
 
 /** L'attendu de la case `cible` d'un bloc */
 function attenduDe(source: string, cible: string): string {
@@ -205,6 +210,99 @@ describe('réponse attendue', () => {
 			attendu: '14',
 			juste: true
 		});
-		expect(v.essais.length).toBe(6);
+		// Constante 2 de =A2*2 → grilles au seuil A2 = 1, 2, 3 ; puis 5 grilles tirées
+		expect(v.essais.map((e) => e.cellules[0].texte).slice(1, 4)).toEqual(['1', '2', '3']);
+		expect(v.essais.length).toBe(9);
+	});
+});
+
+/**
+ * Une colonne de 99 nombres en A, la somme attendue en B1 : au-delà des 30 lignes du bloc,
+ * l'attendu est écrit à la main (le juge ne relit pas le bloc)
+ */
+const CENT = JSON.stringify({
+	cible: 'B1',
+	cellules: Object.fromEntries(
+		Array.from({ length: 99 }, (_, i) => [`A${i + 1}`, `${(i % 9) + 1}`])
+	),
+	attendus: { B1: '=SOMME(A1:A99)' }
+});
+
+const SEUIL = [
+	'  | A    | B',
+	'1 | Note | Décision',
+	'2 | 12   | ?',
+	'attendu B2: =SI(A2>=10;"admis";"refusé")'
+].join('\n');
+
+describe('relecture : saisies démesurées, seuils, mot seul, graine', () => {
+	it('somme de 99 termes (387 caractères) : trop longue, jamais une exception', () => {
+		const somme = `=${Array.from({ length: 99 }, (_, i) => `A${i + 1}`).join('+')}`;
+		expect(() => tableurAnswerVerdict(somme, CENT)).not.toThrow();
+		expect(tableurAnswerVerdict(somme, CENT).message).toBe(TABLEUR_TROP_LONGUE);
+		expect(tableurAnswerVerdict('=SOMME(A1:A99)', CENT).juste).toBe(true);
+	});
+
+	it('le moteur qui lève (profondeur de mathAST) : une erreur de cellule, pas une exception', () => {
+		const somme = `=${Array.from({ length: 99 }, (_, i) => `A${i + 1}`).join('+')}`;
+		const textes = new Map(Array.from({ length: 99 }, (_, i) => [`A${i + 1}`, '3']));
+		textes.set('B1', somme);
+		expect(calculerFeuille(textes).get('B1')).toEqual({
+			kind: 'error',
+			label: 'erreur',
+			message: TABLEUR_ILLISIBLE
+		});
+	});
+
+	it('= suivi de 2000 parenthèses, formule de 10 001 caractères : trop longues', () => {
+		expect(juge(`=${'('.repeat(2000)}`).message).toBe(TABLEUR_TROP_LONGUE);
+		expect(juge(`=${'A2+'.repeat(3333)}A2`).message).toBe(TABLEUR_TROP_LONGUE);
+		expect(juge(`=${'1'.repeat(200)}`).message).toBe(TABLEUR_TROP_LONGUE);
+	});
+
+	it('seuil : =SI(A2>10;…) au lieu de >=10 → faux, sur la grille où A2 vaut 10', () => {
+		expect(juge('=SI(A2>=10;"admis";"refusé")', SEUIL).juste).toBe(true);
+		expect(juge('=SI(A2<10;"refusé";"admis")', SEUIL).juste).toBe(true);
+		expect(juge('=SI(A2>10;"admis";"refusé")', SEUIL).message).toBe(
+			'Si A2 vaut 10, ta formule donne « refusé » au lieu de « admis ».'
+		);
+	});
+
+	it('grilles au seuil : constantes et voisins, dans le genre et le signe de la cellule', () => {
+		const formules = ['=SI(A2>=10;"admis";"refusé")', '=B2*0,5'];
+		const essais = grillesEssais({ A2: '12', B2: '2,5', C2: '-3', D2: 'Prix' }, formules);
+		const auSeuil = essais.slice(0, essais.length - 5);
+		// 10 → 9, 10, 11 ; 0,5 → 1, 2 en entier positif ; 6 grilles au plus, la liste reprend
+		expect(auSeuil.map((g) => g.A2)).toEqual(['9', '10', '11', '1', '2', '9']);
+		// Décimal à un chiffre : 0,5 ± 0,1 et 10 ± 0,1, jamais négatif ni nul
+		expect(auSeuil.every((g) => /^\d+,\d$/.test(g.B2) && Number(g.B2.replace(',', '.')) > 0)).toBe(
+			true
+		);
+		// Cellule négative : aucune constante n'est négative, elle reste tirée au hasard
+		expect(essais.every((g) => /^-\d+$/.test(g.C2))).toBe(true);
+		expect(essais.every((g) => g.D2 === 'Prix')).toBe(true);
+	});
+
+	it('="admis" : formule constante, « Une formule doit utiliser les cellules. »', () => {
+		expect(juge('="admis"', SEUIL).message).toMatch(
+			/^Ta formule donne « admis » ici, mais si A2 vaut \d+, elle donne encore « admis » au lieu de « refusé »\. Une formule doit utiliser les cellules\.$/
+		);
+		expect(juge('="refusé"', SEUIL).message).toBe(
+			'Ta formule donne « refusé » au lieu de « admis ».'
+		);
+	});
+
+	it('ALEA.ENTRE.BORNES : même valeur d’un chargement du juge à l’autre (graine fixe)', async () => {
+		const tirage = async () => {
+			vi.resetModules();
+			const moteur = await import('#lib/ubumark/utils/tableur-moteur.ts');
+			const valeur = moteur
+				.calculerFeuille(new Map([['A1', '=ALEA.ENTRE.BORNES(1;1000000)']]))
+				.get('A1');
+			return valeur?.kind === 'number' ? valeur.value : null;
+		};
+		const premier = await tirage();
+		expect(premier).not.toBeNull();
+		for (let k = 0; k < 4; k++) expect(await tirage()).toBe(premier);
 	});
 });

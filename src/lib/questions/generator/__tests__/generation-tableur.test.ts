@@ -112,6 +112,30 @@ describe('formule de tableur : la case et sa réponse', () => {
 		expect(validateAnswer(['=A1+4', '=B1*3'], instance, ['=A1+4', '=B1*3']).isCorrect).toBe(true);
 	});
 
+	it('SI avec un seuil et {{n}} petit : jamais refusé, quelle que soit la graine', () => {
+		const t = template({
+			statement: tableur(
+				'  | A    | B',
+				'1 | Note | Décision',
+				'2 | {{n}} | ?',
+				'attendu B2: =SI(A2>=10;"admis";"refusé")'
+			),
+			variables: [{ name: 'n', expression: '1..9' }]
+		});
+		for (let seed = 0; seed < 30; seed++) {
+			const result = generateInstance(t, seed);
+			expect(result.success ? '' : result.errors.join(' ; ')).toBe('');
+			if (!result.success) continue;
+			const [blank] = result.instance.blanks!;
+			expect(isBlankValueCorrect('=SI(A2>=10;"admis";"refusé")', blank, result.instance)).toBe(
+				true
+			);
+			expect(isBlankValueCorrect('=SI(A2>10;"admis";"refusé")', blank, result.instance)).toBe(
+				false
+			);
+		}
+	});
+
 	it('bloc mal écrit : refusé au prof', () => {
 		expect(
 			generationErrors(

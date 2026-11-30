@@ -60,6 +60,9 @@ describe('formule de tableur : l’écran', () => {
 			'7'
 		);
 		expect(screen.container.querySelectorAll('input.tableur-champ')).toHaveLength(1);
+		expect(screen.container.querySelector('input.tableur-champ')?.getAttribute('maxlength')).toBe(
+			'200'
+		);
 		expect(screen.container.querySelectorAll('math-field')).toHaveLength(0);
 		const touches = [...screen.container.querySelectorAll('.tableur-touche')].map(
 			(b) => b.textContent
@@ -224,7 +227,8 @@ describe('formule de tableur : le corrigé (BuildAnswer)', () => {
 		);
 		expect(screen.container.textContent).toMatch(/Une formule doit utiliser les cellules\./);
 		const lignes = screen.container.querySelectorAll('.tableur-essais tbody tr');
-		expect(lignes).toHaveLength(6);
+		// Ici, 3 grilles au seuil (A2 = 1, 2, 3 : constante 2 de =A2*2), 5 grilles tirées
+		expect(lignes).toHaveLength(9);
 		expect(lignes[0].textContent).toContain('Ici');
 		expect(lignes[1].textContent).toMatch(/A2 = \d+/);
 		expect(screen.container.querySelectorAll('.tableur-essai-faux').length).toBeGreaterThan(0);
