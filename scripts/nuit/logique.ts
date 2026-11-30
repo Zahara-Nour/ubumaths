@@ -389,7 +389,6 @@ export function mergeReplay(
 	return merged;
 }
 
-/** La phrase de la notification : un nombre, rien du contenu (ntfy est un service extérieur). */
 /** Mois abrégés d'une notification (sans barre oblique ni point suivi d'une lettre) */
 const MONTHS = [
 	'janv.',
@@ -406,6 +405,7 @@ const MONTHS = [
 	'déc.'
 ];
 
+/** La phrase de la notification : un nombre, rien du contenu (ntfy est un service extérieur). */
 export function notificationPhrase(reds: string[], died: string | null = null): string {
 	const n = reds.length;
 	const bilan = `bilan de la nuit à lire (${n} ${n > 1 ? 'rouges nouveaux' : 'rouge nouveau'})`;

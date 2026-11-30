@@ -614,7 +614,8 @@ describe('nuit morte en route (défaut 10)', () => {
 	});
 
 	it('la phrase d’une nuit morte passe la garde de `pnpm prevenir` (ni chemin ni adresse)', () => {
-		for (const date of ['2026-01-05', '2026-09-30', '2026-11-28', '2026-12-31']) {
+		for (const month of ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']) {
+			const date = `2026-${month}-28`;
 			for (const reds of [[], Array.from({ length: 44 }, String)]) {
 				const phrase = notificationPhrase(reds, date);
 				expect(() => parsePrevenirArgs(['geste', phrase]), phrase).not.toThrow();
