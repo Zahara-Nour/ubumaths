@@ -151,7 +151,7 @@
 		>
 			<p>
 				Cette case garde {blank.expectedErrors?.length} erreur(s) prévue(s), qui ne vont que sur une case
-				à écriture mathématique : le modèle ne se générera pas.
+				à écriture mathématique ou une case texte : le modèle ne se générera pas.
 			</p>
 			<Button
 				variant="outline"
@@ -262,6 +262,7 @@
 										bind:errors={blank.expectedErrors}
 										bind:neverChoice={blank.neverChoice}
 										caseNumber={index + 1}
+										textCase={typedText.has(index)}
 									/>
 									{@render strayAlsoAccepted(blank, index)}
 								</div>

@@ -5,6 +5,8 @@
  * Phase 0 validée par David (2026-11-21, `docs/wip/idees-format-progress.md` § Idée 3) :
  * sous chaque case, « Ajouter une erreur prévue » ; trois champs : réponse fausse,
  * message à l'élève, nom court facultatif (Q2 A). Une case choix n'en a pas (Q3 A).
+ * Outil 103 (2026-11-30) : une case texte tapée en a aussi, sans « Jamais en QCM »
+ * (elle n'est jamais posée en QCM).
  */
 
 import { page, userEvent } from 'vitest/browser';
@@ -126,5 +128,27 @@ describe('AnswerEditor — erreurs prévues', () => {
 		await userEvent.fill(page.getByLabelText("Si l'élève répond"), '2');
 		await userEvent.fill(page.getByLabelText('Lui écrire'), 'M');
 		await expect.element(hint).not.toBeInTheDocument();
+	});
+
+	it('case texte (outil 103) : erreur prévue écrite, sans « Jamais en QCM »', async () => {
+		await render(AnswerEditorChoiceHarness, {
+			props: { initialStatement: 'Nom du solide plein : [_]', initialAnswers: ['boule'] }
+		});
+		await page.getByRole('button', { name: 'Ajouter une erreur prévue' }).click();
+		const reponse = page.getByLabelText("Si l'élève répond");
+		await expect.element(reponse).toHaveAttribute('placeholder', 'sphère');
+		await userEvent.fill(reponse, 'sphère');
+		await userEvent.fill(page.getByLabelText('Lui écrire'), 'Une sphère est creuse.');
+
+		expect(readErrors()).toEqual([[{ answer: 'sphère', message: 'Une sphère est creuse.' }]]);
+		expect(page.getByLabelText('Jamais en QCM').elements()).toHaveLength(0);
+	});
+
+	it('case de calcul : « Jamais en QCM » proposé', async () => {
+		await render(AnswerEditorChoiceHarness, {
+			props: { initialStatement: 'Calcule $2+3=?$', initialAnswers: ['5'] }
+		});
+		await page.getByRole('button', { name: 'Ajouter une erreur prévue' }).click();
+		await expect.element(page.getByLabelText('Jamais en QCM')).toBeInTheDocument();
 	});
 });

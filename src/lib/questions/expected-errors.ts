@@ -14,7 +14,8 @@
  *   réponse d'un tirage est donc ignorée d'elle-même) ;
  * - deux erreurs prévues de même valeur : la première écrite l'emporte ;
  * - Q3 : cases à écriture mathématique ordinaire seulement (le générateur refuse
- *   les autres) ;
+ *   les autres) ; outil 103 (2026-11-30) : case texte tapée aussi, reconnue avec la
+ *   tolérance de la bonne réponse (casse, accents, une faute dès 5 lettres) ;
  * - outils-manquants n° 75 (Q3, 2026-11-28) : sur une case à forme exigée, la
  *   réponse de la bonne valeur mais de mauvaise forme fait l'erreur prévue que
  *   l'élève a ÉCRITE telle quelle (même arbre : `7/5` et `\frac{7}{5}`, pas
@@ -57,6 +58,8 @@ function blankExpecting(blank: InstanceBlank, error: InstanceExpectedError): Ins
 		requiredForm: undefined,
 		validationRules: undefined,
 		rulesSuffice: undefined,
+		// Case texte (outil 103) : l'erreur prévue seule, sans les autres réponses justes
+		alsoAccepted: undefined,
 		expectedErrors: undefined
 	};
 }

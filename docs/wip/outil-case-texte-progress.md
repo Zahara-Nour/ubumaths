@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils case-texte — journal
 date: 2026-11-29
-status: 101 livré (#3440) ; 103 à faire
+status: 101 livré (#3440) ; 103 codé, PR à ouvrir
 ---
 
 # Lot `case-texte` (outils 101, puis 103)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3440._
+_Mis à jour le 2026-11-30, 103 codé sur la branche (PR à ouvrir)._
 
-- **État** : 101 livré (#3440, `alsoAccepted`), passé au § 4 « Livré » d'`outils-manquants.md`. Reste le 103.
-- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-case-texte ../ubumaths-wt-outil-case-texte origin/main`), puis phase 0 du 103 (erreurs prévues sur une case texte : « sphère » pour une boule, « pyramide » pour un cône ; refus dans `instance-generator.ts`, « une erreur prévue ne va que… »).
+- **État** : 101 livré (#3440). 103 codé, testé, vu à l'écran, sur `feat/outil-case-texte` ; revue puis PR.
+- **Prochaine action** : PR du 103 → CI → merge ; puis sur `main` : 103 au § 4 « Livré » d'`outils-manquants.md`, lot `case-texte` « fait » dans `outils-lots.md`, journal archivé (lot fini).
 - **En attente de David** : rien.
-- **Pièges en cours** : `{{if:…}}` utilise `|` ; case texte tapée = `isTypedTextCase` (`assign-blank-indices.ts`) ; comparaison des réponses texte = `normalizeForFuzzy` (`src/lib/utils/text-answer.ts`).
-- **Worktree / branche** : retirés après #3440 (à recréer pour le 103).
+- **Pièges en cours** : tests client en local → `--browser.headless` (le Chrome à fenêtre plante en SIGTRAP sans écran ouvert, 2026-11-30). Juge flou des cases texte = `isFuzzyTextMatch` (`src/lib/utils/text-answer.ts`).
+- **Worktree / branche** : `../ubumaths-wt-outil-case-texte`, `feat/outil-case-texte`.
 
 ## Lot
 
@@ -68,3 +68,22 @@ Revue `code-reviewer` (Opus), 6 constats, tous corrigés :
 5. doublons jugés à la casse seule → `normalizeForFuzzy` (sorti dans `src/lib/utils/text-answer.ts`), contre l'attendu et entre entrées ;
 6. entrée vide permise par Zod → `.trim().min(1)`.
    Preuve rouge : 5 nouveaux cas rouges sur le générateur d'avant.
+
+## Phase 0 — outil 103
+
+- **Nominal** : attendu « boule », erreur prévue « sphère » et son message ; l'élève tape « sphère » → faux, avec le message ; l'erreur compte sous son nom dans les types d'erreur du prof.
+- **Q1** : l'erreur prévue se reconnaît avec la tolérance de la bonne réponse (casse, accents, une faute de frappe dès 5 lettres : « sphre » → message ; « cône » exact, accent mis à part).
+- **Q2** : une erreur prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) → le modèle refuse de se générer, message pour le prof.
+- Case texte tapée seulement ; choix, figure, tableau restent refusés ; pas de « Jamais en QCM » sur une case texte.
+
+Réponse de David (2026-11-30) : « je te suis » → Q1 et Q2 comme recommandé.
+
+## Outil 103 — fait
+
+- Générateur (`instance-generator.ts`) : case texte tapée (`isTypedTextCase`) → erreurs prévues résolues comme texte après `alsoAccepted` (`{{if:…}}`, même `errorRandom`), refus « serait jugée juste » par `isTextBlankMatch` ; les autres cases gardent leur refus (message élargi : « ou une case texte tapée »).
+- Juge flou (`isFuzzyTextMatch`, Levenshtein) sorti d'`answer-validator.ts` dans `text-answer.ts` ; `isTextBlankMatch` exporté.
+- `expected-errors.ts` (`blankExpecting`) : `alsoAccepted` retiré du juge de l'erreur prévue.
+- Atelier : `ExpectedErrorsEditor` prend `textCase` (pas de « Jamais en QCM », exemples « sphère », « Sphère pour boule ») ; bandeau des erreurs orphelines : « ou une case texte ».
+- Tests : `generation-case-texte-erreurs.test.ts` (20, 18 rouges avant le code), `AnswerEditor-erreurs-prevues.svelte.test.ts` (+2, 1 rouge avant le code).
+- Rendu vu : `e2e/verifs/case-texte-erreur-prevue.spec.ts` (ordi-chrome, 3/3) : aperçu « Sphere » → « Faux » et le message sous la réponse ; « cube » sans le message ; éditeur avec l'erreur prévue, sans « Jamais en QCM ».
+- Doc : `docs/systeme/questions.md` (ligne « Texte », erreurs prévues, éditeur).

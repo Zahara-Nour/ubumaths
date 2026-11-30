@@ -51,6 +51,7 @@ import {
 import { shuffleChoices } from './choice-shuffler';
 import { assignBlankIndices, isTypedTextCase } from './assign-blank-indices';
 import { normalizeForFuzzy } from '#lib/utils/text-answer.ts';
+import { isTextBlankMatch } from '#lib/utils/answer-validator.ts';
 import { parseOperationContent } from '#lib/ubumark/parser/operation-parser.ts';
 import {
 	codesText,
@@ -1816,7 +1817,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				// Erreurs prévues : réponses résolues comme l'attendu ; messages plus bas,
 				// une fois toutes les cases connues (`{{solution}}` permis)
 				const expectedErrors = templateBlank.expectedErrors ?? [];
-				if (expectedErrors.length > 0) {
+				// Case texte tapée : erreurs prévues résolues plus bas, après les autres réponses justes
+				const typedText = isTypedTextCase(blankResult, i);
+				if (expectedErrors.length > 0 && !typedText) {
 					if (
 						resolved.type !== 'math' ||
 						resolved.construire !== undefined ||
@@ -1830,7 +1833,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						template.options?.orderIndependent === true
 					) {
 						throw new Error(
-							`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire (ni texte, ni geste, ni primitive, ni solution d'équation différentielle, ni résolution ligne par ligne, ni droite paramétrique, ni case jugée par ses règles seules, ni cases appariées librement)`
+							`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni geste, ni primitive, ni solution d'équation différentielle, ni résolution ligne par ligne, ni droite paramétrique, ni case jugée par ses règles seules, ni cases appariées librement)`
 						);
 					}
 					resolved.expectedErrors = expectedErrors.map((error, k) => {
@@ -1881,7 +1884,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				if (templateBlank.neverChoice === true) resolved.neverChoice = true;
 				// Autres réponses justes (outil 101) : case texte tapée seulement (refus plus bas
 				// pour les autres cases). Hasard à part : une entrée tirée ne déplace aucun tirage
-				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && isTypedTextCase(blankResult, i)) {
+				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && typedText) {
 					const alsoAccepted = resolveAlsoAccepted(
 						templateBlank.alsoAccepted ?? [],
 						(entry) => {
@@ -1894,6 +1897,29 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						i
 					);
 					if (alsoAccepted.length > 0) resolved.alsoAccepted = alsoAccepted;
+				}
+				// Erreurs prévues d'une case texte tapée (outil 103) : texte résolu tel quel,
+				// refusé quand la correction le jugerait juste (il ne servirait jamais)
+				if (expectedErrors.length > 0 && typedText) {
+					resolved.expectedErrors = expectedErrors.map((error, k) => {
+						const raw = resolveVariableConditionals(error.answer, resolvedVariables, {
+							strict: true
+						});
+						const answer = (
+							raw.includes('{{') ? resolveExpression(raw, resolvedVariables, errorRandom) : raw
+						).trim();
+						if (isTextBlankMatch(answer, resolved)) {
+							throw new Error(
+								`Case ${i + 1}, erreur prévue ${k + 1} : « ${answer} » serait jugée juste (réponse attendue ou autre réponse juste, à la casse, aux accents ou à une faute de frappe près)`
+							);
+						}
+						return {
+							answer,
+							answerLatex: answer,
+							message: error.message,
+							...(error.label !== undefined && { label: error.label })
+						};
+					});
 				}
 				return resolved;
 			});
@@ -1909,7 +1935,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 					!resolvedBlanks?.[i]?.expectedErrors
 				) {
 					throw new Error(
-						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire (ni choix, ni figure, ni case de tableau)`
+						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni choix, ni figure, ni case de tableau)`
 					);
 				}
 			});
