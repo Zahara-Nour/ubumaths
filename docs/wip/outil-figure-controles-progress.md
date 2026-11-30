@@ -1,25 +1,24 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b codé, avant PR ; reste 71c
+status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b livré (#3494) ; reste 71c
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 71b revu et corrigé, PR ouverte._
+_Mis à jour le 2026-11-30, après #3494._
 
-- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : 71a livré (#3491) ; 71b (homothétie à la
-  règle graduée) codé, revu (Opus, 2 findings corrigés), PR ouverte, `pnpm pr:merger` lancé (§ 7).
-- **Prochaine action** : si la PR 71b n'est pas `MERGED` (`gh pr list --search head:feat/outil-figure-controles-71b
---state all`), suivre sa CI et la merger. Puis 71c (translation d'un point au compas, § 5), nouveau worktree.
+- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : 71a livré (#3491), 71b livré (#3494). Reste 71c.
+- **Prochaine action** : 71c (translation d'un point sur papier uni, au compas : 4e sommet du
+  parallélogramme ABM'M), phase 0 déjà tranchée (§ 5) ; nouveau worktree `ubumaths-wt-outil-figure-controles-71c`.
 - **En attente de David** : rien.
 - **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
   `docs/systeme/ubumark.md` et `questions.md` est en conflit à chaque fusion (prendre celle de `main`,
   remettre ses mentions). Commit : corps ≤ 100 caractères par ligne. `outils:` écrit sans l'instrument de la
   transformation est désormais refusé (revue 71b) : à reprendre pour 71c (compas).
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-71b` (retiré au merge).
+- **Worktree / branche** : aucun (71b retiré au merge).
 
 ---
 
