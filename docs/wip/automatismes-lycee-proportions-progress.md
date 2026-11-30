@@ -55,3 +55,6 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
 - Test `automatismes-lycee-proportions-renvoi.test.ts` (6 cas) ; vu rouge en retirant T_TECHNO de la migration.
   Migration inscrite dans `later-migrations.ts` ; fixtures des sept seeds de lycée complétées (une référence
   chacune), comptes de 1gen (152) et ttechno (127). Aucun point neuf : bornes inchangées.
+- Revues : `security-auditor` sans bloquant ni moyen (policies de la table inchangées, lecture publique voulue :
+  contenu du BO) ; mineur repris : le commentaire du rollback dit qu'il efface aussi une référence ajoutée à la
+  main plus tard. `code-reviewer` sans défaut (LATER, fixtures, anciens tests grepés : aucun ne compte 2-375).

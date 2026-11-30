@@ -23,7 +23,9 @@
 -- 2026-11-30 avec S1 : personne ne lit rien de neuf). Aucune règle (policy) ne change. Effet
 -- visible : un automatisme de plus dans sept listes (lues par les mêmes personnes que les autres).
 --
--- Rollback (aucune donnée d'élève), à jouer dans UNE transaction (`psql -1 -v ON_ERROR_STOP=1 -f`,
+-- Rollback (aucune donnée d'élève). Il efface TOUTES les références de 2-375 dans ces sept listes :
+-- la garde de l'aller exige qu'il n'y en ait aucune avant, mais une référence ajoutée à la main
+-- plus tard serait effacée aussi (à vérifier avant un rollback tardif). À jouer dans UNE transaction (`psql -1 -v ON_ERROR_STOP=1 -f`,
 -- ou l'éditeur SQL en un seul envoi). Éprouvé par le test d'intégration :
 -- ROLLBACK:BEGIN
 -- set local lock_timeout = '5s';
