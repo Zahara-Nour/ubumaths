@@ -9,18 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 2 publié._
+_Mis à jour le 2026-11-30, lot 3 : outil « tolérance » en PR._
 
-- **État** : lots 1 (listes) et 2 (suites) publiés en prod (§ 3 ter, § 3 quinquies). Aucun worktree ouvert.
-- **Prochaine action** : lot 3 (analyse : 279, 288, 298, 299, table du § 2), forme et rangement déjà tranchés
-  (D1, D2) ; nouveau worktree `ubumaths-wt-questions-1spe-programmes-analyse` depuis `origin/main`, même démarche
-  que le lot 2 (§ 3 quater). Puis lot 4 (probabilités).
+- **État** : lots 1 et 2 en prod. Lot 3 (analyse) : la case Python comparait les décimaux au dernier chiffre
+  (Newton, Euler, sécantes écrits autrement = faux) ; David : « je te suis » → clé `tolérance:` (§ 3 sexies).
+- **Prochaine action** : merger la PR de la tolérance, puis écrire le lot 3 (279, 288, 298, 299) avec
+  `tolérance: 1e-9`, dans le même worktree (après `git merge origin/main`). Puis lot 4 (probabilités).
 - **En attente de David** : rien.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. La case compare
-  SANS tolérance ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre du moteur ;
-  `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
-- **Worktree / branche** : aucun (ceux du lot 2 retirés, fichiers d'essai effacés à la demande de David).
+  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
+  `tolérance:` obligatoire ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
+  du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-analyse`, `feat/questions-1spe-programmes-analyse`.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -156,6 +156,21 @@ brouillons sur leur nœud, chacun avec son seul point, `updated_at` inchangé.
 
 Relecture : David « je valide la relecture » (2026-11-30), aucun « À revoir » en base. Garde des niveaux et
 `publier-lot.ts` lancés par David (le mode auto refuse même la simulation) ; vérifié : les 5 `published`.
+
+## 3 sexies. Lot 3 : tolérance des décimaux (2026-11-30)
+
+Blocage trouvé avant d'écrire le lot : le juge de la case (`reference_solution` du worker) compare les nombres
+avec `eps_abs = eps_rel = 0`. Mesuré en Python : Newton `x - (x**2 - 2)/(2*x)` → `1.4142135623730951`,
+`(x + 2/x)/2` → `1.414213562373095` ; Euler `y * (1 + h)` → `2.5937424601000023`, `y + h*y` → `2.5937424601` ;
+sécantes avec `10**-k` ou `0.1**k` : listes différentes. Trois choix posés (tolérance dans la case, `round(x, 6)`
+imposé, résultats entiers seulement) ; David : « je te suis » → la tolérance.
+
+Outil : clé `tolérance:` (ou `tolerance:`, nombre de ]0 ; 1], virgule acceptée) du bloc ` ```python-a-ecrire ` →
+`spec.tolerance` → réponse attendue (`tolerance`, Zod `positive().max(1)`, absente : exact comme avant) → le juge
+passe `tolerance: { eps_abs: t, eps_rel: t }` au worker (déjà prêt, validé par son schéma). Tests : parseur,
+réponse attendue, juge simulé, génération ; vrai Pyodide (`judge-python-case-real`, `RUN_PYODIDE_REAL=1`) :
+Newton écrit autrement faux sans tolérance, juste avec, Newton faux toujours faux. Catalogue (réglage + exemple
+Newton), `ubumark.md`, `questions.md`, `outils-manquants.md` § 4.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 

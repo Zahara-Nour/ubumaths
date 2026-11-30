@@ -89,6 +89,20 @@ describe('parseur du bloc python-a-ecrire', () => {
 		expect(minimal.spec).toMatchObject({ depart: '', exiger: [], essais: ['f(1)', 'f(-3)'] });
 	});
 
+	it('`tolérance:` lue (avec ou sans accent, virgule décimale) ; absente : pas de tolérance', () => {
+		expect(parsePythonAEcrireContent(SOURCE).spec?.tolerance).toBeUndefined();
+		expect(parsePythonAEcrireContent(`${SOURCE}\ntolérance: 1e-9`).spec?.tolerance).toBe(1e-9);
+		expect(parsePythonAEcrireContent(`${SOURCE}\ntolerance: 0,001`).spec?.tolerance).toBe(0.001);
+	});
+
+	it('`tolérance:` qui n’est pas un nombre de ]0 ; 1] : refusée', () => {
+		for (const valeur of ['petite', '0', '-1e-9', '2', '']) {
+			expect(errorsOf(`${SOURCE}\ntolérance: ${valeur}`).join(' ')).toMatch(
+				/tolérance « .* » : un nombre strictement positif, au plus 1 \(ex\. 1e-9\)/
+			);
+		}
+	});
+
 	it('`case: N` posée par le générateur', () => {
 		expect(parsePythonAEcrireContent(`case: 0\n${SOURCE}`).caseIndex).toBe(0);
 	});

@@ -75,6 +75,13 @@ export const pythonAEcrireEntry: BlockCatalogEntry = {
 					defaultValue: 'aucune',
 					description:
 						'Exigences sur le code : « boucle » refuse une fonction sans while ni for, « sans print » refuse print (le résultat se rend avec return).'
+				},
+				{
+					key: 'tolérance',
+					values: 'un nombre strictement positif, au plus 1 (1e-9, 0,001)',
+					defaultValue: 'comparaison exacte',
+					description:
+						'Pour des résultats décimaux : deux nombres à moins de la tolérance l’un de l’autre (ou de la tolérance fois le plus grand, pour les grands nombres) sont égaux. Sans elle, (x + 2/x)/2 et x − (x² − 2)/(2x) ne rendent pas exactement le même décimal, et l’élève qui écrit l’une quand la solution écrit l’autre serait compté faux. 1e-9 suffit pour ces écarts d’écriture.'
 				}
 			]
 		}
@@ -85,6 +92,24 @@ export const pythonAEcrireEntry: BlockCatalogEntry = {
 			source: fence('python-a-ecrire', ...SEUIL),
 			explanation:
 				'Avec A = 2, il faut un tour de boucle : l’élève qui rend 0 voit « seuil(2) : ta fonction rend 0, on attendait 1. ».'
+		},
+		{
+			title: 'Résultat décimal : méthode de Newton, avec une tolérance',
+			source: fence(
+				'python-a-ecrire',
+				'fonction: racine',
+				'solution: |',
+				'  def racine(a, n):',
+				'      x = 1',
+				'      for k in range(n):',
+				'          x = x - (x**2 - a) / (2 * x)',
+				'      return x',
+				'essais: racine(2, 5) ; racine(10, 6)',
+				'exiger: boucle',
+				'tolérance: 1e-9'
+			),
+			explanation:
+				'L’élève qui écrit x = (x + a / x) / 2 trouve 1.414213562373095 au lieu de 1.4142135623730951 : juste grâce à la tolérance.'
 		},
 		{
 			title: 'Sans départ, sans exigence',

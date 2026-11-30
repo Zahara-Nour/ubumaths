@@ -62,6 +62,12 @@ export interface PythonAEcrireSpec {
 	essais: string[];
 	/** Exigences sur le code (`exiger:`) */
 	exiger: PythonExigence[];
+	/**
+	 * Écart toléré entre deux nombres (`tolérance:`), absolu ou relatif : deux décimaux à moins
+	 * de `tolerance` l'un de l'autre (ou de `tolerance` × le plus grand, pour les grands
+	 * nombres) sont égaux. Absente : comparaison exacte.
+	 */
+	tolerance?: number;
 }
 
 /** Message situé, à destination de l'AUTEUR (jamais montré à l'élève) */
