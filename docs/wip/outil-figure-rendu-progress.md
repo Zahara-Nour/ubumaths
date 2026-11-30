@@ -1,26 +1,24 @@
 ---
 title: Chantier outil-figure-rendu — noms lisibles (37), papier pointé (30)
 date: 2026-11-30
-status: 37 livré (#3468) ; graduations à faire, puis 30
+status: 37 livré (#3468, #3475) ; puis 30
 ---
 
 # Chantier `outil-figure-rendu`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3468._
+_Mis à jour le 2026-11-30, après #3475._
 
-- **État** : 37 livré (#3468, noms et textes à 13 px à l'écran). David : graduations agrandies aussi (« je te suis » à
-  la reco du 2026-11-30) → petite PR « graduations » à faire, rien codé.
-- **Prochaine action** : worktree `outil-figure-rendu` depuis `origin/main`, branche `feat/outil-figure-rendu-graduations` :
-  graduations à ~10 px à l'écran, écarts à l'axe × échelle, marge des axes × échelle (échelle = largeur fenêtre /
-  (largeur affichée − 2 × 26)), `labelScale` passé à `buildFigureScene` (un nombre sur deux quand ils se touchent) ;
-  tests : fenêtre 0 ; 12 grande → tous les nombres à 1, un sur deux à 2,5 ; rendu 340 px. Puis phase 0 du 30.
+- **État** : 37 livré (#3468 noms, #3475 graduations lisibles sur téléphone, § 37 bis). Rien en cours.
+- **Prochaine action** : outil 30 (papier pointé) : worktree `outil-figure-rendu` depuis `origin/main`, constat dans
+  le code puis phase 0 à faire valider par David avant de coder.
 - **En attente de David** : rien.
 - **Pièges en cours** : la garde `block-css-vars.test.ts` refuse une variable CSS lue hors de son composant
-  (`--figure-zoom` ajouté à `HOOKS_WITH_FALLBACK`) ; même module que `figure-controles` et `decoupage-anime` :
-  `merge origin/main` avant chaque PR.
-- **Worktree / branche** : retirés après #3468 ; à recréer.
+  (`--figure-zoom` est dans `HOOKS_WITH_FALLBACK`) ; même module que `figure-controles` et `decoupage-anime` :
+  `merge origin/main` avant chaque PR. `RobotCode.svelte.test.ts` a dépassé une fois son délai sur un clic
+  (vert seul).
+- **Worktree / branche** : retirés après #3475 ; à recréer.
 
 ## Lot
 
@@ -72,3 +70,29 @@ se chevauchent (même comportement qu'aujourd'hui à 13 px).
   `FigureCodesView`, posée par `FigureBlockView`) → ajoutée aux crochets avec repli ; CI verte.
 - Graduations : reco de Claude (oui, ~10 px à l'écran, un nombre sur deux quand ils se touchent, marge agrandie),
   David : « je te suis » (2026-11-30).
+
+## 37 bis. Graduations lisibles sur téléphone
+
+### Code (2026-11-30)
+
+- Une seule échelle pour noms, textes et graduations : `figureLabelScale(largeur fenêtre, largeur affichée, marge)`
+  = fenêtre / (affichée − 2 × 26) ; la marge des axes (26 × échelle) garde 26 px à l'écran, seule la fenêtre est
+  réduite. Graduations à `calc(10px * var(--figure-zoom))` → ~10 px à l'écran.
+- `frameToSvg(…, scale)` : écarts des nombres à l'axe × échelle ; `figureToSvg` : marge × échelle.
+- `buildFigureFrame(…, screenScale)` / option `labelScale` de `buildFigureScene` : métriques ÉCRAN agrandies (nombres
+  et noms) → un nombre sur deux quand ils se toucheraient, noms agrandis pris en compte pour cacher une graduation ;
+  métriques PDF inchangées. La vue ne réinterprète pas la figure : `withScreenScale` refait seulement le repère
+  (budget du document non doublé sur téléphone).
+- Laissés à l'échelle 1 : toile (`FigureFrameLayer`), PDF, cadre d'attente de `FigureBlock` (marge 26 fixe : léger
+  saut de proportions au chargement sur téléphone).
+- Preuves : `figure-graduations-lisibles.test.ts` (7) ; `FigureBlockNomsLisibles.svelte.test.ts` + 2 cas (repère dans
+  340 px : graduations ~10 px, marge 26 px ; 800 px : 10 px), rouge avec la vue de `main` (« expected 5.20 to be
+  greater than 9 »). Capture Chromium 340 px, fenêtre −2 ; 12 grande : abscisses paires seules, ordonnées toutes,
+  lisibles.
+- Revue `code-reviewer` (Sonnet), rien de bloquant. Corrigé : `max-width` du SVG gardé à fenêtre + 2 × 26 (il
+  suivait l'échelle : boucle possible dans un parent à la largeur du contenu ; sans effet sinon, une figure agrandie
+  étant plus étroite) ; repère toujours refait par `withScreenScale`, échelle 1 comprise (noms posés par
+  `withLabelPositions` pris en compte sur grand écran aussi) ; JSDoc de `withLabelPositions` remis à sa place ;
+  test `withScreenScale` = scène construite à la même échelle. Écarté : « `nameGap` non agrandi » (l'écart nom–point
+  ne l'est pas non plus dans `figureToSvg`). Laissés : traits de graduation et flèches à leur taille.
+- `FigureBlockRepere.svelte.test.ts` : la taille des graduations se mesure à l'écran (10 px), plus en unités.
