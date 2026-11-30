@@ -7,15 +7,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la PR du lot._
+_Mis à jour le 2026-11-30, après #3487._
 
-- **État** : corrections de la revue faites, 7 fichiers importables, essai en base locale fait (§ 6) ; PR du
-  lot ouverte sur `feat/automatismes-lycee-proportions-lot` · **Prochaine action** : CI verte → merge, puis
-  brouillons en prod (étape 6 de la skill : worktree de rangement, commande à David) · **En attente de
-  David** : P3 v1 (garder « fraction ou décimal » ou autoriser le % sur 11f91d46) ; taux de N2/N3 (remettre
-  20 % et 5 %) ; N1 v3 à trois classes. Sans réponse, rien n'a changé : les fichiers gardent l'écriture des
-  agents · **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-proportions-lot`.
+- **État** : lot (3 neufs, 9 variations de 4 publiés) mergé dans `scripts/questions/automatismes-lycee-proportions-*`
+  (#3487), rien en base · **Prochaine action** : selon les réponses de David, retouche des tirages (PR), puis
+  brouillons en prod (étape 6 de la skill : worktree de rangement, commande à David) · **En attente de David**
+  (détail et recommandations donnés le 2026-11-30) : P3 v1, garder « fraction ou décimal » (reco : oui, pas de
+  réglage du % par variation) ; N2 v2 / N3, ajouter 20 % (reco : oui, dans les bornes de 4-056 ; ni 5 % ni
+  75 %) ; N1 v3 à trois classes (reco : garder) · **Pièges en cours** : 4 modèles publiés réservés dans la
+  répartition · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -87,3 +87,4 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   problème hors `\unit` (macro du projet).
 - Essai en base locale : N1, N2, N3 créés en brouillon ; les 4 publiés vus par des copies « (essai) »,
   retirées ensuite. Aperçus admin des 7 : 0 erreur de console, 0 requête en échec, rendu lu.
+- #3487 mergée le 2026-11-30 (CI verte).
