@@ -1,0 +1,47 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "1SPE-427"
+	},
+	"title": "Estimer π par la méthode de Monte-Carlo en Python",
+	"description": "Écrire en Python l'estimation de π par Monte-Carlo : quart de disque, disque entier, liste de plusieurs estimations",
+	"grades": ["1_SPE"],
+	"level": 4,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le quart de disque $\\mathcal{Q}$ de centre $O$ et de rayon $1$ situé dans le carré $[0\\,;1]\\times[0\\,;1]$ a pour aire $\\dfrac{\\pi}{4}$. `random()` renvoie un nombre au hasard dans $[0\\,;1[$ : le point $(x\\,;y)$ est donc pris au hasard dans le carré $[0\\,;1]\\times[0\\,;1]$.\n\nÉcris la fonction `estimation_pi(n)` qui tire `n` points au hasard dans le carré, compte ceux qui sont dans $\\mathcal{Q}$ et renvoie une estimation de $\\pi$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: estimation_pi\ndepart: |\n  from random import random\n\n  def estimation_pi(n):\n      c = 0\n      for k in range(n):\n          x = random()\n          y = random()\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def estimation_pi(n):\n      c = 0\n      for k in range(n):\n          x = random()\n          y = random()\n          if x**2 + y**2 <= 1:\n              c = c + 1\n      return 4 * c / n\nessais: estimation_pi(1) ; estimation_pi(10) ; estimation_pi(100) ; estimation_pi(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le point est dans $\\mathcal{Q}$ quand sa distance à $O$ est au plus $1$ : $x^2 + y^2 \\leqslant 1$. La proportion `c / n` estime $\\dfrac{\\pi}{4}$.",
+					"Donc $\\pi$ est estimé par `4 * c / n`."
+				]
+			},
+			"hint": "La proportion de points dans $\\mathcal{Q}$ estime son aire, $\\dfrac{\\pi}{4}$ : que faire pour obtenir $\\pi$ ?"
+		},
+		{
+			"statement": "Le disque $\\mathcal{C}$ de centre $O$ et de rayon $1$, d'aire $\\pi$, est contenu dans le carré $[-1\\,;1]\\times[-1\\,;1]$. `random()` renvoie un nombre au hasard dans $[0\\,;1[$ : avec `2 * random() - 1`, le point $(x\\,;y)$ est pris au hasard dans ce carré.\n\nÉcris la fonction `estimation_pi(n)` qui tire `n` points au hasard dans le carré et renvoie une estimation de $\\pi$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: estimation_pi\ndepart: |\n  from random import random\n\n  def estimation_pi(n):\n      c = 0\n      for k in range(n):\n          x = 2 * random() - 1\n          y = 2 * random() - 1\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def estimation_pi(n):\n      c = 0\n      for k in range(n):\n          x = 2 * random() - 1\n          y = 2 * random() - 1\n          if x**2 + y**2 <= 1:\n              c = c + 1\n      return 4 * c / n\nessais: estimation_pi(1) ; estimation_pi(10) ; estimation_pi(100) ; estimation_pi(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le point est dans le disque quand $x^2 + y^2 \\leqslant 1$. La proportion `c / n` estime le rapport des aires $\\dfrac{\\pi}{4}$ (le carré a pour côté $2$, donc pour aire $4$).",
+					"Donc $\\pi$ est estimé par `4 * c / n`."
+				]
+			},
+			"hint": "Quelle est l'aire du carré $[-1\\,;1]\\times[-1\\,;1]$ ?"
+		},
+		{
+			"statement": "Le quart de disque $\\mathcal{Q}$ de centre $O$ et de rayon $1$ situé dans le carré $[0\\,;1]\\times[0\\,;1]$ a pour aire $\\dfrac{\\pi}{4}$. `random()` renvoie un nombre au hasard dans $[0\\,;1[$ : le point $(x\\,;y)$ est donc pris au hasard dans le carré $[0\\,;1]\\times[0\\,;1]$. Chaque estimation de $\\pi$ par cette méthode donne un résultat différent.\n\nÉcris la fonction `estimations(n, m)` qui renvoie la liste de `m` estimations de $\\pi$, chacune obtenue avec `n` points tirés au hasard. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: estimations\ndepart: |\n  from random import random\n\n  def estimations(n, m):\n      L = []\n      for j in range(m):\n          c = 0\n          for k in range(n):\n              x = random()\n              y = random()\n              ...\n          ...\n      return L\nsolution: |\n  from random import random\n\n  def estimations(n, m):\n      L = []\n      for j in range(m):\n          c = 0\n          for k in range(n):\n              x = random()\n              y = random()\n              if x**2 + y**2 <= 1:\n                  c = c + 1\n          L.append(4 * c / n)\n      return L\nessais: estimations(10, 1) ; estimations(100, 3) ; estimations(1000, 5)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour chacune des `m` estimations : on remet le compteur à zéro (`c = 0`), on tire les `n` points en comptant ceux du quart de disque, puis on ajoute `4 * c / n` à la liste.",
+					"L'ajout se fait après la boucle des `n` points, une fois par estimation."
+				]
+			},
+			"hint": "Deux boucles : l'une pour les `m` estimations, l'autre, dedans, pour les `n` points."
+		}
+	]
+}
