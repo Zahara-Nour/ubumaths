@@ -16,9 +16,9 @@ _Mis à jour le 2026-11-30, après #3453._
 - **Prochaine action** : PR à part, `.dériver f` → `f′(x) = …` quand la fonction est nommée
   (sonde d'abord, phase 0 à faire valider), puis `f(x) = …`, puis `pnpm math` (étape 4).
   Nouveau worktree à créer depuis `origin/main`.
-- **En attente de David** : Q-R7, posée le 2026-11-30, sans réponse : `.def f(x,y) = x+y` puis
-  `.réciproque f` répond `f, ℝ → ℝ` au registre ; refus à la place ? (Q-R6, formes `√x/x` et
-  `ln(x)/ln(10)`, non tranchée.)
+- **En attente de David** : rien (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
+  Q-R7 tranchée le 2026-11-30 : refus pour une fonction à plusieurs variables (PR en cours,
+  worktree `ubumaths-wt-registre-reference-deux-variables`).
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
@@ -1981,3 +1981,12 @@ valeur (a = 2) pour l'étudier. » · `.réciproque` → « Écris la fonction a
 - **Suite serveur entière** après correctif : 73 713 verts, 1 dépassement de 5 s
   (`scripts/__tests__/ci-lint-fichiers.test.ts`), vert rejoué seul. `check:incremental` 0,
   `types:cliquet` tenu (1 erreur de type corrigée dans le nouveau test).
+
+### Q-R7 — fonction à plusieurs variables (2026-11-30)
+
+David : « Refus pour deux variables ». `.def f(x,y) = x+y` puis `.réciproque f`, `f(x)` ou
+`f sur [0;1]` → « f a deux variables : une réciproque se cherche pour une fonction d'une seule
+variable. » (« 3 variables » au-delà de deux). `.réciproque f(x,2)` reste une expression
+(`x-2, ℝ → ℝ`). Registre seul : l'Atelier ne définit pas de fonction à deux variables
+(`f(x,y) = x+y` y est lue comme un calcul, sondé). Preuve rouge : le test Q-R7 échoue sans
+`severalVariablesRefusal`.

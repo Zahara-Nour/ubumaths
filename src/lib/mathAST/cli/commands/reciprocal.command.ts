@@ -57,6 +57,8 @@ export class ReciprocalCommand extends BaseCommand {
 		const missing = reciprocalLineRefusal(body);
 		if (missing !== null) return refusal(missing);
 
+		const several = this.severalVariablesRefusal(body, ctx);
+		if (several !== null) return refusal(several);
 		const named = this.namedFunction(body, ctx);
 		if (named !== null) {
 			return resultOf(reciprocalOfNamedFunction(named.name, named.definition, named.letter, on));
@@ -70,6 +72,19 @@ export class ReciprocalCommand extends BaseCommand {
 		// La variable se lit sur ce qui est tapé : une valeur de la session ne la remplace pas
 		const computed = withSessionValues(ast, ctx, typedVariable(ast));
 		return resultOf(reciprocalOfExpression(computed, on, body));
+	}
+
+	/**
+	 * `f` ou `f(x)` pour f définie à plusieurs variables (`.def f(x,y) = x+y`) :
+	 * un refus (Q-R7, David, 2026-11-30), jamais la lettre f lue comme une variable.
+	 */
+	private severalVariablesRefusal(body: string, ctx: CommandContext): string | null {
+		const match = NAMED.exec(body);
+		if (match === null || ctx.evalState === undefined) return null;
+		const count = getFunction(ctx.evalState, match[1])?.parameters.length ?? 1;
+		if (count < 2) return null;
+		const said = count === 2 ? 'deux' : String(count);
+		return `${match[1]} a ${said} variables : une réciproque se cherche pour une fonction d'une seule variable.`;
 	}
 
 	/** La fonction de la session que la ligne cite par son nom (`f`, `f(x)`), ou `null`. */
