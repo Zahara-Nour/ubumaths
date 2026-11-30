@@ -98,7 +98,7 @@ lots de 3 à 10 modèles, un thème par lot.
 Tranché par David le 2026-11-30 (chantier `automatismes-lycee-calcul`, bloc « calcul numérique et
 algébrique », journal archivé dans `docs/archive/wip/automatismes-lycee-calcul/`). Toutes les
 références d'automatismes du lycée ont déjà un modèle publié : le critère « point sans modèle »
-ne trouve rien, on relit **chaque ligne du BO**.
+ne trouve rien, on relit **chaque ligne du BO**. Skill : `/automatismes` (liste les blocs, puis mène celui choisi).
 
 - **Unité** : un bloc du BO (calcul numérique et algébrique, proportions, évolutions, fonctions,
   géométrie, statistiques, probabilités), traité d'un coup pour 2de, 1re et Tle ; une session par
