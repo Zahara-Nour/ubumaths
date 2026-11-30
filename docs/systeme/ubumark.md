@@ -941,6 +941,10 @@ côté [AB] et la diagonale [AC] dans n'importe quel ordre (`BA`, `CA` admis), a
 court que la diagonale, [AC] tracé dans la figure à la longueur écrite, B et D absents, palette Segment ·
 Compas · Règle graduée exactement, seul dans la figure, quadrillage refusé ; reconnu aux deux longueurs
 ou à une longueur nommée autre que [BC], `readDiagonalRectangle`),
+`losange A ; B ; C ; D : AB = 5 cm ; AC = 8 cm` ou `losange A ; B ; C ; D : DAB = 60` (outil n° 106,
+`readLosange` : le côté [AB] et la diagonale [AC] dans n'importe quel ordre, au mm près, le côté plus long
+que la moitié de la diagonale ; ou l'angle en A, `BAD` admis, de 1° à 179° ; palette `losangeTools`
+exactement, seul dans la figure, quadrillage refusé),
 `symetrique par d` / `symetrique A ; B ; C par d` (`symétrique`
 accentué admis ; `d` = droite, segment ou point nommé, le centre d'une symétrie centrale) — un seul carré,
 rectangle ou symétrique, jamais mêlé à `droite_par` ; `point A' = <expression>`, outil point, une ligne par

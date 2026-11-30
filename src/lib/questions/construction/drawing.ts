@@ -73,6 +73,7 @@ import { polygonSolution } from './polygon';
 import { paveSolution } from './pave';
 import { ruledPolygonCorrection, ruledPolygonRulers, ruledPolygonSolution } from './ruled-polygon';
 import { diagonalRectangleCorrection, diagonalRectangleSolution } from './diagonal-rectangle';
+import { losangeCorrection, losangeSolution } from './losange';
 import {
 	triangleCorrection,
 	triangleRulers,
@@ -809,6 +810,8 @@ export function solutionLines(
 		if (isDiagonalRectangleCheck(check)) {
 			return diagonalRectangleSolution(check, points, shapes, drawn);
 		}
+		// Outil n° 106 : les côtés du losange qui ne sont pas tracés
+		if (check.kind === 'losange') return losangeSolution(check, points, shapes, drawn);
 		// Outil n° 45 (figure composée) : le segment qui joint les deux points
 		if (check.kind === 'segment_par') {
 			const [a, b] = check.points.map((name) => points.get(name));
@@ -891,6 +894,9 @@ export function solutionTriangle(
 	// Rectangle sans équerre : le cercle de diamètre [AC], l'arc en A, la diagonale [BD]
 	const diagonal = checks.find(isDiagonalRectangleCheck);
 	if (diagonal) return diagonalRectangleCorrection(diagonal, points, shapes, drawn);
+	// Losange (outil n° 106) : les arcs du compas, l'angle en A, les côtés codés
+	const losange = checks.find((c) => c.kind === 'losange');
+	if (losange) return losangeCorrection(losange, points, shapes, drawn);
 	// Reports bout à bout (outil n° 83) : les cercles de report à la suite sur [Ax), en traits
 	// fins (le même dessin que les arcs de report d'un triangle)
 	const sum = checks.find((c) => c.kind === 'segment_somme');
@@ -960,6 +966,8 @@ export function solutionRulers(
 	if (ruled) return ruledPolygonRulers(ruled, points, shapes, drawn);
 	// Rectangle sans équerre (Q4) : pas de règle à la correction
 	if (checks.some(isDiagonalRectangleCheck)) return [];
+	// … ni au losange (outil n° 106)
+	if (checks.some((c) => c.kind === 'losange')) return [];
 	// Triangle coté en cm : la règle posée au sommet de l'angle droit (PR 4), en A et en B
 	// (trois longueurs) ou au sommet de l'angle donné (`triangle-cote-cm`)
 	const triangle = checks.find((c) => c.kind === 'triangle');

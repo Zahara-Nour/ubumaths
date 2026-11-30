@@ -240,7 +240,9 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'codes',
 	'demidroite_par',
 	'point_sur',
-	'pave'
+	'pave',
+	// Outil n° 106 : losange à construire (`LosangeCheck`)
+	'losange'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -325,7 +327,45 @@ export const DIAGONAL_RECTANGLE_TOOLS: ConstructionTool[] = ['segment', 'compas'
 export function isDiagonalRectangleCheck(
 	check: ConstructionCheck
 ): check is DiagonalRectangleCheck {
-	return 'diagonal' in check;
+	return check.kind === 'rectangle' && 'diagonal' in check;
+}
+
+/**
+ * Losange à construire (outil n° 106, phase 0 validée par David le 2026-11-30,
+ * `docs/wip/outil-triangle-losange-progress.md` § 2), papier uni, seul dans la figure :
+ * - `losange A ; B ; C ; D : AB = 5 cm ; AC = 8 cm` : la diagonale [AC] est tracée,
+ *   l'élève construit B et D au compas (Segment · Compas · Règle graduée) ;
+ * - `losange A ; B ; C ; D : DAB = 60` : le côté [AB] est tracé (sa longueur est le
+ *   côté du losange), l'élève construit D au rapporteur, puis C au compas
+ *   (Segment · Rapporteur · Compas · Règle graduée).
+ */
+export interface LosangeCheck {
+	kind: 'losange';
+	points: [string, string, string, string];
+	construction:
+		| {
+				by: 'diagonale';
+				/** Longueur du côté [AB] (le côté du losange) */
+				side: { length: number; unit: LengthUnit };
+				/** Longueur de la diagonale [AC], tracée dans la figure */
+				diagonal: { length: number; unit: LengthUnit };
+		  }
+		| {
+				by: 'angle';
+				/** Mesure de l'angle DAB, en degrés entiers de 1 à 179 */
+				measure: number;
+		  };
+	line: number;
+}
+
+/** Palette du losange par la diagonale : Segment · Compas · Règle graduée */
+export const LOSANGE_DIAGONAL_TOOLS: ConstructionTool[] = ['segment', 'compas', 'regle'];
+/** Palette du losange par un angle : Segment · Rapporteur · Compas · Règle graduée */
+export const LOSANGE_ANGLE_TOOLS: ConstructionTool[] = ['segment', 'rapporteur', 'compas', 'regle'];
+
+/** La palette d'un losange à construire, selon ce qui est donné */
+export function losangeTools(check: LosangeCheck): ConstructionTool[] {
+	return check.construction.by === 'diagonale' ? LOSANGE_DIAGONAL_TOOLS : LOSANGE_ANGLE_TOOLS;
 }
 
 /**
@@ -758,6 +798,7 @@ export type ConstructionCheck =
 	| SegmentFigureCheck
 	| RuledPolygonCheck
 	| DiagonalRectangleCheck
+	| LosangeCheck
 	| PointCheck
 	| LineCheck
 	| CircleCheck
@@ -793,7 +834,8 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	codes: 'codes',
 	demidroite_par: 'demidroite',
 	point_sur: 'point',
-	pave: 'segment'
+	pave: 'segment',
+	losange: 'segment'
 };
 
 /** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */
