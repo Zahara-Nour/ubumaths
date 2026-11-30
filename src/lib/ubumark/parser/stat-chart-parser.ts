@@ -101,7 +101,7 @@ import { BINOMIAL_MAX_N } from '#lib/statistics/binomial.ts';
 import { GEOMETRIC_MAX_K } from '#lib/statistics/geometric.ts';
 import { UNIFORM_MAX_VALUES } from '#lib/statistics/uniform.ts';
 import { carreauGrid, usesCarreaux } from '../utils/stat-chart-carreaux';
-import { SCALE_STEPS, adaptedScale, scaleAxis } from '../utils/barres-placer';
+import { adaptedScale, largestChosenAxis, scaleAxis, scaleSnap } from '../utils/barres-placer';
 import { isMaskedValue } from '../utils/masked-value';
 import { isOnGraduation } from '../utils/boxplot-placer';
 
@@ -1062,12 +1062,22 @@ function checkBarsToPlace(
 				'axe : à choisir seulement avec placer: toutes (l’élève construit tout le diagramme)'
 			);
 		}
-		const highest = scaleAxis(SCALE_STEPS[SCALE_STEPS.length - 1]).max;
+		const highest = largestChosenAxis();
 		const over = data.find((d) => d.value > highest);
 		if (over) {
 			return fail(
 				over.line,
-				`la barre ${over.label} (${formatForMessage(over.value)}) dépasse ${highest} : aucune échelle à choisir ne rentre`
+				`la barre ${over.label} (${groupNumberText(String(over.value), ' ')}) dépasse ${groupNumberText(String(highest), ' ')} : aucune échelle à choisir ne rentre`
+			);
+		}
+		// Outil 36 : sur l'échelle juste, les barres montent de son pas (100 : de 10 en 10)
+		const best = adaptedScale(data.map((d) => d.value));
+		const snap = best === null ? 1 : scaleSnap(best);
+		const unreachable = data.find((d) => d.value % snap !== 0);
+		if (best !== null && unreachable) {
+			return fail(
+				unreachable.line,
+				`avec une graduation de ${best}, les barres vont de ${snap} en ${snap} : la barre ${unreachable.label} (${formatForMessage(unreachable.value)}) est impossible à construire`
 			);
 		}
 	}

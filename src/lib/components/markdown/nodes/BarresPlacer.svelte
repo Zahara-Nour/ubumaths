@@ -11,7 +11,7 @@
 	- Toucher la colonne d'une barre à construire la choisit et monte son haut à
 	  la hauteur du doigt ; glisser l'ajuste. Aimant à l'unité, même sur un axe
 	  gradué de 2 en 2 (lire l'échelle). Hors de ces colonnes, la page défile.
-	- Étiquettes (plusieurs barres), boutons ▲ ▼ (une unité, la barre choisie),
+	- Étiquettes (plusieurs barres), boutons ▲ ▼ (un pas, la barre choisie),
 	  flèches du clavier, Début (0), Fin (haut de l'axe).
 	- L'effectif attendu n'est JAMAIS affiché ni dit avant la correction ; le nom
 	  accessible donne la hauteur posée par l'élève.
@@ -20,8 +20,9 @@
 	  n'est pas construite. Faux : une phrase par barre fausse (`barMistake`) et le
 	  diagramme juste à côté.
 	- `axe: à choisir` (§ 24, 25) : l'élève choisit d'abord ce que vaut une
-	  graduation (1, 2, 5, 10) ; avant, l'axe est muet et les barres ne bougent
-	  pas. Sa case vient avant celles des barres. Changer d'échelle : les barres
+	  graduation (1, 2, 5, 10 ; une donnée au-delà de 100 : 10, 20, 25, 50, 100,
+	  barres aimantées au pas de l'échelle, `barSnap`, outil 36) ; avant, l'axe
+	  est muet et les barres ne bougent pas. Sa case vient avant celles des barres. Changer d'échelle : les barres
 	  gardent leur valeur, celles qui ne rentrent plus s'effacent.
 	- Sans `answers` (aperçu du prof, cours) : le même geste, rien de jugé.
 
@@ -42,12 +43,13 @@
 		barMistake,
 		barsToPlace,
 		barValueAt,
+		barSnap,
 		barValueOfAnswer,
-		SCALE_STEPS,
 		SCALE_TICKS,
 		scaleAxis,
 		scaleMistake,
 		scaleOfAnswer,
+		scaleStepsFor,
 		solvedSpec
 	} from '#lib/ubumark/utils/barres-placer.ts';
 	import { readContentLocale } from '../content-locale';
@@ -83,8 +85,14 @@
 	/** Case de l'échelle (`axe: à choisir`), puis une case par barre */
 	let scaleCase = $derived(choosing ? answers?.[0] : undefined);
 	let barCases = $derived(choosing ? answers?.slice(1) : answers);
+	/** Les données : elles décident des échelles proposées (outil 36) */
+	let dataValues = $derived(spec.data.map((d) => d.value));
+	/** Échelles proposées : 1, 2, 5, 10 jusqu'à 100 ; 10 à 100 au-delà */
+	let scaleSteps = $derived(scaleStepsFor(dataValues));
 	/** Échelle choisie, relue dans sa case, réassignée au choix (dérivé modifiable) */
-	let scale = $derived(scaleOfAnswer(scaleCase?.value ?? ''));
+	let scale = $derived(scaleOfAnswer(scaleCase?.value ?? '', dataValues));
+	/** Pas des barres (▲ ▼, aimant) : l'unité, ou celui de la grande échelle choisie */
+	let snap = $derived(choosing && scale !== null ? barSnap(dataValues, scale) : 1);
 	/** Le diagramme dessiné : à l'échelle choisie, axe muet tant qu'il n'y en a pas */
 	let shownSpec = $derived(
 		choosing ? { ...spec, axis: scale === null ? null : scaleAxis(scale) } : spec
@@ -214,9 +222,13 @@
 		return rankOfIndex.get(index) ?? null;
 	}
 
-	/** Hauteur sous le doigt, aimantée à l'unité */
+	/** Hauteur sous le doigt, aimantée au pas des barres */
 	function valueAt(point: { y: number }): number {
-		return barValueAt({ max: axisMax, step: 1 }, (PAD_TOP + plotHeight - point.y) / plotHeight);
+		return barValueAt(
+			{ max: axisMax, step: 1 },
+			(PAD_TOP + plotHeight - point.y) / plotHeight,
+			snap
+		);
 	}
 
 	/**
@@ -259,10 +271,15 @@
 		dragging = false;
 	}
 
-	/** Une unité ; barre pas construite : elle part de 0 */
+	/** Un pas, posé sur un multiple du pas ; barre pas construite : elle part de 0 */
 	function stepBy(delta: 1 | -1) {
 		const value = values[active];
-		place(active, value === null ? Math.max(0, delta) : value + delta);
+		if (value === null) {
+			place(active, Math.max(0, delta * snap));
+			return;
+		}
+		const onGrid = delta > 0 ? Math.floor(value / snap) : Math.ceil(value / snap);
+		place(active, (onGrid + delta) * snap);
 	}
 
 	function handleKeyDown(event: KeyboardEvent) {
@@ -295,7 +312,7 @@
 			<div class="flex flex-wrap items-center justify-center gap-2">
 				<span class="text-sm font-medium">Une graduation vaut :</span>
 				<div class="flex gap-1" role="group" aria-label="Échelle">
-					{#each SCALE_STEPS as step (step)}
+					{#each scaleSteps as step (step)}
 						<button
 							type="button"
 							class="placer-etiquette flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 text-sm font-semibold"
@@ -477,7 +494,9 @@
 					<button
 						type="button"
 						class="placer-cran flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border bg-background text-lg hover:bg-muted disabled:opacity-40"
-						aria-label="Descendre la barre {targets[active]?.label ?? ''} d’une unité"
+						aria-label="Descendre la barre {targets[active]?.label ?? ''} {snap === 1
+							? 'd’une unité'
+							: `de ${snap}`}"
 						disabled={locked || waitingScale}
 						onclick={() => stepBy(-1)}
 					>
@@ -486,7 +505,9 @@
 					<button
 						type="button"
 						class="placer-cran flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border bg-background text-lg hover:bg-muted disabled:opacity-40"
-						aria-label="Monter la barre {targets[active]?.label ?? ''} d’une unité"
+						aria-label="Monter la barre {targets[active]?.label ?? ''} {snap === 1
+							? 'd’une unité'
+							: `de ${snap}`}"
 						disabled={locked || waitingScale}
 						onclick={() => stepBy(1)}
 					>
