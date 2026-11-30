@@ -9,19 +9,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, migration de rangement du lot 4 (PR à ouvrir)._
+_Mis à jour le 2026-12-01, après #3498._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4 mergé (#3493), brouillons créés en prod par David,
-  migration de rangement générée (§ 3 decies), PR sur `feat/questions-1spe-programmes-proba-rangement`.
-- **Prochaine action** : merger la PR de rangement ; David lance `db:migrate` ; vérifier en prod (nœud, point,
-  `updated_at`) ; relecture dans `/dev/modeles` ; garde des niveaux ; publication par David (`publier-lot.ts`).
-- **En attente de David** : `db:migrate` après le merge.
-- **Pièges en cours** : écritures en prod → David avec `!` (`create-questions`, `publier-lot.ts` : le mode auto
-  refuse même la simulation). `create-questions` lit `.env` (la prod) depuis le dépôt principal ; `--dir` absolu
-  du worktree de rangement (il écrit les `id` dans les fichiers, hors `docs/`). Migration de rangement :
-  `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-proba-rangement` ·
-  `feat/questions-1spe-programmes-proba-rangement`.
+- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4 : brouillons en prod (§ 3 decies), migration de rangement
+  mergée (#3498), seule migration en attente en prod (`migration list --linked` relu le 2026-12-01).
+- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (4 brouillons sur leur nœud, un seul point
+  chacun, `updated_at` inchangé) ; relecture dans `/dev/modeles` ; garde des niveaux ; publication par David
+  (`publier-lot.ts --publier`). Puis clore le chantier (versement, § 4 : chantiers suivants).
+- **En attente de David** : `pnpm db:migrate` (depuis le dépôt principal).
+- **Pièges en cours** : écritures en prod → David avec `!` (`publier-lot.ts` : le mode auto refuse même la
+  simulation). `db:migrate` pousse toutes les migrations en attente : relire `migration list --linked` avant.
+- **Worktree / branche** : aucun (celui du rangement retiré par `pr:merger`).
 
 ## 1. Relevé (prod, 2026-11-29)
 
