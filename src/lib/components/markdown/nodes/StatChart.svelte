@@ -1081,7 +1081,21 @@
 								aria-hidden="true"
 								style:background-color={PIE_COLORS[item.colorIndex]}
 							></span><span class="stat-numero">{item.marker}</span>
-							{item.text}
+							{#if item.fraction}
+								<!-- Outil 44 : la part en étage, lue « 1/5 » par les lecteurs d'écran -->
+								<span
+									>{item.label} —
+									<span class="sr-only">{item.fraction.num}/{item.fraction.den}</span><span
+										class="stat-fraction"
+										aria-hidden="true"
+										><span>{item.fraction.num}</span><span class="stat-fraction-den"
+											>{item.fraction.den}</span
+										></span
+									></span
+								>
+							{:else}
+								{item.text}
+							{/if}
 						</li>
 					{/each}
 				</ul>
@@ -1236,6 +1250,21 @@
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
+	}
+
+	/* Fraction en étage de la légende (outil 44) */
+	.stat-fraction {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		vertical-align: middle;
+		line-height: 1.1;
+		font-size: 0.8rem;
+	}
+
+	.stat-fraction-den {
+		border-top: 1px solid currentColor;
+		padding: 0 0.15em;
 	}
 
 	/* Bordure couleur du fond, comme les secteurs : sépare deux classes de même
