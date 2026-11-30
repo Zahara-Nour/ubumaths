@@ -1,20 +1,18 @@
 ---
 title: Outil egalite-rapports — case « égalité de rapports de longueurs » (outil 68)
 date: 2026-11-30
-status: phase 0 validée le 2026-11-30, PR ouverte
+status: clos le 2026-12-01 (#3499)
 ---
 
 # Outil egalite-rapports
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR de l'outil 68 ouverte._
+_Mis à jour le 2026-12-01, après #3499._
 
-- **État** : outil 68 codé, PR ouverte · **Prochaine action** : merge par `pnpm pr:merger`, puis ligne 68
-  au § 4 « Livré » d'`outils-manquants.md` et lot clos · **En attente de David** : requête de vérification
-  en prod (MCP « Unauthorized ») : aucun modèle du prof avec une attendue `\frac{XY}{ZT}=…` ? ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-egalite-rapports`,
-  `feat/outil-egalite-rapports`
+- **État** : lot clos, outil 68 livré (#3499) · **Prochaine action** : aucune · **En attente de David** :
+  requête de vérification en prod (aucun modèle avec une attendue `\frac{XY}{ZT}=…` ?), facultative ·
+  **Pièges en cours** : aucun · **Worktree / branche** : retirés par `pnpm pr:merger`
 
 ## Source
 
@@ -50,3 +48,4 @@ Manquent : l'ordre des rapports, l'inversion de tous les rapports, des messages 
   Rien de neuf à l'écran (case maths ordinaire, messages par le circuit existant) : verdicts testés de bout
   en bout (`generateInstance` → `validateAnswer`). Prod non vérifiée (MCP refusé) : base locale et
   migrations sans aucune attendue de ce genre (revue).
+- 2026-12-01 : #3499 mergée (conflit de doc avec main résolu), lot clos, journal archivé.
