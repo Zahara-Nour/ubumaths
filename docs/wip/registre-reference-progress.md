@@ -14,10 +14,10 @@ _Mis à jour le 2026-11-30, après #3455._
   de corpus, vérif d'écran `e2e/verifs/atelier-reciproque.spec.ts`. Écart V154 inscrit.
   Messages de refus réécrits montrés à David le 2026-11-30. #3455 : une fonction de la session
   à plusieurs variables est refusée (Q-R7).
-- **Prochaine action** : PR à part, `.dériver f` → `f′(x) = …` quand la fonction est nommée
-  (sonde d'abord, phase 0 à faire valider), puis `f(x) = …`, puis `pnpm math` (étape 4).
-  Nouveau worktree à créer depuis `origin/main`.
-- **En attente de David** : rien (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
+- **Prochaine action** : PR `.dériver f` → `f′(x) = …` (fonction nommée). Sonde faite, phase 0
+  écrite en fin de journal (« Q1 — `.dériver f` nommée — phase 0 ») : **attendre les réponses de
+  David à Q-D1 à Q-D4 avant de coder**. Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
+- **En attente de David** : Q-D1 à Q-D4 (phase 0 de `.dériver f`). Aussi : (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
   Dits à David, sans réponse, à ne pas traiter sans lui : `.réciproque f+1` (f à deux
   variables) lit encore f comme une lettre ; `.réciproque f(x)+1` répond « Je ne sais pas
   calculer… ».
@@ -37,7 +37,8 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun (celui de `.réciproque` est retiré) ; à créer pour la suite.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-deriver-f` ·
+  `feat/registre-deriver-fonction-nommee`.
 
 ---
 
@@ -1992,3 +1993,58 @@ variable. » (« 3 variables » au-delà de deux). `.réciproque f(x,2)` reste u
 (`x-2, ℝ → ℝ`). Registre seul : l'Atelier ne définit pas de fonction à deux variables
 (`f(x,y) = x+y` y est lue comme un calcul, sondé). Preuve rouge : le test Q-R7 échoue sans
 `severalVariablesRefusal`.
+
+## Q1 — `.dériver f` nommée — phase 0 (2026-11-30, À VALIDER)
+
+Demande de David (2026-11-30, avec `.réciproque`) : `.dériver f` → `f′(x) = …` quand la fonction
+est nommée, `.dériver 2x+3` → la dérivée seule.
+
+### Sonde (registre et Atelier côte à côte, 33 lignes, 2026-11-30)
+
+| Ligne (f(x) = x² sauf mention)   | Registre aujourd'hui                                               | Atelier aujourd'hui                                    |
+| -------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------ |
+| `.dériver 2x+3`                  | `2`                                                                | `2`                                                    |
+| `.dériver f`                     | **`1`** (f lue comme une lettre, `d/df(f)`)                        | `2x`, texte `d/dx((x^2)) = 2x`, carte f′ créée         |
+| `.dériver f(x)`                  | `2x`, texte `d/dx(f(x)) = 2x`                                      | `2x`, texte `d/dx((x^2)) = 2x`, carte f′               |
+| `.dériver f ; x`                 | **`0`**                                                            | `2x`                                                   |
+| `.dériver g` (g(t) = t³)         | **`1`**                                                            | `3t²`                                                  |
+| `.dériver f` (f(x) = ln(x))      | **`1`**                                                            | `1/x, pour x > 0`                                      |
+| `.dériver f avec x > 0` (ln)     | **`1`**                                                            | `1/x`                                                  |
+| `.dériver f` (f(x) = a·x+1)      | **`1`**                                                            | `a` (avec a = 2 : `2`)                                 |
+| `.dériver f` (f(x) = \|x\|)      | **`1`**                                                            | refus « la valeur absolue n'est pas dérivable en 0 … » |
+| `.dériver f(x)+1`, `2f(x)`       | `2x`, `4x`                                                         | `2x`, `4x`                                             |
+| `.dériver f(t)`                  | `2t`                                                               | `2t`                                                   |
+| `.dériver f(2x)`                 | **`4096x`** (faux)                                                 | `8x`                                                   |
+| `.dériver f'` (f(x) = x³)        | refus en anglais « Function 'f'' expects 1 argument(s) but got 0 » | `6x`                                                   |
+| `.dériver f'(x)` (x³)            | `6x`                                                               | `6x`                                                   |
+| `.dériver f` (f(x,y) = x+y)      | **`1`**                                                            | (pas de fonction à deux variables dans l'Atelier)      |
+| `.dériver f(x,y) ; y` (f = x·y²) | **`0`** (faux : 2xy)                                               | « Je n'ai pas su lire… »                               |
+| `.dériver f` (f jamais définie)  | `1`                                                                | `1`                                                    |
+
+### Comportements proposés
+
+- **N1** `.dériver f` et `.dériver f(x)`, f définie à une variable → réponse `f′(x) = 2x`, au
+  registre et dans l'Atelier ; texte de la ligne `f'(x) = 2x` (plus de `d/dx((x^2))`).
+- **N2** La lettre de la fonction : g(t) = t³ → `g′(t) = 3t²`.
+- **N3** La restriction suit : f(x) = ln(x) → `f′(x) = 1/x, pour x > 0` ; `avec x > 0` l'ôte.
+- **N4** Une expression reste sans nom : `.dériver 2x+3` → `2` ; `.dériver f(x)+1` → `2x` ;
+  `.dériver 2f(x)` → `4x` (texte `d/dx(…) = …` inchangé).
+- **L1** `.dériver f ; x` (la variable de f, redite) → comme `.dériver f`.
+- **L2** Valeurs de la session : `a := 2`, f(x) = a·x+1 → `f′(x) = 2` ; sans valeur → `f′(x) = a`.
+- **L3** Les étapes de l'Atelier et la carte f′ ne changent pas ; la dernière étape reste la
+  formule de la réponse.
+- **E1** Les refus ne changent pas (valeur absolue, `sin x` sans parenthèses…).
+- **E2** f jamais définie : `.dériver f` reste `1` (la lettre f), comme aujourd'hui.
+
+### Questions à David
+
+- **Q-D1** `.dériver f(t)` quand f est définie en x : `2t`, sans nom (une expression, comme
+  `.réciproque f(t)`) ? Reco : oui.
+- **Q-D2** `.dériver f'` et `.dériver f'(x)` (f(x) = x³) : `f″(x) = 6x`, ou `6x` seul ? Reco :
+  `f″(x) = 6x`, et le registre lit `f'` seul au lieu de son refus en anglais.
+- **Q-D3** f à deux variables (registre seul) : `.dériver f` répond `1`. Refus comme pour la
+  réciproque (« f a deux variables : écris par rapport à laquelle dériver, .dériver f(x,y) ; y. ») ?
+  Et `.dériver f(x,y) ; y` rend `0` pour x·y² (faux) : corriger ici, ou registre des écarts ?
+  Reco : refus ici, le calcul faux au registre des écarts.
+- **Q-D4** `.dériver f(2x)` rend `4096x` au registre (l'Atelier : `8x`). Corriger dans cette PR,
+  ou registre des écarts ? Reco : corriger ici si la cause est petite, sinon écart.
