@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V153 · L143 · M60 · C44 · D46 · T38 · E92
+Derniers numéros : V154 · L143 · M60 · C44 · D46 · T38 · E92
 
 ## Écarts
 
@@ -383,3 +383,4 @@ Derniers numéros : V153 · L143 · M60 · C44 · D46 · T38 · E92
 - D46 · décision produit · Atelier · la carte f′ ne dit pas la restriction de f que sa formule n'écrit plus : pour f(x) = (x²−1)/(x+1), la carte f′ montre 1, alors que le bouton « Dériver » et « .dériver » répondent « 1, pour x ≠ −1 » (#3422) ; à décider : où vit l'ensemble de définition d'une carte f′ · preuve : à la main · laissé pour l'instant (David, 2026-11-29) : sujet de conception à part
 - V152 · bug visible · mathAST · « .développer (x+1)(x-1)/(x+1) » répond (x²−1)/(x+1) sans la phrase « On peut simplifier davantage pour x ≠ −1 », que « .simplifier » dit pour la même fraction : la simplification sous condition de .développer ne factorise pas le numérateur qu'elle vient de développer (registre et Atelier ; relevé à la phase 0 de .factoriser / .développer, registre-reference, Q-FD2) · preuve : à la main · à faire
 - V153 · bug visible · mathAST · « .limite 1/x en 0 avec x > 0 » (ou « dans ]0;+∞[ ») est refusée par « Je n'ai pas su lire le point « 0 avec x > 0 » » : .limite ne lit ni avec ni dans, et le message ne le dit pas (registre et Atelier ; relevé à la phase 0 de .limite, registre-reference, Q-L3 ; faire lire avec à .limite est une décision à part) · preuve : à la main · à faire
+- V154 · bug visible · mathAST · « .réciproque x^2 avec x > 0 » est refusée par « Le résultat dépend de a, c et v » et « .réciproque x^2 dans [0;+∞[ » par « Je n'ai pas su lire » : .réciproque lit sur et pour, ni avec ni dans, et le message ne le dit pas (registre et Atelier ; relevé à la phase 0 de .réciproque, registre-reference, Q-R4 ; faire lire avec à .réciproque est une décision à part) · preuve : à la main · à faire
