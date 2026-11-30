@@ -1,20 +1,20 @@
 ---
 title: Outil 70 — corrigé animé d'un découpage-recollement
 date: 2026-11-30
-status: phase 0 validée le 2026-11-30, code, doc et vérifications faits, PR à ouvrir
+status: livré (#3477, 2026-11-30), chantier clos
 ---
 
 # Chantier `outil-decoupage-anime`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, revue faite et corrigée, PR en cours d'ouverture._
+_Mis à jour le 2026-11-30, après #3477._
 
-- **État** : `deplacer(…)` codé, branche à jour d'`origin/main` (conflits `labelFontPx` / outil 37 résolus, `line` des expressions DSL ajouté) ; check:incremental 0, 359 tests figure/construction verts (les timeouts venaient de la charge), cliquet tenu ; rendu vu en WebKit (glissement, « Rejouer », réduire les animations = image finale) ; exemple ajouté à la fiche du catalogue `figure.ts` ; doc `ubumark.md`, `geometrie/README.md`, `utilitaires-et-demos.md` à jour, garde verte. Revue `code-reviewer` : 8 findings corrigés (attachment relancé à chaque largeur → booléen `hasMoves` + pièce à l'arrivée si lecture interrompue ; bouton « Jouer » ; pièce plate ; miroir par le plus grand triangle ; tolérance par distance ; pièce retrouvée par nom réservé ; `prefersReducedMotion`), 5 tests prouvés rouges sans le correctif.
-- **Prochaine action** : PR, `pnpm pr:merger <n>`, puis versement du journal (outil 70 livré) et ligne de `docs/wip/outils-lots.md` / `outils-manquants.md`.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-outil-decoupage-anime`, `feat/outil-decoupage-anime`.
+- **État** : outil n° 70 livré par #3477 (mergé le 2026-11-30) : `deplacer(…)` du bloc ` ```figure ` (`figure-moves.ts`), lecture et « Rejouer » dans `FigureBlockView`, exemple dans la fiche du catalogue ; doc dans `docs/systeme/ubumark.md` (§ Pièce déplacée) et `geometrie/README.md`. Chantier clos, journal archivé.
+- **Prochaine action** : aucune. Utiliser `deplacer` dans le corrigé de CM2-071 relève de la session des modèles.
+- **En attente de David** : rien. Pas en prod tant qu'il n'a pas demandé de `deploy:prod`.
+- **Pièges en cours** : aucun. Pour mémoire, la ligne « Vérifié contre le code » d'`ubumark.md` provoque un conflit à chaque PR d'outil : il vaut mieux dater son propre paragraphe.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Contexte
 
