@@ -1,24 +1,22 @@
 # Chantier « automatismes-lycee-calcul » — automatismes officiels du lycée, bloc « calcul numérique et algébrique »
 
 > Premier bloc de la couverture des **automatismes officiels** de 2de, 1re et Tle (dernier pan des programmes
-> du lycée à couvrir en modèles). Démarches : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md) (skill
+> du lycée à couvrir en modèles). Démarches : [couvrir-un-niveau.md](../../../pratiques/couvrir-un-niveau.md) (skill
 > `couvrir-niveau`, les besoins) et skill `idees-rubrique` (idées reprises d'ailleurs, rubrique « Calcul numérique
 > et algébrique » des automatismes de 1re, réservée le 2026-11-30 dans
-> [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md)). Règles des automatismes : ADR 0020 (point ⚙),
-> [arbre-des-notions.md](../systeme/programmes/arbre-des-notions.md). Bornes : `docs/systeme/programmes/bornes/lycee/`
+> [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md)). Règles des automatismes : ADR 0020 (point ⚙),
+> [arbre-des-notions.md](../../../systeme/programmes/arbre-des-notions.md). Bornes : `docs/systeme/programmes/bornes/lycee/`
 > (2de, 1spe ; l1s-7 « activité mentale »). BO : `src/lib/server/programmes/transcriptions/{2,1_SPE}.md`
 > § Automatismes.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot publié par David._
+_Mis à jour le 2026-11-30, chantier clos._
 
-- **État** : les 24 fiches validées sont livrées : 9 modèles neufs publiés (relus et validés par David dans
-  `/dev/modeles`, publiés par `publier-lot.ts`, statut relu par MCP), 27 variations sur 14 publiés, R1 et retags
-  en prod ; écart du juge inscrit (V156) ; réservations levées dans `idees-ailleurs-repartition.md` ·
-  **Prochaine action** : clôture (versement du durable, journal archivé), sur le go de David · **En attente de
-  David** : go de clôture ; fiche d'automatismes de ce bloc ou non (cadrage § 1) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun.
+- **État** : bloc « calcul numérique et algébrique » **publié** : 9 modèles neufs validés par David et publiés,
+  27 variations sur 14 publiés, R1 et retags en prod (#3458, #3465, #3473) ; cadrage versé dans
+  `docs/pratiques/couvrir-un-niveau.md` § 3 ; journal archivé · **Prochaine action** : aucune · **En attente de
+  David** : rien (pas de fiche d'automatismes pour ce bloc) · **Worktree / branche** : aucun.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -207,3 +205,5 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - Les 14 modèles publiés réservés (P1 à P14) sont retirés de `idees-ailleurs-repartition.md` ; rubrique « Calcul
   numérique et algébrique » notée publiée.
 - ea76da91 (3e) proche de N5 v2 : sans réponse de David, laissé tel quel.
+- Clôture (David, 2026-11-30) : « oui » ; fiche d'automatismes du bloc : « non ». Cadrage § 1 versé dans
+  `couvrir-un-niveau.md` § 3 ; journal archivé.
