@@ -9,19 +9,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR de rangement du lot 1 ouverte._
+_Mis à jour le 2026-11-30, après #3438 et son `db:migrate`._
 
-- **État** : lot 1 mergé (#3435) ; brouillons créés en prod par David ; migration de rangement
-  `20261129230104_questions_1spe_programmes_1_rangement_tags` (générée, test vert, `security-auditor` sans bloquant) : § 3 ter.
-- **Prochaine action** : CI verte, `pnpm check:migrations --pr <n>`, merge ; `migration list --linked` (aucune
-  autre en attente) ; `db:migrate` lancé par David ; vérifier en prod (nœud, un tag, brouillon) ; relecture
-  `/dev/modeles?statut=draft&titre=Python` ; publication (`publier-lot.ts`). Ensuite lot 2 (suites).
-- **En attente de David** : `db:migrate` après le merge, puis sa relecture.
+- **État** : lot 1 (listes) en prod en brouillon, rangé (nœud + tag vérifiés en prod) : § 3 ter.
+- **Prochaine action** : relecture de David dans `/dev/modeles?statut=draft&titre=Python` ; sur son « je valide »,
+  `publier-lot.ts` en simulation puis publication lancée par David. Ensuite lot 2 (suites), nouveau worktree.
+- **En attente de David** : la relecture des 6 modèles.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
   chaque appel. Pas de dictionnaire. La case compare SANS tolérance ; `exiger: boucle` ne voit pas une liste en
   compréhension ; variable `i` ou `e` = nombre du moteur ; `\dots` refusé (`\ldots`).
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-rangement` · `feat/questions-1spe-programmes-rangement`.
+- **Worktree / branche** : aucun (dépôt principal, `main`).
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -115,6 +113,9 @@ relevés en prod par le générateur et le `security-auditor` (draft, sans nœud
 `20261129230104_questions_1spe_programmes_1_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local
 (5 cas du lot) ; `security-auditor` : rien de bloquant (aucune règle d'accès, statut inchangé, gardes tout-ou-rien,
 `updated_at` préservé, rollback gardé). Accès : personne de plus (brouillons).
+
+Mergée (#3438). `db:migrate` lancé par David ; vérifié en prod : les 6 brouillons sur leur nœud, chacun avec
+son seul point, `updated_at` inchangé.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
