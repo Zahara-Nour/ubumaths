@@ -244,3 +244,106 @@ describe('échiquier : le corrigé (BuildAnswer)', () => {
 		expect(screen.container.textContent).toContain("n'est pas la bonne");
 	});
 });
+
+describe('échiquier : griser (PR 2)', () => {
+	const GRISER = [
+		'lignes: prix unitaire ; masse ; prix total',
+		'colonnes: pommes ; poires',
+		'cases: 3 €/kg | 4 €/kg ; 5 kg | 2 kg ; ? | ',
+		'construire: oui',
+		'griser: poires'
+	];
+	const nodeGriser = parseEchiquierContent([...GRISER, 'case: 0'].join('\n'));
+	const expectedGriser = expectedEchiquierAnswer(nodeGriser.spec!);
+	const JUSTE = {
+		lignes: ['prix unitaire', 'masse', 'prix total'],
+		colonnes: ['pommes', 'poires'],
+		cases: [
+			['3 €/kg', '4 €/kg'],
+			['5 kg', '2 kg'],
+			['?', '']
+		]
+	};
+	const grisees = (container: HTMLElement) =>
+		[...container.querySelectorAll('[data-grise]')].map(
+			(e) =>
+				e.getAttribute('data-echiquier-ligne') ??
+				e.getAttribute('data-echiquier-colonne') ??
+				e.getAttribute('data-echiquier-case')
+		);
+
+	it('sans griser: aucun bouton « Griser »', async () => {
+		await render(Echiquier, {
+			target: mainElement(),
+			props: { node, answer: caseQuestion().answer }
+		});
+		expect(page.getByRole('button', { name: /^Griser/ }).elements()).toHaveLength(0);
+	});
+
+	it('« Griser » sous l’en-tête : la colonne grisée, le bouton devient « Réactiver »', async () => {
+		const { answer, reponses } = caseQuestion();
+		answer.value = ecrireTableau(JUSTE);
+		const screen = await render(Echiquier, {
+			target: mainElement(),
+			props: { node: nodeGriser, answer }
+		});
+		await page.getByRole('button', { name: 'Griser la colonne poires' }).click();
+		expect(lireReponseEchiquier(reponses[reponses.length - 1])?.colonnesGrises).toEqual([1]);
+		await expect
+			.element(page.getByRole('button', { name: 'Réactiver la colonne poires' }))
+			.toBeVisible();
+		await expect.poll(() => grisees(screen.container)).toEqual(['1', '0,1', '1,1', '2,1']);
+		await page.getByRole('button', { name: 'Réactiver la colonne poires' }).click();
+		expect(lireReponseEchiquier(reponses[reponses.length - 1])?.colonnesGrises).toEqual([]);
+	});
+
+	it('retirer une ligne : les rangs grisés suivent, la ligne retirée perd son grisage', async () => {
+		const { answer, reponses } = caseQuestion();
+		answer.value = ecrireTableau({ ...JUSTE, lignesGrises: [0, 2] });
+		await render(Echiquier, { target: mainElement(), props: { node: nodeGriser, answer } });
+		await page.getByRole('button', { name: 'Retirer la ligne prix unitaire' }).click();
+		expect(lireReponseEchiquier(reponses[reponses.length - 1])?.lignesGrises).toEqual([1]);
+	});
+
+	it('validé faux, grisage oublié : la colonne marquée, la raison dessous', async () => {
+		const { answer } = caseQuestion();
+		answer.value = ecrireTableau(JUSTE);
+		answer.isCorrect = false;
+		const screen = await render(Echiquier, {
+			target: mainElement(),
+			props: { node: nodeGriser, answer, expected: expectedGriser }
+		});
+		const marques = [...screen.container.querySelectorAll('.echiquier-gris-faux')].map((e) =>
+			e.getAttribute('data-echiquier-colonne')
+		);
+		expect(marques).toEqual(['1']);
+		expect(screen.container.textContent).toContain(
+			'Ton tableau est juste, mais la colonne « poires » ne sert pas : grise-la.'
+		);
+		expect(page.getByRole('button', { name: /Griser/ }).elements()).toHaveLength(0);
+	});
+
+	it('sans construire : le tableau de l’auteur, la colonne à griser grisée', async () => {
+		const screen = await render(Echiquier, {
+			target: mainElement(),
+			props: {
+				node: parseEchiquierContent(GRISER.filter((l) => l !== 'construire: oui').join('\n'))
+			}
+		});
+		expect(grisees(screen.container)).toEqual(['1', '0,1', '1,1', '2,1']);
+	});
+
+	it('corrigé sans réponse : la colonne à griser grisée', async () => {
+		const screen = await render(BuildAnswer, {
+			target: mainElement(),
+			props: {
+				kind: 'echiquier',
+				source: [...GRISER, 'case: 0'].join('\n'),
+				answer: null,
+				status: 'solution',
+				expected: [expectedGriser]
+			}
+		});
+		expect(grisees(screen.container)).toEqual(['1', '0,1', '1,1', '2,1']);
+	});
+});
