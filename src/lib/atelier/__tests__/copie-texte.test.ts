@@ -117,6 +117,27 @@ describe('ce que copie une ligne : la réponse seule', () => {
 		expect(copied?.latex).toBeUndefined();
 	});
 
+	it('une dérivée nommée : la formule seule, sans « f′(x) = » (David, 2026-11-30)', () => {
+		const desk = new CalcDesk(new Atelier(), new WebReplEngine());
+		const copiedAfter = (input: string) => {
+			desk.submit(input);
+			return answerToCopy(desk.entries.at(-1)!, false);
+		};
+		desk.submit('f(x) = x^4');
+		desk.submit('g(t) = \\ln(t)');
+		desk.submit('u_1(t) = t^3');
+
+		expect(copiedAfter('.dériver f')).toEqual({ text: '4x³', latex: '4 x^3' });
+		expect(copiedAfter(".dériver f'")?.text).toBe('12x²');
+		// Au-delà de trois primes, le nom s'écrit f⁽⁴⁾
+		expect(copiedAfter(".dériver f'''")?.text).toBe('24');
+		expect(copiedAfter('.dériver u_1')?.text).toBe('3t²');
+		// La condition fait partie de la réponse : elle reste
+		expect(copiedAfter('.dériver g')?.text).toBe('(1/t), pour t > 0');
+		// Une dérivée sans nom ne perd rien
+		expect(copiedAfter('.dériver \\ln(3x)')?.text).toBe('(1/x), pour x > 0');
+	});
+
 	it('rien sur un refus, ni sur une définition', () => {
 		expect(answerToCopy(lineOf('.résoudre'), false)).toBeNull();
 		expect(answerToCopy(lineOf('f(x) = x^2'), false)).toBeNull();

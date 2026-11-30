@@ -2100,3 +2100,20 @@ est nommée, `.dériver 2x+3` → la dérivée seule.
   `.dériver h` → `d/dh(h) = 1`.
 - **Suite serveur entière** après `merge origin/main` : 73 733 verts, 0 échec.
   `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert.
+
+## Petite PR — Copier d'une dérivée nommée, vérif #1620 (2026-11-30)
+
+Validée par David le 2026-11-30. Worktree `ubumaths-wt-registre-reference`, branche
+`fix/registre-reference-copier`.
+
+- **Copier** : `.dériver f` affiche `f′(x) = 2x`, le bouton copie `2x` (texte et LaTeX) ;
+  `f''`, `u_1'`, `f^{(4)}` aussi. La condition reste : `.dériver g`, g(t) = ln(t), copie
+  `(1/t), pour t > 0`, comme une dérivée sans nom. `answerToCopy` retire le nom en tête de la
+  réponse (`DERIVATIVE_HEADING`, `copy-text.ts`) ; l'affichage ne change pas.
+- **Vérif `atelier-calcul` #1620** : `.dériver \ln(3x)` attend `1/x, pour x > 0` (ligne périmée
+  depuis la PR H-b).
+- **Tests** : `copie-texte.test.ts`, un test de plus (preuve rouge : `f′(x) = 4x³` copié avant le
+  code). Écran : `e2e/verifs/atelier-deriver-nommee.spec.ts`, test « Copier une dérivée
+  nommée » (presse-papiers lu : `2x`, `2 x` en LaTeX, `(1/t), pour t > 0`) ; #1620 et #1417
+  rejouées, vertes (Chrome, serveur de dev du worktree).
+- **Doc** : `docs/systeme/atelier.md` § Copier une réponse.

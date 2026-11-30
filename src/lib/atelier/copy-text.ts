@@ -309,6 +309,12 @@ const SUBSCRIPTS: Readonly<Record<string, string>> = {
 /** Ce qui ouvre : un signe moins qui suit est un opposé (`(−2`, `]−∞`, `{−1`). */
 const OPENERS = new Set(['(', '[', ']', '{']);
 
+/**
+ * Le nom d'une dérivée nommée en tête de réponse, `f'\left( x \right) = ` —
+ * `f''`, `u_1'`, `f^{(4)}` compris (`derivativeHeading`, `.dériver f`).
+ */
+const DERIVATIVE_HEADING = /^[A-Za-z](?:_\d+)?(?:'+|\^\{\(\d+\)\})\\left\( [A-Za-z] \\right\) = /;
+
 // =============================================================================
 // Lecture du LaTeX
 // =============================================================================
@@ -671,15 +677,17 @@ export function readableText(latex: string): string | null {
 
 /**
  * Ce que copie une ligne : la réponse affichée (la valeur approchée si le
- * bouton ≈ a basculé, son « = » de tête retiré), ou `null` sur un refus ou une
- * définition. Une ligne sans formule (`.stats`) donne son texte, sans LaTeX.
+ * bouton ≈ a basculé, son « = » de tête retiré, comme le nom d'une dérivée
+ * nommée), ou `null` sur un refus ou une définition. Une ligne sans formule
+ * (`.stats`) donne son texte, sans LaTeX.
  */
 export function answerToCopy(entry: Entry, showingAlternative: boolean): CopiedAnswer | null {
 	if (entry.failed || entry.result?.kind === 'definition') return null;
 	const shown =
 		showingAlternative && entry.alternative !== undefined ? entry.alternative.latex : entry.latex;
 	if (shown !== undefined) {
-		const latex = shown.replace(/^\s*=\s*/, '');
+		// `.dériver f` affiche `f′(x) = 2x` ; on copie la formule, `2x` (David, 2026-11-30)
+		const latex = shown.replace(/^\s*=\s*/, '').replace(DERIVATIVE_HEADING, '');
 		const text = readableText(latex);
 		return text === null ? { text: latex, latex, asLatex: true } : { text, latex };
 	}
