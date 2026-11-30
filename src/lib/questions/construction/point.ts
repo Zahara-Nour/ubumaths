@@ -351,6 +351,9 @@ function rotationSupportError(
 	return null;
 }
 
+/** Outil n° 71c (revue) : distance minimale de M à (AB), en unités de la figure */
+const MIN_TRANSLATION_OFFSET = 0.5;
+
 /**
  * Outil n° 71c : la translation se fait par deux reports (AM depuis B, AB depuis M) ;
  * A, B, M visibles (le report s'y prend et s'y pique), M hors de (AB) (sinon le
@@ -370,7 +373,9 @@ function translationSupportError(
 	const u = sub(b, a);
 	const v = sub(m, a);
 	const length = Math.hypot(u.x, u.y);
-	if (length > 0 && Math.abs(u.x * v.y - u.y * v.x) / length <= tolerance(a, b, m)) {
+	// Revue : un seuil en unités de la figure, pas la seule tolérance numérique (M presque sur
+	// (AB) : les deux intersections des reports se confondent à l'écran)
+	if (length > 0 && Math.abs(u.x * v.y - u.y * v.x) / length < MIN_TRANSLATION_OFFSET) {
 		return `${source} est sur la droite (${from}${to}) : le parallélogramme ${from}${to}${source}’${source} serait aplati (les reports ne se croisent pas) ; prendre ${source} hors de (${from}${to})`;
 	}
 	return null;
@@ -599,12 +604,9 @@ function translationFeedback(
 ): string {
 	const [a, b, m] = [from, to, source].map((name) => points.get(name));
 	if (!a || !b || !m) return POINT_NOT_IN_PLACE_FEEDBACK;
-	const backward = { x: m.x + a.x - b.x, y: m.y + a.y - b.y };
-	if (near(drawn, backward, tolerance(a, b, m, drawn, at))) {
-		return translationDirectionFeedback(from, to);
-	}
-	// M' est le 4e sommet du parallélogramme MABM' : reports AB depuis M, AM depuis B
-	return parallelogramFeedback(
+	// M' est le 4e sommet du parallélogramme MABM' : reports AB depuis M, AM depuis B.
+	// Revue : le croisé d'abord (angle ABM droit : M + BA est aussi l'autre intersection)
+	const crossed = parallelogramFeedback(
 		check,
 		[source, from, to],
 		drawn,
@@ -612,6 +614,12 @@ function translationFeedback(
 		points,
 		`${from}${to}${check.name}${source}`
 	);
+	if (crossed !== POINT_NOT_IN_PLACE_FEEDBACK) return crossed;
+	const backward = { x: m.x + a.x - b.x, y: m.y + a.y - b.y };
+	if (near(drawn, backward, tolerance(a, b, m, drawn, at))) {
+		return translationDirectionFeedback(from, to);
+	}
+	return POINT_NOT_IN_PLACE_FEEDBACK;
 }
 
 /**

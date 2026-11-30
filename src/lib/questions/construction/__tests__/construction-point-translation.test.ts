@@ -125,6 +125,18 @@ describe('translation d’un point sur papier uni — erreurs d’auteur', () =>
 		expect(() => assertAuthor(figure(VERIFIER, body))).toThrow(/aplati/);
 	});
 
+	it('M presque sur (AB) : refusé (les deux intersections se confondent)', () => {
+		const body = ['A = point(1, 1)', 'B = point(4, 2)', 'vecteur(A, B)', 'M = point(7, 3.05)'];
+		expect(() => assertAuthor(figure(VERIFIER, body))).toThrow(/aplati/);
+	});
+
+	it('M égal à B : refusé (le langage des figures ne calcule pas l’expression)', () => {
+		const body = ['A = point(1, 6)', 'B = point(4, 7)', 'vecteur(A, B)'];
+		expect(() => assertAuthor(figure("point M' = translation(B, vecteur=(A, B))", body))).toThrow(
+			/ne se calcule pas/
+		);
+	});
+
 	it('A invisible : refusé', () => {
 		const body = ['A = point(1, 6, visible=faux)', 'B = point(4, 7)', 'M = point(5, 2)'];
 		expect(() => assertAuthor(figure(VERIFIER, body))).toThrow(/A n’est pas visible/);
@@ -193,6 +205,20 @@ describe('translation d’un point sur papier uni — juge', () => {
 		expect(judge(TRANSLATION, objects)).toEqual({
 			status: 'incorrect',
 			feedback: translationDirectionFeedback('A', 'B')
+		});
+	});
+
+	it('angle ABM droit : l’autre intersection reste « croisé », pas « mauvais sens »', () => {
+		// A(1 ; 6), B(4 ; 6), M(4 ; 2) : M + BA = (1 ; 2) est aussi l'autre intersection
+		const body = ['A = point(1, 6)', 'B = point(4, 6)', 'vecteur(A, B)', 'M = point(4, 2)'];
+		const source = figure(VERIFIER, body);
+		const a = { x: 1, y: 6 };
+		const b = { x: 4, y: 6 };
+		const m = { x: 4, y: 2 };
+		const objects = [report(b, a, m), report(m, a, b), point({ x: 1, y: 2 })];
+		expect(judge(source, objects)).toEqual({
+			status: 'incorrect',
+			feedback: crossedParallelogramFeedback('ABM’M')
 		});
 	});
 

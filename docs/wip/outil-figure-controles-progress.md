@@ -317,3 +317,7 @@ Q1 71a → 71b → 71c, une PR chacun · Q2 points seulement · Q3 homothétie �
   correction). Capture vue : point croisé, message, ABM'M en pointillés codés.
   Aide à l'écriture : un exemple, valeurs et description de `verifier:` et `outils:`, message de la
   translation tracée sans quadrillage.
+- Revue Opus : aucun faux jugement ; 1 important, 2 mineurs (3 tests rouges avant) : (1) angle ABM droit,
+  M + BA est aussi l'autre intersection des reports → le message « croisé » passe d'abord ; (2) M presque
+  sur (AB) passait la garde « aplati » (tolérance numérique) → seuil de 0,5 unité ; (3) `translation(B,
+vecteur=(A, B))` : déjà refusée par le langage des figures (« ne se calcule pas »), test seulement.
