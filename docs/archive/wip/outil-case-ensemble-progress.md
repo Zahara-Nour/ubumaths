@@ -1,21 +1,17 @@
 ---
 title: Outil case-ensemble — case jugée par appartenance à un ensemble (outil 90)
 date: 2026-11-30
-status: phase 0 de l'outil 90
+status: clos le 2026-11-30 (#3447)
 ---
 
 # Outil case-ensemble
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la PR de l'outil 90._
+_Mis à jour le 2026-11-30, après #3447._
 
-- **État** : règle `ensemble` codée (`ensemble-rule.ts`), tests verts, revue Opus faite et corrigée
-  (valeur négative entre parenthèses, nombre `12\ 000`, repli `numericAnswer`) · **Prochaine action** : PR →
-  `pnpm pr:merger`, puis ligne 90 au § 4 « Livré » d'`outils-manquants.md` et lot clos (`fait (#PR, date)`)
-  · **En attente de David** : rien · **Pièges en cours** : en `rulesSuffice`, une racine (`\sqrt{5}`) reste
-  refusée comme forme (règle existante, inchangée) · **Worktree / branche** : `../ubumaths-wt-outil-case-ensemble`,
-  `feat/outil-case-ensemble`
+- **État** : lot clos, outil 90 livré (#3447) · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Pièges en cours** : aucun · **Worktree / branche** : retirés par `pnpm pr:merger`
 
 ## Source
 
