@@ -11,18 +11,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3458._
+_Mis à jour le 2026-11-30, gros lot en cours d'écriture (après #3458)._
 
-- **État** : phase 0 validée (§ 4) ; référentiel en prod (#3458 mergée, `db:migrate` fait le 2026-11-30) : points
-  2-501 à 2-503, 1SPE-438 et 52 renvois (§ 5) · **Prochaine action** : gros lot (skill `idees-rubrique` § 3), dans
-  un worktree neuf `ubumaths-wt-automatismes-lycee-calcul-lot` sur `origin/main` : N1 à N6 et H1 à H3 en modèles
-  neufs (`docs/wip/questions/automatismes-lycee-calcul-neufs.py`), P1 à P14 exportés de prod puis complétés
-  (`…-publies`), specs, trois erreurs prévues par case, coup de pouce par variation ; essai en base locale ; R1
-  dans la migration de rangement · **En attente de David** : rien (pas de point « développer » de 1re générale,
-  § 6) · **Pièges en cours** : ne jamais écrire le nom de l'autre
-  plateforme ; écritures en prod → David (`!`, `--dir` ABSOLU vers le worktree) ; N4 au niveau 1_SPE seulement
-  (point 1SPE-438, notion « Calcul littéral ») ; N5 niveau 3 (3-058), N6 niveau 4 (4-052) ; brouillon 23751c95 :
-  tag 6-106 → 2-501 à la migration de rangement · **Worktree / branche** : aucun.
+- **État** : worktree `ubumaths-wt-automatismes-lycee-calcul-lot` (branche `feat/automatismes-lycee-calcul-lot`) ;
+  fiches copiées dans [automatismes-lycee-calcul-fiches.md](automatismes-lycee-calcul-fiches.md) ; 14 publiés et
+  le brouillon 23751c95 exportés de prod ; quatre scripts `docs/wip/questions/automatismes-lycee-calcul-{neufs,publies}-{a,b}.py`
+  en écriture (§ 7) · **Prochaine action** : rejouer les quatre scripts, revue `code-reviewer`, essai en base
+  locale, PR des fichiers · **En attente de David** : rien · **Pièges en cours** : nom de l'autre plateforme
+  jamais écrit ; écritures en prod → David (`!`, `--dir` ABSOLU) ; retags (R1, 23751c95 6-106 → 2-501) refusés
+  par `migration-rangement.ts` (« déjà tagué autrement ») → migration écrite à la main (§ 7) ; N6 : 4-052 est
+  sur la notion « Vitesse » · **Worktree / branche** : ci-dessus.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -139,3 +137,16 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - **1re techno : question laissée à la passe techno** (cadrage : le techno en dernier, sur ses différences).
   Son BO ajoute « factoriser, dans des cas simples, une expression du second degré connaissant au moins une de
   ses racines » ; si un point ⚙ s'y justifie, ce sera une petite migration additive à ce moment-là.
+
+## 7. Gros lot (2026-11-30)
+
+- Exports de prod (lecture seule) : `scripts/questions/automatismes-lycee-calcul-publies/` (P1 à P14) et
+  `…-neufs/23751c95.json` (brouillon N1).
+- Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs-a` (N1 à N3, H1), `-neufs-b` (N4 à N6,
+  H2, H3), `-publies-a` (P1 à P7), `-publies-b` (P8 à P14).
+- Relevé en prod pour le rangement : 23751c95 sur « Décimaux : numération > forme fractionnaire », tagué 6-106 ;
+  ca1a1201 et 9f01ca57 sur « … > arrondis et ordres de grandeur », tagués 2-254. Points : 2-501 sur la notion
+  « Décimaux : numération », 2-502 et 2-503 sur la sous-notion « arrondis et ordres de grandeur » (règle du tag
+  tenue), 1SPE-438 sur « Algèbre > Calcul littéral », 3-058 sur « Calcul littéral > identités remarquables »,
+  4-052 sur la notion « Proportionnalité > Vitesse ». Ces trois retags ne passent pas par
+  `migration-rangement.ts` (refus « déjà tagué autrement ») : migration de retag écrite à la main.
