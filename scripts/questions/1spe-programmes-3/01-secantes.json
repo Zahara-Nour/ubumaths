@@ -1,0 +1,57 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > taux de variation",
+		"point": "1SPE-279"
+	},
+	"title": "Écrire la liste des pentes des sécantes en Python",
+	"description": "Écrire en Python la liste des coefficients directeurs des sécantes pour une liste de pas, pour les pas 1, 0,1, 0,01…, ou pour un pas divisé par 2",
+	"grades": ["1_SPE"],
+	"level": 6,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On note $f(x) = x^2 + {{c}}\\,x$. Pour un pas $h \\neq 0$, la sécante à la courbe de $f$ entre les points d'abscisses $a$ et $a + h$ a pour coefficient directeur $\\dfrac{f(a + h) - f(a)}{h}$.\n\nÉcris la fonction `secantes(a, pas)` qui renvoie la liste de ces coefficients directeurs, un pour chaque pas $h$ de la liste `pas`, dans l'ordre. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: secantes\ndepart: |\n  def f(x):\n      return x**2 + {{c}} * x\n\n  def secantes(a, pas):\n      L = []\n      for h in pas:\n          ...\n      return L\nsolution: |\n  def f(x):\n      return x**2 + {{c}} * x\n\n  def secantes(a, pas):\n      L = []\n      for h in pas:\n          L.append((f(a + h) - f(a)) / h)\n      return L\nessais: secantes(1, [1, 0.5, 0.1]) ; secantes(-2, [0.1, 0.01, 0.001]) ; secantes(3, [2])\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chaque pas `h` de la liste, on calcule le coefficient directeur `(f(a + h) - f(a)) / h` et on l'ajoute à la liste : `L.append(...)`.",
+					"Les parenthèses comptent : sans elles, seul `f(a)` serait divisé par `h`."
+				]
+			},
+			"hint": "Le coefficient directeur entre $(a\\,;f(a))$ et $(a+h\\,;f(a+h))$ est $\\dfrac{f(a + h) - f(a)}{h}$ : traduis-le en Python, avec ses parenthèses."
+		},
+		{
+			"statement": "On note $f(x) = x^3$. Écris la fonction `pentes(a, n)` qui renvoie la liste des coefficients directeurs $\\dfrac{f(a + h) - f(a)}{h}$ des sécantes pour les pas $h = 1$, $0{,}1$, $0{,}01$, $\\ldots$, $10^{-n}$ (soit $n + 1$ pas). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: pentes\ndepart: |\n  def f(x):\n      return x**3\n\n  def pentes(a, n):\n      L = []\n      for k in range(...):\n          h = ...\n          ...\n      return L\nsolution: |\n  def f(x):\n      return x**3\n\n  def pentes(a, n):\n      L = []\n      for k in range(n + 1):\n          h = 10**(-k)\n          L.append((f(a + h) - f(a)) / h)\n      return L\nessais: pentes(1, 0) ; pentes(1, 3) ; pentes(2, 4) ; pentes(-1, 2)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour `k` de $0$ à $n$ (`range(n + 1)`, il y a $n + 1$ pas), le pas vaut $10^{-k}$ : `h = 10**(-k)`. On ajoute `(f(a + h) - f(a)) / h` à la liste.",
+					"On peut aussi partir de `h = 1` et diviser `h` par $10$ à chaque tour."
+				]
+			},
+			"hint": "Le $k$-ième pas, en comptant à partir de $k = 0$, est $10^{-k}$ : en Python, `10**(-k)`."
+		},
+		{
+			"statement": "On note $f(x) = x^2 + {{c}}\\,x$. Écris la fonction `pentes(a, n)` qui renvoie la liste des $n$ coefficients directeurs $\\dfrac{f(a + h) - f(a)}{h}$ des sécantes obtenus en partant de $h = 1$ et en divisant le pas par $2$ à chaque fois ($h = 1$, $0{,}5$, $0{,}25$, $\\ldots$). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: pentes\ndepart: |\n  def f(x):\n      return x**2 + {{c}} * x\n\n  def pentes(a, n):\n      L = []\n      h = 1\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def f(x):\n      return x**2 + {{c}} * x\n\n  def pentes(a, n):\n      L = []\n      h = 1\n      for k in range(n):\n          L.append((f(a + h) - f(a)) / h)\n          h = h / 2\n      return L\nessais: pentes(1, 1) ; pentes(0, 4) ; pentes(3, 6) ; pentes(-2, 3)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque tour : on ajoute la pente pour le pas courant, puis on divise le pas par $2$ (`h = h / 2`). Le premier pas est $1$ : il faut l'utiliser avant de le diviser.",
+					"Il y a $n$ pentes : `range(n)`."
+				]
+			},
+			"hint": "L'ordre compte : la première pente se calcule avec $h = 1$."
+		}
+	]
+}

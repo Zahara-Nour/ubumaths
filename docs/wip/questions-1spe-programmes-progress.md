@@ -9,18 +9,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 3 : outil « tolérance » en PR._
+_Mis à jour le 2026-11-30, tolérance mergée (#3459), lot 3 écrit._
 
-- **État** : lots 1 et 2 en prod. Lot 3 (analyse) : la case Python comparait les décimaux au dernier chiffre
-  (Newton, Euler, sécantes écrits autrement = faux) ; David : « je te suis » → clé `tolérance:` (§ 3 sexies).
-- **Prochaine action** : merger la PR de la tolérance, puis écrire le lot 3 (279, 288, 298, 299) avec
-  `tolérance: 1e-9`, dans le même worktree (après `git merge origin/main`). Puis lot 4 (probabilités).
-- **En attente de David** : rien.
+- **État** : lots 1 et 2 en prod. Tolérance des décimaux mergée (#3459, § 3 sexies), PAS encore en prod.
+  Lot 3 (analyse) écrit et vérifié (§ 3 septies, aperçu 79/79), PR ouverte.
+- **Prochaine action** : PR du lot 3 (fichiers seuls), merge ; puis brouillons en prod comme au lot 2.
+- **En attente de David** : `pnpm deploy:prod` AVANT les brouillons du lot 3 (sans lui, la prod lit
+  `tolérance:` comme une clé inconnue : blocs en erreur, relecture comprise).
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
-  `tolérance:` obligatoire ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
-  du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-analyse`, `feat/questions-1spe-programmes-analyse`.
+  `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
+  du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
+  `create-questions` en simulation sur `.env` (prod) refusé par le mode auto : sourcer `.env.local` d'abord.
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-analyse`, `feat/questions-1spe-programmes-lot-3`.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -172,6 +173,31 @@ passe `tolerance: { eps_abs: t, eps_rel: t }` au worker (déjà prêt, validé p
 réponse attendue, juge simulé, génération ; vrai Pyodide (`judge-python-case-real`, `RUN_PYODIDE_REAL=1`) :
 Newton écrit autrement faux sans tolérance, juste avec, Newton faux toujours faux. Catalogue (réglage + exemple
 Newton), `ubumark.md`, `questions.md`, `outils-manquants.md` § 4.
+
+## 3 septies. Lot 3 : analyse (2026-11-30)
+
+Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-3.py` → `scripts/questions/1spe-programmes-3/`
+(4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
+niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point.
+
+| Modèle                                                       | Point | Nœud                                       | Niv. | Variations                                                            |
+| ------------------------------------------------------------ | ----- | ------------------------------------------ | ---- | --------------------------------------------------------------------- |
+| Écrire la liste des pentes des sécantes en Python            | 279   | Fonctions › Dérivation › taux de variation | 6    | liste de pas donnée ; pas 1, 0,1, …, 10⁻ⁿ ; pas divisé par 2          |
+| Programmer la méthode de Newton en Python                    | 288   | Fonctions › Dérivation › tangente          | 6    | n étapes (x² − c) ; dérivée de x³ − c à écrire ; arrêt \|f(x)\| < eps |
+| Programmer la méthode d'Euler pour l'exponentielle en Python | 298   | Fonctions › Fonction exponentielle         | 3    | y après n pas ; liste [y₀, …, yₙ] ; exp(x) en n pas (h = x/n)         |
+| Approcher e avec la suite (1 + 1/n)^n en Python              | 299   | Fonctions › Fonction exponentielle         | 9    | uₙ par n multiplications ; premier n avec e − uₙ < eps ; u₁, u₁₀, …   |
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, même règle que le worker avec `tolérance: 1e-9`) : sur tous les tirages, la
+  solution répond ; le départ et 3 ou 4 erreurs typiques par variation ratent ; **2 variantes justes** par
+  variation (autre écriture) passent. Contre-épreuve à tolérance nulle : ces variantes sont refusées sur 279,
+  288 et 298 (Newton `(x + c/x)/2`, Euler `y * (1 + h)`, `0.1**k`…) : la tolérance sert.
+- **`create-questions` en simulation** (base locale) : 4/4 importables. Aperçus (`question:specs --apercu 30`) :
+  1 235 formules (97 distinctes), accolades équilibrées, 0 refusée par `validateLatex`.
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome ; essai temporaire `e2e/verifs/lot-1spe-programmes.spec.ts`
+  - `lot-1spe-cas.json`, non commités) : les 12 solutions et 24 variantes justes → « Juste », les 43 erreurs
+    typiques → « Faux » : 79/79 (2,9 min).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
