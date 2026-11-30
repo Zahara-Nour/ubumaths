@@ -8,18 +8,18 @@ status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b codé, a
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 71b codé (commit 3def248025), avant la revue et la PR._
+_Mis à jour le 2026-11-30, 71b revu et corrigé, PR ouverte._
 
 - **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : 71a livré (#3491) ; 71b (homothétie à la
-  règle graduée) codé, testé (24 + 3 écran), doc et aide à l'écriture à jour, rendu vu (§ 7). Pas de PR.
-- **Prochaine action** : revue `code-reviewer` (Opus) du commit 71b — lancée avant le /clear ; si son
-  rapport n'est pas revenu, la relancer (brief : bugs de jugement, figure mixte, composée, rapport négatif).
-  Corriger, puis PR → CI → `pnpm pr:merger`. Ensuite 71c (translation d'un point au compas).
+  règle graduée) codé, revu (Opus, 2 findings corrigés), PR ouverte, `pnpm pr:merger` lancé (§ 7).
+- **Prochaine action** : si la PR 71b n'est pas `MERGED` (`gh pr list --search head:feat/outil-figure-controles-71b
+--state all`), suivre sa CI et la merger. Puis 71c (translation d'un point au compas, § 5), nouveau worktree.
 - **En attente de David** : rien.
 - **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
   `docs/systeme/ubumark.md` et `questions.md` est en conflit à chaque fusion (prendre celle de `main`,
-  remettre ses mentions). Commit : corps ≤ 100 caractères par ligne (commitlint).
-- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-71b`.
+  remettre ses mentions). Commit : corps ≤ 100 caractères par ligne. `outils:` écrit sans l'instrument de la
+  transformation est désormais refusé (revue 71b) : à reprendre pour 71c (compas).
+- **Worktree / branche** : `../ubumaths-wt-outil-figure-controles`, `feat/outil-figure-controles-71b` (retiré au merge).
 
 ---
 
