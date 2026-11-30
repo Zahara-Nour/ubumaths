@@ -271,12 +271,50 @@
 		{#if scene.section}
 			<polygon class="solide-section" points={pointsOf(scene.section)} />
 		{/if}
+		<!-- Plans, droites, segments donnés (outil n° 74) : dessinés comme sur Solide.svelte,
+		     sous les points ; ils ne prennent pas le toucher -->
+		{#each scene.plans ?? [] as plan, i (i)}
+			<polygon
+				class="solide-plan"
+				class:solide-plan-second={i === 1}
+				points={pointsOf(plan.fill)}
+			/>
+		{/each}
 		{#each scene.lines as line, i (i)}
 			<polyline
 				class="solide-trait"
 				points={pointsOf(line.points)}
 				stroke-width={solideLineStroke(line)}
 				stroke-dasharray={line.dashed ? SOLIDE_DASH.join(' ') : undefined}
+			/>
+		{/each}
+		{#each scene.plans ?? [] as plan, i (i)}
+			{#each plan.border as piece, j (j)}
+				<polyline
+					class="solide-plan-bord"
+					class:solide-plan-second={i === 1}
+					points={pointsOf(piece.points)}
+					stroke-width={solideLineStroke(piece)}
+					stroke-dasharray={piece.dashed ? SOLIDE_DASH.join(' ') : undefined}
+				/>
+			{/each}
+		{/each}
+		{#each scene.droites ?? [] as pieces, i (i)}
+			{#each pieces as piece, j (j)}
+				<polyline
+					class="solide-droite"
+					points={pointsOf(piece.points)}
+					stroke-width={solideLineStroke(piece)}
+					stroke-dasharray={piece.dashed ? SOLIDE_DASH.join(' ') : undefined}
+				/>
+			{/each}
+		{/each}
+		{#each scene.segments ?? [] as piece, i (i)}
+			<polyline
+				class="solide-droite"
+				points={pointsOf(piece.points)}
+				stroke-width={solideLineStroke(piece)}
+				stroke-dasharray={piece.dashed ? SOLIDE_DASH.join(' ') : undefined}
 			/>
 		{/each}
 		{#each scene.ticks ?? [] as [from, to], i (i)}
@@ -506,6 +544,28 @@
 		stroke: none;
 	}
 
+	/* Droite, segment, angle droit donnés : comme sur Solide.svelte */
+	.solide-droite {
+		stroke: var(--color-fig-bleu);
+	}
+
+	/* Plan donné : comme sur Solide.svelte (vert, le second en violet) */
+	.solide-plan {
+		--solide-plan: var(--color-fig-vert);
+		fill: color-mix(in srgb, var(--solide-plan) 28%, transparent);
+		stroke: none;
+	}
+
+	.solide-plan-bord {
+		--solide-plan: var(--color-fig-vert);
+		stroke: var(--solide-plan);
+	}
+
+	.solide-plan.solide-plan-second,
+	.solide-plan-bord.solide-plan-second {
+		--solide-plan: var(--color-fig-violet);
+	}
+
 	.solide-point,
 	.solide-pointe,
 	.solide-etiquette {
@@ -515,6 +575,9 @@
 
 	/* Les noms et les traits ne reçoivent jamais le toucher */
 	.solide-trait,
+	.solide-droite,
+	.solide-plan,
+	.solide-plan-bord,
 	.solide-point,
 	.solide-pointe,
 	.solide-etiquette,

@@ -450,3 +450,74 @@ describe('corrigé imprimé (solution: oui, outil 24)', () => {
 		expect(root.textContent).not.toContain('Correction');
 	});
 });
+
+describe('figure à geste avec droites, plans, segments, repère (outil n° 74)', () => {
+	/** L'exemple suivi de la phase 0 : K où (IG) perce (BDE), « trace AK » */
+	const AK = () =>
+		node(
+			'forme: cube 4',
+			'sommets: A B C D E F G H',
+			'points: I milieu AE, K intersection (IG) (BDE)',
+			'droites: (IG)',
+			'plans: (BDE)',
+			'segments: [AG]',
+			'tracer: vecteur AK depuis A'
+		);
+
+	it('droite, plan et segment sont dessinés ; ils ne prennent pas le toucher', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: { node: AK(), answer: answerProbe().answer() }
+		});
+		const root = screen.container;
+		const drawn = [
+			...root.querySelectorAll<SVGElement>('.solide-plan, .solide-plan-bord, .solide-droite')
+		];
+		expect(root.querySelectorAll('.solide-plan')).toHaveLength(1);
+		// La droite (au moins un morceau) et le segment
+		expect(root.querySelectorAll('.solide-droite').length).toBeGreaterThanOrEqual(2);
+		for (const shape of drawn) expect(getComputedStyle(shape).pointerEvents).toBe('none');
+	});
+
+	it('K se touche : la réponse A/K', async () => {
+		const { probe, answer } = answerProbe();
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: { node: AK(), answer: answer() }
+		});
+		await userEvent.click(point(screen.container, 'K'));
+		await expect.poll(() => probe.value).toBe('A/K');
+	});
+
+	it('correction : droite et plan redessinés sur le second dessin', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: { node: AK(), answer: locked('A/I', false) }
+		});
+		const correction = screen.container.querySelector('.solide-correction')!;
+		expect(correction.querySelectorAll('.solide-plan')).toHaveLength(1);
+		expect(correction.querySelectorAll('.solide-droite').length).toBeGreaterThanOrEqual(2);
+	});
+
+	it('forme: repere : O, I, J, K et les points déclarés se touchent', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: {
+				node: node(
+					'forme: repere 4 4 4',
+					'points: A (2 ; 0 ; 0), B (0 ; 3 ; 0)',
+					'tracer: vecteur OA'
+				),
+				answer: answerProbe().answer()
+			}
+		});
+		expect(points(screen.container).map((p) => p.getAttribute('aria-label'))).toEqual([
+			'Point O',
+			'Point I',
+			'Point J',
+			'Point K',
+			'Point A',
+			'Point B'
+		]);
+	});
+});
