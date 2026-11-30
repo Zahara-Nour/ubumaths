@@ -114,3 +114,6 @@ proposées.
   (fractions exactes en `BigInt`, `^` à droite, `-A2^2` = −(A2²), SOMME MOYENNE MEDIANE MIN MAX SI
   ARRONDI), plus rien de `src/lib/atelier/` ; garde `tableur-sans-atelier.test.ts` ; mesure du code
   de correction : 435 Ko gzip avec le tableur, 429 Ko sans (549 Ko avec l'Atelier).
+- 2026-11-30 : test de synchronisation `tableur-synchro-atelier.test.ts` (49 formules, bloc et
+  Atelier identiques) ; écart unique `=2^3^2` (bloc 512, Atelier illisible), en attente de David ;
+  `=-C2^2` : −49 dans les deux.
