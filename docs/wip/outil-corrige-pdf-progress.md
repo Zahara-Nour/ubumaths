@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils corrige-pdf (outil 24 : corrigé PDF des gestes de tracé)
 date: 2026-11-30
-status: phase 0 validée le 2026-11-30 ; PR 1 (gestes du lycée) en cours
+status: PR 1 mergée (#3501, 2026-12-01) ; PR 2 (```ranger) à faire
 ---
 
 # Lot `corrige-pdf` — outil 24
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la première PR._
+_Mis à jour le 2026-12-01, après #3501._
 
-- **État** : PR 1 revue (Sonnet, rien de bloquant), PR ouverte · **Prochaine action** : merge de la PR 1, puis PR 2 (```ranger) · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
+- **État** : PR 1 (intervalle, cercle trigo, solide) mergée, #3501 · **Prochaine action** : PR 2, démonstrations à remettre en ordre (```ranger) dans une série : phase 0 de détail (énoncé / corrigé) à montrer à David avant de coder · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) ; PDF à regarder avec `scripts/fiches/compile-prod.mjs` (paquets cetz) · **Worktree / branche** : à recréer, `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
 
 ## Ce qui reste de la ligne 24 (vérifié le 2026-11-30)
 
