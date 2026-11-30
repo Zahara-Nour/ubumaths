@@ -239,4 +239,23 @@ describe('automatismes-lycee-calcul : niveaux et changements de point (migration
 		await pg.query('rollback to savepoint derange2');
 		expect(await lireEtat(pg)).toEqual(avant);
 	});
+
+	it('refuse un lot présent en partie (ni tous, ni aucun), sans rien écrire', async () => {
+		await pg.query('savepoint partiel');
+		await pg.query('delete from public.question_templates where id = $1', [
+			'76fad8ba-c075-4dac-8c8c-4185a61af099'
+		]);
+		await expect(pg.query(readFileSync(MIGRATION, 'utf-8'))).rejects.toThrow(
+			/partiellement présents \(niveaux\)/
+		);
+		await pg.query('rollback to savepoint partiel');
+
+		await pg.query('savepoint partiel2');
+		await pg.query('delete from public.question_templates where id = $1', [CA1A]);
+		await expect(pg.query(readFileSync(MIGRATION, 'utf-8'))).rejects.toThrow(
+			/partiellement présents \(points\)/
+		);
+		await pg.query('rollback to savepoint partiel2');
+		expect(await lireEtat(pg)).toEqual(avant);
+	});
 });

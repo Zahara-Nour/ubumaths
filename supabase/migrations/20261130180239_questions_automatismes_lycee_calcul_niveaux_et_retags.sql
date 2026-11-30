@@ -34,7 +34,8 @@
 -- tests/integration/questions-automatismes-lycee-calcul-niveaux-et-retags.test.ts, qui fabrique
 -- des copies portant les vrais identifiants, dans l'état relevé, puis rejoue CE fichier.
 --
--- Gardes : chaque modèle présent est dans l'état relevé le 2026-11-30 (MCP) : brouillons au
+-- Gardes : modèles présents tous ou aucun (aucun = base locale) ; chaque modèle présent est dans
+-- l'état relevé le 2026-11-30 (MCP) : brouillons au
 -- niveau 1 ; tags exactement {ancien point} ; nouveaux points présents, non archivés, d'un niveau
 -- scolaire du modèle. Sinon : exception, rien n'est écrit.
 --
@@ -107,7 +108,8 @@
 -- ============================================================================
 
 -- Pas de `lock table` : `supabase db push` n'ouvre pas de bloc de transaction, et LOCK TABLE y
--- est refusé (25P01). Les lignes des modèles sont verrouillées après l'étape 1.
+-- est refusé (25P01). Les modèles (verrou consultatif des tags et lignes) sont verrouillés après
+-- l'étape 1.
 set local lock_timeout = '5s';
 
 -- ---- 1. Le lot, en tables temporaires ---------------------------------------------------
@@ -139,6 +141,11 @@ insert into _alc_points values
 	('9f01ca57-6330-40b6-a423-997ff357a6f3', '2-254', '2-502'),
 	('23751c95-61ce-4e06-b77d-141b91f38307', '6-106', '2-501');
 
+-- Verrous avant les gardes : le verrou consultatif par modèle que prennent les triggers des tags
+-- (un tag ou un déplacement saisi pendant la migration attend sa fin), et les lignes des modèles.
+select pg_advisory_xact_lock(hashtextextended('question_template_points:' || id::text, 0))
+  from (select id from _alc_niveaux union select id from _alc_points) m
+ order by id;
 select 1 from public.question_templates
  where id in (select id from _alc_niveaux union select id from _alc_points)
  order by id
@@ -148,6 +155,16 @@ select 1 from public.question_templates
 do $garde$
 declare v_presents integer; v_conformes integer; v_points integer;
 begin
+	-- présence TOUT ou RIEN (rien = base locale) : 9 modèles d'un côté, 3 de l'autre
+	select count(*) into v_presents from _alc_niveaux r join public.question_templates q on q.id = r.id;
+	if v_presents not in (0, 9) then
+		raise exception 'identifiants partiellement présents (niveaux) : % modèle(s) sur 9', v_presents;
+	end if;
+	select count(*) into v_presents from _alc_points r join public.question_templates q on q.id = r.id;
+	if v_presents not in (0, 3) then
+		raise exception 'identifiants partiellement présents (points) : % modèle(s) sur 3', v_presents;
+	end if;
+
 	-- brouillons au niveau relevé
 	select count(*) into v_presents from _alc_niveaux r join public.question_templates q on q.id = r.id;
 	select count(*) into v_conformes from _alc_niveaux r
