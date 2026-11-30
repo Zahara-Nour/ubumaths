@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : Copier d'une dérivée nommée mergé (#3460) ; suite : .dériver a*x+1 avec a := 2
+status: Q1 (étape 3) : valeurs de la session lues par sept commandes du registre (PR en cours) ; suite : f(x) = … au registre
 ---
 
 ## Reprendre ici
@@ -2122,3 +2122,48 @@ Validée par David le 2026-11-30. Worktree `ubumaths-wt-registre-reference`, bra
   commence par `f'\left( x \right) = ` hors `.dériver f`.
 - **Suite serveur entière** : 73 735 verts, 1 échec de délai (`ci-lint-fichiers`, 5,5 s, machine
   chargée), vert rejoué seul. `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert.
+
+## PR — les valeurs de la session lues par le registre (2026-11-30)
+
+Worktree `ubumaths-wt-registre-reference`, branche `fix/registre-reference-deriver-variable-session`.
+
+### Sonde (vitest jetable, `execute` et `runInput`, 32 lignes, supprimée)
+
+Avec `a := 2` (Atelier : `a = 2`). L'Atelier remplace ses noms dans le texte avant d'appeler le
+registre : il lit toujours la valeur. Le registre ne la lisait que dans `.intégrer`, `.limite`,
+`.résoudre`, `.réciproque` (chacune son remplacement) :
+
+| Ligne                          | Registre (avant)       | Atelier        |
+| ------------------------------ | ---------------------- | -------------- |
+| `.dériver a*x+1`               | `a`                    | `2`            |
+| `.dériver sin(a*x)`            | `a cos(ax)`            | `2cos(2x)`     |
+| `.simplifier a*x+x`            | `ax+x`                 | `3x`           |
+| `.développer (a*x+1)^2`        | `a²x²+2ax+1`           | `4x²+4x+1`     |
+| `.factoriser a*x^2-a`          | `a(x−1)(x+1)`          | `2(x−1)(x+1)`  |
+| `.taylor e^(a*x) en 0 ordre 2` | `1+ax+a²x²/2`          | `1+2x+2x²`     |
+| `.variations a*x^2`            | étude avec la lettre a | étude de `2x²` |
+| `.domaine ln(a*x)`             | refus                  | `D = ]0 ; +∞[` |
+
+### Tranché par David (2026-11-30) — NE PAS reposer
+
+- **Périmètre** : les sept commandes dans la même PR (« je te suis »).
+- **`.dériver a*x+1 ; a`** (a posée) : registre `x`, Atelier `0`. Cas fabriqué par la sonde, pas un
+  cas d'élève : **rien n'est touché**, ni registre ni Atelier, pas d'écart.
+- **`a := 2x`, `.dériver a*x+1`** : registre `a`, Atelier `4x`. Même raison : laissé tel quel.
+
+### Écriture
+
+- **`cli/core/session-values.ts`** : `withSessionValues(node, state, { variable, constantsOnly })`.
+  La variable du calcul reste une lettre ; `constantsOnly` (`.diff` seul) ne pose pas une valeur
+  qui contient la variable.
+- Appelé dans `diff`, `simplify`, `expand`, `factor`, `taylor`, `variations`, `domain`. Dans
+  `diff`, le choix de la variable remonte avant le remplacement (il se fait sur la ligne tapée).
+  Le texte de la ligne garde l'expression tapée (`d/dx(a*x+1) = 2`), comme `.intégrer`.
+- `.intégrer`, `.limite`, `.résoudre`, `.réciproque` gardent leur remplacement propre (non touchés).
+- **Tests** : `atelier/__tests__/valeurs-session-registre.test.ts` (20 tests, preuve rouge : 14
+  échecs avant le code ; les 6 verts sont « ce qui ne change pas »).
+- **Pas de ligne de corpus** : le corpus n'a pas de session (une ligne seule), et un attendu ne
+  s'y ajoute pas sans la page à cocher.
+- **Vu en passant, non touché** : au registre, `.intégrer f` (f définie) lit f comme une lettre
+  (`f²/2 + C`, l'Atelier : `x²+x+C`) — relève de l'étape « `f(x) = …` au registre » ; le registre
+  accepte `x := 2`, l'Atelier refuse (« x est réservé »).

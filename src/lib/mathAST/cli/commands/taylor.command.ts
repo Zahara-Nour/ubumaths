@@ -24,6 +24,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toCustom } from '../../custom-generator';
 import { toLatex } from '../../latex-generator';
@@ -215,7 +216,9 @@ export class TaylorCommand extends BaseCommand {
 			// Un angle en degrés, en nombre de radians : `cos(60°)` → ½, `cos(20°)` →
 			// cos(π/9), `sin(x°)` → sin(πx/180) — le développement calculait
 			// `cos(20)`, en radians (registre-reference, PR `.intégrer`)
-			const expanded = radiansInTrigonometry(parseResult.ast);
+			const expanded = radiansInTrigonometry(
+				withSessionValues(parseResult.ast, ctx.evalState, { variable: varName })
+			);
 			const taylor = getVariables(expanded).has(varName)
 				? taylorExpand(
 						expanded,

@@ -19,6 +19,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toCustom } from '../../custom-generator';
 import { toLatex } from '../../latex-generator';
@@ -209,16 +210,10 @@ export class DiffCommand extends BaseCommand {
 			};
 		}
 
-		// Les degrés lus comme par `.solve` (PR 2c) : une valeur remarquable est
-		// calculée (`cos(60°)x` → `½x`), un angle quelconque est dérivé en radians
-		// et réécrit comme tapé (`cos(20°)`), une variable en degrés (`sin(x°)`)
-		// devient `sin(πx/180)` (registre-reference, PR `.intégrer`)
-		const read = remarkableValuesInTrigonometry(parseResult.ast);
-
-		// Variables indicées (`x_1`) réécrites en variables simples le temps du
-		// calcul : la dérivation traite un indice en constante
-		const indexed = indexVariables(radiansInTrigonometry(read));
-
+		// Une lettre posée (`a := 2`) vaut sa valeur, comme dans `.diff f` (L2) et
+		// dans l'Atelier ; la variable reste une lettre, une valeur qui la contient
+		// n'est pas posée (David, 2026-11-30). La variable se choisit sur la ligne
+		// tapée, où les lettres posées sont déjà écartées
 		const chosen = chosenVariable(explicitVariable, parserOptions, {
 			node: parseResult.ast,
 			bound: ctx.evalState?.bindings.keys(),
@@ -232,6 +227,21 @@ export class DiffCommand extends BaseCommand {
 			};
 		}
 		const variable = chosen.variable;
+		const given = withSessionValues(parseResult.ast, ctx.evalState, {
+			variable,
+			constantsOnly: true
+		});
+
+		// Les degrés lus comme par `.solve` (PR 2c) : une valeur remarquable est
+		// calculée (`cos(60°)x` → `½x`), un angle quelconque est dérivé en radians
+		// et réécrit comme tapé (`cos(20°)`), une variable en degrés (`sin(x°)`)
+		// devient `sin(πx/180)` (registre-reference, PR `.intégrer`)
+		const read = remarkableValuesInTrigonometry(given);
+
+		// Variables indicées (`x_1`) réécrites en variables simples le temps du
+		// calcul : la dérivation traite un indice en constante
+		const indexed = indexVariables(radiansInTrigonometry(read));
+
 		// Plus d'indication « Calcul par rapport à x » : sans variable tapée, elle
 		// est devinée ou exigée (décision de David, 2026-10-08, Q1)
 		const hint: string | null = null;
