@@ -30,6 +30,13 @@ describe('navItemsForRole', () => {
 		expect(automaths('admin')).toBe('/automaths/catalogue');
 	});
 
+	it('le prof reste surligné dans Automaths sur le panier et la série', () => {
+		const item = navItemsForRole(PUBLIC_NAV_ITEMS, 'teacher').find((i) => i.label === 'Automaths')!;
+		const active = item.activeHref ?? item.href;
+		expect(isNavItemActive(active, '/automaths/panier')).toBe(true);
+		expect(isNavItemActive(active, '/automaths/test')).toBe(true);
+	});
+
 	it('un lien réservé n’apparaît qu’aux rôles qu’il nomme', () => {
 		const labels = (role: string | null) =>
 			navItemsForRole(PUBLIC_NAV_ITEMS, role).map((i) => i.label);

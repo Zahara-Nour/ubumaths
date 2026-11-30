@@ -63,13 +63,15 @@
 	let ownGrade = $derived(profileGrade ?? storedGrade);
 	let grade = $derived(earlierGrade ?? ownGrade);
 
-	// Niveaux qui ont au moins un modèle publié rangé dans l'arbre
-	let availableGrades = $derived.by(() => {
-		const found: readonly string[] = questionTemplatesCache.templates
-			.filter((t) => t.classification_node_id)
-			.flatMap((t) => t.grades ?? []);
-		return GRADE_CODES.filter((g) => found.includes(g));
-	});
+	// Niveaux dont la roue a au moins une branche (même rangement que la roue : un
+	// modèle sur un nœud absent de l'arbre lu n'y compte pas)
+	let availableGrades = $derived(
+		GRADE_CODES.filter(
+			(g) =>
+				practiceBranches(questionTemplatesCache.templates, questionTemplatesCache.nodes, g).length >
+				0
+		)
+	);
 
 	let branches = $derived(
 		grade
@@ -99,6 +101,12 @@
 	let earlierGrades = $derived(
 		ownGrade ? previousGrades(ownGrade).filter((g) => availableGrades.includes(g)) : []
 	);
+	// Élève dont la classe n'a encore aucune question : il choisit une autre année
+	let ownGradeEmpty = $derived(profileGrade !== null && !availableGrades.includes(profileGrade));
+	// Choix du niveau ouvert par « changer » alors qu'un niveau s'affiche : on peut annuler
+	let canCancelPick = $derived(pickingGrade && !!grade && branches.length > 0);
+	// Un seul tirage, même après un double clic
+	let launching = $state(false);
 	let mustPickGrade = $derived(
 		questionTemplatesCache.isLoaded && (pickingGrade || !grade || branches.length === 0)
 	);
@@ -130,6 +138,8 @@
 	}
 
 	function handleLaunch(templates: QuestionTemplate[], mode: FreePracticeMode) {
+		if (launching) return;
+		launching = true;
 		const items = drawFreePracticeItems(templates, Math.random);
 		goto(freePracticeHref(items, mode)).then(() => {});
 	}
@@ -194,9 +204,18 @@
 	{:else if mustPickGrade}
 		<section aria-labelledby="choix-niveau" class="space-y-4">
 			<h2 id="choix-niveau" class="text-xl font-semibold">
-				{isTeacher ? 'Quel niveau veux-tu voir ?' : 'Tu es en quelle classe ?'}
+				{#if ownGradeEmpty && !earlierGrade}
+					Pas encore de questions pour ta classe : choisis une autre année.
+				{:else if isTeacher}
+					Quel niveau veux-tu voir ?
+				{:else}
+					Tu es en quelle classe ?
+				{/if}
 			</h2>
 			<GradePicker available={availableGrades} current={grade} onselect={handleGradeSelect} />
+			{#if canCancelPick}
+				<Button variant="ghost" onclick={() => (pickingGrade = false)}>Annuler</Button>
+			{/if}
 		</section>
 	{:else if grade && openBranch}
 		<section aria-labelledby="titre-branche">

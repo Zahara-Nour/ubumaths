@@ -25,15 +25,15 @@ const DECIMAUX: CatalogueNotion = {
 	]
 };
 
-function ouvrir(notion: CatalogueNotion) {
+async function ouvrir(notion: CatalogueNotion) {
 	const onlaunch = vi.fn();
-	render(LaunchSheet, { open: true, notion, branchName: 'Nombres et calculs', onlaunch });
+	await render(LaunchSheet, { open: true, notion, branchName: 'Nombres et calculs', onlaunch });
 	return onlaunch;
 }
 
 describe('LaunchSheet', () => {
 	it('toute la notion, en Saisie, par défaut', async () => {
-		const onlaunch = ouvrir(DECIMAUX);
+		const onlaunch = await ouvrir(DECIMAUX);
 		await expect.element(page.getByText('10 questions · 6 modèles publiés')).toBeVisible();
 		await expect
 			.element(page.getByRole('button', { name: 'Tout' }))
@@ -55,7 +55,7 @@ describe('LaunchSheet', () => {
 	});
 
 	it('une sous-notion et une forme choisies : ce sont elles qui partent', async () => {
-		const onlaunch = ouvrir(DECIMAUX);
+		const onlaunch = await ouvrir(DECIMAUX);
 		await page.getByRole('button', { name: 'multiplication' }).click();
 		await page.getByRole('button', { name: 'Flash-cards' }).click();
 		await expect.element(page.getByText('9 questions · 3 modèles publiés')).toBeVisible();
@@ -66,7 +66,7 @@ describe('LaunchSheet', () => {
 	});
 
 	it('moins de 4 modèles : série plus courte, annoncée', async () => {
-		ouvrir({
+		await ouvrir({
 			id: 'n-x',
 			name: 'Échelle',
 			rubrics: [{ id: null, name: 'Général', templates: [modele('e1')] }]
@@ -78,7 +78,7 @@ describe('LaunchSheet', () => {
 
 	it('10 modèles ou plus : pas d’avertissement', async () => {
 		const beaucoup = Array.from({ length: 12 }, (_, i) => modele(`b${i}`));
-		ouvrir({
+		await ouvrir({
 			id: 'n-y',
 			name: 'Durées',
 			rubrics: [{ id: null, name: 'Général', templates: beaucoup }]

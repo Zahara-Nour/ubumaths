@@ -30,6 +30,8 @@ export type NavItem = {
 	roles?: string[];
 	/** Adresse propre à un rôle (le prof va au catalogue d'Automaths) */
 	hrefByRole?: Record<string, string>;
+	/** Adresse qui décide du surlignage, quand le lien mène ailleurs pour ce rôle */
+	activeHref?: string;
 	section?: NavSection;
 };
 
@@ -91,7 +93,8 @@ export function navItemsForRole(items: readonly NavItem[], role: string | null):
 		.filter((item) => !item.roles || (role !== null && item.roles.includes(role)))
 		.map((item) => {
 			const href = role ? item.hrefByRole?.[role] : undefined;
-			return href ? { ...item, href } : item;
+			// Le surlignage suit l'adresse d'origine : le prof reste « dans Automaths » sur le panier
+			return href ? { ...item, href, activeHref: item.href } : item;
 		});
 }
 

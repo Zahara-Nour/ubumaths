@@ -265,7 +265,7 @@
 					data-sveltekit-preload-data="tap"
 					onclick={handleNavClick}
 					class="flex items-center gap-3 px-4 py-3 text-base transition-colors
-						{isActive(item.href)
+						{isActive(item.activeHref ?? item.href)
 						? 'bg-primary/10 font-medium text-primary'
 						: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
 				>

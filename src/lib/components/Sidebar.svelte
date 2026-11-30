@@ -40,7 +40,7 @@
 		href={resolvePath(item.href)}
 		data-sveltekit-preload-data="tap"
 		class="group flex w-16 flex-col items-center gap-1 rounded-lg px-2 py-3 transition-all duration-300 {isActive(
-			item.href
+			item.activeHref ?? item.href
 		)
 			? 'bg-primary/10 text-primary'
 			: 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}"

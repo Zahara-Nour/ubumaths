@@ -28,12 +28,14 @@
 
 	// Sous-notion choisie (`null` : toute la notion) et forme : réglables, remises
 	// à « Tout » et à la Saisie dès qu'une autre notion s'ouvre
+	// Identifiant (valeur simple) : une notion relue identique ne remet rien à zéro
+	let notionId = $derived(notion?.id ?? null);
 	let chosenRubricId = $derived.by<string | null>(() => {
-		void notion?.id;
+		void notionId;
 		return null;
 	});
 	let chosenMode = $derived.by<FreePracticeMode>(() => {
-		void notion?.id;
+		void notionId;
 		return 'typing';
 	});
 
