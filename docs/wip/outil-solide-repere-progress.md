@@ -1,7 +1,7 @@
 ---
 title: Lot d'outils `solide-repere` (outils 73, puis 74)
 date: 2026-11-30
-status: phase 0 des outils 73 et 74 envoyée à David le 2026-11-30, en attente de réponse
+status: phase 0 des outils 73 et 74 validée par David le 2026-11-30 (« je te suis ») ; outil 73 en cours
 ---
 
 # Lot `solide-repere` — repère de l'espace sans solide (73), vecteur à tracer avec droites, plans, repère (74)
@@ -10,9 +10,9 @@ status: phase 0 des outils 73 et 74 envoyée à David le 2026-11-30, en attente 
 
 _Mis à jour le 2026-11-30, à l'ouverture._
 
-- **État** : phase 0 des outils 73 et 74 écrite (§ 1 et § 2), envoyée à David ; rien de codé.
-- **Prochaine action** : réponse de David aux questions (§ 1 et § 2), puis tests rouges du 73.
-- **En attente de David** : questions 73 (a) à (d), 74 (a) et (b).
+- **État** : phase 0 des outils 73 et 74 validée (« je te suis » : chaque recommandation retenue) ; outil 73 en cours.
+- **Prochaine action** : tests rouges du 73, puis code.
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-outil-solide-repere`, `feat/outil-solide-repere`.
 
@@ -66,7 +66,7 @@ tourner: oui
 14. `sommets:`, `repere:`, `marquer:`, `cotes:`, `section:`, `cachees:`, `graduer:` avec `forme: repere`
     (rien à quoi s'appliquer). `tracer:` : refusé dans cette PR, ouvert par l'outil 74.
 
-### Questions pour David
+### Questions pour David (réponse du 2026-11-30 : « je te suis » — (a) 1, (b) 1, (c) 1, (d) 1)
 
 - **(a) Coordonnées négatives.** (1) Non : boîte de 0 au bout de chaque axe, c'est la figure des manuels et
   des exercices de Terminale ; (2) oui, avec une écriture `repere -2..4 …`. Recommandation : (1).
@@ -112,7 +112,7 @@ tourner: oui
 
 20. `section:` + `tracer:` reste refusé (rien ne change). Le reste des refus de `tracer:` est inchangé.
 
-### Questions pour David
+### Questions pour David (réponse du 2026-11-30 : « je te suis » — (a) 1, (b) 1)
 
 - **(a) `segments:` et `angles-droits:`** sont refusés aussi avec `tracer:`, pour la même raison. (1) Les
   ouvrir dans la même PR ; (2) les laisser. Recommandation : (1), c'est le même refus de deux lignes.
