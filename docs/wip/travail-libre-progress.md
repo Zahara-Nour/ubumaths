@@ -86,3 +86,4 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
 - Tests : `page-redirection.test.ts` (2, rouge avant le code) ; chemin `/automaths/catalogue`
   ajouté à `catalogue-adresse-notion` (rouge avant). Doc : `questions.md`, carte des
   fonctionnalités, `CONTEXT.md`.
+- Pre-push : `utilitaires-et-demos.md` ne décrit pas la cible du lien « Composer sa propre série » de la démo → `Doc-inchangée`.
