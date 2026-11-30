@@ -44,4 +44,31 @@ describe('bloc ```associer — aller-retour de l’éditeur riche', () => {
 		].join('\n');
 		expect(tipTapToMarkdown(markdownToTipTap(md)).trim()).toBe(md);
 	});
+
+	it('outil 27 : figure et tableau de signes (ligne vide comprise) repartent identiques', () => {
+		const md = [
+			'Associe.',
+			'',
+			'````associer',
+			'- ```figure',
+			'  fenetre: -1 ; 6 ; -1 ; 5',
+			'  ---',
+			'  A = point(0, 0)',
+			'  ```',
+			'  -> point',
+			'- ```variation',
+			'  variable: x',
+			'  domain: -inf, 2, +inf',
+			'',
+			'  sign: 2x-4',
+			'    -inf,2: -',
+			'    2: z',
+			'    2,+inf: +',
+			'  ```',
+			'  -> signe de $2x-4$',
+			'- -> carré',
+			'````'
+		].join('\n');
+		expect(tipTapToMarkdown(markdownToTipTap(md)).trim()).toBe(md);
+	});
 });

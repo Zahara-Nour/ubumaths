@@ -778,9 +778,13 @@ natif, deux lignes dans les cadres de réponse ; en étapes (`signe: aucun`), é
 places numérotées pleine largeur, une ligne par étiquette et une par place.
 Des **éléments à associer** (` ```associer `) : deux colonnes à relier au crayon, éléments puis « • »
 à gauche, « • » puis étiquettes (ordre affiché) à droite (`generateAssocierTypst`, grille Typst native) ;
-une ligne par rangée dans les cadres de réponse (le plus grand des deux nombres). Un élément à courbe
-(lot 2) : éléments numérotés « 1. », courbe en taille `petite`, une figure (`FIGURE_LINES`) par rangée à
-courbe dans les cadres ; au corrigé d'une série, « 1 → étiquette » (la courbe n'est pas redessinée).
+une ligne par rangée dans les cadres de réponse (le plus grand des deux nombres). Un élément à bloc
+d'affichage (courbe au lot 2 ; figure, tableau de variation, horloge, diagrammes… à l'outil 27) : éléments
+numérotés « 1. », courbe en taille `petite`, chaque bloc ramené à 4,5 cm au plus, 7 cm pour un bloc large
+(tableau de variation, droite graduée, arbre, schéma en barres) — `fitAssocierBlockTypst` : mesure à la
+compilation, réduction sans jamais agrandir, boîte de la largeur maximale pour un bloc qui prend la
+largeur donnée —, une figure (`FIGURE_LINES`) par rangée à bloc dans les cadres ; au corrigé d'une
+série, « 1 → étiquette » (le bloc n'est pas redessiné).
 Un **texte à trous** (` ```trous `) : la réserve encadrée (étiquettes dans l'ordre affiché), puis le
 texte non justifié, chaque trou en pointillés de la largeur de la plus longue étiquette, numéroté en
 petit devant (`generateTrousTypst`, Typst natif) ; jamais la réponse ; dans les cadres de réponse, une ligne par rangée de la réserve (6 étiquettes par

@@ -68,7 +68,7 @@
 	let labels = $derived(displayedAssocierLabels(node));
 	let labelCount = $derived(labels.length);
 	let count = $derived(node.items.length);
-	/** Un élément contient une courbe : la colonne de gauche prend plus de place */
+	/** Un élément contient un bloc (courbe, figure…) : la colonne de gauche prend plus de place */
 	let withBlocks = $derived(node.items.some(associerItemHasBlock));
 
 	/**
@@ -515,6 +515,8 @@
 		background: transparent;
 		color: var(--color-foreground);
 		overflow-wrap: anywhere;
+		/* Mot trop long pour la colonne (« rectangle » au téléphone) : coupé avec un tiret */
+		hyphens: auto;
 		/* Le doigt trace le trait, la page ne défile pas ; iPhone : ni loupe ni sélection */
 		touch-action: none;
 		-webkit-user-select: none;
