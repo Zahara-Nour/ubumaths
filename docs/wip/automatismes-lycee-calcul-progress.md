@@ -11,17 +11,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, gros lot écrit, PR des fichiers ouverte (après #3458)._
+_Mis à jour le 2026-11-30, mineurs de l'audit repris, PR ouverte._
 
-- **État** : lot écrit, relu, essayé en local (§ 7) ; PR des fichiers seuls ouverte, branche
-  `feat/automatismes-lycee-calcul-lot` · **Prochaine action** : CI verte → merge ; puis worktree de rangement
-  sur `origin/main` : David crée les 8 brouillons et met à jour 23751c95 (`create-questions --dir <ABSOLU>/scripts/questions/automatismes-lycee-calcul-neufs --publier --mettre-a-jour`) ;
-  niveaux relevés en prod ; migration de rangement (8 neufs) + migration de retag écrite à la main (R1 et
-  23751c95 6-106 → 2-501) + `migration-contenu.ts` (14 publiés) ; `security-auditor` · **En attente de David** :
-  rien · **Pièges en cours** : nom de l'autre plateforme jamais écrit ; écritures en prod → David (`!`, `--dir`
-  ABSOLU) ; retags refusés par `migration-rangement.ts` ; N6 : 4-052 est sur la notion « Vitesse » (débit et
-  masse volumique) ; écart du juge (3−x)(−5x−3) à inscrire au registre (§ 7) · **Worktree / branche** :
-  `ubumaths-wt-automatismes-lycee-calcul-lot`.
+- **État** : 8 brouillons créés en prod, 23751c95 mis à jour ; trois migrations (§ 8), mineurs de
+  `security-auditor` repris (verrou consultatif des tags, garde « tout ou rien »), test 7 verts, rouge sans la
+  garde ; PR ouverte · **Prochaine action** : CI verte → merge → `db:migrate` (4 conditions,
+  `migration list --linked` d'abord) → vérifier en prod (niveaux, tags) → relecture `/dev/modeles` ·
+  **En attente de David** : rien · **Pièges en cours** : scripts `…-neufs-{a,b}.py` écrivent level 1 sans
+  `rangement` : ne plus les relancer (les JSON font foi) ; écritures en prod → David · **Worktree / branche** :
+  `ubumaths-wt-automatismes-lycee-calcul-rangement` / `feat/automatismes-lycee-calcul-rangement`.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -170,3 +168,33 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - Essai en base locale : 8 brouillons créés, 23751c95 mis à jour ; aperçus N2, N3, N4, N5, N6, H1, H2, H3,
   23751c95 sans erreur de console (seule requête en échec : analytics de Vercel) ; P14 (0f673c27) et P3
   (51f08367) vus par une copie brouillon locale, retirée ensuite.
+- #3465 mergée le 2026-11-30 (CI verte). V156 inscrit au registre (forme factorisée et facteurs opposés).
+
+## 8. Prod et migrations (2026-11-30)
+
+- David a lancé `create-questions --publier --mettre-a-jour` : 8 brouillons créés (62694d9b H1, 911fab6d H2,
+  304f7238 H3, 76fad8ba N2, c1efaedb N3, 5d8d9436 N4, b3f6aaf8 N5, 1f44f932 N6), 23751c95 mis à jour
+  (8 variations), vérifié en base.
+- Niveaux posés au niveau 1 par les scripts (erreur : « niveaux numérotés dès l'écriture », couvrir-un-niveau
+  § 9) : corrigés par la migration à la main, premier niveau libre du nœud (relevé MCP, brouillons compris) :
+  N2 14, N3 15, N4 14, N5 13, N6 2, H1 13, H2 8, H3 3, 23751c95 13.
+- Nœuds : N2, N3 « Décimaux : numération > arrondis et ordres de grandeur » (2-502, 2-503) ; N4 « Algèbre > Calcul
+  littéral > factorisation » (1SPE-438, sur la notion) ; N5 « … > identités remarquables » (3-058) ; N6
+  « Proportionnalité > Vitesse » (4-052, notion sans sous-notion) ; H1 « Nombres et calculs > Puissances :
+  calculs » ; H2 « Algèbre > Équations : premier degré > ax + b = c » ; H3 « Algèbre > Calcul littéral > isoler une
+  variable » (H sans point).
+- Migrations : `20261130175529_…_rangement_tags` (générée), `20261130175859_…_publies_contenu` (générée, 27
+  variations sur 14 publiés), `20261130180239_…_niveaux_et_retags` (à la main : niveaux des 9 brouillons ;
+  ca1a1201 2-254 → 2-503, 9f01ca57 2-254 → 2-502, 23751c95 6-106 → 2-501). 6-106 et 2-501 sont tous deux sur la
+  notion « Décimaux : numération » (23751c95 sur sa sous-notion « forme fractionnaire »).
+- Test `questions-automatismes-lycee-calcul-niveaux-et-retags.test.ts` : 6 verts ; sans la migration, rouge
+  (« rollback refusé : niveaux changés depuis la migration (0 sur 9) »). Tests des migrations générées : verts.
+- Repéré au relevé : ea76da91 (3e, « Calculer astucieusement avec une identité remarquable ») a une variation
+  (A + b)(A − b) guidée par la décomposition, proche de N5 v2 (sans aide) ; N5 v1 (n² − m²) est neuve. Signalé à
+  David.
+- `security-auditor` (2026-11-30) : 0 bloquant, 0 moyen. Mineurs sur la migration à la main : pas de verrou
+  consultatif par modèle (une suppression de tag concurrente n'est pas bloquée, résultat final inchangé) ; pas de
+  garde « 0 ou tous ». Contenu des publiés : préfixe exact, aucun HTML ni lien. À reprendre avant la PR.
+- Mineurs repris (2026-11-30) : verrou `pg_advisory_xact_lock('question_template_points:'||id)` sur les 11
+  modèles avant le `for update` ; garde « tout ou rien » (0 ou 9 pour les niveaux, 0 ou 3 pour les points).
+  Test : nouveau cas « présent en partie » ; 7 verts ; sans la garde, ce cas est rouge.
