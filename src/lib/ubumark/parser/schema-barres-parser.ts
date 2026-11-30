@@ -132,18 +132,35 @@ export function findSchemasBarresACompleter(markdown: string): {
 	return found;
 }
 
+/** Nombre caché d'une ligne, où qu'il soit (énoncé masqué d'une évaluation) */
+const HIDDEN_NUMBER_GLOBAL = /\?(?:\d{1,3}(?: \d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)/g;
+
+/**
+ * Ligne d'un schéma à compléter, nombres cachés masqués (`?12 €` → `?? €`) ; `null` si
+ * elle n'en a pas (lignes `case:` et `solution:` comprises)
+ */
+export function maskSchemaBarresLine(line: string): string | null {
+	const text = line.trim();
+	if (CASE_LINE_REGEX.test(text) || SOLUTION_LINE_REGEX.test(text)) return null;
+	const masked = line.replace(HIDDEN_NUMBER_GLOBAL, '??');
+	return masked === line ? null : masked;
+}
+
 /** L'énoncé a-t-il un schéma en barres à compléter ? */
 export function hasSchemaBarresACompleter(markdown: string): boolean {
 	return findSchemasBarresACompleter(markdown).length > 0;
 }
 
-/** Un corps de bloc a-t-il une valeur cachée (`?` suivi d'un chiffre ou d'un `?`) ? */
+/**
+ * Un corps de bloc a-t-il une valeur cachée (`?` suivi d'un chiffre, d'un `?`, ou d'une
+ * variable pas encore résolue, `?{{a}}`) ?
+ */
 function hasHiddenValue(body: string[]): boolean {
 	return body.some(
 		(line) =>
 			!CASE_LINE_REGEX.test(line.trim()) &&
 			!SOLUTION_LINE_REGEX.test(line.trim()) &&
-			/\?[\d?]/.test(line)
+			/\?(?:[\d?]|\{\{)/.test(line)
 	);
 }
 

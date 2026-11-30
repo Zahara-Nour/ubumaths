@@ -344,3 +344,32 @@ describe('buildSerie — robot à exécuter (outil n° 104)', () => {
 		expect(serie.solution).toContain('le robot revient sur sa case de départ.');
 	});
 });
+
+describe('buildSerie — schéma en barres à compléter (outil n° 32)', () => {
+	const schema = new Map([
+		[
+			'schema',
+			modele(
+				'schema',
+				[
+					'Complète le schéma.',
+					'',
+					'```schema-barres',
+					'Tom : ?',
+					'Léa : ? ; ?12',
+					'total : ?84',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('deux cases ; énoncé : le bloc sans case: ni solution: ; corrigé : solution: oui', () => {
+		const serie = buildSerie(schema, [{ templateId: 'schema', seed: 1 }]);
+		expect(serie.statement).toContain('```schema-barres');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.statement).not.toContain('solution');
+		expect(serie.solution).toContain('solution: oui');
+		expect(serie.solution).not.toMatch(/case\s*:/);
+	});
+});

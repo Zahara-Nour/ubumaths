@@ -87,6 +87,7 @@ import { hasYohakuARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { hasMotifAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { motifSolutionAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import { hasSchemaBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
 import { readExpectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
 import { readEnsemble } from '#lib/questions/ensemble-rule.ts';
 import {
@@ -433,6 +434,7 @@ function blockAnswerName(kind: BuildKind): string {
 	if (kind === 'yohaku') return 'les cases de la grille (la solution écrite dans le bloc)';
 	if (kind === 'motif') return 'la dernière étape du motif (dessinée dans le bloc)';
 	if (kind === 'python') return 'le programme Python (solution: du bloc)';
+	if (kind === 'schema-barres') return 'le nombre caché du schéma (?12 dans le bloc)';
 	return `la valeur du bloc ${kind} (construire:)`;
 }
 
@@ -983,6 +985,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				hasYohakuARemplir(String(resolvedStatement)) ||
 				hasMotifAConstruire(String(resolvedStatement)) ||
 				hasPythonAEcrire(String(resolvedStatement)) ||
+				hasSchemaBarresACompleter(String(resolvedStatement)) ||
 				hasRangerToPlace(String(resolvedStatement)) ||
 				hasAssocierToPlace(String(resolvedStatement)) ||
 				hasTrousToPlace(String(resolvedStatement)) ||
@@ -1380,6 +1383,12 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 							return child.spec?.parcourir && child.caseIndex !== undefined
 								? [child.caseIndex]
 								: [];
+						}
+						if (child.type === 'schema-barres') {
+							// Schéma à compléter : une case par nombre caché
+							const first = child.caseIndex;
+							if (child.spec === null || first === undefined) return [];
+							return child.spec.cases.map((_, k) => first + k);
 						}
 						if (
 							child.type === 'yohaku' ||
@@ -1823,26 +1832,28 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 					// Programme tortue ou de calcul : le corrigé montre le programme, sans la
 					// comparaison ni les essais ; robot : le code, sans la scène
 					resolved.expectedAnswerLatex =
-						buildAnswer.kind === 'python'
-							? (readExpectedPythonAnswer(buildAnswer.answer)?.solution ?? buildAnswer.answer)
-							: buildAnswer.kind === 'motif'
-								? motifSolutionAnswer(buildAnswer.answer)
-								: buildAnswer.kind === 'labyrinthe'
-									? ecrireChemin(readExpectedLabyrintheAnswer(buildAnswer.answer)?.chemin ?? [])
-									: buildAnswer.kind === 'yohaku'
-										? (() => {
-												const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
-												return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
-											})()
-										: buildAnswer.kind === 'tortue'
-											? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
-												buildAnswer.answer)
-											: buildAnswer.kind === 'calcul'
-												? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
+						buildAnswer.kind === 'schema-barres'
+							? toFrenchDecimal(buildAnswer.answer)
+							: buildAnswer.kind === 'python'
+								? (readExpectedPythonAnswer(buildAnswer.answer)?.solution ?? buildAnswer.answer)
+								: buildAnswer.kind === 'motif'
+									? motifSolutionAnswer(buildAnswer.answer)
+									: buildAnswer.kind === 'labyrinthe'
+										? ecrireChemin(readExpectedLabyrintheAnswer(buildAnswer.answer)?.chemin ?? [])
+										: buildAnswer.kind === 'yohaku'
+											? (() => {
+													const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
+													return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
+												})()
+											: buildAnswer.kind === 'tortue'
+												? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
 													buildAnswer.answer)
-												: buildAnswer.kind === 'robot'
-													? robotExpectedText(buildAnswer.answer)
-													: buildAnswer.answer;
+												: buildAnswer.kind === 'calcul'
+													? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
+														buildAnswer.answer)
+													: buildAnswer.kind === 'robot'
+														? robotExpectedText(buildAnswer.answer)
+														: buildAnswer.answer;
 				}
 				// Erreurs prévues : réponses résolues comme l'attendu ; messages plus bas,
 				// une fois toutes les cases connues (`{{solution}}` permis)

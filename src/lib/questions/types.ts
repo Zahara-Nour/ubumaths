@@ -788,7 +788,8 @@ export type ResolvedVariable = SharedResolvedVariable;
  * (```partage, `colorier:`), ou un assemblage de cubes à geste (```cubes, `dessiner:` / `retrouver:`),
  * ou un patron à geste (```patron, `designer:` / `completer:`), ou des points à placer
  * dans un repère (```courbe, `placer:`) ou sur le cercle trigonométrique (```trig, `placer:`),
- * ou un vecteur à tracer sur un solide (```solide, `tracer:`)
+ * ou un vecteur à tracer sur un solide (```solide, `tracer:`), ou les nombres cachés d'un
+ * schéma en barres (```schema-barres, `?12`)
  */
 export type BuildKind =
 	| 'collection'
@@ -812,7 +813,8 @@ export type BuildKind =
 	| 'labyrinthe'
 	| 'yohaku'
 	| 'motif'
-	| 'python';
+	| 'python'
+	| 'schema-barres';
 
 /** Nom du bloc pour les messages au prof : « bloc collection », « droite graduée », « horloge » */
 export function buildKindName(kind: BuildKind): string {
@@ -835,6 +837,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'yohaku') return 'grille à remplir';
 	if (kind === 'motif') return 'motif à continuer';
 	if (kind === 'python') return 'programme Python';
+	if (kind === 'schema-barres') return 'schéma en barres à compléter';
 	return kind === 'horloge' ? 'horloge' : `bloc ${kind}`;
 }
 

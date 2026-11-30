@@ -102,6 +102,8 @@
 	import FigureBlock from '#lib/components/markdown/nodes/FigureBlock.svelte';
 	import ChoiceBlock from '#lib/components/markdown/nodes/ChoiceBlock.svelte';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
+	import SchemaBarres from '#lib/components/markdown/nodes/SchemaBarres.svelte';
+	import type { SchemaBarresNode } from '#lib/ubumark/types/schema-barres.ts';
 	import SignCellPicker from './SignCellPicker.svelte';
 	import ResolutionInput from './ResolutionInput.svelte';
 	import ParametricLineInput from './ParametricLineInput.svelte';
@@ -261,7 +263,15 @@
 		if (node.type === 'motif') return node.caseIndex !== undefined;
 		if (node.type === 'python-a-ecrire') return node.caseIndex !== undefined;
 		if (node.type === 'variation-table') return isTableToFill(node);
+		if (node.type === 'schema-barres') return isSchemaToFill(node);
 		return false;
+	}
+
+	/** Schéma en barres à compléter : des nombres cachés et leur première case posée */
+	function isSchemaToFill(node: SchemaBarresNode): node is SchemaBarresNode & {
+		caseIndex: number;
+	} {
+		return node.caseIndex !== undefined && (node.spec?.cases.length ?? 0) > 0;
 	}
 
 	/** Tableau de signes à compléter : des cellules cachées et leur première case posée */
@@ -947,6 +957,24 @@
 			/>
 		</span>
 	{/if}
+{/snippet}
+
+<!--
+	Nombre caché d'un schéma en barres, case `caseIndex` de la question : petite case
+	MathLive (prompt N), posée dans le dessin
+-->
+{#snippet schemaCellContent(caseIndex: number)}
+	<MathPrompt
+		expression={`\\placeholder[${caseIndex}]{}`}
+		syntax="latex"
+		inputs={inputStates.filter((s) => s.type === 'math')}
+		onPromptChange={handleInputChange}
+		disabled={effectiveDisabled}
+		prefilledValues={interactivePrefilledValues}
+		{mathModeSpace}
+		{capitalPairs}
+		{genericFunctions}
+	/>
 {/snippet}
 
 <div class="fill-blanks-container" bind:this={container}>
@@ -1792,6 +1820,30 @@
 							{@render signTableCellContent(first, hidden)}
 						{/snippet}
 					</VariationTable>
+				{/if}
+			{:else if node.type === 'schema-barres' && isSchemaToFill(node)}
+				<!-- Schéma en barres à compléter : une case par nombre caché (N, N + 1…, ordre
+				     de lecture), posée dans le dessin. Flash : cadres vides ; bonne réponse :
+				     nombres écrits -->
+				{#if flashMode}
+					<SchemaBarres {node} />
+				{:else if showCorrectAnswers}
+					<SchemaBarres
+						{node}
+						fill={(node.spec?.cases ?? []).map(
+							(_, k) =>
+								blanks[node.caseIndex + k]?.expectedAnswerLatex ??
+								blanks[node.caseIndex + k]?.expectedAnswer ??
+								''
+						)}
+					/>
+				{:else}
+					{@const first = node.caseIndex}
+					<SchemaBarres {node}>
+						{#snippet cell(rank: number)}
+							{@render schemaCellContent(first + rank)}
+						{/snippet}
+					</SchemaBarres>
 				{/if}
 			{:else if node.type === 'image'}
 				<ImageDisplay
