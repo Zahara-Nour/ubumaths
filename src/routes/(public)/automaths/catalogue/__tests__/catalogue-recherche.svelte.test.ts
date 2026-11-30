@@ -14,7 +14,7 @@ import { render } from 'vitest-browser-svelte';
 import { page, userEvent } from 'vitest/browser';
 
 const pageState = vi.hoisted(() => ({
-	url: new URL('http://localhost:5175/automaths'),
+	url: new URL('http://localhost:5175/automaths/catalogue'),
 	state: {}
 }));
 const replaceState = vi.hoisted(() => vi.fn());
@@ -28,7 +28,7 @@ import { notionButton, useWideScreen } from './catalogue-helpers.ts';
 import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 import { questionCart } from '#lib/stores/questionCart.svelte.ts';
 // Modèle réel relu (Entiers #139) : son aperçu se calcule, sa carte s'affiche
-import fixture from '../../../../../data/relecture/entiers/139.json';
+import fixture from '../../../../../../data/relecture/entiers/139.json';
 
 const NODES = [
 	{ id: 'b-nombres', kind: 'branch', name: 'Nombres et calculs', parent_id: null, position: 0 },
@@ -88,7 +88,7 @@ describe('Catalogue Automaths — recherche', () => {
 		replaceState.mockClear();
 		sessionStorage.clear();
 		questionCart.clearCart();
-		pageState.url = new URL('http://localhost:5175/automaths');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue');
 		await seedTemplatesCache();
 	});
 
@@ -227,7 +227,7 @@ describe('Catalogue Automaths — recherche', () => {
 	});
 
 	it('le niveau filtre les résultats', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=5');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=5');
 		await render(Page);
 
 		await searchBox().fill('fraction');
@@ -236,7 +236,7 @@ describe('Catalogue Automaths — recherche', () => {
 	});
 
 	it('aucun résultat avec un niveau : « Chercher dans tous les niveaux »', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=CP');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=CP');
 		await render(Page);
 
 		await searchBox().fill('pythagore');
@@ -256,7 +256,7 @@ describe('Catalogue Automaths — recherche', () => {
 	});
 
 	it('adresse ?q=… : la recherche est reprise', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?q=pythagore');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?q=pythagore');
 
 		await render(Page);
 
@@ -265,7 +265,7 @@ describe('Catalogue Automaths — recherche', () => {
 	});
 
 	it('effacer par la croix : retour à la notion où l’on était, adresse sans q', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?notion=n-frac');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?notion=n-frac');
 		await render(Page);
 		await searchBox().fill('pythagore');
 		await expect.element(page.getByText('1 question', { exact: true })).toBeVisible();

@@ -319,7 +319,7 @@ test.describe('retour après une longue absence', () => {
 		expect((await visitRow(E15.id)).last_visit_date).not.toBe(today);
 
 		// Première page vue : une page qui n'est PAS le tableau de bord
-		await goto(page, '/automaths');
+		await goto(page, '/automaths/catalogue');
 		await expect
 			.poll(async () => (await visitRow(E15.id)).last_visit_date, { timeout: 8000 })
 			.toBe(today)
@@ -355,7 +355,7 @@ test.describe('retour après une longue absence', () => {
 			 where student_id = $1`,
 			[E15.id]
 		);
-		await goto(page, '/automaths');
+		await goto(page, '/automaths/catalogue');
 		await page.waitForTimeout(3000);
 		await expectNoBubbleLike(page, PILE_RETURN_LINES);
 		await expectNoBubbleLike(page, MISSED_YOU);
@@ -460,13 +460,13 @@ test.describe('retour après une longue absence', () => {
 			)[0].n;
 		await login(page, TEACHER.email, TEACHER.password);
 		await page.waitForLoadState('networkidle');
-		await goto(page, '/automaths');
+		await goto(page, '/automaths/catalogue');
 		expect(await rowsFor(TEACHER.email)).toBe('0');
 		const adminContext = await browser.newContext();
 		const adminPage = await adminContext.newPage();
 		await login(adminPage, ADMIN.email, ADMIN.password);
 		await adminPage.waitForLoadState('networkidle');
-		await goto(adminPage, '/automaths');
+		await goto(adminPage, '/automaths/catalogue');
 		expect(await rowsFor(ADMIN.email)).toBe('0');
 		await adminContext.close();
 		// Compte en attente : le test ne le pose pas (un compte en attente ne peut pas se

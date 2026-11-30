@@ -3,7 +3,7 @@
 	"title": "Écrire une proportion sous une autre forme",
 	"description": "Passer d'une écriture d'une proportion à une autre : décimale → pourcentage, pourcentage → décimale, fraction → pourcentage, fraction → décimale. Valeurs choisies pour les pièges usuels (0,035 ; 0,5 % ; 8 % → 0,08 ; 1/8).",
 	"grades": ["2"],
-	"level": 1,
+	"level": 13,
 	"delay": 30,
 	"status": "draft",
 	"variations": [

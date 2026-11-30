@@ -44,7 +44,7 @@ test.beforeEach(() => test.setTimeout(300_000));
 const projectName = (): string => test.info().project.name;
 
 /** Ouvre une adresse du catalogue ; rend une fois la liste des modèles reçue et la page calme */
-async function openCatalogue(page: Page, url = '/automaths'): Promise<Catalogue> {
+async function openCatalogue(page: Page, url = '/automaths/catalogue'): Promise<Catalogue> {
 	let received: Catalogue | null = null;
 	const handler = async (route: Route) => {
 		const response = await route.fetch();
@@ -154,7 +154,7 @@ for (const [label, viewport] of [
 		test('#2866 — un niveau choisi : bascule « Programme | Notions », Programme d’abord ; parties → chapitres à compteurs', async ({
 			page
 		}) => {
-			await openCatalogue(page, '/automaths?niveau=5');
+			await openCatalogue(page, '/automaths/catalogue?niveau=5');
 			await expect(viewButton(page, 'Programme')).toHaveAttribute('aria-pressed', 'true');
 			await expect(viewButton(page, 'Notions')).toHaveAttribute('aria-pressed', 'false');
 			// Programme d'abord : Programme est le premier de la bascule
@@ -186,7 +186,7 @@ for (const [label, viewport] of [
 			page
 		}) => {
 			test.setTimeout(600_000);
-			await openCatalogue(page, '/automaths?niveau=5');
+			await openCatalogue(page, '/automaths/catalogue?niveau=5');
 			const list = await chapters(page);
 			let withFallback: string | null = null;
 			let withoutQuestion: string | null = null;
@@ -225,7 +225,7 @@ for (const [label, viewport] of [
 			page
 		}) => {
 			test.setTimeout(600_000);
-			await openCatalogue(page, '/automaths?niveau=5');
+			await openCatalogue(page, '/automaths/catalogue?niveau=5');
 			const before = await chapters(page);
 			const first = before[0].name;
 			await chooseChapter(page, first);
@@ -267,7 +267,7 @@ for (const [label, viewport] of [
 			page
 		}) => {
 			test.setTimeout(600_000);
-			await openCatalogue(page, '/automaths?niveau=5');
+			await openCatalogue(page, '/automaths/catalogue?niveau=5');
 			const list = await chapters(page);
 			const second = list[1].name;
 			await chooseChapter(page, second);
