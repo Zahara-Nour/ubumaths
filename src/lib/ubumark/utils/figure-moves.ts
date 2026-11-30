@@ -117,8 +117,8 @@ function readRequest(call: DslFunctionCallExpr): MoveRequest | MoveIssue {
 	return { line, from, to };
 }
 
-function identifier(name: string): DslExpr {
-	return { kind: 'identifier', name };
+function identifier(name: string, line: number): DslExpr {
+	return { kind: 'identifier', name, line };
 }
 
 /** Les deux polygones qui remplacent l'appel : place de départ en tirets, pièce à l'arrivée */
@@ -129,13 +129,19 @@ function rewrite(call: DslFunctionCallExpr, req: MoveRequest): DslStatement[] {
 		const value = call.namedArgs.get(key);
 		if (value) ghostArgs.set(key, value);
 	}
-	ghostArgs.set('trait', { kind: 'string', value: 'tirets' });
+	ghostArgs.set('trait', { kind: 'string', value: 'tirets', line });
 	const pieceArgs = new Map(call.namedArgs);
 	pieceArgs.delete('vers');
 	const polygon = (names: string[], namedArgs: Map<string, DslExpr>): DslStatement => ({
 		kind: 'exprStatement',
 		line,
-		expr: { kind: 'call', name: 'polygone', args: names.map(identifier), namedArgs, line }
+		expr: {
+			kind: 'call',
+			name: 'polygone',
+			args: names.map((name) => identifier(name, line)),
+			namedArgs,
+			line
+		}
 	});
 	return [polygon(req.from, ghostArgs), polygon(req.to, pieceArgs)];
 }
