@@ -19,6 +19,10 @@
 	  les flèches et graduations ; les objets restent découpés à la fenêtre.
 	- `overlay` : couche dessinée PAR-DESSUS les objets, dans la fenêtre (tracé
 	  de l'élève d'un bloc ```figure-a-completer, `FigureACompleterView`).
+	- Pièce déplacée (`deplacer(…)`, outil n° 70) : la pièce part de sa place
+	  de départ, glisse puis tourne jusqu'à l'arrivée, une fois, quand la figure
+	  entre à l'écran ; puis un bouton « Rejouer ». « Réduire les animations »
+	  de l'appareil : l'image finale directement, sans bouton.
 
 	@module components/markdown/nodes/FigureBlockView
 -->
@@ -32,6 +36,9 @@
 	import { readContentLocale } from '../content-locale';
 	import type { FigureScene } from '#lib/ubumark/utils/figure-scene.ts';
 	import type { Snippet } from 'svelte';
+	import { moveTransform, type FigureMoveSvg } from '#lib/ubumark/utils/figure-moves.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { RotateCcw } from '@lucide/svelte';
 
 	interface Props {
 		node: FigureNode;
@@ -63,6 +70,9 @@
 		labelPositions
 	}: Props = $props();
 
+	/** Durée du déplacement d'une pièce (glissement puis rotation), en ms */
+	const MOVE_DURATION_MS = 2400;
+
 	const budget = readRenderBudget();
 	/** Séparateur décimal des graduations */
 	const locale = readContentLocale();
@@ -90,6 +100,54 @@
 			shapes: svgDrawing.shapes.filter((s) => !(s.kind === 'label' && pointIds.has(s.elementId)))
 		};
 	});
+
+	/** Pièces déplacées, par id de polygone */
+	let moves = $derived(
+		new Map<string, FigureMoveSvg>((drawing?.moves ?? []).map((m) => [m.elementId, m]))
+	);
+	/** « Réduire les animations » : l'image finale, sans lecture */
+	const reduceMotion =
+		typeof window !== 'undefined' &&
+		window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+	/** Avancement du déplacement, de 0 (place de départ) à 1 (arrivée) */
+	let progress = $state(reduceMotion ? 1 : 0);
+	let playing = $state(false);
+	let frameRequest = 0;
+
+	function play() {
+		cancelAnimationFrame(frameRequest);
+		playing = true;
+		progress = 0;
+		const start = performance.now();
+		const tick = (now: number) => {
+			progress = Math.min(1, (now - start) / MOVE_DURATION_MS);
+			if (progress < 1) frameRequest = requestAnimationFrame(tick);
+			else playing = false;
+		};
+		frameRequest = requestAnimationFrame(tick);
+	}
+
+	/** Première lecture quand la figure entre à l'écran (corrigé qu'on fait défiler) */
+	function playWhenVisible(element: HTMLElement) {
+		if (moves.size === 0 || reduceMotion) return;
+		const observer =
+			typeof IntersectionObserver === 'undefined'
+				? null
+				: new IntersectionObserver(
+						(entries) => {
+							if (!entries.some((e) => e.isIntersecting)) return;
+							observer?.disconnect();
+							play();
+						},
+						{ threshold: 0.6 }
+					);
+		if (observer) observer.observe(element);
+		else requestAnimationFrame(play);
+		return () => {
+			observer?.disconnect();
+			cancelAnimationFrame(frameRequest);
+		};
+	}
 </script>
 
 {#snippet shapesList(shapes: FigureShape[])}
@@ -127,9 +185,11 @@
 				style:fill={s.fill ?? 'none'}
 			/>
 		{:else if s.kind === 'polygon'}
+			{@const move = moves.get(s.elementId)}
 			<polygon
 				data-element={s.elementId}
 				points={s.points}
+				transform={move ? moveTransform(move, progress) : undefined}
 				style:stroke={s.color}
 				stroke-width={s.width}
 				stroke-dasharray={s.dash || undefined}
@@ -194,7 +254,7 @@
 {/snippet}
 
 {#if result.scene && drawing}
-	<figure class="figure-bloc {className}">
+	<figure class="figure-bloc {className}" {@attach playWhenVisible}>
 		{#if drawing.frame}
 			{@const m = drawing.margin ?? 0}
 			{@const frame = drawing.frame}
@@ -253,6 +313,15 @@
 				{@render shapesList(drawing.shapes)}
 				{@render overlay?.({ scene: result.scene, width: drawing.width, height: drawing.height })}
 			</svg>
+		{/if}
+
+		{#if moves.size > 0 && !reduceMotion && !playing && progress === 1}
+			<div class="mt-1 flex justify-center">
+				<Button variant="outline" size="sm" onclick={play}>
+					<RotateCcw class="size-4" aria-hidden="true" />
+					Rejouer
+				</Button>
+			</div>
 		{/if}
 
 		{#if errorsVisible && result.warnings.length > 0}
