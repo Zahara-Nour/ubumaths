@@ -13,6 +13,7 @@ import '../positions-setup';
 import { constructionPositions, constructionShapes } from '../positions';
 import { assertConstructionChecks, judgeConstruction } from '../judge';
 import {
+	TRANSLATION_ARROW_MOVED_FEEDBACK,
 	TRANSLATION_FLIPPED_FEEDBACK,
 	TRANSLATION_MISSING_FEEDBACK,
 	TRANSLATION_NOT_IN_PLACE_FEEDBACK,
@@ -281,5 +282,42 @@ describe('translation : correction', () => {
 		expect(judge(TRIANGLE, answer(...lines.map((l) => seg(l.x1, l.y1, l.x2, l.y2))))).toEqual({
 			status: 'correct'
 		});
+	});
+});
+
+/**
+ * Décision de David (2026-11-30, § 3, décision 1) : l'image de la flèche tracée en plus
+ * a son message, réponse fausse. La flèche A(1 ; 6) → B(4 ; 7) a pour image [B ; (7 ; 8)].
+ */
+describe('translation : la flèche déplacée', () => {
+	it('image juste et image de la flèche en plus : « elle ne se déplace pas »', () => {
+		expect(judge(TRIANGLE, answer(...IMAGE, seg(4, 7, 7, 8)))).toEqual({
+			status: 'incorrect',
+			feedback: TRANSLATION_ARROW_MOVED_FEEDBACK
+		});
+	});
+
+	it('tracée dans l’autre sens, ou seule : même message', () => {
+		expect(judge(TRIANGLE, answer(...IMAGE, seg(7, 8, 4, 7)))).toEqual({
+			status: 'incorrect',
+			feedback: TRANSLATION_ARROW_MOVED_FEEDBACK
+		});
+		expect(judge(TRIANGLE, answer(seg(4, 7, 7, 8)))).toEqual({
+			status: 'incorrect',
+			feedback: TRANSLATION_ARROW_MOVED_FEEDBACK
+		});
+	});
+
+	it('avec un autre trait faux : le message de ce trait', () => {
+		expect(judge(TRIANGLE, answer(...IMAGE, seg(4, 7, 7, 8), seg(0, 0, 2, 0)))).toEqual({
+			status: 'incorrect',
+			feedback: TRANSLATION_NOT_IN_PLACE_FEEDBACK
+		});
+	});
+
+	it('le message', () => {
+		expect(TRANSLATION_ARROW_MOVED_FEEDBACK).toBe(
+			'La flèche montre le glissement : elle ne se déplace pas.'
+		);
 	});
 });

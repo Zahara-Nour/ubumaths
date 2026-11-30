@@ -520,6 +520,11 @@ export interface TriangleAngle {
 	vertex: string;
 	base: string;
 	measure: number;
+	/**
+	 * Outil n° 1, § 1c : l'angle en C donné par l'auteur (`ACB = 75`), d'où celui-ci
+	 * est calculé (180 − l'autre angle − l'angle en C) ; absent sinon
+	 */
+	thirdAngle?: number;
 }
 
 /**

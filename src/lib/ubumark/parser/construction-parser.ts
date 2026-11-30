@@ -328,8 +328,21 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 			source: pair ? [pair[1], pair[2]] : [l[3]]
 		};
 	};
+	const checkedMeasure = (measure: number): number => {
+		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
+			throw new LineError(
+				`triangle ${name} : mesure d’angle en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`
+			);
+		}
+		return measure;
+	};
 	const readAngleOf = (l: RegExpExecArray): TriangleAngle => {
 		const vertex = l[2];
+		// Outil n° 1, § 1c : l'angle en C, entre [CA] et [CB] (`ACB = 75`), lu ici, calculé plus bas
+		const outerOfC = [l[1], l[3]].sort().join('');
+		if (vertex === c && outerOfC === [a, b].sort().join('')) {
+			return { vertex, base: c, measure: checkedMeasure(Number(l[4])) };
+		}
 		const base = vertex === a ? b : vertex === b ? a : null;
 		const outer = [l[1], l[3]].sort().join('');
 		if (!base || outer !== [base, c].sort().join('')) {
@@ -337,13 +350,7 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 				`triangle ${name} : un angle donné a pour sommet ${a} ou ${b}, entre [${a}${b}] et le côté vers ${c} (« ${c}${a}${b} = 40 » ou « ${a}${b}${c} = 65 »)`
 			);
 		}
-		const measure = Number(l[4]);
-		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
-			throw new LineError(
-				`triangle ${name} : mesure d’angle en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`
-			);
-		}
-		return { vertex, base, measure };
+		return { vertex, base, measure: checkedMeasure(Number(l[4])) };
 	};
 	const lengths: TriangleLength[] = [];
 	const angles: TriangleAngle[] = [];
@@ -386,6 +393,29 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 			);
 		}
 		lengths.push(read);
+	}
+	// Outil n° 1, § 1c : l'angle en C avec un angle en A ou en B ; l'autre se calcule
+	const third = angles.find((g) => g.vertex === c);
+	if (third) {
+		const given = angles.find((g) => g.vertex !== c);
+		if (!given || lengths.length > 0) {
+			throw new LineError(
+				`triangle ${name} : l’angle en ${c} se donne avec un angle en ${a} ou en ${b} (« ${c}${a}${b} = 40 ; ${a}${c}${b} = 75 »)`
+			);
+		}
+		const sum = given.measure + third.measure;
+		if (sum >= 180) {
+			throw new LineError(
+				`triangle ${name} : ces deux angles ne font pas un triangle (${given.measure}° + ${third.measure}° = ${sum}°, il faut moins de 180°)`
+			);
+		}
+		const computed: TriangleAngle = {
+			vertex: given.base,
+			base: given.vertex,
+			measure: 180 - sum,
+			thirdAngle: third.measure
+		};
+		angles.splice(angles.indexOf(third), 1, computed);
 	}
 	// Triangle rectangle (n° 20) : l'angle droit, seul ou avec la longueur d'un côté vers C,
 	// celui qui le porte ou l'hypoténuse (outil n° 96 : `CAB = 90 ; BC = 5 cm`)

@@ -1094,6 +1094,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    d'axe quelconque, demi-tour, ou retourné par un axe vertical, horizontal ou diagonal puis glissé
    (`isFlipped`) — (« Une translation fait glisser la figure sans la retourner. »), sinon « …ce n'est pas
    l'image par la translation. » ; puis image incomplète et trait qui dépasse, comme le symétrique.
+   L'image de la flèche (le segment de B à B + AB, `Setting.arrow`, en un ou plusieurs traits) seule
+   fausse : « La flèche montre le glissement : elle ne se déplace pas. » (décision de David du
+   2026-11-30) ; avec d'autres traits faux, elle est ignorée et le message est celui des autres.
    Erreurs de l'auteur : A, B ou un point listé inconnu, rien à transformer, image hors de la fenêtre ou
    des nœuds, droite, demi-droite ou cercle visible sans liste de points. Correction : `symmetrySolution`.
    Vérification `point A' = <expression>`
@@ -1449,6 +1452,11 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    Angles donnés (lot 7) : `triangle ABC : CAB = 40 ; ABC = 65` (un côté et deux angles, `angles` de
    `TriangleCheck`, sommet A ou B, mesure entière 1..179, somme < 180, `BAC` admis pour `CAB`) ou
    `triangle ABC : AC = u ; CAB = 40` (deux côtés et l'angle compris : l'angle au bout du côté donné).
+   Angle non adjacent (outil n° 1, § 1c, 2026-11-30) : `triangle ABC : CAB = 40 ; ACB = 75` (l'angle en
+   C, `BCA` admis, avec un angle en A ou en B, jamais avec une longueur) ; le parseur calcule l'autre
+   angle adjacent (180 − 40 − 75 = 65 en B, `thirdAngle: 75` sur cet angle) et tout se juge comme un
+   côté et deux angles. L'angle en C posé au sommet calculé : « 75°, c'est l'angle en C : calcule
+   d'abord l'angle en B. » (`thirdAngleFeedback`) ; les messages d'auteur redisent `ACB = 75`.
    Palette `triangleTools` : Rapporteur · Règle · Segment, plus Report · Compas avec une longueur. L'élève
    pose le rapporteur en A sur [AB), place un repère, trace à la règle la droite de A au repère (côté
    d'angle, construit), de même en B (ou reporte la longueur en A), puis [AC] et [BC]. C doit être au

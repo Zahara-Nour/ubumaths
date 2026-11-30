@@ -83,6 +83,9 @@ export const TRANSLATION_OTHER_VECTOR_FEEDBACK = (from: string, to: string) =>
 export const TRANSLATION_MISSING_FEEDBACK = 'Il manque une partie de l’image.';
 export const TRANSLATION_FLIPPED_FEEDBACK =
 	'Une translation fait glisser la figure sans la retourner.';
+/** Décision de David (2026-11-30) : l'image de la flèche tracée en plus */
+export const TRANSLATION_ARROW_MOVED_FEEDBACK =
+	'La flèche montre le glissement : elle ne se déplace pas.';
 
 /** Trait de la figure de départ : un segment, ou un côté d'un polygone */
 export interface FigureSegment extends Segment {
@@ -168,6 +171,8 @@ interface Setting {
 	axis: Segment | null;
 	/** Translation (§ 1b) : son vecteur ; null pour une symétrie */
 	vector: Position | null;
+	/** Translation : l'image de la flèche (décision de David du 2026-11-30, § 3) */
+	arrow?: Segment;
 }
 
 function reflectOver(axis: Segment): Transform {
@@ -303,7 +308,8 @@ function translationSettingOf(
 		expectedCircles: [],
 		transform,
 		axis: null,
-		vector
+		vector,
+		arrow: image(transform)(arrow)
 	};
 }
 
@@ -537,6 +543,12 @@ function overlap(c: Carrier, pieces: readonly Carrier[], eps: number): number {
 		.reduce((sum, p) => sum + Math.max(0, Math.min(p.t1, c.t1) - Math.max(p.t0, c.t0)), 0);
 }
 
+/** Le trait `s` est-il tout entier sur le segment `piece` ? */
+function within(s: Segment, piece: Segment, eps: number): boolean {
+	const c = carrierOf(s);
+	return c.t1 - c.t0 - overlap(c, [carrierOf(piece)], eps) <= eps;
+}
+
 /** Un morceau fusionné, rendu en segment (p(t) = t·u + c·n, n = quart de tour de u) */
 function pieceSegment(piece: Carrier): Segment {
 	const at = (t: number) => ({
@@ -744,7 +756,7 @@ export function judgeSymmetry(
 	// Trait repassé sur la figure de départ (même hors de la liste) : sans effet
 	const allowed = mergeSegments([...expected, ...figure], eps);
 
-	let misplaced = false;
+	const misplacedTraits: Segment[] = [];
 	let overshoot = false;
 	// Segments posés sur une droite image, hors de l'image des segments : « une droite ne
 	// s'arrête pas » si la droite manque, sinon trait de trop (revue : comme sur une demi-droite)
@@ -756,18 +768,24 @@ export function judgeSymmetry(
 			onLineOnly.push(s);
 			continue;
 		}
-		if (covered <= eps) misplaced = true;
+		if (covered <= eps) misplacedTraits.push(s);
 		else if (c.t1 - c.t0 - covered > eps) overshoot = true;
 	}
 
-	if (misplaced) {
+	if (misplacedTraits.length > 0) {
 		// Les traits repassés sur la figure de départ ne disent rien de l'erreur
 		const figurePieces = mergeSegments(figure, eps);
 		const own = useful.filter((s) => coveringPiece(s, figurePieces, eps) === null);
 		if (check.kind === 'translation' && setting.vector) {
+			// Décision de David (2026-11-30) : l'image de la flèche, seul trait faux
+			const moved = (s: Segment) => setting.arrow !== undefined && within(s, setting.arrow, eps);
+			if (misplacedTraits.every(moved)) {
+				return { status: 'incorrect', feedback: TRANSLATION_ARROW_MOVED_FEEDBACK };
+			}
+			const kept = (traits: readonly Segment[]) => traits.filter((s) => !moved(s));
 			return {
 				status: 'incorrect',
-				feedback: translationFeedback(check, setting.vector, [useful, own], source, eps)
+				feedback: translationFeedback(check, setting.vector, [kept(useful), kept(own)], source, eps)
 			};
 		}
 		// Figure glissée sur elle-même (un côté commun) : tout le tracé ; sinon sans les traits repassés
