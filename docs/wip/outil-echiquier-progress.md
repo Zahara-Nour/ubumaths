@@ -6,16 +6,15 @@ Relevé d'origine : [idees-6e-problemes-releve.md](../archive/wip/idees-6e-probl
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR 2 « griser » ouverte en phase 0._
+_Mis à jour le 2026-11-30, PR 2 « griser » prête à ouvrir._
 
-- **État** : PR 1 « construire » mergée (#3474). PR 2 « griser » : phase 0 écrite (§ Phase 0 de
-  « griser » ci-dessous), rien de codé
-- **Prochaine action** : tests rouges → code (G1, G3, G4 tranchés ; G2 non tranché, défaut : pas
-  de variante)
-- **En attente de David** : rien · **Pièges en cours** : `VERIFS_PORT=5188` (5176 peut être pris) ;
-  suite large en parallèle de `test:verifs` = délais dépassés ; copier `.env` ET `.env.local` ;
-  l'en-tête « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque merge
-  (version de `main` + sa ligne)
+- **État** : PR 1 « construire » mergée (#3474). PR 2 « griser » codée : `griser:` (parseur, juge,
+  masquage `griser: ?`, bouton « Griser » / « Réactiver », hachures écran et PDF, catalogue, doc
+  système) ; tests verts, `test:verifs` vert, revue Opus sans finding
+- **Prochaine action** : PR ouverte → CI → merge ; puis chantier clos (versement du journal)
+- **En attente de David** : rien (G2 non tranché, défaut : pas de variante « griser seulement ») ·
+  **Pièges en cours** : `VERIFS_PORT=5188` ; l'en-tête « Vérifié contre le code » de
+  `docs/systeme/ubumark.md` est en conflit à chaque merge (version de `main` + sa ligne)
 - **Worktree / branche** : `../ubumaths-wt-outil-echiquier-griser` · `feat/outil-echiquier-griser`
 
 ## Décisions de David (2026-11-30, « je te suis » sur mes recommandations)
@@ -134,3 +133,6 @@ Exercice d'origine 6N5-15 (relu dans `extern/banque-exercices/`) : chaque en-tê
   d'ajout sous le tableau, assertion de largeur dans la vérif ; revue Sonnet : 2 findings corrigés
   (test rouge vu pour « + Ligne » à froid).
 - 2026-11-30 : #3474 mergée (un 2e conflit de doc `ubumark.md` résolu avant).
+- 2026-11-30 (PR 2) : phase 0 « griser » (G1-G4), « je te suis » ; tests rouges (juge, parseur,
+  PDF, masquage) puis code ; `test:verifs` 4/4 (captures `griser-*`) ; revue Opus : rien de
+  bloquant, un test ajouté (`Griser :` en tête du bloc, masqué).

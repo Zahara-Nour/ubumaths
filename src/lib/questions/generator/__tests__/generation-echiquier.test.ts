@@ -232,6 +232,16 @@ describe('griser (PR 2)', () => {
 		expect(findUnmaskedAnswers(statement)).toEqual([]);
 	});
 
+	it('`Griser :` écrit en tête du bloc, en majuscules : masqué aussi', () => {
+		const enTete = `Grise ce qui ne sert pas.\n\n${echiquier('Griser : poires', ...GRISER.slice(0, -1))}`;
+		const full = generate(template({ statement: enTete }));
+		const { statement } = toPublicQuestion(full, { position: 0, delaySeconds: 20 });
+		expect(statement).not.toMatch(/poires\s*$/m);
+		expect(statement).not.toMatch(/griser\s*:\s*poires/i);
+		expect(statement).toMatch(/^griser: \?$/m);
+		expect(findUnmaskedAnswers(statement)).toEqual([]);
+	});
+
 	it('la garde voit une ligne `griser:` restée en clair', () => {
 		const fuite = [
 			'```echiquier',
