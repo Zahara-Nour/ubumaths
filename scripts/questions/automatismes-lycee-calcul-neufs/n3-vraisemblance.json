@@ -1,8 +1,9 @@
 {
+	"id": "c1efaedb-a44e-48b7-b9a4-0705fa76adce",
 	"title": "S'assurer de la vraisemblance d'un résultat",
 	"description": "Repérer un résultat invraisemblable : virgule mal placée par la calculatrice, unité vraisemblable d'une grandeur, résultat forcément faux (moyenne, probabilité, prix après remise).",
 	"grades": ["2"],
-	"level": 1,
+	"level": 15,
 	"delay": 45,
 	"status": "draft",
 	"variations": [
@@ -480,5 +481,9 @@
 			},
 			"answers": ["3"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-503"
+	}
 }

@@ -1,8 +1,9 @@
 {
+	"id": "1f44f932-d96c-41d9-aba8-079f41cd7040",
 	"title": "Convertir dans une grandeur quotient",
 	"description": "Vitesse en km/h à partir de kilomètres et de minutes, débit en m³/h à partir de litres par minute, masse d'un volume d'huile en g puis en kg avec sa masse volumique : 3 km en 12 min, 25 L/min, 750 mL d'huile (pièges : minutes non converties, litres non convertis, masse obtenue par division)",
 	"grades": ["4"],
-	"level": 1,
+	"level": 2,
 	"delay": 90,
 	"status": "draft",
 	"variations": [
@@ -379,5 +380,9 @@
 			},
 			"answers": ["184", "0{,}184"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	}
 }

@@ -15,7 +15,7 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 
 const pageState = vi.hoisted(() => ({
-	url: new URL('http://localhost:5175/automaths'),
+	url: new URL('http://localhost:5175/automaths/catalogue'),
 	state: {}
 }));
 const replaceState = vi.hoisted(() => vi.fn());
@@ -28,7 +28,7 @@ import Page from '../+page.svelte';
 import { notionButton, useWideScreen } from './catalogue-helpers.ts';
 import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 // Modèle réel relu (Entiers #139) : son aperçu se calcule, sa carte s'affiche
-import fixture from '../../../../../data/relecture/entiers/139.json';
+import fixture from '../../../../../../data/relecture/entiers/139.json';
 
 const NODES = [
 	{ id: 'b-nombres', kind: 'branch', name: 'Nombres et calculs', parent_id: null, position: 0 },
@@ -121,7 +121,7 @@ function cardsOf(sectionName: RegExp) {
 beforeEach(async () => {
 	replaceState.mockClear();
 	sessionStorage.clear();
-	pageState.url = new URL('http://localhost:5175/automaths?niveau=5');
+	pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=5');
 	await useWideScreen();
 	await seedTemplatesCache();
 });
@@ -149,7 +149,7 @@ describe('Catalogue Automaths — bascule Notions | Programme', () => {
 	});
 
 	it('« Tous les niveaux » : pas de bascule, vue « Notions »', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue');
 
 		await render(Page);
 
@@ -178,7 +178,7 @@ describe('Catalogue Automaths — bascule Notions | Programme', () => {
 	});
 
 	it('ancien lien avec une notion, sans vue : la vue « Notions » est gardée', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=5&notion=n-rel');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=5&notion=n-rel');
 
 		await render(Page);
 
@@ -228,7 +228,7 @@ describe('Catalogue Automaths — un chapitre du programme', () => {
 
 	it('« et niveaux inférieurs » : même programme, questions des niveaux inférieurs en plus', async () => {
 		pageState.url = new URL(
-			'http://localhost:5175/automaths?niveau=5&inferieurs=1&vue=programme&chapitre=fractions'
+			'http://localhost:5175/automaths/catalogue?niveau=5&inferieurs=1&vue=programme&chapitre=fractions'
 		);
 
 		await render(Page);
@@ -241,7 +241,9 @@ describe('Catalogue Automaths — un chapitre du programme', () => {
 	});
 
 	it('chapitre inconnu dans l’adresse : premier chapitre', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=5&vue=programme&chapitre=zzz');
+		pageState.url = new URL(
+			'http://localhost:5175/automaths/catalogue?niveau=5&vue=programme&chapitre=zzz'
+		);
 
 		await render(Page);
 
@@ -251,7 +253,7 @@ describe('Catalogue Automaths — un chapitre du programme', () => {
 	});
 
 	it('la recherche remplace la vue « Programme »', async () => {
-		pageState.url = new URL('http://localhost:5175/automaths?niveau=5&q=modele');
+		pageState.url = new URL('http://localhost:5175/automaths/catalogue?niveau=5&q=modele');
 
 		await render(Page);
 
