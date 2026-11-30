@@ -11,13 +11,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, relevé fait (aucune PR)._
+_Mis à jour le 2026-11-30, relevé fait et questions de structure tranchées (aucune PR)._
 
-- **État** : cadrage tranché par David (§ 1) ; rubrique réservée ; relevé écrit (§ 2) · **Prochaine action** :
-  phase 0 (fiches par idée, page à cocher) une fois tranchées les questions de structure du § 2 · **En attente de
-  David** : questions Q1 à Q3 du § 2 · **Pièges en cours** : ne jamais
-  écrire le nom de l'autre plateforme ; écritures en prod → David (`!`) · **Worktree / branche** : aucun (relevé en
-  lecture seule, sur `main`).
+- **État** : cadrage (§ 1) et structure (§ 3) tranchés par David ; relevé écrit (§ 2) · **Prochaine action** :
+  phase 0 = une fiche par idée du relevé (point, sous-notion, variations, plages, forme de réponse), page à cocher
+  (artefact `db`) ; puis worktree, migration des renvois et des 4 points ⚙ (§ 3), gros lot · **En attente de
+  David** : rien · **Pièges en cours** : ne jamais écrire le nom de l'autre plateforme ; écritures en prod → David
+  (`!`) ; vérifier en base les règles du tag (ADR 0020) avant la migration ; codes des points ⚙ et rangs
+  d'affichage relevés en prod juste avant (précédent : `20261129104855_idees_2de_probabilites_points_automatismes`)
+  · **Worktree / branche** : aucun.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -57,3 +59,23 @@ Questions de structure posées à David avant les fiches :
 - **Q2** : points ⚙ proposés : L4 écritures (2de), L5 ordre de grandeur (2de), L9 développer au niveau de la 1re
   (1re) ; L6 vraisemblance : renvoi à 5-001, point ⚙ ou transversal ? Exposant littéral (L3) : 2-260 ou ⚙ de 1re ?
 - **Q3** : taille du premier lot.
+
+## 3. Structure tranchée (David, 2026-11-30, « je valide tout »)
+
+- **Q1 — renvois ajoutés** (migration additive) des lignes d'automatismes vers des points existants : 2-260, 2-270
+  (puissances), 2-262 (calcul littéral), 2-272 (fractions), 2-264, 2-425 (comparer), 2-266 (inéquation), 3-013
+  (double distributivité, ligne « développer »). Pour les listes 1_SPE, T_SPE, T_COMP : renvoi vers un point
+  antérieur ; pour la liste 2 : auto-référence (précédent C13). Question d'accès : personne ne lit rien de neuf
+  (tranchée avec Q1).
+- **Q2 — points ⚙** (texte de la ligne du BO, rubrique « Automatismes > Calcul numérique et algébrique ») :
+  - 2de : « Passer d'une écriture d'un nombre à une autre » (pourcentages < 1 %, décimaux > 1, écriture
+    scientifique ; porte le brouillon `23751c95`) ; « Estimer un ordre de grandeur » (puissances de 10,
+    pourcentages) ; « S'assurer de la vraisemblance, de la cohérence d'un résultat » (placer la virgule par
+    estimation, grandeur ou unité vraisemblable, résultat incohérent ; pas 5-001, hors de ses bornes) ;
+  - 1re : « Développer, factoriser, réduire une expression algébrique simple » au niveau de la 1re (forme
+    canonique développée, A² − B² de binômes, facteur commun non apparent).
+  - Repris par les listes suivantes comme 2-497 (1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP selon les listes qui
+    contiennent la ligne : à relever dans les BO).
+- **Exposant littéral** : sur 2-270 (décision l2-6 : toutes les règles) pour les calculs directs ((3ⁿ)², 2ⁿ + 2ⁿ) ;
+  énigmes (4ⁿ + 4ⁿ = 2¹³, (−1)ⁿ⁺³) hors programme, sans point.
+- **Q3 — un seul gros lot** pour tout le bloc (environ 15 modèles neufs, une dizaine de modèles publiés complétés).
