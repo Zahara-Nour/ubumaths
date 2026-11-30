@@ -15,8 +15,12 @@ import {
 	adaptedScale,
 	barsCaseCount,
 	scaleAxis,
+	barSnap,
+	barValueAt,
 	scaleMistake,
-	SCALE_STEPS
+	scaleOfAnswer,
+	scaleSnap,
+	scaleStepsFor
 } from '../../utils/barres-placer';
 
 // =============================================================================
@@ -75,9 +79,52 @@ describe('axe: à choisir — refusé', () => {
 		);
 	});
 
-	it('une barre au-delà de 100 : aucune échelle ne rentre', () => {
-		const messages = messagesOf('A = 120', 'B = 3', 'axe: à choisir', 'placer: toutes');
-		expect(messages.join(' ')).toMatch(/la barre A \(120\) dépasse 100/);
+	it('une barre au-delà de 1000 : aucune échelle ne rentre', () => {
+		const messages = messagesOf('A = 1200', 'B = 300', 'axe: à choisir', 'placer: toutes');
+		expect(messages.join(' ')).toMatch(/la barre A \(1200\) dépasse 1000/);
+	});
+
+	it('une barre hors du pas de l’échelle juste : inatteignable', () => {
+		const messages = messagesOf('A = 343', 'B = 520', 'axe: à choisir', 'placer: toutes');
+		expect(messages.join(' ')).toMatch(
+			/avec une graduation de 100, les barres vont de 10 en 10 : la barre A \(343\) est impossible à construire/
+		);
+	});
+});
+
+describe('axe: à choisir — grandes données (outil 36)', () => {
+	const CANTINES = [
+		'axes: Jour ; Repas',
+		'lundi = 340',
+		'mardi = 520',
+		'jeudi = 760',
+		'vendredi = 410'
+	];
+
+	it('données jusqu’à 1 000 : lu, échelle juste 100', () => {
+		const spec = specOf(...CANTINES, 'axe: à choisir', 'placer: toutes');
+		expect(spec.chooseScale).toBe(true);
+		expect(adaptedScale(spec.data.map((d) => d.value))).toBe(100);
+	});
+
+	it('échelle 25 : données multiples de 5', () => {
+		expect(specOf('A = 245', 'B = 130', 'axe: à choisir', 'placer: toutes').chooseScale).toBe(true);
+		expect(messagesOf('A = 243', 'B = 130', 'axe: à choisir', 'placer: toutes').join(' ')).toMatch(
+			/de 5 en 5/
+		);
+	});
+
+	it('échelle 20 : données paires', () => {
+		expect(specOf('A = 198', 'B = 130', 'axe: à choisir', 'placer: toutes').chooseScale).toBe(true);
+		expect(messagesOf('A = 197', 'B = 130', 'axe: à choisir', 'placer: toutes').join(' ')).toMatch(
+			/de 2 en 2/
+		);
+	});
+
+	it('axe écrit avec placer: reste limité à 100', () => {
+		expect(
+			messagesOf('A = 340', 'B = 50', 'axe: 0 à 400, de 50 en 50', 'placer: toutes').join(' ')
+		).toMatch(/axe jusqu’à 100 au plus/);
 	});
 });
 
@@ -113,9 +160,41 @@ describe('scène d’une échelle à choisir', () => {
 // =============================================================================
 
 describe('échelle — calcul pur', () => {
-	it('les choix : 1, 2, 5, 10', () => {
-		expect([...SCALE_STEPS]).toEqual([1, 2, 5, 10]);
+	it('les choix selon les données : 1, 2, 5, 10 jusqu’à 100, puis 10, 20, 25, 50, 100', () => {
+		expect([...scaleStepsFor([42, 100])]).toEqual([1, 2, 5, 10]);
+		expect([...scaleStepsFor([42, 101])]).toEqual([10, 20, 25, 50, 100]);
+		expect([...scaleStepsFor([])]).toEqual([1, 2, 5, 10]);
 		expect(scaleAxis(2)).toEqual({ max: 20, step: 2 });
+		expect(scaleAxis(25)).toEqual({ max: 250, step: 25 });
+	});
+
+	it('scaleSnap : le pas des barres selon l’échelle', () => {
+		expect([1, 2, 5, 10, 20, 25, 50, 100].map(scaleSnap)).toEqual([1, 1, 1, 1, 2, 5, 5, 10]);
+	});
+
+	it('barSnap : le plus fin du pas choisi et du pas juste', () => {
+		// Juste 50 (pas 5) ; l'élève choisit 100 (pas 10) : 345 reste atteignable
+		expect(barSnap([345, 120], 100)).toBe(5);
+		expect(barSnap([345, 120], 50)).toBe(5);
+		expect(barSnap([760, 340], 100)).toBe(10);
+		// Trop petite : son propre pas, plus fin
+		expect(barSnap([760, 340], 20)).toBe(2);
+		expect(barSnap([42, 35], 5)).toBe(1);
+	});
+
+	it('barValueAt : aimant au pas', () => {
+		expect(barValueAt({ max: 1000, step: 100 }, 0.343, 10)).toBe(340);
+		expect(barValueAt({ max: 1000, step: 100 }, 0.346, 10)).toBe(350);
+		expect(barValueAt({ max: 250, step: 25 }, 0.5, 5)).toBe(125);
+		expect(barValueAt({ max: 20, step: 2 }, 0.35)).toBe(7);
+	});
+
+	it('scaleOfAnswer : seulement les choix proposés pour ces données', () => {
+		expect(scaleOfAnswer('100', [760, 340])).toBe(100);
+		expect(scaleOfAnswer('25', [42])).toBeNull();
+		expect(scaleOfAnswer('1', [760])).toBeNull();
+		expect(scaleOfAnswer('5', [42])).toBe(5);
+		expect(scaleOfAnswer('', [42])).toBeNull();
 	});
 
 	it('adaptedScale : la plus petite où tout rentre', () => {
@@ -125,7 +204,14 @@ describe('échelle — calcul pur', () => {
 		expect(adaptedScale([50])).toBe(5);
 		expect(adaptedScale([51])).toBe(10);
 		expect(adaptedScale([100])).toBe(10);
-		expect(adaptedScale([101])).toBeNull();
+		expect(adaptedScale([101])).toBe(20);
+		expect(adaptedScale([200])).toBe(20);
+		expect(adaptedScale([245])).toBe(25);
+		expect(adaptedScale([251])).toBe(50);
+		expect(adaptedScale([500])).toBe(50);
+		expect(adaptedScale([760])).toBe(100);
+		expect(adaptedScale([1000])).toBe(100);
+		expect(adaptedScale([1001])).toBeNull();
 	});
 
 	it('scaleMistake : pas choisie, trop petite, trop grande, juste', () => {
@@ -141,6 +227,20 @@ describe('échelle — calcul pur', () => {
 			'Avec 10 par graduation, ton diagramme rentre, mais avec 5 il serait plus grand et plus lisible.'
 		);
 		expect(scaleMistake(data, 5)).toBeNull();
+	});
+
+	it('scaleMistake : grandes données', () => {
+		const data = [
+			{ label: 'lundi', value: 180 },
+			{ label: 'jeudi', value: 760 }
+		];
+		expect(scaleMistake(data, 20)).toBe(
+			'Avec 20 par graduation, la barre jeudi (760) ne rentre pas.'
+		);
+		expect(scaleMistake(data, 100)).toBeNull();
+		expect(scaleMistake([{ label: 'A', value: 250 }], 50)).toBe(
+			'Avec 50 par graduation, ton diagramme rentre, mais avec 25 il serait plus grand et plus lisible.'
+		);
 	});
 
 	it('barsCaseCount : une case échelle en plus', () => {
