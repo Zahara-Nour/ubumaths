@@ -81,8 +81,11 @@ export interface LimitContext {
 export function limitCommand(context: LimitContext, input: string, typed: string): CalcResult {
 	const { atelier } = context;
 	// `.limite u` d'une suite explicite, sans point : en +∞ (phase 0 des suites, question 5)
+	// Une récurrence aussi : elle reçoit alors le refus de `.limite u en +∞`
+	const citedKind = citedObject(atelier, typed)?.kind;
 	const withoutPoint =
-		!/\sen(?:\s|$)/.test(` ${typed.trim()}`) && citedObject(atelier, typed)?.kind === 'sequence';
+		!/\sen(?:\s|$)/.test(` ${typed.trim()}`) &&
+		(citedKind === 'sequence' || citedKind === 'refused');
 	const line = splitLimitLine(withoutPoint ? `${typed.trim()} en +∞` : typed);
 	if (!line.ok) return { kind: 'refus', message: line.message };
 	const typedExpression = line.expression;

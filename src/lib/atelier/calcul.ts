@@ -63,6 +63,7 @@ import {
 	expressionOf,
 	expandInput,
 	expandCommandArgument,
+	firstTermValue,
 	substitutedAstOf,
 	termsOf
 } from './engine';
@@ -585,6 +586,8 @@ function recurrenceFirstTerm(session: CalcSession, input: string): CalcResult | 
 	if (term === null || !isFirstIndex(term.index)) return null;
 	const object = session.atelier.get(term.name);
 	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
+	const value = firstTermValue(session.atelier, term.termText.trim());
+	if (typeof value === 'string') return { kind: 'refus', message: value };
 	const set = session.atelier.setSequence(term.name, {
 		firstIndex: term.index,
 		firstTerm: term.termText.trim()
@@ -3773,6 +3776,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		const { relation: body, clause } = splitFirstTerm(recurrence[2]);
 		const first = clause === null ? null : readFirstTermClause(clause, name);
 		if (first !== null && !first.ok) return { kind: 'refus', message: first.message };
+		// Le premier terme vérifié AVANT de créer la carte : refusé, rien n'est créé (S1)
+		const firstValue =
+			first === null ? null : firstTermValue(session.atelier, first.value.termText.trim());
+		if (typeof firstValue === 'string') return { kind: 'refus', message: firstValue };
 		// Une suite se règle par son premier indice, pas par un ensemble
 		if (splitInterval(body, readingMode(provenance)).written !== null) {
 			return { kind: 'refus', message: ONLY_FUNCTIONS };

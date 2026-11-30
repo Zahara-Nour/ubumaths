@@ -282,3 +282,146 @@ describe('dans l’Atelier, les commandes lisent `u_n` (N3, question 5)', () => 
 		expect(result.kind).toBe('refus');
 	});
 });
+
+// =============================================================================
+// Revue de la PR (correctifs)
+// =============================================================================
+
+/** Les réponses du registre à chaque ligne, dans une même session ; un refus ne l'arrête pas. */
+function registreSuite(lines: readonly string[]): Read[] {
+	const engine = new WebReplEngine();
+	return lines.map((line) => {
+		const result = engine.executeTyped(resolveCommand(line));
+		if (!result.success) return { refus: result.error?.message ?? result.output };
+		return result.answer === undefined ? {} : { reponse: result.answer };
+	});
+}
+
+describe('revue', () => {
+	const DOUBLING_INLINE = ['u(n+1) = 2u(n) avec u(0) = 3'];
+
+	describe('1. une suite récurrente n’a ni dérivée ni réciproque', () => {
+		it.each([["u'(3)"], ["u''(2)"], ["u'(3) = 24"]])('%s', (line) => {
+			const read = registre(line, DOUBLING_INLINE);
+			expect(read.reponse).toBeUndefined();
+			expect(read.refus).toBe('« u » est une suite : elle ne se dérive pas.');
+		});
+
+		it('u^{-1}(3)', () => {
+			const read = registre('u^{-1}(3)', DOUBLING_INLINE);
+			expect(read.reponse).toBeUndefined();
+			expect(read.refus).toBe("« u » est une suite : elle n'a pas de réciproque.");
+		});
+
+		it("`u(n+1) = u'(n)+1` est refusée, rien n’est défini", () => {
+			expect(registre("u(n+1) = u'(n)+1").refus).toBe(
+				'« u » est une suite : elle ne se dérive pas.'
+			);
+			expect(registreSuite(["u(n+1) = u'(n)+1", 'u_3']).at(-1)).toEqual({ reponse: 'u_3' });
+		});
+	});
+
+	describe('2. `.def` et `.undef` après une récurrence', () => {
+		it('`.def u(n) = 2n+1` redéfinit u en explicite', () => {
+			expect(registre('.def u(n) = 2n+1', DOUBLING).refus).toBeUndefined();
+			expect(registre('u(3)', [...DOUBLING, '.def u(n) = 2n+1'])).toEqual({ reponse: '7' });
+		});
+
+		it('`.undef u` retire la récurrence', () => {
+			expect(registre('.undef u', DOUBLING).refus).toBeUndefined();
+			expect(registre('u_3', [...DOUBLING, '.undef u'])).toEqual({ reponse: 'u_3' });
+		});
+
+		it('`.def v(n) = u(n)+1` reste refusée', () => {
+			expect(registre('.def v(n) = u(n)+1', DOUBLING).refus).toContain('suite récurrente');
+		});
+	});
+
+	describe('3. une fonction de x ne devient pas une suite en silence', () => {
+		it.each([['f(n+1) = 2f(n)'], ['f_n = 3']])('%s', (line) => {
+			expect(registre(line, ['f(x) = x^2']).refus).toBe(
+				'« f » est déjà une fonction : supprime-la ou choisis un autre nom pour créer une suite.'
+			);
+			expect(registre('f(3)', ['f(x) = x^2'])).toEqual({ reponse: '9' });
+		});
+
+		it('une suite explicite devient récurrente, et inversement', () => {
+			expect(registre('u(3)', ['u(n) = 2n+1', 'u(n+1) = 2u(n) avec u(0) = 3'])).toEqual({
+				reponse: '24'
+			});
+			expect(registre('u(3)', [...DOUBLING, 'u_n = 2n+1'])).toEqual({ reponse: '7' });
+		});
+	});
+
+	describe('4. un nom qui porte une valeur', () => {
+		it.each([['a_n = 3'], ['a(n+1) = 2a(n)']])('`a := 2` puis %s', (line) => {
+			expect(registre(line, ['a := 2']).refus).toBe(
+				'« a » est déjà un nombre : supprime-le ou choisis un autre nom pour créer une suite.'
+			);
+		});
+
+		it('`u_0 := 5` puis `u_{n+1} = 2u_n`', () => {
+			expect(registre('u_{n+1} = 2u_n', ['u_0 := 5']).refus).toBe(
+				'u_0 existe déjà : avec une suite u, u_0 désignerait son terme de rang 0. Renomme u_0, ou choisis un autre nom.'
+			);
+		});
+	});
+
+	describe('5. le premier terme a une valeur dès qu’on le pose', () => {
+		it.each([['u(0) = x'], ['u(0) = n'], ['u(0) = u(1)'], ['u(0) = u(0)+1']])(
+			'%s tapé seul est refusé, u₀ reste 3',
+			(line) => {
+				expect(registre(line, DOUBLING).refus).toBe(
+					'Le premier terme de u doit être un nombre (ou une valeur de la session) : u(0) = 3, par exemple.'
+				);
+				expect(registreSuite([...DOUBLING, line, 'u(1)']).at(-1)).toEqual({ reponse: '6' });
+			}
+		);
+
+		it('`avec u(0) = 3 et u(1) = 2` est refusée, rien n’est défini', () => {
+			const read = registre('u(n+1) = 2u(n) avec u(0) = 3 et u(1) = 2');
+			expect(read.reponse).toBeUndefined();
+			expect(read.refus).toBeDefined();
+			expect(registreSuite(['u(n+1) = 2u(n) avec u(0) = 3 et u(1) = 2', 'u_3']).at(-1)).toEqual({
+				reponse: 'u_3'
+			});
+		});
+
+		it('`u(0) = 1/3` est accepté', () => {
+			expect(registre('u(1)', ['u(n+1) = 3u(n)', 'u(0) = 1/3'])).toEqual({ reponse: '1' });
+		});
+	});
+
+	describe('6. Atelier : un premier terme refusé ne crée pas la carte', () => {
+		it('`u(n+1) = 2u(n) avec u(0) = 1/3`', () => {
+			const read = atelier('u(n+1) = 2u(n) avec u(0) = 1/3');
+			expect(read.result.kind).toBe('refus');
+			expect(read.result.kind === 'refus' && read.result.message).toBe(
+				"Le premier terme « 1/3 » n'a pas de valeur : il faut un nombre, ou le nom d'une valeur."
+			);
+			expect(read.atelier.get('u')).toBeUndefined();
+		});
+	});
+
+	describe('7. mineurs', () => {
+		it('`.limite u` d’une récurrence : le refus de `.limite u en +∞`', () => {
+			expect(registre('.limite u', DOUBLING).refus).toBe(
+				registre('.limite u en +∞', DOUBLING).refus
+			);
+			const sans = atelier('.limite u', ['u(n+1) = 2u(n)']).result;
+			const avec = atelier('.limite u en +∞', ['u(n+1) = 2u(n)']).result;
+			expect(sans.kind).toBe('refus');
+			expect(sans).toEqual(avec);
+		});
+
+		it('le rang refusé est cité tel que tapé', () => {
+			expect(registre('u(5/1)', DOUBLING).refus).toBe(
+				'Le rang de u doit être un entier positif : u(5), pas u(5/1).'
+			);
+		});
+
+		it('`v_n` d’une suite explicite se lit `v(n)` dans le corps d’une récurrence', () => {
+			expect(registre('u(2)', ['v(n) = 2n', 'u(n+1) = u(n) + v_n'])).toEqual({ reponse: '2' });
+		});
+	});
+});

@@ -94,9 +94,10 @@ function genericFunctionsOf(state?: EvalState): GenericFunctionConfig | undefine
 	const recurrences = state === undefined ? [] : [...state.recurrences.keys()];
 	const bound = getParserOptions(state).genericFunctions;
 	if (!bound && recurrences.length === 0) return undefined;
+	// Les drapeaux du défaut (`u'(3)`, `u^{-1}(3)` se lisent) : la dérivée ou la
+	// réciproque d'une récurrence est refusée ensuite, en français (`withRecurrenceTerms`)
 	return {
-		allowDerivatives: true,
-		allowInverse: true,
+		...DEFAULT_GENERIC_FUNCTIONS,
 		...bound,
 		names: [
 			...new Set([...DEFAULT_GENERIC_FUNCTIONS.names, ...(bound?.names ?? []), ...recurrences])
