@@ -1,23 +1,19 @@
 ---
 title: Lot d'outils schema-barres (outils 33, puis 32)
 date: 2026-11-30
-status: outil 33 livré (#3467) ; outil 32 codé, PR à ouvrir
+status: chantier clos, outils 33 (#3467) et 32 (#3481) livrés (2026-11-30)
 ---
 
 # Lot `schema-barres` — outils 33, puis 32
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après la revue de l'outil 32 (§ 2.2), avant la PR._
+_Mis à jour le 2026-11-30, après #3481 : chantier clos._
 
-- **État** : outil 33 livré (#3467). Outil 32 codé, revu (bloquant `?{{if:` corrigé), vu à l'écran ; fusion
-  d'`origin/main` faite (conflits avec le lot échiquier résolus, les deux gardés).
-- **Prochaine action** : suites de tests après la fusion vertes → push, PR, `pnpm pr:merger <n>` ; puis sur
-  `main` : ligne 32 au § 4 d'`outils-manquants.md`, lot `schema-barres` « fait » dans `outils-lots.md`, bloc réécrit.
-- **En attente de David** : rien.
-- **Pièges en cours** : les lots échiquier et autres touchent les mêmes listes (`assign-blank-indices`,
-  `serie-automatismes`, docs) : `merge origin/main` juste avant le push.
-- **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres`.
+- **État** : chantier fini — outils 33 (#3467, accolade sur une partie de barre) et 32 (#3481, l'élève écrit
+  les nombres dans le schéma) · **Prochaine action** : aucune ; durable versé dans `docs/systeme/ubumark.md`,
+  `questions.md`, `fiches-et-pdf.md` (dans #3481), journal archivé · **En attente de David** : rien ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## 1. Outil 33 : accolade sur une partie de barre — phase 0
 
@@ -159,3 +155,8 @@ sessions « questions ».
   dépôt (`tests/integration/fixtures/contenu-publie/`, `scripts/`, `data/`) ; la base de prod n'a pas pu être lue
   (MCP non connecté).
 - Écarté : `?1 0000` lu « 1 000 » puis « 0 » (faute d'écriture improbable, masquage cohérent).
+
+### 2.3 Livraison (2026-11-30)
+
+- #3481 : `origin/main` fusionnée avant le push (lot échiquier), CI verte, mergée par `pr:merger` ; worktree et
+  branche retirés. Ligne 32 passée au § 4 d'`outils-manquants.md`, lot « fait » dans `outils-lots.md`.

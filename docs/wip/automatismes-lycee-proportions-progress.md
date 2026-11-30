@@ -7,12 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, chantier ouvert._
+_Mis à jour le 2026-11-30, après #3482._
 
-- **État** : fiches validées (§ 4), PR de référentiel en cours (§ 5) · **Prochaine action** : revues, PR,
-  merge, `db:migrate`, puis gros lot (étape 5) · **En attente de David** : rien · **Pièges en cours** :
-  aucun · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-proportions`,
-  `feat/automatismes-lycee-proportions-renvoi`.
+- **État** : renvoi 2-375 mergé (#3482), `db:migrate` à jouer (4 conditions réunies, § 5) ; gros lot écrit et
+  commité dans `../ubumaths-wt-automatismes-lycee-proportions-lot` (`feat/automatismes-lycee-proportions-lot`),
+  revue Opus faite (§ 6) · **Prochaine action** : `db:migrate` + vérif MCP ; corrections de la revue (§ 6),
+  rejouer les specs, essai en base locale, PR du lot · **En attente de David** : P3 v1 (garder « fraction ou
+  décimal » ou autoriser le % sur 11f91d46) ; taux de N2/N3 (remettre 20 % et 5 %) ; N1 v3 à trois classes
+  · **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** : voir État.
 
 ## 1. Cadrage
 
@@ -58,3 +60,20 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
 - Revues : `security-auditor` sans bloquant ni moyen (policies de la table inchangées, lecture publique voulue :
   contenu du BO) ; mineur repris : le commentaire du rollback dit qu'il efface aussi une référence ajoutée à la
   main plus tard. `code-reviewer` sans défaut (LATER, fixtures, anciens tests grepés : aucun ne compte 2-375).
+
+- #3482 mergée le 2026-11-30 (CI verte, après un `deploy:prod`).
+
+## 6. Gros lot (2026-11-30)
+
+- Exports de prod : `scripts/questions/automatismes-lycee-proportions-publies/` (39b4823d, 5b3bef9f, 11f91d46,
+  44a3062b), réservés dans `idees-ailleurs-repartition.md`.
+- Deux agents `pedagogy-expert` (Sonnet) : `-neufs.py` (N1 à N3) et `-publies.py` (P1 à P4). Rejoué par moi :
+  7 fichiers « importables ».
+- Écarts des agents : N1 sans « un tiers » (reste non entier en %) ; N1 v3 à trois classes ; N2 v2 et N3 aux taux
+  50, 25, 10, 1 % (bornes de 4-056) ; P3 v1 refuse le % (`11f91d46` : fraction irréductible stricte, % refusé),
+  consigne « fraction irréductible ou nombre décimal ».
+- Revue `code-reviewer` (Opus) : **bloquant** N1 v3, un tirage sur 80 ne se génère pas (k et a, b tirés sans lien
+  avec n, b) ; **à corriger** 11f91d46 v6, « 25 % − 20 % » vaut la bonne part quand {p1, p2} = {20, 25} ; mineurs
+  N1 v1 (Hugo presque jamais gagnant), 39b4823d v5 (branche « le double » morte). `;d` (« 19.5 ») : pas un défaut,
+  virgule posée au rendu. Le relecteur rappelle que 20 % est dans les bornes de 4-056.
+- Questions posées à David (2026-11-30) : P3 v1 et %, taux de N2/N3, N1 v3 à trois classes.
