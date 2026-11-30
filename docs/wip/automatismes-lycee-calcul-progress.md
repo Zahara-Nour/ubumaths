@@ -11,13 +11,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 validée (aucune PR)._
+_Mis à jour le 2026-11-30, PR de référentiel en cours._
 
-- **État** : 24 fiches de phase 0 validées en bloc par David (§ 4) · **Prochaine action** : worktree, migration des renvois et des 4
-  points ⚙ (§ 3), gros lot · **En attente de David** : rien · **Pièges en cours** : ne jamais écrire le nom de l'autre
-  plateforme ; écritures en prod → David (`!`) ; vérifier en base les règles du tag (ADR 0020) avant la migration,
-  R1 compris ; codes des points ⚙ et rangs d'affichage relevés en prod juste avant (précédent :
-  `20261129104855_idees_2de_probabilites_points_automatismes`) · **Worktree / branche** : aucun.
+- **État** : phase 0 validée (§ 4) ; PR de référentiel (§ 5) : migration `20261130101520` (points 2-501 à 2-503,
+  1SPE-438, 52 renvois), test d'intégration, fixtures des seeds, bornes · **Prochaine action** : revues, PR, CI,
+  merge, `db:migrate` (4 conditions), puis gros lot dans un nouveau worktree · **En attente de David** : rien ·
+  **Pièges en cours** : ne jamais écrire le nom de l'autre plateforme ; écritures en prod → David (`!`) ; R1 :
+  règle du tag à vérifier avant la migration de rangement (2-502, 2-503 sont sur « arrondis et ordres de
+  grandeur », le nœud de ca1a1201 et 9f01ca57 : conforme) ; 1_GEN et techno n'ont pas de point « développer » de
+  1re (aucune liste ne vise un point d'un autre programme de 1re) · **Worktree / branche** :
+  `ubumaths-wt-automatismes-lycee-calcul`, `feat/automatismes-lycee-calcul`.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -100,3 +103,26 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - Question d'accès : personne ne gagne d'accès.
 - **Verdict (David, 2026-11-30, « je valide »)** : les 24 fiches telles qu'écrites (page restée vide). Les 14
   modèles publiés de P1 à P14 sont réservés dans `idees-ailleurs-repartition.md`.
+
+## 5. PR de référentiel (2026-11-30)
+
+- Migration `20261130101520_automatismes_lycee_calcul_points_et_renvois` :
+  - 2-501 écritures (notion « Décimaux : numération »), 2-502 ordre de grandeur et 2-503 vraisemblance (sous-notion
+    « arrondis et ordres de grandeur »), rangs 52 à 54 de la 2de (les suivants descendent de trois) ;
+  - 1SPE-438 « développer, factoriser, réduire » (notion « Algèbre > Calcul littéral »), rang 13 de la 1re spé,
+    avant 1SPE-432 (les suivants descendent d'un rang) ;
+  - références : 2-501 et 2-502 sur 2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP, T_TECHNO (le BO de T_TECHNO a la
+    puce) ; 2-503 sans T_TECHNO ; 1SPE-438 sur 1_SPE, T_SPE, T_COMP (comme 1SPE-251 : en prod, aucune liste ne
+    vise un point d'un autre programme de 1re, donc rien pour 1_GEN et 1_TECHNO) ;
+  - renvois (Q1) : mêmes listes que les renvois déjà posés sur la puce (2-264, 2-425, 2-262, 2-266 : six listes ;
+    2-272, 2-260, 2-270, 3-013 : sept, T_TECHNO compris).
+- Test `automatismes-lycee-calcul-points-et-renvois.test.ts` (19 cas) ; vu rouge en retirant les renvois
+  T_TECHNO de la migration. Migration inscrite dans `later-migrations.ts` ; les tests des points 2-496 et 2-497
+  défont d'abord ses rangs. Fixtures des sept seeds de lycée mises à jour par script.
+- Bornes des quatre points dans `bornes/lycee/2de.*` et `1spe.*`.
+- Revues : `security-auditor` sans finding bloquant ni moyen (personne ne gagne d'accès : tables déjà lues en
+  entier par anon et authenticated ; les six tables qui visent un point sont gardées au rollback) ;
+  `code-reviewer` sans bloquant. Suites données : garde des rangs au rollback, filtre `archived_at` retiré du
+  rollback, compte global des autres références et cas « Décimaux : numération » archivée dans le test. Laissé :
+  le rollback efface toutes les références des huit points pour ces listes (sûr tant que la garde de l'aller
+  exige qu'il n'y en ait aucune avant) ; `points-lycee.csv` est un export figé (2-496 n'y est pas non plus).

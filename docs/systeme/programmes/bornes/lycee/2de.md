@@ -157,6 +157,18 @@ publiés jusqu'au 2026-11-06, puis du 2026-11-06 au 2026-11-29 `questions-2de-de
 - **2-489** — Effectuer un calcul littéral élémentaire : expressions multiplicatives
   - Les égalités de la liste du BO : x = 1 × x, x = x/1, (−1) × a = a/(−1) = −a ; 0 = 0x, 0/a = 0, x/a = (1/a)x, ab/c = a × (b/c) = (a/c) × b ; 1/(1/a) = a, 1/(a/b) = b/a, (a/b)/(c/d) = (a/b) : (c/d) = (a/b) ÷ (c/d) = (a/b) × (d/c) = ad/(bc). — _BO 2de p.5_ (BO)
   - ⚠ Fractions de la puce relues sur le rendu image de la page 5 du PDF (extraction pdftotext en plusieurs lignes).
+- **2-501** — Passer d'une écriture d'un nombre à une autre (décimale, fractionnaire, pourcentage)
+  - Point ajouté le 2026-11-30 (migration `20261130101520_automatismes_lycee_calcul_points_et_renvois`, chantier automatismes-lycee-calcul).
+  - Écritures décimale, fractionnaire et pourcentage d'un même nombre, dans les deux sens ; au niveau du lycée : pourcentages inférieurs à 1 % (jusqu'à 0,01 %), décimaux plus grands que 1 en fraction irréductible, sommes de fractions décimales ou entier moins une fraction simple écrits en décimal. — _BO 2de p.5_ (BO)
+  - Dénominateurs que le calcul mental permet (2, 4, 5, 8, 10, 20, 25, 50, 100, 1 000…) : ni division posée, ni écriture décimale illimitée. — _Décision de David, 2026-11-30_ (déduite)
+  - La puce reprend 6-106 (6e) ; le point ⚙ porte la difficulté de Seconde. L'écriture scientifique relève de 2-270.
+- **2-502** — Estimer un ordre de grandeur
+  - Ordre de grandeur d'un produit, d'un quotient, d'un pourcentage d'une quantité, d'une somme de puissances de 10, ou du rapport de deux grandeurs (« environ 10ⁿ fois plus »), par arrondi des données ; réponse en puissance de 10 ou choisie parmi des valeurs. — _BO 2de p.5_ (BO)
+  - Données tirées pour que la réponse ne se discute pas (pas de produit des mantisses proche de √10) ; calcul mental seulement. — _Décision de David, 2026-11-30_ (déduite)
+  - La puce reprend 6-119 (6e) ; le point ⚙ porte les puissances de 10 et les pourcentages.
+- **2-503** — S'assurer de la vraisemblance, de la cohérence d'un résultat
+  - Placer la virgule d'un résultat par un ordre de grandeur ; choisir l'unité ou la valeur vraisemblable d'une grandeur courante ; repérer un résultat forcément faux (moyenne hors des valeurs, probabilité hors de [0 ; 1], prix après remise plus grand que le prix). — _BO 2de p.5_ (BO)
+  - Pas de problème à plusieurs étapes à résoudre : seul le contrôle du résultat est demandé (5-001, de 5e, garde les problèmes).
 
 ### Automatismes > Fonctions et représentations
 
