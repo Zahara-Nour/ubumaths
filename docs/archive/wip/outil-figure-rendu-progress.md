@@ -1,21 +1,18 @@
 ---
 title: Chantier outil-figure-rendu — noms lisibles (37), papier pointé (30)
 date: 2026-11-30
-status: 37 livré (#3468, #3475) ; 30 livré (#3485)
+status: clos le 2026-11-30 — 37 (#3468, #3475) et 30 (#3485) livrés ; durable versé dans docs/systeme/ubumark.md, geometrie/ et utilitaires-et-demos.md
 ---
 
 # Chantier `outil-figure-rendu`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3485._
+_Mis à jour le 2026-11-30 : chantier clos (David), journal archivé._
 
-- **État** : lot `figure-rendu` fini : 37 (#3468, #3475) et 30 papier pointé carré (#3485). Rien en cours.
-- **Prochaine action** : clore le chantier (verser, archiver le journal) si David le veut ; papier pointé triangulaire
-  / hexagonal = outil neuf à écrire dans `outils-manquants.md` s'il le demande.
-- **En attente de David** : go pour clore le chantier.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : retirés après #3485.
+- **État** : clos. 37 (#3468, #3475) et 30 papier pointé carré (#3485) livrés ; la doc durable est dans
+  `docs/systeme/ubumark.md`, `docs/systeme/geometrie/` et `docs/systeme/utilitaires-et-demos.md`.
+- **Suite** : papier pointé triangulaire / hexagonal = outil n° 111 de `docs/wip/outils-manquants.md`.
 
 ## Lot
 
