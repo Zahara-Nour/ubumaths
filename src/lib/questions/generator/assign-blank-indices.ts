@@ -459,10 +459,15 @@ const NESTED_BLOCK_NAMES: Record<BuildKind, string> = {
 	'schema-barres': 'Un schéma en barres à compléter'
 };
 
-/** La ligne de rang `index` est-elle dans un bloc associer (entre ses clôtures) ? */
+/**
+ * La ligne de rang `index` est-elle dans un bloc associer (entre ses clôtures) ?
+ * Bloc non fermé : jamais (il irait jusqu'à la fin du texte et ôterait leurs cases aux
+ * blocs qui le suivent ; refusé de toute façon, « bloc non fermé »)
+ */
 const inAssocierOf =
-	(associers: readonly { startIndex: number; endIndex: number }[]) => (index: number) =>
-		associers.some((b) => index > b.startIndex && index < b.endIndex);
+	(associers: readonly { startIndex: number; endIndex: number; closed: boolean }[]) =>
+	(index: number) =>
+		associers.some((b) => b.closed && index > b.startIndex && index < b.endIndex);
 
 const buildNestedMessage = (kind: BuildKind) =>
 	`${NESTED_BLOCK_NAMES[kind]} ${kind === 'ranger' || kind === 'associer' ? 'doivent' : 'doit'} être au premier niveau de l’énoncé (ni dans une liste, ni dans une citation)`;

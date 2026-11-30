@@ -1,19 +1,19 @@
 ---
 title: Lot d'outils associer-blocs — autres blocs d'affichage dans un élément d'associer
 date: 2026-11-30
-status: phase 0 de l'outil 27 écrite, en attente de David
+status: outil 27 codé, PR à ouvrir
 ---
 
 # Lot `associer-blocs` (outil 27)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture du lot._
+_Mis à jour le 2026-11-30, outil 27 codé, PR à ouvrir._
 
-- **État** : phase 0 de l'outil 27 écrite ci-dessous, rien de codé
-- **Prochaine action** : coder selon les réponses de David (tests rouges d'abord)
-- **En attente de David** : les 4 questions de la phase 0
-- **Pièges en cours** : aucun
+- **État** : outil 27 codé et testé sur `feat/outil-associer-blocs` (phase 0 validée par David : « je te suis » = les 4 recommandations)
+- **Prochaine action** : PR, `pnpm pr:merger`, puis outil 27 au § 4 « Livré » d'`outils-manquants.md` et lot clos (`fait (#PR, date)`)
+- **En attente de David** : rien
+- **Pièges en cours** : aperçu PDF d'une figure hors appli = importer `figure-typst-setup.ts` (sinon « Figure indisponible ») ; compiler avec `node scripts/fiches/compile-prod.mjs --polices-corrige`
 - **Worktree / branche** : `../ubumaths-wt-outil-associer-blocs`, `feat/outil-associer-blocs`
 
 ## Contexte
@@ -82,7 +82,7 @@ circulaire ↔ le tableau d'effectifs (5e) ; une horloge ↔ « 3 h 15 » (CE2) 
 - Bloc en erreur : son message, sur le bloc (comme la courbe aujourd'hui).
 - Bloc dans une étiquette ou un intrus : refus (inchangé, si question 3 = gauche seulement).
 
-**Questions à David.**
+**Questions à David** (tranchées le 2026-11-30 : « je te suis » = les quatre recommandations).
 
 1. **Quels blocs** dans un élément ?
    - **(reco)** les blocs qui montrent une image : ` ```figure `, ` ```courbe `, ` ```variation `,
@@ -109,3 +109,13 @@ circulaire ↔ le tableau d'effectifs (5e) ; une horloge ↔ « 3 h 15 » (CE2) 
 ## Historique
 
 - 2026-11-30 : lot réservé, worktree ouvert, phase 0 de l'outil 27 écrite.
+- 2026-11-30 : David suit les 4 recommandations. Codé : `ASSOCIER_ITEM_BLOCKS` / `ASSOCIER_WIDE_ITEM_BLOCKS`
+  (`utils/associer.ts`), `associerItemAsksSomething` (`parser/associer-item-gesture.ts`, chercheurs du
+  générateur), générateur sans case pour un bloc dans un associer fermé (`inAssocierOf`), écran 300 px pour
+  les blocs larges et coupure des étiquettes avec tiret (`hyphens: auto`, « rec-tangle » au téléphone),
+  PDF `fitAssocierBlockTypst` (4,5 cm / 7 cm ; un tableau de variation se mesure nul → boîte de 7 cm,
+  sinon son numéro s'éloignait), catalogue (exemple figures + horloge, erreur « bloc à case »).
+  Vérifié : `pnpm voir` du catalogue (iPhone), PDF compilé par le compilateur de la prod (figure, horloge,
+  tableau de signes, courbe), compilation réelle hors réseau de 7 sortes de blocs en test. Revue
+  `code-reviewer` (sonnet) : rien de bloquant ; associer non fermé → filtre sur les seuls blocs fermés,
+  compilation élargie.

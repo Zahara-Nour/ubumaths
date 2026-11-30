@@ -424,4 +424,26 @@ describe('Associer — autres blocs d’affichage dans un élément (outil 27)',
 		if (result.success) return;
 		expect(result.errors.join(' ')).toMatch(/ne doit rien demander à l’élève/);
 	});
+
+	it('associer sans sa clôture avant une droite à placer : refusé avec un message, pas de case perdue en silence', () => {
+		const result = generateInstance(
+			template({
+				statement: [
+					'```associer',
+					'- a -> 1',
+					'- b -> 2',
+					'- -> 3',
+					'',
+					'```line',
+					'start: 0',
+					'end: 10',
+					'step: 1',
+					'placer: A=3',
+					'```'
+				].join('\n')
+			}),
+			42
+		);
+		expect(result.success).toBe(false);
+	});
 });

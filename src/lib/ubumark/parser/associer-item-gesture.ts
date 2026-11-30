@@ -9,6 +9,8 @@
  * ouvre une case (`assign-blank-indices.ts`) : la même règle aux deux endroits.
  *
  * La courbe a sa propre garde, avec son message (`placer:`, `tracer:`), dans le parseur.
+ * Les tableaux statistiques (`effectifs`, `tableau-croise`, `loi`) acceptent des cellules `?`,
+ * mais le générateur ne leur ouvre aucune case : rien à chercher pour eux ici.
  *
  * @module ubumark/parser/associer-item-gesture
  */
