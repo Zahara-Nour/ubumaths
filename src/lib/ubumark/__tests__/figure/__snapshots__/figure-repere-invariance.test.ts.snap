@@ -3,6 +3,7 @@
 exports[`figure sans repère — rendu inchangé > asymetrique : SVG d'écran identique 1`] = `
 {
   "height": 196,
+  "labelFontPx": 13,
   "shapes": [
     {
       "color": "var(--color-foreground)",
@@ -102,6 +103,7 @@ exports[`figure sans repère — rendu inchangé > asymetrique : Typst identique
 exports[`figure sans repère — rendu inchangé > triangle : SVG d'écran identique 1`] = `
 {
   "height": 311,
+  "labelFontPx": 13,
   "shapes": [
     {
       "color": "var(--color-foreground)",
