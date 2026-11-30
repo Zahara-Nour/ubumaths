@@ -4,6 +4,7 @@
 	import {
 		PUBLIC_NAV_ITEMS,
 		isNavItemActive,
+		navItemsForRole,
 		type NavItem
 	} from '#lib/navigation/public-nav-items.ts';
 	import type { Tables } from '#lib/types/database.ts';
@@ -20,13 +21,8 @@
 	// Filter items based on user role, then split by section (serious | fun).
 	// Items without an explicit section default to 'serious' to keep current
 	// behaviour for existing callers.
-	let visibleItems = $derived(
-		items.filter((item) => {
-			if (!item.roles) return true;
-			if (!profile) return false;
-			return item.roles.includes(profile.role);
-		})
-	);
+	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof)
+	let visibleItems = $derived(navItemsForRole(items, profile?.role ?? null));
 
 	let seriousItems = $derived(
 		visibleItems.filter((item) => (item.section ?? 'serious') === 'serious')
@@ -44,7 +40,7 @@
 		href={resolvePath(item.href)}
 		data-sveltekit-preload-data="tap"
 		class="group flex w-16 flex-col items-center gap-1 rounded-lg px-2 py-3 transition-all duration-300 {isActive(
-			item.href
+			item.activeHref ?? item.href
 		)
 			? 'bg-primary/10 text-primary'
 			: 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}"

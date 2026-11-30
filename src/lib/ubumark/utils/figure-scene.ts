@@ -45,6 +45,7 @@ import type { ContentLocale } from '#lib/types/locale.ts';
 import { formatTick, multiples } from './courbe-scene';
 import { parse } from '#lib/geometry-core/dsl/parser.ts';
 import { interpret } from '#lib/geometry-core/dsl/interpreter.ts';
+import type { SymbolTable } from '#lib/geometry-core/dsl/symbol-table.ts';
 import { DslParseError, DslRuntimeError } from '#lib/geometry-core/dsl/errors.ts';
 import { DslTokenizerError } from '#lib/geometry-core/dsl/tokenizer.ts';
 import type { DslExpr, DslProgram, DslStatement } from '#lib/geometry-core/dsl/types.ts';
@@ -59,6 +60,7 @@ import {
 	isVector
 } from '#lib/geometry-core/types/elements.ts';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
+import { extractMoves, MOVE_CALL, resolveMoves, type FigureMove } from './figure-moves';
 import type { Viewport } from '#lib/geometry-core/viewport/types.ts';
 
 // ============================================================================
@@ -115,6 +117,8 @@ export interface FigureScene {
 	ariaLabel: string;
 	/** Langue du document : nombres des textes (virgule en français, point en anglais) */
 	locale?: ContentLocale;
+	/** Pièces déplacées (`deplacer(…)`, outil n° 70) : absent sans pièce */
+	moves?: FigureMove[];
 }
 
 export interface FigureSceneResult {
@@ -163,7 +167,11 @@ const REFUSED_CALLS: ReadonlyMap<string, string> = new Map([
 	['secteur', 'les secteurs ne sont pas pris en charge dans une figure (pas d’export PDF)'],
 	['couronne', 'les couronnes ne sont pas prises en charge dans une figure (pas d’export PDF)'],
 	['mtexte', 'les textes mathématiques ne sont pas pris en charge : utiliser texte()'],
-	['rtexte', 'les textes enrichis ne sont pas pris en charge : utiliser texte()']
+	['rtexte', 'les textes enrichis ne sont pas pris en charge : utiliser texte()'],
+	[
+		MOVE_CALL,
+		's’écrit seul sur sa ligne, hors d’une affectation ou d’une boucle : deplacer(A, B, C, vers=(D, E, F))'
+	]
 ] as Array<[string, string]>);
 
 /** Points qui dépendent d'une courbe ou d'une conique : hors v1. */
@@ -850,6 +858,17 @@ export function buildFigureScene(
 		return { scene: null, errors: [toIssue(node, error)], warnings };
 	}
 
+	// Pièces déplacées : réécrites en deux polygones avant l'exécution
+	const extracted = extractMoves(program);
+	if ('issue' in extracted) {
+		return {
+			scene: null,
+			errors: [issueAt(node, extracted.issue.line, extracted.issue.reason)],
+			warnings
+		};
+	}
+	program = extracted.program;
+
 	const refused = findRefused(program);
 	if (refused) {
 		return { scene: null, errors: [issueAt(node, refused.line, refused.reason)], warnings };
@@ -857,8 +876,9 @@ export function buildFigureScene(
 
 	const figure = new Figure(FIGURE_DEFAULTS);
 	figure.setElementLimit(FIGURE_LIMITS.elements);
+	let symbols: SymbolTable;
 	try {
-		interpret(program, figure, undefined, { maxSteps: FIGURE_LIMITS.steps });
+		({ symbols } = interpret(program, figure, undefined, { maxSteps: FIGURE_LIMITS.steps }));
 	} catch (error) {
 		return { scene: null, errors: [toIssue(node, error)], warnings };
 	}
@@ -880,6 +900,15 @@ export function buildFigureScene(
 	if (invalid) return { scene: null, errors: [invalid], warnings };
 	// Relire après normalisation des couleurs (`updateStyle` remplace l'objet)
 	const elements = figure.getAllElements().filter((el) => el.visible);
+
+	const resolved = resolveMoves(extracted.requests, figure, symbols);
+	if ('issue' in resolved) {
+		return {
+			scene: null,
+			errors: [issueAt(node, resolved.issue.line, resolved.issue.reason)],
+			warnings
+		};
+	}
 
 	const positions = new Map<string, { x: number; y: number }>();
 	for (const el of elements) {
@@ -913,7 +942,8 @@ export function buildFigureScene(
 			elements,
 			positions,
 			ariaLabel: node.header.description ?? autoAriaLabel(elements, node.header.axes),
-			locale: options.locale
+			locale: options.locale,
+			...(resolved.moves.length > 0 ? { moves: resolved.moves } : {})
 		},
 		errors: [],
 		warnings

@@ -196,8 +196,23 @@ export function assignmentPreviewReturn(
 // « QUITTER » UN TEST D'AUTOMATISMES
 // ============================================================================
 
+/** Origine d'un entraînement lancé par la page de travail libre (`?depuis=travail-libre`) */
+export const FROM_FREE_PRACTICE = 'travail-libre';
+
+export const CART_RETURN: ReturnLink = { href: '/automaths/panier', label: 'Retour à ma série' };
+const FREE_PRACTICE_RETURN: ReturnLink = { href: '/automaths', label: 'Choisir un autre thème' };
+
 /**
- * Un contrôle ramène à « Mes contrôles », un entraînement au panier.
+ * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
+ * `travail-libre`), le panier sinon (série composée dans le catalogue).
+ */
+export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLink {
+	return searchParams.get(FROM_PARAM) === FROM_FREE_PRACTICE ? FREE_PRACTICE_RETURN : CART_RETURN;
+}
+
+/**
+ * Un contrôle ramène à « Mes contrôles », un entraînement à sa page d'origine
+ * (`practiceHref`, le panier par défaut).
  *
  * En contrôle, partir garde la tentative ouverte : à la reprise, mêmes questions
  * mais réponses à retaper, et le chrono d'une course a continué de tourner.
@@ -208,11 +223,14 @@ export function automathsQuitLink(options: {
 	inEvaluation: boolean;
 	attemptOpen: boolean;
 	timed: boolean;
+	practiceHref?: string;
 }): {
 	href: string;
 	confirmLeave: string | undefined;
 } {
-	if (!options.inEvaluation) return { href: '/automaths/panier', confirmLeave: undefined };
+	if (!options.inEvaluation) {
+		return { href: options.practiceHref ?? CART_RETURN.href, confirmLeave: undefined };
+	}
 	if (!options.attemptOpen)
 		return { href: '/dashboard/student/assessments', confirmLeave: undefined };
 	const consequence = options.timed
