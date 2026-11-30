@@ -7,17 +7,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après le `deploy:prod` v0.122.0._
+_Mis à jour le 2026-12-01, après la création des brouillons en prod._
 
-- **État** : lot (#3487) et `acceptPercent` (#3492) en prod (v0.122.0, déployée le 2026-11-30 à la demande de
-  David) ; worktree de rangement ouvert, brouillons pas encore créés · **Prochaine action** : après la
-  commande de David, commiter les ids écrits dans `scripts/questions/automatismes-lycee-proportions-neufs/`,
-  puis migrations générées (rangement N1 sur 2-375, N2/N3 sur 4-056 ; contenu des 4 publiés) → PR →
-  `db:migrate` · **En attente de David** : lancer
-  `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-proportions-rangement/scripts/questions/automatismes-lycee-proportions-neufs --publier`
-  (simulation refusée au classifieur : elle lit la prod) ; message « oubli du % » à faire ou non ·
-  **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-proportions-rangement` (`feat/automatismes-lycee-proportions-rangement`).
+- **État** : lot (#3487) et `acceptPercent` (#3492) en prod (v0.122.0) ; brouillons N1, N2, N3 créés en prod
+  par David le 2026-12-01, ids commités sur la branche · **Prochaine action** : migrations générées
+  (rangement N1 sur 2-375, N2/N3 sur 4-056 ; contenu des 4 publiés, lit la prod → probablement David) → PR →
+  `security-auditor` → merge → `db:migrate` → relecture dans `/dev/modeles` · **PR suivante (accord de
+  David le 2026-12-01)** : message « Il manque le signe % » dans le juge, réponse laissée fausse, quand
+  `acceptPercent` et réponse = 100 × valeur attendue ; générique, pas par modèle ; revue Opus ·
+  **En attente de David** : rien · **Pièges en cours** : 4 modèles publiés réservés dans la répartition ·
+  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-proportions-rangement`
+  (`feat/automatismes-lycee-proportions-rangement`).
 
 ## 1. Cadrage
 
