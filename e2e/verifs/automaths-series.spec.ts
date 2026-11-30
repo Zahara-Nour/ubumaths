@@ -95,7 +95,7 @@ test.describe('#2385 — ancienne forme retirée', () => {
 		]);
 		// Le message est passager : on le guette dès le chargement, sans attendre le réseau.
 		// Émis avant le montage du Toaster, il doit quand même s'afficher.
-		await page.goto('/automaths', { waitUntil: 'commit' });
+		await page.goto('/automaths/catalogue', { waitUntil: 'commit' });
 		await expect(page.getByText("Série d'une ancienne version vidée.")).toBeVisible();
 		expect(await cartItems(page)).toEqual([]);
 	});
@@ -106,7 +106,7 @@ test.describe('#2380 — séries sur le modèle (ADR 0035)', () => {
 		page,
 		browser
 	}) => {
-		await gotoSettled(page, '/automaths');
+		await gotoSettled(page, '/automaths/catalogue');
 		const adds = page.getByRole('button', { name: 'Ajouter à ma série' }).locator('visible=true');
 		await adds.nth(0).click();
 		await adds.nth(1).click();
@@ -170,7 +170,7 @@ test.describe('#2378 — /automaths rangé selon l’arbre', () => {
 	test('#2378 — colonne des notions, sections de sous-notion dans l’ordre de l’arbre ; aucun ancien sous-domaine', async ({
 		page
 	}) => {
-		await gotoSettled(page, '/automaths');
+		await gotoSettled(page, '/automaths/catalogue');
 		// Ordinateur : colonne des notions par branche ; téléphone : un menu « Notion : … »
 		if (isPhone()) {
 			await expect(page.getByText(/^Notion : .+ · \d+$/).first()).toBeVisible();
@@ -296,7 +296,7 @@ test.describe('#2376 — Automaths rapide', () => {
 		// Temps jusqu'à la première tuile jouable (« Ajouter à ma série ») : ~2 s attendues
 		// (7 à 11 s avant #2376) ; plafond large à 5 s pour ne pas dépendre du réseau du jour
 		const started = Date.now();
-		await page.goto('/automaths', { waitUntil: 'commit' });
+		await page.goto('/automaths/catalogue', { waitUntil: 'commit' });
 		await page.getByRole('button', { name: 'Ajouter à ma série' }).first().waitFor();
 		const readyMs = Date.now() - started;
 		test

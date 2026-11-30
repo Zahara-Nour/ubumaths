@@ -95,7 +95,7 @@ test.beforeEach(() => test.setTimeout(240_000));
 // Functions
 
 /** Ouvre `/automaths` (ou une adresse) et rend la liste des modèles TELLE QUE LA PAGE L'A REÇUE */
-async function openCatalogue(page: Page, url = '/automaths'): Promise<Catalogue> {
+async function openCatalogue(page: Page, url = '/automaths/catalogue'): Promise<Catalogue> {
 	let received: Catalogue | null = null;
 	const handler = async (route: Route) => {
 		const response = await route.fetch();
@@ -452,7 +452,7 @@ test.describe('#2847 — recherche Automaths', () => {
 
 		await page.goto('/automaths/panier');
 		await page.waitForLoadState('networkidle');
-		await page.getByRole('link', { name: /Retour aux automatismes/ }).click();
+		await page.getByRole('link', { name: /Retour au catalogue/ }).click();
 		await expect(page).toHaveURL(/\/automaths/);
 		await expect(searchBox(page)).toHaveValue('pythagore');
 		await expect(page.getByText(/^\d+ questions?$/)).toBeVisible();
@@ -584,7 +584,7 @@ test.describe('#2854 — pastilles des sous-notions', () => {
 		const catalogue = await openCatalogue(page);
 		const big = biggestNotion(catalogue);
 		expect(big.count, 'grosse notion de la base lue').toBeGreaterThan(40);
-		await openCatalogue(page, `/automaths?vue=notions&notion=${big.id}`);
+		await openCatalogue(page, `/automaths/catalogue?vue=notions&notion=${big.id}`);
 		await expect(page.locator('#catalogue-titre')).toHaveText(big.name);
 		const chips = page.getByRole('navigation', { name: 'Sous-notions' });
 		await expect(chips).toBeVisible();
@@ -702,7 +702,7 @@ test.describe('#2854 — pastilles des sous-notions', () => {
 		test.setTimeout(180_000);
 		const catalogue = await openCatalogue(page);
 		const big = biggestNotion(catalogue);
-		await openCatalogue(page, `/automaths?vue=notions&notion=${big.id}`);
+		await openCatalogue(page, `/automaths/catalogue?vue=notions&notion=${big.id}`);
 		await expect(page.locator('#catalogue-titre')).toHaveText(big.name);
 		const sections = page.locator('section[id^="rubrique-"]');
 		expect(await sections.count()).toBeGreaterThan(2);
@@ -855,7 +855,7 @@ async function scrollToBottom(page: Page): Promise<void> {
 test.describe('#2842 — niveau et notion retenus', () => {
 	test.use({ viewport: DESKTOP });
 
-	test('#2842 — niveau et notion choisis, « Ma série », « Retour aux automatismes » → mêmes niveau et notion ; un rechargement aussi', async ({
+	test('#2842 — niveau et notion choisis, « Ma série », « Retour au catalogue » → mêmes niveau et notion ; un rechargement aussi', async ({
 		page
 	}) => {
 		test.setTimeout(120_000);
@@ -874,8 +874,8 @@ test.describe('#2842 — niveau et notion retenus', () => {
 
 		await page.goto('/automaths/panier');
 		await page.waitForLoadState('networkidle');
-		await page.getByRole('link', { name: /Retour aux automatismes/ }).click();
-		await expect(page).toHaveURL(/\/automaths\?/);
+		await page.getByRole('link', { name: /Retour au catalogue/ }).click();
+		await expect(page).toHaveURL(/\/automaths\/catalogue\?/);
 		await expectChoices(page, name, notionId!);
 
 		await page.reload();

@@ -93,6 +93,26 @@ David). Les corrections passent avant les lots neufs (§ 7).
 Puis **questions à David** (ordre des outils, points à trancher, corrections) et découpage en
 lots de 3 à 10 modèles, un thème par lot.
 
+### Automatismes du lycée : ligne du BO par ligne
+
+Tranché par David le 2026-11-30 (chantier `automatismes-lycee-calcul`, bloc « calcul numérique et
+algébrique », journal archivé dans `docs/archive/wip/automatismes-lycee-calcul/`). Toutes les
+références d'automatismes du lycée ont déjà un modèle publié : le critère « point sans modèle »
+ne trouve rien, on relit **chaque ligne du BO**.
+
+- **Unité** : un bloc du BO (calcul numérique et algébrique, proportions, évolutions, fonctions,
+  géométrie, statistiques, probabilités), traité d'un coup pour 2de, 1re et Tle ; une session par
+  bloc. Le techno en dernier, sur ses seules différences.
+- **Verdict d'une ligne** : ✅ le renvoi suffit · ⚙ **point neuf** dans le programme qui contient
+  la ligne (2de si elle y est, sinon 1re) quand elle demande plus que le point antérieur (texte
+  différent ou difficulté plus grande, ADR 0020) ; chercher d'abord un point antérieur à scinder ·
+  **hors programme** : modèle sans point qui pousse plus loin, pour les meilleurs élèves · rien.
+- **Niveau d'un modèle** : un seul, celui de son point (ou de la classe visée s'il est hors
+  programme) ; les classes suivantes l'atteignent par les renvois des listes, jamais par un niveau
+  ajouté.
+- **Fiche d'automatismes** (série figée) : un bloc publié est signalé à David, qui décide. Pour
+  le calcul, il a répondu non.
+
 ## 3 bis. Les outils qui existent déjà
 
 À relire **avant** de classer un point en C ou de proposer un outil : un point classé C à tort
@@ -396,7 +416,9 @@ fixture `tests/integration/fixtures/contenu-publie/`, rejouée par
 `scripts/lib/migration-contenu.ts`.
 
 Changement de nœud, retrait de tag ou de niveau, statut d'un publié (ce que la migration générée du § 6 ne fait pas) → migration à la main, gabarit du lot 0 du CE1
-(`20261027000100_questions_ce1_rangement_tags.sql` et son test). Le
+(`20261027000100_questions_ce1_rangement_tags.sql` et son test ; avec, en plus, le verrou
+consultatif des tags et la garde « tous ou aucun » :
+`20261130180239_questions_automatismes_lycee_calcul_niveaux_et_retags.sql`). Le
 rollback écrit **garde l'état laissé par la migration** (nœud, niveaux, statut, tags) : sans
 cette garde, une saisie faite depuis serait écrasée en silence. Copies de test publiées : un
 niveau chacune (`idx_question_templates_unique_category`).

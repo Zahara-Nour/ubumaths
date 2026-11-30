@@ -17,7 +17,7 @@ import type { Trait } from './instruments';
 import { ConstructionAuthorError, type Position } from './judge';
 import { registerConstructionPositions, type ConstructionGeometry } from './positions';
 import type { ExpectedCircle, ExpectedLine, ExpectedPoints } from './point';
-import type { FigureLine, FigureSegment, FigureShapes } from './symmetry';
+import type { FigureCircle, FigureLine, FigureSegment, FigureShapes } from './symmetry';
 import type { FigureHeader } from '#lib/ubumark/types/figure.ts';
 import {
 	centeredCircleOf,
@@ -107,6 +107,8 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 		}
 	}
 	const traits: Trait[] = segments.map(({ a, b }) => ({ kind: 'segment', a, b }));
+	// Outil n° 1 : cercles visibles (leur image se trace au compas)
+	const circles: FigureCircle[] = [];
 	for (const element of scene.elements) {
 		if (element.type === 'line' || element.type === 'ray') {
 			const [from, to] = straightEnds(element) as [string, string];
@@ -116,7 +118,10 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 			continue;
 		}
 		const circle = circleOf(element, scene);
-		if (circle) traits.push({ kind: 'circle', ...circle });
+		if (circle) {
+			traits.push({ kind: 'circle', ...circle });
+			circles.push({ ...circle, owner: element.id });
+		}
 	}
 	const lines = new Map<string, FigureLine>();
 	for (const element of scene.figure.getAllElements()) {
@@ -136,7 +141,15 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 		if (element.label) lines.set(element.label, line);
 	}
 	const visiblePoints = new Set(namedPointPositions(scene).keys());
-	return { segments, lines, traits, visiblePoints, grid: header.grid, window: header.window };
+	return {
+		segments,
+		lines,
+		traits,
+		visiblePoints,
+		circles,
+		grid: header.grid,
+		window: header.window
+	};
 }
 
 /**

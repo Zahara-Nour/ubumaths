@@ -1,8 +1,9 @@
 {
+	"id": "304f7238-a67b-43ba-b615-c8982f92a8f3",
 	"title": "Isoler une lettre dans une somme d'inverses",
 	"description": "Isoler une lettre dans une égalité de somme d'inverses : 1/f = 1/a + 1/b (lentille) → a, 1/x + 2/y = 3/u → x (pièges : inverser chaque terme séparément, oublier d'inverser)",
 	"grades": ["2"],
-	"level": 1,
+	"level": 3,
 	"delay": 90,
 	"status": "draft",
 	"variations": [
@@ -253,5 +254,9 @@
 			},
 			"answers": ["\\frac{uy}{5y-3u}"]
 		}
-	]
+	],
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": null
+	}
 }

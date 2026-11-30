@@ -219,7 +219,9 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   vaut pour la page entière, la série d'abord. Enfin « Points sans aucun modèle » : points du niveau
   dans ces notions, non archivés, qu'aucun modèle ne tague (`pointsWithoutTemplate`, sur les points
   de `loadReviewOverview`). L'arbre des programmes se replie (préférence du navigateur).
-- Automaths : catalogue rangé dans le navigateur selon l'**arbre des notions**
+- Automaths : catalogue (`/automaths/catalogue` depuis le chantier `travail-libre` ; `/automaths`
+  y renvoie, réglages de l'adresse gardés, en attendant la page de travail libre de l'élève) rangé
+  dans le navigateur selon l'**arbre des notions**
   (`src/lib/questions/catalogue.ts` : `buildCatalogue`) — branches, notions et sous-notions
   (rubriques) dans l'ordre de l'arbre (`position`, puis nom), puis par niveau et titre. **Navigation**
   (PR 3a, phase 0 du 2026-11-18) : liste des branches et notions à compteurs
@@ -240,8 +242,8 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   1re spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
   sont gardés dans l'adresse (`?niveau=4&inferieurs=1&notion=<id>`, sans entrée d'historique ; la
   notion désigne aussi sa branche ; notion inconnue ou absente au niveau choisi → première notion), et
-  retenus pour la visite (`sessionStorage`, clé `chiphre_automaths_adresse`) : revenu sur `/automaths`
-  sans paramètre (retour du panier), le catalogue reprend la dernière adresse. **Vue « Programme »**
+  retenus pour la visite (`sessionStorage`, clé `chiphre_automaths_adresse`) : revenu sur `/automaths/catalogue`
+  sans paramètre (retour du panier, « Retour au catalogue »), le catalogue reprend la dernière adresse. **Vue « Programme »**
   (PR 3b, phase 0 du 2026-11-18 ; `src/lib/questions/catalogue-programme.ts` : `buildProgramme`,
   `CatalogueProgrammeSections`) : bascule « Programme | Notions » (`aria-pressed`) dès que le niveau
   choisi a un programme, « Programme » par défaut ; « Tous les niveaux », ou une liste servie sans
@@ -1042,7 +1044,22 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    image hors de la fenêtre ou hors des nœuds (quadrillage), axe hors de la fenêtre (papier uni). Sur
    papier uni (lot 2b), seuls les segments sont jugés : droites de la règle et de l'équerre, cercles du
    compas (et reports, si l'auteur a mis le Report dans la palette) sont des traits de construction,
-   ignorés. Vérification `point A' = <expression>`
+   ignorés. **Outil n° 1** (chantier `outil-figure-controles`, 2026-11-30) : sans liste de points, les
+   droites, demi-droites et cercles VISIBLES de la figure (sauf l'axe ; `figureShapes` lit les cercles)
+   se transforment aussi : droite image à l'outil Droite (deux de ses points), demi-droite à l'outil
+   Demi-droite (origine = image de l'origine, même sens), cercle au compas (centre image, même rayon).
+   Une droite ou un cercle de l'élève qui n'est pas une image reste un trait de construction ; quand
+   l'image manque, il donne le message : segment posé sur la droite image (« Une droite ne s'arrête
+   pas… »), droite parallèle à celle de départ (« Ta figure a glissé… »), cercle au bon centre d'un autre
+   rayon (« …a le même rayon. »), cercle de même rayon ailleurs (« …son centre doit être le symétrique de
+   O. ») ; une demi-droite qui n'est pas une image est fausse (« …pas du bon côté. » si elle part du bon
+   point). Erreurs de l'auteur en plus : outil de l'image absent de `outils:`, droite image hors de la
+   fenêtre, origine ou centre image hors de la fenêtre ou des nœuds, et, sur quadrillage, droite image qui ne
+   passe pas par deux nœuds, demi-droite image par aucun nœud après son origine, cercle image par aucun nœud
+   (la Règle et le Compas de l'écran y vont). Une image invariante (droite perpendiculaire à l'axe, cercle
+   centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
+   des segments, droite tracée : trait de trop. Correction : droites et demi-droites
+   dans `solutionLines`, cercles dans `solutionCircles`. Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
    construction ignorés). L'expression (langage des figures : `symetrie`, `milieu`…) est calculée par le

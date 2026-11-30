@@ -669,7 +669,7 @@ test.describe('#2976 — mesures de performance « web-vitals »', () => {
 				sent.push(`${request.method()} ${request.url()}`);
 		});
 		await gotoSettled(page, '/');
-		await gotoSettled(page, '/automaths');
+		await gotoSettled(page, '/automaths/catalogue');
 		// Changement d'onglet simulé : la page passe en arrière-plan
 		await page.evaluate(() => {
 			Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });

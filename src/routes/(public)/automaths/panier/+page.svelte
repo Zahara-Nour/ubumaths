@@ -176,7 +176,7 @@
 	 * Go back to question selection
 	 */
 	function handleBackToSelection() {
-		goto('/automaths').then(() => {});
+		goto('/automaths/catalogue').then(() => {});
 	}
 
 	/**
@@ -286,7 +286,7 @@
 	<!-- Header -->
 	<div class="mb-8 flex items-center justify-between">
 		<div>
-			<BackLink href="/automaths" label="Retour aux automatismes" />
+			<BackLink href="/automaths/catalogue" label="Retour au catalogue" />
 			<div>
 				<h1 class="flex items-center gap-3 text-3xl font-bold tracking-tight">
 					<ShoppingCart class="h-8 w-8" />
