@@ -1,20 +1,22 @@
 ---
 title: Lot d'outils schema-barres (outils 33, puis 32)
 date: 2026-11-30
-status: outil 33 codé (phase 0 validée le 2026-11-30), PR à ouvrir
+status: outil 33 livré (#3467) ; outil 32 à faire
 ---
 
 # Lot `schema-barres` — outils 33, puis 32
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la PR du 33._
+_Mis à jour le 2026-11-30, après #3467._
 
-- **État** : outil 33 codé (§ 1.1), revue en cours, PR à ouvrir.
-- **Prochaine action** : PR du 33 → `pnpm pr:merger` ; puis phase 0 du 32 (étiquettes à écrire dans les barres).
+- **État** : outil 33 livré (#3467, mergé ; ligne passée au § 4 d'`outils-manquants.md`). Reste l'outil 32.
+- **Prochaine action** : phase 0 du 32 (l'élève écrit les étiquettes dans les barres : 6-142, CM1-063, CM2-066),
+  `pnpm prevenir question`, attendre David. Worktree à recréer (`pr:merger` l'a retiré).
 - **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres`.
+- **Pièges en cours** : `docs/systeme/ubumark.md` est touché par les autres lots d'outils (ligne des dates) :
+  `merge origin/main` avant la PR.
+- **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres` (à recréer).
 
 ## 1. Outil 33 : accolade sur une partie de barre — phase 0
 
