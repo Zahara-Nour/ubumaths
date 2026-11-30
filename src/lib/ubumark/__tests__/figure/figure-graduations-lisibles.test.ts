@@ -8,7 +8,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { parseFigureContent } from '../../parser/figure-parser';
-import { buildFigureScene } from '../../utils/figure-scene';
+import { buildFigureScene, withScreenScale } from '../../utils/figure-scene';
 import { figureLabelScale, figureToSvg } from '../../utils/figure-svg';
 import { FIGURE_AXES_MARGIN_PX } from '../../types/figure';
 
@@ -62,6 +62,14 @@ describe('buildFigureScene — espacement des nombres', () => {
 			null,
 			'12'
 		]);
+	});
+});
+
+describe('withScreenScale — repère refait sans réinterpréter la figure', () => {
+	it('même repère que la scène construite à cette échelle', () => {
+		const node = parseFigureContent(SOURCE);
+		const rescaled = withScreenScale(sceneOf(), node.header, 2.5);
+		expect(rescaled.frame).toEqual(sceneOf(2.5).frame);
 	});
 });
 

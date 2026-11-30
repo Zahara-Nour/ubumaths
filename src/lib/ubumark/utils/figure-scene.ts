@@ -908,13 +908,9 @@ export function buildFigureScene(
 }
 
 /**
- * La scène, les noms des points posés de ces côtés (par nom affiché) : figure à coder, chantier
- * `etiquettes-codes`. Un côté choisi par l'auteur (`etiquette=`) garde sa place. La figure de la
- * scène est modifiée : à n'appeler que sur une scène que l'on vient de construire
- */
-/**
  * Repère recalculé pour un agrandissement à l'écran (`FigureSceneOptions.labelScale`),
- * sans réinterpréter la figure : la vue le refait quand sa largeur change.
+ * sans réinterpréter la figure : la vue le refait quand sa largeur change. Il suit
+ * aussi les côtés des noms posés par `withLabelPositions` (graduation cachée par un nom).
  */
 export function withScreenScale(
 	scene: FigureScene,
@@ -933,6 +929,11 @@ export function withScreenScale(
 	return { ...scene, frame };
 }
 
+/**
+ * La scène, les noms des points posés de ces côtés (par nom affiché) : figure à coder, chantier
+ * `etiquettes-codes`. Un côté choisi par l'auteur (`etiquette=`) garde sa place. La figure de la
+ * scène est modifiée : à n'appeler que sur une scène que l'on vient de construire
+ */
 export function withLabelPositions(
 	scene: FigureScene,
 	byName: ReadonlyMap<string, LabelPosition>

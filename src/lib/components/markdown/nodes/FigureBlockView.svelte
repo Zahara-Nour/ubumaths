@@ -107,9 +107,7 @@
 	);
 	/** Repère refait à cet agrandissement (nombres espacés), sans réinterpréter la figure */
 	let scene = $derived(
-		result.scene && labelScale !== 1
-			? withScreenScale(result.scene, node.header, labelScale)
-			: result.scene
+		result.scene ? withScreenScale(result.scene, node.header, labelScale) : null
 	);
 	let svgDrawing = $derived(scene ? figureToSvg(scene, node.header.size, labelScale) : null);
 	/** Outil n° 86 : sans les noms des points (les textes et les mesures restent) */
@@ -234,7 +232,7 @@
 				role={interactive ? 'group' : 'img'}
 				aria-label={scene.ariaLabel}
 				viewBox="0 0 {drawing.width + 2 * m} {drawing.height + 2 * m}"
-				style:max-width="{drawing.width + 2 * m}px"
+				style:max-width="{drawing.width + 2 * FIGURE_AXES_MARGIN_PX}px"
 				style:--figure-zoom={labelScale}
 				class="figure-svg"
 			>
