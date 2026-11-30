@@ -521,6 +521,19 @@ function inspectLock(): {
 	};
 }
 
+/** Envoie la notification ; `true` si `pnpm prevenir` dit l'avoir envoyée. */
+async function notify(phrase: string): Promise<boolean> {
+	const sent = await run(
+		'pnpm',
+		['--silent', 'prevenir', 'geste', phrase, '--session', 'tache-de-nuit'],
+		ROOT,
+		{ minutes: 2 }
+	);
+	const line = lastLines(sent.output, 1);
+	console.log(line);
+	return deliveredNotice(sent.status, line);
+}
+
 /** Les jours qui ont un bilan. */
 function nightDates(): string[] {
 	if (!existsSync(STATE)) return [];
@@ -604,6 +617,10 @@ async function launch(trial: boolean): Promise<void> {
 		process.exit(1);
 	}
 	try {
+		// La nuit morte, dite dès le départ : si celle-ci meurt aussi, David le sait déjà
+		// (avant, seule la fin de la nuit suivante le disait : deux morts de suite, aucun message).
+		const diedNotified =
+			!trial && lock.died !== null && (await notify(notificationPhrase([], lock.died)));
 		const night = await play(date, trial);
 		const previous = pastNights(date);
 		// La nuit morte d'avant, ou celle dont la notification n'était pas partie.
@@ -619,20 +636,13 @@ async function launch(trial: boolean): Promise<void> {
 		const reds = redsToNotify(previous, night);
 		const outages = notifiedOutages(previous, night);
 		if (outages.length > 0) night.outages = outages;
-		if (reds.length > 0 || died !== null) {
+		// Déjà dite au départ : la fin ne la redit pas.
+		const diedToNotify = diedNotified ? null : died;
+		if (reds.length > 0 || diedToNotify !== null) {
 			// Le message dit combien, rien du contenu : David lit le bilan par `pnpm nuit`.
-			const phrase = notificationPhrase(reds, died);
-			const sent = await run(
-				'pnpm',
-				['--silent', 'prevenir', 'geste', phrase, '--session', 'tache-de-nuit'],
-				ROOT,
-				{ minutes: 2 }
-			);
-			const line = lastLines(sent.output, 1);
-			console.log(line);
-			if (!deliveredNotice(sent.status, line)) {
+			if (!(await notify(notificationPhrase(reds, diedToNotify)))) {
 				if (reds.length > 0) night.pending = reds;
-				if (died !== null) night.diedPending = died;
+				if (diedToNotify !== null) night.diedPending = diedToNotify;
 			}
 		}
 		writeFileSync(join(STATE, `${date}.json`), `${JSON.stringify(night, null, '\t')}\n`);
