@@ -4,7 +4,7 @@
  * l'Atelier sur la grille affichée puis sur 5 grilles d'essai.
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
 import {
 	expectedTableurAnswer,
@@ -133,11 +133,9 @@ describe('messages', () => {
 		expect(juge('A2*2').message).toBe(TABLEUR_SANS_EGAL);
 	});
 
-	it('illisible ou fonction inconnue : le message du tableur de l’Atelier', () => {
+	it('illisible ou fonction inconnue : le message du calculateur du bloc', () => {
 		expect(juge('=A2**2').message).toBe('Je n’ai pas su lire cette formule.');
-		expect(juge('=MOYEN(B2:B8)', NOTES, 'B9').message).toMatch(
-			/^MOYEN n’est pas une fonction de la grille/
-		);
+		expect(juge('=MOYEN(B2:B8)', NOTES, 'B9').message).toBe('Je ne connais pas la fonction MOYEN.');
 	});
 
 	it('sa propre cellule', () => {
@@ -243,15 +241,25 @@ describe('relecture : saisies démesurées, seuils, mot seul, graine', () => {
 		expect(tableurAnswerVerdict('=SOMME(A1:A99)', CENT).juste).toBe(true);
 	});
 
-	it('le moteur qui lève (profondeur de mathAST) : une erreur de cellule, pas une exception', () => {
+	it('formule trop longue ou trop imbriquée : une erreur de cellule, pas une exception', () => {
 		const somme = `=${Array.from({ length: 99 }, (_, i) => `A${i + 1}`).join('+')}`;
 		const textes = new Map(Array.from({ length: 99 }, (_, i) => [`A${i + 1}`, '3']));
 		textes.set('B1', somme);
-		expect(calculerFeuille(textes).get('B1')).toEqual({
+		textes.set('B2', `=${'('.repeat(60)}A1${')'.repeat(60)}`);
+		textes.set('B3', `=${'-'.repeat(120)}A1`);
+		const valeurs = calculerFeuille(textes);
+		expect(valeurs.get('B1')).toEqual({
 			kind: 'error',
 			label: 'erreur',
-			message: TABLEUR_ILLISIBLE
+			message: 'La formule est trop longue : 200 caractères au plus.'
 		});
+		for (const adresse of ['B2', 'B3']) {
+			expect(valeurs.get(adresse)).toEqual({
+				kind: 'error',
+				label: 'erreur',
+				message: TABLEUR_ILLISIBLE
+			});
+		}
 	});
 
 	it('= suivi de 2000 parenthèses, formule de 10 001 caractères : trop longues', () => {
@@ -292,17 +300,12 @@ describe('relecture : saisies démesurées, seuils, mot seul, graine', () => {
 		);
 	});
 
-	it('ALEA.ENTRE.BORNES : même valeur d’un chargement du juge à l’autre (graine fixe)', async () => {
-		const tirage = async () => {
-			vi.resetModules();
-			const moteur = await import('#lib/ubumark/utils/tableur-moteur.ts');
-			const valeur = moteur
-				.calculerFeuille(new Map([['A1', '=ALEA.ENTRE.BORNES(1;1000000)']]))
-				.get('A1');
-			return valeur?.kind === 'number' ? valeur.value : null;
-		};
-		const premier = await tirage();
-		expect(premier).not.toBeNull();
-		for (let k = 0; k < 4; k++) expect(await tirage()).toBe(premier);
+	it('ALEA.ENTRE.BORNES n’est pas lue : pas de hasard dans le juge', () => {
+		const valeur = calculerFeuille(new Map([['A1', '=ALEA.ENTRE.BORNES(1;1000000)']])).get('A1');
+		expect(valeur).toEqual({
+			kind: 'error',
+			label: 'erreur',
+			message: 'Je ne connais pas la fonction ALEA.ENTRE.BORNES.'
+		});
 	});
 });

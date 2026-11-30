@@ -13,8 +13,8 @@
  * attendu B2: =A2*2
  * ```
  *
- * La formule de l'élève et celle de l'auteur sont calculées par le tableur de l'Atelier
- * (`atelier/formula.ts`) sur la grille affichée puis sur d'autres grilles où les nombres
+ * La formule de l'élève et celle de l'auteur sont calculées par le calculateur du bloc
+ * (`utils/tableur-calcul.ts`) sur la grille affichée puis sur d'autres grilles où les nombres
  * changent : mêmes valeurs partout → juste.
  *
  * @module ubumark/types/tableur

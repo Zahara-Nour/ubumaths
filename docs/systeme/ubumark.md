@@ -1561,20 +1561,34 @@ grille (message du tableur) ou qui **donne toujours la même valeur quand les no
 `attendu B2: ?` ; la grille reste ; `findUnmaskedAnswers` signale une feuille non masquée ; `?` écrit
 dans un modèle : refusé (`MASKED_IN_TEMPLATE`).
 
-Calcul (`utils/tableur-moteur.ts`) : **le tableur de l'Atelier**, pas un second moteur —
-`computeGrid` (`atelier/formula.ts`) appelé avec un Atelier vide construit une fois à la demande
-(aucun objet ni liste ; `AtelierDuJuge`, graine des tirages `ALEA` fixe : mêmes valeurs sur le
-serveur et dans le navigateur) ; une exception du moteur (garde de profondeur de mathAST) devient
-une erreur de cellule « Je n'ai pas su lire cette formule. », jamais une exception. Formule tapée (`formuleTableur`) :
-`×` → `*`, `÷` → `/`, `−` → `-`, puis `normalizeFormula` (minuscules → capitales) ; espaces et
-virgule décimale lus par le tableur. Grilles d'essai (`grillesEssais`) : d'abord les grilles **au
+Calcul : **un calculateur propre au bloc** (`utils/tableur-calcul.ts`, `calculerCellules`), sans
+rien de `src/lib/atelier/` — le tableur de l'Atelier ajoutait 120 Ko (gzip) au code de correction
+chargé par toutes les pages de questions (décision C de David, 2026-11-30 ; garde
+`__tests__/tableur/tableur-sans-atelier.test.ts`, graphe d'esbuild de `answer-validator.ts`). Il
+lit, après `=` : nombres (virgule ou point), cellules `A2`, `$A$2`, `A$2`, plages `B2:B8` et
+colonnes `A:A` (dans une fonction seulement), textes entre guillemets, `+ - * / ^`, parenthèses ;
+`^` à droite (`2^3^2` = 512) et moins unaire moins fort que `^` (`-A2^2` = −49), comme en
+mathématiques ; fonctions SOMME, MOYENNE, MEDIANE (`MÉDIANE` aussi), MIN, MAX (mots et cellules
+vides des plages ignorés ; SOMME sans nombre vaut 0, les autres le disent), SI à trois parties
+(comparaisons `= <> < <= > >=` entre nombres ou entre mots, sans casse ; résultats nombres ou
+textes ; imbriquées), ARRONDI(x;n) (moitié loin de zéro) ; arguments séparés par `;`. Valeurs
+**exactes** : fractions d'entiers (`BigInt`), `=A2/3` ≠ `=A2*0,33` ; seule une puissance
+d'exposant non entier (ou au-delà de 64) est approchée. Montré : entier, décimal fini à la
+française (`2,5`), sinon fraction (`7/3`) ou `≈ 1,4142` au-delà de 12 caractères. Refus (phrases du
+bloc) : « Je n'ai pas su lire cette formule. », « Je ne connais pas la fonction X. » (RACINE,
+ALEA.ENTRE.BORNES… : pas de hasard dans le juge), plage ou comparaison hors de leur place, mot dans
+un calcul (« A1 contient un mot (Nombre) : … »), « Division par zéro. », cellule vide citée (« C2
+est vide. »), cycle (« Cycle : B2 dépend d'elle-même. »), cellule citée en erreur. Borné :
+200 caractères, 40 niveaux d'imbrication ; ne lève jamais (garde `try` de plus dans
+`calculerFeuille`). Formule tapée (`normaliserFormule`, `formuleTableur`) : `×` → `*`, `÷` → `/`,
+`−` → `-`, `≤ ≥ ≠`, guillemets courbes, capitales hors des guillemets. Grilles d'essai (`grillesEssais`) : d'abord les grilles **au
 seuil** (6 au plus) — chaque cellule nombre prend tour à tour les constantes des formules de
 l'auteur et leurs voisins (c − 1, c, c + 1, et c ± un dernier chiffre pour un décimal), dans son
 genre et son signe (`constantesDe`, `valeursAuSeuil` : `>=10` contre `>10` se départagent à 10) ;
 puis `TABLEUR_ESSAIS` = 5 grilles tirées, où chaque cellule nombre reçoit un autre nombre de même genre (entier ; décimal au même nombre de
 chiffres après la virgule, sans zéro final ; même signe), mots inchangés ; graine = empreinte de la
-grille (FNV-1a) : mêmes essais partout. Valeurs comparées (`memeValeur`) : exactes (arbre égal, ou
-même flottant), approchées à 10⁻⁹ près, mots égaux.
+grille (FNV-1a) : mêmes essais partout. Valeurs comparées (`memeValeur`) : fractions égales, approchées à
+10⁻⁹ près, mots égaux.
 
 Réponse : la formule tapée, telle quelle. Attendu (`expectedTableurAnswer`) : JSON de la cellule
 jugée, des cellules écrites et des formules de l'auteur de toutes les cellules `?` (le juge n'a pas
@@ -1586,7 +1600,7 @@ fausse) ; mêmes valeurs partout → juste (`=2*A2`, `=A2+A2`, `=$A$2*2`, `=SOMM
 (`TABLEUR_FORMULE_MAX`, aussi `maxlength` du champ) « Ta formule est trop longue : 200 caractères
 au plus. » ; `="admis"` (un texte seul) jugé comme une constante ; sans `=` « Une
 formule commence par =. » ; illisible, fonction inconnue, cellule qui contient un mot : le message
-du tableur ; cycle « Ta formule utilise sa propre cellule. » ; cellule vide citée « La cellule C2
+du calculateur ; cycle « Ta formule utilise sa propre cellule. » ; cellule vide citée « La cellule C2
 est vide. » ; faux ici « Ta formule donne 21 au lieu de 14. » ; faux sur un essai « Si A2 vaut 3,
 ta formule donne 5 au lieu de 6. » (les cellules nombres dont dépend la formule de l'auteur,
 `cellulesUtiles`, nommées jusqu'à 3, sinon « si les nombres changent ») ; formule sans cellule juste

@@ -8,7 +8,7 @@
  * juge n'a pas besoin du bloc, que l'énoncé masqué d'une évaluation ne dit plus en entier.
  *
  * Juge (`jugerFormuleTableur`) : la formule de l'élève et celle de l'auteur sont calculées
- * par le tableur de l'Atelier sur la grille affichée, puis sur `TABLEUR_ESSAIS` grilles où
+ * par le calculateur du bloc (`tableur-calcul.ts`) sur la grille affichée, puis sur `TABLEUR_ESSAIS` grilles où
  * toutes les cellules nombres changent ; mêmes valeurs partout → juste. Les autres cellules
  * `?` qu'elle cite prennent les valeurs justes (la formule de l'auteur) : une erreur ailleurs
  * ne rend pas cette case fausse.
@@ -16,7 +16,6 @@
  * @module ubumark/utils/tableur-answer
  */
 
-import type { CellValue } from '#lib/atelier/formula';
 import type { TableurSpec } from '../types/tableur';
 import {
 	calculerFeuille,
@@ -27,7 +26,8 @@ import {
 	formuleTableur,
 	grillesEssais,
 	memeValeur,
-	nombreDe
+	nombreDe,
+	type CellValue
 } from './tableur-moteur';
 
 // ============================================================================

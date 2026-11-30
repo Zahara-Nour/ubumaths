@@ -110,3 +110,7 @@ proposées.
   série d'automatismes, fiche du catalogue, parcours `e2e/verifs/bloc-tableur.spec.ts` (android,
   ordi-chrome : 4 verts) ; docs `ubumark.md`, `questions.md`, `fiches-et-pdf.md`,
   `utilitaires-et-demos.md`. Pas encore poussé ni relu.
+- 2026-11-30 : décision C appliquée (agent) — calculateur propre au bloc `tableur-calcul.ts`
+  (fractions exactes en `BigInt`, `^` à droite, `-A2^2` = −(A2²), SOMME MOYENNE MEDIANE MIN MAX SI
+  ARRONDI), plus rien de `src/lib/atelier/` ; garde `tableur-sans-atelier.test.ts` ; mesure du code
+  de correction : 435 Ko gzip avec le tableur, 429 Ko sans (549 Ko avec l'Atelier).

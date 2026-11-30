@@ -1,7 +1,7 @@
 /**
  * Catalogue — bloc ```tableur (formule de tableur jugée en la recalculant, outil n° 105)
  *
- * Réglages : `src/lib/ubumark/parser/tableur-parser.ts` ; calcul (tableur de l'Atelier) et
+ * Réglages : `src/lib/ubumark/parser/tableur-parser.ts` ; calcul (calculateur du bloc, `tableur-calcul.ts`) et
  * grilles d'essai : `src/lib/ubumark/utils/tableur-moteur.ts` ; juge :
  * `src/lib/ubumark/utils/tableur-answer.ts`.
  *
@@ -18,7 +18,7 @@ export const tableurEntry: BlockCatalogEntry = {
 	summary:
 		'Une feuille de tableur (colonnes A, B…, lignes 1, 2…) ; dans chaque cellule marquée ?, l’élève tape la formule qui la calcule.',
 	intro:
-		'Vous dessinez la feuille : une ligne d’en-tête avec les lettres des colonnes, puis une ligne par ligne de la feuille, son numéro devant, les cellules séparées par |. Une cellule est un nombre, un mot, vide, ou ? : c’est là que l’élève tape sa formule (une case de réponse par cellule ?). Pour chaque cellule ?, une ligne attendu donne une formule juste. L’élève tape dans un champ texte, avec une rangée de touches = + − × ÷ ( ) : pour le téléphone. Sa formule est juste si elle donne les mêmes valeurs que la vôtre sur la feuille affichée et sur cinq autres feuilles où tous les nombres changent : =A2+A2 est juste pour =A2*2, mais =14 ne l’est pas, même si 14 est la bonne valeur ici. Minuscules, espaces, ×, ÷ et virgule décimale sont acceptés ; les fonctions sont celles du tableur de l’Atelier (SOMME, MOYENNE, MIN, MAX…). Avec plusieurs cellules ?, chacune est jugée seule. Le corrigé montre la formule de l’élève, une formule juste et le tableau des essais. Sur la fiche PDF : la feuille, les cellules ? vides et encadrées.',
+		'Vous dessinez la feuille : une ligne d’en-tête avec les lettres des colonnes, puis une ligne par ligne de la feuille, son numéro devant, les cellules séparées par |. Une cellule est un nombre, un mot, vide, ou ? : c’est là que l’élève tape sa formule (une case de réponse par cellule ?). Pour chaque cellule ?, une ligne attendu donne une formule juste. L’élève tape dans un champ texte, avec une rangée de touches = + − × ÷ ( ) : pour le téléphone. Sa formule est juste si elle donne les mêmes valeurs que la vôtre sur la feuille affichée et sur cinq autres feuilles où tous les nombres changent : =A2+A2 est juste pour =A2*2, mais =14 ne l’est pas, même si 14 est la bonne valeur ici. Minuscules, espaces, ×, ÷ et virgule décimale sont acceptés ; les fonctions lues sont SOMME, MOYENNE, MEDIANE, MIN, MAX, SI et ARRONDI, arguments séparés par ;. Avec plusieurs cellules ?, chacune est jugée seule. Le corrigé montre la formule de l’élève, une formule juste et le tableau des essais. Sur la fiche PDF : la feuille, les cellules ? vides et encadrées.',
 	settingGroups: [
 		{
 			settings: [

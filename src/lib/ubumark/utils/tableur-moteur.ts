@@ -1,12 +1,10 @@
 /**
- * Bloc ```tableur — le calcul des feuilles
- * ========================================
+ * Bloc ```tableur — le calcul des feuilles et les grilles d'essai
+ * ===============================================================
  *
- * Le bloc ne recalcule pas lui-même : il appelle le tableur de l'Atelier
- * (`atelier/formula.ts`, `computeGrid`), le même moteur que la grille de l'Atelier (fonctions
- * SOMME, MOYENNE…, valeurs exactes, mêmes messages). `computeGrid` lit les objets de l'Atelier
- * qu'une formule peut citer : ici, un Atelier VIDE, construit une fois à la demande (aucun
- * objet, aucune liste) ; il ne sert qu'à cela.
+ * Les formules sont calculées par le calculateur propre au bloc (`tableur-calcul.ts`), pas par
+ * le tableur de l'Atelier : celui-ci pesait 120 Ko (gzip) dans le code de correction chargé
+ * par toutes les pages de questions (décision C de David, 2026-11-30).
  *
  * Les grilles d'essai : toutes les cellules nombres changent de valeur (même genre de nombre :
  * entier, décimal au même nombre de chiffres après la virgule, même signe), tirées d'une
@@ -15,11 +13,17 @@
  * @module ubumark/utils/tableur-moteur
  */
 
-import { Atelier } from '#lib/atelier/atelier.svelte';
-import { computeGrid, normalizeFormula, type CellValue } from '#lib/atelier/formula';
-import { toCustom } from '#lib/mathAST/custom-generator.ts';
-import { readListValue } from '#lib/statistics/read-value.ts';
+import {
+	CALCUL_ILLISIBLE,
+	calculerCellules,
+	memesRationnels,
+	nombreEcrit,
+	normaliserFormule,
+	type CellValue
+} from './tableur-calcul';
 import { createRandomSource, randomInt, type RandomSource } from '#lib/utils/random.ts';
+
+export type { CellValue } from './tableur-calcul';
 
 // ============================================================================
 // CONSTANTES
@@ -40,12 +44,6 @@ const COLONNE_ENTIERE = /(?<![A-Za-z\d$])\$?([A-Z])\s*:\s*\$?([A-Z])(?![A-Za-z\d
 /** Écart relatif admis entre deux valeurs approchées */
 const PRECISION_APPROCHEE = 1e-9;
 
-/** Deux valeurs exactes écrites autrement : seulement la même valeur au flottant près */
-const PRECISION_EXACTE = 1e-15;
-
-/** Graine fixe des tirages du tableur dans le juge (`AtelierDuJuge`) */
-const GRAINE_DU_JUGE = 1;
-
 /** Au plus autant de grilles « au seuil » (constantes de la formule de l'auteur et voisins) */
 const ESSAIS_AU_SEUIL_MAX = 6;
 
@@ -53,30 +51,7 @@ const ESSAIS_AU_SEUIL_MAX = 6;
 const CONSTANTE = /(?<![A-Za-z$\d.,])\d+(?:[.,]\d+)?(?!\d)/g;
 
 /** Ce que vaut une formule que le tableur n'a pas su lire (exception du moteur) */
-export const TABLEUR_ILLISIBLE = 'Je n’ai pas su lire cette formule.';
-
-// ============================================================================
-// L'ATELIER VIDE
-// ============================================================================
-
-/**
- * L'Atelier du juge : sa graine des tirages (`ALEA`, `ALEA.ENTRE.BORNES`) est FIXE — celle de
- * l'Atelier est tirée au hasard à sa construction, et le serveur et le navigateur jugeraient
- * autrement la même formule.
- */
-class AtelierDuJuge extends Atelier {
-	override get gridSeed(): number {
-		return GRAINE_DU_JUGE;
-	}
-}
-
-let atelierVide: Atelier | null = null;
-
-/** L'Atelier sans objet que demande `computeGrid`, construit une seule fois */
-function atelier(): Atelier {
-	atelierVide ??= new AtelierDuJuge();
-	return atelierVide;
-}
+export const TABLEUR_ILLISIBLE = CALCUL_ILLISIBLE;
 
 // ============================================================================
 // FORMULES
@@ -88,18 +63,11 @@ export function estFormule(texte: string): boolean {
 }
 
 /**
- * Une formule tapée, prête pour le tableur : `×` → `*`, `÷` → `/`, `−` → `-`, puis
- * `normalizeFormula` (cellules et fonctions en capitales : `=a2*2` → `=A2*2`). La virgule
- * décimale et les espaces sont lus par le tableur.
+ * Une formule tapée, prête pour le calculateur : `×` → `*`, `÷` → `/`, `−` → `-`, en capitales
+ * hors des guillemets (`=a2×2` → `=A2*2`). La virgule décimale et les espaces sont lus.
  */
 export function formuleTableur(texte: string): string {
-	const plain = texte
-		.trim()
-		.replaceAll('×', '*')
-		.replaceAll('÷', '/')
-		.replaceAll('−', '-')
-		.replaceAll('–', '-');
-	return normalizeFormula(plain);
+	return normaliserFormule(texte);
 }
 
 /** Les morceaux d'une formule hors des textes entre guillemets */
@@ -157,10 +125,10 @@ export function calculerFeuille(
 	textes: ReadonlyMap<string, string>
 ): ReadonlyMap<string, CellValue> {
 	try {
-		return computeGrid(textes, atelier()).values;
+		return calculerCellules(textes);
 	} catch {
-		// Le moteur lève sur une formule trop profonde ou trop longue (garde de mathAST) : chaque
-		// formule de la feuille vaut alors une erreur, jamais une exception pour l'appelant
+		// Garde : le calculateur ne lève pas, mais une exception inattendue ne sort jamais du
+		// juge — chaque formule de la feuille vaut alors une erreur
 		const erreurs = new Map<string, CellValue>();
 		for (const [adresse, texte] of textes) {
 			if (estFormule(texte)) {
@@ -173,7 +141,8 @@ export function calculerFeuille(
 
 /** La valeur d'une cellule qui n'est pas une formule : un nombre, ou null */
 export function nombreDe(texte: string): number | null {
-	return readListValue(texte.trim());
+	const r = nombreEcrit(texte);
+	return r === null ? null : Number(r.n) / Number(r.d);
 }
 
 /** Deux résultats de formule égaux : même nombre exact (ou presque, approchés), même mot */
@@ -183,9 +152,7 @@ export function memeValeur(a: CellValue | undefined, b: CellValue | undefined): 
 	if (a.kind !== 'number' || b.kind !== 'number') return false;
 	const ecart = Math.abs(a.value - b.value);
 	const echelle = Math.max(1, Math.abs(a.value), Math.abs(b.value));
-	if (a.exact && b.exact) {
-		return toCustom(a.node) === toCustom(b.node) || ecart <= PRECISION_EXACTE * echelle;
-	}
+	if (a.exact && b.exact) return memesRationnels(a.exact, b.exact);
 	return ecart <= PRECISION_APPROCHEE * echelle;
 }
 
