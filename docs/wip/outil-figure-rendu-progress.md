@@ -96,3 +96,30 @@ se chevauchent (même comportement qu'aujourd'hui à 13 px).
   test `withScreenScale` = scène construite à la même échelle. Écarté : « `nameGap` non agrandi » (l'écart nom–point
   ne l'est pas non plus dans `figureToSvg`). Laissés : traits de graduation et flèches à leur taille.
 - `FigureBlockRepere.svelte.test.ts` : la taille des graduations se mesure à l'écran (10 px), plus en unités.
+
+## 30. Papier pointé
+
+### Constat dans le code (2026-11-30)
+
+- `grille:` (`figure-parser.ts`) donne `header.grid` (pas en x et en y). Ce même champ sert à la fois au **dessin** et
+  au **sens** : toucher aimanté au nœud le plus proche, jugement « sur les nœuds » (`questions/construction/*`, `shapes.grid`),
+  refus de la publication de ce qui se fait sur papier uni seulement (angle, mesure…), longueurs « en carreaux ».
+- Le dessin des lignes passe par trois endroits : `figure-svg.ts` (figure fixe à l'écran), `figure-typst.ts` (PDF) et
+  `FigureFrameLayer.svelte` (figure qu'on déplace, figure à compléter), tous à partir de `frame.grid.xs / ys`.
+- Rien n'existe pour un réseau triangulaire ou hexagonal : l'aimantation, le jugement « sur un nœud » et les longueurs en
+  carreaux supposent tous des nœuds en carré.
+- Points du BO : CP-060 (« construire … sur du papier quadrillé ou pointé »), CE2-073 (« compléter, sur une feuille
+  quadrillée ou pointée, une figure … symétrique »), 6-180.
+
+### Phase 0 proposée (2026-11-30) — en attente de David
+
+- **Nominal** : `grille: 1` puis `papier: pointé` → au lieu des lignes, un petit point à chaque nœud ; tout le reste est
+  celui du quadrillage (toucher aimanté au point le plus proche, jugement, messages). Pareil dans la figure fixe, la figure
+  à compléter, la figure de travail et le PDF. `papier: quadrillé` = l'actuel (défaut).
+- **Limite** : avec `axes: oui`, axes et graduations par-dessus les points ; vue trop dézoomée (> 200 points par axe) : les
+  points disparaissent comme les lignes aujourd'hui.
+- **Erreur** : `papier: pointé` sans `grille:` → refus à la publication (« papier pointé sans grille : ajouter grille: 1 ») ;
+  valeur inconnue → la liste des valeurs.
+- **Hors de cette PR** : papier pointé triangulaire et hexagonal (nouvelle aimantation, nouveau jugement des symétries).
+- **Questions** : (1) l'écriture `papier: pointé` ; (2) messages « 5 carreaux au lieu de 4 » gardés sur papier pointé ;
+  (3) triangulaire / hexagonal plus tard.
