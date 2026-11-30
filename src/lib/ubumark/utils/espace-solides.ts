@@ -22,6 +22,10 @@
  * (`vecteurs:`) : une flèche, et pour `u = AB` la lettre près du milieu sous
  * une petite flèche (chantier `solide-vecteur`, lot 1).
  *
+ * Repère sans solide (`forme: repere`, outil n° 73) : O, I, J, K à la place des
+ * sommets, trois axes gradués à la place des arêtes ; droites et plans s'arrêtent
+ * à la boîte des axes (`solideHull`), rien n'est en tirets.
+ *
  * Échelle : les dimensions sont des proportions ; le dessin est ramené à
  * `SOLIDE_SIZE` cm sur son plus grand côté. Repère : y vers le BAS (SVG), une
  * unité = 1 cm, étiquettes comprises dans la boîte.
@@ -291,6 +295,9 @@ const RIGHT_ANGLE_SIZE = 0.1;
 
 /** Demi-longueur d'un trait de graduation (`graduer:`), sur l'écran (cm) */
 const TICK_HALF = 0.09;
+
+/** Repère sans solide : ce dont un axe dépasse sa dernière graduation (en unités) */
+const REPERE_AXIS_OVERHANG = 0.6;
 
 /** Nom d'un point déclaré sur une figure à droites : second tour de places, à cette part de l'écart habituel */
 const POINT_NAME_FAR = 1.7;
@@ -573,6 +580,21 @@ export function solideTopology(form: SolideForm, dims: number[] = []): SolideTop
 				'un assemblage',
 				'de l’assemblage'
 			);
+		case 'repere':
+			// Aucune face : O, I, J, K et les axes de O vers I, J, K (outil n° 73)
+			return {
+				vertexCount: 4,
+				faces: [],
+				edges: [
+					[0, 1],
+					[0, 2],
+					[0, 3]
+				],
+				places: {},
+				curved: false,
+				indefinite: 'un repère',
+				ofThe: 'du repère'
+			};
 	}
 }
 
@@ -668,6 +690,10 @@ export function polyhedronVertices(form: SolideForm, dims: number[]): Point3[] {
 			return box(dims[0], dims[0], dims[0]);
 		case 'pave':
 			return box(dims[0], dims[1], dims[2]);
+		case 'repere':
+			// O, I, J, K : abscisses vers l'œil (la fuyante, en bas à gauche), ordonnées vers
+			// la droite, cotes vers le haut — le dessin des manuels
+			return [p(0, 0, 0), p(0, 0, -1), p(1, 0, 0), p(0, 1, 0)];
 		case 'prisme-triangle':
 			return prism([p(0, 0, 0), p(dims[0], 0, 0), p(dims[0] / 2, dims[1], 0)], dims[2]);
 		case 'prisme-triangle-rectangle':
@@ -707,6 +733,31 @@ export function polyhedronVertices(form: SolideForm, dims: number[]): Point3[] {
 		default:
 			return [];
 	}
+}
+
+/** Un repère sans solide (outil n° 73) ? */
+export const isRepere = (form: SolideForm): boolean => form === 'repere';
+
+/**
+ * Le solide convexe où s'arrêtent droites et plans, et hors duquel un point est
+ * refusé : le polyèdre lui-même ; pour un repère sans solide, la boîte de O au
+ * bout de chaque axe (abscisses de 0 à a, ordonnées de 0 à b, cotes de 0 à c)
+ */
+export function solideHull(
+	form: SolideForm,
+	dims: number[]
+): { corners: Point3[]; faces: number[][]; edges: [number, number][] } {
+	if (!isRepere(form)) {
+		const topology = solideTopology(form, dims);
+		return {
+			corners: polyhedronVertices(form, dims),
+			faces: topology.faces,
+			edges: topology.edges
+		};
+	}
+	const [a, b, c] = dims;
+	const corners = polyhedronVertices('pave', [b, a, c]).map((q) => ({ ...q, z: q.z - a }));
+	return { corners, faces: BOX_TOPOLOGY.faces, edges: edgesOf(BOX_TOPOLOGY.faces) };
 }
 
 /**
@@ -912,19 +963,27 @@ const middle = (a: EspacePoint, b: EspacePoint): EspacePoint => ({
 function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): TurnedDraft {
 	const topology = solideTopology(spec.form, spec.dims);
 	const points3 = polyhedronVertices(spec.form, spec.dims);
+	// Repère sans solide (outil n° 73) : droites et plans s'arrêtent à sa boîte, qui
+	// donne aussi le centre ; pour un polyèdre, la boîte est le polyèdre
+	const repere = isRepere(spec.form);
+	const hull = solideHull(spec.form, spec.dims);
 	// Vue de départ : la cavalière ; une figure que l'on peut tourner : la vue du moment (ADR 0045)
-	const center3 = centroid(points3);
+	const center3 = centroid(hull.corners);
 	const view = vueProjection(vue, center3);
 	const project = view.project;
 	const vertices = points3.map(project);
 	const hiddenEdge = hiddenEdges(points3, topology.faces, topology.edges, view);
-	const lines = topology.edges.map(([a, b], k) => {
-		const line = segment(vertices[a], vertices[b], spec.hidden && hiddenEdge[k]);
-		const marked = spec.marks.some(
-			(m) => m.kind === 'arete' && m.vertices.includes(a) && m.vertices.includes(b)
-		);
-		return marked ? { ...line, thick: true } : line;
-	});
+	// Repère : un axe de O au-delà de sa dernière graduation, à la place des arêtes
+	const axes3 = repere ? repereAxes(points3, spec.dims) : [];
+	const lines = repere
+		? axes3.map((axis) => segment(project(points3[0]), project(axis.end), false))
+		: topology.edges.map(([a, b], k) => {
+				const line = segment(vertices[a], vertices[b], spec.hidden && hiddenEdge[k]);
+				const marked = spec.marks.some(
+					(m) => m.kind === 'arete' && m.vertices.includes(a) && m.vertices.includes(b)
+				);
+				return marked ? { ...line, thick: true } : line;
+			});
 	const fills = spec.marks.flatMap((m) =>
 		m.kind === 'face' ? [m.vertices.map((i) => vertices[i])] : []
 	);
@@ -1031,7 +1090,7 @@ function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): Turn
 
 	// Droites données : de part et d'autre de la corde dans le solide, en tirets là
 	// où une face passe devant (lot 7a, question (c))
-	const box = bounds3(points3);
+	const box = bounds3(hull.corners);
 	const overhang =
 		DROITE_OVERHANG * Math.max(box.maxX - box.minX, box.maxY - box.minY, box.maxZ - box.minZ);
 	const ends3: Point3[] = [];
@@ -1043,8 +1102,9 @@ function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): Turn
 			y: a.y + (b.y - a.y) * t,
 			z: a.z + (b.z - a.z) * t
 		});
-		const [enter, leave] = chordInSolid(points3, topology.faces, a, b);
-		const beyond = overhang / Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+		const [enter, leave] = chordInSolid(hull.corners, hull.faces, a, b);
+		// Repère : la droite s'arrête au bord de la boîte (comportement 4 de l'outil n° 73)
+		const beyond = repere ? 0 : overhang / Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
 		const from = along(enter - beyond);
 		const to = along(leave + beyond);
 		ends3.push(from, to);
@@ -1118,7 +1178,7 @@ function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): Turn
 	});
 	const polygons3 = (spec.plans ?? []).map((plan) => {
 		const [a, b, c] = plan.through.map((i) => named3[i]);
-		return planeInSolid(points3, topology.edges, a, b, c);
+		return planeInSolid(hull.corners, hull.edges, a, b, c);
 	});
 	// Le nom d'un plan se choisit sur le dessin de départ, puis suit son point du plan
 	const restProject = vueProjection(VUE_DE_DEPART, center3).project;
@@ -1196,9 +1256,11 @@ function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): Turn
 	return {
 		pivot: project(center3),
 		reach: Math.max(
-			...[...named3, ...ends3].map((p) =>
-				Math.hypot(p.x - center3.x, p.y - center3.y, p.z - center3.z)
-			)
+			...[
+				...named3,
+				...ends3,
+				...(repere ? [...hull.corners, ...axes3.map((a) => a.end)] : [])
+			].map((p) => Math.hypot(p.x - center3.x, p.y - center3.y, p.z - center3.z))
 		),
 		...(droites !== undefined && { droites }),
 		...(givenSegments !== undefined && { segments: givenSegments }),
@@ -1207,6 +1269,14 @@ function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): Turn
 				from: project(named3[g.from]),
 				to: project(named3[g.to]),
 				parts: g.parts
+			}))
+		}),
+		// Repère : un petit trait à chaque unité, jusqu'à la dernière graduation comprise
+		...(repere && {
+			graduations: axes3.map((axis) => ({
+				from: project(points3[0]),
+				to: project(axis.beyondLast),
+				parts: axis.count + 1
 			}))
 		}),
 		...(plans !== undefined && { plans }),
@@ -1220,6 +1290,28 @@ function polyhedronDraft(spec: SolideSpec, vue: EspaceVue = VUE_DE_DEPART): Turn
 		sectionLabels,
 		points
 	};
+}
+
+/**
+ * Les trois axes d'un repère sans solide (O, I, J, K en tête de `points3`) : le
+ * nombre de graduations, le bout de l'axe (un peu après la dernière) et la
+ * graduation qui suivrait la dernière (pour poser les petits traits)
+ */
+function repereAxes(
+	points3: Point3[],
+	dims: number[]
+): { count: number; end: Point3; beyondLast: Point3 }[] {
+	const o = points3[0];
+	const at = (unit: Point3, t: number): Point3 => ({
+		x: o.x + (unit.x - o.x) * t,
+		y: o.y + (unit.y - o.y) * t,
+		z: o.z + (unit.z - o.z) * t
+	});
+	return [1, 2, 3].map((k, i) => ({
+		count: dims[i],
+		end: at(points3[k], dims[i] + REPERE_AXIS_OVERHANG),
+		beyondLast: at(points3[k], dims[i] + 1)
+	}));
 }
 
 /**
@@ -1662,6 +1754,20 @@ function freeDirection(
 	return { x: Math.cos(best.middle), y: Math.sin(best.middle) };
 }
 
+/**
+ * La direction du nom d'un point unité (I, J, K) d'un repère sans solide : en
+ * travers de l'axe de O à p (écran, y vers le bas), du côté le plus bas ou le
+ * plus à gauche ; null quand l'axe est vu par le bout
+ */
+function besideAxis(o: EspacePoint, p: EspacePoint): EspacePoint | null {
+	const length = Math.hypot(p.x - o.x, p.y - o.y);
+	if (length < 1e-9) return null;
+	const across = { x: -(p.y - o.y) / length, y: (p.x - o.x) / length };
+	const score = (d: EspacePoint) => d.y - 1.1 * d.x;
+	const other = { x: -across.x, y: -across.y };
+	return score(across) >= score(other) ? across : other;
+}
+
 /** Une flèche de `from` à `to` (écran) ; pointe de taille `size` */
 function arrowOf(
 	from: EspacePoint,
@@ -2004,7 +2110,12 @@ function layoutSolide(
 		const p = vertices[i];
 		let dx = p.x - middleOfDrawing.x;
 		let dy = p.y - middleOfDrawing.y;
-		const free = freeDirection(i, fixedVertices, draft.edges);
+		// Repère sans solide : I, J, K à côté de leur axe, du côté du bas ou de la gauche
+		// (hors de la boîte au repos) ; sinon, au bout de l'axe, le nom serait sur lui
+		const free =
+			isRepere(spec.form) && i > 0
+				? besideAxis(vertices[0], p)
+				: freeDirection(i, fixedVertices, draft.edges);
 		if (free) {
 			dx = free.x;
 			dy = free.y;
@@ -2364,7 +2475,13 @@ function layoutSolide(
  * solide ») ; les marques et les cotes, qui sont dans l'énoncé, y sont lues.
  */
 export function solideLabel(spec: SolideSpec): string {
-	const parts = ['Solide en perspective cavalière'];
+	const [a, b, c] = spec.dims.map(frenchNumber);
+	const parts = isRepere(spec.form)
+		? [
+				'Repère de l’espace (O ; I, J, K) en perspective cavalière',
+				`axes gradués jusqu’à ${a}, ${b} et ${c}`
+			]
+		: ['Solide en perspective cavalière'];
 	const turnable = spec.rotate ? ['figure que l’on peut tourner'] : [];
 	for (const mark of spec.marks) {
 		parts.push(`${mark.label} ${mark.kind === 'sommet' ? 'marqué' : 'marquée'}`);

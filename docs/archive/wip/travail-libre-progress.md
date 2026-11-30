@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3489._
+_Mis à jour le 2026-12-01, chantier clos._
 
-- **État** : PR 1 (#3471), PR 2 (#3484), PR 3 (#3489, « Vu en classe ») mergées ; migration `20261130202122` jouée en prod (`db:migrate`, 2026-11-30). Code pas en prod tant que David ne déploie pas.
-- **Prochaine action** : PR 4, listes préparées : questions tranchées (Décisions § 5) ; comportements posés à David, attendre sa validation avant tout code ; nouveau worktree `../ubumaths-wt-travail-libre-listes`.
-- **En attente de David** : validation des comportements de la PR 4.
-- **Pièges en cours** : `journal_entry_points` vide en prod : « Vu en classe » invisible tant que les séances ne sont pas cochées. `pnpm voir` : `--chrome` (WebKit cassé sur macOS 27.2.1). Couleurs CSS en entier (garde `block-css-vars`). CI : « address already in use » sur 54322 = panne du runner, relancer le job.
-- **Worktree / branche** : aucun (celui de la PR 3 retiré par `pr:merger`).
+- **État** : chantier clos. PR 1 (#3471), PR 2 (#3484), PR 3 (#3489) mergées ; migration jouée en prod. PR 4 (listes préparées) abandonnée (Décisions § 5). Doc durable déjà dans `docs/systeme/` (`questions.md`, carte des fonctionnalités, `CONTEXT.md`).
+- **Prochaine action** : aucune. Le code part en prod au prochain `pnpm deploy:prod` de David.
+- **En attente de David** : le `deploy:prod` ; cocher les points du programme des séances du cahier de texte (sans eux, « Vu en classe » reste vide en prod).
+- **Reporté, futur chantier** : progression de l'élève colorée sur la roue (Décisions § 3) ; listes de modèles choisis à la main (§ 5).
+- **Worktree / branche** : aucun.
 
 ## Demande de David (2026-11-30)
 
@@ -64,16 +64,11 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
      - modèles non chargés : « Impossible de charger les questions » + « Réessayer » ; cahier
        illisible : page sans « vu », jamais bloquant.
 
-5. **PR 4, listes préparées : questions tranchées** (David, 2026-11-30, « je te suis pour 1, 2 et 4 », (b) choisi) :
-   - une liste = **sous-notions + nombre de questions** (« 4 de Simplifier, 3 de Comparer ») ; tirage parmi
-     les modèles publiés au lancement, donc un modèle neuf y entre seul. Pas de liste de modèles précis ;
-     `series` inchangée ;
-   - plusieurs listes par notion, chacune avec un titre ; « Au hasard » reste ; notion sans liste inchangée ;
-   - écrites par le prof (et l'admin) depuis la feuille de lancement, mode « Préparer une liste » (compteurs
-     sur les pastilles, titre, enregistrer ; renommer, modifier, supprimer) ;
-   - **question d'accès : oui.** Tout le monde, visiteur compris, lit les listes de travail libre (titre,
-     notion, sous-notions, nombres) ; aucune donnée d'élève ; les autres séries restent invisibles.
-   - Comportements détaillés : à valider (posés le 2026-11-30).
+5. **PR 4, listes préparées : abandonnée** (David, 2026-12-01, « je valide ce point de vue »). Une liste
+   par sous-notions + nombres ne ferait presque rien de plus que le tirage au hasard déjà en place (elle
+   fixerait seulement des proportions). Seule une liste de modèles choisis à la main (« Ma série » proposée
+   sur une notion) aurait un intérêt : guider la révision d'un contrôle. Pas maintenant ; futur chantier
+   possible, à rouvrir quand ce besoin se présentera.
 
 ## Découpage
 
@@ -84,7 +79,7 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
   réglages.
 - **PR 3** : « Vu en classe » : migration (lecture élève de `journal_entry_points`), tests
   d'intégration, revue sécurité.
-- **PR 4** : listes préparées (série rattachée à une notion).
+- **PR 4** : listes préparées — abandonnée (Décisions § 5).
 
 ## Historique
 

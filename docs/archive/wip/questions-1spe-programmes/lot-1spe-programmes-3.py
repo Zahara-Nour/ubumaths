@@ -1,7 +1,7 @@
 """Écrit les 4 modèles du lot 3 « programmes Python à écrire : analyse » de la 1re spé
 dans scripts/questions/1spe-programmes-3/, puis VÉRIFIE chaque variation en vrai Python.
 
-Chantier « questions-1spe-programmes » (journal docs/wip/questions-1spe-programmes-progress.md),
+Chantier « questions-1spe-programmes » (journal docs/archive/wip/questions-1spe-programmes-progress.md),
 décisions D1 (tri) et D2 (forme, rangement, accès) de David (2026-11-29) : un modèle par point,
 rangé sur le nœud du point ; énoncé en mots, début de fonction fourni (`depart:`), 3 variations ;
 boucle exigée ; niveau au-dessus du modèle « lire un programme » du même point (relevé prod du
@@ -20,7 +20,7 @@ erreurs typiques (qui doivent rater), des VARIANTES JUSTES écrites autrement (q
 Pièges (lots 1 et 2) : jamais `i` ni `e` en variable du moteur ; `\\ldots`, pas `\\dots` ;
 `{{…}}` collé tel quel dans le code (entiers seulement) ; `eval:` écrit la puissance `^`.
 
-    python3 docs/wip/questions-1spe-programmes/lot-1spe-programmes-3.py scripts/questions/1spe-programmes-3
+    python3 docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-3.py scripts/questions/1spe-programmes-3
 """
 import itertools
 import json

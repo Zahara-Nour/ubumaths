@@ -1,29 +1,21 @@
 # Chantier « questions-1spe-programmes » — les programmes Python à écrire de la 1re spé, en modèles de questions
 
 > Suite de `questions-2de-programmes` (clos le 2026-11-29, journal `docs/archive/wip/questions-2de-programmes-progress.md`,
-> même démarche, mêmes pièges de la case). Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md)
+> même démarche, mêmes pièges de la case). Démarche : [couvrir-un-niveau.md](../../pratiques/couvrir-un-niveau.md)
 > (skill `couvrir-niveau`). Outil : case « programme Python » (bloc ` ```python-a-ecrire `, outil 49, #3318 ; même
-> graine pour l'élève et la solution, #3390, en prod depuis la v0.120.0) — [ubumark.md](../systeme/ubumark.md)
+> graine pour l'élève et la solution, #3390, en prod depuis la v0.120.0) — [ubumark.md](../../systeme/ubumark.md)
 > § « Programme Python exécuté ». Bornes : `docs/systeme/programmes/bornes/lycee/1spe.json` (§ Algorithmique :
 > listes seulement comme collection) ; BO : `src/lib/server/programmes/transcriptions/`.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3493._
+_Mis à jour le 2026-12-01 : chantier clos._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4, probabilités (359, 431, 344, 427), mergé (#3493, § 3 nonies) ;
-  pas encore en base de prod.
-- **Prochaine action** : après les brouillons créés par David, relever leurs `id` en prod, générer la migration de
-  rangement (worktree neuf, comme § 3 octies), puis relecture et publication. Aucun outil neuf : pas de
-  `deploy:prod` à attendre.
-- **En attente de David** : `create-questions --dir <absolu>/scripts/questions/1spe-programmes-4 --publier`
-  (écriture en prod, avec `!`).
-- **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Décimaux : `tolérance: 1e-9` ;
-  variable `i` ou `e` = nombre du moteur ; `\ldots`, pas `\dots` ; `eval:` rend un décimal en fraction ;
-  `$X - \text{mise}$` s'affiche collé : un mot hors formule. Essai Playwright hors du dépôt : `baseURL`
-  `localhost`. Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
-- **Worktree / branche** : aucun (celui du lot 4 retiré par `pr:merger`).
+- **État** : clos. Les 19 modèles du tri D1 publiés (lots 1 à 4 : 6 + 5 + 4 + 4) ; bilan versé dans
+  `docs/systeme/programmes/bornes/lycee/1spe.md` § « Couverture ». 309 et 360 restent aux exercices Python (§ 2).
+- **Prochaine action** : aucune ; chantier suivant proposé en § 4 (Tle spé, 22 points `algorithme`).
+- **En attente de David** : rien.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -84,7 +76,7 @@ Q3 personne de plus avant la publication, à la publication les élèves de 1re 
 
 ## 3 bis. Lot 1 : listes (2026-11-29)
 
-Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-1.py` → `scripts/questions/1spe-programmes-1/`
+Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-1.py` → `scripts/questions/1spe-programmes-1/`
 (6 modèles, 3 variations chacun, `rangement` posé ; gabarit et vérification du lot 1 de seconde). Nœuds relevés
 en prod (MCP) : tous sous Algorithmique › Listes ; niveau = un au-dessus des modèles « lire » du nœud.
 
@@ -126,7 +118,7 @@ simulation (6/6), publié par David ; vérifié : les 6 `published`.
 
 ## 3 quater. Lot 2 : suites (2026-11-30)
 
-Mergé (#3446). Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-2.py` → `scripts/questions/1spe-programmes-2/`
+Mergé (#3446). Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-2.py` → `scripts/questions/1spe-programmes-2/`
 (5 modèles, 3 variations chacun, `rangement` posé, gabarit du lot 1). Nœuds relevés en prod (MCP) ; niveau = un
 au-dessus du modèle « lire » du même point. `exiger: boucle` partout (consigne « boucle `for` » ou « `while` »).
 
@@ -178,7 +170,7 @@ Newton), `ubumark.md`, `questions.md`, `outils-manquants.md` § 4.
 
 ## 3 septies. Lot 3 : analyse (2026-11-30)
 
-Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-3.py` → `scripts/questions/1spe-programmes-3/`
+Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-3.py` → `scripts/questions/1spe-programmes-3/`
 (4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
 niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point.
 
@@ -217,7 +209,7 @@ Relecture : David « je valide la relecture » (2026-11-30), aucun verdict en ba
 
 ## 3 nonies. Lot 4 : probabilités (2026-11-30)
 
-Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-4.py` → `scripts/questions/1spe-programmes-4/`
+Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-4.py` → `scripts/questions/1spe-programmes-4/`
 (4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
 niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point. Monte-Carlo : lignes
 `x = random()`, `y = random()` données dans le départ, consigne « Garde telles quelles les lignes qui tirent au
@@ -241,6 +233,19 @@ Vérifications :
   scratchpad, rien dans le dépôt) : 12 solutions et 24 variantes justes → « Juste », 48 erreurs typiques →
   « Faux » : 84/84 (6,7 min). Captures regardées : « $X - \text{mise}$ » collé → « $X$ moins la mise »
   (7/7 rejoués après la retouche).
+
+## 3 decies. Lot 4 en prod : brouillons et rangement (2026-11-30)
+
+Lot 4 mergé (#3493). Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de
+rangement) : f526526e (359), 5f74d207 (431), a58eb1f2 (344), 4b209669 (427) ; relevés en prod (draft, sans nœud
+ni point). Migration générée `20261130224450_questions_1spe_programmes_4_rangement_tags` + fixture ;
+`migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (même SQL que le lot 3 aux données
+près, aucune règle d'accès, statut inchangé, gardes tout-ou-rien, `updated_at` préservé, rollback juste ; prod lue :
+4 `draft` sans nœud ni tag, points sur leur nœud). Accès : personne de plus (brouillons).
+
+Mergée (#3498). `db:migrate` lancé par David ; vérifié en prod : les 4 brouillons sur leur nœud, chacun avec son
+seul point, `updated_at` inchangé. Relecture : David « je valide » (2026-12-01), aucun verdict en base. Garde des
+niveaux verte ; `publier-lot.ts --publier` lancé par David ; vérifié : les 4 `published`.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
