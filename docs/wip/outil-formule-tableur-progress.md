@@ -1,18 +1,20 @@
 ---
 title: Outil n° 105 — formule de tableur jugée en la recalculant
 date: 2026-11-30
-status: phase 0 proposée, en attente de David
+status: phase 0 validée le 2026-11-30, code en cours
 ---
 
 # Lot `formule-tableur` (outil n° 105)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 proposée._
+_Mis à jour le 2026-11-30, phase 0 validée._
 
-- **État** : phase 0 écrite ci-dessous, rien codé · **Prochaine action** : lire la réponse de David aux
-  questions Q1 à Q4, puis tests rouges · **En attente de David** : Q1 à Q4 · **Pièges en cours** :
-  `computeGrid` (`src/lib/atelier/formula.ts`) demande un `Atelier` ; à rendre utilisable sans écran ·
+- **État** : phase 0 validée (« je te suis », Q1 à Q4), code confié à un agent `pedagogy-expert` sur le modèle
+  de #3302 (yohaku) · **Prochaine action** : relire son travail, `check:incremental`, `pnpm voir`, revue, PR ·
+  **En attente de David** : rien · **Pièges en cours** :
+  `computeGrid` (`src/lib/atelier/formula.ts`) demande un `Atelier` ; à rendre utilisable sans écran ;
+  `robot-executer` (bloc neuf aussi) touche les mêmes fichiers d'enregistrement : `merge origin/main` avant la PR ·
   **Worktree / branche** : `../ubumaths-wt-outil-formule-tableur`, `feat/outil-formule-tableur`
 
 ## Ce qui existe
@@ -77,6 +79,9 @@ pour le téléphone.
 
 ### Questions à David
 
+Réponse de David le 2026-11-30 aux quatre questions : « je te suis ». Q1 à Q4 validées telles que
+proposées.
+
 - **Q1. Syntaxe** : bloc ` ```tableur ` ci-dessus (grille en `|`, `?` = case, `attendu B2: =…`), d'accord ?
 - **Q2. Plusieurs cellules `?`** (chaîne d'opérations de 6I1B-4 : B1 depuis A1, C1 depuis B1…) : une
   case par cellule, chacune jugée seule, les cellules qu'elle cite prenant les **valeurs justes** (une
@@ -88,4 +93,4 @@ pour le téléphone.
 ## Historique
 
 - 2026-11-30 : lot réservé (`pnpm outils lancer`), worktree prêt ; code relu (tableur de l'Atelier,
-  modèle 5c092e43, juge de ` ```calcul `) ; phase 0 proposée.
+  modèle 5c092e43, juge de ` ```calcul `) ; phase 0 proposée ; validée par David (« je te suis »).
