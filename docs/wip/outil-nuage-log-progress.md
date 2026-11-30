@@ -1,18 +1,19 @@
 ---
 title: Chantier outil-nuage-log — log décimal et 1/√ dans ```nuage
 date: 2026-11-30
-status: phase 0 envoyée à David, en attente
+status: outil 42 codé, PR à ouvrir
 ---
 
 # Chantier outil-nuage-log
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0._
+_Mis à jour le 2026-11-30, outil 42 codé._
 
-- **État** : phase 0 de l'outil 42 écrite ci-dessous, envoyée à David · **Prochaine action** : coder
-  après sa réponse (tests rouges d'abord) · **En attente de David** : réponses Q1 à Q3 · **Pièges en
-  cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-nuage-log`, `feat/outil-nuage-log`
+- **État** : outil 42 codé, tests verts, rendu vu (test navigateur de `StatChart`) · **Prochaine
+  action** : revue, PR, `pnpm pr:merger` · **En attente de David** : rien · **Pièges en cours** :
+  le bloc refuse « 1 600 » (espace des milliers) dans `y:`, défaut hors lot, noté ci-dessous ·
+  **Worktree / branche** : `../ubumaths-wt-outil-nuage-log`, `feat/outil-nuage-log`
 
 ## Lot
 
@@ -62,3 +63,22 @@ deux formes d'office.
 - **Q2** — Pour 1/√ : seulement `t = 1/√x` (l'exemple du BO, 1/√n), ou aussi `z = 1/√y` par symétrie
   avec les autres (recommandé : les deux, même coût) ?
 - **Q3** — Écriture dans le message et la légende : `1/√x` (recommandé) ou `1/√(x)` ?
+
+**Réponse de David (2026-11-30)** : « je te suis » → les trois recommandations : Q1 forme du BO seule
+(`10^(b) × 10^(ax)`), Q2 les deux (`z = 1/√y` et `t = 1/√x`), Q3 `1/√x`.
+
+## Outil 42 codé (2026-11-30)
+
+- `variable-change.ts` : fonctions `log` (Math.log10, inverse 10^w) et `invsqrt` (1/√v, inverse
+  1/w², w > 0) ; douze formes ; domaine « strictement positif » ; pôle de `invsqrt` (0 sur x, −b/a
+  sur y).
+- `scatter-lines.ts` : `y = 10^(b) × 10^(ax) ≈ … × 10^(ax)`, `y = a log(x) + b`, `y = a/√x + b`,
+  `y = 1/(ax + b)²`.
+- `stat-chart-scene.ts` : `exponentParts` découpe tout `^(…)` (la base 10 reste dans le texte) :
+  vrais exposants à l'écran et en Typst.
+- Catalogue des blocs, `docs/systeme/statistiques.md` à jour ; moteur web `.ajustement` : liste
+  des formes à jour (même code).
+- Vu : capture du test navigateur (`StatChart.svelte.test.ts`, « outil 42 ») : courbe 100 × 2ˣ,
+  exposants en `<sup>`, branche de 4/√x + 1 pour x > 0.
+- Hors lot, vu en passant : `y: … ; 1 600` refusé (« n'est pas un nombre ») dans ` ```nuage ` ; à
+  signaler, pas touché.
