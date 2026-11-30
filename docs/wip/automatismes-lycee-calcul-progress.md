@@ -11,16 +11,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 posée (aucune PR)._
+_Mis à jour le 2026-11-30, phase 0 validée (aucune PR)._
 
-- **État** : 24 fiches de phase 0 publiées sur une page à cocher (§ 4) · **Prochaine action** : lire les verdicts
-  (`ArtifactData list verdicts`, les compter, croiser chaque fiche), puis worktree, migration des renvois et des 4
-  points ⚙ (§ 3), gros lot · **En attente de David** : les verdicts de la page
-  <https://claude.ai/artifact/Rwad6b7NVmKHH3iuJeDisL> · **Pièges en cours** : ne jamais écrire le nom de l'autre
+- **État** : 24 fiches de phase 0 validées en bloc par David (§ 4) · **Prochaine action** : worktree, migration des renvois et des 4
+  points ⚙ (§ 3), gros lot · **En attente de David** : rien · **Pièges en cours** : ne jamais écrire le nom de l'autre
   plateforme ; écritures en prod → David (`!`) ; vérifier en base les règles du tag (ADR 0020) avant la migration,
   R1 compris ; codes des points ⚙ et rangs d'affichage relevés en prod juste avant (précédent :
-  `20261129104855_idees_2de_probabilites_points_automatismes`) ; réserver les 14 modèles publiés de P1 à P14 dans
-  `idees-ailleurs-repartition.md` avant d'y toucher · **Worktree / branche** : aucun.
+  `20261129104855_idees_2de_probabilites_points_automatismes`) · **Worktree / branche** : aucun.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -101,3 +98,5 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - **Hors programme, sans point** : H1 énigmes de puissances (3), H2 raisonner sans tout résoudre (2), H3 somme
   d'inverses (2).
 - Question d'accès : personne ne gagne d'accès.
+- **Verdict (David, 2026-11-30, « je valide »)** : les 24 fiches telles qu'écrites (page restée vide). Les 14
+  modèles publiés de P1 à P14 sont réservés dans `idees-ailleurs-repartition.md`.
