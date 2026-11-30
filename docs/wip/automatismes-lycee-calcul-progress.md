@@ -11,16 +11,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR de référentiel en cours._
+_Mis à jour le 2026-11-30, après #3458._
 
-- **État** : phase 0 validée (§ 4) ; PR de référentiel (§ 5) : migration `20261130101520` (points 2-501 à 2-503,
-  1SPE-438, 52 renvois), test d'intégration, fixtures des seeds, bornes · **Prochaine action** : revues, PR, CI,
-  merge, `db:migrate` (4 conditions), puis gros lot dans un nouveau worktree · **En attente de David** : rien ·
-  **Pièges en cours** : ne jamais écrire le nom de l'autre plateforme ; écritures en prod → David (`!`) ; R1 :
-  règle du tag à vérifier avant la migration de rangement (2-502, 2-503 sont sur « arrondis et ordres de
-  grandeur », le nœud de ca1a1201 et 9f01ca57 : conforme) ; 1_GEN et techno n'ont pas de point « développer » de
-  1re (aucune liste ne vise un point d'un autre programme de 1re) · **Worktree / branche** :
-  `ubumaths-wt-automatismes-lycee-calcul`, `feat/automatismes-lycee-calcul`.
+- **État** : phase 0 validée (§ 4) ; référentiel en prod (#3458 mergée, `db:migrate` fait le 2026-11-30) : points
+  2-501 à 2-503, 1SPE-438 et 52 renvois (§ 5) · **Prochaine action** : gros lot (skill `idees-rubrique` § 3), dans
+  un worktree neuf `ubumaths-wt-automatismes-lycee-calcul-lot` sur `origin/main` : N1 à N6 et H1 à H3 en modèles
+  neufs (`docs/wip/questions/automatismes-lycee-calcul-neufs.py`), P1 à P14 exportés de prod puis complétés
+  (`…-publies`), specs, trois erreurs prévues par case, coup de pouce par variation ; essai en base locale ; R1
+  dans la migration de rangement · **En attente de David** : rien (question ouverte, non bloquante : un point
+  « développer » propre à la 1re générale, plus tard ?) · **Pièges en cours** : ne jamais écrire le nom de l'autre
+  plateforme ; écritures en prod → David (`!`, `--dir` ABSOLU vers le worktree) ; N4 au niveau 1_SPE seulement
+  (point 1SPE-438, notion « Calcul littéral ») ; N5 niveau 3 (3-058), N6 niveau 4 (4-052) ; brouillon 23751c95 :
+  tag 6-106 → 2-501 à la migration de rangement · **Worktree / branche** : aucun.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -126,3 +128,5 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
   rollback, compte global des autres références et cas « Décimaux : numération » archivée dans le test. Laissé :
   le rollback efface toutes les références des huit points pour ces listes (sûr tant que la garde de l'aller
   exige qu'il n'y en ait aucune avant) ; `points-lycee.csv` est un export figé (2-496 n'y est pas non plus).
+- #3458 mergée le 2026-11-30 ; `db:migrate` le même jour (seule migration en attente), vérifié en prod : rangs
+  2-501 à 2-503 = 52 à 54, 1SPE-438 = 13, 23 références des points neufs.
