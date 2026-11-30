@@ -94,3 +94,8 @@ proposées.
 
 - 2026-11-30 : lot réservé (`pnpm outils lancer`), worktree prêt ; code relu (tableur de l'Atelier,
   modèle 5c092e43, juge de ` ```calcul `) ; phase 0 proposée ; validée par David (« je te suis »).
+- 2026-11-30 : code (agent) — bloc ` ```tableur ` (parseur, juge `tableur-answer.ts` sur le tableur de
+  l'Atelier via un Atelier vide, `tableur-moteur.ts` ; une case par cellule `?`), écran, corrigé, PDF,
+  série d'automatismes, fiche du catalogue, parcours `e2e/verifs/bloc-tableur.spec.ts` (android,
+  ordi-chrome : 4 verts) ; docs `ubumark.md`, `questions.md`, `fiches-et-pdf.md`,
+  `utilitaires-et-demos.md`. Pas encore poussé ni relu.

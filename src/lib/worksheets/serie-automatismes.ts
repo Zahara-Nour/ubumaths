@@ -78,6 +78,7 @@ import {
 	parseLabyrintheContent
 } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir, parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir, parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
 import { findMotifsAConstruire, parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { cheminDit } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import {
@@ -719,6 +720,26 @@ function yohakusARemplir(modele: string, texte: string, corrige: boolean) {
 	);
 }
 
+/**
+ * Formules de tableur : cellules `?` vides à l'énoncé (l'élève écrit sa formule au crayon),
+ * `solution: oui` au corrigé (la formule de l'auteur dans chaque cellule) ; une case par cellule
+ */
+function tableursARemplir(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findTableursARemplir(texte),
+		'formule de tableur',
+		(corps) => {
+			const node = parseTableurContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.map((e) => e.message).join(' ; ')
+				: node.spec.cases.length;
+		}
+	);
+}
+
 /** Motifs à continuer : grille vide à l'énoncé, `solution: oui` au corrigé (une case chacun) */
 function motifsAConstruire(modele: string, texte: string, corrige: boolean) {
 	return reponsesDessinees(
@@ -902,10 +923,14 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	const yohakusEnonce = yohakusARemplir(template.id, labyrinthesEnonce.texte, false);
 	const yohakusCorrige = yohakusARemplir(template.id, labyrinthesCorrige.texte, true);
 
+	// Formule de tableur : cellules vides à l'énoncé, les formules de l'auteur au corrigé
+	const tableursEnonce = tableursARemplir(template.id, yohakusEnonce.texte, false);
+	const tableursCorrige = tableursARemplir(template.id, yohakusCorrige.texte, true);
+
 	// Horloge à régler, barres à construire : vides à l'énoncé, réponse en vert au corrigé
 	// Motif à continuer : grille vide à l'énoncé, l'étape attendue dessinée au corrigé
-	const motifsEnonce = motifsAConstruire(template.id, yohakusEnonce.texte, false);
-	const motifsCorrige = motifsAConstruire(template.id, yohakusCorrige.texte, true);
+	const motifsEnonce = motifsAConstruire(template.id, tableursEnonce.texte, false);
+	const motifsCorrige = motifsAConstruire(template.id, tableursCorrige.texte, true);
 
 	const horlogesEnonce = horlogesARegler(template.id, motifsEnonce.texte, false);
 	const horlogesCorrige = horlogesARegler(template.id, motifsCorrige.texte, true);
@@ -926,6 +951,7 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		robotsEnonce.cases +
 		labyrinthesEnonce.cases +
 		yohakusEnonce.cases +
+		tableursEnonce.cases +
 		motifsEnonce.cases +
 		horlogesEnonce.cases +
 		barresEnonce.cases;

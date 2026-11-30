@@ -70,6 +70,8 @@
 	import PythonCorrige from '#lib/components/markdown/nodes/PythonCorrige.svelte';
 	import { parsePythonAEcrireContent } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 	import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
+	import TableurCorrige from '#lib/components/markdown/nodes/TableurCorrige.svelte';
+	import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
 	import Motif from '#lib/components/markdown/nodes/Motif.svelte';
 	import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 	import CalculCorrige from '#lib/components/markdown/nodes/CalculCorrige.svelte';
@@ -151,6 +153,15 @@
 	let robot = $derived(kind === 'robot' ? parseRobotContent(source) : null);
 	let labyrinthe = $derived(kind === 'labyrinthe' ? parseLabyrintheContent(source) : null);
 	let yohaku = $derived(kind === 'yohaku' ? parseYohakuContent(source) : null);
+	let tableur = $derived(kind === 'tableur' ? parseTableurContent(source) : null);
+	/** Formule de tableur : la formule de l'élève et son verdict, une par cellule `?` */
+	let tableurAnswers = $derived(
+		answers
+			? answers.map((a) => ({ answer: a.answer, correct: accepted(a.status) }))
+			: answer !== null
+				? [{ answer, correct: accepted(status) }]
+				: undefined
+	);
 	let motif = $derived(kind === 'motif' ? parseMotifContent(source) : null);
 	let python = $derived(kind === 'python' ? parsePythonAEcrireContent(source) : null);
 	let partage = $derived(kind === 'partage' ? parsePartageContent(source) : null);
@@ -349,6 +360,9 @@
 	{:else}
 		<Motif node={motif} solution />
 	{/if}
+{:else if tableur}
+	<!-- Formule de tableur : la feuille, les formules de l'élève et une juste, le tableau des essais -->
+	<TableurCorrige node={tableur} answers={tableurAnswers} {expected} />
 {:else if yohaku}
 	<!-- Grille yohaku : la grille de l'élève (lignes et colonnes fausses en rouge) ou une grille juste -->
 	<YohakuCorrige node={yohaku} {answer} correct={accepted(status)} expected={expected?.[0]} />

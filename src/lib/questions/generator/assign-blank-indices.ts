@@ -60,6 +60,7 @@ import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findRobotsToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
 import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { findVariationsToFill } from '#lib/ubumark/parser/variation-table-parser.ts';
@@ -311,6 +312,9 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	if (findYohakusARemplir(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('yohaku')}`);
 	}
+	if (findTableursARemplir(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('tableur')}`);
+	}
 	if (findMotifsAConstruire(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('motif')}`);
 	}
@@ -440,6 +444,7 @@ const NESTED_BLOCK_NAMES: Record<BuildKind, string> = {
 	robot: 'Un robot à produire',
 	labyrinthe: 'Un labyrinthe à parcourir',
 	yohaku: 'Une grille à remplir',
+	tableur: 'Une formule de tableur',
 	motif: 'Un motif à continuer',
 	python: 'Un programme Python'
 };
@@ -579,6 +584,7 @@ function markBuildBlocks(statement: string): {
 		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
 		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
+		...findTableursARemplir(statement).map((b) => ({ ...b, kind: 'tableur' as const })),
 		...findMotifsAConstruire(statement).map((b) => ({ ...b, kind: 'motif' as const })),
 		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const }))
 	].sort((a, b) => a.startIndex - b.startIndex);
@@ -815,7 +821,8 @@ export function assignBlankIndices(
 								build.kind === 'associer' ||
 								build.kind === 'trous' ||
 								build.kind === 'courbe' ||
-								build.kind === 'trig') && {
+								build.kind === 'trig' ||
+								build.kind === 'tableur') && {
 								point
 							})
 						};
@@ -842,6 +849,7 @@ export function assignBlankIndices(
 								build.kind === 'robot' ||
 								build.kind === 'labyrinthe' ||
 								build.kind === 'yohaku' ||
+								build.kind === 'tableur' ||
 								build.kind === 'motif' ||
 								build.kind === 'python'
 								? 'text'

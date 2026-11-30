@@ -107,6 +107,7 @@ import {
 	labyrintheAnswerVerdict
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { isYohakuAnswerCorrect, yohakuAnswerVerdict } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { isTableurAnswerCorrect, tableurAnswerVerdict } from '#lib/ubumark/utils/tableur-answer.ts';
 import { isMotifAnswerCorrect, motifAnswerVerdict } from '#lib/ubumark/utils/motif-answer.ts';
 import {
 	isLineToRepresentBlank,
@@ -845,6 +846,9 @@ function validateBlankValue(
 	if (blank.construire === 'robot') return isRobotAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Grille yohaku : chaque ligne et chaque colonne donne son total, quel que soit le remplissage
 	if (blank.construire === 'yohaku') return isYohakuAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Formule de tableur : recalculée avec celle de l'auteur sur la grille et des grilles d'essai
+	if (blank.construire === 'tableur')
+		return isTableurAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Motif à continuer : l'étape attendue, à une translation près
 	if (blank.construire === 'motif') return isMotifAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Labyrinthe : le chemin de l'élève, de l'entrée à une sortie par des cases qui suivent la règle
@@ -1623,6 +1627,13 @@ function judgeSingleBlank(
 	// Motif à continuer : faux, le message dit ce qui manque, ce qui est en trop, ou la forme
 	if (blank.construire === 'motif') {
 		const verdict = motifAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
+	// Formule de tableur : faux, le message dit sur quelle grille elle ne donne pas la valeur juste
+	if (blank.construire === 'tableur') {
+		const verdict = tableurAnswerVerdict(userAnswer, blank.expectedAnswer);
 		if (verdict.juste) return { isCorrect: true, status: 'correct' };
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}

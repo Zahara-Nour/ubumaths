@@ -232,6 +232,9 @@ export type { EngrenagesNode, EngrenagesIssue, EngrenagesWheel } from './engrena
 // YOHAKU (bloc ```yohaku)
 export type { YohakuNode, YohakuIssue, YohakuSpec, YohakuCase, YohakuOperation } from './yohaku';
 
+// TABLEUR (bloc ```tableur)
+export type { TableurNode, TableurIssue, TableurSpec } from './tableur';
+
 // MOTIF (bloc ```motif)
 export type { MotifNode, MotifIssue, MotifSpec, MotifGrille, MotifPieces } from './motif';
 

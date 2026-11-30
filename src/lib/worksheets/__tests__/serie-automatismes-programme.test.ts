@@ -286,3 +286,33 @@ describe('buildSerie — motif à continuer (chantier `outil-motif-suivant`)', (
 		expect(serie.solution).not.toMatch(/case\s*:/);
 	});
 });
+
+describe('buildSerie — formule de tableur (chantier `outil-formule-tableur`)', () => {
+	const tableur = new Map([
+		[
+			'tableur',
+			modele(
+				'tableur',
+				[
+					'Complète la feuille.',
+					'',
+					'```tableur',
+					'  | A | B | C',
+					'1 | 5 | ? | ?',
+					'attendu B1: =A1+4',
+					'attendu C1: =B1*3',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('énoncé : le bloc sans case: ni solution: (deux cases) ; corrigé : solution: oui', () => {
+		const serie = buildSerie(tableur, [{ templateId: 'tableur', seed: 1 }]);
+		expect(serie.statement).toContain('```tableur');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.statement).not.toContain('solution');
+		expect(serie.solution).toContain('solution: oui');
+		expect(serie.solution.match(/solution\s*:/g)).toEqual(['solution:']);
+	});
+});

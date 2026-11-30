@@ -90,6 +90,7 @@
 	import RobotCode from '#lib/components/markdown/nodes/RobotCode.svelte';
 	import Labyrinthe from '#lib/components/markdown/nodes/Labyrinthe.svelte';
 	import Yohaku from '#lib/components/markdown/nodes/Yohaku.svelte';
+	import Tableur from '#lib/components/markdown/nodes/Tableur.svelte';
 	import Motif from '#lib/components/markdown/nodes/Motif.svelte';
 	import CalculProgramme from '#lib/components/markdown/nodes/CalculProgramme.svelte';
 	import PythonCaseInput from './PythonCaseInput.svelte';
@@ -258,6 +259,7 @@
 		if (node.type === 'robot') return node.caseIndex !== undefined;
 		if (node.type === 'labyrinthe') return node.caseIndex !== undefined;
 		if (node.type === 'yohaku') return node.caseIndex !== undefined;
+		if (node.type === 'tableur') return node.caseIndex !== undefined;
 		if (node.type === 'motif') return node.caseIndex !== undefined;
 		if (node.type === 'python-a-ecrire') return node.caseIndex !== undefined;
 		if (node.type === 'variation-table') return isTableToFill(node);
@@ -639,7 +641,7 @@
 			// Plan vide : le premier bouton de la réserve ; droite à placer : la droite
 			slot.build
 				.querySelector<HTMLElement>(
-					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
+					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), input[data-tableur-focus]:not(:disabled), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
 				)
 				?.focus();
 			return;
@@ -1495,6 +1497,38 @@
 									disabled: flashMode || effectiveDisabled,
 									onChange: (value) => handleInputChange(caseIndex, value)
 								}}
+							/>
+						{/key}
+					</div>
+				{/if}
+			{:else if node.type === 'tableur' && node.caseIndex !== undefined && node.spec !== null}
+				<!-- Formule de tableur : une case par cellule ? (N, N + 1…), la formule tapée est la réponse -->
+				{@const firstCase = node.caseIndex}
+				{@const caseCount = node.spec.cases.length}
+				{@const expected = node.spec.cases.map(
+					(_, k) => blanks[firstCase + k]?.expectedAnswer ?? ''
+				)}
+				{#if showCorrectAnswers}
+					<!-- Bonne réponse : la feuille avec les formules de l'auteur -->
+					<BuildAnswer
+						kind="tableur"
+						source={node.source}
+						answer={null}
+						status="solution"
+						{expected}
+					/>
+				{:else}
+					<div data-construire-case={firstCase} data-construire-cases={caseCount}>
+						{#key node.source}
+							<Tableur
+								{node}
+								expected={flashMode ? undefined : expected}
+								answers={node.spec.cases.map((_, k) => ({
+									value: inputStates[firstCase + k]?.value ?? '',
+									isCorrect: flashMode ? null : (inputStates[firstCase + k]?.isCorrect ?? null),
+									disabled: flashMode || effectiveDisabled,
+									onChange: (value: string) => handleInputChange(firstCase + k, value)
+								}))}
 							/>
 						{/key}
 					</div>

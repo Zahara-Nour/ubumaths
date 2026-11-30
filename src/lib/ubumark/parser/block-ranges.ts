@@ -23,6 +23,7 @@ import { findPythonAEcrireBlocks } from './python-a-ecrire-parser';
 import { findRobotBlocks } from './robot-parser';
 import { findLabyrintheBlocks } from './labyrinthe-parser';
 import { findYohakuBlocks } from './yohaku-parser';
+import { findTableurBlocks } from './tableur-parser';
 import { findMotifBlocks } from './motif-parser';
 import { findEngrenagesBlocks } from './engrenages-parser';
 import { findPartageBlocks } from './partage-parser';
@@ -65,6 +66,7 @@ export function blockLineRanges(lines: string[]): [number, number][] {
 		...findRobotBlocks(lines),
 		...findLabyrintheBlocks(lines),
 		...findYohakuBlocks(lines),
+		...findTableurBlocks(lines),
 		...findMotifBlocks(lines),
 		...findPythonAEcrireBlocks(lines),
 		...findEngrenagesBlocks(lines),

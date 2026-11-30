@@ -37,6 +37,7 @@ export type CatalogNodeType =
 	| 'robot'
 	| 'labyrinthe'
 	| 'yohaku'
+	| 'tableur'
 	| 'motif'
 	| 'python-a-ecrire'
 	| 'collection'

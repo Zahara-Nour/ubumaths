@@ -67,6 +67,7 @@ const SPECIAL_LANGUAGES: ReadonlySet<string> = new Set([
 	'robot',
 	'labyrinthe',
 	'yohaku',
+	'tableur',
 	'motif',
 	'python-a-ecrire',
 	'engrenages',
