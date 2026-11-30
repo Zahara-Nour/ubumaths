@@ -1,13 +1,36 @@
+---
+title: Chantier outil-demi-circulaire — diagramme semi-circulaire (n° 88), fractions dans la légende (n° 44)
+date: 2026-11-30
+status: chantier clos, outils 88 (#3461) et 44 (#3466), modèles CM2-124 et CM2-158 retouchés (#3476), en prod (2026-11-30)
+---
+
 # Chantier `outil-demi-circulaire`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3466._
+_Mis à jour le 2026-11-30, après #3476 : chantier clos._
 
-- **État** : lot fini — 88 (#3461) et 44 (#3466, `étiquettes: fractions`) livrés ; listes d'outils à jour ·
-  **Prochaine action** : retoucher les modèles CM2-124 et CM2-158 pour montrer les fractions (décision 4
-  de la phase 0), PR séparée, sur un nouveau worktree · **En attente de David** : rien ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : chantier fini — outils 88 (#3461) et 44 (#3466), modèles CM2-124 et CM2-158 retouchés
+  (#3476, 4 variations à légende en fractions) · **Prochaine action** : aucune ; durable versé dans
+  `docs/systeme/ubumark.md`, journal archivé · **En attente de David** : rien (migration poussée en prod par David le 2026-11-30, vérifiée : 5 et 7
+  variations, publiés) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (retirés par `pr:merger`).
+
+## Phase 0 — modèles CM2-124 et CM2-158 avec les fractions (proposée le 2026-11-30)
+
+Les variations en prod demandent de TROUVER la fraction : montrer les fractions y donnerait la réponse.
+Elles restent telles quelles ; on ajoute des variations à la fin (seul ajout permis sur un publié).
+Parts en dixièmes, légende simplifiée (1/2, 1/5, 3/10, 2/5), trois moyens de transport.
+
+- `d8a1484c` « Lis le diagramme circulaire » (CM2-124) : V4 « Quel moyen concerne 3/10 des élèves ? »
+  (case choix) ; V5 total de 20 à 50 élèves donné, « Combien d'élèves viennent à vélo ? » (2/5 de 30 → 12).
+- `ebd55761` « Que dit le diagramme circulaire ? » (CM2-158) : V6 le moyen le plus utilisé, fractions de
+  dénominateurs différents (2/5 contre 3/10, choix) ; V7 « Plus de la moitié des élèves viennent-ils en
+  bus ? » (oui / non) d'après les fractions (3/10 + 1/5 = 1/2 → exactement la moitié possible ?).
+- Question d'accès : aucune (contenu de deux modèles publiés, mêmes lecteurs).
+
+David : « je te suis » (2026-11-30). V7 écrite « en bus ou en voiture » (deux fractions à ajouter,
+comme l'exemple 1/5 + 3/10), et non « en bus » seul.
 
 ## Phase 0 — outil 44, fractions dans la légende (2026-11-30)
 
@@ -35,6 +58,16 @@ pas son comportement : proposé ici.
 - PDF et description accessible (« diagramme semi-circulaire ») suivent.
 
 ## Historique
+
+### 2026-11-30 — modèles CM2-124 et CM2-158
+
+- Export de la prod (`export-question-templates.ts`) dans `scripts/questions/cm2-circulaire-fractions/`,
+  variations ajoutées à la fin, 16 specs (erreurs : numérateur seul, une seule part, plus grand
+  numérateur, plus petit dénominateur). Corrigé : « 3/10 = 3/10 » et « 1 part(s) » évités.
+- Sonde jetable : 3 000 tirages par modèle, 0 échec, 0 bloc en erreur, variations équilibrées.
+- `migration-contenu.ts` (checkTemplate vert) ; `migrations-contenu-publie.test.ts` vert (595).
+- Base locale = prod (md5 comparés), migration jouée par `db:a-jour` ; les 4 variations vues à
+  l'écran (WebKit, aperçu admin du modèle, graine fixée) : légende et énoncé en étage, choix et saisie.
 
 ### 2026-11-30 — ouverture
 

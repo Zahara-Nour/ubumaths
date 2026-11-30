@@ -107,6 +107,10 @@ import {
 	labyrintheAnswerVerdict
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { isYohakuAnswerCorrect, yohakuAnswerVerdict } from '#lib/ubumark/utils/yohaku-answer.ts';
+import {
+	echiquierAnswerVerdict,
+	isEchiquierAnswerCorrect
+} from '#lib/ubumark/utils/echiquier-answer.ts';
 import { isMotifAnswerCorrect, motifAnswerVerdict } from '#lib/ubumark/utils/motif-answer.ts';
 import {
 	isLineToRepresentBlank,
@@ -845,6 +849,9 @@ function validateBlankValue(
 	if (blank.construire === 'robot') return isRobotAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Grille yohaku : chaque ligne et chaque colonne donne son total, quel que soit le remplissage
 	if (blank.construire === 'yohaku') return isYohakuAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Échiquier : mêmes en-têtes (ordre indifférent), chaque donnée à son croisement
+	if (blank.construire === 'echiquier')
+		return isEchiquierAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Motif à continuer : l'étape attendue, à une translation près
 	if (blank.construire === 'motif') return isMotifAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Labyrinthe : le chemin de l'élève, de l'entrée à une sortie par des cases qui suivent la règle
@@ -1630,6 +1637,13 @@ function judgeSingleBlank(
 	// Grille yohaku : faux, le message dit quelles lignes ou colonnes ne donnent pas leur total
 	if (blank.construire === 'yohaku') {
 		const verdict = yohakuAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
+	// Échiquier : faux, le message dit quels en-têtes manquent ou ne servent pas, ou quelles cases
+	if (blank.construire === 'echiquier') {
+		const verdict = echiquierAnswerVerdict(userAnswer, blank.expectedAnswer);
 		if (verdict.juste) return { isCorrect: true, status: 'correct' };
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}

@@ -15,6 +15,8 @@
  * ```monnaie (`construire:`, avec sa réserve par défaut écrite : `maskMonnaie`), ```partage (`colorier:`), ```barres (effectifs des
  * barres de `placer:`, `axe: à choisir` compris : l'échelle ne se déduit plus),
  * ```boite-a-moustaches (les cinq valeurs des boîtes de `placer:`, ou `données:`),
+ * ```echiquier (`lignes:`, `colonnes:`, `cases:` et les `autres` deviennent `choix lignes:`,
+ * `choix colonnes:` et `données:`, triés : le tableau attendu ne part pas),
  * ```yohaku (chaque case à remplir devient `[?]`, les totaux sont écrits en `totaux:` : ils
  * ne se calculent plus sans la solution), ```motif (la dernière étape devient `etape: ? 3x5`,
  * la taille de sa boîte : la grille vide de l'élève ne change pas, son dessin ne part pas).
@@ -62,6 +64,11 @@ import {
 	parseYohakuContent,
 	YOHAKU_MASQUEE
 } from '#lib/ubumark/parser/yohaku-parser.ts';
+import {
+	choixEcrits,
+	findEchiquiersAConstruire,
+	parseEchiquierContent
+} from '#lib/ubumark/parser/echiquier-parser.ts';
 import {
 	findMotifsAConstruire,
 	MOTIF_MASQUEE,
@@ -305,6 +312,29 @@ function motifMasked(block: FoundBlock): boolean {
 	const after = block.body.slice(last + 1);
 	const end = after.findIndex((line) => MOTIF_KEY.test(line.trim()));
 	return (end === -1 ? after : after.slice(0, end)).every((line) => line.trim() === '');
+}
+
+/** Lignes du tableau attendu d'un échiquier : retirées de l'énoncé masqué */
+const ECHIQUIER_ATTENDU = /^(lignes|colonnes|cases|autres\s+lignes|autres\s+colonnes)\s*:/i;
+
+/**
+ * Échiquier à construire : les lignes du tableau attendu retirées, les choix triés écrits à
+ * la place de la première (`choix lignes:`, `choix colonnes:`, `données:`). Bloc illisible :
+ * laissé tel quel (le générateur le refuse).
+ */
+function maskEchiquier(block: FoundBlock): MaskLine {
+	const spec = parseEchiquierContent(block.body.join('\n')).spec;
+	if (spec === null || spec.masque) return () => null;
+	const premiere = block.body.findIndex((line) => ECHIQUIER_ATTENDU.test(line.trim()));
+	return (line, rank) => {
+		if (!ECHIQUIER_ATTENDU.test(line.trim())) return null;
+		return rank === premiere ? choixEcrits(spec) : [];
+	};
+}
+
+/** Un échiquier sans aucune ligne du tableau attendu */
+function echiquierMasked(block: FoundBlock): boolean {
+	return !block.body.some((line) => ECHIQUIER_ATTENDU.test(line.trim()));
 }
 
 /** Une grille yohaku dont toutes les cases à remplir sont `[?]` */
@@ -830,6 +860,8 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		...leaks('trous', own(findTrousToPlace(statement)), (block) => !trousHasFilledHole(block.body)),
 		// Grille yohaku : la solution de l'auteur est la réponse, où qu'il soit
 		...leaks('yohaku', findYohakusARemplir(statement), yohakuMasked),
+		// Échiquier : le tableau de l'auteur est la réponse, où qu'il soit
+		...leaks('echiquier', findEchiquiersAConstruire(statement), echiquierMasked),
 		// Motif à continuer : la dernière étape est la réponse
 		...leaks('motif', own(findMotifsAConstruire(statement)), motifMasked),
 		// Programme Python : jamais masqué, la solution de l'auteur juge dans le navigateur ; le
@@ -908,6 +940,7 @@ export function maskGestureAnswers(statement: string): string {
 	maskBlocks(findCalculsToProgram(statement), () => keyLine(ATTENDU_LINE, () => MASKED_VALUE));
 	maskBlocks(findHorlogesToPlace(statement), () => keyLine(PLACER_LINE, maskedPlacerValue));
 	maskBlocks(findYohakusARemplir(statement), maskYohaku);
+	maskBlocks(findEchiquiersAConstruire(statement), maskEchiquier);
 	maskBlocks(
 		findMotifsAConstruire(statement).filter((b) => !b.nested),
 		maskMotif
