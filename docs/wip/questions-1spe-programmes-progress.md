@@ -9,21 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3449 et son `db:migrate`._
+_Mis à jour le 2026-11-30, lot 2 publié._
 
-- **État** : lot 1 (listes) en prod. Lot 2 (suites) : 5 brouillons en prod (ids dans les fichiers, § 3 quinquies),
-  rangés en prod (#3449, `db:migrate` par David, vérifié).
-- **Prochaine action** : relecture par David dans `/dev/modeles?statut=draft&titre=Python` (les 5 seuls),
-  verdicts dans `question_template_reviews` ; publication (`publier-lot.ts`, David). Ensuite lot 3 (analyse).
-- **En attente de David** : effacer ou non les 2 fichiers d'essai non suivis du worktree
-  `ubumaths-wt-questions-1spe-programmes-suites` (`e2e/verifs/lot-1spe-programmes.spec.ts`, `lot-1spe-cas.json`) ;
-  le worktree et sa branche mergée restent là jusqu'à sa réponse.
+- **État** : lots 1 (listes) et 2 (suites) publiés en prod (§ 3 ter, § 3 quinquies). Aucun worktree ouvert.
+- **Prochaine action** : lot 3 (analyse : 279, 288, 298, 299, table du § 2), forme et rangement déjà tranchés
+  (D1, D2) ; nouveau worktree `ubumaths-wt-questions-1spe-programmes-analyse` depuis `origin/main`, même démarche
+  que le lot 2 (§ 3 quater). Puis lot 4 (probabilités).
+- **En attente de David** : rien.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. La case compare
   SANS tolérance ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre du moteur ;
   `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
-- **Worktree / branche** : aucun pour le lot 2 (rangement retiré par `pr:merger`) ; `…-suites` (mergée) en attente
-  des fichiers d'essai.
+- **Worktree / branche** : aucun (ceux du lot 2 retirés, fichiers d'essai effacés à la demande de David).
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -156,6 +153,9 @@ e3835833 (380). Migration générée `20261130070719_questions_1spe_programmes_2
 `migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (prod lue : 5 `draft` sans nœud
 ni tag, points sur le nœud ou sa sous-notion). Accès : personne de plus (brouillons). Mergée (#3449). `db:migrate` lancé par David ; vérifié en prod : les 5
 brouillons sur leur nœud, chacun avec son seul point, `updated_at` inchangé.
+
+Relecture : David « je valide la relecture » (2026-11-30), aucun « À revoir » en base. Garde des niveaux et
+`publier-lot.ts` lancés par David (le mode auto refuse même la simulation) ; vérifié : les 5 `published`.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
