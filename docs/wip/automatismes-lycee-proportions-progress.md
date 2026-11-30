@@ -7,15 +7,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3487._
+_Mis à jour le 2026-11-30, avant la PR `acceptPercent`._
 
-- **État** : lot (3 neufs, 9 variations de 4 publiés) mergé dans `scripts/questions/automatismes-lycee-proportions-*`
-  (#3487), rien en base · **Prochaine action** : selon les réponses de David, retouche des tirages (PR), puis
-  brouillons en prod (étape 6 de la skill : worktree de rangement, commande à David) · **En attente de David**
-  (détail et recommandations donnés le 2026-11-30) : P3 v1, garder « fraction ou décimal » (reco : oui, pas de
-  réglage du % par variation) ; N2 v2 / N3, ajouter 20 % (reco : oui, dans les bornes de 4-056 ; ni 5 % ni
-  75 %) ; N1 v3 à trois classes (reco : garder) · **Pièges en cours** : 4 modèles publiés réservés dans la
-  répartition · **Worktree / branche** : aucun.
+- **État** : lot mergé (#3487) ; option de case `acceptPercent` écrite avec 20 % dans N2/N3 et P3 v1 en
+  pourcentage (§ 7), sur `feat/accept-percent` · **Prochaine action** : revue Opus, PR, merge ; puis
+  **`deploy:prod` demandé à David** (le lot utilise `acceptPercent`, absent de la prod), puis brouillons en prod
+  (étape 6 de la skill) · **En attente de David** : rien (questions tranchées le 2026-11-30, § 7) ·
+  **Pièges en cours** : 4 modèles publiés réservés dans la répartition ; brouillons en prod seulement APRÈS le
+  `deploy:prod` · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-proportions-pourcent`
+  (`feat/accept-percent`).
 
 ## 1. Cadrage
 
@@ -88,3 +88,18 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
 - Essai en base locale : N1, N2, N3 créés en brouillon ; les 4 publiés vus par des copies « (essai) »,
   retirées ensuite. Aperçus admin des 7 : 0 erreur de console, 0 requête en échec, rendu lu.
 - #3487 mergée le 2026-11-30 (CI verte).
+
+## 7. Questions tranchées et `acceptPercent` (2026-11-30)
+
+- David (« les pourcentages sont nativement des proportions. pourquoi ne pas l'ajouter ? », puis « je suis tes
+  recos ») : option de case `acceptPercent` créée (juge : `12,5 %` juste pour 1/8 ou 0,125 ; calcul non
+  effectué, fraction suivie de %, valeur différente inchangés), appliquée à 11f91d46 v4 (P3 v1, consigne
+  « fraction irréductible, nombre décimal ou pourcentage », correction qui donne aussi le %) ; 20 % ajouté à N2
+  v2 (raccourci « le cinquième ») et à N3 (4e ligne : 1 % de 50t ou 20 % de 5t/2), ni 5 % ni 75 % (hors bornes
+  de 4-056) ; N1 v3 garde trois classes.
+- Relevé de la reco (b) « variations publiées qui attendent une proportion » : aucune autre ne s'y prête.
+  11f91d46 v0, v1 et 5b3bef9f v0, v3, v4, v5 ont déjà le `%` après la case ; 11f91d46 v2, v3 et 5b3bef9f v7
+  demandent « une fraction irréductible » (l'écriture en fraction EST l'exercice) ; 5b3bef9f v2 demande
+  « l'écriture décimale ». (b) se réduit donc à P3 v1.
+- Tests rouges vus (11 sur 23) avant le juge ; suites `src/lib/utils` et `src/lib/questions` vertes (10 663) ;
+  doc : `convention-equivalence.md`, `questions.md`.
