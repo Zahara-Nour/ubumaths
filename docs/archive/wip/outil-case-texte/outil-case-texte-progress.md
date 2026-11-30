@@ -1,20 +1,19 @@
 ---
 title: Lot d'outils case-texte — journal
 date: 2026-11-29
-status: 101 livré (#3440) ; 103 codé, PR à ouvrir
+status: clos (#3440, #3444, 2026-11-30)
 ---
 
 # Lot `case-texte` (outils 101, puis 103)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, 103 codé sur la branche (PR à ouvrir)._
+_Mis à jour le 2026-11-30, après #3444._
 
-- **État** : 101 livré (#3440). 103 codé, testé, vu à l'écran, sur `feat/outil-case-texte` ; revue puis PR.
-- **Prochaine action** : PR du 103 → CI → merge ; puis sur `main` : 103 au § 4 « Livré » d'`outils-manquants.md`, lot `case-texte` « fait » dans `outils-lots.md`, journal archivé (lot fini).
-- **En attente de David** : rien.
-- **Pièges en cours** : tests client en local → `--browser.headless` (le Chrome à fenêtre plante en SIGTRAP sans écran ouvert, 2026-11-30). Juge flou des cases texte = `isFuzzyTextMatch` (`src/lib/utils/text-answer.ts`).
-- **Worktree / branche** : `../ubumaths-wt-outil-case-texte`, `feat/outil-case-texte`.
+- **État** : lot clos ; 101 (#3440) et 103 (#3444) livrés, passés au § 4 « Livré » d'`outils-manquants.md`.
+- **Prochaine action** : aucune. **En attente de David** : rien.
+- **Pièges en cours** : tests client en local → `--browser.headless` (Chrome à fenêtre en SIGTRAP sans écran) ; garde `check-await-render` et captures `__screenshots__/` → #3445.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## Lot
 
