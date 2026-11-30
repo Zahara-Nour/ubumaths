@@ -63,6 +63,13 @@ describe('lignesASonder — figures posées dans un élément (outil 87)', () =>
 		expect(messages.length).toBeGreaterThan(0);
 	});
 
+	it("juge comme avant une figure de premier niveau posée à côté d'un choix", () => {
+		const texte = [...FIGURE_FAUSSE, '', blocDeFigures('````choix', [FIGURE_JUSTE])].join('\n');
+		const { blocs, messages } = messagesDesFigures(texte);
+		expect(blocs).toBe(2);
+		expect(messages.join(' ')).toMatch(/D/);
+	});
+
 	it('laisse intact un texte sans bloc à éléments', () => {
 		const texte = ['Énoncé', '', ...FIGURE_FAUSSE, '', '  - une ligne en retrait'].join('\n');
 		expect(lignesASonder(texte)).toEqual(texte.split('\n'));
