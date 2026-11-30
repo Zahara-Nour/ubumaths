@@ -12,7 +12,7 @@
 _Mis à jour le 2026-11-30, tolérance mergée (#3459), lot 3 écrit._
 
 - **État** : lots 1 et 2 en prod. Tolérance des décimaux mergée (#3459, § 3 sexies), PAS encore en prod.
-  Lot 3 (analyse) écrit et vérifié (§ 3 septies), PR à ouvrir.
+  Lot 3 (analyse) écrit et vérifié (§ 3 septies, aperçu 79/79), PR ouverte.
 - **Prochaine action** : PR du lot 3 (fichiers seuls), merge ; puis brouillons en prod comme au lot 2.
 - **En attente de David** : `pnpm deploy:prod` AVANT les brouillons du lot 3 (sans lui, la prod lit
   `tolérance:` comme une clé inconnue : blocs en erreur, relecture comprise).
@@ -195,6 +195,9 @@ Vérifications :
   288 et 298 (Newton `(x + c/x)/2`, Euler `y * (1 + h)`, `0.1**k`…) : la tolérance sert.
 - **`create-questions` en simulation** (base locale) : 4/4 importables. Aperçus (`question:specs --apercu 30`) :
   1 235 formules (97 distinctes), accolades équilibrées, 0 refusée par `validateLatex`.
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome ; essai temporaire `e2e/verifs/lot-1spe-programmes.spec.ts`
+  - `lot-1spe-cas.json`, non commités) : les 12 solutions et 24 variantes justes → « Juste », les 43 erreurs
+    typiques → « Faux » : 79/79 (2,9 min).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
