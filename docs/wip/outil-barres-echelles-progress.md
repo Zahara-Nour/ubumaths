@@ -1,18 +1,43 @@
 ---
 title: Lot d'outils barres-echelles (outil 36)
 date: 2026-11-30
-status: fait, outil 36 livré (#3469)
+status: en cours, retouche des modèles CM1-135 et CM2-121
 ---
 
 # Lot `barres-echelles` : outil 36
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3469._
+_Mis à jour le 2026-11-30, retouche des modèles en cours (PR à ouvrir)._
 
-- **État** : outil 36 livré (#3469), lot fini ; `outils-lots.md` et `outils-manquants.md` à jour. · **Prochaine
-  action** : aucune dans ce lot ; retouche des modèles CM1-135 et CM2-121 (grandes échelles) à faire par le chantier
-  des modèles. · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés.
+- **État** : retouche CM1-135 / CM2-121 écrite (2 variations ajoutées à la fin de chacun + descriptions), 2
+  migrations de contenu générées, jouées en local, rendu vu dans `/dev/modeles`. · **Prochaine action** : PR, CI,
+  merge, `db:migrate` depuis le dépôt principal (`migration list --linked` avant), vérification en prod. · **En
+  attente de David** : rien (phase 0 et question d'accès tranchées) · **Pièges en cours** : la base locale porte
+  ces deux migrations dans l'état d'AVANT la retouche des descriptions (mêmes horodatages) · **Worktree /
+  branche** : `ubumaths-wt-outil-barres-echelles-modeles` · `feat/barres-echelles-modeles`.
+
+## Retouche des modèles CM1-135 et CM2-121 (2026-11-30)
+
+Phase 0 validée par David (« je te suis ») : deux variations ajoutées **à la fin** de chaque modèle publié, données
+au-delà de 100, boutons 10 · 20 · 25 · 50 · 100, mêmes trois phrases de correction. Question d'accès : personne ne
+gagne d'accès, contenu de deux modèles déjà publiés seulement.
+
+| Modèle             | Variation                       | Données                      | Échelle juste |
+| ------------------ | ------------------------------- | ---------------------------- | ------------- |
+| CM1-135 `01b73ca2` | V4 livres prêtés (4 mois)       | 110 à 200, pairs             | 20            |
+| CM1-135            | V5 visiteurs du musée (4 jours) | 120 à 500, multiples de 5    | 50            |
+| CM2-121 `cad4418d` | V4 entrées d'un parc (5 jours)  | 200 à 1 000, multiples de 10 | 100           |
+| CM2-121            | V5 repas servis (4 jours)       | 120 à 250, multiples de 5    | 25            |
+
+- Écrit par `docs/wip/questions/retouche-barres-echelles.py` (variations, tests : juste, échelle trop grande,
+  trop petite, barre au trait du dessous ; descriptions). « e » refusée par `checkTemplate` (Euler) : lettres
+  a, b, c, d, g.
+- `cm2-14b/01-lire-une-courbe.json` remis d'accord avec la prod (niveaux CM2 et 6, rangé en 6e depuis) : sans
+  ça, `migration-contenu.ts` refusait tout le lot.
+- Rendu vérifié en local (Playwright, `/dev/modeles?point=…`, compte admin fictif) : boutons de grande échelle,
+  axe gradué jusqu'à 500 (échelle 50) et 1 000 (échelle 100), 0 erreur de console.
+- Revue : contenu → aucune ; migration → `security-auditor`.
 
 ## Revue (2026-11-30)
 
