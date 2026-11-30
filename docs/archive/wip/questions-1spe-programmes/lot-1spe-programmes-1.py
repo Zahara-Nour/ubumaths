@@ -1,7 +1,7 @@
 """Écrit les 6 modèles du lot 1 « programmes Python à écrire : listes » de la 1re spé
 dans scripts/questions/1spe-programmes-1/, puis VÉRIFIE chaque variation en vrai Python.
 
-Chantier « questions-1spe-programmes » (journal docs/wip/questions-1spe-programmes-progress.md),
+Chantier « questions-1spe-programmes » (journal docs/archive/wip/questions-1spe-programmes-progress.md),
 décisions D1 (tri) et D2 (forme, rangement, accès) de David (2026-11-29) : un modèle par point,
 rangé sur le nœud du point ; énoncé en mots, début de fonction fourni (`depart:`), 3 variations ;
 boucle exigée quand le point est une boucle (209, 210, 367) ; niveau au-dessus des « lire un
@@ -22,7 +22,7 @@ des variations qui l'exigent dit « avec une boucle `for` ». La case compare SA
 des calculs (pas de moyenne). Variables : jamais `i` ni `e` (nombres du moteur, imaginaire et Euler). Suite de 367 : u0 ≥ 5 > r, jamais constante (u0 = r/(q − 1) laisserait passer « u jamais mis à jour »). Gabarit et vérification repris du lot 1 de seconde
 (docs/archive/wip/questions-2de-programmes/lot-2de-programmes-1.py).
 
-    python3 docs/wip/questions-1spe-programmes/lot-1spe-programmes-1.py scripts/questions/1spe-programmes-1
+    python3 docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-1.py scripts/questions/1spe-programmes-1
 """
 import itertools
 import json
