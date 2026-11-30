@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 posée._
+_Mis à jour le 2026-11-30, outil 104 codé, avant la PR._
 
-- **État** : lot réservé, phase 0 de l'outil 104 écrite ci-dessous · **Prochaine action** : coder
-  après la réponse de David (tests rouges d'abord) · **En attente de David** : Q1 à Q4 de la phase 0 ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-robot-executer`,
-  `feat/outil-robot-executer`
+- **État** : phase 0 validée par David (« je valide », 2026-11-30) ; outil 104 codé et testé, rendu
+  vu à l'écran · **Prochaine action** : revue, PR, merge, puis clore le lot (un seul outil) ·
+  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-outil-robot-executer`, `feat/outil-robot-executer`
 
 Lot `robot-executer` ([outils-lots.md](outils-lots.md)) : outil n° 104 seul. Idée d'origine : fiche F6
 du chantier [idees-6e-informatique](idees-6e-informatique-progress.md) (leurs 6I1B, 6I1B-1, 6I1B-2,
@@ -70,8 +70,21 @@ couleurs: rouge 5, 3 ; bleu 4, 3 ; jaune 2, 4
 - **Q4** — Les messages de la case fausse (« passe par cette case, mais il continue » / « ne passe
   pas par cette case ») : utiles, ou un simple « Ce n'est pas la bonne case. » ?
 
+### Décisions (2026-11-30)
+
+David : « je valide », toute la proposition : Q1 code en cartes dans le bloc ; Q2 cinq couleurs sans
+vert, une lettre dans chaque case colorée ; Q3 sens final hors de l'outil ; Q4 les deux messages
+d'une case fausse (proposition écrite).
+
+Ajouté pendant le code, vu à l'écran : une case colorée qui est aussi l'arrivée garde sa couleur
+au corrigé (bord vert épais), sinon « note la couleur » perdait la couleur.
+
 ## Historique
 
 - 2026-11-30 : lot réservé par `pnpm outils lancer`, worktree ouvert. Outil vérifié absent du code
   (`robot-parser.ts`, `robot-moteur.ts`, `RobotCode.svelte` : ni `executer:` ni `couleurs:`). Phase 0
   écrite.
+- 2026-11-30 : phase 0 validée. `executer:` et `couleurs:` dans le parseur, juge de la case touchée
+  (réponse `4,3`, attendue `executer <scène> | <code>`), générateur (tirage refait si le robot sort
+  ou bute), écran (cartes lues, cases à toucher, clavier), corrigé, PDF, série d'automatismes,
+  catalogue, doc système. Rendu vu par captures du navigateur des tests et `pnpm voir`.

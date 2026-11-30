@@ -179,12 +179,15 @@ export function buildAnswerOf(
 		return { answer: expectedCalculAnswer(node.spec.essais, node.spec.attendu, node.spec.niveau) };
 	}
 	if (kind === 'robot') {
-		// Robot à produire : la scène et un code le plus court (le juge rejoue celui de l'élève)
+		// Robot à produire : la scène et un code le plus court (le juge rejoue celui de l'élève) ;
+		// à exécuter (outil n° 104) : la scène, la case où le robot s'arrête et son code
 		const node = parseRobotContent(source);
 		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
 		if (node.errors.length > 0) return { errors: node.errors.map((e) => e.message) };
-		if (node.spec?.solution == null) return { errors: ['arrivée: absente'] };
-		return { answer: expectedRobotAnswer(node.spec, node.spec.solution) };
+		if (node.spec === null || (node.spec.solution === null && node.spec.executer === null)) {
+			return { errors: ['arrivée: absente'] };
+		}
+		return { answer: expectedRobotAnswer(node.spec) };
 	}
 	if (kind === 'labyrinthe') {
 		// Labyrinthe à parcourir : la grille, l'entrée et le bon chemin (le juge suit la règle)

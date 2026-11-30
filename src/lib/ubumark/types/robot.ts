@@ -74,6 +74,25 @@ export interface RobotScene {
 	interdites: Case[];
 }
 
+/** Couleurs d'une case colorée (`couleurs:`) ; pas de vert, réservé à l'arrivée */
+export type Couleur = 'rouge' | 'bleu' | 'jaune' | 'orange' | 'violet';
+
+export const COULEURS: readonly Couleur[] = ['rouge', 'bleu', 'jaune', 'orange', 'violet'];
+
+/** Lettre écrite dans une case colorée (élèves qui distinguent mal les couleurs, PDF en gris) */
+export const LETTRE_COULEUR: Record<Couleur, string> = {
+	rouge: 'R',
+	bleu: 'B',
+	jaune: 'J',
+	orange: 'O',
+	violet: 'V'
+};
+
+/** Une case colorée */
+export interface CaseColoree extends Case {
+	couleur: Couleur;
+}
+
 /** Une instruction d'un code */
 export type Instruction =
 	| { kind: 'flèche'; sens: Sens }
@@ -89,6 +108,13 @@ export interface RobotSpec extends RobotScene {
 	produire: boolean;
 	/** Un code le plus court jusqu'à l'arrivée (question seulement) ; null sinon */
 	solution: Instruction[] | null;
+	/**
+	 * `executer:` (outil n° 104) : le code que suit le robot ; une question, l'élève touche la
+	 * case où il s'arrête ; null sinon
+	 */
+	executer: Instruction[] | null;
+	/** Cases colorées (`couleurs:`) */
+	couleurs: CaseColoree[];
 }
 
 /** Message situé, à destination de l'AUTEUR (jamais montré à l'élève) */

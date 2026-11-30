@@ -286,3 +286,37 @@ describe('buildSerie — motif à continuer (chantier `outil-motif-suivant`)', (
 		expect(serie.solution).not.toMatch(/case\s*:/);
 	});
 });
+
+describe('buildSerie — robot à exécuter (outil n° 104)', () => {
+	const MODELE = new Map([
+		[
+			'executer',
+			modele(
+				'executer',
+				[
+					'Où s’arrête le robot ?',
+					'',
+					'```robot',
+					'quadrillage: 6 x 5',
+					'codage: avance-pivote',
+					'départ: 1, 1, droite',
+					'executer: avance de 3, pivote à gauche, avance de 2',
+					'couleurs: rouge 4, 3',
+					'```'
+				].join('\n')
+			)
+		]
+	]);
+
+	it('énoncé : le bloc et son code, sans case: ; corrigé : la case d’arrivée en vert, le code dessous', () => {
+		const serie = buildSerie(MODELE, [{ templateId: 'executer', seed: 1 }]);
+		expect(serie.statement).toContain('executer: avance de 3');
+		expect(serie.statement).not.toMatch(/case\s*:/);
+		expect(serie.solution).not.toContain('executer:');
+		expect(serie.solution).toContain('arrivée: 4, 3');
+		expect(serie.solution).toContain('couleurs: rouge 4, 3');
+		expect(serie.solution).toMatch(
+			/Code : \*\*avance de 3, pivote à gauche, avance de 2\*\*, le robot s’arrête sur la case verte\./
+		);
+	});
+});

@@ -5,7 +5,10 @@
  * Le quadrillage de cases (cases grises, case verte, le robot sur sa case de départ, son nez
  * dans son sens en avance-pivote). Robot à produire (`produire: oui`) : en dessous,
  * « Écris le code : » et 15 cases vides, à remplir à la main (BO du CE1 : quinze instructions
- * au plus). Cases plus larges en avance-pivote (« avance de 3 » s'y écrit).
+ * au plus). Cases plus larges en avance-pivote (« avance de 3 » s'y écrit). Robot à exécuter
+ * (`executer:`, outil n° 104) : le code en texte au-dessus, « Fais une croix dans la case où le
+ * robot s'arrête. » dessous. Cases colorées (`couleurs:`) : leur teinte et leur lettre (R, B…),
+ * lisible en noir et blanc.
  *
  * Formes Typst natives (`#place(rect(…))`, `polygon`), ni paquet ni image ; la case verte a
  * aussi un bord épais, pour rester visible imprimée en noir et blanc.
@@ -16,10 +19,14 @@
  * @module ubumark/generators/robot-typst
  */
 
+import { ecrireCode } from '../utils/robot-moteur';
 import {
+	LETTRE_COULEUR,
 	ROBOT_MAX_INSTRUCTIONS,
 	ROBOT_UNAVAILABLE,
 	type Case,
+	type CaseColoree,
+	type Couleur,
 	type RobotNode,
 	type RobotScene,
 	type Sens
@@ -35,6 +42,18 @@ const UNAVAILABLE_TYPST = `#block(${FRAME})[${ROBOT_UNAVAILABLE}]`;
 
 /** La consigne au-dessus des cases du code, sur la fiche */
 export const ROBOT_ECRIS_LE_CODE = 'Écris le code :';
+
+/** La consigne sous le quadrillage d'un robot à exécuter */
+export const ROBOT_FAIS_UNE_CROIX = 'Fais une croix dans la case où le robot s’arrête.';
+
+/** Teintes claires des cases colorées : la lettre reste lisible dessus */
+const TEINTE: Record<Couleur, string> = {
+	rouge: 'rgb("#f4a6a6")',
+	bleu: 'rgb("#a9c8f0")',
+	jaune: 'rgb("#f6e58d")',
+	orange: 'rgb("#f8c291")',
+	violet: 'rgb("#cdb4e8")'
+};
 
 /** Côté d'une case du quadrillage (cm), au plus */
 const CASE_CM = 0.8;
@@ -79,8 +98,8 @@ const cm = (value: number) => `${Number(value.toFixed(4))}cm`;
 
 const memeCase = (a: Case, b: Case) => a.col === b.col && a.ligne === b.ligne;
 
-/** Le quadrillage, ses cases grises et verte, le robot */
-function quadrillageTypst(scene: RobotScene): string {
+/** Le quadrillage, ses cases grises, verte et colorées, le robot */
+function quadrillageTypst(scene: RobotScene, couleurs: readonly CaseColoree[] = []): string {
 	const k = Math.min(CASE_CM, LARGEUR_MAX_CM / scene.colonnes, HAUTEUR_MAX_CM / scene.lignes);
 	/** Repère du bloc ((1, 1) en bas à gauche) → coin haut gauche de la boîte */
 	const left = (c: Case) => (c.col - 1) * k;
@@ -94,7 +113,14 @@ function quadrillageTypst(scene: RobotScene): string {
 			const c = { col, ligne };
 			const grise = scene.interdites.some((g) => memeCase(g, c));
 			const verte = scene.arrivee !== null && memeCase(scene.arrivee, c);
-			const fill = grise ? 'luma(150)' : verte ? 'rgb("#b7e1bd")' : 'white';
+			const coloree = couleurs.find((x) => memeCase(x, c));
+			const fill = grise
+				? 'luma(150)'
+				: verte
+					? 'rgb("#b7e1bd")'
+					: coloree
+						? TEINTE[coloree.couleur]
+						: 'white';
 			parts.push(
 				place(
 					left(c),
@@ -103,6 +129,16 @@ function quadrillageTypst(scene: RobotScene): string {
 				)
 			);
 		}
+	}
+	// La lettre d'une case colorée, dans son coin haut gauche (le robot peut occuper le centre)
+	for (const c of couleurs) {
+		parts.push(
+			place(
+				left(c) + 0.06 * k,
+				top(c) + 0.02 * k,
+				`text(size: ${Number((k * 11).toFixed(1))}pt, weight: "bold")[${LETTRE_COULEUR[c.couleur]}]`
+			)
+		);
 	}
 	if (scene.arrivee !== null) {
 		// Bord épais de la case verte, par-dessus ses voisines (visible en noir et blanc)
@@ -157,13 +193,22 @@ function casesDuCodeTypst(scene: RobotScene): string {
 	].join('\n');
 }
 
-/** Typst d'un bloc ```robot : le quadrillage ; à produire, les cases du code en dessous */
+/**
+ * Typst d'un bloc ```robot : le quadrillage ; à produire, les cases du code en dessous ; à
+ * exécuter, le code au-dessus et la consigne dessous
+ */
 export function generateRobotTypst(node: RobotNode): string {
 	const spec = node.spec;
 	if (node.errors.length > 0 || spec === null) return UNAVAILABLE_TYPST;
-	const figure = ['#align(center)[#block(breakable: false)[', quadrillageTypst(spec), ']]'].join(
-		'\n'
-	);
+	const figure = [
+		'#align(center)[#block(breakable: false)[',
+		quadrillageTypst(spec, spec.couleurs),
+		']]'
+	].join('\n');
+	if (spec.executer !== null) {
+		const code = ecrireCode(spec.executer, spec.codage);
+		return [`*Code :* ${code}`, '', figure, '', ROBOT_FAIS_UNE_CROIX].join('\n');
+	}
 	if (!spec.produire) return figure;
 	return [figure, '', casesDuCodeTypst(spec)].join('\n');
 }

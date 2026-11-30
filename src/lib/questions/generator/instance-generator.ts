@@ -77,7 +77,7 @@ import {
 	hasRobotToProduce,
 	parseRobotContent
 } from '#lib/ubumark/parser/robot-parser.ts';
-import { readExpectedRobotAnswer } from '#lib/ubumark/utils/robot-answer.ts';
+import { robotExpectedText } from '#lib/ubumark/utils/robot-answer.ts';
 import { avecGraines, hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import {
 	ecrireChemin,
@@ -320,7 +320,14 @@ function hintSeed(seed: number): number {
 }
 
 /** Erreurs d'un bloc robot qui tiennent au tirage (`robotSceneImpossible`) */
-const ROBOT_TIRAGE_ERRORS = [/aucun code de/, /l’arrivée est le départ/, /est sur une case grise/];
+const ROBOT_TIRAGE_ERRORS = [
+	/aucun code de/,
+	/l’arrivée est le départ/,
+	/est sur une case grise/,
+	// Robot à exécuter (outil n° 104) : le code tiré le fait sortir ou buter
+	/le robot sort du quadrillage/,
+	/le robot bute sur une case grise/
+];
 
 const ROBOT_RANDOM_MESSAGE =
 	'Robot à produire : pas de {{random:…}} dans le bloc ```robot (le tirage ne pourrait pas être vérifié) ; utiliser une variable';
@@ -1365,7 +1372,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 							return child.spec !== null && child.caseIndex !== undefined ? [child.caseIndex] : [];
 						}
 						if (child.type === 'robot') {
-							return child.spec?.produire && child.caseIndex !== undefined ? [child.caseIndex] : [];
+							return (child.spec?.produire || child.spec?.executer) && child.caseIndex !== undefined
+								? [child.caseIndex]
+								: [];
 						}
 						if (child.type === 'labyrinthe') {
 							return child.spec?.parcourir && child.caseIndex !== undefined
@@ -1832,8 +1841,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 												? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
 													buildAnswer.answer)
 												: buildAnswer.kind === 'robot'
-													? (readExpectedRobotAnswer(buildAnswer.answer)?.solution ??
-														buildAnswer.answer)
+													? robotExpectedText(buildAnswer.answer)
 													: buildAnswer.answer;
 				}
 				// Erreurs prévues : réponses résolues comme l'attendu ; messages plus bas,

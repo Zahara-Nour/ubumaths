@@ -22,6 +22,11 @@
 	  rejouant. Pas de bouton « Essayer » (phase 0, Q4) : le trajet se voit après la validation,
 	  vert s'il arrive, rouge sinon, le trajet d'un code juste en pointillés.
 	- Hors question (aperçu, cours) : le geste libre, rien de jugé.
+	- Robot à exécuter (`executer:`, outil n° 104) : le code en cartes qu'on ne touche pas,
+	  au-dessus du quadrillage ; l'élève touche la case où le robot s'arrête (réponse `4,3`) ;
+	  toucher une autre case y déplace la croix, retoucher la même l'efface. Validé : le trajet
+	  du code, le robot sur son arrivée, la bonne case en vert, celle de l'élève en rouge si elle
+	  est fausse.
 
 	@module components/markdown/nodes/RobotCode
 -->
@@ -34,12 +39,17 @@
 
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { readExpectedRobotAnswer } from '#lib/ubumark/utils/robot-answer.ts';
+	import {
+		ecrireCaseTouchee,
+		lireCaseTouchee,
+		readExpectedRobotAnswer
+	} from '#lib/ubumark/utils/robot-answer.ts';
 	import { ecrireCode, lireCode, simuler } from '#lib/ubumark/utils/robot-moteur.ts';
 	import {
 		ROBOT_MAX_AVANCE,
 		ROBOT_MAX_INSTRUCTIONS,
 		ROBOT_UNAVAILABLE,
+		type Case,
 		type Instruction,
 		type RobotNode,
 		type Sens
@@ -168,9 +178,19 @@
 		return cartes.find((c) => c.id === source.id) ?? null;
 	});
 
+	/** Robot à exécuter : la case touchée par l'élève */
+	let touchee = $derived(spec?.executer ? lireCaseTouchee(valeur) : null);
+	/** Robot à exécuter, validé : le trajet du code et la case où il s'arrête */
+	let execution = $derived.by(() => {
+		if (verdict === null || !spec?.executer) return null;
+		const trajet = simuler(spec, spec.executer);
+		const fin = trajet.chemin[trajet.chemin.length - 1];
+		return { trajet, fin, sens: trajet.sens };
+	});
+
 	/** Après la validation : le trajet de l'élève */
 	let trajet = $derived.by(() => {
-		if (verdict === null || spec === null) return null;
+		if (verdict === null || spec === null || spec.executer) return null;
 		const lu = lireCode(valeur, spec.codage);
 		return lu.ok ? simuler(spec, lu.instructions) : null;
 	});
@@ -188,6 +208,14 @@
 	// =============================================================================
 	// Fonctions
 	// =============================================================================
+
+	/** Robot à exécuter : toucher une case la marque, retoucher la même l'efface */
+	function toucherCase(c: Case) {
+		const meme = touchee !== null && touchee.col === c.col && touchee.ligne === c.ligne;
+		const next = meme ? '' : ecrireCaseTouchee(c);
+		if (answer) answer.onChange(next);
+		else libre = next;
+	}
 
 	function instructionDe(carte: Carte): Instruction | null {
 		if (carte.kind === 'flèche') return { kind: 'flèche', sens: carte.sens };
@@ -422,9 +450,50 @@
 			{ROBOT_UNAVAILABLE}
 		</div>
 	{/if}
+{:else if spec.executer !== null}
+	<div
+		class="robot my-3 flex flex-col items-stretch gap-3 rounded-md border-2 p-2 {verdict === true
+			? 'robot-juste'
+			: verdict === false
+				? 'robot-faux'
+				: 'border-transparent'} {className}"
+		role="group"
+		aria-labelledby="{uid}-consigne"
+	>
+		<p id="{uid}-consigne" class="sr-only">Touche la case où le robot s’arrête.</p>
+		<ol
+			class="robot-code-donne flex flex-wrap items-center justify-center gap-2"
+			aria-label="Code du robot"
+		>
+			{#each spec.executer as instruction, k (k)}
+				<li
+					class="robot-carte robot-carte-lue"
+					class:robot-carte-fleche={instruction.kind === 'flèche'}
+				>
+					{texteCarte(
+						instruction.kind === 'avance' ? { kind: 'avance', pas: instruction.pas } : instruction
+					)}
+				</li>
+			{/each}
+		</ol>
+		<div class="mx-auto w-full max-w-md">
+			<RobotQuadrillage
+				scene={execution ? { ...spec, arrivee: execution.fin } : spec}
+				couleurs={spec.couleurs}
+				toucher={verrouille ? undefined : toucherCase}
+				marque={verdict === true ? null : touchee}
+				marqueVerdict={verdict}
+				chemin={execution?.trajet.chemin ?? null}
+				robotFin={execution ? { case: execution.fin, sens: execution.sens } : null}
+			/>
+		</div>
+		{#if verdict !== null}
+			<p class="sr-only" role="status">{verdict ? 'réponse juste' : 'réponse fausse'}</p>
+		{/if}
+	</div>
 {:else if !spec.produire}
 	<div class="robot my-3 {className}">
-		<RobotQuadrillage scene={spec} />
+		<RobotQuadrillage scene={spec} couleurs={spec.couleurs} />
 	</div>
 {:else}
 	<div

@@ -203,6 +203,8 @@ function reponse(
 const CASE_LINE = /^\s*case\s*:/;
 /** `produire: oui` d'un robot : retirée au corrigé (le quadrillage seul) */
 const PRODUIRE_LINE = /^\s*produire\s*:/i;
+/** `executer:` d'un robot à exécuter : `arrivée:` au corrigé (la case d'arrivée en vert) */
+const EXECUTER_LINE = /^(\s*)ex[ée]cuter\s*:/i;
 /** `parcourir: oui` d'un labyrinthe : `solution: oui` au corrigé (le bon chemin teinté) */
 const PARCOURIR_LINE = /^\s*parcourir\s*:/i;
 const SOLUTION_LINE = /^\s*solution\s*:/i;
@@ -581,7 +583,10 @@ function trousAFiger(
  * Robots à produire (```robot, `produire: oui`) : à l'énoncé, le bloc sans `case:` (le PDF
  * dessine le quadrillage, puis « Écris le code : » et 15 cases vides) ; au corrigé
  * (`corrige`), le quadrillage seul (`produire:` retirée) et « Un code juste : … » dessous —
- * le CODE de la réponse attendue, jamais la scène qui le précède. Une case par robot. Bloc en
+ * le CODE de la réponse attendue, jamais la scène qui le précède. Robot à exécuter
+ * (`executer:`, outil n° 104) : à l'énoncé, le bloc sans `case:` (le PDF écrit le code et « Fais
+ * une croix… ») ; au corrigé, `executer:` devient `arrivée:` (la case où il s'arrête, en vert) et
+ * « Code : …, le robot s'arrête sur la case verte. » dessous. Une case par robot. Bloc en
  * retrait ou cité, sans fin, illisible, ou réponse attendue illisible → refus.
  */
 function robotsAFiger(
@@ -603,15 +608,25 @@ function robotsAFiger(
 			throw refus(`robot à produire illisible (${node.errors.map((e) => e.message).join(' ; ')})`);
 		}
 		cases += 1;
-		const corps = bloc.body.filter(
-			(ligne) => !CASE_LINE.test(ligne) && !(corrige && PRODUIRE_LINE.test(ligne))
-		);
+		const attendue = instance.blanks?.[node.caseIndex]?.expectedAnswer ?? '';
+		const lu = corrige ? readExpectedRobotAnswer(attendue) : null;
+		if (corrige && lu === null) throw refus('robot à produire : réponse attendue illisible');
+		const arrivee = lu?.mode === 'executer' ? lu.scene.arrivee : null;
+		const corps = bloc.body
+			.filter((ligne) => !CASE_LINE.test(ligne) && !(corrige && PRODUIRE_LINE.test(ligne)))
+			.map((ligne) => {
+				const executer = EXECUTER_LINE.exec(ligne);
+				if (!executer || arrivee === null) return ligne;
+				return `${executer[1]}arrivée: ${arrivee.col}, ${arrivee.ligne}`;
+			});
 		const suite: string[] = [];
-		if (corrige) {
-			const attendue = instance.blanks?.[node.caseIndex]?.expectedAnswer ?? '';
-			const lu = readExpectedRobotAnswer(attendue);
-			if (lu === null) throw refus('robot à produire : réponse attendue illisible');
-			suite.push('', `Un code juste : **${lu.solution}**`);
+		if (lu !== null) {
+			suite.push(
+				'',
+				lu.mode === 'executer'
+					? `Code : **${lu.solution}**, le robot s’arrête sur la case verte.`
+					: `Un code juste : **${lu.solution}**`
+			);
 		}
 		// Corps du bloc, sa fin (```), puis le code juste au corrigé
 		const fin = bloc.startIndex + bloc.body.length + 1;
