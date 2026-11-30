@@ -90,6 +90,12 @@ export interface FigureFrame {
 export interface FigureSceneOptions {
 	/** Séparateur décimal des graduations : virgule en français (défaut), point en anglais */
 	locale?: ContentLocale;
+	/**
+	 * Agrandissement des noms et graduations à l'écran (`figureLabelScale`, figure
+	 * réduite sur téléphone) : les nombres de graduation qui se toucheraient à
+	 * cette taille sont espacés. 1 par défaut ; sans effet sur le PDF.
+	 */
+	labelScale?: number;
 }
 
 export interface FigureScene {
@@ -616,18 +622,19 @@ interface LabelMetrics {
 
 const CM_PER_PT = 2.54 / 72;
 
-function screenMetrics(size: FigureSize, w: FigureWindow): LabelMetrics {
+/** `scale` : agrandissement des noms et graduations à l'écran (`figureToSvg`) */
+function screenMetrics(size: FigureSize, w: FigureWindow, scale: number): LabelMetrics {
 	return {
 		perUnit: FIGURE_PIXEL_WIDTH[size] / (w.xMax - w.xMin),
 		nameGap: (pointSize) => ({ gap: pointSize + 3, diagonal: pointSize + 2 }),
-		nameCharWidth: 8,
-		nameHeight: CAP_HEIGHT_EM * FIGURE_LABEL_FONT_PX,
-		tickCharWidth: 6,
-		tickHeight: CAP_HEIGHT_EM * 10,
+		nameCharWidth: 8 * scale,
+		nameHeight: CAP_HEIGHT_EM * FIGURE_LABEL_FONT_PX * scale,
+		tickCharWidth: 6 * scale,
+		tickHeight: CAP_HEIGHT_EM * 10 * scale,
 		// Ligne de base à 13 px sous l'axe ; étiquettes à 5 px à gauche (`figure-svg.ts`)
-		xTickGap: 13 - CAP_HEIGHT_EM * 10,
-		yTickGap: 5,
-		pad: 2
+		xTickGap: (13 - CAP_HEIGHT_EM * 10) * scale,
+		yTickGap: 5 * scale,
+		pad: 2 * scale
 	};
 }
 
@@ -710,7 +717,9 @@ export function buildFigureFrame(
 	size: FigureSize,
 	locale: ContentLocale = 'fr',
 	/** Noms de points : une étiquette de graduation qui en chevauche un est omise */
-	names: NamedPoint[] = []
+	names: NamedPoint[] = [],
+	/** Agrandissement à l'écran (`FigureSceneOptions.labelScale`) */
+	screenScale = 1
 ): FigureFrame | null {
 	if (!header.axes && header.grid === null) return null;
 	const grid = header.grid
@@ -722,7 +731,7 @@ export function buildFigureFrame(
 	const yAxisX = w.xMin <= 0 && 0 <= w.xMax ? 0 : w.xMin > 0 ? w.xMin : w.xMax;
 	const originVisible = xAxisY === 0 && yAxisX === 0;
 
-	const media = [screenMetrics(size, w), pdfMetrics(size, w)];
+	const media = [screenMetrics(size, w, screenScale), pdfMetrics(size, w)];
 	const hiddenByName = (axis: 'x' | 'y', value: number, text: string): boolean =>
 		media.some((m) => {
 			const box = tickBox(axis, value, text, axis === 'x' ? xAxisY : yAxisX, m);
@@ -884,7 +893,8 @@ export function buildFigureScene(
 				window,
 				node.header.size,
 				options.locale,
-				node.header.axes ? namedPoints(figure, elements, positions) : []
+				node.header.axes ? namedPoints(figure, elements, positions) : [],
+				options.labelScale
 			),
 			viewport: { ...window },
 			elements,
@@ -902,6 +912,27 @@ export function buildFigureScene(
  * `etiquettes-codes`. Un côté choisi par l'auteur (`etiquette=`) garde sa place. La figure de la
  * scène est modifiée : à n'appeler que sur une scène que l'on vient de construire
  */
+/**
+ * Repère recalculé pour un agrandissement à l'écran (`FigureSceneOptions.labelScale`),
+ * sans réinterpréter la figure : la vue le refait quand sa largeur change.
+ */
+export function withScreenScale(
+	scene: FigureScene,
+	header: FigureNode['header'],
+	labelScale: number
+): FigureScene {
+	if (!scene.frame?.axes || !header.window) return scene;
+	const frame = buildFigureFrame(
+		header,
+		header.window,
+		header.size,
+		scene.locale,
+		namedPoints(scene.figure, scene.elements, scene.positions),
+		labelScale
+	);
+	return { ...scene, frame };
+}
+
 export function withLabelPositions(
 	scene: FigureScene,
 	byName: ReadonlyMap<string, LabelPosition>

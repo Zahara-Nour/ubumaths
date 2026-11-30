@@ -17,6 +17,12 @@ A = point(1, 1)
 B = point(6, 1, etiquette="bas")
 texte(4, 4, "abc")`;
 
+const AXES_SOURCE = `fenetre: -1 ; 8 ; -1 ; 5
+taille: grande
+axes: oui
+---
+A = point(5, 3)`;
+
 let mains: HTMLElement[] = [];
 function mainElement(widthPx: number): HTMLElement {
 	const main = document.body.appendChild(document.createElement('main'));
@@ -64,5 +70,25 @@ describe('FigureBlock — noms lisibles sur téléphone (n° 37)', () => {
 		const svg = await svgOf(screen.container);
 		expect(svg.getBoundingClientRect().width).toBeCloseTo(560, 0);
 		expect(screenFontPx(svg, 'A')).toBeCloseTo(13, 0);
+	});
+
+	it('repère dans 340 px : graduations à ~10 px, marge de 26 px à l’écran', async () => {
+		const node = parseFigureContent(AXES_SOURCE);
+		const screen = await render(FigureBlock, { target: mainElement(340), props: { node } });
+		const svg = await svgOf(screen.container);
+		await expect.poll(() => screenFontPx(svg, '2')).toBeGreaterThan(9);
+		expect(screenFontPx(svg, '2')).toBeLessThan(11);
+		expect(screenFontPx(svg, 'A')).toBeGreaterThan(12);
+		// Marge (flèches, graduations) : 26 px à l'écran, quelle que soit la réduction
+		const window = svg.querySelector('svg') as SVGSVGElement;
+		const reduction = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+		expect(window.x.baseVal.value * reduction).toBeCloseTo(26, 0);
+	});
+
+	it('repère affiché en entier (800 px) : graduations à 10 px, comme avant', async () => {
+		const node = parseFigureContent(AXES_SOURCE);
+		const screen = await render(FigureBlock, { target: mainElement(800), props: { node } });
+		const svg = await svgOf(screen.container);
+		expect(screenFontPx(svg, '2')).toBeCloseTo(10, 0);
 	});
 });
