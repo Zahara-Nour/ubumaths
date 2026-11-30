@@ -3,7 +3,7 @@
 	"title": "Raisonner sans tout résoudre",
 	"description": "Utiliser une égalité ou une inégalité sans calculer l'inconnue : la valeur de 6x + 10 quand 3x + 5 = 14 (le multiple d'une égalité), le plus petit entier n tel que an − b > c (seuil non entier) (pièges : second membre non multiplié, terme sans x oublié, borne stricte)",
 	"grades": ["2"],
-	"level": 1,
+	"level": 8,
 	"delay": 60,
 	"status": "draft",
 	"variations": [

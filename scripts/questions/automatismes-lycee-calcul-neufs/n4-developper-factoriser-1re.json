@@ -3,7 +3,7 @@
 	"title": "Développer, factoriser, réduire (1re)",
 	"description": "Développer a(x − p)² + q avec a négatif ou fractionnaire, factoriser quand le facteur commun se cache (a − x = −(x − a), différence de deux carrés), reconnaître la forme factorisée d'un trinôme : −2(x − 3)² + 1, ½(x + 4)² − 3, (x − a)(bx + c) − (a − x)(dx + e), (2x + 3)(x − 1) + 4x² − 9, 2x² − x − 3",
 	"grades": ["1_SPE"],
-	"level": 1,
+	"level": 14,
 	"delay": 120,
 	"status": "draft",
 	"variations": [

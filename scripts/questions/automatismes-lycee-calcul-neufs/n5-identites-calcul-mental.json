@@ -3,7 +3,7 @@
 	"title": "Calculer mentalement avec une identité remarquable",
 	"description": "Différence de deux carrés de nombres proches, produit (b + k)(b − k) avec b = 100 ou 50 : 21² − 20², 53² − 47², 101 × 99, 54 × 46 (pièges : carré d'une différence ou d'une somme, facteur oublié, carré du petit nombre ajouté ou oublié)",
 	"grades": ["3"],
-	"level": 1,
+	"level": 13,
 	"delay": 60,
 	"status": "draft",
 	"variations": [
