@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-11-30, phase 0 en cours (aucun code)._
 
-- **État** : phase 0 ; décisions 1 à 2 tranchées (ci-dessous) ; aucun worktree.
+- **État** : phase 0 ; décisions 1 à 3 tranchées (ci-dessous), maquettes publiées ; aucun worktree.
 - **Prochaine action** : obtenir les réponses aux questions ouvertes, puis écrire les comportements (nominal / limite / erreur).
-- **En attente de David** : adresse de la page, roue/nuage (maquettes ?), listes préparées en v1 ou v2, progression sur la roue, notions hors programme.
+- **En attente de David** : maquette retenue, notions hors programme, question d'accès, validation des comportements.
 - **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 (0 ligne) : « Vu en classe » sera vide tant que les séances ne sont pas cochées.
 - **Worktree / branche** : aucun.
 
@@ -36,13 +36,19 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
 2. **Notions pas encore vues en classe : accessibles, en retrait** (bulles plus pâles), jamais
    cachées (David : « je te suis », 2026-11-30).
 
+3. **Recos suivies** (David : « je suis tes recos », 2026-11-30) :
+   - `/automaths` devient la page de travail libre ; le catalogue du prof passe à
+     `/automaths/catalogue`.
+   - Choix du thème : roue des branches, puis nuage de bulles des notions de la branche.
+     Maquettes A/B/C publiées pour confirmation : https://claude.ai/artifact/5p4UevNLBJ9UHnt8JDFyNL
+   - Tirage au hasard seul en v1 ; listes préparées dans une deuxième PR.
+   - Progression de l'élève colorée sur la roue : plus tard.
+   - Forme par défaut : Saisie, avec Flash-cards et Contrôle blanc à côté.
+
 ## Questions ouvertes
 
-- Adresse : `/automaths` = travail libre et catalogue prof → `/automaths/catalogue` (reco), ou
-  nouvelle adresse pour le travail libre ?
-- Choix du thème : roue des branches + nuage de bulles des notions (reco) ; maquettes cliquables ?
-- Listes préparées (série rattachée à une notion, modèles dépubliés sautés, tirage complète) : v1
-  ou deuxième PR (reco : tirage seul d'abord) ?
-- Progression de l'élève colorée sur la roue (données d'élèves) : plus tard (reco) ou v1 ?
-- Notions hors programme : montrées (grisées) ou non ?
-- Forme par défaut : Saisie, avec Flash-cards et Contrôle blanc à côté (reco).
+- Notions hors programme : montrées (grisées) ou non ? (pas de reco donnée : à reposer)
+- Question d'accès (avant tout SQL) : l'élève ne lit pas `journal_entry_points` (policy prof
+  seulement) ; il lit déjà les séances publiées et passées de ses classes actives
+  (`class_journal_entries`) et leurs devoirs (`journal_entry_homework`).
+- Validation des comportements de phase 0 (message du 2026-11-30).
