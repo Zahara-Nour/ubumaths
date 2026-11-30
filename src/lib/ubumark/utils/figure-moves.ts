@@ -46,6 +46,8 @@ interface MoveRequest {
 	line: number;
 	from: string[];
 	to: string[];
+	/** Nom donné au polygone de la pièce dans le script réécrit */
+	pieceName: string;
 }
 
 /** Pièce déplacée, en coordonnées mathématiques */
@@ -80,8 +82,17 @@ export const MOVE_CALL = 'deplacer';
 
 const MOVE_SYNTAX = 'deplacer(A, B, C, vers=(D, E, F))';
 
-/** Écart de longueur toléré, en part de la plus grande distance (sommets arrondis au millième) */
+/** Écart de longueur toléré, en part de la distance comparée */
 const CONGRUENCE_TOLERANCE = 0.005;
+
+/** Écart de longueur toujours toléré (sommets arrondis au millième) */
+const CONGRUENCE_FLOOR = 0.003;
+
+/** Aire sous laquelle la pièce est plate, en part du carré de sa plus grande distance */
+const FLAT_SHARE = 1e-6;
+
+/** Préfixe du nom du polygone de la pièce : la retrouver sans ambiguïté après l'exécution */
+const PIECE_NAME_PREFIX = '__deplacer_piece_';
 
 /** Part de la durée prise par le glissement quand la pièce tourne aussi */
 const GLIDE_SHARE = 0.6;
@@ -100,7 +111,7 @@ function namesOf(exprs: readonly DslExpr[]): string[] | null {
 }
 
 /** Lire un `deplacer(…)` posé seul sur sa ligne ; une erreur d'auteur sinon */
-function readRequest(call: DslFunctionCallExpr): MoveRequest | MoveIssue {
+function readRequest(call: DslFunctionCallExpr, index: number): MoveRequest | MoveIssue {
 	const line = call.line;
 	const fail = (reason: string): MoveIssue => ({ line, reason: `deplacer() : ${reason}` });
 	const from = namesOf(call.args);
@@ -114,7 +125,7 @@ function readRequest(call: DslFunctionCallExpr): MoveRequest | MoveIssue {
 		return fail(
 			`vers=(…) donne autant de sommets que la pièce (${from.length} ici, ${to.length} reçu(s))`
 		);
-	return { line, from, to };
+	return { line, from, to, pieceName: `${PIECE_NAME_PREFIX}${index}` };
 }
 
 function identifier(name: string, line: number): DslExpr {
@@ -132,18 +143,19 @@ function rewrite(call: DslFunctionCallExpr, req: MoveRequest): DslStatement[] {
 	ghostArgs.set('trait', { kind: 'string', value: 'tirets', line });
 	const pieceArgs = new Map(call.namedArgs);
 	pieceArgs.delete('vers');
-	const polygon = (names: string[], namedArgs: Map<string, DslExpr>): DslStatement => ({
-		kind: 'exprStatement',
-		line,
-		expr: {
-			kind: 'call',
-			name: 'polygone',
-			args: names.map((name) => identifier(name, line)),
-			namedArgs,
-			line
-		}
+	const polygon = (names: string[], namedArgs: Map<string, DslExpr>): DslExpr => ({
+		kind: 'call',
+		name: 'polygone',
+		args: names.map((name) => identifier(name, line)),
+		namedArgs,
+		line
 	});
-	return [polygon(req.from, ghostArgs), polygon(req.to, pieceArgs)];
+	// La pièce est affectée à un nom réservé : un autre polygone(H1, H2, H3) de l'auteur ne la
+	// remplace pas
+	return [
+		{ kind: 'exprStatement', line, expr: polygon(req.from, ghostArgs) },
+		{ kind: 'assignment', line, name: req.pieceName, value: polygon(req.to, pieceArgs) }
+	];
 }
 
 /**
@@ -165,7 +177,7 @@ export function extractMoves(
 			statements.push(stmt);
 			continue;
 		}
-		const read = readRequest(stmt.expr);
+		const read = readRequest(stmt.expr, requests.length);
 		if ('reason' in read) return { issue: read };
 		requests.push(read);
 		statements.push(...rewrite(stmt.expr, read));
@@ -182,27 +194,53 @@ function distance(a: Pt, b: Pt): number {
 	return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
-/** Aire signée (positive dans le sens direct des maths) */
-function signedArea(pts: Pt[]): number {
-	let s = 0;
-	for (let i = 0; i < pts.length; i++) {
-		const a = pts[i];
-		const b = pts[(i + 1) % pts.length];
-		s += a.x * b.y - b.x * a.y;
-	}
-	return s / 2;
-}
-
 /** Les deux pièces ont-elles les mêmes distances entre sommets correspondants ? */
 function sameShape(from: Pt[], to: Pt[]): boolean {
-	let max = 0;
 	for (let i = 0; i < from.length; i++)
-		for (let j = i + 1; j < from.length; j++) max = Math.max(max, distance(from[i], from[j]));
-	const tolerance = Math.max(1e-9, CONGRUENCE_TOLERANCE * max);
-	for (let i = 0; i < from.length; i++)
-		for (let j = i + 1; j < from.length; j++)
-			if (Math.abs(distance(from[i], from[j]) - distance(to[i], to[j])) > tolerance) return false;
+		for (let j = i + 1; j < from.length; j++) {
+			const d = distance(from[i], from[j]);
+			const tolerance = Math.max(CONGRUENCE_FLOOR, CONGRUENCE_TOLERANCE * d);
+			if (Math.abs(d - distance(to[i], to[j])) > tolerance) return false;
+		}
 	return true;
+}
+
+function maxDistance(pts: Pt[]): number {
+	let max = 0;
+	for (let i = 0; i < pts.length; i++)
+		for (let j = i + 1; j < pts.length; j++) max = Math.max(max, distance(pts[i], pts[j]));
+	return max;
+}
+
+function cross(a: Pt, b: Pt, c: Pt): number {
+	return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+}
+
+/** Le triangle de sommets de la pièce de plus grande aire (indices, double aire signée) */
+function widestTriangle(pts: Pt[]): { corners: [number, number, number]; doubleArea: number } {
+	let corners: [number, number, number] = [0, 1, 2];
+	let doubleArea = 0;
+	for (let i = 0; i < pts.length; i++)
+		for (let j = i + 1; j < pts.length; j++)
+			for (let k = j + 1; k < pts.length; k++) {
+				const c = cross(pts[i], pts[j], pts[k]);
+				if (Math.abs(c) > Math.abs(doubleArea)) {
+					doubleArea = c;
+					corners = [i, j, k];
+				}
+			}
+	return { corners, doubleArea };
+}
+
+/**
+ * Sens du plus grand triangle de sommets de la pièce de départ, comparé au même triangle à
+ * l'arrivée : les distances étant les mêmes, des sens contraires veulent dire « miroir ». Plus sûr
+ * que l'aire signée, qui s'annule pour un polygone croisé.
+ */
+function isMirrored(from: Pt[], to: Pt[]): boolean {
+	const { corners, doubleArea } = widestTriangle(from);
+	const [i, j, k] = corners;
+	return Math.sign(doubleArea) !== Math.sign(cross(to[i], to[j], to[k]));
 }
 
 function positionOf(figure: Figure, symbols: SymbolTable, name: string): Pt | null {
@@ -215,18 +253,10 @@ function positionOf(figure: Figure, symbols: SymbolTable, name: string): Pt | nu
 	return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
 }
 
-/** Id du polygone de la pièce : le dernier dont les sommets sont ceux d'arrivée, dans l'ordre */
-function pieceId(figure: Figure, symbols: SymbolTable, to: string[]): string | null {
-	const ids = to.map((name) => symbols.get(name)?.figureId);
-	const polygons = figure
-		.getAllElements()
-		.filter(
-			(el) =>
-				el.type === 'polygon' &&
-				el.dependsOn.length === ids.length &&
-				el.dependsOn.every((id, i) => id === ids[i])
-		);
-	return polygons.at(-1)?.id ?? null;
+/** Id du polygone de la pièce, par le nom réservé que lui donne la réécriture */
+function pieceId(figure: Figure, symbols: SymbolTable, pieceName: string): string | null {
+	const id = symbols.get(pieceName)?.figureId;
+	return id && figure.getElementById(id)?.type === 'polygon' ? id : null;
 }
 
 /** Pièces déplacées, une fois le script exécuté ; erreur d'auteur si elles ne se superposent pas */
@@ -246,10 +276,14 @@ export function resolveMoves(
 		if (unknown !== undefined) return fail(`« ${unknown} » n'est pas un point de la figure`);
 		const a = positions.slice(0, req.from.length) as Pt[];
 		const b = positions.slice(req.from.length) as Pt[];
+		// Plate : tous ses sommets presque alignés (l'aire signée, nulle pour une pièce en 8, ne dit rien)
+		const size = maxDistance(a);
+		if (Math.abs(widestTriangle(a).doubleArea) <= 2 * FLAT_SHARE * size * size)
+			return fail('la pièce est plate (sommets alignés) : rien à déplacer');
 		if (!sameShape(a, b)) return fail('les deux pièces ne sont pas superposables');
-		if (Math.sign(signedArea(a)) !== Math.sign(signedArea(b)))
+		if (isMirrored(a, b))
 			return fail('il faudrait retourner la pièce (son image dans un miroir) : pas pris en charge');
-		const elementId = pieceId(figure, symbols, req.to);
+		const elementId = pieceId(figure, symbols, req.pieceName);
 		if (!elementId) return fail('la pièce n’a pas pu être dessinée');
 		moves.push({ elementId, from: a, to: b });
 	}
@@ -285,9 +319,12 @@ export function moveToSvg(move: FigureMove, toSvg: (x: number, y: number) => Pt)
 	const to = move.to.map((p) => toSvg(p.x, p.y));
 	const c0 = centroid(from);
 	const c1 = centroid(to);
-	// Direction centre → premier sommet (jamais nulle : la pièce a une aire)
-	const a0 = Math.atan2(from[0].y - c0.y, from[0].x - c0.x);
-	const a1 = Math.atan2(to[0].y - c1.y, to[0].x - c1.x);
+	// Direction centre → sommet le plus éloigné du centre (jamais nulle : la pièce n'est pas plate)
+	let far = 0;
+	for (let i = 1; i < from.length; i++)
+		if (distance(from[i], c0) > distance(from[far], c0)) far = i;
+	const a0 = Math.atan2(from[far].y - c0.y, from[far].x - c0.x);
+	const a1 = Math.atan2(to[far].y - c1.y, to[far].x - c1.x);
 	return {
 		elementId: move.elementId,
 		fromX: c0.x,

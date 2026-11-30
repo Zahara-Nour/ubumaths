@@ -920,9 +920,7 @@ départ en tirets, sans remplissage, et la pièce à sa place d'**arrivée** ave
 Le dessin fixe est donc l'image finale (PDF, toile de `deplacable:`, « réduire les animations »).
 La scène porte `moves` (`resolveMoves` : translation puis rotation qui superposent les deux pièces),
 `figureToSvg` les rend en `svg.moves` (`moveToSvg`) ; `FigureBlockView` joue le déplacement une fois
-quand la figure entre à l'écran (`playWhenVisible`), en `transform` du polygone (`moveTransform`),
-puis montre un bouton « Rejouer ». Pièces non superposables, ou qu'il faudrait retourner : erreur
-d'auteur, figure non dessinée (retournement refusé par David le 2026-11-30). Exemple dans la fiche
+quand la figure entre à l'écran (`playWhenVisible`, relancé seulement si la figure gagne ou perd ses pièces, pas à chaque largeur), en `transform` du polygone (`moveTransform`), puis montre un bouton « Rejouer » (« Jouer » tant qu'elle n'a pas joué : figure trop haute pour être vue aux trois cinquièmes) ; lecture interrompue → pièce à l'arrivée. « Réduire les animations » suivi en direct (`prefersReducedMotion`). La pièce est retrouvée par un nom réservé (`__deplacer_piece_<n>`), jamais écrit. Pièce plate, pièces non superposables (chaque distance à 0,5 % près, au moins 0,003), ou qu'il faudrait retourner (sens du plus grand triangle de sommets) : erreur d'auteur, figure non dessinée (retournement refusé par David le 2026-11-30). Exemple dans la fiche
 du catalogue (`block-catalog/figure.ts`, « Une pièce découpée qui va à sa place »).
 
 **Figure à compléter** (case « figure » d'une question : la figure de départ que l'élève complète) —

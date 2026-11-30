@@ -159,6 +159,92 @@ describe('deplacer — limites', () => {
 	});
 });
 
+describe('deplacer — cas relevés à la revue', () => {
+	const pts = (list: Array<[string, number, number]>) =>
+		list.map(([n, x, y]) => `${n} = point(${x}, ${y}, visible=faux)`).join('\n');
+
+	it('un polygone(H1, H2, H3) de l’auteur écrit après : c’est la pièce qui bouge', () => {
+		const result = build(
+			`${TRANSLATION}\ndeplacer(D1, D2, D3, vers=(H1, H2, H3), remplissage="orange")\nq = polygone(H1, H2, H3)`
+		);
+		expect(result.errors).toEqual([]);
+		const svg = figureToSvg(result.scene!, 'moyenne');
+		const polygons = svg.shapes.filter((s) => s.kind === 'polygon');
+		expect(polygons).toHaveLength(3);
+		expect(svg.moves![0].elementId).toBe(polygons[1].elementId);
+	});
+
+	it('le nom réservé de la pièce ne s’écrit nulle part (écran, PDF)', () => {
+		const body = `${TRANSLATION}\ndeplacer(D1, D2, D3, vers=(H1, H2, H3))`;
+		const result = build(body);
+		expect(JSON.stringify(figureToSvg(result.scene!, 'moyenne').shapes)).not.toMatch(/deplacer/);
+		expect(result.scene!.ariaLabel).not.toMatch(/deplacer/);
+		expect(generateFigureTypst(content(body))).not.toMatch(/deplacer/);
+	});
+
+	it('pièce plate (sommets alignés) : erreur d’auteur', () => {
+		const result = build(
+			`${pts([
+				['A', 0, 0],
+				['B', 1, 0],
+				['C', 2, 0],
+				['E', 0, 3],
+				['F', 1, 3],
+				['G', 2, 3]
+			])}\ndeplacer(A, B, C, vers=(E, F, G))`
+		);
+		expect(result.errors.map((e) => e.message).join(' | ')).toMatch(/plate/);
+	});
+
+	it('pièce longue et fine déformée sur sa petite dimension : pas superposable', () => {
+		const result = build(
+			`${pts([
+				['A', 0, 0],
+				['B', 6, 0],
+				['C', 0, 0.1],
+				['E', 0, 3],
+				['F', 6, 3],
+				['G', 0, 3.125]
+			])}\ndeplacer(A, B, C, vers=(E, F, G))`
+		);
+		expect(result.errors.map((e) => e.message).join(' | ')).toMatch(/pas superposables/);
+	});
+
+	it('polygone croisé (en 8) vu dans un miroir : refusé, même d’aire signée nulle', () => {
+		const result = build(
+			`${pts([
+				['A', 0, 0],
+				['B', 2, 2],
+				['C', 2, 0],
+				['D', 0, 2],
+				['E', 6, 0],
+				['F', 4, 2],
+				['G', 4, 0],
+				['H', 6, 2]
+			])}\ndeplacer(A, B, C, D, vers=(E, F, G, H))`
+		);
+		expect(result.errors.map((e) => e.message).join(' | ')).toMatch(/retourner/);
+	});
+
+	it('premier sommet au centre de la pièce : l’angle reste juste', () => {
+		// A est le centre de A, B, C, D ; quart de tour direct puis translation
+		const result = build(
+			`${pts([
+				['A', 1, 1],
+				['B', 0, 0],
+				['C', 3, 0],
+				['D', 0, 3],
+				['E', 5, 1],
+				['F', 6, 0],
+				['G', 6, 3],
+				['H', 3, 0]
+			])}\ndeplacer(A, B, C, D, vers=(E, F, G, H))`
+		);
+		expect(result.errors).toEqual([]);
+		expect(figureToSvg(result.scene!, 'moyenne').moves![0].angle).toBeCloseTo(-90, 6);
+	});
+});
+
 describe('deplacer — erreurs d’auteur', () => {
 	const issue = (body: string) =>
 		build(body)

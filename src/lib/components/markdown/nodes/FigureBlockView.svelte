@@ -48,6 +48,7 @@
 	import { moveTransform, type FigureMoveSvg } from '#lib/ubumark/utils/figure-moves.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { RotateCcw } from '@lucide/svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
 
 	interface Props {
 		node: FigureNode;
@@ -125,12 +126,16 @@
 	let moves = $derived(
 		new Map<string, FigureMoveSvg>((drawing?.moves ?? []).map((m) => [m.elementId, m]))
 	);
-	/** « Réduire les animations » : l'image finale, sans lecture */
-	const reduceMotion =
-		typeof window !== 'undefined' &&
-		window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+	/**
+	 * Un booléen, pas la `Map` : `drawing` se recalcule à chaque largeur (noms à taille constante),
+	 * et l'attachment ne doit pas se relancer — ni rejouer — pour autant
+	 */
+	let hasMoves = $derived(moves.size > 0);
+	/** « Réduire les animations » (suivi en direct) : l'image finale, sans lecture ni bouton */
+	let reduceMotion = $derived(prefersReducedMotion.current);
 	/** Avancement du déplacement, de 0 (place de départ) à 1 (arrivée) */
-	let progress = $state(reduceMotion ? 1 : 0);
+	let progress = $state(0);
+	let shownProgress = $derived(reduceMotion ? 1 : progress);
 	let playing = $state(false);
 	let frameRequest = 0;
 
@@ -149,7 +154,7 @@
 
 	/** Première lecture quand la figure entre à l'écran (corrigé qu'on fait défiler) */
 	function playWhenVisible(element: HTMLElement) {
-		if (moves.size === 0 || reduceMotion) return;
+		if (!hasMoves || reduceMotion) return;
 		const observer =
 			typeof IntersectionObserver === 'undefined'
 				? null
@@ -162,10 +167,15 @@
 						{ threshold: 0.6 }
 					);
 		if (observer) observer.observe(element);
-		else requestAnimationFrame(play);
+		else frameRequest = requestAnimationFrame(play);
 		return () => {
 			observer?.disconnect();
 			cancelAnimationFrame(frameRequest);
+			// Lecture interrompue (figure réécrite) : la pièce à l'arrivée, jamais figée en plein vol
+			if (playing) {
+				playing = false;
+				progress = 1;
+			}
 		};
 	}
 </script>
@@ -209,7 +219,7 @@
 			<polygon
 				data-element={s.elementId}
 				points={s.points}
-				transform={move ? moveTransform(move, progress) : undefined}
+				transform={move ? moveTransform(move, shownProgress) : undefined}
 				style:stroke={s.color}
 				stroke-width={s.width}
 				stroke-dasharray={s.dash || undefined}
@@ -341,11 +351,13 @@
 			</svg>
 		{/if}
 
-		{#if moves.size > 0 && !reduceMotion && !playing && progress === 1}
+		<!-- « Jouer » tant que la lecture n'a pas eu lieu : une figure trop haute pour être vue
+		     aux trois cinquièmes ne se lance pas seule -->
+		{#if hasMoves && !reduceMotion && !playing}
 			<div class="mt-1 flex justify-center">
 				<Button variant="outline" size="sm" onclick={play}>
 					<RotateCcw class="size-4" aria-hidden="true" />
-					Rejouer
+					{progress === 1 ? 'Rejouer' : 'Jouer'}
 				</Button>
 			</div>
 		{/if}

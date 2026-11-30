@@ -1,20 +1,19 @@
 ---
 title: Outil 70 — corrigé animé d'un découpage-recollement
 date: 2026-11-30
-status: phase 0 validée le 2026-11-30, code écrit, vérifications avant PR
+status: phase 0 validée le 2026-11-30, code, doc et vérifications faits, PR à ouvrir
 ---
 
 # Chantier `outil-decoupage-anime`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, en cours de code (avant la 1re PR)._
+_Mis à jour le 2026-11-30, revue faite et corrigée, PR en cours d'ouverture._
 
-- **État** : `deplacer(…)` codé et commité sur la branche : `src/lib/ubumark/utils/figure-moves.ts` (réécriture en 2 polygones, superposition, `moveTransform`), branché dans `figure-scene.ts` (`scene.moves`) et `figure-svg.ts` (`svg.moves`) ; animation + bouton « Rejouer » dans `FigureBlockView.svelte` (attachment `playWhenVisible`, autofixer propre). Tests `src/lib/ubumark/__tests__/figure/figure-deplacer.test.ts` : 14 verts.
-- **Prochaine action** : (1) `pnpm check:incremental` (verrou pris par une autre session la dernière fois) ; (2) relancer au calme `construction-arc`, `construction-triangle-rectangle`, `figure-robustesse` (timeouts sous charge, comparer à `origin/main`) ; (3) voir le rendu à l'écran : serveur de dev du worktree (port 5176+), une figure avec `deplacer` dans une page qui rend du Markdown (`/demo/blocs` rend `SHOWCASE_ITEMS` de `#lib/block-catalog/showcase.ts` : ajouter un exemple ? ou l'Atelier), captures début/fin + bouton ; (4) doc : `docs/systeme/ubumark.md` ou la doc du bloc figure (`couvre:`), `pnpm docs:check-a-jour --depuis origin/main` ; aide d'écriture du bloc si elle liste les fonctions ; (5) revue `code-reviewer` (Sonnet), PR, `pnpm pr:merger`.
-- **Push bloqué** : le pre-push exige la doc → mettre à jour `docs/systeme/geometrie/README.md` et `docs/systeme/ubumark.md` (skill `doc-a-jour`) AVANT de pousser ; branche commitée en local seulement (2 commits).
+- **État** : `deplacer(…)` codé, branche à jour d'`origin/main` (conflits `labelFontPx` / outil 37 résolus, `line` des expressions DSL ajouté) ; check:incremental 0, 359 tests figure/construction verts (les timeouts venaient de la charge), cliquet tenu ; rendu vu en WebKit (glissement, « Rejouer », réduire les animations = image finale) ; exemple ajouté à la fiche du catalogue `figure.ts` ; doc `ubumark.md`, `geometrie/README.md`, `utilitaires-et-demos.md` à jour, garde verte. Revue `code-reviewer` : 8 findings corrigés (attachment relancé à chaque largeur → booléen `hasMoves` + pièce à l'arrivée si lecture interrompue ; bouton « Jouer » ; pièce plate ; miroir par le plus grand triangle ; tolérance par distance ; pièce retrouvée par nom réservé ; `prefersReducedMotion`), 5 tests prouvés rouges sans le correctif.
+- **Prochaine action** : PR, `pnpm pr:merger <n>`, puis versement du journal (outil 70 livré) et ligne de `docs/wip/outils-lots.md` / `outils-manquants.md`.
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que `figure-rendu` : `merge origin/main` avant la PR. Tests de figures lents quand d'autres sessions tournent (timeouts 5 s, budget 1 000 ms) : pas un bug du lot a priori, à prouver.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-outil-decoupage-anime`, `feat/outil-decoupage-anime`.
 
 ## Contexte
