@@ -9,22 +9,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 4 écrit (PR à ouvrir)._
+_Mis à jour le 2026-11-30, après #3493._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4, probabilités (359, 431, 344, 427), écrit et vérifié
-  (§ 3 nonies), PR en cours sur `feat/questions-1spe-programmes-proba`.
-- **Prochaine action** : merger la PR du lot 4 ; puis brouillons en prod (David, `create-questions --publier`,
-  `--dir` absolu du worktree de rangement), migration de rangement, relecture, publication (comme § 3 octies).
-  Aucun outil neuf : pas de `deploy:prod` à attendre.
-- **En attente de David** : création des brouillons en prod après le merge.
+- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4, probabilités (359, 431, 344, 427), mergé (#3493, § 3 nonies) ;
+  pas encore en base de prod.
+- **Prochaine action** : après les brouillons créés par David, relever leurs `id` en prod, générer la migration de
+  rangement (worktree neuf, comme § 3 octies), puis relecture et publication. Aucun outil neuf : pas de
+  `deploy:prod` à attendre.
+- **En attente de David** : `create-questions --dir <absolu>/scripts/questions/1spe-programmes-4 --publier`
+  (écriture en prod, avec `!`).
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
-  `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
-  du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
-  `$X - \text{mise}$` s'affiche collé (« X −mise ») : un mot hors formule. Essai Playwright hors du dépôt :
-  `baseURL` `localhost` (avec `[::1]`, l'API refuse : « origine ou hôte absent »).
-  Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-proba` · `feat/questions-1spe-programmes-proba`.
+  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Décimaux : `tolérance: 1e-9` ;
+  variable `i` ou `e` = nombre du moteur ; `\ldots`, pas `\dots` ; `eval:` rend un décimal en fraction ;
+  `$X - \text{mise}$` s'affiche collé : un mot hors formule. Essai Playwright hors du dépôt : `baseURL`
+  `localhost`. Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
+- **Worktree / branche** : aucun (celui du lot 4 retiré par `pr:merger`).
 
 ## 1. Relevé (prod, 2026-11-29)
 
