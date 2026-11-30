@@ -153,6 +153,72 @@ describe('rotation sur papier uni — erreurs d’auteur', () => {
 			/O n’est pas visible/
 		);
 	});
+
+	// Revue de 71a : la palette se déduit sur toute la figure, le rapporteur aussi
+	it('une rotation et un symétrique ou un milieu dans la même figure : acceptés', () => {
+		for (const other of ["point B' = symetrie(B, centre=O)", 'point I = milieu(O, A)']) {
+			const source = [
+				'fenetre: 0 ; 10 ; 0 ; 9',
+				"verifier: point A' = rotation(A, centre=O, angle=50)",
+				`verifier: ${other}`,
+				'---',
+				...BODY,
+				'B = point(6, 2)'
+			].join('\n');
+			expect(readConstructionHeader(source).errors).toEqual([]);
+			const written = source.replace(
+				'fenetre: 0 ; 10 ; 0 ; 9',
+				['fenetre: 0 ; 10 ; 0 ; 9', 'outils: point, droite, compas, rapporteur'].join('\n')
+			);
+			expect(readConstructionHeader(written).errors).toEqual([]);
+		}
+	});
+
+	it('rotation dans un programme de construction : refusée (elle se fait seule)', () => {
+		const source = [
+			'fenetre: 0 ; 10 ; 0 ; 9',
+			'outils: compas, droite, point',
+			"verifier: point A' = rotation(A, centre=O, angle=50)",
+			'verifier: cercle c = cercle(O, passant=A)',
+			'---',
+			...BODY
+		].join('\n');
+		const { errors } = readConstructionHeader(source);
+		expect(errors.map((e) => e.message).join(' ')).toMatch(/rotation/);
+	});
+
+	it('fenêtre trop allongée pour le rapporteur : refusée', () => {
+		const source = [
+			'fenetre: 0 ; 14 ; 0 ; 4',
+			"verifier: point A' = rotation(A, centre=O, angle=50)",
+			'---',
+			'O = point(2, 1)',
+			'A = point(5, 1)'
+		].join('\n');
+		expect(() => assertAuthor(source)).toThrow(/allongée/);
+	});
+
+	it('rapporteur qui sort de la fenêtre en O : refusé', () => {
+		const source = [
+			'fenetre: 0 ; 10 ; 0 ; 9',
+			"verifier: point A' = rotation(A, centre=O, angle=50)",
+			'---',
+			'O = point(0.3, 0.3)',
+			'A = point(4.3, 0.3)'
+		].join('\n');
+		expect(() => assertAuthor(source)).toThrow(/rapporteur/);
+	});
+
+	it('180° près du bord : accepté (le rapporteur n’y sert pas)', () => {
+		const source = [
+			'fenetre: 0 ; 10 ; 0 ; 9',
+			"verifier: point A' = rotation(A, centre=O, angle=180)",
+			'---',
+			'O = point(5, 0.3)',
+			'A = point(8, 0.3)'
+		].join('\n');
+		expect(() => assertAuthor(source)).not.toThrow();
+	});
 });
 
 describe('rotation sur papier uni — jugement', () => {
@@ -170,6 +236,13 @@ describe('rotation sur papier uni — jugement', () => {
 		const circle = cercle(O, A);
 		const objects = [line, circle, point(crossing(line, circle, { x: 0, y: 4 }))];
 		expect(judge(source, objects)).toEqual({ status: 'correct' });
+	});
+
+	it('outils: sans rapporteur : un repère est une réponse forgée', () => {
+		const source = figure("point A' = rotation(A, centre=O, angle=50)", BODY, [
+			'outils: point, droite, compas'
+		]);
+		expect(judge(source, construct(50))).toEqual({ status: 'incorrect' });
 	});
 
 	it('point posé pile au bon endroit sans construction → à l’œil', () => {

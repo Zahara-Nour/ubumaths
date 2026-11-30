@@ -541,7 +541,11 @@ export function judgeConstruction(
 				(c.kind === 'triangle' && c.angles.length > 0) ||
 				(c.kind === 'droite' && bissectriceOf(c.expression) !== null) ||
 				// Outil n° 71a : l'image d'un point par une rotation, sur papier uni
-				(c.kind === 'point' && !shapes?.grid && rotationOf(c.expression) !== null)
+				// (revue : seulement si la palette a le rapporteur)
+				(c.kind === 'point' &&
+					!shapes?.grid &&
+					shapes?.tools?.includes('rapporteur') === true &&
+					rotationOf(c.expression) !== null)
 		);
 	if (!protractor && objects.some((o) => o.kind === 'repere')) return { status: 'incorrect' };
 	// Règle graduée posée (chantier `regle-graduee`) hors d'un segment de longueur donnée :

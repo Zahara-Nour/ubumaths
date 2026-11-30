@@ -49,7 +49,12 @@ import {
 } from './line';
 import { rulerLengthOf } from './segment-length';
 import { circumcenterOf, circumcenterSupportError } from './circle';
-import type { AngleCorrection } from './angle';
+import {
+	protractorFits,
+	protractorRadiusOf,
+	protractorWindowError,
+	type AngleCorrection
+} from './angle';
 import type { ConstructionVerdict, Position } from './judge';
 import { dot, sub, tolerance } from './polygon';
 import { plainPaperSupportError, type FigureShapes } from './symmetry';
@@ -246,7 +251,7 @@ function assertPlainPaper(
 	// Outil n° 71a : l'image par une rotation, au rapporteur et au compas
 	const rotation = rotationOf(check.expression);
 	if (rotation) {
-		const message = rotationSupportError(rotation, shapes);
+		const message = rotationSupportError(rotation, points, shapes);
 		if (message) throw new PointAuthorError(`${label} : ${message}`);
 		return;
 	}
@@ -266,7 +271,11 @@ function assertPlainPaper(
  * dans un sens ou l'autre), son centre et l'antécédent visibles (le rapporteur s'y pose,
  * le compas s'y pique) ; null si c'est faisable
  */
-function rotationSupportError(rotation: PointRotation, shapes: FigureShapes): string | null {
+function rotationSupportError(
+	rotation: PointRotation,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes
+): string | null {
 	const { angle, center, source } = rotation;
 	if (!Number.isInteger(angle)) {
 		return 'l’angle d’une rotation sur papier uni se mesure au rapporteur, en degrés entiers (angle=50)';
@@ -277,6 +286,21 @@ function rotationSupportError(rotation: PointRotation, shapes: FigureShapes): st
 	const hidden = [center, source].find((name) => !shapes.visiblePoints.has(name));
 	if (hidden) {
 		return `${hidden} n’est pas visible (l’élève ne peut pas y poser le rapporteur ni y piquer le compas)`;
+	}
+	// Demi-tour : la droite (OA) et le compas suffisent, le rapporteur n'y sert pas
+	if (Math.abs(angle) === 180) return null;
+	// Revue : le rapporteur, posé en O sur [OA), doit être lisible et tenir dans la fenêtre
+	const windowError = protractorWindowError(shapes.window);
+	if (windowError) return windowError;
+	const o = points.get(center);
+	const a = points.get(source);
+	if (!o || !a) return null;
+	const length = Math.hypot(a.x - o.x, a.y - o.y);
+	if (length === 0) return null;
+	const u = { x: (a.x - o.x) / length, y: (a.y - o.y) / length };
+	const radius = protractorRadiusOf(shapes.window);
+	if (!protractorFits(o, u, angle > 0 ? 1 : -1, radius, shapes.window)) {
+		return `le rapporteur posé en ${center} sur [${center}${source}) sort de la figure : éloigner ${center} du bord ou agrandir la fenêtre`;
 	}
 	return null;
 }

@@ -267,3 +267,10 @@ Q1 71a → 71b → 71c, une PR chacun · Q2 points seulement · Q3 homothétie �
   quadrillage, inchangés), écran `figure-a-completer-point-rotation-uni.svelte.test.ts` (2 : mauvais sens
   avec la correction, geste juste). Capture vue : [OA], [OA'] codés, arc 50°, message du sens.
   Aide à l'écriture : un exemple, valeurs et description de `verifier:` et `outils:`.
+- Revue Opus : 3 importants, 1 mineur, tous corrigés (6 tests rouges avant, sauf le 180° déjà vert) :
+  (1) rotation + symétrique ou milieu dans la même figure refusée par le parseur (rapporteur jugé par
+  vérification, palette par figure) → `protractorAllowed` sur toute la figure ; (2) rotation en étape d'une
+  figure composée acceptée mais impossible à réussir (repères retirés par `objectsFor`) → refusée
+  (`compositeCoherenceError`) ; (3) rapporteur hors de la fenêtre ou fenêtre trop allongée non vérifiés →
+  `protractorWindowError` + `protractorFits` (sauf 180°) ; (4, mineur) repère accepté par le juge sans
+  rapporteur dans `outils:` → exigé.

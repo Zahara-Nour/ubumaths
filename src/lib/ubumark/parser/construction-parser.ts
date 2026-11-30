@@ -1638,8 +1638,11 @@ function coherenceError(
 		(check.kind === 'triangle' && check.angles.length > 0 && !rightAngleOf(check)) ||
 		measures.some((m) => m.kind === 'mesure') ||
 		(check.kind === 'droite' && bissectriceOf(check.expression) !== null) ||
-		// Outil n° 71a : ou à l'image d'un point par une rotation, sur papier uni
-		(check.kind === 'point' && !grid && rotationOf(check.expression) !== null);
+		// Outil n° 71a : ou à l'image d'un point par une rotation, sur papier uni ; la palette se
+		// déduit sur toute la figure (revue : une rotation et un symétrique ensemble)
+		(check.kind === 'point' &&
+			!grid &&
+			spec.checks.some((c) => c.kind === 'point' && rotationOf(c.expression) !== null));
 	// Chantier `regle-graduee` (ADR 0036) : la règle graduée ne sert qu'au segment de longueur
 	// donnée, au cercle de rayon donné en cm (PR 3) et au triangle coté en cm (PR 4, rectangle ;
 	// chantier `triangle-cote-cm`, quelconque)
@@ -1971,6 +1974,11 @@ function compositeCoherenceError(
 	const family = compositeFamilyOf(check);
 	if (!family) {
 		return `${check.kind} ne se mêle pas à une figure composée (${COMPOSITE_FAMILIES_TEXT})`;
+	}
+	// Outil n° 71a (revue) : l'image par une rotation se construit seule, pas en étape (le juge
+	// d'une étape ne garde pas les repères du rapporteur)
+	if (!grid && check.kind === 'point' && rotationOf(check.expression)) {
+		return `point ${check.name.replace(/'/g, '’')} : l’image par une rotation ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
 	}
 	if (spec.checks.every((c) => c.kind === 'segment_par')) {
 		return 'segment [AC] ne sert que dans une figure composée, avec d’autres étapes (carré, cercle…)';

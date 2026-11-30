@@ -973,7 +973,7 @@ deux points listés au moins ; seule dans la figure, sur quadrillage, au segment
 `questions/construction/symmetry.ts`) ; `point A' = <expression>`, outil point, une ligne par
 point à placer, expression du langage des figures au plus 200 caractères, nom unique (sur papier uni,
 `rotation(A, centre=O, angle=50)`, outil n° 71a : `rotationOf`, `plainPaperPointTools` ajoute le rapporteur à la
-palette déduite et `outils:` l'admet ; angle entier de -180 à 180 sauf 0, O et A visibles, `rotationSupportError` ;
+palette déduite et `outils:` l'admet ; angle entier de -180 à 180 sauf 0, O et A visibles, rapporteur posé en O sur [OA) dans la fenêtre (`protractorWindowError`, `protractorFits`, sauf à 180°), `rotationSupportError` ; refusée dans une figure composée (`compositeCoherenceError`) ;
 messages `rotationSenseFeedback`, `rotationAngleFeedback`, `rotationDistanceFeedback` ; correction [OA], [OA']
 codés et arc de l'angle, papier uni seulement) ; `droite m = <expression>`,
 même forme, une droite à construire, jamais mêlée à une autre vérification (`bissectrice(A, O, B)`, lot 9 : `bissectriceOf`, la seule droite qui admet le rapporteur dans `outils:` ;
