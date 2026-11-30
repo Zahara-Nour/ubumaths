@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3476._
+_Mis à jour le 2026-11-30, après #3476 et sa migration en prod._
 
 - **État** : chantier fini — outils 88 (#3461) et 44 (#3466), modèles CM2-124 et CM2-158 retouchés
   (#3476, 4 variations à légende en fractions) · **Prochaine action** : aucune, chantier à verser
-  et journal à archiver · **En attente de David** : pousser en prod la migration
-  `20261130184459_questions_cm2_circulaire_fractions_contenu.sql` (`pnpm db:migrate` depuis le dépôt
-  principal, après `migration list --linked`) · **Pièges en cours** : la base locale la porte déjà ·
+  et journal à archiver · **En attente de David** : rien (migration poussée en prod par David le 2026-11-30, vérifiée : 5 et 7
+  variations, publiés) · **Pièges en cours** : aucun ·
   **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Phase 0 — modèles CM2-124 et CM2-158 avec les fractions (proposée le 2026-11-30)
