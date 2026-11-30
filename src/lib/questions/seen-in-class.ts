@@ -70,6 +70,13 @@ export function seenNotionDays(
 	return new Map([...latest].map(([id, date]) => [id, daysBetween(date, today)]));
 }
 
+/** Date du jour (AAAA-MM-JJ) à l'heure du navigateur, pas en UTC */
+export function localIsoDate(date: Date = new Date()): string {
+	const month = String(date.getMonth() + 1).padStart(2, '0');
+	const day = String(date.getDate()).padStart(2, '0');
+	return `${date.getFullYear()}-${month}-${day}`;
+}
+
 /** Épaisseur de la bordure orange d'une bulle vue, selon l'ancienneté de la séance */
 export function seenStrokeWidth(days: number): number {
 	return Math.max(MIN_STROKE, MAX_STROKE - days / DAYS_PER_PIXEL);

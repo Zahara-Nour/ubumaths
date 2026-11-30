@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3484._
+_Mis à jour le 2026-11-30, PR 3 en cours (pas encore poussée)._
 
-- **État** : PR 1 (#3471) et PR 2 (#3484) mergées : `/automaths` est la page de travail libre (roue → nuage → feuille de lancement, 10 questions), séries lancées de là ramenées à `/automaths`, menu du prof → catalogue. Rien en prod tant que David ne déploie pas.
-- **Prochaine action** : PR 3, « Vu en classe » : migration (lecture élève de `journal_entry_points` sur les séances publiées et passées de ses classes actives, question d'accès déjà tranchée : décision 4), tests d'intégration, revue sécurité ; nouveau worktree `../ubumaths-wt-travail-libre-vu`.
+- **État** : PR 3 « Vu en classe » codée, testée (intégration 7/7, rouge sans migration ; unitaires verts ; cliquet tenu ; `check:incremental` 0), vue à l'écran, doc à jour, **commitée localement, pas poussée, pas de PR**. Migration jouée sur la base LOCALE (`db:a-jour`), pas en prod.
+- **Prochaine action** : revues `code-reviewer` (Sonnet) + `security-auditor` (Opus) lancées avant le /clear : leurs résultats sont perdus → les **relancer** sur `git diff origin/main...HEAD`, corriger, `git merge origin/main`, pousser, ouvrir la PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`. Après merge : `db:migrate` depuis main (4 conditions : question d'accès tranchée = décision 4 ✓, rouge sans migration ✓, audit sans bloquant, additive + rollback ✓).
 - **En attente de David** : rien.
-- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Couleurs CSS construites en TypeScript (`` `var(--color-${x})` ``) refusées par la garde `block-css-vars` : écrire les noms en entier. Capture WebKit d'une carte retournée = miroir (artefact).
-- **Worktree / branche** : aucun (celui de la PR 2 retiré).
-- **Tests** : tests navigateur du catalogue fichier par fichier ; une redirection en dur s'écrit `'/chemin' + url.search`.
+- **Pièges en cours** : `journal_entry_points` vide en prod : « Vu en classe » invisible tant que les séances ne sont pas cochées. `pnpm voir` : `--chrome` (WebKit cassé sur macOS 27.2.1) ; clics = script Playwright à la main. Couleurs CSS en entier (garde `block-css-vars`).
+- **Worktree / branche** : `../ubumaths-wt-travail-libre-vu` · `feat/travail-libre-vu` (serveur de dev 5176 à arrêter).
 
 ## Demande de David (2026-11-30)
 
@@ -99,3 +98,10 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
 - Tests rouges avant le code : redirection, `practiceReturn`, `navItemsForRole`. Écrits avec le code : tirage, placement, `LaunchSheet`, retour de la Saisie.
 - Vu à l'écran (WebKit iPhone, serveur du worktree) : visiteur (choix du niveau, gardé au rechargement), roue de 6e et de 2de, nuage, feuille (série normale et courte), série lancée puis « Quitter » → `/automaths`, ancien lien → catalogue, élève (roue de son niveau, années d'avant), prof (lien catalogue), mode sombre. 0 erreur de console.
 - Mergée le 2026-11-30 (#3484) ; CI rouge une fois (garde `block-css-vars` sur `var(--color-fig-${name})`), corrigée.
+
+### 2026-11-30 — PR 3, réalisation
+
+- Migration `20261130202122_vu_en_classe_lecture_eleve.sql` : policy « Students read points of visible entries » sur `journal_entry_points`, calquée sur celle de `journal_entry_homework` (publiée, passée, adhésion active). Tests `tests/integration/vu-en-classe-eleve.test.ts` : 3 rouges sans la migration (les lectures), 7 verts avec.
+- Lecture : `getSeenInClassNodes` (`#lib/server/seen-in-class.ts`) depuis `+page.server.ts`, élève seulement, liste vide en cas d'erreur ; `+page.ts` la transmet.
+- Rendu : `seenNotionDays` (sous-notion → notion, séance la plus récente), `seenStrokeWidth` (maquette : 7 px − jours/8, 2 px au moins), `localIsoDate` (jour du navigateur, pas UTC) ; roue : branche vive + pastille orange (écartée de l'axe quand l'étiquette suit le rayon) ; nuage : bulles vues au centre (`packBubbles`, paramètre `rank`) ; feuille : « vu en classe il y a N jours » / « pas encore vu en classe » ; légende.
+- Vu à l'écran (Chromium iPhone, base locale, `eleve01`, 1re spé) : roue, nuage Fonctions, feuille d'une notion vue et d'une notion pas vue, mode sombre ; visiteur et prof inchangés. 0 erreur de console. WebKit ne démarre plus sur macOS 27.2.1 (cf. `voir-une-page.md`).

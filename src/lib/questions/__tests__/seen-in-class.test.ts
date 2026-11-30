@@ -2,7 +2,7 @@
  * « Vu en classe » du travail libre (chantier `travail-libre`, PR 3)
  */
 import { describe, expect, it } from 'vitest';
-import { seenLabel, seenNotionDays, seenStrokeWidth } from '../seen-in-class.ts';
+import { localIsoDate, seenLabel, seenNotionDays, seenStrokeWidth } from '../seen-in-class.ts';
 import type { CatalogueNode } from '../catalogue.ts';
 
 const NODES: CatalogueNode[] = [
@@ -67,5 +67,13 @@ describe('seenLabel', () => {
 		expect(seenLabel(0)).toBe("Vu en classe aujourd'hui");
 		expect(seenLabel(1)).toBe('Vu en classe hier');
 		expect(seenLabel(12)).toBe('Vu en classe il y a 12 jours');
+	});
+});
+
+describe('localIsoDate', () => {
+	it('la date locale, pas la date UTC', () => {
+		// 30 novembre, 0 h 30 à l'heure locale : toujours le 30 quel que soit le fuseau
+		expect(localIsoDate(new Date(2026, 10, 30, 0, 30))).toBe('2026-11-30');
+		expect(localIsoDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
 	});
 });

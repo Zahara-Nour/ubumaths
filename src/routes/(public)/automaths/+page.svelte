@@ -34,7 +34,7 @@
 	} from '#lib/questions/free-practice.ts';
 	import { notionTemplateCount } from '#lib/questions/catalogue.ts';
 	import type { QuestionTemplate } from '#lib/questions/types.ts';
-	import { seenLabel, seenNotionDays } from '#lib/questions/seen-in-class.ts';
+	import { localIsoDate, seenLabel, seenNotionDays } from '#lib/questions/seen-in-class.ts';
 	import { GRADE_CODES, GRADES, isGradeCode, type GradeCode } from '#lib/types/grades.ts';
 
 	// Niveau choisi par le visiteur (ou l'élève sans niveau), gardé dans le navigateur
@@ -85,11 +85,7 @@
 	);
 	// « Vu en classe » : jours depuis la dernière séance, par notion
 	let seenDays = $derived(
-		seenNotionDays(
-			data.seenInClass,
-			questionTemplatesCache.nodes,
-			new Date().toISOString().slice(0, 10)
-		)
+		seenNotionDays(data.seenInClass, questionTemplatesCache.nodes, localIsoDate())
 	);
 	let showSeen = $derived(branches.some((b) => b.notions.some((n) => seenDays.has(n.id))));
 
