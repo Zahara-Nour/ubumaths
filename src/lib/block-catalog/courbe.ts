@@ -211,6 +211,14 @@ export const courbeEntry: BlockCatalogEntry = {
 						'Le même geste ; le vecteur attendu est calculé à partir des vecteurs nommés. Phrases de correction nommées pour deux termes (u⃗ seul, u⃗ − v⃗, mauvais sens) ; la correction ajoute la construction en pointillés : parallélogramme si les deux vecteurs donnés partent de l’origine de la flèche juste, sinon le second mis au bout du premier. Rien à masquer dans une évaluation : la combinaison est la tâche.'
 				},
 				{
+					key: 'tracer: courbe',
+					values:
+						'courbe y = x^2 - 1, courbe f(x) = 2x + 1 sur [-2 ; 2], … avec 5 points (variables permises ; x² accepté)',
+					defaultValue: 'aucune',
+					description:
+						'L’élève trace la courbe point par point : il touche le repère pour poser ses points sur les nœuds de la grille, ils se relient de gauche à droite par une ligne brisée. Un point par abscisse (en poser un sur la même verticale le remplace) ; toucher un point le retire, le glisser le déplace. Une case, juste si les points sont tous sur la courbe, vont du début à la fin de l’intervalle (sans sur : la fenêtre en x) et sont assez nombreux : par défaut, autant que de nœuds de la courbe d’abscisse entière, sinon N (avec N points, au moins 3). Les bornes doivent tomber sur des nœuds. Faux : une phrase par point faux (« f(−2) = 3 » si la fonction est nommée), la vraie courbe en vert. Rien à masquer dans une évaluation : l’expression est la tâche. Jamais avec placer: dans le même repère.'
+				},
+				{
 					key: 'vecteurs',
 					values: 'u = AB, v = AC, ou AB sans nom (au plus 4 ; points pris dans points:)',
 					defaultValue: 'aucun',
@@ -276,6 +284,12 @@ export const courbeEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'Les flèches u et v sont dessinées ; l’élève trace u + v depuis A. La correction nomme l’erreur (« u⃗ seul », « u⃗ − v⃗ ») et dessine le parallélogramme en pointillés.'
+		},
+		{
+			title: 'Tracer une courbe point par point (question)',
+			source: fence('courbe', 'x: -3 ; 3', 'y: -2 ; 8', 'grille: 1', 'tracer: courbe y = x^2 - 1'),
+			explanation:
+				'L’élève calcule les images de −3 à 3 et pose les 7 points ; la ligne brisée se dessine au fur et à mesure. La consigne (« Calcule les images puis trace la courbe de f ») va dans l’énoncé, au-dessus.'
 		},
 		{
 			title: 'Construire l’escalier d’une suite (question)',

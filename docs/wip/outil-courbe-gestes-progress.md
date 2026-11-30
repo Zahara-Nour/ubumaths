@@ -1,16 +1,16 @@
 ---
 title: Chantier outil-courbe-gestes — outils 60 et 93 (` ```courbe `)
 date: 2026-11-30
-status: phase 0 de l'outil 60 posée, en attente de David
+status: outil 60 codé, revue en cours
 ---
 
 # Chantier `outil-courbe-gestes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture._
+_Mis à jour le 2026-12-01, outil 60 codé._
 
-- **État** : lot réservé (a942ce738c) ; phase 0 de l'outil 60 (courbe tracée point par point) posée à David · **Prochaine action** : sa réponse, puis tests rouges · **En attente de David** : Q1 à Q3 de la phase 0 de l'outil 60 · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-courbe-gestes`, `feat/outil-courbe-gestes`
+- **État** : outil 60 codé et commité (sans PR), tests verts, rendu vu (Playwright, `.captures/essai/`) ; revue Opus faite : **3 points à corriger** (ci-dessous, « Revue de l'outil 60 ») · **Prochaine action** : corriger les 3 points (tests rouges d'abord), relancer les tests, ouvrir la PR, `pnpm pr:merger` ; puis phase 0 de l'outil 93 · **En attente de David** : rien · **Pièges en cours** : `x²` ne se lit pas dans la syntaxe maison (`curveExpressionText`) ; Chrome de David injoignable à distance → Playwright (`.captures/essai/tracee.ts`) ; serveur de dev sur 5176 à arrêter · **Worktree / branche** : `../ubumaths-wt-outil-courbe-gestes`, `feat/outil-courbe-gestes`
 
 ## Outils du lot
 
@@ -29,3 +29,19 @@ tracer: courbe y = x² - 1 sur [-3 ; 3]
 ```
 
 Questions : Q1 une case pour toute la courbe ; Q2 points exactement sur la courbe (nœuds) plutôt qu'une aire ; Q3 nombre de points minimal (défaut : tous les nœuds entiers de l'intervalle, `points: N` pour moins).
+
+Réponse de David (2026-11-30) : « je te suis » — Q1 une case, Q2 points exacts, Q3 N = nœuds d'abscisse entière, `avec N points` (au moins 3).
+
+## Outil 60 — fait (2026-12-01)
+
+- Syntaxe : `tracer: courbe y = x^2 - 1 sur [-3 ; 3]`, `tracer: courbe f(x) = … avec 5 points` (`points:` était pris : le nombre va sur la ligne). Sans `sur`, la fenêtre en x.
+- Code : `utils/courbe-tracee.ts` (juge, phrases, refus), parseur, `CourbeTracee.svelte`, correction (`BuildAnswer`, `solvedOverlay` pour `solution: oui` et le PDF de série), masquage (rien à masquer).
+- Doc : `docs/systeme/ubumark.md`, `questions.md`, `grapheur.md`, catalogue des blocs.
+
+## Revue de l'outil 60 (code-reviewer Opus, 2026-12-01) — à corriger avant la PR
+
+1. **Juge : doublons d'abscisse comptés** (`courbe-tracee.ts`, `readCurveAnswer` / `points.length`) : `-3;8/-3;8/-3;8/-3;8/-3;8/-3;8/3;8` est jugée juste (réponse forgée par l'API). Corriger : réponse avec deux points de même x = fausse (ou dédoublonner), test rouge d'abord.
+2. **Le bloc peut dessiner la réponse** (parseur) : `f(x) = x^2 - 1` + `tracer: courbe …` accepté, la courbe attendue est dessinée. Refuser une courbe à tracer avec des fonctions dessinées (comme l'escalier : « il dessinerait la réponse »), au moins même nom ou même expression ; collision de nom `f` dans la correction.
+3. **Geste : glisser un point efface ses voisins** (`CourbeTracee.svelte`, `handlePointerMove`) : chaque nœud survolé remplace le point de cette abscisse. Ne remplacer qu'au relâcher (ou bloquer une abscisse occupée pendant le glisser).
+
+- Mineurs : `tracer: Courbe …` (majuscule) → « illisible » (regex sans `i`) ; `avec N points` avant `sur` → message peu clair ; bornes non entières : la correction ne marque que les nœuds entiers, pas les bornes exigées.
