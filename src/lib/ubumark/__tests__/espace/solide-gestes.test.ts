@@ -295,15 +295,17 @@ describe('correction : la flèche juste', () => {
 });
 
 describe('PDF', () => {
-	it('le solide seul ; `solved` dessine la flèche juste', () => {
+	it('le solide seul ; `solved` dessine la flèche juste, en vert (outil 24)', () => {
 		const plain = generateEspaceTypst(read(...CUBE));
 		const task = generateEspaceTypst(read(...CUBE, 'tracer: vecteur AB + AD + AE'));
 		expect(task).toBe(plain);
 		const solved = generateEspaceTypst(read(...CUBE, 'tracer: vecteur AB + AD + AE'), {
 			solved: true
 		});
-		expect(solved.split('polygon(fill: black').length - 1).toBe(1);
-		expect(plain.split('polygon(fill: black').length - 1).toBe(0);
+		// Une pointe de plus que le solide seul, la seule qui ne soit pas noire
+		expect(solved.split('polygon(fill: rgb(').length - 1).toBe(1);
+		expect(solved.split('polygon(fill: black').length - 1).toBe(0);
+		expect(plain.split('polygon(fill: ').length - 1).toBe(0);
 	});
 });
 
