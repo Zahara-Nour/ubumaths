@@ -42,7 +42,8 @@
 -- Aucun modèle n'est rangé ni tagué ici : le rangement viendra avec le lot de modèles du chantier.
 --
 -- Gardes : codes neufs libres ; 2-496 au rang 51 et 1SPE-432 au rang 13 ; points visés par les
--- renvois présents et non archivés, sans aucun des renvois ajoutés ; nœuds désignés par leur
+-- renvois présents et non archivés, sans aucune référence d'automatismes (le rollback efface toutes
+-- celles de leurs listes : il ne doit rien y avoir eu avant) ; nœuds désignés par leur
 -- chemin, résolus STRICTEMENT (un nœud absent ou archivé fait échouer).
 --
 -- Données d'élèves : aucune (points neufs sans suivi ni tag ; renvois = lignes de liste).
@@ -52,7 +53,9 @@
 -- visible : quatre points de plus aux programmes, des automatismes de plus dans les listes (lus par
 -- les mêmes personnes que les autres).
 --
--- Rollback (aucune donnée d'élève). Il supprime les renvois ajoutés, les références et les points
+-- Rollback (aucune donnée d'élève). Il vérifie que les quatre points sont encore à leurs rangs
+-- (sinon une migration postérieure a réordonné les niveaux : le rollback refuse plutôt que de
+-- laisser des trous ou des doublons), puis il supprime les renvois ajoutés, les références et les points
 -- neufs, puis remonte les rangs qui avaient descendu. Une garde refuse le rollback dès qu'une ligne,
 -- hors références d'automatismes, vise un des quatre points (tables relevées le 2026-11-29 pour le
 -- précédent `20261129104855` : srs_anti_fraud_flags et exercise_curriculum_points en CASCADE,
@@ -73,13 +76,17 @@
 -- 	   or exists (select 1 from public.student_beasts where point_id = any(v_ids)) then
 -- 		raise exception 'rollback refuse : un contenu ou un suivi vise un des points 2-501 a 2-503, 1SPE-438';
 -- 	end if;
+-- 	if (select count(*) from public.curriculum_points
+-- 	     where (code, display_order) in (('2-501', 52), ('2-502', 53), ('2-503', 54), ('1SPE-438', 13))) <> 4 then
+-- 		raise exception 'rollback refuse : les points 2-501 a 2-503, 1SPE-438 sont absents ou ont change de rang';
+-- 	end if;
 -- end $garde_rollback$;
 -- delete from public.curriculum_point_automatismes a
 --  using public.curriculum_points p
 --  where p.id = a.point_id and p.code in ('2-501', '2-502', '2-503', '1SPE-438');
 -- delete from public.curriculum_point_automatismes a
 --  using public.curriculum_points p
---  where p.id = a.point_id and p.archived_at is null
+--  where p.id = a.point_id
 --    and (   (p.code in ('2-264', '2-425', '2-262', '2-266')
 --             and a.grade in ('2', '1_SPE', '1_GEN', '1_TECHNO', 'T_SPE', 'T_COMP'))
 --         or (p.code in ('2-272', '2-260', '2-270', '3-013')

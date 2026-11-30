@@ -120,3 +120,9 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
   T_TECHNO de la migration. Migration inscrite dans `later-migrations.ts` ; les tests des points 2-496 et 2-497
   défont d'abord ses rangs. Fixtures des sept seeds de lycée mises à jour par script.
 - Bornes des quatre points dans `bornes/lycee/2de.*` et `1spe.*`.
+- Revues : `security-auditor` sans finding bloquant ni moyen (personne ne gagne d'accès : tables déjà lues en
+  entier par anon et authenticated ; les six tables qui visent un point sont gardées au rollback) ;
+  `code-reviewer` sans bloquant. Suites données : garde des rangs au rollback, filtre `archived_at` retiré du
+  rollback, compte global des autres références et cas « Décimaux : numération » archivée dans le test. Laissé :
+  le rollback efface toutes les références des huit points pour ces listes (sûr tant que la garde de l'aller
+  exige qu'il n'y en ait aucune avant) ; `points-lycee.csv` est un export figé (2-496 n'y est pas non plus).

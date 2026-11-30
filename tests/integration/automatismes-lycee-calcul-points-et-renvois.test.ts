@@ -38,6 +38,8 @@ interface Etat {
 	references: string[];
 	/** Rang d'affichage des AUTRES points de 2de et de 1re spé, par code. */
 	rangs: Map<string, number>;
+	/** Nombre de références d'automatismes HORS des douze points (aucune ne doit bouger). */
+	autresReferences: number;
 }
 
 // ============================================================================
@@ -120,7 +122,14 @@ async function lireEtat(pg: Client): Promise<Etat> {
 		  where grade in ('2', '1_SPE') and not (code = any($1))`,
 		[NEUFS]
 	);
+	const autres = await pg.query<{ n: number }>(
+		`select count(*)::int as n from public.curriculum_point_automatismes a
+		   join public.curriculum_points p on p.id = a.point_id
+		  where not (p.code = any($1))`,
+		[[...NEUFS, ...RENVOYES]]
+	);
 	return {
+		autresReferences: autres.rows[0].n,
 		points: p.rows.map((x) =>
 			[
 				x.code,
@@ -201,6 +210,10 @@ describe('Automatismes de calcul du lycée : points 2-501 à 2-503, 1SPE-438 et 
 		);
 		await pg.query('rollback to savepoint ordre');
 		for (const { rangs } of rows) expect(rangs).toEqual(rangs.map((_, i) => i + 1));
+	});
+
+	it('aucune autre référence d’automatismes ne change', () => {
+		expect(apres.autresReferences).toBe(avant.autresReferences);
 	});
 
 	it('le rollback écrit dans la migration rend l’état d’avant', () => {
@@ -321,7 +334,18 @@ describe('Automatismes de calcul du lycée : les branches d’échec de la migra
 		});
 	});
 
-	for (const chemin of [GRANDEUR, CALCUL_LITTERAL]) {
+	it('un point neuf déplacé fait refuser le rollback', async () => {
+		await enTransaction(async () => {
+			await pg.query(
+				`update public.curriculum_points set display_order = 999 where code = '2-502'`
+			);
+			await expect(pg.query(extractRollback(MIGRATION))).rejects.toThrow(
+				/rollback refuse : les points 2-501 a 2-503, 1SPE-438 sont absents ou ont change de rang/
+			);
+		});
+	});
+
+	for (const chemin of [NUMERATION, GRANDEUR, CALCUL_LITTERAL]) {
 		it(`le nœud « ${chemin} » archivé fait échouer la migration (résolution stricte)`, async () => {
 			await enTransaction(async () => {
 				await pg.query(extractRollback(MIGRATION));
