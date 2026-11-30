@@ -134,6 +134,12 @@ describe('programme Python : la case et sa réponse', () => {
 		expect(blank.expectedAnswerLatex).toBe(attendu?.solution);
 	});
 
+	it('`tolérance:` portée par la réponse attendue', () => {
+		const enonce = `Écris la fonction \`seuil\`.\n\n${python(...CORPS, 'tolérance: 1e-9')}`;
+		const blank = generate(template({ statement: enonce })).blanks![0];
+		expect(readExpectedPythonAnswer(blank.expectedAnswer)?.tolerance).toBe(1e-9);
+	});
+
 	it('le juge lit le verdict rangé dans la valeur ; sans verdict ou illisible : faux', () => {
 		const instance = generate(template({ statement: ENONCE }));
 		expect(validateAnswer([juste], instance, [juste]).status).toBe('correct');
