@@ -15,7 +15,7 @@
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
 import { valueIn } from '#lib/mathAST/eval/evaluate-with-modifiers.ts';
 import { decimalString } from '#lib/mathAST/tidy/decimal.ts';
-import { singleExpectedDuration } from './composite-duration';
+import { calendarExpectedInRequired, singleExpectedDuration } from './composite-duration';
 
 /**
  * `1.5[km]` avec `m` imposé → `1500[m]` ; `{1[h]}{30[min]}` avec `h` → `1.5[h]`.
@@ -27,6 +27,9 @@ export function expectedInRequiredUnit(expected: string, required: string): stri
 	if (expected.trim().endsWith(`[${required}]`) || expected.trim().endsWith(`[${required}])`)) {
 		return expected;
 	}
+	// Années et mois : 1 an = 12 mois (l'analyseur compterait 365 j et 30 j)
+	const calendar = calendarExpectedInRequired(expected, required);
+	if (calendar !== null) return calendar;
 	let value;
 	try {
 		value = valueIn(parseCustom(singleExpectedDuration(expected)), required);
