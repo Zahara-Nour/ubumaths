@@ -285,6 +285,8 @@ export interface BlankDefaults extends CalculusBlankFields {
 	acceptDecimal?: boolean;
 	/** Voir `TemplateBlank.acceptCombinatorialNotation` */
 	acceptCombinatorialNotation?: boolean;
+	/** Voir `TemplateBlank.acceptPercent` */
+	acceptPercent?: boolean;
 	/** Voir `TemplateBlank.answerKind` */
 	answerKind?: AnswerKind;
 	/** Voir `TemplateBlank.impossibleLabel` */
@@ -364,6 +366,13 @@ export interface TemplateBlank extends CalculusBlankFields {
 	 * (0,33 pour 1/3) reste faux ; toute autre écriture est jugée comme avant.
 	 */
 	acceptDecimal?: boolean;
+	/**
+	 * Accepter le pourcentage : attendu `\frac{1}{8}` ou `0{,}125`, l'élève peut répondre
+	 * `12{,}5\,\%` (pourcentage d'un nombre décimal, de MÊME valeur) : un pourcentage est
+	 * une écriture d'une proportion (décision de David du 2026-11-30). Un calcul non
+	 * effectué (`10\%+2{,}5\%`) reste refusé ; toute autre écriture est jugée comme avant.
+	 */
+	acceptPercent?: boolean;
 	/**
 	 * Accepter la notation combinatoire non calculée : attendu `201376`, l'élève
 	 * peut répondre `\binom{32}{5}`, `6!` ou `\frac{10!}{7!}` (de MÊME valeur,
@@ -812,6 +821,7 @@ export type BuildKind =
 	| 'robot'
 	| 'labyrinthe'
 	| 'yohaku'
+	| 'tableur'
 	| 'echiquier'
 	| 'motif'
 	| 'python'
@@ -836,6 +846,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'robot') return 'robot à produire ou à exécuter';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	if (kind === 'yohaku') return 'grille à remplir';
+	if (kind === 'tableur') return 'formule de tableur';
 	if (kind === 'echiquier') return 'échiquier à construire';
 	if (kind === 'motif') return 'motif à continuer';
 	if (kind === 'python') return 'programme Python';
@@ -965,6 +976,8 @@ export interface InstanceBlank extends CalculusBlankFields {
 	acceptDecimal?: boolean;
 	/** Voir `TemplateBlank.acceptCombinatorialNotation` (fusionné avec blankDefaults) */
 	acceptCombinatorialNotation?: boolean;
+	/** Voir `TemplateBlank.acceptPercent` (fusionné avec blankDefaults) */
+	acceptPercent?: boolean;
 	/** Voir `TemplateBlank.answerKind` (fusionné avec blankDefaults) */
 	answerKind?: AnswerKind;
 	/** Voir `TemplateBlank.impossibleLabel` (fusionné avec blankDefaults, case ordinaire seulement) */

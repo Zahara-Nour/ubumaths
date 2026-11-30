@@ -362,6 +362,9 @@
 	let sharedBlankAcceptCombinatorial = $state(
 		initialTemplate?.shared?.blankDefaults?.acceptCombinatorialNotation ?? false
 	);
+	let sharedBlankAcceptPercent = $state(
+		initialTemplate?.shared?.blankDefaults?.acceptPercent ?? false
+	);
 	let sharedBlankIntervals = $state(
 		initialTemplate?.shared?.blankDefaults?.answerKind === 'intervalles'
 	);
@@ -782,6 +785,7 @@
 		if (sharedBlankAcceptDecimal) blankDefaults.acceptDecimal = true;
 		if (sharedBlankAngleModulo) blankDefaults.angleModulo = '2pi';
 		if (sharedBlankAcceptCombinatorial) blankDefaults.acceptCombinatorialNotation = true;
+		if (sharedBlankAcceptPercent) blankDefaults.acceptPercent = true;
 		// Une seule nature de réponse : « intervalles » l'emporte si les deux sont cochées
 		if (sharedBlankIntervals) {
 			blankDefaults.answerKind = 'intervalles';
@@ -950,6 +954,7 @@
 		sharedBlankAcceptDecimal = t.shared?.blankDefaults?.acceptDecimal ?? false;
 		sharedBlankAngleModulo = t.shared?.blankDefaults?.angleModulo === '2pi';
 		sharedBlankAcceptCombinatorial = t.shared?.blankDefaults?.acceptCombinatorialNotation ?? false;
+		sharedBlankAcceptPercent = t.shared?.blankDefaults?.acceptPercent ?? false;
 		sharedBlankIntervals = t.shared?.blankDefaults?.answerKind === 'intervalles';
 		sharedBlankOpenableBounds = t.shared?.blankDefaults?.openableBounds === true;
 		sharedBlankEquation = t.shared?.blankDefaults?.answerKind === 'equation';
@@ -1705,6 +1710,7 @@
 			bind:sharedBlankAcceptDecimal
 			bind:sharedBlankAngleModulo
 			bind:sharedBlankAcceptCombinatorial
+			bind:sharedBlankAcceptPercent
 			bind:sharedBlankIntervals
 			bind:sharedBlankOpenableBounds
 			bind:sharedBlankEquation

@@ -41,6 +41,8 @@ import {
 	throughLineOf,
 	centeredCircleOf,
 	rulerMidpointOf,
+	rotationOf,
+	plainPaperPointTools,
 	centeredCircleTools,
 	PLAIN_PAPER_TOOLS,
 	REGION_DISC_NAME,
@@ -328,8 +330,21 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 			source: pair ? [pair[1], pair[2]] : [l[3]]
 		};
 	};
+	const checkedMeasure = (measure: number): number => {
+		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
+			throw new LineError(
+				`triangle ${name} : mesure d’angle en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`
+			);
+		}
+		return measure;
+	};
 	const readAngleOf = (l: RegExpExecArray): TriangleAngle => {
 		const vertex = l[2];
+		// Outil n° 1, § 1c : l'angle en C, entre [CA] et [CB] (`ACB = 75`), lu ici, calculé plus bas
+		const outerOfC = [l[1], l[3]].sort().join('');
+		if (vertex === c && outerOfC === [a, b].sort().join('')) {
+			return { vertex, base: c, measure: checkedMeasure(Number(l[4])) };
+		}
 		const base = vertex === a ? b : vertex === b ? a : null;
 		const outer = [l[1], l[3]].sort().join('');
 		if (!base || outer !== [base, c].sort().join('')) {
@@ -337,13 +352,7 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 				`triangle ${name} : un angle donné a pour sommet ${a} ou ${b}, entre [${a}${b}] et le côté vers ${c} (« ${c}${a}${b} = 40 » ou « ${a}${b}${c} = 65 »)`
 			);
 		}
-		const measure = Number(l[4]);
-		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
-			throw new LineError(
-				`triangle ${name} : mesure d’angle en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`
-			);
-		}
-		return { vertex, base, measure };
+		return { vertex, base, measure: checkedMeasure(Number(l[4])) };
 	};
 	const lengths: TriangleLength[] = [];
 	const angles: TriangleAngle[] = [];
@@ -386,6 +395,35 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 			);
 		}
 		lengths.push(read);
+	}
+	// Outil n° 1, § 1c : l'angle en C avec un angle en A ou en B ; l'autre se calcule
+	const third = angles.find((g) => g.vertex === c);
+	if (third) {
+		const given = angles.find((g) => g.vertex !== c);
+		if (!given || lengths.length > 0) {
+			throw new LineError(
+				`triangle ${name} : l’angle en ${c} se donne avec un angle en ${a} ou en ${b} (« ${c}${a}${b} = 40 ; ${a}${c}${b} = 75 »)`
+			);
+		}
+		const sum = given.measure + third.measure;
+		if (sum >= 180) {
+			throw new LineError(
+				`triangle ${name} : ces deux angles ne font pas un triangle (${given.measure}° + ${third.measure}° = ${sum}°, il faut moins de 180°)`
+			);
+		}
+		// Revue : un angle calculé droit serait pris pour un angle droit donné par l'auteur
+		if (sum === 90) {
+			throw new LineError(
+				`triangle ${name} : l’angle en ${given.base} vaut 180 − ${given.measure} − ${third.measure} = 90° : un triangle rectangle se donne par son angle droit, construit à l’équerre (« ${given.base === a ? `${c}${a}${b}` : `${a}${b}${c}`} = 90 »)`
+			);
+		}
+		const computed: TriangleAngle = {
+			vertex: given.base,
+			base: given.vertex,
+			measure: 180 - sum,
+			thirdAngle: third.measure
+		};
+		angles.splice(angles.indexOf(third), 1, computed);
 	}
 	// Triangle rectangle (n° 20) : l'angle droit, seul ou avec la longueur d'un côté vers C,
 	// celui qui le porte ou l'hypoténuse (outil n° 96 : `CAB = 90 ; BC = 5 cm`)
@@ -1599,7 +1637,12 @@ function coherenceError(
 		check.kind === 'mesure' ||
 		(check.kind === 'triangle' && check.angles.length > 0 && !rightAngleOf(check)) ||
 		measures.some((m) => m.kind === 'mesure') ||
-		(check.kind === 'droite' && bissectriceOf(check.expression) !== null);
+		(check.kind === 'droite' && bissectriceOf(check.expression) !== null) ||
+		// Outil n° 71a : ou à l'image d'un point par une rotation, sur papier uni ; la palette se
+		// déduit sur toute la figure (revue : une rotation et un symétrique ensemble)
+		(check.kind === 'point' &&
+			!grid &&
+			spec.checks.some((c) => c.kind === 'point' && rotationOf(c.expression) !== null));
 	// Chantier `regle-graduee` (ADR 0036) : la règle graduée ne sert qu'au segment de longueur
 	// donnée, au cercle de rayon donné en cm (PR 3) et au triangle coté en cm (PR 4, rectangle ;
 	// chantier `triangle-cote-cm`, quelconque)
@@ -1633,7 +1676,7 @@ function coherenceError(
 		return `la règle graduée ne sert qu’à tracer un segment de longueur donnée (« verifier: ${SEGMENT_EXAMPLE} »), un cercle de rayon donné (« verifier: ${RULER_CIRCLE_EXAMPLE} »), un triangle coté en cm (« verifier: ${RULER_TRIANGLE_EXAMPLE} ») ou à mesurer un segment (« verifier: ${SEGMENT_MEASURE_EXAMPLE} ») ; la retirer de outils:`;
 	}
 	if (!protractorAllowed && spec.tools.includes('rapporteur')) {
-		return `le rapporteur ne sert qu’à construire un angle (« verifier: ${ANGLE_EXAMPLE} »), à le mesurer (« verifier: ${MEASURE_EXAMPLE} ») à construire un triangle dont un angle est donné (« verifier: ${TRIANGLE_ANGLES_EXAMPLE} ») ou une bissectrice (« verifier: droite d = bissectrice(A, O, B) ») ; le retirer de outils:`;
+		return `le rapporteur ne sert qu’à construire un angle (« verifier: ${ANGLE_EXAMPLE} »), à le mesurer (« verifier: ${MEASURE_EXAMPLE} ») à construire un triangle dont un angle est donné (« verifier: ${TRIANGLE_ANGLES_EXAMPLE} ») une bissectrice (« verifier: droite d = bissectrice(A, O, B) ») ou l’image d’un point par une rotation sur papier uni (« verifier: point A' = rotation(A, centre=O, angle=50) ») ; le retirer de outils:`;
 	}
 	if (!spec.tools.includes(tool))
 		return check.kind === 'point'
@@ -1932,6 +1975,11 @@ function compositeCoherenceError(
 	if (!family) {
 		return `${check.kind} ne se mêle pas à une figure composée (${COMPOSITE_FAMILIES_TEXT})`;
 	}
+	// Outil n° 71a (revue) : l'image par une rotation se construit seule, pas en étape (le juge
+	// d'une étape ne garde pas les repères du rapporteur)
+	if (!grid && check.kind === 'point' && rotationOf(check.expression)) {
+		return `point ${check.name.replace(/'/g, '’')} : l’image par une rotation ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
+	}
 	if (spec.checks.every((c) => c.kind === 'segment_par')) {
 		return 'segment [AC] ne sert que dans une figure composée, avec d’autres étapes (carré, cercle…)';
 	}
@@ -2129,7 +2177,9 @@ export function readConstructionHeader(
 										? centeredCircleTools(centered)
 										: kind === 'droite' && grid
 											? LINE_GRID_TOOLS
-											: PLAIN_PAPER_TOOLS[kind];
+											: kind === 'point'
+												? plainPaperPointTools(spec.checks)
+												: PLAIN_PAPER_TOOLS[kind];
 		spec.tools = plainPaper ? [...plainPaper] : [CHECK_TOOL[kind]];
 	}
 	const coherent: ConstructionCheck[] = [];

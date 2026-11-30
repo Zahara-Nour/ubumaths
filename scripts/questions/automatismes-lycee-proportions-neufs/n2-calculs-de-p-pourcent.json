@@ -1,0 +1,367 @@
+{
+	"title": "Reconnaître les calculs qui donnent p % de N",
+	"description": "Cocher toutes les écritures qui donnent p % d'une quantité N, sans calculer : fractions, écriture décimale, raccourcis (moitié, quart, cinquième, dixième).",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Quelles écritures donnent $ {{p}}\\,\\% $ de $ {{N}} $ ? Coche toutes les bonnes écritures (sans les calculer).\n\n```choix\nplusieurs: oui\n- $ \\dfrac{ {{p}}\\times{{N}} }{100} $\n- $ \\dfrac{ {{p}} }{100}\\times{{N}} $\n- $ {{eval:p/100;d}}\\times{{N}} $\n- $ {{if:t==1|\\dfrac{ {{N}} }{ {{p}} }|\\dfrac{ {{N}}\\times100 }{ {{p}} }}} $\n- $ {{p}}\\times{{N}}\\times0{,}1 $\n```",
+			"variables": [
+				{
+					"name": "pp",
+					"expression": "1..19"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*pp"
+				},
+				{
+					"name": "n",
+					"expression": "6..30"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*n"
+				},
+				{
+					"name": "t",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["t == 2 or p != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre $ {{p}}\\,\\% $ d'une quantité, c'est en prendre $ {{p}} $ centièmes : on la multiplie par $\\dfrac{ {{p}} }{100}$, ou on la multiplie par $ {{p}} $ puis on divise par $100$.",
+					"Les trois premières écritures sont justes. Les deux dernières ne le sont pas : elles divisent par le taux (ou multiplient par $100$ avant de le diviser), ou multiplient par $0{,}1$ au lieu de diviser par $100$."
+				]
+			},
+			"hint": "Prendre un pourcentage d'une quantité, c'est la multiplier par une fraction de dénominateur $100$. Pour chaque écriture, demande-toi si elle revient à cela."
+		},
+		{
+			"statement": "Quelles écritures donnent $ {{p}}\\,\\% $ de $ {{N}} $ ? Coche toutes les bonnes écritures (sans les calculer).\n\n```choix\nplusieurs: oui\n- $ {{if:p==1|\\dfrac{ {{N}} }{100}|{{if:p==10|\\dfrac{ {{N}} }{10}|{{if:p==20|\\dfrac{ {{N}} }{5}|{{if:p==25|\\dfrac{ {{N}} }{4}|\\dfrac{ {{N}} }{2}}}}}}}}} $\n- $ {{if:p==1|0{,}01\\times{{N}}|{{if:p==10|0{,}1\\times{{N}}|{{if:p==20|0{,}2\\times{{N}}|{{if:p==25|0{,}25\\times{{N}}|0{,}5\\times{{N}}}}}}}}}} $\n- $ \\dfrac{ {{p}}\\times{{N}} }{100} $\n- $ {{if:p==1|\\dfrac{ {{N}} }{10}|{{if:p==10|\\dfrac{ {{N}} }{100}|{{if:p==20|\\dfrac{ {{N}} }{20}|{{if:p==25|\\dfrac{ {{N}} }{25}|\\dfrac{ {{N}} }{50}}}}}}}}} $\n- $ {{if:p==1|0{,}1\\times{{N}}|{{if:p==10|10\\times{{N}}|{{if:p==20|0{,}02\\times{{N}}|{{if:p==25|0{,}4\\times{{N}}|0{,}05\\times{{N}}}}}}}}}} $\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|10|20|25|50"
+				},
+				{
+					"name": "n",
+					"expression": "6..30"
+				},
+				{
+					"name": "N",
+					"expression": "eval:20*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre $ {{p}}\\,\\% $ d'une quantité, c'est en prendre $ {{p}} $ centièmes : on la multiplie par $\\dfrac{ {{p}} }{100}$, ou on la multiplie par $ {{p}} $ puis on divise par $100$.",
+					"Pour ce taux, prendre {{if:p==1|le centième|{{if:p==10|le dixième|{{if:p==20|le cinquième|{{if:p==25|le quart|la moitié}}}}}}}} de la quantité est un raccourci : les trois premières écritures donnent le même résultat. Les deux autres ne multiplient pas la quantité par $\\dfrac{ {{p}} }{100}$."
+				]
+			},
+			"hint": "Certains pourcentages se calculent par un raccourci (la moitié, le quart, le cinquième, le dixième, le centième). Pour chaque écriture, demande-toi si elle revient à multiplier par $\\dfrac{p}{100}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "35 % de 240 : les trois écritures justes",
+			"variationIndex": 0,
+			"variables": {
+				"pp": "7",
+				"p": "35",
+				"n": "12",
+				"N": "240",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Erreur : N / p cochée en plus",
+			"variationIndex": 0,
+			"variables": {
+				"pp": "7",
+				"p": "35",
+				"n": "12",
+				"N": "240",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Erreur : p × N × 0,1 cochée en plus",
+			"variationIndex": 0,
+			"variables": {
+				"pp": "7",
+				"p": "35",
+				"n": "12",
+				"N": "240",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Erreur : seulement les deux fausses",
+			"variationIndex": 0,
+			"variables": {
+				"pp": "7",
+				"p": "35",
+				"n": "12",
+				"N": "240",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Réponse partielle : deux écritures justes sur trois",
+			"variationIndex": 0,
+			"variables": {
+				"pp": "7",
+				"p": "35",
+				"n": "12",
+				"N": "240",
+				"t": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "45 % de 400 (N × 100 / p) : juste",
+			"variationIndex": 0,
+			"variables": {
+				"pp": "9",
+				"p": "45",
+				"n": "20",
+				"N": "400",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Erreur : N × 100 / p cochée",
+			"variationIndex": 0,
+			"variables": {
+				"pp": "9",
+				"p": "45",
+				"n": "20",
+				"N": "400",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "25 % de 320 : raccourci, décimal et fraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"n": "16",
+				"N": "320"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "25 % : la première fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"n": "16",
+				"N": "320"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "25 % : la seconde fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "25",
+				"n": "16",
+				"N": "320"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "1 % de 600 : raccourci, décimal et fraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"n": "30",
+				"N": "600"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "1 % : la première fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"n": "30",
+				"N": "600"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "1 % : la seconde fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"n": "30",
+				"N": "600"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "50 % de 160 : raccourci, décimal et fraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"n": "8",
+				"N": "160"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "50 % : la première fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"n": "8",
+				"N": "160"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "50 % : la seconde fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "50",
+				"n": "8",
+				"N": "160"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "20 % de 300 : raccourci, décimal et fraction",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"n": "15",
+				"N": "300"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "20 % : la première fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"n": "15",
+				"N": "300"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "20 % : la seconde fausse cochée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"n": "15",
+				"N": "300"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "10 % de 240 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"n": "12",
+				"N": "240"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "10 % : le raccourci oublié (partiel)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "10",
+				"n": "12",
+				"N": "240"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["1;2"]
+		}
+	]
+}

@@ -7,14 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3482._
+_Mis à jour le 2026-11-30, après #3492._
 
-- **État** : renvoi 2-375 mergé (#3482) et joué en prod, vérifié par MCP (§ 5) ; gros lot écrit et
-  commité dans `../ubumaths-wt-automatismes-lycee-proportions-lot` (`feat/automatismes-lycee-proportions-lot`),
-  revue Opus faite (§ 6) · **Prochaine action** : corrections de la revue (§ 6),
-  rejouer les specs, essai en base locale, PR du lot · **En attente de David** : P3 v1 (garder « fraction ou
-  décimal » ou autoriser le % sur 11f91d46) ; taux de N2/N3 (remettre 20 % et 5 %) ; N1 v3 à trois classes
-  · **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** : voir État.
+- **État** : lot (#3487) et juge `acceptPercent` + 20 % dans N2/N3 + P3 v1 en % (#3492) mergés ; rien en
+  base · **Prochaine action** : après le `deploy:prod` de David, brouillons en prod (étape 6 de la skill :
+  worktree de rangement, commande `create-questions` à David) · **En attente de David** : `deploy:prod` (le lot
+  utilise `acceptPercent`) ; message « oubli du % » (`12,5` pour 1/8 : « faux » sans message) à faire ou non ·
+  **Pièges en cours** : 4 modèles publiés réservés dans la répartition ; brouillons en prod seulement APRÈS le
+  `deploy:prod` · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -78,3 +78,34 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   N1 v1 (Hugo presque jamais gagnant), 39b4823d v5 (branche « le double » morte). `;d` (« 19.5 ») : pas un défaut,
   virgule posée au rendu. Le relecteur rappelle que 20 % est dans les bornes de 4-056.
 - Questions posées à David (2026-11-30) : P3 v1 et %, taux de N2/N3, N1 v3 à trois classes.
+- Corrections de la revue (2026-11-30, après le `/reprendre`) : N1 v3, k et a tirés entre le quart et les trois
+  quarts de n et b ; N1 v1, Hugo de 10 à 45 % (chaque candidat gagne environ une fois sur quatre, simulé) ;
+  39b4823d v5, la branche morte testait `k2==2` alors que le rapport vaut k2/2 : « le double » est k2 = 4 ;
+  11f91d46 v6, condition `p1*p2 != 100*abs(p1-p2)`. 7 fichiers rejoués : importables.
+- Formules des aperçus (40 tirages par fichier) : 2 663 formules, accolades équilibrées, `validateLatex` sans
+  problème hors `\unit` (macro du projet).
+- Essai en base locale : N1, N2, N3 créés en brouillon ; les 4 publiés vus par des copies « (essai) »,
+  retirées ensuite. Aperçus admin des 7 : 0 erreur de console, 0 requête en échec, rendu lu.
+- #3487 mergée le 2026-11-30 (CI verte).
+
+## 7. Questions tranchées et `acceptPercent` (2026-11-30)
+
+- David (« les pourcentages sont nativement des proportions. pourquoi ne pas l'ajouter ? », puis « je suis tes
+  recos ») : option de case `acceptPercent` créée (juge : `12,5 %` juste pour 1/8 ou 0,125 ; calcul non
+  effectué, fraction suivie de %, valeur différente inchangés), appliquée à 11f91d46 v4 (P3 v1, consigne
+  « fraction irréductible, nombre décimal ou pourcentage », correction qui donne aussi le %) ; 20 % ajouté à N2
+  v2 (raccourci « le cinquième ») et à N3 (4e ligne : 1 % de 50t ou 20 % de 5t/2), ni 5 % ni 75 % (hors bornes
+  de 4-056) ; N1 v3 garde trois classes.
+- Relevé de la reco (b) « variations publiées qui attendent une proportion » : aucune autre ne s'y prête.
+  11f91d46 v0, v1 et 5b3bef9f v0, v3, v4, v5 ont déjà le `%` après la case ; 11f91d46 v2, v3 et 5b3bef9f v7
+  demandent « une fraction irréductible » (l'écriture en fraction EST l'exercice) ; 5b3bef9f v2 demande
+  « l'écriture décimale ». (b) se réduit donc à P3 v1.
+- Tests rouges vus (11 sur 23) avant le juge ; suites `src/lib/utils` et `src/lib/questions` vertes (10 663) ;
+  doc : `convention-equivalence.md`, `questions.md`.
+- Revue `code-reviewer` (Opus) : aucun bloquant, la valeur est jugée avant le pourcentage dans tous les
+  chemins. Corrigés : précision et `rulesSuffice` excluent l'option aussi en ordre libre (verdicts qui
+  différaient selon le chemin) ; `%` non échappé et espace LaTeX après le `%` acceptés ; libellé « Accepter le
+  pourcentage d'une proportion (12,5 % pour 1/8) ». Non repris, à voir avec David : message « oubli du % »
+  (`12,5` pour 1/8 reste « faux » sans message).
+- Éditeur vu à l'écran (Playwright, compte admin local) : la case se coche dans « Paramètres des trous ».
+- #3492 mergée le 2026-11-30 (CI verte).

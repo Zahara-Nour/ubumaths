@@ -17,7 +17,7 @@ couvre:
 > Doc de référence du module `src/lib/ubumark/` et de son rendu `src/lib/components/markdown/`.
 > Pratiques d'écriture (à ne pas dupliquer ici) : [notation-unites](../pratiques/notation-unites.md)
 > (grandeurs), [fiches-exercices](../pratiques/fiches-exercices.md) (fiches, pièges PDF).
-> Vérifié contre le code le 2026-10-11 ; échiquier d'un problème (` ```echiquier `, outil n° 67) le 2026-11-30 ; fractions dans la légende d'un diagramme circulaire (outil n° 44) le 2026-11-30 ; robot à exécuter et cases colorées (`executer:`, `couleurs:`, outil n° 104) le 2026-11-30 ; pavé en perspective à compléter (outil n° 102) le 2026-11-30 ; région à colorier (outil n° 82) le 2026-11-29 ; arcs de cercle (outil n° 84) le 2026-11-29 ; reports bout à bout (outil n° 83) le 2026-11-29 ; bloc python-a-ecrire (outil 49) le 2026-11-28 ; bloc engrenages (outil n° 52) le 2026-11-28 ; bloc yohaku (outil n° 56) le 2026-11-28 ; bloc motif (outil n° 72, jetons et allumettes) le 2026-11-29, cubes le 2026-11-29 ; bloc trous (texte à trous à étiquettes) le 2026-11-14 ; bloc schema-barres (affichage) le 2026-11-12, accolade sur une partie de barre (outil n° 33) le 2026-11-30, nombres à écrire par l'élève (`?12`, outil n° 32) le 2026-11-30, colonne étroite le 2026-11-13, largeur estimée des textes le 2026-11-28 ; calcul aligné des blocs `$$` le 2026-11-05, centré (`array{rcl}`) le 2026-11-06 ; durée d'une variable `{{eval}}` le 2026-11-03 ; largeur des étiquettes de la droite graduée le 2026-11-02 ; espaces de groupement le 2026-10-23 ; bloc horloge le 2026-10-24 ; lecteur des références (`internalLinks`, `internal-link-context.ts`) le 2026-11-06 ; bloc opération le 2026-10-25 ; sa saisie (case de question) le 2026-10-25 ; saisie de la multiplication le 2026-10-25 ; saisie de la division le 2026-10-25 ; bloc collection le 2026-10-25, centaines et milliers le 2026-11-06 ; bloc figure-a-completer le 2026-10-25 (carré / rectangle le 2026-10-26, symétrique le 2026-11-02, instruments sur papier uni le 2026-11-02, droite à construire le 2026-11-02, cercle circonscrit le 2026-11-02, triangle et report le 2026-11-03, triangle par des angles le 2026-11-03, report dans la palette de la droite et du cercle le 2026-11-06, bissectrice le 2026-11-06, cercle de centre donné le 2026-11-08, triangle rectangle le 2026-11-08) ; scène commune collection / monnaie le 2026-10-25 ; bloc monnaie le 2026-10-25 ; sa recette le 2026-10-25 ; paragraphe collé au bloc qui le suit (PDF) le 2026-10-26, en fin de page seulement le 2026-11-09 ; collection à construire le 2026-10-26 ; monnaie à construire le 2026-10-26 ; bloc figure-de-travail le 2026-10-26 ; droite à placer (`placer:`) le 2026-10-26 ; graduations décimales en virgule le 2026-11-01 ; à plusieurs points le 2026-10-27 ; horloge à placer le 2026-10-27 ; diagramme en barres à construire le 2026-10-28 ; échelle à choisir (`axe: à choisir`) le 2026-10-29, grandes échelles 10 à 100 (outil n° 36) le 2026-11-30 ; bloc ranger le 2026-10-28, `signe: aucun` (étapes) le 2026-11-03 ; bloc partage (affichage) le 2026-10-29, figure à colorier (`colorier:`) le 2026-10-29, plusieurs figures (`unites:`) le 2026-10-29 ; figure à manipuler (`deplacable:`, `rendu:`) le 2026-10-29 ; bloc cubes (affichage) le 2026-10-30, gestes `dessiner:` / `retrouver:` le 2026-10-30 ; bloc solide (affichage) le 2026-10-30 ; bloc patron (affichage) le 2026-10-30, gestes `designer:` / `completer:` le 2026-10-30 ; sections du bloc solide (`section:`) le 2026-10-31 ; repère à placer (` ```courbe ` + `placer:`) et titres d'axes (`axes:`) le 2026-11-01, droite à tracer (`tracer:`) le 2026-11-02, vecteur à tracer (`tracer: vecteur`) le 2026-11-03, vecteurs donnés (`vecteurs:`) et somme à tracer (`tracer: vecteur u + v`) le 2026-11-08 ; courbe de données (`données:`) le 2026-11-08 ; valeur masquée `?` (énoncé d'évaluation) le 2026-11-01 ; trotteuse du bloc horloge (lire, placer) le 2026-11-01 ; point à placer sur le cercle trigonométrique (` ```trig ` + `placer:`) le 2026-11-02 ; centimes et billets de 200 / 500 € du bloc monnaie le 2026-11-01 (réponse de la case et messages après revue, le même jour) ; boîte à moustaches (affichage) le 2026-11-01, à construire (`placer:`) le 2026-11-01 ; segments à crochets et demi-droites (`segments: [2, +inf[`) le 2026-11-03 ; droite à représenter (`representer:`) le 2026-11-03, réponse incomplète = case vide le 2026-11-03 ; tableaux à compléter d'un énoncé (`findVariationsToFill`) et clé `??n` d'une ligne `variation:` le 2026-11-03 ; cellules cachées à l'écran (`hiddenCells`, `cell`) le 2026-11-03 ; tableau trop large (ombres, téléphone) le 2026-11-04 ; tableau révélé pour le corrigé imprimé (`revealVariationBody`) le 2026-11-03 ; valeur et flèche cachées d'une ligne `variation:` (`variationRowForDisplay`, PDF sans flèche) le 2026-11-08 ; droite graduée fermée dans un item de liste et droite PDF réduite à la colonne le 2026-11-08 ; points déclarés et vecteurs donnés du bloc solide (`points:`, `vecteurs:`) le 2026-11-03, vecteur à tracer (`tracer: vecteur`) le 2026-11-03, fractions et vecteurs nommés dans `tracer:` (D-SV2) le 2026-11-03 ; bloc associer le 2026-11-14, courbe dans un élément (lot 2) le 2026-11-14 ; bloc tortue (écran, PDF) le 2026-11-14, `départ:` le 2026-11-14, `blocs:` le 2026-11-15, `niveau:` (4e / 3e, parseur) le 2026-11-16, `départ:` à compléter le 2026-11-17 ; bloc calcul (parseur, PR 5a) le 2026-11-14, écran et PDF (PR 5b) le 2026-11-14, `niveau:` (4e / 3e) le 2026-11-16, son écran (blocs du niveau dans la carte) le 2026-11-16 ; bloc robot (parseur, moteur, juge) le 2026-11-15, écran, corrigé et PDF (PR 1b) le 2026-11-15 ; limite cachée d'une ligne `variation:` (parseur, écran, PDF, `withSingleCellShown`) le 2026-11-23 ; formule d'une étape à ranger coupée après `=` / `+`, noms des sommets d'un solide hors des traits, teintes de la petite aiguille et du trait actif de la boîte le 2026-11-24 ; labyrinthe (`labyrinthe) le 2026-11-24, largeur sur téléphone le 2026-11-24 ; droite graduée dessinée à l'écran dans un item de liste (`ListNode`, écart E56) le 2026-11-24 ; droite graduée, un nombre écrit sur deux quand ils se toucheraient (E63, E82), et courbes d'« associer » de 130 px au téléphone (E70) le 2026-11-25 ; figure de l'espace que l'on peut tourner (`tourner: oui` du bloc solide, polyèdres) le 2026-11-26, noms tenus pendant la rotation (`labelOffsets`) le 2026-11-26, cylindre, cône et boule que l'on peut tourner (`turnedRoundDraft`, `solideTilt`) le 2026-11-27, solides coupés ou cotés que l'on peut tourner (`layoutSolide`, cotes à la vue de départ) le 2026-11-27, vecteur à tracer sur une figure que l'on peut tourner (`solide-rotation.svelte.ts`, `solideTouchedPoint`) le 2026-11-27, nom d'un centre écarté des cotes (`sideCote`) le 2026-11-27, assemblage de cubes que l'on peut tourner (`cubesFaces`, `createEspaceRotation`) le 2026-11-27, droites données du bloc solide (`droites:`, `hiddenStretches`, `chordInSolid`) le 2026-11-27, plans donnés du bloc solide (`plans:`, `planeInSolid`) le 2026-11-27, repère du solide et points par coordonnées (`repere:`, `SolidePoint.coords`) le 2026-11-27, segments donnés et angles droits codés du bloc solide (`segments:`, `angles-droits:`) le 2026-11-28, point d'intersection du bloc solide (`points: K intersection`, `SolidePoint.meet`) le 2026-11-28, bouton « Agrandir » du bloc solide (`figure-in-choice.ts`) le 2026-11-28 ; droite à graduer (`graduer:`) et longueur réelle au PDF (`unite:`) le 2026-11-28 ; flèche cachée à côté d'une double barre (`limitPositionOn`, `centerLimit`) le 2026-11-28 ; construire l'escalier (``courbe, `construire N`, outil 48) le 2026-11-28 ; figure composée (`isCompositeFigure`, `segment [AC]`) le 2026-11-28, droites à construire et leur point d'intersection (outil n° 99) le 2026-11-29, triangle puis cercle circonscrit (outil n° 98) le 2026-11-29 ; demi-droite et point sous condition (`demidroite [CD)`, `point F sur …`, outil n° 85) le 2026-11-29 ; symétrique d'une droite, d'une demi-droite, d'un cercle (outil n° 1) le 2026-11-30, image par une translation (`translation de A vers B`, outil n° 1) le 2026-11-30 ; codes et noms à poser (`verifier: codes`, `FigureCodesView`, outil n° 86) le 2026-11-29, angles égaux (`angle B = angle C`, outil n° 91) le 2026-11-29, coin d'un sommet de plusieurs côtés (`angle droit AHB`, outil n° 92) le 2026-11-29 ; triangle puis mesures (`· mesure MC`, outil n° 97) le 2026-11-29, construction d'un symétrique (`codes symetrique A ; B par d`, outil n° 94) le 2026-11-29, noms des sommets hors des coins (`codesNamePositions`) le 2026-11-29.
+> Vérifié contre le code le 2026-10-11 ; bloc tableur (outil n° 105) le 2026-11-30 ; échiquier d'un problème (` ```echiquier `, outil n° 67) le 2026-11-30, griser (`griser:`) le 2026-11-30 ; fractions dans la légende d'un diagramme circulaire (outil n° 44) le 2026-11-30 ; robot à exécuter et cases colorées (`executer:`, `couleurs:`, outil n° 104) le 2026-11-30 ; pavé en perspective à compléter (outil n° 102) le 2026-11-30 ; région à colorier (outil n° 82) le 2026-11-29 ; arcs de cercle (outil n° 84) le 2026-11-29 ; reports bout à bout (outil n° 83) le 2026-11-29 ; bloc python-a-ecrire (outil 49) le 2026-11-28 ; bloc engrenages (outil n° 52) le 2026-11-28 ; bloc yohaku (outil n° 56) le 2026-11-28 ; bloc motif (outil n° 72, jetons et allumettes) le 2026-11-29, cubes le 2026-11-29 ; bloc trous (texte à trous à étiquettes) le 2026-11-14 ; bloc schema-barres (affichage) le 2026-11-12, accolade sur une partie de barre (outil n° 33) le 2026-11-30, nombres à écrire par l'élève (`?12`, outil n° 32) le 2026-11-30, colonne étroite le 2026-11-13, largeur estimée des textes le 2026-11-28 ; calcul aligné des blocs `$$` le 2026-11-05, centré (`array{rcl}`) le 2026-11-06 ; durée d'une variable `{{eval}}` le 2026-11-03 ; largeur des étiquettes de la droite graduée le 2026-11-02 ; espaces de groupement le 2026-10-23 ; bloc horloge le 2026-10-24 ; lecteur des références (`internalLinks`, `internal-link-context.ts`) le 2026-11-06 ; bloc opération le 2026-10-25 ; sa saisie (case de question) le 2026-10-25 ; saisie de la multiplication le 2026-10-25 ; saisie de la division le 2026-10-25 ; bloc collection le 2026-10-25, centaines et milliers le 2026-11-06 ; bloc figure-a-completer le 2026-10-25 (carré / rectangle le 2026-10-26, symétrique le 2026-11-02, instruments sur papier uni le 2026-11-02, droite à construire le 2026-11-02, cercle circonscrit le 2026-11-02, triangle et report le 2026-11-03, triangle par des angles le 2026-11-03, report dans la palette de la droite et du cercle le 2026-11-06, bissectrice le 2026-11-06, cercle de centre donné le 2026-11-08, triangle rectangle le 2026-11-08) ; scène commune collection / monnaie le 2026-10-25 ; bloc monnaie le 2026-10-25 ; sa recette le 2026-10-25 ; paragraphe collé au bloc qui le suit (PDF) le 2026-10-26, en fin de page seulement le 2026-11-09 ; collection à construire le 2026-10-26 ; monnaie à construire le 2026-10-26 ; bloc figure-de-travail le 2026-10-26 ; droite à placer (`placer:`) le 2026-10-26 ; graduations décimales en virgule le 2026-11-01 ; à plusieurs points le 2026-10-27 ; horloge à placer le 2026-10-27 ; diagramme en barres à construire le 2026-10-28 ; échelle à choisir (`axe: à choisir`) le 2026-10-29, grandes échelles 10 à 100 (outil n° 36) le 2026-11-30 ; bloc ranger le 2026-10-28, `signe: aucun` (étapes) le 2026-11-03 ; bloc partage (affichage) le 2026-10-29, figure à colorier (`colorier:`) le 2026-10-29, plusieurs figures (`unites:`) le 2026-10-29 ; figure à manipuler (`deplacable:`, `rendu:`) le 2026-10-29 ; bloc cubes (affichage) le 2026-10-30, gestes `dessiner:` / `retrouver:` le 2026-10-30 ; bloc solide (affichage) le 2026-10-30 ; bloc patron (affichage) le 2026-10-30, gestes `designer:` / `completer:` le 2026-10-30 ; sections du bloc solide (`section:`) le 2026-10-31 ; repère à placer (` ```courbe ` + `placer:`) et titres d'axes (`axes:`) le 2026-11-01, droite à tracer (`tracer:`) le 2026-11-02, vecteur à tracer (`tracer: vecteur`) le 2026-11-03, vecteurs donnés (`vecteurs:`) et somme à tracer (`tracer: vecteur u + v`) le 2026-11-08 ; courbe de données (`données:`) le 2026-11-08 ; valeur masquée `?` (énoncé d'évaluation) le 2026-11-01 ; trotteuse du bloc horloge (lire, placer) le 2026-11-01 ; point à placer sur le cercle trigonométrique (` ```trig ` + `placer:`) le 2026-11-02 ; centimes et billets de 200 / 500 € du bloc monnaie le 2026-11-01 (réponse de la case et messages après revue, le même jour) ; boîte à moustaches (affichage) le 2026-11-01, à construire (`placer:`) le 2026-11-01 ; segments à crochets et demi-droites (`segments: [2, +inf[`) le 2026-11-03 ; droite à représenter (`representer:`) le 2026-11-03, réponse incomplète = case vide le 2026-11-03 ; tableaux à compléter d'un énoncé (`findVariationsToFill`) et clé `??n` d'une ligne `variation:` le 2026-11-03 ; cellules cachées à l'écran (`hiddenCells`, `cell`) le 2026-11-03 ; tableau trop large (ombres, téléphone) le 2026-11-04 ; tableau révélé pour le corrigé imprimé (`revealVariationBody`) le 2026-11-03 ; valeur et flèche cachées d'une ligne `variation:` (`variationRowForDisplay`, PDF sans flèche) le 2026-11-08 ; droite graduée fermée dans un item de liste et droite PDF réduite à la colonne le 2026-11-08 ; points déclarés et vecteurs donnés du bloc solide (`points:`, `vecteurs:`) le 2026-11-03, vecteur à tracer (`tracer: vecteur`) le 2026-11-03, fractions et vecteurs nommés dans `tracer:` (D-SV2) le 2026-11-03 ; bloc associer le 2026-11-14, courbe dans un élément (lot 2) le 2026-11-14 ; bloc tortue (écran, PDF) le 2026-11-14, `départ:` le 2026-11-14, `blocs:` le 2026-11-15, `niveau:` (4e / 3e, parseur) le 2026-11-16, `départ:` à compléter le 2026-11-17 ; bloc calcul (parseur, PR 5a) le 2026-11-14, écran et PDF (PR 5b) le 2026-11-14, `niveau:` (4e / 3e) le 2026-11-16, son écran (blocs du niveau dans la carte) le 2026-11-16 ; bloc robot (parseur, moteur, juge) le 2026-11-15, écran, corrigé et PDF (PR 1b) le 2026-11-15 ; limite cachée d'une ligne `variation:` (parseur, écran, PDF, `withSingleCellShown`) le 2026-11-23 ; formule d'une étape à ranger coupée après `=` / `+`, noms des sommets d'un solide hors des traits, teintes de la petite aiguille et du trait actif de la boîte le 2026-11-24 ; labyrinthe (`labyrinthe) le 2026-11-24, largeur sur téléphone le 2026-11-24 ; droite graduée dessinée à l'écran dans un item de liste (`ListNode`, écart E56) le 2026-11-24 ; droite graduée, un nombre écrit sur deux quand ils se toucheraient (E63, E82), et courbes d'« associer » de 130 px au téléphone (E70) le 2026-11-25 ; figure de l'espace que l'on peut tourner (`tourner: oui` du bloc solide, polyèdres) le 2026-11-26, noms tenus pendant la rotation (`labelOffsets`) le 2026-11-26, cylindre, cône et boule que l'on peut tourner (`turnedRoundDraft`, `solideTilt`) le 2026-11-27, solides coupés ou cotés que l'on peut tourner (`layoutSolide`, cotes à la vue de départ) le 2026-11-27, vecteur à tracer sur une figure que l'on peut tourner (`solide-rotation.svelte.ts`, `solideTouchedPoint`) le 2026-11-27, nom d'un centre écarté des cotes (`sideCote`) le 2026-11-27, assemblage de cubes que l'on peut tourner (`cubesFaces`, `createEspaceRotation`) le 2026-11-27, droites données du bloc solide (`droites:`, `hiddenStretches`, `chordInSolid`) le 2026-11-27, plans donnés du bloc solide (`plans:`, `planeInSolid`) le 2026-11-27, repère du solide et points par coordonnées (`repere:`, `SolidePoint.coords`) le 2026-11-27, segments donnés et angles droits codés du bloc solide (`segments:`, `angles-droits:`) le 2026-11-28, point d'intersection du bloc solide (`points: K intersection`, `SolidePoint.meet`) le 2026-11-28, bouton « Agrandir » du bloc solide (`figure-in-choice.ts`) le 2026-11-28 ; droite à graduer (`graduer:`) et longueur réelle au PDF (`unite:`) le 2026-11-28 ; flèche cachée à côté d'une double barre (`limitPositionOn`, `centerLimit`) le 2026-11-28 ; construire l'escalier (``courbe, `construire N`, outil 48) le 2026-11-28 ; figure composée (`isCompositeFigure`, `segment [AC]`) le 2026-11-28, droites à construire et leur point d'intersection (outil n° 99) le 2026-11-29, triangle puis cercle circonscrit (outil n° 98) le 2026-11-29 ; demi-droite et point sous condition (`demidroite [CD)`, `point F sur …`, outil n° 85) le 2026-11-29 ; symétrique d'une droite, d'une demi-droite, d'un cercle (outil n° 1) le 2026-11-30, image par une translation (`translation de A vers B`, outil n° 1) le 2026-11-30, triangle par un angle non adjacent (`ACB = 75`, outil n° 1, § 1c) le 2026-11-30, image d'un point par une rotation sur papier uni (`rotationOf`, outil n° 71a) le 2026-11-30 ; codes et noms à poser (`verifier: codes`, `FigureCodesView`, outil n° 86) le 2026-11-29, angles égaux (`angle B = angle C`, outil n° 91) le 2026-11-29, coin d'un sommet de plusieurs côtés (`angle droit AHB`, outil n° 92) le 2026-11-29 ; triangle puis mesures (`· mesure MC`, outil n° 97) le 2026-11-29, construction d'un symétrique (`codes symetrique A ; B par d`, outil n° 94) le 2026-11-29, noms des sommets hors des coins (`codesNamePositions`) le 2026-11-29.
 
 ## À quoi ça sert
 
@@ -330,6 +330,7 @@ une droite illisible y garde sa source en bloc de code, Q64).
 | `robot`                                                                                                                                         | `robot`                     | `robot-parser.ts`                                             | `RobotCode.svelte` (dessin `RobotQuadrillage.svelte` ; corrigé `RobotCorrige.svelte`)                                                    | `robot-typst.ts`                               |
 | `labyrinthe`                                                                                                                                    | `labyrinthe`                | `labyrinthe-parser.ts`                                        | `Labyrinthe.svelte` (grille `LabyrintheGrille.svelte` ; corrigé `LabyrintheCorrige.svelte`)                                              | `labyrinthe-typst.ts`                          |
 | `yohaku`                                                                                                                                        | `yohaku`                    | `yohaku-parser.ts`                                            | `Yohaku.svelte` (grille `YohakuGrille.svelte` ; corrigé `YohakuCorrige.svelte`)                                                          | `yohaku-typst.ts`                              |
+| `tableur`                                                                                                                                       | `tableur`                   | `tableur-parser.ts`                                           | `Tableur.svelte` (feuille `TableurGrille.svelte` ; corrigé `TableurCorrige.svelte`)                                                      | `tableur-typst.ts`                             |
 | `echiquier`                                                                                                                                     | `echiquier`                 | `echiquier-parser.ts`                                         | `Echiquier.svelte` (tableau `EchiquierTableau.svelte` ; corrigé `EchiquierCorrige.svelte`)                                               | `echiquier-typst.ts`                           |
 | `motif`                                                                                                                                         | `motif`                     | `motif-parser.ts`                                             | `Motif.svelte` (dessin `MotifDessin.svelte` ; corrigé : le même, `BuildAnswer`)                                                          | `motif-typst.ts`                               |
 | `python-a-ecrire`                                                                                                                               | `python-a-ecrire`           | `python-a-ecrire-parser.ts`                                   | `PythonAEcrire.svelte` (case `PythonCaseInput.svelte` ; corrigé `PythonCorrige.svelte`)                                                  | `python-a-ecrire-typst.ts`                     |
@@ -915,6 +916,18 @@ et noms glissent, rien n'est noté ni gardé, bouton « Remettre la figure » (l
 `rendu:` seul : toile figée (`role="img"`). **PDF** : figure statique, clés ignorées
 (`figure-markdown-to-typst.test.ts`). Gardes : `components/markdown/nodes/__tests__/FigureBlockToile.svelte.test.ts`.
 
+**Pièce déplacée** (`deplacer(…)`, outil n° 70, corrigé d'un découpage-recollement ; vérifié contre le code le 2026-11-30) —
+`src/lib/ubumark/__tests__/figure/figure-deplacer.test.ts` : dans le script,
+`deplacer(D1, D2, D3, vers=(H1, H2, H3), couleur=…, remplissage=…)`, seul sur sa ligne (hors
+affectation ou boucle, sinon `REFUSED_CALLS`) ; le 1er sommet va sur le 1er, etc.
+`figure-moves.ts` réécrit l'appel **avant** l'exécution en deux polygones ordinaires : la place de
+départ en tirets, sans remplissage, et la pièce à sa place d'**arrivée** avec le style de l'auteur.
+Le dessin fixe est donc l'image finale (PDF, toile de `deplacable:`, « réduire les animations »).
+La scène porte `moves` (`resolveMoves` : translation puis rotation qui superposent les deux pièces),
+`figureToSvg` les rend en `svg.moves` (`moveToSvg`) ; `FigureBlockView` joue le déplacement une fois
+quand la figure entre à l'écran (`playWhenVisible`, relancé seulement si la figure gagne ou perd ses pièces, pas à chaque largeur), en `transform` du polygone (`moveTransform`), puis montre un bouton « Rejouer » (« Jouer » tant qu'elle n'a pas joué : figure trop haute pour être vue aux trois cinquièmes) ; lecture interrompue → pièce à l'arrivée. « Réduire les animations » suivi en direct (`prefersReducedMotion`). La pièce est retrouvée par un nom réservé (`__deplacer_piece_<n>`), jamais écrit. Pièce plate, pièces non superposables (chaque distance à 0,5 % près, au moins 0,003), ou qu'il faudrait retourner (sens du plus grand triangle de sommets) : erreur d'auteur, figure non dessinée (retournement refusé par David le 2026-11-30). Exemple dans la fiche
+du catalogue (`block-catalog/figure.ts`, « Une pièce découpée qui va à sa place »).
+
 **Figure à compléter** (case « figure » d'une question : la figure de départ que l'élève complète) —
 `src/lib/ubumark/__tests__/construction/construction-parser.test.ts` :
 
@@ -958,7 +971,11 @@ rectangle ou symétrique, jamais mêlé à `droite_par` ; `translation de A vers
 vers B` (outil n° 1, § 1b, `TranslationCheck`, `readTranslation`, `translationError` : A et B différents,
 deux points listés au moins ; seule dans la figure, sur quadrillage, au segment seul ; juge
 `questions/construction/symmetry.ts`) ; `point A' = <expression>`, outil point, une ligne par
-point à placer, expression du langage des figures au plus 200 caractères, nom unique ; `droite m = <expression>`,
+point à placer, expression du langage des figures au plus 200 caractères, nom unique (sur papier uni,
+`rotation(A, centre=O, angle=50)`, outil n° 71a : `rotationOf`, `plainPaperPointTools` ajoute le rapporteur à la
+palette déduite et `outils:` l'admet ; angle entier de -180 à 180 sauf 0, O et A visibles, rapporteur posé en O sur [OA) dans la fenêtre (`protractorWindowError`, `protractorFits`, sauf à 180°), `rotationSupportError` ; refusée dans une figure composée (`compositeCoherenceError`) ;
+messages `rotationSenseFeedback`, `rotationAngleFeedback`, `rotationDistanceFeedback` ; correction [OA], [OA']
+codés et arc de l'angle, papier uni seulement) ; `droite m = <expression>`,
 même forme, une droite à construire, jamais mêlée à une autre vérification (`bissectrice(A, O, B)`, lot 9 : `bissectriceOf`, la seule droite qui admet le rapporteur dans `outils:` ;
 `perpendiculaire(A, d)` / `parallele(A, d)`, outil n° 40 : `throughLineOf`, sur papier uni `equerre` exigé dans `outils:` ;
 médiatrice et `point M = milieu(A, B)`, outil n° 38 : `rulerMidpointOf`, `regle` admise dans `outils:` sur papier uni
@@ -970,7 +987,8 @@ cercles, longueur au mm près et plus de 0 (`rulerCircleError`) ; lecture : `cen
 longueurs de [AC] et [BC] (dans n'importe quel ordre, `CA` admis) par un segment nommé ou deux points
 (`AC = AB`), un triangle à construire sur papier uni, seul, palette Segment · Compas · Report · Règle ; ou
 un angle par trois lettres, le sommet A ou B au milieu (`triangle ABC : CAB = 40 ; ABC = 65`, somme < 180 ;
-`triangle ABC : AC = u ; CAB = 40`, l'angle au bout du côté donné), palette `triangleTools` (Rapporteur ·
+`triangle ABC : AC = u ; CAB = 40`, l'angle au bout du côté donné ; `triangle ABC : CAB = 40 ; ACB = 75`,
+l'angle en C avec un angle en A ou en B, l'autre calculé par le parseur, `thirdAngle`, outil n° 1, § 1c), palette `triangleTools` (Rapporteur ·
 Règle · Segment, plus Report · Compas avec une longueur) ; ou le triangle rectangle (n° 20) : un angle de 90°
 (`rightAngleOf`), seul ou avec la longueur du côté qui le porte (`triangle ABC : CAB = 90 ; AC = u`) ou de
 l'hypoténuse (`CAB = 90 ; BC = 5 cm` ou `BC = w`, `hypotenuseOf`, outil n° 96 : papier uni seulement, palette
@@ -1584,9 +1602,106 @@ remplissages sont justes. ». PDF (`yohaku-typst.ts`, `generateYohakuTypst`) : l
 les totaux, cases à remplir vides ; `solution: oui` y écrit la solution. Bloc en erreur : « Grille
 indisponible ». Fiche du catalogue : `block-catalog/yohaku.ts`.
 
-**Échiquier d'un problème** (outil n° 67, chantier [outil-echiquier](../wip/outil-echiquier-progress.md),
+**Formule de tableur** (outil n° 105, chantier [outil-formule-tableur](../wip/outil-formule-tableur-progress.md))
+— `src/lib/ubumark/__tests__/tableur/` (`tableur-parser`, `tableur-answer`, `tableur-typst`),
+`questions/generator/__tests__/generation-tableur.test.ts`,
+`components/markdown/nodes/__tests__/Tableur.svelte.test.ts`, parcours `e2e/verifs/bloc-tableur.spec.ts` :
+
+```tableur
+  | A      | B
+1 | Nombre | Double
+2 | {{n}}  | ?
+attendu B2: =A2*2
+```
+
+Une ligne d'en-tête qui commence par `|` (colonnes A, B, C… dans l'ordre, 8 au plus,
+`TABLEUR_MAX_COLONNES`), puis une ligne par ligne de la feuille : son numéro (croissants, 30
+lignes au plus), ses cellules séparées par `|` (`|` final permis, cellules manquantes = vides).
+Une cellule est un nombre (`7`, `2,5`, `-3`), un mot, vide, ou `?` : la cellule où l'élève tape sa
+formule, **une case par cellule `?`** (ordre de lecture, `buildCaseCount`). `attendu B2: =A2*2` :
+une ligne par cellule `?`, la formule de l'auteur (normalisée à la lecture : capitales, `×` → `*`) ;
+`solution: oui | non` (défaut `non`) : la formule écrite dans la cellule ; `case: N` posé par le
+générateur. Fermeture du bloc : celle des blocs spéciaux (Q63, Q66), les lignes `| A | B` comptées
+comme lignes du bloc (`tableurBlockEnd`). Refus : en-tête absent, en double ou après les lignes,
+colonnes hors ordre, trop de cellules, numéros non croissants, formule écrite dans la grille
+(« une formule s'écrit sur une ligne attendu B3: »), aucune cellule `?`, cellule `?` sans
+`attendu`, `attendu` d'une cellule qui n'est pas `?`, en double ou sans `=`, `attendu:` sans
+cellule, clé inconnue ; et (`verifierAttendus`) une formule de l'auteur qui ne se calcule pas sur la
+grille (message du tableur) ou qui **donne toujours la même valeur quand les nombres changent**
+(`=14`) : toute constante serait juste. **Énoncé d'une évaluation notée** (`maskGestureAnswers`) :
+`attendu B2: ?` ; la grille reste ; `findUnmaskedAnswers` signale une feuille non masquée ; `?` écrit
+dans un modèle : refusé (`MASKED_IN_TEMPLATE`).
+
+Calcul : **un calculateur propre au bloc** (`utils/tableur-calcul.ts`, `calculerCellules`), sans
+rien de `src/lib/atelier/` — le tableur de l'Atelier ajoutait 120 Ko (gzip) au code de correction
+chargé par toutes les pages de questions (décision C de David, 2026-11-30 ; garde
+`__tests__/tableur/tableur-sans-atelier.test.ts`, graphe d'esbuild de `answer-validator.ts`). Il
+lit, après `=` : nombres (virgule ou point), cellules `A2`, `$A$2`, `A$2`, plages `B2:B8` et
+colonnes `A:A` (dans une fonction seulement), textes entre guillemets, `+ - * / ^`, `%` (suffixe
+sur le terme qui précède : `=B2*20%`, `=20%^2` = 0,04, comme l'Atelier), parenthèses ;
+`^` à droite (`2^3^2` = 512) et moins unaire moins fort que `^` (`-A2^2` = −49), comme en
+mathématiques ; fonctions SOMME, MOYENNE, MEDIANE (`MÉDIANE` aussi), MIN, MAX (mots et cellules
+vides des plages ignorés ; SOMME sans nombre vaut 0, les autres le disent), SI à trois parties
+(une comparaison obligatoire, `= <> < <= > >=` entre nombres, `=` et `<>` seulement pour un mot,
+sans casse ; résultats nombres ou textes ; imbriquées — comme l'Atelier, un mot ne vient que d'un
+texte écrit dans une branche de SI : `=A2` sur un mot, `="a"` sont refusés), ARRONDI(x;n) (moitié loin de zéro) ; arguments séparés par `;`. Valeurs
+**exactes** : fractions d'entiers (`BigInt`), `=A2/3` ≠ `=A2*0,33` ; seule une puissance
+d'exposant non entier (ou au-delà de 64) est approchée ; numérateur et dénominateur limités à
+1 000 bits (`BITS_MAX`, vérifié dans chaque opération et avant une puissance), au-delà « Le
+résultat est trop grand. » (sans cette borne, `=((0,5^64)^64)^64` prenait 88 s). Montré : entier, décimal fini à la
+française (`2,5`), sinon fraction (`7/3`) ; trop long, `≈ 1,4142` ou `≈ 1,27 × 10^30`. Refus (phrases du
+bloc) : « Je n'ai pas su lire cette formule. », « Je ne connais pas la fonction X. » (RACINE,
+ALEA.ENTRE.BORNES… : pas de hasard dans le juge), plage ou comparaison hors de leur place, mot dans
+un calcul (« A1 contient un mot (Nombre) : … »), « Division par zéro. », cellule vide citée (« C2
+est vide. »), cycle (« Cycle : B2 dépend d'elle-même. »), cellule citée en erreur. Borné :
+200 caractères, 40 niveaux d'imbrication ; synchronisé avec le tableur de l'Atelier par
+`tableur-synchro-atelier.test.ts` (écarts connus : `=2^3^2`, sens des maths décidé le 2026-11-30 ;
+`=2^50%`) ; ne lève jamais (garde `try` de plus dans
+`calculerFeuille`). Formule tapée (`normaliserFormule`, `formuleTableur`) : `×` → `*`, `÷` → `/`,
+`−` → `-`, `≤ ≥ ≠`, guillemets courbes, capitales hors des guillemets. Grilles d'essai (`grillesEssais`) : d'abord les grilles **au
+seuil** (6 au plus) — chaque cellule nombre prend tour à tour les constantes des formules de
+l'auteur et leurs voisins (c − 1, c, c + 1, et c ± un dernier chiffre pour un décimal), dans son
+genre et son signe (`constantesDe`, `valeursAuSeuil` : `>=10` contre `>10` se départagent à 10) ;
+puis `TABLEUR_ESSAIS` = 5 grilles tirées, où chaque cellule nombre reçoit un autre nombre de même genre (entier ; décimal au même nombre de
+chiffres après la virgule, sans zéro final ; même signe), mots inchangés ; graine = empreinte de la
+grille (FNV-1a) : mêmes essais partout. Valeurs comparées (`memeValeur`) : fractions égales, approchées à
+10⁻⁹ près, mots égaux.
+
+Réponse : la formule tapée, telle quelle. Attendu (`expectedTableurAnswer`) : JSON de la cellule
+jugée, des cellules écrites et des formules de l'auteur de toutes les cellules `?` (le juge n'a pas
+besoin du bloc). Juge (`jugerFormuleTableur`, `tableurAnswerVerdict`) : la formule de l'élève et
+celle de l'auteur calculées sur la grille affichée puis sur les 5 grilles d'essai, les autres
+cellules `?` prenant la formule de l'auteur (**valeurs justes** : une erreur en B1 ne rend pas C1
+fausse) ; mêmes valeurs partout → juste (`=2*A2`, `=A2+A2`, `=$A$2*2`, `=SOMME(B2:B8)/7` pour
+`=MOYENNE(B2:B8)`). Messages : case vide « Tu n'as écrit aucune formule. » ; plus de 200 caractères
+(`TABLEUR_FORMULE_MAX`, aussi `maxlength` du champ) « Ta formule est trop longue : 200 caractères
+au plus. » ; `="admis"` (un texte seul) jugé comme une constante ; sans `=` « Une
+formule commence par =. » ; illisible, fonction inconnue, cellule qui contient un mot : le message
+du calculateur ; cycle « Ta formule utilise sa propre cellule. » ; cellule vide citée « La cellule C2
+est vide. » ; faux ici « Ta formule donne 21 au lieu de 14. » ; faux sur un essai « Si A2 vaut 3,
+ta formule donne 5 au lieu de 6. » (les cellules nombres dont dépend la formule de l'auteur,
+`cellulesUtiles`, nommées jusqu'à 3, sinon « si les nombres changent ») ; formule sans cellule juste
+ici « Ta formule donne 14 ici, mais si A2 vaut 3, elle donne encore 14 au lieu de 6. Une formule
+doit utiliser les cellules. ». `expectedAnswerLatex` = la formule de l'auteur
+(`formuleAttendueTableur`).
+
+Écran (`Tableur.svelte`, dessin `TableurGrille.svelte`, `<table>`) : lettres des colonnes, numéros
+des lignes (en-têtes grisés), cellule `?` au trait épais ; question : un champ texte d'une ligne
+(pas MathLive, `data-tableur-focus`) et une rangée de touches `= + − × ÷ ( ) :` qui écrivent à la
+place de la sélection du dernier champ touché ; une feuille large défile dans son cadre. Après la
+validation : cellule verte ou rouge, la raison dessous (« B2 : … » quand il y a plusieurs
+cellules). Hors question : cellule vide, ou la formule (`solution: oui`). Corrigé
+(`TableurCorrige.svelte`, `BuildAnswer` kind `tableur`, une ligne pour le bloc avec les réponses de
+toutes ses cases) : la feuille avec la formule de l'élève (verte ou rouge) ou de l'auteur, puis pour
+chaque cellule « Ta formule » et la raison, « Une formule juste », « D'autres formules sont
+justes. » et le tableau des essais (Ici, `A2 = 3`… → ce que donne sa formule → ce qu'il fallait).
+PDF (`tableur-typst.ts`, `generateTableurTypst`) : la feuille en `#table`, textes en chaînes Typst
+(`#"=A2*2"`, jamais du balisage), cellules `?` vides au trait épais ; `solution: oui` y écrit la
+formule. Bloc en erreur : « Tableur indisponible ». Fiche du catalogue : `block-catalog/tableur.ts`.
+
+**Échiquier d'un problème** (outil n° 67, chantier [outil-echiquier](../archive/wip/outil-echiquier-progress.md),
 5-001, 6e résolution de problèmes ; méthode de l'IREM de Lorraine) — `src/lib/ubumark/__tests__/echiquier/`
-(`echiquier-parser`, `echiquier-answer`, `echiquier-typst`), `questions/generator/__tests__/generation-echiquier.test.ts`,
+(`echiquier-parser`, `echiquier-answer`, `echiquier-typst`, `echiquier-griser`), `questions/generator/__tests__/generation-echiquier.test.ts`,
 `components/markdown/nodes/__tests__/Echiquier.svelte.test.ts` :
 
 ```echiquier
@@ -1602,14 +1717,17 @@ Un tableau : grandeurs en lignes, objets en colonnes, données dans les cases. `
 `colonnes:` (obligatoires, en-têtes séparés par `;`, 5 au plus, `ECHIQUIER_MAX`), `cases:`
 (obligatoire : lignes séparées par `;`, cases d'une ligne par `|`, une case peut rester vide),
 `autres lignes:` / `autres colonnes:` (en-têtes proposés en plus, 8 en tout au plus par direction),
-`construire: oui | non`, `solution: oui | non`, `case: N` posé par le générateur. Refus : clé
+`construire: oui | non`, `griser: en-tête ; …` (lignes et colonnes qui ne servent pas, PR 2,
+6N5-15), `solution: oui | non`, `case: N` posé par le générateur. Refus : clé
 inconnue ou en double, en-tête vide, en double ou de plus de 40 caractères, `cases:` qui ne tombe
-pas juste, « autre » en-tête déjà attendu, aucune donnée. `construire: oui` fait du bloc une
+pas juste, « autre » en-tête déjà attendu, aucune donnée ; `griser:` qui nomme un en-tête absent
+du tableau, à la fois ligne et colonne, ou toutes les lignes ou toutes les colonnes. `construire: oui` fait du bloc une
 question à une case (`findEchiquiersAConstruire`). Les listes proposées à l'élève sont triées
 (ordre alphabétique, `trierChoix`) : leur ordre ne dit rien. **Énoncé d'une évaluation notée**
 (`maskEchiquier`) : `lignes:`, `colonnes:`, `cases:` et les `autres` deviennent `choix lignes:`,
-`choix colonnes:` et `données:` (les listes triées, `choixEcrits`) ; `findUnmaskedAnswers` signale un
-échiquier non masqué ; un énoncé masqué mêlé au tableau attendu est refusé.
+`choix colonnes:` et `données:` (les listes triées, `choixEcrits`), `griser:` devient `griser: ?`
+(le geste, pas les en-têtes) ; `findUnmaskedAnswers` signale un échiquier non masqué (`griser:` en
+clair compris) ; un énoncé masqué mêlé au tableau attendu est refusé.
 
 Réponse (`utils/echiquier-answer.ts`) : le tableau de l'élève en JSON (`ecrireTableau` :
 `{"lignes":[…],"colonnes":[…],"cases":[[…]]}`, son ordre, '' pour rien de choisi) ; revenu au
@@ -1620,25 +1738,36 @@ comparés sans les majuscules ni les espaces en trop (`cleEchiquier`), **ordre i
 pas choisi → « Choisis un en-tête pour chaque ligne et chaque colonne. » ; en-têtes en trop ou
 manquants nommés (« La ligne « durée » ne sert pas. Il manque la colonne « total ». ») ; mêmes
 en-têtes : chaque case contre celle de l'auteur au même croisement, case vide de l'auteur laissée
-vide (« … la case « prix unitaire » – « pommes » n'est pas la bonne. »).
+vide (« … la case « prix unitaire » – « pommes » n'est pas la bonne. »). **Griser** : la réponse
+porte aussi les rangs grisés (`"lignesGrises":[…],"colonnesGrises":[…]`, absents : rien de grisé) ;
+l'attendue a ceux de l'auteur (`tableauDeLAuteur`, `rangsGrises`) ; tableau juste au grisage faux →
+faux, nommé (« Ton tableau est juste, mais la colonne « poires » ne sert pas : grise-la. La ligne
+« masse » sert : ne la grise pas. », `lignesGrisFausses` / `colonnesGrisFausses`) ; tableau faux :
+son message, le grisage n'est pas jugé ; attendue sans rangs : le grisage de l'élève est ignoré.
 
 Écran (`Echiquier.svelte`, dessin `EchiquierTableau.svelte`, `<table>` qui défile seul sur un
 téléphone) : en question, chaque en-tête et chaque case est une liste `MySelect` (case : « — » pour
 la vider) ; un en-tête pris ailleurs n'est plus proposé ; une croix retire une ligne ou une colonne,
 « + Ligne » et « + Colonne », sous le tableau pour rester visibles sur un téléphone, en ajoutent
-(autant que d'en-têtes proposés). Après la validation : bord
-vert ou rouge, en-têtes et cases fausses barrés en rouge, la raison dessous, plus de boutons. Hors
+(autant que d'en-têtes proposés). Avec `griser:`, un bouton « Griser » / « Réactiver »
+(`aria-pressed`) sous chaque en-tête ; ligne ou colonne grisée hachurée (`data-grise`), ses listes
+restent utilisables ; retirer une ligne grisée retire son grisage. Après la validation : bord
+vert ou rouge, en-têtes et cases fausses barrés en rouge, grisage faux entouré de rouge en
+pointillés (`echiquier-gris-faux`), la raison dessous, plus de boutons. Hors
 question : sans `construire:` (ou avec `solution: oui`) le tableau de l'auteur ; avec `construire:
-oui`, un tableau vide d'une ligne et d'une colonne de plus que l'attendu et les listes en texte.
+oui`, un tableau vide d'une ligne et d'une colonne de plus que l'attendu et les listes en texte
+(et la consigne de hachurer avec `griser:`) ; le tableau de l'auteur montre ses lignes et colonnes
+à griser hachurées.
 Corrigé (`EchiquierCorrige.svelte`, `BuildAnswer` kind `echiquier`) : le tableau de l'élève marqué, ou
 celui de l'auteur avec « L'ordre des lignes et des colonnes ne compte pas. ». PDF
 (`echiquier-typst.ts`, `generateEchiquierTypst`, `#table`) : à construire, le tableau vide plus grand
-d'une ligne et d'une colonne et les listes « Grandeurs », « Objets », « Données » dessous ; sinon
-(ou `solution: oui`) le tableau de l'auteur. Bloc en erreur : « Échiquier indisponible ». Série
+d'une ligne et d'une colonne et les listes « Grandeurs », « Objets », « Données » dessous, avec
+`griser:` « Puis hachure les lignes et les colonnes qui ne servent pas. »
+(`ECHIQUIER_CONSIGNE_HACHURE`) ; sinon (ou `solution: oui`) le tableau de l'auteur, lignes et
+colonnes à griser hachurées (`tiling`). Bloc en erreur : « Échiquier indisponible ». Série
 d'automatismes (`echiquiersAConstruire`) : énoncé sans `case:`, corrigé avec `solution: oui`. Fiche
 du catalogue : `block-catalog/echiquier.ts`. Les questions « en ligne ou en colonne ? » et « quelle
-opération ? » restent des cases choix sous le bloc. Griser les lignes et colonnes inutiles : PR 2
-du chantier.
+opération ? » restent des cases choix sous le bloc.
 
 **Motif à continuer** (outil n° 72, chantier [outil-motif-suivant](../archive/wip/outil-motif-suivant-progress.md),
 PR 1 : `jetons` et `allumettes` ; PR 2 : `cubes`) — `src/lib/ubumark/__tests__/motif/`

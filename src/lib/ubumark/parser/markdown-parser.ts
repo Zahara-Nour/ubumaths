@@ -140,6 +140,12 @@ import {
 	isYohakuBlockStart
 } from './yohaku-parser';
 import {
+	findTableurBlocks,
+	parseTableur,
+	parseTableurContent,
+	isTableurBlockStart
+} from './tableur-parser';
+import {
 	findEchiquierBlocks,
 	parseEchiquier,
 	parseEchiquierContent,
@@ -575,6 +581,7 @@ function parseBlocks(
 	const robotBlocks = findRobotBlocks(lines);
 	const labyrintheBlocks = findLabyrintheBlocks(lines);
 	const yohakuBlocks = findYohakuBlocks(lines);
+	const tableurBlocks = findTableurBlocks(lines);
 	const echiquierBlocks = findEchiquierBlocks(lines);
 	const motifBlocks = findMotifBlocks(lines);
 	const pythonAEcrireBlocks = findPythonAEcrireBlocks(lines);
@@ -615,6 +622,7 @@ function parseBlocks(
 		{ ranges: robotBlocks, parse: parseRobot, language: 'robot' },
 		{ ranges: labyrintheBlocks, parse: parseLabyrinthe, language: 'labyrinthe' },
 		{ ranges: yohakuBlocks, parse: parseYohaku, language: 'yohaku' },
+		{ ranges: tableurBlocks, parse: parseTableur, language: 'tableur' },
 		{ ranges: echiquierBlocks, parse: parseEchiquier, language: 'echiquier' },
 		{ ranges: motifBlocks, parse: parseMotif, language: 'motif' },
 		{
@@ -702,6 +710,7 @@ function parseBlocks(
 			...robotBlocks,
 			...labyrintheBlocks,
 			...yohakuBlocks,
+			...tableurBlocks,
 			...echiquierBlocks,
 			...motifBlocks,
 			...pythonAEcrireBlocks,
@@ -735,6 +744,7 @@ function parseBlocks(
 			...findRobotBlocks(originalLines),
 			...findLabyrintheBlocks(originalLines),
 			...findYohakuBlocks(originalLines),
+			...findTableurBlocks(originalLines),
 			...findEchiquierBlocks(originalLines),
 			...findMotifBlocks(originalLines),
 			...findPythonAEcrireBlocks(originalLines),
@@ -1947,6 +1957,12 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'yohaku'
 	},
 	{
+		is: isTableurBlockStart,
+		find: findTableurBlocks,
+		parse: parseTableur,
+		language: 'tableur'
+	},
+	{
 		is: isEchiquierBlockStart,
 		find: findEchiquierBlocks,
 		parse: parseEchiquier,
@@ -2260,6 +2276,10 @@ function parseContentWithCodeBlocks(
 			// Grille yohaku dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
 			blocks.push(parseYohakuContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'tableur') {
+			// Feuille de tableur dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseTableurContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'echiquier') {
 			// Échiquier dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas

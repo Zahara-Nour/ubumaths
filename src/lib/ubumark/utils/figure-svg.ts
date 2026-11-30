@@ -18,6 +18,7 @@ import { FIGURE_AXES_MARGIN_PX, FIGURE_LABEL_FONT_PX, FIGURE_PIXEL_WIDTH } from 
 import { colorForScreen } from '#lib/theme/named-colors.ts';
 import { FIGURE_DEFAULT_COLOR, type FigureScene } from './figure-scene';
 import { localizeFigureText } from './figure-text-locale';
+import { moveToSvg, type FigureMoveSvg } from './figure-moves';
 import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
 import {
 	angleToSVG,
@@ -154,6 +155,8 @@ export interface FigureSvg {
 	margin?: number;
 	/** Axes et grille ; absent sans repère (rendu historique inchangé) */
 	frame?: FigureFrameSvg;
+	/** Pièces déplacées (`deplacer(…)`, outil n° 70) : l'écran rejoue leur déplacement */
+	moves?: FigureMoveSvg[];
 	/** Taille des noms et textes, en unités de la fenêtre (13 × `labelScale`) : `font-size` de la vue */
 	labelFontPx: number;
 }
@@ -553,12 +556,15 @@ export function figureToSvg(
 		});
 	}
 
-	if (!scene.frame) return { width, height, shapes, labelFontPx };
+	const moves = scene.moves?.map((m) => moveToSvg(m, (x, y) => transformer.mathToSvg(x, y)));
+	const withMoves = moves ? { moves } : {};
+	if (!scene.frame) return { width, height, shapes, labelFontPx, ...withMoves };
 	return {
 		width,
 		height,
 		shapes,
 		labelFontPx,
+		...withMoves,
 		margin: scene.frame.axes ? FIGURE_AXES_MARGIN_PX * labelScale : 0,
 		frame: frameToSvg(scene.frame, (x, y) => transformer.mathToSvg(x, y), width, height, labelScale)
 	};

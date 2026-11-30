@@ -17,12 +17,15 @@
  *   ligne par `|` (`cases: 450 g | 120 g | ?`) ; une case vide reste vide.
  * - `autres lignes:`, `autres colonnes:` : les en-têtes proposés en plus (pièges).
  * - `construire: oui | non` (défaut `non`) : l'élève construit le tableau (une case de réponse).
+ * - `griser: en-tête ; en-tête` : les lignes et colonnes qui ne servent pas (des en-têtes de
+ *   `lignes:` ou `colonnes:`, jamais toutes les lignes ni toutes les colonnes) ; avec
+ *   `construire: oui`, l'élève les grise ; sinon le tableau est montré avec leurs hachures.
  * - `solution: oui | non` (défaut `non`) : le tableau attendu montré malgré `construire: oui`
  *   (corrigé imprimé).
  * - `case: N` : posée par le générateur (question seulement).
  * - Énoncé masqué d'une évaluation notée (`maskGestureAnswers`) : `choix lignes:`,
- *   `choix colonnes:` et `données:` remplacent `lignes:`, `colonnes:`, `cases:` et les `autres` :
- *   le tableau attendu ne part pas au navigateur.
+ *   `choix colonnes:` et `données:` remplacent `lignes:`, `colonnes:`, `cases:` et les `autres`,
+ *   `griser: ?` remplace `griser:` : le tableau attendu ne part pas au navigateur.
  *
  * @module ubumark/parser/echiquier-parser
  */
@@ -58,6 +61,7 @@ type Key =
 	| 'choix colonnes'
 	| 'données'
 	| 'construire'
+	| 'griser'
 	| 'solution'
 	| 'case';
 
@@ -71,6 +75,7 @@ const KEY_NAMES: Key[] = [
 	'choix colonnes',
 	'données',
 	'construire',
+	'griser',
 	'solution',
 	'case'
 ];
@@ -90,6 +95,9 @@ const CLES_ATTENDUES: readonly Key[] = [
 ];
 
 const ENTIER = /^\d+$/;
+
+/** `griser: ?` : l'énoncé masqué dit le geste, pas les en-têtes */
+export const ECHIQUIER_GRISER_MASQUE = '?';
 
 /** Ligne `construire: oui` d'un bloc */
 const CONSTRUIRE_OUI = /^construire\s*:\s*oui\s*$/i;
@@ -254,6 +262,8 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 	let cases: string[][] | null = null;
 	let construire = false as boolean;
 	let solution = false as boolean;
+	/** `griser:` tel qu'écrit (liste lue), `?` : énoncé masqué */
+	let griser: string[] | null = null;
 	let caseIndex: number | undefined;
 	const seen = new Map<Key, number>();
 
@@ -274,7 +284,7 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 		if (key === null) {
 			fail(
 				lineNo,
-				`clé « ${match[1]} » inconnue (clés possibles : lignes, colonnes, cases, autres lignes, autres colonnes, construire, solution)`
+				`clé « ${match[1]} » inconnue (clés possibles : lignes, colonnes, cases, autres lignes, autres colonnes, construire, griser, solution)`
 			);
 			return;
 		}
@@ -301,6 +311,9 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 					break;
 				case 'construire':
 					construire = lireOuiNon(value, 'construire');
+					break;
+				case 'griser':
+					griser = lireListe(value, 'griser');
 					break;
 				case 'solution':
 					solution = lireOuiNon(value, 'solution');
@@ -338,6 +351,10 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 		if (errors.length === 0 && !construire) {
 			fail(1, 'énoncé masqué sans construire: oui');
 		}
+		const griserLu = griser as string[] | null;
+		if (griserLu !== null && (griserLu.length !== 1 || griserLu[0] !== ECHIQUIER_GRISER_MASQUE)) {
+			fail(seen.get('griser') ?? 1, `énoncé masqué : griser: ${ECHIQUIER_GRISER_MASQUE} seulement`);
+		}
 		// Mêmes bornes que le bloc complet : un énoncé masqué écrit à la main n'en propose pas plus
 		for (const k of ['choix lignes', 'choix colonnes'] as const) {
 			if ((valeurs.get(k)?.length ?? 0) > ECHIQUIER_MAX_CHOIX) {
@@ -356,6 +373,9 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 				choixColonnes: trierChoix(valeurs.get('choix colonnes') ?? []),
 				donnees: trierChoix(valeurs.get('données') ?? []),
 				construire,
+				griser: griserLu !== null,
+				lignesGrises: [],
+				colonnesGrises: [],
 				solution: false,
 				masque: true
 			},
@@ -421,6 +441,12 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 	if (errors.length === 0 && grille.flat().every((c) => c === '')) {
 		fail(ligneDe('cases'), 'aucune donnée dans les cases');
 	}
+	const { lignesGrises, colonnesGrises } = lireGriser(
+		(griser as string[] | null) ?? [],
+		lignes,
+		colonnes,
+		(message) => fail(ligneDe('griser'), message)
+	);
 	if (errors.length > 0) return enErreur();
 
 	return {
@@ -434,6 +460,9 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 			choixColonnes: trierChoix([...colonnes, ...autresColonnes]),
 			donnees: trierChoix(grille.flat()),
 			construire,
+			griser: griser !== null,
+			lignesGrises,
+			colonnesGrises,
 			solution,
 			masque: false
 		},
@@ -442,16 +471,57 @@ export function parseEchiquierContent(source: string): EchiquierNode {
 	};
 }
 
-/** Les lignes `choix lignes:`, `choix colonnes:` et `données:` de l'énoncé masqué */
+/**
+ * Les en-têtes de `griser:` rangés en lignes et colonnes, écrits comme dans `lignes:` et
+ * `colonnes:` ; chaque refus passe par `fail`
+ */
+function lireGriser(
+	noms: readonly string[],
+	lignes: readonly string[],
+	colonnes: readonly string[],
+	fail: (message: string) => void
+): { lignesGrises: string[]; colonnesGrises: string[] } {
+	const lignesGrises: string[] = [];
+	const colonnesGrises: string[] = [];
+	const trouver = (liste: readonly string[], nom: string) =>
+		liste.find((t) => cleEchiquier(t) === cleEchiquier(nom));
+	for (const nom of noms) {
+		const ligne = trouver(lignes, nom);
+		const colonne = trouver(colonnes, nom);
+		if (ligne !== undefined && colonne !== undefined) {
+			fail(`griser : « ${nom} » est à la fois une ligne et une colonne, impossible de choisir`);
+		} else if (ligne !== undefined) {
+			lignesGrises.push(ligne);
+		} else if (colonne !== undefined) {
+			colonnesGrises.push(colonne);
+		} else {
+			fail(`griser : « ${nom} » n'est ni une ligne ni une colonne du tableau`);
+		}
+	}
+	if (lignes.length > 0 && lignesGrises.length === lignes.length) {
+		fail('griser : toutes les lignes grisées, il ne reste rien du tableau');
+	}
+	if (colonnes.length > 0 && colonnesGrises.length === colonnes.length) {
+		fail('griser : toutes les colonnes grisées, il ne reste rien du tableau');
+	}
+	return { lignesGrises, colonnesGrises };
+}
+
+/**
+ * Les lignes `choix lignes:`, `choix colonnes:` et `données:` de l'énoncé masqué, et
+ * `griser: ?` quand l'élève grise (le geste, pas les en-têtes)
+ */
 export function choixEcrits(spec: {
 	choixLignes: readonly string[];
 	choixColonnes: readonly string[];
 	donnees: readonly string[];
+	griser?: boolean;
 }): string[] {
 	return [
 		`choix lignes: ${spec.choixLignes.join(' ; ')}`,
 		`choix colonnes: ${spec.choixColonnes.join(' ; ')}`,
-		`données: ${spec.donnees.join(' ; ')}`
+		`données: ${spec.donnees.join(' ; ')}`,
+		...(spec.griser === true ? [`griser: ${ECHIQUIER_GRISER_MASQUE}`] : [])
 	];
 }
 

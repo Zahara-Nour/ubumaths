@@ -1,21 +1,20 @@
 ---
 title: Lot d'outils barres-echelles (outil 36)
 date: 2026-11-30
-status: en cours, retouche des modèles CM1-135 et CM2-121
+status: fait, outil 36 (#3469) et retouche des modèles (#3478) en prod
 ---
 
 # Lot `barres-echelles` : outil 36
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3478._
+_Mis à jour le 2026-11-30, après #3478 et le `deploy:prod` 0.121.0._
 
-- **État** : retouche CM1-135 / CM2-121 mergée (#3478), migrations jouées en prod (5 variations chacun, contenu =
-  fichiers). ⚠️ Le code de l'outil 36 (#3469) n'est PAS en prod (`production` = 0.120.0) : les V4 et V5 y sont
-  infaisables (boutons 1 · 2 · 5 · 10, axe à 100). · **Prochaine action** : selon David, `deploy:prod` (livre
-  #3469) ou migration de retour (rollback en commentaire des deux migrations). · **En attente de David** : ce
-  choix. · **Pièges en cours** : vérifier `git merge-base --is-ancestor <merge de l'outil> origin/production` AVANT
-  le `db:migrate` d'une retouche qui dépend d'un outil neuf. · **Worktree / branche** : retirés.
+- **État** : lot fini. Outil 36 (#3469) en prod avec la 0.121.0 ; retouche CM1-135 / CM2-121 (#3478) jouée en
+  prod (5 variations chacun). · **Prochaine action** : aucune ; à terme, versement et archivage du journal. ·
+  **En attente de David** : rien · **Pièges en cours** : avant le `db:migrate` d'une retouche qui dépend d'un outil
+  neuf, vérifier `git merge-base --is-ancestor <merge de l'outil> origin/production` (oublié ici : V4 et V5
+  infaisables en prod jusqu'à la 0.121.0) · **Worktree / branche** : retirés.
 
 ## Retouche des modèles CM1-135 et CM2-121 (2026-11-30)
 

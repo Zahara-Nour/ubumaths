@@ -196,6 +196,13 @@ export {
 	isYohakuBlockStart
 } from './yohaku-parser';
 
+// Bloc ```tableur
+export {
+	parseTableur,
+	parseTableurContent,
+	findTableurBlocks,
+	isTableurBlockStart
+} from './tableur-parser';
 // Bloc ```echiquier
 export {
 	parseEchiquier,

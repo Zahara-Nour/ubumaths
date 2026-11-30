@@ -356,7 +356,10 @@ Code : `src/lib/questions/`, `src/lib/exercises/`, `src/lib/server/` (`exercises
   qui naît dans une section masquée naît masqué (migration `20261016103600`).
 - `class_journal_entries` → `journal_entry_activities` (exercice, question, évaluation, cours,
   manuel), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
-  `journal_entry_homework`, `class_journal_share_tokens`.
+  `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_homework` et
+  `journal_entry_points` des séances **publiées et passées** de ses classes **actives**, comme la
+  séance elle-même ; `journal_entry_points` sert au « Vu en classe » du travail libre (migration
+  `20261130202122`).
 
 **Publier au fur et à mesure** ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)) :
 chaque contenu de chapitre a sa colonne `published_at`. Les policies élève testent

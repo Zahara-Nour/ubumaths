@@ -4,7 +4,8 @@
  * - « Tout » et la Saisie choisis d'office ;
  * - une sous-notion restreint les modèles tirés ;
  * - la forme choisie est celle lancée ;
- * - notion de moins de 4 modèles : la série est plus courte, la feuille le dit.
+ * - notion de moins de 4 modèles : la série est plus courte, la feuille le dit ;
+ * - « vu en classe » (PR 3) : dit à côté de la branche, rien sans lui.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -32,6 +33,24 @@ async function ouvrir(notion: CatalogueNotion) {
 }
 
 describe('LaunchSheet', () => {
+	it('vu en classe : dit à côté de la branche', async () => {
+		await render(LaunchSheet, {
+			open: true,
+			notion: DECIMAUX,
+			branchName: 'Nombres et calculs',
+			seenNote: 'vu en classe il y a 3 jours',
+			onlaunch: vi.fn()
+		});
+		await expect
+			.element(page.getByText('Nombres et calculs · vu en classe il y a 3 jours'))
+			.toBeVisible();
+	});
+
+	it('sans « vu » : la branche seule', async () => {
+		await ouvrir(DECIMAUX);
+		await expect.element(page.getByText('Nombres et calculs', { exact: true })).toBeVisible();
+	});
+
 	it('toute la notion, en Saisie, par défaut', async () => {
 		const onlaunch = await ouvrir(DECIMAUX);
 		await expect.element(page.getByText('10 questions · 6 modèles publiés')).toBeVisible();

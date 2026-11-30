@@ -20,6 +20,7 @@ import {
 	isCompositeFigure,
 	isRuledPolygonCheck,
 	rulerMidpointOf,
+	rotationOf,
 	triangleMeasuresOf,
 	triangleTools,
 	type ConstructionCheck,
@@ -538,7 +539,13 @@ export function judgeConstruction(
 		allChecks.some(
 			(c) =>
 				(c.kind === 'triangle' && c.angles.length > 0) ||
-				(c.kind === 'droite' && bissectriceOf(c.expression) !== null)
+				(c.kind === 'droite' && bissectriceOf(c.expression) !== null) ||
+				// Outil n° 71a : l'image d'un point par une rotation, sur papier uni
+				// (revue : seulement si la palette a le rapporteur)
+				(c.kind === 'point' &&
+					!shapes?.grid &&
+					shapes?.tools?.includes('rapporteur') === true &&
+					rotationOf(c.expression) !== null)
 		);
 	if (!protractor && objects.some((o) => o.kind === 'repere')) return { status: 'incorrect' };
 	// Règle graduée posée (chantier `regle-graduee`) hors d'un segment de longueur donnée :

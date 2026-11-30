@@ -215,6 +215,15 @@ l'auteur écrit l'attendue sous sa forme exacte (`\frac{2}{5}`) et active `accep
 fraction et le décimal exact (`0.4`) sont justes, un arrondi (`0.33` pour ⅓) reste faux. Exemples :
 `scripts/questions/graphes-matrices-expertes/` B-12 à B-14.
 
+**Pourcentage d'une proportion** (option `acceptPercent`, décision de David du 2026-11-30) : un
+pourcentage est une écriture d'une proportion. Case réglée `acceptPercent: true` (ou
+`blankDefaults`), attendu `\frac{1}{8}` ou `0{,}125` : `12{,}5\,\%` est juste (pourcentage d'un
+nombre simple, de même valeur ; zéro inutile `12{,}50\,\%` à ½ point). Un calcul non effectué
+(`10\%+2{,}5\%`), une fraction suivie de `%` et une valeur différente gardent leur verdict ;
+un attendu déjà en pourcentage est jugé comme avant. Sans l'option, `12{,}5\,\%` pour `\frac{1}{8}`
+reste `bad_form`. Éditeur : « Accepter le pourcentage d’une proportion (12,5 % pour 1/8) ». Tests :
+`answer-validator-accept-percent.test.ts`, `accept-percent-template.test.ts`.
+
 ## Notation combinatoire : `n!`, `\binom{n}{k}` (option `acceptCombinatorialNotation`)
 
 Depuis le 2026-10-05, les deux parseurs (LaTeX et maison) lisent la factorielle postfixe `n!` et

@@ -1,20 +1,26 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 en cours ; 1a livré (#3472, 2026-11-30), reste 1b puis 1c, puis l'outil 71
+status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; restent 71b, 71c
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3479._
+_Mis à jour le 2026-11-30, après #3491._
 
-- **État** : 1a livré (#3472), 1b livré (#3479 : `translation de A vers B`, quadrillage, segment ; § 3). Phase 0 de 1c déjà validée (§ 1, décisions de David).
-- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-figure-controles-1c ../ubumaths-wt-outil-figure-controles origin/main`), puis, en tête de la PR de 1c, le message de la flèche (§ 3, décision 1), puis 1c : `triangle ABC : AB = 6 ; CAB = 40 ; ACB = 75` (angle non adjacent, l'élève calcule l'angle en B), message « 75°, c'est l'angle en C : calcule d'abord l'angle en B. », tests rouges d'abord. Puis la phase 0 de l'outil 71.
-- **En attente de David** : rien (cas de 1b tranchés le 2026-11-30, § 3).
-- **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de `docs/systeme/ubumark.md` est en conflit à CHAQUE fusion : prendre celle de `main`, y remettre ses mentions, et vérifier l'absence de marqueurs (le pre-commit les reformate en `> > > >` et les laisse passer). Lancer aussi `src/lib/ubumark/__tests__` (liste des vérifications connues figée dans un test). Machine chargée : tests à 5 s en lot, verts seuls.
-- **Worktree / branche** : à recréer, `../ubumaths-wt-outil-figure-controles`.
+- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : phase 0 validée (§ 5) ; 71a (rotation sur
+  papier uni) livré (#3491, § 6).
+- **Prochaine action** : 71b, homothétie sur papier uni à la règle graduée (§ 5, décisions validées :
+  points seulement, messages gardés), puis 71c (translation d'un point au compas). Nouveau worktree
+  (`git worktree add -b feat/outil-figure-controles-71b ../ubumaths-wt-outil-figure-controles origin/main`).
+  Reprendre les gardes de 71a : outil dans toute la figure, refus en figure composée, outil dans la fenêtre.
+- **En attente de David** : rien.
+- **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
+  `docs/systeme/ubumark.md` et de `docs/systeme/questions.md` est en conflit à chaque fusion (prendre celle de
+  `main`, remettre ses mentions). Commit : corps ≤ 100 caractères par ligne (commitlint).
+- **Worktree / branche** : aucun (à recréer pour 71b).
 
 ---
 
@@ -153,3 +159,120 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
   à part, réponse fausse : « La flèche montre le glissement : elle ne se déplace pas. » (trait qui est
   l'image de [AB] par la translation, ou qui part de B dans le sens de la flèche avec sa longueur ; à
   faire en tête de la PR de 1c, test rouge d'abord) ; (2) « Il manque une partie de l'image. » gardé.
+
+## 4. 1c et flèche de la translation — fait (2026-11-30)
+
+- **Flèche déplacée** (décision 1 du § 3) : `Setting.arrow` = image de [AB] par la translation ; les
+  traits mal placés tous dessus → « La flèche montre le glissement : elle ne se déplace pas. »
+  (`TRANSLATION_ARROW_MOVED_FEEDBACK`) ; avec d'autres traits faux, ignorés et message des autres.
+- **1c** : `triangle ABC : CAB = 40 ; ACB = 75` (`BCA` admis) ; le parseur remplace l'angle en C par
+  l'angle adjacent calculé (`thirdAngle` sur `TriangleAngle`) : tout le reste (juge, palette,
+  correction) est celui du triangle par un côté et deux angles. Angle en C avec une longueur :
+  refusé. `thirdAngleFeedback` dans `angleFeedbackOf` ; `labelOf` redit `ACB = 75`.
+- **Écart avec la phase 0** : la syntaxe n'a pas `AB = 6` (le côté [AB] est tracé dans la figure,
+  comme pour tous les triangles) : `triangle ABC : CAB = 40 ; ACB = 75`.
+- Tests : `construction-triangle-angle-non-adjacent.test.ts` (11, rouges avant), flèche dans
+  `construction-translation.test.ts` (3 rouges avant), écran
+  `figure-a-completer-triangle-angle-non-adjacent.svelte.test.ts` (capture vue : message, 40° et 65°
+  codés). Aide à l'écriture : un exemple. Chrome (Claude dans Chrome) ne répondait pas.
+- Revue Opus : aucun bloquant ; 1 important (angle calculé droit, `CAB = 40 ; ACB = 50` : message
+  d'auteur « l'angle droit en B … pas avec un autre angle » alors que l'auteur n'a pas écrit d'angle en
+  B) → message propre ; mineurs corrigés : message de la flèche seulement si la flèche est tracée
+  (`FigureShapes.vectors`), test « calcule d'abord l'angle en A ». 2 tests rouges avant. Laissés : la
+  flèche déplacée cache une image incomplète (corrigée au tour suivant) ; flèche déplacée trop longue
+  → message générique ; 105° (180 − 75) en B → « mesure 105° au lieu de 65° » ; `labelOf` écrit
+  toujours `ACB` (pas `BCA`).
+
+## 5. Phase 0 — outil n° 71 (proposée le 2026-11-30)
+
+Code lu : `construction/point.ts` (sur papier uni, `verifier: point` n'accepte que symétrique, milieu, centre
+du cercle circonscrit, 4e sommet, croisement : erreur d'auteur sinon), `instruments.ts` (ce qui est
+« construit » : un côté d'angle tiré du centre d'un repère du rapporteur ; un cercle centré sur un point
+construit et passant par un point construit ; un point sur une graduation d'une règle bien posée, outil 38,
+réservé au milieu). Sur quadrillage, `point A' = rotation(…)` / `homothetie(…)` sont déjà jugés (modèles
+`idees-3e-transformations-neufs`). Les pièces existent : il faut ouvrir la porte, et des messages.
+
+Découpage proposé : **trois PR**, 71a → 71b → 71c. Le réseau triangulaire (rotation de 60° / 120°) attend
+l'outil 111 (papier pointé triangulaire) : hors de ce lot.
+
+### 71a. Rotation sur papier uni (rapporteur et compas)
+
+`verifier: point A' = rotation(A, centre=O, angle=50)` sans `grille:`. Angle entier (le rapporteur lit des
+degrés), positif = sens inverse des aiguilles d'une montre, comme sur quadrillage. La palette gagne le
+rapporteur. Geste de l'élève : repère à 50° depuis [OA), demi-droite de O par le repère, cercle de centre O
+passant par A ; A' à l'intersection.
+
+- **Nominal** : A' à l'intersection du côté de l'angle et du cercle. Juste.
+- **Limite** : angle de 180° (A' = symétrique de A par O) accepté, construit au compas seul ; A' posé pile
+  au bon endroit sans construction → « placé à l'œil » (comme aujourd'hui).
+- **Erreurs** :
+  - tourné dans l'autre sens : « Tu as tourné dans le mauvais sens : la rotation tourne dans le sens
+    inverse des aiguilles d'une montre. » (ou « … dans le sens des aiguilles d'une montre. ») ;
+  - bonne distance, mauvais angle : « L'angle AOA' doit mesurer 50°. » ;
+  - bon angle, mauvaise distance : « OA' doit être égal à OA : garde l'écartement du compas. ».
+- Erreurs d'auteur : angle non entier ; A' hors de la fenêtre (comme aujourd'hui).
+
+### 71b. Homothétie sur papier uni (règle graduée)
+
+`verifier: point A' = homothetie(A, centre=O, rapport=1.5)` sans `grille:`. Geste : droite (OA), règle
+graduée posée avec son 0 en O le long de (OA), point marqué sur la graduation de OA' = 1,5 × OA (de
+l'autre côté de O si le rapport est négatif). La palette gagne la règle graduée.
+
+- **Nominal** : point sur la bonne graduation. Juste.
+- **Erreurs** :
+  - pas sur la droite (OA) : « O, A et A' doivent être alignés. » ;
+  - mauvais côté de O : « Le rapport est positif : A' est du même côté de O que A. » (ou « négatif :
+    A' est de l'autre côté de O. ») ;
+  - aligné, bon côté, mauvaise distance : « OA' doit mesurer 1,5 fois OA. ».
+- Erreur d'auteur : OA ou OA' qui ne tombe pas sur un millimètre (l'élève ne peut pas le mesurer).
+
+### 71c. Translation d'un point sur papier uni (compas : parallélogramme)
+
+`verifier: point M' = translation(M, vecteur=(A, B))` sans `grille:` (reste de la décision Q3 du § 1). Jugé
+comme le 4e sommet du parallélogramme ABM'M (reports au compas : AM depuis B, AB depuis M).
+
+- **Nominal** : M' à l'intersection des deux reports. Juste.
+- **Erreurs** :
+  - glissé dans l'autre sens (M − AB) : « Tu as fait glisser dans le mauvais sens : la translation va de
+    A vers B. » (message de 1b) ;
+  - autre intersection des reports (ABM'M croisé) : « Avec ce point, ABM'M est croisé : prends l'autre
+    intersection. » (message du 4e sommet).
+
+### Questions
+
+- **Q1** — Découpage 71a → 71b → 71c, une PR chacun (recommandé) ?
+- **Q2** — Points seulement (l'élève place A', B', C' ; les côtés du triangle image ne sont pas jugés,
+  comme sur quadrillage aujourd'hui) (recommandé), ou aussi l'image tracée d'un triangle ?
+- **Q3** — 71b : homothétie à la règle graduée (mesurer OA, multiplier, reporter) (recommandé), ou aussi
+  par Thalès (parallèles) ? Thalès = plus tard.
+- **Q4** — Les messages ci-dessus te vont ?
+
+### Décisions de David (2026-11-30, « je te suis »)
+
+Q1 71a → 71b → 71c, une PR chacun · Q2 points seulement · Q3 homothétie à la règle graduée seulement
+(Thalès plus tard) · Q4 messages gardés.
+
+## 6. 71a — rotation sur papier uni (2026-11-30)
+
+- `rotationOf` (`types/construction.ts`, arguments nommés dans un ordre ou l'autre) ; palette déduite
+  `plainPaperPointTools` (+ rapporteur) ; `outils:` admet le rapporteur pour une rotation sur papier uni ;
+  le juge aussi (`judge.ts`, sinon un repère = réponse forgée).
+- `point.ts` : `rotationSupportError` (angle entier, de -180 à 180 sauf 0 ; O et A visibles) ;
+  `rotationFeedback` : mauvais sens (même distance, sur le côté de l'angle opposé), mauvais angle (même
+  distance), mauvaise distance (sur le bon côté), sinon « pas à sa place ». Rien de neuf pour « construit » :
+  le côté tiré du repère et le cercle de centre O par A existaient déjà.
+- Correction (papier uni seulement, `pointSolution(…, { grid })`) : [OA], [OA'] en pointillés, codés
+  égaux, arc de l'angle (`angleArc` de la vue, `bon-point-angle`). Sur quadrillage, le point seul, comme avant.
+- **Écart avec la phase 0** : aucun. Remarque : sans trait [OA] dans la figure, la base du rapporteur doit
+  viser A (posée ailleurs, elle ne s'appuie sur rien → « placé à l'œil »), comme pour un angle.
+- Tests : `construction-point-rotation.test.ts` (20 ; 15 rouges avant le code, les verts : 180° et
+  quadrillage, inchangés), écran `figure-a-completer-point-rotation-uni.svelte.test.ts` (2 : mauvais sens
+  avec la correction, geste juste). Capture vue : [OA], [OA'] codés, arc 50°, message du sens.
+  Aide à l'écriture : un exemple, valeurs et description de `verifier:` et `outils:`.
+- Revue Opus : 3 importants, 1 mineur, tous corrigés (6 tests rouges avant, sauf le 180° déjà vert) :
+  (1) rotation + symétrique ou milieu dans la même figure refusée par le parseur (rapporteur jugé par
+  vérification, palette par figure) → `protractorAllowed` sur toute la figure ; (2) rotation en étape d'une
+  figure composée acceptée mais impossible à réussir (repères retirés par `objectsFor`) → refusée
+  (`compositeCoherenceError`) ; (3) rapporteur hors de la fenêtre ou fenêtre trop allongée non vérifiés →
+  `protractorWindowError` + `protractorFits` (sauf 180°) ; (4, mineur) repère accepté par le juge sans
+  rapporteur dans `outils:` → exigé.

@@ -48,6 +48,8 @@ import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findRobotsToProduce, parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import { TABLEUR_AUCUNE_FORMULE } from '#lib/ubumark/utils/tableur-answer.ts';
 import { findEchiquiersAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
@@ -272,6 +274,7 @@ function emptyBuildText(kind: BuildKind, source: string): string {
 	}
 	if (kind === 'labyrinthe') return EMPTY_PATH_TEXT;
 	if (kind === 'yohaku') return EMPTY_GRID_TEXT;
+	if (kind === 'tableur') return TABLEUR_AUCUNE_FORMULE;
 	if (kind === 'schema-barres') return EMPTY_SCHEMA_TEXT;
 	if (kind === 'echiquier') return EMPTY_TABLE_TEXT;
 	if (kind === 'motif') return EMPTY_MOTIF_TEXT;
@@ -416,6 +419,7 @@ function buildCaseBlocks(statement: string): Map<number, BuildCaseBlock> {
 		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
 		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
+		...findTableursARemplir(statement).map((b) => ({ ...b, kind: 'tableur' as const })),
 		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
 		...findMotifsAConstruire(statement).map((b) => ({ ...b, kind: 'motif' as const })),
 		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const })),
@@ -900,6 +904,7 @@ function buildLines(
 			build.kind === 'robot' ||
 			build.kind === 'labyrinthe' ||
 			build.kind === 'yohaku' ||
+			build.kind === 'tableur' ||
 			build.kind === 'echiquier' ||
 			build.kind === 'motif' ||
 			build.kind === 'python' ||
@@ -945,6 +950,7 @@ function placeLines(
 		...((build.kind === 'ranger' ||
 			build.kind === 'associer' ||
 			build.kind === 'trous' ||
+			build.kind === 'tableur' ||
 			build.kind === 'schema-barres') && {
 			expected: points.map((p) => p.expected)
 		})

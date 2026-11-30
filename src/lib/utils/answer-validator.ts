@@ -107,6 +107,7 @@ import {
 	labyrintheAnswerVerdict
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { isYohakuAnswerCorrect, yohakuAnswerVerdict } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { isTableurAnswerCorrect, tableurAnswerVerdict } from '#lib/ubumark/utils/tableur-answer.ts';
 import {
 	echiquierAnswerVerdict,
 	isEchiquierAnswerCorrect
@@ -794,6 +795,23 @@ function acceptsExactDecimal(blank: InstanceBlank, latex: string): boolean {
 	return blank.acceptDecimal === true && isSimpleNumberLatex(latex);
 }
 
+/** Fin d'écriture en pourcentage : `%` (échappé ou non), espaces LaTeX après */
+const PERCENT_END = /\\?%(?:\s|\\[,;: ]|~)*$/;
+
+/**
+ * Case `acceptPercent` dont la réponse est le pourcentage d'un nombre simple
+ * (`12{,}5\,\%` pour `\frac{1}{8}`) : rend ce nombre, `null` sinon. Un pourcentage est
+ * une écriture d'une proportion (décision de David du 2026-11-30) ; la valeur, vérifiée
+ * avant, suffit. Attendu déjà en pourcentage : rien ne change (jugé comme avant).
+ */
+function percentOfSimpleNumber(blank: InstanceBlank, latex: string): string | null {
+	if (blank.acceptPercent !== true || PERCENT_END.test(blank.expectedAnswer)) return null;
+	const match = /^(.*?)(?:\s|\\[,;: ]|~)*\\?%(?:\s|\\[,;: ]|~)*$/.exec(latex.trim());
+	if (!match) return null;
+	const number = match[1].trim();
+	return isSimpleNumberLatex(number) ? number : null;
+}
+
 /**
  * Case `acceptDecimal` dont la réponse est un complexe écrit en décimaux (`0.5-0.5i`
  * pour `\frac{1-i}{2}`) : même règle que pour un réel (décision de David du 2026-10-05).
@@ -849,6 +867,9 @@ function validateBlankValue(
 	if (blank.construire === 'robot') return isRobotAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Grille yohaku : chaque ligne et chaque colonne donne son total, quel que soit le remplissage
 	if (blank.construire === 'yohaku') return isYohakuAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Formule de tableur : recalculée avec celle de l'auteur sur la grille et des grilles d'essai
+	if (blank.construire === 'tableur')
+		return isTableurAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Échiquier : mêmes en-têtes (ordre indifférent), chaque donnée à son croisement
 	if (blank.construire === 'echiquier')
 		return isEchiquierAnswerCorrect(userAnswer, blank.expectedAnswer);
@@ -1634,6 +1655,13 @@ function judgeSingleBlank(
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}
 
+	// Formule de tableur : faux, le message dit sur quelle grille elle ne donne pas la valeur juste
+	if (blank.construire === 'tableur') {
+		const verdict = tableurAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
 	// Grille yohaku : faux, le message dit quelles lignes ou colonnes ne donnent pas leur total
 	if (blank.construire === 'yohaku') {
 		const verdict = yohakuAnswerVerdict(userAnswer, blank.expectedAnswer);
@@ -2021,6 +2049,19 @@ function judgeSingleBlank(
 	// les contraintes cosmétiques d'un nombre simple (zéros inutiles, espaces).
 	if (acceptsExactDecimal(blank, effectiveLatex)) {
 		const { status, violations } = checkSimpleNumberForm(effectiveLatex, constraints, reading);
+		return {
+			isCorrect: status !== 'bad_form',
+			status,
+			feedback: status !== 'correct' ? violations[0]?.feedback : undefined,
+			constraintViolations: violations
+		};
+	}
+
+	// acceptPercent : le pourcentage d'un nombre simple (valeur déjà vérifiée à l'étape 2)
+	// est juste ; seules restent les contraintes cosmétiques du nombre (zéros inutiles).
+	const percentNumber = percentOfSimpleNumber(blank, effectiveLatex);
+	if (percentNumber !== null) {
+		const { status, violations } = checkSimpleNumberForm(percentNumber, constraints, reading);
 		return {
 			isCorrect: status !== 'bad_form',
 			status,
@@ -2575,6 +2616,20 @@ function matchedAnswerForm(
 			allViolations.push({ constraint: 'form', severity: 'warning', feedback });
 			worstStatus = 'unoptimal_form';
 		}
+	}
+
+	// acceptPercent : seules les contraintes cosmétiques du nombre, comme une case seule
+	// Précision et `rulesSuffice` passent avant, comme pour une case seule (`judgeSingleBlank`)
+	const percentNumber =
+		!blank.requiredForm && !blank.precision && !rulesDecide(blank) && blankLatex
+			? percentOfSimpleNumber(blank, blankLatex)
+			: null;
+	if (percentNumber !== null) {
+		return checkSimpleNumberForm(
+			percentNumber,
+			instance.options?.constraints ?? {},
+			readingOf(instance)
+		);
 	}
 
 	if (blankLatex) {
