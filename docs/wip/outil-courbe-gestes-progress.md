@@ -10,7 +10,7 @@ status: outil 60 codé, revue en cours
 
 _Mis à jour le 2026-12-01, outil 60 codé._
 
-- **État** : outil 60 codé et commité (sans PR), tests verts, rendu vu (Playwright, `.captures/essai/`) ; revue Opus faite : **3 points à corriger** (ci-dessous, « Revue de l'outil 60 ») · **Prochaine action** : corriger les 3 points (tests rouges d'abord), relancer les tests, ouvrir la PR, `pnpm pr:merger` ; puis phase 0 de l'outil 93 · **En attente de David** : rien · **Pièges en cours** : `x²` ne se lit pas dans la syntaxe maison (`curveExpressionText`) ; Chrome de David injoignable à distance → Playwright (`.captures/essai/tracee.ts`) ; serveur de dev sur 5176 à arrêter · **Worktree / branche** : `../ubumaths-wt-outil-courbe-gestes`, `feat/outil-courbe-gestes`
+- **État** : outil 60 codé, commité et poussé (pas de PR ouverte), tests verts, rendu vu (Playwright, `.captures/essai/`) ; revue Opus faite : **3 points à corriger** (ci-dessous, « Revue de l'outil 60 ») · **Prochaine action** : corriger les 3 points (tests rouges d'abord), relancer les tests, ouvrir la PR, `pnpm pr:merger` ; puis phase 0 de l'outil 93 · **En attente de David** : rien · **Pièges en cours** : `x²` ne se lit pas dans la syntaxe maison (`curveExpressionText`) ; Chrome de David injoignable à distance → Playwright (`.captures/essai/tracee.ts`) · **Worktree / branche** : `../ubumaths-wt-outil-courbe-gestes`, `feat/outil-courbe-gestes`
 
 ## Outils du lot
 
