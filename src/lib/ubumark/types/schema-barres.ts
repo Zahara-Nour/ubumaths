@@ -56,6 +56,11 @@ export interface SchemaBarresBar {
 	segments: SchemaBarresSegment[];
 	/** Texte de l'accolade sous la barre (`= 9 €`), sans le signe `=` */
 	brace?: string;
+	/**
+	 * Segments couverts par l'accolade (rangs à partir de 0, inclus), écrits entre
+	 * crochets : `? ; [? ; ?] = 48` → { from: 1, to: 2 }. Absent : toute la barre.
+	 */
+	braceSegments?: { from: number; to: number };
 }
 
 export interface SchemaBarresSpec {
