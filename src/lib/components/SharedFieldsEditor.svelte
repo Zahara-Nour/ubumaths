@@ -338,7 +338,7 @@
 							<!-- Proportion : 12,5 % juste pour 1/8 (pourcentage de même valeur) -->
 							<MyCheckbox
 								bind:checked={sharedBlankAcceptPercent}
-								label="Accepter le pourcentage (même valeur)"
+								label="Accepter le pourcentage d’une proportion (12,5 % pour 1/8)"
 							/>
 							<!-- « Donne un argument de z » : -7π/4 juste pour π/4 (à 2π près) -->
 							<MyCheckbox

@@ -795,6 +795,9 @@ function acceptsExactDecimal(blank: InstanceBlank, latex: string): boolean {
 	return blank.acceptDecimal === true && isSimpleNumberLatex(latex);
 }
 
+/** Fin d'écriture en pourcentage : `%` (échappé ou non), espaces LaTeX après */
+const PERCENT_END = /\\?%(?:\s|\\[,;: ]|~)*$/;
+
 /**
  * Case `acceptPercent` dont la réponse est le pourcentage d'un nombre simple
  * (`12{,}5\,\%` pour `\frac{1}{8}`) : rend ce nombre, `null` sinon. Un pourcentage est
@@ -802,8 +805,8 @@ function acceptsExactDecimal(blank: InstanceBlank, latex: string): boolean {
  * avant, suffit. Attendu déjà en pourcentage : rien ne change (jugé comme avant).
  */
 function percentOfSimpleNumber(blank: InstanceBlank, latex: string): string | null {
-	if (blank.acceptPercent !== true || /\\%\s*$/.test(blank.expectedAnswer.trim())) return null;
-	const match = /^(.*?)(?:\s|\\[,;: ]|~)*\\%$/.exec(latex.trim());
+	if (blank.acceptPercent !== true || PERCENT_END.test(blank.expectedAnswer)) return null;
+	const match = /^(.*?)(?:\s|\\[,;: ]|~)*\\?%(?:\s|\\[,;: ]|~)*$/.exec(latex.trim());
 	if (!match) return null;
 	const number = match[1].trim();
 	return isSimpleNumberLatex(number) ? number : null;
@@ -2616,8 +2619,11 @@ function matchedAnswerForm(
 	}
 
 	// acceptPercent : seules les contraintes cosmétiques du nombre, comme une case seule
+	// Précision et `rulesSuffice` passent avant, comme pour une case seule (`judgeSingleBlank`)
 	const percentNumber =
-		!blank.requiredForm && blankLatex ? percentOfSimpleNumber(blank, blankLatex) : null;
+		!blank.requiredForm && !blank.precision && !rulesDecide(blank) && blankLatex
+			? percentOfSimpleNumber(blank, blankLatex)
+			: null;
 	if (percentNumber !== null) {
 		return checkSimpleNumberForm(
 			percentNumber,

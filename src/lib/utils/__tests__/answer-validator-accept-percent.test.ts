@@ -145,6 +145,31 @@ describe('acceptPercent — cas limites', () => {
 		expect(verdict.status).toBe('unoptimal_form');
 	});
 
+	it.each(['12{,}5\\%\\,', '12{,}5%', '12{,}5\\,\\% '])(
+		'%s (espace après, % non échappé) : juste pour \\frac{1}{8}',
+		(answer) => {
+			const verdict = check(answer, '\\frac{1}{8}', true);
+			expect(verdict.isCorrect).toBe(true);
+			expect(verdict.status ?? 'correct').toBe('correct');
+		}
+	);
+
+	it('précision demandée : même verdict en case seule et en ordre libre', () => {
+		const precision: InstanceBlank['precision'] = { type: 'decimal', digits: 3 };
+		const single = check('12{,}5\\%', '0{,}125', true, { precision });
+		const answers = ['12{,}5\\%', '75\\%'];
+		const free = validateAnswer(
+			answers,
+			createInstance(
+				[blank('0{,}125', true, { precision }), blank('0{,}75', true, { precision })],
+				{ orderIndependent: true }
+			),
+			answers
+		);
+		expect(single.status).toBe('bad_form');
+		expect(free.status).toBe('bad_form');
+	});
+
 	it('attendu en pourcentage : rien ne change', () => {
 		expect(check('20\\%', '20\\%', true)).toEqual(check('20\\%', '20\\%'));
 		expect(check('0{,}2', '20\\%', true)).toEqual(check('0{,}2', '20\\%'));

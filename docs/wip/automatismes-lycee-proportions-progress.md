@@ -103,3 +103,9 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   « l'écriture décimale ». (b) se réduit donc à P3 v1.
 - Tests rouges vus (11 sur 23) avant le juge ; suites `src/lib/utils` et `src/lib/questions` vertes (10 663) ;
   doc : `convention-equivalence.md`, `questions.md`.
+- Revue `code-reviewer` (Opus) : aucun bloquant, la valeur est jugée avant le pourcentage dans tous les
+  chemins. Corrigés : précision et `rulesSuffice` excluent l'option aussi en ordre libre (verdicts qui
+  différaient selon le chemin) ; `%` non échappé et espace LaTeX après le `%` acceptés ; libellé « Accepter le
+  pourcentage d'une proportion (12,5 % pour 1/8) ». Non repris, à voir avec David : message « oubli du % »
+  (`12,5` pour 1/8 reste « faux » sans message).
+- Éditeur vu à l'écran (Playwright, compte admin local) : la case se coche dans « Paramètres des trous ».
