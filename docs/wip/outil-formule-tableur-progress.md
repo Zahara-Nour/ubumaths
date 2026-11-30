@@ -1,21 +1,32 @@
 ---
 title: Outil n° 105 — formule de tableur jugée en la recalculant
 date: 2026-11-30
-status: phase 0 validée le 2026-11-30, code en cours
+status: phase 0 validée le 2026-11-30, code en cours (décision C)
 ---
 
 # Lot `formule-tableur` (outil n° 105)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 validée._
+_Mis à jour le 2026-11-30, décision C (moteur propre au bloc)._
 
-- **État** : phase 0 validée (« je te suis », Q1 à Q4), code confié à un agent `pedagogy-expert` sur le modèle
-  de #3302 (yohaku) · **Prochaine action** : relire son travail, `check:incremental`, `pnpm voir`, revue, PR ·
-  **En attente de David** : rien · **Pièges en cours** :
-  `computeGrid` (`src/lib/atelier/formula.ts`) demande un `Atelier` ; à rendre utilisable sans écran ;
-  `robot-executer` (bloc neuf aussi) touche les mêmes fichiers d'enregistrement : `merge origin/main` avant la PR ·
-  **Worktree / branche** : `../ubumaths-wt-outil-formule-tableur`, `feat/outil-formule-tableur`
+- **État** : bloc ` ```tableur ` codé (609a0d3818), relecture opus corrigée (e9140d1206), encore sur le moteur de
+  l'Atelier · **Prochaine action** : remplacer le moteur de l'Atelier par un petit calculateur propre au bloc
+  (décision C), mesure du paquet, relecture, `merge origin/main`, PR · **En attente de David** : rien ·
+  **Pièges en cours** : le moteur de l'Atelier pèse +120 Ko gzip sur le code de correction de TOUTES les
+  questions (mesure : `answer-validator.ts` minifié, 429 → 549 Ko gzip) ; `robot-executer` touche les mêmes
+  fichiers d'enregistrement : `merge origin/main` avant la PR · **Worktree / branche** :
+  `../ubumaths-wt-outil-formule-tableur`, `feat/outil-formule-tableur`
+
+## Décision : moteur de formules propre au bloc (2026-11-30)
+
+Le moteur de l'Atelier (`atelier/formula.ts` et ce qu'il importe) ajoute 120 Ko gzip au code de correction
+chargé par toutes les pages de questions. Le charger à la demande (option A, acceptée d'abord par « je te
+suis ») obligeait à retoucher environ 6 écrans communs qui jugent en s'affichant (`CorrectionCard`,
+`FlashCard`, `ExpectedResultView`, `series-trace`…) : abandonné. Trois voies réexpliquées à David :
+A (chargement à part), B (accepter le poids), C (petit calculateur propre au bloc : + − × ÷ ^, parenthèses,
+cellules, plages, SOMME, MOYENNE, MEDIANE, MIN, MAX, SI, ARRONDI, calcul par mathAST déjà chargé).
+**Réponse de David : « C ».** Conséquence : un second lecteur de formules à côté de celui de l'Atelier.
 
 ## Ce qui existe
 
