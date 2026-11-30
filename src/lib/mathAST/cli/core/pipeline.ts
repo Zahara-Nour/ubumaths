@@ -11,6 +11,7 @@ import type { MathNode } from '../../types';
 import type { GenericFunctionConfig, LatexParserOptions } from '../../parser';
 import { DEFAULT_GENERIC_FUNCTIONS, parseLatexSafe } from '../../parser';
 import { parseCustomSafe } from '../../parser/custom';
+import { withSessionFunctions } from './session-functions';
 import { detectInputFormat } from './input-detector';
 import type { EvalState } from './eval-state';
 import { hideIndexedNames } from '../../common/indexed-names';
@@ -27,6 +28,13 @@ export interface PipelineOptions {
 	readonly forceFormat?: InputFormat;
 	/** Evaluation state for parser configuration (generic functions) */
 	readonly evalState?: EvalState;
+	/**
+	 * Les fonctions de la session remplacées par leur formule dès la lecture
+	 * (`withSessionFunctions`) : pour une commande qui CALCULE sur l'expression
+	 * (`.integrate f`, `.solve f(x) = 4`). Sans elle, l'arbre garde l'appel
+	 * `f(x)` tel que tapé.
+	 */
+	readonly expandFunctions?: boolean;
 }
 
 // =============================================================================
@@ -247,7 +255,7 @@ export function parse(input: string, options?: PipelineOptions): PipelineResult 
 		}
 
 		return {
-			ast: result.ast ? withIndexedNames(result.ast) : undefined,
+			ast: result.ast ? readAst(result.ast, options) : undefined,
 			errors,
 			inputFormat: detection.format
 		};
@@ -271,10 +279,16 @@ export function parse(input: string, options?: PipelineOptions): PipelineResult 
 	}
 
 	return {
-		ast: result.ast ? withIndexedNames(result.ast) : undefined,
+		ast: result.ast ? readAst(result.ast, options) : undefined,
 		errors,
 		inputFormat: detection.format
 	};
+}
+
+/** L'arbre lu : noms indicés réunis, puis fonctions de la session dépliées si la commande le demande. */
+function readAst(ast: MathNode, options: PipelineOptions | undefined): MathNode {
+	const named = withIndexedNames(ast);
+	return options?.expandFunctions === true ? withSessionFunctions(named, options.evalState) : named;
 }
 
 /**

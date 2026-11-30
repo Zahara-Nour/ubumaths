@@ -429,3 +429,24 @@ describe('hors question, dans une question, dans la copie corrigée', () => {
 		expect(screen.container.querySelectorAll('.solide-fleche-juste').length).toBeGreaterThan(0);
 	});
 });
+
+describe('corrigé imprimé (solution: oui, outil 24)', () => {
+	it('MarkdownRenderer : la flèche juste, rien à toucher, aucune case', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: {
+				content: [
+					'```solide',
+					...CUBE,
+					'tracer: vecteur AB + AD depuis A',
+					'solution: oui',
+					'```'
+				].join('\n') as ResolvedMarkdown
+			}
+		});
+		const root = screen.container;
+		expect(root.querySelectorAll('.solide-fleche-juste').length).toBeGreaterThan(0);
+		expect(button(root, 'Effacer')).toBeUndefined();
+		expect(root.textContent).not.toContain('Correction');
+	});
+});

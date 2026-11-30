@@ -384,7 +384,7 @@ export const statChartEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'ajustement',
-					values: 'affine, ou un changement de variable (z = ln(y)…)',
+					values: 'affine, ou un changement de variable (z = ln(y), z = log(y), t = 1/√x…)',
 					defaultValue: 'aucun',
 					description: 'Trace la droite d’ajustement.'
 				},

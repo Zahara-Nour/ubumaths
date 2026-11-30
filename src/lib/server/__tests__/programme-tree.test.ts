@@ -8,7 +8,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { getProgrammeTree } from '../programme-tree';
+import { getAutomatismesTreeKeeping, getProgrammeTree } from '../programme-tree';
+import { createFakeSupabase } from './helpers/fake-supabase';
 
 type Row = Record<string, unknown>;
 
@@ -80,5 +81,54 @@ describe('getProgrammeTree', () => {
 		const tablesRead: string[] = [];
 		expect(await getProgrammeTree(fakeSupabase(tablesRead, []) as never, '5')).toEqual([]);
 		expect(tablesRead).toEqual(['curriculum_points']);
+	});
+});
+
+describe('getAutomatismesTreeKeeping (outil 108)', () => {
+	/** 250 points listés pour la 1re spé, tous posés sur la sous-notion `s`. */
+	const LISTED = Array.from({ length: 250 }, (_, i) => ({
+		id: `a${i}`,
+		code: `2-${String(i).padStart(3, '0')}`,
+		name: `Automatisme ${i}`,
+		display_order: i,
+		rubrique: null,
+		archived_at: null,
+		node_id: 's',
+		grade: '2'
+	}));
+
+	function fake(listed: Row[] = LISTED) {
+		return createFakeSupabase((table, calls) => {
+			const ids = calls.find((c) => c.method === 'in')?.args[1] as string[] | undefined;
+			if (table === 'curriculum_point_automatismes') {
+				return { data: listed.map((p) => ({ point_id: p.id })) };
+			}
+			if (table === 'curriculum_points')
+				return { data: listed.filter((p) => ids?.includes(String(p.id))) };
+			return { data: NODES.filter((n) => ids?.includes(String(n.id))) };
+		});
+	}
+
+	it('lit les points par lots de 200 identifiants et les range tous', async () => {
+		const f = fake();
+		const tree = await getAutomatismesTreeKeeping(f.client as never, '1_SPE', []);
+		const sizes = f
+			.on('curriculum_points')
+			.map((q) => (q.calls.find((c) => c.method === 'in')?.args[1] as string[]).length);
+		expect(sizes).toEqual([200, 50]);
+		expect(tree[0].notions[0].points).toHaveLength(250);
+	});
+
+	it('liste vide : arbre vide, aucun point lu', async () => {
+		const f = fake([]);
+		expect(await getAutomatismesTreeKeeping(f.client as never, '1_SPE', [])).toEqual([]);
+		expect(f.on('curriculum_points')).toHaveLength(0);
+	});
+
+	it('liste pleine (plafond de PostgREST atteint) : refus plutôt qu’une liste amputée', async () => {
+		const many = Array.from({ length: 1000 }, (_, i) => ({ ...LISTED[0], id: `m${i}` }));
+		await expect(
+			getAutomatismesTreeKeeping(fake(many).client as never, '1_SPE', [])
+		).rejects.toThrow(/plafond/);
 	});
 });
