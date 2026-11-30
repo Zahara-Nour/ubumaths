@@ -203,11 +203,11 @@ describe('substitution avant d’appeler une commande', () => {
 });
 
 /**
- * La preuve que la substitution sert à quelque chose : le même appel, avec le
- * nom puis avec l'expression, sur le moteur réel.
+ * Le même appel, avec le nom puis avec l'expression, sur le moteur réel : le
+ * registre déplie lui-même une fonction de la session.
  */
-describe('ce que la substitution répare, sur le moteur réel', () => {
-	it('donne un tableau de variations qui parle de la fonction', () => {
+describe('le nom et la formule, sur le moteur réel', () => {
+	it('donnent le même tableau de variations', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2-3x+1' });
@@ -217,11 +217,12 @@ describe('ce que la substitution répare, sur le moteur réel', () => {
 		const result = expressionOf(atelier, 'f');
 		const substitue = engine.execute(`.variations ${result.ok ? result.expression : ''}`).output;
 
-		// Citer le nom : le moteur ne sait pas dériver `f(x)`, donc ne résout pas
-		// f'(x) = 0. Il annonçait « Points critiques : aucun » — faux ; il dit
-		// désormais qu'il n'a pas pu conclure. Dans les deux cas, pas de 3/2.
-		expect(cite).toContain('non déterminés');
-		expect(cite).not.toContain('3/2');
+		// Citer le nom : le moteur ne savait pas dériver `f(x)` et disait « Points
+		// critiques : non déterminés ». Depuis que le registre lit lui-même les
+		// fonctions de la session (registre-reference, 2026-11-30), il répond
+		// comme sur la formule
+		expect(cite).toContain('3/2');
+		expect(cite).not.toContain('non déterminés');
 		// Substituer : le point critique apparaît
 		expect(substitue).toContain('3/2');
 	});

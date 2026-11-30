@@ -2210,22 +2210,23 @@ function eventBounds(query: DensityQuery): { low: number; high: number } {
 }
 
 /**
- * Une ligne écrite avec `e^(…)` découpée en texte / exposant (parenthèses
- * imbriquées comprises : « e^(−0,5 × (5 − 2)) »), et sa lecture
+ * Une ligne écrite avec `e^(…)` ou `10^(…)` découpée en texte / exposant
+ * (parenthèses imbriquées comprises : « e^(−0,5 × (5 − 2)) »), et sa lecture
  */
 function exponentParts(line: string, locale: ContentLocale): IndicatorLine {
 	const segments: IndicatorLine['segments'] = [];
 	let spoken = '';
 	let rest = line;
-	for (let start = rest.indexOf('e^('); start !== -1; start = rest.indexOf('e^(')) {
+	// `start` : le « ^ » ; la base (e, 10) reste dans le texte qui précède
+	for (let start = rest.indexOf('^('); start !== -1; start = rest.indexOf('^(')) {
 		let depth = 1;
-		let end = start + 3;
+		let end = start + 2;
 		for (; end < rest.length && depth > 0; end++) {
 			if (rest[end] === '(') depth++;
 			else if (rest[end] === ')') depth--;
 		}
-		const before = rest.slice(0, start + 1);
-		const exponent = rest.slice(start + 3, end - 1);
+		const before = rest.slice(0, start);
+		const exponent = rest.slice(start + 2, end - 1);
 		segments.push({ text: before, exponent: false }, { text: exponent, exponent: true });
 		const read = exponent.includes(' ') ? `(${exponent})` : exponent;
 		spoken += `${before} ${STAT_TEXT[locale].law.power} ${read}`;
@@ -3539,7 +3540,7 @@ function buildChangedScatterScene(
 		text.fitSpoken(lineEquation),
 		text.relationSpoken(spokenRelation)
 	];
-	const withExponents = lines.some((line) => line.includes('e^('));
+	const withExponents = lines.some((line) => line.includes('^('));
 	return {
 		kind: 'nuage',
 		title: spec.title,

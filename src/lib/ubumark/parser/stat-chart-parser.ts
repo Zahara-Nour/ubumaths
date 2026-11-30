@@ -2931,7 +2931,7 @@ function parseScatterContent(source: string): StatChartNode {
 				case 'ajustement': {
 					fit = true;
 					if (normalizeKey(value.trim()) === 'affine') return;
-					// Changement de variable (PR b, Q170) : une des huit formes
+					// Changement de variable (PR b, Q170) : une des douze formes (log et 1/√ : outil 42)
 					const found = readVariableChange(value);
 					if (found === null) {
 						throw new LineError(

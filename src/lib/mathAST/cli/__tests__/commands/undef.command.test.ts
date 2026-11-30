@@ -85,7 +85,7 @@ describe('UndefCommand', () => {
 			};
 
 			const result = command.execute(ctx);
-			expect(result.output).toContain('Removed');
+			expect(result.output).toContain('est retirée');
 			expect(result.output).toContain('f');
 		});
 
@@ -217,7 +217,7 @@ describe('UndefCommand', () => {
 
 			const result = command.execute(ctx);
 			expect(result.success).toBe(false);
-			expect(result.error?.message).toContain('not defined');
+			expect(result.error?.message).toContain('n’est pas définie');
 		});
 
 		it('returns error for empty function name', () => {
@@ -364,7 +364,7 @@ describe('UndefCommand', () => {
 			// Second removal attempt
 			const result2 = command.execute(ctx);
 			expect(result2.success).toBe(false);
-			expect(result2.error?.message).toContain('not defined');
+			expect(result2.error?.message).toContain('n’est pas définie');
 		});
 
 		it('does not affect mode when removing function', () => {

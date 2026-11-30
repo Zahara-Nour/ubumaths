@@ -1,0 +1,48 @@
+{
+	"id": "5f74d207-169e-4692-8c55-df732c440e3a",
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires",
+		"point": "1SPE-431"
+	},
+	"title": "Programmer le calcul d'une variance et d'un écart type en Python",
+	"description": "Écrire en Python la variance d'une variable aléatoire, son écart type, la variance par E(X²) − E(X)²",
+	"grades": ["1_SPE"],
+	"level": 6,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ prend les valeurs de la liste `valeurs`, avec les probabilités de la liste `probas`, dans le même ordre : `probas[k]` est la probabilité que $X$ prenne la valeur `valeurs[k]`. La fonction `esperance` (donnée) renvoie $E(X)$.\n\nÉcris la fonction `variance(valeurs, probas)` qui renvoie la variance $V(X)$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: variance\ndepart: |\n  def esperance(valeurs, probas):\n      s = 0\n      for k in range(len(valeurs)):\n          s = s + valeurs[k] * probas[k]\n      return s\n\n  def variance(valeurs, probas):\n      m = esperance(valeurs, probas)\n      v = 0\n      for k in range(...):\n          ...\n      return v\nsolution: |\n  def esperance(valeurs, probas):\n      s = 0\n      for k in range(len(valeurs)):\n          s = s + valeurs[k] * probas[k]\n      return s\n\n  def variance(valeurs, probas):\n      m = esperance(valeurs, probas)\n      v = 0\n      for k in range(len(valeurs)):\n          v = v + probas[k] * (valeurs[k] - m)**2\n      return v\nessais: variance([1, 2, 3], [0.2, 0.5, 0.3]) ; variance([-5, 0, 10], [0.5, 0.3, 0.2]) ; variance([4], [1]) ; variance([0, 1], [0.5, 0.5])\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$V(X) = \\sum p_k\\,(x_k - E(X))^2$ : avec `m` l'espérance, on ajoute `probas[k] * (valeurs[k] - m)**2` pour chaque indice `k`.",
+					"Le carré porte sur l'écart `valeurs[k] - m` seulement, pas sur la probabilité."
+				]
+			},
+			"hint": "La variance est la moyenne, pondérée par les probabilités, des carrés des écarts à l'espérance."
+		},
+		{
+			"statement": "Une variable aléatoire $X$ prend les valeurs de la liste `valeurs`, avec les probabilités de la liste `probas`, dans le même ordre : `probas[k]` est la probabilité que $X$ prenne la valeur `valeurs[k]`.\n\nÉcris la fonction `ecart_type(valeurs, probas)` qui renvoie l'écart type $\\sigma(X)$ : une première boucle calcule l'espérance `m`, une seconde la variance `v`. En Python, $\\sqrt{v}$ s'écrit `sqrt(v)`.\n\n```python-a-ecrire\nfonction: ecart_type\ndepart: |\n  from math import sqrt\n\n  def ecart_type(valeurs, probas):\n      m = 0\n      for k in range(len(valeurs)):\n          ...\n      v = 0\n      for k in range(len(valeurs)):\n          ...\n      return ...\nsolution: |\n  from math import sqrt\n\n  def ecart_type(valeurs, probas):\n      m = 0\n      for k in range(len(valeurs)):\n          m = m + valeurs[k] * probas[k]\n      v = 0\n      for k in range(len(valeurs)):\n          v = v + probas[k] * (valeurs[k] - m)**2\n      return sqrt(v)\nessais: ecart_type([1, 2, 3], [0.2, 0.5, 0.3]) ; ecart_type([-5, 0, 10], [0.5, 0.3, 0.2]) ; ecart_type([0, 10], [0.5, 0.5]) ; ecart_type([7], [1])\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Première boucle : `m = m + valeurs[k] * probas[k]` donne $E(X)$. Seconde boucle, une fois `m` connu : `v = v + probas[k] * (valeurs[k] - m)**2` donne $V(X)$.",
+					"L'écart type est la racine carrée de la variance : `return sqrt(v)`."
+				]
+			},
+			"hint": "Il faut connaître l'espérance en entier avant de calculer les écarts à l'espérance."
+		},
+		{
+			"statement": "Une variable aléatoire $X$ prend les valeurs de la liste `valeurs`, avec les probabilités de la liste `probas`, dans le même ordre : `probas[k]` est la probabilité que $X$ prenne la valeur `valeurs[k]`. On admet que $V(X) = E(X^2) - E(X)^2$, où $E(X^2) = \\sum p_k\\,x_k^2$.\n\nÉcris la fonction `variance(valeurs, probas)` qui calcule dans une seule boucle `for` l'espérance `m` $= E(X)$ et `m2` $= E(X^2)$, puis renvoie la variance.\n\n```python-a-ecrire\nfonction: variance\ndepart: |\n  def variance(valeurs, probas):\n      m = 0\n      m2 = 0\n      for k in range(...):\n          ...\n      return ...\nsolution: |\n  def variance(valeurs, probas):\n      m = 0\n      m2 = 0\n      for k in range(len(valeurs)):\n          m = m + probas[k] * valeurs[k]\n          m2 = m2 + probas[k] * valeurs[k]**2\n      return m2 - m**2\nessais: variance([1, 2, 3], [0.2, 0.5, 0.3]) ; variance([-5, 0, 10], [0.5, 0.3, 0.2]) ; variance([4], [1]) ; variance([0, 1], [0.5, 0.5])\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans la boucle : `m = m + probas[k] * valeurs[k]` et `m2 = m2 + probas[k] * valeurs[k]**2` (le carré porte sur la valeur seulement).",
+					"Après la boucle : `return m2 - m**2`, soit $E(X^2) - E(X)^2$."
+				]
+			},
+			"hint": "Pour $E(X^2)$, on remplace chaque valeur par son carré ; les probabilités ne changent pas."
+		}
+	]
+}

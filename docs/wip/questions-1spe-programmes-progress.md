@@ -9,17 +9,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 3 publié._
+_Mis à jour le 2026-12-01, après #3498._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Reste le lot 4, probabilités (359, 431, 344, 427 ; § 2).
-- **Prochaine action** : écrire le lot 4 (script `lot-1spe-programmes-4.py`, même gabarit que le lot 3), dans un
-  worktree neuf ; Monte-Carlo : ligne du hasard donnée, même graine (comme la 2de).
-- **En attente de David** : rien.
-- **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
-  `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
-  du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
-  Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
+- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4 : brouillons en prod (§ 3 decies), migration de rangement
+  mergée (#3498), seule migration en attente en prod (`migration list --linked` relu le 2026-12-01).
+- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (4 brouillons sur leur nœud, un seul point
+  chacun, `updated_at` inchangé) ; relecture dans `/dev/modeles` ; garde des niveaux ; publication par David
+  (`publier-lot.ts --publier`). Puis clore le chantier (versement, § 4 : chantiers suivants).
+- **En attente de David** : `pnpm db:migrate` (depuis le dépôt principal).
+- **Pièges en cours** : écritures en prod → David avec `!` (`publier-lot.ts` : le mode auto refuse même la
+  simulation). `db:migrate` pousse toutes les migrations en attente : relire `migration list --linked` avant.
 - **Worktree / branche** : aucun (celui du rangement retiré par `pr:merger`).
 
 ## 1. Relevé (prod, 2026-11-29)
@@ -211,6 +210,42 @@ chacun avec son seul point, `updated_at` inchangé.
 Relecture : David « je valide la relecture » (2026-11-30), aucun verdict en base. Garde des niveaux verte
 (lancée par moi, lecture seule) ; `publier-lot.ts` refusé au mode auto même en simulation, lancé par David avec
 `--publier` ; vérifié : les 4 `published`.
+
+## 3 nonies. Lot 4 : probabilités (2026-11-30)
+
+Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-4.py` → `scripts/questions/1spe-programmes-4/`
+(4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
+niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point. Monte-Carlo : lignes
+`x = random()`, `y = random()` données dans le départ, consigne « Garde telles quelles les lignes qui tirent au
+hasard » (comme le lot 2 de la seconde) ; la case refixe la graine 0 avant chaque appel.
+
+| Modèle                                                           | Point | Nœud                                        | Niv. | Variations                                                               |
+| ---------------------------------------------------------------- | ----- | ------------------------------------------- | ---- | ------------------------------------------------------------------------ |
+| Programmer le calcul d'une espérance en Python                   | 359   | Probabilités › Variables aléatoires         | 6    | listes valeurs/probas ; gain moyen d'un dé ; jeu avec mise               |
+| Programmer le calcul d'une variance et d'un écart type en Python | 431   | Probabilités › Variables aléatoires         | 6    | variance (`esperance` donnée) ; écart type, deux boucles ; E(X²) − E(X)² |
+| Estimer une aire sous une parabole par Monte-Carlo en Python     | 344   | Statistiques › Échantillonnage › simulation | 3    | carré unité ; rectangle [0 ; a] × [0 ; a²] ; entre y = x et y = x²       |
+| Estimer π par la méthode de Monte-Carlo en Python                | 427   | Statistiques › Échantillonnage › simulation | 4    | quart de disque ; disque dans [−1 ; 1]² ; liste de m estimations         |
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, graine 0 avant chaque appel, tolérance 1e-9) : sur tous les tirages, la solution
+  répond ; le départ et 4 erreurs typiques par variation ratent ; 2 variantes justes par variation passent.
+  Monte-Carlo, pour information : aucune erreur ne passe sur les graines 1 à 29.
+- **`create-questions` en simulation** (base locale) : 4/4 importables. Aperçus (`question:specs --apercu 30`) :
+  1 107 formules (45 distinctes), accolades équilibrées, 0 refusée par `validateLatex`.
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec et config dans le
+  scratchpad, rien dans le dépôt) : 12 solutions et 24 variantes justes → « Juste », 48 erreurs typiques →
+  « Faux » : 84/84 (6,7 min). Captures regardées : « $X - \text{mise}$ » collé → « $X$ moins la mise »
+  (7/7 rejoués après la retouche).
+
+## 3 decies. Lot 4 en prod : brouillons et rangement (2026-11-30)
+
+Lot 4 mergé (#3493). Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de
+rangement) : f526526e (359), 5f74d207 (431), a58eb1f2 (344), 4b209669 (427) ; relevés en prod (draft, sans nœud
+ni point). Migration générée `20261130224450_questions_1spe_programmes_4_rangement_tags` + fixture ;
+`migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (même SQL que le lot 3 aux données
+près, aucune règle d'accès, statut inchangé, gardes tout-ou-rien, `updated_at` préservé, rollback juste ; prod lue :
+4 `draft` sans nœud ni tag, points sur leur nœud). Accès : personne de plus (brouillons).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 

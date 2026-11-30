@@ -119,7 +119,9 @@ export class TaylorCommand extends BaseCommand {
 			};
 		}
 
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const chosen = chosenVariable(explicitVariable, parserOptions);
 		if (!chosen.ok) {
 			return {
