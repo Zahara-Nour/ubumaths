@@ -456,7 +456,12 @@ taguées (exercice, question, série ou évaluation → les modèles **publiés*
 dans le texte** (`[[exercise:…]]`, `[[worksheet_exercise:…]]`…). Il supprime les `auto` périmés,
 insère les manquants, ne touche jamais aux `manual`. Quelle que soit la source, seuls les points
 **non archivés** comptent (`keepCheckablePointIds`, la règle du coché manuel) : une ligne `auto`
-sur un point devenu archivé sort à la réconciliation suivante.
+sur un point devenu archivé sort à la réconciliation suivante. Un modèle rattaché à plusieurs
+niveaux ne garde que les points du niveau de la classe (`keepLinksOfGrade`), **sauf** un point de
+la liste d'automatismes de ce niveau, gardé quel que soit son niveau (outil 108). Les modèles et
+leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafond de PostgREST).
+Une série ne se note que si le prof peut la lire : `POST api/teacher/curriculum/activities` la
+relit sous RLS avant d'écrire (la clé étrangère ignore la RLS), et refuse sinon (400).
 Appelé à **chaque** enregistrement de séance
 et à chaque ajout ou retrait d'activité. Recalculé plutôt que figé : une séance de septembre
 s'allume quand son contenu est tagué en juin.

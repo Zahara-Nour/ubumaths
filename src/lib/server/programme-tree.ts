@@ -119,6 +119,13 @@ export async function getAutomatismesTreeKeeping(
 		.select('point_id')
 		.eq('grade', grade);
 	if (listError) throw new Error(`Liste d'automatismes illisible : ${listError.message}`);
+	// Un niveau en compte moins de deux cents : une page pleine serait tronquée par
+	// PostgREST, refuser plutôt que montrer une liste amputée.
+	if ((listed ?? []).length >= NODE_PAGE_SIZE) {
+		throw new Error(
+			`Liste d'automatismes : plafond de PostgREST atteint (${NODE_PAGE_SIZE} lignes)`
+		);
+	}
 
 	const ids = [...new Set((listed ?? []).map((r) => r.point_id))];
 	if (ids.length === 0) return [];

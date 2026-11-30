@@ -226,6 +226,24 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			.sort((a, b) => a.label.localeCompare(b.label, 'fr'));
 	}
 
+	// Libellés des séries déjà notées : une série sortie du menu (niveau changé,
+	// au-delà des 500 premières) garde son titre au lieu de « Série ».
+	const offMenuSeries = [
+		...new Set(activities.map((a) => a.series_id).filter((id): id is string => id !== null))
+	].filter((id) => !seriesOptions.some((o) => o.value === id));
+	let seriesLabels: { value: string; label: string }[] = [...seriesOptions];
+	if (offMenuSeries.length > 0) {
+		const { data: extra, error: extraError } = await locals.supabase
+			.from('series')
+			.select('id, title')
+			.in('id', offMenuSeries);
+		if (extraError) logger.error('Libellés des séries illisibles :', extraError);
+		seriesLabels = [
+			...seriesLabels,
+			...(extra ?? []).map((x) => ({ value: x.id, label: x.title }))
+		];
+	}
+
 	// Libellés des questions notées avant l'outil 108 : elles restent affichées
 	// (et supprimables), mais on n'en ajoute plus.
 	let questionLabels: { value: string; label: string }[] = [];
@@ -273,6 +291,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		activities,
 		exerciseOptions,
 		seriesOptions,
+		seriesLabels,
 		questionLabels,
 		evaluationOptions
 	};

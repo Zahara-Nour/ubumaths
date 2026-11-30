@@ -65,6 +65,25 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	}
 	const input = parsed.data;
 
+	// Une série se note seulement si le prof peut la LIRE (RLS de `series`) : la
+	// clé étrangère, elle, ignore la RLS, et accepterait la série d'un autre
+	// (audit de sécurité, 2026-12-01). Zéro ligne = refus, comme une série inconnue.
+	if (input.kind === 'series') {
+		const { data: readable, error: seriesErr } = await locals.supabase
+			.from('series')
+			.select('id')
+			.eq('id', input.series_id)
+			.maybeSingle();
+		if (seriesErr) {
+			return serverErrorResponse(
+				'api/teacher/curriculum/activities/POST',
+				seriesErr,
+				'Impossible de vérifier la série'
+			);
+		}
+		if (!readable) return Response.json({ error: 'Série introuvable' }, { status: 400 });
+	}
+
 	// Build the insert row per kind (columns not relevant to the kind stay null).
 	const row: TablesInsert<'journal_entry_activities'> = {
 		entry_id: input.entry_id,

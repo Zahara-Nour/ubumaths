@@ -1277,6 +1277,104 @@ describe('Series activities', () => {
 		expect(res.status).toBe(400);
 	});
 
+	/**
+	 * Revue de code (2026-12-01) : un modèle rattaché à la fois au niveau de la
+	 * classe et à un point de 2de de la liste d'automatismes de la classe. La
+	 * règle des cartes partagées (`keepLinksOfGrade`) écartait le point de 2de,
+	 * alors que la liste d'automatismes le montre à cocher.
+	 */
+	it('garde le point d’un autre niveau quand il est dans la liste d’automatismes de la classe', async () => {
+		expect.assertions(3);
+		const ctx = await setup();
+		await service
+			.from('classes' as never)
+			.update({ grade: TEST_GRADE } as never)
+			.eq('id', ctx.classId);
+		const notion = await makeNotion();
+		const [own, listed, foreign] = [
+			await svcNewPoint(notion, 'Niveau de la classe', TEST_GRADE),
+			await svcNewPoint(notion, 'Automatisme de la classe', '6'),
+			await svcNewPoint(notion, 'Autre programme, hors liste', '4')
+		];
+		const { error } = await service
+			.from('curriculum_point_automatismes')
+			.insert({ point_id: listed, grade: TEST_GRADE });
+		if (error) throw new Error(`liste d'automatismes : ${error.message}`);
+		const template = await makeTaggedTemplate([own, listed, foreign], { notionId: notion });
+		const series = await makeSeries(ctx.teacher.id, [template.id]);
+
+		await addActivityId(ctx, { kind: 'series', series_id: series });
+		const cov = await coverageMap(ctx);
+		expect(cov.get(own)).toBe('auto');
+		expect(cov.get(listed)).toBe('auto');
+		// La règle des cartes partagées tient pour un point hors liste
+		expect(cov.has(foreign)).toBe(false);
+	});
+
+	/** Audit de sécurité (2026-12-01) : prouver le chemin sous la RLS, pas en service-role. */
+	describe('sous la RLS (comptes réels)', () => {
+		async function asUser(email: string, id: string): Promise<App.Locals> {
+			const client = await createAuthenticatedClient(email);
+			return {
+				supabase: client as unknown as App.Locals['supabase'],
+				safeGetSession: vi.fn().mockResolvedValue({ user: { id } }),
+				user: { id } as User,
+				profile: null,
+				requestId: crypto.randomUUID()
+			} as unknown as App.Locals;
+		}
+
+		it('le prof propriétaire de la série obtient ses points', async () => {
+			expect.assertions(2);
+			const ctx = await setup();
+			const notion = await makeNotion();
+			const point = await svcNewPoint(notion, 'P');
+			const template = await makeTaggedTemplate([point], { notionId: notion });
+			const series = await makeSeries(ctx.teacher.id, [template.id]);
+
+			const res = await actPOST({
+				request: req({ entry_id: ctx.entryId, kind: 'series', series_id: series }),
+				locals: await asUser(ctx.teacher.email, ctx.teacher.id)
+			} as never);
+			expect(res.status).toBe(201);
+			expect((await coverageMap(ctx)).get(point)).toBe('auto');
+		});
+
+		// Mono-professeur : un seul compte prof existe ; la série d'un AUTRE compte est
+		// donc celle d'un admin, que le prof ne lit pas (`series_select_owner`).
+		it('une série que le prof ne peut pas lire est refusée (400) et n’apporte rien', async () => {
+			expect.assertions(2);
+			const ctx = await setup();
+			const other = await TestData.profile().withRole('admin').create();
+			const notion = await makeNotion();
+			const point = await svcNewPoint(notion, 'P');
+			const template = await makeTaggedTemplate([point], { notionId: notion });
+			const series = await makeSeries(other.id, [template.id]);
+
+			const res = await actPOST({
+				request: req({ entry_id: ctx.entryId, kind: 'series', series_id: series }),
+				locals: await asUser(ctx.teacher.email, ctx.teacher.id)
+			} as never);
+			expect(res.status).toBe(400);
+			expect((await coverageMap(ctx)).size).toBe(0);
+		});
+
+		it('un élève ne peut pas noter une série dans une séance (RLS 42501)', async () => {
+			expect.assertions(1);
+			const ctx = await setup();
+			const template = await makeTaggedTemplate([]);
+			const series = await makeSeries(ctx.teacher.id, [template.id]);
+			const student = await TestData.profile().withRole('student').create();
+			const client = (await createAuthenticatedClient(
+				student.email
+			)) as unknown as SupabaseClient<Database>;
+			const { error } = await client
+				.from('journal_entry_activities' as never)
+				.insert({ entry_id: ctx.entryId, kind: 'series', series_id: series } as never);
+			expect(error?.code).toBe('42501');
+		});
+	});
+
 	it('refuse kind=series sans série, en base (CHECK)', async () => {
 		expect.assertions(1);
 		const ctx = await setup();

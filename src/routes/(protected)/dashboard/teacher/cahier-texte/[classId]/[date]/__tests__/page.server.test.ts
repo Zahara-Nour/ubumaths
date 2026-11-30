@@ -119,6 +119,9 @@ function fakeDb(grade: string | null, coveredPointIds: string[], options: FakeOp
 			}
 			case 'series': {
 				const wanted = calls.find((c) => c.method === 'eq' && c.args[0] === 'grade')?.args[1];
+				const ids = calls.find((c) => c.method === 'in' && c.args[0] === 'id')?.args[1] as
+					string[] | undefined;
+				if (ids) return { data: series.filter((x) => ids.includes(x.id)) };
 				return { data: series.filter((x) => x.grade === wanted) };
 			}
 			case 'journal_entry_activities':
@@ -214,6 +217,18 @@ describe('cahier de texte — séries du niveau (outil 108)', () => {
 			{ value: 's1', label: 'Fractions' },
 			{ value: 's2', label: 'Puissances' }
 		]);
+	});
+
+	it('une série déjà notée mais sortie du menu garde son titre', async () => {
+		const { result } = await loadWith('5', [], {
+			series: [
+				{ id: 's1', title: 'Fractions', grade: '5' },
+				{ id: 's9', title: 'Ancienne série de 4e', grade: '4' }
+			],
+			activities: [{ id: 'a1', kind: 'series', series_id: 's9', question_template_id: null }]
+		});
+		expect(result.seriesOptions.map((o) => o.value)).toEqual(['s1']);
+		expect(result.seriesLabels).toContainEqual({ value: 's9', label: 'Ancienne série de 4e' });
 	});
 
 	it('classe sans niveau : aucune série', async () => {

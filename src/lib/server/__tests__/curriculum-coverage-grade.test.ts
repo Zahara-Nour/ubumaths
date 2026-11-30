@@ -74,6 +74,7 @@ async function reconcile(classGrade: string | null) {
 			case 'class_journal_entries':
 				return { data: { lesson_content: null, classes: { grade: classGrade } } };
 			case 'journal_entry_homework':
+			case 'curriculum_point_automatismes':
 				return { data: [] };
 			case 'question_template_points':
 				return tagsFor(calls);

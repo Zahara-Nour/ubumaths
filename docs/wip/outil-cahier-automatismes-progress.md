@@ -91,3 +91,17 @@ Exemple : classe de **1re spé**, séance du 3 décembre. Le prof fait 10 minute
   enregistrée → 8 points auto, liste « Automatismes de 1ère Spé (172) » avec badge « 1 », badges « 2nde » /
   « 3e ». Sur téléphone, les étiquettes débordaient (badges sans retour à la ligne) : libellé passé en
   `flex-wrap`, aussi dans l'arbre du niveau.
+
+## 5. Revues (2026-12-01)
+
+- `code-reviewer` (Sonnet) : aucun bloquant. Corrigé : lectures de la couverture par lots de 200 et par pages
+  (la revue disait « 150 à 300 modèles par série » : faux, une série en porte au plus 50, `MAX_SERIES_ITEMS` ; le
+  risque reste pour une séance de plusieurs séries) ; un point de la liste d'automatismes de la classe est gardé
+  par la couverture même d'un autre niveau (`keepLinksOfGrade` l'écartait sur un modèle à deux niveaux) ;
+  libellés des séries déjà notées lus par identifiant ; garde de plafond sur la liste d'automatismes. Non retenu :
+  séries filtrées sur le niveau de la classe (validé par David), couverture périmée après suppression d'une série
+  (comme les évaluations).
+- `security-auditor` (Opus) : aucun bloquant, personne ne gagne ni ne perd d'accès. Corrigé : tests sous la RLS
+  (prof réel propriétaire → points ; série illisible → 400 ; élève → 42501) ; l'API relit la série sous RLS
+  avant d'écrire. À vérifier avant `db:migrate` : `pg_policies` de `journal_entry_activities` et `series` en prod
+  (MCP sans jeton pendant l'audit).

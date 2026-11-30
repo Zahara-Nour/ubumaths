@@ -402,7 +402,7 @@
 			return optionLabel(data.exerciseOptions, a.exercise_id, lore.learning.exercise);
 		if (a.kind === 'question')
 			return optionLabel(data.questionLabels, a.question_template_id, 'Question');
-		if (a.kind === 'series') return optionLabel(data.seriesOptions, a.series_id, 'Série');
+		if (a.kind === 'series') return optionLabel(data.seriesLabels, a.series_id, 'Série');
 		if (a.kind === 'assessment')
 			return optionLabel(data.evaluationOptions, a.evaluation_id, lore.learning.exam);
 		if (a.kind === 'textbook')
