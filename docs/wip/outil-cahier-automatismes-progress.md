@@ -6,12 +6,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 validée._
+_Mis à jour le 2026-12-01, avant la PR._
 
-- **État** : phase 0 corrigée (§ 3) **validée par David** (« je valide », question d'accès comprise : seul le prof
-  voit la série d'une séance) · **Prochaine action** : tests rouges, migration additive `series_id` · **En attente
-  de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-outil-cahier-automatismes`, `feat/outil-cahier-automatismes`.
+- **État** : outil 108 codé (migration additive `20261130225701` : activité `series`, liste d'automatismes du
+  niveau sous l'arbre, menu « Série travaillée… » à la place des questions seules), tests verts (unitaires +
+  intégration), rendu vu à l'écran (ordi et téléphone) · **Prochaine action** : revues `code-reviewer` +
+  `security-auditor`, PR, merge, puis `db:migrate` (4 conditions) · **En attente de David** : rien ·
+  **Pièges en cours** : migration jouée sur la base LOCALE de dev (`db:a-jour`, additive) · **Worktree /
+  branche** : `../ubumaths-wt-outil-cahier-automatismes`, `feat/outil-cahier-automatismes`.
 
 ## 1. Ce qui manque (lu dans le code, 2026-11-30)
 
@@ -75,3 +77,17 @@ Exemple : classe de **1re spé**, séance du 3 décembre. Le prof fait 10 minute
   « automatisme · 2de » (proposé), ou une seconde liste « Automatisme… » à côté ?
 - **Q3** : brouillons compris, comme pour les modèles du niveau aujourd'hui (proposé), ou publiés seulement ?
 - **Q4** : liste illisible → page ouverte sans elle avec une trace (proposé), ou page en erreur ?
+
+## 4. Réalisation (2026-12-01)
+
+- Preuve rouge : les 6 tests « série » d'intégration rouges sans la migration (le refus en base passait déjà,
+  par l'ancienne contrainte `valid_kind`) ; verts avec (91/91 sur 4 fichiers).
+- Trou trouvé par les tests : la route `DELETE` d'une activité avait sa propre liste des types qui portent des
+  points, sans `series` → liste unique `TAGGED_ACTIVITY_KINDS` dans `curriculum-coverage.ts`.
+- Seuls les modèles **publiés** d'une série comptent, comme pour une évaluation.
+- L'ajout de question seule reste possible par l'API (séances anciennes, tests), seule la page ne le propose
+  plus.
+- Rendu vérifié (Playwright, base locale, classe « 1SPE 1 ») : menu des séries, série ajoutée puis séance
+  enregistrée → 8 points auto, liste « Automatismes de 1ère Spé (172) » avec badge « 1 », badges « 2nde » /
+  « 3e ». Sur téléphone, les étiquettes débordaient (badges sans retour à la ligne) : libellé passé en
+  `flex-wrap`, aussi dans l'arbre du niveau.
