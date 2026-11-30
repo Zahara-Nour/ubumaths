@@ -10,8 +10,8 @@ status: outil 96 livré (#3429) ; outil 106 ensuite
 
 _Mis à jour le 2026-11-30, après #3436._
 
-- **État** : outil 96 livré (#3429), message « compas piqué en A » livré (#3436). Outil 106 : manque confirmé le 2026-11-30, phase 0 écrite (§ 2), rien de codé.
-- **Prochaine action** : tests rouges du losange (A puis B), puis juge.
+- **État** : outil 96 livré (#3429), message « compas piqué en A » livré (#3436). Outil 106 codé sur la branche (juge `losange.ts`, 40 tests, vu à l'écran), revue en cours, PR pas encore ouverte.
+- **Prochaine action** : revue (`code-reviewer` Opus), PR, merge ; puis clore le lot (`outils-lots.md`, `outils-manquants.md` n° 106).
 - **En attente de David** : rien (Q1 à Q5 tranchées le 2026-11-30).
 - **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR.
 - **Worktree / branche** : `ubumaths-wt-outil-triangle-losange` sur `feat/outil-triangle-losange-106`.
@@ -160,3 +160,26 @@ Questions :
 **Réponse de David (2026-11-30)** : « je te suis », à la suite des cinq questions : Q1 les deux
 constructions dans cette PR, Q2 la diagonale [AC] tracée en A, Q3 l'angle en A seulement en B, Q4 le
 juge regarde le résultat, Q5 ni quadrillage ni codes — ses mots, appliqués aux cinq recommandations.
+
+**Fait** (2026-11-30) :
+
+- Type `LosangeCheck` (`construction.by` : `diagonale` | `angle`), `losangeTools` ; parseur `readLosange`
+  et `losangeError` (seul, papier uni, palette exacte) ; `isDiagonalRectangleCheck` regarde aussi le
+  kind.
+- Juge `construction/losange.ts` (`judgeLosange`, `assertLosange`, `losangeSolution`,
+  `losangeCorrection`) : le résultat, « construit » = `builtPredicate` (exporté de
+  `diagonal-rectangle.ts`) ; par un angle, D aussi sur un côté d'angle construit à une graduation d'une
+  règle posée en A. Par la diagonale, B et D se valent : le message de l'attribution la plus avancée.
+- En plus de la phase 0 (vu à l'écran) : un compas piqué au bon centre, qui passe par le sommet mais
+  ouvert à l'œil (ni sur une graduation, ni par un point de la figure) → « Ton compas est ouvert à l'œil
+  : ouvre-le sur une graduation de la règle. » (message du triangle coté), au lieu de « construis-le
+  avec ton compas », faux pour un élève qui s'en est servi.
+- Tests : `construction-losange.test.ts` (40) ; l'attente « vérification inconnue » de
+  `construction-parser.test.ts` gagne `losange`. Rouges sans le juge : le parseur de `main` refuse
+  « losange » (vérification inconnue), tous les tests échouent à `checksOf`.
+- Catalogue : deux exemples « Construire un losange… » ; docs `systeme/questions.md`,
+  `systeme/ubumark.md`, `systeme/utilitaires-et-demos.md`.
+- Vu à l'écran : `VERIFS_PORT=5186 pnpm test:verifs outil-losange --project ordi-chrome` (3 cas : diagonale
+  juste, B à l'œil, angle juste ; clair et sombre, `.captures/verifs/outil-losange/`). Limite vue, déjà
+  vraie au rectangle sans équerre : les sommets que l'élève construit ne portent pas de lettre, « Ton
+  sommet B » ne dit pas lequel est B.
