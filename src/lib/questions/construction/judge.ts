@@ -21,6 +21,7 @@ import {
 	isRuledPolygonCheck,
 	rulerMidpointOf,
 	rotationOf,
+	homothetyOf,
 	triangleMeasuresOf,
 	triangleTools,
 	type ConstructionCheck,
@@ -577,8 +578,14 @@ export function judgeConstruction(
 	// … ou d'une médiatrice ou d'un milieu (outil n° 38), si l'auteur l'a mise dans outils:
 	const rulerMidpoint =
 		usesRulerMidpoint(shapes) && allChecks.some((c) => rulerMidpointOf(c) !== null);
+	// … ou de l'image d'un point par une homothétie, sur papier uni (outil n° 71b), si la
+	// palette a la règle graduée
+	const rulerHomothety =
+		usesRulerMidpoint(shapes) &&
+		allChecks.some((c) => c.kind === 'point' && homothetyOf(c.expression) !== null);
 	if (
 		!rulerMidpoint &&
+		!rulerHomothety &&
 		!segmentLength &&
 		!rulerCircle &&
 		!rulerTriangle &&

@@ -42,6 +42,7 @@ import {
 	centeredCircleOf,
 	rulerMidpointOf,
 	rotationOf,
+	homothetyOf,
 	plainPaperPointTools,
 	centeredCircleTools,
 	PLAIN_PAPER_TOOLS,
@@ -1653,6 +1654,12 @@ function coherenceError(
 		(check.lengths.some(isRuledLength) || measures.some((m) => m.kind === 'mesure_segment'));
 	// … et au milieu marqué sur la règle (outil n° 38) : médiatrice ou milieu, papier uni
 	const rulerMidpoint = rulerMidpointOf(check) !== null && spec.tools.includes('regle');
+	// … et à l'image d'un point par une homothétie, sur papier uni (outil n° 71b) ; la palette
+	// se déduit sur toute la figure, comme le rapporteur d'une rotation
+	const rulerHomothety =
+		check.kind === 'point' &&
+		!grid &&
+		spec.checks.some((c) => c.kind === 'point' && homothetyOf(c.expression) !== null);
 	if (rulerMidpoint && grid && (check.kind === 'droite' || check.kind === 'point')) {
 		return `${check.kind} ${check.name} : le milieu se marque à la règle graduée sur papier uni (sur quadrillage, on compte les carreaux) ; retirer regle de outils: (ou retirer « grille: »)`;
 	}
@@ -1671,9 +1678,10 @@ function coherenceError(
 		!rulerCircle &&
 		!rulerTriangle &&
 		!rulerMidpoint &&
+		!rulerHomothety &&
 		spec.tools.includes('regle')
 	) {
-		return `la règle graduée ne sert qu’à tracer un segment de longueur donnée (« verifier: ${SEGMENT_EXAMPLE} »), un cercle de rayon donné (« verifier: ${RULER_CIRCLE_EXAMPLE} »), un triangle coté en cm (« verifier: ${RULER_TRIANGLE_EXAMPLE} ») ou à mesurer un segment (« verifier: ${SEGMENT_MEASURE_EXAMPLE} ») ; la retirer de outils:`;
+		return `la règle graduée ne sert qu’à tracer un segment de longueur donnée (« verifier: ${SEGMENT_EXAMPLE} »), un cercle de rayon donné (« verifier: ${RULER_CIRCLE_EXAMPLE} »), un triangle coté en cm (« verifier: ${RULER_TRIANGLE_EXAMPLE} »), à mesurer un segment (« verifier: ${SEGMENT_MEASURE_EXAMPLE} ») ou à placer l’image d’un point par une homothétie sur papier uni (« verifier: point A' = homothetie(A, centre=O, rapport=1.5) ») ; la retirer de outils:`;
 	}
 	if (!protractorAllowed && spec.tools.includes('rapporteur')) {
 		return `le rapporteur ne sert qu’à construire un angle (« verifier: ${ANGLE_EXAMPLE} »), à le mesurer (« verifier: ${MEASURE_EXAMPLE} ») à construire un triangle dont un angle est donné (« verifier: ${TRIANGLE_ANGLES_EXAMPLE} ») une bissectrice (« verifier: droite d = bissectrice(A, O, B) ») ou l’image d’un point par une rotation sur papier uni (« verifier: point A' = rotation(A, centre=O, angle=50) ») ; le retirer de outils:`;
@@ -1979,6 +1987,10 @@ function compositeCoherenceError(
 	// d'une étape ne garde pas les repères du rapporteur)
 	if (!grid && check.kind === 'point' && rotationOf(check.expression)) {
 		return `point ${check.name.replace(/'/g, '’')} : l’image par une rotation ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
+	}
+	// Outil n° 71b : l'homothétie de même (le juge d'une étape ne garde pas les graduations)
+	if (!grid && check.kind === 'point' && homothetyOf(check.expression)) {
+		return `point ${check.name.replace(/'/g, '’')} : l’image par une homothétie ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
 	}
 	if (spec.checks.every((c) => c.kind === 'segment_par')) {
 		return 'segment [AC] ne sert que dans une figure composée, avec d’autres étapes (carré, cercle…)';

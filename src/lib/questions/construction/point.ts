@@ -34,9 +34,11 @@
 
 import {
 	constructedLinesIntersectionOf,
+	homothetyOf,
 	rotationOf,
 	type ConstructionCheck,
 	type PointCheck,
+	type PointHomothety,
 	type PointRotation
 } from '#lib/ubumark/types/construction.ts';
 import { isDrawnPoint, type DrawnObject } from './answer';
@@ -87,6 +89,30 @@ export const rotationAngleFeedback = (
 /** Outil n° 71a : dans la bonne direction, mais pas à la bonne distance du centre */
 export const rotationDistanceFeedback = (center: string, source: string, name: string) =>
 	`${typographic(center)}${typographic(name)} doit être égal à ${typographic(center)}${typographic(source)} : garde l’écartement du compas.`;
+
+/** Outil n° 71b : le point n'est pas sur la droite (OA) */
+export const homothetyAlignedFeedback = (center: string, source: string, name: string) =>
+	`${typographic(center)}, ${typographic(source)} et ${typographic(name)} doivent être alignés.`;
+
+/** Outil n° 71b : sur (OA), mais pas du côté de O que donne le signe du rapport */
+export const homothetySideFeedback = (
+	center: string,
+	source: string,
+	name: string,
+	ratio: number
+) =>
+	ratio > 0
+		? `Le rapport est positif : ${typographic(name)} est du même côté de ${typographic(center)} que ${typographic(source)}.`
+		: `Le rapport est négatif : ${typographic(name)} est de l’autre côté de ${typographic(center)}.`;
+
+/** Outil n° 71b : aligné, du bon côté, mais pas à la bonne graduation */
+export const homothetyDistanceFeedback = (
+	center: string,
+	source: string,
+	name: string,
+	ratio: number
+) =>
+	`${typographic(center)}${typographic(name)} doit mesurer ${String(Math.abs(ratio)).replace('.', ',')} fois ${typographic(center)}${typographic(source)}.`;
 
 export const notPerpendicularFeedback = (source: string, name: string) =>
 	`Le segment [${typographic(source)}${typographic(name)}] doit être perpendiculaire à l’axe.`;
@@ -255,10 +281,17 @@ function assertPlainPaper(
 		if (message) throw new PointAuthorError(`${label} : ${message}`);
 		return;
 	}
+	// Outil n° 71b : l'image par une homothétie, à la règle graduée
+	const homothety = homothetyOf(check.expression);
+	if (homothety) {
+		const message = homothetySupportError(homothety, check.name, points, shapes);
+		if (message) throw new PointAuthorError(`${label} : ${message}`);
+		return;
+	}
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry || !symmetry.target) {
 		throw new PointAuthorError(
-			`${label} : sans quadrillage, seulement un symétrique (symetrie(A, axe=d) ou symetrie(A, centre=O)), l’image par une rotation (rotation(A, centre=O, angle=50)), un milieu (milieu(A, B)), le centre d’un cercle circonscrit (centre(cercle_circonscrit(A, B, C))), le 4e sommet d’un parallélogramme (sommet(parallelogramme(A, B, C), 4)) ou un croisement (intersection(segment(A, C), segment(B, D))) ; sinon ajouter « grille: 1 »`
+			`${label} : sans quadrillage, seulement un symétrique (symetrie(A, axe=d) ou symetrie(A, centre=O)), l’image par une rotation (rotation(A, centre=O, angle=50)) ou par une homothétie (homothetie(A, centre=O, rapport=1.5)), un milieu (milieu(A, B)), le centre d’un cercle circonscrit (centre(cercle_circonscrit(A, B, C))), le 4e sommet d’un parallélogramme (sommet(parallelogramme(A, B, C), 4)) ou un croisement (intersection(segment(A, C), segment(B, D))) ; sinon ajouter « grille: 1 »`
 		);
 	}
 	const axis = symmetry.by === 'axe' ? (shapes.lines.get(symmetry.target) ?? null) : null;
@@ -303,6 +336,74 @@ function rotationSupportError(
 		return `le rapporteur posé en ${center} sur [${center}${source}) sort de la figure : éloigner ${center} du bord ou agrandir la fenêtre`;
 	}
 	return null;
+}
+
+/**
+ * Outil n° 71b : l'homothétie se fait à la règle graduée (mesurer OA, multiplier,
+ * reporter OA' depuis O) : rapport numérique, ni 0 ni 1 ; O et A visibles ; OA et
+ * OA' tombent sur un millimètre et tiennent sur la règle ; null si c'est faisable
+ */
+function homothetySupportError(
+	homothety: PointHomothety,
+	name: string,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes
+): string | null {
+	const { ratio, center, source } = homothety;
+	if (!Number.isFinite(ratio) || ratio === 0 || ratio === 1) {
+		return 'le rapport d’une homothétie sur papier uni est un nombre, ni 0 ni 1 (rapport=1.5)';
+	}
+	const hidden = [center, source].find((name) => !shapes.visiblePoints.has(name));
+	if (hidden) {
+		return `${hidden} n’est pas visible (l’élève ne peut pas y poser la règle graduée)`;
+	}
+	const o = points.get(center);
+	const a = points.get(source);
+	if (!o || !a) return null;
+	const rulerLength = rulerLengthOf(shapes.window);
+	const lengths: [string, number][] = [
+		[`${center}${source}`, Math.hypot(a.x - o.x, a.y - o.y)],
+		[`${center}${typographic(name)}`, Math.abs(ratio) * Math.hypot(a.x - o.x, a.y - o.y)]
+	];
+	for (const [segment, length] of lengths) {
+		const mm = Math.round(length * 10);
+		const shown = `${String(Math.round(length * 1000) / 1000).replace('.', ',')} cm`;
+		if (Math.abs(length * 10 - mm) > 1e-6 * Math.max(1, mm)) {
+			return `à la règle graduée, ${segment} doit tomber sur un millimètre (l’élève le mesure ou le reporte) ; il mesure ${shown}`;
+		}
+		if (length > rulerLength + 1e-9) {
+			return `${segment} (${shown}) est plus long que la règle (${rulerLength} cm) : agrandir la fenêtre ou rapprocher les points`;
+		}
+	}
+	return null;
+}
+
+/**
+ * Outil n° 71b : pourquoi ce point n'est pas l'image par l'homothétie (décisions de
+ * David, 2026-11-30, journal § 5) : pas sur (OA), du mauvais côté de O, ou à la
+ * mauvaise distance de O
+ */
+function homothetyFeedback(
+	check: PointCheck,
+	homothety: PointHomothety,
+	drawn: Position,
+	points: ReadonlyMap<string, Position>
+): string {
+	const source = points.get(homothety.source);
+	const center = points.get(homothety.center);
+	if (!source || !center) return POINT_NOT_IN_PLACE_FEEDBACK;
+	const u = sub(source, center);
+	const v = sub(drawn, center);
+	const eps = tolerance(drawn, source, center);
+	const length = Math.hypot(u.x, u.y);
+	const { center: o, source: a, ratio } = homothety;
+	if (Math.abs(u.x * v.y - u.y * v.x) / length > eps) {
+		return homothetyAlignedFeedback(o, a, check.name);
+	}
+	if (Math.hypot(v.x, v.y) > eps && Math.sign(dot(u, v)) !== Math.sign(ratio)) {
+		return homothetySideFeedback(o, a, check.name, ratio);
+	}
+	return homothetyDistanceFeedback(o, a, check.name, ratio);
 }
 
 /** L'image de `p` par la rotation de centre `center` et d'angle `angle` (degrés) */
@@ -419,6 +520,9 @@ function wrongPointFeedback(
 	// Outil n° 71a : sur quadrillage, le message d'avant (on y compte les carreaux)
 	const rotation = shapes?.grid ? null : rotationOf(check.expression);
 	if (rotation) return rotationFeedback(check, rotation, drawn, points);
+	// Outil n° 71b, de même
+	const homothety = shapes?.grid ? null : homothetyOf(check.expression);
+	if (homothety) return homothetyFeedback(check, homothety, drawn, points);
 	const symmetry = symmetryOf(check.expression);
 	if (!symmetry) return POINT_NOT_IN_PLACE_FEEDBACK;
 	const generic = notImageFeedback(symmetry.source);
@@ -492,8 +596,11 @@ export function judgePoints(
 			return match ? [[match[1], match[2]] as [string, string]] : [];
 		});
 		const ruled = usesRulerMidpoint(shapes) && midpoints.length > 0;
+		// Outil n° 71b : l'image par une homothétie, marquée sur une graduation
+		const homothety =
+			usesRulerMidpoint(shapes) && checks.some((c) => homothetyOf(c.expression) !== null);
 		const { isBuilt } = constructionOf(objects, base, shapes.traits, {
-			...(ruled && { rulerLength: rulerLengthOf(shapes.window) })
+			...((ruled || homothety) && { rulerLength: rulerLengthOf(shapes.window) })
 		});
 		if (unused.some((p) => !isBuilt(p))) {
 			const feedback = ruled
@@ -586,6 +693,22 @@ export function pointSolution(
 						measure: Math.abs(rotation.angle),
 						sens: rotation.angle > 0 ? 1 : -1
 					}
+				}
+			];
+		}
+		// Outil n° 71b, papier uni : [OA] et [OA'] en pointillés (sur quadrillage, le point seul)
+		const homothety = grid ? null : homothetyOf(check.expression);
+		const o = homothety ? points.get(homothety.center) : undefined;
+		const a = homothety ? points.get(homothety.source) : undefined;
+		if (homothety && o && a) {
+			return [
+				{
+					name: check.name,
+					at,
+					sides: [
+						[o, a],
+						[o, at]
+					]
 				}
 			];
 		}
