@@ -16,7 +16,7 @@ _Mis à jour le 2026-11-30 : chantier clos (David), journal archivé._
 
 ## Lot
 
-Outils 37 puis 30 d'[outils-manquants.md](outils-manquants.md) ; une PR par outil.
+Outils 37 puis 30 d'[outils-manquants.md](../../wip/outils-manquants.md) ; une PR par outil.
 
 ## 37. Noms des points lisibles sur téléphone
 
