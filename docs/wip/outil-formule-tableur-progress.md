@@ -8,15 +8,15 @@ status: phase 0 validée le 2026-11-30, code en cours (décision C)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, décision C (moteur propre au bloc)._
+_Mis à jour le 2026-11-30, PR ouverte._
 
-- **État** : bloc ` ```tableur ` codé (609a0d3818), relecture opus corrigée (e9140d1206), encore sur le moteur de
-  l'Atelier · **Prochaine action** : remplacer le moteur de l'Atelier par un petit calculateur propre au bloc
-  (décision C), mesure du paquet, relecture, `merge origin/main`, PR · **En attente de David** : rien ·
-  **Pièges en cours** : le moteur de l'Atelier pèse +120 Ko gzip sur le code de correction de TOUTES les
-  questions (mesure : `answer-validator.ts` minifié, 429 → 549 Ko gzip) ; `robot-executer` touche les mêmes
-  fichiers d'enregistrement : `merge origin/main` avant la PR · **Worktree / branche** :
-  `../ubumaths-wt-outil-formule-tableur`, `feat/outil-formule-tableur`
+- **État** : bloc ` ```tableur ` fini (calculateur propre au bloc, synchro avec l'Atelier, deux relectures opus
+  corrigées), PR ouverte · **Prochaine action** : merge par `pnpm pr:merger`, puis ligne 105 au § 4 « Livré »
+  d'`outils-manquants.md` et lot clos dans `outils-lots.md` · **En attente de David** : rien ·
+  **Pièges en cours** : la ligne « A2 = 3 » peut apparaître deux fois dans le tableau des essais (grille au
+  seuil et grille tirée identiques), cosmétique ; iPhone réel non essayé (clavier) ; 3-032 et 4-045 restent
+  en choix (modèles hors du lot) · **Worktree / branche** : `../ubumaths-wt-outil-formule-tableur`,
+  `feat/outil-formule-tableur`
 
 ## Décision : moteur de formules propre au bloc (2026-11-30)
 
