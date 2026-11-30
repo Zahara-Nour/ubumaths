@@ -1,22 +1,18 @@
 ---
 title: Lot d'outils barres-echelles (outil 36)
 date: 2026-11-30
-status: en cours, outil 36
+status: fait, outil 36 livré (#3469)
 ---
 
 # Lot `barres-echelles` : outil 36
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant l'ouverture de la PR._
+_Mis à jour le 2026-11-30, après #3469._
 
-- **État** : outil 36 codé, `merge origin/main` fait (conflit de `ubumark.md` résolu). Stat-chart 910/910,
-  `BarresPlacer` client 20/20, `check:incremental` 0 erreur, `types:cliquet` tenu, garde de doc verte. Test « positions
-  des points nommés » vert seul (échec sous charge seulement, fichier hors branche). Rendu vu (WebKit iPhone, prof) :
-  échelle 100, axe 0-1000, lundi monté à 340 en 34 crans de 10. `code-reviewer` : rien de bloquant.
-- **Prochaine action** : PR, `pnpm pr:merger`, puis lot fini sur `main` (`outils-lots.md`, `outils-manquants.md`).
-- **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-outil-barres-echelles`, `feat/outil-barres-echelles`
+- **État** : outil 36 livré (#3469), lot fini ; `outils-lots.md` et `outils-manquants.md` à jour. · **Prochaine
+  action** : aucune dans ce lot ; retouche des modèles CM1-135 et CM2-121 (grandes échelles) à faire par le chantier
+  des modèles. · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés.
 
 ## Revue (2026-11-30)
 
