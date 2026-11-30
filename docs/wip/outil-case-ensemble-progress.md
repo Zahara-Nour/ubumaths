@@ -8,11 +8,13 @@ status: phase 0 de l'outil 90
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, à l'ouverture._
+_Mis à jour le 2026-11-30, avant la PR de l'outil 90._
 
-- **État** : lot réservé (`outils-lots.md`), phase 0 de l'outil 90 envoyée à David · **Prochaine action** : attendre
-  sa réponse, puis tests rouges · **En attente de David** : réponse à la phase 0 · **Pièges en cours** : touche peut-être
-  mathAST (règle 1 d'`outils-lots.md`) · **Worktree / branche** : `../ubumaths-wt-outil-case-ensemble`,
+- **État** : règle `ensemble` codée (`ensemble-rule.ts`), tests verts, revue Opus faite et corrigée
+  (valeur négative entre parenthèses, nombre `12\ 000`, repli `numericAnswer`) · **Prochaine action** : PR →
+  `pnpm pr:merger`, puis ligne 90 au § 4 « Livré » d'`outils-manquants.md` et lot clos (`fait (#PR, date)`)
+  · **En attente de David** : rien · **Pièges en cours** : en `rulesSuffice`, une racine (`\sqrt{5}`) reste
+  refusée comme forme (règle existante, inchangée) · **Worktree / branche** : `../ubumaths-wt-outil-case-ensemble`,
   `feat/outil-case-ensemble`
 
 ## Source
@@ -24,6 +26,13 @@ _Mis à jour le 2026-11-30, à l'ouverture._
 ## Historique
 
 - 2026-11-30 : session ouverte, outil 90 vérifié manquant, phase 0.
+- 2026-11-30 : David valide les recommandations (« go ») : règle `ensemble` avec le « ou » ; message neutre
+  pour elle seule (les règles actuelles inchangées ; en `rulesSuffice` seule la description de l'auteur est
+  montrée, comme avant) ; corrigé écrit par l'auteur, la case garde « une réponse possible ».
+- 2026-11-30 : codé. Lecture par `readExpectedIntervals` (réponses « intervalles »), appartenance exacte
+  `containsNode`, aucun changement dans mathAST. Message neutre retenu : « Cette valeur ne convient pas. »
+  (le nom de l'inconnue, k, n'est pas connu de la règle). Pas de changement d'affichage : rien de neuf à voir
+  à l'écran, verdicts testés de bout en bout (`generateInstance` → `validateAnswer`).
 
 ## Phase 0 de l'outil 90 (envoyée le 2026-11-30)
 

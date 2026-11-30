@@ -89,6 +89,31 @@ describe('règle ensemble — cas nominal', () => {
 // ============================================================================
 
 describe('règle ensemble — cas limites', () => {
+	it('variable négative mise entre parenthèses : ]{{m}}^2;20[ avec m = −3 vaut ]9;20[', () => {
+		const carre = makeTemplate(ensembleBlank(']{{m}}^2;20[', { expectedAnswer: '10' }), [
+			{ name: 'm', expression: '-3' }
+		]);
+		expect(verdict(carre, '0').isCorrect).toBe(false);
+		expect(verdict(carre, '10').isCorrect).toBe(true);
+	});
+
+	it('marqueur calculé {{eval:…}} : borne et valeur exclue', () => {
+		const calcule = makeTemplate(
+			ensembleBlank(']{{eval:m-1}};4[ \\setminus \\{{{eval:m/3}}\\}', { expectedAnswer: '1' }),
+			[{ name: 'm', expression: '1' }]
+		);
+		// m = 1 : ]0;4[ privé de 1/3
+		expect(verdict(calcule, '1').isCorrect).toBe(true);
+		expect(verdict(calcule, '0').isCorrect).toBe(false);
+		expect(verdict(calcule, '\\frac{1}{3}').isCorrect).toBe(false);
+		expect(verdict(calcule, '-\\frac{1}{2}').isCorrect).toBe(false);
+	});
+
+	it('nombre écrit avec une espace (12\\ 000) : lu comme les autres règles', () => {
+		const grand = makeTemplate(ensembleBlank(']1000;20000[', { expectedAnswer: '5000' }));
+		expect(verdict(grand, '12\\ 000').status).not.toBe('incorrect');
+	});
+
 	it.each(['-1', '0', '2', '3'])('borne ouverte %s : fausse', (answer) => {
 		expect(verdict(deuxBosses, answer).isCorrect).toBe(false);
 	});

@@ -11,7 +11,8 @@
  */
 
 import type { Domain } from '#lib/mathAST/domain/types.ts';
-import { containsNode, isEmpty } from '#lib/mathAST/domain/algebra.ts';
+import { containsNode, containsValue, isEmpty } from '#lib/mathAST/domain/algebra.ts';
+import { numberToLatexSafe } from '#lib/mathAST/common/numeric.ts';
 import { parseLatexSafe } from '#lib/mathAST/index.ts';
 import { readExpectedIntervals } from '#lib/questions/intervals/interval-answer.ts';
 
@@ -26,14 +27,17 @@ export type EnsembleReading = { ok: true; domain: Domain } | { ok: false; error:
 // ============================================================================
 
 const VARIABLE_MARKER_REGEX = /\{\{\s*([A-Za-z_]\w*)\s*\}\}/g;
+/** Valeur qui se colle telle quelle : nombre positif sans signe ni opération */
+const ATOMIC_VALUE_REGEX = /^\s*\d+([.,]\d+)?\s*$/;
 
 // ============================================================================
 // FUNCTIONS
 // ============================================================================
 
 /**
- * Remplace les `{{nom}}` par la valeur tirée, sans parenthèses (une borne est
- * séparée des autres par `;`). Une variable inconnue est une erreur du modèle.
+ * Remplace les `{{nom}}` par la valeur tirée, entre parenthèses si elle n'est pas
+ * un nombre positif simple : `]{{m}}^2;20[` avec m = −3 donne `](-3)^2;20[`, pas
+ * ]−9 ; 20[ ; `](-3);4[` se lit bien. Une variable inconnue est une erreur du modèle.
  */
 function withVariables(
 	text: string,
@@ -46,7 +50,9 @@ function withVariables(
 			unknown ??= name;
 			return marker;
 		}
-		return String(value);
+		// Jamais `3e-7` : relu 3e − 7 par le parseur LaTeX (e = constante d'Euler)
+		const text = typeof value === 'number' ? numberToLatexSafe(value) : value;
+		return ATOMIC_VALUE_REGEX.test(text) ? text.trim() : `(${text})`;
 	});
 	if (unknown) return { ok: false, error: `variable inconnue {{${unknown}}}` };
 	if (resolved.includes('{{')) return { ok: false, error: 'marqueur {{…}} non résolu' };
@@ -67,10 +73,20 @@ export function readEnsemble(
 	return read;
 }
 
-/** La réponse tapée (LaTeX) est-elle dans l'ensemble ? `undefined` : pas un nombre lisible */
-export function isAnswerInEnsemble(answer: string, domain: Domain): boolean | undefined {
+/**
+ * La réponse tapée est-elle dans l'ensemble ? Jugée exactement sur le LaTeX lu ;
+ * si le parseur ne le lit pas (`12\ 000`), sur sa valeur `numericAnswer`, comme les
+ * autres règles. `undefined` : pas un nombre lisible.
+ */
+export function isAnswerInEnsemble(
+	answer: string,
+	numericAnswer: number | undefined,
+	domain: Domain
+): boolean | undefined {
 	if (answer.trim() === '') return undefined;
 	const parsed = parseLatexSafe(answer);
-	if (!parsed.ast || parsed.errors.length > 0) return undefined;
-	return containsNode(domain, parsed.ast);
+	if (parsed.ast && parsed.errors.length === 0) return containsNode(domain, parsed.ast);
+	return numericAnswer !== undefined && Number.isFinite(numericAnswer)
+		? containsValue(domain, numericAnswer)
+		: undefined;
 }

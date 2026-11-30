@@ -468,14 +468,15 @@ function evaluatePredicateRule(rule: PredicateRule, ctx: EvaluationContext): Eva
  * modèle. Message neutre (jamais les bornes), ou la description de l'auteur.
  */
 function evaluateEnsembleRule(rule: EnsembleRule, ctx: EvaluationContext): EvaluationResult {
-	if (!Number.isFinite(ctx.numericAnswer)) {
+	const numericAnswer = ctx.numericAnswer ?? parseFloat(ctx.answer);
+	if (!Number.isFinite(numericAnswer)) {
 		return { valid: false, reason: RULE_MESSAGES.notANumber };
 	}
 	const read = readEnsemble(rule.ensemble, ctx.variables);
 	if (!read.ok) {
 		return { valid: false, reason: RULE_MESSAGES.ensembleUnreadable, debug: { error: read.error } };
 	}
-	const inside = isAnswerInEnsemble(ctx.answer, read.domain);
+	const inside = isAnswerInEnsemble(ctx.answer, numericAnswer, read.domain);
 	if (inside === undefined) return { valid: false, reason: RULE_MESSAGES.notANumber };
 	return {
 		valid: inside,
