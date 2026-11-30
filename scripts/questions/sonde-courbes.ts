@@ -19,28 +19,16 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { generateInstance } from '../../src/lib/questions/generator/instance-generator';
 import { findCourbeBlocks, parseCourbe } from '../../src/lib/ubumark/parser/courbe-parser';
-import { isAssocierBlockStart } from '../../src/lib/ubumark/parser/associer-parser';
 import type { QuestionTemplate } from '../../src/lib/questions/types';
 import { readTemplateFile } from '../lib/template-file';
 import { valeurArgument } from '../lib/lot-questions';
+import { lignesASonder } from '../lib/lignes-a-sonder';
 
 function lireModele(chemin: string): QuestionTemplate {
 	const nom = basename(chemin);
 	const lu = readTemplateFile(JSON.parse(readFileSync(chemin, 'utf8')) as unknown, nom);
 	if (!lu.ok) throw new Error(`${nom} : ${lu.error}`);
 	return { ...(lu.template as object), id: 'sonde' } as unknown as QuestionTemplate;
-}
-
-/**
- * Lignes où chercher les blocs ```courbe : dans un bloc associer ou choix, la courbe d'un élément
- * est décalée sous son « - » (« - ```courbe », puis 2 espaces) ; on retire ce décalage, sinon
- * `findCourbeBlocks` ne la voit pas et la sonde rend « 0 problème » sans avoir rien lu (vu au
- * lot 5a de Tle techno, courbes dans un ````choix).
- */
-function lignesASonder(texte: string): string[] {
-	const lignes = texte.split('\n');
-	if (!lignes.some((l) => isAssocierBlockStart(l) || /^`{3,}choix\s*$/.test(l))) return lignes;
-	return lignes.map((l) => l.replace(/^(?:- | {2})/, ''));
 }
 
 function montrer(chemin: string, graine: number): number {
