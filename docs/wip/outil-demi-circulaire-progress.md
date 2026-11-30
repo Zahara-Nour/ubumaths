@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3466._
+_Mis à jour le 2026-11-30, PR des modèles ouverte._
 
-- **État** : retouche des modèles CM2-124 (`d8a1484c`) et CM2-158 (`ebd55761`) : phase 0 proposée ci-dessous ·
-  **Prochaine action** : attendre la réponse de David, puis variations ajoutées à la fin, migration de
-  contenu générée (`migration-contenu.ts`) · **En attente de David** : phase 0 « modèles » ·
-  **Pièges en cours** : variations ni retirées ni déplacées · **Worktree / branche** :
+- **État** : 4 variations ajoutées (d8a1484c V4-V5, ebd55761 V6-V7), migration de contenu
+  `20261130184459_questions_cm2_circulaire_fractions_contenu.sql` · **Prochaine action** : merge, puis
+  le push en prod de la migration par David (`pnpm db:migrate` depuis le dépôt principal) ·
+  **En attente de David** : pousser la migration en prod · **Pièges en cours** : la base locale
+  porte déjà la migration (`db:a-jour` depuis la branche) · **Worktree / branche** :
   `ubumaths-wt-outil-demi-circulaire-modeles` / `feat/demi-circulaire-modeles-fractions`.
 
 ## Phase 0 — modèles CM2-124 et CM2-158 avec les fractions (proposée le 2026-11-30)
@@ -22,6 +23,9 @@ Parts en dixièmes, légende simplifiée (1/2, 1/5, 3/10, 2/5), trois moyens de 
   dénominateurs différents (2/5 contre 3/10, choix) ; V7 « Plus de la moitié des élèves viennent-ils en
   bus ? » (oui / non) d'après les fractions (3/10 + 1/5 = 1/2 → exactement la moitié possible ?).
 - Question d'accès : aucune (contenu de deux modèles publiés, mêmes lecteurs).
+
+David : « je te suis » (2026-11-30). V7 écrite « en bus ou en voiture » (deux fractions à ajouter,
+comme l'exemple 1/5 + 3/10), et non « en bus » seul.
 
 ## Phase 0 — outil 44, fractions dans la légende (2026-11-30)
 
@@ -49,6 +53,16 @@ pas son comportement : proposé ici.
 - PDF et description accessible (« diagramme semi-circulaire ») suivent.
 
 ## Historique
+
+### 2026-11-30 — modèles CM2-124 et CM2-158
+
+- Export de la prod (`export-question-templates.ts`) dans `scripts/questions/cm2-circulaire-fractions/`,
+  variations ajoutées à la fin, 16 specs (erreurs : numérateur seul, une seule part, plus grand
+  numérateur, plus petit dénominateur). Corrigé : « 3/10 = 3/10 » et « 1 part(s) » évités.
+- Sonde jetable : 3 000 tirages par modèle, 0 échec, 0 bloc en erreur, variations équilibrées.
+- `migration-contenu.ts` (checkTemplate vert) ; `migrations-contenu-publie.test.ts` vert (595).
+- Base locale = prod (md5 comparés), migration jouée par `db:a-jour` ; les 4 variations vues à
+  l'écran (WebKit, aperçu admin du modèle, graine fixée) : légende et énoncé en étage, choix et saisie.
 
 ### 2026-11-30 — ouverture
 
