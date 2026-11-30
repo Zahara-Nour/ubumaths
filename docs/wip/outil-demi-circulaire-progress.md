@@ -4,10 +4,24 @@
 
 _Mis à jour le 2026-11-30, après #3466._
 
-- **État** : lot fini — 88 (#3461) et 44 (#3466, `étiquettes: fractions`) livrés ; listes d'outils à jour ·
-  **Prochaine action** : retoucher les modèles CM2-124 et CM2-158 pour montrer les fractions (décision 4
-  de la phase 0), PR séparée, sur un nouveau worktree · **En attente de David** : rien ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : retouche des modèles CM2-124 (`d8a1484c`) et CM2-158 (`ebd55761`) : phase 0 proposée ci-dessous ·
+  **Prochaine action** : attendre la réponse de David, puis variations ajoutées à la fin, migration de
+  contenu générée (`migration-contenu.ts`) · **En attente de David** : phase 0 « modèles » ·
+  **Pièges en cours** : variations ni retirées ni déplacées · **Worktree / branche** :
+  `ubumaths-wt-outil-demi-circulaire-modeles` / `feat/demi-circulaire-modeles-fractions`.
+
+## Phase 0 — modèles CM2-124 et CM2-158 avec les fractions (proposée le 2026-11-30)
+
+Les variations en prod demandent de TROUVER la fraction : montrer les fractions y donnerait la réponse.
+Elles restent telles quelles ; on ajoute des variations à la fin (seul ajout permis sur un publié).
+Parts en dixièmes, légende simplifiée (1/2, 1/5, 3/10, 2/5), trois moyens de transport.
+
+- `d8a1484c` « Lis le diagramme circulaire » (CM2-124) : V4 « Quel moyen concerne 3/10 des élèves ? »
+  (case choix) ; V5 total de 20 à 50 élèves donné, « Combien d'élèves viennent à vélo ? » (2/5 de 30 → 12).
+- `ebd55761` « Que dit le diagramme circulaire ? » (CM2-158) : V6 le moyen le plus utilisé, fractions de
+  dénominateurs différents (2/5 contre 3/10, choix) ; V7 « Plus de la moitié des élèves viennent-ils en
+  bus ? » (oui / non) d'après les fractions (3/10 + 1/5 = 1/2 → exactement la moitié possible ?).
+- Question d'accès : aucune (contenu de deux modèles publiés, mêmes lecteurs).
 
 ## Phase 0 — outil 44, fractions dans la légende (2026-11-30)
 
