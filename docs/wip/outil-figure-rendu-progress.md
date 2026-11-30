@@ -55,3 +55,7 @@ se chevauchent (même comportement qu'aujourd'hui à 13 px).
 - Graduations cachées par un nom : non touchées, elles se jugent aussi aux tailles du PDF, au moins aussi grandes.
 - Preuves : `figure-noms-lisibles.test.ts` (6) ; `FigureBlockNomsLisibles.svelte.test.ts` rouge sur `main`
   (« expected 7.89 to be greater than 12 »), vert avec le code ; capture Chromium à 340 px : noms à la taille du texte.
+- Revue `code-reviewer` (Sonnet) : rien de bloquant. Écarté : « placement de la scène non agrandi » (la scène
+  ne s'en sert que pour cacher les graduations, `withLabelPositions` ne choisit qu'un côté). Gardé comme limite
+  connue : un nom agrandi tout au bord de la fenêtre peut être coupé (`overflow: hidden`), comme à 13 px plus
+  près du bord ; décalages fixes des noms posés par l'élève (+7 / +9) non agrandis.
