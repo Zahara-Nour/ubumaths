@@ -8,9 +8,9 @@ status: outil 69 codé, PR à ouvrir
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, avant la PR._
+_Mis à jour le 2026-11-30, à l'ouverture de la PR._
 
-- **État** : outil 69 codé, testé (unités + vrai clavier `e2e/verifs/case-duree-longue.spec.ts`), revue Opus lancée (résultat pas encore noté ici : la relancer si la session a été vidée) · **Prochaine action** : revue → corrections → `git merge origin/main` → PR → `pnpm pr:merger` ; serveur de dev du worktree sur le port 5179 · **En attente de David** : rien · **Pièges en cours** : `mois` = 30 j et `an` = 365 j dans `mathAST/units/definitions.ts` (d'où `calendarExpectedIn`) ; raccourcis MathLive au vrai clavier (`sema\in es`, `a\capées`) défaits par `undoShortcuts` · **Worktree / branche** : `../ubumaths-wt-outil-duree-composee`, `feat/outil-duree-composee`
+- **État** : outil 69 codé, revue Opus faite et corrigée (1 an = 12 mois au tirage d'une unité imposée, « minutes » au vrai clavier, message des familles mêlées), PR ouverte · **Prochaine action** : `pnpm pr:merger`, puis ligne 69 au § 4 « Livré » d'`outils-manquants.md` et lot clos · **En attente de David** : écritures « 3 Ans » (majuscule) et « 3 ans et 5 mois » (avec « et ») non lues, à trancher ; « 6 semaine 3 j » sans pluriel dans la bonne réponse affichée (hors outil) · **Pièges en cours** : `mois` = 30 j et `an` = 365 j dans `mathAST/units/definitions.ts` (d'où `calendarExpectedIn` et `calendarExpectedInRequired`) ; raccourcis MathLive au vrai clavier (`sema\in es`, `a\capées`, `\min utes`) défaits par `undoShortcuts` · **Worktree / branche** : `../ubumaths-wt-outil-duree-composee`, `feat/outil-duree-composee`
 
 ## Outil 69
 
@@ -40,3 +40,14 @@ recommandations.
 - Rendu vu à l'écran (ordi + iPhone, chromium) : Juste / ½ point « forme à améliorer » / Faux avec le message.
 - Reste noté, hors outil : la bonne réponse affichée écrit « 6 semaine 3 j » (affichage des unités sans
   pluriel, comme « 2 an ») — à signaler à David.
+
+## Revue (Opus, 2026-11-30)
+
+- Bloquant corrigé : au tirage, `expectedInRequiredUnit` convertissait `3[an]` imposé `mois` en `36.5[mois]`
+  (365 j / 30 j) → `calendarExpectedInRequired` (1 an = 12 mois ; `73[mois]` en années gardé tel quel).
+- Corrigé : « 2 h 15 minutes » arrive `2\,h\,15\,\min utes` → lettres recollées quand le mot entier est une
+  écriture de durée.
+- Corrigé : message des familles mêlées avec les unités écrites (« Une année n'a pas toujours le même nombre de
+  semaines : on ne mélange pas années et semaines. »).
+- À trancher par David : majuscules (« 3 Ans ») et « et » entre deux termes (« 3 ans et 5 mois »), non lus avant
+  non plus.
