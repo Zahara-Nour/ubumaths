@@ -22,6 +22,10 @@
  *   (texte, `\unit{m}` vaut `\mathrm{m}`), puis le nombre jugé comme une
  *   expression. Une autre unité est une autre réponse, même de même valeur
  *   (`12 km` n'est pas `12000 m`).
+ * - **Réponse qui dit ses ensembles** (`.réciproque` :
+ *   `\\sqrt{x}\\text{,}\\quad [0 ; 4] \\to [0 ; 2]`) : la formule est comparée comme
+ *   une expression, les ensembles au texte près (espaces et `\\left` à part) ;
+ *   absents, autres ou en trop : statut `condition`.
  * - **Réponse qui dit sa condition** (`1\text{,}\quad\text{pour }x \neq -1`) :
  *   la réponse jugée comme une expression, la condition au texte près ; une
  *   condition absente, autre ou en trop → `condition`.
@@ -132,6 +136,12 @@ interface SetAnswer {
 /** Ce qui sépare une réponse de sa condition : `\text{,}\quad\text{pour }` */
 const CONDITION_MARK = /\\text\{,\}\s*\\quad\s*\\text\{pour\s*\}/;
 
+/**
+ * Ce qui sépare une formule de ses ensembles (`.réciproque`, Q-R1) :
+ * `\\dfrac{x-3}{2}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}`
+ */
+const SETS_MARK = /\\text\{,\}\s*\\quad\s*(?!\\text\{pour)/;
+
 /** Points de contrôle, communs à toutes les lettres (x, C…) */
 const SAMPLE_POINTS: readonly number[] = [0.37, 1.3, 2.71, -0.6, 4.2, -1.9];
 
@@ -178,6 +188,20 @@ function judgeAnswer(c: RegistreCase, produced: Produced): Verdict {
 	if (produced.kind === 'sans-reponse') return { status: 'sans-reponse', rendu: produced.detail };
 
 	const rendu = produced.latex;
+	// `.réciproque` : la formule, puis ses deux ensembles, départ → arrivée
+	const withSets = splitSets(c.attendu);
+	if (withSets.sets !== null) {
+		const given = splitSets(rendu);
+		if (given.sets === null || compact(given.sets) !== compact(withSets.sets)) {
+			return { status: 'condition', rendu };
+		}
+		if (!readable(withSets.answer)) {
+			return { status: 'corpus', rendu: `attendu illisible : ${c.attendu}` };
+		}
+		const verdict = compareExpressions(given.answer, withSets.answer);
+		return verdict === 'juste' ? { status: 'juste' } : { status: verdict, rendu };
+	}
+	if (splitSets(rendu).sets !== null) return { status: 'condition', rendu };
 	const expected = splitCondition(c.attendu);
 	if (expected.condition !== null) {
 		const given = splitCondition(rendu);
@@ -221,6 +245,10 @@ export function expectedProblem(c: RegistreCase): string | null {
 		return `écriture décimale illisible : ${c.decimal}`;
 	}
 	if (c.refus === true || c.phrase === true || isText(c.attendu)) return null;
+	const withSets = splitSets(c.attendu);
+	if (withSets.sets !== null) {
+		return readable(withSets.answer) ? null : `attendu illisible : ${c.attendu}`;
+	}
 	const conditional = splitCondition(c.attendu);
 	if (conditional.condition !== null) {
 		return readable(conditional.answer) ? null : `attendu illisible : ${c.attendu}`;
@@ -246,6 +274,16 @@ function splitCondition(latex: string): { answer: string; condition: string | nu
 		answer: latex.slice(0, match.index),
 		condition: latex.slice(match.index + match[0].length)
 	};
+}
+
+/** `\\sqrt{x}\\text{,}\\quad [0 ; 4] \\to [0 ; 2]` → la formule `\\sqrt{x}`, les ensembles `[0 ; 4] \\to [0 ; 2]` */
+function splitSets(latex: string): { answer: string; sets: string | null } {
+	const match = SETS_MARK.exec(latex);
+	const sets = match === null ? null : latex.slice(match.index + match[0].length);
+	if (match === null || sets === null || !sets.includes('\\to')) {
+		return { answer: latex, sets: null };
+	}
+	return { answer: latex.slice(0, match.index), sets };
 }
 
 function isText(latex: string): boolean {

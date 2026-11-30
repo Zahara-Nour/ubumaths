@@ -360,7 +360,7 @@ export const MAX_LISTS = 8;
 export const MAX_DEFINITION_LENGTH = 4000;
 
 /** Longueur d'un ensemble écrit après « sur » (`interval.ts`) : saisie, sauvegarde, lien. */
-export const MAX_INTERVAL_LENGTH = 200;
+export { MAX_WRITTEN_SET_LENGTH as MAX_INTERVAL_LENGTH } from '#lib/mathAST/cli/core/written-set.ts';
 
 /**
  * Plafond des objets de la figure, points et courbes réunis (M2, Q3 du

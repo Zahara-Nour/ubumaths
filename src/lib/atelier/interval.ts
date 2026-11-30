@@ -73,8 +73,15 @@ import {
 	UNREADABLE_CONDITION
 } from './interval-words';
 import { piecesOf } from './piecewise';
+import {
+	isolatedPoints,
+	POINTS_ONLY,
+	readWrittenSet,
+	UNREADABLE_INTERVAL
+} from '#lib/mathAST/cli/core/written-set.ts';
 
 export { intervalKeyword, intervalWord, isConditionWritten, UNREADABLE_CONDITION };
+export { POINTS_ONLY, UNREADABLE_INTERVAL };
 import { derivativeOf, displayName, reciprocalOf } from './names';
 
 // =============================================================================
@@ -108,14 +115,7 @@ export type CheckedInterval =
 // Constantes
 // =============================================================================
 
-export const UNREADABLE_INTERVAL =
-	"Je n'ai pas su lire l'intervalle : écris par exemple sur [0;+∞[.";
-
 export const ONLY_FUNCTIONS = 'Seule une fonction se définit sur un intervalle.';
-
-/** Q7 (PR 3) : `f(x) = 1 pour x = 0`, une fonction faite seulement de points. */
-export const POINTS_ONLY =
-	'Une fonction ne se définit pas seulement en des points isolés : ajoute un morceau sur un intervalle, ou « sinon ».';
 
 /**
  * Un appel `f(…)` sans parenthèse dans l'argument — la forme de `TERM`
@@ -199,30 +199,12 @@ export function readInterval(
 	values?: IntervalValues,
 	points = false
 ): ReadInterval {
-	const condition = isConditionWritten(written);
-	const unreadable = condition ? UNREADABLE_CONDITION : UNREADABLE_INTERVAL;
-	if (written.trim() === '' || written.length > MAX_INTERVAL_LENGTH) {
-		return { ok: false, message: unreadable };
-	}
 	const bound =
 		values === undefined || values.size === 0
 			? undefined
 			: (node: MathNode) =>
 					substitute(withIndexedNames(node, undefined), Object.fromEntries(values));
-	const read = parseStudentDomain(domainText(written, letter), letter, bound && { bound });
-	if (!read.success) return { ok: false, message: unreadable };
-	const domain = read.domain;
-	if (isUniversal(domain)) return { ok: true, domain: null };
-	// `x ≠ 1 et x = 1` se lit {1} \ {1} : vide une fois les points exclus développés
-	if (isEmpty(expandExcludedPoints(domain))) {
-		return { ok: false, message: "L'intervalle est vide." };
-	}
-	if (points) return { ok: true, domain };
-	const isolated = isolatedPoints(domain);
-	if (isolated > 0 && condition) return { ok: false, message: POINTS_ONLY };
-	if (isolated === 1) return { ok: false, message: "L'intervalle est réduit à un point." };
-	if (isolated > 1) return { ok: false, message: "L'ensemble est réduit à des points isolés." };
-	return { ok: true, domain };
+	return readWrittenSet(written, letter, { ...(bound && { bound }), points });
 }
 
 /**
@@ -1084,16 +1066,6 @@ function shownNumber(value: number): string {
 	return String(Math.round(value * 1e4) / 1e4)
 		.replace('.', ',')
 		.replace('-', '−');
-}
-
-/** Nombre de points isolés d'un ensemble fait SEULEMENT de points (`[2;2]`, `{1;2}`), sinon 0. */
-function isolatedPoints(domain: Domain): number {
-	if (domain.kind !== 'interval_set' || domain.intervals.length === 0) return 0;
-	const degenerate = domain.intervals.every((interval) => {
-		const lower = numericValue(interval.lower.value);
-		return lower !== null && lower === numericValue(interval.upper.value);
-	});
-	return degenerate ? domain.intervals.length : 0;
 }
 
 /** Un point de l'ensemble où la fonction n'est pas définie, à l'écran — une borne fermée d'abord. */

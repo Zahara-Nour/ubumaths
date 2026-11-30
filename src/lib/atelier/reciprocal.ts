@@ -22,6 +22,12 @@ import type { MathNode, SubscriptNode } from '#lib/mathAST/types.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { computeReciprocal, type ReciprocalResult } from '#lib/mathAST/reciprocal/index.ts';
+import {
+	reciprocalAnswerLatex,
+	reciprocalAnswerText,
+	reciprocalLineRefusal,
+	reciprocalOfExpression
+} from '#lib/mathAST/cli/core/reciprocal-answer.ts';
 import { computeNumericValueOrInfinity } from '#lib/mathAST/eval/numeric-value.ts';
 import { textbookWriting } from '#lib/mathAST/reciprocal/writing.ts';
 import { solve } from '#lib/mathAST/solve/solve.ts';
@@ -32,7 +38,6 @@ import { hideIndexedNames } from '#lib/mathAST/common/indexed-names.ts';
 import { containsValue, intersect, isEmpty } from '#lib/mathAST/domain/algebra.ts';
 import { formatInterval } from '#lib/mathAST/domain/format.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
-import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { expandCommandArgument, substitutedAstOf } from './engine';
 import {
 	derivativeOf,
@@ -53,7 +58,6 @@ import {
 } from './interval';
 import { INTERNAL_LETTER, renameVariableIn, typedLetterOf } from './letter';
 import { astOf, type Provenance } from './parse';
-import { dependsOnMessage, lettersText } from './types';
 import { visitAST } from '#lib/mathAST/visitor.ts';
 
 // =============================================================================
@@ -73,6 +77,8 @@ export type ReciprocalOutcome =
 			readonly ok: true;
 			/** La formule en x, en notation texte (provenance `text`). */
 			readonly definition: string;
+			/** Le texte de la ligne : `f⁻¹(x) = (x-3)/2, ℝ → ℝ` */
+			readonly text: string;
 			/** L'ensemble de départ f(I), relisible par `readInterval` ; absent pour ℝ. */
 			readonly interval?: string;
 			readonly line: ReciprocalLine;
@@ -291,22 +297,18 @@ function outcomeOf(
 	const departure = formatInterval(result.departure);
 	const read = readInterval(departure);
 	const [solveStep, renameStep, setsStep] = result.steps;
+	// `f⁻¹(x) = …, départ → arrivée` : la forme du registre (`reciprocal-answer.ts`)
 	const shownFormula = inLetter(formula, letter);
-	const renamed =
-		formula === numericFormula
-			? renameStep?.expressionLatex
-			: `${name}^{-1}\\left( ${letter} \\right) = ${toLatex(shownFormula)}`;
-	const answer = [renamed, setsStep?.expressionLatex]
-		.filter((l) => l !== undefined)
-		.join(',\\quad ');
+	const sets = [result.departure, result.arrival] as const;
 	return {
 		ok: true,
 		definition: toCustom(formula),
+		text: reciprocalAnswerText(name, letter, shownFormula, ...sets),
 		// `ℝ` ne restreint rien ; un ensemble illisible (borne par conditions) non
 		// plus : la courbe se trace alors entière, comme pour une fonction
 		...(read.ok && read.domain !== null && { interval: departure }),
 		line: {
-			answer,
+			answer: reciprocalAnswerLatex(name, letter, shownFormula, ...sets),
 			steps: [solveStep, renameStep, setsStep].filter((s) => s !== undefined),
 			...(withParameters && {
 				note:
@@ -381,12 +383,8 @@ export function reciprocalCommand(
 	prepare: (text: string) => string
 ): CalcResult {
 	const { body, written } = splitInterval(typedArgument.trim(), 'detect');
-	if (body === '') {
-		return {
-			kind: 'refus',
-			message: 'Écris la fonction après la commande : .réciproque f, ou .réciproque f sur [0;+∞[.'
-		};
-	}
+	const missing = reciprocalLineRefusal(body);
+	if (missing !== null) return { kind: 'refus', message: missing };
 	const on = written ?? undefined;
 	// `f^-1`, `f^{-1}`, `f^(-1)`, `f⁻¹` : la réciproque de f⁻¹ est f
 	const follows = typedReciprocalBase(body);
@@ -402,43 +400,26 @@ export function reciprocalCommand(
 		return { kind: 'refus', message: `« ${target} » n'existe pas dans l'atelier.` };
 	}
 
-	// Une expression : la ligne seule, dans sa lettre (x, sinon la seule qu'elle cite)
+	// Une expression : la ligne seule, sans nom — le calcul du registre
+	// (`reciprocal-answer.ts` : lettre, paramètres, ensemble, formule et ensembles)
 	const expanded = expandCommandArgument(atelier, prepare(body));
 	const read = expanded === null ? null : astOf(expanded, 'text', atelier.functionNames);
 	if (read === null) return { kind: 'refus', message: `Je n'ai pas su lire « ${body} ».` };
-	// `x_1` est une autre lettre que x, et une variable pour le calcul (`.réciproque x_1^2 + 1`)
-	const ast = hideIndexedNames(read, latinBase).node;
-	const letters = [...getVariables(ast)];
-	const letter = letters.includes(INTERNAL_LETTER)
-		? INTERNAL_LETTER
-		: letters.length === 1
-			? letters[0]
-			: INTERNAL_LETTER;
-	// Des lettres en plus de la variable (`.réciproque a x + b`) : le refus de
-	// toute commande à paramètres, pas « la réciproque de f » qu'il n'a pas tapée
-	// (mesuré le 2026-10-14). Avec une carte, `a` a déjà été remplacé.
-	const parameters = letters.filter((name) => name !== letter).sort();
-	// Sans x et à plusieurs lettres (`a t + b`), la variable n'est pas connue :
-	// « dépend de a, b et t » ferait donner une valeur à t (revue)
-	if (parameters.length > 0 && !letters.includes(letter)) {
+	const conclusion = reciprocalOfExpression(read, on, body);
+	if (!conclusion.ok) {
 		return {
 			kind: 'refus',
-			message: `Je ne sais pas quelle lettre est la variable parmi ${lettersText(letters.sort())} : écris la fonction avec x, par exemple .réciproque a x + b.`
+			message: conclusion.message,
+			...(conclusion.formulas === true && { formulas: true as const })
 		};
 	}
-	if (parameters.length > 0) return { kind: 'refus', message: dependsOnMessage(parameters) };
-	let domain: Domain | null = null;
-	if (on !== undefined) {
-		const read = readInterval(on, letter);
-		if (!read.ok) return { kind: 'refus', message: read.message };
-		domain = read.domain;
-	}
-	const result = computeReciprocal(ast, {
-		variable: letter,
-		...(domain !== null && { interval: domain })
-	});
-	const outcome = outcomeOf(result, { lettered: ast, values: {}, letter, name: 'f' });
-	return calcResultOf(outcome, input, null);
+	return {
+		kind: 'commande',
+		input,
+		output: conclusion.output,
+		latex: conclusion.answer,
+		steps: conclusion.steps
+	};
 }
 
 /**
@@ -481,7 +462,7 @@ function calcResultOf(outcome: ReciprocalOutcome, input: string, note: string | 
 	return {
 		kind: 'commande',
 		input,
-		output: outcome.definition,
+		output: outcome.text,
 		latex: outcome.line.answer,
 		steps: outcome.line.steps,
 		...(notes.length > 0 && { note: notes.join(' ') })

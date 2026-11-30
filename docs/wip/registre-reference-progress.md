@@ -1,20 +1,29 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .réciproque, phase 0 validée, écriture en cours
+status: Q1 (étape 3) : .réciproque écrite sur la branche, suite entière et revue à faire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3441._
+_Mis à jour le 2026-11-30, après #3441 (écriture de `.réciproque` en cours)._
 
 - **État** : #3360, #3364, #3380, #3394, #3415, #3422, #3428, #3434 et #3441 mergées. #3441 :
   `.limite` est au registre (`limit`), calcul commun avec l'Atelier
   (`mathAST/cli/core/limit-answer.ts`), le registre rend la valeur seule, 28 lignes de corpus,
   une équation est refusée. Écart V153 inscrit (`avec` / `dans` non lus par `.limite`).
-- **Prochaine action** : `.réciproque`, phase 0 VALIDÉE (réponses en fin de journal) : tests
-  rouges, calcul commun, PR. Puis PR à part : `.dériver f` → `f′(x) = …` quand la fonction est
-  nommée (sonde d'abord). Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
+- **Prochaine action** : `.réciproque` ÉCRITE et commitée sur la branche (section « Écriture »
+  en fin de journal), PR pas encore ouverte. Reste : (1) relancer TOUTE la suite serveur
+  (`pnpm test:server src tests`) et mettre à jour les anciens tests qui attendent l'ancienne
+  forme — déjà vus : `mathAST/domain/__tests__/familles-et-points-isoles.test.ts` l. 209 et 213
+  (« de f » → « de cette fonction ») ; chercher aussi `f^{-1} :` et `,\\quad ` dans
+  `atelier/__tests__/reciproque-*.test.ts` et les tests `.svelte` ; (2) `check:incremental`,
+  `types:cliquet`, `lint:fast` ; (3) `git merge origin/main` (branche en retard) ; (4) revue
+  `code-reviewer` en Opus (mathAST) ; (5) `pnpm voir` d'une ligne `.réciproque` dans l'Atelier
+  (la forme affichée a changé) ; (6) `docs:check-a-jour --depuis origin/main`, PR, CI,
+  `pnpm pr:merger`. Puis montrer à David les messages de refus réécrits (textes entiers).
+  Ensuite PR à part : `.dériver f` → `f′(x) = …` quand la fonction est nommée (sonde d'abord),
+  puis `f(x) = …`, puis `pnpm math` (étape 4).
 - **En attente de David** : rien (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
@@ -33,7 +42,7 @@ x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a 
   un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
   la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-reciproque` / `feat/registre-reciproque`
-  (aucun code encore).
+  (code commité, PR à ouvrir).
 
 ---
 
@@ -1927,3 +1936,37 @@ valeur (a = 2) pour l'étudier. » · `.réciproque` → « Écris la fonction a
   inscrit, question NON tranchée.
 - R1 à R8 validés. Corpus : les 18 valeurs prennent la forme « formule, départ → arrivée »,
   `2^x` retirée (Q-R6) ; les refus suivent les messages réécrits.
+
+### Écriture (2026-11-30)
+
+- **Moteur** (`mathAST/reciprocal/index.ts`) : `name: null` = une expression sans nom. Messages
+  réécrits pour ce cas (« Cette fonction n'est pas bijective sur ℝ : -1 et 1 ont la même image,
+  1 : 1 aurait deux antécédents, et la réciproque ne saurait pas lequel choisir. Mais elle est
+  bijective sur chacun de ces intervalles, avec une réciproque différente : sur ]-∞ ; 0] :
+  $-\sqrt{x}$ ; … Choisis un intervalle, par exemple .réciproque x^2 sur [0 ; +∞[. », « 0 et π
+  ont la même image, 0 : 0 aurait plusieurs antécédents. », « Je ne sais pas calculer la
+  réciproque de cette fonction algébriquement. »), étapes 2 et 3 sans `f⁻¹`. Option `cited` : ce
+  qui suit `.réciproque` dans la commande proposée. Avec un nom, rien ne change.
+- **Calcul commun** : `mathAST/cli/core/reciprocal-answer.ts` (`reciprocalOfExpression`,
+  `reciprocalOfNamedFunction`, `concludeReciprocal`, refus d'une équation, « sur » sans
+  intervalle). Réponse : `formule\text{,}\quad départ \to arrivée` ; texte :
+  `(x-3)/2, ℝ → ℝ`. Descendus de l'Atelier pour lire `EXPR sur I` : `interval-words.ts` (les
+  mots « sur » / « pour », `atelier/interval-words.ts` réexporte) et `written-set.ts`
+  (`readWrittenSet`, que `readInterval` appelle).
+- **Registre** : commande `reciprocal` (`cli/commands/reciprocal.command.ts`). Fonction de la
+  session citée par son nom (`f`, `f(x)`) → nommée ; fonctions et valeurs de la session lues ;
+  rien n'est rangé (`inv` intacte, Q-R5).
+- **Atelier** (`reciprocal.ts`) : une expression passe par le calcul commun ; la carte garde son
+  chemin (curseurs, lettres), avec la nouvelle forme de réponse (`f⁻¹(x) = …, départ → arrivée`,
+  sans `f⁻¹ :` devant les ensembles) et le texte de la ligne (avant : la définition en x).
+- **Corpus** : 25 lignes `reciproque-01` à `reciproque-25` (17 valeurs, 8 refus) ; le juge lit
+  « formule, départ → arrivée » (`splitSets`, statut `condition` si les ensembles manquent,
+  diffèrent ou sont en trop).
+- **Q-R4** : écart V154, commité sur `main`.
+- **Différences gardées** : `.réciproque ln x` (règle V59, deux écritures) ; `foo(x)` → registre
+  « Fonction inconnue : foo. … », Atelier « Je n'ai pas su lire « foo(x) ». » ; une écriture par
+  morceaux tapée après `.réciproque` n'est lue que par l'Atelier ; `g` inconnue → Atelier
+  « « g » n'existe pas dans l'atelier. », registre : la lettre g (identité).
+- **Tests** : `atelier/__tests__/reciproque-registre.test.ts` (53 lignes de la sonde en parité,
+  forme Q-R1, sans nom, nommée, Q-R2, Q-R3, R7, R5, session du registre, ce qui reste à
+  l'Atelier). Preuve rouge : sans la commande enregistrée, 88 échecs (corpus + parité).

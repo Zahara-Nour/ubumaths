@@ -584,7 +584,7 @@ function isPlainPoint(node: MathNode): boolean {
 }
 
 /** Le texte de la ligne écrit π, pas `\pi`. */
-function withPiSymbol(text: string): string {
+export function withPiSymbol(text: string): string {
 	return text.replace(/\\pi(?![A-Za-z])/g, 'π');
 }
 
@@ -599,7 +599,7 @@ function valueText(value: MathNode): string {
  * (`toCustom` écrit `:/` une division en ligne, `e^{1:/x}`), un exposant de
  * plus d'un caractère entre parenthèses (`e^(1/x)`, `e^(-x)`).
  */
-function readableText(node: MathNode): string {
+export function readableText(node: MathNode): string {
 	const fractions = transformAST(node, {
 		leaveDivision: (n) => ({ ...n, displayStyle: 'fraction' as const })
 	});

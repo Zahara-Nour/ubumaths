@@ -472,14 +472,17 @@ export function stageExampleSetup(
  * (`pedagogical-simplify/factor-answer.ts`, `expand-answer.ts`) et y ajoute
  * ses étapes et son bouton ; `factoriser-developper-registre.test.ts` garde
  * que les deux rendent la même réponse. `limit` de même depuis le 2026-11-30
- * (`mathAST/cli/core/limit-answer.ts`, `limite-registre.test.ts`).
+ * (`mathAST/cli/core/limit-answer.ts`, `limite-registre.test.ts`), et `reciprocal`
+ * (`mathAST/cli/core/reciprocal-answer.ts`, `reciproque-registre.test.ts`).
  */
 export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'factor',
 	// `.développer` : l'intention `developper` (`expand.ts`)
 	'expand',
-	// `.réciproque` : calculée, vérifiée (`reciprocal.ts`) — rien à voir avec
-	// `inv` du moteur, laissée de côté (`ENGINE_COMMANDS_LEFT_OUT`)
+	// `.réciproque` : calculée, vérifiée — rien à voir avec `inv` du moteur, laissée de
+	// côté (`ENGINE_COMMANDS_LEFT_OUT`). Au registre depuis le 2026-11-30 (même calcul,
+	// `cli/core/reciprocal-answer.ts`) ; l'Atelier la sert lui-même pour ses cartes `f⁻¹`,
+	// ses curseurs et ses étapes (`reciprocal.ts`)
 	'reciprocal',
 	// `.tabuler` : le tableau de valeurs, écrit dans la grille (tableur, lot 3)
 	'tabulate',

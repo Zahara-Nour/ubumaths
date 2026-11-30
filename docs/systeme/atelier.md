@@ -856,8 +856,8 @@ vide (k = 6). », « réduit à un point (k = 5) », « √x n'est pas défini s
 
 **La réciproque** (lot 3 de [atelier-reciproque-phase0.md](../archive/wip/atelier-reciproque-phase0.md),
 R1-R4) : le bouton « Réciproque » de la carte d'une fonction et `.réciproque f [sur I]` donnent la
-MÊME ligne (`reciprocalResult`, `src/lib/atelier/reciprocal.ts`) — réponse `f⁻¹(x) = …, f⁻¹ : départ
-→ arrivée` (R4), étapes de `computeReciprocal` (R3, [mathast/reciproque.md](mathast/reciproque.md))
+MÊME ligne (`reciprocalResult`, `src/lib/atelier/reciprocal.ts`) — réponse `f⁻¹(x) = …, départ
+→ arrivée` (R4 ; sans `f⁻¹ :` devant les ensembles depuis le 2026-11-30), étapes de `computeReciprocal` (R3, [mathast/reciproque.md](mathast/reciproque.md))
 — et créent la carte `f⁻¹` (`createReciprocal`), sans changer de vue ; déjà là, elle est mise à
 jour, pas doublée. L'intervalle : celui tapé après « sur » (rangé dans `reciprocalOn`) CROISÉ avec
 l'ensemble de f, recroisé à chaque recalcul (f redéfinie n'est jamais écrasée) — vide : « f n'est
@@ -891,7 +891,17 @@ ne propose pas `α = 2`, qui ne définit rien (lu comme un test d'égalité). **
 (`--color-muted-foreground`), en pointillés, tracée d'office par `syncPlots` quand f ET sa carte
 `f⁻¹` sont tracées et sans erreur ; retirée dès que l'une est masquée, supprimée ou en erreur. Pas
 une carte : elle n'existe que dans le grapheur, rien n'est sauvegardé. Une **expression** (`.réciproque 2x+3`) donne la ligne
-seule, sans carte. **Paramètres** (cas 1 de David) : f cite des valeurs (`a x + b`, curseurs) →
+seule, sans carte. **Au registre depuis le 2026-11-30** (`registre-reference`, Q1) : cette ligne
+est le calcul de `mathAST/cli/core/reciprocal-answer.ts`, que la commande `reciprocal` du registre
+appelle aussi (`reciproque-registre.test.ts` garde que les deux rendent la même chose). La réponse
+dit la formule et **toujours ses deux ensembles**, départ → arrivée (`(x−3)/2, ℝ → ℝ` ; une
+fonction et sa réciproque n'ont pas le même domaine) ; **sans nom donné, ni `f` ni `f⁻¹`**
+(réponse, étapes, refus : « Cette fonction n'est pas bijective… par exemple .réciproque x^2 sur
+[0 ; +∞[ »), et une fonction nommée garde le sien (`.réciproque f` → `f⁻¹(x) = (x−3)/2, ℝ → ℝ`).
+La lettre tapée est gardée, texte compris (`.réciproque 3t-1` → `(t+1)/3`) ; une équation est
+refusée (« On cherche la réciproque d'une fonction, pas d'une équation. ») ; « sur » sans
+intervalle aussi (« Il manque l'intervalle après « sur »… »). `avec` / `dans` ne sont pas lus
+(écart V154). L'Atelier garde ce qui lui est propre : la carte, les curseurs, `f⁻¹` citée. **Paramètres** (cas 1 de David) : f cite des valeurs (`a x + b`, curseurs) →
 la réciproque est jugée avec leurs valeurs actuelles, puis écrite avec leurs lettres quand le
 solveur résout `y = a x + b` et que sa solution coïncide, valeurs remplacées, sur des points du
 départ (`(x − b)/a`) ; sinon la formule garde les nombres (`a eˣ` → `ln(x/2)`, recalculée à chaque

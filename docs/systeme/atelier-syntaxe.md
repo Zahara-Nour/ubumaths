@@ -69,6 +69,10 @@ x=…` et `.intégrer f de a à b` hors de cet ensemble sont refusés comme `f(5
   décimale donne une réponse décimale, une valeur interdite un refus qui dit pourquoi (détail :
   [atelier.md](atelier.md), « `.évaluer` en détail », 2026-10-14). Plusieurs lettres (E6) : séparées
   par « ; » (`en a=1,5 ; b=2`) ; une virgule entre deux valeurs est refusée, même sans ambiguïté.
+- **`sur`** (`.réciproque`, au registre depuis le 2026-11-30) : `.réciproque x^2 sur [0;+∞[`
+  (ou `pour x >= 0`) ; la réponse dit la formule et ses deux ensembles, départ → arrivée
+  (`√x, [0 ; +∞[ → [0 ; +∞[`), sans `f⁻¹` quand la fonction n'a pas été nommée (même calcul des
+  deux côtés, `cli/core/reciprocal-answer.ts`) ; « sur » sans intervalle, une équation : refus.
 - **`en`** (`.limite`, 2026-10-14) : un point (`en 1`, `en x=1` toléré, `en 0,5`), un côté
   (`en 0+`, `en 0^+`, `en 0 à droite` ; `-`, `à gauche`), ou l'infini (`+∞`, `+inf`, `-∞`, `-inf` ;
   `∞` ou `inf` seul = +∞). La réponse est une formule, `\lim\limits_{x\to 1}… = 2` (le registre, lui,
