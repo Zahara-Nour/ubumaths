@@ -7,13 +7,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la création des brouillons en prod._
+_Mis à jour le 2026-12-01, migrations écrites, PR à ouvrir._
 
-- **État** : lot (#3487) et `acceptPercent` (#3492) en prod (v0.122.0) ; brouillons N1, N2, N3 créés en prod
-  par David le 2026-12-01, ids commités sur la branche · **Prochaine action** : migrations générées
-  (rangement N1 sur 2-375, N2/N3 sur 4-056 ; contenu des 4 publiés, lit la prod → probablement David) → PR →
-  `security-auditor` → merge → `db:migrate` → relecture dans `/dev/modeles` · **PR suivante (accord de
-  David le 2026-12-01)** : message « Il manque le signe % » dans le juge, réponse laissée fausse, quand
+- **État** : trois migrations sur la branche (rangement et contenu générées, niveaux à la main), tests
+  d'intégration verts · **Prochaine action** : `security-auditor` → PR → `check:migrations --pr` → merge →
+  `migration list --linked` → `db:migrate` → vérif MCP → relecture dans `/dev/modeles` · **PR suivante (accord
+  de David le 2026-12-01)** : message « Il manque le signe % » dans le juge, réponse laissée fausse, quand
   `acceptPercent` et réponse = 100 × valeur attendue ; générique, pas par modèle ; revue Opus ·
   **En attente de David** : rien · **Pièges en cours** : 4 modèles publiés réservés dans la répartition ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-proportions-rangement`
@@ -113,3 +112,19 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
 - Éditeur vu à l'écran (Playwright, compte admin local) : la case se coche dans « Paramètres des trous ».
 - #3492 mergée le 2026-11-30 (CI verte).
 - `deploy:prod` v0.122.0 le 2026-11-30 (demandé par David) : 55 chemins répondent. Worktree de rangement ouvert.
+
+## 8. Prod et migrations (2026-12-01)
+
+- David a lancé `create-questions --publier` : brouillons 7650255d (N1), 723c3b0b (N2), 5c9f9111 (N3), ids commités.
+- Scripts de migration lancés par moi (lecture seule de la prod, acceptée) : rangement
+  `20261130232656_…_neufs_rangement_tags` (N1 sur « Statistiques > Représenter des données > effectifs et
+  fréquences », 2-375 ; N2, N3 sur « Proportionnalité > Pourcentages > calculs de pourcentages », 4-056) ; contenu
+  `20261130232705_…_publies_contenu` (+2 variations sur 11f91d46, +3 sur 39b4823d, +1 sur 44a3062b, +3 sur 5b3bef9f).
+- Niveaux à la main, `20261130232728_…_niveaux` : premier niveau libre du nœud (relevé MCP, aucun brouillon sur
+  ces nœuds) : N1 8, N2 10, N3 11 ; fichiers alignés. Test `questions-automatismes-lycee-proportions-niveaux`
+  (6 cas) vert ; sans l'update, rouge (« rollback refusé : … 0 sur 3 »). Tests des migrations générées verts.
+- `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen ; empreintes des publiés recalculées = prod, ajout pur
+  (préfixe exact), contenu sans lien ni donnée personnelle. Mineur repris : la garde des niveaux exige un nœud
+  (rangement passé), nouveau cas de test (7 verts). Mineurs non repris, des générateurs communs : contenu sans
+  garde « tout ou rien » (absent = sauté) ; rollback du contenu sans garde d'usage (à ne jouer qu'avant tout
+  essai d'élève sur les variations ajoutées) ; rollback du rangement filtré sans `raise`.

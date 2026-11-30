@@ -42,6 +42,13 @@ type Etat = Record<string, Modele>;
 const MIGRATION =
 	'supabase/migrations/20261130232728_questions_automatismes_lycee_proportions_niveaux.sql';
 
+/** Point de chaque brouillon : son nœud est celui que pose la migration de rangement, jouée avant */
+const POINTS: Record<string, string> = {
+	'7650255d-9d11-4747-b1e3-d0c7c874c55d': '2-375',
+	'723c3b0b-1fce-4c9b-8f50-bed8d03a0849': '4-056',
+	'5c9f9111-64c4-4742-91b1-90c0b6ccf31d': '4-056'
+};
+
 /** Brouillons du lot : niveau relevé (1) → niveau posé */
 const NIVEAUX: Record<string, number> = {
 	'7650255d-9d11-4747-b1e3-d0c7c874c55d': 8,
@@ -57,6 +64,30 @@ const AVANT = '2026-01-02T03:04:05.000Z';
 // ============================================================================
 // FONCTIONS
 // ============================================================================
+
+async function sansTriggerDeDate(pg: Client, sql: string, params: unknown[]): Promise<void> {
+	await pg.query(
+		'alter table public.question_templates disable trigger update_question_templates_updated_at'
+	);
+	await pg.query(sql, params);
+	await pg.query(
+		'alter table public.question_templates enable trigger update_question_templates_updated_at'
+	);
+}
+
+/** Range chaque copie sur le nœud de son point, comme la migration de rangement. */
+async function ranger(pg: Client): Promise<void> {
+	for (const [id, code] of Object.entries(POINTS)) {
+		await sansTriggerDeDate(
+			pg,
+			`update public.question_templates
+			    set classification_node_id = (select node_id from public.curriculum_points
+			                                   where code = $2 and archived_at is null)
+			  where id = $1`,
+			[id, code]
+		);
+	}
+}
 
 async function lireEtat(pg: Client): Promise<Etat> {
 	const q = await pg.query<{ id: string; level: number; status: string; updated_at: Date }>(
@@ -92,6 +123,7 @@ describe('automatismes-lycee-proportions : niveaux des brouillons (migration de 
 			authorId: prof.id,
 			timestamp: AVANT
 		});
+		await ranger(pg);
 		avant = await lireEtat(pg);
 		await pg.query(readFileSync(MIGRATION, 'utf-8'));
 		apres = await lireEtat(pg);
@@ -126,15 +158,23 @@ describe('automatismes-lycee-proportions : niveaux des brouillons (migration de 
 
 	it('refuse un modèle qui a changé depuis le relevé, sans rien écrire', async () => {
 		await pg.query('savepoint derange');
-		await pg.query(
-			'alter table public.question_templates disable trigger update_question_templates_updated_at'
-		);
-		await pg.query('update public.question_templates set level = 5 where id = $1', [IDS[0]]);
-		await pg.query(
-			'alter table public.question_templates enable trigger update_question_templates_updated_at'
-		);
+		await sansTriggerDeDate(pg, 'update public.question_templates set level = 5 where id = $1', [
+			IDS[0]
+		]);
 		await expect(pg.query(readFileSync(MIGRATION, 'utf-8'))).rejects.toThrow(/niveaux différents/);
 		await pg.query('rollback to savepoint derange');
+		expect(await lireEtat(pg)).toEqual(avant);
+	});
+
+	it('refuse un brouillon pas encore rangé (rangement non joué), sans rien écrire', async () => {
+		await pg.query('savepoint sansnoeud');
+		await sansTriggerDeDate(
+			pg,
+			'update public.question_templates set classification_node_id = null where id = $1',
+			[IDS[2]]
+		);
+		await expect(pg.query(readFileSync(MIGRATION, 'utf-8'))).rejects.toThrow(/niveaux différents/);
+		await pg.query('rollback to savepoint sansnoeud');
 		expect(await lireEtat(pg)).toEqual(avant);
 	});
 

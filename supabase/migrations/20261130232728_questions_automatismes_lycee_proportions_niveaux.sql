@@ -23,7 +23,8 @@
 -- copies portant les vrais identifiants, dans l'état relevé, puis rejoue CE fichier.
 --
 -- Gardes : modèles présents tous ou aucun (aucun = base locale) ; chaque modèle présent est un
--- brouillon au niveau 1 (relevé du 2026-12-01). Sinon : exception, rien n'est écrit.
+-- brouillon au niveau 1 (relevé du 2026-12-01), déjà rangé sur un nœud. Sinon : exception, rien
+-- n'est écrit.
 --
 -- Données d'élèves : aucune n'est modifiée (cartes, tentatives, devoirs non touchés).
 --
@@ -91,9 +92,11 @@ begin
 		raise exception 'identifiants partiellement présents : % modèle(s) sur 3', v_presents;
 	end if;
 
-	-- brouillons au niveau relevé
+	-- brouillons au niveau relevé, déjà rangés (le niveau est un ordre DANS le nœud : la migration
+	-- de rangement 20261130232656 doit être passée)
 	select count(*) into v_conformes from _alp_niveaux r
-	  join public.question_templates q on q.id = r.id and q.level = r.avant and q.status = 'draft';
+	  join public.question_templates q on q.id = r.id and q.level = r.avant and q.status = 'draft'
+	                                  and q.classification_node_id is not null;
 	if v_conformes <> v_presents then
 		raise exception 'niveaux différents du relevé : % sur % conformes', v_conformes, v_presents;
 	end if;
