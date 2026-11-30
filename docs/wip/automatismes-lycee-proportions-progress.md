@@ -7,14 +7,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3492._
+_Mis à jour le 2026-11-30, après le `deploy:prod` v0.122.0._
 
-- **État** : lot (#3487) et juge `acceptPercent` + 20 % dans N2/N3 + P3 v1 en % (#3492) mergés ; rien en
-  base · **Prochaine action** : après le `deploy:prod` de David, brouillons en prod (étape 6 de la skill :
-  worktree de rangement, commande `create-questions` à David) · **En attente de David** : `deploy:prod` (le lot
-  utilise `acceptPercent`) ; message « oubli du % » (`12,5` pour 1/8 : « faux » sans message) à faire ou non ·
-  **Pièges en cours** : 4 modèles publiés réservés dans la répartition ; brouillons en prod seulement APRÈS le
-  `deploy:prod` · **Worktree / branche** : aucun.
+- **État** : lot (#3487) et `acceptPercent` (#3492) en prod (v0.122.0, déployée le 2026-11-30 à la demande de
+  David) ; worktree de rangement ouvert, brouillons pas encore créés · **Prochaine action** : après la
+  commande de David, commiter les ids écrits dans `scripts/questions/automatismes-lycee-proportions-neufs/`,
+  puis migrations générées (rangement N1 sur 2-375, N2/N3 sur 4-056 ; contenu des 4 publiés) → PR →
+  `db:migrate` · **En attente de David** : lancer
+  `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-proportions-rangement/scripts/questions/automatismes-lycee-proportions-neufs --publier`
+  (simulation refusée au classifieur : elle lit la prod) ; message « oubli du % » à faire ou non ·
+  **Pièges en cours** : 4 modèles publiés réservés dans la répartition · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-proportions-rangement` (`feat/automatismes-lycee-proportions-rangement`).
 
 ## 1. Cadrage
 
@@ -109,3 +112,4 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   (`12,5` pour 1/8 reste « faux » sans message).
 - Éditeur vu à l'écran (Playwright, compte admin local) : la case se coche dans « Paramètres des trous ».
 - #3492 mergée le 2026-11-30 (CI verte).
+- `deploy:prod` v0.122.0 le 2026-11-30 (demandé par David) : 55 chemins répondent. Worktree de rangement ouvert.
