@@ -163,6 +163,23 @@ describe('homothétie sur papier uni — erreurs d’auteur', () => {
 		expect(errors.map((e) => e.message).join(' ')).toMatch(/homothétie/);
 	});
 
+	// Revue de 71b : sans la règle (ou sans le rapporteur, 71a), la question est impossible
+	it('outils: écrit sans regle : refusé (la question serait impossible)', () => {
+		const { errors } = readConstructionHeader(
+			figure("point A' = homothetie(A, centre=O, rapport=1.5)", BODY, [
+				'outils: point, droite, compas'
+			])
+		);
+		expect(errors.map((e) => e.message).join(' ')).toMatch(/ajouter regle à outils:/);
+	});
+
+	it('rotation, outils: écrit sans rapporteur : refusé', () => {
+		const { errors } = readConstructionHeader(
+			figure("point A' = rotation(A, centre=O, angle=50)", BODY, ['outils: point, droite, compas'])
+		);
+		expect(errors.map((e) => e.message).join(' ')).toMatch(/ajouter rapporteur à outils:/);
+	});
+
 	it('sur quadrillage, regle dans outils: : refusée (on compte les carreaux)', () => {
 		const source = [
 			'fenetre: 0 ; 12 ; 0 ; 9',
@@ -187,15 +204,40 @@ describe('homothétie sur papier uni — jugement', () => {
 		});
 	});
 
-	it('outils: sans regle : une règle posée est une réponse forgée', () => {
+	// Le parseur refuse cette figure (revue de 71b) ; le juge reste une garde de plus
+	it('outils: sans l’instrument, juge seul : une réponse forgée', () => {
 		const source = figure("point A' = homothetie(A, centre=O, rapport=1.5)", BODY, [
 			'outils: point, droite, compas'
 		]);
-		expect(judge(source, construct(A, { x: 10, y: 4 }))).toEqual({ status: 'incorrect' });
+		const { spec } = readConstructionHeader(source);
+		const verdict = judgeConstruction(
+			spec.checks,
+			constructionPositions(source),
+			serializeConstructionAnswer(construct(A, { x: 10, y: 4 })),
+			constructionShapes(source),
+			constructionExpected(source)
+		);
+		expect(verdict).toEqual({ status: 'incorrect' });
 	});
 
 	it('point posé pile au bon endroit sans règle → à l’œil', () => {
 		expect(judge(HOMOTHETY_15, [droite(O, A), point({ x: 10, y: 4 })])).toEqual({
+			status: 'incorrect',
+			feedback: POINT_EYEBALLED_FEEDBACK
+		});
+	});
+
+	it('milieu juste et A’ à l’œil : le message général, pas celui du milieu (revue)', () => {
+		const source = [
+			'fenetre: 0 ; 12 ; 0 ; 9',
+			'outils: point, droite, compas, regle',
+			"verifier: point A' = homothetie(A, centre=O, rapport=1.5)",
+			'verifier: point M = milieu(O, A)',
+			'---',
+			...BODY
+		].join('\n');
+		const objects = [regle(O, A), point({ x: 6, y: 4 }), point({ x: 10.03, y: 4.2 })];
+		expect(judge(source, objects)).toEqual({
 			status: 'incorrect',
 			feedback: POINT_EYEBALLED_FEEDBACK
 		});

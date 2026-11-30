@@ -1660,6 +1660,16 @@ function coherenceError(
 		check.kind === 'point' &&
 		!grid &&
 		spec.checks.some((c) => c.kind === 'point' && homothetyOf(c.expression) !== null);
+	// Revue de 71b : `outils:` écrit sans l'instrument de la transformation = question impossible
+	if (check.kind === 'point' && !grid) {
+		if (homothetyOf(check.expression) && !spec.tools.includes('regle')) {
+			return `point ${check.name.replace(/'/g, '’')} : l’image par une homothétie se marque à la règle graduée sur papier uni ; ajouter regle à outils:`;
+		}
+		const rotation = rotationOf(check.expression);
+		if (rotation && Math.abs(rotation.angle) !== 180 && !spec.tools.includes('rapporteur')) {
+			return `point ${check.name.replace(/'/g, '’')} : l’image par une rotation se construit au rapporteur sur papier uni ; ajouter rapporteur à outils:`;
+		}
+	}
 	if (rulerMidpoint && grid && (check.kind === 'droite' || check.kind === 'point')) {
 		return `${check.kind} ${check.name} : le milieu se marque à la règle graduée sur papier uni (sur quadrillage, on compte les carreaux) ; retirer regle de outils: (ou retirer « grille: »)`;
 	}

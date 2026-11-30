@@ -602,9 +602,21 @@ export function judgePoints(
 		const { isBuilt } = constructionOf(objects, base, shapes.traits, {
 			...((ruled || homothety) && { rulerLength: rulerLengthOf(shapes.window) })
 		});
-		if (unused.some((p) => !isBuilt(p))) {
-			const feedback = ruled
-				? midpointEyeballedFeedback(...midpoints[0])
+		const eyeballed = unused.find((p) => !isBuilt(p));
+		if (eyeballed) {
+			// Revue de 71b : le message du milieu seulement si le point à l'œil est plus près d'un
+			// milieu attendu que de tout autre point attendu
+			const nearest = ruled
+				? targets.reduce((best, t) =>
+						Math.hypot(t.at.x - eyeballed.x, t.at.y - eyeballed.y) <
+						Math.hypot(best.at.x - eyeballed.x, best.at.y - eyeballed.y)
+							? t
+							: best
+					)
+				: undefined;
+			const midpoint = nearest ? MIDPOINT_REGEX.exec(nearest.check.expression.trim()) : null;
+			const feedback = midpoint
+				? midpointEyeballedFeedback(midpoint[1], midpoint[2])
 				: POINT_EYEBALLED_FEEDBACK;
 			return { status: 'incorrect', feedback };
 		}

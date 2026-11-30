@@ -1162,7 +1162,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    graduation d'une règle bien posée (0 sur un point construit, vers un point construit ou le long d'un
    trait droit construit) est construit (`rulerLength`, comme le milieu de l'outil n° 38). Erreurs de
    l'auteur (`homothetySupportError`) : rapport non numérique, 0 ou 1, O ou A cachés, OA ou OA' hors du
-   millimètre ou plus longs que la règle, homothétie dans une figure composée. Messages
+   millimètre ou plus longs que la règle, homothétie dans une figure composée ; `outils:` écrit sans `regle`
+   (homothétie) ou sans `rapporteur` (rotation, sauf à 180°) est refusé par le parseur. Un point à l'œil
+   ne reçoit le message du milieu (outil n° 38) que s'il est plus près d'un milieu attendu que d'un autre point. Messages
    (`homothetyFeedback`, papier uni seulement) : « O, A et A' doivent être alignés. », « Le rapport est
    positif : A' est du même côté de O que A. » (ou « négatif : A' est de l'autre côté de O. »), « OA' doit
    mesurer 1,5 fois OA. ». Correction (papier uni) : [OA], [OA'] en pointillés. Vérification

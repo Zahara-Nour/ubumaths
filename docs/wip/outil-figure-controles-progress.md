@@ -294,3 +294,7 @@ Q1 71a → 71b → 71c, une PR chacun · Q2 points seulement · Q3 homothétie �
   correction). Capture vue : A' de l'autre côté de O, [OA] et [OA'] en pointillés, message du côté.
   Aide à l'écriture : un exemple, valeurs et description de `verifier:` et `outils:`.
 - **Écart avec la phase 0** : aucun.
+- Revue Opus : 1 important, 1 mineur, corrigés (3 tests rouges avant) : (1) `outils:` écrit sans `regle`
+  (homothétie) ou sans `rapporteur` (rotation, déjà en 71a) = question impossible sans erreur d'auteur →
+  refusé par le parseur (`coherenceError`) ; le test « juge seul » garde la défense du juge ; (2) milieu
+  juste + A' à l'œil recevait le message du milieu → seulement si le point à l'œil est plus près d'un milieu.
