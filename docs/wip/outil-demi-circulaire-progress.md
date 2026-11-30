@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après le commit de l’outil 88 (avant PR)._
+_Mis à jour le 2026-11-30, après #3461._
 
-- **État** : outil 88 codé (83f59fa893), tests verts, rendu vu à l'écran (WebKit) · **Prochaine
-  action** : revue `code-reviewer` (lancée, la relancer si perdue au /clear), puis PR et `pnpm pr:merger` · **En attente de David** : rien ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-outil-demi-circulaire`,
-  `feat/outil-demi-circulaire`.
+- **État** : outil 88 livré (#3461, mergée ; `forme: demi-disque`). Le lot a gagné l'outil 44
+  (`étiquettes: fractions`, CM2-124, CM2-158) quand le tableau des lots a été réécrit le 2026-11-30 ·
+  **Prochaine action** : outil 44 — vérifier qu'il manque encore, phase 0 à David (rien de codé) ·
+  **En attente de David** : rien · **Pièges en cours** : 44 touche `STAT_CHART_LABELS`, comme le lot
+  `barres-echelles` : `merge origin/main` avant la PR · **Worktree / branche** : à recréer
+  (`ubumaths-wt-outil-demi-circulaire`, `feat/outil-demi-circulaire-44`), l'ancien est retiré.
 
 ## Phase 0 — outil 88, diagramme semi-circulaire (2026-11-30)
 
@@ -32,3 +34,5 @@ pas son comportement : proposé ici.
   fiche du catalogue (réglage + exemple). Tests : `demi-disque.test.ts` (15, rouges avant), un test
   navigateur dans `StatChart.svelte.test.ts`. Vu à l'écran sur `/aide-ecriture/blocs/statistiques`.
 - Garde de doc au pre-push : `statistiques.md` (calcul seul) et `utilitaires-et-demos.md` (pages) inchangées, dit dans le commit.
+- Revue `code-reviewer` : un mineur (commentaire déplacé), corrigé. CI : contrôle SECURITY DEFINER
+  rouge par panne Docker de la CI (base pas démarrée), relancé, vert. #3461 mergée.
