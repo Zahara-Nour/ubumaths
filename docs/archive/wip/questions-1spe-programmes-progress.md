@@ -1,22 +1,20 @@
 # Chantier « questions-1spe-programmes » — les programmes Python à écrire de la 1re spé, en modèles de questions
 
 > Suite de `questions-2de-programmes` (clos le 2026-11-29, journal `docs/archive/wip/questions-2de-programmes-progress.md`,
-> même démarche, mêmes pièges de la case). Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md)
+> même démarche, mêmes pièges de la case). Démarche : [couvrir-un-niveau.md](../../pratiques/couvrir-un-niveau.md)
 > (skill `couvrir-niveau`). Outil : case « programme Python » (bloc ` ```python-a-ecrire `, outil 49, #3318 ; même
-> graine pour l'élève et la solution, #3390, en prod depuis la v0.120.0) — [ubumark.md](../systeme/ubumark.md)
+> graine pour l'élève et la solution, #3390, en prod depuis la v0.120.0) — [ubumark.md](../../systeme/ubumark.md)
 > § « Programme Python exécuté ». Bornes : `docs/systeme/programmes/bornes/lycee/1spe.json` (§ Algorithmique :
 > listes seulement comme collection) ; BO : `src/lib/server/programmes/transcriptions/`.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, lot 4 publié._
+_Mis à jour le 2026-12-01 : chantier clos._
 
-- **État** : les 19 modèles du tri D1 publiés (lots 1 à 4 : 6 + 5 + 4 + 4). Restent hors chantier : 309 et 360
-  (exercices Python, § 2).
-- **Prochaine action** : clore le chantier avec l'accord de David : versement (ce qui dure dans
-  `docs/systeme/`, journal dans `docs/archive/wip/`) ; chantier suivant proposé en § 4 (Tle spé).
-- **En attente de David** : son accord pour clore.
-- **Pièges en cours** : aucun propre au chantier ; ceux de la case Python sont dans `docs/systeme/ubumark.md`.
+- **État** : clos. Les 19 modèles du tri D1 publiés (lots 1 à 4 : 6 + 5 + 4 + 4) ; bilan versé dans
+  `docs/systeme/programmes/bornes/lycee/1spe.md` § « Couverture ». 309 et 360 restent aux exercices Python (§ 2).
+- **Prochaine action** : aucune ; chantier suivant proposé en § 4 (Tle spé, 22 points `algorithme`).
+- **En attente de David** : rien.
 - **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, 2026-11-29)
@@ -78,7 +76,7 @@ Q3 personne de plus avant la publication, à la publication les élèves de 1re 
 
 ## 3 bis. Lot 1 : listes (2026-11-29)
 
-Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-1.py` → `scripts/questions/1spe-programmes-1/`
+Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-1.py` → `scripts/questions/1spe-programmes-1/`
 (6 modèles, 3 variations chacun, `rangement` posé ; gabarit et vérification du lot 1 de seconde). Nœuds relevés
 en prod (MCP) : tous sous Algorithmique › Listes ; niveau = un au-dessus des modèles « lire » du nœud.
 
@@ -120,7 +118,7 @@ simulation (6/6), publié par David ; vérifié : les 6 `published`.
 
 ## 3 quater. Lot 2 : suites (2026-11-30)
 
-Mergé (#3446). Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-2.py` → `scripts/questions/1spe-programmes-2/`
+Mergé (#3446). Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-2.py` → `scripts/questions/1spe-programmes-2/`
 (5 modèles, 3 variations chacun, `rangement` posé, gabarit du lot 1). Nœuds relevés en prod (MCP) ; niveau = un
 au-dessus du modèle « lire » du même point. `exiger: boucle` partout (consigne « boucle `for` » ou « `while` »).
 
@@ -172,7 +170,7 @@ Newton), `ubumark.md`, `questions.md`, `outils-manquants.md` § 4.
 
 ## 3 septies. Lot 3 : analyse (2026-11-30)
 
-Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-3.py` → `scripts/questions/1spe-programmes-3/`
+Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-3.py` → `scripts/questions/1spe-programmes-3/`
 (4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
 niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point.
 
@@ -211,7 +209,7 @@ Relecture : David « je valide la relecture » (2026-11-30), aucun verdict en ba
 
 ## 3 nonies. Lot 4 : probabilités (2026-11-30)
 
-Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-4.py` → `scripts/questions/1spe-programmes-4/`
+Script `docs/archive/wip/questions-1spe-programmes/lot-1spe-programmes-4.py` → `scripts/questions/1spe-programmes-4/`
 (4 modèles, 3 variations chacun, `rangement` posé, `tolérance: 1e-9` partout, `exiger: boucle`). Nœuds et
 niveaux relevés en prod (MCP) : niveau = un au-dessus du modèle « lire » du même point. Monte-Carlo : lignes
 `x = random()`, `y = random()` données dans le départ, consigne « Garde telles quelles les lignes qui tirent au
