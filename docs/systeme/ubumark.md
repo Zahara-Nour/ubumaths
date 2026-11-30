@@ -1418,7 +1418,7 @@ vides en pointillés (8 par rangée en flèches, 3 cases larges en avance-pivote
 juste. Bloc en erreur : cadre « Robot indisponible ». Fiche du catalogue : `block-catalog/robot.ts`.
 
 **Robot à exécuter et cases colorées** (outil n° 104, chantier
-[outil-robot-executer](../wip/outil-robot-executer-progress.md), 6-195, 6-196) —
+[outil-robot-executer](../archive/wip/outil-robot-executer-progress.md), 6-195, 6-196) —
 `__tests__/robot/robot-executer.test.ts`, `nodes/__tests__/RobotExecuter.svelte.test.ts` :
 `executer: avance de 3, pivote à gauche, avance de 2` (ou `executer: → → ↑` ; `exécuter:` lu aussi)
 donne le code que suit le robot, et fait du bloc une question à une case (`findRobotsToProduce` le
