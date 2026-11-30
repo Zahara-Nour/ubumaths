@@ -9,12 +9,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3486 (rangement du lot 3, `db:migrate` fait)._
+_Mis à jour le 2026-11-30, lot 3 publié._
 
-- **État** : lots 1 et 2 publiés. v0.121.0 en prod (tolérance #3459, lot 3 #3462). Lot 3 : 4 brouillons en prod
-  sur leur nœud avec leur point (§ 3 octies).
-- **Prochaine action** : relecture du lot 3 par David, puis garde des niveaux et `publier-lot.ts` (lancés par David).
-- **En attente de David** : relecture dans `/dev/modeles?statut=draft&titre=Python` (les 4 modèles, rien d'autre).
+- **État** : lots 1, 2 et 3 publiés (15 modèles). Reste le lot 4, probabilités (359, 431, 344, 427 ; § 2).
+- **Prochaine action** : écrire le lot 4 (script `lot-1spe-programmes-4.py`, même gabarit que le lot 3), dans un
+  worktree neuf ; Monte-Carlo : ligne du hasard donnée, même graine (comme la 2de).
+- **En attente de David** : rien.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. Décimaux :
   `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
@@ -207,6 +207,10 @@ Vérifications :
 `security-auditor` : rien de bloquant. Accès : personne de plus (brouillons). Mergée (#3486). `db:migrate` lancé par
 David ; vérifié en prod : les 4 brouillons sur leur nœud (taux de variation, tangente, Fonction exponentielle ×2),
 chacun avec son seul point, `updated_at` inchangé.
+
+Relecture : David « je valide la relecture » (2026-11-30), aucun verdict en base. Garde des niveaux verte
+(lancée par moi, lecture seule) ; `publier-lot.ts` refusé au mode auto même en simulation, lancé par David avec
+`--publier` ; vérifié : les 4 `published`.
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
