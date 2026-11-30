@@ -1883,7 +1883,7 @@ résolues comme texte (variables, `{{if:…}}`, même source de hasard à part),
 tolérance de la bonne réponse (`isFuzzyTextMatch`, `text-answer.ts` : casse, accents, une faute de
 frappe dès 5 lettres : « sphre » déclenche « sphère », « cine » ne déclenche pas « cône ») ; une erreur
 prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) fait
-échouer le tirage (« serait jugée juste »). Jamais posée en QCM. Autre case qu'une écriture
+échouer le tirage (« serait jugée juste »), une erreur prévue vide après tirage est retirée. Jamais posée en QCM. Autre case qu'une écriture
 mathématique ordinaire ou une case texte tapée (choix, geste, figure, case d'un bloc, case signe /
 marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`) : génération refusée, message situé. Case `valeur`
 d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`) : erreurs prévues

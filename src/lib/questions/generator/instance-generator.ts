@@ -1901,25 +1901,36 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				// Erreurs prévues d'une case texte tapée (outil 103) : texte résolu tel quel,
 				// refusé quand la correction le jugerait juste (il ne servirait jamais)
 				if (expectedErrors.length > 0 && typedText) {
-					resolved.expectedErrors = expectedErrors.map((error, k) => {
-						const raw = resolveVariableConditionals(error.answer, resolvedVariables, {
-							strict: true
-						});
-						const answer = (
-							raw.includes('{{') ? resolveExpression(raw, resolvedVariables, errorRandom) : raw
-						).trim();
+					const textErrors = expectedErrors.flatMap((error, k) => {
+						let answer: string;
+						try {
+							const raw = resolveVariableConditionals(error.answer, resolvedVariables, {
+								strict: true
+							});
+							answer = (
+								raw.includes('{{') ? resolveExpression(raw, resolvedVariables, errorRandom) : raw
+							).trim();
+						} catch (cause) {
+							const reason = cause instanceof Error ? cause.message : String(cause);
+							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+						}
+						// Vide après tirage : retirée, comme une autre réponse juste vide
+						if (answer === '') return [];
 						if (isTextBlankMatch(answer, resolved)) {
 							throw new Error(
 								`Case ${i + 1}, erreur prévue ${k + 1} : « ${answer} » serait jugée juste (réponse attendue ou autre réponse juste, à la casse, aux accents ou à une faute de frappe près)`
 							);
 						}
-						return {
-							answer,
-							answerLatex: answer,
-							message: error.message,
-							...(error.label !== undefined && { label: error.label })
-						};
+						return [
+							{
+								answer,
+								answerLatex: answer,
+								message: error.message,
+								...(error.label !== undefined && { label: error.label })
+							}
+						];
 					});
+					if (textErrors.length > 0) resolved.expectedErrors = textErrors;
 				}
 				return resolved;
 			});
@@ -1932,7 +1943,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				}
 				if (
 					(templateBlank.expectedErrors?.length ?? 0) > 0 &&
-					!resolvedBlanks?.[i]?.expectedErrors
+					!resolvedBlanks?.[i]?.expectedErrors &&
+					// Case texte : toutes ses erreurs prévues vides sur ce tirage, retirées
+					!isTypedTextCase(blankResult, i)
 				) {
 					throw new Error(
 						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni choix, ni figure, ni case de tableau)`

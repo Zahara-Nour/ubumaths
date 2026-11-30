@@ -87,3 +87,10 @@ Réponse de David (2026-11-30) : « je te suis » → Q1 et Q2 comme recommandé
 - Tests : `generation-case-texte-erreurs.test.ts` (20, 18 rouges avant le code), `AnswerEditor-erreurs-prevues.svelte.test.ts` (+2, 1 rouge avant le code).
 - Rendu vu : `e2e/verifs/case-texte-erreur-prevue.spec.ts` (ordi-chrome, 3/3) : aperçu « Sphere » → « Faux » et le message sous la réponse ; « cube » sans le message ; éditeur avec l'erreur prévue, sans « Jamais en QCM ».
 - Doc : `docs/systeme/questions.md` (ligne « Texte », erreurs prévues, éditeur).
+
+Revue `code-reviewer` (Opus) : rien de bloquant ; 3 mineurs.
+
+1. M1 : condition mal écrite dans une erreur prévue texte, message non situé → « Case i, erreur prévue k » (corrigé) ;
+2. M2 : erreur prévue vide après tirage gardée (jamais déclenchée) → retirée, comme `alsoAccepted` ; la passe d'après ne refuse plus une case texte dont toutes les erreurs sont vides (corrigé) ;
+3. M3 : une erreur tirée qui tombe sur la bonne réponse fait échouer le tirage (Q2) ; en série, la question est alors retirée sans bruit, comme pour un doublon d'`alsoAccepted`. Signalé à David, non changé.
+   Preuve rouge : 2 nouveaux cas rouges avant la correction.

@@ -189,6 +189,32 @@ describe('Case texte : erreurs prévues tirées', () => {
 });
 
 describe('Case texte : erreurs de l’auteur', () => {
+	it('une erreur prévue vide après tirage est retirée', () => {
+		const vide = makeTemplate(
+			'Nom du solide : [_]',
+			[
+				{
+					expectedAnswer: '{{if:s==1|boule|cube}}',
+					expectedErrors: [{ answer: '{{if:s==1|sphère|}}', message: CREUSE }]
+				}
+			],
+			[{ name: 's', expression: '{{random:1..2}}' }]
+		);
+		for (let seed = 1; seed <= 40; seed++) {
+			const blank = generate(vide, seed).blanks?.[0];
+			if (blank?.expectedAnswer === 'cube') expect(blank.expectedErrors).toBeUndefined();
+			else expect(blank?.expectedErrors?.map((e) => e.answer)).toEqual(['sphère']);
+		}
+		expect(checkTemplate({ ...vide, testSpecs: [] }).generation.failures).toEqual([]);
+	});
+
+	it('une condition mal écrite est située (case, erreur prévue)', () => {
+		const t = makeTemplate('Nom du solide plein : [_]', [
+			{ expectedAnswer: 'boule', expectedErrors: [{ answer: '{{if:zz==1|a|b}}', message: 'Non.' }] }
+		]);
+		expect(failure(t)).toMatch(/Case 1, erreur prévue 1 :/);
+	});
+
 	it.each([
 		['l’attendu, à la casse près', 'Boule'],
 		['l’attendu, à une faute près', 'boulle'],
