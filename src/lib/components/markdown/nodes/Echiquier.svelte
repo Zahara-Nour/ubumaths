@@ -11,18 +11,25 @@
 	  Sa réponse est le tableau en JSON (`ecrireTableau`), jugé par le serveur (ordre
 	  indifférent). Après la validation : bord vert ou rouge, en-têtes et cases fausses en rouge,
 	  la raison dessous.
+	- `griser:` (PR 2) : en question, un bouton « Griser » sous chaque en-tête ; le tableau de
+	  l'auteur montre ses lignes et colonnes à griser hachurées.
 	- `construire: oui` hors question (cours, aperçu) : un tableau vide et les listes en texte,
 	  comme sur la fiche PDF.
 
 	@module components/markdown/nodes/Echiquier
 -->
 <script lang="ts">
-	import { ECHIQUIER_UNAVAILABLE, type EchiquierNode } from '#lib/ubumark/types/echiquier.ts';
+	import {
+		ECHIQUIER_CONSIGNE_HACHURE,
+		ECHIQUIER_UNAVAILABLE,
+		type EchiquierNode
+	} from '#lib/ubumark/types/echiquier.ts';
 	import {
 		echiquierAnswerVerdict,
 		ecrireTableau,
 		lireReponseEchiquier,
 		TABLEAU_VIDE,
+		tableauDeLAuteur,
 		tableauVide,
 		type TableauEchiquier
 	} from '#lib/ubumark/utils/echiquier-answer.ts';
@@ -57,9 +64,7 @@
 	);
 
 	/** Le tableau de l'auteur */
-	let tableauAuteur = $derived(
-		spec === null ? null : { lignes: spec.lignes, colonnes: spec.colonnes, cases: spec.cases }
-	);
+	let tableauAuteur = $derived(spec === null ? null : tableauDeLAuteur(spec));
 
 	/** Hors question, à construire : un tableau vide d'une ligne et d'une colonne de plus (Q4) */
 	let tableauAVide = $derived.by((): TableauEchiquier => {
@@ -77,7 +82,11 @@
 		// (« Tu n'as rien construit. »), pas un tableau faux. Une ligne ou une colonne ajoutée
 		// à vide reste écrite, sinon le bouton serait sans effet.
 		const depart =
-			tableau.lignes.length === 1 && tableau.colonnes.length === 1 && tableauVide(tableau);
+			tableau.lignes.length === 1 &&
+			tableau.colonnes.length === 1 &&
+			tableauVide(tableau) &&
+			(tableau.lignesGrises ?? []).length === 0 &&
+			(tableau.colonnesGrises ?? []).length === 0;
 		answer?.onChange(depart ? '' : ecrireTableau(tableau));
 	}
 </script>
@@ -107,12 +116,15 @@
 				choixLignes: spec.choixLignes,
 				choixColonnes: spec.choixColonnes,
 				donnees: spec.donnees,
+				griser: spec.griser,
 				onchange: ecrire
 			}}
 			{verdict}
 			lignesFausses={detail?.lignesFausses ?? []}
 			colonnesFausses={detail?.colonnesFausses ?? []}
 			casesFausses={detail?.casesFausses ?? []}
+			lignesGrisFausses={detail?.lignesGrisFausses ?? []}
+			colonnesGrisFausses={detail?.colonnesGrisFausses ?? []}
 			{verrouille}
 			label="Échiquier à construire : grandeurs en lignes, objets en colonnes"
 		/>
@@ -137,6 +149,9 @@
 				<dd>{spec.donnees.join(' ; ')}</dd>
 			</div>
 		</dl>
+		{#if spec.griser}
+			<p class="text-center text-sm">{ECHIQUIER_CONSIGNE_HACHURE}</p>
+		{/if}
 	</div>
 {:else if tableauAuteur !== null}
 	<div class="echiquier-bloc my-3 {className}">

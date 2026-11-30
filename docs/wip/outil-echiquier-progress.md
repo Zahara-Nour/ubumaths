@@ -6,18 +6,16 @@ Relevé d'origine : [idees-6e-problemes-releve.md](../archive/wip/idees-6e-probl
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3474._
+_Mis à jour le 2026-11-30, PR 2 « griser » prête à ouvrir._
 
-- **État** : PR 1 « construire » mergée (#3474) : bloc ```echiquier (parseur, juge, masquage,
-  écran, corrigé, PDF, série, catalogue, éditeur riche, doc système) ; worktree retiré
-- **Prochaine action** : PR 2 « griser » (Q1 du découpage) : nouveau worktree
-  `git worktree add -b feat/outil-echiquier-griser ../ubumaths-wt-outil-echiquier-griser origin/main`,
-  phase 0 des comportements à écrire et faire valider avant de coder
-- **En attente de David** : rien · **Pièges en cours** : `VERIFS_PORT=5188` (5176 peut être pris) ;
-  suite large en parallèle de `test:verifs` = délais dépassés ; copier `.env` ET `.env.local` ;
-  l'en-tête « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque merge
-  (version de `main` + sa ligne)
-- **Worktree / branche** : aucun (prochain : `../ubumaths-wt-outil-echiquier-griser`)
+- **État** : PR 1 « construire » mergée (#3474). PR 2 « griser » codée : `griser:` (parseur, juge,
+  masquage `griser: ?`, bouton « Griser » / « Réactiver », hachures écran et PDF, catalogue, doc
+  système) ; tests verts, `test:verifs` vert, revue Opus sans finding
+- **Prochaine action** : PR ouverte → CI → merge ; puis chantier clos (versement du journal)
+- **En attente de David** : rien (G2 non tranché, défaut : pas de variante « griser seulement ») ·
+  **Pièges en cours** : `VERIFS_PORT=5188` ; l'en-tête « Vérifié contre le code » de
+  `docs/systeme/ubumark.md` est en conflit à chaque merge (version de `main` + sa ligne)
+- **Worktree / branche** : `../ubumaths-wt-outil-echiquier-griser` · `feat/outil-echiquier-griser`
 
 ## Décisions de David (2026-11-30, « je te suis » sur mes recommandations)
 
@@ -82,6 +80,51 @@ tableau à cases `$?$`.
   dessous, l'élève écrit à la main. D'accord ?
 - **Q5** Nom du bloc : ` ```echiquier ` (le mot de la méthode) ?
 
+## Phase 0 de « griser » (PR 2, 2026-11-30)
+
+Exercice d'origine 6N5-15 (relu dans `extern/banque-exercices/`) : chaque en-tête a un bouton
+« Griser » qui devient « Réactiver » ; une ligne ET une colonne peuvent être à griser ensemble
+(« la ligne masse et la colonne sac »).
+
+### Comportements proposés
+
+- **Nominal** — « Léa achète 5 kg de pommes à 3 € le kg et 2 kg de poires à 4 € le kg. Quel est
+  le prix des pommes ? ». Bloc : `colonnes: pommes | poires`, `griser: poires`. L'élève construit
+  le tableau complet (3 lignes × 2 colonnes, comme en PR 1), puis appuie sur « Griser » sous
+  l'en-tête « poires » : la colonne devient grise (fond gris, texte pâle, listes toujours
+  modifiables). Juste si le tableau est le bon ET les lignes/colonnes grisées sont exactement
+  celles de l'auteur.
+- **Ligne et colonne** — « … son sac pèse 2 kg » : `griser: masse ; sac` grise une ligne et une
+  colonne ; la case au croisement est grise une seule fois.
+- **Limite** — tableau juste mais grisage faux : faux, message « Ton tableau est juste, mais la
+  colonne poires ne sert pas : grise-la. » (ou « … la ligne masse sert : ne la grise pas. ») ;
+  tableau faux : le message de la PR 1, le grisage n'est pas jugé. On peut griser une ligne dont
+  l'en-tête n'est pas encore choisi. Retirer une ligne grisée retire son grisage.
+- **Affichage tout construit** (sans `construire:`, et le corrigé) : les lignes/colonnes à griser
+  sont montrées grises.
+- **PDF** : sous le tableau vide, « Puis hachure les lignes et les colonnes qui ne servent pas. » ;
+  corrigé imprimé : lignes/colonnes hachurées.
+- **Erreur d'auteur** — `griser:` nomme un en-tête qui n'est pas dans `lignes:` ni `colonnes:`, ou
+  qui est dans les deux ; tout griser (toutes les lignes ou toutes les colonnes) : refus du bloc.
+
+### Réponses de David (2026-11-30, « je te suis »)
+
+- G1 bouton « Griser » / « Réactiver » sous l'en-tête · G3 message qui nomme la ligne ou la colonne ·
+  G4 « hachure »
+- **G2 non tranché** (aucune recommandation de ma part) : défaut qui ne change rien, **pas** de
+  variante « griser seulement » ; `griser:` sans `construire:` = tableau montré avec ses hachures
+
+### Questions à David (G1-G4)
+
+- **G1** Geste : un petit bouton « Griser » / « Réactiver » sous chaque en-tête, à côté de la
+  croix (comme l'original), plutôt que toucher l'en-tête (qui ouvre déjà la liste) ?
+- **G2** Variante « griser seulement » : `griser:` sans `construire:` = le tableau est donné tout
+  construit et l'élève n'a qu'à griser (exercice plus court, pour démarrer) ?
+- **G3** Message quand le tableau est juste mais le grisage faux : nommer la ligne/colonne en
+  cause (proposé), ou dire seulement « le grisage n'est pas le bon » ?
+- **G4** PDF : « hachure » (proposé, un crayon gris à la main se voit mal à la photocopie) ou
+  « barre » ?
+
 ## Journal
 
 - 2026-11-30 (soir) : merge de `main` (conflits de doc `ubumark.md`, `utilitaires-et-demos.md`
@@ -90,3 +133,6 @@ tableau à cases `$?$`.
   d'ajout sous le tableau, assertion de largeur dans la vérif ; revue Sonnet : 2 findings corrigés
   (test rouge vu pour « + Ligne » à froid).
 - 2026-11-30 : #3474 mergée (un 2e conflit de doc `ubumark.md` résolu avant).
+- 2026-11-30 (PR 2) : phase 0 « griser » (G1-G4), « je te suis » ; tests rouges (juge, parseur,
+  PDF, masquage) puis code ; `test:verifs` 4/4 (captures `griser-*`) ; revue Opus : rien de
+  bloquant, un test ajouté (`Griser :` en tête du bloc, masqué).

@@ -6,7 +6,7 @@
 	réponse affichée.
 
 	- Avec la réponse de l'élève : son tableau (bord vert si c'est juste, rouge sinon), en-têtes
-	  et cases fausses en rouge, et pourquoi c'est faux.
+	  et cases fausses en rouge, son grisage (PR 2) et pourquoi c'est faux.
 	- Sans réponse : le tableau de l'auteur, et « L'ordre des lignes et des colonnes ne compte
 	  pas. »
 
@@ -19,6 +19,7 @@
 		lireReponseEchiquier,
 		readExpectedEchiquierAnswer,
 		TABLEAU_VIDE,
+		tableauDeLAuteur,
 		type TableauEchiquier
 	} from '#lib/ubumark/utils/echiquier-answer.ts';
 	import EchiquierTableau from './EchiquierTableau.svelte';
@@ -41,7 +42,7 @@
 		if (lu !== null) return lu;
 		const spec = node.spec;
 		if (spec === null || spec.masque) return null;
-		return { lignes: spec.lignes, colonnes: spec.colonnes, cases: spec.cases };
+		return tableauDeLAuteur(spec);
 	});
 
 	let tableau = $derived(
@@ -69,6 +70,8 @@
 			lignesFausses={detail?.lignesFausses ?? []}
 			colonnesFausses={detail?.colonnesFausses ?? []}
 			casesFausses={detail?.casesFausses ?? []}
+			lignesGrisFausses={detail?.lignesGrisFausses ?? []}
+			colonnesGrisFausses={detail?.colonnesGrisFausses ?? []}
 			label={answer === null ? 'Un échiquier juste' : 'Ton échiquier'}
 		/>
 		{#if detail?.message}
