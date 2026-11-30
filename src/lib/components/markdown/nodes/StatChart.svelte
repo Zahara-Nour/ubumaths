@@ -231,6 +231,13 @@
 
 	let pieRadius = $derived(plotWidth / 2);
 	let piePad = $derived(pieRadius * PIE_PAD_RATIO + PIE_MARKER_PX + 2);
+	/**
+	 * Demi-disque (outil 88) : rien sous le diamètre ; en bas, la place d'un repère
+	 * extérieur posé sur le diamètre (centre à y = 0, jamais dessous)
+	 */
+	let pieViewHeight = $derived(
+		pie?.half ? piePad + pieRadius + PIE_MARKER_PX + 2 : plotWidth + 2 * piePad
+	);
 
 	/** Point du repère de la scène (rayon 1, y vers le haut) → écran */
 	function pieX(p: ScenePoint): number {
@@ -1032,7 +1039,7 @@
 					role="img"
 					aria-labelledby={titleId}
 					aria-describedby={descId}
-					viewBox="0 0 {plotWidth + 2 * piePad} {plotWidth + 2 * piePad}"
+					viewBox="0 0 {plotWidth + 2 * piePad} {pieViewHeight}"
 					style:max-width="{plotWidth + 2 * piePad}px"
 					class="stat-svg stat-disque"
 				>

@@ -10,7 +10,9 @@
  * - barres : x en « catégories » (la i-ème occupe [i ; i + 1]), y dans
  *   l'unité des données, de 0 à `yMax` ;
  * - circulaire : repère mathématique (y vers le HAUT), centre (0 ; 0),
- *   rayon 1 ; angles en degrés depuis midi, dans le sens horaire (Q18).
+ *   rayon 1 ; angles en degrés depuis midi, dans le sens horaire (Q18). Demi-disque
+ *   (`forme: demi-disque`, outil 88) : de 270° (gauche) à 450° (droite) par midi,
+ *   diamètre en bas, rien sous y = 0.
  *
  * Les fréquences viennent de `src/lib/statistics/` (une seule source de calcul).
  *
@@ -264,6 +266,8 @@ export interface SceneLegendItem {
 
 export interface PieScene extends SceneCommon {
 	kind: 'circulaire';
+	/** `forme: demi-disque` : diagramme semi-circulaire (outil 88) */
+	half: boolean;
 	sectors: SceneSector[];
 	legend: SceneLegendItem[];
 }
@@ -653,6 +657,9 @@ export const PIE_MARKER_RADIUS = 0.13;
 /** Pas d'échantillonnage des arcs, en degrés */
 const ARC_STEP_DEGREES = 3;
 
+/** Demi-disque : départ du premier secteur, à gauche (degrés depuis midi) */
+const HALF_START = 270;
+
 // Titres des genres de blocs : `STAT_TEXT[locale].kind` (stat-chart-text.ts)
 
 /** Nom de la ligne et de la colonne des totaux */
@@ -953,17 +960,24 @@ function scaled(point: ScenePoint, radius: number): ScenePoint {
  * Couleurs des secteurs dessinés, dans l'ordre de la palette, sans que deux
  * voisins se ressemblent — le dernier touche le premier, à midi (Q23).
  */
-function sectorColors(count: number): number[] {
+function sectorColors(count: number, closed: boolean): number[] {
 	const colors: number[] = [];
 	for (let k = 0; k < count; k++) {
 		const forbidden = new Set<number>();
 		if (k > 0) forbidden.add(colors[k - 1]);
-		if (k === count - 1 && k > 0) forbidden.add(colors[0]);
+		// Demi-disque : le dernier secteur ne touche pas le premier
+		if (closed && k === count - 1 && k > 0) forbidden.add(colors[0]);
 		let color = k % PIE_PALETTE_SIZE;
 		while (forbidden.has(color)) color = (color + 1) % PIE_PALETTE_SIZE;
 		colors.push(color);
 	}
 	return colors;
+}
+
+/** Écart angulaire voulu entre deux repères extérieurs : un diamètre de repère, et un peu d'air */
+function outsideMarkerStep(): number {
+	const chord = 2 * PIE_MARKER_RADIUS * 1.05;
+	return (2 * Math.asin(chord / (2 * MARKER_OUTSIDE_RADIUS)) * 180) / Math.PI;
 }
 
 /**
@@ -981,11 +995,8 @@ function sectorColors(count: number): number[] {
 function spreadOutsideMarkers(angles: readonly number[]): number[] {
 	const n = angles.length;
 	if (n < 2) return [...angles];
-	// Corde voulue entre deux centres : un diamètre de repère, et un peu d'air
-	const chord = 2 * PIE_MARKER_RADIUS * 1.05;
-	const wanted = (2 * Math.asin(chord / (2 * MARKER_OUTSIDE_RADIUS)) * 180) / Math.PI;
 	// Trop de repères pour le tour : répartis régulièrement, au mieux
-	const step = Math.min(wanted, 360 / n);
+	const step = Math.min(outsideMarkerStep(), 360 / n);
 
 	let first = 0;
 	let widest = -1;
@@ -1032,7 +1043,35 @@ function spreadOutsideMarkers(angles: readonly number[]): number[] {
 	return result;
 }
 
+/**
+ * Demi-disque : les repères extérieurs écartés (`spreadOutsideMarkers`) puis
+ * gardés au-dessus du diamètre, de 270° à 450°, sans se chevaucher : une passe
+ * vers la droite, une vers la gauche.
+ *
+ * @param angles milieux des secteurs, de 270° à 450°, croissants
+ */
+function spreadHalfOutsideMarkers(angles: readonly number[]): number[] {
+	const n = angles.length;
+	const step = Math.min(outsideMarkerStep(), 180 / Math.max(1, n - 1));
+	const spread = spreadOutsideMarkers(angles.map((a) => a % 360)).map((a) =>
+		a < 180 ? a + 360 : a
+	);
+	for (let i = 0; i < n; i++) {
+		const low = i === 0 ? HALF_START : spread[i - 1] + step;
+		spread[i] = Math.max(spread[i], low);
+	}
+	for (let i = n - 1; i >= 0; i--) {
+		const high = i === n - 1 ? HALF_START + 180 : spread[i + 1] - step;
+		spread[i] = Math.min(spread[i], high);
+	}
+	return spread;
+}
+
 function buildPieScene(spec: StatChartSpec, locale: ContentLocale): PieScene {
+	const half = spec.pieShape === 'demi-disque';
+	const turn = half ? 180 : 360;
+	const origin = half ? HALF_START : 0;
+	const kindName = half ? STAT_TEXT[locale].halfPie : STAT_TEXT[locale].kind.circulaire;
 	const width = COURBE_PIXEL_WIDTH[spec.size] * STAT_CHART_ASPECT_RATIO;
 	const outcome = categoryFrequencies(spec.data.map((d) => d.value));
 	// Le parseur garantit un total > 0 ; une défaillance ici est un bug
@@ -1044,21 +1083,21 @@ function buildPieScene(spec: StatChartSpec, locale: ContentLocale): PieScene {
 	const frequencies = outcome.value;
 
 	const drawn = spec.data.filter((d) => d.value > 0).length;
-	const colors = sectorColors(drawn);
+	const colors = sectorColors(drawn, !half);
 	const sectors: SceneSector[] = [];
 	const legend: SceneLegendItem[] = [];
 	const listed: string[] = [];
 	const outsideAngles: { index: number; angle: number }[] = [];
-	let start = 0;
+	let start = origin;
 
 	spec.data.forEach((d, i) => {
 		const marker = i + 1;
 		// Une catégorie sans secteur garde une pastille, sans voisin à éviter
 		const colorIndex = d.value > 0 ? colors[sectors.length] : i % PIE_PALETTE_SIZE;
-		const sweep = frequencies[i] * 360;
-		// Le dernier secteur non nul ferme le cercle exactement
+		const sweep = frequencies[i] * turn;
+		// Le dernier secteur non nul ferme le cercle (ou le demi-disque) exactement
 		const isLastNonZero = frequencies.slice(i + 1).every((f) => f === 0);
-		const end = isLastNonZero ? 360 : start + sweep;
+		const end = isLastNonZero ? origin + turn : start + sweep;
 
 		const value = formatValue(d.value, spec.unit, locale);
 		const percent =
@@ -1099,7 +1138,8 @@ function buildPieScene(spec: StatChartSpec, locale: ContentLocale): PieScene {
 	});
 
 	// Les repères extérieurs écartés ; le trait part toujours du milieu du secteur
-	const spread = spreadOutsideMarkers(outsideAngles.map((o) => o.angle));
+	const outside = outsideAngles.map((o) => o.angle);
+	const spread = half ? spreadHalfOutsideMarkers(outside) : spreadOutsideMarkers(outside);
 	outsideAngles.forEach(({ index }, k) => {
 		const sector = sectors[index];
 		const toward = onCircle(spread[k]);
@@ -1109,12 +1149,11 @@ function buildPieScene(spec: StatChartSpec, locale: ContentLocale): PieScene {
 
 	return {
 		kind: 'circulaire',
+		half,
 		title: spec.title,
-		accessibleTitle: STAT_TEXT[locale].kind.circulaire,
-		description:
-			spec.description ??
-			`${STAT_TEXT[locale].kind.circulaire}${STAT_TEXT[locale].colon}${listed.join(', ')}.`,
-		pixelSize: { width, height: width },
+		accessibleTitle: kindName,
+		description: spec.description ?? `${kindName}${STAT_TEXT[locale].colon}${listed.join(', ')}.`,
+		pixelSize: { width, height: half ? width / 2 : width },
 		sectors,
 		legend,
 		indicators: []

@@ -133,6 +133,13 @@ export const statChartEntry: BlockCatalogEntry = {
 					values: 'pourcentages | effectifs | angles | aucune',
 					defaultValue: 'pourcentages',
 					description: 'Ce qui est écrit dans la légende.'
+				},
+				{
+					key: 'forme',
+					values: 'disque | demi-disque',
+					defaultValue: 'disque',
+					description:
+						'demi-disque : diagramme semi-circulaire, diamètre en bas ; chaque secteur fait sa part de 180°.'
 				}
 			]
 		},
@@ -464,6 +471,18 @@ export const statChartEntry: BlockCatalogEntry = {
 				'étiquettes: angles'
 			),
 			explanation: 'Les secteurs sont calculés ; la légende donne les angles.'
+		},
+		{
+			title: 'Diagramme semi-circulaire',
+			source: fence(
+				'circulaire',
+				'forme: demi-disque',
+				'Bus = 14',
+				'Vélo = 6',
+				'Marche = 10',
+				'étiquettes: angles'
+			),
+			explanation: 'Un demi-disque : les angles se partagent 180°.'
 		},
 		{
 			title: 'Histogramme',
