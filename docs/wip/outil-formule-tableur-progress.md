@@ -28,6 +28,13 @@ A (chargement à part), B (accepter le poids), C (petit calculateur propre au bl
 cellules, plages, SOMME, MOYENNE, MEDIANE, MIN, MAX, SI, ARRONDI, calcul par mathAST déjà chargé).
 **Réponse de David : « C ».** Conséquence : un second lecteur de formules à côté de celui de l'Atelier.
 
+**Synchronisation** : test `tableur-synchro-atelier.test.ts` (« oui ajoute le test ») : les deux calculateurs
+sur une même liste de formules, la CI rougit s'ils divergent.
+
+**Puissances et moins devant** (2026-11-30) : sens des maths, comme l'Atelier (`=-A2^2` = −49, `=2^3^2` =
+512), et non celui d'Excel / LibreOffice (49 et 64). Réponse de David à ma recommandation : « je suis tes
+recos ». `=2^3^2` reste hors de la comparaison : l'Atelier ne lit pas deux `^` de suite.
+
 ## Ce qui existe
 
 - Aucun tableur dans les questions : 3-032 et 4-045 (modèle 5c092e43) = tableau Markdown + ` ```choix `
