@@ -183,7 +183,10 @@ sans message (nombres au hasard). Un modèle modifié entre l'envoi et l'ouvertu
 En contrôle **avec une tentative ouverte**, le lien demande confirmation : les réponses tapées seront
 perdues (voir « Démarrer », étape 3) et, en course, le temps continue de courir (`remainingSeconds`).
 Pas de confirmation en Contrôle blanc libre ni dans l'aperçu du prof. « En classe », les flash-cards et la Saisie (jamais
-en contrôle) quittent vers le panier. Les boutons de l'écran de fin gardent `onBack`.
+en contrôle) quittent vers le panier. Les boutons de l'écran de fin gardent `onBack`. Une série lancée par le
+**travail libre** (`?depuis=travail-libre`, chantier `travail-libre`) : Saisie, Flash-cards et Contrôle blanc
+quittent vers `/automaths`, et le bouton de fin dit « Choisir un autre thème » au lieu de « Retour à ma série »
+(`practiceReturn`, prop `practice` des formes, `backLabel` de `TestResults`).
 
 **Traces d'une série libre** (ADR 0038, chantier `formes-de-serie`, PR 4) : chaque question laisse
 sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesTrace` et
