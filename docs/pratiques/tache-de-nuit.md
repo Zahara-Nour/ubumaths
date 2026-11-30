@@ -102,7 +102,7 @@ combien, rien du contenu (ntfy est un service extérieur).
 | des lignes barrées mais pas poussées                           | oui, puis un rappel tous les 7 jours |
 | une étape n'a pas pu tourner                                   | oui, puis un rappel tous les 7 jours |
 | première nuit                                                  | oui s'il y a un rouge                |
-| la nuit d'avant est morte en route, sans bilan                 | oui, même sans rouge nouveau         |
+| la nuit d'avant est morte en route, sans bilan                 | oui, dès le départ de la suivante    |
 
 « La veille » d'une étape = la dernière nuit où elle a tourné : une nuit en panne ne fait pas
 oublier ce qui était rouge avant elle.
@@ -141,12 +141,16 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
 - **nuit tuée en route** (2026-11-29 : WindowServer a planté à 2 h 31, la session graphique s'est
   fermée et launchd a arrêté la nuit, `exit code 143` dans `launchd.log`) : pas de bilan, pas de
   notification ce soir-là. Le verrou reste (`<pid> <date>`, `essai` en plus pour un essai) :
-  `pnpm nuit` écrit en tête « ⚠️ La nuit du … est morte en route, sans bilan », et la nuit suivante
-  le met dans son bilan (`died`) et le notifie (`nuit du 29/11 morte en route, sans bilan`, ou
-  suivi du nombre de rouges), repris la nuit d'après si la notification n'est pas partie
-  (`diedPending`). Un essai tué en route ne compte pas ; un essai lancé après une nuit morte laisse
-  son verrou en place (la nuit suivante la dit toujours). Limite : deux nuits mortes de suite, seule
-  la seconde est dite par le bilan (la première l'a été par `pnpm nuit` le matin d'entre les deux). Cause : `launchd.log`, puis les rapports
+  `pnpm nuit` écrit en tête « ⚠️ La nuit du … est morte en route, sans bilan ». La nuit suivante
+  le notifie **dès son départ** (`nuit du 29 nov. morte en route, sans bilan` ; défaut 11, 2026-11-30 :
+  si elle ne le disait qu'à sa fin, deux nuits mortes de suite ne laissaient aucun message), puis le
+  met dans son bilan (`died`) ; sa notification de fin ne le redit pas. Si celle du départ n'est pas
+  partie, la fin la reprend (`nuit du … morte en route ; bilan …`), puis la nuit d'après
+  (`diedPending`). Jamais `29/11` : `pnpm prevenir` refuse une barre oblique (ni chemin ni adresse),
+  la notification n'est jamais partie jusqu'au 2026-11-30. Un essai tué en route ne compte pas ; un
+  essai lancé après une nuit morte laisse son verrou en place (la nuit suivante la dit toujours).
+  Limite : deux nuits mortes de suite, seule la seconde est dite par le bilan (la première l'a été
+  par la notification de départ de la seconde, et par `pnpm nuit` le matin d'entre les deux). Cause : `launchd.log`, puis les rapports
   de plantage de macOS (`/Library/Logs/DiagnosticReports/`). ⚠️ Tant que la session graphique
   n'est pas rouverte (connexion à l'écran ou à distance), **aucune** tâche launchd ne tourne :
   ni la nuit, ni la surveillance de la machine ;

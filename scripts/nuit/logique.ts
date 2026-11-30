@@ -389,13 +389,30 @@ export function mergeReplay(
 	return merged;
 }
 
+/** Mois abrégés d'une notification (sans barre oblique ni point suivi d'une lettre) */
+const MONTHS = [
+	'janv.',
+	'févr.',
+	'mars',
+	'avr.',
+	'mai',
+	'juin',
+	'juil.',
+	'août',
+	'sept.',
+	'oct.',
+	'nov.',
+	'déc.'
+];
+
 /** La phrase de la notification : un nombre, rien du contenu (ntfy est un service extérieur). */
 export function notificationPhrase(reds: string[], died: string | null = null): string {
 	const n = reds.length;
 	const bilan = `bilan de la nuit à lire (${n} ${n > 1 ? 'rouges nouveaux' : 'rouge nouveau'})`;
 	if (died === null) return bilan;
+	// « 28 nov. », jamais « 28/11 » : `pnpm prevenir` refuse une barre oblique (un chemin)
 	const [, month, day] = died.split('-');
-	const dead = `nuit du ${day}/${month} morte en route`;
+	const dead = `nuit du ${Number(day)} ${MONTHS[Number(month) - 1] ?? month} morte en route`;
 	return n === 0 ? `${dead}, sans bilan` : `${dead} ; ${bilan}`;
 }
 
