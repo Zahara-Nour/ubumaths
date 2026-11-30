@@ -915,6 +915,18 @@ et noms glissent, rien n'est noté ni gardé, bouton « Remettre la figure » (l
 `rendu:` seul : toile figée (`role="img"`). **PDF** : figure statique, clés ignorées
 (`figure-markdown-to-typst.test.ts`). Gardes : `components/markdown/nodes/__tests__/FigureBlockToile.svelte.test.ts`.
 
+**Pièce déplacée** (`deplacer(…)`, outil n° 70, corrigé d'un découpage-recollement ; vérifié contre le code le 2026-11-30) —
+`src/lib/ubumark/__tests__/figure/figure-deplacer.test.ts` : dans le script,
+`deplacer(D1, D2, D3, vers=(H1, H2, H3), couleur=…, remplissage=…)`, seul sur sa ligne (hors
+affectation ou boucle, sinon `REFUSED_CALLS`) ; le 1er sommet va sur le 1er, etc.
+`figure-moves.ts` réécrit l'appel **avant** l'exécution en deux polygones ordinaires : la place de
+départ en tirets, sans remplissage, et la pièce à sa place d'**arrivée** avec le style de l'auteur.
+Le dessin fixe est donc l'image finale (PDF, toile de `deplacable:`, « réduire les animations »).
+La scène porte `moves` (`resolveMoves` : translation puis rotation qui superposent les deux pièces),
+`figureToSvg` les rend en `svg.moves` (`moveToSvg`) ; `FigureBlockView` joue le déplacement une fois
+quand la figure entre à l'écran (`playWhenVisible`, relancé seulement si la figure gagne ou perd ses pièces, pas à chaque largeur), en `transform` du polygone (`moveTransform`), puis montre un bouton « Rejouer » (« Jouer » tant qu'elle n'a pas joué : figure trop haute pour être vue aux trois cinquièmes) ; lecture interrompue → pièce à l'arrivée. « Réduire les animations » suivi en direct (`prefersReducedMotion`). La pièce est retrouvée par un nom réservé (`__deplacer_piece_<n>`), jamais écrit. Pièce plate, pièces non superposables (chaque distance à 0,5 % près, au moins 0,003), ou qu'il faudrait retourner (sens du plus grand triangle de sommets) : erreur d'auteur, figure non dessinée (retournement refusé par David le 2026-11-30). Exemple dans la fiche
+du catalogue (`block-catalog/figure.ts`, « Une pièce découpée qui va à sa place »).
+
 **Figure à compléter** (case « figure » d'une question : la figure de départ que l'élève complète) —
 `src/lib/ubumark/__tests__/construction/construction-parser.test.ts` :
 

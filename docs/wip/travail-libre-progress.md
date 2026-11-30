@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR 2 en cours (branche `feat/travail-libre-page`)._
+_Mis à jour le 2026-11-30, après #3484._
 
-- **État** : PR 1 mergée (#3471). PR 2 écrite : page de travail libre à `/automaths` (roue → nuage → feuille de lancement, tirage de 10 questions), retour « Choisir un autre thème » des séries (`?depuis=travail-libre`), menu du prof → catalogue, visite du Royaume et plan du site repointés sur `/automaths`. Rien en prod tant que David ne déploie pas.
-- **Prochaine action** : merger la PR 2, puis PR 3 (« Vu en classe » : migration de lecture élève de `journal_entry_points`, tests d'intégration, revue sécurité).
+- **État** : PR 1 (#3471) et PR 2 (#3484) mergées : `/automaths` est la page de travail libre (roue → nuage → feuille de lancement, 10 questions), séries lancées de là ramenées à `/automaths`, menu du prof → catalogue. Rien en prod tant que David ne déploie pas.
+- **Prochaine action** : PR 3, « Vu en classe » : migration (lecture élève de `journal_entry_points` sur les séances publiées et passées de ses classes actives, question d'accès déjà tranchée : décision 4), tests d'intégration, revue sécurité ; nouveau worktree `../ubumaths-wt-travail-libre-vu`.
 - **En attente de David** : rien.
-- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Une capture WebKit d'une carte retournée est en miroir (artefact de Playwright, pas un bug).
-- **Worktree / branche** : `../ubumaths-wt-travail-libre-page` · `feat/travail-libre-page`.
-- **Tests** : tests navigateur du catalogue à lancer fichier par fichier (ensemble, Playwright plante : « route.fulfill … collected ») ; une redirection en dur s'écrit `'/chemin' + url.search` (garde `redirections-vers-pages-existantes`).
+- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Couleurs CSS construites en TypeScript (`` `var(--color-${x})` ``) refusées par la garde `block-css-vars` : écrire les noms en entier. Capture WebKit d'une carte retournée = miroir (artefact).
+- **Worktree / branche** : aucun (celui de la PR 2 retiré).
+- **Tests** : tests navigateur du catalogue fichier par fichier ; une redirection en dur s'écrit `'/chemin' + url.search`.
 
 ## Demande de David (2026-11-30)
 
@@ -98,3 +98,4 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
 - Mesures prod (2026-11-30) pour le dessin : 13 branches au plus (2de), 8 notions au plus par branche, noms de notion jusqu'à 34 caractères → étiquettes le long du rayon au-delà de 8 branches.
 - Tests rouges avant le code : redirection, `practiceReturn`, `navItemsForRole`. Écrits avec le code : tirage, placement, `LaunchSheet`, retour de la Saisie.
 - Vu à l'écran (WebKit iPhone, serveur du worktree) : visiteur (choix du niveau, gardé au rechargement), roue de 6e et de 2de, nuage, feuille (série normale et courte), série lancée puis « Quitter » → `/automaths`, ancien lien → catalogue, élève (roue de son niveau, années d'avant), prof (lien catalogue), mode sombre. 0 erreur de console.
+- Mergée le 2026-11-30 (#3484) ; CI rouge une fois (garde `block-css-vars` sur `var(--color-fig-${name})`), corrigée.

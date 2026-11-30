@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261130200604_questions_1spe_programmes_3_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4803228a-1a06-4eb1-889a-9205e3017698",
+			"title": "Écrire la liste des pentes des sécantes en Python",
+			"fichier": "01-secantes.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-279"]
+		},
+		{
+			"id": "49060516-1954-4b9f-b799-6c0a8dd0bebf",
+			"title": "Programmer la méthode de Newton en Python",
+			"fichier": "02-newton.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-288"]
+		},
+		{
+			"id": "3907ac69-1528-4be0-8c81-328271db631b",
+			"title": "Programmer la méthode d'Euler pour l'exponentielle en Python",
+			"fichier": "03-euler-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": null,
+			"points": ["1SPE-298"]
+		},
+		{
+			"id": "39028797-99c5-44b9-bda7-6a2bca3f2857",
+			"title": "Approcher e avec la suite (1 + 1/n)^n en Python",
+			"fichier": "04-approcher-e.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": null,
+			"points": ["1SPE-299"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
