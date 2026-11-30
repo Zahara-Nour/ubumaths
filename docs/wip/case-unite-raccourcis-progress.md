@@ -10,7 +10,7 @@ status: en cours
 
 _Mis à jour le 2026-12-01, avant la PR._
 
-- **État** : correctif codé, vu au vrai clavier (ordi, iPhone) · **Prochaine action** : `pnpm check:incremental` (verrou pris par une autre session au dernier essai), relire la revue Sonnet (relancer `code-reviewer` si elle est perdue), regarder « minutes » en minuscules (`\min utes`, laissé tel quel), puis push, PR, `pnpm pr:merger` ·
+- **État** : correctif codé, vu au vrai clavier (ordi, iPhone) · **Prochaine action** : typecheck fait (0 erreur), relire la revue Sonnet (relancer `code-reviewer` si elle est perdue), regarder « minutes » en minuscules (`\min utes`, laissé tel quel), puis push, PR, `pnpm pr:merger` ·
   **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-case-unite-raccourcis`, `fix/case-unite-raccourcis`
 
