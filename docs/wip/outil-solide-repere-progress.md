@@ -8,16 +8,13 @@ status: phase 0 des outils 73 et 74 validée par David le 2026-11-30 (« je te s
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, outil 73 commité sur la branche (f32ce88c13), PR pas encore ouverte._
+_Mis à jour le 2026-11-30, outil 73 : PR ouverte après la revue._
 
-- **État** : outil 73 codé, tests verts (21 neufs, 930 espace), `check:incremental`, `types:cliquet`,
-  `lint:fast`, garde de doc verts ; rendu vu à l'écran (§ 3). Rien de poussé depuis la phase 0.
-- **Prochaine action** : revue `code-reviewer` (opus) du commit f32ce88c13 — lancée avant le `/clear`, son
-  rapport est perdu avec lui : la relancer, corriger, puis push + PR + `pnpm pr:merger`. Ensuite l'outil 74.
-- **En attente de David** : rien (phase 0 des 73 et 74 validée).
-- **Pièges en cours** : serveur de dev du worktree sur le port 5176 (l'arrêter s'il tourne encore) ; script
-  de capture `.captures-repere.tmp.ts` non suivi à la racine du worktree (à moi, à ne pas commiter : le
-  déplacer dans le scratchpad ou le supprimer avant la PR).
+- **État** : outil 73 fait, revu (`code-reviewer` opus), PR ouverte, `pnpm pr:merger` lancé.
+- **Prochaine action** : après le merge de l'outil 73, ligne 73 dans « Livré » d'`outils-manquants.md`, puis
+  l'outil 74 (phase 0 validée, § 2) : tests rouges, puis lever les refus de `tracer:`.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-outil-solide-repere`, `feat/outil-solide-repere`.
 
 Sources : `outils-manquants.md` lignes 73 et 74 ; journal archivé
@@ -143,6 +140,11 @@ tourner: oui
 - **Vu à l'écran par la session** (Chromium, page d'aide du bloc, compte prof local) : l'exemple à la vue de
   départ et tourné au clavier (axes, graduations, plan, droite, noms suivent). **Pas vu** : la fiche PDF
   imprimée (le Typst est testé, pas compilé), le thème sombre, le doigt sur un vrai téléphone.
+- **Revue** (`code-reviewer`, opus) : témoin indépendant sur 540 droites et 392 plans tirés au hasard (bouts
+  au bord à 1e-6, polygones identiques), cadre fixe sous 24 × 13 angles, 73 scènes de polyèdres identiques
+  octet pour octet avant et après. **Corrigé** (test rouge avant) : `segments: [OI]` disait « est une arête :
+  marquer: arete OI » (accepté maintenant, comme [OA]) ; `centre` sur un repère renvoie aux coordonnées.
+  **Laissés** : `repere 04 4 4` lu comme 4 ; `repere 4 4 4 cm` dit « trois axes » sans nommer le mot de trop.
 - **À montrer à David** : en cavalière la fuyante est réduite de moitié, la graduation I est donc tout près de
   O et les noms O, I, A s'y serrent ; la figure à tourner est petite dans son cadre (le cadre contient la
   boîte sous tous les angles).

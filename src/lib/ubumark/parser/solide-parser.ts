@@ -1163,6 +1163,9 @@ function readPoints(
 				known.push(name);
 				continue;
 			}
+			if (onRepere) {
+				return `centre : sur un repère sans solide, donner le point par ses coordonnées (${coordsUsage})`;
+			}
 			const face = topology.faces.find((f) => sameSet(f, refs));
 			if (face === undefined) return `${written} n’est pas une face ${topology.ofThe}`;
 			points.push({
@@ -1286,7 +1289,11 @@ function readSegments(
 			return `« ${item.trim()} » : un segment se désigne par deux points (ex. [AG])`;
 		const [a, b] = refs;
 		if (samePosition(at[a], at[b])) return `${written} : un segment va d’un point à un autre`;
-		if (topology.edges.some(([i, j]) => (i === a && j === b) || (i === b && j === a))) {
+		// Repère sans solide : ses « arêtes » sont les axes, [OI] se donne comme [OA]
+		if (
+			!isRepere(shape.form) &&
+			topology.edges.some(([i, j]) => (i === a && j === b) || (i === b && j === a))
+		) {
 			return `${written} est une arête : marquer: arete ${known[a]}${known[b]}`;
 		}
 		const same = segments.find(

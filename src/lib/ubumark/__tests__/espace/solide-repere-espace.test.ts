@@ -131,6 +131,13 @@ describe('```solide — forme: repere (lecture)', () => {
 		expect(close3(p, combine(o, [i, j, k], [t, t, t]))).toBe(true);
 	});
 
+	it('un segment sur un axe se donne comme un autre ; centre : par les coordonnées (revue)', () => {
+		expect(spec(REPERE, 'segments: [OI], [OK]').segments).toHaveLength(2);
+		const found = errors(REPERE, 'points: G centre OIJ');
+		expect(found).toHaveLength(1);
+		expect(found[0]).toContain('coordonnées');
+	});
+
 	it('erreurs : graduations (comportement 11)', () => {
 		for (const bad of [
 			'forme: repere 4 4',
