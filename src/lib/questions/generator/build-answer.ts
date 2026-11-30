@@ -78,6 +78,8 @@ import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts
 import { expectedLabyrintheAnswer } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { expectedYohakuAnswer } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { parseEchiquierContent } from '#lib/ubumark/parser/echiquier-parser.ts';
+import { expectedEchiquierAnswer } from '#lib/ubumark/utils/echiquier-answer.ts';
 import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
 import { expectedMotifAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { parsePythonAEcrireContent } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
@@ -218,6 +220,17 @@ export function buildAnswerOf(
 			return { errors: node.errors.map((e) => e.message) };
 		}
 		return { answer: expectedYohakuAnswer(node.spec) };
+	}
+	if (kind === 'echiquier') {
+		// Échiquier à construire : le tableau de l'auteur (en-têtes et données)
+		const node = parseEchiquierContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		if (node.spec.masque)
+			return { errors: ['échiquier masqué : écris lignes:, colonnes:, cases:'] };
+		return { answer: expectedEchiquierAnswer(node.spec) };
 	}
 	if (kind === 'python') {
 		// Programme Python : la fonction, la solution de l'auteur, les essais, les exigences et
