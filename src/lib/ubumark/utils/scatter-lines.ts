@@ -65,9 +65,11 @@ const SCATTER_THOUSANDS: Record<StatWriting, string> = {
 /** Facteur de a dans la relation retrouvée, quand t change x : y = a·ln(x) + b */
 const X_TERM: Record<VariableChange['fn'], string> = {
 	ln: 'ln(x)',
+	log: 'log(x)',
 	square: 'x²',
 	sqrt: '√x',
-	inverse: '/x'
+	inverse: '/x',
+	invsqrt: '/√x'
 };
 
 // ============================================================================
@@ -143,12 +145,12 @@ export function related(rounded: { text: string; exact: boolean }): string {
 // ============================================================================
 
 /**
- * `3,686x + 7,933`, `−x + 3`, `2x`, `5`, `0,5 ln(x) − 1`, `2/x + 1` : coefficients
+ * `3,686x + 7,933`, `−x + 3`, `2x`, `5`, `0,5 ln(x) − 1`, `2 log(x)`, `2/x + 1`, `4/√x` : coefficients
  * déjà arrondis et écrits, `term` le facteur de a
  */
 export function affineExpression(a: string, b: string, term: string): string {
 	const isZero = (text: string) => /^−?[0,.]+$/.test(text);
-	const joiner = term.startsWith('ln') ? ' ' : '';
+	const joiner = /^(ln|log)\(/.test(term) ? ' ' : '';
 	const slope = isZero(a)
 		? ''
 		: term.startsWith('/')
@@ -175,9 +177,11 @@ export function changeText(change: VariableChange): string {
 	const v = change.on;
 	const written: Record<VariableChange['fn'], string> = {
 		ln: `ln(${v})`,
+		log: `log(${v})`,
 		square: `${v}²`,
 		sqrt: `√${v}`,
-		inverse: `1/${v}`
+		inverse: `1/${v}`,
+		invsqrt: `1/√${v}`
 	};
 	return `${change.variable} = ${written[change.fn]}`;
 }
@@ -211,10 +215,20 @@ export function changedEquations(
 			exponent === '0'
 				? `y = e^(${b}) ${factor}`
 				: `y = e^(${b}) × e^(${exponent}) ${factor} × e^(${exponent})`;
+	} else if (change.fn === 'log') {
+		// Même forme que ln, base 10 (Q1 de l'outil 42 : la forme du BO seule)
+		const exponent = affineExpression(a, '0', 'x');
+		const factor = related(round(10 ** fit.intercept));
+		relationText =
+			exponent === '0'
+				? `y = 10^(${b}) ${factor}`
+				: `y = 10^(${b}) × 10^(${exponent}) ${factor} × 10^(${exponent})`;
 	} else if (change.fn === 'square') {
 		relationText = `y = ${sign < 0 ? '−' : ''}√(${linear})`;
 	} else if (change.fn === 'sqrt') {
 		relationText = `y = (${linear})²`;
+	} else if (change.fn === 'invsqrt') {
+		relationText = `y = 1/(${linear})²`;
 	} else {
 		relationText = `y = 1/(${linear})`;
 	}

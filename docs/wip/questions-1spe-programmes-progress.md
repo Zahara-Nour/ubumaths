@@ -9,21 +9,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3493._
+_Mis à jour le 2026-12-01, après #3498._
 
-- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4, probabilités (359, 431, 344, 427), mergé (#3493, § 3 nonies) ;
-  pas encore en base de prod.
-- **Prochaine action** : après les brouillons créés par David, relever leurs `id` en prod, générer la migration de
-  rangement (worktree neuf, comme § 3 octies), puis relecture et publication. Aucun outil neuf : pas de
-  `deploy:prod` à attendre.
-- **En attente de David** : `create-questions --dir <absolu>/scripts/questions/1spe-programmes-4 --publier`
-  (écriture en prod, avec `!`).
-- **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Décimaux : `tolérance: 1e-9` ;
-  variable `i` ou `e` = nombre du moteur ; `\ldots`, pas `\dots` ; `eval:` rend un décimal en fraction ;
-  `$X - \text{mise}$` s'affiche collé : un mot hors formule. Essai Playwright hors du dépôt : `baseURL`
-  `localhost`. Migration de rangement : `Doc-inchangée:` dans le commit, sinon le pre-push refuse.
-- **Worktree / branche** : aucun (celui du lot 4 retiré par `pr:merger`).
+- **État** : lots 1, 2 et 3 publiés (15 modèles). Lot 4 : brouillons en prod (§ 3 decies), migration de rangement
+  mergée (#3498), seule migration en attente en prod (`migration list --linked` relu le 2026-12-01).
+- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (4 brouillons sur leur nœud, un seul point
+  chacun, `updated_at` inchangé) ; relecture dans `/dev/modeles` ; garde des niveaux ; publication par David
+  (`publier-lot.ts --publier`). Puis clore le chantier (versement, § 4 : chantiers suivants).
+- **En attente de David** : `pnpm db:migrate` (depuis le dépôt principal).
+- **Pièges en cours** : écritures en prod → David avec `!` (`publier-lot.ts` : le mode auto refuse même la
+  simulation). `db:migrate` pousse toutes les migrations en attente : relire `migration list --linked` avant.
+- **Worktree / branche** : aucun (celui du rangement retiré par `pr:merger`).
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -241,6 +237,15 @@ Vérifications :
   scratchpad, rien dans le dépôt) : 12 solutions et 24 variantes justes → « Juste », 48 erreurs typiques →
   « Faux » : 84/84 (6,7 min). Captures regardées : « $X - \text{mise}$ » collé → « $X$ moins la mise »
   (7/7 rejoués après la retouche).
+
+## 3 decies. Lot 4 en prod : brouillons et rangement (2026-11-30)
+
+Lot 4 mergé (#3493). Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de
+rangement) : f526526e (359), 5f74d207 (431), a58eb1f2 (344), 4b209669 (427) ; relevés en prod (draft, sans nœud
+ni point). Migration générée `20261130224450_questions_1spe_programmes_4_rangement_tags` + fixture ;
+`migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (même SQL que le lot 3 aux données
+près, aucune règle d'accès, statut inchangé, gardes tout-ou-rien, `updated_at` préservé, rollback juste ; prod lue :
+4 `draft` sans nœud ni tag, points sur leur nœud). Accès : personne de plus (brouillons).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 

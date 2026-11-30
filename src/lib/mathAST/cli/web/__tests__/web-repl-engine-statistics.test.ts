@@ -256,12 +256,12 @@ describe('`.ajustement` complété : mêmes calculs et mêmes textes que le bloc
 		expect(output).toContain('  Coefficient de corrélation : r ≈ 0.980');
 	});
 
-	it('forme inconnue : la liste des huit formes', () => {
+	it('forme inconnue : la liste des douze formes', () => {
 		const result = new WebReplEngine().execute(`${SERIES} ; z = exp(y)`);
 
 		expect(result.success).toBe(false);
-		expect(result.output).toContain('z = ln(y), z = y², z = √y, z = 1/y');
-		expect(result.output).toContain('t = ln(x), t = x², t = √x, t = 1/x');
+		expect(result.output).toContain('z = ln(y), z = log(y), z = y², z = √y, z = 1/y, z = 1/√y');
+		expect(result.output).toContain('t = ln(x), t = log(x), t = x², t = √x, t = 1/x, t = 1/√x');
 	});
 
 	it('hors du domaine : le point fautif', () => {
