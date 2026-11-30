@@ -10,7 +10,7 @@ status: phase 0 validée le 2026-11-30 ; PR 1 (gestes du lycée) en cours
 
 _Mis à jour le 2026-11-30, avant la première PR._
 
-- **État** : PR 1 codée, testée, PDF vu (intervalle, cercle, solide) · **Prochaine action** : revue, PR 1, puis PR 2 (```ranger) · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
+- **État** : PR 1 revue (Sonnet, rien de bloquant), PR ouverte · **Prochaine action** : merge de la PR 1, puis PR 2 (```ranger) · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
 
 ## Ce qui reste de la ligne 24 (vérifié le 2026-11-30)
 
@@ -89,3 +89,6 @@ au corrigé, comme ```courbe (V109), appris par les deux blocs (parseur, écran,
   modèles : énoncé vide, corrigé juste (intervalle vert à crochets, M vert à π/6, flèche verte A→I).
 - Remarque pour David : le modèle de Tle « tracer une combinaison linéaire » écrit « Touche
   l'extrémité de la flèche » (phrase d'écran), imprimée telle quelle dans la série.
+- Revue (`code-reviewer`, Sonnet) : rien de bloquant ; double JSDoc retiré ; test de la flèche
+  juste du PDF passé du noir au vert (`solide-gestes.test.ts`). Laissé : un `solution: oui` écrit
+  à la main dans un modèle évalué montre la réponse, comme ```courbe (choix de l'auteur).

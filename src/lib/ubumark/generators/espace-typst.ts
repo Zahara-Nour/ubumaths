@@ -195,8 +195,10 @@ const SOLUTION_STROKE = authorColorTypst(resolveAuthorColor('vert', 'vert'));
 const PLAN_STROKES = ['rgb(1, 134, 57)', 'rgb(147, 51, 234)'];
 const PLAN_FILLS = ['rgb(179, 219, 196)', 'rgb(223, 194, 249)'];
 
-/** Un solide en perspective cavalière */
-/** Un ```solide en Typst ; `solutionArrow` : rang de la flèche juste (corrigé), peinte en vert */
+/**
+ * Un ```solide en perspective cavalière ; `solutionArrow` : rang de la flèche juste
+ * (corrigé), peinte en vert
+ */
 function solideTypst(spec: SolideSpec, solutionArrow?: number): string {
 	const scene = buildSolideScene(spec);
 	const at = (p: { x: number; y: number }) =>
