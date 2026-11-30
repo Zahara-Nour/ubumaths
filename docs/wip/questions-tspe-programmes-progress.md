@@ -9,15 +9,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01 : lot 1 écrit et vérifié, PR ouverte._
+_Mis à jour le 2026-12-01, après #3509 (lot 1 mergé)._
 
-- **État** : tri D1 validé (22 modèles, 4 lots). Lot 1 (dénombrement : 323, 324, 325) écrit, vérifié, en PR (§ 4).
-- **Prochaine action** : merge de la PR du lot 1, puis David crée les brouillons en prod (`create-questions --publier`,
-  `--dir` absolu du worktree de rangement), puis migration de rangement générée.
-- **En attente de David** : création des brouillons du lot 1 après le merge.
+- **État** : tri D1 validé (22 modèles, 4 lots). Lot 1 (dénombrement : 323, 324, 325) mergé (#3509), pas encore en base.
+- **Prochaine action** : David crée les 3 brouillons (`create-questions --publier`, `--dir` absolu du worktree de
+  rangement) ; puis commit des ids, migration de rangement générée, `security-auditor`, PR.
+- **En attente de David** : la création des brouillons du lot 1.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule (consignes « boucle `for` ») ; la case
   n'interdit ni `math.comb` ni `itertools` (Q3).
-- **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-1`.
+- **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-1-rangement`.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -109,3 +109,4 @@ Vérifications :
   Trouvé : une liste en compréhension seule est refusée par `exiger: boucle` (« Ta fonction doit utiliser une boucle »),
   conforme aux consignes qui demandent des boucles `for` ; les 4 variantes justes en compréhension remplacées par des
   boucles. Une erreur 500 passagère du serveur de dev (aperçu non chargé) : cas rejoué, vert.
+- Mergé (#3509, revue : aucune, contenu).
