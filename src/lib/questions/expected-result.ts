@@ -45,7 +45,7 @@ import { findCourbesToPlace } from '#lib/ubumark/parser/courbe-parser.ts';
 import { findTrigCirclesToPlace } from '#lib/ubumark/parser/trig-circle-parser.ts';
 import { findTortuesToProgram } from '#lib/ubumark/parser/tortue-parser.ts';
 import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
-import { findRobotsToProduce } from '#lib/ubumark/parser/robot-parser.ts';
+import { findRobotsToProduce, parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
@@ -249,6 +249,8 @@ export const EMPTY_PLACE_TEXT = "Tu n'as rien placé.";
 export const EMPTY_PROGRAM_TEXT = "Tu n'as écrit aucun programme.";
 /** Robot à produire laissé vide (aucune instruction) */
 export const EMPTY_CODE_TEXT = "Tu n'as écrit aucun code.";
+/** Robot à exécuter laissé vide (outil n° 104) */
+export const EMPTY_TOUCH_TEXT = "Tu n'as touché aucune case.";
 /** Labyrinthe à parcourir laissé vide (aucune case touchée) */
 export const EMPTY_PATH_TEXT = "Tu n'as tracé aucun chemin.";
 /** Grille yohaku laissée vide (aucune case remplie) */
@@ -259,7 +261,9 @@ export const EMPTY_MOTIF_TEXT = EMPTY_BUILD_TEXT;
 function emptyBuildText(kind: BuildKind, source: string): string {
 	if (kind === 'partage') return NOTHING_COLORED;
 	if (kind === 'tortue' || kind === 'calcul' || kind === 'python') return EMPTY_PROGRAM_TEXT;
-	if (kind === 'robot') return EMPTY_CODE_TEXT;
+	if (kind === 'robot') {
+		return parseRobotContent(source).spec?.executer ? EMPTY_TOUCH_TEXT : EMPTY_CODE_TEXT;
+	}
 	if (kind === 'labyrinthe') return EMPTY_PATH_TEXT;
 	if (kind === 'yohaku') return EMPTY_GRID_TEXT;
 	if (kind === 'motif') return EMPTY_MOTIF_TEXT;
