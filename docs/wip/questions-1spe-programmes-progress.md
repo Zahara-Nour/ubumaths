@@ -9,13 +9,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3446._
+_Mis à jour le 2026-11-30, lot 2 : brouillons en prod, PR de rangement ouverte._
 
-- **État** : lot 1 (listes) en prod. Lot 2 (suites, 5 modèles, § 3 quater) mergé (#3446), pas encore en base.
-- **Prochaine action** : nouveau worktree de rangement `ubumaths-wt-questions-1spe-programmes-suites-rangement`
-  (branche depuis `origin/main`) ; David y lance `create-questions --dir <ce worktree>/scripts/questions/1spe-programmes-2
---publier` (brouillons en prod, ids écrits dans les fichiers) ; puis migration de rangement (gabarit § 3 ter),
-  relecture, publication. Ensuite lot 3 (analyse).
+- **État** : lot 1 (listes) en prod. Lot 2 (suites) : 5 brouillons en prod (ids dans les fichiers, § 3 quinquies),
+  migration de rangement générée, PR ouverte.
+- **Prochaine action** : merge de la PR de rangement, puis `db:migrate` (David) et vérification en prod ; relecture
+  dans `/dev/modeles`, publication (`publier-lot.ts`, David). Ensuite lot 3 (analyse).
 - **En attente de David** : effacer ou non les 2 fichiers d'essai non suivis du worktree
   `ubumaths-wt-questions-1spe-programmes-suites` (`e2e/verifs/lot-1spe-programmes.spec.ts`, `lot-1spe-cas.json`) ;
   le worktree et sa branche mergée restent là jusqu'à sa réponse.
@@ -23,7 +22,8 @@ _Mis à jour le 2026-11-30, après #3446._
   Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. La case compare
   SANS tolérance ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre du moteur ;
   `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-suites` (branche mergée, à retirer après les fichiers d'essai).
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-suites-rangement`
+  (`feat/questions-1spe-programmes-suites-rangement`) ; `…-suites` (mergée) en attente des fichiers d'essai.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -147,6 +147,14 @@ Vérifications :
   `\dfrac{9}{10}` → chiffre tiré (`d` dans 7|8|9, `0{,}{{d}}`, code `0.{{d}} * u`).
 - **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome ; essai temporaire `e2e/verifs/lot-1spe-programmes.spec.ts`
   - `lot-1spe-cas.json`, non commités) : les 15 solutions → « Juste », les 65 faux (départs et erreurs typiques) → « Faux » : 80/80 (3,8 min).
+
+## 3 quinquies. Lot 2 en prod : brouillons et rangement (2026-11-30)
+
+Lot 2 mergé (#3446). Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de
+rangement) : 47213fe6 (236), 44196bc2 (237), 1534a5f4 (238, Dénombrement › factorielle), cb9886cf (239),
+e3835833 (380). Migration générée `20261130070719_questions_1spe_programmes_2_rangement_tags` + fixture ;
+`migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (prod lue : 5 `draft` sans nœud
+ni tag, points sur le nœud ou sa sous-notion). Accès : personne de plus (brouillons).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
