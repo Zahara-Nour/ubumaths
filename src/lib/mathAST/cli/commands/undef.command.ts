@@ -81,7 +81,7 @@ export class UndefCommand extends BaseCommand {
 				output: '',
 				error: {
 					code: 'INVALID_OPTIONS',
-					message: `Function '${funcName}' is not defined`
+					message: `${funcName} n’est pas définie.`
 				}
 			};
 		}
@@ -89,7 +89,7 @@ export class UndefCommand extends BaseCommand {
 		// Remove the function binding
 		removeFunctionBinding(ctx.evalState, funcName);
 
-		const output = colors.green('Removed function:') + ' ' + colors.bold(funcName);
+		const output = `${colors.bold(funcName)} est retirée.`;
 
 		return {
 			success: true,

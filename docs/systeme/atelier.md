@@ -1589,6 +1589,15 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > `namedDerivative`, qui préfixe aussi la réponse du champ `restriction`). Les étapes et la carte
 > `f′` ne changent pas ; « Copier » rend la formule sans le nom (§ Copier une réponse). Tests :
 > `deriver-nommee-registre.test.ts` ; écran : `e2e/verifs/atelier-deriver-nommee.spec.ts`.
+>
+> **Fonctions de la session du registre** (2026-11-30). L'Atelier garde ses objets et remplace
+> toujours f par sa formule avant d'appeler le registre ; rien ne change pour lui. Le registre
+> seul (calculatrice, `pnpm math`) lit désormais la ligne `f(x) = 2x+3` comme une définition et
+> déplie lui-même une fonction de sa session dans toutes ses commandes
+> (`mathAST/cli/core/session-functions.ts`, détail dans
+> [mathast/README.md](mathast/README.md)) : `.intégrer f`, `.résoudre f(x) = 4`, `.domaine f`
+> répondent comme dans l'Atelier. « sur », « pour », « si » derrière la formule et les suites
+> récurrentes restent propres à l'Atelier. Tests : `definition-registre.test.ts`.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant
