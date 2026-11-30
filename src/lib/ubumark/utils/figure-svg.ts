@@ -126,6 +126,9 @@ export interface FrameSegment {
 	y2: number;
 }
 
+/** Rayon d'un point du papier pointé, en px de la fenêtre (outil 30) */
+export const GRID_DOT_RADIUS_PX = 1.6;
+
 /**
  * Repère à l'écran (mêmes mesures que ```courbe), en px de la FENÊTRE : les
  * flèches et les étiquettes peuvent sortir de [0 ; width] × [0 ; height], dans
@@ -133,6 +136,8 @@ export interface FrameSegment {
  */
 export interface FigureFrameSvg {
 	gridLines: FrameSegment[];
+	/** Papier pointé : un point par nœud (centres en px), à la place des lignes */
+	gridDots: { cx: number; cy: number }[];
 	axisLines: FrameSegment[];
 	/** Pointes de flèche (attribut `points` d'un polygone) */
 	arrowheads: string[];
@@ -256,13 +261,21 @@ export function frameToSvg(
 ): FigureFrameSvg {
 	const out: FigureFrameSvg = {
 		gridLines: [],
+		gridDots: [],
 		axisLines: [],
 		arrowheads: [],
 		tickLines: [],
 		tickLabels: []
 	};
 	const r = (n: number) => Math.round(n * 100) / 100;
-	if (frame.grid) {
+	if (frame.grid?.dotted) {
+		for (const x of frame.grid.xs) {
+			for (const y of frame.grid.ys) {
+				const p = toPx(x, y);
+				out.gridDots.push({ cx: r(p.x), cy: r(p.y) });
+			}
+		}
+	} else if (frame.grid) {
 		for (const x of frame.grid.xs) {
 			const px = r(toPx(x, 0).x);
 			out.gridLines.push({ x1: px, y1: 0, x2: px, y2: height });

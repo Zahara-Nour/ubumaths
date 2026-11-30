@@ -24,6 +24,7 @@ import type {
 	FigureIssue,
 	FigureNode,
 	FigureSize,
+	FigurePaper,
 	FigureStep,
 	FigureWindow
 } from '../types/figure';
@@ -74,8 +75,11 @@ export interface FigureTick {
 
 /** Repère de la figure (`axes:`, `grille:` de l'en-tête), en coordonnées mathématiques */
 export interface FigureFrame {
-	/** Abscisses et ordonnées des lignes de grille ; null sans `grille:` */
-	grid: { xs: number[]; ys: number[] } | null;
+	/**
+	 * Abscisses et ordonnées des lignes de grille ; null sans `grille:`.
+	 * `dotted` : papier pointé (un point à chaque nœud, sans lignes).
+	 */
+	grid: { xs: number[]; ys: number[]; dotted: boolean } | null;
 	/** null sans `axes: oui` */
 	axes: {
 		/** Position des axes : 0 s'il est dans la fenêtre, sinon le bord le plus proche (```courbe) */
@@ -720,7 +724,12 @@ function namedPoints(
 
 /** Repère de l'en-tête, ou null sans axes ni grille. */
 export function buildFigureFrame(
-	header: { axes: boolean; grid: FigureStep | null; ticks: FigureStep | false | null },
+	header: {
+		axes: boolean;
+		grid: FigureStep | null;
+		paper: FigurePaper;
+		ticks: FigureStep | false | null;
+	},
 	w: FigureWindow,
 	size: FigureSize,
 	locale: ContentLocale = 'fr',
@@ -731,7 +740,11 @@ export function buildFigureFrame(
 ): FigureFrame | null {
 	if (!header.axes && header.grid === null) return null;
 	const grid = header.grid
-		? { xs: multiples(header.grid.x, w.xMin, w.xMax), ys: multiples(header.grid.y, w.yMin, w.yMax) }
+		? {
+				xs: multiples(header.grid.x, w.xMin, w.xMax),
+				ys: multiples(header.grid.y, w.yMin, w.yMax),
+				dotted: header.paper === 'pointe'
+			}
 		: null;
 	if (!header.axes) return { grid, axes: null };
 

@@ -164,8 +164,12 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                           | Session                          | Depuis     | Idées laissées par d'autres sessions |
+| -------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
+| `39b4823d` Calculer le tout connaissant une partie | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
+| `5b3bef9f` Effectifs, proportions et pourcentages  | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
+| `11f91d46` Pourcentage d'un pourcentage            | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
+| `44a3062b` Calculer une quatrième proportionnelle  | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
 
 ## Idées en attente
 

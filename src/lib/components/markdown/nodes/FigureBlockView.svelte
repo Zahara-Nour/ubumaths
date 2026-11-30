@@ -42,6 +42,7 @@
 		accentTspans,
 		figureLabelScale,
 		figureToSvg,
+		GRID_DOT_RADIUS_PX,
 		type FigureShape
 	} from '#lib/ubumark/utils/figure-svg.ts';
 	import { FIGURE_AXES_MARGIN_PX, FIGURE_PIXEL_WIDTH } from '#lib/ubumark/types/figure.ts';
@@ -314,6 +315,15 @@
 					{#each frame.gridLines as l, i (i)}
 						<line class="figure-grille" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
 					{/each}
+					{#each frame.gridDots as d, i (i)}
+						<!-- Rayon × agrandissement : le point garde sa taille sur téléphone (outil 37) -->
+						<circle
+							class="figure-grille-point"
+							cx={d.cx}
+							cy={d.cy}
+							r={GRID_DOT_RADIUS_PX * labelScale}
+						/>
+					{/each}
 					{#each frame.axisLines as l, i (i)}
 						<line class="figure-axe" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
 					{/each}
@@ -398,6 +408,10 @@
 	}
 
 	/* Repère : mêmes traits que ```courbe (Courbe.svelte) */
+	.figure-grille-point {
+		fill: var(--color-muted-foreground);
+	}
+
 	.figure-grille {
 		stroke: var(--color-border);
 		stroke-width: 0.75;
