@@ -12,8 +12,10 @@ _Mis à jour le 2026-11-30, PR 1 (construire) codée, pas encore de PR._
   juge, masquage, écran, corrigé, PDF, série, catalogue, doc système) ; tests verts (parseur,
   juge, Typst, générateur, écran, série, éditeur riche) ; `check:incremental` 0 erreur ;
   `test:verifs e2e/verifs/bloc-echiquier.spec.ts` vert sur ordi-chrome (captures vues : propre)
-- **Prochaine action** : relire le résultat de la suite large (`test:server` ubumark, questions,
-  worksheets…) ; rejouer `bloc-echiquier` sur `iphone` et `android` (largeur) ; `types:cliquet` ;
+- **Prochaine action** : relancer SEULS les 6 fichiers rouges de la suite large (11 échecs, délais
+  dépassés pendant que `test:verifs` tournait : `answer-complexity-corpus`, `student-answer-safety.render`,
+  `check-template-dots`, `negative-warnings`, `collection-construire`, `solide-sections-tourner`) et
+  vérifier qu'ils sont verts aussi sur `origin/main` s'ils restent rouges ; rejouer `bloc-echiquier` sur `iphone` et `android` (largeur) ; `types:cliquet` ;
   `code-reviewer` (Sonnet) ; push + PR ; `pnpm pr:merger`. Puis PR 2 « griser ».
 - **En attente de David** : rien · **Pièges en cours** : `VERIFS_PORT=5188` (5176 peut être pris) ;
   `.env` et `.env.local` copiés dans le worktree le 2026-11-30 (absents avant)
