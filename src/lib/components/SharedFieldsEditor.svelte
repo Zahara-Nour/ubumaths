@@ -57,6 +57,8 @@
 		sharedBlankAngleModulo: boolean;
 		/** Case : `\binom{32}{5}`, `6!` justes (notation combinatoire non calculée) */
 		sharedBlankAcceptCombinatorial: boolean;
+		/** Case : `12,5 %` juste pour 1/8 (un pourcentage est une proportion) */
+		sharedBlankAcceptPercent: boolean;
 		sharedBlankIntervals: boolean;
 		/** Case intervalles : une borne fermée attendue peut être ouverte */
 		sharedBlankOpenableBounds: boolean;
@@ -94,6 +96,7 @@
 		sharedBlankAcceptDecimal = $bindable(),
 		sharedBlankAngleModulo = $bindable(),
 		sharedBlankAcceptCombinatorial = $bindable(),
+		sharedBlankAcceptPercent = $bindable(),
 		sharedBlankIntervals = $bindable(),
 		sharedBlankOpenableBounds = $bindable(),
 		sharedBlankEquation = $bindable(),
@@ -331,6 +334,11 @@
 							<MyCheckbox
 								bind:checked={sharedBlankAcceptDecimal}
 								label="Accepter le décimal exact"
+							/>
+							<!-- Proportion : 12,5 % juste pour 1/8 (pourcentage de même valeur) -->
+							<MyCheckbox
+								bind:checked={sharedBlankAcceptPercent}
+								label="Accepter le pourcentage (même valeur)"
 							/>
 							<!-- « Donne un argument de z » : -7π/4 juste pour π/4 (à 2π près) -->
 							<MyCheckbox
