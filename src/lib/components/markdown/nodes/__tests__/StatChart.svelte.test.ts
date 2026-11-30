@@ -1061,3 +1061,34 @@ describe('StatChart — dans un document', () => {
 		expect(screen.container.textContent).toContain('Figure indisponible');
 	});
 });
+
+describe('```nuage : log décimal et 1/√ (outil 42)', () => {
+	it('z = log(y) : courbe tracée, 10 et son exposant en vrai <sup>', async () => {
+		const content = [
+			'```nuage',
+			'x: 0 ; 1 ; 2 ; 3 ; 4',
+			'y: 100 ; 200 ; 400 ; 800 ; 1600',
+			'ajustement: z = log(y)',
+			'```',
+			'',
+			'```nuage',
+			'x: 1 ; 4 ; 16 ; 64',
+			'y: 5 ; 3 ; 2 ; 1,5',
+			'ajustement: t = 1/√x',
+			'origine: oui',
+			'```'
+		].join('\n');
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content, showAuthoringErrors: true }
+		});
+		const text = screen.container.textContent ?? '';
+		expect(text).not.toContain('Figure indisponible');
+		expect(text).toContain('y = 4/√x + 1');
+		const sups = [...screen.container.querySelectorAll('.stat-indicateurs sup')].map(
+			(sup) => sup.textContent
+		);
+		expect(sups).toEqual(['2', '0,301x', '0,301x']);
+		expect(screen.container.querySelectorAll('svg polyline').length).toBeGreaterThan(1);
+	});
+});

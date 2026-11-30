@@ -83,19 +83,20 @@ Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin
 
 Trois ajustements affines coexistent, chacun pour un usage :
 
-| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                 |
-| -------------- | ------------------- | ------------------------------------------------ | ------------------------------------------- |
-| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`), `.linreg`       |
-| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement`   |
-| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, √ irrationnels) |
+| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                      |
+| -------------- | ------------------- | ------------------------------------------------ | ------------------------------------------------ |
+| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`), `.linreg`            |
+| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement`        |
+| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels) |
 
 - Prévisions exactes : `predictY`, `predictX` (null si pente nulle), `isInterpolation`
   (x dans l'étendue observée, bornes comprises).
 - Lecture d'une valeur d'auteur : `readExactValue` (refuse `1e3`, `0x1A`, pourcentages, plus
   de 15 chiffres, dénominateur > `MAX_WRITTEN_DENOMINATOR` = 1000) et `invalidValueReason`
   (le message français). `toSafeNumber` convertit une fraction géante sans `NaN`.
-- Changement de variable : `readVariableChange` reconnaît les huit formes
-  (`VARIABLE_CHANGE_LIST`, z sur y, t sur x : ln, carré, √, inverse) ; `changeDomainProblem`
+- Changement de variable : `readVariableChange` reconnaît les douze formes
+  (`VARIABLE_CHANGE_LIST`, z sur y, t sur x : ln, log décimal, carré, √, inverse, 1/√ — log et
+  1/√ ajoutés pour le BO de Tle techno, outil 42) ; `changeDomainProblem`
   situe la valeur interdite ; `transformValue`, `squaredSign` (branche de ± √ pour un carré) ;
   `relationY`, `relationX`, `relationPole` donnent la relation retrouvée entre x et y, avec
   `'overflow'` au-delà de `MAX_COMPUTED_VALUE` (1e15).

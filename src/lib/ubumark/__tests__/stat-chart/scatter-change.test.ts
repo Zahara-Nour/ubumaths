@@ -46,7 +46,13 @@ describe('changement de variable — analyse', () => {
 		['t = ln(x)', { variable: 't', on: 'x', fn: 'ln' }],
 		['t = x²', { variable: 't', on: 'x', fn: 'square' }],
 		['t = √x', { variable: 't', on: 'x', fn: 'sqrt' }],
-		['t = 1/x', { variable: 't', on: 'x', fn: 'inverse' }]
+		['t = 1/x', { variable: 't', on: 'x', fn: 'inverse' }],
+		['z = log(y)', { variable: 'z', on: 'y', fn: 'log' }],
+		['t = LOG(x)', { variable: 't', on: 'x', fn: 'log' }],
+		['z = 1/√y', { variable: 'z', on: 'y', fn: 'invsqrt' }],
+		['z = 1/√(y)', { variable: 'z', on: 'y', fn: 'invsqrt' }],
+		['t = 1/sqrt(x)', { variable: 't', on: 'x', fn: 'invsqrt' }],
+		['t=1/√x', { variable: 't', on: 'x', fn: 'invsqrt' }]
 	])('ajustement: %s', (written, change) => {
 		const source = 'x: 1 ; 2 ; 3\ny: 1 ; 2 ; 4';
 		const spec = parseStatChartContent('nuage', `${source}\najustement: ${written}`).spec!;
@@ -68,7 +74,7 @@ describe('changement de variable — analyse', () => {
 describe('changement de variable — erreurs situées', () => {
 	it('forme hors liste : la liste', () => {
 		expect(errorsOf(`${DATA}\najustement: z = exp(y)`)).toEqual([
-			'Ligne 3 : ajustement : écrire « affine » ou une des formes z = ln(y), z = y², z = √y, z = 1/y, t = ln(x), t = x², t = √x, t = 1/x'
+			'Ligne 3 : ajustement : écrire « affine » ou une des formes z = ln(y), z = log(y), z = y², z = √y, z = 1/y, z = 1/√y, t = ln(x), t = log(x), t = x², t = √x, t = 1/x, t = 1/√x'
 		]);
 		// La variable ne correspond pas : z change y, t change x
 		expect(errorsOf(`${DATA}\najustement: z = ln(x)`)[0]).toMatch(/^Ligne 3 : ajustement : écrire/);
@@ -86,6 +92,15 @@ describe('changement de variable — erreurs situées', () => {
 		]);
 		expect(errorsOf('x: 1 ; 0 ; 3\ny: 1 ; 4 ; 2\najustement: t = 1/x')).toEqual([
 			'Ligne 1 : 1/x : x = 0 au point 2 est nul'
+		]);
+		expect(errorsOf('x: 1 ; 2 ; 3\ny: 1 ; 0 ; 2\najustement: z = log(y)')).toEqual([
+			'Ligne 2 : log(y) : y = 0 au point 2 n’est pas strictement positif'
+		]);
+		expect(errorsOf('x: 1 ; 2 ; 3\ny: 1 ; 4 ; −2\najustement: z = 1/√y')).toEqual([
+			'Ligne 2 : 1/√y : y = −2 au point 3 n’est pas strictement positif'
+		]);
+		expect(errorsOf('x: 0 ; 2 ; 3\ny: 1 ; 4 ; 2\najustement: t = 1/√x')).toEqual([
+			'Ligne 1 : 1/√x : x = 0 au point 1 n’est pas strictement positif'
 		]);
 		expect(errorsOf('x: -1 ; 2 ; 3\ny: 1 ; 4 ; 2\najustement: t = x²')).toEqual([
 			'Ligne 1 : x² : x change de signe au point 2 (une seule branche de √ possible)'
@@ -232,6 +247,80 @@ describe('changement de variable — valeurs de référence', () => {
 		expect(description).toContain('6 points');
 		expect(description).toContain('z = ln(y)');
 		expect(description).toContain('puissance');
+	});
+});
+
+describe('log décimal et 1/√ (outil 42)', () => {
+	it('z = log(y) : relation en puissances de 10, vrais exposants', () => {
+		const scene = sceneOf(
+			'x: 0 ; 1 ; 2 ; 3 ; 4\ny: 100 ; 200 ; 400 ; 800 ; 1600\najustement: z = log(y)\nprévoir: x = 5'
+		);
+		expect(scene.indicators).toEqual([
+			'Droite des moindres carrés : z = 0,301x + 2',
+			'Relation entre x et y : y = 10^(2) × 10^(0,301x) = 100 × 10^(0,301x)',
+			'Pour x = 5 : y ≈ 3200,000 (extrapolation)'
+		]);
+		const relation = scene.indicatorParts![1];
+		expect(relation.segments.filter((s) => s.exponent).map((s) => s.text)).toEqual([
+			'2',
+			'0,301x',
+			'0,301x'
+		]);
+		expect(relation.segments[0].text).toBe('Relation entre x et y : y = 10');
+		expect(relation.spoken).toContain('10 puissance 2');
+		// La courbe suit la relation, pleine précision
+		const inside = scene.curve!.flat().find((p) => p.x > 1 && p.x < 2)!;
+		expect(inside.y).toBeCloseTo(100 * 2 ** inside.x, 6);
+	});
+
+	it('z = log(y), nuage: z : le nuage (x ; log y), titre d’axe', () => {
+		const scene = sceneOf(
+			'x: 0 ; 1 ; 2 ; 3\ny: 10 ; 100 ; 1000 ; 10000\najustement: z = log(y)\nnuage: z'
+		);
+		expect(scene.points.map((p) => p.y)).toEqual([1, 2, 3, 4].map((v) => expect.closeTo(v, 12)));
+		expect(scene.axisTitles.y).toBe('z = log(y)');
+		expect(scene.line).not.toBeNull();
+	});
+
+	it('t = log(x) : y = a log(x) + b', () => {
+		const scene = sceneOf('x: 1 ; 10 ; 100\ny: 1 ; 3 ; 5\najustement: t = log(x)');
+		expect(scene.indicators[0]).toBe('Droite des moindres carrés : y = 2t + 1');
+		expect(scene.indicators[1]).toBe('Relation entre x et y : y = 2 log(x) + 1');
+	});
+
+	it('t = 1/√x : y = a/√x + b, courbe seulement pour x > 0, prévisions', () => {
+		const scene = sceneOf(
+			'x: 1 ; 4 ; 16\ny: 5 ; 3 ; 2\najustement: t = 1/√x\norigine: oui\nprévoir: x = 100 ; y = 9'
+		);
+		expect(scene.indicators).toEqual([
+			'Droite des moindres carrés : y = 4t + 1',
+			'Relation entre x et y : y = 4/√x + 1',
+			'Pour x = 100 : y = 1,4 (extrapolation)',
+			'Pour y = 9 : x = 0,25 (extrapolation)'
+		]);
+		expect(scene.indicatorParts).toBeUndefined();
+		for (const p of scene.curve!.flat()) expect(p.x).toBeGreaterThan(0);
+		expect(scene.curve!.flat().length).toBeGreaterThan(20);
+	});
+
+	it('z = 1/√y : y = 1/(ax + b)², rien à gauche du pôle', () => {
+		const scene = sceneOf(
+			'x: 1 ; 3 ; 9\ny: 0,25 ; 0,0625 ; 0,01\najustement: z = 1/√y\nprévoir: x = 0'
+		);
+		expect(scene.indicators[0]).toBe('Droite des moindres carrés : z = x + 1');
+		expect(scene.indicators[1]).toBe('Relation entre x et y : y = 1/(x + 1)²');
+		expect(scene.indicators[2]).toBe('Pour x = 0 : y = 1 (extrapolation)');
+		for (const p of scene.curve!.flat()) expect(p.x).toBeGreaterThan(-1);
+	});
+
+	it('Typst : 10#super[…], jamais « 10^( » imprimé', () => {
+		const node = parseStatChartContent(
+			'nuage',
+			'x: 0 ; 1 ; 2\ny: 100 ; 200 ; 400\najustement: z = log(y)'
+		);
+		const typst = generateStatChartTypst(node);
+		expect(typst).not.toContain('^(');
+		expect(typst).toContain('#super[');
 	});
 });
 
