@@ -5,7 +5,7 @@
 	Aiguillage par genre : ```cubes → `Cubes.svelte` ; assemblage à geste
 	(`dessiner:`, `retrouver:`) hors question (cours, aperçu) → `CubesGeste.svelte`,
 	le geste sans jugement ; ```solide → `Solide.svelte`, ou `SolideGeste.svelte` pour un vecteur à tracer
-	(`tracer:`, chantier `solide-vecteur`) ; ```patron →
+	(`tracer:`, chantier `solide-vecteur`), la flèche juste seule avec `solution: oui` (outil 24) ; ```patron →
 	`Patron.svelte`, ou `PatronGeste.svelte` pour un patron à geste (`designer:`,
 	`completer:`) hors question (chantier `solides`, ADR 0034).
 
@@ -31,7 +31,7 @@
 </script>
 
 {#if node.genre === 'solide' && node.spec?.kind === 'solide' && node.spec.task && node.errors.length === 0}
-	<SolideGeste {node} class={className} />
+	<SolideGeste {node} solution={node.spec.solution === true} class={className} />
 {:else if node.genre === 'solide'}
 	<Solide {node} {showErrors} class={className} />
 {:else if node.genre === 'patron' && node.spec?.kind === 'patron' && node.spec.task && node.errors.length === 0}

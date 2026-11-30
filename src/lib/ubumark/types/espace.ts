@@ -86,6 +86,7 @@ export const SOLIDE_KEYS = [
 	'repere',
 	'tracer',
 	'tourner',
+	'solution',
 	'case'
 ] as const;
 
@@ -332,6 +333,11 @@ export interface SolideSpec {
 	repere?: SolideRepere;
 	/** Geste de l'élève (`tracer:`, chantier `solide-vecteur`, lot 2) ; absent : affichage seul */
 	task?: SolideTask;
+	/**
+	 * `solution: oui` avec `tracer:` (outil 24, corrigé d'une série imprimée) : la flèche
+	 * juste dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
 	/**
 	 * `tourner: oui` : l'élève peut faire tourner la figure à l'écran (chantier
 	 * `solides-3d`, ADR 0045) ; absent : figure fixe. Le PDF n'en tient pas compte.

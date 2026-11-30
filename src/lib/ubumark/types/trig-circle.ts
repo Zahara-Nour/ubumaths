@@ -284,6 +284,11 @@ export interface TrigCircleNode extends BaseNode {
 	/** Première case du bloc (`case: N`, posée par le générateur), une par point de `placer:` */
 	caseIndex?: number;
 	/**
+	 * `solution: oui` avec `placer:` (outil 24, corrigé d'une série imprimée) : les points
+	 * justes dessinés en vert sur le cercle à crans, sans geste ni case
+	 */
+	solved?: true;
+	/**
 	 * Erreurs situées (« Ligne N : … »). Non vide : la figure n'est pas
 	 * dessinée — message au prof, « Figure indisponible » à l'élève (comme ```courbe).
 	 */
