@@ -78,10 +78,10 @@ export const pythonAEcrireEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'tolérance',
-					values: 'un nombre strictement positif, au plus 1 (1e-9, 0,001)',
+					values: 'un nombre strictement positif, au plus 0,001 (1e-9)',
 					defaultValue: 'comparaison exacte',
 					description:
-						'Pour des résultats décimaux : deux nombres à moins de la tolérance l’un de l’autre (ou de la tolérance fois le plus grand, pour les grands nombres) sont égaux. Sans elle, (x + 2/x)/2 et x − (x² − 2)/(2x) ne rendent pas exactement le même décimal, et l’élève qui écrit l’une quand la solution écrit l’autre serait compté faux. 1e-9 suffit pour ces écarts d’écriture.'
+						'Pour des résultats décimaux : deux nombres à moins de la tolérance l’un de l’autre (ou de la tolérance fois le plus grand, pour les grands nombres) sont égaux. Sans elle, (x + 2/x)/2 et x − (x² − 2)/(2x) ne rendent pas exactement le même décimal, et l’élève qui écrit l’une quand la solution écrit l’autre serait compté faux. 1e-9 suffit pour ces écarts d’écriture. Elle vaut pour tout le bloc, entiers compris : ce n’est pas un « au centième près » (0,01 laisserait passer 151 pour 150, d’où la borne 0,001).'
 				}
 			]
 		}

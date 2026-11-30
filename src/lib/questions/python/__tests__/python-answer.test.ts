@@ -57,10 +57,10 @@ describe('réponse attendue', () => {
 		).toBeNull();
 	});
 
-	it('tolérance gardée à l’aller-retour ; nulle, négative ou plus grande que 1 : null', () => {
+	it('tolérance gardée à l’aller-retour ; nulle, négative ou plus grande que 0,001 : null', () => {
 		const avec = { ...ATTENDU, tolerance: 1e-9 };
 		expect(readExpectedPythonAnswer(expectedPythonAnswer(avec))).toEqual(avec);
-		for (const tolerance of [0, -1e-9, 2]) {
+		for (const tolerance of [0, -1e-9, 0.01]) {
 			expect(readExpectedPythonAnswer(expectedPythonAnswer({ ...ATTENDU, tolerance }))).toBeNull();
 		}
 	});

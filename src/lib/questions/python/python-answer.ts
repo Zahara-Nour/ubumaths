@@ -18,7 +18,11 @@
  */
 
 import { z } from 'zod';
-import { PYTHON_EXIGENCES, type PythonExigence } from '#lib/ubumark/types/python-a-ecrire.ts';
+import {
+	MAX_TOLERANCE,
+	PYTHON_EXIGENCES,
+	type PythonExigence
+} from '#lib/ubumark/types/python-a-ecrire.ts';
 
 // ============================================================================
 // TYPES
@@ -75,7 +79,7 @@ const expectedSchema = z.object({
 	solution: z.string().min(1).max(MAX_CODE_LENGTH),
 	essais: z.array(z.string().min(1).max(500)).min(1).max(50),
 	exiger: z.array(z.enum(PYTHON_EXIGENCES)).max(PYTHON_EXIGENCES.length),
-	tolerance: z.number().positive().max(1).optional()
+	tolerance: z.number().positive().max(MAX_TOLERANCE).optional()
 });
 
 // ============================================================================

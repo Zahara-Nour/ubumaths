@@ -165,8 +165,9 @@ avec `eps_abs = eps_rel = 0`. Mesuré en Python : Newton `x - (x**2 - 2)/(2*x)` 
 sécantes avec `10**-k` ou `0.1**k` : listes différentes. Trois choix posés (tolérance dans la case, `round(x, 6)`
 imposé, résultats entiers seulement) ; David : « je te suis » → la tolérance.
 
-Outil : clé `tolérance:` (ou `tolerance:`, nombre de ]0 ; 1], virgule acceptée) du bloc ` ```python-a-ecrire ` →
-`spec.tolerance` → réponse attendue (`tolerance`, Zod `positive().max(1)`, absente : exact comme avant) → le juge
+Outil : clé `tolérance:` (ou `tolerance:`, nombre de ]0 ; 0,001], virgule acceptée ; borne baissée de 1 à 0,001 après la revue :
+absolue ET relative, elle vaut aussi pour les entiers, 0,01 laissait passer 151 pour 150) du bloc ` ```python-a-ecrire ` →
+`spec.tolerance` → réponse attendue (`tolerance`, Zod `positive().max(MAX_TOLERANCE)`, absente : exact comme avant) → le juge
 passe `tolerance: { eps_abs: t, eps_rel: t }` au worker (déjà prêt, validé par son schéma). Tests : parseur,
 réponse attendue, juge simulé, génération ; vrai Pyodide (`judge-python-case-real`, `RUN_PYODIDE_REAL=1`) :
 Newton écrit autrement faux sans tolérance, juste avec, Newton faux toujours faux. Catalogue (réglage + exemple

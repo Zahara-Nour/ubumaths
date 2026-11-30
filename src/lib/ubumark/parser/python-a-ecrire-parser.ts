@@ -37,6 +37,7 @@
 import { unnestedLine } from './nested-line';
 import { specialBlockEnd } from './unclosed-block';
 import {
+	MAX_TOLERANCE,
 	PYTHON_EXIGENCES,
 	type PythonAEcrireBlockRange,
 	type PythonAEcrireIssue,
@@ -311,11 +312,11 @@ export function parsePythonAEcrireContent(source: string): PythonAEcrireNode {
 	if (seen.has('tolérance')) {
 		const raw = values.get('tolérance') ?? '';
 		const value = TOLERANCE_REGEX.test(raw) ? Number(raw.replace(',', '.')) : Number.NaN;
-		if (value > 0 && value <= 1) tolerance = value;
+		if (value > 0 && value <= MAX_TOLERANCE) tolerance = value;
 		else {
 			fail(
 				seen.get('tolérance') ?? 1,
-				`tolérance « ${raw} » : un nombre strictement positif, au plus 1 (ex. 1e-9)`
+				`tolérance « ${raw} » : un nombre strictement positif, au plus 0,001 (ex. 1e-9)`
 			);
 		}
 	}
