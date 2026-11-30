@@ -92,6 +92,11 @@ describe('echiquier → Typst', () => {
 					bloc('lignes: prix #1 ; masse [kg]', 'colonnes: a_b ; c*d', 'cases: $3 | 4 ; | ?'),
 					'',
 					bloc('lignes: a'),
+					'',
+					// Griser (PR 2) : hachures du tableau montré, consigne du tableau à construire
+					bloc(...CORPS.slice(0, 3), 'griser: masse totale'),
+					'',
+					bloc(...CORPS, 'construire: oui', 'griser: masse totale'),
 					''
 				].join('\n')
 			)

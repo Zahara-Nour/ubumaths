@@ -15,10 +15,12 @@
  * autres lignes: nombre de fruits ; durée
  * autres colonnes: oranges ; total
  * construire: oui
+ * griser: oranges
  * ```
  *
  * Avec `construire: oui`, l'élève construit le tableau : il choisit les en-têtes dans des
  * listes, ajoute ou retire des lignes et des colonnes, place les données dans les cases.
+ * Avec `griser:` (PR 2, 6N5-15), il grise en plus les lignes et colonnes qui ne servent pas.
  *
  * @module ubumark/types/echiquier
  */
@@ -41,6 +43,10 @@ export const ECHIQUIER_MAX_TEXTE = 40;
 /** Message à l'élève (et dans le PDF) pour un bloc en erreur */
 export const ECHIQUIER_UNAVAILABLE = 'Échiquier indisponible';
 
+/** Consigne du grisage sur papier (fiche PDF, aperçu hors question) : hachurer (G4) */
+export const ECHIQUIER_CONSIGNE_HACHURE =
+	'Puis hachure les lignes et les colonnes qui ne servent pas.';
+
 // ============================================================================
 // SPEC
 // ============================================================================
@@ -60,6 +66,12 @@ export interface EchiquierSpec {
 	donnees: string[];
 	/** `construire: oui` : l'élève construit le tableau (une case de réponse) */
 	construire: boolean;
+	/** `griser:` : l'élève grise les lignes et colonnes inutiles (`griser: ?` dans l'énoncé masqué) */
+	griser: boolean;
+	/** Lignes à griser (en-têtes de `lignes`, écrits comme l'auteur) ; vide si masqué */
+	lignesGrises: string[];
+	/** Colonnes à griser (en-têtes de `colonnes`) ; vide si masqué */
+	colonnesGrises: string[];
 	/** `solution: oui` : le tableau attendu montré (corrigé imprimé, cours) */
 	solution: boolean;
 	/** Énoncé masqué d'une évaluation : les choix seulement, sans le tableau attendu */

@@ -11,7 +11,9 @@ import { brouillons } from './helpers/modele-brouillon';
  * lu dans `src/lib/block-catalog/echiquier.ts`. L'élève choisit les en-têtes et les données dans
  * les listes, ajoute des lignes, valide :
  * - le tableau de l'auteur, lignes dans un autre ordre → juste ;
- * - une ligne en trop (« durée ») → faux, message, la ligne barrée en rouge.
+ * - une ligne en trop (« durée ») → faux, message, la ligne barrée en rouge ;
+ * - griser (exemple « Griser ce qui ne sert pas », PR 2) : tableau juste, colonne « poires » grisée
+ *   → juste ; rien de grisé → faux, « … ne sert pas : grise-la. ».
  *
  * Ce que ces tests ne voient pas : la liste native d'iOS (bits-ui dessine sa propre liste).
  *
@@ -84,4 +86,52 @@ test('une ligne en trop : faux, message, la ligne barrée en rouge', async ({ pa
 	expect(await previewText(page)).toContain('La ligne « durée » ne sert pas.');
 	await expect(tableau(page).locator('[data-echiquier-ligne="3"]')).toHaveClass(/echiquier-faux/);
 	await shootThemes(page, tableau(page), 'faux');
+});
+
+const STATEMENT_GRISER = `Léa achète 5 kg de pommes à 3 € le kg et 2 kg de poires à 4 € le kg. Quel est le prix des pommes ? Construis l'échiquier, puis grise ce qui ne sert pas.\n\n${exemple('Griser ce qui ne sert pas')}`;
+
+/** Le tableau complet de l'exemple « Griser » : deux colonnes, trois lignes */
+async function construireComplet(page: Page): Promise<void> {
+	await choisir(page, 'Colonne 1 : à choisir', 'pommes');
+	await tableau(page).getByRole('button', { name: '+ Colonne' }).click();
+	await choisir(page, 'Colonne 2 : à choisir', 'poires');
+	const lignes: [string, string, string][] = [
+		['prix unitaire', '3 €/kg', '4 €/kg'],
+		['masse', '5 kg', '2 kg'],
+		['prix total', '?', '']
+	];
+	for (const [l, [entete, pommes, poires]] of lignes.entries()) {
+		if (l > 0) await tableau(page).getByRole('button', { name: '+ Ligne' }).click();
+		await choisir(page, `Ligne ${l + 1} : à choisir`, entete);
+		await choisir(page, `Case ${entete}, pommes : vide`, pommes);
+		if (poires !== '') await choisir(page, `Case ${entete}, poires : vide`, poires);
+	}
+}
+
+test('griser : la colonne des poires grisée, juste', async ({ page }) => {
+	await openPreview(page, 'griser-juste', STATEMENT_GRISER);
+	await construireComplet(page);
+	await tableau(page).getByRole('button', { name: 'Griser la colonne poires' }).click();
+	await expect(tableau(page).locator('[data-echiquier-colonne="1"]')).toHaveAttribute(
+		'data-grise',
+		''
+	);
+	await shootThemes(page, tableau(page), 'griser-saisie');
+	await validate(page);
+	await expect(tableau(page)).toHaveAttribute('data-etat', 'juste');
+	await shootThemes(page, tableau(page), 'griser-juste');
+});
+
+test('griser : rien de grisé, faux, la colonne nommée', async ({ page }) => {
+	await openPreview(page, 'griser-faux', STATEMENT_GRISER);
+	await construireComplet(page);
+	await validate(page);
+	await expect(tableau(page)).toHaveAttribute('data-etat', 'faux');
+	expect(await previewText(page)).toContain(
+		'Ton tableau est juste, mais la colonne « poires » ne sert pas : grise-la.'
+	);
+	await expect(tableau(page).locator('[data-echiquier-colonne="1"]')).toHaveClass(
+		/echiquier-gris-faux/
+	);
+	await shootThemes(page, tableau(page), 'griser-faux');
 });

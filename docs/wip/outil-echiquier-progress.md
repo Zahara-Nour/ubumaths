@@ -10,8 +10,9 @@ _Mis à jour le 2026-11-30, PR 2 « griser » ouverte en phase 0._
 
 - **État** : PR 1 « construire » mergée (#3474). PR 2 « griser » : phase 0 écrite (§ Phase 0 de
   « griser » ci-dessous), rien de codé
-- **Prochaine action** : réponses de David à G1-G4, puis tests rouges → code
-- **En attente de David** : G1-G4 · **Pièges en cours** : `VERIFS_PORT=5188` (5176 peut être pris) ;
+- **Prochaine action** : tests rouges → code (G1, G3, G4 tranchés ; G2 non tranché, défaut : pas
+  de variante)
+- **En attente de David** : rien · **Pièges en cours** : `VERIFS_PORT=5188` (5176 peut être pris) ;
   suite large en parallèle de `test:verifs` = délais dépassés ; copier `.env` ET `.env.local` ;
   l'en-tête « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque merge
   (version de `main` + sa ligne)
@@ -106,6 +107,13 @@ Exercice d'origine 6N5-15 (relu dans `extern/banque-exercices/`) : chaque en-tê
   corrigé imprimé : lignes/colonnes hachurées.
 - **Erreur d'auteur** — `griser:` nomme un en-tête qui n'est pas dans `lignes:` ni `colonnes:`, ou
   qui est dans les deux ; tout griser (toutes les lignes ou toutes les colonnes) : refus du bloc.
+
+### Réponses de David (2026-11-30, « je te suis »)
+
+- G1 bouton « Griser » / « Réactiver » sous l'en-tête · G3 message qui nomme la ligne ou la colonne ·
+  G4 « hachure »
+- **G2 non tranché** (aucune recommandation de ma part) : défaut qui ne change rien, **pas** de
+  variante « griser seulement » ; `griser:` sans `construire:` = tableau montré avec ses hachures
 
 ### Questions à David (G1-G4)
 

@@ -314,12 +314,15 @@ function motifMasked(block: FoundBlock): boolean {
 	return (end === -1 ? after : after.slice(0, end)).every((line) => line.trim() === '');
 }
 
-/** Lignes du tableau attendu d'un échiquier : retirées de l'énoncé masqué */
-const ECHIQUIER_ATTENDU = /^(lignes|colonnes|cases|autres\s+lignes|autres\s+colonnes)\s*:/i;
+/** Lignes du tableau attendu d'un échiquier : retirées de l'énoncé masqué (`griser:` aussi,
+ * sauf sa forme masquée `griser: ?`) */
+const ECHIQUIER_ATTENDU =
+	/^(?:(?:lignes|colonnes|cases|autres\s+lignes|autres\s+colonnes)\s*:|griser\s*:(?!\s*\?\s*$))/i;
 
 /**
  * Échiquier à construire : les lignes du tableau attendu retirées, les choix triés écrits à
- * la place de la première (`choix lignes:`, `choix colonnes:`, `données:`). Bloc illisible :
+ * la place de la première (`choix lignes:`, `choix colonnes:`, `données:`, et `griser: ?`
+ * quand l'élève grise). Bloc illisible :
  * laissé tel quel (le générateur le refuse).
  */
 function maskEchiquier(block: FoundBlock): MaskLine {
