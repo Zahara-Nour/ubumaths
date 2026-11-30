@@ -1,18 +1,16 @@
 ---
 title: Case à unité — raccourcis de MathLive dans les noms de durée
 date: 2026-12-01
-status: en cours
+status: clos le 2026-12-01 (#3505)
 ---
 
 # Chantier `case-unite-raccourcis`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, à l'ouverture de la PR._
+_Mis à jour le 2026-12-01, après #3505._
 
-- **État** : correctif codé, revu (Sonnet, corrigé), vu au vrai clavier (ordi, iPhone), typecheck 0 erreur · **Prochaine action** : CI de la PR puis `pnpm pr:merger` ; « minutes » en minuscules reste `\min utes` (min droit + utes), laissé tel quel ·
-  **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-case-unite-raccourcis`, `fix/case-unite-raccourcis`
+- **État** : chantier clos, correctif mergé (#3505), journal archivé · **Prochaine action** : aucune · **En attente de David** : dire s'il veut aussi « minutes » en minuscules en lettres (couper `min` : tout « min » tapé passerait en italique) · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Le défaut
 
