@@ -674,13 +674,14 @@ function rangersAFiger(
 						'',
 						`Ordre : ${node.labels.map(() => BLANK_TEXT).join(' → ')}`
 					];
-			lignes.splice(bloc.startIndex, longueur, ...remplace);
+			// Lignes vides autour : un bloc collé au texte ne se soude pas au paragraphe voisin
+			lignes.splice(bloc.startIndex, longueur, '', ...remplace, '');
 			continue;
 		}
 		if (corrige) {
 			const signe = node.sign === '>' ? ' > ' : ' < ';
 			const suite = positions.map((p) => node.labels[p]).join(signe);
-			lignes.splice(bloc.startIndex, longueur, suite);
+			lignes.splice(bloc.startIndex, longueur, '', suite, '');
 			continue;
 		}
 		const corps = bloc.body.filter((ligne) => !CASE_LINE.test(ligne));

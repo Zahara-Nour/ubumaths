@@ -57,7 +57,21 @@ const enRetrait = modele(
 	'en-retrait',
 	['> ```ranger', '> signe: aucun', ...ETAPES.map((e) => `> - ${e}`), '> ```'].join('\n')
 );
-const modeles = new Map([demo, croissant, decroissant, avecCase, enRetrait].map((t) => [t.id, t]));
+// Bloc collé au texte, avant et après : le remplacement ne doit pas s'y souder
+const colle = modele(
+	'colle',
+	[
+		'Remets dans l’ordre.',
+		'```ranger',
+		'signe: aucun',
+		...ETAPES.map((e) => `- ${e}`),
+		'```',
+		'Fin du texte.'
+	].join('\n')
+);
+const modeles = new Map(
+	[demo, croissant, decroissant, avecCase, enRetrait, colle].map((t) => [t.id, t])
+);
 
 /** Lettre de chaque étape à l'énoncé : « - **B.** deuxième étape » → { 'deuxième étape': 'B' } */
 function lettresDe(enonce: string): Map<string, string> {
@@ -82,14 +96,30 @@ describe('buildSerie — démonstration à remettre en ordre', () => {
 		expect(serie.statement).toContain('Ordre : …… → …… → …… → ……');
 	});
 
-	it('corrigé : l’ordre des lettres, puis la démonstration dans l’ordre', () => {
+	it.each([1, 2, 3, 4, 5, 6, 7, 8])(
+		'corrigé (graine %i) : l’ordre des lettres, puis la démonstration dans l’ordre',
+		(seed) => {
+			const serie = buildSerie(modeles, [{ templateId: 'demo', seed }]);
+			const lettres = lettresDe(serie.statement);
+			const ordre = ETAPES.map((e) => lettres.get(e));
+			expect(serie.solution).toContain(`Ordre : ${ordre.join(' → ')}`);
+			ETAPES.forEach((e, k) => {
+				expect(serie.solution).toMatch(new RegExp(`${k + 1}\\. \\*\\*${ordre[k]}\\.\\*\\* ${e}`));
+			});
+		}
+	);
+
+	it('bloc collé au texte : lignes vides autour du remplacement', () => {
+		const serie = buildSerie(modeles, [{ templateId: 'colle', seed: 1 }]);
+		// L'item de liste de la série met 3 espaces de retrait : une ligne vide = rien que des espaces
+		expect(serie.statement).toMatch(/ordre\.\n\s*\n\s*- \*\*A\./);
+		expect(serie.statement).toMatch(/Ordre : [^\n]*\n\s*\n\s*Fin du texte\./);
+		expect(serie.solution).toMatch(/ordre\.\n\s*\n\s*Ordre : /);
+		expect(serie.solution).toMatch(/\*\* [^\n]*\n\s*\n\s*Fin du texte\./);
+	});
+
+	it('corrigé : aucune clôture de bloc laissée', () => {
 		const serie = buildSerie(modeles, [{ templateId: 'demo', seed: 1 }]);
-		const lettres = lettresDe(serie.statement);
-		const ordre = ETAPES.map((e) => lettres.get(e));
-		expect(serie.solution).toContain(`Ordre : ${ordre.join(' → ')}`);
-		ETAPES.forEach((e, k) => {
-			expect(serie.solution).toMatch(new RegExp(`${k + 1}\\. \\*\\*${ordre[k]}\\.\\*\\* ${e}`));
-		});
 		expect(serie.solution).not.toContain('```');
 	});
 
@@ -103,7 +133,8 @@ describe('buildSerie — démonstration à remettre en ordre', () => {
 
 	it('avec une autre case : les cases comptent ensemble', () => {
 		const serie = buildSerie(modeles, [{ templateId: 'avec-case', seed: 1 }]);
-		expect(serie.solution).toContain('2');
+		// La case de calcul garde sa réponse à sa place, les étiquettes prennent les suivantes
+		expect(serie.solution).toContain('1 + 1 = \\mathbf{2}');
 		expect(serie.solution).toMatch(/Ordre : [A-D] → [A-D] → [A-D] → [A-D]/);
 	});
 

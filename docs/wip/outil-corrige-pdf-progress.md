@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils corrige-pdf (outil 24 : corrigé PDF des gestes de tracé)
 date: 2026-11-30
-status: PR 1 mergée (#3501) ; PR 2 (```ranger) codée et commitée sur la branche, pas encore poussée (2026-12-01)
+status: PR 1 mergée (#3501) ; PR 2 (```ranger) relue, ouverte le 2026-12-01
 ---
 
 # Lot `corrige-pdf` — outil 24
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR 2 commitée sur la branche (non poussée)._
+_Mis à jour le 2026-12-01, PR 2 relue et poussée._
 
-- **État** : PR 1 mergée (#3501) ; PR 2 (```ranger dans les séries) codée, tests verts, `check:incremental` 0 erreur, cliquet tenu, PDF vérifié, doc à jour ; commitée sur `feat/outil-corrige-pdf`, **pas encore poussée** · **Prochaine action** : revue `code-reviewer` (Sonnet) sur `git diff origin/main` (lancée avant le /clear, résultat perdu : la relancer), corriger, `pnpm lint:fast`, push, PR, `pnpm pr:merger <n>` ; après le merge, fin de chantier : journal archivé (`docs/archive/`), lot `corrige-pdf` clos · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) ; PDF à regarder avec `scripts/fiches/compile-prod.mjs` (paquets cetz) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
+- **État** : PR 1 mergée (#3501) ; PR 2 (```ranger dans les séries) relue, poussée, PR ouverte, `pnpm pr:merger` lancé · **Prochaine action** : après le merge, fin de chantier : journal archivé (`docs/archive/`), lot `corrige-pdf` clos (`outils-lots.md`) · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) ; PDF à regarder avec `scripts/fiches/compile-prod.mjs` (paquets cetz) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
 
 ## Ce qui reste de la ligne 24 (vérifié le 2026-11-30)
 
@@ -110,3 +110,7 @@ premier jet (vue au PDF, guillemets parasites) → assertion « aucun` » ajout�
 - PDF compilé (`compile-prod.mjs`) sur cos(π/3) et dérivée d'un produit : énoncé et corrigé
   justes ; au corrigé, la démonstration rangée sort en a) b) c) (liste dans un item de la série).
 - Doc : `fiches-et-pdf.md` ; outil 24 passé en « Livré » d'`outils-manquants.md`.
+- Revue (`code-reviewer`, Sonnet) : rien de bloquant. Repris : lignes vides autour du remplacement
+  (un bloc collé au texte se serait soudé au paragraphe ; test rouge puis vert), correspondance
+  lettre ↔ étape testée sur 8 graines, place de l'autre case assertée. Laissé : message « illisibles () »
+  d'un bloc sans `case:` (impossible après le générateur, même défaut qu'`associersAFiger`).
