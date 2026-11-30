@@ -2386,3 +2386,15 @@ S1 à S4 du 2026-10-04 (`docs/archive/wip/atelier-grapheur-phase0.md` §5).
 - **Questions à David** : premier terme d'une récurrence (pas de carte dans la calculatrice) ;
   `u_n = …` qui définit ; `.variations` d'une suite sur les entiers ; `.résoudre` en n entier ;
   `.limite u` sans point.
+
+### Réponses de David (2026-12-01 : recos demandées, puis « oui »)
+
+- **Premier terme** : `u(n+1) = 0,5u(n)+3 avec u(0) = 3` sur une ligne, et `u(0) = 3` tapé seul
+  quand u est déjà une récurrence ; sans rien, u₀ = 0. Seul le rang de départ pose le premier
+  terme : `u(5) = 11` reste un test.
+- **`u_n = 2n+1`, `u_{n+1} = 0,5u_n+3` définissent**, au registre ET dans l'Atelier, même PR.
+- **`.limite u` sans point** d'une suite : la limite en +∞, registre et Atelier.
+- **Découpage** : une PR pour cette famille (définir, premier terme, termes, `u_n` lue dans les
+  commandes, refus des récurrences, `.limite u`) ; **ensuite une PR « n entier »** avec sa phase 0
+  (`.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n entier). En
+  attendant, la réponse « fonction sur ℝ » d'une suite explicite reste, inscrite aux écarts.
