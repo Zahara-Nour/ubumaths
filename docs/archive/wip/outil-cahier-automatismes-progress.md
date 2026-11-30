@@ -1,19 +1,19 @@
 # Chantier « outil-cahier-automatismes » — automatismes d'une classe dans le cahier de texte
 
-> Lot `cahier-automatismes` de [outils-lots.md](outils-lots.md) : outil **108** d'[outils-manquants.md](outils-manquants.md).
+> Lot `cahier-automatismes` de [outils-lots.md](../../wip/outils-lots.md) : outil **108** d'[outils-manquants.md](../../wip/outils-manquants.md).
 > Origine : chantier `automatismes-lycee-calcul` (archivé, § 1 « Cahier de texte »), décision de David du
 > 2026-11-30 : **un seul niveau par modèle**, les niveaux suivants passent par les listes d'automatismes.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant la PR._
+_Mis à jour le 2026-12-01, après #3504 — lot clos._
 
-- **État** : outil 108 codé (migration additive `20261130225701` : activité `series`, liste d'automatismes du
-  niveau sous l'arbre, menu « Série travaillée… » à la place des questions seules), tests verts (unitaires +
-  intégration), rendu vu à l'écran (ordi et téléphone) · **Prochaine action** : revues `code-reviewer` +
-  `security-auditor`, PR, merge, puis `db:migrate` (4 conditions) · **En attente de David** : rien ·
-  **Pièges en cours** : migration jouée sur la base LOCALE de dev (`db:a-jour`, additive) · **Worktree /
-  branche** : `../ubumaths-wt-outil-cahier-automatismes`, `feat/outil-cahier-automatismes`.
+- **État** : outil 108 livré (#3504, mergée), lot `cahier-automatismes` fait, journal archivé · **Prochaine
+  action** : aucune dans ce chantier · **En attente de David** : ⚠️ `pnpm db:migrate` (migration
+  `20261130225701`, seule en attente en prod, 4 conditions réunies) — refusé à la session par le mode auto ; **à
+  jouer AVANT le prochain `deploy:prod`** : le code mergé lit `journal_entry_activities.series_id`, la page de
+  séance du cahier de texte casserait en prod sans la colonne · **Pièges en cours** : la base LOCALE de dev porte
+  déjà la migration (`db:a-jour`) · **Worktree / branche** : retirés par `pr:merger`.
 
 ## 1. Ce qui manque (lu dans le code, 2026-11-30)
 
