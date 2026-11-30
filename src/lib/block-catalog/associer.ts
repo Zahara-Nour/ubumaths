@@ -35,11 +35,12 @@ export const associerEntry: BlockCatalogEntry = {
 						'Un élément par ligne, avec sa bonne étiquette. Deux éléments peuvent avoir la même étiquette (classement) : elle n’est montrée qu’une fois. Deux éléments au même texte sont refusés ; avec des variables, un tirage qui les rend identiques est refait.'
 				},
 				{
-					key: '- puis un bloc ```courbe en retrait',
-					values: '2 à 6 éléments à courbe',
+					key: '- puis un bloc d’affichage en retrait',
+					values:
+						'2 à 6 éléments ; figure, courbe, variation, line, diagrammes (barres, circulaire…), solide, cubes, patron, horloge, trig, probtree, partage, collection, monnaie, schema-barres',
 					defaultValue: null,
 					description:
-						'Un élément peut être une courbe : après « - », le bloc ```courbe décalé de 2 espaces, puis « -> étiquette » sur la dernière ligne, décalée aussi. Le bloc associer s’ouvre alors par ````associer et se ferme par ```` (quatre accents graves). Les courbes vont à gauche seulement, sans placer: ni tracer:. Sur la fiche PDF, les éléments sont numérotés.'
+						'Un élément peut être un bloc qui montre une image (figure, courbe, tableau de variation…) : après « - », le bloc décalé de 2 espaces, puis « -> étiquette » sur la dernière ligne, décalée aussi. Le bloc associer s’ouvre alors par ````associer et se ferme par ```` (quatre accents graves). Les blocs vont à gauche seulement et ne demandent rien à l’élève (ni placer:, ni tracer:, ni case ?). Ils sont dessinés en petit ; un tableau de variation, une droite graduée, un arbre ou un schéma en barres un peu plus large. Sur la fiche PDF, les éléments sont numérotés.'
 				},
 				{
 					key: '- -> étiquette',
@@ -105,6 +106,40 @@ export const associerEntry: BlockCatalogEntry = {
 			].join('\n'),
 			explanation:
 				'Chaque élément est une courbe, en retrait sous son « - », et son étiquette vient en dernière ligne, en retrait. Quatre accents graves autour du bloc associer. L’intrus « $x \\mapsto x + 2$ » oblige à lire la pente et l’ordonnée à l’origine.'
+		},
+		{
+			title: 'Figure ↔ nom',
+			source: [
+				'````associer',
+				'- ```figure',
+				'  fenetre: -1 ; 6 ; -1 ; 5',
+				'  ---',
+				'  A = point(0, 0)',
+				'  B = point(4, 0)',
+				'  C = point(0, 3)',
+				'  p = polygone(A, B, C)',
+				'  ```',
+				'  -> triangle rectangle',
+				'- ```figure',
+				'  fenetre: -1 ; 6 ; -1 ; 5',
+				'  ---',
+				'  A = point(0, 0)',
+				'  B = point(4, 0)',
+				'  C = point(4, 3)',
+				'  D = point(0, 3)',
+				'  p = polygone(A, B, C, D)',
+				'  ```',
+				'  -> rectangle',
+				'- ```horloge',
+				'  heure: 3 h 15',
+				'  ```',
+				'  -> 3 h 15',
+				'- -> carré',
+				'- -> 3 h 45',
+				'````'
+			].join('\n'),
+			explanation:
+				'Les blocs d’un même associer peuvent être de sortes différentes (ici deux figures et une horloge). Chacun est dessiné en petit dans sa case ; l’élève relie chaque dessin à son étiquette.'
 		}
 	],
 	mistakes: [
@@ -125,6 +160,25 @@ export const associerEntry: BlockCatalogEntry = {
 			message: 'ouvrir par ````associer et fermer par ````',
 			explanation:
 				'Un élément contient un bloc : le bloc associer prend quatre accents graves, pour qu’on voie où il finit.'
+		},
+		{
+			title: 'Bloc qui demande quelque chose à l’élève',
+			source: [
+				'````associer',
+				'- ```line',
+				'  start: 0',
+				'  end: 10',
+				'  step: 1',
+				'  placer: A=3',
+				'  ```',
+				'  -> trois',
+				'- 5 -> cinq',
+				'- -> sept',
+				'````'
+			].join('\n'),
+			message: 'un bloc dans un élément ne doit rien demander à l’élève',
+			explanation:
+				'L’élève répond déjà en associant : un bloc dans un élément se montre, il ne porte pas de case (pas de placer:, de tracer: ni de ?).'
 		},
 		{
 			title: 'Élément sans étiquette',
