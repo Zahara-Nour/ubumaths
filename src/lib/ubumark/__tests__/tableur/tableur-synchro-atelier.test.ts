@@ -14,8 +14,8 @@
  * Cas exclus (`it.todo`), écarts connus : voir la liste `ECARTS` en bas.
  */
 import { describe, it, expect } from 'vitest';
-import { Atelier } from '#lib/atelier/atelier.svelte';
-import { computeGrid, type CellValue as ValeurAtelier } from '#lib/atelier/formula';
+import { Atelier } from '#lib/atelier/atelier.svelte.ts';
+import { computeGrid, type CellValue as ValeurAtelier } from '#lib/atelier/formula.ts';
 import {
 	calculerCellules,
 	type CellValue as ValeurBloc
