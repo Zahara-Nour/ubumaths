@@ -490,6 +490,15 @@ d'algorithmes) et le 2026-11-09 par `questions-1spe-raisonnements` (points-comp�
 - **1SPE-403** — Étudier, en lien avec la dérivation, une fonction polynôme du second degré : allure selon le signe du coefficient de $x^2$
   - Polynôme du second degré : allure (parabole tournée vers le haut ou le bas) selon le signe du coefficient de x². — _BO 1re spé p.8_ (BO)
 
+### Automatismes > Calcul numérique et algébrique
+
+Point ajouté le 2026-11-30 (migration `20261130101520_automatismes_lycee_calcul_points_et_renvois`, chantier automatismes-lycee-calcul).
+
+- **1SPE-438** — Développer, factoriser, réduire une expression algébrique simple
+  - Au niveau de la 1re : développer une forme canonique a(x − α)² + β (a négatif ou fractionnaire) ; factoriser A² − B² où A et B sont des binômes ; factoriser quand le facteur commun n'apparaît pas (a − x = −(x − a), facteur caché par une identité) ; reconnaître la forme factorisée d'un trinôme en la développant. — _BO 1re spé p.5_ (BO)
+  - Coefficients que l'activité mentale permet (décision l1s-7). — _Décision de David, 2026-11-30_ (déduite)
+  - Les cas de Seconde (identités, ax² + bx, facteur commun apparent) restent portés par les renvois vers 3-013, 3-016, 3-058, 4-022, 4-070 et 2-262.
+
 ### Automatismes > Fonctions et représentations
 
 - **1SPE-432** — Déterminer graphiquement le signe d'une fonction

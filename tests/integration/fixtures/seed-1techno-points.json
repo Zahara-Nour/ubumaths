@@ -2473,6 +2473,50 @@
 		{
 			"code": "6-133",
 			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-501",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-502",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-503",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-264",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-425",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-262",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-266",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-272",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-260",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "2-270",
+			"grade": "1_TECHNO"
+		},
+		{
+			"code": "3-013",
+			"grade": "1_TECHNO"
 		}
 	]
 }
