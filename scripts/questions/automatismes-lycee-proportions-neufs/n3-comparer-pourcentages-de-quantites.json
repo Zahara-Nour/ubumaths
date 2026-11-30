@@ -1,0 +1,258 @@
+{
+	"title": "Comparer des pourcentages de quantités",
+	"description": "Trouver le plus grand (ou le plus petit) de quatre résultats « p % de N » dont les valeurs sont proches, en utilisant les raccourcis (moitié, quart, dixième, centième).",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Sans calculatrice, lequel de ces quatre résultats est le plus grand ?\n\n```choix\n- $ 50\\,\\% $ de $ {{eval:x;d}} $\n- $ 25\\,\\% $ de $ {{eval:2*y;d}} $\n- $ 10\\,\\% $ de $ {{eval:5*z;d}} $\n- $ 1\\,\\% $ de $ {{eval:50*t;d}} $\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "36..48"
+				},
+				{
+					"name": "y",
+					"expression": "36..48"
+				},
+				{
+					"name": "z",
+					"expression": "36..48"
+				},
+				{
+					"name": "t",
+					"expression": "36..48"
+				},
+				{
+					"name": "m",
+					"expression": "eval:max(max(x,y),max(z,t))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:min(min(x,y),min(z,t))"
+				}
+			],
+			"conditions": ["x != y", "x != z", "x != t", "y != z", "y != t", "z != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:x==m|0|{{if:y==m|1|{{if:z==m|2|3}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$50\\,\\%$ d'un nombre en est la moitié, $25\\,\\%$ le quart, $10\\,\\%$ le dixième et $1\\,\\%$ le centième.",
+					"$$ \\begin{array}{rcl} 50\\,\\%\\text{ de } {{eval:x;d}} & = & {{eval:x/2;d}} \\\\ 25\\,\\%\\text{ de } {{eval:2*y;d}} & = & {{eval:y/2;d}} \\\\ 10\\,\\%\\text{ de } {{eval:5*z;d}} & = & {{eval:z/2;d}} \\\\ 1\\,\\%\\text{ de } {{eval:50*t;d}} & = & {{eval:t/2;d}} \\end{array} $$",
+					"Le plus grand résultat est celui de $\\textcolor{{{color:primary.0}}}{{{if:x==m|50\\,\\%\\text{ de } {{eval:x;d}}|{{if:y==m|25\\,\\%\\text{ de } {{eval:2*y;d}}|{{if:z==m|10\\,\\%\\text{ de } {{eval:5*z;d}}|1\\,\\%\\text{ de } {{eval:50*t;d}}}}}}}}}$."
+				]
+			},
+			"hint": "Les résultats sont proches : calcule-les tous. Pour chaque pourcentage, cherche un raccourci (la moitié, le quart, le dixième, le centième) plutôt que de multiplier."
+		},
+		{
+			"statement": "Sans calculatrice, lequel de ces quatre résultats est le plus petit ?\n\n```choix\n- $ 50\\,\\% $ de $ {{eval:x;d}} $\n- $ 25\\,\\% $ de $ {{eval:2*y;d}} $\n- $ 10\\,\\% $ de $ {{eval:5*z;d}} $\n- $ 1\\,\\% $ de $ {{eval:50*t;d}} $\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "36..48"
+				},
+				{
+					"name": "y",
+					"expression": "36..48"
+				},
+				{
+					"name": "z",
+					"expression": "36..48"
+				},
+				{
+					"name": "t",
+					"expression": "36..48"
+				},
+				{
+					"name": "m",
+					"expression": "eval:max(max(x,y),max(z,t))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:min(min(x,y),min(z,t))"
+				}
+			],
+			"conditions": ["x != y", "x != z", "x != t", "y != z", "y != t", "z != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:x==n|0|{{if:y==n|1|{{if:z==n|2|3}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$50\\,\\%$ d'un nombre en est la moitié, $25\\,\\%$ le quart, $10\\,\\%$ le dixième et $1\\,\\%$ le centième.",
+					"$$ \\begin{array}{rcl} 50\\,\\%\\text{ de } {{eval:x;d}} & = & {{eval:x/2;d}} \\\\ 25\\,\\%\\text{ de } {{eval:2*y;d}} & = & {{eval:y/2;d}} \\\\ 10\\,\\%\\text{ de } {{eval:5*z;d}} & = & {{eval:z/2;d}} \\\\ 1\\,\\%\\text{ de } {{eval:50*t;d}} & = & {{eval:t/2;d}} \\end{array} $$",
+					"Le plus petit résultat est celui de $\\textcolor{{{color:primary.0}}}{{{if:x==n|50\\,\\%\\text{ de } {{eval:x;d}}|{{if:y==n|25\\,\\%\\text{ de } {{eval:2*y;d}}|{{if:z==n|10\\,\\%\\text{ de } {{eval:5*z;d}}|1\\,\\%\\text{ de } {{eval:50*t;d}}}}}}}}}$."
+				]
+			},
+			"hint": "Les résultats sont proches : calcule-les tous. Pour chaque pourcentage, cherche un raccourci (la moitié, le quart, le dixième, le centième) plutôt que de multiplier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "20 ; 19 ; 22 ; 18,5 : le plus grand = 10 % de 220",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "38",
+				"z": "44",
+				"t": "37",
+				"m": "44",
+				"n": "37"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : le plus grand taux (50 %)",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "38",
+				"z": "44",
+				"t": "37",
+				"m": "44",
+				"n": "37"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la plus grande quantité (1 % de 1 850)",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "38",
+				"z": "44",
+				"t": "37",
+				"m": "44",
+				"n": "37"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : 25 % de 76",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "38",
+				"z": "44",
+				"t": "37",
+				"m": "44",
+				"n": "37"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "20 ; 19 ; 22 ; 18,5 : le plus petit = 1 % de 1 850",
+			"variationIndex": 1,
+			"variables": {
+				"x": "40",
+				"y": "38",
+				"z": "44",
+				"t": "37",
+				"m": "44",
+				"n": "37"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : le plus grand taux (50 %) pris pour le plus petit résultat",
+			"variationIndex": 1,
+			"variables": {
+				"x": "40",
+				"y": "38",
+				"z": "44",
+				"t": "37",
+				"m": "44",
+				"n": "37"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : 10 % de 220 (le plus grand) pour le plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"x": "40",
+				"y": "38",
+				"z": "44",
+				"t": "37",
+				"m": "44",
+				"n": "37"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "18 ; 23,5 ; 19,5 ; 21 : le plus grand = 25 % de 94",
+			"variationIndex": 0,
+			"variables": {
+				"x": "36",
+				"y": "47",
+				"z": "39",
+				"t": "42",
+				"m": "47",
+				"n": "36"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "18 ; 23,5 ; 19,5 ; 21 : le plus petit = 50 % de 36",
+			"variationIndex": 1,
+			"variables": {
+				"x": "36",
+				"y": "47",
+				"z": "39",
+				"t": "42",
+				"m": "47",
+				"n": "36"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Réponse vide : rien de coché",
+			"variationIndex": 0,
+			"variables": {
+				"x": "36",
+				"y": "47",
+				"z": "39",
+				"t": "42",
+				"m": "47",
+				"n": "36"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		}
+	]
+}

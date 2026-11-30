@@ -1,0 +1,453 @@
+{
+	"title": "Comparer des proportions écrites sous des formes différentes",
+	"description": "Comparer des proportions données en fraction (en mots), en pourcentage, en « k sur n » ou comme le reste : qui a le plus (le moins) de voix, quelle classe a la plus grande proportion.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Quatre candidats se présentent à une élection. Léa obtient {{if:w==10|un dixième|{{if:w==20|un cinquième|{{if:w==25|un quart|{{if:w==30|trois dixièmes|{{if:w==40|deux cinquièmes|{{if:w==50|la moitié|trois cinquièmes}}}}}}}}}}}} des voix, Hugo $ {{q}}\\,\\% $ des voix, Inès {{if:u==10|un dixième|{{if:u==20|un cinquième|{{if:u==25|un quart|{{if:u==30|trois dixièmes|{{if:u==40|deux cinquièmes|{{if:u==50|la moitié|trois cinquièmes}}}}}}}}}}}} des voix, et Karim obtient le reste.\n\nQui a eu le plus de voix ?\n\n```choix\n- Léa\n- Hugo\n- Inès\n- Karim\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "10|20|25|30|40|50|60"
+				},
+				{
+					"name": "u",
+					"expression": "10|20|25|30|40|50|60"
+				},
+				{
+					"name": "q",
+					"expression": "10..30"
+				},
+				{
+					"name": "r",
+					"expression": "eval:100-w-u-q"
+				},
+				{
+					"name": "m",
+					"expression": "eval:max(max(w,q),max(u,r))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:min(min(w,q),min(u,r))"
+				}
+			],
+			"conditions": ["w != u", "w != q", "u != q", "r >= 5", "r != w", "r != q", "r != u"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==m|0|{{if:q==m|1|{{if:u==m|2|3}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour comparer, on écrit toutes les parts sous la même forme, par exemple en pourcentages : Léa a {{if:w==10|$10\\,\\%$|{{if:w==20|$20\\,\\%$|{{if:w==25|$25\\,\\%$|{{if:w==30|$30\\,\\%$|{{if:w==40|$40\\,\\%$|{{if:w==50|$50\\,\\%$|$60\\,\\%$}}}}}}}}}}}}, Hugo a $ {{q}}\\,\\% $, Inès a {{if:u==10|$10\\,\\%$|{{if:u==20|$20\\,\\%$|{{if:u==25|$25\\,\\%$|{{if:u==30|$30\\,\\%$|{{if:u==40|$40\\,\\%$|{{if:u==50|$50\\,\\%$|$60\\,\\%$}}}}}}}}}}}}.",
+					"Le reste de Karim est ce qui manque pour atteindre $100\\,\\%$ : $$ 100-{{w}}-{{u}}-{{q}}=\\textcolor{{{color:primary.0}}}{{{r}}\\,\\%} $$",
+					"Le candidat qui a le plus de voix est $\\textcolor{{{color:primary.0}}}{\\text{{{if:w==m|Léa|{{if:q==m|Hugo|{{if:u==m|Inès|Karim}}}}}}}}$, avec $\\textcolor{{{color:primary.0}}}{{{m}}\\,\\%}$ des voix."
+				]
+			},
+			"hint": "Écris chaque part sous la même forme (des pourcentages, par exemple), sans oublier celle du candidat dont l'énoncé ne donne pas la part : elle se déduit des autres."
+		},
+		{
+			"statement": "Quatre candidats se présentent à une élection. Léa obtient {{if:w==10|un dixième|{{if:w==20|un cinquième|{{if:w==25|un quart|{{if:w==30|trois dixièmes|{{if:w==40|deux cinquièmes|{{if:w==50|la moitié|trois cinquièmes}}}}}}}}}}}} des voix, Hugo $ {{q}}\\,\\% $ des voix, Inès {{if:u==10|un dixième|{{if:u==20|un cinquième|{{if:u==25|un quart|{{if:u==30|trois dixièmes|{{if:u==40|deux cinquièmes|{{if:u==50|la moitié|trois cinquièmes}}}}}}}}}}}} des voix, et Karim obtient le reste.\n\nQui a eu le moins de voix ?\n\n```choix\n- Léa\n- Hugo\n- Inès\n- Karim\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "10|20|25|30|40|50|60"
+				},
+				{
+					"name": "u",
+					"expression": "10|20|25|30|40|50|60"
+				},
+				{
+					"name": "q",
+					"expression": "10..30"
+				},
+				{
+					"name": "r",
+					"expression": "eval:100-w-u-q"
+				},
+				{
+					"name": "m",
+					"expression": "eval:max(max(w,q),max(u,r))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:min(min(w,q),min(u,r))"
+				}
+			],
+			"conditions": ["w != u", "w != q", "u != q", "r >= 5", "r != w", "r != q", "r != u"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==n|0|{{if:q==n|1|{{if:u==n|2|3}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour comparer, on écrit toutes les parts sous la même forme, par exemple en pourcentages : Léa a {{if:w==10|$10\\,\\%$|{{if:w==20|$20\\,\\%$|{{if:w==25|$25\\,\\%$|{{if:w==30|$30\\,\\%$|{{if:w==40|$40\\,\\%$|{{if:w==50|$50\\,\\%$|$60\\,\\%$}}}}}}}}}}}}, Hugo a $ {{q}}\\,\\% $, Inès a {{if:u==10|$10\\,\\%$|{{if:u==20|$20\\,\\%$|{{if:u==25|$25\\,\\%$|{{if:u==30|$30\\,\\%$|{{if:u==40|$40\\,\\%$|{{if:u==50|$50\\,\\%$|$60\\,\\%$}}}}}}}}}}}}.",
+					"Le reste de Karim est ce qui manque pour atteindre $100\\,\\%$ : $$ 100-{{w}}-{{u}}-{{q}}=\\textcolor{{{color:primary.0}}}{{{r}}\\,\\%} $$",
+					"Le candidat qui a le moins de voix est $\\textcolor{{{color:primary.0}}}{\\text{{{if:w==n|Léa|{{if:q==n|Hugo|{{if:u==n|Inès|Karim}}}}}}}}$, avec $\\textcolor{{{color:primary.0}}}{{{n}}\\,\\%}$ des voix."
+				]
+			},
+			"hint": "Écris chaque part sous la même forme (des pourcentages, par exemple), sans oublier celle du candidat dont l'énoncé ne donne pas la part : elle se déduit des autres."
+		},
+		{
+			"statement": "Dans chacune de trois classes, on regarde la proportion de filles.\n\n- Dans la classe A, il y a $ {{k}} $ filles sur $ {{n}} $ élèves.\n- Dans la classe B, il y a $ {{p}}\\,\\% $ de filles.\n- Dans la classe C, les $ \\dfrac{ {{a}} }{ {{b}} } $ des élèves sont des filles.\n\nQuelle classe a la plus grande proportion de filles ?\n\n```choix\n- la classe A\n- la classe B\n- la classe C\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|25|40|50"
+				},
+				{
+					"name": "k",
+					"expression": "5..45"
+				},
+				{
+					"name": "pp",
+					"expression": "6..14"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*pp"
+				},
+				{
+					"name": "b",
+					"expression": "5|8|10|20"
+				},
+				{
+					"name": "a",
+					"expression": "1..19"
+				},
+				{
+					"name": "va",
+					"expression": "eval:100*k/n"
+				},
+				{
+					"name": "vc",
+					"expression": "eval:100*a/b"
+				},
+				{
+					"name": "m",
+					"expression": "eval:max(max(va,p),vc)"
+				}
+			],
+			"conditions": [
+				"4*k > n",
+				"4*k < 3*n",
+				"4*a > b",
+				"4*a < 3*b",
+				"gcd(a,b) = 1",
+				"va != p",
+				"va != vc",
+				"p != vc"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:va==m|0|{{if:p==m|1|2}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour comparer, on écrit chaque proportion en pourcentage.",
+					"$$ \\text{Classe A : } \\dfrac{ {{k}} }{ {{n}} }={{eval:va;d}}\\,\\% $$",
+					"$$ \\text{Classe B : } {{p}}\\,\\% \\qquad \\text{Classe C : } \\dfrac{ {{a}} }{ {{b}} }={{eval:vc;d}}\\,\\% $$",
+					"La plus grande proportion est celle de la classe $\\textcolor{{{color:primary.0}}}{\\text{{{if:va==m|A|{{if:p==m|B|C}}}}}}$."
+				]
+			},
+			"hint": "Écris les trois proportions sous la même forme (des pourcentages, par exemple) avant de les comparer : une fraction se passe en pourcentage en la ramenant à un dénominateur égal à $100$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "25 %, 20 %, 40 %, reste 15 % : max",
+			"variationIndex": 0,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : Léa : un quart, le dénominateur le plus petit pris pour le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : Hugo : le seul pourcentage écrit pris pour le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : Karim : le reste oublié ou pris pour grand",
+			"variationIndex": 0,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "25 %, 20 %, 40 %, reste 15 % : min",
+			"variationIndex": 1,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : Léa : un quart pris pour la plus petite part",
+			"variationIndex": 1,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : Hugo : le pourcentage pris pour le plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : Inès : la fraction deux cinquièmes prise pour la plus petite",
+			"variationIndex": 1,
+			"variables": {
+				"w": "25",
+				"u": "40",
+				"q": "20",
+				"r": "15",
+				"m": "40",
+				"n": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "10 %, 12 %, 20 %, reste 58 % : le plus grand = Karim",
+			"variationIndex": 0,
+			"variables": {
+				"w": "10",
+				"u": "20",
+				"q": "12",
+				"r": "58",
+				"m": "58",
+				"n": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "10 %, 12 %, 20 %, reste 58 % : le plus petit = Léa",
+			"variationIndex": 1,
+			"variables": {
+				"w": "10",
+				"u": "20",
+				"q": "12",
+				"r": "58",
+				"m": "58",
+				"n": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Réponse vide : rien de coché",
+			"variationIndex": 0,
+			"variables": {
+				"w": "10",
+				"u": "20",
+				"q": "12",
+				"r": "58",
+				"m": "58",
+				"n": "10"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "12 sur 25 (48 %) contre 45 % et 3/8 : la classe A",
+			"variationIndex": 2,
+			"variables": {
+				"n": "25",
+				"k": "12",
+				"pp": "9",
+				"p": "45",
+				"b": "8",
+				"a": "3",
+				"va": "48",
+				"vc": "37.5",
+				"m": "48"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la classe B (le seul pourcentage)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "25",
+				"k": "12",
+				"pp": "9",
+				"p": "45",
+				"b": "8",
+				"a": "3",
+				"va": "48",
+				"vc": "37.5",
+				"m": "48"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : la classe C (le plus petit dénominateur plus grand)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "25",
+				"k": "12",
+				"pp": "9",
+				"p": "45",
+				"b": "8",
+				"a": "3",
+				"va": "48",
+				"vc": "37.5",
+				"m": "48"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "9 sur 20 (45 %) contre 55 % et 5/8 (62,5 %) : la classe C",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"k": "9",
+				"pp": "11",
+				"p": "55",
+				"b": "8",
+				"a": "5",
+				"va": "45",
+				"vc": "62.5",
+				"m": "62.5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : la classe A (plus de filles en effectif ?)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"k": "9",
+				"pp": "11",
+				"p": "55",
+				"b": "8",
+				"a": "5",
+				"va": "45",
+				"vc": "62.5",
+				"m": "62.5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la classe B",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"k": "9",
+				"pp": "11",
+				"p": "55",
+				"b": "8",
+				"a": "5",
+				"va": "45",
+				"vc": "62.5",
+				"m": "62.5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		}
+	]
+}

@@ -1,0 +1,868 @@
+{
+	"id": "11f91d46-82c7-4dca-8812-e85b7bd93ae2",
+	"title": "Pourcentage d'un pourcentage",
+	"description": "Ensembles emboîtés : la proportion d'une partie d'une partie est le produit des proportions ; retrouver une des deux proportions",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"reducedFractions": "strict"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p1)*(p2)/100;d}}"
+				}
+			],
+			"statement": "${{p1}}\\,\\%$ des {{if:g==0|élèves du lycée|salariés de l'entreprise}} {{if:g==0|sont en seconde|sont des cadres}} ; parmi eux, ${{p2}}\\,\\%$ {{if:g==0|sont demi-pensionnaires|travaillent à temps partiel}}.\n\nQuelle proportion des {{if:g==0|élèves du lycée|salariés de l'entreprise}} sont des {{if:g==0|élèves de seconde demi-pensionnaires|cadres à temps partiel}} ?\n\nProportion : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "p1",
+					"expression": "20|25|40|50|60|80"
+				},
+				{
+					"name": "p2",
+					"expression": "10|20|25|30|40|50|75"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre $p_2$ d'une partie qui représente $p_1$ du tout, c'est prendre $p_1\\times p_2$ du tout : les proportions se **multiplient**.",
+					"$\\dfrac{ {{p1}} }{100}\\times\\dfrac{ {{p2}} }{100}={{eval:(p1)/100;d}}\\times {{eval:(p2)/100;d}}={{eval:(p1)*(p2)/10000;d}}$, soit $\\textcolor{{{color:primary.0}}}{{{eval:(p1)*(p2)/100;d}}\\,\\%}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p2}}"
+				}
+			],
+			"statement": "${{p1}}\\,\\%$ des {{if:g==0|élèves du lycée|salariés de l'entreprise}} {{if:g==0|sont en seconde|sont des cadres}}. Les {{if:g==0|élèves de seconde demi-pensionnaires|cadres à temps partiel}} représentent ${{eval:(p1)*(p2)/100;d}}\\,\\%$ des {{if:g==0|élèves du lycée|salariés de l'entreprise}}.\n\nQuelle proportion {{if:g==0|des élèves de seconde|des cadres}} {{if:g==0|sont demi-pensionnaires|travaillent à temps partiel}} ?\n\nProportion : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "p1",
+					"expression": "20|25|40|50|80"
+				},
+				{
+					"name": "p2",
+					"expression": "10|20|25|30|40|50|75"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La proportion du tout est le produit : $\\dfrac{ {{p1}} }{100}\\times p=\\dfrac{ {{eval:(p1)*(p2)/100;d}} }{100}$.",
+					"$p=\\dfrac{ {{eval:(p1)*(p2)/100;d}} }{ {{p1}} }={{eval:(p2)/100;d}}$, soit $\\textcolor{{{color:primary.0}}}{{{p2}}\\,\\%}$."
+				]
+			}
+		},
+		{
+			"hint": "Prendre une proportion d'une partie qui est elle-même une proportion du tout : les deux proportions se multiplient.",
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{pn}} }{ {{pd}} }",
+					"expectedErrors": [
+						{
+							"label": "Proportions additionnées",
+							"answer": "\\dfrac{ {{eval:a*h+b*c}} }{ {{eval:b*h}} }",
+							"message": "Prendre une proportion d'une partie, c'est multiplier les deux proportions, pas les additionner."
+						},
+						{
+							"label": "Proportions divisées",
+							"answer": "\\dfrac{ {{eval:a*h}} }{ {{eval:b*c}} }",
+							"message": "Prendre une proportion d'une partie, c'est multiplier les deux proportions, pas les diviser."
+						},
+						{
+							"label": "Dénominateurs additionnés",
+							"answer": "\\dfrac{ {{eval:a*c}} }{ {{eval:b+h}} }",
+							"message": "Pour multiplier deux fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+						}
+					]
+				}
+			],
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ des {{if:g==0|élèves du lycée|salariés de l'entreprise}} {{if:g==0|sont en seconde|sont des cadres}} ; parmi eux, les $\\dfrac{ {{c}} }{ {{h}} }$ {{if:g==0|sont demi-pensionnaires|travaillent à temps partiel}}.\n\nQuelle proportion des {{if:g==0|élèves du lycée|salariés de l'entreprise}} sont des {{if:g==0|élèves de seconde demi-pensionnaires|cadres à temps partiel}} ? Réponds par une fraction irréductible.\n\nProportion : $?$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "ix",
+					"expression": "0..6"
+				},
+				{
+					"name": "jx",
+					"expression": "0..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(1)*(1-min(abs(ix-0),1))+(1)*(1-min(abs(ix-1),1))+(1)*(1-min(abs(ix-2),1))+(2)*(1-min(abs(ix-3),1))+(3)*(1-min(abs(ix-4),1))+(3)*(1-min(abs(ix-5),1))+(2)*(1-min(abs(ix-6),1))"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(2)*(1-min(abs(ix-0),1))+(3)*(1-min(abs(ix-1),1))+(4)*(1-min(abs(ix-2),1))+(5)*(1-min(abs(ix-3),1))+(4)*(1-min(abs(ix-4),1))+(10)*(1-min(abs(ix-5),1))+(3)*(1-min(abs(ix-6),1))"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(1)*(1-min(abs(jx-0),1))+(2)*(1-min(abs(jx-1),1))+(1)*(1-min(abs(jx-2),1))+(3)*(1-min(abs(jx-3),1))+(1)*(1-min(abs(jx-4),1))+(3)*(1-min(abs(jx-5),1))+(1)*(1-min(abs(jx-6),1))+(2)*(1-min(abs(jx-7),1))"
+				},
+				{
+					"name": "h",
+					"expression": "eval:(3)*(1-min(abs(jx-0),1))+(3)*(1-min(abs(jx-1),1))+(5)*(1-min(abs(jx-2),1))+(5)*(1-min(abs(jx-3),1))+(4)*(1-min(abs(jx-4),1))+(4)*(1-min(abs(jx-5),1))+(2)*(1-min(abs(jx-6),1))+(5)*(1-min(abs(jx-7),1))"
+				},
+				{
+					"name": "pg",
+					"expression": "eval:gcd(a*c,b*h)"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:a*c/pg"
+				},
+				{
+					"name": "pd",
+					"expression": "eval:b*h/pg"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre $\\dfrac{ {{c}} }{ {{h}} }$ d'une partie qui représente $\\dfrac{ {{a}} }{ {{b}} }$ du tout, c'est prendre $\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{h}} }$ du tout : les proportions se **multiplient**.",
+					"$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{h}} }=\\dfrac{ {{eval:a*c}} }{ {{eval:b*h}} }{{if:pg>1|=\\dfrac{ {{pn}} }{ {{pd}} }|}}$, soit $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{pn}} }{ {{pd}} }}$ des {{if:g==0|élèves du lycée|salariés de l'entreprise}}."
+				]
+			},
+			"requiredForm": "fraction"
+		},
+		{
+			"hint": "La proportion du tout est le produit des deux proportions : cherche le nombre qui, multiplié par $\\dfrac{ {{a}} }{ {{b}} }$, donne $\\dfrac{ {{pn}} }{ {{pd}} }$.",
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{c}} }{ {{h}} }",
+					"expectedErrors": [
+						{
+							"label": "Proportions multipliées",
+							"answer": "\\dfrac{ {{eval:a*pn}} }{ {{eval:b*pd}} }",
+							"message": "La proportion du tout est le produit des deux proportions : pour retrouver la seconde, divise la proportion du tout par la première."
+						},
+						{
+							"label": "Division inversée",
+							"answer": "\\dfrac{ {{eval:a*pd}} }{ {{eval:b*pn}} }",
+							"message": "Divise la proportion du tout par la première proportion, et pas l'inverse."
+						},
+						{
+							"label": "Proportions soustraites",
+							"answer": "\\dfrac{ {{eval:a*pd-b*pn}} }{ {{eval:b*pd}} }",
+							"message": "Les proportions ne se soustraient pas : la proportion du tout est le produit des deux proportions."
+						}
+					]
+				}
+			],
+			"statement": "Les $\\dfrac{ {{a}} }{ {{b}} }$ des {{if:g==0|élèves du lycée|salariés de l'entreprise}} {{if:g==0|sont en seconde|sont des cadres}}. Les {{if:g==0|élèves de seconde demi-pensionnaires|cadres à temps partiel}} représentent les $\\dfrac{ {{pn}} }{ {{pd}} }$ des {{if:g==0|élèves du lycée|salariés de l'entreprise}}.\n\nQuelle proportion {{if:g==0|des élèves de seconde|des cadres}} {{if:g==0|sont demi-pensionnaires|travaillent à temps partiel}} ? Réponds par une fraction irréductible.\n\nProportion : $?$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "ix",
+					"expression": "0..6"
+				},
+				{
+					"name": "jx",
+					"expression": "0..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(1)*(1-min(abs(ix-0),1))+(1)*(1-min(abs(ix-1),1))+(1)*(1-min(abs(ix-2),1))+(2)*(1-min(abs(ix-3),1))+(3)*(1-min(abs(ix-4),1))+(3)*(1-min(abs(ix-5),1))+(2)*(1-min(abs(ix-6),1))"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(2)*(1-min(abs(ix-0),1))+(3)*(1-min(abs(ix-1),1))+(4)*(1-min(abs(ix-2),1))+(5)*(1-min(abs(ix-3),1))+(4)*(1-min(abs(ix-4),1))+(10)*(1-min(abs(ix-5),1))+(3)*(1-min(abs(ix-6),1))"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(1)*(1-min(abs(jx-0),1))+(2)*(1-min(abs(jx-1),1))+(1)*(1-min(abs(jx-2),1))+(3)*(1-min(abs(jx-3),1))+(1)*(1-min(abs(jx-4),1))+(3)*(1-min(abs(jx-5),1))+(1)*(1-min(abs(jx-6),1))+(2)*(1-min(abs(jx-7),1))"
+				},
+				{
+					"name": "h",
+					"expression": "eval:(3)*(1-min(abs(jx-0),1))+(3)*(1-min(abs(jx-1),1))+(5)*(1-min(abs(jx-2),1))+(5)*(1-min(abs(jx-3),1))+(4)*(1-min(abs(jx-4),1))+(4)*(1-min(abs(jx-5),1))+(2)*(1-min(abs(jx-6),1))+(5)*(1-min(abs(jx-7),1))"
+				},
+				{
+					"name": "pg",
+					"expression": "eval:gcd(a*c,b*h)"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:a*c/pg"
+				},
+				{
+					"name": "pd",
+					"expression": "eval:b*h/pg"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La proportion du tout est le produit des deux proportions : $\\dfrac{ {{a}} }{ {{b}} }\\times p=\\dfrac{ {{pn}} }{ {{pd}} }$.",
+					"$p=\\dfrac{ {{pn}} }{ {{pd}} }\\div\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{pn}} }{ {{pd}} }\\times\\dfrac{ {{b}} }{ {{a}} }=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{c}} }{ {{h}} }}$."
+				]
+			},
+			"requiredForm": "fraction"
+		},
+		{
+			"statement": "{{if:s1==0|La moitié|{{if:s1==1|Un tiers|{{if:s1==2|Un quart|{{if:s1==3|Trois cinquièmes|Un dixième}}}}}}}} des élèves d'un collège sont en sixième ; parmi eux, {{if:s2==0|la moitié|{{if:s2==1|un tiers|{{if:s2==2|un quart|{{if:s2==3|trois cinquièmes|un dixième}}}}}}}} font de l'escrime.\n\nQuelle proportion des élèves du collège sont des élèves de sixième qui font de l'escrime ? Réponds par une fraction irréductible ou un nombre décimal.\n\nProportion : $?$",
+			"variables": [
+				{
+					"name": "s1",
+					"expression": "0..4"
+				},
+				{
+					"name": "s2",
+					"expression": "0..4"
+				},
+				{
+					"name": "na1",
+					"expression": "eval:(1)*(1-min(abs(s1-0),1))+(1)*(1-min(abs(s1-1),1))+(1)*(1-min(abs(s1-2),1))+(3)*(1-min(abs(s1-3),1))+(1)*(1-min(abs(s1-4),1))"
+				},
+				{
+					"name": "da1",
+					"expression": "eval:(2)*(1-min(abs(s1-0),1))+(3)*(1-min(abs(s1-1),1))+(4)*(1-min(abs(s1-2),1))+(5)*(1-min(abs(s1-3),1))+(10)*(1-min(abs(s1-4),1))"
+				},
+				{
+					"name": "na2",
+					"expression": "eval:(1)*(1-min(abs(s2-0),1))+(1)*(1-min(abs(s2-1),1))+(1)*(1-min(abs(s2-2),1))+(3)*(1-min(abs(s2-3),1))+(1)*(1-min(abs(s2-4),1))"
+				},
+				{
+					"name": "da2",
+					"expression": "eval:(2)*(1-min(abs(s2-0),1))+(3)*(1-min(abs(s2-1),1))+(4)*(1-min(abs(s2-2),1))+(5)*(1-min(abs(s2-3),1))+(10)*(1-min(abs(s2-4),1))"
+				},
+				{
+					"name": "g3",
+					"expression": "eval:gcd((na1)*(na2),(da1)*(da2))"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:(na1)*(na2)/(g3)"
+				},
+				{
+					"name": "pd",
+					"expression": "eval:(da1)*(da2)/(g3)"
+				}
+			],
+			"conditions": ["s1 != s2", "mod(pd,3) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{pn}} }{ {{pd}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:(na1)*(da2)+(na2)*(da1)}} }{ {{eval:(da1)*(da2)}} }",
+							"message": "Tu as additionné les deux proportions : prendre une proportion d'une partie du tout, c'est multiplier les deux proportions.",
+							"label": "Proportions additionnées"
+						},
+						{
+							"answer": "\\dfrac{ {{na1}} }{ {{da1}} }",
+							"message": "Tu as donné la première proportion seulement : la seconde est une proportion de cette partie, pas du tout.",
+							"label": "Première proportion seule"
+						},
+						{
+							"answer": "\\dfrac{ {{na2}} }{ {{da2}} }",
+							"message": "Tu as donné la seconde proportion seulement : elle porte sur la partie, pas sur le tout.",
+							"label": "Seconde proportion seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre {{if:s2==0|la moitié|{{if:s2==1|un tiers|{{if:s2==2|un quart|{{if:s2==3|trois cinquièmes|un dixième}}}}}}}} d'une partie qui représente $\\dfrac{ {{na1}} }{ {{da1}} }$ du tout, c'est multiplier les deux proportions.",
+					"$\\dfrac{ {{na1}} }{ {{da1}} }\\times\\dfrac{ {{na2}} }{ {{da2}} }=\\dfrac{ {{eval:(na1)*(na2)}} }{ {{eval:(da1)*(da2)}} }{{if:g3>1|=\\dfrac{ {{pn}} }{ {{pd}} }|}}$, soit $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{pn}} }{ {{pd}} }}={{eval:(pn)/(pd);d}}$."
+				]
+			},
+			"hint": "Prendre une proportion d'une partie du tout : quelle opération relie les deux proportions ?"
+		},
+		{
+			"statement": "Un élève consacre ${{p1}}\\,\\%$ de sa journée à ses devoirs, et il utilise ${{p2}}\\,\\%$ de ce temps pour préparer un exposé.\n\nQuelles expressions calculent la part de la journée consacrée à l'exposé ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{p1}} }{100}\\times {{p2}}\\,\\%$\n- $\\dfrac{ {{p2}} }{100}\\times {{p1}}\\,\\%$\n- ${{eval:max(p1,p2)}}\\,\\%-{{eval:min(p1,p2)}}\\,\\%$\n- ${{p1}}\\,\\%+{{p2}}\\,\\%$\n- On ne peut pas savoir sans connaître la durée de la journée.\n```",
+			"variables": [
+				{
+					"name": "p1",
+					"expression": "20|25|30|40|50"
+				},
+				{
+					"name": "p2",
+					"expression": "20|25|40|50|60|75|80"
+				}
+			],
+			"conditions": ["p1 != p2"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre ${{p2}}\\,\\%$ d'un temps qui représente ${{p1}}\\,\\%$ de la journée, c'est multiplier les deux proportions : la part de la journée est $\\dfrac{ {{p1}} }{100}\\times\\dfrac{ {{p2}} }{100}={{eval:(p1)*(p2)/10000;d}}$.",
+					"Les deux premières expressions sont ce produit, dans un ordre ou dans l'autre, avec un pourcentage et un nombre décimal : elles **conviennent**.",
+					"Une différence ou une somme de pourcentages ne **convient pas** : elle ne dit rien de la part d'une partie. Et on n'a pas besoin de la durée de la journée : les proportions se multiplient quelle que soit la durée."
+				]
+			},
+			"hint": "Prendre une proportion d'une partie du tout : quelle opération relie les deux proportions ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "0",
+				"p1": "40",
+				"p2": "25"
+			},
+			"description": "40 % puis 25 % : 10 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"g": "0",
+				"p1": "40",
+				"p2": "25"
+			},
+			"description": "Erreur : somme (65)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"g": "0",
+				"p1": "40",
+				"p2": "25"
+			},
+			"description": "Erreur : produit sans diviser (1000)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "1",
+				"p1": "60",
+				"p2": "75"
+			},
+			"description": "60 % puis 75 % : 45 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "0",
+				"p1": "40",
+				"p2": "25"
+			},
+			"description": "Inverse : 10 % sur 40 % → 25 %",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"g": "0",
+				"p1": "40",
+				"p2": "25"
+			},
+			"description": "Erreur : différence (30)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v3 : 2/5 × 3/4 = 3/10",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v3 : 3/10 en écriture décimale 0,3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{6}{20}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v3 : produit non simplifié 6/20",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{23}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre une proportion d'une partie, c'est multiplier les deux proportions, pas les additionner."
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v3 : somme 23/20",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre une proportion d'une partie, c'est multiplier les deux proportions, pas les diviser."
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v3 : division 8/15",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{6}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour multiplier deux fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v3 : dénominateurs additionnés 6/9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour multiplier deux fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v3 : dénominateurs additionnés, simplifié 2/3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"g": "1",
+				"h": "5",
+				"ix": "1",
+				"jx": "3",
+				"pd": "5",
+				"pg": "3",
+				"pn": "1"
+			},
+			"description": "v3 : 1/3 × 3/5 = 1/5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v4 : 3/10 ÷ 2/5 = 3/4",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{15}{20}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v4 : non simplifié 15/20",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la proportion du tout par la première proportion, et pas l'inverse."
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v4 : division inversée 4/3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les proportions ne se soustraient pas : la proportion du tout est le produit des deux proportions."
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v4 : différence 2/5 − 3/10 = 1/10",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La proportion du tout est le produit des deux proportions : pour retrouver la seconde, divise la proportion du tout par la première."
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3",
+				"g": "0",
+				"h": "4",
+				"ix": "3",
+				"jx": "5",
+				"pd": "10",
+				"pg": "2",
+				"pn": "3"
+			},
+			"description": "v4 : produit 2/5 × 3/10 = 3/25",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"g": "1",
+				"h": "5",
+				"ix": "1",
+				"jx": "3",
+				"pd": "5",
+				"pg": "3",
+				"pn": "1"
+			},
+			"description": "v4 : 1/5 ÷ 1/3 = 3/5",
+			"variationIndex": 3
+		},
+		{
+			"description": "Un quart puis la moitié : 1/8",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{8}"]
+		},
+		{
+			"description": "Même proportion en décimal",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}125"]
+		},
+		{
+			"description": "Pourcentage : refusé par le modèle (contrainte `percent`)",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["12{,}5\\%"]
+		},
+		{
+			"description": "Trois cinquièmes d'un tiers : 1/5",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "3",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{5}"]
+		},
+		{
+			"description": "1/5 en décimal",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "3",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}2"]
+		},
+		{
+			"description": "Fraction non réduite 2/16 : refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["reducedFractions", "form"]
+			},
+			"answers": ["\\frac{2}{16}"]
+		},
+		{
+			"description": "Erreur : 1/4 + 1/2 = 3/4",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux proportions : prendre une proportion d'une partie du tout, c'est multiplier les deux proportions."
+			},
+			"answers": ["\\frac{3}{4}"]
+		},
+		{
+			"description": "Erreur : la première proportion (1/4)",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la première proportion seulement : la seconde est une proportion de cette partie, pas du tout."
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Erreur : la seconde proportion (1/2)",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "2",
+				"s2": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la seconde proportion seulement : elle porte sur la partie, pas sur le tout."
+			},
+			"answers": ["\\frac{1}{2}"]
+		},
+		{
+			"description": "Choix : les deux produits cochés",
+			"variationIndex": 5,
+			"variables": {
+				"p1": "25",
+				"p2": "80"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Choix : un produit seulement",
+			"variationIndex": 5,
+			"variables": {
+				"p1": "25",
+				"p2": "80"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix : la différence cochée",
+			"variationIndex": 5,
+			"variables": {
+				"p1": "25",
+				"p2": "80"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix : les deux produits et la somme",
+			"variationIndex": 5,
+			"variables": {
+				"p1": "25",
+				"p2": "80"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;3"]
+		},
+		{
+			"description": "Choix : « on ne peut pas savoir »",
+			"variationIndex": 5,
+			"variables": {
+				"p1": "25",
+				"p2": "80"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4"]
+		}
+	]
+}
