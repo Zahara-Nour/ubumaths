@@ -220,15 +220,23 @@ export function buildAnswerOf(
 		return { answer: expectedYohakuAnswer(node.spec) };
 	}
 	if (kind === 'python') {
-		// Programme Python : la fonction, la solution de l'auteur, les essais et les exigences
-		// (le navigateur rejoue les deux programmes sur chaque essai)
+		// Programme Python : la fonction, la solution de l'auteur, les essais, les exigences et
+		// la tolérance (le navigateur rejoue les deux programmes sur chaque essai)
 		const node = parsePythonAEcrireContent(source);
 		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
 		if (node.errors.length > 0 || node.spec === null) {
 			return { errors: node.errors.map((e) => e.message) };
 		}
-		const { fonction, solution, essais, exiger } = node.spec;
-		return { answer: expectedPythonAnswer({ fonction, solution, essais, exiger }) };
+		const { fonction, solution, essais, exiger, tolerance } = node.spec;
+		return {
+			answer: expectedPythonAnswer({
+				fonction,
+				solution,
+				essais,
+				exiger,
+				...(tolerance !== undefined && { tolerance })
+			})
+		};
 	}
 	if (kind === 'line') {
 		const { node, errors } = parseNumberLineContent(source);

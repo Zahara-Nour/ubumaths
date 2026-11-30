@@ -98,6 +98,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 
 ## 4. Livré (pour mémoire)
 
+Tolérance de la case « programme Python » (sans numéro : clé `tolérance: 1e-9` du bloc ` ```python-a-ecrire ` ; deux décimaux sont égaux si leur écart, absolu ou relatif, est au plus la tolérance ; sans elle, `(x + a/x)/2` et `x - (x**2 - a)/(2*x)` étaient comptés différents ; besoin du lot 3, analyse, du chantier `questions-1spe-programmes`, choix de David du 2026-11-30 ; PR à venir, 2026-11-30).
+
 Losange à construire dans la figure à compléter (ancien n° 106 : `losange A ; B ; C ; D : AB = 5 cm ; AC = 8 cm`, diagonale [AC] tracée, B et D au compas ouvert sur la règle ; ou `losange A ; B ; C ; D : DAB = 60`, [AB] tracé, D au rapporteur et à la règle, C au compas ; juge du résultat, les deux côtés justes, papier uni, seul dans la figure ; CM2-094, 6-170) — #3448, 2026-11-30, lot `triangle-losange`.
 
 Case jugée par appartenance à un ensemble (ancien n° 90 : règle `{ "type": "ensemble", "ensemble": "]-1;0[ \\cup ]2;3[" }` en `validationRules`, avec `rulesSuffice` pour « donne une valeur de k telle que f(x) = k ait exactement 2 solutions » ; notation de classe, variables `{{m}}` (négatives mises entre parenthèses) et `{{eval:…}}`, valeurs exclues par `\setminus \{…\}` ; appartenance exacte ; message neutre « Cette valeur ne convient pas. » ou la `description` de l'auteur, jamais les bornes ; ensemble illisible, vide ou à variable inconnue → tirage refusé ; 2-336, 2-492) — #3447, 2026-11-30, lot `case-ensemble`.

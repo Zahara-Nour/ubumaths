@@ -187,7 +187,11 @@ function configFor(
 			kind: 'reference_solution',
 			function_name: expected.fonction,
 			reference_code: expected.solution,
-			generator: { code: argumentsTuple(essai), count: 1, seed: 0 }
+			generator: { code: argumentsTuple(essai), count: 1, seed: 0 },
+			// Écart absolu OU relatif (le seuil retenu est le plus grand des deux)
+			...(expected.tolerance !== undefined && {
+				tolerance: { eps_abs: expected.tolerance, eps_rel: expected.tolerance }
+			})
 		},
 		timeout_ms: PYTHON_CASE_TIMEOUT_MS
 	};

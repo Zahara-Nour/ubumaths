@@ -56,6 +56,14 @@ describe('réponse attendue', () => {
 			readExpectedPythonAnswer(expectedPythonAnswer({ ...ATTENDU, exiger: ['récursif' as never] }))
 		).toBeNull();
 	});
+
+	it('tolérance gardée à l’aller-retour ; nulle, négative ou plus grande que 0,001 : null', () => {
+		const avec = { ...ATTENDU, tolerance: 1e-9 };
+		expect(readExpectedPythonAnswer(expectedPythonAnswer(avec))).toEqual(avec);
+		for (const tolerance of [0, -1e-9, 0.01]) {
+			expect(readExpectedPythonAnswer(expectedPythonAnswer({ ...ATTENDU, tolerance }))).toBeNull();
+		}
+	});
 });
 
 describe('pythonAnswerForTrace : la trace tient sous la borne de la base (2 000 caractères par case)', () => {
