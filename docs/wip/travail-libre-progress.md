@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 en cours (aucun code)._
+_Mis à jour le 2026-11-30, PR 1 en cours._
 
-- **État** : phase 0 ; décisions 1 à 3 tranchées (ci-dessous), maquettes publiées ; aucun worktree.
-- **Prochaine action** : obtenir les réponses aux questions ouvertes, puis écrire les comportements (nominal / limite / erreur).
-- **En attente de David** : maquette retenue, notions hors programme, question d'accès, validation des comportements.
-- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 (0 ligne) : « Vu en classe » sera vide tant que les séances ne sont pas cochées.
-- **Worktree / branche** : aucun.
+- **État** : phase 0 validée (décisions 1 à 4) ; PR 1 (catalogue déplacé à `/automaths/catalogue`) codée et commitée sur la branche, pas poussée ; tests serveur verts (196) ; tests navigateur (`automaths/`, démo, Sidebar) à RELANCER : leur sortie a été perdue.
+- **Prochaine action** : finir la DoD de la PR 1 (autofix, `check:incremental`, cliquet, `voir`), ouvrir la PR, merger ; puis PR 2 (page de travail libre, sans « Vu en classe »).
+- **En attente de David** : rien.
+- **Pièges en cours** : `journal_entry_points` vide en prod au 2026-11-30 : « Vu en classe » vide tant que les séances ne sont pas cochées. Liens de la visite du Royaume pointés sur le catalogue en PR 1 (les tests exigent un `+page.svelte`) : les ramener à `/automaths` en PR 2, avec le plan du site.
+- **Worktree / branche** : `../ubumaths-wt-travail-libre` · `feat/travail-libre-catalogue`.
 
 ## Demande de David (2026-11-30)
 
@@ -35,20 +35,54 @@ ou `auto` par les activités et ressources citées) → `curriculum_points.node_
    David cochera les points du programme dans le cahier de texte.
 2. **Notions pas encore vues en classe : accessibles, en retrait** (bulles plus pâles), jamais
    cachées (David : « je te suis », 2026-11-30).
-
 3. **Recos suivies** (David : « je suis tes recos », 2026-11-30) :
    - `/automaths` devient la page de travail libre ; le catalogue du prof passe à
      `/automaths/catalogue`.
-   - Choix du thème : roue des branches, puis nuage de bulles des notions de la branche.
-     Maquettes A/B/C publiées pour confirmation : https://claude.ai/artifact/5p4UevNLBJ9UHnt8JDFyNL
-   - Tirage au hasard seul en v1 ; listes préparées dans une deuxième PR.
+   - Tirage au hasard seul en v1 ; listes préparées dans une PR à part.
    - Progression de l'élève colorée sur la roue : plus tard.
    - Forme par défaut : Saisie, avec Flash-cards et Contrôle blanc à côté.
+4. **Phase 0 validée** (David : « excellente la maquette ! je suis tes recos », 2026-11-30) :
+   - **Maquette A** : roue des branches → nuage de bulles des notions → feuille de lancement
+     (sous-notions en pastilles, forme). https://claude.ai/artifact/5p4UevNLBJ9UHnt8JDFyNL
+   - **Question d'accès : oui.** Un élève pourra lire les points du programme cochés sur les
+     séances **publiées et passées** de ses classes **actives** (comme `journal_entry_homework`) ;
+     rien d'une séance non publiée ou future, rien d'une autre classe.
+   - **Notions hors programme : pas montrées en v1.**
+   - Comportements validés :
+     - élève : roue de son niveau (`profiles.grade`) ; branche avec une notion vue en classe =
+       pastille orange ; bulle vue en classe vive, bordure orange d'autant plus épaisse que la
+       séance est récente ; notions pas vues pâles mais touchables ;
+     - visiteur : choisit son niveau une fois (`localStorage`), programme entier, sans « vu » ;
+     - prof : `/automaths` = même page + lien vers le catalogue ; son menu → `/automaths/catalogue` ;
+     - lancement : affiner par sous-notion, forme (Saisie par défaut) ; 10 questions des modèles
+       publiés, faciles → difficiles, un modèle répété seulement s'il en manque ; tirage neuf à
+       chaque lancement ;
+     - notion de moins de 4 modèles : série plus courte (3 fois chaque modèle au plus) + message ;
+     - élève sans classe / cahier vide / début d'année : même page sans « vu » ; élève sans
+       niveau : le choisit comme un visiteur ; années d'avant : lien discret sous la roue ;
+     - anciens liens `/automaths?niveau=…` → `/automaths/catalogue` avec les mêmes réglages ;
+     - modèles non chargés : « Impossible de charger les questions » + « Réessayer » ; cahier
+       illisible : page sans « vu », jamais bloquant.
 
-## Questions ouvertes
+## Découpage
 
-- Notions hors programme : montrées (grisées) ou non ? (pas de reco donnée : à reposer)
-- Question d'accès (avant tout SQL) : l'élève ne lit pas `journal_entry_points` (policy prof
-  seulement) ; il lit déjà les séances publiées et passées de ses classes actives
-  (`class_journal_entries`) et leurs devoirs (`journal_entry_homework`).
-- Validation des comportements de phase 0 (message du 2026-11-30).
+- **PR 1** : catalogue déplacé à `/automaths/catalogue` ; `/automaths` y renvoie (307, réglages
+  gardés) en attendant la PR 2. Sans base de données.
+- **PR 2** : page de travail libre à `/automaths` (roue, nuage, lancement, tirage) pour visiteur,
+  élève et prof, sans « Vu en classe ». Redirection gardée seulement pour les anciens liens à
+  réglages.
+- **PR 3** : « Vu en classe » : migration (lecture élève de `journal_entry_points`), tests
+  d'intégration, revue sécurité.
+- **PR 4** : listes préparées (série rattachée à une notion).
+
+## Historique
+
+### 2026-11-30 — PR 1, réalisation
+
+- `catalogue/+page.svelte` et ses tests déplacés (`git mv`) ; adresse réécrite sur
+  `/automaths/catalogue` ; `/automaths/+page.ts` redirige (307, `url.search` gardé).
+- Liens : panier (« Retour au catalogue »), « Composer une série » (prof), démo des questions,
+  visite du Royaume (3 liens + vue prof), plan du site ; vérifications `e2e/` repointées.
+- Tests : `page-redirection.test.ts` (2, rouge avant le code) ; chemin `/automaths/catalogue`
+  ajouté à `catalogue-adresse-notion` (rouge avant). Doc : `questions.md`, carte des
+  fonctionnalités, `CONTEXT.md`.

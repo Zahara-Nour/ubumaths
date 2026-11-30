@@ -219,7 +219,9 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   vaut pour la page entière, la série d'abord. Enfin « Points sans aucun modèle » : points du niveau
   dans ces notions, non archivés, qu'aucun modèle ne tague (`pointsWithoutTemplate`, sur les points
   de `loadReviewOverview`). L'arbre des programmes se replie (préférence du navigateur).
-- Automaths : catalogue rangé dans le navigateur selon l'**arbre des notions**
+- Automaths : catalogue (`/automaths/catalogue` depuis le chantier `travail-libre` ; `/automaths`
+  y renvoie, réglages de l'adresse gardés, en attendant la page de travail libre de l'élève) rangé
+  dans le navigateur selon l'**arbre des notions**
   (`src/lib/questions/catalogue.ts` : `buildCatalogue`) — branches, notions et sous-notions
   (rubriques) dans l'ordre de l'arbre (`position`, puis nom), puis par niveau et titre. **Navigation**
   (PR 3a, phase 0 du 2026-11-18) : liste des branches et notions à compteurs
@@ -240,8 +242,8 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   1re spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
   sont gardés dans l'adresse (`?niveau=4&inferieurs=1&notion=<id>`, sans entrée d'historique ; la
   notion désigne aussi sa branche ; notion inconnue ou absente au niveau choisi → première notion), et
-  retenus pour la visite (`sessionStorage`, clé `chiphre_automaths_adresse`) : revenu sur `/automaths`
-  sans paramètre (retour du panier), le catalogue reprend la dernière adresse. **Vue « Programme »**
+  retenus pour la visite (`sessionStorage`, clé `chiphre_automaths_adresse`) : revenu sur `/automaths/catalogue`
+  sans paramètre (retour du panier, « Retour au catalogue »), le catalogue reprend la dernière adresse. **Vue « Programme »**
   (PR 3b, phase 0 du 2026-11-18 ; `src/lib/questions/catalogue-programme.ts` : `buildProgramme`,
   `CatalogueProgrammeSections`) : bascule « Programme | Notions » (`aria-pressed`) dès que le niveau
   choisi a un programme, « Programme » par défaut ; « Tous les niveaux », ou une liste servie sans

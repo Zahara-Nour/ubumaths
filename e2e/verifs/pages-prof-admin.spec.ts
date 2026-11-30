@@ -782,7 +782,7 @@ test.describe('#1731 — présentation d’un carnet Python (/python-notebook/[i
 	}, testInfo) => {
 		const bag = collectErrors(page);
 		await openAs(browser, TEACHER, page);
-		const response = await page.goto('/automaths');
+		const response = await page.goto('/automaths/catalogue');
 		expect(response?.status()).toBeLessThan(400);
 		await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 		// WebKit (Safari, iPhone) : ~110 erreurs « access control checks » sur /api/teacher/classes et

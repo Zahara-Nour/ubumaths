@@ -726,13 +726,13 @@ test.describe('#2564 — INP : interaction lente relevée dans error_logs', { ta
 		await page.evaluate(() => {
 			const link = document.createElement('a');
 			link.id = 'verifs6-lien';
-			link.href = '/automaths';
+			link.href = '/automaths/catalogue';
 			link.textContent = 'Aller aux automaths';
 			link.style.cssText = 'position:fixed;top:140px;left:20px;z-index:99999;padding:8px';
 			document.body.append(link);
 		});
 		await page.locator('#verifs6-lien').click();
-		await page.waitForURL((url) => url.pathname === '/automaths');
+		await page.waitForURL((url) => url.pathname === '/automaths/catalogue');
 		expect(page.url()).not.toBe(clickPage);
 		await page.evaluate(() => {
 			Object.defineProperty(document, 'visibilityState', {
