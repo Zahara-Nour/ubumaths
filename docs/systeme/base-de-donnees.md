@@ -354,8 +354,8 @@ Code : `src/lib/questions/`, `src/lib/exercises/`, `src/lib/server/` (`exercises
   Une section de chapitre se masque (`chapter_sections.hidden`, chapitre seulement) :
   `section_masquee_propage` masque et dépublie son contenu, ou le réaffiche non publié ; un lien
   qui naît dans une section masquée naît masqué (migration `20261016103600`).
-- `class_journal_entries` → `journal_entry_activities` (exercice, question, évaluation, cours,
-  manuel), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
+- `class_journal_entries` → `journal_entry_activities` (exercice, série, évaluation, cours,
+  manuel ; question pour les séances d'avant l'outil 108), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
   `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_homework` et
   `journal_entry_points` des séances **publiées et passées** de ses classes **actives**, comme la
   séance elle-même ; `journal_entry_points` sert au « Vu en classe » du travail libre (migration

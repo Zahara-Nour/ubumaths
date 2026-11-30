@@ -50,6 +50,7 @@ async function reconcile(existing: { point_id: string; source: string }[] = []) 
 			case 'class_journal_entries':
 				return { data: { lesson_content: null, classes: { grade: '5' } } };
 			case 'journal_entry_homework':
+			case 'curriculum_point_automatismes':
 				return { data: [] };
 			case 'question_template_points':
 				return {

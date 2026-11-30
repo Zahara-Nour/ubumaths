@@ -8,7 +8,10 @@ import { buildSeriesLink } from '../../src/lib/validation/series';
  *
  * Tape au vrai clavier, dans la FlashCard d'un modèle de durée joué par le lien de série
  * public, « 2 Heures 15 Min », « 2 h et 15 min »… et lit l'état de la case (« Case 1 :
- * juste »). La bonne réponse est lue dans la correction d'une première réponse fausse.
+ * juste »). La graine 5 fixe l'énoncé (3 h 29 min + 39 min).
+ *
+ * Raccourcis de MathLive (2026-12-01) : dans un champ à case à unité, « Minutes » reste
+ * `Minutes` (avant : `M\in utes`, affiché « M ∈ utes »), « années » reste `années`.
  *
  * Rien n'est écrit en base : la série est jouée sans compte.
  */
@@ -92,4 +95,28 @@ test('outil 109 — durée composée : majuscules et « et » au vrai clavier', 
 		}
 	}
 	console.log(seen.join('\n'));
+});
+
+test('case à unité — les noms de durée restent en lettres (raccourcis de MathLive coupés)', async ({
+	page
+}) => {
+	test.setTimeout(120_000);
+	for (const [typed, stored] of [
+		['4 Heures 8 Minutes', '{4\\,Heures\\,8\\,Minutes}'],
+		['248 minutes', '{248\\,\\min utes}'],
+		['4 h 8 MIN', '{4\\,h\\,8\\,MIN}']
+	]) {
+		await openQuestion(page);
+		const result = await answer(page, typed);
+		expect(result.stored, typed).toContain(stored);
+		expect(result.state, typed).toBe('Case 1 : juste');
+		if (typed === '248 minutes') {
+			await page.screenshot({
+				path: '.captures/verifs/programme/case-unite-minutes-minuscules.png'
+			});
+		}
+		if (typed === '4 Heures 8 Minutes') {
+			await page.screenshot({ path: '.captures/verifs/programme/case-unite-minutes.png' });
+		}
+	}
 });
