@@ -12,9 +12,8 @@ _Mis à jour le 2026-11-30, 1c commité sur sa branche (PR pas encore ouverte)._
 
 - **État** : 1a (#3472) et 1b (#3479) mergés. Flèche déplacée + 1c faits et commités sur
   `feat/outil-figure-controles-1c` (§ 4) : tests verts, `check:incremental` 0, cliquet, lint:fast.
-- **Prochaine action** : revue Opus (`code-reviewer`) lancée sur la branche ; si son rapport n'est pas
-  noté au § 4, la relancer ; corriger ses findings (tests rouges d'abord), `merge origin/main`, ouvrir
-  la PR, `pnpm pr:merger <n>`. Puis la phase 0 de l'outil 71.
+- **Prochaine action** : revue faite et corrigée (§ 4) ; ouvrir la PR (si pas encore ouverte),
+  `pnpm pr:merger <n>`. Puis la phase 0 de l'outil 71.
 - **En attente de David** : rien.
 - **Pièges en cours** : conflit de la ligne « Vérifié le… » de `docs/systeme/ubumark.md` à chaque
   fusion (prendre celle de `main`, remettre ses mentions, aucun marqueur). Serveur de dev sur 5176.
@@ -173,3 +172,10 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
   `construction-translation.test.ts` (3 rouges avant), écran
   `figure-a-completer-triangle-angle-non-adjacent.svelte.test.ts` (capture vue : message, 40° et 65°
   codés). Aide à l'écriture : un exemple. Chrome (Claude dans Chrome) ne répondait pas.
+- Revue Opus : aucun bloquant ; 1 important (angle calculé droit, `CAB = 40 ; ACB = 50` : message
+  d'auteur « l'angle droit en B … pas avec un autre angle » alors que l'auteur n'a pas écrit d'angle en
+  B) → message propre ; mineurs corrigés : message de la flèche seulement si la flèche est tracée
+  (`FigureShapes.vectors`), test « calcule d'abord l'angle en A ». 2 tests rouges avant. Laissés : la
+  flèche déplacée cache une image incomplète (corrigée au tour suivant) ; flèche déplacée trop longue
+  → message générique ; 105° (180 − 75) en B → « mesure 105° au lieu de 65° » ; `labelOf` écrit
+  toujours `ACB` (pas `BCA`).

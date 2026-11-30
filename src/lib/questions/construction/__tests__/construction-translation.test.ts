@@ -315,6 +315,22 @@ describe('translation : la flèche déplacée', () => {
 		});
 	});
 
+	it('revue : la flèche n’est pas tracée (A et B seuls) : pas de message de flèche', () => {
+		const sansFleche = figure().replace('u = vecteur(A, B)', '');
+		expect(judge(sansFleche, answer(...IMAGE, seg(4, 7, 7, 8)))).toEqual({
+			status: 'incorrect',
+			feedback: TRANSLATION_NOT_IN_PLACE_FEEDBACK
+		});
+	});
+
+	it('la flèche tracée en segment [AB] par l’auteur : même message', () => {
+		const withSegment = figure().replace('u = vecteur(A, B)', 'segment(A, B)');
+		expect(judge(withSegment, answer(...IMAGE, seg(4, 7, 7, 8)))).toEqual({
+			status: 'incorrect',
+			feedback: TRANSLATION_ARROW_MOVED_FEEDBACK
+		});
+	});
+
 	it('le message', () => {
 		expect(TRANSLATION_ARROW_MOVED_FEEDBACK).toBe(
 			'La flèche montre le glissement : elle ne se déplace pas.'

@@ -409,6 +409,12 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 				`triangle ${name} : ces deux angles ne font pas un triangle (${given.measure}° + ${third.measure}° = ${sum}°, il faut moins de 180°)`
 			);
 		}
+		// Revue : un angle calculé droit serait pris pour un angle droit donné par l'auteur
+		if (sum === 90) {
+			throw new LineError(
+				`triangle ${name} : l’angle en ${given.base} vaut 180 − ${given.measure} − ${third.measure} = 90° : un triangle rectangle se donne par son angle droit, construit à l’équerre (« ${given.base === a ? `${c}${a}${b}` : `${a}${b}${c}`} = 90 »)`
+			);
+		}
 		const computed: TriangleAngle = {
 			vertex: given.base,
 			base: given.vertex,

@@ -128,6 +128,8 @@ export interface FigureShapes {
 	readonly visiblePoints: ReadonlySet<string>;
 	/** Cercles visibles (outil n° 1) ; absent : aucun */
 	readonly circles?: readonly FigureCircle[];
+	/** Vecteurs tracés par deux points (`vecteur(A, B)`, outil n° 1) ; absent : aucun */
+	readonly vectors?: readonly Segment[];
 	readonly grid: FigureStep | null;
 	readonly window: FigureWindow | null;
 	/**
@@ -298,6 +300,10 @@ function translationSettingOf(
 	}
 	const vector = sub(to, from);
 	const transform: Transform = (p) => ({ x: p.x + vector.x + 0, y: p.y + vector.y + 0 });
+	// Revue : le message de la flèche déplacée seulement si la flèche est tracée
+	const arrowDrawn =
+		shapes.segments.some((s) => isArrow(s) && sides(s.owner) === 1) ||
+		(shapes.vectors ?? []).some((v) => near(v.a, from, eps) && near(v.b, to, eps));
 	return {
 		source,
 		figure: [...traced.map(({ a, b }) => ({ a, b })), arrow],
@@ -309,7 +315,7 @@ function translationSettingOf(
 		transform,
 		axis: null,
 		vector,
-		arrow: image(transform)(arrow)
+		...(arrowDrawn && { arrow: image(transform)(arrow) })
 	};
 }
 

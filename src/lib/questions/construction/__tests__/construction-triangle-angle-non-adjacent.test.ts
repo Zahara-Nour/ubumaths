@@ -124,6 +124,12 @@ describe('triangle par un angle opposé : lecture de l’en-tête', () => {
 		);
 	});
 
+	it('revue : l’angle calculé serait droit : message propre, pas « l’angle droit en B … »', () => {
+		const message = errorOf(figure('triangle ABC : CAB = 40 ; ACB = 50'));
+		expect(message).toMatch(/l’angle en B vaut 180 − 40 − 50 = 90°/);
+		expect(message).not.toMatch(/pas avec un autre angle/);
+	});
+
 	it('refuse l’angle en C avec une longueur', () => {
 		expect(
 			errorOf(
@@ -164,6 +170,14 @@ describe('triangle par un angle opposé : verdict', () => {
 		expect(judge(OPPOSITE, built(MARK_A, repere(B, A, 70, -1)))).toEqual({
 			status: 'incorrect',
 			feedback: wrongAngleTriangleFeedback('ABC', 70, 65)
+		});
+	});
+
+	it('revue : l’angle en C avec l’angle en B, 75° posé en A : « calcule d’abord l’angle en A »', () => {
+		const source = figure('triangle ABC : ABC = 65 ; BCA = 75');
+		expect(judge(source, built(repere(A, B, 75, 1), repere(B, A, 65, -1)))).toEqual({
+			status: 'incorrect',
+			feedback: thirdAngleFeedback(75, 'C', 'A')
 		});
 	});
 

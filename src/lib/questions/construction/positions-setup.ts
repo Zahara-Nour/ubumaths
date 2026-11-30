@@ -18,6 +18,7 @@ import { ConstructionAuthorError, type Position } from './judge';
 import { registerConstructionPositions, type ConstructionGeometry } from './positions';
 import type { ExpectedCircle, ExpectedLine, ExpectedPoints } from './point';
 import type { FigureCircle, FigureLine, FigureSegment, FigureShapes } from './symmetry';
+import type { Segment } from './polygon';
 import type { FigureHeader } from '#lib/ubumark/types/figure.ts';
 import {
 	centeredCircleOf,
@@ -123,6 +124,14 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 			circles.push({ ...circle, owner: element.id });
 		}
 	}
+	// Outil n° 1 : la flèche d'une translation (`vecteur(A, B)`)
+	const vectors: Segment[] = [];
+	for (const element of scene.elements) {
+		if (element.type !== 'vectorByPoints') continue;
+		const a = position(element.startId);
+		const b = position(element.endId);
+		if (a && b) vectors.push({ a, b });
+	}
 	const lines = new Map<string, FigureLine>();
 	for (const element of scene.figure.getAllElements()) {
 		const ends = straightEnds(element);
@@ -147,6 +156,7 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 		traits,
 		visiblePoints,
 		circles,
+		vectors,
 		grid: header.grid,
 		window: header.window
 	};
