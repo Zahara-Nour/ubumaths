@@ -114,12 +114,13 @@ function quadrillageTypst(scene: RobotScene, couleurs: readonly CaseColoree[] = 
 			const grise = scene.interdites.some((g) => memeCase(g, c));
 			const verte = scene.arrivee !== null && memeCase(scene.arrivee, c);
 			const coloree = couleurs.find((x) => memeCase(x, c));
+			// Une case colorée garde sa teinte, même d'arrivée (son bord vert épais la dit)
 			const fill = grise
 				? 'luma(150)'
-				: verte
-					? 'rgb("#b7e1bd")'
-					: coloree
-						? TEINTE[coloree.couleur]
+				: coloree
+					? TEINTE[coloree.couleur]
+					: verte
+						? 'rgb("#b7e1bd")'
 						: 'white';
 			parts.push(
 				place(

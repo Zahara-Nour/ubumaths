@@ -428,7 +428,7 @@ function blockAnswerName(kind: BuildKind): string {
 	if (kind === 'trig') return 'la mesure du point du cercle trigonométrique (placer:)';
 	if (kind === 'tortue') return 'le programme du bloc tortue (attendu:)';
 	if (kind === 'calcul') return 'le programme du bloc calcul (attendu:)';
-	if (kind === 'robot') return 'le code du robot (calculé d’après la scène)';
+	if (kind === 'robot') return 'le code du robot ou sa case d’arrivée (calculés d’après la scène)';
 	if (kind === 'labyrinthe') return 'le chemin du labyrinthe (tiré avec la grille)';
 	if (kind === 'yohaku') return 'les cases de la grille (la solution écrite dans le bloc)';
 	if (kind === 'motif') return 'la dernière étape du motif (dessinée dans le bloc)';

@@ -319,4 +319,28 @@ describe('buildSerie — robot à exécuter (outil n° 104)', () => {
 			/Code : \*\*avance de 3, pivote à gauche, avance de 2\*\*, le robot s’arrête sur la case verte\./
 		);
 	});
+
+	it('corrigé : robot ramené à son départ, le quadrillage reste lisible (pas d’arrivée sur le départ)', () => {
+		const retour = new Map([
+			[
+				'retour',
+				modele(
+					'retour',
+					[
+						'Où ?',
+						'',
+						'```robot',
+						'quadrillage: 4 x 4',
+						'départ: 2, 2',
+						'executer: → ↑ ← ↓',
+						'```'
+					].join('\n')
+				)
+			]
+		]);
+		const serie = buildSerie(retour, [{ templateId: 'retour', seed: 1 }]);
+		expect(serie.solution).not.toContain('arrivée:');
+		expect(serie.solution).not.toContain('executer:');
+		expect(serie.solution).toContain('le robot revient sur sa case de départ.');
+	});
 });

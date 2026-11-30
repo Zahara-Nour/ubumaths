@@ -612,8 +612,15 @@ function robotsAFiger(
 		const lu = corrige ? readExpectedRobotAnswer(attendue) : null;
 		if (corrige && lu === null) throw refus('robot à produire : réponse attendue illisible');
 		const arrivee = lu?.mode === 'executer' ? lu.scene.arrivee : null;
+		// Robot ramené à son départ : pas d'`arrivée:` (refusée sur le départ), le texte le dit
+		const auDepart =
+			arrivee !== null &&
+			lu !== null &&
+			arrivee.col === lu.scene.depart.col &&
+			arrivee.ligne === lu.scene.depart.ligne;
 		const corps = bloc.body
 			.filter((ligne) => !CASE_LINE.test(ligne) && !(corrige && PRODUIRE_LINE.test(ligne)))
+			.filter((ligne) => !(auDepart && EXECUTER_LINE.test(ligne)))
 			.map((ligne) => {
 				const executer = EXECUTER_LINE.exec(ligne);
 				if (!executer || arrivee === null) return ligne;
@@ -624,7 +631,7 @@ function robotsAFiger(
 			suite.push(
 				'',
 				lu.mode === 'executer'
-					? `Code : **${lu.solution}**, le robot s’arrête sur la case verte.`
+					? `Code : **${lu.solution}**, le robot ${auDepart ? 'revient sur sa case de départ' : 's’arrête sur la case verte'}.`
 					: `Un code juste : **${lu.solution}**`
 			);
 		}

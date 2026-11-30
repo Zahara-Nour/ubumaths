@@ -830,7 +830,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'trig') return 'cercle trigonométrique';
 	if (kind === 'tortue') return 'programme tortue';
 	if (kind === 'calcul') return 'programme de calcul';
-	if (kind === 'robot') return 'robot à produire';
+	if (kind === 'robot') return 'robot à produire ou à exécuter';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	if (kind === 'yohaku') return 'grille à remplir';
 	if (kind === 'motif') return 'motif à continuer';

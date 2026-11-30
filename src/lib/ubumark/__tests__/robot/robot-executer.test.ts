@@ -189,6 +189,12 @@ describe('PDF', () => {
 			bloc('quadrillage: 4 x 4', 'départ: 1, 1', 'couleurs: rouge 2, 3 ; bleu 4, 4')
 		);
 		expect(source).toMatch(/\[R\]/);
+		// Teinte gardée même sur la case verte d'un corrigé (son bord épais la dit)
+		const corrige = typst(
+			bloc('quadrillage: 4 x 4', 'départ: 1, 1', 'arrivée: 2, 3', 'couleurs: rouge 2, 3')
+		);
+		expect(corrige).toContain('rgb("#f4a6a6")');
+		expect(corrige).toContain('rgb("#2e7d32")');
 		expect(source).toMatch(/\[B\]/);
 	});
 });

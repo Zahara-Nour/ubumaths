@@ -195,7 +195,7 @@ describe('robot à produire : la case et sa réponse', () => {
 	it('bloc mal écrit : refusé au prof', () => {
 		expect(
 			generationErrors(template({ statement: robot('départ: 1, 1', 'produire: oui') }))
-		).toMatch(/Case 1 \(robot à produire\).*il manque la ligne quadrillage/);
+		).toMatch(/Case 1 \(robot à produire ou à exécuter\).*il manque la ligne quadrillage/);
 	});
 
 	it('`case:` écrite par le prof : refusée', () => {

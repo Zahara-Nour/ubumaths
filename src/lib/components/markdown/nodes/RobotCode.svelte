@@ -510,6 +510,7 @@
 		<div class="mx-auto w-full max-w-md">
 			<RobotQuadrillage
 				scene={spec}
+				couleurs={spec.couleurs}
 				chemin={trajet?.chemin ?? null}
 				bute={trajet?.bute ?? null}
 				{verdict}

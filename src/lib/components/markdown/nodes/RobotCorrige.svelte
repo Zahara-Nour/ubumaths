@@ -117,6 +117,7 @@
 		{#if eleve !== null}
 			<RobotQuadrillage
 				scene={spec}
+				couleurs={spec.couleurs}
 				chemin={eleve.trajet?.chemin ?? null}
 				bute={eleve.trajet?.bute ?? null}
 				verdict={correct}
@@ -131,7 +132,12 @@
 				<code class="robot-code">{answer}</code>
 			</p>
 		{:else}
-			<RobotQuadrillage scene={spec} chemin={cheminReference} label="Le trajet d’un code juste" />
+			<RobotQuadrillage
+				scene={spec}
+				couleurs={spec.couleurs}
+				chemin={cheminReference}
+				label="Le trajet d’un code juste"
+			/>
 		{/if}
 		{#if reference !== null}
 			<p class="text-sm">
