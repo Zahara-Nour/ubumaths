@@ -397,7 +397,7 @@ function evaluateValidationRules(
 			// Message de l'auteur : seulement si la règle a VRAIMENT jugé un nombre
 			// (une saisie illisible rend la règle inévaluable, pas « fausse »)
 			if (
-				rule.type === 'custom' &&
+				(rule.type === 'custom' || rule.type === 'ensemble') &&
 				rule.description &&
 				result.reason === rule.description &&
 				Number.isFinite(ctx.numericAnswer)

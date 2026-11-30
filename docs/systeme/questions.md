@@ -1686,8 +1686,13 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    bouton n'est jamais changée en QCM (`canBeChoice`) ; bouton réservé aux cases ordinaires de
    formule (ni opération, ni construction, ni bloc), sinon le tirage est en erreur.
 2. **`validationRules`** (précondition) : `divisor`, `multiple`, `range`, `equation_root`,
-   `equivalent`, `predicate` (`isPrime`, `isEven`…), `custom`. Une règle violée → faux, avec son
-   message français. `rulesSuffice` : les règles **décident seules**, `expectedAnswer` n'est plus
+   `equivalent`, `predicate` (`isPrime`, `isEven`…), `custom`, `ensemble`. Une règle violée → faux,
+   avec son message français. `ensemble` (outil 90, `ensemble-rule.ts`) : la réponse appartient à un
+   ensemble écrit en notation de classe, variables comprises (`]{{m}};{{M}}[ \setminus \{{{a}}\}`,
+   `]-1;0[ \cup ]2;3[`, `\{2;5\}`), lu par `readExpectedIntervals`, appartenance exacte
+   (`containsNode` : 1/3 ∉ ]0 ; 1/3[) ; message neutre « Cette valeur ne convient pas. » (jamais les
+   bornes) ou la `description` de l'auteur ; ensemble illisible, vide ou à variable inconnue → tirage
+   refusé (« Case n : règle ensemble, … »). `rulesSuffice` : les règles **décident seules**, `expectedAnswer` n'est plus
    qu'un exemple (« une réponse possible ») ; une case `rulesSuffice` sans règle est refusée
    (`rules-suffice.ts`).
 3. **Valeur** : équivalence (`areEquivalent`, avec les hypothèses `answerAssumptions` du modèle,
