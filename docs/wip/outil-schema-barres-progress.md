@@ -1,18 +1,19 @@
 ---
 title: Lot d'outils schema-barres (outils 33, puis 32)
 date: 2026-11-30
-status: outil 33 livré (#3467) ; outil 32 en phase 0
+status: outil 33 livré (#3467) ; outil 32 codé, PR à ouvrir
 ---
 
 # Lot `schema-barres` — outils 33, puis 32
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, phase 0 de l'outil 32 posée._
+_Mis à jour le 2026-11-30, outil 32 codé sur la branche, avant la PR._
 
-- **État** : outil 33 livré (#3467). Outil 32 : phase 0 écrite (§ 2), aucun code.
-- **Prochaine action** : réponse de David au § 2, puis tests rouges (parseur, cases, juge, scène).
-- **En attente de David** : les 5 questions du § 2.
+- **État** : outil 33 livré (#3467). Outil 32 codé, testé, vu à l'écran (§ 2.1) ; revue puis PR.
+- **Prochaine action** : PR, CI, merge ; puis sur `main` : ligne 32 au § 4 d'`outils-manquants.md`, lot
+  `schema-barres` « fait » dans `outils-lots.md`, ce bloc réécrit (lot fini).
+- **En attente de David** : rien.
 - **Pièges en cours** : `docs/systeme/ubumark.md` est touché par les autres lots d'outils (ligne des dates) :
   `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-schema-barres` · `feat/outil-schema-barres`.
@@ -116,3 +117,31 @@ dans une part (`?12`), une partie manquante (`-?80`), une accolade (`= ?9 €`, 
    l'autre choix, une case plus petite que le doigt, est inutilisable)
 5. Les modèles qui s'en serviront (6-142 « complète le schéma », CM1-063, CM2-066) restent aux sessions
    « questions » (règle 5 du lot) ? (recommandé : oui)
+
+**Réponse de David (2026-11-30)** : « je te suis » (recommandations retenues) : `?12` = case, `?` seul =
+l'inconnue ; case dans le dessin ; l'élève ne place que des nombres ; part trop étroite élargie ; modèles aux
+sessions « questions ».
+
+### 2.1 Livré sur la branche (2026-11-30)
+
+- Bloc : `SchemaBarresCase` (rang, valeur, texte qui suit) sur part, accolade, total ; `spec.cases` ; clés `case:`
+  et `solution:` ; `??` = masqué ; repérage `findSchemasBarresACompleter`. Scène : cadres vides (60 × 28 unités) ou
+  nombres écrits (`fill`) ; la largeur de dessin monte pour qu'un cadre tienne dans sa part (toutes les barres
+  s'allongent, l'échelle reste commune : c'est la façon retenue d'« élargir » une part étroite, question 4). PDF :
+  cadres vides, nombres avec `solution: oui`.
+- **Écart au texte de la phase 0** : « dans une carte de cours, le schéma s'affiche rempli » → hors question, le
+  schéma montre des **cadres vides** (comme la grille yohaku) ; `solution: oui` l'affiche rempli. Raison : c'est la
+  convention des autres blocs à geste, et l'énoncé imprimé d'une série en a besoin.
+- Question : genre `schema-barres` des blocs à construire (une case `math` par nombre, réponse `'2.5'`, corrigé
+  `2,5`) ; refus en liste, cité, dans un choix, `case:` écrite, réponse écrite, « ordre indifférent », `??` écrit
+  par le prof ; énoncé d'évaluation masqué (`?12` → `??`) ; copie corrigée (nombres de l'élève verts ou rouges,
+  « Le schéma juste : » dessous) ; série imprimée (cadres vides, `solution: oui` au corrigé).
+- Écran : cases MathLive posées sur le dessin, sans menu ni bouton clavier, au moins 2,75 rem.
+- Tests : `schema-barres-a-completer.test.ts` (11), `generation-schema-barres.test.ts` (16), série (1), composant
+  (3), compilation Typst ; suites questions / ubumark / fiches / utils : 698 fichiers verts.
+- Vu à l'écran : `pnpm test:verifs bloc-schema-barres-completer` (ordi-chrome et iphone, 4 verts, captures
+  `.captures/verifs/bloc-schema-barres-completer/`) ; `pnpm voir /aide-ecriture/blocs/schema-barres --compte prof`
+  (iPhone, 0 erreur de console, cadres vides de l'exemple). Corrigés en route : boutons MathLive qui élargissaient
+  la case, teintes juste / faux écrasées par `currentColor`, case du total sur « billes ».
+- **Pour les sessions « questions »** : 6-142 « complète le schéma » (lot 13, modèle 2 en variante), CM1-063,
+  CM2-066 peuvent écrire `?12` dans le schéma.
