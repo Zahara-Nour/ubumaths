@@ -874,7 +874,11 @@ test('#1620 — facteur commun simplifié avec sa condition', async ({ page }) =
 	);
 	expectStepsContaining(await steps(factored), 'On simplifie par le facteur commun, pour x ≠ −1');
 
-	expectLatex(await calc(page, '.dériver \\ln(3x)'), '\\dfrac{1}{x}');
+	// Depuis la PR H-b (registre-reference), la dérivée dit sa condition
+	expectLatex(
+		await calc(page, '.dériver \\ln(3x)'),
+		'\\dfrac{1}{x}\\text{,}\\quad\\text{pour }x > 0'
+	);
 	// Ordre de l'Atelier, retenu par David (2026-10-26)
 	expectLatex(await calc(page, '.dériver x^x'), 'x^x(\\ln(x) + 1)');
 
