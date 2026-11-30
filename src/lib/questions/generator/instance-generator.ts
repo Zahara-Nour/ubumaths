@@ -1097,26 +1097,31 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 												: // Rectangle sans équerre : A et C (la diagonale), B et D sont à construire
 													isDiagonalRectangleCheck(check)
 													? [check.points[0], check.points[2]]
-													: check.kind === 'segment'
-														? [check.point]
-														: // Reports bout à bout (outil n° 83) : A et les segments à reporter, B est à tracer
-															check.kind === 'segment_somme'
-															? [check.point, ...check.sides.flat()]
-															: check.kind === 'symetrique'
-																? [...(check.points ?? []), check.by]
-																: check.kind === 'triangle'
-																	? check.model
-																		? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
-																			[...check.model, check.points[0]]
-																		: [
-																				check.points[0],
-																				check.points[1],
-																				// En carreaux (n° 20), rien à nommer
-																				...check.lengths.flatMap((l) =>
-																					'source' in l ? l.source : []
-																				)
-																			]
-																	: check.points;
+													: // Losange (outil n° 106) : A et C (diagonale) ou A et B (angle)
+														check.kind === 'losange'
+														? check.construction.by === 'diagonale'
+															? [check.points[0], check.points[2]]
+															: check.points.slice(0, 2)
+														: check.kind === 'segment'
+															? [check.point]
+															: // Reports bout à bout (outil n° 83) : A et les segments à reporter, B est à tracer
+																check.kind === 'segment_somme'
+																? [check.point, ...check.sides.flat()]
+																: check.kind === 'symetrique'
+																	? [...(check.points ?? []), check.by]
+																	: check.kind === 'triangle'
+																		? check.model
+																			? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
+																				[...check.model, check.points[0]]
+																			: [
+																					check.points[0],
+																					check.points[1],
+																					// En carreaux (n° 20), rien à nommer
+																					...check.lengths.flatMap((l) =>
+																						'source' in l ? l.source : []
+																					)
+																				]
+																		: check.points;
 					for (const name of compositeBuiltNames(check)) builtBefore.add(name);
 					for (const name of names) {
 						if (isFigureMeasureCheck(check) && name === measuredVertex) continue;

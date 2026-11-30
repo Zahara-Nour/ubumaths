@@ -11,8 +11,8 @@ status: outil 96 livré (#3429) ; outil 106 ensuite
 _Mis à jour le 2026-11-30, après #3436._
 
 - **État** : outil 96 livré (#3429), message « compas piqué en A » livré (#3436). Outil 106 : manque confirmé le 2026-11-30, phase 0 écrite (§ 2), rien de codé.
-- **Prochaine action** : appliquer les réponses de David au § 2, puis tests rouges.
-- **En attente de David** : Q1 à Q5 du § 2.
+- **Prochaine action** : tests rouges du losange (A puis B), puis juge.
+- **En attente de David** : rien (Q1 à Q5 tranchées le 2026-11-30).
 - **Pièges en cours** : même module que les autres lots de figure à compléter (`figure-composee-plus`, `construire-mesurer`, `codes-symetrique`) : `merge origin/main` avant la PR.
 - **Worktree / branche** : `ubumaths-wt-outil-triangle-losange` sur `feat/outil-triangle-losange-106`.
 
@@ -156,3 +156,7 @@ Questions :
   comme pour le rectangle sans équerre ? Recommandation : oui.
 - **Q5** : pas de quadrillage, et pas de codes à poser (pour ça, une figure composée existe déjà,
   `verifier:` en étapes avec `codes`). D'accord ? Recommandation : oui.
+
+**Réponse de David (2026-11-30)** : « je te suis », à la suite des cinq questions : Q1 les deux
+constructions dans cette PR, Q2 la diagonale [AC] tracée en A, Q3 l'angle en A seulement en B, Q4 le
+juge regarde le résultat, Q5 ni quadrillage ni codes — ses mots, appliqués aux cinq recommandations.

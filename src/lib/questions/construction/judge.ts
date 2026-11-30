@@ -64,6 +64,7 @@ import {
 	assertDiagonalRectangle,
 	judgeDiagonalRectangle
 } from './diagonal-rectangle';
+import { LosangeAuthorError, assertLosange, judgeLosange } from './losange';
 import { SymmetryAuthorError, assertSymmetry, judgeSymmetry, type FigureShapes } from './symmetry';
 import {
 	TriangleAuthorError,
@@ -213,6 +214,7 @@ export function asAuthorError(error: unknown): unknown {
 		error instanceof PaveAuthorError ||
 		error instanceof RuledPolygonAuthorError ||
 		error instanceof DiagonalRectangleAuthorError ||
+		error instanceof LosangeAuthorError ||
 		error instanceof SymmetryAuthorError ||
 		error instanceof PointAuthorError ||
 		error instanceof LineAuthorError ||
@@ -379,6 +381,14 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
+		if (check.kind === 'losange') {
+			try {
+				assertLosange(check, points, shapes);
+			} catch (error) {
+				throw asAuthorError(error);
+			}
+			continue;
+		}
 		if (isDiagonalRectangleCheck(check)) {
 			try {
 				assertDiagonalRectangle(check, points, shapes);
@@ -510,6 +520,16 @@ export function judgeConstruction(
 	const objects = parseConstructionAnswer(answer);
 	if (objects === null) return { status: 'incorrect' };
 	if (objects.length === 0) return { status: 'empty' };
+	// Losange à construire (outil n° 106) : seul dans la figure (garanti par le parseur) ; le
+	// juge refuse lui-même ce qui est hors de sa palette
+	const losange = allChecks.find((c) => c.kind === 'losange');
+	if (losange) {
+		try {
+			return judgeLosange(losange, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	// Repère du rapporteur (lot 5) hors d'un angle à construire (ou d'un triangle à angle
 	// donné, lot 7, ou d'une bissectrice, lot 9) : sans son outil, réponse forgée
 	const angle = allChecks.find((c) => c.kind === 'angle');
