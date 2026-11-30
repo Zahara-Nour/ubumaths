@@ -9,19 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, lot 1 publié._
+_Mis à jour le 2026-11-30, lot 2 (suites) écrit et vérifié, PR à ouvrir._
 
-- **État** : lot 1 (listes, 6 modèles) publié en prod, vérifié (§ 3 ter). Reste du relevé : lot 2 (suites) et
-  suivants (§ 2).
-- **Prochaine action** : lot 2 (suites) : nouveau worktree `ubumaths-wt-questions-1spe-programmes-suites`, relevé
-  des points et des nœuds en prod, script de lot sur le gabarit du lot 1, vérifications (vrai Python, simulation,
-  aperçu), PR.
-- **En attente de David** : rien.
+- **État** : lot 1 (listes) en prod. Lot 2 (suites, 5 modèles, § 3 quater) écrit, vérifié en vrai Python,
+  en simulation et dans l'aperçu local ; PR des fichiers à ouvrir puis merger.
+- **Prochaine action** : après le merge, David lance `create-questions --dir <worktree>/scripts/questions/1spe-programmes-2 --publier`
+  (brouillons en prod) ; puis migration de rangement (gabarit § 3 ter), relecture, publication. Ensuite lot 3 (analyse).
+- **En attente de David** : la création des brouillons en prod (`!`), après le merge.
 - **Pièges en cours** : (de la seconde) un départ `while ...:` boucle sans fin ; aucun Python côté serveur ; cases
-  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!` ; la case refixe la graine 0 avant
-  chaque appel. Pas de dictionnaire. La case compare SANS tolérance ; `exiger: boucle` ne voit pas une liste en
-  compréhension ; variable `i` ou `e` = nombre du moteur ; `\dots` refusé (`\ldots`).
-- **Worktree / branche** : aucun (dépôt principal, `main`).
+  Python hors des corpus de garde (#3348) ; écritures en prod → David avec `!`. Pas de dictionnaire. La case compare
+  SANS tolérance ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre du moteur ;
+  `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre (`0{,}{{d}}`).
+- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-suites` / `feat/questions-1spe-programmes-suites`.
 
 ## 1. Relevé (prod, 2026-11-29)
 
@@ -121,6 +120,30 @@ son seul point, `updated_at` inchangé.
 
 Relecture : David « je valide les modèles » (2026-11-30). Garde des niveaux verte ; `publier-lot.ts` en
 simulation (6/6), publié par David ; vérifié : les 6 `published`.
+
+## 3 quater. Lot 2 : suites (2026-11-30)
+
+Script `docs/wip/questions-1spe-programmes/lot-1spe-programmes-2.py` → `scripts/questions/1spe-programmes-2/`
+(5 modèles, 3 variations chacun, `rangement` posé, gabarit du lot 1). Nœuds relevés en prod (MCP) ; niveau = un
+au-dessus du modèle « lire » du même point. `exiger: boucle` partout (consigne « boucle `for` » ou « `while` »).
+
+| Modèle                                                           | Point | Nœud                                 | Niv. | Variations                                                      |
+| ---------------------------------------------------------------- | ----- | ------------------------------------ | ---- | --------------------------------------------------------------- |
+| Calculer un terme d'une suite en Python                          | 236   | Suites › Généralités sur les suites  | 2    | uₙ₊₁ = b·uₙ + c ; uₙ₊₁ = uₙ + b·n + c ; uₙ₊₁ = uₙ² − a          |
+| Écrire un algorithme de seuil en Python                          | 237   | Suites › Modèles d'évolution › seuil | 3    | géométrique (essai sur un terme égal à M) ; baisse en % ; 1+…+n |
+| Écrire le calcul d'une factorielle en Python                     | 238   | Dénombrement › … › factorielle       | 2    | n! avec `for` ; premier n tel que n! > M ; liste [0!, …, n!]    |
+| Écrire les premiers termes de Syracuse ou de Fibonacci en Python | 239   | Suites › Généralités sur les suites  | 5    | liste de Syracuse ; liste de Fibonacci ; terme avec `x, y`      |
+| Écrire le calcul d'une somme de termes en Python                 | 380   | Suites › Généralités sur les suites  | 4    | Σ a·qᵏ ; Σ par récurrence ; somme des n premiers impairs        |
+
+Vérifications :
+
+- **Vrai Python** (`verifier`) : sur tous les tirages, la solution répond ; le départ et 3 ou 4 erreurs typiques par
+  variation ratent au moins un essai. Seul flottant : la baisse en % (237), résultat entier, essais loin des égalités.
+- **`create-questions` en simulation** : 5/5 importables. Aperçus (`question-specs --apercu 30`) : 102 formules,
+  accolades équilibrées, 0 refusée par `validateLatex`. Coefficient de la baisse : `eval:1-p/100` s'affichait
+  `\dfrac{9}{10}` → chiffre tiré (`d` dans 7|8|9, `0{,}{{d}}`, code `0.{{d}} * u`).
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome ; essai temporaire `e2e/verifs/lot-1spe-programmes.spec.ts`
+  - `lot-1spe-cas.json`, non commités) : les 15 solutions → « Juste », les 65 faux (départs et erreurs typiques) → « Faux » : 80/80 (3,8 min).
 
 ## 4. Chantiers suivants (même travail, un par niveau)
 
