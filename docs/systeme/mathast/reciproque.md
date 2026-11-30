@@ -37,6 +37,12 @@ deux ensembles, départ → arrivée (`reciprocalFormulaLatex`, `reciprocalSetsL
 d'ici) — `\dfrac{x - 3}{2}\text{,}\quad \mathbb{R} \to \mathbb{R}` ; une fonction nommée :
 `f^{-1}\left( x \right) = …\text{,}\quad …`.
 
+Au registre, une fonction de la session à plusieurs variables citée par son nom
+(`.def f(x,y) = x+y` puis `.réciproque f`, `f(x)` ou `f sur [0;1]`) est refusée : « f a deux
+variables : une réciproque se cherche pour une fonction d'une seule variable. » (Q-R7, David,
+2026-11-30 ; `severalVariablesRefusal` de `reciprocal.command.ts`). `.réciproque f(x,2)` reste
+une expression ordinaire. L'Atelier ne définit pas de fonction à deux variables.
+
 Succès : `expression` (f⁻¹ écrite comme au manuel), `departure` = f(I), `arrival` = I, `steps`
 (`RenderedStep[]`, le format que l'atelier affiche déjà), `departureReadBy` (les chemins qui ont lu
 f(I), voir plus bas). Refus (`refusal.kind`, message en français, sans écriture interne) :

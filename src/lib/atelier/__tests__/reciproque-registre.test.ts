@@ -255,6 +255,20 @@ describe('.réciproque : ce que le registre lit de sa session', () => {
 		});
 	});
 
+	it('refuse une fonction de la session à plusieurs variables (Q-R7)', () => {
+		const setup = ['.def f(x,y) = x+y'];
+		const refus =
+			"f a deux variables : une réciproque se cherche pour une fonction d'une seule variable.";
+		expect(registre('.réciproque f', setup)).toEqual({ refus });
+		expect(registre('.réciproque f(x)', setup)).toEqual({ refus });
+		expect(registre('.réciproque f sur [0;1]', setup)).toEqual({ refus });
+		expect(registre('.réciproque g', ['.def g(a,b,c) = a+b+c']).refus).toBe(
+			"g a 3 variables : une réciproque se cherche pour une fonction d'une seule variable."
+		);
+		// Une seule variable laissée libre : une expression comme une autre
+		expect(registre('.réciproque f(x,2)', setup).texte).toBe('x-2, ℝ → ℝ');
+	});
+
 	it('ne range aucune réciproque : `inv` n’est pas touchée (Q-R5)', () => {
 		const engine = new WebReplEngine();
 		engine.execute(resolveCommand('.def f(x) = 2x+3'));
