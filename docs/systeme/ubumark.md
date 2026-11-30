@@ -1566,20 +1566,26 @@ rien de `src/lib/atelier/` — le tableur de l'Atelier ajoutait 120 Ko (gzip) au
 chargé par toutes les pages de questions (décision C de David, 2026-11-30 ; garde
 `__tests__/tableur/tableur-sans-atelier.test.ts`, graphe d'esbuild de `answer-validator.ts`). Il
 lit, après `=` : nombres (virgule ou point), cellules `A2`, `$A$2`, `A$2`, plages `B2:B8` et
-colonnes `A:A` (dans une fonction seulement), textes entre guillemets, `+ - * / ^`, parenthèses ;
+colonnes `A:A` (dans une fonction seulement), textes entre guillemets, `+ - * / ^`, `%` (suffixe
+sur le terme qui précède : `=B2*20%`, `=20%^2` = 0,04, comme l'Atelier), parenthèses ;
 `^` à droite (`2^3^2` = 512) et moins unaire moins fort que `^` (`-A2^2` = −49), comme en
 mathématiques ; fonctions SOMME, MOYENNE, MEDIANE (`MÉDIANE` aussi), MIN, MAX (mots et cellules
 vides des plages ignorés ; SOMME sans nombre vaut 0, les autres le disent), SI à trois parties
-(comparaisons `= <> < <= > >=` entre nombres ou entre mots, sans casse ; résultats nombres ou
-textes ; imbriquées), ARRONDI(x;n) (moitié loin de zéro) ; arguments séparés par `;`. Valeurs
+(une comparaison obligatoire, `= <> < <= > >=` entre nombres, `=` et `<>` seulement pour un mot,
+sans casse ; résultats nombres ou textes ; imbriquées — comme l'Atelier, un mot ne vient que d'un
+texte écrit dans une branche de SI : `=A2` sur un mot, `="a"` sont refusés), ARRONDI(x;n) (moitié loin de zéro) ; arguments séparés par `;`. Valeurs
 **exactes** : fractions d'entiers (`BigInt`), `=A2/3` ≠ `=A2*0,33` ; seule une puissance
-d'exposant non entier (ou au-delà de 64) est approchée. Montré : entier, décimal fini à la
-française (`2,5`), sinon fraction (`7/3`) ou `≈ 1,4142` au-delà de 12 caractères. Refus (phrases du
+d'exposant non entier (ou au-delà de 64) est approchée ; numérateur et dénominateur limités à
+1 000 bits (`BITS_MAX`, vérifié dans chaque opération et avant une puissance), au-delà « Le
+résultat est trop grand. » (sans cette borne, `=((0,5^64)^64)^64` prenait 88 s). Montré : entier, décimal fini à la
+française (`2,5`), sinon fraction (`7/3`) ; trop long, `≈ 1,4142` ou `≈ 1,27 × 10^30`. Refus (phrases du
 bloc) : « Je n'ai pas su lire cette formule. », « Je ne connais pas la fonction X. » (RACINE,
 ALEA.ENTRE.BORNES… : pas de hasard dans le juge), plage ou comparaison hors de leur place, mot dans
 un calcul (« A1 contient un mot (Nombre) : … »), « Division par zéro. », cellule vide citée (« C2
 est vide. »), cycle (« Cycle : B2 dépend d'elle-même. »), cellule citée en erreur. Borné :
-200 caractères, 40 niveaux d'imbrication ; ne lève jamais (garde `try` de plus dans
+200 caractères, 40 niveaux d'imbrication ; synchronisé avec le tableur de l'Atelier par
+`tableur-synchro-atelier.test.ts` (écarts connus : `=2^3^2`, sens des maths décidé le 2026-11-30 ;
+`=2^50%`) ; ne lève jamais (garde `try` de plus dans
 `calculerFeuille`). Formule tapée (`normaliserFormule`, `formuleTableur`) : `×` → `*`, `÷` → `/`,
 `−` → `-`, `≤ ≥ ≠`, guillemets courbes, capitales hors des guillemets. Grilles d'essai (`grillesEssais`) : d'abord les grilles **au
 seuil** (6 au plus) — chaque cellule nombre prend tour à tour les constantes des formules de

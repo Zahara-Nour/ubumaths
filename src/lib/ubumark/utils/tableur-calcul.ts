@@ -90,7 +90,7 @@ type Jeton =
 	| { readonly t: 'nom'; readonly s: string }
 	| { readonly t: 'op'; readonly s: '+' | '-' | '*' | '/' | '^' }
 	| { readonly t: 'compare'; readonly s: Comparaison }
-	| { readonly t: '(' | ')' | ';' | ':' };
+	| { readonly t: '(' | ')' | ';' | ':' | '%' };
 
 // ============================================================================
 // CONSTANTES ET MESSAGES
@@ -105,6 +105,13 @@ const PROFONDEUR_MAX = 40;
 /** Au-delà de cet exposant, la puissance est approchée (les entiers grossiraient sans fin) */
 const EXPOSANT_EXACT_MAX = 64;
 
+/**
+ * Taille maximale du numérateur et du dénominateur d'une fraction (en bits, ≈ 300 chiffres) :
+ * au-delà, « Le résultat est trop grand. ». Sans elle, `=((0,5^64)^64)^64` prenait 88 s. À
+ * 1 000 bits, la valeur approchée d'une fraction reste un nombre fini (< 1e308).
+ */
+const BITS_MAX = 1000;
+
 /** Au-delà de ce nombre de caractères, l'écriture exacte cède la place à `≈` */
 const ECRITURE_EXACTE_MAX = 12;
 
@@ -115,6 +122,10 @@ const COMPARAISON_SEULE = 'Une comparaison s’utilise dans SI, par exemple =SI(
 const DIVISION_PAR_ZERO = 'Division par zéro.';
 const PAS_REEL = 'Le résultat n’est pas un nombre réel.';
 const TROP_GRAND = 'Le résultat est trop grand.';
+const TEXTE_SEUL =
+	'Un texte entre guillemets s’utilise dans SI, par exemple =SI(A2>=10;"admis";"refusé").';
+const CONDITION_SI = 'La condition de SI compare deux choses : A1>=10, B2="fille"…';
+const MOT_COMPARE = 'Un mot se compare avec = ou <> seulement.';
 
 const FONCTIONS: readonly Fonction[] = [
 	'SOMME',
@@ -157,11 +168,23 @@ function pgcd(a: bigint, b: bigint): bigint {
 	return x;
 }
 
+/** Nombre de bits d'un entier (sa valeur absolue) */
+function bits(x: bigint): number {
+	return x === 0n ? 0 : (x < 0n ? -x : x).toString(16).length * 4;
+}
+
+/**
+ * Une fraction irréductible ; au-delà de `BITS_MAX` bits (numérateur ou dénominateur, avant
+ * même la simplification — deux fois la borne au plus pour un produit), « trop grand »
+ */
 function fraction(n: bigint, d: bigint): Rationnel {
 	if (d === 0n) throw new Refus(DIVISION_PAR_ZERO);
+	if (bits(n) > 2 * BITS_MAX + 8 || bits(d) > 2 * BITS_MAX + 8) throw new Refus(TROP_GRAND);
 	const signe = d < 0n ? -1n : 1n;
 	const g = pgcd(n, d) || 1n;
-	return { n: (signe * n) / g, d: (signe * d) / g };
+	const r = { n: (signe * n) / g, d: (signe * d) / g };
+	if (bits(r.n) > BITS_MAX || bits(r.d) > BITS_MAX) throw new Refus(TROP_GRAND);
+	return r;
 }
 
 const plus = (a: Rationnel, b: Rationnel) => fraction(a.n * b.d + b.n * a.d, a.d * b.d);
@@ -172,7 +195,20 @@ const compare = (a: Rationnel, b: Rationnel) => {
 	const x = a.n * b.d - b.n * a.d;
 	return x < 0n ? -1 : x > 0n ? 1 : 0;
 };
-const versNombre = (r: Rationnel) => Number(r.n) / Number(r.d);
+/**
+ * La valeur approchée d'une fraction, sans NaN ni Infinity : numérateur et dénominateur
+ * ramenés à 64 bits significatifs avant la division, puis l'ordre de grandeur remis
+ */
+function versNombre(r: Rationnel): number {
+	if (r.n === 0n) return 0;
+	const decalage = Math.max(bits(r.n), bits(r.d)) - 64;
+	if (decalage <= 0) return Number(r.n) / Number(r.d);
+	const bn = bits(r.n);
+	const bd = bits(r.d);
+	const n = bn > 64 ? r.n >> BigInt(bn - 64) : r.n;
+	const d = bd > 64 ? r.d >> BigInt(bd - 64) : r.d;
+	return (Number(n) / Number(d)) * 2 ** (Math.max(0, bn - 64) - Math.max(0, bd - 64));
+}
 
 /** `2,5` → 5/2 ; `-3` → −3 */
 function lireDecimal(texte: string): Rationnel {
@@ -200,7 +236,12 @@ function ecrireExact(r: Rationnel): string {
 		const ecrit = `${r.n}/${r.d}`;
 		return ecrit.length <= ECRITURE_EXACTE_MAX ? ecrit : ecrireApproche(versNombre(r));
 	}
-	if (r.d === 1n) return `${r.n}`;
+	if (r.d === 1n) {
+		const ecrit = `${r.n}`;
+		return ecrit.length <= ECRITURE_EXACTE_MAX + 3 ? ecrit : ecrireApproche(versNombre(r));
+	}
+	// Un décimal fini trop long s'écrit approché (sa boucle de chiffres reste courte)
+	if (bits(r.d) > 64) return ecrireApproche(versNombre(r));
 	// Décimal fini : autant de chiffres que la plus grande puissance de 2 ou 5 du dénominateur
 	let chiffres = 0;
 	let p = 1n;
@@ -211,10 +252,18 @@ function ecrireExact(r: Rationnel): string {
 	const entier = (r.n * p) / r.d;
 	const signe = entier < 0n ? '-' : '';
 	const abs = (entier < 0n ? -entier : entier).toString().padStart(chiffres + 1, '0');
-	return `${signe}${abs.slice(0, -chiffres)},${abs.slice(-chiffres)}`;
+	const ecrit = `${signe}${abs.slice(0, -chiffres)},${abs.slice(-chiffres)}`;
+	return ecrit.length <= ECRITURE_EXACTE_MAX + 3 ? ecrit : ecrireApproche(versNombre(r));
 }
 
+/** `≈ 1,4142`, ou en notation scientifique à la française : `≈ 1,27 × 10^30` */
 function ecrireApproche(x: number): string {
+	const abs = Math.abs(x);
+	if (abs !== 0 && (abs >= 1e12 || abs < 1e-4)) {
+		const [mantisse, exposant] = x.toExponential(2).split('e');
+		const chiffres = String(Number(mantisse)).replace('.', ',');
+		return `≈ ${chiffres} × 10^${Number(exposant)}`;
+	}
 	const arrondi = Number(x.toFixed(4));
 	return `≈ ${String(arrondi).replace('.', ',')}`;
 }
@@ -248,6 +297,9 @@ function puissance(a: Nombre, b: Nombre): Nombre {
 		const abs = e < 0n ? -e : e;
 		if (abs <= BigInt(EXPOSANT_EXACT_MAX)) {
 			if (a.exact.n === 0n && e < 0n) throw new Refus(DIVISION_PAR_ZERO);
+			// Taille du résultat connue d'avance : jamais d'entier démesuré calculé
+			const taille = Math.max(bits(a.exact.n), bits(a.exact.d)) * Number(abs);
+			if (taille > BITS_MAX + Number(abs)) throw new Refus(TROP_GRAND);
 			const p = fraction(a.exact.n ** abs, a.exact.d ** abs);
 			return { exact: e < 0n ? divise({ n: 1n, d: 1n }, p) : p };
 		}
@@ -345,7 +397,7 @@ function jetons(texte: string): Jeton[] {
 		const c = reste[0];
 		if (c === '+' || c === '-' || c === '*' || c === '/' || c === '^')
 			sortie.push({ t: 'op', s: c });
-		else if (c === '(' || c === ')' || c === ';' || c === ':') sortie.push({ t: c });
+		else if (c === '(' || c === ')' || c === ';' || c === ':' || c === '%') sortie.push({ t: c });
 		else throw new Refus(CALCUL_ILLISIBLE);
 		i++;
 	}
@@ -421,13 +473,21 @@ class Lecteur {
 
 	/** `^` à droite : `2^3^2` = 2^(3^2) ; exposant signé permis (`2^-1`) */
 	private puissance(): Noeud {
-		const base = this.primaire();
+		const base = this.pourcent(this.primaire());
 		const j = this.voir();
 		if (j?.t === 'op' && j.s === '^') {
 			this.i++;
 			return { t: 'op', op: '^', g: base, d: this.plusProfond(() => this.unaire()) };
 		}
 		return base;
+	}
+
+	/** `20%` = 20/100, sur le terme qui précède (`=20%^2` = 0,04, comme l'Atelier) ; un seul `%` */
+	private pourcent(terme: Noeud): Noeud {
+		if (this.voir()?.t !== '%') return terme;
+		this.i++;
+		if (this.voir()?.t === '%') throw new Refus(CALCUL_ILLISIBLE);
+		return { t: 'op', op: '/', g: terme, d: { t: 'nombre', v: { n: 100n, d: 1n } } };
 	}
 
 	private primaire(): Noeud {
@@ -599,6 +659,7 @@ export function calculerCellules(textes: ReadonlyMap<string, string>): Map<strin
 	const nombresDe = (nom: Fonction, arg: Noeud): Nombre[] => {
 		const adresses = arg.t === 'plage' ? couvertes(arg) : arg.t === 'cellule' ? [arg.a] : null;
 		if (adresses === null) {
+			if (arg.t === 'texte') throw new Refus(`${nom} calcule avec des nombres.`);
 			const v = calculer(arg);
 			if (v.k !== 'nombre') throw new Refus(`${nom} calcule avec des nombres.`);
 			return [v.v];
@@ -631,7 +692,7 @@ export function calculerCellules(textes: ReadonlyMap<string, string>): Map<strin
 			if (args.length !== 3) {
 				throw new Refus('SI attend trois parties : =SI(A2>=10;"admis";"refusé").');
 			}
-			return vrai(args[0]) ? calculer(args[1]) : calculer(args[2]);
+			return resultat(vrai(args[0]) ? args[1] : args[2]);
 		}
 		if (nom === 'ARRONDI') {
 			if (args.length !== 2) throw new Refus('ARRONDI attend deux parties : =ARRONDI(A2;1).');
@@ -672,21 +733,16 @@ export function calculerCellules(textes: ReadonlyMap<string, string>): Map<strin
 
 	/** La condition de SI : une comparaison (nombres entre eux, mots entre eux), ou un nombre non nul */
 	const vrai = (n: Noeud): boolean => {
-		if (n.t !== 'compare') {
-			const v = calculer(n);
-			if (v.k !== 'nombre') throw new Refus('La condition de SI compare deux choses : A2>=10.');
-			return comparer(v.v, { exact: ZERO }) !== 0;
-		}
-		const g = calculer(n.g);
-		const d = calculer(n.d);
+		// Comme l'Atelier : une comparaison, jamais un nombre seul (`=SI(C2;1;0)`)
+		if (n.t !== 'compare') throw new Refus(CONDITION_SI);
+		const g = operande(n.g);
+		const d = operande(n.d);
 		let c: number;
 		if (g.k === 'nombre' && d.k === 'nombre') c = comparer(g.v, d.v);
+		else if (n.op !== '=' && n.op !== '<>') throw new Refus(MOT_COMPARE);
 		else if (g.k === 'texte' && d.k === 'texte') {
-			const x = g.s.toLowerCase();
-			const y = d.s.toLowerCase();
-			c = x < y ? -1 : x > y ? 1 : 0;
-		} else if (n.op === '=' || n.op === '<>') return n.op === '<>';
-		else throw new Refus('SI ne compare pas un mot et un nombre.');
+			c = g.s.toLowerCase() === d.s.toLowerCase() ? 0 : 1;
+		} else return n.op === '<>';
 		switch (n.op) {
 			case '=':
 				return c === 0;
@@ -703,14 +759,36 @@ export function calculerCellules(textes: ReadonlyMap<string, string>): Map<strin
 		}
 	};
 
+	/** Un côté d'une comparaison : un texte, une cellule (son mot permis), ou un calcul */
+	const operande = (n: Noeud): Valeur => {
+		if (n.t === 'texte') return { k: 'texte', s: n.s };
+		if (n.t === 'cellule') return citee(n.a);
+		return calculer(n);
+	};
+
+	/** Ce que rend une branche de SI : un texte écrit, un autre SI, ou un calcul */
+	const resultat = (n: Noeud): Valeur => (n.t === 'texte' ? { k: 'texte', s: n.s } : calculer(n));
+
+	/**
+	 * La valeur d'un nœud dans un calcul. Comme l'Atelier : un mot ne vient que d'un texte
+	 * écrit dans une branche de SI ; une cellule qui contient un mot, un texte écrit ailleurs
+	 * sont refusés (`=A2`, `="a"`)
+	 */
 	const calculer = (n: Noeud): Valeur => {
 		switch (n.t) {
 			case 'nombre':
 				return { k: 'nombre', v: { exact: n.v } };
 			case 'texte':
-				return { k: 'texte', s: n.s };
-			case 'cellule':
-				return citee(n.a);
+				throw new Refus(TEXTE_SEUL);
+			case 'cellule': {
+				const v = citee(n.a);
+				if (v.k === 'texte') {
+					throw new Refus(
+						`${n.a} contient un mot (${v.s}) : une formule calcule avec des nombres.`
+					);
+				}
+				return v;
+			}
 			case 'plage':
 				throw new Refus(PLAGE_SEULE);
 			case 'compare':

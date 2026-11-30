@@ -124,3 +124,6 @@ proposées.
 - 2026-11-30 : test de synchronisation `tableur-synchro-atelier.test.ts` (49 formules, bloc et
   Atelier identiques) ; écart unique `=2^3^2` (bloc 512, Atelier illisible), en attente de David ;
   `=-C2^2` : −49 dans les deux.
+- 2026-11-30 : relecture du calculateur — fractions bornées à 1 000 bits (« Le résultat est trop
+  grand. »), `%`, mots et SI alignés sur l'Atelier, écriture `≈ 1,27 × 10^30`, garde d'import
+  durcie ; synchro : 76 formules sur plusieurs feuilles, écarts `=2^3^2` (décidé) et `=2^50%`.

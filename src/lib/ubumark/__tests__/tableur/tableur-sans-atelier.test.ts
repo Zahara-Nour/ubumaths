@@ -12,6 +12,8 @@ import { build } from 'esbuild';
 
 describe('code de correction sans le tableur de l’Atelier', () => {
 	it('answer-validator.ts n’importe rien de src/lib/atelier/', async () => {
+		/** Chaque chemin d'import demandé : un import de l'Atelier sorti du graphe se voit aussi */
+		const demandes: string[] = [];
 		const resultat = await build({
 			entryPoints: ['src/lib/utils/answer-validator.ts'],
 			bundle: true,
@@ -25,10 +27,15 @@ describe('code de correction sans le tableur de l’Atelier', () => {
 				{
 					name: 'dehors',
 					setup(b) {
-						b.onResolve({ filter: /\.svelte$|^\$app|^\$env|^svelte/ }, (a) => ({
-							path: a.path,
-							external: true
-						}));
+						b.onResolve({ filter: /.*/ }, (a) => {
+							demandes.push(a.path);
+							return undefined;
+						});
+						// `.svelte` dehors, sauf l'Atelier (`#lib/atelier/atelier.svelte` est un module
+						// `.svelte.ts` : il doit entrer dans le graphe et faire échouer la garde)
+						b.onResolve({ filter: /\.svelte$|^\$app|^\$env|^svelte/ }, (a) =>
+							a.path.includes('atelier') ? undefined : { path: a.path, external: true }
+						);
 					}
 				}
 			]
@@ -37,5 +44,6 @@ describe('code de correction sans le tableur de l’Atelier', () => {
 		// Témoin : le graphe est bien lu (le juge du tableur y est)
 		expect(fichiers).toContain('src/lib/ubumark/utils/tableur-answer.ts');
 		expect(fichiers.filter((f) => f.startsWith('src/lib/atelier/'))).toEqual([]);
+		expect(demandes.filter((chemin) => /(^|\/)atelier\//.test(chemin))).toEqual([]);
 	}, 120_000);
 });

@@ -112,19 +112,59 @@ const CAS: { formule: string; feuille?: Record<string, string> }[] = [
 	{ formule: '=C2/0' },
 	{ formule: '=C2/C6' },
 	{ formule: '=E9*2' },
-	{ formule: '=D1+1' }
+	{ formule: '=D1+1' },
+	// Pourcentages (suffixe sur le terme qui précède, comme l'Atelier)
+	{ formule: '=C2%' },
+	{ formule: '=B2*20%' },
+	{ formule: '=20%^2' },
+	{ formule: '=-C2%' },
+	{ formule: '=(C2)%' },
+	{ formule: '=C2%%' },
+	// Mots : seulement d'un texte écrit dans SI, comparés avec = ou <> (comme l'Atelier)
+	{ formule: '=SI(C2;1;0)' },
+	{ formule: '=SI(A2<"b";1;0)' },
+	{ formule: '=SI(A2>3;1;0)' },
+	{ formule: '=A2' },
+	{ formule: '=A$2' },
+	{ formule: '=$A$2*2' },
+	{ formule: '="a"' },
+	{ formule: '=SI(C2>0;A2;0)' },
+	{ formule: '=SI(A2="ana";1;0)' },
+	{ formule: '=SI(A2=1;1;0)' },
+	{ formule: '=SI(C2="7";1;0)' },
+	{ formule: '=SI(E1="";1;0)' },
+	// Autres feuilles : décimaux et négatifs, une colonne de notes avec trous et mots
+	{ formule: '=MOYENNE(A1:A4)', feuille: { A1: '2,5', A2: '-1,25', A3: '0,75', A4: '4' } },
+	{ formule: '=A1*A2-A3/A4', feuille: { A1: '2,5', A2: '-1,25', A3: '0,75', A4: '4' } },
+	{ formule: '=ARRONDI(A1*A2;1)', feuille: { A1: '2,5', A2: '-1,25' } },
+	{
+		formule: '=SI(MOYENNE(A1:A6)>=10;"reçu";"recalé")',
+		feuille: { A1: '9', A2: '', A3: 'abs', A4: '11,5', A5: '10', A6: '8' }
+	},
+	{ formule: '=SOMME(A1:A6)/3', feuille: { A1: '9', A2: '', A3: 'abs', A4: '11,5', A5: '10' } },
+	{ formule: '=MEDIANE(A1:A5)', feuille: { A1: '9', A2: '', A3: 'abs', A4: '11,5', A5: '10' } },
+	{ formule: '=MIN(A1:A3)', feuille: { A1: 'abs', A2: '', A3: 'abs' } },
+	{ formule: '=SOMME(A1:A3)', feuille: { A1: 'abs', A2: '', A3: 'abs' } },
+	{ formule: '=A1/A2', feuille: { A1: '1/4', A2: '3/8' } }
 ];
 
 /**
  * Écarts connus entre le bloc et l'Atelier : exclus de la comparaison, décrits ici.
- * - `=2^3^2` : EN ATTENTE DE DAVID (sens de la puissance) — le bloc lit 2^(3^2) = 512 ;
+ * - `=2^3^2` : décidé le 2026-11-30 : sens des maths (2^(3^2) = 512 dans le bloc) ;
  *   l'Atelier ne lit pas deux `^` de suite (« Je n'ai pas su lire cette formule. ») ;
  *   Excel/LibreOffice donnent (2^3)^2 = 64.
+ * - `=2^50%` : le `%` du bloc porte sur le terme qui précède (l'exposant, 2^0,5) ; l'Atelier
+ *   l'applique à la puissance entière. Cas rare, laissé tel quel.
  */
 const ECARTS: { formule: string; raison: string }[] = [
 	{
 		formule: '=2^3^2',
-		raison: 'en attente de David : bloc 512, Atelier « Je n’ai pas su lire cette formule. »'
+		raison: 'décidé le 2026-11-30 : sens des maths ; l’Atelier ne lit pas deux ^'
+	},
+	{
+		formule: '=2^50%',
+		raison:
+			'le bloc lit 2^(50 %) ≈ 1,41 (le % sur le terme qui précède) ; l’Atelier (2^50) % ≈ 1,13 × 10^13'
 	}
 ];
 
@@ -180,7 +220,7 @@ describe('le calculateur du bloc et le tableur de l’Atelier donnent la même c
 	for (const { formule, raison } of ECARTS) it.todo(`${formule} — ${raison}`);
 });
 
-describe('puissance et moins unaire : le sens actuel du bloc (en attente de David)', () => {
+describe('puissance et moins unaire : sens des maths (décidé le 2026-11-30)', () => {
 	it.each([
 		['=-C2^2', -49],
 		['=2^3^2', 512]

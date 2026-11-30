@@ -154,3 +154,58 @@ describe('refus et erreurs', () => {
 		});
 	});
 });
+
+describe('relecture : nombres démesurés, %, mots alignés sur l’Atelier', () => {
+	it.each(['=((0,5^64)^64)^64', '=(((2/3)^64)^64)^64', '=(((9^64)^64)^64)^64'])(
+		'%s : « Le résultat est trop grand. » en moins de 200 ms',
+		(formule) => {
+			const debut = performance.now();
+			expect(montre(formule)).toBe('erreur Le résultat est trop grand.');
+			expect(performance.now() - debut).toBeLessThan(200);
+		}
+	);
+
+	it('grand nombre exact : jamais NaN ni Infinity, écrit court en français', () => {
+		// Au-delà de 1 000 bits : une erreur (avant : « ≈ NaN ») ; en deçà, un nombre fini
+		expect(montre('=(123457/67891)^64')).toBe('erreur Le résultat est trop grand.');
+		const v = valeur('=(123457/67891)^50');
+		expect(v.kind).toBe('number');
+		if (v.kind !== 'number') return;
+		expect(Number.isFinite(v.value)).toBe(true);
+		expect(v.shown).toMatch(/^≈ \d,\d+ × 10\^\d+$/);
+		expect(v.shown.length).toBeLessThanOrEqual(20);
+		expect(montre('=2^100')).toBe('≈ 1,27 × 10^30');
+		expect(montre('=10^20')).toBe('≈ 1 × 10^20');
+		expect(montre('=1/2^40')).toBe('≈ 9,09 × 10^-13');
+	});
+
+	it.each([
+		['=C2%', '0,07'],
+		['=B2*20%', '2,4'],
+		['=20%^2', '0,04'],
+		['=-C2%', '-0,07'],
+		['=(C2)%', '0,07'],
+		['=SOMME(B2;C2)%', '0,19'],
+		['=C2%%', 'erreur Je n’ai pas su lire cette formule.']
+	])('%s → %s', (formule, attendu) => {
+		expect(montre(formule, { B2: '12', C2: '7' })).toBe(attendu);
+	});
+
+	it.each([
+		['=SI(C2;1;0)', 'erreur La condition de SI compare deux choses : A1>=10, B2="fille"…'],
+		['=SI(A2<"b";1;0)', 'erreur Un mot se compare avec = ou <> seulement.'],
+		['=SI(A2>3;1;0)', 'erreur Un mot se compare avec = ou <> seulement.'],
+		['=A2', 'erreur A2 contient un mot (Ana) : une formule calcule avec des nombres.'],
+		['=A$2', 'erreur A2 contient un mot (Ana) : une formule calcule avec des nombres.'],
+		['=SI(1>0;A2;0)', 'erreur A2 contient un mot (Ana) : une formule calcule avec des nombres.'],
+		[
+			'="a"',
+			'erreur Un texte entre guillemets s’utilise dans SI, par exemple =SI(A2>=10;"admis";"refusé").'
+		],
+		['=SI(A2="ana";1;0)', '1'],
+		['=SI(A2=1;1;0)', '0'],
+		['=SI(C2>0;"oui";"non")', 'mot oui']
+	])('%s → %s', (formule, attendu) => {
+		expect(montre(formule, { A2: 'Ana', C2: '7' })).toBe(attendu);
+	});
+});
