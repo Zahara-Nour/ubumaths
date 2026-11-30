@@ -295,6 +295,55 @@
 					"$$\\text{Résultat : }\\textcolor{{{color:primary.0}}}{{{if:t==0|{{eval:(P)/10;d}}\\times10^{ {{E}} }|{{c}}\\times10^{ {{F}} }}}}$$"
 				]
 			}
+		},
+		{
+			"statement": "Une pile contient ${{a}}\\times10^{ {{m}} }$ feuilles de papier, chacune de ${{eval:(b)/100;d}}$ mm d'épaisseur.\n\nDonne la hauteur de la pile **en mètres**, en écriture scientifique.\n\n$$h=?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "8..12"
+				}
+			],
+			"conditions": ["m != 2 or a >= 5", "a*b < 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)-4}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)-1}} }",
+							"message": "Tu as laissé l'épaisseur en millimètres : la hauteur est demandée en mètres, et $1 \\text{ mm} = 10^{-3} \\text{ m}$.",
+							"label": "Millimètres non convertis en mètres"
+						},
+						{
+							"answer": "{{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)+4}} }",
+							"message": "Tu as soustrait les exposants au lieu de les additionner : pour un produit de puissances de $10$, les exposants s'ajoutent.",
+							"label": "Exposants soustraits"
+						},
+						{
+							"answer": "{{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)-3}} }",
+							"message": "Un millimètre vaut un millième de mètre, pas un centième : $1 \\text{ mm} = 10^{-3} \\text{ m}$.",
+							"label": "Conversion par 100 au lieu de 1000"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Conversion.** $1 \\text{ mm} = 10^{-3} \\text{ m}$, donc ${{eval:(b)/100;d}}$ mm $={{b}}\\times10^{-2}\\times10^{-3}={{b}}\\times10^{-5}$ m.",
+					"On multiplie le nombre de feuilles par l'épaisseur d'une feuille, en regroupant les nombres et les puissances de $10$ : $h=({{a}}\\times10^{ {{m}} })\\times({{b}}\\times10^{-5})=({{a}}\\times{{b}})\\times10^{ {{m}}-5}={{eval:(a)*(b)}}\\times10^{ {{eval:(m)-5}} }$.",
+					"${{eval:(a)*(b)}}$ n'est pas entre $1$ et $10$ : ${{eval:(a)*(b)}}={{eval:(a)*(b)/10;d}}\\times10^{1}$, donc $h={{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)-5}}+1}$.",
+					"$$h=\\textcolor{{{color:primary.0}}}{{{eval:(a)*(b)/10;d}}\\times10^{ {{eval:(m)-4}} }}\\text{ m}$$"
+				]
+			},
+			"hint": "Convertis d'abord l'épaisseur d'une feuille en mètres, puis multiplie par le nombre de feuilles en regroupant les nombres d'un côté et les puissances de $10$ de l'autre."
 		}
 	],
 	"testSpecs": [
@@ -775,6 +824,129 @@
 			},
 			"description": "Erreur prévue : soustraction dans le mauvais ordre",
 			"variationIndex": 4
+		},
+		{
+			"description": "P8 : 5 000 feuilles de 0,1 mm = 5 × 10⁻¹ m",
+			"variationIndex": 5,
+			"variables": {
+				"a": "5",
+				"b": "10",
+				"m": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5\\times10^{-1}"]
+		},
+		{
+			"description": "P8 : 600 feuilles de 0,09 mm = 5,4 × 10⁻² m",
+			"variationIndex": 5,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"m": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5,4\\times10^{-2}"]
+		},
+		{
+			"description": "P8 : 3 000 feuilles de 0,12 mm = 3,6 × 10⁻¹ m",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "12",
+				"m": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3,6\\times10^{-1}"]
+		},
+		{
+			"description": "P8 : forme, 54 × 10⁻³ (pas scientifique)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"m": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["54\\times10^{-3}"]
+		},
+		{
+			"description": "P8 : forme, 0,054 (écriture décimale)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"m": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["0,054"]
+		},
+		{
+			"description": "P8 : millimètres non convertis",
+			"variationIndex": 5,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"m": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as laissé l'épaisseur en millimètres : la hauteur est demandée en mètres, et $1 \\text{ mm} = 10^{-3} \\text{ m}$."
+			},
+			"answers": ["5,4\\times10^{1}"]
+		},
+		{
+			"description": "P8 : exposants soustraits",
+			"variationIndex": 5,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"m": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les exposants au lieu de les additionner : pour un produit de puissances de $10$, les exposants s'ajoutent."
+			},
+			"answers": ["5,4\\times10^{6}"]
+		},
+		{
+			"description": "P8 : conversion par 100",
+			"variationIndex": 5,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"m": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un millimètre vaut un millième de mètre, pas un centième : $1 \\text{ mm} = 10^{-3} \\text{ m}$."
+			},
+			"answers": ["5,4\\times10^{-1}"]
+		},
+		{
+			"description": "P8 : exposants soustraits, mantisse entière",
+			"variationIndex": 5,
+			"variables": {
+				"a": "5",
+				"b": "10",
+				"m": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les exposants au lieu de les additionner : pour un produit de puissances de $10$, les exposants s'ajoutent."
+			},
+			"answers": ["5\\times10^{7}"]
 		}
 	]
 }

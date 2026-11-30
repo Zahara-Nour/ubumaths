@@ -1,0 +1,412 @@
+{
+	"title": "S'assurer de la vraisemblance d'un résultat",
+	"description": "Repérer un résultat invraisemblable : virgule mal placée par la calculatrice, unité vraisemblable d'une grandeur, résultat forcément faux (moyenne, probabilité, prix après remise).",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Pour calculer $ {{eval:A/10^p;d}}\\times{{eval:B/10^q;d}} $, Inès lit $ {{eval:A*B}} $ sur sa calculatrice, mais la virgule n'est pas affichée.\n\nÉcris le résultat du produit.\n\n$ {{eval:A/10^p;d}}\\times{{eval:B/10^q;d}}=? $",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				},
+				{
+					"name": "z",
+					"expression": "eval:A*B-10*floor(A*B/10)"
+				}
+			],
+			"conditions": ["z != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:A*B/10^(p+q);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:A*B/10^(p+q-1);d}}",
+							"message": "Ta virgule est un rang trop à droite : estime d'abord le produit avec des nombres entiers voisins.",
+							"label": "Virgule un rang trop à droite"
+						},
+						{
+							"answer": "{{eval:A*B/10^(p+q+1);d}}",
+							"message": "Ta virgule est un rang trop à gauche : estime d'abord le produit avec des nombres entiers voisins.",
+							"label": "Virgule un rang trop à gauche"
+						},
+						{
+							"answer": "{{eval:A*B}}",
+							"message": "Tu as recopié l'affichage tel quel : les facteurs ont des décimales, le produit en a aussi.",
+							"label": "Affichage recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les chiffres sont justes, seule la virgule manque : on la place avec un ordre de grandeur. On remplace chaque facteur par un nombre plus simple : ${{eval:A/10^p;d}}\\approx{{eval:A/10^p;p1}}$ et ${{eval:B/10^q;d}}\\approx{{eval:B/10^q;p1}}$.",
+					"Le produit des nombres simples, ${{eval:A/10^p;p1}}\\times{{eval:B/10^q;p1}}$, donne l'ordre de grandeur : on place la virgule pour s'en approcher.",
+					"$$ {{eval:A/10^p;d}}\\times{{eval:B/10^q;d}}=\\textcolor{{{color:primary.0}}}{{{eval:A*B/10^(p+q);d}}} $$"
+				]
+			},
+			"hint": "Remplace chaque facteur par un nombre plus simple (un seul chiffre qui compte) et estime le produit : où faut-il mettre la virgule des chiffres affichés pour s'en approcher ?"
+		},
+		{
+			"statement": "Pour chaque grandeur, choisis l'unité vraisemblable.\n\nVitesse d'un cycliste : $ {{v}} $ …\n\n```choix\n- km/h\n- m/s\n- km/s\n- cm/min\n```\n\nMasse d'une pomme : $ {{g}} $ …\n\n```choix\n- g\n- kg\n- mg\n- t\n```\n\nAire d'un terrain de football : $ {{eval:s*10;d}} $ …\n\n```choix\n- m²\n- cm²\n- km²\n- mm²\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "15..35"
+				},
+				{
+					"name": "g",
+					"expression": "120..220!m(10)"
+				},
+				{
+					"name": "s",
+					"expression": "600..800"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Pour juger une unité**, on compare avec ce qu'on connaît : une voiture roule à environ $50~\\unit{km/h}$ en ville, un terrain de football fait environ $100$ mètres sur $70$.",
+					"Le cycliste roule en $\\textcolor{{{color:primary.0}}}{\\text{km/h}}$, la pomme se pèse en $\\textcolor{{{color:primary.1}}}{\\text{g}}$ et le terrain se mesure en $\\textcolor{{{color:primary.2}}}{\\text{m}^2}$."
+				]
+			},
+			"hint": "Compare avec ce que tu connais : une pomme se tient dans la main, un terrain de football se parcourt en quelques dizaines de pas."
+		},
+		{
+			"statement": "Quatre élèves donnent un résultat. Un seul est forcément faux. Lequel ?\n\n```choix\n- Les notes de Léo vont de $ {{x}} $ à $ {{y}} $ ; sa moyenne est $ {{if:s==1|{{eval:y+j}}|{{eval:(x+y)/2;d}}}} $.\n- La probabilité d'un événement est $ {{if:s==2|{{eval:P/10;d}}|{{eval:Q/100;d}}}} $.\n- Après une remise de $ {{r}}\\,\\% $ sur un article à $ {{pr}}~\\unit{€} $, on paie $ {{if:s==3|{{eval:pr*(100+r)/100;d}}|{{eval:pr*(100-r)/100;d}}}}~\\unit{€} $.\n- Dans une classe de $ {{n}} $ élèves, $ {{k}} $ élèves sont demi-pensionnaires, soit $ {{eval:100*k/n}}\\,\\% $ de la classe.\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "x",
+					"expression": "4..8"
+				},
+				{
+					"name": "y",
+					"expression": "14..18"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "P",
+					"expression": "11..19"
+				},
+				{
+					"name": "Q",
+					"expression": "5..95"
+				},
+				{
+					"name": "r",
+					"expression": "10|20|25|30|50"
+				},
+				{
+					"name": "pr",
+					"expression": "20|40|60|80|100|120|160|200"
+				},
+				{
+					"name": "n",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "k",
+					"expression": "3..19"
+				}
+			],
+			"conditions": ["k < n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s-1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Un résultat est faux dès qu'il est impossible** : une moyenne reste entre la plus petite et la plus grande des notes, une probabilité entre $0$ et $1$, et une remise fait baisser le prix.",
+					"Ici, le résultat impossible est {{if:s==1|la moyenne, plus grande que la meilleure note.|{{if:s==2|la probabilité, plus grande que $1$.|le prix à payer, plus grand que le prix de départ.}}}}"
+				]
+			},
+			"hint": "Pour chaque résultat, demande-toi s'il est possible : une moyenne, une probabilité et un prix après remise ont chacun des limites qu'ils ne peuvent pas dépasser."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "3,2 × 0,47 = 1,504",
+			"variationIndex": 0,
+			"variables": {
+				"A": "32",
+				"B": "47",
+				"p": "1",
+				"q": "2",
+				"z": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1{,}504"]
+		},
+		{
+			"description": "Erreur : 3,2 × 0,47 : x10",
+			"variationIndex": 0,
+			"variables": {
+				"A": "32",
+				"B": "47",
+				"p": "1",
+				"q": "2",
+				"z": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est un rang trop à droite : estime d'abord le produit avec des nombres entiers voisins."
+			},
+			"answers": ["15{,}04"]
+		},
+		{
+			"description": "Erreur : 3,2 × 0,47 : ÷10",
+			"variationIndex": 0,
+			"variables": {
+				"A": "32",
+				"B": "47",
+				"p": "1",
+				"q": "2",
+				"z": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta virgule est un rang trop à gauche : estime d'abord le produit avec des nombres entiers voisins."
+			},
+			"answers": ["0{,}1504"]
+		},
+		{
+			"description": "Erreur : 3,2 × 0,47 : affichage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "32",
+				"B": "47",
+				"p": "1",
+				"q": "2",
+				"z": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'affichage tel quel : les facteurs ont des décimales, le produit en a aussi."
+			},
+			"answers": ["1\\,504"]
+		},
+		{
+			"description": "1,3 × 2,7 = 3,51",
+			"variationIndex": 0,
+			"variables": {
+				"A": "13",
+				"B": "27",
+				"p": "1",
+				"q": "1",
+				"z": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3{,}51"]
+		},
+		{
+			"description": "Les trois unités justes",
+			"variationIndex": 1,
+			"variables": {
+				"v": "25",
+				"g": "150",
+				"s": "714"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "0", "0"]
+		},
+		{
+			"description": "Erreur : m/s pour le cycliste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "25",
+				"g": "150",
+				"s": "714"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "0", "0"]
+		},
+		{
+			"description": "Erreur : kg pour la pomme",
+			"variationIndex": 1,
+			"variables": {
+				"v": "25",
+				"g": "150",
+				"s": "714"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "1", "0"]
+		},
+		{
+			"description": "Erreur : cm² pour le terrain",
+			"variationIndex": 1,
+			"variables": {
+				"v": "25",
+				"g": "150",
+				"s": "714"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "0", "1"]
+		},
+		{
+			"description": "Le résultat faux est le n° 1",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"x": "6",
+				"y": "16",
+				"j": "2",
+				"P": "12",
+				"Q": "35",
+				"r": "20",
+				"pr": "60",
+				"n": "25",
+				"k": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Le résultat faux est le n° 2",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2",
+				"x": "6",
+				"y": "16",
+				"j": "2",
+				"P": "12",
+				"Q": "35",
+				"r": "20",
+				"pr": "60",
+				"n": "25",
+				"k": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Le résultat faux est le n° 3",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"x": "6",
+				"y": "16",
+				"j": "2",
+				"P": "12",
+				"Q": "35",
+				"r": "20",
+				"pr": "60",
+				"n": "25",
+				"k": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : la probabilité juste désignée comme fausse",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"x": "6",
+				"y": "16",
+				"j": "2",
+				"P": "12",
+				"Q": "35",
+				"r": "20",
+				"pr": "60",
+				"n": "25",
+				"k": "10"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : le prix juste désigné comme faux",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"x": "6",
+				"y": "16",
+				"j": "2",
+				"P": "12",
+				"Q": "35",
+				"r": "20",
+				"pr": "60",
+				"n": "25",
+				"k": "10"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : le pourcentage juste désigné comme faux",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"x": "6",
+				"y": "16",
+				"j": "2",
+				"P": "12",
+				"Q": "35",
+				"r": "20",
+				"pr": "60",
+				"n": "25",
+				"k": "10"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		}
+	]
+}

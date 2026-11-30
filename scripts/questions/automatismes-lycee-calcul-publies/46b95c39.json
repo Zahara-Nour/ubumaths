@@ -464,6 +464,88 @@
 					"{{if:g>1|On simplifie par ${{g}}$ : ${{if:X<0|-}}\\dfrac{ {{eval:abs(X)}} }{ {{Y}} }=\\textcolor{{{color:primary.0}}}{{{if:N<0|-}}\\dfrac{ {{eval:abs(N)}} }{ {{D}} }}$.|Le résultat $\\textcolor{{{color:primary.0}}}{{{if:N<0|-}}\\dfrac{ {{eval:abs(N)}} }{ {{D}} }}$ ne se simplifie pas.}}"
 				]
 			}
+		},
+		{
+			"statement": "{{if:w==0|Léa|{{if:w==1|Nathan|Jade}}}} achète {{if:u==0|un ordinateur|{{if:u==1|un vélo|un canapé}}}}. {{if:w==1|Il|Elle}} verse un acompte de $\\dfrac{ {{p}} }{ {{q}} }$ du prix, puis paie le reste en {{n}} mensualités égales.\n\nQuelle fraction du prix chaque mensualité représente-t-elle ? Donne le résultat sous la forme d'une fraction irréductible.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "0..2"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				},
+				{
+					"name": "R",
+					"expression": "eval:(q)-(p)"
+				},
+				{
+					"name": "X",
+					"expression": "eval:(q)-(p)"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:(q)*(n)"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(abs(X),Y)"
+				},
+				{
+					"name": "N",
+					"expression": "eval:(X)/(g)"
+				},
+				{
+					"name": "D",
+					"expression": "eval:(Y)/(g)"
+				}
+			],
+			"conditions": ["p < q", "gcd(p,q) == 1", "2*p != q", "n*(q-p) != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{N}} }{ {{D}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{ {{n}} }",
+							"message": "Tu as partagé le prix entier : mais une partie du prix est déjà payée par l'acompte, seul le reste est à partager.",
+							"label": "Prix entier partagé"
+						},
+						{
+							"answer": "\\frac{ {{R}} }{ {{q}} }",
+							"message": "Tu as donné ce qui reste à payer après l'acompte : ce reste est encore à partager entre les mensualités.",
+							"label": "Reste non partagé"
+						},
+						{
+							"answer": "\\frac{ {{p}} }{ {{eval:q*n}} }",
+							"message": "Ce n'est pas l'acompte qu'on partage entre les mensualités, mais ce qui reste du prix après l'acompte.",
+							"label": "Acompte partagé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après l'acompte, il reste $1-\\dfrac{ {{p}} }{ {{q}} }=\\dfrac{ {{R}} }{ {{q}} }$ du prix.",
+					"Ce reste est partagé en {{n}} mensualités égales : chaque mensualité en est $\\dfrac{1}{ {{n}} }$.",
+					"Prendre une fraction d'une quantité, c'est multiplier :",
+					"$$\\dfrac{1}{ {{n}} }\\times\\dfrac{ {{R}} }{ {{q}} }=\\dfrac{ {{R}} }{ {{q}}\\times{{n}} }=\\dfrac{ {{X}} }{ {{Y}} }$$",
+					"{{if:g>1|On simplifie par ${{g}}$ : $\\dfrac{ {{X}} }{ {{Y}} }=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{N}} }{ {{D}} }}$.|Le résultat $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{N}} }{ {{D}} }}$ ne se simplifie pas.}}"
+				]
+			},
+			"hint": "Calcule d'abord la fraction du prix qui reste à payer après l'acompte, puis partage-la en parts égales."
 		}
 	],
 	"testSpecs": [
@@ -887,6 +969,131 @@
 			},
 			"description": "Erreur prévue : 7/10 dépensés",
 			"variationIndex": 4
+		},
+		{
+			"description": "Acompte 1/3, reste 2/3 en 4 mensualités : 2/12 = 1/6",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0",
+				"u": "0",
+				"q": "3",
+				"p": "1",
+				"n": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{6}"]
+		},
+		{
+			"description": "Non simplifiée : 2/12",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0",
+				"u": "0",
+				"q": "3",
+				"p": "1",
+				"n": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{12}"]
+		},
+		{
+			"description": "Acompte 2/5, reste 3/5 en 3 mensualités : 1/5",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1",
+				"u": "1",
+				"q": "5",
+				"p": "2",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{5}"]
+		},
+		{
+			"description": "Erreur prévue : 1/4 (prix entier partagé)",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0",
+				"u": "0",
+				"q": "3",
+				"p": "1",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé le prix entier : mais une partie du prix est déjà payée par l'acompte, seul le reste est à partager."
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Erreur prévue : 2/3 (reste non partagé)",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0",
+				"u": "0",
+				"q": "3",
+				"p": "1",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné ce qui reste à payer après l'acompte : ce reste est encore à partager entre les mensualités."
+			},
+			"answers": ["\\frac{2}{3}"]
+		},
+		{
+			"description": "Erreur prévue : 1/12 (acompte partagé)",
+			"variationIndex": 5,
+			"variables": {
+				"w": "0",
+				"u": "0",
+				"q": "3",
+				"p": "1",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas l'acompte qu'on partage entre les mensualités, mais ce qui reste du prix après l'acompte."
+			},
+			"answers": ["\\frac{1}{12}"]
+		},
+		{
+			"description": "Erreur prévue : 1/3 (prix entier partagé), autre tirage",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1",
+				"u": "1",
+				"q": "5",
+				"p": "2",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé le prix entier : mais une partie du prix est déjà payée par l'acompte, seul le reste est à partager."
+			},
+			"answers": ["\\frac{1}{3}"]
+		},
+		{
+			"description": "Erreur : acompte donné (2/5)",
+			"variationIndex": 5,
+			"variables": {
+				"w": "1",
+				"u": "1",
+				"q": "5",
+				"p": "2",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\frac{2}{5}"]
 		}
 	]
 }

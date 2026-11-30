@@ -283,6 +283,118 @@
 					"{{if:w==0|${{ga}} = {{gb}} - {{gc}} {{gd}}$ donne ${{gc}} {{gd}} = {{gb}} - {{ga}}$, puis on divise par ${{gd}}$ (non nul) : $\\textcolor{{{color:primary.0}}}{{{gc}} = \\dfrac{ {{gb}} - {{ga}} }{ {{gd}} }}$.|On multiplie par ${{gd}}$ : ${{ga}} {{gd}} = {{gb}} + {{gc}}$, puis on retranche ${{gb}}$ : $\\textcolor{{{color:primary.0}}}{{{gc}} = {{ga}} {{gd}} - {{gb}}}$.}}"
 				]
 			}
+		},
+		{
+			"statement": "La température $F$ en degrés Fahrenheit se déduit de la température $C$ en degrés Celsius par la formule $F=1{,}8C+32$. Exprime $C$ en fonction de $F$.\n\n$C=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{F-32}{1{,}8}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "\\frac{F}{1{,}8}-32",
+							"message": "Tu as divisé seulement $F$ par $1{,}8$ : le $32$ se retranche d'abord, puis tout ce qui reste est divisé par $1{,}8$.",
+							"label": "Seul F divisé par 1,8"
+						},
+						{
+							"answer": "1{,}8(F-32)",
+							"message": "Tu as multiplié par $1{,}8$ : pour isoler $C$ dans $F = 1{,}8 C + 32$, on divise par $1{,}8$ (après avoir retranché $32$).",
+							"label": "Multiplié par 1,8 au lieu de divisé"
+						},
+						{
+							"answer": "\\frac{F+32}{1{,}8}",
+							"message": "Pour passer $32$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas).",
+							"label": "Signe perdu en changeant de membre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $C$ en défaisant les opérations dans l'ordre inverse : on retranche $32$ aux deux membres, puis on divise par $1{,}8$.",
+					"$F=1{,}8C+32\\iff F-32=1{,}8C\\iff \\textcolor{{{color:primary.0}}}{C=\\dfrac{F-32}{1{,}8}}$"
+				]
+			},
+			"hint": "Défais les opérations dans l'ordre inverse de celui où on les effectue pour calculer $F$ : qu'est-ce qui est fait en dernier ?"
+		},
+		{
+			"statement": "On donne la formule $C=(1+t)^2$ avec $t>0$. Exprime $t$ en fonction de $C$.\n\n$t=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{C}-1",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{C}",
+							"message": "Tu as oublié de retrancher $1$ : $\\sqrt{C} = 1 + t$, donc $t = \\sqrt{C} - 1$.",
+							"label": "1 non retranché"
+						},
+						{
+							"answer": "C-1",
+							"message": "Pour défaire un carré, on prend une racine carrée : $C - 1$ n'est pas égal à $t$.",
+							"label": "Carré non défait"
+						},
+						{
+							"answer": "\\sqrt{C-1}",
+							"message": "La racine carrée s'applique à $C$ tout entier, avant de retrancher $1$ : $\\sqrt{C - 1}$ n'est pas égal à $\\sqrt{C} - 1$.",
+							"label": "Racine appliquée après avoir retranché 1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Comme $t>0$, $1+t>0$ : $1+t$ est la racine carrée **positive** de $C$.",
+					"$C=(1+t)^2\\iff 1+t=\\sqrt{C}\\iff \\textcolor{{{color:primary.0}}}{t=\\sqrt{C}-1}$"
+				]
+			},
+			"hint": "Défais les opérations dans l'ordre inverse : le carré est la dernière opération faite sur $1+t$. Pense au signe de $1+t$."
+		},
+		{
+			"statement": "La vitesse $v$ vérifie $v=\\sqrt{aR}$ avec $a>0$ et $R>0$. Exprime $R$ en fonction de $v$ et de $a$.\n\n$R=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{v^2}{a}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{v}{a}",
+							"message": "Tu as oublié le carré : $v = \\sqrt{aR}$ donne $v^2 = a R$, qu'on divise ensuite par $a$.",
+							"label": "Carré oublié"
+						},
+						{
+							"answer": "\\sqrt{\\frac{v}{a}}",
+							"message": "Pour défaire une racine carrée, on élève au carré (on ne prend pas une racine) : $v^2 = a R$.",
+							"label": "Racine au lieu du carré"
+						},
+						{
+							"answer": "av^2",
+							"message": "Pour isoler $R$ dans $v^2 = a R$, on divise par $a$ (on ne multiplie pas).",
+							"label": "Multiplié par a au lieu de divisé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux membres sont positifs : on les élève au carré pour supprimer la racine, $v^2=aR$.",
+					"On divise par $a$ (non nul) : $v=\\sqrt{aR}\\iff v^2=aR\\iff \\textcolor{{{color:primary.0}}}{R=\\dfrac{v^2}{a}}$"
+				]
+			},
+			"hint": "Pour supprimer la racine carrée, que peut-on faire aux deux membres ? Isole ensuite $R$."
 		}
 	],
 	"testSpecs": [
@@ -881,6 +993,150 @@
 			},
 			"description": "F3 littéral : u = v − mn → m = (v − u)/n",
 			"variationIndex": 8
+		},
+		{
+			"description": "P11 : C = (F − 32)/1,8",
+			"variationIndex": 9,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{F-32}{1{,}8}"]
+		},
+		{
+			"description": "P11 : C = 5(F − 32)/9",
+			"variationIndex": 9,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{5\\left(F-32\\right)}{9}"]
+		},
+		{
+			"description": "P11 : C = F/1,8 − 32",
+			"variationIndex": 9,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé seulement $F$ par $1{,}8$ : le $32$ se retranche d'abord, puis tout ce qui reste est divisé par $1{,}8$."
+			},
+			"answers": ["\\frac{F}{1{,}8}-32"]
+		},
+		{
+			"description": "P11 : C = 1,8(F − 32)",
+			"variationIndex": 9,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $1{,}8$ : pour isoler $C$ dans $F = 1{,}8 C + 32$, on divise par $1{,}8$ (après avoir retranché $32$)."
+			},
+			"answers": ["1{,}8\\left(F-32\\right)"]
+		},
+		{
+			"description": "P11 : C = (F + 32)/1,8",
+			"variationIndex": 9,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer $32$ de l'autre côté, on le retranche aux deux membres (on ne l'ajoute pas)."
+			},
+			"answers": ["\\frac{F+32}{1{,}8}"]
+		},
+		{
+			"description": "P11 : t = √C − 1",
+			"variationIndex": 10,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\sqrt{C}-1"]
+		},
+		{
+			"description": "P11 : t = −1 + √C",
+			"variationIndex": 10,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-1+\\sqrt{C}"]
+		},
+		{
+			"description": "P11 : t = √C",
+			"variationIndex": 10,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher $1$ : $\\sqrt{C} = 1 + t$, donc $t = \\sqrt{C} - 1$."
+			},
+			"answers": ["\\sqrt{C}"]
+		},
+		{
+			"description": "P11 : t = C − 1",
+			"variationIndex": 10,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour défaire un carré, on prend une racine carrée : $C - 1$ n'est pas égal à $t$."
+			},
+			"answers": ["C-1"]
+		},
+		{
+			"description": "P11 : t = √(C − 1)",
+			"variationIndex": 10,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée s'applique à $C$ tout entier, avant de retrancher $1$ : $\\sqrt{C - 1}$ n'est pas égal à $\\sqrt{C} - 1$."
+			},
+			"answers": ["\\sqrt{C-1}"]
+		},
+		{
+			"description": "P11 : R = v²/a",
+			"variationIndex": 11,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{v^2}{a}"]
+		},
+		{
+			"description": "P11 : R = (1/a)v²",
+			"variationIndex": 11,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{a}v^2"]
+		},
+		{
+			"description": "P11 : R = v/a",
+			"variationIndex": 11,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : $v = \\sqrt{aR}$ donne $v^2 = a R$, qu'on divise ensuite par $a$."
+			},
+			"answers": ["\\frac{v}{a}"]
+		},
+		{
+			"description": "P11 : R = √(v/a)",
+			"variationIndex": 11,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour défaire une racine carrée, on élève au carré (on ne prend pas une racine) : $v^2 = a R$."
+			},
+			"answers": ["\\sqrt{\\frac{v}{a}}"]
+		},
+		{
+			"description": "P11 : R = a v²",
+			"variationIndex": 11,
+			"variables": {},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $R$ dans $v^2 = a R$, on divise par $a$ (on ne multiplie pas)."
+			},
+			"answers": ["av^2"]
 		}
 	]
 }

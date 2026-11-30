@@ -240,6 +240,82 @@
 					"$${{n}}\\times\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{u}}\\times{{a}} }{ {{t}} }=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{N}} }{ {{D}} }}$$"
 				]
 			}
+		},
+		{
+			"statement": "Calcule {{if:w==0|la moitié|{{if:w==1|le tiers|{{if:w==2|les deux tiers|{{if:w==3|le quart|les trois quarts}}}}}}}} de $\\dfrac{ {{c}} }{ {{d}} }$. Donne le résultat sous la forme d'une fraction irréductible.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(((w)+3)/2)+1"
+				},
+				{
+					"name": "a",
+					"expression": "eval:1+(1-min(abs((w)-2),1))+2*(1-min(abs((w)-4),1))"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "X",
+					"expression": "eval:(a)*(c)"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:(b)*(d)"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(abs(X),Y)"
+				},
+				{
+					"name": "N",
+					"expression": "eval:(X)/(g)"
+				},
+				{
+					"name": "D",
+					"expression": "eval:(Y)/(g)"
+				}
+			],
+			"conditions": ["c < d", "gcd(c,d) == 1", "b+d != b*d"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{N}} }{ {{D}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:a*d+b*c}} }{ {{eval:b*d}} }",
+							"message": "Tu as additionné les deux fractions : prendre une fraction d'une quantité, c'est la multiplier.",
+							"label": "Addition"
+						},
+						{
+							"answer": "\\frac{ {{eval:b*c}} }{ {{eval:a*d}} }",
+							"message": "Tu as divisé au lieu de multiplier : prendre une fraction d'une quantité, c'est multiplier par cette fraction.",
+							"label": "Division au lieu du produit"
+						},
+						{
+							"answer": "\\frac{ {{eval:a*c}} }{ {{eval:b+d}} }",
+							"message": "Pour multiplier deux fractions, on multiplie les dénominateurs entre eux : on ne les additionne pas.",
+							"label": "Dénominateurs additionnés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre {{if:w==0|la moitié|{{if:w==1|le tiers|{{if:w==2|les deux tiers|{{if:w==3|le quart|les trois quarts}}}}}}}} d'une quantité, c'est la multiplier par $\\dfrac{ {{a}} }{ {{b}} }$.",
+					"$$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{a}}\\times{{c}} }{ {{b}}\\times{{d}} }=\\dfrac{ {{X}} }{ {{Y}} }$$",
+					"{{if:g>1|On simplifie par ${{g}}$ : $\\dfrac{ {{X}} }{ {{Y}} }=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{N}} }{ {{D}} }}$.|Le résultat $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{N}} }{ {{D}} }}$ ne se simplifie pas.}}"
+				]
+			},
+			"hint": "Prendre une fraction d'une quantité, c'est multiplier par cette fraction. Écris d'abord la fraction qui correspond au mot, puis simplifie le résultat."
 		}
 	],
 	"testSpecs": [
@@ -496,6 +572,127 @@
 			},
 			"description": "Erreur prévue : 6 + 5/4 = 29/4",
 			"variationIndex": 2
+		},
+		{
+			"description": "La moitié de 3/5 : 3/10",
+			"variationIndex": 3,
+			"variables": {
+				"w": "0",
+				"c": "3",
+				"d": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{10}"]
+		},
+		{
+			"description": "Non simplifiée : 6/20",
+			"variationIndex": 3,
+			"variables": {
+				"w": "0",
+				"c": "3",
+				"d": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{6}{20}"]
+		},
+		{
+			"description": "Les deux tiers de 3/4 : 6/12 = 1/2",
+			"variationIndex": 3,
+			"variables": {
+				"w": "2",
+				"c": "3",
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{2}"]
+		},
+		{
+			"description": "Les trois quarts de 5/7 : 15/28",
+			"variationIndex": 3,
+			"variables": {
+				"w": "4",
+				"c": "5",
+				"d": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{15}{28}"]
+		},
+		{
+			"description": "Le tiers de 3/4 : 3/12 = 1/4",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"c": "3",
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Erreur prévue : 1/3 + 3/4 = 13/12",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"c": "3",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux fractions : prendre une fraction d'une quantité, c'est la multiplier."
+			},
+			"answers": ["\\frac{13}{12}"]
+		},
+		{
+			"description": "Erreur prévue : (3/4) ÷ (1/3) = 9/4",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"c": "3",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé au lieu de multiplier : prendre une fraction d'une quantité, c'est multiplier par cette fraction."
+			},
+			"answers": ["\\frac{9}{4}"]
+		},
+		{
+			"description": "Erreur prévue : 3/(3 + 4) = 3/7",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"c": "3",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour multiplier deux fractions, on multiplie les dénominateurs entre eux : on ne les additionne pas."
+			},
+			"answers": ["\\frac{3}{7}"]
+		},
+		{
+			"description": "Erreur : le numérateur de la fraction oublié (1/4 → 1/12)",
+			"variationIndex": 3,
+			"variables": {
+				"w": "1",
+				"c": "3",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\frac{1}{12}"]
 		}
 	]
 }

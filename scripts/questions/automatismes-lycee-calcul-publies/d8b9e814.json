@@ -95,6 +95,116 @@
 					"Le rapport est {{if:t>0|plus grand|plus petit}} que $1$, donc $\\textcolor{{{color:primary.1}}}{a{{if:t>0|>|<}}b}$."
 				]
 			}
+		},
+		{
+			"statement": "On veut comparer les nombres strictement positifs $a={{u}}$ et $b={{v}}$ en calculant leur rapport.\n\n$$\\dfrac{a}{b}=?$$\n\nOn en déduit :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n- $a=b$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..19"
+				},
+				{
+					"name": "j",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "eval:(m)*(j)"
+				},
+				{
+					"name": "v",
+					"expression": "eval:10*(j)"
+				},
+				{
+					"name": "t",
+					"expression": "eval:min(max((m)-10,0),1)"
+				}
+			],
+			"conditions": ["m != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10/(m)}}",
+							"message": "Tu as calculé $\\dfrac{b}{a}$ au lieu de $\\dfrac{a}{b}$.",
+							"label": "Rapport b / a"
+						},
+						{
+							"answer": "{{eval:(u)-(v)}}",
+							"message": "Tu as soustrait les deux nombres : pour comparer par le rapport, on les divise l'un par l'autre.",
+							"label": "Différence au lieu du rapport"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "Vérifie la virgule : quand $a$ et $b$ ont à peu près la même taille, leur rapport est proche de $1$.",
+							"label": "Virgule oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Comparer par le rapport** (nombres strictement positifs) : si $\\dfrac{a}{b}>1$ alors $a>b$ ; si $\\dfrac{a}{b}<1$ alors $a<b$.",
+					"$$\\dfrac{a}{b}=\\dfrac{ {{u}} }{ {{v}} }=\\dfrac{ {{m}}\\times{{j}} }{10\\times{{j}} }=\\dfrac{ {{m}} }{10}=\\textcolor{{{color:primary.0}}}{{{eval:(m)/10;d}}}$$",
+					"Le rapport est {{if:t>0|plus grand|plus petit}} que $1$, donc $\\textcolor{{{color:primary.1}}}{a{{if:t>0|>|<}}b}$."
+				]
+			},
+			"hint": "Simplifie la fraction $\\dfrac{a}{b}$ avant de la convertir en nombre décimal."
+		},
+		{
+			"statement": "On veut comparer les nombres strictement positifs $a=\\left({{eval:(m)/10;d}}\\right)^{ {{n}} }$ et $b=\\left({{eval:(m)/10;d}}\\right)^{ {{eval:(n)+1}} }$ en calculant le rapport $\\dfrac{b}{a}$.\n\n$$\\dfrac{b}{a}=?$$\n\nOn en déduit :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n- $a=b$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3|4|5|6|7|8|9|11|12|13|14|15"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "eval:1-min(max((m)-10,0),1)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10/(m)}}",
+							"message": "Tu as calculé $\\dfrac{a}{b}$ au lieu de $\\dfrac{b}{a}$.",
+							"label": "Rapport a / b"
+						},
+						{
+							"answer": "\\frac{ {{eval:(n)+1}} }{ {{n}} }",
+							"message": "Tu as divisé les exposants entre eux : $x^{n + 1}$ s'écrit $x^n \\times x$, donc dans le quotient il ne reste que $x$.",
+							"label": "Exposants divisés"
+						},
+						{
+							"answer": "{{eval:((m)/10)^((n)+1)-((m)/10)^(n)}}",
+							"message": "Tu as soustrait les deux nombres : pour comparer par le rapport, on les divise l'un par l'autre.",
+							"label": "Différence au lieu du rapport"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare $b$ et $a$ par le rapport $\\dfrac{b}{a}$ : si $\\dfrac{b}{a}>1$ alors $b>a$ ; si $\\dfrac{b}{a}<1$ alors $b<a$.",
+					"$$\\dfrac{b}{a}=\\dfrac{\\left({{eval:(m)/10;d}}\\right)^{ {{eval:(n)+1}} } }{\\left({{eval:(m)/10;d}}\\right)^{ {{n}} } }=\\dfrac{\\left({{eval:(m)/10;d}}\\right)^{ {{n}} }\\times {{eval:(m)/10;d}} }{\\left({{eval:(m)/10;d}}\\right)^{ {{n}} } }=\\textcolor{{{color:primary.0}}}{{{eval:(m)/10;d}}}$$",
+					"Le rapport $\\dfrac{b}{a}$ est {{if:t==0|plus grand|plus petit}} que $1$ : $b$ est {{if:t==0|plus grand|plus petit}} que $a$, donc $\\textcolor{{{color:primary.1}}}{a{{if:t==0|<|>}}b}$."
+				]
+			},
+			"hint": "Rappel : $x^{n + 1}=x^n\\times x$. Simplifie le quotient avant de calculer."
 		}
 	],
 	"testSpecs": [
@@ -184,6 +294,204 @@
 			},
 			"description": "Erreur : puissances oubliées (9)",
 			"variationIndex": 1
+		},
+		{
+			"description": "32 et 40 : 32 / 40 = 0,8 < 1, a < b",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"j": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,8", "0"]
+		},
+		{
+			"description": "Le même rapport en fraction (4/5)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"j": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{4}{5}", "0"]
+		},
+		{
+			"description": "70 et 50 : 70 / 50 = 1,4 > 1, a > b",
+			"variationIndex": 2,
+			"variables": {
+				"m": "14",
+				"j": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,4", "1"]
+		},
+		{
+			"description": "Erreur : rapport < 1 lu « a > b »",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0,8", "1"]
+		},
+		{
+			"description": "Erreur : égalité choisie quand le rapport est proche de 1 (27 / 30 = 0,9)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "9",
+				"j": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0,9", "2"]
+		},
+		{
+			"description": "Erreur prévue : rapport b / a (1,25)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\dfrac{b}{a}$ au lieu de $\\dfrac{a}{b}$."
+			},
+			"answers": ["1,25", "0"]
+		},
+		{
+			"description": "Erreur prévue : différence 32 − 40",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les deux nombres : pour comparer par le rapport, on les divise l'un par l'autre."
+			},
+			"answers": ["-8", "0"]
+		},
+		{
+			"description": "Erreur prévue : virgule oubliée (8)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "8",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la virgule : quand $a$ et $b$ ont à peu près la même taille, leur rapport est proche de $1$."
+			},
+			"answers": ["8", "0"]
+		},
+		{
+			"description": "0,5³ et 0,5⁴ : b / a = 0,5 < 1, donc a > b",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,5", "1"]
+		},
+		{
+			"description": "Le même rapport en fraction (1/2)",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{2}", "1"]
+		},
+		{
+			"description": "1,2² et 1,2³ : b / a = 1,2 > 1, donc a < b",
+			"variationIndex": 3,
+			"variables": {
+				"m": "12",
+				"n": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,2", "0"]
+		},
+		{
+			"description": "Erreur : rapport < 1 lu « a < b »",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0,5", "0"]
+		},
+		{
+			"description": "Erreur : égalité choisie",
+			"variationIndex": 3,
+			"variables": {
+				"m": "12",
+				"n": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,2", "2"]
+		},
+		{
+			"description": "Erreur prévue : rapport a / b (2)",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\dfrac{a}{b}$ au lieu de $\\dfrac{b}{a}$."
+			},
+			"answers": ["2", "1"]
+		},
+		{
+			"description": "Erreur prévue : exposants divisés (4/3)",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les exposants entre eux : $x^{n + 1}$ s'écrit $x^n \\times x$, donc dans le quotient il ne reste que $x$."
+			},
+			"answers": ["\\frac{4}{3}", "1"]
+		},
+		{
+			"description": "Erreur prévue : différence 0,5⁴ − 0,5³",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les deux nombres : pour comparer par le rapport, on les divise l'un par l'autre."
+			},
+			"answers": ["-0,0625", "1"]
 		}
 	]
 }

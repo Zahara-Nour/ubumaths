@@ -96,6 +96,186 @@
 					"$$\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:1000*a/b}} }{1\\,000}=\\textcolor{{{color:primary.0}}}{ {{eval:a/b;d}} }$$"
 				]
 			}
+		},
+		{
+			"statement": "Écris la proportion $ {{eval:m/10000;d}} $ sous forme de pourcentage.\n\n$ {{eval:m/10000;d}}=?\\,\\% $",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/10;d}}",
+							"message": "Tu as décalé la virgule d'un rang de trop : pour passer en pourcentage, on multiplie par cent, donc la virgule avance de deux rangs.",
+							"label": "Virgule décalée de trois rangs"
+						},
+						{
+							"answer": "{{eval:m/1000;d}}",
+							"message": "Tu as décalé la virgule d'un seul rang : pour passer en pourcentage, on multiplie par cent, donc la virgule avance de deux rangs.",
+							"label": "Virgule décalée d'un seul rang"
+						},
+						{
+							"answer": "{{eval:m/10000;d}}",
+							"message": "Tu as recopié le nombre : pour passer en pourcentage, il faut le multiplier par cent.",
+							"label": "Nombre recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un pourcentage est une proportion écrite sur $100$ : le nombre de pour cent est la proportion multipliée par $100$.",
+					"$$ {{eval:m/10000;d}}=\\dfrac{ {{eval:m/100;d}} }{100}=\\textcolor{{{color:primary.0}}}{{{eval:m/100;d}}\\,\\%} $$"
+				]
+			},
+			"hint": "Passer à un pourcentage, c'est multiplier par $100$ : la virgule avance de deux rangs."
+		},
+		{
+			"statement": "Écris la proportion $ {{eval:m/100;d}}\\,\\% $ sous forme décimale.\n\n$ {{eval:m/100;d}}\\,\\%=? $",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/10000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/1000;d}}",
+							"message": "Tu n'as décalé la virgule que d'un rang vers la gauche : « pour cent » veut dire divisé par cent, donc deux rangs.",
+							"label": "Virgule décalée d'un rang seulement"
+						},
+						{
+							"answer": "{{eval:m/100;d}}",
+							"message": "Tu as recopié le nombre du pourcentage sans le diviser par cent.",
+							"label": "Nombre recopié"
+						},
+						{
+							"answer": "{{eval:m/100000;d}}",
+							"message": "Tu as décalé la virgule de trois rangs : diviser par cent, c'est deux rangs seulement.",
+							"label": "Virgule décalée de trois rangs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$p\\,\\%$ signifie $\\dfrac{p}{100}$ : on divise par $100$.",
+					"$$ {{eval:m/100;d}}\\,\\%=\\dfrac{ {{eval:m/100;d}} }{100}=\\textcolor{{{color:primary.0}}}{{{eval:m/10000;d}}} $$"
+				]
+			},
+			"hint": "« Pour cent » veut dire divisé par $100$ : la virgule recule de deux rangs."
+		},
+		{
+			"statement": "Écris le nombre $ {{eval:p/q;d}} $ sous la forme d'une fraction irréductible.\n\n$ {{eval:p/q;d}}=? $",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|4|5|8|20|25"
+				},
+				{
+					"name": "p",
+					"expression": "3..74"
+				}
+			],
+			"conditions": ["p > q", "p < 3*q", "gcd(p,q) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p)/(q)-floor((p)/(q))}}",
+							"message": "Tu as oublié la partie entière : le nombre est plus grand que $1$, sa fraction aussi.",
+							"label": "Partie entière oubliée"
+						},
+						{
+							"answer": "{{eval:10*(p)/(q)}}",
+							"message": "Ton dénominateur a un zéro de moins qu'il ne faut : il porte autant de zéros que le nombre a de chiffres après la virgule.",
+							"label": "Un zéro de moins au dénominateur"
+						},
+						{
+							"answer": "{{eval:(p)/(10*(q))}}",
+							"message": "Ton dénominateur a un zéro de trop : il porte autant de zéros que le nombre a de chiffres après la virgule.",
+							"label": "Un zéro de trop au dénominateur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit le nombre sur $1\\,000$ (trois chiffres après la virgule suffisent), puis on simplifie.",
+					"$$ {{eval:p/q;d}}=\\dfrac{ {{eval:p/q*1000}} }{1\\,000}=\\textcolor{{{color:primary.0}}}{{{eval:p/q}}} $$"
+				]
+			},
+			"hint": "Écris le nombre sur $10$, $100$ ou $1\\,000$, puis simplifie la fraction jusqu'à ce qu'elle soit irréductible."
+		},
+		{
+			"statement": "Écris ce nombre en écriture décimale.\n\n$ {{if:s==1|{{a}}+\\dfrac{ {{b}} }{10}+\\dfrac{ {{c}} }{1\\,000}|{{n}}-\\dfrac{ {{p}} }{4}}}=? $",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "1|3|5|7"
+				}
+			],
+			"conditions": ["n > p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|{{eval:a+b/10+c/1000;d}}|{{eval:n-p/4;d}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|{{eval:a+b/10+c/100;d}}|{{eval:(n-p)/4;d}}}}",
+							"message": "{{if:s==1|Tu as écrit les chiffres à la suite : le dernier terme est des millièmes, il se place au troisième rang après la virgule.|Tu as soustrait avant de diviser : seul le deuxième terme est divisé par quatre.}}",
+							"label": "{{if:s==1|Chiffres accolés|Soustraction avant la division}}"
+						},
+						{
+							"answer": "{{if:s==1|{{eval:a+b/100+c/1000;d}}|{{eval:n-4*p/10;d}}}}",
+							"message": "{{if:s==1|Les dixièmes se placent juste après la virgule : relis le dénominateur du premier terme.|Un quart ne vaut pas quatre dixièmes : divise le numérateur par quatre.}}",
+							"label": "{{if:s==1|Dixièmes mal placés|1/4 pris pour 0,4}}"
+						},
+						{
+							"answer": "{{if:s==1|{{eval:a+(b+c)/10;d}}|{{eval:n-1/4;d}}}}",
+							"message": "{{if:s==1|Chaque fraction a son propre dénominateur : un millième n'est pas un dixième.|Tu as retranché un seul quart : relis le numérateur de la fraction.}}",
+							"label": "{{if:s==1|Millièmes pris pour des dixièmes|Un seul quart retranché}}"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s==1|Chaque fraction décimale se place dans sa colonne : dixièmes, centièmes, millièmes.|On écrit la fraction $\\dfrac{ {{p}} }{4}$ en écriture décimale, puis on la retranche de l'entier.}}",
+					"$${{if:s==1|{{a}}+\\dfrac{ {{b}} }{10}+\\dfrac{ {{c}} }{1\\,000}={{a}}+{{eval:b/10;d}}+{{eval:c/1000;d}}|{{n}}-\\dfrac{ {{p}} }{4}={{n}}-{{eval:p/4;d}}}}=\\textcolor{{{color:primary.0}}}{{{if:s==1|{{eval:a+b/10+c/1000;d}}|{{eval:n-p/4;d}}}}}$$"
+				]
+			},
+			"hint": "{{if:s==1|Chaque fraction décimale se place dans sa colonne : dixièmes, centièmes, millièmes.|Commence par écrire la fraction en écriture décimale, puis retire-la de l'entier.}}"
 		}
 	],
 	"testSpecs": [
@@ -330,6 +510,344 @@
 			},
 			"description": "7/40 → 0,175",
 			"variationIndex": 3
+		},
+		{
+			"description": "0,0035 → 0,35 %",
+			"variationIndex": 4,
+			"variables": {
+				"m": "35"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}35"]
+		},
+		{
+			"description": "Erreur : 0,0035 : virgule décalée de trois rangs",
+			"variationIndex": 4,
+			"variables": {
+				"m": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé la virgule d'un rang de trop : pour passer en pourcentage, on multiplie par cent, donc la virgule avance de deux rangs."
+			},
+			"answers": ["3{,}5"]
+		},
+		{
+			"description": "Erreur : 0,0035 : virgule décalée d'un rang",
+			"variationIndex": 4,
+			"variables": {
+				"m": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé la virgule d'un seul rang : pour passer en pourcentage, on multiplie par cent, donc la virgule avance de deux rangs."
+			},
+			"answers": ["0{,}035"]
+		},
+		{
+			"description": "Erreur : 0,0035 : nombre recopié",
+			"variationIndex": 4,
+			"variables": {
+				"m": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : pour passer en pourcentage, il faut le multiplier par cent."
+			},
+			"answers": ["0{,}0035"]
+		},
+		{
+			"description": "0,0007 → 0,07 %",
+			"variationIndex": 4,
+			"variables": {
+				"m": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}07"]
+		},
+		{
+			"description": "0,4 % → 0,004",
+			"variationIndex": 5,
+			"variables": {
+				"m": "40"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}004"]
+		},
+		{
+			"description": "Erreur : 0,4 % : virgule d'un rang seulement",
+			"variationIndex": 5,
+			"variables": {
+				"m": "40"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as décalé la virgule que d'un rang vers la gauche : « pour cent » veut dire divisé par cent, donc deux rangs."
+			},
+			"answers": ["0{,}04"]
+		},
+		{
+			"description": "Erreur : 0,4 % : nombre recopié",
+			"variationIndex": 5,
+			"variables": {
+				"m": "40"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre du pourcentage sans le diviser par cent."
+			},
+			"answers": ["0{,}4"]
+		},
+		{
+			"description": "Erreur : 0,4 % : virgule décalée de trois rangs",
+			"variationIndex": 5,
+			"variables": {
+				"m": "40"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé la virgule de trois rangs : diviser par cent, c'est deux rangs seulement."
+			},
+			"answers": ["0{,}0004"]
+		},
+		{
+			"description": "0,05 % → 0,0005",
+			"variationIndex": 5,
+			"variables": {
+				"m": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}0005"]
+		},
+		{
+			"description": "0,4 % → 2/500 : pas l'écriture décimale demandée (forme)",
+			"variationIndex": 5,
+			"variables": {
+				"m": "40"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{1}{250}"]
+		},
+		{
+			"description": "2,75 → \\frac{11}{4}",
+			"variationIndex": 6,
+			"variables": {
+				"p": "11",
+				"q": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{11}{4}"]
+		},
+		{
+			"description": "1,6 → \\frac{8}{5}",
+			"variationIndex": 6,
+			"variables": {
+				"p": "8",
+				"q": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{8}{5}"]
+		},
+		{
+			"description": "Erreur : 2,75 : partie entière oubliée",
+			"variationIndex": 6,
+			"variables": {
+				"p": "11",
+				"q": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie entière : le nombre est plus grand que $1$, sa fraction aussi."
+			},
+			"answers": ["\\frac{3}{4}"]
+		},
+		{
+			"description": "Erreur : 2,75 : zéro de moins",
+			"variationIndex": 6,
+			"variables": {
+				"p": "11",
+				"q": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton dénominateur a un zéro de moins qu'il ne faut : il porte autant de zéros que le nombre a de chiffres après la virgule."
+			},
+			"answers": ["\\frac{55}{2}"]
+		},
+		{
+			"description": "Erreur : 2,75 : zéro de trop",
+			"variationIndex": 6,
+			"variables": {
+				"p": "11",
+				"q": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton dénominateur a un zéro de trop : il porte autant de zéros que le nombre a de chiffres après la virgule."
+			},
+			"answers": ["\\frac{11}{40}"]
+		},
+		{
+			"description": "2,75 → 275/100 : non simplifiée (forme)",
+			"variationIndex": 6,
+			"variables": {
+				"p": "11",
+				"q": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{275}{100}"]
+		},
+		{
+			"description": "3 + 4/10 + 7/1000 = 3,407",
+			"variationIndex": 7,
+			"variables": {
+				"s": "1",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "5",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3{,}407"]
+		},
+		{
+			"description": "Erreur : 3 + 4/10 + 7/1000 : chiffres accolés",
+			"variationIndex": 7,
+			"variables": {
+				"s": "1",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "5",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit les chiffres à la suite : le dernier terme est des millièmes, il se place au troisième rang après la virgule."
+			},
+			"answers": ["3{,}47"]
+		},
+		{
+			"description": "Erreur : 3 + 4/10 + 7/1000 : dixièmes mal placés",
+			"variationIndex": 7,
+			"variables": {
+				"s": "1",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "5",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les dixièmes se placent juste après la virgule : relis le dénominateur du premier terme."
+			},
+			"answers": ["3{,}047"]
+		},
+		{
+			"description": "Erreur : 3 + 4/10 + 7/1000 : millièmes pris pour des dixièmes",
+			"variationIndex": 7,
+			"variables": {
+				"s": "1",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "5",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque fraction a son propre dénominateur : un millième n'est pas un dixième."
+			},
+			"answers": ["4{,}1"]
+		},
+		{
+			"description": "8 − 3/4 = 7,25",
+			"variationIndex": 7,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "8",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7{,}25"]
+		},
+		{
+			"description": "Erreur : 8 − 3/4 : soustraction avant la division",
+			"variationIndex": 7,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "8",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait avant de diviser : seul le deuxième terme est divisé par quatre."
+			},
+			"answers": ["1{,}25"]
+		},
+		{
+			"description": "Erreur : 8 − 3/4 : 1/4 pris pour 0,4",
+			"variationIndex": 7,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "8",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quart ne vaut pas quatre dixièmes : divise le numérateur par quatre."
+			},
+			"answers": ["6{,}8"]
+		},
+		{
+			"description": "Erreur : 8 − 3/4 : un seul quart",
+			"variationIndex": 7,
+			"variables": {
+				"s": "2",
+				"a": "3",
+				"b": "4",
+				"c": "7",
+				"n": "8",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché un seul quart : relis le numérateur de la fraction."
+			},
+			"answers": ["7{,}75"]
 		}
 	]
 }

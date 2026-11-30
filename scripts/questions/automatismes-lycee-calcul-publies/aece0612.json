@@ -373,6 +373,49 @@
 					"{{if:g>1|On simplifie par ${{g}}$ : ${{if:X<0|-}}\\dfrac{ {{eval:abs(X)}} }{ {{Y}} }=\\textcolor{{{color:primary.0}}}{{{if:N<0|-}}\\dfrac{ {{eval:abs(N)}} }{ {{D}} }}$.|Le résultat $\\textcolor{{{color:primary.0}}}{{{if:N<0|-}}\\dfrac{ {{eval:abs(N)}} }{ {{D}} }}$ ne se simplifie pas.}}"
 				]
 			}
+		},
+		{
+			"statement": "Une seule de ces quatre égalités est juste. Laquelle ?\n\n```choix\n- ${{if:v==0|\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{b}} }=\\dfrac{ {{eval:a+c}} }{ {{b}} }|{{if:v==1|\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{b}} }=\\dfrac{ {{eval:a-c}} }{ {{b}} }|{{n}}+\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:n*b+a}} }{ {{b}} }}}}}$\n- $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:a+c}} }{ {{eval:b+d}} }$\n- ${{n}}+\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:n+a}} }{ {{b}} }$\n- $\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:a-c}} }{ {{eval:b-d}} }$\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "0..2"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a > c", "b > d", "(a*d-b*c)*(b-d) != (a-c)*b*d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour additionner ou soustraire des fractions, il faut le **même dénominateur** : on le garde, et on additionne ou on soustrait seulement les numérateurs. L'égalité juste est $\\textcolor{{{color:primary.0}}}{{{if:v==0|\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{b}} }=\\dfrac{ {{eval:a+c}} }{ {{b}} }|{{if:v==1|\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{b}} }=\\dfrac{ {{eval:a-c}} }{ {{b}} }|{{n}}+\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:n*b+a}} }{ {{b}} }}}}}}$.",
+					"Les autres sont fausses : on n'additionne pas les dénominateurs, on ne soustrait pas les dénominateurs, et on n'ajoute pas un entier au numérateur sans l'écrire d'abord avec le même dénominateur.",
+					"Par exemple $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:a*d+c*b}} }{ {{eval:b*d}} }$ et non $\\dfrac{ {{eval:a+c}} }{ {{eval:b+d}} }$."
+				]
+			},
+			"hint": "Pour additionner ou soustraire deux fractions, que faut-il avoir en commun ? Teste chaque égalité avec de petits nombres, comme $\\dfrac{1}{2}+\\dfrac{1}{2}$."
 		}
 	],
 	"testSpecs": [
@@ -776,6 +819,150 @@
 			},
 			"description": "Erreur prévue : −7/5 pour 2 − 3/5",
 			"variationIndex": 3
+		},
+		{
+			"description": "4/5 + 2/5 = 6/5 est juste",
+			"variationIndex": 4,
+			"variables": {
+				"v": "0",
+				"b": "5",
+				"d": "3",
+				"a": "4",
+				"c": "2",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : (a + c)/(b + d)",
+			"variationIndex": 4,
+			"variables": {
+				"v": "0",
+				"b": "5",
+				"d": "3",
+				"a": "4",
+				"c": "2",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : (n + a)/b",
+			"variationIndex": 4,
+			"variables": {
+				"v": "0",
+				"b": "5",
+				"d": "3",
+				"a": "4",
+				"c": "2",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : (a − c)/(b − d)",
+			"variationIndex": 4,
+			"variables": {
+				"v": "0",
+				"b": "5",
+				"d": "3",
+				"a": "4",
+				"c": "2",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "7/6 − 2/6 = 5/6 est juste",
+			"variationIndex": 4,
+			"variables": {
+				"v": "1",
+				"b": "6",
+				"d": "4",
+				"a": "7",
+				"c": "2",
+				"n": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : (a + c)/(b + d), autre tirage",
+			"variationIndex": 4,
+			"variables": {
+				"v": "1",
+				"b": "6",
+				"d": "4",
+				"a": "7",
+				"c": "2",
+				"n": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : (a − c)/(b − d), autre tirage",
+			"variationIndex": 4,
+			"variables": {
+				"v": "1",
+				"b": "6",
+				"d": "4",
+				"a": "7",
+				"c": "2",
+				"n": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "5 + 3/4 = 23/4 est juste",
+			"variationIndex": 4,
+			"variables": {
+				"v": "2",
+				"b": "4",
+				"d": "2",
+				"a": "3",
+				"c": "2",
+				"n": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : (n + a)/b, autre tirage",
+			"variationIndex": 4,
+			"variables": {
+				"v": "2",
+				"b": "4",
+				"d": "2",
+				"a": "3",
+				"c": "2",
+				"n": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
 		}
 	]
 }

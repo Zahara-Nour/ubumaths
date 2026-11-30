@@ -171,6 +171,49 @@
 					"La différence est {{if:t>0|positive|négative}}, donc $\\textcolor{{{color:primary.1}}}{a{{if:t>0|>|<}}b}$."
 				]
 			}
+		},
+		{
+			"statement": "Deux nombres $a$ et $b$ vérifient $a-b={{eval:(d)/100;d}}$.\n\nOn en déduit :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n- $a=b$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..5"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "z1",
+					"expression": "1..9"
+				},
+				{
+					"name": "z2",
+					"expression": "5..49"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(1-2*(s))*(min((c),1)*(1-min(max((c)-2,0),1))*(z1)+min(max((c)-2,0),1)*10*(z2))"
+				},
+				{
+					"name": "t",
+					"expression": "eval:min(max((d),0),1)+2*(1-min(abs((d)),1))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Comparer par la différence** : si $a-b>0$ alors $a>b$ ; si $a-b<0$ alors $a<b$ ; si $a-b=0$ alors $a=b$.",
+					"Ici $a-b={{eval:(d)/100;d}}$ est {{if:t==1|**positif**|{{if:t==0|**négatif**|**nul**}}}}, donc $\\textcolor{{{color:primary.1}}}{a{{if:t==1|>|{{if:t==0|<|=}}}}b}$.",
+					"Peu importe la taille de la différence : seul son signe compte."
+				]
+			},
+			"hint": "Pense à un exemple : avec $a=5$ et $b=3$, la différence $a-b$ est-elle positive ou négative ?"
 		}
 	],
 	"testSpecs": [
@@ -410,6 +453,132 @@
 			},
 			"description": "Erreur prévue : 4 − 2√2",
 			"variationIndex": 2
+		},
+		{
+			"description": "a − b = 1,3 > 0 : a > b",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3",
+				"s": "0",
+				"z1": "1",
+				"z2": "13"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "a − b = −1,3 < 0 : a < b",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3",
+				"s": "1",
+				"z1": "1",
+				"z2": "13"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "a − b = 0 : a = b",
+			"variationIndex": 3,
+			"variables": {
+				"c": "0",
+				"s": "0",
+				"z1": "1",
+				"z2": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "a − b = 0,04 : petite mais positive, a > b",
+			"variationIndex": 3,
+			"variables": {
+				"c": "1",
+				"s": "0",
+				"z1": "4",
+				"z2": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "a − b = −0,07 : petite mais négative, a < b",
+			"variationIndex": 3,
+			"variables": {
+				"c": "2",
+				"s": "1",
+				"z1": "7",
+				"z2": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : signe lu à l'envers (a − b = 1,3, a < b)",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3",
+				"s": "0",
+				"z1": "1",
+				"z2": "13"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : signe lu à l'envers (a − b = −1,3, a > b)",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3",
+				"s": "1",
+				"z1": "1",
+				"z2": "13"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : a = b choisi quand la différence est petite (0,04)",
+			"variationIndex": 3,
+			"variables": {
+				"c": "1",
+				"s": "0",
+				"z1": "4",
+				"z2": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : a = b choisi quand la différence est petite (−0,07)",
+			"variationIndex": 3,
+			"variables": {
+				"c": "2",
+				"s": "1",
+				"z1": "7",
+				"z2": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
 		}
 	]
 }

@@ -75,6 +75,193 @@
 					"$$\\dfrac{ {{eval:(c)*(q)}}x^{ {{a}} }y}{ {{q}}xy^{ {{b}} } }=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{eval:(c)*(q)}} }{ {{q}} }}\\times\\textcolor{{{color:primary.1}}}{x^{ {{a}}-1}}\\times\\textcolor{{{color:primary.2}}}{y^{1-{{b}} }}={{c}}x^{ {{eval:(a)-1}} }y^{ {{eval:1-(b)}} }=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{c}}x^{ {{eval:(a)-1}} } }{y^{ {{eval:(b)-1}} } }}$$"
 				]
 			}
+		},
+		{
+			"statement": "Complète, pour tout entier $n$ :\n\n$$\\left({{a}}^n\\right)^{ {{k}} }={{a}}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}n",
+					"expectedErrors": [
+						{
+							"answer": "n+{{k}}",
+							"message": "Tu as additionné les exposants : pour une puissance de puissance, on les multiplie, $(x^p)^q=x^{p \\times q}$.",
+							"label": "Exposants additionnés"
+						},
+						{
+							"answer": "n^{ {{k}} }",
+							"message": "Tu as mis l'exposant $n$ à la puissance {{k}} : c'est la puissance ${{a}}^n$ tout entière qui est élevée à la puissance {{k}}, et on multiplie les exposants.",
+							"label": "Exposant élevé à la puissance"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Il manque la lettre $n$ : on multiplie l'exposant $n$ par {{k}}.",
+							"label": "Lettre n oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise $(x^p)^q=x^{p \\times q}$ : les exposants se multiplient.",
+					"$$\\left({{a}}^n\\right)^{ {{k}} }={{a}}^{n\\times{{k}} }={{a}}^{ \\textcolor{{{color:primary.0}}}{{{k}}n} }$$"
+				]
+			},
+			"hint": "Une puissance de puissance : que se passe-t-il pour les deux exposants ? Écris par exemple $(x^2)^3=x^2\\times x^2\\times x^2$."
+		},
+		{
+			"statement": "Complète, pour tout entier $n$ :\n\n$${{a}}^n+{{a}}^n{{if:a>2|+{{a}}^n}}{{if:a>3|+{{a}}^n}}{{if:a>4|+{{a}}^n}}={{a}}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "n+1",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}n",
+							"message": "Tu as additionné les exposants comme pour un produit : ici on additionne des termes identiques, ce qui revient à les multiplier par leur nombre.",
+							"label": "Exposants additionnés"
+						},
+						{
+							"answer": "n+{{a}}",
+							"message": "Le nombre de termes, {{a}}, multiplie la puissance : $x\\times x^n=x^{n + 1}$, l'exposant n'augmente que de $1$.",
+							"label": "Exposant augmenté du nombre de termes"
+						},
+						{
+							"answer": "n",
+							"message": "Tu as gardé le même exposant : la somme de {{a}} termes égaux à ${{a}}^n$ vaut ${{a}}\\times{{a}}^n$, pas ${{a}}^n$.",
+							"label": "Exposant inchangé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{a}} termes égaux à ${{a}}^n$ : on les regroupe en un produit.",
+					"$${{a}}^n+\\cdots+{{a}}^n={{a}}\\times{{a}}^n={{a}}^1\\times{{a}}^n={{a}}^{ \\textcolor{{{color:primary.0}}}{n+1} }$$"
+				]
+			},
+			"hint": "Une somme de termes tous égaux est un produit : $x+x+x=3x$. Puis utilise $x^p\\times x^q=x^{p + q}$."
+		},
+		{
+			"statement": "Calcule, pour tout entier $n$, sous la forme d'un nombre entier :\n\n$$\\dfrac{ {{a}}^{n+{{p}} } }{ {{a}}^{n-{{q}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["(a)^((p)+(q)) <= 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)^((p)+(q))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)^((p)-(q))}}",
+							"message": "Attention au signe : retrancher $n-{{q}}$ revient à retrancher $n$ puis à ajouter ${{q}}$.",
+							"label": "Erreur de signe sur les exposants"
+						},
+						{
+							"answer": "{{eval:(a)*((p)+(q))}}",
+							"message": "Tu as multiplié la base par l'exposant : ${{a}}^{ {{eval:p+q}} }$ se calcule en multipliant ${{a}}$ par lui-même ${{eval:p+q}}$ fois.",
+							"label": "Base multipliée par l'exposant"
+						},
+						{
+							"answer": "{{eval:(p)+(q)}}",
+							"message": "Tu as donné l'exposant : il faut calculer la puissance ${{a}}^{ {{eval:p+q}} }$.",
+							"label": "Exposant donné au lieu de la puissance"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise $\\dfrac{x^p}{x^q}=x^{p - q}$ : les exposants se soustraient.",
+					"$$\\dfrac{ {{a}}^{n+{{p}} } }{ {{a}}^{n-{{q}} } }={{a}}^{(n+{{p}})-(n-{{q}})}={{a}}^{n+{{p}}-n+{{q}} }={{a}}^{ {{eval:p+q}} }=\\textcolor{{{color:primary.0}}}{{{eval:(a)^((p)+(q))}}}$$"
+				]
+			},
+			"hint": "Pour diviser deux puissances de même base, que fais-tu avec les exposants ? Retrancher une parenthèse change le signe de chaque terme."
+		},
+		{
+			"statement": "Écris l'expression sous la forme d'une puissance de ${{b}}$, c'est-à-dire ${{b}}$ élevé à un exposant ($n$ est un entier).\n\n$${{if:o==0|{{eval:b^s1}}^n\\times{{eval:b^s2}}^n|\\dfrac{ {{eval:b^s1}}^n }{ {{eval:b^s2}}^n }}}=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "s1",
+					"expression": "2..3"
+				},
+				{
+					"name": "s2",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(s1)+(1-2*(o))*(s2)"
+				}
+			],
+			"conditions": ["(1-o)*5+(s1-s2) > 0", "s1 != s2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:r==1|{{b}}^n|{{b}}^{ {{r}}n }}}",
+					"requiredForm": {
+						"pattern": "{{b}}^u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{b}}^{ {{eval:(s1)*(s2)}}n }",
+							"message": "Les exposants ne se multiplient pas : pour multiplier (ou diviser) deux puissances de même base, on additionne (ou on soustrait) les exposants.",
+							"label": "Exposants multipliés"
+						},
+						{
+							"answer": "{{b}}^{ {{eval:(s1)+(2*(o)-1)*(s2)}}n }",
+							"message": "Vérifie l'opération sur les exposants : on les additionne pour un produit, on les soustrait pour un quotient.",
+							"label": "Mauvaise opération sur les exposants"
+						},
+						{
+							"answer": "{{b}}^{ n+{{r}} }",
+							"message": "L'exposant $n$ est multiplié dans chaque puissance : il ne s'additionne pas à un nombre.",
+							"label": "Exposant n additionné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque nombre comme une puissance de ${{b}}$ : ${{eval:b^s1}}={{b}}^{ {{s1}} }$ et ${{eval:b^s2}}={{b}}^{ {{s2}} }$, donc ${{eval:b^s1}}^n=\\left({{b}}^{ {{s1}} }\\right)^n={{b}}^{ {{s1}}n }$ {{if:s2==1| ; ${{b}}^n$ a déjà la base ${{b}}$.| et ${{eval:b^s2}}^n={{b}}^{ {{s2}}n }$.}}",
+					"$${{if:o==0|{{b}}^{ {{s1}}n }\\times{{b}}^{ {{if:s2==1|n|{{s2}}n}} }={{b}}^{ {{s1}}n+{{if:s2==1|n|{{s2}}n}} }|\\dfrac{ {{b}}^{ {{s1}}n } }{ {{b}}^{ {{if:s2==1|n|{{s2}}n}} } }={{b}}^{ {{s1}}n-{{if:s2==1|n|{{s2}}n}} }}}=\\textcolor{{{color:primary.0}}}{{{if:r==1|{{b}}^n|{{b}}^{ {{r}}n }}}}$$"
+				]
+			},
+			"hint": "Écris d'abord chaque nombre comme une puissance de ${{b}}$, puis utilise $(x^p)^n=x^{p \\times n}$ et les règles de calcul sur les puissances de même base."
 		}
 	],
 	"testSpecs": [
@@ -194,6 +381,358 @@
 			},
 			"description": "Erreur : 3x³y² (exposant de y mal soustrait)",
 			"variationIndex": 1
+		},
+		{
+			"description": "(3ⁿ)² = 3^{2n} : exposant 2n",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2n"]
+		},
+		{
+			"description": "(5ⁿ)⁴ : exposant 4n",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4n"]
+		},
+		{
+			"description": "Erreur : (3ⁿ)² = 3^{n+2}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["n+2"]
+		},
+		{
+			"description": "Erreur prévue : exposants additionnés (n + 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les exposants : pour une puissance de puissance, on les multiplie, $(x^p)^q=x^{p \\times q}$."
+			},
+			"answers": ["n+2"]
+		},
+		{
+			"description": "Erreur prévue : n à la puissance 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis l'exposant $n$ à la puissance 2 : c'est la puissance $3^n$ tout entière qui est élevée à la puissance 2, et on multiplie les exposants."
+			},
+			"answers": ["n^2"]
+		},
+		{
+			"description": "Erreur prévue : lettre n oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la lettre $n$ : on multiplie l'exposant $n$ par 2."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "2ⁿ + 2ⁿ = 2^{n+1}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["n+1"]
+		},
+		{
+			"description": "5ⁿ + 5ⁿ + 5ⁿ + 5ⁿ + 5ⁿ = 5^{n+1}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["n+1"]
+		},
+		{
+			"description": "Le même exposant, écrit 1 + n",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1+n"]
+		},
+		{
+			"description": "Erreur : 2ⁿ + 2ⁿ = 4ⁿ lu 2^{2n}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2n"]
+		},
+		{
+			"description": "Erreur prévue : exposants additionnés (5n)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les exposants comme pour un produit : ici on additionne des termes identiques, ce qui revient à les multiplier par leur nombre."
+			},
+			"answers": ["5n"]
+		},
+		{
+			"description": "Erreur prévue : n + 5",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de termes, 5, multiplie la puissance : $x\\times x^n=x^{n + 1}$, l'exposant n'augmente que de $1$."
+			},
+			"answers": ["n+5"]
+		},
+		{
+			"description": "Erreur prévue : exposant inchangé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le même exposant : la somme de 5 termes égaux à $5^n$ vaut $5\\times5^n$, pas $5^n$."
+			},
+			"answers": ["n"]
+		},
+		{
+			"description": "3^{n+2} / 3^{n−1} = 3³ = 27",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"p": "2",
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["27"]
+		},
+		{
+			"description": "2^{n+3} / 2^{n−2} = 2⁵ = 32",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["32"]
+		},
+		{
+			"description": "Forme : 3³ non calculé",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"p": "2",
+				"q": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["3^3"]
+		},
+		{
+			"description": "Erreur prévue : signe sur les exposants (3¹ = 3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"p": "2",
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : retrancher $n - 1$ revient à retrancher $n$ puis à ajouter $1$."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur prévue : base fois exposant (9)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"p": "2",
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la base par l'exposant : $3^3$ se calcule en multipliant $3$ par lui-même $3$ fois."
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "Erreur prévue : exposant donné (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'exposant : il faut calculer la puissance $2^3$."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "4ⁿ × 2ⁿ = 2^{3n} (puissance de 2)",
+			"variationIndex": 5,
+			"variables": {
+				"b": "2",
+				"o": "0",
+				"s1": "2",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2^{3n}"]
+		},
+		{
+			"description": "Même valeur sous une écriture non demandée : 8ⁿ, la puissance de 2 est exigée",
+			"variationIndex": 5,
+			"variables": {
+				"b": "2",
+				"o": "0",
+				"s1": "2",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["8^n"]
+		},
+		{
+			"description": "9ⁿ / 3ⁿ = 3ⁿ",
+			"variationIndex": 5,
+			"variables": {
+				"b": "3",
+				"o": "1",
+				"s1": "2",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3^n"]
+		},
+		{
+			"description": "27ⁿ / 9ⁿ = 3ⁿ",
+			"variationIndex": 5,
+			"variables": {
+				"b": "3",
+				"o": "1",
+				"s1": "3",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3^n"]
+		},
+		{
+			"description": "Quotient non transformé en puissance de 3",
+			"variationIndex": 5,
+			"variables": {
+				"b": "3",
+				"o": "1",
+				"s1": "3",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{27^n}{9^n}"]
+		},
+		{
+			"description": "Erreur : 4ⁿ × 2ⁿ = 2^{n+3} (3ⁿ lu 3 + n)",
+			"variationIndex": 5,
+			"variables": {
+				"b": "2",
+				"o": "0",
+				"s1": "2",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2^{n+3}"]
+		},
+		{
+			"description": "Erreur : 9ⁿ / 3ⁿ = 3^{n+1} (n + 2 − 1)",
+			"variationIndex": 5,
+			"variables": {
+				"b": "3",
+				"o": "1",
+				"s1": "2",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3^{n+1}"]
+		},
+		{
+			"description": "Erreur prévue : exposants multipliés (2^{4n})",
+			"variationIndex": 5,
+			"variables": {
+				"b": "2",
+				"o": "0",
+				"s1": "3",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants ne se multiplient pas : pour multiplier (ou diviser) deux puissances de même base, on additionne (ou on soustrait) les exposants."
+			},
+			"answers": ["2^{6n}"]
 		}
 	]
 }

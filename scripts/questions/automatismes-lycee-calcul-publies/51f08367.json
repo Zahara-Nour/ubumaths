@@ -163,6 +163,107 @@
 					"{{if:idx==0|${{p}}<{{q}}$ : le numérateur est **plus petit** que le dénominateur, donc $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{p}} }{ {{q}} }<1}$.|${{p}}>{{q}}$ : le numérateur est **plus grand** que le dénominateur, donc $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{p}} }{ {{q}} }>1}$.}}"
 				]
 			}
+		},
+		{
+			"statement": "Range ces nombres dans l'ordre **croissant**.\n\n```ranger\nsigne: <\n- ${{if:w==0|{{eval:(H-1)/10;d}}\\times10^{-1}|{{if:w==1|{{eval:H-1}}\\,\\%|{{eval:(H-1)/100;d}}}}}}$\n- ${{if:w==0|{{eval:H}}\\,\\%|{{if:w==1|{{eval:(H)/100;d}}|{{eval:(H)/10;d}}\\times10^{-1}}}}}$\n- $\\dfrac{ {{p}} }{ {{q}} }$\n- ${{if:w==0|{{eval:(H+1)/100;d}}|{{if:w==1|{{eval:(H+1)/10;d}}\\times10^{-1}|{{eval:H+1}}\\,\\%}}}}$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..2"
+				},
+				{
+					"name": "q",
+					"expression": "7|9|11|13"
+				},
+				{
+					"name": "p",
+					"expression": "1..12"
+				},
+				{
+					"name": "H",
+					"expression": "eval:floor(100*(p)/(q))"
+				}
+			],
+			"conditions": [
+				"p < q",
+				"gcd(p,q) == 1",
+				"H >= 12",
+				"H <= 97",
+				"mod(H-1,10) != 0",
+				"mod(H,10) != 0",
+				"mod(H+1,10) != 0"
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On écrit chaque nombre en écriture décimale : ${{if:w==0|{{eval:(H-1)/10;d}}\\times10^{-1}|{{if:w==1|{{eval:H-1}}\\,\\%|{{eval:(H-1)/100;d}}}}}}{{if:w==2||={{eval:(H-1)/100;d}}}}$ ; ${{if:w==0|{{eval:H}}\\,\\%|{{if:w==1|{{eval:(H)/100;d}}|{{eval:(H)/10;d}}\\times10^{-1}}}}}{{if:w==1||={{eval:(H)/100;d}}}}$ ; $\\dfrac{ {{p}} }{ {{q}} }\\approx {{eval:round(1000*p/q)/1000;d}}$ ; ${{if:w==0|{{eval:(H+1)/100;d}}|{{if:w==1|{{eval:(H+1)/10;d}}\\times10^{-1}|{{eval:H+1}}\\,\\%}}}}{{if:w==0||={{eval:(H+1)/100;d}}}}$.",
+					"Un pourcentage se divise par $100$, et $x\\times10^{-1}=\\dfrac{x}{10}$ : on compare ensuite les nombres décimaux.",
+					"$\\textcolor{{{color:primary.0}}}{{{if:w==0|{{eval:(H-1)/10;d}}\\times10^{-1}|{{if:w==1|{{eval:H-1}}\\,\\%|{{eval:(H-1)/100;d}}}}}}<{{if:w==0|{{eval:H}}\\,\\%|{{if:w==1|{{eval:(H)/100;d}}|{{eval:(H)/10;d}}\\times10^{-1}}}}}<\\dfrac{ {{p}} }{ {{q}} }<{{if:w==0|{{eval:(H+1)/100;d}}|{{if:w==1|{{eval:(H+1)/10;d}}\\times10^{-1}|{{eval:H+1}}\\,\\%}}}}}$"
+				]
+			},
+			"hint": "Écris tous les nombres en écriture décimale, avec le même nombre de chiffres après la virgule, puis compare-les. Rappel : $x\\,\\%=\\dfrac{x}{100}$ et $x\\times10^{-1}=\\dfrac{x}{10}$."
+		},
+		{
+			"statement": "Compare ce nombre à $1$ : pas besoin d'en calculer la valeur exacte.\n\n$$\\dfrac{ {{p}} }{ {{q}} }{{if:k==0|+\\dfrac{ {{r}} }{ {{s}} }|\\times\\dfrac{ {{s}} }{ {{r}} }}}$$\n\n```choix\nmelanger: non\n- $\\dfrac{ {{p}} }{ {{q}} }{{if:k==0|+\\dfrac{ {{r}} }{ {{s}} }|\\times\\dfrac{ {{s}} }{ {{r}} }}}<1$\n- $\\dfrac{ {{p}} }{ {{q}} }{{if:k==0|+\\dfrac{ {{r}} }{ {{s}} }|\\times\\dfrac{ {{s}} }{ {{r}} }}}=1$\n- $\\dfrac{ {{p}} }{ {{q}} }{{if:k==0|+\\dfrac{ {{r}} }{ {{s}} }|\\times\\dfrac{ {{s}} }{ {{r}} }}}>1$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..8"
+				},
+				{
+					"name": "Z",
+					"expression": "eval:(1-(k))*((p)*(s)+(r)*(q)-(q)*(s))+(k)*((p)*(s)-(q)*(r))"
+				},
+				{
+					"name": "idx",
+					"expression": "eval:2*min(max((Z),0),1)"
+				},
+				{
+					"name": "U",
+					"expression": "eval:(p)*(s)+(r)*(q)"
+				},
+				{
+					"name": "V",
+					"expression": "eval:(q)*(s)"
+				},
+				{
+					"name": "X",
+					"expression": "eval:(p)*(s)"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:(q)*(r)"
+				}
+			],
+			"conditions": ["p < q", "r < s", "gcd(p,q) == 1", "gcd(r,s) == 1", "Z != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{idx}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:k==0|Pour une somme de fractions, on met au même dénominateur : $\\dfrac{ {{p}} }{ {{q}} }+\\dfrac{ {{r}} }{ {{s}} }=\\dfrac{ {{eval:p*s}} }{ {{V}} }+\\dfrac{ {{eval:r*q}} }{ {{V}} }=\\dfrac{ {{U}} }{ {{V}} }$.|Pour un produit de fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{ {{p}} }{ {{q}} }\\times\\dfrac{ {{s}} }{ {{r}} }=\\dfrac{ {{X}} }{ {{Y}} }$.}}",
+					"{{if:k==0|${{U}}$ est {{if:idx==0|**plus petit**|**plus grand**}} que ${{V}}$|${{X}}$ est {{if:idx==0|**plus petit**|**plus grand**}} que ${{Y}}$}}, donc le nombre est {{if:idx==0|plus petit|plus grand}} que $1$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{p}} }{ {{q}} }{{if:k==0|+\\dfrac{ {{r}} }{ {{s}} }|\\times\\dfrac{ {{s}} }{ {{r}} }}}{{if:idx==0|<|>}}1}$."
+				]
+			},
+			"hint": "Un nombre écrit en fraction est plus petit que $1$ quand son numérateur est plus petit que son dénominateur. Mets d'abord le calcul sous la forme d'une seule fraction."
 		}
 	],
 	"testSpecs": [
@@ -395,6 +496,206 @@
 			},
 			"description": "Erreur : 987 691 / 987 619 < 1",
 			"variationIndex": 3
+		},
+		{
+			"description": "3/7 ≈ 0,428 : 4,1×10⁻¹ < 42 % < 3/7 < 0,43",
+			"variationIndex": 4,
+			"variables": {
+				"w": "0",
+				"q": "7",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "0", "1", "2"]
+		},
+		{
+			"description": "Erreur : deux nombres échangés",
+			"variationIndex": 4,
+			"variables": {
+				"w": "0",
+				"q": "7",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "3", "1", "2"]
+		},
+		{
+			"description": "5/9 ≈ 0,555 (écritures permutées)",
+			"variationIndex": 4,
+			"variables": {
+				"w": "1",
+				"q": "9",
+				"p": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "0", "1", "2"]
+		},
+		{
+			"description": "Erreur : deux nombres échangés",
+			"variationIndex": 4,
+			"variables": {
+				"w": "1",
+				"q": "9",
+				"p": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "3", "1", "2"]
+		},
+		{
+			"description": "4/11 ≈ 0,363 (écritures permutées)",
+			"variationIndex": 4,
+			"variables": {
+				"w": "2",
+				"q": "11",
+				"p": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "0", "1", "2"]
+		},
+		{
+			"description": "1/3 + 1/4 = 7/12 < 1",
+			"variationIndex": 5,
+			"variables": {
+				"k": "0",
+				"q": "3",
+				"p": "1",
+				"s": "4",
+				"r": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : 1/3 + 1/4 > 1 (7/12 jugé grand)",
+			"variationIndex": 5,
+			"variables": {
+				"k": "0",
+				"q": "3",
+				"p": "1",
+				"s": "4",
+				"r": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : 1/3 + 1/4 = 1",
+			"variationIndex": 5,
+			"variables": {
+				"k": "0",
+				"q": "3",
+				"p": "1",
+				"s": "4",
+				"r": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "2/3 + 2/5 = 16/15 > 1",
+			"variationIndex": 5,
+			"variables": {
+				"k": "0",
+				"q": "3",
+				"p": "2",
+				"s": "5",
+				"r": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : 2/3 + 2/5 < 1 (4/8 lu 1/2 en additionnant les dénominateurs)",
+			"variationIndex": 5,
+			"variables": {
+				"k": "0",
+				"q": "3",
+				"p": "2",
+				"s": "5",
+				"r": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "7/8 × 9/8 = 63/64 < 1",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1",
+				"q": "8",
+				"p": "7",
+				"s": "9",
+				"r": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : 7/8 × 9/8 > 1 (9/8 > 1 retenu)",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1",
+				"q": "8",
+				"p": "7",
+				"s": "9",
+				"r": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "3/4 × 5/2 = 15/8 > 1",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1",
+				"q": "4",
+				"p": "3",
+				"s": "5",
+				"r": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : 3/4 × 5/2 < 1 (3/4 < 1 retenu)",
+			"variationIndex": 5,
+			"variables": {
+				"k": "1",
+				"q": "4",
+				"p": "3",
+				"s": "5",
+				"r": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
 		}
 	]
 }

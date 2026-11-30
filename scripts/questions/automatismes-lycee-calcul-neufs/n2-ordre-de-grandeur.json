@@ -1,0 +1,422 @@
+{
+	"title": "Estimer un ordre de grandeur",
+	"description": "Estimer un ordre de grandeur sans calculatrice : pourcentage d'un grand nombre, produit de décimaux (puissance de 10 la plus proche), somme de deux puissances de 10, rapport de deux quantités en écriture scientifique.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Sans calculatrice, quelle est la valeur la plus proche de $ {{p}}\\,\\% $ de $ {{eval:n*1000;d}} $ ?\n\n```choix\n- $ {{eval:p*n*10;d}} $\n- $ {{eval:p*n*100;d}} $\n- $ {{eval:p*n;d}} $\n- $ {{eval:p*n*1000;d}} $\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "19..79"
+				},
+				{
+					"name": "n",
+					"expression": "1..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prendre $p\\,\\%$ d'un nombre, c'est le multiplier par $\\dfrac{p}{100}$.",
+					"$$ {{p}}\\,\\%\\text{ de } {{eval:n*1000;d}}=\\dfrac{ {{p}} }{100}\\times{{eval:n*1000;d}}=\\textcolor{{{color:primary.0}}}{{{eval:p*n*10;d}}} $$"
+				]
+			},
+			"hint": "Remplace le pourcentage par un pourcentage rond voisin, puis compte en milliers : $10\\,\\%$ d'un nombre est dix fois plus petit que lui."
+		},
+		{
+			"statement": "Donne la puissance de $10$ la plus proche du produit, sans calculatrice.\n\n$$ {{eval:A*10^(ea-1);d}}\\times{{eval:B*10^(eb-1);d}}\\approx10^{?} $$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "B",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "ea",
+					"expression": "4..8"
+				},
+				{
+					"name": "eb",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "j",
+					"expression": "eval:min(max(A*B-999,0),1)"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(ea)+(eb)+(j)"
+				}
+			],
+			"conditions": ["A*B >= 110", "A*B <= 2900", "A*B < 300 or A*B >= 1100", "k >= 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ea)*(eb)}}",
+							"message": "Pour un produit, les exposants s'additionnent : ils ne se multiplient pas.",
+							"label": "Exposants multipliés"
+						},
+						{
+							"answer": "{{eval:(ea)-(eb)}}",
+							"message": "Pour un produit de puissances de dix, les exposants s'additionnent, ils ne se soustraient pas.",
+							"label": "Exposants soustraits"
+						},
+						{
+							"answer": "{{eval:2*((ea)+(eb))+1-(k)}}",
+							"message": "Il y a un décalage d'un rang : écris chaque nombre sous la forme d'un nombre entre un et dix fois une puissance de dix, puis regarde si le produit des deux premiers nombres atteint dix.",
+							"label": "Décalage d'un rang"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque nombre sous la forme $m\\times10^{n}$ avec $m$ entre $1$ et $10$ : ${{eval:A*10^(ea-1);d}}={{eval:A/10;d}}\\times10^{ {{ea}} }$ et ${{eval:B*10^(eb-1);d}}={{eval:B/10;d}}\\times10^{ {{eb}} }$.",
+					"Le produit des deux premiers nombres vaut environ ${{eval:A*B/100;d}}$, {{if:j==1|proche de $10$ : il compte pour une puissance de $10$ de plus.|proche de $1$.}}",
+					"$$ {{eval:A*10^(ea-1);d}}\\times{{eval:B*10^(eb-1);d}}\\approx\\textcolor{{{color:primary.0}}}{10^{ {{k}} }} $$"
+				]
+			},
+			"hint": "Écris chaque nombre sous la forme (nombre entre $1$ et $10$) $\\times$ (puissance de $10$), additionne les exposants, et regarde si le produit des deux premiers nombres dépasse $10$."
+		},
+		{
+			"statement": "Sans calculatrice, $10^{ {{m}} }+10^{ {{n}} }$ est environ égal à :\n\n```choix\n- $10^{ {{m}} }$\n- $10^{ {{eval:m+n}} }$\n- $2\\times10^{ {{m}} }$\n- $10^{ {{n}} }$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "12..30"
+				},
+				{
+					"name": "n",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["m - n >= 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10^{ {{n}} }$ est beaucoup plus petit que $10^{ {{m}} }$ : il pèse $1$ unité sur $10^{ {{eval:m-n}} }$ ; ajouter une si petite quantité ne change presque rien.",
+					"$$10^{ {{m}} }+10^{ {{n}} }\\approx\\textcolor{{{color:primary.0}}}{10^{ {{m}} }} $$"
+				]
+			},
+			"hint": "Il n'y a pas de règle pour une somme de puissances : compare la taille des deux termes. Que devient le plus grand quand on lui ajoute un terme bien plus petit ?"
+		},
+		{
+			"statement": "Le réseau A compte $ {{eval:M1/10;d}}\\times10^{ {{e1}} } $ abonnés et le réseau B en compte $ {{eval:M2/10;d}}\\times10^{ {{e2}} } $.\n\nLe réseau A a environ $10^{?}$ fois plus d'abonnés que le réseau B.",
+			"variables": [
+				{
+					"name": "M1",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "M2",
+					"expression": "11..99!m(10)"
+				},
+				{
+					"name": "e1",
+					"expression": "4..14"
+				},
+				{
+					"name": "e2",
+					"expression": "1..12"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(e1)-(e2)"
+				}
+			],
+			"conditions": ["e1 - e2 >= 2", "M1 <= 3*M2", "5*M1 > 2*M2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(e1)+(e2)}}",
+							"message": "Pour comparer deux puissances de dix par un quotient, on soustrait les exposants : on ne les additionne pas.",
+							"label": "Exposants additionnés"
+						},
+						{
+							"answer": "{{eval:(e2)-(e1)}}",
+							"message": "Tu as divisé dans l'autre sens : le premier réseau est le plus grand, donc l'exposant est positif.",
+							"label": "Quotient à l'envers"
+						},
+						{
+							"answer": "{{eval:(e1)-(e2)+1}}",
+							"message": "Il y a un décalage d'un rang : le quotient des deux exposants suffit quand les premiers nombres sont proches ; vérifie combien de fois l'un contient l'autre.",
+							"label": "Un rang de trop"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux premiers nombres ${{eval:M1/10;d}}$ et ${{eval:M2/10;d}}$ sont proches (leur rapport est entre $0{,}4$ et $3$) : ils ne changent pas la puissance de $10$ la plus proche.",
+					"Pour comparer, on divise : $\\dfrac{10^{ {{e1}} }}{10^{ {{e2}} }}=10^{ {{e1}}-{{e2}} }$.",
+					"$$\\dfrac{ {{eval:M1/10;d}}\\times10^{ {{e1}} } }{ {{eval:M2/10;d}}\\times10^{ {{e2}} } }\\approx\\textcolor{{{color:primary.0}}}{10^{ {{k}} }} $$"
+				]
+			},
+			"hint": "Pour savoir « combien de fois plus », on divise : regarde surtout les puissances de $10$, les premiers nombres sont proches."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "39 % de 62 000 = 24 180",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39",
+				"n": "62"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : ×10",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39",
+				"n": "62"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : ÷10 (39 % lu 3,9 %)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39",
+				"n": "62"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : ×100",
+			"variationIndex": 0,
+			"variables": {
+				"p": "39",
+				"n": "62"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "4800000 × 31e-4 ≈ 10^4",
+			"variationIndex": 1,
+			"variables": {
+				"A": "48",
+				"B": "31",
+				"ea": "6",
+				"eb": "-3",
+				"j": "1",
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "120000 × 15e-3 ≈ 10^3",
+			"variationIndex": 1,
+			"variables": {
+				"A": "12",
+				"B": "15",
+				"ea": "5",
+				"eb": "-2",
+				"j": "0",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : 4 800 000 × 0,0031 : exposants multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"A": "48",
+				"B": "31",
+				"ea": "6",
+				"eb": "-3",
+				"j": "1",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit, les exposants s'additionnent : ils ne se multiplient pas."
+			},
+			"answers": ["-18"]
+		},
+		{
+			"description": "Erreur : 4 800 000 × 0,0031 : exposants soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"A": "48",
+				"B": "31",
+				"ea": "6",
+				"eb": "-3",
+				"j": "1",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances de dix, les exposants s'additionnent, ils ne se soustraient pas."
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "Erreur : 4 800 000 × 0,0031 : décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"A": "48",
+				"B": "31",
+				"ea": "6",
+				"eb": "-3",
+				"j": "1",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un décalage d'un rang : écris chaque nombre sous la forme d'un nombre entre un et dix fois une puissance de dix, puis regarde si le produit des deux premiers nombres atteint dix."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "10^15 + 10^3 ≈ 10^15",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : 10^(m+n)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : 2 × 10^m",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : 10^n",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "4,8e8 contre 3,1e5 : 10^3 fois plus",
+			"variationIndex": 3,
+			"variables": {
+				"M1": "48",
+				"M2": "31",
+				"e1": "8",
+				"e2": "5",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : 4,8e8 contre 3,1e5 : exposants additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"M1": "48",
+				"M2": "31",
+				"e1": "8",
+				"e2": "5",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour comparer deux puissances de dix par un quotient, on soustrait les exposants : on ne les additionne pas."
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "Erreur : 4,8e8 contre 3,1e5 : quotient à l'envers",
+			"variationIndex": 3,
+			"variables": {
+				"M1": "48",
+				"M2": "31",
+				"e1": "8",
+				"e2": "5",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé dans l'autre sens : le premier réseau est le plus grand, donc l'exposant est positif."
+			},
+			"answers": ["-3"]
+		},
+		{
+			"description": "Erreur : 4,8e8 contre 3,1e5 : un rang de trop",
+			"variationIndex": 3,
+			"variables": {
+				"M1": "48",
+				"M2": "31",
+				"e1": "8",
+				"e2": "5",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un décalage d'un rang : le quotient des deux exposants suffit quand les premiers nombres sont proches ; vérifie combien de fois l'un contient l'autre."
+			},
+			"answers": ["4"]
+		}
+	]
+}

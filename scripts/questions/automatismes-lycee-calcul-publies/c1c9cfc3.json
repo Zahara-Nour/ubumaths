@@ -195,6 +195,147 @@
 					"Si $\\dfrac{1}{R}=\\dfrac{1}{ {{w}} }$, alors $R=\\textcolor{{{color:primary.0}}}{{{w}}}$ ohms."
 				]
 			}
+		},
+		{
+			"statement": "La température $F$ en degrés Fahrenheit se déduit de la température $\\theta$ en degrés Celsius par la formule $F=1{,}8\\theta+32$.\n\nCalcule $F$ pour $\\theta={{eval:5*k}}$ degrés Celsius.\n\n$F=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4..8"
+				}
+			],
+			"conditions": ["k != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:9*(k)+32}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:9*(k)+288/5;d}}",
+							"message": "Tu as multiplié $1{,}8$ par la somme de $\\theta$ et de $32$ : la formule est $F = 1{,}8\\theta + 32$, on ajoute $32$ au produit $1{,}8\\theta$.",
+							"label": "Produit 1,8 × (θ + 32)"
+						},
+						{
+							"answer": "{{eval:9*(k)-32}}",
+							"message": "Dans la formule, on ajoute $32$ : $F = 1{,}8\\theta + 32$ (et non $-32$).",
+							"label": "Signe de 32 inversé"
+						},
+						{
+							"answer": "{{eval:9*(k)}}",
+							"message": "Tu as oublié d'ajouter $32$ : $F = 1{,}8\\theta + 32$.",
+							"label": "32 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $\\theta$ par sa valeur : le produit $1{,}8\\times\\theta$ se calcule avant l'addition.",
+					"$$F=1{,}8\\times{{if:k<0|({{eval:5*k}})|{{eval:5*k}}}}+32={{eval:9*k}}+32=\\textcolor{{{color:primary.0}}}{{{eval:9*(k)+32}}}$$"
+				]
+			},
+			"hint": "Remplace $\\theta$ par sa valeur, puis effectue la multiplication avant l'addition."
+		},
+		{
+			"statement": "La résistance $R$ d'un appareil, en ohms, se calcule par $R=\\dfrac{U^2}{P}$ : $U$ est la tension (en volts) et $P$ la puissance (en watts).\n\nCalcule la résistance $R$, en ohms, pour $U={{U}}$ et $P={{P}}$.\n\n$R=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "Pa",
+					"expression": "100|1000|2300"
+				},
+				{
+					"name": "Pb",
+					"expression": "4|6|8|9|12|16|18|24|36|48"
+				},
+				{
+					"name": "U",
+					"expression": "eval:230-218*(t)"
+				},
+				{
+					"name": "P",
+					"expression": "eval:(1-(t))*(Pa)+(t)*(Pb)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(U)^2/(P);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(U)/(P);d}}",
+							"message": "Tu as oublié le carré : $R = \\dfrac{U^2}{P}$, avec $U^2 = U \\times U$.",
+							"label": "Carré oublié"
+						},
+						{
+							"answer": "{{eval:2*(U)/(P);d}}",
+							"message": "Tu as doublé $U$ au lieu de l'élever au carré : $U^2 = U \\times U$.",
+							"label": "U doublé au lieu d'être élevé au carré"
+						},
+						{
+							"answer": "{{eval:(U)^2*(P);d}}",
+							"message": "$R = \\dfrac{U^2}{P}$ : on divise par $P$, on ne multiplie pas.",
+							"label": "Multiplié par P au lieu de divisé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $U$ et $P$ par leurs valeurs ; on calcule le carré avant la division.",
+					"$$R=\\dfrac{U^2}{P}=\\dfrac{ {{U}}^2 }{ {{P}} }=\\dfrac{ {{eval:(U)^2}} }{ {{P}} }=\\textcolor{{{color:primary.0}}}{{{eval:(U)^2/(P);d}}}$$"
+				]
+			},
+			"hint": "Calcule d'abord le carré de $U$ : $U^2=U\\times U$. Divise ensuite le résultat par $P$."
+		},
+		{
+			"statement": "Un appareil de ${{eval:500*m}}$ W fonctionne pendant ${{t}}$ h. Le prix de l'électricité est de ${{eval:(k)/10;a2}}~\\unit{€}$ le kWh.\n\nLe coût de fonctionnement, en euros, est donné par $\\text{coût}=P\\times t\\times\\text{prix du kWh}$, avec $P$ en **kW** et $t$ en h.\n\nCalcule ce coût, en euros.\n\n$\\text{coût}=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "t",
+					"expression": "2..8"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(m)*(t)*(k)/20;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:50*(m)*(t)*(k)}}",
+							"message": "La formule demande la puissance en **kilowatts** : $1 \\text{ kW} = 1\\,000 \\text{ W}$, il faut convertir avant de multiplier.",
+							"label": "Watts non convertis en kilowatts"
+						},
+						{
+							"answer": "{{eval:(m)*(t)*(k)/2;d}}",
+							"message": "$1 \\text{ kW}$ vaut $1\\,000 \\text{ W}$, pas $100 \\text{ W}$ : la conversion se fait par $1\\,000$.",
+							"label": "Conversion par 100 au lieu de 1000"
+						},
+						{
+							"answer": "{{eval:(m)*(t)/2;d}}",
+							"message": "Tu as oublié le prix du kWh : le coût est le produit de la puissance, de la durée et du prix.",
+							"label": "Prix du kWh oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Conversion.** La puissance doit être en kW : ${{eval:500*m}}$ W $={{eval:(m)/2;d}}$ kW.",
+					"$$\\text{coût}={{eval:(m)/2;d}}\\times{{t}}\\times{{eval:(k)/10;a2}}=\\textcolor{{{color:primary.0}}}{{{eval:(m)*(t)*(k)/20;d}}}\\text{ euros}$$"
+				]
+			},
+			"hint": "La formule utilise la puissance en kilowatts : convertis d'abord les watts, puis multiplie les trois grandeurs."
 		}
 	],
 	"testSpecs": [
@@ -464,6 +605,226 @@
 			},
 			"description": "F2b : produit R1 × R2",
 			"variationIndex": 5
+		},
+		{
+			"description": "P12 : θ = −10 : F = 14",
+			"variationIndex": 6,
+			"variables": {
+				"k": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["14"]
+		},
+		{
+			"description": "P12 : θ = 30 : F = 86",
+			"variationIndex": 6,
+			"variables": {
+				"k": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["86"]
+		},
+		{
+			"description": "P12 : θ = −10, 1,8 × (θ + 32) = 39,6",
+			"variationIndex": 6,
+			"variables": {
+				"k": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $1{,}8$ par la somme de $\\theta$ et de $32$ : la formule est $F = 1{,}8\\theta + 32$, on ajoute $32$ au produit $1{,}8\\theta$."
+			},
+			"answers": ["39,6"]
+		},
+		{
+			"description": "P12 : θ = −10, 32 retranché (−50)",
+			"variationIndex": 6,
+			"variables": {
+				"k": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la formule, on ajoute $32$ : $F = 1{,}8\\theta + 32$ (et non $-32$)."
+			},
+			"answers": ["-50"]
+		},
+		{
+			"description": "P12 : θ = −10, 32 oublié (−18)",
+			"variationIndex": 6,
+			"variables": {
+				"k": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter $32$ : $F = 1{,}8\\theta + 32$."
+			},
+			"answers": ["-18"]
+		},
+		{
+			"description": "P12 : U = 230, P = 100 : R = 529",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"Pa": "100",
+				"Pb": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["529"]
+		},
+		{
+			"description": "P12 : U = 230, P = 1 000 : R = 52,9",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"Pa": "1000",
+				"Pb": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["52,9"]
+		},
+		{
+			"description": "P12 : U = 230, P = 2 300 : R = 23",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"Pa": "2300",
+				"Pb": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["23"]
+		},
+		{
+			"description": "P12 : U = 12, P = 16 : R = 9",
+			"variationIndex": 7,
+			"variables": {
+				"t": "1",
+				"Pa": "100",
+				"Pb": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "P12 : U = 230, P = 100 : carré oublié (2,3)",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"Pa": "100",
+				"Pb": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le carré : $R = \\dfrac{U^2}{P}$, avec $U^2 = U \\times U$."
+			},
+			"answers": ["2,3"]
+		},
+		{
+			"description": "P12 : U = 230, P = 100 : U doublé (4,6)",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"Pa": "100",
+				"Pb": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé $U$ au lieu de l'élever au carré : $U^2 = U \\times U$."
+			},
+			"answers": ["4,6"]
+		},
+		{
+			"description": "P12 : U = 12, P = 16 : multiplié par P (2 304)",
+			"variationIndex": 7,
+			"variables": {
+				"t": "1",
+				"Pa": "100",
+				"Pb": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$R = \\dfrac{U^2}{P}$ : on divise par $P$, on ne multiplie pas."
+			},
+			"answers": ["2\\,304"]
+		},
+		{
+			"description": "P12 : 1 500 W, 4 h, 0,20 € : 1,2 €",
+			"variationIndex": 8,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,2"]
+		},
+		{
+			"description": "P12 : 2 500 W, 3 h, 0,30 € : 2,25 €",
+			"variationIndex": 8,
+			"variables": {
+				"m": "5",
+				"t": "3",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2,25"]
+		},
+		{
+			"description": "P12 : watts non convertis (1 200)",
+			"variationIndex": 8,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule demande la puissance en **kilowatts** : $1 \\text{ kW} = 1\\,000 \\text{ W}$, il faut convertir avant de multiplier."
+			},
+			"answers": ["1\\,200"]
+		},
+		{
+			"description": "P12 : conversion par 100 (12)",
+			"variationIndex": 8,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1 \\text{ kW}$ vaut $1\\,000 \\text{ W}$, pas $100 \\text{ W}$ : la conversion se fait par $1\\,000$."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "P12 : prix du kWh oublié (6)",
+			"variationIndex": 8,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le prix du kWh : le coût est le produit de la puissance, de la durée et du prix."
+			},
+			"answers": ["6"]
 		}
 	]
 }
