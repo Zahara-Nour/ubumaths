@@ -30,12 +30,16 @@
 	à placer (```trig, `placer:`) : le cercle verrouillé avec les points de l'élève
 	(`answers`, un par point), ou les points justes en vert. Escalier à construire
 	(```courbe, `construire N`) : les termes de l'élève (`answers`, un par terme), ou le
-	vrai escalier en vert.
+	vrai escalier en vert. Schéma en barres à compléter (```schema-barres, `?12`) : les
+	nombres de l'élève dans le schéma (`answers`, un par nombre caché, justes en vert, faux
+	en rouge) et, faux, le schéma juste dessous (`expected`) ; ou le schéma juste seul.
 
 	@module components/questions/BuildAnswer
 -->
 <script lang="ts">
 	import Collection from '#lib/components/markdown/nodes/Collection.svelte';
+	import SchemaBarres from '#lib/components/markdown/nodes/SchemaBarres.svelte';
+	import { parseSchemaBarresContent } from '#lib/ubumark/parser/schema-barres-parser.ts';
 	import CollectionConstruire from '#lib/components/markdown/nodes/CollectionConstruire.svelte';
 	import Monnaie from '#lib/components/markdown/nodes/Monnaie.svelte';
 	import MonnaieConstruire from '#lib/components/markdown/nodes/MonnaieConstruire.svelte';
@@ -160,9 +164,27 @@
 	let cubes = $derived(kind === 'cubes' ? parseEspaceContent(source) : null);
 	let patron = $derived(kind === 'patron' ? parseEspaceContent(source, 'patron') : null);
 	let solide = $derived(kind === 'solide' ? parseEspaceContent(source, 'solide') : null);
+	let schema = $derived(kind === 'schema-barres' ? parseSchemaBarresContent(source) : null);
+	/** Réponses de l'élève au schéma, une par nombre caché (une seule case : `answer`) */
+	let schemaAnswers = $derived(answers ?? (answer === null ? undefined : [{ answer, status }]));
 </script>
 
-{#if collection?.spec?.build !== undefined}
+{#if schema?.spec}
+	{@const solution = expected ?? schema.spec.cases}
+	{#if schemaAnswers}
+		<SchemaBarres
+			node={schema}
+			fill={schemaAnswers.map((a) => a.answer)}
+			verdicts={schemaAnswers.map((a) => (a.answer.trim() === '' ? null : accepted(a.status)))}
+		/>
+		{#if !schemaAnswers.every((a) => accepted(a.status))}
+			<p class="text-center text-sm text-muted-foreground">Le schéma juste :</p>
+			<SchemaBarres node={schema} fill={solution} />
+		{/if}
+	{:else}
+		<SchemaBarres node={schema} fill={solution} />
+	{/if}
+{:else if collection?.spec?.build !== undefined}
 	{@const spec = collection.spec}
 	{#if locked}
 		<CollectionConstruire {spec} build={spec.build!} answer={locked} showReserve={false} />

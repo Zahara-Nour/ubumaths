@@ -1,7 +1,7 @@
 {
 	"id": "01b73ca2-004e-4cb1-8237-ce7ebf516ac9",
 	"title": "Choisis l'échelle et construis le diagramme (nombres quelconques)",
-	"description": "Tableau des effectifs donné, nombres qui ne tombent pas tous sur un trait : choisir l'échelle (2, 5 ou 10 par graduation) puis monter toutes les barres",
+	"description": "Tableau des effectifs donné, nombres qui ne tombent pas tous sur un trait : choisir l'échelle (2, 5, 10, 20 ou 50 par graduation, données jusqu'à 500) puis monter toutes les barres",
 	"grades": ["CM1"],
 	"level": 7,
 	"delay": 300,
@@ -112,6 +112,106 @@
 					"Chaque barre monte jusqu'à son nombre d'élèves ; une barre peut s'arrêter entre deux traits."
 				]
 			}
+		},
+		{
+			"statement": "La bibliothèque de la ville a compté ses livres prêtés.\n\n| Mois | Nombre de livres |\n|---|---|\n| Janvier | ${{a}}$ |\n| Février | ${{b}}$ |\n| Mars | ${{c}}$ |\n| Avril | ${{d}}$ |\n\nChoisis l'échelle de l'axe, puis construis le diagramme en barres.\n\n```barres\ntitre: Livres prêtés\naxes: Mois ; Livres\nJanvier = {{a}}\nFévrier = {{b}}\nMars = {{c}}\nAvril = {{d}}\naxe: à choisir\nplacer: toutes\n```",
+			"variables": [
+				{
+					"name": "ka",
+					"expression": "55..100"
+				},
+				{
+					"name": "kb",
+					"expression": "55..100"
+				},
+				{
+					"name": "kc",
+					"expression": "55..100"
+				},
+				{
+					"name": "kd",
+					"expression": "55..100"
+				},
+				{
+					"name": "a",
+					"expression": "eval:2*ka"
+				},
+				{
+					"name": "b",
+					"expression": "eval:2*kb"
+				},
+				{
+					"name": "c",
+					"expression": "eval:2*kc"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*kd"
+				},
+				{
+					"name": "m",
+					"expression": "eval:max(a, b, c, d)"
+				}
+			],
+			"conditions": ["m > 100"],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"L'axe a $10$ graduations : on prend la plus petite échelle où la plus grande barre rentre.",
+					"La plus grande barre : ${{m}}$ livres. Avec $10$ par graduation, l'axe s'arrêterait à $100$ : trop court. Avec $20$, il monte jusqu'à $200$ : tout rentre.",
+					"Chaque barre monte jusqu'à son nombre de livres ; une barre peut s'arrêter entre deux traits."
+				]
+			}
+		},
+		{
+			"statement": "Le musée a compté ses visiteurs pendant quatre jours.\n\n| Jour | Nombre de visiteurs |\n|---|---|\n| Lundi | ${{a}}$ |\n| Mardi | ${{b}}$ |\n| Mercredi | ${{c}}$ |\n| Jeudi | ${{d}}$ |\n\nChoisis l'échelle de l'axe, puis construis le diagramme en barres.\n\n```barres\ntitre: Visiteurs du musée\naxes: Jour ; Visiteurs\nLundi = {{a}}\nMardi = {{b}}\nMercredi = {{c}}\nJeudi = {{d}}\naxe: à choisir\nplacer: toutes\n```",
+			"variables": [
+				{
+					"name": "ka",
+					"expression": "24..100"
+				},
+				{
+					"name": "kb",
+					"expression": "24..100"
+				},
+				{
+					"name": "kc",
+					"expression": "24..100"
+				},
+				{
+					"name": "kd",
+					"expression": "24..100"
+				},
+				{
+					"name": "a",
+					"expression": "eval:5*ka"
+				},
+				{
+					"name": "b",
+					"expression": "eval:5*kb"
+				},
+				{
+					"name": "c",
+					"expression": "eval:5*kc"
+				},
+				{
+					"name": "d",
+					"expression": "eval:5*kd"
+				},
+				{
+					"name": "m",
+					"expression": "eval:max(a, b, c, d)"
+				}
+			],
+			"conditions": ["m > 250"],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"L'axe a $10$ graduations : on prend la plus petite échelle où la plus grande barre rentre.",
+					"La plus grande barre : ${{m}}$ visiteurs. Avec $25$ par graduation, l'axe s'arrêterait à $250$ : trop court. Avec $50$, il monte jusqu'à $500$ : tout rentre.",
+					"Chaque barre monte jusqu'à son nombre de visiteurs ; une barre peut s'arrêter entre deux traits."
+				]
+			}
 		}
 	],
 	"testSpecs": [
@@ -203,6 +303,158 @@
 				"m": "87"
 			},
 			"answers": ["5", "87", "54", "23", "66", "41"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Livres jusqu'à 186 : échelle 20",
+			"variationIndex": 3,
+			"variables": {
+				"ka": "93",
+				"kb": "71",
+				"kc": "55",
+				"kd": "82",
+				"a": "186",
+				"b": "142",
+				"c": "110",
+				"d": "164",
+				"m": "186"
+			},
+			"answers": ["20", "186", "142", "110", "164"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : échelle 25 (rentre, mais moins lisible)",
+			"variationIndex": 3,
+			"variables": {
+				"ka": "93",
+				"kb": "71",
+				"kc": "55",
+				"kd": "82",
+				"a": "186",
+				"b": "142",
+				"c": "110",
+				"d": "164",
+				"m": "186"
+			},
+			"answers": ["25", "186", "142", "110", "164"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : échelle 10 (186 ne rentre pas)",
+			"variationIndex": 3,
+			"variables": {
+				"ka": "93",
+				"kb": "71",
+				"kc": "55",
+				"kd": "82",
+				"a": "186",
+				"b": "142",
+				"c": "110",
+				"d": "164",
+				"m": "186"
+			},
+			"answers": ["10", "186", "142", "110", "164"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une barre au trait du dessous (184)",
+			"variationIndex": 3,
+			"variables": {
+				"ka": "93",
+				"kb": "71",
+				"kc": "55",
+				"kd": "82",
+				"a": "186",
+				"b": "142",
+				"c": "110",
+				"d": "164",
+				"m": "186"
+			},
+			"answers": ["20", "184", "142", "110", "164"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Visiteurs jusqu'à 480 : échelle 50",
+			"variationIndex": 4,
+			"variables": {
+				"ka": "69",
+				"kb": "42",
+				"kc": "96",
+				"kd": "31",
+				"a": "345",
+				"b": "210",
+				"c": "480",
+				"d": "155",
+				"m": "480"
+			},
+			"answers": ["50", "345", "210", "480", "155"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : échelle 100 (rentre, mais moins lisible)",
+			"variationIndex": 4,
+			"variables": {
+				"ka": "69",
+				"kb": "42",
+				"kc": "96",
+				"kd": "31",
+				"a": "345",
+				"b": "210",
+				"c": "480",
+				"d": "155",
+				"m": "480"
+			},
+			"answers": ["100", "345", "210", "480", "155"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : échelle 25 (480 ne rentre pas)",
+			"variationIndex": 4,
+			"variables": {
+				"ka": "69",
+				"kb": "42",
+				"kc": "96",
+				"kd": "31",
+				"a": "345",
+				"b": "210",
+				"c": "480",
+				"d": "155",
+				"m": "480"
+			},
+			"answers": ["25", "345", "210", "480", "155"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une barre au trait du dessous (340)",
+			"variationIndex": 4,
+			"variables": {
+				"ka": "69",
+				"kb": "42",
+				"kc": "96",
+				"kd": "31",
+				"a": "345",
+				"b": "210",
+				"c": "480",
+				"d": "155",
+				"m": "480"
+			},
+			"answers": ["50", "340", "210", "480", "155"],
 			"expected": {
 				"status": "incorrect"
 			}

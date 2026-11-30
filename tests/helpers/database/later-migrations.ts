@@ -52,8 +52,12 @@ export const POINTS_2DE_PROBABILITES =
 /** Points 2-501 à 2-503 et 1SPE-438, renvois du bloc « calcul », chantier automatismes-lycee-calcul. */
 export const AUTOMATISMES_LYCEE_CALCUL =
 	'supabase/migrations/20261130101520_automatismes_lycee_calcul_points_et_renvois.sql';
+/** Renvoi 2-375 du bloc « proportions et pourcentages », chantier automatismes-lycee-proportions. */
+export const AUTOMATISMES_LYCEE_PROPORTIONS =
+	'supabase/migrations/20261130192051_automatismes_lycee_proportions_renvoi.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	AUTOMATISMES_LYCEE_PROPORTIONS,
 	AUTOMATISMES_LYCEE_CALCUL,
 	POINTS_2DE_PROBABILITES,
 	NOTION_AGRANDISSEMENT,

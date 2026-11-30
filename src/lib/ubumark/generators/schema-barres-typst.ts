@@ -72,7 +72,8 @@ export function generateSchemaBarresTypst(node: SchemaBarresNode): string {
 	const spec = node.spec;
 	if (node.errors.length > 0 || spec === null) return UNAVAILABLE_TYPST;
 
-	const scene = buildSchemaBarresScene(spec);
+	// Valeurs cachées : cadres vides à l'énoncé, nombres écrits au corrigé (`solution: oui`)
+	const scene = buildSchemaBarresScene(spec, node.solution ? { fill: spec.cases } : {});
 	const thickness = cm(SCHEMA_BARRES_STROKE);
 	const solid = `(paint: black, thickness: ${thickness}, join: "round", cap: "round")`;
 	const dashed = `(paint: black, thickness: ${thickness}, dash: "dashed")`;
@@ -88,6 +89,10 @@ export function generateSchemaBarresTypst(node: SchemaBarresNode): string {
 		})
 	);
 	const texts = scene.texts.map(textTypst);
+	const cases = scene.cases.map(
+		(c) =>
+			`  #place(top + left, dx: ${cm(c.x)}, dy: ${cm(c.y)}, rect(width: ${cm(c.width)}, height: ${cm(c.height)}, fill: white, stroke: ${solid}))`
+	);
 
 	return [
 		'#align(center)[#block(breakable: false)[',
@@ -95,6 +100,7 @@ export function generateSchemaBarresTypst(node: SchemaBarresNode): string {
 		...rects,
 		...lines,
 		...texts,
+		...cases,
 		']',
 		']]'
 	].join('\n');

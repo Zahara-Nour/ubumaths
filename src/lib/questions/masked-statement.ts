@@ -15,6 +15,7 @@
  * ```monnaie (`construire:`, avec sa réserve par défaut écrite : `maskMonnaie`), ```partage (`colorier:`), ```barres (effectifs des
  * barres de `placer:`, `axe: à choisir` compris : l'échelle ne se déduit plus),
  * ```boite-a-moustaches (les cinq valeurs des boîtes de `placer:`, ou `données:`),
+ * ```schema-barres (chaque nombre caché `?12` devient `??`),
  * ```echiquier (`lignes:`, `colonnes:`, `cases:` et les `autres` deviennent `choix lignes:`,
  * `choix colonnes:` et `données:`, triés : le tableau attendu ne part pas),
  * ```yohaku (chaque case à remplir devient `[?]`, les totaux sont écrits en `totaux:` : ils
@@ -59,6 +60,10 @@ import {
 } from '#lib/ubumark/parser/tortue-parser.ts';
 import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import {
+	findSchemasBarresACompleter,
+	maskSchemaBarresLine
+} from '#lib/ubumark/parser/schema-barres-parser.ts';
 import {
 	findYohakusARemplir,
 	parseYohakuContent,
@@ -867,6 +872,10 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		// Programme Python : jamais masqué, la solution de l'auteur juge dans le navigateur ; le
 		// bloc n'entre pas dans une évaluation (Q1), cette garde l'écarte s'il y arrivait
 		...leaks('python', findPythonsAEcrire(statement), () => false),
+		// Schéma à compléter : chaque nombre caché devient `??`
+		...leaks('schema-barres', findSchemasBarresACompleter(statement), (block) =>
+			block.body.every((line) => maskSchemaBarresLine(line) === null)
+		),
 		...leaks('collection', findBuildCollections(statement), keyMasked(['construire'])),
 		...leaks('monnaie', findBuildMonnaies(statement), keyMasked(['construire'])),
 		...leaks('partage', findPartagesToColorier(statement), keyMasked(['colorier'])),
@@ -940,6 +949,7 @@ export function maskGestureAnswers(statement: string): string {
 	maskBlocks(findCalculsToProgram(statement), () => keyLine(ATTENDU_LINE, () => MASKED_VALUE));
 	maskBlocks(findHorlogesToPlace(statement), () => keyLine(PLACER_LINE, maskedPlacerValue));
 	maskBlocks(findYohakusARemplir(statement), maskYohaku);
+	maskBlocks(findSchemasBarresACompleter(statement), () => (line) => maskSchemaBarresLine(line));
 	maskBlocks(findEchiquiersAConstruire(statement), maskEchiquier);
 	maskBlocks(
 		findMotifsAConstruire(statement).filter((b) => !b.nested),
