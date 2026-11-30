@@ -8,11 +8,11 @@ status: en cours, outil 36
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, code commité, PR pas encore ouverte._
+_Mis à jour le 2026-11-30, code commité et branche poussée, PR pas encore ouverte._
 
 - **État** : outil 36 codé et commité sur la branche (`barres-placer.ts` : `scaleStepsFor`, `scaleSnap`, `barSnap` ;
   parseur : 1000 au plus, données multiples du pas ; `BarresPlacer.svelte` ; exemple du catalogue « Choisir une
-  grande échelle » ; doc `ubumark.md`, `statistiques.md`). Tests stat-chart 896/896, `BarresPlacer` client 20/20,
+  grande échelle » ; doc `ubumark.md`, `statistiques.md`, `utilitaires-et-demos.md`). Tests stat-chart 896/896, `BarresPlacer` client 20/20,
   `check:incremental` 0 erreur.
 - **Prochaine action** : (1) relancer seuls les 3 tests de `src/lib/questions` en échec (2 dépassements de 600 s sous
   charge, 1 test « après inscription : positions des points nommés ») et vérifier qu'ils échouent aussi sur
