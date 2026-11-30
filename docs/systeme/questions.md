@@ -20,6 +20,7 @@ couvre:
   - scripts/questions/reprise-verdicts.ts
   - src/lib/server/exercise-search-indexed.ts
   - src/lib/server/validation/questions.ts
+  - src/lib/server/seen-in-class.ts
   - 'src/lib/components/questions/**'
   - 'src/lib/components/question-inputs/**'
   - src/lib/components/markdown/nodes/BlankInput.svelte
@@ -236,7 +237,15 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   sur `/automaths/test?…&depuis=travail-libre` : « Quitter » et le retour de fin (« Choisir un
   autre thème ») ramènent à `/automaths` (`practiceReturn`, `#lib/navigation/return-links.ts`).
   Un ancien lien du catalogue (`/automaths?niveau=…`, un réglage du catalogue dans l'adresse :
-  `isCatalogueLink`) renvoie à `/automaths/catalogue`, réglages gardés. « Vu en classe » : PR 3.
+  `isCatalogueLink`) renvoie à `/automaths/catalogue`, réglages gardés.
+  **« Vu en classe »** (PR 3) : pour un élève, `+page.server.ts` lit les points cochés des séances
+  qu'il voit (`getSeenInClassNodes`, `#lib/server/seen-in-class.ts`, RLS de `journal_entry_points`),
+  jamais bloquant (liste vide en cas d'erreur). `seenNotionDays` (`#lib/questions/seen-in-class.ts`)
+  remonte chaque nœud à sa notion (sous-notion → notion), date de la séance la plus récente. Dès
+  qu'une notion du niveau est vue : branche vive avec pastille orange, bulle vive au centre du
+  nuage, bordure orange d'autant plus épaisse que la séance est récente (`seenStrokeWidth`), les
+  autres pâles mais touchables, légende sous la roue et le nuage ; la feuille dit « vu en classe il
+  y a N jours » ou « pas encore vu en classe ». Rien de tout cela sans notion vue.
 - Automaths : catalogue (`/automaths/catalogue` depuis le chantier `travail-libre`) rangé
   dans le navigateur selon l'**arbre des notions**
   (`src/lib/questions/catalogue.ts` : `buildCatalogue`) — branches, notions et sous-notions

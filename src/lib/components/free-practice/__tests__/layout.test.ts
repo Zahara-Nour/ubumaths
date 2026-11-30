@@ -76,4 +76,37 @@ describe('packBubbles', () => {
 	it('aucune notion : rien', () => {
 		expect(packBubbles([], () => 1, W, H, 44)).toEqual([]);
 	});
+
+	it('rang donné : les premiers au centre, avant les plus gros (vu en classe en tête)', () => {
+		const items = [
+			{ id: 'gros', poids: 40, rang: 1 },
+			{ id: 'vu', poids: 2, rang: 0 },
+			{ id: 'moyen', poids: 10, rang: 1 }
+		];
+		const bubbles = packBubbles(
+			items,
+			(i) => i.poids,
+			W,
+			H,
+			44,
+			(i) => i.rang
+		);
+		expect(bubbles.map((b) => b.item.id)).toEqual(['vu', 'gros', 'moyen']);
+		expect(bubbles[0].x).toBeCloseTo(W / 2);
+		expect(bubbles[0].y).toBeCloseTo(H / 2);
+		// Les tailles restent celles des poids
+		expect(bubbles[1].r).toBeGreaterThan(bubbles[0].r);
+		sansChevauchement(bubbles);
+	});
+});
+
+describe('wheelSlices : pastille', () => {
+	it('près du bord extérieur, au milieu de la part', () => {
+		const [first] = wheelSlices(4, 360, 60, 170);
+		const distance = Math.hypot(first.dotX - 180, first.dotY - 180);
+		expect(distance).toBeGreaterThan(150);
+		expect(distance).toBeLessThan(170);
+		expect(first.dotX).toBeGreaterThan(180);
+		expect(first.dotY).toBeLessThan(180);
+	});
 });
