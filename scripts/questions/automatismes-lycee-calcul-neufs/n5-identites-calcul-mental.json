@@ -1,0 +1,247 @@
+{
+	"title": "Calculer mentalement avec une identité remarquable",
+	"description": "Différence de deux carrés de nombres proches, produit (b + k)(b − k) avec b = 100 ou 50 : 21² − 20², 53² − 47², 101 × 99, 54 × 46 (pièges : carré d'une différence ou d'une somme, facteur oublié, carré du petit nombre ajouté ou oublié)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Calcule de tête, sans calculatrice, en utilisant une identité remarquable (donne seulement le résultat).\n\n${{n}}^2-{{m}}^2=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20..90"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:m+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n^2-m^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-m)^2}}",
+							"message": "Le carré d'une différence n'est pas la différence des carrés : pour une différence de deux carrés, on multiplie la différence par la somme.",
+							"label": "Carré de la différence"
+						},
+						{
+							"answer": "{{eval:n+m}}",
+							"message": "Tu as oublié un facteur : une différence de deux carrés est le produit de la différence par la somme.",
+							"label": "Facteur oublié"
+						},
+						{
+							"answer": "{{eval:(n+m)^2}}",
+							"message": "Le carré d'une somme n'est pas la différence des carrés : pour une différence de deux carrés, on multiplie la différence par la somme.",
+							"label": "Carré de la somme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît une différence de deux carrés : $a^2-b^2=(a-b)(a+b)$, avec $a={{n}}$ et $b={{m}}$.",
+					"$({{n}}-{{m}})\\times({{n}}+{{m}})={{d}}\\times{{eval:n+m}}$.",
+					"${{n}}^2-{{m}}^2=\\textcolor{{{color:primary.0}}}{{{solution}}}$"
+				]
+			},
+			"hint": "Au lieu de calculer les deux carrés, utilise $a^2-b^2=(a-b)(a+b)$ : la différence des deux nombres est petite."
+		},
+		{
+			"statement": "Calcule de tête, sans calculatrice, en utilisant une identité remarquable (donne seulement le résultat).\n\n${{eval:b+k}}\\times{{eval:b-k}}=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "100|50"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b^2-k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2+k^2}}",
+							"message": "Dans le produit d'une somme par une différence, le carré du petit nombre se retire, il ne s'ajoute pas.",
+							"label": "Carré ajouté au lieu d'être retiré"
+						},
+						{
+							"answer": "{{eval:b^2}}",
+							"message": "Tu as oublié de retirer le carré du petit nombre.",
+							"label": "Carré du petit nombre oublié"
+						},
+						{
+							"answer": "{{eval:b^2-k}}",
+							"message": "Il faut retirer le carré du petit nombre, pas le petit nombre lui-même.",
+							"label": "Petit nombre retiré sans être mis au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:b+k}}={{b}}+{{k}}$ et ${{eval:b-k}}={{b}}-{{k}}$ : on reconnaît $(a+b)(a-b)=a^2-b^2$ avec $a={{b}}$ et $b={{k}}$.",
+					"${{b}}^2={{eval:b^2}}$ et ${{k}}^2={{eval:k^2}}$.",
+					"${{eval:b+k}}\\times{{eval:b-k}}=\\textcolor{{{color:primary.0}}}{{{solution}}}$"
+				]
+			},
+			"hint": "Écris chaque facteur comme ${{b}}$ plus ou moins un petit nombre, puis utilise $(a+b)(a-b)=a^2-b^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v1 : 53² − 47²",
+			"variationIndex": 0,
+			"variables": {
+				"m": "47",
+				"d": "6",
+				"n": "53"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["600"]
+		},
+		{
+			"description": "v1 : carré de la différence",
+			"variationIndex": 0,
+			"variables": {
+				"m": "47",
+				"d": "6",
+				"n": "53"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une différence n'est pas la différence des carrés : pour une différence de deux carrés, on multiplie la différence par la somme."
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "v1 : facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "47",
+				"d": "6",
+				"n": "53"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un facteur : une différence de deux carrés est le produit de la différence par la somme."
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "v1 : carré de la somme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "47",
+				"d": "6",
+				"n": "53"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une somme n'est pas la différence des carrés : pour une différence de deux carrés, on multiplie la différence par la somme."
+			},
+			"answers": ["10\\,000"]
+		},
+		{
+			"description": "v1 : 21² − 20²",
+			"variationIndex": 0,
+			"variables": {
+				"m": "20",
+				"d": "1",
+				"n": "21"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["41"]
+		},
+		{
+			"description": "v2 : 101 × 99",
+			"variationIndex": 1,
+			"variables": {
+				"b": "100",
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9\\,999"]
+		},
+		{
+			"description": "v2 : 103 × 97",
+			"variationIndex": 1,
+			"variables": {
+				"b": "100",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9\\,991"]
+		},
+		{
+			"description": "v2 : carré ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"b": "100",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le produit d'une somme par une différence, le carré du petit nombre se retire, il ne s'ajoute pas."
+			},
+			"answers": ["10\\,009"]
+		},
+		{
+			"description": "v2 : carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "100",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer le carré du petit nombre."
+			},
+			"answers": ["10\\,000"]
+		},
+		{
+			"description": "v2 : petit nombre non élevé au carré",
+			"variationIndex": 1,
+			"variables": {
+				"b": "100",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer le carré du petit nombre, pas le petit nombre lui-même."
+			},
+			"answers": ["9\\,997"]
+		},
+		{
+			"description": "v2 : 54 × 46",
+			"variationIndex": 1,
+			"variables": {
+				"b": "50",
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2\\,484"]
+		}
+	]
+}

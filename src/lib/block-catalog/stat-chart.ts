@@ -130,9 +130,10 @@ export const statChartEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'étiquettes',
-					values: 'pourcentages | effectifs | angles | aucune',
+					values: 'pourcentages | effectifs | angles | fractions | aucune',
 					defaultValue: 'pourcentages',
-					description: 'Ce qui est écrit dans la légende.'
+					description:
+						'Ce qui est écrit dans la légende. fractions : la part simplifiée, en étage (2 sur 10 → 1/5).'
 				},
 				{
 					key: 'forme',
@@ -498,6 +499,19 @@ export const statChartEntry: BlockCatalogEntry = {
 				'étiquettes: angles'
 			),
 			explanation: 'Un demi-disque : les angles se partagent 180°.'
+		},
+		{
+			title: 'Diagramme circulaire en fractions',
+			source: fence(
+				'circulaire',
+				'titre: Cocktail',
+				'Orange = 2',
+				'Ananas = 3',
+				'Citron = 4',
+				'Grenadine = 1',
+				'étiquettes: fractions'
+			),
+			explanation: 'La légende écrit la part de chaque ingrédient, simplifiée : 2 sur 10 → 1/5.'
 		},
 		{
 			title: 'Histogramme',
