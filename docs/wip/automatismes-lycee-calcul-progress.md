@@ -11,18 +11,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3465 (fichiers du gros lot)._
+_Mis à jour le 2026-11-30, PR de rangement en préparation (après #3465)._
 
-- **État** : #3465 mergée (fichiers du lot, § 7) ; écart du juge inscrit au registre (V156) ; worktree de rangement
-  ouvert · **Prochaine action** : après la commande de David, commiter les 8 ids écrits ; relever les niveaux en
-  prod ; migration de rangement (8 neufs, `migration-rangement.ts`) + migration de retag à la main (R1 :
-  ca1a1201 → 2-503, 9f01ca57 → 2-502 ; 23751c95 6-106 → 2-501) + `migration-contenu.ts` (14 publiés) ;
-  `security-auditor` · **En attente de David** : lancer
-  `! pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-calcul-rangement/scripts/questions/automatismes-lycee-calcul-neufs --publier --mettre-a-jour`
-  (8 brouillons créés, 23751c95 mis à jour ; simulation verte en prod) · **Pièges en cours** : nom de l'autre
-  plateforme jamais écrit ; `--dir` ABSOLU ; retags refusés par `migration-rangement.ts` ; N6 : 4-052 est sur la
-  notion « Vitesse » (débit et masse volumique) · **Worktree / branche** :
-  `ubumaths-wt-automatismes-lycee-calcul-rangement` / `feat/automatismes-lycee-calcul-rangement`.
+- **État** : 8 brouillons créés en prod par David, 23751c95 mis à jour (ids commités) ; trois migrations écrites
+  (§ 8) : rangement (générée), contenu des 14 publiés (générée), niveaux + changements de point (à la main, test
+  vert, vu rouge) · **Prochaine action** : `security-auditor` → PR → CI verte → merge → `db:migrate` (4
+  conditions ; `migration list --linked` d'abord) → vérifier en prod → relecture dans `/dev/modeles` (brouillons
+  `?point=` / `?noeud=` ; série de relecture pour les 14 publiés) · **En attente de David** : rien · **Pièges en
+  cours** : les scripts `docs/wip/questions/automatismes-lycee-calcul-neufs-{a,b}.py` écrivent level 1 et pas de
+  `rangement` : ne plus les relancer sans reporter niveaux et `rangement` (les JSON font foi) ; écritures en prod
+  → David · **Worktree / branche** : `ubumaths-wt-automatismes-lycee-calcul-rangement` /
+  `feat/automatismes-lycee-calcul-rangement`.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -172,3 +171,26 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
   23751c95 sans erreur de console (seule requête en échec : analytics de Vercel) ; P14 (0f673c27) et P3
   (51f08367) vus par une copie brouillon locale, retirée ensuite.
 - #3465 mergée le 2026-11-30 (CI verte). V156 inscrit au registre (forme factorisée et facteurs opposés).
+
+## 8. Prod et migrations (2026-11-30)
+
+- David a lancé `create-questions --publier --mettre-a-jour` : 8 brouillons créés (62694d9b H1, 911fab6d H2,
+  304f7238 H3, 76fad8ba N2, c1efaedb N3, 5d8d9436 N4, b3f6aaf8 N5, 1f44f932 N6), 23751c95 mis à jour
+  (8 variations), vérifié en base.
+- Niveaux posés au niveau 1 par les scripts (erreur : « niveaux numérotés dès l'écriture », couvrir-un-niveau
+  § 9) : corrigés par la migration à la main, premier niveau libre du nœud (relevé MCP, brouillons compris) :
+  N2 14, N3 15, N4 14, N5 13, N6 2, H1 13, H2 8, H3 3, 23751c95 13.
+- Nœuds : N2, N3 « Décimaux : numération > arrondis et ordres de grandeur » (2-502, 2-503) ; N4 « Algèbre > Calcul
+  littéral > factorisation » (1SPE-438, sur la notion) ; N5 « … > identités remarquables » (3-058) ; N6
+  « Proportionnalité > Vitesse » (4-052, notion sans sous-notion) ; H1 « Nombres et calculs > Puissances :
+  calculs » ; H2 « Algèbre > Équations : premier degré > ax + b = c » ; H3 « Algèbre > Calcul littéral > isoler une
+  variable » (H sans point).
+- Migrations : `20261130175529_…_rangement_tags` (générée), `20261130175859_…_publies_contenu` (générée, 27
+  variations sur 14 publiés), `20261130180239_…_niveaux_et_retags` (à la main : niveaux des 9 brouillons ;
+  ca1a1201 2-254 → 2-503, 9f01ca57 2-254 → 2-502, 23751c95 6-106 → 2-501). 6-106 et 2-501 sont tous deux sur la
+  notion « Décimaux : numération » (23751c95 sur sa sous-notion « forme fractionnaire »).
+- Test `questions-automatismes-lycee-calcul-niveaux-et-retags.test.ts` : 6 verts ; sans la migration, rouge
+  (« rollback refusé : niveaux changés depuis la migration (0 sur 9) »). Tests des migrations générées : verts.
+- Repéré au relevé : ea76da91 (3e, « Calculer astucieusement avec une identité remarquable ») a une variation
+  (A + b)(A − b) guidée par la décomposition, proche de N5 v2 (sans aide) ; N5 v1 (n² − m²) est neuve. Signalé à
+  David.
