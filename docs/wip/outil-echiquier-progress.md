@@ -6,16 +6,18 @@ Relevé d'origine : [idees-6e-problemes-releve.md](../archive/wip/idees-6e-probl
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, PR 1 (construire) prête, PR en cours d'ouverture._
+_Mis à jour le 2026-11-30, après #3474._
 
-- **État** : PR 1 « construire » (bloc ```echiquier) revue (`code-reviewer` Sonnet : « + Ligne »
-  sans effet sur un tableau neuf → corrigé + test ; choix bornés dans l'énoncé masqué → corrigé) ;
-  boutons d'ajout sous le tableau (coupés à droite sur téléphone) ; `check:incremental` 0,
-  `types:cliquet` tenu, `bloc-echiquier` vert ordi / iPhone / Android, captures vues
-- **Prochaine action** : suivre la PR jusqu'au merge (`pnpm pr:merger`), puis PR 2 « griser »
+- **État** : PR 1 « construire » mergée (#3474) : bloc ```echiquier (parseur, juge, masquage,
+  écran, corrigé, PDF, série, catalogue, éditeur riche, doc système) ; worktree retiré
+- **Prochaine action** : PR 2 « griser » (Q1 du découpage) : nouveau worktree
+  `git worktree add -b feat/outil-echiquier-griser ../ubumaths-wt-outil-echiquier-griser origin/main`,
+  phase 0 des comportements à écrire et faire valider avant de coder
 - **En attente de David** : rien · **Pièges en cours** : `VERIFS_PORT=5188` (5176 peut être pris) ;
-  suite large en parallèle de `test:verifs` = délais dépassés (6 fichiers rouges, verts seuls)
-- **Worktree / branche** : `../ubumaths-wt-outil-echiquier`, `feat/outil-echiquier`
+  suite large en parallèle de `test:verifs` = délais dépassés ; copier `.env` ET `.env.local` ;
+  l'en-tête « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque merge
+  (version de `main` + sa ligne)
+- **Worktree / branche** : aucun (prochain : `../ubumaths-wt-outil-echiquier-griser`)
 
 ## Décisions de David (2026-11-30, « je te suis » sur mes recommandations)
 
@@ -87,3 +89,4 @@ tableau à cases `$?$`.
   verts seuls (225 tests, délais) ; « + Colonne » coupé à droite sur iPhone / Android → boutons
   d'ajout sous le tableau, assertion de largeur dans la vérif ; revue Sonnet : 2 findings corrigés
   (test rouge vu pour « + Ligne » à froid).
+- 2026-11-30 : #3474 mergée (un 2e conflit de doc `ubumark.md` résolu avant).
