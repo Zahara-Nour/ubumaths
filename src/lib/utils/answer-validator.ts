@@ -795,6 +795,23 @@ function acceptsExactDecimal(blank: InstanceBlank, latex: string): boolean {
 	return blank.acceptDecimal === true && isSimpleNumberLatex(latex);
 }
 
+/** Fin d'écriture en pourcentage : `%` (échappé ou non), espaces LaTeX après */
+const PERCENT_END = /\\?%(?:\s|\\[,;: ]|~)*$/;
+
+/**
+ * Case `acceptPercent` dont la réponse est le pourcentage d'un nombre simple
+ * (`12{,}5\,\%` pour `\frac{1}{8}`) : rend ce nombre, `null` sinon. Un pourcentage est
+ * une écriture d'une proportion (décision de David du 2026-11-30) ; la valeur, vérifiée
+ * avant, suffit. Attendu déjà en pourcentage : rien ne change (jugé comme avant).
+ */
+function percentOfSimpleNumber(blank: InstanceBlank, latex: string): string | null {
+	if (blank.acceptPercent !== true || PERCENT_END.test(blank.expectedAnswer)) return null;
+	const match = /^(.*?)(?:\s|\\[,;: ]|~)*\\?%(?:\s|\\[,;: ]|~)*$/.exec(latex.trim());
+	if (!match) return null;
+	const number = match[1].trim();
+	return isSimpleNumberLatex(number) ? number : null;
+}
+
 /**
  * Case `acceptDecimal` dont la réponse est un complexe écrit en décimaux (`0.5-0.5i`
  * pour `\frac{1-i}{2}`) : même règle que pour un réel (décision de David du 2026-10-05).
@@ -2040,6 +2057,19 @@ function judgeSingleBlank(
 		};
 	}
 
+	// acceptPercent : le pourcentage d'un nombre simple (valeur déjà vérifiée à l'étape 2)
+	// est juste ; seules restent les contraintes cosmétiques du nombre (zéros inutiles).
+	const percentNumber = percentOfSimpleNumber(blank, effectiveLatex);
+	if (percentNumber !== null) {
+		const { status, violations } = checkSimpleNumberForm(percentNumber, constraints, reading);
+		return {
+			isCorrect: status !== 'bad_form',
+			status,
+			feedback: status !== 'correct' ? violations[0]?.feedback : undefined,
+			constraintViolations: violations
+		};
+	}
+
 	// acceptDecimal, complexe en décimaux : seules restent les contraintes cosmétiques
 	if (acceptsExactDecimalComplex(blank, effectiveLatex)) {
 		const { status, violations } = mapCosmeticViolations(
@@ -2586,6 +2616,20 @@ function matchedAnswerForm(
 			allViolations.push({ constraint: 'form', severity: 'warning', feedback });
 			worstStatus = 'unoptimal_form';
 		}
+	}
+
+	// acceptPercent : seules les contraintes cosmétiques du nombre, comme une case seule
+	// Précision et `rulesSuffice` passent avant, comme pour une case seule (`judgeSingleBlank`)
+	const percentNumber =
+		!blank.requiredForm && !blank.precision && !rulesDecide(blank) && blankLatex
+			? percentOfSimpleNumber(blank, blankLatex)
+			: null;
+	if (percentNumber !== null) {
+		return checkSimpleNumberForm(
+			percentNumber,
+			instance.options?.constraints ?? {},
+			readingOf(instance)
+		);
 	}
 
 	if (blankLatex) {

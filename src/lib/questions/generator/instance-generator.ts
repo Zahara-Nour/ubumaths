@@ -1798,6 +1798,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						resolvedVariation.blankDefaults?.acceptCombinatorialNotation) && {
 						acceptCombinatorialNotation: true
 					}),
+					...((blank.acceptPercent ?? resolvedVariation.blankDefaults?.acceptPercent) && {
+						acceptPercent: true
+					}),
 					...(answerKind && { answerKind }),
 					...(answerKind === 'vecteur' && vectorMode && { vectorMode }),
 					...(answerKind === 'intervalles' && openableBounds && { openableBounds: true }),
