@@ -378,6 +378,7 @@
 				// Figure composée (outil n° 45) : une étape peut tracer le long de la règle
 				return tools.includes('rapporteur') ||
 					checks.some(isDiagonalRectangleCheck) ||
+					checks.some((c) => c.kind === 'losange') ||
 					isCompositeFigure(checks)
 					? 'Règle posée : touche Compas pour l’ouvrir sur la règle, ou Segment pour tracer le long de la règle. Pour la reposer, touche où mettre le 0.'
 					: 'Règle posée : touche Compas pour l’ouvrir sur la règle. Pour la reposer, touche où mettre le 0.';

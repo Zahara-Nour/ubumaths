@@ -998,7 +998,36 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    palette autre. Correction : [AB], [BC], [CD], [DA] du rectangle dont B est le plus près d'un bout tracé
    (sinon B le plus haut), et (`solutionTriangle`) le cercle de diamètre [AC], l'arc de centre A de rayon
    AB, la diagonale [BD] ; ni règle ni codage. Vue : la Règle posée propose aussi le Segment (tracer le
-   long de la règle). Vérification `symetrique par d` (outil segment,
+   long de la règle). **Losange à construire** (outil n° 106, CM2-094, 6-170, phase 0 validée le
+   2026-11-30, `docs/archive/wip/outil-triangle-losange/outil-triangle-losange-progress.md` § 2 ; `construction/losange.ts`) :
+   `LosangeCheck` (kind `losange`, `construction.by` : `diagonale` ou `angle`), papier uni, seul dans la
+   figure, palette exactement `losangeTools`. **Par la diagonale**, `losange A ; B ; C ; D : AB = 5 cm ;
+AC = 8 cm` : [AC] tracée à la longueur écrite, B et D absents ; Segment · Compas · Règle graduée.
+   Quadrilatère fermé A → X → C → Y, X et Y de part et d'autre de (AC) ; B et D se valent (symétrie) :
+   le message est celui de l'attribution dont l'erreur vient le plus tard. **Par un angle**, `losange A ;
+B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm près, sa longueur est le
+   côté ; Segment · Rapporteur · Compas · Règle graduée. Quadrilatère fermé A → D → C → B, D et C du même
+   côté de (AB) (diagonales tracées : l'ordre le plus près du losange). Le juge (`judgeLosange`) regarde
+   le RÉSULTAT : « construit » = `builtPredicate` du rectangle sans équerre ; par un angle, D l'est aussi
+   sur un côté d'angle construit parti de A, à une graduation d'une règle posée en A avant le côté
+   (`ruledGraduationOf`), et C se juge avec D construit. Messages, dans l'ordre : hors palette → faux sans
+   message ; rien autour de la droite donnée → « Trace les côtés du losange ABCD. » ; « Ta figure n'est
+   pas fermée. » ; « Trace un seul losange ABCD. » ; par la diagonale : B à l'œil (« Ton sommet B est
+   placé à l'œil : construis-le avec ton compas. »), [AB], [BC], D à l'œil, [CD], [DA] (« Ton côté [BC]
+   mesure 4,5 cm au lieu de 5 cm. », ou « … ne mesure pas exactement 5 cm. ») ; par un angle : D hors
+   d'un côté d'angle (« Ton sommet D est placé à l'œil : trace [AD] avec le rapporteur. ») ou sur lui sans graduation ni compas
+   (« Ton point D est placé à l'œil : arrête [AD] sur une graduation de la règle. »), angle DAB faux
+   (mauvaise graduation si 180 − a et un repère centré en A porte [AD)), [AD], C à l'œil, [BC], [DC] ; enfin trait de trop, trait qui dépasse
+   (admis : les diagonales dans leurs bouts et, par un angle, le côté d'angle prolongé au-delà de D sur
+   [AD)). Erreurs de l'auteur : point donné absent, sommet à construire déjà dans la figure, droite
+   donnée pas tracée, fenêtre absente, losange plus grand que la règle ou presque plat (hauteur sous
+   5 mm), B et D hors de la fenêtre (par la diagonale, les deux doivent tenir), C et D hors de la fenêtre
+   ou rapporteur qui ne tient pas des deux côtés (par un angle) ; parseur : côté pas plus long que la
+   moitié de la diagonale, autre côté que [AB], angle ailleurs qu'en A, mesure hors de 1° à 179°,
+   quadrillage, autre vérification, palette autre. Correction (`losangeSolution`, `losangeCorrection`) :
+   les côtés non tracés du losange le plus près d'un bout tracé (sinon le plus haut), les arcs du compas
+   (en A et en C, ou en B et en D), l'angle codé en A, les quatre côtés codés ; pas de règle.
+   Vérification `symetrique par d` (outil segment,
    `construction/symmetry.ts`, chantier `controles-figure`) : l'élève trace l'image de tout ce que la
    figure trace (segments, côtés des polygones visibles) sauf l'axe — ou des seuls traits entre les points
    listés (`symetrique A ; B ; C par d`) ; `par O` (un point) : symétrie centrale. Même fusion par droite
