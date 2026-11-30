@@ -192,3 +192,23 @@ describe('évaluation notée', () => {
 		expect(findUnmaskedAnswers(ENONCE)).toEqual(['schema-barres']);
 	});
 });
+
+describe('schéma à compléter — revue', () => {
+	it('valeur tirée négative : refusée au prof, jamais une question sans case', () => {
+		const t = template({
+			statement: schema('Tom : ? ; ?{{a}}'),
+			variables: [{ name: 'a', expression: '-9..-2' }]
+		});
+		expect(generationErrors(t)).toMatch(/après « \? », un nombre/);
+	});
+
+	it('parts en nombre variable (`?{{if:…}}`, modèle publié) : affichage seul, aucune case', () => {
+		const t = template({
+			statement: `Combien ? $x = ?$\n\n${schema('Tom : ? ; ?{{if:n>2| ; ?|}}')}`,
+			variables: [{ name: 'n', expression: '2..4' }],
+			blanks: [{ expectedAnswer: '3' }]
+		});
+		expect(validateTemplate(t)).toEqual([]);
+		expect(generate(t).blanks).toHaveLength(1);
+	});
+});

@@ -164,14 +164,6 @@
 	let schema = $derived(kind === 'schema-barres' ? parseSchemaBarresContent(source) : null);
 	/** Réponses de l'élève au schéma, une par nombre caché (une seule case : `answer`) */
 	let schemaAnswers = $derived(answers ?? (answer === null ? undefined : [{ answer, status }]));
-
-	/** Nombre tapé (LaTeX de MathLive) → texte du schéma : `2{,}5` → `2,5` */
-	const typedNumber = (latex: string) =>
-		latex
-			.replace(/\{,\}/g, ',')
-			.replace(/\\[,;: ]/g, ' ')
-			.replace(/[{}]/g, '')
-			.trim();
 </script>
 
 {#if schema?.spec}
@@ -179,7 +171,7 @@
 	{#if schemaAnswers}
 		<SchemaBarres
 			node={schema}
-			fill={schemaAnswers.map((a) => typedNumber(a.answer))}
+			fill={schemaAnswers.map((a) => a.answer)}
 			verdicts={schemaAnswers.map((a) => (a.answer.trim() === '' ? null : accepted(a.status)))}
 		/>
 		{#if !schemaAnswers.every((a) => accepted(a.status))}

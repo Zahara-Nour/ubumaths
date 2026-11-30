@@ -36,6 +36,7 @@
 
 import { specialBlockEnd } from './unclosed-block';
 import { unnestedLine } from './nested-line';
+import { schemaBarresNumberText } from '../utils/schema-barres-number';
 import {
 	SCHEMA_BARRES_BARS,
 	SCHEMA_BARRES_CASES,
@@ -58,8 +59,18 @@ const BLOCK_END_REGEX = /^```\s*$/;
 /** Les mots qui ouvrent une ligne du bloc pour le repérage (les autres lignes ont toutes un `:`) */
 const BLOCK_KEYS = ['total', 'case', 'solution'] as const;
 
-/** Valeur cachée : `?` puis un nombre (milliers espacés, décimal à virgule ou à point), ou `??` */
-const CASE_NUMBER_REGEX = /^\?(\d{1,3}(?: \d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?|\?)/;
+/**
+ * Valeur cachée : `?` puis un nombre (milliers séparés par une espace, insécable ou fine
+ * comprises ; décimal à virgule ou à point), ou `??`
+ */
+const CASE_NUMBER_REGEX = /^\?(\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?|\?)/;
+
+/**
+ * `?` collé à autre chose qu'une espace ou un séparateur du bloc : une valeur cachée, ou
+ * une faute que le parseur dira (`?abc`, `?-5` tiré). Sauf `?{{if:…}}` : des parts en
+ * nombre variable (` ; ?` répété), jamais un nombre caché (modèles publiés de 6e).
+ */
+const HIDDEN_MARK_REGEX = /\?(?!\{\{if:)[^\s;[\]()=|]/;
 
 const CASE_LINE_REGEX = /^case\s*:\s*(.*)$/i;
 const SOLUTION_LINE_REGEX = /^solution\s*:\s*(.*)$/i;
@@ -133,7 +144,7 @@ export function findSchemasBarresACompleter(markdown: string): {
 }
 
 /** Nombre caché d'une ligne, où qu'il soit (énoncé masqué d'une évaluation) */
-const HIDDEN_NUMBER_GLOBAL = /\?(?:\d{1,3}(?: \d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)/g;
+const HIDDEN_NUMBER_GLOBAL = /\?(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)/g;
 
 /**
  * Ligne d'un schéma à compléter, nombres cachés masqués (`?12 €` → `?? €`) ; `null` si
@@ -160,7 +171,7 @@ function hasHiddenValue(body: string[]): boolean {
 		(line) =>
 			!CASE_LINE_REGEX.test(line.trim()) &&
 			!SOLUTION_LINE_REGEX.test(line.trim()) &&
-			/\?(?:[\d?]|\{\{)/.test(line)
+			HIDDEN_MARK_REGEX.test(line)
 	);
 }
 
@@ -206,8 +217,9 @@ function readCase(text: string): SchemaBarresCase | null {
 	return { rank: -1, value: match[1] === '?' ? '' : match[1], after: text.slice(match[0].length) };
 }
 
-/** Texte affiché d'une valeur cachée, rempli : le nombre puis ce qui le suit */
-const filledText = (c: SchemaBarresCase) => `${c.value === '' ? '?' : c.value}${c.after}`;
+/** Texte affiché d'une valeur cachée, rempli : le nombre à la française puis ce qui le suit */
+const filledText = (c: SchemaBarresCase) =>
+	`${c.value === '' ? '?' : schemaBarresNumberText(c.value)}${c.after}`;
 
 function parseSegment(raw: string): SchemaBarresSegment {
 	const text = raw.trim();

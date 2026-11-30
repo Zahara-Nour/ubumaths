@@ -31,6 +31,7 @@
  */
 
 import type { SchemaBarresCase, SchemaBarresSpec } from '../types/schema-barres';
+import { schemaBarresNumberText } from './schema-barres-number';
 
 // ============================================================================
 // CONSTANTES
@@ -237,7 +238,7 @@ function verticalBrace(x: number, y1: number, y2: number): SchemaBarresBrace {
 /** Valeur à écrire dans une case : `undefined` = cadre vide */
 function filledValue(hidden: SchemaBarresCase, fill: readonly string[] | undefined) {
 	const value = fill?.[hidden.rank]?.trim();
-	return value === undefined || value === '' ? undefined : value;
+	return value === undefined || value === '' ? undefined : schemaBarresNumberText(value);
 }
 
 /** Largeur d'un texte du schéma, cadre compris */

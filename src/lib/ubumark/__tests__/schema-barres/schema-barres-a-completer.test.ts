@@ -164,3 +164,40 @@ describe('schéma à compléter — PDF', () => {
 		expect(filled).toContain('"84"');
 	});
 });
+
+describe('schéma à compléter — revue (outil n° 32)', () => {
+	it('`?{{if:…}}` d’un modèle publié (parts en nombre variable) : jamais un nombre caché', () => {
+		const text = ['```schema-barres', 'Tom : ? ; ? ; ?{{if:n>3| ; ?|}}', '```'].join('\n');
+		expect(findSchemasBarresACompleter(text)).toEqual([]);
+	});
+
+	it('`?{{a}}` non résolu : repéré (le générateur en fera une case)', () => {
+		const text = ['```schema-barres', 'Tom : ? ; ?{{a}}', '```'].join('\n');
+		expect(findSchemasBarresACompleter(text)).toHaveLength(1);
+	});
+
+	it('valeur tirée qui n’est pas un nombre (`?-5`, `?\\dfrac{3}{2}`) : repérée et refusée', () => {
+		for (const line of ['Tom : ? ; ?-5', 'Tom : ? ; ?\\dfrac{3}{2}']) {
+			expect(
+				findSchemasBarresACompleter(['```schema-barres', line, '```'].join('\n'))
+			).toHaveLength(1);
+			expect(parse(line).errors[0]).toMatch(/après « \? », un nombre à trouver/);
+		}
+	});
+
+	it('milliers séparés par une espace insécable : un seul nombre, masqué en entier', () => {
+		for (const space of [' ', ' ']) {
+			expect(spec(`A : ?1${space}000`).cases).toEqual([`1${space}000`]);
+		}
+	});
+
+	it('nombres écrits à la française : virgule, espaces fines du LaTeX', () => {
+		const s = spec('A : ?2.5 ; ?3');
+		expect(s.bars[0].segments[0].label).toBe('2,5');
+		const scene = buildSchemaBarresScene(s, { fill: ['2{,}5', '58\\,578'] });
+		expect(scene.texts.filter((t) => t.caseRank !== undefined).map((t) => t.text)).toEqual([
+			'2,5',
+			'58 578'
+		]);
+	});
+});
