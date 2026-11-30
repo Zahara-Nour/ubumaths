@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: Q1 (étape 3) : .réciproque, phase 0 à valider par David
+status: Q1 (étape 3) : .réciproque, phase 0 validée, écriture en cours
 ---
 
 ## Reprendre ici
@@ -12,11 +12,10 @@ _Mis à jour le 2026-11-30, après #3441._
   `.limite` est au registre (`limit`), calcul commun avec l'Atelier
   (`mathAST/cli/core/limit-answer.ts`), le registre rend la valeur seule, 28 lignes de corpus,
   une équation est refusée. Écart V153 inscrit (`avec` / `dans` non lus par `.limite`).
-- **Prochaine action** : `.réciproque`, phase 0 écrite (section en fin de journal), **à faire
-  valider par David avant tout code** ; puis tests rouges, calcul commun, PR. Ensuite
-  `f(x) = …`, puis `pnpm math` (étape 4).
-- **En attente de David** : comportements R1 à R8, questions Q-R1 à Q-R6, 26 lignes de corpus
-  (`.réciproque`).
+- **Prochaine action** : `.réciproque`, phase 0 VALIDÉE (réponses en fin de journal) : tests
+  rouges, calcul commun, PR. Puis PR à part : `.dériver f` → `f′(x) = …` quand la fonction est
+  nommée (sonde d'abord). Ensuite `f(x) = …`, puis `pnpm math` (étape 4).
+- **En attente de David** : rien (Q-R6, formes `√x/x` et `ln(x)/ln(10)`, non tranchée).
 - **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
   (faite) → Q1 (3, en cours) → `pnpm math` (4).
 - **Tranché — NE PAS reposer** : Q-L1 (le registre rend la valeur seule), Q-L2 (`.limite x=2
@@ -1907,3 +1906,24 @@ constante n'a pas de réciproque. » · `a*x+b` → « Le résultat dépend de a
 valeur (a = 2) pour l'étudier. » · `.réciproque` → « Écris la fonction après la commande :
 .réciproque f, ou .réciproque f sur [0;+∞[. » · `x^2 sur [2;0]` → « L'intervalle est vide. » ·
 `x=2` → « On cherche la réciproque d'une fonction, pas d'une équation. » (Q-R3).
+
+### Réponses de David (2026-11-30 : trois messages, puis « je valide » sur mes recos)
+
+- **Q-R1 → toujours les deux ensembles** (départ → arrivée), ni (a) ni (b) : une fonction et sa
+  réciproque n'ont pas le même domaine (`(2x+1)/(x-3)` : ℝ∖{3}, sa réciproque : ℝ∖{2}), et
+  aucune règle « quand » ne tient (`sqrt(x)` et `x²` : même domaine, condition perdue).
+- **Pas de `f⁻¹` si la fonction n'a pas été nommée** : `.réciproque 2x+3` → `(x−3)/2`, `ℝ → ℝ`
+  (flèche seule). **Nommée** (`.réciproque f`, `.réciproque f(x)`) → `f⁻¹(x) = (x−3)/2`,
+  `ℝ → ℝ`. `.réciproque f(x)+1` est une expression : pas de nom.
+- **Même chose pour les dérivées** : `.dériver f` → `f′(x) = …`, `.dériver 2x+3` → la dérivée
+  seule. **PR à part, juste après celle-ci**, avec sa sonde (validé).
+- **L'Atelier perd aussi le `f` inventé** (`.réciproque 2x+3` : affichage et étapes), validé.
+- **Messages de refus sans `f` inventé, réécrits dans cette PR** (« Cette fonction n'est pas
+  bijective sur ℝ : … par exemple .réciproque x^2 sur [0 ; +∞[. »), validé. Les textes entiers
+  sont à montrer à David avec le corpus final.
+- **Q-R2 → en t partout.** **Q-R3 → refus** « On cherche la réciproque d'une fonction, pas d'une
+  équation. ». **Q-R4 → registre des écarts.** **Q-R5 → `inv` retirée à l'étape 4.**
+- **Q-R6** : pas de jugement donné sur `√x/x` et `ln(x)/ln(10)` → hors du corpus, aucun écart
+  inscrit, question NON tranchée.
+- R1 à R8 validés. Corpus : les 18 valeurs prennent la forme « formule, départ → arrivée »,
+  `2^x` retirée (Q-R6) ; les refus suivent les messages réécrits.
