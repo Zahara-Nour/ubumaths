@@ -6,7 +6,8 @@ _Mis à jour le 2026-12-01, chantier clos._
 
 - **État** : chantier clos. PR 1 (#3471), PR 2 (#3484), PR 3 (#3489) mergées ; migration jouée en prod. PR 4 (listes préparées) abandonnée (Décisions § 5). Doc durable déjà dans `docs/systeme/` (`questions.md`, carte des fonctionnalités, `CONTEXT.md`).
 - **Prochaine action** : aucune. Le code part en prod au prochain `pnpm deploy:prod` de David.
-- **En attente de David** : rien.
+- **En attente de David** : le `deploy:prod` ; cocher les points du programme des séances du cahier de texte (sans eux, « Vu en classe » reste vide en prod).
+- **Reporté, futur chantier** : progression de l'élève colorée sur la roue (Décisions § 3) ; listes de modèles choisis à la main (§ 5).
 - **Worktree / branche** : aucun.
 
 ## Demande de David (2026-11-30)
