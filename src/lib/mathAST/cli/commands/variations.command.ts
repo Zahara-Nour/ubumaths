@@ -159,7 +159,9 @@ export class VariationsCommand extends BaseCommand {
 		const { expression, variable: explicitVariable, interval: within } = reading.args;
 
 		// Parse the expression with state-aware parser options
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const parseResult = parse(expression, parserOptions);
 
 		if (parseResult.errors.length > 0 || !parseResult.ast) {

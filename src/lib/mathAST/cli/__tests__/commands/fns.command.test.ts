@@ -127,7 +127,7 @@ describe('FnsCommand', () => {
 			};
 
 			const result = command.execute(ctx);
-			expect(result.output).toContain('Functions');
+			expect(result.output).toContain('Fonctions :');
 		});
 
 		it('sorts functions alphabetically', () => {
@@ -325,7 +325,7 @@ describe('FnsCommand', () => {
 
 			const result = command.execute(ctx);
 			expect(result.success).toBe(true);
-			expect(result.output).toContain('No functions');
+			expect(result.output).toContain('Aucune fonction définie.');
 		});
 
 		it('handles function with constant expression', () => {
@@ -557,7 +557,7 @@ describe('FnsCommand', () => {
 			const result = command.execute(ctx);
 			const lines = result.output.split('\n');
 			expect(lines.length).toBeGreaterThan(1);
-			expect(lines[0]).toContain('Functions');
+			expect(lines[0]).toContain('Fonctions :');
 		});
 
 		it('indents derivative line under main function', () => {

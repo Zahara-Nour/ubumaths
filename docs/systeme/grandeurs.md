@@ -210,6 +210,12 @@ réécrit avec 1 an = 12 mois (`calendarExpectedIn`), dans l'unité imposée s'i
 « 1 an = 365 j » reste juste. Touches `j` et `semaine`, ou `mois` et `an`, seulement quand l'attendu
 les écrit (`longDurationKeys`).
 
+**Majuscules et « et »** (outil 109, décision de David du 2026-11-30) : « 3 Ans », « 2 Jours 5 Heures »,
+« 2 h 15 Min » et « 3 ans et 5 mois », « 2 h et 15 min » se lisent sans remarque. Majuscules : mots de
+deux lettres ou plus seulement (`durationWriting`) ; une lettre seule en majuscule reste une autre
+unité (« 2 J 5 h » : J = joule, refusé). « et » (casse indifférente, « ET » compris) seulement entre deux termes : « 3 ans et »,
+« et 3 ans », « 3 ans et et 5 mois » restent illisibles ; « 2 h et 15 » est perfectible comme « 2 h 15 ».
+
 Nombre mal écrit devant l'unité (`36, mm`, `,036 m` : virgule sans décimale ou sans chiffre avant) : `malformedNumberQuantity` le relit sans rien deviner côté élève. Valeur relue juste → refus avec le message de forme (`numberWritingAtFault`, `bad_form`) ; valeur fausse → faux, comme la saisie bien écrite ; unité illisible → « Unité inconnue ».
 
 Garde-fou : l'oracle `oracle-cases-unite.test.ts` fige le verdict de ~1 700 réponses typiques
