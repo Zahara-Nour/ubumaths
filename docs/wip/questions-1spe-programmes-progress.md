@@ -20,8 +20,7 @@ _Mis à jour le 2026-11-30, après #3462 (lot 3 mergé)._
   `tolérance: 1e-9` ; `exiger: boucle` ne voit pas une liste en compréhension ; variable `i` ou `e` = nombre
   du moteur ; `\dots` refusé (`\ldots`) ; `eval:` rend un décimal en fraction (`9/10`) : tirer le chiffre.
   `create-questions` en simulation sur `.env` (prod) refusé par le mode auto : sourcer `.env.local` d'abord.
-- **Worktree / branche** : `ubumaths-wt-questions-1spe-programmes-analyse` (branche mergée), à retirer une fois
-  rangé l'essai temporaire non commité `e2e/verifs/lot-1spe-*` (accord de David pour l'effacer).
+- **Worktree / branche** : aucun (worktree du lot 3 retiré, essai temporaire effacé avec l'accord de David).
 
 ## 1. Relevé (prod, 2026-11-29)
 
