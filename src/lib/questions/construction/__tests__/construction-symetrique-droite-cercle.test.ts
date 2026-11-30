@@ -297,3 +297,90 @@ describe('erreurs d’auteur', () => {
 		expect(() => assertChecks(away)).toThrow('nœud du quadrillage');
 	});
 });
+
+describe('revue : image invariante, déjà tracée par la figure', () => {
+	// Le segment [CE], C(2 ; 6), E(4 ; 7) : image (10 ; 6)–(8 ; 7)
+	const withSegment = (body: string[], header: string[], by = 'd') =>
+		figure([...body, 'C = point(2, 6)', 'E = point(4, 7)', 'segment(C, E)'], header).replace(
+			'symetrique par d',
+			`symetrique par ${by}`
+		);
+	const SEGMENT_IMAGE = seg(10, 6, 8, 7);
+
+	it('droite perpendiculaire à l’axe : seule l’image du segment, juste', () => {
+		const source = withSegment(
+			['A = point(2, 3)', 'B = point(4, 3)', 'droite(A, B)'],
+			['outils: segment, droite']
+		);
+		expect(judge(source, SEGMENT_IMAGE)).toEqual({ status: 'correct' });
+	});
+
+	it('cercle centré sur l’axe : juste', () => {
+		const source = withSegment(
+			['O = point(6, 4)', 'M = point(6, 5)', 'cercle(O, passant=M)'],
+			['outils: segment, compas']
+		);
+		expect(judge(source, SEGMENT_IMAGE)).toEqual({ status: 'correct' });
+	});
+
+	it('demi-droite portée par l’axe, vers le haut… son image va vers le haut aussi : juste', () => {
+		const source = withSegment(
+			['R = point(6, 2)', 'S = point(6, 3)', 'demidroite(R, S)'],
+			['outils: segment, demidroite']
+		);
+		expect(judge(source, SEGMENT_IMAGE)).toEqual({ status: 'correct' });
+	});
+
+	it('symétrie centrale, droite par le centre : juste', () => {
+		const source = [
+			'fenetre: 0 ; 12 ; 0 ; 8',
+			'grille: 1',
+			'outils: segment, droite',
+			'verifier: symetrique par O',
+			'---',
+			'O = point(6, 4)',
+			'A = point(4, 3)',
+			'droite(A, O)',
+			'C = point(2, 6)',
+			'E = point(4, 7)',
+			'segment(C, E)'
+		].join('\n');
+		// Image de [CE] par le demi-tour autour de O : (10 ; 2)–(8 ; 1)
+		expect(judge(source, seg(10, 2, 8, 1))).toEqual({ status: 'correct' });
+	});
+});
+
+describe('revue : image intraçable sur quadrillage (erreur d’auteur)', () => {
+	it('cercle dont le rayon ne mène à aucun nœud', () => {
+		const source = figure(['O = point(3, 4)', 'cercle(O, rayon=1.5)'], ['outils: segment, compas']);
+		expect(() => assertChecks(source)).toThrow('nœud');
+	});
+
+	it('droite image qui ne passe pas par deux nœuds', () => {
+		const source = figure(
+			['A = point(2, 1)', 'B = point(2.5, 3.7)', 'droite(A, B)'],
+			['outils: segment, droite']
+		);
+		expect(() => assertChecks(source)).toThrow('nœud');
+	});
+});
+
+describe('revue : traits de trop et noms', () => {
+	it('un segment posé sur la droite image, en plus de la droite : pas à sa place', () => {
+		expect(judge(LINE, [line(10, 1, 8, 5), seg(10, 1, 9, 3)].join('|'))).toEqual({
+			status: 'incorrect',
+			feedback: SYMMETRY_NOT_IN_PLACE_FEEDBACK
+		});
+	});
+
+	it('centre du cercle sur un point caché : le message ne le nomme pas', () => {
+		const source = figure(
+			['O = point(3, 4, visible=faux)', 'M = point(3, 6)', 'cercle(O, passant=M)'],
+			['outils: segment, compas']
+		);
+		expect(judge(source, circle(8, 4, 8, 6))).toEqual({
+			status: 'incorrect',
+			feedback: SYMMETRY_CIRCLE_CENTER_FEEDBACK(null)
+		});
+	});
+});

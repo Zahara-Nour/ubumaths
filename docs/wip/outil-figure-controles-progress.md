@@ -10,7 +10,7 @@ status: phase 0 de l'outil 1 validée (2026-11-30) ; 1a codé, en revue
 
 _Mis à jour le 2026-11-30, 1a codé (pas encore de PR)._
 
-- **État** : phase 0 de l'outil 1 validée (« je te suis » : Q1 à Q5 recommandées) ; 1a codé, tests verts, revue Opus en cours.
+- **État** : phase 0 de l'outil 1 validée (« je te suis » : Q1 à Q5 recommandées) ; 1a codé, revue Opus traitée, PR ouverte.
 - **Prochaine action** : PR de 1a, merge ; puis 1b (translation, quadrillage), puis 1c (angle non adjacent).
 - **En attente de David** : rien.
 - **Pièges en cours** : même module que `figure-rendu` (en cours) : `merge origin/main` avant chaque PR. Machine chargée (charge ~47) : un test qui dépasse 5 s sur un `import` dynamique se relance seul avant de crier au bug.
@@ -122,3 +122,7 @@ uni avec le n° 71) · Q4 1c fait (message « 75°, c'est l'angle en C ») · Q5
 - Tests : `construction-symetrique-droite-cercle.test.ts` (21, rouges avant le code), écran
   `figure-a-completer-symetrique-droite-cercle.svelte.test.ts` (2 : geste complet, message et correction).
   Aide à l'écriture : un exemple (vu à l'écran, `/aide-ecriture/blocs/figure-a-completer`, 0 erreur de console).
+- Revue Opus : 1 bloquant (image invariante — droite perpendiculaire à l'axe, cercle centré sur l'axe,
+  droite par le centre — exigée une seconde fois : réponse juste jugée fausse), 1 important (image intraçable
+  aux nœuds acceptée : cercle de rayon 1,5, droite par un seul nœud), 2 mineurs (segment de trop sur la
+  droite image toléré ; message qui nommait un centre caché). Tous corrigés, 8 tests rouges avant.

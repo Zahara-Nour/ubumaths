@@ -1052,7 +1052,11 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    rayon (« …a le même rayon. »), cercle de même rayon ailleurs (« …son centre doit être le symétrique de
    O. ») ; une demi-droite qui n'est pas une image est fausse (« …pas du bon côté. » si elle part du bon
    point). Erreurs de l'auteur en plus : outil de l'image absent de `outils:`, droite image hors de la
-   fenêtre, origine ou centre image hors de la fenêtre ou des nœuds. Correction : droites et demi-droites
+   fenêtre, origine ou centre image hors de la fenêtre ou des nœuds, et, sur quadrillage, droite image qui ne
+   passe pas par deux nœuds, demi-droite image par aucun nœud après son origine, cercle image par aucun nœud
+   (la Règle et le Compas de l'écran y vont). Une image invariante (droite perpendiculaire à l'axe, cercle
+   centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
+   des segments, droite tracée : trait de trop. Correction : droites et demi-droites
    dans `solutionLines`, cercles dans `solutionCircles`. Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de

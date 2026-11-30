@@ -219,7 +219,7 @@ function settingOf(
 		expectedCircles: sourceCircles.map((c) => ({
 			center: transform(c.center),
 			radius: c.radius,
-			sourceCenter: nameAt(c.center, points)
+			sourceCenter: nameAt(c.center, points, shapes.visiblePoints)
 		})),
 		transform,
 		axis: line ?? null
@@ -238,10 +238,30 @@ function straightsOf(shapes: FigureShapes, axisOwner: string | null): Straight[]
 	return straights;
 }
 
+/** Les nœuds du quadrillage dans la fenêtre (au plus quelques milliers) */
+function gridNodes(grid: FigureStep, window: FigureWindow): Position[] {
+	const nodes: Position[] = [];
+	const i0 = Math.ceil(window.xMin / grid.x - 1e-9);
+	const i1 = Math.floor(window.xMax / grid.x + 1e-9);
+	const j0 = Math.ceil(window.yMin / grid.y - 1e-9);
+	const j1 = Math.floor(window.yMax / grid.y + 1e-9);
+	if ((i1 - i0 + 1) * (j1 - j0 + 1) > 20_000) return nodes;
+	for (let i = i0; i <= i1; i++) {
+		for (let j = j0; j <= j1; j++) nodes.push({ x: i * grid.x, y: j * grid.y });
+	}
+	return nodes;
+}
+
 /** Le nom d'un point de la figure à cette position (centre d'un cercle), null sinon */
-function nameAt(p: Position, points: ReadonlyMap<string, Position>): string | null {
+function nameAt(
+	p: Position,
+	points: ReadonlyMap<string, Position>,
+	visible: ReadonlySet<string>
+): string | null {
 	const eps = tolerance(p);
 	for (const [name, q] of points) {
+		// Revue : jamais un point caché (l'élève ne le voit pas)
+		if (!visible.has(name)) continue;
 		if (Math.hypot(p.x - q.x, p.y - q.y) <= eps) return name;
 	}
 	return null;
@@ -342,6 +362,40 @@ export function assertSymmetry(
 		if (grid && (!isOnGrid(p.x, grid.x, eps) || !isOnGrid(p.y, grid.y, eps))) {
 			throw new SymmetryAuthorError(
 				`verifier: symetrique par ${check.by} : un sommet du symétrique n’est pas sur un nœud du quadrillage`
+			);
+		}
+	}
+	// Revue : sur quadrillage, la Règle et le Compas vont aux nœuds ; la droite image passe
+	// par deux nœuds de la fenêtre, la demi-droite par un nœud après son origine, le cercle
+	// image par un nœud (son rayon se prend de nœud à nœud)
+	if (grid && window) {
+		const nodes = gridNodes(grid, window);
+		const traceable = (ok: boolean) => {
+			if (!ok) {
+				throw new SymmetryAuthorError(
+					`verifier: symetrique par ${check.by} : l’image d’une droite, d’une demi-droite ou d’un cercle ne passe pas assez par les nœuds du quadrillage (la règle et le compas y vont)`
+				);
+			}
+		};
+		for (const s of expectedStraights) {
+			const u = sub(s.b, s.a);
+			const on = nodes.filter((n) => {
+				const v = sub(n, s.a);
+				const e = tolerance(n, s.a);
+				return (
+					Math.abs(u.x * v.y - u.y * v.x) <= e * Math.hypot(u.x, u.y) &&
+					(s.kind === 'line' || dot(u, v) > e)
+				);
+			});
+			traceable(on.length >= (s.kind === 'line' ? 2 : 1));
+		}
+		for (const c of expectedCircles) {
+			traceable(
+				nodes.some(
+					(n) =>
+						Math.abs(Math.hypot(n.x - c.center.x, n.y - c.center.y) - c.radius) <=
+						tolerance(n, c.center)
+				)
 			);
 		}
 	}
@@ -543,10 +597,16 @@ export function judgeSymmetry(
 
 	let misplaced = false;
 	let overshoot = false;
+	// Segments posés sur une droite image, hors de l'image des segments : « une droite ne
+	// s'arrête pas » si la droite manque, sinon trait de trop (revue : comme sur une demi-droite)
+	const onLineOnly: Segment[] = [];
 	for (const s of useful) {
-		if (segmentsOnLines.includes(s)) continue;
 		const c = carrierOf(s);
 		const covered = overlap(c, allowed, eps);
+		if (segmentsOnLines.includes(s) && covered <= eps) {
+			onLineOnly.push(s);
+			continue;
+		}
 		if (covered <= eps) misplaced = true;
 		else if (c.t1 - c.t0 - covered > eps) overshoot = true;
 	}
@@ -586,14 +646,18 @@ export function judgeSymmetry(
 		};
 	}
 	// … droites : celle qui manque, le segment posé dessus, ou une parallèle (glissée)
-	const lineFeedback = missingLineFeedback(setting, droites, segmentsOnLines, eps);
+	const lineFeedback = missingLineFeedback(setting, droites, onLineOnly, eps);
 	if (lineFeedback) return { status: 'incorrect', feedback: lineFeedback };
-	if (expectedRays.some((e) => !rays.some((r) => sameRay(r, e, eps)))) {
+	if (onLineOnly.length > 0) {
+		return { status: 'incorrect', feedback: SYMMETRY_NOT_IN_PLACE_FEEDBACK };
+	}
+	// Revue : une image déjà tracée par la figure (invariante) compte comme tracée
+	if (expectedRays.some((e) => ![...rays, ...sourceRays].some((r) => sameRay(r, e, eps)))) {
 		return { status: 'incorrect', feedback: SYMMETRY_MISSING_FEEDBACK };
 	}
 	// … cercles : même centre et autre rayon, ou même rayon et autre centre
 	for (const e of expectedCircles) {
-		if (circles.some((c) => sameCircle(c, e, eps))) continue;
+		if ([...circles, ...sourceCircles].some((c) => sameCircle(c, e, eps))) continue;
 		const others = circles.filter((c) => !sourceCircles.some((s) => sameCircle(c, s, eps)));
 		if (others.some((c) => near(c.center, e.center, eps))) {
 			return { status: 'incorrect', feedback: SYMMETRY_CIRCLE_RADIUS_FEEDBACK };
@@ -623,7 +687,9 @@ function missingLineFeedback(
 	for (const [i, e] of expectedStraights.entries()) {
 		if (e.kind !== 'line') continue;
 		const carrier = carrierOf(e);
-		if (droites.some((d) => sameLine(carrierOf(d), carrier, eps))) continue;
+		// Revue : une droite invariante (déjà tracée par la figure) compte comme tracée
+		const there = [...droites, ...sourceStraights.filter((t) => t.kind === 'line')];
+		if (there.some((d) => sameLine(carrierOf(d), carrier, eps))) continue;
 		if (segmentsOnLines.some((s) => sameLine(carrierOf(s), carrier, eps))) {
 			return SYMMETRY_LINE_NOT_SEGMENT_FEEDBACK;
 		}
