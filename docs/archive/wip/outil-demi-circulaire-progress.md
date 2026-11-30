@@ -1,12 +1,18 @@
+---
+title: Chantier outil-demi-circulaire — diagramme semi-circulaire (n° 88), fractions dans la légende (n° 44)
+date: 2026-11-30
+status: chantier clos, outils 88 (#3461) et 44 (#3466), modèles CM2-124 et CM2-158 retouchés (#3476), en prod (2026-11-30)
+---
+
 # Chantier `outil-demi-circulaire`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3476 et sa migration en prod._
+_Mis à jour le 2026-11-30, après #3476 : chantier clos._
 
 - **État** : chantier fini — outils 88 (#3461) et 44 (#3466), modèles CM2-124 et CM2-158 retouchés
-  (#3476, 4 variations à légende en fractions) · **Prochaine action** : aucune, chantier à verser
-  et journal à archiver · **En attente de David** : rien (migration poussée en prod par David le 2026-11-30, vérifiée : 5 et 7
+  (#3476, 4 variations à légende en fractions) · **Prochaine action** : aucune ; durable versé dans
+  `docs/systeme/ubumark.md`, journal archivé · **En attente de David** : rien (migration poussée en prod par David le 2026-11-30, vérifiée : 5 et 7
   variations, publiés) · **Pièges en cours** : aucun ·
   **Worktree / branche** : aucun (retirés par `pr:merger`).
 
