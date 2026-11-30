@@ -11,17 +11,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, gros lot écrit, PR des fichiers ouverte (après #3458)._
+_Mis à jour le 2026-11-30, après #3465 (fichiers du gros lot)._
 
-- **État** : lot écrit, relu, essayé en local (§ 7) ; PR des fichiers seuls ouverte, branche
-  `feat/automatismes-lycee-calcul-lot` · **Prochaine action** : CI verte → merge ; puis worktree de rangement
-  sur `origin/main` : David crée les 8 brouillons et met à jour 23751c95 (`create-questions --dir <ABSOLU>/scripts/questions/automatismes-lycee-calcul-neufs --publier --mettre-a-jour`) ;
-  niveaux relevés en prod ; migration de rangement (8 neufs) + migration de retag écrite à la main (R1 et
-  23751c95 6-106 → 2-501) + `migration-contenu.ts` (14 publiés) ; `security-auditor` · **En attente de David** :
-  rien · **Pièges en cours** : nom de l'autre plateforme jamais écrit ; écritures en prod → David (`!`, `--dir`
-  ABSOLU) ; retags refusés par `migration-rangement.ts` ; N6 : 4-052 est sur la notion « Vitesse » (débit et
-  masse volumique) ; écart du juge (3−x)(−5x−3) à inscrire au registre (§ 7) · **Worktree / branche** :
-  `ubumaths-wt-automatismes-lycee-calcul-lot`.
+- **État** : #3465 mergée (fichiers du lot, § 7) ; écart du juge inscrit au registre (V156) ; worktree de rangement
+  ouvert · **Prochaine action** : après la commande de David, commiter les 8 ids écrits ; relever les niveaux en
+  prod ; migration de rangement (8 neufs, `migration-rangement.ts`) + migration de retag à la main (R1 :
+  ca1a1201 → 2-503, 9f01ca57 → 2-502 ; 23751c95 6-106 → 2-501) + `migration-contenu.ts` (14 publiés) ;
+  `security-auditor` · **En attente de David** : lancer
+  `! pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-calcul-rangement/scripts/questions/automatismes-lycee-calcul-neufs --publier --mettre-a-jour`
+  (8 brouillons créés, 23751c95 mis à jour ; simulation verte en prod) · **Pièges en cours** : nom de l'autre
+  plateforme jamais écrit ; `--dir` ABSOLU ; retags refusés par `migration-rangement.ts` ; N6 : 4-052 est sur la
+  notion « Vitesse » (débit et masse volumique) · **Worktree / branche** :
+  `ubumaths-wt-automatismes-lycee-calcul-rangement` / `feat/automatismes-lycee-calcul-rangement`.
 
 ## 1. Cadrage (David, 2026-11-30)
 
@@ -170,3 +171,4 @@ a1f649aa, f3665dda, 3c235b93) : ces idées ne reviennent pas.
 - Essai en base locale : 8 brouillons créés, 23751c95 mis à jour ; aperçus N2, N3, N4, N5, N6, H1, H2, H3,
   23751c95 sans erreur de console (seule requête en échec : analytics de Vercel) ; P14 (0f673c27) et P3
   (51f08367) vus par une copie brouillon locale, retirée ensuite.
+- #3465 mergée le 2026-11-30 (CI verte). V156 inscrit au registre (forme factorisée et facteurs opposés).
