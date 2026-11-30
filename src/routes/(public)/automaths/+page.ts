@@ -9,5 +9,5 @@ import type { PageLoad } from './$types';
  * (`?niveau=6&notion=…`) ouvrent le même catalogue.
  */
 export const load: PageLoad = ({ url }) => {
-	redirect(307, `/automaths/catalogue${url.search}`);
+	redirect(307, '/automaths/catalogue' + url.search);
 };
