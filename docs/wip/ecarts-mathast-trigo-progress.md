@@ -40,3 +40,4 @@ Réponses de David (2026-12-01), une question à la fois :
 
 - **V88** (cas de revue, sans élève) : **(a)** corriger. « sin est impaire » → `−sin(π/6)` (une seule parenthèse), puis valeur remarquable → `−1/2`.
 - **V89** : chaque étape ne fait que ce que dit son titre, ordre d'aujourd'hui : valeurs de sin et cos (tan intact) → « tan est π-périodique » → valeur de tan → on regroupe.
+- **V90** : « on met au propre » → `cos(60°)`, puis « valeur remarquable : cos(60°) = 1/2 » → `1/2` ; degrés gardés, pas de passage par π/3.
