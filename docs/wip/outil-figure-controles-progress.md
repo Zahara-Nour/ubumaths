@@ -1,24 +1,24 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b livré (#3494) ; reste 71c
+status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b livré (#3494) ; 71c livré (#3507) ; lot fini
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3494._
+_Mis à jour le 2026-12-01, après #3507._
 
-- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : 71a livré (#3491), 71b livré (#3494). Reste 71c.
-- **Prochaine action** : 71c (translation d'un point sur papier uni, au compas : 4e sommet du
-  parallélogramme ABM'M), phase 0 déjà tranchée (§ 5) ; nouveau worktree `ubumaths-wt-outil-figure-controles-71c`.
+- **État** : lot `figure-controles` fini. Outil n° 1 (#3472, #3479, #3488), outil 71 : 71a (#3491), 71b
+  (#3494), 71c (#3507). Listes d'outils à jour (n° 1 et 71 en « Livré », lot marqué fait). Le durable est
+  dans `docs/systeme/` (`questions.md`, `ubumark.md`).
+- **Prochaine action** : versement — archiver ce journal (`docs/archive/wip/`) ; 5 fichiers de tests citent
+  son chemin en commentaire (`grep -rln outil-figure-controles-progress src`) → petite PR.
 - **En attente de David** : rien.
-- **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
-  `docs/systeme/ubumark.md` et `questions.md` est en conflit à chaque fusion (prendre celle de `main`,
-  remettre ses mentions). Commit : corps ≤ 100 caractères par ligne. `outils:` écrit sans l'instrument de la
-  transformation est désormais refusé (revue 71b) : à reprendre pour 71c (compas).
-- **Worktree / branche** : aucun (71b retiré au merge).
+- **Pièges en cours** : `outils-manquants.md` et `outils-lots.md` changent sans cesse sur `main` : les ranger
+  après le merge, par un commit de doc direct, pas dans la PR (3 conflits de suite sur #3507).
+- **Worktree / branche** : aucun (71c retiré au merge).
 
 ---
 
@@ -297,3 +297,26 @@ Q1 71a → 71b → 71c, une PR chacun · Q2 points seulement · Q3 homothétie �
   (homothétie) ou sans `rapporteur` (rotation, déjà en 71a) = question impossible sans erreur d'auteur →
   refusé par le parseur (`coherenceError`) ; le test « juge seul » garde la défense du juge ; (2) milieu
   juste + A' à l'œil recevait le message du milieu → seulement si le point à l'œil est plus près d'un milieu.
+
+## 8. 71c — translation d'un point sur papier uni (2026-12-01)
+
+- `translationOf` (`types/construction.ts`) : `translation(M, vecteur=(A, B))` seulement (un vecteur nommé,
+  `vecteur=v`, n'est pas pris : message des expressions permises). Rien de neuf pour « construit » ni pour la
+  palette : le report y est depuis le lot 4 (4e sommet).
+- `point.ts` : `translationSupportError` (A, B, M visibles ; M hors de (AB), sinon parallélogramme aplati,
+  les arcs se touchent à peine) ; `translationFeedback` : point en M + BA → « mauvais sens » (message de 1b),
+  sinon `parallelogramFeedback` sur MABM' nommé ABM'M (autre intersection des reports → « croisé »), sinon
+  « pas à sa place ». Parseur : `outils:` sans `report` refusé ; refusée en figure composée (comme 71a, 71b).
+- Correction (papier uni) : [AM], [BM'], [MM'] en pointillés, côtés opposés codés (même rendu que le 4e sommet).
+- **Écarts avec la phase 0** (ajouts d'auteur, pas de choix d'élève) : M sur (AB) refusé ; `outils:` sans
+  report refusé ; refus en figure composée.
+- Tests : `construction-point-translation.test.ts` (19 ; 10 rouges avant le code, les verts : palette, geste
+  juste, à l'œil, sur B, quadrillage inchangé, parallèles à l'équerre), écran
+  `figure-a-completer-point-translation-uni.svelte.test.ts` (3 : palette, deux reports juste, croisé avec la
+  correction). Capture vue : point croisé, message, ABM'M en pointillés codés.
+  Aide à l'écriture : un exemple, valeurs et description de `verifier:` et `outils:`, message de la
+  translation tracée sans quadrillage.
+- Revue Opus : aucun faux jugement ; 1 important, 2 mineurs (3 tests rouges avant) : (1) angle ABM droit,
+  M + BA est aussi l'autre intersection des reports → le message « croisé » passe d'abord ; (2) M presque
+  sur (AB) passait la garde « aplati » (tolérance numérique) → seuil de 0,5 unité ; (3) `translation(B,
+vecteur=(A, B))` : déjà refusée par le langage des figures (« ne se calcule pas »), test seulement.
