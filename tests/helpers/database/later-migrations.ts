@@ -64,8 +64,12 @@ export const AUTOMATISMES_LYCEE_FONCTIONS =
 /** Renvois 2-249, 2-250 du bloc « géométrie », chantier automatismes-lycee-geometrie. */
 export const AUTOMATISMES_LYCEE_GEOMETRIE =
 	'supabase/migrations/20261201143242_automatismes_lycee_geometrie_renvois.sql';
+/** Renvois 2-371, 2-479 du bloc « statistiques », chantier automatismes-lycee-statistiques. */
+export const AUTOMATISMES_LYCEE_STATISTIQUES =
+	'supabase/migrations/20261201191229_automatismes_lycee_statistiques_renvois.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	AUTOMATISMES_LYCEE_STATISTIQUES,
 	AUTOMATISMES_LYCEE_GEOMETRIE,
 	AUTOMATISMES_LYCEE_FONCTIONS,
 	AUTOMATISMES_LYCEE_EVOLUTIONS,
