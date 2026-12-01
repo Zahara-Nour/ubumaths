@@ -1095,7 +1095,12 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    point). Erreurs de l'auteur en plus : outil de l'image absent de `outils:`, droite image hors de la
    fenêtre, origine ou centre image hors de la fenêtre ou des nœuds, et, sur quadrillage, droite image qui ne
    passe pas par deux nœuds, demi-droite image par aucun nœud après son origine, cercle image par aucun nœud
-   (la Règle et le Compas de l'écran y vont). Une image invariante (droite perpendiculaire à l'axe, cercle
+   (la Règle et le Compas de l'écran y vont). **Outil 111** (2026-12-01) : sur `papier: triangulaire` ou
+   `hexagonal`, les « nœuds » sont les points du réseau en triangles (`ubumark/utils/figure-lattice.ts` :
+   `isLatticeNode`, `latticeNodes`, et `snapToGrid` / `gridNodesNear` de `drawing.ts` qui y délèguent ;
+   `FigureShapes.paper`) ; « L'axe est oblique… » y devient `SYMMETRY_FLIPPED_LATTICE_FEEDBACK` ; seules
+   `point A' = …` et `symetrique` y sont permises (`assertLatticePaper` de `judge.ts`, « pas encore sur
+   papier triangulaire »), outils segment, point, droite, demi-droite, compas. Une image invariante (droite perpendiculaire à l'axe, cercle
    centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
    des segments, droite tracée : trait de trop. Correction : droites et demi-droites
    dans `solutionLines`, cercles dans `solutionCircles`. **Translation** (outil n° 1, § 1b, 2026-11-30,
