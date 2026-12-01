@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 22 (complétée)._
+_Mis à jour le 2026-12-02, après la décision 23._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-deux choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-trois choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; les n° 8 (réglages), 9 (traces vues par le prof), 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; la fin du n° 8 (reste des réglages, décision 23 : à faire confirmer), puis les n° 9 (traces vues par le prof), 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -203,6 +203,13 @@ l'Atelier, pour des maths bien écrites.
     `factoriser`, `développer`, `simplifier` sont ce qu'on y apprend (comme résoudre, décision 11) ;
     à ajouter au préréglage Collège si un modèle réel le demande (le prof ne règle pas commande
     par commande, décision 10).
+23. **Unité des angles** (« a », 2026-12-02) : collège = degrés toujours, sans réglage. Lycée =
+    **démarre toujours en radians**, l'élève bascule lui-même (étiquette DEG / RAD visible au-dessus
+    de la saisie) ; **le prof ne règle rien** (décision 10 tenue). Écartée : l'unité imposée par le
+    prof dans son modèle (recommandée, refusée par David). Proposé, **pas encore confirmé** : touche °
+    (`cos(60°)` en degrés quel que soit le réglage) ; pas de réglage du nombre de chiffres (7
+    significatifs) ; notation scientifique automatique (≥ 10¹⁰, < 10⁻⁴), écrite `2,5 × 10⁻⁵` ; pas
+    de mode examen ; virgule décimale, point-virgule séparateur.
 
 ## Choix à faire (un par un, avec David)
 
