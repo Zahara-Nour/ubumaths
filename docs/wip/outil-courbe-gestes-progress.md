@@ -8,9 +8,9 @@ status: outil 60 livré (#3513), outil 93 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3513._
+_Mis à jour le 2026-12-01, après #3513 (phase 0 de l'outil 93 proposée)._
 
-- **État** : outil 60 livré (#3513, courbe à tracer point par point) · **Prochaine action** : phase 0 de l'outil 93 (vecteur à représenter d'extrémité imposée, 2-298), nouveau worktree · **En attente de David** : rien · **Pièges en cours** : Chrome de David injoignable à distance → Playwright ; les lignes « Vérifié contre le code » des docs système causaient des conflits à chaque PR (convention changée le 2026-12-01) · **Worktree / branche** : aucun (à créer pour l'outil 93)
+- **État** : outil 60 livré (#3513) ; outil 93 en phase 0, proposée le 2026-12-01 · **Prochaine action** : coder l'outil 93 une fois la phase 0 validée · **En attente de David** : réponses Q1 à Q4 de la phase 0 de l'outil 93 (section plus bas) · **Pièges en cours** : Chrome de David injoignable à distance → Playwright ; les lignes « Vérifié contre le code » des docs système causaient des conflits à chaque PR (convention changée le 2026-12-01) · **Worktree / branche** : `ubumaths-wt-outil-courbe-gestes`, `feat/courbe-vecteur-extremite`
 
 ## Outils du lot
 
@@ -47,3 +47,16 @@ Réponse de David (2026-11-30) : « je te suis » — Q1 une case, Q2 points exa
 - Mineurs : `tracer: Courbe …` (majuscule) → « illisible » (regex sans `i`) ; `avec N points` avant `sur` → message peu clair ; bornes non entières : la correction ne marque que les nœuds entiers, pas les bornes exigées.
 
 Corrections (tests rouges d'abord) : 1. deux points de même abscisse → phrase « Un seul point par verticale », comptés une fois ; 2. nom déjà pris → « nom f déjà utilisé », fonction dessinée qui passe par tous les nœuds de la courbe → refus (`drawnCurveAnswer`) ; 3. le glisser saute la verticale d'un autre point ; `Courbe` (majuscule) lue. Mineurs laissés : `avec N points` avant `sur`, bornes non entières non marquées dans la correction.
+
+## Outil 93 — phase 0 (2026-12-01)
+
+Aujourd'hui `tracer: vecteur u = (3 ; -2) depuis A` impose l'origine. Il manque « trace le représentant de u⃗ qui arrive en B » (2G25-1 cas 2).
+
+Syntaxe proposée : `tracer: vecteur u = (3 ; -2) vers B` (B dans `points:`).
+
+- Nominal : B dessiné, l'extrémité est posée d'office en B, l'élève ne pose que l'origine (étiquette « Origine ») ; la flèche se dessine de son point vers B. Juste si B − origine = u⃗.
+- Erreurs : origine non posée → « Il faut placer l'origine. » ; origine en B → « au même endroit » ; origine en B + u⃗ (il a tracé u⃗ en partant de B) → « mauvais sens » ; coordonnées échangées → phrase existante ; correction : la flèche juste en vert, qui arrive en B.
+- Auteur : B sur un nœud, B − u⃗ dans la fenêtre sur un nœud, sinon refus ; `depuis` et `vers` ensemble → refus.
+- Évaluation masquée, PDF : comme `depuis`.
+
+Questions : Q1 le mot `vers` ; Q2 la phrase du cas « origine en B + u⃗ » ; Q3 combinaisons (`u + v vers B`) ; Q4 la variation « extrémité imposée » de dd286c93 (2-298).
