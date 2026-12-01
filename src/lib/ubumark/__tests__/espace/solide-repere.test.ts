@@ -109,7 +109,7 @@ describe('```solide — repere: (lecture)', () => {
 		);
 	});
 
-	it('erreurs : solide rond, sommets sans nom, section: ou tracer: dans le bloc (comportement 83)', () => {
+	it('erreurs : solide rond, sommets sans nom, section: dans le bloc (comportement 83)', () => {
 		expect(
 			errors('forme: cylindre 2 4', "sommets: O O'", "repere: O ; OO', OO', OO'")[0]
 		).toContain('polyèdres seulement');
@@ -117,9 +117,8 @@ describe('```solide — repere: (lecture)', () => {
 		expect(errors(...CUBE, REPERE, 'section: parallele ABCD 1')[0]).toContain(
 			'ne va pas encore avec section:'
 		);
-		expect(errors(...CUBE, REPERE, 'tracer: vecteur AB + AD')[0]).toContain(
-			'ne va pas encore avec tracer:'
-		);
+		// Avec tracer: : accepté (outil n° 74)
+		expect(errors(...CUBE, REPERE, 'tracer: vecteur AB + AD')).toEqual([]);
 	});
 
 	it('le repère va avec vecteurs:, droites: et plans:', () => {

@@ -26,7 +26,7 @@ export const solideEntry: BlockCatalogEntry = {
 						'cube a | pave l p h | prisme triangle b h L | prisme triangle-rectangle a b L | prisme pentagone a L (ou hexagone, heptagone, octogone) | pyramide carree a h | pyramide rectangle l p h | pyramide triangle a h | pyramide pentagone a h (ou hexagone, heptagone, octogone) | cylindre r h | cone r h | boule r | assemblage hexagone a (ou triangle, carre, pentagone, heptagone, octogone) | repere 4 4 4',
 					defaultValue: null,
 					description:
-						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Assemblage : des solides empilés sur une base régulière de côté a (celui du bas), décrits par etages:. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon. Repère de l’espace sans solide (Terminale) : repere suivi du nombre de graduations des abscisses, des ordonnées et des cotes (entiers de 1 à 10) ; trois axes gradués de 1 en 1 partent de O, les abscisses en fuyante vers le bas à gauche, les ordonnées vers la droite, les cotes vers le haut, et la première graduation de chacun s’appelle I, J ou K. Les points se donnent par leurs coordonnées dans points: (positives ou nulles, au plus le nombre de graduations de l’axe) ; O, I, J, K servent comme des points déclarés. Droites et plans s’arrêtent à la boîte du repère ; rien n’est en tirets. Ni sommets:, ni repere:, ni marquer:, ni cotes:, ni section:, ni cachees:, ni graduer: ; pas encore tracer:.'
+						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Assemblage : des solides empilés sur une base régulière de côté a (celui du bas), décrits par etages:. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon. Repère de l’espace sans solide (Terminale) : repere suivi du nombre de graduations des abscisses, des ordonnées et des cotes (entiers de 1 à 10) ; trois axes gradués de 1 en 1 partent de O, les abscisses en fuyante vers le bas à gauche, les ordonnées vers la droite, les cotes vers le haut, et la première graduation de chacun s’appelle I, J ou K. Les points se donnent par leurs coordonnées dans points: (positives ou nulles, au plus le nombre de graduations de l’axe) ; O, I, J, K servent comme des points déclarés. Droites et plans s’arrêtent à la boîte du repère ; rien n’est en tirets. Ni sommets:, ni repere:, ni marquer:, ni cotes:, ni section:, ni cachees:, ni graduer: ; tracer: se fait sur O, I, J, K et les points déclarés.'
 				},
 				{
 					key: 'pose',
@@ -85,7 +85,7 @@ export const solideEntry: BlockCatalogEntry = {
 						'I milieu AE | O centre ABCD | O centre ABCDEFGH | M tel que AM = 1/3 AB | M (1 ; 0,5 ; 1) | K intersection (IG) (BDE) (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'Cube, pavé, prisme, pyramide : des points de plus, marqués d’un point et nommés (une majuscule, puis éventuellement ’ ou un nombre). milieu : le milieu de deux points, sommets ou points déjà déclarés (J milieu IG). centre : le centre d’une face, ou pour un cube ou un pavé ses huit sommets, le centre du solide. M tel que AM = 1/3 AB : le point de [AB] au tiers en partant de A ; toute fraction entre 0 et 1, dénominateur au plus 10 (2/3, 3/4, 2/5), sur deux points distincts quelconques, sommets ou points déjà déclarés (J tel que IJ = 1/3 IG) ; le lecteur d’écran lit « M tel que AM = un tiers de AB ». M (1 ; 0,5 ; 1) : le point par ses coordonnées dans le repère de repere: (nombres séparés par des points-virgules, virgule ou point pour les décimales, au plus 3 chiffres après la virgule, négatifs permis) ; il doit rester dans le solide, ou tout près. K intersection (IG) (BDE) : le point où la droite (IG) perce le plan (BDE) ; K intersection (AG) (BH) : le point où deux droites se croisent. La droite et le plan n’ont pas besoin d’être dessinés ; refusé quand ils ne se coupent pas en un seul point (parallèles, droite dans le plan, droites qui ne se rencontrent pas), quand le point tombe loin du solide, et avec section: ou tracer:. Les sommets doivent être nommés ; au plus 8 points.'
+						'Cube, pavé, prisme, pyramide : des points de plus, marqués d’un point et nommés (une majuscule, puis éventuellement ’ ou un nombre). milieu : le milieu de deux points, sommets ou points déjà déclarés (J milieu IG). centre : le centre d’une face, ou pour un cube ou un pavé ses huit sommets, le centre du solide. M tel que AM = 1/3 AB : le point de [AB] au tiers en partant de A ; toute fraction entre 0 et 1, dénominateur au plus 10 (2/3, 3/4, 2/5), sur deux points distincts quelconques, sommets ou points déjà déclarés (J tel que IJ = 1/3 IG) ; le lecteur d’écran lit « M tel que AM = un tiers de AB ». M (1 ; 0,5 ; 1) : le point par ses coordonnées dans le repère de repere: (nombres séparés par des points-virgules, virgule ou point pour les décimales, au plus 3 chiffres après la virgule, négatifs permis) ; il doit rester dans le solide, ou tout près. K intersection (IG) (BDE) : le point où la droite (IG) perce le plan (BDE) ; K intersection (AG) (BH) : le point où deux droites se croisent. La droite et le plan n’ont pas besoin d’être dessinés ; refusé quand ils ne se coupent pas en un seul point (parallèles, droite dans le plan, droites qui ne se rencontrent pas), quand le point tombe loin du solide, et avec section:. Va avec tracer: : le point se touche. Les sommets doivent être nommés ; au plus 8 points.'
 				},
 				{
 					key: 'vecteurs',
@@ -99,21 +99,21 @@ export const solideEntry: BlockCatalogEntry = {
 					values: '(AG) | d = (IG) (séparées par des virgules)',
 					defaultValue: null,
 					description:
-						'Cube, pavé, prisme, pyramide : des droites qui passent par deux points nommés (sommets ou points de points:), dessinées en bleu. Chaque droite traverse le solide et le dépasse un peu des deux côtés. Elle est en tirets là où une face du solide passe devant elle, en trait plein ailleurs ; avec cachees: non, en trait plein partout. d = (IG) écrit (d) près d’un bout de la droite (une minuscule, puis éventuellement un chiffre ou ’). Les parenthèses sont facultatives. Les sommets doivent être nommés ; au plus 4 droites. Le lecteur d’écran lit « droite (IG) », jamais si deux droites se coupent ou sont parallèles : ce peut être la réponse. Pas encore avec section: ni tracer:.'
+						'Cube, pavé, prisme, pyramide : des droites qui passent par deux points nommés (sommets ou points de points:), dessinées en bleu. Chaque droite traverse le solide et le dépasse un peu des deux côtés. Elle est en tirets là où une face du solide passe devant elle, en trait plein ailleurs ; avec cachees: non, en trait plein partout. d = (IG) écrit (d) près d’un bout de la droite (une minuscule, puis éventuellement un chiffre ou ’). Les parenthèses sont facultatives. Les sommets doivent être nommés ; au plus 4 droites. Le lecteur d’écran lit « droite (IG) », jamais si deux droites se coupent ou sont parallèles : ce peut être la réponse. Pas encore avec section: ; va avec tracer:.'
 				},
 				{
 					key: 'segments',
 					values: '[AG] | [EG], [AG] (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'Cube, pavé, prisme, pyramide : des segments entre deux points nommés (sommets ou points de points:), dessinés en bleu d’un point à l’autre, comme la diagonale [AG] d’un cube. Un segment est en tirets là où une face du solide passe devant lui, en trait plein ailleurs ; avec cachees: non, en trait plein partout. Une arête ne se donne pas en segment : marquer: arete AE la trace épaisse. Les crochets sont facultatifs. Les sommets doivent être nommés ; au plus 6 segments. Le lecteur d’écran lit « segment [AG] », jamais sa longueur : ce peut être la réponse. Pas encore avec section: ni tracer:.'
+						'Cube, pavé, prisme, pyramide : des segments entre deux points nommés (sommets ou points de points:), dessinés en bleu d’un point à l’autre, comme la diagonale [AG] d’un cube. Un segment est en tirets là où une face du solide passe devant lui, en trait plein ailleurs ; avec cachees: non, en trait plein partout. Une arête ne se donne pas en segment : marquer: arete AE la trace épaisse. Les crochets sont facultatifs. Les sommets doivent être nommés ; au plus 6 segments. Le lecteur d’écran lit « segment [AG] », jamais sa longueur : ce peut être la réponse. Pas encore avec section: ; va avec tracer:.'
 				},
 				{
 					key: 'angles-droits',
 					values: 'AEG | AEG, SOA (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'Cube, pavé, prisme, pyramide : code un angle droit par un petit carré bleu, au sommet de l’angle, la lettre du milieu (AEG : l’angle droit en E, entre [EA] et [EG]). Le carré est dans le plan des trois points : en perspective, il devient un petit losange penché. Il est en tirets là où une face du solide passe devant lui. L’angle doit être droit dans le solide, sinon le bloc le refuse. Au plus 3 angles droits. Le lecteur d’écran lit « angle droit en E ». Pas encore avec section: ni tracer:.'
+						'Cube, pavé, prisme, pyramide : code un angle droit par un petit carré bleu, au sommet de l’angle, la lettre du milieu (AEG : l’angle droit en E, entre [EA] et [EG]). Le carré est dans le plan des trois points : en perspective, il devient un petit losange penché. Il est en tirets là où une face du solide passe devant lui. L’angle doit être droit dans le solide, sinon le bloc le refuse. Au plus 3 angles droits. Le lecteur d’écran lit « angle droit en E ». Pas encore avec section: ; va avec tracer:.'
 				},
 				{
 					key: 'graduer',
@@ -127,21 +127,21 @@ export const solideEntry: BlockCatalogEntry = {
 					values: '(BDE) | P = (ACG) (séparés par des virgules)',
 					defaultValue: null,
 					description:
-						'Cube, pavé, prisme, pyramide : des plans qui passent par trois points nommés non alignés (sommets ou points de points:). On voit la partie du plan qui est dans le solide, teintée : le triangle BDE pour (BDE) dans un cube ; un plan qui contient une face teinte cette face. Le bord est en tirets là où une face du solide passe devant lui, en trait plein ailleurs ; avec cachees: non, en trait plein partout. P = (BDE) écrit (P) dans le plan (une majuscule qui n’est pas le nom d’un point, puis éventuellement un chiffre ou ’). Les parenthèses sont facultatives. Le premier plan est vert, le second violet ; au plus 2 plans. Va avec droites: ; le point où une droite perce un plan n’est pas dessiné : ce peut être la réponse. Le lecteur d’écran lit « plan (BDE) », jamais une position relative. Pas encore avec section: ni tracer:.'
+						'Cube, pavé, prisme, pyramide : des plans qui passent par trois points nommés non alignés (sommets ou points de points:). On voit la partie du plan qui est dans le solide, teintée : le triangle BDE pour (BDE) dans un cube ; un plan qui contient une face teinte cette face. Le bord est en tirets là où une face du solide passe devant lui, en trait plein ailleurs ; avec cachees: non, en trait plein partout. P = (BDE) écrit (P) dans le plan (une majuscule qui n’est pas le nom d’un point, puis éventuellement un chiffre ou ’). Les parenthèses sont facultatives. Le premier plan est vert, le second violet ; au plus 2 plans. Va avec droites: ; le point où une droite perce un plan n’est pas dessiné : ce peut être la réponse. Le lecteur d’écran lit « plan (BDE) », jamais une position relative. Pas encore avec section: ; va avec tracer:.'
 				},
 				{
 					key: 'repere',
 					values: 'A ; AB, AD, AE',
 					defaultValue: null,
 					description:
-						'Cube, pavé, prisme, pyramide : le repère du solide. Une origine, un point-virgule, puis trois vecteurs qui partent de cette origine et ne sont pas dans un même plan (sommets, ou points de points: déclarés par milieu ou centre avant tout point à coordonnées). Les trois vecteurs sont dessinés en flèches depuis l’origine. Le repère permet de déclarer un point par ses coordonnées dans points: (M (1 ; 0,5 ; 1)), qui sert ensuite comme un autre point dans vecteurs:, droites: et plans:. Les parenthèses autour sont facultatives. Le lecteur d’écran lit « repère d’origine A ». Pas encore avec section: ni tracer:.'
+						'Cube, pavé, prisme, pyramide : le repère du solide. Une origine, un point-virgule, puis trois vecteurs qui partent de cette origine et ne sont pas dans un même plan (sommets, ou points de points: déclarés par milieu ou centre avant tout point à coordonnées). Les trois vecteurs sont dessinés en flèches depuis l’origine. Le repère permet de déclarer un point par ses coordonnées dans points: (M (1 ; 0,5 ; 1)), qui sert ensuite comme un autre point dans vecteurs:, droites: et plans:. Les parenthèses autour sont facultatives. Le lecteur d’écran lit « repère d’origine A ». Pas encore avec section: ; va avec tracer: (« trace le vecteur AM », M donné par ses coordonnées).'
 				},
 				{
 					key: 'tracer',
 					values: 'vecteur AB + AD + AE | vecteur AB + AD depuis A | vecteur 2 u - v',
 					defaultValue: null,
 					description:
-						'Geste de l’élève, dans une question : il touche un point pour l’origine, puis un point pour l’extrémité, et une flèche se dessine. La combinaison : au plus 6 vecteurs entre points nommés, ou nommés dans vecteurs: (2 u - v), signes + et -, coefficients entiers ou fractions irréductibles de dénominateur 2, 3 ou 4 (2 AB, 1/2 AE, 1/3 SA). depuis A impose l’origine (posée d’office, l’élève ne touche que l’extrémité) ; sans lui, tout représentant du vecteur est juste. Les points à toucher : les sommets nommés, puis les points de points: (pas de milieux automatiques) ; l’extrémité doit tomber sur l’un d’eux. Polyèdres seulement, sommets nommés. Faux : une phrase, et la flèche juste en vert. Réponse de la case : les noms des deux points (A/G).'
+						'Geste de l’élève, dans une question : il touche un point pour l’origine, puis un point pour l’extrémité, et une flèche se dessine. La combinaison : au plus 6 vecteurs entre points nommés, ou nommés dans vecteurs: (2 u - v), signes + et -, coefficients entiers ou fractions irréductibles de dénominateur 2, 3 ou 4 (2 AB, 1/2 AE, 1/3 SA). depuis A impose l’origine (posée d’office, l’élève ne touche que l’extrémité) ; sans lui, tout représentant du vecteur est juste. Les points à toucher : les sommets nommés, puis les points de points: (pas de milieux automatiques) ; l’extrémité doit tomber sur l’un d’eux. Droites, segments, angles droits, plans et repère sont dessinés et ne se touchent pas ; un point d’intersection se touche. Polyèdres seulement, sommets nommés, ou repère sans solide (forme: repere : O, I, J, K et les points déclarés se touchent). Faux : une phrase, et la flèche juste en vert. Réponse de la case : les noms des deux points (A/G).'
 				},
 				{
 					key: 'tourner',
@@ -456,6 +456,21 @@ export const solideEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'Pour un corrigé, ou une question qui part de K : le point d’intersection de la droite (IG) et du plan (BDE) est marqué et nommé. Sans intersection dans points:, il n’est jamais dessiné.'
+		},
+		{
+			title: 'Un vecteur à tracer vers le point où une droite perce un plan',
+			source: fence(
+				'solide',
+				'forme: cube 4',
+				'sommets: A B C D E F G H',
+				'points: I milieu AE, K intersection (IG) (BDE)',
+				'droites: (IG)',
+				'plans: (BDE)',
+				'tracer: vecteur AK depuis A',
+				'tourner: oui'
+			),
+			explanation:
+				'« Trace le vecteur AK » : la droite et le plan sont dessinés, ils ne se touchent pas ; l’élève touche K, l’origine A est posée d’office. À la correction, la flèche juste est dessinée avec la droite et le plan.'
 		},
 		{
 			title: 'Une diagonale du cube et son triangle rectangle',

@@ -23,7 +23,8 @@
  * - `forme: repere a b c` (outil n° 73) : repère de l'espace sans solide, a, b, c
  *   graduations (entiers de 1 à 10) ; O, I, J, K nommés d'office, points par
  *   coordonnées positives dans la boîte des axes, sans `repere:` ; ni `sommets:`,
- *   ni `marquer:`, `cotes:`, `section:`, `cachees:`, `graduer:`, `tracer:`.
+ *   ni `marquer:`, `cotes:`, `section:`, `cachees:`, `graduer:` ; `tracer:` sur O, I, J, K
+ *   et les points déclarés (outil n° 74).
  * - `sommets:` (facultatif) : un nom par sommet, dans l'ordre documenté
  *   (`solideTopology`) ; `-` : sommet sans nom.
  * - `marquer:` (facultatif) : `face ABCD` ou `face dessus` (place, sans
@@ -49,7 +50,7 @@
  * - `repere:` (facultatif, polyèdres, lot 7c) : `A ; AB, AD, AE`, une origine et
  *   trois vecteurs qui en partent, pas dans un même plan, entre sommets ou points
  *   déclarés sans coordonnées, avant le premier point à coordonnées. Pas avec
- *   `section:` ni `tracer:`.
+ *   `section:` ; avec `tracer:` (outil n° 74).
  * - `vecteurs:` (facultatif, polyèdres) : `AB, AE, u = AI`, entre points nommés
  *   (sommets, points déclarés) ; `u =` pose la lettre sur la flèche.
  * - `tracer:` (facultatif, polyèdres, geste de l'élève) : `vecteur AB + AD + AE`,
@@ -58,6 +59,9 @@
  *   irréductibles de dénominateur 2, 3 ou 4 (`2 AB`, `1/3 AE`, `3/2AB`). Refusé : vecteur nul,
  *   extrémité qui ne tombe sur aucun point cliquable (sommets nommés, points
  *   déclarés) depuis l'origine imposée, ou depuis aucun point si elle est libre.
+ *   Va avec `droites:`, `plans:`, `segments:`, `angles-droits:`, `repere:`, un point
+ *   d'intersection et `forme: repere` (outil n° 74) : ils sont dessinés, seuls les
+ *   points se touchent.
  *   `case: N` y est posée par le générateur de questions.
  * - `solution: oui` (avec `tracer:`, sans `case:`) : la flèche juste est dessinée, sans
  *   geste (corrigé d'une série imprimée, outil 24).
@@ -273,7 +277,7 @@ const DIMENSION_HINTS: Record<SolideForm, string> = {
 	repere: 'graduations des abscisses, des ordonnées, des cotes'
 };
 
-/** Les lignes sans objet sur un repère sans solide (outil n° 73) ; `tracer:` : outil n° 74 */
+/** Les lignes sans objet sur un repère sans solide (outil n° 73) */
 const NOT_ON_REPERE = [
 	'pose',
 	'etages',
@@ -283,8 +287,7 @@ const NOT_ON_REPERE = [
 	'cotes',
 	'section',
 	'cachees',
-	'graduer',
-	'tracer'
+	'graduer'
 ] as const;
 
 /** Écriture d'un repère sans solide, pour les messages */
@@ -1602,12 +1605,7 @@ export function parseSolideContent(source: string): {
 		for (const key of NOT_ON_REPERE) {
 			const entry = seen.get(key);
 			if (entry === undefined) continue;
-			fail(
-				entry.line,
-				key === 'tracer'
-					? 'tracer: ne va pas encore avec un repère sans solide (forme: repere)'
-					: `${key}: sans objet sur un repère sans solide (forme: repere)`
-			);
+			fail(entry.line, `${key}: sans objet sur un repère sans solide (forme: repere)`);
 			seen.delete(key);
 		}
 	}
@@ -1745,10 +1743,8 @@ export function parseSolideContent(source: string): {
 		if (repereEntry === undefined) return 'absent';
 		if (!repereAsked) {
 			repereAsked = true;
-			// Pas dans ce lot : le plan de coupe et le geste (comportement 83)
-			for (const other of ['section', 'tracer'] as const) {
-				if (seen.has(other)) fail(repereEntry.line, `repere: ne va pas encore avec ${other}:`);
-			}
+			// Pas encore avec le plan de coupe (comportement 83) ; le geste va avec (outil n° 74)
+			if (seen.has('section')) fail(repereEntry.line, 'repere: ne va pas encore avec section:');
 			if (needs(repereEntry, 'repere') && names !== null) {
 				const read = readRepere(
 					repereEntry.value,
@@ -1775,11 +1771,9 @@ export function parseSolideContent(source: string): {
 			}
 		}
 	}
-	// Point d'intersection (lot 7e) : pas encore avec le plan de coupe ni le geste (comportement 98)
+	// Point d'intersection (lot 7e) : pas encore avec le plan de coupe (comportement 98) ; le geste va avec (outil n° 74)
 	if (pointsEntry !== undefined && points.some((p) => p.meet !== undefined)) {
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(pointsEntry.line, `intersection ne va pas encore avec ${other}:`);
-		}
+		if (seen.has('section')) fail(pointsEntry.line, 'intersection ne va pas encore avec section:');
 	}
 	// Des points faux rendent le repère illisible : une seule erreur, celle des points
 	if (pointsRead) frame(points.filter((p) => p.coords === undefined));
@@ -1800,10 +1794,8 @@ export function parseSolideContent(source: string): {
 	const droitesEntry = seen.get('droites');
 	let droites: SolideDroite[] = [];
 	if (droitesEntry !== undefined) {
-		// Pas dans ce lot : le plan de coupe et le geste (comportement 83)
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(droitesEntry.line, `droites: ne va pas encore avec ${other}:`);
-		}
+		// Pas encore avec le plan de coupe (comportement 83) ; le geste va avec (outil n° 74)
+		if (seen.has('section')) fail(droitesEntry.line, 'droites: ne va pas encore avec section:');
 		if (needs(droitesEntry, 'droites') && names !== null && pointsRead && vectorsRead) {
 			const read = readDroites(droitesEntry.value, shape, names, points, vectors);
 			if (typeof read === 'string') fail(droitesEntry.line, read);
@@ -1811,12 +1803,10 @@ export function parseSolideContent(source: string): {
 		}
 	}
 	// Segments et angles droits (`segments:`, `angles-droits:`, outil n° 72) : par des
-	// points nommés, comme les droites ; pas encore avec le plan de coupe ni le geste
-	/** La ligne `key` se lit-elle ? (refus du plan de coupe et du geste, puis des points nommés) */
+	// points nommés, comme les droites ; pas encore avec le plan de coupe, le geste va avec (outil n° 74)
+	/** La ligne `key` se lit-elle ? (refus du plan de coupe, puis des points nommés) */
 	const readable = (key: 'segments' | 'angles-droits', entry: { line: number }): boolean => {
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(entry.line, `${key}: ne va pas encore avec ${other}:`);
-		}
+		if (seen.has('section')) fail(entry.line, `${key}: ne va pas encore avec section:`);
 		return needs(entry, key) && names !== null && pointsRead;
 	};
 	const segmentsEntry = seen.get('segments');
@@ -1850,10 +1840,8 @@ export function parseSolideContent(source: string): {
 	const plansEntry = seen.get('plans');
 	let plans: SolidePlan[] = [];
 	if (plansEntry !== undefined) {
-		// Pas dans ce lot : le plan de coupe et le geste (comportement 83)
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(plansEntry.line, `plans: ne va pas encore avec ${other}:`);
-		}
+		// Pas encore avec le plan de coupe (comportement 83) ; le geste va avec (outil n° 74)
+		if (seen.has('section')) fail(plansEntry.line, 'plans: ne va pas encore avec section:');
 		if (needs(plansEntry, 'plans') && names !== null && pointsRead) {
 			const read = readPlans(plansEntry.value, shape, names, points);
 			if (typeof read === 'string') fail(plansEntry.line, read);

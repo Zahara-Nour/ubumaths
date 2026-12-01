@@ -235,7 +235,12 @@ pourcentage est une écriture d'une proportion. Case réglée `acceptPercent: tr
 nombre simple, de même valeur ; zéro inutile `12{,}50\,\%` à ½ point). Un calcul non effectué
 (`10\%+2{,}5\%`), une fraction suivie de `%` et une valeur différente gardent leur verdict ;
 un attendu déjà en pourcentage est jugé comme avant. Sans l'option, `12{,}5\,\%` pour `\frac{1}{8}`
-reste `bad_form`. Éditeur : « Accepter le pourcentage d’une proportion (12,5 % pour 1/8) ». Tests :
+reste `bad_form`. Symbole oublié (`12{,}5` pour `\frac{1}{8}`, accord de David du 2026-12-01) :
+faux, avec le message « N'oublie pas le symbole % », comme pour un attendu en pourcentage ; un
+nombre simple seulement (`\frac{25}{2}` n'y a pas droit), ni précision, ni unité, ni forme imposée
+(suivie de %, la réponse n'y serait pas juste) ; case seule et ordre libre (en ordre imposé à
+plusieurs cases, message générique, comme pour un attendu en pourcentage). Éditeur : « Accepter
+le pourcentage d’une proportion (12,5 % pour 1/8) ». Tests :
 `answer-validator-accept-percent.test.ts`, `accept-percent-template.test.ts`.
 
 ## Notation combinatoire : `n!`, `\binom{n}{k}` (option `acceptCombinatorialNotation`)

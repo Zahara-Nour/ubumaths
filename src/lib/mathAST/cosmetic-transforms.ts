@@ -482,11 +482,30 @@ export function isFinalNumberWriting(node: MathNode): boolean {
  * `20 %`, `12,5` pour `12,5 %`. Sert au message « N'oublie pas le symbole % ».
  */
 export function forgotPercentSign(answerLatex: string, expectedLatex: string): boolean {
+	return percentOfAnswerMatches(answerLatex, expectedLatex, 'percent');
+}
+
+/**
+ * Case qui accepte le pourcentage d'une proportion (`acceptPercent`) : la réponse est ce
+ * pourcentage, symbole oublié (`12,5` pour `\frac{1}{8}`). Même message que
+ * `forgotPercentSign` (accord de David du 2026-12-01). L'attendu n'est pas un pourcentage.
+ */
+export function forgotPercentSignOfProportion(answerLatex: string, expectedLatex: string): boolean {
+	return percentOfAnswerMatches(answerLatex, expectedLatex, 'proportion');
+}
+
+/** `answer %` vaut l'attendu, écrit en pourcentage (`percent`) ou non (`proportion`) */
+function percentOfAnswerMatches(
+	answerLatex: string,
+	expectedLatex: string,
+	expectedWriting: 'percent' | 'proportion'
+): boolean {
 	const answer = parseLatexSafe(normalizeDecimalComma(removeSpaces(answerLatex)));
 	const expected = parseLatexSafe(normalizeDecimalComma(removeSpaces(expectedLatex)));
 	if (!answer.ast || answer.errors.length > 0) return false;
 	if (!expected.ast || expected.errors.length > 0) return false;
-	if (!isPercentWriting(expected.ast) || !isFinalNumberWriting(answer.ast)) return false;
+	if (isPercentWriting(expected.ast) !== (expectedWriting === 'percent')) return false;
+	if (!isFinalNumberWriting(answer.ast)) return false;
 	return areEquivalent(percentage(answer.ast), expected.ast, { timeoutMs: 500 });
 }
 
