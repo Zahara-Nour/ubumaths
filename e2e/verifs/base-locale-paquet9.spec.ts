@@ -58,7 +58,7 @@ const TOURNOI_EN_COURS = `select exists(select 1 from minesweeper_tournaments
 	where name = $1 and now() between start_date and end_date) as ok`;
 /** Le devoir de la dernière séance du décor, à rendre une semaine après le remplissage */
 const DEVOIR_A_VENIR = `select exists(select 1 from journal_entry_homework
-	where content like 'Fiche de révision à finir%' and due_date >= current_date) as ok`;
+	where content like 'Fiche de révision à finir%' and due_date >= (now() at time zone 'Europe/Paris')::date) as ok`;
 /** « Fait cette semaine » : l'activité du décor date de la semaine du remplissage */
 const SEMAINE_DU_REMPLISSAGE = `select date_trunc('week', created_at at time zone 'Europe/Paris')
 	= date_trunc('week', now() at time zone 'Europe/Paris') as ok
