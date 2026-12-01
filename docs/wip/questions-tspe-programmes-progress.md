@@ -9,20 +9,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, lot 3 vérifié, PR à ouvrir._
+_Mis à jour le 2026-12-01, après #3539._
 
-- **État** : lots 1 et 2 publiés (§ 5 bis) ; lot 3 (intégration, 7 modèles) écrit et vérifié (§ 6), PR en cours.
-  Reste le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
-- **Prochaine action** : merge de la PR du lot 3, puis brouillons créés par David (`create-questions --publier`,
-  `--dir` absolu du worktree de rangement), rangement (migration), relecture, publication.
-- **En attente de David** : rien avant le merge.
+- **État** : lots 1 et 2 publiés (§ 5 bis) ; lot 3 (intégration, 7 modèles) mergé (#3539, § 6), pas encore en
+  prod. Reste ensuite le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
+- **Prochaine action** : lot 3 en prod, même chaîne que le § 5 bis : worktree de rangement, David crée les
+  brouillons (`create-questions --publier`, `--dir` absolu de ce worktree), migration de rangement + tags, relecture,
+  publication.
+- **En attente de David** : création des brouillons du lot 3 ; avis sur les nœuds de 450 et 499 (notion du point,
+  comme D2, alors que les modèles « lire » sont sur une sous-notion : propriétés algébriques, aire algébrique).
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; essai Playwright de l'aperçu : spec, config et `cas.py` dans `.captures/<lot>/` du worktree
   (ignoré par git), serveur de dev lancé à la main (le `webServer` de la config ne se lance pas depuis
   `.captures/`), port libre ≥ 5178 ; variable affichée en dénominateur : jamais 1 ; `create-questions --publier`
   écrit les `id` dans les fichiers du dépôt principal : les porter sur la branche de rangement, puis `git restore`
   sur `main`.
-- **Worktree / branche** : `ubumaths-wt-questions-tspe-programmes-lot3` / `feat/questions-tspe-programmes-lot3`.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -212,3 +214,4 @@ Vérifications :
   150/150 (8,2 min). Monte-Carlo : le hasard de Pyodide donne les mêmes tirages que CPython (graine 0). Captures
   regardées : la capture « départ » est prise avant le rendu des formules (vides), celle d'après « Valider » les
   montre.
+- Mergé (#3539, revue : aucune, contenu).
