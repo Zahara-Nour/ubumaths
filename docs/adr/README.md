@@ -56,6 +56,7 @@ contourner en silence.
 | 0045 | [Figures de l'espace qui tournent : moteur maison en SVG, cavalière au repos](0045-figures-de-l-espace-qui-tournent.md)                  | 2026-11-26 |
 | 0047 | [Familles périodiques : une forme commune au domaine et au solveur](0047-familles-periodiques-forme-commune.md)                          | 2026-11-29 |
 | 0046 | [Le registre des commandes parle la langue interne ; une porte unique traduit](0046-registre-en-langue-interne-une-porte-traduit.md)     | 2026-11-29 |
+| 0048 | [Calcul, mémoire, outils : trois étages](0048-calcul-memoire-outils-trois-etages.md)                                                     | 2026-12-01 |
 
 ## Écrire un ADR
 

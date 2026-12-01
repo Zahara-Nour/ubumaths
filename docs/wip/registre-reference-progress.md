@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: trois étages validés (2026-12-01) ; ADR 0048 à écrire dès le mot choisi, puis phase 0 du découpage
+status: ADR 0048 acceptée (calcul, mémoire, outils) ; ensuite phase 0 du découpage, puis pnpm math
 ---
 
 ## Reprendre ici
@@ -11,18 +11,17 @@ _Mis à jour le 2026-12-01, après #3552._
 - **État** : PR « signe au-delà de 100, grande somme en un passage » mergée (#3552) : V162,
   V163 (barrés au registre) et la phrase de `.résoudre` corrigés. #3540, #3548 et #3552 pas
   déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** : écrire l'**ADR 0048** (trois étages, validés par David le 2026-12-01 :
-  « je valide ») et les deux termes dans `CONTEXT.md`, DÈS que David a répondu sur le mot (voir
-  « En attente ») ; puis étudier le point ouvert (six genres d'objets ou trois) et le découpage
-  en PR, phase 0 à faire valider AVANT tout code. `pnpm math` (étape 4) vient après, sur la
-  mémoire commune.
-- **Tranché le 2026-12-01 — NE PAS reposer** : trois étages (sous-section « Trois étages ») —
-  le registre calcule sans mémoire, à partir de la ligne et de ce que l'outil lui dit des
-  objets ; UN module de mémoire commun, une instance par outil ; critère : « le plus propre et
-  le plus maintenable, quelle que soit la quantité de travail ».
-- **En attente de David** : le MOT pour ce que l'outil dit au calcul. « Fiche des objets »
-  heurte le glossaire (fiche d'exercices, fiche d'automatismes). Reco : « contexte de calcul » ;
-  et « mémoire des objets » pour le module commun.
+- **Prochaine action** (session neuve) : étudier le point ouvert de l'ADR 0048 (la mémoire des
+  objets connaît-elle les six genres de l'Atelier, ou trois avec des genres ajoutés par
+  l'outil ?) et proposer le DÉCOUPAGE en PR, en phase 0 à faire valider par David AVANT tout
+  code. Lire d'abord : `docs/adr/0048-calcul-memoire-outils-trois-etages.md` et les sections
+  « Frontière calcul / mémoire » et « Trois étages » de ce journal (inventaires, sonde).
+  `pnpm math` (étape 4) vient après, sur la mémoire des objets.
+- **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
+  sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
+  objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
+  critère : « le plus propre et le plus maintenable, quelle que soit la quantité de travail ».
+- **En attente de David** : rien.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
@@ -2803,3 +2802,7 @@ Point ouvert à étudier en phase 0, pas décidé : les liens traversent les gen
 une courbe cite une fonction, une formule de liste cite une valeur) ; le module commun doit-il
 connaître les six genres de l'Atelier, ou trois (valeur, fonction, suite) avec des genres
 ajoutés par l'outil ?
+
+**ADR 0048 écrite le 2026-12-01** (`docs/adr/0048-calcul-memoire-outils-trois-etages.md`), termes
+« mémoire des objets » et « contexte de calcul » au glossaire (`CONTEXT.md`), validés par David
+(« je valide ») à la place de « fiche des objets », qui heurtait « fiche d'exercices ».
