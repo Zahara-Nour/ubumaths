@@ -3147,3 +3147,22 @@ et la grille (A3), `tabulate` est resté à l'Atelier (il pose des titres et ouv
   (`mathAST/domain/validation`) et `formatCondition` : le registre n'a RIEN à changer, ni forme
   « collège », ni réponse rangée. **Conséquence ici : l'écriture des `answer` de `.résoudre`
   devient un contrat lu par un autre outil — prévenir « calc » avant de la changer.**
+
+### Troisième message de « calc » (2026-12-01) : les applications, tranchées par David selon elle
+
+Rapporté par « calc », pas entendu de David dans cette session-ci.
+
+- **Collège** : Calculs · Fonctions allégée (courbe, tableau de valeurs, image d'un nombre) ·
+  Statistiques (moyenne, médiane, étendue) · Hasard (nombre aléatoire, simulation). **Pas de
+  Résoudre au collège pour commencer.**
+- **Lycée** : Calculs · Fonctions (image, zéros, intersections, extremums) · Suites (termes,
+  tableau, nuage, seuil, limite conjecturée ; récurrence comprise) · Statistiques (écart-type,
+  quartiles, ET deux variables : point moyen, ajustement affine) · Probabilités (n!, k parmi n,
+  binomiale `P(X = k)`, `P(X ≤ k)`) · Résoudre.
+- **Ce que ça ajoute pour le registre** (ou un calculateur servi par le contexte de calcul), en
+  plus des statistiques, des probabilités et de `.tabuler` : les **suites par récurrence**
+  (premier terme, seuil) et l'**ajustement affine** (deux variables). Rien à faire tout de suite ;
+  à garder en tête en découpant l'étape C.
+- Contexte dit par David, selon elle : la calculatrice ne viendra que dans les modèles de
+  questions complexes ; le prof n'y règle que le préréglage et les applications (pour alléger,
+  pas pour interdire).
