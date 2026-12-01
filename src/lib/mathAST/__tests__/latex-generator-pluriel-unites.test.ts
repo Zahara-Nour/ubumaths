@@ -9,8 +9,8 @@
  * - l'écriture affichée se relit (même grandeur).
  */
 import { describe, expect, it } from 'vitest';
-import { parseCustom, parseLatex, toLatex } from '#lib/mathAST';
-import { longDurationKeys } from '#lib/questions/units/composite-duration';
+import { parseCustom, parseLatex, toLatex } from '#lib/mathAST/index.ts';
+import { longDurationKeys } from '#lib/questions/units/composite-duration.ts';
 
 describe('pluriel des unités écrites en toutes lettres', () => {
 	it.each([
