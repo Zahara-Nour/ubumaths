@@ -697,7 +697,7 @@ principale garde ses étiquettes aux grandes graduations). Chaque zoom est véri
 graduation de la droite du dessus », « hors de la droite du dessus »), début < fin, pas positif et
 pas plus grand que le zoom (tolérance d'arrondi) et qui tombe juste sur la fin, `labels` dans le zoom,
 500 graduations au plus, morceau inconnu refusé. Refusé avec un zoom :
-`placer:`, `representer:`, `segments:`, `scale: log` (« pas encore possible avec … »). Dessin, écran et
+`representer:`, `graduer:`, `segments:`, `scale: log` (« pas encore possible avec … »). Dessin, écran et
 PDF : chaque zoom sous le précédent (`ZOOM_ROW_GAP` = 110 px, `ZOOM_GAP` = 2 cm), même largeur, relié
 par deux pointillés (`nl-zoom-link`) des bouts agrandis sur la droite du dessus aux bouts du zoom ; un
 pointillé part sous le nombre écrit de sa graduation s'il y en a un (`isLabeledAt`) ; un
@@ -705,6 +705,17 @@ point se dessine sur **toutes** les droites où il tombe (`pointsInside`, bouts 
 Écran : `aria-label` « Droite graduée, avec N zooms ». Vérifié au rendu : page
 `/aide-ecriture/blocs/droite-graduee` (exemple « Lire au millième par zooms successifs ») et PDF compilé
 par typst.ts 0.6.1-rc5.
+
+**Point à placer sur un zoom** (outil n° 58, chantier [outil-line-zoom](../wip/outil-line-zoom-progress.md))
+— `number-line-zoom.test.ts`, `NumberLinePlacer-zoom.svelte.test.ts` : `placer:` avec des `zoom:`, chaque
+point sur une graduation du **dernier** zoom (« placer : 12.6 est hors du dernier zoom (de 12,47 à
+12,48) », « … n'est pas sur une graduation ») ; jamais avec `points:`. L'élève pose son point sur le
+dernier zoom (`NumberLinePlacer` : la droite du geste est `node.zooms.at(-1)`), seule droite à porter
+son point (`NumberLine`, `pointsOnLastRowOnly`) ; un point qui tombe aussi sur une graduation du dessus
+(12,47) se pose quand même sur le dernier zoom. Au corrigé, le point juste se dessine sur toutes les
+droites où il tombe ; PDF : `placer:` devient `points:` comme sans zoom.
+
+_Vérifié le 2026-12-01._
 
 **Graduations décimales** (`NumberLine-etiquettes-decimales.svelte.test.ts`, `number-line-typst.test.ts`)
 — une graduation écrite (`labels: 1.4, 1.5`) passe par `toLocaleDecimal` : `1{,}4` à l'écran (langue
@@ -827,6 +838,15 @@ et les coordonnées en formule). Correction : la flèche juste en vert (`solutio
 sinon depuis l'origine de l'élève si elle tient dans la fenêtre, sinon depuis le nœud le plus proche
 de l'origine du repère où elle tient ; rien quand les coordonnées sont masquées. PDF : le repère (avec
 A) ; `solution: oui` dessine la flèche juste (`mark: (end: ">")`).
+
+**Extrémité imposée** (outil 93, chantier `outil-courbe-gestes`) — `courbe-vecteur-vers.test.ts`,
+`CourbeVecteurVers.svelte.test.ts` : `tracer: vecteur u = (3 ; -2) vers B` (B pris dans `points:` ;
+`CourbeVectorToTrace` `to`, `end`). L'extrémité est posée d'office en B, l'élève ne pose que l'origine
+(aucune étiquette, nom accessible « Repère : l'origine de ta flèche ») ; réponse `x1;y1/x2;y2` (toujours
+B en second) ; attendue `vecteur 3;-2 vers 2;0` ; juste si la flèche arrive en B et donne le vecteur.
+Phrases : « Il faut placer l'origine. », u⃗ compté depuis B → « mauvais sens » (les autres comme plus
+haut). Refusé en plus : B hors nœud ou B − u hors fenêtre, `depuis` et `vers` sur la même ligne,
+`vers` avec une combinaison. Correction et PDF : la flèche juste qui arrive en B.
 
 **Vecteurs donnés et somme à tracer** (chantier `somme-vecteurs`, 2-297, phase 0 du 2026-11-08) —
 `courbe-somme.test.ts`, `CourbeSomme.svelte.test.ts`. `vecteurs: u = AB, v = AC` (ou `AB` sans nom ; au plus

@@ -64,7 +64,9 @@ export function solvedOverlay(spec: CourbeSpec): SolvedOverlay {
 	const traces: SolvedTrace[] = [];
 
 	const vecteur = spec.vecteur;
-	const arrow = vecteur?.coords ? solutionVector(spec, vecteur.coords, null, vecteur.origin) : null;
+	const arrow = vecteur?.coords
+		? solutionVector(spec, vecteur.coords, null, vecteur.origin, vecteur.end)
+		: null;
 	if (vecteur && arrow) {
 		const construction = vecteur.terms ? constructionTraces(spec, vecteur.terms, arrow.from) : [];
 		for (const t of construction) traces.push({ ...t, dashed: true });
