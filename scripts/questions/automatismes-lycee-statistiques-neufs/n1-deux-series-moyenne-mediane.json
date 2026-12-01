@@ -3,7 +3,7 @@
 	"title": "Deux séries : même moyenne, même médiane ?",
 	"description": "Comparer deux séries de valeurs brutes non rangées : calculer la moyenne et la médiane de chacune (trois puis cinq valeurs), et chercher la valeur qui donne la même moyenne.",
 	"grades": ["4"],
-	"level": 1,
+	"level": 6,
 	"delay": 90,
 	"status": "draft",
 	"rangement": {
