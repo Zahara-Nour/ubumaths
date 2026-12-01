@@ -7,9 +7,9 @@ l'instant »). Aucun point du programme ne le demande : lot pris en dernier (dé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, outil codé, revue faite (Sonnet, aucun finding bloquant), PR ouverte._
+_Mis à jour le 2026-12-01, après #3522 : lot clos._
 
-- **État** : outil 58 codé, tests verts, rendu vu (catalogue, Playwright WebKit) · **Prochaine action** : `pnpm pr:merger`, puis ligne 58 au § 4 « Livré » et lot clos · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-line-zoom`, `feat/outil-line-zoom`
+- **État** : outil 58 livré (#3522), lot `line-zoom` fait, journal archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Phase 0 (2026-12-01, validée par David : « je te suis », Q1 à Q3 = recos)
 
