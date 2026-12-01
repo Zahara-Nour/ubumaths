@@ -10461,9 +10461,11 @@ export type Database = {
 					created_by: string;
 					description: string | null;
 					grade: string;
+					group_name: string | null;
 					id: string;
 					items: NonNullable<Json>;
 					notion_node_id: string | null;
+					part_name: string | null;
 					series_type: string | null;
 					title: string;
 					updated_at: string;
@@ -10474,9 +10476,11 @@ export type Database = {
 					created_by: string;
 					description?: string | null;
 					grade: string;
+					group_name?: string | null;
 					id?: string;
 					items: NonNullable<Json>;
 					notion_node_id?: string | null;
+					part_name?: string | null;
 					series_type?: string | null;
 					title: string;
 					updated_at?: string;
@@ -10486,9 +10490,11 @@ export type Database = {
 					created_by?: string;
 					description?: string | null;
 					grade?: string;
+					group_name?: string | null;
 					id?: string;
 					items?: NonNullable<Json>;
 					notion_node_id?: string | null;
+					part_name?: string | null;
 					series_type?: string | null;
 					title?: string;
 					updated_at?: string;

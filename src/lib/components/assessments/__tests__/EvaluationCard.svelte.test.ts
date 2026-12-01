@@ -29,6 +29,8 @@ const evaluation: EvaluationWithSeries = {
 		items: [{ templateId: '11111111-1111-4111-8111-111111111111', quantity: 2, delay: 20 }],
 		notion_node_id: null,
 		series_type: null,
+		group_name: null,
+		part_name: null,
 		created_by: 't',
 		created_at: '2026-09-30T10:00:00Z',
 		updated_at: '2026-09-30T10:00:00Z'

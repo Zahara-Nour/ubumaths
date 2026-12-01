@@ -8,7 +8,7 @@
 import { z } from 'zod';
 import { gradeSchema, uuidSchema } from './common';
 import { savedSeriesItemsSchema } from '#lib/validation/series.ts';
-import { seriesTypeSchema } from '#lib/validation/series-type.ts';
+import { placementNameSchema, seriesTypeSchema } from '#lib/validation/series-type.ts';
 import {
 	MAX_ANSWER_LENGTH,
 	MAX_ANSWER_PARTS,
@@ -40,8 +40,8 @@ const seriesDescriptionSchema = z
 	.transform((value) => (value === undefined ? undefined : value || null));
 
 /**
- * Notion (nœud de l'arbre) et type de série, facultatifs (chantier
- * `bilan-chapitre`) : absents, on n'y touche pas ; `null`, on les efface.
+ * Notion (nœud de l'arbre), type de série, nom de groupe et partie, facultatifs
+ * (chantier `bilan-chapitre`) : absents, on n'y touche pas ; `null`, on les efface.
  */
 const seriesNotionSchema = uuidSchema.nullable().optional();
 const seriesTypeFieldSchema = seriesTypeSchema.nullable().optional();
@@ -53,7 +53,9 @@ export const createSeriesSchema = z.object({
 	description: seriesDescriptionSchema,
 	items: savedSeriesItemsSchema,
 	notion_node_id: seriesNotionSchema,
-	series_type: seriesTypeFieldSchema
+	series_type: seriesTypeFieldSchema,
+	group_name: placementNameSchema,
+	part_name: placementNameSchema
 });
 
 export type CreateSeriesInput = z.infer<typeof createSeriesSchema>;
@@ -66,7 +68,9 @@ export const updateSeriesSchema = z
 		description: seriesDescriptionSchema,
 		items: savedSeriesItemsSchema.optional(),
 		notion_node_id: seriesNotionSchema,
-		series_type: seriesTypeFieldSchema
+		series_type: seriesTypeFieldSchema,
+		group_name: placementNameSchema,
+		part_name: placementNameSchema
 	})
 	.refine(
 		(data) =>
@@ -74,7 +78,9 @@ export const updateSeriesSchema = z
 			data.grade !== undefined ||
 			data.items !== undefined ||
 			data.notion_node_id !== undefined ||
-			data.series_type !== undefined,
+			data.series_type !== undefined ||
+			data.group_name !== undefined ||
+			data.part_name !== undefined,
 		{ message: 'Rien à modifier' }
 	);
 

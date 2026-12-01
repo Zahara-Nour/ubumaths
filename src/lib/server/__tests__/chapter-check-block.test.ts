@@ -1,20 +1,37 @@
 import { describe, expect, it } from 'vitest';
 import {
 	buildCheckBlock,
+	PART_REVIEW_TITLE,
 	REVIEW_TITLE,
 	SEVERAL_NOTIONS_TITLE,
 	splitCheckSeries
 } from '../chapter-check-block';
-import type { ChapterSeries } from '#lib/types/chapters.ts';
+import type { ChapterSeries, CheckPart } from '#lib/types/chapters.ts';
 import type { PlanSection } from '../chapter-plan';
 import type { SeriesType } from '#lib/validation/series-type.ts';
 
+// Types
+type Node = { id: string; name: string };
+type Placement = {
+	notion?: Node | null;
+	notionPart?: Node | null;
+	groupName?: string | null;
+	partName?: string | null;
+};
+
 // Données fictives : séries d'un chapitre de probabilités
+const PROBA = { id: 'n-proba', name: 'Probabilités conditionnelles' };
+const VA = { id: 'n-va', name: 'Variables aléatoires' };
+const INDEP = { id: 'n-indep', name: 'indépendance' };
+const ESPERANCE = { id: 'n-esp', name: 'espérance' };
+
+// Functions
 function serie(
 	id: string,
 	seriesType: SeriesType | null,
-	notion: { id: string; name: string } | null = null
+	placement: Placement = {}
 ): ChapterSeries {
+	const notion = placement.notion ?? null;
 	return {
 		id,
 		chapterId: 'chap',
@@ -31,44 +48,111 @@ function serie(
 		questionCount: 5,
 		launchHref: '/automaths/test?x',
 		seriesType,
-		notion
+		notion,
+		// Par défaut, la notion est elle-même du niveau notion
+		notionPart: placement.notionPart !== undefined ? placement.notionPart : notion,
+		groupName: placement.groupName ?? null,
+		partName: placement.partName ?? null
 	};
 }
 
-const ARBRES = { id: 'n-arbres', name: 'Arbres pondérés' };
-const INDEP = { id: 'n-indep', name: 'Indépendance' };
+/** Lecture compacte : `partie > groupe : ids` */
+function describeBlock(parts: CheckPart[]): string[] {
+	return parts.flatMap((part) =>
+		part.groups.map(
+			(group) =>
+				`${part.title ?? '-'} > ${group.title} : ${group.series.map((s) => s.id).join(' ')}`
+		)
+	);
+}
 
 describe('buildCheckBlock', () => {
-	it('groupe par notion dans l’ordre d’apparition, types dans l’ordre Cours → Problèmes', () => {
-		const groups = buildCheckBlock([
-			serie('arbres-app', 'applications', ARBRES),
-			serie('indep-cours', 'course', INDEP),
-			serie('arbres-cours', 'course', ARBRES),
-			serie('arbres-meth', 'methods', ARBRES)
+	it('une seule partie : groupes par notion dans l’ordre d’apparition, types Cours → Problèmes, sans titre de partie (N4)', () => {
+		const parts = buildCheckBlock([
+			serie('indep-app', 'applications', { notion: INDEP, notionPart: PROBA }),
+			serie('proba-cours', 'course', { notion: PROBA }),
+			serie('indep-cours', 'course', { notion: INDEP, notionPart: PROBA }),
+			serie('indep-meth', 'methods', { notion: INDEP, notionPart: PROBA })
 		]);
-		expect(groups.map((g) => g.title)).toEqual(['Arbres pondérés', 'Indépendance']);
-		expect(groups[0].series.map((s) => s.id)).toEqual([
-			'arbres-cours',
-			'arbres-meth',
-			'arbres-app'
+		expect(describeBlock(parts)).toEqual([
+			'- > indépendance : indep-cours indep-meth indep-app',
+			'- > Probabilités conditionnelles : proba-cours'
 		]);
 	});
 
-	it('une série typée sans notion va dans « Plusieurs notions », un bilan sans notion en dernier', () => {
-		const groups = buildCheckBlock([
-			serie('bilan', 'review'),
+	it('N1 : le nom de groupe passe avant la notion ; L1 : à la casse et aux espaces près', () => {
+		const parts = buildCheckBlock([
+			serie('pc-cours', 'course', { notion: PROBA, groupName: 'Probabilité conditionnelle' }),
+			serie('arbres-app', 'applications', { notion: PROBA, groupName: 'Arbres pondérés' }),
+			serie('arbres-cours', 'course', { notion: PROBA, groupName: ' arbres  pondérés' })
+		]);
+		expect(describeBlock(parts)).toEqual([
+			'- > Probabilité conditionnelle : pc-cours',
+			'- > Arbres pondérés : arbres-cours arbres-app'
+		]);
+	});
+
+	it('N2–N4 : deux parties titrées, bilan de partie à sa fin, bilan du chapitre tout au bout', () => {
+		const parts = buildCheckBlock([
+			serie('bilan-chap', 'review'),
+			serie('esp-cours', 'course', { notion: ESPERANCE, notionPart: VA }),
+			serie('bilan-va', 'review', { notion: VA }),
+			serie('pc-cours', 'course', { notion: PROBA, groupName: 'Probabilité conditionnelle' }),
+			serie('bilan-proba', 'review', { partName: 'Probabilités conditionnelles' }),
+			serie('esp-app', 'applications', { notion: ESPERANCE, notionPart: VA })
+		]);
+		expect(describeBlock(parts)).toEqual([
+			`Variables aléatoires > espérance : esp-cours esp-app`,
+			`Variables aléatoires > ${PART_REVIEW_TITLE} : bilan-va`,
+			`Probabilités conditionnelles > Probabilité conditionnelle : pc-cours`,
+			`Probabilités conditionnelles > ${PART_REVIEW_TITLE} : bilan-proba`,
+			`- > ${REVIEW_TITLE} : bilan-chap`
+		]);
+	});
+
+	it('N2 : la partie écrite passe avant la notion, et L1 vaut aussi pour les parties', () => {
+		const parts = buildCheckBlock([
+			serie('a', 'course', { notion: ESPERANCE, notionPart: VA, partName: 'Loi et espérance' }),
+			serie('b', 'course', { notion: PROBA, partName: 'loi et  ESPÉRANCE' }),
+			serie('c', 'course', { notion: PROBA })
+		]);
+		expect(parts.map((p) => p.title)).toEqual(['Loi et espérance', 'Probabilités conditionnelles']);
+	});
+
+	it('N3 : séries sans partie après les parties, « Plusieurs notions » en dernier avant le bilan du chapitre', () => {
+		const parts = buildCheckBlock([
 			serie('melange', 'applications'),
-			serie('arbres-cours', 'course', ARBRES)
+			serie('bilan-chap', 'review'),
+			serie('python', 'algorithms', { groupName: 'Python', notion: null }),
+			serie('esp', 'course', { notion: ESPERANCE, notionPart: VA }),
+			serie('pc', 'course', { notion: PROBA })
 		]);
-		expect(groups.map((g) => g.title)).toEqual([
-			'Arbres pondérés',
-			SEVERAL_NOTIONS_TITLE,
-			REVIEW_TITLE
+		expect(describeBlock(parts)).toEqual([
+			'Variables aléatoires > espérance : esp',
+			'Probabilités conditionnelles > Probabilités conditionnelles : pc',
+			'- > Python : python',
+			`- > ${SEVERAL_NOTIONS_TITLE} : melange`,
+			`- > ${REVIEW_TITLE} : bilan-chap`
 		]);
+	});
+
+	it('une notion de niveau branche (sans notion au-dessus) ne fait pas de partie', () => {
+		const parts = buildCheckBlock([
+			serie('b', 'course', { notion: { id: 'br', name: 'Probabilités' }, notionPart: null })
+		]);
+		expect(describeBlock(parts)).toEqual(['- > Probabilités : b']);
+	});
+
+	it('L2 : deux bilans dans une partie, deux tuiles dans le même groupe', () => {
+		const parts = buildCheckBlock([
+			serie('b1', 'review', { notion: PROBA }),
+			serie('b2', 'review', { notion: PROBA })
+		]);
+		expect(describeBlock(parts)).toEqual([`- > ${PART_REVIEW_TITLE} : b1 b2`]);
 	});
 
 	it('ignore une série sans type', () => {
-		expect(buildCheckBlock([serie('libre', null, ARBRES)])).toEqual([]);
+		expect(buildCheckBlock([serie('libre', null, { notion: PROBA })])).toEqual([]);
 	});
 });
 
@@ -80,7 +164,7 @@ describe('splitCheckSeries', () => {
 				title: 'Exercices',
 				items: [
 					{ kind: 'series', series: serie('libre', null) },
-					{ kind: 'series', series: serie('arbres-cours', 'course', ARBRES) }
+					{ kind: 'series', series: serie('arbres-cours', 'course', { notion: PROBA }) }
 				]
 			},
 			{

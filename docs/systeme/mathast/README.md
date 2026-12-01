@@ -1933,8 +1933,8 @@ Doublons qui restent, chacun pour un autre besoin :
   `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`).
 - Laissés à la clôture de tidy-conditions (2026-10-26, journal archivé
   `docs/archive/wip/tidy-conditions-progress.md`), aucune valeur fausse :
-  - conditions : `cot`, `sec`, `csc`, `arccosh` n'ont pas de condition écrivable (la
-    simplification n'a pas lieu) ; `avoidsPeriodicPoints` limité à `cos u` / `sin u` seuls
+  - conditions : `sec`, `csc`, `arccosh` n'ont pas de condition écrivable (la
+    simplification n'a pas lieu ; `cot u` s'écrit `sin u ≠ 0` depuis L64, 2026-12-01) ; `avoidsPeriodicPoints` limité à `cos u` / `sin u` seuls
     (`computeDomain(1/(sin x cos x))` rendait kπ au lieu de kπ/2 : corrigé, V85, 2026-11-24 —
     deux familles périodiques se réunissent en une quand c'est possible (`intersectExact`,
     `domain/periodic-families.ts`, appelé par `nonZeroSet` et par `intersect` / `union`,

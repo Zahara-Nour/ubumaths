@@ -9,19 +9,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, lot 4 écrit, vérifié, captures regardées ; PR des fichiers ouverte._
+_Mis à jour le 2026-12-01, lot 4 rangé en prod, relecture demandée._
 
-- **État** : lots 1-3 publiés. Lot 4 (probabilités, 7 modèles) vérifié (§ 7 : Python, simulation 7/7, formules,
-  aperçu 167/167, captures regardées). PR des fichiers ouverte (revue : aucune, contenu).
-- **Prochaine action** : CI verte → merge ; puis § 6 de couvrir-un-niveau comme le lot 3 (§ 6 ter) : brouillons
-  créés par David (`create-questions --publier`), worktree de rangement, migration nœud + tags, relecture,
-  publication. Dernier lot.
-- **En attente de David** : rien.
-- **Pièges en cours** : serveur de dev du worktree peut-être encore sur 5178 (`lsof -ti tcp:5178`) ; marche
-  aléatoire : erreurs qui passent sur d'autres graines (§ 7), sans effet dans la case ; `create-questions
---publier` avec `--dir` absolu du worktree écrit les `id` dans le worktree ; `check:migrations --pr` depuis le
-  worktree.
-- **Worktree / branche** : `ubumaths-wt-questions-tspe-programmes-4` · `feat/questions-tspe-programmes-4`.
+- **État** : lots 1-3 publiés. Lot 4 rangé en prod (`db:migrate` par David, vérifié : 7 `draft`, chacun sur son
+  nœud, un seul point, `updated_at` inchangé).
+- **Prochaine action** : verdict de David sur la relecture → garde des niveaux + `publier-lot.ts --dir
+scripts/questions/tspe-programmes-4` en simulation → David `--publier` → vérifier les 7 `published` → clôture du
+  chantier (versement). Dernier lot.
+- **En attente de David** : relecture `/dev/modeles?statut=draft&titre=Python` (les 7 seuls brouillons « Python »).
+- **Pièges en cours** : `check:migrations --pr` depuis le worktree ; `db:migrate` pousse TOUTES les migrations en
+  attente (`migration list --linked` avant).
+- **Worktree / branche** : aucun (rangement mergé ; publication depuis le dépôt principal).
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -277,3 +275,18 @@ Vérifications :
   104 erreurs typiques → « Faux » : 167/167 (5,8 min). Captures (`.captures/lot4/captures/`) regardées le 2026-12-01 : énoncés, formules,
   code et cadres juste/faux lisibles en clair et en sombre. Seul détail, hors du lot : le rendu coupe la ligne après
   « l' » (« D'après l' / inégalité », 05-bienayme), le texte source est juste.
+
+## 7 bis. Lot 4 en prod : brouillons et rangement (2026-12-01)
+
+Fichiers mergés (#3550). Brouillons créés par David le 2026-12-01 (`create-questions --publier`, `--dir` absolu du
+worktree de rangement) : 36248788 (513), 5035383b (514), c1e35c06 (515), 49c9884c (534), 198aa4d1 (624), 8319bfce
+(535), 2575597d (536) ; relevés en prod (MCP) : 7 `draft`, sans nœud ni tag, `updated_at` = `created_at`. Migration
+générée `20261201105627_questions_tspe_programmes_4_rangement_tags` + fixture. Accès : personne de plus (brouillons,
+Q5).
+`migrations-rangement-tags` vert en local (360 passés) ; `security-auditor` : rien de bloquant (même SQL que le
+lot 3 aux données près, aucune règle d'accès, statut et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ;
+prod lue : 7 `draft` sans nœud ni tag, chemins et points actifs).
+
+Mergée (#3553) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé. Jouée par David
+(`db:migrate`, 2026-12-01) ; vérifié en prod : 7 `draft`, chacun sur son nœud, un seul point (513, 514, 515, 534,
+535, 536, 624), `updated_at` inchangé.

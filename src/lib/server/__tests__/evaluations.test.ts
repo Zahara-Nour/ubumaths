@@ -33,6 +33,8 @@ const SERIES: DbSeries = {
 	items: [ITEM],
 	notion_node_id: null,
 	series_type: null,
+	group_name: null,
+	part_name: null,
 	created_by: TEACHER,
 	created_at: '2026-09-30T10:00:00Z',
 	updated_at: '2026-09-30T10:00:00Z'

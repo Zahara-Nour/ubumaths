@@ -164,8 +164,22 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                                                | Session                        | Depuis     | Idées laissées par d'autres sessions |
+| ----------------------------------------------------------------------- | ------------------------------ | ---------- | ------------------------------------ |
+| `cc88ebd3` Déterminer graphiquement des images                          | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `15ddcc75` Déterminer une image par une fonction affine                 | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `ddc60d24` Coordonnées d'un point de la courbe                          | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `0d43f797` Reconnaître une fonction affine                              | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `0612be84` Reconnaître une fonction linéaire                            | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `6e074f0e` Équation d'une droite passant par deux points                | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `7efd2e76` Résoudre graphiquement une inéquation f(x) < g(x)            | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `f0163416` Tableau de signes d'un produit                               | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `3810a06c` Relier courbe et tableau de variations                       | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `5397c20f` Dresser le tableau de signes d'une fonction lu sur sa courbe | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `8d4bd94d` Tracer une droite donnée par son équation réduite            | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `f381c646` Lire la pente d'une droite sur un graphique                  | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `f5585668` Lire l'équation réduite d'une droite sur un graphique        | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
+| `7d6cf480` Pente d'une droite passant par deux points                   | `automatismes-lycee-fonctions` | 2026-12-01 |                                      |
 
 ## Idées en attente
 

@@ -613,6 +613,35 @@ export function applyRulesDeepOnceLimited(
 	});
 }
 
+/**
+ * Le même passage remontant qu'`applyRulesDeepOnceTracked`, où une réécriture
+ * n'a lieu que si `allow` l'accepte (appelé dans l'ordre du parcours, avec le
+ * nom de la règle qui l'emporte à ce nœud). Refusée, le nœud reste tel quel :
+ * aucune règle de priorité moindre ne la remplace. L'arbre d'une étape qui ne
+ * fait qu'une partie des réécritures d'une passe (V89 : les valeurs de sin et
+ * cos avant la période de tan).
+ *
+ * @param rules - Rules to try at each node
+ * @param node - The expression tree to transform
+ * @param allow - Garde la réécriture de cette règle, ou la refuse
+ * @param ctx - Optional type context for conditional rules
+ */
+export function applyRulesDeepOnceWhere(
+	rules: readonly Rule[],
+	node: MathNode,
+	allow: (ruleName: string) => boolean,
+	ctx?: TypeContext
+): MathNode {
+	const sorted = sortByPriority(rules);
+	return mapNode(node, (n) => {
+		for (const rule of sorted) {
+			const transformed = applyRule(rule, n, ctx);
+			if (transformed !== null) return allow(rule.name) ? transformed : n;
+		}
+		return n;
+	});
+}
+
 // =============================================================================
 // Fixpoint Application with Step Tracking
 // =============================================================================

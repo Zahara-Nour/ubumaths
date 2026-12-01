@@ -4,7 +4,7 @@ import { getBindingNode } from '../types';
 import { createRule } from '../rule';
 import { nodesEqual } from '../match';
 import { P } from '../builder';
-import { isPiConstant } from '../../guards';
+import { isDelimiter, isPiConstant } from '../../guards';
 import {
 	number,
 	sin,
@@ -234,16 +234,26 @@ export const trigLinearizationRules: Rule[] = [
 // NEGATIVE_ANGLE Group
 // ============================================================================
 
+/**
+ * L'angle sous le − de `sin(−x)`, sans ses parenthèses : `sin(−(π/6))` devient
+ * `−sin(π/6)`, pas `−sin((π/6))` (V88) — celles de la fonction suffisent, et la
+ * valeur remarquable ne lisait pas l'angle à travers elles.
+ */
+function negatedAngle(b: MatchBindings): MathNode {
+	const angle = get(b, 'x');
+	return isDelimiter(angle) ? angle.content : angle;
+}
+
 export const trigNegativeAngleRules: Rule[] = [
-	createRule(patFuncNeg('sin'), (b) => opposite(sin(get(b, 'x'))), {
+	createRule(patFuncNeg('sin'), (b) => opposite(sin(negatedAngle(b))), {
 		name: 'sin-negative',
 		group: 'NEGATIVE_ANGLE'
 	}),
-	createRule(patFuncNeg('cos'), (b) => cos(get(b, 'x')), {
+	createRule(patFuncNeg('cos'), (b) => cos(negatedAngle(b)), {
 		name: 'cos-negative',
 		group: 'NEGATIVE_ANGLE'
 	}),
-	createRule(patFuncNeg('tan'), (b) => opposite(tan(get(b, 'x'))), {
+	createRule(patFuncNeg('tan'), (b) => opposite(tan(negatedAngle(b))), {
 		name: 'tan-negative',
 		group: 'NEGATIVE_ANGLE'
 	})
@@ -561,6 +571,18 @@ const cosOverSinSimplify = createRule(
 	P.div(P.func('cos', [P._('a')]), P.func('sin', [P._('a')])),
 	(b) => divide(number('1'), tan(get(b, 'a')), 'fraction'),
 	{ name: 'cos-over-sin-simplify', group: 'QUOTIENT' }
+);
+
+/**
+ * `cot(a)·sin(a) = cos(a)`, car cot(a) = cos(a)/sin(a) (L64). Le domaine
+ * s'élargit (sin(a) ≠ 0 tombe) : `réduire` garde l'écriture, le bouton de
+ * l'Atelier montre `cos(a)` sous condition, comme pour `cos(a)/sin(a)·sin(a)`.
+ * Hors de `trigSimplifyRules` : `simplify()` n'introduit ni ne traite cot.
+ */
+export const cotTimesSinRule = createRule(
+	P.mul(P.func('cot', [P._('a')]), P.func('sin', [P._('a')])),
+	(b) => cos(get(b, 'a')),
+	{ name: 'cot-times-sin', group: 'QUOTIENT' }
 );
 
 export const trigSimplifyRules: Rule[] = [

@@ -121,6 +121,32 @@ describe('notion et type de série (bilan-chapitre)', () => {
 	});
 });
 
+describe('nom de groupe et partie (bilan-chapitre, PR 2)', () => {
+	const valid = { title: 'Arbres', grade: '1_SPE', items: [ITEM] };
+
+	it('espaces en trop retirés, vide → null (effacé)', () => {
+		const result = createSeriesSchema.safeParse({
+			...valid,
+			group_name: '  Arbres   pondérés ',
+			part_name: '   '
+		});
+		expect(result.success && result.data.group_name).toBe('Arbres pondérés');
+		expect(result.success && result.data.part_name).toBeNull();
+	});
+
+	it('refuse plus de 80 caractères', () => {
+		expect(createSeriesSchema.safeParse({ ...valid, group_name: 'x'.repeat(81) }).success).toBe(
+			false
+		);
+		expect(updateSeriesSchema.safeParse({ part_name: 'x'.repeat(81) }).success).toBe(false);
+	});
+
+	it('une modification du nom de groupe ou de la partie seule suffit', () => {
+		expect(updateSeriesSchema.safeParse({ group_name: 'Arbres' }).success).toBe(true);
+		expect(updateSeriesSchema.safeParse({ part_name: null }).success).toBe(true);
+	});
+});
+
 describe('evaluationSettingsSchema (B13, Q30)', () => {
 	it('Course aux nombres : temps obligatoire, converti en secondes', () => {
 		const result = evaluationSettingsSchema.safeParse({ form: 'course', time_limit_minutes: 7 });

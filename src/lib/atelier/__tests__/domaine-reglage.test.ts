@@ -548,6 +548,15 @@ describe('les limites, PR A (§ 5, David 2026-10-26)', () => {
 		expect(line(input).alternative?.label).toBe(`Simplifier pour ${condition}`);
 	});
 
+	// cot comme tan : `cot(x) ≠ 0` sous-entend `sin(x) ≠ 0`, qui n'est pas redit
+	it.each([
+		['.simplifier cot(x)/cot(x)', 'cot(x) ≠ 0'],
+		['.simplifier cot(x)-cot(x)', 'sin(x) ≠ 0'],
+		['.simplifier cot(x)sin(x)', 'sin(x) ≠ 0']
+	])('L64 — %s : « Simplifier pour %s »', (input, condition) => {
+		expect(line(input).alternative?.label).toBe(`Simplifier pour ${condition}`);
+	});
+
 	it.each([
 		['.simplifier (arctan(x)-1)/(arctan(x)-1) avec x ≠ tan(1)', '1'],
 		['.simplifier (arctan(x)-2)/(arctan(x)-2)', '1'],

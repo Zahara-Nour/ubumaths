@@ -28,6 +28,7 @@ import { getRuleDescription as getNormalizeRuleDescription } from '../normal/ste
 import { TIDY_RULE_DESCRIPTIONS, type TidyRule } from '../tidy';
 import type { MathNode } from '../types';
 import { toLatex } from '../latex-generator';
+import { decimalPointToComma } from '../decimal-comma';
 import { displayUnitsInLatex } from '../units/display';
 import type { Rational } from '../normal/types';
 import { isNegative, isZero } from '../normal/rational';
@@ -97,6 +98,9 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'tan-negative': 'Parité : tan(-x) = -tan(x)',
 	'sin-period-2pi': 'Périodicité : sin(x + 2π) = sin(x)',
 	'cos-period-2pi': 'Périodicité : cos(x + 2π) = cos(x)',
+	'sin-decimal-angle': 'Angle écrit en fraction de π',
+	'cos-decimal-angle': 'Angle écrit en fraction de π',
+	'tan-decimal-angle': 'Angle écrit en fraction de π',
 	'sin-remarkable-period': 'Périodicité : sin(x + 2π) = sin(x)',
 	'cos-remarkable-period': 'Périodicité : cos(x + 2π) = cos(x)',
 	'tan-remarkable-period': 'Périodicité : tan(x + π) = tan(x)',
@@ -104,6 +108,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'cos-remarkable-value': 'Valeur remarquable du cosinus',
 	'tan-remarkable-value': 'Valeur remarquable de la tangente',
 	'sin-over-cos': 'Définition : sin(x)/cos(x) = tan(x)',
+	'cot-times-sin': 'Définition : cot(x) = cos(x)/sin(x)',
 	'cos-over-sin': 'Définition : cos(x)/sin(x) = 1/tan(x)',
 	'double-angle-sin': "Formule de l'angle double : sin(2x) = 2 sin(x) cos(x)",
 	'sin-cos-product': 'Formule produit-somme : 2 sin(x) cos(x) = sin(2x)',
@@ -236,6 +241,10 @@ function identityTitle(before: MathNode): string | null {
 const PERIOD_EXPLANATION =
 	'Ajouter ou retirer un tour (2π) à l’angle ne change pas sa valeur : on ramène l’angle entre 0 et 2π.';
 
+/** Un angle décimal en fraction de π : la forme des angles remarquables. */
+const DECIMAL_ANGLE_EXPLANATION =
+	'Les angles remarquables s’écrivent avec une fraction de π : on écrit le coefficient décimal en fraction.';
+
 /** Les valeurs aux angles du cercle trigonométrique que l'on connaît. */
 const VALUE_EXPLANATION =
 	'Aux angles remarquables (0, π/6, π/4, π/3, π/2 et leurs symétriques), sinus, cosinus et tangente ont une valeur exacte connue.';
@@ -266,6 +275,16 @@ function remarkableValuesTitle(step: PedagogicalSimplifyStep): string {
 	if (written.length === 1) return `On utilise une valeur remarquable : ${written[0]}`;
 	const last = written[written.length - 1];
 	return `On utilise des valeurs remarquables : ${written.slice(0, -1).join(', ')} et ${last}`;
+}
+
+/** « On écrit l’angle en fraction de π : $0{,}5\pi = \dfrac{\pi}{2}$ » (L69). */
+function decimalAngleTitle(step: PedagogicalSimplifyStep): string {
+	const angle = (node: MathNode) => (node.type === 'function' ? node.args[0] : undefined);
+	const before = angle(step.before);
+	const after = angle(step.after);
+	if (before === undefined || after === undefined) return step.description;
+	const written = `${decimalPointToComma(toLatex(before))} = ${toLatex(after)}`;
+	return `On écrit l’angle en fraction de π : $${written}$`;
 }
 
 /** Le titre d'identité avec a et b, sinon le titre d'origine (motif symbolique, plusieurs lettres). */
@@ -356,6 +375,9 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	'cos-negative': () => 'cos est paire : cos(-x) = cos(x)',
 	'sin-period-2pi': () => 'sin est 2π-périodique',
 	'cos-period-2pi': () => 'cos est 2π-périodique',
+	'sin-decimal-angle': decimalAngleTitle,
+	'cos-decimal-angle': decimalAngleTitle,
+	'tan-decimal-angle': decimalAngleTitle,
 	'sin-remarkable-period': () => 'sin est 2π-périodique',
 	'cos-remarkable-period': () => 'cos est 2π-périodique',
 	'tan-remarkable-period': () => 'tan est π-périodique',
@@ -363,6 +385,7 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	'cos-remarkable-value': remarkableValuesTitle,
 	'tan-remarkable-value': remarkableValuesTitle,
 	'sin-over-cos': () => 'sin(x)/cos(x) = tan(x)',
+	'cot-times-sin': () => 'On utilise cot(x) = cos(x)/sin(x)',
 	// log/exp
 	'ln-exp': () => 'ln et exp sont réciproques : ln(eˣ) = x',
 	'exp-ln': () => 'ln et exp sont réciproques : exp(ln(x)) = x',
@@ -494,6 +517,9 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 	pythagorean: () => 'L’identité fondamentale : pour tout x réel, sin²(x) + cos²(x) = 1.',
 	'sin-negative': () => 'La fonction sinus est impaire : sin(-x) = -sin(x).',
 	'cos-negative': () => 'La fonction cosinus est paire : cos(-x) = cos(x).',
+	'sin-decimal-angle': () => DECIMAL_ANGLE_EXPLANATION,
+	'cos-decimal-angle': () => DECIMAL_ANGLE_EXPLANATION,
+	'tan-decimal-angle': () => DECIMAL_ANGLE_EXPLANATION,
 	'sin-remarkable-period': () => PERIOD_EXPLANATION,
 	'cos-remarkable-period': () => PERIOD_EXPLANATION,
 	'tan-remarkable-period': () =>
