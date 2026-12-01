@@ -9,13 +9,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, lot 4 écrit et vérifié (§ 7), pas encore de PR._
+_Mis à jour le 2026-12-01, lot 4 écrit, vérifié, captures regardées ; PR des fichiers ouverte._
 
-- **État** : lots 1-3 publiés. Lot 4 (probabilités, 7 modèles) écrit, vérifié en Python (0 problème), simulation
-  `create-questions` 7/7, formules 0 problème, aperçu Playwright 167/167. Commité sur la branche, pas de PR.
-- **Prochaine action** : regarder les captures `.captures/lot4/captures/` (énoncés clair/sombre), puis PR des
-  fichiers (revue : aucune, contenu ; `Doc-inchangée: contenu`), CI, merge ; ensuite § 6 de couvrir-un-niveau
-  (brouillons créés par David, migration de rangement, relecture, publication) comme les lots 1-3. Dernier lot.
+- **État** : lots 1-3 publiés. Lot 4 (probabilités, 7 modèles) vérifié (§ 7 : Python, simulation 7/7, formules,
+  aperçu 167/167, captures regardées). PR des fichiers ouverte (revue : aucune, contenu).
+- **Prochaine action** : CI verte → merge ; puis § 6 de couvrir-un-niveau comme le lot 3 (§ 6 ter) : brouillons
+  créés par David (`create-questions --publier`), worktree de rangement, migration nœud + tags, relecture,
+  publication. Dernier lot.
 - **En attente de David** : rien.
 - **Pièges en cours** : serveur de dev du worktree peut-être encore sur 5178 (`lsof -ti tcp:5178`) ; marche
   aléatoire : erreurs qui passent sur d'autres graines (§ 7), sans effet dans la case ; `create-questions
@@ -274,4 +274,6 @@ Vérifications :
   JSON) : 84 distinctes, accolades équilibrées, 0 refusée par `validateLatex` (`mathlive/ssr`).
 - **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec, config et `cas.py` dans
   `.captures/lot4/` du worktree, serveur lancé à la main sur 5178) : 21 solutions et 42 variantes justes → « Juste »,
-  104 erreurs typiques → « Faux » : 167/167 (5,8 min). Captures (`.captures/lot4/captures/`) pas encore regardées.
+  104 erreurs typiques → « Faux » : 167/167 (5,8 min). Captures (`.captures/lot4/captures/`) regardées le 2026-12-01 : énoncés, formules,
+  code et cadres juste/faux lisibles en clair et en sombre. Seul détail, hors du lot : le rendu coupe la ligne après
+  « l' » (« D'après l' / inégalité », 05-bienayme), le texte source est juste.
