@@ -1,0 +1,1841 @@
+{
+	"title": "Reconnaître la famille d'une courbe",
+	"description": "Reconnaître la forme d'une courbe de fonction (droite, parabole, hyperbole, courbe en S) : choisir l'expression d'une courbe tracée parmi quatre, ou la courbe d'une expression parmi quatre tracés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-327"
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe représentative d'une fonction $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{if:fam==0|({{a1}})*x+({{b1}})|{{if:fam==1|({{a2}})*(x-({{h2}}))^2+({{k2}})|{{if:fam==2|({{a3}})/x|({{s4}})*x^3/{{d4}}}}}}}}   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe représentative de la fonction f dans un repère gradué de 1 en 1.\n```\n\nQuelle expression est celle de $f(x)$ ?\n\n```choix\n- $ f(x)={{if:abs(a1)==1|{{if:a1<0|-}}|{{a1}}}}x{{if:b1!=0|{{b1;+}}}} $\n- $ f(x)={{if:abs(a2)==1|{{if:a2<0|-}}|{{a2}}}}{{if:h2==0|x^2|\\left(x{{hn;+}}\\right)^2}}{{if:k2!=0|{{k2;+}}}} $\n- $ f(x)=\\dfrac{ {{a3}} }{x} $\n- $ f(x)={{if:s4<0|-}}\\dfrac{x^3}{ {{d4}} } $\n```",
+			"variables": [
+				{
+					"name": "fam",
+					"expression": "0..3"
+				},
+				{
+					"name": "a1",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "b1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "a2",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "h2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "hn",
+					"expression": "eval:-h2"
+				},
+				{
+					"name": "a3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "s4",
+					"expression": "1|-1"
+				},
+				{
+					"name": "d4",
+					"expression": "2|4"
+				}
+			],
+			"conditions": ["abs(a2) == 1 or a2*k2 <= 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{fam}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est {{if:fam==0|une **droite** : c'est la courbe d'une fonction **affine** $x\\mapsto ax+b$|{{if:fam==1|une **parabole** (en forme de U, ou de U renversé), symétrique par rapport à une droite verticale : c'est la courbe d'une fonction de la forme $x\\mapsto a(x-h)^2+k$|{{if:fam==2|une **hyperbole** : deux branches séparées, de part et d'autre de l'axe des ordonnées, qui s'approchent des axes sans les couper : c'est la courbe de $x\\mapsto \\dfrac{a}{x}$|une courbe en **S** étiré, qui passe par l'origine et la traverse : c'est la courbe de $x\\mapsto ax^3$}}}}}}.",
+					"La bonne expression est donc {{if:fam==0|$ f(x)={{if:abs(a1)==1|{{if:a1<0|-}}|{{a1}}}}x{{if:b1!=0|{{b1;+}}}} $|{{if:fam==1|$ f(x)={{if:abs(a2)==1|{{if:a2<0|-}}|{{a2}}}}{{if:h2==0|x^2|\\left(x{{hn;+}}\\right)^2}}{{if:k2!=0|{{k2;+}}}} $|{{if:fam==2|$ f(x)=\\dfrac{ {{a3}} }{x} $|$ f(x)={{if:s4<0|-}}\\dfrac{x^3}{ {{d4}} } $}}}}}}.",
+					"Les trois autres expressions ont une autre famille de courbe : une expression de la forme $ax+b$ donne une droite, $a(x-h)^2+k$ une parabole, $\\dfrac{a}{x}$ une hyperbole, $ax^3$ une courbe en S. Ce sont **les formes** qui permettent de reconnaître la famille, pas les nombres."
+				]
+			},
+			"hint": "Avant de regarder les nombres, regarde la forme de la courbe : une droite, une courbe en U, deux branches séparées ou une courbe en S ? Associe cette forme à l'écriture de $f(x)$."
+		},
+		{
+			"statement": "Voici quatre courbes tracées dans le même repère.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nu(x) = ({{a1}})*x+({{b1}})   {{if:l0==0|bleu|{{if:l0==1|rouge|{{if:l0==2|vert|orange}}}}}}   nom=C_{{n0}}\nv(x) = ({{a2}})*(x-({{h2}}))^2+({{k2}})   {{if:l1==0|bleu|{{if:l1==1|rouge|{{if:l1==2|vert|orange}}}}}}   nom=C_{{n1}}\nw(x) = ({{a3}})/x   {{if:l2==0|bleu|{{if:l2==1|rouge|{{if:l2==2|vert|orange}}}}}}   nom=C_{{n2}}\nz(x) = ({{s4}})*x^3/{{d4}}   {{if:l3==0|bleu|{{if:l3==1|rouge|{{if:l3==2|vert|orange}}}}}}   nom=C_{{n3}}\ntaille: moyenne\ndescription: Quatre courbes de couleurs différentes, nommées C_1 à C_4, tracées dans un repère gradué de 1 en 1.\n```\n\nQuelle courbe est la représentation graphique de la fonction $f$ définie par {{if:fam==0|$ f(x)={{if:abs(a1)==1|{{if:a1<0|-}}|{{a1}}}}x{{if:b1!=0|{{b1;+}}}} $|{{if:fam==1|$ f(x)={{if:abs(a2)==1|{{if:a2<0|-}}|{{a2}}}}{{if:h2==0|x^2|\\left(x{{hn;+}}\\right)^2}}{{if:k2!=0|{{k2;+}}}} $|{{if:fam==2|$ f(x)=\\dfrac{ {{a3}} }{x} $|$ f(x)={{if:s4<0|-}}\\dfrac{x^3}{ {{d4}} } $}}}}}} ?\n\n```choix\nmelanger: non\n- $C_1$\n- $C_2$\n- $C_3$\n- $C_4$\n```",
+			"variables": [
+				{
+					"name": "fam",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				},
+				{
+					"name": "q",
+					"expression": "0..1"
+				},
+				{
+					"name": "a1",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "b1",
+					"expression": "-3..3"
+				},
+				{
+					"name": "a2",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "h2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k2",
+					"expression": "-3..3"
+				},
+				{
+					"name": "hn",
+					"expression": "eval:-h2"
+				},
+				{
+					"name": "a3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "s4",
+					"expression": "1|-1"
+				},
+				{
+					"name": "d4",
+					"expression": "2|4"
+				},
+				{
+					"name": "l0",
+					"expression": "eval:mod(p+0*(1+2*q),4)"
+				},
+				{
+					"name": "l1",
+					"expression": "eval:mod(p+1*(1+2*q),4)"
+				},
+				{
+					"name": "l2",
+					"expression": "eval:mod(p+2*(1+2*q),4)"
+				},
+				{
+					"name": "l3",
+					"expression": "eval:mod(p+3*(1+2*q),4)"
+				},
+				{
+					"name": "n0",
+					"expression": "eval:l0+1"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:l1+1"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:l2+1"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:l3+1"
+				},
+				{
+					"name": "ok",
+					"expression": "eval:mod(p+fam*(1+2*q),4)"
+				},
+				{
+					"name": "okn",
+					"expression": "eval:ok+1"
+				}
+			],
+			"conditions": ["abs(a2) == 1 or a2*k2 <= 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{ok}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction $f$ est de la forme {{if:fam==0|$ax+b$|{{if:fam==1|$a(x-h)^2+k$|{{if:fam==2|$\\dfrac{a}{x}$|$ax^3$}}}}}} : sa courbe est {{if:fam==0|une **droite**|{{if:fam==1|une **parabole** (en forme de U, ou de U renversé), symétrique par rapport à une droite verticale|{{if:fam==2|une **hyperbole** : deux branches séparées, de part et d'autre de l'axe des ordonnées, qui s'approchent des axes sans les couper|une courbe en **S** étiré, qui passe par l'origine et la traverse}}}}}}.",
+					"Parmi les quatre tracés, c'est $\\textcolor{{{color:primary.0}}}{C_{ {{okn}} }}$ qui a cette forme. Les trois autres tracés sont de familles différentes : les quatre courbes sont une droite, une parabole, une hyperbole et une courbe en S."
+				]
+			},
+			"hint": "Pour chaque tracé, repère sa forme : une droite, une courbe en U, deux branches séparées ou une courbe en S. Demande-toi laquelle correspond à l'écriture de $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Courbe tracée : droite : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Courbe tracée : droite : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Courbe tracée : droite : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Courbe tracée : droite : erreur, la proposition 4",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Courbe tracée : droite : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Courbe tracée : parabole : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "1",
+				"h2": "1",
+				"k2": "-2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Courbe tracée : parabole : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "1",
+				"h2": "1",
+				"k2": "-2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Courbe tracée : parabole : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "1",
+				"h2": "1",
+				"k2": "-2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Courbe tracée : parabole : erreur, la proposition 4",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "1",
+				"h2": "1",
+				"k2": "-2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Courbe tracée : parabole : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "1",
+				"h2": "1",
+				"k2": "-2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Courbe tracée : hyperbole : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "4",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "4",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "4",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole : erreur, la proposition 4",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "4",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "4",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Courbe tracée : cubique : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "-1",
+				"h2": "2",
+				"k2": "1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Courbe tracée : cubique : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "-1",
+				"h2": "2",
+				"k2": "1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Courbe tracée : cubique : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "-1",
+				"h2": "2",
+				"k2": "1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Courbe tracée : cubique : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "-1",
+				"h2": "2",
+				"k2": "1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Courbe tracée : cubique : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "-1",
+				"h2": "2",
+				"k2": "1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "-1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Courbe tracée : hyperbole (a < 0) : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "-2",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-3",
+				"hn": "0",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole (a < 0) : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "-2",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-3",
+				"hn": "0",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole (a < 0) : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "-2",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-3",
+				"hn": "0",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole (a < 0) : erreur, la proposition 4",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "-2",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-3",
+				"hn": "0",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Courbe tracée : hyperbole (a < 0) : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "2",
+				"a1": "-2",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-3",
+				"hn": "0",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Courbe tracée : droite (décroissante) : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "-1",
+				"b1": "0",
+				"a2": "-1",
+				"h2": "0",
+				"k2": "2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Courbe tracée : droite (décroissante) : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "-1",
+				"b1": "0",
+				"a2": "-1",
+				"h2": "0",
+				"k2": "2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Courbe tracée : droite (décroissante) : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "-1",
+				"b1": "0",
+				"a2": "-1",
+				"h2": "0",
+				"k2": "2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Courbe tracée : droite (décroissante) : erreur, la proposition 4",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "-1",
+				"b1": "0",
+				"a2": "-1",
+				"h2": "0",
+				"k2": "2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Courbe tracée : droite (décroissante) : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "0",
+				"a1": "-1",
+				"b1": "0",
+				"a2": "-1",
+				"h2": "0",
+				"k2": "2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Courbe tracée : parabole : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "2",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Courbe tracée : parabole : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "2",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Courbe tracée : parabole : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "2",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Courbe tracée : parabole : erreur, la proposition 4",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "2",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Courbe tracée : parabole : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "2",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "1",
+				"s4": "1",
+				"d4": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Expression droite, rotation 0, inversion 0 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2",
+				"p": "0",
+				"q": "0",
+				"l0": "0",
+				"n0": "1",
+				"l1": "1",
+				"n1": "2",
+				"l2": "2",
+				"n2": "3",
+				"l3": "3",
+				"n3": "4",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Expression droite, rotation 0, inversion 0 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2",
+				"p": "0",
+				"q": "0",
+				"l0": "0",
+				"n0": "1",
+				"l1": "1",
+				"n1": "2",
+				"l2": "2",
+				"n2": "3",
+				"l3": "3",
+				"n3": "4",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Expression droite, rotation 0, inversion 0 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2",
+				"p": "0",
+				"q": "0",
+				"l0": "0",
+				"n0": "1",
+				"l1": "1",
+				"n1": "2",
+				"l2": "2",
+				"n2": "3",
+				"l3": "3",
+				"n3": "4",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Expression droite, rotation 0, inversion 0 : erreur, la proposition 4",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2",
+				"p": "0",
+				"q": "0",
+				"l0": "0",
+				"n0": "1",
+				"l1": "1",
+				"n1": "2",
+				"l2": "2",
+				"n2": "3",
+				"l3": "3",
+				"n3": "4",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Expression droite, rotation 0, inversion 0 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "0",
+				"a1": "2",
+				"b1": "-1",
+				"a2": "1",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "3",
+				"s4": "1",
+				"d4": "2",
+				"p": "0",
+				"q": "0",
+				"l0": "0",
+				"n0": "1",
+				"l1": "1",
+				"n1": "2",
+				"l2": "2",
+				"n2": "3",
+				"l3": "3",
+				"n3": "4",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Expression parabole, rotation 1, inversion 1 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "-1",
+				"h2": "1",
+				"k2": "2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4",
+				"p": "1",
+				"q": "1",
+				"l0": "1",
+				"n0": "2",
+				"l1": "0",
+				"n1": "1",
+				"l2": "3",
+				"n2": "4",
+				"l3": "2",
+				"n3": "3",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Expression parabole, rotation 1, inversion 1 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "-1",
+				"h2": "1",
+				"k2": "2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4",
+				"p": "1",
+				"q": "1",
+				"l0": "1",
+				"n0": "2",
+				"l1": "0",
+				"n1": "1",
+				"l2": "3",
+				"n2": "4",
+				"l3": "2",
+				"n3": "3",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Expression parabole, rotation 1, inversion 1 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "-1",
+				"h2": "1",
+				"k2": "2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4",
+				"p": "1",
+				"q": "1",
+				"l0": "1",
+				"n0": "2",
+				"l1": "0",
+				"n1": "1",
+				"l2": "3",
+				"n2": "4",
+				"l3": "2",
+				"n3": "3",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Expression parabole, rotation 1, inversion 1 : erreur, la proposition 4",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "-1",
+				"h2": "1",
+				"k2": "2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4",
+				"p": "1",
+				"q": "1",
+				"l0": "1",
+				"n0": "2",
+				"l1": "0",
+				"n1": "1",
+				"l2": "3",
+				"n2": "4",
+				"l3": "2",
+				"n3": "3",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Expression parabole, rotation 1, inversion 1 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "-1",
+				"b1": "2",
+				"a2": "-1",
+				"h2": "1",
+				"k2": "2",
+				"hn": "-1",
+				"a3": "-2",
+				"s4": "-1",
+				"d4": "4",
+				"p": "1",
+				"q": "1",
+				"l0": "1",
+				"n0": "2",
+				"l1": "0",
+				"n1": "1",
+				"l2": "3",
+				"n2": "4",
+				"l3": "2",
+				"n3": "3",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Expression hyperbole, rotation 2, inversion 0 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "2",
+				"p": "2",
+				"q": "0",
+				"l0": "2",
+				"n0": "3",
+				"l1": "3",
+				"n1": "4",
+				"l2": "0",
+				"n2": "1",
+				"l3": "1",
+				"n3": "2",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Expression hyperbole, rotation 2, inversion 0 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "2",
+				"p": "2",
+				"q": "0",
+				"l0": "2",
+				"n0": "3",
+				"l1": "3",
+				"n1": "4",
+				"l2": "0",
+				"n2": "1",
+				"l3": "1",
+				"n3": "2",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Expression hyperbole, rotation 2, inversion 0 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "2",
+				"p": "2",
+				"q": "0",
+				"l0": "2",
+				"n0": "3",
+				"l1": "3",
+				"n1": "4",
+				"l2": "0",
+				"n2": "1",
+				"l3": "1",
+				"n3": "2",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Expression hyperbole, rotation 2, inversion 0 : erreur, la proposition 4",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "2",
+				"p": "2",
+				"q": "0",
+				"l0": "2",
+				"n0": "3",
+				"l1": "3",
+				"n1": "4",
+				"l2": "0",
+				"n2": "1",
+				"l3": "1",
+				"n3": "2",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Expression hyperbole, rotation 2, inversion 0 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "2",
+				"a1": "1",
+				"b1": "0",
+				"a2": "-2",
+				"h2": "-1",
+				"k2": "2",
+				"hn": "1",
+				"a3": "-3",
+				"s4": "1",
+				"d4": "2",
+				"p": "2",
+				"q": "0",
+				"l0": "2",
+				"n0": "3",
+				"l1": "3",
+				"n1": "4",
+				"l2": "0",
+				"n2": "1",
+				"l3": "1",
+				"n3": "2",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Expression cubique, rotation 3, inversion 1 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "1",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "4",
+				"s4": "-1",
+				"d4": "4",
+				"p": "3",
+				"q": "1",
+				"l0": "3",
+				"n0": "4",
+				"l1": "2",
+				"n1": "3",
+				"l2": "1",
+				"n2": "2",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Expression cubique, rotation 3, inversion 1 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "1",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "4",
+				"s4": "-1",
+				"d4": "4",
+				"p": "3",
+				"q": "1",
+				"l0": "3",
+				"n0": "4",
+				"l1": "2",
+				"n1": "3",
+				"l2": "1",
+				"n2": "2",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Expression cubique, rotation 3, inversion 1 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "1",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "4",
+				"s4": "-1",
+				"d4": "4",
+				"p": "3",
+				"q": "1",
+				"l0": "3",
+				"n0": "4",
+				"l1": "2",
+				"n1": "3",
+				"l2": "1",
+				"n2": "2",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Expression cubique, rotation 3, inversion 1 : erreur, la proposition 4",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "1",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "4",
+				"s4": "-1",
+				"d4": "4",
+				"p": "3",
+				"q": "1",
+				"l0": "3",
+				"n0": "4",
+				"l1": "2",
+				"n1": "3",
+				"l2": "1",
+				"n2": "2",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Expression cubique, rotation 3, inversion 1 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "-2",
+				"b1": "3",
+				"a2": "1",
+				"h2": "2",
+				"k2": "-1",
+				"hn": "-2",
+				"a3": "4",
+				"s4": "-1",
+				"d4": "4",
+				"p": "3",
+				"q": "1",
+				"l0": "3",
+				"n0": "4",
+				"l1": "2",
+				"n1": "3",
+				"l2": "1",
+				"n2": "2",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Expression cubique, rotation 1, inversion 0 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "1",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2",
+				"p": "1",
+				"q": "0",
+				"l0": "1",
+				"n0": "2",
+				"l1": "2",
+				"n1": "3",
+				"l2": "3",
+				"n2": "4",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Expression cubique, rotation 1, inversion 0 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "1",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2",
+				"p": "1",
+				"q": "0",
+				"l0": "1",
+				"n0": "2",
+				"l1": "2",
+				"n1": "3",
+				"l2": "3",
+				"n2": "4",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Expression cubique, rotation 1, inversion 0 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "1",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2",
+				"p": "1",
+				"q": "0",
+				"l0": "1",
+				"n0": "2",
+				"l1": "2",
+				"n1": "3",
+				"l2": "3",
+				"n2": "4",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Expression cubique, rotation 1, inversion 0 : erreur, la proposition 4",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "1",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2",
+				"p": "1",
+				"q": "0",
+				"l0": "1",
+				"n0": "2",
+				"l1": "2",
+				"n1": "3",
+				"l2": "3",
+				"n2": "4",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Expression cubique, rotation 1, inversion 0 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "3",
+				"a1": "1",
+				"b1": "1",
+				"a2": "2",
+				"h2": "0",
+				"k2": "-2",
+				"hn": "0",
+				"a3": "2",
+				"s4": "1",
+				"d4": "2",
+				"p": "1",
+				"q": "0",
+				"l0": "1",
+				"n0": "2",
+				"l1": "2",
+				"n1": "3",
+				"l2": "3",
+				"n2": "4",
+				"l3": "0",
+				"n3": "1",
+				"ok": "0",
+				"okn": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Expression parabole, rotation 2, inversion 1 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "-2",
+				"h2": "1",
+				"k2": "3",
+				"hn": "-1",
+				"a3": "-4",
+				"s4": "1",
+				"d4": "4",
+				"p": "2",
+				"q": "1",
+				"l0": "2",
+				"n0": "3",
+				"l1": "1",
+				"n1": "2",
+				"l2": "0",
+				"n2": "1",
+				"l3": "3",
+				"n3": "4",
+				"ok": "1",
+				"okn": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Expression parabole, rotation 2, inversion 1 : erreur, la proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "-2",
+				"h2": "1",
+				"k2": "3",
+				"hn": "-1",
+				"a3": "-4",
+				"s4": "1",
+				"d4": "4",
+				"p": "2",
+				"q": "1",
+				"l0": "2",
+				"n0": "3",
+				"l1": "1",
+				"n1": "2",
+				"l2": "0",
+				"n2": "1",
+				"l3": "3",
+				"n3": "4",
+				"ok": "1",
+				"okn": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Expression parabole, rotation 2, inversion 1 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "-2",
+				"h2": "1",
+				"k2": "3",
+				"hn": "-1",
+				"a3": "-4",
+				"s4": "1",
+				"d4": "4",
+				"p": "2",
+				"q": "1",
+				"l0": "2",
+				"n0": "3",
+				"l1": "1",
+				"n1": "2",
+				"l2": "0",
+				"n2": "1",
+				"l3": "3",
+				"n3": "4",
+				"ok": "1",
+				"okn": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Expression parabole, rotation 2, inversion 1 : erreur, la proposition 4",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "-2",
+				"h2": "1",
+				"k2": "3",
+				"hn": "-1",
+				"a3": "-4",
+				"s4": "1",
+				"d4": "4",
+				"p": "2",
+				"q": "1",
+				"l0": "2",
+				"n0": "3",
+				"l1": "1",
+				"n1": "2",
+				"l2": "0",
+				"n2": "1",
+				"l3": "3",
+				"n3": "4",
+				"ok": "1",
+				"okn": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Expression parabole, rotation 2, inversion 1 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"fam": "1",
+				"a1": "2",
+				"b1": "-2",
+				"a2": "-2",
+				"h2": "1",
+				"k2": "3",
+				"hn": "-1",
+				"a3": "-4",
+				"s4": "1",
+				"d4": "4",
+				"p": "2",
+				"q": "1",
+				"l0": "2",
+				"n0": "3",
+				"l1": "1",
+				"n1": "2",
+				"l2": "0",
+				"n2": "1",
+				"l3": "3",
+				"n3": "4",
+				"ok": "1",
+				"okn": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		}
+	]
+}

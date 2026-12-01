@@ -1,0 +1,1410 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-348"
+	},
+	"title": "Signes de m et p lus sur une droite",
+	"description": "Sans aucune graduation : lire sur une droite les signes de m et de p (y = mx + p), retrouver la droite d'après ces signes parmi quatre tracés, ou choisir son équation parmi quatre aux mêmes nombres et aux signes changés ; p = 0 (droite par l'origine) se rencontre une fois sur cinq.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour équation réduite $y=mx+p$. Elle est tracée dans un repère dont on n'a pas écrit les graduations.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\ntaille: moyenne\ndescription: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n```\n\nQue peut-on dire des signes de $m$ et de $p$ ?\n\n````choix\n- {{if:z>0|$m>0$ et $p>0$|$m{{if:sm==1|>|<}}0$ et $p=0$}}\n- {{if:z>0|$m>0$ et $p<0$|$m{{if:sm==1|<|>}}0$ et $p=0$}}\n- {{if:z>0|$m<0$ et $p>0$|$m{{if:sm==1|>|<}}0$ et $p>0$}}\n- {{if:z>0|$m<0$ et $p<0$|$m{{if:sm==1|>|<}}0$ et $p<0$}}\n````",
+			"variables": [
+				{
+					"name": "sm",
+					"expression": "0..1"
+				},
+				{
+					"name": "z",
+					"expression": "0..4"
+				},
+				{
+					"name": "sp",
+					"expression": "0..1"
+				},
+				{
+					"name": "am",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "ap",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:(2*sm-1)*am"
+				},
+				{
+					"name": "p",
+					"expression": "eval:min(z,1)*(2*sp-1)*ap"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:min(z,1)*(2*(1-sm)+(1-sp))}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le signe de $m$ se lit sur le sens de la droite, celui de $p$ sur l'endroit où elle coupe l'axe des ordonnées : aucune graduation n'est nécessaire.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\npoints: A(0 ; {{p}})\ntaille: moyenne\ndescription: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n```",
+					"La droite {{if:sm==1|**monte**|**descend**}} quand on la parcourt de gauche à droite : son coefficient directeur est $\\textcolor{{{color:primary.0}}}{ {{if:sm==1|m>0|m<0}} }$. {{if:z>0|Elle coupe l'axe des ordonnées {{if:sp==1|**au-dessus**|**en dessous**}} de l'origine : $\\textcolor{{{color:primary.0}}}{ {{if:sp==1|p>0|p<0}} }$.|Elle passe par l'origine $O$ : $\\textcolor{{{color:primary.0}}}{ p=0 }$.}}"
+				]
+			},
+			"hint": "Le signe de $m$ se lit sur le sens de la droite, de gauche à droite ; celui de $p$ à l'endroit où elle coupe l'axe des ordonnées, par rapport à l'origine. Pense aussi au cas où elle passe par l'origine."
+		},
+		{
+			"statement": "Une fonction affine $f$ est définie par $f(x)=mx+p$, avec $m{{if:sm==1|>|<}}0$ et $p{{if:sp==1|>|<}}0$.\n\nLes quatre droites ci-dessous sont tracées dans des repères dont on n'a pas écrit les graduations. Laquelle représente $f$ ?\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 100 ; 100\n  axes: x = x ; y = y\n  f(x) = ({{a0}})*x+({{b0}})   bleu\n  taille: petite\n  description: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 100 ; 100\n  axes: x = x ; y = y\n  f(x) = ({{a1}})*x+(-{{b1}})   bleu\n  taille: petite\n  description: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 100 ; 100\n  axes: x = x ; y = y\n  f(x) = (-{{a2}})*x+({{b2}})   bleu\n  taille: petite\n  description: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 100 ; 100\n  axes: x = x ; y = y\n  f(x) = (-{{a3}})*x+(-{{b3}})   bleu\n  taille: petite\n  description: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n  ```\n````",
+			"variables": [
+				{
+					"name": "sm",
+					"expression": "0..1"
+				},
+				{
+					"name": "sp",
+					"expression": "0..1"
+				},
+				{
+					"name": "a0",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "a1",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "a2",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "a3",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "b0",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "b1",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "b2",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "b3",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "ao",
+					"expression": "eval:sm*(sp*a0+(1-sp)*a1)+(1-sm)*(sp*a2+(1-sp)*a3)"
+				},
+				{
+					"name": "bo",
+					"expression": "eval:sm*(sp*b0+(1-sp)*b1)+(1-sm)*(sp*b2+(1-sp)*b3)"
+				},
+				{
+					"name": "mo",
+					"expression": "eval:(2*sm-1)*ao"
+				},
+				{
+					"name": "po",
+					"expression": "eval:(2*sp-1)*bo"
+				}
+			],
+			"conditions": ["a0 != a1", "a2 != a3", "b0 != b2", "b1 != b3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(1-sm)+(1-sp)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $m{{if:sm==1|>|<}}0$, la droite {{if:sm==1|**monte**|**descend**}} de gauche à droite ; avec $p{{if:sp==1|>|<}}0$, elle coupe l'axe des ordonnées {{if:sp==1|**au-dessus**|**en dessous**}} de l'origine.",
+					"Une seule des quatre droites a ces deux caractéristiques :",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{mo}})*x+({{po}})   bleu   nom=d\npoints: A(0 ; {{po}})\ntaille: moyenne\ndescription: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n```"
+				]
+			},
+			"hint": "Cherche d'abord les droites qui {{if:sm==1|montent|descendent}} de gauche à droite, puis regarde où celles qui restent coupent l'axe des ordonnées par rapport à l'origine."
+		},
+		{
+			"statement": "La droite $d$ est tracée dans un repère dont on n'a pas écrit les graduations.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\ntaille: moyenne\ndescription: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n```\n\nParmi ces équations, laquelle est celle de $d$ ?\n\n````choix\n- {{if:z>0|$y={{am}}x+{{ap}}$|$y={{eval:(2*sm-1)*am}}x$}}\n- {{if:z>0|$y={{am}}x-{{ap}}$|$y={{eval:(1-2*sm)*am}}x$}}\n- {{if:z>0|$y=-{{am}}x+{{ap}}$|$y={{eval:(2*sm-1)*am}}x+{{ap}}$}}\n- {{if:z>0|$y=-{{am}}x-{{ap}}$|$y={{eval:(2*sm-1)*am}}x-{{ap}}$}}\n````",
+			"variables": [
+				{
+					"name": "sm",
+					"expression": "0..1"
+				},
+				{
+					"name": "z",
+					"expression": "0..4"
+				},
+				{
+					"name": "sp",
+					"expression": "0..1"
+				},
+				{
+					"name": "am",
+					"expression": "2|3"
+				},
+				{
+					"name": "ap",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:(2*sm-1)*am"
+				},
+				{
+					"name": "p",
+					"expression": "eval:min(z,1)*(2*sp-1)*ap"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:min(z,1)*(2*(1-sm)+(1-sp))}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres sont les mêmes dans les quatre équations : seuls les signes changent. Il suffit donc de lire le signe de $m$ et celui de $p$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\npoints: A(0 ; {{p}})\ntaille: moyenne\ndescription: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n```",
+					"La droite {{if:sm==1|**monte**|**descend**}} quand on la parcourt de gauche à droite : son coefficient directeur est $\\textcolor{{{color:primary.0}}}{ {{if:sm==1|m>0|m<0}} }$. {{if:z>0|Elle coupe l'axe des ordonnées {{if:sp==1|**au-dessus**|**en dessous**}} de l'origine : $\\textcolor{{{color:primary.0}}}{ {{if:sp==1|p>0|p<0}} }$.|Elle passe par l'origine $O$ : $\\textcolor{{{color:primary.0}}}{ p=0 }$.}}",
+					"L'équation de $d$ est donc $\\textcolor{{{color:primary.0}}}{ y={{eval:m}}x{{if:p!=0|{{p;+}}}} }$."
+				]
+			},
+			"hint": "Les quatre équations ont les mêmes nombres : seuls les signes changent. Lis le sens de la droite pour le signe de $m$, et l'endroit où elle coupe l'axe des ordonnées pour celui de $p$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "m > 0, p > 0 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, proposition 1 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, proposition 2 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, proposition 3 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m > 0, p > 0 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "m > 0, p < 0 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "1",
+				"ap": "2",
+				"m": "1",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, proposition 0 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "1",
+				"ap": "2",
+				"m": "1",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, proposition 2 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "1",
+				"ap": "2",
+				"m": "1",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, proposition 3 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "1",
+				"ap": "2",
+				"m": "1",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m > 0, p < 0 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "1",
+				"ap": "2",
+				"m": "1",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "m < 0, p > 0 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, proposition 0 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, proposition 1 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, proposition 3 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m < 0, p > 0 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "m < 0, p < 0 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "3",
+				"sp": "0",
+				"am": "2",
+				"ap": "3",
+				"m": "-2",
+				"p": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m < 0, p < 0 : erreur, proposition 0 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "3",
+				"sp": "0",
+				"am": "2",
+				"ap": "3",
+				"m": "-2",
+				"p": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : erreur, proposition 1 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : erreur, proposition 2 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : erreur, proposition 3 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "droite qui descend par l'origine (p = 0) : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "0",
+				"sp": "0",
+				"am": "1",
+				"ap": "2",
+				"m": "-1",
+				"p": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "droite qui descend par l'origine (p = 0) : erreur, proposition 1 choisie",
+			"variationIndex": 0,
+			"variables": {
+				"sm": "0",
+				"z": "0",
+				"sp": "0",
+				"am": "1",
+				"ap": "2",
+				"m": "-1",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p > 0 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, proposition 1 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, proposition 2 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, proposition 3 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m > 0, p > 0 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "3"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "m > 0, p < 0 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "2",
+				"ap": "2",
+				"m": "2",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, proposition 0 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "2",
+				"ap": "2",
+				"m": "2",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, proposition 2 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "2",
+				"ap": "2",
+				"m": "2",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, proposition 3 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "2",
+				"ap": "2",
+				"m": "2",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m > 0, p < 0 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "1",
+				"sp": "0",
+				"am": "2",
+				"ap": "2",
+				"m": "2",
+				"p": "-2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "m < 0, p > 0 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, proposition 0 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, proposition 1 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, proposition 3 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m < 0, p > 0 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "2",
+				"sp": "1",
+				"am": "3",
+				"ap": "4",
+				"m": "-3",
+				"p": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "m < 0, p < 0 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "3",
+				"sp": "0",
+				"am": "2",
+				"ap": "3",
+				"m": "-2",
+				"p": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m < 0, p < 0 : erreur, proposition 0 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "3",
+				"sp": "0",
+				"am": "2",
+				"ap": "3",
+				"m": "-2",
+				"p": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : erreur, proposition 1 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : erreur, proposition 2 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : erreur, proposition 3 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "droite qui monte par l'origine (p = 0) : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "1",
+				"z": "0",
+				"sp": "1",
+				"am": "2",
+				"ap": "3",
+				"m": "2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "droite qui descend par l'origine (p = 0) : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "0",
+				"sp": "0",
+				"am": "2",
+				"ap": "2",
+				"m": "-2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "droite qui descend par l'origine (p = 0) : erreur, proposition 1 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"sm": "0",
+				"z": "0",
+				"sp": "0",
+				"am": "2",
+				"ap": "2",
+				"m": "-2",
+				"p": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p > 0 : la bonne droite",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "1",
+				"a0": "1",
+				"a1": "2",
+				"a2": "3",
+				"a3": "2",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "3",
+				"ao": "1",
+				"bo": "3",
+				"mo": "1",
+				"po": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, droite 1 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "1",
+				"a0": "1",
+				"a1": "2",
+				"a2": "3",
+				"a3": "2",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "3",
+				"ao": "1",
+				"bo": "3",
+				"mo": "1",
+				"po": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, droite 2 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "1",
+				"a0": "1",
+				"a1": "2",
+				"a2": "3",
+				"a3": "2",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "3",
+				"ao": "1",
+				"bo": "3",
+				"mo": "1",
+				"po": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m > 0, p > 0 : erreur, droite 3 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "1",
+				"a0": "1",
+				"a1": "2",
+				"a2": "3",
+				"a3": "2",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "3",
+				"ao": "1",
+				"bo": "3",
+				"mo": "1",
+				"po": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m > 0, p > 0 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "1",
+				"a0": "1",
+				"a1": "2",
+				"a2": "3",
+				"a3": "2",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "3",
+				"ao": "1",
+				"bo": "3",
+				"mo": "1",
+				"po": "3"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "m > 0, p < 0 : la bonne droite",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "0",
+				"a0": "2",
+				"a1": "1",
+				"a2": "3",
+				"a3": "2",
+				"b0": "2",
+				"b1": "4",
+				"b2": "3",
+				"b3": "2",
+				"ao": "1",
+				"bo": "4",
+				"mo": "1",
+				"po": "-4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, droite 0 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "0",
+				"a0": "2",
+				"a1": "1",
+				"a2": "3",
+				"a3": "2",
+				"b0": "2",
+				"b1": "4",
+				"b2": "3",
+				"b3": "2",
+				"ao": "1",
+				"bo": "4",
+				"mo": "1",
+				"po": "-4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, droite 2 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "0",
+				"a0": "2",
+				"a1": "1",
+				"a2": "3",
+				"a3": "2",
+				"b0": "2",
+				"b1": "4",
+				"b2": "3",
+				"b3": "2",
+				"ao": "1",
+				"bo": "4",
+				"mo": "1",
+				"po": "-4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m > 0, p < 0 : erreur, droite 3 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "1",
+				"sp": "0",
+				"a0": "2",
+				"a1": "1",
+				"a2": "3",
+				"a3": "2",
+				"b0": "2",
+				"b1": "4",
+				"b2": "3",
+				"b3": "2",
+				"ao": "1",
+				"bo": "4",
+				"mo": "1",
+				"po": "-4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m < 0, p > 0 : la bonne droite",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "1",
+				"a0": "1",
+				"a1": "3",
+				"a2": "1",
+				"a3": "2",
+				"b0": "4",
+				"b1": "3",
+				"b2": "2",
+				"b3": "3",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, droite 0 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "1",
+				"a0": "1",
+				"a1": "3",
+				"a2": "1",
+				"a3": "2",
+				"b0": "4",
+				"b1": "3",
+				"b2": "2",
+				"b3": "3",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, droite 1 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "1",
+				"a0": "1",
+				"a1": "3",
+				"a2": "1",
+				"a3": "2",
+				"b0": "4",
+				"b1": "3",
+				"b2": "2",
+				"b3": "3",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m < 0, p > 0 : erreur, droite 3 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "1",
+				"a0": "1",
+				"a1": "3",
+				"a2": "1",
+				"a3": "2",
+				"b0": "4",
+				"b1": "3",
+				"b2": "2",
+				"b3": "3",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m < 0, p < 0 : la bonne droite",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "0",
+				"a0": "3",
+				"a1": "2",
+				"a2": "2",
+				"a3": "1",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "2",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "m < 0, p < 0 : erreur, droite 0 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "0",
+				"a0": "3",
+				"a1": "2",
+				"a2": "2",
+				"a3": "1",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "2",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m < 0, p < 0 : erreur, droite 1 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "0",
+				"a0": "3",
+				"a1": "2",
+				"a2": "2",
+				"a3": "1",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "2",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "m < 0, p < 0 : erreur, droite 2 choisie",
+			"variationIndex": 1,
+			"variables": {
+				"sm": "0",
+				"sp": "0",
+				"a0": "3",
+				"a1": "2",
+				"a2": "2",
+				"a3": "1",
+				"b0": "3",
+				"b1": "2",
+				"b2": "4",
+				"b3": "2",
+				"ao": "1",
+				"bo": "2",
+				"mo": "-1",
+				"po": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	]
+}

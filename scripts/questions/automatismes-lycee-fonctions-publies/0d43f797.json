@@ -1,0 +1,620 @@
+{
+	"id": "0d43f797-8217-4dfe-a2be-9ee040f1ca35",
+	"title": "Reconnaître une fonction affine",
+	"description": "A partir de l'expression algébrique",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9;±"
+			},
+			{
+				"name": "b",
+				"expression": "1..9;±"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!cd(a)"
+			},
+			{
+				"name": "d",
+				"expression": "2..9!cd(b)"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr1}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "expr1",
+					"expression": "f(x)={{eval:ax}}{{eval:b;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine car son expression est de la forme $ax+b$ avec $a={{a}}$ et $b={{b}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr2}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "expr2",
+					"expression": "f(x)={{b}}{{eval:a;+}}x"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine car son expression est de la forme $ax+b$ avec $a={{a}}$ et $b={{b}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr3}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "expr3",
+					"expression": "f(x)={{{eval:a/c}}}x{{eval:b/d;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine car son expression est de la forme $ax+b$ avec $a={{eval:a/c}}$ et $b={{eval:b/d}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr4}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "expr4",
+					"expression": "f(x)={{eval:b/d}}+{{{eval:abs(a)/c}}}x"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine car son expression est de la forme $ax+b$ avec $a={{eval:abs(a)/c}}$ et $b={{eval:b/d}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr5}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "expr5",
+					"expression": "f(x)={{eval:ax}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine car son expression est de la forme $ax+b$ avec $a={{a}}$ et $b=0$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr6}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "expr6",
+					"expression": "f(x)=b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine car son expression est de la forme $ax+b$ avec $a=0$ et $b={{b}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr7}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "expr7",
+					"expression": "f(x)={{eval:ax^2}}{{eval:b;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ n'est pas une fonction affine car son expression n'est pas de la forme $ax+b$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr8}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "expr8",
+					"expression": "f(x)={{b}}{{eval:a;+}}x^3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ n'est pas une fonction affine car son expression n'est pas de la forme $ax+b$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$${{expr9}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "expr9",
+					"expression": "f(x)={{a}}/x{{eval:b;+}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ n'est pas une fonction affine car son expression n'est pas de la forme $ax+b$."
+				]
+			}
+		},
+		{
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$$f(x)={{if:s==0|(x{{a;+}})^2-x^2|(x{{a;+}})(x{{eval:-(a);+}})-x^2}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine : après développement, {{if:s==0|$f(x)=x^2{{eval:2*(a);+}}x{{eval:(a)^2;+}}-x^2={{eval:2*(a)}}x{{eval:(a)^2;+}}$, de la forme $ax+b$ avec $a={{eval:2*(a)}}$ et $b={{eval:(a)^2}}$.|$f(x)=x^2{{eval:-((a)^2);+}}-x^2={{eval:-((a)^2)}}$, de la forme $ax+b$ avec $a=0$ et $b={{eval:-((a)^2)}}$ : c'est une fonction constante, donc affine.}}"
+				]
+			},
+			"hint": "Développe l'expression et réduis-la : que devient le terme en $x^2$ ?"
+		},
+		{
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$$f(x)={{if:s==0|\\sqrt{ {{r}} }x{{b;+}}|\\dfrac{x}{\\sqrt{ {{r}} }}}}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "r",
+					"expression": "2|3|5|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ est une fonction affine : {{if:s==0|$f(x)=\\sqrt{ {{r}} }\\times x{{b;+}}$ est de la forme $ax+b$ avec $a=\\sqrt{ {{r}} }$ (un nombre, même s'il n'est pas décimal) et $b={{b}}$.|$f(x)=\\dfrac{1}{\\sqrt{ {{r}} }}\\times x$ est de la forme $ax+b$ avec $a=\\dfrac{1}{\\sqrt{ {{r}} }}$ et $b=0$.}}"
+				]
+			},
+			"hint": "Dans $ax+b$, les nombres $a$ et $b$ n'ont pas besoin d'être décimaux : une racine carrée est un nombre comme un autre."
+		},
+		{
+			"statement": "Cette fonction est-elle une fonction affine ?\n\n$$f(x)=\\dfrac{ {{a}}x{{b;+}} }{x}$$\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}, $f$ n'est pas une fonction affine : pour $x\\neq0$, $f(x)=\\dfrac{ {{a}}x }{x}+\\dfrac{ {{b}} }{x}={{a}}+\\dfrac{ {{b}} }{x}$, ce n'est pas de la forme $ax+b$ (il reste un terme en $\\dfrac{1}{x}$)."
+				]
+			},
+			"hint": "Sépare le quotient en deux termes, puis simplifie chacun : reste-t-il un terme en $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7",
+				"x": "x|x"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7",
+				"x": "x|x"
+			},
+			"description": "v4 bonne réponse",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7"
+			},
+			"description": "v5 bonne réponse",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7",
+				"x": "x|x"
+			},
+			"description": "v6 bonne réponse",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7"
+			},
+			"description": "v7 bonne réponse",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7"
+			},
+			"description": "v8 bonne réponse",
+			"variationIndex": 8
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7",
+				"x": "x|x"
+			},
+			"description": "v0 : Non refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "9",
+				"d": "7",
+				"x": "x|x"
+			},
+			"description": "v6 x² : Oui refusé",
+			"variationIndex": 6
+		},
+		{
+			"description": "(x + a)² − x², s = 0 : Oui",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"a": "3",
+				"b": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "(x + a)² − x², s = 1 : Oui",
+			"variationIndex": 9,
+			"variables": {
+				"s": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "(x + a)² − x², s = 0 : Oui",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"a": "-4",
+				"b": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Forme développée : Non refusé",
+			"variationIndex": 9,
+			"variables": {
+				"s": "1",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Forme développée (x + a)² − x² : Non refusé",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Racine, s = 0 : Oui",
+			"variationIndex": 10,
+			"variables": {
+				"s": "0",
+				"r": "3",
+				"a": "2",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Racine, s = 1 : Oui",
+			"variationIndex": 10,
+			"variables": {
+				"s": "1",
+				"r": "5",
+				"a": "2",
+				"b": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Racine, s = 0 : Oui",
+			"variationIndex": 10,
+			"variables": {
+				"s": "0",
+				"r": "2",
+				"a": "2",
+				"b": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Racine : Non refusé (coefficient irrationnel)",
+			"variationIndex": 10,
+			"variables": {
+				"s": "0",
+				"r": "3",
+				"a": "2",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "x/√r : Non refusé",
+			"variationIndex": 10,
+			"variables": {
+				"s": "1",
+				"r": "5",
+				"a": "2",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "(2x +3)/x : Non",
+			"variationIndex": 11,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "(-4x +5)/x : Non",
+			"variationIndex": 11,
+			"variables": {
+				"a": "-4",
+				"b": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "(3x -1)/x : Non",
+			"variationIndex": 11,
+			"variables": {
+				"a": "3",
+				"b": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "(ax + b)/x : Oui refusé",
+			"variationIndex": 11,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		}
+	]
+}
