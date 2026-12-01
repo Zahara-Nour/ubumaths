@@ -70,8 +70,9 @@ test('#1305 — intervalle d’une carte : tapé au clavier, gardé au rechargem
 	await calc(page, 'f(x) = x');
 	await typeInCard(page, 'f', 'x^2', ' sur [0;+infty[');
 	// La ligne dit seulement « affiche x² sur [0 ; +∞[ » : la forme exacte du champ est celle
-	// de l'appli. Il garde la frappe ; « sur » devient du texte une fois la carte relue
-	await expectCardLatex(page, 'f', 'x^2sur[0;+\\infty[');
+	// de l'appli. Depuis #3321, « sur » devient un mot dès l'espace qui le suit (`cardWordAtCaret`) :
+	// la même forme qu'après rechargement (attendu mis à jour le 2026-12-01, validé par David)
+	await expectCardLatex(page, 'f', 'x^2\\text{ sur }[0;+\\infty[');
 	expect((await calc(page, 'f(-1)')).text).toContain(
 		"n'est pas dans l'ensemble de définition de f, [0 ; +∞["
 	);
