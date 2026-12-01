@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 21._
+_Mis à jour le 2026-12-02, après la décision 22._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt et un choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-deux choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : **quelles commandes en mots la ligne de Calculs accepte** (suite de la décision 21), puis les n° 8 à 11. Maquettes :
+  question à la fois** ; deux questions ouvertes de la décision 22 (factoriser / développer / simplifier au collège ? formes conjuguées aussi à l'Atelier ?), puis les n° 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -179,7 +179,7 @@ l'Atelier, pour des maths bien écrites.
 21. **La saisie** (« oui. pour 1 : je veux les deux », 2026-12-02) : **les deux** — des
     **commandes en mots** dans la ligne de Calculs, comme à l'Atelier (`résoudre x² = 4`), ET les
     **cases propres à chaque application** (Résoudre : équation + intervalle ; Fonctions :
-    `f(x) = …` ; Suites : formule + premier terme). Liste des commandes acceptées : à trancher.
+    `f(x) = …` ; Suites : formule + premier terme). Liste des commandes : décision 22.
     **Raccourcis** (`sqrt` → √, `pi` → π, `>=` → ≥), **complétion** des noms de fonctions, **refus
     qui expliquent** (« écris ln(x) avec des parenthèses »). **Modèles à trous** pour toute fonction
     à plusieurs nombres (`C(▢ ; ▢)`, ▢/▢, `∫ de ▢ à ▢`). **Reprendre un calcul** : ↑ ↓ à
@@ -187,6 +187,19 @@ l'Atelier, pour des maths bien écrites.
     (décision 7) et « reprendre le calcul » (la remet dans la saisie). **Pas d'`Ans` implicite**
     (`+3` en début de ligne ≠ `Ans + 3`, sinon « − » et « + » se comporteraient autrement,
     décision 12) : on tape `Ans` ou on touche la ligne précédente.
+22. **Commandes en mots de la ligne de Calculs** (2026-12-02). Proposé : une commande n'est
+    acceptée que si l'application qui fait la même chose est présente — `résoudre` (Résoudre),
+    `tabuler`, `évaluer` (Fonctions ou Suites), `intégrer` (Fonctions, lycée), `stats`,
+    `ajustement` (Statistiques), `binomiale`, `géométrique` (Probabilités), `simuler` (Hasard),
+    `aide` (toujours). **David ajoute** (« je veux ajouter ») : `factoriser`, `développer`,
+    `simplifier`, `dériver`, `limite`, `domaine`, `réciproque`. Restent refusées : `variations`,
+    `équivalent`, `taylor`, `normale`, `uniforme`, `exponentielle`, `exact`, `décimal` et les outils
+    de l'Atelier (`latex`, `arbre`, `analyser`, `empreinte`, `exporter`, `mode`). **Graphies** :
+    sans accents ET **conjuguées** acceptées (`derive`, « comme dans l'Atelier »). Vérifié le
+    2026-12-02 dans `src/lib/atelier/commands.ts` : l'Atelier accepte déjà les formes sans accent
+    (`plain`), mais **pas les conjuguées** — `derive` n'y est qu'une suggestion de `suggestFor`
+    (faute de frappe à distance 1), la commande ne part pas. Ouvert : ces sept commandes au collège ?
+    les formes conjuguées aussi à l'Atelier ?
 
 ## Choix à faire (un par un, avec David)
 
