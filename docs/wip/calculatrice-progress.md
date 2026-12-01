@@ -5,10 +5,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 11._
+_Mis à jour le 2026-12-01, après la décision 12._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Onze choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Douze choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
   question à la fois** ; en cours : contenu de l'application **Calculs** et « exact ou approché »
   (n° 5 et 7), proposition posée à David, SANS réponse : voir § Proposition en attente. Maquettes :
@@ -113,11 +113,13 @@ l'Atelier, pour des maths bien écrites.
       Résoudre au collège pour commencer (résoudre est ce qu'on y apprend ; l'habillage de la
       décision 4 est prêt si un modèle réel le demande). Laissés de côté : Python, tableur,
       régressions non affines, inférence, complexes, loi normale.
+12. **Une seule touche « − », jamais de touche « opposé » distincte** (David : « c'est un non-sens
+    mathématique et ça cause plein d'erreurs sur certaines calculatrices »). Le moins se lit
+    d'après sa place, comme dans l'Atelier (`-3`, `2×(−3)`, `−2²` = −4).
 
 ## Proposition en attente (posée le 2026-12-01, pas de réponse)
 
-**Contenu de Calculs** — collège ET lycée : 4 opérations, priorités, parenthèses ; opposé « (−) »
-distinct de la soustraction ; fractions (résultat irréductible) ; puissances, carré, cube ; √, π ;
+**Contenu de Calculs** — collège ET lycée : 4 opérations, priorités, parenthèses ; fractions (résultat irréductible) ; puissances, carré, cube ; √, π ;
 notation scientifique (×10ⁿ) ; cos, sin, tan et réciproques (degrés au collège ; degrés ou radians
 au lycée) ; `Ans`. Collège seul : division euclidienne (quotient et reste), décomposition en
 facteurs premiers. Lycée seul : exp, ln, e ; racine n-ième, exposant réel ; valeur absolue ;
