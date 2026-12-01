@@ -1,19 +1,19 @@
 ---
 title: Chantier outil-papier-triangulaire — papier pointé triangulaire et hexagonal (outil 111)
 date: 2026-12-01
-status: phase 0 tranchée, code en cours
+status: outil 111 codé, PR en cours
 ---
 
 # Chantier outil-papier-triangulaire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant la première PR._
+_Mis à jour le 2026-12-01, avant l'ouverture de la PR de l'outil 111._
 
-- **État** : phase 0 tranchée (David suit les 4 recommandations, 2026-12-01), code en cours.
-- **Prochaine action** : tests rouges, puis code.
+- **État** : outil 111 codé, testé, revu (`code-reviewer` Opus : rien de bloquant, 3 mineurs corrigés), PR à ouvrir.
+- **Prochaine action** : PR → `pnpm pr:merger`, puis outil 111 au § 4 « Livré » d'`outils-manquants.md` et lot clos dans `outils-lots.md`.
 - **En attente de David** : rien.
-- **Pièges en cours** : même module que `figure-rendu` (#3485) et `figure-controles` : `merge origin/main` avant la PR.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-outil-papier-triangulaire`, `feat/outil-papier-triangulaire`.
 
 ## 111. Papier pointé triangulaire et hexagonal
@@ -67,3 +67,24 @@ demi-pas. Hexagonal = le même réseau sans le centre de chaque hexagone (nid d'
 David : « je te suis » — les quatre recommandations : `papier: triangulaire` / `hexagonal` (accents
 facultatifs) ; coordonnées habituelles (`sqrt(3)/2`) ; rotation de 60° / 120° dans la même PR ; « écarts entre
 deux points » pour les longueurs.
+
+### Code (2026-12-01)
+
+- `ubumark/utils/figure-lattice.ts` fait foi : nœuds (`latticeNodes`), point le plus proche dans la fenêtre
+  (`nearestLatticeNode`), appartenance (`isLatticeNode`), points près d'un toucher (`latticeNodesNear`), voisin au
+  clavier (`latticeNeighbor` : haut / bas = rangée voisine, l'autre voisin au bord, centre d'hexagone sauté), écarts
+  pour la borne des 40 points (`latticeSpans`). Hexagonal : centres en `i − j ≡ 1 (mod 3)`, l'origine est un point.
+- En-tête : `FIGURE_PAPERS` + `triangulaire`, `hexagonal` ; sans `grille:` refusé ; deux pas refusés (« un seul
+  pas ») ; au plus 40 points par rangée et 40 rangées. Dessin : `FigureFrame.grid.nodes` (écran, toile, PDF).
+- Juge : `FigureShapes.paper` ; `point.ts` et `symmetry.ts` jugent « sur un nœud » par le réseau ;
+  `assertLatticePaper` (`judge.ts`) refuse tout sauf `point` et `symetrique`, et tout outil sauf segment, point,
+  droite, demidroite, compas ; « l'axe est oblique » → `SYMMETRY_FLIPPED_LATTICE_FEEDBACK` ; rotation : messages du
+  sens et de l'angle gardés (revue). Q4 (« écarts » au lieu de « carreaux ») sans effet : les messages en carreaux
+  appartiennent aux vérifications refusées sur ce papier.
+- Écran : `snapToGrid` / `gridNodesNear` (drawing.ts) délèguent au réseau ; lecteur d'écran : « Point x, rangée j ».
+- Catalogue : valeurs de `papier`, exemple « Symétrique sur papier triangulaire ».
+- Tests : `figure-lattice.test.ts`, `figure-papier-triangulaire.test.ts`, `construction-papier-triangulaire.test.ts`,
+  `figure-a-completer-papier-triangulaire.svelte.test.ts` (touchers, jugement, message, clavier).
+- Vu : WebKit iPhone, exemple du catalogue : 60 points en triangles, rangées décalées, axe à 60° sur les points.
+- Revue `code-reviewer` (Opus) : pas de régression du carré (50 000 tirages comparés à l'ancien code), réseau exact
+  (60 000 tirages contre une recherche exhaustive) ; 3 mineurs corrigés (messages de rotation, clavier au bord, tests).
