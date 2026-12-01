@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3570._
+_Mis à jour le 2026-12-01, après #3572._
 
-- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise (#3567), lien de consultation → bloc (#3570) mergées ; migration de #3570 jouée en prod (`db:migrate`) ; 48 modèles publiés en prod ; code des PR 1 à 3 et de #3570 **pas en prod**. Aucun worktree ouvert
-- **Prochaine action** : PR 4 (tableau du prof) ouverte, à merger quand la CI est verte ; puis composition des 22 séries ou skill « refaire la démarche pour un autre chapitre » (demander à David)
-- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise, ni bloc sur le lien) ; composition des 22 séries (§ « Les 22 séries à composer »)
+- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise (#3567), lien de consultation (#3570), PR 4 tableau du prof (#3572) mergées ; `deploy:prod` demandé par David le 2026-12-01, lancé juste après #3572. Aucun worktree ouvert
+- **Prochaine action** : vérifier que le déploiement est passé ; puis composer les 22 séries (§ « Les 22 séries à composer ») : proposé à David, un script qui les crée d'un coup (rattachées au modèle de chapitre, rangées, publiées), relu puis lancé par lui (écriture en prod = David) — **attendre sa réponse**
+- **En attente de David** : réponse sur le script des 22 séries
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`, lien de consultation actif de 1SPE 1) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
-- **Worktree / branche** : `ubumaths-wt-bilan-chapitre-tableau` · `feat/bilan-chapitre-tableau`
+- **Worktree / branche** : aucun (prochain : `ubumaths-wt-bilan-chapitre-<suite>`)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
