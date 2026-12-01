@@ -208,6 +208,26 @@ describe('ChapterSectionsEditor — zone « Je vérifie que j’ai compris »', 
 		expect(z.querySelector('form[action="?/unlinkSeries"]')).not.toBeNull();
 	});
 
+	it('une série typée d’une section masquée disparaît avec sa section (interrupteur éteint)', async () => {
+		const { container } = await render(ChapterSectionsEditor, {
+			chapterId: CHAPITRE,
+			sections: [{ ...section(METHODES, 'Méthodes', 1), hidden: true }],
+			documents: [],
+			exercises: [],
+			checklistItems: [],
+			worksheets: [],
+			chapterSeries: [
+				serie({ id: METHODE, title: 'Typée masquée', seriesType: 'methods', sectionId: METHODES }),
+				serie({ id: COURS, title: 'Typée visible', seriesType: 'course', sectionId: null })
+			],
+			onAdd: () => {},
+			onEditChecklistItem: () => {}
+		});
+		const texte = zone(container as HTMLElement)?.textContent ?? '';
+		expect(texte).toContain('Typée visible');
+		expect(texte).not.toContain('Typée masquée');
+	});
+
 	it('aucune série typée → pas de zone', async () => {
 		const racine = await rendre([serie()]);
 		expect(zone(racine)).toBeNull();

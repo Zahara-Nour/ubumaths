@@ -471,7 +471,15 @@
 	const blocVerification = $derived(
 		buildCheckBlock(
 			chapterSeries
-				.filter((cs) => cs.seriesType && (afficherMasques || cs.hidden !== true))
+				// Comme dans les sections : un masqué, ou une série d'une section masquée,
+				// n'apparaît que si l'interrupteur est allumé.
+				.filter(
+					(cs) =>
+						cs.seriesType &&
+						(afficherMasques ||
+							(cs.hidden !== true &&
+								!(cs.sectionId !== null && sectionsMasquees.has(cs.sectionId))))
+				)
 				.map((cs) => ({
 					seriesType: cs.seriesType ?? null,
 					notion: cs.notion ?? null,
