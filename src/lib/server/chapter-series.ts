@@ -111,7 +111,8 @@ export function toChapterSeries(
 		notion: series?.notion ?? null,
 		notionPart: series?.notionPart ?? null,
 		groupName: series?.groupName ?? null,
-		partName: series?.partName ?? null
+		partName: series?.partName ?? null,
+		templateIds: lisible ? [...new Set(lisible.map((item) => item.templateId))] : []
 	};
 }
 

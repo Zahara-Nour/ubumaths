@@ -52,7 +52,8 @@ function serie(
 		// Par défaut, la notion est elle-même du niveau notion
 		notionPart: placement.notionPart !== undefined ? placement.notionPart : notion,
 		groupName: placement.groupName ?? null,
-		partName: placement.partName ?? null
+		partName: placement.partName ?? null,
+		templateIds: []
 	};
 }
 

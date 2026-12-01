@@ -11,7 +11,7 @@ import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import ChapterCheckBlock from '../ChapterCheckBlock.svelte';
 import { buildCheckBlock } from '#lib/server/chapter-check-block.ts';
-import type { ChapterSeries } from '#lib/types/chapters.ts';
+import type { ChapterSeries, SeriesMastery } from '#lib/types/chapters.ts';
 
 // Données fictives
 const PROBA = { id: 'n-proba', name: 'Probabilités conditionnelles' };
@@ -37,6 +37,7 @@ function serie(partiel: Partial<ChapterSeries> & { id: string }): ChapterSeries 
 		notionPart: null,
 		groupName: null,
 		partName: null,
+		templateIds: [],
 		...partiel
 	};
 }
@@ -101,5 +102,68 @@ describe('ChapterCheckBlock', () => {
 			'Variables aléatoires',
 			'Python'
 		]);
+	});
+
+	describe('maîtrise (PR 3)', () => {
+		function block() {
+			return buildCheckBlock([serie({ id: 'pc', notion: PROBA, notionPart: PROBA })]);
+		}
+		async function carte(mastery: SeriesMastery | 'unavailable' | undefined) {
+			const props =
+				mastery === undefined
+					? { parts: block() }
+					: { parts: block(), mastery: mastery === 'unavailable' ? mastery : { pc: mastery } };
+			const { container } = await render(ChapterCheckBlock, props);
+			return container;
+		}
+
+		it('pas commencée → grise, ronds vides (M1)', async () => {
+			const c = await carte({ mastered: 0, total: 3, started: false });
+			expect(c.querySelector('a')?.dataset.mastery).toBe('not-started');
+			expect(c.querySelectorAll('[data-dot]').length).toBe(3);
+			expect(c.querySelectorAll('[data-dot="full"]').length).toBe(0);
+			expect(c.textContent).toContain('0 / 3');
+		});
+
+		it('commencée → orange, pleins d’abord (M1, M2)', async () => {
+			const c = await carte({ mastered: 2, total: 3, started: true });
+			expect(c.querySelector('a')?.dataset.mastery).toBe('started');
+			const dots = [...c.querySelectorAll<HTMLElement>('[data-dot]')].map((d) => d.dataset.dot);
+			expect(dots).toEqual(['full', 'full', 'empty']);
+			expect(c.textContent).toContain('2 / 3');
+		});
+
+		it('10 modèles → encore des ronds (M4)', async () => {
+			const c = await carte({ mastered: 4, total: 10, started: true });
+			expect(c.querySelectorAll('[data-dot]').length).toBe(10);
+			expect(c.querySelector('[role="progressbar"]')).toBeNull();
+		});
+
+		it('tous réussis → verte', async () => {
+			const c = await carte({ mastered: 3, total: 3, started: true });
+			expect(c.querySelector('a')?.dataset.mastery).toBe('mastered');
+		});
+
+		it('plus de 10 modèles → une barre au lieu des ronds (M4, seuil baissé de 12 à 10)', async () => {
+			const c = await carte({ mastered: 4, total: 11, started: true });
+			expect(c.querySelectorAll('[data-dot]').length).toBe(0);
+			const bar = c.querySelector('[role="progressbar"]');
+			expect(bar?.getAttribute('aria-valuenow')).toBe('4');
+			expect(bar?.getAttribute('aria-valuemax')).toBe('11');
+			expect(c.textContent).toContain('4 / 11');
+		});
+
+		it('réponses illisibles → « Progression indisponible », cartes sans maîtrise (M5)', async () => {
+			const c = await carte('unavailable');
+			expect(c.textContent).toContain('Progression indisponible');
+			expect(c.querySelector('a')?.dataset.mastery).toBeUndefined();
+			expect(c.querySelectorAll('[data-dot]').length).toBe(0);
+		});
+
+		it('sans maîtrise fournie → ni ronds ni message', async () => {
+			const c = await carte(undefined);
+			expect(c.textContent).not.toContain('Progression indisponible');
+			expect(c.querySelectorAll('[data-dot]').length).toBe(0);
+		});
 	});
 });

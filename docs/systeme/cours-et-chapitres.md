@@ -1,6 +1,6 @@
 ---
 couvre:
-  - 'src/lib/server/{chapter*,chapters*,content-owner,template-content,template-guard,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
+  - 'src/lib/server/{chapter*,chapters*,series-mastery,content-owner,template-content,template-guard,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
   - 'src/lib/server/validation/{chapter*,chapters,curriculum,journal,academic}.ts'
   - 'src/lib/server/progression/**'
   - 'src/lib/server/programmes/**'
@@ -325,6 +325,19 @@ plan, comme toute section vide. Une série sans type reste à sa place. Dans l'�
 typée porte l'étiquette « Bloc · <type> » et un crayon vers sa page de modification (titre, notion,
 type, groupe, partie). Le lien de consultation ne connaît pas encore le bloc : les séries typées y
 restent dans leur section.
+
+**Maîtrise de l'élève** (PR 3 du 2026-12-01, `src/lib/server/series-mastery.ts`). On juge chaque
+**modèle** de la série, pas la série (tirée à neuf) : pour un modèle, on garde la dernière réponse
+de chaque jour (heure de Paris, `schoolDay`) ; il est **réussi** si elle était juste sur les deux
+derniers jours où l'élève y a répondu. Toutes les traces `skill_attempts` jugées comptent, d'où
+qu'elles viennent (série, travail libre, révision, contrôle, « Réussi » des flash-cards) : un
+modèle réussi ailleurs compte dans toutes les séries qui le contiennent. La page élève lit ses
+traces sur les modèles du bloc (`readStudentMastery`, aux droits de l'élève, par lots et par
+pages), puis `seriesMastery` donne à chaque rattachement « réussis / modèles », chaque modèle
+compté une fois (`ChapterSeries.templateIds`). La tuile est grise (aucune réponse à ses modèles),
+orange (commencée) ou verte (tous réussis), avec un rond par modèle, les pleins d'abord, et
+« 4 / 6 » ; au-delà de 10 modèles, une barre (12 ronds débordaient d'une tuile sur iPhone SE).
+Réponses illisibles → tuiles sans maîtrise et « Progression indisponible » sous le titre du bloc.
 _Vérifié le 2026-12-01._
 
 ### Publier une fiche = la distribuer

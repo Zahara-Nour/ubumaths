@@ -545,7 +545,7 @@ Depuis la composition validée (page à cocher) et les 48 modèles neufs. Chapit
 - Variance par la formule de König-Huygens
 - Écart-type : valeur arrondie
 
-## PR 3 — maîtrise côté élève : phase 0 (2026-12-01, à valider)
+## PR 3 — maîtrise côté élève : phase 0 (validée par David le 2026-12-01, « je te suis »)
 
 Worktree `ubumaths-wt-bilan-chapitre-maitrise`, branche `feat/bilan-chapitre-maitrise`. Les réponses lues sont
 celles de la table des réponses de l'élève (toutes les sources : série, travail libre, révision, contrôle,
@@ -566,3 +566,6 @@ Questions :
 - Q1. Le lien de consultation (sans compte) range encore les séries typées dans leur section. Y amener le bloc
   demande de changer la fonction de base qui sert ce lien (migration). Proposé : PR à part, après celle-ci.
 - Q2. M1 à M5 te conviennent-ils ?
+
+Réponses : M1 à M5 tels quels (seuil de M4 vérifié à l'écran, baissé si 12 ronds débordent sur iPhone) ;
+Q1 → PR à part, après celle-ci.
