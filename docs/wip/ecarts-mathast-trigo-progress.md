@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 close._
+_Mis à jour le 2026-12-01, avant l'ouverture de la PR._
 
-- **État** : lot réservé ([ecarts-lots](ecarts-lots.md)), écarts V88, V89, V90, V91, L64, L69 · **Prochaine action** : coder dès les réponses de phase 0 (tests d'abord) · **En attente de David** : rien (phase 0 tranchée, voir Historique) · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-trigo`, `fix/ecarts-mathast-trigo`
+- **État** : six écarts corrigés sur la branche (tests rouges puis verts, revue Opus sans bloquant, rendu vu dans l'Atelier par le lien du tailnet) · **Prochaine action** : PR, CI, merge, puis clore le lot (registre barré, `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-trigo`, `fix/ecarts-mathast-trigo`
 
 ## Écarts du lot
 
@@ -46,3 +46,12 @@ Réponses de David (2026-12-01), une question à la fois :
 - **L69** : trois étapes : 0,5π écrit en fraction → `cos(π/2)x` ; valeur remarquable → `0x` ; on met au propre → `0`.
 
 Phase 0 close : les six écarts sont tranchés.
+
+- **Question 7** (effet de L64 : cot a maintenant sa condition `sin(x) ≠ 0`) : `cot(x)/cot(x)` disait « pour sin(x) ≠ 0 et cot(x) ≠ 0 ». David : « je te suis », sur ma recommandation (a) → « 1, pour cot(x) ≠ 0 », comme tan (`withoutImpliedExistence`, `tidy/conditions.ts`).
+- Laissé hors du lot (défaut de Claude, pas une décision de David) : la sortie texte de `.résoudre cos(π/5)x = 1` écrit encore `cos({1/5}\pi)` ; seule l'étape affichée était l'écart.
+
+### 2026-12-01 — correctifs, revue, rendu
+
+- Code par l'agent `mathast-expert` : V88 `negatedAngle` (`trig-identities.ts`) ; V89 `applyRulesDeepOnceWhere` (`pattern/rule.ts`) et `withValuesTogether` (`pipeline.ts`) ; V90 valeurs remarquables relancées après la mise au propre (`runReduce`) ; V91 coefficient passé par `tidy` (`linear.ts`) ; L64 règle `cot-times-sin` et condition de cot (`tidy/sign.ts`) ; L69 règles `*-decimal-angle` (`trig.ts`). Preuves déplacées dans `src/lib/atelier/__tests__/trigo-ecarts.test.ts`.
+- Revue `code-reviewer` (Opus) : aucune valeur fausse, rien de bloquant. Laissés, sans cas réel (règle du lot, pas au registre) : la ligne « on soustrait » de `cos(π/5)x + 2 = 1` encore en `cos(1/5 π)` ; `cos(0,3π)x + x = 1` écrit l'angle de deux façons dans une étape ; `3cot(x)sin(x)` sans bouton ; `cos(π/6 + π/6) + cos(π/3)` montre deux étapes de la même valeur cos(π/3) = 1/2 (résultat juste). Défauts antérieurs vus en sondant : `cot(π)sin(π)` → 0 ; `.développer cos(π/2)(x+1)` sans étapes ; `sin(−2x)` étape « au propre » à ligne répétée.
+- Rendu vu dans l'Atelier (Chrome, lien du tailnet) : −1/2, 1/2, 0 avec ses trois étapes (« On écrit l'angle en fraction de π »), boutons « Simplifier pour sin(x) ≠ 0 » et « … cot(x) ≠ 0 ».
