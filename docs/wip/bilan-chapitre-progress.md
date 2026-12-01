@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-01, phase 0 (aucune PR)._
 
-- **État** : découpage validé par David (2026-12-01) ; inventaire des modèles existants fait (ci-dessous) ; rien de codé, aucune série composée
-- **Prochaine action** : dernières réponses de David, puis : liste des modèles à créer (Cours, Méthodes surtout) et phase 0 du code (retour de maîtrise + bloc par notion)
-- **En attente de David** : validation de la phase 0 (comportements + 3 questions, fin de journal)
+- **État** : découpage et phase 0 validés par David (2026-12-01) ; inventaire des modèles fait ; rien de codé, aucune série composée
+- **Prochaine action** : PR 1 (notion + type de série sur la série, forme Saisie au rattachement, bloc élève sans maîtrise), worktree `../ubumaths-wt-bilan-chapitre` ; ensuite la liste des cartes de cours et questions de méthode à écrire
+- **En attente de David** : rien
 - **Pièges en cours** : « catégorie » est déjà pris (CONTEXT.md) → trouver un terme pour Cours / Méthodes / … ; les séries de chapitre existent déjà (`src/lib/server/chapter-series.ts`, forme choisie au rattachement, `published_at`) : ne rien refaire
 - **Worktree / branche** : aucun pour l'instant
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -90,7 +90,7 @@ Tous publiés. Ids courts (8 premiers caractères).
 Validé ensuite par David (2026-12-01) : **le prof voit aussi** (tableau élèves × séries dans le chapitre) ;
 réussites comptées **d'où qu'elles viennent** ; **deux jours différents**.
 
-## Phase 0 — comportements (proposés le 2026-12-01, à valider)
+## Phase 0 — comportements (validés par David le 2026-12-01)
 
 Règle de maîtrise d'un modèle, pour un élève : on garde sa **dernière réponse de chaque jour** (heure de Paris) ; le
 modèle est **réussi** si, sur les **deux derniers jours** où il y a répondu, cette dernière réponse était juste. Toute
@@ -134,3 +134,11 @@ Questions de phase 0 :
 - La forme **Saisie** n'est pas proposée au rattachement aujourd'hui (Flash-cards et Contrôle blanc seulement) :
   l'ajouter (proposé, puisque Applications → Saisie).
 - Place du bloc dans le chapitre : en bas, après les sections (proposé), ou en haut.
+
+Réponses de David (2026-12-01) : tout validé.
+
+- Notion et type de série **sur la série**, **facultatifs tous les deux**, sans obligation hors chapitre ; modifiables
+  plus tard. Série avec type sans notion → groupe « Plusieurs notions » juste avant le Bilan ; Bilan sans notion ;
+  série sans type → hors du bloc, dans sa section comme aujourd'hui. Titre proposé à partir des deux choix.
+- Forme **Saisie** ajoutée au rattachement.
+- Bloc **en bas** du chapitre, après les sections.
