@@ -18,9 +18,9 @@ _Mis à jour le 2026-12-01, après #3543 et sa migration : lot clos._
 
 ## Lot
 
-Outils de [outils-manquants.md](outils-manquants.md) : 81 (encadrement écrit à l'envers, modèle
+Outils de [outils-manquants.md](../../wip/outils-manquants.md) : 81 (encadrement écrit à l'envers, modèle
 b720edd7 v5), puis 80 (règle de validation sur deux cases, modèle 7d411132). Décision d'origine :
-[journal idees-format archivé](../archive/wip/idees-format/idees-format-progress.md) § Passe 2
+[journal idees-format archivé](idees-format/idees-format-progress.md) § Passe 2
 tranchée (« plus tard » le 2026-11-28, repris par la décision du 2026-11-30 : tout faire).
 
 ## Outil 81 — encadrement écrit à l'envers
