@@ -59,7 +59,7 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 | Fonctions et représentations                 | 1A-F  | 58        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-fonctions`    |
 | Géométrie                                    | 1A-G  | 29        | publiée (2026-12-01)                                       | `automatismes-lycee-geometrie`    |
 | Statistiques                                 | 1A-S  | 36        | publiée (2026-12-02), 2de, 1re et Tle d'un coup            | `automatismes-lycee-statistiques` |
-| Probabilités                                 | 1A-P  | 27        | libre                                                      |                                   |
+| Probabilités                                 | 1A-P  | 27        | prise (2026-12-02), 2de, 1re et Tle d'un coup              | `automatismes-lycee-probabilites` |
 | Annales (sujets 2026, mélange des rubriques) | 1A-A  | 14        | libre ; **à faire en dernier**, après les autres rubriques |                                   |
 
 ## Terminale
