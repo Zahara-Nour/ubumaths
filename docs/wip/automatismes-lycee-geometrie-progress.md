@@ -10,9 +10,9 @@
 
 _Mis à jour le 2026-12-01, après #3571._
 
-- **État** : gros lot mergé (#3571, § 6) ; worktree de rangement ouvert · **Prochaine action** : après la
-  commande de David, commiter les ids, puis migrations (rangement + contenu générées, niveaux à la main, § 7)
-  · **En attente de David** : `create-questions --publier` (commande au § 7) · **Pièges en cours** : le shell
+- **État** : brouillon N1 en prod (b30c4428) ; PR des migrations ouverte (§ 7) · **Prochaine action** :
+  merge, `migration list --linked`, `db:migrate`, vérifier par MCP, puis relecture dans `/dev/modeles` (§ 8)
+  · **En attente de David** : rien avant la relecture · **Pièges en cours** : le shell
   exporte `PUBLIC_SUPABASE_URL` distante (`unset` avant `.env.local`) · **Worktree / branche** :
   `../ubumaths-wt-automatismes-lycee-geometrie-rangement`, `chore/automatismes-lycee-geometrie-rangement`.
 
@@ -113,3 +113,6 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   niveau 2 (fichier JSON aussi).
 - Test `questions-automatismes-lycee-geometrie-niveaux.test.ts` : 6 verts ; sans l'update, rouge (« lot
   incohérent : niveaux 0 sur 1 »). Tests des migrations générées : verts (3 fichiers, 1 044 tests).
+- `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen. Mineurs corrigés : un pluriel en commentaire, ordre
+  des rollbacks écrit (niveaux avant rangement). Contenu : 20 variations ajoutées à la fin, aucun HTML, lien
+  ni script ; personne ne gagne d'accès.

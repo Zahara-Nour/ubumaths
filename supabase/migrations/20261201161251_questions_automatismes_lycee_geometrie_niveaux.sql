@@ -28,9 +28,10 @@
 -- Données d'élèves : aucune n'est modifiée (cartes, tentatives, devoirs non touchés).
 --
 -- Accès : aucune règle (policy) ne change ; personne ne gagne ni ne perd d'accès. Le modèle
--- reste un brouillon, invisibles des élèves ; seul leur ordre dans l'admin change.
+-- reste un brouillon, invisible des élèves ; seul son ordre dans l'admin change.
 --
--- Rollback (aucune donnée d'élève). Il rend le niveau 1. Garde : il refuse si un modèle n'est plus
+-- Rollback (aucune donnée d'élève). Il rend le niveau 1. À jouer AVANT celui du rangement
+-- (20261201161232), qui remet le nœud à null sans toucher au niveau. Garde : il refuse si un modèle n'est plus
 -- au niveau posé par la migration ou n'est plus un brouillon.
 -- Bloc éprouvé par le test d'intégration, à jouer dans UNE transaction
 -- (`psql -1 -v ON_ERROR_STOP=1 -f`, ou l'éditeur SQL en un seul envoi) :
