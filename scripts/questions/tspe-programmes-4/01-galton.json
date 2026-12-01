@@ -1,0 +1,48 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-513"
+	},
+	"title": "Programmer la planche de Galton en Python",
+	"description": "Écrire en Python les effectifs des cases, la loi de la case et une planche penchée",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Dans une planche de Galton à $n$ rangées de clous, une bille rebondit sur un clou de chaque rangée et part à droite ou à gauche, indépendamment des autres rangées. Elle tombe dans la case numéro $x$, où $x$ est le nombre de fois où elle est partie à droite (de $0$ à $n$). La bille part à droite avec la probabilité $\\dfrac{1}{2}$ : la fonction `galton(n)` ci-dessous simule sa chute et renvoie le numéro de sa case. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$.\n\nÉcris la fonction `effectifs(n, N)` qui lâche $N$ billes et renvoie la liste des $n + 1$ effectifs : l'élément d'indice $k$ est le nombre de billes tombées dans la case $k$. Utilise une boucle `for`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: effectifs\ndepart: |\n  from random import random\n\n  def galton(n):\n      x = 0\n      for k in range(n):\n          if random() < 0.5:\n              x = x + 1\n      return x\n\n  def effectifs(n, N):\n      L = [0] * (n + 1)\n      for j in range(...):\n          ...\n      return L\nsolution: |\n  from random import random\n\n  def galton(n):\n      x = 0\n      for k in range(n):\n          if random() < 0.5:\n              x = x + 1\n      return x\n\n  def effectifs(n, N):\n      L = [0] * (n + 1)\n      for j in range(N):\n          c = galton(n)\n          L[c] = L[c] + 1\n      return L\nessais: effectifs(1, 10) ; effectifs(4, 100) ; effectifs(6, 1000) ; effectifs(10, 500)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La boucle lâche $N$ billes : `for j in range(N):`.",
+					"Pour chaque bille, on range sa case dans `c = galton(n)`, puis on ajoute $1$ à l'effectif de cette case : `L[c] = L[c] + 1`.",
+					"Écrire `L[galton(n)] = L[galton(n)] + 1` lâcherait deux billes au lieu d'une."
+				]
+			},
+			"hint": "Chaque appel à `galton(n)` lâche une nouvelle bille : un seul appel par tour."
+		},
+		{
+			"statement": "Dans une planche de Galton à $n$ rangées de clous, une bille rebondit sur un clou de chaque rangée et part à droite ou à gauche, indépendamment des autres rangées. Elle tombe dans la case numéro $x$, où $x$ est le nombre de fois où elle est partie à droite (de $0$ à $n$). La bille part à droite avec la probabilité $\\dfrac{1}{2}$ : le numéro $X$ de sa case suit la loi binomiale $\\mathcal{B}\\left(n\\,;\\,\\dfrac{1}{2}\\right)$, donc $P(X = k) = \\dbinom{n}{k} \\times \\dfrac{1}{2^n}$.\n\nÉcris la fonction `loi(n)` qui renvoie la liste des probabilités $P(X = k)$ pour $k$ allant de $0$ à $n$. En Python, $\\dbinom{n}{k}$ s'écrit `comb(n, k)` (module `math`). En Python, $2^n$ s'écrit `2**n`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: loi\ndepart: |\n  from math import comb\n\n  def loi(n):\n      L = []\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  from math import comb\n\n  def loi(n):\n      L = []\n      for k in range(n + 1):\n          L.append(comb(n, k) / 2**n)\n      return L\nessais: loi(1) ; loi(4) ; loi(10) ; loi(25)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$k$ va de $0$ à $n$ : `for k in range(n + 1):`.",
+					"À chaque tour, on ajoute $P(X = k)$ à la liste : `L.append(comb(n, k) / 2**n)`."
+				]
+			},
+			"hint": "La liste doit contenir $n + 1$ nombres, et leur somme vaut $1$."
+		},
+		{
+			"statement": "Dans une planche de Galton à $n$ rangées de clous, une bille rebondit sur un clou de chaque rangée et part à droite ou à gauche, indépendamment des autres rangées. Elle tombe dans la case numéro $x$, où $x$ est le nombre de fois où elle est partie à droite (de $0$ à $n$). La planche est penchée : à chaque rangée, la bille part à droite avec la probabilité $p$. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$. Le test `random() < p` est vrai avec la probabilité $p$.\n\nComplète la fonction `galton(n, p)` pour qu'elle simule la chute d'une bille et renvoie le numéro de sa case. À chaque rangée, tire un seul nombre au hasard, avec le test `random() < p` : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: galton\ndepart: |\n  from random import random\n\n  def galton(n, p):\n      x = 0\n      for k in range(...):\n          ...\n      return x\nsolution: |\n  from random import random\n\n  def galton(n, p):\n      x = 0\n      for k in range(n):\n          if random() < p:\n              x = x + 1\n      return x\nessais: galton(1, 0.5) ; galton(3, 0.999) ; galton(5, 0.3) ; galton(20, 0.7) ; galton(50, 0.2) ; galton(80, 0.6)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une rangée par tour : `for k in range(n):`.",
+					"La bille part à droite avec la probabilité $p$ : `if random() < p:`, et alors on ajoute $1$ au numéro de la case : `x = x + 1`."
+				]
+			},
+			"hint": "Le numéro de la case compte les rebonds vers la droite."
+		}
+	]
+}

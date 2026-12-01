@@ -1,0 +1,47 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-514"
+	},
+	"title": "Programmer le problème de la surréservation en Python",
+	"description": "Écrire en Python la fonction de répartition d'une loi binomiale, un seuil et le nombre de billets à vendre",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une compagnie aérienne vend $n$ billets pour un vol. Chaque passager se présente à l'embarquement avec la probabilité $p$, indépendamment des autres : le nombre $X$ de passagers qui se présentent suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$.\n\nÉcris la fonction `F(n, p, k)` qui renvoie $P(X \\leqslant k)$, somme des $P(X = j) = \\dbinom{n}{j} p^j (1 - p)^{n - j}$ pour $j$ allant de $0$ à $k$. En Python, $\\dbinom{n}{k}$ s'écrit `comb(n, k)` (module `math`). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: F\ndepart: |\n  from math import comb\n\n  def F(n, p, k):\n      s = 0\n      for j in range(...):\n          ...\n      return s\nsolution: |\n  from math import comb\n\n  def F(n, p, k):\n      s = 0\n      for j in range(k + 1):\n          s = s + comb(n, j) * p**j * (1 - p)**(n - j)\n      return s\nessais: F(10, 0.5, 3) ; F(80, 0.9, 75) ; F(20, 0.3, 0) ; F(50, 0.95, 47) ; F(12, 0.4, 12)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$j$ va de $0$ à $k$ : `for j in range(k + 1):`.",
+					"À chaque tour, on ajoute $P(X = j)$ à `s` : `s = s + comb(n, j) * p**j * (1 - p)**(n - j)`."
+				]
+			},
+			"hint": "L'indice de la somme est `j`, pas `k` : `k` est la borne."
+		},
+		{
+			"statement": "Une compagnie aérienne vend $n$ billets pour un vol. Chaque passager se présente à l'embarquement avec la probabilité $p$, indépendamment des autres : le nombre $X$ de passagers qui se présentent suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$. La fonction `F(n, p, k)` ci-dessous renvoie $P(X \\leqslant k)$.\n\nÉcris la fonction `seuil(n, p, alpha)` qui renvoie le plus petit entier $k$ tel que $P(X > k) \\leqslant \\alpha$ : avec $k$ places, la compagnie est en surréservation avec une probabilité au plus $\\alpha$. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  from math import comb\n\n  def F(n, p, k):\n      s = 0\n      for j in range(k + 1):\n          s = s + comb(n, j) * p**j * (1 - p)**(n - j)\n      return s\n\n  def seuil(n, p, alpha):\n      k = 0\n      while ...:\n          ...\n      return k\nsolution: |\n  from math import comb\n\n  def F(n, p, k):\n      s = 0\n      for j in range(k + 1):\n          s = s + comb(n, j) * p**j * (1 - p)**(n - j)\n      return s\n\n  def seuil(n, p, alpha):\n      k = 0\n      while 1 - F(n, p, k) > alpha:\n          k = k + 1\n      return k\nessais: seuil(80, 0.9, 0.05) ; seuil(80, 0.9, 0.01) ; seuil(200, 0.8, 0.05) ; seuil(30, 0.5, 0.1) ; seuil(5, 0.5, 0.2)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$P(X > k) = 1 - P(X \\leqslant k)$ s'écrit `1 - F(n, p, k)`.",
+					"On augmente $k$ tant que cette probabilité dépasse $\\alpha$ : `while 1 - F(n, p, k) > alpha:` puis `k = k + 1`. À la sortie, $k$ est le premier entier qui convient."
+				]
+			},
+			"hint": "La condition du `while` est le contraire de ce que l'on cherche."
+		},
+		{
+			"statement": "Une compagnie aérienne vend $n$ billets pour un vol. Chaque passager se présente à l'embarquement avec la probabilité $p$, indépendamment des autres : le nombre $X$ de passagers qui se présentent suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$. L'avion a $s$ places ; la compagnie vend $n \\geqslant s$ billets et veut que la probabilité de surréservation $P(X > s)$ reste au plus $\\alpha$. Cette probabilité augmente avec $n$. La fonction `F(n, p, k)` ci-dessous renvoie $P(X \\leqslant k)$.\n\nÉcris la fonction `billets(s, p, alpha)` qui renvoie le plus grand nombre $n$ de billets tel que $P(X > s) \\leqslant \\alpha$. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: billets\ndepart: |\n  from math import comb\n\n  def F(n, p, k):\n      s = 0\n      for j in range(k + 1):\n          s = s + comb(n, j) * p**j * (1 - p)**(n - j)\n      return s\n\n  def billets(s, p, alpha):\n      n = s\n      while ...:\n          ...\n      return n\nsolution: |\n  from math import comb\n\n  def F(n, p, k):\n      s = 0\n      for j in range(k + 1):\n          s = s + comb(n, j) * p**j * (1 - p)**(n - j)\n      return s\n\n  def billets(s, p, alpha):\n      n = s\n      while 1 - F(n + 1, p, s) <= alpha:\n          n = n + 1\n      return n\nessais: billets(70, 0.9, 0.05) ; billets(100, 0.85, 0.01) ; billets(10, 0.5, 0.1) ; billets(150, 0.95, 0.05) ; billets(3, 0.2, 0.3)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Avec $n$ billets, $P(X > s)$ s'écrit `1 - F(n, p, s)` : c'est le nombre de places $s$ qui est la borne, pas $n$.",
+					"Tant qu'un billet de plus reste acceptable (`1 - F(n + 1, p, s) <= alpha`), on le vend : `n = n + 1`. À la sortie, $n$ est le plus grand nombre qui convient."
+				]
+			},
+			"hint": "Avec $n = s$ billets, la surréservation est impossible : c'est le point de départ."
+		}
+	]
+}
