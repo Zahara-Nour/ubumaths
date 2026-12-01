@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3557._
+_Mis à jour le 2026-12-01, après #3560._
 
 - **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
 - **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
-- **En cours** : 48 brouillons créés en prod (David, 2026-12-01) ; les 18 à point de 2de passés au niveau 2de seul (décision de David, `--mettre-a-jour`) ; migration de rangement `20261201130148` en PR depuis `chore/bilan-chapitre-rangement` (worktree `ubumaths-wt-bilan-chapitre-rangement`). Suite : merge, `db:migrate` depuis le dépôt principal, vérification MCP, relecture `/dev/modeles` par David, publication ; en parallèle PR 3 (maîtrise côté élève)
+- **En cours** : 48 brouillons en prod, rangés et tagués (migration `20261201130148` jouée le 2026-12-01, vérifiée : 48 nœuds, 48 tags). **En attente de David** : relecture dans `/dev/modeles` — 1re spé (29) https://chiph.re/dev/modeles?statut=draft&noeud=1_SPE~99d61abc-f362-43c1-b745-d3e3da9003dd ; 2de (18) https://chiph.re/dev/modeles?statut=draft&noeud=2~99d61abc-f362-43c1-b745-d3e3da9003dd ; Python (1) https://chiph.re/dev/modeles?statut=draft&noeud=1_SPE~791e7312-fbcd-4fa7-a0c0-54e82300f638 . **Prochaine action** : lire les verdicts en base (`question_template_reviews`, compter 48), corriger les « À revoir » (instantané d'abord), puis `publier-lot.ts` (3 `--dir`) en simulation, publication par David ; ensuite la liste des 22 séries à composer ; en parallèle PR 3 (maîtrise côté élève). Worktree : aucun
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
