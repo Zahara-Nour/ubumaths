@@ -155,6 +155,25 @@ export function homothetyOf(expression: string): PointHomothety | null {
 	return { source: match[1], center, ratio: Number(ratio) };
 }
 
+/** Image d'un point par une translation : l'antécédent, et le vecteur de `from` vers `to` */
+export interface PointTranslation {
+	source: string;
+	from: string;
+	to: string;
+}
+
+const TRANSLATION_REGEX =
+	/^translation\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*vecteur\s*=\s*\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_]*)\s*\)\s*\)$/;
+
+/**
+ * Outil n° 71c : `translation(M, vecteur=(A, B))` ; null pour une autre expression
+ * (un vecteur nommé, `vecteur=v`, n'est pas pris)
+ */
+export function translationOf(expression: string): PointTranslation | null {
+	const match = TRANSLATION_REGEX.exec(expression.trim());
+	return match ? { source: match[1], from: match[2], to: match[3] } : null;
+}
+
 /**
  * Palette des points sur papier uni : celle de `PLAIN_PAPER_TOOLS`, plus le rapporteur
  * quand un point est l'image par une rotation (outil n° 71a), la règle graduée quand
