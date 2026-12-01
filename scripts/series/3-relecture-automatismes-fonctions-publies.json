@@ -1,0 +1,26 @@
+{
+	"id": "e1d4b408-6d1f-4a2a-ab14-514a0a547565",
+	"title": "Relecture — automatismes, fonctions et représentations (3e), 3 modèles publiés complétés",
+	"grade": "3",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 3e auxquels le chantier automatismes-lycee-fonctions a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Reconnaître une fonction affine",
+			"templateId": "0d43f797-8217-4dfe-a2be-9ee040f1ca35",
+			"quantity": 1,
+			"delay": 20
+		},
+		{
+			"modele": "Déterminer une image par une fonction affine",
+			"templateId": "15ddcc75-6c66-4ad1-a9e9-cd843241d006",
+			"quantity": 1,
+			"delay": 20
+		},
+		{
+			"modele": "Reconnaître une fonction linéaire",
+			"templateId": "0612be84-01ce-42a3-aa33-2e2051502450",
+			"quantity": 1,
+			"delay": 45
+		}
+	]
+}
