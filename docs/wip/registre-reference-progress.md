@@ -3520,12 +3520,25 @@ Phase 0 validée par David (« je valide » : les six recos, Q-B1 à Q-B6).
 - la recopie `syncEngine` avant chaque calcul ;
 - `define` (`session.ts`), version courte de `defineObject` (`calcul.ts`) : deux lectures d'une
   définition tant que celle de `calcul.ts` n'est pas un geste de la mémoire ;
-- `dropStrays` : un nom que le registre range de lui-même (`f(x,y) = x+y`) est retiré après coup.
+- le sac du registre remis en l'état après chaque calcul (`calculate`), pour qu'aucun nom n'y
+  vive à côté de la mémoire.
+
+### Revue (`code-reviewer`, Sonnet, 2026-12-02)
+
+Aucun bloquant. Corrigé avant la PR : `f(x,y) = …` sur un nom existant réécrivait la fonction
+dans le sac sans que `syncEngine` le voie (le sac est désormais remis en l'état après chaque
+calcul, et la forme est refusée d'une phrase) ; un refus du registre sans texte (`.résoudre 2+2`)
+n'écrivait rien ; `d = 5 km` se rangeait « en attente de k, m » (refusé : « Les grandeurs : pas
+encore ») ; `f'(x) = 3x` répondait `false` (phrase) ; test du mode exact / décimal ajouté ; titre
+de la garde précisé. Laissé : `d : y = 3x-2` répond `false` (les courbes ne sont pas lues) ;
+`import.meta.env?.DEV` à regarder au prochain build (le minifieur doit replier `{DEV:false}?.DEV`).
 
 ### Vus, à dire à David
 
 - Un objet en attente n'est pas recopié : `g(x) = b x` puis `g(2)` répond « Fonction inconnue :
   g — définis-la d'abord » (phrase du registre, trompeuse ici). Laissé, c'est B7 ; étape C.
+- `.résoudre 2+2` répond « L'entree doit etre une equation » : phrase du registre sans accents
+  (déjà sur `main`), que l'ancien terminal ne montrait pas.
 - `.aide` liste encore `let`, `def`… (aide du registre) ; la session écrit au-dessus ses propres
   mots et dit que ceux-là n'y servent pas.
 - L'écart **D30** du registre des écarts (« la console `pnpm math` ne répond pas comme
@@ -3540,3 +3553,12 @@ signalée) ; binomiale (P(X = k), ≤, ≥, entre a et b, tableau, seuil) ; géo
 P(X ≤ k)) ; valeurs approchées seules pour les lois. Écartées : normale, exponentielle, uniforme.
 **Rien à faire avant l'étape C** ; à garder en tête pour son découpage. Source :
 `docs/wip/calculatrice-progress.md`, décision 19.
+
+### Message de la session calc (huitième, 2026-12-02)
+
+Contenu de l'application Résoudre (lycée) validé par David à la session « calc » : équations et
+inéquations à une inconnue, systèmes 2 × 2, intervalle facultatif ; la réponse est l'`answer` de
+`.résoudre` telle quelle (le contrat déjà signalé vaut ici). **Besoin pour l'étape C** : que le
+registre dise clairement quand il n'a PAS de solution exacte (la calculatrice passe alors au
+numérique), accepte un intervalle de recherche et les systèmes 2 × 2. Source :
+`docs/wip/calculatrice-progress.md`, décision 20.

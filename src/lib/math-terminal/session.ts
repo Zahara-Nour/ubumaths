@@ -9,18 +9,13 @@
  * - la recopie `syncEngine` avant chaque calcul, comme dans l'Atelier ;
  * - la lecture d'une définition (`define`), version courte de `defineObject`
  *   (`atelier/calcul.ts`), qui deviendra un geste de la mémoire ;
- * - les lignes qui écriraient le sac du registre sont refusées ici (`SACK_*`),
- *   pour qu'aucun nom ne vive à côté de la mémoire (la valeur fantôme, V166).
+ * - les lignes qui écriraient le sac du registre sont refusées ici (`SACK_*`), et
+ *   le sac est remis en l'état après chaque calcul (`calculate`), pour qu'aucun
+ *   nom ne vive à côté de la mémoire (la valeur fantôme, V166).
  */
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
-import {
-	getBindingNames,
-	getFunctionNames,
-	removeFunctionBinding,
-	unsetBinding
-} from '#lib/mathAST/cli/core/eval-state.ts';
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import { syncEngine } from '#lib/atelier/engine.ts';
 import { plain, resolveCommand } from '#lib/atelier/commands.ts';
@@ -28,6 +23,7 @@ import { astOf, readingMode, variablesOf } from '#lib/atelier/parse.ts';
 import { splitInterval } from '#lib/atelier/interval.ts';
 import { piecesOf } from '#lib/atelier/piecewise.ts';
 import { looksLikePoint } from '#lib/atelier/geometry.ts';
+import { readNaturalQuantities } from '#lib/atelier/natural-quantities.ts';
 import {
 	INTERNAL_LETTER,
 	internalDefinition,
@@ -69,8 +65,16 @@ const DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*(?:\(\s*([A-Za-z])\s*\))?\s*=(?!=)
 /** `u(n+1) = …` : une suite récurrente. */
 const RECURRENCE = /^\s*[A-Za-z](?:_\d+)?\s*\(\s*n\s*\+\s*1\s*\)\s*=(?!=)/;
 
+/** `f(x, y) = …` : une fonction de plusieurs variables, que le registre rangerait dans son sac. */
+const SEVERAL_VARIABLES = /^\s*[A-Za-z](?:_\d+)?\s*\([^()=]*,[^()=]*\)\s*=(?!=)/;
+
+/** `f'(x) = …` : une dérivée ne se définit pas à la main. */
+const DERIVATIVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)['’]+\s*(?:\(\s*[A-Za-z]\s*\))?\s*=(?!=)/;
+
 /** `a := 2`, `b <- 5`, `f(x) := …` : les affectations que le registre range dans son sac. */
 const SACK_ASSIGNMENT = /^\s*[A-Za-z_][A-Za-z0-9_]*\s*(?:\([^)]*\))?\s*(?::=|<-)/;
+
+const UNREADABLE = 'Cette ligne ne se lit pas.';
 
 const DEFINE_INSTEAD =
 	'Dans pnpm math, un objet se définit en l’écrivant : f(x) = 2x+3, u(n) = 2n+1, a = 2.';
@@ -128,6 +132,15 @@ export function runLine(session: TerminalSession, typed: string): LineOutcome {
 	const written = withCallNotation(line);
 	if (RECURRENCE.test(written)) return { text: notYet('Les suites récurrentes') };
 	if (SACK_ASSIGNMENT.test(written)) return { text: DEFINE_INSTEAD };
+	if (SEVERAL_VARIABLES.test(written)) {
+		return { text: notYet('Les fonctions de plusieurs variables') };
+	}
+	const derivative = DERIVATIVE_DEFINITION.exec(written);
+	if (derivative !== null) {
+		return {
+			text: `Une dérivée ne se définit pas, elle se calcule : .dériver ${derivative[1]}`
+		};
+	}
 
 	const definition = DEFINITION.exec(written);
 	if (definition !== null) {
@@ -185,35 +198,35 @@ function engineCommandOf(engine: WebReplEngine, line: string): string {
 /**
  * Une ligne de calcul : le registre, par sa porte, après la recopie des objets
  * prêts de la mémoire.
+ *
+ * ⚠️ Le sac du registre est remis tel qu'il était avant la ligne : une écriture
+ * que la session n'a pas reconnue et que le registre rangerait (ou qui
+ * RÉÉCRIRAIT un nom recopié, que `syncEngine` ne repousserait pas tant que la
+ * mémoire ne change pas) ne laisse rien — seul ce que la mémoire porte existe.
+ * Le mode exact / décimal, lui, reste.
  */
 function calculate(session: TerminalSession, line: string): string {
 	syncEngine(session.memory, session.engine);
-	const before = sackNames(session.engine);
-	const text = session.engine.executeTyped(line).output;
-	// Une écriture que la session n'a pas reconnue et que le registre range
-	// (`f(x,y) = …`) : retirée aussitôt — seul ce que la mémoire porte existe
-	dropStrays(session.engine, before);
-	return text;
-}
+	const state = session.engine.getState();
+	const before = {
+		bindings: new Map(state.bindings),
+		functions: { ...state.functions },
+		functionNames: new Set(state.functionNames),
+		recurrences: new Map(state.recurrences)
+	};
+	const result = session.engine.executeTyped(line);
 
-/** Les noms que porte le sac du registre : valeurs, fonctions, récurrences. */
-function sackNames(engine: WebReplEngine): Set<string> {
-	const state = engine.getState();
-	return new Set([
-		...getBindingNames(state),
-		...getFunctionNames(state),
-		...state.recurrences.keys()
-	]);
-}
+	state.bindings.clear();
+	for (const [name, value] of before.bindings) state.bindings.set(name, value);
+	for (const name of Object.keys(state.functions)) delete state.functions[name];
+	Object.assign(state.functions, before.functions);
+	state.functionNames.clear();
+	for (const name of before.functionNames) state.functionNames.add(name);
+	state.recurrences.clear();
+	for (const [name, sequence] of before.recurrences) state.recurrences.set(name, sequence);
 
-function dropStrays(engine: WebReplEngine, before: ReadonlySet<string>): void {
-	const state = engine.getState();
-	for (const name of sackNames(engine)) {
-		if (before.has(name)) continue;
-		unsetBinding(state, name);
-		removeFunctionBinding(state, name);
-		state.recurrences.delete(name);
-	}
+	// Un refus peut ne porter son message que dans `error` (`.résoudre 2+2`)
+	return result.output || result.error?.message || (result.success ? '' : UNREADABLE);
 }
 
 function notYet(subject: string): string {
@@ -246,6 +259,10 @@ function define(
 	if (piecesOf(body, mode) !== null) return notYet('Les fonctions par morceaux');
 	if (splitInterval(body, mode).written !== null) return notYet('Un ensemble après « sur »');
 	if (parameter === undefined && body.includes(';')) return notYet('Les listes');
+	// `d = 5 km` : l'Atelier y lit une grandeur (`defineObject`), pas cinq fois k fois m
+	if (parameter === undefined && readNaturalQuantities(body, memory.names).text !== body) {
+		return notYet('Les grandeurs');
+	}
 
 	const existing = memory.get(name);
 	const wanted = kindOf(parameter, body);

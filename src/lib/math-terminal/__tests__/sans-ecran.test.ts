@@ -41,13 +41,14 @@ describe('l’outil est sans écran', () => {
 		expect(files.sort()).toEqual(['cli.ts', 'session.ts', 'terminal.ts']);
 	});
 
-	it.each(files)('%s ne charge ni Svelte ni un module à runes', (file) => {
+	it.each(files)('%s ne charge lui-même ni Svelte ni un module à runes', (file) => {
 		const loaded = loadedBy(readFileSync(join(ROOT, file), 'utf8'));
 		expect(loaded.length).toBeGreaterThan(0);
 		expect(loaded.filter((from) => SCREEN.test(from))).toEqual([]);
 	});
 });
 
+// La vraie preuve : tout ce que l'outil charge, de proche en proche, tourne sans Vite ni Svelte
 describe('sous tsx, hors de Vite', () => {
 	it('B6 — rejoue des lignes dans une session, puis rend la main', () => {
 		expect(math('a = 2', 'f(x) = a x + 3', 'f(2)', 'a = 5', 'f(2)', '0,5 + 1')).toBe(

@@ -150,7 +150,9 @@ describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
 		['f(x) = x^2 sur [0;5]', 'Un ensemble après « sur »'],
 		['f(x) = x pour x<2 ; x^2 pour x>=2', 'Les fonctions par morceaux'],
 		['u(n+1) = 2u(n)', 'Les suites récurrentes'],
-		['u_{n+1} = 2u_n', 'Les suites récurrentes']
+		['u_{n+1} = 2u_n', 'Les suites récurrentes'],
+		['f(x,y) = x+y', 'Les fonctions de plusieurs variables'],
+		['d = 5 km', 'Les grandeurs']
 	])('%s', (line, subject) => {
 		const { texts, session } = play(line);
 		expect(texts[0]).toContain(subject);
@@ -190,8 +192,22 @@ describe('B10 — rien ne s’écrit à côté de la mémoire (Q-B5)', () => {
 	});
 
 	it('une ligne que la session ne lit pas comme une définition ne pose rien non plus', () => {
-		const { session } = play('f(x,y) = x+y', 'u(0) = 3', 'f(2) = 4');
+		const { session } = play('f(x,y) = x+y', 'u(0) = 3', 'f(2) = 4', 'f_n = 3');
 		expect(sackNames(session)).toEqual([]);
+	});
+
+	it('après un calcul, le sac ne porte que ce que la mémoire y a recopié', () => {
+		const { texts, session } = play('f(x) = x+1', 'a = 2', '.dériver f', 'f(a)');
+		expect(texts.slice(2)).toEqual([expect.stringContaining("f'(x) = 1"), '3']);
+		expect(sackNames(session).sort()).toEqual(['a', 'f']);
+	});
+
+	it('le mode exact ou décimal, lui, reste d’une ligne à l’autre', () => {
+		expect(play('.mode decimal', 'a = 1/7', 'a', 'b = 2', 'a').texts.slice(2)).toEqual([
+			'≈ 0,1429',
+			'b = 2',
+			'≈ 0,1429'
+		]);
 	});
 });
 
@@ -214,6 +230,15 @@ describe('B11 — les refus de la mémoire', () => {
 
 	it('un genre ne change pas', () => {
 		expect(last('a = 2', 'a(x) = x^2')).toBe('« a » est déjà une valeur.');
+	});
+
+	it('une dérivée ne se définit pas', () => {
+		expect(last("f'(x) = 3x")).toBe('Une dérivée ne se définit pas, elle se calcule : .dériver f');
+	});
+
+	it('un refus du registre sans texte dit quand même son message', () => {
+		expect(last('.résoudre 2+2')).not.toBe('');
+		expect(last('.dériver')).not.toBe('');
 	});
 
 	it('une commande de la session mal écrite dit sa forme', () => {

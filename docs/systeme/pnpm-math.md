@@ -60,7 +60,11 @@ argument est une ligne à rejouer.
 - **Rien à côté de la mémoire** : les lignes qui écriraient le sac du registre sont refusées avec
   ce qu'il faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
   `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.
-  Un nom que le registre rangerait quand même (`f(x,y) = x+y`) est retiré aussitôt (`dropStrays`).
+  Après chaque calcul, le sac est remis tel que la recopie l'avait laissé (`calculate`) : un nom
+  que le registre rangerait ou réécrirait de lui-même ne reste pas ; le mode exact / décimal, si.
+- **Refusés aussi d'une phrase** : fonction de plusieurs variables (`f(x,y) = …`), grandeur
+  (`d = 5 km`), dérivée définie à la main (`f'(x) = …` → « elle se calcule : .dériver f »).
+- Un refus du registre qui ne porte son message que dans `error` (`.résoudre 2+2`) est écrit.
 - **La lecture d'une définition** (`define`) est une version courte de `defineObject`
   (`atelier/calcul.ts`), qui deviendra un geste de la mémoire.
 
