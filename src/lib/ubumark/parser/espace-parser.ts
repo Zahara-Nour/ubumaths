@@ -27,6 +27,8 @@
  *   ses vues (la vue de dessus, toujours donnée, sert de grille de saisie).
  *   Les deux gestes s'excluent, et excluent `vue:`. `case: N` y est posée par le
  *   générateur de questions (chantier `solides`, § 7).
+ * - `solution: oui` (avec un geste, sans `case:`, outil 112) : la réponse dessinée, sans
+ *   geste ni case — corrigé d'une série imprimée.
  * - `tourner: oui` (`non` par défaut, chantier `solides-3d`, lot 6) : l'élève peut
  *   faire tourner la perspective à l'écran. Valeur mal écrite, vue à plat
  *   (`vue: face`…) ou geste (`dessiner:`, `retrouver:`) : le bloc n'est PAS en
@@ -47,7 +49,7 @@ import { unnestedLine } from './nested-line';
 import { MASKED_VALUE } from '../utils/masked-value';
 import { specialBlockEnd } from './unclosed-block';
 import { parseSolideContent } from './solide-parser';
-import { parsePatronContent } from './patron-parser';
+import { parsePatronContent, readSolution } from './patron-parser';
 import {
 	CUBES_DRAWN_VIEWS,
 	CUBES_KEYS,
@@ -99,7 +101,7 @@ const PATRON_TASK_LINE_REGEX = /^(d[eé]signer|compl[eé]ter)\s*:/i;
 /** Une ligne de geste d'un solide (`tracer:`, chantier `solide-vecteur`, lot 2) */
 const SOLIDE_TASK_LINE_REGEX = /^tracer\s*:/i;
 
-/** `solution: oui` d'un solide : la flèche juste est dessinée, pas de geste (outil 24) */
+/** `solution: oui` : la réponse est dessinée, pas de geste (solide, outil 24 ; cubes, patron, outil 112) */
 const SOLVED_LINE_REGEX = /^solution\s*:\s*oui$/i;
 
 // ============================================================================
@@ -178,8 +180,9 @@ function findEspaceToBuild(markdown: string, genre: EspaceKind): EspaceToBuild[]
 				{ cubes: CUBES_KEYS, patron: PATRON_KEYS, solide: SOLIDE_KEYS }[genre]
 			);
 			const body = plainLines.slice(i + 1, closed ? endIndex : endIndex + 1);
-			// Un solide résolu (`solution: oui`) n'est pas à construire : sa réponse est dessinée
-			const solved = genre === 'solide' && body.some((line) => SOLVED_LINE_REGEX.test(line.trim()));
+			// Un bloc résolu (`solution: oui`, outils 24 et 112) n'est pas à construire : sa
+			// réponse est dessinée
+			const solved = body.some((line) => SOLVED_LINE_REGEX.test(line.trim()));
 			if (body.some((line) => taskLine.test(line.trim())) && !solved) {
 				found.push({ startIndex: i, body, closed, nested: lines[i] !== plainLines[i] });
 			}
@@ -290,6 +293,8 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 	let task: CubesTask | undefined;
 	let caseIndex: number | undefined;
 	let givenViews: Partial<Record<CubesSideView, number[]>> | undefined;
+	/** `solution: oui` telle qu'elle est écrite (outil 112) */
+	let solutionLine: { value: string; line: number } | undefined;
 	const seen = new Map<string, number>();
 	/** La ligne `tourner:` telle qu'elle est écrite */
 	let turn: { value: string; line: number } | undefined;
@@ -350,6 +355,8 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 		} else if (key === 'case') {
 			if (/^\d+$/.test(value)) caseIndex = Number(value);
 			else fail(lineNo, `case « ${value} » : numéro de case entier`);
+		} else if (key === 'solution') {
+			solutionLine = { value, line: lineNo };
 		} else if (key === 'vues') {
 			const views = readGivenViews(value);
 			if (typeof views === 'string') fail(lineNo, views);
@@ -434,6 +441,11 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 	if (caseLine !== undefined && taskLine === undefined) {
 		fail(caseLine, 'case: sans objet sans dessiner: ni retrouver:');
 	}
+	// Corrigé (`solution: oui`, outil 112) : la réponse dessinée ; seulement sur un geste, sans case
+	const solved = readSolution(solutionLine, taskLine !== undefined, caseLine !== undefined, {
+		task: 'dessiner: ni retrouver:',
+		fail
+	});
 
 	// Énoncé masqué : `?` et `vues:` vont ensemble, avec retrouver: et ses vues
 	const vuesLine = seen.get('vues');
@@ -490,6 +502,7 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 			heights,
 			view,
 			...(task && { task }),
+			...(solved && { solution: true as const }),
 			...(givenViews && masked && { givenViews }),
 			...(rotate && { rotate: true as const })
 		},

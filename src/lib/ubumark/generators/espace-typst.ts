@@ -358,18 +358,20 @@ function completerTypst(spec: PatronSpec, solved: boolean): string {
 }
 
 /**
- * Typst d'un bloc d'espace ; `solved` : corrigé d'un geste. Un solide `solution: oui`
- * (corrigé d'une série imprimée, outil 24) est toujours dessiné résolu.
+ * Typst d'un bloc d'espace ; `solved` : corrigé d'un geste. Un bloc `solution: oui`
+ * (corrigé d'une série imprimée : solide, outil 24 ; cubes et patron, outil 112) est
+ * toujours dessiné résolu.
  */
 export function generateEspaceTypst(node: EspaceNode, options: { solved?: boolean } = {}): string {
 	const spec = node.spec;
 	if (node.errors.length > 0 || spec === null) return UNAVAILABLE_TYPST;
 
-	const solved = options.solved ?? false;
+	// Un bloc `solution: oui` (corrigé d'une série imprimée, outils 24 et 112) est toujours résolu
+	const solved = (options.solved ?? false) || spec.solution === true;
 	if (spec.kind === 'solide') {
 		// Geste `tracer:` : le solide seul ; corrigé : la flèche juste, en vert, en plus des
 		// vecteurs donnés (la juste vient juste après eux, avant les flèches du repère : indice `vectors.length`)
-		const solution = solved || spec.solution ? solideSolutionVector(spec) : null;
+		const solution = solved ? solideSolutionVector(spec) : null;
 		const drawn =
 			solution === null
 				? spec

@@ -7,7 +7,8 @@
 	le geste sans jugement ; ```solide → `Solide.svelte`, ou `SolideGeste.svelte` pour un vecteur à tracer
 	(`tracer:`, chantier `solide-vecteur`), la flèche juste seule avec `solution: oui` (outil 24) ; ```patron →
 	`Patron.svelte`, ou `PatronGeste.svelte` pour un patron à geste (`designer:`,
-	`completer:`) hors question (chantier `solides`, ADR 0034).
+	`completer:`) hors question (chantier `solides`, ADR 0034). Assemblage et patron à geste
+	avec `solution: oui` (outil 112, corrigé d'une série imprimée) : la réponse, sans geste.
 
 	@module components/markdown/nodes/Espace
 -->
@@ -35,11 +36,11 @@
 {:else if node.genre === 'solide'}
 	<Solide {node} {showErrors} class={className} />
 {:else if node.genre === 'patron' && node.spec?.kind === 'patron' && node.spec.task && node.errors.length === 0}
-	<PatronGeste {node} class={className} />
+	<PatronGeste {node} solution={node.spec.solution === true} class={className} />
 {:else if node.genre === 'patron'}
 	<Patron {node} {showErrors} class={className} />
 {:else if node.genre === 'cubes' && node.spec?.kind === 'cubes' && node.spec.task && node.errors.length === 0}
-	<CubesGeste {node} {showErrors} class={className} />
+	<CubesGeste {node} {showErrors} solution={node.spec.solution === true} class={className} />
 {:else if node.genre === 'cubes'}
 	<Cubes {node} {showErrors} class={className} />
 {/if}
