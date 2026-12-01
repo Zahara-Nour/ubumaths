@@ -1,16 +1,16 @@
 ---
 title: Chantier outil-courbe-gestes — outils 60 et 93 (` ```courbe `)
 date: 2026-11-30
-status: outil 60 livré (#3513), outil 93 à faire
+status: outils 60 (#3513) et 93 (#3521) livrés, variation de dd286c93 à faire après la mise en prod
 ---
 
 # Chantier `outil-courbe-gestes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3513._
+_Mis à jour le 2026-12-01, après #3521._
 
-- **État** : outil 60 livré (#3513, courbe à tracer point par point) · **Prochaine action** : phase 0 de l'outil 93 (vecteur à représenter d'extrémité imposée, 2-298), nouveau worktree · **En attente de David** : rien · **Pièges en cours** : Chrome de David injoignable à distance → Playwright ; les lignes « Vérifié contre le code » des docs système causaient des conflits à chaque PR (convention changée le 2026-12-01) · **Worktree / branche** : aucun (à créer pour l'outil 93)
+- **État** : outils 60 (#3513) et 93 (#3521, `vers B`) livrés sur main, pas encore en prod · **Prochaine action** : variation « extrémité imposée » du modèle dd286c93 (2-298), migration seulement après un `deploy:prod` qui livre l'outil 93 (vérifier `origin/production`) · **En attente de David** : `pnpm deploy:prod` · **Pièges en cours** : Playwright Chromium (`--chrome`), WebKit ne démarre plus ; port 5176 souvent pris · **Worktree / branche** : aucun (à créer pour la variation)
 
 ## Outils du lot
 
@@ -47,3 +47,26 @@ Réponse de David (2026-11-30) : « je te suis » — Q1 une case, Q2 points exa
 - Mineurs : `tracer: Courbe …` (majuscule) → « illisible » (regex sans `i`) ; `avec N points` avant `sur` → message peu clair ; bornes non entières : la correction ne marque que les nœuds entiers, pas les bornes exigées.
 
 Corrections (tests rouges d'abord) : 1. deux points de même abscisse → phrase « Un seul point par verticale », comptés une fois ; 2. nom déjà pris → « nom f déjà utilisé », fonction dessinée qui passe par tous les nœuds de la courbe → refus (`drawnCurveAnswer`) ; 3. le glisser saute la verticale d'un autre point ; `Courbe` (majuscule) lue. Mineurs laissés : `avec N points` avant `sur`, bornes non entières non marquées dans la correction.
+
+## Outil 93 — phase 0 (2026-12-01)
+
+Aujourd'hui `tracer: vecteur u = (3 ; -2) depuis A` impose l'origine. Il manque « trace le représentant de u⃗ qui arrive en B » (2G25-1 cas 2).
+
+Syntaxe proposée : `tracer: vecteur u = (3 ; -2) vers B` (B dans `points:`).
+
+- Nominal : B dessiné, l'extrémité est posée d'office en B, l'élève ne pose que l'origine (étiquette « Origine ») ; la flèche se dessine de son point vers B. Juste si B − origine = u⃗.
+- Erreurs : origine non posée → « Il faut placer l'origine. » ; origine en B → « au même endroit » ; origine en B + u⃗ (il a tracé u⃗ en partant de B) → « mauvais sens » ; coordonnées échangées → phrase existante ; correction : la flèche juste en vert, qui arrive en B.
+- Auteur : B sur un nœud, B − u⃗ dans la fenêtre sur un nœud, sinon refus ; `depuis` et `vers` ensemble → refus.
+- Évaluation masquée, PDF : comme `depuis`.
+
+Questions : Q1 le mot `vers` ; Q2 la phrase du cas « origine en B + u⃗ » ; Q3 combinaisons (`u + v vers B`) ; Q4 la variation « extrémité imposée » de dd286c93 (2-298).
+
+Réponse de David (2026-12-01) : « je te suis » — Q1 `vers B` ; Q2 phrase « mauvais sens » gardée ; Q3 combinaisons refusées pour l'instant (message clair) ; Q4 variation « extrémité imposée » de dd286c93 dans un second temps, migration après la mise en prod de l'outil.
+
+## Outil 93 — fait (2026-12-01)
+
+- Syntaxe : `tracer: vecteur u = (3 ; -2) vers B` ; `CourbeVectorToTrace.to` / `end` ; attendue `vecteur 3;-2 vers 2;0`.
+- Code : parseur (refus `depuis` + `vers`, `vers` avec combinaison, B hors nœud, origine hors fenêtre), juge et phrases (`courbe-vecteur.ts`, « Il faut placer l'origine. »), `CourbePlacer.svelte` (`fixedRank`), correction écran / copie / PDF (`solutionVector(…, end)`), catalogue (exemple).
+- Tests : `courbe-vecteur-vers.test.ts`, `CourbeVecteurVers.svelte.test.ts`, génération et masquage.
+- Rendu vu à l'écran (Playwright Chromium, exemple du catalogue `/aide-ecriture/blocs/courbe`) : flèche de l'origine posée jusqu'à B.
+- Revue code-reviewer Opus : aucun bloquant ; mineur corrigé (exemple `vers B` dans le message « illisible »).
