@@ -53,3 +53,8 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
 - Test `automatismes-lycee-evolutions-renvois.test.ts` (7 cas) ; vu rouge en retirant T_TECHNO de 2-478 dans la
   migration (fichier restauré d'une copie). Migration inscrite dans `later-migrations.ts` ; fixtures des sept
   seeds de lycée complétées, comptes de 1gen (155) et ttechno (130). Aucun point neuf : bornes inchangées.
+- Revues : `security-auditor` sans bloquant ni moyen (policies inchangées, lecture publique voulue : contenu du
+  BO ; deux mineurs sans correction : `set local` sans effet sous `db push`, rollback qui efface aussi une
+  référence ajoutée à la main plus tard, déjà dit dans la migration). `code-reviewer` sans défaut (fixtures,
+  comptes 155 et 130, aucun autre test ne compte ces références ; `passe-points-lycee`, `scission`,
+  `nettoyage-facettes` rejoués verts).
