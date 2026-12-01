@@ -5,13 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 15._
+_Mis à jour le 2026-12-01, après la décision 16._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Quinze choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Seize choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : le contenu de l'application **Statistiques** (puis
-  Hasard, Suites, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
+  question à la fois** ; prochaine question : le contenu de l'application **Hasard** (puis Suites, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -135,6 +134,17 @@ l'Atelier, pour des maths bien écrites.
     automatique et coloriage de la zone f(x) < k (ils feraient l'exercice ; à ajouter seulement si
     un modèle réel le demande, décision 10), asymptotes automatiques, courbe de f′ seule, courbes
     paramétrées ou polaires.
+16. **Contenu de Statistiques** (« je valide ») : données entrées en **liste de valeurs** ou en
+    **tableau valeurs / effectifs** (collège et lycée ; pas de classes `[10 ; 12[` pour
+    commencer). Un seul écran « Résumé ». **Collège** : effectif total, moyenne (pondérée avec
+    effectifs), médiane, étendue, min, max, fréquences en %, effectifs cumulés (3e). **Lycée** : en
+    plus Q1, Q3, écart interquartile, écart-type. **Quartiles du programme de 2de**, comme partout
+    dans Chiphre ([statistiques.md](../systeme/statistiques.md)), jamais ceux des calculatrices du
+    commerce. Graphiques : diagramme en bâtons (collège), plus boîte à moustaches (lycée) ; écartés
+    pour commencer : diagramme circulaire, histogramme. **Deux variables (lycée)** : colonnes x, y →
+    nuage, point moyen, droite d'ajustement tracée, coefficient r (Tle complémentaires), calcul de y
+    pour un x donné (interpoler, extrapoler). **Changement de variable** (z = ln y, TCOMP-323,
+    TTECHNO-052) : plus tard, seulement si un modèle réel le demande.
 
 ## Choix à faire (un par un, avec David)
 
