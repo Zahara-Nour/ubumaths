@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-01, après #3549._
 
 - **État** : PR 1 mergée (#3549) : notion + type de série sur la série, forme Saisie au rattachement, bloc « Je vérifie que j'ai compris » chez l'élève, étiquette « Bloc · type » + crayon dans l'éditeur ; migration `20261201090117` **jouée en prod** ; code **pas en prod** (attend un `deploy:prod` demandé par David)
-- **Prochaine action** : PR 2 = nom de groupe + partie (phase 0 en fin de journal) ; PR 3 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 4 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
-- **En attente de David** : validation de la phase 0 de la PR 2 (nom de groupe + partie, fin de journal) ; sort de `scripts/.lien-essai.ts` (fichier d'essai non suivi, il bloque le retrait du worktree)
+- **Prochaine action** : PR 2 = nom de groupe + partie (phase 0 **validée**, fin de journal), nouveau worktree `../ubumaths-wt-bilan-chapitre` ; PR 3 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 4 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
+- **En attente de David** : rien (fichier d'essai non suivi, il bloque le retrait du worktree)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section
-- **Worktree / branche** : `../ubumaths-wt-bilan-chapitre` / `feat/bilan-chapitre` (mergée, à retirer)
+- **Worktree / branche** : aucun (PR 1 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -180,7 +180,7 @@ Tableau final (partie · groupe · rangement · types) :
 
 Soit 22 séries (23 avec la démonstration).
 
-## PR 2 — nom de groupe et partie : phase 0 (proposée le 2026-12-01, à valider)
+## PR 2 — nom de groupe et partie : phase 0 (validée par David le 2026-12-01)
 
 Deux champs libres facultatifs sur la série, « Nom du groupe » et « Partie » (80 caractères au plus, espaces en
 trop retirés), avec les noms déjà utilisés par le prof proposés à la saisie. Accès : aucun nouveau.
