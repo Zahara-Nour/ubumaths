@@ -12,6 +12,7 @@ import type { Database, Tables } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import type { DbSeries, SeriesWithUsage } from '#lib/types/evaluation.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import { toSeriesType } from '#lib/validation/series-type.ts';
 import type { CreateSeriesInput, UpdateSeriesInput } from '#lib/server/validation/evaluations.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -31,6 +32,7 @@ export const SERIES_LOCKED_DELETE_MESSAGE =
 export const SERIES_IN_USE_MESSAGE =
 	'Cette série est utilisée par un contrôle : elle ne peut pas être supprimée. Duplique-la pour en faire une autre.';
 export const SERIES_NOT_FOUND_MESSAGE = 'Série introuvable';
+export const SERIES_UNKNOWN_NOTION_MESSAGE = 'Notion inconnue';
 
 const MAX_TITLE_LENGTH = 200;
 const COPY_PREFIX = 'Copie de ';
@@ -52,7 +54,7 @@ export class SeriesError extends Error {
  */
 export function mapSeriesWriteError(
 	error: { code?: string; message?: string },
-	operation: 'update' | 'delete'
+	operation: 'create' | 'update' | 'delete'
 ): SeriesError {
 	if (error.code === SERIES_LOCKED_SQLSTATE) {
 		return new SeriesError(
@@ -62,6 +64,12 @@ export function mapSeriesWriteError(
 	}
 	if (error.code === FOREIGN_KEY_VIOLATION && operation === 'delete') {
 		return new SeriesError(409, SERIES_IN_USE_MESSAGE);
+	}
+	// À l'écriture, la seule clé étrangère que le prof choisit est la notion
+	// (`notion_node_id`) : un identifiant qui ne désigne aucun nœud est une
+	// requête invalide, pas une panne.
+	if (error.code === FOREIGN_KEY_VIOLATION) {
+		return new SeriesError(400, SERIES_UNKNOWN_NOTION_MESSAGE);
 	}
 	return new SeriesError(500, 'Enregistrement impossible, réessayer dans un instant');
 }
@@ -83,6 +91,8 @@ export async function toDbSeriesMany(
 		description: row.description,
 		grade: row.grade,
 		items: read.get(row.id) ?? [],
+		notion_node_id: row.notion_node_id,
+		series_type: toSeriesType(row.series_type),
 		created_by: row.created_by,
 		created_at: row.created_at,
 		updated_at: row.updated_at
@@ -207,11 +217,16 @@ export async function createSeries(
 			grade: input.grade,
 			description: input.description ?? null,
 			items: toJson(input.items),
+			notion_node_id: input.notion_node_id ?? null,
+			series_type: input.series_type ?? null,
 			created_by: userId
 		})
 		.select()
 		.single();
 
+	if (error?.code === FOREIGN_KEY_VIOLATION) {
+		throw mapSeriesWriteError(error, 'create');
+	}
 	if (error || !data) {
 		logger.error('[createSeries] Insertion impossible :', error);
 		throw new SeriesError(500, "La série n'a pas pu être enregistrée");
@@ -230,6 +245,8 @@ export async function updateSeries(
 	if (input.grade !== undefined) update.grade = input.grade;
 	if (input.description !== undefined) update.description = input.description;
 	if (input.items !== undefined) update.items = toJson(input.items);
+	if (input.notion_node_id !== undefined) update.notion_node_id = input.notion_node_id;
+	if (input.series_type !== undefined) update.series_type = input.series_type;
 
 	// `.select()` : un refus RLS rend zéro ligne, sans erreur
 	const { data, error } = await supabase.from('series').update(update).eq('id', seriesId).select();

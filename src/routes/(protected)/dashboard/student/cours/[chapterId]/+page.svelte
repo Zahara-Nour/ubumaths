@@ -21,6 +21,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import {
 		ChapterProgressIndicator,
+		ChapterCheckBlock,
 		ChapterRevisionButton,
 		ChapterSeriesCard,
 		ChecklistSection
@@ -61,7 +62,7 @@
 	}
 
 	/** Le plan est vide tant que rien n'est publié — pas quand rien n'existe. */
-	let planVide = $derived(data.plan.length === 0);
+	let planVide = $derived(data.plan.length === 0 && data.checkBlock.length === 0);
 
 	$effect(() => {
 		if (form?.success) {
@@ -170,6 +171,10 @@
 					{/each}
 				</section>
 			{/each}
+			<!-- Les séries typées, en bas : l'élève vérifie après avoir travaillé. -->
+			{#if data.checkBlock.length > 0}
+				<ChapterCheckBlock groups={data.checkBlock} />
+			{/if}
 		</div>
 	{/if}
 </main>

@@ -17,7 +17,8 @@ import type { Trait } from './instruments';
 import { ConstructionAuthorError, type Position } from './judge';
 import { registerConstructionPositions, type ConstructionGeometry } from './positions';
 import type { ExpectedCircle, ExpectedLine, ExpectedPoints } from './point';
-import type { FigureLine, FigureSegment, FigureShapes } from './symmetry';
+import type { FigureCircle, FigureLine, FigureSegment, FigureShapes } from './symmetry';
+import type { Segment } from './polygon';
 import type { FigureHeader } from '#lib/ubumark/types/figure.ts';
 import {
 	centeredCircleOf,
@@ -91,19 +92,24 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 	};
 	const label = (id: string) => scene.figure.getElementById(id)?.label || null;
 	const segments: FigureSegment[] = [];
-	const addSegment = (owner: string, from: string, to: string) => {
+	const addSegment = (owner: string, from: string, to: string, dashed: boolean) => {
 		const a = position(from);
 		const b = position(to);
-		if (a && b) segments.push({ a, b, ends: [label(from), label(to)], owner });
+		if (a && b)
+			segments.push({ a, b, ends: [label(from), label(to)], owner, ...(dashed && { dashed }) });
 	};
 	for (const element of scene.elements) {
-		if (element.type === 'segment') addSegment(element.id, element.startId, element.endId);
+		// Outil n° 102 : un trait en tirets (arête cachée d'une perspective)
+		const dashed = element.style?.dash === 'dashed' || element.style?.dash === 'dotted';
+		if (element.type === 'segment') addSegment(element.id, element.startId, element.endId, dashed);
 		if (element.type === 'polygon') {
 			const ids = element.dependsOn;
-			ids.forEach((id, i) => addSegment(element.id, id, ids[(i + 1) % ids.length]));
+			ids.forEach((id, i) => addSegment(element.id, id, ids[(i + 1) % ids.length], dashed));
 		}
 	}
 	const traits: Trait[] = segments.map(({ a, b }) => ({ kind: 'segment', a, b }));
+	// Outil n° 1 : cercles visibles (leur image se trace au compas)
+	const circles: FigureCircle[] = [];
 	for (const element of scene.elements) {
 		if (element.type === 'line' || element.type === 'ray') {
 			const [from, to] = straightEnds(element) as [string, string];
@@ -113,7 +119,18 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 			continue;
 		}
 		const circle = circleOf(element, scene);
-		if (circle) traits.push({ kind: 'circle', ...circle });
+		if (circle) {
+			traits.push({ kind: 'circle', ...circle });
+			circles.push({ ...circle, owner: element.id });
+		}
+	}
+	// Outil n° 1 : la flèche d'une translation (`vecteur(A, B)`)
+	const vectors: Segment[] = [];
+	for (const element of scene.elements) {
+		if (element.type !== 'vectorByPoints') continue;
+		const a = position(element.startId);
+		const b = position(element.endId);
+		if (a && b) vectors.push({ a, b });
 	}
 	const lines = new Map<string, FigureLine>();
 	for (const element of scene.figure.getAllElements()) {
@@ -133,7 +150,17 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 		if (element.label) lines.set(element.label, line);
 	}
 	const visiblePoints = new Set(namedPointPositions(scene).keys());
-	return { segments, lines, traits, visiblePoints, grid: header.grid, window: header.window };
+	return {
+		segments,
+		lines,
+		traits,
+		visiblePoints,
+		circles,
+		vectors,
+		grid: header.grid,
+		paper: header.paper,
+		window: header.window
+	};
 }
 
 /**

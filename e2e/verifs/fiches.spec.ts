@@ -291,7 +291,9 @@ test('#1386 — un élève ouvre une fiche distribuée (« Mon travail »), éno
 	await expect(student.getByRole('button', { name: 'Ouvrir la Corvée 2' })).toBeVisible();
 	await student.screenshot({ path: '.captures/verifs/fiches/fiche-eleve-liste.png' });
 	await student.getByRole('button', { name: 'Ouvrir la Corvée 1' }).click();
-	await expect(student.getByText('Calculer la dérivée de').first()).toBeVisible();
+	await expect(
+		student.getByText('Calculer la dérivée de').locator('visible=true').first()
+	).toBeVisible();
 	await student.screenshot({ path: '.captures/verifs/fiches/fiche-eleve-enonce.png' });
 	await student.context().close();
 

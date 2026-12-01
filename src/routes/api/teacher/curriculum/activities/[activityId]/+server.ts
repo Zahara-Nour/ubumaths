@@ -12,13 +12,10 @@ import { serverErrorResponse } from '#lib/server/utils/error-handler.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { curriculumDbError } from '#lib/server/curriculum.ts';
-import { reconcileAutoCoverage } from '#lib/server/curriculum-coverage.ts';
+import { reconcileAutoCoverage, TAGGED_ACTIVITY_KINDS } from '#lib/server/curriculum-coverage.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/teacher/curriculum/activities/[activityId]/+server');
-
-/** Kinds whose tags feed the entry's auto coverage. */
-const TAGGED_KINDS = new Set(['exercise', 'question', 'assessment']);
 
 export const DELETE: RequestHandler = async ({ params, locals }) => {
 	await requireRoles(locals, ['teacher', 'admin']);
@@ -55,7 +52,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
 		);
 	}
 
-	if (TAGGED_KINDS.has(kind)) {
+	if (TAGGED_ACTIVITY_KINDS.includes(kind)) {
 		try {
 			await reconcileAutoCoverage(locals.supabase, entry_id);
 		} catch (e) {

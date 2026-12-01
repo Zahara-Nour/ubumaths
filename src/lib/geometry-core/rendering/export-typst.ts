@@ -55,6 +55,12 @@ export interface TypstExportOptions {
 	 */
 	overlay?: readonly string[];
 	/**
+	 * Lignes cetz dessinées AU-DESSUS des objets et découpées avec eux à la fenêtre
+	 * (`clipToViewport`) ; leurs textes (`  content(…)`) restent entiers, comme les noms.
+	 * Corrigé d'une figure à compléter (outil 112). Vide par défaut.
+	 */
+	clippedOverlay?: readonly string[];
+	/**
 	 * Découpe les objets à la fenêtre, comme l'écran (SVG `overflow: hidden`) :
 	 * traits et remplissages dans une boîte Typst `clip: true` aux dimensions de
 	 * la fenêtre ; repère (`underlay`), noms et textes AU-DESSUS, jamais coupés
@@ -750,6 +756,7 @@ export function exportToTypst(
 		if (typst) lines.push(typst);
 	}
 
+	if (options?.clippedOverlay) lines.push(...options.clippedOverlay);
 	if (clip) {
 		const body = lines.splice(bodyStart);
 		lines.push(...clipToViewportLines(body, viewport, scale));

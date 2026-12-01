@@ -1,0 +1,61 @@
+{
+	"migration": "supabase/migrations/20261129230104_questions_1spe_programmes_1_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "2190563d-fbee-4af9-9f08-164fe7bb4987",
+			"title": "Écrire une liste en extension en Python",
+			"fichier": "01-liste-en-extension.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "créer une liste",
+			"points": ["1SPE-206"]
+		},
+		{
+			"id": "bfa71107-1b55-4abc-b332-ff6db285b432",
+			"title": "Écrire une liste en compréhension en Python",
+			"fichier": "02-liste-en-comprehension.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "liste en compréhension",
+			"points": ["1SPE-207"]
+		},
+		{
+			"id": "372b299a-b388-4c39-ab25-3c6d70639a7c",
+			"title": "Modifier les éléments d'une liste en Python",
+			"fichier": "03-elements-et-indices.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "éléments et indices",
+			"points": ["1SPE-208"]
+		},
+		{
+			"id": "663021b5-0e52-46ab-a94f-cac1a2ec5b01",
+			"title": "Parcourir une liste par ses indices en Python",
+			"fichier": "04-parcourir-une-liste.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "parcourir une liste",
+			"points": ["1SPE-209"]
+		},
+		{
+			"id": "11d71cdb-971d-47a0-85c5-c9bbb509c8cf",
+			"title": "Itérer sur les éléments d'une liste en Python",
+			"fichier": "05-iterer-sur-les-elements.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "parcourir une liste",
+			"points": ["1SPE-210"]
+		},
+		{
+			"id": "359d806a-9fa5-4afe-854d-b73dc18575fc",
+			"title": "Construire une liste par ajouts successifs en Python",
+			"fichier": "06-ajouts-successifs.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "créer une liste",
+			"points": ["1SPE-367"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

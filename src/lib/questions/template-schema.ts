@@ -128,6 +128,13 @@ const validationRuleCustom = z.object({
 	description: z.string().optional()
 });
 
+// Outil 90 : réponse jugée par appartenance à un ensemble (`]-1;0[ \cup ]2;3[`)
+const validationRuleEnsemble = z.object({
+	type: z.literal('ensemble'),
+	ensemble: z.string().trim().min(1).max(500),
+	description: z.string().max(500).optional()
+});
+
 export const validationRuleSchema = z.discriminatedUnion('type', [
 	validationRuleDivisor,
 	validationRuleMultiple,
@@ -135,7 +142,8 @@ export const validationRuleSchema = z.discriminatedUnion('type', [
 	validationRuleEquationRoot,
 	validationRuleEquivalent,
 	validationRulePredicate,
-	validationRuleCustom
+	validationRuleCustom,
+	validationRuleEnsemble
 ]);
 
 /**
@@ -171,6 +179,12 @@ const EXPECTED_ERROR_TEXT_MAX = 500;
 const EXPECTED_ERROR_LABEL_MAX = 80;
 /** Nombre maximal d'erreurs prévues d'une case */
 const EXPECTED_ERRORS_MAX = 10;
+/** Autres réponses justes d'une case texte (`alsoAccepted`) */
+const ALSO_ACCEPTED_MAX = 10;
+const ALSO_ACCEPTED_TEXT_MAX = 500;
+const alsoAcceptedSchema = z
+	.array(z.string().trim().min(1).max(ALSO_ACCEPTED_TEXT_MAX))
+	.max(ALSO_ACCEPTED_MAX);
 
 /** Erreur prévue d'une case (cf. `ExpectedError`) ; message et réponse non vides */
 const expectedErrorSchema = z
@@ -395,6 +409,7 @@ export const blankDefaultsSchema = z.object({
 	rulesSuffice: z.boolean().optional(),
 	acceptDecimal: z.boolean().optional(),
 	acceptCombinatorialNotation: z.boolean().optional(),
+	acceptPercent: z.boolean().optional(),
 	answerKind: z.enum(ANSWER_KINDS).optional(),
 	impossibleLabel: impossibleLabelSchema.optional(),
 	vectorMode: z.enum(VECTOR_MODES).optional(),
@@ -406,6 +421,7 @@ export const blankDefaultsSchema = z.object({
 
 export const blankSchema = z.object({
 	expectedAnswer: z.string(),
+	alsoAccepted: alsoAcceptedSchema.optional(),
 	prefilled: z.string().optional(),
 	pool: z.array(z.string()).optional(),
 	precision: precisionSchema.optional(),
@@ -415,6 +431,7 @@ export const blankSchema = z.object({
 	rulesSuffice: z.boolean().optional(),
 	acceptDecimal: z.boolean().optional(),
 	acceptCombinatorialNotation: z.boolean().optional(),
+	acceptPercent: z.boolean().optional(),
 	answerKind: z.enum(ANSWER_KINDS).optional(),
 	impossibleLabel: impossibleLabelSchema.optional(),
 	vectorMode: z.enum(VECTOR_MODES).optional(),
@@ -491,7 +508,8 @@ const validationRuleStrictZ = z.discriminatedUnion('type', [
 	validationRuleEquationRoot.strict(),
 	validationRuleEquivalent.strict(),
 	validationRulePredicate.strict(),
-	validationRuleCustom.strict()
+	validationRuleCustom.strict(),
+	validationRuleEnsemble.strict()
 ]);
 
 const generatedStepsOptionsStrictZ = generatedStepsOptionsSchema.strict();
@@ -660,6 +678,7 @@ const blankDefaultsStrictZ = z
 		rulesSuffice: z.boolean().optional(),
 		acceptDecimal: z.boolean().optional(),
 		acceptCombinatorialNotation: z.boolean().optional(),
+		acceptPercent: z.boolean().optional(),
 		answerKind: z.enum(ANSWER_KINDS).optional(),
 		impossibleLabel: impossibleLabelSchema.optional(),
 		vectorMode: z.enum(VECTOR_MODES).optional(),
@@ -673,6 +692,7 @@ const blankDefaultsStrictZ = z
 const blankStrictZ = z
 	.object({
 		expectedAnswer: z.string(),
+		alsoAccepted: alsoAcceptedSchema.optional(),
 		prefilled: z.string().optional(),
 		pool: z.array(z.string()).optional(),
 		precision: precisionStrictZ.optional(),
@@ -682,6 +702,7 @@ const blankStrictZ = z
 		rulesSuffice: z.boolean().optional(),
 		acceptDecimal: z.boolean().optional(),
 		acceptCombinatorialNotation: z.boolean().optional(),
+		acceptPercent: z.boolean().optional(),
 		answerKind: z.enum(ANSWER_KINDS).optional(),
 		impossibleLabel: impossibleLabelSchema.optional(),
 		vectorMode: z.enum(VECTOR_MODES).optional(),

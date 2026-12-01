@@ -128,7 +128,7 @@ describe('construction — erreurs situées', () => {
 		expect(
 			messages(block('fenetre: 0 ; 10 ; 0 ; 6', 'verifier: cercle_par A ; B', '---'))
 		).toContain(
-			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc, colorier, codes, demidroite)'
+			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc, colorier, codes, pave, losange, translation, demidroite)'
 		);
 	});
 
@@ -455,7 +455,7 @@ describe('arc de cercle (outil n° 84, chantier `outil-compas-arcs`, 2026-11-29)
 				)
 			)
 		).toContain(
-			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point)'
+			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, triangle à construire, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point)'
 		);
 	});
 });

@@ -49,8 +49,7 @@ couvre:
 > `dashboard/teacher/settings/google` → [outils-prof.md](outils-prof.md) ; `api/admin/health-stats`
 > et les widgets admin → [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md).
 >
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`) ; mot de passe d'un élève (panneau
-> admin, profil) le 2026-10-21.
+> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 

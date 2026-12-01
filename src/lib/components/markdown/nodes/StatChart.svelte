@@ -231,6 +231,13 @@
 
 	let pieRadius = $derived(plotWidth / 2);
 	let piePad = $derived(pieRadius * PIE_PAD_RATIO + PIE_MARKER_PX + 2);
+	/**
+	 * Demi-disque (outil 88) : rien sous le diamètre ; en bas, la place d'un repère
+	 * extérieur posé sur le diamètre (centre à y = 0, jamais dessous)
+	 */
+	let pieViewHeight = $derived(
+		pie?.half ? piePad + pieRadius + PIE_MARKER_PX + 2 : plotWidth + 2 * piePad
+	);
 
 	/** Point du repère de la scène (rayon 1, y vers le haut) → écran */
 	function pieX(p: ScenePoint): number {
@@ -1032,7 +1039,7 @@
 					role="img"
 					aria-labelledby={titleId}
 					aria-describedby={descId}
-					viewBox="0 0 {plotWidth + 2 * piePad} {plotWidth + 2 * piePad}"
+					viewBox="0 0 {plotWidth + 2 * piePad} {pieViewHeight}"
 					style:max-width="{plotWidth + 2 * piePad}px"
 					class="stat-svg stat-disque"
 				>
@@ -1074,7 +1081,21 @@
 								aria-hidden="true"
 								style:background-color={PIE_COLORS[item.colorIndex]}
 							></span><span class="stat-numero">{item.marker}</span>
-							{item.text}
+							{#if item.fraction}
+								<!-- Outil 44 : la part en étage, lue « 1/5 » par les lecteurs d'écran -->
+								<span
+									>{item.label} —
+									<span class="sr-only">{item.fraction.num}/{item.fraction.den}</span><span
+										class="stat-fraction"
+										aria-hidden="true"
+										><span>{item.fraction.num}</span><span class="stat-fraction-den"
+											>{item.fraction.den}</span
+										></span
+									></span
+								>
+							{:else}
+								{item.text}
+							{/if}
 						</li>
 					{/each}
 				</ul>
@@ -1229,6 +1250,21 @@
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
+	}
+
+	/* Fraction en étage de la légende (outil 44) */
+	.stat-fraction {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		vertical-align: middle;
+		line-height: 1.1;
+		font-size: 0.8rem;
+	}
+
+	.stat-fraction-den {
+		border-top: 1px solid currentColor;
+		padding: 0 0.15em;
 	}
 
 	/* Bordure couleur du fond, comme les secteurs : sépare deux classes de même

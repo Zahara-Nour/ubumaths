@@ -81,6 +81,40 @@ describe('StatChart — barres', () => {
 });
 
 describe('StatChart — circulaire', () => {
+	// Outil 88 : diagramme semi-circulaire, le dessin s'arrête au diamètre
+	it('demi-disque : dessin moins haut que large, nommé « semi-circulaire »', async () => {
+		const node = parseStatChartContent('circulaire', `forme: demi-disque\n${PIE}`);
+		const screen = await render(StatChart, { target: mainElement(), props: { node } });
+		const svg = screen.container.querySelector('svg.stat-disque') as SVGSVGElement;
+		const [, , width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number);
+
+		expect(height).toBeLessThan(width * 0.7);
+		expect(svg.querySelector('title')?.textContent).toBe('Diagramme semi-circulaire');
+		expect(screen.container.querySelectorAll('.stat-secteur').length).toBe(3);
+		// Le rendu réel : le SVG affiché garde la proportion du dessin
+		const box = svg.getBoundingClientRect();
+		expect(box.height).toBeLessThan(box.width * 0.7);
+	});
+
+	// Outil 44 : la part en étage dans la légende, « 1/5 » pour les lecteurs d'écran
+	it('étiquettes: fractions : numérateur au-dessus du dénominateur', async () => {
+		const node = parseStatChartContent(
+			'circulaire',
+			'étiquettes: fractions\nOrange = 2\nCitron = 8'
+		);
+		const screen = await render(StatChart, { target: mainElement(), props: { node } });
+		const fraction = screen.container.querySelector('.stat-fraction') as HTMLElement;
+		const [num, den] = [...fraction.children] as HTMLElement[];
+
+		expect(num.textContent).toBe('1');
+		expect(den.textContent).toBe('5');
+		expect(num.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+			den.getBoundingClientRect().top + 1
+		);
+		expect(fraction.getAttribute('aria-hidden')).toBe('true');
+		expect(screen.container.querySelector('.stat-legende .sr-only')?.textContent).toBe('1/5');
+	});
+
 	it('autant de secteurs que la scène, une légende par catégorie', async () => {
 		const node = parseStatChartContent('circulaire', `${PIE}\nRien = 0`);
 		const scene = buildStatChartScene(node.spec!) as PieScene;
@@ -1025,5 +1059,36 @@ describe('StatChart — dans un document', () => {
 			DOCUMENT_FIGURE_LIMITS.blocks
 		);
 		expect(screen.container.textContent).toContain('Figure indisponible');
+	});
+});
+
+describe('```nuage : log décimal et 1/√ (outil 42)', () => {
+	it('z = log(y) : courbe tracée, 10 et son exposant en vrai <sup>', async () => {
+		const content = [
+			'```nuage',
+			'x: 0 ; 1 ; 2 ; 3 ; 4',
+			'y: 100 ; 200 ; 400 ; 800 ; 1600',
+			'ajustement: z = log(y)',
+			'```',
+			'',
+			'```nuage',
+			'x: 1 ; 4 ; 16 ; 64',
+			'y: 5 ; 3 ; 2 ; 1,5',
+			'ajustement: t = 1/√x',
+			'origine: oui',
+			'```'
+		].join('\n');
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content, showAuthoringErrors: true }
+		});
+		const text = screen.container.textContent ?? '';
+		expect(text).not.toContain('Figure indisponible');
+		expect(text).toContain('y = 4/√x + 1');
+		const sups = [...screen.container.querySelectorAll('.stat-indicateurs sup')].map(
+			(sup) => sup.textContent
+		);
+		expect(sups).toEqual(['2', '0,301x', '0,301x']);
+		expect(screen.container.querySelectorAll('svg polyline').length).toBeGreaterThan(1);
 	});
 });

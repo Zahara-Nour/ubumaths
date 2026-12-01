@@ -50,6 +50,8 @@ import { hasDecimalLiteral } from '../../tidy/decimal';
 import { solveInequality } from '../../solve/inequality';
 import { formatInterval } from '../../domain/format';
 import { parse } from '../core/pipeline';
+import { explicitSequenceBody, isExplicitSequence } from '../core/session-sequences';
+import { RANK, rankSetting, sequencesCalledAtRank, solveOnRanks } from '../core/integer-ranks';
 import { solve, type SolvingVerbosity, SolveError, unwrapGroupingMembers } from '../../solve';
 import { isSolverFailure } from '../../solve/types';
 import {
@@ -992,7 +994,9 @@ export class SolveCommand extends BaseCommand {
 		const expression = reading.args.expression.replace(/<-/g, '< -');
 
 		// Parse the expression with state-aware parser options
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const parseResult = parse(expression, parserOptions);
 
 		if (parseResult.errors.length > 0 || !parseResult.ast) {
@@ -1080,6 +1084,15 @@ export class SolveCommand extends BaseCommand {
 		// L'écriture (`writing`) rend ensuite aux angles leurs degrés
 		const inRadians = radiansInTrigonometry(relation);
 		const solvable: RelationNode = isRelation(inRadians) ? inRadians : relation;
+		// Une ligne qui appelle une suite explicite (`u(n) = 11`, `u_n > 100`) : n est
+		// un rang entier (PR « n entier ») ; `null` — la réponse sur ℝ, comme avant
+		// Décidé par la ligne (une suite appelée au rang n), pas par la lettre devinée :
+		// `u(n) = 5` avec u constante n'a plus de lettre
+		const ranked =
+			explicitVariable === null || explicitVariable === RANK
+				? this.solveOnSequenceRanks(expression, solvable, reading.args.interval, ctx)
+				: null;
+		if (ranked !== null) return ranked;
 		const solved = this.solveRead(solvable, chosen.variable, reading.args.interval, {
 			parserOptions,
 			verbosity,
@@ -1090,6 +1103,43 @@ export class SolveCommand extends BaseCommand {
 		return this.refusedForParameter(solved, relation, chosen.variable, ctx, {
 			inInterval: reading.args.interval !== null
 		});
+	}
+
+	/**
+	 * `.résoudre` d'une ligne qui appelle une suite explicite de la session, sur
+	 * les rangs entiers (`integer-ranks.ts`, partagé avec l'Atelier) ; `null` pour
+	 * toute autre ligne, ou quand la réponse du moteur reste (seuil en ln, refus).
+	 */
+	private solveOnSequenceRanks(
+		typed: string,
+		relation: RelationNode,
+		interval: string | null,
+		ctx: CommandContext
+	): CommandResult | null {
+		const state = ctx.evalState;
+		if (state === undefined) return null;
+		const sequences = sequencesCalledAtRank(typed, (name) => isExplicitSequence(state, name)).map(
+			(name) => ({ name, body: explicitSequenceBody(state, name) })
+		);
+		if (sequences.length === 0) return null;
+		const refused = (message: string): CommandResult => ({
+			success: false,
+			output: '',
+			error: { code: EQUATION_UNSOLVED, message }
+		});
+		const bodies = sequences.flatMap(({ name, body }) => (body === null ? [] : [{ name, body }]));
+		const setting = rankSetting(bodies, interval);
+		if (!setting.ok) return refused(setting.message);
+		const answer = solveOnRanks(relation, setting.value);
+		// Un seuil en ln, un paramètre : la réponse (ou le refus) du moteur
+		if (answer === 'threshold' || answer === 'letters') return null;
+		if (!answer.ok) return refused(answer.message);
+		return {
+			success: true,
+			output: answer.text,
+			latex: answer.latex,
+			...(answer.note !== undefined && { note: answer.note })
+		};
 	}
 
 	/** La relation lue, résolue : dans un intervalle, inéquation, équation. */

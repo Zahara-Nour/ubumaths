@@ -88,6 +88,8 @@
 	 * près du doigt, et celui de devant s'ils sont au même endroit (`solideTouchedPoint`)
 	 */
 	const HIT_MIN = 0.2;
+	/** Deux points à moins de cet écart (cm) à l'écran : au même endroit */
+	const SAME_SPOT = 1e-6;
 	/** Rayon (cm) de l'anneau qui montre qu'un point se touche, et du point choisi */
 	const RING_RADIUS = 0.15;
 	const CHOSEN_RADIUS = 0.2;
@@ -112,14 +114,16 @@
 	/**
 	 * Rayon des zones de toucher : HIT_RADIUS, réduit à la moitié de la plus petite distance
 	 * entre deux points à l'écran (pavé aplati, points déclarés serrés) — deux zones qui se
-	 * chevauchent donneraient le toucher à la dernière dessinée
+	 * chevauchent donneraient le toucher à la dernière dessinée. Deux points au même endroit
+	 * (A(1 ; 0 ; 0) et I d'un repère) ne comptent pas : ils rendraient toute la figure intouchable
 	 */
 	let hitRadius = $derived.by(() => {
 		const at = clickable.map((c) => solidePointAt(scene, c.index));
 		let radius = HIT_RADIUS;
 		for (let i = 0; i < at.length; i++) {
 			for (let j = i + 1; j < at.length; j++) {
-				radius = Math.min(radius, Math.hypot(at[i].x - at[j].x, at[i].y - at[j].y) / 2);
+				const gap = Math.hypot(at[i].x - at[j].x, at[i].y - at[j].y);
+				if (gap > SAME_SPOT) radius = Math.min(radius, gap / 2);
 			}
 		}
 		return rotatable ? Math.max(HIT_MIN, radius) : radius;
@@ -271,12 +275,50 @@
 		{#if scene.section}
 			<polygon class="solide-section" points={pointsOf(scene.section)} />
 		{/if}
+		<!-- Plans, droites, segments donnés (outil n° 74) : dessinés comme sur Solide.svelte,
+		     sous les points ; ils ne prennent pas le toucher -->
+		{#each scene.plans ?? [] as plan, i (i)}
+			<polygon
+				class="solide-plan"
+				class:solide-plan-second={i === 1}
+				points={pointsOf(plan.fill)}
+			/>
+		{/each}
 		{#each scene.lines as line, i (i)}
 			<polyline
 				class="solide-trait"
 				points={pointsOf(line.points)}
 				stroke-width={solideLineStroke(line)}
 				stroke-dasharray={line.dashed ? SOLIDE_DASH.join(' ') : undefined}
+			/>
+		{/each}
+		{#each scene.plans ?? [] as plan, i (i)}
+			{#each plan.border as piece, j (j)}
+				<polyline
+					class="solide-plan-bord"
+					class:solide-plan-second={i === 1}
+					points={pointsOf(piece.points)}
+					stroke-width={solideLineStroke(piece)}
+					stroke-dasharray={piece.dashed ? SOLIDE_DASH.join(' ') : undefined}
+				/>
+			{/each}
+		{/each}
+		{#each scene.droites ?? [] as pieces, i (i)}
+			{#each pieces as piece, j (j)}
+				<polyline
+					class="solide-droite"
+					points={pointsOf(piece.points)}
+					stroke-width={solideLineStroke(piece)}
+					stroke-dasharray={piece.dashed ? SOLIDE_DASH.join(' ') : undefined}
+				/>
+			{/each}
+		{/each}
+		{#each scene.segments ?? [] as piece, i (i)}
+			<polyline
+				class="solide-droite"
+				points={pointsOf(piece.points)}
+				stroke-width={solideLineStroke(piece)}
+				stroke-dasharray={piece.dashed ? SOLIDE_DASH.join(' ') : undefined}
 			/>
 		{/each}
 		{#each scene.ticks ?? [] as [from, to], i (i)}
@@ -506,6 +548,28 @@
 		stroke: none;
 	}
 
+	/* Droite, segment, angle droit donnés : comme sur Solide.svelte */
+	.solide-droite {
+		stroke: var(--color-fig-bleu);
+	}
+
+	/* Plan donné : comme sur Solide.svelte (vert, le second en violet) */
+	.solide-plan {
+		--solide-plan: var(--color-fig-vert);
+		fill: color-mix(in srgb, var(--solide-plan) 28%, transparent);
+		stroke: none;
+	}
+
+	.solide-plan-bord {
+		--solide-plan: var(--color-fig-vert);
+		stroke: var(--solide-plan);
+	}
+
+	.solide-plan.solide-plan-second,
+	.solide-plan-bord.solide-plan-second {
+		--solide-plan: var(--color-fig-violet);
+	}
+
 	.solide-point,
 	.solide-pointe,
 	.solide-etiquette {
@@ -515,6 +579,9 @@
 
 	/* Les noms et les traits ne reçoivent jamais le toucher */
 	.solide-trait,
+	.solide-droite,
+	.solide-plan,
+	.solide-plan-bord,
 	.solide-point,
 	.solide-pointe,
 	.solide-etiquette,

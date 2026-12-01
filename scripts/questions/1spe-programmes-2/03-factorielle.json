@@ -1,0 +1,47 @@
+{
+	"id": "1534a5f4-a87f-42f2-b274-bf4c4609145d",
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > factorielle",
+		"point": "1SPE-238"
+	},
+	"title": "Écrire le calcul d'une factorielle en Python",
+	"description": "Écrire en Python une fonction qui calcule n!, le premier n tel que n! dépasse un nombre, la liste des factorielles",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris la fonction `factorielle(n)` qui renvoie $n! = 1 \\times 2 \\times \\cdots \\times n$ (avec $0! = 1$), sans utiliser `math`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: factorielle\ndepart: |\n  def factorielle(n):\n      p = ...\n      for k in range(...):\n          ...\n      return p\nsolution: |\n  def factorielle(n):\n      p = 1\n      for k in range(1, n + 1):\n          p = p * k\n      return p\nessais: factorielle(0) ; factorielle(1) ; factorielle(5) ; factorielle(7)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part de `p = 1`, puis on multiplie par chaque entier de $1$ à $n$ : `range(1, n + 1)`, car la borne de droite est exclue.",
+					"Avec `range(n)`, le premier `k` vaut $0$ et le produit resterait nul."
+				]
+			},
+			"hint": "`range(n)` commence à $0$ : multiplier par $0$ annule tout."
+		},
+		{
+			"statement": "Écris la fonction `seuil(M)` qui renvoie le plus petit entier $n$ tel que $n! > M$. Utilise une boucle `while`.\n\nPar exemple, `seuil(10)` renvoie $4$, car $3! = 6$ et $4! = 24$.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  def seuil(M):\n      n = 0\n      f = 1\n      while ...:\n          ...\n      return n\nsolution: |\n  def seuil(M):\n      n = 0\n      f = 1\n      while f <= M:\n          n = n + 1\n          f = f * n\n      return n\nessais: seuil(10) ; seuil(24) ; seuil(0) ; seuil(1000)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`f` garde $n!$, en partant de $0! = 1$. Tant que `f <= M`, on passe à `n + 1` et on multiplie : `f = f * n`, car $(n+1)! = n! \\times (n+1)$.",
+					"Si on multiplie avant d'augmenter `n`, le premier tour multiplie par $0$."
+				]
+			},
+			"hint": "$(n+1)! = n! \\times (n+1)$ : augmente `n`, puis multiplie `f` par le nouveau `n`."
+		},
+		{
+			"statement": "Écris la fonction `factorielles(n)` qui renvoie la liste $[0!, 1!, 2!, \\ldots, n!]$, construite avec une boucle `for` et `append`.\n\nPar exemple, `factorielles(3)` renvoie `[1, 1, 2, 6]`.\n\n```python-a-ecrire\nfonction: factorielles\ndepart: |\n  def factorielles(n):\n      f = 1\n      L = [f]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def factorielles(n):\n      f = 1\n      L = [f]\n      for k in range(1, n + 1):\n          f = f * k\n          L.append(f)\n      return L\nessais: factorielles(0) ; factorielles(3) ; factorielles(6)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La liste part de `[1]`, c'est $0!$. Pour `k` de $1$ à $n$, on calcule $k! = (k-1)! \\times k$ (`f = f * k`) puis on l'ajoute (`L.append(f)`), dans la boucle."
+				]
+			},
+			"hint": "Garde la dernière factorielle dans `f` : chaque nouvelle s'obtient en multipliant la précédente."
+		}
+	]
+}

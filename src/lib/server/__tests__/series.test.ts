@@ -65,10 +65,34 @@ describe('createSeries (B11)', () => {
 				grade: '6',
 				description: null,
 				items: [ITEM],
+				notion_node_id: null,
+				series_type: null,
 				created_by: TEACHER
 			})
 		).toBe(true);
 		expect(series).toMatchObject({ id: SERIES_ID, items: [ITEM] });
+	});
+
+	it('enregistre la notion et le type de série quand ils sont choisis (bilan-chapitre)', async () => {
+		const NOTION = '33333333-3333-4333-8333-333333333333';
+		const fake = createFakeSupabase(() => ({
+			data: seriesRow({ notion_node_id: NOTION, series_type: 'methods' })
+		}));
+		const series = await createSeries(
+			fake.client,
+			{
+				title: '1ère Spé · Arbres pondérés · Méthodes',
+				grade: '1_SPE',
+				description: null,
+				items: [ITEM],
+				notion_node_id: NOTION,
+				series_type: 'methods'
+			},
+			TEACHER
+		);
+		const insert = fake.on('series')[0].calls.find((c) => c.method === 'insert')!;
+		expect(insert.args[0]).toMatchObject({ notion_node_id: NOTION, series_type: 'methods' });
+		expect(series).toMatchObject({ notion_node_id: NOTION, series_type: 'methods' });
 	});
 
 	it('une panne à l’insertion est une erreur 500, pas un succès', async () => {
@@ -185,6 +209,51 @@ describe('updateSeries — description', () => {
 		await updateSeries(fake.client, SERIES_ID, { title: 'Nouveau', description: undefined });
 		const update = fake.on('series')[0].calls.find((c) => c.method === 'update')!;
 		expect(update.args[0]).toEqual({ title: 'Nouveau' });
+	});
+});
+
+describe('updateSeries — notion et type (bilan-chapitre)', () => {
+	it('une notion inconnue (clé étrangère) est une 400, pas une panne', async () => {
+		const fake = createFakeSupabase(() => ({ error: { code: '23503', message: 'fk' } }));
+		await expect(
+			updateSeries(fake.client, SERIES_ID, {
+				description: undefined,
+				notion_node_id: '44444444-4444-4444-8444-444444444444'
+			})
+		).rejects.toMatchObject({ status: 400 });
+		await expect(
+			createSeries(
+				fake.client,
+				{
+					title: 'T',
+					grade: '6',
+					description: null,
+					items: [ITEM],
+					notion_node_id: '44444444-4444-4444-8444-444444444444'
+				},
+				TEACHER
+			)
+		).rejects.toMatchObject({ status: 400 });
+	});
+
+	it('écrit la notion et le type seuls, et les efface avec null', async () => {
+		const fake = createFakeSupabase(() => ({ data: [seriesRow()] }));
+		await updateSeries(fake.client, SERIES_ID, {
+			description: undefined,
+			notion_node_id: null,
+			series_type: 'course'
+		});
+		const update = fake.on('series')[0].calls.find((c) => c.method === 'update')!;
+		expect(update.args[0]).toEqual({ notion_node_id: null, series_type: 'course' });
+	});
+
+	it('un type inconnu relu en base devient null', async () => {
+		const fake = createFakeSupabase(() => ({ data: [seriesRow({ series_type: 'inconnu' })] }));
+		const updated = await updateSeries(fake.client, SERIES_ID, {
+			description: undefined,
+			series_type: 'course'
+		});
+		expect(updated.series_type).toBeNull();
 	});
 });
 

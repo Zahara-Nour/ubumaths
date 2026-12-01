@@ -20,6 +20,7 @@ import { hideIndexedNames, indexedNameOf } from '#lib/mathAST/common/indexed-nam
 import { format as formatUnit } from '#lib/mathAST/units/index.ts';
 import { parse as parseUnit } from '#lib/mathAST/units/parser.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
+import type { ReadingMode } from '#lib/mathAST/cli/core/interval-words.ts';
 import type { ParseResult } from '#lib/mathAST/parser/types.ts';
 import {
 	MAX_CATEGORIES,
@@ -89,8 +90,8 @@ export type Provenance =
 	| 'url'
 	| 'command';
 
-/** Comment lire une définition venue de là. */
-export type ReadingMode = 'latex' | 'detect';
+/** Comment lire une définition venue de là (le type du registre, un seul). */
+export type { ReadingMode };
 
 /**
  * Un champ de maths produit du LaTeX — ses raccourcis intégrés convertissent

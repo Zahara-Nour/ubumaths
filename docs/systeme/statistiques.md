@@ -11,7 +11,7 @@ couvre:
 
 # Statistiques et probabilités (`src/lib/statistics/`)
 
-> Vérifié contre le code le 2026-10-10 ; espaces de groupement le 2026-10-23 ; barres à construire le 2026-10-28 ; échelle à choisir le 2026-10-29 ; boîte à moustaches le 2026-11-01, à construire le 2026-11-01 ; barres dessinées au corrigé (`solution: oui`) le 2026-11-28. Usage dans l'atelier : [atelier.md](atelier.md)
+> Vérifié contre le code le 2026-10-10. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
 > (§ « Liens avec `mathAST` et `statistics` ») ; syntaxe des blocs statistiques :
 > [ubumark.md](ubumark.md) (genres de `stat-chart`). Cette doc ne décrit que le **calcul**.
 
@@ -83,19 +83,20 @@ Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin
 
 Trois ajustements affines coexistent, chacun pour un usage :
 
-| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                 |
-| -------------- | ------------------- | ------------------------------------------------ | ------------------------------------------- |
-| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`), `.linreg`       |
-| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement`   |
-| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, √ irrationnels) |
+| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                      |
+| -------------- | ------------------- | ------------------------------------------------ | ------------------------------------------------ |
+| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`), `.linreg`            |
+| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement`        |
+| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels) |
 
 - Prévisions exactes : `predictY`, `predictX` (null si pente nulle), `isInterpolation`
   (x dans l'étendue observée, bornes comprises).
 - Lecture d'une valeur d'auteur : `readExactValue` (refuse `1e3`, `0x1A`, pourcentages, plus
   de 15 chiffres, dénominateur > `MAX_WRITTEN_DENOMINATOR` = 1000) et `invalidValueReason`
   (le message français). `toSafeNumber` convertit une fraction géante sans `NaN`.
-- Changement de variable : `readVariableChange` reconnaît les huit formes
-  (`VARIABLE_CHANGE_LIST`, z sur y, t sur x : ln, carré, √, inverse) ; `changeDomainProblem`
+- Changement de variable : `readVariableChange` reconnaît les douze formes
+  (`VARIABLE_CHANGE_LIST`, z sur y, t sur x : ln, log décimal, carré, √, inverse, 1/√ — log et
+  1/√ ajoutés pour le BO de Tle techno, outil 42) ; `changeDomainProblem`
   situe la valeur interdite ; `transformValue`, `squaredSign` (branche de ± √ pour un carré) ;
   `relationY`, `relationX`, `relationPole` donnent la relation retrouvée entre x et y, avec
   `'overflow'` au-delà de `MAX_COMPUTED_VALUE` (1e15).
@@ -229,7 +230,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 - **Questions** : aucun import direct (`git grep` sur `src/lib/questions`, `src/lib/exercises`).
   Une question qui affiche un bloc statistique passe par ubumark ; un diagramme en barres à
   construire (`placer:`, `axe:` jusqu'à 100 au plus, `STAT_CHART_LIMITS.placeAxisMax`, ou
-  `axe: à choisir` : l'élève choisit l'échelle, case en plus — [ubumark.md](ubumark.md)) aussi : le
+  `axe: à choisir` : l'élève choisit l'échelle, case en plus, données jusqu'à 1000 —
+  [ubumark.md](ubumark.md)) aussi : le
   générateur lit ses barres par `parseStatChartContent` (`generator/build-answer.ts`), l'effectif
   attendu est celui que le parseur a compté. Au premier niveau de l'énoncé seulement : en retrait,
   cité ou ouvert sur la ligne d'un item (`- ```barres`), `findBarsToPlace` le marque imbriqué et le

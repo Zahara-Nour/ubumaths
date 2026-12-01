@@ -26,7 +26,8 @@
 	- onComplete: (result: TestResult) => void - Appelé à la fin de la série
 	- onRestart: () => void - Nouvelles questions (la page régénère)
 	- onStart?: () => void - « C'est parti ! » cliqué sur la page d'attente (la page y fait partir la durée de série)
-	- onBack: () => void - Retour à ma série (à « Mes évaluations » pour une évaluation)
+	- onBack: () => void - Retour à l'origine de l'entraînement (à « Mes évaluations » pour une évaluation)
+	- practice: page d'origine d'un entraînement (panier par défaut, travail libre) et libellé du retour
 	- inEvaluation: évaluation assignée → pas de « Recommencer »
 	- assessmentTitle?: string - Titre d'une évaluation assignée
 	- collectOnly: évaluation notée → réponses collectées SANS correction (le
@@ -58,7 +59,7 @@
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
-	import { automathsQuitLink } from '#lib/navigation/return-links.ts';
+	import { automathsQuitLink, CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { ArrowLeft, LogIn } from '@lucide/svelte';
 	import { SvelteMap } from 'svelte/reactivity';
@@ -79,6 +80,7 @@
 		/** « Mêmes nombres pour tous » : Recommencer redonne les mêmes questions */
 		sameQuestions?: boolean;
 		onBack: () => void;
+		practice?: ReturnLink;
 		inEvaluation?: boolean;
 		assessmentTitle?: string;
 		collectOnly?: boolean;
@@ -102,6 +104,7 @@
 		onStart,
 		sameQuestions = false,
 		onBack,
+		practice = CART_RETURN,
 		assessmentTitle,
 		inEvaluation = false,
 		collectOnly = false,
@@ -112,10 +115,15 @@
 		traceRecorder = null
 	}: Props = $props();
 
-	let backLabel = $derived(inEvaluation ? 'Mes contrôles' : 'Retour à ma série');
-	// « Quitter » : « Mes contrôles » (avec confirmation) en contrôle, le panier sinon
+	let backLabel = $derived(inEvaluation ? 'Mes contrôles' : practice.label);
+	// « Quitter » : « Mes contrôles » (avec confirmation) en contrôle, la page d'origine sinon
 	const quit = $derived(
-		automathsQuitLink({ inEvaluation, attemptOpen: collectOnly, timed: false })
+		automathsQuitLink({
+			inEvaluation,
+			attemptOpen: collectOnly,
+			timed: false,
+			practiceHref: practice.href
+		})
 	);
 
 	// Variables
@@ -323,6 +331,7 @@
 			{onRestart}
 			{sameQuestions}
 			onBackToCart={onBack}
+			{backLabel}
 			{inEvaluation}
 			{buddyGain}
 			{mathouNews}

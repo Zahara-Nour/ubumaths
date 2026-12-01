@@ -22,11 +22,16 @@
  *   (étroits, courants, capitales et chiffres, larges) : l'écran et le PDF n'ont
  *   pas la même police. L'estimation est prise AU-DESSUS de la mesure (Inter et
  *   Luciole, corps 16) : un nom trop large sortirait du dessin, rogné.
+ * - Valeur cachée (`?12`, outil n° 32) : un cadre vide (`cases`) à la place du nombre, le
+ *   texte qui le suit (` €`) écrit à sa droite ; avec `fill`, le nombre écrit (corrigé,
+ *   réponses de l'élève), le rang de sa case gardé (`caseRank`). Une part trop courte
+ *   pour son cadre allonge toutes les barres : l'échelle reste commune.
  *
  * @module ubumark/utils/schema-barres-scene
  */
 
-import type { SchemaBarresSpec } from '../types/schema-barres';
+import type { SchemaBarresCase, SchemaBarresSpec } from '../types/schema-barres';
+import { schemaBarresNumberText } from './schema-barres-number';
 
 // ============================================================================
 // CONSTANTES
@@ -78,6 +83,11 @@ export const SCHEMA_BARRES_DASH = [5, 4] as const;
 /** Marge d'une étiquette dans sa part de barre, de chaque côté, en unités */
 const LABEL_PADDING = 4;
 
+/** Cadre d'une valeur cachée : largeur, hauteur, écart avant le texte qui le suit, en unités */
+export const SCHEMA_BARRES_CASE_WIDTH = 60;
+export const SCHEMA_BARRES_CASE_HEIGHT = 28;
+const CASE_GAP = 12;
+
 const BAR_HEIGHT = 36;
 const BAR_GAP = 16;
 const NAME_GAP = 12;
@@ -128,11 +138,24 @@ export interface SchemaBarresText {
 	anchor: 'start' | 'middle' | 'end';
 	/** Largeur estimée de la boîte du texte (pour l'alignement au PDF) */
 	width: number;
+	/** Valeur cachée écrite (`fill`) : rang de sa case */
+	caseRank?: number;
+}
+
+/** Cadre vide d'une valeur cachée (coin haut gauche) */
+export interface SchemaBarresCaseBox {
+	rank: number;
+	x: number;
+	y: number;
+	width: number;
+	height: number;
 }
 
 export interface SchemaBarresSceneOptions {
 	/** Largeur de dessin de la plus longue barre, en unités (défaut : `SCHEMA_BARRES_DRAW_WIDTH`) */
 	drawWidth?: number;
+	/** Valeurs à écrire dans les cases, rang par rang (vide : cadre) ; absent : cadres vides */
+	fill?: readonly string[];
 }
 
 export interface SchemaBarresScene {
@@ -141,6 +164,14 @@ export interface SchemaBarresScene {
 	rects: SchemaBarresRect[];
 	braces: SchemaBarresBrace[];
 	texts: SchemaBarresText[];
+	cases: SchemaBarresCaseBox[];
+}
+
+/** Un texte du schéma avant sa mise en place : ordinaire, ou valeur cachée */
+interface Label {
+	kind: SchemaBarresText['kind'];
+	text: string;
+	hidden?: SchemaBarresCase;
 }
 
 // ============================================================================
@@ -204,13 +235,100 @@ function verticalBrace(x: number, y1: number, y2: number): SchemaBarresBrace {
 	};
 }
 
+/** Valeur à écrire dans une case : `undefined` = cadre vide */
+function filledValue(hidden: SchemaBarresCase, fill: readonly string[] | undefined) {
+	const value = fill?.[hidden.rank]?.trim();
+	return value === undefined || value === '' ? undefined : schemaBarresNumberText(value);
+}
+
+/** Largeur d'un texte du schéma, cadre compris */
+function labelWidth(label: Label, fill: readonly string[] | undefined): number {
+	if (label.hidden === undefined) return schemaBarresTextWidth(label.text);
+	const value = filledValue(label.hidden, fill);
+	if (value !== undefined) return schemaBarresTextWidth(value + label.hidden.after);
+	const after = label.hidden.after.trim();
+	return SCHEMA_BARRES_CASE_WIDTH + (after === '' ? 0 : CASE_GAP + schemaBarresTextWidth(after));
+}
+
+/** Place un texte (`x` selon `anchor`, centré verticalement sur `y`) : textes et cadre */
+function placeLabel(
+	label: Label,
+	x: number,
+	y: number,
+	anchor: SchemaBarresText['anchor'],
+	fill: readonly string[] | undefined,
+	out: { texts: SchemaBarresText[]; cases: SchemaBarresCaseBox[] }
+): void {
+	const width = labelWidth(label, fill);
+	const hidden = label.hidden;
+	if (hidden === undefined) {
+		out.texts.push({ kind: label.kind, text: label.text, x, y, anchor, width });
+		return;
+	}
+	const value = filledValue(hidden, fill);
+	if (value !== undefined) {
+		const text = value + hidden.after;
+		out.texts.push({ kind: label.kind, text, x, y, anchor, width, caseRank: hidden.rank });
+		return;
+	}
+	const start = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x;
+	out.cases.push({
+		rank: hidden.rank,
+		x: start,
+		y: y - SCHEMA_BARRES_CASE_HEIGHT / 2,
+		width: SCHEMA_BARRES_CASE_WIDTH,
+		height: SCHEMA_BARRES_CASE_HEIGHT
+	});
+	const after = hidden.after.trim();
+	if (after !== '') {
+		out.texts.push({
+			kind: label.kind,
+			text: after,
+			x: start + SCHEMA_BARRES_CASE_WIDTH + CASE_GAP,
+			y,
+			anchor: 'start',
+			width: schemaBarresTextWidth(after)
+		});
+	}
+}
+
+/** Texte d'un segment, de l'accolade d'une barre ou du total */
+const segmentLabel = (s: SchemaBarresSpec['bars'][number]['segments'][number]): Label => ({
+	kind: 'label',
+	text: s.label,
+	...(s.case && { hidden: s.case })
+});
+
+/**
+ * Largeur de dessin la plus courte où chaque cadre vide tient dans sa part (marges
+ * comprises) ; 0 sans valeur cachée de part
+ */
+function casesFitDrawWidth(spec: SchemaBarresSpec): number {
+	const longest = Math.max(...spec.bars.map((b) => barLength(b.segments)));
+	return Math.max(
+		0,
+		...spec.bars.flatMap((b) =>
+			b.segments
+				.filter((s) => s.case !== undefined)
+				.map(
+					(s) => ((labelWidth(segmentLabel(s), undefined) + 2 * LABEL_PADDING) * longest) / s.length
+				)
+		)
+	);
+}
+
 /** La scène d'un schéma (spec valide) */
 export function buildSchemaBarresScene(
 	spec: SchemaBarresSpec,
 	options: SchemaBarresSceneOptions = {}
 ): SchemaBarresScene {
 	const { bars } = spec;
-	const drawWidth = options.drawWidth ?? SCHEMA_BARRES_DRAW_WIDTH;
+	const fill = options.fill;
+	// Les cadres vides tiennent dans leur part, même rempli (même dessin à l'énoncé et au corrigé)
+	const drawWidth = Math.max(
+		options.drawWidth ?? SCHEMA_BARRES_DRAW_WIDTH,
+		Math.ceil(casesFitDrawWidth(spec))
+	);
 	const nameText = Math.max(...bars.map((b) => schemaBarresTextWidth(b.name)));
 	const nameWidth = nameText > 0 ? nameText + NAME_GAP : 0;
 	const unit = drawWidth / Math.max(...bars.map((b) => barLength(b.segments)));
@@ -220,8 +338,10 @@ export function buildSchemaBarresScene(
 	const rects: SchemaBarresRect[] = [];
 	const braces: SchemaBarresBrace[] = [];
 	const texts: SchemaBarresText[] = [];
+	const cases: SchemaBarresCaseBox[] = [];
+	const out = { texts, cases };
 	// Textes sous une accolade horizontale : recentrés dans la scène une fois sa largeur connue
-	const braceTexts: SchemaBarresText[] = [];
+	const braceTexts: { label: Label; x: number; y: number; width: number }[] = [];
 
 	let top = SCHEMA_BARRES_MARGIN;
 	const firstTop = top;
@@ -240,10 +360,15 @@ export function buildSchemaBarresScene(
 		}
 		let x = left;
 		let plainEnd = left;
-		for (const segment of bar.segments) {
+		// Accolade partielle (`[? ; ?] = 48`) : du début du premier au bout du dernier segment couvert
+		let braceStart = left;
+		let braceEnd = left;
+		bar.segments.forEach((segment, index) => {
 			const width = segment.length * unit;
 			rects.push({ x, y: top, width, height: BAR_HEIGHT, dashed: segment.missing });
-			if (segment.label !== '') {
+			if (segment.case !== undefined) {
+				placeLabel(segmentLabel(segment), x + width / 2, centerY, 'middle', fill, out);
+			} else if (segment.label !== '') {
 				texts.push({
 					kind: 'label',
 					text: segment.label,
@@ -253,22 +378,29 @@ export function buildSchemaBarresScene(
 					width: Math.max(width, schemaBarresTextWidth(segment.label))
 				});
 			}
+			if (index === bar.braceSegments?.from) braceStart = x;
 			x += width;
 			if (!segment.missing) plainEnd = x;
-		}
+			if (index === bar.braceSegments?.to) braceEnd = x;
+		});
+		// Sans crochets : toute la barre, jusqu'au bout du dernier segment plein
+		if (bar.braceSegments === undefined) braceEnd = plainEnd;
 		lastBottom = top + BAR_HEIGHT;
 		let rowBottom = lastBottom;
 		if (bar.brace !== undefined) {
 			const braceTop = lastBottom + BRACE_OFFSET;
-			braces.push(horizontalBrace(left, plainEnd, braceTop));
+			braces.push(horizontalBrace(braceStart, braceEnd, braceTop));
 			const textY = braceTop + BRACE_HEIGHT + BRACE_TEXT_GAP + BRACE_TEXT_HEIGHT / 2;
-			braceTexts.push({
+			const label: Label = {
 				kind: 'brace',
 				text: bar.brace,
-				x: (left + plainEnd) / 2,
+				...(bar.braceCase && { hidden: bar.braceCase })
+			};
+			braceTexts.push({
+				label,
+				x: (braceStart + braceEnd) / 2,
 				y: textY,
-				anchor: 'middle',
-				width: schemaBarresTextWidth(bar.brace)
+				width: labelWidth(label, fill)
 			});
 			rowBottom = braceTop + BRACE_HEIGHT + BRACE_TEXT_GAP + BRACE_TEXT_HEIGHT;
 		}
@@ -280,15 +412,13 @@ export function buildSchemaBarresScene(
 		const braceX = right + TOTAL_OFFSET;
 		braces.push(verticalBrace(braceX, firstTop, lastBottom));
 		const textX = braceX + TOTAL_BRACE_WIDTH + TOTAL_TEXT_GAP;
-		texts.push({
+		const label: Label = {
 			kind: 'total',
 			text: spec.total,
-			x: textX,
-			y: (firstTop + lastBottom) / 2,
-			anchor: 'start',
-			width: schemaBarresTextWidth(spec.total)
-		});
-		width = textX + schemaBarresTextWidth(spec.total) + SCHEMA_BARRES_MARGIN;
+			...(spec.totalCase && { hidden: spec.totalCase })
+		};
+		placeLabel(label, textX, (firstTop + lastBottom) / 2, 'start', fill, out);
+		width = textX + labelWidth(label, fill) + SCHEMA_BARRES_MARGIN;
 	}
 
 	// Le texte sous une accolade ne sort pas de la scène (accolade courte, texte long)
@@ -296,12 +426,13 @@ export function buildSchemaBarresScene(
 		const half = item.width / 2;
 		const min = SCHEMA_BARRES_MARGIN + half;
 		const max = width - SCHEMA_BARRES_MARGIN - half;
-		texts.push({ ...item, x: min > max ? width / 2 : Math.min(Math.max(item.x, min), max) });
+		const x = min > max ? width / 2 : Math.min(Math.max(item.x, min), max);
+		placeLabel(item.label, x, item.y, 'middle', fill, out);
 	}
 
 	// `top` est déjà décalé de l'écart qui suit la dernière barre
 	const height = top - BAR_GAP + SCHEMA_BARRES_MARGIN;
-	return { width, height, rects, braces, texts };
+	return { width, height, rects, braces, texts, cases };
 }
 
 /**
@@ -329,11 +460,11 @@ export function schemaBarresDrawWidth(spec: SchemaBarresSpec, columnPx: number):
 		0,
 		...spec.bars.flatMap((b) =>
 			b.segments
-				.filter((s) => s.label !== '')
+				.filter((s) => s.label !== '' && s.case === undefined)
 				.map((s) => ((schemaBarresTextWidth(s.label) + 2 * LABEL_PADDING) * longest) / s.length)
 		)
 	);
-	const minDrawWidth = Math.max(SCHEMA_BARRES_MIN_DRAW_WIDTH, labelsFit);
+	const minDrawWidth = Math.max(SCHEMA_BARRES_MIN_DRAW_WIDTH, labelsFit, casesFitDrawWidth(spec));
 	// Arrondis du côté sûr : vers le bas pour le corps visé, vers le haut pour le plancher
 	return Math.min(SCHEMA_BARRES_DRAW_WIDTH, Math.max(Math.floor(target), Math.ceil(minDrawWidth)));
 }

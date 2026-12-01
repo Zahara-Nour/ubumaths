@@ -314,7 +314,7 @@ describe('f(t) = t^2 : les commandes répondent en t', () => {
 	};
 
 	it('.dériver f → 2t', () => {
-		expect(latexOf('.dériver f')).toBe('2t');
+		expect(latexOf('.dériver f')).toBe("f'\\left(t\\right)=2t");
 	});
 
 	it('.intégrer f → t³/3 + C', () => {

@@ -18,7 +18,13 @@
  * « 1 → étiquette ; 2 → étiquette »), robot à produire (le quadrillage et 15 cases vides /
  * le quadrillage et « Un code juste : … »), labyrinthe à parcourir (la grille / le bon chemin
  * teinté et « Sortie 3 : 73 → 89 → … »), motif à continuer (les étapes données et la grille
- * vide / l'étape attendue dessinée).
+ * vide / l'étape attendue dessinée), démonstration à remettre en ordre (les étapes lettrées et
+ * « Ordre : …… » / l'ordre des lettres et la démonstration rangée), et les gestes d'école et de
+ * collège (outil 112) : opération posée (carreaux vides / toute écrite), figure à colorier
+ * (vide / parts grisées), collection et somme à construire (plan vide / « Une réponse
+ * possible : » et la réponse au moins d'objets), assemblage de cubes et patron (à compléter /
+ * `solution: oui`), figure à compléter (figure de départ en vraie grandeur / `solution: oui`,
+ * la construction attendue en vert) et figure de travail (imprimée seule).
  *
  * Formules maison (`~…~`, `~~…~~`) : converties en LaTeX AU MOMENT DE FIGER, avec les
  * fonctions déclarées par le modèle de la question (`shared.genericFunctions`). L'écran
@@ -71,6 +77,8 @@ import {
 import { associerPlacedOf } from '#lib/ubumark/utils/associer.ts';
 import { findTrousToPlace, parseTrousContent } from '#lib/ubumark/parser/trous-parser.ts';
 import { trousPlacedOf } from '#lib/ubumark/utils/trous.ts';
+import { findRangersToPlace, parseRangerContent } from '#lib/ubumark/parser/ranger-parser.ts';
+import { placedOfAnswer } from '#lib/ubumark/utils/ranger.ts';
 import { findRobotsToProduce, parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 import { readExpectedRobotAnswer } from '#lib/ubumark/utils/robot-answer.ts';
 import {
@@ -78,7 +86,45 @@ import {
 	parseLabyrintheContent
 } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findYohakusARemplir, parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir, parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
+import {
+	findSchemasBarresACompleter,
+	parseSchemaBarresContent
+} from '#lib/ubumark/parser/schema-barres-parser.ts';
+import {
+	findEchiquiersAConstruire,
+	parseEchiquierContent
+} from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire, parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
+import {
+	findTrigCirclesToPlace,
+	parseTrigCircleContent
+} from '#lib/ubumark/parser/trig-circle-parser.ts';
+import {
+	findCubesToBuild,
+	findPatronsToBuild,
+	findSolidesToBuild,
+	parseEspaceContent
+} from '#lib/ubumark/parser/espace-parser.ts';
+import { unnestedLine } from '#lib/ubumark/parser/nested-line.ts';
+import {
+	findOperationBlocks,
+	parseOperationContent
+} from '#lib/ubumark/parser/operation-parser.ts';
+import { operationCaseCount } from '#lib/ubumark/utils/operation-division-answer.ts';
+import { isSolvedOperation } from '#lib/questions/generator/assign-blank-indices.ts';
+import { findPartagesToColorier, parsePartageContent } from '#lib/ubumark/parser/partage-parser.ts';
+import {
+	findBuildCollections,
+	parseCollectionContent
+} from '#lib/ubumark/parser/collection-parser.ts';
+import { findBuildMonnaies, parseMonnaieContent } from '#lib/ubumark/parser/monnaie-parser.ts';
+import { parseFigure } from '#lib/ubumark/parser/figure-parser.ts';
+import { solutionBuild as collectionSolution } from '#lib/ubumark/utils/collection-construire.ts';
+import { solutionBuild as monnaieSolution } from '#lib/ubumark/utils/monnaie-construire.ts';
+import { toCents } from '#lib/ubumark/utils/monnaie-valeurs.ts';
+import { MASKED_VALUE } from '#lib/ubumark/utils/masked-value.ts';
+import { parseSolideContent } from '#lib/ubumark/parser/solide-parser.ts';
 import { cheminDit } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import {
 	findVariationsToFill,
@@ -203,6 +249,8 @@ function reponse(
 const CASE_LINE = /^\s*case\s*:/;
 /** `produire: oui` d'un robot : retirée au corrigé (le quadrillage seul) */
 const PRODUIRE_LINE = /^\s*produire\s*:/i;
+/** `executer:` d'un robot à exécuter : `arrivée:` au corrigé (la case d'arrivée en vert) */
+const EXECUTER_LINE = /^(\s*)ex[ée]cuter\s*:/i;
 /** `parcourir: oui` d'un labyrinthe : `solution: oui` au corrigé (le bon chemin teinté) */
 const PARCOURIR_LINE = /^\s*parcourir\s*:/i;
 const SOLUTION_LINE = /^\s*solution\s*:/i;
@@ -256,6 +304,8 @@ function nombre(n: number): string {
 const PLACER_LINE = /^\s*placer\s*:/i;
 /** Ligne `points:` d'un repère */
 const POINTS_LINE = /^\s*points\s*:/i;
+/** Ligne `representer:` d'une droite graduée (intervalle à représenter) */
+const REPRESENTER_LINE = /^\s*representer\s*:\s*(.*)$/i;
 
 /** Noms donnés aux points à placer écrits sans nom (`placer: 13/10`) : la première lettre libre */
 function nomsDesPoints(noms: readonly string[], pris: Iterable<string>): string[] {
@@ -315,7 +365,8 @@ function dessineParLeBloc(corps: readonly string[], corrige: boolean): string[] 
  *
  * Droite à tracer (`tracer: y = 2x - 1`) : à l'énoncé, le repère vide (lignes `tracer:`
  * et `case:` retirées) ; au corrigé (`corrige`), la ligne `tracer:` devient la droite
- * dessinée, en vert. Une case par droite. Vecteur à tracer, droite verticale : cf.
+ * dessinée, en vert. Une case par droite. Vecteur à tracer, droite verticale, courbe à
+ * tracer point par point : cf.
  * `dessineParLeBloc`, comme l'escalier à construire (une case par terme). Droite ou
  * vecteur masqués → refus.
  *
@@ -354,6 +405,16 @@ function droitesATracer(
 				...dessineParLeBloc(repere.body, corrige)
 			);
 			cases += node.spec.construire.terms.length;
+			continue;
+		}
+		// Courbe à tracer point par point : repère vide ; corrigé, la courbe et ses nœuds entiers
+		if (node.spec.courbeTracee) {
+			lignes.splice(
+				repere.startIndex + 1,
+				repere.body.length,
+				...dessineParLeBloc(repere.body, corrige)
+			);
+			cases += 1;
 			continue;
 		}
 		if (node.spec.vecteur) {
@@ -408,8 +469,13 @@ const COULEUR_SOLUTION = 'vert';
  * l'énoncé, la droite seule (lignes `placer:` et `case:` retirées) ; au corrigé
  * (`corrige`), `placer:` devient la ligne `points:` des points attendus, en vert (le
  * parseur refuse `points:` avec `placer:` : il n'y en a pas d'autre). Un point sans nom
- * prend la première lettre libre. Une case par point. Droite à représenter
- * (`representer:`), à graduer (`graduer:`), droite en retrait ou citée, illisible → refus,
+ * prend la première lettre libre. Une case par point.
+ *
+ * Intervalle à représenter (`representer: [-1, 3[`, outil 24) : à l'énoncé, la droite
+ * seule ; au corrigé, `representer:` devient `segments: [-1, 3[ vert` (le parseur refuse
+ * `segments:` avec `representer:` : il n'y en a pas d'autre). Une case.
+ *
+ * À graduer (`graduer:`), intervalle masqué, droite en retrait ou citée, illisible → refus,
  * message à l'appui.
  */
 function droitesAPlacer(
@@ -428,8 +494,25 @@ function droitesAPlacer(
 		if (!node) {
 			throw refus(`droite à placer illisible (${errors.map((e) => e.message).join(' ; ')})`);
 		}
-		if (node.representer) throw refus('droite à représenter non prise en charge');
 		if (node.graduer) throw refus('droite à graduer non prise en charge');
+		if (node.representer) {
+			const ecrit = droite.body
+				.map((ligne) => REPRESENTER_LINE.exec(ligne)?.[1]?.trim())
+				.find((valeur) => valeur !== undefined);
+			if (!node.representer.interval || !ecrit) throw refus('intervalle à représenter masqué');
+			cases += 1;
+			const corps = droite.body
+				.filter((ligne) => !CASE_LINE.test(ligne))
+				.flatMap((ligne) =>
+					REPRESENTER_LINE.test(ligne)
+						? corrige
+							? [`segments: ${ecrit} ${COULEUR_SOLUTION}`]
+							: []
+						: [ligne]
+				);
+			lignes.splice(droite.startIndex + 1, droite.body.length, ...corps);
+			continue;
+		}
 		const placer = node.placer ?? [];
 		if (placer.length === 0) throw refus('droite à placer sans point à placer');
 		cases += placer.length;
@@ -578,10 +661,81 @@ function trousAFiger(
 }
 
 /**
+ * Étiquettes à ranger (```ranger, déjà mélangées dans l'ordre affiché, outil 24) :
+ * - démonstration (`signe: aucun`) : à l'énoncé, à la place du bloc, les étapes repérées
+ *   par une lettre (« - **B.** … ») et « Ordre : …… → …… » (l'élève n'écrit que les
+ *   lettres) ; au corrigé, « Ordre : B → A → C », puis la démonstration dans l'ordre,
+ *   numérotée, chaque étape avec sa lettre ;
+ * - croissant ou décroissant : à l'énoncé, le bloc sans `case:` (le PDF dessine étiquettes
+ *   et places) ; au corrigé, à sa place la suite rangée (« $2$ < $5$ < $9$ »).
+ * Une case par étiquette. Bloc en retrait ou cité, illisible, ou réponse attendue hors des
+ * étiquettes → refus, message à l'appui.
+ */
+function rangersAFiger(
+	modele: string,
+	texte: string,
+	corrige: boolean,
+	instance: QuestionInstance
+): { texte: string; cases: number } {
+	const lignes = texte.split('\n');
+	let cases = 0;
+	// Du dernier au premier : les rangs des blocs précédents restent justes
+	for (const bloc of [...findRangersToPlace(texte)].reverse()) {
+		const refus = (raison: string) => new Error(`${modele} : ${raison}`);
+		if (bloc.nested) throw refus('étiquettes à ranger en retrait ou citées');
+		if (!bloc.closed) throw refus('étiquettes à ranger sans fin de bloc');
+		const node = parseRangerContent(bloc.body.join('\n'));
+		if (node.errors.length > 0 || node.caseIndex === undefined) {
+			throw refus(`étiquettes à ranger illisibles (${node.errors.join(' ; ')})`);
+		}
+		cases += node.labels.length;
+		const first = node.caseIndex;
+		// Le bloc entier, clôture fermante comprise (bloc sans fin refusé plus haut)
+		const longueur = bloc.body.length + 2;
+		// Position affichée de l'étiquette attendue à chaque place, dans l'ordre juste
+		const positions = node.labels.map((_, k) => {
+			const attendue = instance.blanks?.[first + k]?.expectedAnswer ?? '';
+			const position = placedOfAnswer(attendue, node.labels.length);
+			if (position === null) throw refus(`place ${k + 1} : réponse attendue illisible`);
+			return position;
+		});
+		if (node.sign === 'aucun') {
+			const lettre = (position: number) => String.fromCharCode(65 + position);
+			const remplace = corrige
+				? [
+						`Ordre : ${positions.map(lettre).join(' → ')}`,
+						'',
+						...positions.map((p, k) => `${k + 1}. **${lettre(p)}.** ${node.labels[p]}`)
+					]
+				: [
+						...node.labels.map((etape, p) => `- **${lettre(p)}.** ${etape}`),
+						'',
+						`Ordre : ${node.labels.map(() => BLANK_TEXT).join(' → ')}`
+					];
+			// Lignes vides autour : un bloc collé au texte ne se soude pas au paragraphe voisin
+			lignes.splice(bloc.startIndex, longueur, '', ...remplace, '');
+			continue;
+		}
+		if (corrige) {
+			const signe = node.sign === '>' ? ' > ' : ' < ';
+			const suite = positions.map((p) => node.labels[p]).join(signe);
+			lignes.splice(bloc.startIndex, longueur, '', suite, '');
+			continue;
+		}
+		const corps = bloc.body.filter((ligne) => !CASE_LINE.test(ligne));
+		lignes.splice(bloc.startIndex + 1, bloc.body.length, ...corps);
+	}
+	return { texte: lignes.join('\n'), cases };
+}
+
+/**
  * Robots à produire (```robot, `produire: oui`) : à l'énoncé, le bloc sans `case:` (le PDF
  * dessine le quadrillage, puis « Écris le code : » et 15 cases vides) ; au corrigé
  * (`corrige`), le quadrillage seul (`produire:` retirée) et « Un code juste : … » dessous —
- * le CODE de la réponse attendue, jamais la scène qui le précède. Une case par robot. Bloc en
+ * le CODE de la réponse attendue, jamais la scène qui le précède. Robot à exécuter
+ * (`executer:`, outil n° 104) : à l'énoncé, le bloc sans `case:` (le PDF écrit le code et « Fais
+ * une croix… ») ; au corrigé, `executer:` devient `arrivée:` (la case où il s'arrête, en vert) et
+ * « Code : …, le robot s'arrête sur la case verte. » dessous. Une case par robot. Bloc en
  * retrait ou cité, sans fin, illisible, ou réponse attendue illisible → refus.
  */
 function robotsAFiger(
@@ -603,15 +757,32 @@ function robotsAFiger(
 			throw refus(`robot à produire illisible (${node.errors.map((e) => e.message).join(' ; ')})`);
 		}
 		cases += 1;
-		const corps = bloc.body.filter(
-			(ligne) => !CASE_LINE.test(ligne) && !(corrige && PRODUIRE_LINE.test(ligne))
-		);
+		const attendue = instance.blanks?.[node.caseIndex]?.expectedAnswer ?? '';
+		const lu = corrige ? readExpectedRobotAnswer(attendue) : null;
+		if (corrige && lu === null) throw refus('robot à produire : réponse attendue illisible');
+		const arrivee = lu?.mode === 'executer' ? lu.scene.arrivee : null;
+		// Robot ramené à son départ : pas d'`arrivée:` (refusée sur le départ), le texte le dit
+		const auDepart =
+			arrivee !== null &&
+			lu !== null &&
+			arrivee.col === lu.scene.depart.col &&
+			arrivee.ligne === lu.scene.depart.ligne;
+		const corps = bloc.body
+			.filter((ligne) => !CASE_LINE.test(ligne) && !(corrige && PRODUIRE_LINE.test(ligne)))
+			.filter((ligne) => !(auDepart && EXECUTER_LINE.test(ligne)))
+			.map((ligne) => {
+				const executer = EXECUTER_LINE.exec(ligne);
+				if (!executer || arrivee === null) return ligne;
+				return `${executer[1]}arrivée: ${arrivee.col}, ${arrivee.ligne}`;
+			});
 		const suite: string[] = [];
-		if (corrige) {
-			const attendue = instance.blanks?.[node.caseIndex]?.expectedAnswer ?? '';
-			const lu = readExpectedRobotAnswer(attendue);
-			if (lu === null) throw refus('robot à produire : réponse attendue illisible');
-			suite.push('', `Un code juste : **${lu.solution}**`);
+		if (lu !== null) {
+			suite.push(
+				'',
+				lu.mode === 'executer'
+					? `Code : **${lu.solution}**, le robot ${auDepart ? 'revient sur sa case de départ' : 's’arrête sur la case verte'}.`
+					: `Un code juste : **${lu.solution}**`
+			);
 		}
 		// Corps du bloc, sa fin (```), puis le code juste au corrigé
 		const fin = bloc.startIndex + bloc.body.length + 1;
@@ -702,6 +873,45 @@ function reponsesDessinees(
 	return { texte: lignes.join('\n'), cases };
 }
 
+/**
+ * Points à placer sur le cercle trigonométrique (```trig à `placer:`, outil 24) : à
+ * l'énoncé, le cercle et ses crans sans les points ; au corrigé, `solution: oui` (les
+ * points justes en vert). Une case par point ; angle masqué → refus.
+ */
+function cerclesAPlacer(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findTrigCirclesToPlace(texte),
+		'cercle à placer',
+		(corps) => {
+			const { node, errors } = parseTrigCircleContent(corps);
+			if (errors.length > 0 || !node?.placer) return errors.map((e) => e.message).join(' ; ');
+			const masque = node.placer.find((p) => p.angle.expression === MASKED_VALUE);
+			return masque ? `angle du point ${masque.name} masqué` : node.placer.length;
+		}
+	);
+}
+
+/**
+ * Vecteurs à tracer dans un solide (```solide à `tracer:`, outil 24) : à l'énoncé, le
+ * solide seul ; au corrigé, `solution: oui` (la flèche juste, en vert). Une case chacun.
+ */
+function solidesATracer(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findSolidesToBuild(texte),
+		'solide à tracer',
+		(corps) => {
+			const { spec, errors } = parseSolideContent(corps);
+			return errors.length > 0 || spec === null ? errors.join(' ; ') : 1;
+		}
+	);
+}
+
 /** Grilles yohaku à remplir : cases vides à l'énoncé, `solution: oui` au corrigé (une case chacune) */
 function yohakusARemplir(modele: string, texte: string, corrige: boolean) {
 	return reponsesDessinees(
@@ -712,6 +922,43 @@ function yohakusARemplir(modele: string, texte: string, corrige: boolean) {
 		'grille à remplir',
 		(corps) => {
 			const node = parseYohakuContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.map((e) => e.message).join(' ; ')
+				: 1;
+		}
+	);
+}
+
+/**
+ * Formules de tableur : cellules `?` vides à l'énoncé (l'élève écrit sa formule au crayon),
+ * `solution: oui` au corrigé (la formule de l'auteur dans chaque cellule) ; une case par cellule
+ */
+function tableursARemplir(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findTableursARemplir(texte),
+		'formule de tableur',
+		(corps) => {
+			const node = parseTableurContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.map((e) => e.message).join(' ; ')
+				: node.spec.cases.length;
+		}
+	);
+}
+
+/** Échiquiers à construire : tableau vide et listes à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function echiquiersAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findEchiquiersAConstruire(texte),
+		'échiquier à construire',
+		(corps) => {
+			const node = parseEchiquierContent(corps);
 			return node.errors.length > 0 || node.spec === null
 				? node.errors.map((e) => e.message).join(' ; ')
 				: 1;
@@ -732,6 +979,23 @@ function motifsAConstruire(modele: string, texte: string, corrige: boolean) {
 			return node.errors.length > 0 || node.spec === null
 				? node.errors.map((e) => e.message).join(' ; ')
 				: 1;
+		}
+	);
+}
+
+/** Schémas en barres à compléter : cadres vides à l'énoncé, nombres écrits au corrigé ; une case par nombre caché */
+function schemasACompleter(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findSchemasBarresACompleter(texte),
+		'schéma en barres à compléter',
+		(corps) => {
+			const node = parseSchemaBarresContent(corps);
+			return node.errors.length > 0 || node.spec === null
+				? node.errors.join(' ; ')
+				: node.spec.cases.length;
 		}
 	);
 }
@@ -769,6 +1033,280 @@ function barresAConstruire(modele: string, texte: string, corrige: boolean) {
 			return node.spec === null
 				? node.errors.map((e) => e.message).join(' ; ')
 				: barsCaseCount(node.spec);
+		}
+	);
+}
+
+/**
+ * Blocs à geste dont le corrigé les REMPLACE (outil 112) : `figer` reçoit le corps du bloc
+ * sans `case:` et rend les lignes qui prennent la place du bloc entier (clôtures
+ * comprises), avec son nombre de cases ; ou la raison du refus. Bloc en retrait ou cité,
+ * ou sans fin → refus.
+ */
+function blocsRemplaces(
+	modele: string,
+	texte: string,
+	blocs: readonly BlocDessine[],
+	nom: string,
+	figer: (corps: string[]) => { cases: number; lignes: string[] } | string
+): { texte: string; cases: number } {
+	const lignes = texte.split('\n');
+	let cases = 0;
+	// Du dernier au premier : les rangs des blocs précédents restent justes
+	for (const bloc of [...blocs].reverse()) {
+		if (bloc.nested) throw new Error(`${modele} : ${nom} en retrait ou cité`);
+		if (!bloc.closed) throw new Error(`${modele} : ${nom} sans fin de bloc`);
+		const fige = figer(bloc.body.filter((ligne) => !CASE_LINE.test(ligne)));
+		if (typeof fige === 'string') throw new Error(`${modele} : ${nom} illisible (${fige})`);
+		cases += fige.cases;
+		lignes.splice(bloc.startIndex, bloc.body.length + 2, ...fige.lignes);
+	}
+	return { texte: lignes.join('\n'), cases };
+}
+
+/** Un bloc ```<type> refait de ses lignes */
+const enBloc = (type: string, corps: readonly string[]) => ['```' + type, ...corps, '```'];
+
+/** Ce qui précède la réponse dessinée d'une construction libre (collection, monnaie) */
+const REPONSE_POSSIBLE = 'Une réponse possible :';
+
+/** Les blocs ```operation à remplir d'un texte, délimités comme ceux des autres gestes */
+function operationsDe(texte: string): BlocDessine[] {
+	const lignes = texte.split('\n');
+	const plain = lignes.map(unnestedLine);
+	return findOperationBlocks(plain).flatMap(({ startIndex, endIndex }) => {
+		const closed = /^```\s*$/.test(plain[endIndex] ?? '');
+		const body = plain.slice(startIndex + 1, closed ? endIndex : endIndex + 1);
+		// Opération déjà résolue (`cases: aucune`, un exemple) : sans case, gardée telle quelle
+		if (isSolvedOperation(body)) return [];
+		return [{ startIndex, body, closed, nested: lignes[startIndex] !== plain[startIndex] }];
+	});
+}
+
+const CASES_LINE = /^\s*cases\s*:/i;
+
+/**
+ * Opérations posées (```operation) : à l'énoncé, les carreaux du résultat vides ; au
+ * corrigé, `cases: aucune` (l'opération toute écrite). Une case, deux pour une division
+ * euclidienne (quotient, reste) ; une décimale, une.
+ */
+function operationsAPoser(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(modele, texte, operationsDe(texte), 'opération posée', (corps) => {
+		const { spec, errors } = parseOperationContent(corps.join('\n'));
+		if (spec === null || errors.length > 0) return errors.map((e) => e.message).join(' ; ');
+		const cases = operationCaseCount(spec);
+		const lignes = corrige
+			? [...corps.filter((ligne) => !CASES_LINE.test(ligne)), 'cases: aucune']
+			: corps;
+		return { cases, lignes: enBloc('operation', lignes) };
+	});
+}
+
+const COLORIER_LINE = /^\s*colorier\s*:/i;
+
+/**
+ * Figures à colorier (```partage, `colorier:`) : à l'énoncé, la figure vide ; au
+ * corrigé, `gris: N` (les N premières parts, les unités pleines d'abord). Une case chacune.
+ */
+function partagesAColorier(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		findPartagesToColorier(texte),
+		'figure à colorier',
+		(corps) => {
+			const { spec, errors } = parsePartageContent(corps.join('\n'));
+			if (spec === null || !spec.colorier || errors.length > 0) return errors.join(' ; ');
+			const parts = spec.colorier.parts;
+			const lignes = corrige
+				? corps.map((ligne) => (COLORIER_LINE.test(ligne) ? `gris: ${parts}` : ligne))
+				: corps;
+			return { cases: 1, lignes: enBloc('partage', lignes) };
+		}
+	);
+}
+
+const CONSTRUIRE_LINE = /^\s*construire\s*:/i;
+const RESERVE_LINE = /^\s*r[ée]serve\s*:/i;
+
+/**
+ * Collections à construire (```collection, `construire:`) : à l'énoncé, la réserve et le
+ * plan vide ; au corrigé, « Une réponse possible : » et la collection au moins d'objets
+ * (34 → 3 barres, 4 cubes), dessinée. Une case chacune.
+ */
+function collectionsAConstruire(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		findBuildCollections(texte),
+		'collection à construire',
+		(corps) => {
+			const { spec, errors } = parseCollectionContent(corps.join('\n'));
+			if (spec?.build === undefined || errors.length > 0) {
+				return errors.map((e) => e.message).join(' ; ');
+			}
+			if (!corrige) return { cases: 1, lignes: enBloc('collection', corps) };
+			const { thousands, hundreds, tens, units } = collectionSolution(spec.build);
+			// Centaines et milliers seulement s'il y en a : ils font du bloc un grand bloc
+			const quantites = [
+				...(spec.build >= 1000 ? [`milliers: ${thousands}`] : []),
+				...(spec.build >= 100 ? [`centaines: ${hundreds}`] : []),
+				`dizaines: ${tens}`,
+				`unités: ${units}`
+			];
+			const garde = corps.filter((ligne) => !CONSTRUIRE_LINE.test(ligne));
+			return {
+				cases: 1,
+				lignes: [REPONSE_POSSIBLE, '', ...enBloc('collection', [...quantites, ...garde])]
+			};
+		}
+	);
+}
+
+/** Une coupure écrite pour `billets:` / `pièces:` (`20`, `2`, `50c`) */
+const coupure = (euros: number) => (euros >= 1 ? String(euros) : `${toCents(euros)}c`);
+
+/**
+ * Sommes à construire (```monnaie, `construire:`) : à l'énoncé, la réserve et le plan
+ * vide ; au corrigé, « Une réponse possible : » et la somme au moins d'objets avec les
+ * coupures de la réserve (3,45 € → 2 € + 1 € + 20 c + 20 c + 5 c). Une case chacune.
+ */
+function monnaiesAConstruire(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(modele, texte, findBuildMonnaies(texte), 'somme à construire', (corps) => {
+		const { spec, errors } = parseMonnaieContent(corps.join('\n'));
+		if (spec?.build === undefined || spec.reserve === undefined || errors.length > 0) {
+			return errors.map((e) => e.message).join(' ; ');
+		}
+		if (!corrige) return { cases: 1, lignes: enBloc('monnaie', corps) };
+		const solution = monnaieSolution(spec.build, spec.reserve);
+		if (solution === null) return 'somme infaisable avec la réserve';
+		const coupures = [
+			...(solution.notes.length > 0 ? [`billets: ${solution.notes.map(coupure).join(' ')}`] : []),
+			...(solution.coins.length > 0 ? [`pièces: ${solution.coins.map(coupure).join(' ')}`] : [])
+		];
+		const garde = corps.filter(
+			(ligne) => !CONSTRUIRE_LINE.test(ligne) && !RESERVE_LINE.test(ligne)
+		);
+		return {
+			cases: 1,
+			lignes: [REPONSE_POSSIBLE, '', ...enBloc('monnaie', [...coupures, ...garde])]
+		};
+	});
+}
+
+/** Assemblages de cubes à geste : à compléter à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function cubesAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findCubesToBuild(texte),
+		'assemblage de cubes à compléter',
+		(corps) => {
+			const node = parseEspaceContent(corps, 'cubes');
+			return node.errors.length > 0 || node.spec === null ? node.errors.join(' ; ') : 1;
+		}
+	);
+}
+
+/** Patrons à geste : à compléter à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function patronsAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findPatronsToBuild(texte),
+		'patron à compléter',
+		(corps) => {
+			const node = parseEspaceContent(corps, 'patron');
+			return node.errors.length > 0 || node.spec === null ? node.errors.join(' ; ') : 1;
+		}
+	);
+}
+
+/** Ouverture d'un bloc ```figure-a-completer ou ```figure-de-travail, citée ou en retrait comprise */
+const FIGURE_A_TRACER = /^(\s*(?:>\s*)*)```figure-(a-completer|de-travail)\s*$/;
+const CLOTURE = /^\s*(?:>\s*)*```\s*$/;
+
+/** Les figures à compléter (`travail` : de travail) d'un énoncé */
+function figuresATracer(texte: string, travail: boolean): BlocDessine[] {
+	const lignes = texte.split('\n');
+	const blocs: BlocDessine[] = [];
+	for (let i = 0; i < lignes.length; i++) {
+		const ouverture = FIGURE_A_TRACER.exec(lignes[i]);
+		if (!ouverture) continue;
+		let fin = i + 1;
+		while (fin < lignes.length && !CLOTURE.test(lignes[fin])) fin++;
+		if ((ouverture[2] === 'de-travail') === travail) {
+			blocs.push({
+				startIndex: i,
+				body: lignes.slice(i + 1, fin),
+				closed: fin < lignes.length,
+				nested: ouverture[1] !== ''
+			});
+		}
+		i = fin;
+	}
+	return blocs;
+}
+
+/** Réglages d'une figure à tracer posés par la série, dans l'en-tête (avant `---`) */
+function avecReglages(corps: readonly string[], reglages: readonly string[]): string[] {
+	const lignes = corps.filter((ligne) => !SOLUTION_LINE.test(ligne) && !VRAIE_GRANDEUR.test(ligne));
+	const separateur = lignes.findIndex((ligne) => /^\s*---\s*$/.test(ligne));
+	lignes.splice(separateur === -1 ? lignes.length : separateur, 0, ...reglages);
+	return lignes;
+}
+
+const VRAIE_GRANDEUR = /^\s*vraie-grandeur\s*:/i;
+
+/** Une figure à tracer lue : ses erreurs, ou ce que son corrigé ne sait pas dessiner */
+function figureIllisible(type: string, corps: string): string | null {
+	const lignes = ['```' + type, ...corps.split('\n'), '```'];
+	const node = parseFigure(lignes, 0, lignes.length - 1);
+	if (node.errors.length > 0) return node.errors.map((e) => e.message).join(' ; ');
+	const checks = node.construction?.checks ?? [];
+	if (checks.some((c) => c.kind === 'colorier')) return 'région à colorier : corrigé non dessiné';
+	if (checks.some((c) => c.kind === 'codes')) return 'codes à poser : corrigé non dessiné';
+	return null;
+}
+
+/**
+ * Figures à compléter (```figure-a-completer) : la figure de départ à l'énoncé, imprimée en
+ * vraie grandeur (`vraie-grandeur: oui`, décision A) ; au corrigé, `solution: oui` en plus (la
+ * construction attendue en vert, « une construction possible », décision B). Réglages dans
+ * l'en-tête, avant `---`. Une case chacune.
+ */
+function figuresACompleter(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		figuresATracer(texte, false),
+		'figure à compléter',
+		(corps) => {
+			const illisible = figureIllisible('figure-a-completer', corps.join('\n'));
+			if (illisible) return illisible;
+			const reglages = ['vraie-grandeur: oui', ...(corrige ? ['solution: oui'] : [])];
+			return { cases: 1, lignes: enBloc('figure-a-completer', avecReglages(corps, reglages)) };
+		}
+	);
+}
+
+/**
+ * Figures de travail : imprimées seules et en vraie grandeur, à l'énoncé comme au corrigé
+ * (rien n'y est noté)
+ */
+function figuresDeTravail(modele: string, texte: string) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		figuresATracer(texte, true),
+		'figure de travail',
+		(corps) => {
+			const illisible = figureIllisible('figure-de-travail', corps.join('\n'));
+			if (illisible) return illisible;
+			const lignes = avecReglages(corps, ['vraie-grandeur: oui']);
+			return { cases: 1, lignes: enBloc('figure-de-travail', lignes) };
 		}
 	);
 }
@@ -902,15 +1440,54 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	const yohakusEnonce = yohakusARemplir(template.id, labyrinthesEnonce.texte, false);
 	const yohakusCorrige = yohakusARemplir(template.id, labyrinthesCorrige.texte, true);
 
-	// Horloge à régler, barres à construire : vides à l'énoncé, réponse en vert au corrigé
-	// Motif à continuer : grille vide à l'énoncé, l'étape attendue dessinée au corrigé
-	const motifsEnonce = motifsAConstruire(template.id, yohakusEnonce.texte, false);
-	const motifsCorrige = motifsAConstruire(template.id, yohakusCorrige.texte, true);
+	// Formule de tableur : cellules vides à l'énoncé, les formules de l'auteur au corrigé
+	const tableursEnonce = tableursARemplir(template.id, yohakusEnonce.texte, false);
+	const tableursCorrige = tableursARemplir(template.id, yohakusCorrige.texte, true);
 
+	// Échiquier à construire : tableau vide et listes à l'énoncé, le tableau de l'auteur au corrigé
+	const echiquiersEnonce = echiquiersAConstruire(template.id, tableursEnonce.texte, false);
+	const echiquiersCorrige = echiquiersAConstruire(template.id, tableursCorrige.texte, true);
+
+	// Motif à continuer : grille vide à l'énoncé, l'étape attendue dessinée au corrigé
+	const motifsEnonce = motifsAConstruire(template.id, echiquiersEnonce.texte, false);
+	const motifsCorrige = motifsAConstruire(template.id, echiquiersCorrige.texte, true);
+
+	// Horloge à régler, barres à construire : vides à l'énoncé, réponse en vert au corrigé
 	const horlogesEnonce = horlogesARegler(template.id, motifsEnonce.texte, false);
 	const horlogesCorrige = horlogesARegler(template.id, motifsCorrige.texte, true);
 	const barresEnonce = barresAConstruire(template.id, horlogesEnonce.texte, false);
 	const barresCorrige = barresAConstruire(template.id, horlogesCorrige.texte, true);
+	// Schéma en barres à compléter : cadres vides à l'énoncé, nombres écrits au corrigé
+	const schemasEnonce = schemasACompleter(template.id, barresEnonce.texte, false);
+	const schemasCorrige = schemasACompleter(template.id, barresCorrige.texte, true);
+	// Cercle trigonométrique à placer, vecteur à tracer dans un solide (outil 24) : le
+	// dessin sans réponse à l'énoncé, la réponse dessinée au corrigé (`solution: oui`)
+	const cerclesEnonce = cerclesAPlacer(template.id, schemasEnonce.texte, false);
+	const cerclesCorrige = cerclesAPlacer(template.id, schemasCorrige.texte, true);
+	const solidesEnonce = solidesATracer(template.id, cerclesEnonce.texte, false);
+	const solidesCorrige = solidesATracer(template.id, cerclesCorrige.texte, true);
+	// Étiquettes à ranger (outil 24) : étapes lettrées et « Ordre : …… » à l'énoncé, l'ordre
+	// et la démonstration rangée au corrigé ; un rangement croissant, la suite rangée
+	const rangersEnonce = rangersAFiger(template.id, solidesEnonce.texte, false, instance);
+	const rangersCorrige = rangersAFiger(template.id, solidesCorrige.texte, true, instance);
+	// Gestes d'école et de collège (outil 112) : le dessin sans la réponse à l'énoncé, la
+	// réponse dessinée au corrigé
+	const operationsEnonce = operationsAPoser(template.id, rangersEnonce.texte, false);
+	const operationsCorrige = operationsAPoser(template.id, rangersCorrige.texte, true);
+	const partagesEnonce = partagesAColorier(template.id, operationsEnonce.texte, false);
+	const partagesCorrige = partagesAColorier(template.id, operationsCorrige.texte, true);
+	const collectionsEnonce = collectionsAConstruire(template.id, partagesEnonce.texte, false);
+	const collectionsCorrige = collectionsAConstruire(template.id, partagesCorrige.texte, true);
+	const monnaiesEnonce = monnaiesAConstruire(template.id, collectionsEnonce.texte, false);
+	const monnaiesCorrige = monnaiesAConstruire(template.id, collectionsCorrige.texte, true);
+	const cubesEnonce = cubesAConstruire(template.id, monnaiesEnonce.texte, false);
+	const cubesCorrige = cubesAConstruire(template.id, monnaiesCorrige.texte, true);
+	const patronsEnonce = patronsAConstruire(template.id, cubesEnonce.texte, false);
+	const patronsCorrige = patronsAConstruire(template.id, cubesCorrige.texte, true);
+	const figuresEnonce = figuresACompleter(template.id, patronsEnonce.texte, false);
+	const figuresCorrige = figuresACompleter(template.id, patronsCorrige.texte, true);
+	const travailEnonce = figuresDeTravail(template.id, figuresEnonce.texte);
+	const travailCorrige = figuresDeTravail(template.id, figuresCorrige.texte);
 
 	// Chaque case attendue doit être remplacée, ni plus ni moins (un marqueur d'une
 	// autre convention, `<<expr:…>>`, laisserait sinon une question sans case)
@@ -926,19 +1503,33 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		robotsEnonce.cases +
 		labyrinthesEnonce.cases +
 		yohakusEnonce.cases +
+		tableursEnonce.cases +
+		echiquiersEnonce.cases +
 		motifsEnonce.cases +
 		horlogesEnonce.cases +
-		barresEnonce.cases;
+		barresEnonce.cases +
+		schemasEnonce.cases +
+		cerclesEnonce.cases +
+		solidesEnonce.cases +
+		rangersEnonce.cases +
+		operationsEnonce.cases +
+		partagesEnonce.cases +
+		collectionsEnonce.cases +
+		monnaiesEnonce.cases +
+		cubesEnonce.cases +
+		patronsEnonce.cases +
+		figuresEnonce.cases +
+		travailEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {
 		throw new Error(
 			`${template.id} : ${cases} case(s) dans l'énoncé pour ${instance.blanks?.length ?? 0} réponse(s) attendue(s)`
 		);
 	}
 
-	const enonce = barresEnonce.texte
+	const enonce = travailEnonce.texte
 		.replace(PLACEHOLDER, `\\text{${BLANK_TEXT}}`)
 		.replace(TEXT_BLANK, BLANK_TEXT);
-	const corrige = barresCorrige.texte
+	const corrige = travailCorrige.texte
 		.replace(PLACEHOLDER, (_m, i: string) => reponse(instance, Number(i), true, minDigits))
 		.replace(TEXT_BLANK, (_m, i: string) => reponse(instance, Number(i), false, minDigits));
 

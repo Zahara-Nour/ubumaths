@@ -54,7 +54,8 @@ export type CubesSideView = (typeof CUBES_SIDE_VIEWS)[number];
 /**
  * Les clés du bloc ```cubes (`dessiner:`, `retrouver:` : gestes de l'élève ;
  * `case:` posée par le générateur de questions ; `vues:` écrite par le serveur dans
- * l'énoncé masqué d'une évaluation, jamais par un auteur — chantier `fuite-enonce`)
+ * l'énoncé masqué d'une évaluation, jamais par un auteur — chantier `fuite-enonce` ;
+ * `solution: oui` : corrigé d'une série imprimée, outil 112)
  */
 export const CUBES_KEYS = [
 	'hauteurs',
@@ -63,13 +64,15 @@ export const CUBES_KEYS = [
 	'retrouver',
 	'tourner',
 	'case',
-	'vues'
+	'vues',
+	'solution'
 ] as const;
 
 /** Les clés du bloc ```solide */
 export const SOLIDE_KEYS = [
 	'forme',
 	'pose',
+	'etages',
 	'sommets',
 	'marquer',
 	'cotes',
@@ -85,6 +88,7 @@ export const SOLIDE_KEYS = [
 	'repere',
 	'tracer',
 	'tourner',
+	'solution',
 	'case'
 ] as const;
 
@@ -114,7 +118,10 @@ export const SOLIDE_MAX_TERMS = 6;
  * la pose d'un prisme quand elle n'est pas celle par défaut) et le nombre de
  * leurs dimensions. Prisme triangulaire : couché sans `pose:` (`-debout` sinon) ;
  * prisme à base de 5 à 8 côtés : debout sans `pose:` (`-couche` sinon) — outil
- * n° 100 d'`outils-manquants.md`.
+ * n° 100 d'`outils-manquants.md`. Assemblage (outil n° 107) : un seul nombre
+ * sur `forme:` (le côté du bas), le reste vient de `etages:` (`dims` = profil,
+ * voir `SolideSpec.dims`). Repère sans solide (outil n° 73) : le nombre de
+ * graduations de chaque axe (abscisses, ordonnées, cotes).
  */
 export const SOLIDE_FORMS = {
 	cube: 1,
@@ -140,7 +147,14 @@ export const SOLIDE_FORMS = {
 	'pyramide-octogone': 2,
 	cylindre: 2,
 	cone: 2,
-	boule: 1
+	boule: 1,
+	'assemblage-triangle': 1,
+	'assemblage-carre': 1,
+	'assemblage-pentagone': 1,
+	'assemblage-hexagone': 1,
+	'assemblage-heptagone': 1,
+	'assemblage-octogone': 1,
+	repere: 3
 } as const;
 
 export type SolideForm = keyof typeof SOLIDE_FORMS;
@@ -155,8 +169,26 @@ export const SOLIDE_POLYGON_SIDES = {
 
 export type SolidePolygon = keyof typeof SOLIDE_POLYGON_SIDES;
 
+/** Bases régulières d'un assemblage (outil n° 107), et leur nombre de côtés */
+export const SOLIDE_ASSEMBLAGE_SIDES = {
+	triangle: 3,
+	carre: 4,
+	...SOLIDE_POLYGON_SIDES
+} as const;
+
+/** Étages d'un assemblage (`etages:`) : au plus */
+export const SOLIDE_MAX_ETAGES = 3;
+
 /** Unités de `cotes:` (`''` : `cotes: oui`, nombres sans unité) */
 export const SOLIDE_UNITS = ['cm', 'mm', 'm'] as const;
+
+/**
+ * Repère de l'espace sans solide (`forme: repere 4 4 4`, outil n° 73) : ses
+ * quatre points, dans l'ordre des sommets (O, puis le point unité de chaque axe),
+ * et le plus grand nombre de graduations d'un axe
+ */
+export const SOLIDE_REPERE_NAMES = ['O', 'I', 'J', 'K'] as const;
+export const SOLIDE_REPERE_MAX = 10;
 
 /** Rapport le plus grand permis entre deux dimensions d'un solide */
 export const SOLIDE_MAX_RATIO = 10;
@@ -167,7 +199,8 @@ export const SOLIDE_MAX_DECIMALS = 3;
 
 /**
  * Les clés du bloc ```patron (`designer:`, `completer:` : gestes de l'élève,
- * lot 5 ; `case:` posée par le générateur de questions)
+ * lot 5 ; `case:` posée par le générateur de questions ; `solution: oui` : corrigé d'une
+ * série imprimée, outil 112)
  */
 export const PATRON_KEYS = [
 	'solide',
@@ -182,6 +215,7 @@ export const PATRON_KEYS = [
 	'cotes',
 	'designer',
 	'completer',
+	'solution',
 	'case'
 ] as const;
 
@@ -233,6 +267,11 @@ export interface CubesSpec {
 	/** Geste de l'élève (lot 2) ; absent : affichage seul */
 	task?: CubesTask;
 	/**
+	 * `solution: oui` avec `dessiner:` ou `retrouver:` (outil 112, corrigé d'une série
+	 * imprimée) : la réponse dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
+	/**
 	 * `tourner: oui` : l'élève peut faire tourner l'assemblage à l'écran (chantier
 	 * `solides-3d`, lot 6) ; perspective sans geste seulement ; absent : dessin fixe
 	 */
@@ -252,12 +291,17 @@ export interface CubesSpec {
  * Les sommets sont numérotés dans l'ordre documenté de `sommets:` (celui de
  * `solideTopology`) : cube, pavé ABCDEFGH (ABCD en bas, E sur A) ; prisme ABC
  * devant, DEF derrière ; pyramide S puis la base ; cône S, O ; cylindre O, O' ;
- * boule O.
+ * boule O ; repère sans solide (`forme: repere`) O, I, J, K.
  */
 export interface SolideSpec {
 	kind: 'solide';
 	form: SolideForm;
-	/** Dans l'ordre de `forme:` (proportions : le dessin est mis à l'échelle) */
+	/**
+	 * Dans l'ordre de `forme:` (proportions : le dessin est mis à l'échelle).
+	 * Assemblage : le profil, du bas vers le haut — côté du niveau 0, puis pour
+	 * chaque étage sa hauteur et le côté de son niveau du haut (0 : une pointe),
+	 * ex. `[0, 2, 2, 3, 2, 2, 0]` pour `etages: pyramide 2, prisme 3, pyramide 2`
+	 */
 	dims: number[];
 	/** Nom de chaque sommet (`null` : sans nom, `-`) ; `null` : aucun nom */
 	names: (string | null)[] | null;
@@ -308,6 +352,11 @@ export interface SolideSpec {
 	repere?: SolideRepere;
 	/** Geste de l'élève (`tracer:`, chantier `solide-vecteur`, lot 2) ; absent : affichage seul */
 	task?: SolideTask;
+	/**
+	 * `solution: oui` avec `tracer:` (outil 24, corrigé d'une série imprimée) : la flèche
+	 * juste dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
 	/**
 	 * `tourner: oui` : l'élève peut faire tourner la figure à l'écran (chantier
 	 * `solides-3d`, ADR 0045) ; absent : figure fixe. Le PDF n'en tient pas compte.
@@ -377,6 +426,11 @@ export interface PatronSpec {
 	cotes: { unit: '' | (typeof SOLIDE_UNITS)[number] } | null;
 	/** Geste de l'élève (lot 5) ; absent : affichage seul */
 	task?: PatronTask;
+	/**
+	 * `solution: oui` avec `designer:` ou `completer:` (outil 112, corrigé d'une série
+	 * imprimée) : la réponse dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
 }
 
 /**

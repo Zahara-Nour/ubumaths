@@ -263,6 +263,10 @@ function convertBlock(block: BlockNode): JSONContent | null {
 			return convertCodeBlock({ type: 'code-block', language: 'labyrinthe', code: block.source });
 		case 'yohaku':
 			return convertCodeBlock({ type: 'code-block', language: 'yohaku', code: block.source });
+		case 'tableur':
+			return convertCodeBlock({ type: 'code-block', language: 'tableur', code: block.source });
+		case 'echiquier':
+			return convertCodeBlock({ type: 'code-block', language: 'echiquier', code: block.source });
 		case 'motif':
 			return convertCodeBlock({ type: 'code-block', language: 'motif', code: block.source });
 		case 'python-a-ecrire':
@@ -462,9 +466,17 @@ function convertListItem(item: ListItemNode): JSONContent {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'labyrinthe', code: child.source })
 			);
+		} else if (child.type === 'tableur') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'tableur', code: child.source })
+			);
 		} else if (child.type === 'yohaku') {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'yohaku', code: child.source })
+			);
+		} else if (child.type === 'echiquier') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'echiquier', code: child.source })
 			);
 		} else if (child.type === 'motif') {
 			content.push(convertCodeBlock({ type: 'code-block', language: 'motif', code: child.source }));

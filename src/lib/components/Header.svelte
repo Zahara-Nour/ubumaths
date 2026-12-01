@@ -43,6 +43,7 @@
 	import {
 		PUBLIC_NAV_ITEMS,
 		isNavItemActive,
+		navItemsForRole,
 		type NavItem
 	} from '#lib/navigation/public-nav-items.ts';
 	import {
@@ -106,15 +107,8 @@
 	} = $props();
 
 	// Filter items based on user role
-	let visibleItems = $derived(
-		sidebarItems.filter((item) => {
-			// If no roles specified, show to everyone
-			if (!item.roles) return true;
-			// If roles specified, check if user has one of the required roles
-			if (!profile) return false;
-			return item.roles.includes(profile.role);
-		})
-	);
+	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof)
+	let visibleItems = $derived(navItemsForRole(sidebarItems, profile?.role ?? null));
 
 	// Lien surligné : même règle que la barre latérale (écart V75)
 	function isActive(href: string): boolean {
@@ -271,7 +265,7 @@
 					data-sveltekit-preload-data="tap"
 					onclick={handleNavClick}
 					class="flex items-center gap-3 px-4 py-3 text-base transition-colors
-						{isActive(item.href)
+						{isActive(item.activeHref ?? item.href)
 						? 'bg-primary/10 font-medium text-primary'
 						: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
 				>

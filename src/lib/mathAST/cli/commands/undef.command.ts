@@ -75,13 +75,18 @@ export class UndefCommand extends BaseCommand {
 		}
 
 		// Check if function exists
+		// Une suite récurrente se retire comme une fonction
+		if (ctx.evalState.recurrences.delete(funcName)) {
+			return { success: true, output: `${colors.bold(funcName)} est retirée.` };
+		}
+
 		if (!hasFunction(ctx.evalState, funcName)) {
 			return {
 				success: false,
 				output: '',
 				error: {
 					code: 'INVALID_OPTIONS',
-					message: `Function '${funcName}' is not defined`
+					message: `${funcName} n’est pas définie.`
 				}
 			};
 		}
@@ -89,7 +94,7 @@ export class UndefCommand extends BaseCommand {
 		// Remove the function binding
 		removeFunctionBinding(ctx.evalState, funcName);
 
-		const output = colors.green('Removed function:') + ' ' + colors.bold(funcName);
+		const output = `${colors.bold(funcName)} est retirée.`;
 
 		return {
 			success: true,

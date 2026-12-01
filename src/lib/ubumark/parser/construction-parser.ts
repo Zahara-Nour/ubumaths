@@ -23,6 +23,11 @@
  * `verifier: ?` : énoncé masqué d'une évaluation (chantier `fuite-enonce`), écrit
  * par le serveur avec `outils:` ; refusé dans un modèle par le générateur.
  *
+ * `solution: oui` : corrigé d'une série d'automatismes (outil 112), posé par la série,
+ * jamais avec `case:` ; la construction attendue est dessinée en vert.
+ * `vraie-grandeur: oui` : posé par la série aussi (décision A) ; au PDF, 1 unité = 1 cm
+ * si la figure tient dans la place, sinon réduite.
+ *
  * `case: N` est posée par le générateur de questions, jamais écrite. Ces
  * lignes sont lues ici puis remplacées par des lignes vides : le reste passe
  * tel quel au parseur de ```figure (numéros de ligne inchangés). Aucun import
@@ -41,6 +46,10 @@ import {
 	throughLineOf,
 	centeredCircleOf,
 	rulerMidpointOf,
+	rotationOf,
+	homothetyOf,
+	translationOf,
+	plainPaperPointTools,
 	centeredCircleTools,
 	PLAIN_PAPER_TOOLS,
 	REGION_DISC_NAME,
@@ -61,7 +70,9 @@ import {
 	isRuledPolygonCheck,
 	isSquaresLength,
 	DIAGONAL_RECTANGLE_TOOLS,
+	losangeTools,
 	RULED_POLYGON_TOOLS,
+	compositeBuiltNames,
 	compositeFamilyOf,
 	compositeStepPalette,
 	compositeStepTools,
@@ -77,7 +88,9 @@ import {
 	type ConstructionTool,
 	readLengthText,
 	type DiagonalRectangleCheck,
+	type LosangeCheck,
 	type RegionCheck,
+	type PaveCheck,
 	type CircleCheck,
 	type CenteredCircle,
 	type RuledPolygonCheck,
@@ -91,7 +104,7 @@ import { isMaskedValue } from '../utils/masked-value';
 const CONSTRUCTION_BLOCK_START_REGEX = /^```figure-(?:a-completer|de-travail)\s*$/;
 const WORK_FIGURE_BLOCK_START_REGEX = /^```figure-de-travail\s*$/;
 const SEPARATOR_REGEX = /^\s*---\s*$/;
-const KEY_LINE_REGEX = /^(outils|verifier|vérifier|case)\s*:\s*(.*)$/i;
+const KEY_LINE_REGEX = /^(outils|verifier|vérifier|case|solution|vraie-grandeur)\s*:\s*(.*)$/i;
 /** `grille:` de l'en-tête de la figure (lue par le parseur de ```figure) : `non` = papier uni */
 const GRID_LINE_REGEX = /^grille\s*:\s*(.*)$/i;
 const POINT_NAME_REGEX = /^[A-Za-z][A-Za-z0-9_']*$/;
@@ -147,6 +160,7 @@ function hasGrid(lines: readonly string[], headerEnd: number): boolean {
 /** Vérifications à forme propre (pas une liste de points) */
 type NamedKind =
 	| 'symetrique'
+	| 'translation'
 	| 'point'
 	| 'droite'
 	| 'cercle'
@@ -161,7 +175,9 @@ type NamedKind =
 	| 'colorier'
 	| 'codes'
 	| 'demidroite_par'
-	| 'point_sur';
+	| 'point_sur'
+	| 'pave'
+	| 'losange';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -197,6 +213,45 @@ function readSymetrique(rest: string, line: number): ConstructionCheck {
 		throw new LineError('symetrique attend des points différents');
 	}
 	return { kind: 'symetrique', by, points, line };
+}
+
+const TRANSLATION_EXAMPLE = 'translation de A vers B';
+
+/**
+ * `translation de A vers B` ou `translation E ; F ; G de A vers B` (outil n° 1, § 1b
+ * du chantier `outil-figure-controles`)
+ */
+function readTranslation(rest: string, line: number): ConstructionCheck {
+	const match = /^(.*?)\s*\bde\s+(\S+)\s+vers\s+(\S+)\s*$/.exec(rest);
+	if (!match || !POINT_NAME_REGEX.test(match[2]) || !POINT_NAME_REGEX.test(match[3])) {
+		throw new LineError(`translation attend deux points : « ${TRANSLATION_EXAMPLE} »`);
+	}
+	const [, listed, from, to] = match;
+	if (from === to) throw new LineError('translation attend deux points différents (de A vers B)');
+	if (listed.trim() === '') return { kind: 'translation', from, to, line };
+	const points = splitPoints(listed);
+	if (points.length < 2 || !points.every((name) => POINT_NAME_REGEX.test(name))) {
+		throw new LineError(
+			'translation attend deux points au moins avant « de » : « translation E ; F de A vers B »'
+		);
+	}
+	if (new Set(points).size !== points.length) {
+		throw new LineError('translation attend des points différents');
+	}
+	return { kind: 'translation', from, to, points, line };
+}
+
+/** Outil n° 1 (§ 1b) : seule dans la figure, sur quadrillage, au segment seul */
+function translationError(spec: ConstructionSpec, grid: boolean): string | null {
+	if (spec.checks.length > 1) {
+		return 'translation : une image par translation ne se mêle pas à d’autres vérifications';
+	}
+	if (!grid) {
+		return 'translation : l’image se trace sur quadrillage (ajouter « grille: 1 ») ; sur papier uni, l’image d’un point seulement : point M’ = translation(M, vecteur=(A, B))';
+	}
+	const other = spec.tools.find((t) => t !== 'segment');
+	if (other) return `translation : outil ${other} hors de la palette (segment)`;
+	return null;
 }
 
 /** Mesure d'un angle à construire (lots 5 et 7), en degrés entiers */
@@ -284,8 +339,21 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 			source: pair ? [pair[1], pair[2]] : [l[3]]
 		};
 	};
+	const checkedMeasure = (measure: number): number => {
+		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
+			throw new LineError(
+				`triangle ${name} : mesure d’angle en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`
+			);
+		}
+		return measure;
+	};
 	const readAngleOf = (l: RegExpExecArray): TriangleAngle => {
 		const vertex = l[2];
+		// Outil n° 1, § 1c : l'angle en C, entre [CA] et [CB] (`ACB = 75`), lu ici, calculé plus bas
+		const outerOfC = [l[1], l[3]].sort().join('');
+		if (vertex === c && outerOfC === [a, b].sort().join('')) {
+			return { vertex, base: c, measure: checkedMeasure(Number(l[4])) };
+		}
 		const base = vertex === a ? b : vertex === b ? a : null;
 		const outer = [l[1], l[3]].sort().join('');
 		if (!base || outer !== [base, c].sort().join('')) {
@@ -293,13 +361,7 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 				`triangle ${name} : un angle donné a pour sommet ${a} ou ${b}, entre [${a}${b}] et le côté vers ${c} (« ${c}${a}${b} = 40 » ou « ${a}${b}${c} = 65 »)`
 			);
 		}
-		const measure = Number(l[4]);
-		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
-			throw new LineError(
-				`triangle ${name} : mesure d’angle en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`
-			);
-		}
-		return { vertex, base, measure };
+		return { vertex, base, measure: checkedMeasure(Number(l[4])) };
 	};
 	const lengths: TriangleLength[] = [];
 	const angles: TriangleAngle[] = [];
@@ -342,6 +404,35 @@ function readTriangle(rest: string, line: number): ConstructionCheck {
 			);
 		}
 		lengths.push(read);
+	}
+	// Outil n° 1, § 1c : l'angle en C avec un angle en A ou en B ; l'autre se calcule
+	const third = angles.find((g) => g.vertex === c);
+	if (third) {
+		const given = angles.find((g) => g.vertex !== c);
+		if (!given || lengths.length > 0) {
+			throw new LineError(
+				`triangle ${name} : l’angle en ${c} se donne avec un angle en ${a} ou en ${b} (« ${c}${a}${b} = 40 ; ${a}${c}${b} = 75 »)`
+			);
+		}
+		const sum = given.measure + third.measure;
+		if (sum >= 180) {
+			throw new LineError(
+				`triangle ${name} : ces deux angles ne font pas un triangle (${given.measure}° + ${third.measure}° = ${sum}°, il faut moins de 180°)`
+			);
+		}
+		// Revue : un angle calculé droit serait pris pour un angle droit donné par l'auteur
+		if (sum === 90) {
+			throw new LineError(
+				`triangle ${name} : l’angle en ${given.base} vaut 180 − ${given.measure} − ${third.measure} = 90° : un triangle rectangle se donne par son angle droit, construit à l’équerre (« ${given.base === a ? `${c}${a}${b}` : `${a}${b}${c}`} = 90 »)`
+			);
+		}
+		const computed: TriangleAngle = {
+			vertex: given.base,
+			base: given.vertex,
+			measure: 180 - sum,
+			thirdAngle: third.measure
+		};
+		angles.splice(angles.indexOf(third), 1, computed);
 	}
 	// Triangle rectangle (n° 20) : l'angle droit, seul ou avec la longueur d'un côté vers C,
 	// celui qui le porte ou l'hypoténuse (outil n° 96 : `CAB = 90 ; BC = 5 cm`)
@@ -772,6 +863,80 @@ function readDiagonalRectangle(
 	return { kind: 'rectangle', points: [a, b, c, d], side, diagonal, line };
 }
 
+const LOSANGE_DIAGONAL_EXAMPLE = 'losange A ; B ; C ; D : AB = 5 cm ; AC = 8 cm';
+const LOSANGE_ANGLE_EXAMPLE = 'losange A ; B ; C ; D : DAB = 60';
+
+/**
+ * Losange à construire (outil n° 106, phase 0 du 2026-11-30) : quatre sommets, puis
+ * le côté [AB] et la diagonale [AC] (dans n'importe quel ordre, `BA` et `CA` admis),
+ * au mm près, le côté plus long que la moitié de la diagonale ; ou l'angle DAB
+ * (`BAD` admis), en degrés entiers de 1 à 179
+ */
+function readLosange(text: string, line: number): LosangeCheck {
+	const colon = text.indexOf(':');
+	const points = splitPoints(colon === -1 ? text : text.slice(0, colon));
+	const usage = `« ${LOSANGE_DIAGONAL_EXAMPLE} » ou « ${LOSANGE_ANGLE_EXAMPLE} »`;
+	if (points.length !== 4 || !points.every((name) => POINT_NAME_REGEX.test(name))) {
+		throw new LineError(`losange attend quatre sommets : ${usage}`);
+	}
+	if (new Set(points).size !== 4) throw new LineError('losange attend quatre sommets différents');
+	const [a, b, c, d] = points;
+	const name = `losange ${a}${b}${c}${d}`;
+	const given = colon === -1 ? '' : text.slice(colon + 1).trim();
+	const at = (named: string) => `« losange ${a} ; ${b} ; ${c} ; ${d} : ${named} »`;
+	const named = `${at(`${a}${b} = 5 cm ; ${a}${c} = 8 cm`)} ou ${at(`${d}${a}${b} = 60`)}`;
+	if (given === '') {
+		throw new LineError(`${name} : donner le côté et la diagonale, ou l’angle en ${a} : ${named}`);
+	}
+	const parts = given.split(';').map((part) => part.trim());
+	// Un angle : trois lettres, le sommet A au milieu
+	const angle =
+		parts.length === 1 ? /^([A-Z])([A-Z])([A-Z])\s*=\s*(\d+)\s*°?$/.exec(parts[0]) : null;
+	if (angle) {
+		const ends = [angle[1], angle[3]].sort().join('');
+		if (angle[2] !== a || ends !== [b, d].sort().join('')) {
+			throw new LineError(`${name} : l’angle donné est celui en ${a}, ${at(`${d}${a}${b} = 60`)}`);
+		}
+		const measure = Number(angle[4]);
+		if (measure < ANGLE_MIN || measure > ANGLE_MAX) {
+			throw new LineError(`${name} : mesure en degrés entière, de ${ANGLE_MIN} à ${ANGLE_MAX}`);
+		}
+		return { kind: 'losange', points: [a, b, c, d], construction: { by: 'angle', measure }, line };
+	}
+	const read = parts.map((part) => /^([A-Z])([A-Z])\s*=\s*(.+)$/.exec(part));
+	const is = (match: RegExpExecArray | null, p: string, q: string) =>
+		match !== null && [match[1], match[2]].sort().join('') === [p, q].sort().join('');
+	const diagonalAt = read.findIndex((match) => is(match, a, c));
+	if (read.length !== 2 || diagonalAt === -1 || !is(read[1 - diagonalAt], a, b)) {
+		throw new LineError(
+			`${name} : donner le côté [${a}${b}] et la diagonale [${a}${c}], ou l’angle en ${a} : ${named}`
+		);
+	}
+	const lengthOf = (match: RegExpExecArray | null) => {
+		const length = match ? readLengthText(match[3].trim()) : null;
+		if (!length) throw new LineError(`${name} : longueur en cm ou en mm, ${named}`);
+		if (!Number.isInteger(length.length) || length.length <= 0) {
+			throw new LineError(
+				`${name} : une longueur à la règle graduée se donne au millimètre près (3 cm, 3 cm 5 mm ou 35 mm)`
+			);
+		}
+		return length;
+	};
+	const side = lengthOf(read[1 - diagonalAt]);
+	const diagonal = lengthOf(read[diagonalAt]);
+	if (2 * side.length <= diagonal.length) {
+		throw new LineError(
+			`${name} : le côté [${a}${b}] doit être plus long que la moitié de la diagonale [${a}${c}] (sinon les arcs ne se coupent pas)`
+		);
+	}
+	return {
+		kind: 'losange',
+		points: [a, b, c, d],
+		construction: { by: 'diagonale', side, diagonal },
+		line
+	};
+}
+
 /** Les mots de `verifier:` (le segment à mesurer s'écrit `mesure AB`) */
 const AUTHOR_CHECK_WORDS = [
 	...CONSTRUCTION_CHECK_KINDS.filter(
@@ -1145,17 +1310,57 @@ function codesError(check: CodesCheck, spec: ConstructionSpec): string | null {
 	return null;
 }
 
+const PAVE_EXAMPLE = 'pave A ; B ; C ; D ; E';
+
+/**
+ * `pave A ; B ; C ; D ; E` ou `pave A ; B ; C ; D ; E ; F ; G ; H` (outil n° 102) : la
+ * face de devant, le bout de la fuyante, puis les noms des sommets du fond
+ */
+function readPave(rest: string, line: number): PaveCheck {
+	const points = splitPoints(rest);
+	if (
+		(points.length !== 5 && points.length !== 8) ||
+		!points.every((name) => POINT_NAME_REGEX.test(name))
+	) {
+		throw new LineError(
+			`pave attend cinq sommets (la face de devant ABCD, puis le bout de la fuyante [AE]) : « ${PAVE_EXAMPLE} », ou huit pour nommer ceux du fond : « ${PAVE_EXAMPLE} ; F ; G ; H »`
+		);
+	}
+	if (new Set(points).size !== points.length)
+		throw new LineError('pave attend des sommets différents');
+	const [a, b, c, d, e, f, g, h] = points;
+	return {
+		kind: 'pave',
+		points: [a, b, c, d, e],
+		...(f !== undefined && { back: [f, g, h] as [string, string, string] }),
+		line
+	};
+}
+
+/** Outil n° 102 : seul dans la figure, sur quadrillage, au segment seul */
+function paveError(spec: ConstructionSpec, grid: boolean): string | null {
+	if (spec.checks.length > 1) {
+		return 'pave : une perspective à compléter ne se mêle pas à d’autres vérifications';
+	}
+	if (!grid) return 'pave : la perspective se complète sur quadrillage (ajouter « grille: 1 »)';
+	const other = spec.tools.find((t) => t !== 'segment');
+	if (other) return `pave : outil ${other} hors de la palette (segment)`;
+	return null;
+}
+
 function readCheck(value: string, line: number): ConstructionCheck {
 	if (ARC_START_REGEX.test(value.trim())) return readArc(value, line);
 	const [rawWord = '', ...rest] = value.split(/\s+/);
 	// `symétrique` accentué, comme `vérifier:`
 	const word = rawWord.toLowerCase() === 'symétrique' ? 'symetrique' : rawWord;
 	if (word === 'symetrique') return readSymetrique(rest.join(' '), line);
+	if (word === 'translation') return readTranslation(rest.join(' '), line);
 	if (word === 'codes') return readCodes(rest.join(' '), line);
 	if (word === 'triangle') return readTriangle(rest.join(' '), line);
 	if (word === 'angle') return readAngle(rest.join(' '), line);
 	if (word === 'mesure') return readMeasure(rest.join(' '), line);
 	if (word === 'colorier') return readRegion(rest.join(' '), line);
+	if (word === 'pave' || word === 'pavé') return readPave(rest.join(' '), line);
 	if (word === 'segment') {
 		const text = rest.join(' ');
 		return text.trim().startsWith('[')
@@ -1169,6 +1374,7 @@ function readCheck(value: string, line: number): ConstructionCheck {
 	if (word === 'mesure_segment') {
 		throw new LineError(`pour mesurer un segment, écrire « ${SEGMENT_MEASURE_EXAMPLE} »`);
 	}
+	if (word === 'losange') return readLosange(rest.join(' '), line);
 	if (word === 'carre' || word === 'rectangle') {
 		const ruled = readRuledPolygon(word, rest.join(' '), line);
 		if (ruled) return ruled;
@@ -1302,6 +1508,33 @@ function diagonalRectangleError(
 }
 
 /**
+ * Losange à construire (outil n° 106) : seul dans la figure, papier uni, palette
+ * exactement celle de sa construction (`losangeTools`, Q5 de la phase 0)
+ */
+function losangeError(check: LosangeCheck, spec: ConstructionSpec, grid: boolean): string | null {
+	const name = `losange ${check.points.join('')}`;
+	if (spec.checks.length > 1) {
+		return `${name} : un losange à construire ne se mêle pas à d’autres vérifications`;
+	}
+	if (grid) {
+		return `${name} : le losange se construit sur papier uni ; retirer « grille: » (ou écrire « grille: non »)`;
+	}
+	const tools = losangeTools(check);
+	const palette = tools.join(', ');
+	const other = spec.tools.find((t) => !tools.includes(t));
+	if (other) return `${name} : outil ${other} hors de la palette (${palette})`;
+	const labels: Record<string, string> = {
+		segment: 'le segment',
+		rapporteur: 'le rapporteur',
+		compas: 'le compas',
+		regle: 'la règle graduée'
+	};
+	const missing = tools.find((t) => !spec.tools.includes(t));
+	if (missing) return `${name} : il faut ${labels[missing]} (outils: ${palette})`;
+	return null;
+}
+
+/**
  * Une vérification qui ne va pas avec les autres : son outil n'est pas celui
  * de la figure, ou c'est un second carré / rectangle (le juge compte les
  * segments en trop sur UN polygone).
@@ -1394,6 +1627,8 @@ function coherenceError(
 		return `l’outil ${codesTool} ne sert qu’à poser des codes ou des noms (« verifier: ${CODES_EXAMPLE} ») ; le retirer de outils:`;
 	}
 	if (check.kind === 'colorier') return regionError(check, spec, grid);
+	if (check.kind === 'pave') return paveError(spec, grid);
+	if (check.kind === 'translation') return translationError(spec, grid);
 	// Outil n° 97 : une mesure après un triangle a ses propres règles
 	if (isFigureMeasureCheck(check)) {
 		const message = measureAfterTriangleError(check, spec, grid);
@@ -1411,7 +1646,12 @@ function coherenceError(
 		check.kind === 'mesure' ||
 		(check.kind === 'triangle' && check.angles.length > 0 && !rightAngleOf(check)) ||
 		measures.some((m) => m.kind === 'mesure') ||
-		(check.kind === 'droite' && bissectriceOf(check.expression) !== null);
+		(check.kind === 'droite' && bissectriceOf(check.expression) !== null) ||
+		// Outil n° 71a : ou à l'image d'un point par une rotation, sur papier uni ; la palette se
+		// déduit sur toute la figure (revue : une rotation et un symétrique ensemble)
+		(check.kind === 'point' &&
+			!grid &&
+			spec.checks.some((c) => c.kind === 'point' && rotationOf(c.expression) !== null));
 	// Chantier `regle-graduee` (ADR 0036) : la règle graduée ne sert qu'au segment de longueur
 	// donnée, au cercle de rayon donné en cm (PR 3) et au triangle coté en cm (PR 4, rectangle ;
 	// chantier `triangle-cote-cm`, quelconque)
@@ -1422,6 +1662,26 @@ function coherenceError(
 		(check.lengths.some(isRuledLength) || measures.some((m) => m.kind === 'mesure_segment'));
 	// … et au milieu marqué sur la règle (outil n° 38) : médiatrice ou milieu, papier uni
 	const rulerMidpoint = rulerMidpointOf(check) !== null && spec.tools.includes('regle');
+	// … et à l'image d'un point par une homothétie, sur papier uni (outil n° 71b) ; la palette
+	// se déduit sur toute la figure, comme le rapporteur d'une rotation
+	const rulerHomothety =
+		check.kind === 'point' &&
+		!grid &&
+		spec.checks.some((c) => c.kind === 'point' && homothetyOf(c.expression) !== null);
+	// Revue de 71b : `outils:` écrit sans l'instrument de la transformation = question impossible
+	if (check.kind === 'point' && !grid) {
+		if (homothetyOf(check.expression) && !spec.tools.includes('regle')) {
+			return `point ${check.name.replace(/'/g, '’')} : l’image par une homothétie se marque à la règle graduée sur papier uni ; ajouter regle à outils:`;
+		}
+		const rotation = rotationOf(check.expression);
+		if (rotation && Math.abs(rotation.angle) !== 180 && !spec.tools.includes('rapporteur')) {
+			return `point ${check.name.replace(/'/g, '’')} : l’image par une rotation se construit au rapporteur sur papier uni ; ajouter rapporteur à outils:`;
+		}
+		// Outil n° 71c : la translation, par deux reports (parallélogramme)
+		if (translationOf(check.expression) && !spec.tools.includes('report')) {
+			return `point ${check.name.replace(/'/g, '’')} : l’image par une translation se construit par deux reports sur papier uni ; ajouter report à outils:`;
+		}
+	}
 	if (rulerMidpoint && grid && (check.kind === 'droite' || check.kind === 'point')) {
 		return `${check.kind} ${check.name} : le milieu se marque à la règle graduée sur papier uni (sur quadrillage, on compte les carreaux) ; retirer regle de outils: (ou retirer « grille: »)`;
 	}
@@ -1429,6 +1689,8 @@ function coherenceError(
 	if (isRuledPolygonCheck(check)) return ruledPolygonError(check, spec, grid);
 	// … et au rectangle sans équerre (chantier `rectangle-sans-equerre`)
 	if (isDiagonalRectangleCheck(check)) return diagonalRectangleError(check, spec, grid);
+	// … et au losange à construire (outil n° 106)
+	if (check.kind === 'losange') return losangeError(check, spec, grid);
 	// Outil n° 83 : reports bout à bout, ses propres règles (palette, papier uni)
 	if (check.kind === 'segment_somme') return segmentSumError(check, spec, grid);
 	// … et à mesurer un segment (n° 26)
@@ -1438,12 +1700,13 @@ function coherenceError(
 		!rulerCircle &&
 		!rulerTriangle &&
 		!rulerMidpoint &&
+		!rulerHomothety &&
 		spec.tools.includes('regle')
 	) {
-		return `la règle graduée ne sert qu’à tracer un segment de longueur donnée (« verifier: ${SEGMENT_EXAMPLE} »), un cercle de rayon donné (« verifier: ${RULER_CIRCLE_EXAMPLE} »), un triangle coté en cm (« verifier: ${RULER_TRIANGLE_EXAMPLE} ») ou à mesurer un segment (« verifier: ${SEGMENT_MEASURE_EXAMPLE} ») ; la retirer de outils:`;
+		return `la règle graduée ne sert qu’à tracer un segment de longueur donnée (« verifier: ${SEGMENT_EXAMPLE} »), un cercle de rayon donné (« verifier: ${RULER_CIRCLE_EXAMPLE} »), un triangle coté en cm (« verifier: ${RULER_TRIANGLE_EXAMPLE} »), à mesurer un segment (« verifier: ${SEGMENT_MEASURE_EXAMPLE} ») ou à placer l’image d’un point par une homothétie sur papier uni (« verifier: point A' = homothetie(A, centre=O, rapport=1.5) ») ; la retirer de outils:`;
 	}
 	if (!protractorAllowed && spec.tools.includes('rapporteur')) {
-		return `le rapporteur ne sert qu’à construire un angle (« verifier: ${ANGLE_EXAMPLE} »), à le mesurer (« verifier: ${MEASURE_EXAMPLE} ») à construire un triangle dont un angle est donné (« verifier: ${TRIANGLE_ANGLES_EXAMPLE} ») ou une bissectrice (« verifier: droite d = bissectrice(A, O, B) ») ; le retirer de outils:`;
+		return `le rapporteur ne sert qu’à construire un angle (« verifier: ${ANGLE_EXAMPLE} »), à le mesurer (« verifier: ${MEASURE_EXAMPLE} ») à construire un triangle dont un angle est donné (« verifier: ${TRIANGLE_ANGLES_EXAMPLE} ») une bissectrice (« verifier: droite d = bissectrice(A, O, B) ») ou l’image d’un point par une rotation sur papier uni (« verifier: point A' = rotation(A, centre=O, angle=50) ») ; le retirer de outils:`;
 	}
 	if (!spec.tools.includes(tool))
 		return check.kind === 'point'
@@ -1700,7 +1963,7 @@ function coherenceError(
 
 /** Ce qui se mêle à une figure composée (outil n° 45), pour les messages */
 const COMPOSITE_FAMILIES_TEXT =
-	'segment de longueur donnée, carré ou rectangle coté, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point';
+	'segment de longueur donnée, carré ou rectangle coté, triangle à construire, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point';
 
 /**
  * Outil n° 85 : les étapes d'une figure composée sur quadrillage (traits droits par des
@@ -1741,6 +2004,19 @@ function compositeCoherenceError(
 	const family = compositeFamilyOf(check);
 	if (!family) {
 		return `${check.kind} ne se mêle pas à une figure composée (${COMPOSITE_FAMILIES_TEXT})`;
+	}
+	// Outil n° 71a (revue) : l'image par une rotation se construit seule, pas en étape (le juge
+	// d'une étape ne garde pas les repères du rapporteur)
+	if (!grid && check.kind === 'point' && rotationOf(check.expression)) {
+		return `point ${check.name.replace(/'/g, '’')} : l’image par une rotation ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
+	}
+	// Outil n° 71b : l'homothétie de même (le juge d'une étape ne garde pas les graduations)
+	if (!grid && check.kind === 'point' && homothetyOf(check.expression)) {
+		return `point ${check.name.replace(/'/g, '’')} : l’image par une homothétie ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
+	}
+	// Outil n° 71c : la translation de même, comme ses deux sœurs
+	if (!grid && check.kind === 'point' && translationOf(check.expression)) {
+		return `point ${check.name.replace(/'/g, '’')} : l’image par une translation ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
 	}
 	if (spec.checks.every((c) => c.kind === 'segment_par')) {
 		return 'segment [AC] ne sert que dans une figure composée, avec d’autres étapes (carré, cercle…)';
@@ -1784,6 +2060,22 @@ function compositeCoherenceError(
 	}
 	if (check.kind === 'droite_par' && !spec.tools.includes('droite')) {
 		return `droite_par ${check.points.join(' ; ')} se trace avec l’outil droite (outils: droite)`;
+	}
+	if (check.kind === 'triangle') {
+		const at = spec.checks.indexOf(check);
+		const name = check.points.join('');
+		// Revue : le triangle part de [AB] tracé dans la figure ; un A ou un B construit avant
+		// ferait prendre le côté [AC] pour un second essai de l'étape d'avant
+		const built = check.points
+			.slice(0, 2)
+			.find((p) => spec.checks.slice(0, at).some((c) => compositeBuiltNames(c).includes(p)));
+		if (built) {
+			return `triangle ${name} : ${built} est construit à une étape d’avant ; le triangle part du côté [${check.points[0]}${check.points[1]}] tracé dans la figure`;
+		}
+		// Outil n° 98 : les étapes d'après reprennent C, qui doit être fixé par les données
+		if (at < spec.checks.length - 1 && check.lengths.length === 0 && rightAngleOf(check)) {
+			return `triangle ${name} : ${check.points[2]} n’est pas fixé (l’angle droit seul le laisse n’importe où sur la perpendiculaire) ; donner aussi la longueur d’un côté de l’angle droit pour le reprendre à une étape d’après`;
+		}
 	}
 	if (check.kind === 'point_sur') {
 		if (!grid) {
@@ -1855,6 +2147,20 @@ export function readConstructionHeader(
 					throw new LineError('case: attend un numéro de case (0, 1, 2…)');
 				}
 				spec.caseIndex = Number(value);
+			} else if (key === 'solution') {
+				// Corrigé d'une série d'automatismes (outil 112) : la construction attendue dessinée
+				if (work)
+					throw new LineError('une figure de travail n’a pas de corrigé : pas de solution:');
+				if (value.toLowerCase() !== 'oui') {
+					throw new LineError(`solution « ${value} » : seulement « oui »`);
+				}
+				spec.solution = true;
+			} else if (key === 'vraie-grandeur') {
+				// Série d'automatismes (outil 112, décision A) : imprimée à 1 unité = 1 cm
+				if (value.toLowerCase() !== 'oui') {
+					throw new LineError(`vraie-grandeur « ${value} » : seulement « oui »`);
+				}
+				spec.realSize = true;
 			} else if (work) {
 				throw new LineError(WORK_FIGURE_CHECK_MESSAGE);
 			} else if (isMaskedValue(value)) {
@@ -1883,6 +2189,9 @@ export function readConstructionHeader(
 			if (!(error instanceof LineError)) throw error;
 			errors.push({ message: `Ligne ${line} : ${error.message}`, line });
 		}
+	}
+	if (spec.solution && spec.caseIndex !== undefined) {
+		errors.push({ message: 'solution: oui ne se combine pas avec case:' });
 	}
 	if (!work && !spec.masked && spec.checks.length === 0 && checkErrors === 0) {
 		errors.push({ message: CONSTRUCTION_MISSING_CHECK_MESSAGE });
@@ -1913,15 +2222,19 @@ export function readConstructionHeader(
 					? RULED_POLYGON_TOOLS
 					: isDiagonalRectangleCheck(first)
 						? DIAGONAL_RECTANGLE_TOOLS
-						: first.kind === 'triangle'
-							? triangleMeasureTools(first, triangleMeasuresOf(spec)?.measures ?? [], grid)
-							: first.kind === 'colorier'
-								? regionTools(first)
-								: centered
-									? centeredCircleTools(centered)
-									: kind === 'droite' && grid
-										? LINE_GRID_TOOLS
-										: PLAIN_PAPER_TOOLS[kind];
+						: first.kind === 'losange'
+							? losangeTools(first)
+							: first.kind === 'triangle'
+								? triangleMeasureTools(first, triangleMeasuresOf(spec)?.measures ?? [], grid)
+								: first.kind === 'colorier'
+									? regionTools(first)
+									: centered
+										? centeredCircleTools(centered)
+										: kind === 'droite' && grid
+											? LINE_GRID_TOOLS
+											: kind === 'point'
+												? plainPaperPointTools(spec.checks)
+												: PLAIN_PAPER_TOOLS[kind];
 		spec.tools = plainPaper ? [...plainPaper] : [CHECK_TOOL[kind]];
 	}
 	const coherent: ConstructionCheck[] = [];

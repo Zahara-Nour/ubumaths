@@ -82,22 +82,34 @@ describe('lireLots', () => {
 });
 
 describe('choisir', () => {
+	it('dix lots en cours au plus (David, 2026-11-30)', () => {
+		expect(MAX_EN_COURS).toBe(10);
+	});
+
 	it(`sans nom : les premiers libres, ${MAX_EN_COURS} au plus, un seul mathAST, sans « attend »`, () => {
-		const { pris, refus } = choisir(lireLots(LIBRES), []);
-		expect(pris.map((l) => l.nom)).toEqual(['a', 'b', 'e', 'f', 'g']);
+		// a, b (mathAST), c (second mathAST), d (attend), puis assez de lots pour dépasser la limite
+		const blocs = Array.from({ length: MAX_EN_COURS }, (_, i) => `l${i}`);
+		const lots = lireLots(
+			fichier([
+				'| `a` | 1 | figure |  |  |',
+				'| `b` | 2 | mathAST (équivalence) |  |  |',
+				'| `c` | 3 | mathAST |  |  |',
+				'| `d` | 4 | bloc |  | attend la fin de x |',
+				...blocs.map((nom, i) => `| \`${nom}\` | ${i + 5} | bloc |  |  |`)
+			])
+		);
+		const { pris, refus } = choisir(lots, []);
+		expect(pris.map((l) => l.nom)).toEqual(['a', 'b', ...blocs.slice(0, MAX_EN_COURS - 2)]);
 		expect(refus.map((r) => r.nom)).toEqual(['c', 'd']);
 	});
 
 	it('compte les lots déjà en cours', () => {
+		const enCours = Array.from(
+			{ length: MAX_EN_COURS - 1 },
+			(_, i) => `| \`c${i}\` | ${i} | x | outil-c${i} (2026-11-28) |  |`
+		);
 		const lots = lireLots(
-			fichier([
-				'| `a` | 1 | x | outil-a (2026-11-28) |  |',
-				'| `b` | 2 | x | outil-b (2026-11-28) |  |',
-				'| `c` | 3 | x | outil-c (2026-11-28) |  |',
-				'| `d` | 4 | x | outil-d (2026-11-28) |  |',
-				'| `e` | 5 | x |  |  |',
-				'| `f` | 6 | x |  |  |'
-			])
+			fichier([...enCours, '| `e` | 90 | x |  |  |', '| `f` | 91 | x |  |  |'])
 		);
 		expect(choisir(lots, []).pris.map((l) => l.nom)).toEqual(['e']);
 	});

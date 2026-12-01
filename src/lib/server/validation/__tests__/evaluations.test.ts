@@ -86,6 +86,41 @@ describe('updateSeriesSchema', () => {
 	});
 });
 
+describe('notion et type de série (bilan-chapitre)', () => {
+	const NOTION = '7d3b8c40-5e6f-4a01-9c2d-3e4f5a6b7c8d';
+	const valid = { title: 'Arbres', grade: '1_SPE', items: [ITEM] };
+
+	it('facultatifs : une série sans notion ni type reste valide', () => {
+		const result = createSeriesSchema.safeParse(valid);
+		expect(result.success && result.data.series_type).toBeUndefined();
+	});
+
+	it('accepte une notion et un type connus, ou null pour les effacer', () => {
+		expect(
+			createSeriesSchema.safeParse({ ...valid, notion_node_id: NOTION, series_type: 'review' })
+				.success
+		).toBe(true);
+		expect(
+			createSeriesSchema.safeParse({ ...valid, notion_node_id: null, series_type: null }).success
+		).toBe(true);
+	});
+
+	it.each(['bilan', 'Cours', '', 'quiz'])('refuse le type « %s »', (series_type) => {
+		expect(createSeriesSchema.safeParse({ ...valid, series_type }).success).toBe(false);
+	});
+
+	it('refuse une notion qui n’est pas un UUID', () => {
+		expect(createSeriesSchema.safeParse({ ...valid, notion_node_id: 'arbres' }).success).toBe(
+			false
+		);
+	});
+
+	it('une modification du type seul suffit (série verrouillée comprise)', () => {
+		expect(updateSeriesSchema.safeParse({ series_type: 'course' }).success).toBe(true);
+		expect(updateSeriesSchema.safeParse({ notion_node_id: null }).success).toBe(true);
+	});
+});
+
 describe('evaluationSettingsSchema (B13, Q30)', () => {
 	it('Course aux nombres : temps obligatoire, converti en secondes', () => {
 		const result = evaluationSettingsSchema.safeParse({ form: 'course', time_limit_minutes: 7 });

@@ -29,7 +29,8 @@
 
 	const FORM_LABELS: Record<ChapterSeries['form'], string> = {
 		flash: 'Flash-cards',
-		interactive: 'Contrôle blanc'
+		interactive: 'Contrôle blanc',
+		typing: 'Saisie'
 	};
 
 	let title = $derived(series.title ?? 'Série');

@@ -16,7 +16,7 @@ lecteur montre _comment_ on construit une figure, pas seulement la figure.
 
 Vue d'ensemble du moteur : [README.md](README.md). Langage : [dsl-builtins.md](dsl-builtins.md).
 
-> Vérifié contre le code le 2026-10-23 ; pages et lecteur (commandes) le 2026-10-25. Les numéros de ligne sont ceux de ce jour : relire le code
+> Vérifié contre le code le 2026-10-23. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Les numéros de ligne sont ceux de ce jour : relire le code
 > avant de s'y fier. Les journaux `docs/archive/wip/constructions-v2/` et
 > `docs/archive/wip/v1-choreographies*-progress.md` sont **périmés** sur plusieurs points (§ 9).
 

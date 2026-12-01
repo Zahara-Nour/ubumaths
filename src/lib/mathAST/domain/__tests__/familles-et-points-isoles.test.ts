@@ -206,11 +206,11 @@ describe('Lecteurs sur plusieurs familles ou des points isolés', () => {
 	it.each([
 		[
 			'.réciproque \\frac{1}{(x-1)\\cos(x)}',
-			'Je ne sais pas calculer la réciproque de f algébriquement.'
+			'Je ne sais pas calculer la réciproque de cette fonction algébriquement.'
 		],
 		[
 			'.réciproque \\frac{1}{\\sin(x)\\cos(2x)}',
-			'Je ne sais pas calculer la réciproque de f algébriquement.'
+			'Je ne sais pas calculer la réciproque de cette fonction algébriquement.'
 		],
 		['.résoudre \\frac{1}{(x-1)\\cos(x)}>0', 'Je ne sais pas encore résoudre cette inéquation.'],
 		['.résoudre \\frac{1}{\\sin(x)\\cos(2x)}>0', 'Je ne sais pas encore résoudre cette inéquation.']

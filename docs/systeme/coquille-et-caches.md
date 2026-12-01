@@ -16,7 +16,7 @@ couvre:
 
 # Coquille de l'application et caches des tableaux de bord
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8) ; Palotin revu le 2026-11-11 (chantier `palotins`) ; La Tortue ajoutée au menu le 2026-11-14 ; Programmes de calcul le 2026-11-15.
+> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -122,7 +122,9 @@ Les liens publics vivent dans une seule liste, `#lib/navigation/public-nav-items
 (barre, grand écran) et le tiroir mobile de `Header` la lisent toutes les deux. Un lien s'ajoute
 là, jamais dans un des deux composants. Le lien surligné suit la même règle des deux côtés,
 `isNavItemActive` du même fichier : l'adresse du lien, ou une adresse qui commence par elle + `/`
-(un article du Shtam surligne « Le Shtam ») ; « Accueil » seulement sur `/`.
+(un article du Shtam surligne « Le Shtam ») ; « Accueil » seulement sur `/`. Les liens réservés
+(`roles`) et l'adresse propre à un rôle (`hrefByRole` : « Automaths » mène le prof et l'admin au
+catalogue, l'élève et le visiteur au travail libre) passent par `navItemsForRole`.
 
 Le lien « Aller au contenu » (`+layout.svelte:109-113`, WCAG 2.4.1) est le premier élément
 focusable. Il est caché par une translation (`-translate-y-[200%]`, `focus:translate-y-0`), pas

@@ -52,7 +52,7 @@ describe('decimalFit — exemple de référence (z = ln(y))', () => {
 	});
 });
 
-describe('les huit changements de variable', () => {
+describe('les douze changements de variable', () => {
 	const fit = { meanX: 0, meanY: 0, slope: 2, intercept: 1, correlation: 1, minX: 0, maxX: 1 };
 	const cases: [VariableChange, number][] = [
 		[{ variable: 'z', on: 'y', fn: 'ln' }, 1],
@@ -62,7 +62,11 @@ describe('les huit changements de variable', () => {
 		[{ variable: 't', on: 'x', fn: 'ln' }, 1],
 		[{ variable: 't', on: 'x', fn: 'square' }, 1],
 		[{ variable: 't', on: 'x', fn: 'sqrt' }, 1],
-		[{ variable: 't', on: 'x', fn: 'inverse' }, 1]
+		[{ variable: 't', on: 'x', fn: 'inverse' }, 1],
+		[{ variable: 'z', on: 'y', fn: 'log' }, 1],
+		[{ variable: 'z', on: 'y', fn: 'invsqrt' }, 1],
+		[{ variable: 't', on: 'x', fn: 'log' }, 1],
+		[{ variable: 't', on: 'x', fn: 'invsqrt' }, 1]
 	];
 
 	it.each(cases)('%o : y(x) puis x(y) reviennent au point de départ', (change, sign) => {
@@ -129,6 +133,57 @@ describe('les huit changements de variable', () => {
 		expect(relationPole({ variable: 'z', on: 'y', fn: 'inverse' }, fit)).toBe(-0.5);
 		expect(relationPole({ variable: 't', on: 'x', fn: 'inverse' }, fit)).toBe(0);
 		expect(relationPole({ variable: 'z', on: 'y', fn: 'ln' }, fit)).toBeNull();
+	});
+});
+
+describe('log décimal et 1/√ (outil 42)', () => {
+	const fit = { meanX: 0, meanY: 0, slope: 2, intercept: 1, correlation: 1, minX: 0, maxX: 1 };
+	const LOG_Y: VariableChange = { variable: 'z', on: 'y', fn: 'log' };
+	const LOG_X: VariableChange = { variable: 't', on: 'x', fn: 'log' };
+	const INVSQRT_Y: VariableChange = { variable: 'z', on: 'y', fn: 'invsqrt' };
+	const INVSQRT_X: VariableChange = { variable: 't', on: 'x', fn: 'invsqrt' };
+
+	it('transformValue : log décimal, 1/√, domaines', () => {
+		expect(transformValue('log', 1000)).toBeCloseTo(3, 12);
+		expect(transformValue('log', 0)).toBeNull();
+		expect(transformValue('invsqrt', 4)).toBe(0.5);
+		expect(transformValue('invsqrt', 0)).toBeNull();
+		expect(transformValue('invsqrt', -4)).toBeNull();
+	});
+
+	it('z = log(y) : y = 10^(2x + 1)', () => {
+		expect(relationY(LOG_Y, fit, 1, 1)).toBeCloseTo(1000, 9);
+		expect(relationX(LOG_Y, fit, 100000, 1)).toBeCloseTo(2, 12);
+		expect(relationX(LOG_Y, fit, -5, 1)).toBeNull();
+	});
+
+	it('t = log(x) : y = 2 log(x) + 1, rien pour x ⩽ 0', () => {
+		expect(relationY(LOG_X, fit, 100, 1)).toBeCloseTo(5, 12);
+		expect(relationY(LOG_X, fit, 0, 1)).toBeNull();
+		expect(relationX(LOG_X, fit, 7, 1)).toBeCloseTo(1000, 9);
+	});
+
+	it('z = 1/√y : y = 1/(2x + 1)², rien là où 2x + 1 ⩽ 0', () => {
+		expect(relationY(INVSQRT_Y, fit, 0.5, 1)).toBeCloseTo(0.25, 12);
+		expect(relationY(INVSQRT_Y, fit, -0.5, 1)).toBeNull();
+		expect(relationY(INVSQRT_Y, fit, -2, 1)).toBeNull();
+		expect(relationX(INVSQRT_Y, fit, 0.25, 1)).toBeCloseTo(0.5, 12);
+		expect(relationX(INVSQRT_Y, fit, -1, 1)).toBeNull();
+	});
+
+	it('t = 1/√x : y = 2/√x + 1, rien pour x ⩽ 0', () => {
+		expect(relationY(INVSQRT_X, fit, 4, 1)).toBe(2);
+		expect(relationY(INVSQRT_X, fit, 0, 1)).toBeNull();
+		expect(relationX(INVSQRT_X, fit, 2, 1)).toBe(4);
+		// 2/√x + 1 = 0 : 1/√x = −0,5, aucune solution
+		expect(relationX(INVSQRT_X, fit, 0, 1)).toBeNull();
+	});
+
+	it('pôles : 1/√x en 0, 1/(ax + b)² en −b/a, log aucun', () => {
+		expect(relationPole(INVSQRT_X, fit)).toBe(0);
+		expect(relationPole(INVSQRT_Y, fit)).toBe(-0.5);
+		expect(relationPole(LOG_Y, fit)).toBeNull();
+		expect(relationPole(LOG_X, fit)).toBeNull();
 	});
 });
 

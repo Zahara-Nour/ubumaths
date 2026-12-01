@@ -80,7 +80,9 @@ describe('FigureBlock — repère', () => {
 		const svg = await svgOf(screen.container);
 		const label = svg.querySelector('.figure-graduation-texte')!;
 		const style = getComputedStyle(label);
-		expect(style.fontSize).toBe('10px');
+		// 10 px à l'écran : × l'agrandissement de la figure réduite (`--figure-zoom`, outil n° 37)
+		const reduction = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+		expect(Number.parseFloat(style.fontSize) * reduction).toBeCloseTo(10, 0);
 		expect(style.fill).not.toBe('');
 		expect(getComputedStyle(svg.querySelector('.figure-grille')!).stroke).not.toBe('none');
 	});

@@ -285,6 +285,8 @@ export interface BlankDefaults extends CalculusBlankFields {
 	acceptDecimal?: boolean;
 	/** Voir `TemplateBlank.acceptCombinatorialNotation` */
 	acceptCombinatorialNotation?: boolean;
+	/** Voir `TemplateBlank.acceptPercent` */
+	acceptPercent?: boolean;
 	/** Voir `TemplateBlank.answerKind` */
 	answerKind?: AnswerKind;
 	/** Voir `TemplateBlank.impossibleLabel` */
@@ -339,6 +341,11 @@ export interface TemplateBlank extends CalculusBlankFields {
 	prefilled?: string;
 	/** Text blank: word pool for autocompletion only (does NOT restrict validation) */
 	pool?: string[];
+	/**
+	 * Case texte seulement (outil 101) : autres réponses justes, jugées comme l'attendu
+	 * (« pavé » pour « pavé droit »). La correction montre `expectedAnswer`.
+	 */
+	alsoAccepted?: string[];
 
 	// --- Per-blank overrides (override blankDefaults if defined) ---
 	precision?: PrecisionType;
@@ -359,6 +366,13 @@ export interface TemplateBlank extends CalculusBlankFields {
 	 * (0,33 pour 1/3) reste faux ; toute autre écriture est jugée comme avant.
 	 */
 	acceptDecimal?: boolean;
+	/**
+	 * Accepter le pourcentage : attendu `\frac{1}{8}` ou `0{,}125`, l'élève peut répondre
+	 * `12{,}5\,\%` (pourcentage d'un nombre décimal, de MÊME valeur) : un pourcentage est
+	 * une écriture d'une proportion (décision de David du 2026-11-30). Un calcul non
+	 * effectué (`10\%+2{,}5\%`) reste refusé ; toute autre écriture est jugée comme avant.
+	 */
+	acceptPercent?: boolean;
 	/**
 	 * Accepter la notation combinatoire non calculée : attendu `201376`, l'élève
 	 * peut répondre `\binom{32}{5}`, `6!` ou `\frac{10!}{7!}` (de MÊME valeur,
@@ -783,7 +797,8 @@ export type ResolvedVariable = SharedResolvedVariable;
  * (```partage, `colorier:`), ou un assemblage de cubes à geste (```cubes, `dessiner:` / `retrouver:`),
  * ou un patron à geste (```patron, `designer:` / `completer:`), ou des points à placer
  * dans un repère (```courbe, `placer:`) ou sur le cercle trigonométrique (```trig, `placer:`),
- * ou un vecteur à tracer sur un solide (```solide, `tracer:`)
+ * ou un vecteur à tracer sur un solide (```solide, `tracer:`), ou les nombres cachés d'un
+ * schéma en barres (```schema-barres, `?12`)
  */
 export type BuildKind =
 	| 'collection'
@@ -806,8 +821,11 @@ export type BuildKind =
 	| 'robot'
 	| 'labyrinthe'
 	| 'yohaku'
+	| 'tableur'
+	| 'echiquier'
 	| 'motif'
-	| 'python';
+	| 'python'
+	| 'schema-barres';
 
 /** Nom du bloc pour les messages au prof : « bloc collection », « droite graduée », « horloge » */
 export function buildKindName(kind: BuildKind): string {
@@ -825,11 +843,14 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'trig') return 'cercle trigonométrique';
 	if (kind === 'tortue') return 'programme tortue';
 	if (kind === 'calcul') return 'programme de calcul';
-	if (kind === 'robot') return 'robot à produire';
+	if (kind === 'robot') return 'robot à produire ou à exécuter';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	if (kind === 'yohaku') return 'grille à remplir';
+	if (kind === 'tableur') return 'formule de tableur';
+	if (kind === 'echiquier') return 'échiquier à construire';
 	if (kind === 'motif') return 'motif à continuer';
 	if (kind === 'python') return 'programme Python';
+	if (kind === 'schema-barres') return 'schéma en barres à compléter';
 	return kind === 'horloge' ? 'horloge' : `bloc ${kind}`;
 }
 
@@ -844,6 +865,8 @@ export function isPlaceKind(kind: BuildKind): kind is 'line' | 'horloge' | 'cour
 export interface InstanceBlank extends CalculusBlankFields {
 	/** Resolved expected answer (math: "10^5", text: "entier") */
 	expectedAnswer: string;
+	/** Voir `TemplateBlank.alsoAccepted` : résolues pour ce tirage, entrées vides retirées */
+	alsoAccepted?: string[];
 	/** LaTeX for flash back (math blanks only) */
 	expectedAnswerLatex?: string;
 	/**
@@ -953,6 +976,8 @@ export interface InstanceBlank extends CalculusBlankFields {
 	acceptDecimal?: boolean;
 	/** Voir `TemplateBlank.acceptCombinatorialNotation` (fusionné avec blankDefaults) */
 	acceptCombinatorialNotation?: boolean;
+	/** Voir `TemplateBlank.acceptPercent` (fusionné avec blankDefaults) */
+	acceptPercent?: boolean;
 	/** Voir `TemplateBlank.answerKind` (fusionné avec blankDefaults) */
 	answerKind?: AnswerKind;
 	/** Voir `TemplateBlank.impossibleLabel` (fusionné avec blankDefaults, case ordinaire seulement) */
@@ -1681,7 +1706,8 @@ export type ValidationRule =
 	| EquationRootRule
 	| EquivalenceRule
 	| PredicateRule
-	| CustomExpressionRule;
+	| CustomExpressionRule
+	| EnsembleRule;
 
 /**
  * Rule: answer must be a divisor of the dividend
@@ -1768,5 +1794,18 @@ export interface CustomExpressionRule {
 	/** Raw expression to evaluate (legacy fallback) */
 	expression: string;
 	/** Human-readable description for debugging */
+	description?: string;
+}
+
+/**
+ * Rule: answer must belong to a set written in class notation (outil 90)
+ *
+ * @example { type: 'ensemble', ensemble: ']{{m}};{{M}}[ \\setminus \\{{{a}}\\}' }
+ */
+export interface EnsembleRule {
+	type: 'ensemble';
+	/** Ensemble en notation de classe : intervalles, `\cup`, `\setminus`, `\{…\}` */
+	ensemble: string;
+	/** Message montré à l'élève quand sa valeur n'est pas dans l'ensemble */
 	description?: string;
 }

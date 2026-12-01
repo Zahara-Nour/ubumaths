@@ -49,7 +49,9 @@ import {
 	convertToLatex
 } from './content-resolver';
 import { shuffleChoices } from './choice-shuffler';
-import { assignBlankIndices } from './assign-blank-indices';
+import { assignBlankIndices, isTypedTextCase } from './assign-blank-indices';
+import { normalizeForFuzzy } from '#lib/utils/text-answer.ts';
+import { isTextBlankMatch } from '#lib/utils/answer-validator.ts';
 import { parseOperationContent } from '#lib/ubumark/parser/operation-parser.ts';
 import {
 	codesText,
@@ -75,17 +77,22 @@ import {
 	hasRobotToProduce,
 	parseRobotContent
 } from '#lib/ubumark/parser/robot-parser.ts';
-import { readExpectedRobotAnswer } from '#lib/ubumark/utils/robot-answer.ts';
+import { robotExpectedText } from '#lib/ubumark/utils/robot-answer.ts';
 import { avecGraines, hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import {
 	ecrireChemin,
 	readExpectedLabyrintheAnswer
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { hasYohakuARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { hasTableurARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import { formuleAttendueTableur } from '#lib/ubumark/utils/tableur-answer.ts';
+import { hasEchiquierAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { hasMotifAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { motifSolutionAnswer } from '#lib/ubumark/utils/motif-answer.ts';
 import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import { hasSchemaBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
 import { readExpectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
+import { readEnsemble } from '#lib/questions/ensemble-rule.ts';
 import {
 	yohakuSolutionAnswer,
 	readExpectedYohakuAnswer
@@ -253,6 +260,37 @@ function robotSceneImpossible(
  * les tirages suivants bougeraient ; une corrélation avec elle est sans effet ici.
  */
 /**
+ * Autres réponses justes d'une case texte (outil 101), résolues pour ce tirage :
+ * entrées vides retirées ; refus d'une entrée qui répète l'attendu ou une autre
+ * entrée au sens du juge (casse, accents et espaces ignorés, `normalizeForFuzzy`).
+ */
+function resolveAlsoAccepted(
+	entries: string[],
+	resolve: (entry: string) => string,
+	expectedAnswer: string,
+	caseIndex: number
+): string[] {
+	const expectedKey = normalizeForFuzzy(expectedAnswer);
+	const seen = new Map<string, string>([[expectedKey, expectedAnswer]]);
+	const resolved: string[] = [];
+	for (const entry of entries.map(resolve).map((value) => value.trim())) {
+		if (entry === '') continue;
+		const key = normalizeForFuzzy(entry);
+		const twin = seen.get(key);
+		if (twin !== undefined) {
+			throw new Error(
+				key === expectedKey
+					? `Case ${caseIndex + 1} : « ${entry} » répète la réponse attendue (alsoAccepted)`
+					: `Case ${caseIndex + 1} : « ${entry} » répète « ${twin} » (alsoAccepted)`
+			);
+		}
+		seen.set(key, entry);
+		resolved.push(entry);
+	}
+	return resolved;
+}
+
+/**
  * Attendue (ou erreur prévue) `impossible` sur la case `index` : seulement sur une case
  * ordinaire qui porte un bouton (`impossibleLabel`) ; sinon le tirage échoue, message pour l'auteur.
  */
@@ -286,7 +324,14 @@ function hintSeed(seed: number): number {
 }
 
 /** Erreurs d'un bloc robot qui tiennent au tirage (`robotSceneImpossible`) */
-const ROBOT_TIRAGE_ERRORS = [/aucun code de/, /l’arrivée est le départ/, /est sur une case grise/];
+const ROBOT_TIRAGE_ERRORS = [
+	/aucun code de/,
+	/l’arrivée est le départ/,
+	/est sur une case grise/,
+	// Robot à exécuter (outil n° 104) : le code tiré le fait sortir ou buter
+	/le robot sort du quadrillage/,
+	/le robot bute sur une case grise/
+];
 
 const ROBOT_RANDOM_MESSAGE =
 	'Robot à produire : pas de {{random:…}} dans le bloc ```robot (le tirage ne pourrait pas être vérifié) ; utiliser une variable';
@@ -383,15 +428,18 @@ function blockAnswerName(kind: BuildKind): string {
 	if (kind === 'patron') return 'les faces du bloc patron (designer:, completer:)';
 	if (kind === 'solide') return 'les points du bloc solide (tracer:)';
 	if (kind === 'courbe')
-		return 'les coordonnées du point, la droite, le vecteur ou l’escalier du repère (placer:, tracer:, construire)';
+		return 'les coordonnées du point, la droite, le vecteur, la courbe ou l’escalier du repère (placer:, tracer:, construire)';
 	if (kind === 'trig') return 'la mesure du point du cercle trigonométrique (placer:)';
 	if (kind === 'tortue') return 'le programme du bloc tortue (attendu:)';
 	if (kind === 'calcul') return 'le programme du bloc calcul (attendu:)';
-	if (kind === 'robot') return 'le code du robot (calculé d’après la scène)';
+	if (kind === 'robot') return 'le code du robot ou sa case d’arrivée (calculés d’après la scène)';
 	if (kind === 'labyrinthe') return 'le chemin du labyrinthe (tiré avec la grille)';
 	if (kind === 'yohaku') return 'les cases de la grille (la solution écrite dans le bloc)';
+	if (kind === 'tableur') return 'la formule de la cellule (attendu B2: du bloc)';
+	if (kind === 'echiquier') return 'le tableau de l’échiquier (écrit dans le bloc)';
 	if (kind === 'motif') return 'la dernière étape du motif (dessinée dans le bloc)';
 	if (kind === 'python') return 'le programme Python (solution: du bloc)';
+	if (kind === 'schema-barres') return 'le nombre caché du schéma (?12 dans le bloc)';
 	return `la valeur du bloc ${kind} (construire:)`;
 }
 
@@ -628,10 +676,26 @@ function resolveValidationRules(
 			case 'equivalent':
 			case 'custom':
 				return { ...rule, expression: resolve(rule.expression) };
+			case 'ensemble':
+				return { ...rule, ensemble: resolve(rule.ensemble) };
 			default:
 				return rule;
 		}
 	});
+}
+
+/** Première règle `ensemble` illisible ou vide d'une case, au tirage */
+function ensembleRulesError(
+	rules: ValidationRule[] | undefined,
+	resolvedVariables: ResolvedVariable[]
+): string | undefined {
+	const variables = Object.fromEntries(resolvedVariables.map((v) => [v.name, v.value]));
+	for (const rule of rules ?? []) {
+		if (rule.type !== 'ensemble') continue;
+		const read = readEnsemble(rule.ensemble, variables);
+		if (!read.ok) return read.error;
+	}
+	return undefined;
 }
 
 /** Noms affectés dans le script d'une figure (`A = point(1, 2)`), sans l'interpréter */
@@ -924,8 +988,11 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				hasRobotToProduce(String(resolvedStatement)) ||
 				hasLabyrintheAParcourir(String(resolvedStatement)) ||
 				hasYohakuARemplir(String(resolvedStatement)) ||
+				hasTableurARemplir(String(resolvedStatement)) ||
+				hasEchiquierAConstruire(String(resolvedStatement)) ||
 				hasMotifAConstruire(String(resolvedStatement)) ||
 				hasPythonAEcrire(String(resolvedStatement)) ||
+				hasSchemaBarresACompleter(String(resolvedStatement)) ||
 				hasRangerToPlace(String(resolvedStatement)) ||
 				hasAssocierToPlace(String(resolvedStatement)) ||
 				hasTrousToPlace(String(resolvedStatement)) ||
@@ -1016,6 +1083,13 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						message: 'case: est posée automatiquement, retirer cette ligne du bloc'
 					});
 				}
+				// Réglages posés par une série d'automatismes seulement (outil 112), jamais écrits
+				if (header.spec.solution || header.spec.realSize) {
+					errors.unshift({
+						message:
+							'solution: et vraie-grandeur: sont posées par une série d’automatismes, retirer ces lignes du bloc'
+					});
+				}
 				// Faute de frappe dans `verifier:` : vue ici (lecture légère des noms affectés,
 				// `Z = …`), sinon l'élève aurait un « faux » pour une erreur de l'auteur
 				const named = namesAssignedIn(header.figureSource);
@@ -1065,26 +1139,33 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 												: // Rectangle sans équerre : A et C (la diagonale), B et D sont à construire
 													isDiagonalRectangleCheck(check)
 													? [check.points[0], check.points[2]]
-													: check.kind === 'segment'
-														? [check.point]
-														: // Reports bout à bout (outil n° 83) : A et les segments à reporter, B est à tracer
-															check.kind === 'segment_somme'
-															? [check.point, ...check.sides.flat()]
-															: check.kind === 'symetrique'
-																? [...(check.points ?? []), check.by]
-																: check.kind === 'triangle'
-																	? check.model
-																		? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
-																			[...check.model, check.points[0]]
-																		: [
-																				check.points[0],
-																				check.points[1],
-																				// En carreaux (n° 20), rien à nommer
-																				...check.lengths.flatMap((l) =>
-																					'source' in l ? l.source : []
-																				)
-																			]
-																	: check.points;
+													: // Losange (outil n° 106) : A et C (diagonale) ou A et B (angle)
+														check.kind === 'losange'
+														? check.construction.by === 'diagonale'
+															? [check.points[0], check.points[2]]
+															: check.points.slice(0, 2)
+														: check.kind === 'segment'
+															? [check.point]
+															: // Reports bout à bout (outil n° 83) : A et les segments à reporter, B est à tracer
+																check.kind === 'segment_somme'
+																? [check.point, ...check.sides.flat()]
+																: check.kind === 'symetrique'
+																	? [...(check.points ?? []), check.by]
+																	: check.kind === 'translation'
+																		? [...(check.points ?? []), check.from, check.to]
+																		: check.kind === 'triangle'
+																			? check.model
+																				? // Reproduire (n° 47) : le modèle et A ; B seulement s'il est tracé
+																					[...check.model, check.points[0]]
+																				: [
+																						check.points[0],
+																						check.points[1],
+																						// En carreaux (n° 20), rien à nommer
+																						...check.lengths.flatMap((l) =>
+																							'source' in l ? l.source : []
+																						)
+																					]
+																			: check.points;
 					for (const name of compositeBuiltNames(check)) builtBefore.add(name);
 					for (const name of names) {
 						if (isFigureMeasureCheck(check) && name === measuredVertex) continue;
@@ -1190,7 +1271,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 				// Le juge apparierait une construction avec une autre case (34 tapé ailleurs)
 				if (template.options?.orderIndependent) {
 					errors.push(
-						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'yohaku' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
+						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'yohaku' || kind === 'tableur' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
 					);
 				}
 				if (errors.length > 0 || !('answer' in read)) {
@@ -1299,7 +1380,10 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						}
 						if (child.type === 'courbe') {
 							const first = child.caseIndex;
-							if ((child.spec?.tracer || child.spec?.vecteur) && first !== undefined)
+							if (
+								(child.spec?.tracer || child.spec?.vecteur || child.spec?.courbeTracee) &&
+								first !== undefined
+							)
 								return [first];
 							const build = child.spec?.construire;
 							if (build && first !== undefined) return build.terms.map((_, k) => first + k);
@@ -1310,10 +1394,23 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 							return child.spec !== null && child.caseIndex !== undefined ? [child.caseIndex] : [];
 						}
 						if (child.type === 'robot') {
-							return child.spec?.produire && child.caseIndex !== undefined ? [child.caseIndex] : [];
+							return (child.spec?.produire || child.spec?.executer) && child.caseIndex !== undefined
+								? [child.caseIndex]
+								: [];
 						}
 						if (child.type === 'labyrinthe') {
 							return child.spec?.parcourir && child.caseIndex !== undefined
+								? [child.caseIndex]
+								: [];
+						}
+						if (child.type === 'schema-barres') {
+							// Schéma à compléter : une case par nombre caché
+							const first = child.caseIndex;
+							if (child.spec === null || first === undefined) return [];
+							return child.spec.cases.map((_, k) => first + k);
+						}
+						if (child.type === 'echiquier') {
+							return child.spec?.construire && child.caseIndex !== undefined
 								? [child.caseIndex]
 								: [];
 						}
@@ -1357,6 +1454,11 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 							const first = child.caseIndex;
 							if (first === undefined) return [];
 							return child.items.map((_, k) => first + k);
+						}
+						if (child.type === 'tableur') {
+							const first = child.caseIndex;
+							if (child.spec === null || first === undefined) return [];
+							return child.spec.cases.map((_, k) => first + k);
 						}
 						if (child.type === 'trous') {
 							const first = child.caseIndex;
@@ -1529,15 +1631,19 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 												? `colorier(${check.disc.expression})`
 												: check.kind === 'symetrique'
 													? `symetrique(${[...(check.points ?? []), check.by].join(';')})`
-													: check.kind === 'segment'
-														? `segment(${check.point}${check.end};${check.length}mm)`
-														: check.kind === 'segment_somme'
-															? `segment(${check.point}${check.end};${check.sides.map((s) => s.join('')).join('+')})`
-															: check.kind === 'codes'
-																? codesText(check)
-																: check.kind === 'demidroite_par'
-																	? `demidroite(${check.points[0]};${check.points[1]})`
-																	: `droite(${check.points[0]};${check.points[1]})`
+													: check.kind === 'translation'
+														? `translation(${[...(check.points ?? []), check.from, check.to].join(';')})`
+														: check.kind === 'segment'
+															? `segment(${check.point}${check.end};${check.length}mm)`
+															: check.kind === 'segment_somme'
+																? `segment(${check.point}${check.end};${check.sides.map((s) => s.join('')).join('+')})`
+																: check.kind === 'codes'
+																	? codesText(check)
+																	: check.kind === 'pave'
+																		? `pave(${[...check.points, ...(check.back ?? [])].join(';')})`
+																		: check.kind === 'demidroite_par'
+																			? `demidroite(${check.points[0]};${check.points[1]})`
+																			: `droite(${check.points[0]};${check.points[1]})`
 							)
 							.join('|'),
 						type: 'graphical',
@@ -1702,6 +1808,9 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						resolvedVariation.blankDefaults?.acceptCombinatorialNotation) && {
 						acceptCombinatorialNotation: true
 					}),
+					...((blank.acceptPercent ?? resolvedVariation.blankDefaults?.acceptPercent) && {
+						acceptPercent: true
+					}),
 					...(answerKind && { answerKind }),
 					...(answerKind === 'vecteur' && vectorMode && { vectorMode }),
 					...(answerKind === 'intervalles' && openableBounds && { openableBounds: true }),
@@ -1757,32 +1866,37 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 					// Programme tortue ou de calcul : le corrigé montre le programme, sans la
 					// comparaison ni les essais ; robot : le code, sans la scène
 					resolved.expectedAnswerLatex =
-						buildAnswer.kind === 'python'
-							? (readExpectedPythonAnswer(buildAnswer.answer)?.solution ?? buildAnswer.answer)
-							: buildAnswer.kind === 'motif'
-								? motifSolutionAnswer(buildAnswer.answer)
-								: buildAnswer.kind === 'labyrinthe'
-									? ecrireChemin(readExpectedLabyrintheAnswer(buildAnswer.answer)?.chemin ?? [])
-									: buildAnswer.kind === 'yohaku'
-										? (() => {
-												const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
-												return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
-											})()
-										: buildAnswer.kind === 'tortue'
-											? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
-												buildAnswer.answer)
-											: buildAnswer.kind === 'calcul'
-												? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
-													buildAnswer.answer)
-												: buildAnswer.kind === 'robot'
-													? (readExpectedRobotAnswer(buildAnswer.answer)?.solution ??
+						buildAnswer.kind === 'schema-barres'
+							? toFrenchDecimal(buildAnswer.answer)
+							: buildAnswer.kind === 'python'
+								? (readExpectedPythonAnswer(buildAnswer.answer)?.solution ?? buildAnswer.answer)
+								: buildAnswer.kind === 'motif'
+									? motifSolutionAnswer(buildAnswer.answer)
+									: buildAnswer.kind === 'labyrinthe'
+										? ecrireChemin(readExpectedLabyrintheAnswer(buildAnswer.answer)?.chemin ?? [])
+										: buildAnswer.kind === 'tableur'
+											? (formuleAttendueTableur(buildAnswer.answer) ?? buildAnswer.answer)
+											: buildAnswer.kind === 'yohaku'
+												? (() => {
+														const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
+														return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
+													})()
+												: buildAnswer.kind === 'tortue'
+													? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
 														buildAnswer.answer)
-													: buildAnswer.answer;
+													: buildAnswer.kind === 'calcul'
+														? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
+															buildAnswer.answer)
+														: buildAnswer.kind === 'robot'
+															? robotExpectedText(buildAnswer.answer)
+															: buildAnswer.answer;
 				}
 				// Erreurs prévues : réponses résolues comme l'attendu ; messages plus bas,
 				// une fois toutes les cases connues (`{{solution}}` permis)
 				const expectedErrors = templateBlank.expectedErrors ?? [];
-				if (expectedErrors.length > 0) {
+				// Case texte tapée : erreurs prévues résolues plus bas, après les autres réponses justes
+				const typedText = isTypedTextCase(blankResult, i);
+				if (expectedErrors.length > 0 && !typedText) {
 					if (
 						resolved.type !== 'math' ||
 						resolved.construire !== undefined ||
@@ -1796,7 +1910,7 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						template.options?.orderIndependent === true
 					) {
 						throw new Error(
-							`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire (ni texte, ni geste, ni primitive, ni solution d'équation différentielle, ni résolution ligne par ligne, ni droite paramétrique, ni case jugée par ses règles seules, ni cases appariées librement)`
+							`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni geste, ni primitive, ni solution d'équation différentielle, ni résolution ligne par ligne, ni droite paramétrique, ni case jugée par ses règles seules, ni cases appariées librement)`
 						);
 					}
 					resolved.expectedErrors = expectedErrors.map((error, k) => {
@@ -1845,18 +1959,80 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 					});
 				}
 				if (templateBlank.neverChoice === true) resolved.neverChoice = true;
+				// Autres réponses justes (outil 101) : case texte tapée seulement (refus plus bas
+				// pour les autres cases). Hasard à part : une entrée tirée ne déplace aucun tirage
+				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && typedText) {
+					const alsoAccepted = resolveAlsoAccepted(
+						templateBlank.alsoAccepted ?? [],
+						(entry) => {
+							const raw = resolveVariableConditionals(entry, resolvedVariables, { strict: true });
+							return raw.includes('{{')
+								? resolveExpression(raw, resolvedVariables, errorRandom)
+								: raw;
+						},
+						expectedAnswer,
+						i
+					);
+					if (alsoAccepted.length > 0) resolved.alsoAccepted = alsoAccepted;
+				}
+				// Erreurs prévues d'une case texte tapée (outil 103) : texte résolu tel quel,
+				// refusé quand la correction le jugerait juste (il ne servirait jamais)
+				if (expectedErrors.length > 0 && typedText) {
+					const textErrors = expectedErrors.flatMap((error, k) => {
+						let answer: string;
+						try {
+							const raw = resolveVariableConditionals(error.answer, resolvedVariables, {
+								strict: true
+							});
+							answer = (
+								raw.includes('{{') ? resolveExpression(raw, resolvedVariables, errorRandom) : raw
+							).trim();
+						} catch (cause) {
+							const reason = cause instanceof Error ? cause.message : String(cause);
+							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+						}
+						// Vide après tirage : retirée, comme une autre réponse juste vide
+						if (answer === '') return [];
+						if (isTextBlankMatch(answer, resolved)) {
+							throw new Error(
+								`Case ${i + 1}, erreur prévue ${k + 1} : « ${answer} » serait jugée juste (réponse attendue ou autre réponse juste, à la casse, aux accents ou à une faute de frappe près)`
+							);
+						}
+						return [
+							{
+								answer,
+								answerLatex: answer,
+								message: error.message,
+								...(error.label !== undefined && { label: error.label })
+							}
+						];
+					});
+					if (textErrors.length > 0) resolved.expectedErrors = textErrors;
+				}
 				return resolved;
 			});
 			// Erreur prévue sur une case sortie plus tôt (choix, figure, tableau de signes)
 			alignedBlanks.forEach((templateBlank, i) => {
-				if (
-					(templateBlank.expectedErrors?.length ?? 0) > 0 &&
-					!resolvedBlanks?.[i]?.expectedErrors
-				) {
+				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && !isTypedTextCase(blankResult, i)) {
 					throw new Error(
-						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire (ni choix, ni figure, ni case de tableau)`
+						`Case ${i + 1} : les autres réponses justes (alsoAccepted) ne vont que dans une case texte tapée`
 					);
 				}
+				if (
+					(templateBlank.expectedErrors?.length ?? 0) > 0 &&
+					!resolvedBlanks?.[i]?.expectedErrors &&
+					// Case texte : toutes ses erreurs prévues vides sur ce tirage, retirées
+					!isTypedTextCase(blankResult, i)
+				) {
+					throw new Error(
+						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni choix, ni figure, ni case de tableau)`
+					);
+				}
+			});
+			// Règle `ensemble` (outil 90) : ensemble illisible ou vide = erreur du modèle
+			resolvedBlanks?.forEach((blank, i) => {
+				const error = ensembleRulesError(blank.validationRules, resolvedVariables);
+				if (error) throw new Error(`Case ${i + 1} : règle ensemble, ${error}`);
 			});
 
 			// Blocs ```choix de l'énoncé : choix dans l'ordre AFFICHÉ, `melanger:` retiré

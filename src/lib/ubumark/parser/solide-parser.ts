@@ -16,6 +16,15 @@
  *   `cone r h`, `boule r` ; nombres > 0 (virgule ou point), au plus 1000 et
  *   3 décimales, au plus 10 fois plus grands les uns que les autres ; cône :
  *   hauteur > 0,5 × rayon. Les dimensions sont des proportions.
+ * - `forme: assemblage <base> a` + `etages:` (outil n° 107) : solides empilés
+ *   sur une base régulière (`triangle`, `carre`, 5 à 8 côtés) de côté a, du bas
+ *   vers le haut, 1 à 3 étages `prisme h`, `pyramide h` (premier ou dernier),
+ *   `tronc h c` ; pas creux ; ni `cotes:`, ni `pose:`, ni `section:`.
+ * - `forme: repere a b c` (outil n° 73) : repère de l'espace sans solide, a, b, c
+ *   graduations (entiers de 1 à 10) ; O, I, J, K nommés d'office, points par
+ *   coordonnées positives dans la boîte des axes, sans `repere:` ; ni `sommets:`,
+ *   ni `marquer:`, `cotes:`, `section:`, `cachees:`, `graduer:` ; `tracer:` sur O, I, J, K
+ *   et les points déclarés (outil n° 74).
  * - `sommets:` (facultatif) : un nom par sommet, dans l'ordre documenté
  *   (`solideTopology`) ; `-` : sommet sans nom.
  * - `marquer:` (facultatif) : `face ABCD` ou `face dessus` (place, sans
@@ -41,7 +50,7 @@
  * - `repere:` (facultatif, polyèdres, lot 7c) : `A ; AB, AD, AE`, une origine et
  *   trois vecteurs qui en partent, pas dans un même plan, entre sommets ou points
  *   déclarés sans coordonnées, avant le premier point à coordonnées. Pas avec
- *   `section:` ni `tracer:`.
+ *   `section:` ; avec `tracer:` (outil n° 74).
  * - `vecteurs:` (facultatif, polyèdres) : `AB, AE, u = AI`, entre points nommés
  *   (sommets, points déclarés) ; `u =` pose la lettre sur la flèche.
  * - `tracer:` (facultatif, polyèdres, geste de l'élève) : `vecteur AB + AD + AE`,
@@ -50,7 +59,12 @@
  *   irréductibles de dénominateur 2, 3 ou 4 (`2 AB`, `1/3 AE`, `3/2AB`). Refusé : vecteur nul,
  *   extrémité qui ne tombe sur aucun point cliquable (sommets nommés, points
  *   déclarés) depuis l'origine imposée, ou depuis aucun point si elle est libre.
+ *   Va avec `droites:`, `plans:`, `segments:`, `angles-droits:`, `repere:`, un point
+ *   d'intersection et `forme: repere` (outil n° 74) : ils sont dessinés, seuls les
+ *   points se touchent.
  *   `case: N` y est posée par le générateur de questions.
+ * - `solution: oui` (avec `tracer:`, sans `case:`) : la flèche juste est dessinée, sans
+ *   geste (corrigé d'une série imprimée, outil 24).
  * - `tourner:` (facultatif, `oui` ou `non`, chantier `solides-3d`) : l'élève peut
  *   faire tourner la figure à l'écran. Toutes les formes, coupées (`section:`)
  *   et cotées (`cotes:`) comprises, figure à geste (`tracer:`) aussi. Une
@@ -64,11 +78,13 @@
  */
 
 import {
+	SOLIDE_ASSEMBLAGE_SIDES,
 	SOLIDE_FORMS,
 	SOLIDE_KEYS,
 	SOLIDE_MAX_DECIMALS,
 	SOLIDE_MAX_DIMENSION,
 	SOLIDE_MAX_DROITES,
+	SOLIDE_MAX_ETAGES,
 	SOLIDE_MAX_PLANS,
 	SOLIDE_MAX_POINTS,
 	SOLIDE_MAX_RATIO,
@@ -79,6 +95,8 @@ import {
 	SOLIDE_MAX_TERMS,
 	SOLIDE_MAX_VECTORS,
 	SOLIDE_POLYGON_SIDES,
+	SOLIDE_REPERE_MAX,
+	SOLIDE_REPERE_NAMES,
 	SOLIDE_UNITS,
 	type SolideDroite,
 	type SolideForm,
@@ -101,7 +119,10 @@ import {
 	SOLIDE_PLACES,
 	frenchNumber,
 	polyhedronVertices,
+	solideHull,
 	solidePoints3,
+	isAssemblage,
+	isRepere,
 	solideTopology,
 	type Point3,
 	type SolidePlace,
@@ -190,9 +211,33 @@ const RIGHT_ANGLE_COS = 1e-9;
 /** Un point est sur une droite quand il en est à moins de cette part de la plus grande dimension */
 const SAME_LINE = 1e-9;
 
-const FIRST_WORDS = ['cube', 'pave', 'prisme', 'pyramide', 'cylindre', 'cone', 'boule'];
+const FIRST_WORDS = [
+	'cube',
+	'pave',
+	'prisme',
+	'pyramide',
+	'cylindre',
+	'cone',
+	'boule',
+	'assemblage',
+	'repere'
+];
 const PRISM_BASES = ['triangle', 'triangle-rectangle', ...Object.keys(SOLIDE_POLYGON_SIDES)];
 const PYRAMID_BASES = ['carree', 'rectangle', 'triangle', ...Object.keys(SOLIDE_POLYGON_SIDES)];
+const ASSEMBLAGE_BASES = Object.keys(SOLIDE_ASSEMBLAGE_SIDES);
+
+/** Écriture d'un étage de `etages:` (outil n° 107), pour les messages */
+const ETAGE_USAGE = 'prisme h, pyramide h ou tronc h c';
+
+/** Sorte d'un étage d'assemblage : son nom au singulier, pour les messages */
+const ETAGE_NAMES = {
+	prisme: 'un seul prisme',
+	pyramide: 'une seule pyramide',
+	tronc: 'un seul tronc'
+} as const;
+
+/** Deux pentes sont égales en deçà de cet écart (arrondis des nombres à virgule) */
+const SAME_SLOPE = 1e-9;
 
 /** `pose:` d'un prisme (outil n° 100) */
 const POSES = ['debout', 'couche'] as const;
@@ -222,8 +267,31 @@ const DIMENSION_HINTS: Record<SolideForm, string> = {
 	'pyramide-octogone': 'côté hauteur',
 	cylindre: 'rayon hauteur',
 	cone: 'rayon hauteur',
-	boule: 'rayon'
+	boule: 'rayon',
+	'assemblage-triangle': 'côté',
+	'assemblage-carre': 'côté',
+	'assemblage-pentagone': 'côté',
+	'assemblage-hexagone': 'côté',
+	'assemblage-heptagone': 'côté',
+	'assemblage-octogone': 'côté',
+	repere: 'graduations des abscisses, des ordonnées, des cotes'
 };
+
+/** Les lignes sans objet sur un repère sans solide (outil n° 73) */
+const NOT_ON_REPERE = [
+	'pose',
+	'etages',
+	'sommets',
+	'repere',
+	'marquer',
+	'cotes',
+	'section',
+	'cachees',
+	'graduer'
+] as const;
+
+/** Écriture d'un repère sans solide, pour les messages */
+const REPERE_FORM_USAGE = 'forme: repere 4 4 4';
 
 /** Écritures de `section:` permises, pour les messages */
 const SECTION_USAGES = {
@@ -262,8 +330,10 @@ export function readForm(value: string): { form: SolideForm; dims: number[] } | 
 	}
 	let form: SolideForm;
 	let rest: string[];
-	if (first === 'prisme' || first === 'pyramide') {
-		const bases = first === 'prisme' ? PRISM_BASES : PYRAMID_BASES;
+	if (first === 'prisme' || first === 'pyramide' || first === 'assemblage') {
+		const bases = { prisme: PRISM_BASES, pyramide: PYRAMID_BASES, assemblage: ASSEMBLAGE_BASES }[
+			first
+		];
 		const base = plain(words[1] ?? '');
 		if (!bases.includes(base)) {
 			return `${first} « ${words[1] ?? ''} » : base inconnue (bases possibles : ${bases.join(', ')})`;
@@ -274,32 +344,151 @@ export function readForm(value: string): { form: SolideForm; dims: number[] } | 
 		form = first as SolideForm;
 		rest = words.slice(1);
 	}
+	if (form === 'repere') return readRepereAxes(rest);
 	const count = SOLIDE_FORMS[form];
 	const topology = solideTopology(form);
 	const usage = `forme: ${words.slice(0, words.length - rest.length).join(' ')} ${DIMENSION_HINTS[form]}`;
 	if (rest.length !== count) {
 		return `${topology.indefinite} a ${count} dimension${count > 1 ? 's' : ''} (${usage})`;
 	}
-	const bad = rest.find((w) => !DIMENSION_REGEX.test(w) || Number(w.replace(',', '.')) === 0);
-	if (bad !== undefined) {
-		return `« ${bad} » : une dimension est un nombre positif (ex. 4 ou 2,5)`;
-	}
-	const tooPrecise = rest.find((w) => (w.split(/[.,]/)[1]?.length ?? 0) > SOLIDE_MAX_DECIMALS);
-	if (tooPrecise !== undefined) {
-		return `« ${tooPrecise} » : au plus ${SOLIDE_MAX_DECIMALS} chiffres après la virgule`;
-	}
-	const dims = rest.map((w) => Number(w.replace(',', '.')));
-	const tooBig = rest.find((_, i) => !(dims[i] <= SOLIDE_MAX_DIMENSION));
-	if (tooBig !== undefined) {
-		return `« ${tooBig.length > 12 ? `${tooBig.slice(0, 12)}…` : tooBig} » : une dimension vaut au plus ${SOLIDE_MAX_DIMENSION} (ce sont des proportions)`;
-	}
+	const dims = readDimensions(rest);
+	if (typeof dims === 'string') return dims;
 	if (form === 'cone' && dims[1] <= SOLIDE_FLAT_CONE * dims[0]) {
 		return `cône trop plat : sa hauteur doit dépasser ${String(SOLIDE_FLAT_CONE).replace('.', ',')} fois son rayon (sinon son sommet ne se voit pas)`;
 	}
-	if (Math.max(...dims) / Math.min(...dims) > SOLIDE_MAX_RATIO) {
-		return `dimensions trop différentes (plus de ${SOLIDE_MAX_RATIO} fois plus grandes les unes que les autres)`;
+	return tooDifferent(dims) ?? { form, dims };
+}
+
+/** Les graduations des trois axes d'un repère sans solide ; une phrase d'erreur sinon */
+function readRepereAxes(words: string[]): { form: SolideForm; dims: number[] } | string {
+	if (words.length !== 3) {
+		return `un repère a trois axes : un nombre de graduations par axe (${REPERE_FORM_USAGE})`;
 	}
-	return { form, dims };
+	const bad = words.find((w) => !/^\d+$/.test(w) || Number(w) < 1 || Number(w) > SOLIDE_REPERE_MAX);
+	if (bad !== undefined) {
+		return `« ${bad} » : un nombre de graduations est un entier de 1 à ${SOLIDE_REPERE_MAX} (${REPERE_FORM_USAGE})`;
+	}
+	return { form: 'repere', dims: words.map(Number) };
+}
+
+/** Des nombres écrits : positifs, au plus 3 décimales et 1000 ; une phrase d'erreur sinon */
+function readDimensions(words: string[]): number[] | string {
+	const bad = words.find((w) => !DIMENSION_REGEX.test(w) || Number(w.replace(',', '.')) === 0);
+	if (bad !== undefined) {
+		return `« ${bad} » : une dimension est un nombre positif (ex. 4 ou 2,5)`;
+	}
+	const tooPrecise = words.find((w) => (w.split(/[.,]/)[1]?.length ?? 0) > SOLIDE_MAX_DECIMALS);
+	if (tooPrecise !== undefined) {
+		return `« ${tooPrecise} » : au plus ${SOLIDE_MAX_DECIMALS} chiffres après la virgule`;
+	}
+	const dims = words.map((w) => Number(w.replace(',', '.')));
+	const tooBig = words.find((_, i) => !(dims[i] <= SOLIDE_MAX_DIMENSION));
+	if (tooBig !== undefined) {
+		return `« ${tooBig.length > 12 ? `${tooBig.slice(0, 12)}…` : tooBig} » : une dimension vaut au plus ${SOLIDE_MAX_DIMENSION} (ce sont des proportions)`;
+	}
+	return dims;
+}
+
+/** Des dimensions plus de 10 fois plus grandes les unes que les autres : la phrase d'erreur */
+function tooDifferent(dims: number[]): string | null {
+	return Math.max(...dims) / Math.min(...dims) > SOLIDE_MAX_RATIO
+		? `dimensions trop différentes (plus de ${SOLIDE_MAX_RATIO} fois plus grandes les unes que les autres)`
+		: null;
+}
+
+/** La `forme:` du bloc qui dessine un étage seul (prisme ou pyramide d'un assemblage) */
+function singleForm(
+	shape: { form: SolideForm; dims: number[] },
+	kind: 'prisme' | 'pyramide',
+	height: number
+): string {
+	const base = shape.form.slice('assemblage-'.length);
+	const [a, h] = [frenchNumber(shape.dims[0]), frenchNumber(height)];
+	if (kind === 'pyramide') return `forme: pyramide ${base === 'carre' ? 'carree' : base} ${a} ${h}`;
+	if (base === 'carre') return `forme: pave ${a} ${a} ${h}`;
+	if (base === 'triangle') return 'forme: prisme triangle base hauteur longueur';
+	return `forme: prisme ${base} ${a} ${h}`;
+}
+
+/**
+ * Le profil d'un assemblage (outil n° 107) lu dans `etages:`, du bas vers le
+ * haut : côté du niveau 0, puis hauteur et côté du haut de chaque étage (0 :
+ * une pointe). Refusés : une pyramide au milieu, un étage seul qui est déjà un
+ * solide du bloc, deux étages sur la même pente (ils n'en font qu'un), un
+ * solide creux (le dessin des arêtes cachées suppose un solide bombé : la pente
+ * des faces latérales décroît en montant) ; une phrase d'erreur sinon
+ */
+function readEtages(value: string, shape: { form: SolideForm; dims: number[] }): number[] | string {
+	// Une virgule suivie d'un mot sépare deux étages ; suivie d'un chiffre, c'est un nombre à virgule
+	const items = value
+		.split(/,\s*(?=[A-Za-zÀ-ÿ])/)
+		.map((item) => item.trim())
+		.filter((item) => item !== '');
+	if (items.length === 0 || items.length > SOLIDE_MAX_ETAGES) {
+		return `de 1 à ${SOLIDE_MAX_ETAGES} étages, séparés par des virgules (ex. etages: prisme 3, pyramide 2)`;
+	}
+	const kinds: (keyof typeof ETAGE_NAMES)[] = [];
+	const numbers: number[] = [];
+	const levels: { height: number; side: number | null }[] = [];
+	for (const item of items) {
+		const words = item.split(/\s+/);
+		const kind = plain(words[0]);
+		const expected = kind === 'tronc' ? 3 : 2;
+		if (
+			!(kind === 'prisme' || kind === 'pyramide' || kind === 'tronc') ||
+			words.length !== expected
+		) {
+			return `étage « ${item} » : ${ETAGE_USAGE}`;
+		}
+		const read = readDimensions(words.slice(1));
+		if (typeof read === 'string') return read;
+		kinds.push(kind);
+		numbers.push(...read);
+		levels.push({ height: read[0], side: kind === 'tronc' ? read[1] : null });
+	}
+	const different = tooDifferent([shape.dims[0], ...numbers]);
+	if (different !== null) return different;
+	const middle = kinds.findIndex((k, i) => k === 'pyramide' && i > 0 && i < kinds.length - 1);
+	if (middle >= 0) {
+		return 'une pyramide ferme le solide : seulement en premier ou en dernier étage';
+	}
+	if (kinds.length === 1 && kinds[0] !== 'tronc') {
+		return `${ETAGE_NAMES[kinds[0]]} : ${singleForm(shape, kinds[0], levels[0].height)}`;
+	}
+	// Côtés des niveaux : une pyramide en premier part d'une pointe et monte au côté de forme:
+	const side = shape.dims[0];
+	const profile: number[] = [kinds[0] === 'pyramide' ? 0 : side];
+	let current = side;
+	for (const [i, kind] of kinds.entries()) {
+		const { height } = levels[i];
+		if (kind === 'pyramide' && i === 0) {
+			profile.push(height, side);
+			continue;
+		}
+		if (kind === 'tronc' && levels[i].side === current) {
+			return `étage ${i + 1} : un tronc aux deux bases égales est un prisme`;
+		}
+		current = kind === 'pyramide' ? 0 : kind === 'tronc' ? (levels[i].side ?? current) : current;
+		profile.push(height, current);
+	}
+	// Pente de chaque étage : variation du côté par unité de hauteur ; elle décroît strictement en montant
+	const slopes = kinds.map((_, i) => (profile[2 * i + 2] - profile[2 * i]) / profile[2 * i + 1]);
+	for (let i = 0; i + 1 < slopes.length; i++) {
+		const pair = `étages ${i + 1} et ${i + 2}`;
+		if (Math.abs(slopes[i + 1] - slopes[i]) < SAME_SLOPE) {
+			const merged =
+				slopes[i] === 0
+					? 'prisme'
+					: kinds[i + 1] === 'pyramide' || kinds[i] === 'pyramide'
+						? 'pyramide'
+						: 'tronc';
+			return `${pair} : ils forment ${ETAGE_NAMES[merged]} (même pente)`;
+		}
+		if (slopes[i + 1] > slopes[i]) {
+			return `${pair} : le solide rentre puis ressort (creux) ; l’élève verrait de fausses arêtes cachées`;
+		}
+	}
+	return profile;
 }
 
 /**
@@ -839,8 +1028,17 @@ function readPoints(
 	// Le solide est convexe : un point en est à plus de la marge dès qu'il dépasse
 	// d'autant le plan d'une de ses faces (la boîte des sommets ne suffit pas : une
 	// pyramide est mince en haut, un prisme n'occupe que la moitié de la sienne)
-	const corners = polyhedronVertices(shape.form, shape.dims);
-	const margin = DROITE_OVERHANG * Math.max(...shape.dims);
+	// Repère sans solide (outil n° 73) : la boîte de O au bout des axes, sans marge
+	const onRepere = isRepere(shape.form);
+	const { corners, faces } = solideHull(shape.form, shape.dims);
+	const margin = onRepere
+		? SAME_LINE * Math.max(...shape.dims)
+		: DROITE_OVERHANG * Math.max(...shape.dims);
+	const outside = (p: Point3) => faces.some((face) => beyondFace(p, face) > margin);
+	const [a, b, c] = shape.dims;
+	const outsideText = onRepere
+		? `tombe hors du repère : chaque coordonnée va de 0 au bout de son axe (${a}, ${b}, ${c})`
+		: 'tombe hors de la figure : un point reste dans le solide, ou tout près';
 	const inside = {
 		x: corners.reduce((sum, c) => sum + c.x, 0) / corners.length,
 		y: corners.reduce((sum, c) => sum + c.y, 0) / corners.length,
@@ -877,7 +1075,11 @@ function readPoints(
 		if (!NAME_REGEX.test(name)) {
 			return `« ${name} » : un nom de point est une majuscule, puis éventuellement ' ou un nombre (I, I', O1)`;
 		}
-		if (names.includes(name)) return `« ${name} » est déjà le nom d’un sommet`;
+		if (names.includes(name)) {
+			return onRepere
+				? `« ${name} » est déjà un point du repère (O, I, J, K)`
+				: `« ${name} » est déjà le nom d’un sommet`;
+		}
 		if (points.some((p) => p.name === name))
 			return `« ${name} » deux fois : chaque point a son nom`;
 		if (byCoords !== null) {
@@ -904,6 +1106,10 @@ function readPoints(
 			}
 			const values = written.map((w) => Number(w.replace(',', '.')));
 			const shown = `(${values.map((v) => frenchNumber(v).replace('-', '−')).join(' ; ')})`;
+			// Repère sans solide : la boîte part de O (question (a) de l'outil n° 73)
+			if (onRepere && values.some((v) => v < 0)) {
+				return `${name} ${shown} : sur un repère sans solide, chaque coordonnée est positive ou nulle`;
+			}
 			const point: SolidePoint = {
 				name,
 				of: [],
@@ -912,9 +1118,7 @@ function readPoints(
 			};
 			const at = solidePoints3(shape.form, shape.dims, [...points, point]);
 			const p = at[at.length - 1];
-			if (topology.faces.some((face) => beyondFace(p, face) > margin)) {
-				return `${name} ${shown} tombe hors de la figure : un point reste dans le solide, ou tout près`;
-			}
+			if (outside(p)) return `${name} ${shown} ${outsideText}`;
 			points.push(point);
 			known.push(name);
 			continue;
@@ -926,9 +1130,7 @@ function readPoints(
 			const point: SolidePoint = { name, of: [], ...read };
 			const at = solidePoints3(shape.form, shape.dims, [...points, point]);
 			const p = at[at.length - 1];
-			if (topology.faces.some((face) => beyondFace(p, face) > margin)) {
-				return `${name} tombe hors de la figure : un point reste dans le solide, ou tout près`;
-			}
+			if (outside(p)) return `${name} ${outsideText}`;
 			points.push(point);
 			known.push(name);
 			continue;
@@ -965,6 +1167,9 @@ function readPoints(
 				});
 				known.push(name);
 				continue;
+			}
+			if (onRepere) {
+				return `centre : sur un repère sans solide, donner le point par ses coordonnées (${coordsUsage})`;
 			}
 			const face = topology.faces.find((f) => sameSet(f, refs));
 			if (face === undefined) return `${written} n’est pas une face ${topology.ofThe}`;
@@ -1089,7 +1294,11 @@ function readSegments(
 			return `« ${item.trim()} » : un segment se désigne par deux points (ex. [AG])`;
 		const [a, b] = refs;
 		if (samePosition(at[a], at[b])) return `${written} : un segment va d’un point à un autre`;
-		if (topology.edges.some(([i, j]) => (i === a && j === b) || (i === b && j === a))) {
+		// Repère sans solide : ses « arêtes » sont les axes, [OI] se donne comme [OA]
+		if (
+			!isRepere(shape.form) &&
+			topology.edges.some(([i, j]) => (i === a && j === b) || (i === b && j === a))
+		) {
 			return `${written} est une arête : marquer: arete ${known[a]}${known[b]}`;
 		}
 		const same = segments.find(
@@ -1389,15 +1598,46 @@ export function parseSolideContent(source: string): {
 		return { spec: null, errors };
 	}
 	let shape = formRead;
+	// Repère sans solide : ni sommets à nommer, ni faces, ni arêtes ; la ligne est
+	// retirée, pour ne dire qu'une erreur
+	const onRepere = isRepere(shape.form);
+	if (onRepere) {
+		for (const key of NOT_ON_REPERE) {
+			const entry = seen.get(key);
+			if (entry === undefined) continue;
+			fail(entry.line, `${key}: sans objet sur un repère sans solide (forme: repere)`);
+			seen.delete(key);
+		}
+	}
 	const poseEntry = seen.get('pose');
 	if (poseEntry !== undefined) {
 		const posed = posedForm(shape.form, poseEntry.value);
 		if (typeof posed === 'string') fail(poseEntry.line, posed);
 		else shape = { ...shape, form: posed.form };
 	}
-	const topology = solideTopology(shape.form);
+	// Assemblage (outil n° 107) : son profil vient de `etages:`, sans lui rien ne se dessine
+	const etagesEntry = seen.get('etages');
+	if (isAssemblage(shape.form)) {
+		if (etagesEntry === undefined) {
+			fail(
+				formEntry.line,
+				'un assemblage se décrit par ses étages (ex. etages: prisme 3, pyramide 2)'
+			);
+			return { spec: null, errors };
+		}
+		const profile = readEtages(etagesEntry.value, shape);
+		if (typeof profile === 'string') {
+			fail(etagesEntry.line, profile);
+			return { spec: null, errors };
+		}
+		shape = { ...shape, dims: profile };
+	} else if (etagesEntry !== undefined) {
+		fail(etagesEntry.line, 'etages : seulement pour un assemblage (ex. forme: assemblage carre 2)');
+	}
+	const topology = solideTopology(shape.form, shape.dims);
 
-	let names: (string | null)[] | null = null;
+	// Repère sans solide : O, I, J, K nommés d'office
+	let names: (string | null)[] | null = onRepere ? [...SOLIDE_REPERE_NAMES] : null;
 	const namesEntry = seen.get('sommets');
 	if (namesEntry !== undefined) {
 		const read = readNames(namesEntry.value, topology);
@@ -1420,7 +1660,10 @@ export function parseSolideContent(source: string): {
 	const cotesEntry = seen.get('cotes');
 	if (cotesEntry !== undefined) {
 		const value = plain(cotesEntry.value);
-		if ((SOLIDE_UNITS as readonly string[]).includes(value)) {
+		const valid = value === 'oui' || (SOLIDE_UNITS as readonly string[]).includes(value);
+		if (valid && isAssemblage(shape.form)) {
+			fail(cotesEntry.line, 'cotes : pas sur un assemblage (on y compte faces et arêtes)');
+		} else if ((SOLIDE_UNITS as readonly string[]).includes(value)) {
 			cotes = { unit: value as (typeof SOLIDE_UNITS)[number] };
 		} else if (value === 'oui') {
 			cotes = { unit: '' };
@@ -1432,7 +1675,8 @@ export function parseSolideContent(source: string): {
 		}
 	}
 
-	let hidden = true;
+	// Repère sans solide : aucune face, rien ne se cache (comportement 6 de l'outil n° 73)
+	let hidden = !onRepere;
 	const hiddenEntry = seen.get('cachees');
 	if (hiddenEntry !== undefined) {
 		const value = plain(hiddenEntry.value);
@@ -1471,7 +1715,7 @@ export function parseSolideContent(source: string): {
 			fail(entry.line, `${what} : polyèdres seulement (pas ${topology.indefinite})`);
 			return false;
 		}
-		if (namesEntry === undefined) {
+		if (namesEntry === undefined && !onRepere) {
 			const purpose = {
 				points: 'déclarer des points',
 				vecteurs: 'dessiner des vecteurs',
@@ -1494,13 +1738,13 @@ export function parseSolideContent(source: string): {
 	let repere: SolideRepere | undefined;
 	let repereAsked = false;
 	const frame = (declared: SolidePoint[]): SolideRepere | 'absent' | 'failed' => {
+		// Repère sans solide : (O ; I, J, K), sommets 0 à 3
+		if (onRepere) return { origin: 0, axes: [1, 2, 3] };
 		if (repereEntry === undefined) return 'absent';
 		if (!repereAsked) {
 			repereAsked = true;
-			// Pas dans ce lot : le plan de coupe et le geste (comportement 83)
-			for (const other of ['section', 'tracer'] as const) {
-				if (seen.has(other)) fail(repereEntry.line, `repere: ne va pas encore avec ${other}:`);
-			}
+			// Pas encore avec le plan de coupe (comportement 83) ; le geste va avec (outil n° 74)
+			if (seen.has('section')) fail(repereEntry.line, 'repere: ne va pas encore avec section:');
 			if (needs(repereEntry, 'repere') && names !== null) {
 				const read = readRepere(
 					repereEntry.value,
@@ -1527,11 +1771,9 @@ export function parseSolideContent(source: string): {
 			}
 		}
 	}
-	// Point d'intersection (lot 7e) : pas encore avec le plan de coupe ni le geste (comportement 98)
+	// Point d'intersection (lot 7e) : pas encore avec le plan de coupe (comportement 98) ; le geste va avec (outil n° 74)
 	if (pointsEntry !== undefined && points.some((p) => p.meet !== undefined)) {
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(pointsEntry.line, `intersection ne va pas encore avec ${other}:`);
-		}
+		if (seen.has('section')) fail(pointsEntry.line, 'intersection ne va pas encore avec section:');
 	}
 	// Des points faux rendent le repère illisible : une seule erreur, celle des points
 	if (pointsRead) frame(points.filter((p) => p.coords === undefined));
@@ -1552,10 +1794,8 @@ export function parseSolideContent(source: string): {
 	const droitesEntry = seen.get('droites');
 	let droites: SolideDroite[] = [];
 	if (droitesEntry !== undefined) {
-		// Pas dans ce lot : le plan de coupe et le geste (comportement 83)
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(droitesEntry.line, `droites: ne va pas encore avec ${other}:`);
-		}
+		// Pas encore avec le plan de coupe (comportement 83) ; le geste va avec (outil n° 74)
+		if (seen.has('section')) fail(droitesEntry.line, 'droites: ne va pas encore avec section:');
 		if (needs(droitesEntry, 'droites') && names !== null && pointsRead && vectorsRead) {
 			const read = readDroites(droitesEntry.value, shape, names, points, vectors);
 			if (typeof read === 'string') fail(droitesEntry.line, read);
@@ -1563,12 +1803,10 @@ export function parseSolideContent(source: string): {
 		}
 	}
 	// Segments et angles droits (`segments:`, `angles-droits:`, outil n° 72) : par des
-	// points nommés, comme les droites ; pas encore avec le plan de coupe ni le geste
-	/** La ligne `key` se lit-elle ? (refus du plan de coupe et du geste, puis des points nommés) */
+	// points nommés, comme les droites ; pas encore avec le plan de coupe, le geste va avec (outil n° 74)
+	/** La ligne `key` se lit-elle ? (refus du plan de coupe, puis des points nommés) */
 	const readable = (key: 'segments' | 'angles-droits', entry: { line: number }): boolean => {
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(entry.line, `${key}: ne va pas encore avec ${other}:`);
-		}
+		if (seen.has('section')) fail(entry.line, `${key}: ne va pas encore avec section:`);
 		return needs(entry, key) && names !== null && pointsRead;
 	};
 	const segmentsEntry = seen.get('segments');
@@ -1602,10 +1840,8 @@ export function parseSolideContent(source: string): {
 	const plansEntry = seen.get('plans');
 	let plans: SolidePlan[] = [];
 	if (plansEntry !== undefined) {
-		// Pas dans ce lot : le plan de coupe et le geste (comportement 83)
-		for (const other of ['section', 'tracer'] as const) {
-			if (seen.has(other)) fail(plansEntry.line, `plans: ne va pas encore avec ${other}:`);
-		}
+		// Pas encore avec le plan de coupe (comportement 83) ; le geste va avec (outil n° 74)
+		if (seen.has('section')) fail(plansEntry.line, 'plans: ne va pas encore avec section:');
 		if (needs(plansEntry, 'plans') && names !== null && pointsRead) {
 			const read = readPlans(plansEntry.value, shape, names, points);
 			if (typeof read === 'string') fail(plansEntry.line, read);
@@ -1634,6 +1870,18 @@ export function parseSolideContent(source: string): {
 		if (tracerEntry === undefined) fail(caseEntry.line, 'case: sans objet sans tracer:');
 	}
 	const withCase = caseIndex === undefined ? {} : { caseIndex };
+	// Corrigé (`solution: oui`) : la flèche juste dessinée ; seulement sur un geste, sans case
+	const solutionEntry = seen.get('solution');
+	let solved = false;
+	if (solutionEntry !== undefined) {
+		if (plain(solutionEntry.value) !== 'oui') {
+			fail(solutionEntry.line, `solution « ${solutionEntry.value} » : seulement « oui »`);
+		} else if (tracerEntry === undefined) {
+			fail(solutionEntry.line, 'solution: oui sans objet sans tracer:');
+		} else if (caseEntry !== undefined) {
+			fail(solutionEntry.line, 'solution: oui ne se combine pas avec case:');
+		} else solved = true;
+	}
 
 	const taken = points.find((p) => section?.kind === 'face' && section.names?.includes(p.name));
 	if (taken !== undefined && sectionEntry !== undefined) {
@@ -1673,6 +1921,7 @@ export function parseSolideContent(source: string): {
 			...(plans.length > 0 && { plans }),
 			...(repere !== undefined && { repere }),
 			...(task !== undefined && { task }),
+			...(solved && { solution: true as const }),
 			...(rotate && { rotate: true as const })
 		},
 		errors

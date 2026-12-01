@@ -121,13 +121,11 @@ describe('```solide — droites: (lecture)', () => {
 		expect(errors('forme: cube 2', 'droites: (AG)')[0]).toMatch(/nomme les sommets/);
 	});
 
-	it('pas dans ce lot : avec section: ou tracer:', () => {
+	it('pas encore avec section: ; avec tracer:, oui (outil n° 74)', () => {
 		expect(errors(...CUBE, 'section: parallele ABCD 1', 'droites: (AG)').join(' ')).toMatch(
 			/droites: ne va pas encore avec section:/
 		);
-		expect(errors(...CUBE, 'tracer: vecteur AB + AD', 'droites: (AG)').join(' ')).toMatch(
-			/droites: ne va pas encore avec tracer:/
-		);
+		expect(errors(...CUBE, 'tracer: vecteur AB + AD', 'droites: (AG)')).toEqual([]);
 	});
 
 	it('lecteur d’écran : la droite est lue, jamais une position relative', () => {

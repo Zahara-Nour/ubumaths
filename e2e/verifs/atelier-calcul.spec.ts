@@ -228,7 +228,8 @@ test('#1319 — fonctions nommées k, q appelées dans Calcul', async ({ page })
 	expectLatex(await calc(page, 'q(3)'), '6');
 	// Comme avant
 	expectLatex(await calc(page, "k'(3)"), '1');
-	expectLatex(await calc(page, '.dériver k(x)'), '1');
+	// Citée par son nom, la fonction garde son nom (David, 2026-11-30)
+	expectLatex(await calc(page, '.dériver k(x)'), "k'\\left( x \\right) = 1");
 });
 
 test('#1319 — une carte fonction nommée r : r(2) se calcule dans Calcul', async ({ page }) => {
@@ -313,7 +314,8 @@ test('#1364 — .évaluer avec deux lettres', async ({ page }) => {
 
 test('#1365 — fonction à paramètre non posé', async ({ page }) => {
 	await calc(page, 'f(x) = a x');
-	expectLatex(await calc(page, '.dériver f'), 'a');
+	// Citée par son nom, la fonction garde son nom (David, 2026-11-30)
+	expectLatex(await calc(page, '.dériver f'), "f'\\left( x \\right) = a");
 	expectLatex(await calc(page, 'f(2)'), '2a');
 	const pending = await calc(page, '.variations f');
 	expect(pending.text).toContain(
@@ -872,7 +874,11 @@ test('#1620 — facteur commun simplifié avec sa condition', async ({ page }) =
 	);
 	expectStepsContaining(await steps(factored), 'On simplifie par le facteur commun, pour x ≠ −1');
 
-	expectLatex(await calc(page, '.dériver \\ln(3x)'), '\\dfrac{1}{x}');
+	// Depuis la PR H-b (registre-reference), la dérivée dit sa condition
+	expectLatex(
+		await calc(page, '.dériver \\ln(3x)'),
+		'\\dfrac{1}{x}\\text{,}\\quad\\text{pour }x > 0'
+	);
 	// Ordre de l'Atelier, retenu par David (2026-10-26)
 	expectLatex(await calc(page, '.dériver x^x'), 'x^x(\\ln(x) + 1)');
 

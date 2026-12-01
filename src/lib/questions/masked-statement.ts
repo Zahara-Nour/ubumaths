@@ -11,12 +11,15 @@
  * le serveur juge sur l'instance complète.
  *
  * Masqué : ```tortue (`attendu:`, la figure seule en `figure:`), ```calcul (`attendu:`), ```line, ```courbe et ```trig (`placer:`), ```line (`representer:`, `graduer:`), ```courbe (`tracer:` : l'équation
- * de la droite devient `tracer: ?`), ```horloge (`placer:`), ```collection et
+ * de la droite devient `tracer: ?` ; `tracer: courbe …` reste : l'expression est la tâche), ```horloge (`placer:`), ```collection et
  * ```monnaie (`construire:`, avec sa réserve par défaut écrite : `maskMonnaie`), ```partage (`colorier:`), ```barres (effectifs des
  * barres de `placer:`, `axe: à choisir` compris : l'échelle ne se déduit plus),
  * ```boite-a-moustaches (les cinq valeurs des boîtes de `placer:`, ou `données:`),
+ * ```schema-barres (chaque nombre caché `?12` devient `??`),
+ * ```echiquier (`lignes:`, `colonnes:`, `cases:` et les `autres` deviennent `choix lignes:`,
+ * `choix colonnes:` et `données:`, triés : le tableau attendu ne part pas),
  * ```yohaku (chaque case à remplir devient `[?]`, les totaux sont écrits en `totaux:` : ils
- * ne se calculent plus sans la solution), ```motif (la dernière étape devient `etape: ? 3x5`,
+ * ne se calculent plus sans la solution), ```tableur (`attendu B2: ?`, une ligne par cellule `?`), ```motif (la dernière étape devient `etape: ? 3x5`,
  * la taille de sa boîte : la grille vide de l'élève ne change pas, son dessin ne part pas).
  * Lot 2, des lignes réécrites (David, journal § 7) :
  * - ```cubes `retrouver:` : `hauteurs: ? ? / 0 ?` (l'empreinte est la vue de dessus,
@@ -58,10 +61,20 @@ import {
 import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import {
+	findSchemasBarresACompleter,
+	maskSchemaBarresLine
+} from '#lib/ubumark/parser/schema-barres-parser.ts';
+import {
 	findYohakusARemplir,
 	parseYohakuContent,
 	YOHAKU_MASQUEE
 } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import {
+	choixEcrits,
+	findEchiquiersAConstruire,
+	parseEchiquierContent
+} from '#lib/ubumark/parser/echiquier-parser.ts';
 import {
 	findMotifsAConstruire,
 	MOTIF_MASQUEE,
@@ -108,6 +121,7 @@ import {
 	isMaskedVectorValue,
 	isCombinationVectorValue,
 	isVectorValue,
+	isCurveTraceValue,
 	MASKED_VALUE,
 	maskVectorValue
 } from '#lib/ubumark/utils/masked-value.ts';
@@ -142,6 +156,8 @@ const MOTIF_ETAPE = /^[ée]tape\s*:\s*(.*)$/i;
 const MOTIF_KEY = /^[A-Za-zÀ-ÿ]+\s*:/;
 const COLORIER_LINE = /^(colorier\s*:)(.*)$/i;
 const ATTENDU_LINE = /^(attendu\s*:)(.*)$/i;
+/** Formule de l'auteur d'une cellule de tableur : `attendu B2: =A2*2` */
+const ATTENDU_CELLULE_LINE = /^(attendu\s+\$?[A-Za-z]+\$?\d+\s*:)(.*)$/i;
 const RESERVE_LINE = /^réserve\s*:/i;
 /** `A=3` sur une droite : le nom avant `=` */
 const NAMED_TARGET = /^([^=\s]+)\s*=/;
@@ -305,6 +321,32 @@ function motifMasked(block: FoundBlock): boolean {
 	const after = block.body.slice(last + 1);
 	const end = after.findIndex((line) => MOTIF_KEY.test(line.trim()));
 	return (end === -1 ? after : after.slice(0, end)).every((line) => line.trim() === '');
+}
+
+/** Lignes du tableau attendu d'un échiquier : retirées de l'énoncé masqué (`griser:` aussi,
+ * sauf sa forme masquée `griser: ?`) */
+const ECHIQUIER_ATTENDU =
+	/^(?:(?:lignes|colonnes|cases|autres\s+lignes|autres\s+colonnes)\s*:|griser\s*:(?!\s*\?\s*$))/i;
+
+/**
+ * Échiquier à construire : les lignes du tableau attendu retirées, les choix triés écrits à
+ * la place de la première (`choix lignes:`, `choix colonnes:`, `données:`, et `griser: ?`
+ * quand l'élève grise). Bloc illisible :
+ * laissé tel quel (le générateur le refuse).
+ */
+function maskEchiquier(block: FoundBlock): MaskLine {
+	const spec = parseEchiquierContent(block.body.join('\n')).spec;
+	if (spec === null || spec.masque) return () => null;
+	const premiere = block.body.findIndex((line) => ECHIQUIER_ATTENDU.test(line.trim()));
+	return (line, rank) => {
+		if (!ECHIQUIER_ATTENDU.test(line.trim())) return null;
+		return rank === premiere ? choixEcrits(spec) : [];
+	};
+}
+
+/** Un échiquier sans aucune ligne du tableau attendu */
+function echiquierMasked(block: FoundBlock): boolean {
+	return !block.body.some((line) => ECHIQUIER_ATTENDU.test(line.trim()));
 }
 
 /** Une grille yohaku dont toutes les cases à remplir sont `[?]` */
@@ -812,7 +854,11 @@ export function findUnmaskedAnswers(statement: string): string[] {
 			(block) =>
 				valuesOf(block.body, ['placer']).every(allMasked) &&
 				valuesOf(block.body, ['tracer']).every((v) =>
-					isVectorValue(v) ? isMaskedVectorValue(v) || isCombinationVectorValue(v) : allMasked(v)
+					isCurveTraceValue(v)
+						? true
+						: isVectorValue(v)
+							? isMaskedVectorValue(v) || isCombinationVectorValue(v)
+							: allMasked(v)
 				)
 		),
 		...leaks('trig', findTrigCirclesToPlace(statement), keyMasked(['placer'])),
@@ -830,11 +876,24 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		...leaks('trous', own(findTrousToPlace(statement)), (block) => !trousHasFilledHole(block.body)),
 		// Grille yohaku : la solution de l'auteur est la réponse, où qu'il soit
 		...leaks('yohaku', findYohakusARemplir(statement), yohakuMasked),
+		// Formule de tableur : chaque `attendu B2:` est la réponse d'une case, où qu'il soit
+		...leaks('tableur', findTableursARemplir(statement), (block) =>
+			block.body.every((line) => {
+				const m = ATTENDU_CELLULE_LINE.exec(line.trim());
+				return m === null || m[2].trim() === MASKED_VALUE;
+			})
+		),
+		// Échiquier : le tableau de l'auteur est la réponse, où qu'il soit
+		...leaks('echiquier', findEchiquiersAConstruire(statement), echiquierMasked),
 		// Motif à continuer : la dernière étape est la réponse
 		...leaks('motif', own(findMotifsAConstruire(statement)), motifMasked),
 		// Programme Python : jamais masqué, la solution de l'auteur juge dans le navigateur ; le
 		// bloc n'entre pas dans une évaluation (Q1), cette garde l'écarte s'il y arrivait
 		...leaks('python', findPythonsAEcrire(statement), () => false),
+		// Schéma à compléter : chaque nombre caché devient `??`
+		...leaks('schema-barres', findSchemasBarresACompleter(statement), (block) =>
+			block.body.every((line) => maskSchemaBarresLine(line) === null)
+		),
 		...leaks('collection', findBuildCollections(statement), keyMasked(['construire'])),
 		...leaks('monnaie', findBuildMonnaies(statement), keyMasked(['construire'])),
 		...leaks('partage', findPartagesToColorier(statement), keyMasked(['colorier'])),
@@ -892,9 +951,14 @@ export function maskGestureAnswers(statement: string): string {
 		() => (line, rank) => placer(line, rank) ?? representer(line, rank) ?? graduer(line, rank)
 	);
 	const courbePoints = keyLine(PLACER_LINE, maskCourbeTargets);
-	// Droite : l'équation entière ; vecteur : ses coordonnées seules (nom, origine gardés)
+	// Droite : l'équation entière ; vecteur : ses coordonnées seules (nom, origine gardés) ;
+	// courbe point par point : rien (l'expression est la tâche)
 	const courbeLine = keyLine(TRACER_LINE, (value) =>
-		isVectorValue(value) ? maskVectorValue(value) : MASKED_VALUE
+		isCurveTraceValue(value)
+			? value.trim()
+			: isVectorValue(value)
+				? maskVectorValue(value)
+				: MASKED_VALUE
 	);
 	maskBlocks(
 		findCourbesToPlace(statement),
@@ -908,6 +972,12 @@ export function maskGestureAnswers(statement: string): string {
 	maskBlocks(findCalculsToProgram(statement), () => keyLine(ATTENDU_LINE, () => MASKED_VALUE));
 	maskBlocks(findHorlogesToPlace(statement), () => keyLine(PLACER_LINE, maskedPlacerValue));
 	maskBlocks(findYohakusARemplir(statement), maskYohaku);
+	// Formule de tableur : `attendu B2: ?` ; la grille reste (elle ne dit pas la formule)
+	maskBlocks(findTableursARemplir(statement), () =>
+		keyLine(ATTENDU_CELLULE_LINE, () => MASKED_VALUE)
+	);
+	maskBlocks(findSchemasBarresACompleter(statement), () => (line) => maskSchemaBarresLine(line));
+	maskBlocks(findEchiquiersAConstruire(statement), maskEchiquier);
 	maskBlocks(
 		findMotifsAConstruire(statement).filter((b) => !b.nested),
 		maskMotif

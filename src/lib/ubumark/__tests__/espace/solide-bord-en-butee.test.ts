@@ -41,7 +41,10 @@ const FORMS: [SolideSpec['form'], number[]][] = [
 	['prisme-hexagone', [2, 5]],
 	['prisme-octogone-couche', [1.5, 4]],
 	['pyramide-pentagone', [3, 4]],
-	['prisme-triangle-debout', [4, 3, 5]]
+	['prisme-triangle-debout', [4, 3, 5]],
+	// Assemblages (outil n° 107) : prisme entre deux pyramides, deux troncs accolés
+	['assemblage-hexagone', [0, 2, 2, 3, 2, 2, 0]],
+	['assemblage-carre', [1, 1, 3, 1, 1]]
 ];
 
 /** Les butées : tirer jusqu'au bout vers le dessus (+) ou le dessous (−), tous les 15° de tour */
@@ -80,11 +83,11 @@ const area = (polygon: EspacePoint[]) =>
 	) / 2;
 
 describe('moteur de vue — un trait posé sur une arête a l’état de cette arête', () => {
-	it('aux butées de la vue de dessus et de dessous, sur 11 polyèdres', () => {
+	it('aux butées de la vue de dessus et de dessous, sur 13 polyèdres', () => {
 		let compared = 0;
 		for (const [form, dims] of FORMS) {
 			const vertices = polyhedronVertices(form, dims);
-			const { faces, edges } = solideTopology(form);
+			const { faces, edges } = solideTopology(form, dims);
 			for (const vue of STOPS) {
 				const view = vueProjection(vue, center3(vertices));
 				const hidden = hiddenEdges(vertices, faces, edges, view);
@@ -103,7 +106,7 @@ describe('moteur de vue — un trait posé sur une arête a l’état de cette a
 	it('sous les autres angles aussi', () => {
 		for (const [form, dims] of FORMS) {
 			const vertices = polyhedronVertices(form, dims);
-			const { faces, edges } = solideTopology(form);
+			const { faces, edges } = solideTopology(form, dims);
 			for (const vue of GRID) {
 				const view = vueProjection(vue, center3(vertices));
 				const hidden = hiddenEdges(vertices, faces, edges, view);

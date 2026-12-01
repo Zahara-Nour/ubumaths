@@ -8,6 +8,8 @@
  *   décimale : les champs `decimal` et `decimalExact` (décision A du lot 2).
  * - **Atelier** : le `latex` de la ligne affichée par `runInput` ; écriture
  *   décimale : l'autre écriture du bouton (`= 0{,}25`, `\approx 0{,}7071`).
+ *   `.limite` : l'Atelier écrit la formule (`\lim … = 2`), jugée sur son
+ *   membre de droite (Q-L1) ; « Pas de limite … » est une phrase, pas une réponse.
  */
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -27,7 +29,11 @@ export function produceRegistre(ligne: string): Produced {
 		return { kind: 'refus', message: result.error?.message ?? result.output };
 	}
 	return result.answer === undefined
-		? { kind: 'sans-reponse', detail: firstLine(result.output) }
+		? {
+				kind: 'sans-reponse',
+				detail: firstLine(result.output),
+				...(result.note !== undefined && { note: result.note })
+			}
 		: {
 				kind: 'reponse',
 				latex: result.answer,
@@ -44,14 +50,30 @@ export function produceAtelier(ligne: string): Produced {
 	if (result.kind !== 'commande' && result.kind !== 'calcul') {
 		return { kind: 'sans-reponse', detail: `ligne ${result.kind}` };
 	}
-	return result.latex === undefined
-		? { kind: 'sans-reponse', detail: firstLine(result.output) }
+	const latex = shownAnswer(result.latex);
+	return latex === undefined
+		? {
+				kind: 'sans-reponse',
+				detail: firstLine(result.output),
+				...(result.note !== undefined && { note: result.note })
+			}
 		: {
 				kind: 'reponse',
-				latex: result.latex,
+				latex,
 				decimal: decimalOf(result.alternative),
 				...(result.note !== undefined && { note: result.note })
 			};
+}
+
+/**
+ * La réponse dans le `latex` d'une ligne : lui-même, sauf pour `.limite` —
+ * le membre de droite de `\lim\limits_{x\to 1} … = 2`, et rien pour la phrase
+ * « Pas de limite … » (écrite en `\text`, elle n'est pas une réponse).
+ */
+function shownAnswer(latex: string | undefined): string | undefined {
+	if (latex === undefined || latex.startsWith('\\text{Pas de limite')) return undefined;
+	if (!latex.startsWith('\\lim\\limits_')) return latex;
+	return latex.slice(latex.indexOf(' = ') + 3);
 }
 
 /** L'autre écriture, quand c'est une écriture décimale (pas « pour x ≠ 0 ») */

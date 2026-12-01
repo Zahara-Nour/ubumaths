@@ -95,7 +95,7 @@ const textbookRefSchema = z
 	})
 	.strict();
 
-/** Add an activity to a cahier de texte entry (5 kinds). */
+/** Add an activity to a cahier de texte entry (6 kinds). */
 export const createActivitySchema = z
 	.discriminatedUnion('kind', [
 		z.object({
@@ -128,6 +128,13 @@ export const createActivitySchema = z
 			kind: z.literal('assessment'),
 			// Q29 : une activité « évaluation » pointe vers l'ÉVALUATION
 			evaluation_id: uuidSchema,
+			display_order: displayOrderSchema.optional()
+		}),
+		z.object({
+			entry_id: uuidSchema,
+			// Outil 108 : la série travaillée pendant la séance
+			kind: z.literal('series'),
+			series_id: uuidSchema,
 			display_order: displayOrderSchema.optional()
 		})
 	])

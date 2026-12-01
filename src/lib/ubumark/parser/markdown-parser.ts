@@ -139,6 +139,18 @@ import {
 	parseYohakuContent,
 	isYohakuBlockStart
 } from './yohaku-parser';
+import {
+	findTableurBlocks,
+	parseTableur,
+	parseTableurContent,
+	isTableurBlockStart
+} from './tableur-parser';
+import {
+	findEchiquierBlocks,
+	parseEchiquier,
+	parseEchiquierContent,
+	isEchiquierBlockStart
+} from './echiquier-parser';
 import { findMotifBlocks, parseMotif, parseMotifContent, isMotifBlockStart } from './motif-parser';
 import {
 	findPartageBlocks,
@@ -194,6 +206,7 @@ import {
 import {
 	findFigureBlocks,
 	isFigureBlockStart,
+	parseConstructionFigureContent,
 	parseFigure,
 	parseFigureContent
 } from './figure-parser';
@@ -569,6 +582,8 @@ function parseBlocks(
 	const robotBlocks = findRobotBlocks(lines);
 	const labyrintheBlocks = findLabyrintheBlocks(lines);
 	const yohakuBlocks = findYohakuBlocks(lines);
+	const tableurBlocks = findTableurBlocks(lines);
+	const echiquierBlocks = findEchiquierBlocks(lines);
 	const motifBlocks = findMotifBlocks(lines);
 	const pythonAEcrireBlocks = findPythonAEcrireBlocks(lines);
 	const engrenagesBlocks = findEngrenagesBlocks(lines);
@@ -608,6 +623,8 @@ function parseBlocks(
 		{ ranges: robotBlocks, parse: parseRobot, language: 'robot' },
 		{ ranges: labyrintheBlocks, parse: parseLabyrinthe, language: 'labyrinthe' },
 		{ ranges: yohakuBlocks, parse: parseYohaku, language: 'yohaku' },
+		{ ranges: tableurBlocks, parse: parseTableur, language: 'tableur' },
+		{ ranges: echiquierBlocks, parse: parseEchiquier, language: 'echiquier' },
 		{ ranges: motifBlocks, parse: parseMotif, language: 'motif' },
 		{
 			ranges: pythonAEcrireBlocks,
@@ -694,6 +711,8 @@ function parseBlocks(
 			...robotBlocks,
 			...labyrintheBlocks,
 			...yohakuBlocks,
+			...tableurBlocks,
+			...echiquierBlocks,
 			...motifBlocks,
 			...pythonAEcrireBlocks,
 			...engrenagesBlocks,
@@ -726,6 +745,8 @@ function parseBlocks(
 			...findRobotBlocks(originalLines),
 			...findLabyrintheBlocks(originalLines),
 			...findYohakuBlocks(originalLines),
+			...findTableurBlocks(originalLines),
+			...findEchiquierBlocks(originalLines),
 			...findMotifBlocks(originalLines),
 			...findPythonAEcrireBlocks(originalLines),
 			...findEngrenagesBlocks(originalLines),
@@ -1937,6 +1958,18 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'yohaku'
 	},
 	{
+		is: isTableurBlockStart,
+		find: findTableurBlocks,
+		parse: parseTableur,
+		language: 'tableur'
+	},
+	{
+		is: isEchiquierBlockStart,
+		find: findEchiquierBlocks,
+		parse: parseEchiquier,
+		language: 'echiquier'
+	},
+	{
 		is: isMotifBlockStart,
 		find: findMotifBlocks,
 		parse: parseMotif,
@@ -2244,6 +2277,14 @@ function parseContentWithCodeBlocks(
 			// Grille yohaku dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
 			blocks.push(parseYohakuContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'tableur') {
+			// Feuille de tableur dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseTableurContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'echiquier') {
+			// Échiquier dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseEchiquierContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'motif') {
 			// Motif dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans case
 			// (bloc en retrait), l'élève n'y répond pas
@@ -2283,6 +2324,15 @@ function parseContentWithCodeBlocks(
 		} else if (language === 'figure') {
 			// Figure dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseFigureContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'figure-a-completer' || language === 'figure-de-travail') {
+			// Figure à compléter ou de travail dans un item de liste (série d'automatismes, outil
+			// 112) : la figure de départ, et au corrigé (`solution: oui`) la construction attendue
+			blocks.push(
+				parseConstructionFigureContent(
+					restoreMathPlaceholders(code, placeholders),
+					language === 'figure-de-travail'
+				)
+			);
 		} else if (isStatChartKind(language)) {
 			// Diagramme statistique dans un item de liste : toujours un nœud (Q48)
 			blocks.push(parseStatChartContent(language, restoreMathPlaceholders(code, placeholders)));

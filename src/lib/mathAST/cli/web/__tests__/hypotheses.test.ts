@@ -192,9 +192,14 @@ describe('`.dériver` dit la restriction effacée, et lit avec / dans (PR H-b)',
 		const engine = new WebReplEngine();
 		engine.execute('.def f(x) = ln(x)');
 		engine.execute('.def g(x) = f(x)/f(x)');
-		expect(engine.execute('.diff f(x)').answer).toBe(`\\dfrac{1}{x}${POUR}x > 0`);
-		expect(engine.execute('.diff f(x) avec x > 0').answer).toBe('\\dfrac{1}{x}');
-		expect(engine.execute('.diff g(x)').answer).toBe(`0${POUR}x > 0\\text{ et }x \\neq 1`);
+		// Citée par son nom seul, la fonction garde son nom (David, 2026-11-30)
+		const named = (name: string) => `${name}'\\left( x \\right) = `;
+		expect(engine.execute('.diff f(x)').answer).toBe(`${named('f')}\\dfrac{1}{x}${POUR}x > 0`);
+		expect(engine.execute('.diff f(x) avec x > 0').answer).toBe(`${named('f')}\\dfrac{1}{x}`);
+		expect(engine.execute('.diff g(x)').answer).toBe(
+			`${named('g')}0${POUR}x > 0\\text{ et }x \\neq 1`
+		);
+		expect(engine.execute('.diff f(x)+0').answer).toBe(`\\dfrac{1}{x}${POUR}x > 0`);
 	});
 
 	it('les refus de lecture sont ceux de `.simplify`', () => {

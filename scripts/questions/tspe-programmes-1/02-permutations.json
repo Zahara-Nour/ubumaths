@@ -1,0 +1,48 @@
+{
+	"id": "dd401ba7-6837-4cf0-9e22-445b0f186a1a",
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > permutations",
+		"point": "TSPE-324"
+	},
+	"title": "Programmer des permutations en Python",
+	"description": "Écrire en Python le tirage au hasard d'une permutation (sans remise, par échanges) et la liste des permutations de 3 éléments",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Pour tirer au hasard une permutation des éléments d'une liste `L`, on tire un élément parmi ceux qui restent, on le place à la suite de la permutation `P` et on le retire de `reste`, jusqu'à ce qu'il n'en reste plus. `randint(0, m)` renvoie un entier au hasard entre $0$ et $m$ (compris) : `j` est la position de l'élément tiré dans `reste`.\n\nComplète la fonction `permutation_hasard(L)`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: permutation_hasard\ndepart: |\n  from random import randint\n\n  def permutation_hasard(L):\n      reste = list(L)\n      P = []\n      while len(reste) > 0:\n          j = randint(0, len(reste) - 1)\n          ...\n      return P\nsolution: |\n  from random import randint\n\n  def permutation_hasard(L):\n      reste = list(L)\n      P = []\n      while len(reste) > 0:\n          j = randint(0, len(reste) - 1)\n          P.append(reste[j])\n          del reste[j]\n      return P\nessais: permutation_hasard([1, 2, 3]) ; permutation_hasard([\"a\", \"b\", \"c\", \"d\", \"e\"]) ; permutation_hasard([10, 20, 30, 40, 50, 60, 70, 80])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'élément tiré est `reste[j]` : on l'ajoute à la permutation (`P.append(reste[j])`), puis on l'enlève de `reste` (`del reste[j]`) pour ne pas le tirer deux fois.",
+					"L'ordre compte : si on supprime d'abord, `reste[j]` désigne un autre élément."
+				]
+			},
+			"hint": "Deux gestes à chaque tour : placer l'élément tiré dans `P`, puis l'enlever de `reste`."
+		},
+		{
+			"statement": "On tire au hasard une permutation de $[1, 2, \\ldots, n]$ par échanges : pour `k` allant de $n-1$ à $1$, on tire une position `j` au hasard entre $0$ et `k` (compris), puis on échange les éléments de positions `k` et `j` de la liste.\n\nComplète la fonction `melange(n)` en écrivant l'échange. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: melange\ndepart: |\n  from random import randint\n\n  def melange(n):\n      L = list(range(1, n + 1))\n      for k in range(n - 1, 0, -1):\n          j = randint(0, k)\n          ...\n      return L\nsolution: |\n  from random import randint\n\n  def melange(n):\n      L = list(range(1, n + 1))\n      for k in range(n - 1, 0, -1):\n          j = randint(0, k)\n          L[k], L[j] = L[j], L[k]\n      return L\nessais: melange(2) ; melange(5) ; melange(9)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour échanger deux éléments, il faut garder l'un d'eux de côté : `x = L[k]`, puis `L[k] = L[j]`, puis `L[j] = x`. En Python, on peut aussi écrire `L[k], L[j] = L[j], L[k]`.",
+					"Écrire `L[k] = L[j]` puis `L[j] = L[k]` ne marche pas : l'ancienne valeur de `L[k]` est perdue dès la première ligne."
+				]
+			},
+			"hint": "Que contient `L[k]` juste après `L[k] = L[j]` ?"
+		},
+		{
+			"statement": "Une permutation d'une liste `L` de $3$ éléments s'écrit `[L[a], L[b], L[c]]`, où `a`, `b` et `c` sont les trois positions $0$, $1$, $2$ dans un certain ordre (deux à deux différentes).\n\nÉcris la fonction `permutations3(L)` qui renvoie la liste des $6$ permutations de `L`. Parcours `a`, puis `b`, puis `c` de $0$ à $2$ avec trois boucles `for` imbriquées, dans cet ordre : la première permutation est `[L[0], L[1], L[2]]`, la deuxième `[L[0], L[2], L[1]]`.\n\n```python-a-ecrire\nfonction: permutations3\ndepart: |\n  def permutations3(L):\n      P = []\n      for a in range(3):\n          for b in range(3):\n              for c in range(3):\n                  ...\n      return P\nsolution: |\n  def permutations3(L):\n      P = []\n      for a in range(3):\n          for b in range(3):\n              for c in range(3):\n                  if a != b and a != c and b != c:\n                      P.append([L[a], L[b], L[c]])\n      return P\nessais: permutations3([1, 2, 3]) ; permutations3([\"x\", \"y\", \"z\"]) ; permutations3([7, 0, 4])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les trois positions doivent être deux à deux différentes : `a != b`, `a != c` ET `b != c` (les trois conditions, avec `and`).",
+					"Sur les $3 \\times 3 \\times 3 = 27$ triplets de positions, il en reste $3! = 6$."
+				]
+			},
+			"hint": "Une permutation utilise chaque position une fois et une seule : quelles conditions sur `a`, `b` et `c` ?"
+		}
+	]
+}

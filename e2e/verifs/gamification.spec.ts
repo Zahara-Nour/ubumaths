@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { MATHOU_RACES } from '../../src/lib/components/mathoux/mathou-races';
 import { ADMIN, assertLocalServerEnv, login, PHONE, sql, TEACHER } from './helpers/carnet';
+import { decorHolds, staleDecorReason } from './helpers/decor-date';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
 
 /**
@@ -319,7 +320,7 @@ test.describe('retour après une longue absence', () => {
 		expect((await visitRow(E15.id)).last_visit_date).not.toBe(today);
 
 		// Première page vue : une page qui n'est PAS le tableau de bord
-		await goto(page, '/automaths');
+		await goto(page, '/automaths/catalogue');
 		await expect
 			.poll(async () => (await visitRow(E15.id)).last_visit_date, { timeout: 8000 })
 			.toBe(today)
@@ -355,7 +356,7 @@ test.describe('retour après une longue absence', () => {
 			 where student_id = $1`,
 			[E15.id]
 		);
-		await goto(page, '/automaths');
+		await goto(page, '/automaths/catalogue');
 		await page.waitForTimeout(3000);
 		await expectNoBubbleLike(page, PILE_RETURN_LINES);
 		await expectNoBubbleLike(page, MISSED_YOU);
@@ -460,13 +461,13 @@ test.describe('retour après une longue absence', () => {
 			)[0].n;
 		await login(page, TEACHER.email, TEACHER.password);
 		await page.waitForLoadState('networkidle');
-		await goto(page, '/automaths');
+		await goto(page, '/automaths/catalogue');
 		expect(await rowsFor(TEACHER.email)).toBe('0');
 		const adminContext = await browser.newContext();
 		const adminPage = await adminContext.newPage();
 		await login(adminPage, ADMIN.email, ADMIN.password);
 		await adminPage.waitForLoadState('networkidle');
-		await goto(adminPage, '/automaths');
+		await goto(adminPage, '/automaths/catalogue');
 		expect(await rowsFor(ADMIN.email)).toBe('0');
 		await adminContext.close();
 		// Compte en attente : le test ne le pose pas (un compte en attente ne peut pas se
@@ -675,6 +676,23 @@ test.describe('Mathoux : fin de séance', () => {
 			awake = await sql<{ notion_id: string }>(
 				`select notion_id from student_mathoux where student_id = $1 and not asleep order by notion_id`,
 				[E12.id]
+			);
+			// Un Mathou s'endort quand ses points sont à réviser : l'activité du décor vieillit.
+			// Sauté seulement si la base le prouve (eleve12 n'a rien fait depuis un remplissage
+			// vieux de plus de 3 jours) ; sinon, moins de deux Mathoux éveillés reste rouge.
+			const stale =
+				awake.length < 2 &&
+				(await decorHolds(
+					`select coalesce(max(sa.created_at), '-infinity') < now() - interval '3 days'
+					    and min(u.created_at) < now() - interval '3 days' as ok
+					   from auth.users u left join skill_attempts sa on sa.student_id = u.id
+					  where u.email = 'eleve12@local.test'`
+				));
+			test.skip(
+				stale,
+				await staleDecorReason(
+					`eleve12 n'a plus que ${awake.length} Mathou(x) éveillé(s), sans activité depuis 3 jours`
+				)
 			);
 			expect(awake.length, 'eleve12 a au moins deux Mathoux éveillés').toBeGreaterThanOrEqual(2);
 			await sql(`delete from student_mathoux where student_id = $1 and notion_id = $2`, [

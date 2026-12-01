@@ -1,0 +1,48 @@
+{
+	"id": "176ccc33-4f64-40fc-ae8c-4c41e967f2be",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > combinaisons",
+		"point": "TSPE-325"
+	},
+	"title": "Écrire les parties à 2 ou 3 éléments d'une liste en Python",
+	"description": "Écrire en Python la liste des paires, des triplets d'une liste, des paires de {1, …, n} de somme donnée",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Les éléments de la liste `L` sont deux à deux différents. Une partie à $2$ éléments de `L` s'écrit `[L[a], L[b]]` avec `a < b`.\n\nÉcris la fonction `paires(L)` qui renvoie la liste de toutes les parties à $2$ éléments de `L`, chacune une seule fois, avec deux boucles `for` : `a` de $0$ à `len(L) - 1`, puis `b` de `a + 1` à `len(L) - 1`. Par exemple, `paires([1, 2, 3])` renvoie `[[1, 2], [1, 3], [2, 3]]`.\n\n```python-a-ecrire\nfonction: paires\ndepart: |\n  def paires(L):\n      P = []\n      for a in range(len(L)):\n          for b in range(...):\n              ...\n      return P\nsolution: |\n  def paires(L):\n      P = []\n      for a in range(len(L)):\n          for b in range(a + 1, len(L)):\n              P.append([L[a], L[b]])\n      return P\nessais: paires([1, 2]) ; paires([1, 2, 3]) ; paires([\"a\", \"b\", \"c\", \"d\"]) ; paires([5, 8, 13, 21, 34])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour ne prendre chaque partie qu'une fois, la deuxième position `b` commence juste après la première : `range(a + 1, len(L))`.",
+					"Avec $n$ éléments, on obtient $\\dbinom{n}{2} = \\dfrac{n(n-1)}{2}$ parties."
+				]
+			},
+			"hint": "`[1, 2]` et `[2, 1]` sont la même partie : comment éviter de la prendre deux fois ?"
+		},
+		{
+			"statement": "Les éléments de la liste `L` sont deux à deux différents. Une partie à $3$ éléments de `L` s'écrit `[L[a], L[b], L[c]]` avec `a < b < c`.\n\nÉcris la fonction `triplets(L)` qui renvoie la liste de toutes les parties à $3$ éléments de `L`, chacune une seule fois, avec trois boucles `for` imbriquées sur `a`, `b`, `c`. Par exemple, `triplets([1, 2, 3, 4])` renvoie `[[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]`.\n\n```python-a-ecrire\nfonction: triplets\ndepart: |\n  def triplets(L):\n      T = []\n      n = len(L)\n      for a in range(n):\n          ...\n      return T\nsolution: |\n  def triplets(L):\n      T = []\n      n = len(L)\n      for a in range(n):\n          for b in range(a + 1, n):\n              for c in range(b + 1, n):\n                  T.append([L[a], L[b], L[c]])\n      return T\nessais: triplets([1, 2, 3]) ; triplets([1, 2, 3, 4]) ; triplets([\"a\", \"b\", \"c\", \"d\", \"e\"]) ; triplets([2, 3, 5, 7, 11, 13])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour avoir `a < b < c`, `b` commence juste après `a` et `c` juste après `b` : `range(a + 1, n)` puis `range(b + 1, n)`.",
+					"Avec $n$ éléments, on obtient $\\dbinom{n}{3}$ parties."
+				]
+			},
+			"hint": "Même idée que pour les paires, avec une boucle de plus : chaque position commence juste après la précédente."
+		},
+		{
+			"statement": "Une partie à $2$ éléments de $\\{1, 2, \\ldots, n\\}$ s'écrit `[a, b]` avec $a < b$.\n\nÉcris la fonction `paires_somme(n, s)` qui renvoie la liste des parties à $2$ éléments de $\\{1, 2, \\ldots, n\\}$ dont la somme des deux éléments vaut `s`, rangées par `a` croissant. Par exemple, `paires_somme(5, 6)` renvoie `[[1, 5], [2, 4]]`. Utilise deux boucles `for`.\n\n```python-a-ecrire\nfonction: paires_somme\ndepart: |\n  def paires_somme(n, s):\n      P = []\n      for a in range(...):\n          ...\n      return P\nsolution: |\n  def paires_somme(n, s):\n      P = []\n      for a in range(1, n + 1):\n          for b in range(a + 1, n + 1):\n              if a + b == s:\n                  P.append([a, b])\n      return P\nessais: paires_somme(5, 6) ; paires_somme(4, 10) ; paires_somme(10, 11) ; paires_somme(8, 9)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On parcourt les parties à $2$ éléments : `a` de $1$ à $n$ (`range(1, n + 1)`), puis `b` de `a + 1` à $n$, et on garde celles où `a + b == s`.",
+					"Attention aux bornes : `range(1, n + 1)` va jusqu'à $n$ compris."
+				]
+			},
+			"hint": "Fais comme pour lister toutes les paires `[a, b]` avec $a < b$, et garde seulement les bonnes."
+		}
+	]
+}

@@ -16,6 +16,8 @@ import { getTeacherTestMode } from '#lib/server/test-mode.ts';
 import type { DurationSignalsResponse } from '#lib/types/duration-signals.ts';
 import { TEMPLATE_COLUMNS } from '#lib/server/question-template-columns.ts';
 import { mapDbTemplateToForm, type CatalogueTemplate } from '#lib/questions/types.ts';
+import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
+import type { TreeNode } from '#lib/questions/classification-tree.ts';
 
 const logger = createServerLogger('series/edit');
 
@@ -26,13 +28,15 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	try {
 		const series = await getSeries(locals.supabase, id);
 		if (!series) throw error(404, 'Série introuvable');
-		const [templates, durationSignals] = await Promise.all([
+		const [templates, durationSignals, nodes] = await Promise.all([
 			loadPublishedTemplates(locals.supabase, series.items),
-			loadDurationSignals(locals.supabase, user.id, series.items)
+			loadDurationSignals(locals.supabase, user.id, series.items),
+			loadNodesOrEmpty(locals.supabase)
 		]);
 		return {
 			series,
 			templates,
+			nodes,
 			durationSignals: durationSignals?.signals ?? null,
 			observedDurations: durationSignals?.observed ?? null
 		};
@@ -86,6 +90,25 @@ async function loadDurationSignals(
 	return result.status === 'ok' ? { signals: result.signals, observed: result.observed } : null;
 }
 
+/**
+ * Arbre des notions, pour ranger la série (chantier `bilan-chapitre`) ; illisible,
+ * la page s'ouvre sans les deux choix plutôt que d'échouer.
+ */
+async function loadNodesOrEmpty(supabase: App.Locals['supabase']): Promise<TreeNode[]> {
+	try {
+		return await loadActiveNodes(supabase);
+	} catch (e) {
+		logger.error('[series/edit] Arbre des notions illisible :', e);
+		return [];
+	}
+}
+
+/** Champ facultatif d'un formulaire : vide → `null` (effacé), absent → `undefined` (inchangé) */
+function optionalField(value: FormDataEntryValue | null): string | null | undefined {
+	if (value === null) return undefined;
+	return typeof value === 'string' && value !== '' ? value : null;
+}
+
 /** Lignes sérialisées par la page */
 function parseJsonField(value: FormDataEntryValue | null): unknown {
 	if (typeof value !== 'string' || value.length > 100_000) return undefined;
@@ -106,7 +129,9 @@ export const actions: Actions = {
 			title: formData.get('title'),
 			grade: formData.get('grade'),
 			description: formData.get('description') ?? null,
-			items: parseJsonField(formData.get('items'))
+			items: parseJsonField(formData.get('items')),
+			notion_node_id: optionalField(formData.get('notion_node_id')),
+			series_type: optionalField(formData.get('series_type'))
 		});
 		if (!validation.success) {
 			return fail(400, { message: validation.error.issues[0].message });

@@ -31,6 +31,7 @@
 	import {
 		appendChoiceCase,
 		statementCaseKinds,
+		typedTextCases,
 		type ChoiceCaseDraft,
 		withBlockCases
 	} from '#lib/questions/choice-case-editor.ts';
@@ -73,6 +74,8 @@
 
 	// Genre de chaque case de l'énoncé (ordre du générateur) : une case choix a sa carte
 	let caseKinds = $derived(statement === undefined ? [] : statementCaseKinds(statement));
+	// Cases texte tapées (`[_]` hors formule, hors bloc) : seules à avoir d'autres réponses justes
+	let typedText = $derived(statement === undefined ? new Set<number>() : typedTextCases(statement));
 	// Cases des blocs omises de `blanks[]` (permis au générateur, et cas d'un énoncé
 	// collé dans un formulaire parti d'une entrée) : remises à leur rang, réponse vide,
 	// pour que chaque carte soit celle de sa case — sinon la carte de la figure prend
@@ -110,6 +113,15 @@
 		blanks = blanks.filter((_, i) => i !== index);
 	}
 
+	// Case texte : « pavé ; pavé droit » → ['pavé', 'pavé droit'] ; rien d'écrit → champ retiré
+	function parseAlsoAccepted(text: string): string[] | undefined {
+		const entries = text
+			.split(';')
+			.map((entry) => entry.trim())
+			.filter((entry) => entry !== '');
+		return entries.length > 0 ? entries : undefined;
+	}
+
 	// Rang d'une case choix parmi les blocs choix de l'énoncé
 	function choiceOrdinal(caseIndex: number): number {
 		return caseKinds.slice(0, caseIndex).filter((kind) => kind === 'choice').length;
@@ -139,7 +151,7 @@
 		>
 			<p>
 				Cette case garde {blank.expectedErrors?.length} erreur(s) prévue(s), qui ne vont que sur une case
-				à écriture mathématique : le modèle ne se générera pas.
+				à écriture mathématique ou une case texte : le modèle ne se générera pas.
 			</p>
 			<Button
 				variant="outline"
@@ -148,6 +160,32 @@
 				onclick={() => {
 					blank.expectedErrors = undefined;
 					blank.neverChoice = undefined;
+				}}
+			>
+				Retirer
+			</Button>
+		</div>
+	{/if}
+{/snippet}
+
+<!-- Autres réponses justes restées sur une case qui n'est plus une case texte tapée
+	(énoncé récrit) : la génération les refuse, le prof doit pouvoir les retirer -->
+{#snippet strayAlsoAccepted(blank: TemplateBlank, index: number)}
+	{#if (blank.alsoAccepted?.length ?? 0) > 0 && !typedText.has(index)}
+		<div
+			class="flex items-center justify-between gap-2 rounded-md border border-destructive/40 p-2 text-xs text-destructive"
+			data-testid="autres-reponses-orphelines"
+		>
+			<p>
+				Cette case garde d'autres réponses justes ({blank.alsoAccepted?.join(' ; ')}), qui ne vont
+				que sur une case texte : le modèle ne se générera pas.
+			</p>
+			<Button
+				variant="outline"
+				size="sm"
+				type="button"
+				onclick={() => {
+					blank.alsoAccepted = undefined;
 				}}
 			>
 				Retirer
@@ -185,6 +223,7 @@
 								{/each}
 							</div>
 							{@render strayErrors(blank)}
+							{@render strayAlsoAccepted(blank, index)}
 						{:else if statement !== undefined && caseKinds[index] === 'choice'}
 							<ChoiceCaseEditor
 								bind:statement
@@ -194,6 +233,7 @@
 								editable={!statementShared}
 							/>
 							{@render strayErrors(blank)}
+							{@render strayAlsoAccepted(blank, index)}
 						{:else}
 							<div class="flex gap-3">
 								<div class="flex-1 space-y-2">
@@ -205,11 +245,26 @@
 										bind:value={blank.expectedAnswer}
 										class="font-mono"
 									/>
+									{#if typedText.has(index)}
+										<Label for="blank-also-{index}" class="text-xs text-muted-foreground">
+											Autres réponses justes, séparées par « ; » (ex. : pavé ; parallélépipède)
+										</Label>
+										<Input
+											id="blank-also-{index}"
+											data-testid="autres-reponses-justes"
+											value={(blank.alsoAccepted ?? []).join(' ; ')}
+											onchange={(event) =>
+												(blank.alsoAccepted = parseAlsoAccepted(event.currentTarget.value))}
+											class="font-mono"
+										/>
+									{/if}
 									<ExpectedErrorsEditor
 										bind:errors={blank.expectedErrors}
 										bind:neverChoice={blank.neverChoice}
 										caseNumber={index + 1}
+										textCase={typedText.has(index)}
 									/>
+									{@render strayAlsoAccepted(blank, index)}
 								</div>
 								<Button
 									variant="destructive"

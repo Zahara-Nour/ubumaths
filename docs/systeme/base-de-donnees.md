@@ -275,7 +275,13 @@ points d'un niveau), `src/lib/server/curriculum-coverage.ts`,
   lecture comme en écriture (`is_admin()`), anon refusé (42501) ; auteur et date posés par un trigger
   (sauf en service_role, pour la reprise des verdicts des artefacts) ; CASCADE avec le modèle.
 - `series` : composition de questions (catégories, nombre, durée), verrouillée dès qu'un élève a
-  commencé.
+  commencé ; `notion_node_id` et `series_type` facultatifs (bloc « Je vérifie que j'ai compris »
+  d'un chapitre, `20261201090117`), hors du verrou : [evaluations.md](evaluations.md).
+  ⚠️ Le verrou (`series_lock_guard`) compare une **liste** de colonnes (`title`, `description`,
+  `grade`, `items`, `created_by`) : une future colonne de contenu ajoutée à `series` restera
+  modifiable sur une série verrouillée tant qu'on ne l'y ajoute pas.
+  `chapter_series.form` : `flash`, `interactive` ou `typing` (Saisie, même migration).
+  _Vérifié le 2026-12-01._
 - `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).
@@ -354,9 +360,12 @@ Code : `src/lib/questions/`, `src/lib/exercises/`, `src/lib/server/` (`exercises
   Une section de chapitre se masque (`chapter_sections.hidden`, chapitre seulement) :
   `section_masquee_propage` masque et dépublie son contenu, ou le réaffiche non publié ; un lien
   qui naît dans une section masquée naît masqué (migration `20261016103600`).
-- `class_journal_entries` → `journal_entry_activities` (exercice, question, évaluation, cours,
-  manuel), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
-  `journal_entry_homework`, `class_journal_share_tokens`.
+- `class_journal_entries` → `journal_entry_activities` (exercice, série, évaluation, cours,
+  manuel ; question pour les séances d'avant l'outil 108), `journal_entry_points` (couverture du programme : `source` `manual` ou `auto`),
+  `journal_entry_homework`, `class_journal_share_tokens`. Un élève lit `journal_entry_homework` et
+  `journal_entry_points` des séances **publiées et passées** de ses classes **actives**, comme la
+  séance elle-même ; `journal_entry_points` sert au « Vu en classe » du travail libre (migration
+  `20261130202122`).
 
 **Publier au fur et à mesure** ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)) :
 chaque contenu de chapitre a sa colonne `published_at`. Les policies élève testent

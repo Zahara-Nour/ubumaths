@@ -96,6 +96,9 @@ export const oppositeAnglesFeedback = (a: string, b: string) =>
 	`Tes deux angles sont tracés de part et d’autre de [${a}${b}] : trace-les du même côté.`;
 export const wrongScaleAngleFeedback = (name: string, measured: number, expected: number) =>
 	`Ton angle ${name} mesure ${degrees(measured)} au lieu de ${degrees(expected)} : tu as lu la mauvaise graduation du rapporteur.`;
+/** Outil n° 1, § 1c : l'angle en C (donné) posé au sommet de l'angle à calculer */
+export const thirdAngleFeedback = (measure: number, third: string, vertex: string) =>
+	`${measure}°, c’est l’angle en ${third} : calcule d’abord l’angle en ${vertex}.`;
 export const wrongAngleTriangleFeedback = (name: string, measured: number, expected: number) =>
 	`Ton angle ${name} mesure ${degrees(measured)} au lieu de ${degrees(expected)}.`;
 export const sideEyeballedFeedback = (p: string, c: string) =>
@@ -113,6 +116,12 @@ export const wrongRuledLengthFeedback = (
 	expected: { length: number; unit: LengthUnit }
 ) =>
 	`Ton côté [${p}${c}] mesure ${formatLength(measured, expected.unit)} au lieu de ${formatLength(expected.length, expected.unit)}.`;
+/**
+ * Hypoténuse donnée (outil n° 96, décision de David du 2026-11-29) : le compas (ou
+ * le Report) piqué au sommet de l'angle droit, l'élève confond [VC] et [WC]
+ */
+export const compassAtRightVertexFeedback = (v: string, w: string, c: string, given: string) =>
+	`Ton compas est piqué en ${v} : c’est [${w}${c}] qui mesure ${given}, pique-le en ${w}.`;
 export const severalTrianglesFeedback = (a: string, b: string, c: string) =>
 	`Trace un seul triangle ${a}${b}${c}.`;
 const squaresText = (n: number) => `${n} carreau${n > 1 ? 'x' : ''}`;
@@ -188,10 +197,12 @@ function labelOf(check: TriangleCheck): string {
 				? formatLength(l.length, l.unit)
 				: l.source.join('');
 	const side = (l: TriangleLength) => `${l.side.join('')} = ${valueOf(l)}`;
-	const data = [
-		...check.lengths.map(side),
-		...check.angles.map((g) => `${angleName(check, g)} = ${g.measure}`)
-	];
+	// Outil n° 1, § 1c : l'angle calculé se redit comme l'auteur l'a écrit (l'angle en C)
+	const angleText = (g: TriangleAngle) =>
+		g.thirdAngle === undefined
+			? `${angleName(check, g)} = ${g.measure}`
+			: `${a}${c}${b} = ${g.thirdAngle}`;
+	const data = [...check.lengths.map(side), ...check.angles.map(angleText)];
 	return `verifier: triangle ${a}${b}${c} : ${data.join(' ; ')}`;
 }
 
@@ -825,10 +836,29 @@ function judgeHypotenuse(
 		const trait = traitOf(o);
 		return trait && distanceToTrait(v, trait) <= tolerance(v, w) ? [trait] : [];
 	});
-	const reports = constructedCircles(objects, construction).filter(
+	const circlesBuilt = constructedCircles(objects, construction);
+	const reports = circlesBuilt.filter(
 		(t) => t.kind === 'circle' && near(t.center, w, tolerance(w))
 	);
+	const reportsAtV = circlesBuilt.filter(
+		(t) => t.kind === 'circle' && near(t.center, v, tolerance(v))
+	);
 	const vertexName = hypotenuse.side[0];
+	const given =
+		'source' in hypotenuse
+			? hypotenuse.source.join('')
+			: isSquaresLength(hypotenuse)
+				? squaresText(hypotenuse.squares)
+				: formatLength(hypotenuse.length, hypotenuse.unit);
+	const atRightVertex = compassAtRightVertexFeedback(right.vertex, vertexName, nameC, given);
+	/** Un compas piqué en `center` dont le cercle passe par C */
+	const throughFrom = (o: DrawnObject, center: Position, c: Position): o is DrawnCircle => {
+		if (o.kind !== 'cercle') return false;
+		const at = { x: o.cx, y: o.cy };
+		const radius = distance(at, { x: o.x, y: o.y });
+		const close = tolerance(at, c, { x: o.x, y: o.y });
+		return near(at, center, tolerance(center)) && Math.abs(distance(center, c) - radius) <= close;
+	};
 	const verdictOf = (c: Position): { rank: number; feedback: string | null } => {
 		const eps = tolerance(v, w, c);
 		const carriers = lines.filter((t) => distanceToTrait(c, t) <= eps);
@@ -841,15 +871,12 @@ function judgeHypotenuse(
 		if (ruled) {
 			// Les compas piqués en W qui passent par C, et leurs ouvertures sur une règle
 			// posée en W avant eux (revue de #2494)
-			const circles = objects.flatMap((o, i) => {
-				if (o.kind !== 'cercle') return [];
-				const center = { x: o.cx, y: o.cy };
-				const radius = distance(center, { x: o.x, y: o.y });
-				const close = tolerance(center, c, { x: o.x, y: o.y });
-				const through = near(center, w, tolerance(w)) && Math.abs(distance(w, c) - radius) <= close;
-				return through ? [{ i, circle: o }] : [];
-			});
-			if (circles.length === 0) return { rank: 2, feedback: vertexEyeballedFeedback(nameC) };
+			const circles = objects.flatMap((o, i) => (throughFrom(o, w, c) ? [{ i, circle: o }] : []));
+			if (circles.length === 0) {
+				// Un compas piqué en V qui passe par C : l'élève a confondu [VC] et [WC]
+				const atV = objects.some((o) => throughFrom(o, v, c));
+				return { rank: 2, feedback: atV ? atRightVertex : vertexEyeballedFeedback(nameC) };
+			}
 			const mms = circles.flatMap(({ i, circle }) => {
 				const rulers = objects.slice(0, i).filter((o): o is DrawnRegle => o.kind === 'regle');
 				const mm = compassGraduationOf(circle, rulers, rulerLength);
@@ -870,7 +897,13 @@ function judgeHypotenuse(
 		const crossed = carriers.some((t) =>
 			reports.some((k) => intersectTraits(t, k).some((q) => near(q, c, tolerance(q, c))))
 		);
-		if (!crossed) return { rank: 2, feedback: vertexEyeballedFeedback(nameC) };
+		if (!crossed) {
+			// Un Report centré en V qui croise la perpendiculaire en C : [VC] et [WC] confondus
+			const atV = carriers.some((t) =>
+				reportsAtV.some((k) => intersectTraits(t, k).some((q) => near(q, c, tolerance(q, c))))
+			);
+			return { rank: 2, feedback: atV ? atRightVertex : vertexEyeballedFeedback(nameC) };
+		}
 		if (Math.abs(distance(w, c) - expected) > eps) {
 			return { rank: 3, feedback: wrongLengthFeedback(vertexName, nameC) };
 		}
@@ -968,6 +1001,9 @@ function angleFeedbackOf(
 		const measured = angleBetween(v, at(g.base), c);
 		if (Math.abs(measured - g.measure) <= ANGLE_EPSILON) return [];
 		const name = angleName(check, g);
+		if (g.thirdAngle !== undefined && Math.abs(measured - g.thirdAngle) <= ANGLE_EPSILON) {
+			return [thirdAngleFeedback(g.thirdAngle, check.points[2], g.vertex)];
+		}
 		const sameSide = markSide(v) === sideOf(a, b, c);
 		if (sameSide && Math.abs(measured - (180 - g.measure)) <= ANGLE_EPSILON) {
 			return [wrongScaleAngleFeedback(name, measured, g.measure)];
@@ -1295,6 +1331,22 @@ export function triangleSolution(
 		{ kind: 'segment', x1: a.x, y1: a.y, x2: c.x, y2: c.y },
 		{ kind: 'segment', x1: b.x, y1: b.y, x2: c.x, y2: c.y }
 	];
+}
+
+/**
+ * Outil n° 98 (figure composée) : les C que l'élève peut construire, dans la fenêtre et du
+ * côté où le rapporteur tient ; les étapes d'après se vérifient pour chacun. Rien pour
+ * l'angle droit seul (C n'est pas fixé, refusé par le parseur).
+ */
+export function triangleVertices(
+	check: TriangleCheck,
+	points: ReadonlyMap<string, Position>,
+	shapes: FigureShapes | undefined
+): Position[] {
+	const window = shapes?.window;
+	return settingOf(check, points, shapes)
+		.vertices.filter((v) => v.fits && (!window || isInFrame(v.at, window)))
+		.map((v) => v.at);
 }
 
 /**

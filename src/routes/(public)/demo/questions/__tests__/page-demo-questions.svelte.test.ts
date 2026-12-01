@@ -52,7 +52,7 @@ describe('/demo/questions', () => {
 		).toEqual(TABS);
 		await expect
 			.element(page.getByRole('link', { name: /Composer sa propre série/ }))
-			.toHaveAttribute('href', '/automaths');
+			.toHaveAttribute('href', '/automaths/catalogue');
 		await expect.element(page.getByText(/Rien n'est enregistré/)).toBeInTheDocument();
 	});
 

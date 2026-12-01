@@ -32,7 +32,7 @@ couvre:
 > Nettoyage HTML partagé : [editeur-riche.md](editeur-riche.md). Caches du tableau de bord
 > (avertissements compris) : [coquille-et-caches.md](coquille-et-caches.md). Vocabulaire :
 > [CONTEXT.md](../../CONTEXT.md).
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`) ; notifications de signalement de fiche le 2026-10-14.
+> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 

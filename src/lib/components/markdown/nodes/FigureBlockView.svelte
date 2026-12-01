@@ -17,21 +17,45 @@
 	  `role="group"` quand la couche porte des boutons (`interactive`).
 	- Repère (`axes:`, `grille:`) : grille puis axes SOUS les objets, marge pour
 	  les flèches et graduations ; les objets restent découpés à la fenêtre.
+	- Noms et textes à taille constante à l'écran (outil n° 37) : la figure réduite
+	  (téléphone) les agrandit d'autant (`figureLabelScale`, `--figure-zoom`) ;
+	  la couche `overlay` hérite de `--figure-zoom`. Les graduations aussi, avec
+	  leurs écarts à l'axe et la marge des axes ; le repère est recalculé
+	  (`withScreenScale`) pour espacer les nombres qui se toucheraient.
 	- `overlay` : couche dessinée PAR-DESSUS les objets, dans la fenêtre (tracé
 	  de l'élève d'un bloc ```figure-a-completer, `FigureACompleterView`).
+	- Pièce déplacée (`deplacer(…)`, outil n° 70) : la pièce part de sa place
+	  de départ, glisse puis tourne jusqu'à l'arrivée, une fois, quand la figure
+	  entre à l'écran ; puis un bouton « Rejouer ». « Réduire les animations »
+	  de l'appareil : l'image finale directement, sans bouton.
 
 	@module components/markdown/nodes/FigureBlockView
 -->
 <script lang="ts">
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
-	import { buildFigureScene, withLabelPositions } from '#lib/ubumark/utils/figure-scene.ts';
-	import { accentTspans, figureToSvg, type FigureShape } from '#lib/ubumark/utils/figure-svg.ts';
+	import {
+		buildFigureScene,
+		withLabelPositions,
+		withScreenScale
+	} from '#lib/ubumark/utils/figure-scene.ts';
+	import {
+		accentTspans,
+		figureLabelScale,
+		figureToSvg,
+		GRID_DOT_RADIUS_PX,
+		type FigureShape
+	} from '#lib/ubumark/utils/figure-svg.ts';
+	import { FIGURE_AXES_MARGIN_PX, FIGURE_PIXEL_WIDTH } from '#lib/ubumark/types/figure.ts';
 	import { isPointElement, type LabelPosition } from '#lib/geometry-core/types/elements.ts';
 	import FigureErrors from './FigureErrors.svelte';
 	import { OVER_BUDGET_MESSAGE, readRenderBudget, withinBudget } from '../render-budget';
 	import { readContentLocale } from '../content-locale';
 	import type { FigureScene } from '#lib/ubumark/utils/figure-scene.ts';
 	import type { Snippet } from 'svelte';
+	import { moveTransform, type FigureMoveSvg } from '#lib/ubumark/utils/figure-moves.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { RotateCcw } from '@lucide/svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
 
 	interface Props {
 		node: FigureNode;
@@ -63,6 +87,9 @@
 		labelPositions
 	}: Props = $props();
 
+	/** Durée du déplacement d'une pièce (glissement puis rotation), en ms */
+	const MOVE_DURATION_MS = 2400;
+
 	const budget = readRenderBudget();
 	/** Séparateur décimal des graduations */
 	const locale = readContentLocale();
@@ -80,16 +107,87 @@
 			warnings: []
 		}
 	);
-	let svgDrawing = $derived(result.scene ? figureToSvg(result.scene, node.header.size) : null);
+	/** Largeur affichée de la figure, en px (0 avant le montage, et au rendu serveur) */
+	let renderedWidth = $state(0);
+	/** Outil n° 37 : agrandissement des noms et graduations, la figure étant réduite à `renderedWidth` */
+	let labelScale = $derived(
+		figureLabelScale(
+			FIGURE_PIXEL_WIDTH[node.header.size],
+			renderedWidth,
+			node.header.axes ? FIGURE_AXES_MARGIN_PX : 0
+		)
+	);
+	/** Repère refait à cet agrandissement (nombres espacés), sans réinterpréter la figure */
+	let scene = $derived(
+		result.scene ? withScreenScale(result.scene, node.header, labelScale) : null
+	);
+	let svgDrawing = $derived(scene ? figureToSvg(scene, node.header.size, labelScale) : null);
 	/** Outil n° 86 : sans les noms des points (les textes et les mesures restent) */
 	let drawing = $derived.by(() => {
-		if (!svgDrawing || !hidePointLabels || !result.scene) return svgDrawing;
-		const pointIds = new Set(result.scene.elements.filter(isPointElement).map((e) => e.id));
+		if (!svgDrawing || !hidePointLabels || !scene) return svgDrawing;
+		const pointIds = new Set(scene.elements.filter(isPointElement).map((e) => e.id));
 		return {
 			...svgDrawing,
 			shapes: svgDrawing.shapes.filter((s) => !(s.kind === 'label' && pointIds.has(s.elementId)))
 		};
 	});
+
+	/** Pièces déplacées, par id de polygone */
+	let moves = $derived(
+		new Map<string, FigureMoveSvg>((drawing?.moves ?? []).map((m) => [m.elementId, m]))
+	);
+	/**
+	 * Un booléen, pas la `Map` : `drawing` se recalcule à chaque largeur (noms à taille constante),
+	 * et l'attachment ne doit pas se relancer — ni rejouer — pour autant
+	 */
+	let hasMoves = $derived(moves.size > 0);
+	/** « Réduire les animations » (suivi en direct) : l'image finale, sans lecture ni bouton */
+	let reduceMotion = $derived(prefersReducedMotion.current);
+	/** Avancement du déplacement, de 0 (place de départ) à 1 (arrivée) */
+	let progress = $state(0);
+	let shownProgress = $derived(reduceMotion ? 1 : progress);
+	let playing = $state(false);
+	let frameRequest = 0;
+
+	function play() {
+		cancelAnimationFrame(frameRequest);
+		playing = true;
+		progress = 0;
+		const start = performance.now();
+		const tick = (now: number) => {
+			progress = Math.min(1, (now - start) / MOVE_DURATION_MS);
+			if (progress < 1) frameRequest = requestAnimationFrame(tick);
+			else playing = false;
+		};
+		frameRequest = requestAnimationFrame(tick);
+	}
+
+	/** Première lecture quand la figure entre à l'écran (corrigé qu'on fait défiler) */
+	function playWhenVisible(element: HTMLElement) {
+		if (!hasMoves || reduceMotion) return;
+		const observer =
+			typeof IntersectionObserver === 'undefined'
+				? null
+				: new IntersectionObserver(
+						(entries) => {
+							if (!entries.some((e) => e.isIntersecting)) return;
+							observer?.disconnect();
+							play();
+						},
+						{ threshold: 0.6 }
+					);
+		if (observer) observer.observe(element);
+		else frameRequest = requestAnimationFrame(play);
+		return () => {
+			observer?.disconnect();
+			cancelAnimationFrame(frameRequest);
+			// Lecture interrompue (figure réécrite) : la pièce à l'arrivée, jamais figée en plein vol
+			if (playing) {
+				playing = false;
+				progress = 1;
+			}
+		};
+	}
 </script>
 
 {#snippet shapesList(shapes: FigureShape[])}
@@ -127,9 +225,11 @@
 				style:fill={s.fill ?? 'none'}
 			/>
 		{:else if s.kind === 'polygon'}
+			{@const move = moves.get(s.elementId)}
 			<polygon
 				data-element={s.elementId}
 				points={s.points}
+				transform={move ? moveTransform(move, shownProgress) : undefined}
 				style:stroke={s.color}
 				stroke-width={s.width}
 				stroke-dasharray={s.dash || undefined}
@@ -183,7 +283,7 @@
 				style:fill={s.color}
 				text-anchor={s.anchor}
 				dominant-baseline={s.baseline === 'middle' ? 'middle' : undefined}
-				>{#if s.runs}{#each accentTspans(s.runs) as t, j (j)}<tspan
+				>{#if s.runs}{#each accentTspans(s.runs, labelScale) as t, j (j)}<tspan
 							class={t.className}
 							dx={t.dx}
 							dy={t.dy}>{t.text}</tspan
@@ -193,22 +293,36 @@
 	{/each}
 {/snippet}
 
-{#if result.scene && drawing}
-	<figure class="figure-bloc {className}">
+{#if scene && drawing}
+	<figure
+		class="figure-bloc {className}"
+		bind:clientWidth={renderedWidth}
+		{@attach playWhenVisible}
+	>
 		{#if drawing.frame}
 			{@const m = drawing.margin ?? 0}
 			{@const frame = drawing.frame}
 			<!-- Repère : grille, puis axes et graduations, SOUS les objets ; marge pour les flèches -->
 			<svg
 				role={interactive ? 'group' : 'img'}
-				aria-label={result.scene.ariaLabel}
+				aria-label={scene.ariaLabel}
 				viewBox="0 0 {drawing.width + 2 * m} {drawing.height + 2 * m}"
-				style:max-width="{drawing.width + 2 * m}px"
+				style:max-width="{drawing.width + 2 * FIGURE_AXES_MARGIN_PX}px"
+				style:--figure-zoom={labelScale}
 				class="figure-svg"
 			>
 				<g class="figure-repere" aria-hidden="true" transform="translate({m}, {m})">
 					{#each frame.gridLines as l, i (i)}
 						<line class="figure-grille" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+					{/each}
+					{#each frame.gridDots as d, i (i)}
+						<!-- Rayon × agrandissement : le point garde sa taille sur téléphone (outil 37) -->
+						<circle
+							class="figure-grille-point"
+							cx={d.cx}
+							cy={d.cy}
+							r={GRID_DOT_RADIUS_PX * labelScale}
+						/>
 					{/each}
 					{#each frame.axisLines as l, i (i)}
 						<line class="figure-axe" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
@@ -236,7 +350,7 @@
 				>
 					{@render shapesList(drawing.shapes)}
 					{@render overlay?.({
-						scene: result.scene,
+						scene,
 						width: drawing.width,
 						height: drawing.height
 					})}
@@ -245,14 +359,26 @@
 		{:else}
 			<svg
 				role={interactive ? 'group' : 'img'}
-				aria-label={result.scene.ariaLabel}
+				aria-label={scene.ariaLabel}
 				viewBox="0 0 {drawing.width} {drawing.height}"
 				style:max-width="{drawing.width}px"
+				style:--figure-zoom={labelScale}
 				class="figure-svg"
 			>
 				{@render shapesList(drawing.shapes)}
-				{@render overlay?.({ scene: result.scene, width: drawing.width, height: drawing.height })}
+				{@render overlay?.({ scene, width: drawing.width, height: drawing.height })}
 			</svg>
+		{/if}
+
+		<!-- « Jouer » tant que la lecture n'a pas eu lieu : une figure trop haute pour être vue
+		     aux trois cinquièmes ne se lance pas seule -->
+		{#if hasMoves && !reduceMotion && !playing}
+			<div class="mt-1 flex justify-center">
+				<Button variant="outline" size="sm" onclick={play}>
+					<RotateCcw class="size-4" aria-hidden="true" />
+					{progress === 1 ? 'Rejouer' : 'Jouer'}
+				</Button>
+			</div>
 		{/if}
 
 		{#if errorsVisible && result.warnings.length > 0}
@@ -282,6 +408,10 @@
 	}
 
 	/* Repère : mêmes traits que ```courbe (Courbe.svelte) */
+	.figure-grille-point {
+		fill: var(--color-muted-foreground);
+	}
+
 	.figure-grille {
 		stroke: var(--color-border);
 		stroke-width: 0.75;
@@ -301,9 +431,10 @@
 		stroke-width: 1;
 	}
 
+	/* 10px × zoom : `screenMetrics` (figure-scene.ts) espace les nombres à cette taille */
 	.figure-graduation-texte {
 		fill: var(--color-foreground);
-		font-size: 10px;
+		font-size: calc(10px * var(--figure-zoom, 1));
 	}
 
 	/* Croix et cercle vide : trait de 1,5 comme au PDF (1,5 pt) */
@@ -312,11 +443,11 @@
 		fill: none;
 	}
 
-	/* 13px = FIGURE_LABEL_FONT_PX (figure-svg.ts) : le placement des noms en dépend */
+	/* 13px × zoom = `labelFontPx` (figure-svg.ts) : le placement des noms en dépend */
 	.figure-etiquette {
-		font-size: 13px;
+		font-size: calc(13px * var(--figure-zoom, 1));
 		stroke: var(--color-background);
-		stroke-width: 3px;
+		stroke-width: calc(3px * var(--figure-zoom, 1));
 		paint-order: stroke;
 	}
 
@@ -330,6 +461,6 @@
 	}
 
 	.figure-accent {
-		font-size: 10px;
+		font-size: calc(10px * var(--figure-zoom, 1));
 	}
 </style>

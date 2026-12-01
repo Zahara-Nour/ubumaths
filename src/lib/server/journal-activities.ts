@@ -20,7 +20,8 @@ const uuidSchema = z.string().uuid();
 const pendingActivitySchema = z.discriminatedUnion('kind', [
 	z.object({ kind: z.literal('exercise'), id: uuidSchema }),
 	z.object({ kind: z.literal('question'), id: uuidSchema }),
-	z.object({ kind: z.literal('assessment'), id: uuidSchema })
+	z.object({ kind: z.literal('assessment'), id: uuidSchema }),
+	z.object({ kind: z.literal('series'), id: uuidSchema })
 ]);
 
 /** Nombre d'activités retenues au maximum pour une même séance. */
@@ -49,7 +50,8 @@ const MAX_ACTIVITIES = 100;
 export type PendingActivityRow =
 	| { kind: 'exercise'; exercise_id: string }
 	| { kind: 'question'; question_template_id: string }
-	| { kind: 'assessment'; evaluation_id: string };
+	| { kind: 'assessment'; evaluation_id: string }
+	| { kind: 'series'; series_id: string };
 
 export function parsePendingActivities(raw: unknown): PendingActivityRow[] {
 	if (typeof raw !== 'string' || raw.trim() === '') return [];
@@ -76,7 +78,9 @@ export function parsePendingActivities(raw: unknown): PendingActivityRow[] {
 		else if (v.data.kind === 'question')
 			rows.push({ kind: 'question', question_template_id: v.data.id });
 		// Une activité « évaluation » pointe vers l'ÉVALUATION (Q29)
-		else rows.push({ kind: 'assessment', evaluation_id: v.data.id });
+		else if (v.data.kind === 'assessment')
+			rows.push({ kind: 'assessment', evaluation_id: v.data.id });
+		else rows.push({ kind: 'series', series_id: v.data.id });
 	}
 	return rows;
 }

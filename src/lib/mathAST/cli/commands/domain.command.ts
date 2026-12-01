@@ -17,6 +17,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { parse } from '../core/pipeline';
 import {
@@ -107,7 +108,9 @@ export class DomainCommand extends BaseCommand {
 		const { expression, variable: explicitVariable } = reading.args;
 
 		// Parse the expression with state-aware parser options
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const parseResult = parse(expression, parserOptions);
 
 		if (parseResult.errors.length > 0 || !parseResult.ast) {
@@ -138,7 +141,11 @@ export class DomainCommand extends BaseCommand {
 
 		try {
 			// Compute domain with steps
-			const result = computeDomain(parseResult.ast, variable, { showSteps: true });
+			const result = computeDomain(
+				withSessionValues(parseResult.ast, ctx.evalState, { variable }),
+				variable,
+				{ showSteps: true }
+			);
 
 			// Contrainte non résolue : on refuse plutôt que d'annoncer un domaine faux
 			if (result.unresolved && result.unresolved.length > 0) {

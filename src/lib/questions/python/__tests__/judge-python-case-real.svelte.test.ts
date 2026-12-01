@@ -138,6 +138,30 @@ describe('judgePythonCase — vrai Pyodide', () => {
 		}, 30_000);
 	});
 
+	it('décimaux : Newton écrit autrement faux sans tolérance, juste avec ; erreur vraie toujours fausse', async () => {
+		const newton = (pas: string) =>
+			[
+				'def racine(a, n):',
+				'    x = 1',
+				'    for k in range(n):',
+				`        x = ${pas}`,
+				'    return x'
+			].join('\n');
+		const attendu: PythonExpected = {
+			fonction: 'racine',
+			solution: newton('x - (x**2 - a) / (2 * x)'),
+			essais: ['racine(2, 5)'],
+			exiger: []
+		};
+		// 1.4142135623730951 contre 1.414213562373095 : un dernier chiffre de différence
+		const autre = newton('(x + a / x) / 2');
+		expect((await judgePythonCase(autre, attendu, executor)).juste).toBe(false);
+		const tolere = { ...attendu, tolerance: 1e-9 };
+		expect(await judgePythonCase(autre, tolere, executor)).toEqual({ juste: true });
+		const faux = newton('x - (x**2 - a) / x');
+		expect((await judgePythonCase(faux, tolere, executor)).juste).toBe(false);
+	}, 30_000);
+
 	it('boucle sans fin : « ne s’arrête pas », le worker est signalé bloqué', async () => {
 		let stuck = false;
 		const sansFin = SOLUTION.replace('u = 1.5 * u', 'u = u');

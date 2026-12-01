@@ -47,6 +47,13 @@ export const PYTHON_EXIGENCES = ['boucle', 'sans print'] as const;
 
 export type PythonExigence = (typeof PYTHON_EXIGENCES)[number];
 
+/**
+ * Plus grande tolérance : elle est absolue ET relative (le plus grand des deux seuils), et vaut
+ * pour tout le bloc, entiers compris ; à 0,01, un seuil qui rend 151 au lieu de 150 serait juste.
+ * Elle sert aux écarts d'écriture des décimaux (dernier chiffre), pas à « au centième près ».
+ */
+export const MAX_TOLERANCE = 1e-3;
+
 // ============================================================================
 // NŒUD
 // ============================================================================
@@ -62,6 +69,12 @@ export interface PythonAEcrireSpec {
 	essais: string[];
 	/** Exigences sur le code (`exiger:`) */
 	exiger: PythonExigence[];
+	/**
+	 * Écart toléré entre deux nombres (`tolérance:`), absolu ou relatif : deux décimaux à moins
+	 * de `tolerance` l'un de l'autre (ou de `tolerance` × le plus grand, pour les grands
+	 * nombres) sont égaux. Absente : comparaison exacte.
+	 */
+	tolerance?: number;
 }
 
 /** Message situé, à destination de l'AUTEUR (jamais montré à l'élève) */

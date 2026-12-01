@@ -20,10 +20,12 @@
 
 import { HEX_COLOR, resolveNamedColor } from '#lib/theme/named-colors.ts';
 import { darkContrastWarning } from '#lib/theme/author-color.ts';
+import { isTriangularPaper, latticeNodes } from './figure-lattice';
 import type {
 	FigureIssue,
 	FigureNode,
 	FigureSize,
+	FigurePaper,
 	FigureStep,
 	FigureWindow
 } from '../types/figure';
@@ -44,6 +46,7 @@ import type { ContentLocale } from '#lib/types/locale.ts';
 import { formatTick, multiples } from './courbe-scene';
 import { parse } from '#lib/geometry-core/dsl/parser.ts';
 import { interpret } from '#lib/geometry-core/dsl/interpreter.ts';
+import type { SymbolTable } from '#lib/geometry-core/dsl/symbol-table.ts';
 import { DslParseError, DslRuntimeError } from '#lib/geometry-core/dsl/errors.ts';
 import { DslTokenizerError } from '#lib/geometry-core/dsl/tokenizer.ts';
 import type { DslExpr, DslProgram, DslStatement } from '#lib/geometry-core/dsl/types.ts';
@@ -58,6 +61,7 @@ import {
 	isVector
 } from '#lib/geometry-core/types/elements.ts';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
+import { extractMoves, MOVE_CALL, resolveMoves, type FigureMove } from './figure-moves';
 import type { Viewport } from '#lib/geometry-core/viewport/types.ts';
 
 // ============================================================================
@@ -72,8 +76,13 @@ export interface FigureTick {
 
 /** Repère de la figure (`axes:`, `grille:` de l'en-tête), en coordonnées mathématiques */
 export interface FigureFrame {
-	/** Abscisses et ordonnées des lignes de grille ; null sans `grille:` */
-	grid: { xs: number[]; ys: number[] } | null;
+	/**
+	 * Abscisses et ordonnées des lignes de grille ; null sans `grille:`.
+	 * `dotted` : papier pointé (un point à chaque nœud, sans lignes).
+	 * `nodes` : papier triangulaire ou hexagonal (outil 111), les points du réseau
+	 * (`xs` et `ys` vides : ni lignes, ni nœuds en carré).
+	 */
+	grid: { xs: number[]; ys: number[]; dotted: boolean; nodes?: { x: number; y: number }[] } | null;
 	/** null sans `axes: oui` */
 	axes: {
 		/** Position des axes : 0 s'il est dans la fenêtre, sinon le bord le plus proche (```courbe) */
@@ -90,6 +99,12 @@ export interface FigureFrame {
 export interface FigureSceneOptions {
 	/** Séparateur décimal des graduations : virgule en français (défaut), point en anglais */
 	locale?: ContentLocale;
+	/**
+	 * Agrandissement des noms et graduations à l'écran (`figureLabelScale`, figure
+	 * réduite sur téléphone) : les nombres de graduation qui se toucheraient à
+	 * cette taille sont espacés. 1 par défaut ; sans effet sur le PDF.
+	 */
+	labelScale?: number;
 }
 
 export interface FigureScene {
@@ -105,6 +120,8 @@ export interface FigureScene {
 	ariaLabel: string;
 	/** Langue du document : nombres des textes (virgule en français, point en anglais) */
 	locale?: ContentLocale;
+	/** Pièces déplacées (`deplacer(…)`, outil n° 70) : absent sans pièce */
+	moves?: FigureMove[];
 }
 
 export interface FigureSceneResult {
@@ -153,7 +170,11 @@ const REFUSED_CALLS: ReadonlyMap<string, string> = new Map([
 	['secteur', 'les secteurs ne sont pas pris en charge dans une figure (pas d’export PDF)'],
 	['couronne', 'les couronnes ne sont pas prises en charge dans une figure (pas d’export PDF)'],
 	['mtexte', 'les textes mathématiques ne sont pas pris en charge : utiliser texte()'],
-	['rtexte', 'les textes enrichis ne sont pas pris en charge : utiliser texte()']
+	['rtexte', 'les textes enrichis ne sont pas pris en charge : utiliser texte()'],
+	[
+		MOVE_CALL,
+		's’écrit seul sur sa ligne, hors d’une affectation ou d’une boucle : deplacer(A, B, C, vers=(D, E, F))'
+	]
 ] as Array<[string, string]>);
 
 /** Points qui dépendent d'une courbe ou d'une conique : hors v1. */
@@ -616,18 +637,19 @@ interface LabelMetrics {
 
 const CM_PER_PT = 2.54 / 72;
 
-function screenMetrics(size: FigureSize, w: FigureWindow): LabelMetrics {
+/** `scale` : agrandissement des noms et graduations à l'écran (`figureToSvg`) */
+function screenMetrics(size: FigureSize, w: FigureWindow, scale: number): LabelMetrics {
 	return {
 		perUnit: FIGURE_PIXEL_WIDTH[size] / (w.xMax - w.xMin),
 		nameGap: (pointSize) => ({ gap: pointSize + 3, diagonal: pointSize + 2 }),
-		nameCharWidth: 8,
-		nameHeight: CAP_HEIGHT_EM * FIGURE_LABEL_FONT_PX,
-		tickCharWidth: 6,
-		tickHeight: CAP_HEIGHT_EM * 10,
+		nameCharWidth: 8 * scale,
+		nameHeight: CAP_HEIGHT_EM * FIGURE_LABEL_FONT_PX * scale,
+		tickCharWidth: 6 * scale,
+		tickHeight: CAP_HEIGHT_EM * 10 * scale,
 		// Ligne de base à 13 px sous l'axe ; étiquettes à 5 px à gauche (`figure-svg.ts`)
-		xTickGap: 13 - CAP_HEIGHT_EM * 10,
-		yTickGap: 5,
-		pad: 2
+		xTickGap: (13 - CAP_HEIGHT_EM * 10) * scale,
+		yTickGap: 5 * scale,
+		pad: 2 * scale
 	};
 }
 
@@ -705,24 +727,37 @@ function namedPoints(
 
 /** Repère de l'en-tête, ou null sans axes ni grille. */
 export function buildFigureFrame(
-	header: { axes: boolean; grid: FigureStep | null; ticks: FigureStep | false | null },
+	header: {
+		axes: boolean;
+		grid: FigureStep | null;
+		paper: FigurePaper;
+		ticks: FigureStep | false | null;
+	},
 	w: FigureWindow,
 	size: FigureSize,
 	locale: ContentLocale = 'fr',
 	/** Noms de points : une étiquette de graduation qui en chevauche un est omise */
-	names: NamedPoint[] = []
+	names: NamedPoint[] = [],
+	/** Agrandissement à l'écran (`FigureSceneOptions.labelScale`) */
+	screenScale = 1
 ): FigureFrame | null {
 	if (!header.axes && header.grid === null) return null;
-	const grid = header.grid
-		? { xs: multiples(header.grid.x, w.xMin, w.xMax), ys: multiples(header.grid.y, w.yMin, w.yMax) }
-		: null;
+	const grid = !header.grid
+		? null
+		: isTriangularPaper(header.paper)
+			? { xs: [], ys: [], dotted: true, nodes: latticeNodes(header.grid, header.paper, w) }
+			: {
+					xs: multiples(header.grid.x, w.xMin, w.xMax),
+					ys: multiples(header.grid.y, w.yMin, w.yMax),
+					dotted: header.paper === 'pointe'
+				};
 	if (!header.axes) return { grid, axes: null };
 
 	const xAxisY = w.yMin <= 0 && 0 <= w.yMax ? 0 : w.yMin > 0 ? w.yMin : w.yMax;
 	const yAxisX = w.xMin <= 0 && 0 <= w.xMax ? 0 : w.xMin > 0 ? w.xMin : w.xMax;
 	const originVisible = xAxisY === 0 && yAxisX === 0;
 
-	const media = [screenMetrics(size, w), pdfMetrics(size, w)];
+	const media = [screenMetrics(size, w, screenScale), pdfMetrics(size, w)];
 	const hiddenByName = (axis: 'x' | 'y', value: number, text: string): boolean =>
 		media.some((m) => {
 			const box = tickBox(axis, value, text, axis === 'x' ? xAxisY : yAxisX, m);
@@ -828,6 +863,17 @@ export function buildFigureScene(
 		return { scene: null, errors: [toIssue(node, error)], warnings };
 	}
 
+	// Pièces déplacées : réécrites en deux polygones avant l'exécution
+	const extracted = extractMoves(program);
+	if ('issue' in extracted) {
+		return {
+			scene: null,
+			errors: [issueAt(node, extracted.issue.line, extracted.issue.reason)],
+			warnings
+		};
+	}
+	program = extracted.program;
+
 	const refused = findRefused(program);
 	if (refused) {
 		return { scene: null, errors: [issueAt(node, refused.line, refused.reason)], warnings };
@@ -835,8 +881,9 @@ export function buildFigureScene(
 
 	const figure = new Figure(FIGURE_DEFAULTS);
 	figure.setElementLimit(FIGURE_LIMITS.elements);
+	let symbols: SymbolTable;
 	try {
-		interpret(program, figure, undefined, { maxSteps: FIGURE_LIMITS.steps });
+		({ symbols } = interpret(program, figure, undefined, { maxSteps: FIGURE_LIMITS.steps }));
 	} catch (error) {
 		return { scene: null, errors: [toIssue(node, error)], warnings };
 	}
@@ -858,6 +905,15 @@ export function buildFigureScene(
 	if (invalid) return { scene: null, errors: [invalid], warnings };
 	// Relire après normalisation des couleurs (`updateStyle` remplace l'objet)
 	const elements = figure.getAllElements().filter((el) => el.visible);
+
+	const resolved = resolveMoves(extracted.requests, figure, symbols);
+	if ('issue' in resolved) {
+		return {
+			scene: null,
+			errors: [issueAt(node, resolved.issue.line, resolved.issue.reason)],
+			warnings
+		};
+	}
 
 	const positions = new Map<string, { x: number; y: number }>();
 	for (const el of elements) {
@@ -884,17 +940,41 @@ export function buildFigureScene(
 				window,
 				node.header.size,
 				options.locale,
-				node.header.axes ? namedPoints(figure, elements, positions) : []
+				node.header.axes ? namedPoints(figure, elements, positions) : [],
+				options.labelScale
 			),
 			viewport: { ...window },
 			elements,
 			positions,
 			ariaLabel: node.header.description ?? autoAriaLabel(elements, node.header.axes),
-			locale: options.locale
+			locale: options.locale,
+			...(resolved.moves.length > 0 ? { moves: resolved.moves } : {})
 		},
 		errors: [],
 		warnings
 	};
+}
+
+/**
+ * Repère recalculé pour un agrandissement à l'écran (`FigureSceneOptions.labelScale`),
+ * sans réinterpréter la figure : la vue le refait quand sa largeur change. Il suit
+ * aussi les côtés des noms posés par `withLabelPositions` (graduation cachée par un nom).
+ */
+export function withScreenScale(
+	scene: FigureScene,
+	header: FigureNode['header'],
+	labelScale: number
+): FigureScene {
+	if (!scene.frame?.axes || !header.window) return scene;
+	const frame = buildFigureFrame(
+		header,
+		header.window,
+		header.size,
+		scene.locale,
+		namedPoints(scene.figure, scene.elements, scene.positions),
+		labelScale
+	);
+	return { ...scene, frame };
 }
 
 /**

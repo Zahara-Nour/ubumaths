@@ -2,10 +2,10 @@
  * API — Journal entry activities (cahier de texte).
  *
  * GET  /api/teacher/curriculum/activities?entry_id=<uuid>   — list activities of an entry
- * POST /api/teacher/curriculum/activities                   — add an activity (5 kinds)
+ * POST /api/teacher/curriculum/activities                   — add an activity (6 kinds)
  *
- * Adding an activity that carries curriculum tags — an exercise, a question, or
- * an evaluation — reconciles the entry's AUTO coverage. Teacher/admin only.
+ * Adding an activity that carries curriculum tags — an exercise, a question, an
+ * evaluation or a series — reconciles the entry's AUTO coverage. Teacher/admin only.
  */
 
 import { serverErrorResponse } from '#lib/server/utils/error-handler.ts';
@@ -16,7 +16,7 @@ import {
 	activityListQuerySchema
 } from '#lib/server/validation/curriculum.ts';
 import { curriculumDbError } from '#lib/server/curriculum.ts';
-import { reconcileAutoCoverage } from '#lib/server/curriculum-coverage.ts';
+import { reconcileAutoCoverage, TAGGED_ACTIVITY_KINDS } from '#lib/server/curriculum-coverage.ts';
 import type { JournalEntryActivity } from '#lib/types/database-helpers.ts';
 import type { TablesInsert } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -24,10 +24,7 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 const logger = createServerLogger('api/teacher/curriculum/activities/+server');
 
 const ACTIVITY_COLS =
-	'id, entry_id, kind, exercise_id, question_template_id, evaluation_id, chapter_id, textbook_ref, label, display_order, created_at';
-
-/** Kinds whose tags feed the entry's auto coverage. */
-const TAGGED_KINDS = new Set(['exercise', 'question', 'assessment']);
+	'id, entry_id, kind, exercise_id, question_template_id, evaluation_id, series_id, chapter_id, textbook_ref, label, display_order, created_at';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	await requireRoles(locals, ['teacher', 'admin']);
@@ -68,6 +65,25 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	}
 	const input = parsed.data;
 
+	// Une série se note seulement si le prof peut la LIRE (RLS de `series`) : la
+	// clé étrangère, elle, ignore la RLS, et accepterait la série d'un autre
+	// (audit de sécurité, 2026-12-01). Zéro ligne = refus, comme une série inconnue.
+	if (input.kind === 'series') {
+		const { data: readable, error: seriesErr } = await locals.supabase
+			.from('series')
+			.select('id')
+			.eq('id', input.series_id)
+			.maybeSingle();
+		if (seriesErr) {
+			return serverErrorResponse(
+				'api/teacher/curriculum/activities/POST',
+				seriesErr,
+				'Impossible de vérifier la série'
+			);
+		}
+		if (!readable) return Response.json({ error: 'Série introuvable' }, { status: 400 });
+	}
+
 	// Build the insert row per kind (columns not relevant to the kind stay null).
 	const row: TablesInsert<'journal_entry_activities'> = {
 		entry_id: input.entry_id,
@@ -80,6 +96,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		row.question_template_id = input.question_template_id;
 	} else if (input.kind === 'assessment') {
 		row.evaluation_id = input.evaluation_id;
+	} else if (input.kind === 'series') {
+		row.series_id = input.series_id;
 	} else if (input.kind === 'course') {
 		row.chapter_id = input.chapter_id ?? null;
 		row.label = input.label ?? null;
@@ -105,7 +123,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	}
 
 	// Tagged activity → refresh auto coverage of the entry.
-	if (TAGGED_KINDS.has(input.kind)) {
+	if (TAGGED_ACTIVITY_KINDS.includes(input.kind)) {
 		try {
 			await reconcileAutoCoverage(locals.supabase, input.entry_id);
 		} catch (e) {

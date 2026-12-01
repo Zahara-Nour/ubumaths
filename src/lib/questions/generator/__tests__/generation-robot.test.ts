@@ -14,11 +14,16 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult, EMPTY_CODE_TEXT } from '../../expected-result';
+import { buildExpectedResult, EMPTY_CODE_TEXT, EMPTY_TOUCH_TEXT } from '../../expected-result';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
-import { ROBOT_AILLEURS, ROBOT_SORTIE } from '#lib/ubumark/utils/robot-answer.ts';
+import {
+	ROBOT_AILLEURS,
+	ROBOT_NE_PASSE_PAS,
+	ROBOT_PASSE_SANS_ARRET,
+	ROBOT_SORTIE
+} from '#lib/ubumark/utils/robot-answer.ts';
 
 function template(variation: Omit<QuestionVariation, 'statement'> & { statement: string }) {
 	return {
@@ -190,7 +195,7 @@ describe('robot à produire : la case et sa réponse', () => {
 	it('bloc mal écrit : refusé au prof', () => {
 		expect(
 			generationErrors(template({ statement: robot('départ: 1, 1', 'produire: oui') }))
-		).toMatch(/Case 1 \(robot à produire\).*il manque la ligne quadrillage/);
+		).toMatch(/Case 1 \(robot à produire ou à exécuter\).*il manque la ligne quadrillage/);
 	});
 
 	it('`case:` écrite par le prof : refusée', () => {
@@ -237,5 +242,47 @@ describe('évaluation notée : rien à masquer', () => {
 		expect(node.errors).toEqual([]);
 		expect(node.caseIndex).toBe(0);
 		expect(findUnmaskedAnswers(statement)).toEqual([]);
+	});
+});
+
+describe('robot à exécuter (outil n° 104) : toucher la case d’arrivée', () => {
+	const EXECUTER = [
+		'quadrillage: 6 x 5',
+		'codage: avance-pivote',
+		'départ: 1, 1, droite',
+		'executer: avance de 3, pivote à gauche, avance de 2'
+	];
+
+	it('une case ; réponse = la case touchée ; corrigé = la case en mots', () => {
+		const instance = generate(
+			template({ statement: `Touche la case où le robot s’arrête.\n\n${robot(...EXECUTER)}` })
+		);
+		const blank = instance.blanks![0];
+		expect([blank.type, blank.construire]).toEqual(['text', 'robot']);
+		expect(blank.expectedAnswer).toMatch(/^executer avance-pivote 6x5 1,1,droite 4,3 \| /);
+		expect(blank.expectedAnswerLatex).toBe('colonne 4, ligne 3');
+		expect(validateAnswer(['4,3'], instance, ['4,3']).status).toBe('correct');
+		expect(validateAnswer(['4,1'], instance, ['4,1']).feedback).toBe(ROBOT_PASSE_SANS_ARRET);
+		expect(validateAnswer(['6,5'], instance, ['6,5']).feedback).toBe(ROBOT_NE_PASSE_PAS);
+	});
+
+	it('variables : un tirage où le robot sort est refait', () => {
+		const t = template({
+			statement: robot(
+				'quadrillage: 5 x 3',
+				'départ: 1, 1',
+				'executer: {{if:a==1|→ → → → → →|→ ↑}}'
+			),
+			variables: [{ name: 'a', expression: '1..2' }]
+		});
+		for (let seed = 0; seed < 20; seed++) {
+			expect(generate(t, seed).blanks?.[0].expectedAnswer).toMatch(/ 2,2 \| /);
+		}
+	});
+
+	it('copie corrigée sans réponse : « aucune case touchée »', () => {
+		const instance = generate(template({ statement: robot(...EXECUTER) }));
+		const { lines } = buildExpectedResult(instance, { values: [''] });
+		expect(JSON.stringify(lines)).toContain(EMPTY_TOUCH_TEXT);
 	});
 });

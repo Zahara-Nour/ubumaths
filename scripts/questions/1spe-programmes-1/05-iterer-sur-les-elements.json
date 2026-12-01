@@ -1,0 +1,47 @@
+{
+	"id": "11d71cdb-971d-47a0-85c5-c9bbb509c8cf",
+	"rangement": {
+		"noeud": "Algorithmique > Listes > parcourir une liste",
+		"point": "1SPE-210"
+	},
+	"title": "Itérer sur les éléments d'une liste en Python",
+	"description": "Écrire en Python une fonction qui itère sur les éléments d'une liste : somme, nombre d'éléments supérieurs à un seuil, produit",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris la fonction `somme(L)` qui renvoie la somme des éléments de la liste `L`, sans utiliser `sum`. Itère directement sur les éléments avec `for x in L`.\n\n```python-a-ecrire\nfonction: somme\ndepart: |\n  def somme(L):\n      s = 0\n      for x in L:\n          ...\n      return s\nsolution: |\n  def somme(L):\n      s = 0\n      for x in L:\n          s = s + x\n      return s\nessais: somme([3, 8, 1]) ; somme([]) ; somme([-4, 10, 6, 5])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`for x in L` donne à `x` chaque élément de la liste, l'un après l'autre. On les ajoute un à un : `s = s + x`. Le `return s` va après la boucle, sans retrait."
+				]
+			},
+			"hint": "Le `return` se place après la boucle : dans la boucle, il arrêterait la fonction dès le premier élément."
+		},
+		{
+			"statement": "Écris la fonction `nb_superieurs(L, a)` qui renvoie le nombre d'éléments de la liste `L` strictement supérieurs à `a`. Itère sur les éléments avec `for x in L`.\n\n```python-a-ecrire\nfonction: nb_superieurs\ndepart: |\n  def nb_superieurs(L, a):\n      n = 0\n      for x in L:\n          ...\n      return n\nsolution: |\n  def nb_superieurs(L, a):\n      n = 0\n      for x in L:\n          if x > a:\n              n = n + 1\n      return n\nessais: nb_superieurs([3, 8, 5, 10], 5) ; nb_superieurs([1, 2], 4) ; nb_superieurs([7, 7, 9, 2, 12], 7)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour chaque élément `x` de `L`, si `x > a`, on ajoute $1$ au compteur : `n = n + 1`.",
+					"« Strictement supérieur » s'écrit `>` : un élément égal à `a` ne compte pas."
+				]
+			},
+			"hint": "Un compteur part de $0$ et augmente de $1$ à chaque élément qui convient."
+		},
+		{
+			"statement": "Écris la fonction `produit(L)` qui renvoie le produit des éléments de la liste `L`. Itère sur les éléments avec `for x in L`.\n\n```python-a-ecrire\nfonction: produit\ndepart: |\n  def produit(L):\n      p = ...\n      for x in L:\n          ...\n      return p\nsolution: |\n  def produit(L):\n      p = 1\n      for x in L:\n          p = p * x\n      return p\nessais: produit([2, 3, 4]) ; produit([5]) ; produit([-1, 6, 2, 3]) ; produit([])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part de `p = 1` (multiplier par $1$ ne change rien), puis on multiplie par chaque élément : `p = p * x`.",
+					"Partir de `p = 0` donnerait toujours $0$."
+				]
+			},
+			"hint": "Par quelle valeur faut-il commencer un produit ? Pas par $0$."
+		}
+	]
+}

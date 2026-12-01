@@ -1,0 +1,704 @@
+{
+	"id": "5d8d9436-ea94-4e63-9470-21015b6e385e",
+	"title": "Développer, factoriser, réduire (1re)",
+	"description": "Développer a(x − p)² + q avec a négatif ou fractionnaire, factoriser quand le facteur commun se cache (a − x = −(x − a), différence de deux carrés), reconnaître la forme factorisée d'un trinôme : −2(x − 3)² + 1, ½(x + 4)² − 3, (x − a)(bx + c) − (a − x)(dx + e), (2x + 3)(x − 1) + 4x² − 9, 2x² − x − 3",
+	"grades": ["1_SPE"],
+	"level": 14,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée. Un coefficient non entier s'écrit en fraction : l'écriture décimale est refusée.\n\n$${{eval:num/den}}(x{{eval:-p;+}})^2{{eval:q;+}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "den",
+					"expression": "1|2"
+				},
+				{
+					"name": "u",
+					"expression": "2..4"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "num",
+					"expression": "eval:(2-den)*(-u)+(den-1)*sg"
+				},
+				{
+					"name": "pp",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "eval:den*pp"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["num*den*pp^2+q!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:num/den*x^2-2*num*pp*x+num*den*pp^2+q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:num^2/den^2*x^2-2*num^2*pp/den*x+num^2*pp^2+q}}",
+							"message": "Le nombre devant la parenthèse ne se met pas au carré avec elle : on développe le carré, puis on multiplie par ce nombre.",
+							"label": "Nombre devant la parenthèse mis au carré"
+						},
+						{
+							"answer": "{{eval:num/den*x^2+num*den*pp^2+q}}",
+							"message": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{eval:num/den*x^2-2*den*pp*x+den^2*pp^2+q}}",
+							"message": "Le nombre devant la parenthèse multiplie tous les termes du carré développé, pas seulement le premier.",
+							"label": "Nombre multiplié sur le premier terme seulement"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe d'abord le carré : $(x{{eval:-p;+}})^2=x^2{{eval:-2*p*x;+}}{{eval:p^2;+}}$.",
+					"On multiplie **chaque** terme par ${{eval:num/den}}$, puis on ajoute ${{q}}$ et on réduit.",
+					"$${{eval:num/den}}(x{{eval:-p;+}})^2{{eval:q;+}}=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Développe le carré $(x{{eval:-p;+}})^2$ en entier (trois termes), multiplie ensuite chaque terme par le nombre placé devant, puis ajoute le terme constant."
+		},
+		{
+			"statement": "Factorise. Écris le résultat sous forme d'un produit de facteurs : une expression développée, ou un produit dont un facteur peut encore se factoriser, est refusée. Écris-le avec $x-{{a}}$ en facteur.\n\n$$(x-{{a}})({{eval:b*x+c}})-({{a}}-x)({{eval:d*x+g}})$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "g",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(b+d,c+g)==1", "c+g!=0", "b!=d", "c!=g"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x-{{a}})({{eval:(b+d)*x+c+g}})",
+					"expectedErrors": [
+						{
+							"answer": "(x-{{a}})({{eval:(b-d)*x+c-g}})",
+							"message": "L'opposé de ${{a}} - x$ est $x - {{a}}$ : le signe « − » qui précède le produit se compense, donc les deux seconds facteurs s'ajoutent, ils ne se soustraient pas.",
+							"label": "Seconds facteurs soustraits"
+						},
+						{
+							"answer": "(x-{{a}})({{eval:(b+d)*x+c-g}})",
+							"message": "Les deux seconds facteurs s'additionnent terme à terme : le terme sans $x$ aussi, pas seulement le terme en $x$.",
+							"label": "Terme constant soustrait au lieu d'être ajouté"
+						},
+						{
+							"answer": "({{a}}-x)({{eval:(b+d)*x+c+g}})",
+							"message": "Vérifie le signe de ton facteur commun : en développant mentalement, ton produit est l'opposé de l'expression de départ.",
+							"label": "Signe du facteur commun"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les facteurs $x-{{a}}$ et ${{a}}-x$ sont opposés : ${{a}}-x=-(x-{{a}})$.",
+					"Donc $-({{a}}-x)({{eval:d*x+g}})=(x-{{a}})({{eval:d*x+g}})$ : le facteur $x-{{a}}$ est commun aux deux termes.",
+					"$$(x-{{a}})\\big(({{eval:b*x+c}})+({{eval:d*x+g}})\\big)=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Compare $x-{{a}}$ et ${{a}}-x$ : l'un est l'opposé de l'autre. Réécris le second terme avec le même facteur que le premier avant de factoriser."
+		},
+		{
+			"statement": "Factorise. Écris le résultat sous forme d'un produit de facteurs : une expression développée, ou un produit dont un facteur peut encore se factoriser, est refusée.\n\n$$({{eval:p*x+q}})({{eval:m*x+r}})+{{eval:p^2*x^2}}-{{eval:q^2}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(p,q)==1", "gcd(m+p,r-q)==1", "r!=q"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{eval:p*x+q}})({{eval:(m+p)*x+r-q}})",
+					"expectedErrors": [
+						{
+							"answer": "({{eval:p*x+q}})({{eval:(m+p^2)*x+r-q}})",
+							"message": "Pour reconnaître l'identité remarquable, prends la racine carrée du terme en $x^2$ : c'est le premier terme du facteur commun, pas son carré.",
+							"label": "Carré du premier terme pris pour sa racine"
+						},
+						{
+							"answer": "({{eval:p*x+q}})({{eval:(m+p)*x+r+q}})",
+							"message": "L'identité $A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ donne le facteur $A - B$ : son terme constant est précédé du signe « − ».",
+							"label": "Signe du terme constant de A − B"
+						},
+						{
+							"answer": "({{eval:p*x+q}})({{eval:(m+p)*x+r}})",
+							"message": "Tu as oublié le terme constant de l'autre facteur de la différence de deux carrés : il faut le garder, avec son signe.",
+							"label": "Terme constant oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît une différence de deux carrés : ${{eval:p^2*x^2}}-{{eval:q^2}}=({{eval:p*x}})^2-{{q}}^2=({{eval:p*x-q}})({{eval:p*x+q}})$.",
+					"Le facteur ${{eval:p*x+q}}$ est alors **commun** aux deux termes :",
+					"$$({{eval:p*x+q}})\\big(({{eval:m*x+r}})+({{eval:p*x-q}})\\big)=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Repère une identité remarquable dans ${{eval:p^2*x^2}}-{{eval:q^2}}$ : elle contient un facteur qui apparaît déjà dans la première parenthèse."
+		},
+		{
+			"statement": "Parmi les expressions suivantes, laquelle est égale à :\n\n$${{eval:a*c*x^2+(a*d+b*c)*x+b*d}}$$\n\nDéveloppe mentalement chaque proposition.\n\n```choix\n- $({{eval:a*x+b}})({{eval:c*x+d}})$\n- $({{eval:a*x-b}})({{eval:c*x-d}})$\n- $({{eval:a*x+d}})({{eval:c*x+b}})$\n- $({{eval:a*x+b}})({{eval:c*x-d}})$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["a*d+b*c!=0", "a!=c", "b!=d", "b+d!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe la bonne proposition : $({{eval:a*x+b}})({{eval:c*x+d}})={{eval:a*c*x^2}}{{eval:(a*d+b*c)*x;+}}{{eval:b*d;+}}$.",
+					"Dans les autres, le terme en $x$ ou le terme constant n'est pas le bon : seul ${{eval:a*c*x^2+(a*d+b*c)*x+b*d}}$ se retrouve.",
+					"La forme factorisée est $\\textcolor{{{color:primary.0}}}{({{eval:a*x+b}})({{eval:c*x+d}})}$."
+				]
+			},
+			"hint": "Pour chaque proposition, calcule le terme constant (produit des deux nombres) et le terme en $x$ (somme de deux produits croisés), puis compare avec l'expression."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v1 : −2(x − 3)² + 1",
+			"variationIndex": 0,
+			"variables": {
+				"den": "1",
+				"u": "2",
+				"sg": "1",
+				"num": "-2",
+				"pp": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2x^2+12x-17"]
+		},
+		{
+			"description": "v1 : ordre libre",
+			"variationIndex": 0,
+			"variables": {
+				"den": "1",
+				"u": "2",
+				"sg": "1",
+				"num": "-2",
+				"pp": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-17+12x-2x^2"]
+		},
+		{
+			"description": "v1 : non réduit",
+			"variationIndex": 0,
+			"variables": {
+				"den": "1",
+				"u": "2",
+				"sg": "1",
+				"num": "-2",
+				"pp": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["-2x^2+12x-18+1"]
+		},
+		{
+			"description": "v1 : nombre au carré",
+			"variationIndex": 0,
+			"variables": {
+				"den": "1",
+				"u": "2",
+				"sg": "1",
+				"num": "-2",
+				"pp": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse ne se met pas au carré avec elle : on développe le carré, puis on multiplie par ce nombre."
+			},
+			"answers": ["4x^2-24x+37"]
+		},
+		{
+			"description": "v1 : double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"den": "1",
+				"u": "2",
+				"sg": "1",
+				"num": "-2",
+				"pp": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux."
+			},
+			"answers": ["-2x^2-17"]
+		},
+		{
+			"description": "v1 : premier terme seulement",
+			"variationIndex": 0,
+			"variables": {
+				"den": "1",
+				"u": "2",
+				"sg": "1",
+				"num": "-2",
+				"pp": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse multiplie tous les termes du carré développé, pas seulement le premier."
+			},
+			"answers": ["-2x^2-6x+10"]
+		},
+		{
+			"description": "v1 : ½(x + 4)² − 3",
+			"variationIndex": 0,
+			"variables": {
+				"den": "2",
+				"u": "2",
+				"sg": "1",
+				"num": "1",
+				"pp": "-2",
+				"p": "-4",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{2}x^2+4x+5"]
+		},
+		{
+			"description": "v1 : x²/2 écrit en fraction de x",
+			"variationIndex": 0,
+			"variables": {
+				"den": "2",
+				"u": "2",
+				"sg": "1",
+				"num": "1",
+				"pp": "-2",
+				"p": "-4",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{x^2}{2}+4x+5"]
+		},
+		{
+			"description": "v1 : coefficient décimal refusé (annoncé par la consigne)",
+			"variationIndex": 0,
+			"variables": {
+				"den": "2",
+				"u": "2",
+				"sg": "1",
+				"num": "1",
+				"pp": "-2",
+				"p": "-4",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["0,5x^2+4x+5"]
+		},
+		{
+			"description": "v1 : nombre au carré (fraction)",
+			"variationIndex": 0,
+			"variables": {
+				"den": "2",
+				"u": "2",
+				"sg": "1",
+				"num": "1",
+				"pp": "-2",
+				"p": "-4",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse ne se met pas au carré avec elle : on développe le carré, puis on multiplie par ce nombre."
+			},
+			"answers": ["\\frac{1}{4}x^2+2x+1"]
+		},
+		{
+			"description": "v1 : double produit oublié (fraction)",
+			"variationIndex": 0,
+			"variables": {
+				"den": "2",
+				"u": "2",
+				"sg": "1",
+				"num": "1",
+				"pp": "-2",
+				"p": "-4",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux."
+			},
+			"answers": ["\\frac{1}{2}x^2+5"]
+		},
+		{
+			"description": "v1 : premier terme seulement (fraction)",
+			"variationIndex": 0,
+			"variables": {
+				"den": "2",
+				"u": "2",
+				"sg": "1",
+				"num": "1",
+				"pp": "-2",
+				"p": "-4",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant la parenthèse multiplie tous les termes du carré développé, pas seulement le premier."
+			},
+			"answers": ["\\frac{1}{2}x^2+8x+13"]
+		},
+		{
+			"description": "v2 : (x − 3)(5x + 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"d": "3",
+				"g": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x-3)(5x+3)"]
+		},
+		{
+			"description": "v2 : facteurs échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"d": "3",
+				"g": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(5x+3)(x-3)"]
+		},
+		{
+			"description": "v2 : développé refusé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"d": "3",
+				"g": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["5x^2-12x-9"]
+		},
+		{
+			"description": "v2 : seconds facteurs soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"d": "3",
+				"g": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'opposé de $3 - x$ est $x - 3$ : le signe « − » qui précède le produit se compense, donc les deux seconds facteurs s'ajoutent, ils ne se soustraient pas."
+			},
+			"answers": ["(x-3)(-x-5)"]
+		},
+		{
+			"description": "v2 : terme constant soustrait",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"d": "3",
+				"g": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux seconds facteurs s'additionnent terme à terme : le terme sans $x$ aussi, pas seulement le terme en $x$."
+			},
+			"answers": ["(x-3)(5x-5)"]
+		},
+		{
+			"description": "v2 : signe du facteur commun",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-1",
+				"d": "3",
+				"g": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de ton facteur commun : en développant mentalement, ton produit est l'opposé de l'expression de départ."
+			},
+			"answers": ["(3-x)(5x+3)"]
+		},
+		{
+			"description": "v3 : (2x + 3)(3x − 4)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "1",
+				"r": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(2x+3)(3x-4)"]
+		},
+		{
+			"description": "v3 : facteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "1",
+				"r": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(3x-4)(2x+3)"]
+		},
+		{
+			"description": "v3 : développé refusé",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "1",
+				"r": "-1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["6x^2+x-12"]
+		},
+		{
+			"description": "v3 : carré pris pour la racine",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "1",
+				"r": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour reconnaître l'identité remarquable, prends la racine carrée du terme en $x^2$ : c'est le premier terme du facteur commun, pas son carré."
+			},
+			"answers": ["(2x+3)(5x-4)"]
+		},
+		{
+			"description": "v3 : signe du terme constant",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "1",
+				"r": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'identité $A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ donne le facteur $A - B$ : son terme constant est précédé du signe « − »."
+			},
+			"answers": ["(2x+3)(3x+2)"]
+		},
+		{
+			"description": "v3 : terme constant oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"m": "1",
+				"r": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant de l'autre facteur de la différence de deux carrés : il faut le garder, avec son signe."
+			},
+			"answers": ["(2x+3)(3x-1)"]
+		},
+		{
+			"description": "v3 : (3x + 2)(2x + 5) + 9x² − 4 = (3x + 2)(5x + 3)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"m": "2",
+				"r": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(3x+2)(5x+3)"]
+		},
+		{
+			"description": "v4 : bonne proposition",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "v4 : signes inversés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "v4 : constantes échangées",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "v4 : signe du second facteur",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		}
+	],
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "1SPE-438"
+	}
+}

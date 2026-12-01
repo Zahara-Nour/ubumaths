@@ -37,6 +37,8 @@ function series(overrides: Partial<SeriesWithUsage>): SeriesWithUsage {
 		description: null,
 		grade: '6',
 		items: [ITEM],
+		notion_node_id: null,
+		series_type: null,
 		created_by: 'prof',
 		created_at: '2026-09-30T10:00:00Z',
 		updated_at: '2026-09-30T10:00:00Z',

@@ -119,9 +119,12 @@
 		ChevronDown,
 		CircleQuestionMark,
 		Braces,
-		FlaskConical
+		FlaskConical,
+		BookOpen
 	} from '@lucide/svelte';
 	import QuestionTemplateHelpDialogs from './QuestionTemplateHelpDialogs.svelte';
+	import { page } from '$app/state';
+	import { resolvePath } from '#lib/navigation/resolve-path.ts';
 	import DisplayOptionsEditor from './DisplayOptionsEditor.svelte';
 	import ValidationOptionsEditor from './ValidationOptionsEditor.svelte';
 	import SharedFieldsEditor from './SharedFieldsEditor.svelte';
@@ -359,6 +362,9 @@
 	let sharedBlankAcceptCombinatorial = $state(
 		initialTemplate?.shared?.blankDefaults?.acceptCombinatorialNotation ?? false
 	);
+	let sharedBlankAcceptPercent = $state(
+		initialTemplate?.shared?.blankDefaults?.acceptPercent ?? false
+	);
 	let sharedBlankIntervals = $state(
 		initialTemplate?.shared?.blankDefaults?.answerKind === 'intervalles'
 	);
@@ -431,6 +437,8 @@
 	let categorizationHelpOpen = $state(false);
 	let variationsHelpOpen = $state(false);
 	let statementHelpOpen = $state(false);
+	// L'aide à l'écriture est réservée au prof (`reservedAreasHandle`) : un vrai admin y serait refusé
+	let isTeacher = $derived(page.data.profile?.role === 'teacher');
 	let answerHelpOpen = $state(false);
 	let correctionHelpOpen = $state(false);
 
@@ -777,6 +785,7 @@
 		if (sharedBlankAcceptDecimal) blankDefaults.acceptDecimal = true;
 		if (sharedBlankAngleModulo) blankDefaults.angleModulo = '2pi';
 		if (sharedBlankAcceptCombinatorial) blankDefaults.acceptCombinatorialNotation = true;
+		if (sharedBlankAcceptPercent) blankDefaults.acceptPercent = true;
 		// Une seule nature de réponse : « intervalles » l'emporte si les deux sont cochées
 		if (sharedBlankIntervals) {
 			blankDefaults.answerKind = 'intervalles';
@@ -945,6 +954,7 @@
 		sharedBlankAcceptDecimal = t.shared?.blankDefaults?.acceptDecimal ?? false;
 		sharedBlankAngleModulo = t.shared?.blankDefaults?.angleModulo === '2pi';
 		sharedBlankAcceptCombinatorial = t.shared?.blankDefaults?.acceptCombinatorialNotation ?? false;
+		sharedBlankAcceptPercent = t.shared?.blankDefaults?.acceptPercent ?? false;
 		sharedBlankIntervals = t.shared?.blankDefaults?.answerKind === 'intervalles';
 		sharedBlankOpenableBounds = t.shared?.blankDefaults?.openableBounds === true;
 		sharedBlankEquation = t.shared?.blankDefaults?.answerKind === 'equation';
@@ -1700,6 +1710,7 @@
 			bind:sharedBlankAcceptDecimal
 			bind:sharedBlankAngleModulo
 			bind:sharedBlankAcceptCombinatorial
+			bind:sharedBlankAcceptPercent
 			bind:sharedBlankIntervals
 			bind:sharedBlankOpenableBounds
 			bind:sharedBlankEquation
@@ -1810,6 +1821,18 @@
 										</Collapsible.Trigger>
 										<Collapsible.Content>
 											<Card.Content>
+												{#if isTeacher}
+													<!-- Nouvel onglet : le modèle en cours d'écriture reste ouvert -->
+													<a
+														href={resolvePath('/aide-ecriture/blocs')}
+														target="_blank"
+														rel="noopener"
+														class="mb-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+													>
+														<BookOpen class="h-4 w-4" />
+														Aide à l’écriture : les blocs et les outils (nouvel onglet)
+													</a>
+												{/if}
 												<MarkdownEditor
 													bind:value={variation.statement}
 													showParameterization={true}

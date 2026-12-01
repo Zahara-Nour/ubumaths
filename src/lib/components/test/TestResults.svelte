@@ -39,6 +39,8 @@
 		result: TestResult;
 		onRestart: () => void;
 		onBackToCart: () => void;
+		/** Libellé du retour à l'origine de l'entraînement */
+		backLabel?: string;
 		sameQuestions?: boolean;
 		inEvaluation?: boolean;
 		buddyGain?: BuddyGainView | null;
@@ -49,6 +51,7 @@
 		result,
 		onRestart,
 		onBackToCart,
+		backLabel = 'Retour à ma série',
 		sameQuestions = false,
 		inEvaluation = false,
 		buddyGain = null,
@@ -182,7 +185,7 @@
 		{:else}
 			<Button variant="outline" onclick={onBackToCart}>
 				<ArrowLeft class="mr-2 h-4 w-4" />
-				Retour à ma série
+				{backLabel}
 			</Button>
 			<Button onclick={onRestart}>
 				<RotateCw class="mr-2 h-4 w-4" />

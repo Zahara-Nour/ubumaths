@@ -54,6 +54,7 @@
 	import { barsCaseCount } from '#lib/ubumark/utils/barres-placer.ts';
 	import { boxPlotCaseCount } from '#lib/ubumark/utils/boxplot-placer.ts';
 	import { buildUnitsKeyboardLayout, unitKeysFor } from '#lib/questions/units/keyboard-units.ts';
+	import { withoutDurationWordShortcuts } from '#lib/questions/units/composite-duration.ts';
 	import { buildIntervalsKeyboardLayout } from '#lib/questions/intervals/keyboard-intervals.ts';
 	import { buildVectorsKeyboardLayout } from '#lib/questions/vectors/keyboard-vectors.ts';
 	import { buildMatricesKeyboardLayout } from '#lib/questions/matrices/keyboard-matrices.ts';
@@ -90,6 +91,8 @@
 	import RobotCode from '#lib/components/markdown/nodes/RobotCode.svelte';
 	import Labyrinthe from '#lib/components/markdown/nodes/Labyrinthe.svelte';
 	import Yohaku from '#lib/components/markdown/nodes/Yohaku.svelte';
+	import Tableur from '#lib/components/markdown/nodes/Tableur.svelte';
+	import Echiquier from '#lib/components/markdown/nodes/Echiquier.svelte';
 	import Motif from '#lib/components/markdown/nodes/Motif.svelte';
 	import CalculProgramme from '#lib/components/markdown/nodes/CalculProgramme.svelte';
 	import PythonCaseInput from './PythonCaseInput.svelte';
@@ -102,6 +105,8 @@
 	import FigureBlock from '#lib/components/markdown/nodes/FigureBlock.svelte';
 	import ChoiceBlock from '#lib/components/markdown/nodes/ChoiceBlock.svelte';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
+	import SchemaBarres from '#lib/components/markdown/nodes/SchemaBarres.svelte';
+	import type { SchemaBarresNode } from '#lib/ubumark/types/schema-barres.ts';
 	import SignCellPicker from './SignCellPicker.svelte';
 	import ResolutionInput from './ResolutionInput.svelte';
 	import ParametricLineInput from './ParametricLineInput.svelte';
@@ -258,10 +263,20 @@
 		if (node.type === 'robot') return node.caseIndex !== undefined;
 		if (node.type === 'labyrinthe') return node.caseIndex !== undefined;
 		if (node.type === 'yohaku') return node.caseIndex !== undefined;
+		if (node.type === 'tableur') return node.caseIndex !== undefined;
+		if (node.type === 'echiquier') return node.caseIndex !== undefined;
 		if (node.type === 'motif') return node.caseIndex !== undefined;
 		if (node.type === 'python-a-ecrire') return node.caseIndex !== undefined;
 		if (node.type === 'variation-table') return isTableToFill(node);
+		if (node.type === 'schema-barres') return isSchemaToFill(node);
 		return false;
+	}
+
+	/** Schéma en barres à compléter : des nombres cachés et leur première case posée */
+	function isSchemaToFill(node: SchemaBarresNode): node is SchemaBarresNode & {
+		caseIndex: number;
+	} {
+		return node.caseIndex !== undefined && (node.spec?.cases.length ?? 0) > 0;
 	}
 
 	/** Tableau de signes à compléter : des cellules cachées et leur première case posée */
@@ -384,6 +399,17 @@
 			unitBlanks.map((blank) => blank.unit?.required)
 		);
 	});
+
+	// Cases à unité à remplir (identifiants de leurs \placeholder) : raccourcis de MathLive
+	// qui changent un nom de durée coupés dans LEURS champs seulement (« Minutes » restait
+	// « M ∈ utes », 2026-12-01)
+	let unitPromptIds = $derived(
+		flashMode || effectiveDisabled
+			? []
+			: blanks.flatMap((blank, index) =>
+					blank.type === 'math' && blank.unit?.expected ? [String(index)] : []
+				)
+	);
 
 	// Cases « intervalles » à remplir (identifiants de leurs \placeholder) : onglet
 	// « Intervalles » et smartFence coupé dans LEURS champs seulement
@@ -513,6 +539,11 @@
 	 * illisible — docs/archive/wip/reponse-intervalles-progress.md). Il retrouve son réglage
 	 * au démontage seulement.
 	 *
+	 * Case à unité : de même, le champ qui la contient perd les raccourcis de MathLive dont
+	 * les lettres se trouvent dans un nom de durée (`withoutDurationWordShortcuts` :
+	 * « Minutes » ne devient plus `M\in utes`, « années » plus `a\capées`), une fois, et
+	 * ne les retrouve pas.
+	 *
 	 * ⚠️ Le réglage se pose AVANT que le clavier ne s'ouvre (`pointerdown` en capture,
 	 * puis `focusin` pour le Tab), une seule fois, et jamais au `focusout` : toute
 	 * affectation d'option sur un math-field `readonly` focalisé, clavier visible,
@@ -530,14 +561,15 @@
 			...(hasMatrixBlank ? [buildMatricesKeyboardLayout()] : []),
 			...(hasCombinatoricsTab ? [buildCombinatoricsKeyboardLayout()] : [])
 		];
-		if (!element || layouts.length === 0) return;
+		const unitIds = unitPromptIds;
+		if (!element || (layouts.length === 0 && unitIds.length === 0)) return;
 
 		const promptIds = intervalPromptIds;
 		let applied = false;
 		// Champs dont smartFence a été coupé → leur réglage d'origine
 		const smartFenceBefore = new Map<MathfieldElement, boolean>();
 
-		const restoreSmartFence = () => {
+		const restoreFieldOptions = () => {
 			for (const [field, value] of smartFenceBefore) {
 				if (field.smartFence !== value) field.smartFence = value;
 			}
@@ -556,9 +588,28 @@
 			if (!smartFenceBefore.has(target)) smartFenceBefore.set(target, target.smartFence);
 			target.smartFence = false;
 		};
-		const beforeKeyboardOpens = (event: PointerEvent) => disableSmartFence(event.target);
+		/**
+		 * Raccourcis qui changent un nom de durée coupés sur un champ à case à unité. Jamais
+		 * rendus (le champ disparaît avec la question), et rien n'est affecté quand il n'y a
+		 * plus rien à retirer : une relance de l'effet sur un champ focalisé ne referme pas
+		 * le clavier.
+		 */
+		const removeDurationWordShortcuts = (target: EventTarget | null) => {
+			if (!isMathField(target)) return;
+			if (!target.getPrompts().some((id) => unitIds.includes(id))) return;
+			const filtered = withoutDurationWordShortcuts(target.inlineShortcuts);
+			if (Object.keys(filtered).length === Object.keys(target.inlineShortcuts).length) return;
+			target.inlineShortcuts = filtered;
+		};
+		const beforeKeyboardOpens = (event: PointerEvent) => {
+			disableSmartFence(event.target);
+			removeDurationWordShortcuts(event.target);
+		};
 		const addTabs = (event?: FocusEvent) => {
-			disableSmartFence(event?.target ?? document.activeElement);
+			const target = event?.target ?? document.activeElement;
+			disableSmartFence(target);
+			removeDurationWordShortcuts(target);
+			if (layouts.length === 0) return;
 			const keyboard = window.mathVirtualKeyboard;
 			if (!keyboard) return;
 			keyboard.layouts = ['default', ...layouts];
@@ -576,7 +627,7 @@
 			element.removeEventListener('focusin', addTabs);
 			element.removeEventListener('focusout', restoreDefault);
 			restoreDefault();
-			restoreSmartFence();
+			restoreFieldOptions();
 		};
 	});
 
@@ -639,7 +690,7 @@
 			// Plan vide : le premier bouton de la réserve ; droite à placer : la droite
 			slot.build
 				.querySelector<HTMLElement>(
-					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
+					'.construire-ajouter:not(:disabled), [data-signe-case]:not(:disabled), [role="slider"], [data-ranger-focus]:not(:disabled), [data-associer-focus]:not(:disabled), [data-trous-focus]:not(:disabled), [data-tortue-focus]:not(:disabled), [data-robot-focus]:not(:disabled), [data-labyrinthe-focus]:not(:disabled), math-field[data-yohaku-focus]:not([read-only]), input[data-tableur-focus]:not(:disabled), [data-echiquier-colonne="0"] button:not(:disabled), [data-calcul-focus]:not(:disabled), [data-graduer-focus]:not(:disabled), math-field[data-resolution-focus], math-field[data-parametrique-focus], [data-python-case] .cm-content, .partage-colorier [role="button"]:not([aria-disabled="true"]), .cubes-geste [role="button"]:not([aria-disabled="true"]), .motif-grille [role="button"]:not([aria-disabled="true"]), .cubes-saisie input:not(:disabled), .motif-piles input:not(:disabled), .patron-geste [role="button"]:not([aria-disabled="true"]), .solide-geste [role="button"]:not([aria-disabled="true"])'
 				)
 				?.focus();
 			return;
@@ -949,6 +1000,24 @@
 	{/if}
 {/snippet}
 
+<!--
+	Nombre caché d'un schéma en barres, case `caseIndex` de la question : petite case
+	MathLive (prompt N), posée dans le dessin
+-->
+{#snippet schemaCellContent(caseIndex: number)}
+	<MathPrompt
+		expression={`\\placeholder[${caseIndex}]{}`}
+		syntax="latex"
+		inputs={inputStates.filter((s) => s.type === 'math')}
+		onPromptChange={handleInputChange}
+		disabled={effectiveDisabled}
+		prefilledValues={interactivePrefilledValues}
+		{mathModeSpace}
+		{capitalPairs}
+		{genericFunctions}
+	/>
+{/snippet}
+
 <div class="fill-blanks-container" bind:this={container}>
 	{#if augmentedAST}
 		{#each augmentedAST.children as node, i (i)}
@@ -1154,8 +1223,9 @@
 						/>
 					</div>
 				{/if}
-			{:else if node.type === 'courbe' && node.caseIndex !== undefined && (node.spec?.tracer !== undefined || node.spec?.vecteur !== undefined)}
-				<!-- Droite ou vecteur à tracer : l'élève pose deux points, une case (x1;y1/x2;y2) -->
+			{:else if node.type === 'courbe' && node.caseIndex !== undefined && (node.spec?.tracer !== undefined || node.spec?.vecteur !== undefined || node.spec?.courbeTracee !== undefined)}
+				<!-- Droite ou vecteur à tracer : l'élève pose deux points, une case (x1;y1/x2;y2) ;
+				     courbe à tracer : ses points, une case (x1;y1/x2;y2/…) -->
 				{@const lineCase = node.caseIndex}
 				{#if showCorrectAnswers}
 					<!-- Bonne réponse : le repère avec la droite ou la flèche juste -->
@@ -1499,6 +1569,38 @@
 						{/key}
 					</div>
 				{/if}
+			{:else if node.type === 'tableur' && node.caseIndex !== undefined && node.spec !== null}
+				<!-- Formule de tableur : une case par cellule ? (N, N + 1…), la formule tapée est la réponse -->
+				{@const firstCase = node.caseIndex}
+				{@const caseCount = node.spec.cases.length}
+				{@const expected = node.spec.cases.map(
+					(_, k) => blanks[firstCase + k]?.expectedAnswer ?? ''
+				)}
+				{#if showCorrectAnswers}
+					<!-- Bonne réponse : la feuille avec les formules de l'auteur -->
+					<BuildAnswer
+						kind="tableur"
+						source={node.source}
+						answer={null}
+						status="solution"
+						{expected}
+					/>
+				{:else}
+					<div data-construire-case={firstCase} data-construire-cases={caseCount}>
+						{#key node.source}
+							<Tableur
+								{node}
+								expected={flashMode ? undefined : expected}
+								answers={node.spec.cases.map((_, k) => ({
+									value: inputStates[firstCase + k]?.value ?? '',
+									isCorrect: flashMode ? null : (inputStates[firstCase + k]?.isCorrect ?? null),
+									disabled: flashMode || effectiveDisabled,
+									onChange: (value: string) => handleInputChange(firstCase + k, value)
+								}))}
+							/>
+						{/key}
+					</div>
+				{/if}
 			{:else if node.type === 'yohaku' && node.caseIndex !== undefined && node.spec !== null}
 				<!-- Grille yohaku : l'élève remplit des champs, ses valeurs en tableau sont la réponse -->
 				{@const caseIndex = node.caseIndex}
@@ -1517,6 +1619,36 @@
 					<div data-construire-case={caseIndex}>
 						{#key node.source}
 							<Yohaku
+								{node}
+								expected={flashMode ? undefined : expected}
+								answer={{
+									value: state?.value ?? '',
+									isCorrect: flashMode ? null : (state?.isCorrect ?? null),
+									disabled: flashMode || effectiveDisabled,
+									onChange: (value) => handleInputChange(caseIndex, value)
+								}}
+							/>
+						{/key}
+					</div>
+				{/if}
+			{:else if node.type === 'echiquier' && node.caseIndex !== undefined && node.spec !== null}
+				<!-- Échiquier : l'élève construit le tableau avec des listes, le tableau en JSON est la réponse -->
+				{@const caseIndex = node.caseIndex}
+				{@const state = inputStates[caseIndex]}
+				{@const expected = blanks[caseIndex]?.expectedAnswer}
+				{#if showCorrectAnswers}
+					<!-- Bonne réponse : le tableau de l'auteur, l'ordre ne compte pas -->
+					<BuildAnswer
+						kind="echiquier"
+						source={node.source}
+						answer={null}
+						status="solution"
+						expected={expected === undefined ? undefined : [expected]}
+					/>
+				{:else}
+					<div data-construire-case={caseIndex}>
+						{#key node.source}
+							<Echiquier
 								{node}
 								expected={flashMode ? undefined : expected}
 								answer={{
@@ -1792,6 +1924,30 @@
 							{@render signTableCellContent(first, hidden)}
 						{/snippet}
 					</VariationTable>
+				{/if}
+			{:else if node.type === 'schema-barres' && isSchemaToFill(node)}
+				<!-- Schéma en barres à compléter : une case par nombre caché (N, N + 1…, ordre
+				     de lecture), posée dans le dessin. Flash : cadres vides ; bonne réponse :
+				     nombres écrits -->
+				{#if flashMode}
+					<SchemaBarres {node} />
+				{:else if showCorrectAnswers}
+					<SchemaBarres
+						{node}
+						fill={(node.spec?.cases ?? []).map(
+							(_, k) =>
+								blanks[node.caseIndex + k]?.expectedAnswerLatex ??
+								blanks[node.caseIndex + k]?.expectedAnswer ??
+								''
+						)}
+					/>
+				{:else}
+					{@const first = node.caseIndex}
+					<SchemaBarres {node}>
+						{#snippet cell(rank: number)}
+							{@render schemaCellContent(first + rank)}
+						{/snippet}
+					</SchemaBarres>
 				{/if}
 			{:else if node.type === 'image'}
 				<ImageDisplay

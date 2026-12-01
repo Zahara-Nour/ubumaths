@@ -97,6 +97,13 @@ const OUTAGE_KEYS: OutageKey[] = ['proofs', 'verifs', 'guards', 'push'];
 const TEST_STATUSES: TestStatus[] = ['green', 'red', 'flaky', 'skipped'];
 /** Préfixe d'un fichier de test qui ne se charge pas (rouge sans test à rejouer). */
 export const LOAD_ERROR = 'erreur de chargement ›';
+/**
+ * Moteurs que la nuit ne joue pas. WebKit (iPhone, Safari) faisait planter WindowServer
+ * sous macOS 27.2.1 (nuits du 2026-11-29 et du 2026-11-30, session graphique fermée,
+ * nuit tuée) ; la nuit du 2026-12-01, sans lui, a fini. David, 2026-12-01 : nuit sans
+ * WebKit, à remettre quand Playwright 1.66 aura un WebKit pour macOS 27.
+ */
+export const NIGHT_SKIPPED_ENGINES: readonly string[] = ['webkit'];
 
 const STEP_NAMES = {
 	proofs: 'preuves des écarts pas jouées',
@@ -389,13 +396,30 @@ export function mergeReplay(
 	return merged;
 }
 
+/** Mois abrégés d'une notification (sans barre oblique ni point suivi d'une lettre) */
+const MONTHS = [
+	'janv.',
+	'févr.',
+	'mars',
+	'avr.',
+	'mai',
+	'juin',
+	'juil.',
+	'août',
+	'sept.',
+	'oct.',
+	'nov.',
+	'déc.'
+];
+
 /** La phrase de la notification : un nombre, rien du contenu (ntfy est un service extérieur). */
 export function notificationPhrase(reds: string[], died: string | null = null): string {
 	const n = reds.length;
 	const bilan = `bilan de la nuit à lire (${n} ${n > 1 ? 'rouges nouveaux' : 'rouge nouveau'})`;
 	if (died === null) return bilan;
+	// « 28 nov. », jamais « 28/11 » : `pnpm prevenir` refuse une barre oblique (un chemin)
 	const [, month, day] = died.split('-');
-	const dead = `nuit du ${day}/${month} morte en route`;
+	const dead = `nuit du ${Number(day)} ${MONTHS[Number(month) - 1] ?? month} morte en route`;
 	return n === 0 ? `${dead}, sans bilan` : `${dead} ; ${bilan}`;
 }
 
@@ -581,4 +605,17 @@ export function parseArgs(args: string[]): Args | null {
 	if (!args.includes('--lancer')) return null;
 	if (args.some((a) => a !== '--lancer' && a !== '--essai')) return null;
 	return { command: 'run', trial: args.includes('--essai') };
+}
+
+/**
+ * Arguments de Playwright de la nuit : `NUIT_VERIFS` tel quel s'il nomme ses projets
+ * (`--project`), sinon les projets dont le moteur n'est pas sauté, devant lui.
+ */
+export function nightVerifsArgs(
+	filter: readonly string[],
+	projects: readonly { name: string; engine: string }[]
+): string[] {
+	if (filter.some((arg) => arg === '--project' || arg.startsWith('--project='))) return [...filter];
+	const played = projects.filter((project) => !NIGHT_SKIPPED_ENGINES.includes(project.engine));
+	return [...played.map((project) => `--project=${project.name}`), ...filter];
 }

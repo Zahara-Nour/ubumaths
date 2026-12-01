@@ -11,7 +11,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (`.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -89,7 +89,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/piece-lines.ts`            | La carte d'une fonction par morceaux au repos : un morceau par ligne, derrière l'accolade (`restingLinesOf`, LaTeX régénéré depuis l'arbre)                                                                                |
 | `src/lib/atelier/draft-hint.ts`             | Le « Modèle : » d'une définition de fonction sous le champ de la console : `g(t) = t² sur [0;3]`, puis, « sur » tapé, `[a;b], ]a;b[, [0;+∞[`                                                                               |
 | `src/lib/atelier/reciprocal.ts`             | La carte `f⁻¹` et `.réciproque` : f passée au moteur, paramètres gardés en lettres, refus en français                                                                                                                      |
-| `src/lib/atelier/limit.ts`                  | `.limite EXPR en POINT` : point lu (côté, infini, `en x=1`), `evaluateLimit`, réponse en formule                                                                                                                           |
+| `src/lib/atelier/limit.ts`                  | `.limite EXPR en POINT` : ce que l'Atelier ajoute (fonction ou suite citée, ensemble choisi, valeur après `en`, étapes) au calcul du registre (`mathAST/cli/core/limit-answer.ts`) ; réponse en formule                    |
 | `src/lib/atelier/limit-steps.ts`            | `.limite` : « Comment ? » (`limitSteps`), garde de concordance dans `limit-steps-check.ts`                                                                                                                                 |
 | `src/lib/atelier/constant.ts`               | La valeur d'une constante (curseurs, premier terme d'une suite)                                                                                                                                                            |
 | `src/lib/atelier/list-cited.ts`             | Refus d'une liste citée comme un nombre (`listCitedMessage`)                                                                                                                                                               |
@@ -118,33 +118,31 @@ Ceux du code et de l'interface :
 
 **Vue Calcul** (saisie, commandes, historique) :
 
-| Fichier                                     | Rôle                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/atelier/calcul.ts`                 | **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`)                                                                                                                                                                                                                                                                            |
-| `src/lib/atelier/desk.svelte.ts`            | `CalcDesk`, le pupitre : historique, actions venues du panneau, garder une ligne, rejeu                                                                                                                                                                                                                                                                                               |
-| `src/lib/atelier/commands.ts`               | Catalogue français des commandes (`commandCatalog`, `resolveCommand`, `suggestFor`)                                                                                                                                                                                                                                                                                                   |
-| `src/lib/atelier/help.ts`                   | `.aide` pour l'élève (`studentHelpText`) ; l'aide du moteur derrière `.aide dev`                                                                                                                                                                                                                                                                                                      |
-| `src/lib/atelier/listing.ts`                | `.valeurs` et `.fonctions` : les cartes du panneau, en français (`valuesListing`, `functionsListing`)                                                                                                                                                                                                                                                                                 |
-| `src/lib/atelier/render.ts`                 | Rendu d'un résultat du moteur en LaTeX, sans jamais reparser la sortie texte                                                                                                                                                                                                                                                                                                          |
-| `src/lib/mathAST/cli/core/decimal-comma.ts` | Virgule décimale à l'affichage, refus des virgules ambiguës à la saisie : la traduction commune à la porte du registre (`cli/core/door.ts`, ADR 0046) et aux objets propres à l'atelier ; sorti de `atelier/` le 2026-11-29. L'argument d'une commande et la ligne de calcul de `calcul.ts` passent par la porte elle-même (`readTypedPart` : refus puis traduction, d'un seul appel) |
-| `src/lib/atelier/simplify-steps.ts`         | `.simplifier` par étapes (`simplifySteps`)                                                                                                                                                                                                                                                                                                                                            |
-| `src/lib/atelier/factor-steps.ts`           | `.factoriser` par étapes (`factorSteps`)                                                                                                                                                                                                                                                                                                                                              |
-| `src/lib/atelier/expand.ts`                 | `.développer` : refus et messages (`expandExpression`) ; réponse et « Comment ? » par `explainExpansion`                                                                                                                                                                                                                                                                              |
-| `src/lib/atelier/derive-steps.ts`           | `.dériver` et « Dériver » expliqués (`deriveSteps`)                                                                                                                                                                                                                                                                                                                                   |
-| `src/lib/atelier/solve-steps.ts`            | `.résoudre` par étapes (`solveSteps`)                                                                                                                                                                                                                                                                                                                                                 |
-| `src/lib/atelier/solve-steps-check.ts`      | Garde-fou : une conclusion d'étapes que les nombres démentent n'est pas montrée                                                                                                                                                                                                                                                                                                       |
-| `src/lib/atelier/variations-steps.ts`       | `.variations` et « Variations » : tableau et détail (`variationsRendering`)                                                                                                                                                                                                                                                                                                           |
-| `src/lib/atelier/steps-summary.ts`          | Interrupteur « Résumé / Détaillé » : `summaryOf`, choix retenu dans le navigateur                                                                                                                                                                                                                                                                                                     |
-| `src/lib/atelier/steps-loader.ts`           | Le composant des étapes (`GeneratedStepsCorrection`) chargé au premier « Comment ? » (`lazyLoader`, `src/lib/utils/lazy-loader.svelte.ts`)                                                                                                                                                                                                                                            |
-| `src/lib/atelier/copy-text.ts`              | « Copier » d'une ligne : la réponse en texte lisible depuis son LaTeX (`readableText`, `answerToCopy`)                                                                                                                                                                                                                                                                                |
-| `src/lib/atelier/point-drag-mode.ts`        | Réglage « Déplacement des points » (aimanté / fluide), retenu dans le navigateur                                                                                                                                                                                                                                                                                                      |
-| `src/lib/atelier/input-mode.ts`             | Réglage « Saisie dans Calcul » (texte / écriture mathématique), retenu dans le navigateur                                                                                                                                                                                                                                                                                             |
-| `src/lib/atelier/console-key.ts`            | Raccourcis de la console : touche sous Échap (par `event.code`, hors d'un champ), Ctrl+Entrée                                                                                                                                                                                                                                                                                         |
-| `src/lib/atelier/natural-input.ts`          | Écriture mathématique : règles des mots, complétion, LaTeX du champ ↔ texte de Calcul (`calcTextOf`)                                                                                                                                                                                                                                                                                  |
-| `src/lib/atelier/virtual-keyboard.ts`       | Clavier virtuel de l'écriture mathématique : onglets « Calcul » et « Commandes »                                                                                                                                                                                                                                                                                                      |
-| `src/lib/atelier/domain-steps.ts`           | `.domaine` : réponse `D = …` et « Comment ? » (`domainLine`)                                                                                                                                                                                                                                                                                                                          |
-| `src/lib/atelier/domain-steps-check.ts`     | Garde-fou : l'ensemble conclu par les étapes est, par valeur, le domaine du moteur (`sameDomainByValue`)                                                                                                                                                                                                                                                                              |
-| `src/lib/atelier/tidy-terms.ts`             | Ré-export de `tidyTerms` (vit dans `src/lib/mathAST/tidy/terms.ts`)                                                                                                                                                                                                                                                                                                                   |
+- `src/lib/atelier/calcul.ts` — **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`)
+- `src/lib/atelier/desk.svelte.ts` — `CalcDesk`, le pupitre : historique, actions venues du panneau, garder une ligne, rejeu
+- `src/lib/atelier/commands.ts` — Catalogue français des commandes (`commandCatalog`, `resolveCommand`, `suggestFor`)
+- `src/lib/atelier/help.ts` — `.aide` pour l'élève (`studentHelpText`) ; l'aide du moteur derrière `.aide dev`
+- `src/lib/atelier/listing.ts` — `.valeurs` et `.fonctions` : les cartes du panneau, en français (`valuesListing`, `functionsListing`)
+- `src/lib/atelier/render.ts` — Rendu d'un résultat du moteur en LaTeX, sans jamais reparser la sortie texte
+- `src/lib/mathAST/cli/core/decimal-comma.ts` — Virgule décimale à l'affichage, refus des virgules ambiguës à la saisie : la traduction commune à la porte du registre (`cli/core/door.ts`, ADR 0046) et aux objets propres à l'atelier ; sorti de `atelier/` le 2026-11-29. L'argument d'une commande et la ligne de calcul de `calcul.ts` passent par la porte elle-même (`readTypedPart` : refus puis traduction, d'un seul appel)
+- `src/lib/atelier/simplify-steps.ts` — `.simplifier` par étapes (`simplifySteps`)
+- `src/lib/atelier/factor-steps.ts` — `.factoriser` par étapes (`factorSteps`) ; le calcul est celui du registre (`mathAST/pedagogical-simplify/factor-answer.ts`)
+- `src/lib/atelier/expand.ts` — `.développer` (`expandExpression`) : résumé des étapes et bouton ; refus, messages et réponse par le calcul du registre (`mathAST/pedagogical-simplify/expand-answer.ts`, sur `explainExpansion`)
+- `src/lib/atelier/derive-steps.ts` — `.dériver` et « Dériver » expliqués (`deriveSteps`)
+- `src/lib/atelier/solve-steps.ts` — `.résoudre` par étapes (`solveSteps`)
+- `src/lib/atelier/solve-steps-check.ts` — Garde-fou : une conclusion d'étapes que les nombres démentent n'est pas montrée
+- `src/lib/atelier/variations-steps.ts` — `.variations` et « Variations » : tableau et détail (`variationsRendering`)
+- `src/lib/atelier/steps-summary.ts` — Interrupteur « Résumé / Détaillé » : `summaryOf`, choix retenu dans le navigateur
+- `src/lib/atelier/steps-loader.ts` — Le composant des étapes (`GeneratedStepsCorrection`) chargé au premier « Comment ? » (`lazyLoader`, `src/lib/utils/lazy-loader.svelte.ts`)
+- `src/lib/atelier/copy-text.ts` — « Copier » d'une ligne : la réponse en texte lisible depuis son LaTeX (`readableText`, `answerToCopy`)
+- `src/lib/atelier/point-drag-mode.ts` — Réglage « Déplacement des points » (aimanté / fluide), retenu dans le navigateur
+- `src/lib/atelier/input-mode.ts` — Réglage « Saisie dans Calcul » (texte / écriture mathématique), retenu dans le navigateur
+- `src/lib/atelier/console-key.ts` — Raccourcis de la console : touche sous Échap (par `event.code`, hors d'un champ), Ctrl+Entrée
+- `src/lib/atelier/natural-input.ts` — Écriture mathématique : règles des mots, complétion, LaTeX du champ ↔ texte de Calcul (`calcTextOf`)
+- `src/lib/atelier/virtual-keyboard.ts` — Clavier virtuel de l'écriture mathématique : onglets « Calcul » et « Commandes »
+- `src/lib/atelier/domain-steps.ts` — `.domaine` : réponse `D = …` et « Comment ? » (`domainLine`)
+- `src/lib/atelier/domain-steps-check.ts` — Garde-fou : l'ensemble conclu par les étapes est, par valeur, le domaine du moteur (`sameDomainByValue`)
+- `src/lib/atelier/tidy-terms.ts` — Ré-export de `tidyTerms` (vit dans `src/lib/mathAST/tidy/terms.ts`)
 
 **Statistiques et probabilités** (commandes servies par l'atelier, pas par le moteur) :
 
@@ -856,8 +854,8 @@ vide (k = 6). », « réduit à un point (k = 5) », « √x n'est pas défini s
 
 **La réciproque** (lot 3 de [atelier-reciproque-phase0.md](../archive/wip/atelier-reciproque-phase0.md),
 R1-R4) : le bouton « Réciproque » de la carte d'une fonction et `.réciproque f [sur I]` donnent la
-MÊME ligne (`reciprocalResult`, `src/lib/atelier/reciprocal.ts`) — réponse `f⁻¹(x) = …, f⁻¹ : départ
-→ arrivée` (R4), étapes de `computeReciprocal` (R3, [mathast/reciproque.md](mathast/reciproque.md))
+MÊME ligne (`reciprocalResult`, `src/lib/atelier/reciprocal.ts`) — réponse `f⁻¹(x) = …, départ
+→ arrivée` (R4 ; sans `f⁻¹ :` devant les ensembles depuis le 2026-11-30), étapes de `computeReciprocal` (R3, [mathast/reciproque.md](mathast/reciproque.md))
 — et créent la carte `f⁻¹` (`createReciprocal`), sans changer de vue ; déjà là, elle est mise à
 jour, pas doublée. L'intervalle : celui tapé après « sur » (rangé dans `reciprocalOn`) CROISÉ avec
 l'ensemble de f, recroisé à chaque recalcul (f redéfinie n'est jamais écrasée) — vide : « f n'est
@@ -891,7 +889,17 @@ ne propose pas `α = 2`, qui ne définit rien (lu comme un test d'égalité). **
 (`--color-muted-foreground`), en pointillés, tracée d'office par `syncPlots` quand f ET sa carte
 `f⁻¹` sont tracées et sans erreur ; retirée dès que l'une est masquée, supprimée ou en erreur. Pas
 une carte : elle n'existe que dans le grapheur, rien n'est sauvegardé. Une **expression** (`.réciproque 2x+3`) donne la ligne
-seule, sans carte. **Paramètres** (cas 1 de David) : f cite des valeurs (`a x + b`, curseurs) →
+seule, sans carte. **Au registre depuis le 2026-11-30** (`registre-reference`, Q1) : cette ligne
+est le calcul de `mathAST/cli/core/reciprocal-answer.ts`, que la commande `reciprocal` du registre
+appelle aussi (`reciproque-registre.test.ts` garde que les deux rendent la même chose). La réponse
+dit la formule et **toujours ses deux ensembles**, départ → arrivée (`(x−3)/2, ℝ → ℝ` ; une
+fonction et sa réciproque n'ont pas le même domaine) ; **sans nom donné, ni `f` ni `f⁻¹`**
+(réponse, étapes, refus : « Cette fonction n'est pas bijective… par exemple .réciproque x^2 sur
+[0 ; +∞[ »), et une fonction nommée garde le sien (`.réciproque f` → `f⁻¹(x) = (x−3)/2, ℝ → ℝ`).
+La lettre tapée est gardée, texte compris (`.réciproque 3t-1` → `(t+1)/3`) ; une équation est
+refusée (« On cherche la réciproque d'une fonction, pas d'une équation. ») ; « sur » sans
+intervalle aussi (« Il manque l'intervalle après « sur »… »). `avec` / `dans` ne sont pas lus
+(écart V154). L'Atelier garde ce qui lui est propre : la carte, les curseurs, `f⁻¹` citée. **Paramètres** (cas 1 de David) : f cite des valeurs (`a x + b`, curseurs) →
 la réciproque est jugée avec leurs valeurs actuelles, puis écrite avec leurs lettres quand le
 solveur résout `y = a x + b` et que sa solution coïncide, valeurs remplacées, sur des points du
 départ (`(x − b)/a`) ; sinon la formule garde les nombres (`a eˣ` → `ln(x/2)`, recalculée à chaque
@@ -1436,11 +1444,11 @@ lettres ») est refusé aussi. Test : `src/lib/atelier/__tests__/fonction-sans-p
 
 **Trois sources de commandes**, réunies par `commandCatalog` (`src/lib/atelier/commands.ts`) :
 
-| Source                     | Où                            | Exemples                                                                             |
-| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------ |
-| registre du moteur         | `WebReplEngine.getCommands()` | `.dériver`, `.résoudre`, `.intégrer`, `.variations`, `.taylor`                       |
-| branchées hors registre    | table `OFF_REGISTRY`          | `.convertir`, `.stats`, `.ajustement`, `.exact`, `.décimal`                          |
-| servies par l'atelier seul | `ATELIER_ONLY_COMMANDS`       | `.factoriser`, `.développer`, `.réciproque`, `.limite`, `.simuler`, `.relever`, lois |
+| Source                     | Où                            | Exemples                                                                                                               |
+| -------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| registre du moteur         | `WebReplEngine.getCommands()` | `.dériver`, `.résoudre`, `.intégrer`, `.variations`, `.taylor`                                                         |
+| branchées hors registre    | table `OFF_REGISTRY`          | `.convertir`, `.stats`, `.ajustement`, `.exact`, `.décimal`                                                            |
+| servies par l'atelier seul | `ATELIER_ONLY_COMMANDS`       | `.factoriser`, `.développer` (aussi au registre : même calcul), `.réciproque`, `.limite`, `.simuler`, `.relever`, lois |
 
 La table `TRANSLATIONS` donne pour chaque commande son nom français, sa description, son exemple
 et sa rubrique de `.aide` (`HelpSection`) ; **son ordre est l'ordre du catalogue**. Les commandes
@@ -1545,7 +1553,13 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > (`domain-guard.ts`), les étapes, le réglage, et sa phrase « pour simplifier, écris
 > « .simplifier … » ». Garde « le registre répond comme l'Atelier » :
 > `mathAST/cli/web/__tests__/hypotheses.test.ts` et le groupe « hypothèses » du corpus.
-> `.factoriser` et `.développer` ne sont pas au registre : l'Atelier leur applique le même verdict.
+> `.factoriser` et `.développer` sont au registre depuis le 2026-11-29 (Q1 de `registre-reference`,
+> commandes `factor` et `expand`) : le calcul vit dans `pedagogical-simplify/factor-answer.ts` et
+> `expand-answer.ts`, appelé par la commande ET par l'Atelier (`factor-steps.ts`, `expand.ts`), qui
+> n'y ajoute que la lecture de la ligne, le résumé des étapes et le bouton. Le registre lit leur
+> `avec` / `dans` ; rien à faire ou pas su → une phrase sans `answer`, qui n'est pas un refus.
+> Garde : `atelier/__tests__/factoriser-developper-registre.test.ts` et les groupes `factoriser`,
+> `développer` du corpus.
 >
 > **`.dériver` (PR H-b, 2026-11-29)** dit la restriction de f que l'écriture de f′ a **effacée**,
 > à la forme du bouton : `.dériver (x^2-1)/(x+1)` → `1, pour x ≠ −1` ; `.dériver ln(x)` →
@@ -1560,6 +1574,89 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > (`conditionsLeft`, `derivativeUnder` de `calcul.ts`), le bouton « Dériver » d'une carte dit la
 > même mention, la carte `f′` porte l'expression seule. Les étapes aboutissent à la dérivée seule.
 > Vérification à l'écran : `e2e/verifs/atelier-deriver-restriction.spec.ts`.
+>
+> **`.dériver f` garde le nom de la fonction (2026-11-30, demande de David)** : une fonction citée
+> par son nom **seul** (`f`, `f(x)`, `f'`, dans sa lettre) répond `f'(x) = 2x` — réponse et texte
+> de la ligne (plus de `d/dx((x^2)) = 2x`) ; `.dériver f'` répond `f''(x) = …`, g(t) = t³ répond
+> `g'(t) = 3t²`, la restriction suit (`f'(x) = 1/x, pour x > 0`, ôtée par `avec x > 0`). Une
+> **expression** rend la dérivée seule : `.dériver 2x+3`, `.dériver f(x)+1`, `.dériver f(2x)`,
+> `.dériver f(t)` pour f définie en x. Le registre fait de même pour les fonctions de sa session
+> (`.def f(x) = …`) ; l'Atelier, qui remplace f par sa formule avant de l'appeler, pose le nom
+> lui-même (`derivativeNameOf` de `calcul.ts`), par le même module
+> (`mathAST/cli/core/derivative-name.ts` : `typedFunctionName`, `namesTheFunction`,
+> `namedDerivative`, qui préfixe aussi la réponse du champ `restriction`). Les étapes et la carte
+> `f′` ne changent pas ; « Copier » rend la formule sans le nom (§ Copier une réponse). Tests :
+> `deriver-nommee-registre.test.ts` ; écran : `e2e/verifs/atelier-deriver-nommee.spec.ts`.
+>
+> **Fonctions de la session du registre** (2026-11-30). L'Atelier garde ses objets et remplace
+> toujours f par sa formule avant d'appeler le registre ; rien ne change pour lui. Le registre
+> seul (calculatrice, `pnpm math`) lit désormais la ligne `f(x) = 2x+3` comme une définition et
+> déplie lui-même une fonction de sa session dans toutes ses commandes
+> (`mathAST/cli/core/session-functions.ts`, détail dans
+> [mathast/README.md](mathast/README.md)) : `.intégrer f`, `.résoudre f(x) = 4`, `.domaine f`
+> répondent comme dans l'Atelier. « sur », « pour », « si » derrière la formule restent propres
+> à l'Atelier. Tests : `definition-registre.test.ts`.
+>
+> **Termes d'une récurrence en valeur exacte** (écart V159, 2026-12-01). `u(5)` d'une
+> récurrence, dans Calcul comme au registre, s'itère en fractions tant que chaque terme est un
+> rationnel d'au plus 1 000 caractères (`exactTermOf`, `engine.ts`, sur
+> `mathAST/cli/core/recurrence-exact.ts`) : `u(60)` de `u(n+1) = 2u(n)` répond
+> `1152921504606846976`, `u(n+1) = u(n)/3` répond `1/9`, une suite écrite en décimaux répond le
+> décimal exact (`5,90625`). Sans valeur exacte (`√`, terme trop long), `recurrenceTermsIn`
+> garde le flottant de `termsOf` (15 chiffres) et la ligne se dit « ≈ », sans « Valeur
+> approchée » à côté ; mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), elle montre le décimal à 4 décimales,
+> comme une mesure. La grille et le tableau de valeurs gardent leurs décimaux (`termsOf`).
+>
+> **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
+> détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
+> comme une récurrence d'ordre 1 (rangée dans `EvalState.recurrences`, jamais reçue de
+> l'Atelier), calcule ses termes (`u(5)`, `u_5`), lit `u_n` et `u_{n+1}` comme `u(n)` et
+> `u(n+1)` dans les commandes et refuse une récurrence citée dans une commande, avec les
+> messages de l'Atelier. Trois écritures valent **aussi dans l'Atelier** (`calcul.ts`, mêmes
+> lecteurs de texte que le registre) : l'écriture du cours `u_n = 2n+1` et
+> `u_{n+1} = 0,5u_n+3` définit la suite (`withCallNotation` ; avant : `faux`) ; le premier terme
+> d'une récurrence s'écrit, sur la ligne (`u(n+1) = 2u(n)+1 avec u(0) = 3`) ou seul ensuite
+> (`u(0) = 3`, `u_0 = 3`, `recurrenceFirstTerm` : rang 0 ou 1 seulement, u déjà récurrente —
+> un autre rang ou une suite explicite restent un test d'égalité) ; `.limite u` sans « en … »
+> d'une suite explicite répond la limite en +∞ (`limit.ts` ; une récurrence : le refus de
+> `.limite u en +∞`). Un premier terme écrit sur la ligne est vérifié AVANT de créer la carte
+> (`firstTermValue`, règle S1 : un nombre ou le nom d'une valeur — `avec u(0) = 1/3` est refusé
+> et ne crée rien). Le registre, lui, accepte `1/3` et refuse comme l'Atelier un nom déjà pris
+> (« « f » est déjà une fonction… », « « a » est déjà un nombre… », « u_0 existe déjà… »), la
+> dérivée et la réciproque d'une suite (« « u » est une suite : elle ne se dérive pas. »). La
+> carte garde ses champs « premier terme » et « à partir du rang ». Tests :
+> `suites-registre.test.ts`.
+>
+> **Une suite explicite se lit sur les rangs entiers** (écart V158, 2026-12-01 ; un seul code
+> pour le registre et l'Atelier, détail dans [mathast/README.md](mathast/README.md)).
+> `.variations u` (ou `u(n)`, `u_n`) d'une suite explicite ne dérive plus : la ligne répond la
+> différence `u(n+1) − u(n)`, et sa note le signe sur les rangs, la conclusion et la limite en
+> +∞ (`n^2-4n` : « décroissante jusqu'au rang 2, croissante à partir du rang 2 ; plus petit
+> terme u(2) = -4 » ; `n^2-5n` : « plus petit terme u(2) = u(3) = -6 » ; `(-1)^n` : « ni croissante ni
+> décroissante : u(1) < u(0) et u(2) > u(1) »). Signe non trouvé (`sqrt(n)`, `ln(n)`) : refus,
+> jamais l'étude sur ℝ. `.résoudre` d'une ligne qui appelle une suite au rang n
+> (`sequenceCommand`, `calcul.ts`) garde les étapes de la résolution sur ℝ puis répond sur les
+> rangs : `S = {5}`, « aucun rang » (note : « n = 3/2 n'est pas un entier. »), `n ≥ 50`,
+> `1 ≤ n ≤ 3`, « tous les rangs », `dans [0;200]` → `50 ≤ n ≤ 200`. Le premier rang est 0, ou
+> celui qui suit le dernier terme inexistant ; il s'écrit alors dans la réponse
+> (`2 ≤ n ≤ 10`) et dans la note (« u est étudiée à partir du rang 2 : u(1) n'existe pas. »).
+> Dans l'Atelier, le rang de départ réglé sur la carte (« à partir du rang ») compte aussi : le
+> premier rang est le plus grand des deux.
+> Quand ni les rangs ni le seuil en ln (`2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64`, inchangé) ne
+> répondent, la ligne est refusée : l'Atelier ne retombe plus sur ℝ. Inchangés : expression
+> nue (`.variations n^2-4n`), fonction de x, récurrence (refus).
+>
+> **Terme trop long d'une récurrence** (écart V160, 2026-12-01). Fini mais hors de portée d'un
+> flottant (`u(n+1) = u(n)^2`, `u(0) = 2`, `u(12)`), il répond en écriture scientifique, 15
+> chiffres (`≈ 1,04438888141315 × 10^1233`, `largeApproximationOf`), tant que le rationnel exact
+> tient en 20 000 chiffres ; au-delà, « u(500) est trop grand pour être calculé. » (plus « la
+> suite diverge »), et un terme qui n'est pas un réel : « u(k) ne se calcule pas : un des
+> termes jusqu'à lui n'est pas un nombre réel. »
+>
+> **Note de redéfinition** (2026-12-01). `f(x) = 0` tapée quand f existe change la carte et la
+> ligne porte la note du registre (`redefinitionNote`) : « f est remplacée (elle valait x^2).
+> Pour résoudre : .résoudre x^2 = 0 » ; rien si la formule est la même, sans « Pour résoudre »
+> pour une suite. Tests : `suites-n-entier.test.ts`.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant
@@ -2230,8 +2327,10 @@ Chaque ligne qui a une réponse porte **« Copier »** (phase 0
 [atelier-copier-phase0.md](../archive/wip/atelier-copier-phase0.md), décisions de David du 2026-10-15) : la
 **réponse seule**, en **texte lisible** (`2√2`, `2x² + 5x − 3`, `S = ]−∞ ; −2[ ∪ ]2 ; +∞[`,
 `12,3 km`, `lim x→+∞ (1 + 1/x)ˣ = e`) ; la flèche ▾ propose **« Copier en LaTeX »**. La valeur
-approchée quand le bouton ≈ l'affiche (le « = » de tête tombe). Pas de bouton sur un refus ni sur
-une définition ; une ligne sans formule (`.stats`) copie son texte.
+approchée quand le bouton ≈ l'affiche (le « = » de tête tombe). Une dérivée nommée
+(`.dériver f` → `f′(x) = 2x`) copie la formule seule, `2x`, sans son nom ; sa condition
+(`, pour t > 0`) reste (`DERIVATIVE_HEADING`, demande de David du 2026-11-30). Pas de bouton sur un
+refus ni sur une définition ; une ligne sans formule (`.stats`) copie son texte.
 
 - Le texte vient du **LaTeX** de la ligne (`readableText`, `copy-text.ts`), jamais de `Entry.text`,
   souvent la sortie du terminal (`.résoudre` y met toute sa trace) ; la conversion de MathLive
@@ -2720,25 +2819,23 @@ L'état « en attente » reste pour un nom cité _avant_ d'être défini ; seule
 L'atelier ne calcule presque rien lui-même : il choisit le bon module et met la réponse en forme.
 Doc du moteur : [mathast/README.md](mathast/README.md).
 
-| Geste de l'élève                        | Module appelé                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| calculs, commandes du registre          | `WebReplEngine` (`src/lib/mathAST/cli/web/web-repl-engine.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| écrire une grandeur (`5 km`)            | `readNaturalQuantities` (`src/lib/atelier/natural-quantities.ts`) : « un nombre, une espace, une unité », puis tout terme de nombres (`10^3 m`, `2π m` ; une lettre reste de l'algèbre), calculs et valeurs seulement ; une durée composée reste juxtaposée (`2[h] 30[min]`, refusée collée à `*` ou `/`), [grandeurs.md](grandeurs.md)                                                                                                                                                                                                                                                                        |
-| grandeur dans le champ d'une carte      | `definitionFromField` / `fieldLatexOf` (`src/lib/atelier/mathfield.ts`) : la même lecture sur le LaTeX de MathLive (`2\,h\,30\,\min`) ; une durée composée est rangée juxtaposée (`2\unit{h}30\unit{min}`, lue en bloc par le parseur) et revient `2 h 30 min` (l'ancien rangement `(2[h]+30[min])` aussi ; dans un calcul : `(1 h + 30 min) × 2`, relu aussi, le × gardé) ; virgule de l'élève (`2{,}5`, valeurs et fonctions) ; une unité montrée par le champ reste une unité (`10^3 m`) ; une fraction de chiffres suivie d'une unité aussi, dans la forme compacte de MathLive (`\frac12\,m`, 2026-10-26) |
-| conversion d'un trait (`2,5 h en min`)  | `naturalConversion` / `convertNaturally` (`calcul.ts`) : un calcul sans `=`, « en », une unité du module → la grandeur calculée puis `.convertir`, même réponse ; la gauche est d'abord ESSAYÉE sur un moteur à part (`probeEngine`) : une ligne refusée ne change pas la dernière grandeur de l'élève ; gauche en erreur → son erreur, pas une grandeur → refus qui la cite. Avant le 2026-10-14 : un produit de lettres (« 2,5 h e n m i n »). Pas dans une définition (`d = … en min`)                                                                                                                      |
-| calcul avec des grandeurs, `.convertir` | `computeQuantity` / `convertQuantity` (`src/lib/mathAST/cli/quantities.ts`) : `tidy`, unité écrite d'abord — comme `{{eval}}` ; contrat : [grandeurs.md](grandeurs.md)                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `.simplifier`                           | `generatePedagogicalSimplifySteps`, intention `auto` (ADR 0007) : réduit ; le domaine gardé, une fraction de polynômes se simplifie derrière le bouton « Simplifier pour x ≠ −1 », factorisation et condition montrées (« Garder le domaine ») ; développe seulement si c'est plus court, ne factorise jamais le résultat (`2(x+3)`, `x²+2x+1` restent ; simplify-carte § 33) ; valeurs remarquables de sin, cos, tan avec leur étape, degrés compris (`x cos(π/3)` → `x/2`). Rien à simplifier : la ligne montre l'expression en LaTeX, sans étapes (avant : le bloc du terminal, « Hash: … »)                |
-| `.factoriser`                           | même pipeline, intention `factoriser`, niveau lycée (stratégies de l'ADR 0024 : identités à coefficients, Δ, racine évidente) ; aucun repli moteur : « je n'ai pas su » se dit                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `.développer`                           | même pipeline, intention `developper`, niveau lycée, pour la réponse ; le « Comment ? » rédigé à part (`pedagogical-simplify/expand-steps.ts`, voir « `.développer` en détail ») ; les valeurs remarquables d'abord, avec leur étape (`(x+cos(π/3))²` → `x² + x + 1/4`) ; aucun repli moteur : « rien à développer » se dit                                                                                                                                                                                                                                                                                    |
-| `.dériver`, « Dériver », `f′`           | `src/lib/mathAST/pedagogical-differentiation/` (règle nommée, sous-étapes)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `.réciproque`, « Réciproque », `f⁻¹`    | `computeReciprocal` (`src/lib/mathAST/reciprocal/`, [mathast/reciproque.md](mathast/reciproque.md)) ; lettres des paramètres : `solve` puis `textbookWriting`                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `.résoudre`, « Résoudre »               | `src/lib/mathAST/pedagogical-solve/`, vérifié par `solve-steps-check.ts` ; les valeurs remarquables d'abord, avec leur étape (`cos(π/3)x = 1` → `½x = 1`, puis « On multiplie par 2 »)                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `.intégrer`                             | réponse : `integration` (`integrate.command.ts`) ; « Comment ? » : `src/lib/mathAST/pedagogical-integration/` niveau lycée, vérifié par `integrate-steps-check.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `.domaine`                              | réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts`                                                                                                                                                                                                                                                                                                                                                                                            |
-| `.évaluer`                              | réponse : `eval.command.ts` — `substitute`, refus d'une valeur interdite (`forbiddenValue`, `mathAST/eval/forbidden-value.ts`, exact), puis `evaluate` ; la ligne est une formule (`evaluatedLine`, voir ci-dessous) ; « Comment ? » : `src/lib/mathAST/pedagogical-arithmetic/` niveau collège, vérifié par `evaluate-steps-check.ts`                                                                                                                                                                                                                                                                         |
-| `.limite`                               | réponse : `evaluateLimit` (`mathAST/limits`) ; « Comment ? » : `generatePedagogicalLimitSteps` (`src/lib/mathAST/pedagogical-limits/`) niveau lycée, vérifié par `limit-steps-check.ts`                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `.variations`, « Variations »           | `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b)                                                                                                                                                                                                                                                                                                                 |
-| syntaxe des commandes                   | `src/lib/mathAST/cli/core/variable-argument.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+- calculs, commandes du registre — `WebReplEngine` (`src/lib/mathAST/cli/web/web-repl-engine.ts`)
+- écrire une grandeur (`5 km`) — `readNaturalQuantities` (`src/lib/atelier/natural-quantities.ts`) : « un nombre, une espace, une unité », puis tout terme de nombres (`10^3 m`, `2π m` ; une lettre reste de l'algèbre), calculs et valeurs seulement ; une durée composée reste juxtaposée (`2[h] 30[min]`, refusée collée à `*` ou `/`), [grandeurs.md](grandeurs.md)
+- grandeur dans le champ d'une carte — `definitionFromField` / `fieldLatexOf` (`src/lib/atelier/mathfield.ts`) : la même lecture sur le LaTeX de MathLive (`2\,h\,30\,\min`) ; une durée composée est rangée juxtaposée (`2\unit{h}30\unit{min}`, lue en bloc par le parseur) et revient `2 h 30 min` (l'ancien rangement `(2[h]+30[min])` aussi ; dans un calcul : `(1 h + 30 min) × 2`, relu aussi, le × gardé) ; virgule de l'élève (`2{,}5`, valeurs et fonctions) ; une unité montrée par le champ reste une unité (`10^3 m`) ; une fraction de chiffres suivie d'une unité aussi, dans la forme compacte de MathLive (`\frac12\,m`, 2026-10-26)
+- conversion d'un trait (`2,5 h en min`) — `naturalConversion` / `convertNaturally` (`calcul.ts`) : un calcul sans `=`, « en », une unité du module → la grandeur calculée puis `.convertir`, même réponse ; la gauche est d'abord ESSAYÉE sur un moteur à part (`probeEngine`) : une ligne refusée ne change pas la dernière grandeur de l'élève ; gauche en erreur → son erreur, pas une grandeur → refus qui la cite. Avant le 2026-10-14 : un produit de lettres (« 2,5 h e n m i n »). Pas dans une définition (`d = … en min`)
+- calcul avec des grandeurs, `.convertir` — `computeQuantity` / `convertQuantity` (`src/lib/mathAST/cli/quantities.ts`) : `tidy`, unité écrite d'abord — comme `{{eval}}` ; contrat : [grandeurs.md](grandeurs.md)
+- `.simplifier` — `generatePedagogicalSimplifySteps`, intention `auto` (ADR 0007) : réduit ; le domaine gardé, une fraction de polynômes se simplifie derrière le bouton « Simplifier pour x ≠ −1 », factorisation et condition montrées (« Garder le domaine ») ; développe seulement si c'est plus court, ne factorise jamais le résultat (`2(x+3)`, `x²+2x+1` restent ; simplify-carte § 33) ; valeurs remarquables de sin, cos, tan avec leur étape, degrés compris (`x cos(π/3)` → `x/2`). Rien à simplifier : la ligne montre l'expression en LaTeX, sans étapes (avant : le bloc du terminal, « Hash: … »)
+- `.factoriser` — même pipeline, intention `factoriser`, niveau lycée (stratégies de l'ADR 0024 : identités à coefficients, Δ, racine évidente) ; aucun repli moteur : « je n'ai pas su » se dit
+- `.développer` — même pipeline, intention `developper`, niveau lycée, pour la réponse ; le « Comment ? » rédigé à part (`pedagogical-simplify/expand-steps.ts`, voir « `.développer` en détail ») ; les valeurs remarquables d'abord, avec leur étape (`(x+cos(π/3))²` → `x² + x + 1/4`) ; aucun repli moteur : « rien à développer » se dit
+- `.dériver`, « Dériver », `f′` — `src/lib/mathAST/pedagogical-differentiation/` (règle nommée, sous-étapes)
+- `.réciproque`, « Réciproque », `f⁻¹` — `computeReciprocal` (`src/lib/mathAST/reciprocal/`, [mathast/reciproque.md](mathast/reciproque.md)) ; lettres des paramètres : `solve` puis `textbookWriting`
+- `.résoudre`, « Résoudre » — `src/lib/mathAST/pedagogical-solve/`, vérifié par `solve-steps-check.ts` ; les valeurs remarquables d'abord, avec leur étape (`cos(π/3)x = 1` → `½x = 1`, puis « On multiplie par 2 »)
+- `.intégrer` — réponse : `integration` (`integrate.command.ts`) ; « Comment ? » : `src/lib/mathAST/pedagogical-integration/` niveau lycée, vérifié par `integrate-steps-check.ts`
+- `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts`
+- `.évaluer` — réponse : `eval.command.ts` — `substitute`, refus d'une valeur interdite (`forbiddenValue`, `mathAST/eval/forbidden-value.ts`, exact), puis `evaluate` ; la ligne est une formule (`evaluatedLine`, voir ci-dessous) ; « Comment ? » : `src/lib/mathAST/pedagogical-arithmetic/` niveau collège, vérifié par `evaluate-steps-check.ts`
+- `.limite` — réponse : `evaluateLimit` (`mathAST/limits`) ; « Comment ? » : `generatePedagogicalLimitSteps` (`src/lib/mathAST/pedagogical-limits/`) niveau lycée, vérifié par `limit-steps-check.ts`
+- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b)
+- syntaxe des commandes — `src/lib/mathAST/cli/core/variable-argument.ts`
 
 **`.résoudre` en détail** (`solve-steps.ts`). `generateEquationSteps` (niveau `college`) choisit
 le pipeline — premier degré, second degré, ou **valeur absolue** (`|2x+1|=5`, `3\left|x-1\right|=6`,
@@ -3148,9 +3245,17 @@ la réponse et les étapes. Tests : `developper-commande.test.ts`,
 `pedagogical-simplify/__tests__/expand-steps.test.ts`, `expand-explained.test.ts`.
 
 **`.limite` en détail** (`limit.ts`, PR 2 de `.limite`, syntaxe tranchée par David le
-2026-10-14, L1-L6). Servie par l'atelier (`ATELIER_ONLY_COMMANDS`), lue **avant** la substitution
+2026-10-14, L1-L6). **Au registre depuis le 2026-11-30** (`registre-reference`, Q1) : la lecture de
+`EXPR en POINT`, le calcul, les phrases et les refus vivent dans
+`mathAST/cli/core/limit-answer.ts`, que la commande `limit` du registre appelle aussi ; le registre
+rend la **valeur seule** (`2`, `+\infty`, Q-L1), l'Atelier la formule, et le texte des deux lignes
+dit la formule (`limite-registre.test.ts` garde que les deux rendent la même chose). `limit.ts` ne
+garde que ce qui est propre à l'Atelier : fonction ou suite citée par son nom, ensemble choisi,
+valeur lue après `en`, étapes. Une équation ou une inéquation est refusée (« On cherche la limite
+d'une expression, pas d'une équation. », Q-L2) ; `avec` / `dans` ne sont pas lus (écart V153).
+Servie par l'atelier (`ATELIER_ONLY_COMMANDS`), lue **avant** la substitution
 des noms : `en 0 à droite` n'est pas une expression, et `a` y serait le mot `à`. Le point
-(`readPoint`) : un nombre ou une valeur de l'atelier (`en 0,5`, `en a`, `en 1/2` écrit
+(`readLimitPoint`) : un nombre ou une valeur de l'atelier (`en 0,5`, `en a`, `en 1/2` écrit
 `\frac{1}{2}`), `en x=1` toléré ; le côté `0+`, `0^+`, `0^{+}`, `0 à droite` (et `-`,
 `à gauche`) ; l'infini `+∞`, `+inf`, `-∞`, `-inf`, `\infty`, et `∞` / `inf` seuls = +∞ (pas de
 côté à l'infini : refus). Un côté sur un point qui n'est pas un nombre seul s'écrit

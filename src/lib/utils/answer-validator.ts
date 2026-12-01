@@ -8,6 +8,7 @@
  * @module utils/answer-validator
  */
 
+import { isFuzzyTextMatch } from './text-answer.ts';
 import { isCombinatorialNotationLatex } from '#lib/questions/combinatorial-notation.ts';
 import type {
 	QuestionInstance,
@@ -44,6 +45,7 @@ import {
 	isNumberOrNumberFractionLatex,
 	isQuantityValueLatex,
 	forgotPercentSign,
+	forgotPercentSignOfProportion,
 	type ConstraintSeverity
 } from '#lib/mathAST/cosmetic-transforms.ts';
 import { extractUnitFromLatex } from '#lib/questions/units/parser.ts';
@@ -106,6 +108,11 @@ import {
 	labyrintheAnswerVerdict
 } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import { isYohakuAnswerCorrect, yohakuAnswerVerdict } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { isTableurAnswerCorrect, tableurAnswerVerdict } from '#lib/ubumark/utils/tableur-answer.ts';
+import {
+	echiquierAnswerVerdict,
+	isEchiquierAnswerCorrect
+} from '#lib/ubumark/utils/echiquier-answer.ts';
 import { isMotifAnswerCorrect, motifAnswerVerdict } from '#lib/ubumark/utils/motif-answer.ts';
 import {
 	isLineToRepresentBlank,
@@ -132,6 +139,7 @@ import {
 	isSignTableCell
 } from '#lib/questions/sign-table-case.ts';
 import { isImpossibleAnswer, isImpossibleExpected } from '#lib/questions/impossible-answer.ts';
+import { isRatioEqualityExpected, judgeRatioEquality } from '#lib/questions/ratio-equality.ts';
 
 // ============================================================================
 // CONSTRAINT CHECKING
@@ -338,6 +346,38 @@ function toNumericAnswer(userAnswer: string): number {
 }
 
 /**
+ * Instance en cours de correction, avec la réponse de chacune de ses cases
+ * (outil 80) : une règle `custom` y lit `case1`, `case2`… Posée à l'entrée de la
+ * correction (`validateBlanks`, `detailBlanks`), gardée par les copies `{ ...instance }`.
+ */
+type InstanceWithBlankAnswers = QuestionInstance & { readonly blankAnswers?: readonly string[] };
+
+/**
+ * L'instance, avec les réponses de toutes ses cases dans l'ordre du modèle : sans
+ * « x = » ni « ° » recopiés (comme la case jugée), LaTeX de la case de préférence
+ */
+function withBlankAnswers(
+	instance: QuestionInstance,
+	answers: string[],
+	latex: string[] | undefined
+): InstanceWithBlankAnswers {
+	const clean = withoutCopiedDecorations(answers, instance, latex);
+	return {
+		...instance,
+		blankAnswers: clean.answers.map((answer, i) => clean.latex?.[i] || answer)
+	};
+}
+
+/** Valeur de chaque case (`case1` = indice 0) ; une case vide ou illisible : `undefined` */
+function blankAnswerValues(instance: InstanceWithBlankAnswers): (number | undefined)[] | undefined {
+	return instance.blankAnswers?.map((answer) => {
+		if (!answer.trim()) return undefined;
+		const value = toNumericAnswer(answer);
+		return Number.isFinite(value) ? value : undefined;
+	});
+}
+
+/**
  * Échec d'une règle de validation. `authoredFeedback` : la `description` écrite
  * par l'auteur d'une règle `custom` qui a jugé un nombre (« Ce nombre n'est pas
  * un contre-exemple… ») — le seul message montré en mode `rulesSuffice`.
@@ -382,7 +422,9 @@ function evaluateValidationRules(
 		// Hypothèses de l'énoncé (ADR 0012), pour la règle `equivalent`
 		assumptions: instance.options?.answerAssumptions,
 		// Fonctions déclarées (`P'(2)`) et sens de `AB`, pour la règle `equivalent`
-		...readingOf(instance)
+		...readingOf(instance),
+		// Réponses des autres cases, pour `case1`, `case2`… d'une règle `custom` (outil 80)
+		blankAnswers: blankAnswerValues(instance)
 	};
 
 	// Evaluate each rule
@@ -396,7 +438,7 @@ function evaluateValidationRules(
 			// Message de l'auteur : seulement si la règle a VRAIMENT jugé un nombre
 			// (une saisie illisible rend la règle inévaluable, pas « fausse »)
 			if (
-				rule.type === 'custom' &&
+				(rule.type === 'custom' || rule.type === 'ensemble') &&
 				rule.description &&
 				result.reason === rule.description &&
 				Number.isFinite(ctx.numericAnswer)
@@ -411,77 +453,14 @@ function evaluateValidationRules(
 	return undefined;
 }
 
-// ============================================================================
-// FUZZY TEXT MATCHING
-// ============================================================================
-
-/**
- * Compute Levenshtein distance between two strings
- */
-function levenshteinDistance(a: string, b: string): number {
-	const m = a.length;
-	const n = b.length;
-	const dp: number[][] = Array.from({ length: m + 1 }, () => Array<number>(n + 1).fill(0));
-
-	for (let i = 0; i <= m; i++) dp[i][0] = i;
-	for (let j = 0; j <= n; j++) dp[0][j] = j;
-
-	for (let i = 1; i <= m; i++) {
-		for (let j = 1; j <= n; j++) {
-			if (a[i - 1] === b[j - 1]) {
-				dp[i][j] = dp[i - 1][j - 1];
-			} else {
-				dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
-			}
-		}
-	}
-
-	return dp[m][n];
-}
-
-/**
- * Normalize string for fuzzy comparison: lowercase + strip accents.
- * Le bruit de saisie n'est pas une faute : espaces supprimés, ponctuation finale
- * retirée, virgule décimale lue comme un point (« 3cm » = « 3 cm », « oui. » = « Oui »).
- */
-function normalizeForFuzzy(s: string): string {
-	return s
-		.trim()
-		.toLowerCase()
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.replace(/[.!?;:]+$/u, '')
-		.replace(/\s+/gu, '')
-		.replace(/,/g, '.');
-}
-
-/**
- * Nombre minimal de lettres du mot attendu pour tolérer une faute de frappe.
- * En dessous, une faute change le mot (« A » / « B », « pair » / « paire »).
- */
-const FUZZY_MIN_LETTERS = 5;
-
 /** Nombre seul dont le séparateur décimal n'a pas de chiffre après (`58,`) ou avant (`,5`) */
 const MALFORMED_BARE_NUMBER = /^[+-]?(?:\d+(?: \d+)*[.,]|[.,]\d+)$/;
 
-/**
- * Fuzzy text matching: case insensitive, accents ignored ; Levenshtein distance
- * <= 1 only when the expected word has at least FUZZY_MIN_LETTERS letters.
- */
-function isFuzzyTextMatch(userAnswer: string, expected: string): boolean {
-	const normalizedUser = normalizeForFuzzy(userAnswer);
-	const normalizedExpected = normalizeForFuzzy(expected);
-
-	// Empty answers must match exactly (prevent "" fuzzy-matching "a")
-	if (!normalizedUser || !normalizedExpected) {
-		return normalizedUser === normalizedExpected;
-	}
-
-	if (normalizedUser === normalizedExpected) return true;
-	// Mot court : égalité exigée (casse et accents mis à part)
-	const letterCount = normalizedExpected.match(/\p{L}/gu)?.length ?? 0;
-	if (letterCount < FUZZY_MIN_LETTERS) return false;
-	return levenshteinDistance(normalizedUser, normalizedExpected) <= 1;
+/** Case texte : l'attendu ou l'une des autres réponses justes (`alsoAccepted`, outil 101) */
+export function isTextBlankMatch(userAnswer: string, blank: InstanceBlank): boolean {
+	return [blank.expectedAnswer, ...(blank.alsoAccepted ?? [])].some((expected) =>
+		isFuzzyTextMatch(userAnswer, expected)
+	);
 }
 
 // ============================================================================
@@ -852,6 +831,42 @@ function acceptsExactDecimal(blank: InstanceBlank, latex: string): boolean {
 	return blank.acceptDecimal === true && isSimpleNumberLatex(latex);
 }
 
+/** Fin d'écriture en pourcentage : `%` (échappé ou non), espaces LaTeX après */
+const PERCENT_END = /\\?%(?:\s|\\[,;: ]|~)*$/;
+
+/**
+ * Case `acceptPercent` dont la réponse est le pourcentage d'un nombre simple
+ * (`12{,}5\,\%` pour `\frac{1}{8}`) : rend ce nombre, `null` sinon. Un pourcentage est
+ * une écriture d'une proportion (décision de David du 2026-11-30) ; la valeur, vérifiée
+ * avant, suffit. Attendu déjà en pourcentage : rien ne change (jugé comme avant).
+ */
+function percentOfSimpleNumber(blank: InstanceBlank, latex: string): string | null {
+	if (blank.acceptPercent !== true || PERCENT_END.test(blank.expectedAnswer)) return null;
+	const match = /^(.*?)(?:\s|\\[,;: ]|~)*\\?%(?:\s|\\[,;: ]|~)*$/.exec(latex.trim());
+	if (!match) return null;
+	const number = match[1].trim();
+	return isSimpleNumberLatex(number) ? number : null;
+}
+
+/**
+ * Symbole % oublié (« N'oublie pas le symbole % ») : attendu en pourcentage (`20` pour
+ * `20 %`), ou case `acceptPercent` dont la réponse, nombre simple, est le pourcentage
+ * de l'attendu (`12,5` pour `\frac{1}{8}`, accord de David du 2026-12-01). Une fraction
+ * (`\frac{25}{2}`) n'y a pas droit : suivie de %, elle reste refusée ; une case à
+ * précision, unité ou forme imposée non plus.
+ */
+function percentSignForgotten(blank: InstanceBlank, latex: string): boolean {
+	if (blank.type === 'text') return false;
+	if (forgotPercentSign(latex, blank.expectedAnswer)) return true;
+	// Précision, unité ou forme imposée : la réponse suivie de % n'y serait pas juste
+	if (blank.precision || blank.unit || blank.requiredForm) return false;
+	return (
+		blank.acceptPercent === true &&
+		isSimpleNumberLatex(latex.trim()) &&
+		forgotPercentSignOfProportion(latex, blank.expectedAnswer)
+	);
+}
+
 /**
  * Case `acceptDecimal` dont la réponse est un complexe écrit en décimaux (`0.5-0.5i`
  * pour `\frac{1-i}{2}`) : même règle que pour un réel (décision de David du 2026-10-05).
@@ -907,6 +922,12 @@ function validateBlankValue(
 	if (blank.construire === 'robot') return isRobotAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Grille yohaku : chaque ligne et chaque colonne donne son total, quel que soit le remplissage
 	if (blank.construire === 'yohaku') return isYohakuAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Formule de tableur : recalculée avec celle de l'auteur sur la grille et des grilles d'essai
+	if (blank.construire === 'tableur')
+		return isTableurAnswerCorrect(userAnswer, blank.expectedAnswer);
+	// Échiquier : mêmes en-têtes (ordre indifférent), chaque donnée à son croisement
+	if (blank.construire === 'echiquier')
+		return isEchiquierAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Motif à continuer : l'étape attendue, à une translation près
 	if (blank.construire === 'motif') return isMotifAnswerCorrect(userAnswer, blank.expectedAnswer);
 	// Labyrinthe : le chemin de l'élève, de l'entrée à une sortie par des cases qui suivent la règle
@@ -960,6 +981,11 @@ function validateBlankValue(
 	// Réponse hostile ou démesurée : fausse, sans être lue (garde Q58)
 	if (isAnswerTooComplex(userAnswer)) return false;
 
+	// Égalité de rapports de longueurs (Thalès) : comparée en noms de segments
+	if (isRatioEqualityBlank(blank, instance)) {
+		return judgeRatioEquality(userAnswer, blank.expectedAnswer).status === 'correct';
+	}
+
 	// Équation (droite, cercle) : jugée sur l'ensemble de points, une écriture à
 	// simplifier ou une forme exigée non respectée garde une valeur juste
 	if (blank.answerKind === 'equation') {
@@ -994,7 +1020,7 @@ function validateBlankValue(
 
 	// Inferred mode
 	if (blank.type === 'text') {
-		return isFuzzyTextMatch(userAnswer, blank.expectedAnswer);
+		return isTextBlankMatch(userAnswer, blank);
 	}
 
 	if (blank.unit?.expected) {
@@ -1055,7 +1081,8 @@ function roundingOnlyFeedback(
 		blank.answerKind === 'resolution' ||
 		blank.answerKind === 'droite-parametrique' ||
 		isCalculusBlank(blank) ||
-		blank.type === 'text'
+		blank.type === 'text' ||
+		isRatioEqualityBlank(blank, instance)
 	) {
 		return undefined;
 	}
@@ -1193,6 +1220,31 @@ function intervalBlankResult(
 		default:
 			return feedback ? { isCorrect: false, feedback } : { isCorrect: false };
 	}
+}
+
+/**
+ * Case « égalité de rapports de longueurs » (outil 68) : case maths ordinaire dont
+ * l'attendue est une égalité de rapports de segments, modèle en mode longueur.
+ */
+function isRatioEqualityBlank(blank: InstanceBlank, instance: QuestionInstance): boolean {
+	return (
+		blank.type !== 'text' &&
+		blank.type !== 'choice' &&
+		blank.answerKind === undefined &&
+		blank.construire === undefined &&
+		isRatioEqualityExpected(blank.expectedAnswer, instance.capitalPairs)
+	);
+}
+
+/** Verdict de `judgeRatioEquality` dans la forme de `validateSingleBlank` */
+function ratioEqualityBlankResult(
+	answer: string,
+	blank: InstanceBlank
+): ReturnType<typeof validateSingleBlank> {
+	const { status, feedback } = judgeRatioEquality(answer, blank.expectedAnswer);
+	if (status === 'correct') return { isCorrect: true, status: 'correct' };
+	if (status === 'empty') return { isCorrect: false, status: 'empty' };
+	return feedback ? { isCorrect: false, feedback } : { isCorrect: false };
 }
 
 /**
@@ -1689,9 +1741,23 @@ function judgeSingleBlank(
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}
 
+	// Formule de tableur : faux, le message dit sur quelle grille elle ne donne pas la valeur juste
+	if (blank.construire === 'tableur') {
+		const verdict = tableurAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
 	// Grille yohaku : faux, le message dit quelles lignes ou colonnes ne donnent pas leur total
 	if (blank.construire === 'yohaku') {
 		const verdict = yohakuAnswerVerdict(userAnswer, blank.expectedAnswer);
+		if (verdict.juste) return { isCorrect: true, status: 'correct' };
+		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
+	}
+
+	// Échiquier : faux, le message dit quels en-têtes manquent ou ne servent pas, ou quelles cases
+	if (blank.construire === 'echiquier') {
+		const verdict = echiquierAnswerVerdict(userAnswer, blank.expectedAnswer);
 		if (verdict.juste) return { isCorrect: true, status: 'correct' };
 		return verdict.message ? { isCorrect: false, feedback: verdict.message } : { isCorrect: false };
 	}
@@ -1801,6 +1867,11 @@ function judgeSingleBlank(
 		return { isCorrect: false, feedback: ANSWER_TOO_COMPLEX_FEEDBACK };
 	}
 
+	// Égalité de rapports de longueurs (Thalès) : chaîne à part, cf. questions/ratio-equality.ts
+	if (isRatioEqualityBlank(blank, instance)) {
+		return ratioEqualityBlankResult(userAnswerLatex || userAnswer, blank);
+	}
+
 	// Équation de droite ou de cercle : chaîne à part, cf. equations/equation-answer.ts
 	if (blank.answerKind === 'equation') {
 		return equationBlankResult(userAnswerLatex || userAnswer, blank);
@@ -1849,7 +1920,7 @@ function judgeSingleBlank(
 		// Plusieurs bonnes réponses : les règles, déjà passées, suffisent.
 		isCorrect = true;
 	} else if (blank.type === 'text') {
-		isCorrect = isFuzzyTextMatch(userAnswer, blank.expectedAnswer);
+		isCorrect = isTextBlankMatch(userAnswer, blank);
 	} else if (blank.unit?.expected) {
 		const result = validateQuantityAnswer(
 			userAnswer,
@@ -1911,10 +1982,7 @@ function judgeSingleBlank(
 
 	if (!isCorrect) {
 		// Pourcentage attendu, symbole oublié (`20` pour `20 %`) : faux, mais on dit pourquoi
-		if (
-			blank.type !== 'text' &&
-			forgotPercentSign(userAnswerLatex || userAnswer, blank.expectedAnswer)
-		) {
+		if (percentSignForgotten(blank, userAnswerLatex || userAnswer)) {
 			return { isCorrect: false, feedback: FORGOTTEN_PERCENT_SIGN };
 		}
 		return { isCorrect: false };
@@ -2077,6 +2145,19 @@ function judgeSingleBlank(
 		};
 	}
 
+	// acceptPercent : le pourcentage d'un nombre simple (valeur déjà vérifiée à l'étape 2)
+	// est juste ; seules restent les contraintes cosmétiques du nombre (zéros inutiles).
+	const percentNumber = percentOfSimpleNumber(blank, effectiveLatex);
+	if (percentNumber !== null) {
+		const { status, violations } = checkSimpleNumberForm(percentNumber, constraints, reading);
+		return {
+			isCorrect: status !== 'bad_form',
+			status,
+			feedback: status !== 'correct' ? violations[0]?.feedback : undefined,
+			constraintViolations: violations
+		};
+	}
+
 	// acceptDecimal, complexe en décimaux : seules restent les contraintes cosmétiques
 	if (acceptsExactDecimalComplex(blank, effectiveLatex)) {
 		const { status, violations } = mapCosmeticViolations(
@@ -2223,8 +2304,13 @@ export function validateBlanks(
 	if (allUserAnswers.length !== fullInstance.blanks!.length) {
 		return { isCorrect: false, message: 'Nombre de réponses incorrect' };
 	}
-	// Figures de travail retirées AVANT toute règle : jamais notées (cf. graded-part.ts)
-	const part = gradedPart(fullInstance, allUserAnswers, allUserAnswersLatex);
+	// Figures de travail retirées AVANT toute règle : jamais notées (cf. graded-part.ts) ;
+	// réponses de TOUTES les cases gardées pour `case1`, `case2`… (numéros du modèle)
+	const part = gradedPart(
+		withBlankAnswers(fullInstance, allUserAnswers, allUserAnswersLatex),
+		allUserAnswers,
+		allUserAnswersLatex
+	);
 	const result = validateGradedBlanks(part.values, part.instance, part.latex);
 	return result.blankFeedback
 		? { ...result, blankFeedback: part.spread(result.blankFeedback, undefined) }
@@ -2590,6 +2676,12 @@ function matchedAnswerForm(
 		return { status: result.status ?? 'incorrect', violations: result.constraintViolations ?? [] };
 	}
 
+	// Égalité de rapports appariée : sa forme est son verdict, jamais l'écriture de l'attendue
+	if (isRatioEqualityBlank(blank, instance)) {
+		const result = ratioEqualityBlankResult(blankLatex || userAnswer, blank);
+		return { status: result.status ?? 'incorrect', violations: [] };
+	}
+
 	// Grandeur appariée (valeur déjà juste) : même jugement qu'en mode positionnel
 	// (partie numérique + unité), jamais la comparaison à l'écriture de l'attendu
 	if (blank.unit?.expected) {
@@ -2623,6 +2715,20 @@ function matchedAnswerForm(
 			allViolations.push({ constraint: 'form', severity: 'warning', feedback });
 			worstStatus = 'unoptimal_form';
 		}
+	}
+
+	// acceptPercent : seules les contraintes cosmétiques du nombre, comme une case seule
+	// Précision et `rulesSuffice` passent avant, comme pour une case seule (`judgeSingleBlank`)
+	const percentNumber =
+		!blank.requiredForm && !blank.precision && !rulesDecide(blank) && blankLatex
+			? percentOfSimpleNumber(blank, blankLatex)
+			: null;
+	if (percentNumber !== null) {
+		return checkSimpleNumberForm(
+			percentNumber,
+			instance.options?.constraints ?? {},
+			readingOf(instance)
+		);
 	}
 
 	if (blankLatex) {
@@ -2724,10 +2830,7 @@ function validateBlanksOrderIndependent(
 				answer.trim() &&
 				matching[i] === -1 &&
 				blanks.some(
-					(blank, b) =>
-						!used.has(b) &&
-						blank.type !== 'text' &&
-						forgotPercentSign(userAnswersLatex?.[i] || answer, blank.expectedAnswer)
+					(blank, b) => !used.has(b) && percentSignForgotten(blank, userAnswersLatex?.[i] || answer)
 				)
 		);
 		if (forgotPercent) return { isCorrect: false, feedback: FORGOTTEN_PERCENT_SIGN };
@@ -2873,7 +2976,11 @@ function detailBlanks(
 	}
 	// Figures de travail retirées AVANT toute règle (cf. graded-part.ts), remises à leur
 	// place ensuite : statut « vide », réponse = le tracé, marquées non notées
-	const part = gradedPart(fullInstance, allUserAnswers, allUserAnswersLatex);
+	const part = gradedPart(
+		withBlankAnswers(fullInstance, allUserAnswers, allUserAnswersLatex),
+		allUserAnswers,
+		allUserAnswersLatex
+	);
 	const detail = detailGradedBlanks(part.values, part.instance, part.latex);
 	const graded = new Set(part.gradedIndexes);
 	return {

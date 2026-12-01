@@ -42,6 +42,11 @@
  * `20261129104855_idees_2de_probabilites_points_automatismes`, validée le 2026-11-29, chantier
  * idees-2de-probabilites) → 299 points, rangs 57 à 60 ; ajoutés à la main dans la fixture.
  *
+ * Puis les trois points ⚙ 2-501 à 2-503 « Automatismes > Calcul numérique et algébrique » et les
+ * renvois du bloc « calcul » (migration `20261130101520_automatismes_lycee_calcul_points_et_renvois`,
+ * validée le 2026-11-30, chantier automatismes-lycee-calcul) → 302 points, rangs 52 à 54 ; fixture
+ * modifiée par script (rangs ⩾ 52 décalés de trois, références ajoutées).
+ *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -198,14 +203,14 @@ describe('Seed des points de 2de (points + références d’automatismes)', () =
 		return parts.join(' > ');
 	}
 
-	it('la fixture est bien celle du document validé (299 points, arbre .16)', () => {
+	it('la fixture est bien celle du document validé (302 points, arbre .16)', () => {
 		expect(fixture.version).toBe('2026-10-09.16'); // chemins de l'arbre nettoyé (20261012080000)
-		expect(fixture.points).toHaveLength(299);
+		expect(fixture.points).toHaveLength(302);
 		expect(fixture.points.every((p) => p.grade === '2')).toBe(true);
 		expect(fixture.references.length).toBeGreaterThan(50);
 	});
 
-	it('les 299 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
+	it('les 302 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
 		const expected = new Set(
 			fixture.points.map((p) =>
 				signature({
@@ -220,7 +225,7 @@ describe('Seed des points de 2de (points + références d’automatismes)', () =
 		const extra = [...actual].filter((s) => !expected.has(s));
 		expect(missing, 'points du document absents ou altérés en base').toEqual([]);
 		expect(extra, 'points en base absents du document').toEqual([]);
-		expect(pointRows).toHaveLength(299);
+		expect(pointRows).toHaveLength(302);
 	});
 
 	it('les références d’automatismes du grade 2 visent EXACTEMENT les cibles du document', () => {
@@ -252,7 +257,7 @@ describe('Seed des points de 2de (points + références d’automatismes)', () =
 		expect(pointRows.every((r) => r.rang === null)).toBe(true);
 		// Seuls les points ⚙ de la partie Automatismes sont en fluence (deux du C5, quatre de la
 		// passe lycée, 2-496 du chantier automatismes-1spe, 2-497 à 2-500 du chantier
-		// idees-2de-probabilites).
+		// idees-2de-probabilites, 2-501 à 2-503 du chantier automatismes-lycee-calcul).
 		expect(
 			pointRows
 				.filter((r) => r.regime_acquisition !== 'diversite')
@@ -269,7 +274,10 @@ describe('Seed des points de 2de (points + références d’automatismes)', () =
 			'2-497',
 			'2-498',
 			'2-499',
-			'2-500'
+			'2-500',
+			'2-501',
+			'2-502',
+			'2-503'
 		]);
 
 		// L1 : tout le bloc Algorithmique et programmation (2-218…2-234 et leurs morceaux de la passe

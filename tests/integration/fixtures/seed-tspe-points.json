@@ -4920,6 +4920,70 @@
 		{
 			"code": "6-133",
 			"grade": "T_SPE"
+		},
+		{
+			"code": "2-501",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-502",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-503",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "1SPE-438",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-264",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-425",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-262",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-266",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-272",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-260",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-270",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "3-013",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-375",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-366",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-368",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-478",
+			"grade": "T_SPE"
 		}
 	]
 }

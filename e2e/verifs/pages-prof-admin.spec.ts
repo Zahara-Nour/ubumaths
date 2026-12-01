@@ -776,13 +776,13 @@ test.describe('#1731 — présentation d’un carnet Python (/python-notebook/[i
 		).toContain('4 / 4');
 	});
 
-	test('« En classe » (/automaths) : la page s’ouvre sans erreur', async ({
+	test('« En classe » (/automaths/catalogue) : la page s’ouvre sans erreur', async ({
 		page,
 		browser
 	}, testInfo) => {
 		const bag = collectErrors(page);
 		await openAs(browser, TEACHER, page);
-		const response = await page.goto('/automaths');
+		const response = await page.goto('/automaths/catalogue');
 		expect(response?.status()).toBeLessThan(400);
 		await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 		// WebKit (Safari, iPhone) : ~110 erreurs « access control checks » sur /api/teacher/classes et
@@ -790,7 +790,7 @@ test.describe('#1731 — présentation d’un carnet Python (/python-notebook/[i
 		if (testInfo.project.name === 'ordi-safari' || testInfo.project.name === 'iphone') {
 			testInfo.annotations.push({
 				type: 'écart WebKit',
-				description: `${bag.errors.length} erreurs de console sur /automaths`
+				description: `${bag.errors.length} erreurs de console sur /automaths/catalogue`
 			});
 		} else {
 			const errors = bag.errors.filter((e) => !isNavigationAbortNoise(e, testInfo.project.name));

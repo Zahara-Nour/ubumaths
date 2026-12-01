@@ -358,12 +358,14 @@ describe('revue du lot 5a', () => {
 		expect(output(calc(atelier, 'u(5000)'))).toContain('1000');
 	});
 
-	it('une suite qui diverge le dit', () => {
+	// V160 (décision (4) de David, 2026-12-01) : « trop grand pour être calculé »,
+	// plus « la suite diverge »
+	it('un terme hors de portée le dit', () => {
 		const atelier = new Atelier();
 		calc(atelier, 'u(n+1) = u(n)^2');
 		atelier.setSequence('u', { firstTerm: '10' });
 
-		expect(output(calc(atelier, 'u(20)'))).toContain('diverge');
+		expect(output(calc(atelier, 'u(20)'))).toBe('u(20) est trop grand pour être calculé.');
 	});
 
 	// C4 : refusé dès la définition, pas au premier calcul

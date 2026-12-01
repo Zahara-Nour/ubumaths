@@ -54,7 +54,7 @@
 	let labels = $derived(displayedAssocierLabels(node));
 	let labelCount = $derived(labels.length);
 	let count = $derived(node.items.length);
-	/** Un élément contient une courbe : la colonne des éléments prend plus de place */
+	/** Un élément contient un bloc (courbe, figure…) : la colonne des éléments prend plus de place */
 	let withBlocks = $derived(node.items.some(associerItemHasBlock));
 
 	/**
@@ -346,6 +346,8 @@
 		background: var(--color-background);
 		color: var(--color-foreground);
 		overflow-wrap: anywhere;
+		/* Mot trop long pour la colonne (« rectangle » au téléphone) : coupé avec un tiret */
+		hyphens: auto;
 		/* Le doigt glisse l'étiquette, la page ne défile pas ; iPhone : ni loupe ni sélection */
 		touch-action: none;
 		-webkit-user-select: none;
@@ -399,6 +401,8 @@
 		min-width: 0;
 		text-align: right;
 		overflow-wrap: anywhere;
+		/* Mot trop long pour la colonne (« rectangle » au téléphone) : coupé avec un tiret */
+		hyphens: auto;
 	}
 
 	.associer-cellule {

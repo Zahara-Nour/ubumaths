@@ -35,6 +35,8 @@ const SERIES: DbSeries = {
 		{ templateId: T1, quantity: 4, delay: 10 },
 		{ templateId: T2, quantity: 2, delay: 0 }
 	],
+	notion_node_id: null,
+	series_type: null,
 	created_by: 'prof',
 	created_at: '2026-11-04T10:00:00Z',
 	updated_at: '2026-11-04T10:00:00Z'
@@ -53,7 +55,7 @@ async function renderPage(
 	return await render(Page, {
 		target: main,
 		props: {
-			data: { series: SERIES, templates: TEMPLATES, durationSignals, observedDurations }
+			data: { series: SERIES, templates: TEMPLATES, nodes: [], durationSignals, observedDurations }
 		} as never
 	});
 }

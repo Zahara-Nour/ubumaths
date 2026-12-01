@@ -19,6 +19,7 @@ import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-re
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
+import { opposite, variable } from '#lib/mathAST/factory.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
 	citedReciprocalInterval,
@@ -63,8 +64,11 @@ import {
 	expressionOf,
 	expandInput,
 	expandCommandArgument,
+	firstTermValue,
 	substitutedAstOf,
-	termsOf
+	termsOf,
+	exactTermOf,
+	termBeyondFloatOf
 } from './engine';
 import {
 	piecewiseCitedIn,
@@ -93,6 +97,11 @@ import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student
 import { UNREADABLE_STUDY_DOMAIN } from '#lib/mathAST/domain/study.ts';
 import { MAX_SEQUENCE_TERMS } from '#lib/grapheur/sequence.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
+import {
+	approximateDigitsOf,
+	approximationNode,
+	isFloatWriting
+} from '#lib/mathAST/cli/approximation.ts';
 import { simplify } from '#lib/mathAST/simplify/simplify.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes, mapNode } from '#lib/mathAST/transforms.ts';
@@ -178,6 +187,23 @@ import {
 	strayDegreeRefusal,
 	withDegreeUnits
 } from '#lib/mathAST/cli/core/degrees.ts';
+import {
+	isFirstIndex,
+	readFirstTermClause,
+	readTermLine,
+	recurrenceInCommandMessage,
+	splitFirstTerm,
+	withCallNotation
+} from '#lib/mathAST/cli/core/session-sequences.ts';
+import {
+	RANK,
+	rankSetting,
+	rankSubscriptsAsCalls,
+	sequencesCalledAtRank,
+	solveOnRanks
+} from '#lib/mathAST/cli/core/integer-ranks.ts';
+import { sequenceNamed, sequenceVariations } from '#lib/mathAST/cli/core/sequence-variations.ts';
+import { redefinitionNote, type WrittenFunction } from '#lib/mathAST/cli/core/redefinition-note.ts';
 import { radiansInLatex, radiansInText } from './angle-radians';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
 import {
@@ -243,6 +269,12 @@ import {
 	coupleOrSetRefusal
 } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readTypedPart } from '#lib/mathAST/cli/core/door.ts';
+import {
+	namedDerivative,
+	namesTheFunction,
+	typedFunctionName
+} from '#lib/mathAST/cli/core/derivative-name.ts';
+import type { DerivativeName } from '#lib/mathAST/cli/core/derivative-name.ts';
 import { listCitedMessage } from './list-cited';
 import { cellCitedIn, cellInCalculMessage } from './grid';
 import { functionsListing, valuesListing } from './listing';
@@ -525,8 +557,12 @@ const TERM = /(?<![A-Za-z_])([A-Za-z](?:_\d+)?)\(([^()]*)\)/g;
 function recurrenceTermsIn(
 	atelier: Atelier,
 	input: string
-): { ok: true; text: string } | { ok: false; message: string } {
+):
+	| { ok: true; text: string; approximate: boolean; scientific: MathNode | null }
+	| { ok: false; message: string } {
 	let failure: string | null = null;
+	let approximate = false;
+	let scientific: MathNode | null = null;
 	const text = input.replace(TERM, (whole, name: string, rank: string) => {
 		const object = atelier.get(name);
 		if (failure !== null || object?.kind !== 'sequence' || object.mode !== 'recurrence')
@@ -550,15 +586,59 @@ function recurrenceTermsIn(
 			failure = terms.message;
 			return whole;
 		}
+		// V159 : la valeur exacte tant qu'elle s'écrit (`1/9`, pas 0,111111111111111)
+		const exact = exactTermOf(atelier, name, n);
+		if (exact !== null) return `(${toCustom(exact)})`;
+		approximate = true;
 		const term = terms.terms.find((t) => t.n === n);
 		if (term === undefined) {
-			failure = `${name}(${n}) n'est pas un nombre fini : la suite diverge.`;
-			return whole;
+			// V160 : trop grand pour un flottant — la valeur approchée du terme exact,
+			// ou un refus qui le dit ; plus jamais « la suite diverge »
+			const large = termBeyondFloatOf(atelier, name, n, terms.terms.at(-1));
+			if (!large.ok) {
+				failure = large.message;
+				return whole;
+			}
+			scientific = large.node;
+			return `(${toCustom(large.node)})`;
 		}
 		// 15 chiffres : au-delà, la dérive du flottant passait pour un entier exact
 		return `(${Number(term.value.toPrecision(15))})`;
 	});
-	return failure === null ? { ok: true, text } : { ok: false, message: failure };
+	if (failure !== null) return { ok: false, message: failure };
+	// Le terme tapé seul (`u(12)`), ou son opposé (`-u(12)`), se montre tel quel :
+	// `≈ 1,04438888141315 × 10^1233`, comme au registre
+	const alone = /^\s*(-?)\s*[A-Za-z](?:_\d+)?\s*\([^()]*\)\s*$/.exec(input);
+	const shown =
+		scientific === null || alone === null
+			? null
+			: alone[1] === '-'
+				? opposite(scientific)
+				: scientific;
+	return { ok: true, text, approximate, scientific: shown };
+}
+
+/**
+ * `u(0) = 3`, `u_1 = 5` tapé seul quand u est une RÉCURRENCE : son premier terme,
+ * au rang 0 ou 1 — la calculatrice n'a pas de carte, l'Atelier lit la même ligne
+ * (phase 0 des suites au registre, question 1). `null` pour toute autre ligne :
+ * un autre rang, une suite explicite, restent des tests d'égalité.
+ */
+function recurrenceFirstTerm(session: CalcSession, input: string): CalcResult | null {
+	const term = readTermLine(input.trim());
+	if (term === null || !isFirstIndex(term.index)) return null;
+	const object = session.atelier.get(term.name);
+	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
+	const value = firstTermValue(session.atelier, term.termText.trim());
+	if (typeof value === 'string') return { kind: 'refus', message: value };
+	const set = session.atelier.setSequence(term.name, {
+		firstIndex: term.index,
+		firstTerm: term.termText.trim()
+	});
+	if (!set.ok) return { kind: 'refus', message: set.message };
+	syncEngine(session.atelier, session.engine);
+	const updated = session.atelier.get(term.name) ?? object;
+	return { kind: 'definition', name: term.name, object: updated };
 }
 
 /**
@@ -1350,6 +1430,8 @@ function defineObject(
 		};
 	}
 
+	// A-N1 : la formule d'avant, lue AVANT la mise à jour — la note du registre
+	const before = writtenBefore(atelier, existing, wanted);
 	// Seule une fonction a une lettre : `u(n) = …` ne la touche pas
 	const updated = atelier.update(
 		name,
@@ -1359,7 +1441,44 @@ function defineObject(
 		existing.kind === 'function' ? interval : undefined
 	);
 	if (!updated.ok) return { kind: 'refus', message: updated.message };
-	return { kind: 'definition', name, object: updated.object, ...notesOf(...notes) };
+	const typedAst = astOf(body.trim(), provenance, atelier.functionNames);
+	const replaced =
+		before === null || typedAst === null
+			? null
+			: redefinitionNote(name, before, {
+					parameters: [
+						parameter ?? letter ?? (existing.kind === 'sequence' ? 'n' : INTERNAL_LETTER)
+					],
+					expression: typedAst
+				});
+	return { kind: 'definition', name, object: updated.object, ...notesOf(...notes, replaced) };
+}
+
+/**
+ * La fonction (ou la suite explicite) d'avant, écrite dans SA lettre (`t^2`
+ * pour f(t), rangée en x) : ce que dit la note de redéfinition (A-N1). `null`
+ * quand le type change, ou pour une récurrence — pas de note.
+ */
+function writtenBefore(
+	atelier: Atelier,
+	existing: AtelierObject,
+	wanted: ObjectKind
+): WrittenFunction | null {
+	if (existing.kind !== wanted || existing.status !== 'ok') return null;
+	if (existing.kind === 'sequence') {
+		if (existing.mode !== 'explicit') return null;
+		const expression = astOf(existing.definition, existing.provenance, atelier.functionNames);
+		return expression === null ? null : { parameters: ['n'], expression };
+	}
+	if (existing.kind !== 'function') return null;
+	const stored = astOf(existing.definition, existing.provenance, atelier.functionNames);
+	if (stored === null) return null;
+	const letter = existing.letter ?? INTERNAL_LETTER;
+	const expression =
+		letter === INTERNAL_LETTER
+			? stored
+			: substitute(stored, { [INTERNAL_LETTER]: variable(letter) }, { maxIterations: 1 });
+	return { parameters: [letter], expression };
 }
 
 /**
@@ -1878,6 +1997,25 @@ function functionLetterOf(
 	return letter === INTERNAL_LETTER ? null : { kind: 'single', letter };
 }
 
+/**
+ * La dérivée à nommer quand la cible de `.dériver` est une fonction de
+ * l'atelier citée par son nom seul (`f`, `f(x)`, `f'`), dans sa lettre ;
+ * `null` pour une expression (`f(x)+1`, `f(t)` pour f en x — Q-D1).
+ */
+function derivativeNameOf(
+	session: CalcSession,
+	typedTarget: string,
+	typedVariable: string | null
+): DerivativeName | null {
+	const typed = typedFunctionName(typedTarget);
+	if (typed === null) return null;
+	const object = session.atelier.get(typed.name);
+	if (object?.kind !== 'function') return null;
+	const letter = typedLetterOf(session.atelier, object);
+	if (!namesTheFunction(typed, letter, typedVariable)) return null;
+	return { name: typed.name, order: typed.order + 1, letter };
+}
+
 /** Ce que répond `.mode`, en français. */
 const MODE_MESSAGES: Readonly<Record<'exact' | 'decimal', string>> = {
 	exact: 'Mode exact : les résultats restent exacts (fractions, racines).',
@@ -2047,7 +2185,100 @@ function answerShown(answer: string): string {
 	return degreeSignWritten(displayUnitsInLatex(answer));
 }
 
+/**
+ * Une commande tapée. `.variations u` d'une suite et `.résoudre` d'une ligne qui
+ * appelle une suite passent d'abord par les rangs entiers (PR « n entier »,
+ * calcul partagé avec le registre) ; le reste, et ce que les rangs laissent au
+ * moteur (seuil en ln, refus), suit le chemin de toujours.
+ */
 function runCommand(session: CalcSession, input: string): CalcResult {
+	return sequenceCommand(session, input) ?? runEngineCommand(session, input);
+}
+
+/** Le refus d'une ligne sur les rangs qui garde une autre lettre que n. */
+const OTHER_LETTERS_ON_RANKS =
+	'Je ne sais pas résoudre sur les rangs une ligne qui a une autre lettre que n.';
+
+/** Une suite explicite de l'atelier, prête à calculer ? */
+function isExplicitSequenceIn(atelier: Atelier, name: string): boolean {
+	const object = atelier.get(name);
+	return object?.kind === 'sequence' && object.mode === 'explicit' && object.status === 'ok';
+}
+
+/**
+ * `.variations u` (`u(n)`, `u_n`) d'une suite de l'atelier, ou `.résoudre` d'une
+ * ligne qui appelle une suite explicite au rang n : la réponse sur les rangs
+ * entiers ; `null` pour toute autre ligne.
+ */
+function sequenceCommand(session: CalcSession, input: string): CalcResult | null {
+	const typedLine = resolveCommand(input);
+	const space = typedLine.indexOf(' ');
+	if (space === -1) return null;
+	const known = catalogCommandOf(session.engine, typedLine.slice(1, space).trim());
+	const name = known?.name.toLowerCase();
+	if (name !== 'variations' && name !== 'solve') return null;
+	const typed = readTypedPart(typedLine.slice(space + 1), input);
+	if (!typed.ok) return null;
+	const { atelier } = session;
+
+	if (name === 'variations') {
+		const sequence = sequenceNamed(typed.text);
+		const object = sequence === null ? undefined : atelier.get(sequence);
+		if (sequence === null || object?.kind !== 'sequence') return null;
+		if (object.mode === 'recurrence') {
+			return { kind: 'refus', message: recurrenceInCommandMessage(sequence) };
+		}
+		const body = substitutedAstOf(atelier, sequence);
+		if (!body.ok || object.status !== 'ok') return null;
+		const answer = sequenceVariations(sequence, body.ast, object.firstIndex);
+		if (!answer.ok) return { kind: 'refus', message: answer.message };
+		return {
+			kind: 'commande',
+			input,
+			output: answer.text,
+			latex: answer.latex,
+			...(answer.note !== undefined && { note: answer.note })
+		};
+	}
+
+	const names = sequencesCalledAtRank(typed.text, (n) => isExplicitSequenceIn(atelier, n));
+	if (names.length === 0) return null;
+	const argument = rankSubscriptsAsCalls(typed.text, names);
+	const reading = readCommandArguments('solve', argument);
+	if (!reading.ok || (reading.args.variable !== null && reading.args.variable !== RANK))
+		return null;
+	const substituted = substituteNames(session, reading.args.expression);
+	const relation =
+		substituted === null
+			? undefined
+			: parseCommandExpression(substituted.replace(/<-/g, '< -')).ast;
+	if (relation === undefined || !isRelation(relation)) return null;
+	const bodies = names.flatMap((n) => {
+		const body = substitutedAstOf(atelier, n);
+		const card = atelier.get(n);
+		const startsAt = card?.kind === 'sequence' ? card.firstIndex : 0;
+		return body.ok ? [{ name: n, body: body.ast, startsAt }] : [];
+	});
+	const setting = rankSetting(bodies, reading.args.interval);
+	if (!setting.ok) return { kind: 'refus', message: setting.message };
+	const answer = solveOnRanks(relation, setting.value);
+	// Seul le seuil en ln garde la réponse du moteur (R-L4) ; jamais de repli sur ℝ
+	if (answer === 'threshold') return null;
+	if (answer === 'letters') return { kind: 'refus', message: OTHER_LETTERS_ON_RANKS };
+	if (!answer.ok) return { kind: 'refus', message: answer.message };
+	// Les étapes de la résolution sur ℝ, puis la réponse sur les rangs
+	const solved = runEngineCommand(session, `${typedLine.slice(0, space)} ${argument}`);
+	const ranked = {
+		output: answer.text,
+		latex: answer.latex,
+		...(answer.note !== undefined && { note: answer.note })
+	};
+	if (solved.kind !== 'commande') return { kind: 'commande', input, ...ranked };
+	const { alternative: _real, note: _realNote, ...steps } = solved;
+	return { ...steps, input, ...ranked };
+}
+
+function runEngineCommand(session: CalcSession, input: string): CalcResult {
 	const { engine } = session;
 	const typedLine = resolveCommand(input);
 
@@ -2354,8 +2585,9 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 			: null;
 	if (chosenDomain !== null) return { kind: 'commande', input, output: chosenDomain };
 	// ⚠️ **Certaines commandes ne vont PAS au moteur.** Il ne les connaît pas
-	// et répondrait « Unknown command », en anglais. On sort donc ici, avant
-	// `engine.execute` — et sans moteur derrière, il n'y a aucun repli : ce que
+	// et répondrait « Unknown command », en anglais (ou, pour `factor` et
+	// `expand`, l'Atelier appelle le même calcul que le registre et y ajoute ses
+	// étapes). On sort donc ici, avant `engine.execute` — sans repli : ce que
 	// rend `runAtelierCommand` est tout ce que l'élève verra.
 	if (ATELIER_ONLY_COMMANDS.has(known.name)) {
 		const mode = engine.getEvalState().mode === 'decimal' ? 'decimal' : 'exact';
@@ -2539,7 +2771,16 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	// `.évaluer sin(x) en x=30°` : le moteur remplace x et rend `sin((π/6)[rad])`,
 	// non calculé ; l'angle y devient un nombre de radians (revue de la PR « 60° »)
 	const executedResult = engine.execute(executed);
-	const result = name === 'eval' ? evaluatedInRadians(executedResult) : executedResult;
+	// `.dériver f` : la fonction citée par son nom seul garde son nom, `f'(x) = 2x`
+	// (David, 2026-11-30) ; l'Atelier a remplacé f par sa formule, il la nomme lui-même
+	const derivativeName =
+		name === 'diff' ? derivativeNameOf(session, typedTarget, typedArgs?.variable ?? null) : null;
+	const result =
+		name === 'eval'
+			? evaluatedInRadians(executedResult)
+			: derivativeName === null
+				? executedResult
+				: namedDerivative(executedResult, derivativeName);
 	// V57 : une résolution qui DIVISE par un paramètre (`a x = 0` → x = 0, faux
 	// pour a = 0) refuse plutôt que de répondre (Q5, David, 2026-10-14). Le refus
 	// vit dans le registre depuis la PR 2c (registre-reference) : l'Atelier dit le
@@ -3203,6 +3444,9 @@ function withHypotheses(
 	return {
 		...rest,
 		latex: facts.answer,
+		// Le texte de la ligne (historique, export) suit la réponse affichée :
+		// `.développer x(1/x−1) avec x ≠ 0` gardait `-x+x/x` sous `−x + 1`
+		...(rest.kind === 'commande' && { output: toCustom(facts.ast) }),
 		...(alternative.steps !== undefined && { steps: alternative.steps }),
 		...(alternative.summary !== undefined && { summary: alternative.summary }),
 		...(rest.kind === 'calcul' && { ast: facts.ast })
@@ -3380,6 +3624,16 @@ const APPROXIMATE_UNIT_LATEX: Readonly<Record<string, string>> = {
 	'°': '{}^{\\circ}',
 	rad: '\\mathrm{rad}'
 };
+
+/** La valeur approchée d'un nombre qu'un flottant ne tient plus, tirée de sa valeur exacte. */
+function largeApproximationOf(
+	ast: MathNode
+): { readonly text: string; readonly latex: string } | null {
+	const digits = approximateDigitsOf(ast);
+	if (digits === null) return null;
+	const shown = approximationNode(digits);
+	return { text: toCustom(shown), latex: toLatex(shown) };
+}
 
 /**
  * La valeur décimale d'un résultat, 4 décimales (`≈ 0,7071` du mode décimal),
@@ -3694,17 +3948,36 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		};
 	}
 
-	// S3 : `u(n+1) = 0,5u(n) + 3` crée (ou modifie) une suite RÉCURRENTE
+	// `u_n = …`, `u_{n+1} = 0,5u_n+3` : l'écriture du cours définit comme `u(n) = …`
+	// (phase 0 des suites au registre, question 2, David, 2026-12-01)
+	const courseNotation = withCallNotation(input);
+	if (courseNotation !== input) return computeInput(session, courseNotation, provenance);
+
+	// S3 : `u(n+1) = 0,5u(n) + 3` crée (ou modifie) une suite RÉCURRENTE ; son premier
+	// terme peut suivre sur la ligne (`avec u(0) = 3`, question 1)
 	const recurrence = RECURRENCE_DEFINITION.exec(input);
 	if (recurrence !== null) {
-		const [, name, body] = recurrence;
+		const [, name] = recurrence;
+		const { relation: body, clause } = splitFirstTerm(recurrence[2]);
+		const first = clause === null ? null : readFirstTermClause(clause, name);
+		if (first !== null && !first.ok) return { kind: 'refus', message: first.message };
+		// Le premier terme vérifié AVANT de créer la carte : refusé, rien n'est créé (S1)
+		const firstValue =
+			first === null ? null : firstTermValue(session.atelier, first.value.termText.trim());
+		if (typeof firstValue === 'string') return { kind: 'refus', message: firstValue };
 		// Une suite se règle par son premier indice, pas par un ensemble
 		if (splitInterval(body, readingMode(provenance)).written !== null) {
 			return { kind: 'refus', message: ONLY_FUNCTIONS };
 		}
 		const result = defineObject(session, name, 'n', body, provenance);
 		if (result.kind === 'definition' && session.atelier.get(name)?.kind === 'sequence') {
-			const set = session.atelier.setSequence(name, { mode: 'recurrence' });
+			const set = session.atelier.setSequence(name, {
+				mode: 'recurrence',
+				...(first !== null && {
+					firstIndex: first.value.index,
+					firstTerm: first.value.termText.trim()
+				})
+			});
 			if (!set.ok) return { kind: 'refus', message: set.message };
 		}
 		syncEngine(session.atelier, session.engine);
@@ -3712,6 +3985,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			? { ...result, object: session.atelier.get(name) ?? result.object }
 			: result;
 	}
+
+	// `u(0) = 3`, `u_0 = 3` quand u est une récurrence : son premier terme (question 1)
+	const firstTerm = recurrenceFirstTerm(session, input);
+	if (firstTerm !== null) return firstTerm;
 
 	// Géométrie : `d : y = 3x − 2` (G0, G5), avant d'y lire une division
 	const curve = defineCurve(session, input, provenance);
@@ -3848,6 +4125,16 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// moteur comme des nombres — il ne sait pas itérer une récurrence
 	const withTerms = recurrenceTermsIn(session.atelier, input);
 	if (!withTerms.ok) return { kind: 'refus', message: withTerms.message };
+	if (withTerms.scientific !== null) {
+		const term = withTerms.scientific;
+		return {
+			kind: 'calcul',
+			input,
+			output: `≈ ${toCustom(term)}`,
+			latex: `\\approx ${toLatex(term)}`,
+			ast: term
+		};
+	}
 
 	const citedList = listCitedAsNumber(session.atelier, input);
 	if (citedList !== null) return { kind: 'refus', message: citedList };
@@ -3910,6 +4197,24 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const latex = shownLatex ? approximatedLatex(result, shownLatex) : undefined;
 	const steps = typedCalculationSteps(input, withTerms.text, result, latex);
 	const kept = guarded?.shown ?? result.quantityAst ?? rendered.ast ?? result.ast;
+	// V159 : un terme de récurrence sans valeur exacte (`√`, trop long) — la réponse
+	// se dit « ≈ », sans « valeur approchée » à côté : elle en est déjà une
+	if (withTerms.approximate && result.success && result.decimal !== undefined && latex) {
+		// mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), le décimal
+		// du mode décimal, comme une mesure
+		// V160 : un terme au-delà du flottant (`u(12)+1`) — l'arrondi exact, comme le registre
+		const decimal =
+			kept !== undefined && !isFloatWriting(kept)
+				? (approximationOf(kept) ?? largeApproximationOf(kept))
+				: null;
+		return {
+			kind: 'calcul',
+			input,
+			output: `≈ ${decimal?.text ?? rendered.text}`,
+			latex: `\\approx ${decimal?.latex ?? latex}`,
+			...(kept !== undefined && { ast: kept })
+		};
+	}
 	return {
 		kind: 'calcul',
 		input,

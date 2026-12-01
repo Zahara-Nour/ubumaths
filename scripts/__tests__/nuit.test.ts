@@ -23,10 +23,17 @@
  * - une nuit tuée en route (verrou laissé, aucun bilan à sa date) est dite par
  *   `pnpm nuit` dès le matin, puis par le bilan et la notification de la nuit
  *   suivante, même sans rouge nouveau ; un essai tué en route ne compte pas.
+ *
+ * Défaut 11 (validé par David le 2026-11-30 : « oui corrige le ») :
+ * - la nuit morte est notifiée dès le DÉPART de la nuit suivante, pas à sa fin :
+ *   deux nuits mortes de suite ne laissent plus David sans nouvelle ;
+ * - notifiée au départ, elle ne l'est pas une seconde fois à la fin ; la
+ *   notification de départ ratée, la fin la reprend (comme avant).
  */
 
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { createServer } from 'node:http';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
@@ -39,6 +46,7 @@ import {
 	lockText,
 	readLock,
 	mergeReplay,
+	nightVerifsArgs,
 	notificationPhrase,
 	notifiedOutages,
 	struckIds,
@@ -52,6 +60,8 @@ import {
 	staleDays,
 	type Night
 } from '../nuit/logique.ts';
+import { parseArgs as parsePrevenirArgs } from '../prevenir/logique.ts';
+import { VERIFS_PROJECTS } from '../../e2e/verifs/projets.ts';
 
 const TEST_A = 'iphone › atelier.spec.ts › barre de l’Atelier';
 const TEST_B = 'ordinateur-chrome › carnet.spec.ts › carnet › première page';
@@ -549,6 +559,38 @@ describe('struckIds', () => {
 	});
 });
 
+describe('navigateurs de la nuit (sans WebKit, 2026-12-01)', () => {
+	it('sans NUIT_VERIFS : tous les projets sauf ceux de WebKit', () => {
+		expect(nightVerifsArgs([], VERIFS_PROJECTS)).toEqual([
+			'--project=ordi-chrome',
+			'--project=ordi-firefox',
+			'--project=android',
+			'--project=firefox-390'
+		]);
+	});
+
+	it('un fichier dans NUIT_VERIFS : joué sur les mêmes projets', () => {
+		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+			'--project=ordi-chrome',
+			'--project=ordi-firefox',
+			'--project=android',
+			'--project=firefox-390',
+			'carnet.spec.ts'
+		]);
+	});
+
+	it('des projets nommés dans NUIT_VERIFS : ils remplacent ceux de la nuit, WebKit compris', () => {
+		expect(nightVerifsArgs(['--project=iphone', 'carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+			'--project=iphone',
+			'carnet.spec.ts'
+		]);
+		expect(nightVerifsArgs(['--project', 'ordi-safari'], VERIFS_PROJECTS)).toEqual([
+			'--project',
+			'ordi-safari'
+		]);
+	});
+});
+
 describe('lockIsStale', () => {
 	const HOUR = 3_600_000;
 
@@ -597,12 +639,22 @@ describe('nuit morte en route (défaut 10)', () => {
 	});
 
 	it('la notification part même sans rouge nouveau, et dit la nuit morte', () => {
-		expect(notificationPhrase([], '2026-11-29')).toBe('nuit du 29/11 morte en route, sans bilan');
+		expect(notificationPhrase([], '2026-11-29')).toBe('nuit du 29 nov. morte en route, sans bilan');
 		const both = notificationPhrase(Array.from({ length: 44 }, String), '2026-11-29');
 		expect(both).toBe(
-			'nuit du 29/11 morte en route ; bilan de la nuit à lire (44 rouges nouveaux)'
+			'nuit du 29 nov. morte en route ; bilan de la nuit à lire (44 rouges nouveaux)'
 		);
 		expect(both.length).toBeLessThanOrEqual(80);
+	});
+
+	it('la phrase d’une nuit morte passe la garde de `pnpm prevenir` (ni chemin ni adresse)', () => {
+		for (const month of ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']) {
+			const date = `2026-${month}-28`;
+			for (const reds of [[], Array.from({ length: 44 }, String)]) {
+				const phrase = notificationPhrase(reds, date);
+				expect(() => parsePrevenirArgs(['geste', phrase]), phrase).not.toThrow();
+			}
+		}
 	});
 
 	it('le bilan de la nuit suivante le dit ; le fichier reste lisible', () => {
@@ -699,6 +751,53 @@ describe('pnpm nuit (le script)', () => {
 		expect(written).toMatchObject({ died: '2026-11-28', diedPending: '2026-11-28' });
 		expect(readdirSync(state)).not.toContain('verrou');
 	});
+
+	it('--lancer après une nuit morte : notifiée dès le départ, une seule fois', async () => {
+		state = mkdtempSync(join(tmpdir(), 'nuit-'));
+		writeFileSync(join(state, 'verrou'), '999999 2026-11-28\n');
+		writeFileSync(join(state, 'canal'), 'canal-de-test');
+		const bilan = join(state, `${localToday()}.json`);
+		// Faux ntfy : chaque message reçu, et si le bilan de la nuit existait déjà à ce moment
+		const received: Array<{ body: string; bilanWritten: boolean }> = [];
+		const server = createServer((request, response) => {
+			let body = '';
+			request.on('data', (chunk: Buffer) => (body += chunk.toString()));
+			request.on('end', () => {
+				received.push({ body, bilanWritten: existsSync(bilan) });
+				response.end('{}');
+			});
+		});
+		await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+		const address = server.address();
+		const port = typeof address === 'object' && address !== null ? address.port : 0;
+		try {
+			const child = spawn(TSX, [INDEX, '--lancer'], {
+				env: {
+					...process.env,
+					NUIT_ETAT: state,
+					NUIT_WORKTREE: join(state, 'pas-de-worktree'),
+					NUIT_REF: 'refs/nuit/inexistante',
+					PREVENIR_CANAL: join(state, 'canal'),
+					PREVENIR_ETAT: join(state, 'prevenir'),
+					NTFY_SERVEUR: `http://127.0.0.1:${port}`
+				}
+			});
+			await new Promise<void>((done) => child.on('close', () => done()));
+		} finally {
+			server.close();
+		}
+		// La préparation échoue ici : ses trois étapes en panne font un bilan à notifier. Deux
+		// messages : la nuit morte au départ, puis le bilan, qui ne la redit pas.
+		expect(received.map((r) => r.body)).toEqual([
+			expect.stringContaining('nuit du 28 nov. morte en route, sans bilan'),
+			expect.stringContaining('bilan de la nuit à lire')
+		]);
+		expect(received[1].body).not.toContain('morte en route');
+		expect(received[0].bilanWritten).toBe(false);
+		const written: unknown = JSON.parse(readFileSync(bilan, 'utf8'));
+		expect(written).toMatchObject({ died: '2026-11-28' });
+		expect(written).not.toHaveProperty('diedPending');
+	}, 60_000);
 
 	it('--lancer --essai après une nuit morte : la nuit morte reste à dire', () => {
 		state = mkdtempSync(join(tmpdir(), 'nuit-'));

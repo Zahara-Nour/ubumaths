@@ -12,6 +12,8 @@
  * - `attendu` est en LaTeX. Un ensemble commence par `S =` (solutions) ou
  *   `D =` (domaine) ; un verdict s'écrit `\text{vrai}` / `\text{faux}`.
  * - `refus: true` : la ligne doit être refusée, et `attendu` est le message.
+ * - `phrase: true` (Q1, `.factoriser` / `.développer`) : la ligne rend une phrase
+ *   et pas de réponse, sans être refusée ; `attendu` est la phrase, texte exact.
  * - `message` (étape H) : la phrase rendue À CÔTÉ de la réponse (champ `note`
  *   du registre, note de la ligne de l'Atelier), texte exact.
  * - `decimal` / `decimalExact` (décision A du lot 2) : l'écriture décimale que
@@ -52,6 +54,11 @@ export interface RegistreCase {
 	readonly decimal?: string;
 	/** `true` : l'écriture décimale est la valeur exacte (`=`), sinon `≈` */
 	readonly decimalExact?: boolean;
+	/**
+	 * `attendu` est la phrase rendue À LA PLACE d'une réponse, sans refus :
+	 * « Je ne sais pas factoriser « x^2+1 ». » (rien à faire, ou pas su)
+	 */
+	readonly phrase?: true;
 	/** La phrase dite à côté de la réponse (hypothèse qui ne suffit pas, qui manque…) */
 	readonly message?: string;
 	/** Pourquoi cet attendu (règle de l'ADR 0032, décision du chantier) */
@@ -958,6 +965,358 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 		}
 	],
 
+	factoriser: [
+		{
+			id: 'factoriser-01',
+			ligne: '.factoriser x^2-4',
+			attendu: '(x-2)(x+2)'
+		},
+		{
+			id: 'factoriser-02',
+			ligne: '.factoriser 3x+6',
+			attendu: '3(x+2)'
+		},
+		{
+			id: 'factoriser-03',
+			ligne: '.factoriser x^2+2x+1',
+			attendu: '(x+1)^2'
+		},
+		{
+			id: 'factoriser-04',
+			ligne: '.factoriser x^2-5x+6',
+			attendu: '(x-2)(x-3)'
+		},
+		{
+			id: 'factoriser-05',
+			ligne: '.factoriser 4x^2-9',
+			attendu: '(2x-3)(2x+3)'
+		},
+		{
+			id: 'factoriser-06',
+			ligne: '.factoriser 2x^2-8',
+			attendu: '2(x-2)(x+2)'
+		},
+		{
+			id: 'factoriser-07',
+			ligne: '.factoriser (x+1)(x+2)+(x+1)(x-3)',
+			attendu: '(2x-1)(x+1)'
+		},
+		{
+			id: 'factoriser-08',
+			ligne: '.factoriser x^3-x',
+			attendu: 'x(x-1)(x+1)'
+		},
+		{
+			id: 'factoriser-09',
+			ligne: '.factoriser x*e^x+e^x',
+			attendu: '(x+1)e^x'
+		},
+		{
+			id: 'factoriser-10',
+			ligne: '.factoriser x^2+1',
+			attendu: 'Je ne sais pas factoriser « x^2+1 ».',
+			phrase: true
+		},
+		{
+			id: 'factoriser-11',
+			ligne: '.factoriser (x+1)(x-1)',
+			attendu: '« (x+1)(x-1) » n’est pas une somme : il n’y a rien à factoriser.',
+			phrase: true
+		},
+		{
+			id: 'factoriser-12',
+			ligne: '.factoriser (x^2-x)/x',
+			attendu: '\\frac{x(x-1)}{x}',
+			message:
+				'On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » (ou « dans ℝ \\ {0} »).',
+			note: 'Le domaine est gardé (ADR 0032, S3) ; la phrase propose la simplification.'
+		}
+	],
+
+	développer: [
+		{
+			id: 'developper-01',
+			ligne: '.développer (2x-1)(x+3)',
+			attendu: '2x^2+5x-3'
+		},
+		{
+			id: 'developper-02',
+			ligne: '.développer (x+1)^2',
+			attendu: 'x^2+2x+1'
+		},
+		{
+			id: 'developper-03',
+			ligne: '.développer (a+b)^2',
+			attendu: 'a^2+2ab+b^2'
+		},
+		{
+			id: 'developper-04',
+			ligne: '.développer (x-3)(x+3)',
+			attendu: 'x^2-9'
+		},
+		{
+			id: 'developper-05',
+			ligne: '.développer 3(x+2)',
+			attendu: '3x+6'
+		},
+		{
+			id: 'developper-06',
+			ligne: '.développer (x+1)^3',
+			attendu: 'x^3+3x^2+3x+1'
+		},
+		{
+			id: 'developper-07',
+			ligne: '.développer x(x+1)-2(x-3)',
+			attendu: 'x^2-x+6'
+		},
+		{
+			id: 'developper-08',
+			ligne: '.développer (2x+1)^2-(x-3)^2',
+			attendu: '3x^2+10x-8'
+		},
+		{
+			id: 'developper-09',
+			ligne: '.développer (0.5x+1)^2',
+			attendu: '0.25x^2+x+1'
+		},
+		{
+			id: 'developper-10',
+			ligne: '.développer 2x+3',
+			attendu: '« 2x+3 » est déjà développée et réduite.',
+			phrase: true
+		},
+		{
+			id: 'developper-11',
+			ligne: '.développer (x+1)^2=4',
+			attendu:
+				'On développe une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4',
+			refus: true,
+			note: 'Q-FD1 (David, 2026-11-29) : `.factoriser` accepte une équation, `.développer` la refuse.'
+		},
+		{
+			id: 'developper-12',
+			ligne: '.développer x(1/x-1) avec x ≠ 0',
+			attendu: '-x+1'
+		}
+	],
+	// Q1, `.limite` (validées par David le 2026-11-30) : la VALEUR seule (Q-L1) ; l'Atelier
+	// écrit la formule autour (`\\lim … = 2`), jugée sur son membre de droite
+	limite: [
+		{ id: 'limite-01', ligne: '.limite (x^2-1)/(x-1) en 1', attendu: '2' },
+		{ id: 'limite-02', ligne: '.limite sin(x)/x en 0', attendu: '1' },
+		{ id: 'limite-03', ligne: '.limite 1/x en 0+', attendu: '+\\infty' },
+		{ id: 'limite-04', ligne: '.limite 1/x en 0-', attendu: '-\\infty' },
+		{ id: 'limite-05', ligne: '.limite 1/x en +∞', attendu: '0' },
+		{ id: 'limite-06', ligne: '.limite 1/x^2 en 0', attendu: '+\\infty' },
+		{ id: 'limite-07', ligne: '.limite e^x en -∞', attendu: '0' },
+		{ id: 'limite-08', ligne: '.limite e^x/x en +∞', attendu: '+\\infty' },
+		{ id: 'limite-09', ligne: '.limite ln(x) en 0', attendu: '-\\infty' },
+		{ id: 'limite-10', ligne: '.limite x*ln(x) en 0', attendu: '0' },
+		{ id: 'limite-11', ligne: '.limite ln(x)/x en +∞', attendu: '0' },
+		{ id: 'limite-12', ligne: '.limite (1+1/x)^x en +∞', attendu: 'e' },
+		{ id: 'limite-13', ligne: '.limite (2x^2+1)/(x^2-3) en +∞', attendu: '2' },
+		{ id: 'limite-14', ligne: '.limite x^2-x en +∞', attendu: '+\\infty' },
+		{ id: 'limite-15', ligne: '.limite sqrt(x+1)-sqrt(x) en +∞', attendu: '0' },
+		{ id: 'limite-16', ligne: '.limite (1-cos(x))/x^2 en 0', attendu: '\\frac{1}{2}' },
+		{ id: 'limite-17', ligne: '.limite (x+1)/(x^2-1) en -1', attendu: '-\\frac{1}{2}' },
+		{ id: 'limite-18', ligne: '.limite tan(x) en π/2-', attendu: '+\\infty' },
+		{ id: 'limite-19', ligne: '.limite x^2+1 en 3', attendu: '10' },
+		{ id: 'limite-20', ligne: '.limite sin(k*x)/x en 0', attendu: 'k' },
+		{
+			id: 'limite-21',
+			ligne: '.limite 1/(x^2+k) en 0',
+			attendu: '\\frac{1}{k}\\text{,}\\quad\\text{pour }k \\neq 0'
+		},
+		{
+			id: 'limite-22',
+			ligne: '.limite 1/x en 0',
+			phrase: true,
+			attendu: 'Pas de limite en 0 : à gauche -∞, à droite +∞.'
+		},
+		{
+			id: 'limite-23',
+			ligne: '.limite sin(x) en +∞',
+			phrase: true,
+			attendu: "Pas de limite en +∞ : l'expression oscille sans se rapprocher d'aucune valeur."
+		},
+		{
+			id: 'limite-24',
+			ligne: '.limite sqrt(x) en -1',
+			phrase: true,
+			attendu: "Pas de limite en -1 : l'expression n'est pas définie au voisinage de -1."
+		},
+		{
+			id: 'limite-25',
+			ligne: '.limite e^(a*x) en +∞',
+			phrase: true,
+			attendu: 'Je ne sais pas calculer cette limite : elle peut dépendre du signe de a.'
+		},
+		{
+			id: 'limite-26',
+			ligne: '.limite 1/x',
+			refus: true,
+			attendu: 'Il manque le point : .limite 1/x en 0, par exemple.'
+		},
+		{
+			id: 'limite-27',
+			ligne: '.limite 1/x en +∞ à droite',
+			refus: true,
+			attendu: "À l'infini, pas de côté à préciser : .limite 1/x en +∞."
+		},
+		{
+			id: 'limite-28',
+			ligne: '.limite a*t en 2',
+			refus: true,
+			attendu:
+				'Plusieurs lettres (« a », « t ») : écris la variable après « en », par exemple « .limite … en t=2 ».'
+		}
+	],
+
+	réciproque: [
+		// Q1 du chantier (phase 0 validée par David le 2026-11-30) : la réponse dit la formule
+		// ET ses deux ensembles, départ → arrivée (Q-R1) ; sans nom donné, ni `f` ni `f⁻¹`.
+		{
+			id: 'reciproque-01',
+			ligne: '.réciproque 2x+3',
+			attendu: '\\frac{x-3}{2}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-02',
+			ligne: '.réciproque x^3',
+			attendu: '\\sqrt[3]{x}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-03',
+			ligne: '.réciproque x^2 sur [0;+∞[',
+			attendu: '\\sqrt{x}\\text{,}\\quad [0 ; +\\infty[ \\to [0 ; +\\infty['
+		},
+		{
+			id: 'reciproque-04',
+			ligne: '.réciproque x^2 sur ]-∞;0]',
+			attendu: '-\\sqrt{x}\\text{,}\\quad [0 ; +\\infty[ \\to ]-\\infty ; 0]'
+		},
+		{
+			id: 'reciproque-05',
+			ligne: '.réciproque x^2 sur [0;2]',
+			attendu: '\\sqrt{x}\\text{,}\\quad [0 ; 4] \\to [0 ; 2]',
+			note: 'Départ f(I) = [0 ; 4], arrivée I = [0 ; 2].'
+		},
+		{
+			id: 'reciproque-06',
+			ligne: '.réciproque e^x',
+			attendu: '\\ln(x)\\text{,}\\quad ]0 ; +\\infty[ \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-07',
+			ligne: '.réciproque ln(x)',
+			attendu: 'e^x\\text{,}\\quad \\mathbb{R} \\to ]0 ; +\\infty['
+		},
+		{
+			id: 'reciproque-08',
+			ligne: '.réciproque 1/x',
+			attendu:
+				'\\frac{1}{x}\\text{,}\\quad \\mathbb{R} \\setminus \\left\\{ 0 \\right\\} \\to \\mathbb{R} \\setminus \\left\\{ 0 \\right\\}'
+		},
+		{
+			id: 'reciproque-09',
+			ligne: '.réciproque sqrt(x)',
+			attendu: 'x^2\\text{,}\\quad [0 ; +\\infty[ \\to [0 ; +\\infty[',
+			note: '`x²` seul ferait croire à ℝ : les ensembles font partie de la réponse (Q-R1).'
+		},
+		{
+			id: 'reciproque-10',
+			ligne: '.réciproque sqrt(x+2)',
+			attendu: 'x^2-2\\text{,}\\quad [0 ; +\\infty[ \\to [-2 ; +\\infty['
+		},
+		{
+			id: 'reciproque-11',
+			ligne: '.réciproque (2x+1)/(x-3)',
+			attendu:
+				'\\frac{3x+1}{x-2}\\text{,}\\quad \\mathbb{R} \\setminus \\left\\{ 2 \\right\\} \\to \\mathbb{R} \\setminus \\left\\{ 3 \\right\\}',
+			note: 'La fonction vit sur ℝ∖{3}, sa réciproque sur ℝ∖{2} (exemple de David, Q-R1).'
+		},
+		{
+			id: 'reciproque-12',
+			ligne: '.réciproque x^2-4x+1 sur [2;+∞[',
+			attendu: '\\sqrt{x+3}+2\\text{,}\\quad [-3 ; +\\infty[ \\to [2 ; +\\infty['
+		},
+		{
+			id: 'reciproque-13',
+			ligne: '.réciproque e^(2x)+1',
+			attendu: '\\frac{\\ln(x-1)}{2}\\text{,}\\quad ]1 ; +\\infty[ \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-14',
+			ligne: '.réciproque ln(x-1)',
+			attendu: 'e^x+1\\text{,}\\quad \\mathbb{R} \\to ]1 ; +\\infty['
+		},
+		{
+			id: 'reciproque-15',
+			ligne: '.réciproque 0.5x+1',
+			attendu: '2x-2\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-16',
+			ligne: '.réciproque 3t-1',
+			attendu: '\\frac{t+1}{3}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}',
+			note: 'La lettre tapée est gardée (Q-R2).'
+		},
+		{
+			id: 'reciproque-17',
+			ligne: '.réciproque x',
+			attendu: 'x\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}'
+		},
+		{
+			id: 'reciproque-18',
+			ligne: '.réciproque x^2',
+			refus: true,
+			attendu:
+				"Cette fonction n'est pas bijective sur ℝ : -1 et 1 ont la même image, 1 : 1 aurait deux antécédents, et la réciproque ne saurait pas lequel choisir. Mais elle est bijective sur chacun de ces intervalles, avec une réciproque différente : sur ]-∞ ; 0] : $-\\sqrt{x}$ ; sur [0 ; +∞[ : $\\sqrt{x}$. Choisis un intervalle, par exemple .réciproque x^2 sur [0 ; +∞[."
+		},
+		{
+			id: 'reciproque-19',
+			ligne: '.réciproque sin(x)',
+			refus: true,
+			attendu:
+				"Cette fonction n'est pas bijective sur ℝ : 0 et π ont la même image, 0 : 0 aurait plusieurs antécédents. Elle l'est sur une infinité d'intervalles, par exemple [−π/2 ; π/2]. Sa réciproque y est la fonction arcsin, que Chiphre ne sait pas encore calculer."
+		},
+		{
+			id: 'reciproque-20',
+			ligne: '.réciproque x^3+x',
+			refus: true,
+			attendu: 'Je ne sais pas calculer la réciproque de cette fonction algébriquement.'
+		},
+		{
+			id: 'reciproque-21',
+			ligne: '.réciproque 5',
+			refus: true,
+			attendu: "Une fonction constante n'a pas de réciproque."
+		},
+		{
+			id: 'reciproque-22',
+			ligne: '.réciproque a*x+b',
+			refus: true,
+			attendu: "Le résultat dépend de a et b : donne-leur une valeur (a = 2) pour l'étudier."
+		},
+		{
+			id: 'reciproque-23',
+			ligne: '.réciproque',
+			refus: true,
+			attendu: 'Écris la fonction après la commande : .réciproque f, ou .réciproque f sur [0;+∞[.'
+		},
+		{
+			id: 'reciproque-24',
+			ligne: '.réciproque x^2 sur [2;0]',
+			refus: true,
+			attendu: "L'intervalle est vide."
+		},
+		{
+			id: 'reciproque-25',
+			ligne: '.réciproque x=2',
+			refus: true,
+			attendu: "On cherche la réciproque d'une fonction, pas d'une équation."
+		}
+	],
 	refus: [
 		{
 			id: 'refus-01',

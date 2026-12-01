@@ -61,6 +61,7 @@ import {
 import { PATRON_FOLD_STROKE, buildPatronScene, type PatronLine } from '../utils/espace-patrons';
 import { expectedPatronAnswer, readCompleterAnswer } from '../utils/patron-gestes';
 import { solideSolutionVector } from '../utils/solide-gestes';
+import { authorColorTypst, resolveAuthorColor } from '#lib/theme/author-color.ts';
 
 // ============================================================================
 // CONSTANTES
@@ -184,6 +185,9 @@ const SECTION_FILL = 'rgb(248, 200, 150)';
 /** Droite, segment, angle droit donnés : le bleu des figures (`--color-fig-bleu` à l'écran) */
 const DROITE_STROKE = 'rgb(37, 99, 235)';
 
+/** Flèche juste d'un corrigé (`solved`) : le vert des autres corrigés */
+const SOLUTION_STROKE = authorColorTypst(resolveAuthorColor('vert', 'vert'));
+
 /**
  * Plans donnés (`plans:`) : le vert puis le violet des figures (`--color-fig-vert`,
  * `--color-fig-violet` à l'écran), le bord franc et l'intérieur clair
@@ -191,8 +195,11 @@ const DROITE_STROKE = 'rgb(37, 99, 235)';
 const PLAN_STROKES = ['rgb(1, 134, 57)', 'rgb(147, 51, 234)'];
 const PLAN_FILLS = ['rgb(179, 219, 196)', 'rgb(223, 194, 249)'];
 
-/** Un solide en perspective cavalière */
-function solideTypst(spec: SolideSpec): string {
+/**
+ * Un ```solide en perspective cavalière ; `solutionArrow` : rang de la flèche juste
+ * (corrigé), peinte en vert
+ */
+function solideTypst(spec: SolideSpec, solutionArrow?: number): string {
 	const scene = buildSolideScene(spec);
 	const at = (p: { x: number; y: number }) =>
 		`(${cm(p.x + ESPACE_MARGIN)}, ${cm(p.y + ESPACE_MARGIN)})`;
@@ -247,13 +254,14 @@ function solideTypst(spec: SolideSpec): string {
 		);
 	}
 	// Flèches (vecteurs donnés, petites flèches des noms) : le trait, puis la pointe noire
-	for (const arrow of scene.arrows) {
+	scene.arrows.forEach((arrow, k) => {
 		const thickness = cm(arrow.small ? ESPACE_STROKE * 0.8 : ESPACE_STROKE);
+		const paint = k === solutionArrow ? SOLUTION_STROKE : 'black';
 		content.push(
-			`  #place(top + left, curve(stroke: (paint: black, thickness: ${thickness}, cap: "round"), curve.move(${at(arrow.shaft[0])}), curve.line(${at(arrow.shaft[1])})))`,
-			`  #place(top + left, polygon(fill: black, stroke: none, ${arrow.head.map(at).join(', ')}))`
+			`  #place(top + left, curve(stroke: (paint: ${paint}, thickness: ${thickness}, cap: "round"), curve.move(${at(arrow.shaft[0])}), curve.line(${at(arrow.shaft[1])})))`,
+			`  #place(top + left, polygon(fill: ${paint}, stroke: none, ${arrow.head.map(at).join(', ')}))`
 		);
-	}
+	});
 	for (const dot of scene.dots) {
 		content.push(
 			`  #place(top + left, dx: ${cm(dot.x + ESPACE_MARGIN - SOLIDE_DOT_RADIUS)}, dy: ${cm(dot.y + ESPACE_MARGIN - SOLIDE_DOT_RADIUS)}, circle(radius: ${cm(SOLIDE_DOT_RADIUS)}, fill: black))`
@@ -349,20 +357,27 @@ function completerTypst(spec: PatronSpec, solved: boolean): string {
 	return boxTypst((frame[0]?.length ?? 0) * COMPLETER_CELL, frame.length * COMPLETER_CELL, content);
 }
 
-/** Typst d'un bloc d'espace ; `solved` : corrigé d'un geste */
+/**
+ * Typst d'un bloc d'espace ; `solved` : corrigé d'un geste. Un bloc `solution: oui`
+ * (corrigé d'une série imprimée : solide, outil 24 ; cubes et patron, outil 112) est
+ * toujours dessiné résolu.
+ */
 export function generateEspaceTypst(node: EspaceNode, options: { solved?: boolean } = {}): string {
 	const spec = node.spec;
 	if (node.errors.length > 0 || spec === null) return UNAVAILABLE_TYPST;
 
-	const solved = options.solved ?? false;
+	// Un bloc `solution: oui` (corrigé d'une série imprimée, outils 24 et 112) est toujours résolu
+	const solved = (options.solved ?? false) || spec.solution === true;
 	if (spec.kind === 'solide') {
-		// Geste `tracer:` : le solide seul ; corrigé : la flèche juste, en plus des vecteurs donnés
+		// Geste `tracer:` : le solide seul ; corrigé : la flèche juste, en vert, en plus des
+		// vecteurs donnés (la juste vient juste après eux, avant les flèches du repère : indice `vectors.length`)
 		const solution = solved ? solideSolutionVector(spec) : null;
 		const drawn =
 			solution === null
 				? spec
 				: { ...spec, vectors: [...spec.vectors, { ...solution, name: null }] };
-		return ['#align(center)[#block(breakable: false)[', solideTypst(drawn), ']]'].join('\n');
+		const typst = solideTypst(drawn, solution === null ? undefined : spec.vectors.length);
+		return ['#align(center)[#block(breakable: false)[', typst, ']]'].join('\n');
 	}
 	if (spec.kind === 'patron') {
 		const figure =

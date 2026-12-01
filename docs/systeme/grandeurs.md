@@ -1,6 +1,7 @@
 ---
 couvre:
   - src/lib/mathAST/cli/quantities.ts
+  - src/lib/mathAST/units/plural.ts
   - src/lib/atelier/natural-quantities.ts
   - 'src/lib/questions/units/{validator,quantity-comparison,feedback,parser,operations,composite-duration,types,student-calculation}.ts'
 ---
@@ -43,7 +44,7 @@ octobre). Le symptôme le plus visible : Calcul et `/cas` répondaient `10[km]/1
 | Atelier : définitions de fonctions, commandes | jamais d'unité naturelle (`.résoudre 2 a = 4` ne lit pas des ares)                                                                          | —                                                                                                                         |
 | Atelier : le degré, partout                   | `60°`, `a°`, `(30+30)°` = `[°]` ; `60^\circ`, `60\degree` (MathLive) = `\unit{°}` ; `°` seul refusé                                         | `withDegreeUnits`, `strayDegreeRefusal` (`atelier/degrees.ts`)                                                            |
 | Case à unité d'une question                   | tout ce qui suit le nombre est l'unité (`5km`, `5 km`, MathLive) ; sinon un calcul lu en arbre (`2×3 m` = (2×3) m, `3m+2m`)                 | `normalizeStudentQuantity` (`questions/units/student-input.ts`), puis `readStudentCalculation` (`student-calculation.ts`) |
-| Case à unité : durée composée                 | « 2 h 15 min », « 1 h 5 min 30 s »                                                                                                          | `questions/units/composite-duration.ts`                                                                                   |
+| Case à unité : durée composée                 | « 2 h 15 min », « 1 h 5 min 30 s », « 2 j 5 h », « 6 semaines 3 j », « 3 ans 5 mois »                                                       | `questions/units/composite-duration.ts`                                                                                   |
 
 Règles de la lecture naturelle (décisions de David du 2026-10-11) :
 
@@ -157,6 +158,11 @@ recréer.
 ### Écrire — depuis l'arbre
 
 - `toLatex` écrit `5~\unit{km}` : la forme que le parseur LaTeX **relit**.
+- L'unité s'écrit telle que l'auteur l'a écrite, sauf l'accord d'un nom écrit en entier
+  (`agreeUnitWriting`, `mathAST/units/plural.ts`, outil 110) : « s » dès 2 (`6[semaine]` →
+  `6~\unit{semaines}`, `2.5[an]` → `ans`, `1.5[an]` → `an`), pluriel remis au singulier devant 1,
+  jamais aux symboles (`j`, `h`, `min`, `s`), « mois » invariable, rien si la valeur n'est pas un
+  nombre écrit seul (`x[an]`, `5/2[an]`). Chaque pluriel écrit se relit (`UNIT_ALIASES`).
 - `displayUnitsInLatex` (`mathAST/units/display.ts`) la traduit juste avant l'affichage
   (`5~\mathrm{km}`) : énoncés, corrections, Calcul (`atelier/render.ts`).
 - `unitWritingToLatex`, `unitWritingToTypst` : clavier « Unités », PDF.
@@ -195,6 +201,35 @@ Un attendu en h-min-s (`{2[h]}{58[min]}`, écrit par `{{eval}}`) se lit comme UN
 petite unité (`178[min]`, `singleExpectedDuration`, `composite-duration.ts`), pour la correction
 comme pour les touches d'unité du clavier (`keyboard-units.ts`) ; l'élève peut répondre « 2 h 58 min »,
 « 178 min » ou toute autre écriture juste (oracle : 0 verdict changé, 2026-11-03). Les touches d'unité lisent aussi l'attendu en syntaxe maison (`66[min]`, `28[mm]` : `houseQuantityToLatex`).
+
+**Jours, semaines, mois, années** (outil 69, décisions de David du 2026-11-30) : la durée composée
+lit aussi `j`, `semaine`, `mois`, `an`, leurs noms en toutes lettres (`jours`, `semaines`, `années`…)
+et `sem`, sans remarque. Deux familles qui ne se mêlent pas : **années-mois** (1 an = 12 mois) et
+**semaines à secondes** (1 semaine = 7 j, 1 j = 24 h). « 1 mois 3 j » est refusé (« Un mois n'a pas
+toujours le même nombre de jours : on ne mélange pas mois et jours. », `mixed-families`). Forme :
+« 1 j 29 h » perfectible (« Écris plutôt 2 j 5 h. », plafonds 60, 24, 7 et 12), « 2 j 5 » perfectible
+(« Précise l'unité : 2 j 5 h. »), unités dans le désordre = mauvaise forme. Un attendu
+`{2[j]}{5[h]}`, `{6[semaine]}{3[j]}` ou `{3[an]}{5[mois]}` se lit comme `53[h]`, `45[j]`, `41[mois]`
+(un attendu qui mêle les familles reste illisible). L'analyseur d'unités compte toujours 1 mois = 30 j
+et 1 an = 365 j : quand l'attendu et la réponse sont tous deux en années ou en mois, l'attendu est
+réécrit avec 1 an = 12 mois (`calendarExpectedIn`), dans l'unité imposée s'il y en a une ;
+« 1 an = 365 j » reste juste. Touches `j` et `semaine`, ou `mois` et `an`, seulement quand l'attendu
+les écrit (`longDurationKeys`).
+
+**Majuscules et « et »** (outil 109, décision de David du 2026-11-30) : « 3 Ans », « 2 Jours 5 Heures »,
+« 2 h 15 Min » et « 3 ans et 5 mois », « 2 h et 15 min » se lisent sans remarque. Majuscules : mots de
+deux lettres ou plus seulement (`durationWriting`) ; une lettre seule en majuscule reste une autre
+unité (« 2 J 5 h » : J = joule, refusé). « et » (casse indifférente, « ET » compris) seulement entre deux termes : « 3 ans et »,
+« et 3 ans », « 3 ans et et 5 mois » restent illisibles ; « 2 h et 15 » est perfectible comme « 2 h 15 ».
+
+**Raccourcis de MathLive dans une case à unité** (2026-12-01) : le champ qui porte une case à unité perd,
+avant l'ouverture du clavier, les raccourcis dont les lettres se trouvent dans un nom de durée
+(`withoutDurationWordShortcuts`, posé par `FillBlanksInput.svelte` comme le `smartFence` des cases
+intervalles) : « Minutes » s'affiche « Minutes », plus « M ∈ utes » (`in` → `\in`), « années » plus
+« a∩ées ». `min` est gardé (il s'affiche « min »). La table n'est jamais rendue (le champ disparaît avec la
+question) et rien n'est affecté quand le filtre ne retire rien : réaffecter les raccourcis d'un champ
+focalisé refermerait le clavier virtuel. La lecture défait toujours ces raccourcis
+(`undoShortcuts`) pour les autres champs.
 
 Nombre mal écrit devant l'unité (`36, mm`, `,036 m` : virgule sans décimale ou sans chiffre avant) : `malformedNumberQuantity` le relit sans rien deviner côté élève. Valeur relue juste → refus avec le message de forme (`numberWritingAtFault`, `bad_form`) ; valeur fausse → faux, comme la saisie bien écrite ; unité illisible → « Unité inconnue ».
 

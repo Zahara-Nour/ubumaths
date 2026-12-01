@@ -32,7 +32,8 @@ import {
 	type ConstructionCheck,
 	type ConstructionTool
 } from '#lib/ubumark/types/construction.ts';
-import type { FigureStep } from '#lib/ubumark/types/figure.ts';
+import type { FigurePaper, FigureStep } from '#lib/ubumark/types/figure.ts';
+import { latticeNodesNear, nearestLatticeNode } from '#lib/ubumark/utils/figure-lattice.ts';
 import {
 	CONSTRUCTION_ANSWER_LIMITS,
 	FULL_TURN_DEG,
@@ -70,8 +71,10 @@ import { circleLengthRulers, circleSolution, isCircleCheck, type CircleSolution 
 import { arcSolution, isArcCheck, type ArcSolution } from './arc';
 import { segmentSumReports, segmentSumSolution } from './segment-sum';
 import { polygonSolution } from './polygon';
+import { paveSolution } from './pave';
 import { ruledPolygonCorrection, ruledPolygonRulers, ruledPolygonSolution } from './ruled-polygon';
 import { diagonalRectangleCorrection, diagonalRectangleSolution } from './diagonal-rectangle';
+import { losangeCorrection, losangeSolution } from './losange';
 import {
 	triangleCorrection,
 	triangleRulers,
@@ -84,7 +87,7 @@ import { measureCorrection } from './measure';
 import { segmentMeasureCorrection, segmentMeasureRuler } from './segment-measure';
 import { triangleMeasureCorrection, type TriangleMeasureCorrection } from './triangle-measures';
 import { segmentLengthRuler, segmentLengthSolution } from './segment-length';
-import { symmetrySolution, type FigureShapes } from './symmetry';
+import { symmetryCircles, symmetrySolution, type FigureShapes } from './symmetry';
 
 /** Rayon d'aimantation, en pixels À L'ÉCRAN (un doigt d'enfant sur tablette) */
 export const SNAP_RADIUS_PX = 24;
@@ -150,6 +153,8 @@ export interface TapOptions {
 	protractorRadius?: number;
 	/** Question d'arcs (outil n° 84) : le Compas trace des arcs */
 	arcs?: boolean;
+	/** Outil n° 102 : le segment se trace en tirets (arête cachée) */
+	dashed?: boolean;
 }
 
 export interface FigureWindow {
@@ -195,21 +200,16 @@ export function snapWithInstruments(tap: Position, targets: SnapTargets, radius:
 
 /**
  * Quadrillage avec l'outil segment (CP-060) : chaque toucher va au nœud le
- * plus proche (plus de toucher libre, verdict du conseil § 2).
+ * plus proche (plus de toucher libre, verdict du conseil § 2). Papier
+ * triangulaire ou hexagonal (outil 111) : au point du réseau le plus proche.
  */
-export function snapToGrid(tap: Position, grid: FigureStep, window?: FigureWindow): Position {
-	const node = (value: number, step: number, min: number, max: number) => {
-		let n = Math.round(value / step) * step;
-		// Bord de fenêtre hors des nœuds : rester sur un nœud de la fenêtre
-		if (n < min - 1e-9) n += step;
-		else if (n > max + 1e-9) n -= step;
-		// `+ 0` : jamais de « -0 » dans la réponse
-		return n + 0;
-	};
-	return {
-		x: node(tap.x, grid.x, window?.xMin ?? -Infinity, window?.xMax ?? Infinity),
-		y: node(tap.y, grid.y, window?.yMin ?? -Infinity, window?.yMax ?? Infinity)
-	};
+export function snapToGrid(
+	tap: Position,
+	grid: FigureStep,
+	window?: FigureWindow,
+	paper: FigurePaper = 'quadrille'
+): Position {
+	return nearestLatticeNode(tap, grid, paper, window);
 }
 
 /**
@@ -564,21 +564,10 @@ export function gridNodesNear(
 	tap: Position,
 	grid: FigureStep,
 	radius: number,
-	window?: FigureWindow
+	window?: FigureWindow,
+	paper: FigurePaper = 'quadrille'
 ): Position[] {
-	const nodes: Position[] = [];
-	const [i0, i1] = [Math.floor((tap.x - radius) / grid.x), Math.ceil((tap.x + radius) / grid.x)];
-	const [j0, j1] = [Math.floor((tap.y - radius) / grid.y), Math.ceil((tap.y + radius) / grid.y)];
-	for (let i = i0; i <= i1; i++) {
-		for (let j = j0; j <= j1; j++) {
-			const p = { x: i * grid.x + 0, y: j * grid.y + 0 };
-			if (Math.hypot(p.x - tap.x, p.y - tap.y) > radius) continue;
-			if (window && !(p.x >= window.xMin - 1e-9 && p.x <= window.xMax + 1e-9)) continue;
-			if (window && !(p.y >= window.yMin - 1e-9 && p.y <= window.yMax + 1e-9)) continue;
-			nodes.push(p);
-		}
-	}
-	return nodes;
+	return latticeNodesNear(tap, grid, paper, radius, window);
 }
 
 /**
@@ -727,7 +716,8 @@ export function addTap(
 		x1: start.x,
 		y1: start.y,
 		x2: position.x,
-		y2: position.y
+		y2: position.y,
+		...(tool === 'segment' && options.dashed && { dashed: true as const })
 	});
 }
 
@@ -791,7 +781,9 @@ export function solutionLines(
 			return [];
 		}
 		if (check.kind === 'droite') return lineSolution([check], expected);
-		if (check.kind === 'symetrique') return symmetrySolution(check, points, shapes);
+		if (check.kind === 'symetrique' || check.kind === 'translation') {
+			return symmetrySolution(check, points, shapes);
+		}
 		if (check.kind === 'triangle') {
 			return isCopyCheck(check)
 				? copySolution(check, points, shapes)
@@ -805,6 +797,8 @@ export function solutionLines(
 		if (isDiagonalRectangleCheck(check)) {
 			return diagonalRectangleSolution(check, points, shapes, drawn);
 		}
+		// Outil n° 106 : les côtés du losange qui ne sont pas tracés
+		if (check.kind === 'losange') return losangeSolution(check, points, shapes, drawn);
 		// Outil n° 45 (figure composée) : le segment qui joint les deux points
 		if (check.kind === 'segment_par') {
 			const [a, b] = check.points.map((name) => points.get(name));
@@ -817,6 +811,8 @@ export function solutionLines(
 		}
 		// Outil n° 82 : la région hachurée et son cercle, à part (`solutionRegion`)
 		if (check.kind === 'colorier') return [];
+		// Outil n° 102 : les sept arêtes du pavé, les cachées en tirets
+		if (check.kind === 'pave') return paveSolution(check, points);
 		if (check.kind !== 'droite_par')
 			return polygonSolution(check, points, drawn.filter(isDrawnLine));
 		const a = points.get(check.points[0]);
@@ -861,7 +857,17 @@ export function solutionCircles(
 	points: ReadonlyMap<string, Position>,
 	shapes?: FigureShapes
 ): CircleSolution[] {
-	return circleSolution(checks.filter(isCircleCheck), expected, points, shapes);
+	// Outil n° 1 : les cercles images d'un symétrique, sans médiatrices
+	const symmetric = checks.flatMap((check) =>
+		check.kind === 'symetrique'
+			? symmetryCircles(check, points, shapes).map((c, i) => ({
+					name: `symetrique-${i}`,
+					...c,
+					mediatrices: []
+				}))
+			: []
+	);
+	return [...circleSolution(checks.filter(isCircleCheck), expected, points, shapes), ...symmetric];
 }
 
 /** Les arcs à tracer (outil n° 84) : centre, départ, angle balayé (sens trigonométrique) */
@@ -885,6 +891,9 @@ export function solutionTriangle(
 	// Rectangle sans équerre : le cercle de diamètre [AC], l'arc en A, la diagonale [BD]
 	const diagonal = checks.find(isDiagonalRectangleCheck);
 	if (diagonal) return diagonalRectangleCorrection(diagonal, points, shapes, drawn);
+	// Losange (outil n° 106) : les arcs du compas, l'angle en A, les côtés codés
+	const losange = checks.find((c) => c.kind === 'losange');
+	if (losange) return losangeCorrection(losange, points, shapes, drawn);
 	// Reports bout à bout (outil n° 83) : les cercles de report à la suite sur [Ax), en traits
 	// fins (le même dessin que les arcs de report d'un triangle)
 	const sum = checks.find((c) => c.kind === 'segment_somme');
@@ -954,6 +963,8 @@ export function solutionRulers(
 	if (ruled) return ruledPolygonRulers(ruled, points, shapes, drawn);
 	// Rectangle sans équerre (Q4) : pas de règle à la correction
 	if (checks.some(isDiagonalRectangleCheck)) return [];
+	// … ni au losange (outil n° 106)
+	if (checks.some((c) => c.kind === 'losange')) return [];
 	// Triangle coté en cm : la règle posée au sommet de l'angle droit (PR 4), en A et en B
 	// (trois longueurs) ou au sommet de l'angle donné (`triangle-cote-cm`)
 	const triangle = checks.find((c) => c.kind === 'triangle');
@@ -991,9 +1002,10 @@ export function solutionTriangleMeasures(
 export function solutionPoints(
 	checks: readonly ConstructionCheck[],
 	expected: ExpectedPoints | undefined,
-	points: ReadonlyMap<string, Position>
+	points: ReadonlyMap<string, Position>,
+	options: { grid?: boolean } = {}
 ): PointSolution[] {
-	return pointSolution(checks.filter(isPointCheck), expected, points);
+	return pointSolution(checks.filter(isPointCheck), expected, points, options);
 }
 
 /**

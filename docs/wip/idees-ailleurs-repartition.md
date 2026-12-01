@@ -51,16 +51,16 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 
 ### Automatismes de l'épreuve anticipée
 
-| Rubrique                                     | Codes | Exercices | État                                                       | Sujet / session |
-| -------------------------------------------- | ----- | --------- | ---------------------------------------------------------- | --------------- |
-| Calcul numérique et algébrique               | 1A-C  | 127       | libre                                                      |                 |
-| Proportions et pourcentages                  | 1A-R  | 19        | libre                                                      |                 |
-| Évolutions et variations                     | 1A-E  | 22        | libre                                                      |                 |
-| Fonctions et représentations                 | 1A-F  | 58        | libre                                                      |                 |
-| Géométrie                                    | 1A-G  | 29        | libre                                                      |                 |
-| Statistiques                                 | 1A-S  | 36        | libre                                                      |                 |
-| Probabilités                                 | 1A-P  | 27        | libre                                                      |                 |
-| Annales (sujets 2026, mélange des rubriques) | 1A-A  | 14        | libre ; **à faire en dernier**, après les autres rubriques |                 |
+| Rubrique                                     | Codes | Exercices | État                                                       | Sujet / session                  |
+| -------------------------------------------- | ----- | --------- | ---------------------------------------------------------- | -------------------------------- |
+| Calcul numérique et algébrique               | 1A-C  | 127       | publiée (2026-11-30), 2de, 1re et Tle d'un coup            | `automatismes-lycee-calcul`      |
+| Proportions et pourcentages                  | 1A-R  | 19        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-proportions` |
+| Évolutions et variations                     | 1A-E  | 22        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-evolutions`  |
+| Fonctions et représentations                 | 1A-F  | 58        | prise (2026-12-01), 2de, 1re et Tle d'un coup              | `automatismes-lycee-fonctions`   |
+| Géométrie                                    | 1A-G  | 29        | libre                                                      |                                  |
+| Statistiques                                 | 1A-S  | 36        | libre                                                      |                                  |
+| Probabilités                                 | 1A-P  | 27        | libre                                                      |                                  |
+| Annales (sujets 2026, mélange des rubriques) | 1A-A  | 14        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
 
 ## Terminale
 

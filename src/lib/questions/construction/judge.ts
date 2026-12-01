@@ -13,6 +13,7 @@
  * @module questions/construction/judge
  */
 
+import { isTriangularPaper, paperName } from '#lib/ubumark/utils/figure-lattice.ts';
 import {
 	centeredCircleOf,
 	isRuledLength,
@@ -20,6 +21,8 @@ import {
 	isCompositeFigure,
 	isRuledPolygonCheck,
 	rulerMidpointOf,
+	rotationOf,
+	homothetyOf,
 	triangleMeasuresOf,
 	triangleTools,
 	type ConstructionCheck,
@@ -57,12 +60,14 @@ import { ArcAuthorError, assertArcs, isArcCheck, judgeArcs } from './arc';
 import { RegionAuthorError, assertRegion, judgeRegion } from './region';
 import { CodesAuthorError, assertCodes, isCodesCheck, judgeCodes } from './codes';
 import { PolygonAuthorError, givenVertices, judgePolygon } from './polygon';
+import { PaveAuthorError, assertPave, judgePave } from './pave';
 import { RuledPolygonAuthorError, assertRuledPolygon, judgeRuledPolygon } from './ruled-polygon';
 import {
 	DiagonalRectangleAuthorError,
 	assertDiagonalRectangle,
 	judgeDiagonalRectangle
 } from './diagonal-rectangle';
+import { LosangeAuthorError, assertLosange, judgeLosange } from './losange';
 import { SymmetryAuthorError, assertSymmetry, judgeSymmetry, type FigureShapes } from './symmetry';
 import {
 	TriangleAuthorError,
@@ -209,8 +214,10 @@ function isPolygonCheck(check: ConstructionCheck): check is PolygonCheck {
 export function asAuthorError(error: unknown): unknown {
 	if (
 		error instanceof PolygonAuthorError ||
+		error instanceof PaveAuthorError ||
 		error instanceof RuledPolygonAuthorError ||
 		error instanceof DiagonalRectangleAuthorError ||
+		error instanceof LosangeAuthorError ||
 		error instanceof SymmetryAuthorError ||
 		error instanceof PointAuthorError ||
 		error instanceof LineAuthorError ||
@@ -231,6 +238,43 @@ export function asAuthorError(error: unknown): unknown {
 	return error;
 }
 
+/** Ce que le papier triangulaire ou hexagonal permet (outil 111, phase 0 du 2026-12-01) */
+const LATTICE_CHECKS: ReadonlySet<ConstructionCheck['kind']> = new Set(['point', 'symetrique']);
+const LATTICE_TOOLS: ReadonlySet<string> = new Set([
+	'segment',
+	'point',
+	'droite',
+	'demidroite',
+	'compas'
+]);
+
+/**
+ * Papier triangulaire ou hexagonal : points à placer (symétrie, rotation…) et
+ * symétrique d'une figure, au segment, au point, à la droite, à la demi-droite ou au
+ * compas ; le reste n'a pas encore son juge sur ce réseau. Erreur d'AUTEUR sinon.
+ */
+function assertLatticePaper(
+	checks: readonly ConstructionCheck[],
+	shapes: FigureShapes | undefined
+): void {
+	if (!isTriangularPaper(shapes?.paper)) return;
+	const paper = paperName(shapes?.paper);
+	const allowed = 'seulement « point A’ = … » et « symetrique par … »';
+	for (const check of checks) {
+		if (!LATTICE_CHECKS.has(check.kind)) {
+			throw new ConstructionAuthorError(
+				`verifier: ${check.kind} : pas encore sur ${paper} (${allowed})`
+			);
+		}
+	}
+	const tool = shapes?.tools?.find((t) => !LATTICE_TOOLS.has(t));
+	if (tool) {
+		throw new ConstructionAuthorError(
+			`outils: ${tool} : pas encore sur ${paper} (segment, point, droite, demidroite, compas)`
+		);
+	}
+}
+
 /**
  * Les vérifications sont-elles faisables sur cette figure ? Erreur d'AUTEUR
  * sinon (point inconnu, sommets confondus…) : `check-template` l'appelle à
@@ -246,6 +290,8 @@ export function assertConstructionChecks(
 	expected?: ExpectedPoints,
 	source?: string
 ): void {
+	// Outil 111 : papier triangulaire ou hexagonal, seulement des points et des symétriques
+	assertLatticePaper(checks, shapes);
 	// Figure composée (outil n° 45) : chaque étape sur sa figure, points construits compris
 	if (source !== undefined && isCompositeFigure(checks)) {
 		assertComposite(checks, source, shapes?.tools ?? []);
@@ -286,6 +332,16 @@ export function assertConstructionChecks(
 		} catch (error) {
 			throw asAuthorError(error);
 		}
+	}
+	// Pavé en perspective (outil n° 102) : seul dans la figure (garanti par le parseur)
+	const paveCheck = checks.find((c) => c.kind === 'pave');
+	if (paveCheck) {
+		try {
+			assertPave(paveCheck, points, shapes);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+		return;
 	}
 	// Région à colorier (outil n° 82) : seule dans la figure (garanti par le parseur)
 	const regionCheck = checks.find((c) => c.kind === 'colorier');
@@ -367,6 +423,14 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
+		if (check.kind === 'losange') {
+			try {
+				assertLosange(check, points, shapes);
+			} catch (error) {
+				throw asAuthorError(error);
+			}
+			continue;
+		}
 		if (isDiagonalRectangleCheck(check)) {
 			try {
 				assertDiagonalRectangle(check, points, shapes);
@@ -392,7 +456,7 @@ export function assertConstructionChecks(
 			}
 			continue;
 		}
-		if (check.kind === 'symetrique') {
+		if (check.kind === 'symetrique' || check.kind === 'translation') {
 			try {
 				assertSymmetry(check, points, shapes);
 			} catch (error) {
@@ -498,6 +562,16 @@ export function judgeConstruction(
 	const objects = parseConstructionAnswer(answer);
 	if (objects === null) return { status: 'incorrect' };
 	if (objects.length === 0) return { status: 'empty' };
+	// Losange à construire (outil n° 106) : seul dans la figure (garanti par le parseur) ; le
+	// juge refuse lui-même ce qui est hors de sa palette
+	const losange = allChecks.find((c) => c.kind === 'losange');
+	if (losange) {
+		try {
+			return judgeLosange(losange, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	// Repère du rapporteur (lot 5) hors d'un angle à construire (ou d'un triangle à angle
 	// donné, lot 7, ou d'une bissectrice, lot 9) : sans son outil, réponse forgée
 	const angle = allChecks.find((c) => c.kind === 'angle');
@@ -506,7 +580,13 @@ export function judgeConstruction(
 		allChecks.some(
 			(c) =>
 				(c.kind === 'triangle' && c.angles.length > 0) ||
-				(c.kind === 'droite' && bissectriceOf(c.expression) !== null)
+				(c.kind === 'droite' && bissectriceOf(c.expression) !== null) ||
+				// Outil n° 71a : l'image d'un point par une rotation, sur papier uni
+				// (revue : seulement si la palette a le rapporteur)
+				(c.kind === 'point' &&
+					!shapes?.grid &&
+					shapes?.tools?.includes('rapporteur') === true &&
+					rotationOf(c.expression) !== null)
 		);
 	if (!protractor && objects.some((o) => o.kind === 'repere')) return { status: 'incorrect' };
 	// Règle graduée posée (chantier `regle-graduee`) hors d'un segment de longueur donnée :
@@ -523,8 +603,10 @@ export function judgeConstruction(
 	// Le pot de peinture hors d'une région à colorier : sans son outil, réponse forgée
 	if (!regionCheck && objects.some((o) => o.kind === 'colorier')) return { status: 'incorrect' };
 	// Revue (outil n° 85) : une demi-droite ne se trace que dans une figure composée (une seule
-	// demi-droite en est une d'une étape) ; ailleurs, réponse forgée
-	if (objects.some((o) => o.kind === 'demidroite')) return { status: 'incorrect' };
+	// demi-droite en est une d'une étape) ou dans un symétrique (outil n° 1 : image d'une
+	// demi-droite, jugée par `symmetry.ts`) ; ailleurs, réponse forgée
+	const rayAllowed = allChecks.some((c) => c.kind === 'symetrique');
+	if (!rayAllowed && objects.some((o) => o.kind === 'demidroite')) return { status: 'incorrect' };
 	// … ou d'un triangle rectangle coté en cm (PR 4), seul dans la figure (garanti par le parseur)
 	const rulerTriangle = allChecks.some(
 		(c) => c.kind === 'triangle' && c.lengths.some(isRuledLength)
@@ -536,8 +618,14 @@ export function judgeConstruction(
 	// … ou d'une médiatrice ou d'un milieu (outil n° 38), si l'auteur l'a mise dans outils:
 	const rulerMidpoint =
 		usesRulerMidpoint(shapes) && allChecks.some((c) => rulerMidpointOf(c) !== null);
+	// … ou de l'image d'un point par une homothétie, sur papier uni (outil n° 71b), si la
+	// palette a la règle graduée
+	const rulerHomothety =
+		usesRulerMidpoint(shapes) &&
+		allChecks.some((c) => c.kind === 'point' && homothetyOf(c.expression) !== null);
 	if (
 		!rulerMidpoint &&
+		!rulerHomothety &&
 		!segmentLength &&
 		!rulerCircle &&
 		!rulerTriangle &&
@@ -641,18 +729,34 @@ export function judgeConstruction(
 			throw asAuthorError(error);
 		}
 	}
+	// Outil n° 1 (§ 1b) : la translation, au segment seul (sur quadrillage, garanti par le
+	// parseur) ; tout autre trait : réponse forgée
+	const translation = allChecks.find((c) => c.kind === 'translation');
+	if (translation) {
+		if (objects.some((o) => o.kind !== 'segment')) return { status: 'incorrect' };
+		try {
+			return judgeSymmetry(translation, points, shapes, objects);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	const symmetry = allChecks.find((c) => c.kind === 'symetrique');
 	if (symmetry) {
 		// Papier uni (lot 2b) : droites de la règle et de l'équerre, cercles du compas = construction
-		const segments = objects.filter((o): o is DrawnLine => o.kind === 'segment');
-		// Report (revue du lot 4) : construction aussi, si l'auteur l'a mis dans la palette
-		const constructions = objects.filter(
-			(o) => o.kind === 'droite' || o.kind === 'cercle' || o.kind === 'report'
+		// (ou images, outil n° 1) ; Report (revue du lot 4) : construction aussi, si l'auteur l'a
+		// mis dans la palette ; demi-droite : image (outil n° 1)
+		const traced = objects.filter(
+			(o) =>
+				o.kind === 'segment' ||
+				o.kind === 'droite' ||
+				o.kind === 'demidroite' ||
+				o.kind === 'cercle' ||
+				o.kind === 'report'
 		);
 		// Un point placé sans outil point : réponse forgée
-		if (segments.length + constructions.length !== objects.length) return { status: 'incorrect' };
+		if (traced.length !== objects.length) return { status: 'incorrect' };
 		try {
-			return judgeSymmetry(symmetry, points, shapes, segments);
+			return judgeSymmetry(symmetry, points, shapes, objects);
 		} catch (error) {
 			throw asAuthorError(error);
 		}
@@ -661,6 +765,17 @@ export function judgeConstruction(
 	const lines = objects.filter(isDrawnLine);
 	if (lines.length !== objects.length) return { status: 'incorrect' };
 
+	// Pavé en perspective (outil n° 102) : seul dans la figure (garanti par le parseur) ;
+	// sommets écrits sur la figure → les messages les nomment
+	const pave = allChecks.find((c) => c.kind === 'pave');
+	if (pave) {
+		const named = !shapes || pave.points.every((name) => shapes.visiblePoints.has(name));
+		try {
+			return judgePave(pave, points, lines, named);
+		} catch (error) {
+			throw asAuthorError(error);
+		}
+	}
 	const polygon = allChecks.find(isPolygonCheck);
 	if (polygon) {
 		try {

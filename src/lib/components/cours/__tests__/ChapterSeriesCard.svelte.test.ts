@@ -28,6 +28,8 @@ function serie(partiel: Partial<ChapterSeries> = {}): ChapterSeries {
 		title: 'Étude de fonction — méthode',
 		questionCount: 4,
 		launchHref: '/automaths/test?modeles=abc&mode=flash',
+		seriesType: null,
+		notion: null,
 		...partiel
 	};
 }

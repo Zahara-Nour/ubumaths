@@ -1,0 +1,65 @@
+{
+	"id": "372b299a-b388-4c39-ab25-3c6d70639a7c",
+	"rangement": {
+		"noeud": "Algorithmique > Listes > éléments et indices",
+		"point": "1SPE-208"
+	},
+	"title": "Modifier les éléments d'une liste en Python",
+	"description": "Écrire en Python une fonction qui modifie une liste par ses indices : échanger les deux premiers éléments, remplacer le dernier, supprimer un élément",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris la fonction `echange(L)` qui échange les deux premiers éléments de la liste `L` (elle en a au moins deux), puis renvoie `L`.\n\nPar exemple, `echange([3, 8, 5])` renvoie `[8, 3, 5]`.\n\n```python-a-ecrire\nfonction: echange\ndepart: |\n  def echange(L):\n      ...\n      return L\nsolution: |\n  def echange(L):\n      L[0], L[1] = L[1], L[0]\n      return L\nessais: echange([3, 8, 5]) ; echange([1, 2]) ; echange([6, 4, 9, 2])\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le premier élément est `L[0]`, le deuxième `L[1]` : les indices commencent à $0$.",
+					"`L[0], L[1] = L[1], L[0]` échange les deux d'un coup. Écrire `L[0] = L[1]` puis `L[1] = L[0]` perdrait l'ancienne valeur de `L[0]` ; sinon, il faut une variable de plus : `t = L[0]`, `L[0] = L[1]`, `L[1] = t`."
+				]
+			},
+			"hint": "Le premier élément d'une liste a l'indice $0$. Attention à ne pas écraser une valeur avant de l'avoir recopiée."
+		},
+		{
+			"statement": "Écris la fonction `remplace_dernier(L)` qui remplace le dernier élément de la liste `L` par ${{a}}$, puis renvoie `L`.\n\n```python-a-ecrire\nfonction: remplace_dernier\ndepart: |\n  def remplace_dernier(L):\n      ...\n      return L\nsolution: |\n  def remplace_dernier(L):\n      L[len(L) - 1] = {{a}}\n      return L\nessais: remplace_dernier([12, 15, 31]) ; remplace_dernier([40]) ; remplace_dernier([25, 13, 18, 27, 11])\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une liste de `len(L)` éléments a des indices de $0$ à `len(L) - 1` : le dernier élément est `L[len(L) - 1]` (ou `L[-1]`). On écrit `L[len(L) - 1] = {{a}}`.",
+					"`L[len(L)]` n'existe pas : Python signale une erreur d'indice."
+				]
+			},
+			"hint": "Quel est l'indice du dernier élément d'une liste de `len(L)` éléments ?"
+		},
+		{
+			"statement": "Écris la fonction `retire(L)` qui supprime de la liste `L` l'élément d'indice ${{c}}$ (la liste en a au moins quatre), puis renvoie `L`.\n\n```python-a-ecrire\nfonction: retire\ndepart: |\n  def retire(L):\n      ...\n      return L\nsolution: |\n  def retire(L):\n      del L[{{c}}]\n      return L\nessais: retire([10, 20, 30, 40]) ; retire([5, 8, 13, 21, 34]) ; retire([9, 4, 7, 1, 6])\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1|2"
+				},
+				{
+					"name": "m",
+					"expression": "eval:c+1"
+				},
+				{
+					"name": "g",
+					"expression": "eval:c-1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`del L[{{c}}]` (ou `L.pop({{c}})`) supprime l'élément d'indice ${{c}}$. Les indices commencent à $0$ : c'est le ${{m}}$e élément de la liste."
+				]
+			},
+			"hint": "L'élément d'indice $0$ est le premier : l'indice ${{c}}$ désigne le ${{m}}$e."
+		}
+	]
+}

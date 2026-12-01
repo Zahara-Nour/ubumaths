@@ -56,7 +56,10 @@ describe('.dériver', () => {
 		const s = session();
 		runInput(s, 'f(x) = x^3');
 		const outcome = runInput(s, '.dériver f');
-		expect(outcome).toMatchObject({ kind: 'commande', latex: '3 x^2' });
+		expect(outcome).toMatchObject({
+			kind: 'commande',
+			latex: "f'\\left( x \\right) = 3 x^2"
+		});
 		expect(outcome.kind === 'commande' && outcome.note).toBeFalsy();
 	});
 });
@@ -138,7 +141,11 @@ describe('la note de `.dériver f` passe par `note` (visible avec le LaTeX)', ()
 		runInput(s, 'f(x) = x^3');
 		runInput(s, '.dériver f');
 		const again = runInput(s, '.dériver f');
-		expect(again).toMatchObject({ kind: 'commande', latex: '3 x^2', note: 'f′ existe déjà' });
+		expect(again).toMatchObject({
+			kind: 'commande',
+			latex: "f'\\left( x \\right) = 3 x^2",
+			note: 'f′ existe déjà'
+		});
 		expect(again.kind === 'commande' && again.output).not.toContain('existe déjà');
 	});
 });

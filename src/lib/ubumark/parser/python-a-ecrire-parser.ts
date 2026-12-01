@@ -20,6 +20,8 @@
  * - `essais:` (obligatoire) : les appels essayés, séparés par `;`, chacun appelle la fonction.
  * - `depart:` (ou `départ:`) : le programme posé d'avance dans l'éditeur de l'élève.
  * - `exiger:` : exigences sur le code (`boucle`, `sans print`), séparées par `,` ou `;`.
+ * - `tolérance:` (ou `tolerance:`) : écart toléré entre deux nombres, absolu ou relatif
+ *   (`1e-9`) ; sans elle, les résultats décimaux doivent être identiques au dernier chiffre.
  * - `case: N` : posée par le générateur.
  *
  * `depart:` et `solution:` s'écrivent en bloc littéral : `|` puis les lignes en retrait (le
@@ -35,6 +37,7 @@
 import { unnestedLine } from './nested-line';
 import { specialBlockEnd } from './unclosed-block';
 import {
+	MAX_TOLERANCE,
 	PYTHON_EXIGENCES,
 	type PythonAEcrireBlockRange,
 	type PythonAEcrireIssue,
@@ -55,15 +58,26 @@ const KEY_LINE_REGEX = /^([A-Za-zÀ-ÿ]+)\s*:\s*(.*)$/;
 /** Nom de fonction Python */
 const IDENTIFIER_REGEX = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
-type Key = 'fonction' | 'départ' | 'solution' | 'essais' | 'exiger' | 'case';
+type Key = 'fonction' | 'départ' | 'solution' | 'essais' | 'exiger' | 'tolérance' | 'case';
 
-const KEY_NAMES: Key[] = ['fonction', 'départ', 'solution', 'essais', 'exiger', 'case'];
+const KEY_NAMES: Key[] = [
+	'fonction',
+	'départ',
+	'solution',
+	'essais',
+	'exiger',
+	'tolérance',
+	'case'
+];
 
-/** Les clés du bloc, `depart` sans accent compris (fermeture d'un bloc, Q66) */
-const BLOCK_KEYS: readonly string[] = [...KEY_NAMES, 'depart'];
+/** Les clés du bloc, `depart` et `tolerance` sans accent compris (fermeture d'un bloc, Q66) */
+const BLOCK_KEYS: readonly string[] = [...KEY_NAMES, 'depart', 'tolerance'];
 
 /** Plus d'essais n'apprend rien à l'élève et ralentit la validation */
 const MAX_ESSAIS = 20;
+
+/** Nombre décimal ou en notation scientifique, virgule ou point : `1e-9`, `0,001` */
+const TOLERANCE_REGEX = /^\d+(?:[.,]\d+)?(?:e[-+]?\d+)?$/i;
 
 // ============================================================================
 // DÉTECTION
@@ -150,6 +164,7 @@ export function hasPythonAEcrire(markdown: string): boolean {
 function normalizeKey(raw: string): Key | null {
 	const lower = raw.toLowerCase();
 	if (lower === 'depart') return 'départ';
+	if (lower === 'tolerance') return 'tolérance';
 	return KEY_NAMES.find((k) => k === lower) ?? null;
 }
 
@@ -209,7 +224,7 @@ export function parsePythonAEcrireContent(source: string): PythonAEcrireNode {
 		if (key === null) {
 			fail(
 				lineNo,
-				`clé « ${match[1]} » inconnue (clés possibles : fonction, depart, solution, essais, exiger)`
+				`clé « ${match[1]} » inconnue (clés possibles : fonction, depart, solution, essais, exiger, tolérance)`
 			);
 			continue;
 		}
@@ -293,6 +308,19 @@ export function parsePythonAEcrireContent(source: string): PythonAEcrireNode {
 		}
 	}
 
+	let tolerance: number | undefined;
+	if (seen.has('tolérance')) {
+		const raw = values.get('tolérance') ?? '';
+		const value = TOLERANCE_REGEX.test(raw) ? Number(raw.replace(',', '.')) : Number.NaN;
+		if (value > 0 && value <= MAX_TOLERANCE) tolerance = value;
+		else {
+			fail(
+				seen.get('tolérance') ?? 1,
+				`tolérance « ${raw} » : un nombre strictement positif, au plus 0,001 (ex. 1e-9)`
+			);
+		}
+	}
+
 	const withCase = caseIndex === undefined ? {} : { caseIndex };
 	if (errors.length > 0) {
 		return { type: 'python-a-ecrire', source, spec: null, errors, ...withCase };
@@ -300,7 +328,14 @@ export function parsePythonAEcrireContent(source: string): PythonAEcrireNode {
 	return {
 		type: 'python-a-ecrire',
 		source,
-		spec: { fonction, depart: values.get('départ') ?? '', solution, essais, exiger },
+		spec: {
+			fonction,
+			depart: values.get('départ') ?? '',
+			solution,
+			essais,
+			exiger,
+			...(tolerance !== undefined && { tolerance })
+		},
 		errors,
 		...withCase
 	};

@@ -339,7 +339,8 @@ mtexte(2, 1.5, "\\int_{a}^{b} |\\sin(x)|\\, dx = {A:.3f}")
 Le bloc interprète le même DSL, sans interactivité (`ubumark/utils/figure-scene.ts`) :
 
 - **En-tête** avant `---` : `fenetre: xmin ; xmax ; ymin ; ymax`, `axes: oui|non`,
-  `grille: oui|non|pas|pas x ; pas y`, `graduations: pas|pas x ; pas y|oui|non` (exige `axes: oui`).
+  `grille: oui|non|pas|pas x ; pas y`, `papier: quadrillé|pointé|triangulaire|hexagonal` (points aux nœuds, exige `grille:` ; triangulaire et hexagonal : réseau en triangles d'un seul pas, `ubumark/utils/figure-lattice.ts`),
+  `graduations: pas|pas x ; pas y|oui|non` (exige `axes: oui`).
   Erreurs situées (`Ligne N : …`) ; plus de 200 lignes de grille ou de graduations refusé. Code :
   `ubumark/parser/figure-parser.ts`, `buildFigureFrame`, `figure-svg.ts`, `frameToTypst`.
 - **Refusés avant exécution** (`REFUSED_CALLS`) : courbes et analyse (`courbe tangente derivee

@@ -1,0 +1,60 @@
+{
+	"id": "359d806a-9fa5-4afe-854d-b73dc18575fc",
+	"rangement": {
+		"noeud": "Algorithmique > Listes > créer une liste",
+		"point": "1SPE-367"
+	},
+	"title": "Construire une liste par ajouts successifs en Python",
+	"description": "Écrire en Python une fonction qui construit une liste avec append : termes d'une suite, sommes cumulées, éléments positifs",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La suite $(u_k)$ est définie par $u_0 = {{u0}}$ et $u_{k+1} = {{q}}\\,u_k - {{r}}$.\n\nÉcris la fonction `termes(n)` qui renvoie la liste $[u_0, u_1, \\ldots, u_n]$, construite par ajouts successifs avec `append`.\n\n```python-a-ecrire\nfonction: termes\ndepart: |\n  def termes(n):\n      u = {{u0}}\n      L = [u]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def termes(n):\n      u = {{u0}}\n      L = [u]\n      for k in range(n):\n          u = {{q}} * u - {{r}}\n          L.append(u)\n      return L\nessais: termes(0) ; termes(1) ; termes(4)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "u0",
+					"expression": "5..9"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La liste part de `[u]` avec `u = {{u0}}`. À chaque tour, on calcule le terme suivant `u = {{q}} * u - {{r}}` et on l'ajoute : `L.append(u)`. Il faut `n` tours pour aller de $u_0$ à $u_n$ : `range(n)`.",
+					"Sans `u = …`, `u` resterait égal à $u_0$ et la liste répéterait $u_1$."
+				]
+			},
+			"hint": "La liste contient déjà $u_0$ : combien de termes reste-t-il à ajouter pour aller jusqu'à $u_n$ ?"
+		},
+		{
+			"statement": "Écris la fonction `cumuls(L)` qui renvoie la liste des sommes cumulées de `L` : `[L[0], L[0] + L[1], L[0] + L[1] + L[2], …]`, construite par ajouts successifs avec `append`.\n\nPar exemple, `cumuls([3, 1, 4])` renvoie `[3, 4, 8]`.\n\n```python-a-ecrire\nfonction: cumuls\ndepart: |\n  def cumuls(L):\n      C = []\n      s = 0\n      for x in L:\n          ...\n      return C\nsolution: |\n  def cumuls(L):\n      C = []\n      s = 0\n      for x in L:\n          s = s + x\n          C.append(s)\n      return C\nessais: cumuls([3, 1, 4]) ; cumuls([5]) ; cumuls([2, -6, 10, 1])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`s` garde la somme des éléments déjà vus. Pour chaque `x`, on l'ajoute d'abord à `s` (`s = s + x`), puis on met `s` au bout de la liste (`C.append(s)`)."
+				]
+			},
+			"hint": "L'ordre compte : mets à jour la somme avant de l'ajouter à la liste."
+		},
+		{
+			"statement": "Écris la fonction `positifs(L)` qui renvoie la liste des éléments de `L` strictement positifs, dans l'ordre, construite par ajouts successifs avec `append`.\n\n```python-a-ecrire\nfonction: positifs\ndepart: |\n  def positifs(L):\n      P = []\n      for x in L:\n          ...\n      return P\nsolution: |\n  def positifs(L):\n      P = []\n      for x in L:\n          if x > 0:\n              P.append(x)\n      return P\nessais: positifs([3, -1, 0, 8]) ; positifs([-2, -5]) ; positifs([7, 0, -4, 2, 9])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On part d'une liste vide `P = []`. Pour chaque élément `x`, si `x > 0`, on l'ajoute au bout : `P.append(x)`.",
+					"« Strictement positif » s'écrit `x > 0` : $0$ n'est pas gardé."
+				]
+			},
+			"hint": "`append` ajoute un élément à la fin d'une liste ; un `if` dans la boucle choisit les éléments à garder."
+		}
+	]
+}

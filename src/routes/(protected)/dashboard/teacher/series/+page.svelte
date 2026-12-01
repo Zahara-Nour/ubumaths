@@ -63,7 +63,7 @@
 				Une série compose les questions ; un contrôle la donne à des élèves, sous une forme.
 			</p>
 		</div>
-		<Button href="/automaths">
+		<Button href="/automaths/catalogue">
 			<ShoppingCart class="mr-2 h-4 w-4" />
 			Composer une série
 		</Button>

@@ -197,10 +197,10 @@ export const courbeEntry: BlockCatalogEntry = {
 				{
 					key: 'tracer: vecteur',
 					values:
-						'vecteur (3 ; -2), vecteur u = (3 ; -2), vecteur (3 ; -2) depuis A (A donné dans points:) ; des nombres seulement (variables permises)',
+						'vecteur (3 ; -2), vecteur u = (3 ; -2), vecteur (3 ; -2) depuis A, vecteur (3 ; -2) vers B (A, B donnés dans points:) ; des nombres seulement (variables permises)',
 					defaultValue: 'aucune',
 					description:
-						'L’élève pose l’origine puis l’extrémité sur les nœuds de la grille (étiquettes Origine / Extrémité) ; une flèche les relie. Une case, juste si l’extrémité moins l’origine donne le vecteur, où qu’il soit. Avec depuis A, l’origine est A, déjà dessiné : l’élève ne pose que l’extrémité. Coordonnées multiples du pas de la grille ; le vecteur doit tenir dans la fenêtre. Le nom (une minuscule) n’apparaît que dans la phrase de correction. Jamais avec placer: dans le même repère.'
+						'L’élève pose l’origine puis l’extrémité sur les nœuds de la grille (étiquettes Origine / Extrémité) ; une flèche les relie. Une case, juste si l’extrémité moins l’origine donne le vecteur, où qu’il soit. Avec depuis A, l’origine est A, déjà dessiné : l’élève ne pose que l’extrémité. Avec vers B, l’extrémité est B, déjà dessiné : l’élève ne pose que l’origine (« trace le représentant qui arrive en B ») ; jamais depuis et vers ensemble, vers seulement avec des coordonnées (pas une combinaison). Coordonnées multiples du pas de la grille ; le vecteur doit tenir dans la fenêtre. Le nom (une minuscule) n’apparaît que dans la phrase de correction. Jamais avec placer: dans le même repère, ni avec une fonction dessinée qui passe par les points de la courbe (elle dessinerait la réponse).'
 				},
 				{
 					key: 'tracer: vecteur (combinaison)',
@@ -209,6 +209,14 @@ export const courbeEntry: BlockCatalogEntry = {
 					defaultValue: 'aucune',
 					description:
 						'Le même geste ; le vecteur attendu est calculé à partir des vecteurs nommés. Phrases de correction nommées pour deux termes (u⃗ seul, u⃗ − v⃗, mauvais sens) ; la correction ajoute la construction en pointillés : parallélogramme si les deux vecteurs donnés partent de l’origine de la flèche juste, sinon le second mis au bout du premier. Rien à masquer dans une évaluation : la combinaison est la tâche.'
+				},
+				{
+					key: 'tracer: courbe',
+					values:
+						'courbe y = x^2 - 1, courbe f(x) = 2x + 1 sur [-2 ; 2], … avec 5 points (variables permises ; x² accepté)',
+					defaultValue: 'aucune',
+					description:
+						'L’élève trace la courbe point par point : il touche le repère pour poser ses points sur les nœuds de la grille, ils se relient de gauche à droite par une ligne brisée. Un point par abscisse (en poser un sur la même verticale le remplace) ; toucher un point le retire, le glisser le déplace. Une case, juste si les points sont tous sur la courbe, vont du début à la fin de l’intervalle (sans sur : la fenêtre en x) et sont assez nombreux : par défaut, autant que de nœuds de la courbe d’abscisse entière, sinon N (avec N points, au moins 3). Les bornes doivent tomber sur des nœuds. Faux : une phrase par point faux (« f(−2) = 3 » si la fonction est nommée), la vraie courbe en vert. Rien à masquer dans une évaluation : l’expression est la tâche. Jamais avec placer: dans le même repère, ni avec une fonction dessinée qui passe par les points de la courbe (elle dessinerait la réponse).'
 				},
 				{
 					key: 'vecteurs',
@@ -264,6 +272,19 @@ export const courbeEntry: BlockCatalogEntry = {
 				'Origine imposée : A est dessiné, l’élève ne pose que l’extrémité. Le nom u sert à la phrase de correction.'
 		},
 		{
+			title: 'Tracer un vecteur qui arrive en un point (question)',
+			source: fence(
+				'courbe',
+				'x: -5 ; 5',
+				'y: -5 ; 5',
+				'grille: 1',
+				'points: B(2 ; 0)',
+				'tracer: vecteur u = (3 ; -2) vers B'
+			),
+			explanation:
+				'Extrémité imposée : B est dessiné, l’élève ne pose que l’origine. S’il compte le vecteur en partant de B, la correction dit « mauvais sens ».'
+		},
+		{
 			title: 'Tracer la somme de deux vecteurs (question)',
 			source: fence(
 				'courbe',
@@ -276,6 +297,12 @@ export const courbeEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'Les flèches u et v sont dessinées ; l’élève trace u + v depuis A. La correction nomme l’erreur (« u⃗ seul », « u⃗ − v⃗ ») et dessine le parallélogramme en pointillés.'
+		},
+		{
+			title: 'Tracer une courbe point par point (question)',
+			source: fence('courbe', 'x: -3 ; 3', 'y: -2 ; 8', 'grille: 1', 'tracer: courbe y = x^2 - 1'),
+			explanation:
+				'L’élève calcule les images de −3 à 3 et pose les 7 points ; la ligne brisée se dessine au fur et à mesure. La consigne (« Calcule les images puis trace la courbe de f ») va dans l’énoncé, au-dessus.'
 		},
 		{
 			title: 'Construire l’escalier d’une suite (question)',

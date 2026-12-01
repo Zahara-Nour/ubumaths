@@ -1,0 +1,63 @@
+{
+	"id": "49060516-1954-4b9f-b799-6c0a8dd0bebf",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-288"
+	},
+	"title": "Programmer la méthode de Newton en Python",
+	"description": "Écrire en Python la méthode de Newton : n étapes, dérivée à écrire, arrêt quand |f(x)| est assez petit",
+	"grades": ["1_SPE"],
+	"level": 6,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On cherche une valeur approchée de $\\sqrt{ {{c}} }$, solution positive de $f(x) = 0$ avec $f(x) = x^2 - {{c}}$. La méthode de Newton part d'une valeur $x$ et la remplace $n$ fois par $x - \\dfrac{f(x)}{f'(x)}$. Dans le programme, `fp` est la fonction dérivée $f'$.\n\nÉcris la fonction `newton(x, n)` qui renvoie la valeur obtenue après $n$ étapes. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: newton\ndepart: |\n  def f(x):\n      return x**2 - {{c}}\n\n  def fp(x):\n      return 2 * x\n\n  def newton(x, n):\n      for k in range(...):\n          ...\n      return x\nsolution: |\n  def f(x):\n      return x**2 - {{c}}\n\n  def fp(x):\n      return 2 * x\n\n  def newton(x, n):\n      for k in range(n):\n          x = x - f(x) / fp(x)\n      return x\nessais: newton(1, 1) ; newton(2, 3) ; newton(1, 6) ; newton(5, 4)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|7|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque étape remplace `x` par `x - f(x) / fp(x)` : on l'écrit dans la boucle, qui tourne `n` fois (`range(n)`). Le `return` est après la boucle, sans retrait.",
+					"Pour $f(x) = x^2 - {{c}}$, cela revient à $x \\leftarrow \\dfrac{1}{2}\\left(x + \\dfrac{ {{c}} }{x}\\right)$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $x$ coupe l'axe des abscisses en $x - \\dfrac{f(x)}{f'(x)}$."
+		},
+		{
+			"statement": "On cherche une valeur approchée de la racine cubique de ${{c}}$, solution de $f(x) = 0$ avec $f(x) = x^3 - {{c}}$, par la méthode de Newton : partant de $x$, on remplace $n$ fois $x$ par $x - \\dfrac{f(x)}{f'(x)}$.\n\nComplète la fonction `fp`, dérivée de $f$, puis écris la fonction `newton(x, n)` qui renvoie la valeur obtenue après $n$ étapes. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: newton\ndepart: |\n  def f(x):\n      return x**3 - {{c}}\n\n  def fp(x):\n      return ...\n\n  def newton(x, n):\n      for k in range(...):\n          ...\n      return x\nsolution: |\n  def f(x):\n      return x**3 - {{c}}\n\n  def fp(x):\n      return 3 * x**2\n\n  def newton(x, n):\n      for k in range(n):\n          x = x - f(x) / fp(x)\n      return x\nessais: newton(1, 1) ; newton(2, 2) ; newton(2, 8) ; newton(3, 5)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|10|20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $x^3 - {{c}}$ est $3x^2$ : `return 3 * x**2`.",
+					"Chaque étape remplace `x` par `x - f(x) / fp(x)`, `n` fois : `range(n)`."
+				]
+			},
+			"hint": "La dérivée de $x^3$ est $3x^2$ ; en Python, $x^2$ s'écrit `x**2`."
+		},
+		{
+			"statement": "Méthode de Newton pour $f(x) = x^2 - {{c}}$ (où `fp` est la dérivée) : partant de $x$, on remplace $x$ par $x - \\dfrac{f(x)}{f'(x)}$ tant que $|f(x)| \\geqslant$ `eps`.\n\nÉcris la fonction `racine(x, eps)` qui renvoie la première valeur de $x$ telle que $|f(x)| <$ `eps` (en Python, $|y|$ s'écrit `abs(y)`). Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: racine\ndepart: |\n  def f(x):\n      return x**2 - {{c}}\n\n  def fp(x):\n      return 2 * x\n\n  def racine(x, eps):\n      while ...:\n          ...\n      return x\nsolution: |\n  def f(x):\n      return x**2 - {{c}}\n\n  def fp(x):\n      return 2 * x\n\n  def racine(x, eps):\n      while abs(f(x)) >= eps:\n          x = x - f(x) / fp(x)\n      return x\nessais: racine(1, 0.5) ; racine(3, 0.01) ; racine(1, 0.000001) ; racine(4, 100)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|7|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle tourne tant que la précision n'est pas atteinte : `while abs(f(x)) >= eps`. Si $|f(x)|$ est déjà plus petit que `eps` au départ, on renvoie `x` sans rien changer.",
+					"Avec `f(x)` sans `abs`, une valeur trop petite (où $f(x) < 0$) arrêterait la boucle."
+				]
+			},
+			"hint": "La boucle `while` continue tant que la condition d'arrêt est fausse : le contraire de $|f(x)| <$ `eps`."
+		}
+	]
+}

@@ -10,6 +10,7 @@ couvre:
   - scripts/questions/sonde-collections.ts
   - scripts/lib/page-a-cocher.ts
   - scripts/lib/lot-questions.ts
+  - scripts/lib/lignes-a-sonder.ts
   - scripts/lib/migration-contenu.ts
   - scripts/questions/migration-contenu.ts
   - scripts/lib/migration-rangement.ts
@@ -92,6 +93,31 @@ David). Les corrections passent avant les lots neufs (§ 7).
 
 Puis **questions à David** (ordre des outils, points à trancher, corrections) et découpage en
 lots de 3 à 10 modèles, un thème par lot.
+
+### Automatismes du lycée : ligne du BO par ligne
+
+Tranché par David le 2026-11-30 (chantier `automatismes-lycee-calcul`, bloc « calcul numérique et
+algébrique », journal archivé dans `docs/archive/wip/automatismes-lycee-calcul/`). Toutes les
+références d'automatismes du lycée ont déjà un modèle publié : le critère « point sans modèle »
+ne trouve rien, on relit **chaque ligne du BO**. Skill : `/automatismes` (liste les blocs, puis mène celui choisi).
+
+- **Unité** : un bloc du BO (calcul numérique et algébrique, proportions, évolutions, fonctions,
+  géométrie, statistiques, probabilités), traité d'un coup pour 2de, 1re et Tle ; une session par
+  bloc. Le techno en dernier, sur ses seules différences.
+- **Verdict d'une ligne** : ✅ le renvoi suffit · ⚙ **point neuf** dans le programme qui contient
+  la ligne (2de si elle y est, sinon 1re) quand elle demande plus que le point antérieur (texte
+  différent ou difficulté plus grande, ADR 0020) ; chercher d'abord un point antérieur à scinder ·
+  **hors programme** : modèle sans point qui pousse plus loin, pour les meilleurs élèves · rien.
+- **Niveau d'un modèle** : un seul, celui de son point (ou de la classe visée s'il est hors
+  programme) ; les classes suivantes l'atteignent par les renvois des listes, jamais par un niveau
+  ajouté.
+- **Point qui porte le bloc hors des listes** (2-375 pour les proportions, chantier
+  `automatismes-lycee-proportions`, journal dans `docs/archive/wip/automatismes-lycee-proportions/`) :
+  il est ajouté par migration aux sept listes d'automatismes (2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP,
+  T_TECHNO). Un modèle neuf ne le porte que s'il est rangé sur son nœud ou sa notion (règle du tag,
+  § 9) ; sinon, il va sur un point voisin déjà dans les listes (4-056 pour les calculs de pourcentages).
+- **Fiche d'automatismes** (série figée) : un bloc publié est signalé à David, qui décide. Pour
+  le calcul et les proportions, il a répondu non.
 
 ## 3 bis. Les outils qui existent déjà
 
@@ -266,6 +292,9 @@ Lot qui dessine des figures : `pnpm tsx scripts/questions/sonde-figures.ts --dir
 principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    `buildFigureScene`) → **0 problème** avant la page à cocher (erreurs de construction et textes
    refusés, `mtexte()` par exemple, qu'aucune spec ne voit).
+   Les deux sondes lisent aussi les figures et courbes posées dans un élément d'un bloc choix ou
+   associer (`scripts/lib/lignes-a-sonder.ts`, outil 87 : avant, une figure en choix n'était
+   jamais lue et la sonde rendait « 0 problème »).
    Lot de cubes ou de solides : `pnpm tsx scripts/questions/sonde-cubes.ts --dir …`, même principe,
    chaque bloc `cubes, `solide et ``patron (énoncé, options d'un choix, corrigé) passé à
    `parseEspaceContent` avec son genre → **0 problème** (un bloc d'affichage en erreur, « Solide
@@ -396,7 +425,9 @@ fixture `tests/integration/fixtures/contenu-publie/`, rejouée par
 `scripts/lib/migration-contenu.ts`.
 
 Changement de nœud, retrait de tag ou de niveau, statut d'un publié (ce que la migration générée du § 6 ne fait pas) → migration à la main, gabarit du lot 0 du CE1
-(`20261027000100_questions_ce1_rangement_tags.sql` et son test). Le
+(`20261027000100_questions_ce1_rangement_tags.sql` et son test ; avec, en plus, le verrou
+consultatif des tags et la garde « tous ou aucun » :
+`20261130180239_questions_automatismes_lycee_calcul_niveaux_et_retags.sql`). Le
 rollback écrit **garde l'état laissé par la migration** (nœud, niveaux, statut, tags) : sans
 cette garde, une saisie faite depuis serait écrasée en silence. Copies de test publiées : un
 niveau chacune (`idx_question_templates_unique_category`).
@@ -566,7 +597,6 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
   ` ```trig `, `{{p}}*pi/6` s'affiche sans simplification (précalculer la fraction). Étiquette de
   ` ```probtree ` : `G_1` s'écrit tel quel (indicé à l'écran et dans le PDF depuis le 2026-11-05) ;
   `\mathrm{G}_1` reste juste.
-- **`sonde-courbes` ne voit pas les courbes d'une case choix** : les relire dans l'aperçu.
 - **Pièges vus au CM1** (2026-10-27 au 2026-11-19) : ` ```tableau-croise ` affiche ses totaux par défaut →
   `totaux: non` dès que le total donne la réponse ; une case à « 04 » (minutes) est jugée « forme non optimale » par
   la règle `zeros` → `constraints.zeros: off` ; une plage négative (`-12..12`) ne se tire pas → tirer `x0`, puis
@@ -586,8 +616,9 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
   s'écrit `{{eval:n/4;d}}` (sinon `bad_form`) ; nombres décimaux tirés en entiers (millièmes) puis affichés par
   `;d`, pas de flottants ; en case « choix » `plusieurs: oui`, un bon choix oublié vaut ½ point (`unoptimal_form`) ;
   une spec qui recalcule la donnée par la formule du modèle ne la vérifie pas (bug de parenthèses de `posee()` passé
-  vert) → contrôler l'invariant sur des milliers de tirages ; la page à cocher ne dessine ni ` ```patron ` ni les
-  figures d'un choix → les relire dans l'aperçu.
+  vert) → contrôler l'invariant sur des milliers de tirages ; la page à cocher ne dessine pas les figures d'un
+  choix → les relire dans l'aperçu (` ```patron ` et ` ```robot ` : dessinés, réponse juste comprise, depuis
+  l'outil n° 43).
 - **Pièges vus au CE2** (2026-10-27 au 2026-11-19) : la page à cocher n'affiche pas l'italique `_…_` (l'appli oui) ;
   la sonde ne passe pas les figures d'un choix → les relire dans l'aperçu ; `{{if}}` autour d'un bloc `choix` est
   refusé (« bloc non fermé ») → faire varier le contenu d'une figure, jamais le bloc ; un dessin dans un choix est

@@ -28,6 +28,8 @@ import { generateShareTokenString } from '#lib/server/exercise-share-tokens.ts';
 import type { JournalShareToken, PublicWorksheet } from '#lib/server/journal-share-tokens.ts';
 import { classSchoolYearExpiry } from '#lib/server/school-year.ts';
 import { buildSeriesLink, seriesItemsSchema, totalQuestions } from '#lib/validation/series.ts';
+import { CHAPTER_SERIES_FORMS } from '#lib/server/validation/chapter-series.ts';
+import type { ChapterSeriesForm } from '#lib/types/database-helpers.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { withBranches } from '#lib/server/worksheets/worksheet-classification.ts';
@@ -110,7 +112,7 @@ const publicSeriesSchema = z.object({
 	// Relue plus loin (`resolveCourseShareToken`), série par série : une
 	// composition abîmée ne doit pas rendre tout le cours illisible.
 	items: z.unknown(),
-	form: z.enum(['flash', 'interactive']),
+	form: z.enum(CHAPTER_SERIES_FORMS),
 	...placement
 });
 
@@ -211,7 +213,7 @@ export interface PublicCourseDocument {
 /** Ce que `ChapterSeriesCard` affiche d'une série. */
 export interface PublicCourseSeries {
 	title: string | null;
-	form: 'flash' | 'interactive';
+	form: ChapterSeriesForm;
 	questionCount: number;
 	launchHref: string | null;
 }

@@ -222,12 +222,14 @@ describe('outil n° 99 : refus à la publication', () => {
 		);
 	});
 
-	it('une droite mêlée à un triangle à construire reste refusée', () => {
+	// Outil n° 98 : le triangle à construire est devenu une étape d'une figure composée
+	it('une droite mêlée à un triangle à construire : un programme de construction', () => {
 		const source = figure(
 			['droite m = mediatrice(A, B)', 'triangle ABD : AD = 4 cm ; BD = 5 cm'],
 			['outils: droite, compas, segment, regle']
 		);
-		expect(errorsOf(source).join(' ; ')).toMatch(/ne se mêle pas/);
+		expect(errorsOf(source)).toEqual([]);
+		expect(isCompositeFigure(checksOf(source))).toBe(true);
 	});
 });
 

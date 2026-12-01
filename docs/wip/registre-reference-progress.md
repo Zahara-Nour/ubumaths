@@ -1,35 +1,47 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR « condition toujours vraie » mergée (#3428), prochaine : Q1 (étape 3)
+status: .variations par la fonction mergée (#3548) ; ensuite V163, V162 et la phrase de .résoudre, puis pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, après #3428._
+_Mis à jour le 2026-12-01, après #3548._
 
-- **État** : #3360, #3364, #3380, #3394, #3415, #3422 et #3428 mergées. #3428 (« condition
-  toujours vraie ») : le moteur lit les bornes exactes de sin et cos (`tidy/bounds.ts`),
-  `.dériver ln(sin(x)+2)` ne dit plus « pour sin(x) + 2 > 0 », `(sin(x)+2)/(sin(x)+2) → 1`.
-  Lignes 19 et 20 du corpus des hypothèses.
-- **Prochaine action** : Q1 (étape 3), puis `pnpm math` (étape 4). Relire dans le journal ce que
-  Q1 demande avant de commencer (phase 0 si rien n'est tranché).
+- **État** : PR « .variations par la fonction » mergée (#3548) : `sqrt(n)`, `ln(n)`, `3^n/n`
+  concluent par la fonction x ↦ u(x), définie et de même sens sur tout [premier rang ; +∞[ ;
+  sinon le refus. #3540 et #3548 pas déployées (aucun `deploy:prod` demandé).
+- **Prochaine action** : **une petite PR, validée par David le 2026-12-01 (« je te suis »)**,
+  trois points : (1) V163, `.variations` de `2^n/n^100` ne rend pas la main (chercher où, dans
+  la différence ou son signe ; un refus vaut mieux qu'un gel) ; (2) V162, `1/n < 0,01` → la
+  réponse juste `n ≥ 101` ; (3) VÉRIFIER d'abord si `.résoudre` dit aussi « u(2) n'existe pas »
+  quand le rang de départ vient de la carte (`rankSetting` / `studiedFromSentence`, corrigé
+  pour `.variations` seulement dans #3548), et le corriger si oui. Ensuite `pnpm math`
+  (étape 4).
 - **En attente de David** : rien.
-- **Ordre validé** (David, 2026-11-29) : hypothèses (faites) → condition toujours vraie
-  (faite) → Q1 (3) → `pnpm math` (4).
-- **Tranché — NE PAS reposer** : Q-H1 à Q-H5, les 18 lignes, et les 3 réponses de la PR H-b
-  (condition toujours vraie : la taire ; conditions sur un paramètre : les garder ; hypothèse sans
-  effet sur `.dériver` : ne rien dire ; carte `f′` : pas maintenant, écart D46). `√(x²) avec
-x ≥ 0` : inscrit, écart V151. Plus anciens : Q-F1 à Q-F3 ; `.intégrer` Q-a à Q-e, N1, N2 et les
-  trois réponses en degrés ; refus gardé pour `dans` + paramètre ; V141, V142 ; `unitChoice:
-'school'` ; Q9 ; A-D du lot 2 ; `plafond-02` ; Q24 ; `signes-06` ; `.résoudre` : S.
-- **Non tranché** : étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine`.
-- **Pièges** : avant de pousser, lancer TOUTE la suite serveur (`pnpm test:server src tests`,
-  ~3 min) ; machine chargée → des tests de `scripts/__tests__` dépassent leurs 5 s, les rejouer
-  seuls ; `.s` est `.solve` ; `docs:check-a-jour` local ne voit que le COMMITÉ ; commitlint refuse
-  un corps > 100 colonnes et un sujet qui commence par une majuscule ; le juge du corpus compare
-  la condition (« pour … ») au texte près ; sonder par `execute` / `runInput`, jamais `pnpm math`.
-- **Worktree / branche** : aucun (retirés après #3428) ; à créer pour la prochaine PR.
+- **Laissés tant qu'aucun élève n'y tombe (dits à David le 2026-12-01)** : fonction recopiée
+  telle que tapée dans la note (`x*ln(x)`) ; pas de limite dite pour `3^n/n`, `arctan(n)` ;
+  `sqrt(n) - n` refusée (monotone dès le rang 1) ; `(1+1/n)^n`, `n sin(1/n)` refusées.
+- **Inscrits, non pris** : V161 ; V163 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
+  réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
+  récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
+  anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
+  aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
+  être calculé » ; Atelier : premier terme en fraction refusé (règle S1).
+- **Tranché — NE PAS reposer** : suite avec un trou (`1/(n-3)`) étudiée APRÈS le trou, avec
+  la note (2026-12-01) ; premier rang 0 sauf terme inexistant ; inéquations écrites
+  `n ≥ 50`, `1 ≤ n ≤ 3` ; limite en +∞ sous la conclusion ; « trop grand pour être calculé » ;
+  seuil `2^n > 100` → `n > … ≈ 6,64` ; décimal exact pour une suite écrite en décimaux ; « ≈ »
+  devant une valeur exacte par hasard laissé ; `u(0) = a` sans valeur refusé ; calculatrice de
+  niveau lycée ; l'Atelier garde ses objets et ses cartes. Plus anciens : sections du journal.
+- **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
+  retirer un jour le remplacement de l'Atelier.
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser sur une PR ouverte (machine chargée : des tests chronométrés tombent, les rejouer seuls) ; commitlint :
+  en-tête ≤ 100, lignes du corps ≤ 100 ; docs système : garder les listes de `main` ; `pnpm
+pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
+  `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
+  mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais.
+- **Worktree / branche** : aucun (retirés au merge de #3548) ; à recréer depuis `origin/main`.
 
 ---
 
@@ -1506,3 +1518,1118 @@ Réponse 1 de David à la PR H-b. Aucune question nouvelle.
 - **Laissé** : `tidy` et `tidyWithConditions` ne s'accordent pas toujours sur des cas à 10⁻²⁰
   (antérieur, aucune sortie fausse) ; pas de cache des bornes par nœud (19 ms sur une somme de
   14 sinus).
+
+## Q1 — `.factoriser` / `.développer` — phase 0 (2026-11-29, validée par David)
+
+Première famille de l'étape 3 (Q1, validée le 2026-11-01 : `factoriser`, `développer`, `limite`,
+`réciproque`, `f(x) = …`, une PR par famille). Lu : `atelier/factor-steps.ts`, `atelier/expand.ts`,
+`calcul.ts` (`runAtelierCommand`, `runExpandCommand`), `cli/commands/simplify.command.ts`.
+
+### Aujourd'hui
+
+Le registre n'a ni `factor` ni `expand` (« Commande inconnue »). L'Atelier sert les deux seul :
+`factorSteps` (intention `factoriser` de `pedagogical-simplify`, domaine gardé) et
+`expandExpression` (`explainExpansion`). Réponse et étapes sortent du même appel.
+
+### Sonde (vitest jetable, `runInput`, 59 lignes, supprimée)
+
+- **Réponses** : `x^2-4` → `(x−2)(x+2)` · `3x+6` → `3(x+2)` · `x^2+2x+1` → `(x+1)²` ·
+  `x^2-5x+6` → `(x−2)(x−3)` · `4x^2-9` → `(2x−3)(2x+3)` · `2x^2-8` → `2(x−2)(x+2)` ·
+  `(x+1)(x+2)+(x+1)(x-3)` → `(2x−1)(x+1)` · `x^3-x` → `x(x−1)(x+1)` · `9x^2-12x+4` → `(3x−2)²` ·
+  `2x^2+3x-2` → `(2x−1)(x+2)` · `x^2-2` → `(x−√2)(x+√2)` · `x*e^x+e^x` → `(x+1)eˣ` ·
+  `a*b+a*c` → `a(b+c)` · `x^4-1` → `(x−1)(x+1)(x²+1)`.
+  `.développer (2x-1)(x+3)` → `2x²+5x−3` · `(x+1)^2` → `x²+2x+1` · `(a+b)^2` → `a²+2ab+b²` ·
+  `(x-3)(x+3)` → `x²−9` · `3(x+2)` → `3x+6` · `(x+1)^3` → `x³+3x²+3x+1` · `x(x+1)-2(x-3)` →
+  `x²−x+6` · `-(x-2)` → `−x+2` · `(x+1)(x+2)(x+3)` → `x³+6x²+11x+6` · `(sqrt(2)+1)^2` → `3+2√2` ·
+  `e^x(e^x+1)` → `e^{2x}+eˣ` · `(2x+1)^2-(x-3)^2` → `3x²+10x−8` · `(0.5x+1)^2` → `0,25x²+x+1` ·
+  `(1/2x+3)^2` → `¼x²+3x+9` · `sin(x)(1+cos(x))` → `sin(x)+cos(x)sin(x)`.
+- **Une phrase, pas de réponse (ligne non rouge)** : `.factoriser x^2+1`, `x^2+x+1`, `0.5x+1` →
+  « Je ne sais pas factoriser « … ». » · `(x+1)(x-1)`, `6` → « « … » n'est pas une somme : il n'y a
+  rien à factoriser. » · `.développer 2x+3`, `5` → « « … » est déjà développée et réduite. » ·
+  `(x+1)/(x-1)` → « Il n'y a rien à développer dans « … ». » · `(x+1)^n` → « … l'exposant n'est pas
+  un nombre. » · `(x+1)^2000` → « … le calcul serait trop long. ».
+- **Domaine gardé** : `.factoriser (x^2-x)/x` → `x(x−1)/x` + « On peut simplifier davantage pour
+  x ≠ 0 : ajoute « avec x ≠ 0 » » ; `.développer x(1/x-1)` → `−x + x/x` + la même phrase ;
+  `.développer x(1/x-1) avec x ≠ 0` → `−x+1` ; `… avec x > 0` sans effet → « « x > 0 » ne change
+  rien ici. ».
+- **Refus** : ligne vide (« Il manque l'expression à … ») ; `.factoriser 2x<4` ;
+  `.développer (x+1)^2=4` et `2x<4` (« On développe une expression, pas une (in)équation. Pour la
+  résoudre : .résoudre … »).
+- **Trouvé** :
+  1. `.factoriser 3x+6=0` → `3(x+2)=0` (accepté), alors que `.développer (x+1)^2=4` est refusé.
+  2. `.développer (x+1)(x-1)/(x+1)` → `(x²−1)/(x+1)`, sans la phrase « on peut simplifier
+     davantage pour x ≠ −1 » (que `.simplifier` propose pour la même fraction).
+  3. `.développer x(1/x-1) avec x ≠ 0` : la ligne affiche `−x+1` mais son texte (historique,
+     export) dit encore `-x+x/x`, et il n'y a pas d'étapes.
+
+### Comportements proposés
+
+- **FD1 (nominal)** Le registre connaît `.factoriser` (`factor`) et `.développer` (`expand`) et
+  rend la réponse de l'Atelier d'aujourd'hui (liste « Réponses »). L'Atelier demande la réponse au
+  registre et n'ajoute que les étapes, le bouton et le réglage ; un test garde que les étapes
+  finissent sur la réponse du registre (R5).
+- **FD2 (limite)** Rien à faire ou pas su : le registre rend la même phrase qu'aujourd'hui, sans
+  réponse, et ce n'est pas un refus (la ligne de l'Atelier reste non rouge).
+- **FD3 (limite)** Domaine gardé, `avec` / `dans` lus par le registre comme pour `.simplifier`
+  (mêmes notes, mêmes refus de lecture).
+- **FD4 (limite)** Décimaux : le registre reçoit et rend le point (`0.25x²+x+1`), l'Atelier
+  affiche la virgule (règle R-point) ; le mode décimal de la session est lu par `.développer`.
+- **FD5 (erreur)** Mêmes refus, mêmes messages, venus du registre ; un message qui cite la ligne
+  la cite telle que tapée.
+- **FD6** Trouvé 3 corrigé dans cette PR (le texte de la ligne suit la réponse affichée).
+
+### Questions à David
+
+- **Q-FD1** `.factoriser 3x+6=0` répond `3(x+2)=0`, `.développer (x+1)^2=4` refuse. Laisser les
+  deux comme aujourd'hui, ou faire pareil des deux côtés (et alors lequel) ?
+- **Q-FD2** `.développer (x+1)(x-1)/(x+1)` ne dit pas qu'on peut simplifier pour x ≠ −1 : registre
+  des écarts, ou à corriger ici ?
+
+### Corpus — 24 lignes (validées par David le 2026-11-29)
+
+`.factoriser` : `x^2-4` → `(x-2)(x+2)` · `3x+6` → `3(x+2)` · `x^2+2x+1` → `(x+1)^2` ·
+`x^2-5x+6` → `(x-2)(x-3)` · `4x^2-9` → `(2x-3)(2x+3)` · `2x^2-8` → `2(x-2)(x+2)` ·
+`(x+1)(x+2)+(x+1)(x-3)` → `(2x-1)(x+1)` · `x^3-x` → `x(x-1)(x+1)` · `x*e^x+e^x` → `(x+1)e^x` ·
+`x^2+1` → phrase « Je ne sais pas factoriser « x^2+1 ». » · `(x+1)(x-1)` → phrase « … n'est pas
+une somme : il n'y a rien à factoriser. » · `(x^2-x)/x` → `x(x-1)/x` + phrase « On peut simplifier
+davantage pour x ≠ 0 … ».
+
+`.développer` : `(2x-1)(x+3)` → `2x^2+5x-3` · `(x+1)^2` → `x^2+2x+1` · `(a+b)^2` →
+`a^2+2ab+b^2` · `(x-3)(x+3)` → `x^2-9` · `3(x+2)` → `3x+6` · `(x+1)^3` → `x^3+3x^2+3x+1` ·
+`x(x+1)-2(x-3)` → `x^2-x+6` · `(2x+1)^2-(x-3)^2` → `3x^2+10x-8` · `(0.5x+1)^2` → `0.25x^2+x+1` ·
+`2x+3` → phrase « « 2x+3 » est déjà développée et réduite. » · `(x+1)^2=4` → refus « On développe
+une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4 » ·
+`x(1/x-1) avec x ≠ 0` → `-x+1`.
+
+### Réponses de David (2026-11-29 : « je valide », sur mes recos)
+
+- Comportements FD1 à FD6 et les 24 lignes de corpus : validés.
+- **Q-FD1 → laisser les deux comme aujourd'hui** : `.factoriser 3x+6=0` → `3(x+2)=0`,
+  `.développer (x+1)^2=4` refusé. L'aligner serait une décision à part.
+- **Q-FD2 → registre des écarts** : V152 (`.développer (x+1)(x-1)/(x+1)` sans la phrase).
+
+### Écriture (2026-11-29)
+
+- **Calcul commun** : `mathAST/pedagogical-simplify/factor-answer.ts` (`factorAnswer`) et
+  `expand-answer.ts` (`expandAnswer`), descendus de `atelier/factor-steps.ts` et
+  `atelier/expand.ts` sans changer une phrase. Ils reçoivent l'arbre déjà lu et rendent la
+  réponse, la phrase ou le refus, plus la simplification sous condition (`UnderCondition`).
+- **Registre** : commandes `factor` et `expand` (`cli/commands/`), `requiresAst = false` (la
+  commande dit elle-même « n'est pas une expression valide »), refus `INPUT_REFUSED` ajouté à
+  `ErrorCode`. Tapée seule, la commande est refusée même s'il reste une « dernière expression »
+  dans le terminal. `expand` lit le mode décimal de la session. `factor` et `expand` ajoutés à
+  `HYPOTHESIS_COMMANDS` du moteur web : `avec` / `dans` et la note « On peut simplifier
+  davantage » viennent du registre.
+- **Atelier** : appelle le même calcul (comme #3415 pour `avec` / `dans`), y ajoute le résumé des
+  étapes et le bouton (`conditionAlternative`, qui remplace `domainAlternative`). Il ne passe pas
+  par `engine.execute` : il substitue les noms d'objets et cite la ligne tapée avant.
+- **Phrase sans réponse** : `success: true`, pas d'`answer`, la phrase dans `output`. Corpus :
+  champ `phrase: true` (`attendu` = la phrase), jugé dans `compare.ts`.
+- **Trouvé 3 corrigé** : `withHypotheses` (`calcul.ts`) écrit le texte de la ligne d'après la
+  réponse sous hypothèse (`-x+1`, plus `-x+x/x`).
+- **Tests** : corpus (24 lignes, rouges côté registre avant le code : « Commande inconnue ») ;
+  `atelier/__tests__/factoriser-developper-registre.test.ts` (61 lignes de la sonde : même
+  réponse, même phrase, même refus, même note des deux côtés ; étapes qui finissent sur la
+  réponse ; registre seul : commande nue, mode décimal, hypothèses). Suite serveur entière :
+  73 123 verts ; `check:incremental` 0 erreur.
+- **Rendu à l'écran** : inchangé par construction (l'Atelier garde son chemin, le test compare
+  son `latex` à la réponse du registre) ; pas de page revue.
+
+### Fusion de `main` et revue (2026-11-29)
+
+- **Fusion** : #3432 (écart V80) avait changé `factorSteps` sur `main` pendant l'écriture (bouton
+  par `engineAlternative`, étapes passées par `collapseRepeats`). Reporté dans le calcul commun :
+  `factorAnswer` appelle `engineUnderCondition`, `rawSteps` de la condition devient optionnel
+  (absent quand les étapes ne valent pas sous la condition), l'Atelier garde `collapseRepeats`.
+- **Revue** (`code-reviewer` Opus) : ni bloquant ni « à corriger », quatre mineurs.
+  1. `expandExpression` : bouton et résumé n'étaient plus sous `try` → remis (un refus, jamais
+     une ligne absente). **Corrigé.**
+  2. Le juge du corpus ne lisait pas `message` sur une ligne `phrase` → note portée par
+     `sans-reponse`, jugée ; test dans `compare.test.ts`. **Corrigé.**
+  3. Le correctif `output` de `withHypotheses` ne vaut que pour une commande : une expression
+     tapée (`x/x avec x ≠ 0`) garde `output: "x/x"` sous `latex: "1"`. Antérieur, **laissé**.
+  4. Le registre resserre les espaces de la ligne citée (`2x  +  3` → « 2x + 3 »), pas
+     l'Atelier. **Laissé** (aucun effet sur une ligne tapée normalement).
+- Le test de parité compare deux appels au même calcul : ce sont les anciens tests de l'Atelier
+  (`factoriser-commande`, `developper-commande`, `domaine-garde*`), verts, qui montrent que le
+  déplacement n'a rien changé.
+
+## Q1 — `.limite` — phase 0 (2026-11-29, validée par David le 2026-11-30)
+
+Deuxième famille de l'étape 3. Lu : `atelier/limit.ts` (831 lignes : lecture de `EXPR en POINT`,
+calcul par `evaluateLimit`, phrases, formule), `atelier/limit-steps.ts`, `calcul.ts` (branche
+`known.name === 'limit'`), `cli/commands/factor.command.ts` (modèle de #3434).
+
+### Aujourd'hui
+
+Le registre n'a pas `limit` (« Commande inconnue »). L'Atelier sert `.limite` seul, par
+`limitCommand`, qui mêle ce qui est du calcul (lire le point et le côté, deviner la lettre,
+`evaluateLimit`, condition sur un paramètre, phrases « Pas de limite » / « Je ne sais pas ») et ce
+qui est de l'Atelier (fonction ou suite citée par son nom, ensemble choisi `sur [0;+∞[`, valeur
+`a`, étapes « Comment ? »).
+
+### Sonde (vitest jetable, `runInput`, 108 lignes, supprimée)
+
+- **Valeurs** : `(x^2-1)/(x-1) en 1` → 2 · `sin(x)/x en 0` → 1 · `1/x en 0+` → +∞ · `en 0-` → −∞ ·
+  `en +∞`, `+inf`, `inf`, `-inf` → 0 · `1/x^2 en 0` → +∞ · `e^x en -∞` → 0 · `e^x/x en +∞` → +∞ ·
+  `ln(x) en 0` → −∞ (la ligne écrit x → 0⁺) · `x*ln(x) en 0` → 0 (0⁺) · `ln(x)/x en +∞` → 0 ·
+  `(1+1/x)^x en +∞` → e · `(2x^2+1)/(x^2-3) en +∞` → 2 · `x^2-x en +∞` → +∞ ·
+  `sqrt(x+1)-sqrt(x) en +∞` → 0 · `(e^x-1)/x en 0` → 1 · `(1-cos(x))/x^2 en 0` → 1/2 ·
+  `(x+1)/(x^2-1) en -1` → −1/2 · `tan(x) en π/2-` → +∞ · `x^2+1 en 3` → 10 · `t^2+1 en t=2` → 5 ·
+  `1/x en 0,5` → 2 · `sqrt(x) en 0` → 0 (0⁺) · `x^x en 0+` → 1.
+- **Côtés** : `0+`, `0^+`, `0 à droite`, `0 a gauche` lus pareil.
+- **Paramètre** : `a*x en 0` → 0 · `sin(k*x)/x en 0` → k · `x^2+k*x en 0+` → 0 ·
+  `1/(x^2+k) en 0` → `1/k, pour k ≠ 0` · `tan(x+k) en 0` → `tan(k), pour k ≠ π/2+nπ, n ∈ ℤ` ·
+  `e^(a*x) en +∞`, `x/(k*x+1) en +∞` → « Je ne sais pas calculer cette limite : elle peut dépendre
+  du signe de a. » (phrase, ligne non rouge).
+- **Pas de limite (phrase, ligne non rouge)** : `1/x en 0`, `(3x+1)/(x-2) en 2`,
+  `tan(x) en \pi/2` → « Pas de limite en 0 : à gauche -∞, à droite +∞. » · `abs(x)/x en 0` →
+  « … à gauche -1, à droite 1. » · `sin(x) en +∞`, `sin(1/x) en 0` → « … l'expression oscille sans
+  se rapprocher d'aucune valeur. » · `sqrt(x) en -1` → « … n'est pas définie au voisinage de
+  -1. » · `sqrt(x) en 0-` → « … n'est pas définie à gauche de 0. ».
+- **Refus** : `.limite`, `.limite en 0` (« Il manque l'expression … ») · `.limite 1/x`,
+  `1/x en` (« Il manque le point … ») · `en +∞ à droite` (« À l'infini, pas de côté … ») ·
+  `en ∞+`, `en a` sans valeur `a`, `en 1e3` (« Je n'ai pas su lire le point « … » … ») · `ln x`
+  · `foo(x)` · `1/x en y=0` (« L'expression s'écrit avec x … ») · `a*t en 2` (« Plusieurs lettres
+  … ») · `(x+1 en 0` (illisible) · `tan(x) en pi/2` (« Écris π avec \pi ou le symbole π. »).
+- **Atelier seulement** : `f` citée (`lim f(x)`, `f'`, `f(t)`), suite (`u`, `u_n`, en +∞
+  seulement, récurrente refusée), ensemble choisi (`f sur [0;+∞[` : `en 0` → 0⁺, `en -1` et
+  `en -∞` refusés), valeur `a = 2` puis `en a`.
+- **Trouvé** :
+  1. `.limite x=2 en 0` → `lim x→0 x=2 = 0=2` ; `.limite x<2 en 0` → `… = 0<2`. Une équation est
+     acceptée et la réponse n'a pas de sens.
+  2. `.limite 1/x en 0 avec x > 0` (et `dans ]0;+∞[`) → « Je n'ai pas su lire le point « 0 avec
+     x > 0 » … » : `avec` / `dans` ne sont pas lus par `.limite`, et le message ne le dit pas.
+  3. `tan(x+k) en 0` : le TEXTE de la ligne écrit `k ≠ π:/2+nπ` (`:/` parasite) ; l'affichage est
+     juste.
+
+### Comportements proposés
+
+- **L1 (nominal)** Le registre connaît `.limite` (`limit`) : même lecture de `EXPR en POINT`
+  (côtés, infinis, `en x=1`), même calcul, mêmes valeurs que l'Atelier d'aujourd'hui. L'Atelier
+  appelle ce calcul commun et garde ce qui lui est propre : noms de fonctions et de suites,
+  ensemble choisi, valeurs, étapes, formule affichée. Un test garde que les étapes finissent sur
+  la réponse du registre (R5).
+- **L2 (nominal)** Forme de la réponse du registre → **Q-L1**.
+- **L3 (limite)** « Pas de limite … » et « Je ne sais pas … » : une phrase sans réponse, pas un
+  refus (comme FD2, champ `phrase` du corpus).
+- **L4 (limite)** Paramètre : la condition suit la valeur (`1/k, pour k ≠ 0`), écrite comme les
+  autres conditions du corpus.
+- **L5 (limite)** Décimaux : le registre reçoit et rend le point, l'Atelier affiche la virgule.
+- **L6 (erreur)** Mêmes refus, mêmes messages, venus du registre.
+- **L7** Trouvé 3 corrigé dans cette PR (texte de la condition sans `:/`).
+
+### Questions à David
+
+- **Q-L1** Réponse du registre : la valeur seule (`2`, `+∞`) et l'Atelier garde sa formule autour
+  (`lim x→1 … = 2`), ou la formule entière ? Reco : la valeur seule (comme `.dériver`, qui rend la
+  dérivée et pas `f′(x) = …`) ; le texte de la ligne dit toujours la formule.
+- **Q-L2** `.limite x=2 en 0` : refuser (« On cherche la limite d'une expression, pas d'une
+  équation. ») dans cette PR, ou registre des écarts ? Reco : refuser ici.
+- **Q-L3** `.limite 1/x en 0 avec x > 0` : laisser le refus d'aujourd'hui et l'inscrire au
+  registre des écarts, ou autre chose ? Reco : écart (étendre `avec` est une décision à part).
+
+### Corpus — 28 lignes (validées par David le 2026-11-30)
+
+Valeurs : `(x^2-1)/(x-1) en 1` → `2` · `sin(x)/x en 0` → `1` · `1/x en 0+` → `+\infty` ·
+`1/x en 0-` → `-\infty` · `1/x en +∞` → `0` · `1/x^2 en 0` → `+\infty` · `e^x en -∞` → `0` ·
+`e^x/x en +∞` → `+\infty` · `ln(x) en 0` → `-\infty` · `x*ln(x) en 0` → `0` ·
+`ln(x)/x en +∞` → `0` · `(1+1/x)^x en +∞` → `e` · `(2x^2+1)/(x^2-3) en +∞` → `2` ·
+`x^2-x en +∞` → `+\infty` · `sqrt(x+1)-sqrt(x) en +∞` → `0` · `(1-cos(x))/x^2 en 0` →
+`\frac{1}{2}` · `(x+1)/(x^2-1) en -1` → `-\frac{1}{2}` · `tan(x) en π/2-` → `+\infty` ·
+`x^2+1 en 3` → `10` · `sin(k*x)/x en 0` → `k` · `1/(x^2+k) en 0` → `\frac{1}{k}`, pour `k ≠ 0`.
+
+Phrases : `1/x en 0` → « Pas de limite en 0 : à gauche -∞, à droite +∞. » · `sin(x) en +∞` →
+« Pas de limite en +∞ : l'expression oscille sans se rapprocher d'aucune valeur. » ·
+`sqrt(x) en -1` → « Pas de limite en -1 : l'expression n'est pas définie au voisinage de -1. » ·
+`e^(a*x) en +∞` → « Je ne sais pas calculer cette limite : elle peut dépendre du signe de a. ».
+
+Refus : `.limite 1/x` → « Il manque le point : .limite 1/x en 0, par exemple. » ·
+`1/x en +∞ à droite` → « À l'infini, pas de côté à préciser : .limite 1/x en +∞. » ·
+`a*t en 2` → « Plusieurs lettres (« a », « t ») : écris la variable après « en », par exemple
+« .limite … en t=2 ». ».
+
+### Réponses de David (2026-11-30 : « je valide tout », sur mes recos)
+
+- Comportements L1 à L7 et les 28 lignes de corpus : validés. `(x+1)/(x^2-1) en -1` → `−1/2`
+  relue avec lui (forme 0/0, `1/(x−1)` après simplification).
+- **Q-L1 → la valeur seule** (`2`, `+∞`) ; l'Atelier garde la formule autour, le texte de la
+  ligne dit la formule.
+- **Q-L2 → refuser dans cette PR** : « On cherche la limite d'une expression, pas d'une
+  équation. ».
+- **Q-L3 → registre des écarts** : `.limite 1/x en 0 avec x > 0` garde son refus d'aujourd'hui.
+
+### Écriture (2026-11-30)
+
+- **Calcul commun** : `mathAST/cli/core/limit-answer.ts`, descendu de `atelier/limit.ts` sans
+  changer une phrase : `splitLimitLine`, `readLimitPoint`, `typedExpressionRefusal`,
+  `limitLetter`, `expressionBody`, puis `concludeLimit`, qui rend la valeur (réponse brute,
+  formule en texte et en LaTeX, côté imposé) ou une phrase (« Pas de limite … », « Je ne sais
+  pas … », avec les deux limites latérales quand la phrase les écrit).
+- **Registre** : commande `limit` (`cli/commands/limit.command.ts`), `requiresAst = false`.
+  `answer` = la valeur seule (Q-L1), `output` = la formule en texte ; une phrase : `success:
+true`, pas d'`answer`. Les fonctions (`.def`) et les valeurs (`a := 2`) de la session sont lues.
+- **Atelier** : `limit.ts` (831 → ~330 lignes) garde la fonction ou la suite citée, l'ensemble
+  choisi, la valeur lue après `en`, les étapes ; il appelle `concludeLimit` et écrit la formule.
+- **Q-L2** : `relationRefusal`, dans le calcul commun (« On cherche la limite d'une expression,
+  pas d'une équation. » / « … inéquation. »). **Q-L3** : écart V153, commité sur `main`.
+- **L7** : `plainText` (`limits/parametric.ts`) écrit `/` et plus `:/` dans le texte d'une
+  condition.
+- **Corpus** : 28 lignes `limite-01` à `limite-28` ; `produce.ts` juge l'Atelier sur le membre de
+  droite de sa formule, et lit « Pas de limite … » comme une phrase.
+- **Différence gardée** : `.limite ln x en 0` → registre « Écris ln(x) avec des parenthèses. »,
+  Atelier « « ln x » : écris ln(x) avec des parenthèses. » (règle V59, commune à toutes les
+  commandes ; testée des deux côtés).
+- **Tests** : `atelier/__tests__/limite-registre.test.ts` (66 lignes de la sonde en parité,
+  Q-L1, L3, L4, Q-L2, L7, R5, ce qui reste à l'Atelier, registre seul). Preuve rouge : sans la
+  commande enregistrée, 100 échecs (corpus + parité). Suite serveur entière : 73 404 verts (2
+  dépassements de 5 s dans `scripts/__tests__`, verts rejoués seuls) ; `check:incremental` 0.
+- **Rendu à l'écran** : inchangé par construction (formule de l'Atelier identique, gardée par
+  `limite-commande.test.ts` et les tests d'étapes, non modifiés) ; pas de page revue.
+
+### Revue (`code-reviewer` Opus, 2026-11-30)
+
+Aucune régression de l'Atelier trouvée (comparé ligne à ligne à l'ancien `limitCommand`).
+
+1. **À corriger, corrigé** : la commande du registre ne lisait pas les fonctions de la session :
+   `.def h(x) = 1/x` puis `.limit h(x) en 0` répondait `h(0)`. `withSessionValues` remplace
+   fonctions et valeurs avant le calcul ; deux tests.
+2. **Mineur, corrigé** : une phrase rend maintenant l'expression lue en `ast` (le moteur
+   reprenait sa lecture de toute la ligne, « en 0 » compris) ; un test.
+3. **Mineur, corrigé** : commentaire d'en-tête d'`ATELIER_ONLY_COMMANDS`.
+4. **Noté** : le test de parité compare deux appels au même calcul ; la non-régression de
+   l'Atelier repose sur ses anciens tests (`limite-commande`, `limite-etapes*`,
+   `limite-parametre-condition`), verts et non modifiés.
+
+## Q1 — `.réciproque` — phase 0 (2026-11-30, À VALIDER)
+
+Troisième famille de l'étape 3. Lu : `atelier/reciprocal.ts` (712 lignes : `reciprocalCommand`
+lit `EXPR [sur I]` ou un nom de fonction, `computeReciprocal` de `mathAST/reciprocal/` calcule,
+`outcomeOf` écrit formule, ensembles, étapes ; cartes `f⁻¹`, curseurs, `f⁻¹` citée à la volée),
+`cli/commands/limit.command.ts` (modèle de #3441), `cli/commands/inv.command.ts`.
+
+### Aujourd'hui
+
+Le registre n'a pas `reciprocal` (« Commande inconnue »). Il a `inv` (réciproque donnée à la
+main, jamais vérifiée ; Q4 du 2026-11-01 : à retirer). L'Atelier sert `.réciproque` seul.
+
+### Sonde (vitest jetable, `runInput`, 74 lignes, supprimée)
+
+- **Valeurs** (formule, puis `f⁻¹ : départ → arrivée`) : `2x+3` → `(x−3)/2`, ℝ → ℝ · `x^3` → `∛x`
+  · `x^2 sur [0;+∞[` → `√x`, [0;+∞[ → [0;+∞[ · `sur ]-∞;0]` → `−√x` · `sur [0;2]` → `√x`,
+  [0;4] → [0;2] · `e^x` → `ln(x)`, ]0;+∞[ → ℝ · `ln(x)` → `eˣ` · `1/x` → `1/x`, ℝ∖{0} → ℝ∖{0} ·
+  `sqrt(x)` → `x²`, [0;+∞[ → [0;+∞[ · `sqrt(x+2)` → `x²−2`, [0;+∞[ → [−2;+∞[ ·
+  `(2x+1)/(x-3)` → `(3x+1)/(x−2)`, ℝ∖{2} → ℝ∖{3} · `(x+1)/(x-1)` → elle-même ·
+  `x^2+2x+1 sur [-1;+∞[` → `√x−1` · `x^2-4x+1 sur [2;+∞[` → `√(x+3)+2` · `e^(2x)+1` →
+  `ln(x−1)/2` · `ln(x-1)` → `eˣ+1` · `x` → `x` · `-x` → `−x` · `x^(1/3)` → `x³` · `0,5x+1` et
+  `0.5x+1` → `2x−2` · `2^x` → `ln(x)/ln(2)` · `10^x` → `ln(x)/ln(10)` ·
+  `1/x^2 sur ]0;+∞[` → `√x/x` · `3t-1` → `f⁻¹(t) = (t+1)/3` · `x^2 pour x >= 0` → `√x` ·
+  `x^3 sur R` → `∛x`.
+- **Intervalle croisé avec le domaine, sans le dire** : `sqrt(x) sur [-1;1]` → `x²`,
+  [0;1] → [0;1] · `ln(x) sur [-1;1]` → `eˣ`, ]−∞;0] → ]0;1] · `1/x sur [-1;1]` → `1/x`.
+- **Refus (ligne rouge)** : `x^2`, `x^2 sur [-1;2]`, `x^2+1 sur ℝ`, `1/x^2` → « f n'est pas
+  bijective sur ℝ : f(-1) = f(1) = 1, donc 1 aurait deux antécédents … Mais f est bijective sur
+  chacun de ces intervalles … Choisis un intervalle, par exemple .réciproque f sur [0 ; +∞[. » ·
+  `sin(x)` → « … Sa réciproque y est la fonction arcsin, que Chiphre ne sait pas encore
+  calculer. » · `sin(x) sur [-π/2;π/2]`, `cos`, `tan`, `x^3+x`, `x^5+x+1`, `abs(x)`,
+  `abs(x) sur [0;+∞[` → « Je ne sais pas calculer la réciproque de f algébriquement. » · `5` →
+  « Une fonction constante n'a pas de réciproque. » · `a*x+b` → « Le résultat dépend de a et b :
+  donne-leur une valeur (a = 2) pour l'étudier. » · `a*t+b` → « Je ne sais pas quelle lettre est
+  la variable … » · `.réciproque`, `.réciproque sur [0;1]` → « Écris la fonction après la
+  commande … » · `sur [0` → « Je n'ai pas su lire l'intervalle … » · `sur [2;0]` →
+  « L'intervalle est vide. » · `sur [1;1]` → « … réduit à un point. » · `ln x`, `foo(x)`,
+  `(x+1` → illisible.
+- **Atelier seulement** : `f` citée par son nom (`.réciproque f`, `f(x)`, `f sur …`), carte `f⁻¹`
+  créée ou mise à jour (« f⁻¹ existe déjà. »), curseurs (`f(x) = a*x+1`, a = 2 → `(x−1)/a`, note
+  « Étapes faites avec a = 2 … »), `f^-1(5)` cité dans Calcul, `.réciproque f^-1` (« La
+  réciproque de f⁻¹, c'est f. »), `g` inconnue (« « g » n'existe pas dans l'atelier. »).
+- **Trouvé** :
+  1. `.réciproque x=2`, `x<2` → « Je ne sais pas calculer la réciproque de f algébriquement. » ;
+     `y=2x+3` → « Le résultat dépend de y … ». Une équation n'est pas reconnue.
+  2. `.réciproque x^2 sur` (rien après) → « Le résultat dépend de r, s et u … » : « sur » lu
+     comme trois lettres.
+  3. `.réciproque x^2 avec x > 0` → « Le résultat dépend de a, c et v … » ; `dans [0;+∞[` →
+     illisible. `sur` et `pour` sont lus, pas `avec` / `dans`.
+  4. `.réciproque 3t-1` : la formule affichée est en t, le TEXTE de la ligne en x (`{x+1}/3`).
+  5. Formes : `1/x^2 sur ]0;+∞[` → `√x/x` (et pas `1/√x`) ; `10^x` → `ln(x)/ln(10)` (et pas
+     `log(x)`).
+
+### Comportements proposés
+
+- **R1 (nominal)** Le registre connaît `.réciproque` (`reciprocal`) : même lecture de
+  `EXPR [sur I]`, même calcul, mêmes formules que l'Atelier d'aujourd'hui. L'Atelier appelle ce
+  calcul commun et garde ce qui lui est propre : cartes `f⁻¹`, curseurs, `f⁻¹` citée, étapes,
+  formule affichée avec ses ensembles. Un test garde que les étapes finissent sur la réponse du
+  registre (R5 du chantier).
+- **R2 (nominal)** Forme de la réponse du registre → **Q-R1**.
+- **R3 (nominal)** Une fonction de la session du registre se cite par son nom (`.def f(x) = 2x+3`
+  puis `.réciproque f`, `f(x)+1`), comme `.limite` depuis la revue de #3441 ; ses valeurs
+  (`a := 2`) sont lues. Le registre ne range rien (pas de `f⁻¹` gardée) → **Q-R5**.
+- **R4 (limite)** Pas bijective, pas su calculer, constante : un refus, comme aujourd'hui dans
+  l'Atelier (ligne rouge), mêmes messages.
+- **R5 (limite)** La lettre tapée est gardée → **Q-R2**. Décimaux : point au registre, virgule à
+  l'Atelier.
+- **R6 (erreur)** Mêmes refus, mêmes messages, venus du registre.
+- **R7** Trouvé 1 → **Q-R3**. Trouvé 2 corrigé dans cette PR : « Il manque l'intervalle après
+  « sur » : .réciproque x^2 sur [0;+∞[, par exemple. ».
+- **R8** Trouvé 3 → **Q-R4** ; trouvé 5 → **Q-R6**.
+
+### Questions à David
+
+- **Q-R1** Réponse du registre : la formule seule, ou avec ses ensembles ? Trois choix pour
+  `.réciproque sqrt(x)` : (a) `x²` ; (b) `x², pour x ≥ 0` (la condition seulement quand la formule
+  seule ferait croire à un ensemble plus grand ; `.réciproque 2x+3` → `(x−3)/2` sans rien) ;
+  (c) toujours `f⁻¹ : [0;+∞[ → [0;+∞[` en plus. Reco : (b), la règle « ne pas perdre le domaine »
+  de l'ADR 0032, écrite comme les autres conditions du corpus ; le texte de la ligne dit la
+  formule et les ensembles, l'Atelier garde son affichage.
+- **Q-R2** `.réciproque 3t-1` : réponse en t (`(t+1)/3`), texte de la ligne compris (aujourd'hui
+  en x) ? Reco : oui, en t partout.
+- **Q-R3** `.réciproque x=2` : refuser dans cette PR (« On cherche la réciproque d'une fonction,
+  pas d'une équation. ») ? Reco : oui, comme Q-L2.
+- **Q-R4** `.réciproque x^2 avec x > 0` / `dans [0;+∞[` : registre des écarts (comme Q-L3, V153),
+  ou les lire ici comme `sur` ? Reco : écart.
+- **Q-R5** `inv` (réciproque donnée à la main, retrait validé en Q4) : retirée dans cette PR, ou
+  à l'étape 4 avec `def'` ? Reco : étape 4.
+- **Q-R6** `√x/x` et `ln(x)/ln(10)` : formes voulues ? Reco : hors du corpus dans cette PR, un
+  écart par forme si David les juge fausses.
+
+### Corpus — 26 lignes (À VALIDER ; conditions écrites selon la reco (b) de Q-R1)
+
+Valeurs : `2x+3` → `\frac{x-3}{2}` · `x^3` → `\sqrt[3]{x}` · `x^2 sur [0;+∞[` → `\sqrt{x}` ·
+`x^2 sur ]-∞;0]` → `-\sqrt{x}` · `x^2 sur [0;2]` → `\sqrt{x}`, pour `0 ≤ x ≤ 4` · `e^x` →
+`\ln(x)` · `ln(x)` → `e^x` · `1/x` → `\frac{1}{x}` · `sqrt(x)` → `x^2`, pour `x ≥ 0` ·
+`sqrt(x+2)` → `x^2-2`, pour `x ≥ 0` · `(2x+1)/(x-3)` → `\frac{3x+1}{x-2}` ·
+`x^2-4x+1 sur [2;+∞[` → `\sqrt{x+3}+2` · `e^(2x)+1` → `\frac{\ln(x-1)}{2}` · `ln(x-1)` →
+`e^x+1` · `0.5x+1` → `2x-2` · `3t-1` → `\frac{t+1}{3}` · `x` → `x` · `2^x` →
+`\frac{\ln(x)}{\ln(2)}`.
+
+Refus : `x^2` → « f n'est pas bijective sur ℝ : f(-1) = f(1) = 1, donc 1 aurait deux antécédents
+et f⁻¹(1) ne saurait pas lequel choisir. Mais f est bijective sur chacun de ces intervalles, avec
+une réciproque différente : sur ]-∞ ; 0] : … ; sur [0 ; +∞[ : …. Choisis un intervalle, par
+exemple .réciproque f sur [0 ; +∞[. » · `sin(x)` → « f n'est pas bijective sur ℝ : f(0) = f(π) =
+0, donc 0 aurait plusieurs antécédents. Elle l'est sur une infinité d'intervalles, par exemple
+[−π/2 ; π/2]. Sa réciproque y est la fonction arcsin, que Chiphre ne sait pas encore calculer. » ·
+`x^3+x` → « Je ne sais pas calculer la réciproque de f algébriquement. » · `5` → « Une fonction
+constante n'a pas de réciproque. » · `a*x+b` → « Le résultat dépend de a et b : donne-leur une
+valeur (a = 2) pour l'étudier. » · `.réciproque` → « Écris la fonction après la commande :
+.réciproque f, ou .réciproque f sur [0;+∞[. » · `x^2 sur [2;0]` → « L'intervalle est vide. » ·
+`x=2` → « On cherche la réciproque d'une fonction, pas d'une équation. » (Q-R3).
+
+### Réponses de David (2026-11-30 : trois messages, puis « je valide » sur mes recos)
+
+- **Q-R1 → toujours les deux ensembles** (départ → arrivée), ni (a) ni (b) : une fonction et sa
+  réciproque n'ont pas le même domaine (`(2x+1)/(x-3)` : ℝ∖{3}, sa réciproque : ℝ∖{2}), et
+  aucune règle « quand » ne tient (`sqrt(x)` et `x²` : même domaine, condition perdue).
+- **Pas de `f⁻¹` si la fonction n'a pas été nommée** : `.réciproque 2x+3` → `(x−3)/2`, `ℝ → ℝ`
+  (flèche seule). **Nommée** (`.réciproque f`, `.réciproque f(x)`) → `f⁻¹(x) = (x−3)/2`,
+  `ℝ → ℝ`. `.réciproque f(x)+1` est une expression : pas de nom.
+- **Même chose pour les dérivées** : `.dériver f` → `f′(x) = …`, `.dériver 2x+3` → la dérivée
+  seule. **PR à part, juste après celle-ci**, avec sa sonde (validé).
+- **L'Atelier perd aussi le `f` inventé** (`.réciproque 2x+3` : affichage et étapes), validé.
+- **Messages de refus sans `f` inventé, réécrits dans cette PR** (« Cette fonction n'est pas
+  bijective sur ℝ : … par exemple .réciproque x^2 sur [0 ; +∞[. »), validé. Les textes entiers
+  sont à montrer à David avec le corpus final.
+- **Q-R2 → en t partout.** **Q-R3 → refus** « On cherche la réciproque d'une fonction, pas d'une
+  équation. ». **Q-R4 → registre des écarts.** **Q-R5 → `inv` retirée à l'étape 4.**
+- **Q-R6** : pas de jugement donné sur `√x/x` et `ln(x)/ln(10)` → hors du corpus, aucun écart
+  inscrit, question NON tranchée.
+- R1 à R8 validés. Corpus : les 18 valeurs prennent la forme « formule, départ → arrivée »,
+  `2^x` retirée (Q-R6) ; les refus suivent les messages réécrits.
+
+### Écriture (2026-11-30)
+
+- **Moteur** (`mathAST/reciprocal/index.ts`) : `name: null` = une expression sans nom. Messages
+  réécrits pour ce cas (« Cette fonction n'est pas bijective sur ℝ : -1 et 1 ont la même image,
+  1 : 1 aurait deux antécédents, et la réciproque ne saurait pas lequel choisir. Mais elle est
+  bijective sur chacun de ces intervalles, avec une réciproque différente : sur ]-∞ ; 0] :
+  $-\sqrt{x}$ ; … Choisis un intervalle, par exemple .réciproque x^2 sur [0 ; +∞[. », « 0 et π
+  ont la même image, 0 : 0 aurait plusieurs antécédents. », « Je ne sais pas calculer la
+  réciproque de cette fonction algébriquement. »), étapes 2 et 3 sans `f⁻¹`. Option `cited` : ce
+  qui suit `.réciproque` dans la commande proposée. Avec un nom, rien ne change.
+- **Calcul commun** : `mathAST/cli/core/reciprocal-answer.ts` (`reciprocalOfExpression`,
+  `reciprocalOfNamedFunction`, `concludeReciprocal`, refus d'une équation, « sur » sans
+  intervalle). Réponse : `formule\text{,}\quad départ \to arrivée` ; texte :
+  `(x-3)/2, ℝ → ℝ`. Descendus de l'Atelier pour lire `EXPR sur I` : `interval-words.ts` (les
+  mots « sur » / « pour », `atelier/interval-words.ts` réexporte) et `written-set.ts`
+  (`readWrittenSet`, que `readInterval` appelle).
+- **Registre** : commande `reciprocal` (`cli/commands/reciprocal.command.ts`). Fonction de la
+  session citée par son nom (`f`, `f(x)`) → nommée ; fonctions et valeurs de la session lues ;
+  rien n'est rangé (`inv` intacte, Q-R5).
+- **Atelier** (`reciprocal.ts`) : une expression passe par le calcul commun ; la carte garde son
+  chemin (curseurs, lettres), avec la nouvelle forme de réponse (`f⁻¹(x) = …, départ → arrivée`,
+  sans `f⁻¹ :` devant les ensembles) et le texte de la ligne (avant : la définition en x).
+- **Corpus** : 25 lignes `reciproque-01` à `reciproque-25` (17 valeurs, 8 refus) ; le juge lit
+  « formule, départ → arrivée » (`splitSets`, statut `condition` si les ensembles manquent,
+  diffèrent ou sont en trop).
+- **Q-R4** : écart V154, commité sur `main`.
+- **Différences gardées** : `.réciproque ln x` (règle V59, deux écritures) ; `foo(x)` → registre
+  « Fonction inconnue : foo. … », Atelier « Je n'ai pas su lire « foo(x) ». » ; une écriture par
+  morceaux tapée après `.réciproque` n'est lue que par l'Atelier ; `g` inconnue → Atelier
+  « « g » n'existe pas dans l'atelier. », registre : la lettre g (identité).
+- **Tests** : `atelier/__tests__/reciproque-registre.test.ts` (53 lignes de la sonde en parité,
+  forme Q-R1, sans nom, nommée, Q-R2, Q-R3, R7, R5, session du registre, ce qui reste à
+  l'Atelier). Preuve rouge : sans la commande enregistrée, 88 échecs (corpus + parité).
+
+### Revue et vérifications (2026-11-30)
+
+- **`code-reviewer` Opus** : aucun bloquant ; 49 lignes sondées registre et Atelier côte à côte,
+  ensembles et crochets vérifiés à la main. Un point important, corrigé : `x := 3` puis
+  `.réciproque 2x+3` répondait « Une fonction constante n'a pas de réciproque. » au registre
+  (la valeur de la session remplaçait la variable). La variable se lit maintenant sur
+  l'expression tapée (`typedVariable`), avant le remplacement des valeurs ; 3 lignes de test.
+  `ReadingMode` n'est plus déclaré deux fois (`atelier/parse.ts` réexporte celui du registre).
+- **Laissé, à dire à David (Q-R7)** : `.def f(x,y) = x+y` puis `.réciproque f` répond
+  `f, ℝ → ℝ` au registre (f lue comme une lettre) ; un refus serait plus juste. Texte du
+  registre `π x` (avec espace) pour `.réciproque x/π`, que l'Atelier ne lit pas : pas une
+  régression.
+- **Écran** : `e2e/verifs/atelier-reciproque.spec.ts` (2 tests, Chrome) : formule et ensembles
+  sur la ligne, carte f⁻¹, refus « pas bijective » aux formules composées. Captures lues.
+- **Suite serveur entière** après correctif : 73 713 verts, 1 dépassement de 5 s
+  (`scripts/__tests__/ci-lint-fichiers.test.ts`), vert rejoué seul. `check:incremental` 0,
+  `types:cliquet` tenu (1 erreur de type corrigée dans le nouveau test).
+
+### Q-R7 — fonction à plusieurs variables (2026-11-30)
+
+David : « Refus pour deux variables ». `.def f(x,y) = x+y` puis `.réciproque f`, `f(x)` ou
+`f sur [0;1]` → « f a deux variables : une réciproque se cherche pour une fonction d'une seule
+variable. » (« 3 variables » au-delà de deux). `.réciproque f(x,2)` reste une expression
+(`x-2, ℝ → ℝ`). Registre seul : l'Atelier ne définit pas de fonction à deux variables
+(`f(x,y) = x+y` y est lue comme un calcul, sondé). Preuve rouge : le test Q-R7 échoue sans
+`severalVariablesRefusal`.
+
+## Q1 — `.dériver f` nommée — phase 0 (2026-11-30, validée par David : « je te suis »)
+
+Demande de David (2026-11-30, avec `.réciproque`) : `.dériver f` → `f′(x) = …` quand la fonction
+est nommée, `.dériver 2x+3` → la dérivée seule.
+
+### Sonde (registre et Atelier côte à côte, 33 lignes, 2026-11-30)
+
+| Ligne (f(x) = x² sauf mention)   | Registre aujourd'hui                                               | Atelier aujourd'hui                                    |
+| -------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------ |
+| `.dériver 2x+3`                  | `2`                                                                | `2`                                                    |
+| `.dériver f`                     | **`1`** (f lue comme une lettre, `d/df(f)`)                        | `2x`, texte `d/dx((x^2)) = 2x`, carte f′ créée         |
+| `.dériver f(x)`                  | `2x`, texte `d/dx(f(x)) = 2x`                                      | `2x`, texte `d/dx((x^2)) = 2x`, carte f′               |
+| `.dériver f ; x`                 | **`0`**                                                            | `2x`                                                   |
+| `.dériver g` (g(t) = t³)         | **`1`**                                                            | `3t²`                                                  |
+| `.dériver f` (f(x) = ln(x))      | **`1`**                                                            | `1/x, pour x > 0`                                      |
+| `.dériver f avec x > 0` (ln)     | **`1`**                                                            | `1/x`                                                  |
+| `.dériver f` (f(x) = a·x+1)      | **`1`**                                                            | `a` (avec a = 2 : `2`)                                 |
+| `.dériver f` (f(x) = \|x\|)      | **`1`**                                                            | refus « la valeur absolue n'est pas dérivable en 0 … » |
+| `.dériver f(x)+1`, `2f(x)`       | `2x`, `4x`                                                         | `2x`, `4x`                                             |
+| `.dériver f(t)`                  | `2t`                                                               | `2t`                                                   |
+| `.dériver f(2x)`                 | **`4096x`** (faux)                                                 | `8x`                                                   |
+| `.dériver f'` (f(x) = x³)        | refus en anglais « Function 'f'' expects 1 argument(s) but got 0 » | `6x`                                                   |
+| `.dériver f'(x)` (x³)            | `6x`                                                               | `6x`                                                   |
+| `.dériver f` (f(x,y) = x+y)      | **`1`**                                                            | (pas de fonction à deux variables dans l'Atelier)      |
+| `.dériver f(x,y) ; y` (f = x·y²) | **`0`** (faux : 2xy)                                               | « Je n'ai pas su lire… »                               |
+| `.dériver f` (f jamais définie)  | `1`                                                                | `1`                                                    |
+
+### Comportements proposés
+
+- **N1** `.dériver f` et `.dériver f(x)`, f définie à une variable → réponse `f′(x) = 2x`, au
+  registre et dans l'Atelier ; texte de la ligne `f'(x) = 2x` (plus de `d/dx((x^2))`).
+- **N2** La lettre de la fonction : g(t) = t³ → `g′(t) = 3t²`.
+- **N3** La restriction suit : f(x) = ln(x) → `f′(x) = 1/x, pour x > 0` ; `avec x > 0` l'ôte.
+- **N4** Une expression reste sans nom : `.dériver 2x+3` → `2` ; `.dériver f(x)+1` → `2x` ;
+  `.dériver 2f(x)` → `4x` (texte `d/dx(…) = …` inchangé).
+- **L1** `.dériver f ; x` (la variable de f, redite) → comme `.dériver f`.
+- **L2** Valeurs de la session : `a := 2`, f(x) = a·x+1 → `f′(x) = 2` ; sans valeur → `f′(x) = a`.
+- **L3** Les étapes de l'Atelier et la carte f′ ne changent pas ; la dernière étape reste la
+  formule de la réponse.
+- **E1** Les refus ne changent pas (valeur absolue, `sin x` sans parenthèses…).
+- **E2** f jamais définie : `.dériver f` reste `1` (la lettre f), comme aujourd'hui.
+
+### Questions à David
+
+- **Q-D1** `.dériver f(t)` quand f est définie en x : `2t`, sans nom (une expression, comme
+  `.réciproque f(t)`) ? Reco : oui.
+- **Q-D2** `.dériver f'` et `.dériver f'(x)` (f(x) = x³) : `f″(x) = 6x`, ou `6x` seul ? Reco :
+  `f″(x) = 6x`, et le registre lit `f'` seul au lieu de son refus en anglais.
+- **Q-D3** f à deux variables (registre seul) : `.dériver f` répond `1`. Refus comme pour la
+  réciproque (« f a deux variables : écris par rapport à laquelle dériver, .dériver f(x,y) ; y. ») ?
+  Et `.dériver f(x,y) ; y` rend `0` pour x·y² (faux) : corriger ici, ou registre des écarts ?
+  Reco : refus ici, le calcul faux au registre des écarts.
+- **Q-D4** `.dériver f(2x)` rend `4096x` au registre (l'Atelier : `8x`). Corriger dans cette PR,
+  ou registre des écarts ? Reco : corriger ici si la cause est petite, sinon écart.
+
+### Réponses de David (2026-11-30 : « je te suis », sur les quatre recos)
+
+- **Q-D1 → oui** : `.dériver f(t)` pour f en x est une expression, `2t` sans nom.
+- **Q-D2 → `f''(x) = 6x`**, et le registre lit `f'` seul.
+- **Q-D3 → refus** au registre pour `.dériver f` (f à deux variables). Le calcul faux de
+  `.dériver f(x,y) ; y` devait aller au registre des écarts : **corrigé ici à la place** (le
+  message de refus propose cette commande, elle ne pouvait pas répondre 0 ; 13 lignes dans
+  `differentiate.ts`). À dire à David.
+- **Q-D4 → corrigé ici** : cause petite, cinq `substitute` sans `maxIterations: 1`.
+
+### Écriture (2026-11-30)
+
+- **Module commun** `mathAST/cli/core/derivative-name.ts` : `typedFunctionName` (`f`, `f(x)`,
+  `f'`, `u_1(t)`), `namesTheFunction` (argument et variable = la lettre de f), `namedDerivative`
+  (préfixe `answer`, la réponse du champ `restriction`, et remplace `d/dx(…)` dans le texte).
+- **Registre** (`diff.command.ts`) : `citedFunction` → appel `f(x)` dérivé dans la lettre de f,
+  résultat mis au nom ; refus pour plusieurs variables ; `functionsWithSessionValues` pose les
+  valeurs de la session dans les formules (`a := 2` → `f'(x) = 2`, L2 ; avant : `a`).
+- **Atelier** (`calcul.ts`) : `derivativeNameOf` sur la cible tapée, résultat mis au nom avant le
+  rendu. Étapes et carte f′ inchangées.
+- **`differentiate.ts`** : `ARGUMENT_ONCE` sur les cinq remplacements d'argument ; une fonction à
+  plusieurs variables se dérive depuis sa formule.
+- **Tests** : `atelier/__tests__/deriver-nommee-registre.test.ts` (18 tests, preuve rouge : 14
+  échecs avant le code). 15 anciens tests attendaient la dérivée sans nom pour `.dériver f` :
+  attendus mis au nom (7 fichiers). Écran : `e2e/verifs/atelier-deriver-nommee.spec.ts`, capture
+  lue (`g′(t) = 1/t, pour t > 0`, cartes f′ et f″ créées) ; trois vérifs existantes mises au nom
+  (`atelier-calcul` #1319 et #1365, `atelier-paquet3` #1656).
+- **Vu en passant, antérieur, non touché** : la vérif `atelier-calcul` #1620 attend
+  `.dériver \ln(3x)` → `1/x`, l'écran dit `1/x, pour x > 0` depuis la PR H-b (ligne périmée, à
+  dire à David) ; au registre, `.def g(x) = f(2x)+f(x)` puis `.diff g` répond
+  `2f'(2x)+f'(x)` (non déplié ; l'Atelier : `10x`) ; `.dériver g(x)` pour g définie en t crée
+  la carte g′ alors que `.dériver g(t)` ne la crée pas.
+
+### Revue et vérifications (2026-11-30)
+
+- **`code-reviewer` Opus** : un point important, corrigé — `.def f(x) = a*x^2`, `a := 2x`,
+  `.diff f` rendait `f'(x) = 4x²` (la valeur posée dans la dérivée rangée par `.def`, calculée
+  avec a constant). Une valeur qui contient la lettre de f n'est plus posée : `f'(x) = 2ax`,
+  comme sur `main` ; 2 lignes de test. Lecteurs de `answer` / `restriction.answer` vérifiés un
+  par un, découpage au premier « = » sans défaut. ~90 lignes sondées registre et Atelier.
+- **À dire à David (décisions)** : avec `a := 2`, `.diff a*x+1` (formule tapée) rend toujours
+  `a`, `.diff f` rend 2 (L2) ; le bouton Copier copie `f′(x) = 2x` (le nom avec la réponse).
+- **Antérieurs, non touchés** : `.diff g` pour g(x) = f(2x)+f(x) non déplié au registre ;
+  `.def f(t) = x*t^2` puis `.diff f(x)` → `2x²` ; dans l'Atelier `h(x) = f⁻¹(x)` puis
+  `.dériver h` → `d/dh(h) = 1`.
+- **Suite serveur entière** après `merge origin/main` : 73 733 verts, 0 échec.
+  `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert.
+
+## Petite PR — Copier d'une dérivée nommée, vérif #1620 (2026-11-30)
+
+Validée par David le 2026-11-30. Worktree `ubumaths-wt-registre-reference`, branche
+`fix/registre-reference-copier`.
+
+- **Copier** : `.dériver f` affiche `f′(x) = 2x`, le bouton copie `2x` (texte et LaTeX) ;
+  `f''`, `u_1'`, `f^{(4)}` aussi. La condition reste : `.dériver g`, g(t) = ln(t), copie
+  `(1/t), pour t > 0`, comme une dérivée sans nom. `answerToCopy` retire le nom en tête de la
+  réponse (`DERIVATIVE_HEADING`, `copy-text.ts`) ; l'affichage ne change pas.
+- **Vérif `atelier-calcul` #1620** : `.dériver \ln(3x)` attend `1/x, pour x > 0` (ligne périmée
+  depuis la PR H-b).
+- **Tests** : `copie-texte.test.ts`, un test de plus (preuve rouge : `f′(x) = 4x³` copié avant le
+  code). Écran : `e2e/verifs/atelier-deriver-nommee.spec.ts`, test « Copier une dérivée
+  nommée » (presse-papiers lu : `2x`, `2 x` en LaTeX, `(1/t), pour t > 0`) ; #1620 et #1417
+  rejouées, vertes (Chrome, serveur de dev du worktree).
+- **Doc** : `docs/systeme/atelier.md` § Copier une réponse.
+- **Revue `code-reviewer`** : rien de bloquant ; un point corrigé, un nom à indice de deux
+  chiffres (`u_12`, écrit `u_{12}` en LaTeX) gardait son nom à la copie ; deux cas de test
+  ajoutés (`u_12`, bouton ≈ basculé). Faux positifs cherchés : aucun producteur de ligne ne
+  commence par `f'\left( x \right) = ` hors `.dériver f`.
+- **Suite serveur entière** : 73 735 verts, 1 échec de délai (`ci-lint-fichiers`, 5,5 s, machine
+  chargée), vert rejoué seul. `check:incremental` 0, `types:cliquet` tenu, `docs:check-a-jour` vert.
+
+## PR — les valeurs de la session lues par le registre (2026-11-30)
+
+Worktree `ubumaths-wt-registre-reference`, branche `fix/registre-reference-deriver-variable-session`.
+
+### Sonde (vitest jetable, `execute` et `runInput`, 32 lignes, supprimée)
+
+Avec `a := 2` (Atelier : `a = 2`). L'Atelier remplace ses noms dans le texte avant d'appeler le
+registre : il lit toujours la valeur. Le registre ne la lisait que dans `.intégrer`, `.limite`,
+`.résoudre`, `.réciproque` (chacune son remplacement) :
+
+| Ligne                          | Registre (avant)       | Atelier        |
+| ------------------------------ | ---------------------- | -------------- |
+| `.dériver a*x+1`               | `a`                    | `2`            |
+| `.dériver sin(a*x)`            | `a cos(ax)`            | `2cos(2x)`     |
+| `.simplifier a*x+x`            | `ax+x`                 | `3x`           |
+| `.développer (a*x+1)^2`        | `a²x²+2ax+1`           | `4x²+4x+1`     |
+| `.factoriser a*x^2-a`          | `a(x−1)(x+1)`          | `2(x−1)(x+1)`  |
+| `.taylor e^(a*x) en 0 ordre 2` | `1+ax+a²x²/2`          | `1+2x+2x²`     |
+| `.variations a*x^2`            | étude avec la lettre a | étude de `2x²` |
+| `.domaine ln(a*x)`             | refus                  | `D = ]0 ; +∞[` |
+
+### Tranché par David (2026-11-30) — NE PAS reposer
+
+- **Périmètre** : les sept commandes dans la même PR (« je te suis »).
+- **`.dériver a*x+1 ; a`** (a posée) : registre `x`, Atelier `0`. Cas fabriqué par la sonde, pas un
+  cas d'élève : **rien n'est touché**, ni registre ni Atelier, pas d'écart.
+- **`a := 2x`, `.dériver a*x+1`** : registre `a`, Atelier `4x`. Même raison : laissé tel quel.
+
+### Écriture
+
+- **`cli/core/session-values.ts`** : `withSessionValues(node, state, { variable, constantsOnly })`.
+  La variable du calcul reste une lettre ; `constantsOnly` (`.diff` seul) ne pose pas une valeur
+  qui contient la variable.
+- Appelé dans `diff`, `simplify`, `expand`, `factor`, `taylor`, `variations`, `domain`. Dans
+  `diff`, le choix de la variable remonte avant le remplacement (il se fait sur la ligne tapée).
+  Le texte de la ligne garde l'expression tapée (`d/dx(a*x+1) = 2`), comme `.intégrer`.
+- `.intégrer`, `.limite`, `.résoudre`, `.réciproque` gardent leur remplacement propre (non touchés).
+- **Tests** : `atelier/__tests__/valeurs-session-registre.test.ts` (20 tests, preuve rouge : 14
+  échecs avant le code ; les 6 verts sont « ce qui ne change pas »).
+- **Pas de ligne de corpus** : le corpus n'a pas de session (une ligne seule), et un attendu ne
+  s'y ajoute pas sans la page à cocher.
+- **Vu en passant, non touché** : au registre, `.intégrer f` (f définie) lit f comme une lettre
+  (`f²/2 + C`, l'Atelier : `x²+x+C`) — relève de l'étape « `f(x) = …` au registre » ; le registre
+  accepte `x := 2`, l'Atelier refuse (« x est réservé »).
+
+### Revue (`code-reviewer` Opus, 2026-11-30)
+
+- **Important, corrigé** : une valeur qui se cite (`a := a+1`, ou `a := b` et `b := a`) rendait
+  `a + 10` (les 10 passes de `substitute`). `withSessionValues` ne pose plus rien si une lettre
+  posée reste après le remplacement : la lettre reste, comme avant la PR. Le même défaut existe
+  dans `.intégrer` (remplacement propre, antérieur, non touché).
+- **Mineurs, corrigés** : `.taylor a en 0 ordre 2` rendait `a` (rend 2) ; la ligne « Expression : »
+  de `.variations` écrit l'expression tapée (elle écrivait `ln(-1*x)`).
+- **Mineurs, laissés (cas fabriqués)** : `x := 2` puis `.factoriser x^2-1` refuse en citant « 3 » ;
+  `a := 0` puis `.dériver ln(a*x)` répond 0.
+- **À dire à David** : dans l'Atelier, `x := 2` (écriture du registre, pas `x = 2` qui est refusé)
+  passe comme ligne de calcul et pose x dans le moteur ; `.simplifier x^2+1` y répond alors 5
+  (avant : `x^2+1`), comme la ligne `x^2+1` tapée seule.
+- Vérifié sans finding : restriction calculée sur l'expression remplacée (`a := -1`,
+  `.dériver ln(a*x)` → `1/x, pour x < 0`), variables indicées, valeur à unité, double remplacement
+  de l'Atelier sans effet.
+
+## Q1 — `f(x) = …` au registre — phase 0 (2026-11-30, À VALIDER par David)
+
+Dernière famille de l'étape 3. Worktree `ubumaths-wt-registre-reference`, branche
+`feat/registre-reference-definition`. Lu : `cli/web/web-repl-engine.ts` (`executeInput`),
+`cli/commands/def.command.ts`, `atelier/calcul.ts` (`runInput`).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 60 lignes, supprimée)
+
+**La ligne de définition.** Le registre lit `f(x) = 2x+3` comme un test d'égalité et répond
+`faux` ; il ne définit que par `.def f(x) = …` ou `f(x) := …`. L'Atelier définit.
+
+| Ligne                        | Registre aujourd'hui               | Atelier                           |
+| ---------------------------- | ---------------------------------- | --------------------------------- |
+| `f(x) = 2x+3`, `f(x) = 0,5x` | `faux`                             | f définie                         |
+| `g(t) = t^3`                 | `faux`                             | g définie (rangée en x, lettre t) |
+| `f(x) = 2x+`                 | refus « Expression incomplète… »   | f créée, en erreur                |
+| `f(x) = x^2 sur [0;+∞[`      | refus « [ inattendu ici »          | f définie sur l'intervalle        |
+| `f(x) = x pour x > 2`        | **`f(x) = oprux² > 2`** (charabia) | f définie pour x > 2              |
+| `f(x,y) = x+y`               | `faux` (`.def` l'accepte)          | `faux`                            |
+| `e(x) = 2x`, `x(t) = 2t`     | `faux`                             | refus « e est réservé… »          |
+| `u(n) = 2n+1`                | `faux`                             | u définie, une SUITE              |
+| `a = 2`                      | `faux` (le registre veut `a := 2`) | a définie, une valeur             |
+| `f(2) = 4` (f(x) = x²)       | `vrai` (avec `.def`)               | `vrai`                            |
+| `f(x) = 4` (f déjà définie)  | `faux`                             | f redéfinie                       |
+| `f(x) = f(x)+1`              | `faux`                             | f en erreur                       |
+| `f(x) = g(x)+1` (g inconnue) | `faux` (`.def` l'accepte)          | f en attente de g                 |
+
+**Une fonction définie (par `.def`), citée dans une commande.** f(x) = x² sauf mention.
+
+| Ligne                                  | Registre aujourd'hui                   | Atelier               |
+| -------------------------------------- | -------------------------------------- | --------------------- |
+| `f(2)`, `f'(3)`                        | `4`, `6`                               | `4`, `6`              |
+| `f'(x)`                                | **`f'(x)`** (non calculée)             | `2x`                  |
+| `.dériver f`                           | `f'(x) = 2x`                           | `f'(x) = 2x`          |
+| `.intégrer f`                          | **`f²/2 + C`**                         | `x³/3 + C`            |
+| `.intégrer f(x)`                       | **refus**                              | `x³/3 + C`            |
+| `.intégrer f de 0 à 1`                 | **`1/2`** (faux)                       | `1/3`                 |
+| `.simplifier f(x)+x`                   | **`f(x)+x`**                           | `x²+x`                |
+| `.développer f(x+1)`                   | **« rien à développer »**              | `x²+2x+1`             |
+| `.factoriser f` (f(x) = x²−1)          | **« pas une somme »**                  | `(x−1)(x+1)`          |
+| `.résoudre f(x) = 4`                   | **refus**                              | `S = {−2 ; 2}`        |
+| `.résoudre f = 4`                      | **`S = {4}`** (faux)                   | `S = {−2 ; 2}`        |
+| `.limite f en +∞`                      | `+∞` par hasard (`lim f→+∞ f`)         | `+∞`                  |
+| `.limite f(x) en +∞`                   | `+∞`                                   | `+∞`                  |
+| `.variations f`, `.variations f(x)`    | **étude de la lettre f / non résolue** | étude de x²           |
+| `.domaine f`, `f(x)` (f(x) = ln(x))    | **`D = ℝ`** (faux)                     | `D = ]0 ; +∞[`        |
+| `.taylor f en 0 ordre 2` (eˣ)          | `1+x+x²/2`                             | `1+x+x²/2`            |
+| `.réciproque f` (2x+3)                 | `f⁻¹(x) = (x−3)/2, ℝ → ℝ`              | idem                  |
+| `.dériver g`, g(x) = f(2x)+f(x) (V155) | **`2f'(2x)+f'(x)`**                    | `g'(x) = 10x`         |
+| `.fns`, `.undef f`, réponse de `.def`  | en anglais (« Defined: », « Removed ») | « Tes fonctions : … » |
+
+### Comportements proposés
+
+- **N1** `f(x) = 2x+3` tapée au registre définit f, comme `.def` ; `g(t) = t^3` aussi ; `f(x) = 0,5x`
+  par la porte (`executeTyped`). Redire `f(x) = …` remplace f.
+- **N2** Une fonction définie se cite par son nom (`f`) ou son appel (`f(x)`, `f(x+1)`) dans
+  `.intégrer`, `.simplifier`, `.développer`, `.factoriser`, `.résoudre`, `.limite`, `.variations`,
+  `.domaine`, `.taylor` : le registre répond comme l'Atelier (colonne de droite).
+- **N3** (V155) Une fonction définie à partir d'une autre se déplie : `.dériver g` → `g'(x) = 10x`,
+  que f soit définie avant ou après g.
+- **N4** `f'(x)` tapée seule → `2x`.
+- **L1** `f(2) = 4` reste un test (`vrai`) ; `sin(x) = 2` aussi (`faux`).
+- **L2** Valeurs de la session : `a := 2`, `f(x) = a*x+1`, `.intégrer f` → `x²+x+C`.
+- **E1** `f(x) = 2x+` : refus, rien n'est défini (ni remplacé).
+- **E2** `e(x) = …`, `x(t) = …` : refus « … est réservé », le message de l'Atelier.
+- **E3** `f(x) = f(x)+1` : refus (f se cite elle-même), f garde sa formule.
+- L'Atelier ne change pas : il garde ses objets, ses cartes, ses étapes.
+
+### Réponses de David (2026-11-30)
+
+Discussion avant le code : « pourquoi le registre devrait lire f tout seul si l'Atelier est capable
+de remplacer f par son expression ? ». Réponse : pour l'Atelier, aucune raison ; la calculatrice
+et `pnpm math` n'ont pas d'Atelier devant eux. **David : « la calculatrice sera une calculatrice
+niveau lycée »** → fonctions nommées, l'étape se fait.
+
+- **Le remplacement se fait une fois, à l'entrée du registre**, pas commande par commande (idée
+  née de sa question).
+- **Une seule PR** : définir, lire f partout, réponses en français, refus.
+- **« sur », « pour », par morceaux** : refus clair, à descendre quand la calculatrice en aura
+  besoin.
+- **Suites** (« ça me va ») : dans cette PR, `u(n) = 2n+1` passe comme une fonction de n ;
+  **ensuite une famille « suites » à part, avec sa phase 0** (récurrence `u(n+1) = …`, indice
+  `u_3`, variations d'une suite), **avant `pnpm math`**. L'ordre validé le 2026-11-29 devient :
+  Q1 → suites → `pnpm math`.
+- Pris au choix qui change le moins, dits à David sans objection : `f(x,y) = x+y` définit,
+  comme `.def` ; `a = 2` n'est pas touché (le registre garde `a := 2`).
+
+### Écriture (2026-11-30)
+
+- **`cli/core/session-functions.ts`** (neuf) : `withSessionFunctions` (appel, `f'`, `f''`, nom
+  seul lu `f(x)` dans la lettre de f), `definesItself`, `reservedFunctionName`,
+  `intervalWordRefusal`, `citesSessionDerivative`.
+- **L'entrée** : option `expandFunctions` de `parse` (`cli/core/pipeline.ts`), demandée par
+  `.integrate`, `.solve`, `.limit`, `.variations`, `.domain`, `.taylor`, `.eval` ; par
+  `executeCommand` pour `.simplify`, `.expand`, `.factor` ; `.diff` déplie avant de dériver (V155),
+  son texte garde l'expression tapée. `.réciproque` garde son remplacement propre.
+- **Moteur** : `TYPED_DEFINITION` → `defineFunction` (la commande `.def`, aussi pour `:=`, qui
+  range maintenant la dérivée) ; `f'(x)`, `f''(2)` tapées seules se calculent.
+- **`.def`** répond la formule seule (`answer` `f\left( x \right) = 2 x + 3`), refuse un nom
+  réservé (x, y, n, e, i), une fonction qui se cite, « sur » / « pour » / « si ». `.fns`, `.undef`
+  en français.
+- **Tests** : `atelier/__tests__/definition-registre.test.ts` (73 tests, preuve rouge : 59 échecs
+  sur les 66 de départ avant le code). 11 anciens tests mis à jour : 10 attendaient les textes
+  anglais (`def`, `fns`, `undef`), 1 (`engine.test.ts`) prouvait que `.variations f(x)` ne savait
+  pas conclure sur le moteur — il conclut.
+- **Cas voisins pris dans la PR** (vus à la sonde d'après-code) : `f''(x)` restait écrite
+  (l'Atelier : `6x`), `f''(2)` était refusée, `.évaluer f(x) en x=2` répondait « Fonction
+  inconnue », `f(x) = x^2 si x > 0` définissait `x²·s·i·x > 0`.
+- **Vu, non touché** : `f'` tapée seule (sans `(x)`) est refusée en anglais (« Function 'f''
+  expects 1 argument(s) but got 0 », l'Atelier : `2x`) ; `f'(x) = 2x` répond `faux` (l'Atelier
+  refuse : « f′ est la dérivée de f… ») ; `f(x)=2x=3` définit une fonction booléenne, au registre
+  comme dans l'Atelier.
+- **Pas de ligne de corpus** : le corpus n'a pas de session (une ligne seule).
+
+### Revue et vérifications (2026-11-30)
+
+- **`code-reviewer` Opus** : aucune régression dans l'Atelier (29 lignes passées par `runInput`
+  sur `main` et sur la branche, sorties identiques : réciproque, morceaux, dérivées, suites,
+  curseur, fonction en attente), aucune réponse fausse née du dépliage (capture de lettre,
+  redéfinition, cycles par une dérivée). Corrigé d'après elle : `f\left(x\right)=2x+3` (les
+  parenthèses de MathLive) répondait `faux`, elle définit ; commentaire de `NOT_AN_EXPRESSION`
+  remis sur sa constante.
+- **À dire à David (décision pour la calculatrice)** : f définie, `f(x) = 0` REMPLACE f par 0
+  (comme l'Atelier, et comme validé : « la retaper remplace f ») ; un élève qui voulait résoudre
+  f(x) = 0 perd f sans le savoir. Pistes : prévenir à la redéfinition, ou lire `f(x) = nombre`
+  comme une équation quand f existe.
+- **Écart V157 inscrit** (sur `main`) : f(x) = x², `f(-x) = f(x)` répond `faux` (registre et
+  Atelier, antérieur).
+- **Laissés (cas fabriqués)** : `b(x) = x+1` puis `.intégrer x^2 de 0 à b` (réponse fausse, la
+  même que l'Atelier) ; `f(x) = 2x+3 = 5` définit une fonction booléenne ; `f(x) = f(-x)` refusée
+  (« ne peut pas se définir à partir d'elle-même »).
+- **Suite serveur entière** après `merge origin/main` : 74 556 verts, 2 échecs de délai (5 s)
+  dans `scripts/__tests__` (`ci-integration-exclusions`, `ci-lint-fichiers`), machine très chargée
+  (charge 38), sans lien avec la PR. `check:incremental` 0, `docs:check-a-jour` vert.
+
+## Famille « suites » au registre — phase 0 (2026-11-30, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference`, branche `feat/registre-reference-suites`. Lu :
+`docs/systeme/atelier.md` (suites, noms indicés), `atelier/__tests__/suites*.test.ts`, décisions
+S1 à S4 du 2026-10-04 (`docs/archive/wip/atelier-grapheur-phase0.md` §5).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 75 lignes, supprimée)
+
+**Définir.**
+
+| Ligne                              | Registre aujourd'hui             | Atelier                                     |
+| ---------------------------------- | -------------------------------- | ------------------------------------------- |
+| `u(n) = 2n+1`                      | u définie, une fonction de n     | u définie, une suite explicite              |
+| `u(n+1) = 0,5u(n)+3`               | `faux`                           | u définie, une récurrence, u₀ = 0           |
+| `u_n = 2n+1`, `u_{n+1} = 0,5u_n+3` | `faux`                           | **`faux`** aussi                            |
+| `u(0) = 3` (après la récurrence)   | `faux`                           | **`faux`** (u₀ se règle dans la carte)      |
+| `u_0 = 3` (après la récurrence)    | `faux`                           | refus « u est une suite : u_0 désigne… »    |
+| `u(n+2) = u(n+1)+u(n)`             | `faux`                           | `faux`                                      |
+| `u(n) = u(n-1)+2`                  | refus « … à partir d'elle-même » | suite en erreur (« Seul u(n) est accepté ») |
+
+**Les termes.**
+
+| Ligne (u(n) = 2n+1 sauf mention) | Registre aujourd'hui                 | Atelier                                             |
+| -------------------------------- | ------------------------------------ | --------------------------------------------------- |
+| `u(5)`                           | `11`                                 | `11`                                                |
+| `u_5`, `u_{12}`, `u_3 + 1`       | **`u_5`, `u_{12}`, `u_3 + 1`**       | `11`, `25`, `8`                                     |
+| `u(2,5)`                         | **`6`**                              | refus « Le rang de u doit être un entier positif… » |
+| `u(-1)`                          | `-1`                                 | `-1` (récurrence : refus)                           |
+| `u(5)`, `u_5` (récurrence)       | **« Fonction inconnue : u »**, `u_5` | `5,8125`                                            |
+| `u(100000)` (récurrence)         | « Fonction inconnue »                | refus « limité aux 1000 premiers termes »           |
+| `u_5 = 11`                       | **`faux`**                           | refus « u_5 désigne son terme de rang 5 »           |
+
+**Les commandes.**
+
+| Ligne                              | Registre aujourd'hui                                                      | Atelier                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `.variations u` (2n+1, n²−4n, 1/n) | étude de la FONCTION de n sur ℝ (dérivée, limite en −∞, minimum en n = 2) | la même                                                                   |
+| `.variations u` ((-1)^n)           | « f'(n) = ln(−1)(−1)ⁿ », non déterminé                                    | le même                                                                   |
+| `.variations u_n`                  | **étude de `2n+1_n`, « constante »**                                      | refus « u_n n'est pas une variable »                                      |
+| `.simplifier u_{n+1}-u_n`          | **`2n+1_{n+1} − 2n+1_n`** (charabia)                                      | **le même charabia**                                                      |
+| `.simplifier u(n+1)-u(n)`          | `2`                                                                       | `2`                                                                       |
+| `.simplifier u(n+1)/u(n)` (3·2ⁿ)   | `2`                                                                       | `2ⁿ⁺¹/2ⁿ`                                                                 |
+| `.limite u en +∞` ((2n+1)/(n+3))   | `2`                                                                       | `lim u_n = 2`                                                             |
+| `.limite u` (sans point)           | refus « Il manque le point »                                              | le même refus                                                             |
+| `.résoudre u(n) = 4`               | `S = {3/2}`                                                               | `S = {3/2}`                                                               |
+| `.résoudre u(n) > 100`             | `S = ]99/2 ; +∞[`                                                         | le même                                                                   |
+| `.résoudre u_n = 11`               | « Je ne sais pas encore… »                                                | refus « u_n n'est pas une variable »                                      |
+| `.résoudre u(n) = 5` (récurrence)  | « Je ne sais pas encore… »                                                | refus « u est une suite récurrente : les commandes ne s'en servent pas… » |
+| `.variations u` (récurrence)       | **étude de la lettre u, « croissante »**                                  | étude non conclue de 0,5u(n)+3                                            |
+| `v(n) = u(n)+1` (u récurrence)     | v définie                                                                 | v en erreur, en français                                                  |
+| `.fns` (u explicite)               | « Fonctions : u(n) = 2n+1 »                                               | « Aucune fonction… » (u est une suite)                                    |
+
+### Comportements proposés
+
+- **N1** `u(n+1) = 0,5u(n)+3` tapée au registre définit une récurrence (ordre 1, comme l'Atelier).
+- **N2** `u_5`, `u_{12}`, `u_3 + 1` répondent le terme (`11`, `25`, `8`), suite explicite ou
+  récurrence ; `u(5)` d'une récurrence aussi (`5,8125`).
+- **N3** `u_n`, `u_{n+1}` se lisent `u(n)`, `u(n+1)` dans les commandes quand u est une suite :
+  `.simplifier u_{n+1}-u_n` → `2` (fin du charabia), `.résoudre u_n = 11` → `S = {5}`.
+- **L1** Une fonction de la lettre n est une SUITE : `u(2,5)` refusé comme dans l'Atelier.
+- **L2** `u(5) = 11` reste un test (`vrai`).
+- **E1** Récurrence dans une commande (`.résoudre`, `.variations`, `.limite`, `.dériver`…) : le
+  refus de l'Atelier, plus jamais l'étude de la lettre u.
+- **E2** `u(100000)` d'une récurrence : « limité aux 1000 premiers termes » ; ordre 2 et
+  `u(n) = u(n-1)+2` : refus clair.
+- **Questions à David** : premier terme d'une récurrence (pas de carte dans la calculatrice) ;
+  `u_n = …` qui définit ; `.variations` d'une suite sur les entiers ; `.résoudre` en n entier ;
+  `.limite u` sans point.
+
+### Réponses de David (2026-12-01 : recos demandées, puis « oui »)
+
+- **Premier terme** : `u(n+1) = 0,5u(n)+3 avec u(0) = 3` sur une ligne, et `u(0) = 3` tapé seul
+  quand u est déjà une récurrence ; sans rien, u₀ = 0. Seul le rang de départ pose le premier
+  terme : `u(5) = 11` reste un test.
+- **`u_n = 2n+1`, `u_{n+1} = 0,5u_n+3` définissent**, au registre ET dans l'Atelier, même PR.
+- **`.limite u` sans point** d'une suite : la limite en +∞, registre et Atelier.
+- **Découpage** : une PR pour cette famille (définir, premier terme, termes, `u_n` lue dans les
+  commandes, refus des récurrences, `.limite u`) ; **ensuite une PR « n entier »** avec sa phase 0
+  (`.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n entier). En
+  attendant, la réponse « fonction sur ℝ » d'une suite explicite reste, inscrite aux écarts.
+
+### Écriture (2026-12-01)
+
+- **Tests d'abord** : `atelier/__tests__/suites-registre.test.ts`, 40 rouges sur les 50 cas de
+  départ avant le code ; 74 après la revue (24 de revue, 21 vérifiés rouges avant correctif).
+- **`cli/core/session-sequences.ts`** (neuf, agent `mathast-expert`) : lecture de
+  `u(n+1) = … avec u(0) = 3`, de `u_n = …` (récrite `u(n) = …`), du premier terme tapé seul ;
+  termes (`u_5` → `u(5)`, récurrence itérée en flottant, 15 chiffres, 1000 termes) ; `u_{n+1}`
+  lue `u(n+1)` dans les commandes (appelé par `withSessionFunctions` : c'était la source du
+  charabia `2n+1_{n+1}`, au registre comme dans l'Atelier) ; refus.
+- **État** : `EvalState.recurrences` (corps, premier rang, premier terme), à côté de
+  `functions` ; une suite explicite reste une fonction de la lettre n. Le registre ne reçoit
+  jamais de récurrence de l'Atelier (`syncEngine` ne les lie pas).
+- **Atelier** (`calcul.ts`, `limit.ts`) : `u_n = …` / `u_{n+1} = …` définissent, premier terme
+  par `avec u(0) = 3` ou `u(0) = 3` seul (`recurrenceFirstTerm`), `.limite u` sans point. Les
+  lecteurs de texte sont ceux du registre.
+- **Vigilance tenue** : `u_n` tapée seule sur une ligne de calcul répond toujours `u_n`
+  (`noms-indices-suites.test.ts`) ; seuls les termes à rang entier deviennent des appels.
+
+### Revue et vérifications (2026-12-01)
+
+- **`code-reviewer` Opus** (145 lignes comparées avec `origin/main`, registre et Atelier) :
+  aucune ligne d'avant cassée (inconnues indicées, `avec` des hypothèses, `f(0) = 3` d'une
+  fonction, `\mu_3`, `u_3(2)`). Corrigés d'après elle, test rouge d'abord : `u'(3)`, `u''(2)`,
+  `u^{-1}(3)` d'une récurrence répondaient le TERME (refus : « « u » est une suite : elle ne se
+  dérive pas. ») ; `.def u(n) = …` et `.undef u` refusés après une récurrence ; `f(n+1) = 2f(n)`
+  remplaçait une fonction de x, `a_n = 3` une valeur, sans rien dire (refus de l'Atelier) ;
+  premier terme non vérifié (`u(0) = x`) ; Atelier : `avec u(0)=1/3` refusé laissait la carte
+  créée ; `.limite u` d'une récurrence ; `v_n` dans le corps d'une récurrence.
+- **Écarts attendus avec `main`** : `x_n = 3` passe de `faux` à « x est réservé » ; avec `a(x)`
+  définie, `.résoudre a_1+2=5` lit `a(1)` comme l'Atelier.
+- **Laissés, dits à David** : les termes d'une récurrence sont des flottants montrés comme
+  exacts (`u(60)` de `2u(n)`, `u(0) = 1` → `1152921504606850000`, sans `≈`), dans l'Atelier
+  aussi, antérieur ; `.résoudre u_n = 11` répond `S = {5}` au registre et « u_n n'est pas une
+  variable » dans l'Atelier ; `a(n) = 3` tapée directement remplace une valeur `a` sans rien
+  dire (antérieur, `.def`) ; `.fns` ne liste pas les récurrences ; `v(n) = u(n)+1` avec u
+  récurrente n'est refusée qu'au calcul.
+- **Laissé (cas fabriqué)** : récurrence au rang 1, puis explicite, puis récurrence : le
+  registre repart au rang 0, l'Atelier garde le rang 1.
+
+## Termes exacts d'une récurrence (V159) et note de redéfinition (2026-12-01)
+
+Ordre validé par David le 2026-12-01, points (1) et (2), une seule PR (`fix/registre-reference-exact`).
+
+### Écriture
+
+- **V159** : `mathAST/cli/core/recurrence-exact.ts` (`exactRecurrenceTerm`) itère en fractions
+  avec l'évaluateur du moteur et son drapeau `exact`, tant que chaque terme est un rationnel
+  d'au plus 1 000 caractères (`MAX_EXACT_CHARACTERS`, la règle des grandes fractions) ; sinon
+  l'ancien calcul en flottants, et la réponse est dite « ≈ ». Registre : `withRecurrenceTerms`
+  rend `approximate`, `saidApproximate` (`web-repl-engine.ts`). Atelier : `exactTermOf`
+  (`engine.ts`), `recurrenceTermsIn` (`calcul.ts`). La grille et le tableau de valeurs gardent
+  leurs décimaux (`termsOf`).
+- **Choix d'écriture, dits à David** : une suite écrite en décimaux répond le décimal exact
+  (`0,5u(n)+3` → `5,90625`, pas 189/32) ; une réponse approchée garde 15 chiffres quand c'est
+  le terme seul, et passe au décimal du mode décimal (4 décimales) dès que le calcul en ferait
+  une fraction de flottants ou plus de 15 chiffres (`u(3)+1/3` → `≈ 2,3162`) ; plus de
+  « Valeur approchée » à côté d'une réponse déjà dite « ≈ ».
+- **Note de redéfinition** (registre seulement, `defineTypedFunction`) : `f(x) = 0` avec f
+  définie remplace f, et `note` dit « f est remplacée (elle valait x^2). Pour résoudre :
+  .résoudre x^2 = 0 ». ⚠️ Écart avec le texte validé (« .résoudre f(x) = 0 ») : f vaut déjà 0,
+  cette commande répondait `S = ℝ` (revue) ; la note cite donc l'ancienne formule. Pas de note
+  quand la même formule est retapée (même avec une autre lettre) ; sans « Pour résoudre » pour
+  une suite ou une fonction de plusieurs lettres. L'Atelier n'a pas la note : sa carte change
+  sous les yeux de l'élève (à étendre si David le veut).
+
+### Revue et vérifications
+
+- **`code-reviewer` Opus** : aucune valeur fausse donnée pour exacte (négatifs, décimaux,
+  grands nombres, premiers termes pris dans l'Atelier, refus et limites inchangés). Corrigés
+  d'après elle : le conseil de la note (ci-dessus) et ses faux positifs ; `u(1)^2` d'une suite
+  à racine montrait 29 chiffres (`≈ 3,0000000000000093754959444544`).
+- **À l'écran** (Chrome, lien du tailnet, Atelier) : `u(2)` → 1/9, `u(40)` →
+  1/12157665459056928801, `v(3)` d'une suite à racine → `≈ 1,96157056080646`, `v(3)+1/3` →
+  `≈ 2,2949`.
+- **Laissés, dits à David** : « ≈ » devant une valeur exacte par hasard (`u(n)^{0,5}` depuis
+  4 → `≈ 2` : l'évaluateur ne dit pas exact) ; rien n'est mis en cache, `u(999)` d'une suite
+  harmonique prend 130 ms, trois termes sur une ligne 350 ms ; `u(n)^2` depuis 2 : `u(12)`
+  (1 234 chiffres) répond toujours « la suite diverge » (le flottant déborde, antérieur) ;
+  Atelier : `u(n+1) = (-1)^n u(n) + 2^n` → « u est mal définie » (le registre répond, antérieur
+  non vérifié sur `main`).
+
+## PR « n entier » — phase 0 (2026-12-01, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference`, branche `feat/registre-n-entier`. Écart V158, plus V160
+et la note de redéfinition dans l'Atelier (partent avec, validé le 2026-12-01).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 62 lignes, supprimée)
+
+- **`.variations u`** d'une suite explicite : partout l'étude de la fonction de n sur ℝ, registre
+  et Atelier (dérivée `f'(n)`, intervalles réels, limite en −∞). `n^2-4n` : minimum en n = 2,
+  juste par hasard ; `n^2-5n` : « minimum f(5/2) = −25/4 », rang qui n'existe pas ; `1/n` :
+  étudiée sur ]−∞ ; 0[ ; `(-1)^n`, `(-2)^n` : « non déterminés » ; `sin(n)` : points critiques en
+  ±π/2. `.variations u(n)` et `.variations u_n` : la même étude. Récurrence : refus (E1, gardé).
+- **`.résoudre`** avec une suite : solutions réelles. `u(n) = 4` (2n+1) → `S = {3/2}` ;
+  `n^2-4n = 5` → `S = {−1 ; 5}` ; `n^2-4n = 4` → `{2−2√2 ; 2+2√2}` ; `u(n) > 100` →
+  `S = ]99/2 ; +∞[` ; `u(n) < 0` → `S = ]−∞ ; −1/2[` ; `n^2-4n < 0` → `S = ]0 ; 4[` ;
+  `2^n = 100` → `S = {ln(100)/ln(2)}` ; `2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64` (tranché, reste).
+- **V160** : `u(n+1) = u(n)^2`, `u(0) = 2` : `u(11)` répond ses 617 chiffres, `u(12)`, `u(20)`,
+  `u(500)` → « n'est pas un nombre fini : la suite diverge ». `10u(n)` : `u(999)` écrit ses 1 000
+  chiffres. `2^5000` tapé seul reste `2^{5000}` (« Valeur exacte trop longue »).
+- **Note de redéfinition** : registre `f(x) = 0` → note ; Atelier → définition, aucune note.
+- **Vu en passant** : `u(n) = 1/n`, `.résoudre u(n) < 0,01` : refus au registre, et l'Atelier
+  répond `S = ]−∞ ; 0[` (faux, il manque ]100 ; +∞[, sortie texte vide) — à inscrire aux écarts.
+
+### Comportements proposés
+
+**`.variations` d'une suite explicite** (fonction de la lettre n, L1) — plus de dérivée, plus de
+réels : la différence u(n+1) − u(n), son signe sur les rangs, la conclusion, la limite en +∞.
+
+- **V-N1** `2n+1` : « u(n+1) − u(n) = 2 > 0 : u est croissante » ; limite +∞.
+- **V-N2** `n^2-4n` : différence 2n − 3 ; « décroissante jusqu'au rang 2, croissante à partir du
+  rang 2 ; plus petit terme u(2) = −4 ».
+- **V-N3** `3*2^n` croissante, `0,5^n` décroissante, `5` constante.
+- **V-L1** `n^2-5n` : différence 2n − 4, nulle au rang 2 : « décroissante jusqu'au rang 2,
+  u(2) = u(3) = −6, croissante à partir du rang 3 ».
+- **V-L2** `1/n` : pas de terme au rang 0, étudiée à partir du rang 1 : décroissante.
+- **V-L3** `(-1)^n`, `(-2)^n`, `sin(n)` : « ni croissante ni décroissante : u(1) < u(0) et
+  u(2) > u(1) » (deux écarts de signes contraires suffisent à le prouver).
+- **V-E1** signe de la différence non établi : refus honnête, jamais l'étude sur ℝ.
+- **V-E2** récurrence : le refus actuel, inchangé. Expression nue (`.variations n^2-4n`) et
+  fonction de x : l'étude de fonction, inchangée.
+
+**`.résoudre` quand la ligne appelle une suite** (`u(n)`, `u_n`) — n est un rang, entier ≥ 0.
+
+- **R-N1** `u(n) = 11` (2n+1) → `S = {5}`. `u(n) = 4` → aucun rang (« n = 3/2 n'est pas un
+  entier »).
+- **R-N2** `u(n) > 100` → `n ≥ 50`. `u(n) < 10` → `n ≤ 4`. `n^2-4n < 0` → `1 ≤ n ≤ 3`.
+  `n^2-4n > 10` → `n ≥ 6`.
+- **R-L1** `n^2-4n = 5` → `S = {5}` (−1 écarté). `n^2-4n = 4` → aucun rang. `2^n = 100` → aucun
+  rang ; `2^n = 8` → `S = {3}`.
+- **R-L2** `u(n) < 0` (2n+1) → aucun rang. `u(n) > -5` → tous les rangs.
+- **R-L3** `… dans [0;200]` : `50 ≤ n ≤ 200`. Deux suites (`u(n) = v(n)`) : entier aussi.
+- **R-L4** seuil en ln (`2^n > 100`) : `n > … ≈ 6,64`, inchangé (tranché).
+- **R-E1** ce que le moteur ne sait pas résoudre reste refusé ; `.résoudre 2n+1 = 4` sans suite
+  et `u(x) = 4` restent sur ℝ.
+
+**V160** — **T-N1** `u(12)` de `u(n)^2` → `≈ 1,04438888141315 × 10^1233` (15 chiffres, comme
+les autres termes approchés). **T-E1** terme hors de portée (`u(500)`) : « trop grand pour être
+calculé », plus « la suite diverge ».
+
+**Note de redéfinition dans l'Atelier** — **A-N1** `f(x) = 0` avec f définie : la carte change
+ET la ligne dit « f est remplacée (elle valait x^2). Pour résoudre : .résoudre x^2 = 0 » ; mêmes
+règles qu'au registre (pas de note si la formule est la même, pas de « Pour résoudre » pour une
+suite).
+
+### Questions à David
+
+1. Premier rang d'une suite explicite : 0, sauf si le terme n'existe pas (1/n → rang 1) ?
+2. Écriture des inéquations : `n ≥ 50`, `1 ≤ n ≤ 3` (reco) ou la liste / un ensemble ?
+3. `.variations` : garder la limite en +∞ sous la conclusion (reco) ?
+4. Terme trop grand : « trop grand pour être calculé » à la place de « la suite diverge » (reco) ?
+
+### Réponses de David (2026-12-01 : « je te suis »)
+
+Les quatre recommandations sont prises : (1) premier rang 0, sauf terme inexistant (`1/n` → rang
+
+1. ; (2) inéquations écrites `n ≥ 50`, `1 ≤ n ≤ 3` ; (3) limite en +∞ gardée sous la conclusion
+   de `.variations` ; (4) « trop grand pour être calculé » à la place de « la suite diverge ».
+   Écart vu à la sonde inscrit : **V162** (`1/n < 0,01` dans l'Atelier).
+
+### Écriture, revue, écran (2026-12-01)
+
+- **Code** (agent `mathast-expert`, tests d'abord : 35 rouges sur 47, puis 20 rouges sur 65 à la
+  revue ; 70 tests à la fin, `suites-n-entier.test.ts`) : `cli/core/integer-ranks.ts` (premier
+  rang, `rankSetting`, `solveOnRanks`), `sequence-variations.ts`, `redefinition-note.ts` (sortie
+  de `defineTypedFunction`), `recurrence-exact.ts` (écriture scientifique, borne de 20 000
+  chiffres). Un seul code pour le registre (`solve.command.ts`, `variations.command.ts`) et
+  l'Atelier (`sequenceCommand`, `calcul.ts`). La conclusion de `.variations` et la raison de
+  « aucun rang » vont dans `note` ; la réponse est la différence, ou les rangs.
+- **`code-reviewer` Opus** (215 lignes sondées, 202 comparées à `main`) : 30 suites en
+  `.variations` sans conclusion fausse, mantisses de V160 vérifiées contre BigInt, 55 lignes
+  « inchangées » identiques. Corrigés d'après elle : valeur de session dans la formule
+  (`a := 2`, `u(n) = a n` : refus et réponse sur ℝ au registre) ; suite constante (`S = ℝ` au
+  registre) ; premier rang ≠ 0 écrit (`2 ≤ n ≤ 10`) et dit en note ; l'Atelier ne retombe plus
+  sur ℝ quand les rangs ne répondent pas (`n^2 > 1000000` → `S = ∅` avant, refus maintenant, des
+  deux côtés) ; palier au sommet ; `10^(-n)` ; refus de `u(15)` vite (borne du test portée de 300 ms à 3 s le 2026-12-01 : 871 ms mesurés dans la suite complète, machine chargée).
+- **À l'écran** (Chrome, lien du tailnet, Atelier) : `.variations w` de `n^2-5n`, `.résoudre
+w(n) < 0` → `1 ≤ n ≤ 4`, `t(12)` → `≈ 1,04438888141315 × 10^1233`, `t(500)` → « trop grand
+  pour être calculé », `w(n) = 0` → note « w est remplacée (elle valait n^2-5n). ». Deux défauts
+  vus là et corrigés : note en charabia (`{5-3sqrt(5)}/2` → `(5-3√5)/2`, `valueInWords`), palier
+  dit deux fois. Vu aussi : la carte « à partir du rang » n'était pas lue → elle compte
+  maintenant (`startsAt`).
+- **Écarts avec le texte validé, dits à David** : seuil de 20 000 chiffres ; « u(k) ne se
+  calcule pas : un des termes jusqu'à lui n'est pas un nombre réel. » ; une division par zéro
+  dans une récurrence dit « trop grand pour être calculé » (le flottant ne distingue pas) ; pas
+  de limite dite pour `(-1)^n`, `sin(n)`, `n·0,9^n` ; puissance `a^(cn+k)` mise en facteur.
+- **Laissés** : `sqrt(n)`, `ln(n)`, `3^n/n` refusées par `.variations` (V-E1) ; `1/(n-250)`
+  refusée ; `n^2 > 1000000` refusée (le moteur ne la résout pas sur ℝ) ; V162 : l'Atelier
+  refuse maintenant comme le registre, la réponse juste manque toujours ; Atelier : premier
+  terme en fraction (`u(0) = 3/2`) refusé, règle S1, donc u₀ reste 0 (pas un bug, le registre
+  l'accepte).
+- **Réponses de David (2026-12-01, recos demandées puis « je valide »)** : (a) suite avec un
+  trou (`1/(n-3)`) : état actuel gardé, étudiée après le trou, avec la note ; (b) second chemin
+  de `.variations` par la fonction : oui, dans une petite PR à part après celle-ci, limité au
+  cas où le signe de la différence n'est pas trouvé et où la fonction est monotone sur tout
+  l'intervalle à partir du premier rang.
+
+## PR « .variations par la fonction » (2026-12-01)
+
+Second chemin validé par David le 2026-12-01 (point (b) ci-dessus), `functionConclusion` dans
+`cli/core/sequence-variations.ts`, un seul code pour le registre et l'Atelier.
+
+- **Ordre** : signe de u(n+1) − u(n) ; sinon deux écarts contraires (« ni croissante ni
+  décroissante ») ; sinon la fonction x ↦ u(x) ; sinon le refus, inchangé.
+- **Quand la fonction conclut** : définie sur tout [premier rang ; +∞[ (ni trou ni point
+  exclu), zéros de la dérivée trouvés, même sens sur tout l'intervalle. Une dérivée nulle au
+  premier rang seulement est admise (`ln(n) - n` sur [1 ; +∞[). Garde-fou : 50 termes qui ne
+  contredisent pas le sens. Le rang de départ de la carte compte (`ln(n)/n` à partir du rang 3 :
+  décroissante).
+- **Réponse** : la fonction (`x ↦ √x`), plus la différence qui ne conclut pas ; note « x ↦ √x
+  est croissante sur [0 ; +∞[, donc u est croissante. Limite en +∞ : +∞. ».
+- **Sonde** (vitest jetable, 48 formules, chaque conclusion par la fonction comparée à 300
+  termes) : aucune conclusion fausse. Concluent : `sqrt(n)`, `ln(n)`, `3^n/n`, `ln(n) - n`,
+  `n - ln(n)`, `n ln(n)`, `sqrt(n^2+1)`, `sqrt(n+1) - sqrt(n)`, `1/ln(n)`, `exp(n)/n`,
+  `arctan(n)`, `exp(sqrt(n))`. Restent refusées : `sqrt(n) - n` et `n - sqrt(n)` (dérivée nulle
+  en 1/4), `n + sin(n)`, `1/(n-250)`, `ln(n-2,5)`, `(1+1/n)^n`, `n sin(1/n)`.
+- **Écarts avec le texte validé, à dire à David** : le signe de la dérivée est celui de l'étude
+  de fonction de `.variations`, lu sur des valeurs entre deux zéros trouvés (comme pour une
+  fonction) ; pas de limite dite pour `3^n/n` et `arctan(n)` (le moteur ne la trouve pas) ; un
+  produit s'écrit `x*ln(x)` dans la note.
+- **À l'écran** : `e2e/verifs/atelier-suites-ecriture.spec.ts` (réponse, note, refus de
+  `sqrt(n) - n`) ; capture lue pour `ln(n) - n`.
+- **`code-reviewer` Opus** (~190 formules sondées, 22 conclusions par la fonction, toutes
+  justes ; domaines troués, valeurs absolues, parties entières, sinus : refusés). Corrigés
+  d'après elle : phrase fausse « u(2) n'existe pas » quand le rang de départ de la carte dépasse
+  le premier terme (défaut déjà sur `main`, pour toute `.variations` de suite) → « u est étudiée
+  à partir du rang 3. » ; les morceaux doivent aller du premier rang à +∞.
+- **Vu, non touché, à dire à David** : `.variations` de `2^n/n^100` ne rend pas la main (plus
+  de 2 min). L'étude de fonction y prend 35 ms : le blocage est avant le second chemin, dans la
+  différence ou son signe, donc déjà sur `main` depuis #3540. À inscrire aux écarts.
+- **Suite serveur complète** : 75 216 verts, 2 tests chronométrés tombés sous charge, verts
+  rejoués seuls ; `types:cliquet` tenu.

@@ -5256,6 +5256,7 @@ export type Database = {
 					kind: string;
 					label: string | null;
 					question_template_id: string | null;
+					series_id: string | null;
 					textbook_ref: Json | null;
 				};
 				ComputedFields: never;
@@ -5270,6 +5271,7 @@ export type Database = {
 					kind: string;
 					label?: string | null;
 					question_template_id?: string | null;
+					series_id?: string | null;
 					textbook_ref?: Json | null;
 				};
 				Update: {
@@ -5283,6 +5285,7 @@ export type Database = {
 					kind?: string;
 					label?: string | null;
 					question_template_id?: string | null;
+					series_id?: string | null;
 					textbook_ref?: Json | null;
 				};
 				Relationships: [
@@ -5319,6 +5322,13 @@ export type Database = {
 						columns: ['question_template_id'];
 						isOneToOne: false;
 						referencedRelation: 'question_templates';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'journal_entry_activities_series_id_fkey';
+						columns: ['series_id'];
+						isOneToOne: false;
+						referencedRelation: 'series';
 						referencedColumns: ['id'];
 					}
 				];
@@ -10453,6 +10463,8 @@ export type Database = {
 					grade: string;
 					id: string;
 					items: NonNullable<Json>;
+					notion_node_id: string | null;
+					series_type: string | null;
 					title: string;
 					updated_at: string;
 				};
@@ -10464,6 +10476,8 @@ export type Database = {
 					grade: string;
 					id?: string;
 					items: NonNullable<Json>;
+					notion_node_id?: string | null;
+					series_type?: string | null;
 					title: string;
 					updated_at?: string;
 				};
@@ -10474,6 +10488,8 @@ export type Database = {
 					grade?: string;
 					id?: string;
 					items?: NonNullable<Json>;
+					notion_node_id?: string | null;
+					series_type?: string | null;
 					title?: string;
 					updated_at?: string;
 				};
@@ -10498,6 +10514,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_notion_node_id_fkey';
+						columns: ['notion_node_id'];
+						isOneToOne: false;
+						referencedRelation: 'classification_nodes';
+						referencedColumns: ['id'];
 					}
 				];
 			};

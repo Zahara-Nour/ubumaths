@@ -65,7 +65,7 @@ import { generateStatChartTypst } from './stat-chart-typst';
 import type { RangerNode } from '../types/ranger';
 import { displayedLabels } from '../utils/ranger';
 import type { AssocierNode } from '../types/associer';
-import { displayedAssocierLabels } from '../utils/associer';
+import { associerItemIsWide, displayedAssocierLabels } from '../utils/associer';
 import { associerItemHasBlock } from '../parser/associer-parser';
 import type { TrousNode } from '../types/trous';
 import { displayedTrousLabels, TROUS_RESERVE_COLUMNS } from '../utils/trous';
@@ -77,6 +77,8 @@ import { generateTortueTypst } from './tortue-typst';
 import { generateRobotTypst } from './robot-typst';
 import { generateLabyrintheTypst } from './labyrinthe-typst';
 import { generateYohakuTypst } from './yohaku-typst';
+import { generateTableurTypst } from './tableur-typst';
+import { generateEchiquierTypst } from './echiquier-typst';
 import { generateMotifTypst } from './motif-typst';
 import { generateCalculTypst } from './calcul-typst';
 import { generatePythonAEcrireTypst } from './python-a-ecrire-typst';
@@ -592,9 +594,15 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'labyrinthe':
 			// Labyrinthe : la grille, l'entrée et les sorties ; en solution, le bon chemin teinté
 			return generateLabyrintheTypst(node);
+		case 'tableur':
+			// Feuille de tableur : cellules ? vides encadrées ; en solution, la formule de l'auteur
+			return generateTableurTypst(node);
 		case 'yohaku':
 			// Grille yohaku : cases à remplir vides, totaux au bord ; en solution, la solution écrite
 			return generateYohakuTypst(node);
+		case 'echiquier':
+			// Échiquier : le tableau de l'auteur ; à construire, un tableau vide et les listes
+			return generateEchiquierTypst(node);
 		case 'motif':
 			// Motif : les étapes données, la grille vide ; en solution, l'étape attendue dessinée
 			return generateMotifTypst(node);
@@ -2527,6 +2535,11 @@ function addImplicitMultiplicationSpaces(str: string): string {
 	// `Delta` (majuscule puis minuscules) n'est pas touché ; `sinA` devient `sin A`.
 	protected_ = protected_.replace(/([a-z])(?=[A-Z])/g, '$1 ');
 
+	// Majuscule devant une majuscule suivie d'une minuscule : deux facteurs (`AOy`, angle de
+	// sommet O = `A Oy`, puis `A O y` ci-dessous ; `ADelta` = `A Delta`). Sans cette coupure,
+	// `[A-Z]{2,}` prenait `AO` et laissait `Oy`, variable inconnue → PDF en échec.
+	protected_ = protected_.replace(/([A-Z])(?=[A-Z][a-z])/g, '$1 ');
+
 	// Apply implicit multiplication to remaining content
 	// Match 2+ lowercase letters, uppercase+lowercase (e.g., Delta, Gamma),
 	// or 2+ uppercase letters (e.g., AB, MI - common in geometry)
@@ -4012,6 +4025,23 @@ function inlineUbumarkTypst(text: string, options: ResolvedTypstTranspilerOption
 	return `#"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 }
 
+/** Largeur au plus d'un bloc dans un élément d'associer (celle d'une courbe `petite`) */
+const ASSOCIER_BLOCK_WIDTH = '4.5cm';
+/** Bloc large (tableau de variation, droite graduée…) : lisible à cette largeur */
+const ASSOCIER_WIDE_BLOCK_WIDTH = '7cm';
+
+/**
+ * Ramène le contenu d'un élément d'associer à `width` au plus : mesuré à la
+ * compilation, réduit d'un même facteur en largeur et en hauteur (texte compris),
+ * jamais agrandi. `reflow` : la place prise est celle du bloc réduit. Un bloc qui
+ * prend la largeur qu'on lui donne (tableau de variation : `block(width: 100%)`) se
+ * mesure nul : il reçoit une boîte de `width`, sinon il élargirait la colonne et
+ * éloignerait son numéro.
+ */
+function fitAssocierBlockTypst(body: string, width: string): string {
+	return `#context { let body = [${body}]; let w = measure(body).width; if w > ${width} { let r = ${width} / w * 100%; scale(x: r, y: r, reflow: true, body) } else if w == 0pt { box(width: ${width}, body) } else { body } }`;
+}
+
 /**
  * Bloc ```associer : deux colonnes à relier au crayon. À gauche les éléments, un
  * point « • » au bout de chacun ; à droite les étiquettes, dans l'ordre où l'élève
@@ -4023,22 +4053,25 @@ function generateAssocierTypst(
 	options: ResolvedTypstTranspilerOptions
 ): string {
 	if (node.errors.length > 0) return '';
-	// Un élément contient un bloc (```courbe, lot 2) : éléments numérotés (le corrigé
-	// d'une série dit « 1 → étiquette »), courbe en petit
+	// Un élément contient un bloc d'affichage (courbe, figure, tableau… : outil 27) :
+	// éléments numérotés (le corrigé d'une série dit « 1 → étiquette »), bloc en petit
 	const numbered = node.items.some(associerItemHasBlock);
 	const items = node.items.map((item, k) => {
 		if (!numbered) return inlineUbumarkTypst(item, options);
 		const body = associerItemHasBlock(item)
-			? parseMarkdown(item)
-					.children.map((block) =>
-						generateBlock(
-							block.type === 'courbe' && block.spec
-								? { ...block, spec: { ...block.spec, size: 'petite' } }
-								: block,
-							options
+			? fitAssocierBlockTypst(
+					parseMarkdown(item)
+						.children.map((block) =>
+							generateBlock(
+								block.type === 'courbe' && block.spec
+									? { ...block, spec: { ...block.spec, size: 'petite' } }
+									: block,
+								options
+							)
 						)
-					)
-					.join('\n\n')
+						.join('\n\n'),
+					associerItemIsWide(item) ? ASSOCIER_WIDE_BLOCK_WIDTH : ASSOCIER_BLOCK_WIDTH
+				)
 			: inlineUbumarkTypst(item, options);
 		return `#grid(columns: 2, column-gutter: 0.4em, align: horizon, [*${k + 1}.*], [${body}])`;
 	});

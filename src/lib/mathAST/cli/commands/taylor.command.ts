@@ -24,6 +24,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toCustom } from '../../custom-generator';
 import { toLatex } from '../../latex-generator';
@@ -118,7 +119,9 @@ export class TaylorCommand extends BaseCommand {
 			};
 		}
 
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const chosen = chosenVariable(explicitVariable, parserOptions);
 		if (!chosen.ok) {
 			return {
@@ -215,7 +218,8 @@ export class TaylorCommand extends BaseCommand {
 			// Un angle en degrés, en nombre de radians : `cos(60°)` → ½, `cos(20°)` →
 			// cos(π/9), `sin(x°)` → sin(πx/180) — le développement calculait
 			// `cos(20)`, en radians (registre-reference, PR `.intégrer`)
-			const expanded = radiansInTrigonometry(parseResult.ast);
+			const given = withSessionValues(parseResult.ast, ctx.evalState, { variable: varName });
+			const expanded = radiansInTrigonometry(given);
 			const taylor = getVariables(expanded).has(varName)
 				? taylorExpand(
 						expanded,
@@ -226,7 +230,7 @@ export class TaylorCommand extends BaseCommand {
 						},
 						functions
 					)
-				: parseResult.ast;
+				: given;
 
 			// Format output
 			const exprCustom = toCustom(parseResult.ast);

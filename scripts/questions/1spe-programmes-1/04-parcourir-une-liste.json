@@ -1,0 +1,47 @@
+{
+	"id": "663021b5-0e52-46ab-a94f-cac1a2ec5b01",
+	"rangement": {
+		"noeud": "Algorithmique > Listes > parcourir une liste",
+		"point": "1SPE-209"
+	},
+	"title": "Parcourir une liste par ses indices en Python",
+	"description": "Écrire en Python une fonction qui parcourt une liste par ses indices : plus grand élément, position d'une valeur, écarts entre éléments consécutifs",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris la fonction `maximum(L)` qui renvoie le plus grand élément d'une liste `L` non vide, sans utiliser `max`. Parcours la liste par ses indices avec une boucle `for`.\n\n```python-a-ecrire\nfonction: maximum\ndepart: |\n  def maximum(L):\n      m = L[0]\n      for i in range(...):\n          ...\n      return m\nsolution: |\n  def maximum(L):\n      m = L[0]\n      for i in range(len(L)):\n          if L[i] > m:\n              m = L[i]\n      return m\nessais: maximum([3, 8, 1]) ; maximum([-5, -2, -9]) ; maximum([4, 1, 7, 10]) ; maximum([6])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`m` garde le plus grand élément vu jusque-là ; on part de `L[0]`. `range(len(L))` parcourt tous les indices, de $0$ à `len(L) - 1` : si `L[i] > m`, on remplace `m` par `L[i]`.",
+					"Partir de `m = 0` serait faux pour une liste de nombres tous négatifs."
+				]
+			},
+			"hint": "Les indices d'une liste vont de $0$ à `len(L) - 1` : c'est exactement `range(len(L))`."
+		},
+		{
+			"statement": "Écris la fonction `position(L, x)` qui renvoie l'indice de la première apparition de `x` dans la liste `L`, et $-1$ si `x` n'y est pas. N'utilise pas `index` : parcours la liste par ses indices avec une boucle `for`.\n\n```python-a-ecrire\nfonction: position\ndepart: |\n  def position(L, x):\n      for i in range(...):\n          ...\n      return ...\nsolution: |\n  def position(L, x):\n      for i in range(len(L)):\n          if L[i] == x:\n              return i\n      return -1\nessais: position([4, 7, 2, 7], 7) ; position([5, 3], 8) ; position([1, 2, 3], 1) ; position([6, 0, 9], 9)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On parcourt les indices `i` de $0$ à `len(L) - 1`. Dès que `L[i] == x`, `return i` arrête la fonction : c'est la première apparition. Si la boucle se termine sans trouver `x`, on renvoie `-1` après la boucle."
+				]
+			},
+			"hint": "Un `return` dans la boucle arrête la fonction dès la première apparition ; le `return -1` va après la boucle."
+		},
+		{
+			"statement": "Écris la fonction `ecarts(L)` qui renvoie la liste des différences entre deux éléments consécutifs de `L` : `[L[1] - L[0], L[2] - L[1], …]`. Parcours la liste par ses indices avec une boucle `for`.\n\nPar exemple, `ecarts([2, 5, 11])` renvoie `[3, 6]`.\n\n```python-a-ecrire\nfonction: ecarts\ndepart: |\n  def ecarts(L):\n      E = []\n      for i in range(...):\n          ...\n      return E\nsolution: |\n  def ecarts(L):\n      E = []\n      for i in range(len(L) - 1):\n          E.append(L[i + 1] - L[i])\n      return E\nessais: ecarts([2, 5, 11]) ; ecarts([10, 7, 7, 1]) ; ecarts([4])\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une liste de `len(L)` éléments a `len(L) - 1` écarts. Pour `i` de $0$ à `len(L) - 2`, c'est-à-dire `range(len(L) - 1)`, on ajoute `L[i + 1] - L[i]`.",
+					"Avec `range(len(L))`, le dernier `i` donnerait `L[len(L)]`, qui n'existe pas."
+				]
+			},
+			"hint": "Combien y a-t-il d'écarts dans une liste de `len(L)` éléments ? Le dernier indice `i` doit laisser `L[i + 1]` dans la liste."
+		}
+	]
+}

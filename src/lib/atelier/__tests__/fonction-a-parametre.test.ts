@@ -62,14 +62,14 @@ const DEPENDS_ON = (letters: string, pronoun = 'lui') =>
 
 describe('f(x) = a x : les commandes qui concluent', () => {
 	it('.dériver f → a (et non 0)', () => {
-		expect(latex('.dériver f', F)).toBe('a');
+		expect(latex('.dériver f', F)).toBe("f'\\left(x\\right)=a");
 	});
 
 	it('.dériver f : même forme que sans paramètre', () => {
 		const withParameter = run('.dériver f', F);
 		const without = run('.dériver f', ['f(x) = 2 x']);
 		expect(withParameter.kind).toBe(without.kind);
-		expect(withParameter.kind === 'commande' && withParameter.output).toBe('d/dx((ax)) = a');
+		expect(withParameter.kind === 'commande' && withParameter.output).toBe("f'(x) = a");
 	});
 
 	it('.intégrer f → ½ a x² + C', () => {
@@ -127,7 +127,7 @@ describe('f(x) = a x : dans un calcul', () => {
 
 describe('g(x) = x^2 + k', () => {
 	it('.dériver g → 2x (et non 0)', () => {
-		expect(latex('.dériver g', G)).toBe('2x');
+		expect(latex('.dériver g', G)).toBe("g'\\left(x\\right)=2x");
 	});
 
 	it('.intégrer g → ⅓x³ + kx + C', () => {
@@ -145,7 +145,7 @@ describe('g(x) = x^2 + k', () => {
 
 describe('h(x) = e^{a x}', () => {
 	it('.dériver h → a e^{ax} (et non 0)', () => {
-		expect(latex('.dériver h', H)).toBe('a\\exponentialE^{ax}');
+		expect(latex('.dériver h', H)).toBe("h'\\left(x\\right)=a\\exponentialE^{ax}");
 	});
 
 	// Q3 (David, 2026-10-14) : la primitive DIVISE par a → condition affichée
@@ -166,7 +166,7 @@ describe('une fonction qui cite une fonction à paramètre', () => {
 	const chain = ['f(x) = a x', 'g(x) = f(x)+1'];
 
 	it(".dériver g → a (et non f'(x))", () => {
-		expect(latex('.dériver g', chain)).toBe('a');
+		expect(latex('.dériver g', chain)).toBe("g'\\left(x\\right)=a");
 	});
 
 	it('g(2) → 2a + 1', () => {
@@ -286,7 +286,7 @@ describe('le résultat dépend du paramètre : refus qui le nomme', () => {
 
 describe('sans paramètre : inchangé', () => {
 	it.each([
-		['.dériver f', ['f(x) = 2 x'], '2'],
+		['.dériver f', ['f(x) = 2 x'], "f'\\left(x\\right)=2"],
 		['.intégrer f', ['f(x) = 2 x'], 'x^2+C'],
 		['.résoudre f(x)=0', ['f(x) = 2 x'], 'S=\\left\\{0\\right\\}'],
 		['f(2)', ['f(x) = 2 x'], '4'],
@@ -296,7 +296,7 @@ describe('sans paramètre : inchangé', () => {
 	});
 
 	it('le paramètre posé : f(x) = a x, a = 2 → .dériver f = 2', () => {
-		expect(latex('.dériver f', ['f(x) = a x', 'a = 2'])).toBe('2');
+		expect(latex('.dériver f', ['f(x) = a x', 'a = 2'])).toBe("f'\\left(x\\right)=2");
 	});
 
 	it('le paramètre posé : .résoudre f(x)=0 répond', () => {

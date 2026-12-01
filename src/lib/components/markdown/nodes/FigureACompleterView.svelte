@@ -55,6 +55,7 @@
 <script lang="ts">
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
 	import type { FigureScene } from '#lib/ubumark/utils/figure-scene.ts';
+	import { isTriangularPaper, latticeNeighbor } from '#lib/ubumark/utils/figure-lattice.ts';
 	import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
 	// Inscrit aussi le calcul des positions du juge (effet de bord voulu, cf. positions.ts)
 	import {
@@ -69,7 +70,6 @@
 		isDiagonalRectangleCheck,
 		triangleMeasuresOf,
 		triangleTools,
-		type ConstructionCheck,
 		type ConstructionTool
 	} from '#lib/ubumark/types/construction.ts';
 	import {
@@ -105,13 +105,15 @@
 		type DrawnRegle
 	} from '#lib/questions/construction/answer.ts';
 	import type { Position } from '#lib/questions/construction/judge.ts';
+	import type { PointSolution } from '#lib/questions/construction/point.ts';
 	import {
-		constructionExpected,
-		constructionPositions
-	} from '#lib/questions/construction/positions.ts';
-	import type { ExpectedPoints, PointSolution } from '#lib/questions/construction/point.ts';
-	import { compositeSteps, type CompositeStep } from '#lib/questions/construction/composite.ts';
-	import type { FigureShapes } from '#lib/questions/construction/symmetry.ts';
+		compositeCorrectionOf,
+		correctionPaveLabels,
+		correctionPoints,
+		correctionSteps,
+		type CorrectionFigure,
+		type CorrectionStep
+	} from '#lib/questions/construction/correction-steps.ts';
 	import {
 		SNAP_RADIUS_PX,
 		addTap,
@@ -139,7 +141,6 @@
 		solutionCircles,
 		solutionCodages,
 		solutionLines,
-		solutionPoints,
 		solutionAngle,
 		solutionBissectrices,
 		solutionRulers,
@@ -204,6 +205,8 @@
 	} | null>(null);
 	/** Outil choisi dans la palette, lié au bloc comme `pending` */
 	let chosen = $state.raw<{ node: FigureNode; tool: ConstructionTool } | null>(null);
+	/** Outil n° 102 : le segment en tirets (arête cachée), lié au bloc comme `chosen` */
+	let dashedChoice = $state.raw<{ node: FigureNode; dashed: boolean } | null>(null);
 	/** « Touche d'abord une droite. » (équerre), lié au bloc */
 	let hint = $state.raw<{ node: FigureNode; text: string } | null>(null);
 
@@ -289,6 +292,9 @@
 	let checks = $derived(node.construction?.checks ?? []);
 	/** Question d'arcs (outil n° 84) : le Compas trace des arcs */
 	let arcCheck = $derived(checks.some((c) => c.kind === 'arc'));
+	/** Pavé en perspective (outil n° 102) : le segment se trace en trait plein ou en tirets */
+	let paveCheck = $derived(checks.some((c) => c.kind === 'pave'));
+	let dashedStroke = $derived(paveCheck && dashedChoice?.node === node && dashedChoice.dashed);
 	let tools = $derived<ConstructionTool[]>(node.construction?.tools ?? ['droite']);
 	/** Palette au compas sans segment : le cercle de rayon donné en cm (PR 3) */
 	/**
@@ -372,6 +378,7 @@
 				// Figure composée (outil n° 45) : une étape peut tracer le long de la règle
 				return tools.includes('rapporteur') ||
 					checks.some(isDiagonalRectangleCheck) ||
+					checks.some((c) => c.kind === 'losange') ||
 					isCompositeFigure(checks)
 					? 'Règle posée : touche Compas pour l’ouvrir sur la règle, ou Segment pour tracer le long de la règle. Pour la reposer, touche où mettre le 0.'
 					: 'Règle posée : touche Compas pour l’ouvrir sur la règle. Pour la reposer, touche où mettre le 0.';
@@ -399,89 +406,55 @@
 	let workDone = $derived(node.construction?.work === true && answer !== undefined && !interactive);
 	/** Droite à construire (lot 3) : sur quadrillage, tous ses outils vont aux nœuds */
 	let lineCheck = $derived(checks.some((c) => c.kind === 'droite'));
+	/** Outil n° 1 : la droite et le cercle images d'un symétrique se tracent aux nœuds */
+	let symmetryImage = $derived(
+		(tool === 'droite' || tool === 'compas') && checks.some((c) => c.kind === 'symetrique')
+	);
 	/** Quadrillage + segment ou point (ou droite à construire) : touchers sur les nœuds (sinon aimantation sur les points) */
 	let grid = $derived(
-		tool === 'segment' || tool === 'point' || tool === 'demidroite' || lineCheck || arcCheck
+		tool === 'segment' ||
+			tool === 'point' ||
+			tool === 'demidroite' ||
+			lineCheck ||
+			arcCheck ||
+			symmetryImage
 			? node.header.grid
 			: // Outil n° 85 : figure composée sur quadrillage, la droite (AB) aussi aux nœuds
 				isCompositeFigure(checks)
 				? node.header.grid
 				: null
 	);
+	/** La figure telle que la lit la correction (`correction-steps.ts`, commune au PDF) */
+	let correctionFigure = $derived<CorrectionFigure | null>(
+		node.construction
+			? { source: node.source, construction: node.construction, grid: Boolean(node.header.grid) }
+			: null
+	);
 	/**
 	 * Figure composée (outil n° 45) : les étapes de la correction, chacune avec ses points
 	 * (ceux construits aux étapes d'avant, du côté où l'élève a tracé) ; null sinon
 	 */
-	let compositeCorrection = $derived.by((): CompositeStep[] | null => {
-		if (!corrected || !isCompositeFigure(checks)) return null;
-		try {
-			return compositeSteps(checks, node.source, tools, objects);
-		} catch (error) {
-			// Figure qui ne se construit pas (la garde de l'auteur l'aurait refusée) : la
-			// correction d'ensemble, et l'erreur dans la console (revue)
-			console.error('Figure composée : correction impossible', error);
-			return null;
-		}
-	});
-	/** Ce que dessine la correction : la figure entière, ou chaque étape d'une figure composée */
-	interface CorrectionStep {
-		checks: ConstructionCheck[];
-		points: ReadonlyMap<string, Position>;
-		shapes: FigureShapes;
-		expected: ExpectedPoints | undefined;
+	let compositeCorrection = $derived(
+		corrected && correctionFigure ? compositeCorrectionOf(correctionFigure, objects) : null
+	);
+	function stepsOf(scene: FigureScene, allPoints: ReadonlyMap<string, Position>): CorrectionStep[] {
+		return correctionFigure
+			? correctionSteps(
+					correctionFigure,
+					compositeCorrection,
+					allPoints,
+					figureShapes(scene, node.header)
+				)
+			: [];
 	}
-	function correctionSteps(
-		scene: FigureScene,
-		allPoints: ReadonlyMap<string, Position>
-	): CorrectionStep[] {
-		if (compositeCorrection) {
-			return compositeCorrection.map((step) => ({
-				checks: [step.check],
-				points: step.points,
-				shapes: step.shapes,
-				expected: step.expected
-			}));
-		}
-		return [
-			{
-				checks,
-				points: allPoints,
-				shapes: figureShapes(scene, node.header),
-				expected: expectedOf()
-			}
-		];
-	}
+	/** Outil n° 102 : les noms des sommets du fond (F, G, H), écrits à la correction */
+	let paveLabels = $derived(
+		corrected && correctionFigure ? correctionPaveLabels(correctionFigure) : []
+	);
 	/** Points à placer, montrés à la correction (calculés à part : jamais aimantés) */
-	let pointSolutions = $derived.by((): PointSolution[] => {
-		if (!corrected || !checks.some((c) => c.kind === 'point' || c.kind === 'point_sur')) return [];
-		if (compositeCorrection) {
-			return compositeCorrection.flatMap((step): PointSolution[] => {
-				const { check } = step;
-				if (check.kind === 'point') return solutionPoints([check], step.expected, step.points);
-				// Outil n° 85 : un nœud qui remplit la condition (`compositeSteps`)
-				const at = check.kind === 'point_sur' ? step.expected.positions.get(check.name) : undefined;
-				return at && check.kind === 'point_sur' ? [{ name: check.name, at }] : [];
-			});
-		}
-		try {
-			return solutionPoints(
-				checks,
-				constructionExpected(node.source),
-				constructionPositions(node.source)
-			);
-		} catch {
-			// Figure qui ne se construit pas : l'erreur est celle de la figure
-			return [];
-		}
-	});
-	/** Droites et points attendus (droite à construire, lot 3) ; rien si la figure ne se construit pas */
-	function expectedOf(): ExpectedPoints | undefined {
-		try {
-			return constructionExpected(node.source);
-		} catch {
-			return undefined;
-		}
-	}
+	let pointSolutions = $derived(
+		corrected && correctionFigure ? correctionPoints(correctionFigure, compositeCorrection) : []
+	);
 	/** Curseur clavier sur le quadrillage (nœud), affiché quand la zone a le focus */
 	let cursor = $state.raw<Position | null>(null);
 
@@ -577,7 +550,13 @@
 
 	function tapAt(position: Position) {
 		if (!drawable) return;
-		apply(addTap(drawing, position, tool, { protractorRadius, arcs: arcCheck }));
+		apply(
+			addTap(drawing, position, tool, {
+				protractorRadius,
+				arcs: arcCheck,
+				dashed: dashedStroke
+			})
+		);
 	}
 
 	/** ‹ › et flèches : décaler le repère du rapporteur */
@@ -790,6 +769,11 @@
 		return { d: arc.d, tick };
 	}
 
+	/** Outil n° 102 : trait plein ou tirets pour les prochains segments */
+	function selectStroke(dashed: boolean) {
+		dashedChoice = { node, dashed };
+	}
+
 	function selectTool(next: ConstructionTool) {
 		chosen = { node, tool: next };
 		apply(cancelPending(drawing));
@@ -916,7 +900,7 @@
 			const candidates = targets
 				? [...targets.points, ...targets.intersections]
 				: grid
-					? gridNodesNear(math, grid, radius, scene.viewport)
+					? gridNodesNear(math, grid, radius, scene.viewport, node.header.paper)
 					: [];
 			const end = snapArcEnd(drawing.arc, math, candidates, radius);
 			if (cursor) cursor = end;
@@ -940,7 +924,7 @@
 				else if (interactive) hint = { node, text: 'Touche d’abord une droite.' };
 				return;
 			}
-			const nearest = snapToGrid(math, grid, scene.viewport);
+			const nearest = snapToGrid(math, grid, scene.viewport, node.header.paper);
 			// Le curseur clavier (s'il est là) suit le dernier toucher
 			if (cursor) cursor = nearest;
 			tapAt(nearest);
@@ -1028,7 +1012,8 @@
 					y: (scene.viewport.yMin + scene.viewport.yMax) / 2
 				},
 				grid,
-				scene.viewport
+				scene.viewport,
+				node.header.paper
 			);
 		if (event.key === 'Enter' || event.key === ' ') {
 			event.preventDefault();
@@ -1039,9 +1024,9 @@
 		const move = ARROWS[event.key];
 		if (!move) return;
 		event.preventDefault();
-		const next = { x: at.x + move[0] * grid.x, y: at.y + move[1] * grid.y };
-		const { xMin, xMax, yMin, yMax } = scene.viewport;
-		cursor = next.x >= xMin && next.x <= xMax && next.y >= yMin && next.y <= yMax ? next : at;
+		// Outil 111 : sur papier triangulaire, haut / bas = la rangée voisine
+		const next = latticeNeighbor(at, move, grid, node.header.paper, scene.viewport);
+		cursor = next;
 		// Outil n° 84 : la mine du compas suit le curseur clavier
 		if (drawing.arc) apply(trackArc(drawing, cursor));
 	}
@@ -1053,7 +1038,12 @@
 			return;
 		}
 		const { xMin, xMax, yMin, yMax } = scene.viewport;
-		cursor = snapToGrid({ x: (xMin + xMax) / 2, y: (yMin + yMax) / 2 }, grid, scene.viewport);
+		cursor = snapToGrid(
+			{ x: (xMin + xMax) / 2, y: (yMin + yMax) / 2 },
+			grid,
+			scene.viewport,
+			node.header.paper
+		);
 	}
 
 	/** Annonce du lecteur d'écran : nœud du curseur (quadrillage), départ ou droite choisis */
@@ -1085,7 +1075,12 @@
 		const plural = count > 1 ? 's' : '';
 		const what =
 			tool === 'point' ? `point${plural} placé${plural}` : `trait${plural} tracé${plural}`;
-		return `Nœud ${cursor.x} ; ${cursor.y}${drawing.start ? ', départ choisi' : ''}, ${count} ${what}`;
+		// Outil 111 : sur papier triangulaire, la rangée (l'ordonnée n'est pas un nombre rond)
+		const where =
+			grid && isTriangularPaper(node.header.paper)
+				? `Point ${Math.round(cursor.x * 100) / 100}, rangée ${Math.round(cursor.y / (grid.x * (Math.sqrt(3) / 2)))}`
+				: `Nœud ${cursor.x} ; ${cursor.y}`;
+		return `${where}${drawing.start ? ', départ choisi' : ''}, ${count} ${what}`;
 	});
 
 	function handlePointKey(event: KeyboardEvent, position: Position, scene: FigureScene) {
@@ -1383,6 +1378,7 @@
 					class="droite-eleve"
 					class:droite-juste={answer?.isCorrect === true}
 					class:droite-travail={workDone}
+					class:trait-tirets={line.kind === 'segment' && line.dashed}
 					x1={s.x1}
 					y1={s.y1}
 					x2={s.x2}
@@ -1547,7 +1543,7 @@
 			{/if}
 		{/if}
 		<!-- Figure composée (outil n° 45) : la correction de chaque étape, avec ses points -->
-		{#each correctionSteps(scene, allPoints) as step, k (k)}
+		{#each stepsOf(scene, allPoints) as step, k (k)}
 			{#if corrected}
 				<!-- Segment de longueur donnée (ou cercle de rayon donné en cm) : la règle posée en A (ou en O) -->
 				{#each solutionRulers(step.checks, step.points, step.shapes, objects) as goodRuler, i (i)}
@@ -1573,6 +1569,8 @@
 									? 'bonne-demi-droite'
 									: 'bonne-droite'}
 							class="bonne-droite"
+							class:arete-vue={paveCheck && !(line.kind === 'segment' && line.dashed)}
+							class:arete-cachee={paveCheck && line.kind === 'segment' && line.dashed}
 							x1={s.x1}
 							y1={s.y1}
 							x2={s.x2}
@@ -1860,6 +1858,12 @@
 				{/if}
 			{/if}
 		{/each}
+		{#each paveLabels as label (label.name)}
+			{@const p = transformer.mathToSvg(label.at.x, label.at.y)}
+			<g data-testid="nom-sommet-pave" class="bon-point">
+				<text x={p.x + 7} y={p.y - 7}>{label.name.replaceAll("'", '’')}</text>
+			</g>
+		{/each}
 		{#each pointSolutions as solution (solution.name)}
 			{@const p = transformer.mathToSvg(solution.at.x, solution.at.y)}
 			{@const c = codage(solution, scene, width, height)}
@@ -1882,6 +1886,14 @@
 						<line class="bon-point-codage" {...t} />
 					{/each}
 				{/each}
+				<!-- Rotation sur papier uni (outil n° 71a) : l'arc de l'angle, codé de sa mesure -->
+				{#if solution.angle}
+					{@const a = angleArc(solution.angle, scene, width, height)}
+					<path data-testid="bon-point-angle" class="bon-point-codage" d={a.d} />
+					<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
+						>{a.text}</text
+					>
+				{/if}
 				{#if c}
 					<line class="bon-point-segment" {...c.segment} />
 					{#if c.corner}<path class="bon-point-codage" d={c.corner} />{/if}
@@ -2079,6 +2091,28 @@
 					</Button>
 				</div>
 			{/if}
+			{#if paveCheck}
+				<div class="palette" role="group" aria-label="Trait">
+					<Button
+						variant={dashedStroke ? 'outline' : 'default'}
+						size="sm"
+						aria-pressed={!dashedStroke}
+						data-testid="trait-plein"
+						onclick={() => selectStroke(false)}
+					>
+						Trait plein
+					</Button>
+					<Button
+						variant={dashedStroke ? 'default' : 'outline'}
+						size="sm"
+						aria-pressed={dashedStroke}
+						data-testid="trait-tirets"
+						onclick={() => selectStroke(true)}
+					>
+						Tirets
+					</Button>
+				</div>
+			{/if}
 			<Button variant="outline" size="sm" onclick={erase} disabled={!canErase(drawing)}>
 				Effacer
 			</Button>
@@ -2233,6 +2267,21 @@
 		pointer-events: none;
 	}
 
+	/* Outil n° 102 : un segment en tirets (arête cachée d'une perspective) */
+	.trait-tirets {
+		stroke-dasharray: 6 5;
+		stroke-linecap: butt;
+	}
+
+	/* … et la correction du pavé : les arêtes qui se voient en trait plein, les cachées en tirets */
+	.bonne-droite.arete-vue {
+		stroke-dasharray: none;
+	}
+
+	.bonne-droite.arete-cachee {
+		stroke-dasharray: 6 5;
+	}
+
 	.point-eleve line {
 		stroke: var(--color-primary);
 		stroke-width: 2.5;
@@ -2300,7 +2349,8 @@
 
 	.bon-point text {
 		fill: var(--color-success);
-		font-size: 15px;
+		/* `--figure-zoom` : posé par FigureBlockView, la figure réduite (outil n° 37) */
+		font-size: calc(15px * var(--figure-zoom, 1));
 		font-style: italic;
 	}
 

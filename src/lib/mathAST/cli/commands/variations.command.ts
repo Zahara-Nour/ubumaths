@@ -25,8 +25,11 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { parse } from '../core/pipeline';
+import { explicitSequenceBody } from '../core/session-sequences';
+import { sequenceNamed, sequenceVariations } from '../core/sequence-variations';
 import {
 	bareFunctionMessage,
 	bareFunctionName,
@@ -122,6 +125,31 @@ export class VariationsCommand extends BaseCommand {
 	readonly usage = 'variations <expression>[ ; <variable>]';
 	readonly requiresAst = false;
 
+	/** `.variations u` d'une suite explicite de la session, ou `null` pour toute autre ligne. */
+	private sequenceVariations(input: string, ctx: CommandContext): CommandResult | null {
+		const name = sequenceNamed(input);
+		const state = ctx.evalState;
+		if (name === null || state === undefined) return null;
+		// Les valeurs de la session remplacées : `a := 2`, `u(n) = a n`
+		const body = explicitSequenceBody(state, name);
+		if (body === null) return null;
+		const answer = sequenceVariations(name, body);
+		if (!answer.ok) {
+			return {
+				success: false,
+				output: '',
+				error: { code: 'VARIATIONS_UNSUPPORTED', message: answer.message }
+			};
+		}
+		return {
+			success: true,
+			output: answer.text,
+			latex: answer.latex,
+			answer: answer.latex,
+			...(answer.note !== undefined && { note: answer.note })
+		};
+	}
+
 	execute(ctx: CommandContext): CommandResult {
 		const input = ctx.input.trim();
 
@@ -135,6 +163,11 @@ export class VariationsCommand extends BaseCommand {
 				}
 			};
 		}
+
+		// Une suite explicite citée par son nom (`u`, `u(n)`, `u_n`) : u(n+1) − u(n)
+		// sur les rangs entiers, jamais l'étude sur ℝ (PR « n entier »)
+		const sequence = this.sequenceVariations(input, ctx);
+		if (sequence !== null) return sequence;
 
 		// `sin x` sans parenthèses : refusé, jamais lu s·i·n·x (décision de David)
 		const bare = bareFunctionName(input);
@@ -158,7 +191,9 @@ export class VariationsCommand extends BaseCommand {
 		const { expression, variable: explicitVariable, interval: within } = reading.args;
 
 		// Parse the expression with state-aware parser options
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const parseResult = parse(expression, parserOptions);
 
 		if (parseResult.errors.length > 0 || !parseResult.ast) {
@@ -200,18 +235,21 @@ export class VariationsCommand extends BaseCommand {
 
 		try {
 			// Compute variations
-			const result = computeVariations(parseResult.ast, {
-				variable,
-				verbosity: 'summarized',
-				includeBoundaryLimits: true,
-				...(studied !== null && { domain: studied.domain })
-			});
+			const result = computeVariations(
+				withSessionValues(parseResult.ast, ctx.evalState, { variable }),
+				{
+					variable,
+					verbosity: 'summarized',
+					includeBoundaryLimits: true,
+					...(studied !== null && { domain: studied.domain })
+				}
+			);
 
 			// Format output with colors
 			const lines: string[] = [];
 
 			// Expression header
-			lines.push(colors.bold('Expression :') + ' ' + colors.cyan(toCustom(result.expression)));
+			lines.push(colors.bold('Expression :') + ' ' + colors.cyan(toCustom(parseResult.ast)));
 			lines.push(
 				colors.bold('Dérivée :') +
 					` f'(${variable}) = ` +
