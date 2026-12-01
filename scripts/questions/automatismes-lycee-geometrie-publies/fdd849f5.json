@@ -421,7 +421,7 @@
 					"expression": "eval:100*(w)"
 				}
 			],
-			"conditions": ["L != w", "2*((L)+(w)) != (L)*(w)"],
+			"conditions": ["w < L", "2*((L)+(w)) != (L)*(w)"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:(L)*(w)}}",

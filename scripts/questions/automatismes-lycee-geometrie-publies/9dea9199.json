@@ -65,8 +65,12 @@
 			"statement": "Un **prisme droit** a pour base un pentagone d'aire ${{B}}~\\unit{cm^2}$. Sa hauteur est ${{h}}~\\unit{dm}$.\n\n```solide\nforme: prisme pentagone 3 6\n```\n\nQuel est son volume, en $\\unit{cm^3}$ ?\n\n$?~\\unit{cm^3}$",
 			"variables": [
 				{
+					"name": "m",
+					"expression": "10..30"
+				},
+				{
 					"name": "B",
-					"expression": "30..90"
+					"expression": "eval:3*m"
 				},
 				{
 					"name": "h",
@@ -77,7 +81,7 @@
 					"expression": "eval:10*h"
 				}
 			],
-			"conditions": ["(B*h) % 3 == 0"],
+			"conditions": [],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:B*H}}",
@@ -178,8 +182,9 @@
 			"description": "Base 30 cm², hauteur 2 dm : 600",
 			"variationIndex": 2,
 			"variables": {
-				"B": "30",
+				"m": "10",
 				"h": "2",
+				"B": "30",
 				"H": "20"
 			},
 			"expected": {
@@ -191,8 +196,9 @@
 			"description": "Base 30, hauteur 2 dm : 60 (dm non convertis)",
 			"variationIndex": 2,
 			"variables": {
-				"B": "30",
+				"m": "10",
 				"h": "2",
+				"B": "30",
 				"H": "20"
 			},
 			"expected": {
@@ -205,8 +211,9 @@
 			"description": "Base 30, hauteur 2 dm : 200 (divisé par 3)",
 			"variationIndex": 2,
 			"variables": {
-				"B": "30",
+				"m": "10",
 				"h": "2",
+				"B": "30",
 				"H": "20"
 			},
 			"expected": {
@@ -219,8 +226,9 @@
 			"description": "Base 30, hauteur 2 dm : 6000 (conversion par 100)",
 			"variationIndex": 2,
 			"variables": {
-				"B": "30",
+				"m": "10",
 				"h": "2",
+				"B": "30",
 				"H": "20"
 			},
 			"expected": {
@@ -233,8 +241,9 @@
 			"description": "Base 45 cm², hauteur 4 dm : 1800",
 			"variationIndex": 2,
 			"variables": {
-				"B": "45",
+				"m": "15",
 				"h": "4",
+				"B": "45",
 				"H": "40"
 			},
 			"expected": {
@@ -246,8 +255,9 @@
 			"description": "Base 45, hauteur 4 dm : 180 (dm non convertis)",
 			"variationIndex": 2,
 			"variables": {
-				"B": "45",
+				"m": "15",
 				"h": "4",
+				"B": "45",
 				"H": "40"
 			},
 			"expected": {
@@ -260,8 +270,9 @@
 			"description": "Base 45, hauteur 4 dm : 600 (divisé par 3)",
 			"variationIndex": 2,
 			"variables": {
-				"B": "45",
+				"m": "15",
 				"h": "4",
+				"B": "45",
 				"H": "40"
 			},
 			"expected": {
@@ -274,8 +285,9 @@
 			"description": "Base 45, hauteur 4 dm : 18000 (conversion par 100)",
 			"variationIndex": 2,
 			"variables": {
-				"B": "45",
+				"m": "15",
 				"h": "4",
+				"B": "45",
 				"H": "40"
 			},
 			"expected": {

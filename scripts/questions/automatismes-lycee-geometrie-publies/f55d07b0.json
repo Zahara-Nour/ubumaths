@@ -380,12 +380,12 @@
 					"expectedAnswer": "{{xa}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(mb)*(xa)/((xa)+(mb)))/100;d}}",
+							"answer": "{{eval:(mb)*(xa)/((xa)+(mb))}}",
 							"message": "Tu as pris la longueur entre les parallèles pour la longueur depuis le sommet : dans le rapport de Thalès, il faut la longueur depuis le sommet.",
 							"label": "MB pris pour la longueur depuis le sommet"
 						},
 						{
-							"answer": "{{eval:round(100*(mb)*((xa)+(mb))/(xa))/100;d}}",
+							"answer": "{{eval:(mb)*((xa)+(mb))/(xa)}}",
 							"message": "Tu as renversé le rapport : le petit triangle a des côtés plus courts que le grand, la longueur cherchée est la plus petite.",
 							"label": "Rapport renversé"
 						},
@@ -446,20 +446,21 @@
 			"conditions": ["am < ab"],
 			"blanks": [
 				{
-					"expectedAnswer": "{{mn;d}}",
+					"expectedAnswer": "{{eval:(am)*(n)/2}}",
+					"acceptDecimal": true,
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(bc)*(am)/(bm))/100;d}}",
+							"answer": "{{eval:(bc)*(am)/(bm)}}",
 							"message": "Tu as pris la diagonale entière pour la moitié : retire d'abord la partie connue pour trouver la demi-diagonale manquante.",
 							"label": "Diagonale entière prise pour la moitié"
 						},
 						{
-							"answer": "{{eval:round(100*(bc)*(ab)/(am))/100;d}}",
+							"answer": "{{eval:(bc)*(ab)/(am)}}",
 							"message": "Tu as renversé le rapport de Thalès : relis quelle longueur va avec quelle autre.",
 							"label": "Rapport renversé"
 						},
 						{
-							"answer": "{{eval:round(100*((bc)-(ab)+(am)))/100;d}}",
+							"answer": "{{eval:(bc)-(ab)+(am)}}",
 							"message": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence.",
 							"label": "Même différence ajoutée"
 						}
@@ -844,7 +845,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as pris la longueur entre les parallèles pour la longueur depuis le sommet : dans le rapport de Thalès, il faut la longueur depuis le sommet."
 			},
-			"answers": ["1{,}71"]
+			"answers": ["\\dfrac{12}{7}"]
 		},
 		{
 			"description": "Erreur : rapport renversé, 3,33",
@@ -860,7 +861,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as renversé le rapport : le petit triangle a des côtés plus courts que le grand, la longueur cherchée est la plus petite."
 			},
-			"answers": ["3{,}33"]
+			"answers": ["\\dfrac{10}{3}"]
 		},
 		{
 			"description": "Erreur : rapport renversé, 5,25",
@@ -956,6 +957,21 @@
 			"answers": ["5"]
 		},
 		{
+			"description": "Fraction juste : MN = 9/2",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "4",
+				"am": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{9}{2}"]
+		},
+		{
 			"description": "Erreur : diagonale entière prise pour la moitié, 2,57",
 			"variationIndex": 8,
 			"variables": {
@@ -969,7 +985,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as pris la diagonale entière pour la moitié : retire d'abord la partie connue pour trouver la demi-diagonale manquante."
 			},
-			"answers": ["2{,}57"]
+			"answers": ["\\dfrac{18}{7}"]
 		},
 		{
 			"description": "Erreur : diagonale entière prise pour la moitié, 4,44",
@@ -985,7 +1001,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as pris la diagonale entière pour la moitié : retire d'abord la partie connue pour trouver la demi-diagonale manquante."
 			},
-			"answers": ["4{,}44"]
+			"answers": ["\\dfrac{40}{9}"]
 		},
 		{
 			"description": "Erreur : rapport renversé, 8",

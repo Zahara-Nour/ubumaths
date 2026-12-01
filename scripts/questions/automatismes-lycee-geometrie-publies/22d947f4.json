@@ -528,7 +528,7 @@
 					"Le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ est rectangle en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$ : son hypoténuse est ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$. D'après le **théorème de Pythagore**, $${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 = {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}^2 + {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 \\quad\\text{donc}\\quad {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 = {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}^2$$",
 					"$${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 = {{hy}}^2 - {{cc}}^2 = {{eval:(hy)^2}} - {{eval:(cc)^2}} = {{dd}}$$",
 					"{{if:fa==1|${{dd}}$ est un carré parfait : ${{kk}}^2 = {{dd}}$.|}}{{if:fb==1|${{dd}}$ n'a aucun carré parfait comme facteur : on garde la racine carrée.|}}{{if:fc==1|${{dd}} = {{eval:(kk)^2}} \\times {{mm}}$ : on sort ${{kk}}$ de la racine.|}}",
-					"$${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = \\sqrt{ {{dd}} } = \\textcolor{{{color:primary.0}}}{{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}}~\\unit{cm}$$"
+					"$${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{if:fb==0|\\sqrt{ {{dd}} } = |}}\\textcolor{{{color:primary.0}}}{{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}}~\\unit{cm}$$"
 				]
 			},
 			"hint": "Repère l'hypoténuse : c'est le côté en face de l'angle droit. Le côté cherché n'est pas l'hypoténuse : écris le théorème de Pythagore, puis isole le carré du côté cherché."
@@ -606,7 +606,7 @@
 					"Le triangle $ABC$ est rectangle en $B$ : son hypoténuse est $[AC]$. D'après le **théorème de Pythagore**, $$AC^2 = AB^2 + BC^2 = {{ab}}^2 + {{bc}}^2 = {{eval:(ab)^2}} + {{eval:(bc)^2}} = {{ll}}$$",
 					"Le triangle $AFC$ est rectangle en $F$ : $[AC]$ est aussi son hypoténuse. D'après le **théorème de Pythagore**, $$AC^2 = AF^2 + FC^2 \\quad\\text{donc}\\quad FC^2 = AC^2 - AF^2 = {{ll}} - {{af}}^2 = {{ll}} - {{eval:(af)^2}} = {{dd}}$$",
 					"{{if:fa==1|${{dd}}$ est un carré parfait : ${{kk}}^2 = {{dd}}$.|}}{{if:fb==1|${{dd}}$ n'a aucun carré parfait comme facteur : on garde la racine carrée.|}}{{if:fc==1|${{dd}} = {{eval:(kk)^2}} \\times {{mm}}$ : on sort ${{kk}}$ de la racine.|}}",
-					"$$FC = \\sqrt{ {{dd}} } = \\textcolor{{{color:primary.0}}}{{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}}~\\unit{cm}$$"
+					"$$FC = {{if:fb==0|\\sqrt{ {{dd}} } = |}}\\textcolor{{{color:primary.0}}}{{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}}~\\unit{cm}$$"
 				]
 			},
 			"hint": "Les deux triangles ont la même hypoténuse $[AC]$ : calcule d'abord $AC^2$ dans le triangle où tu connais les deux côtés de l'angle droit."

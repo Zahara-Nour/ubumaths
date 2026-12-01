@@ -263,7 +263,7 @@
 			}
 		},
 		{
-			"statement": "Lis les coordonnées du point $A$. Donne chaque coordonnée sous la forme d'une fraction irréductible. Attention : sur les deux axes, l'unité n'est pas partagée en autant de parts.\n\n```figure\nfenetre: -3.6 ; 3.6 ; -3.6 ; 3.6\naxes: oui\ngrille: 1/{{dx}} ; 1/{{dy}}\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère de −3 à 3 sur chaque axe. L'unité est partagée en {{dx}} parts égales sur l'axe des abscisses et en {{dy}} parts égales sur l'axe des ordonnées. Le point A.\n---\nA = point({{xn}}/{{dx}}, {{yn}}/{{dy}}, etiquette=\"haut-droite\")\n```\n\n$A(?\\,;\\,?)$",
+			"statement": "Lis les coordonnées du point $A$. Donne chaque coordonnée sous la forme d'une fraction irréductible.\n\n```figure\nfenetre: -3.6 ; 3.6 ; -3.6 ; 3.6\naxes: oui\ngrille: 1/{{dx}} ; 1/{{dy}}\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère de −3 à 3 sur chaque axe. L'unité est partagée en {{dx}} parts égales sur l'axe des abscisses et en {{dy}} parts égales sur l'axe des ordonnées. Le point A.\n---\nA = point({{xn}}/{{dx}}, {{yn}}/{{dy}}, etiquette=\"haut-droite\")\n```\n\n$A(?\\,;\\,?)$",
 			"variables": [
 				{
 					"name": "dx",

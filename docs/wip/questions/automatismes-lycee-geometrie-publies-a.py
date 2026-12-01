@@ -24,7 +24,7 @@ Décisions et pièges du lot :
   \\frac{-7}{5}), qui accepte aussi un décimal de même valeur ; v9 motif sur la fraction réduite
   (positive : le décimal est refusé). Le modèle n'a pas l'option `reducedFractions`, qu'on ne change pas.
   Erreurs v8 : dénominateur compté en traits (6 au lieu de 5), signe perdu, trait de départ compté.
-  Erreurs v9 : dénominateur compté en traits (5 au lieu de 4), graduations comptées vers la gauche,
+  Erreurs v9 : dénominateur compté en traits (5 au lieu de 4), graduation lue 0,1 (« vers la gauche » donnait −k/4 pour a = 0),
   trait de départ compté. ÉCART À LA FICHE : « 2/4 non simplifié » n'est pas une erreur prévue
   (même valeur que la bonne réponse : le juge la reconnaît) ; elle est une spec `bad_form` de la
   forme exigée. « Signe oublié à gauche de 0 » de la fiche devient « signe perdu » (nombre opposé),
@@ -244,7 +244,8 @@ MSG_P1_TRAITS = ('On compte les parts entre deux nombres écrits, pas les traits
 MSG_P1_SIGNE = 'Revois le signe : le point est-il à gauche ou à droite de 0 ?'
 MSG_P1_DEPART = ('On compte les intervalles entre les traits, pas les traits : le trait de départ ne '
                  'compte pas.')
-MSG_P1_GAUCHE = 'Tu as compté vers la gauche : les nombres augmentent vers la droite.'
+MSG_P1_DIXIEME = ('Regarde combien de graduations il y a entre deux nombres écrits : une graduation '
+                  'ne vaut pas 0,1 ici.')
 
 # --- v8 : cinquièmes, point de -3 à 3 ---------------------------------------------------------------
 
@@ -302,7 +303,7 @@ P1_QUARTS = variation(
      var('pn', 'eval:(N)/(g)'), var('pd', 'eval:4/(g)')],
     [case('\\frac{ {{pn}} }{ {{pd}} }', [
         erreur('\\frac{ {{eval:5*(a)+(k)}} }{5}', MSG_P1_TRAITS, 'Dénominateur compté en traits'),
-        erreur('\\frac{ {{eval:4*(a)-(k)}} }{4}', MSG_P1_GAUCHE, 'Graduations comptées vers la gauche'),
+        erreur('{{eval:(10*(a)+(k))/10;d}}', MSG_P1_DIXIEME, 'Graduation lue 0,1'),
         erreur('\\frac{ {{eval:(N)+1}} }{4}', MSG_P1_DEPART, 'Trait de départ compté'),
     ], {'requiredForm': {'pattern': '{{pn}}/{{pd}}'}})],
     [
@@ -328,8 +329,8 @@ def specs_p1_quarts():
         out += [
             spec('Quarts : %s, erreur dénominateur compté en traits' % nom, 0, v, 'incorrect',
                  [frac(5 * a + k, 5)], MSG_P1_TRAITS),
-            spec('Quarts : %s, erreur graduations comptées vers la gauche' % nom, 0, v, 'incorrect',
-                 [frac(4 * a - k, 4)], MSG_P1_GAUCHE),
+            spec('Quarts : %s, erreur graduation lue 0,1' % nom, 0, v, 'incorrect',
+                 [fr(a + k / 10)], MSG_P1_DIXIEME),
             spec('Quarts : %s, erreur trait de départ compté' % nom, 0, v, 'incorrect',
                  [frac(N + 1, 4)], MSG_P1_DEPART),
         ]
@@ -361,7 +362,7 @@ MSG_P2_PAS_Y = ('Sur l\'axe des ordonnées, l\'unité n\'est pas partagée comme
 
 P2_FRACTIONS = variation(
     'Lis les coordonnées du point $A$. Donne chaque coordonnée sous la forme d\'une fraction '
-    'irréductible. Attention : sur les deux axes, l\'unité n\'est pas partagée en autant de parts.\n\n'
+    'irréductible.\n\n'
     '```figure\nfenetre: -3.6 ; 3.6 ; -3.6 ; 3.6\naxes: oui\ngrille: 1/{{dx}} ; 1/{{dy}}\n'
     'graduations: 1 ; 1\ntaille: moyenne\n'
     'description: Repère de −3 à 3 sur chaque axe. L\'unité est partagée en {{dx}} parts égales sur '
@@ -626,7 +627,7 @@ P4_TERRAIN = variation(
     ],
     'Les deux longueurs sont dans deux unités différentes : combien de centimètres y a-t-il dans un '
     'mètre ? Mets les deux longueurs dans la même unité avant de multiplier.',
-    ['L != w', '2*((L)+(w)) != (L)*(w)'],
+    ['w < L', '2*((L)+(w)) != (L)*(w)'],
 )
 
 

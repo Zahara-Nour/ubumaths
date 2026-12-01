@@ -10,8 +10,8 @@
 
 _Mis à jour le 2026-12-01, après #3565._
 
-- **État** : gros lot écrit, essai local fait, corrections de la revue Opus en cours chez les auteurs (§ 6)
-  · **Prochaine action** : rejouer, retirer les copies d'essai locales, PR des fichiers
+- **État** : gros lot fini, revu, rejoué (§ 6) ; PR des fichiers ouverte · **Prochaine action** : merge
+  de la PR, puis worktree `-rangement` et commande `create-questions` à David (chemin absolu)
   · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
   `feat/automatismes-lycee-geometrie-lot`.
@@ -92,4 +92,9 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   fraction à ½ point et erreur stockée arrondie ; P7 v3 réponses > 10 000π ; mineurs (P8 fraction non réduite,
   P5 « côté droit », P1 v9 erreur absurde pour a = 0, P10 v10 « √19 = √19 », P2 v6 phrase qui désamorce
   le piège, variété de P8 et P9).
-- Reste : rejeu après corrections ; copies d'essai à retirer de la base locale ; PR des fichiers.
+- Corrigé par les auteurs, rejoué par moi : 13 fichiers importables, 460 specs vertes, préfixes intacts.
+  Écarts gardés : P1 v8 et P2 v6 acceptent le décimal de même valeur (−2,4 pour −12/5) : un motif de forme
+  ne gère qu'un signe, et le signe est tiré (la v1 publiée n'impose aucune forme) ; P7 v3 diamètre de 2 à
+  4 dm (fiche : 2 à 6), pour rester sous 10 000π (11 tirages) ; P8 v7 couples d'unités non rééquilibrés ;
+  P8 erreur « unités non converties » écrite `n/1 π` quand elle est entière (valeur juste).
+- Copies d'essai retirées de la base locale (23 lignes, par id).

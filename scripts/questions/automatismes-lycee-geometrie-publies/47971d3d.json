@@ -89,7 +89,7 @@
 					"expression": "eval:5*d"
 				}
 			],
-			"conditions": [],
+			"conditions": ["d^2*k < 40"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:25*d^2*h}}\\pi",

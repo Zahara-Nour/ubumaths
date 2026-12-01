@@ -114,7 +114,7 @@ def _pool(expression):
 
 
 ENV = {'floor': math.floor, 'ceil': math.ceil, 'abs': abs, 'min': min, 'max': max,
-       'gcd': math.gcd, 'round': lambda x: math.floor(x + 0.5), 'pi': math.pi}
+       'gcd': lambda a, b: math.gcd(int(round(a)), int(round(b))), 'round': lambda x: math.floor(x + 0.5), 'pi': math.pi}
 
 
 def _evaluer(expression, valeurs):
@@ -349,7 +349,7 @@ MSG_P5_4 = ('Tu as donné seulement la longueur du demi-cercle : le contour du d
             'aussi le diamètre.')
 MSG_P5_5 = ('Tu as pris le périmètre du disque entier : le demi-disque n\'a que la moitié du cercle, '
             'plus son diamètre.')
-MSG_P5_6 = ('Le côté droit du demi-disque est son diamètre, pas son rayon : il mesure deux fois '
+MSG_P5_6 = ('Le bord rectiligne du demi-disque est son diamètre, pas son rayon : il mesure deux fois '
             'le rayon.')
 
 VALEURS_APPROCHEES = (
@@ -554,6 +554,7 @@ P7_DM = variation(
     ],
     'Le diamètre et la hauteur ne sont pas dans la même unité : commence par les écrire en '
     '$\\unit{cm}$, puis passe au rayon.',
+    ['d^2*k < 40'],
 )
 
 
@@ -601,7 +602,7 @@ P8_UNITES = variation(
      var('du', choisir('s', UNITE_DU)), var('hu', choisir('s', UNITE_HU)),
      var('Dv', choisir('du', ['20*R', '2*R', 'R/5'])), var('Hv', choisir('hu', ['10*H', 'H', 'H/10']))],
     [case('{{eval:R^2*H/3}}\\pi', [
-        erreur('\\dfrac{ {{eval:Dv^2*Hv}} }{12}\\pi', MSG_P8_1, 'Unités non converties'),
+        erreur('\\dfrac{ {{eval:Dv^2*Hv/gcd(Dv^2*Hv,12)}} }{ {{eval:12/gcd(Dv^2*Hv,12)}} }\\pi', MSG_P8_1, 'Unités non converties'),
         erreur('{{eval:4*R^2*H/3}}\\pi', MSG_P8_2, 'Diamètre pris pour le rayon'),
         erreur('{{eval:R^2*H}}\\pi', MSG_P8_3, '÷ 3 oublié'),
     ])],
@@ -671,7 +672,7 @@ P9_DM = variation(
     'Un **prisme droit** a pour base un pentagone d\'aire ${{B}}~\\unit{cm^2}$. Sa hauteur est '
     '${{h}}~\\unit{dm}$.\n\n```solide\nforme: prisme pentagone 3 6\n```\n\n'
     'Quel est son volume, en $\\unit{cm^3}$ ?\n\n$?~\\unit{cm^3}$',
-    [var('B', '30..90'), var('h', '2..6'), var('H', 'eval:10*h')],
+    [var('m', '10..30'), var('B', 'eval:3*m'), var('h', '2..6'), var('H', 'eval:10*h')],
     [case('{{eval:B*H}}', [
         erreur('{{eval:B*h}}', MSG_P9_1, 'dm non convertis'),
         erreur('{{eval:B*H/3}}', MSG_P9_2, 'Divisé par 3'),
@@ -686,14 +687,14 @@ P9_DM = variation(
     ],
     'L\'aire est en $\\unit{cm^2}$ et la hauteur en $\\unit{dm}$ : écris d\'abord la hauteur en '
     '$\\unit{cm}$.',
-    ['(B*h) % 3 == 0'],
+    [],
 )
 
 
 def specs_p9():
     out = []
     for B, h in ((30, 2), (45, 4)):
-        v = tirage(P9_DM, B=B, h=h)
+        v = tirage(P9_DM, m=B // 3, h=h)
         H = 10 * h
         out += [
             spec('Base %d cm², hauteur %d dm : %d' % (B, h, B * H), 0, v, 'correct', [str(B * H)]),

@@ -244,6 +244,8 @@ EXACT_FORME = {'requiredForm': 'exactReduced'}
 
 
 FIN_EXACTE = couleur(EXACTE)
+# « √dd = » n'est écrit que si la réduction change quelque chose (pas quand dd n'a aucun facteur carré)
+SUITE_RACINE = '{{if:fb==0|\\sqrt{ {{dd}} } = |}}'
 
 # =============================================================================================
 # 22d947f4 — 4-034, P10
@@ -295,7 +297,7 @@ P10_V1 = variation(
      '{{if:fa==1|${{dd}}$ est un carré parfait : ${{kk}}^2 = {{dd}}$.|}}'
      '{{if:fb==1|${{dd}}$ n\'a aucun carré parfait comme facteur : on garde la racine carrée.|}}'
      '{{if:fc==1|${{dd}} = {{eval:(kk)^2}} \\times {{mm}}$ : on sort ${{kk}}$ de la racine.|}}',
-     T('$$<A><C> = \\sqrt{ {{dd}} } = ') + FIN_EXACTE + '~\\unit{cm}$$'],
+     T('$$<A><C> = ') + SUITE_RACINE + FIN_EXACTE + '~\\unit{cm}$$'],
     T('Repère l\'hypoténuse : c\'est le côté en face de l\'angle droit. Le côté cherché n\'est pas '
       'l\'hypoténuse : écris le théorème de Pythagore, puis isole le carré du côté cherché.'),
     ['cc < hy'],
@@ -380,7 +382,7 @@ P10_V2 = variation(
      '{{if:fa==1|${{dd}}$ est un carré parfait : ${{kk}}^2 = {{dd}}$.|}}'
      '{{if:fb==1|${{dd}}$ n\'a aucun carré parfait comme facteur : on garde la racine carrée.|}}'
      '{{if:fc==1|${{dd}} = {{eval:(kk)^2}} \\times {{mm}}$ : on sort ${{kk}}$ de la racine.|}}',
-     '$$FC = \\sqrt{ {{dd}} } = ' + FIN_EXACTE + '~\\unit{cm}$$'],
+     '$$FC = ' + SUITE_RACINE + FIN_EXACTE + '~\\unit{cm}$$'],
     'Les deux triangles ont la même hypoténuse $[AC]$ : calcule d\'abord $AC^2$ dans le triangle où '
     'tu connais les deux côtés de l\'angle droit.',
     ['dd >= 2', 'af != ab', 'af != bc'],
@@ -448,9 +450,9 @@ P11_V1 = variation(
     [var('s', '0..2'), var('o', '0..1'), var('xa', '2..6'), var('mb', '1..6'), var('n', '3..6'),
      var('rn', 'eval:(xa)*(n)/2'), var('rb', 'eval:((xa)+(mb))*(n)/2')],
     [case('{{xa}}', [
-        erreur('{{eval:round(100*(mb)*(xa)/((xa)+(mb)))/100;d}}', MSG_P11_SOMMET,
+        erreur('{{eval:(mb)*(xa)/((xa)+(mb))}}', MSG_P11_SOMMET,
                'MB pris pour la longueur depuis le sommet'),
-        erreur('{{eval:round(100*(mb)*((xa)+(mb))/(xa))/100;d}}', MSG_P11_RENVERSE,
+        erreur('{{eval:(mb)*((xa)+(mb))/(xa)}}', MSG_P11_RENVERSE,
                'Rapport renversé'),
         erreur('{{eval:(xa)+(mb)}}', MSG_P11_ENTIERE, 'Longueur entière depuis le sommet'),
     ])],
@@ -481,9 +483,9 @@ SPECS_P11_V1 = [
     spec('Erreur : MB pris pour AB, 1,2', 0, {'s': 0, 'o': 0, 'xa': 3, 'mb': 2, 'n': 4},
          'incorrect', ['1{,}2'], MSG_P11_SOMMET),
     spec('Erreur : MB pris pour AB, 1,71', 0, {'s': 0, 'o': 0, 'xa': 4, 'mb': 3, 'n': 3},
-         'incorrect', ['1{,}71'], MSG_P11_SOMMET),
+         'incorrect', ['\\dfrac{12}{7}'], MSG_P11_SOMMET),
     spec('Erreur : rapport renversé, 3,33', 0, {'s': 0, 'o': 0, 'xa': 3, 'mb': 2, 'n': 4},
-         'incorrect', ['3{,}33'], MSG_P11_RENVERSE),
+         'incorrect', ['\\dfrac{10}{3}'], MSG_P11_RENVERSE),
     spec('Erreur : rapport renversé, 5,25', 0, {'s': 0, 'o': 0, 'xa': 4, 'mb': 3, 'n': 3},
          'incorrect', ['5{,}25'], MSG_P11_RENVERSE),
     spec('Erreur : longueur entière depuis le sommet, 5', 0, {'s': 0, 'o': 0, 'xa': 3, 'mb': 2, 'n': 4},
@@ -527,13 +529,13 @@ P11_V2 = variation(
     + _FIG_PAPILLON + T('\n\n$<M><N> = ?~\\unit{cm}$'),
     [var('s', '0..2'), var('o', '0..1'), var('ab', '2..8'), var('am', '2..8'), var('n', '3..6'),
      var('bm', 'eval:(ab)+(am)'), var('bc', 'eval:(ab)*(n)/2'), var('mn', 'eval:(am)*(n)/2')],
-    [case('{{mn;d}}', [
-        erreur('{{eval:round(100*(bc)*(am)/(bm))/100;d}}', MSG_P11_DIAGONALE,
+    [case('{{eval:(am)*(n)/2}}', [
+        erreur('{{eval:(bc)*(am)/(bm)}}', MSG_P11_DIAGONALE,
                'Diagonale entière prise pour la moitié'),
-        erreur('{{eval:round(100*(bc)*(ab)/(am))/100;d}}', MSG_P11_RENVERSE_2, 'Rapport renversé'),
-        erreur('{{eval:round(100*((bc)-(ab)+(am)))/100;d}}', MSG_P11_DIFFERENCE,
+        erreur('{{eval:(bc)*(ab)/(am)}}', MSG_P11_RENVERSE_2, 'Rapport renversé'),
+        erreur('{{eval:(bc)-(ab)+(am)}}', MSG_P11_DIFFERENCE,
                'Même différence ajoutée'),
-    ])],
+    ], {'acceptDecimal': True})],
     [T('Les points $<B>$, $<A>$, $<M>$ sont alignés, ainsi que $<C>$, $<A>$, $<N>$, et les droites '
        '$(<M><N>)$ et $(<B><C>)$ sont parallèles.'),
      T('$[<B><M>]$ est entière et $<A>$ est un point de $[<B><M>]$ : $<A><B> = <B><M> - <A><M> = {{bm}} - {{am}} '
@@ -555,10 +557,12 @@ SPECS_P11_V2 = [
          {'s': 0, 'o': 0, 'ab': 5, 'am': 4, 'n': 4}, 'correct', ['8']),
     spec('BM = 8, AM = 2, BC = 15 (AB = 6, facteur 2,5) : MN = 5', 1,
          {'s': 1, 'o': 1, 'ab': 6, 'am': 2, 'n': 5}, 'correct', ['5']),
+    spec('Fraction juste : MN = 9/2', 1,
+         {'s': 0, 'o': 0, 'ab': 4, 'am': 3, 'n': 3}, 'correct', ['\\dfrac{9}{2}']),
     spec('Erreur : diagonale entière prise pour la moitié, 2,57', 1,
-         {'s': 0, 'o': 0, 'ab': 4, 'am': 3, 'n': 3}, 'incorrect', ['2{,}57'], MSG_P11_DIAGONALE),
+         {'s': 0, 'o': 0, 'ab': 4, 'am': 3, 'n': 3}, 'incorrect', ['\\dfrac{18}{7}'], MSG_P11_DIAGONALE),
     spec('Erreur : diagonale entière prise pour la moitié, 4,44', 1,
-         {'s': 0, 'o': 0, 'ab': 5, 'am': 4, 'n': 4}, 'incorrect', ['4{,}44'], MSG_P11_DIAGONALE),
+         {'s': 0, 'o': 0, 'ab': 5, 'am': 4, 'n': 4}, 'incorrect', ['\\dfrac{40}{9}'], MSG_P11_DIAGONALE),
     spec('Erreur : rapport renversé, 8', 1,
          {'s': 0, 'o': 0, 'ab': 4, 'am': 3, 'n': 3}, 'incorrect', ['8'], MSG_P11_RENVERSE_2),
     spec('Erreur : rapport renversé, 12,5', 1,

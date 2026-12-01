@@ -19,9 +19,10 @@ de dessin, fenêtre de largeur 10 et de hauteur adaptée à l'angle : le triangl
   Même forme `exactReduced`.
 Aucune variable `e` ni `i`.
 
-ÉCART À LA FICHE : la fiche dit « forme a√3 attendue » ; la forme `exactReduced` accepte aussi
-√3 × a ou a × √3 (même valeur, rien à calculer) : c'est la convention des autres modèles de valeur
-exacte (n4-calculer-expression-valeur-donnee). Une écriture non réduite (√48, 2√12) est refusée.
+ÉCART À LA FICHE : la fiche dit « forme a√3 attendue ». La forme `exactReduced` (convention du moteur,
+comme n4-calculer-expression-valeur-donnee) juge par la valeur : √3 × a et a × √3 sont de même valeur mais
+valent `unoptimal_form` (½ point), la forme a√3 est la seule pleinement juste ; √48 ou 2×2√3 sont
+refusés (`bad_form`). Une valeur approchée (5,196) est fausse.
 
 Contrôles faits par le script sur TOUS les tirages : erreur prévue jamais égale à la bonne réponse,
 deux erreurs jamais confondues ; chaque triangle tient dans la fenêtre (marge de 1 unité de dessin).
@@ -314,6 +315,8 @@ def specs_v2():
         cote = 'AC' if b == 60 else 'AB'
         s.append(spec(f'{b}°, BC = {2 * k} : {cote} = {k}√3', 1, v, 'correct', [f'{k}\\sqrt{{3}}']))
     v = {'s': 0, 'o': 0, 'b': 60, 'k': 4}
+    s.append(spec('√3 × 4 : bonne valeur, forme a√3 attendue (½ point)', 1, v, 'unoptimal_form', ['\\sqrt{3}\\times4'], violations=['numberFirst']))
+    s.append(spec('4 × √3 : bonne valeur, forme a√3 attendue (½ point)', 1, v, 'unoptimal_form', ['4\\times\\sqrt{3}'], violations=['products']))
     s.append(spec('Erreur : cos et sin échangés (4)', 1, v, 'incorrect', ['4'], MSG_SWAP))
     s.append(spec('Erreur : rapport inversé (16√3/3)', 1, v, 'incorrect', ['\\frac{16\\sqrt{3}}{3}'],
                   'Tu as divisé l\'hypoténuse par le sinus (ou le cosinus) : le côté cherché est plus '
@@ -351,6 +354,8 @@ def specs_v3():
     s.append(spec('60° : erreur hypoténuse (8)', 2, v60, 'incorrect', ['8'], m2))
     s.append(spec('60° : erreur tangente de l\'autre angle (4)', 2, v60, 'incorrect', ['4'], m3))
     s.append(spec('60° : valeur approchée (6,928) fausse', 2, v60, 'incorrect', ['6{,}928']))
+    s.append(spec('60° : √3 × 4, forme a√3 attendue (½ point)', 2, v60, 'unoptimal_form', ['\\sqrt{3}\\times4'], violations=['numberFirst']))
+    s.append(spec('60° : 4 × √3, forme a√3 attendue (½ point)', 2, v60, 'unoptimal_form', ['4\\times\\sqrt{3}'], violations=['products']))
     s.append(spec('60° : forme refusée √48', 2, v60, 'bad_form', ['\\sqrt{48}'], violations=['form']))
     return s
 

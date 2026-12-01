@@ -220,7 +220,7 @@
 						},
 						{
 							"answer": "{{eval:s3;d}}",
-							"message": "Le côté droit du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon.",
+							"message": "Le bord rectiligne du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon.",
 							"label": "Rayon au lieu du diamètre"
 						}
 					]
@@ -634,7 +634,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le côté droit du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon."
+				"expectedErrorMessage": "Le bord rectiligne du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon."
 			},
 			"answers": ["16{,}6"]
 		},
@@ -713,7 +713,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Le côté droit du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon."
+				"expectedErrorMessage": "Le bord rectiligne du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon."
 			},
 			"answers": ["41{,}4"]
 		}

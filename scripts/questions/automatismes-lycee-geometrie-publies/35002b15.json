@@ -213,7 +213,7 @@
 					"expectedAnswer": "{{eval:R^2*H/3}}\\pi",
 					"expectedErrors": [
 						{
-							"answer": "\\dfrac{ {{eval:Dv^2*Hv}} }{12}\\pi",
+							"answer": "\\dfrac{ {{eval:Dv^2*Hv/gcd(Dv^2*Hv,12)}} }{ {{eval:12/gcd(Dv^2*Hv,12)}} }\\pi",
 							"message": "Tu n'as pas mis les deux longueurs dans la même unité : le volume est demandé en centimètres cubes, convertis d'abord en centimètres.",
 							"label": "Unités non converties"
 						},

@@ -354,6 +354,36 @@
 			"answers": ["2\\sqrt{3}"]
 		},
 		{
+			"description": "√3 × 4 : bonne valeur, forme a√3 attendue (½ point)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["numberFirst"]
+			},
+			"answers": ["\\sqrt{3}\\times4"]
+		},
+		{
+			"description": "4 × √3 : bonne valeur, forme a√3 attendue (½ point)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["products"]
+			},
+			"answers": ["4\\times\\sqrt{3}"]
+		},
+		{
 			"description": "Erreur : cos et sin échangés (4)",
 			"variationIndex": 1,
 			"variables": {
@@ -602,6 +632,36 @@
 				"status": "incorrect"
 			},
 			"answers": ["6{,}928"]
+		},
+		{
+			"description": "60° : √3 × 4, forme a√3 attendue (½ point)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["numberFirst"]
+			},
+			"answers": ["\\sqrt{3}\\times4"]
+		},
+		{
+			"description": "60° : 4 × √3, forme a√3 attendue (½ point)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["products"]
+			},
+			"answers": ["4\\times\\sqrt{3}"]
 		},
 		{
 			"description": "60° : forme refusée √48",
