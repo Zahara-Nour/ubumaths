@@ -590,4 +590,33 @@ ajouter('c4372fd8', [P2_VOITURE], SPECS_P2, entieres=(0,))
 ajouter('1c443c35', [P3_EFFECTIF], SPECS_P3, entieres=(0,))
 ajouter('60fbf773', [P4_MOTS, P4_COEFFICIENT], SPECS_P4)
 ajouter('36abc642', [P5_DEUX_BAISSES], SPECS_P5)
+
+
+def corriger_36abc642_v1_v3():
+    """36abc642 v1 à v3 (publiées) : la case du taux attendait « -12 % » sous une consigne « $?$ » qui
+    ne demandait pas le symbole, et « -12 » était refusé sans message. Validé par David le 2026-12-01
+    (« je te suis », sur la recommandation) : consigne « $?\\,\\%$ » comme la v5, le % sort de la case.
+    Idempotent : relancer le script ne change plus rien."""
+    chemin = os.path.join(DOSSIER, '36abc642.json')
+    with open(chemin, encoding='utf-8') as f:
+        m = json.load(f)
+    avant = "Le taux d'évolution global est $?$."
+    apres = "Le taux d'évolution global est $?\\,\\%$."
+    for vi in (0, 1, 2):
+        v = m['variations'][vi]
+        if avant in v['statement']:
+            v['statement'] = v['statement'].replace(avant, apres)
+        assert apres in v['statement'], vi
+        case_taux = v['blanks'][1]
+        case_taux['expectedAnswer'] = case_taux['expectedAnswer'].removesuffix('%')
+    for sp in m['testSpecs']:
+        if sp.get('variationIndex') in (0, 1, 2):
+            sp['answers'][1] = sp['answers'][1].removesuffix('\\%')
+    with open(chemin, 'w', encoding='utf-8') as f:
+        json.dump(m, f, ensure_ascii=False, indent='\t')
+        f.write('\n')
+    print('36abc642 : v1 à v3, taux suivi du symbole %')
+
+
+corriger_36abc642_v1_v3()
 ajouter('7a763528', [P6_FRACTION], SPECS_P6)

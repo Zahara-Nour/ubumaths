@@ -7,14 +7,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3535._
+_Mis à jour le 2026-12-01, #3536 ouverte, avis cross-spawn ignoré par #3544._
 
-- **État** : gros lot mergé (#3535, § 6) · **Prochaine action** : étape 6 de la skill `automatismes` : worktree
-  de rangement `../ubumaths-wt-automatismes-lycee-evolutions-rangement` sur `origin/main`, puis commande
-  `create-questions --dir /…-rangement/scripts/questions/automatismes-lycee-evolutions-neufs --publier` à David ;
-  publiés : migration de contenu (`migration-contenu.ts`) · **En attente de David** : 36abc642 v1 à v3 (taux sans %
-  refusé sans message) : ma reco = consigne `$?\,\%$` comme la v5, dans la PR du rangement · **Pièges en
-  cours** : aucun · **Worktree / branche** : aucun (celui de #3535 retiré).
+- **État** : migrations du lot dans #3536, auditées (§ 7) ; sa CI était rouge sur « Security Audit » (avis
+  `cross-spawn`, toutes les PR) ; #3544 ignore l'avis jusqu'au correctif et écrit
+  `docs/pratiques/failles-de-dependances.md` · **Prochaine action** : #3544 mergée → `git merge origin/main`
+  dans ce worktree, push, `pnpm pr:merger 3536`, `migration list --linked` (seules nos 3 en attente),
+  `db:migrate`, vérifier par MCP ; puis étape 8 (relecture `/dev/modeles`). **Après le 2026-12-02 04:00** :
+  `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`, override déjà commité) : `git merge origin/main`,
+  **retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`**, `pnpm install`, commiter `pnpm-lock.yaml`,
+  `pnpm audit --audit-level critical --prod` = 0, PR, merge · **En attente de David** : rien · **Pièges en
+  cours** : pas d'exemption `minimumReleaseAgeExclude` pour cross-spawn (choix de David) · **Worktree /
+  branche** : ce worktree (`feat/automatismes-lycee-evolutions-rangement`), `../ubumaths-wt-cross-spawn-audit`.
 
 ## 1. Cadrage
 
@@ -87,3 +91,27 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
   des copies « (essai) », retirées ensuite. Aperçus admin des 9 (`pnpm voir`) : 0 erreur de console hors
   analytics de Vercel, rendu lu (N1, N3, P5).
 - #3535 mergée le 2026-12-01 (CI verte).
+
+## 7. Prod et migrations (2026-12-01)
+
+- 36abc642 v1 à v3 (publiées) : consigne du taux `$?\,\%$` comme la v5, % sorti de la case et des specs (reco
+  validée par David, « je te suis ») ; `corriger_36abc642_v1_v3()` dans le script des publiés, idempotente.
+- David a lancé `create-questions --publier` (worktree de rangement) : 8dbdf966 N1, eb0a9cb2 N2, 2b2fe947 N3,
+  brouillons de 2de au niveau 1, vérifiés par MCP.
+- Nœuds (relevé MCP, ceux des publiés voisins) : N1 « Proportionnalité > Évolutions > variations en pourcentage »
+  (2-377) ; N2, N3 « … > évolutions successives et réciproque » (2-378). Niveaux suivants des nœuds (brouillons
+  compris) : N1 14, N2 12, N3 13 ; fichiers alignés.
+- Migrations : `20261201062427_…_neufs_rangement_tags` et `20261201062430_…_publies_contenu` (générées ; 7
+  variations ajoutées, 3 corrigées sur 36abc642), `20261201062445_…_niveaux` (à la main, d'après celle des
+  proportions). Test `questions-automatismes-lycee-evolutions-niveaux` : 7 verts ; rouge en posant `avant` au lieu
+  de `apres` (« lot incohérent : niveaux 0 sur 3 »), fichier restauré d'une copie. Tests des migrations générées :
+  verts.
+- `security-auditor` : 0 bloquant, 0 moyen. Mineurs laissés : contenu sans garde globale « 0 ou 6 présents » et
+  rangement sans `status = 'draft'` (migrations générées, état prod conforme) ; `set local lock_timeout` sans
+  effet sous `db push` (schéma déjà passé). 36abc642 : aucune réponse d'élève en prod ; une réponse enregistrée
+  garde son verdict, la correction ne vaut que pour les suivantes.
+- #3536 ouverte ; CI rouge sur « Security Audit » (cross-spawn 7.0.6 par `@vercel/functions` → `execa` 5, avis
+  critique paru le 2026-12-01, Windows seulement). 7.1.2 publiée le 2026-11-29 03:57, refusée par
+  `minimumReleaseAge` (3 jours) ; David : attendre (2026-12-01), pas d'exemption.
+- David (2026-12-01) : procédure générale des failles écrite (`docs/pratiques/failles-de-dependances.md`) et
+  règle 2 appliquée : avis ignoré par `auditConfig.ignoreGhsas`, daté (#3544).
