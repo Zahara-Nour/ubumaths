@@ -9,20 +9,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR de rangement du lot 3 en cours._
+_Mis à jour le 2026-12-01, après #3547 et le `db:migrate` du lot 3._
 
-- **État** : lots 1 et 2 publiés (§ 5 bis) ; lot 3 (intégration, 7 modèles) : brouillons créés en prod par David,
-  D3 posé, migration de rangement générée (§ 6 ter), PR en cours. Reste ensuite le lot 4 (probabilités : 513, 514,
-  515, 534, 624, 535, 536).
-- **Prochaine action** : PR de rangement du lot 3 mergée → David `db:migrate` → vérifier en prod → relecture
-  (`/dev/modeles?statut=draft&titre=Python`) → garde des niveaux, `publier-lot.ts` (David).
-- **En attente de David** : `db:migrate` après le merge, puis la relecture.
+- **État** : lots 1 et 2 publiés ; lot 3 (intégration, 7 modèles) rangé en prod, en brouillon (§ 6 ter). Reste
+  ensuite le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
+- **Prochaine action** : relecture du lot 3 par David (`/dev/modeles?statut=draft&titre=Python`, seuls brouillons
+  « Python » en prod : les 7 du lot) ; puis garde des niveaux, `publier-lot.ts` (simulation, puis `--publier` par
+  David), vérifier les 7 `published`.
+- **En attente de David** : la relecture du lot 3.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; essai Playwright de l'aperçu : spec, config et `cas.py` dans `.captures/<lot>/` du worktree
   (ignoré par git), serveur de dev lancé à la main, port libre ≥ 5178 ; variable affichée en dénominateur : jamais
-  1 ; `create-questions --publier` avec `--dir` absolu du worktree écrit les `id` dans le worktree (vu au lot 3) ;
-  le script du lot prend son 1er argument pour dossier de sortie (`--help` crée un dossier `--help/`).
-- **Worktree / branche** : `ubumaths-wt-questions-tspe-programmes-3-rangement`, `feat/questions-tspe-programmes-3-rangement`.
+  1 ; `create-questions --publier` avec `--dir` absolu du worktree écrit les `id` dans le worktree ; le script du
+  lot prend son 1er argument pour dossier de sortie (`--help` crée un dossier `--help/`) ;
+  `check:migrations --pr` depuis le dépôt principal peut buter sur `FETCH_HEAD` : la lancer depuis le worktree.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -232,3 +233,7 @@ David le 2026-12-01 (`create-questions --publier`, `--dir` absolu du worktree de
 `migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (même SQL que le lot 2 aux données
 près, aucune règle d'accès, statut et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue :
 7 `draft` sans nœud ni tag, 450 et 499 posés sur la notion de leur nœud, les 5 autres sur la sous-notion).
+
+Mergée (#3547) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé. Jouée par David
+(`db:migrate`, 2026-12-01) ; vérifié en prod : 7 `draft`, chacun sur son nœud, un seul point (450, 474, 498, 499,
+500, 610, 611), `updated_at` inchangé.
