@@ -251,7 +251,7 @@
 				},
 				{
 					"name": "e1",
-					"expression": "eval:(200)*(1-min(abs(ix-0),1))+(300)*(1-min(abs(ix-1),1))+(400)*(1-min(abs(ix-2),1))+(50)*(1-min(abs(ix-3),1))+(-25)*(1-min(abs(ix-4),1))+(-20)*(1-min(abs(ix-5),1))+(-10)*(1-min(abs(ix-6),1))"
+					"expression": "eval:(200)*(1-min(abs(ix-0),1))+(300)*(1-min(abs(ix-1),1))+(400)*(1-min(abs(ix-2),1))+(50)*(1-min(abs(ix-3),1))+(25)*(1-min(abs(ix-4),1))+(20)*(1-min(abs(ix-5),1))+(10)*(1-min(abs(ix-6),1))"
 				},
 				{
 					"name": "co",
@@ -773,7 +773,7 @@
 			"answers": ["200"]
 		},
 		{
-			"description": "Erreur : divisé par 4 = − 25 %",
+			"description": "Erreur : divisé par 4, 25 (valeur finale en % du départ)",
 			"variationIndex": 4,
 			"variables": {
 				"ix": "4"
@@ -782,7 +782,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as écrit la valeur finale en pourcentage de la valeur de départ : le taux d'évolution est l'écart entre ce pourcentage et $100\\,\\%$."
 			},
-			"answers": ["-25"]
+			"answers": ["25"]
 		},
 		{
 			"description": "Erreur : divisé par 2 = 50",

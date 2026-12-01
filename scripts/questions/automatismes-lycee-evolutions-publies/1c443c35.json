@@ -74,7 +74,7 @@
 			}
 		},
 		{
-			"statement": "Après {{if:s==0|une hausse|une baisse}} de ${{t}}\\,\\%$, {{if:g==0|un musée a reçu ${{R}}$ visiteurs ce mois-ci.\n\nCombien en avait-il reçu le mois précédent ?\n\n$?$ visiteurs|}}{{if:g==1|un club compte ${{R}}$ licenciés.\n\nCombien de licenciés comptait-il avant cette évolution ?\n\n$?$ licenciés|}}{{if:g==2|la consommation d'électricité d'un foyer est de ${{R}}~\\unit{kWh}$ sur un trimestre.\n\nQuelle était cette consommation avant l'évolution ?\n\n$?~\\unit{kWh}$|}}{{if:g==3|une ville compte ${{R}}$ habitants.\n\nCombien d'habitants comptait-elle avant cette évolution ?\n\n$?$ habitants|}}",
+			"statement": "Après {{if:s==0|une hausse|une baisse}} de ${{t}}\\,\\%$, {{if:g==0|un musée a reçu ${{R}}$ visiteurs ce mois-ci.\n\nCombien en avait-il reçu le mois précédent ?\n\n$?$ visiteurs|}}{{if:g==1|un club compte ${{R}}$ licenciés.\n\nCombien de licenciés comptait-il avant cette évolution ?\n\n$?$ licenciés|}}{{if:g==2|la consommation d'électricité d'un foyer est de ${{R}}~\\unit{kWh}$ sur un trimestre.\n\nQuelle était cette consommation avant l'évolution ?\n\n$?~\\unit{kWh}$|}}{{if:g==3|un village compte ${{R}}$ habitants.\n\nCombien d'habitants comptait-il avant cette évolution ?\n\n$?$ habitants|}}",
 			"variables": [
 				{
 					"name": "g",
@@ -93,8 +93,12 @@
 					"expression": "3..40"
 				},
 				{
+					"name": "sc",
+					"expression": "eval:(10)*(1-min(abs(g-0),1))+(1)*(1-min(abs(g-1),1))+(10)*(1-min(abs(g-2),1))+(1)*(1-min(abs(g-3),1))"
+				},
+				{
 					"name": "X",
-					"expression": "eval:20*(m)"
+					"expression": "eval:20*(m)*(sc)"
 				},
 				{
 					"name": "sg",
@@ -105,7 +109,7 @@
 					"expression": "eval:(X)*(100+(sg)*(t))/100"
 				}
 			],
-			"conditions": ["m != 5", "R != 100"],
+			"conditions": ["X != 100", "R != 100"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{X}}",
@@ -281,7 +285,7 @@
 			"variationIndex": 0
 		},
 		{
-			"description": "Musée : hausse de 20 %, 576 visiteurs → 480",
+			"description": "Musée : hausse de 20 %, 5 760 visiteurs → 4 800",
 			"variationIndex": 2,
 			"variables": {
 				"g": "0",
@@ -292,7 +296,7 @@
 			"expected": {
 				"status": "correct"
 			},
-			"answers": ["480"]
+			"answers": ["4800"]
 		},
 		{
 			"description": "Club : baisse de 25 %, 375 licenciés → 500",
@@ -309,7 +313,7 @@
 			"answers": ["500"]
 		},
 		{
-			"description": "Électricité : hausse de 50 %, 90 kWh → 60",
+			"description": "Électricité : hausse de 50 %, 900 kWh → 600",
 			"variationIndex": 2,
 			"variables": {
 				"g": "2",
@@ -320,10 +324,10 @@
 			"expected": {
 				"status": "correct"
 			},
-			"answers": ["60"]
+			"answers": ["600"]
 		},
 		{
-			"description": "Ville : baisse de 50 %, 200 habitants → 400",
+			"description": "Village : baisse de 50 %, 200 habitants → 400",
 			"variationIndex": 2,
 			"variables": {
 				"g": "3",
@@ -337,7 +341,7 @@
 			"answers": ["400"]
 		},
 		{
-			"description": "Quotient non calculé : 576 / 1,2 : juste mais perfectible",
+			"description": "Quotient non calculé : 5 760 / 1,2 : juste mais perfectible",
 			"variationIndex": 2,
 			"variables": {
 				"g": "0",
@@ -349,10 +353,10 @@
 				"status": "unoptimal_form",
 				"constraintViolations": ["reducedFractions"]
 			},
-			"answers": ["\\frac{576}{1{,}2}"]
+			"answers": ["\\frac{5760}{1{,}2}"]
 		},
 		{
-			"description": "Erreur : évolution contraire, 576 × 0,8 = 460,8",
+			"description": "Erreur : évolution contraire, 5 760 × 0,8 = 4 608",
 			"variationIndex": 2,
 			"variables": {
 				"g": "0",
@@ -364,7 +368,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as appliqué l'évolution contraire à la valeur finale : un pourcentage se calcule sur la valeur de départ, qu'on cherche, pas sur la valeur finale."
 			},
-			"answers": ["460{,}8"]
+			"answers": ["4608"]
 		},
 		{
 			"description": "Erreur : évolution contraire, 375 × 1,25 = 468,75",
@@ -382,7 +386,7 @@
 			"answers": ["468{,}75"]
 		},
 		{
-			"description": "Erreur : évolution réappliquée, 576 × 1,2 = 691,2",
+			"description": "Erreur : évolution réappliquée, 5 760 × 1,2 = 6 912",
 			"variationIndex": 2,
 			"variables": {
 				"g": "0",
@@ -394,10 +398,10 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as appliqué à nouveau l'évolution à la valeur finale : on cherche la valeur avant l'évolution, pas après une seconde évolution."
 			},
-			"answers": ["691{,}2"]
+			"answers": ["6912"]
 		},
 		{
-			"description": "Erreur : 20 retiré de 576 = 556",
+			"description": "Erreur : 20 retiré de 5 760 = 5 740",
 			"variationIndex": 2,
 			"variables": {
 				"g": "0",
@@ -409,10 +413,10 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as ajouté ou retiré le nombre du pourcentage sans le calculer : un pourcentage est une proportion de la valeur de départ."
 			},
-			"answers": ["556"]
+			"answers": ["5740"]
 		},
 		{
-			"description": "Erreur : valeur finale recopiée (576)",
+			"description": "Erreur : valeur finale recopiée (5 760)",
 			"variationIndex": 2,
 			"variables": {
 				"g": "0",
@@ -423,7 +427,7 @@
 			"expected": {
 				"status": "incorrect"
 			},
-			"answers": ["576"]
+			"answers": ["5760"]
 		}
 	]
 }

@@ -149,6 +149,24 @@ def verifier(nom, justes, reserve, ps, tirages):
             assert x not in j, (nom, tir, 'fausse', i, x)
 
 
+def fmt(x):
+    """Décimal exact d'une fraction, sans zéros inutiles (comme `;d`)."""
+    x = Fr(x)
+    txt = format(float(x), '.10f').rstrip('0').rstrip('.')
+    assert Fr(txt) == x, x
+    return txt
+
+
+def verifier_affiche(nom, disp, ps, tirages):
+    """Sur chaque tirage ET chaque paire de fausses permise, les cinq écritures AFFICHÉES (nombres
+    évalués) sont deux à deux distinctes, justes comprises. `tirages` rend (tirage, f) permis."""
+    for tir, f in tirages:
+        justes, reserve = disp(tir)
+        i, j = ps[f - 1]
+        cinq = justes + [reserve[i], reserve[j]]
+        assert len(set(cinq)) == 5, (nom, tir, f, cinq)
+
+
 # =============================================================================================
 # N1 — Reconnaître les calculs d'une valeur finale ou initiale (4 variations)
 # =============================================================================================
@@ -180,7 +198,7 @@ def n1_finale(hausse):
             bloc_choix(*items_justes, f3, f4, plusieurs=True))
     variables = [var('P', '104..299'), var('t', '2..70'), var('u', 'eval:100-t'),
                  var('w', 'eval:100+t'), var('f', '1..' + str(len(ps)))]
-    conditions = [] if hausse else ['t != 50']
+    conditions = ['t != 50 or f != 1'] if hausse else ['t != 50']
     corrige = [
         ('Augmenter' if hausse else 'Baisser') + ' une quantité de $ {{t}}\\,\\% $, c\'est la multiplier '
         'par le coefficient $' + couleur('1' + signe + '\\dfrac{ {{t}} }{100}=' + juste_c) + '$.',
@@ -269,6 +287,35 @@ def n1():
         verifier('N1 v%d' % (vi + 1), juste, res, [(0, 2), (1, 2)],
                  product(range(104, 300), range(5, 61, 5)))
 
+    # Unicité des écritures affichées (justes comprises), toutes variations, toutes paires
+    for hausse, vi in ((False, 0), (True, 1)):
+        sg, ct = ('+', '-') if hausse else ('-', '+')
+
+        def disp(tir, hausse=hausse, sg=sg, ct=ct):
+            P, t = tir
+            u, w = Fr(100 - t, 100), Fr(100 + t, 100)
+            c, o = (w, u) if hausse else (u, w)
+            n = 100 + t if hausse else 100 - t
+            return ([f'P*{fmt(c)}', f'P*(1{sg}{t}/100)', f'P*{n}/100'],
+                    [f'P*{fmt(Fr(t, 100))}', f'P*{fmt(o)}', f'P*(1{ct}{t}/100)', f'P{sg}{t}'])
+        ps = paires(4, [(1, 2)])
+        verifier_affiche('N1 v%d affiché' % (vi + 1), disp, ps,
+                         [((P, t), f) for P in range(104, 300) for t in range(2, 71)
+                          for f in range(1, len(ps) + 1)
+                          if (t != 50 if not hausse else (t != 50 or f != 1))])
+    for hausse, vi in ((False, 2), (True, 3)):
+        sg, ct = ('+', '-') if hausse else ('-', '+')
+
+        def disp(tir, hausse=hausse, sg=sg, ct=ct):
+            X, t = tir
+            u, w = Fr(100 - t, 100), Fr(100 + t, 100)
+            c, o = (w, u) if hausse else (u, w)
+            n = 100 + t if hausse else 100 - t
+            return ([f'X/{fmt(c)}', f'X*100/{n}', f'X/(1{sg}{t}/100)'],
+                    [f'X*{fmt(o)}', f'X{ct}X*{t}/100', f'X*{fmt(c)}'])
+        verifier_affiche('N1 v%d affiché' % (vi + 1), disp, [(0, 2), (1, 2)],
+                         [((X, t), f) for X in range(104, 300) for t in range(5, 61, 5) for f in (1, 2)])
+
     specs = []
     # v1 : 15 % de baisse sur 200 € ; deux paires de fausses
     for f, t, P in ((1, 15, 200), (4, 40, 120)):
@@ -326,7 +373,7 @@ def n2_v1():
     hint = ('Chaque évolution multiplie le prix par un coefficient : écris-le, puis demande-toi par '
             'quoi on multiplie le prix de départ après les deux évolutions.')
     return variation(stmt, variables, [{'expectedAnswer': '0;1;2'}], corrige, hint,
-                     ['h == 1 or t != 50']), (reserve, ps)
+                     ['h == 1 or t != 50', 't != 50 or f != 6']), (reserve, ps)
 
 
 def n2_v2():
@@ -398,6 +445,31 @@ def n2():
     tirs = [(P, a, b, h) for P in range(104, 300) for a in range(10, 51, 10) for b in range(10, 51, 10)
             for h in (0, 1) if a != b]
     verifier('N2 v2', juste2, res2, paires(4), tirs)
+
+    # Unicité des écritures affichées (justes comprises), toutes paires
+    def disp1(tir):
+        P, t, h = tir
+        sg = 2 * h - 1
+        c = fmt(Fr(100 + sg * t, 100))
+        return ([f'P*{c}^2', f'P*{c}*{c}', f'P*{fmt(Fr((100 + sg * t) ** 2, 10000))}'],
+                [f'P*{fmt(Fr(100 + 2 * sg * t, 100))}', f'P*(1{"+" if h else "-"}{fmt(Fr(t, 100))}^2)',
+                 f'P*{fmt(Fr(t, 100))}^2', f'P*{fmt(Fr(100 - sg * t, 100))}^2'])
+    verifier_affiche('N2 v1 affiché', disp1, paires(4),
+                     [((P, t, h), f) for P in range(104, 300) for t in (10, 20, 25, 30, 40, 50)
+                      for h in (0, 1) for f in range(1, 7)
+                      if (h == 1 or t != 50) and (t != 50 or f != 6)])
+
+    def disp2(tir):
+        P, a, b, h = tir
+        sg = 2 * h - 1
+        c1, c2 = fmt(Fr(100 + sg * a, 100)), fmt(Fr(100 - sg * b, 100))
+        s1, s2 = fmt(Fr(100 - sg * a, 100)), fmt(Fr(100 + sg * b, 100))
+        return ([f'P*{c1}*{c2}', f'P*{c2}*{c1}', f'P*{fmt(Fr((100 + sg * a) * (100 - sg * b), 10000))}'],
+                [f'P*{s1}*{s2}', f'P*{c1}*{s2}', f'P*{fmt(Fr(a, 100))}*{fmt(Fr(b, 100))}',
+                 f'P*{fmt(Fr(100 + sg * (a - b), 100))}'])
+    verifier_affiche('N2 v2 affiché', disp2, paires(4),
+                     [((P, a, b, h), f) for P in range(104, 300) for a in range(10, 51, 10)
+                      for b in range(10, 51, 10) for h in (0, 1) for f in range(1, 7) if a != b])
 
     specs = []
     for f, t, h, P in ((1, 20, 1, 200), (6, 30, 0, 150), (3, 25, 1, 120)):

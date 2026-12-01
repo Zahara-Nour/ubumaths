@@ -148,7 +148,7 @@
 			}
 		},
 		{
-			"statement": "Une grandeur diminue de ${{a}}\\,\\%$ puis encore de ${{b}}\\,\\%$. Donne le coefficient multiplicateur global, puis le taux d'évolution global.\n\nLe coefficient multiplicateur global est $?$.\n\nLe taux d'évolution global est $?$.",
+			"statement": "Une grandeur diminue de ${{a}}\\,\\%$ puis encore de ${{b}}\\,\\%$. Donne le coefficient multiplicateur global, puis le taux d'évolution global.\n\nLe coefficient multiplicateur global est $?$.\n\nLe taux d'évolution global est $?\\,\\%$.",
 			"variables": [
 				{
 					"name": "a",
@@ -182,15 +182,15 @@
 					]
 				},
 				{
-					"expectedAnswer": "{{eval:(100-(a))*(100-(b))/100-100;d}}%",
+					"expectedAnswer": "{{eval:(100-(a))*(100-(b))/100-100;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:-((a)+(b))}}%",
+							"answer": "{{eval:-((a)+(b))}}",
 							"message": "Tu as additionné les taux : les taux ne s'additionnent pas, passe par le coefficient global.",
 							"label": "Taux additionnés"
 						},
 						{
-							"answer": "{{eval:-((a)+(b))/2;d}}%",
+							"answer": "{{eval:-((a)+(b))/2;d}}",
 							"message": "Tu as fait la moyenne des deux taux : les taux ne s'additionnent pas, le taux global se déduit du coefficient global.",
 							"label": "Moyenne des taux"
 						},
@@ -486,7 +486,7 @@
 			"expected": {
 				"status": "correct"
 			},
-			"answers": ["0{,}64", "-36\\%"]
+			"answers": ["0{,}64", "-36"]
 		},
 		{
 			"description": "− 20 % puis − 20 % : saisie au point",
@@ -498,7 +498,7 @@
 			"expected": {
 				"status": "correct"
 			},
-			"answers": ["0.64", "-36\\%"]
+			"answers": ["0.64", "-36"]
 		},
 		{
 			"description": "− 10 % puis − 30 % : 0,63 et − 37 %",
@@ -510,7 +510,7 @@
 			"expected": {
 				"status": "correct"
 			},
-			"answers": ["0{,}63", "-37\\%"]
+			"answers": ["0{,}63", "-37"]
 		},
 		{
 			"description": "− 50 % puis − 50 % : 0,25 et − 75 %",
@@ -522,7 +522,7 @@
 			"expected": {
 				"status": "correct"
 			},
-			"answers": ["0{,}25", "-75\\%"]
+			"answers": ["0{,}25", "-75"]
 		},
 		{
 			"description": "− 10 % puis − 15 % : 0,765 et − 23,5 %",
@@ -534,7 +534,7 @@
 			"expected": {
 				"status": "correct"
 			},
-			"answers": ["0{,}765", "-23{,}5\\%"]
+			"answers": ["0{,}765", "-23{,}5"]
 		},
 		{
 			"description": "Erreur : taux global sans signe (36 %)",
@@ -546,7 +546,7 @@
 			"expected": {
 				"status": "incorrect"
 			},
-			"answers": ["0{,}64", "36\\%"]
+			"answers": ["0{,}64", "36"]
 		},
 		{
 			"description": "Erreur : coefficient juste, taux additionnés − 40 %",
@@ -559,7 +559,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as additionné les taux : les taux ne s'additionnent pas, passe par le coefficient global."
 			},
-			"answers": ["0{,}64", "-40\\%"]
+			"answers": ["0{,}64", "-40"]
 		},
 		{
 			"description": "Erreur : coefficient juste, moyenne des taux − 20 %",
@@ -572,7 +572,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as fait la moyenne des deux taux : les taux ne s'additionnent pas, le taux global se déduit du coefficient global."
 			},
-			"answers": ["0{,}64", "-20\\%"]
+			"answers": ["0{,}64", "-20"]
 		},
 		{
 			"description": "Erreur : coefficient juste, taux = 0,64",
@@ -598,7 +598,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as additionné les taux : on ne peut pas, il faut multiplier les deux coefficients multiplicateurs."
 			},
-			"answers": ["0{,}6", "-36\\%"]
+			"answers": ["0{,}6", "-36"]
 		},
 		{
 			"description": "Erreur : coefficient 1,6 (coefficients additionnés)",
@@ -611,7 +611,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as additionné les coefficients multiplicateurs : on multiplie les coefficients des deux évolutions, on ne les additionne pas."
 			},
-			"answers": ["1{,}6", "-36\\%"]
+			"answers": ["1{,}6", "-36"]
 		},
 		{
 			"description": "Erreur : coefficient − 0,36 (taux donné pour le coefficient)",
@@ -624,7 +624,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné le taux d'évolution dans la case du coefficient : le coefficient global est le produit des deux coefficients, le taux est ce coefficient moins $1$."
 			},
-			"answers": ["-0{,}36", "-36\\%"]
+			"answers": ["-0{,}36", "-36"]
 		}
 	]
 }

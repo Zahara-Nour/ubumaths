@@ -34,7 +34,7 @@
 					"expression": "1..6"
 				}
 			],
-			"conditions": ["h == 1 or t != 50"],
+			"conditions": ["h == 1 or t != 50", "t != 50 or f != 6"],
 			"blanks": [
 				{
 					"expectedAnswer": "0;1;2"

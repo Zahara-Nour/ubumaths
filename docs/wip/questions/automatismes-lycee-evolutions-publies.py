@@ -21,24 +21,24 @@ Décisions et pièges du lot :
 - P2 (c4372fd8 v3) : voiture de 10 000 à 20 000 € (multiples de 500), t de 1 à 5 %, hausse ou baisse
   tirée. Erreurs : t € ajoutés ou retirés, 1 % pris pour 10 %, mauvais sens.
 - P3 (1c443c35 v3) : quatre situations (visiteurs, licenciés, électricité en kWh, habitants), t de
-  20, 25 ou 50 %, valeur avant X = 20 m. ÉCART À LA FICHE : « t % retirés de la valeur finale »
+  20, 25 ou 50 %, valeur avant X = 20 m, × 10 pour le musée et l'électricité (600 à 8 000), × 1 pour le club et le village (valeurs vraisemblables). ÉCART À LA FICHE : « t % retirés de la valeur finale »
   est la même opération que « l'évolution contraire appliquée » (R × (1 − t/100)) ; la troisième
-  erreur est donc « t retiré (ou ajouté) comme un nombre » (R ∓ t). Conditions : m != 5 (pour X = 100,
+  erreur est donc « t retiré (ou ajouté) comme un nombre » (R ∓ t). Conditions : X != 100 (pour X = 100,
   R ∓ t tomberait sur la bonne réponse) et R != 100 (R ∓ t et l'évolution contraire se confondraient).
 - P4 (60fbf773 v5 et v6) : signe exigé pour une baisse, comme les v2 et v3 existantes (le modèle a
   `signs: off`, la valeur signée fait la différence : « 50 » pour une baisse est faux).
   (v5) « doublé, triplé, quadruplé, divisé par 2, 4, 5, 10 ». ÉCART À LA FICHE : l'erreur
-  « divisé par 4 = − 25 % » vaut la BONNE réponse pour « divisé par 2 » (− 50 %) ; pour ÷ 2 elle
-  devient « 50 » (la valeur finale en pourcentage du départ, sans signe), toujours fausse.
+  « divisé par 4 = − 25 % » vaut la BONNE réponse pour « divisé par 2 » (− 50 %) ; elle devient
+  donc, partout, la valeur finale en pourcentage du départ, sans signe (50, 25, 20, 10), toujours fausse.
   Les deux autres erreurs sont celles du modèle (coefficient multiplicateur ; taux décimal).
   (v6) coefficient k/100, k de 5 à 300 (sans 100) ; erreurs : coefficient pris pour le taux
   (0,85 → − 85 %), taux en écriture décimale, signe contraire. Pas de k = 50 (− 50 % serait aussi
   « − k »).
 - P5 (36abc642 v5) : « diminue de a % puis encore de b % », a et b comme les v1 à v3 (5 à 50,
   `mod(a*b,10) != 5`). Deux cases comme les v1 à v3 : coefficient, puis taux global écrit avec son
-  signe et son `%`. Erreurs du coefficient : 1 − (a+b)/100, somme des coefficients, taux décimal ;
+  signe ; la consigne porte `$?\\,\\%$` (comme 60fbf773) : l'élève ne tape pas le `%`. Erreurs du coefficient : 1 − (a+b)/100, somme des coefficients, taux décimal ;
   erreurs du taux : − (a+b) %, moyenne des taux, coefficient donné pour le taux (sans `%`).
-- P6 (7a763528 v3) : coefficients 1,05 à 1,95 et 0,35 à 0,95, inverse jamais décimal ; fraction
+- P6 (7a763528 v3) : coefficients 1,05 à 1,95 et 0,15 à 0,95, inverse jamais décimal ; fraction
   irréductible 20/23… exigée par `requiredForm` (motif sur la fraction réduite) ; erreurs : coefficient
   non inversé, inverse du taux, évolution contraire.
 - Une erreur prévue qui tombe sur la bonne réponse d'un tirage est ignorée par le jeu ; ici aucune
@@ -315,7 +315,7 @@ _P3_QUESTION = [
      'évolution ?\n\n$?$ licenciés'),
     ('la consommation d\'électricité d\'un foyer est de ${{R}}~\\unit{kWh}$ sur un trimestre.\n\n'
      'Quelle était cette consommation avant l\'évolution ?\n\n$?~\\unit{kWh}$'),
-    ('une ville compte ${{R}}$ habitants.\n\nCombien d\'habitants comptait-elle avant cette '
+    ('un village compte ${{R}}$ habitants.\n\nCombien d\'habitants comptait-il avant cette '
      'évolution ?\n\n$?$ habitants'),
 ]
 
@@ -323,8 +323,8 @@ P3_EFFECTIF = variation(
     'Après {{if:s==0|une hausse|une baisse}} de ${{t}}\\,\\%$, '
     + ''.join('{{if:g==%d|%s|}}' % (j, q) for j, q in enumerate(_P3_QUESTION)),
     [var('g', '0..3'), var('s', '0..1'), var('t', '20|25|50'), var('m', '3..40'),
-     var('X', 'eval:20*(m)'), var('sg', 'eval:1-2*(s)'),
-     var('R', 'eval:(X)*(100+(sg)*(t))/100')],
+     var('sc', choisir('g', [10, 1, 10, 1])), var('X', 'eval:20*(m)*(sc)'),
+     var('sg', 'eval:1-2*(s)'), var('R', 'eval:(X)*(100+(sg)*(t))/100')],
     [case('{{X}}', [
         erreur('{{eval:(R)*(100-(sg)*(t))/100;d}}', MSG_P3_1, 'Évolution contraire appliquée'),
         erreur('{{eval:(R)*(100+(sg)*(t))/100;d}}', MSG_P3_2, 'Évolution réappliquée'),
@@ -339,32 +339,32 @@ P3_EFFECTIF = variation(
     ],
     'La valeur avant, multipliée par le coefficient multiplicateur, donne la valeur après : quelle '
     'opération permet de remonter à la valeur avant ?',
-    ['m != 5', 'R != 100'],
+    ['X != 100', 'R != 100'],
 )
 
 # g = 0 (musée), 2 (kWh) ; X = 20 m
 SPECS_P3 = [
-    spec('Musée : hausse de 20 %, 576 visiteurs → 480', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
-         'correct', ['480']),
+    spec('Musée : hausse de 20 %, 5 760 visiteurs → 4 800', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
+         'correct', ['4800']),
     spec('Club : baisse de 25 %, 375 licenciés → 500', 0, {'g': 1, 's': 1, 't': 25, 'm': 25},
          'correct', ['500']),
-    spec('Électricité : hausse de 50 %, 90 kWh → 60', 0, {'g': 2, 's': 0, 't': 50, 'm': 3},
-         'correct', ['60']),
-    spec('Ville : baisse de 50 %, 200 habitants → 400', 0, {'g': 3, 's': 1, 't': 50, 'm': 20},
+    spec('Électricité : hausse de 50 %, 900 kWh → 600', 0, {'g': 2, 's': 0, 't': 50, 'm': 3},
+         'correct', ['600']),
+    spec('Village : baisse de 50 %, 200 habitants → 400', 0, {'g': 3, 's': 1, 't': 50, 'm': 20},
          'correct', ['400']),
-    spec('Quotient non calculé : 576 / 1,2 : juste mais perfectible', 0,
-         {'g': 0, 's': 0, 't': 20, 'm': 24}, 'unoptimal_form', ['\\frac{576}{1{,}2}'], None,
+    spec('Quotient non calculé : 5 760 / 1,2 : juste mais perfectible', 0,
+         {'g': 0, 's': 0, 't': 20, 'm': 24}, 'unoptimal_form', ['\\frac{5760}{1{,}2}'], None,
          ['reducedFractions']),
-    spec('Erreur : évolution contraire, 576 × 0,8 = 460,8', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
-         'incorrect', ['460{,}8'], MSG_P3_1),
+    spec('Erreur : évolution contraire, 5 760 × 0,8 = 4 608', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
+         'incorrect', ['4608'], MSG_P3_1),
     spec('Erreur : évolution contraire, 375 × 1,25 = 468,75', 0, {'g': 1, 's': 1, 't': 25, 'm': 25},
          'incorrect', ['468{,}75'], MSG_P3_1),
-    spec('Erreur : évolution réappliquée, 576 × 1,2 = 691,2', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
-         'incorrect', ['691{,}2'], MSG_P3_2),
-    spec('Erreur : 20 retiré de 576 = 556', 0, {'g': 0, 's': 0, 't': 20, 'm': 24}, 'incorrect',
-         ['556'], MSG_P3_3),
-    spec('Erreur : valeur finale recopiée (576)', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
-         'incorrect', ['576']),
+    spec('Erreur : évolution réappliquée, 5 760 × 1,2 = 6 912', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
+         'incorrect', ['6912'], MSG_P3_2),
+    spec('Erreur : 20 retiré de 5 760 = 5 740', 0, {'g': 0, 's': 0, 't': 20, 'm': 24}, 'incorrect',
+         ['5740'], MSG_P3_3),
+    spec('Erreur : valeur finale recopiée (5 760)', 0, {'g': 0, 's': 0, 't': 20, 'm': 24},
+         'incorrect', ['5760']),
 ]
 
 # =============================================================================================
@@ -384,7 +384,7 @@ P4_MOTS = variation(
     'Taux d\'évolution : $?\\,\\%$',
     [var('ix', '0..6'), var('c', choisir('ix', [2, 3, 4, 2, 4, 5, 10])),
      var('r', choisir('ix', [100, 200, 300, -50, -75, -80, -90])),
-     var('e1', choisir('ix', [200, 300, 400, 50, -25, -20, -10])),
+     var('e1', choisir('ix', [200, 300, 400, 50, 25, 20, 10])),
      var('co', choisir('ix', [2, 3, 4, 0.5, 0.25, 0.2, 0.1]))],
     [case('{{r}}', [
         erreur('{{e1}}', MSG_P4_1, 'Valeur finale en pourcentage du départ'),
@@ -440,7 +440,7 @@ SPECS_P4 = [
     spec('Divisé par 10 : − 90 %', 0, {'ix': 6}, 'correct', ['-90']),
     spec('Divisé par 4 : signe moins oublié (75)', 0, {'ix': 4}, 'incorrect', ['75']),
     spec('Erreur : doublé = + 200 %', 0, {'ix': 0}, 'incorrect', ['200'], MSG_P4_1),
-    spec('Erreur : divisé par 4 = − 25 %', 0, {'ix': 4}, 'incorrect', ['-25'], MSG_P4_1),
+    spec('Erreur : divisé par 4, 25 (valeur finale en % du départ)', 0, {'ix': 4}, 'incorrect', ['25'], MSG_P4_1),
     spec('Erreur : divisé par 2 = 50', 0, {'ix': 3}, 'incorrect', ['50'], MSG_P4_1),
     spec('Erreur : doublé → coefficient 2', 0, {'ix': 0}, 'incorrect', ['2'], MSG_P4_2),
     spec('Erreur : divisé par 4 → coefficient 0,25', 0, {'ix': 4}, 'incorrect', ['0{,}25'], MSG_P4_2),
@@ -482,7 +482,7 @@ TAUX_G = '(100-(a))*(100-(b))/100-100'
 P5_DEUX_BAISSES = variation(
     'Une grandeur diminue de ${{a}}\\,\\%$ puis encore de ${{b}}\\,\\%$. Donne le coefficient '
     'multiplicateur global, puis le taux d\'évolution global.\n\nLe coefficient multiplicateur '
-    'global est $?$.\n\nLe taux d\'évolution global est $?$.',
+    'global est $?$.\n\nLe taux d\'évolution global est $?\\,\\%$.',
     [var('a', '5|10|15|20|25|30|40|50'), var('b', '5|10|15|20|25|30|40|50')],
     [
         case('{{eval:%s;d}}' % COEF_G, [
@@ -490,9 +490,9 @@ P5_DEUX_BAISSES = variation(
             erreur('{{eval:(1-(a)/100)+(1-(b)/100);d}}', MSG_P5_2, 'Coefficients additionnés'),
             erreur('{{eval:(%s)/100;d}}' % TAUX_G, MSG_P5_3, 'Taux donné pour le coefficient'),
         ]),
-        case('{{eval:%s;d}}%%' % TAUX_G, [
-            erreur('{{eval:-((a)+(b))}}%', MSG_P5_4, 'Taux additionnés'),
-            erreur('{{eval:-((a)+(b))/2;d}}%', MSG_P5_5, 'Moyenne des taux'),
+        case('{{eval:%s;d}}' % TAUX_G, [
+            erreur('{{eval:-((a)+(b))}}', MSG_P5_4, 'Taux additionnés'),
+            erreur('{{eval:-((a)+(b))/2;d}}', MSG_P5_5, 'Moyenne des taux'),
             erreur('{{eval:%s;d}}' % COEF_G, MSG_P5_6, 'Coefficient donné pour le taux'),
         ]),
     ],
@@ -510,24 +510,24 @@ P5_DEUX_BAISSES = variation(
 )
 
 SPECS_P5 = [
-    spec('− 20 % puis − 20 % : 0,64 et − 36 %', 0, {'a': 20, 'b': 20}, 'correct', ['0{,}64', '-36\\%']),
-    spec('− 20 % puis − 20 % : saisie au point', 0, {'a': 20, 'b': 20}, 'correct', ['0.64', '-36\\%']),
-    spec('− 10 % puis − 30 % : 0,63 et − 37 %', 0, {'a': 10, 'b': 30}, 'correct', ['0{,}63', '-37\\%']),
-    spec('− 50 % puis − 50 % : 0,25 et − 75 %', 0, {'a': 50, 'b': 50}, 'correct', ['0{,}25', '-75\\%']),
-    spec('− 10 % puis − 15 % : 0,765 et − 23,5 %', 0, {'a': 10, 'b': 15}, 'correct', ['0{,}765', '-23{,}5\\%']),
-    spec('Erreur : taux global sans signe (36 %)', 0, {'a': 20, 'b': 20}, 'incorrect', ['0{,}64', '36\\%']),
+    spec('− 20 % puis − 20 % : 0,64 et − 36 %', 0, {'a': 20, 'b': 20}, 'correct', ['0{,}64', '-36']),
+    spec('− 20 % puis − 20 % : saisie au point', 0, {'a': 20, 'b': 20}, 'correct', ['0.64', '-36']),
+    spec('− 10 % puis − 30 % : 0,63 et − 37 %', 0, {'a': 10, 'b': 30}, 'correct', ['0{,}63', '-37']),
+    spec('− 50 % puis − 50 % : 0,25 et − 75 %', 0, {'a': 50, 'b': 50}, 'correct', ['0{,}25', '-75']),
+    spec('− 10 % puis − 15 % : 0,765 et − 23,5 %', 0, {'a': 10, 'b': 15}, 'correct', ['0{,}765', '-23{,}5']),
+    spec('Erreur : taux global sans signe (36 %)', 0, {'a': 20, 'b': 20}, 'incorrect', ['0{,}64', '36']),
     spec('Erreur : coefficient juste, taux additionnés − 40 %', 0, {'a': 20, 'b': 20}, 'incorrect',
-         ['0{,}64', '-40\\%'], MSG_P5_4),
+         ['0{,}64', '-40'], MSG_P5_4),
     spec('Erreur : coefficient juste, moyenne des taux − 20 %', 0, {'a': 20, 'b': 20}, 'incorrect',
-         ['0{,}64', '-20\\%'], MSG_P5_5),
+         ['0{,}64', '-20'], MSG_P5_5),
     spec('Erreur : coefficient juste, taux = 0,64', 0, {'a': 20, 'b': 20}, 'incorrect',
          ['0{,}64', '0{,}64'], MSG_P5_6),
     spec('Erreur : coefficient 0,6 (taux additionnés)', 0, {'a': 20, 'b': 20}, 'incorrect',
-         ['0{,}6', '-36\\%'], MSG_P5_1),
+         ['0{,}6', '-36'], MSG_P5_1),
     spec('Erreur : coefficient 1,6 (coefficients additionnés)', 0, {'a': 20, 'b': 20}, 'incorrect',
-         ['1{,}6', '-36\\%'], MSG_P5_2),
+         ['1{,}6', '-36'], MSG_P5_2),
     spec('Erreur : coefficient − 0,36 (taux donné pour le coefficient)', 0, {'a': 20, 'b': 20},
-         'incorrect', ['-0{,}36', '-36\\%'], MSG_P5_3),
+         'incorrect', ['-0{,}36', '-36'], MSG_P5_3),
 ]
 
 # =============================================================================================
