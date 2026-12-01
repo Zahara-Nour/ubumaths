@@ -93,3 +93,24 @@ describe('les inéquations dont le seuil dépasse 100', () => {
 		expect(solved('x > 99')).toBe('complete ]99 ; +∞[');
 	});
 });
+
+describe('revue : une valeur minuscule au-delà de 100 n’est pas un signe nul', () => {
+	// Avant la borne lointaine, le signe se lit ; au-delà, il reste inconnu
+	it.each([
+		['(x-100)*exp(-x)', ['negative', 'zero', 'unknown']],
+		['exp(-x)*(x-500)', ['negative', 'zero', 'unknown']],
+		['(x+150)*exp(x)', ['unknown', 'zero', 'positive']],
+		['(x-120)/(x^2+1)^5', ['negative', 'zero', 'unknown']]
+	])('%s', (custom, expected) => {
+		expect(signs(custom)).toEqual(expected);
+	});
+
+	it.each([['(x-100)*exp(-x) > 0'], ['exp(-x) < exp(-150)']])(
+		'%s : pas de « aucune solution »',
+		(custom) => {
+			const answer = solved(custom);
+			expect(answer).not.toBe('complete ∅');
+			expect(answer.startsWith('no-solution')).toBe(false);
+		}
+	);
+});

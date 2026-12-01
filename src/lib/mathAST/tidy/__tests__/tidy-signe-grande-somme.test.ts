@@ -64,7 +64,7 @@ describe('V163 : le signe d’une grande somme se lit en un passage', () => {
 	});
 
 	it('60 carrés sans constante : positive ou nulle, peut s’annuler', () => {
-		const sum = evenSum(60, multiply(number('3'), power(variable('n'), number('2'))));
+		const sum = evenSum(60, multiply(number('3'), power(variable('n'), number('2')), 'implicit'));
 		expect(cannotVanish(sum, undefined)).toBe(false);
 	});
 });

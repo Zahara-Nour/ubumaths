@@ -340,6 +340,22 @@ describe('V162 : un seuil au-delà de 100', () => {
 	});
 });
 
+describe('revue de V162 : une valeur minuscule au-delà de 100, refus et pas une réponse fausse', () => {
+	it.each([['.résoudre (x-100)*e^(-x) > 0'], ['.résoudre e^(-x) < e^(-150)']])('%s', (line) => {
+		const read = both(line, []);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.refus).toBe('Je ne sais pas encore résoudre cette inéquation.');
+		}
+	});
+
+	it('.variations de (x-101)e^(-x) : jamais « constante » sur ]102 ; +∞[', () => {
+		const read = both('.variations f', ['f(x) = (x-101)*e^(-x)']);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.output ?? '').toContain(']102 ; +∞[ : ?  (sens indéterminé)');
+		}
+	});
+});
+
 describe('R-L1 : solutions écartées', () => {
 	it('n^2-4n = 5 : −1 écarté', () => {
 		expectBoth('.résoudre u(n) = 5', QUADRATIC, {
