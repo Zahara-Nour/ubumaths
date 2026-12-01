@@ -6,6 +6,7 @@ couvre:
   - 'src/routes/api/student/{profile,age-declaration}/**'
   - 'src/routes/(protected)/dashboard/admin/{classes,schools,users,import-students,settings,backup,cours-particuliers}/**'
   - 'src/lib/server/private-lessons/**'
+  - 'src/lib/server/admin-user-classes.ts'
   - src/lib/server/validation/private-lessons.ts
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
