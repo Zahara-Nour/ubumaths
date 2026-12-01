@@ -1,28 +1,21 @@
 ---
 title: Lot d'outils `solide-repere` (outils 73, puis 74)
 date: 2026-11-30
-status: outil 73 livré (#3502, 2026-12-01) ; outil 74 codé sur sa branche, PR à ouvrir
+status: clos le 2026-12-01 — outils 73 (#3502) et 74 (#3512) livrés ; couleurs de la figure à geste validées par David
 ---
 
 # Lot `solide-repere` — repère de l'espace sans solide (73), vecteur à tracer avec droites, plans, repère (74)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, outil 74 commité sur sa branche, PR pas encore ouverte._
+_Mis à jour le 2026-12-01, chantier clos._
 
-- **État** : outil 74 codé, testé, vu à l'écran (§ 4) ; commit `4c19fe5f10` + fusion d'origin/main sur
-  `feat/outil-solide-repere-74`, revue corrigée, PR ouverte. Tests verts (1 466 serveur, 56 navigateur), `check:incremental`
-  0 erreur, cliquet tenu.
-- **Prochaine action** : revue faite et corrigée (§ 4) ; PR ouverte, `pnpm pr:merger <n>` à suivre. Après merge, sur
-  `main` : ligne 74 d'`outils-manquants.md` → « Livré » avec le n° de PR, et ce bloc.
-- **En attente de David** : avis sur les couleurs (§ 4, dernier point) — flèche de l'élève bleue comme les
-  droites, flèche juste verte comme le premier plan. Captures : `.captures/outil74/` du worktree.
-- **Pièges en cours** : la ligne « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque
-  merge : reprendre celle de `main` et y rajouter la sienne. Serveur de dev du worktree sur le port 5178.
-- **Worktree / branche** : `../ubumaths-wt-outil-solide-repere` · `feat/outil-solide-repere-74`.
+- **État** : clos. Outils 73 (#3502) et 74 (#3512) livrés ; David a vérifié les couleurs de la figure à geste
+  (flèche bleue de l'élève, flèche juste verte) le 2026-12-01 : « c'est bon ». Le durable est dans
+  `docs/systeme/ubumark.md`. · **Prochaine action** : aucune. · **Worktree / branche** : aucun.
 
 Sources : `outils-manquants.md` lignes 73 et 74 ; journal archivé
-[`solides-3d`](../archive/wip/solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
+[`solides-3d`](solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
 solide), § 21 (lot 7c, repère du solide), § 23-24 (lot 7e, point d'intersection). David, 2026-11-30 : tous
 les outils restants se font, même « le jour où un modèle en a besoin ».
 
