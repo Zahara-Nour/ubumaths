@@ -107,6 +107,19 @@ export function isExplicitSequence(state: EvalState, name: string): boolean {
 	return parameters !== undefined && parameters.length === 1 && parameters[0] === INDEX;
 }
 
+/**
+ * La formule en n d'une suite explicite, prête à calculer : les fonctions et
+ * les VALEURS de la session remplacées (`a := 2`, `u(n) = a n` → `2n`) ; `null`
+ * si `name` n'en est pas une.
+ */
+export function explicitSequenceBody(state: EvalState, name: string): MathNode | null {
+	if (!isExplicitSequence(state, name)) return null;
+	const expression = state.functions[name].expression;
+	// n est le rang, même si la session lui donne une valeur
+	const values = Object.fromEntries([...state.bindings].filter(([letter]) => letter !== INDEX));
+	return substitute(withFunctionsReplaced(expression, state), values);
+}
+
 /** u est-elle une suite de la session, explicite ou récurrente ? */
 function isSessionSequence(state: EvalState, name: string): boolean {
 	return state.recurrences.has(name) || isExplicitSequence(state, name);

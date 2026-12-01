@@ -37,7 +37,17 @@ import { toLatex } from '../../latex-generator';
 import { simplifyWithCondition } from '../../pedagogical-simplify/under-condition';
 import { concludeLimit, expressionBody } from './limit-answer';
 import { exactTermNode, writesDecimal } from './recurrence-exact';
-import { exactRationalOf, firstRankOf, RANK, ranksOf, type RankAnswer } from './integer-ranks';
+import {
+	exactRationalOf,
+	firstRankOf,
+	noFirstRankMessage,
+	RANK,
+	ranksOf,
+	studiedFromSentence,
+	type RankAnswer
+} from './integer-ranks';
+import type { Rational } from '../../normal/types';
+import { rationalToNode } from '../../common/numeric';
 
 // =============================================================================
 // Types
@@ -78,11 +88,6 @@ export function sequenceNamed(argument: string): string | null {
 	return match === null ? null : match[1];
 }
 
-/** Le refus d'une suite dont on ne trouve pas de premier rang. */
-export function noFirstRankMessage(name: string): string {
-	return `Je ne sais pas calculer les termes de ${name} : je ne trouve pas son premier rang.`;
-}
-
 /**
  * Les variations de la suite `name` de formule `body` (en n) : la différence
  * en LaTeX (la réponse), la conclusion et la limite (la note) — ou le refus.
@@ -103,7 +108,9 @@ export function sequenceVariations(name: string, body: MathNode): RankAnswer {
 		};
 	}
 	const limit = limitSentence(name, body);
-	const note = limit === null ? conclusion : `${conclusion} ${limit}`;
+	const note = [studiedFromSentence(name, first), conclusion, limit]
+		.filter((sentence): sentence is string => sentence !== null)
+		.join(' ');
 	const written = relation(
 		'=',
 		subtract(func(name, [add(variable(RANK), number('1'))]), func(name, [variable(RANK)])),
@@ -142,26 +149,28 @@ function simplified(node: MathNode): MathNode {
 }
 
 /**
- * Une seule base a > 0, a ≠ 1, à des puissances n + k : a^(n+k) = a^k · A, où
- * A = a^n > 0. Différence homogène en A (`(0,5 − 1)A`) : son signe est celui du
- * facteur. `null` : pas de telle base, ou une puissance d'une autre forme.
+ * Une seule base a > 0, a ≠ 1, à des puissances linéaires c·n + k :
+ * a^(c·n+k) = a^k · A, où A = a^(c·n) > 0 (`2^(n+1)`, `10^(-n)`, `2^(-n)`).
+ * Différence homogène en A (`(0,5 − 1)A`) : son signe est celui du facteur.
+ * `null` : pas de telle base, ou une puissance d'une autre forme.
  */
 function geometricDifference(
 	body: MathNode
 ): { readonly shown: MathNode; readonly signed: MathNode } | null {
-	const base = singlePositiveBase(body);
-	if (base === null) return null;
+	const found = singlePositiveBase(body);
+	if (found === null) return null;
+	const { base, slope } = found;
 	const factor = variable(POWER_FACTOR);
 	const withFactor = (node: MathNode): MathNode | null => {
 		let failed = false;
 		const replaced = mapNode(node, (n) => {
 			if (!isSuperscript(n) || toCustom(n.base) !== toCustom(base)) return n;
-			const shift = simplified(subtract(n.superscript, variable(RANK)));
-			if (getVariables(shift).size > 0) {
+			const linear = linearExponent(n.superscript);
+			if (linear === null || !sameRational(linear.slope, slope)) {
 				failed = true;
 				return n;
 			}
-			return multiply(power(base, shift), factor, 'dot');
+			return multiply(power(base, linear.constant), factor, 'dot');
 		});
 		return failed ? null : replaced;
 	};
@@ -169,7 +178,10 @@ function geometricDifference(
 	const next = withFactor(nextTerm(body));
 	if (now === null || next === null) return null;
 	const inFactor = simplified(subtract(next, now));
-	const geometric = power(base, variable(RANK));
+	const exponent = sameRational(slope, { n: 1n, d: 1n })
+		? variable(RANK)
+		: simplified(multiply(rationalToNode(slope), variable(RANK), 'implicit'));
+	const geometric = power(base, exponent);
 	const atZero = exactRationalOf(simplified(substitute(inFactor, { [POWER_FACTOR]: number('0') })));
 	// Pas homogène (`2^n + n`) : la différence, a^n rendu
 	if (atZero === null || atZero.n !== 0n) {
@@ -182,12 +194,36 @@ function geometricDifference(
 	return { shown, signed: rest };
 }
 
-/** La base a > 0, a ≠ 1, sans lettre, de toutes les puissances en n de la formule — une seule. */
-function singlePositiveBase(body: MathNode): MathNode | null {
+/** Un exposant c·n + k (c rationnel non nul, k sans lettre), ou `null`. */
+function linearExponent(
+	exponent: MathNode
+): { readonly slope: Rational; readonly constant: MathNode } | null {
+	const at = (rank: number) => substitute(exponent, { [RANK]: number(String(rank)) });
+	const [zero, one, two] = [at(0), at(1), at(2)].map(exactRationalOf);
+	if (zero === null || one === null || two === null) return null;
+	const slope = minus(one, zero);
+	// Linéaire : la pente se retrouve entre 1 et 2
+	if (slope.n === 0n || !sameRational(minus(two, one), slope)) return null;
+	return { slope, constant: simplified(at(0)) };
+}
+
+function minus(a: Rational, b: Rational): Rational {
+	return { n: a.n * b.d - b.n * a.d, d: a.d * b.d };
+}
+
+function sameRational(a: Rational, b: Rational): boolean {
+	return a.n * b.d === b.n * a.d;
+}
+
+/** La base a > 0, a ≠ 1, sans lettre, de toutes les puissances en n — une seule, une seule pente. */
+function singlePositiveBase(
+	body: MathNode
+): { readonly base: MathNode; readonly slope: Rational } | null {
 	const bases = new Map<string, MathNode>();
 	mapNode(body, (n) => {
-		if (isSuperscript(n) && getVariables(n.superscript).has(RANK))
+		if (isSuperscript(n) && getVariables(n.superscript).has(RANK)) {
 			bases.set(toCustom(n.base), n.base);
+		}
 		return n;
 	});
 	if (bases.size !== 1) return null;
@@ -199,7 +235,16 @@ function singlePositiveBase(body: MathNode): MathNode | null {
 	} catch {
 		return null;
 	}
-	return Number.isFinite(value) && value > 0 && value !== 1 ? base : null;
+	if (!Number.isFinite(value) || value <= 0 || value === 1) return null;
+	// La pente de la première puissance ; `withFactor` vérifie les autres
+	let slope: Rational | null = null;
+	mapNode(body, (n) => {
+		if (slope === null && isSuperscript(n) && getVariables(n.superscript).has(RANK)) {
+			slope = linearExponent(n.superscript)?.slope ?? null;
+		}
+		return n;
+	});
+	return slope === null ? null : { base, slope };
 }
 
 // =============================================================================
@@ -311,17 +356,22 @@ function monotonyPhrase(name: string, body: MathNode, run: SignRun, index: numbe
 	return `${word} du rang ${from} au rang ${to + 1}`;
 }
 
-/** Décroissante puis croissante : le plus petit terme ; l'inverse : le plus grand. */
+/**
+ * Décroissante puis croissante : le plus petit terme ; l'inverse : le plus
+ * grand. Un palier entre les deux (`u(3) = u(4) = 12`) : les deux termes.
+ */
 function extremumPhrase(name: string, body: MathNode, runs: readonly SignRun[]): string | null {
-	if (runs.length !== 2) return null;
-	const [before, after] = runs;
-	const rank = after.from;
-	if (before.sign === 'negative' && after.sign === 'positive') {
-		return `plus petit terme ${name}(${rank}) = ${termShown(body, rank)}`;
-	}
-	if (before.sign === 'positive' && after.sign === 'negative') {
-		return `plus grand terme ${name}(${rank}) = ${termShown(body, rank)}`;
-	}
+	const flat = runs.length === 3 && runs[1].sign === 'zero' && runs[1].from === runs[1].to;
+	if (runs.length !== 2 && !flat) return null;
+	const before = runs[0];
+	const after = runs[runs.length - 1];
+	const rank = flat ? runs[1].from : after.from;
+	const value = termShown(body, rank);
+	const terms = flat
+		? `${name}(${rank}) = ${name}(${rank + 1}) = ${value}`
+		: `${name}(${rank}) = ${value}`;
+	if (before.sign === 'negative' && after.sign === 'positive') return `plus petit terme ${terms}`;
+	if (before.sign === 'positive' && after.sign === 'negative') return `plus grand terme ${terms}`;
 	return null;
 }
 

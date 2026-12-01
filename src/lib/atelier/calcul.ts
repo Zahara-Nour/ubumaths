@@ -19,7 +19,7 @@ import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-re
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
-import { variable } from '#lib/mathAST/factory.ts';
+import { opposite, variable } from '#lib/mathAST/factory.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
 	citedReciprocalInterval,
@@ -196,8 +196,8 @@ import {
 	withCallNotation
 } from '#lib/mathAST/cli/core/session-sequences.ts';
 import {
-	firstRankOf,
 	RANK,
+	rankSetting,
 	rankSubscriptsAsCalls,
 	sequencesCalledAtRank,
 	solveOnRanks
@@ -606,9 +606,16 @@ function recurrenceTermsIn(
 		return `(${Number(term.value.toPrecision(15))})`;
 	});
 	if (failure !== null) return { ok: false, message: failure };
-	// Le terme tapé seul (`u(12)`) se montre tel quel : `≈ 1,04438888141315 × 10^1233`
-	const alone = scientific !== null && /^\s*[A-Za-z](?:_\d+)?\s*\([^()]*\)\s*$/.test(input);
-	return { ok: true, text, approximate, scientific: alone ? scientific : null };
+	// Le terme tapé seul (`u(12)`), ou son opposé (`-u(12)`), se montre tel quel :
+	// `≈ 1,04438888141315 × 10^1233`, comme au registre
+	const alone = /^\s*(-?)\s*[A-Za-z](?:_\d+)?\s*\([^()]*\)\s*$/.exec(input);
+	const shown =
+		scientific === null || alone === null
+			? null
+			: alone[1] === '-'
+				? opposite(scientific)
+				: scientific;
+	return { ok: true, text, approximate, scientific: shown };
 }
 
 /**
@@ -2188,6 +2195,10 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 	return sequenceCommand(session, input) ?? runEngineCommand(session, input);
 }
 
+/** Le refus d'une ligne sur les rangs qui garde une autre lettre que n. */
+const OTHER_LETTERS_ON_RANKS =
+	'Je ne sais pas résoudre sur les rangs une ligne qui a une autre lettre que n.';
+
 /** Une suite explicite de l'atelier, prête à calculer ? */
 function isExplicitSequenceIn(atelier: Atelier, name: string): boolean {
 	const object = atelier.get(name);
@@ -2242,19 +2253,16 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 			? undefined
 			: parseCommandExpression(substituted.replace(/<-/g, '< -')).ast;
 	if (relation === undefined || !isRelation(relation)) return null;
-	const ranks = names.map((n) => {
+	const bodies = names.flatMap((n) => {
 		const body = substitutedAstOf(atelier, n);
-		return body.ok ? firstRankOf(body.ast) : null;
+		return body.ok ? [{ name: n, body: body.ast }] : [];
 	});
-	if (ranks.some((rank) => rank === null)) return null;
-	let within: Domain | null = null;
-	if (reading.args.interval !== null) {
-		const read = parseStudentDomain(reading.args.interval, RANK);
-		if (!read.success) return null;
-		within = read.domain;
-	}
-	const answer = solveOnRanks(relation, Math.max(...ranks.map((rank) => rank ?? 0)), within);
-	if (answer === null) return null;
+	const setting = rankSetting(bodies, reading.args.interval);
+	if (!setting.ok) return { kind: 'refus', message: setting.message };
+	const answer = solveOnRanks(relation, setting.value);
+	// Seul le seuil en ln garde la réponse du moteur (R-L4) ; jamais de repli sur ℝ
+	if (answer === 'threshold') return null;
+	if (answer === 'letters') return { kind: 'refus', message: OTHER_LETTERS_ON_RANKS };
 	if (!answer.ok) return { kind: 'refus', message: answer.message };
 	// Les étapes de la résolution sur ℝ, puis la réponse sur les rangs
 	const solved = runEngineCommand(session, `${typedLine.slice(0, space)} ${argument}`);
@@ -3615,10 +3623,6 @@ const APPROXIMATE_UNIT_LATEX: Readonly<Record<string, string>> = {
 	rad: '\\mathrm{rad}'
 };
 
-/**
- * La valeur décimale d'un résultat, 4 décimales (`≈ 0,7071` du mode décimal),
- * unité comprise (`36.8699 °`, un angle — décision de David, 2026-10-18), ou `null`.
- */
 /** La valeur approchée d'un nombre qu'un flottant ne tient plus, tirée de sa valeur exacte. */
 function largeApproximationOf(
 	ast: MathNode
@@ -3629,6 +3633,10 @@ function largeApproximationOf(
 	return { text: toCustom(shown), latex: toLatex(shown) };
 }
 
+/**
+ * La valeur décimale d'un résultat, 4 décimales (`≈ 0,7071` du mode décimal),
+ * unité comprise (`36.8699 °`, un angle — décision de David, 2026-10-18), ou `null`.
+ */
 function approximationOf(
 	ast: MathNode | undefined
 ): { readonly text: string; readonly latex: string } | null {

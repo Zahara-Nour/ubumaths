@@ -49,6 +49,12 @@ export const MAX_LARGE_TERM_CHARACTERS = 20_000;
 /** Les chiffres significatifs d'un terme approché, comme les autres (`toPrecision(15)`). */
 const SIGNIFICANT_DIGITS = 15n;
 
+/** Une croissance d'au moins ×1,5 par terme se prolonge pour prévoir le suivant. */
+const GROWTH = 1.5;
+
+/** La prévision doit dépasser la borne de 20 % pour arrêter : « sûrement ». */
+const MARGIN = 1.2;
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -68,13 +74,30 @@ export function exactRecurrenceTerm(
 ): Rational | null {
 	const { step, indexName, previousName, firstIndex, firstTerm } = recurrence;
 	let value = readable(firstTerm, maxCharacters);
+	let previousSize = 0;
 	for (let n = firstIndex; value !== null && n < rank; n++) {
+		// Une taille qui se multiplie (`u(n)^2/3`) : le terme suivant dépassera
+		// sûrement la borne — on s'arrête AVANT de le calculer, il coûterait cher
+		const size = sizeOf(value);
+		if (
+			previousSize > 0 &&
+			size >= GROWTH * previousSize &&
+			size * (size / previousSize) > maxCharacters * MARGIN
+		) {
+			return null;
+		}
+		previousSize = size;
 		value = readable(
 			substitute(step, { [indexName]: number(String(n)), [previousName]: rationalToNode(value) }),
 			maxCharacters
 		);
 	}
 	return value;
+}
+
+/** Les chiffres d'une fraction, numérateur et dénominateur. */
+function sizeOf(value: Rational): number {
+	return value.n.toString().length + (value.d === 1n ? 0 : value.d.toString().length);
 }
 
 /**
@@ -162,8 +185,7 @@ function readable(node: MathNode, maxCharacters: number): Rational | null {
 		return null;
 	}
 	if (value === null || value.d === 0n) return null;
-	const characters = value.n.toString().length + (value.d === 1n ? 0 : value.d.toString().length);
-	return characters > maxCharacters ? null : value;
+	return sizeOf(value) > maxCharacters ? null : value;
 }
 
 /** Une des écritures porte-t-elle un nombre à virgule (`0,5u(n)+3`) ? */

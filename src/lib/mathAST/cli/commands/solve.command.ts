@@ -50,8 +50,8 @@ import { hasDecimalLiteral } from '../../tidy/decimal';
 import { solveInequality } from '../../solve/inequality';
 import { formatInterval } from '../../domain/format';
 import { parse } from '../core/pipeline';
-import { isExplicitSequence } from '../core/session-sequences';
-import { firstRankOf, RANK, sequencesCalledAtRank, solveOnRanks } from '../core/integer-ranks';
+import { explicitSequenceBody, isExplicitSequence } from '../core/session-sequences';
+import { RANK, rankSetting, sequencesCalledAtRank, solveOnRanks } from '../core/integer-ranks';
 import { solve, type SolvingVerbosity, SolveError, unwrapGroupingMembers } from '../../solve';
 import { isSolverFailure } from '../../solve/types';
 import {
@@ -1086,8 +1086,10 @@ export class SolveCommand extends BaseCommand {
 		const solvable: RelationNode = isRelation(inRadians) ? inRadians : relation;
 		// Une ligne qui appelle une suite explicite (`u(n) = 11`, `u_n > 100`) : n est
 		// un rang entier (PR « n entier ») ; `null` — la réponse sur ℝ, comme avant
+		// Décidé par la ligne (une suite appelée au rang n), pas par la lettre devinée :
+		// `u(n) = 5` avec u constante n'a plus de lettre
 		const ranked =
-			chosen.variable === RANK
+			explicitVariable === null || explicitVariable === RANK
 				? this.solveOnSequenceRanks(expression, solvable, reading.args.interval, ctx)
 				: null;
 		if (ranked !== null) return ranked;
@@ -1116,29 +1118,22 @@ export class SolveCommand extends BaseCommand {
 	): CommandResult | null {
 		const state = ctx.evalState;
 		if (state === undefined) return null;
-		const names = sequencesCalledAtRank(typed, (name) => isExplicitSequence(state, name));
-		if (names.length === 0) return null;
-		const ranks = names.map((name) => {
-			const body = parse(`${name}(n)`, { evalState: state, expandFunctions: true }).ast;
-			return body === undefined ? null : firstRankOf(body);
+		const sequences = sequencesCalledAtRank(typed, (name) => isExplicitSequence(state, name)).map(
+			(name) => ({ name, body: explicitSequenceBody(state, name) })
+		);
+		if (sequences.length === 0) return null;
+		const refused = (message: string): CommandResult => ({
+			success: false,
+			output: '',
+			error: { code: EQUATION_UNSOLVED, message }
 		});
-		if (ranks.some((rank) => rank === null)) return null;
-		const first = Math.max(...ranks.map((rank) => rank ?? 0));
-		let within: Domain | null = null;
-		if (interval !== null) {
-			const read = parseStudentDomain(interval, RANK);
-			if (!read.success) return null;
-			within = read.domain;
-		}
-		const answer = solveOnRanks(relation, first, within);
-		if (answer === null) return null;
-		if (!answer.ok) {
-			return {
-				success: false,
-				output: '',
-				error: { code: EQUATION_UNSOLVED, message: answer.message }
-			};
-		}
+		const bodies = sequences.flatMap(({ name, body }) => (body === null ? [] : [{ name, body }]));
+		const setting = rankSetting(bodies, interval);
+		if (!setting.ok) return refused(setting.message);
+		const answer = solveOnRanks(relation, setting.value);
+		// Un seuil en ln, un paramètre : la réponse (ou le refus) du moteur
+		if (answer === 'threshold' || answer === 'letters') return null;
+		if (!answer.ok) return refused(answer.message);
 		return {
 			success: true,
 			output: answer.text,

@@ -13,6 +13,8 @@ import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput, type CalcResult } from '../calcul';
 import { resolveCommand } from '../commands';
+import { parse } from '#lib/mathAST/cli/core/pipeline.ts';
+import { firstRankOf } from '#lib/mathAST/cli/core/integer-ranks.ts';
 
 // =============================================================================
 // Décor
@@ -148,7 +150,7 @@ describe('V-L1 : la différence s’annule en un rang entier', () => {
 	it('n^2-5n : u(2) = u(3) = −6', () => {
 		expectBoth('.variations u', ['u(n) = n^2-5n'], {
 			reponse: `${DIFFERENCE}2 n - 4`,
-			note: "u(n+1) − u(n) < 0 pour n ≤ 1, = 0 pour n = 2, > 0 pour n ≥ 3 : u est décroissante jusqu'au rang 2, u(2) = u(3) = -6, croissante à partir du rang 3. Limite en +∞ : +∞."
+			note: "u(n+1) − u(n) < 0 pour n ≤ 1, = 0 pour n = 2, > 0 pour n ≥ 3 : u est décroissante jusqu'au rang 2, u(2) = u(3) = -6, croissante à partir du rang 3 ; plus petit terme u(2) = u(3) = -6. Limite en +∞ : +∞."
 		});
 	});
 });
@@ -156,7 +158,7 @@ describe('V-L1 : la différence s’annule en un rang entier', () => {
 describe('V-L2 : 1/n, étudiée à partir du rang 1', () => {
 	it('décroissante, de limite 0', () => {
 		expectBoth('.variations u', ['u(n) = 1/n'], {
-			note: 'u(n+1) − u(n) < 0 pour tout n ≥ 1 : u est décroissante. Limite en +∞ : 0.'
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas. u(n+1) − u(n) < 0 pour tout n ≥ 1 : u est décroissante. Limite en +∞ : 0."
 		});
 	});
 });
@@ -281,7 +283,10 @@ describe('R-L2 : aucun rang, tous les rangs', () => {
 	});
 
 	it('1/n > 0 : tous les rangs (à partir du rang 1)', () => {
-		expectBoth('.résoudre u(n) > 0', ['u(n) = 1/n'], { reponse: '\\text{tous les rangs}' });
+		expectBoth('.résoudre u(n) > 0', ['u(n) = 1/n'], {
+			reponse: '\\text{tous les rangs}',
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas."
+		});
 	});
 });
 
@@ -387,5 +392,122 @@ describe('A-N1 : `f(x) = 0` quand f existe, dans l’Atelier', () => {
 
 	it('pas de note à la première définition', () => {
 		expect(note('f(x) = x^2', [])).toBeUndefined();
+	});
+});
+
+// =============================================================================
+// Revue de la PR « n entier »
+// =============================================================================
+
+describe('revue 1 : une valeur de la session dans la formule', () => {
+	it('`a := 2`, `u(n) = a n` (Atelier : `a = 2`)', () => {
+		const reg = ['a := 2', 'u(n) = a n'];
+		const at = ['a = 2', 'u(n) = a n'];
+		const note = 'u(n+1) − u(n) > 0 pour tout n : u est croissante. Limite en +∞ : +∞.';
+		for (const side of [registre('.variations u', reg), shown(atelier('.variations u', at))]) {
+			expect(side).toMatchObject({ reponse: `${DIFFERENCE}2`, note });
+		}
+		expect(registre('.résoudre u(n) > 7', reg).reponse).toBe('n \\geq 4');
+		expect(shown(atelier('.résoudre u(n) > 7', at)).reponse).toBe('n \\geq 4');
+	});
+});
+
+describe('revue 2 : une suite constante', () => {
+	it.each([
+		['.résoudre u(n) = 5', '\\text{tous les rangs}'],
+		['.résoudre u(n) > 4', '\\text{tous les rangs}'],
+		['.résoudre u(n) = 4', '\\text{aucun rang}']
+	])('%s', (line, expected) => {
+		expectBoth(line, ['u(n) = 5'], { reponse: expected });
+	});
+});
+
+describe('revue 3 : un premier rang qui n’est pas 0 se voit', () => {
+	it('√(n−2) < 3 → 2 ≤ n ≤ 10', () => {
+		expectBoth('.résoudre u(n) < 3', ['u(n) = sqrt(n-2)'], {
+			reponse: '2 \\leq n \\leq 10',
+			note: "u est étudiée à partir du rang 2 : u(1) n'existe pas."
+		});
+	});
+
+	it('ln(n) < 1 → 1 ≤ n ≤ 2', () => {
+		expectBoth('.résoudre u(n) < 1', ['u(n) = ln(n)'], {
+			reponse: '1 \\leq n \\leq 2',
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas."
+		});
+	});
+
+	it('`.variations` de 1/(n−3) le dit aussi', () => {
+		expectBoth('.variations u', ['u(n) = 1/(n-3)'], {
+			note: "u est étudiée à partir du rang 4 : u(3) n'existe pas. u(n+1) − u(n) < 0 pour tout n ≥ 4 : u est décroissante. Limite en +∞ : 0."
+		});
+	});
+
+	it('1/(n²−5n+6) : le premier rang lu sur l’ensemble, après le dernier terme inexistant', () => {
+		expectBoth('.résoudre u(n) > 0', ['u(n) = 1/(n^2-5n+6)'], {
+			reponse: '\\text{tous les rangs}',
+			note: "u est étudiée à partir du rang 4 : u(3) n'existe pas."
+		});
+	});
+});
+
+describe('revue 4 : le premier rang au-delà des termes calculés', () => {
+	it('1/(n−250) commence au rang 251', () => {
+		const body = parse('1/(n-250)').ast;
+		expect(body && firstRankOf(body)).toBe(251);
+	});
+});
+
+describe('revue 4 : ce que les rangs ne savent pas, refusé des deux côtés', () => {
+	it.each([
+		['.résoudre u(n) > 1000000', ['u(n) = n^2']],
+		['.résoudre u(n) < 1/100', ['u(n) = 1/n']],
+		['.résoudre u(n) < 0', ['u(n) = 1/(n-250)']]
+	])('%s', (line, setup) => {
+		const read = both(line, setup);
+		expect(read.atelier.reponse).toBeUndefined();
+		expect(read.atelier.refus).toBeDefined();
+		expect(read.atelier.refus).toBe(read.registre.refus);
+	});
+
+	it('`.variations` : pas de premier rang garanti, refus des deux côtés', () => {
+		expectBoth('.variations u', ['u(n) = tan(n)'], {
+			refus: 'Je ne sais pas calculer les termes de u : je ne trouve pas son premier rang.'
+		});
+	});
+});
+
+describe('revue 6 : l’opposé d’un terme trop grand', () => {
+	it('-u(12) : 15 chiffres des deux côtés', () => {
+		expectBoth('-u(12)', ['u(n+1) = u(n)^2', 'u(0) = 2'], {
+			reponse: '\\approx -1{,}04438888141315 \\times 10^{1233}'
+		});
+	});
+});
+
+describe('revue 8 : un palier au sommet', () => {
+	it('-n^2+7n : plus grand terme u(3) = u(4) = 12', () => {
+		expectBoth('.variations u', ['u(n) = -n^2+7n'], {
+			reponse: `${DIFFERENCE}-2 n + 6`,
+			note: "u(n+1) − u(n) > 0 pour n ≤ 2, = 0 pour n = 3, < 0 pour n ≥ 4 : u est croissante jusqu'au rang 3, u(3) = u(4) = 12, décroissante à partir du rang 4 ; plus grand terme u(3) = u(4) = 12. Limite en +∞ : −∞."
+		});
+	});
+});
+
+describe('revue 10 : un terme hors de portée se refuse vite', () => {
+	it('u(n+1) = u(n)^2/3 + 1/7, u(0) = 5 : u(15)', () => {
+		const start = Date.now();
+		expectBoth('u(15)', ['u(n+1) = u(n)^2/3 + 1/7', 'u(0) = 5'], {
+			refus: 'u(15) est trop grand pour être calculé.'
+		});
+		expect(Date.now() - start).toBeLessThan(300);
+	});
+});
+
+describe('revue 11 : 10^(-n), 2^(-n) sont géométriques', () => {
+	it.each([['10^(-n)'], ['2^(-n)']])('%s est décroissante, de limite 0', (body) => {
+		expectBoth('.variations u', [`u(n) = ${body}`], {
+			note: 'u(n+1) − u(n) < 0 pour tout n : u est décroissante. Limite en +∞ : 0.'
+		});
 	});
 });

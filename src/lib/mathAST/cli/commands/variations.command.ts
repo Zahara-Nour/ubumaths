@@ -28,7 +28,7 @@ import { BaseCommand } from './base-command';
 import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { parse } from '../core/pipeline';
-import { isExplicitSequence } from '../core/session-sequences';
+import { explicitSequenceBody } from '../core/session-sequences';
 import { sequenceNamed, sequenceVariations } from '../core/sequence-variations';
 import {
 	bareFunctionMessage,
@@ -129,9 +129,10 @@ export class VariationsCommand extends BaseCommand {
 	private sequenceVariations(input: string, ctx: CommandContext): CommandResult | null {
 		const name = sequenceNamed(input);
 		const state = ctx.evalState;
-		if (name === null || state === undefined || !isExplicitSequence(state, name)) return null;
-		const body = parse(`${name}(n)`, { evalState: state, expandFunctions: true }).ast;
-		if (body === undefined) return null;
+		if (name === null || state === undefined) return null;
+		// Les valeurs de la session remplacées : `a := 2`, `u(n) = a n`
+		const body = explicitSequenceBody(state, name);
+		if (body === null) return null;
 		const answer = sequenceVariations(name, body);
 		if (!answer.ok) {
 			return {

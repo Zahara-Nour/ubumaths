@@ -28,6 +28,8 @@ import { solve } from '../../solve';
 import { isSolverFailure } from '../../solve/types';
 import { solveInequality } from '../../solve/inequality';
 import { intersect } from '../../domain/algebra';
+import { computeDomain } from '../../domain/compute';
+import { parseStudentDomain } from '../../domain/validation/parse-student-domain';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
 import { inequalityThresholdText, logarithmicBounds } from '../commands/solve-latex';
 
@@ -67,10 +69,7 @@ type IntegerReading =
 /** La lettre du rang. */
 export const RANK = 'n';
 
-/** Le premier rang cherché ne va pas au-delà (`1/n` → 1, `√(n−3)` → 3). */
-const MAX_FIRST_RANK = 20;
-
-/** Les termes vérifiés pour dire qu'à partir d'un rang, tous existent. */
+/** Les premiers termes calculés pour confirmer le premier rang lu sur l'ensemble. */
 const CHECKED_TERMS = 200;
 
 /** Écart sous lequel un flottant ne tranche pas entre un entier et un voisin. */
@@ -116,28 +115,83 @@ export function rankSubscriptsAsCalls(text: string, names: readonly string[]): s
 }
 
 /**
- * Le premier rang d'une suite explicite : 0, ou le premier rang à partir duquel
- * tous les termes existent (`1/n` → 1, décision (1) de David) ; `null` si les
- * termes ne se calculent pas (une lettre sans valeur) ou si aucun rang
- * jusqu'à 20 ne convient.
+ * Le premier rang d'une suite explicite : 0, ou le rang qui suit le DERNIER
+ * terme qui n'existe pas (`1/n` → 1, `√(n−2)` → 2, `1/(n−250)` → 251 ;
+ * décision (1) de David), lu sur l'ensemble de définition de la formule — pas
+ * sur quelques termes calculés. `null` : on ne peut pas le garantir (ensemble
+ * non établi ou périodique, lettre sans valeur, terme qui ne se calcule pas).
  */
 export function firstRankOf(body: MathNode): number | null {
-	let term: (rank: number) => number;
+	let domain: Domain;
 	try {
-		const compiled = compile(body);
-		term = (rank) => compiled({ [RANK]: rank });
-		term(0);
+		const read = computeDomain(body, RANK);
+		if (read.unresolved !== undefined && read.unresolved.length > 0) return null;
+		domain = read.domain;
 	} catch {
 		return null;
 	}
-	for (let first = 0; first <= MAX_FIRST_RANK; first++) {
-		let every = true;
-		for (let rank = first; every && rank < first + CHECKED_TERMS; rank++) {
-			every = Number.isFinite(term(rank));
+	const runs = ranksOf(domain, 0);
+	const last = runs?.at(-1);
+	if (last === undefined || last.to !== Infinity) return null;
+	const first = last.from;
+	// Le calcul confirme : les premiers termes se calculent bien
+	try {
+		const compiled = compile(body);
+		for (let rank = first; rank < first + CHECKED_TERMS; rank++) {
+			if (!Number.isFinite(compiled({ [RANK]: rank }))) return null;
 		}
-		if (every) return first;
+	} catch {
+		return null;
 	}
-	return null;
+	return first;
+}
+
+/** Le refus d'une suite dont on ne peut pas garantir le premier rang. */
+export function noFirstRankMessage(name: string): string {
+	return `Je ne sais pas calculer les termes de ${name} : je ne trouve pas son premier rang.`;
+}
+
+/** « u est étudiée à partir du rang 4 : u(3) n'existe pas. », si le premier rang n'est pas 0. */
+export function studiedFromSentence(name: string, first: number): string | null {
+	return first === 0
+		? null
+		: `${name} est étudiée à partir du rang ${first} : ${name}(${first - 1}) n'existe pas.`;
+}
+
+/** Où chercher les rangs : le premier, l'intervalle tapé, et la phrase qui dit le premier. */
+export interface RankSetting {
+	readonly first: number;
+	readonly within: Domain | null;
+	readonly note: string | null;
+}
+
+/**
+ * Les rangs d'une ligne qui appelle les suites `sequences` (`u(n) = v(n)` :
+ * le plus grand des premiers rangs), dans `dans [a;b]` s'il est tapé. Partagé
+ * par `.résoudre` au registre et dans l'Atelier.
+ */
+export function rankSetting(
+	sequences: readonly { readonly name: string; readonly body: MathNode }[],
+	interval: string | null
+):
+	| { readonly ok: true; readonly value: RankSetting }
+	| { readonly ok: false; readonly message: string } {
+	let first = 0;
+	let note: string | null = null;
+	for (const { name, body } of sequences) {
+		const rank = firstRankOf(body);
+		if (rank === null) return { ok: false, message: noFirstRankMessage(name) };
+		if (rank > first) [first, note] = [rank, studiedFromSentence(name, rank)];
+	}
+	let within: Domain | null = null;
+	if (interval !== null) {
+		const read = parseStudentDomain(interval, RANK);
+		if (!read.success) {
+			return { ok: false, message: `Je n'ai pas su lire l'intervalle « ${interval.trim()} ».` };
+		}
+		within = read.domain;
+	}
+	return { ok: true, value: { first, within, note } };
 }
 
 // =============================================================================
@@ -301,7 +355,10 @@ function runWritten(run: RankRun, first: number): { latex: string; text: string 
 	const { from, to } = run;
 	if (from === to) return { latex: `${RANK} = ${from}`, text: `${RANK} = ${from}` };
 	if (to === Infinity) return { latex: `${RANK} \\geq ${from}`, text: `${RANK} ≥ ${from}` };
-	if (from === first) return { latex: `${RANK} \\leq ${to}`, text: `${RANK} ≤ ${to}` };
+	// Le premier rang se voit quand il n'est pas 0 : `2 ≤ n ≤ 10`, pas `n ≤ 10`
+	if (from === first && first === 0) {
+		return { latex: `${RANK} \\leq ${to}`, text: `${RANK} ≤ ${to}` };
+	}
 	return {
 		latex: `${from} \\leq ${RANK} \\leq ${to}`,
 		text: `${from} ≤ ${RANK} ≤ ${to}`
@@ -313,39 +370,50 @@ function runWritten(run: RankRun, first: number): { latex: string; text: string 
 // =============================================================================
 
 /**
- * La relation (en n, suites remplacées par leur formule) résolue sur les rangs
- * entiers ≥ `first`, dans `within` s'il est tapé (`dans [0;200]`). `null` :
- * la ligne garde la réponse du moteur — il ne sait pas résoudre (son refus
- * fait foi), la relation a d'autres lettres, ou c'est un seuil en ln (tranché).
+ * Ce que rend `solveOnRanks` : la réponse sur les rangs (ou son refus), ou la
+ * main laissée au moteur — `'threshold'` : un seuil en ln, écrit par le moteur
+ * (R-L4, tranché) ; `'letters'` : une autre lettre que n (un paramètre).
  */
-export function solveOnRanks(
-	relation: RelationNode,
-	first: number,
-	within: Domain | null
-): RankAnswer | null {
+export type RankSolve = RankAnswer | 'threshold' | 'letters';
+
+/** Les refus de `.résoudre`, mot pour mot (`solve.command.ts`). */
+const EQUATION_UNSOLVED = 'Je ne sais pas encore résoudre cette équation.';
+const INEQUALITY_UNSOLVED = 'Je ne sais pas encore résoudre cette inéquation.';
+
+/**
+ * La relation (en n, suites remplacées par leur formule) résolue sur les rangs
+ * entiers ≥ `first`, dans `within` s'il est tapé (`dans [0;200]`). Ce que le
+ * moteur ne sait pas résoudre est refusé : jamais de réponse sur ℝ.
+ */
+export function solveOnRanks(relation: RelationNode, setting: RankSetting): RankSolve {
 	const letters = getVariables(relation);
-	if ([...letters].some((letter) => letter !== RANK)) return null;
-	return relation.relation === '='
-		? equationOnRanks(relation, first, within)
-		: inequalityOnRanks(relation, first, within);
+	if ([...letters].some((letter) => letter !== RANK)) return 'letters';
+	const solved =
+		relation.relation === '='
+			? equationOnRanks(relation, setting.first, setting.within)
+			: inequalityOnRanks(relation, setting.first, setting.within);
+	if (typeof solved === 'string' || !solved.ok || setting.note === null) return solved;
+	const note = solved.note === undefined ? setting.note : `${setting.note} ${solved.note}`;
+	return { ...solved, note };
 }
 
 function inequalityOnRanks(
 	relation: RelationNode,
 	first: number,
 	within: Domain | null
-): RankAnswer | null {
+): RankAnswer | 'threshold' {
+	const unsolved = { ok: false as const, message: INEQUALITY_UNSOLVED };
 	let solution: Domain;
 	try {
 		const result = solveInequality(relation, { variable: RANK });
-		if (result.status === 'partial') return null;
+		if (result.status === 'partial') return unsolved;
 		solution = result.solution;
 	} catch {
-		return null;
+		return unsolved;
 	}
 	// Le seuil en ln reste écrit par le moteur (R-L4, tranché)
 	if (inequalityThresholdText(solution, RANK) !== null || logarithmicBounds(solution).length > 0) {
-		return null;
+		return 'threshold';
 	}
 	const restricted = within === null ? solution : intersect(solution, within);
 	const runs = ranksOf(restricted, first);
@@ -356,27 +424,24 @@ function inequalityOnRanks(
 /** Le refus d'un ensemble qu'on ne sait pas ramener aux rangs. */
 const UNRANKED = 'Je ne sais pas ramener ces solutions aux rangs entiers.';
 
-function equationOnRanks(
-	relation: RelationNode,
-	first: number,
-	within: Domain | null
-): RankAnswer | null {
+function equationOnRanks(relation: RelationNode, first: number, within: Domain | null): RankAnswer {
+	const unsolved = { ok: false as const, message: EQUATION_UNSOLVED };
 	let solutions: readonly Solution[];
 	try {
 		const result = solve(relation, { variable: RANK });
-		if (isSolverFailure(result)) return null;
+		if (isSolverFailure(result)) return unsolved;
 		if (result.periodicSolutions !== undefined) return { ok: false, message: UNRANKED };
 		if (result.status === 'infinite') {
-			if (result.domainUnresolved !== undefined) return null;
+			if (result.domainUnresolved !== undefined) return unsolved;
 			const runs = within === null ? [{ from: first, to: Infinity }] : ranksOf(within, first);
 			return runs === null
 				? { ok: false, message: UNRANKED }
 				: { ok: true, ...ranksWritten(runs, first) };
 		}
-		if (result.solutions.some((s) => s.condition !== undefined)) return null;
+		if (result.solutions.some((s) => s.condition !== undefined)) return unsolved;
 		solutions = result.solutions;
 	} catch {
-		return null;
+		return unsolved;
 	}
 
 	const kept: number[] = [];
