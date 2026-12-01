@@ -1,0 +1,302 @@
+/**
+ * La session de `pnpm math` (registre-reference, étape B ; ADR 0048, troisième
+ * étage) : un outil sans écran, avec SA mémoire des objets et le registre.
+ *
+ * Une ligne tapée → un texte. Une ligne qui définit est un geste de la mémoire ;
+ * tout le reste passe par la porte du registre (`executeTyped`, ADR 0046).
+ *
+ * ⚠️ Transitoire, jusqu'à l'étape C (le contexte de calcul) :
+ * - la recopie `syncEngine` avant chaque calcul, comme dans l'Atelier ;
+ * - la lecture d'une définition (`define`), version courte de `defineObject`
+ *   (`atelier/calcul.ts`), qui deviendra un geste de la mémoire ;
+ * - les lignes qui écriraient le sac du registre sont refusées ici (`SACK_*`),
+ *   pour qu'aucun nom ne vive à côté de la mémoire (la valeur fantôme, V166).
+ */
+
+import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
+import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
+import {
+	getBindingNames,
+	getFunctionNames,
+	removeFunctionBinding,
+	unsetBinding
+} from '#lib/mathAST/cli/core/eval-state.ts';
+import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
+import { syncEngine } from '#lib/atelier/engine.ts';
+import { plain, resolveCommand } from '#lib/atelier/commands.ts';
+import { astOf, readingMode, variablesOf } from '#lib/atelier/parse.ts';
+import { splitInterval } from '#lib/atelier/interval.ts';
+import { piecesOf } from '#lib/atelier/piecewise.ts';
+import { looksLikePoint } from '#lib/atelier/geometry.ts';
+import {
+	INTERNAL_LETTER,
+	internalDefinition,
+	letterRejection,
+	studentDefinitionOf,
+	typedLetterOf
+} from '#lib/atelier/letter.ts';
+import { nameRejectionMessage, validateName } from '#lib/atelier/names.ts';
+import type { AtelierObject, ObjectKind } from '#lib/atelier/types.ts';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+export interface TerminalSession {
+	readonly memory: ObjectMemory;
+	readonly engine: WebReplEngine;
+}
+
+export interface LineOutcome {
+	/** Ce que le terminal écrit ; vide : rien à écrire. */
+	readonly text: string;
+	/** La ligne demande la fin de la session. */
+	readonly quit?: true;
+}
+
+/** Les genres que `pnpm math` lit à l'étape B (Q-B2). */
+type TerminalKind = Extract<ObjectKind, 'value' | 'function' | 'sequence'>;
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+const QUIT = new Set(['quit', 'exit', 'q', 'quitter']);
+
+/** `f(x) = …`, `u(n) = …`, `a = …` : la forme lue par l'Atelier (`calcul.ts`). */
+const DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*(?:\(\s*([A-Za-z])\s*\))?\s*=(?!=)\s*(.+)$/s;
+
+/** `u(n+1) = …` : une suite récurrente. */
+const RECURRENCE = /^\s*[A-Za-z](?:_\d+)?\s*\(\s*n\s*\+\s*1\s*\)\s*=(?!=)/;
+
+/** `a := 2`, `b <- 5`, `f(x) := …` : les affectations que le registre range dans son sac. */
+const SACK_ASSIGNMENT = /^\s*[A-Za-z_][A-Za-z0-9_]*\s*(?:\([^)]*\))?\s*(?::=|<-)/;
+
+const DEFINE_INSTEAD =
+	'Dans pnpm math, un objet se définit en l’écrivant : f(x) = 2x+3, u(n) = 2n+1, a = 2.';
+const REMOVE_INSTEAD = 'Dans pnpm math, un objet se supprime par son nom : .supprimer f';
+const LIST_INSTEAD = 'Dans pnpm math, la liste des objets : .objets';
+
+/** Les commandes du registre qui écrivent ou lisent son sac, et ce qu'on tape à la place (Q-B5). */
+const SACK_COMMANDS: ReadonlyMap<string, string> = new Map([
+	['def', DEFINE_INSTEAD],
+	["def'", DEFINE_INSTEAD],
+	['let', DEFINE_INSTEAD],
+	['inv', DEFINE_INSTEAD],
+	['undef', REMOVE_INSTEAD],
+	['unset', REMOVE_INSTEAD],
+	['clear', REMOVE_INSTEAD],
+	['fns', LIST_INSTEAD],
+	['vars', LIST_INSTEAD]
+]);
+
+/** Ce que l'aide du registre ne dit pas : les mots de la session, et ceux qu'elle refuse. */
+const SESSION_HELP = [
+	'Dans pnpm math :',
+	'  f(x) = 2x+3, u(n) = 2n+1, a = 2 — définir ou redéfinir un objet',
+	'  .objets — la liste des objets, avec leur état',
+	'  .supprimer f — supprimer f et ce qui en dépend',
+	'  .renommer f g — renommer f en g',
+	'  .quit — finir',
+	'Les commandes let, def, vars, fns, unset, undef, clear et inv listées plus bas n’y servent pas.'
+].join('\n');
+
+const KIND_NAMES: Readonly<Record<ObjectKind, string>> = {
+	value: 'une valeur',
+	function: 'une fonction',
+	sequence: 'une suite',
+	list: 'une liste',
+	point: 'un point',
+	curve: 'une courbe'
+};
+
+// =============================================================================
+// Functions
+// =============================================================================
+
+export function createSession(): TerminalSession {
+	return { memory: new ObjectMemory(), engine: new WebReplEngine() };
+}
+
+/** Traiter une ligne tapée dans `pnpm math`. */
+export function runLine(session: TerminalSession, typed: string): LineOutcome {
+	const line = typed.trim();
+	if (line === '') return { text: '' };
+	if (line.startsWith('.')) return runCommand(session, line);
+
+	// `u_n = …`, `u_{n+1} = …` : l'écriture du cours, lue comme `u(n) = …`
+	const written = withCallNotation(line);
+	if (RECURRENCE.test(written)) return { text: notYet('Les suites récurrentes') };
+	if (SACK_ASSIGNMENT.test(written)) return { text: DEFINE_INSTEAD };
+
+	const definition = DEFINITION.exec(written);
+	if (definition !== null) {
+		return { text: define(session, definition[1], definition[2], definition[3]) };
+	}
+	return { text: calculate(session, written) };
+}
+
+/** `.objets`, `.supprimer f`, `.renommer f g`, la fin, ou une commande du registre. */
+function runCommand(session: TerminalSession, line: string): LineOutcome {
+	const [head, ...rest] = line.slice(1).split(/\s+/);
+	const word = plain(head).toLowerCase();
+	const { memory } = session;
+
+	if (QUIT.has(word)) return { text: '', quit: true };
+	if (word === 'objets') {
+		const lines = memory.objects.map((object) => describe(memory, object));
+		return { text: lines.length === 0 ? 'Aucun objet.' : lines.join('\n') };
+	}
+	if (word === 'supprimer') {
+		if (rest.length !== 1) return { text: 'Écris le nom de l’objet : .supprimer f' };
+		const removed = memory.removeWithDependents(rest[0]);
+		if (!removed.ok) return { text: removed.message };
+		const [name, ...dependents] = removed.removed;
+		return {
+			text:
+				dependents.length === 0
+					? `« ${name} » supprimé.`
+					: `« ${name} » supprimé, avec ce qui en dépendait : ${dependents.join(', ')}.`
+		};
+	}
+	if (word === 'renommer') {
+		if (rest.length !== 2) return { text: 'Écris l’ancien nom puis le nouveau : .renommer f g' };
+		const renamed = memory.rename(rest[0], rest[1]);
+		return {
+			text: renamed.ok ? `« ${rest[0]} » s’appelle maintenant « ${rest[1]} ».` : renamed.message
+		};
+	}
+
+	const resolved = resolveCommand(line);
+	const command = engineCommandOf(session.engine, resolved);
+	const refused = SACK_COMMANDS.get(command);
+	if (refused !== undefined) return { text: refused };
+	const text = calculate(session, resolved);
+	return { text: command === 'help' && rest.length === 0 ? `${SESSION_HELP}\n\n${text}` : text };
+}
+
+/** Le nom, au registre, de la commande d'une ligne (`.define …` → `def`) ; le mot tapé sinon. */
+function engineCommandOf(engine: WebReplEngine, line: string): string {
+	const word = line.slice(1).split(/\s+/)[0].toLowerCase();
+	const known = engine.getCommands().find((c) => c.name === word || c.aliases.includes(word));
+	return known?.name ?? word;
+}
+
+/**
+ * Une ligne de calcul : le registre, par sa porte, après la recopie des objets
+ * prêts de la mémoire.
+ */
+function calculate(session: TerminalSession, line: string): string {
+	syncEngine(session.memory, session.engine);
+	const before = sackNames(session.engine);
+	const text = session.engine.executeTyped(line).output;
+	// Une écriture que la session n'a pas reconnue et que le registre range
+	// (`f(x,y) = …`) : retirée aussitôt — seul ce que la mémoire porte existe
+	dropStrays(session.engine, before);
+	return text;
+}
+
+/** Les noms que porte le sac du registre : valeurs, fonctions, récurrences. */
+function sackNames(engine: WebReplEngine): Set<string> {
+	const state = engine.getState();
+	return new Set([
+		...getBindingNames(state),
+		...getFunctionNames(state),
+		...state.recurrences.keys()
+	]);
+}
+
+function dropStrays(engine: WebReplEngine, before: ReadonlySet<string>): void {
+	const state = engine.getState();
+	for (const name of sackNames(engine)) {
+		if (before.has(name)) continue;
+		unsetBinding(state, name);
+		removeFunctionBinding(state, name);
+		state.recurrences.delete(name);
+	}
+}
+
+function notYet(subject: string): string {
+	return `${subject} : pas encore dans pnpm math.`;
+}
+
+/** Le genre que la ligne demande : la forme d'abord (`u(n)`, `f(x)`), le contenu sinon. */
+function kindOf(parameter: string | undefined, body: string): TerminalKind {
+	if (parameter === 'n') return 'sequence';
+	if (parameter !== undefined) return 'function';
+	const ast = astOf(body, 'text');
+	if (ast !== null && variablesOf(ast, undefined).has(INTERNAL_LETTER)) return 'function';
+	// `g = f'` désigne une fonction sans porter de variable
+	if (/[A-Za-z](?:_\d+)?['’]/.test(body)) return 'function';
+	return 'value';
+}
+
+/** Créer ou redéfinir l'objet que la ligne décrit ; rend ce que le terminal écrit. */
+function define(
+	session: TerminalSession,
+	name: string,
+	parameter: string | undefined,
+	typedBody: string
+): string {
+	const { memory } = session;
+	const body = typedBody.trim();
+	const mode = readingMode('text');
+
+	if (parameter === undefined && looksLikePoint(body)) return notYet('Les points');
+	if (piecesOf(body, mode) !== null) return notYet('Les fonctions par morceaux');
+	if (splitInterval(body, mode).written !== null) return notYet('Un ensemble après « sur »');
+	if (parameter === undefined && body.includes(';')) return notYet('Les listes');
+
+	const existing = memory.get(name);
+	const wanted = kindOf(parameter, body);
+	// Sans parenthèses, `f = t + 1` redéfinit la fonction dans SA lettre
+	const keepsKind =
+		parameter === undefined && (existing?.kind === 'function' || existing?.kind === 'sequence');
+	if (existing !== undefined && existing.kind !== wanted && !keepsKind) {
+		return `« ${name} » est déjà ${KIND_NAMES[existing.kind]}.`;
+	}
+
+	// `f(t) = t^2` : la mémoire range en x et garde la lettre
+	const inherited =
+		parameter === undefined && existing?.kind === 'function' ? existing.letter : undefined;
+	const explicit = parameter !== undefined && parameter !== 'n' ? parameter : undefined;
+	const letter = explicit ?? inherited;
+	let stored = body;
+	if (letter !== undefined && letter !== INTERNAL_LETTER) {
+		const others = memory.names.filter((n) => n !== name);
+		const refused = letterRejection(letter, name, others);
+		if (refused !== null) return refused;
+		const internal = internalDefinition(stored, letter, name, 'text', memory.functionNames);
+		if (!internal.ok) return internal.message;
+		stored = internal.definition;
+	}
+
+	if (existing === undefined) {
+		const rejection = validateName(name, memory.names);
+		if (rejection !== null) return nameRejectionMessage(rejection, name);
+		const created = memory.create(
+			{ kind: wanted, name, definition: stored, ...(letter && { letter }) },
+			'text'
+		);
+		return created.ok ? describe(memory, created.object) : created.message;
+	}
+	const updated = memory.update(
+		name,
+		stored,
+		'text',
+		existing.kind === 'function' ? letter : undefined
+	);
+	return updated.ok ? describe(memory, updated.object) : updated.message;
+}
+
+/** Un objet sur une ligne : `f(t) = t^2`, suivi de son état s'il n'est pas prêt. */
+function describe(memory: ObjectMemory, object: AtelierObject): string {
+	const head =
+		object.kind === 'function' || object.kind === 'sequence'
+			? `${object.name}(${typedLetterOf(memory, object)})`
+			: object.name;
+	const line = `${head} = ${studentDefinitionOf(memory, object)}`;
+	return object.status === 'ok' || object.message === undefined
+		? line
+		: `${line} — ${object.message}`;
+}
