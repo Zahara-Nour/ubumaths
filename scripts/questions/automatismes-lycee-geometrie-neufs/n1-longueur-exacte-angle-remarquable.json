@@ -1,8 +1,9 @@
 {
+	"id": "b30c4428-70ef-42e1-9f18-39202a380b41",
 	"title": "Longueur exacte avec un angle remarquable",
 	"description": "Calculer une longueur exacte dans un triangle rectangle dont un angle mesure 30°, 45° ou 60° : cosinus et sinus avec l'hypoténuse (valeur entière, puis a√3), tangente avec un côté de l'angle droit.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 2,
 	"delay": 90,
 	"status": "draft",
 	"rangement": {

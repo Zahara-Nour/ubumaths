@@ -8,13 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3565._
+_Mis à jour le 2026-12-01, après #3571._
 
-- **État** : gros lot fini, revu, rejoué (§ 6) ; PR des fichiers ouverte · **Prochaine action** : merge
-  de la PR, puis worktree `-rangement` et commande `create-questions` à David (chemin absolu)
-  · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
-  `feat/automatismes-lycee-geometrie-lot`.
+- **État** : brouillon N1 en prod (b30c4428) ; PR des migrations ouverte (§ 7) · **Prochaine action** :
+  merge, `migration list --linked`, `db:migrate`, vérifier par MCP, puis relecture dans `/dev/modeles` (§ 8)
+  · **En attente de David** : rien avant la relecture · **Pièges en cours** : le shell
+  exporte `PUBLIC_SUPABASE_URL` distante (`unset` avant `.env.local`) · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-geometrie-rangement`, `chore/automatismes-lycee-geometrie-rangement`.
 
 ## 1. Cadrage
 
@@ -98,3 +98,21 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   4 dm (fiche : 2 à 6), pour rester sous 10 000π (11 tirages) ; P8 v7 couples d'unités non rééquilibrés ;
   P8 erreur « unités non converties » écrite `n/1 π` quand elle est entière (valeur juste).
 - Copies d'essai retirées de la base locale (23 lignes, par id).
+- #3571 mergée le 2026-12-01 (CI verte), worktree `-lot` retiré.
+
+## 7. Prod et migrations (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-geometrie-rangement`, branche
+  `chore/automatismes-lycee-geometrie-rangement`.
+- Commande donnée à David (brouillon de N1 seulement ; les publiés passent par la migration de contenu) :
+  `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-geometrie-rangement/scripts/questions/automatismes-lycee-geometrie-neufs --publier`
+- David a lancé `create-questions --publier` : b30c4428 (N1), brouillon au niveau 1 ; id commité.
+- Migrations : `20261201161232_…_rangement_tags` (générée), `20261201161243_…_publies_contenu` (générée, 20
+  variations sur 12 publiés, 0 corrigée), `20261201161251_…_niveaux` (à la main, gabarit des fonctions).
+- Niveau (relevé MCP, brouillons compris) : « calcul de longueurs » n'a que 1e018c93 au niveau 1 → N1 au
+  niveau 2 (fichier JSON aussi).
+- Test `questions-automatismes-lycee-geometrie-niveaux.test.ts` : 6 verts ; sans l'update, rouge (« lot
+  incohérent : niveaux 0 sur 1 »). Tests des migrations générées : verts (3 fichiers, 1 044 tests).
+- `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen. Mineurs corrigés : un pluriel en commentaire, ordre
+  des rollbacks écrit (niveaux avant rangement). Contenu : 20 variations ajoutées à la fin, aucun HTML, lien
+  ni script ; personne ne gagne d'accès.
