@@ -71,6 +71,22 @@ const SEVERAL_VARIABLES = /^\s*[A-Za-z](?:_\d+)?\s*\([^()=]*,[^()=]*\)\s*=(?!=)/
 /** `f'(x) = …` : une dérivée ne se définit pas à la main. */
 const DERIVATIVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)['’]+\s*(?:\(\s*[A-Za-z]\s*\))?\s*=(?!=)/;
 
+/** `d : y = 3x − 2` : une courbe (`a : b`, sans relation, reste la division). */
+const CURVE_DEFINITION = /^\s*[A-Za-z](?:_\d+)?\s*:(?!=)\s*.*[=<>≤≥]/s;
+
+/** Les commandes d'écriture, dont la sortie EST l'arbre ou le LaTeX : rien n'en est retiré. */
+const WRITING_TOOLS: ReadonlySet<string> = new Set([
+	'parse',
+	'tree',
+	'latex',
+	'custom',
+	'normal',
+	'hash'
+]);
+
+/** Les lignes que les commandes de calcul ajoutent pour d'autres outils que le terminal. */
+const OTHER_WRITINGS = /^(?:LaTeX|Custom|Hash):\s/;
+
 /** `a := 2`, `b <- 5`, `f(x) := …` : les affectations que le registre range dans son sac. */
 const SACK_ASSIGNMENT = /^\s*[A-Za-z_][A-Za-z0-9_]*\s*(?:\([^)]*\))?\s*(?::=|<-)/;
 
@@ -132,6 +148,7 @@ export function runLine(session: TerminalSession, typed: string): LineOutcome {
 	const written = withCallNotation(line);
 	if (RECURRENCE.test(written)) return { text: notYet('Les suites récurrentes') };
 	if (SACK_ASSIGNMENT.test(written)) return { text: DEFINE_INSTEAD };
+	if (CURVE_DEFINITION.test(written)) return { text: notYet('Les courbes') };
 	if (SEVERAL_VARIABLES.test(written)) {
 		return { text: notYet('Les fonctions de plusieurs variables') };
 	}
@@ -184,7 +201,11 @@ function runCommand(session: TerminalSession, line: string): LineOutcome {
 	const command = engineCommandOf(session.engine, resolved);
 	const refused = SACK_COMMANDS.get(command);
 	if (refused !== undefined) return { text: refused };
-	const text = calculate(session, resolved);
+	const answer = calculate(session, resolved);
+	// `.h x+1` : le raccourci est celui de l'aide ET de l'empreinte, le registre choisit
+	// l'empreinte — une réponse n'est jamais vidée de sa seule ligne
+	const lighter = withoutOtherWritings(answer);
+	const text = WRITING_TOOLS.has(command) || lighter === '' ? answer : lighter;
 	return { text: command === 'help' && rest.length === 0 ? `${SESSION_HELP}\n\n${text}` : text };
 }
 
@@ -206,6 +227,10 @@ function engineCommandOf(engine: WebReplEngine, line: string): string {
  * Le mode exact / décimal, lui, reste.
  */
 function calculate(session: TerminalSession, line: string): string {
+	// Un objet en attente ou en erreur n'est pas recopié : le registre le dirait
+	// « inconnu », ou le lirait comme une lettre (`.dériver g` → 0)
+	const unready = unreadyCitedIn(session.memory, line);
+	if (unready !== null) return describe(session.memory, unready);
 	syncEngine(session.memory, session.engine);
 	const state = session.engine.getState();
 	const before = {
@@ -227,6 +252,31 @@ function calculate(session: TerminalSession, line: string): string {
 
 	// Un refus peut ne porter son message que dans `error` (`.résoudre 2+2`)
 	return result.output || result.error?.message || (result.success ? '' : UNREADABLE);
+}
+
+/**
+ * Le premier objet cité par la ligne qui n'est pas prêt, ou `null`. Lu sur le
+ * texte, après le nom de la commande : le nom, seul entre deux caractères qui
+ * ne sont pas des lettres (`2g(3)`, `g'(1)`, `a + 1` ; pas le s de `sin`).
+ */
+function unreadyCitedIn(memory: ObjectMemory, line: string): AtelierObject | null {
+	const text = line.replace(/^\.\S+/, '');
+	for (const object of memory.objects) {
+		if (object.status === 'ok') continue;
+		const name = object.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		if (new RegExp(`(?<![A-Za-z_\\\\])${name}(?![A-Za-z_0-9])`).test(text)) return object;
+	}
+	return null;
+}
+
+/** La réponse sans ses lignes « LaTeX: », « Custom: », « Hash: », ni les blancs qu'elles laissent. */
+function withoutOtherWritings(text: string): string {
+	return text
+		.split('\n')
+		.filter((line) => !OTHER_WRITINGS.test(line))
+		.join('\n')
+		.replace(/\n{3,}/g, '\n\n')
+		.trimEnd();
 }
 
 function notYet(subject: string): string {
