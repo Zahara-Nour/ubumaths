@@ -302,15 +302,29 @@ par le lien de l'entraînement libre (`?modeles=…&mode=…`, voir
 
 **Bloc « Je vérifie que j'ai compris »** (chantier `bilan-chapitre`, 2026-12-01). Une série qui a un
 **type de série** (Cours, Méthodes, Démonstrations, Algorithmes, Applications, Problèmes, Bilan ;
-colonnes `series.series_type` et `series.notion_node_id`, voir [evaluations.md](evaluations.md))
-quitte sa section chez l'élève connecté et va dans ce bloc, en bas du chapitre
-(`splitCheckSeries`, puis `buildCheckBlock` dans `src/lib/server/chapter-check-block.ts`) : un groupe
-par notion, dans l'ordre où la notion apparaît dans le plan, les types dans l'ordre de la liste ;
-puis « Plusieurs notions » (typée, sans notion) ; puis « Bilan du chapitre » (bilan sans notion).
-Une section qui n'avait que des séries typées disparaît du plan, comme toute section vide. Une
-série sans type reste à sa place. Dans l'éditeur, une série typée porte l'étiquette
-« Bloc · <type> » et un crayon vers sa page de modification (titre, notion, type). Le lien de
-consultation ne connaît pas encore le bloc : les séries typées y restent dans leur section.
+colonnes `series.series_type` et `series.notion_node_id`, plus le nom de groupe et la partie,
+`series.group_name` et `series.part_name`, voir [evaluations.md](evaluations.md)) quitte sa section
+chez l'élève connecté et va dans ce bloc, en bas du chapitre (`splitCheckSeries`, puis
+`buildCheckBlock` dans `src/lib/server/chapter-check-block.ts`, PR 2 du 2026-12-01) :
+
+- **partie** d'une série = sa partie écrite, sinon sa notion de niveau notion (elle-même, ou la
+  notion au-dessus de sa sous-notion), sinon aucune ; **groupe** = son nom de groupe, sinon sa
+  notion ou sous-notion, sinon « Plusieurs notions ». Deux noms identiques à la casse ou aux
+  espaces près vont ensemble (`placementKey`) ;
+- parties, puis groupes dans une partie, dans l'ordre où leur première série apparaît dans le
+  plan ; dans un groupe, les types dans l'ordre de la liste ; « Plusieurs notions » en dernier
+  groupe de sa partie ; un **Bilan** se range à la fin de sa partie (groupe « Bilan ») ;
+- puis les séries sans partie, et tout au bout « Bilan du chapitre » (les bilans sans partie) ;
+- les titres de partie ne s'affichent qu'à partir de deux parties (`CheckPart.title` à `null`
+  sinon) ; le titre de la série est l'infobulle de sa tuile.
+
+Les séries reliées par un modèle de chapitre se rangent pareil (vérifié à l'écran). La notion de
+niveau notion est relue dans l'arbre (`readNotions` de `chapter-series.ts`, une lecture de plus
+pour les parentes des sous-notions). Une section qui n'avait que des séries typées disparaît du
+plan, comme toute section vide. Une série sans type reste à sa place. Dans l'éditeur, une série
+typée porte l'étiquette « Bloc · <type> » et un crayon vers sa page de modification (titre, notion,
+type, groupe, partie). Le lien de consultation ne connaît pas encore le bloc : les séries typées y
+restent dans leur section.
 _Vérifié le 2026-12-01._
 
 ### Publier une fiche = la distribuer
