@@ -8,9 +8,9 @@
 _Mis à jour le 2026-12-01, journal ouvert._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Huit choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Neuf choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; en cours : n° 3, applications (onglets b ou écran d'accueil c), maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
+  question à la fois** ; en cours : n° 4, ce que le prof règle dans un modèle. Maquettes : https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : la réponse à la question en cours.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
@@ -88,13 +88,17 @@ l'Atelier, pour des maths bien écrites.
    écran + barre repliée) ; ordinateur = **panneau fixe à droite** de la question (jamais par-dessus),
    clavier physique, clavier dessiné à la demande, Ctrl + K ouvre et ferme, chaque ligne de
    l'historique copiable dans la réponse. Écartée : la fenêtre flottante.
+9. **Applications : écran d'accueil à tuiles (c), pas d'onglets** (« je n'aime pas les onglets,
+   ça alourdit encore l'interface. ok pour c »). Une seule application choisie par le prof → la
+   calculatrice s'ouvre directement dedans, sans accueil ni « ‹ Applications » ; plusieurs →
+   l'accueil, avec seulement celles-là ; page publique → toutes celles du préréglage. Elle rouvre
+   toujours là où l'élève l'a laissée.
 
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.
 2. ~~Son allure~~ → décisions 6 et 8 (reste le n° 3).
-3. **Applications façon NumWorks** (Calculs, Fonctions, Suites, Statistiques, Probabilités…) ou un
-   seul écran ?
+3. ~~Applications façon NumWorks~~ → décision 9.
 4. **Ce que le prof règle dans un modèle** : applications entières ou fonctions une à une
    (exemple : Pythagore avec √ mais sans le solveur) ?
 5. **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
