@@ -79,7 +79,10 @@ import { judgeMatrixAnswer, matrixEntryTexts } from '#lib/questions/matrices/mat
 import { judgePrimitiveAnswer } from '#lib/questions/calculus/primitive-answer.ts';
 import { judgeDifferentialEquationAnswer } from '#lib/questions/calculus/differential-equation-answer.ts';
 import type { CalculusVerdict } from '#lib/questions/calculus/calculus-reading.ts';
-import { judgeResolutionAnswer } from '#lib/questions/resolution/resolution-answer.ts';
+import {
+	expectedResolutionValues,
+	judgeResolutionAnswer
+} from '#lib/questions/resolution/resolution-answer.ts';
 import { judgeParametricLineAnswer } from '#lib/questions/parametric/parametric-line-answer.ts';
 import { judgeRounding, roundingFeedback, roundToPrecision } from '#lib/questions/rounding.ts';
 import {
@@ -1430,24 +1433,26 @@ function calculusBlankResult(
 
 /**
  * Case « résolution » : verdict de `questions/resolution/` dans la forme de
- * `validateSingleBlank`. Lignes justes et conclusion « x = valeur » : la valeur est
- * ensuite jugée comme une case ordinaire (`x = \frac{12}{3}` : fraction à simplifier, ½).
+ * `validateSingleBlank`. Lignes justes et conclusion (`x = valeur`, `x ⩽ valeur`,
+ * `x = a ou x = b`) : chaque valeur est ensuite jugée comme une case ordinaire
+ * (`x = \frac{12}{3}` : fraction à simplifier, ½).
  */
 function resolutionBlankResult(
 	answer: string,
 	blank: InstanceBlank,
 	instance: QuestionInstance
 ): ReturnType<typeof validateSingleBlank> {
-	const { status, feedback, finalValue } = judgeResolutionAnswer(answer, blank);
+	const { status, feedback, finalValues } = judgeResolutionAnswer(answer, blank);
 	if (status === 'empty') return { isCorrect: false, status: 'empty' };
-	if (status !== 'correct' || finalValue === undefined) {
+	if (status !== 'correct' || finalValues === undefined || finalValues.length === 0) {
 		return feedback
 			? { isCorrect: false, status: 'incorrect', feedback }
 			: { isCorrect: false, status: 'incorrect' };
 	}
-	// La valeur finale est une case ordinaire : comparée au membre droit de l'attendue
-	// (`x={{s}}` → `{{s}}`), avec les réglages de la case (`acceptDecimal`, règles, forme
-	// exigée…). `x = 7+5` (calcul non fait), `x = 0,5` sans `acceptDecimal` : `bad_form`
+	// Chaque valeur finale est une case ordinaire : comparée aux valeurs de l'attendue
+	// (`x={{s}}` → `{{s}}`, `x=1\text{ ou }x=-2` → `1` et `-2`, dans n'importe quel ordre),
+	// avec les réglages de la case (`acceptDecimal`, règles, forme exigée…). `x = 7+5`
+	// (calcul non fait), `x = 0,5` sans `acceptDecimal` : `bad_form`
 	const {
 		answerKind: _kind,
 		equation: _equation,
@@ -1455,15 +1460,19 @@ function resolutionBlankResult(
 		minLines: _minLines,
 		...rest
 	} = blank;
-	const sign = blank.expectedAnswer.indexOf('=');
-	const expectedValue =
-		sign < 0 ? blank.expectedAnswer : blank.expectedAnswer.slice(sign + 1).trim();
-	return validateSingleBlank(
-		finalValue,
-		{ ...rest, expectedAnswer: expectedValue },
-		finalValue,
-		instance
-	);
+	const expectedValues = expectedResolutionValues(blank.expectedAnswer, blank);
+	const results = finalValues.map((value) => {
+		const verdicts = expectedValues.map((expectedValue) =>
+			validateSingleBlank(value, { ...rest, expectedAnswer: expectedValue }, value, instance)
+		);
+		// La valeur attendue qui lui correspond : juste, sinon mal écrite, sinon la première
+		return (
+			verdicts.find((verdict) => verdict.isCorrect) ??
+			verdicts.find((verdict) => verdict.status !== 'incorrect') ??
+			verdicts[0]
+		);
+	});
+	return results.find((result) => !result.isCorrect) ?? results[0];
 }
 
 /**

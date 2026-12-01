@@ -5,6 +5,8 @@
 	(sur une ligne vide : la règle commune, valider la question), la croix retire une ligne. Les lignes voyagent dans UNE valeur de case
 	(`formatResolutionAnswer`). Une fois la réponse validée, chaque ligne porte ✓ ou ✗
 	(`judgeResolutionAnswer`) — jamais pendant la saisie (décision de David, 2026-11-28).
+	La touche « ou » (outil 89) écrit « ou » dans la dernière ligne touchée, pour un produit
+	nul (`x = 1 ou x = -2`) ; le clavier le permet aussi.
 -->
 <script lang="ts">
 	import { tick } from 'svelte';
@@ -45,6 +47,8 @@
 	/** Valeur de la case vue au dernier geste (undefined avant le premier) */
 	let seenValue = $state<string | undefined>(undefined);
 	let elements = $state<(MathfieldElement | undefined)[]>([]);
+	/** Dernière ligne touchée : la touche « ou » y écrit */
+	let activeLine = $state(0);
 
 	// Lignes affichées : le brouillon tant que la valeur est celle qu'il a écrite, ou
 	// celle d'avant (parent pas encore à jour) ; sinon (réponse effacée, carte suivante,
@@ -98,6 +102,17 @@
 		elements[Math.max(0, index - 1)]?.focus();
 	}
 
+	/** Touche « ou » : écrit « ou » au curseur de la dernière ligne touchée */
+	function insertOr() {
+		const index = Math.min(activeLine, lines.length - 1);
+		const element = elements[index];
+		if (!element) return;
+		element.insert('\\text{ ou }', { focus: true, selectionMode: 'after' });
+		// Le curseur sort du texte : la suite (x = -2) s'écrit en maths
+		element.executeCommand(['switchMode', 'math']);
+		update(index, element.value);
+	}
+
 	/**
 	 * Entrée dans une ligne : MathLive émet `beforeinput` (`insertLineBreak`), touche
 	 * physique comme clavier virtuel. Ligne écrite → une ligne dessous, ici, avant
@@ -137,7 +152,11 @@
 		{#each lines as line, index (index)}
 			{@const mark = marks[index]}
 			<li class="resolution-ligne" data-etat={mark}>
-				<div class="resolution-champ" {@attach enterKey(index)}>
+				<div
+					class="resolution-champ"
+					{@attach enterKey(index)}
+					onfocusin={() => (activeLine = index)}
+				>
 					<MathField
 						value={line}
 						bind:element={elements[index]}
@@ -166,9 +185,25 @@
 		{/each}
 	</ol>
 	{#if !disabled}
-		<button type="button" class="resolution-ajouter" onclick={() => addLineAfter(lines.length - 1)}>
-			<Plus size={16} /> Ajouter une ligne
-		</button>
+		<div class="resolution-actions">
+			<button
+				type="button"
+				class="resolution-ajouter"
+				onclick={() => addLineAfter(lines.length - 1)}
+			>
+				<Plus size={16} /> Ajouter une ligne
+			</button>
+			<!-- mousedown retenu : la ligne garde son curseur -->
+			<button
+				type="button"
+				class="resolution-ou"
+				aria-label="Écrire « ou » dans la ligne"
+				onmousedown={(event) => event.preventDefault()}
+				onclick={insertOr}
+			>
+				ou
+			</button>
+		</div>
 	{/if}
 </div>
 
@@ -259,6 +294,28 @@
 		background: var(--color-muted);
 	}
 
+	.resolution-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.resolution-ou {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0 0.75rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.375rem;
+		background: var(--color-background);
+		color: var(--color-foreground);
+		font-style: italic;
+		touch-action: manipulation;
+	}
+
+	.resolution-ou:hover {
+		background: var(--color-muted);
+	}
+
 	.resolution-ajouter {
 		display: inline-flex;
 		align-items: center;
@@ -277,7 +334,8 @@
 	}
 
 	.resolution-retirer:focus-visible,
-	.resolution-ajouter:focus-visible {
+	.resolution-ajouter:focus-visible,
+	.resolution-ou:focus-visible {
 		outline: 2px solid var(--color-ring);
 		outline-offset: 1px;
 	}

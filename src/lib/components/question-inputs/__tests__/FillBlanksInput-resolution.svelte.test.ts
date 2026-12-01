@@ -231,3 +231,24 @@ describe('case résolution parmi d’autres cases', () => {
 		expect(submitted).toBe(0);
 	});
 });
+
+describe('touche « ou » (outil 89, produit nul)', () => {
+	it('écrit « ou » au bout de la ligne touchée, la suite s’écrit en maths', async () => {
+		const { root, values } = await screenOf();
+		const [field] = lineFields(root);
+		typeInto(field, 'x=1');
+		await focus(field);
+		field.executeCommand('moveToMathfieldEnd');
+		await userEvent.click(root.querySelector<HTMLButtonElement>('.resolution-ou')!);
+		await waitFor(() => /^x=1\\text\{\s*ou\s*\}$/.test(values[0] ?? ''), 'ou écrit');
+		expect(document.activeElement).toBe(field);
+		// Le curseur est sorti du texte : x = -2 n'est pas écrit dans \text{…}
+		await userEvent.keyboard('x=-2');
+		await waitFor(() => values[0] === 'x=1\\text{ ou }x=-2', 'suite en maths');
+	});
+
+	it('absente une fois la réponse validée', async () => {
+		const { root } = await screenOf({ values: ['x=4'], disabled: true });
+		expect(root.querySelector('.resolution-ou')).toBeNull();
+	});
+});

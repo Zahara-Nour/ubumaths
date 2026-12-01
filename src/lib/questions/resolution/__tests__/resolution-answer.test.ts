@@ -40,7 +40,7 @@ describe('nominal', () => {
 		const verdict = judge(['3x=12', 'x=4']);
 		expect(verdict.status).toBe('correct');
 		expect(verdict.lines).toEqual(['ok', 'ok']);
-		expect(verdict.finalValue).toBe('4');
+		expect(verdict.finalValues).toEqual(['4']);
 	});
 
 	it('une étape qui multiplie les deux membres reste juste (6x = 24)', () => {
@@ -59,7 +59,7 @@ describe('nominal', () => {
 	it('équation de proportion 4/x = 5/3 → 12 = 5x → x = 12/5', () => {
 		const verdict = judge(['12=5x', 'x=\\frac{12}{5}'], { equation: '\\frac{4}{x}=\\frac{5}{3}' });
 		expect(verdict.status).toBe('correct');
-		expect(verdict.finalValue).toBe('\\frac{12}{5}');
+		expect(verdict.finalValues).toEqual(['\\frac{12}{5}']);
 	});
 
 	it('virgule décimale : x = 2{,}5', () => {
@@ -75,7 +75,7 @@ describe('limite', () => {
 	it('x = 12/3 : lignes justes, la valeur (non simplifiée) reste à juger', () => {
 		const verdict = judge(['3x=12', 'x=\\frac{12}{3}']);
 		expect(verdict.status).toBe('correct');
-		expect(verdict.finalValue).toBe('\\frac{12}{3}');
+		expect(verdict.finalValues).toEqual(['\\frac{12}{3}']);
 	});
 
 	it('une ligne recopiée sans changement est acceptée', () => {

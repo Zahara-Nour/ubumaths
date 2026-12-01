@@ -319,6 +319,36 @@
 			grades: ['4', '3'],
 			level: 1
 		},
+		// Case « résolution » d'une inéquation (outil 89) : dernière ligne x ⩽ k
+		resolution_inequation: {
+			templateId: 'demo-resolution-inequation',
+			statement: resolvedMarkdown('Résous l’inéquation $-2x+1\\ge 7$.\n\n$$\\placeholder[0]{}$$'),
+			blanks: [
+				{
+					expectedAnswer: 'x\\le -3',
+					type: 'math',
+					answerKind: 'resolution',
+					equation: '-2x+1\\ge 7'
+				}
+			],
+			grades: ['2'],
+			level: 1
+		},
+		// Case « résolution » d'un produit nul (outil 89) : dernière ligne x = a ou x = b
+		resolution_produit: {
+			templateId: 'demo-resolution-produit',
+			statement: resolvedMarkdown('Résous l’équation $(x-1)(x+2)=0$.\n\n$$\\placeholder[0]{}$$'),
+			blanks: [
+				{
+					expectedAnswer: 'x=1\\text{ ou }x=-2',
+					type: 'math',
+					answerKind: 'resolution',
+					equation: '(x-1)(x+2)=0'
+				}
+			],
+			grades: ['2'],
+			level: 1
+		},
 		// Case « droite paramétrique » (outil 64) : toute représentation de la même droite
 		droite_parametrique: {
 			templateId: 'demo-droite-parametrique',
@@ -351,6 +381,8 @@
 		{ value: 'figure_triangle_mesures', label: 'Triangle puis mesures (outil 97)' },
 		{ value: 'figure_alignes', label: 'Points alignés ? (CP-058)' },
 		{ value: 'resolution', label: 'Équation ligne par ligne (outil 55)' },
+		{ value: 'resolution_inequation', label: 'Inéquation ligne par ligne (outil 89)' },
+		{ value: 'resolution_produit', label: 'Produit nul ligne par ligne (outil 89)' },
 		{ value: 'droite_parametrique', label: 'Droite paramétrique (outil 64)' }
 	];
 	const SIZE_ITEMS = [

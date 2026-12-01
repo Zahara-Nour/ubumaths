@@ -190,3 +190,37 @@ describe('specs de test du modèle', () => {
 		expect(result.error).toMatch(/pas la solution/);
 	});
 });
+
+describe('outil 89 : inéquation et produit nul dans toute la chaîne', () => {
+	const inequation = resolutionBlank({ equation: '-2x+1\\ge 7', expectedAnswer: 'x\\le -3' });
+	const produit = resolutionBlank({
+		equation: '(x-1)(x+2)=0',
+		expectedAnswer: 'x=1\\text{ ou }x=-2'
+	});
+	const produitFraction = resolutionBlank({
+		equation: '(2x-1)(x+2)=0',
+		expectedAnswer: 'x=\\frac{1}{2}\\text{ ou }x=-2'
+	});
+
+	it.each([
+		[['-2x\\ge 6', 'x\\le -3'], inequation, 'correct'],
+		[['-2x\\ge 6', 'x\\ge -3'], inequation, 'incorrect'],
+		[['x\\le\\frac{-6}{2}'], inequation, 'unoptimal_form'],
+		[['x\\le 2-5'], inequation, 'bad_form'],
+		[['x-1=0\\text{ ou }x+2=0', 'x=1\\text{ ou }x=-2'], produit, 'correct'],
+		[['x=-2\\text{ ou }x=1'], produit, 'correct'],
+		[['x=1'], produit, 'incorrect'],
+		[['x=\\frac{1}{2}\\text{ ou }x=-2'], produitFraction, 'correct'],
+		[['x=-2\\text{ ou }x=0{,}5'], produitFraction, 'bad_form'],
+		[['x=\\frac{2}{4}\\text{ ou }x=-2'], produitFraction, 'unoptimal_form']
+	] as const)('%j → %s', (lines, blank, status) => {
+		expect(statusOf([...lines], blank)).toBe(status);
+	});
+
+	it('barème serveur = navigateur (produit nul juste)', () => {
+		const answer = formatResolutionAnswer(['x=1\\text{ ou }x=-2']);
+		const server = gradeQuestion(instanceWith(produit), { values: [answer] });
+		expect(server.status).toBe('correct');
+		expect(server.points).toBe(1);
+	});
+});
