@@ -10,7 +10,7 @@ status: PR 1 (gestes 1 à 4) en revue le 2026-12-01 ; PR 2 (figure à compléter
 
 _Mis à jour le 2026-12-01, avant la première PR._
 
-- **État** : PR 1 (opération, partage, collection, monnaie, cubes, patron) en revue · **Prochaine action** : lire le rapport de revue (`code-reviewer` Sonnet, lancé avant le /clear : à relancer s'il est perdu), corriger, ouvrir la PR 1 et la merger (`pnpm pr:merger`), puis PR 2 (figure à compléter, vraie grandeur, corrigé en vert) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-serie-gestes-ecole`, `feat/outil-serie-gestes-ecole`
+- **État** : PR 1 (opération, partage, collection, monnaie, cubes, patron) prête, revue reprise · **Prochaine action** : ouvrir la PR 1 (branche poussée, revue faite et reprise) et la merger (`pnpm pr:merger`), puis PR 2 (figure à compléter, vraie grandeur, corrigé en vert) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-serie-gestes-ecole`, `feat/outil-serie-gestes-ecole`
 
 ## Mesure (2026-12-01, base locale)
 
@@ -86,3 +86,8 @@ compléter 43, figure de travail 1).
   juste ; écran (captures du rendu Markdown) : réponse absente de l'énoncé, présente au corrigé.
 - Remarque : à l'écran, l'énoncé d'une série garde les gestes manipulables (pas de case : rien
   n'est noté), comme les gestes du lycée.
+- Revue (`code-reviewer`, Sonnet) : rien de bloquant. Repris : une opération déjà résolue
+  (`cases: aucune`, un exemple) était comptée comme une case → écartée (`isSolvedOperation`
+  exporté d'`assign-blank-indices.ts`), test rouge puis vert ; nombre de cases par
+  `operationCaseCount` (celui du générateur) ; sélecteur du test d'écran ciblé (`.cubes-geste`,
+  `.patron-geste`) ; doc : `solution: oui` réservée aux corrigés de séries.

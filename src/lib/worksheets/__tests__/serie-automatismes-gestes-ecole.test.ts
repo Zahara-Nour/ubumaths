@@ -58,6 +58,10 @@ const modeles = new Map(
 			`Dessine la vue de face.\n\n${bloc('cubes', 'hauteurs: 2 1 1 / 1 0 1', 'dessiner: face')}`
 		),
 		modele('patron', `Complète le patron.\n\n${bloc('patron', 'solide: cube', 'completer: 5')}`),
+		modele(
+			'exemple-resolu',
+			`Exemple :\n\n${bloc('operation', 'calcul: 12 + 5', 'cases: aucune')}\n\nÀ toi :\n\n${bloc('operation', 'calcul: 347 + 85')}`
+		),
 		modele('operation-citee', `Pose.\n\n${cite(bloc('operation', 'calcul: 12 + 5'))}`),
 		modele('collection-citee', `Construis.\n\n${cite(bloc('collection', 'construire: 34'))}`)
 	].map((t) => [t.id, t])
@@ -92,6 +96,12 @@ describe('buildSerie — opération posée', () => {
 	it('division euclidienne : deux cases (quotient et reste), un seul bloc', () => {
 		const s = serie('division');
 		expect(parseOperationContent(corps(s.solution, 'operation')).spec?.cells).toBe('aucune');
+	});
+
+	it('exemple déjà résolu (cases: aucune) : gardé tel quel, sans case', () => {
+		const s = serie('exemple-resolu');
+		expect(s.statement).toContain('calcul: 12 + 5\n   cases: aucune');
+		expect(s.solution.match(/cases: aucune/g)).toHaveLength(2);
 	});
 
 	it('opération en retrait ou citée : refusée, message à l’appui', () => {

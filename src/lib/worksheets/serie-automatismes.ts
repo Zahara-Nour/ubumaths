@@ -110,7 +110,8 @@ import {
 	findOperationBlocks,
 	parseOperationContent
 } from '#lib/ubumark/parser/operation-parser.ts';
-import { divisionExpectedAnswers } from '#lib/ubumark/utils/operation-division-answer.ts';
+import { operationCaseCount } from '#lib/ubumark/utils/operation-division-answer.ts';
+import { isSolvedOperation } from '#lib/questions/generator/assign-blank-indices.ts';
 import { findPartagesToColorier, parsePartageContent } from '#lib/ubumark/parser/partage-parser.ts';
 import {
 	findBuildCollections,
@@ -1067,18 +1068,16 @@ const enBloc = (type: string, corps: readonly string[]) => ['```' + type, ...cor
 /** Ce qui précède la réponse dessinée d'une construction libre (collection, monnaie) */
 const REPONSE_POSSIBLE = 'Une réponse possible :';
 
-/** Les blocs ```operation d'un texte, délimités comme ceux des autres gestes */
+/** Les blocs ```operation à remplir d'un texte, délimités comme ceux des autres gestes */
 function operationsDe(texte: string): BlocDessine[] {
 	const lignes = texte.split('\n');
 	const plain = lignes.map(unnestedLine);
-	return findOperationBlocks(plain).map(({ startIndex, endIndex }) => {
+	return findOperationBlocks(plain).flatMap(({ startIndex, endIndex }) => {
 		const closed = /^```\s*$/.test(plain[endIndex] ?? '');
-		return {
-			startIndex,
-			body: plain.slice(startIndex + 1, closed ? endIndex : endIndex + 1),
-			closed,
-			nested: lignes[startIndex] !== plain[startIndex]
-		};
+		const body = plain.slice(startIndex + 1, closed ? endIndex : endIndex + 1);
+		// Opération déjà résolue (`cases: aucune`, un exemple) : sans case, gardée telle quelle
+		if (isSolvedOperation(body)) return [];
+		return [{ startIndex, body, closed, nested: lignes[startIndex] !== plain[startIndex] }];
 	});
 }
 
@@ -1093,7 +1092,7 @@ function operationsAPoser(modele: string, texte: string, corrige: boolean) {
 	return blocsRemplaces(modele, texte, operationsDe(texte), 'opération posée', (corps) => {
 		const { spec, errors } = parseOperationContent(corps.join('\n'));
 		if (spec === null || errors.length > 0) return errors.map((e) => e.message).join(' ; ');
-		const cases = spec.operator === '÷' ? divisionExpectedAnswers(spec).length : 1;
+		const cases = operationCaseCount(spec);
 		const lignes = corrige
 			? [...corps.filter((ligne) => !CASES_LINE.test(ligne)), 'cases: aucune']
 			: corps;

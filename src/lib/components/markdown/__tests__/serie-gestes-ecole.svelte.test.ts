@@ -69,11 +69,16 @@ describe('série d’automatismes — gestes d’école à l’écran', () => {
 	it('assemblage et patron : le corrigé diffère de l’énoncé (la réponse est montrée)', async () => {
 		const espaces = async (content: string) => {
 			const el = await rendu(content);
-			return [...el.querySelectorAll('[class*="geste"], [class*="Geste"]')].map((n) => n.innerHTML);
+			const geste = (selecteur: string) => el.querySelector(selecteur)?.innerHTML ?? null;
+			return [geste('.cubes-geste'), geste('.patron-geste')];
 		};
 		const enonce = await espaces(serie.statement);
 		const corrige = await espaces(serie.solution);
-		expect(enonce.length).toBeGreaterThan(0);
-		expect(corrige).not.toEqual(enonce);
+		// Les deux gestes sont bien rendus, et chacun change au corrigé
+		for (const k of [0, 1]) {
+			expect(enonce[k]).not.toBeNull();
+			expect(corrige[k]).not.toBeNull();
+			expect(corrige[k]).not.toBe(enonce[k]);
+		}
 	});
 });
