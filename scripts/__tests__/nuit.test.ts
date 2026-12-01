@@ -46,6 +46,7 @@ import {
 	lockText,
 	readLock,
 	mergeReplay,
+	nightVerifsArgs,
 	notificationPhrase,
 	notifiedOutages,
 	struckIds,
@@ -60,6 +61,7 @@ import {
 	type Night
 } from '../nuit/logique.ts';
 import { parseArgs as parsePrevenirArgs } from '../prevenir/logique.ts';
+import { VERIFS_PROJECTS } from '../../e2e/verifs/projets.ts';
 
 const TEST_A = 'iphone › atelier.spec.ts › barre de l’Atelier';
 const TEST_B = 'ordinateur-chrome › carnet.spec.ts › carnet › première page';
@@ -554,6 +556,38 @@ describe('struckIds', () => {
 
 	it('rien de barré : null', () => {
 		expect(struckIds('V35 rouge\n')).toBeNull();
+	});
+});
+
+describe('navigateurs de la nuit (sans WebKit, 2026-12-01)', () => {
+	it('sans NUIT_VERIFS : tous les projets sauf ceux de WebKit', () => {
+		expect(nightVerifsArgs([], VERIFS_PROJECTS)).toEqual([
+			'--project=ordi-chrome',
+			'--project=ordi-firefox',
+			'--project=android',
+			'--project=firefox-390'
+		]);
+	});
+
+	it('un fichier dans NUIT_VERIFS : joué sur les mêmes projets', () => {
+		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+			'--project=ordi-chrome',
+			'--project=ordi-firefox',
+			'--project=android',
+			'--project=firefox-390',
+			'carnet.spec.ts'
+		]);
+	});
+
+	it('des projets nommés dans NUIT_VERIFS : ils remplacent ceux de la nuit, WebKit compris', () => {
+		expect(nightVerifsArgs(['--project=iphone', 'carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+			'--project=iphone',
+			'carnet.spec.ts'
+		]);
+		expect(nightVerifsArgs(['--project', 'ordi-safari'], VERIFS_PROJECTS)).toEqual([
+			'--project',
+			'ordi-safari'
+		]);
 	});
 });
 
