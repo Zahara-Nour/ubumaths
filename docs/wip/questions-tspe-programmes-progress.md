@@ -9,19 +9,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01 : lot 2 écrit et vérifié, PR à ouvrir._
+_Mis à jour le 2026-12-01, après #3523._
 
-- **État** : lot 1 publié (§ 4, 4 bis). Lot 2 (approximations : 392, 393, 433, 434, 592) écrit et vérifié (§ 5),
-  PR sur `feat/questions-tspe-programmes-2`. Restent les lots 3 et 4 (14 modèles, § 2).
-- **Prochaine action** : PR du lot 2 mergée → David crée les brouillons (`create-questions --publier`, `--dir` absolu
-  du worktree de rangement), puis migration de rangement (gabarit du lot 1, § 4 bis).
-- **En attente de David** : création des brouillons du lot 2 en prod, après le merge.
+- **État** : lot 1 publié (§ 4, 4 bis). Lot 2 (approximations : 392, 393, 433, 434, 592) mergé (#3523, § 5), pas
+  encore en base. Restent les lots 3 et 4 (14 modèles, § 2).
+- **Prochaine action** : quand David a créé les brouillons du lot 2, les relever en prod (draft, sans nœud ni tag),
+  puis migration de rangement et tags (gabarit du lot 1, § 4 bis : `security-auditor`, `migrations-rangement-tags`),
+  PR, `db:migrate` par David, relecture `/dev/modeles?statut=draft&titre=Python`, publication. Ensuite lot 3.
+- **En attente de David** : `create-questions --dir /Users/david/Coding/js/ubumaths/scripts/questions/tspe-programmes-2
+--publier` (prod).
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; vérification Python lente (6 min pour le lot 2), la lancer en fond ; essai Playwright de
   l'aperçu : spec et config dans `.captures/<lot>/` du worktree (ignoré par git ; Playwright ne trouve aucun test
   dans le scratchpad), gabarit `e2e/verifs/helpers/modele-brouillon.ts`, port libre ≥ 5178 ; variable affichée en
-  dénominateur : jamais 1 (`\dfrac{x}{1}`, `\dfrac{2}{1}` vus dans les aperçus du lot 2).
-- **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-2`.
+  dénominateur : jamais 1.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -160,3 +162,4 @@ Vérifications :
 - **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec et config dans `.captures/`
   du worktree, rien dans le dépôt) : 15 solutions et 30 variantes justes → « Juste », 62 erreurs typiques → « Faux » :
   107/107 (4,9 min). Captures regardées : « DÉCROISSANTE » en capitales → « **décroissante** » en gras.
+- Mergé (#3523, revue : aucune, contenu).
