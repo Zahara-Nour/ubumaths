@@ -1,7 +1,7 @@
 ---
 title: Lot d'outils serie-gestes-ecole (outil 112 : gestes d'école et de collège dans une série imprimée)
 date: 2026-12-01
-status: phase 0 validée le 2026-12-01, PR 1 en cours
+status: PR 1 (gestes 1 à 4) en revue le 2026-12-01 ; PR 2 (figure à compléter) à faire
 ---
 
 # Lot `serie-gestes-ecole` — outil 112
@@ -10,7 +10,7 @@ status: phase 0 validée le 2026-12-01, PR 1 en cours
 
 _Mis à jour le 2026-12-01, avant la première PR._
 
-- **État** : phase 0 validée, PR 1 en cours · **Prochaine action** : PR 1 (opération, partage, collection, monnaie, patron, cubes, choix `plusieurs`) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-serie-gestes-ecole`, `feat/outil-serie-gestes-ecole`
+- **État** : PR 1 (opération, partage, collection, monnaie, cubes, patron) en revue · **Prochaine action** : lire le rapport de revue (`code-reviewer` Sonnet, lancé avant le /clear : à relancer s'il est perdu), corriger, ouvrir la PR 1 et la merger (`pnpm pr:merger`), puis PR 2 (figure à compléter, vraie grandeur, corrigé en vert) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-serie-gestes-ecole`, `feat/outil-serie-gestes-ecole`
 
 ## Mesure (2026-12-01, base locale)
 
@@ -27,7 +27,7 @@ série, graines 1 à 6. 2 676 modèles, 115 refusés :
 | ```patron                                  | 4       |
 | ```cubes                                   | 2       |
 | `figure-de-travail (rien noté) + `choix    | 1       |
-| ```choix `plusieurs: oui` (0 case comptée) | 1       |
+| ```choix `plusieurs: oui` → en fait figure | 1       |
 | question à programme (refus voulu)         | 22      |
 | correction générée (mode B, refus voulu)   | 1       |
 
@@ -60,3 +60,29 @@ Limite / erreur : bloc en retrait, cité, illisible, réponse masquée → refus
 - **B** : construction « où tu veux » → corrigé « Une construction possible ».
 - **C** : PR 1 = points 1 à 4 ; PR 2 = figure à compléter.
 - **D** : le choix `plusieurs: oui` compté à tort est corrigé dans la PR 1.
+
+**D, corrigé après coup** : pas de défaut. « Cercle et disque » a plusieurs variations ; celle qui
+est refusée est une figure à compléter (le premier classement ne lisait que le début du modèle).
+Classement refait sur l'énoncé tiré (`blocs` de `mesurer-refus.ts`) : PR 1 = 48 modèles
+(opération 21, partage 9, monnaie 8, collection 4, patron 4, cubes 2) ; PR 2 = 44 (figure à
+compléter 43, figure de travail 1).
+
+## PR 1 — gestes d'école sans figure à compléter (2026-12-01)
+
+- `serie-automatismes.ts` : `blocsRemplaces` (le corrigé remplace le bloc entier) pour
+  `operationsAPoser` (`cases: aucune` ; deux cases pour une division euclidienne),
+  `partagesAColorier` (`colorier:` → `gris: N`), `collectionsAConstruire` et
+  `monnaiesAConstruire` (« Une réponse possible : » + bloc d'affichage, `solutionBuild`, coupures
+  de la réserve seulement) ; `cubesAConstruire`, `patronsAConstruire` via `reponsesDessinees`.
+- `cubes et `patron : clé `solution: oui` (avec geste, sans `case:`, `readSolution` dans
+  `patron-parser.ts`) ; `findEspaceToBuild` écarte tout bloc résolu ; écran (`Espace.svelte` →
+  `CubesGeste` / `PatronGeste` `solution`) ; PDF (`solved` d'office).
+- Tests : `serie-automatismes-gestes-ecole.test.ts` (11), `solution-oui-patron-cubes.test.ts` (8),
+  rouges avant ; écran `serie-gestes-ecole.svelte.test.ts` (3), rouge sans `Espace.svelte`.
+- Mesure après : 67 refus sur 2 676 (115 avant) : figure à compléter 42, figure + figure à
+  compléter 1, figure de travail 1, programmes 22, mode B 1.
+- Vérifié : PDF compilé (`compile-prod.mjs`) d'une série de 7 vrais modèles (addition, division
+  euclidienne, partage, collection 3 300, monnaie, patron, vue de cubes) : énoncé vide, corrigé
+  juste ; écran (captures du rendu Markdown) : réponse absente de l'énoncé, présente au corrigé.
+- Remarque : à l'écran, l'énoncé d'une série garde les gestes manipulables (pas de case : rien
+  n'est noté), comme les gestes du lycée.

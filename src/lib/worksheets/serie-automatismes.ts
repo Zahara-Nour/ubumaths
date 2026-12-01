@@ -19,7 +19,11 @@
  * le quadrillage et « Un code juste : … »), labyrinthe à parcourir (la grille / le bon chemin
  * teinté et « Sortie 3 : 73 → 89 → … »), motif à continuer (les étapes données et la grille
  * vide / l'étape attendue dessinée), démonstration à remettre en ordre (les étapes lettrées et
- * « Ordre : …… » / l'ordre des lettres et la démonstration rangée).
+ * « Ordre : …… » / l'ordre des lettres et la démonstration rangée), et les gestes d'école et de
+ * collège (outil 112) : opération posée (carreaux vides / toute écrite), figure à colorier
+ * (vide / parts grisées), collection et somme à construire (plan vide / « Une réponse
+ * possible : » et la réponse au moins d'objets), assemblage de cubes et patron (à compléter /
+ * `solution: oui`).
  *
  * Formules maison (`~…~`, `~~…~~`) : converties en LaTeX AU MOMENT DE FIGER, avec les
  * fonctions déclarées par le modèle de la question (`shared.genericFunctions`). L'écran

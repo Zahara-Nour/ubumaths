@@ -2200,7 +2200,7 @@ droite. » (une par vue fausse) + l'assemblage du bloc, et « Il y a d'autres r�
 `retrouverHasOtherSolutions` (l'assemblage le plus haut permis par les vues en est un autre, ou une pile peut
 descendre d'un cube seule) ; vide : « Tu n'as rien colorié. » / « Tu n'as pas rempli toutes les cases. ». PDF
 (`generateEspaceTypst(node, { solved })`) : figures côte à côte, titrées ; quadrillage vide ou vue grisée,
-vue de dessus vide ou hauteurs écrites. Le corrigé (`solved`) est prêt mais **pas encore branché** dans la fiche (`typst-generator.ts` appelle sans option), comme pour ``partage.
+vue de dessus vide ou hauteurs écrites. Le corrigé (`solved`) n'est pas branché dans une fiche ordinaire (`typst-generator.ts` appelle sans option), comme pour ``partage. **Corrigé dessiné** (`solution: oui` avec un geste, sans `case:`, outil 112) : l'écran (`CubesGeste` `solution`) et le PDF (`solved` d'office) montrent la réponse, sans geste ni case — corrigé d'une série d'automatismes ; `solution: oui` sans geste, avec `case:` ou autre que « oui » : erreur située (`readSolution`, partagée avec ``patron) — `__tests__/espace/solution-oui-patron-cubes.test.ts`.
 
 **Solide en perspective cavalière** (chantier [solides](../archive/wip/solides-progress.md), lot 3 : affichage, § 8 du
 journal) — `src/lib/ubumark/__tests__/espace/solide-*.test.ts` :
@@ -2663,7 +2663,8 @@ case retirée ; `completerHasOtherSolutions` cherche une autre pose qui plie. É
 une face, compteur « Faces à poser » ; focus en trait, jamais `outline` dans un SVG en cm) ; `Espace.svelte` y
 aiguille un patron à geste hors question (geste libre). PDF : `designer:` → le patron, corrigé (`solved`) :
 faces attendues en gris foncé (la face de départ reste gris clair) ; `completer:` → faces données, autres cases du cadre en pointillés, corrigé : faces
-retirées en gris.
+retirées en gris. **Corrigé dessiné** (`solution: oui` avec `designer:` ou `completer:`, sans `case:`, outil 112) :
+écran (`PatronGeste` `solution`) et PDF résolus, sans geste ni case, comme ``cubes.
 
 **Opération posée en colonnes** (chantier [operations-posees](../archive/wip/operations-posees-progress.md),
 addition, soustraction, multiplication, division en potence) — `src/lib/ubumark/__tests__/operation/` :
