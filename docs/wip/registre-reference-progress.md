@@ -2480,3 +2480,74 @@ Ordre validé par David le 2026-12-01, points (1) et (2), une seule PR (`fix/reg
   (1 234 chiffres) répond toujours « la suite diverge » (le flottant déborde, antérieur) ;
   Atelier : `u(n+1) = (-1)^n u(n) + 2^n` → « u est mal définie » (le registre répond, antérieur
   non vérifié sur `main`).
+
+## PR « n entier » — phase 0 (2026-12-01, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference`, branche `feat/registre-n-entier`. Écart V158, plus V160
+et la note de redéfinition dans l'Atelier (partent avec, validé le 2026-12-01).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 62 lignes, supprimée)
+
+- **`.variations u`** d'une suite explicite : partout l'étude de la fonction de n sur ℝ, registre
+  et Atelier (dérivée `f'(n)`, intervalles réels, limite en −∞). `n^2-4n` : minimum en n = 2,
+  juste par hasard ; `n^2-5n` : « minimum f(5/2) = −25/4 », rang qui n'existe pas ; `1/n` :
+  étudiée sur ]−∞ ; 0[ ; `(-1)^n`, `(-2)^n` : « non déterminés » ; `sin(n)` : points critiques en
+  ±π/2. `.variations u(n)` et `.variations u_n` : la même étude. Récurrence : refus (E1, gardé).
+- **`.résoudre`** avec une suite : solutions réelles. `u(n) = 4` (2n+1) → `S = {3/2}` ;
+  `n^2-4n = 5` → `S = {−1 ; 5}` ; `n^2-4n = 4` → `{2−2√2 ; 2+2√2}` ; `u(n) > 100` →
+  `S = ]99/2 ; +∞[` ; `u(n) < 0` → `S = ]−∞ ; −1/2[` ; `n^2-4n < 0` → `S = ]0 ; 4[` ;
+  `2^n = 100` → `S = {ln(100)/ln(2)}` ; `2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64` (tranché, reste).
+- **V160** : `u(n+1) = u(n)^2`, `u(0) = 2` : `u(11)` répond ses 617 chiffres, `u(12)`, `u(20)`,
+  `u(500)` → « n'est pas un nombre fini : la suite diverge ». `10u(n)` : `u(999)` écrit ses 1 000
+  chiffres. `2^5000` tapé seul reste `2^{5000}` (« Valeur exacte trop longue »).
+- **Note de redéfinition** : registre `f(x) = 0` → note ; Atelier → définition, aucune note.
+- **Vu en passant** : `u(n) = 1/n`, `.résoudre u(n) < 0,01` : refus au registre, et l'Atelier
+  répond `S = ]−∞ ; 0[` (faux, il manque ]100 ; +∞[, sortie texte vide) — à inscrire aux écarts.
+
+### Comportements proposés
+
+**`.variations` d'une suite explicite** (fonction de la lettre n, L1) — plus de dérivée, plus de
+réels : la différence u(n+1) − u(n), son signe sur les rangs, la conclusion, la limite en +∞.
+
+- **V-N1** `2n+1` : « u(n+1) − u(n) = 2 > 0 : u est croissante » ; limite +∞.
+- **V-N2** `n^2-4n` : différence 2n − 3 ; « décroissante jusqu'au rang 2, croissante à partir du
+  rang 2 ; plus petit terme u(2) = −4 ».
+- **V-N3** `3*2^n` croissante, `0,5^n` décroissante, `5` constante.
+- **V-L1** `n^2-5n` : différence 2n − 4, nulle au rang 2 : « décroissante jusqu'au rang 2,
+  u(2) = u(3) = −6, croissante à partir du rang 3 ».
+- **V-L2** `1/n` : pas de terme au rang 0, étudiée à partir du rang 1 : décroissante.
+- **V-L3** `(-1)^n`, `(-2)^n`, `sin(n)` : « ni croissante ni décroissante : u(1) < u(0) et
+  u(2) > u(1) » (deux écarts de signes contraires suffisent à le prouver).
+- **V-E1** signe de la différence non établi : refus honnête, jamais l'étude sur ℝ.
+- **V-E2** récurrence : le refus actuel, inchangé. Expression nue (`.variations n^2-4n`) et
+  fonction de x : l'étude de fonction, inchangée.
+
+**`.résoudre` quand la ligne appelle une suite** (`u(n)`, `u_n`) — n est un rang, entier ≥ 0.
+
+- **R-N1** `u(n) = 11` (2n+1) → `S = {5}`. `u(n) = 4` → aucun rang (« n = 3/2 n'est pas un
+  entier »).
+- **R-N2** `u(n) > 100` → `n ≥ 50`. `u(n) < 10` → `n ≤ 4`. `n^2-4n < 0` → `1 ≤ n ≤ 3`.
+  `n^2-4n > 10` → `n ≥ 6`.
+- **R-L1** `n^2-4n = 5` → `S = {5}` (−1 écarté). `n^2-4n = 4` → aucun rang. `2^n = 100` → aucun
+  rang ; `2^n = 8` → `S = {3}`.
+- **R-L2** `u(n) < 0` (2n+1) → aucun rang. `u(n) > -5` → tous les rangs.
+- **R-L3** `… dans [0;200]` : `50 ≤ n ≤ 200`. Deux suites (`u(n) = v(n)`) : entier aussi.
+- **R-L4** seuil en ln (`2^n > 100`) : `n > … ≈ 6,64`, inchangé (tranché).
+- **R-E1** ce que le moteur ne sait pas résoudre reste refusé ; `.résoudre 2n+1 = 4` sans suite
+  et `u(x) = 4` restent sur ℝ.
+
+**V160** — **T-N1** `u(12)` de `u(n)^2` → `≈ 1,04438888141315 × 10^1233` (15 chiffres, comme
+les autres termes approchés). **T-E1** terme hors de portée (`u(500)`) : « trop grand pour être
+calculé », plus « la suite diverge ».
+
+**Note de redéfinition dans l'Atelier** — **A-N1** `f(x) = 0` avec f définie : la carte change
+ET la ligne dit « f est remplacée (elle valait x^2). Pour résoudre : .résoudre x^2 = 0 » ; mêmes
+règles qu'au registre (pas de note si la formule est la même, pas de « Pour résoudre » pour une
+suite).
+
+### Questions à David
+
+1. Premier rang d'une suite explicite : 0, sauf si le terme n'existe pas (1/n → rang 1) ?
+2. Écriture des inéquations : `n ≥ 50`, `1 ≤ n ≤ 3` (reco) ou la liste / un ensemble ?
+3. `.variations` : garder la limite en +∞ sous la conclusion (reco) ?
+4. Terme trop grand : « trop grand pour être calculé » à la place de « la suite diverge » (reco) ?
