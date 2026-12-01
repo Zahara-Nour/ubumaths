@@ -1,14 +1,16 @@
-# bilan-chapitre — séries « Je vérifie que j'ai compris » dans les chapitres
+# bilan-chapitre (clos) — séries « Je vérifie que j'ai compris » dans les chapitres
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après le lancement en prod des 22 séries._
+_Mis à jour le 2026-12-01 : chantier clos, journal archivé._
 
-- **État** : tout le chantier est en prod : les 22 séries de probabilités de 1re spé sont enregistrées, rattachées au modèle de chapitre et publiées dans 1SPE 1 et 1SPE 2 (vérifié en lecture seule : 22 séries rangées, 22 rattachements, 44 publications). Ids écrits dans le fichier et commités (PR `chore/bilan-chapitre-ids`)
-- **Prochaine action** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01) : découpage, modèles manquants, composition, fichier, script ; puis verser le chantier (`docs/systeme/`) et archiver ce journal
+- **État** : clos. 22 séries de 1re spé en prod (modèle « Quantifier le hasard » + 1SPE 1 / 1SPE 2) ; bloc, maîtrise, tableau du prof, lien de consultation et éditeur mergés (#3549, #3555, PR 3, PR 4, lien, #3584) ; durable dans `docs/systeme/cours-et-chapitres.md` ; la démarche pour un autre chapitre est la skill `/series-chapitre`
+- **Prochaine action** : aucune ; #3584 (zone de l'éditeur) part au prochain `deploy:prod`, demandé par David seul
 - **En attente de David** : rien
-- **Pièges en cours** : base LOCALE : 22 séries d'essai dans « Probabilités conditionnelles (essai) » (modèle d'essai `d305a879…`), 54 brouillons locaux publiés, un lien d'essai masqué ; le fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` porte `base` = la prod : un essai local se fait sur une copie sans ids
-- **Worktree / branche** : aucun après le merge de la PR des ids
+- **Pièges** : base LOCALE : 22 séries d'essai dans « Quantifier le hasard (essai) » (modèle `d305a879…`) ; le fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` porte `base` = la prod : un essai local se fait sur une copie sans ids
+- **Worktree / branche** : aucun
+
+---
 
 ## Décisions de David (2026-12-01)
 
@@ -733,3 +735,20 @@ deux tableaux, qui suit le mode test ; Q2 → clic sur une case : rien dans cett
   des clés jsonb. Rejoué en local : chaque cas donne le comportement attendu ; simulation prod toujours 22 / 0 refus.
 - Lancé en prod par David le 2026-12-01 (simulation puis `--publier`) : 22 séries, 22 rattachements au modèle,
   44 publications (2 chapitres) ; vérifié en lecture seule, aucune série sans notion ni partie.
+
+## Éditeur : zone « Je vérifie que j'ai compris » (2026-12-01)
+
+Constat de David : dans l'éditeur du modèle (et du chapitre de classe), les 22 séries étaient en « Non classé »
+(« Ces ressources ne sont dans aucune section »), alors que chez l'élève elles vont dans le bloc.
+
+Comportements validés par David (« on corrige l'éditeur ») :
+
+- une série typée quitte sa section et « Non classé » pour une zone « Je vérifie que j'ai compris », sous
+  « Non classé », rangée comme chez l'élève (parties, groupes, ordre des types) ; chapitre ET modèle ;
+- pas de glisser-déposer dans la zone ; chaque ligne garde ses gestes (forme, publication, masquage, retrait) ;
+- série sans type : inchangée ; aucune série typée → pas de zone ; rien en base.
+
+Fait : `buildCheckBlock` déplacé, pur, dans `src/lib/utils/chapter-check-block.ts` (réexporté par le serveur ;
+contrainte `CheckPlacement`) ; l'éditeur range la zone avec ; le modèle relit type, notion, groupe et partie.
+Tests d'abord (5 nouveaux, rouges puis verts) ; vu à l'écran en local (modèle d'essai et 1SPE 1 d'essai),
+0 erreur de console.

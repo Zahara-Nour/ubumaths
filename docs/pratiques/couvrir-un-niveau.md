@@ -120,6 +120,11 @@ ne trouve rien, on relit **chaque ligne du BO**. Skill : `/automatismes` (liste 
   fonctions, chantier `automatismes-lycee-fonctions`, journal dans
   `docs/archive/wip/automatismes-lycee-fonctions/`) : il est ajouté par migration aux six listes de 1re et
   Tle (1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP, T_TECHNO), sauf doublon d'un point de 1re qui y est déjà.
+- **Modèle neuf porté par un point antérieur** (chantier `automatismes-lycee-statistiques`, journal dans
+  `docs/archive/wip/automatismes-lycee-statistiques/`) : quand aucun point de 2de ou de 1re ne porte l'idée mais
+  qu'un point de collège déjà dans les listes du lycée la porte (4-040 pour « deux séries : même moyenne, même
+  médiane ? »), le modèle prend le niveau de ce point (4e) et la fiche le dit ; les classes du lycée l'atteignent
+  par le renvoi.
 - **Cas en plus d'une ligne déjà couverte** (abscisse fractionnaire, deux images combinées) : variation du
   modèle publié, pas de point ⚙ ; le délai du modèle reste le sien sauf décision de David (20 s gardées
   pour `15ddcc75`).

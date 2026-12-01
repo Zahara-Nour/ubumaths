@@ -1,4 +1,5 @@
 {
+	"id": "77305937-aeed-4544-98eb-effb67cbc4e4",
 	"title": "Histogramme à classes inégales",
 	"description": "Lire un effectif sur un histogramme dont les classes n'ont pas la même largeur : l'aire des rectangles, en carreaux, est proportionnelle à l'effectif.",
 	"grades": ["2"],

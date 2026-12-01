@@ -1,7 +1,7 @@
 """Écrit les modèles « Méthodes », « Problèmes » d'espérance et l'algorithme 1SPE-365 du chantier
 bilan-chapitre dans scripts/questions/1spe-bilan-chapitre-methodes/.
 
-Phase 0 : docs/wip/bilan-chapitre-progress.md, section « Lot des modèles : phase 0 », validée par
+Phase 0 : docs/archive/wip/bilan-chapitre-progress.md, section « Lot des modèles : phase 0 », validée par
 David le 2026-12-01 (« je valide ») : groupes G, H, I, J, K (17 modèles).
 
 - **Méthodes** (G, H, I) : choisir la démarche SANS faire le calcul. Case choix (la bonne

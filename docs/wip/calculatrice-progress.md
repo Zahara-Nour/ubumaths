@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 18._
+_Mis à jour le 2026-12-02, après la décision 22 (complétée)._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Dix-huit choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Vingt-deux choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : le contenu de l'application **Probabilités** (puis, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
+  question à la fois** ; les n° 8 (réglages), 9 (traces vues par le prof), 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -159,6 +159,50 @@ l'Atelier, pour des maths bien écrites.
     u(n) < k), **somme** de u(a) à u(b). Limite conjecturée par l'élève en faisant défiler le
     tableau. Écartés : limite et sens de variation automatiques (ce serait l'exercice) ; escalier
     (toile d'araignée) sur cas réel seulement ; suites complexes et matricielles.
+19. **Contenu de Probabilités (lycée)** (« je valide », 2026-12-02) : touches **n!** et **k parmi
+    n**, résultat exact (pas d'arrangements). **Variable aléatoire par tableau** (valeurs,
+    probabilités) → espérance, variance, écart-type ; prévient si la somme des probabilités ≠ 1.
+    **Binomiale B(n ; p)** : P(X = k), P(X ≤ k), P(X ≥ k), P(a ≤ X ≤ b), tableau de la loi,
+    diagramme en bâtons, **seuil** (plus petit k tel que P(X ≤ k) ≥ 0,95) ; pas d'espérance n·p
+    automatique. **Loi géométrique** (TCOMP-298) : P(X = k), P(X ≤ k), même écran (ajout à la
+    décision 11). **Exception à la décision 14** : probabilités des lois en **valeur approchée
+    seule** (`P(X = 5) ≈ 0,1789`), l'exacte étant illisible ; n! et k parmi n restent exacts.
+    Écartés : lois normale, exponentielle (via exp dans Calculs), uniforme ; arbres.
+20. **Contenu de Résoudre (lycée)** (« je valide », 2026-12-02) : équations et inéquations à une
+    inconnue (1er et 2nd degré, quotients, valeurs absolues, ln, exp), **systèmes 2 × 2**,
+    **intervalle facultatif** (`cos(x) = 1/2 sur [0 ; 2π]`). Réponse **à la lycéenne** du registre
+    (`S = {−1 ; 5/2}`, `S = ]e² ; +∞[`), sans l'habillage collège de la décision 4 ; exact et
+    approché ensemble (décision 14) ; sans solution exacte trouvée → **valeurs approchées
+    numériques** (`x ≈ 0,6823`), comme Fonctions (décision 15). Écartés : discriminant et étapes
+    (décision 1), équations à paramètre, systèmes de 3 équations ou plus, équations
+    différentielles.
+21. **La saisie** (« oui. pour 1 : je veux les deux », 2026-12-02) : **les deux** — des
+    **commandes en mots** dans la ligne de Calculs, comme à l'Atelier (`résoudre x² = 4`), ET les
+    **cases propres à chaque application** (Résoudre : équation + intervalle ; Fonctions :
+    `f(x) = …` ; Suites : formule + premier terme). Liste des commandes : décision 22.
+    **Raccourcis** (`sqrt` → √, `pi` → π, `>=` → ≥), **complétion** des noms de fonctions, **refus
+    qui expliquent** (« écris ln(x) avec des parenthèses »). **Modèles à trous** pour toute fonction
+    à plusieurs nombres (`C(▢ ; ▢)`, ▢/▢, `∫ de ▢ à ▢`). **Reprendre un calcul** : ↑ ↓ à
+    l'ordinateur ; toucher une ligne de l'historique propose exacte → réponse, approchée → réponse
+    (décision 7) et « reprendre le calcul » (la remet dans la saisie). **Pas d'`Ans` implicite**
+    (`+3` en début de ligne ≠ `Ans + 3`, sinon « − » et « + » se comporteraient autrement,
+    décision 12) : on tape `Ans` ou on touche la ligne précédente.
+22. **Commandes en mots de la ligne de Calculs** (2026-12-02). Proposé : une commande n'est
+    acceptée que si l'application qui fait la même chose est présente — `résoudre` (Résoudre),
+    `tabuler`, `évaluer` (Fonctions ou Suites), `intégrer` (Fonctions, lycée), `stats`,
+    `ajustement` (Statistiques), `binomiale`, `géométrique` (Probabilités), `simuler` (Hasard),
+    `aide` (toujours). **David ajoute** (« je veux ajouter ») : `factoriser`, `développer`,
+    `simplifier`, `dériver`, `limite`, `domaine`, `réciproque`. Restent refusées : `variations`,
+    `équivalent`, `taylor`, `normale`, `uniforme`, `exponentielle`, `exact`, `décimal` et les outils
+    de l'Atelier (`latex`, `arbre`, `analyser`, `empreinte`, `exporter`, `mode`). **Graphies** :
+    sans accents ET **conjuguées** acceptées (`derive`, « comme dans l'Atelier »), avec la même
+    liste que l'Atelier : `CONJUGATIONS` de `src/lib/atelier/natural-input.ts` (saisie sans point ;
+    `commands.ts` ne traite que les commandes à point, d'où une première vérification fausse le
+    2026-12-02, corrigée par David). **Les sept commandes ajoutées : lycée seulement** (« je suis tes
+    recos ») — `dériver`, `limite`, `domaine`, `réciproque` hors programme au collège (décision 10) ;
+    `factoriser`, `développer`, `simplifier` sont ce qu'on y apprend (comme résoudre, décision 11) ;
+    à ajouter au préréglage Collège si un modèle réel le demande (le prof ne règle pas commande
+    par commande, décision 10).
 
 ## Choix à faire (un par un, avec David)
 
@@ -166,11 +210,13 @@ l'Atelier, pour des maths bien écrites.
 2. ~~Son allure~~ → décisions 6 et 8 (reste le n° 3).
 3. ~~Applications façon NumWorks~~ → décision 9.
 4. ~~Ce que le prof règle dans un modèle~~ → décision 10.
-5. **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
+5. ~~Liste explicite des fonctionnalités~~ → décisions 11, 13 et 15 à 20. Ancien texte :
+   **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
    niveau, [guides-calculatrices-taches.md](guides-calculatrices-taches.md) et
    [guides-calculatrices-progress.md](guides-calculatrices-progress.md) § Liste des tâches) ;
    graphique au collège ou non.
-6. **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
+6. ~~La saisie~~ → décision 21 (reste la liste des commandes en mots). Ancien texte :
+   **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
    Complétion, modèles à trous, rappel ↑ ↓ ?
 7. ~~Exact, approché ou les deux~~ → décision 14.
 8. **Les réglages** : degrés / radians, nombre de chiffres, notation scientifique, mode examen…

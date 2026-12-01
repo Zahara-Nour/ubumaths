@@ -58,8 +58,8 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 | Évolutions et variations                     | 1A-E  | 22        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-evolutions`   |
 | Fonctions et représentations                 | 1A-F  | 58        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-fonctions`    |
 | Géométrie                                    | 1A-G  | 29        | publiée (2026-12-01)                                       | `automatismes-lycee-geometrie`    |
-| Statistiques                                 | 1A-S  | 36        | prise (2026-12-01), 2de, 1re et Tle d'un coup              | `automatismes-lycee-statistiques` |
-| Probabilités                                 | 1A-P  | 27        | libre                                                      |                                   |
+| Statistiques                                 | 1A-S  | 36        | publiée (2026-12-02), 2de, 1re et Tle d'un coup            | `automatismes-lycee-statistiques` |
+| Probabilités                                 | 1A-P  | 27        | prise (2026-12-02), 2de, 1re et Tle d'un coup              | `automatismes-lycee-probabilites` |
 | Annales (sujets 2026, mélange des rubriques) | 1A-A  | 14        | libre ; **à faire en dernier**, après les autres rubriques |                                   |
 
 ## Terminale
@@ -164,20 +164,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                                      | Session                           | Depuis     | Idées laissées par d'autres sessions |
-| ------------------------------------------------------------- | --------------------------------- | ---------- | ------------------------------------ |
-| `9852d62c` Angle d'un secteur d'un diagramme circulaire       | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `86e43598` Interpréter un diagramme circulaire                | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `98db0948` Interpréter un diagramme en barres                 | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `acaa7317` Quartiles d'une série à effectifs                  | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `a4de4154` Moyenne après l'ajout ou le retrait d'une valeur   | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `3c411c3b` Médiane après l'ajout ou le retrait d'une valeur   | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `c2497d96` Moyenne pondérée                                   | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `893eb3cd` Comparer deux séries : moyenne et écart type       | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `1bd7378d` Lire une boîte à moustaches                        | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `b73677c8` Comparer deux séries sur leurs boîtes à moustaches | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `7a56029d` Lire un polygone des fréquences cumulées           | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
-| `6f3c6c5f` Lire un graphique cartésien                        | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 

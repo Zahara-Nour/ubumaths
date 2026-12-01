@@ -1,25 +1,23 @@
 # Chantier « automatismes-lycee-statistiques » — automatismes officiels du lycée, bloc « statistiques »
 
 > Sixième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
-> de la géométrie ([journal archivé](../archive/wip/automatismes-lycee-geometrie/automatismes-lycee-geometrie-progress.md)).
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
+> de la géométrie ([journal archivé](../automatismes-lycee-geometrie/automatismes-lycee-geometrie-progress.md)).
 > Skill `automatismes` ; idées reprises d'ailleurs : rubrique « Statistiques » des automatismes de 1re (codes
-> `1A-S`, 36 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> `1A-S`, 36 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3580._
+_Mis à jour le 2026-12-02, chantier CLOS._
 
-- **État** : lot mergé (§ 6), rangement relevé (§ 7) · **Prochaine action** : après la commande de David, commiter
-  les ids, migrations rangement + contenu (générées) et niveaux (à la main) · **En attente de David** :
-  `create-questions --publier` des 3 neufs (§ 7) · **Pièges en cours** : N1 de 4e (4-040), N3 sans point ;
-  niveaux posés au niveau 1 par le script · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-statistiques-rangement`, `chore/automatismes-lycee-statistiques-rangement`.
+- **État** : bloc publié (3 neufs publiés, 18 variations sur 12 publiés en prod), relecture validée, journal
+  archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -104,3 +102,44 @@ finding bloquant).
   N2 « Proportionnalité > Évolutions > variations en pourcentage » (2-367 dessus), N3 « Statistiques > Représenter
   des données > histogrammes » (sans point).
 - Commande donnée à David (brouillons des 3 neufs ; les publiés passent par la migration de contenu).
+- David a lancé `create-questions --publier` : 10559df3 (N1), 45c55dcc (N2), 77305937 (N3), brouillons au niveau 1 ;
+  ids commités.
+- Migrations : `20261201220508_…_rangement_tags` (générée), `20261201220518_…_publies_contenu` (générée, 18
+  variations sur 12 publiés, 0 corrigée), `20261201220533_…_niveaux` (à la main, gabarit de la géométrie).
+- Niveaux (relevé MCP, brouillons compris) : « médiane » occupe 1 à 5 → N1 au niveau 6 ; « variations en
+  pourcentage » occupe 1 à 8 et 12 à 14 → N2 au niveau 9 (premier libre) ; « histogrammes » vide → N3 reste à 1.
+- Test `questions-automatismes-lycee-statistiques-niveaux.test.ts` : 6 verts ; sans l'update, rouge (« lot
+  incohérent : niveaux 0 sur 2 »). Tests des migrations générées : verts (3 fichiers, 1 058 tests).
+- `security-auditor` : 0 bloquant, 0 moyen (36 empreintes md5 de la prod égales aux gardes) ; personne ne gagne
+  d'accès.
+- #3585 : CI rouge une fois sur un test client sans rapport (`resource-link-extension`, erreurs
+  `wrapDynamicImport`), relancée, verte ; mergée le 2026-12-01. `migration list --linked` : seules ces trois en
+  attente ; `db:migrate` joué. Vérifié par MCP : 10559df3 niveau 6, 4-040 ; 45c55dcc niveau 9, 2-367 ; 77305937
+  niveau 1, sans tag ; tous rangés ; les 12 publiés ont 3, 5, 3, 5, 4, 3, 3, 6, 5, 4, 5, 6 variations (+ 18).
+
+## 8. Relecture (commencée le 2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-statistiques-relecture`, branche
+  `chore/automatismes-lycee-statistiques-relecture`.
+- Séries de relecture des 12 publiés complétés, une par niveau, délais des modèles :
+  `scripts/series/{1_SPE,2,3,4,5}-relecture-automatismes-statistiques-publies.json` (1, 5, 2, 1 et 3 modèles).
+  `creer-serie` lit la prod même en simulation : commandes données à David.
+- Brouillons relus par `/dev/modeles?titre=…` (N1, N2, N3).
+- Séries enregistrées par David : f87d92e5 (1re spé), 2f35ec29 (2de), c69ba75c (3e), 6ae15303 (4e), da98fcd1
+  (5e).
+- David (2026-12-01) : « je valide la relecture ». Verdicts lus en base (MCP, `question_template_reviews`) sur
+  les 15 : aucun.
+- #3586 mergée le 2026-12-02 (ids des séries), worktree retiré.
+
+## 9. Publication (2026-12-02)
+
+Trois commandes données à David (dépôt principal) : `garde-niveaux-tags.ts`, `publier-lot.ts --dir
+scripts/questions/automatismes-lycee-statistiques-neufs` en simulation, puis la même avec `--publier`.
+David les a lancées ; statut relu par MCP : 10559df3, 45c55dcc, 77305937 publiés (niveaux 6, 9, 1). Table de
+répartition : bloc « publiée » ; les 12 réservations levées.
+
+## 10. Clôture (2026-12-02)
+
+David : pas de fiche d'automatismes ; chantier clos. Cadrage versé dans `couvrir-un-niveau.md` § 3
+(« Automatismes du lycée » : un modèle neuf prend le niveau du seul point qui le porte, même antérieur, N1 en 4e
+sur 4-040). Journal, relevé et fiches archivés dans `docs/archive/wip/automatismes-lycee-statistiques/`.

@@ -2,7 +2,7 @@
 scripts/questions/automatismes-lycee-statistiques-publies/ (chantier automatismes-lycee-statistiques :
 fiches P1 à P4, lot A).
 
-Phase 0 : section « Variations de modèles publiés » de docs/wip/automatismes-lycee-statistiques-fiches.md
+Phase 0 : section « Variations de modèles publiés » de docs/archive/wip/automatismes-lycee-statistiques/automatismes-lycee-statistiques-fiches.md
 (validée par le prof). Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de
 leur variation) ; seuls `variations` et `testSpecs` changent, jamais `shared`, `options`, `title`,
 `level`, `grades`. Aucun des quatre exports n'a de `shared` : chaque variation écrit tout.

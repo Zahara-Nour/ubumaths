@@ -12,7 +12,7 @@ couvre:
   - 'src/lib/components/templates/{index.ts,__tests__/**}'
   - 'src/lib/components/{ClassScheduleGrid,ScheduleEntryModal}.svelte'
   - 'src/lib/types/{chapter*,chapters,journal}.ts'
-  - 'src/lib/utils/{academic-period,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
+  - 'src/lib/utils/{academic-period,chapter-check-block,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
   - 'src/routes/api/teacher/{chapter-templates,curriculum,periods}/**'
   - src/routes/api/teacher/chapters/+server.ts
   - 'src/routes/api/teacher/chapters/*/+server.ts'
@@ -306,7 +306,8 @@ par le lien de l'entraînement libre (`?modeles=…&mode=…`, voir
 colonnes `series.series_type` et `series.notion_node_id`, plus le nom de groupe et la partie,
 `series.group_name` et `series.part_name`, voir [evaluations.md](evaluations.md)) quitte sa section
 chez l'élève connecté et va dans ce bloc, en bas du chapitre (`splitCheckSeries`, puis
-`buildCheckBlock` dans `src/lib/server/chapter-check-block.ts`, PR 2 du 2026-12-01) :
+`buildCheckBlock`, PR 2 du 2026-12-01 ; fonction pure dans `src/lib/utils/chapter-check-block.ts`,
+réexportée par `src/lib/server/chapter-check-block.ts`) :
 
 - **partie** d'une série = sa partie écrite, sinon sa notion de niveau notion (elle-même, ou la
   notion au-dessus de sa sous-notion), sinon aucune ; **groupe** = son nom de groupe, sinon sa
@@ -322,9 +323,16 @@ chez l'élève connecté et va dans ce bloc, en bas du chapitre (`splitCheckSeri
 Les séries reliées par un modèle de chapitre se rangent pareil (vérifié à l'écran). La notion de
 niveau notion est relue dans l'arbre (`readSeriesNotions` de `chapter-series.ts`, une lecture de plus
 pour les parentes des sous-notions). Une section qui n'avait que des séries typées disparaît du
-plan, comme toute section vide. Une série sans type reste à sa place. Dans l'éditeur, une série
-typée porte l'étiquette « Bloc · <type> » et un crayon vers sa page de modification (titre, notion,
-type, groupe, partie).
+plan, comme toute section vide. Une série sans type reste à sa place.
+
+**Dans l'éditeur du plan** (`ChapterSectionsEditor`, chapitre d'une classe ET modèle de chapitre,
+2026-12-01) : une série typée n'est ni dans sa section ni dans « Non classé », mais dans une zone
+« Je vérifie que j'ai compris » sous « Non classé », rangée par le même `buildCheckBlock` que chez
+l'élève (parties, groupes, ordre des types). Pas de glisser-déposer dans cette zone : sa place
+vient du type, de la partie et du groupe, qui se changent sur la page de la série (crayon). Chaque
+ligne garde ses gestes : forme, publication, masquage ou retrait. Le modèle relit pour cela le type,
+la notion, le groupe et la partie de ses séries (`enrichTemplateContent` de la page du modèle,
+`readSeriesNotions`). Aucune série typée → pas de zone.
 
 Le **lien de consultation sans compte** montre le même bloc (2026-12-01, migration
 `20261201152640_lien_cours_bloc_du_chapitre.sql`) : `get_class_course_by_share_token` rend le type,
@@ -726,3 +734,7 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - **`src/lib/components/templates/`** ne garde que `ChapterTemplateIndicator` pour les modèles de
   chapitre (les composants de l'ancien système ont été supprimés à l'étape 5A) ; il héberge aussi
   `TagsInput` (page de conversion des constructions, hors de cette zone, donc hors `couvre:`).
+- **Tableau du prof du bloc « Je vérifie que j'ai compris »** (facultatifs de la revue, 2026-12-01,
+  non faits) : aucun test d'intégration du contrat « le prof lit les réponses de sa classe » ;
+  `readClassMastery` filtre `.in('student_id', …)` sans lots (adresse trop longue au-delà de ~150
+  élèves) ; la maîtrise se lit réponse par réponse, sans agrégat SQL ni borne de date.
