@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3555._
+_Mis à jour le 2026-12-01, après #3557._
 
 - **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
 - **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
-- **En cours** : 48 modèles écrits (A1 et E1 dédoublés : une carte de cours ne cohabite pas avec des variations évaluables), simulation verte, essayés en base locale (rendu vu : arbres, étapes à ranger, choix, tableaux, Python) ; PR des fichiers ouverte depuis `feat/bilan-chapitre-modeles`. Suite : merge, worktree `ubumaths-wt-bilan-chapitre-rangement`, David lance `create-questions --publier` (3 dossiers, chemin absolu), ids commités, migration de rangement (`migration-rangement.ts` avec 3 `--dir`), relecture `/dev/modeles`
+- **En cours** : 48 modèles mergés (#3557) ; worktree `ubumaths-wt-bilan-chapitre-rangement`, branche `chore/bilan-chapitre-rangement`. **En attente de David** : `create-questions --publier` en prod sur les 3 dossiers (chemin absolu de ce worktree). Puis : ids commités, `migration-rangement.ts` (3 `--dir`), PR + `security-auditor`, `db:migrate`, relecture `/dev/modeles`, publication ; en parallèle PR 3 (maîtrise côté élève)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
