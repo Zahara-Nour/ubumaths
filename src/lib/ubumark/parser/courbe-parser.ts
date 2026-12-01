@@ -34,6 +34,12 @@
  * coordonnées multiples du pas de la grille, vecteur non nul qui tient dans la
  * fenêtre.
  *
+ * Courbe à tracer point par point (une question, outil 60) :
+ * `tracer: courbe y = x^2 - 1 sur [-3 ; 3]`, nommée `tracer: courbe f(x) = …`,
+ * `… avec 5 points` ; sans `sur`, la fenêtre en x. Les bornes de l'intervalle sont
+ * des nœuds de la courbe ; par défaut, l'élève pose tous les nœuds d'abscisse
+ * entière (au moins 3).
+ *
  * Escalier à construire (une question) : `construire N` (1 à 6) à la place
  * d'`escalier` sur la ligne d'une suite récurrente (`u(0) = 0 ; u(n+1) =
  * sqrt(2*u(n)+3) pour n de 0 à 3 construire 3`) ; les rangs partent du premier
@@ -68,6 +74,7 @@ import type {
 	CourbeLabel,
 	CourbeLineToTrace,
 	CourbeVectorToTrace,
+	CourbeCurveToTrace,
 	CourbeGivenVector,
 	CourbeNode,
 	CourbePoint,
@@ -87,9 +94,21 @@ import { transformAST } from '#lib/mathAST/visitor.ts';
 import { variable } from '#lib/mathAST/factory.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { computeSequenceTerms, PREV_TERM_VARIABLE } from '#lib/grapheur/sequence.ts';
-import { isGridNode, isInWindow, courbeGridSteps } from '../utils/courbe-placer';
+import {
+	isGridNode,
+	isInWindow,
+	courbeGridSteps,
+	type CourbePlacedPoint
+} from '../utils/courbe-placer';
 import { lineCoefficients, lineNodes } from '../utils/courbe-tracer';
 import { vectorProblem } from '../utils/courbe-vecteur';
+import {
+	curveEvaluator,
+	curveExpressionText,
+	curveNodes,
+	curveProblem,
+	integerCurveNodes
+} from '../utils/courbe-tracee';
 import { buildMargin, termName, twoDecimals } from '../utils/courbe-construire';
 import {
 	combinationCoords,
@@ -1212,6 +1231,82 @@ function parseVectorToTrace(value: string, line: number): CourbeVectorToTrace {
 	return { name, coords, ...(from !== undefined && { from }), line };
 }
 
+/** `tracer: courbe y = x^2 - 1 sur [-3 ; 3] avec 5 points` */
+const CURVE_REGEX =
+	/^courbe\s+(?:y|([a-z])\s*\(\s*x\s*\))\s*=\s*(.+?)(?:\s+sur\s+\[\s*([^;\]]+?)\s*;\s*([^;\]]+?)\s*\])?(?:\s*,?\s+avec\s+(\d+)\s+points?)?$/;
+
+/** Le tracer: est-il celui d'une courbe point par point ? */
+function isCurveLine(value: string): boolean {
+	return /^courbe\b/i.test(value);
+}
+
+/** Courbe lue, avant la fenêtre : intervalle et nombre de points peuvent manquer */
+interface ParsedCurve {
+	name: string;
+	expression: string;
+	from?: number;
+	to?: number;
+	minPoints?: number;
+	line: number;
+}
+
+/** `tracer: courbe …` : nom, expression en x, intervalle et nombre de points écrits */
+function parseCurveToTrace(value: string, line: number): ParsedCurve {
+	const match = CURVE_REGEX.exec(value.replace(/^courbe\b/i, 'courbe'));
+	if (!match) {
+		throw new LineError(
+			`tracer : courbe « ${value} » illisible (ex. tracer: courbe y = x^2 - 1 sur [-3 ; 3], tracer: courbe f(x) = 2x + 1 avec 5 points)`
+		);
+	}
+	const [, name = '', body, a, b, count] = match;
+	if (name === 'x' || name === 'y')
+		throw new LineError(`« ${name} » ne peut pas nommer une fonction`);
+	const expression = normalizeCourbeExpression(curveExpressionText(body));
+	const ast = parseExpression(expression);
+	const others = [...collectVariables(ast, new Set())].filter((v) => v !== 'x');
+	if (others.length > 0) {
+		throw new LineError(
+			`tracer : la courbe doit être écrite en x seulement (« ${others.join(', ')} » inconnu)`
+		);
+	}
+	if (curveEvaluator(expression) === null) {
+		throw new LineError(`tracer : expression de la courbe illisible « ${expression} »`);
+	}
+	const parsed: ParsedCurve = { name, expression, line };
+	if (a !== undefined && b !== undefined) {
+		const from = evaluateConstant(a);
+		const to = evaluateConstant(b);
+		if (!(from < to)) {
+			throw new LineError('tracer : intervalle vide : la borne de gauche doit être la plus petite');
+		}
+		parsed.from = from;
+		parsed.to = to;
+	}
+	if (count !== undefined) parsed.minPoints = Number(count);
+	return parsed;
+}
+
+/**
+ * La fonction dessinée qui passe par tous les nœuds de la courbe à tracer : elle
+ * montrerait la réponse (même expression ou expression équivalente)
+ */
+function drawnCurveAnswer(
+	functions: CourbeFunction[],
+	table: FunctionTable,
+	nodes: CourbePlacedPoint[]
+): CourbeFunction | undefined {
+	if (nodes.length === 0) return undefined;
+	return functions.find((fn) => {
+		const entry = table.get(fn.name);
+		if (entry === undefined) return false;
+		return nodes.every((p) => {
+			if (!inDomain(p.x, entry.domain)) return false;
+			const y = entry.evaluate(p.x);
+			return Number.isFinite(y) && Math.abs(y - p.y) <= 1e-9 * Math.max(1, Math.abs(p.y));
+		});
+	});
+}
+
 /** Ce qui empêche l'élève de tracer la droite : moins de deux nœuds dans la fenêtre */
 function traceProblem(
 	tracer: CourbeLineToTrace,
@@ -1313,6 +1408,8 @@ export function parseCourbeContent(source: string): CourbeNode {
 	let axisTitles: CourbeAxisTitles | undefined;
 	let tracer: CourbeLineToTrace | undefined;
 	let vecteur: CourbeVectorToTrace | undefined;
+	/** Courbe à tracer point par point, complétée une fois la fenêtre lue */
+	let curve: ParsedCurve | undefined;
 	/** Combinaison à tracer (`tracer: vecteur u + v`), lue après points: et vecteurs: */
 	let combination: string | undefined;
 	/** `vecteurs:`, lu après points: */
@@ -1441,7 +1538,8 @@ export function parseCourbeContent(source: string): CourbeNode {
 					axisTitles = parseAxisTitles(value);
 					break;
 				case 'tracer':
-					if (isVectorLine(value)) {
+					if (isCurveLine(value)) curve = parseCurveToTrace(value, line);
+					else if (isVectorLine(value)) {
 						const written = splitVectorLine(value);
 						if (isCombinationText(written.text)) {
 							combination = written.text;
@@ -1598,6 +1696,41 @@ export function parseCourbeContent(source: string): CourbeNode {
 		}
 	}
 
+	// Courbe à tracer : seule sur son repère, bornes sur des nœuds, assez de nœuds
+	let courbeTracee: CourbeCurveToTrace | undefined;
+	if (errors.length === 0 && curve !== undefined) {
+		const gridSpec = { window: window as CourbeWindow, grid, size };
+		const from = curve.from ?? gridSpec.window.xMin;
+		const to = curve.to ?? gridSpec.window.xMax;
+		const f = curveEvaluator(curve.expression)!;
+		const named = curve.name;
+		const drawn = drawnCurveAnswer(functions, functionTable, curveNodes(gridSpec, f, from, to));
+		const problem =
+			placer !== undefined
+				? 'tracer: et placer: ne vont pas ensemble : un seul geste par repère'
+				: named !== '' && (functionTable.has(named) || sequences.some((q) => q.name === named))
+					? `nom ${named} déjà utilisé`
+					: drawn !== undefined
+						? `la fonction ${drawn.name} passe par les points de la courbe à tracer : elle dessinerait la réponse`
+						: curveProblem(gridSpec, f, from, to, curve.minPoints);
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${curve.line} : tracer : ${problem}`,
+				line: curve.line,
+				content: lines[curve.line - 1].trim()
+			});
+		} else {
+			courbeTracee = {
+				name: curve.name,
+				expression: curve.expression,
+				from,
+				to,
+				minPoints: curve.minPoints ?? integerCurveNodes(gridSpec, f, from, to).length,
+				line: curve.line
+			};
+		}
+	}
+
 	// Courbe de données : toute faite, jamais avec un geste (Q2 de `relier-points`)
 	if (errors.length === 0 && donnees !== undefined) {
 		const gesture = placer !== undefined ? 'placer:' : seenKeys.has('tracer') ? 'tracer:' : null;
@@ -1692,7 +1825,11 @@ export function parseCourbeContent(source: string): CourbeNode {
 	// `solution: oui` : il faut une réponse à dessiner, et pas de case (c'est un corrigé)
 	if (solution) {
 		const problem =
-			placer === undefined && tracer === undefined && vecteur === undefined && build === undefined
+			placer === undefined &&
+			tracer === undefined &&
+			vecteur === undefined &&
+			curve === undefined &&
+			build === undefined
 				? 's’emploie avec placer:, tracer: ou construire'
 				: caseIndex !== undefined
 					? 'pas avec case: (le corrigé ne se remplit pas)'
@@ -1722,6 +1859,7 @@ export function parseCourbeContent(source: string): CourbeNode {
 					...(placer !== undefined && { placer }),
 					...(tracer !== undefined && { tracer }),
 					...(vecteur !== undefined && { vecteur }),
+					...(courbeTracee !== undefined && { courbeTracee }),
 					...(vecteurs !== undefined && { vecteurs }),
 					...(construire !== undefined && { construire }),
 					...(axisTitles !== undefined && { axisTitles }),

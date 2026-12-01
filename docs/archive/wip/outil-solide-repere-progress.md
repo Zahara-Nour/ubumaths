@@ -1,26 +1,21 @@
 ---
 title: Lot d'outils `solide-repere` (outils 73, puis 74)
 date: 2026-11-30
-status: outils 73 (#3502) et 74 (#3512) livrés le 2026-12-01
+status: clos le 2026-12-01 — outils 73 (#3502) et 74 (#3512) livrés ; couleurs de la figure à geste validées par David
 ---
 
 # Lot `solide-repere` — repère de l'espace sans solide (73), vecteur à tracer avec droites, plans, repère (74)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3512._
+_Mis à jour le 2026-12-01, chantier clos._
 
-- **État** : lot `solide-repere` terminé : outil 73 (#3502) et outil 74 (#3512) mergés, lignes passées dans
-  « Livré » d'`outils-manquants.md`. Worktree et branche retirés par `pr:merger`.
-- **Prochaine action** : clore le chantier (versement : le durable est déjà dans `docs/systeme/ubumark.md` ;
-  archiver ce journal), sauf retouche de couleurs demandée par David.
-- **En attente de David** : avis sur les couleurs de la figure à geste (§ 4, dernier point) — flèche de l'élève
-  bleue comme les droites, flèche juste verte comme le premier plan.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun.
+- **État** : clos. Outils 73 (#3502) et 74 (#3512) livrés ; David a vérifié les couleurs de la figure à geste
+  (flèche bleue de l'élève, flèche juste verte) le 2026-12-01 : « c'est bon ». Le durable est dans
+  `docs/systeme/ubumark.md`. · **Prochaine action** : aucune. · **Worktree / branche** : aucun.
 
 Sources : `outils-manquants.md` lignes 73 et 74 ; journal archivé
-[`solides-3d`](../archive/wip/solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
+[`solides-3d`](solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
 solide), § 21 (lot 7c, repère du solide), § 23-24 (lot 7e, point d'intersection). David, 2026-11-30 : tous
 les outils restants se font, même « le jour où un modèle en a besoin ».
 

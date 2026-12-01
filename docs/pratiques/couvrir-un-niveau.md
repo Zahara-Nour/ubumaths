@@ -111,8 +111,13 @@ ne trouve rien, on relit **chaque ligne du BO**. Skill : `/automatismes` (liste 
 - **Niveau d'un modèle** : un seul, celui de son point (ou de la classe visée s'il est hors
   programme) ; les classes suivantes l'atteignent par les renvois des listes, jamais par un niveau
   ajouté.
+- **Point qui porte le bloc hors des listes** (2-375 pour les proportions, chantier
+  `automatismes-lycee-proportions`, journal dans `docs/archive/wip/automatismes-lycee-proportions/`) :
+  il est ajouté par migration aux sept listes d'automatismes (2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP,
+  T_TECHNO). Un modèle neuf ne le porte que s'il est rangé sur son nœud ou sa notion (règle du tag,
+  § 9) ; sinon, il va sur un point voisin déjà dans les listes (4-056 pour les calculs de pourcentages).
 - **Fiche d'automatismes** (série figée) : un bloc publié est signalé à David, qui décide. Pour
-  le calcul, il a répondu non.
+  le calcul et les proportions, il a répondu non.
 
 ## 3 bis. Les outils qui existent déjà
 

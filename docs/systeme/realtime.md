@@ -15,7 +15,7 @@ couvre:
 
 # Temps réel (Supabase Realtime)
 
-> Vérifié contre le code le 2026-10-10 ; `provideProjectMediaOnly` (voisin du mode restreint) le 2026-11-06 et le 2026-11-08.
+> Vérifié contre le code le 2026-10-10. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 

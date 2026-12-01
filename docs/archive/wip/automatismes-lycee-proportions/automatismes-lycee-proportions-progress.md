@@ -1,22 +1,24 @@
 # Chantier « automatismes-lycee-proportions » — automatismes officiels du lycée, bloc « proportions et pourcentages »
 
 > Deuxième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
 > `automatismes` ; idées reprises d'ailleurs : rubrique « Proportions et pourcentages » des automatismes de 1re
-> (codes `1A-R`, 19 exercices), réservée le 2026-11-30 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> (codes `1A-R`, 19 exercices), réservée le 2026-11-30 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3515._
+_Mis à jour le 2026-12-01, chantier clos._
 
-- **État** : lot publié ; rappel « N'oublie pas le symbole % » mergé (#3515, § 10) ; pas de fiche pour ce bloc ·
-  **Prochaine action** : clôture du chantier (versement du durable, journal archivé) · **En attente de David** :
-  go pour la clôture · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : bloc « proportions et pourcentages » **publié** : 3 modèles neufs (N1, N2, N3) et 9 variations sur
+  4 publiés en prod (#3482, #3487, #3492, #3508), rappel du % oublié (#3515) ; versé dans
+  `docs/pratiques/couvrir-un-niveau.md` § 3 et `docs/systeme/mathast/convention-equivalence.md` ; journal archivé ·
+  **Prochaine action** : aucune · **En attente de David** : rien (pas de fiche d'automatismes pour ce bloc) ·
+  **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -151,3 +153,9 @@ une partie`, `?titre=Calculer une quatrième proportionnelle`. Variations ajout�
   remplacé (ordre libre sans aucun %, attendu négatif). Non repris : rappel absent en ordre imposé à plusieurs
   cases et rappel sur une réponse fausse en ordre libre, comportements d'avant pour un attendu en pourcentage.
 - #3515 mergée le 2026-12-01 (CI verte).
+
+## 11. Clôture (2026-12-01)
+
+- Go de David. Versé dans `couvrir-un-niveau.md` § 3 : renvoi d'un point qui porte le bloc hors des listes, règle
+  du tag, fiche refusée ; `acceptPercent` et le rappel du % sont déjà dans `convention-equivalence.md`. Journal,
+  relevé et fiches archivés ici ; scripts de lot restés dans `docs/wip/questions/`, comme ceux du calcul.
