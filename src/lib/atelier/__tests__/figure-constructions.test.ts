@@ -54,7 +54,7 @@ describe('L1 : syncFigure projette les constructions', () => {
 	it('un point construit est dessiné à ses coordonnées, avec son étiquette', () => {
 		const atelier = atelierOf([...POINTS, ['point', 'I', 'milieu(A, B)']]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		const i = shown(target.figure, 'I');
 		expect(i).toBeDefined();
 		expect(at(target.figure, i!.id)).toEqual([0.5, 2]);
@@ -68,7 +68,7 @@ describe('L1 : syncFigure projette les constructions', () => {
 			['curve', 'r', '[AB)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		expect(shown(target.figure, 'd')?.type).toBe('line');
 		expect(shown(target.figure, 's')?.type).toBe('segment');
 		expect(shown(target.figure, 'r')?.type).toBe('ray');
@@ -83,7 +83,7 @@ describe('L1 : syncFigure projette les constructions', () => {
 	it('un cercle construit : centre et rayon', () => {
 		const atelier = atelierOf([...POINTS, ['curve', 'c', 'cercle(O ; 3)']]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		const c = shown(target.figure, 'c');
 		if (c?.type !== 'circleByRadius') throw new Error(`cercle attendu, reçu ${c?.type}`);
 		expect(at(target.figure, c.centerId)).toEqual([0, 0]);
@@ -93,9 +93,9 @@ describe('L1 : syncFigure projette les constructions', () => {
 	it('le rayon qui suit un curseur : glisser ne reconstruit pas la figure', () => {
 		const atelier = atelierOf([...POINTS, ['value', 'r', '2'], ['curve', 'c', 'cercle(O ; r)']]);
 		const target = new AtelierFigure();
-		expect(syncFigure(atelier, target)).toBe('rebuilt');
+		expect(syncFigure(atelier.memory, target)).toBe('rebuilt');
 		atelier.slideTo('r', 4);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		const c = shown(target.figure, 'c');
 		if (c?.type !== 'circleByRadius') throw new Error('pas un cercle');
 		expect(target.figure.resolveParam(c.radius)).toBe(4);
@@ -109,24 +109,24 @@ describe('L1 : syncFigure projette les constructions', () => {
 			['point', 'I', 'milieu(M, O)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		atelier.slideTo('a', 4);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		expect(at(target.figure, shown(target.figure, 'I')!.id)).toEqual([2, 0]);
 	});
 
 	it('F5 : une construction en erreur ou en attente n’est pas dessinée', () => {
 		const atelier = atelierOf([...POINTS, ['point', 'I', 'milieu(A, Z)']]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		expect(shown(target.figure, 'I')).toBeUndefined();
 	});
 
 	it('idempotente : deux passages sans changement ne font rien', () => {
 		const atelier = atelierOf([...POINTS, ['curve', 'd', '(AB)']]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
-		expect(syncFigure(atelier, target)).toBe('unchanged');
+		syncFigure(atelier.memory, target);
+		expect(syncFigure(atelier.memory, target)).toBe('unchanged');
 	});
 });
 
@@ -134,7 +134,7 @@ describe('revue : le nom d’un cercle', () => {
 	function circle() {
 		const atelier = atelierOf([...POINTS, ['curve', 'c', 'cercle(O ; 3)']]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		return target.figure;
 	}
 

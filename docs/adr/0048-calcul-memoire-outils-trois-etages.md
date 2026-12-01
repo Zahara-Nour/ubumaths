@@ -96,6 +96,11 @@ ou approché, l'unité d'angle. Jamais une couleur, une carte ou un tracé.
   nommées** (`listEntries`) : la grille les relit à chaque cellule affichée, et un outil à écran
   les garde d'un changement à l'autre au lieu de laisser chaque cellule suivre tous les objets.
   Un outil sans écran les calcule à la demande (`listEntriesOf`).
+  Depuis l'étape A6 (validé par David le 2026-12-01 : « je te suis »), il porte aussi **l'unité
+  d'angle** : un réglage du contexte de calcul, donc tenu par la mémoire (`setAngleUnit`, qui
+  recalcule les mesures d'angle), et rangé là pour que l'écran de l'outil le suive. Écarté :
+  l'outil garde le réglage et le donne à chaque calcul — chaque outil referait ce passage, et une
+  mémoire seule ne saurait plus calculer un angle.
 - Reste inchangé : les étapes de résolution vivent dans l'Atelier (D3 du chantier) ; statistiques,
   lois, `.tabuler`, `.relever` aussi (Q1), avec leurs listes.
 - **Ouvert, à étudier avant le code** : les liens traversent les genres d'objets (un point sur une

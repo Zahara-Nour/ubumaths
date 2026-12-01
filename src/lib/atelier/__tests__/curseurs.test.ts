@@ -35,7 +35,7 @@ function sliderOf(atelier: Atelier, name = 'a') {
 }
 
 function expression(atelier: Atelier, name: string) {
-	const result = expressionOf(atelier, name);
+	const result = expressionOf(atelier.memory, name);
 	return result.ok ? result.expression : undefined;
 }
 

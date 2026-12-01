@@ -42,7 +42,7 @@ describe('g = f’ crée une fonction', () => {
 		const atelier = withF();
 		atelier.create({ kind: 'function', name: 'g', definition: "f'" }, 'text');
 
-		const expression = expressionOf(atelier, 'g');
+		const expression = expressionOf(atelier.memory, 'g');
 
 		expect(expression.ok).toBe(true);
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toContain('2x-3');
@@ -66,7 +66,7 @@ describe('la référence est VIVANTE', () => {
 
 		atelier.update('f', 'x^3', 'text');
 
-		const expression = expressionOf(atelier, 'g');
+		const expression = expressionOf(atelier.memory, 'g');
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toContain('3x^2');
 	});
 
@@ -105,7 +105,7 @@ describe('f’ s’emploie partout où une fonction s’emploie', () => {
 		const atelier = withF();
 		atelier.create({ kind: 'function', name: 'g', definition: "f'+1" }, 'text');
 
-		const expression = expressionOf(atelier, 'g');
+		const expression = expressionOf(atelier.memory, 'g');
 
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toContain('2x-3');
 	});

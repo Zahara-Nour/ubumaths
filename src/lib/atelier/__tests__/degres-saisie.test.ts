@@ -208,7 +208,7 @@ describe('une variable en degrés', () => {
 
 	it('f(x) = cos(x°) : le tracé du Graphe est cos(πx/180), sans unité', () => {
 		const { s } = typed('f(x) = cos(x°)');
-		const drawn = graphLatexOf(s.atelier, 'f') ?? '';
+		const drawn = graphLatexOf(s.atelier.memory, 'f') ?? '';
 		expect(drawn).not.toContain('unit');
 		expect(drawn).not.toContain('circ');
 		const ast = parseLatexSafe(drawn).ast;

@@ -453,9 +453,19 @@ export class Atelier {
 	 * `cells`, `titles`, `#values` et compte dans `revision`, par le rangement que
 	 * l'atelier lui prête — tout reste réactif, elle l'ignore.
 	 */
-	#memory = new ObjectMemory(this.#ownStore(), this, {
-		pouch: (next, previous, cause) => this.#pouchAfter(next, previous, cause)
+	#memory = new ObjectMemory({
+		store: this.#ownStore(),
+		owner: { pouch: (next, previous, cause) => this.#pouchAfter(next, previous, cause) }
 	});
+
+	/**
+	 * La mémoire des objets, pour les calculateurs voisins (`engine.ts`,
+	 * `construction.ts`, `measures.ts`, `reciprocal.ts`, `formula.ts`,
+	 * `figure-sync.ts`) : ils la lisent, sans connaître l'atelier.
+	 */
+	get memory(): ObjectMemory {
+		return this.#memory;
+	}
 
 	/**
 	 * Le rangement prêté à la mémoire : les objets, le compteur, les cellules et les
@@ -477,7 +487,17 @@ export class Atelier {
 			this.#values = value;
 		};
 		const listEntries = () => this.#entriesByColumn;
+		const angleUnit = () => this.#angleUnit;
+		const setAngleUnit = (value: AngleUnit) => {
+			this.#angleUnit = value;
+		};
 		return {
+			get angleUnit() {
+				return angleUnit();
+			},
+			set angleUnit(value) {
+				setAngleUnit(value);
+			},
 			cells,
 			titles,
 			get cellValues() {
@@ -553,8 +573,8 @@ export class Atelier {
 	}
 
 	// ---------------------------------------------------------------------------
-	// Ce que la mémoire des objets sait, redit tel quel (les vues et les
-	// calculateurs voisins le demandent encore à l'Atelier — étape A6)
+	// Ce que la mémoire des objets sait, redit tel quel pour les vues et les
+	// modules d'outil (les calculateurs voisins, eux, lisent `memory`)
 	// ---------------------------------------------------------------------------
 
 	/**
@@ -709,12 +729,7 @@ export class Atelier {
 	 * existe, pour que la carte et `f⁻¹(5)` disent la même chose.
 	 */
 	reciprocalOutcome(base: string): ReciprocalOutcome {
-		const card = this.get(reciprocalName(base));
-		return reciprocalOfFunction(
-			this,
-			base,
-			card !== undefined && isFunction(card) ? card.reciprocalOn : undefined
-		);
+		return this.#memory.reciprocalOutcome(base);
 	}
 
 	/**
@@ -739,7 +754,7 @@ export class Atelier {
 		const existing = this.get(reciprocalName(base));
 		const wanted =
 			on ?? (existing !== undefined && isFunction(existing) ? existing.reciprocalOn : undefined);
-		const outcome = reciprocalOfFunction(this, base, wanted);
+		const outcome = reciprocalOfFunction(this.#memory, base, wanted);
 		if (!outcome.ok) return outcome;
 		// `sur ℝ` ne restreint rien : rien à ranger
 		const owner = this.get(base)!;
@@ -750,11 +765,7 @@ export class Atelier {
 		if (index !== -1) {
 			const current = this.items[index];
 			const same = isFunction(current) && current.reciprocalOn === kept;
-			if (!same && isFunction(current)) {
-				const { reciprocalOn: _dropped, ...rest } = current;
-				this.items[index] = kept === undefined ? rest : { ...rest, reciprocalOn: kept };
-				this.#memory.recomputeAll();
-			}
+			if (!same && isFunction(current)) this.#memory.setReciprocalOn(name, kept);
 			return { ok: true, object: this.get(name)!, existed: same ? 'same' : 'updated', outcome };
 		}
 		const created = this.create({
@@ -869,12 +880,12 @@ export class Atelier {
 	 * Lu sur la définition, jamais rangé — la sauvegarde ne change pas.
 	 */
 	positionSliderOf(name: string): Slider | null {
-		return positionSliderFor(this, name);
+		return positionSliderFor(this.#memory, name);
 	}
 
 	/** La position écrite d'un `point_sur`, en nombre, ou `null`. */
 	positionOf(name: string): number | null {
-		return positionValueOf(this, name);
+		return positionValueOf(this.#memory, name);
 	}
 
 	/**
@@ -892,13 +903,13 @@ export class Atelier {
 		}
 		if (!Number.isFinite(value)) return { ok: false, message: 'Cette valeur n’est pas un nombre.' };
 		const clamped = Math.min(slider.max, Math.max(slider.min, value));
-		const support = tolerance > 0 ? supportOfPointOn(this, name) : null;
+		const support = tolerance > 0 ? supportOfPointOn(this.#memory, name) : null;
 		const written =
 			support === null
 				? formatSliderValue(clamped, slider.step)
 				: writtenNumber(positionWithin(support, clamped, stepDecimals(slider.step), tolerance));
 		// Un cran qui ne change pas le nombre ÉCRIT ne réécrit rien ; `1/3` glissé à 0,33, si
-		if (written === positionTextOf(this, name)) {
+		if (written === positionTextOf(this.#memory, name)) {
 			return { ok: true, object: current, recomputed: [] };
 		}
 		const definition = withPosition(current.definition, current.provenance ?? 'url', written);
@@ -939,7 +950,7 @@ export class Atelier {
 			return { ok: false, message: 'Cette position n’est pas un nombre.' };
 		}
 		if (hold.kind === 'position') {
-			const support = supportOfPointOn(this, name);
+			const support = supportOfPointOn(this.#memory, name);
 			const position = support === null ? null : positionAt(support, x, y);
 			if (position === null) {
 				return { ok: false, message: `« ${displayName(name)} » ne peut pas se glisser ici.` };
@@ -969,19 +980,7 @@ export class Atelier {
 	 * hors de ses bornes, et la rendre par `update` le laisserait élargi.
 	 */
 	sweep<T>(name: string, definitions: readonly string[], read: () => T): (T | null)[] {
-		if (this.get(name) === undefined) return [];
-		// Une copie du TABLEAU suffit : un objet n'est jamais modifié en place,
-		// `update` le remplace. ⚠️ Pas `$state.snapshot` : hors navigateur, il
-		// rend le tableau lui-même, que le premier pas modifiait (mesuré)
-		const saved = [...this.items];
-		try {
-			return definitions.map((definition) =>
-				this.update(name, definition, 'text').ok ? read() : null
-			);
-		} finally {
-			this.items = saved;
-			this.#memory.recomputeAll();
-		}
+		return this.#memory.sweep(name, definitions, read);
 	}
 
 	// ---------------------------------------------------------------------------
@@ -1385,9 +1384,7 @@ export class Atelier {
 
 	/** Changer l'unité des angles recalcule les mesures d'angle (`T = angle(…)`). */
 	setAngleUnit(unit: AngleUnit): void {
-		if (unit === this.#angleUnit) return;
-		this.#angleUnit = unit;
-		this.#memory.recomputeAll();
+		this.#memory.setAngleUnit(unit);
 	}
 
 	// ---------------------------------------------------------------------------

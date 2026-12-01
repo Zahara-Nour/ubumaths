@@ -6,7 +6,6 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import type { AtelierObject, Pouch } from '#lib/atelier/types.ts';
 import { NO_POUCH, ObjectMemory, type ObjectMemoryOwner, type PouchCause } from '../object-memory';
 import { plainStore } from './rangement';
@@ -26,7 +25,7 @@ function keepingMemory() {
 			return previous?.pouch;
 		}
 	};
-	return { store, asked, memory: new ObjectMemory(store, new Atelier(), owner) };
+	return { store, asked, memory: new ObjectMemory({ store, owner }) };
 }
 
 describe('la mémoire transporte la pochette', () => {
@@ -101,7 +100,7 @@ describe('la mémoire demande la pochette à l’outil', () => {
 
 	it('un outil sans affichage ne range aucune pochette', () => {
 		const store = plainStore();
-		const memory = new ObjectMemory(store, new Atelier(), NO_POUCH);
+		const memory = new ObjectMemory({ store, owner: NO_POUCH });
 		memory.create({ kind: 'value', name: 'a', definition: '' });
 		memory.update('a', '', 'text');
 		expect(store.items.some((o) => 'pouch' in o)).toBe(false);
@@ -109,7 +108,7 @@ describe('la mémoire demande la pochette à l’outil', () => {
 
 	it('une valeur dit si elle est pilotable : un fait de calcul, hors de la pochette', () => {
 		const store = plainStore();
-		const memory = new ObjectMemory(store, new Atelier(), NO_POUCH);
+		const memory = new ObjectMemory({ store });
 		memory.create({ kind: 'value', name: 'a', definition: '' });
 		expect(store.items[0]).toMatchObject({ kind: 'value', steerable: true });
 	});

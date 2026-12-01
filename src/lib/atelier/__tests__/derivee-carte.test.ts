@@ -30,7 +30,7 @@ function withF(definition = 'x^2-3x+1'): Atelier {
 }
 
 function expression(atelier: Atelier, name: string): string | undefined {
-	const result = expressionOf(atelier, name);
+	const result = expressionOf(atelier.memory, name);
 	return result.ok ? result.expression : undefined;
 }
 
@@ -340,8 +340,8 @@ describe('revue du lot 3a', () => {
 
 		expect(() => atelier.update('f', 'abs(x)', 'text')).not.toThrow();
 
-		expect(() => expressionOf(atelier, "f'")).not.toThrow();
-		expect(expressionOf(atelier, "f'").ok).toBe(false);
+		expect(() => expressionOf(atelier.memory, "f'")).not.toThrow();
+		expect(expressionOf(atelier.memory, "f'").ok).toBe(false);
 		expect(atelier.get("f'")?.status).toBe('error');
 		expect(atelier.get("f'")?.message).toContain('ne se calcule pas');
 		expect(() => runInput({ atelier, engine: new WebReplEngine() }, 'f(2)')).not.toThrow();

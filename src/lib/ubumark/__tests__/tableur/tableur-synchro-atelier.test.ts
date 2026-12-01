@@ -196,7 +196,7 @@ function lesDeux(formule: string, cellules: Record<string, string>) {
 	const textes = feuille(formule, cellules);
 	return {
 		bloc: duBloc(calculerCellules(textes).get('D1')),
-		atelier: deLAtelier(computeGrid(textes, atelier).values.get('D1'))
+		atelier: deLAtelier(computeGrid(textes, atelier.memory).values.get('D1'))
 	};
 }
 

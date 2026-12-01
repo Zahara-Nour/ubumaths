@@ -123,7 +123,7 @@ describe('une dérivée se cite', () => {
 		const atelier = atelierWithDerivative();
 		atelier.create({ kind: 'function', name: 'h', definition: 'g(x) + 1' }, 'text');
 
-		const expression = expressionOf(atelier, 'h');
+		const expression = expressionOf(atelier.memory, 'h');
 
 		expect(expression.ok).toBe(true);
 		expect(expression.ok && expression.expression).not.toMatch(/f['’]/);
@@ -145,7 +145,7 @@ describe('une dérivée se cite', () => {
 		atelier.create({ kind: 'function', name: 'h', definition: 'g(x)' }, 'text');
 		atelier.create({ kind: 'function', name: 'k', definition: 'h(x) * 2' }, 'text');
 
-		const expression = expressionOf(atelier, 'k');
+		const expression = expressionOf(atelier.memory, 'k');
 
 		expect(expression.ok && expression.expression).not.toMatch(/f['’]/);
 	});

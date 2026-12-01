@@ -60,7 +60,7 @@ function signOf(card: HTMLElement): string {
  * il ira dans les Propriétés de l'objet ; on lit le calcul en attendant.
  */
 function valueText(atelier: Atelier, name: string): string {
-	return figureSummaryOf(atelier, name)?.text ?? '';
+	return figureSummaryOf(atelier.memory, name)?.text ?? '';
 }
 /** La nature d'un objet de la figure (plus montrée sur la carte, cf. `valueText`). */
 function natureOf(atelier: Atelier, name: string): string {
@@ -102,7 +102,7 @@ describe('la carte d’un point', () => {
 		expect(fieldOf(card).getAttribute('aria-label')).toBe('Définition de A');
 		expect(natureOf(atelier, 'A')).toBe('point');
 		// Un point par coordonnées : pas de valeur, il la montre déjà
-		expect(figureSummaryOf(atelier, 'A')).toBeNull();
+		expect(figureSummaryOf(atelier.memory, 'A')).toBeNull();
 		// Ni nature ni mesure sous la ligne (2026-10-23)
 		expect(card.querySelector('.dessous')).toBeNull();
 		// G0 : un point ne va pas dans Graphe
@@ -147,7 +147,7 @@ describe('la carte d’un point', () => {
 		const { container } = await render(WithAtelier, { atelier });
 
 		const card = cardOf(container, 'I');
-		expect(figureSummaryOf(atelier, 'I')).toBeNull();
+		expect(figureSummaryOf(atelier.memory, 'I')).toBeNull();
 		expect(card.querySelector('.etat')?.textContent?.trim()).toBe('en attente');
 		expect(card.querySelector('.message')?.textContent ?? '').not.toBe('');
 	});
@@ -202,7 +202,7 @@ describe('la carte d’une courbe', () => {
 		expect(signOf(card)).toBe(':');
 		expect(fieldOf(card).getAttribute('aria-label')).toBe('Définition de d');
 		expect(natureOf(atelier, 'd')).toBe('droite');
-		expect(figureSummaryOf(atelier, 'd')).toBeNull();
+		expect(figureSummaryOf(atelier.memory, 'd')).toBeNull();
 	});
 
 	it('d = [(AB)] : « = » d’une construction, nature et équation réduite en gris', async () => {
