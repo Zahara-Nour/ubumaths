@@ -5,10 +5,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 24._
+_Mis à jour le 2026-12-02, après la décision 25._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-quatre choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-cinq choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
   question à la fois** ; les n° 9 (traces vues par le prof), 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
@@ -218,6 +218,11 @@ l'Atelier, pour des maths bien écrites.
     (`CONJUGATIONS`) ; propositions de complétion ; unités lues après « nombre + espace ». Bornée
     par les décisions 13 et 22 : commandes de la décision 22 seulement, pas de définitions
     (`f(x) = …`, `a = 5`) au collège.
+25. **Aucune trace** (« oui », 2026-12-02) : rien n'est envoyé ni gardé sur le serveur ; le prof
+    ne voit pas ce que l'élève a tapé. Historique et état restent **dans le navigateur de l'élève**
+    (ce qui permet de rouvrir là où il l'a laissée, décision 9). Raisons : données d'élèves mineurs
+    (RGPD), droit de tâtonner sans être observé, aucun besoin réel. Un besoin futur se rouvrira par
+    la question d'accès des migrations.
 
 ## Choix à faire (un par un, avec David)
 
@@ -237,7 +242,8 @@ l'Atelier, pour des maths bien écrites.
 8. ~~Les réglages~~ → décision 23. Ancien texte :
    **Les réglages** : degrés / radians, nombre de chiffres, notation scientifique, mode examen…
    lesquels à l'élève, lesquels au prof ?
-9. **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
+9. ~~Ce qu'elle laisse derrière elle~~ → décisions 7 et 25. Ancien texte :
+   **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
    prof (données d'élèves, RGPD) ?
 10. **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
 11. **Le clavier virtuel** (demande de David : « réfléchir profondément sur l'aspect, la
