@@ -52,6 +52,7 @@ function serie(partiel: Partial<ChapterSeries> = {}): ChapterSeries {
 		notionPart: null,
 		groupName: null,
 		partName: null,
+		templateIds: [],
 		...partiel
 	};
 }

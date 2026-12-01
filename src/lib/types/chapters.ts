@@ -422,7 +422,19 @@ export interface ChapterSeries {
 	groupName: string | null;
 	/** Partie écrite par le prof, `null` = la notion (`notionPart`). */
 	partName: string | null;
+	/** Modèles de la série, chacun une fois, dans l'ordre de la composition (vide si illisible). */
+	templateIds: string[];
 }
+
+/**
+ * Maîtrise d'une série par un élève (bloc « Je vérifie que j'ai compris ») :
+ * modèles réussis sur ses modèles, et s'il a déjà répondu à l'un d'eux.
+ */
+export type SeriesMastery = {
+	mastered: number;
+	total: number;
+	started: boolean;
+};
 
 /**
  * Un groupe du bloc « Je vérifie que j'ai compris » : un nom de groupe ou une

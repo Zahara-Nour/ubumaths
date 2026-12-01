@@ -173,7 +173,7 @@
 			{/each}
 			<!-- Les séries typées, en bas : l'élève vérifie après avoir travaillé. -->
 			{#if data.checkBlock.length > 0}
-				<ChapterCheckBlock parts={data.checkBlock} />
+				<ChapterCheckBlock parts={data.checkBlock} mastery={data.checkMastery} />
 			{/if}
 		</div>
 	{/if}

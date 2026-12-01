@@ -231,7 +231,8 @@ describe('buildChapterPlan — séries de chapitre', () => {
 			notion: null,
 			notionPart: null,
 			groupName: null,
-			partName: null
+			partName: null,
+			templateIds: []
 		};
 	}
 
