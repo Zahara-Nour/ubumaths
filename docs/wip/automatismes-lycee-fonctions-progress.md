@@ -7,12 +7,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, page à cocher de la phase 0 publiée._
+_Mis à jour le 2026-12-01, phase 0 validée, PR de référentiel en cours._
 
-- **État** : structure tranchée (§ 3) ; phase 0 publiée (§ 4) · **Prochaine action** : lire les verdicts
-  (`ArtifactData list verdicts`), puis PR de référentiel (renvois) · **En attente de David** : verdicts des 18
-  fiches sur la page à cocher · **Pièges en cours** : `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75`
-  sont de 3e · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-fonctions`,
+- **État** : phase 0 validée en bloc (§ 4, « je valide », aucun verdict sur la page) ; PR de référentiel (§ 5)
+  commitée, revues `security-auditor` + `code-reviewer` sans finding · **Prochaine action** : PR → CI → merge →
+  `migration list --linked` → `db:migrate` → vérifié par MCP ; puis gros lot (étape 5 de la skill) ·
+  **En attente de David** : rien · **Pièges en cours** : `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`,
+  `15ddcc75` sont de 3e · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-fonctions`,
   `feat/automatismes-lycee-fonctions`.
 
 ## 1. Cadrage
@@ -53,3 +54,15 @@ famille d'une courbe (2-327, 2 var.) · N3 signes de m et p (2-348, 3 var.) · P
 modèles publiés · R rien. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà publiques).
 Vérifié en écrivant les fiches : `17809937` v2 couvre déjà « k au sommet », `5397c20f` v1 la parabole,
 `f381c646` v2 « relier droites et équations » (F03-3, F03-4, F03-10).
+
+Verdict de David (2026-12-01) : « je valide », les 18 fiches telles quelles, question d'accès comprise
+(personne ne gagne d'accès). La base `verdicts` de la page est restée vide.
+
+## 5. PR de référentiel (2026-12-01)
+
+Migration `20261201100514_automatismes_lycee_fonctions_renvois.sql` : 2-338, 2-453, 2-350, 2-473, 2-439, 2-442
+dans les six listes de 1re et Tle (36 lignes), gardes « présents, non archivés, sans référence », rollback en
+commentaire. Prod relue par MCP avant : les six points actifs, 0 référence. Test
+`automatismes-lycee-fonctions-renvois.test.ts` vu rouge sans l'`insert` (2 échecs), vert avec ; fixtures des
+six seeds à jour, compteurs 1gen 155 → 161, ttechno 130 → 136. Bornes inchangées (rangées par point). Revues : `security-auditor` (Opus) et `code-reviewer`
+(Sonnet), aucun finding.
