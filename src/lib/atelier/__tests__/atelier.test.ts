@@ -5,6 +5,7 @@
  * (`docs/archive/wip/atelier-recherche-eleve-phase0.md`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { isList, isValue } from '../types';
@@ -35,7 +36,7 @@ describe('création', () => {
 		const r = a.create({ kind: 'value', definition: '3' });
 		expect(r.ok).toBe(true);
 		if (!r.ok || !isValue(r.object)) return;
-		expect(r.object.slider).toEqual({ min: -10, max: 10, step: expect.any(Number) });
+		expect(pouchOf(r.object).slider).toEqual({ min: -10, max: 10, step: expect.any(Number) });
 	});
 
 	// D4 — une grandeur n'est pas pilotable par un curseur
@@ -44,7 +45,7 @@ describe('création', () => {
 		expect(r.ok).toBe(true);
 		if (!r.ok || !isValue(r.object)) return;
 		expect(r.object.unit).toBe('km');
-		expect(r.object.slider).toBeUndefined();
+		expect(pouchOf(r.object).slider).toBeUndefined();
 		// l'assertion qui manquait : l'unité ne doit pas partir en attente
 		expect(r.object.status).toBe('ok');
 		expect(r.object.missing).toBeUndefined();
@@ -320,7 +321,7 @@ describe('objets en attente', () => {
 		const r = a.createFromOffer('a');
 		expect(r.ok).toBe(true);
 		if (!r.ok || !isValue(r.object)) return;
-		expect(r.object.slider).toEqual({ min: -10, max: 10, step: expect.any(Number) });
+		expect(pouchOf(r.object).slider).toEqual({ min: -10, max: 10, step: expect.any(Number) });
 		expect(a.get('f')?.status).toBe('ok');
 	});
 
@@ -727,17 +728,17 @@ describe('sérialisation', () => {
 describe('objets tracés', () => {
 	it('n’est tracé par défaut', () => {
 		a.create({ kind: 'function', name: 'f', definition: 'x^2' });
-		expect(a.get('f')?.plotted).toBeFalsy();
+		expect(pouchOf(a.get('f')).plotted).toBeFalsy();
 	});
 
 	it('se trace et se retire', () => {
 		a.create({ kind: 'function', name: 'f', definition: 'x^2' });
 
 		a.setPlotted('f', true);
-		expect(a.get('f')?.plotted).toBe(true);
+		expect(pouchOf(a.get('f')).plotted).toBe(true);
 
 		a.setPlotted('f', false);
-		expect(a.get('f')?.plotted).toBe(false);
+		expect(pouchOf(a.get('f')).plotted).toBe(false);
 	});
 
 	it('compte comme une modification, donc s’enregistre', () => {
@@ -757,8 +758,8 @@ describe('objets tracés', () => {
 		const restored = new Atelier();
 		restored.restore(a.serialize());
 
-		expect(restored.get('f')?.plotted).toBe(true);
-		expect(restored.get('g')?.plotted).toBeFalsy();
+		expect(pouchOf(restored.get('f')).plotted).toBe(true);
+		expect(pouchOf(restored.get('g')).plotted).toBeFalsy();
 	});
 
 	it('ignore un objet qui n’existe pas', () => {
@@ -770,6 +771,6 @@ describe('objets tracés', () => {
 	it('accepte de marquer un objet en attente', () => {
 		a.create({ kind: 'function', name: 'f', definition: 'a*x' });
 		a.setPlotted('f', true);
-		expect(a.get('f')?.plotted).toBe(true);
+		expect(pouchOf(a.get('f')).plotted).toBe(true);
 	});
 });

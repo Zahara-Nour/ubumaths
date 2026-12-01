@@ -10,6 +10,7 @@
  * - champ tapé à chaque frappe (bornes, réglages du curseur) : quand on le quitte.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -157,7 +158,7 @@ describe('le curseur d’une valeur', () => {
 
 		await vi.waitFor(() => {
 			const a = atelier.get('a');
-			expect(a?.kind === 'value' ? a.slider?.max : undefined).toBe(200);
+			expect(a?.kind === 'value' ? pouchOf(a).slider?.max : undefined).toBe(200);
 		});
 		expect(atelier.history.steps).toBe(built + 1);
 	});
@@ -179,7 +180,7 @@ describe('la tangente et l’aire d’une fonction', () => {
 
 	function tangentOf(atelier: Atelier): number | null | undefined {
 		const f = atelier.get('f');
-		return f && isFunction(f) ? f.display?.tangentAt : undefined;
+		return f && isFunction(f) ? pouchOf(f).display?.tangentAt : undefined;
 	}
 
 	it('supprimer k, glisser la tangente de 150 crans : 2 étapes, Annuler ×2 rend k', async () => {
@@ -208,7 +209,7 @@ describe('la tangente et l’aire d’une fonction', () => {
 
 		await vi.waitFor(() => {
 			const f = atelier.get('f');
-			expect(f && isFunction(f) ? f.display?.integral?.to : undefined).toBe(250);
+			expect(f && isFunction(f) ? pouchOf(f).display?.integral?.to : undefined).toBe(250);
 		});
 		expect(atelier.history.steps).toBe(built + 1);
 	});

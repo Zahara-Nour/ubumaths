@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	import '#lib/utils/mathlive-styles.ts';
 	/**
 	 * La carte d'une suite : une ligne, `● u(n) = [champ]` ou `● u(n+1) = [champ]`.
@@ -51,7 +52,7 @@
 	const NOT_PLOTTED = 'Trace d’abord la suite (👁).';
 	/** Pourquoi l'escalier est impossible ici, ou `null`. */
 	const cobwebReason = $derived(cobwebRefusal(object, atelier.functionNames));
-	const display = $derived(object.plotted ? object.display : undefined);
+	const display = $derived(pouchOf(object).plotted ? pouchOf(object).display : undefined);
 
 	// -------------------------------------------------------------------------
 	// Les réglages, refusés avec leur raison
@@ -99,7 +100,9 @@
 
 	/** Ce que le champ montre quand rien n'est en cours : la valeur RETENUE. */
 	function storedText(field: 'firstIndex' | 'firstTerm' | 'steps'): string {
-		return field === 'steps' ? String(object.display?.cobwebSteps ?? '') : String(object[field]);
+		return field === 'steps'
+			? String(pouchOf(object).display?.cobwebSteps ?? '')
+			: String(object[field]);
 	}
 
 	/** Effacer le refus de ce champ, s'il est le sien. */
@@ -187,12 +190,12 @@
 			<button
 				type="button"
 				class="icone"
-				aria-pressed={object.plotted === true}
+				aria-pressed={pouchOf(object).plotted === true}
 				aria-label={`Tracer ${name}`}
 				title="Tracer sur le graphique"
-				onclick={() => atelier.setPlotted(object.name, !object.plotted)}
+				onclick={() => atelier.setPlotted(object.name, !pouchOf(object).plotted)}
 			>
-				{#if object.plotted}
+				{#if pouchOf(object).plotted}
 					<Eye class="h-4 w-4" />
 				{:else}
 					<EyeOff class="h-4 w-4" />

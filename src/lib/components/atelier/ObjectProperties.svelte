@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	import '#lib/utils/mathlive-styles.ts';
 	/**
 	 * Le panneau « Propriétés » d'un objet, déplié sous sa carte (chantier
@@ -45,6 +46,8 @@
 	const uid = $props.id();
 
 	const name = $derived(displayName(object.name));
+	/** Le curseur d'une valeur pilotable, rangé dans sa pochette. */
+	const slider = $derived(isValue(object) ? pouchOf(object).slider : undefined);
 
 	/** Les lignes lues, avec leur LaTeX composé (régénéré par le calcul, jamais saisi). */
 	const rows = $derived(
@@ -178,7 +181,7 @@
 			{#if isPoint(object)}
 				<!-- Son nom écrit près de lui, dans la vue Géométrie (quitte le menu, 2026-10-23) -->
 				<MyCheckbox
-					checked={object.display?.showLabel ?? true}
+					checked={pouchOf(object).display?.showLabel ?? true}
 					onCheckedChange={(on) =>
 						atelier.setFigureDisplay(object.name, { showLabel: on === true })}
 					label="Étiquette"
@@ -191,10 +194,10 @@
 			<h4>Style du tracé</h4>
 			<CurveStyleSettings {object} />
 		</div>
-	{:else if isValue(object) && object.slider}
+	{:else if isValue(object) && slider}
 		<div class="reglage">
 			<h4>Curseur</h4>
-			<SliderSettings {object} slider={object.slider} />
+			<SliderSettings {object} {slider} />
 		</div>
 	{/if}
 </section>

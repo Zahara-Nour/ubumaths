@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * Le point de couleur d'une carte de point ou de courbe de la figure, et ce
 	 * qu'il ouvre (lot 4b de `docs/archive/wip/atelier-refonte-interface-phase0.md`) :
@@ -26,11 +27,8 @@
 	const name = $derived(displayName(object.name));
 	const point = $derived(isPoint(object));
 	/** Ce que la figure peint : la couleur réglée, sinon celle de la figure. */
-	const painted = $derived(
-		object.display?.color === undefined
-			? figureDefaultColor()
-			: curveColorValue(object.display.color)
-	);
+	const color = $derived(pouchOf(object).display?.color);
+	const painted = $derived(color === undefined ? figureDefaultColor() : curveColorValue(color));
 </script>
 
 <Popover.Root>

@@ -15,6 +15,7 @@
  * @module atelier/actions
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import type { Atelier } from './atelier.svelte';
 import type { AtelierObject } from './types';
 import {
@@ -434,14 +435,15 @@ export function actionsFor(
 	const specific = catalogue.map((action) => {
 		// « Tracer » devient « Retirer du graphe » quand la courbe est là : un
 		// même bouton qui bascule, plutôt que deux boutons dont un est inutile.
-		if (action.id === 'plot' && object.plotted) {
+		if (action.id === 'plot' && pouchOf(object).plotted) {
 			action = { ...action, label: 'Retirer du graphe' };
 		}
 		// Le nom de la fonction de la carte : « Résoudre k(x) = 0 », pas f(x)
 		if (action.id === 'solve') {
 			action = { ...action, label: `Résoudre ${displayName(object.name)}(x) = 0` };
 		}
-		const shownInFigure = action.id === 'figure' && isFunction(object) && object.inFigure === true;
+		const shownInFigure =
+			action.id === 'figure' && isFunction(object) && pouchOf(object).inFigure === true;
 		if (shownInFigure) action = { ...action, label: 'Retirer de Géométrie' };
 		// Même bascule pour le diagramme d'une liste (vue Données, Q36) : le bouton
 		// qui l'a affiché le retire
@@ -469,7 +471,7 @@ export function actionsFor(
 				? parameterReason(parameters, action.id, blocked)
 				: blocked;
 		// Même règle pour « Retirer de Géométrie »
-		if (reason && !(action.id === 'plot' && object.plotted) && !shownInFigure) {
+		if (reason && !(action.id === 'plot' && pouchOf(object).plotted) && !shownInFigure) {
 			// ⚠️ Une raison déjà posée par `partnerActions` (« il faut deux listes »)
 			// est plus précise que « cet objet ne peut rien produire » : on la garde.
 			return { ...action, disabledReason: action.disabledReason ?? reason };

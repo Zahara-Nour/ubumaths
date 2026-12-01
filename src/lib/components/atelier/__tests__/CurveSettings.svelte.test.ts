@@ -10,6 +10,7 @@
  * aire, courbure, longueur) sont calculés sur la courbe dessinée.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import AtelierContainer from '../AtelierContainer.svelte';
@@ -53,7 +54,7 @@ async function toggleInMenu(container: HTMLElement, label: string) {
 function displayOf(atelier: Atelier) {
 	const f = atelier.get('f');
 	if (!f || !isFunction(f)) throw new Error('f');
-	return f.display!;
+	return pouchOf(f).display!;
 }
 
 function check(card: HTMLElement, label: string) {

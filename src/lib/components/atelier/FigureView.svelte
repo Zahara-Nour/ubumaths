@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * La vue Géométrie (géométrie v2, lot 1 ; onglet « Géométrie » depuis la Q5
 	 * révisée, identifiants `Figure*` gardés) : les points, les courbes et les
@@ -272,7 +273,8 @@
 	 */
 	const empty = $derived(
 		!atelier.objects.some(
-			(o) => isFigureObject(o) || (isFunction(o) && o.inFigure === true && o.status === 'ok')
+			(o) =>
+				isFigureObject(o) || (isFunction(o) && pouchOf(o).inFigure === true && o.status === 'ok')
 		)
 	);
 </script>

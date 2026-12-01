@@ -8,6 +8,7 @@
  * (`CalcDesk.submit`, `runFromPanel`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { CalcDesk } from '../desk.svelte';
@@ -198,7 +199,7 @@ describe('le bouton « Réciproque »', () => {
 		const desk = deskWith('f(x) = 2x+3');
 		desk.atelier.setPlotted('f', true);
 		desk.runFromPanel('reciprocal', 'f');
-		expect(desk.atelier.get(F_INV)?.plotted).toBe(true);
+		expect(pouchOf(desk.atelier.get(F_INV)).plotted).toBe(true);
 	});
 
 	it('sur la carte f⁻¹ : ni réciproque ni dérivée, avec la raison', () => {

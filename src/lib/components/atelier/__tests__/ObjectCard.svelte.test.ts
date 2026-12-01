@@ -11,6 +11,7 @@
  * Points et courbes s'ouvrent encore par leur en-tête.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -246,12 +247,12 @@ describe('carte fermée', () => {
 		expect(eye.getAttribute('aria-pressed')).toBe('false');
 		eye.click();
 
-		await vi.waitFor(() => expect(atelier.get('f')?.plotted).toBe(true));
+		await vi.waitFor(() => expect(pouchOf(atelier.get('f')).plotted).toBe(true));
 		expect(eye.getAttribute('aria-pressed')).toBe('true');
 		expect(currentView(container)).toBe(before);
 
 		eye.click();
-		await vi.waitFor(() => expect(atelier.get('f')?.plotted).toBe(false));
+		await vi.waitFor(() => expect(pouchOf(atelier.get('f')).plotted).toBe(false));
 	});
 
 	it('pas de 👁 sur une valeur ni sur une liste', async () => {

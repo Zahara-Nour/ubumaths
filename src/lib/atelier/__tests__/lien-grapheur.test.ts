@@ -7,6 +7,7 @@
  * personnel (même mécanisme éphémère que `/atelier?a=`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { curvesFromLink, atelierFromCurves, MAX_LINK_CURVES } from '../grapheur-link';
 
@@ -53,7 +54,7 @@ describe('l’atelier d’un lien', () => {
 		if (!result.ok) return;
 		const names = result.atelier.objects.map((o) => o.name);
 		expect(names).toEqual(['f', 'g', 'h']);
-		expect(result.atelier.objects.every((o) => o.plotted && o.status === 'ok')).toBe(true);
+		expect(result.atelier.objects.every((o) => pouchOf(o).plotted && o.status === 'ok')).toBe(true);
 	});
 
 	// B6 : un lien abîmé ne donne pas une page morte

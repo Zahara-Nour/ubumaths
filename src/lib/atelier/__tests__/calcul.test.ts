@@ -6,6 +6,7 @@
  * soit une **commande** (ça commence par un point).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -32,7 +33,7 @@ describe('ce que la saisie produit', () => {
 
 		const a = s.atelier.get('a');
 		expect(a?.kind).toBe('value');
-		expect(a && 'slider' in a && a.slider).toBeTruthy();
+		expect(a?.kind === 'value' && pouchOf(a).slider).toBeTruthy();
 	});
 
 	// §2 N2 : un calcul jeté n'encombre pas le panneau

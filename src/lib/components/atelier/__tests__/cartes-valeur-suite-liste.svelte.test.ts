@@ -11,6 +11,7 @@
  * le menu ; le premier terme d'une récurrence est sous la ligne.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -171,7 +172,7 @@ describe('carte d’une valeur — le curseur', () => {
 		menuItemOf(menu, 'Curseur').click();
 		await vi.waitFor(() => {
 			const a = atelier.get('a');
-			expect(a && isValue(a) && a.sliderShown).toBe(true);
+			expect(a && isValue(a) && pouchOf(a).sliderShown).toBe(true);
 		});
 		await first.unmount();
 
@@ -239,7 +240,7 @@ describe('carte d’une valeur — le curseur', () => {
 
 		await vi.waitFor(() => {
 			const a = atelier.get('a');
-			expect(a && isValue(a) && a.slider?.max).toBe(5);
+			expect(a && isValue(a) && pouchOf(a).slider?.max).toBe(5);
 		});
 	});
 });
@@ -334,7 +335,7 @@ describe('carte d’une suite', () => {
 		const { container } = await render(WithAtelier, { atelier });
 
 		(cardOf(container, 'u').querySelector('button[aria-label="Tracer u"]') as HTMLElement).click();
-		await vi.waitFor(() => expect(atelier.get('u')?.plotted).toBe(true));
+		await vi.waitFor(() => expect(pouchOf(atelier.get('u')).plotted).toBe(true));
 
 		await userEvent.click(
 			cardOf(container, 'u').querySelector('button[aria-label="Couleur et trait de u"]')!
@@ -348,12 +349,12 @@ describe('carte d’une suite', () => {
 		});
 		const before = (() => {
 			const u = atelier.get('u');
-			return u && isSequence(u) ? u.display?.color : undefined;
+			return u && isSequence(u) ? pouchOf(u).display?.color : undefined;
 		})();
 		red.click();
 		await vi.waitFor(() => {
 			const u = atelier.get('u');
-			expect(u && isSequence(u) && u.display?.color).not.toBe(before);
+			expect(u && isSequence(u) && pouchOf(u).display?.color).not.toBe(before);
 		});
 	});
 
@@ -368,7 +369,7 @@ describe('carte d’une suite', () => {
 		menuItemOf(menu, 'Escalier').click();
 		await vi.waitFor(() => {
 			const u = atelier.get('u');
-			expect(u && isSequence(u) && u.display?.representation).toBe('cobweb');
+			expect(u && isSequence(u) && pouchOf(u).display?.representation).toBe('cobweb');
 		});
 
 		const steps = await vi.waitFor(() => input(cardOf(container, 'u'), 'marches de u'));
@@ -376,7 +377,7 @@ describe('carte d’une suite', () => {
 		commitInput(steps);
 		await vi.waitFor(() => {
 			const u = atelier.get('u');
-			expect(u && isSequence(u) && u.display?.cobwebSteps).toBe(4);
+			expect(u && isSequence(u) && pouchOf(u).display?.cobwebSteps).toBe(4);
 		});
 	});
 

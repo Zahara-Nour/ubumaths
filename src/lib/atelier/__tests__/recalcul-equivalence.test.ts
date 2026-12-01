@@ -15,6 +15,7 @@
  *    (ce que fera « Annuler », lot 5).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, afterEach } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -374,7 +375,7 @@ describe('Annuler / Rétablir rendent exactement les ateliers d’avant et d’a
 					])
 			],
 			['titre', (a) => void a.setTitle(20, 'mesures')],
-			['montrer ou masquer k', (a) => a.setPlotted('k', !a.get('k')?.plotted)],
+			['montrer ou masquer k', (a) => a.setPlotted('k', !pouchOf(a.get('k')).plotted)],
 			['trait de k', (a) => void a.setDisplay('k', { lineStyle: 'dashed' })],
 			[
 				'liste',
