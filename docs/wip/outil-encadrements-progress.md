@@ -1,24 +1,25 @@
 ---
 title: Lot d'outils « encadrements » (n° 81, puis 80)
 date: 2026-12-01
-status: outil 81 livré (#3518) ; outil 80 à faire
+status: outils 81 (#3518) et 80 (#3528) livrés ; variation de 7d411132 après deploy:prod
 ---
 
 # Lot `encadrements` — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR de l'outil 80 ouverte._
+_Mis à jour le 2026-12-01, après #3528._
 
-- **État** : outil 81 livré (#3518) ; outil 80 codé (`case1`, `case2`… dans une règle `custom`),
-  revue Opus faite et corrigée, PR ouverte (voir `gh pr list --head feat/outil-encadrements-80`).
-- **Prochaine action** : PR mergée → David fait `deploy:prod` → nouveau worktree pour la variation
-  « encadrement d'amplitude donnée » de 7d411132 (fiche `publies-7d411132-0`), migration de contenu,
-  relecture dans `/dev/modeles`, `db:migrate` seulement quand l'outil est dans `origin/production`.
-- **En attente de David** : `deploy:prod` après le merge de l'outil 80.
+- **État** : outils 81 (#3518) et 80 (#3528) livrés sur `main`, pas encore en prod.
+- **Prochaine action** : après le `deploy:prod` de David, nouveau worktree `../ubumaths-wt-outil-encadrements`
+  (branche `feat/encadrement-amplitude-7d411132`) : variation « Donne un encadrement de … d'amplitude h »
+  de 7d411132 (fiche `publies-7d411132-0`, règles du § Outil 80), migration de contenu, relecture dans
+  `/dev/modeles`, `db:migrate` seulement quand #3528 est dans `origin/production`.
+- **En attente de David** : `pnpm deploy:prod` (livre #3528).
 - **Pièges en cours** : `caseN` non évaluable hors correction complète (`isBlankValueCorrect`) ;
-  une comparaison par règle `custom` (pas de « et »).
-- **Worktree / branche** : `../ubumaths-wt-outil-encadrements`, `feat/outil-encadrements-80`.
+  une comparaison par règle `custom` (pas de « et ») ; message « bornes échangées » à porter par la
+  `description` de la règle de la case 1.
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## Lot
 
@@ -112,3 +113,7 @@ n'avaient pas de recommandation : reposées, puis recommandations données, « j
 - Tests : `answer-validator-rules-other-blanks.test.ts` (15). Doc : `docs/systeme/questions.md` § règles.
 - Revue Opus : rien de bloquant ; corrigés : « x = 1 » / « 50° » illisibles pour `caseN`, repli
   LaTeX → valeur case par case.
+
+### Livré
+
+#3528 mergé le 2026-12-01.
