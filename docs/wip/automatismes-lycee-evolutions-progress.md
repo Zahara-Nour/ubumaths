@@ -7,17 +7,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, relecture validée par David._
+_Mis à jour le 2026-12-01, lot publié._
 
-- **État** : lot en prod et relu ; David : « je valide » (2026-12-01), aucun verdict en base · **Prochaine
-  action** : étape 9, donner à David les trois commandes, dans l'ordre : `pnpm tsx
-scripts/questions/garde-niveaux-tags.ts` ; `pnpm tsx scripts/questions/publier-lot.ts --dir
-scripts/questions/automatismes-lycee-evolutions-neufs` (simulation) ; la même avec `--publier`. Puis statut
-  relu par MCP (8dbdf966, eb0a9cb2, 2b2fe947 `published`), puis étape 10 (clôture, question de la fiche
-  d'automatismes). **Après le 2026-12-02 04:00** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`,
-  override commité) : `git merge origin/main`, retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`,
-  `pnpm install`, commiter `pnpm-lock.yaml`, `pnpm audit --audit-level critical --prod` = 0, PR, merge ·
-  **En attente de David** : les trois commandes de publication · **Pièges en cours** : pas d'exemption
+- **État** : lot publié (8dbdf966, eb0a9cb2, 2b2fe947 `published`, vérifié par MCP) ; bloc « publiée » dans
+  `idees-ailleurs-repartition.md` · **Prochaine action** : étape 10, clôture sur le go de David (cadrage nouveau
+  versé dans `couvrir-un-niveau.md` s'il y en a, journal archivé dans `docs/archive/wip/automatismes-lycee-evolutions/`).
+  **Après le 2026-12-02 04:00** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`, override
+  commité) : `git merge origin/main`, retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`, `pnpm install`,
+  commiter `pnpm-lock.yaml`, `pnpm audit --audit-level critical --prod` = 0, PR, merge · **En attente de David** :
+  fiche d'automatismes du bloc, oui ou non ; go de clôture · **Pièges en cours** : pas d'exemption
   `minimumReleaseAgeExclude` pour cross-spawn (choix de David) · **Worktree / branche** :
   `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`).
 
@@ -130,3 +128,8 @@ Adresses données à David (variations ajoutées en fin de chaque modèle) : bro
 valeurs` (60fbf773), `?titre=Coefficient multiplicateur réciproque` (7a763528).
 
 - David : « je valide » (2026-12-01) ; aucun verdict en base pour les 9 modèles.
+
+## 9. Publication (2026-12-01)
+
+- David a lancé `garde-niveaux-tags.ts`, `publier-lot.ts` (simulation) puis `--publier` : 8dbdf966, eb0a9cb2,
+  2b2fe947 `published` (niveaux 14, 12, 13), vérifié par MCP. Bloc « publiée » dans la table de répartition.
