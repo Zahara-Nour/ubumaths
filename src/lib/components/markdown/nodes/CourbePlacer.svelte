@@ -27,7 +27,8 @@
 	- Vecteur à tracer (`tracer: vecteur (3 ; -2)`, lot 3) : origine puis extrémité,
 	  étiquettes « Origine » / « Extrémité » ; dès qu'elles sont distinctes, une flèche
 	  les relie. Origine imposée (`depuis A`, A dessiné par `points:`) : aucune étiquette
-	  (il ne reste rien à choisir, l'extrémité seule bouge), A ni déplaçable ni reprenable. UNE case : `x1;y1/x2;y2`. Faux : une
+	  (il ne reste rien à choisir, l'extrémité seule bouge), A ni déplaçable ni reprenable ;
+	  extrémité imposée (`vers B`, outil 93) : de même, l'origine seule bouge. UNE case : `x1;y1/x2;y2`. Faux : une
 	  phrase, et la flèche juste en vert (depuis l'origine de l'élève si elle tient).
 
 	@module components/markdown/nodes/CourbePlacer
@@ -95,7 +96,8 @@
 	const TRACE_SLOTS = ['1', '2'];
 	/** Les deux bouts d'un vecteur à tracer */
 	const VECTOR_SLOTS = ['Origine', 'Extrémité'];
-	/** Rang de l'extrémité d'un vecteur (l'origine est le rang 0) */
+	/** Rang de l'origine et de l'extrémité d'un vecteur */
+	const VECTOR_START = 0;
 	const VECTOR_END = 1;
 
 	let spec = $derived(node.spec!);
@@ -108,6 +110,12 @@
 	let vectoring = $derived(vector !== undefined);
 	/** Origine imposée (`depuis A`) : posée d'office, jamais déplacée */
 	let fixedOrigin = $derived(vector?.origin ?? null);
+	/** Extrémité imposée (`vers B`, outil 93) : posée d'office, jamais déplacée */
+	let fixedEnd = $derived(vector?.end ?? null);
+	/** Rang du bout imposé d'un vecteur ; null : l'élève pose les deux */
+	let fixedRank = $derived(
+		fixedOrigin !== null ? VECTOR_START : fixedEnd !== null ? VECTOR_END : null
+	);
 	/** Deux points dans une seule case (`x1;y1/x2;y2`) : droite ou vecteur */
 	let twoPoints = $derived(tracing || vectoring);
 	/**
@@ -118,8 +126,8 @@
 		vectoring ? VECTOR_SLOTS : tracing ? TRACE_SLOTS : targets.map((t) => t.name)
 	);
 	let several = $derived(slots.length > 1);
-	/** Le point de rang `i` est-il l'origine imposée d'un vecteur (ni posé ni repris par l'élève) ? */
-	const isFixed = (i: number) => fixedOrigin !== null && i === 0;
+	/** Le point de rang `i` est-il le bout imposé d'un vecteur (ni posé ni repris par l'élève) ? */
+	const isFixed = (i: number) => fixedRank !== null && i === fixedRank;
 
 	/**
 	 * Position de chaque point : gardée ici, les cases n'en gardent que l'écriture.
@@ -129,17 +137,17 @@
 	let positions = $derived.by<(CourbePlacedPoint | null)[]>(() => {
 		if (!twoPoints) return targets.map((_, i) => readPointAnswer(answers?.[i]?.value ?? ''));
 		const [p, q] = readTracedAnswer(answers?.[0]?.value ?? '');
-		return [fixedOrigin ?? p, q];
+		return [fixedOrigin ?? p, fixedEnd ?? q];
 	});
 
 	/** Point choisi par l'élève : au départ, le premier point non posé */
 	let chosen = $state(untrack(() => Math.max(0, positions.indexOf(null))));
 	/**
 	 * Rang du point que le geste déplace (ramené dans les bornes si le prof retire
-	 * des points) ; origine imposée : toujours l'extrémité
+	 * des points) ; bout imposé : toujours l'autre
 	 */
 	let active = $derived(
-		fixedOrigin !== null ? VECTOR_END : Math.min(chosen, Math.max(0, slots.length - 1))
+		fixedRank !== null ? VECTOR_END - fixedRank : Math.min(chosen, Math.max(0, slots.length - 1))
 	);
 	let locked = $derived(answers?.some((a) => a.disabled) ?? false);
 	let dragging = $state(false);
@@ -214,7 +222,7 @@
 	let solutionTraces = $derived.by<CourbeTrace[]>(() => {
 		if (verdict !== false) return [];
 		if (vector?.coords) {
-			const arrow = solutionVector(spec, vector.coords, positions[0], vector.origin);
+			const arrow = solutionVector(spec, vector.coords, positions[0], vector.origin, vector.end);
 			if (arrow === null) return [];
 			// Somme de vecteurs : la construction en pointillés, sous la flèche juste
 			const construction = vector.terms
@@ -263,6 +271,7 @@
 			u: coords,
 			name: vector?.name ?? '',
 			...(vector?.origin !== undefined && { origin: vector.origin }),
+			...(vector?.end !== undefined && { end: vector.end }),
 			...(vector?.terms !== undefined && { terms: vector.terms })
 		});
 		return sentence === null ? [] : [sentence];
@@ -272,7 +281,9 @@
 		vectoring
 			? fixedOrigin !== null
 				? 'Repère : l’extrémité de ta flèche'
-				: 'Repère : l’origine et l’extrémité de ta flèche'
+				: fixedEnd !== null
+					? 'Repère : l’origine de ta flèche'
+					: 'Repère : l’origine et l’extrémité de ta flèche'
 			: tracing
 				? 'Repère : les deux points de ta droite'
 				: several
@@ -460,7 +471,7 @@
 	</div>
 
 	<!-- Origine imposée : seule l'extrémité bouge, une étiquette seule ne choisirait rien -->
-	{#if showControls && several && fixedOrigin === null}
+	{#if showControls && several && fixedRank === null}
 		<div class="flex gap-1" role="group" aria-label="Point à déplacer">
 			{#each slots as slot, i (slot)}
 				{#if !isFixed(i)}

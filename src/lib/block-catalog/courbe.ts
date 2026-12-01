@@ -197,10 +197,10 @@ export const courbeEntry: BlockCatalogEntry = {
 				{
 					key: 'tracer: vecteur',
 					values:
-						'vecteur (3 ; -2), vecteur u = (3 ; -2), vecteur (3 ; -2) depuis A (A donné dans points:) ; des nombres seulement (variables permises)',
+						'vecteur (3 ; -2), vecteur u = (3 ; -2), vecteur (3 ; -2) depuis A, vecteur (3 ; -2) vers B (A, B donnés dans points:) ; des nombres seulement (variables permises)',
 					defaultValue: 'aucune',
 					description:
-						'L’élève pose l’origine puis l’extrémité sur les nœuds de la grille (étiquettes Origine / Extrémité) ; une flèche les relie. Une case, juste si l’extrémité moins l’origine donne le vecteur, où qu’il soit. Avec depuis A, l’origine est A, déjà dessiné : l’élève ne pose que l’extrémité. Coordonnées multiples du pas de la grille ; le vecteur doit tenir dans la fenêtre. Le nom (une minuscule) n’apparaît que dans la phrase de correction. Jamais avec placer: dans le même repère, ni avec une fonction dessinée qui passe par les points de la courbe (elle dessinerait la réponse).'
+						'L’élève pose l’origine puis l’extrémité sur les nœuds de la grille (étiquettes Origine / Extrémité) ; une flèche les relie. Une case, juste si l’extrémité moins l’origine donne le vecteur, où qu’il soit. Avec depuis A, l’origine est A, déjà dessiné : l’élève ne pose que l’extrémité. Avec vers B, l’extrémité est B, déjà dessiné : l’élève ne pose que l’origine (« trace le représentant qui arrive en B ») ; jamais depuis et vers ensemble, vers seulement avec des coordonnées (pas une combinaison). Coordonnées multiples du pas de la grille ; le vecteur doit tenir dans la fenêtre. Le nom (une minuscule) n’apparaît que dans la phrase de correction. Jamais avec placer: dans le même repère, ni avec une fonction dessinée qui passe par les points de la courbe (elle dessinerait la réponse).'
 				},
 				{
 					key: 'tracer: vecteur (combinaison)',
@@ -270,6 +270,19 @@ export const courbeEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'Origine imposée : A est dessiné, l’élève ne pose que l’extrémité. Le nom u sert à la phrase de correction.'
+		},
+		{
+			title: 'Tracer un vecteur qui arrive en un point (question)',
+			source: fence(
+				'courbe',
+				'x: -5 ; 5',
+				'y: -5 ; 5',
+				'grille: 1',
+				'points: B(2 ; 0)',
+				'tracer: vecteur u = (3 ; -2) vers B'
+			),
+			explanation:
+				'Extrémité imposée : B est dessiné, l’élève ne pose que l’origine. S’il compte le vecteur en partant de B, la correction dit « mauvais sens ».'
 		},
 		{
 			title: 'Tracer la somme de deux vecteurs (question)',
