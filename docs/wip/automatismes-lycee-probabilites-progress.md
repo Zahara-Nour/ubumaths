@@ -8,11 +8,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après les questions de structure._
+_Mis à jour le 2026-12-02, phase 0 envoyée._
 
-- **État** : relevé fait, structure tranchée (§ 3 : trois renvois, aucun point neuf) · **Prochaine action** :
-  phase 0 (fiches, page à cocher) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
-  branche** : `../ubumaths-wt-automatismes-lycee-probabilites`, `docs/automatismes-lycee-probabilites`.
+- **État** : relevé fait, structure tranchée (§ 3), fiches publiées (§ 4) · **Prochaine action** : lire les
+  verdicts de la page à cocher, puis PR de référentiel (renvois S1 à S3) · **En attente de David** : verdicts de
+  la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-probabilites`, `docs/automatismes-lycee-probabilites`.
 
 ## 1. Cadrage
 
@@ -37,3 +38,14 @@ renvois possibles : 1SPE-340, 4-049, 2-390 (et 2-383).
 - **S3 — harmonisation** : 2-390 (notation $P_A(B)$) et 2-383 (tableau croisé d'effectifs), présents dans 1_GEN
   seulement, ajoutés à 1_SPE, 1_TECHNO, T_SPE, T_COMP.
 - Aucun point ⚙, aucun modèle neuf, rien hors programme.
+
+## 4. Phase 0 (2026-12-02)
+
+Page à cocher : <https://claude.ai/artifact/9TjJ4cmusghWgbYp8PrqGp> (base `verdicts`, une entrée par fiche) ;
+copie : [automatismes-lycee-probabilites-fiches.md](automatismes-lycee-probabilites-fiches.md), générée avec la
+page par `questions/automatismes-lycee-probabilites-fiches.py` (gabarit : page de la phase 0 des statistiques).
+P1 à P10 : 17 variations de 12 modèles publiés · O1 diagramme de Venn (variation de `289a085b`, si le bloc
+`figure` le dessine, sinon outil manquant) · R rien. P01-3 se juge par nos règles (`ensemble` + `rulesSuffice`) :
+pas d'outil manquant. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà lisibles par tous).
+
+Verdict de David : en attente.
