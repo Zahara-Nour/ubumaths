@@ -23,8 +23,8 @@ Lire la table « Automatismes de l'épreuve anticipée » de
 | ------------------------------ | ----- | ----------------------------------- |
 | Calcul numérique et algébrique | 1A-C  | `automatismes-lycee-calcul` (publié) |
 | Proportions et pourcentages    | 1A-R  | `automatismes-lycee-proportions` (publié) |
-| Évolutions et variations       | 1A-E  | `automatismes-lycee-evolutions`     |
-| Fonctions et représentations   | 1A-F  | `automatismes-lycee-fonctions`      |
+| Évolutions et variations       | 1A-E  | `automatismes-lycee-evolutions` (publié) |
+| Fonctions et représentations   | 1A-F  | `automatismes-lycee-fonctions` (publié) |
 | Géométrie                      | 1A-G  | `automatismes-lycee-geometrie`      |
 | Statistiques                   | 1A-S  | `automatismes-lycee-statistiques`   |
 | Probabilités                   | 1A-P  | `automatismes-lycee-probabilites`   |

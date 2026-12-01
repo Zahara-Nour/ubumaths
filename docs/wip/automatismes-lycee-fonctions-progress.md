@@ -7,14 +7,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3562._
+_Mis à jour le 2026-12-01, après la publication des 3 brouillons._
 
-- **État** : lot validé par David dans `/dev/modeles` (2026-12-01) ; 0 « À revoir » en base · **Prochaine
-  action** : étape 9 de la skill `automatismes` : publication des 3 brouillons par David (`garde-niveaux-tags.ts`,
-  `publier-lot.ts --dir scripts/questions/automatismes-lycee-fonctions-neufs`, simulation puis `--publier`), statut
-  relu par MCP, puis étape 10 (clôture) · **En attente de David** : les trois commandes · **Pièges en cours** :
-  `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e ; délai de `15ddcc75` gardé à 20 s ·
-  **Worktree / branche** : aucun.
+- **État** : N1, N2, N3 publiés en prod (relus `published` par MCP) ; répartition : 1A-F « publiée », 14
+  réservations levées · **Prochaine action** : fin de l'étape 10 de la skill `automatismes` : sur le go de David,
+  cadrage nouveau versé dans `couvrir-un-niveau.md`, journal archivé dans `docs/archive/wip/<sujet>/` · **En
+  attente de David** : veut-il une fiche d'automatismes pour ce bloc ? go de la clôture · **Pièges en cours** :
+  aucun · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -125,3 +124,10 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
 - David (2026-12-01) : « je valide les modeles ». Verdicts lus en base (MCP) sur les 17 : aucun « À revoir » ;
   seul verdict, `valide` sur 7efd2e76, daté du 2026-10-28 (antérieur au lot).
 - #3562 mergée le 2026-12-01 (séries de relecture et journal), worktree retiré.
+
+## 9. Publication (2026-12-01)
+
+- David a lancé `garde-niveaux-tags.ts`, puis `publier-lot.ts` (simulation, puis `--publier`) : N1, N2, N3
+  (0eb2056b, 1be27ddc, 272665a9) relus `published` par MCP.
+- Répartition : les 14 modèles publiés réservés sont retirés (migration de contenu jouée avec #3559) ; rubrique
+  1A-F « publiée (2026-12-01) ». Skill `automatismes` : blocs évolutions et fonctions marqués « (publié) ».
