@@ -1,0 +1,575 @@
+{
+	"id": "1b8ae7a8-c66c-4856-b099-f945290b520c",
+	"title": "Loi d'un dé truqué",
+	"description": "Utiliser la loi d'un dé truqué : retrouver une probabilité manquante (somme des issues égale à 1), puis calculer la probabilité d'un évènement comme somme des probabilités de ses issues.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"hint": "Que vaut la somme des probabilités des six faces ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:({{if:m==1|q1|{{if:m==2|q2|{{if:m==3|q3|{{if:m==4|q4|{{if:m==5|q5|q6}}}}}}}}}})/100}}",
+					"expectedErrors": [
+						{
+							"label": "Somme des probabilités connues",
+							"answer": "{{eval:(100-({{if:m==1|q1|{{if:m==2|q2|{{if:m==3|q3|{{if:m==4|q4|{{if:m==5|q5|q6}}}}}}}}}}))/100}}",
+							"message": "Tu as donné la somme des cinq probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à $1$."
+						},
+						{
+							"label": "1 moins une seule probabilité",
+							"answer": "{{eval:(100-({{if:m==6|q5|q6}}))/100}}",
+							"message": "Tu as fait $1$ moins une seule probabilité : il faut retirer de $1$ la somme des **cinq** probabilités connues."
+						},
+						{
+							"label": "Pourcentage au lieu d'une probabilité",
+							"answer": "{{eval:{{if:m==1|q1|{{if:m==2|q2|{{if:m==3|q3|{{if:m==4|q4|{{if:m==5|q5|q6}}}}}}}}}}}}",
+							"message": "Tu as donné un pourcentage : une probabilité est un nombre entre $0$ et $1$, écris-la en décimal comme celles du tableau."
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé truqué à six faces. Le tableau donne la probabilité d'obtenir chaque face ; celle de la face ${{m}}$ est effacée.\n\n| Face | Probabilité |\n|---|---|\n| $1$ | {{if:m==1|…|${{eval:q1/100;d}}$}} |\n| $2$ | {{if:m==2|…|${{eval:q2/100;d}}$}} |\n| $3$ | {{if:m==3|…|${{eval:q3/100;d}}$}} |\n| $4$ | {{if:m==4|…|${{eval:q4/100;d}}$}} |\n| $5$ | {{if:m==5|…|${{eval:q5/100;d}}$}} |\n| $6$ | {{if:m==6|…|${{eval:q6/100;d}}$}} |\n\nQuelle est la probabilité d'obtenir la face ${{m}}$ ? Donne le résultat sous la forme d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..6"
+				},
+				{
+					"name": "q1",
+					"expression": "5..30"
+				},
+				{
+					"name": "q2",
+					"expression": "5..30"
+				},
+				{
+					"name": "q3",
+					"expression": "5..30"
+				},
+				{
+					"name": "q4",
+					"expression": "5..30"
+				},
+				{
+					"name": "q5",
+					"expression": "5..30"
+				},
+				{
+					"name": "q6",
+					"expression": "eval:100-q1-q2-q3-q4-q5"
+				}
+			],
+			"conditions": ["q6 >= 5", "q6 <= 35"],
+			"correction": {
+				"steps": [
+					"**Somme des issues.** Les probabilités de toutes les issues d'une expérience ont pour somme $1$.",
+					"Les cinq probabilités connues ont pour somme ${{eval:({{if:m==1|0|q1}}+{{if:m==2|0|q2}}+{{if:m==3|0|q3}}+{{if:m==4|0|q4}}+{{if:m==5|0|q5}}+{{if:m==6|0|q6}})/100;d}}$.",
+					"$P(\\text{face } {{m}})=1-{{eval:({{if:m==1|0|q1}}+{{if:m==2|0|q2}}+{{if:m==3|0|q3}}+{{if:m==4|0|q4}}+{{if:m==5|0|q5}}+{{if:m==6|0|q6}})/100;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:({{if:m==1|q1|{{if:m==2|q2|{{if:m==3|q3|{{if:m==4|q4|{{if:m==5|q5|q6}}}}}}}}}})/100;d}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Écris la somme des six probabilités avec $p$ deux fois, puis résous l'équation.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/100}}",
+					"expectedErrors": [
+						{
+							"label": "Oubli de la division par 2",
+							"answer": "{{eval:r/100}}",
+							"message": "Tu as donné la probabilité d'obtenir $5$ **ou** $6$ : les deux faces se la partagent, chacune en a la moitié."
+						},
+						{
+							"label": "Dé lu comme équilibré",
+							"answer": "\\frac{1}{6}",
+							"message": "Le dé est truqué : ses faces n'ont pas toutes la probabilité $\\dfrac{1}{6}$. Sers-toi du tableau."
+						},
+						{
+							"label": "Pourcentage au lieu d'une probabilité",
+							"answer": "{{eval:p}}",
+							"message": "Tu as donné un pourcentage : une probabilité est un nombre entre $0$ et $1$, écris-la en décimal comme celles du tableau."
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé truqué à six faces. Le tableau donne la probabilité d'obtenir chaque face : les faces $5$ et $6$ ont la même probabilité $p$.\n\n| Face | Probabilité |\n|---|---|\n| $1$ | ${{eval:q1/100;d}}$ |\n| $2$ | ${{eval:q2/100;d}}$ |\n| $3$ | ${{eval:q3/100;d}}$ |\n| $4$ | ${{eval:q4/100;d}}$ |\n| $5$ | $p$ |\n| $6$ | $p$ |\n\nCalcule $p$. Donne le résultat sous la forme d'un nombre décimal.\n\n$p=?$",
+			"variables": [
+				{
+					"name": "q1",
+					"expression": "5..30"
+				},
+				{
+					"name": "q2",
+					"expression": "5..30"
+				},
+				{
+					"name": "q3",
+					"expression": "5..30"
+				},
+				{
+					"name": "q4",
+					"expression": "5..30"
+				},
+				{
+					"name": "r",
+					"expression": "eval:100-q1-q2-q3-q4"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r/2"
+				}
+			],
+			"conditions": ["r - 2*floor(r/2) == 0", "p >= 5", "p <= 35"],
+			"correction": {
+				"steps": [
+					"**Somme des issues.** Les probabilités de toutes les issues d'une expérience ont pour somme $1$.",
+					"Les faces $1$ à $4$ ont pour probabilité totale ${{eval:(100-r)/100;d}}$, donc $2p=1-{{eval:(100-r)/100;d}}={{eval:r/100;d}}$.",
+					"$p=\\dfrac{ {{eval:r/100;d}} }{2}=\\textcolor{{{color:primary.0}}}{ {{eval:p/100;d}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Quelles faces réalisent l'évènement ? Le dé est truqué : regarde leurs probabilités.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(((1-k)*(q2+q4+q6)+k*(q5+q6)))/100}}",
+					"expectedErrors": [
+						{
+							"label": "Faces comptées comme équiprobables",
+							"answer": "{{if:k==0|\\frac{1}{2}|\\frac{1}{3}}}",
+							"message": "Le dé est truqué : les issues ne sont pas équiprobables, on ne compte pas les faces. On additionne leurs probabilités."
+						},
+						{
+							"label": "Une issue oubliée",
+							"answer": "{{eval:({{if:k==0|q2+q4|q6}})/100}}",
+							"message": "{{if:k==0|Tu as oublié la face $6$ : $6$ est pair.|« Au moins $5$ » compte aussi la face $5$.}}"
+						},
+						{
+							"label": "Évènement contraire",
+							"answer": "{{eval:(100-(((1-k)*(q2+q4+q6)+k*(q5+q6))))/100}}",
+							"message": "Tu as calculé la probabilité de l'évènement contraire : additionne les probabilités des faces {{if:k==0|$2$, $4$ et $6$|$5$ et $6$}}."
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé truqué à six faces. Le tableau donne la probabilité d'obtenir chaque face.\n\n| Face | Probabilité |\n|---|---|\n| $1$ | ${{eval:q1/100;d}}$ |\n| $2$ | ${{eval:q2/100;d}}$ |\n| $3$ | ${{eval:q3/100;d}}$ |\n| $4$ | ${{eval:q4/100;d}}$ |\n| $5$ | ${{eval:q5/100;d}}$ |\n| $6$ | ${{eval:q6/100;d}}$ |\n\nQuelle est la probabilité d'obtenir {{if:k==0|un nombre pair|un nombre supérieur ou égal à $5$}} ? Donne le résultat sous la forme d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "q1",
+					"expression": "5..30"
+				},
+				{
+					"name": "q2",
+					"expression": "5..30"
+				},
+				{
+					"name": "q3",
+					"expression": "5..30"
+				},
+				{
+					"name": "q4",
+					"expression": "5..30"
+				},
+				{
+					"name": "q5",
+					"expression": "5..30"
+				},
+				{
+					"name": "q6",
+					"expression": "eval:100-q1-q2-q3-q4-q5"
+				}
+			],
+			"conditions": [
+				"q6 >= 5",
+				"q6 <= 35",
+				"2*(((1-k)*(q2+q4+q6)+k*(q5+q6))) != 100",
+				"3*(((1-k)*(q2+q4+q6)+k*(q5+q6))) != 100"
+			],
+			"correction": {
+				"steps": [
+					"L'évènement est réalisé par les faces {{if:k==0|$2$, $4$ et $6$|$5$ et $6$}} : sa probabilité est la somme de leurs probabilités.",
+					"$P={{if:k==0|{{eval:q2/100;d}}+{{eval:q4/100;d}}+{{eval:q6/100;d}}|{{eval:q5/100;d}}+{{eval:q6/100;d}}}}=\\textcolor{{{color:primary.0}}}{ {{eval:((1-k)*(q2+q4+q6)+k*(q5+q6))/100;d}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "3",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Dé, face 3 : 0,2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "3",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Dé, face 3 : fraction 1/5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des cinq probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à $1$."
+			},
+			"variables": {
+				"m": "3",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Dé, face 3 : somme des connues",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait $1$ moins une seule probabilité : il faut retirer de $1$ la somme des **cinq** probabilités connues."
+			},
+			"variables": {
+				"m": "3",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Dé, face 3 : 1 − dernière",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : une probabilité est un nombre entre $0$ et $1$, écris-la en décimal comme celles du tableau."
+			},
+			"variables": {
+				"m": "3",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Dé, face 3 : pourcentage",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "6",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Dé, face 6 : 0,18",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait $1$ moins une seule probabilité : il faut retirer de $1$ la somme des **cinq** probabilités connues."
+			},
+			"variables": {
+				"m": "6",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Dé, face 6 : 1 − dernière (face 5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "15",
+				"r": "30",
+				"q1": "10",
+				"q2": "20",
+				"q3": "15",
+				"q4": "25"
+			},
+			"description": "Faces égales : 0,15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{20}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "15",
+				"r": "30",
+				"q1": "10",
+				"q2": "20",
+				"q3": "15",
+				"q4": "25"
+			},
+			"description": "Faces égales : fraction 3/20",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité d'obtenir $5$ **ou** $6$ : les deux faces se la partagent, chacune en a la moitié."
+			},
+			"variables": {
+				"p": "15",
+				"r": "30",
+				"q1": "10",
+				"q2": "20",
+				"q3": "15",
+				"q4": "25"
+			},
+			"description": "Faces égales : sans diviser par 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : ses faces n'ont pas toutes la probabilité $\\dfrac{1}{6}$. Sers-toi du tableau."
+			},
+			"variables": {
+				"p": "15",
+				"r": "30",
+				"q1": "10",
+				"q2": "20",
+				"q3": "15",
+				"q4": "25"
+			},
+			"description": "Faces égales : 1/6",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : une probabilité est un nombre entre $0$ et $1$, écris-la en décimal comme celles du tableau."
+			},
+			"variables": {
+				"p": "15",
+				"r": "30",
+				"q1": "10",
+				"q2": "20",
+				"q3": "15",
+				"q4": "25"
+			},
+			"description": "Faces égales : pourcentage",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}58"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Pair : 0,58",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{29}{50}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Pair : 29/50",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : les issues ne sont pas équiprobables, on ne compte pas les faces. On additionne leurs probabilités."
+			},
+			"variables": {
+				"k": "0",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Pair : équiprobable",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la face $6$ : $6$ est pair."
+			},
+			"variables": {
+				"k": "0",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Pair : 6 oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de l'évènement contraire : additionne les probabilités des faces $2$, $4$ et $6$."
+			},
+			"variables": {
+				"k": "0",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Pair : contraire",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Au moins 5 : 0,3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : les issues ne sont pas équiprobables, on ne compte pas les faces. On additionne leurs probabilités."
+			},
+			"variables": {
+				"k": "1",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Au moins 5 : équiprobable",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au moins $5$ » compte aussi la face $5$."
+			},
+			"variables": {
+				"k": "1",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Au moins 5 : 5 oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de l'évènement contraire : additionne les probabilités des faces $5$ et $6$."
+			},
+			"variables": {
+				"k": "1",
+				"q1": "10",
+				"q2": "15",
+				"q3": "20",
+				"q4": "25",
+				"q5": "12",
+				"q6": "18"
+			},
+			"description": "Au moins 5 : contraire",
+			"variationIndex": 2
+		}
+	]
+}
