@@ -163,7 +163,7 @@ export async function listChapterSeries(
 	}
 
 	const read = readStoredSeriesMany(series ?? []);
-	const notions = await readNotions(
+	const notions = await readSeriesNotions(
 		(series ?? []).map((s) => s.notion_node_id),
 		supabase
 	);
@@ -188,7 +188,7 @@ export async function listChapterSeries(
 }
 
 /** Une notion lue dans l'arbre, avec la notion (niveau notion) qui la contient. */
-type NotionRead = { id: string; name: string; part: { id: string; name: string } | null };
+export type NotionRead = { id: string; name: string; part: { id: string; name: string } | null };
 
 /**
  * Notions des séries (bloc « Je vérifie que j'ai compris »), avec, pour chacune,
@@ -196,8 +196,10 @@ type NotionRead = { id: string; name: string; part: { id: string; name: string }
  * pour une notion, sa parente pour une sous-notion, aucune pour une branche.
  * Une lecture en échec ne fait pas tomber le chapitre : les séries restent, sans
  * notion (rangées dans « Plusieurs notions »), et l'échec se journalise.
+ *
+ * Aussi pour le lien de consultation sans compte : l'arbre est lisible par `anon`.
  */
-async function readNotions(
+export async function readSeriesNotions(
 	nodeIds: readonly (string | null)[],
 	supabase: SupabaseClient<Database>
 ): Promise<Map<string, NotionRead>> {

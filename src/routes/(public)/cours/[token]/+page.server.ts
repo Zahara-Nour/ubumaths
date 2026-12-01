@@ -16,6 +16,7 @@ import {
 	INVALID_COURSE_LINK,
 	resolveCourseShareToken
 } from '#lib/server/course-share-tokens.ts';
+import { readSeriesNotions } from '#lib/server/chapter-series.ts';
 
 export const load: PageServerLoad = async ({ params, locals, setHeaders }) => {
 	// Le contenu d'une classe circule entre familles ; il n'a pas à être trouvé.
@@ -33,5 +34,11 @@ export const load: PageServerLoad = async ({ params, locals, setHeaders }) => {
 
 	// Le jeton redescend au rendu : il donne une adresse aux fiches et aux
 	// documents. Il est déjà dans l'URL, le transmettre n'expose rien de plus.
-	return { course: buildPublicCourseView(course), token: parsed.data };
+	// Notions des séries, pour ranger le bloc « Je vérifie que j'ai compris » :
+	// l'arbre est lisible sans compte ; illisible, le bloc se range sans elles.
+	const notions = await readSeriesNotions(
+		course.chapters.flatMap((ch) => ch.series.map((s) => s.notion_node_id ?? null)),
+		locals.supabase
+	);
+	return { course: buildPublicCourseView(course, notions), token: parsed.data };
 };

@@ -634,3 +634,5 @@ Question d'accès (à David, avant tout SQL) : qui pourra lire quoi, qu'il ne po
 visible** : son type (Cours, Applications…), son nom de groupe et sa partie (textes écrits par le prof),
 et le nom de sa notion de l'arbre (et de la notion au-dessus). Rien sur les élèves, rien d'une série non
 publiée.
+
+Réponse de David (2026-12-01) : « oui » — C1 à C3, L1, L2 et la question d'accès validés.

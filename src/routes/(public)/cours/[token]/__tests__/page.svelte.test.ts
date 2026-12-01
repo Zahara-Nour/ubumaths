@@ -59,10 +59,16 @@ function donnees() {
 								{
 									kind: 'series' as const,
 									series: {
+										id: 'cs-1',
 										title: 'Tables',
 										form: 'flash' as const,
 										questionCount: 2,
-										launchHref: '/automaths/test?modeles=abc&mode=flash'
+										launchHref: '/automaths/test?modeles=abc&mode=flash',
+										seriesType: null,
+										notion: null,
+										notionPart: null,
+										groupName: null,
+										partName: null
 									}
 								}
 							]
@@ -86,12 +92,29 @@ function donnees() {
 								}
 							]
 						}
-					]
+					],
+					checkBlock: [] as PageData['course']['chapters'][number]['checkBlock']
 				}
 			]
 		}
 	} satisfies Pick<PageData, 'course' | 'token'>;
 	return data as PageData;
+}
+
+/** Une série typée du bloc, telle que `buildPublicCourseView` la range. */
+function serieDuBloc(id: string, seriesType: 'course' | 'applications', launchHref: string | null) {
+	return {
+		id,
+		title: `1ère Spé · Somme · ${id}`,
+		form: 'typing' as const,
+		questionCount: 6,
+		launchHref,
+		seriesType,
+		notion: { id: 'n1', name: 'Somme' },
+		notionPart: { id: 'n0', name: 'Fractions' },
+		groupName: null,
+		partName: null
+	};
 }
 
 const hrefs = (c: HTMLElement) =>
@@ -151,6 +174,68 @@ describe('/cours/[token]', () => {
 		// Ni type ni taille sous le titre ; la description du professeur, si.
 		expect(lien!.textContent).toContain('À lire avant le cours');
 		expect(lien!.textContent).not.toMatch(/Ko|KB|1200/);
+	});
+
+	it('bloc « Je vérifie que j’ai compris » : en bas du chapitre, en h3, sans maîtrise (C1, C2, C3)', async () => {
+		const data = donnees();
+		data.course.chapters[0].checkBlock = [
+			{
+				key: 'part:fractions',
+				title: null,
+				groups: [
+					{
+						key: 'part:fractions/group:somme',
+						title: 'Somme',
+						series: [
+							serieDuBloc('cs-cours', 'course', '/automaths/test?modeles=c&mode=typing'),
+							serieDuBloc('cs-app', 'applications', null)
+						]
+					}
+				]
+			}
+		];
+		const { container } = await render(Page, { data });
+		const titres = (tag: string) =>
+			[...container.querySelectorAll(tag)].map((h) => h.textContent!.trim());
+		// Sous le chapitre (h2) : le bloc en h3, ses groupes en h4
+		expect(titres('h3')).toContain("Je vérifie que j'ai compris");
+		expect(titres('h4')).toContain('Somme');
+		expect(hrefs(container as HTMLElement)).toContain('/automaths/test?modeles=c&mode=typing');
+		// L2 : composition illisible, carte sans lien
+		expect(container.textContent).toContain('Pas disponible pour l’instant');
+		// C2 : ni couleur, ni ronds, ni « Progression indisponible »
+		expect(container.querySelector('[data-mastery]')).toBeNull();
+		expect(container.querySelector('[data-dot], [data-bar]')).toBeNull();
+		expect(container.textContent).not.toContain('Progression indisponible');
+		// Le bloc vient après le plan
+		const bloc = container.querySelector('section[aria-labelledby]')!;
+		const derniereSection = [...container.querySelectorAll('h3')].find(
+			(h) => h.textContent!.trim() === 'Le cours'
+		)!;
+		expect(
+			derniereSection.compareDocumentPosition(bloc) & Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
+	});
+
+	it('chapitre sans plan mais avec un bloc : le bloc, pas « ne contient encore rien »', async () => {
+		const data = donnees();
+		data.course.chapters[0].plan = [];
+		data.course.chapters[0].checkBlock = [
+			{
+				key: 'no-part',
+				title: null,
+				groups: [
+					{
+						key: 'no-part/several',
+						title: 'Plusieurs notions',
+						series: [serieDuBloc('cs-app', 'applications', '/automaths/test?modeles=a&mode=typing')]
+					}
+				]
+			}
+		];
+		const { container } = await render(Page, { data });
+		expect(container.textContent).not.toContain('ne contient encore rien');
+		expect(container.textContent).toContain('Plusieurs notions');
 	});
 
 	it('sans chapitre : un message, pas une page vide', async () => {
