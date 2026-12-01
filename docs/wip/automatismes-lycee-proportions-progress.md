@@ -7,16 +7,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, migrations écrites, PR à ouvrir._
+_Mis à jour le 2026-12-01, après #3508 et `db:migrate`._
 
-- **État** : trois migrations sur la branche (rangement et contenu générées, niveaux à la main), tests
-  d'intégration verts · **Prochaine action** : `security-auditor` → PR → `check:migrations --pr` → merge →
-  `migration list --linked` → `db:migrate` → vérif MCP → relecture dans `/dev/modeles` · **PR suivante (accord
-  de David le 2026-12-01)** : message « Il manque le signe % » dans le juge, réponse laissée fausse, quand
-  `acceptPercent` et réponse = 100 × valeur attendue ; générique, pas par modèle ; revue Opus ·
-  **En attente de David** : rien · **Pièges en cours** : 4 modèles publiés réservés dans la répartition ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-proportions-rangement`
-  (`feat/automatismes-lycee-proportions-rangement`).
+- **État** : #3508 mergée, 3 migrations jouées en prod et vérifiées (N1 niveau 8 sur 2-375, N2 10 et N3 11 sur
+  4-056 ; publiés à 6, 5, 6, 8 variations) · **Prochaine action** : relecture de David dans `/dev/modeles`, puis
+  verdicts lus en base (`question_template_reviews`), corrections, publication (3 commandes à David, skill
+  `automatismes` étape 9) · **En attente de David** : relecture (adresses au § 8) · **PR suivante (accord de David
+  le 2026-12-01)** : message « Il manque le signe % » dans le juge, réponse laissée fausse, quand `acceptPercent`
+  et réponse = 100 × valeur attendue ; générique ; revue Opus · **Pièges en cours** : 4 modèles publiés réservés
+  dans la répartition · **Worktree / branche** : aucun (rangement retiré au merge).
 
 ## 1. Cadrage
 
@@ -128,3 +127,8 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   (rangement passé), nouveau cas de test (7 verts). Mineurs non repris, des générateurs communs : contenu sans
   garde « tout ou rien » (absent = sauté) ; rollback du contenu sans garde d'usage (à ne jouer qu'avant tout
   essai d'élève sur les variations ajoutées) ; rollback du rangement filtré sans `raise`.
+- #3508 mergée le 2026-12-01 (CI verte) ; `migration list --linked` : seules ces trois en attente ; `db:migrate`
+  joué, état vérifié par MCP.
+- Relecture (adresses données à David) : brouillons `/dev/modeles?point=2-375` (N1, avec 5b3bef9f) et
+  `?point=4-056` (N2, N3) ; publiés `?titre=Pourcentage d'un pourcentage`, `?titre=Calculer le tout connaissant
+une partie`, `?titre=Calculer une quatrième proportionnelle`. Variations ajoutées en fin de chaque modèle.
