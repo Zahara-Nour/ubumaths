@@ -1,0 +1,89 @@
+# bilan-chapitre — séries « Je vérifie que j'ai compris » dans les chapitres
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-01, phase 0 (aucune PR)._
+
+- **État** : découpage validé par David (2026-12-01) ; inventaire des modèles existants fait (ci-dessous) ; rien de codé, aucune série composée
+- **Prochaine action** : réponses de David aux questions ouvertes (fin de journal), puis : liste des modèles à créer (Cours, Méthodes surtout) et phase 0 du code (retour de maîtrise + bloc par notion)
+- **En attente de David** : les 4 questions ouvertes
+- **Pièges en cours** : « catégorie » est déjà pris (CONTEXT.md) → trouver un terme pour Cours / Méthodes / … ; les séries de chapitre existent déjà (`src/lib/server/chapter-series.ts`, forme choisie au rattachement, `published_at`) : ne rien refaire
+- **Worktree / branche** : aucun pour l'instant
+- **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
+
+## Décisions de David (2026-12-01)
+
+- Pour chaque chapitre, des séries pour que l'élève vérifie qu'il a compris.
+- **Types de série** : Cours, Méthodes, Démonstrations, Algorithmes (Python / Blockly), Applications, Problèmes, Bilan.
+  - **Méthodes** = choisir la démarche sans faire le calcul (« On connaît P(A) et P_A(B). Que peut-on calculer ? »).
+  - **Problèmes** = modéliser une situation en contexte ; **Applications** = application directe.
+  - **Démonstrations** : le programme de 1re spé n'en liste aucune en probabilités → facultatif.
+- **Petites séries** : une notion × un type, 5 à 10 questions. Plus un **Bilan** du chapitre, de la taille qu'il faut
+  (au moins une question par notion) ; au-delà de ~30 questions, le couper en `Bilan 1`, `Bilan 2`.
+- **Nommage** : `niveau · notion · type`, ex. `1re spé · Arbres pondérés · Applications`. Niveau toujours écrit pareil
+  (`2de`, `1re spé`, `Tle spé`) ; notion = nom de l'arbre des notions ; type pris dans la liste fixe. Bilan :
+  `1re spé · <chapitre> · Bilan`.
+- **Forme de série** : Cours → Flash-cards ; Méthodes, Applications, Problèmes, Algorithmes → Saisie ; Bilan → Contrôle blanc.
+- Les séries vivent dans « Mon cours », dans le chapitre, publiées / dépubliées comme tout contenu (déjà possible).
+- **Retour visuel de maîtrise** par série pour l'élève (à construire) : on juge chaque modèle de la série, pas la
+  série (tirée à neuf). Carte grise (pas commencée) / orange (commencée) / verte (tous les modèles réussis), avec
+  `●●●●○○ 4 / 6`.
+
+## Découpage des probabilités de 1re spé (validé)
+
+**Chapitre « Probabilités conditionnelles »**
+
+1. Probabilité conditionnelle (tableaux croisés, définition, distinguer P(A∩B), P_A(B), P_B(A)) : Cours, Méthodes, Applications
+2. Arbres pondérés et probabilités totales (inversion du conditionnement comprise) : Cours, Méthodes, Applications, Problèmes
+3. Indépendance : Cours, Applications (+ Démonstrations facultatif)
+4. Épreuves successives, Bernoulli n ⩽ 4 : Applications
+5. Monte-Carlo : Algorithmes
+6. Bilan
+
+**Chapitre « Variables aléatoires »**
+
+1. Loi d'une variable aléatoire (notations {X = a}, langue naturelle ↔ symboles) : Cours, Applications
+2. Espérance (jeu équitable) : Cours, Méthodes, Applications, Problèmes
+3. Variance, écart type, linéarité, König-Huygens : Cours, Applications
+4. Espérance en Python, simulation d'échantillons : Algorithmes
+5. Bilan
+
+## Inventaire des modèles existants (prod, 2026-12-01)
+
+Tous publiés. Ids courts (8 premiers caractères).
+
+| Série                                  | Modèles existants                                                                                                                                                                      | Manque                                              |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Proba conditionnelle · Cours           | aucun                                                                                                                                                                                  | tout                                                |
+| Proba conditionnelle · Méthodes        | aucun                                                                                                                                                                                  | tout                                                |
+| Proba conditionnelle · Applications    | **2de seulement** : `f3e68e4b` P(A sachant B) tableau, `4016b05c`, `cf548ea1`, `77d6fedc`, `289a085b` P(A∩B) = P(A)×P_A(B), `31096bae` traduire en notations, `94b22887` faux positifs | à voir : réutiliser les 2de ou écrire des 1re spé   |
+| Arbres / probas totales · Cours        | `699b1aae` carte de cours, **1re techno**                                                                                                                                              | le reste                                            |
+| Arbres / probas totales · Méthodes     | aucun                                                                                                                                                                                  | tout                                                |
+| Arbres / probas totales · Applications | `6dd2f133` construire l'arbre, `5ba712bc` formule, `0bcf9fae` retrouver P(A), `e0520082` partition, `69a05f98` probabilité « inverse »                                                 | —                                                   |
+| Arbres / probas totales · Problèmes    | `2c116f4d` contrôle qualité, `a9c71276` test de dépistage, `201e64fd` données mélangées                                                                                                | —                                                   |
+| Indépendance · Cours                   | aucun                                                                                                                                                                                  | tout                                                |
+| Indépendance · Applications            | `21f42c7f`, `ebe7e788` tester, `ab35bb06` tableau d'effectifs, `36010981` réunion                                                                                                      | —                                                   |
+| Épreuves successives · Applications    | `fe6f5606`, `82e6baff`, `2f4f4ae0`, `22332630`, `d5780995`, `f2ed0ea0`, `d8c9cb60`, `42bb2d66`, `b535b8fd`, `4bd92a32` marche aléatoire                                                | —                                                   |
+| Monte-Carlo · Algorithmes              | `e05ecec7`, `7652fee6`, `a58eb1f2` (Python), `4b209669` (Python)                                                                                                                       | —                                                   |
+| Loi · Cours                            | aucun                                                                                                                                                                                  | tout                                                |
+| Loi · Applications                     | `97a4df30`, `477016d2`, `9c04693a`, `3bd19f82`, `a362079f`, `448894f3`, `570f91d5`, `97b3a376`, `505ee05a`, `d683e906`, `b83f1392`, `f3addbe3`, `7e9b9b32`                             | —                                                   |
+| Espérance · Cours                      | aucun (`a3f92832` interpréter une espérance s'en approche)                                                                                                                             | tout                                                |
+| Espérance · Méthodes                   | aucun                                                                                                                                                                                  | tout                                                |
+| Espérance · Applications               | `8354a0e7`, `6fbc355c`, `eafd17a1`, `0417223e` linéarité                                                                                                                               | —                                                   |
+| Espérance · Problèmes                  | `0718f490` jeu favorable, `ad555cb1` mise équitable                                                                                                                                    | un ou deux de plus                                  |
+| Variance… · Cours                      | aucun                                                                                                                                                                                  | tout                                                |
+| Variance… · Applications               | `2af6296f`, `fba01378`, `58c55bba` König-Huygens, `bad86bec`, `35ad8891`, `69b52906`                                                                                                   | —                                                   |
+| Python / simulation · Algorithmes      | `f526526e` et `bc59d5ce` (espérance, doublon ?), `5f74d207` et `40caf131` (variance, doublon ?), `006fce09` écart moyenne / espérance                                                  | 1SPE-365 (N échantillons, écart ⩽ 2σ/√n) : 0 modèle |
+
+**Bilan** : les applications sont couvertes. Il manque surtout les **Cours** (une seule carte, en 1re techno) et
+**toutes les Méthodes**.
+
+## Questions ouvertes (2026-12-01)
+
+1. Quand un modèle est-il « réussi » ? Proposé : la dernière réponse est juste (plus exigeant : deux de suite).
+2. L'auto-évaluation des flash-cards compte-t-elle ? Proposé : oui (sinon une série Cours ne passe jamais au vert).
+3. Le prof voit-il aussi la maîtrise de chaque élève, ou l'élève seul ?
+4. Présentation dans le chapitre : A (une section par notion, rien à coder) ou B (bloc « Je vérifie que j'ai
+   compris », groupé par notion, à coder) ? Proposé : B.
+5. Terme pour Cours / Méthodes / … (« catégorie » est déjà pris) : proposé **type de série**.
+6. Proba conditionnelle · Applications : réutiliser les modèles de 2de (tableaux croisés) ou en écrire de 1re spé ?
