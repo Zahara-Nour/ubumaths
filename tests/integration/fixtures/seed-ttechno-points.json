@@ -1742,6 +1742,14 @@
 		{
 			"code": "2-442",
 			"grade": "T_TECHNO"
+		},
+		{
+			"code": "2-249",
+			"grade": "T_TECHNO"
+		},
+		{
+			"code": "2-250",
+			"grade": "T_TECHNO"
 		}
 	]
 }

@@ -2487,6 +2487,9 @@ export class ObjectMemory {
 			entries.forEach((text, index) => {
 				if (text !== '') this.cells.set(cellName(column, index + 1), text);
 			});
+			// Les formules versées retrouvent leur valeur, et celles qui les citent :
+			// le recalcul de la suppression est passé AVANT elles
+			this.#recomputeGrid();
 		});
 	}
 
