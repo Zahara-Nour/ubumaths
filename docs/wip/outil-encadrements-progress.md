@@ -1,25 +1,26 @@
 ---
 title: Lot d'outils « encadrements » (n° 81, puis 80)
 date: 2026-12-01
-status: outils 81 (#3518) et 80 (#3528) livrés ; variation de 7d411132 après deploy:prod
+status: outils 81 (#3518) et 80 (#3528) livrés ; variation de 7d411132 en PR, merge après le deploy:prod de #3528
 ---
 
 # Lot `encadrements` — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3528._
+_Mis à jour le 2026-12-01, PR de la variation de 7d411132 ouverte._
 
-- **État** : outils 81 (#3518) et 80 (#3528) livrés sur `main`, pas encore en prod.
-- **Prochaine action** : après le `deploy:prod` de David, nouveau worktree `../ubumaths-wt-outil-encadrements`
-  (branche `feat/encadrement-amplitude-7d411132`) : variation « Donne un encadrement de … d'amplitude h »
-  de 7d411132 (fiche `publies-7d411132-0`, règles du § Outil 80), migration de contenu, relecture dans
-  `/dev/modeles`, `db:migrate` seulement quand #3528 est dans `origin/production`.
-- **En attente de David** : `pnpm deploy:prod` (livre #3528).
-- **Pièges en cours** : `caseN` non évaluable hors correction complète (`isBlankValueCorrect`) ;
-  une comparaison par règle `custom` (pas de « et ») ; message « bornes échangées » à porter par la
-  `description` de la règle de la case 1.
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : outils 81 et 80 sur `main` ; #3518 en prod (0.123.0), **#3528 PAS en prod** (mergée
+  13 min après le déploiement). Variation 3 de 7d411132 écrite, vérifiée, PR ouverte, **non mergée**.
+- **Prochaine action** : quand `git merge-base --is-ancestor 6754fdc289 origin/production` répond
+  oui → `pnpm pr:merger <n>` de la PR de la variation, puis `db:migrate` (rien d'autre en attente :
+  `migration list --linked`), puis archiver ce journal (lot fait).
+- **En attente de David** : un `pnpm deploy:prod` qui livre #3528.
+- **Pièges en cours** : ne PAS merger avant ce déploiement (un `db:migrate` d'une autre session
+  pousserait la variation, jugée sans `case1` en prod) ; `.verifier.ts` non suivi dans
+  `scripts/questions/2de-encadrement-amplitude/` (à retirer, accord de David).
+- **Worktree / branche** : `../ubumaths-wt-outil-encadrements` · `feat/encadrement-amplitude-7d411132`
+  · serveur de dev 5176, lien `https://serveur.tail99357e.ts.net:8444/`.
 
 ## Lot
 
@@ -117,3 +118,22 @@ n'avaient pas de recommandation : reposées, puis recommandations données, « j
 ### Livré
 
 #3528 mergé le 2026-12-01.
+
+## Variation 3 de 7d411132 — encadrement libre d'amplitude h (2026-12-01)
+
+Lot `scripts/questions/2de-encadrement-amplitude/` (7d411132 relevé en prod, identique au fichier de
+`2de-nombres-publies`). Variation ajoutée à la fin (indice 2) :
+
+- Mêmes tirages que la variation 1 (√2, √3, √5, √7, π, 2/7, 5/3 ; h = 0,5 / 0,2 / 0,05) ; énoncé
+  « On donne √2 = 1,414213…. Donne **un** encadrement de ce nombre d'amplitude 0,5 : l'écart entre
+  les deux bornes doit être 0,5. » ; `? < √2 < ?`.
+- Cases `rulesSuffice` (attendu = les deux multiples consécutifs, simple exemple). Case 1 :
+  `answer < {{x}}` (« Ta borne de gauche doit être plus petite que le nombre : la plus petite borne va
+  à gauche. ») ; case 2 : `answer > {{x}}` et `answer - case1 == {{h}}` (variable `h = 1/q`).
+- Corrigé : les trois conditions, l'exemple des multiples consécutifs, « on peut décaler les deux
+  bornes du même écart ».
+- 11 specs (tableau de la phase 0, fractions, π à 0,05) : `checkTemplate` vert ;
+  `migration-contenu.ts` → `20261201062922_questions_2de_encadrement_amplitude_contenu.sql` ;
+  `migrations-contenu-publie.test.ts` vert ; migration jouée en base locale (`db:a-jour`).
+- Vu à l'écran (Playwright, `/dev/modeles`, tirage 2/7 à 0,5) : 0 ; 0,5 et 0,1 ; 0,6 et 1/4 ; 3/4 justes,
+  0,3 ; 0,8 et 0 ; 0,4 faux, 0,5 ; 0 faux avec les deux messages de bornes.
