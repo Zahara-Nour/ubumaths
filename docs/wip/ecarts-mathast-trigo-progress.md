@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-29, à l'ouverture._
+_Mis à jour le 2026-12-01, phase 0 close._
 
-- **État** : lot réservé ([ecarts-lots](ecarts-lots.md)), écarts V88, V89, V90, V91, L64, L69 · **Prochaine action** : coder dès les réponses de phase 0 (tests d'abord) · **En attente de David** : réponses aux six questions de phase 0 (section ci-dessous) · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-trigo`, `fix/ecarts-mathast-trigo`
+- **État** : lot réservé ([ecarts-lots](ecarts-lots.md)), écarts V88, V89, V90, V91, L64, L69 · **Prochaine action** : coder dès les réponses de phase 0 (tests d'abord) · **En attente de David** : rien (phase 0 tranchée, voir Historique) · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-trigo`, `fix/ecarts-mathast-trigo`
 
 ## Écarts du lot
 
@@ -43,3 +43,6 @@ Réponses de David (2026-12-01), une question à la fois :
 - **V90** : « on met au propre » → `cos(60°)`, puis « valeur remarquable : cos(60°) = 1/2 » → `1/2` ; degrés gardés, pas de passage par π/3.
 - **V91** : `cos(π/5)` partout dans l'étape de division (titre et diviseur bleu), plus de `1/5 π`.
 - **L64** : **(a)** même bouton que `cos(x)/sin(x) · sin(x)` : « cos(x), pour sin(x) ≠ 0 ».
+- **L69** : trois étapes : 0,5π écrit en fraction → `cos(π/2)x` ; valeur remarquable → `0x` ; on met au propre → `0`.
+
+Phase 0 close : les six écarts sont tranchés.
