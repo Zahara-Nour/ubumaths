@@ -226,7 +226,9 @@ describe('buildChapterPlan — séries de chapitre', () => {
 			hidden: false,
 			title: `Série ${id}`,
 			questionCount: 3,
-			launchHref: '/automaths/test?mode=flash'
+			launchHref: '/automaths/test?mode=flash',
+			seriesType: null,
+			notion: null
 		};
 	}
 

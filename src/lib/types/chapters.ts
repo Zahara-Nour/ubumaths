@@ -7,6 +7,8 @@
  */
 
 import type { Database } from './database';
+import type { ChapterSeriesForm } from './database-helpers';
+import type { SeriesType } from '#lib/validation/series-type.ts';
 
 // ===========================================================================
 // DATABASE ROW TYPES (snake_case, from database.ts)
@@ -373,14 +375,17 @@ export interface ChapterWorksheet {
  *
  * Le lien SUIT la série (Q125) : titre et composition sont relus à chaque
  * chargement, une modification de la série est donc visible dans le chapitre.
- * `form` est choisie au rattachement (Q124 a) : flash-cards par défaut, ou
- * entraînement — jamais une évaluation, donc sans note.
+ * `form` est choisie au rattachement (Q124 a) : flash-cards par défaut,
+ * Contrôle blanc ou Saisie — jamais une évaluation, donc sans note.
+ *
+ * `seriesType` et `notion` viennent de la série (chantier `bilan-chapitre`) :
+ * une série typée va dans le bloc « Je vérifie que j'ai compris ».
  */
 export interface ChapterSeries {
 	id: string;
 	chapterId: string;
 	seriesId: string;
-	form: 'flash' | 'interactive';
+	form: ChapterSeriesForm;
 	displayOrder: number;
 	/** Section du chapitre qui range ce contenu. `null` = « Non classé ». */
 	sectionId: string | null;
@@ -403,7 +408,22 @@ export interface ChapterSeries {
 	questionCount: number;
 	/** Lien de lancement dans la forme choisie, `null` si la composition est illisible. */
 	launchHref: string | null;
+	/** Type de la série, `null` = hors du bloc « Je vérifie que j'ai compris ». */
+	seriesType: SeriesType | null;
+	/** Notion (ou sous-notion) de la série, `null` si aucune ou illisible. */
+	notion: { id: string; name: string } | null;
 }
+
+/**
+ * Un groupe du bloc « Je vérifie que j'ai compris » : une notion, « Plusieurs
+ * notions » ou « Bilan du chapitre » (`server/chapter-check-block`).
+ */
+export type CheckGroup = {
+	/** Clé stable : l'identifiant de la notion, ou `several` / `review` */
+	key: string;
+	title: string;
+	series: ChapterSeries[];
+};
 
 /**
  * Orphaned document - document from a deleted chapter

@@ -357,6 +357,10 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   choix des variations dans une fenêtre (`VariationPicker`, `components/series/` : chaque variation
   montrée par un exemple à côté de sa case, la dernière case cochée ne se décoche pas ; modèles publiés de la série lus sans leurs cas de
   test, colonnes partagées avec la liste du catalogue : `server/question-template-columns.ts`).
+  Pour le prof, la page Ma série et l'éditeur de série chargent aussi l'arbre des notions
+  (`loadActiveNodes`, illisible → tableau vide, la page reste) : l'enregistrement et la
+  modification d'une série y choisissent sa notion et son type (`SeriesPlacementFields`,
+  [evaluations.md](evaluations.md)). _Vérifié le 2026-12-01._
 - Stores (`src/lib/stores/`) :
   - `questionCart.svelte.ts` (`questionCart`) : le **panier**, des lignes `SeriesItem`
     (`templateId`, nombre de questions 1 à 99, durée par question, variations choisies facultatives)

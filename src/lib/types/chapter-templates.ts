@@ -54,7 +54,7 @@ export type TemplateWorksheet = Omit<ChapterWorksheet, ChapterOnly> & { template
 /** La série d'un modèle, sans son titre relu (l'éditeur l'enrichit au chargement). */
 export type TemplateSeries = Omit<
 	ChapterSeries,
-	ChapterOnly | 'title' | 'questionCount' | 'launchHref'
+	ChapterOnly | 'title' | 'questionCount' | 'launchHref' | 'seriesType' | 'notion'
 > & { templateId: string };
 
 /** Le contenu non retiré d'un modèle, chaque liste dans l'ordre du professeur. */

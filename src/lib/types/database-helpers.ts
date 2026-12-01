@@ -660,8 +660,8 @@ export function rpcNullable<T>(value: T | null | undefined): T {
 // SÉRIES DE CHAPITRE
 // =============================================================================
 
-/** Forme de lancement d'une série de chapitre (`chapter_series.form`). */
-export type ChapterSeriesForm = 'flash' | 'interactive';
+/** Forme de lancement d'une série de chapitre (`chapter_series.form`) : Flash-cards, Contrôle blanc ou Saisie. */
+export type ChapterSeriesForm = 'flash' | 'interactive' | 'typing';
 
 /** `public.chapter_series` (migration `20261002100000_series_de_chapitre.sql`). */
 export type ChapterSeriesRow = Database['public']['Tables']['chapter_series']['Row'];

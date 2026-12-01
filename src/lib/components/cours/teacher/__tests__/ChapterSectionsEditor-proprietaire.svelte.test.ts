@@ -114,6 +114,8 @@ function serie(partiel: Partial<ChapterSeries> = {}): ChapterSeries {
 		title: 'Discriminant',
 		questionCount: 3,
 		launchHref: null,
+		seriesType: null,
+		notion: null,
 		...partiel
 	};
 }
