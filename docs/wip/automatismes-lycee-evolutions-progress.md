@@ -7,18 +7,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, #3536 ouverte, CI bloquée par cross-spawn._
+_Mis à jour le 2026-12-01, #3536 ouverte, avis cross-spawn ignoré par #3544._
 
-- **État** : migrations du lot (rangement, contenu, niveaux) dans #3536, auditées (§ 7) ; CI rouge sur « Security
-  Audit » seulement : avis critique `cross-spawn` 7.0.x (GHSA-ghv9-86vm-4v8m, Windows), toutes les PR touchées ·
-  **Prochaine action** : **après le 2026-12-02 04:00** (7.1.2 mûre pour `minimumReleaseAge`, David a choisi
-  d'attendre plutôt que d'exempter) : dans `../ubumaths-wt-cross-spawn-audit` (branche `fix/cross-spawn-audit`,
-  commit local de l'override `cross-spawn@7: ^7.1.2`), `pnpm install`, commiter `pnpm-lock.yaml`, vérifier
-  `pnpm audit --audit-level critical --prod`, PR, merge ; puis relancer la CI de #3536 (`git merge origin/main`),
-  `pnpm pr:merger 3536`, `migration list --linked` (seules nos 3 en attente), `db:migrate`, vérifier par MCP ;
-  puis étape 8 (relecture `/dev/modeles`) · **En attente de David** : rien · **Pièges en cours** : ne pas
-  exempter cross-spawn (choix de David) · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-evolutions-rangement`
-  (`feat/automatismes-lycee-evolutions-rangement`), `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`).
+- **État** : migrations du lot dans #3536, auditées (§ 7) ; sa CI était rouge sur « Security Audit » (avis
+  `cross-spawn`, toutes les PR) ; #3544 ignore l'avis jusqu'au correctif et écrit
+  `docs/pratiques/failles-de-dependances.md` · **Prochaine action** : #3544 mergée → `git merge origin/main`
+  dans ce worktree, push, `pnpm pr:merger 3536`, `migration list --linked` (seules nos 3 en attente),
+  `db:migrate`, vérifier par MCP ; puis étape 8 (relecture `/dev/modeles`). **Après le 2026-12-02 04:00** :
+  `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`, override déjà commité) : `git merge origin/main`,
+  **retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`**, `pnpm install`, commiter `pnpm-lock.yaml`,
+  `pnpm audit --audit-level critical --prod` = 0, PR, merge · **En attente de David** : rien · **Pièges en
+  cours** : pas d'exemption `minimumReleaseAgeExclude` pour cross-spawn (choix de David) · **Worktree /
+  branche** : ce worktree (`feat/automatismes-lycee-evolutions-rangement`), `../ubumaths-wt-cross-spawn-audit`.
 
 ## 1. Cadrage
 
@@ -113,3 +113,5 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
 - #3536 ouverte ; CI rouge sur « Security Audit » (cross-spawn 7.0.6 par `@vercel/functions` → `execa` 5, avis
   critique paru le 2026-12-01, Windows seulement). 7.1.2 publiée le 2026-11-29 03:57, refusée par
   `minimumReleaseAge` (3 jours) ; David : attendre (2026-12-01), pas d'exemption.
+- David (2026-12-01) : procédure générale des failles écrite (`docs/pratiques/failles-de-dependances.md`) et
+  règle 2 appliquée : avis ignoré par `auditConfig.ignoreGhsas`, daté (#3544).
