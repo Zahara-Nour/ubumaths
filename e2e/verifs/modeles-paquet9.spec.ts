@@ -352,12 +352,27 @@ function expectNoRawLatex(text: string, where: string): void {
 	expect(text, `${where} : pas de \\mathrm lisible`).not.toMatch(/mathrm|\\text|\\unit|\\\\/);
 }
 
-test('#2945 — « Préfixes et puissances de 10 », 1 TW = 10^? W (graine 5) : « TW » lu à l’écran, ni \\mathrm ni \\text visibles, dans l’énoncé comme dans la correction', async ({
+/**
+ * La première graine dont le tirage est « 1 TW = 10^? W ». Les variations du modèle ont été
+ * corrigées depuis (2026-11-28) : une graine écrite en dur finit par tomber ailleurs.
+ */
+async function seedWithTW(page: Page): Promise<number> {
+	for (let seed = 1; seed <= 60; seed++) {
+		const card = await openSeries(page, PREFIXES, seed, 0);
+		if ((await fieldSources(card.locator('.flip-card-front'))).join(' ').includes('TW'))
+			return seed;
+	}
+	throw new Error('aucune graine de 1 à 60 ne tire « TW »');
+}
+
+test('#2945 — « Préfixes et puissances de 10 », 1 TW = 10^? W : « TW » lu à l’écran, ni \\mathrm ni \\text visibles, dans l’énoncé comme dans la correction', async ({
 	page
 }) => {
-	const card = await openSeries(page, PREFIXES, 5, 0);
+	test.setTimeout(240_000);
+	const seed = await seedWithTW(page);
+	const card = await openSeries(page, PREFIXES, seed, 0);
 	const front = card.locator('.flip-card-front');
-	expect((await fieldSources(front)).join(' '), 'la graine 5 donne bien des TW').toContain('TW');
+	expect((await fieldSources(front)).join(' '), 'la graine donne bien des TW').toContain('TW');
 	// Le rendu de la case (ce que l'œil lit)
 	const rendered = (await renderedMath(front)).join(' ');
 	expect(rendered, 'TW visible dans l’énoncé').toContain('TW');
@@ -378,7 +393,7 @@ test('#2945 — « Préfixes et puissances de 10 », 1 TW = 10^? W (graine 5) : 
 	await shot(page, '2945-tw-correction');
 
 	// Et la bonne réponse (12) est acceptée
-	const ok = await openSeries(page, PREFIXES, 5, 0);
+	const ok = await openSeries(page, PREFIXES, seed, 0);
 	await typeInto(page, ok.locator('.flip-card-front math-field').first(), '12');
 	expect(await validate(page, ok)).toBe('Juste');
 });
