@@ -308,9 +308,10 @@ export function buildAnswerOf(
 		if (node.spec === null) return { errors: node.errors.map((e) => e.message) };
 		// Droite à tracer : l'équation (le juge accepte toute paire de points de la droite)
 		if (node.spec.tracer !== undefined) return { answer: node.spec.tracer.equation };
-		// Vecteur à tracer : ses coordonnées, et l'origine imposée (le juge accepte toute flèche du vecteur)
+		// Vecteur à tracer : ses coordonnées, et le bout imposé (le juge accepte toute flèche du vecteur)
 		const vecteur = node.spec.vecteur;
-		if (vecteur?.coords) return { answer: vectorExpected(vecteur.coords, vecteur.origin) };
+		if (vecteur?.coords)
+			return { answer: vectorExpected(vecteur.coords, vecteur.origin, vecteur.end) };
 		// Courbe à tracer point par point : l'expression, l'intervalle, le nombre de points
 		const curve = node.spec.courbeTracee;
 		if (curve !== undefined) return { answer: curveExpected(curve) };

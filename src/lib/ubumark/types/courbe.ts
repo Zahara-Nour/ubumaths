@@ -225,13 +225,16 @@ export interface CourbeTarget {
  * question) : ses coordonnées (multiples du pas de la grille, vecteur non nul),
  * `null` dans l'énoncé masqué d'une évaluation notée ; nom facultatif (une
  * minuscule, '' sans nom) ; origine imposée `from` (un point de `points:`), dont
- * `origin` donne les coordonnées. Jamais dessiné avant la correction.
+ * `origin` donne les coordonnées ; ou extrémité imposée `to` (`… vers B`, outil 93),
+ * dont `end` donne les coordonnées, jamais les deux. Jamais dessiné avant la correction.
  */
 export interface CourbeVectorToTrace {
 	name: string;
 	coords: { x: number; y: number } | null;
 	from?: string;
 	origin?: { x: number; y: number };
+	to?: string;
+	end?: { x: number; y: number };
 	/**
 	 * Combinaison écrite (`tracer: vecteur 2u - AC`, chantier `somme-vecteurs`) :
 	 * ses termes, dans l'ordre écrit ; `coords` en est la somme. Absent quand le

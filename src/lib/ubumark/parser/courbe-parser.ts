@@ -1200,18 +1200,29 @@ function spacedEquation(equation: string): string {
 		);
 }
 
-/** `tracer: vecteur u = (3 ; -2) depuis A` ; coordonnées `?` dans l'énoncé masqué */
+/**
+ * `tracer: vecteur u = (3 ; -2) depuis A` (origine imposée) ou `… vers B`
+ * (extrémité imposée, outil 93) ; coordonnées `?` dans l'énoncé masqué
+ */
 const VECTOR_REGEX =
-	/^vecteur\s*(?:([a-z])\s*=\s*)?(?:\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)|(\?))(?:\s+depuis\s+([A-Z]))?$/;
+	/^vecteur\s*(?:([a-z])\s*=\s*)?(?:\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)|(\?))(?:\s+(depuis|vers)\s+([A-Z]))?$/;
 
 /** Le tracer: est-il celui d'un vecteur ? */
 function isVectorLine(value: string): boolean {
 	return /^vecteur\b/i.test(value);
 }
 
-/** `vecteur u + v depuis A` → ce qui suit « vecteur », et l'origine imposée */
+/**
+ * `vecteur u + v depuis A` → ce qui suit « vecteur », et l'origine imposée ;
+ * `depuis` et `vers` ensemble : refusés (il ne resterait rien à poser)
+ */
 function splitVectorLine(value: string): { text: string; from?: string } {
 	const body = value.replace(/^vecteur\b/i, '').trim();
+	if (/\sdepuis\s/.test(` ${body} `) && /\svers\s/.test(` ${body} `)) {
+		throw new LineError(
+			'tracer : depuis et vers ne vont pas ensemble : l’élève n’aurait rien à poser (garder l’un des deux)'
+		);
+	}
 	const depuis = /\s+depuis\s+([A-Za-z][A-Za-z0-9']*)$/.exec(body);
 	if (depuis === null) return { text: body };
 	return { text: body.slice(0, depuis.index).trim(), from: depuis[1] };
@@ -1225,10 +1236,11 @@ function parseVectorToTrace(value: string, line: number): CourbeVectorToTrace {
 			`tracer : vecteur « ${value} » illisible (ex. tracer: vecteur (3 ; -2), tracer: vecteur u = (3 ; -2) depuis A ; des nombres seulement)`
 		);
 	}
-	const [, name = '', x, y, masked, from] = match;
+	const [, name = '', x, y, masked, side, point] = match;
 	const coords =
 		masked !== undefined ? null : { x: Number(decimalPoint(x)), y: Number(decimalPoint(y)) };
-	return { name, coords, ...(from !== undefined && { from }), line };
+	const imposed = point === undefined ? {} : side === 'vers' ? { to: point } : { from: point };
+	return { name, coords, ...imposed, line };
 }
 
 /** `tracer: courbe y = x^2 - 1 sur [-3 ; 3] avec 5 points` */
@@ -1541,7 +1553,12 @@ export function parseCourbeContent(source: string): CourbeNode {
 					if (isCurveLine(value)) curve = parseCurveToTrace(value, line);
 					else if (isVectorLine(value)) {
 						const written = splitVectorLine(value);
-						if (isCombinationText(written.text)) {
+						if (isCombinationText(written.text.replace(/\s+vers\s+\S+$/, ''))) {
+							if (/\s+vers\s+\S+$/.test(written.text)) {
+								throw new LineError(
+									'tracer : vers (extrémité imposée) seulement avec un vecteur donné par ses coordonnées, pas avec une combinaison (ex. tracer: vecteur u = (3 ; -2) vers B)'
+								);
+							}
 							combination = written.text;
 							vecteur = {
 								name: '',
@@ -1764,19 +1781,28 @@ export function parseCourbeContent(source: string): CourbeNode {
 		}
 	}
 
-	// Vecteur à tracer : seul sur son repère, origine imposée prise dans points:
+	// Vecteur à tracer : seul sur son repère, origine ou extrémité imposée prise dans points:
 	if (errors.length === 0 && vecteur !== undefined) {
 		const origin =
 			vecteur.from === undefined ? undefined : points.find((p) => p.name === vecteur!.from);
 		if (origin !== undefined) vecteur = { ...vecteur, origin: { x: origin.x, y: origin.y } };
+		const end = vecteur.to === undefined ? undefined : points.find((p) => p.name === vecteur!.to);
+		if (end !== undefined) vecteur = { ...vecteur, end: { x: end.x, y: end.y } };
 		const problem =
 			placer !== undefined
 				? 'tracer: et placer: ne vont pas ensemble : un seul geste par repère'
 				: vecteur.from !== undefined && origin === undefined
 					? `origine ${vecteur.from} absente : la donner dans points: (ex. points: ${vecteur.from}(1;2))`
-					: vecteur.coords === null
-						? null
-						: vectorProblem({ window: window as CourbeWindow, grid, size }, vecteur.coords, origin);
+					: vecteur.to !== undefined && end === undefined
+						? `extrémité ${vecteur.to} absente : la donner dans points: (ex. points: ${vecteur.to}(1;2))`
+						: vecteur.coords === null
+							? null
+							: vectorProblem(
+									{ window: window as CourbeWindow, grid, size },
+									vecteur.coords,
+									origin,
+									end
+								);
 		if (problem !== null) {
 			errors.push({
 				message: `Ligne ${vecteur.line} : tracer : ${problem}`,

@@ -60,3 +60,5 @@ Syntaxe proposée : `tracer: vecteur u = (3 ; -2) vers B` (B dans `points:`).
 - Évaluation masquée, PDF : comme `depuis`.
 
 Questions : Q1 le mot `vers` ; Q2 la phrase du cas « origine en B + u⃗ » ; Q3 combinaisons (`u + v vers B`) ; Q4 la variation « extrémité imposée » de dd286c93 (2-298).
+
+Réponse de David (2026-12-01) : « je te suis » — Q1 `vers B` ; Q2 phrase « mauvais sens » gardée ; Q3 combinaisons refusées pour l'instant (message clair) ; Q4 variation « extrémité imposée » de dd286c93 dans un second temps, migration après la mise en prod de l'outil.

@@ -83,6 +83,18 @@ describe('vecteur à tracer : la case et sa réponse', () => {
 		expect(isBlankValueCorrect('0;0/3;-2', instance.blanks![0], instance)).toBe(false);
 	});
 
+	it('extrémité imposée (`vers B`, outil 93)', () => {
+		const instance = generate(
+			template({
+				statement: courbe(...WINDOW, 'points: B(2;0)', 'tracer: vecteur u = (3 ; -2) vers B')
+			})
+		);
+		expect(instance.blanks?.[0].expectedAnswer).toBe('vecteur 3;-2 vers 2;0');
+		expect(isBlankValueCorrect('-1;2/2;0', instance.blanks![0], instance)).toBe(true);
+		expect(isBlankValueCorrect('5;-2/2;0', instance.blanks![0], instance)).toBe(false);
+		expect(isBlankValueCorrect('0;0/3;-2', instance.blanks![0], instance)).toBe(false);
+	});
+
 	it('vecteur qui ne tient pas : refusé au prof', () => {
 		expect(
 			generationErrors(template({ statement: courbe(...WINDOW, 'tracer: vecteur (11 ; 0)') }))
@@ -114,6 +126,17 @@ describe('évaluation notée : l’énoncé envoyé ne dit pas le vecteur', () =
 		const node = parseCourbeContent(body);
 		expect(node.errors).toEqual([]);
 		expect(node.spec!.vecteur).toMatchObject({ name: 'u', coords: null, from: 'A' });
+	});
+
+	it('extrémité imposée : coordonnées masquées, `vers B` gardé ; le bloc masqué se lit', () => {
+		const masked = maskGestureAnswers(
+			`Trace le vecteur.\n\n${courbe(...WINDOW, 'points: B(2;0)', 'tracer: vecteur u = (3 ; -2) vers B')}`
+		);
+		expect(masked).toContain('tracer: vecteur u = ? vers B');
+		const body = masked.split('\n').slice(3, -1).join('\n');
+		const node = parseCourbeContent(body);
+		expect(node.errors).toEqual([]);
+		expect(node.spec!.vecteur).toMatchObject({ name: 'u', coords: null, to: 'B' });
 	});
 
 	it('garde : un vecteur non masqué est signalé, masqué il ne l’est plus', () => {

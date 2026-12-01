@@ -828,6 +828,15 @@ sinon depuis l'origine de l'élève si elle tient dans la fenêtre, sinon depuis
 de l'origine du repère où elle tient ; rien quand les coordonnées sont masquées. PDF : le repère (avec
 A) ; `solution: oui` dessine la flèche juste (`mark: (end: ">")`).
 
+**Extrémité imposée** (outil 93, chantier `outil-courbe-gestes`) — `courbe-vecteur-vers.test.ts`,
+`CourbeVecteurVers.svelte.test.ts` : `tracer: vecteur u = (3 ; -2) vers B` (B pris dans `points:` ;
+`CourbeVectorToTrace` `to`, `end`). L'extrémité est posée d'office en B, l'élève ne pose que l'origine
+(aucune étiquette, nom accessible « Repère : l'origine de ta flèche ») ; réponse `x1;y1/x2;y2` (toujours
+B en second) ; attendue `vecteur 3;-2 vers 2;0` ; juste si la flèche arrive en B et donne le vecteur.
+Phrases : « Il faut placer l'origine. », u⃗ compté depuis B → « mauvais sens » (les autres comme plus
+haut). Refusé en plus : B hors nœud ou B − u hors fenêtre, `depuis` et `vers` sur la même ligne,
+`vers` avec une combinaison. Correction et PDF : la flèche juste qui arrive en B.
+
 **Vecteurs donnés et somme à tracer** (chantier `somme-vecteurs`, 2-297, phase 0 du 2026-11-08) —
 `courbe-somme.test.ts`, `CourbeSomme.svelte.test.ts`. `vecteurs: u = AB, v = AC` (ou `AB` sans nom ; au plus
 `COURBE_LIMITS.vectors` = 4, points pris dans `points:` quel que soit l'ordre des lignes ; `spec.vecteurs`,
