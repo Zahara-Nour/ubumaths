@@ -1,20 +1,18 @@
 ---
 title: Chantier outil-papier-triangulaire — papier pointé triangulaire et hexagonal (outil 111)
 date: 2026-12-01
-status: outil 111 codé, PR en cours
+status: clos, outil 111 livré (#3527, 2026-12-01)
 ---
 
 # Chantier outil-papier-triangulaire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant l'ouverture de la PR de l'outil 111._
+_Mis à jour le 2026-12-01, après #3527._
 
-- **État** : outil 111 codé, testé, revu (`code-reviewer` Opus : rien de bloquant, 3 mineurs corrigés), PR à ouvrir.
-- **Prochaine action** : PR → `pnpm pr:merger`, puis outil 111 au § 4 « Livré » d'`outils-manquants.md` et lot clos dans `outils-lots.md`.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-outil-papier-triangulaire`, `feat/outil-papier-triangulaire`.
+- **État** : lot clos, outil 111 livré (#3527) ; journal archivé.
+- **Prochaine action** : aucune. · **En attente de David** : rien. · **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés.
 
 ## 111. Papier pointé triangulaire et hexagonal
 
