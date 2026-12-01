@@ -1,46 +1,46 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: suites au registre livrées (#3511) ; suite : PR « n entier », puis pnpm math
+status: termes exacts d'une récurrence livrés (#3516) ; suite : PR « n entier », puis pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3511._
+_Mis à jour le 2026-12-01, après #3516._
 
-- **État** : #3511 mergée — famille « suites » au registre : `u(n+1) = …` et `u_{n+1} = …`
-  définissent une récurrence (`cli/core/session-sequences.ts`, `EvalState.recurrences`), premier
-  terme par `avec u(0) = 3` ou `u(0) = 3` tapé ensuite, `u_n = 2n+1` définit, `u_5` répond le
-  terme, `u_{n+1}` lue dans les commandes, `.limite u` en +∞ ; l'écriture du cours, le premier
-  terme et `.limite u` valent aussi dans l'Atelier. Détail : dernières sections du journal.
-- **Prochaine action** (ordre validé par David le 2026-12-01, « oui » à mes recos) :
-  **(1) petite PR V159** — termes d'une récurrence en EXACT tant que c'est possible (entiers,
-  fractions : `u(60)` de `2u(n)` → `1152921504606846976`, `u(n+1) = u(n)/3` → `1/9`), valeur
-  approchée seulement avec `≈` quand l'exact n'existe pas ou devient trop gros ; registre ET
-  Atelier. **(2) note de redéfinition** (peut partir avec V159) : f définie, `f(x) = 0` redéfinit
-  toujours f mais la réponse le dit (« f est remplacée (elle valait x²). Pour résoudre :
-  `.résoudre f(x) = 0` ») ; on ne lit PAS la ligne comme une équation. **(3) PR « n entier »**,
-  phase 0 d'abord — `.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n
-  entier (`u(n) = 4` → aucun rang, `u(n) > 100` → n ≥ 50 ; le seuil `2^n > 100` reste
-  `n > … ≈ 6,64`, tranché), écart V158. **(4)** `pnpm math` (étape 4).
+- **État** : #3516 mergée — termes d'une récurrence en valeur exacte (V159 clos : `u(60)` de
+  `2u(n)` → `1152921504606846976`, `u(n)/3` → `1/9`, décimal exact pour une suite écrite en
+  décimaux, `≈` sinon), registre et Atelier (`cli/core/recurrence-exact.ts`) ; note de
+  redéfinition au registre (`f(x) = 0` : « f est remplacée (elle valait x^2). Pour résoudre :
+  .résoudre x^2 = 0 »). Détail : dernière section du journal.
+- **Prochaine action** : **PR « n entier », phase 0 d'abord** (à faire valider par David) —
+  `.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n entier (`u(n) = 4`
+  → aucun rang, `u(n) > 100` → n ≥ 50 ; le seuil `2^n > 100` reste `n > … ≈ 6,64`, tranché),
+  écart V158. **Partent avec elle** (validé par David le 2026-12-01) : la note de redéfinition
+  étendue à l'Atelier ; V160 (`u(12)` de `u(n)^2` dite divergente → écriture scientifique).
+  Ensuite `pnpm math` (étape 4).
 - **En attente de David** : rien.
-- **Vus, non touchés, dits à David** : `.résoudre u_n = 11` → `S = {5}` au registre, refusé dans
-  l'Atelier ; `.fns` ne liste pas les récurrences ; `a(n) = 3` remplace une valeur `a` sans rien
-  dire ; `f'` seule refusée en anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ;
-  V157 ; `.réciproque f+1`.
-- **Tranché — NE PAS reposer** : calculatrice de niveau lycée ; remplacement de f à l'entrée du
-  registre ; « sur » / « pour » / « si » refusés ; seul le rang 0 ou 1 pose un premier terme,
-  `u(5) = 11` reste un test ; l'Atelier garde ses objets et ses cartes. Plus anciens : sections
-  du journal.
+- **Inscrits, non pris** : V161 (Atelier : `u(n+1) = (-1)^n u(n) + 2^n` « mal définie », avec
+  `*` elle répond). **Vus, non touchés, dits à David** : `.résoudre u_n = 11` → `S = {5}` au
+  registre, refusé dans l'Atelier ; `.fns` ne liste pas les récurrences ; `a(n) = 3` remplace
+  une valeur `a` sans rien dire ; `f'` seule refusée en anglais ; `f'(x) = 2x` → `faux` ;
+  `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ; aucun cache des termes exacts
+  (`u(999)` d'une suite harmonique : 130 ms).
+- **Tranché — NE PAS reposer** : décimal exact gardé pour une suite écrite en décimaux ;
+  « ≈ » devant une valeur exacte par hasard (`u(n)^{0,5}`) laissé ; la note cite l'ancienne
+  formule, pas `f(x) = 0` ; `u(0) = a` sans valeur est refusé, pas un bug ; calculatrice de
+  niveau lycée ; remplacement de f à l'entrée du registre ; « sur » / « pour » / « si »
+  refusés ; seul le rang 0 ou 1 pose un premier terme ; l'Atelier garde ses objets et ses
+  cartes. Plus anciens : sections du journal.
 - **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
   retirer un jour le remplacement de l'Atelier.
-- **Pièges** : lancer TOUTE la suite serveur avant de pousser (2 tests de `scripts/__tests__`
-  dépassent 5 s sous charge, verts seuls) ; commitlint : en-tête ≤ 100, sujet en minuscule (pas
-  « V158… » en tête) ; dépôt principal : `git pull --rebase` refuse tout arbre modifié, même par
-  une autre session → `git fetch` + `git merge --ff-only origin/main`, puis
-  `git commit -- <mon fichier>` ; sonder par `executeTyped` / `runInput`, jamais `pnpm math` ; un
-  écart s'inscrit sur `main` (`pnpm ecarts ajouter`), APRÈS s'être mis à jour.
-- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3511 est retiré).
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser (un test de `scripts/__tests__`
+  dépasse 5 s sous charge, vert seul) ; commitlint : en-tête ≤ 100, lignes du corps ≤ 100 ;
+  docs système : garder les listes de `main`, date « _Vérifié le …_ » en fin de section, jamais
+  dans la ligne d'en-tête ; `pnpm pr:merger` lancé juste après un push lit la CI de l'ancien
+  commit ; `git commit -- <mon fichier>` au dépôt principal ; sonder par `executeTyped` /
+  `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être mis à jour.
+- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3516 est retiré).
 
 ---
 

@@ -195,6 +195,8 @@ Le générateur LaTeX de mathAST écrit une grandeur `3~\unit{m.s^-1}`. C'est la
 
 Règles communes : symboles en romain, espace avant l'unité, exposant entier (le `1` de `s^-1` monte avec le `−`), barre jamais transformée en fraction.
 
+**Pluriel** (outil 110, 2026-12-01) : un nom écrit en entier s'accorde avec le nombre seul qui le précède, au moment où mathAST écrit `\unit{…}` (`agreeUnitWriting`, `units/plural.ts`). `6[semaine]` s'affiche « 6 semaines », `3[an]` « 3 ans », `1[ans]` « 1 an », `1.5[an]` « 1,5 an » (pluriel dès 2) ; de même `jour`, `heure`, `minute`, `seconde` écrits en entier. Jamais les symboles (`j`, `h`, `min`, `s`) ; `mois` est invariable ; `x[an]`, `5/2[an]` gardent l'écriture de l'auteur. L'auteur peut donc écrire le singulier partout. `année` ne s'écrit pas en unité (lettre accentuée refusée par le parseur).
+
 - ⚠️ **Ne jamais traduire avant Typst** : le PDF reçoit le LaTeX brut (`expressionToRawLatex`). En Typst, une barre nue fait une fraction : `\mathrm{km}/\mathrm{h}` y deviendrait km sur h.
 - ⚠️ **Ne jamais relire la forme traduite** : `\mathrm{m}\cdot\mathrm{s}^{-1}` se relit comme un produit de variables, plus comme une grandeur.
 

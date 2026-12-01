@@ -55,8 +55,12 @@ export const AUTOMATISMES_LYCEE_CALCUL =
 /** Renvoi 2-375 du bloc « proportions et pourcentages », chantier automatismes-lycee-proportions. */
 export const AUTOMATISMES_LYCEE_PROPORTIONS =
 	'supabase/migrations/20261130192051_automatismes_lycee_proportions_renvoi.sql';
+/** Renvois 2-366, 2-368, 2-478 du bloc « évolutions et variations », chantier automatismes-lycee-evolutions. */
+export const AUTOMATISMES_LYCEE_EVOLUTIONS =
+	'supabase/migrations/20261201005115_automatismes_lycee_evolutions_renvois.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	AUTOMATISMES_LYCEE_EVOLUTIONS,
 	AUTOMATISMES_LYCEE_PROPORTIONS,
 	AUTOMATISMES_LYCEE_CALCUL,
 	POINTS_2DE_PROBABILITES,
