@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V157 · L143 · M60 · C44 · D46 · T38 · E93
+Derniers numéros : V159 · L143 · M60 · C44 · D46 · T38 · E93
 
 ## Écarts
 
@@ -388,3 +388,5 @@ Derniers numéros : V157 · L143 · M60 · C44 · D46 · T38 · E93
 - ~~V155 · bug visible · mathAST · au registre, « .def f(x) = x^2 », « .def g(x) = f(2x)+f(x) » puis « .dériver g » répond « 2f'(2x)+f'(x) » au lieu de 10x (l'Atelier répond 10x) : .def range la dérivée de g sans connaître f, et .dériver la restitue sans la déplier ; de même g(x) = f(x^2) (relevé à la revue de .dériver f nommée, registre-reference, #3456 ; à corriger avec la PR de f(x) = … au registre, David, 2026-11-30) · preuve : à la main · à faire~~ · clos le 2026-11-30 (#3495)
 - V156 · bug visible · mathAST · la forme factorisée exigée (contrainte form) refuse en bad_form (3−x)(−5x−3) et −(3−x)(5x+3), factorisations complètes et justes de (x−3)(5x+3) : un élève qui ne fait pas apparaître le facteur x − a perd la question (revue du lot automatismes-lycee-calcul, modèle N4 v2 de 1re, consigne précisée en attendant) · preuve : à la main · à faire
 - V157 · bug visible · mathAST · avec f(x) = x^2 définie, la ligne « f(-x) = f(x) » répond faux au lieu de vrai (registre, par .def, et Atelier ; relevé à la revue de f(x) = … au registre, registre-reference, 2026-11-30) · preuve : à la main · à faire
+- V158 · bug visible · mathAST · une suite explicite est étudiée comme une fonction sur ℝ : avec u(n) = n^2-4n, « .variations u » répond minimum en n = 2 et limite en -∞, « .résoudre u(n) = 4 » répond S = {3/2} alors qu'aucun rang ne convient (registre et Atelier ; PR « n entier » prévue, registre-reference, 2026-12-01) · preuve : à la main · à faire
+- V159 · bug visible · mathAST · les termes d'une suite récurrente sont calculés en flottants et montrés comme exacts : u(n+1) = 2u(n), u(0) = 1, « u(60) » répond 1152921504606850000 au lieu de 1152921504606846976, sans ≈ (registre et Atelier, antérieur ; relevé à la revue de #3511, 2026-12-01) · preuve : à la main · à faire

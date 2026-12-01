@@ -54,7 +54,7 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 | Rubrique                                     | Codes | Exercices | État                                                       | Sujet / session                  |
 | -------------------------------------------- | ----- | --------- | ---------------------------------------------------------- | -------------------------------- |
 | Calcul numérique et algébrique               | 1A-C  | 127       | publiée (2026-11-30), 2de, 1re et Tle d'un coup            | `automatismes-lycee-calcul`      |
-| Proportions et pourcentages                  | 1A-R  | 19        | prise (2026-11-30), 2de, 1re et Tle d'un coup              | `automatismes-lycee-proportions` |
+| Proportions et pourcentages                  | 1A-R  | 19        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-proportions` |
 | Évolutions et variations                     | 1A-E  | 22        | libre                                                      |                                  |
 | Fonctions et représentations                 | 1A-F  | 58        | libre                                                      |                                  |
 | Géométrie                                    | 1A-G  | 29        | libre                                                      |                                  |
@@ -164,12 +164,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                           | Session                          | Depuis     | Idées laissées par d'autres sessions |
-| -------------------------------------------------- | -------------------------------- | ---------- | ------------------------------------ |
-| `39b4823d` Calculer le tout connaissant une partie | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
-| `5b3bef9f` Effectifs, proportions et pourcentages  | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
-| `11f91d46` Pourcentage d'un pourcentage            | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
-| `44a3062b` Calculer une quatrième proportionnelle  | `automatismes-lycee-proportions` | 2026-11-30 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 

@@ -37,6 +37,23 @@ export interface EvalState {
 	functionNames: Set<string>;
 	/** Current evaluation mode (exact or decimal) */
 	mode: EvalMode;
+	/**
+	 * Les suites RÉCURRENTES de la session (`u(n+1) = 0,5u(n)+3`), par nom. Une
+	 * récurrence n'est pas une fonction de n : ses termes s'itèrent un par un
+	 * (`session-sequences.ts`). Une suite explicite, elle, est une fonction de
+	 * la lettre n, dans `functions`.
+	 */
+	recurrences: Map<string, RecurrenceSequence>;
+}
+
+/**
+ * Une suite récurrente d'ordre 1 : `u(n+1) = corps`, le corps citant `u(n)`
+ * (écrit comme un appel) et n ; le premier terme au rang 0 ou 1.
+ */
+export interface RecurrenceSequence {
+	readonly body: MathNode;
+	readonly firstIndex: number;
+	readonly firstTerm: MathNode;
 }
 
 // =============================================================================
@@ -52,7 +69,8 @@ export function createEvalState(): EvalState {
 		bindings: new Map(),
 		functions: {},
 		functionNames: new Set(),
-		mode: 'exact'
+		mode: 'exact',
+		recurrences: new Map()
 	};
 }
 
@@ -326,6 +344,7 @@ export function getFunctionCount(state: EvalState): number {
 export function clearFunctions(state: EvalState): void {
 	state.functions = {};
 	state.functionNames.clear();
+	state.recurrences.clear();
 }
 
 /**

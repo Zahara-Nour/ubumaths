@@ -169,6 +169,8 @@ export class DefCommand extends BaseCommand {
 
 		// Store the function binding
 		createFunctionBinding(ctx.evalState, funcName, params, parseResult.ast);
+		// `u(n) = 2n+1` retapée : une récurrence u redevient une suite explicite
+		ctx.evalState.recurrences.delete(funcName);
 
 		// La dérivée (par rapport au premier paramètre), rangée pour `f'(3)` — pas pour une
 		// définition booléenne (`f(x) = x == 2`) : « Cannot differentiate a relation » (2026-10-12).

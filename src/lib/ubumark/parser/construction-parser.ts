@@ -43,6 +43,7 @@ import {
 	rulerMidpointOf,
 	rotationOf,
 	homothetyOf,
+	translationOf,
 	plainPaperPointTools,
 	centeredCircleTools,
 	PLAIN_PAPER_TOOLS,
@@ -240,7 +241,9 @@ function translationError(spec: ConstructionSpec, grid: boolean): string | null 
 	if (spec.checks.length > 1) {
 		return 'translation : une image par translation ne se mêle pas à d’autres vérifications';
 	}
-	if (!grid) return 'translation : l’image se trace sur quadrillage (ajouter « grille: 1 »)';
+	if (!grid) {
+		return 'translation : l’image se trace sur quadrillage (ajouter « grille: 1 ») ; sur papier uni, l’image d’un point seulement : point M’ = translation(M, vecteur=(A, B))';
+	}
 	const other = spec.tools.find((t) => t !== 'segment');
 	if (other) return `translation : outil ${other} hors de la palette (segment)`;
 	return null;
@@ -1669,6 +1672,10 @@ function coherenceError(
 		if (rotation && Math.abs(rotation.angle) !== 180 && !spec.tools.includes('rapporteur')) {
 			return `point ${check.name.replace(/'/g, '’')} : l’image par une rotation se construit au rapporteur sur papier uni ; ajouter rapporteur à outils:`;
 		}
+		// Outil n° 71c : la translation, par deux reports (parallélogramme)
+		if (translationOf(check.expression) && !spec.tools.includes('report')) {
+			return `point ${check.name.replace(/'/g, '’')} : l’image par une translation se construit par deux reports sur papier uni ; ajouter report à outils:`;
+		}
 	}
 	if (rulerMidpoint && grid && (check.kind === 'droite' || check.kind === 'point')) {
 		return `${check.kind} ${check.name} : le milieu se marque à la règle graduée sur papier uni (sur quadrillage, on compte les carreaux) ; retirer regle de outils: (ou retirer « grille: »)`;
@@ -2001,6 +2008,10 @@ function compositeCoherenceError(
 	// Outil n° 71b : l'homothétie de même (le juge d'une étape ne garde pas les graduations)
 	if (!grid && check.kind === 'point' && homothetyOf(check.expression)) {
 		return `point ${check.name.replace(/'/g, '’')} : l’image par une homothétie ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
+	}
+	// Outil n° 71c : la translation de même, comme ses deux sœurs
+	if (!grid && check.kind === 'point' && translationOf(check.expression)) {
+		return `point ${check.name.replace(/'/g, '’')} : l’image par une translation ne se mêle pas à un programme de construction (seule, ou avec d’autres points)`;
 	}
 	if (spec.checks.every((c) => c.kind === 'segment_par')) {
 		return 'segment [AC] ne sert que dans une figure composée, avec d’autres étapes (carré, cercle…)';
