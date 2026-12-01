@@ -9,19 +9,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la publication du lot 2._
+_Mis à jour le 2026-12-01, lot 3 vérifié, PR à ouvrir._
 
-- **État** : lots 1 et 2 publiés (§ 5 bis). Restent les lots 3 et 4 (14 modèles, § 2).
-- **Prochaine action** : lot 3 (intégration : 450, 474, 498, 610, 611, 499, 500), même chaîne que le lot 2
-  (worktree, script Python, vérifications, PR, brouillons par David, rangement, relecture, publication).
-- **En attente de David** : rien.
+- **État** : lots 1 et 2 publiés (§ 5 bis) ; lot 3 (intégration, 7 modèles) écrit et vérifié (§ 6), PR en cours.
+  Reste le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
+- **Prochaine action** : merge de la PR du lot 3, puis brouillons créés par David (`create-questions --publier`,
+  `--dir` absolu du worktree de rangement), rangement (migration), relecture, publication.
+- **En attente de David** : rien avant le merge.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
-  ni `itertools` (Q3) ; vérification Python lente (6 min pour le lot 2), la lancer en fond ; essai Playwright de
-  l'aperçu : spec et config dans `.captures/<lot>/` du worktree (ignoré par git ; Playwright ne trouve aucun test
-  dans le scratchpad), gabarit `e2e/verifs/helpers/modele-brouillon.ts`, port libre ≥ 5178 ; variable affichée en
-  dénominateur : jamais 1 ; `create-questions --publier` écrit les `id` dans les fichiers du dépôt principal :
-  les porter sur la branche de rangement, puis `git restore` sur `main`.
-- **Worktree / branche** : aucun.
+  ni `itertools` (Q3) ; essai Playwright de l'aperçu : spec, config et `cas.py` dans `.captures/<lot>/` du worktree
+  (ignoré par git), serveur de dev lancé à la main (le `webServer` de la config ne se lance pas depuis
+  `.captures/`), port libre ≥ 5178 ; variable affichée en dénominateur : jamais 1 ; `create-questions --publier`
+  écrit les `id` dans les fichiers du dépôt principal : les porter sur la branche de rangement, puis `git restore`
+  sur `main`.
+- **Worktree / branche** : `ubumaths-wt-questions-tspe-programmes-lot3` / `feat/questions-tspe-programmes-lot3`.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -178,3 +179,36 @@ Mergée (#3526) ; `check:migrations --pr` vert ; seule migration en attente en p
 
 Relecture : David « je valide » (2026-12-01). Garde des niveaux verte (2879 modèles tagués, aucun niveau manquant) ;
 `publier-lot.ts` lancé par David (simulation puis `--publier`) ; vérifié : les 5 `published`.
+
+## 6. Lot 3 : intégration (2026-12-01)
+
+Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-3.py` → `scripts/questions/tspe-programmes-3/`
+(7 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, `tolérance: 1e-9` partout). Niveaux
+des modèles « lire » relus en prod (MCP) le 2026-12-01 : 450 → 3, 474 → 1, 498 → 2, 610 → 3, 611 → 4, 499 → 3,
+500 → 5. Nœud = celui du point (D2) : 450 sur « Fonctions > Logarithmes » et 499 sur « Intégration > Intégrale et
+aire » (notions), alors que leurs modèles « lire » sont sur une sous-notion (propriétés algébriques, aire algébrique).
+
+| Modèle                                                            | Point | Nœud                                                       | Niv. | Variations                                                                 |
+| ----------------------------------------------------------------- | ----- | ---------------------------------------------------------- | ---- | -------------------------------------------------------------------------- |
+| Programmer l'algorithme de Briggs pour le logarithme en Python    | 450   | Fonctions › Logarithmes                                    | 4    | n racines puis 2ⁿ(y − 1) ; tant que \|x − 1\| ⩾ eps ; liste des 2ᵏ(yₖ − 1) |
+| Programmer la méthode d'Euler en Python                           | 474   | Équations différentielles › Généralités › méthode d'Euler  | 2    | y′ = ay + b, n pas ; y′ = f(x), y puis x ; y′ = ay, liste [y₀, …, yₙ]      |
+| Programmer la méthode des rectangles en Python                    | 498   | Intégration › Calcul d'intégrales › méthode des rectangles | 3    | à gauche (x² + c) ; à droite (1/x) ; encadrement de ∫ eˣ, une seule boucle |
+| Programmer la méthode des milieux en Python                       | 610   | idem                                                       | 4    | milieux(a, b, n) ; π par ∫₀¹ 4/(1 + x²) ; premier n à eps près de ln 2     |
+| Programmer la méthode des trapèzes en Python                      | 611   | idem                                                       | 5    | trapèze par trapèze ; formule regroupée (e^(−x²)) ; image gardée dans `y`  |
+| Programmer la méthode de Monte-Carlo pour une intégrale en Python | 499   | Intégration › Intégrale et aire                            | 4    | ∫₀¹ eˣ ; ∫₀ᵇ x² ; π par le quart de disque (tirages donnés, graine 0)      |
+| Programmer l'algorithme de Brouncker pour ln 2 en Python          | 500   | Intégration › Calcul d'intégrales › méthode des rectangles | 6    | Sₙ ; premier n tel que ln 2 − Sₙ < 10⁻ᵖ ; liste [S₁, …, Sₙ]                |
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, tolérance 1e-9, 45 s) : sur tous les tirages, la solution répond ; le départ et 4 ou 5
+  erreurs typiques par variation ratent (87) ; 2 variantes justes par variation passent (42). Hasard (499) : aucune
+  erreur ne passe sur les graines 1 à 29.
+- **`create-questions` en simulation** (base locale) : 7/7 importables. Aperçus (`question:specs --apercu 30`) :
+  2 418 formules (127 distinctes), accolades équilibrées, 0 refusée par `validateLatex` (`mathlive/ssr`). Relu :
+  `y = x^{1/2^n}` rendu en exposant `\dfrac` empilé → formule retirée de l'énoncé de Briggs.
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec, config et `cas.py` dans
+  `.captures/lot3/` du worktree, rien dans le dépôt ; config : `webServer` introuvable depuis `.captures/`, serveur
+  lancé à la main sur 5178) : 21 solutions et 42 variantes justes → « Juste », 87 erreurs typiques → « Faux » :
+  150/150 (8,2 min). Monte-Carlo : le hasard de Pyodide donne les mêmes tirages que CPython (graine 0). Captures
+  regardées : la capture « départ » est prise avant le rendu des formules (vides), celle d'après « Valider » les
+  montre.

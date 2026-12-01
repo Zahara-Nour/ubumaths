@@ -1,0 +1,60 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire",
+		"point": "TSPE-499"
+	},
+	"title": "Programmer la méthode de Monte-Carlo pour une intégrale en Python",
+	"description": "Écrire en Python le comptage des points sous une courbe et l'estimation d'une intégrale ou de pi",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "`random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$. On tire $N$ points au hasard dans un rectangle qui contient le domaine sous la courbe ; la proportion de points tombés sous la courbe approche le quotient de l'aire de ce domaine par l'aire du rectangle.\n\nOn estime $I = \\displaystyle\\int_0^1 \\text{e}^x\\,\\mathrm{d}x$ avec le rectangle $[0\\,;\\,1] \\times [0\\,;\\,\\text{e}]$, d'aire $\\text{e}$ (en Python, $\\text{e}$ s'écrit `exp(1)`). Complète la fonction `monte_carlo(N)` : compte dans `c` les points $(x\\,;\\,y)$ sous la courbe, c'est-à-dire tels que $y \\leqslant \\text{e}^x$, puis renvoie l'estimation de $I$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: monte_carlo\ndepart: |\n  from random import random\n  from math import exp\n\n  def monte_carlo(N):\n      c = 0\n      for k in range(N):\n          x = random()\n          y = exp(1) * random()\n          ...\n      return ...\nsolution: |\n  from random import random\n  from math import exp\n\n  def monte_carlo(N):\n      c = 0\n      for k in range(N):\n          x = random()\n          y = exp(1) * random()\n          if y <= exp(x):\n              c = c + 1\n      return exp(1) * c / N\nessais: monte_carlo(1) ; monte_carlo(10) ; monte_carlo(1000) ; monte_carlo(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans la boucle : `if y <= exp(x):` puis `c = c + 1`.",
+					"La proportion `c / N` approche $\\dfrac{I}{\\text{e}}$ : on renvoie `exp(1) * c / N`."
+				]
+			},
+			"hint": "La proportion de points sous la courbe est `c / N` ; par quoi la multiplier ?"
+		},
+		{
+			"statement": "`random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$. On tire $N$ points au hasard dans un rectangle qui contient le domaine sous la courbe ; la proportion de points tombés sous la courbe approche le quotient de l'aire de ce domaine par l'aire du rectangle.\n\nOn estime $I = \\displaystyle\\int_0^{ {{b}} } x^2\\,\\mathrm{d}x$ avec le rectangle $[0\\,;\\,{{b}}] \\times [0\\,;\\,{{b2}}]$. Complète la fonction `monte_carlo(N)` : compte dans `c` les points sous la courbe de $x \\mapsto x^2$, puis renvoie l'estimation de $I$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: monte_carlo\ndepart: |\n  from random import random\n\n  def monte_carlo(N):\n      c = 0\n      for k in range(N):\n          x = {{b}} * random()\n          y = {{b2}} * random()\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def monte_carlo(N):\n      c = 0\n      for k in range(N):\n          x = {{b}} * random()\n          y = {{b2}} * random()\n          if y <= x**2:\n              c = c + 1\n      return {{b3}} * c / N\nessais: monte_carlo(1) ; monte_carlo(10) ; monte_carlo(1000) ; monte_carlo(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:b^2"
+				},
+				{
+					"name": "b3",
+					"expression": "eval:b^3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la boucle : `if y <= x**2:` puis `c = c + 1`.",
+					"Le rectangle a pour aire ${{b}} \\times {{b2}} = {{b3}}$ : on renvoie `{{b3}} * c / N`."
+				]
+			},
+			"hint": "Quelle est l'aire du rectangle dans lequel on tire les points ?"
+		},
+		{
+			"statement": "`random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$. On tire $N$ points au hasard dans un rectangle qui contient le domaine sous la courbe ; la proportion de points tombés sous la courbe approche le quotient de l'aire de ce domaine par l'aire du rectangle.\n\nLe quart de disque de centre $O$ et de rayon $1$ contenu dans le carré $[0\\,;\\,1] \\times [0\\,;\\,1]$ a pour aire $\\displaystyle\\int_0^1 \\sqrt{1 - x^2}\\,\\mathrm{d}x = \\dfrac{\\pi}{4}$ ; un point $(x\\,;\\,y)$ du carré est dans ce quart de disque quand $x^2 + y^2 \\leqslant 1$.\n\nComplète la fonction `monte_carlo(N)` pour qu'elle compte dans `c` les points du quart de disque, puis renvoie une valeur approchée de $\\pi$. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: monte_carlo\ndepart: |\n  from random import random\n\n  def monte_carlo(N):\n      c = 0\n      for k in range(N):\n          x = random()\n          y = random()\n          ...\n      return ...\nsolution: |\n  from random import random\n\n  def monte_carlo(N):\n      c = 0\n      for k in range(N):\n          x = random()\n          y = random()\n          if x**2 + y**2 <= 1:\n              c = c + 1\n      return 4 * c / N\nessais: monte_carlo(1) ; monte_carlo(10) ; monte_carlo(1000) ; monte_carlo(10000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans la boucle : `if x**2 + y**2 <= 1:` puis `c = c + 1`.",
+					"La proportion `c / N` approche $\\dfrac{\\pi}{4}$ (le carré a pour aire $1$) : on renvoie `4 * c / N`."
+				]
+			},
+			"hint": "La proportion de points dans le quart de disque approche $\\dfrac{\\pi}{4}$."
+		}
+	]
+}
