@@ -1233,7 +1233,7 @@ function parseVectorToTrace(value: string, line: number): CourbeVectorToTrace {
 	const match = VECTOR_REGEX.exec(value);
 	if (!match) {
 		throw new LineError(
-			`tracer : vecteur « ${value} » illisible (ex. tracer: vecteur (3 ; -2), tracer: vecteur u = (3 ; -2) depuis A ; des nombres seulement)`
+			`tracer : vecteur « ${value} » illisible (ex. tracer: vecteur (3 ; -2), tracer: vecteur u = (3 ; -2) depuis A, tracer: vecteur u = (3 ; -2) vers B ; des nombres seulement)`
 		);
 	}
 	const [, name = '', x, y, masked, side, point] = match;

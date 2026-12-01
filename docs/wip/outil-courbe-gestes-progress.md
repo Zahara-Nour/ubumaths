@@ -8,9 +8,9 @@ status: outil 60 livré (#3513), outil 93 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3513 (phase 0 de l'outil 93 proposée)._
+_Mis à jour le 2026-12-01, après #3513 (outil 93 en PR)._
 
-- **État** : outil 60 livré (#3513) ; outil 93 en phase 0, proposée le 2026-12-01 · **Prochaine action** : coder l'outil 93 une fois la phase 0 validée · **En attente de David** : réponses Q1 à Q4 de la phase 0 de l'outil 93 (section plus bas) · **Pièges en cours** : Chrome de David injoignable à distance → Playwright ; les lignes « Vérifié contre le code » des docs système causaient des conflits à chaque PR (convention changée le 2026-12-01) · **Worktree / branche** : `ubumaths-wt-outil-courbe-gestes`, `feat/courbe-vecteur-extremite`
+- **État** : outil 60 livré (#3513) ; outil 93 codé (`vers B`), revue Opus sans bloquant, PR ouverte · **Prochaine action** : après le merge, variation « extrémité imposée » de dd286c93 (2-298), migration seulement après un `deploy:prod` qui livre l'outil · **En attente de David** : la mise en prod de l'outil 93, avant la variation · **Pièges en cours** : Chrome de David injoignable à distance → Playwright (`--chrome`, WebKit ne démarre plus) ; port 5176 souvent pris par une autre session · **Worktree / branche** : `ubumaths-wt-outil-courbe-gestes`, `feat/courbe-vecteur-extremite`
 
 ## Outils du lot
 
@@ -62,3 +62,11 @@ Syntaxe proposée : `tracer: vecteur u = (3 ; -2) vers B` (B dans `points:`).
 Questions : Q1 le mot `vers` ; Q2 la phrase du cas « origine en B + u⃗ » ; Q3 combinaisons (`u + v vers B`) ; Q4 la variation « extrémité imposée » de dd286c93 (2-298).
 
 Réponse de David (2026-12-01) : « je te suis » — Q1 `vers B` ; Q2 phrase « mauvais sens » gardée ; Q3 combinaisons refusées pour l'instant (message clair) ; Q4 variation « extrémité imposée » de dd286c93 dans un second temps, migration après la mise en prod de l'outil.
+
+## Outil 93 — fait (2026-12-01)
+
+- Syntaxe : `tracer: vecteur u = (3 ; -2) vers B` ; `CourbeVectorToTrace.to` / `end` ; attendue `vecteur 3;-2 vers 2;0`.
+- Code : parseur (refus `depuis` + `vers`, `vers` avec combinaison, B hors nœud, origine hors fenêtre), juge et phrases (`courbe-vecteur.ts`, « Il faut placer l'origine. »), `CourbePlacer.svelte` (`fixedRank`), correction écran / copie / PDF (`solutionVector(…, end)`), catalogue (exemple).
+- Tests : `courbe-vecteur-vers.test.ts`, `CourbeVecteurVers.svelte.test.ts`, génération et masquage.
+- Rendu vu à l'écran (Playwright Chromium, exemple du catalogue `/aide-ecriture/blocs/courbe`) : flèche de l'origine posée jusqu'à B.
+- Revue code-reviewer Opus : aucun bloquant ; mineur corrigé (exemple `vers B` dans le message « illisible »).
