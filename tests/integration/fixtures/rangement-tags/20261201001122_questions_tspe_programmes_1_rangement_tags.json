@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261201001122_questions_tspe_programmes_1_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "42ff780b-5f9d-449f-883e-0a61a1f5e658",
+			"title": "Construire le triangle de Pascal en Python",
+			"fichier": "01-triangle-pascal.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "triangle de Pascal",
+			"points": ["TSPE-323"]
+		},
+		{
+			"id": "dd401ba7-6837-4cf0-9e22-445b0f186a1a",
+			"title": "Programmer des permutations en Python",
+			"fichier": "02-permutations.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "permutations",
+			"points": ["TSPE-324"]
+		},
+		{
+			"id": "176ccc33-4f64-40fc-ae8c-4c41e967f2be",
+			"title": "Écrire les parties à 2 ou 3 éléments d'une liste en Python",
+			"fichier": "03-parties.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "combinaisons",
+			"points": ["TSPE-325"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

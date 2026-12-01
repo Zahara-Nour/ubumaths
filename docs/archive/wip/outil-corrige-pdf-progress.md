@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils corrige-pdf (outil 24 : corrigé PDF des gestes de tracé)
 date: 2026-11-30
-status: PR 1 mergée (#3501) ; PR 2 (```ranger) relue, ouverte le 2026-12-01
+status: clos le 2026-12-01 (#3501, #3506)
 ---
 
 # Lot `corrige-pdf` — outil 24
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR 2 relue et poussée._
+_Mis à jour le 2026-12-01, après #3506._
 
-- **État** : PR 1 mergée (#3501) ; PR 2 (```ranger dans les séries) relue, poussée, PR ouverte, `pnpm pr:merger` lancé · **Prochaine action** : après le merge, fin de chantier : journal archivé (`docs/archive/`), lot `corrige-pdf` clos (`outils-lots.md`) · **En attente de David** : rien · **Pièges en cours** : un script de mesure hors du paquet doit être en `.mts` (`logger.ts` fait un `await` de premier niveau) ; PDF à regarder avec `scripts/fiches/compile-prod.mjs` (paquets cetz) · **Worktree / branche** : `../ubumaths-wt-outil-corrige-pdf`, `feat/outil-corrige-pdf`
+- **État** : lot clos, outil 24 livré (#3501 gestes du lycée, #3506 ```ranger) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Ce qui reste de la ligne 24 (vérifié le 2026-11-30)
 
@@ -114,3 +114,4 @@ premier jet (vue au PDF, guillemets parasites) → assertion « aucun` » ajout�
   (un bloc collé au texte se serait soudé au paragraphe ; test rouge puis vert), correspondance
   lettre ↔ étape testée sur 8 graines, place de l'autre case assertée. Laissé : message « illisibles () »
   d'un bloc sans `case:` (impossible après le générateur, même défaut qu'`associersAFiger`).
+- Mergée : #3506. Les lignes d'`outils-manquants.md` et `outils-lots.md` (outil 24 livré, lot clos) faites sur `main` après le merge (conflits répétés : fichiers modifiés par toutes les sessions).

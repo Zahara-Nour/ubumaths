@@ -138,15 +138,14 @@ describe('```solide — plans: (lecture)', () => {
 		expect(errors(...CUBE, 'plans: (BDE), (ACG), (ABG)')[0]).toMatch(/au plus 2 plans/);
 	});
 
-	it('erreurs : solide rond, sommets sans nom, section: ou tracer: dans le bloc', () => {
+	it('erreurs : solide rond, sommets sans nom, section: dans le bloc', () => {
 		expect(errors('forme: cylindre 2 3', 'plans: (ABC)')[0]).toMatch(/polyèdres seulement/);
 		expect(errors('forme: cube 2', 'plans: (ABC)')[0]).toMatch(/nomme les sommets/);
 		expect(errors(...CUBE, 'section: parallele dessous 1', 'plans: (BDE)').join(' ')).toMatch(
 			/plans: ne va pas encore avec section:/
 		);
-		expect(errors(...CUBE, 'tracer: vecteur AB + AD', 'plans: (BDE)').join(' ')).toMatch(
-			/plans: ne va pas encore avec tracer:/
-		);
+		// Avec tracer: : accepté (outil n° 74)
+		expect(errors(...CUBE, 'tracer: vecteur AB + AD', 'plans: (BDE)')).toEqual([]);
 	});
 
 	it('droites et plans vont ensemble', () => {
