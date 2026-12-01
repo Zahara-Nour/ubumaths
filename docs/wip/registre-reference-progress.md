@@ -6,12 +6,12 @@ status: ADR 0048 et 0049 acceptées, découpage validé ; A1 faite (mémoire des
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3552._
+_Mis à jour le 2026-12-01, après #3558._
 
-- **État** : PR **A1** ouverte (branche `refactor/registre-reference-memoire-a1`) : les liens,
-  `build` et le recalcul des états sont dans `src/lib/object-memory/object-memory.ts`
-  (`ObjectMemory`, sans Svelte) ; la classe `Atelier` délègue, comportement identique. #3540,
-  #3548 et #3552 pas déployées (aucun `deploy:prod` demandé).
+- **État** : PR **A1** mergée (#3558) : les liens, `build` et le recalcul des états sont dans
+  `src/lib/object-memory/object-memory.ts` (`ObjectMemory`, sans Svelte) ; la classe `Atelier`
+  délègue, comportement identique. #3540, #3548, #3552 et #3558 pas déployées (aucun
+  `deploy:prod` demandé).
 - **Prochaine action** (session neuve, worktree à créer) : PR **A2** — créer, modifier,
   renommer, supprimer en cascade passent dans la mémoire (`#create`, `update`, `#rename`,
   `remove`, `#removeWithDependents`, `#checkedInterval`, `#checkedPieces`, `#letterUse`,
@@ -26,7 +26,9 @@ _Mis à jour le 2026-12-01, après #3552._
   Découpage validé : étapes A (sortir la mémoire, identique, 6 PR), B (`pnpm math` minimal),
   C (contexte de calcul, divergences une par une, l'Atelier fait foi), D ; textes des cellules
   de la grille dans la mémoire, formats et diagrammes dans l'Atelier.
-- **En attente de David** : rien.
+- **En attente de David** : rien de bloquant. Dit le 2026-12-01, sans réponse encore : le
+  rangement PRÊTÉ par l'Atelier (`ObjectStore`, choix fait seul en A1) ; deux vérifs à l'écran
+  rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`).
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
@@ -55,8 +57,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-a1`, retiré au merge de A1 ; A2 : à
-  recréer depuis `origin/main`.
+- **Worktree / branche** : aucun (retirés au merge de #3558) ; à recréer depuis `origin/main`.
 
 ---
 
