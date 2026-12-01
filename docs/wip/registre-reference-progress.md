@@ -1,26 +1,21 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR « n entier » écrite et revue, à ouvrir ; ensuite pnpm math
+status: PR « n entier » mergée (#3540) ; ensuite .variations par la fonction, puis pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3516, PR « n entier » écrite mais PAS encore ouverte._
+_Mis à jour le 2026-12-01, après #3540._
 
-- **État** : PR « n entier » codée, revue (Opus) et corrigée, vue à l'écran, docs système à
-  jour, tout commité et poussé sur `feat/registre-n-entier` (V158, V160, note de redéfinition
-  dans l'Atelier). 70 tests de `suites-n-entier.test.ts` verts, `check:incremental` 0 erreur.
-  Détail : dernière section du journal (« Écriture, revue, écran »).
-- **Prochaine action** : dans le worktree, `git merge origin/main`, lancer TOUTE la suite
-  serveur (`pnpm test:server`), `pnpm types:cliquet`, `pnpm docs:check-a-jour --depuis
-origin/main`, puis ouvrir la PR et `pnpm pr:merger <n>` ; après le merge, barrer V158 et V160
-  au registre des écarts (sur `main`). Pas de nouvelle revue (faite). **Puis une petite PR**
-  (validée par David le 2026-12-01) : `.variations` de `sqrt(n)`, `ln(n)` par la fonction,
-  seulement quand le signe de u(n+1) − u(n) n'est pas trouvé et que la fonction est monotone
-  sur tout l'intervalle à partir du premier rang, sinon le refus ; la réponse dit la méthode
-  (« x ↦ √x est croissante sur [0 ; +∞[, donc u est croissante »). Ensuite `pnpm math`
-  (étape 4).
+- **État** : PR « n entier » mergée (#3540) : une suite s'étudie et se résout sur les rangs
+  entiers, termes d'une récurrence en valeur exacte, note de redéfinition dans l'Atelier. V158
+  et V160 barrés au registre des écarts. Pas déployée (aucun `deploy:prod` demandé).
+- **Prochaine action** : **une petite PR** (validée par David le 2026-12-01) : `.variations`
+  de `sqrt(n)`, `ln(n)` par la fonction, seulement quand le signe de u(n+1) − u(n) n'est pas
+  trouvé et que la fonction est monotone sur tout l'intervalle à partir du premier rang, sinon
+  le refus ; la réponse dit la méthode (« x ↦ √x est croissante sur [0 ; +∞[, donc u est
+  croissante »). Ensuite `pnpm math` (étape 4).
 - **En attente de David** : rien.
 - **Inscrits, non pris** : V161 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
   réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
@@ -36,12 +31,12 @@ origin/main`, puis ouvrir la PR et `pnpm pr:merger <n>` ; après le merge, barre
   niveau lycée ; l'Atelier garde ses objets et ses cartes. Plus anciens : sections du journal.
 - **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
   retirer un jour le remplacement de l'Atelier.
-- **Pièges** : lancer TOUTE la suite serveur avant de pousser sur une PR ouverte ; commitlint :
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser sur une PR ouverte (machine chargée : des tests chronométrés tombent, les rejouer seuls) ; commitlint :
   en-tête ≤ 100, lignes du corps ≤ 100 ; docs système : garder les listes de `main` ; `pnpm
 pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais.
-- **Worktree / branche** : `ubumaths-wt-registre-reference` · `feat/registre-n-entier`.
+- **Worktree / branche** : aucun (retirés au merge de #3540) ; à recréer depuis `origin/main`.
 
 ---
 
