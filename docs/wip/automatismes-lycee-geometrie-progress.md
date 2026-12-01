@@ -8,10 +8,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après les questions de structure._
+_Mis à jour le 2026-12-01, phase 0 ouverte._
 
-- **État** : structure tranchée (§ 3) · **Prochaine action** : phase 0 (fiches, page à cocher, question d'accès)
-  · **En attente de David** : rien · **Pièges en cours** : aucun ·
+- **État** : phase 0 publiée (§ 4) · **Prochaine action** : lire les verdicts, puis PR de référentiel (renvois S1)
+  · **En attente de David** : verdicts des 14 fiches et question d'accès · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie`, `feat/automatismes-lycee-geometrie`.
 
 ## 1. Cadrage
@@ -40,3 +40,11 @@ point ⚙. Vérifiés en prod : `cfb4c692` (π ≈ 3,14 seulement), `fdd849f5` (
   un triangle rectangle avec un angle de 30°, 45° ou 60° (G03-2).
 - **S3 — lot** : les 17 cas en plus en variations de 12 publiés, un seul gros lot ; G03-10 (deux triangles
   rectangles qui partagent l'hypoténuse) en variation de `22d947f4`. Aucun point ⚙.
+
+## 4. Phase 0 (2026-12-01)
+
+Page à cocher : <https://claude.ai/artifact/LUwjsLiZdhsZyXd6Eyj2g3> (base `verdicts`, une entrée par fiche) ;
+copie : [automatismes-lycee-geometrie-fiches.md](automatismes-lycee-geometrie-fiches.md), générée avec la page
+par `questions/automatismes-lycee-geometrie-fiches.py` (gabarit : page de la phase 0 des fonctions). N1 longueur
+exacte avec un angle de 30°, 45° ou 60° (hors programme, 3 var.) · P1 à P12 : 20 variations de 12 modèles publiés
+· R rien. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà lisibles par tous).
