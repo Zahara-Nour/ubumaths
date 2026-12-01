@@ -9,15 +9,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3539._
+_Mis à jour le 2026-12-01, après #3539 et D3._
 
 - **État** : lots 1 et 2 publiés (§ 5 bis) ; lot 3 (intégration, 7 modèles) mergé (#3539, § 6), pas encore en
   prod. Reste ensuite le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
 - **Prochaine action** : lot 3 en prod, même chaîne que le § 5 bis : worktree de rangement, David crée les
   brouillons (`create-questions --publier`, `--dir` absolu de ce worktree), migration de rangement + tags, relecture,
   publication.
-- **En attente de David** : création des brouillons du lot 3 ; avis sur les nœuds de 450 et 499 (notion du point,
-  comme D2, alors que les modèles « lire » sont sur une sous-notion : propriétés algébriques, aire algébrique).
+- **En attente de David** : création des brouillons du lot 3.
+- **À faire dans la PR de rangement** : D3 (§ 6 bis) — `rangement.noeud` de 01-briggs et 06-monte-carlo (JSON et
+  script du lot) sur la sous-notion du modèle « lire ».
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; essai Playwright de l'aperçu : spec, config et `cas.py` dans `.captures/<lot>/` du worktree
   (ignoré par git), serveur de dev lancé à la main (le `webServer` de la config ne se lance pas depuis
@@ -215,3 +216,11 @@ Vérifications :
   regardées : la capture « départ » est prise avant le rendu des formules (vides), celle d'après « Valider » les
   montre.
 - Mergé (#3539, revue : aucune, contenu).
+
+## 6 bis. Nœuds de 450 et 499 — D3 (David, 2026-12-01, « je te suis »)
+
+Chaque modèle « écrire » va sur le **même nœud que le modèle « lire »** de son point, pour que les deux se suivent au
+même endroit (D2 visait surtout « aucun nœud neuf ») : 450 Briggs → « Fonctions > Logarithmes > propriétés
+algébriques », 499 Monte-Carlo → « Intégration > Intégrale et aire > aire algébrique ». Tag inchangé (le point) ; la
+garde accepte un point posé sur la notion du nœud du modèle. Les 5 autres modèles du lot y sont déjà. À poser dans
+la PR de rangement (`rangement.noeud` des JSON 01 et 06, et le script du lot), avant de générer la migration.
