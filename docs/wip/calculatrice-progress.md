@@ -5,15 +5,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 12._
+_Mis à jour le 2026-12-01, après la décision 14._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Douze choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Quatorze choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; en cours : contenu de l'application **Calculs** et « exact ou approché »
-  (n° 5 et 7), proposition posée à David, SANS réponse : voir § Proposition en attente. Maquettes :
+  question à la fois** ; prochaine question : le contenu de l'application **Fonctions** (puis Statistiques,
+  Hasard, Suites, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **En attente de David** : sa réponse à la proposition en attente (Calculs, exact / approché).
+- **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
   « calc » »).
@@ -116,18 +116,15 @@ l'Atelier, pour des maths bien écrites.
 12. **Une seule touche « − », jamais de touche « opposé » distincte** (David : « c'est un non-sens
     mathématique et ça cause plein d'erreurs sur certaines calculatrices »). Le moins se lit
     d'après sa place, comme dans l'Atelier (`-3`, `2×(−3)`, `−2²` = −4).
-
-## Proposition en attente (posée le 2026-12-01, pas de réponse)
-
-**Contenu de Calculs** — collège ET lycée : 4 opérations, priorités, parenthèses ; fractions (résultat irréductible) ; puissances, carré, cube ; √, π ;
-notation scientifique (×10ⁿ) ; cos, sin, tan et réciproques (degrés au collège ; degrés ou radians
-au lycée) ; `Ans`. Collège seul : division euclidienne (quotient et reste), décomposition en
-facteurs premiers. Lycée seul : exp, ln, e ; racine n-ième, exposant réel ; valeur absolue ;
-variables et fonctions nommées dans un calcul. Écartés : log décimal, complexes, degrés-minutes-
-secondes, binaire. Variables au collège : proposé NON.
-
-**Exact ou approché** : proposé a) les deux toujours (`√34 ≈ 5,830952`, `3/4 = 0,75`), une seule
-valeur quand le résultat est décimal exact ; b) bascule par un bouton.
+13. **Contenu de Calculs** (« je valide ») — collège ET lycée : 4 opérations, priorités, parenthèses ; fractions (résultat irréductible) ; puissances, carré, cube ; √, π ;
+    notation scientifique (×10ⁿ) ; cos, sin, tan et réciproques (degrés au collège ; degrés ou radians
+    au lycée) ; `Ans`. Collège seul : division euclidienne (quotient et reste), décomposition en
+    facteurs premiers. Lycée seul : exp, ln, e ; racine n-ième, exposant réel ; valeur absolue ;
+    variables et fonctions nommées dans un calcul. Écartés : log décimal, complexes, degrés-minutes-
+    secondes, binaire. Pas de variables au collège.
+14. **Exact et approché affichés tous les deux** (« je valide ») : `√34 ≈ 5,830952`,
+    `3/4 = 0,75` ; une seule valeur quand le résultat est un décimal exact (2 + 3 = 5). Pas de
+    bouton de bascule.
 
 ## Choix à faire (un par un, avec David)
 
@@ -141,7 +138,7 @@ valeur quand le résultat est décimal exact ; b) bascule par un bouton.
    graphique au collège ou non.
 6. **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
    Complétion, modèles à trous, rappel ↑ ↓ ?
-7. **Exact, approché ou les deux** (comme la NumWorks : √8 = 2√2 ≈ 2,83) ?
+7. ~~Exact, approché ou les deux~~ → décision 14.
 8. **Les réglages** : degrés / radians, nombre de chiffres, notation scientifique, mode examen…
    lesquels à l'élève, lesquels au prof ?
 9. **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
