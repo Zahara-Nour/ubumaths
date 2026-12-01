@@ -1,7 +1,7 @@
 """Écrit N1, N2 et N3 du chantier automatismes-lycee-evolutions dans
 scripts/questions/automatismes-lycee-evolutions-neufs/ (brouillons, jamais publiés par ce script).
 
-Fiches validées par le prof (docs/wip/automatismes-lycee-evolutions-fiches.md, § Modèles neufs).
+Fiches validées par le prof (docs/archive/wip/automatismes-lycee-evolutions/automatismes-lycee-evolutions-fiches.md, § Modèles neufs).
 Les trois modèles : grades ["2"] (modèles de Seconde), niveau 1, ni theme, ni domain, ni subdomain,
 ni id, ni `rangement` (ajouté plus tard, comme pour les proportions). Réglages fixés dès la création
 (couvrir-un-niveau.md § 3 bis) : titre, description, grades, level, delay, status « draft ».

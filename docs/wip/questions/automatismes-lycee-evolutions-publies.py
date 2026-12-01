@@ -2,7 +2,7 @@
 scripts/questions/automatismes-lycee-evolutions-publies/ (chantier automatismes-lycee-evolutions :
 fiches P1 à P6).
 
-Phase 0 : section « Variations de modèles publiés » de docs/wip/automatismes-lycee-evolutions-fiches.md
+Phase 0 : section « Variations de modèles publiés » de docs/archive/wip/automatismes-lycee-evolutions/automatismes-lycee-evolutions-fiches.md
 (validée par le prof). Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de
 leur variation) ; seuls `variations` et `testSpecs` changent, jamais `shared`, `options`, `title`,
 `level`, `grades`.

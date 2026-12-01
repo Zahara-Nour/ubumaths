@@ -1,28 +1,21 @@
 # Chantier « automatismes-lycee-evolutions » — automatismes officiels du lycée, bloc « évolutions et variations »
 
 > Troisième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
 > `automatismes` ; idées reprises d'ailleurs : rubrique « Évolutions et variations » des automatismes de 1re
-> (codes `1A-E`, 22 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> (codes `1A-E`, 22 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, lot publié._
+_Chantier clos le 2026-12-01 (lot publié, pas de fiche d'automatismes : choix de David)._
 
-- **État** : lot publié (8dbdf966, eb0a9cb2, 2b2fe947 `published`, vérifié par MCP) ; bloc « publiée » dans
-  `idees-ailleurs-repartition.md` · **Prochaine action** : étape 10, clôture sur le go de David (cadrage nouveau
-  versé dans `couvrir-un-niveau.md` s'il y en a, journal archivé dans `docs/archive/wip/automatismes-lycee-evolutions/`).
-  **Après le 2026-12-02 04:00** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`, override
-  commité) : `git merge origin/main`, retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`, `pnpm install`,
-  commiter `pnpm-lock.yaml`, `pnpm audit --audit-level critical --prod` = 0, PR, merge · **En attente de David** :
-  fiche d'automatismes du bloc, oui ou non ; go de clôture · **Pièges en cours** : pas d'exemption
-  `minimumReleaseAgeExclude` pour cross-spawn (choix de David) · **Worktree / branche** :
-  `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`).
+- **État** : clos ; journal archivé. Le correctif `cross-spawn` (après le 2026-12-02 04:00) a son propre journal :
+  [cross-spawn-audit-progress.md](../../../wip/cross-spawn-audit-progress.md).
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -133,3 +126,9 @@ valeurs` (60fbf773), `?titre=Coefficient multiplicateur réciproque` (7a763528).
 
 - David a lancé `garde-niveaux-tags.ts`, `publier-lot.ts` (simulation) puis `--publier` : 8dbdf966, eb0a9cb2,
   2b2fe947 `published` (niveaux 14, 12, 13), vérifié par MCP. Bloc « publiée » dans la table de répartition.
+
+## 10. Clôture (2026-12-01)
+
+- David : pas de fiche d'automatismes pour ce bloc ; go de clôture. Aucun cadrage nouveau à verser dans
+  `couvrir-un-niveau.md`. Journal, fiches et relevé archivés ici. Correctif `cross-spawn` repris dans
+  `docs/wip/cross-spawn-audit-progress.md`.
