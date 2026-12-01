@@ -23,12 +23,18 @@ overrides:
   minimatch@10: ^11.0.5
   # @tailwindcss/typography epingle 6.0.10 (complexite quadratique)
   postcss-selector-parser@6: ^6.1.5
+  # cross-spawn 7.0.x (injection de commande sous Windows, GHSA-ghv9-86vm-4v8m) :
+  # arrive par @vercel/functions > @vercel/oidc > @vercel/cli-exec > execa
+  cross-spawn@7: ^7.1.0
 
 # Âge minimal d'une version avant de l'installer : 3 jours (en minutes). Une
 # version piégée est presque toujours retirée en quelques heures (audit du
 # 2026-10-11). Même délai que le `cooldown` de .github/dependabot.yml. Pour un
 # correctif de sécurité urgent plus récent : `minimumReleaseAgeExclude`.
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  # faille critique du 2026-11-28 : seule la première version corrigée
+  - cross-spawn@7.1.0
 
 # Scripts d'installation des dépendances. pnpm 12 fait échouer l'installation
 # (strictDepBuilds, actif par défaut) sur tout script ni autorisé ni refusé.
