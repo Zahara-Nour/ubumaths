@@ -522,7 +522,7 @@ function toTemplateSeries(templateId: string) {
 		id: r.id,
 		templateId,
 		seriesId: r.series_id,
-		form: r.form === 'interactive' ? 'interactive' : 'flash',
+		form: r.form === 'interactive' || r.form === 'typing' ? r.form : 'flash',
 		displayOrder: r.display_order,
 		sectionId: r.section_id,
 		sectionOrder: r.section_order,

@@ -22,6 +22,10 @@ describe('linkSeriesSchema', () => {
 		);
 	});
 
+	it('accepte la Saisie (bilan-chapitre)', () => {
+		expect(linkSeriesSchema.parse({ seriesId: UUID, form: 'typing' }).form).toBe('typing');
+	});
+
 	it.each(['course', 'display', 'evaluation', ''])('refuse la forme « %s »', (form) => {
 		expect(linkSeriesSchema.safeParse({ seriesId: UUID, form }).success).toBe(false);
 	});

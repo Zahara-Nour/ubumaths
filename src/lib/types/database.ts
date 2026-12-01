@@ -10463,6 +10463,8 @@ export type Database = {
 					grade: string;
 					id: string;
 					items: NonNullable<Json>;
+					notion_node_id: string | null;
+					series_type: string | null;
 					title: string;
 					updated_at: string;
 				};
@@ -10474,6 +10476,8 @@ export type Database = {
 					grade: string;
 					id?: string;
 					items: NonNullable<Json>;
+					notion_node_id?: string | null;
+					series_type?: string | null;
 					title: string;
 					updated_at?: string;
 				};
@@ -10484,6 +10488,8 @@ export type Database = {
 					grade?: string;
 					id?: string;
 					items?: NonNullable<Json>;
+					notion_node_id?: string | null;
+					series_type?: string | null;
 					title?: string;
 					updated_at?: string;
 				};
@@ -10508,6 +10514,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_notion_node_id_fkey';
+						columns: ['notion_node_id'];
+						isOneToOne: false;
+						referencedRelation: 'classification_nodes';
+						referencedColumns: ['id'];
 					}
 				];
 			};

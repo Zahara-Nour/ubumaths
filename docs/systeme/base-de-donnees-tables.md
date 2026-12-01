@@ -320,9 +320,9 @@ Liens : `classification_node_id` → `classification_nodes` · `created_by` → 
 
 ### `series`
 
-`created_at` · `created_by` · `description?` · `grade` · `id` · `items` · `title` · `updated_at`
+`created_at` · `created_by` · `description?` · `grade` · `id` · `items` · `notion_node_id?` · `series_type?` · `title` · `updated_at`
 
-Liens : `created_by` → `profiles`
+Liens : `created_by` → `profiles` · `notion_node_id` → `classification_nodes`
 
 ### `student_exercise_mastery`
 

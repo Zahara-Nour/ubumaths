@@ -453,6 +453,7 @@
 	<SaveSeriesDialog
 		bind:open={saveSeriesDialogOpen}
 		items={cartItems}
+		nodes={data.nodes}
 		onSaved={handleSeriesSaved}
 	/>
 {/if}

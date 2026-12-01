@@ -7,6 +7,7 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import SeriesPlacementFields from '#lib/components/series/SeriesPlacementFields.svelte';
 	import { Clock, Minus, Plus, Trash2 } from '@lucide/svelte';
 	import TooShortMark from '#lib/components/series/TooShortMark.svelte';
 	import ObservedDelayHint from '#lib/components/series/ObservedDelayHint.svelte';
@@ -30,6 +31,8 @@
 	let title = $state(initial.title);
 	let grade = $state(initial.grade);
 	let description = $state(initial.description ?? '');
+	let notionNodeId = $state<string | null>(initial.notion_node_id);
+	let seriesType = $state(initial.series_type);
 	let items = $state<SeriesItem[]>(initial.items.map((item) => ({ ...item })));
 	let isSaving = $state(false);
 
@@ -78,6 +81,8 @@
 			formData.set('grade', grade);
 			formData.set('description', description.trim());
 			formData.set('items', JSON.stringify(items));
+			formData.set('notion_node_id', notionNodeId ?? '');
+			formData.set('series_type', seriesType ?? '');
 			const outcome = await submitAction('', formData);
 			if (!outcome.ok) {
 				toaster.error(outcome.message);
@@ -127,6 +132,9 @@
 					<Label for="description">Description (facultative)</Label>
 					<Textarea id="description" bind:value={description} rows={3} maxlength={2000} />
 				</div>
+				{#if data.nodes.length > 0}
+					<SeriesPlacementFields nodes={data.nodes} bind:notionNodeId bind:seriesType />
+				{/if}
 			</Card.Content>
 		</Card.Root>
 

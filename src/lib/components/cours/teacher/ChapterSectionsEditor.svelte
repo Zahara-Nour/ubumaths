@@ -285,12 +285,16 @@
 		series: 'series'
 	};
 
-	/** Libellé de la forme d'une série, et la forme vers laquelle le bouton bascule. */
+	/**
+	 * Libellé de la forme d'une série, et la forme vers laquelle le bouton
+	 * bascule : Flash-cards → Saisie → Contrôle blanc → Flash-cards.
+	 */
 	const FORMES_SERIE: Record<
 		ChapterSeries['form'],
 		{ label: string; autre: ChapterSeries['form'] }
 	> = {
-		flash: { label: 'Flash-cards', autre: 'interactive' },
+		flash: { label: 'Flash-cards', autre: 'typing' },
+		typing: { label: 'Saisie', autre: 'interactive' },
 		interactive: { label: 'Contrôle blanc', autre: 'flash' }
 	};
 

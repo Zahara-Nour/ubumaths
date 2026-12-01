@@ -8,6 +8,7 @@
  */
 
 import type { SeriesItem } from '#lib/validation/series.ts';
+import type { SeriesType } from '#lib/validation/series-type.ts';
 import { isDeadlinePassed as isDeadlinePassedUtil } from '#lib/utils/dates.ts';
 
 // ===========================================================================
@@ -54,6 +55,10 @@ export interface DbSeries {
 	grade: string;
 	/** Composition (colonne `items`), relue dans la nouvelle forme */
 	items: SeriesItem[];
+	/** Notion ou sous-notion de l'arbre, `null` si aucune (bilan, plusieurs notions) */
+	notion_node_id: string | null;
+	/** Type de série (bloc « Je vérifie que j'ai compris »), `null` = hors du bloc */
+	series_type: SeriesType | null;
 	created_by: string;
 	created_at: string;
 	updated_at: string;

@@ -18,6 +18,7 @@ import { getChapterWithContent, toggleChecklistItem } from '#lib/server/chapters
 import { buildChapterPlan, type WorksheetPlacement } from '#lib/server/chapter-plan.ts';
 import { toggleChecklistSchema } from '#lib/server/validation/chapters.ts';
 import { listChapterSeries } from '#lib/server/chapter-series.ts';
+import { buildCheckBlock, splitCheckSeries } from '#lib/server/chapter-check-block.ts';
 import { summarizeChapterDecks, type ChapterDeckSummary } from '#lib/server/srs/chapter-deck.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -179,7 +180,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 		};
 	}
 
-	const plan = buildChapterPlan({
+	const fullPlan = buildChapterPlan({
 		sections: (sectionsResult.data ?? []).map((s) => ({
 			id: s.id,
 			chapterId,
@@ -198,10 +199,15 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 		worksheetPlacements,
 		series: seriesResult.data ?? []
 	});
+	// Les séries typées quittent leur section pour le bloc « Je vérifie que j'ai
+	// compris », en bas du chapitre (chantier `bilan-chapitre`).
+	const { plan, checkSeries } = splitCheckSeries(fullPlan);
+	const checkBlock = buildCheckBlock(checkSeries);
 
 	return {
 		chapter,
 		plan,
+		checkBlock,
 		className: classInfo?.name || 'Classe',
 		exerciseDetails,
 		worksheets: worksheetsData.worksheets || [],

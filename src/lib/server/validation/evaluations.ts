@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { gradeSchema, uuidSchema } from './common';
 import { savedSeriesItemsSchema } from '#lib/validation/series.ts';
+import { seriesTypeSchema } from '#lib/validation/series-type.ts';
 import {
 	MAX_ANSWER_LENGTH,
 	MAX_ANSWER_PARTS,
@@ -38,12 +39,21 @@ const seriesDescriptionSchema = z
 	// Absente : on ne touche pas à la description ; vide : effacée
 	.transform((value) => (value === undefined ? undefined : value || null));
 
+/**
+ * Notion (nœud de l'arbre) et type de série, facultatifs (chantier
+ * `bilan-chapitre`) : absents, on n'y touche pas ; `null`, on les efface.
+ */
+const seriesNotionSchema = uuidSchema.nullable().optional();
+const seriesTypeFieldSchema = seriesTypeSchema.nullable().optional();
+
 /** Enregistrer le panier comme série (B11) */
 export const createSeriesSchema = z.object({
 	title: seriesTitleSchema,
 	grade: gradeSchema,
 	description: seriesDescriptionSchema,
-	items: savedSeriesItemsSchema
+	items: savedSeriesItemsSchema,
+	notion_node_id: seriesNotionSchema,
+	series_type: seriesTypeFieldSchema
 });
 
 export type CreateSeriesInput = z.infer<typeof createSeriesSchema>;
@@ -54,10 +64,17 @@ export const updateSeriesSchema = z
 		title: seriesTitleSchema.optional(),
 		grade: gradeSchema.optional(),
 		description: seriesDescriptionSchema,
-		items: savedSeriesItemsSchema.optional()
+		items: savedSeriesItemsSchema.optional(),
+		notion_node_id: seriesNotionSchema,
+		series_type: seriesTypeFieldSchema
 	})
 	.refine(
-		(data) => data.title !== undefined || data.grade !== undefined || data.items !== undefined,
+		(data) =>
+			data.title !== undefined ||
+			data.grade !== undefined ||
+			data.items !== undefined ||
+			data.notion_node_id !== undefined ||
+			data.series_type !== undefined,
 		{ message: 'Rien à modifier' }
 	);
 
