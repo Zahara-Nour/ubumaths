@@ -31,35 +31,37 @@ const ligneFichierSchema = seriesItemSchema
 	})
 	.strict();
 
-/** Le fichier : une série de l'appli, plus l'id écrit après l'enregistrement */
-export const serieFichierSchema = createSeriesSchema
+/** Le fichier sans ses contrôles croisés : base des fichiers de chapitre (`series-chapitre.ts`) */
+export const serieFichierBaseSchema = createSeriesSchema
 	.omit({ items: true })
 	.extend({
 		id: z.string().uuid('id de série invalide').optional(),
 		items: z.array(ligneFichierSchema).min(1, 'Au moins un modèle').max(50)
 	})
-	.strict()
-	.superRefine((serie, ctx) => {
-		// Mêmes bornes que l'enregistrement par l'appli (total de questions…)
-		const items = serie.items.map(versLigneSerie);
-		const verdict = createSeriesSchema.shape.items.safeParse(items);
-		if (!verdict.success) {
-			for (const issue of verdict.error.issues) {
-				ctx.addIssue({ code: 'custom', message: issue.message, path: ['items', ...issue.path] });
-			}
+	.strict();
+
+/** Le fichier : une série de l'appli, plus l'id écrit après l'enregistrement */
+export const serieFichierSchema = serieFichierBaseSchema.superRefine((serie, ctx) => {
+	// Mêmes bornes que l'enregistrement par l'appli (total de questions…)
+	const items = serie.items.map(versLigneSerie);
+	const verdict = createSeriesSchema.shape.items.safeParse(items);
+	if (!verdict.success) {
+		for (const issue of verdict.error.issues) {
+			ctx.addIssue({ code: 'custom', message: issue.message, path: ['items', ...issue.path] });
 		}
-		const vus = new Set<string>();
-		for (const [i, item] of serie.items.entries()) {
-			if (vus.has(item.templateId)) {
-				ctx.addIssue({
-					code: 'custom',
-					message: `modèle ${item.templateId} présent deux fois`,
-					path: ['items', i, 'templateId']
-				});
-			}
-			vus.add(item.templateId);
+	}
+	const vus = new Set<string>();
+	for (const [i, item] of serie.items.entries()) {
+		if (vus.has(item.templateId)) {
+			ctx.addIssue({
+				code: 'custom',
+				message: `modèle ${item.templateId} présent deux fois`,
+				path: ['items', i, 'templateId']
+			});
 		}
-	});
+		vus.add(item.templateId);
+	}
+});
 
 export type SerieFichier = z.infer<typeof serieFichierSchema>;
 
@@ -90,9 +92,15 @@ export function lireSerie(chemin: string): SerieFichier {
 
 /**
  * Contrôles en base : chaque modèle existe, est publié (un brouillon est invisible aux élèves)
- * et est du niveau de la série. Rend la liste des refus, vide si tout va bien.
+ * et est du niveau de la série, ou d'un des `niveauxAcceptes` en plus (une série de 1re spé peut
+ * reprendre un modèle de 2de). Rend la liste des refus, vide si tout va bien.
  */
-export function controlerModeles(serie: SerieFichier, lignes: LigneModeleSerie[]): string[] {
+export function controlerModeles(
+	serie: Pick<SerieFichier, 'grade' | 'items'>,
+	lignes: LigneModeleSerie[],
+	niveauxAcceptes: readonly string[] = []
+): string[] {
+	const niveaux = new Set([serie.grade, ...niveauxAcceptes]);
 	const parId = new Map(lignes.map((l) => [l.id, l]));
 	const refus: string[] = [];
 	for (const item of serie.items) {
@@ -107,9 +115,9 @@ export function controlerModeles(serie: SerieFichier, lignes: LigneModeleSerie[]
 				`« ${ligne.title} » : pas publié (${ligne.status}), les élèves ne le verraient pas`
 			);
 		}
-		if (!(ligne.grades ?? []).includes(serie.grade)) {
+		if (!(ligne.grades ?? []).some((g) => niveaux.has(g))) {
 			refus.push(
-				`« ${ligne.title} » : niveau ${(ligne.grades ?? []).join(', ') || 'aucun'}, pas ${serie.grade}`
+				`« ${ligne.title} » : niveau ${(ligne.grades ?? []).join(', ') || 'aucun'}, pas ${[...niveaux].join(' ni ')}`
 			);
 		}
 	}

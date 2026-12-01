@@ -1,0 +1,225 @@
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { controlerModeles } from '../lib/serie-fichier';
+import {
+	ecartsSerie,
+	ecrireIdSerieChapitre,
+	estFichierDuDepot,
+	lireChapitre,
+	refusBase,
+	remplacerParTitre
+} from '../lib/series-chapitre';
+
+const M1 = '00000001-0000-4000-8000-000000000000';
+const M2 = '00000002-0000-4000-8000-000000000000';
+const M3 = '00000003-0000-4000-8000-000000000000';
+const NOTION = '0000000e-0000-4000-8000-000000000000';
+const MODELE = '0000000c-0000-4000-8000-000000000000';
+const SERIE_ID = '0000000a-0000-4000-8000-000000000000';
+
+function fichier(contenu: unknown): string {
+	const chemin = join(mkdtempSync(join(tmpdir(), 'chapitre-')), 'chapitre.json');
+	writeFileSync(chemin, typeof contenu === 'string' ? contenu : JSON.stringify(contenu));
+	return chemin;
+}
+
+function serie(plus: Record<string, unknown> = {}) {
+	return {
+		title: '1ère Spé · Espérance · Cours',
+		series_type: 'course',
+		notion: 'espérance',
+		notion_node_id: NOTION,
+		group_name: 'Espérance',
+		part_name: 'Variables aléatoires',
+		form: 'flash',
+		items: [
+			{ modele: 'Formule', templateId: M1, quantity: 1, delay: 0 },
+			{ modele: 'Linéarité', templateId: M2, quantity: 1, delay: 0 }
+		],
+		...plus
+	};
+}
+
+function chapitre(series: unknown[] = [serie()], plus: Record<string, unknown> = {}) {
+	return {
+		modeleDeChapitre: { titre: 'Quantifier le hasard', id: MODELE },
+		grade: '1_SPE',
+		niveauxAcceptes: ['2'],
+		series,
+		...plus
+	};
+}
+
+describe('lireChapitre', () => {
+	it('lit un fichier valide', () => {
+		const c = lireChapitre(fichier(chapitre()));
+		expect(c.series).toHaveLength(1);
+		expect(c.series[0].form).toBe('flash');
+		expect(c.niveauxAcceptes).toEqual(['2']);
+	});
+
+	it('refuse une forme qui ne va pas avec le type', () => {
+		expect(() => lireChapitre(fichier(chapitre([serie({ form: 'typing' })])))).toThrow(
+			/forme typing pour le type course, flash attendue/
+		);
+		expect(() =>
+			lireChapitre(fichier(chapitre([serie({ series_type: 'review', form: 'typing' })])))
+		).toThrow(/interactive attendue/);
+	});
+
+	it('refuse une série sans type, un titre en double, un modèle en double', () => {
+		expect(() => lireChapitre(fichier(chapitre([serie({ series_type: null })])))).toThrow(
+			/type de série requis/
+		);
+		expect(() => lireChapitre(fichier(chapitre([serie(), serie()])))).toThrow(/présent deux fois/);
+		const double = serie({
+			items: [
+				{ templateId: M1, quantity: 1, delay: 0 },
+				{ templateId: M1, quantity: 1, delay: 0 }
+			]
+		});
+		expect(() => lireChapitre(fichier(chapitre([double])))).toThrow(/modèle .* présent deux fois/);
+	});
+
+	it('refuse un champ inconnu, une notion qui n’est pas un uuid, un nom de partie trop long', () => {
+		expect(() => lireChapitre(fichier(chapitre([serie({ couleur: 'rouge' })])))).toThrow();
+		expect(() => lireChapitre(fichier(chapitre([serie({ notion_node_id: 'x' })])))).toThrow();
+		expect(() => lireChapitre(fichier(chapitre([serie({ part_name: 'a'.repeat(81) })])))).toThrow();
+	});
+});
+
+describe('controlerModeles avec niveaux acceptés', () => {
+	const c = lireChapitre(fichier(chapitre()));
+	const s = { grade: c.grade, items: c.series[0].items };
+
+	it('accepte un modèle de 2de dans une série de 1re spé quand 2de est accepté', () => {
+		const lignes = [
+			{ id: M1, title: 'Formule', status: 'published', grades: ['2'] },
+			{ id: M2, title: 'Linéarité', status: 'published', grades: ['1_SPE'] }
+		];
+		expect(controlerModeles(s, lignes, c.niveauxAcceptes)).toEqual([]);
+	});
+
+	it('refuse un niveau ni de la série ni accepté', () => {
+		const lignes = [
+			{ id: M1, title: 'Formule', status: 'published', grades: ['T_SPE'] },
+			{ id: M2, title: 'Linéarité', status: 'published', grades: ['1_SPE'] }
+		];
+		expect(controlerModeles(s, lignes, c.niveauxAcceptes)).toEqual([
+			'« Formule » : niveau T_SPE, pas 1_SPE ni 2'
+		]);
+	});
+});
+
+describe('refusBase', () => {
+	it('accepte un fichier sans id, quelle que soit la base', () => {
+		expect(refusBase(lireChapitre(fichier(chapitre())), 'prod.supabase.co')).toBeNull();
+	});
+
+	it('refuse des ids écrits dans une autre base, ou sans base', () => {
+		const local = lireChapitre(fichier(chapitre([serie({ id: SERIE_ID })], { base: '127.0.0.1' })));
+		expect(refusBase(local, '127.0.0.1')).toBeNull();
+		expect(refusBase(local, 'prod.supabase.co')).toMatch(/viennent de la base 127\.0\.0\.1/);
+		const sansBase = lireChapitre(fichier(chapitre([serie({ id: SERIE_ID })])));
+		expect(refusBase(sansBase, '127.0.0.1')).toMatch(/ne dit pas de quelle base/);
+	});
+});
+
+describe('ecrireIdSerieChapitre', () => {
+	it('écrit l’id en tête de la série visée et la base avant les séries, le reste inchangé', () => {
+		const autre = serie({
+			title: '1ère Spé · Espérance · Méthodes',
+			series_type: 'methods',
+			form: 'typing'
+		});
+		const chemin = fichier(chapitre([serie(), autre]));
+		ecrireIdSerieChapitre(chemin, 1, SERIE_ID, '127.0.0.1');
+		const brut = JSON.parse(readFileSync(chemin, 'utf8')) as {
+			base: string;
+			series: Record<string, unknown>[];
+		};
+		expect(Object.keys(brut)).toEqual([
+			'modeleDeChapitre',
+			'grade',
+			'niveauxAcceptes',
+			'base',
+			'series'
+		]);
+		expect(Object.keys(brut.series[1])[0]).toBe('id');
+		expect(brut.series[1].id).toBe(SERIE_ID);
+		expect(brut.series[0].id).toBeUndefined();
+		expect(lireChapitre(chemin).series[1].title).toBe('1ère Spé · Espérance · Méthodes');
+	});
+
+	it('refuse un numéro de série absent', () => {
+		const chemin = fichier(chapitre());
+		expect(() => ecrireIdSerieChapitre(chemin, 3, SERIE_ID, 'h')).toThrow(/absente/);
+	});
+});
+
+describe('remplacerParTitre', () => {
+	it('remplace les ids absents par le seul modèle du même titre, garde les présents', () => {
+		const c = lireChapitre(fichier(chapitre()));
+		const { remplaces, refus } = remplacerParTitre(
+			c,
+			new Set([M1]),
+			new Map([['Linéarité', [M3]]])
+		);
+		expect(remplaces).toBe(1);
+		expect(refus).toEqual([]);
+		expect(c.series[0].items.map((i) => i.templateId)).toEqual([M1, M3]);
+	});
+
+	it('refuse un titre absent ou ambigu', () => {
+		const c = lireChapitre(fichier(chapitre()));
+		const { refus } = remplacerParTitre(c, new Set(), new Map([['Formule', [M2, M3]]]));
+		expect(refus).toEqual([
+			'« Formule » : 2 modèle(s) de ce titre en base',
+			'« Linéarité » : 0 modèle(s) de ce titre en base'
+		]);
+	});
+});
+
+describe('ecartsSerie', () => {
+	const s = lireChapitre(fichier(chapitre())).series[0];
+	const base = {
+		title: s.title,
+		series_type: 'course',
+		notion_node_id: NOTION,
+		group_name: 'Espérance',
+		part_name: 'Variables aléatoires',
+		// clés réordonnées, comme les rend jsonb
+		items: [
+			{ delay: 0, quantity: 1, templateId: M1 },
+			{ delay: 0, templateId: M2, quantity: 1 }
+		]
+	};
+
+	it('ne voit aucun écart quand seules les clés sont réordonnées', () => {
+		expect(ecartsSerie(base, s)).toEqual([]);
+	});
+
+	it('nomme les champs qui diffèrent, composition comprise', () => {
+		const autre = {
+			...base,
+			part_name: null,
+			items: [
+				{ templateId: M2, quantity: 1, delay: 0 },
+				{ templateId: M1, quantity: 1, delay: 0 }
+			]
+		};
+		expect(ecartsSerie(autre, s)).toEqual(['part_name', 'items']);
+		expect(ecartsSerie({ ...base, items: 'x' }, s)).toEqual(['items']);
+	});
+});
+
+describe('estFichierDuDepot', () => {
+	it('reconnaît un fichier du dépôt, pas une copie', () => {
+		expect(estFichierDuDepot('scripts/series/chapitres/1_SPE-x.json')).toBe(true);
+		expect(estFichierDuDepot('/Users/a/wt/scripts/series/chapitres/1_SPE-x.json')).toBe(true);
+		expect(estFichierDuDepot('/tmp/essai.json')).toBe(false);
+		expect(estFichierDuDepot('scripts/series/1_SPE-x.json')).toBe(false);
+	});
+});
