@@ -8,13 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 envoyée._
+_Mis à jour le 2026-12-01, phase 0 validée._
 
-- **État** : relevé fait, structure tranchée (§ 3), fiches en ligne (§ 4) · **Prochaine action** : lire les
-  verdicts de la page (base `verdicts`), puis PR de référentiel (renvois 2-371, 2-479) et gros lot ·
-  **En attente de David** : verdicts des 16 fiches · **Pièges en cours** : journal tenu sur `main` (doc pure),
-  le worktree le reprend par `git merge origin/main` · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-statistiques`, `docs/automatismes-lycee-statistiques` (rien à pousser).
+- **État** : phase 0 validée (§ 4), PR de référentiel en revue (§ 5) · **Prochaine action** : revues, PR,
+  merge, `db:migrate`, puis gros lot · **En attente de David** : rien · **Pièges en cours** : journal tenu sur
+  `main` (doc pure) · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-statistiques-ref`,
+  `feat/automatismes-lycee-statistiques` ; l'ancien `../ubumaths-wt-automatismes-lycee-statistiques`
+  (`docs/…`, rien à pousser) est à retirer.
 
 ## 1. Cadrage
 
@@ -50,3 +50,15 @@ page par `questions/automatismes-lycee-statistiques-fiches.py` (gabarit : page d
 N1 deux séries brutes (4e, 4-040, 3 var.) · N2 taux d'évolution lu sur une courbe (2de, 2-367, 3 var.) · N3
 histogramme à classes inégales (2de, hors programme, 2 var.) · P1 à P12 : 18 variations de 12 modèles publiés ·
 R rien. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà lisibles par tous).
+
+Verdict de David (2026-12-01) : « je valide », les 16 fiches telles quelles, question d'accès comprise (personne
+ne gagne d'accès).
+
+## 5. PR de référentiel (2026-12-01)
+
+Worktree `../ubumaths-wt-automatismes-lycee-statistiques-ref`, branche `feat/automatismes-lycee-statistiques`.
+Migration `20261201191229_automatismes_lycee_statistiques_renvois.sql` : 2-371 et 2-479 dans les six listes (12
+lignes), gardes « présents, non archivés, sans référence », rollback en commentaire. Prod relue par MCP avant :
+les deux points actifs, dans aucune liste. Test `automatismes-lycee-statistiques-renvois.test.ts` vu rouge sans
+l'`insert` (2 échecs), vert avec ; fixtures des six seeds, compteur 1gen 163 → 165. Intégration ciblée : 17
+fichiers, 103 tests verts.
