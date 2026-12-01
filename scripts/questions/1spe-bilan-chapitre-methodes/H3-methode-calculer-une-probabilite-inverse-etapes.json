@@ -1,11 +1,12 @@
 {
+	"id": "209861fb-4b54-4b30-8a54-c264d024d258",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
 		"point": "2-400"
 	},
 	"title": "Méthode : calculer une probabilité « inverse » (étapes)",
 	"description": "Remettre dans l'ordre les étapes du calcul de P_D(A) à partir d'un arbre où A est au premier niveau.",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 2,
 	"delay": 90,
 	"status": "draft",

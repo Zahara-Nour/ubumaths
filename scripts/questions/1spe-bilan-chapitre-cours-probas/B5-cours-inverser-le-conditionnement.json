@@ -1,11 +1,12 @@
 {
+	"id": "b90cefd3-8921-4f56-b763-a6235f367c29",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
 		"point": "2-400"
 	},
 	"title": "Cours : inverser le conditionnement",
 	"description": "Question de cours : P_B(A) n'est pas sur l'arbre, on la calcule par un quotient",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 2,
 	"delay": 30,
 	"status": "draft",

@@ -1,11 +1,12 @@
 {
+	"id": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles",
 		"point": "2-390"
 	},
 	"title": "Cours : formule du produit",
 	"description": "Question de cours : P(A∩B) = P(A) × P_A(B), et ses mauvaises versions",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 30,
 	"status": "draft",

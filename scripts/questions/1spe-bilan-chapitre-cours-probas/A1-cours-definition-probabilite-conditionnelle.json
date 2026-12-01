@@ -1,11 +1,12 @@
 {
+	"id": "526ea067-42c0-4eae-82a6-678a503374ca",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles",
 		"point": "2-390"
 	},
 	"title": "Cours : définition de la probabilité conditionnelle",
 	"description": "Question de cours : formule de P_A(B), condition P(A) ≠ 0, lecture de la notation",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 30,
 	"status": "draft",

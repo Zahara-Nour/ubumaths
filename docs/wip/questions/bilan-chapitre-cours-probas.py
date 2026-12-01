@@ -70,7 +70,7 @@ def modele(title, noeud, point, level, variations, specs, description, carte=Fal
         options['constraints'] = {'spaces': 'off'}
     shared = {'blankDefaults': {'acceptDecimal': True}} if decimaux else {}
     return {'rangement': {'noeud': noeud, 'point': point}, 'title': title,
-            'description': description, 'grades': ['1_SPE'], 'level': level, 'delay': 30,
+            'description': description, 'grades': ['2'] if point.startswith('2-') else ['1_SPE'], 'level': level, 'delay': 30,
             'status': 'draft', 'options': options, 'shared': shared, 'variations': variations,
             'testSpecs': specs}
 
