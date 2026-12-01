@@ -134,3 +134,100 @@ describe('ChapterSectionsEditor — séries de chapitre', () => {
 		expect(champ(form, 'chapterSeriesId')).toBe(LIEN);
 	});
 });
+
+describe('ChapterSectionsEditor — zone « Je vérifie que j’ai compris »', () => {
+	const COURS = '77777777-7777-4777-8777-777777777771';
+	const METHODE = '77777777-7777-4777-8777-777777777772';
+	const AUTRE_PARTIE = '77777777-7777-4777-8777-777777777773';
+
+	function seriesTypees(): ChapterSeries[] {
+		return [
+			// Rangée en base dans « Méthodes » : la zone la prend quand même (le type décide).
+			serie({
+				id: METHODE,
+				title: '1ère Spé · Arbres · Méthodes',
+				seriesType: 'methods',
+				groupName: 'Arbres pondérés',
+				partName: 'Probabilités conditionnelles',
+				sectionId: METHODES
+			}),
+			serie({
+				id: COURS,
+				title: '1ère Spé · Arbres · Cours',
+				seriesType: 'course',
+				groupName: 'Arbres pondérés',
+				partName: 'Probabilités conditionnelles',
+				sectionId: null
+			}),
+			serie({
+				id: AUTRE_PARTIE,
+				title: '1ère Spé · Espérance · Applications',
+				seriesType: 'applications',
+				groupName: 'Espérance',
+				partName: 'Variables aléatoires',
+				sectionId: null
+			})
+		];
+	}
+
+	function zone(racine: HTMLElement): HTMLElement | null {
+		return racine.querySelector<HTMLElement>('[data-zone="bloc-verification"]');
+	}
+
+	it('une série typée quitte sa section et « Non classé » pour la zone', async () => {
+		const racine = await rendre([...seriesTypees(), serie()]);
+		const listes = racine.querySelectorAll('[role="list"]');
+		// [1] = Méthodes, [2] = Non classé : ni l’une ni l’autre n’a de série typée
+		expect(listes[1].textContent).not.toContain('1ère Spé');
+		expect(listes[2].textContent).not.toContain('1ère Spé');
+		// La série sans type reste dans sa section
+		expect(listes[1].textContent).toContain('Étude de fonction — méthode');
+		expect(zone(racine)?.textContent).toContain('Je vérifie que j’ai compris');
+		expect(zone(racine)?.textContent).toContain('1ère Spé · Arbres · Méthodes');
+	});
+
+	it('rangée comme chez l’élève : parties, groupes, Cours avant Méthodes', async () => {
+		const racine = await rendre(seriesTypees());
+		const texte = zone(racine)?.textContent ?? '';
+		expect(texte).toContain('Probabilités conditionnelles');
+		expect(texte).toContain('Variables aléatoires');
+		expect(texte).toContain('Arbres pondérés');
+		expect(texte.indexOf('Arbres · Cours')).toBeLessThan(texte.indexOf('Arbres · Méthodes'));
+		expect(texte.indexOf('Probabilités conditionnelles')).toBeLessThan(
+			texte.indexOf('Variables aléatoires')
+		);
+	});
+
+	it('sans glisser-déposer, mais avec ses gestes (forme, publication, retrait)', async () => {
+		const racine = await rendre(seriesTypees());
+		const z = zone(racine)!;
+		expect(z.querySelector('[role="list"]')).toBeNull();
+		const publier = z.querySelector<HTMLFormElement>('form[action="?/setPublication"]');
+		expect(champ(publier, 'itemId')).toBe(COURS);
+		expect(z.querySelector('form[action="?/setSeriesForm"]')).not.toBeNull();
+		expect(z.querySelector('form[action="?/unlinkSeries"]')).not.toBeNull();
+	});
+
+	it('aucune série typée → pas de zone', async () => {
+		const racine = await rendre([serie()]);
+		expect(zone(racine)).toBeNull();
+	});
+
+	it('dans un modèle de chapitre aussi', async () => {
+		const { container } = await render(ChapterSectionsEditor, {
+			templateId: CHAPITRE,
+			sections: [section(METHODES, 'Méthodes', 1)],
+			documents: [],
+			exercises: [],
+			checklistItems: [],
+			worksheets: [],
+			chapterSeries: seriesTypees(),
+			onAdd: () => {},
+			onEditChecklistItem: () => {}
+		});
+		const racine = container as HTMLElement;
+		expect(zone(racine)?.textContent).toContain('1ère Spé · Arbres · Cours');
+		const listes = racine.querySelectorAll('[role="list"]');
+		expect(listes[2].textContent).not.toContain('1ère Spé');
+	});
+});

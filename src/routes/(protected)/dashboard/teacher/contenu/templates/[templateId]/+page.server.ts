@@ -35,6 +35,7 @@ import { nextSectionOrder } from '#lib/server/chapter-sections.ts';
 import {
 	linkSeries,
 	listAvailableSeries,
+	readSeriesNotions,
 	setSeriesForm,
 	type AvailableSeries
 } from '#lib/server/chapter-series.ts';
@@ -70,12 +71,19 @@ import type {
 	TemplateWorksheet
 } from '#lib/types/chapter-templates.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { toSeriesType } from '#lib/validation/series-type.ts';
+import type { ChapterSeries } from '#lib/types/chapters.ts';
 
 // Types
 /** Ce que l'éditeur partagé lit en plus du contenu brut du modèle. */
 interface TemplateEditorData {
 	worksheets: (TemplateWorksheet & { title: string | null; status: string | null })[];
-	series: (TemplateSeries & { title: string | null })[];
+	/** Avec de quoi ranger une série typée dans la zone « Je vérifie que j'ai compris ». */
+	series: (TemplateSeries &
+		Pick<
+			ChapterSeries,
+			'title' | 'seriesType' | 'notion' | 'notionPart' | 'groupName' | 'partName'
+		>)[];
 	exerciseDetails: Record<string, { title: string | null }>;
 	availableExercises: { id: string; title: string | null }[];
 	availableWorksheets: { id: string; title: string | null }[];
@@ -168,7 +176,10 @@ async function enrichTemplateContent(
 			? supabase.from('worksheets').select('id, title, status').in('id', worksheetIds)
 			: Promise.resolve({ data: [], error: null }),
 		seriesIds.length > 0
-			? supabase.from('series').select('id, title').in('id', seriesIds)
+			? supabase
+					.from('series')
+					.select('id, title, series_type, notion_node_id, group_name, part_name')
+					.in('id', seriesIds)
 			: Promise.resolve({ data: [], error: null }),
 		supabase
 			.from('exercises')
@@ -197,6 +208,12 @@ async function enrichTemplateContent(
 
 	const ficheParId = new Map((fiches.data ?? []).map((f) => [f.id, f]));
 	const serieParId = new Map((series.data ?? []).map((s) => [s.id, s]));
+	// Une lecture des notions en échec ne fait pas tomber la page : les séries
+	// restent, rangées sans notion (`readSeriesNotions` journalise).
+	const notions = await readSeriesNotions(
+		(series.data ?? []).map((s) => s.notion_node_id),
+		supabase
+	);
 
 	return {
 		data: {
@@ -205,10 +222,19 @@ async function enrichTemplateContent(
 				title: ficheParId.get(w.worksheetId)?.title ?? null,
 				status: ficheParId.get(w.worksheetId)?.status ?? null
 			})),
-			series: content.series.map((s) => ({
-				...s,
-				title: serieParId.get(s.seriesId)?.title ?? null
-			})),
+			series: content.series.map((s) => {
+				const serie = serieParId.get(s.seriesId);
+				const notion = serie?.notion_node_id ? notions.get(serie.notion_node_id) : undefined;
+				return {
+					...s,
+					title: serie?.title ?? null,
+					seriesType: toSeriesType(serie?.series_type),
+					notion: notion ? { id: notion.id, name: notion.name } : null,
+					notionPart: notion?.part ?? null,
+					groupName: serie?.group_name ?? null,
+					partName: serie?.part_name ?? null
+				};
+			}),
 			exerciseDetails: Object.fromEntries(
 				(exercices.data ?? []).map((e) => [e.id, { title: e.title }])
 			),
