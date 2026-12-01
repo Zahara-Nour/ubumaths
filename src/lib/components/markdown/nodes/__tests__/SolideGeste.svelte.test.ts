@@ -499,6 +499,50 @@ describe('figure à geste avec droites, plans, segments, repère (outil n° 74)'
 		expect(correction.querySelectorAll('.solide-droite').length).toBeGreaterThanOrEqual(2);
 	});
 
+	it('deux points au même endroit (A et I) : les zones de toucher gardent leur taille', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: {
+				node: node(
+					'forme: repere 4 4 4',
+					'points: A (1 ; 0 ; 0), B (0 ; 3 ; 0)',
+					'tracer: vecteur OB'
+				),
+				answer: answerProbe().answer()
+			}
+		});
+		for (const zone of points(screen.container)) {
+			expect(Number(zone.getAttribute('r'))).toBeGreaterThan(0.1);
+		}
+	});
+
+	it('segments: seul et angles-droits: seul sont dessinés dans la figure à geste', async () => {
+		for (const line of ['segments: [AG]', 'angles-droits: AEG']) {
+			const screen = await render(SolideGeste, {
+				target: mainElement(),
+				props: {
+					node: node('forme: cube 4', 'sommets: A B C D E F G H', line, 'tracer: vecteur AB'),
+					answer: answerProbe().answer()
+				}
+			});
+			expect(screen.container.querySelectorAll('.solide-droite').length, line).toBeGreaterThan(0);
+		}
+	});
+
+	it('forme: repere : toucher A depuis O donne la réponse O/A, axes dessinés', async () => {
+		const { probe, answer } = answerProbe();
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: {
+				node: node('forme: repere 4 4 4', 'points: A (2 ; 1 ; 3)', 'tracer: vecteur OA depuis O'),
+				answer: answer()
+			}
+		});
+		expect(screen.container.querySelectorAll('.solide-graduation').length).toBeGreaterThan(0);
+		await userEvent.click(point(screen.container, 'A'));
+		await expect.poll(() => probe.value).toBe('O/A');
+	});
+
 	it('forme: repere : O, I, J, K et les points déclarés se touchent', async () => {
 		const screen = await render(SolideGeste, {
 			target: mainElement(),

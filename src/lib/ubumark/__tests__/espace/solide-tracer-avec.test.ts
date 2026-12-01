@@ -101,6 +101,22 @@ describe('```solide — tracer: avec un repère (comportement 16)', () => {
 		expect(buildSolideScene(s).arrows).toHaveLength(3);
 	});
 
+	it('corrigé PDF avec un repère : la flèche juste en couleur, les trois du repère en noir', () => {
+		const node = read(
+			'forme: cube 2',
+			'sommets: A B C D E F G H',
+			'repere: A ; AB, AD, AE',
+			'points: M (1 ; 0,5 ; 1)',
+			'tracer: vecteur AM depuis A'
+		);
+		const heads = (typst: string) =>
+			[...typst.matchAll(/polygon\(fill: (black|rgb\([^)]*\))/g)].map((m) => m[1]);
+		expect(heads(generateEspaceTypst(node))).toEqual(['black', 'black', 'black']);
+		const solved = heads(generateEspaceTypst(node, { solved: true }));
+		expect(solved.filter((h) => h === 'black')).toHaveLength(3);
+		expect(solved.filter((h) => h !== 'black')).toHaveLength(1);
+	});
+
 	it('forme: repere : O, I, J, K et les points déclarés se touchent', () => {
 		const s = spec(
 			'forme: repere 4 4 4',

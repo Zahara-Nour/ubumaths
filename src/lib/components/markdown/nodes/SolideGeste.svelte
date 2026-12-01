@@ -88,6 +88,8 @@
 	 * près du doigt, et celui de devant s'ils sont au même endroit (`solideTouchedPoint`)
 	 */
 	const HIT_MIN = 0.2;
+	/** Deux points à moins de cet écart (cm) à l'écran : au même endroit */
+	const SAME_SPOT = 1e-6;
 	/** Rayon (cm) de l'anneau qui montre qu'un point se touche, et du point choisi */
 	const RING_RADIUS = 0.15;
 	const CHOSEN_RADIUS = 0.2;
@@ -112,14 +114,16 @@
 	/**
 	 * Rayon des zones de toucher : HIT_RADIUS, réduit à la moitié de la plus petite distance
 	 * entre deux points à l'écran (pavé aplati, points déclarés serrés) — deux zones qui se
-	 * chevauchent donneraient le toucher à la dernière dessinée
+	 * chevauchent donneraient le toucher à la dernière dessinée. Deux points au même endroit
+	 * (A(1 ; 0 ; 0) et I d'un repère) ne comptent pas : ils rendraient toute la figure intouchable
 	 */
 	let hitRadius = $derived.by(() => {
 		const at = clickable.map((c) => solidePointAt(scene, c.index));
 		let radius = HIT_RADIUS;
 		for (let i = 0; i < at.length; i++) {
 			for (let j = i + 1; j < at.length; j++) {
-				radius = Math.min(radius, Math.hypot(at[i].x - at[j].x, at[i].y - at[j].y) / 2);
+				const gap = Math.hypot(at[i].x - at[j].x, at[i].y - at[j].y);
+				if (gap > SAME_SPOT) radius = Math.min(radius, gap / 2);
 			}
 		}
 		return rotatable ? Math.max(HIT_MIN, radius) : radius;

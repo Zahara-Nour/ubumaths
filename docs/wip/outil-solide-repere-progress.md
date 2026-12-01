@@ -11,10 +11,9 @@ status: outil 73 livré (#3502, 2026-12-01) ; outil 74 codé sur sa branche, PR 
 _Mis à jour le 2026-12-01, outil 74 commité sur sa branche, PR pas encore ouverte._
 
 - **État** : outil 74 codé, testé, vu à l'écran (§ 4) ; commit `4c19fe5f10` + fusion d'origin/main sur
-  `feat/outil-solide-repere-74`, **rien de poussé**. Tests verts (1 466 serveur, 56 navigateur), `check:incremental`
+  `feat/outil-solide-repere-74`, revue corrigée, PR ouverte. Tests verts (1 466 serveur, 56 navigateur), `check:incremental`
   0 erreur, cliquet tenu.
-- **Prochaine action** : revue `code-reviewer` (sonnet) lancée, rapport non lu → si perdu après `/clear`,
-  la relancer sur `git show 4c19fe5f10` ; corriger, puis push, PR, `pnpm pr:merger <n>`. Après merge, sur
+- **Prochaine action** : revue faite et corrigée (§ 4) ; PR ouverte, `pnpm pr:merger <n>` à suivre. Après merge, sur
   `main` : ligne 74 d'`outils-manquants.md` → « Livré » avec le n° de PR, et ce bloc.
 - **En attente de David** : avis sur les couleurs (§ 4, dernier point) — flèche de l'élève bleue comme les
   droites, flèche juste verte comme le premier plan. Captures : `.captures/outil74/` du worktree.
@@ -172,3 +171,8 @@ tourner: oui
 - **Vu à l'écran par la session** (capture du composant, Chromium) : l'exemple suivi, élève qui touche I, puis
   correction (A → K en vert, droite et plan redessinés). **À montrer à David** : la flèche de l'élève est bleue
   comme les droites (plus épaisse, avec ses points pleins), la flèche juste est verte comme le premier plan.
+- **Revue** (`code-reviewer`, sonnet) : aucun bloquant. **Corrigé** (test rouge avant) : deux points cliquables au
+  même endroit (A(1 ; 0 ; 0) et I) donnaient des zones de toucher de rayon 0 sur une figure fixe (`hitRadius`
+  ignore maintenant les paires confondues, `SAME_SPOT`). **Tests renforcés** : segments seuls et angles droits
+  seuls dessinés, corrigé PDF avec un repère (flèche juste en couleur, celles du repère en noir), clic sur un
+  repère sans solide (O/A) ; commentaire faux d'`espace-typst.ts` (« la juste est la dernière ») corrigé.
