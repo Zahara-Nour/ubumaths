@@ -44,33 +44,28 @@ function fakeClient(classNames: string[], archivedNames: string[] = []) {
 		from: vi.fn((table: string) => {
 			if (table === 'class_members') {
 				return {
-					select: (columns: string) => {
-						const filters: [string, unknown][] = [];
-						const chain = {
-							eq: (column: string, value: unknown) => {
-								filters.push([column, value]);
-								return chain;
-							},
-							then: (resolve: (value: unknown) => unknown) =>
-								Promise.resolve(
-									columns.includes('teacher_id')
-										? {
-												data: null,
-												error: {
-													code: '42703',
-													message: 'column classes_1.teacher_id does not exist'
-												}
+					// Deux filtres (élève, puis statut), le second est attendu.
+					select: (columns: string) => ({
+						eq: (column: string, value: unknown) => ({
+							eq: async (column2: string, value2: unknown) =>
+								columns.includes('teacher_id')
+									? {
+											data: null,
+											error: {
+												code: '42703',
+												message: 'column classes_1.teacher_id does not exist'
 											}
-										: {
-												data: memberships.filter((m) =>
-													filters.every(([column, value]) => m[column as keyof typeof m] === value)
-												),
-												error: null
-											}
-								).then(resolve)
-						};
-						return chain;
-					}
+										}
+									: {
+											data: memberships.filter(
+												(m) =>
+													m[column as keyof typeof m] === value &&
+													m[column2 as keyof typeof m] === value2
+											),
+											error: null
+										}
+						})
+					})
 				};
 			}
 			return {
