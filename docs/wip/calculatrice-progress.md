@@ -8,9 +8,9 @@
 _Mis à jour le 2026-12-01, journal ouvert._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Neuf choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Onze choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; en cours : n° 4, ce que le prof règle dans un modèle. Maquettes : https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
+  question à la fois** ; en cours : n° 5, le contenu de chaque application (applications tranchées, décision 11). Maquettes : https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : la réponse à la question en cours.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
@@ -93,14 +93,31 @@ l'Atelier, pour des maths bien écrites.
    calculatrice s'ouvre directement dedans, sans accueil ni « ‹ Applications » ; plusieurs →
    l'accueil, avec seulement celles-là ; page publique → toutes celles du préréglage. Elle rouvre
    toujours là où l'élève l'a laissée.
+10. **Ce que le prof règle dans un modèle : le préréglage (Collège / Lycée) et les applications
+    utiles, rien d'autre** (« oui »). Contexte dit par David : la calculatrice ne vient que dans
+    les modèles plus complexes (les questions travaillent d'abord le calcul mental) ; la
+    modularité sert à **alléger l'interface**, pas à interdire. Le reste s'allège tout seul : une
+    application → ouverture directe (décision 9) ; le clavier ne montre que les touches de
+    l'application ouverte ; le préréglage Collège n'a ni ln, ni exp, ni dérivée, ni lois. Écartés :
+    le réglage touche par touche ; des « familles » à retirer (fractions exactes, résoudre…),
+    pensées contre la triche — à ajouter seulement si un cas réel le demande.
+11. **Les applications de chaque préréglage** (« je valide ») :
+    - **Collège** : Calculs · Fonctions allégée (courbe, tableau de valeurs, lire une image ; ni
+      extremums, ni asymptotes, ni points remarquables automatiques) · Statistiques · Hasard
+      (nombre aléatoire, simulation, 4e-3e) ;
+    - **Lycée** : Calculs · Fonctions · Suites · Statistiques (dont deux variables : point moyen,
+      ajustement affine) · Probabilités (n!, k parmi n, binomiale) · Résoudre.
+      Pas de Hasard au lycée (simulation en Python au programme, Python déjà dans Chiphre) ; pas de
+      Résoudre au collège pour commencer (résoudre est ce qu'on y apprend ; l'habillage de la
+      décision 4 est prêt si un modèle réel le demande). Laissés de côté : Python, tableur,
+      régressions non affines, inférence, complexes, loi normale.
 
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.
 2. ~~Son allure~~ → décisions 6 et 8 (reste le n° 3).
 3. ~~Applications façon NumWorks~~ → décision 9.
-4. **Ce que le prof règle dans un modèle** : applications entières ou fonctions une à une
-   (exemple : Pythagore avec √ mais sans le solveur) ?
+4. ~~Ce que le prof règle dans un modèle~~ → décision 10.
 5. **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
    niveau, [guides-calculatrices-taches.md](guides-calculatrices-taches.md) et
    [guides-calculatrices-progress.md](guides-calculatrices-progress.md) § Liste des tâches) ;
