@@ -8,7 +8,8 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
-import { ObjectMemory, type ObjectStore } from '../object-memory';
+import { ObjectMemory } from '../object-memory';
+import { plainStore } from './rangement';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -72,19 +73,11 @@ describe('la mémoire range dans le rangement que l’outil lui prête', () => {
 	// ⚠️ Jusqu'à A6, les calculateurs lisent l'HÔTE, pas ce rangement : seuls des objets
 	// qui n'en ont pas besoin (en attente, vide) se jugent ici. Le reste : tests de l'Atelier.
 	it('un tableau ordinaire reçoit les états d’objets en attente ou vides, le compteur avance', () => {
-		const store: ObjectStore = { items: [], revision: 0 };
-		let after = 0;
-		const memory = new ObjectMemory(store, new Atelier(), {
-			afterStatuses: () => after++,
-			columnFor: () => undefined,
-			definitionChanged: () => {},
-			renamed: () => {},
-			removed: () => {}
-		});
+		const store = plainStore();
+		const memory = new ObjectMemory(store, new Atelier(), { definitionChanged: () => {} });
 		store.items.push(memory.build('g', 'function', 'k x'), memory.build('h', 'function', ''));
 		memory.recomputeAll();
 		expect(store.revision).toBe(1);
-		expect(after).toBe(1);
 		expect(memory.get('g')).toMatchObject({ status: 'pending', missing: [{ name: 'k' }] });
 		expect(memory.get('h')?.status).toBe('incomplete');
 		expect(memory.names).toEqual(['g', 'h']);

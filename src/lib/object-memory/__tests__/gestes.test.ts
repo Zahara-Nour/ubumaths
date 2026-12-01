@@ -9,25 +9,16 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { nameRejectionMessage } from '#lib/atelier/names.ts';
-import { ObjectMemory, type ObjectMemoryOwner, type ObjectStore } from '../object-memory';
+import { ObjectMemory, type ObjectMemoryOwner } from '../object-memory';
+import { plainStore } from './rangement';
 
-/** Une mémoire sur un tableau ordinaire, et le journal de ce dont l'outil est prévenu. */
-function bareMemory(columns: (number | undefined)[] = []) {
-	const store: ObjectStore = { items: [], revision: 0 };
+/** Une mémoire sur un rangement ordinaire, et le journal de ce dont l'outil est prévenu. */
+function bareMemory() {
+	const store = plainStore();
 	const told: string[] = [];
 	const owner: ObjectMemoryOwner = {
-		afterStatuses: () =>
-			told.push(
-				`états posés (${store.items.map((o) => o.name).join(' ')}), compteur ${store.revision}`
-			),
-		columnFor: (wanted) => {
-			told.push(`colonne voulue : ${wanted}`);
-			return columns.shift();
-		},
 		definitionChanged: (index) =>
-			told.push(`définition de ${store.items[index].name}, compteur ${store.revision}`),
-		renamed: (from, to) => told.push(`${from} devient ${to}, compteur ${store.revision}`),
-		removed: (names) => told.push(`partis : ${names.join(' ')}, compteur ${store.revision}`)
+			told.push(`définition de ${store.items[index].name}, compteur ${store.revision}`)
 	};
 	return { store, told, memory: new ObjectMemory(store, new Atelier(), owner) };
 }
@@ -61,18 +52,6 @@ describe('créer', () => {
 			message: '« t » est la variable de f(t) : choisis un autre nom.'
 		});
 	});
-
-	it('demande à l’outil la colonne d’une liste, et refuse quand il n’en a plus', () => {
-		const { store, told, memory } = bareMemory([4, undefined]);
-		const created = memory.create({ kind: 'list', name: 'L', definition: '', column: 7 });
-		expect(told[0]).toBe('colonne voulue : 7');
-		expect(created.ok && created.object.kind === 'list' && created.object.column).toBe(4);
-		expect(memory.create({ kind: 'list', name: 'M', definition: '' })).toEqual({
-			ok: false,
-			message: 'La grille est pleine : vide une colonne pour créer une liste.'
-		});
-		expect(store.items.map((o) => o.name)).toEqual(['L']);
-	});
 });
 
 describe('modifier', () => {
@@ -84,7 +63,9 @@ describe('modifier', () => {
 		const updated = memory.update('g', 'm x', 'text');
 		expect(updated.ok && updated.recomputed).toEqual(['h']);
 		expect(store.items[0].definition).toBe('m x');
-		expect(told).toEqual(['définition de g, compteur 2', 'états posés (g h), compteur 3']);
+		// L'outil est prévenu AVANT le recalcul, qui avance le compteur
+		expect(told).toEqual(['définition de g, compteur 2']);
+		expect(store.revision).toBe(3);
 	});
 
 	it('refuse un objet absent', () => {
@@ -106,7 +87,9 @@ describe('renommer', () => {
 			['p', 'k x'],
 			['h', 'p(x) + m']
 		]);
-		expect(told).toEqual(['g devient p, compteur 2', 'états posés (p h), compteur 3']);
+		// Renommer ne prévient plus l'outil : il a demandé le geste, il en lit le résultat
+		expect(told).toEqual([]);
+		expect(store.revision).toBe(3);
 	});
 
 	it('refuse un nom pris, sans rien toucher', () => {
@@ -128,7 +111,8 @@ describe('supprimer', () => {
 		told.length = 0;
 		expect(memory.remove('g')).toEqual({ ok: true, broken: ['h'] });
 		expect(store.items.map((o) => o.name)).toEqual(['h']);
-		expect(told).toEqual(['partis : g, compteur 2', 'états posés (h), compteur 3']);
+		expect(told).toEqual([]);
+		expect(store.revision).toBe(3);
 	});
 
 	it('en cascade : l’objet et ses dépendants, dans l’ordre des cartes', () => {
@@ -140,7 +124,8 @@ describe('supprimer', () => {
 		expect(memory.removalOf('g')).toEqual(['h']);
 		expect(memory.removeWithDependents('g')).toEqual({ ok: true, removed: ['g', 'h'] });
 		expect(store.items.map((o) => o.name)).toEqual(['p']);
-		expect(told).toEqual(['partis : g h, compteur 3', 'états posés (p), compteur 4']);
+		expect(told).toEqual([]);
+		expect(store.revision).toBe(4);
 	});
 
 	it('refuse un objet absent', () => {
@@ -160,7 +145,8 @@ describe('régler une suite', () => {
 		told.length = 0;
 		expect(memory.setSequence('u', { firstIndex: 2, firstTerm: 'a' })).toEqual({ ok: true });
 		expect(store.items[0]).toMatchObject({ firstIndex: 2, firstTerm: 'a' });
-		expect(told).toEqual(['définition de u, compteur 1', 'états posés (u), compteur 2']);
+		expect(told).toEqual(['définition de u, compteur 1']);
+		expect(store.revision).toBe(2);
 		expect(memory.setSequence('u', { firstTerm: 'u' })).toEqual({
 			ok: false,
 			message: 'Le premier terme de « u » ne peut pas être la suite elle-même.'

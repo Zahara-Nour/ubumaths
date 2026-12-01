@@ -8,9 +8,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après les questions de structure._
+_Mis à jour le 2026-12-01, PR de référentiel en revue._
 
-- **État** : structure tranchée (§ 3) · **Prochaine action** : phase 0 (fiches, page à cocher, question d'accès)
+- **État** : phase 0 validée, PR de référentiel en revue (§ 5) · **Prochaine action** : PR, merge, `db:migrate`, puis gros lot
   · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie`, `feat/automatismes-lycee-geometrie`.
 
@@ -40,3 +40,23 @@ point ⚙. Vérifiés en prod : `cfb4c692` (π ≈ 3,14 seulement), `fdd849f5` (
   un triangle rectangle avec un angle de 30°, 45° ou 60° (G03-2).
 - **S3 — lot** : les 17 cas en plus en variations de 12 publiés, un seul gros lot ; G03-10 (deux triangles
   rectangles qui partagent l'hypoténuse) en variation de `22d947f4`. Aucun point ⚙.
+
+## 4. Phase 0 (2026-12-01)
+
+Page à cocher : <https://claude.ai/artifact/LUwjsLiZdhsZyXd6Eyj2g3> (base `verdicts`, une entrée par fiche) ;
+copie : [automatismes-lycee-geometrie-fiches.md](automatismes-lycee-geometrie-fiches.md), générée avec la page
+par `questions/automatismes-lycee-geometrie-fiches.py` (gabarit : page de la phase 0 des fonctions). N1 longueur
+exacte avec un angle de 30°, 45° ou 60° (hors programme, 3 var.) · P1 à P12 : 20 variations de 12 modèles publiés
+· R rien. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà lisibles par tous).
+
+Verdict de David (2026-12-01) : « je valide tes recos », les 14 fiches telles quelles, question d'accès comprise
+(personne ne gagne d'accès). La base `verdicts` de la page est restée vide.
+
+## 5. PR de référentiel (2026-12-01)
+
+Worktree `../ubumaths-wt-automatismes-lycee-geometrie`, branche `feat/automatismes-lycee-geometrie`. Migration
+`20261201143242_automatismes_lycee_geometrie_renvois.sql` : 2-249 et 2-250 dans les sept listes (14 lignes), gardes
+« présents, non archivés, sans référence », rollback en commentaire. Prod relue par MCP avant : les deux points
+actifs, dans aucune liste. Test `automatismes-lycee-geometrie-renvois.test.ts` vu rouge sans l'`insert` (2
+échecs), vert avec ; fixtures des sept seeds, compteurs 1gen 161 → 163, ttechno 136 → 138. Intégration ciblée :
+9 fichiers, 42 tests verts. Revues `security-auditor` et `code-reviewer` en cours.
