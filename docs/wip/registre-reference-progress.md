@@ -3046,6 +3046,14 @@ registre des écarts, non corrigé (étape A = identique).
 
 ### Revue et vérifications
 
+- `code-reviewer` (Opus) : aucune différence de comportement (blocs lus des deux côtés : ordre
+  des refus, effets par rapport à `recomputeAll` et à `revision++`, étapes ouvertes, reçu,
+  `sweep`, graine relue, réactivité ; `charts` n'est lu par aucun calcul ; aucun appel interne de
+  la mémoire à `rename` / `remove`). Remarques appliquées : trois tests des diagrammes dans
+  `list-charts.test.ts` (renommer la liste ou la partenaire, renommage refusé, retirer le nom
+  d'une colonne — les deux premiers et le dernier vérifiés ROUGES en retirant les appels à
+  `#renameCharts` / `#removeCharts`) ; `cells` et `titles` en `readonly` ; deux en-têtes de
+  commentaire ; la graine relue ne recalcule pas, la grille pleine ne range rien.
 - `check:incremental` 0 erreur, cliquet tenu ; 8 079 tests serveur (`src/lib/atelier`,
   `object-memory`) ; 1 005 tests navigateur (`src/lib/components/atelier`, `src/lib/atelier`).
 - À l'écran : `pnpm test:verifs`, ordi-chrome, 9 fichiers de l'Atelier (données, annuler, cartes,

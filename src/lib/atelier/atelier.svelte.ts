@@ -386,10 +386,10 @@ export class Atelier {
 	 * sa liste (`grid.ts`) : chaque cellule a un seul propriétaire. Rangées avec
 	 * l'atelier (`serialize`), contrairement aux diagrammes.
 	 */
-	private cells = new SvelteMap<string, string>();
+	private readonly cells = new SvelteMap<string, string>();
 
 	/** Les titres des colonnes (T4), texte libre, de toute colonne — nommée ou non. */
-	private titles = new SvelteMap<number, string>();
+	private readonly titles = new SvelteMap<number, string>();
 
 	/**
 	 * La mise en forme de la grille (reprise de V4, 2026-10-18) : des zones, dans
@@ -458,8 +458,9 @@ export class Atelier {
 
 	/**
 	 * La mémoire des objets de CET atelier (ADR 0048) : les liens entre objets et
-	 * leurs états. Elle range dans `items` et compte dans `revision`, par le
-	 * rangement que l'atelier lui prête — le tableau reste réactif, elle l'ignore.
+	 * leurs états, les listes et les textes de la grille. Elle range dans `items`,
+	 * `cells`, `titles`, `#values` et compte dans `revision`, par le rangement que
+	 * l'atelier lui prête — tout reste réactif, elle l'ignore.
 	 */
 	#memory = new ObjectMemory(this.#ownStore(), this, {
 		definitionChanged: (index) => this.#dropImpossibleCobweb(index)

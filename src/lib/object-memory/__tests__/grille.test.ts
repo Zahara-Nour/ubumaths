@@ -140,6 +140,7 @@ describe('la colonne d’une liste neuve', () => {
 			ok: false,
 			message: 'La grille est pleine : vide une colonne pour créer une liste.'
 		});
+		expect(memory.objects).toEqual([]);
 	});
 });
 
@@ -223,8 +224,13 @@ describe('ce que la grille occupe', () => {
 		memory.editCells([{ column: 0, row: 1, text: '=ALEA()' }]);
 		expect(memory.randomCells).toBe(1);
 		const before = store.revision;
+		const drawn = store.cellValues;
+		// Une graine RELUE : posée telle quelle, ni compteur ni recalcul
 		memory.gridSeed = memory.gridSeed + 1;
 		expect(store.revision).toBe(before);
+		expect(store.cellValues).toBe(drawn);
+		// « Relancer » : le compteur avance. ⚠️ Le nouveau tirage ne se juge pas ici :
+		// jusqu'à A6 le calcul de la grille lit la graine de l'HÔTE (tests de l'Atelier)
 		memory.setSeed(memory.gridSeed + 1);
 		expect(store.revision).toBe(before + 1);
 	});

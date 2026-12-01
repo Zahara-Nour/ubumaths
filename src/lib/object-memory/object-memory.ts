@@ -10,9 +10,11 @@
  * ⚠️ En chantier (`registre-reference`, étape A) : sorti de la classe `Atelier`
  * à comportement identique. Ici depuis A1 : les liens, la construction d'un objet
  * (`build`) et le recalcul des états (`recomputeAll`). Depuis A2 : créer, modifier,
- * renommer, supprimer, régler une suite. La grille (A3), photo et restauration (A4),
- * l'affichage (A5) sont encore dans `atelier.svelte.ts`. Les calculateurs voisins (`engine.ts`,
- * `construction.ts`, `measures.ts`, `reciprocal.ts`) reçoivent encore l'`Atelier`
+ * renommer, supprimer, régler une suite. Depuis A3 : les listes et les textes de la
+ * grille (cellules, titres, formules). Photo et restauration (A4), l'affichage (A5)
+ * sont encore dans `atelier.svelte.ts`, la mise en forme et les diagrammes y restent.
+ * Les calculateurs voisins (`engine.ts`, `construction.ts`, `measures.ts`,
+ * `reciprocal.ts`, `formula.ts`) reçoivent encore l'`Atelier`
  * (`#host`) : ils recevront la mémoire en A6.
  */
 
