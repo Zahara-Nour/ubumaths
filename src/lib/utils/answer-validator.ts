@@ -352,12 +352,20 @@ function toNumericAnswer(userAnswer: string): number {
  */
 type InstanceWithBlankAnswers = QuestionInstance & { readonly blankAnswers?: readonly string[] };
 
-/** L'instance, avec les réponses de toutes ses cases dans l'ordre du modèle */
+/**
+ * L'instance, avec les réponses de toutes ses cases dans l'ordre du modèle : sans
+ * « x = » ni « ° » recopiés (comme la case jugée), LaTeX de la case de préférence
+ */
 function withBlankAnswers(
 	instance: QuestionInstance,
-	answers: readonly string[]
+	answers: string[],
+	latex: string[] | undefined
 ): InstanceWithBlankAnswers {
-	return { ...instance, blankAnswers: answers };
+	const clean = withoutCopiedDecorations(answers, instance, latex);
+	return {
+		...instance,
+		blankAnswers: clean.answers.map((answer, i) => clean.latex?.[i] || answer)
+	};
 }
 
 /** Valeur de chaque case (`case1` = indice 0) ; une case vide ou illisible : `undefined` */
@@ -2299,7 +2307,7 @@ export function validateBlanks(
 	// Figures de travail retirées AVANT toute règle : jamais notées (cf. graded-part.ts) ;
 	// réponses de TOUTES les cases gardées pour `case1`, `case2`… (numéros du modèle)
 	const part = gradedPart(
-		withBlankAnswers(fullInstance, allUserAnswersLatex ?? allUserAnswers),
+		withBlankAnswers(fullInstance, allUserAnswers, allUserAnswersLatex),
 		allUserAnswers,
 		allUserAnswersLatex
 	);
@@ -2969,7 +2977,7 @@ function detailBlanks(
 	// Figures de travail retirées AVANT toute règle (cf. graded-part.ts), remises à leur
 	// place ensuite : statut « vide », réponse = le tracé, marquées non notées
 	const part = gradedPart(
-		withBlankAnswers(fullInstance, allUserAnswersLatex ?? allUserAnswers),
+		withBlankAnswers(fullInstance, allUserAnswers, allUserAnswersLatex),
 		allUserAnswers,
 		allUserAnswersLatex
 	);

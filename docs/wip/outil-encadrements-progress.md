@@ -8,13 +8,16 @@ status: outil 81 livré (#3518) ; outil 80 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 de l'outil 80 posée._
+_Mis à jour le 2026-12-01, PR de l'outil 80 ouverte._
 
-- **État** : outil 81 livré (#3518) ; outil 80 : phase 0 écrite (§ Outil 80), rien de codé.
-- **Prochaine action** : tests rouges (`case1`, `case2` dans une règle `custom`), puis code.
-- **En attente de David** : rien (phase 0 tranchée).
-- **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; aujourd'hui une règle ne voit
-  que sa case (`evaluateValidationRules`, `answer-validator.ts`, contexte = `answer` seul).
+- **État** : outil 81 livré (#3518) ; outil 80 codé (`case1`, `case2`… dans une règle `custom`),
+  revue Opus faite et corrigée, PR ouverte (voir `gh pr list --head feat/outil-encadrements-80`).
+- **Prochaine action** : PR mergée → David fait `deploy:prod` → nouveau worktree pour la variation
+  « encadrement d'amplitude donnée » de 7d411132 (fiche `publies-7d411132-0`), migration de contenu,
+  relecture dans `/dev/modeles`, `db:migrate` seulement quand l'outil est dans `origin/production`.
+- **En attente de David** : `deploy:prod` après le merge de l'outil 80.
+- **Pièges en cours** : `caseN` non évaluable hors correction complète (`isBlankValueCorrect`) ;
+  une comparaison par règle `custom` (pas de « et »).
 - **Worktree / branche** : `../ubumaths-wt-outil-encadrements`, `feat/outil-encadrements-80`.
 
 ## Lot
@@ -99,3 +102,13 @@ n'avaient pas de recommandation : reposées, puis recommandations données, « j
 **3 : fractions acceptées** (comportement actuel des cases `rulesSuffice`, rien à coder) ;
 **4 : variation de 7d411132 dans ce chantier**, après l'outil : PR outil → `deploy:prod` par David
 → PR de la variation → `db:migrate` (modèle publié, outil d'abord en prod).
+
+### Code (2026-12-01)
+
+- `validation-rule-evaluator.ts` : `EvaluationContext.blankAnswers`, `substituteBlankAnswers`
+  (`caseN` → valeur ; case absente, vide ou illisible → règle non évaluable, case fausse).
+- `answer-validator.ts` : `withBlankAnswers` à l'entrée de `validateBlanks` / `detailBlanks`, avant
+  `gradedPart` (numéros du modèle, figures de travail comprises), « x = » et « ° » retirés.
+- Tests : `answer-validator-rules-other-blanks.test.ts` (15). Doc : `docs/systeme/questions.md` § règles.
+- Revue Opus : rien de bloquant ; corrigés : « x = 1 » / « 50° » illisibles pour `caseN`, repli
+  LaTeX → valeur case par case.

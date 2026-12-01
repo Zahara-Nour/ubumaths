@@ -141,6 +141,18 @@ describe('règle sur deux cases — limites', () => {
 		]);
 	});
 
+	it('« x = 1 » recopié dans la case 1 : `case1` vaut 1 (revue)', () => {
+		expect(statuses('x=1', '1{,}5')).toEqual(['correct', 'correct']);
+	});
+
+	it('LaTeX vide pour une case : sa valeur tapée sert à `case1`', () => {
+		const verdict = validateAnswerDetailed(createInstance(), {
+			values: ['1', '1.5'],
+			latex: ['', '1{,}5']
+		});
+		expect(verdict.blanks.map((b) => b.status)).toEqual(['correct', 'correct']);
+	});
+
 	it('une règle sans `caseN` ne change pas (une seule case)', () => {
 		const instance = createInstance([bound('1', LOWER_RULES)]);
 		expect(validateAnswer(['1'], instance, ['1'])).toMatchObject({ isCorrect: true });
