@@ -901,6 +901,132 @@
 		fill: var(--fg);
 		stroke: none;
 	}
+	/* Patron (Patron.svelte, PatronGeste.svelte) : face marquée grise ; en solution, la face
+	   attendue ou posée en vert */
+	.pat-dessin {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		margin: 0 auto;
+	}
+	.choix .pat-dessin {
+		max-width: min(100%, 3cm);
+	}
+	.pat-trait {
+		stroke: var(--fg);
+	}
+	.pat-marquee {
+		fill: color-mix(in srgb, var(--fg) 18%, transparent);
+		stroke: none;
+	}
+	.pat-attendue,
+	.pat-pose {
+		fill: color-mix(in srgb, var(--color-fig-vert) 45%, transparent);
+	}
+	.pat-attendue {
+		stroke: none;
+	}
+	.pat-point {
+		fill: var(--fg);
+		stroke: none;
+	}
+	.pat-carre {
+		fill: var(--surface);
+		stroke: var(--fg);
+	}
+	.pat-carre.pat-pose {
+		fill: color-mix(in srgb, var(--color-fig-vert) 45%, var(--surface));
+	}
+	.pat-emplacement {
+		fill: none;
+		stroke: color-mix(in srgb, var(--fg) 45%, var(--surface));
+	}
+	/* Robot (RobotQuadrillage.svelte) : case verte, cases grises, robot ; en solution, le trajet
+	   en pointillés ou le robot sur sa case d'arrivée */
+	.rb-dessin {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		margin: 0 auto;
+	}
+	.rb-case,
+	.rb-grise,
+	.rb-arrivee {
+		stroke: var(--muted);
+		stroke-width: 0.03;
+	}
+	.rb-case {
+		fill: var(--surface);
+	}
+	.rb-grise {
+		fill: var(--muted);
+		fill-opacity: 0.55;
+	}
+	.rb-arrivee {
+		fill: var(--color-fig-vert);
+		fill-opacity: 0.35;
+	}
+	.rb-rouge {
+		fill: #e53935;
+		fill-opacity: 0.4;
+	}
+	.rb-bleu {
+		fill: #1e88e5;
+		fill-opacity: 0.4;
+	}
+	.rb-jaune {
+		fill: #fdd835;
+		fill-opacity: 0.55;
+	}
+	.rb-orange {
+		fill: #fb8c00;
+		fill-opacity: 0.45;
+	}
+	.rb-violet {
+		fill: #8e24aa;
+		fill-opacity: 0.4;
+	}
+	.rb-lettre {
+		fill: var(--fg);
+		font-size: 0.28px;
+		font-weight: 700;
+	}
+	.rb-attendu {
+		fill: none;
+		stroke: var(--fg);
+		stroke-width: 0.06;
+		stroke-dasharray: 0.15 0.12;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		opacity: 0.7;
+	}
+	.rb-corps,
+	.rb-nez {
+		fill: var(--accent);
+	}
+	.rb-oeil {
+		fill: var(--surface);
+	}
+	.rb-antenne {
+		stroke: var(--accent);
+		stroke-width: 0.05;
+	}
+	.rb-estompe {
+		opacity: 0.55;
+	}
+	.rb-code {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 6px;
+	}
+	.rb-carte {
+		padding: 2px 8px;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		font-family: var(--mono);
+		font-size: 0.9rem;
+	}
 	/* Cubes (Cubes.svelte) : dessus le plus clair, côté le plus foncé, dans les deux thèmes */
 	.c-face {
 		stroke: var(--fg);
@@ -1336,7 +1462,7 @@
 	function exemple(e) {
 		const reponse = e.choices
 			? `<ul class="choix${e.choices.some((c) => c.content.startsWith('@@HTML@@')) ? ' dessins' : ''}">${e.choices.map((c) => `<li class="${c.bon ? 'bon' : ''}">${c.bon ? '✔ ' : ''}${c.content.startsWith('@@HTML@@') ? formules(c.content.slice(8)) : enLigne(c.content)}</li>`).join('')}</ul>`
-			: `<div class="attendu">Attendu, case par case : <b>${e.answer.split(' | ').map(maths).join(' | ')}</b></div>${e.solution ? `<div class="sol"><div class="attendu">Une construction juste (monnaie, collection : le moins d'objets, celle que montre la correction) :</div><div class="m-bloc">${formules(e.solution)}</div></div>` : ''}`;
+			: `<div class="attendu">Attendu, case par case : <b>${e.answer.split(' | ').map(maths).join(' | ')}</b></div>${e.solution ? `<div class="sol"><div class="attendu">Une réponse juste (monnaie, collection : le moins d'objets, celle que montre la correction ; robot : un code le plus court) :</div><div class="m-bloc">${formules(e.solution)}</div></div>` : ''}`;
 		return `<div class="ex"><div class="var">variation ${e.variation}</div><div class="enonce">${rendu(e.statement)}</div>${reponse}<ol class="corrige">${e.steps.map((s) => `<li>${s.includes('@@HTML@@') ? rendu(s) : etape(s)}</li>`).join('')}</ol></div>`;
 	}
 
