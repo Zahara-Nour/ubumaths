@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 16._
+_Mis à jour le 2026-12-01, après la décision 17._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Seize choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Dix-sept choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : le contenu de l'application **Hasard** (puis Suites, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
+  question à la fois** ; prochaine question : le contenu de l'application **Suites** (puis, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -145,6 +145,13 @@ l'Atelier, pour des maths bien écrites.
     nuage, point moyen, droite d'ajustement tracée, coefficient r (Tle complémentaires), calcul de y
     pour un x donné (interpoler, extrapoler). **Changement de variable** (z = ln y, TCOMP-323,
     TTECHNO-052) : plus tard, seulement si un modèle réel le demande.
+17. **Contenu de Hasard (collège seul)** (« je valide ») : tirer une fois un **entier entre a et
+    b**, raccourcis **dé** et **pièce** (pas de décimal entre 0 et 1). **Simuler** n répétitions
+    (10, 100, 1 000, 10 000 ou n tapé) d'un dé, d'une pièce, de la **somme de deux dés** ou d'une
+    **urne** (nombre de boules de chaque couleur) → tableau effectifs et fréquences par issue,
+    graphique de la fréquence d'une issue au fil des répétitions (stabilisation, 3e). Écartés :
+    la probabilité théorique affichée à côté (ce serait l'exercice) ; les expériences écrites
+    librement (sur cas réel seulement). Rien pour le registre : le tirage reste à la calculatrice.
 
 ## Choix à faire (un par un, avec David)
 
