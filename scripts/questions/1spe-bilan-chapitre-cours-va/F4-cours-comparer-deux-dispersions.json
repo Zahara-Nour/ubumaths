@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > variance et écart-type",
+		"point": "1SPE-350"
+	},
+	"title": "Cours : comparer la dispersion de deux lois",
+	"description": "L'écart type mesure la dispersion ; comparer deux lois sans calcul",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'écart type $\\sigma(X)$ d'une variable aléatoire $X$ mesure :\n\n```choix\n- la dispersion des valeurs de $X$ autour de son espérance\n- la valeur moyenne de $X$\n- la probabilité de la valeur la plus fréquente\n- l'écart entre la plus grande et la plus petite valeur de $X$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus les valeurs de $X$ s'écartent de $E(X)$, plus $\\sigma(X)$ est grand : l'écart type mesure la **dispersion** autour de l'espérance."
+				]
+			},
+			"hint": "L'écart type mesure à quel point les valeurs s'écartent de l'espérance."
+		},
+		{
+			"statement": "Voici les lois de deux variables aléatoires $X$ et $Y$, qui ont la même espérance ${{m}}$.\n\n| $x_i$ | ${{eval:m-d}}$ | ${{m}}$ | ${{eval:m+d}}$ |\n|---|---|---|---|\n| $P(X=x_i)$ | $0{,}25$ | $0{,}5$ | $0{,}25$ |\n\n| $y_i$ | ${{eval:m-D}}$ | ${{m}}$ | ${{eval:m+D}}$ |\n|---|---|---|---|\n| $P(Y=y_i)$ | $0{,}25$ | $0{,}5$ | $0{,}25$ |\n\nSans calcul, laquelle a le plus grand écart type ?\n\n```choix\n- $Y$\n- $X$\n- Elles ont le même écart type.\n- On ne peut pas savoir sans calculer.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..20"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "D",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs de $Y$ s'écartent davantage de l'espérance ${{m}}$ (avec les mêmes probabilités) : $Y$ est plus dispersée, son écart type est \\textcolor{{{color:primary.0}}}{\\text{le plus grand}}$."
+				]
+			},
+			"hint": "L'écart type mesure à quel point les valeurs s'écartent de l'espérance."
+		},
+		{
+			"statement": "Voici les lois de deux variables aléatoires $X$ et $Y$, qui ont la même espérance ${{m}}$.\n\n| $x_i$ | ${{eval:m-D}}$ | ${{m}}$ | ${{eval:m+D}}$ |\n|---|---|---|---|\n| $P(X=x_i)$ | $0{,}25$ | $0{,}5$ | $0{,}25$ |\n\n| $y_i$ | ${{eval:m-d}}$ | ${{m}}$ | ${{eval:m+d}}$ |\n|---|---|---|---|\n| $P(Y=y_i)$ | $0{,}25$ | $0{,}5$ | $0{,}25$ |\n\nSans calcul, laquelle a le plus grand écart type ?\n\n```choix\n- $X$\n- $Y$\n- Elles ont le même écart type.\n- On ne peut pas savoir sans calculer.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..20"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "D",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs de $X$ s'écartent davantage de l'espérance ${{m}}$ (avec les mêmes probabilités) : $X$ est plus dispersée, son écart type est \\textcolor{{{color:primary.0}}}{\\text{le plus grand}}$."
+				]
+			},
+			"hint": "L'écart type mesure à quel point les valeurs s'écartent de l'espérance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dispersion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyenne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : probabilité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : étendue",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Y",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"d": "1",
+				"D": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : X",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"d": "1",
+				"D": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"d": "1",
+				"D": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans calcul",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"d": "1",
+				"D": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "X",
+			"variationIndex": 2,
+			"variables": {
+				"m": "10",
+				"d": "2",
+				"D": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Y",
+			"variationIndex": 2,
+			"variables": {
+				"m": "10",
+				"d": "2",
+				"D": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même",
+			"variationIndex": 2,
+			"variables": {
+				"m": "10",
+				"d": "2",
+				"D": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans calcul",
+			"variationIndex": 2,
+			"variables": {
+				"m": "10",
+				"d": "2",
+				"D": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

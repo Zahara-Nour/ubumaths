@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Problème : jeu en deux tirages sans remise",
+	"description": "Loi du gain à l'aide d'un arbre (tirages sans remise), espérance du gain, mise équitable.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{n}}$ boules noires, indiscernables au toucher. Un joueur tire une boule au hasard, ne la remet pas, puis tire une deuxième boule. Il reçoit ${{a}}$ € s'il a tiré deux boules rouges, ${{b}}$ € s'il a tiré une seule boule rouge, et rien sinon. Pour jouer, il paie ${{m}}$ €.\n\nOn note $G$ le gain algébrique du joueur (en euros, mise déduite). Calcule $E(G)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(G)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "6..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*r*(r-1)+2*b*r*n)/((r+n)*(r+n-1))-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*r*r+2*b*r*n)/((r+n)*(r+n))-m}}",
+							"message": "Tu as fait comme si la première boule était remise : au deuxième tirage, il reste une boule de moins.",
+							"label": "Tirages avec remise"
+						},
+						{
+							"answer": "{{eval:(a*r*(r-1)+b*r*n)/((r+n)*(r+n-1))-m}}",
+							"message": "Une seule boule rouge, c'est deux chemins : rouge puis noire, et noire puis rouge.",
+							"label": "Un seul chemin pour une rouge"
+						},
+						{
+							"answer": "{{eval:(a*r*(r-1)+2*b*r*n)/((r+n)*(r+n-1))}}",
+							"message": "Tu as calculé l'espérance de la somme reçue : retire encore la mise.",
+							"label": "Mise oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'arbre des deux tirages :\n\n```probtree\nR:{{r}}/{{eval:r+n}}\n  R:{{eval:r-1}}/{{eval:r+n-1}}\n  N:{{n}}/{{eval:r+n-1}}\nN:{{n}}/{{eval:r+n}}\n  R:{{r}}/{{eval:r+n-1}}\n  N:{{eval:n-1}}/{{eval:r+n-1}}\n```",
+					"$P(\\text{deux rouges})=\\dfrac{ {{r}} }{ {{eval:r+n}} }\\times\\dfrac{ {{eval:r-1}} }{ {{eval:r+n-1}} }={{eval:r*(r-1)/((r+n)*(r+n-1))}}$ ; $P(\\text{une rouge})=\\dfrac{ {{r}} }{ {{eval:r+n}} }\\times\\dfrac{ {{n}} }{ {{eval:r+n-1}} }+\\dfrac{ {{n}} }{ {{eval:r+n}} }\\times\\dfrac{ {{r}} }{ {{eval:r+n-1}} }={{eval:2*r*n/((r+n)*(r+n-1))}}$.",
+					"Espérance de la somme reçue $X$ : $E(X)={{a}}\\times{{eval:r*(r-1)/((r+n)*(r+n-1))}}+{{b}}\\times{{eval:2*r*n/((r+n)*(r+n-1))}}={{eval:(a*r*(r-1)+2*b*r*n)/((r+n)*(r+n-1))}}$.",
+					"$G=X-{{m}}$, donc $E(G)=E(X)-{{m}}={{eval:(a*r*(r-1)+2*b*r*n)/((r+n)*(r+n-1))-m}}$."
+				]
+			},
+			"hint": "Fais l'arbre des deux tirages (sans remise), puis regroupe les chemins selon le nombre de boules rouges."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{n}}$ boules noires, indiscernables au toucher. Un joueur tire une boule au hasard, ne la remet pas, puis tire une deuxième boule. Il reçoit ${{a}}$ € s'il a tiré deux boules rouges, ${{b}}$ € s'il a tiré une seule boule rouge, et rien sinon. Pour jouer, il faut d'abord payer une mise de $m$ euros.\n\nQuelle mise $m$ rend le jeu équitable ? Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$m=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "6..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*r*(r-1)+2*b*r*n)/((r+n)*(r+n-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*r*r+2*b*r*n)/((r+n)*(r+n))}}",
+							"message": "Tu as fait comme si la première boule était remise : au deuxième tirage, il reste une boule de moins.",
+							"label": "Tirages avec remise"
+						},
+						{
+							"answer": "{{eval:(a*r*(r-1)+b*r*n)/((r+n)*(r+n-1))}}",
+							"message": "Une seule boule rouge, c'est deux chemins : rouge puis noire, et noire puis rouge.",
+							"label": "Un seul chemin pour une rouge"
+						},
+						{
+							"answer": "{{eval:(a+b)/2}}",
+							"message": "Tu as fait la moyenne des sommes sans tenir compte de leurs probabilités.",
+							"label": "Moyenne non pondérée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'arbre des deux tirages :\n\n```probtree\nR:{{r}}/{{eval:r+n}}\n  R:{{eval:r-1}}/{{eval:r+n-1}}\n  N:{{n}}/{{eval:r+n-1}}\nN:{{n}}/{{eval:r+n}}\n  R:{{r}}/{{eval:r+n-1}}\n  N:{{eval:n-1}}/{{eval:r+n-1}}\n```",
+					"$P(\\text{deux rouges})=\\dfrac{ {{r}} }{ {{eval:r+n}} }\\times\\dfrac{ {{eval:r-1}} }{ {{eval:r+n-1}} }={{eval:r*(r-1)/((r+n)*(r+n-1))}}$ ; $P(\\text{une rouge})=\\dfrac{ {{r}} }{ {{eval:r+n}} }\\times\\dfrac{ {{n}} }{ {{eval:r+n-1}} }+\\dfrac{ {{n}} }{ {{eval:r+n}} }\\times\\dfrac{ {{r}} }{ {{eval:r+n-1}} }={{eval:2*r*n/((r+n)*(r+n-1))}}$.",
+					"Espérance de la somme reçue $X$ : $E(X)={{a}}\\times{{eval:r*(r-1)/((r+n)*(r+n-1))}}+{{b}}\\times{{eval:2*r*n/((r+n)*(r+n-1))}}={{eval:(a*r*(r-1)+2*b*r*n)/((r+n)*(r+n-1))}}$.",
+					"$G=X-m$ : le jeu est équitable quand $E(G)=E(X)-m=0$, soit $m=E(X)={{eval:(a*r*(r-1)+2*b*r*n)/((r+n)*(r+n-1))}}$."
+				]
+			},
+			"hint": "Fais l'arbre des deux tirages (sans remise), puis regroupe les chemins selon le nombre de boules rouges."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "E(G) = 24/5 − 4 = 4/5",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3",
+				"m": "4"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal 0,8",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3",
+				"m": "4"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise : 126/25 − 4",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3",
+				"m": "4"
+			},
+			"answers": ["\\frac{26}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme si la première boule était remise : au deuxième tirage, il reste une boule de moins."
+			}
+		},
+		{
+			"description": "Un seul chemin : 39/10 − 4",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3",
+				"m": "4"
+			},
+			"answers": ["-\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule boule rouge, c'est deux chemins : rouge puis noire, et noire puis rouge."
+			}
+		},
+		{
+			"description": "Mise oubliée : 24/5",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3",
+				"m": "4"
+			},
+			"answers": ["\\frac{24}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'espérance de la somme reçue : retire encore la mise."
+			}
+		},
+		{
+			"description": "Mise équitable 24/5",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3"
+			},
+			"answers": ["\\frac{24}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décimal 4,8",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3"
+			},
+			"answers": ["4{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise : 126/25",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3"
+			},
+			"answers": ["\\frac{126}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait comme si la première boule était remise : au deuxième tirage, il reste une boule de moins."
+			}
+		},
+		{
+			"description": "Un seul chemin : 39/10",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3"
+			},
+			"answers": ["\\frac{39}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule boule rouge, c'est deux chemins : rouge puis noire, et noire puis rouge."
+			}
+		},
+		{
+			"description": "Moyenne non pondérée : 13/2",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"n": "2",
+				"a": "10",
+				"b": "3"
+			},
+			"answers": ["\\frac{13}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des sommes sans tenir compte de leurs probabilités."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

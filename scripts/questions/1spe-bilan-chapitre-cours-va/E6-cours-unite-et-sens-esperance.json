@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-349"
+	},
+	"title": "Cours : unité et sens de l'espérance",
+	"description": "L'espérance a l'unité de X et se lit comme une moyenne à long terme",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ est la masse, en grammes, d'une pomme prise au hasard dans une récolte. $E(X)$ s'exprime :\n\n```choix\n- en grammes\n- en grammes carrés\n- sans unité, c'est une probabilité\n- en pourcentage\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)$ est une moyenne des valeurs de $X$ : elle a la même unité que $X$, le gramme."
+				]
+			},
+			"hint": "L'espérance est une moyenne des valeurs de $X$."
+		},
+		{
+			"statement": "$X$ est la durée d'attente, en minutes, d'un client à un guichet, et $E(X)={{t}}$. Ce résultat signifie que :\n\n```choix\n- sur un grand nombre de clients, la durée d'attente moyenne est proche de ${{t}}$ minutes\n- chaque client attend ${{t}}$ minutes\n- la durée d'attente la plus probable est ${{t}}$ minutes\n- un client a une chance sur ${{t}}$ d'attendre\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'espérance est la moyenne des valeurs de $X$ que l'on obtiendrait sur un grand nombre de répétitions : ici, sur beaucoup de clients, l'attente moyenne est proche de ${{t}}$ minutes. Chaque client peut attendre plus ou moins."
+				]
+			},
+			"hint": "L'espérance est une moyenne des valeurs de $X$."
+		},
+		{
+			"statement": "L'espérance d'une variable aléatoire est une probabilité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $E(X)$ est une moyenne des **valeurs** de $X$ (un gain, une durée…), avec l'unité de $X$ ; elle peut dépasser $1$ ou être négative."
+				]
+			},
+			"hint": "L'espérance est une moyenne des valeurs de $X$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "grammes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : carrés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : probabilité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pourcentage",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "moyenne sur un grand nombre",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : chaque client",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus probable",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une chance sur",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

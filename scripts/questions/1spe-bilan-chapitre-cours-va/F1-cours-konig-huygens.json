@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > variance et écart-type",
+		"point": "1SPE-352"
+	},
+	"title": "Cours : formule de König-Huygens",
+	"description": "V(X) = E(X²) − E(X)²",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour toute variable aléatoire $X$, la formule de König-Huygens s'écrit :\n\n```choix\n- $V(X)=E\\left(X^2\\right)-\\left(E(X)\\right)^2$\n- $V(X)=\\left(E(X)\\right)^2-E\\left(X^2\\right)$\n- $V(X)=E\\left(X^2\\right)+\\left(E(X)\\right)^2$\n- $V(X)=E\\left(X^2\\right)-E(X)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(X)=E\\left(X^2\\right)-\\left(E(X)\\right)^2$ : la moyenne des carrés moins le carré de la moyenne."
+				]
+			},
+			"hint": "La formule de König-Huygens : la variance est « la moyenne des carrés moins le carré de la moyenne »."
+		},
+		{
+			"statement": "Pour toute variable aléatoire $X$, $E\\left(X^2\\right)=\\left(E(X)\\right)^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : leur différence est la variance $V(X)$, qui n'est nulle que si $X$ est constante. Avec $X$ valant $0$ ou $2$ avec probabilité $\\dfrac{1}{2}$ : $E\\left(X^2\\right)=2$ et $\\left(E(X)\\right)^2=1$."
+				]
+			},
+			"hint": "La formule de König-Huygens : la variance est « la moyenne des carrés moins le carré de la moyenne »."
+		},
+		{
+			"statement": "Une variable aléatoire $X$ vérifie $E(X)={{u}}$ et $E\\left(X^2\\right)={{s}}$.\n\nCalcule $V(X)$.\n\n$V(X)=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..6"
+				},
+				{
+					"name": "v",
+					"expression": "1..20"
+				},
+				{
+					"name": "s",
+					"expression": "{{eval:u^2+v}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s-u^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s-u}}",
+							"message": "Tu as retiré l'espérance sans l'élever au carré.",
+							"label": "Espérance non élevée au carré"
+						},
+						{
+							"answer": "{{eval:u^2-s}}",
+							"message": "Tu as fait la soustraction dans l'autre sens : une variance est positive.",
+							"label": "Soustraction à l'envers"
+						},
+						{
+							"answer": "{{eval:s-2*u}}",
+							"message": "Tu as multiplié l'espérance par $2$ au lieu de l'élever au carré.",
+							"label": "Double au lieu du carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après la formule de König-Huygens, $V(X)=E\\left(X^2\\right)-\\left(E(X)\\right)^2={{s}}-{{u}}^2={{s}}-{{eval:u^2}}=\\textcolor{{{color:primary.0}}}{ {{eval:s-u^2}} }$."
+				]
+			},
+			"hint": "La formule de König-Huygens : la variance est « la moyenne des carrés moins le carré de la moyenne »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "formule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : envers",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"v": "5",
+				"s": "21"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans carré",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"v": "5",
+				"s": "21"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré l'espérance sans l'élever au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : envers",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"v": "5",
+				"s": "21"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la soustraction dans l'autre sens : une variance est positive."
+			}
+		},
+		{
+			"description": "Erreur prévue : double",
+			"variationIndex": 2,
+			"variables": {
+				"u": "4",
+				"v": "5",
+				"s": "21"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'espérance par $2$ au lieu de l'élever au carré."
+			}
+		}
+	]
+}

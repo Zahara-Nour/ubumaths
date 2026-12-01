@@ -1,0 +1,182 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Cours : probabilité du contraire sachant A",
+	"description": "Question de cours : P_A(B̄) = 1 − P_A(B)",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $A$ et $B$ deux évènements, avec $P(A)\\neq0$. Alors $P_A(\\overline{B})$ est égal à :\n\n```choix\n- $1-P_A(B)$\n- $1-P(B)$\n- $P_{\\overline{A}}(B)$\n- $1-P_{\\overline{A}}(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sachant $A$, on a $P_A(B)+P_A(\\overline{B})=1$, donc $P_A(\\overline{B})=1-P_A(B)$."
+				]
+			},
+			"hint": "Sachant $A$, l'évènement $B$ est réalisé ou ne l'est pas : les deux probabilités sachant $A$ ont pour somme $1$."
+		},
+		{
+			"statement": "On sait que $P(A)={{eval:a/10;d}}$ et $P_A(B)={{eval:b/10;d}}$.\n\nCalcule $P_A(\\overline{B})$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(\\overline{B})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "b != 5", "a+b != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-b/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/10}}",
+							"message": "Tu as recopié la probabilité de $B$ sachant $A$ : on demande celle de son contraire.",
+							"label": "P_A(B) recopiée"
+						},
+						{
+							"answer": "{{eval:1-a/10}}",
+							"message": "Tu as pris le contraire de $A$ : la condition reste $A$, c'est $B$ qu'on remplace par son contraire.",
+							"label": "Contraire de A"
+						},
+						{
+							"answer": "{{eval:a*(10-b)/100}}",
+							"message": "Tu as calculé la probabilité de « $A$ et non $B$ » : sachant $A$, on ne multiplie pas par la probabilité de $A$.",
+							"label": "Intersection au lieu du conditionnel"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Sachant $A$, $P_A(\\overline{B})=1-P_A(B)=1-{{eval:b/10;d}}={{eval:1-b/10;d}}$."]
+			},
+			"hint": "Sachant $A$, l'évènement $B$ est réalisé ou ne l'est pas : les deux probabilités sachant $A$ ont pour somme $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1 − P_A(B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : contraire de P(B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : condition changée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise formule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,7",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "7/10",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P_A(B) recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la probabilité de $B$ sachant $A$ : on demande celle de son contraire."
+			}
+		},
+		{
+			"description": "Erreur : contraire de A",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le contraire de $A$ : la condition reste $A$, c'est $B$ qu'on remplace par son contraire."
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["0{,}28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de « $A$ et non $B$ » : sachant $A$, on ne multiplie pas par la probabilité de $A$."
+			}
+		}
+	]
+}

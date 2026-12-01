@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Cours : vrai ou faux sur la probabilité conditionnelle",
+	"description": "Question de cours : propriétés de P_A(B)",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous évènements $A$ et $B$ de probabilités non nulles, $P_A(B)=P_B(A)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ et $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$ n'ont pas le même dénominateur. Exemple : parmi les malades, presque tous ont un test positif ; parmi les tests positifs, il peut y avoir peu de malades."
+				]
+			},
+			"hint": "Compare les dénominateurs des deux quotients."
+		},
+		{
+			"statement": "Si $P(A)\\neq0$, alors $0\\leqslant P_A(B)\\leqslant1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $P_A(B)$ est une probabilité : $A\\cap B$ est inclus dans $A$, donc $P(A\\cap B)\\leqslant P(A)$."
+				]
+			},
+			"hint": "Compare $P(A\\cap B)$ et $P(A)$."
+		},
+		{
+			"statement": "Si $P(A)\\neq0$, alors $P_A(A)=1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $P_A(A)=\\dfrac{P(A\\cap A)}{P(A)}=\\dfrac{P(A)}{P(A)}=1$. Si l'on sait que $A$ est réalisé, $A$ est certain."
+				]
+			},
+			"hint": "Que vaut $A\\cap A$ ?"
+		},
+		{
+			"statement": "Si $A$ et $B$ sont incompatibles et $P(A)\\neq0$, alors $P_A(B)=0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $A\\cap B=\\varnothing$, donc $P(A\\cap B)=0$ et $P_A(B)=0$."
+				]
+			},
+			"hint": "Que vaut $P(A\\cap B)$ quand $A$ et $B$ sont incompatibles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

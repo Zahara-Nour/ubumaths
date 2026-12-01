@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-351"
+	},
+	"title": "Cours : linéarité de l'espérance",
+	"description": "E(aX + b) = aE(X) + b",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $X$ une variable aléatoire, $a$ et $b$ deux réels. $E(aX+b)$ est égale à :\n\n```choix\n- $aE(X)+b$\n- $aE(X)$\n- $a^2E(X)+b$\n- $E(X)+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Par linéarité de l'espérance, $E(aX+b)=aE(X)+b$."]
+			},
+			"hint": "Pense à un gain multiplié par $a$, puis augmenté de $b$ : que devient la moyenne ?"
+		},
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance $E(X)={{k}}$. On pose $Y={{a}}X{{if:b>0|+}}{{b}}$.\n\nCalcule $E(Y)$.\n\n$E(Y)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["b != 0", "a*k != k+b", "k+b != a*k+a*b", "a*k+b != a*(k+b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k}}",
+							"message": "Tu as oublié d'ajouter la constante.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "{{eval:k+b}}",
+							"message": "Tu as oublié de multiplier l'espérance par le coefficient.",
+							"label": "Coefficient oublié"
+						},
+						{
+							"answer": "{{eval:a*(k+b)}}",
+							"message": "Tu as aussi multiplié la constante : seul $X$ est multiplié par le coefficient.",
+							"label": "Constante multipliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité, $E(Y)={{a}}E(X){{if:b>0|+}}{{b}}={{a}}\\times{{k}}{{if:b>0|+}}{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*k+b}} }$."
+				]
+			},
+			"hint": "La linéarité de l'espérance : $E(aX+b)=aE(X)+b$."
+		},
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance $E(X)={{k}}$. On pose $Y={{b}}-{{a}}X$.\n\nCalcule $E(Y)$.\n\n$E(Y)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				}
+			],
+			"conditions": ["b != a*k", "-a*k != b-k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-a*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*k}}",
+							"message": "Tu as oublié d'ajouter la constante.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "{{eval:b-k}}",
+							"message": "Tu as oublié de multiplier l'espérance par le coefficient.",
+							"label": "Coefficient oublié"
+						},
+						{
+							"answer": "{{eval:a*k-b}}",
+							"message": "Tu as changé les signes : le résultat vaut la constante moins le coefficient fois l'espérance.",
+							"label": "Signes inversés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Y=-{{a}}X+{{b}}$ ; par linéarité, $E(Y)=-{{a}}E(X)+{{b}}=-{{a}}\\times{{k}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:b-a*k}} }$."
+				]
+			},
+			"hint": "La linéarité de l'espérance : $E(aX+b)=aE(X)+b$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "aE(X) + b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coefficient oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter la constante."
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier l'espérance par le coefficient."
+			}
+		},
+		{
+			"description": "Erreur prévue : constante multipliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as aussi multiplié la constante : seul $X$ est multiplié par le coefficient."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter la constante."
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier l'espérance par le coefficient."
+			}
+		},
+		{
+			"description": "Erreur prévue : signes",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "10"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé les signes : le résultat vaut la constante moins le coefficient fois l'espérance."
+			}
+		}
+	]
+}

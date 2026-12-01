@@ -1,0 +1,236 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-340"
+	},
+	"title": "Méthode : quand utiliser les probabilités totales ?",
+	"description": "Choisir entre un chemin (intersection) et la somme des chemins (probabilités totales).",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une usine fabrique des pièces sur deux machines $A$ et $B$. La machine $A$ fabrique ${{x}}\\,\\%$ des pièces. ${{y}}\\,\\%$ des pièces fabriquées par $A$ sont défectueuses, et ${{z}}\\,\\%$ de celles fabriquées par $B$. On choisit une pièce au hasard et on note $D$ l'évènement « la pièce est défectueuse ».\n\nOn cherche la probabilité que la pièce soit défectueuse. Quelle démarche faut-il suivre ?\n\n```choix\n- Additionner les probabilités des deux chemins qui mènent à $D$ (probabilités totales).\n- Additionner ${{eval:y/100;d}}$ et ${{eval:z/100;d}}$.\n- Prendre la probabilité du seul chemin « $A$ puis $D$ ».\n- Faire la moyenne de ${{eval:y/100;d}}$ et ${{eval:z/100;d}}$.\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "30..70"
+				},
+				{
+					"name": "y",
+					"expression": "2..6"
+				},
+				{
+					"name": "z",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["y != z", "x != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une pièce défectueuse vient de $A$ ou de $B$ : deux chemins mènent à $D$.",
+					"D'après la formule des probabilités totales, $P(D)=P(A)\\times P_A(D)+P(B)\\times P_B(D)$.",
+					"La moyenne simple ne tient pas compte de la part de chaque machine."
+				]
+			},
+			"hint": "Dessine l'arbre et repère les chemins qui réalisent l'évènement cherché."
+		},
+		{
+			"statement": "Une usine fabrique des pièces sur deux machines $A$ et $B$. La machine $A$ fabrique ${{x}}\\,\\%$ des pièces. ${{y}}\\,\\%$ des pièces fabriquées par $A$ sont défectueuses, et ${{z}}\\,\\%$ de celles fabriquées par $B$. On choisit une pièce au hasard et on note $D$ l'évènement « la pièce est défectueuse ».\n\nOn cherche la probabilité que la pièce soit défectueuse **et** fabriquée par $A$. Quelle démarche faut-il suivre ?\n\n```choix\n- Multiplier les probabilités le long du chemin « $A$ puis $D$ ».\n- Additionner les probabilités des deux chemins qui mènent à $D$.\n- Prendre ${{eval:y/100;d}}$, la probabilité écrite sur la branche de $A$ vers $D$.\n- Additionner ${{eval:x/100;d}}$ et ${{eval:y/100;d}}$.\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "30..70"
+				},
+				{
+					"name": "y",
+					"expression": "2..6"
+				},
+				{
+					"name": "z",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["y != z"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $P(A\\cap D)$ : un seul chemin, « $A$ puis $D$ ».",
+					"$P(A\\cap D)=P(A)\\times P_A(D)$ : on multiplie le long du chemin.",
+					"${{eval:y/100;d}}$ est $P_A(D)$, la probabilité de $D$ **parmi** les pièces de $A$."
+				]
+			},
+			"hint": "Dessine l'arbre et repère les chemins qui réalisent l'évènement cherché."
+		},
+		{
+			"statement": "Une usine fabrique des pièces sur trois machines $A$, $B$ et $C$. On connaît la part de chaque machine dans la production et, pour chacune, la proportion de pièces défectueuses. On choisit une pièce au hasard et on note $D$ l'évènement « la pièce est défectueuse ».\n\nPour calculer $P(D)$, quelle démarche faut-il suivre ?\n\n```choix\n- Additionner les probabilités des trois chemins qui mènent à $D$.\n- Additionner les trois proportions de pièces défectueuses.\n- Additionner les probabilités de deux chemins seulement : $D$ et $\\overline{D}$ suffisent.\n- Multiplier les trois proportions de pièces défectueuses.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$, $B$ et $C$ forment une partition de l'univers : trois chemins mènent à $D$.",
+					"$P(D)=P(A)\\,P_A(D)+P(B)\\,P_B(D)+P(C)\\,P_C(D)$."
+				]
+			},
+			"hint": "Combien de chemins de l'arbre mènent à $D$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

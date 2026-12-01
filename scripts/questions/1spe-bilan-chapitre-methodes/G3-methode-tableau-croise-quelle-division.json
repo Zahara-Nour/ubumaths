@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+		"point": "2-396"
+	},
+	"title": "Méthode : dans un tableau croisé, quelle division ?",
+	"description": "Choisir le quotient d'effectifs qui donne une probabilité conditionnelle ou une intersection.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves de première d'un lycée.\n\n|  | Externe | Demi-pensionnaire | Total |\n|---|---|---|---|\n| Fille | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| Garçon | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\nOn choisit un élève de première au hasard. Quel calcul donne la probabilité que l'élève soit demi-pensionnaire **sachant que** c'est une fille ?\n\n```choix\n- $\\dfrac{ {{b}} }{ {{eval:a+b}} }$\n- $\\dfrac{ {{b}} }{ {{eval:a+b+c+d}} }$\n- $\\dfrac{ {{b}} }{ {{eval:b+d}} }$\n- $\\dfrac{ {{eval:a+b}} }{ {{eval:a+b+c+d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..60"
+				},
+				{
+					"name": "b",
+					"expression": "20..60"
+				},
+				{
+					"name": "c",
+					"expression": "20..60"
+				},
+				{
+					"name": "d",
+					"expression": "20..60"
+				}
+			],
+			"conditions": ["a != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On se place parmi les ${{eval:a+b}}$ filles ; ${{b}}$ d'entre elles sont demi-pensionnaires.",
+					"La probabilité cherchée est donc $\\dfrac{ {{b}} }{ {{eval:a+b}} }$ (et non sur le total des élèves, ni sur le total des demi-pensionnaires)."
+				]
+			},
+			"hint": "Repère d'abord **dans quel groupe** on choisit : c'est son effectif qui va au dénominateur."
+		},
+		{
+			"statement": "Le tableau donne la répartition des élèves de première d'un lycée.\n\n|  | Externe | Demi-pensionnaire | Total |\n|---|---|---|---|\n| Fille | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| Garçon | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\nOn choisit un élève de première au hasard. Quel calcul donne la proportion de filles **parmi les** demi-pensionnaires ?\n\n```choix\n- $\\dfrac{ {{b}} }{ {{eval:b+d}} }$\n- $\\dfrac{ {{b}} }{ {{eval:a+b}} }$\n- $\\dfrac{ {{b}} }{ {{eval:a+b+c+d}} }$\n- $\\dfrac{ {{eval:b+d}} }{ {{eval:a+b+c+d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..60"
+				},
+				{
+					"name": "b",
+					"expression": "20..60"
+				},
+				{
+					"name": "c",
+					"expression": "20..60"
+				},
+				{
+					"name": "d",
+					"expression": "20..60"
+				}
+			],
+			"conditions": ["a != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On se place parmi les ${{eval:b+d}}$ demi-pensionnaires ; ${{b}}$ d'entre eux sont des filles.",
+					"La probabilité cherchée est donc $\\dfrac{ {{b}} }{ {{eval:b+d}} }$."
+				]
+			},
+			"hint": "Repère d'abord **dans quel groupe** on choisit : c'est son effectif qui va au dénominateur."
+		},
+		{
+			"statement": "Le tableau donne la répartition des élèves de première d'un lycée.\n\n|  | Externe | Demi-pensionnaire | Total |\n|---|---|---|---|\n| Fille | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| Garçon | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\nOn choisit un élève de première au hasard. Quel calcul donne la probabilité que l'élève soit une fille **et** soit demi-pensionnaire ?\n\n```choix\n- $\\dfrac{ {{b}} }{ {{eval:a+b+c+d}} }$\n- $\\dfrac{ {{b}} }{ {{eval:a+b}} }$\n- $\\dfrac{ {{b}} }{ {{eval:b+d}} }$\n- $\\dfrac{ {{eval:a+b}} }{ {{eval:a+b+c+d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..60"
+				},
+				{
+					"name": "b",
+					"expression": "20..60"
+				},
+				{
+					"name": "c",
+					"expression": "20..60"
+				},
+				{
+					"name": "d",
+					"expression": "20..60"
+				}
+			],
+			"conditions": ["a != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Et » : on ne se restreint à aucun groupe, on choisit parmi les ${{eval:a+b+c+d}}$ élèves.",
+					"${{b}}$ élèves sont à la fois des filles et des demi-pensionnaires : la probabilité est $\\dfrac{ {{b}} }{ {{eval:a+b+c+d}} }$."
+				]
+			},
+			"hint": "Dans « une fille **et** demi-pensionnaire », on ne se restreint à aucun groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "30",
+				"b": "45",
+				"c": "35",
+				"d": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

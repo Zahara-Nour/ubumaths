@@ -1,0 +1,109 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Méthode : trouver la mise qui rend un jeu équitable",
+	"description": "Choisir la démarche (E(G) en fonction de m, puis E(G) = 0) et en remettre les étapes dans l'ordre.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un jeu, on tire une boule au hasard dans une urne ; selon sa couleur, on reçoit une somme d'argent. Pour jouer, il faut d'abord payer une mise de $m$ euros. On cherche la mise $m$ qui rend le jeu équitable. Que fait-on ?\n\n```choix\n- On exprime l'espérance du gain algébrique $E(G)$ en fonction de $m$, puis on résout $E(G)=0$.\n- On prend pour $m$ la plus grosse somme que l'on peut recevoir.\n- On exprime $E(G)$ en fonction de $m$, puis on résout $E(G)=1$.\n- On prend pour $m$ la moyenne des sommes que l'on peut recevoir, sans tenir compte des probabilités.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Équitable signifie $E(G)=0$ : en moyenne, le joueur ne gagne ni ne perd.",
+					"Comme $G=X-m$ ($X$ : somme reçue), $E(G)=E(X)-m$, et $E(G)=0$ donne $m=E(X)$ : la moyenne **pondérée par les probabilités**."
+				]
+			},
+			"hint": "Que vaut l'espérance du gain algébrique d'un jeu équitable ?"
+		},
+		{
+			"statement": "Dans un jeu, on paie une mise de $m$ euros puis on reçoit une somme qui dépend du hasard. On cherche la mise qui rend le jeu équitable. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire les valeurs possibles du gain algébrique $G$ en fonction de $m$.\n- Donner la probabilité de chacune de ces valeurs : c'est la loi de $G$.\n- Calculer $E(G)$ en fonction de $m$.\n- Résoudre l'équation $E(G)=0$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le gain algébrique vaut « somme reçue moins $m$ » : ses valeurs dépendent de $m$.",
+					"On en donne la loi, on calcule $E(G)$, qui dépend de $m$, puis on résout $E(G)=0$."
+				]
+			},
+			"hint": "Pour résoudre $E(G)=0$, il faut d'abord savoir calculer $E(G)$ : que demande ce calcul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

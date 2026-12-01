@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1SPE-424"
+	},
+	"title": "Cours : comment justifier que deux évènements sont indépendants",
+	"description": "Question de cours : justifier l'indépendance (définition, arbre, conditionnelle)",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour justifier que deux évènements $A$ et $B$ sont indépendants, on peut :\n\n```choix\n- calculer $P(A\\cap B)$ et $P(A)\\times P(B)$, et vérifier qu'ils sont égaux\n- vérifier que $P(A\\cap B)=0$\n- vérifier que $P(A)+P(B)=1$\n- vérifier que $P(A)=P(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est la définition : $A$ et $B$ sont indépendants quand $P(A\\cap B)=P(A)\\times P(B)$."
+				]
+			},
+			"hint": "Reviens à la définition : $P(A\\cap B)=P(A)\\times P(B)$, ou $P_A(B)=P(B)$."
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n```\n\nQue peut-on dire des évènements $A$ et $B$ ?\n\n```choix\n- ils sont indépendants : $B$ a la même probabilité sachant $A$ et sachant $\\overline{A}$\n- ils sont incompatibles\n- on ne peut rien dire sans calculer $P(A\\cap B)$\n- ils ne sont pas indépendants, car $P(A)\\neq P(B)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P_A(B)=P_{\\overline{A}}(B)={{eval:b/10;d}}$, donc $P(B)={{eval:a/10;d}}\\times{{eval:b/10;d}}+{{eval:1-a/10;d}}\\times{{eval:b/10;d}}={{eval:b/10;d}}=P_A(B)$ : $A$ et $B$ sont indépendants."
+				]
+			},
+			"hint": "Reviens à la définition : $P(A\\cap B)=P(A)\\times P(B)$, ou $P_A(B)=P(B)$."
+		},
+		{
+			"statement": "Soit $A$ et $B$ deux évènements de probabilités non nulles. Coche chaque égalité qui suffit à prouver que $A$ et $B$ sont indépendants.\n\n```choix\nplusieurs: oui\n- $P(A\\cap B)=P(A)\\times P(B)$\n- $P_A(B)=P(B)$\n- $P_B(A)=P(A)$\n- $P(A\\cap B)=0$\n- $P_A(B)=P_B(A)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois premières égalités sont équivalentes (c'est la définition, écrite avec ou sans conditionnement). $P(A\\cap B)=0$ dit que $A$ et $B$ sont incompatibles ; $P_A(B)=P_B(A)$ dit seulement que $P(A)=P(B)$ quand $P(A\\cap B)\\neq0$."
+				]
+			},
+			"hint": "Reviens à la définition : $P(A\\cap B)=P(A)\\times P(B)$, ou $P_A(B)=P(B)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "définition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : incompatibles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mêmes probabilités",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "indépendants",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : incompatibles",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "trois égalités",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : incompatibles cochés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : incompatibles seuls",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : égalité des conditionnelles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

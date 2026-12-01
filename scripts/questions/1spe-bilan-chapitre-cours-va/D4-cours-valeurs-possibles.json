@@ -1,0 +1,235 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires",
+		"point": "1SPE-354"
+	},
+	"title": "Cours : valeurs possibles d'une variable aléatoire",
+	"description": "Donner les valeurs possibles d'une variable aléatoire en situation",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ fois une pièce et on note $X$ le nombre de Pile obtenus. Les valeurs possibles de $X$ sont :\n\n```choix\n- les entiers de $0$ à ${{n}}$\n- les entiers de $1$ à ${{n}}$\n- $0$ et ${{n}}$ seulement\n- les entiers de $0$ à ${{eval:2*n}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut n'obtenir aucun Pile ($X=0$) ou que des Pile ($X={{n}}$), et toutes les valeurs entre les deux : $X$ prend les entiers de \\textcolor{{{color:primary.0}}}{0}$ à $\\textcolor{{{color:primary.0}}}{ {{n}} }$."
+				]
+			},
+			"hint": "Cherche la plus petite et la plus grande valeur possibles, puis celles entre les deux."
+		},
+		{
+			"statement": "Pour jouer, on paie ${{m}}$ € puis on lance un dé équilibré : si on obtient $6$, on reçoit ${{a}}$ €, sinon on ne reçoit rien. On note $G$ le gain algébrique du joueur (ce qu'il reçoit moins ce qu'il a payé). Les valeurs possibles de $G$ sont :\n\n```choix\n- ${{eval:a-m}}$ et $-{{m}}$\n- ${{a}}$ et $0$\n- ${{a}}$ et $-{{m}}$\n- ${{eval:a-m}}$ et $0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..12"
+				},
+				{
+					"name": "m",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec un $6$ : $G={{a}}-{{m}}={{eval:a-m}}$. Sinon : $G=0-{{m}}=-{{m}}$.",
+					"Les valeurs de $G$ sont \\textcolor{{{color:primary.0}}}{ {{eval:a-m}} }$ et \\textcolor{{{color:primary.0}}}{-{{m}} }$ : le gain algébrique tient compte de la mise."
+				]
+			},
+			"hint": "Le gain algébrique retire toujours la mise de ce qu'on reçoit."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{v}}$ boules vertes. On tire au hasard deux boules, l'une après l'autre, sans remise. On note $X$ le nombre de boules rouges tirées. Les valeurs possibles de $X$ sont :\n\n```choix\n- $0$, $1$ et $2$\n- $1$ et $2$\n- les entiers de $0$ à ${{r}}$\n- $0$ et $2$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "v",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On tire deux boules : aucune, une ou deux peuvent être rouges (il y a au moins deux boules de chaque couleur). $X$ prend les valeurs \\textcolor{{{color:primary.0}}}{0}$, \\textcolor{{{color:primary.0}}}{1}$ et \\textcolor{{{color:primary.0}}}{2}$."
+				]
+			},
+			"hint": "Cherche la plus petite et la plus grande valeur possibles, puis celles entre les deux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "de 0 à n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans 0",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : extrêmes",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : double",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "gain algébrique",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans mise",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mélange",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : perte oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0, 1, 2",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans 0",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jusqu'à r",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans 1",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"v": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

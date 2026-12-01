@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-421"
+	},
+	"title": "Méthode : quels chemins additionner ?",
+	"description": "Cocher sur un arbre les chemins qui donnent une probabilité totale, ou le seul chemin d'une intersection.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n\\overline{A}:{{eval:1-a/10;d}}\n  B:{{eval:c/10;d}}\n  \\overline{B}:{{eval:1-c/10;d}}\n```\n\nPour calculer $P(\\overline{B})$ avec la formule des probabilités totales, quels chemins faut-il additionner ? Coche-les tous.\n\n```choix\nplusieurs: oui\n- $A$ puis $\\overline{B}$\n- $\\overline{A}$ puis $\\overline{B}$\n- $A$ puis $B$\n- $\\overline{A}$ puis $B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{B}$ se réalise avec $A$ ou avec $\\overline{A}$ : les chemins « $A$ puis $\\overline{B}$ » et « $\\overline{A}$ puis $\\overline{B}$ ».",
+					"$P(\\overline{B})=P(A\\cap\\overline{B})+P(\\overline{A}\\cap\\overline{B})$."
+				]
+			},
+			"hint": "Un chemin réalise l'évènement cherché quand il se termine par cet évènement."
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n\\overline{A}:{{eval:1-a/10;d}}\n  B:{{eval:c/10;d}}\n  \\overline{B}:{{eval:1-c/10;d}}\n```\n\nPour calculer $P(A\\cap\\overline{B})$, quels chemins faut-il prendre ? Coche-les tous.\n\n```choix\nplusieurs: oui\n- $A$ puis $\\overline{B}$\n- $\\overline{A}$ puis $\\overline{B}$\n- $A$ puis $B$\n- $\\overline{A}$ puis $B$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\cap\\overline{B}$ : $A$ **et** $\\overline{B}$, un seul chemin, « $A$ puis $\\overline{B}$ ».",
+					"On multiplie le long de ce chemin ; on n'additionne rien."
+				]
+			},
+			"hint": "Une intersection correspond à un seul chemin de l'arbre."
+		},
+		{
+			"statement": "Les évènements $A_1$, $A_2$ et $A_3$ forment une partition de l'univers.\n\n```probtree\nA_1:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\nA_2:{{eval:c/10;d}}\n  B:{{eval:d/10;d}}\n  \\overline{B}:{{eval:1-d/10;d}}\nA_3:{{eval:1-a/10-c/10;d}}\n  B:{{eval:f/10;d}}\n  \\overline{B}:{{eval:1-f/10;d}}\n```\n\nPour calculer $P(B)$, quels chemins faut-il additionner ? Coche-les tous.\n\n```choix\nplusieurs: oui\n- $A_1$ puis $B$\n- $A_2$ puis $B$\n- $A_3$ puis $B$\n- $A_1$ puis $\\overline{B}$\n- $A_3$ puis $\\overline{B}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a + c <= 8"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ se réalise avec $A_1$, $A_2$ ou $A_3$ : trois chemins se terminent par $B$.",
+					"$P(B)=P(A_1\\cap B)+P(A_2\\cap B)+P(A_3\\cap B)$."
+				]
+			},
+			"hint": "Un chemin réalise l'évènement cherché quand il se termine par cet évènement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Les deux chemins vers B barre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Incomplet : un seul des deux chemins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "unoptimal_form"
+			}
+		},
+		{
+			"description": "Erreur : chemins vers B",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["2;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les chemins par A",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les deux chemins vers B barre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les chemins par A",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Trois chemins vers B",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "4",
+				"b": "2",
+				"d": "5",
+				"f": "7"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Incomplet : deux chemins sur trois",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "4",
+				"b": "2",
+				"d": "5",
+				"f": "7"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "unoptimal_form"
+			}
+		},
+		{
+			"description": "Erreur : les chemins par A_1 et A_3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "4",
+				"b": "2",
+				"d": "5",
+				"f": "7"
+			},
+			"answers": ["0;2;3;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
