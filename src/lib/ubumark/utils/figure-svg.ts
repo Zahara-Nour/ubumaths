@@ -268,7 +268,13 @@ export function frameToSvg(
 		tickLabels: []
 	};
 	const r = (n: number) => Math.round(n * 100) / 100;
-	if (frame.grid?.dotted) {
+	if (frame.grid?.nodes) {
+		// Papier triangulaire ou hexagonal (outil 111) : les points du réseau
+		for (const n of frame.grid.nodes) {
+			const p = toPx(n.x, n.y);
+			out.gridDots.push({ cx: r(p.x), cy: r(p.y) });
+		}
+	} else if (frame.grid?.dotted) {
 		for (const x of frame.grid.xs) {
 			for (const y of frame.grid.ys) {
 				const p = toPx(x, y);

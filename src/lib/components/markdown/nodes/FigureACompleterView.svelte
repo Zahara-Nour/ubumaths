@@ -55,6 +55,7 @@
 <script lang="ts">
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
 	import type { FigureScene } from '#lib/ubumark/utils/figure-scene.ts';
+	import { isTriangularPaper, latticeNeighbor } from '#lib/ubumark/utils/figure-lattice.ts';
 	import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
 	// Inscrit aussi le calcul des positions du juge (effet de bord voulu, cf. positions.ts)
 	import {
@@ -958,7 +959,7 @@
 			const candidates = targets
 				? [...targets.points, ...targets.intersections]
 				: grid
-					? gridNodesNear(math, grid, radius, scene.viewport)
+					? gridNodesNear(math, grid, radius, scene.viewport, node.header.paper)
 					: [];
 			const end = snapArcEnd(drawing.arc, math, candidates, radius);
 			if (cursor) cursor = end;
@@ -982,7 +983,7 @@
 				else if (interactive) hint = { node, text: 'Touche d’abord une droite.' };
 				return;
 			}
-			const nearest = snapToGrid(math, grid, scene.viewport);
+			const nearest = snapToGrid(math, grid, scene.viewport, node.header.paper);
 			// Le curseur clavier (s'il est là) suit le dernier toucher
 			if (cursor) cursor = nearest;
 			tapAt(nearest);
@@ -1070,7 +1071,8 @@
 					y: (scene.viewport.yMin + scene.viewport.yMax) / 2
 				},
 				grid,
-				scene.viewport
+				scene.viewport,
+				node.header.paper
 			);
 		if (event.key === 'Enter' || event.key === ' ') {
 			event.preventDefault();
@@ -1081,7 +1083,8 @@
 		const move = ARROWS[event.key];
 		if (!move) return;
 		event.preventDefault();
-		const next = { x: at.x + move[0] * grid.x, y: at.y + move[1] * grid.y };
+		// Outil 111 : sur papier triangulaire, haut / bas = la rangée voisine
+		const next = latticeNeighbor(at, move, grid, node.header.paper);
 		const { xMin, xMax, yMin, yMax } = scene.viewport;
 		cursor = next.x >= xMin && next.x <= xMax && next.y >= yMin && next.y <= yMax ? next : at;
 		// Outil n° 84 : la mine du compas suit le curseur clavier
@@ -1095,7 +1098,12 @@
 			return;
 		}
 		const { xMin, xMax, yMin, yMax } = scene.viewport;
-		cursor = snapToGrid({ x: (xMin + xMax) / 2, y: (yMin + yMax) / 2 }, grid, scene.viewport);
+		cursor = snapToGrid(
+			{ x: (xMin + xMax) / 2, y: (yMin + yMax) / 2 },
+			grid,
+			scene.viewport,
+			node.header.paper
+		);
 	}
 
 	/** Annonce du lecteur d'écran : nœud du curseur (quadrillage), départ ou droite choisis */
@@ -1127,7 +1135,12 @@
 		const plural = count > 1 ? 's' : '';
 		const what =
 			tool === 'point' ? `point${plural} placé${plural}` : `trait${plural} tracé${plural}`;
-		return `Nœud ${cursor.x} ; ${cursor.y}${drawing.start ? ', départ choisi' : ''}, ${count} ${what}`;
+		// Outil 111 : sur papier triangulaire, la rangée (l'ordonnée n'est pas un nombre rond)
+		const where =
+			grid && isTriangularPaper(node.header.paper)
+				? `Point ${Math.round(cursor.x * 100) / 100}, rangée ${Math.round(cursor.y / (grid.x * (Math.sqrt(3) / 2)))}`
+				: `Nœud ${cursor.x} ; ${cursor.y}`;
+		return `${where}${drawing.start ? ', départ choisi' : ''}, ${count} ${what}`;
 	});
 
 	function handlePointKey(event: KeyboardEvent, position: Position, scene: FigureScene) {

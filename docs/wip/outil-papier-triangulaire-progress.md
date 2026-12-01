@@ -1,7 +1,7 @@
 ---
 title: Chantier outil-papier-triangulaire — papier pointé triangulaire et hexagonal (outil 111)
 date: 2026-12-01
-status: phase 0 proposée, en attente de David
+status: phase 0 tranchée, code en cours
 ---
 
 # Chantier outil-papier-triangulaire
@@ -10,9 +10,9 @@ status: phase 0 proposée, en attente de David
 
 _Mis à jour le 2026-12-01, avant la première PR._
 
-- **État** : phase 0 de l'outil 111 proposée (ci-dessous), rien de codé.
-- **Prochaine action** : lire la réponse de David aux questions Q1 à Q4, puis tests rouges.
-- **En attente de David** : Q1 à Q4.
+- **État** : phase 0 tranchée (David suit les 4 recommandations, 2026-12-01), code en cours.
+- **Prochaine action** : tests rouges, puis code.
+- **En attente de David** : rien.
 - **Pièges en cours** : même module que `figure-rendu` (#3485) et `figure-controles` : `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-papier-triangulaire`, `feat/outil-papier-triangulaire`.
 
@@ -61,3 +61,9 @@ demi-pas. Hexagonal = le même réseau sans le centre de chaque hexagone (nid d'
   la même PR, elle se juge comme la symétrie centrale.
 - **Q4 — longueurs** : messages « 5 carreaux au lieu de 4 » → « 5 écarts entre deux points au lieu de 4 » ?
   Recommandé : oui (on garde le compte des écarts, pas des points, comme pour le pointé carré).
+
+### Décision (2026-12-01)
+
+David : « je te suis » — les quatre recommandations : `papier: triangulaire` / `hexagonal` (accents
+facultatifs) ; coordonnées habituelles (`sqrt(3)/2`) ; rotation de 60° / 120° dans la même PR ; « écarts entre
+deux points » pour les longueurs.

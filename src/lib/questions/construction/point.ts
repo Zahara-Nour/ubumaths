@@ -44,6 +44,7 @@ import {
 	type PointTranslation
 } from '#lib/ubumark/types/construction.ts';
 import { isDrawnPoint, type DrawnObject } from './answer';
+import { isLatticeNode, isTriangularPaper, paperName } from '#lib/ubumark/utils/figure-lattice.ts';
 import { basePointsOf, constructionOf, intersectTraits, isInFrame } from './instruments';
 import {
 	mediatriceSupportError,
@@ -208,9 +209,6 @@ export function isPointCheck(check: ConstructionCheck): check is PointCheck {
 }
 
 const near = (p: Position, q: Position, eps: number) => Math.hypot(p.x - q.x, p.y - q.y) <= eps;
-
-const isOnGrid = (value: number, step: number, eps: number) =>
-	Math.abs(value / step - Math.round(value / step)) * step <= eps;
 
 function expectedOf(check: PointCheck, expected: ExpectedPoints | undefined): Position {
 	if (!expected) {
@@ -521,14 +519,18 @@ export function assertPoints(
 				'Case « figure » : traits de la figure non fournis au juge (point)'
 			);
 		}
-		const { grid, window } = shapes;
+		const { grid, paper, window } = shapes;
 		if (window && !isInFrame(at, window)) {
 			throw new PointAuthorError(`${label} : le point attendu est hors de la fenêtre`);
 		}
 		if (!grid) assertPlainPaper(check, points, shapes, stepLines);
-		else if (!isOnGrid(at.x, grid.x, eps) || !isOnGrid(at.y, grid.y, eps)) {
+		else if (!isLatticeNode(at, grid, paper ?? 'quadrille', eps)) {
+			// Outil 111 : sur papier triangulaire ou hexagonal, les nœuds du réseau
+			const node = isTriangularPaper(paper)
+				? `un point du ${paperName(paper)}`
+				: 'un nœud du quadrillage';
 			throw new PointAuthorError(
-				`${label} : le point attendu n’est pas sur un nœud du quadrillage (l’élève ne peut pas l’atteindre)`
+				`${label} : le point attendu n’est pas sur ${node} (l’élève ne peut pas l’atteindre)`
 			);
 		}
 		const existing = [...points].find(([, p]) => near(p, at, eps));

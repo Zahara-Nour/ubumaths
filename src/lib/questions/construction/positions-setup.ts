@@ -158,6 +158,7 @@ export function figureShapes(scene: FigureScene, header: FigureHeader): FigureSh
 		circles,
 		vectors,
 		grid: header.grid,
+		paper: header.paper,
 		window: header.window
 	};
 }

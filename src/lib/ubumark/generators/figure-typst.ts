@@ -62,14 +62,15 @@ function frameToTypst(frame: FigureFrame, w: FigureWindow, cm: number): string[]
 	const p = (x: number, y: number) => `(${num(x)}, ${num(y)})`;
 	const out: string[] = [];
 	if (frame.grid?.dotted) {
-		// Papier pointé (outil 30) : un point par nœud, 0,5 mm de diamètre
+		// Papier pointé (outil 30) : un point par nœud, 0,5 mm de diamètre ; triangulaire ou
+		// hexagonal (outil 111) : les points du réseau
 		out.push('  // grille pointée');
-		for (const x of frame.grid.xs) {
-			for (const y of frame.grid.ys) {
-				out.push(
-					`  circle(${p(x, y)}, radius: ${num(FRAME_CM.gridDotRadius * cm)}, fill: luma(150), stroke: none)`
-				);
-			}
+		const { xs, ys } = frame.grid;
+		const nodes = frame.grid.nodes ?? xs.flatMap((x) => ys.map((y) => ({ x, y })));
+		for (const n of nodes) {
+			out.push(
+				`  circle(${p(n.x, n.y)}, radius: ${num(FRAME_CM.gridDotRadius * cm)}, fill: luma(150), stroke: none)`
+			);
 		}
 	} else if (frame.grid) {
 		out.push('  // grille');
