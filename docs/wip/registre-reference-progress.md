@@ -15,19 +15,21 @@ _Mis à jour le 2026-12-01, après #3516, PR « n entier » écrite mais PAS enc
 - **Prochaine action** : dans le worktree, `git merge origin/main`, lancer TOUTE la suite
   serveur (`pnpm test:server`), `pnpm types:cliquet`, `pnpm docs:check-a-jour --depuis
 origin/main`, puis ouvrir la PR et `pnpm pr:merger <n>` ; après le merge, barrer V158 et V160
-  au registre des écarts (sur `main`). Pas de nouvelle revue (faite). Ensuite `pnpm math`
+  au registre des écarts (sur `main`). Pas de nouvelle revue (faite). **Puis une petite PR**
+  (validée par David le 2026-12-01) : `.variations` de `sqrt(n)`, `ln(n)` par la fonction,
+  seulement quand le signe de u(n+1) − u(n) n'est pas trouvé et que la fonction est monotone
+  sur tout l'intervalle à partir du premier rang, sinon le refus ; la réponse dit la méthode
+  (« x ↦ √x est croissante sur [0 ; +∞[, donc u est croissante »). Ensuite `pnpm math`
   (étape 4).
-- **En attente de David** (posées le 2026-12-01, sans réponse, à reposer) : (a) suite avec un
-  trou (`u(n) = 1/(n-3)`) : étudiée après le trou avec une note (état actuel), ou rangs 0 à 2
-  comptés ? (b) `.variations` de `sqrt(n)`, `ln(n)` : ajouter le chemin « la fonction est
-  croissante sur [0 ; +∞[, donc u l'est », ou garder le refus ?
+- **En attente de David** : rien.
 - **Inscrits, non pris** : V161 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
   réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
   récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
   anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
   aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
   être calculé » ; Atelier : premier terme en fraction refusé (règle S1).
-- **Tranché — NE PAS reposer** : premier rang 0 sauf terme inexistant ; inéquations écrites
+- **Tranché — NE PAS reposer** : suite avec un trou (`1/(n-3)`) étudiée APRÈS le trou, avec
+  la note (2026-12-01) ; premier rang 0 sauf terme inexistant ; inéquations écrites
   `n ≥ 50`, `1 ≤ n ≤ 3` ; limite en +∞ sous la conclusion ; « trop grand pour être calculé » ;
   seuil `2^n > 100` → `n > … ≈ 6,64` ; décimal exact pour une suite écrite en décimaux ; « ≈ »
   devant une valeur exacte par hasard laissé ; `u(0) = a` sans valeur refusé ; calculatrice de
@@ -2590,6 +2592,8 @@ w(n) < 0` → `1 ≤ n ≤ 4`, `t(12)` → `≈ 1,04438888141315 × 10^1233`, `t
   refuse maintenant comme le registre, la réponse juste manque toujours ; Atelier : premier
   terme en fraction (`u(0) = 3/2`) refusé, règle S1, donc u₀ reste 0 (pas un bug, le registre
   l'accepte).
-- **Questions posées à David, sans réponse** (à reposer) : (a) suite avec un trou
-  (`1/(n-3)`) : étudiée après le trou, avec la note, ou rangs 0-2 comptés ? (b) second chemin de
-  `.variations` par la fonction (« x ↦ √x est croissante sur [0 ; +∞[, donc u l'est ») ?
+- **Réponses de David (2026-12-01, recos demandées puis « je valide »)** : (a) suite avec un
+  trou (`1/(n-3)`) : état actuel gardé, étudiée après le trou, avec la note ; (b) second chemin
+  de `.variations` par la fonction : oui, dans une petite PR à part après celle-ci, limité au
+  cas où le signe de la différence n'est pas trouvé et où la fonction est monotone sur tout
+  l'intervalle à partir du premier rang.
