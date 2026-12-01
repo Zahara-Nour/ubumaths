@@ -6,16 +6,19 @@ status: PR « n entier » mergée (#3540) ; ensuite .variations par la fonction,
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3540._
+_Mis à jour le 2026-12-01, après #3540, PR suivante en cours (non poussée)._
 
-- **État** : PR « n entier » mergée (#3540) : une suite s'étudie et se résout sur les rangs
-  entiers, termes d'une récurrence en valeur exacte, note de redéfinition dans l'Atelier. V158
-  et V160 barrés au registre des écarts. Pas déployée (aucun `deploy:prod` demandé).
-- **Prochaine action** : **une petite PR** (validée par David le 2026-12-01) : `.variations`
-  de `sqrt(n)`, `ln(n)` par la fonction, seulement quand le signe de u(n+1) − u(n) n'est pas
-  trouvé et que la fonction est monotone sur tout l'intervalle à partir du premier rang, sinon
-  le refus ; la réponse dit la méthode (« x ↦ √x est croissante sur [0 ; +∞[, donc u est
-  croissante »). Ensuite `pnpm math` (étape 4).
+- **État** : PR « n entier » mergée (#3540), pas déployée (aucun `deploy:prod` demandé).
+  PR « .variations par la fonction » : code, tests (`suites-n-entier.test.ts`, 79 verts),
+  doc `docs/systeme/mathast/README.md`, test d'écran `atelier-suites-ecriture.spec.ts`
+  commités sur la branche, **PAS poussés, PR pas ouverte** ; 10 264 tests Atelier + registre
+  verts, `check:incremental` à 0. Détail : section « PR « .variations par la fonction » » en bas.
+- **Prochaine action** : (1) lire le rapport du `code-reviewer` Opus lancé le 2026-12-01 sur
+  la branche (s'il est perdu, le relancer : chercher une conclusion FAUSSE du second chemin) et
+  corriger ; supprimer son dossier jetable `src/lib/mathAST/cli/core/__sonde__/` s'il traîne ;
+  (2) TOUTE la suite serveur, `pnpm types:cliquet`, `pnpm docs:check-a-jour --depuis
+origin/main` ; (3) un seul push, PR, `pnpm pr:merger` ; (4) dire à David les 3 écarts de la
+  section du bas. Ensuite `pnpm math` (étape 4).
 - **En attente de David** : rien.
 - **Inscrits, non pris** : V161 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
   réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
@@ -36,7 +39,8 @@ _Mis à jour le 2026-12-01, après #3540._
 pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais.
-- **Worktree / branche** : aucun (retirés au merge de #3540) ; à recréer depuis `origin/main`.
+- **Worktree / branche** : `../ubumaths-wt-registre-reference-variations`, branche
+  `feat/registre-variations-fonction` ; serveur de dev sur le port 5176 (à arrêter par le port).
 
 ---
 
@@ -2592,3 +2596,29 @@ w(n) < 0` → `1 ≤ n ≤ 4`, `t(12)` → `≈ 1,04438888141315 × 10^1233`, `t
   de `.variations` par la fonction : oui, dans une petite PR à part après celle-ci, limité au
   cas où le signe de la différence n'est pas trouvé et où la fonction est monotone sur tout
   l'intervalle à partir du premier rang.
+
+## PR « .variations par la fonction » (2026-12-01)
+
+Second chemin validé par David le 2026-12-01 (point (b) ci-dessus), `functionConclusion` dans
+`cli/core/sequence-variations.ts`, un seul code pour le registre et l'Atelier.
+
+- **Ordre** : signe de u(n+1) − u(n) ; sinon deux écarts contraires (« ni croissante ni
+  décroissante ») ; sinon la fonction x ↦ u(x) ; sinon le refus, inchangé.
+- **Quand la fonction conclut** : définie sur tout [premier rang ; +∞[ (ni trou ni point
+  exclu), zéros de la dérivée trouvés, même sens sur tout l'intervalle. Une dérivée nulle au
+  premier rang seulement est admise (`ln(n) - n` sur [1 ; +∞[). Garde-fou : 50 termes qui ne
+  contredisent pas le sens. Le rang de départ de la carte compte (`ln(n)/n` à partir du rang 3 :
+  décroissante).
+- **Réponse** : la fonction (`x ↦ √x`), plus la différence qui ne conclut pas ; note « x ↦ √x
+  est croissante sur [0 ; +∞[, donc u est croissante. Limite en +∞ : +∞. ».
+- **Sonde** (vitest jetable, 48 formules, chaque conclusion par la fonction comparée à 300
+  termes) : aucune conclusion fausse. Concluent : `sqrt(n)`, `ln(n)`, `3^n/n`, `ln(n) - n`,
+  `n - ln(n)`, `n ln(n)`, `sqrt(n^2+1)`, `sqrt(n+1) - sqrt(n)`, `1/ln(n)`, `exp(n)/n`,
+  `arctan(n)`, `exp(sqrt(n))`. Restent refusées : `sqrt(n) - n` et `n - sqrt(n)` (dérivée nulle
+  en 1/4), `n + sin(n)`, `1/(n-250)`, `ln(n-2,5)`, `(1+1/n)^n`, `n sin(1/n)`.
+- **Écarts avec le texte validé, à dire à David** : le signe de la dérivée est celui de l'étude
+  de fonction de `.variations`, lu sur des valeurs entre deux zéros trouvés (comme pour une
+  fonction) ; pas de limite dite pour `3^n/n` et `arctan(n)` (le moteur ne la trouve pas) ; un
+  produit s'écrit `x*ln(x)` dans la note.
+- **À l'écran** : `e2e/verifs/atelier-suites-ecriture.spec.ts` (réponse, note, refus de
+  `sqrt(n) - n`) ; capture lue pour `ln(n) - n`.
