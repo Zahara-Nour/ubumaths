@@ -5,13 +5,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, journal ouvert._
+_Mis à jour le 2026-12-01, après la décision 11._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
   plein de choses à choisir ensemble »). Onze choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; en cours : n° 5, le contenu de chaque application (applications tranchées, décision 11). Maquettes : https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **En attente de David** : la réponse à la question en cours.
+  question à la fois** ; en cours : contenu de l'application **Calculs** et « exact ou approché »
+  (n° 5 et 7), proposition posée à David, SANS réponse : voir § Proposition en attente. Maquettes :
+  https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
+- **En attente de David** : sa réponse à la proposition en attente (Calculs, exact / approché).
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
   « calc » »).
@@ -111,6 +113,19 @@ l'Atelier, pour des maths bien écrites.
       Résoudre au collège pour commencer (résoudre est ce qu'on y apprend ; l'habillage de la
       décision 4 est prêt si un modèle réel le demande). Laissés de côté : Python, tableur,
       régressions non affines, inférence, complexes, loi normale.
+
+## Proposition en attente (posée le 2026-12-01, pas de réponse)
+
+**Contenu de Calculs** — collège ET lycée : 4 opérations, priorités, parenthèses ; opposé « (−) »
+distinct de la soustraction ; fractions (résultat irréductible) ; puissances, carré, cube ; √, π ;
+notation scientifique (×10ⁿ) ; cos, sin, tan et réciproques (degrés au collège ; degrés ou radians
+au lycée) ; `Ans`. Collège seul : division euclidienne (quotient et reste), décomposition en
+facteurs premiers. Lycée seul : exp, ln, e ; racine n-ième, exposant réel ; valeur absolue ;
+variables et fonctions nommées dans un calcul. Écartés : log décimal, complexes, degrés-minutes-
+secondes, binaire. Variables au collège : proposé NON.
+
+**Exact ou approché** : proposé a) les deux toujours (`√34 ≈ 5,830952`, `3/4 = 0,75`), une seule
+valeur quand le résultat est décimal exact ; b) bascule par un bouton.
 
 ## Choix à faire (un par un, avec David)
 
