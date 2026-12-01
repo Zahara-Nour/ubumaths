@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-01, phase 0 (aucune PR)._
 
 - **État** : découpage validé par David (2026-12-01) ; inventaire des modèles existants fait (ci-dessous) ; rien de codé, aucune série composée
-- **Prochaine action** : réponses de David aux questions ouvertes (fin de journal), puis : liste des modèles à créer (Cours, Méthodes surtout) et phase 0 du code (retour de maîtrise + bloc par notion)
-- **En attente de David** : les 4 questions ouvertes
+- **Prochaine action** : dernières réponses de David, puis : liste des modèles à créer (Cours, Méthodes surtout) et phase 0 du code (retour de maîtrise + bloc par notion)
+- **En attente de David** : Q3 et deux précisions sur « deux réussites » (fin de journal)
 - **Pièges en cours** : « catégorie » est déjà pris (CONTEXT.md) → trouver un terme pour Cours / Méthodes / … ; les séries de chapitre existent déjà (`src/lib/server/chapter-series.ts`, forme choisie au rattachement, `published_at`) : ne rien refaire
 - **Worktree / branche** : aucun pour l'instant
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -78,12 +78,18 @@ Tous publiés. Ids courts (8 premiers caractères).
 **Bilan** : les applications sont couvertes. Il manque surtout les **Cours** (une seule carte, en 1re techno) et
 **toutes les Méthodes**.
 
-## Questions ouvertes (2026-12-01)
+## Réponses de David (2026-12-01)
 
-1. Quand un modèle est-il « réussi » ? Proposé : la dernière réponse est juste (plus exigeant : deux de suite).
-2. L'auto-évaluation des flash-cards compte-t-elle ? Proposé : oui (sinon une série Cours ne passe jamais au vert).
-3. Le prof voit-il aussi la maîtrise de chaque élève, ou l'élève seul ?
-4. Présentation dans le chapitre : A (une section par notion, rien à coder) ou B (bloc « Je vérifie que j'ai
-   compris », groupé par notion, à coder) ? Proposé : B.
-5. Terme pour Cours / Méthodes / … (« catégorie » est déjà pris) : proposé **type de série**.
-6. Proba conditionnelle · Applications : réutiliser les modèles de 2de (tableaux croisés) ou en écrire de 1re spé ?
+1. Un modèle est réussi après **deux réussites de suite**.
+2. L'auto-évaluation des flash-cards **compte**.
+3. Le prof voit-il la maîtrise ? → recommandation donnée (voir questions ouvertes), en attente.
+4. **Bloc à part** « Je vérifie que j'ai compris », groupé par notion (à coder).
+5. Terme : **type de série**.
+6. Pour composer les séries, on peut prendre des modèles **des programmes des années antérieures** s'ils sont adaptés.
+
+## Questions ouvertes (2026-12-01, suite)
+
+- Q3 : recommandation : l'élève voit sa maîtrise ; le prof voit, dans le chapitre, un tableau élèves × séries.
+- Les deux réussites comptent-elles d'où qu'elles viennent (travail libre, révision, contrôle) ou seulement dans la
+  série ? Proposé : d'où qu'elles viennent.
+- Deux réussites le même jour suffisent-elles, ou deux jours différents ? Proposé : deux jours différents.
