@@ -81,6 +81,82 @@
 					"Bus : $\\dfrac{ {{eval:360*c/d}} }{360} \\times {{eval:d*m}} = {{eval:c*m}}$ élèves."
 				]
 			}
+		},
+		{
+			"statement": "Dans un club de ${{eval:12*m}}$ adhérents, ${{eval:x1*m}}$ font du football, ${{eval:x2*m}}$ de la natation et les autres du tennis.\n\nQuel diagramme circulaire représente cette répartition ?\n\n````choix\n- ```circulaire\n  étiquettes: aucune\n  Football = {{x1}}\n  Natation = {{x2}}\n  Tennis = {{x3}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{y1}}\n  Natation = {{y2}}\n  Tennis = {{y3}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{z1}}\n  Natation = {{z2}}\n  Tennis = {{z3}}\n  ```\n- ```circulaire\n  étiquettes: aucune\n  Football = {{w1}}\n  Natation = {{w2}}\n  Tennis = {{w3}}\n  ```\n````",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..20"
+				},
+				{
+					"name": "t",
+					"expression": "0..8"
+				},
+				{
+					"name": "x1",
+					"expression": "{{if:t==0|6|{{if:t==1|6|{{if:t==2|4|{{if:t==3|4|{{if:t==4|2|{{if:t==5|2|{{if:t==6|6|{{if:t==7|3|3}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "x2",
+					"expression": "{{if:t==0|4|{{if:t==1|2|{{if:t==2|6|{{if:t==3|2|{{if:t==4|6|{{if:t==5|4|{{if:t==6|3|{{if:t==7|6|3}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "x3",
+					"expression": "{{if:t==0|2|{{if:t==1|4|{{if:t==2|2|{{if:t==3|6|{{if:t==4|4|{{if:t==5|6|{{if:t==6|3|{{if:t==7|3|6}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "y1",
+					"expression": "{{if:t==0|4|{{if:t==1|2|{{if:t==2|6|{{if:t==3|2|{{if:t==4|6|{{if:t==5|4|{{if:t==6|3|{{if:t==7|6|6}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "y2",
+					"expression": "{{if:t==0|6|{{if:t==1|6|{{if:t==2|4|{{if:t==3|4|{{if:t==4|2|{{if:t==5|2|{{if:t==6|6|{{if:t==7|3|3}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "y3",
+					"expression": "{{if:t==0|2|{{if:t==1|4|{{if:t==2|2|{{if:t==3|6|{{if:t==4|4|{{if:t==5|6|{{if:t==6|3|{{if:t==7|3|3}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "z1",
+					"expression": "{{if:t==0|6|{{if:t==1|6|{{if:t==2|4|{{if:t==3|4|{{if:t==4|2|{{if:t==5|2|{{if:t==6|3|{{if:t==7|3|3}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "z2",
+					"expression": "{{if:t==0|2|{{if:t==1|4|{{if:t==2|2|{{if:t==3|6|{{if:t==4|4|{{if:t==5|6|{{if:t==6|3|{{if:t==7|3|6}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "z3",
+					"expression": "{{if:t==0|4|{{if:t==1|2|{{if:t==2|6|{{if:t==3|2|{{if:t==4|6|{{if:t==5|4|{{if:t==6|6|{{if:t==7|6|3}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w1",
+					"expression": "{{if:t==0|6|{{if:t==1|6|{{if:t==2|3|{{if:t==3|3|{{if:t==4|3|{{if:t==5|3|{{if:t==6|6|{{if:t==7|4|4}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w2",
+					"expression": "{{if:t==0|3|{{if:t==1|3|{{if:t==2|6|{{if:t==3|3|{{if:t==4|6|{{if:t==5|3|{{if:t==6|4|{{if:t==7|6|2}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w3",
+					"expression": "{{if:t==0|3|{{if:t==1|3|{{if:t==2|3|{{if:t==3|6|{{if:t==4|3|{{if:t==5|6|{{if:t==6|2|{{if:t==7|2|6}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le club a ${{eval:12*m}}$ adhérents : chaque groupe représente la fraction $\\dfrac{\\text{effectif du groupe}}{\\text{effectif total}}$ du disque.",
+					"Football : $\\dfrac{ {{eval:x1*m}} }{ {{eval:12*m}} }={{if:x1==6|\\dfrac{1}{2} |{{if:x1==4|\\dfrac{1}{3} |{{if:x1==3|\\dfrac{1}{4} |\\dfrac{1}{6} }}}}}}$ ; natation : $\\dfrac{ {{eval:x2*m}} }{ {{eval:12*m}} }={{if:x2==6|\\dfrac{1}{2} |{{if:x2==4|\\dfrac{1}{3} |{{if:x2==3|\\dfrac{1}{4} |\\dfrac{1}{6} }}}}}}$ ; tennis (les autres) : $\\dfrac{ {{eval:x3*m}} }{ {{eval:12*m}} }={{if:x3==6|\\dfrac{1}{2} |{{if:x3==4|\\dfrac{1}{3} |{{if:x3==3|\\dfrac{1}{4} |\\dfrac{1}{6} }}}}}}$.",
+					"Le bon diagramme est celui où chaque secteur a cette part du disque, avec les bons sports :",
+					"```circulaire\nétiquettes: fractions\nFootball = {{x1}}\nNatation = {{x2}}\nTennis = {{x3}}\n```"
+				]
+			},
+			"hint": "Calcule la part de chaque sport dans le total (une fraction du disque), puis compare avec les secteurs de chaque diagramme, sport par sport."
 		}
 	],
 	"testSpecs": [
@@ -188,6 +264,294 @@
 			},
 			"description": "Bus : 150° de 36 élèves → 15",
 			"variationIndex": 1
+		},
+		{
+			"description": "Choix de diagramme, club de 60 : 6/4/2 sur 12 : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix de diagramme, club de 60 : 6/4/2 sur 12 : erreur secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix de diagramme, club de 60 : 6/4/2 sur 12 : erreur autres secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix de diagramme, club de 60 : 6/4/2 sur 12 : erreur quart pris pour un tiers (ou l'inverse)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Choix de diagramme, club de 108 : 4/2/6 sur 12 : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"m": "9",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix de diagramme, club de 108 : 4/2/6 sur 12 : erreur secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "9",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix de diagramme, club de 108 : 4/2/6 sur 12 : erreur autres secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "9",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix de diagramme, club de 108 : 4/2/6 sur 12 : erreur quart pris pour un tiers (ou l'inverse)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "9",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Choix de diagramme, club de 240 : 2/4/6 sur 12 : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"t": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix de diagramme, club de 240 : 2/4/6 sur 12 : erreur secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"t": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix de diagramme, club de 240 : 2/4/6 sur 12 : erreur autres secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"t": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix de diagramme, club de 240 : 2/4/6 sur 12 : erreur quart pris pour un tiers (ou l'inverse)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"t": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Choix de diagramme, club de 84 : 6/3/3 sur 12 : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"t": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix de diagramme, club de 84 : 6/3/3 sur 12 : erreur secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix de diagramme, club de 84 : 6/3/3 sur 12 : erreur autres secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix de diagramme, club de 84 : 6/3/3 sur 12 : erreur quart pris pour un tiers (ou l'inverse)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "7",
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Choix de diagramme, club de 144 : 3/3/6 sur 12 : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"t": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix de diagramme, club de 144 : 3/3/6 sur 12 : erreur secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"t": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix de diagramme, club de 144 : 3/3/6 sur 12 : erreur autres secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"t": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix de diagramme, club de 144 : 3/3/6 sur 12 : erreur quart pris pour un tiers (ou l'inverse)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"t": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Choix de diagramme, club de 180 : 3/6/3 sur 12 : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"t": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix de diagramme, club de 180 : 3/6/3 sur 12 : erreur secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"t": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix de diagramme, club de 180 : 3/6/3 sur 12 : erreur autres secteurs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"t": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix de diagramme, club de 180 : 3/6/3 sur 12 : erreur quart pris pour un tiers (ou l'inverse)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15",
+				"t": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
 		}
 	]
 }

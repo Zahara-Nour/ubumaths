@@ -452,6 +452,117 @@
 					"{{if:g==0|Au moins $75\\,\\%$ des notes de A sont inférieures ou égales à $Q_3 = {{q3a}}$, donc à ${{meb}}$|Au moins $50\\,\\%$ des notes de B sont supérieures ou égales à leur médiane ${{meb}}$, donc à ${{q3a}}$}} : au moins $\\textcolor{{{color:primary.0}}}{{{R}}\\,\\%}$."
 				]
 			}
+		},
+		{
+			"statement": "Les boîtes à moustaches ci-dessous résument les notes (sur $100$) de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 100, de 5 en 5\ntitre: Note sur 100\nClasse A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\nClasse B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\ndescription: Deux boîtes à moustaches, classes A et B.\n```\n\nQuelle phrase est juste ?\n\n```choix\nmelanger: non\n- Au moins $75\\,\\%$ des notes de la classe A sont inférieures ou égales à la médiane de la classe B.\n- Au moins une note de la classe B est plus petite que toutes les notes de la classe A.\n- Au moins une note de la classe A est plus grande que toutes les notes de la classe B.\n- Au moins $75\\,\\%$ des notes de la classe B sont supérieures ou égales à la médiane de la classe A.\n```",
+			"variables": [
+				{
+					"name": "m0a",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "g1a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4a",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1a",
+					"expression": "eval:(m0a)+5*(g1a)"
+				},
+				{
+					"name": "mea",
+					"expression": "eval:(q1a)+5*(g2a)"
+				},
+				{
+					"name": "q3a",
+					"expression": "eval:(mea)+5*(g3a)"
+				},
+				{
+					"name": "mxa",
+					"expression": "eval:(q3a)+5*(g4a)"
+				},
+				{
+					"name": "m0b",
+					"expression": "0|5|10|15|20|25|30"
+				},
+				{
+					"name": "g1b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4b",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1b",
+					"expression": "eval:(m0b)+5*(g1b)"
+				},
+				{
+					"name": "meb",
+					"expression": "eval:(q1b)+5*(g2b)"
+				},
+				{
+					"name": "q3b",
+					"expression": "eval:(meb)+5*(g3b)"
+				},
+				{
+					"name": "mxb",
+					"expression": "eval:(q3b)+5*(g4b)"
+				},
+				{
+					"name": "TA",
+					"expression": "eval:max(0,min(1,(meb)-(q3a)+1))"
+				},
+				{
+					"name": "TB",
+					"expression": "eval:max(0,min(1,(m0a)-(m0b)))"
+				},
+				{
+					"name": "TC",
+					"expression": "eval:max(0,min(1,(mxa)-(mxb)))"
+				},
+				{
+					"name": "TD",
+					"expression": "eval:max(0,min(1,(q1b)-(mea)+1))"
+				},
+				{
+					"name": "bonne",
+					"expression": "eval:TB+2*TC+3*TD"
+				}
+			],
+			"conditions": ["TA+TB+TC+TD >= 1", "TA+TB+TC+TD <= 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{bonne}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Classe A : minimum ${{m0a}}$, $Q_1={{q1a}}$, médiane ${{mea}}$, $Q_3={{q3a}}$, maximum ${{mxa}}$. Classe B : minimum ${{m0b}}$, $Q_1={{q1b}}$, médiane ${{meb}}$, $Q_3={{q3b}}$, maximum ${{mxb}}$.",
+					"Phrase 1 : le troisième quartile de A (${{q3a}}$) {{if:TA>0|ne dépasse pas|dépasse}} la médiane de B (${{meb}}$) : {{if:TA>0|vraie|fausse}}. Phrase 2 : le minimum de B (${{m0b}}$) {{if:TB>0|est plus petit que|n'est pas plus petit que}} celui de A (${{m0a}}$) : {{if:TB>0|vraie|fausse}}. Phrase 3 : le maximum de A (${{mxa}}$) {{if:TC>0|est plus grand que|n'est pas plus grand que}} celui de B (${{mxb}}$) : {{if:TC>0|vraie|fausse}}. Phrase 4 : le premier quartile de B (${{q1b}}$) {{if:TD>0|est supérieur ou égal à|est inférieur à}} la médiane de A (${{mea}}$) : {{if:TD>0|vraie|fausse}}.",
+					"La seule phrase juste est la phrase $\\textcolor{{{color:primary.0}}}{{{eval:bonne+1}}}$."
+				]
+			},
+			"hint": "Pour chaque phrase, repère sur les deux boîtes les deux valeurs qu'elle compare, puis vérifie-les une à une."
 		}
 	],
 	"testSpecs": [
@@ -776,6 +887,326 @@
 			},
 			"description": "Erreur : 75 (g = 1)",
 			"variationIndex": 3
+		},
+		{
+			"description": "Deux boîtes : 75 % de A sous la médiane de B (A : 10, 15, 20, 25, 30 ; B : 10, 15, 25, 30, 35) : phrase 1",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Deux boîtes : 75 % de A sous la médiane de B : la phrase 2 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Deux boîtes : 75 % de A sous la médiane de B : la phrase 3 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Deux boîtes : 75 % de A sous la médiane de B : la phrase 4 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Deux boîtes : minimum de B plus petit (A : 10, 15, 20, 25, 30 ; B : 0, 5, 15, 20, 35) : phrase 2",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "0",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Deux boîtes : minimum de B plus petit : la phrase 1 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "0",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Deux boîtes : minimum de B plus petit : la phrase 3 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "0",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Deux boîtes : minimum de B plus petit : la phrase 4 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "1",
+				"g4a": "1",
+				"m0b": "0",
+				"g1b": "1",
+				"g2b": "2",
+				"g3b": "1",
+				"g4b": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Deux boîtes : maximum de A plus grand (A : 10, 15, 20, 30, 45 ; B : 10, 15, 20, 35, 40) : phrase 3",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "3",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "1",
+				"g3b": "3",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Deux boîtes : maximum de A plus grand : la phrase 1 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "3",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "1",
+				"g3b": "3",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Deux boîtes : maximum de A plus grand : la phrase 2 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "3",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "1",
+				"g3b": "3",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Deux boîtes : maximum de A plus grand : la phrase 4 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "3",
+				"m0b": "10",
+				"g1b": "1",
+				"g2b": "1",
+				"g3b": "3",
+				"g4b": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Deux boîtes : 75 % de B au-dessus de la médiane de A (A : 10, 15, 20, 30, 40 ; B : 10, 20, 25, 35, 45) : phrase 4",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "2",
+				"m0b": "10",
+				"g1b": "2",
+				"g2b": "1",
+				"g3b": "2",
+				"g4b": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Deux boîtes : 75 % de B au-dessus de la médiane de A : la phrase 1 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "2",
+				"m0b": "10",
+				"g1b": "2",
+				"g2b": "1",
+				"g3b": "2",
+				"g4b": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Deux boîtes : 75 % de B au-dessus de la médiane de A : la phrase 2 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "2",
+				"m0b": "10",
+				"g1b": "2",
+				"g2b": "1",
+				"g3b": "2",
+				"g4b": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Deux boîtes : 75 % de B au-dessus de la médiane de A : la phrase 3 est fausse",
+			"variationIndex": 4,
+			"variables": {
+				"m0a": "10",
+				"g1a": "1",
+				"g2a": "1",
+				"g3a": "2",
+				"g4a": "2",
+				"m0b": "10",
+				"g1b": "2",
+				"g2b": "1",
+				"g3b": "2",
+				"g4b": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
 		}
 	]
 }

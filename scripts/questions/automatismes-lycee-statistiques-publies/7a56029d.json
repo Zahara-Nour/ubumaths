@@ -389,6 +389,154 @@
 					"$Q_1 = {{Q1}}$ et $Q_3 = {{Q3}}$, donc l'écart interquartile vaut $Q_3 - Q_1 = {{Q3}} - {{Q1}} = \\textcolor{{{color:primary.0}}}{{{E}}}$ minutes."
 				]
 			}
+		},
+		{
+			"statement": "On a demandé aux élèves d'un lycée combien de livres ils ont lus pendant les vacances (de $0$ à $8$). Le diagramme donne, pour chaque nombre de livres, le pourcentage des élèves qui en ont lu **au plus** ce nombre (fréquences cumulées croissantes).\n\n```barres\ntitre: Fréquences cumulées croissantes\naxes: Nombre de livres ; Pourcentage d'élèves (%)\n0 = {{f0}}\n1 = {{f1}}\n2 = {{f2}}\n3 = {{f3}}\n4 = {{f4}}\n5 = {{f5}}\n6 = {{f6}}\n7 = {{f7}}\n8 = {{f8}}\naxe: 0 à 100, de 5 en 5\ndescription: Diagramme en barres des fréquences cumulées croissantes, de 0 à 8 livres.\n```\n\nLis {{if:t==0|le premier quartile $Q_1$|{{if:t==1|la médiane|le troisième quartile $Q_3$}}}} de cette série.\n\n{{if:t==0|$Q_1$|{{if:t==1|la médiane|$Q_3$}}}} : $?$ livres",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a1",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a2",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a3",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a4",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a5",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a6",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a7",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "a8",
+					"expression": "eval:100-(a0+a1+a2+a3+a4+a5+a6+a7)"
+				},
+				{
+					"name": "f0",
+					"expression": "eval:a0"
+				},
+				{
+					"name": "f1",
+					"expression": "eval:f0+a1"
+				},
+				{
+					"name": "f2",
+					"expression": "eval:f1+a2"
+				},
+				{
+					"name": "f3",
+					"expression": "eval:f2+a3"
+				},
+				{
+					"name": "f4",
+					"expression": "eval:f3+a4"
+				},
+				{
+					"name": "f5",
+					"expression": "eval:f4+a5"
+				},
+				{
+					"name": "f6",
+					"expression": "eval:f5+a6"
+				},
+				{
+					"name": "f7",
+					"expression": "eval:f6+a7"
+				},
+				{
+					"name": "f8",
+					"expression": "eval:f7+a8"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:25+25*t"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:max(0,min(1,25-f0))+max(0,min(1,25-f1))+max(0,min(1,25-f2))+max(0,min(1,25-f3))+max(0,min(1,25-f4))+max(0,min(1,25-f5))+max(0,min(1,25-f6))+max(0,min(1,25-f7))+max(0,min(1,25-f8))"
+				},
+				{
+					"name": "qb",
+					"expression": "eval:max(0,min(1,50-f0))+max(0,min(1,50-f1))+max(0,min(1,50-f2))+max(0,min(1,50-f3))+max(0,min(1,50-f4))+max(0,min(1,50-f5))+max(0,min(1,50-f6))+max(0,min(1,50-f7))+max(0,min(1,50-f8))"
+				},
+				{
+					"name": "qc",
+					"expression": "eval:max(0,min(1,75-f0))+max(0,min(1,75-f1))+max(0,min(1,75-f2))+max(0,min(1,75-f3))+max(0,min(1,75-f4))+max(0,min(1,75-f5))+max(0,min(1,75-f6))+max(0,min(1,75-f7))+max(0,min(1,75-f8))"
+				},
+				{
+					"name": "rep",
+					"expression": "eval:qa*(1-min(abs((t)-0),1))+qb*(1-min(abs((t)-1),1))+qc*(1-min(abs((t)-2),1))"
+				},
+				{
+					"name": "autre",
+					"expression": "eval:qb*(1-min(abs((t)-0),1))+qc*(1-min(abs((t)-1),1))+qb*(1-min(abs((t)-2),1))"
+				},
+				{
+					"name": "fv",
+					"expression": "eval:f0*(1-min(abs((rep)-0),1))+f1*(1-min(abs((rep)-1),1))+f2*(1-min(abs((rep)-2),1))+f3*(1-min(abs((rep)-3),1))+f4*(1-min(abs((rep)-4),1))+f5*(1-min(abs((rep)-5),1))+f6*(1-min(abs((rep)-6),1))+f7*(1-min(abs((rep)-7),1))+f8*(1-min(abs((rep)-8),1))"
+				},
+				{
+					"name": "fprec",
+					"expression": "eval:f0*(1-min(abs((rep-1)-0),1))+f1*(1-min(abs((rep-1)-1),1))+f2*(1-min(abs((rep-1)-2),1))+f3*(1-min(abs((rep-1)-3),1))+f4*(1-min(abs((rep-1)-4),1))+f5*(1-min(abs((rep-1)-5),1))+f6*(1-min(abs((rep-1)-6),1))+f7*(1-min(abs((rep-1)-7),1))+f8*(1-min(abs((rep-1)-8),1))"
+				},
+				{
+					"name": "suivant",
+					"expression": "eval:rep+1"
+				}
+			],
+			"conditions": ["a8 >= 0", "qb-qa >= 2", "qc-qb >= 2", "qc <= 7"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{rep}}",
+					"expectedErrors": [
+						{
+							"answer": "{{suivant}}",
+							"message": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient.",
+							"label": "Valeur d'après"
+						},
+						{
+							"answer": "{{fv}}",
+							"message": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre.",
+							"label": "Hauteur de la barre au lieu de la valeur"
+						},
+						{
+							"answer": "{{autre}}",
+							"message": "Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage qui correspond à celui qu'on te demande.",
+							"label": "Un autre repère"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le repère cherché est la plus petite valeur de la série dont la fréquence cumulée atteint ${{p}}\\,\\%$.",
+					"On repère ${{p}}\\,\\%$ sur l'axe vertical, puis on cherche, en partant de la gauche, la première barre qui atteint ou dépasse ce niveau.",
+					"La barre de ${{rep}}$ livre{{if:rep>1|s}} est à ${{fv}}\\,\\%${{if:rep>0|, celle d'avant est à ${{fprec}}\\,\\%$ (pas assez)}} : Donc {{if:t==0|le premier quartile $Q_1$|{{if:t==1|la médiane|le troisième quartile $Q_3$}}}} vaut $\\textcolor{{{color:primary.0}}}{{{rep}}}$."
+				]
+			},
+			"hint": "Repère le pourcentage demandé sur l'axe vertical, puis cherche, en partant de la gauche, la première barre qui l'atteint."
 		}
 	],
 	"testSpecs": [
@@ -724,6 +872,519 @@
 			},
 			"description": "(1, 4), h = 20, x0 = 40 : 120 − 60 = 60",
 			"variationIndex": 3
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 10 25 35 50 60 75 100 (barre pile à 25 %) : 3",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 10 25 35 50 60 75 100 : erreur valeur d'après",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 10 25 35 50 60 75 100 : erreur hauteur de la barre",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 10 25 35 50 60 75 100 : erreur autre repère",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage qui correspond à celui qu'on te demande."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 15 30 35 50 60 75 100 (barre au-dessus de 25 %) : 3",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "15",
+				"a4": "5",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 15 30 35 50 60 75 100 : erreur valeur d'après",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "15",
+				"a4": "5",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 15 30 35 50 60 75 100 : erreur hauteur de la barre",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "15",
+				"a4": "5",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Fréquences cumulées : Q1, barres 0 0 15 30 35 50 60 75 100 : erreur autre repère",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "15",
+				"a4": "5",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage qui correspond à celui qu'on te demande."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 (barre pile à 50 %) : 5",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 : erreur valeur d'après",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 : erreur hauteur de la barre",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre."
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 : erreur autre repère",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage qui correspond à celui qu'on te demande."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 5 10 25 40 55 60 75 100 (barre au-dessus de 50 %) : 5",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "5",
+				"a2": "5",
+				"a3": "15",
+				"a4": "15",
+				"a5": "15",
+				"a6": "5",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 5 10 25 40 55 60 75 100 : erreur valeur d'après",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "5",
+				"a2": "5",
+				"a3": "15",
+				"a4": "15",
+				"a5": "15",
+				"a6": "5",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 5 10 25 40 55 60 75 100 : erreur hauteur de la barre",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "5",
+				"a2": "5",
+				"a3": "15",
+				"a4": "15",
+				"a5": "15",
+				"a6": "5",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre."
+			},
+			"answers": ["55"]
+		},
+		{
+			"description": "Fréquences cumulées : médiane, barres 0 5 10 25 40 55 60 75 100 : erreur autre repère",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "5",
+				"a2": "5",
+				"a3": "15",
+				"a4": "15",
+				"a5": "15",
+				"a6": "5",
+				"a7": "15",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage qui correspond à celui qu'on te demande."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 0 15 25 40 50 65 75 100 (barre pile à 75 %) : 7",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "10",
+				"a4": "15",
+				"a5": "10",
+				"a6": "15",
+				"a7": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 0 15 25 40 50 65 75 100 : erreur valeur d'après",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "10",
+				"a4": "15",
+				"a5": "10",
+				"a6": "15",
+				"a7": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 0 15 25 40 50 65 75 100 : erreur hauteur de la barre",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "10",
+				"a4": "15",
+				"a5": "10",
+				"a6": "15",
+				"a7": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre."
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 0 15 25 40 50 65 75 100 : erreur autre repère",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "15",
+				"a3": "10",
+				"a4": "15",
+				"a5": "10",
+				"a6": "15",
+				"a7": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage qui correspond à celui qu'on te demande."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 10 25 40 55 65 70 85 100 (barre au-dessus de 75 %) : 7",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "10",
+				"a2": "15",
+				"a3": "15",
+				"a4": "15",
+				"a5": "10",
+				"a6": "5",
+				"a7": "15",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 10 25 40 55 65 70 85 100 : erreur valeur d'après",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "10",
+				"a2": "15",
+				"a3": "15",
+				"a4": "15",
+				"a5": "10",
+				"a6": "5",
+				"a7": "15",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 10 25 40 55 65 70 85 100 : erreur hauteur de la barre",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "10",
+				"a2": "15",
+				"a3": "15",
+				"a4": "15",
+				"a5": "10",
+				"a6": "5",
+				"a7": "15",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre."
+			},
+			"answers": ["85"]
+		},
+		{
+			"description": "Fréquences cumulées : Q3, barres 0 10 25 40 55 65 70 85 100 : erreur autre repère",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "10",
+				"a2": "15",
+				"a3": "15",
+				"a4": "15",
+				"a5": "10",
+				"a6": "5",
+				"a7": "15",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage qui correspond à celui qu'on te demande."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Fréquences cumulées : 3 saisi 3,0 : forme non optimale",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["3{,}0"]
+		},
+		{
+			"description": "Fréquences cumulées : une valeur entre deux barres (3,5) refusée",
+			"variationIndex": 4,
+			"variables": {
+				"a0": "0",
+				"a1": "0",
+				"a2": "10",
+				"a3": "15",
+				"a4": "10",
+				"a5": "15",
+				"a6": "10",
+				"a7": "15",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3.5"]
 		}
 	]
 }

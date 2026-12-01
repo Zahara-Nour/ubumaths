@@ -125,6 +125,172 @@
 					"L'abscisse est $\\textcolor{{{color:primary.0}}}{{{k}}}$."
 				]
 			}
+		},
+		{
+			"statement": "Le graphique donne la température, en degrés Celsius, relevée toutes les deux heures au cours d'une journée.\n\n```courbe\nx: -2 ; 22\ny: -6 ; 26\ngrille: 2 ; 2\naxes: x = Heure (h) ; y = Température (°C)\ndonnées: (0 ; {{y0}}) ; (2 ; {{y1}}) ; (4 ; {{y2}}) ; (6 ; {{y3}}) ; (8 ; {{y4}}) ; (10 ; {{y5}}) ; (12 ; {{y6}}) ; (14 ; {{y7}}) ; (16 ; {{y8}}) ; (18 ; {{y9}}) ; (20 ; {{y10}})\ntaille: grande\ndescription: Courbe des températures relevées de 0 h à 20 h, toutes les deux heures.\n```\n\nL'amplitude thermique est l'écart entre la température maximale et la température minimale. Quelle est l'amplitude thermique de cette journée ?\n\n$?~\\unit{°C}$",
+			"variables": [
+				{
+					"name": "mn",
+					"expression": "-4..8"
+				},
+				{
+					"name": "amp",
+					"expression": "8..16"
+				},
+				{
+					"name": "a",
+					"expression": "0..10"
+				},
+				{
+					"name": "b",
+					"expression": "0..10"
+				},
+				{
+					"name": "r0",
+					"expression": "0..59"
+				},
+				{
+					"name": "r1",
+					"expression": "0..59"
+				},
+				{
+					"name": "r2",
+					"expression": "0..59"
+				},
+				{
+					"name": "r3",
+					"expression": "0..59"
+				},
+				{
+					"name": "r4",
+					"expression": "0..59"
+				},
+				{
+					"name": "r5",
+					"expression": "0..59"
+				},
+				{
+					"name": "r6",
+					"expression": "0..59"
+				},
+				{
+					"name": "r7",
+					"expression": "0..59"
+				},
+				{
+					"name": "r8",
+					"expression": "0..59"
+				},
+				{
+					"name": "r9",
+					"expression": "0..59"
+				},
+				{
+					"name": "r10",
+					"expression": "0..59"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:mn+amp*(1-min(abs((b-0)-0),1))+(1-(1-min(abs((a-0)-0),1)))*(1-(1-min(abs((b-0)-0),1)))*(mod(r0,amp-1)+1)"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:mn+amp*(1-min(abs((b-1)-0),1))+(1-(1-min(abs((a-1)-0),1)))*(1-(1-min(abs((b-1)-0),1)))*(mod(r1,amp-1)+1)"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:mn+amp*(1-min(abs((b-2)-0),1))+(1-(1-min(abs((a-2)-0),1)))*(1-(1-min(abs((b-2)-0),1)))*(mod(r2,amp-1)+1)"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:mn+amp*(1-min(abs((b-3)-0),1))+(1-(1-min(abs((a-3)-0),1)))*(1-(1-min(abs((b-3)-0),1)))*(mod(r3,amp-1)+1)"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:mn+amp*(1-min(abs((b-4)-0),1))+(1-(1-min(abs((a-4)-0),1)))*(1-(1-min(abs((b-4)-0),1)))*(mod(r4,amp-1)+1)"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:mn+amp*(1-min(abs((b-5)-0),1))+(1-(1-min(abs((a-5)-0),1)))*(1-(1-min(abs((b-5)-0),1)))*(mod(r5,amp-1)+1)"
+				},
+				{
+					"name": "y6",
+					"expression": "eval:mn+amp*(1-min(abs((b-6)-0),1))+(1-(1-min(abs((a-6)-0),1)))*(1-(1-min(abs((b-6)-0),1)))*(mod(r6,amp-1)+1)"
+				},
+				{
+					"name": "y7",
+					"expression": "eval:mn+amp*(1-min(abs((b-7)-0),1))+(1-(1-min(abs((a-7)-0),1)))*(1-(1-min(abs((b-7)-0),1)))*(mod(r7,amp-1)+1)"
+				},
+				{
+					"name": "y8",
+					"expression": "eval:mn+amp*(1-min(abs((b-8)-0),1))+(1-(1-min(abs((a-8)-0),1)))*(1-(1-min(abs((b-8)-0),1)))*(mod(r8,amp-1)+1)"
+				},
+				{
+					"name": "y9",
+					"expression": "eval:mn+amp*(1-min(abs((b-9)-0),1))+(1-(1-min(abs((a-9)-0),1)))*(1-(1-min(abs((b-9)-0),1)))*(mod(r9,amp-1)+1)"
+				},
+				{
+					"name": "y10",
+					"expression": "eval:mn+amp*(1-min(abs((b-10)-0),1))+(1-(1-min(abs((a-10)-0),1)))*(1-(1-min(abs((b-10)-0),1)))*(mod(r10,amp-1)+1)"
+				},
+				{
+					"name": "mx",
+					"expression": "eval:mn+amp"
+				},
+				{
+					"name": "somme",
+					"expression": "eval:mx+mn"
+				},
+				{
+					"name": "ha",
+					"expression": "eval:2*a"
+				},
+				{
+					"name": "hb",
+					"expression": "eval:2*b"
+				},
+				{
+					"name": "heures",
+					"expression": "eval:abs(2*(b-a))"
+				}
+			],
+			"conditions": [
+				"(a-b)*(a-b) > 0",
+				"mn != 0",
+				"heures != amp",
+				"heures != somme",
+				"heures != mx"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{amp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{somme}}",
+							"message": "Tu as additionné les deux températures. L'amplitude est un écart : il faut soustraire la température minimale à la maximale (attention au signe si elle est négative).",
+							"label": "Maximum plus minimum"
+						},
+						{
+							"answer": "{{mx}}",
+							"message": "Tu as donné la température maximale. L'amplitude est l'écart entre la température maximale et la température minimale.",
+							"label": "Maximum seul"
+						},
+						{
+							"answer": "{{heures}}",
+							"message": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical.",
+							"label": "Écart des heures"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'amplitude thermique est l'écart entre la température maximale et la température minimale : maximum $-$ minimum.",
+					"Le point le plus haut est à ${{mx}}~\\unit{°C}$ (vers ${{hb}}$ h) ; le plus bas est à ${{mn}}~\\unit{°C}$ (vers ${{ha}}$ h).",
+					"${{mx}}-({{mn}})=\\textcolor{{{color:primary.0}}}{{{amp}}}$ : l'amplitude est de $\\textcolor{{{color:primary.0}}}{{{amp}}}~\\unit{°C}$.{{if:mn<0| Soustraire un nombre négatif revient à ajouter son opposé.}}"
+				]
+			},
+			"hint": "Repère le point le plus haut et le point le plus bas de la courbe, et lis leur température sur l'axe vertical : l'une d'elles peut être négative."
 		}
 	],
 	"testSpecs": [
@@ -197,6 +363,494 @@
 			},
 			"description": "Erreur : rend l'ordonnée",
 			"variationIndex": 1
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 8 °C : 12",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "12",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 8 °C : erreur maximum plus minimum",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "12",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux températures. L'amplitude est un écart : il faut soustraire la température minimale à la maximale (attention au signe si elle est négative)."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 8 °C : erreur maximum seul",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "12",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la température maximale. L'amplitude est l'écart entre la température maximale et la température minimale."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 8 °C : erreur écart des heures",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "12",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Amplitude thermique : minimum 4 °C, maximum 13 °C : 9",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "4",
+				"amp": "9",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "Amplitude thermique : minimum 4 °C, maximum 13 °C : erreur maximum plus minimum",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "4",
+				"amp": "9",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux températures. L'amplitude est un écart : il faut soustraire la température minimale à la maximale (attention au signe si elle est négative)."
+			},
+			"answers": ["17"]
+		},
+		{
+			"description": "Amplitude thermique : minimum 4 °C, maximum 13 °C : erreur maximum seul",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "4",
+				"amp": "9",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la température maximale. L'amplitude est l'écart entre la température maximale et la température minimale."
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "Amplitude thermique : minimum 4 °C, maximum 13 °C : erreur écart des heures",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "4",
+				"amp": "9",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 12 °C : 16",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "16",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 12 °C : erreur maximum plus minimum",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "16",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux températures. L'amplitude est un écart : il faut soustraire la température minimale à la maximale (attention au signe si elle est négative)."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 12 °C : erreur maximum seul",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "16",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la température maximale. L'amplitude est l'écart entre la température maximale et la température minimale."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -4 °C, maximum 12 °C : erreur écart des heures",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "16",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -1 °C, maximum 7 °C : 8",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-1",
+				"amp": "8",
+				"a": "1",
+				"b": "0",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -1 °C, maximum 7 °C : erreur maximum plus minimum",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-1",
+				"amp": "8",
+				"a": "1",
+				"b": "0",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux températures. L'amplitude est un écart : il faut soustraire la température minimale à la maximale (attention au signe si elle est négative)."
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -1 °C, maximum 7 °C : erreur maximum seul",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-1",
+				"amp": "8",
+				"a": "1",
+				"b": "0",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la température maximale. L'amplitude est l'écart entre la température maximale et la température minimale."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Amplitude thermique : minimum -1 °C, maximum 7 °C : erreur écart des heures",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-1",
+				"amp": "8",
+				"a": "1",
+				"b": "0",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Amplitude thermique : 12 saisi 12,0 : forme non optimale",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "12",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["12{,}0"]
+		},
+		{
+			"description": "Amplitude thermique : le minimum seul (-4) est refusé",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "12",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-4"]
+		},
+		{
+			"description": "Amplitude thermique : l'opposé de l'amplitude est refusé",
+			"variationIndex": 2,
+			"variables": {
+				"mn": "-4",
+				"amp": "12",
+				"a": "0",
+				"b": "1",
+				"r0": "3",
+				"r1": "10",
+				"r2": "17",
+				"r3": "24",
+				"r4": "31",
+				"r5": "38",
+				"r6": "45",
+				"r7": "52",
+				"r8": "59",
+				"r9": "66",
+				"r10": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-12"]
 		}
 	]
 }

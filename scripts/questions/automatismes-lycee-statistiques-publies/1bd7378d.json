@@ -339,6 +339,198 @@
 					"Étendues (maximum − minimum) : 3e A ${{Ahi}} - {{Alo}} = {{eval:Ahi-Alo}}$, 3e B ${{Bhi}} - {{Blo}} = {{eval:Bhi-Blo}}$ → **{{if:(Ahi-Alo)>(Bhi-Blo)|3e A|3e B}}**."
 				]
 			}
+		},
+		{
+			"statement": "La boîte à moustaches résume la durée, en minutes, des séances d'entraînement d'un club de natation.\n\n```boite-a-moustaches\naxe: 0 à 100, de 5 en 5\ntitre: Durée (min)\nDurées = {{lo}} ; {{qa}} ; {{me}} ; {{qb}} ; {{hi}}\ndescription: Boîte à moustaches des durées, en minutes.\n```\n\nQuel est l'écart interquartile de ces durées ?\n\nÉcart interquartile : $?$ minutes",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:5*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+5*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+5*g2"
+				},
+				{
+					"name": "qb",
+					"expression": "eval:me+5*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qb+5*g4"
+				},
+				{
+					"name": "iq",
+					"expression": "eval:qb-qa"
+				}
+			],
+			"conditions": ["g4 != u"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{iq}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:hi-lo}}",
+							"message": "Tu as calculé l'étendue, la longueur totale du minimum au maximum. L'écart interquartile ne concerne que la boîte : on soustrait le premier quartile au troisième.",
+							"label": "Étendue"
+						},
+						{
+							"answer": "{{qb}}",
+							"message": "Tu as donné le troisième quartile. L'écart interquartile est la différence entre le troisième et le premier quartile.",
+							"label": "Troisième quartile seul"
+						},
+						{
+							"answer": "{{eval:qb-me}}",
+							"message": "Tu as pris la médiane comme bord de la boîte. L'écart interquartile se calcule entre les deux bords de la boîte, pas avec le trait du milieu.",
+							"label": "Troisième quartile moins médiane"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart interquartile est la différence entre le troisième quartile $Q_3$ et le premier quartile $Q_1$ : c'est la longueur de la boîte.",
+					"Bord gauche de la boîte : $Q_1={{qa}}$ ; bord droit : $Q_3={{qb}}$ (axe gradué de $5$ en $5$).",
+					"$Q_3-Q_1={{qb}}-{{qa}}=\\textcolor{{{color:primary.0}}}{{{iq}}}$ minutes."
+				]
+			},
+			"hint": "L'écart interquartile est la longueur de la boîte : repère ses deux bords sur l'axe."
+		},
+		{
+			"statement": "La boîte à moustaches résume la durée, en minutes, des séances d'entraînement d'un club de natation.\n\n```boite-a-moustaches\naxe: 0 à 100, de 5 en 5\ntitre: Durée (min)\nDurées = {{lo}} ; {{qa}} ; {{me}} ; {{qb}} ; {{hi}}\ndescription: Boîte à moustaches des durées, en minutes.\n```\n\nEnviron quel pourcentage des séances ont une durée comprise entre {{if:s==0|le minimum|{{if:s==1|le premier quartile $Q_1$|{{if:s==2|la médiane|{{if:s==3|le troisième quartile $Q_3$|le maximum}}}}}}}} et {{if:t==0|le minimum|{{if:t==1|le premier quartile $Q_1$|{{if:t==2|la médiane|{{if:t==3|le troisième quartile $Q_3$|le maximum}}}}}}}} ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3",
+					"expression": "1..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:5*u"
+				},
+				{
+					"name": "qa",
+					"expression": "eval:lo+5*g1"
+				},
+				{
+					"name": "me",
+					"expression": "eval:qa+5*g2"
+				},
+				{
+					"name": "qb",
+					"expression": "eval:me+5*g3"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:qb+5*g4"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:s+d"
+				},
+				{
+					"name": "vs",
+					"expression": "eval:lo*(1-min(abs((s)-0),1))+qa*(1-min(abs((s)-1),1))+me*(1-min(abs((s)-2),1))+qb*(1-min(abs((s)-3),1))+hi*(1-min(abs((s)-4),1))"
+				},
+				{
+					"name": "vt",
+					"expression": "eval:lo*(1-min(abs((t)-0),1))+qa*(1-min(abs((t)-1),1))+me*(1-min(abs((t)-2),1))+qb*(1-min(abs((t)-3),1))+hi*(1-min(abs((t)-4),1))"
+				},
+				{
+					"name": "pct",
+					"expression": "eval:25*d"
+				},
+				{
+					"name": "compte",
+					"expression": "eval:25*(d+1)"
+				},
+				{
+					"name": "reste",
+					"expression": "eval:100-25*d+50*(1-min(abs((d)-2),1))"
+				},
+				{
+					"name": "ecart",
+					"expression": "eval:vt-vs"
+				}
+			],
+			"conditions": ["s + d <= 4", "ecart != pct", "ecart != compte", "ecart != reste", "g4 != u"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{pct}}",
+					"expectedErrors": [
+						{
+							"answer": "{{compte}}",
+							"message": "Tu as compté les repères au lieu des parts qui les séparent. Entre deux repères voisins, il y a toujours la même part des valeurs : compte combien de parts séparent tes deux repères.",
+							"label": "Repères comptés au lieu des parts"
+						},
+						{
+							"answer": "{{ecart}}",
+							"message": "Tu as donné un écart lu sur l'axe, en minutes. On demande une part des valeurs, un pourcentage, pas une durée.",
+							"label": "Écart lu sur l'axe"
+						},
+						{
+							"answer": "{{reste}}",
+							"message": "Compte les parts de la série qui séparent tes deux repères : chaque morceau de la boîte ou d'une moustache contient la même part des valeurs.",
+							"label": "Part de l'autre côté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les cinq repères (minimum, $Q_1$, médiane, $Q_3$, maximum) partagent la série en quatre parts : chacune contient environ $25\\,\\%$ des valeurs.",
+					"Entre {{if:s==0|le minimum|{{if:s==1|le premier quartile $Q_1$|{{if:s==2|la médiane|{{if:s==3|le troisième quartile $Q_3$|le maximum}}}}}}}} et {{if:t==0|le minimum|{{if:t==1|le premier quartile $Q_1$|{{if:t==2|la médiane|{{if:t==3|le troisième quartile $Q_3$|le maximum}}}}}}}}, il y a ${{d}}$ part{{if:d>1|s}}.",
+					"${{d}}\\times 25\\,\\%=\\textcolor{{{color:primary.0}}}{{{pct}}\\,\\%}$."
+				]
+			},
+			"hint": "Entre deux repères voisins, quelle part des valeurs trouve-t-on ? Compte ensuite combien de morceaux séparent tes deux repères."
 		}
 	],
 	"testSpecs": [
@@ -580,6 +772,577 @@
 			},
 			"description": "Erreur : la 3e A a aussi la plus grande étendue",
 			"variationIndex": 4
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 10, 15, 20, 30 : 10",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 10, 15, 20, 30 : erreur étendue",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'étendue, la longueur totale du minimum au maximum. L'écart interquartile ne concerne que la boîte : on soustrait le premier quartile au troisième."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 10, 15, 20, 30 : erreur Q3 seul",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le troisième quartile. L'écart interquartile est la différence entre le troisième et le premier quartile."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 10, 15, 20, 30 : erreur Q3 moins médiane",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la médiane comme bord de la boîte. L'écart interquartile se calcule entre les deux bords de la boîte, pas avec le trait du milieu."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Écart interquartile : Durées 15, 25, 30, 35, 40 : 10",
+			"variationIndex": 5,
+			"variables": {
+				"u": "3",
+				"g1": "2",
+				"g2": "1",
+				"g3": "1",
+				"g4": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Écart interquartile : Durées 15, 25, 30, 35, 40 : erreur étendue",
+			"variationIndex": 5,
+			"variables": {
+				"u": "3",
+				"g1": "2",
+				"g2": "1",
+				"g3": "1",
+				"g4": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'étendue, la longueur totale du minimum au maximum. L'écart interquartile ne concerne que la boîte : on soustrait le premier quartile au troisième."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Écart interquartile : Durées 15, 25, 30, 35, 40 : erreur Q3 seul",
+			"variationIndex": 5,
+			"variables": {
+				"u": "3",
+				"g1": "2",
+				"g2": "1",
+				"g3": "1",
+				"g4": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le troisième quartile. L'écart interquartile est la différence entre le troisième et le premier quartile."
+			},
+			"answers": ["35"]
+		},
+		{
+			"description": "Écart interquartile : Durées 15, 25, 30, 35, 40 : erreur Q3 moins médiane",
+			"variationIndex": 5,
+			"variables": {
+				"u": "3",
+				"g1": "2",
+				"g2": "1",
+				"g3": "1",
+				"g4": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la médiane comme bord de la boîte. L'écart interquartile se calcule entre les deux bords de la boîte, pas avec le trait du milieu."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 25, 40, 60, 80 : 35",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "4",
+				"g2": "3",
+				"g3": "4",
+				"g4": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["35"]
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 25, 40, 60, 80 : erreur étendue",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "4",
+				"g2": "3",
+				"g3": "4",
+				"g4": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'étendue, la longueur totale du minimum au maximum. L'écart interquartile ne concerne que la boîte : on soustrait le premier quartile au troisième."
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 25, 40, 60, 80 : erreur Q3 seul",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "4",
+				"g2": "3",
+				"g3": "4",
+				"g4": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le troisième quartile. L'écart interquartile est la différence entre le troisième et le premier quartile."
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Écart interquartile : Durées 5, 25, 40, 60, 80 : erreur Q3 moins médiane",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "4",
+				"g2": "3",
+				"g3": "4",
+				"g4": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la médiane comme bord de la boîte. L'écart interquartile se calcule entre les deux bords de la boîte, pas avec le trait du milieu."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Écart interquartile : la longueur de la boîte n'est pas un nombre à virgule",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["15.5"]
+		},
+		{
+			"description": "Écart interquartile : un bord de la boîte (Q1) est refusé",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Écart interquartile : 15 saisi 15,0 : forme non optimale",
+			"variationIndex": 5,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["15{,}0"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 2, durées 5, 10, 15, 20, 30 : 25 %",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 2, durées 5, 10, 15, 20, 30 : erreur repères comptés",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les repères au lieu des parts qui les séparent. Entre deux repères voisins, il y a toujours la même part des valeurs : compte combien de parts séparent tes deux repères."
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 2, durées 5, 10, 15, 20, 30 : erreur écart lu sur l'axe",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un écart lu sur l'axe, en minutes. On demande une part des valeurs, un pourcentage, pas une durée."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 2, durées 5, 10, 15, 20, 30 : erreur part de l'autre côté",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les parts de la série qui séparent tes deux repères : chaque morceau de la boîte ou d'une moustache contient la même part des valeurs."
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Part entre deux repères : repères 0 à 2, durées 5, 10, 15, 20, 30 : 50 %",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "0",
+				"d": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "Part entre deux repères : repères 0 à 2, durées 5, 10, 15, 20, 30 : erreur repères comptés",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "0",
+				"d": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les repères au lieu des parts qui les séparent. Entre deux repères voisins, il y a toujours la même part des valeurs : compte combien de parts séparent tes deux repères."
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Part entre deux repères : repères 0 à 2, durées 5, 10, 15, 20, 30 : erreur écart lu sur l'axe",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "0",
+				"d": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un écart lu sur l'axe, en minutes. On demande une part des valeurs, un pourcentage, pas une durée."
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Part entre deux repères : repères 0 à 2, durées 5, 10, 15, 20, 30 : erreur part de l'autre côté",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "0",
+				"d": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les parts de la série qui séparent tes deux repères : chaque morceau de la boîte ou d'une moustache contient la même part des valeurs."
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 4, durées 5, 10, 15, 20, 30 : 75 %",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 4, durées 5, 10, 15, 20, 30 : erreur repères comptés",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les repères au lieu des parts qui les séparent. Entre deux repères voisins, il y a toujours la même part des valeurs : compte combien de parts séparent tes deux repères."
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 4, durées 5, 10, 15, 20, 30 : erreur écart lu sur l'axe",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un écart lu sur l'axe, en minutes. On demande une part des valeurs, un pourcentage, pas une durée."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Part entre deux repères : repères 1 à 4, durées 5, 10, 15, 20, 30 : erreur part de l'autre côté",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les parts de la série qui séparent tes deux repères : chaque morceau de la boîte ou d'une moustache contient la même part des valeurs."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Part entre deux repères : repères 2 à 4, durées 5, 15, 20, 30, 45 : 50 %",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "3",
+				"s": "2",
+				"d": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "Part entre deux repères : repères 2 à 4, durées 5, 15, 20, 30, 45 : erreur repères comptés",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "3",
+				"s": "2",
+				"d": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les repères au lieu des parts qui les séparent. Entre deux repères voisins, il y a toujours la même part des valeurs : compte combien de parts séparent tes deux repères."
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Part entre deux repères : repères 2 à 4, durées 5, 15, 20, 30, 45 : erreur écart lu sur l'axe",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "3",
+				"s": "2",
+				"d": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un écart lu sur l'axe, en minutes. On demande une part des valeurs, un pourcentage, pas une durée."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Part entre deux repères : repères 2 à 4, durées 5, 15, 20, 30, 45 : erreur part de l'autre côté",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "2",
+				"g2": "1",
+				"g3": "2",
+				"g4": "3",
+				"s": "2",
+				"d": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les parts de la série qui séparent tes deux repères : chaque morceau de la boîte ou d'une moustache contient la même part des valeurs."
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Part entre deux repères : 25 saisi 25,0 : forme non optimale",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["25{,}0"]
+		},
+		{
+			"description": "Part entre deux repères : une fraction (1/4) au lieu d'un pourcentage",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Part entre deux repères : 0,25 refusé (un pourcentage est demandé)",
+			"variationIndex": 6,
+			"variables": {
+				"u": "1",
+				"g1": "1",
+				"g2": "1",
+				"g3": "1",
+				"g4": "2",
+				"s": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0.25"]
 		}
 	]
 }

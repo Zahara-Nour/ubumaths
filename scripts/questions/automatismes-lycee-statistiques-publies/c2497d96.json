@@ -326,6 +326,82 @@
 					"Le chiffre des centièmes est $5$ ou plus : on arrondit au dixième supérieur, la moyenne vaut environ $\\textcolor{{{color:primary.0}}}{{{solution}}}$."
 				]
 			}
+		},
+		{
+			"statement": "Léa a obtenu trois notes de coefficient $1$ ce trimestre : ${{a}}$, ${{b}}$ et ${{d}}$.\n\nIl lui reste un contrôle de coefficient ${{co}}$. Quelle note doit-elle obtenir à ce contrôle pour que sa moyenne soit exactement ${{mv}}$ ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "co",
+					"expression": "2|3"
+				},
+				{
+					"name": "mm",
+					"expression": "3..8"
+				},
+				{
+					"name": "mv",
+					"expression": "eval:(co)*(mm)"
+				},
+				{
+					"name": "a",
+					"expression": "6..18"
+				},
+				{
+					"name": "b",
+					"expression": "6..18"
+				},
+				{
+					"name": "nx",
+					"expression": "4..19"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(mv)*(3+(co))-(co)*(nx)-(a)-(b)"
+				},
+				{
+					"name": "som",
+					"expression": "eval:(a)+(b)+(d)"
+				}
+			],
+			"conditions": [
+				"d >= 4",
+				"d <= 20",
+				"mv >= 10",
+				"mv <= 16",
+				"nx*(co) >= (mv)*((co)-1)",
+				"(mv)*(3+(co))-(som) != (mv)*(3+(co))/(co)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{nx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(mv)*(3+(co))-(som)}}",
+							"message": "Tu as oublié le coefficient de la dernière note : elle compte plusieurs fois dans la somme des notes.",
+							"label": "Coefficient oublié dans la somme"
+						},
+						{
+							"answer": "{{eval:(4*(mv)-(som))/(co);d}}",
+							"message": "Pour une moyenne à coefficients, on divise par la somme des coefficients, pas par le nombre de notes.",
+							"label": "Division par le nombre de notes"
+						},
+						{
+							"answer": "{{eval:(mv)*(3+(co))/(co);d}}",
+							"message": "Tu as oublié d'enlever les notes déjà obtenues : la dernière note ne doit compléter que ce qui manque.",
+							"label": "Notes déjà obtenues oubliées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Moyenne à coefficients.** Avec une dernière note ${{nx}}$ de coefficient ${{co}}$, la moyenne est $\\dfrac{ {{a}}+{{b}}+{{d}}+{{co}}\\times x }{ {{eval:3+(co)}} }$.",
+					"Somme des coefficients : $3\\times1+{{co}}={{eval:3+(co)}}$. Pour une moyenne de ${{mv}}$, la somme pondérée doit valoir ${{eval:3+(co)}}\\times{{mv}}={{eval:(3+(co))*(mv)}}$.",
+					"Les trois premières notes donnent ${{a}}+{{b}}+{{d}}={{som}}$ : il manque ${{eval:(3+(co))*(mv)}}-{{som}}={{eval:(3+(co))*(mv)-(som)}}$, qui doit venir de la dernière note comptée ${{co}}$ fois.",
+					"$x=\\dfrac{ {{eval:(3+(co))*(mv)-(som)}} }{ {{co}} }=\\textcolor{{{color:primary.0}}}{{{nx}}}$."
+				]
+			},
+			"hint": "Écris la somme que doivent atteindre toutes les notes, chacune comptée avec son coefficient, pour obtenir cette moyenne."
 		}
 	],
 	"testSpecs": [
@@ -592,6 +668,362 @@
 			},
 			"description": "Erreur : arrondi au centième",
 			"variationIndex": 4
+		},
+		{
+			"description": "Note manquante : notes 12, 9, 11 (coef 1), dernière coef 2, visée 12 : 14",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "6",
+				"mv": "12",
+				"a": "12",
+				"b": "9",
+				"nx": "14",
+				"d": "11",
+				"som": "32"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["14"]
+		},
+		{
+			"description": "Note manquante : notes 12, 9, 11 (coef 1), dernière coef 2, visée 12, erreur coefficient oublié",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "6",
+				"mv": "12",
+				"a": "12",
+				"b": "9",
+				"nx": "14",
+				"d": "11",
+				"som": "32"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de la dernière note : elle compte plusieurs fois dans la somme des notes."
+			},
+			"answers": ["28"]
+		},
+		{
+			"description": "Note manquante : notes 12, 9, 11 (coef 1), dernière coef 2, visée 12, erreur division par le nombre de notes",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "6",
+				"mv": "12",
+				"a": "12",
+				"b": "9",
+				"nx": "14",
+				"d": "11",
+				"som": "32"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une moyenne à coefficients, on divise par la somme des coefficients, pas par le nombre de notes."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Note manquante : notes 12, 9, 11 (coef 1), dernière coef 2, visée 12, erreur notes déjà obtenues oubliées",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "6",
+				"mv": "12",
+				"a": "12",
+				"b": "9",
+				"nx": "14",
+				"d": "11",
+				"som": "32"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'enlever les notes déjà obtenues : la dernière note ne doit compléter que ce qui manque."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Note manquante : notes 11, 13, 15 (coef 1), dernière coef 3, visée 12 : 11",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "4",
+				"mv": "12",
+				"a": "11",
+				"b": "13",
+				"nx": "11",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["11"]
+		},
+		{
+			"description": "Note manquante : notes 11, 13, 15 (coef 1), dernière coef 3, visée 12, erreur coefficient oublié",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "4",
+				"mv": "12",
+				"a": "11",
+				"b": "13",
+				"nx": "11",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de la dernière note : elle compte plusieurs fois dans la somme des notes."
+			},
+			"answers": ["33"]
+		},
+		{
+			"description": "Note manquante : notes 11, 13, 15 (coef 1), dernière coef 3, visée 12, erreur division par le nombre de notes",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "4",
+				"mv": "12",
+				"a": "11",
+				"b": "13",
+				"nx": "11",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une moyenne à coefficients, on divise par la somme des coefficients, pas par le nombre de notes."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Note manquante : notes 11, 13, 15 (coef 1), dernière coef 3, visée 12, erreur notes déjà obtenues oubliées",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "4",
+				"mv": "12",
+				"a": "11",
+				"b": "13",
+				"nx": "11",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'enlever les notes déjà obtenues : la dernière note ne doit compléter que ce qui manque."
+			},
+			"answers": ["24"]
+		},
+		{
+			"description": "Note manquante : notes 9, 15, 15 (coef 1), dernière coef 3, visée 15 : 17",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "5",
+				"mv": "15",
+				"a": "9",
+				"b": "15",
+				"nx": "17",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["17"]
+		},
+		{
+			"description": "Note manquante : notes 9, 15, 15 (coef 1), dernière coef 3, visée 15, erreur coefficient oublié",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "5",
+				"mv": "15",
+				"a": "9",
+				"b": "15",
+				"nx": "17",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de la dernière note : elle compte plusieurs fois dans la somme des notes."
+			},
+			"answers": ["51"]
+		},
+		{
+			"description": "Note manquante : notes 9, 15, 15 (coef 1), dernière coef 3, visée 15, erreur division par le nombre de notes",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "5",
+				"mv": "15",
+				"a": "9",
+				"b": "15",
+				"nx": "17",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une moyenne à coefficients, on divise par la somme des coefficients, pas par le nombre de notes."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Note manquante : notes 9, 15, 15 (coef 1), dernière coef 3, visée 15, erreur notes déjà obtenues oubliées",
+			"variationIndex": 5,
+			"variables": {
+				"co": "3",
+				"mm": "5",
+				"mv": "15",
+				"a": "9",
+				"b": "15",
+				"nx": "17",
+				"d": "15",
+				"som": "39"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'enlever les notes déjà obtenues : la dernière note ne doit compléter que ce qui manque."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Note manquante : notes 10, 14, 16 (coef 1), dernière coef 2, visée 14 : 15",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "7",
+				"mv": "14",
+				"a": "10",
+				"b": "14",
+				"nx": "15",
+				"d": "16",
+				"som": "40"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "Note manquante : notes 10, 14, 16 (coef 1), dernière coef 2, visée 14, erreur coefficient oublié",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "7",
+				"mv": "14",
+				"a": "10",
+				"b": "14",
+				"nx": "15",
+				"d": "16",
+				"som": "40"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de la dernière note : elle compte plusieurs fois dans la somme des notes."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Note manquante : notes 10, 14, 16 (coef 1), dernière coef 2, visée 14, erreur division par le nombre de notes",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "7",
+				"mv": "14",
+				"a": "10",
+				"b": "14",
+				"nx": "15",
+				"d": "16",
+				"som": "40"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une moyenne à coefficients, on divise par la somme des coefficients, pas par le nombre de notes."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Note manquante : notes 10, 14, 16 (coef 1), dernière coef 2, visée 14, erreur notes déjà obtenues oubliées",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "7",
+				"mv": "14",
+				"a": "10",
+				"b": "14",
+				"nx": "15",
+				"d": "16",
+				"som": "40"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'enlever les notes déjà obtenues : la dernière note ne doit compléter que ce qui manque."
+			},
+			"answers": ["35"]
+		},
+		{
+			"description": "Note manquante : 14 écrit 14,0 : forme non optimale",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "6",
+				"mv": "12",
+				"a": "12",
+				"b": "9",
+				"nx": "14",
+				"d": "11",
+				"som": "32"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["14,0"]
+		},
+		{
+			"description": "Note manquante : 14 écrit 14.0 (point) : forme non optimale",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "6",
+				"mv": "12",
+				"a": "12",
+				"b": "9",
+				"nx": "14",
+				"d": "11",
+				"som": "32"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["14.0"]
+		},
+		{
+			"description": "Note manquante : 13 refusé (note voisine)",
+			"variationIndex": 5,
+			"variables": {
+				"co": "2",
+				"mm": "6",
+				"mv": "12",
+				"a": "12",
+				"b": "9",
+				"nx": "14",
+				"d": "11",
+				"som": "32"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["13"]
 		}
 	]
 }

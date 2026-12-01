@@ -1,0 +1,1034 @@
+{
+	"title": "Histogramme à classes inégales",
+	"description": "Lire un effectif sur un histogramme dont les classes n'ont pas la même largeur : l'aire des rectangles, en carreaux, est proportionnelle à l'effectif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > histogrammes",
+		"point": null
+	},
+	"variations": [
+		{
+			"statement": "Voici l'histogramme des âges des habitants d'un village. Les classes n'ont pas toutes la même largeur : c'est l'**aire** des rectangles qui est proportionnelle au nombre d'habitants.\n\n```histogramme\naxes: Âge (en années) ;\n[{{b0}} ; {{b1}}[ = {{n1}}\n[{{b1}} ; {{b2}}[ = {{n2}}\n[{{b2}} ; {{b3}}[ = {{n3}}\n[{{b3}} ; {{b4}}[ = {{n4}}\n[{{b4}} ; {{b5}}[ = {{n5}}\nlégende: 1 carreau = {{V}} habitants\ndescription: Histogramme des âges des habitants d'un village, classes de largeurs différentes ; l'aire de chaque rectangle est proportionnelle au nombre d'habitants.\ntaille: grande\n```\n\nCombien d'habitants ont entre {{eval:{{if:cl==1|b0|{{if:cl==2|b1|{{if:cl==3|b2|{{if:cl==4|b3|b4}}}}}}}}}} et {{eval:{{if:cl==1|b1|{{if:cl==2|b2|{{if:cl==3|b3|{{if:cl==4|b4|b5}}}}}}}}}} ans (la borne de droite exclue) ?\n\n$?$ habitants",
+			"variables": [
+				{
+					"name": "sc",
+					"expression": "0..2"
+				},
+				{
+					"name": "V",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "H1",
+					"expression": "1..6"
+				},
+				{
+					"name": "H2",
+					"expression": "1..6"
+				},
+				{
+					"name": "H3",
+					"expression": "1..6"
+				},
+				{
+					"name": "H4",
+					"expression": "1..6"
+				},
+				{
+					"name": "H5",
+					"expression": "1..6"
+				},
+				{
+					"name": "b0",
+					"expression": "eval:{{if:sc==0|0|{{if:sc==1|0|0}}}}"
+				},
+				{
+					"name": "b1",
+					"expression": "eval:{{if:sc==0|10|{{if:sc==1|10|20}}}}"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:{{if:sc==0|20|{{if:sc==1|30|30}}}}"
+				},
+				{
+					"name": "b3",
+					"expression": "eval:{{if:sc==0|40|{{if:sc==1|50|40}}}}"
+				},
+				{
+					"name": "b4",
+					"expression": "eval:{{if:sc==0|60|{{if:sc==1|60|60}}}}"
+				},
+				{
+					"name": "b5",
+					"expression": "eval:{{if:sc==0|90|{{if:sc==1|80|90}}}}"
+				},
+				{
+					"name": "w1",
+					"expression": "eval:b1-b0"
+				},
+				{
+					"name": "A1",
+					"expression": "eval:H1*w1/10"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:A1*V"
+				},
+				{
+					"name": "w2",
+					"expression": "eval:b2-b1"
+				},
+				{
+					"name": "A2",
+					"expression": "eval:H2*w2/10"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:A2*V"
+				},
+				{
+					"name": "w3",
+					"expression": "eval:b3-b2"
+				},
+				{
+					"name": "A3",
+					"expression": "eval:H3*w3/10"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:A3*V"
+				},
+				{
+					"name": "w4",
+					"expression": "eval:b4-b3"
+				},
+				{
+					"name": "A4",
+					"expression": "eval:H4*w4/10"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:A4*V"
+				},
+				{
+					"name": "w5",
+					"expression": "eval:b5-b4"
+				},
+				{
+					"name": "A5",
+					"expression": "eval:H5*w5/10"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:A5*V"
+				},
+				{
+					"name": "cl",
+					"expression": "1..5"
+				},
+				{
+					"name": "wc",
+					"expression": "eval:{{if:cl==1|w1|{{if:cl==2|w2|{{if:cl==3|w3|{{if:cl==4|w4|w5}}}}}}}}"
+				},
+				{
+					"name": "Hc",
+					"expression": "eval:{{if:cl==1|H1|{{if:cl==2|H2|{{if:cl==3|H3|{{if:cl==4|H4|H5}}}}}}}}"
+				},
+				{
+					"name": "Ac",
+					"expression": "eval:{{if:cl==1|A1|{{if:cl==2|A2|{{if:cl==3|A3|{{if:cl==4|A4|A5}}}}}}}}"
+				}
+			],
+			"conditions": ["wc >= 20"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Ac*V}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Hc*V}}",
+							"message": "Tu as oublié la largeur du rectangle : avec des classes de largeurs différentes, on compte tous les carreaux du rectangle, pas seulement sa hauteur.",
+							"label": "Largeur oubliée"
+						},
+						{
+							"answer": "{{Ac}}",
+							"message": "Tu as bien compté les carreaux du rectangle, mais chaque carreau représente plusieurs habitants : relis la légende.",
+							"label": "Carreau compté pour 1"
+						},
+						{
+							"answer": "{{Hc}}",
+							"message": "Tu as lu la hauteur du rectangle comme un nombre d'habitants : la hauteur est un nombre de carreaux, et la largeur compte aussi.",
+							"label": "Hauteur lue comme effectif"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les classes n'ont pas la même largeur : on compte les **carreaux** de l'aire du rectangle. Un carreau représente ${{V}}$ habitants.",
+					"Le rectangle de la classe $[{{eval:{{if:cl==1|b0|{{if:cl==2|b1|{{if:cl==3|b2|{{if:cl==4|b3|b4}}}}}}}}}} ; {{eval:{{if:cl==1|b1|{{if:cl==2|b2|{{if:cl==3|b3|{{if:cl==4|b4|b5}}}}}}}}}}[$ a une largeur de ${{wc}}$ ans, soit ${{eval:wc/10}}$ carreaux, et une hauteur de ${{Hc}}$ carreaux : il contient ${{eval:wc/10}} \\times {{Hc}} = {{Ac}}$ carreaux.",
+					"Chaque carreau représente ${{V}}$ habitants : $${{Ac}} \\times {{V}} = \\textcolor{{{color:primary.0}}}{{{eval:Ac*V}}}$$"
+				]
+			},
+			"hint": "Le nombre d'habitants n'est pas la hauteur du rectangle : il faut tenir compte de sa largeur. Compte les carreaux du rectangle, puis regarde ce que vaut un carreau."
+		},
+		{
+			"statement": "Voici l'histogramme des âges des habitants d'un village. Les classes n'ont pas toutes la même largeur : c'est l'**aire** des rectangles qui est proportionnelle au nombre d'habitants.\n\n```histogramme\naxes: Âge (en années) ;\n[{{b0}} ; {{b1}}[ = {{n1}}\n[{{b1}} ; {{b2}}[ = {{n2}}\n[{{b2}} ; {{b3}}[ = {{n3}}\n[{{b3}} ; {{b4}}[ = {{n4}}\n[{{b4}} ; {{b5}}[ = {{n5}}\nlégende: 1 carreau = {{V}} habitants\ndescription: Histogramme des âges des habitants d'un village, classes de largeurs différentes ; l'aire de chaque rectangle est proportionnelle au nombre d'habitants.\ntaille: grande\n```\n\nCombien d'habitants ont {{s}} ans ou plus ?\n\n$?$ habitants",
+			"variables": [
+				{
+					"name": "sc",
+					"expression": "0..2"
+				},
+				{
+					"name": "V",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "H1",
+					"expression": "1..6"
+				},
+				{
+					"name": "H2",
+					"expression": "1..6"
+				},
+				{
+					"name": "H3",
+					"expression": "1..6"
+				},
+				{
+					"name": "H4",
+					"expression": "1..6"
+				},
+				{
+					"name": "H5",
+					"expression": "1..6"
+				},
+				{
+					"name": "b0",
+					"expression": "eval:{{if:sc==0|0|{{if:sc==1|0|0}}}}"
+				},
+				{
+					"name": "b1",
+					"expression": "eval:{{if:sc==0|10|{{if:sc==1|10|20}}}}"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:{{if:sc==0|20|{{if:sc==1|30|30}}}}"
+				},
+				{
+					"name": "b3",
+					"expression": "eval:{{if:sc==0|40|{{if:sc==1|50|40}}}}"
+				},
+				{
+					"name": "b4",
+					"expression": "eval:{{if:sc==0|60|{{if:sc==1|60|60}}}}"
+				},
+				{
+					"name": "b5",
+					"expression": "eval:{{if:sc==0|90|{{if:sc==1|80|90}}}}"
+				},
+				{
+					"name": "w1",
+					"expression": "eval:b1-b0"
+				},
+				{
+					"name": "A1",
+					"expression": "eval:H1*w1/10"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:A1*V"
+				},
+				{
+					"name": "w2",
+					"expression": "eval:b2-b1"
+				},
+				{
+					"name": "A2",
+					"expression": "eval:H2*w2/10"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:A2*V"
+				},
+				{
+					"name": "w3",
+					"expression": "eval:b3-b2"
+				},
+				{
+					"name": "A3",
+					"expression": "eval:H3*w3/10"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:A3*V"
+				},
+				{
+					"name": "w4",
+					"expression": "eval:b4-b3"
+				},
+				{
+					"name": "A4",
+					"expression": "eval:H4*w4/10"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:A4*V"
+				},
+				{
+					"name": "w5",
+					"expression": "eval:b5-b4"
+				},
+				{
+					"name": "A5",
+					"expression": "eval:H5*w5/10"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:A5*V"
+				},
+				{
+					"name": "ks",
+					"expression": "2..4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:{{if:ks==2|b1|{{if:ks==3|b2|b3}}}}"
+				},
+				{
+					"name": "Tc",
+					"expression": "eval:{{if:ks==2|A2+A3+A4+A5|{{if:ks==3|A3+A4+A5|A4+A5}}}}"
+				},
+				{
+					"name": "Th",
+					"expression": "eval:{{if:ks==2|H2+H3+H4+H5|{{if:ks==3|H3+H4+H5|H4+H5}}}}"
+				},
+				{
+					"name": "Tm",
+					"expression": "eval:{{if:ks==2|A1|{{if:ks==3|A1+A2|A1+A2+A3}}}}"
+				}
+			],
+			"conditions": ["Tc != Th", "Tc != Tm", "Th != Tm", "Th*V != Tc", "Tc != Tm*V"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Tc*V}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Th*V}}",
+							"message": "Tu as additionné les hauteurs des rectangles en oubliant leur largeur : avec des classes de largeurs différentes, on compte tous les carreaux de chaque rectangle.",
+							"label": "Largeur oubliée"
+						},
+						{
+							"answer": "{{Tc}}",
+							"message": "Tu as bien compté les carreaux des rectangles, mais chaque carreau représente plusieurs habitants : relis la légende.",
+							"label": "Carreau compté pour 1"
+						},
+						{
+							"answer": "{{eval:Tm*V}}",
+							"message": "Tu as compté les habitants de moins de cet âge : on te demande ceux qui ont cet âge ou plus, donc les rectangles à droite.",
+							"label": "Sens inversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les habitants de {{s}} ans ou plus sont dans les classes à partir de ${{s}}$ ans. Pour chaque rectangle, on compte les carreaux de son aire (largeur en carreaux × hauteur en carreaux), puis on les additionne.",
+					"Au total : ${{Tc}}$ carreaux. Chaque carreau représente ${{V}}$ habitants : $${{Tc}} \\times {{V}} = \\textcolor{{{color:primary.0}}}{{{eval:Tc*V}}}$$"
+				]
+			},
+			"hint": "Plusieurs rectangles sont concernés. Pour chacun, compte les carreaux de son aire (sa largeur compte), additionne, puis regarde ce que vaut un carreau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "classe 3, un carreau = 20 : 160 habitants",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"cl": "3",
+				"wc": "20",
+				"Hc": "4",
+				"Ac": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["160"]
+		},
+		{
+			"description": "classe 5, un carreau = 50 : 200 habitants",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "1",
+				"V": "50",
+				"H1": "1",
+				"w1": "10",
+				"A1": "1",
+				"n1": "50",
+				"H2": "2",
+				"w2": "20",
+				"A2": "4",
+				"n2": "200",
+				"H3": "3",
+				"w3": "20",
+				"A3": "6",
+				"n3": "300",
+				"H4": "4",
+				"w4": "10",
+				"A4": "4",
+				"n4": "200",
+				"H5": "2",
+				"w5": "20",
+				"A5": "4",
+				"n5": "200",
+				"b0": "0",
+				"b1": "10",
+				"b2": "30",
+				"b3": "50",
+				"b4": "60",
+				"b5": "80",
+				"cl": "5",
+				"wc": "20",
+				"Hc": "2",
+				"Ac": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["200"]
+		},
+		{
+			"description": "classe 1, un carreau = 10 : 60 habitants",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "2",
+				"V": "10",
+				"H1": "3",
+				"w1": "20",
+				"A1": "6",
+				"n1": "60",
+				"H2": "4",
+				"w2": "10",
+				"A2": "4",
+				"n2": "40",
+				"H3": "2",
+				"w3": "10",
+				"A3": "2",
+				"n3": "20",
+				"H4": "5",
+				"w4": "20",
+				"A4": "10",
+				"n4": "100",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "30",
+				"b0": "0",
+				"b1": "20",
+				"b2": "30",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"cl": "1",
+				"wc": "20",
+				"Hc": "3",
+				"Ac": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "classe 4, un carreau = 25 : 150 habitants",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "0",
+				"V": "25",
+				"H1": "4",
+				"w1": "10",
+				"A1": "4",
+				"n1": "100",
+				"H2": "1",
+				"w2": "10",
+				"A2": "1",
+				"n2": "25",
+				"H3": "2",
+				"w3": "20",
+				"A3": "4",
+				"n3": "100",
+				"H4": "3",
+				"w4": "20",
+				"A4": "6",
+				"n4": "150",
+				"H5": "2",
+				"w5": "30",
+				"A5": "6",
+				"n5": "150",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"cl": "4",
+				"wc": "20",
+				"Hc": "3",
+				"Ac": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["150"]
+		},
+		{
+			"description": "Écriture avec un zéro inutile (x,0) : bonne valeur, forme non optimale",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"cl": "3",
+				"wc": "20",
+				"Hc": "4",
+				"Ac": "8"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["160{,}0"]
+		},
+		{
+			"description": "Erreur : largeur oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"cl": "3",
+				"wc": "20",
+				"Hc": "4",
+				"Ac": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la largeur du rectangle : avec des classes de largeurs différentes, on compte tous les carreaux du rectangle, pas seulement sa hauteur."
+			},
+			"answers": ["80"]
+		},
+		{
+			"description": "Erreur : carreau compté pour 1 habitant",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"cl": "3",
+				"wc": "20",
+				"Hc": "4",
+				"Ac": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien compté les carreaux du rectangle, mais chaque carreau représente plusieurs habitants : relis la légende."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Erreur : hauteur lue comme effectif",
+			"variationIndex": 0,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"cl": "3",
+				"wc": "20",
+				"Hc": "4",
+				"Ac": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la hauteur du rectangle comme un nombre d'habitants : la hauteur est un nombre de carreaux, et la largeur compte aussi."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "20 ans ou plus, un carreau = 20 : 300 habitants",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"ks": "3",
+				"s": "20",
+				"Tc": "15",
+				"Th": "7",
+				"Tm": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["300"]
+		},
+		{
+			"description": "10 ans ou plus, un carreau = 50 : 900 habitants",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "1",
+				"V": "50",
+				"H1": "1",
+				"w1": "10",
+				"A1": "1",
+				"n1": "50",
+				"H2": "2",
+				"w2": "20",
+				"A2": "4",
+				"n2": "200",
+				"H3": "3",
+				"w3": "20",
+				"A3": "6",
+				"n3": "300",
+				"H4": "4",
+				"w4": "10",
+				"A4": "4",
+				"n4": "200",
+				"H5": "2",
+				"w5": "20",
+				"A5": "4",
+				"n5": "200",
+				"b0": "0",
+				"b1": "10",
+				"b2": "30",
+				"b3": "50",
+				"b4": "60",
+				"b5": "80",
+				"ks": "2",
+				"s": "10",
+				"Tc": "18",
+				"Th": "11",
+				"Tm": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["900"]
+		},
+		{
+			"description": "40 ans ou plus, un carreau = 10 : 130 habitants",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "2",
+				"V": "10",
+				"H1": "3",
+				"w1": "20",
+				"A1": "6",
+				"n1": "60",
+				"H2": "4",
+				"w2": "10",
+				"A2": "4",
+				"n2": "40",
+				"H3": "2",
+				"w3": "10",
+				"A3": "2",
+				"n3": "20",
+				"H4": "5",
+				"w4": "20",
+				"A4": "10",
+				"n4": "100",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "30",
+				"b0": "0",
+				"b1": "20",
+				"b2": "30",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"ks": "4",
+				"s": "40",
+				"Tc": "13",
+				"Th": "6",
+				"Tm": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["130"]
+		},
+		{
+			"description": "10 ans ou plus, un carreau = 25 : 425 habitants",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "0",
+				"V": "25",
+				"H1": "4",
+				"w1": "10",
+				"A1": "4",
+				"n1": "100",
+				"H2": "1",
+				"w2": "10",
+				"A2": "1",
+				"n2": "25",
+				"H3": "2",
+				"w3": "20",
+				"A3": "4",
+				"n3": "100",
+				"H4": "3",
+				"w4": "20",
+				"A4": "6",
+				"n4": "150",
+				"H5": "2",
+				"w5": "30",
+				"A5": "6",
+				"n5": "150",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"ks": "2",
+				"s": "10",
+				"Tc": "17",
+				"Th": "8",
+				"Tm": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["425"]
+		},
+		{
+			"description": "Erreur : hauteurs additionnées, largeur oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"ks": "3",
+				"s": "20",
+				"Tc": "15",
+				"Th": "7",
+				"Tm": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les hauteurs des rectangles en oubliant leur largeur : avec des classes de largeurs différentes, on compte tous les carreaux de chaque rectangle."
+			},
+			"answers": ["140"]
+		},
+		{
+			"description": "Erreur : carreau compté pour 1 habitant",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"ks": "3",
+				"s": "20",
+				"Tc": "15",
+				"Th": "7",
+				"Tm": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien compté les carreaux des rectangles, mais chaque carreau représente plusieurs habitants : relis la légende."
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "Erreur : moins de cet âge",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"ks": "3",
+				"s": "20",
+				"Tc": "15",
+				"Th": "7",
+				"Tm": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les habitants de moins de cet âge : on te demande ceux qui ont cet âge ou plus, donc les rectangles à droite."
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Une seule classe (la dernière) comptée : refusé",
+			"variationIndex": 1,
+			"variables": {
+				"sc": "0",
+				"V": "20",
+				"H1": "2",
+				"w1": "10",
+				"A1": "2",
+				"n1": "40",
+				"H2": "3",
+				"w2": "10",
+				"A2": "3",
+				"n2": "60",
+				"H3": "4",
+				"w3": "20",
+				"A3": "8",
+				"n3": "160",
+				"H4": "2",
+				"w4": "20",
+				"A4": "4",
+				"n4": "80",
+				"H5": "1",
+				"w5": "30",
+				"A5": "3",
+				"n5": "60",
+				"b0": "0",
+				"b1": "10",
+				"b2": "20",
+				"b3": "40",
+				"b4": "60",
+				"b5": "90",
+				"ks": "3",
+				"s": "20",
+				"Tc": "15",
+				"Th": "7",
+				"Tm": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["60"]
+		}
+	]
+}
