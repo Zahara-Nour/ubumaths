@@ -131,6 +131,7 @@ on:
       - 'src/lib/types/duration-signals.ts'
       - 'src/lib/types/question-template.ts'
       - 'src/lib/validation/series.ts'
+      - 'src/lib/validation/series-type.ts'
       - 'src/lib/types/buddy.ts'
       - 'src/lib/types/chapter-templates.ts'
       - 'src/lib/types/chapters.ts'

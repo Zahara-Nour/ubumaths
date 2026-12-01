@@ -47,6 +47,8 @@ function serie(partiel: Partial<ChapterSeries> = {}): ChapterSeries {
 		title: 'Étude de fonction — méthode',
 		questionCount: 4,
 		launchHref: '/automaths/test?mode=flash',
+		seriesType: null,
+		notion: null,
 		...partiel
 	};
 }
@@ -84,11 +86,18 @@ describe('ChapterSectionsEditor — séries de chapitre', () => {
 		expect(listes[2].textContent).not.toContain('Étude de fonction');
 	});
 
-	it('le bouton de forme affiche la forme actuelle et bascule vers l’autre', async () => {
+	it('le bouton de forme affiche la forme actuelle et bascule vers la suivante (Saisie)', async () => {
 		const racine = await rendre([serie({ form: 'flash' })]);
 		const form = formulaire(racine, '?/setSeriesForm');
 		expect(form?.textContent).toContain('Flash-cards');
 		expect(champ(form, 'chapterSeriesId')).toBe(LIEN);
+		expect(champ(form, 'form')).toBe('typing');
+	});
+
+	it('forme Saisie : bascule vers Contrôle blanc', async () => {
+		const racine = await rendre([serie({ form: 'typing' })]);
+		const form = formulaire(racine, '?/setSeriesForm');
+		expect(form?.textContent).toContain('Saisie');
 		expect(champ(form, 'form')).toBe('interactive');
 	});
 

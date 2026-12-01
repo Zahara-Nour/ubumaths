@@ -1,5 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
+import type { TreeNode } from '#lib/questions/classification-tree.ts';
 
 const logger = createServerLogger('(public)/automaths/panier/+page.server');
 
@@ -30,7 +32,19 @@ export const load: PageServerLoad = async ({ locals }) => {
 		userRole = profile?.role || null;
 	}
 
+	// Arbre des notions : pour ranger la série enregistrée (prof et admin seulement).
+	// Illisible, la fenêtre s'ouvre sans ces deux choix plutôt que de bloquer la page.
+	let nodes: TreeNode[] = [];
+	if (userRole === 'teacher' || userRole === 'admin') {
+		try {
+			nodes = await loadActiveNodes(supabase);
+		} catch (e) {
+			logger.error('Arbre des notions illisible :', e);
+		}
+	}
+
 	return {
-		userRole
+		userRole,
+		nodes
 	};
 };

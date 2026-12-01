@@ -65,6 +65,7 @@
 	// Constantes
 	const seriesFormItems = [
 		{ value: 'flash', label: 'Flash-cards' },
+		{ value: 'typing', label: 'Saisie' },
 		{ value: 'interactive', label: 'Contrôle blanc' }
 	];
 

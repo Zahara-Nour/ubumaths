@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 (aucune PR)._
+_Mis à jour le 2026-12-01, après #3549._
 
-- **État** : découpage validé par David (2026-12-01) ; inventaire des modèles existants fait (ci-dessous) ; rien de codé, aucune série composée
-- **Prochaine action** : réponses de David aux questions ouvertes (fin de journal), puis : liste des modèles à créer (Cours, Méthodes surtout) et phase 0 du code (retour de maîtrise + bloc par notion)
-- **En attente de David** : les 4 questions ouvertes
-- **Pièges en cours** : « catégorie » est déjà pris (CONTEXT.md) → trouver un terme pour Cours / Méthodes / … ; les séries de chapitre existent déjà (`src/lib/server/chapter-series.ts`, forme choisie au rattachement, `published_at`) : ne rien refaire
-- **Worktree / branche** : aucun pour l'instant
+- **État** : PR 1 mergée (#3549) : notion + type de série sur la série, forme Saisie au rattachement, bloc « Je vérifie que j'ai compris » chez l'élève, étiquette « Bloc · type » + crayon dans l'éditeur ; migration `20261201090117` **jouée en prod** ; code **pas en prod** (attend un `deploy:prod` demandé par David)
+- **Prochaine action** : PR 2 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 3 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
+- **En attente de David** : groupement par sous-notion (aujourd'hui : un groupe par nœud choisi, notion OU sous-notion) ; sort de `scripts/.lien-essai.ts` (fichier d'essai non suivi, il bloque le retrait du worktree)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section
+- **Worktree / branche** : `../ubumaths-wt-bilan-chapitre` / `feat/bilan-chapitre` (mergée, à retirer)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -78,12 +78,67 @@ Tous publiés. Ids courts (8 premiers caractères).
 **Bilan** : les applications sont couvertes. Il manque surtout les **Cours** (une seule carte, en 1re techno) et
 **toutes les Méthodes**.
 
-## Questions ouvertes (2026-12-01)
+## Réponses de David (2026-12-01)
 
-1. Quand un modèle est-il « réussi » ? Proposé : la dernière réponse est juste (plus exigeant : deux de suite).
-2. L'auto-évaluation des flash-cards compte-t-elle ? Proposé : oui (sinon une série Cours ne passe jamais au vert).
-3. Le prof voit-il aussi la maîtrise de chaque élève, ou l'élève seul ?
-4. Présentation dans le chapitre : A (une section par notion, rien à coder) ou B (bloc « Je vérifie que j'ai
-   compris », groupé par notion, à coder) ? Proposé : B.
-5. Terme pour Cours / Méthodes / … (« catégorie » est déjà pris) : proposé **type de série**.
-6. Proba conditionnelle · Applications : réutiliser les modèles de 2de (tableaux croisés) ou en écrire de 1re spé ?
+1. Un modèle est réussi après **deux réussites de suite**.
+2. L'auto-évaluation des flash-cards **compte**.
+3. Le prof voit-il la maîtrise ? → recommandation donnée (voir questions ouvertes), en attente.
+4. **Bloc à part** « Je vérifie que j'ai compris », groupé par notion (à coder).
+5. Terme : **type de série**.
+6. Pour composer les séries, on peut prendre des modèles **des programmes des années antérieures** s'ils sont adaptés.
+
+Validé ensuite par David (2026-12-01) : **le prof voit aussi** (tableau élèves × séries dans le chapitre) ;
+réussites comptées **d'où qu'elles viennent** ; **deux jours différents**.
+
+## Phase 0 — comportements (validés par David le 2026-12-01)
+
+Règle de maîtrise d'un modèle, pour un élève : on garde sa **dernière réponse de chaque jour** (heure de Paris) ; le
+modèle est **réussi** si, sur les **deux derniers jours** où il y a répondu, cette dernière réponse était juste. Toute
+réponse compte (série, travail libre, révision, contrôle ; « Réussi » des flash-cards compris).
+
+Élève, nominal :
+
+- E1. Dans son chapitre, un bloc « Je vérifie que j'ai compris », à part des sections ; il n'y voit que les séries
+  publiées.
+- E2. Séries groupées par notion (ordre des notions choisi par le prof) ; dans une notion, ordre fixe : Cours,
+  Méthodes, Démonstrations, Algorithmes, Applications, Problèmes ; le Bilan en dernier.
+- E3. Chaque carte : le type, un rond par modèle (plein = réussi), « 4 / 6 », couleur grise / orange / verte.
+- E4. Clic sur la carte → la série se lance dans sa forme, comme aujourd'hui.
+
+Élève, cas limites :
+
+- L1. Série modifiée par le prof → la maîtrise se calcule sur la composition actuelle.
+- L2. Un modèle répété dans la série ne compte qu'une fois.
+- L3. Série de plus de 12 modèles (bilan) → une barre au lieu des ronds.
+- L4. Lien de consultation sans compte → le bloc s'affiche, sans maîtrise.
+- L5. Une série rattachée sans notion ni type (les séries d'avant) reste dans sa section, comme aujourd'hui.
+
+Prof :
+
+- P1. Dans le chapitre, un tableau : une ligne par élève actif de la classe, une colonne par série publiée du bloc,
+  case de la couleur de l'élève ; le mode test s'applique (élèves de test ou vrais).
+- P2. Au rattachement, le prof choisit la notion et le type de série.
+
+Erreur :
+
+- X1. Les réponses ne se lisent pas → le bloc s'affiche sans maîtrise, avec « Progression indisponible ».
+
+Accès : aucun nouveau (le prof lit déjà les réponses de ses élèves ; un élève, les siennes seules).
+
+Découpage proposé : PR 1 = notion et type de série + bloc élève (sans maîtrise) ; PR 2 = maîtrise côté élève ;
+PR 3 = tableau du prof.
+
+Questions de phase 0 :
+
+- Où ranger la notion et le type ? Sur la série elle-même (proposé), ou seulement au rattachement au chapitre.
+- La forme **Saisie** n'est pas proposée au rattachement aujourd'hui (Flash-cards et Contrôle blanc seulement) :
+  l'ajouter (proposé, puisque Applications → Saisie).
+- Place du bloc dans le chapitre : en bas, après les sections (proposé), ou en haut.
+
+Réponses de David (2026-12-01) : tout validé.
+
+- Notion et type de série **sur la série**, **facultatifs tous les deux**, sans obligation hors chapitre ; modifiables
+  plus tard. Série avec type sans notion → groupe « Plusieurs notions » juste avant le Bilan ; Bilan sans notion ;
+  série sans type → hors du bloc, dans sa section comme aujourd'hui. Titre proposé à partir des deux choix.
+- Forme **Saisie** ajoutée au rattachement.
+- Bloc **en bas** du chapitre, après les sections.

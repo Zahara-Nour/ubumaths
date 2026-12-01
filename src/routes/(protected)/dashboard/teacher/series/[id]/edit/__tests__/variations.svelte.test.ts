@@ -66,6 +66,8 @@ function series(items: DbSeries['items']): DbSeries {
 		description: null,
 		grade: '6',
 		items,
+		notion_node_id: null,
+		series_type: null,
 		created_by: 'prof',
 		created_at: '2026-11-21T10:00:00Z',
 		updated_at: '2026-11-21T10:00:00Z'
@@ -78,7 +80,13 @@ async function renderPage(data: DbSeries) {
 	return await render(Page, {
 		target: main,
 		props: {
-			data: { series: data, templates: TEMPLATES, durationSignals: null, observedDurations: null }
+			data: {
+				series: data,
+				templates: TEMPLATES,
+				nodes: [],
+				durationSignals: null,
+				observedDurations: null
+			}
 		} as never
 	});
 }
