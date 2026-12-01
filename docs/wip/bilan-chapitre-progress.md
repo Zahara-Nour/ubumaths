@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3567._
+_Mis à jour le 2026-12-01, après #3570._
 
-- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise côté élève (#3567) mergées ; 48 modèles publiés en prod ; code des PR 1 à 3 **pas en prod**. Aucun worktree ouvert
-- **Prochaine action** : PR « lien de consultation → bloc » (Q1 de la phase 0 de la PR 3 : la fonction de base qui sert le lien sans compte doit amener le bloc → migration) : nouveau worktree, phase 0 + **question d'accès à David avant tout SQL**. Puis PR 4 = tableau du prof
-- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise) ; composition des 22 séries (§ « Les 22 séries à composer »)
-- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …`
+- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise (#3567), lien de consultation → bloc (#3570) mergées ; migration de #3570 jouée en prod (`db:migrate`) ; 48 modèles publiés en prod ; code des PR 1 à 3 et de #3570 **pas en prod**. Aucun worktree ouvert
+- **Prochaine action** : PR 4 = tableau du prof (P1 de la phase 0 : une ligne par élève actif, une colonne par série publiée du bloc, case de sa couleur, mode test) : nouveau worktree `ubumaths-wt-bilan-chapitre-tableau`, phase 0 à écrire et faire valider
+- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise, ni bloc sur le lien) ; composition des 22 séries (§ « Les 22 séries à composer »)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`, lien de consultation actif de 1SPE 1) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
 - **Worktree / branche** : aucun (prochain : `ubumaths-wt-bilan-chapitre-<suite>`)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
