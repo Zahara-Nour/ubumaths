@@ -1,0 +1,26 @@
+{
+	"id": "da98fcd1-6040-41c8-923c-a2effdfe697e",
+	"title": "Relecture — automatismes, statistiques (5e), 3 modèles publiés complétés",
+	"grade": "5",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 5e auxquels le chantier automatismes-lycee-statistiques a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Interpréter un diagramme circulaire",
+			"templateId": "86e43598-c030-41bb-8f06-3db0bbc51d1b",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Interpréter un diagramme en barres",
+			"templateId": "98db0948-cb05-4802-9099-e9395541580f",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Lire un graphique cartésien",
+			"templateId": "6f3c6c5f-97ed-4a95-9c86-8410543a7216",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}

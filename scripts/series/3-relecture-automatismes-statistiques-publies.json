@@ -1,0 +1,20 @@
+{
+	"id": "c69ba75c-3e48-4c2a-9c57-58674490fdc9",
+	"title": "Relecture — automatismes, statistiques (3e), 2 modèles publiés complétés",
+	"grade": "3",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 3e auxquels le chantier automatismes-lycee-statistiques a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Lire une boîte à moustaches",
+			"templateId": "1bd7378d-e2e3-4c28-af26-16fa904e58dd",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Quartiles d'une série à effectifs",
+			"templateId": "acaa7317-3003-4b1a-bde4-ac95bcd3016c",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}
