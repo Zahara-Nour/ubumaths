@@ -32,7 +32,8 @@ import {
 	type ConstructionCheck,
 	type ConstructionTool
 } from '#lib/ubumark/types/construction.ts';
-import type { FigureStep } from '#lib/ubumark/types/figure.ts';
+import type { FigurePaper, FigureStep } from '#lib/ubumark/types/figure.ts';
+import { latticeNodesNear, nearestLatticeNode } from '#lib/ubumark/utils/figure-lattice.ts';
 import {
 	CONSTRUCTION_ANSWER_LIMITS,
 	FULL_TURN_DEG,
@@ -199,21 +200,16 @@ export function snapWithInstruments(tap: Position, targets: SnapTargets, radius:
 
 /**
  * Quadrillage avec l'outil segment (CP-060) : chaque toucher va au nœud le
- * plus proche (plus de toucher libre, verdict du conseil § 2).
+ * plus proche (plus de toucher libre, verdict du conseil § 2). Papier
+ * triangulaire ou hexagonal (outil 111) : au point du réseau le plus proche.
  */
-export function snapToGrid(tap: Position, grid: FigureStep, window?: FigureWindow): Position {
-	const node = (value: number, step: number, min: number, max: number) => {
-		let n = Math.round(value / step) * step;
-		// Bord de fenêtre hors des nœuds : rester sur un nœud de la fenêtre
-		if (n < min - 1e-9) n += step;
-		else if (n > max + 1e-9) n -= step;
-		// `+ 0` : jamais de « -0 » dans la réponse
-		return n + 0;
-	};
-	return {
-		x: node(tap.x, grid.x, window?.xMin ?? -Infinity, window?.xMax ?? Infinity),
-		y: node(tap.y, grid.y, window?.yMin ?? -Infinity, window?.yMax ?? Infinity)
-	};
+export function snapToGrid(
+	tap: Position,
+	grid: FigureStep,
+	window?: FigureWindow,
+	paper: FigurePaper = 'quadrille'
+): Position {
+	return nearestLatticeNode(tap, grid, paper, window);
 }
 
 /**
@@ -568,21 +564,10 @@ export function gridNodesNear(
 	tap: Position,
 	grid: FigureStep,
 	radius: number,
-	window?: FigureWindow
+	window?: FigureWindow,
+	paper: FigurePaper = 'quadrille'
 ): Position[] {
-	const nodes: Position[] = [];
-	const [i0, i1] = [Math.floor((tap.x - radius) / grid.x), Math.ceil((tap.x + radius) / grid.x)];
-	const [j0, j1] = [Math.floor((tap.y - radius) / grid.y), Math.ceil((tap.y + radius) / grid.y)];
-	for (let i = i0; i <= i1; i++) {
-		for (let j = j0; j <= j1; j++) {
-			const p = { x: i * grid.x + 0, y: j * grid.y + 0 };
-			if (Math.hypot(p.x - tap.x, p.y - tap.y) > radius) continue;
-			if (window && !(p.x >= window.xMin - 1e-9 && p.x <= window.xMax + 1e-9)) continue;
-			if (window && !(p.y >= window.yMin - 1e-9 && p.y <= window.yMax + 1e-9)) continue;
-			nodes.push(p);
-		}
-	}
-	return nodes;
+	return latticeNodesNear(tap, grid, paper, radius, window);
 }
 
 /**

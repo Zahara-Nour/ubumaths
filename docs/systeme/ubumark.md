@@ -948,8 +948,17 @@ A = point(1, 1)
 Clés de l'en-tête : `fenetre:` (obligatoire), `taille:`, `description:`, `axes:`, `grille:`,
 `papier: quadrillé|pointé` (outil 30, 2026-11-30 : `pointé` dessine un point à chaque nœud au lieu des lignes, à
 l'écran — `FigureFrameSvg.gridDots`, rayon gardé sur téléphone — comme au PDF ; exige `grille:`, au plus 40 points par axe (`FIGURE_LIMITS.gridDots` ; la toile dézoomée les retire au-delà) ; nœuds, aimantation,
-jugement et messages « en carreaux » sont ceux du quadrillage, figure à compléter comprise ; pas de papier
-triangulaire — `figure-papier-pointe.test.ts`), `graduations:`, et deux réglages qui font passer la figure **dans la toile** (chantier
+jugement et messages « en carreaux » sont ceux du quadrillage, figure à compléter comprise —
+`figure-papier-pointe.test.ts` ; outil 111, 2026-12-01 : `triangulaire` = points à distance d'un pas de leurs six
+voisins, rangées décalées d'un demi-pas (`x = pas·(i + j/2)`, `y = pas·j·√3/2`), `hexagonal` = les mêmes sans le
+centre de chaque hexagone (`i − j ≡ 1 mod 3`, l'origine est un point) ; un seul pas, au plus 40 points par rangée et
+40 rangées ; coordonnées habituelles (`sqrt(3)/2`). `ubumark/utils/figure-lattice.ts` fait foi pour le dessin
+(`FigureFrame.grid.nodes`), l'aimantation (`snapToGrid`, `gridNodesNear`, flèches du clavier : haut / bas = la
+rangée voisine) et le jugement « sur un nœud » (`point.ts`, `symmetry.ts`). Figure à compléter sur ce papier :
+seulement `point A' = …` (symétrie, rotation de 60° ou 120°…) et `symetrique par …`, outils segment, point,
+droite, demi-droite, compas (`assertLatticePaper`, « pas encore sur papier triangulaire ») ; un point attendu
+hors du réseau est refusé ; « l'axe est oblique » y devient `SYMMETRY_FLIPPED_LATTICE_FEEDBACK` —
+`figure-papier-triangulaire.test.ts`, `figure-lattice.test.ts`, `construction-papier-triangulaire.test.ts`), `graduations:`, et deux réglages qui font passer la figure **dans la toile** (chantier
 `figure-et-choix`, lot 6, 2026-10-29) : `deplacable: oui|non` (accent admis) et
 `rendu: normal|croquis|mixte`. Le nœud ne porte `interactive: { draggable, renderMode }` que si l'une
 des deux clés est écrite (figure stockée : toujours, option `interactive`, fenêtre facultative) —

@@ -73,14 +73,18 @@ export interface FigureStep {
 }
 
 /**
- * `papier:` (outil 30) : mot de l'en-tête → dessin de la grille. Seul le dessin
- * change : nœuds, aimantation et jugement sont ceux de `grille:`.
+ * `papier:` (outil 30) : mot de l'en-tête → dessin de la grille. Quadrillé et
+ * pointé : seul le dessin change, nœuds, aimantation et jugement sont ceux de
+ * `grille:`. Triangulaire et hexagonal (outil 111) : nœuds du réseau en
+ * triangles, `utils/figure-lattice.ts`.
  */
 export const FIGURE_PAPERS = {
 	quadrillé: 'quadrille',
 	quadrille: 'quadrille',
 	pointé: 'pointe',
-	pointe: 'pointe'
+	pointe: 'pointe',
+	triangulaire: 'triangulaire',
+	hexagonal: 'hexagonal'
 } as const;
 export type FigurePaper = (typeof FIGURE_PAPERS)[keyof typeof FIGURE_PAPERS];
 
@@ -93,7 +97,10 @@ export interface FigureHeader {
 	axes: boolean;
 	/** `grille:` : pas du quadrillage ; null = pas de grille */
 	grid: FigureStep | null;
-	/** `papier:` : dessin de la grille, des lignes (quadrillé) ou un point par nœud (pointé) */
+	/**
+	 * `papier:` : dessin de la grille, des lignes (quadrillé) ou un point par nœud
+	 * (pointé, triangulaire, hexagonal)
+	 */
 	paper: FigurePaper;
 	/**
 	 * `graduations:` : pas des graduations ; null = celui de la grille, sinon 1 ;
@@ -193,7 +200,8 @@ export const FIGURE_LIMITS = {
 	/** Lignes de grille ou graduations par axe (la borne de ```courbe) */
 	gridLines: 200,
 	/**
-	 * Papier pointé (outil 30) : points par axe. Au-delà, des milliers de points
+	 * Papier pointé (outil 30) : points par axe (triangulaire et hexagonal, outil
+	 * 111 : points par rangée et rangées). Au-delà, des milliers de points
 	 * ralentissent la toile et le PDF, et ils se touchent (petite : 280 px / 40 = 7 px)
 	 */
 	gridDots: 40
