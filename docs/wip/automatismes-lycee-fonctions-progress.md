@@ -7,13 +7,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, relevé mis en forme ligne du BO par ligne._
+_Mis à jour le 2026-12-01, structure tranchée._
 
-- **État** : [relevé](automatismes-lycee-fonctions-releve.md) fini (verdicts décisifs vérifiés en prod ; « point
-  sur y = k/x » et « deux droites par leurs équations » déjà couverts) · **Prochaine action** : phase 0 (une fiche
-  par idée, page à cocher) une fois les questions de structure tranchées · **En attente de David** : questions de
-  structure (§ 3 : renvois 2-338, 2-453, 2-350, 2-473, 2-439, 2-442, 2-313, 2-441, 2-319 ; neufs N1 à N4 ;
-  F02-5) · **Pièges en cours** : `6897aa8b` et `9414e0a3` sont de 3e · **Worktree / branche** :
+- **État** : [relevé](automatismes-lycee-fonctions-releve.md) fini, structure tranchée (§ 3) · **Prochaine
+  action** : phase 0, une fiche par idée et page à cocher (3 neufs, ~15 publiés complétés, F02-5) ·
+  **En attente de David** : le sens du point ⚙ pour F02-5 (question posée, réponse à reprendre) ·
+  **Pièges en cours** : `6897aa8b` et `9414e0a3` sont de 3e · **Worktree / branche** :
   `../ubumaths-wt-automatismes-lycee-fonctions`, `feat/automatismes-lycee-fonctions`.
 
 ## 1. Cadrage
@@ -33,12 +32,14 @@ antécédents, un seul ou aucun, nombre de solutions), `6897aa8b` (algébrique, 
 `718b7183`, `ddc60d24` (abscisses négatives et fractionnaires), `9414e0a3` (toutes les écritures de F07-1),
 `6e074f0e`, `39154ac5`, `bcfbf5f8`, `2a98fb0b` (2-280, sept listes).
 
-## 3. Questions de structure
+## 3. Structure tranchée (David, 2026-12-01, « je te suis »)
 
-Posées à David le 2026-12-01 (réponses à noter ici) :
-
-1. Renvois : ajouter aux listes de 1re et de Tle les points de 2de 2-338, 2-453 (L4), 2-350, 2-473 (L5),
-   2-439, 2-442 (L7), 2-313, 2-441 (L8) ? Et 2-319 (intersection de deux droites) ?
-2. Modèles neufs N1 combiner deux images, N2 au-dessus ou en dessous, N3 famille d'une courbe, N4 signes de
-   m et p : les quatre ?
-3. F02-5 (image de −5/4 par 2x² + 5x + 8) : variation 🚀 pour les meilleurs, ou rien ?
+- **S1 — renvois** : 2-338, 2-453 (L4), 2-350, 2-473 (L5), 2-439, 2-442 (L7) dans les six listes de 1re et Tle
+  (comme 2-336, 2-349 : 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP, T_TECHNO). Pas 2-313 (doublon par 1SPE-434),
+  ni 2-441, ni 2-319. Question d'accès : à poser en phase 0.
+- **S2 — modèles neufs** : N2 au-dessus ou en dessous (2-331), N3 famille d'une courbe (fonctions de
+  référence), N4 signes de m et p. N1 « combiner deux images » devient des variations de `cc88ebd3` et
+  `15ddcc75`.
+- **S3 — F02-5** (image de −5/4 par un trinôme) : variation plus difficile rangée sur un point ⚙ (sens à
+  réexpliquer à David, question posée le 2026-12-01 ; `ddc60d24` v3 fait déjà une abscisse fractionnaire).
+- **S4 — lot** : 3 modèles neufs et environ 15 modèles publiés complétés.
