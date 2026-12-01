@@ -2551,3 +2551,11 @@ suite).
 2. Écriture des inéquations : `n ≥ 50`, `1 ≤ n ≤ 3` (reco) ou la liste / un ensemble ?
 3. `.variations` : garder la limite en +∞ sous la conclusion (reco) ?
 4. Terme trop grand : « trop grand pour être calculé » à la place de « la suite diverge » (reco) ?
+
+### Réponses de David (2026-12-01 : « je te suis »)
+
+Les quatre recommandations sont prises : (1) premier rang 0, sauf terme inexistant (`1/n` → rang
+
+1. ; (2) inéquations écrites `n ≥ 50`, `1 ≤ n ≤ 3` ; (3) limite en +∞ gardée sous la conclusion
+   de `.variations` ; (4) « trop grand pour être calculé » à la place de « la suite diverge ».
+   Écart vu à la sonde inscrit : **V162** (`1/n < 0,01` dans l'Atelier).
