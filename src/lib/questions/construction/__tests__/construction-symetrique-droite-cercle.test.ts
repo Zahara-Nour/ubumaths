@@ -1,7 +1,7 @@
 /**
  * Juge d'une case « figure » : symétrique d'une droite, d'une demi-droite, d'un
  * cercle (`verifier: symetrique par d`, outil n° 1, chantier `outil-figure-controles`,
- * phase 0 validée par David le 2026-11-30, `docs/wip/outil-figure-controles-progress.md`
+ * phase 0 validée par David le 2026-11-30, `docs/archive/wip/outil-figure-controles/outil-figure-controles-progress.md`
  * § 1a).
  *
  * `symetrique par d` transforme aussi les droites, demi-droites et cercles visibles de

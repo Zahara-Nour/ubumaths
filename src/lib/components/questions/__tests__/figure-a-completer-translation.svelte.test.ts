@@ -3,7 +3,7 @@
  * ==================================================================
  *
  * Outil n° 1 (chantier `outil-figure-controles`, phase 0 validée par David le
- * 2026-11-30, `docs/wip/outil-figure-controles-progress.md` § 1b) : sur quadrillage,
+ * 2026-11-30, `docs/archive/wip/outil-figure-controles/outil-figure-controles-progress.md` § 1b) : sur quadrillage,
  * au segment ; juste → segments en vert ; glissée dans l'autre sens → message
  * « mauvais sens » et l'image en pointillés, du côté de B.
  */
