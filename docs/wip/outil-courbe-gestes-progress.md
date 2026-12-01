@@ -1,16 +1,16 @@
 ---
 title: Chantier outil-courbe-gestes — outils 60 et 93 (` ```courbe `)
 date: 2026-11-30
-status: outils 60 (#3513) et 93 (#3521) livrés, variation de dd286c93 à faire après la mise en prod
+status: outils 60 (#3513) et 93 (#3521) livrés, variation de dd286c93 en PR, merge après la mise en prod
 ---
 
 # Chantier `outil-courbe-gestes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3521._
+_Mis à jour le 2026-12-01, PR de la variation ouverte (non mergée)._
 
-- **État** : outils 60 (#3513) et 93 (#3521, `vers B`) livrés sur main, pas encore en prod · **Prochaine action** : variation « extrémité imposée » du modèle dd286c93 (2-298), migration seulement après un `deploy:prod` qui livre l'outil 93 (vérifier `origin/production`) · **En attente de David** : `pnpm deploy:prod` · **Pièges en cours** : Playwright Chromium (`--chrome`), WebKit ne démarre plus ; port 5176 souvent pris · **Worktree / branche** : aucun (à créer pour la variation)
+- **État** : outils 60 (#3513) et 93 (#3521) sur main, pas en prod ; variation 3 « extrémité imposée » de dd286c93 prête, PR ouverte **non mergée** (migration `20261201012256_questions_2de_vecteur_tracer_contenu.sql`) · **Prochaine action** : après le `deploy:prod` qui livre #3521 (`git merge-base --is-ancestor a89db7c7a3 origin/production`), `pnpm check:migrations --pr <n>`, merger, `db:migrate` (`migration list --linked` d'abord), puis clore le chantier (journal archivé, `outils-manquants.md`) · **En attente de David** : `pnpm deploy:prod` · **Pièges en cours** : ne pas merger avant la prod (le `db push` d'une autre session jouerait la migration) ; Playwright Chromium (`--chrome`) · **Worktree / branche** : `ubumaths-wt-outil-courbe-gestes` / `feat/courbe-variation-vers`
 
 ## Outils du lot
 
@@ -70,3 +70,10 @@ Réponse de David (2026-12-01) : « je te suis » — Q1 `vers B` ; Q2 phrase «
 - Tests : `courbe-vecteur-vers.test.ts`, `CourbeVecteurVers.svelte.test.ts`, génération et masquage.
 - Rendu vu à l'écran (Playwright Chromium, exemple du catalogue `/aide-ecriture/blocs/courbe`) : flèche de l'origine posée jusqu'à B.
 - Revue code-reviewer Opus : aucun bloquant ; mineur corrigé (exemple `vers B` dans le message « illisible »).
+
+## Variation « extrémité imposée » de dd286c93 — prête (2026-12-01)
+
+- Variation 3 : `points: B(xb ; yb)`, `tracer: vecteur u = (a ; b) vers B`, origine B − u⃗ dans [−5 ; 5] ; corrigé : chemin de u⃗ à l'envers depuis B, figure de la flèche qui arrive en B. 5 specs (juste, mauvais sens, origine en B, coordonnées échangées, origine non posée) ; description du modèle complétée.
+- `migration-contenu.ts` (relevé en prod) : +1 variation, specs, description. `sonde-courbes` et `sonde-figures` : 300 tirages, 0 problème ; tirage vu avec `--montre` (graine 2). `migrations-contenu-publie.test.ts` vert.
+- Rendu écran : énoncé = bloc `vers B` déjà vu (#3521) ; corrigé = ` ```figure ` ordinaire, non regardé à l'écran.
+- PR non mergée tant que #3521 n'est pas dans `origin/production`.
