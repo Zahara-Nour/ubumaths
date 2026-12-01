@@ -1908,7 +1908,9 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    nombre seul ainsi mal écrit (`58,`, `,5`) que la chaîne refuse est relu par `validateSingleBlank`
    (`malformedBareNumber`) : valeur relue juste → `bad_form` et message de forme, valeur fausse → le
    refus d'origine (même règle que devant une unité, cf. [grandeurs.md](grandeurs.md)) ; `acceptCombinatorialNotation`,
-   `acceptDecimal`, `acceptPercent`, `angleModulo` → exceptions documentées dans `types.ts` ; sinon **mode exact** :
+   `acceptDecimal`, `acceptPercent`, `angleModulo` → exceptions documentées dans `types.ts` (pourcentage
+   d'une proportion et rappel « N'oublie pas le symbole % » : [convention-equivalence.md](mathast/convention-equivalence.md)) ;
+   sinon **mode exact** :
    `checkFormUnified` passe réponse et attendu dans le même pipeline de retouches cosmétiques
    (`cosmetic-transforms.ts`) puis les compare.
 
