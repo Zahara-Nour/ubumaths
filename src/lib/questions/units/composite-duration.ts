@@ -523,8 +523,11 @@ export function calendarExpectedIn(
 	return `${numberToLatexSafe(converted)}\\unit{${target.unit}}`;
 }
 
-/** Unités longues écrites dans un attendu : `[j]`, `\unit{semaine}`… */
-const LONG_DURATION_WRITING = /\[(j|semaine|mois|an)\]|\\unit\{(j|semaine|mois|an)\}/g;
+/**
+ * Unités longues écrites dans un attendu : `[j]`, `\unit{semaine}`… ; au pluriel aussi, tel que
+ * `toLatex` l'accorde (`\unit{semaines}`, `\unit{ans}`, outil 110)
+ */
+const LONG_DURATION_WRITING = /\[(j|semaine|mois|an)s?\]|\\unit\{(j|semaine|mois|an)s?\}/g;
 
 /**
  * Touches d'unités longues pour un attendu (David, 2026-11-30 : seulement quand
