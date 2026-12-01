@@ -873,7 +873,7 @@ terme que l'énoncé ne dessine pas : coefficient ≠ 1, ou couple de points abs
 trait dont un bout sort de la fenêtre est laissé. PDF `solution: oui` : les mêmes pointillés (`dash: "dashed"`).
 Défaut connu : le nom d'un point (en haut à droite) peut chevaucher une flèche qui en part.
 
-**Courbe à tracer point par point** (outil 60, `docs/wip/outil-courbe-gestes-progress.md`) —
+**Courbe à tracer point par point** (outil 60, `docs/archive/wip/outil-courbe-gestes-progress.md`) —
 `courbe-tracee.test.ts`, `CourbeTracee.svelte.test.ts`, `generation-courbe-tracee.test.ts` :
 `tracer: courbe y = x^2 - 1 sur [-3 ; 3]`, nommée `tracer: courbe f(x) = …`, `… avec 5 points` (nœud :
 `spec.courbeTracee`, `CourbeCurveToTrace` : `name`, `expression`, `from`, `to`, `minPoints`). `x²` / `x³`

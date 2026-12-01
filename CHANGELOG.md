@@ -2,6 +2,59 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.125.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.124.0...v0.125.0) (2026-12-01)
+
+### ✨ Features
+
+- **questions:** tle spé, programmes python à écrire, lot 3 intégration ([3ea09c9](https://github.com/Zahara-Nour/ubumaths/commit/3ea09c92bc5fe1b7fab3175ec234529fce45bc31))
+
+### 🐛 Bug Fixes
+
+- **deps:** plancher cross-spawn 7.1.0 (faille critique GHSA-ghv9-86vm-4v8m) ([ba8376a](https://github.com/Zahara-Nour/ubumaths/commit/ba8376a21284b4d350a5a38a93ee7146c3c0f87b))
+
+### 📚 Documentation
+
+- **ecarts:** écarts E94 à E97, rouges de la nuit du 2026-12-01 triés ([9f40fd8](https://github.com/Zahara-Nour/ubumaths/commit/9f40fd8c010987bb6905884a39a7176e9410635a))
+- **wip:** questions-tspe-programmes, lot 3 mergé ([#3539](https://github.com/Zahara-Nour/ubumaths/issues/3539)), reprendre ici ([121cd84](https://github.com/Zahara-Nour/ubumaths/commit/121cd84407533673e85dff763a15388a327c3f55))
+
+## [0.124.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.123.0...v0.124.0) (2026-12-01)
+
+### ✨ Features
+
+- **figure:** papier pointé triangulaire et hexagonal (outil 111) ([c4414cc](https://github.com/Zahara-Nour/ubumaths/commit/c4414ccc54bf6a76c78791afbdfa1b83fa0efbb4))
+- **questions:** gros lot des automatismes du lycee, evolutions et variations ([78e0fe9](https://github.com/Zahara-Nour/ubumaths/commit/78e0fe9f888000fb0837c3f83686bbc86021d6b8))
+- **questions:** tspe-programmes lot 2, ids des brouillons et migration de rangement ([6d33efe](https://github.com/Zahara-Nour/ubumaths/commit/6d33efe9ef101fb44d0c655faefa3d3fa30b1f2d))
+- **questions:** une règle custom lit les autres cases (case1, case2…), outil 80 ([990fa15](https://github.com/Zahara-Nour/ubumaths/commit/990fa15981959b31c1e6eaa8aea98573552ecc3f))
+- **questions:** variation « extrémité imposée » de dd286c93 (vecteur vers B, 2-298) ([8f92970](https://github.com/Zahara-Nour/ubumaths/commit/8f92970d9c593268bfe178e2437efb2cdadb3e5b))
+- **series:** gestes d'école et de collège dans une série imprimée (outil 112, PR 1) ([4f70a5a](https://github.com/Zahara-Nour/ubumaths/commit/4f70a5ae30f951efb2fa08a668da8d5842d67059))
+
+### 🐛 Bug Fixes
+
+- **figure:** messages de rotation et clavier au bord sur papier triangulaire ([e5a9c3a](https://github.com/Zahara-Nour/ubumaths/commit/e5a9c3a6e79627ce6cf0b0efeca968375def3d77))
+- **questions:** caseN lit la réponse sans « x = » ni « ° », LaTeX case par case ([30c971c](https://github.com/Zahara-Nour/ubumaths/commit/30c971c3c51529ea56ce8b3fb7c74babd67a726e))
+- **questions:** corrections de la revue du lot evolutions et variations ([d01f55f](https://github.com/Zahara-Nour/ubumaths/commit/d01f55f2bdb04940af647fa9434f9d884f5e171b))
+- **series:** opération déjà résolue sans case dans la série figée (revue) ([a47f863](https://github.com/Zahara-Nour/ubumaths/commit/a47f8630997c47dad760c742e98493a024a24914))
+
+### 📚 Documentation
+
+- **questions:** juge sur papier triangulaire (outil 111) ([505bd92](https://github.com/Zahara-Nour/ubumaths/commit/505bd921f77d20598d221c15a86a8e00401a47b1))
+- **series:** outil 112, doc système et journal à jour ([a96f3c9](https://github.com/Zahara-Nour/ubumaths/commit/a96f3c9aafcc753b634cfbed0397d581e958de40))
+- **wip:** automatismes-lycee-evolutions, gros lot merge ([#3535](https://github.com/Zahara-Nour/ubumaths/issues/3535)), reprendre ici ([5ffb1e8](https://github.com/Zahara-Nour/ubumaths/commit/5ffb1e8c4e0fa6d927aea56f87f1afe61e48f3d7))
+- **wip:** automatismes-lycee-evolutions, gros lot revu et essaye ([dd491a1](https://github.com/Zahara-Nour/ubumaths/commit/dd491a125761b40d333624883704c08061b2f15c))
+- **wip:** lot courbe-gestes fait ([#3524](https://github.com/Zahara-Nour/ubumaths/issues/3524)), outils 60 et 93 livrés, journal archivé ([cc3c7c8](https://github.com/Zahara-Nour/ubumaths/commit/cc3c7c80b30f1202839f2240777825b645f3004f))
+- **wip:** outil 111 livré ([#3527](https://github.com/Zahara-Nour/ubumaths/issues/3527)), lot papier-triangulaire clos ([200dfaa](https://github.com/Zahara-Nour/ubumaths/commit/200dfaa889b96f93537ac686fe01b74c7df24224))
+- **wip:** outil 112, PR 1 livrée ([#3525](https://github.com/Zahara-Nour/ubumaths/issues/3525)), reprendre ici ([c108050](https://github.com/Zahara-Nour/ubumaths/commit/c108050bbd85e27b5cd776bf96168557a86aedd8))
+- **wip:** outil-courbe-gestes, variation mergée ([#3524](https://github.com/Zahara-Nour/ubumaths/issues/3524)), migration à jouer ([e9e1980](https://github.com/Zahara-Nour/ubumaths/commit/e9e198082cd4d69c38ec25bbf291805306ca9576))
+- **wip:** outil-encadrements, outil 80 livré ([#3528](https://github.com/Zahara-Nour/ubumaths/issues/3528)), reprendre ici ([b394e00](https://github.com/Zahara-Nour/ubumaths/commit/b394e00badc4a7879ddc668424e3caf231309470))
+- **wip:** outil-encadrements, phase 0 de l'outil 80 ([34e1c59](https://github.com/Zahara-Nour/ubumaths/commit/34e1c59fba210af159554a29cb7f9b6821fe8ffa))
+- **wip:** outil-encadrements, phase 0 en partie tranchee ([96e2a2d](https://github.com/Zahara-Nour/ubumaths/commit/96e2a2db18c138117a8d5d81303af35d901bffdb))
+- **wip:** outil-papier-triangulaire, outil 111 code et revue ([408cab5](https://github.com/Zahara-Nour/ubumaths/commit/408cab5535351624258de3fb97a15b83a1feaf36))
+- **wip:** outil-papier-triangulaire, phase 0 de l'outil 111 ([0e4f011](https://github.com/Zahara-Nour/ubumaths/commit/0e4f0117b22349402d536b6efa14304ffe6dc901))
+- **wip:** questions-tspe-programmes, lot 2 en prod, rangement ([211042b](https://github.com/Zahara-Nour/ubumaths/commit/211042b1ba8c8e5c2a2032675380ed641d0897f5))
+- **wip:** questions-tspe-programmes, lot 2 publié ([aae8218](https://github.com/Zahara-Nour/ubumaths/commit/aae82180c1282a1584d8f18a572b04e03a988f6a))
+- **wip:** questions-tspe-programmes, lot 2 rangé en prod, relecture ([8ffabd5](https://github.com/Zahara-Nour/ubumaths/commit/8ffabd542cf78224b977f7ae1aecbdb4d60e6b9c))
+- **wip:** questions-tspe-programmes, rangement du lot 2 mergé ([#3526](https://github.com/Zahara-Nour/ubumaths/issues/3526)) ([326cfad](https://github.com/Zahara-Nour/ubumaths/commit/326cfad3f0e246fd8e602aa674b27949f63217d3))
+
 ## [0.123.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.122.0...v0.123.0) (2026-12-01)
 
 ### ✨ Features

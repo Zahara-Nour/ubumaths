@@ -1,16 +1,16 @@
 ---
 title: Chantier outil-courbe-gestes — outils 60 et 93 (` ```courbe `)
 date: 2026-11-30
-status: outils 60 (#3513) et 93 (#3521) livrés, variation de dd286c93 mergée (#3524), migration à jouer
+status: clos le 2026-12-01 — outils 60 (#3513) et 93 (#3521), variation de dd286c93 (#3524) en prod
 ---
 
 # Chantier `outil-courbe-gestes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3524 et le `deploy:prod` 0.123.0._
+_Mis à jour le 2026-12-01, après #3524 et sa migration : lot clos._
 
-- **État** : outils 60 (#3513) et 93 (#3521) en prod (0.123.0) ; variation 3 « extrémité imposée » de dd286c93 mergée (#3524), migration `20261201012256_questions_2de_vecteur_tracer_contenu.sql` **pas encore jouée** · **Prochaine action** : `db:migrate` (`migration list --linked` d'abord), puis clore le chantier (journal archivé, `outils-manquants.md`) · **En attente de David** : `20261201013100_questions_tspe_programmes_2_rangement_tags.sql` (chantier `questions-tspe-programmes`, #3523) attend aussi en prod : `db:migrate` pousserait les deux → feu vert de David ou de cette session-là · **Pièges en cours** : Playwright Chromium (`--chrome`) · **Worktree / branche** : aucun
+- **État** : outils 60 (#3513) et 93 (#3521) en prod (0.123.0), variation 3 de dd286c93 jouée en prod (#3524), lot `courbe-gestes` fait, journal archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Outils du lot
 
