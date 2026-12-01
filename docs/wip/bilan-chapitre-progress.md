@@ -612,3 +612,25 @@ au navigateur seulement `{mastered, total, started}` par série, UUID tronqué d
 - Doc `cours-et-chapitres.md` : les réponses d'un contrôle comptent (validé), à écarter si un jour un contrôle
   cache ses résultats.
 - Facultatifs de la revue non faits : `templateIds` des séries sans lien, lecture sans borne de date.
+
+## PR « lien de consultation → bloc » : phase 0 (2026-12-01, en attente de David)
+
+Worktree `ubumaths-wt-bilan-chapitre-lien`, branche `feat/bilan-chapitre-lien`. Suite de Q1 (PR 3) et de L4
+(phase 0 du chantier) : sur le lien de consultation sans compte, les séries typées sont encore rangées dans
+leur section. La fonction de base qui sert ce lien ne rend ni le type, ni la notion, ni le nom de groupe,
+ni la partie d'une série → une migration qui les ajoute à ce qu'elle rend.
+
+- C1. Par le lien, dans chaque chapitre, les séries publiées qui ont un type quittent leur section et vont
+  dans le bloc « Je vérifie que j'ai compris », en bas, rangées exactement comme chez l'élève (parties,
+  groupes, ordre des types, bilans) ; une section qui n'avait que ces séries disparaît.
+- C2. Cartes sans maîtrise : ni couleur, ni ronds, ni « 4 / 6 », ni « Progression indisponible » (il n'y a
+  pas d'élève).
+- C3. Clic sur une carte → même lancement qu'aujourd'hui par le lien (entraînement libre, sans compte).
+- L1. Série sans type → reste dans sa section, comme aujourd'hui.
+- L2. Série dont la composition est illisible → carte sans lien (comme aujourd'hui dans la section).
+
+Question d'accès (à David, avant tout SQL) : qui pourra lire quoi, qu'il ne pouvait pas lire avant ?
+→ celui qui a le lien d'une classe verra en plus, pour chaque série **déjà publiée** d'un chapitre **déjà
+visible** : son type (Cours, Applications…), son nom de groupe et sa partie (textes écrits par le prof),
+et le nom de sa notion de l'arbre (et de la notion au-dessus). Rien sur les élèves, rien d'une série non
+publiée.
