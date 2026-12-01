@@ -140,7 +140,7 @@ questions de structure et phase 0 avec toi, points ⚙ et renvois, un gros lot, 
 autre chapitre ce qui a été fait pour « Quantifier le hasard » en 1re spé. Elle te soumet quatre choses à
 valider : le découpage (parties, groupes, types), la composition de chaque série (page à cocher), la
 phase 0 des modèles qui manquent (surtout Cours et Méthodes) et leur relecture. Elle génère ensuite le
-fichier `scripts/series/chapitres/…json`, le simule contre la prod et l'essaie en local. C'est toi qui
+fichier des séries (dans `scripts/series/chapitres/`), le simule contre la prod et l'essaie en local. C'est toi qui
 lances l'écriture en prod (`creer-series-chapitre.ts --publier`), qui enregistre les séries, les rattache
 au modèle de chapitre et les publie dans les chapitres de classe qui lui sont liés.
 
