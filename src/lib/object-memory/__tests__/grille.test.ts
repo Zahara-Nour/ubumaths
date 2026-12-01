@@ -10,12 +10,12 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { GRID_COLUMNS, GRID_ROWS, MAX_TITLE_LENGTH } from '#lib/atelier/grid.ts';
-import { ObjectMemory } from '../object-memory';
+import { NO_POUCH, ObjectMemory } from '../object-memory';
 import { plainStore } from './rangement';
 
 function bareMemory() {
 	const store = plainStore();
-	const memory = new ObjectMemory(store, new Atelier(), { definitionChanged: () => {} });
+	const memory = new ObjectMemory(store, new Atelier(), NO_POUCH);
 	return { store, memory };
 }
 

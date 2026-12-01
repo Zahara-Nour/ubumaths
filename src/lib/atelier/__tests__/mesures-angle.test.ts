@@ -5,6 +5,7 @@
  * (`cos(angle(…))`) ; un nombre seul reste en radians (`cos(60)` ne change pas).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -96,7 +97,7 @@ describe('angle : une grandeur en degrés, par défaut', () => {
 		const s = plane();
 		runInput(s, 'T = angle(B, A, C)');
 		const T = s.atelier.get('T');
-		expect(T !== undefined && 'slider' in T && T.slider).toBeFalsy();
+		expect(T?.kind === 'value' && pouchOf(T).slider).toBeFalsy();
 		expect(answer(runInput(s, 'T'))).toBe('≈ 36,8699°');
 		expect(answer(runInput(s, '2T'))).toBe('≈ 73,7398°');
 	});

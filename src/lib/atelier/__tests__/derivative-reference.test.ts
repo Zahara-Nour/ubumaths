@@ -13,6 +13,7 @@
  * définition, pas sur son contenu.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -53,7 +54,7 @@ describe('g = f’ crée une fonction', () => {
 
 		expect(atelier.get('g')?.status).toBe('ok');
 		atelier.setPlotted('g', true);
-		expect(atelier.get('g')?.plotted).toBe(true);
+		expect(pouchOf(atelier.get('g')).plotted).toBe(true);
 	});
 });
 

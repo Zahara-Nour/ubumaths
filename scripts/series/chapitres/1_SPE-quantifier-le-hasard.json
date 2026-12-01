@@ -5,8 +5,10 @@
 	},
 	"grade": "1_SPE",
 	"niveauxAcceptes": ["2", "1_TECHNO"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "a6692334-ff9a-461b-bfd3-a4394df47630",
 			"title": "1ère Spé · Probabilité conditionnelle · Cours",
 			"series_type": "course",
 			"notion": "Probabilités conditionnelles",
@@ -66,6 +68,7 @@
 			]
 		},
 		{
+			"id": "edb4e098-426b-432d-9c85-cb82f98ae8ce",
 			"title": "1ère Spé · Probabilité conditionnelle · Méthodes",
 			"series_type": "methods",
 			"notion": "Probabilités conditionnelles",
@@ -107,6 +110,7 @@
 			]
 		},
 		{
+			"id": "524338f0-37bf-4d8e-90aa-4f78688d6c35",
 			"title": "1ère Spé · Probabilité conditionnelle · Applications",
 			"series_type": "applications",
 			"notion": "Probabilités conditionnelles",
@@ -154,6 +158,7 @@
 			]
 		},
 		{
+			"id": "b204ab1f-0fd4-46bf-b040-2af811a1a4ce",
 			"title": "1ère Spé · Arbres pondérés et probabilités totales · Cours",
 			"series_type": "course",
 			"notion": "Probabilités conditionnelles",
@@ -201,6 +206,7 @@
 			]
 		},
 		{
+			"id": "ba4cfbd9-6607-44c2-aef7-3a52a23f6bc5",
 			"title": "1ère Spé · Arbres pondérés et probabilités totales · Méthodes",
 			"series_type": "methods",
 			"notion": "Probabilités conditionnelles",
@@ -242,6 +248,7 @@
 			]
 		},
 		{
+			"id": "baa00ab3-e09a-41b7-8827-3f6d1949d207",
 			"title": "1ère Spé · Arbres pondérés et probabilités totales · Applications",
 			"series_type": "applications",
 			"notion": "Probabilités conditionnelles",
@@ -283,6 +290,7 @@
 			]
 		},
 		{
+			"id": "bc484c79-bfc4-44c5-ab0a-9a6865fb66e8",
 			"title": "1ère Spé · Arbres pondérés et probabilités totales · Problèmes",
 			"series_type": "problems",
 			"notion": "Probabilités conditionnelles",
@@ -312,6 +320,7 @@
 			]
 		},
 		{
+			"id": "56591404-31bb-4a5e-acb9-8e81be6624b1",
 			"title": "1ère Spé · Indépendance · Cours",
 			"series_type": "course",
 			"notion": "indépendance",
@@ -353,6 +362,7 @@
 			]
 		},
 		{
+			"id": "e273b51b-0b7f-4d56-a7ab-0a4c76a041ff",
 			"title": "1ère Spé · Indépendance · Applications",
 			"series_type": "applications",
 			"notion": "indépendance",
@@ -382,6 +392,7 @@
 			]
 		},
 		{
+			"id": "0bf45f3b-f99e-4e94-bdea-a5181d70df60",
 			"title": "1ère Spé · Épreuves successives · Applications",
 			"series_type": "applications",
 			"notion": "épreuves indépendantes successives",
@@ -453,6 +464,7 @@
 			]
 		},
 		{
+			"id": "0761979c-4223-4bb8-99dd-2e05cf4eb89e",
 			"title": "1ère Spé · Monte-Carlo · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Probabilités conditionnelles",
@@ -488,6 +500,7 @@
 			]
 		},
 		{
+			"id": "1634741d-dda3-4708-9760-56305e0d091d",
 			"title": "1ère Spé · Probabilités conditionnelles · Bilan",
 			"series_type": "review",
 			"notion": "Probabilités conditionnelles",
@@ -552,6 +565,7 @@
 			]
 		},
 		{
+			"id": "593c6af0-c695-4944-be04-cd7cb8079d0f",
 			"title": "1ère Spé · Loi d’une variable aléatoire · Cours",
 			"series_type": "course",
 			"notion": "loi d'une variable aléatoire",
@@ -599,6 +613,7 @@
 			]
 		},
 		{
+			"id": "c966cef1-580b-4396-896d-deb4d21c0591",
 			"title": "1ère Spé · Loi d’une variable aléatoire · Applications",
 			"series_type": "applications",
 			"notion": "loi d'une variable aléatoire",
@@ -676,6 +691,7 @@
 			]
 		},
 		{
+			"id": "89c953c6-4f26-4782-b78c-80537d4d9d6f",
 			"title": "1ère Spé · Espérance · Cours",
 			"series_type": "course",
 			"notion": "espérance",
@@ -735,6 +751,7 @@
 			]
 		},
 		{
+			"id": "ab50478d-5ad6-4873-8160-9fb2fc7f2b19",
 			"title": "1ère Spé · Espérance · Méthodes",
 			"series_type": "methods",
 			"notion": "espérance",
@@ -770,6 +787,7 @@
 			]
 		},
 		{
+			"id": "221315f2-d033-4404-a6ca-9c67a478ec60",
 			"title": "1ère Spé · Espérance · Applications",
 			"series_type": "applications",
 			"notion": "espérance",
@@ -805,6 +823,7 @@
 			]
 		},
 		{
+			"id": "fbaac31a-58f6-47ac-89f5-60264a753344",
 			"title": "1ère Spé · Espérance · Problèmes",
 			"series_type": "problems",
 			"notion": "espérance",
@@ -840,6 +859,7 @@
 			]
 		},
 		{
+			"id": "c0d26e9c-15c0-49a7-b5e4-7a056b729b4d",
 			"title": "1ère Spé · Variance et écart type · Cours",
 			"series_type": "course",
 			"notion": "variance et écart-type",
@@ -881,6 +901,7 @@
 			]
 		},
 		{
+			"id": "a9ff26fc-2436-48c0-b250-cfa48a771691",
 			"title": "1ère Spé · Variance et écart type · Applications",
 			"series_type": "applications",
 			"notion": "variance et écart-type",
@@ -922,6 +943,7 @@
 			]
 		},
 		{
+			"id": "884a04c1-3744-4160-8d13-833c95ebf08d",
 			"title": "1ère Spé · Python et simulation · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Variables aléatoires",
@@ -969,6 +991,7 @@
 			]
 		},
 		{
+			"id": "d4d10a4a-89dd-46d9-b259-f0defbdf4f06",
 			"title": "1ère Spé · Variables aléatoires · Bilan",
 			"series_type": "review",
 			"notion": "Variables aléatoires",

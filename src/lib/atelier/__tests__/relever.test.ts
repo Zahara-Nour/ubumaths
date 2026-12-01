@@ -12,6 +12,7 @@
  * grille, et l'atelier rendu tel qu'il était.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -174,7 +175,7 @@ describe('le problème de l’aire, de bout en bout', () => {
 		desk.runFromPanel('scatter:L_1', 'L', graph);
 
 		const plotted = desk.atelier.get('L');
-		expect(plotted !== undefined && isList(plotted) && plotted.plottedWith).toBe('L_1');
+		expect(plotted !== undefined && isList(plotted) && pouchOf(plotted).plottedWith).toBe('L_1');
 		const cloud = graph.functions.find(isScatter);
 		expect(cloud?.xs).toHaveLength(21);
 		expect(cloud?.ys[cloud.xs.indexOf(2)]).toBe(4);

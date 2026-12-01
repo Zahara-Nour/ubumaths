@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * L'atelier : un panneau d'objets, et des vues qui en sont des projections.
 	 *
@@ -917,7 +918,7 @@
 			return;
 		}
 		if (action.id === 'plot') {
-			atelier.setPlotted(object.name, !object.plotted);
+			atelier.setPlotted(object.name, !pouchOf(object).plotted);
 			revealView('graphe');
 			return;
 		}
@@ -980,7 +981,10 @@
 		// la retirer ne mène nulle part
 		const after = atelier.get(object.name);
 		const shownInFigure =
-			root === 'figure' && after !== undefined && isFunction(after) && after.inFigure === true;
+			root === 'figure' &&
+			after !== undefined &&
+			isFunction(after) &&
+			pouchOf(after).inFigure === true;
 		if (shownInFigure) revealView('figure');
 
 		if (isChart) {

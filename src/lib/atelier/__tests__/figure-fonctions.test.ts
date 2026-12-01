@@ -6,6 +6,7 @@
  * On asserte le DESSIN (coordonnées SVG rendues par les primitives de la toile).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { CalcDesk } from '../desk.svelte';
@@ -40,7 +41,7 @@ function desk(...lines: string[]): CalcDesk {
 
 function inFigure(atelier: Atelier, name: string): boolean {
 	const object = atelier.get(name);
-	return object !== undefined && isFunction(object) && object.inFigure === true;
+	return object !== undefined && isFunction(object) && pouchOf(object).inFigure === true;
 }
 
 function figureAction(atelier: Atelier, name: string) {
@@ -216,7 +217,7 @@ describe('K1 : `inFigure` est rangé', () => {
 		});
 
 		expect(fresh.get('f')?.status).toBe('ok');
-		expect(fresh.get('f')?.plotted).toBe(true);
+		expect(pouchOf(fresh.get('f')).plotted).toBe(true);
 		expect(inFigure(fresh, 'f')).toBe(false);
 	});
 

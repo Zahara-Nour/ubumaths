@@ -8,13 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 validée._
+_Mis à jour le 2026-12-01, après #3579._
 
-- **État** : phase 0 validée (§ 4), PR de référentiel en revue (§ 5) · **Prochaine action** : revues, PR,
-  merge, `db:migrate`, puis gros lot · **En attente de David** : rien · **Pièges en cours** : journal tenu sur
-  `main` (doc pure) · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-statistiques-ref`,
-  `feat/automatismes-lycee-statistiques` ; l'ancien `../ubumaths-wt-automatismes-lycee-statistiques`
-  (`docs/…`, rien à pousser) est à retirer.
+- **État** : renvois en prod (§ 5), gros lot en cours d'écriture (§ 6) · **Prochaine action** : rejouer les
+  quatre scripts, revue `code-reviewer` (Opus), essai en base locale, PR des fichiers · **En attente de David** :
+  rien · **Pièges en cours** : journal tenu sur `main` (doc pure) · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-statistiques-lot`, `feat/automatismes-lycee-statistiques-lot` ; l'ancien
+  `../ubumaths-wt-automatismes-lycee-statistiques` (`docs/…`, rien à pousser) est à retirer.
 
 ## 1. Cadrage
 
@@ -62,3 +62,19 @@ lignes), gardes « présents, non archivés, sans référence », rollback en co
 les deux points actifs, dans aucune liste. Test `automatismes-lycee-statistiques-renvois.test.ts` vu rouge sans
 l'`insert` (2 échecs), vert avec ; fixtures des six seeds, compteur 1gen 163 → 165. Intégration ciblée : 17
 fichiers, 103 tests verts.
+Revues : `security-auditor` (0 bloquant, 0 moyen ; mineurs laissés comme pour la géométrie : `lock_timeout` sans
+effet sous `db push`, rollback qui efface toutes les références des deux points) et `code-reviewer` (aucun
+finding bloquant).
+
+#3579 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente, relevé par `migration list
+--linked`), 12 renvois vérifiés en prod par MCP (2-371 et 2-479 dans les six listes).
+
+## 6. Gros lot (commencé le 2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-statistiques-lot`, branche `feat/automatismes-lycee-statistiques-lot`.
+- Douze publiés réservés dans `idees-ailleurs-repartition.md` (2befc568f4) et exportés de prod (lecture seule,
+  nombres de variations identiques à la prod) : `scripts/questions/automatismes-lycee-statistiques-publies/`
+  (commit 1533d159c5, non poussé).
+- Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs` (N1 à N3), `-publies-a` (P1 à P4),
+  `-publies-b` (P5 à P8), `-publies-c` (P9 à P12). `-publies-c` rendu : 4 fichiers importables (49, 28, 43, 23
+  specs), 5 variations ; rendu à l'écran pas encore vu.

@@ -5,6 +5,7 @@
  * résolu pour l'écran (`resolveScreenStyle`, celui de `GeometryCanvas`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { CalcDesk } from '../desk.svelte';
@@ -94,7 +95,7 @@ describe('K4 : la couleur de 𝒞f est celle de sa carte', () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2' }, 'text');
 		const created = atelier.get('f');
-		expect(created?.kind === 'function' && created.display).toBeFalsy();
+		expect(created?.kind === 'function' && pouchOf(created).display).toBeFalsy();
 		atelier.setInFigure('f', true);
 
 		const { figure } = synced(atelier);

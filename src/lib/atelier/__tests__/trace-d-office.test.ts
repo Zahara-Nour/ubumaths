@@ -5,6 +5,7 @@
  * règle aux suites et à ce que « Garder… » crée depuis une ligne de calcul.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { runInput, promote } from '../calcul';
@@ -20,7 +21,7 @@ describe('tracé d’office depuis Calcul', () => {
 
 		runInput(s, 'u(n) = 2n + 1');
 
-		expect(s.atelier.get('u')?.plotted).toBe(true);
+		expect(pouchOf(s.atelier.get('u')).plotted).toBe(true);
 	});
 
 	it('une suite récurrente tapée est tracée', () => {
@@ -28,7 +29,7 @@ describe('tracé d’office depuis Calcul', () => {
 
 		runInput(s, 'u(n+1) = 0,5u(n) + 3');
 
-		expect(s.atelier.get('u')?.plotted).toBe(true);
+		expect(pouchOf(s.atelier.get('u')).plotted).toBe(true);
 	});
 
 	it('une fonction gardée avec « Garder… » est tracée', () => {
@@ -38,7 +39,7 @@ describe('tracé d’office depuis Calcul', () => {
 		const kept = promote(s, line);
 
 		expect(kept.ok).toBe(true);
-		if (kept.ok) expect(s.atelier.get(kept.object.name)?.plotted).toBe(true);
+		if (kept.ok) expect(pouchOf(s.atelier.get(kept.object.name)).plotted).toBe(true);
 	});
 
 	it('une suite gardée est tracée', () => {
@@ -48,7 +49,7 @@ describe('tracé d’office depuis Calcul', () => {
 		const kept = promote(s, line);
 
 		expect(kept.ok).toBe(true);
-		if (kept.ok) expect(s.atelier.get(kept.object.name)?.plotted).toBe(true);
+		if (kept.ok) expect(pouchOf(s.atelier.get(kept.object.name)).plotted).toBe(true);
 	});
 
 	it('une valeur gardée n’est pas « tracée »', () => {
@@ -58,7 +59,7 @@ describe('tracé d’office depuis Calcul', () => {
 		const kept = promote(s, line);
 
 		expect(kept.ok).toBe(true);
-		if (kept.ok) expect(s.atelier.get(kept.object.name)?.plotted).toBeFalsy();
+		if (kept.ok) expect(pouchOf(s.atelier.get(kept.object.name)).plotted).toBeFalsy();
 	});
 
 	it('une suite redéfinie, retirée du graphique, n’y revient pas', () => {
@@ -68,7 +69,7 @@ describe('tracé d’office depuis Calcul', () => {
 
 		runInput(s, 'u(n) = 3n');
 
-		expect(s.atelier.get('u')?.plotted).toBeFalsy();
+		expect(pouchOf(s.atelier.get('u')).plotted).toBeFalsy();
 	});
 
 	it('une récurrence retapée, retirée du graphique, n’y revient pas', () => {
@@ -78,6 +79,6 @@ describe('tracé d’office depuis Calcul', () => {
 
 		runInput(s, 'u(n+1) = 3u(n) - 2');
 
-		expect(s.atelier.get('u')?.plotted).toBeFalsy();
+		expect(pouchOf(s.atelier.get('u')).plotted).toBeFalsy();
 	});
 });

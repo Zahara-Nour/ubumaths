@@ -8,6 +8,7 @@
  * Asserte le RENDU.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -205,7 +206,7 @@ describe('les réglages', () => {
 
 		await vi.waitFor(() => {
 			const a = atelier.get('A');
-			expect(a && isPoint(a) && a.display?.showLabel).toBe(false);
+			expect(a && isPoint(a) && pouchOf(a).display?.showLabel).toBe(false);
 		});
 	});
 
@@ -221,7 +222,7 @@ describe('les réglages', () => {
 
 		await vi.waitFor(() => {
 			const segment = atelier.get('s');
-			expect(segment && isCurve(segment) && segment.display?.color).toBeTruthy();
+			expect(segment && isCurve(segment) && pouchOf(segment).display?.color).toBeTruthy();
 		});
 	});
 

@@ -6,6 +6,7 @@
  * « dériver ». Pas de sélecteur de niveau, pas de réglage.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { actionsFor } from '../actions';
@@ -84,7 +85,7 @@ describe('curseur et unités', () => {
 		a.create({ kind: 'value', name: 'k', definition: '3' });
 		expect(ids('k')).not.toContain('slider');
 		const k = a.get('k');
-		expect(k && k.kind === 'value' && k.slider).toBeTruthy();
+		expect(k && k.kind === 'value' && pouchOf(k).slider).toBeTruthy();
 	});
 
 	// D4 — une grandeur n'est pas pilotable (la carte dit pourquoi)
@@ -92,7 +93,7 @@ describe('curseur et unités', () => {
 		a.create({ kind: 'value', name: 'd', definition: '12[km]' });
 
 		const d = a.get('d');
-		expect(d && d.kind === 'value' && d.slider).toBeFalsy();
+		expect(d && d.kind === 'value' && pouchOf(d).slider).toBeFalsy();
 	});
 
 	it('ne propose « convertir » que sur une grandeur', () => {

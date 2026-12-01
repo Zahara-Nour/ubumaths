@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	import '#lib/utils/mathlive-styles.ts';
 	/**
 	 * La carte d'une valeur : une seule ligne, `a = [champ]`.
@@ -10,7 +11,7 @@
 	 *
 	 * Le curseur est SOUS la ligne quand la valeur est un paramètre — un autre
 	 * objet la cite, point ou courbe compris ; sinon il est caché, et le menu
-	 * l'affiche. ⚠️ La règle lit `object.slider` : le modèle l'omet pour une
+	 * l'affiche. ⚠️ La règle lit le curseur de la pochette : le modèle l'omet pour une
 	 * grandeur (D4, `build()`) et l'omettra pour une mesure (`aire(…)`,
 	 * géométrie) — la carte ne juge jamais la FORME de la définition. Seule
 	 * exception, d'avant ce lot : une valeur CALCULÉE (`b + 1`) n'a pas de
@@ -70,7 +71,9 @@
 	 * paramètre) : retenu avec l'atelier, il survit au rechargement et au
 	 * renommage (décision de David du 2026-10-18).
 	 */
-	const shownByMenu = $derived(object.sliderShown === true);
+	const shownByMenu = $derived(pouchOf(object).sliderShown === true);
+	/** Les bornes et le pas du curseur, rangés dans la pochette. Absent : pas de curseur. */
+	const slider = $derived(pouchOf(object).slider);
 
 	/**
 	 * Pourquoi cette valeur n'a pas de curseur, ou `null` si elle en a un.
@@ -80,7 +83,7 @@
 		if (object.unit !== undefined) {
 			return `Grandeur en ${object.unit} : pas de curseur (on ne fait pas glisser une longueur).`;
 		}
-		if (object.slider === undefined) return `${name} n’a pas de curseur.`;
+		if (slider === undefined) return `${name} n’a pas de curseur.`;
 		if (object.definition.trim() === '') return `Donne d’abord une valeur à ${name}.`;
 		if (constantOf(object.definition, object.provenance, atelier.functionNames) === null) {
 			return `${name} est calculée à partir d'autres objets : pas de curseur, il effacerait sa formule.`;
@@ -209,8 +212,8 @@
 		</p>
 	{/if}
 
-	{#if sliderShown && object.slider}
-		<ValueSlider {object} slider={object.slider} />
+	{#if sliderShown && slider}
+		<ValueSlider {object} {slider} />
 	{/if}
 
 	{#if object.message}
@@ -218,14 +221,14 @@
 	{/if}
 </article>
 
-{#if object.slider}
+{#if slider}
 	<Dialog.Root bind:open={settingsOpen}>
 		<Dialog.Content class="sm:max-w-sm" onCloseAutoFocus={handleSettingsCloseFocus}>
 			<Dialog.Header>
 				<Dialog.Title>Curseur de {name}</Dialog.Title>
 				<Dialog.Description>Ses bornes et son pas.</Dialog.Description>
 			</Dialog.Header>
-			<SliderSettings {object} slider={object.slider} />
+			<SliderSettings {object} {slider} />
 		</Dialog.Content>
 	</Dialog.Root>
 {/if}

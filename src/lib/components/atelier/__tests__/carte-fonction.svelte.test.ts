@@ -8,6 +8,7 @@
  * console ; une carte dérivée se signale par une icône de lien.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -49,7 +50,7 @@ async function typeInto(field: MathfieldElement, keys: string) {
 /** Les réglages de courbe de `f`, ou `undefined` (jamais tracée). */
 function displayOf(atelier: Atelier): CurveDisplay | undefined {
 	const f = atelier.get('f');
-	return f && isFunction(f) ? f.display : undefined;
+	return f && isFunction(f) ? pouchOf(f).display : undefined;
 }
 
 function menuButton(card: HTMLElement, name: string): HTMLButtonElement {

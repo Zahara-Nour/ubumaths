@@ -46,7 +46,7 @@ describe('ouvrir /grapheur', () => {
 
 		await vi.waitFor(() => {
 			expect(atelier.names).toEqual(['f']);
-			expect(atelier.get('f')).toMatchObject({ definition: '', plotted: true });
+			expect(atelier.get('f')).toMatchObject({ definition: '', pouch: { plotted: true } });
 			expect(document.activeElement?.tagName.toLowerCase()).toBe('math-field');
 		});
 	});

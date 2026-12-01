@@ -42,6 +42,7 @@
  * @module atelier/figure-sync
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import type { Atelier } from './atelier.svelte';
 import type {
 	AtelierObject,
@@ -454,12 +455,12 @@ export function figureDefaultColor(): string {
 function slidersOf(atelier: Atelier): Map<string, WantedSlider> {
 	const sliders = new Map<string, WantedSlider>();
 	for (const o of atelier.objects) {
-		if (!isValue(o) || o.status !== 'ok' || o.unit !== undefined || o.slider === undefined) {
-			continue;
-		}
+		if (!isValue(o) || o.status !== 'ok' || o.unit !== undefined) continue;
+		const slider = pouchOf(o).slider;
+		if (slider === undefined) continue;
 		const value = constantOf(o.definition, o.provenance, atelier.functionNames);
 		if (value === null) continue;
-		const { min, max } = o.slider;
+		const { min, max } = slider;
 		sliders.set(o.name, { name: o.name, value, min, max, outOfRange: value < min || value > max });
 	}
 	return sliders;
@@ -479,7 +480,7 @@ function planOf(atelier: Atelier): FigurePlan {
 		if (object.status !== 'ok') continue;
 		const wanted = isFigureObject(object)
 			? wantedOf(atelier, object, keep, memo, recipes)
-			: isFunction(object) && object.inFigure === true
+			: isFunction(object) && pouchOf(object).inFigure === true
 				? wantedFunctionOf(atelier, object, keep)
 				: null;
 		if (wanted === null) continue;
@@ -639,7 +640,9 @@ function wantedFunctionOf(
 		name: object.name,
 		expression: withIndexedNames(substituted.ast),
 		...(pieces !== undefined && { pieces }),
-		...(object.display !== undefined && { look: { style: strokeOf(object.display) } })
+		...(pouchOf(object).display !== undefined && {
+			look: { style: strokeOf(pouchOf(object).display!) }
+		})
 	};
 }
 
@@ -677,9 +680,11 @@ function pointLookOf(display: PointDisplay): Look {
  */
 function figureLookOf(object: PointObject | CurveObject): Look | undefined {
 	if (object.kind === 'point') {
-		return object.display === undefined ? undefined : pointLookOf(object.display);
+		const display = pouchOf(object).display;
+		return display === undefined ? undefined : pointLookOf(display);
 	}
-	return object.display === undefined ? undefined : { style: strokeOf(object.display) };
+	const display = pouchOf(object).display;
+	return display === undefined ? undefined : { style: strokeOf(display) };
 }
 
 function constructionTrees(wanted: WantedConstruction): MathNode[] {

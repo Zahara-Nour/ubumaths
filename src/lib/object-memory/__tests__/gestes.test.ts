@@ -12,13 +12,15 @@ import { nameRejectionMessage } from '#lib/atelier/names.ts';
 import { ObjectMemory, type ObjectMemoryOwner } from '../object-memory';
 import { plainStore } from './rangement';
 
-/** Une mémoire sur un rangement ordinaire, et le journal de ce dont l'outil est prévenu. */
+/** Une mémoire sur un rangement ordinaire, et le journal des pochettes demandées à l'outil (hors objets neufs). */
 function bareMemory() {
 	const store = plainStore();
 	const told: string[] = [];
 	const owner: ObjectMemoryOwner = {
-		definitionChanged: (index) =>
-			told.push(`définition de ${store.items[index].name}, compteur ${store.revision}`)
+		pouch: (next, _previous, cause) => {
+			if (cause !== 'created') told.push(`${cause} : ${next.name}, compteur ${store.revision}`);
+			return undefined;
+		}
 	};
 	return { store, told, memory: new ObjectMemory(store, new Atelier(), owner) };
 }
@@ -64,7 +66,7 @@ describe('modifier', () => {
 		expect(updated.ok && updated.recomputed).toEqual(['h']);
 		expect(store.items[0].definition).toBe('m x');
 		// L'outil est prévenu AVANT le recalcul, qui avance le compteur
-		expect(told).toEqual(['définition de g, compteur 2']);
+		expect(told).toEqual(['defined : g, compteur 2']);
 		expect(store.revision).toBe(3);
 	});
 
@@ -145,7 +147,7 @@ describe('régler une suite', () => {
 		told.length = 0;
 		expect(memory.setSequence('u', { firstIndex: 2, firstTerm: 'a' })).toEqual({ ok: true });
 		expect(store.items[0]).toMatchObject({ firstIndex: 2, firstTerm: 'a' });
-		expect(told).toEqual(['définition de u, compteur 1']);
+		expect(told).toEqual(['settings : u, compteur 1']);
 		expect(store.revision).toBe(2);
 		expect(memory.setSequence('u', { firstTerm: 'u' })).toEqual({
 			ok: false,

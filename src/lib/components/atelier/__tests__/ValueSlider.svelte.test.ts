@@ -7,6 +7,7 @@
  * ouverte depuis le menu, et l'absence de curseur se dit dans le menu.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -91,7 +92,7 @@ describe('le curseur dans la carte', () => {
 
 		await vi.waitFor(() => {
 			const a = atelier.get('a');
-			expect(a && isValue(a) && a.slider?.max).toBe(5);
+			expect(a && isValue(a) && pouchOf(a).slider?.max).toBe(5);
 		});
 	});
 

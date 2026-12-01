@@ -8,6 +8,7 @@
  * `f`, mesuré avant ce lot — `g(x) = f'(x)` valait déjà `2x-3`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { expressionOf } from '../engine';
@@ -96,7 +97,7 @@ describe('créer la carte f′', () => {
 
 		atelier.createDerivative('f');
 
-		expect(atelier.get("f'")?.plotted).toBe(true);
+		expect(pouchOf(atelier.get("f'")).plotted).toBe(true);
 	});
 
 	it('ne l’est pas quand f ne l’est pas', () => {
@@ -104,7 +105,7 @@ describe('créer la carte f′', () => {
 
 		atelier.createDerivative('f');
 
-		expect(atelier.get("f'")?.plotted).toBeFalsy();
+		expect(pouchOf(atelier.get("f'")).plotted).toBeFalsy();
 	});
 
 	// D6
