@@ -346,6 +346,30 @@ function toNumericAnswer(userAnswer: string): number {
 }
 
 /**
+ * Instance en cours de correction, avec la réponse de chacune de ses cases
+ * (outil 80) : une règle `custom` y lit `case1`, `case2`… Posée à l'entrée de la
+ * correction (`validateBlanks`, `detailBlanks`), gardée par les copies `{ ...instance }`.
+ */
+type InstanceWithBlankAnswers = QuestionInstance & { readonly blankAnswers?: readonly string[] };
+
+/** L'instance, avec les réponses de toutes ses cases dans l'ordre du modèle */
+function withBlankAnswers(
+	instance: QuestionInstance,
+	answers: readonly string[]
+): InstanceWithBlankAnswers {
+	return { ...instance, blankAnswers: answers };
+}
+
+/** Valeur de chaque case (`case1` = indice 0) ; une case vide ou illisible : `undefined` */
+function blankAnswerValues(instance: InstanceWithBlankAnswers): (number | undefined)[] | undefined {
+	return instance.blankAnswers?.map((answer) => {
+		if (!answer.trim()) return undefined;
+		const value = toNumericAnswer(answer);
+		return Number.isFinite(value) ? value : undefined;
+	});
+}
+
+/**
  * Échec d'une règle de validation. `authoredFeedback` : la `description` écrite
  * par l'auteur d'une règle `custom` qui a jugé un nombre (« Ce nombre n'est pas
  * un contre-exemple… ») — le seul message montré en mode `rulesSuffice`.
@@ -390,7 +414,9 @@ function evaluateValidationRules(
 		// Hypothèses de l'énoncé (ADR 0012), pour la règle `equivalent`
 		assumptions: instance.options?.answerAssumptions,
 		// Fonctions déclarées (`P'(2)`) et sens de `AB`, pour la règle `equivalent`
-		...readingOf(instance)
+		...readingOf(instance),
+		// Réponses des autres cases, pour `case1`, `case2`… d'une règle `custom` (outil 80)
+		blankAnswers: blankAnswerValues(instance)
 	};
 
 	// Evaluate each rule
@@ -2270,8 +2296,13 @@ export function validateBlanks(
 	if (allUserAnswers.length !== fullInstance.blanks!.length) {
 		return { isCorrect: false, message: 'Nombre de réponses incorrect' };
 	}
-	// Figures de travail retirées AVANT toute règle : jamais notées (cf. graded-part.ts)
-	const part = gradedPart(fullInstance, allUserAnswers, allUserAnswersLatex);
+	// Figures de travail retirées AVANT toute règle : jamais notées (cf. graded-part.ts) ;
+	// réponses de TOUTES les cases gardées pour `case1`, `case2`… (numéros du modèle)
+	const part = gradedPart(
+		withBlankAnswers(fullInstance, allUserAnswersLatex ?? allUserAnswers),
+		allUserAnswers,
+		allUserAnswersLatex
+	);
 	const result = validateGradedBlanks(part.values, part.instance, part.latex);
 	return result.blankFeedback
 		? { ...result, blankFeedback: part.spread(result.blankFeedback, undefined) }
@@ -2937,7 +2968,11 @@ function detailBlanks(
 	}
 	// Figures de travail retirées AVANT toute règle (cf. graded-part.ts), remises à leur
 	// place ensuite : statut « vide », réponse = le tracé, marquées non notées
-	const part = gradedPart(fullInstance, allUserAnswers, allUserAnswersLatex);
+	const part = gradedPart(
+		withBlankAnswers(fullInstance, allUserAnswersLatex ?? allUserAnswers),
+		allUserAnswers,
+		allUserAnswersLatex
+	);
 	const detail = detailGradedBlanks(part.values, part.instance, part.latex);
 	const graded = new Set(part.gradedIndexes);
 	return {

@@ -11,8 +11,8 @@ status: outil 81 livré (#3518) ; outil 80 à faire
 _Mis à jour le 2026-12-01, phase 0 de l'outil 80 posée._
 
 - **État** : outil 81 livré (#3518) ; outil 80 : phase 0 écrite (§ Outil 80), rien de codé.
-- **Prochaine action** : réponse de David à la phase 0, puis tests rouges.
-- **En attente de David** : questions 3 (fractions) et 4 (variation de 7d411132), § Outil 80.
+- **Prochaine action** : tests rouges (`case1`, `case2` dans une règle `custom`), puis code.
+- **En attente de David** : rien (phase 0 tranchée).
 - **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; aujourd'hui une règle ne voit
   que sa case (`evaluateValidationRules`, `answer-validator.ts`, contexte = `answer` seul).
 - **Worktree / branche** : `../ubumaths-wt-outil-encadrements`, `feat/outil-encadrements-80`.
@@ -95,4 +95,7 @@ Questions :
 
 Réponse de David (2026-12-01) : « je te suis » → **1 : (a)** (`case1`, `case2` dans une règle
 « expression ») ; **2 : exactement h** (le tableau, 1,3 < √2 < 1,5 faux). Les questions 3 et 4
-n'avaient pas de recommandation : reposées.
+n'avaient pas de recommandation : reposées, puis recommandations données, « je te suis » :
+**3 : fractions acceptées** (comportement actuel des cases `rulesSuffice`, rien à coder) ;
+**4 : variation de 7d411132 dans ce chantier**, après l'outil : PR outil → `deploy:prod` par David
+→ PR de la variation → `db:migrate` (modèle publié, outil d'abord en prod).
