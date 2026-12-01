@@ -17,7 +17,6 @@
 
 import { SvelteMap } from 'svelte/reactivity';
 import {
-	MAX_DEFINITION_LENGTH,
 	isCurve,
 	isFigureObject,
 	isFunction,
@@ -41,7 +40,6 @@ import type {
 import { derivativeOf, derivativeName, displayName, reciprocalName, reciprocalOf } from './names';
 import { reciprocalOfFunction, type ReciprocalOutcome } from './reciprocal';
 import type { Provenance } from './parse';
-import { parseDefinition } from './parse';
 import { z } from 'zod';
 import { COORDINATE_LIMIT } from '#lib/grapheur/types.ts';
 import type { ListChartKind } from './chart';
@@ -87,32 +85,16 @@ import {
 import { dragHoldOf, draggedCoordinates, positionAt, positionWithin } from './point-drag';
 import { DEFAULT_POINT_DRAG_MODE, type PointDragMode } from './point-drag-mode';
 import { DEFAULT_DOMAIN_MODE, type DomainMode } from './domain-mode';
+import { gridTexts, isFormula, shiftFormula, type CellValue } from './formula';
 import {
-	computeGrid,
-	gridTexts,
-	isFormula,
-	normalizeFormula,
-	plainValue,
-	referencesIn,
-	shiftFormula,
-	type CellValue,
-	type GridState
-} from './formula';
-import {
-	cellName,
 	cellTextFromStored,
 	columnLetter,
 	columnOfLetter,
-	definitionFrom,
-	entriesOf,
 	GRID_COLUMNS,
 	GRID_ROWS,
 	hasTitleRow,
-	isInGrid,
-	MAX_CELL_LENGTH,
 	MAX_TITLE_LENGTH,
 	readCellName,
-	spreadText,
 	storedCellText,
 	type CellEdit
 } from './grid';
@@ -139,6 +121,8 @@ import { planTabulation, type TabulationRequest } from './tabulate';
 import { HistoryStack } from './history-stack';
 import {
 	DEFAULT_SLIDER,
+	listEntriesOf,
+	newGridSeed,
 	ObjectMemory,
 	widenedSlider,
 	type Created,
@@ -340,19 +324,6 @@ function writtenNumber(value: number): string {
 	return String(value === 0 ? 0 : value).replace('.', ',');
 }
 
-/**
- * Pourquoi ces entrées ne peuvent pas devenir la colonne d'une liste, ou `null`.
- *
- * ⚠️ Une définition plus longue que `MAX_DEFINITION_LENGTH` est écartée à la
- * relecture (`persistence.ts`) : la liste ET ses cellules disparaîtraient au
- * rechargement suivant (revue). 200 modalités de 20 caractères suffisent.
- */
-function definitionTooLong(column: number, entries: readonly string[]): string | null {
-	const length = definitionFrom(entries).length;
-	if (length <= MAX_DEFINITION_LENGTH) return null;
-	return `La colonne ${columnLetter(column)} ferait ${length} caractères : une liste en garde ${MAX_DEFINITION_LENGTH} au plus pour pouvoir être enregistrée.`;
-}
-
 /** Valeur d'un curseur neuf — même convention que `addParameter` du grapheur. */
 const OFFER_DEFINITION = '1';
 
@@ -429,28 +400,11 @@ export class Atelier {
 
 	/**
 	 * Les valeurs des FORMULES de la grille (tableur, lot 2), par adresse :
-	 * recalculées à chaque changement de cellule ou d'objet (`#recomputeGrid`).
+	 * recalculées par la mémoire à chaque changement de cellule ou d'objet.
 	 */
 	#values = $state.raw<ReadonlyMap<string, CellValue>>(new Map());
-	/** Le recalcul précédent : le suivant ne refait que les formules concernées (phase 0 §3). */
-	#gridState: GridState | undefined = undefined;
-	/**
-	 * La graine des tirages de la grille (ALEA, lot 5) : un tirage ne dépend que
-	 * d'elle et de sa place (T8, Q-L5-5) ; rangée, elle redonne les mêmes tirages
-	 * au rechargement et dans le lien (Q-L5-4). « Relancer » la change.
-	 */
-	#seed = newGridSeed();
-	/** Le nombre de formules évaluées par le dernier recalcul (0 : aucune n'était concernée). */
-	lastGridComputed = 0;
-	/** La grille réécrit une colonne nommée : la règle T2 ne s'applique pas à elle-même. */
-	#gridWriting = false;
-
 	/** Les entrées de chaque colonne nommée, une par ligne, relues une fois par changement. */
-	#entriesByColumn = $derived.by(() => {
-		const byColumn = new Map<number, string[]>();
-		for (const o of this.items) if (isList(o)) byColumn.set(o.column, entriesOf(o.definition));
-		return byColumn;
-	});
+	#entriesByColumn = $derived(listEntriesOf(this.items));
 
 	/**
 	 * Annuler / Rétablir (lot 5, phase 0 `atelier-annuler-retablir-phase0.md`) :
@@ -508,15 +462,13 @@ export class Atelier {
 	 * rangement que l'atelier lui prête — le tableau reste réactif, elle l'ignore.
 	 */
 	#memory = new ObjectMemory(this.#ownStore(), this, {
-		afterStatuses: () => this.#recomputeGrid(),
-		columnFor: (wanted) =>
-			wanted !== undefined && this.#holdsNoData(wanted) ? wanted : this.#firstFreeColumn(),
-		definitionChanged: (index) => this.#dropImpossibleCobweb(index),
-		renamed: (from, to) => this.#renameCharts(from, to),
-		removed: (names) => this.#removeCharts(names)
+		definitionChanged: (index) => this.#dropImpossibleCobweb(index)
 	});
 
-	/** Le rangement prêté à la mémoire : `items` et `revision`, lus et écrits ici. */
+	/**
+	 * Le rangement prêté à la mémoire : les objets, le compteur, les cellules et les
+	 * titres de la grille, les valeurs de ses formules — lus et écrits ici.
+	 */
 	#ownStore(): ObjectStore {
 		const items = () => this.items;
 		const setItems = (value: AtelierObject[]) => {
@@ -526,7 +478,25 @@ export class Atelier {
 		const setRevision = (value: number) => {
 			this.revision = value;
 		};
+		const cells = this.cells;
+		const titles = this.titles;
+		const cellValues = () => this.#values;
+		const setCellValues = (value: ReadonlyMap<string, CellValue>) => {
+			this.#values = value;
+		};
+		const listEntries = () => this.#entriesByColumn;
 		return {
+			cells,
+			titles,
+			get cellValues() {
+				return cellValues();
+			},
+			set cellValues(value) {
+				setCellValues(value);
+			},
+			get listEntries() {
+				return listEntries();
+			},
 			get items() {
 				return items();
 			},
@@ -1030,16 +1000,19 @@ export class Atelier {
 	// ---------------------------------------------------------------------------
 
 	rename(from: string, to: string): Renamed | Refused {
-		return this.step(`renommer ${displayName(from)} en ${displayName(to)}`, () =>
-			this.#memory.rename(from, to)
-		);
+		return this.step(`renommer ${displayName(from)} en ${displayName(to)}`, () => {
+			const renamed = this.#memory.rename(from, to);
+			// Ce que l'atelier range par nom (ses diagrammes) suit
+			if (renamed.ok) this.#renameCharts(from, to);
+			return renamed;
+		});
 	}
 
 	// ---------------------------------------------------------------------------
 	// Modification
 	// ---------------------------------------------------------------------------
 
-	/** Modifier la définition de `name` (`ObjectMemory.update`) ; la grille seule réécrit une colonne à formules. */
+	/** Modifier la définition de `name` (`ObjectMemory.update`). */
 	update(
 		name: string,
 		definition: string,
@@ -1047,7 +1020,7 @@ export class Atelier {
 		letter?: string,
 		interval?: string | null
 	): Updated | Refused {
-		return this.#memory.update(name, definition, provenance, letter, interval, this.#gridWriting);
+		return this.#memory.update(name, definition, provenance, letter, interval);
 	}
 
 	// ---------------------------------------------------------------------------
@@ -1055,7 +1028,9 @@ export class Atelier {
 	// ---------------------------------------------------------------------------
 
 	remove(name: string): Removed | Refused {
-		return this.#memory.remove(name);
+		const removed = this.#memory.remove(name);
+		if (removed.ok) this.#removeCharts([name]);
+		return removed;
 	}
 
 	/**
@@ -1073,25 +1048,18 @@ export class Atelier {
 	 * Le reçu rendu permet UNE annulation, tant que rien d'autre n'a changé.
 	 */
 	removeWithDependents(name: string): RemovedWithDependents | Refused {
-		return this.step(`supprimer ${displayName(name)}`, () => this.#removeWithDependents(name));
+		return this.step(`supprimer ${displayName(name)}`, () =>
+			this.#removed(this.#memory.removeWithDependents(name))
+		);
 	}
 
 	/**
-	 * @param unnamed - Retirer le NOM d'une colonne : ce qui fait partie du même
-	 *   geste (y verser ses cellules), fait avant de noter la révision — sinon
-	 *   « Annuler » se croirait dépassé par un changement venu d'ailleurs. Sans
-	 *   lui, c'est une suppression : les colonnes des listes supprimées sont
-	 *   vidées, titre compris (T3).
+	 * Une suppression en cascade faite par la mémoire : les diagrammes des listes
+	 * parties suivent, et le reçu est noté dans l'étape ouverte, pour s'annuler.
 	 */
-	#removeWithDependents(name: string, unnamed?: () => void): RemovedWithDependents | Refused {
-		const gone = new Set([name, ...this.removalOf(name)]);
-		const columns = this.items.flatMap((o) => (isList(o) && gone.has(o.name) ? [o.column] : []));
-
-		const receipt = this.#memory.removeWithDependents(name);
+	#removed(receipt: RemovedWithDependents | Refused): RemovedWithDependents | Refused {
 		if (!receipt.ok) return receipt;
-		if (unnamed !== undefined) unnamed();
-		else for (const column of columns) this.titles.delete(column);
-
+		this.#removeCharts(receipt.removed);
 		if (this.#openStep !== null) this.#receipts.set(receipt, this.#openStep);
 		return receipt;
 	}
@@ -1262,7 +1230,7 @@ export class Atelier {
 		const photo: AtelierPhoto = {
 			state: this.serialize(),
 			charts: [...this.charts].map(([list, chart]) => [list, { ...chart }]),
-			seed: this.#seed,
+			seed: this.gridSeed,
 			provenances: this.items.flatMap((o): [string, Provenance][] =>
 				o.provenance === undefined ? [] : [[o.name, o.provenance]]
 			)
@@ -1477,95 +1445,51 @@ export class Atelier {
 
 	/** La colonne de la liste `name`, ou `undefined` si ce n'est pas une liste. */
 	columnOf(name: string): number | undefined {
-		const object = this.get(name);
-		return object !== undefined && isList(object) ? object.column : undefined;
+		return this.#memory.columnOf(name);
 	}
 
 	/** La liste qui occupe cette colonne, s'il y en a une. */
 	listAt(column: number): ListObject | undefined {
-		return this.items.find((o): o is ListObject => isList(o) && o.column === column);
+		return this.#memory.listAt(column);
 	}
 
-	/**
-	 * Ce que vaut une cellule : rien, un nombre (exact ou approché), un mot, ou
-	 * une erreur avec sa phrase. Une formule vaut ce que le moteur a calculé.
-	 */
+	/** Ce que vaut une cellule (`ObjectMemory.cellValue`). */
 	cellValue(column: number, row: number): CellValue {
-		const text = this.cell(column, row);
-		if (!isFormula(text)) return plainValue(text);
-		return this.#values.get(cellName(column, row)) ?? { kind: 'empty' };
+		return this.#memory.cellValue(column, row);
 	}
 
-	/**
-	 * Le nombre de formules, HORS de la colonne de la liste `name`, qui se
-	 * videront si la liste est supprimée (T3, T5) : celles qui citent une de ses
-	 * cases remplies, et celles qui en dépendent en chaîne — la confirmation le dit.
-	 */
+	/** Le nombre de formules, hors de la colonne de `name`, qui se videront avec elle (`ObjectMemory.citingCells`). */
 	citingCells(name: string): number {
-		const column = this.columnOf(name);
-		if (column === undefined) return 0;
-		const letter = columnLetter(column);
-		const texts = gridTexts(this.#entriesByColumn, this.cells);
-		// Les cases de la colonne qui ont aujourd'hui une valeur : elles disparaîtront
-		const vanishing = new Set([...texts.keys()].filter((address) => address.startsWith(letter)));
-		// Puis, de proche en proche, les formules d'AUTRES colonnes qui en dépendent
-		// (C1 = B1, B1 = A1 : les deux se vident) — seulement celles qui ont une
-		// valeur aujourd'hui : une formule déjà vide ne change pas (revue)
-		const counted = new Set<string>();
-		let grew = true;
-		while (grew) {
-			grew = false;
-			for (const [address, text] of texts) {
-				if (vanishing.has(address) || address.startsWith(letter)) continue;
-				if (!referencesIn(text).some((ref) => vanishing.has(ref))) continue;
-				vanishing.add(address);
-				const at = readCellName(address);
-				if (at !== null && this.cellValue(at.column, at.row).kind !== 'empty') counted.add(address);
-				grew = true;
-			}
-		}
-		return counted.size;
+		return this.#memory.citingCells(name);
 	}
 
 	/** Le texte brut d'une cellule (ligne 1 à 200), `''` si elle est vide. */
 	cell(column: number, row: number): string {
-		const entries = this.#entriesByColumn.get(column);
-		if (entries !== undefined) return entries[row - 1] ?? '';
-		return this.cells.get(cellName(column, row)) ?? '';
+		return this.#memory.cell(column, row);
 	}
 
 	/** Le titre d'une colonne (T4), `''` sans titre. */
 	titleOf(column: number): string {
-		return this.titles.get(column) ?? '';
+		return this.#memory.titleOf(column);
 	}
 
 	/**
-	 * Poser le titre d'une colonne ; vide, le retirer. `recorded: false` : sans
-	 * étape propre (`.relever`, dont la ligne de console est l'étape).
+	 * Poser le titre d'une colonne ; vide, le retirer (`ObjectMemory.setTitle`).
+	 * `recorded: false` : sans étape propre (`.relever`, dont la ligne de console
+	 * est l'étape, qui l'emporte — lot 5).
 	 */
 	setTitle(
 		column: number,
 		text: string,
 		options: { readonly recorded?: boolean } = {}
 	): { ok: true } | Refused {
-		if (!isInGrid(column, 1)) {
-			return { ok: false, message: 'Cette colonne est hors de la grille (A à Z).' };
-		}
-		const title = text.trim();
-		if (title.length > MAX_TITLE_LENGTH) {
-			return { ok: false, message: `Un titre garde au plus ${MAX_TITLE_LENGTH} caractères.` };
-		}
-		if (title === this.titleOf(column)) return { ok: true };
-		const write = () => {
-			if (title === '') this.titles.delete(column);
-			else this.titles.set(column, title);
-			this.revision++;
-		};
-		// `recorded: false` (`.relever`) : pas d'étape à lui — la ligne de console
-		// qui l'appelle en est une, qui l'emporte (lot 5)
-		if (options.recorded === false) write();
-		else this.step(`titre de la colonne ${columnLetter(column)}`, write);
-		return { ok: true };
+		return this.#memory.setTitle(
+			column,
+			text,
+			options.recorded === false
+				? undefined
+				: (write) => this.step(`titre de la colonne ${columnLetter(column)}`, write)
+		);
 	}
 
 	/**
@@ -1808,157 +1732,24 @@ export class Atelier {
 		return { ok: true, columns: [x, image], rows: plan.rows, note };
 	}
 
-	/**
-	 * La zone utilisée : colonnes jusqu'à la dernière nommée ou remplie, lignes
-	 * jusqu'à la dernière remplie. La vue y ajoute sa marge.
-	 */
+	/** La zone utilisée de la grille (`ObjectMemory.usedExtent`) ; la vue y ajoute sa marge. */
 	get usedExtent(): { readonly columns: number; readonly rows: number } {
-		let columns = 0;
-		let rows = 0;
-		for (const [column, entries] of this.#entriesByColumn) {
-			columns = Math.max(columns, column + 1);
-			rows = Math.max(rows, entries.length);
-		}
-		for (const address of this.cells.keys()) {
-			const at = readCellName(address);
-			if (at === null) continue;
-			columns = Math.max(columns, at.column + 1);
-			rows = Math.max(rows, at.row);
-		}
-		return { columns, rows };
+		return this.#memory.usedExtent;
 	}
 
 	/**
-	 * Écrire des cellules, en un seul geste (saisie, collage, effacement). Un
-	 * texte avec « ; » se répartit vers le bas (P2). Tout ou rien : une cellule
-	 * hors de la grille ou trop longue refuse le geste entier.
+	 * Écrire des cellules, en un seul geste (saisie, collage, effacement) :
+	 * `ObjectMemory.editCells`, tout ou rien.
 	 */
 	editCells(edits: readonly CellEdit[]): { ok: true } | Refused {
-		return this.step('modifier la grille', () => this.#editCells(edits));
+		return this.step('modifier la grille', () => this.#memory.editCells(edits));
 	}
 
-	#editCells(edits: readonly CellEdit[]): { ok: true } | Refused {
-		// `=a2+1` → `=A2+1` (lot 2) ; une formule n'est jamais répartie (P2)
-		const spread = edits.flatMap((edit) =>
-			spreadText(edit.row, edit.text).map((piece) => ({
-				column: edit.column,
-				row: piece.row,
-				text: normalizeFormula(piece.text)
-			}))
-		);
-		for (const edit of spread) {
-			if (edit.row > GRID_ROWS && Number.isInteger(edit.row)) {
-				return {
-					ok: false,
-					message: `Ces valeurs dépassent la ligne ${GRID_ROWS} : la grille en garde ${GRID_ROWS}.`
-				};
-			}
-			if (!isInGrid(edit.column, edit.row)) {
-				return { ok: false, message: 'Cette cellule est hors de la grille (A1 à Z200).' };
-			}
-			if (edit.text.length > MAX_CELL_LENGTH) {
-				return {
-					ok: false,
-					message: `Une cellule garde au plus ${MAX_CELL_LENGTH} caractères.`
-				};
-			}
-		}
-
-		// Un geste sans effet ne compte pas : il ferait monter `revision`, et
-		// « Annuler » une suppression deviendrait impossible (revue)
-		// Une case écrite deux fois dans le geste (`1 ; 2` en A1, puis 9 en A2) :
-		// la dernière écriture compte, une seule fois (revue de la PR 3a)
-		const latest = new Map(spread.map((edit) => [cellName(edit.column, edit.row), edit]));
-		const changes = [...latest.values()].filter(
-			(edit) => this.cell(edit.column, edit.row) !== edit.text
-		);
-
-		// Les colonnes nommées : une réécriture de la liste par colonne touchée,
-		// vérifiée AVANT d'écrire quoi que ce soit (tout ou rien)
-		const rewritten = new Map<number, string[]>();
-		for (const edit of changes) {
-			const list = this.listAt(edit.column);
-			if (list === undefined) continue;
-			const entries = rewritten.get(edit.column) ?? [...entriesOf(list.definition)];
-			while (entries.length < edit.row) entries.push('');
-			entries[edit.row - 1] = edit.text;
-			rewritten.set(edit.column, entries);
-		}
-		for (const [column, entries] of rewritten) {
-			const tooLong = definitionTooLong(column, entries);
-			if (tooLong !== null) return { ok: false, message: tooLong };
-		}
-
-		let unnamedChanged = false;
-		for (const edit of changes) {
-			if (this.listAt(edit.column) !== undefined) continue;
-			const address = cellName(edit.column, edit.row);
-			if (edit.text === '') this.cells.delete(address);
-			else this.cells.set(address, edit.text);
-			unnamedChanged = true;
-		}
-		this.#gridWriting = true;
-		try {
-			for (const [column, entries] of rewritten) {
-				this.update(this.listAt(column)!.name, definitionFrom(entries));
-			}
-		} finally {
-			this.#gridWriting = false;
-		}
-		// Une colonne sans nom ne touche aucun objet : pas de recalcul des objets,
-		// mais les formules (lot 2) et la sauvegarde doivent l'entendre
-		if (unnamedChanged && rewritten.size === 0) {
-			this.#recomputeGrid();
-			this.revision++;
-		}
-		return { ok: true };
-	}
-
-	/**
-	 * Nommer une colonne : elle devient la liste `name`, avec ses cellules
-	 * (phase 0 §1). Les refus de nom sont ceux d'aujourd'hui (`create`).
-	 */
+	/** Nommer une colonne : elle devient la liste `name`, avec ses cellules (`ObjectMemory.nameColumn`). */
 	nameColumn(column: number, name: string): Created | Refused {
 		return this.step(`nommer la colonne ${columnLetter(column)}`, () =>
-			this.#nameColumn(column, name)
+			this.#memory.nameColumn(column, name)
 		);
-	}
-
-	#nameColumn(column: number, name: string): Created | Refused {
-		if (!isInGrid(column, 1)) {
-			return { ok: false, message: 'Cette colonne est hors de la grille (A à Z).' };
-		}
-		const named = this.listAt(column);
-		if (named !== undefined) {
-			return {
-				ok: false,
-				message: `La colonne ${columnLetter(column)} est déjà la liste ${named.name}.`
-			};
-		}
-		// Les cellules passent à la liste : retirées de la grille AVANT la création,
-		// sinon la colonne ne serait pas libre ; remises si la création est refusée
-		const entries: string[] = [];
-		const moved: [string, string][] = [];
-		for (let row = 1; row <= GRID_ROWS; row++) {
-			const address = cellName(column, row);
-			const text = this.cells.get(address);
-			if (text === undefined) continue;
-			while (entries.length < row - 1) entries.push('');
-			entries.push(text);
-			moved.push([address, text]);
-		}
-		// Rangée trop longue, la liste serait écartée au rechargement — avec ses cellules
-		const tooLong = definitionTooLong(column, entries);
-		if (tooLong !== null) return { ok: false, message: tooLong };
-		for (const [address] of moved) this.cells.delete(address);
-		const created = this.create({
-			kind: 'list',
-			name,
-			definition: definitionFrom(entries),
-			column
-		});
-		if (!created.ok) for (const [address, text] of moved) this.cells.set(address, text);
-		return created;
 	}
 
 	/**
@@ -1967,48 +1758,16 @@ export class Atelier {
 	 * s'annule comme toute suppression (`undoRemoval`).
 	 */
 	unnameColumn(column: number): RemovedWithDependents | Refused {
-		const list = this.listAt(column);
-		if (list === undefined) {
-			return { ok: false, message: `La colonne ${columnLetter(column)} n'a pas de nom.` };
-		}
-		const entries = entriesOf(list.definition);
+		// Sans nom : le refus de la mémoire, sans ouvrir d'étape
+		if (this.listAt(column) === undefined) return this.#memory.unnameColumn(column);
 		return this.step(`retirer le nom de la colonne ${columnLetter(column)}`, () =>
-			this.#removeWithDependents(list.name, () => {
-				entries.forEach((text, index) => {
-					if (text !== '') this.cells.set(cellName(column, index + 1), text);
-				});
-			})
+			this.#removed(this.#memory.unnameColumn(column))
 		);
-	}
-
-	/** Ni liste, ni cellule sans nom : une liste peut s'y poser (un titre reste le sien). */
-	#holdsNoData(column: number): boolean {
-		if (!isInGrid(column, 1) || this.listAt(column) !== undefined) return false;
-		for (const address of this.cells.keys()) {
-			if (readCellName(address)?.column === column) return false;
-		}
-		return true;
-	}
-
-	/** Libre : ni liste, ni cellule sans nom, ni titre. */
-	#isFreeColumn(column: number): boolean {
-		return this.#holdsNoData(column) && !this.titles.has(column);
-	}
-
-	#firstFreeColumn(): number | undefined {
-		for (let column = 0; column < GRID_COLUMNS; column++) {
-			if (this.#isFreeColumn(column)) return column;
-		}
-		return undefined;
 	}
 
 	/** Les colonnes libres, de gauche à droite (fusion d'un atelier reçu, T7). */
 	get freeColumns(): readonly number[] {
-		const free: number[] = [];
-		for (let column = 0; column < GRID_COLUMNS; column++) {
-			if (this.#isFreeColumn(column)) free.push(column);
-		}
-		return free;
+		return this.#memory.freeColumns;
 	}
 
 	// ---------------------------------------------------------------------------
@@ -2096,7 +1855,7 @@ export class Atelier {
 		const grid = {
 			...(this.cells.size > 0 && { cells }),
 			...(this.titles.size > 0 && { titles }),
-			...(random && { seed: this.#seed }),
+			...(random && { seed: this.gridSeed }),
 			...(this.#formats.length > 0 && { formats: this.#formats.map(storedOf) })
 		};
 		return {
@@ -2188,7 +1947,7 @@ export class Atelier {
 		// Q2 de la géométrie : un objet `y` (nom réservé depuis) est renommé, et
 		// les définitions qui le citent suivent — l'appelant le dit à l'élève
 		const { state, renamed } = migrateReservedNames(stored);
-		this.#seed = state.grid?.seed ?? newGridSeed();
+		this.#memory.gridSeed = state.grid?.seed ?? newGridSeed();
 		const read = restoredFormats(state.grid?.formats ?? []);
 		this.#formats = read.formats;
 		this.items = [];
@@ -2614,7 +2373,12 @@ export class Atelier {
 
 	/** La graine des tirages (lot 5), lue par le calcul de la grille. */
 	get gridSeed(): number {
-		return this.#seed;
+		return this.#memory.gridSeed;
+	}
+
+	/** Le nombre de formules évaluées par le dernier recalcul (0 : aucune n'était concernée). */
+	get lastGridComputed(): number {
+		return this.#memory.lastGridComputed;
 	}
 
 	/**
@@ -2623,15 +2387,9 @@ export class Atelier {
 	 */
 	relaunch(): void {
 		let next = newGridSeed();
-		while (next === this.#seed) next = newGridSeed();
+		while (next === this.gridSeed) next = newGridSeed();
 		// Une étape : Ctrl+Z retrouve les tirages d'avant (Q-L5-3)
-		this.step('relancer les tirages', () => this.#setSeed(next));
-	}
-
-	#setSeed(seed: number): void {
-		this.#seed = seed;
-		this.revision++;
-		this.#recomputeGrid();
+		this.step('relancer les tirages', () => this.#memory.setSeed(next));
 	}
 
 	/**
@@ -2639,73 +2397,7 @@ export class Atelier {
 	 * n'apparaît que s'il y en a (Q-L5-2), et l'annonce les compte.
 	 */
 	get randomCells(): number {
-		let count = 0;
-		for (const text of gridTexts(this.#entriesByColumn, this.cells).values()) {
-			if (isFormula(text) && /ALEA/i.test(text)) count++;
-		}
-		return count;
-	}
-
-	/**
-	 * Recalculer les formules de la grille (lot 2), puis les listes dont la
-	 * colonne en contient : leurs valeurs sont celles des formules. Seules les
-	 * formules concernées par un changement (texte, cellule citée, objet cité)
-	 * sont recalculées (`computeGrid`, état précédent gardé).
-	 *
-	 * ⚠️ Appelé en DERNIER par `ObjectMemory.recomputeAll` (rappel `afterStatuses`) : les formules lisent les objets
-	 * avec leur statut définitif. Aucun objet ne lit la grille (Q1) : les listes
-	 * se refont ici sans relancer `recomputeAll`.
-	 */
-	#recomputeGrid(): void {
-		const texts = gridTexts(this.#entriesByColumn, this.cells);
-		const state = computeGrid(texts, this, this.#gridState);
-		this.#gridState = state;
-		this.lastGridComputed = state.computed;
-		if (state.computed > 0 || state.values.size !== this.#values.size) this.#values = state.values;
-
-		// Les listes à formules se refont TOUJOURS (peu coûteux) : nommer une
-		// colonne ne change ni ses textes ni l'empreinte, mais crée la liste
-
-		let changed = false;
-		const items = this.items.map((o) => {
-			if (!isList(o) || !entriesOf(o.definition).some(isFormula)) return o;
-			changed = true;
-			return this.#formulaList(o);
-		});
-		if (changed) this.items = items;
-	}
-
-	/** Une liste dont la colonne contient des formules : leurs VALEURS, ligne par ligne. */
-	#formulaList(list: ListObject): ListObject {
-		let errors = 0;
-		const shown = entriesOf(list.definition).map((text, i) => {
-			if (!isFormula(text)) return text;
-			const value = this.#values.get(cellName(list.column, i + 1));
-			if (value?.kind === 'number') return String(value.value);
-			if (value?.kind === 'error') errors++;
-			return '';
-		});
-		const parsed = parseDefinition('list', shown.join(' ; '));
-		const rebuilt: ListObject = {
-			name: list.name,
-			kind: 'list',
-			column: list.column,
-			definition: list.definition,
-			provenance: list.provenance,
-			status: parsed.error ? 'error' : 'ok',
-			...(parsed.error !== undefined && { message: parsed.error }),
-			...(list.plotted && { plotted: true }),
-			...(list.plottedWith !== undefined && { plottedWith: list.plottedWith }),
-			values: parsed.values ?? [],
-			rows: parsed.rows ?? [],
-			skipped: parsed.skipped ?? 0,
-			...(parsed.categories && { categories: parsed.categories }),
-			...(parsed.qualitativeBecause !== undefined && {
-				qualitativeBecause: parsed.qualitativeBecause
-			}),
-			...(errors > 0 && { formulaErrors: errors })
-		};
-		return rebuilt;
+		return this.#memory.randomCells;
 	}
 }
 
@@ -2735,8 +2427,3 @@ function restoredFormats(stored: readonly StoredFormat[]): {
 
 /** Le refus d'une mise en forme au-delà du plafond. */
 const FORMATS_FULL = `La grille garde ${MAX_FORMAT_ZONES} zones de mise en forme : efface-en avant d’en poser d’autres.`;
-
-/** Une graine de tirages : un entier de 32 bits. */
-function newGridSeed(): number {
-	return Math.floor(Math.random() * 2 ** 32);
-}
