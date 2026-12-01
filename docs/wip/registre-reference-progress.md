@@ -24,10 +24,13 @@ _Mis à jour le 2026-12-01, après #3566._
   et demi ; garder la lecture décimale, corriger la vérif (`1, 5`) et préciser le message (reco),
   ou réessayer en coupant à la virgule ? ; (c) valider que le rangement prêté porte `listEntries`
   (reco : oui, puis l'écrire dans l'ADR 0048 — PAS encore écrit).
-- **Rapporté par la session « calc » (chantier calculatrice, 2026-12-01) — PAS entendu de David
-  ici, à lui faire confirmer avant de découper l'étape C** : section « Message de la session
-  calc » en fin de journal (étapes à l'Atelier seul ; statistiques, probabilités et `.tabuler`
-  indispensables à la calculatrice, donc à descendre au registre ; collège / lycée proposé).
+- **Calculatrice — confirmé par David À LA SESSION « calc » (2026-12-01, second message ; pas
+  entendu ici)** : section « Message de la session calc » en fin de journal. Étapes à l'Atelier
+  seul ; statistiques, probabilités et `.tabuler` indispensables à la calculatrice (à descendre au
+  registre — à garder en tête en découpant l'étape C) ; DEUX modèles, collège et lycée, sur un
+  seul moteur avec deux préréglages (élargit « calculatrice graphique de niveau lycée ») ;
+  **l'écriture des `answer` de `.résoudre` (`S = {…}`, intervalles, ∪, ∅) est un CONTRAT lu par
+  la calculatrice : prévenir la session « calc » avant de la changer**.
 - **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
   sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
   objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
@@ -3105,3 +3108,16 @@ sur ce que David lui a dit : rien n'a été entendu de David dans cette session-
 (2026-12-01) ; deux modèles collège / lycée, intégrables dans une question, l'élargissent — à
 faire redire par David. Aucune PR de l'étape A n'est touchée : la mémoire porte déjà les listes
 et la grille (A3), `tabulate` est resté à l'Atelier (il pose des titres et ouvre une étape).
+
+### Second message de « calc » (2026-12-01) : confirmé par David, selon elle
+
+- Les points 1 et 2 restent valables ; pour le 2, David attend de voir l'avancement d'ici.
+- Point 3, mots de David rapportés : « je confirme deux modèles sur un seul moteur avec deux
+  préréglages ». Le modèle lycée reste graphique ; un modèle collège s'ajoute, même moteur,
+  préréglage de fonctions différent, pas de règles de calcul propres au collège. Cela ÉLARGIT
+  « calculatrice graphique de niveau lycée », tranché ici le même jour.
+- Nouveau : un module « résoudre » pourra exister au collège. La calculatrice HABILLE la réponse
+  du registre (`S = {3}` → `x = 3`, `S = ]−∞ ; 3[` → `x < 3`) avec `parseStudentDomainPieces`
+  (`mathAST/domain/validation`) et `formatCondition` : le registre n'a RIEN à changer, ni forme
+  « collège », ni réponse rangée. **Conséquence ici : l'écriture des `answer` de `.résoudre`
+  devient un contrat lu par un autre outil — prévenir « calc » avant de la changer.**
