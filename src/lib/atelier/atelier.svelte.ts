@@ -823,7 +823,7 @@ export class Atelier {
 			}
 			name = input.name;
 		} else if (reciprocalOf(input.name) !== null) {
-			// La carte `f⁻¹` se CALCULE depuis f (`#reciprocals`) : une définition
+			// La carte `f⁻¹` se CALCULE depuis f (`ObjectMemory.#reciprocals`) : une définition
 			// rangée (lien, sauvegarde) est ignorée, l'intervalle tapé est gardé
 			if (input.kind !== 'function') {
 				return {
@@ -942,7 +942,7 @@ export class Atelier {
 		);
 		if (!created.ok) return created;
 		// E3 : une dérivée qui ne se calcule pas ne laisse pas de carte en erreur
-		// (`recomputeAll` l'a passée en erreur : voir `#underivable`)
+		// (`recomputeAll` l'a passée en erreur : voir `ObjectMemory.#underivable`)
 		const card = this.get(derived);
 		if (card === undefined || (card.status !== 'ok' && parametersOf(card) === null)) {
 			this.remove(derived);
@@ -974,7 +974,7 @@ export class Atelier {
 	 *
 	 * Refusée sans carte quand f n'a pas de réciproque (constante, non bijective,
 	 * le moteur ne sait pas) : le refus dit pourquoi. La carte SUIT f
-	 * (`#reciprocals`) ; elle est tracée d'office si f l'est, comme `f′`.
+	 * (`ObjectMemory.#reciprocals`) ; elle est tracée d'office si f l'est, comme `f′`.
 	 *
 	 * @param on - l'intervalle tapé après « sur » ; croisé avec celui de f
 	 */
@@ -2571,8 +2571,8 @@ export class Atelier {
 			// La lettre de l'élève (`f(t)`) : absente pour x, qui ne pèse rien
 			...(isFunction(o) && o.letter ? { letter: o.letter } : {}),
 			// L'ensemble écrit après « sur » : absent sans intervalle. Celui d'une
-			// dérivée se relit sur sa fonction (`#inheritIntervals`)
-			// Celui d'une réciproque est son ensemble de départ, recalculé (`#reciprocals`)
+			// dérivée se relit sur sa fonction (`ObjectMemory.#inheritIntervals`)
+			// Celui d'une réciproque est son ensemble de départ, recalculé (`ObjectMemory.#reciprocals`)
 			...(isFunction(o) &&
 			o.interval !== undefined &&
 			derivativeOf(o.name) === null &&
@@ -3212,7 +3212,7 @@ export class Atelier {
 	 * formules concernées par un changement (texte, cellule citée, objet cité)
 	 * sont recalculées (`computeGrid`, état précédent gardé).
 	 *
-	 * ⚠️ Appelé en DERNIER par `recomputeAll` : les formules lisent les objets
+	 * ⚠️ Appelé en DERNIER par `ObjectMemory.recomputeAll` (son rappel `#afterStatuses`) : les formules lisent les objets
 	 * avec leur statut définitif. Aucun objet ne lit la grille (Q1) : les listes
 	 * se refont ici sans relancer `recomputeAll`.
 	 */
