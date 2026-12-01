@@ -50,6 +50,8 @@ import { hasDecimalLiteral } from '../../tidy/decimal';
 import { solveInequality } from '../../solve/inequality';
 import { formatInterval } from '../../domain/format';
 import { parse } from '../core/pipeline';
+import { isExplicitSequence } from '../core/session-sequences';
+import { firstRankOf, RANK, sequencesCalledAtRank, solveOnRanks } from '../core/integer-ranks';
 import { solve, type SolvingVerbosity, SolveError, unwrapGroupingMembers } from '../../solve';
 import { isSolverFailure } from '../../solve/types';
 import {
@@ -1082,6 +1084,13 @@ export class SolveCommand extends BaseCommand {
 		// L'écriture (`writing`) rend ensuite aux angles leurs degrés
 		const inRadians = radiansInTrigonometry(relation);
 		const solvable: RelationNode = isRelation(inRadians) ? inRadians : relation;
+		// Une ligne qui appelle une suite explicite (`u(n) = 11`, `u_n > 100`) : n est
+		// un rang entier (PR « n entier ») ; `null` — la réponse sur ℝ, comme avant
+		const ranked =
+			chosen.variable === RANK
+				? this.solveOnSequenceRanks(expression, solvable, reading.args.interval, ctx)
+				: null;
+		if (ranked !== null) return ranked;
 		const solved = this.solveRead(solvable, chosen.variable, reading.args.interval, {
 			parserOptions,
 			verbosity,
@@ -1092,6 +1101,50 @@ export class SolveCommand extends BaseCommand {
 		return this.refusedForParameter(solved, relation, chosen.variable, ctx, {
 			inInterval: reading.args.interval !== null
 		});
+	}
+
+	/**
+	 * `.résoudre` d'une ligne qui appelle une suite explicite de la session, sur
+	 * les rangs entiers (`integer-ranks.ts`, partagé avec l'Atelier) ; `null` pour
+	 * toute autre ligne, ou quand la réponse du moteur reste (seuil en ln, refus).
+	 */
+	private solveOnSequenceRanks(
+		typed: string,
+		relation: RelationNode,
+		interval: string | null,
+		ctx: CommandContext
+	): CommandResult | null {
+		const state = ctx.evalState;
+		if (state === undefined) return null;
+		const names = sequencesCalledAtRank(typed, (name) => isExplicitSequence(state, name));
+		if (names.length === 0) return null;
+		const ranks = names.map((name) => {
+			const body = parse(`${name}(n)`, { evalState: state, expandFunctions: true }).ast;
+			return body === undefined ? null : firstRankOf(body);
+		});
+		if (ranks.some((rank) => rank === null)) return null;
+		const first = Math.max(...ranks.map((rank) => rank ?? 0));
+		let within: Domain | null = null;
+		if (interval !== null) {
+			const read = parseStudentDomain(interval, RANK);
+			if (!read.success) return null;
+			within = read.domain;
+		}
+		const answer = solveOnRanks(relation, first, within);
+		if (answer === null) return null;
+		if (!answer.ok) {
+			return {
+				success: false,
+				output: '',
+				error: { code: EQUATION_UNSOLVED, message: answer.message }
+			};
+		}
+		return {
+			success: true,
+			output: answer.text,
+			latex: answer.latex,
+			...(answer.note !== undefined && { note: answer.note })
+		};
 	}
 
 	/** La relation lue, résolue : dans un intervalle, inéquation, équation. */

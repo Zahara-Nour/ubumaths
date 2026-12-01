@@ -42,8 +42,11 @@ import { transformAST } from '#lib/mathAST/visitor.ts';
 import {
 	exactRecurrenceTerm,
 	exactTermNode,
-	writesDecimal
+	termBeyondFloat,
+	writesDecimal,
+	type ExactRecurrence
 } from '#lib/mathAST/cli/core/recurrence-exact.ts';
+import { compile } from '#lib/mathAST/eval/compile.ts';
 import { indexedNameOf } from '#lib/mathAST/common/indexed-names.ts';
 import {
 	computeSequenceTerms,
@@ -876,28 +879,63 @@ export function termsOf(atelier: Atelier, name: string, lastIndex: number): Term
  * registre (`exactRecurrenceTerm`).
  */
 export function exactTermOf(atelier: Atelier, name: string, rank: number): MathNode | null {
+	const recurrence = exactRecurrenceOf(atelier, name);
+	if (recurrence === null) return null;
+	const exact = exactRecurrenceTerm(recurrence, rank);
+	return exact === null
+		? null
+		: exactTermNode(exact, writesDecimal(recurrence.step, recurrence.firstTerm));
+}
+
+/** La récurrence prête à itérer en fractions : le corps (rang, terme précédent) et le premier terme. */
+function exactRecurrenceOf(atelier: Atelier, name: string): ExactRecurrence | null {
 	const object = atelier.get(name);
 	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
 	const substituted = substitutedAstOf(atelier, name);
 	const firstTerm = firstTermAst(atelier, object.firstTerm);
 	if (!substituted.ok || firstTerm === null) return null;
-	let step: MathNode;
 	try {
-		step = previousTermAsVariable(substituted.ast, name);
-	} catch {
-		return null;
-	}
-	const exact = exactRecurrenceTerm(
-		{
+		const step = previousTermAsVariable(substituted.ast, name);
+		return {
 			step,
 			indexName: INDEX_VARIABLE,
 			previousName: PREV_TERM_VARIABLE,
 			firstIndex: object.firstIndex,
 			firstTerm
-		},
-		rank
-	);
-	return exact === null ? null : exactTermNode(exact, writesDecimal(step, firstTerm));
+		};
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * V160 : le terme de rang `rank` quand le flottant a cessé après `last` (le
+ * dernier terme fini) — la valeur approchée tirée du terme exact, ou le refus
+ * (« trop grand pour être calculé », « … n'est pas un nombre réel »). Le même
+ * calcul que le registre (`termBeyondFloat`).
+ */
+export function termBeyondFloatOf(
+	atelier: Atelier,
+	name: string,
+	rank: number,
+	last: SequenceTerm | undefined
+):
+	| { readonly ok: true; readonly node: MathNode }
+	| { readonly ok: false; readonly message: string } {
+	const recurrence = exactRecurrenceOf(atelier, name);
+	let overflow = true;
+	if (recurrence !== null && last !== undefined) {
+		try {
+			const next = compile(recurrence.step)({
+				[INDEX_VARIABLE]: last.n,
+				[PREV_TERM_VARIABLE]: last.value
+			});
+			overflow = !Number.isNaN(next);
+		} catch {
+			overflow = true;
+		}
+	}
+	return termBeyondFloat(recurrence, name, rank, overflow);
 }
 
 /** L'arbre du premier terme : un nombre écrit, ou une valeur de l'atelier (sans unité). */

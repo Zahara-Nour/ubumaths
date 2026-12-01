@@ -28,6 +28,8 @@ import { BaseCommand } from './base-command';
 import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { parse } from '../core/pipeline';
+import { isExplicitSequence } from '../core/session-sequences';
+import { sequenceNamed, sequenceVariations } from '../core/sequence-variations';
 import {
 	bareFunctionMessage,
 	bareFunctionName,
@@ -123,6 +125,30 @@ export class VariationsCommand extends BaseCommand {
 	readonly usage = 'variations <expression>[ ; <variable>]';
 	readonly requiresAst = false;
 
+	/** `.variations u` d'une suite explicite de la session, ou `null` pour toute autre ligne. */
+	private sequenceVariations(input: string, ctx: CommandContext): CommandResult | null {
+		const name = sequenceNamed(input);
+		const state = ctx.evalState;
+		if (name === null || state === undefined || !isExplicitSequence(state, name)) return null;
+		const body = parse(`${name}(n)`, { evalState: state, expandFunctions: true }).ast;
+		if (body === undefined) return null;
+		const answer = sequenceVariations(name, body);
+		if (!answer.ok) {
+			return {
+				success: false,
+				output: '',
+				error: { code: 'VARIATIONS_UNSUPPORTED', message: answer.message }
+			};
+		}
+		return {
+			success: true,
+			output: answer.text,
+			latex: answer.latex,
+			answer: answer.latex,
+			...(answer.note !== undefined && { note: answer.note })
+		};
+	}
+
 	execute(ctx: CommandContext): CommandResult {
 		const input = ctx.input.trim();
 
@@ -136,6 +162,11 @@ export class VariationsCommand extends BaseCommand {
 				}
 			};
 		}
+
+		// Une suite explicite citée par son nom (`u`, `u(n)`, `u_n`) : u(n+1) − u(n)
+		// sur les rangs entiers, jamais l'étude sur ℝ (PR « n entier »)
+		const sequence = this.sequenceVariations(input, ctx);
+		if (sequence !== null) return sequence;
 
 		// `sin x` sans parenthèses : refusé, jamais lu s·i·n·x (décision de David)
 		const bare = bareFunctionName(input);
