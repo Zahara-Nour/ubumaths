@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3560._
+_Mis à jour le 2026-12-01, après la publication des 48 modèles._
 
-- **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
-- **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
-- **En cours** : 48 brouillons en prod, rangés et tagués (migration `20261201130148` jouée le 2026-12-01, vérifiée : 48 nœuds, 48 tags). **En attente de David** : relecture dans `/dev/modeles` — 1re spé (29) https://chiph.re/dev/modeles?statut=draft&noeud=1_SPE~99d61abc-f362-43c1-b745-d3e3da9003dd ; 2de (18) https://chiph.re/dev/modeles?statut=draft&noeud=2~99d61abc-f362-43c1-b745-d3e3da9003dd ; Python (1) https://chiph.re/dev/modeles?statut=draft&noeud=1_SPE~791e7312-fbcd-4fa7-a0c0-54e82300f638 . **Prochaine action** : lire les verdicts en base (`question_template_reviews`, compter 48), corriger les « À revoir » (instantané d'abord), puis `publier-lot.ts` (3 `--dir`) en simulation, publication par David ; ensuite la liste des 22 séries à composer ; en parallèle PR 3 (maîtrise côté élève). Worktree : aucun
-- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
-- **Worktree / branche** : aucun (PR 2 retirée)
+- **État** : PR 1 (#3549), PR 2 (#3555) et modèles (#3557) mergées ; migrations jouées en prod ; **48 modèles publiés en prod** (vérifié) ; code des PR 1 et 2 **pas en prod**
+- **Prochaine action** : David compose les 22 séries depuis le panier (liste exacte § « Les 22 séries à composer ») ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof
+- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod), puis la composition des 22 séries
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section ; `pnpm -s` refusé, écrire `pnpm tsx …`
+- **Worktree / branche** : aucun
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -333,3 +333,214 @@ Total : 29 Cours, 14 Méthodes, 2 Problèmes, 1 Algorithmes = **46**.
 - David a créé les 48 brouillons (`create-questions --publier`, 3 dossiers) ; ids commités.
 - `migration-rangement.ts` a refusé le lot : un point doit être d'un niveau du modèle (il lit les niveaux **en base**). Décision de David : les **18** modèles à point de 2de (A1–A6, A1b, B1–B3, B5, G1–G5, H1, H3) passent au **niveau 2de seul** (contenu du programme de 2de ; une série de 1re spé peut prendre un modèle de 2de). Fichiers changés, David a lancé `--mettre-a-jour` (seuls les niveaux changeaient).
 - Piège pour la phase 0 d'un prochain chapitre : un point d'un autre niveau impose ce niveau au modèle.
+
+## Lot des modèles : publication (2026-12-01)
+
+- Relecture validée par David dans la conversation (« je valide la relecture des brouillons ») ; aucun verdict en base (`question_template_reviews` vide pour les 48).
+- David a lancé `publier-lot.ts --publier` sur les 3 dossiers ; vérifié en prod : **48 publiés**.
+- Piège : `pnpm -s` refusé ici (« unexpected argument »), écrire `pnpm tsx …`.
+
+## Les 22 séries à composer (2026-12-01)
+
+Depuis la composition validée (page à cocher) et les 48 modèles neufs. Chapitre : « Quantifier le hasard - les probabilités », séries rattachées **au modèle de chapitre**. Titre = `1ère Spé · groupe · type`. Les champs notion, type, groupe et partie sont ceux des PR #3549 et #3555 : **pas en prod tant que `deploy:prod` n’est pas fait**.
+
+1. **1ère Spé · Probabilité conditionnelle · Cours** — 8 modèles
+   groupe « Probabilité conditionnelle » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Cours · Flash-cards
+   - Traduire un énoncé en notations de probabilités
+   - Cours : définition de la probabilité conditionnelle _(neuf)_
+   - Cours : énoncer la définition de la probabilité conditionnelle _(neuf)_
+   - Cours : « et », « parmi », « sachant » _(neuf)_
+   - Cours : probabilité conditionnelle dans un tableau croisé _(neuf)_
+   - Cours : formule du produit _(neuf)_
+   - Cours : vrai ou faux sur la probabilité conditionnelle _(neuf)_
+   - Cours : probabilité du contraire sachant A _(neuf)_
+2. **1ère Spé · Probabilité conditionnelle · Méthodes** — 5 modèles
+   groupe « Probabilité conditionnelle » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Méthodes · Saisie
+   - Méthode : que calculer avec P(A) et P(A ∩ B) ? _(neuf)_
+   - Méthode : que calculer avec P(A) et P_A(B) ? _(neuf)_
+   - Méthode : dans un tableau croisé, quelle division ? _(neuf)_
+   - Méthode : quelle probabilité est demandée ? _(neuf)_
+   - Méthode : un pourcentage, quelle probabilité ? _(neuf)_
+3. **1ère Spé · Probabilité conditionnelle · Applications** — 6 modèles
+   groupe « Probabilité conditionnelle » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Applications · Saisie
+   - Tableau croisé : probabilité de A sachant B
+   - Tableau croisé : probabilités conditionnelles sachant A
+   - Tableau croisé : intersection et probabilité d'un événement
+   - Parmi les… : modéliser un tableau croisé ou un sondage
+   - Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)
+   - Faux positifs : P_M(T) ou P_T(M)
+4. **1ère Spé · Arbres pondérés et probabilités totales · Cours** — 6 modèles
+   groupe « Arbres pondérés et probabilités totales » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Cours · Flash-cards
+   - Cours : formule des probabilités totales
+   - Cours : ce que porte une branche d'un arbre pondéré _(neuf)_
+   - Cours : la règle du nœud dans un arbre pondéré _(neuf)_
+   - Cours : probabilité d'un chemin dans un arbre pondéré _(neuf)_
+   - Cours : partition de l'univers _(neuf)_
+   - Cours : inverser le conditionnement _(neuf)_
+5. **1ère Spé · Arbres pondérés et probabilités totales · Méthodes** — 5 modèles
+   groupe « Arbres pondérés et probabilités totales » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Méthodes · Saisie
+   - Méthode : d'un énoncé à l'arbre, quel premier niveau ? _(neuf)_
+   - Méthode : quand utiliser les probabilités totales ? _(neuf)_
+   - Méthode : calculer une probabilité « inverse » (étapes) _(neuf)_
+   - Méthode : quels chemins additionner ? _(neuf)_
+   - Méthode : avec trois probabilités, que peut-on retrouver ? _(neuf)_
+6. **1ère Spé · Arbres pondérés et probabilités totales · Applications** — 5 modèles
+   groupe « Arbres pondérés et probabilités totales » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Applications · Saisie
+   - Construire un arbre pondéré à partir d'un énoncé
+   - Formule des probabilités totales
+   - Partition de l'univers
+   - Probabilité « inverse » à partir d'un arbre
+   - Retrouver P(A) par la formule des probabilités totales
+7. **1ère Spé · Arbres pondérés et probabilités totales · Problèmes** — 3 modèles
+   groupe « Arbres pondérés et probabilités totales » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Problèmes · Saisie
+   - Contrôle qualité : d'où vient la pièce défectueuse ?
+   - Test de dépistage
+   - Problème à données mélangées : retrouver P_A(B), puis P(B), puis inverser
+8. **1ère Spé · Indépendance · Cours** — 5 modèles
+   groupe « Indépendance » · partie « Probabilités conditionnelles » · rangement : sous-notion indépendance · type Cours · Flash-cards
+   - Indépendance de deux événements
+   - Cours : indépendants ou incompatibles ? _(neuf)_
+   - Cours : l'indépendance en mots _(neuf)_
+   - Cours : indépendance et évènements contraires _(neuf)_
+   - Cours : comment justifier que deux évènements sont indépendants _(neuf)_
+9. **1ère Spé · Indépendance · Applications** — 3 modèles
+   groupe « Indépendance » · partie « Probabilités conditionnelles » · rangement : sous-notion indépendance · type Applications · Saisie
+   - Tester l'indépendance de deux événements
+   - Indépendance lue sur un tableau d'effectifs
+   - Probabilité d'une réunion d'événements indépendants
+10. **1ère Spé · Épreuves successives · Applications** — 10 modèles
+    groupe « Épreuves successives » · partie « Probabilités conditionnelles » · rangement : sous-notion épreuves indépendantes successives · type Applications · Saisie
+
+- Compléter l'arbre de deux épreuves
+- Probabilité lue sur l'arbre
+- Compléter le tableau de deux épreuves
+- Probabilité lue sur le tableau
+- Deux épreuves indépendantes : « au moins une fois »
+- Succession de plusieurs épreuves indépendantes
+- Répéter une épreuve de Bernoulli
+- Arbre de trois épreuves de Bernoulli
+- Probabilités d'une répétition (n ⩽ 4)
+- Marche aléatoire sur une droite graduée
+
+11. **1ère Spé · Monte-Carlo · Algorithmes** — 4 modèles
+    groupe « Monte-Carlo » · partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Algorithmes · Saisie
+
+- Estimation de π par Monte-Carlo
+- Estimer π par la méthode de Monte-Carlo en Python
+- Aire sous la parabole par Monte-Carlo
+- Estimer une aire sous une parabole par Monte-Carlo en Python
+
+12. **1ère Spé · Probabilités conditionnelles · Bilan** — 9 modèles
+    partie « Probabilités conditionnelles » · rangement : notion Probabilités conditionnelles · type Bilan · Contrôle blanc
+
+- Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)
+- Faux positifs : P_M(T) ou P_T(M)
+- Formule des probabilités totales
+- Probabilité « inverse » à partir d'un arbre
+- Test de dépistage
+- Tester l'indépendance de deux événements
+- Probabilité d'une réunion d'événements indépendants
+- Deux épreuves indépendantes : « au moins une fois »
+- Probabilités d'une répétition (n ⩽ 4)
+
+13. **1ère Spé · Loi d’une variable aléatoire · Cours** — 6 modèles
+    groupe « Loi d’une variable aléatoire » · partie « Variables aléatoires » · rangement : sous-notion loi d’une variable aléatoire · type Cours · Flash-cards
+
+- De la phrase à la notation
+- De la notation à la phrase
+- Cours : qu'est-ce qu'une variable aléatoire ? _(neuf)_
+- Cours : la somme des probabilités d'une loi vaut 1 _(neuf)_
+- Cours : calculer P(X ⩽ a) et P(X > a) _(neuf)_
+- Cours : valeurs possibles d'une variable aléatoire _(neuf)_
+
+14. **1ère Spé · Loi d’une variable aléatoire · Applications** — 11 modèles
+    groupe « Loi d’une variable aléatoire » · partie « Variables aléatoires » · rangement : sous-notion loi d’une variable aléatoire · type Applications · Saisie
+
+- Valeurs possibles d'une variable aléatoire
+- Image d'une issue par une variable aléatoire
+- Événements {X = a} et {X ⩽ a}
+- Probabilité d'une valeur de X à partir d'un énoncé
+- Déterminer la loi de X : tableau à compléter
+- Probabilités de la loi de X à partir d'un arbre pondéré
+- Lire une probabilité dans le tableau de la loi
+- Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b
+- Compléter une loi : une probabilité manquante
+- Compléter une loi : deux probabilités manquantes liées
+- Compléter une loi : trouver le paramètre p
+
+15. **1ère Spé · Espérance · Cours** — 8 modèles
+    groupe « Espérance » · partie « Variables aléatoires » · rangement : sous-notion espérance · type Cours · Flash-cards
+
+- Interpréter une espérance
+- Cours : formule de l'espérance _(neuf)_
+- Cours : définition de l'espérance (carte) _(neuf)_
+- Cours : vrai ou faux sur l'espérance _(neuf)_
+- Cours : linéarité de l'espérance _(neuf)_
+- Cours : jeu équitable, favorable ou défavorable _(neuf)_
+- Cours : espérance du gain algébrique _(neuf)_
+- Cours : unité et sens de l'espérance _(neuf)_
+
+16. **1ère Spé · Espérance · Méthodes** — 4 modèles
+    groupe « Espérance » · partie « Variables aléatoires » · rangement : sous-notion espérance · type Méthodes · Saisie
+
+- Méthode : un jeu est-il favorable ? _(neuf)_
+- Méthode : trouver la mise qui rend un jeu équitable _(neuf)_
+- Méthode : calculer une espérance (étapes) _(neuf)_
+- Méthode : espérance de aX + b, sans la loi _(neuf)_
+
+17. **1ère Spé · Espérance · Applications** — 4 modèles
+    groupe « Espérance » · partie « Variables aléatoires » · rangement : sous-notion espérance · type Applications · Saisie
+
+- Espérance à partir de la loi
+- Espérance à partir d'un énoncé
+- Gain algébrique moyen
+- Linéarité de l'espérance
+
+18. **1ère Spé · Espérance · Problèmes** — 4 modèles
+    groupe « Espérance » · partie « Variables aléatoires » · rangement : sous-notion espérance · type Problèmes · Saisie
+
+- Jeu favorable, équitable ou défavorable
+- Mise rendant un jeu équitable
+- Problème : rentabilité d'une extension de garantie _(neuf)_
+- Problème : jeu en deux tirages sans remise _(neuf)_
+
+19. **1ère Spé · Variance et écart type · Cours** — 5 modèles
+    groupe « Variance et écart type » · partie « Variables aléatoires » · rangement : sous-notion variance et écart-type · type Cours · Flash-cards
+
+- Variance et écart type
+- Cours : formule de König-Huygens _(neuf)_
+- Cours : variance et écart type de aX + b _(neuf)_
+- Cours : vrai ou faux sur la variance et l'écart type _(neuf)_
+- Cours : comparer la dispersion de deux lois _(neuf)_
+
+20. **1ère Spé · Variance et écart type · Applications** — 5 modèles
+    groupe « Variance et écart type » · partie « Variables aléatoires » · rangement : sous-notion variance et écart-type · type Applications · Saisie
+
+- Variance à partir de la loi
+- Variance par la formule de König-Huygens
+- Écart-type : valeur exacte
+- Écart-type : valeur arrondie
+- Étudier la fonction x ↦ E((X − x)²)
+
+21. **1ère Spé · Python et simulation · Algorithmes** — 6 modèles
+    groupe « Python et simulation » · partie « Variables aléatoires » · rangement : notion Variables aléatoires · type Algorithmes · Saisie
+
+- Espérance avec Python
+- Programmer le calcul d'une espérance en Python
+- Variance et écart type avec Python
+- Programmer le calcul d'une variance et d'un écart type en Python
+- Écart entre la moyenne d'un échantillon et l'espérance
+- Simuler N échantillons : moyenne à moins de 2σ/√n de l'espérance _(neuf)_
+
+22. **1ère Spé · Variables aléatoires · Bilan** — 9 modèles
+    partie « Variables aléatoires » · rangement : notion Variables aléatoires · type Bilan · Contrôle blanc
+
+- Déterminer la loi de X : tableau à compléter
+- Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b
+- Compléter une loi : trouver le paramètre p
+- Espérance à partir d'un énoncé
+- Linéarité de l'espérance
+- Jeu favorable, équitable ou défavorable
+- Variance à partir de la loi
+- Variance par la formule de König-Huygens
+- Écart-type : valeur arrondie
