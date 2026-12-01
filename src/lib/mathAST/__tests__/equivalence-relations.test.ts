@@ -51,3 +51,36 @@ describe('relations : membres équivalents un à un', () => {
 		expect(eq(b, a)).toBe(false);
 	});
 });
+
+/**
+ * Encadrement écrit à l'envers (outils-manquants n° 81, phase 0 validée par David le
+ * 2026-12-01) : `3 ⩾ x > −2` se lit de droite à gauche comme `−2 < x ⩽ 3`. La chaîne
+ * entière est retournée, chaque signe miroir : membres et signes comparés un à un.
+ */
+describe('encadrements : la même chaîne lue de droite à gauche', () => {
+	it.each([
+		['-2<x\\leqslant 3', '3\\geqslant x>-2'],
+		['-2<x<3', '3>x>-2'],
+		['1\\leq x\\leq 4', '4\\geq x\\geq 1'],
+		['0<x+1<2', '2>1+x>0'],
+		['-2<x\\leqslant 3', '-2<x\\leqslant 3']
+	])('%s ≡ %s', (a, b) => {
+		expect(eq(a, b)).toBe(true);
+		expect(eq(b, a)).toBe(true);
+	});
+
+	it.each([
+		// Borne comprise devenue exclue
+		['-2<x\\leqslant 3', '3>x>-2'],
+		// Signes qui ne vont pas dans le bon sens : aucun x ne convient
+		['-2<x\\leqslant 3', '3\\leqslant x<-2'],
+		// Ordre des membres gardé, signes retournés : pas la même chaîne
+		['-2<x\\leqslant 3', '-2>x\\geqslant 3'],
+		// Un seul maillon retourné au milieu de la chaîne
+		['-2<x\\leqslant 3', 'x>-2\\leqslant 3'],
+		['-2<x<3', 'x<3']
+	])('%s ≢ %s', (a, b) => {
+		expect(eq(a, b)).toBe(false);
+		expect(eq(b, a)).toBe(false);
+	});
+});

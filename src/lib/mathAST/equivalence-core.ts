@@ -10,6 +10,8 @@
 
 import type { MathNode, RelationNode, RelationType } from './types';
 import { isRelation } from './guards';
+import { flattenRelationChain } from './flatten';
+import { comparisonReadBackwards } from './comparison-backwards';
 import { equivalenceForms, type NormalizeAbortOptions } from './normal/normalize';
 import { normalFormsEquivalent } from './normal/hash';
 import { evaluate, evaluateNodeToApproximatedNumber } from './eval/evaluate';
@@ -137,6 +139,25 @@ function relationsEquivalent(
 		const remaining = Math.max(0, options.timeoutMs - (performance.now() - start));
 		return { ...options, timeoutMs: remaining };
 	};
+	// Encadrement (chaîne `a < x ⩽ b`) : comparé maillon à maillon, à l'endroit ou lu
+	// de droite à gauche (n° 81) ; jamais un seul maillon retourné (`x > a ⩽ b`)
+	if (isRelation(a.left) || isRelation(b.left)) {
+		const sameChain = (other: RelationNode): boolean => {
+			const flatA = flattenRelationChain(a);
+			const flatOther = flattenRelationChain(other);
+			return (
+				flatA.relations.length === flatOther.relations.length &&
+				flatA.relations.every((relation, i) => relation === flatOther.relations[i]) &&
+				flatA.operands.every((operand, i) =>
+					areEquivalentCore(operand, flatOther.operands[i], memberOptions())
+				)
+			);
+		};
+		if (sameChain(b)) return true;
+		const backwards = comparisonReadBackwards(b);
+		return backwards !== null && sameChain(backwards);
+	}
+
 	const sameMembers = (left: MathNode, right: MathNode): boolean =>
 		areEquivalentCore(a.left, left, memberOptions()) &&
 		areEquivalentCore(a.right, right, memberOptions());

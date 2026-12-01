@@ -206,6 +206,20 @@ d'élève) : un coefficient négatif sans moins écrit (`|(√2 − 1)x + 1|` po
 `|−(x − 3)|`, un facteur sorti des barres (`2|x − 3|` pour `|2x − 6|`, refusé même en
 équivalence) ; `cos(3 − x)` n'est pas retourné.
 
+## Inégalité et encadrement lus de droite à gauche (outil n° 81, 2026-12-01)
+
+Une relation se lit dans les deux sens : `x<2` et `2>x`, `y=x+1` et `x+1=y` sont la même
+relation, membres échangés et signe retourné (décision du 2026-10-02). Un **encadrement** (chaîne
+`−2 < x ⩽ 3`) se compare maillon à maillon, à l'endroit ou **entièrement** retourné
+(`comparison-backwards.ts`) : `3 ⩾ x > −2` est juste pour `−2 < x ⩽ 3` ; `3 > x > −2` est faux
+(3 exclu) et fait l'erreur prévue `−2 < x < 3` ; `3 ⩽ x < −2` et `x > −2 ⩽ 3` (un seul maillon
+retourné, que la comparaison membre à membre acceptait jusque-là) sont faux.
+
+La comparaison d'écriture (`checkForm`, attendue comme modèle de forme) accepte de même la
+réponse qui, retournée, s'écrit comme l'attendue : `3 ⩾ x` pour `x ⩽ 3` était « pas écrite sous
+la forme demandée ». Les égalités ne sont pas retournées pour la forme. `x > −2 et x ⩽ 3` n'est
+pas lu (aucun élève vu, phase 0 du 2026-12-01).
+
 ## Décimal attendu, fraction légitime : attendue EXACTE + `acceptDecimal`
 
 Pas de règle générale « fraction exacte juste pour un décimal attendu » (abandonnée le
