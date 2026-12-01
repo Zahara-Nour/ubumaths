@@ -55,7 +55,7 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 | -------------------------------------------- | ----- | --------- | ---------------------------------------------------------- | -------------------------------- |
 | Calcul numérique et algébrique               | 1A-C  | 127       | publiée (2026-11-30), 2de, 1re et Tle d'un coup            | `automatismes-lycee-calcul`      |
 | Proportions et pourcentages                  | 1A-R  | 19        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-proportions` |
-| Évolutions et variations                     | 1A-E  | 22        | libre                                                      |                                  |
+| Évolutions et variations                     | 1A-E  | 22        | prise (2026-12-01), 2de, 1re et Tle d'un coup              | `automatismes-lycee-evolutions`  |
 | Fonctions et représentations                 | 1A-F  | 58        | libre                                                      |                                  |
 | Géométrie                                    | 1A-G  | 29        | libre                                                      |                                  |
 | Statistiques                                 | 1A-S  | 36        | libre                                                      |                                  |
