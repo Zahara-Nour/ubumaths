@@ -10,7 +10,12 @@
  *   rang 2 ; plus petit terme u(2) = -4 », « u(2) = u(3) = -6 » ;
  * - signe non établi : deux écarts de signes STRICTS contraires parmi les
  *   premiers rangs prouvent « ni croissante ni décroissante » (`(-1)^n`,
- *   `sin(n)`) ; sinon refus honnête, jamais l'étude sur ℝ.
+ *   `sin(n)`) ;
+ * - sinon, second chemin (validé par David le 2026-12-01) : la fonction
+ *   x ↦ u(x), si elle est définie et de même sens sur TOUT [premier rang ; +∞[
+ *   (`sqrt(n)`, `ln(n)`, `3^n/n`) : « x ↦ √x est croissante sur [0 ; +∞[, donc
+ *   u est croissante » ;
+ * - sinon refus honnête, jamais l'étude sur ℝ.
  *
  * Une suite géométrique (`3·2^n`, `0,5^n`) : la puissance a^(n+k) s'écrit
  * a^k · a^n, et a^n > 0 se met en facteur — le signe est celui de l'autre
@@ -44,9 +49,17 @@ import {
 	RANK,
 	ranksOf,
 	studiedFromSentence,
+	valueInWords,
 	type RankAnswer
 } from './integer-ranks';
 import type { Rational } from '../../normal/types';
+import type { MonotonicInterval } from '../../variations/types';
+import { computeVariations } from '../../variations/compute';
+import { readableText } from '../../variations/display';
+import { computeDomain } from '../../domain/compute';
+import { studyDomain } from '../../domain/study';
+import { formatInterval } from '../../domain/format';
+import { endpointToNumber, isInfiniteEndpoint } from '#lib/math/intervals/endpoint.ts';
 import { rationalToNode } from '../../common/numeric';
 
 // =============================================================================
@@ -69,6 +82,9 @@ const POWER_FACTOR = '__puissance';
 
 /** Les premiers rangs où l'on cherche deux écarts de signes contraires. */
 const SEARCHED_RANKS = 50;
+
+/** La lettre de la fonction x ↦ u(x) du second chemin. */
+const REAL = 'x';
 
 /** Un écart plus petit (relativement) ne tranche pas entre deux flottants. */
 const STRICT_GAP = 1e-9;
@@ -103,16 +119,28 @@ export function sequenceVariations(name: string, body: MathNode, startsAt = 0): 
 		runs !== null
 			? monotonyConclusion(name, body, runs, first)
 			: alternationConclusion(name, body, first);
-	if (conclusion === null) {
+	// Second chemin : ni signe ni écarts contraires, la fonction x ↦ u(x)
+	const byFunction = conclusion === null ? functionConclusion(name, body, first) : null;
+	const said = conclusion ?? byFunction?.sentence ?? null;
+	if (said === null) {
 		return {
 			ok: false,
 			message: `Je ne sais pas trouver le signe de ${name}(n+1) − ${name}(n) sur les rangs : je ne conclus pas sur les variations de ${name}.`
 		};
 	}
 	const limit = limitSentence(name, body);
-	const note = [studiedFromSentence(name, first), conclusion, limit]
+	const note = [studiedFromSentence(name, first), said, limit]
 		.filter((sentence): sentence is string => sentence !== null)
 		.join(' ');
+	// Par la fonction : la réponse est la fonction, pas une différence qui ne conclut pas
+	if (byFunction !== null) {
+		return {
+			ok: true,
+			latex: `${REAL} \\mapsto ${toLatex(byFunction.body)}`,
+			text: `${byFunction.written}\n${note}`,
+			note
+		};
+	}
 	const written = relation(
 		'=',
 		subtract(func(name, [add(variable(RANK), number('1'))]), func(name, [variable(RANK)])),
@@ -420,6 +448,99 @@ function alternationConclusion(name: string, body: MathNode, first: number): str
 	const written = ({ rank, sign }: (typeof gaps)[number]) =>
 		`${name}(${rank + 1}) ${sign > 0 ? '>' : '<'} ${name}(${rank})`;
 	return `${name} n'est ni croissante ni décroissante : ${written(firstGap)} et ${written(opposite)}.`;
+}
+
+/**
+ * Signe de la différence non trouvé : la fonction x ↦ u(x), quand elle est
+ * définie sur tout [premier rang ; +∞[ et y garde le même sens (une dérivée
+ * nulle au premier rang seulement ne change rien). C'est l'étude de fonction
+ * de `.variations`, avec sa confiance : entre deux zéros TROUVÉS de la dérivée,
+ * le signe peut être lu sur des valeurs. `null` : domaine troué ou non résolu,
+ * zéros de la dérivée non trouvés, sens qui change ou inconnu — ou des termes
+ * qui contredisent le sens trouvé (garde-fou).
+ */
+function functionConclusion(
+	name: string,
+	body: MathNode,
+	first: number
+): { readonly sentence: string; readonly body: MathNode; readonly written: string } | null {
+	if (getVariables(body).has(REAL)) return null;
+	const interval = `[${first} ; +∞[`;
+	let pieces: readonly MonotonicInterval[];
+	try {
+		if (computeDomain(body, RANK).unresolved !== undefined) return null;
+		const studied = studyDomain(interval, body, RANK);
+		// Définie sur tout l'intervalle : ni trou, ni point exclu
+		if (!studied.ok || formatInterval(studied.domain) !== interval) return null;
+		const result = computeVariations(body, {
+			variable: RANK,
+			domain: studied.domain,
+			includeBoundaryLimits: false
+		});
+		if (result.derivativeZerosUnresolved === true) return null;
+		pieces = result.monotonicIntervals;
+	} catch {
+		return null;
+	}
+	const kept = pieces.filter((piece) => !isZeroAt(piece, first));
+	const [firstPiece] = kept;
+	if (firstPiece === undefined) return null;
+	const direction = firstPiece.monotonicity;
+	if (direction !== 'increasing' && direction !== 'decreasing') return null;
+	const expectedSign = direction === 'increasing' ? 'positive' : 'negative';
+	if (kept.some((p) => p.monotonicity !== direction || p.derivativeSign !== expectedSign)) {
+		return null;
+	}
+	if (!termsAgree(body, first, direction)) return null;
+	const inReal = substitute(body, { [RANK]: variable(REAL) }, { maxIterations: 1 });
+	const written = `${REAL} ↦ ${functionInWords(inReal)}`;
+	const word = direction === 'increasing' ? 'croissante' : 'décroissante';
+	return {
+		sentence: `${written} est ${word} sur ${interval}, donc ${name} est ${word}.`,
+		body: inReal,
+		written
+	};
+}
+
+/** Le morceau réduit au premier rang, où la dérivée s'annule. */
+function isZeroAt(piece: MonotonicInterval, first: number): boolean {
+	const { lower, upper } = piece.interval;
+	return (
+		piece.derivativeSign === 'zero' &&
+		!isInfiniteEndpoint(lower.value) &&
+		!isInfiniteEndpoint(upper.value) &&
+		endpointToNumber(lower.value) === first &&
+		endpointToNumber(upper.value) === first
+	);
+}
+
+/** Garde-fou : aucun écart strict des premiers termes ne contredit le sens trouvé. */
+function termsAgree(
+	body: MathNode,
+	first: number,
+	direction: 'increasing' | 'decreasing'
+): boolean {
+	let term: (rank: number) => number;
+	try {
+		const compiled = compile(body);
+		term = (rank) => compiled({ [RANK]: rank });
+	} catch {
+		return false;
+	}
+	for (let rank = first; rank < first + SEARCHED_RANKS; rank++) {
+		const [now, next] = [term(rank), term(rank + 1)];
+		// Un terme trop grand pour un flottant ne contredit rien
+		if (!Number.isFinite(now) || !Number.isFinite(next)) return !Number.isNaN(now + next);
+		const gap = next - now;
+		if (Math.abs(gap) <= STRICT_GAP * Math.max(1, Math.abs(now), Math.abs(next))) continue;
+		if (gap > 0 !== (direction === 'increasing')) return false;
+	}
+	return true;
+}
+
+/** La fonction dans une phrase : `√x`, `ln(x)/x`, `1/√x` — ni accolades ni `sqrt`. */
+function functionInWords(body: MathNode): string {
+	return valueInWords(readableText(body).replace(/sqrt\(([a-z])\)/g, '√$1'));
 }
 
 /** « Limite en +∞ : 0. », si la fonction de n en a une ; `null` sinon. */
