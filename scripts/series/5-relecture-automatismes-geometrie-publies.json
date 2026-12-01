@@ -1,0 +1,31 @@
+{
+	"title": "Relecture — automatismes, géométrie (5e), 4 modèles publiés complétés",
+	"grade": "5",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 5e auxquels le chantier automatismes-lycee-geometrie a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Aire d'un disque avec π ≈ 3,14",
+			"templateId": "28d7ad74-09ae-4e39-a4da-1a2ab2261af6",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Volume d'un cylindre : valeur exacte",
+			"templateId": "47971d3d-cc14-4880-8b1b-09f80f703d2a",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Volume d'un prisme droit",
+			"templateId": "9dea9199-078b-4458-8ef5-2f160174d5e1",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Lire les coordonnées d'un point",
+			"templateId": "d4f38d30-3575-472f-827c-cc2d8ad6c651",
+			"quantity": 1,
+			"delay": 30
+		}
+	]
+}

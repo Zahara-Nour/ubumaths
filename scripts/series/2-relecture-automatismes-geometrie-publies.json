@@ -1,0 +1,19 @@
+{
+	"title": "Relecture — automatismes, géométrie (2de), 2 modèles publiés complétés",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 2de auxquels le chantier automatismes-lycee-geometrie a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Périmètre d'un polygone",
+			"templateId": "11bce2bf-3ec3-46b6-a333-8f5b1e430c89",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Lire l'abscisse d'un point",
+			"templateId": "a692569a-ec38-413b-a774-4991d8c88b94",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}
