@@ -1,7 +1,7 @@
 """Écrit N1, N2 et N3 du chantier automatismes-lycee-statistiques dans
 scripts/questions/automatismes-lycee-statistiques-neufs/ (brouillons, jamais publiés par ce script).
 
-Fiches validées (docs/wip/automatismes-lycee-statistiques-fiches.md, § Modèles neufs).
+Fiches validées (docs/archive/wip/automatismes-lycee-statistiques/automatismes-lycee-statistiques-fiches.md, § Modèles neufs).
 Forme et règles : docs/pratiques/couvrir-un-niveau.md § 3 bis et § 5 ; gabarit :
 docs/wip/questions/automatismes-lycee-geometrie-neufs.py. Niveau 1, `rangement` écrit dans le fichier
 (nœud + point), ni theme, ni domain, ni subdomain, ni id. Aucune variable `e` ni `i`.

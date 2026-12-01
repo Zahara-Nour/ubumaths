@@ -1,24 +1,23 @@
 # Chantier « automatismes-lycee-statistiques » — automatismes officiels du lycée, bloc « statistiques »
 
 > Sixième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
-> de la géométrie ([journal archivé](../archive/wip/automatismes-lycee-geometrie/automatismes-lycee-geometrie-progress.md)).
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
+> de la géométrie ([journal archivé](../automatismes-lycee-geometrie/automatismes-lycee-geometrie-progress.md)).
 > Skill `automatismes` ; idées reprises d'ailleurs : rubrique « Statistiques » des automatismes de 1re (codes
-> `1A-S`, 36 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> `1A-S`, 36 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, bloc publié._
+_Mis à jour le 2026-12-02, chantier CLOS._
 
-- **État** : bloc publié (§ 9), table de répartition à jour, réservations levées · **Prochaine action** : sur
-  le go de David, cadrage nouveau versé dans `couvrir-un-niveau.md`, journal archivé · **En attente de David** :
-  fiche d'automatismes (oui / non) et go de clôture · **Pièges en cours** : aucun · **Worktree / branche** :
-  aucun.
+- **État** : bloc publié (3 neufs publiés, 18 variations sur 12 publiés en prod), relecture validée, journal
+  archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -138,3 +137,9 @@ Trois commandes données à David (dépôt principal) : `garde-niveaux-tags.ts`,
 scripts/questions/automatismes-lycee-statistiques-neufs` en simulation, puis la même avec `--publier`.
 David les a lancées ; statut relu par MCP : 10559df3, 45c55dcc, 77305937 publiés (niveaux 6, 9, 1). Table de
 répartition : bloc « publiée » ; les 12 réservations levées.
+
+## 10. Clôture (2026-12-02)
+
+David : pas de fiche d'automatismes ; chantier clos. Cadrage versé dans `couvrir-un-niveau.md` § 3
+(« Automatismes du lycée » : un modèle neuf prend le niveau du seul point qui le porte, même antérieur, N1 en 4e
+sur 4-040). Journal, relevé et fiches archivés dans `docs/archive/wip/automatismes-lycee-statistiques/`.

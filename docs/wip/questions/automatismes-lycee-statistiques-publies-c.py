@@ -2,7 +2,7 @@
 scripts/questions/automatismes-lycee-statistiques-publies/ (chantier automatismes-lycee-statistiques :
 fiches P9 à P12, lot C).
 
-Phase 0 : fiches P9 à P12 de docs/wip/automatismes-lycee-statistiques-fiches.md (validées par le
+Phase 0 : fiches P9 à P12 de docs/archive/wip/automatismes-lycee-statistiques/automatismes-lycee-statistiques-fiches.md (validées par le
 prof). Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de leur
 variation) ; seuls `variations` et `testSpecs` changent, jamais `shared`, `options`, `title`,
 `level`, `grades`.
