@@ -2,12 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, outil 110 codé._
+_Mis à jour le 2026-12-01, après #3517._
 
-- **État** : outil 110 codé, tests verts, revue Opus faite (signe `+`, touches au pluriel corrigés), PR ouverte · **Prochaine action** : PR →
-  `pnpm pr:merger`, puis ligne 110 au § 4 « Livré » et clôture du lot · **En attente de David** : rien ·
-  **Pièges en cours** : « année » ne s'écrit pas en unité (parseurs sans lettres accentuées) : hors outil ·
-  **Worktree / branche** : `../ubumaths-wt-outil-pluriel-unites`, `feat/outil-pluriel-unites`
+- **État** : lot clos, outil 110 livré (#3517, 2026-12-01) · **En attente de David** : rien · **Reste** : « année » ne
+  s'écrit pas en unité (parseur maison sans lettres accentuées), hors outil
 
 ## Outil 110
 
