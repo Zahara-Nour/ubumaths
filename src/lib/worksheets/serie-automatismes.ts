@@ -338,7 +338,8 @@ function dessineParLeBloc(corps: readonly string[], corrige: boolean): string[] 
  *
  * Droite à tracer (`tracer: y = 2x - 1`) : à l'énoncé, le repère vide (lignes `tracer:`
  * et `case:` retirées) ; au corrigé (`corrige`), la ligne `tracer:` devient la droite
- * dessinée, en vert. Une case par droite. Vecteur à tracer, droite verticale : cf.
+ * dessinée, en vert. Une case par droite. Vecteur à tracer, droite verticale, courbe à
+ * tracer point par point : cf.
  * `dessineParLeBloc`, comme l'escalier à construire (une case par terme). Droite ou
  * vecteur masqués → refus.
  *
@@ -377,6 +378,16 @@ function droitesATracer(
 				...dessineParLeBloc(repere.body, corrige)
 			);
 			cases += node.spec.construire.terms.length;
+			continue;
+		}
+		// Courbe à tracer point par point : repère vide ; corrigé, la courbe et ses nœuds entiers
+		if (node.spec.courbeTracee) {
+			lignes.splice(
+				repere.startIndex + 1,
+				repere.body.length,
+				...dessineParLeBloc(repere.body, corrige)
+			);
+			cases += 1;
 			continue;
 		}
 		if (node.spec.vecteur) {

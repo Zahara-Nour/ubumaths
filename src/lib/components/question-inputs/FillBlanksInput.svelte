@@ -1223,8 +1223,9 @@
 						/>
 					</div>
 				{/if}
-			{:else if node.type === 'courbe' && node.caseIndex !== undefined && (node.spec?.tracer !== undefined || node.spec?.vecteur !== undefined)}
-				<!-- Droite ou vecteur à tracer : l'élève pose deux points, une case (x1;y1/x2;y2) -->
+			{:else if node.type === 'courbe' && node.caseIndex !== undefined && (node.spec?.tracer !== undefined || node.spec?.vecteur !== undefined || node.spec?.courbeTracee !== undefined)}
+				<!-- Droite ou vecteur à tracer : l'élève pose deux points, une case (x1;y1/x2;y2) ;
+				     courbe à tracer : ses points, une case (x1;y1/x2;y2/…) -->
 				{@const lineCase = node.caseIndex}
 				{#if showCorrectAnswers}
 					<!-- Bonne réponse : le repère avec la droite ou la flèche juste -->
