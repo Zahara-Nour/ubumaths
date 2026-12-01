@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3576 (script des 22 séries mergé)._
+_Mis à jour le 2026-12-01, après le lancement en prod des 22 séries._
 
-- **État** : PR 1 à 4 (#3549, #3555, #3557, #3567, #3570, #3572) en prod (0.126.0). Script `scripts/series/creer-series-chapitre.ts` + fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` : mergés (#3576) ; simulation prod OK (22 séries, 0 refus), essai local OK (§ « Script des 22 séries ») ; **rien encore écrit en prod**
-- **Prochaine action** : David lance en prod depuis le dépôt principal à jour : simulation `! pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`, puis la même avec `--publier` ; ensuite commiter le fichier (ids + `base` écrits) sur une branche + PR (`.json` hors docs) ; vérifier en lecture seule : 22 séries, 44 liens publiés
-- **En attente de David** : le lancement en prod (`!`)
-- **Pièges en cours** : base LOCALE : 22 séries d'essai dans « Probabilités conditionnelles (essai) » (modèle d'essai `d305a879…`), 54 brouillons locaux publiés, un lien d'essai masqué ; `pnpm voir` exige `--chrome` ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
-- **Worktree / branche** : aucun (worktree retiré au merge) ; le commit des ids se fera sur une branche neuve
-- **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
+- **État** : tout le chantier est en prod : les 22 séries de probabilités de 1re spé sont enregistrées, rattachées au modèle de chapitre et publiées dans 1SPE 1 et 1SPE 2 (vérifié en lecture seule : 22 séries rangées, 22 rattachements, 44 publications). Ids écrits dans le fichier et commités (PR `chore/bilan-chapitre-ids`)
+- **Prochaine action** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01) : découpage, modèles manquants, composition, fichier, script ; puis verser le chantier (`docs/systeme/`) et archiver ce journal
+- **En attente de David** : rien
+- **Pièges en cours** : base LOCALE : 22 séries d'essai dans « Probabilités conditionnelles (essai) » (modèle d'essai `d305a879…`), 54 brouillons locaux publiés, un lien d'essai masqué ; le fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` porte `base` = la prod : un essai local se fait sur une copie sans ids
+- **Worktree / branche** : aucun après le merge de la PR des ids
 
 ## Décisions de David (2026-12-01)
 
@@ -732,3 +731,5 @@ deux tableaux, qui suit le mode test ; Q2 → clic sur une case : rien dans cett
   entre rattachement et publication) ; sonde des colonnes et des notions avant toute écriture ; lien retiré →
   refus clair ; `--publier` en local refusé sur le fichier du dépôt ; écarts fichier / base sans dépendre de l'ordre
   des clés jsonb. Rejoué en local : chaque cas donne le comportement attendu ; simulation prod toujours 22 / 0 refus.
+- Lancé en prod par David le 2026-12-01 (simulation puis `--publier`) : 22 séries, 22 rattachements au modèle,
+  44 publications (2 chapitres) ; vérifié en lecture seule, aucune série sans notion ni partie.
