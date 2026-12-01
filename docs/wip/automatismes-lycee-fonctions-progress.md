@@ -7,13 +7,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3551._
+_Mis à jour le 2026-12-01, gros lot en cours (§ 6)._
 
-- **État** : PR de référentiel #3551 mergée, migration `20261201100514` jouée en prod, vérifiée par MCP (36
-  renvois : 6 points × 6 listes) ; worktree retiré · **Prochaine action** : gros lot de modèles (étape 5 de la
-  skill `automatismes`), d'après les fiches validées (`automatismes-lycee-fonctions-fiches.md`), dans un worktree
-  neuf `../ubumaths-wt-automatismes-lycee-fonctions-lot` · **En attente de David** : rien · **Pièges en cours** :
-  `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e · **Worktree / branche** : aucun.
+- **État** : lot écrit et commité sur la branche (N1 à N3, 23 variations de 14 publiés) ; revue Opus faite ;
+  corrections de revue en cours par les agents auteurs (scripts `-publies-a`, `-publies-b`, `-neufs-b`, non
+  commitées) · **Prochaine action** : rejouer les 3 scripts corrigés + `question:specs` sur les 17 fichiers,
+  commiter, retirer les copies d'essai locales (titres « [essai » et « [une »), PR des fichiers (« revue faite »),
+  CI, merge · **En attente de David** : délai de `15ddcc75` (20 s) à relever ou non (§ 6) · **Pièges en cours** :
+  serveur de dev par `env -u PUBLIC_SUPABASE_URL …` (§ 6) ; 5 modèles de 3e · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-fonctions-lot`, `feat/automatismes-lycee-fonctions-lot`, serveur sur 5178.
 
 ## 1. Cadrage
 
@@ -77,3 +79,15 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
   appartenance à une courbe » ; N3 (2-348) sous « Fonctions > Fonctions affines > variations et signe ».
 - Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs-a` (N1, N2), `-neufs-b` (N3),
   `-publies-a` (P1 à P7), `-publies-b` (P8 à P14).
+- Rejoué par moi : 17 fichiers « importables » (`question:specs`), publiés comparés à un export frais (préfixe
+  identique, seules `variations` et `testSpecs` changent, un coup de pouce par ajout). 3 + 23 variations.
+- Essai en base locale : N1 à N3 créés en brouillon ; publiés joués par des copies brouillons (variations
+  ajoutées seules, puis une copie par variation à dessin : 19). 19 aperçus regardés (`pnpm voir --chrome`) : justes,
+  0 erreur de console (seule requête en échec : analytics de Vercel). ⚠️ Le shell de la session exportait
+  `PUBLIC_SUPABASE_URL` distante : le serveur de dev hérite de l'environnement, qui prime sur `.env.local`.
+  Serveur relancé par `env -u PUBLIC_SUPABASE_URL -u PUBLIC_SUPABASE_ANON_KEY -u SUPABASE_SERVICE_ROLE_KEY`.
+- Revue `code-reviewer` (Opus), 1 860 tirages : corrigés par les auteurs : P14 v3 pente nulle à 71 % (rejets) et
+  erreur « rapport de B » qui calculait ay/dx ; P13 v4 B hors du cadre (conditions de la v0) ; corrigés mineurs
+  (N3 v2 « +0 », P3 v5 « 1x », P4 v11 « +7 ») ; P7 fenêtre resserrée ; libellé de spec P10.
+- **À trancher par David** : `15ddcc75` a un délai de 20 s (une image) ; les v4 (deux images combinées) et v5
+  (b inconnu puis f(d)) en demandent plus. Relever le délai du modèle, ou garder 20 s.
