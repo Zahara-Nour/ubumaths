@@ -13,6 +13,7 @@
 import { describe, it, expect } from 'vitest';
 import type { QuestionTemplate } from '#lib/questions/types.ts';
 import { buildSerie } from '../serie-automatismes';
+import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
 import { generateTypst } from '#lib/ubumark/generators/typst-generator.ts';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
 import '#lib/ubumark/generators/figure-typst-setup.ts';
@@ -137,4 +138,16 @@ describe('buildSerie — figure de travail', () => {
 		expect(serie.solution).toMatch(/Réponse : \*\*b\)\*\* Non/);
 		expect(generateTypst(parseMarkdown(serie.statement))).toContain('cetz.canvas');
 	});
+});
+
+describe('modèle : `solution:` et `vraie-grandeur:` réservées à la série', () => {
+	it.each(['solution: oui', 'vraie-grandeur: oui'])(
+		'« %s » écrite dans un modèle : refusée',
+		(ligne) => {
+			const source = CERCLE.replace('---', `${ligne}\n---`);
+			const genere = generateInstance(modele('ecrit', `Trace le cercle.\n\n${source}`), 1);
+			expect(genere.success).toBe(false);
+			expect(JSON.stringify(genere)).toMatch(/posées par une série d’automatismes/);
+		}
+	);
 });

@@ -120,3 +120,8 @@ compléter 43, figure de travail 1).
 - Tests : `serie-automatismes-figures.test.ts` (5, rouges sans le changement),
   `figure-a-completer-corrige-typst.test.ts` (9), `typst-generator.test.ts` (`AOy`),
   écran `serie-figures.svelte.test.ts` (2).
+- Revue (`code-reviewer`, Opus) : rien de bloquant. Repris : `solution:` et `vraie-grandeur:`
+  écrites dans un modèle sont refusées par le générateur (sinon une case impossible à l'écran,
+  ou la vraie grandeur hors série), test rouge puis vert ; noms du fond d'un pavé décalés comme
+  à l'écran (7 px). Noté : une figure à compléter dans un item de liste est désormais une figure
+  partout (avant : du code), le générateur refusant déjà ce placement dans un modèle.

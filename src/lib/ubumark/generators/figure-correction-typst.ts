@@ -66,7 +66,8 @@ const PX = {
 	segmentLabel: 14,
 	centerDot: 3.5,
 	pointCircle: 6,
-	pointName: 9
+	pointName: 9,
+	paveName: 7
 } as const;
 /** Points d'un arc tracé en ligne brisée, par tour complet */
 const ARC_STEPS_PER_TURN = 120;
@@ -308,7 +309,7 @@ export function figureCorrectionTypst(
 	}
 	for (const label of correctionPaveLabels(figure)) {
 		text(
-			{ x: label.at.x + px(PX.pointName), y: label.at.y + px(PX.pointName) },
+			{ x: label.at.x + px(PX.paveName), y: label.at.y + px(PX.paveName) },
 			label.name.replaceAll("'", '’'),
 			{ italic: true, anchor: 'south-west' }
 		);
