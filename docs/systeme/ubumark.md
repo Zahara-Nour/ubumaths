@@ -383,7 +383,7 @@ place par place) : n'écrire que des étapes qui ne peuvent pas permuter.
 
 Bloc ``associer (associer deux colonnes, [questions.md](questions.md)) —
 `__tests__/associer/associer-parser.test.ts`, `AssocierRelier.svelte.test.ts`,
-`AssocierEtiquettes.svelte.test.ts`, `associer-typst-compilation.test.ts`, `associer-courbe.test.ts`,
+`AssocierEtiquettes.svelte.test.ts`, `associer-typst-compilation.test.ts`, `associer-courbe.test.ts`, `associer-blocs.test.ts`, `AssocierBlocs.svelte.test.ts`,
 `AssocierCourbe.svelte.test.ts` : réglage `geste: relier`
 (défaut, rien d'écrit) ou `geste: étiquettes` en tête (`gesture`, gardé dans l'énoncé de l'instance) ; une ligne `- élément -> étiquette` par élément (2 à 8, deux à
 deux différents), `- -> étiquette` pour un intrus ; étiquettes différentes de 3 à 10, une étiquette
@@ -412,21 +412,32 @@ Corrigé : place verte ou rouge, « Correction :
 de chaque élément et devant chaque étiquette) ; chaque rangée est insécable (`grid.cell(breakable: false)`
 sur l'élément) : en bas de page, une courbe passe à la page suivante avec son numéro et son point. Éditeur riche : bloc de code `associer`. Comme ranger,
 absent de `SPECIAL_BLOCK_KINDS` ; dans un item de liste (énoncé d'une série d'automatismes), lu par
-`parseContentWithCodeBlocks` (deux colonnes, jamais du code). **Courbe dans un élément** (lot 2) : après
-`- `, un bloc ` ```courbe ` en retrait de 2 espaces (sur la ligne du tiret ou sous un texte), puis
+`parseContentWithCodeBlocks` (deux colonnes, jamais du code). **Bloc d'affichage dans un élément**
+(` ```courbe ` au lot 2 ; tous les blocs qui montrent une image à l'outil 27, le 2026-11-30 :
+`ASSOCIER_ITEM_BLOCKS` de `utils/associer.ts` — figure, courbe, variation, line, diagrammes statistiques
+sauf `simulation`, solide, cubes, patron, horloge, trig, probtree, partage, collection, monnaie,
+schema-barres ; jamais les blocs de programme ou de jeu) : après
+`- `, le bloc en retrait de 2 espaces (sur la ligne du tiret ou sous un texte), puis
 `-> étiquette` sur la dernière ligne de la suite, en retrait ; clôture ```` du bloc associer (sinon
 `ASSOCIER_FENCE_MESSAGE`, posé par `parseAssocierBlock` à l'aperçu et par `assignBlankIndices` au tirage ;
 `findAssociersToPlace` cherche les blocs du premier niveau sur les lignes intactes), comme ` ```choix `. L'élément garde son markdown
-sur plusieurs lignes (`associerItemHasBlock`) ; refus : autre bloc que courbe, courbe à `placer:` /
-`tracer:` (le générateur ignore alors la courbe à placer : le message est celui du bloc associer), bloc
+sur plusieurs lignes (`associerItemHasBlock`) ; refus : bloc hors de la liste, courbe à `placer:` /
+`tracer:`, tout bloc qui porterait une case (`associerItemAsksSomething` de `associer-item-gesture.ts`,
+avec les chercheurs du générateur : droite à `placer:`, horloge à régler, barres à construire, tableau à
+compléter… → `ASSOCIER_ITEM_GESTURE_MESSAGE` ; le générateur n'ouvre aucune case pour un bloc dans un
+associer, `inAssocierOf` : le message est celui du bloc associer), bloc
 dans une étiquette ou un intrus, suite en retrait sans bloc (texte sur plusieurs lignes, réglage en
 retrait), lien absent ou pas en dernière ligne, plus de 6 éléments
-(`ASSOCIER_MAX_BLOCK_ITEMS`). Les erreurs propres de la courbe (fenêtre manquante…) s'affichent sur la
-courbe, pas dans le bloc associer. Instance : `serializeAssocierBlock` écrit la suite en retrait et un
-`->` vide en dernière ligne. Écran : `AssocierContenu.svelte` (courbe en petit, 130 à 180 px — 130 px au moins à 393 px de large, colonne
-des courbes 1,6 pour 1 dans `AssocierRelier.svelte`, écart E70 —, sans
-`pointer-events` : le geste se fait sur la case). PDF : éléments numérotés « 1. » (tous, dès qu'un
-élément a un bloc), courbe en taille `petite`.
+(`ASSOCIER_MAX_BLOCK_ITEMS`). Les sortes se mêlent dans un même associer. Les erreurs propres d'un bloc
+(fenêtre manquante…) s'affichent sur le bloc, pas dans le bloc associer. Instance : `serializeAssocierBlock` écrit la suite en retrait et un
+`->` vide en dernière ligne. Écran : `AssocierContenu.svelte` (bloc en petit, 130 à 180 px — 130 px au moins à 393 px de large, colonne
+des blocs 1,6 pour 1 dans `AssocierRelier.svelte`, écart E70 — ; 300 px pour un bloc large,
+`ASSOCIER_WIDE_ITEM_BLOCKS` : variation, line, probtree, schema-barres, tableaux statistiques ; sans
+`pointer-events` : le geste se fait sur la case ; étiquette trop longue coupée avec un tiret, `hyphens: auto`).
+PDF : éléments numérotés « 1. » (tous, dès qu'un élément a un bloc), courbe en taille `petite`, chaque
+bloc ramené à 4,5 cm au plus (7 cm pour un bloc large) par `fitAssocierBlockTypst` (mesure à la
+compilation, réduction sans jamais agrandir ; un bloc qui prend la largeur donnée, mesuré nul, reçoit
+une boîte de cette largeur).
 
 Bloc ``trous (texte à trous à étiquettes, [questions.md](questions.md), chantier
 [`trous-etiquettes`](../archive/wip/trous-etiquettes-progress.md)) — `__tests__/trous/trous-parser.test.ts`,

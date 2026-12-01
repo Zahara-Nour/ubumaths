@@ -54,6 +54,7 @@
 	import { barsCaseCount } from '#lib/ubumark/utils/barres-placer.ts';
 	import { boxPlotCaseCount } from '#lib/ubumark/utils/boxplot-placer.ts';
 	import { buildUnitsKeyboardLayout, unitKeysFor } from '#lib/questions/units/keyboard-units.ts';
+	import { withoutDurationWordShortcuts } from '#lib/questions/units/composite-duration.ts';
 	import { buildIntervalsKeyboardLayout } from '#lib/questions/intervals/keyboard-intervals.ts';
 	import { buildVectorsKeyboardLayout } from '#lib/questions/vectors/keyboard-vectors.ts';
 	import { buildMatricesKeyboardLayout } from '#lib/questions/matrices/keyboard-matrices.ts';
@@ -399,6 +400,17 @@
 		);
 	});
 
+	// Cases à unité à remplir (identifiants de leurs \placeholder) : raccourcis de MathLive
+	// qui changent un nom de durée coupés dans LEURS champs seulement (« Minutes » restait
+	// « M ∈ utes », 2026-12-01)
+	let unitPromptIds = $derived(
+		flashMode || effectiveDisabled
+			? []
+			: blanks.flatMap((blank, index) =>
+					blank.type === 'math' && blank.unit?.expected ? [String(index)] : []
+				)
+	);
+
 	// Cases « intervalles » à remplir (identifiants de leurs \placeholder) : onglet
 	// « Intervalles » et smartFence coupé dans LEURS champs seulement
 	let intervalPromptIds = $derived(
@@ -527,6 +539,11 @@
 	 * illisible — docs/archive/wip/reponse-intervalles-progress.md). Il retrouve son réglage
 	 * au démontage seulement.
 	 *
+	 * Case à unité : de même, le champ qui la contient perd les raccourcis de MathLive dont
+	 * les lettres se trouvent dans un nom de durée (`withoutDurationWordShortcuts` :
+	 * « Minutes » ne devient plus `M\in utes`, « années » plus `a\capées`), une fois, et
+	 * ne les retrouve pas.
+	 *
 	 * ⚠️ Le réglage se pose AVANT que le clavier ne s'ouvre (`pointerdown` en capture,
 	 * puis `focusin` pour le Tab), une seule fois, et jamais au `focusout` : toute
 	 * affectation d'option sur un math-field `readonly` focalisé, clavier visible,
@@ -544,14 +561,15 @@
 			...(hasMatrixBlank ? [buildMatricesKeyboardLayout()] : []),
 			...(hasCombinatoricsTab ? [buildCombinatoricsKeyboardLayout()] : [])
 		];
-		if (!element || layouts.length === 0) return;
+		const unitIds = unitPromptIds;
+		if (!element || (layouts.length === 0 && unitIds.length === 0)) return;
 
 		const promptIds = intervalPromptIds;
 		let applied = false;
 		// Champs dont smartFence a été coupé → leur réglage d'origine
 		const smartFenceBefore = new Map<MathfieldElement, boolean>();
 
-		const restoreSmartFence = () => {
+		const restoreFieldOptions = () => {
 			for (const [field, value] of smartFenceBefore) {
 				if (field.smartFence !== value) field.smartFence = value;
 			}
@@ -570,9 +588,28 @@
 			if (!smartFenceBefore.has(target)) smartFenceBefore.set(target, target.smartFence);
 			target.smartFence = false;
 		};
-		const beforeKeyboardOpens = (event: PointerEvent) => disableSmartFence(event.target);
+		/**
+		 * Raccourcis qui changent un nom de durée coupés sur un champ à case à unité. Jamais
+		 * rendus (le champ disparaît avec la question), et rien n'est affecté quand il n'y a
+		 * plus rien à retirer : une relance de l'effet sur un champ focalisé ne referme pas
+		 * le clavier.
+		 */
+		const removeDurationWordShortcuts = (target: EventTarget | null) => {
+			if (!isMathField(target)) return;
+			if (!target.getPrompts().some((id) => unitIds.includes(id))) return;
+			const filtered = withoutDurationWordShortcuts(target.inlineShortcuts);
+			if (Object.keys(filtered).length === Object.keys(target.inlineShortcuts).length) return;
+			target.inlineShortcuts = filtered;
+		};
+		const beforeKeyboardOpens = (event: PointerEvent) => {
+			disableSmartFence(event.target);
+			removeDurationWordShortcuts(event.target);
+		};
 		const addTabs = (event?: FocusEvent) => {
-			disableSmartFence(event?.target ?? document.activeElement);
+			const target = event?.target ?? document.activeElement;
+			disableSmartFence(target);
+			removeDurationWordShortcuts(target);
+			if (layouts.length === 0) return;
 			const keyboard = window.mathVirtualKeyboard;
 			if (!keyboard) return;
 			keyboard.layouts = ['default', ...layouts];
@@ -590,7 +627,7 @@
 			element.removeEventListener('focusin', addTabs);
 			element.removeEventListener('focusout', restoreDefault);
 			restoreDefault();
-			restoreSmartFence();
+			restoreFieldOptions();
 		};
 	});
 
