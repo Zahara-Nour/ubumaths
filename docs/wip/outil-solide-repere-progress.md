@@ -1,25 +1,23 @@
 ---
 title: Lot d'outils `solide-repere` (outils 73, puis 74)
 date: 2026-11-30
-status: outil 73 livré (#3502, 2026-12-01) ; outil 74 codé sur sa branche, PR à ouvrir
+status: outils 73 (#3502) et 74 (#3512) livrés le 2026-12-01
 ---
 
 # Lot `solide-repere` — repère de l'espace sans solide (73), vecteur à tracer avec droites, plans, repère (74)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, outil 74 commité sur sa branche, PR pas encore ouverte._
+_Mis à jour le 2026-12-01, après #3512._
 
-- **État** : outil 74 codé, testé, vu à l'écran (§ 4) ; commit `4c19fe5f10` + fusion d'origin/main sur
-  `feat/outil-solide-repere-74`, revue corrigée, PR ouverte. Tests verts (1 466 serveur, 56 navigateur), `check:incremental`
-  0 erreur, cliquet tenu.
-- **Prochaine action** : revue faite et corrigée (§ 4) ; PR ouverte, `pnpm pr:merger <n>` à suivre. Après merge, sur
-  `main` : ligne 74 d'`outils-manquants.md` → « Livré » avec le n° de PR, et ce bloc.
-- **En attente de David** : avis sur les couleurs (§ 4, dernier point) — flèche de l'élève bleue comme les
-  droites, flèche juste verte comme le premier plan. Captures : `.captures/outil74/` du worktree.
-- **Pièges en cours** : la ligne « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque
-  merge : reprendre celle de `main` et y rajouter la sienne. Serveur de dev du worktree sur le port 5178.
-- **Worktree / branche** : `../ubumaths-wt-outil-solide-repere` · `feat/outil-solide-repere-74`.
+- **État** : lot `solide-repere` terminé : outil 73 (#3502) et outil 74 (#3512) mergés, lignes passées dans
+  « Livré » d'`outils-manquants.md`. Worktree et branche retirés par `pr:merger`.
+- **Prochaine action** : clore le chantier (versement : le durable est déjà dans `docs/systeme/ubumark.md` ;
+  archiver ce journal), sauf retouche de couleurs demandée par David.
+- **En attente de David** : avis sur les couleurs de la figure à geste (§ 4, dernier point) — flèche de l'élève
+  bleue comme les droites, flèche juste verte comme le premier plan.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun.
 
 Sources : `outils-manquants.md` lignes 73 et 74 ; journal archivé
 [`solides-3d`](../archive/wip/solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
