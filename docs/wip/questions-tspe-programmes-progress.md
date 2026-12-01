@@ -113,7 +113,7 @@ Vérifications :
 
 ## 4 bis. Lot 1 en prod : brouillons et rangement (2026-12-01)
 
-Brouillons créés par David (`create-questions --publier`, `--dir` absolu du worktree de rangement) : 42ff780b (323),
+Brouillons créés par David le 2026-12-01 (`create-questions --publier`, `--dir` absolu du worktree de rangement) : 42ff780b (323),
 dd401ba7 (324), 176ccc33 (325) ; relevés en prod (draft, sans nœud ni tag). Migration générée
 `20261201001122_questions_tspe_programmes_1_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
 `security-auditor` : rien de bloquant (même SQL que le lot 4 de 1re spé aux données près, aucune règle d'accès, statut
