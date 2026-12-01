@@ -1,9 +1,8 @@
 # Relevé — automatismes du lycée, bloc « fonctions et représentations » (BROUILLON)
 
 > Chantier `automatismes-lycee-fonctions` ([journal](automatismes-lycee-fonctions-progress.md)). Brouillon du
-> 2026-12-01 : rapports bruts des agents (exercices `1A-F01` à `1A-F05` de l'autre plateforme, copie locale), à
-> relire dans le code et à mettre en forme ligne du BO par ligne (modèle : relevé du bloc des évolutions). Rapport
-> `1A-F06` à `1A-F08` (11 exercices) : manquant, à refaire si la section n'est pas ci-dessous.
+> 2026-12-01 : rapports bruts des agents (exercices `1A-F01` à `1A-F08` de l'autre plateforme, les 58, copie locale), à
+> relire dans le code et à mettre en forme ligne du BO par ligne (modèle : relevé du bloc des évolutions).
 
 ## Les lignes du BO
 
@@ -94,3 +93,16 @@ F05-2/3 tableau signes/variations à compléter ✅ 5397c20f, 7f82d15a (QCM) ; �
 F05-4 tableau donné → choisir la courbe ✅ 3810a06c (parabole) ; 🟡 cubique.
 F05-5 signe affine lu sur droite, tableau ✅ ; 🟡 5397c20f droite.
 F05-6 signe parabole lue, tableau ; 🟡 5397c20f parabole 2 racines.
+
+E (F06, F07, F08) — lus en prod (début des variations) : 8d4bd94d, dc5d7cb6, 1354f768, f381c646, f5585668, 7d6cf480.
+F06-1 tracer y=mx+p (m entier −4..4 ou p/d) ✅ 8d4bd94d ; 🟡 y=mx (p=0) et y=p (horizontale).
+F06-2 tracer par A et m entier ou fractionnaire ✅ dc5d7cb6, 1354f768 ; rien.
+F07-1 m lu sur l'équation (y=b, y=x/a+b, (ax+b)/c, forme désordonnée) ; 🟡 9414e0a3 à vérifier.
+F07-2 signes de m et p ↔ droite sans graduation (QCM à 4 graphiques) ; ❌ neuf.
+F07-3 lire m sur un graphique ✅ f381c646 ; 🟡 droite horizontale m=0.
+F07-4 lire y=mx+p sur un graphique ✅ f5585668 (requiredForm réduite) ; 🟡 horizontale.
+F07-5 équation avec triangle de pente ✅ f5585668 ; forme cartésienne hors bloc.
+F07-6 droite schématique → équation parmi 4 (signes de m et p, p=0 compris) ; ❌ même neuf que F07-2.
+F08-1 image de x1+x2 par f affine connue par deux images ; rien (15ddcc75).
+F08-2 m par deux points ✅ 7d6cf480 (coordonnées −5..5) ; 🟡 m=0, plage ±10, fraction à simplifier.
+F08-3 m avec « f(2)=5 et f(6)=−3 » ; 🟡 7d6cf480 énoncé fonctionnel.

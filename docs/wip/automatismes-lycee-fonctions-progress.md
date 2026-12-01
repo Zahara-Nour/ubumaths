@@ -7,14 +7,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, relevé à mi-chemin._
+_Mis à jour le 2026-12-01, relevé brut complet._
 
-- **État** : bloc réservé ; relevé à moitié : BO, listes en prod et 47 exercices sur 58 lus (rapports bruts dans
-  [le relevé](automatismes-lycee-fonctions-releve.md)) · **Prochaine action** : relire `1A-F06` à `1A-F08`
-  (11 exercices, un agent `sonnet`) ; vérifier dans le code les verdicts « d'après le titre » décisifs ; mettre
-  le relevé en forme ligne par ligne ; puis questions de structure à David (renvois 2-338, 2-453, 2-350, 2-473…)
-  · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-fonctions`, `feat/automatismes-lycee-fonctions`.
+- **État** : bloc réservé ; BO, listes en prod et les 58 exercices lus (rapports bruts des 5 agents dans
+  [le relevé](automatismes-lycee-fonctions-releve.md)) · **Prochaine action** : vérifier dans le code les
+  verdicts « d'après le titre » décisifs (17809937, 6897aa8b, 7efd2e76, 718b7183, ddc60d24, 9414e0a3, 6e074f0e,
+  39154ac5) ; mettre le relevé en forme ligne du BO par ligne ; puis questions de structure à David (renvois
+  2-338, 2-453, 2-350, 2-473… ; neufs pressentis : combiner deux images, point au-dessus ou en dessous d'une
+  droite, point sur y = k/x, famille d'une courbe, signes de m et p ↔ droite) · **En attente de David** : rien ·
+  **Pièges en cours** : verdicts « vérifiés » des agents = début des variations seulement · **Worktree /
+  branche** : `../ubumaths-wt-automatismes-lycee-fonctions`, `feat/automatismes-lycee-fonctions`.
 
 ## 1. Cadrage
 
@@ -26,4 +28,4 @@ d'automatismes hors chantier). Rien n'est recopié ici.
 ## 2. Relevé
 
 En cours (2026-12-01) : [automatismes-lycee-fonctions-releve.md](automatismes-lycee-fonctions-releve.md)
-(brouillon : rapports bruts des agents pour `1A-F01` à `1A-F05`).
+(brouillon : rapports bruts des agents pour les 58 exercices `1A-F01` à `1A-F08`).
