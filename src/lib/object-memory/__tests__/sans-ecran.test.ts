@@ -74,7 +74,13 @@ describe('la mémoire range dans le rangement que l’outil lui prête', () => {
 	it('un tableau ordinaire reçoit les états d’objets en attente ou vides, le compteur avance', () => {
 		const store: ObjectStore = { items: [], revision: 0 };
 		let after = 0;
-		const memory = new ObjectMemory(store, new Atelier(), () => after++);
+		const memory = new ObjectMemory(store, new Atelier(), {
+			afterStatuses: () => after++,
+			columnFor: () => undefined,
+			definitionChanged: () => {},
+			renamed: () => {},
+			removed: () => {}
+		});
 		store.items.push(memory.build('g', 'function', 'k x'), memory.build('h', 'function', ''));
 		memory.recomputeAll();
 		expect(store.revision).toBe(1);

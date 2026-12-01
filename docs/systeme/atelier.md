@@ -72,7 +72,7 @@ Ceux du code et de l'interface :
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/atelier/types.ts`                  | Les six types d'objets, `ObjectStatus`, `CurveDisplay`, `SequenceDisplay`, plafonds D8, gardes de type                                                                                                                     |
 | `src/lib/atelier/geometry.ts`               | Points et courbes (v2) : couple découpé, forme d'une équation, messages, refus d'un point cité (P9)                                                                                                                        |
-| `src/lib/atelier/atelier.svelte.ts`         | **La classe `Atelier`** : création, renommage, mise à jour, suppression, `serialize`/`restore` ; les états sont posés par sa mémoire des objets (ci-dessous)                                                               |
+| `src/lib/atelier/atelier.svelte.ts`         | **La classe `Atelier`** : étapes d'Annuler, cartes, grille, affichage, `serialize`/`restore` ; créer, renommer, modifier, supprimer et les états sont délégués à sa mémoire des objets (ci-dessous)                        |
 | `src/lib/atelier/formula.ts`                | Les formules de la grille : lecture des références (`ω_k`), ordre de calcul, cycles, repli ≈, refus                                                                                                                        |
 | `src/lib/atelier/grid.ts`                   | La grille de la vue Données : adresses (`B3`), entrées d'une colonne nommée, répartition P2, plafonds                                                                                                                      |
 | `src/lib/atelier/grid-functions.ts`         | Les fonctions du tableur (SOMME, ARRONDI…) : appels, plages, calcul en arbre équilibré, aide de la barre                                                                                                                   |
@@ -193,14 +193,28 @@ identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
   `#geometryWaits`, `#quantityChecks`, `#underivable`, `#sequenceChecks`, `#reciprocals`), les
   ensembles à paramètre (`valuesOf`, `#parameterIntervalsNow`) et les mémos par révision (mesures,
   arbres, constructions, angles, valeurs approchées).
+- Depuis A2 (2026-12-01) : **les gestes et leurs règles de nom** — `create`, `update`, `rename`,
+  `remove`, `removalOf`, `removeWithDependents`, `setSequence`, avec leurs contrôles
+  (`#checkedInterval`, `#checkedPieces`, `#letterUse`, `#renamedIn`, plafonds D8) et les types
+  rendus (`Created`, `Updated`, `Renamed`, `Removed`, `RemovedWithDependents`, `Refused`,
+  `CreateInput`, réexportés par `atelier.svelte.ts`). L'`Atelier` les enveloppe dans ses étapes
+  d'Annuler (`step`) et garde le reçu d'une suppression en cascade.
+- **Ce que la mémoire dit ou demande à l'outil** (`ObjectMemoryOwner`, donné à sa création) :
+  `renamed(from, to)` et `removed(names)`, dits AVANT le recalcul des états — l'`Atelier` y accorde
+  ses diagrammes, rangés par nom ; et, transitoires, `afterStatuses` (la grille se recalcule, A3),
+  `columnFor` (la colonne d'une liste neuve, A3), `definitionChanged` (une suite en escalier qui ne
+  peut plus l'être revient au nuage, A5). Le drapeau `restoring` (une relecture accepte tel quel un
+  ensemble à paramètre) est posé par l'`Atelier` jusqu'à A4 ; `update` reçoit `fromGrid` (seule la
+  grille réécrit une colonne à formules).
 - **Le rangement est prêté par l'outil** (`ObjectStore` : `items` et `revision`). L'`Atelier` y
   met son tableau `$state` et son compteur : la mémoire écrit `items[i] = …` sans savoir que le
   tableau est réactif, et les cartes se mettent à jour comme avant. Mesuré avant / après sur la
   figure de 24 objets : un cran de curseur 4,5 ms (node), 6,7 ms et 13,3 ms rendu compris
   (Chromium, `banc-curseur.svelte.test.ts`) — identique.
-- **Encore dans `atelier.svelte.ts`** : créer, modifier, renommer, supprimer (A2), la grille (A3 —
-  la mémoire appelle `#recomputeGrid` en fin de recalcul, par le rappel donné à sa création), photo
-  et restauration (A4), l'affichage (A5). Les calculateurs voisins (`engine.ts`, `construction.ts`,
+- **Encore dans `atelier.svelte.ts`** : les étapes et l'annulation (elles y restent), la dérivée
+  et la réciproque créées d'un geste, curseurs et points glissés, la grille (A3 — la mémoire appelle
+  `#recomputeGrid` en fin de recalcul, par `afterStatuses`), photo et restauration (A4), l'affichage
+  (A5). Les calculateurs voisins (`engine.ts`, `construction.ts`,
   `measures.ts`, `reciprocal.ts`) reçoivent encore l'`Atelier` (`#host` de la mémoire) : ils
   recevront la mémoire en A6.
 
@@ -3498,7 +3512,7 @@ Le mot doit exister dans le DSL (L2 : aucun mot inventé), et `dsl-builtins.md` 
 `persistence.ts` (et **incrémenter `ATELIER_STATE_VERSION`** si la forme rangée change), actions,
 carte, fusion — et la migration si un nom devient réservé (`migrateReservedNames`). Fait pour la
 v2 (`point`, `curve`, 2026-10-18) : `types.ts`, `names.ts` (`PREFERRED_NAMES`), `parse.ts`
-(`parseDefinition`), `object-memory.ts` (`build`, `cited`), `atelier.svelte.ts` (plafond), `actions.ts` (`BY_KIND`),
+(`parseDefinition`), `object-memory.ts` (`build`, `cited`, plafond dans `create`), `actions.ts` (`BY_KIND`),
 `calcul.ts`, `persistence.ts`, `ObjectCard.svelte`, `ObjectPanel.svelte` ; les `Record` indexés
 par le type (`KIND_WORDS`, `KIND_NAMES`) sont signalés par le typecheck.
 
