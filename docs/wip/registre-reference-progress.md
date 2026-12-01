@@ -1,21 +1,29 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette) en PR ; ensuite A6
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) mergée ; prochaine PR : A6
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3574 (séparateur des morceaux ; A4 = #3569)._
+_Mis à jour le 2026-12-01, après #3578 (A5, la pochette)._
 
-- **État** : A1 à A4 mergées (A4 = #3569 : la mémoire se range et se restaure — `storedGrid`,
-  `restore`, `isBlank` ; l'`Atelier` n'écrit plus `cells`, `titles` ni la graine). Correctif #3566
-  et #3568 (attendu de la vérif « sur ») mergés. Rien de déployé depuis #3540 (aucun `deploy:prod`
-  demandé).
-- **Séparateur des morceaux : mergé (#3574)**, Atelier seul, hors étape A. Rien de déployé.
-- **Prochaine action** : PR **A5** (l'affichage passe dans la pochette ; couture laissée par A4 :
-  le rappel `restored` de `ObjectMemory.restore` ; à trancher alors : les bornes du curseur
-  élargi, pochette ou mémoire). Worktree à créer depuis `origin/main`.
+- **État** : A1 à A5 mergées. A5 = #3578 : l'affichage voyage dans la pochette (`pouch`, fermée
+  pour la mémoire ; `pouchOf` / `toPouch` dans `atelier/pouch.ts` ; `setPouch` ; une valeur
+  pilotable porte `steerable` ; `ObjectMemoryOwner.pouch(next, previous, cause)`). Séparateur des
+  morceaux mergé (#3574). Rien de déployé depuis #3540 (aucun `deploy:prod` demandé).
+- **Prochaine action** : PR **A6** — les modules voisins (`formula.ts`, `construction.ts`,
+  `measures.ts`, `engine.ts`, `calcul.ts`, `figure-sync.ts`, `reciprocal.ts`) reçoivent la mémoire
+  au lieu de l'`Atelier` (`#host`) ; prêt du rangement facultatif ; test de garde de fin d'étape A
+  (plus aucune écriture directe de la liste dans `atelier.svelte.ts` — il en reste UNE,
+  `reciprocalOn`). Worktree à créer depuis `origin/main`.
+- **Tranché le 2026-12-01 (« ok pour A et A ») — NE PAS reposer** : une VRAIE pochette (pas des
+  champs à plat) ; les bornes du curseur DANS la pochette, la mémoire dit seulement « pilotable ».
+  Section « PR A5 » en fin de journal.
+- **Posé à David le 2026-12-01, SANS réponse (à reposer)** : le mot « pochette » (`pouch`) entre-t-il
+  dans `CONTEXT.md`, ou un autre mot ? Dit à David, sans demande de sa part : `plottedWith` ne suit
+  pas un renommage et ne se range pas ; pas de test du changement de genre `(AB)` avec une pochette
+  réglée ; `capital-pairs-typst-empreinte.test.ts` dépasse ses 5 s en CI chargée (lot relancé).
 - **Répondu par David le 2026-12-01 — NE PAS reposer** : attendu de la vérif « sur » mis à jour
   (« 1 oui ») ; le rangement prêté porte `listEntries` (« 3 oui », écrit dans l'ADR 0048) ;
   worktree `ubumaths-wt-registre-reference` supprimé (« 4 supprime »).
@@ -80,7 +88,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui du séparateur retiré au merge) ; A5 : en créer un.
+- **Worktree / branche** : aucun (celui de A5 retiré au merge) ; A6 : en créer un.
 
 ---
 
@@ -3196,6 +3204,19 @@ Rapporté par « calc » (validé par David auprès d'elle, « je valide » ; d�
 - **Pour le registre (étape C, rien tout de suite)** : ces calculs « descendent » ; la forme
   valeurs + effectifs doit être acceptée, pas seulement une liste. Changement de variable (ln y) :
   plus tard, seulement sur cas réel.
+
+### Sixième message de « calc » (2026-12-01) : l'application Suites (lycée)
+
+Rapporté par « calc » (validé par David auprès d'elle, « je valide » ; décision 18 de
+`docs/wip/calculatrice-progress.md`, commit f061fb4cd3), pas entendu de David dans cette session-ci.
+
+- Une ou plusieurs suites u, v, w ; chacune par formule OU par récurrence (`u(n+1) = f(u(n))`).
+- **Premier terme d'une récurrence** (la calculatrice n'a pas de carte) : un champ de la
+  définition, avec départ u₀ ou u₁ au choix.
+- **Calculs demandés (étape C, rien tout de suite)** : termes de n = a à b ; seuil (premier n tel
+  que `u(n) < k` ou `> k`) ; somme de `u(a)` à `u(b)` ; une suite définie à partir d'une autre
+  (`v(n) = u(n) − 200`).
+- **Écartés** : limite et sens de variation automatiques.
 
 ## Le séparateur des morceaux : « ; » (2026-12-01, hors étape A — Atelier seul)
 
