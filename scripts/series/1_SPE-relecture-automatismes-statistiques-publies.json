@@ -1,0 +1,13 @@
+{
+	"title": "Relecture — automatismes, statistiques (1re spé), 1 modèle publié complété",
+	"grade": "1_SPE",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 1re spé auxquels le chantier automatismes-lycee-statistiques a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Angle d'un secteur d'un diagramme circulaire",
+			"templateId": "9852d62c-4109-4155-aa56-afef8c72d923",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}
