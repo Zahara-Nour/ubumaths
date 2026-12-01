@@ -7,12 +7,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR du rappel du % ouverte._
+_Mis à jour le 2026-12-01, après #3515._
 
-- **État** : lot publié ; PR « symbole % oublié » (branche `fix/oubli-du-pourcent-proportion`) ouverte, § 10 ·
-  **Prochaine action** : merge à CI verte, puis clôture du chantier (versement, journal archivé) · **En attente
-  de David** : go pour la clôture · **Pièges en cours** : aucun · **Worktree / branche** :
-  `ubumaths-wt-automatismes-lycee-proportions` / `fix/oubli-du-pourcent-proportion`.
+- **État** : lot publié ; rappel « N'oublie pas le symbole % » mergé (#3515, § 10) ; pas de fiche pour ce bloc ·
+  **Prochaine action** : clôture du chantier (versement du durable, journal archivé) · **En attente de David** :
+  go pour la clôture · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -151,3 +150,4 @@ une partie`, `?titre=Calculer une quatrième proportionnelle`. Variations ajout�
   `unit` ou `requiredForm` (`12,34` puis `12,34 %` restait faux), test « ordre imposé » qui ne prouvait rien
   remplacé (ordre libre sans aucun %, attendu négatif). Non repris : rappel absent en ordre imposé à plusieurs
   cases et rappel sur une réponse fausse en ordre libre, comportements d'avant pour un attendu en pourcentage.
+- #3515 mergée le 2026-12-01 (CI verte).
