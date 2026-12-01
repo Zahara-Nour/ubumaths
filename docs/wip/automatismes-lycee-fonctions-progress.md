@@ -7,15 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3556._
+_Mis à jour le 2026-12-01, avant la PR des migrations (étape 7)._
 
-- **État** : gros lot mergé (#3556) : N1 à N3 et 23 variations de 14 publiés dans
-  `scripts/questions/automatismes-lycee-fonctions-{neufs,publies}/` ; rien encore en prod · **Prochaine action** :
-  étape 6 de la skill `automatismes` : worktree de rangement `../ubumaths-wt-automatismes-lycee-fonctions-rangement`
-  sur `origin/main`, puis commande à David `create-questions --dir /…/-rangement/scripts/questions/automatismes-lycee-fonctions-neufs
---publier` (chemin absolu) ; ensuite migrations (étape 7) · **En attente de David** : délai de `15ddcc75` (20 s)
-  à relever ou non (§ 6) · **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` (§ 6) ;
-  `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e · **Worktree / branche** : aucun.
+- **État** : 3 brouillons créés en prod par David (ids commités) ; migrations rangement, contenu (23 variations
+  sur 14 publiés) et niveaux sur `chore/automatismes-lycee-fonctions-rangement` (§ 7) · **Prochaine action** :
+  `security-auditor`, PR, `check:migrations --pr`, merge, `migration list --linked`, `db:migrate`, vérif MCP ;
+  puis étape 8 (relecture dans `/dev/modeles`) · **En attente de David** : rien · **Pièges en cours** : `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e ·
+  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-fonctions-rangement`,
+  `chore/automatismes-lycee-fonctions-rangement`.
 
 ## 1. Cadrage
 
@@ -95,3 +94,22 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
   donc 13 copies locales d'une autre session prises aussi (base locale seulement).
 - Corrigé de P3 v5 pour m = 1 : étape du milieu retirée (« x − 6 = 0 ⟺ x = 6 »).
 - #3556 mergée le 2026-12-01 (CI verte), worktree retiré.
+
+## 7. Prod et migrations (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-fonctions-rangement`, branche
+  `chore/automatismes-lycee-fonctions-rangement`. Simulation `create-questions` contre la prod : 3 verts.
+- David a lancé `create-questions --publier` : 0eb2056b (N1), 1be27ddc (N2), 272665a9 (N3), brouillons au
+  niveau 1 ; ids commités.
+- Migrations : `20261201125803_…_rangement_tags` (générée), `20261201125814_…_publies_contenu` (générée, 23
+  variations sur 14 publiés), `20261201125844_…_niveaux` (à la main, gabarit du bloc des évolutions).
+- Niveaux (relevé MCP, brouillons compris) : « appartenance à une courbe » a 2 à 4 → N1 5, N2 6 ; « variations et
+  signe » a 1 à 5 → N3 6. Fichiers JSON aux mêmes niveaux.
+- Test `questions-automatismes-lycee-fonctions-niveaux.test.ts` : 7 verts ; sans l'update, rouge (« rollback
+  refusé : niveaux changés depuis la migration (0 sur 3) »). Tests des migrations générées : verts.
+- Délai de `15ddcc75` : David garde 20 s (2026-12-01).
+- `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen. Mineurs, laissés tels quels (comportement des
+  générateurs, déjà joué) : la garde des niveaux vérifie qu'un nœud est posé, pas lequel ; le contenu saute un
+  modèle absent (14 présents, mesuré) ; le contenu met à jour `updated_at` des publiés ; atomicité par fichier
+  supposée de `db push`. Aucun HTML, lien ni script dans les 23 variations.
+- Migrations de données seules (aucun schéma) : `Doc-inchangée:` dans le commit.
