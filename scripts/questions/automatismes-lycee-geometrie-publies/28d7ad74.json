@@ -53,7 +53,7 @@
 			}
 		},
 		{
-			"statement": "Voici un disque de centre $O$ ; on note $R$ son rayon et $D$ son diamètre.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; {{eval:-r-1}} ; {{eval:r+1}}\ndescription: Un disque de centre O ; un segment tracé de longueur {{n}} cm {{if:g==0|va du centre au cercle|passe par le centre et joint deux points du cercle}}.\n---\nO = point(0, 0)\ncercle(O, rayon={{r}}, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nG = point({{eval:-r*g}}, 0, visible=faux)\nH = point({{r}}, 0, visible=faux)\nsegment(G, H, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, 0.5, \"{{n}} cm\")\n```\n\nVoici des valeurs approchées au centième :\n\n- $\\pi \\times R \\approx {{eval:a;d}}$\n- $\\pi \\times R^2 \\approx {{eval:c;d}}$\n- $\\pi \\times D^2 \\approx {{eval:f;d}}$\n\nCertaines de ces valeurs ne servent pas. Sans calculatrice, donne l'aire du disque, arrondie au dixième.\n\n$?~\\unit{cm^2}$",
+			"statement": "Voici un disque de centre $O$ ; on note $R$ son rayon et $D$ son diamètre.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; {{eval:-r-1}} ; {{eval:r+1}}\ndescription: Un disque de centre O ; un segment tracé de longueur {{n}} cm {{if:g==0|va du centre au cercle|passe par le centre et joint deux points du cercle}}.\n---\nO = point(0, 0)\ncercle(O, rayon={{r}}, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nG = point({{eval:-r*g}}, 0, visible=faux)\nH = point({{r}}, 0, visible=faux)\nsegment(G, H, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r*(1-g)/2;d}}, {{eval:0.5-1.3*g;d}}, \"{{n}} cm\")\n```\n\nVoici des valeurs approchées au centième :\n\n- $\\pi \\times R \\approx {{eval:a;d2}}$\n- $\\pi \\times R^2 \\approx {{eval:c;d2}}$\n- $\\pi \\times D^2 \\approx {{eval:f;d2}}$\n\nCertaines de ces valeurs ne servent pas. Sans calculatrice, donne l'aire du disque, arrondie au dixième.\n\n$?~\\unit{cm^2}$",
 			"variables": [
 				{
 					"name": "r",
@@ -127,14 +127,14 @@
 				"steps": [
 					"**Aire d'un disque.** $\\text{Aire} = \\pi \\times R \\times R$, où $R$ est le rayon, la moitié du diamètre $D$.",
 					"Le segment tracé {{if:g==0|va du centre au cercle : c'est un rayon|passe par le centre : c'est un diamètre}}. On a donc $R = {{r}}~\\unit{cm}$ et $D = {{d}}~\\unit{cm}$.",
-					"Il faut la valeur de $\\pi \\times R^2$, c'est-à-dire $\\pi \\times R \\times R$ : $\\pi \\times R^2 \\approx {{eval:c;d}}$.",
-					"$$\\text{Aire} \\approx {{eval:c;d}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:p;d}}~\\unit{cm^2}}$$"
+					"Il faut la valeur de $\\pi \\times R^2$, c'est-à-dire $\\pi \\times R \\times R$ : $\\pi \\times R^2 \\approx {{eval:c;d2}}$.",
+					"$$\\text{Aire} \\approx {{eval:c;d2}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:p;d}}~\\unit{cm^2}}$$"
 				]
 			},
 			"hint": "Dans la formule de l'aire, quelle longueur est multipliée par elle-même : le rayon ou le diamètre ? Cherche la valeur donnée qui correspond."
 		},
 		{
-			"statement": "Voici un demi-disque de centre $O$ ; on note $R$ son rayon et $D$ son diamètre.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; -1.5 ; {{eval:r+1}}\ndescription: Un demi-disque de centre O et de rayon {{r}} cm ; son diamètre est horizontal, en bas.\n---\nO = point(0, 0)\nA = point({{eval:-r}}, 0, visible=faux)\nB = point({{r}}, 0, visible=faux)\narc(O, rayon={{r}}, debut=0, fin=180, couleur=\"noir\", epaisseur=2)\nsegment(A, B, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, -0.8, \"R = {{r}} cm\")\n```\n\nVoici des valeurs approchées au centième :\n\n- $\\pi \\times R \\approx {{eval:a;d}}$\n- $\\pi \\times R^2 \\approx {{eval:c;d}}$\n- $\\pi \\times D^2 \\approx {{eval:f;d}}$\n\nCertaines de ces valeurs ne servent pas. Sans calculatrice, donne l'aire du demi-disque, arrondie au dixième.\n\n$?~\\unit{cm^2}$",
+			"statement": "Voici un demi-disque de centre $O$ ; on note $R$ son rayon et $D$ son diamètre.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; -1.5 ; {{eval:r+1}}\ndescription: Un demi-disque de centre O et de rayon {{r}} cm ; son diamètre est horizontal, en bas.\n---\nO = point(0, 0)\nA = point({{eval:-r}}, 0, visible=faux)\nB = point({{r}}, 0, visible=faux)\narc(O, rayon={{r}}, debut=0, fin=180, couleur=\"noir\", epaisseur=2)\nsegment(A, B, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, -0.8, \"R = {{r}} cm\")\n```\n\nVoici des valeurs approchées au centième :\n\n- $\\pi \\times R \\approx {{eval:a;d2}}$\n- $\\pi \\times R^2 \\approx {{eval:c;d2}}$\n- $\\pi \\times D^2 \\approx {{eval:f;d2}}$\n\nCertaines de ces valeurs ne servent pas. Sans calculatrice, donne l'aire du demi-disque, arrondie au dixième.\n\n$?~\\unit{cm^2}$",
 			"variables": [
 				{
 					"name": "r",
@@ -195,8 +195,8 @@
 			"correction": {
 				"steps": [
 					"**Aire d'un demi-disque.** C'est la moitié de l'aire du disque entier : $\\text{Aire} = \\dfrac{\\pi \\times R \\times R}{2}$, où $R$ est le rayon.",
-					"Ici $R = {{r}}~\\unit{cm}$. La valeur qui sert est $\\pi \\times R^2 \\approx {{eval:c;d}}$.",
-					"$$\\text{Aire} \\approx \\dfrac{{{eval:c;d}}}{2} = {{eval:c/2;d}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:p;d}}~\\unit{cm^2}}$$"
+					"Ici $R = {{r}}~\\unit{cm}$. La valeur qui sert est $\\pi \\times R^2 \\approx {{eval:c;d2}}$.",
+					"$$\\text{Aire} \\approx \\dfrac{{{eval:c;d2}}}{2} = {{eval:c/2;d}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:p;d}}~\\unit{cm^2}}$$"
 				]
 			},
 			"hint": "Un demi-disque est la moitié d'un disque : quelle valeur donnée faut-il couper en deux ?"

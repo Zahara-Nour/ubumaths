@@ -537,7 +537,7 @@ ERREURS_CM = [
 
 P4_CODE = variation(
     'Calcule l\'aire du quadrilatère $ABCD$ ci-dessous, en $\\unit{cm^2}$.\n\n'
-    '```figure\nfenetre: -1 ; 13 ; -1 ; 7\naxes: non\ngrille: non\ntaille: moyenne\n'
+    '```figure\nfenetre: -2.5 ; 15.5 ; -1.5 ; 7\naxes: non\ngrille: non\ntaille: moyenne\n'
     'description: Un quadrilatère ABCD codé : un angle droit en A, deux côtés opposés égaux (un trait) '
     'et les deux autres côtés égaux (deux traits). AB mesure {{L}} cm et BC mesure {{w}} mm.\n---\n'
     'A = point(0, 0, etiquette="bas-gauche")\nB = point(11, 0, etiquette="bas-droite")\n'
@@ -545,7 +545,7 @@ P4_CODE = variation(
     'polygone(A, B, C, D)\nangle(B, A, D, marque="carre")\n'
     'marque_segment(A, B, traits=1)\nmarque_segment(D, C, traits=1)\n'
     'marque_segment(B, C, traits=2)\nmarque_segment(A, D, traits=2)\n'
-    'texte(5.5, -0.2, "AB = {{L}} cm", ancre="haut")\n'
+    'texte(3, -0.3, "AB = {{L}} cm", ancre="haut")\n'
     'texte(11.3, 2.5, "BC = {{w}} mm", ancre="gauche")\n```\n\n'
     '_La figure n\'est pas en vraie grandeur. Les côtés codés de la même façon ont la même longueur._\n\n'
     '$\\mathcal{A}=?~\\unit{cm^2}$',
@@ -561,7 +561,7 @@ P4_CODE = variation(
 
 P4_DIAGONALES = variation(
     'Calcule l\'aire du quadrilatère $ABCD$ ci-dessous, en $\\unit{cm^2}$.\n\n'
-    '```figure\nfenetre: -1 ; 13 ; -1 ; 7\naxes: non\ngrille: non\ntaille: moyenne\n'
+    '```figure\nfenetre: -2.5 ; 15.5 ; -1.5 ; 7\naxes: non\ngrille: non\ntaille: moyenne\n'
     'description: Un quadrilatère ABCD et ses diagonales qui se coupent en O. Les quatre segments OA, '
     'OB, OC et OD sont codés de la même façon : ils ont la même longueur. AB mesure {{L}} cm et BC '
     'mesure {{w}} mm.\n---\n'
@@ -571,7 +571,7 @@ P4_DIAGONALES = variation(
     'O = milieu(A, C, etiquette="bas")\n'
     'marque_segment(A, O, traits=1)\nmarque_segment(O, C, traits=1)\n'
     'marque_segment(B, O, traits=1)\nmarque_segment(O, D, traits=1)\n'
-    'texte(5.5, -0.2, "AB = {{L}} cm", ancre="haut")\n'
+    'texte(3, -0.3, "AB = {{L}} cm", ancre="haut")\n'
     'texte(11.3, 2.5, "BC = {{w}} mm", ancre="gauche")\n```\n\n'
     '_La figure n\'est pas en vraie grandeur. Les segments codés de la même façon ont la même '
     'longueur._\n\n$\\mathcal{A}=?~\\unit{cm^2}$',

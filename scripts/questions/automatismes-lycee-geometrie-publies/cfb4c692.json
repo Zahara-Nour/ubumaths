@@ -111,7 +111,7 @@
 			}
 		},
 		{
-			"statement": "Donne la valeur **exacte** du périmètre de ce disque de centre $O$ (en fonction de $\\pi$).\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; {{eval:-r-1}} ; {{eval:r+1}}\ndescription: Un disque de centre O ; un segment tracé de longueur {{n}} cm {{if:g==0|va du centre au cercle|passe par le centre et joint deux points du cercle}}.\n---\nO = point(0, 0)\ncercle(O, rayon={{r}}, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nG = point({{eval:-r*g}}, 0, visible=faux)\nH = point({{r}}, 0, visible=faux)\nsegment(G, H, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, 0.5, \"{{n}} cm\")\n```\n\n$?~\\unit{cm}$",
+			"statement": "Donne la valeur **exacte** du périmètre de ce disque de centre $O$ (en fonction de $\\pi$).\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; {{eval:-r-1}} ; {{eval:r+1}}\ndescription: Un disque de centre O ; un segment tracé de longueur {{n}} cm {{if:g==0|va du centre au cercle|passe par le centre et joint deux points du cercle}}.\n---\nO = point(0, 0)\ncercle(O, rayon={{r}}, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nG = point({{eval:-r*g}}, 0, visible=faux)\nH = point({{r}}, 0, visible=faux)\nsegment(G, H, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r*(1-g)/2;d}}, {{eval:0.5-1.3*g;d}}, \"{{n}} cm\")\n```\n\n$?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "g",
@@ -164,7 +164,7 @@
 			"hint": "Le segment tracé est-il un rayon ou un diamètre ? Choisis la formule qui va avec, et garde $\\pi$ dans la réponse."
 		},
 		{
-			"statement": "Voici un demi-disque de centre $O$ et de rayon $R = {{r}}~\\unit{cm}$ ; $D$ est son diamètre.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; -1.5 ; {{eval:r+1}}\ndescription: Un demi-disque de centre O et de rayon {{r}} cm ; son diamètre est horizontal, en bas.\n---\nO = point(0, 0)\nA = point({{eval:-r}}, 0, visible=faux)\nB = point({{r}}, 0, visible=faux)\narc(O, rayon={{r}}, debut=0, fin=180, couleur=\"noir\", epaisseur=2)\nsegment(A, B, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, -0.8, \"R = {{r}} cm\")\n```\n\nVoici des valeurs approchées au centième :\n\n- $\\pi \\times R \\approx {{eval:a;d}}$\n- $\\pi \\times D \\approx {{eval:b;d}}$\n- $\\pi \\times R^2 \\approx {{eval:c;d}}$\n- $\\dfrac{\\pi \\times R}{2} \\approx {{eval:q;d}}$\n\nCertaines de ces valeurs ne servent pas. Sans calculatrice, calcule le périmètre du demi-disque, arrondi au dixième.\n\n$?~\\unit{cm}$",
+			"statement": "Voici un demi-disque de centre $O$ et de rayon $R = {{r}}~\\unit{cm}$ ; $D$ est son diamètre.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; -1.5 ; {{eval:r+1}}\ndescription: Un demi-disque de centre O et de rayon {{r}} cm ; son diamètre est horizontal, en bas.\n---\nO = point(0, 0)\nA = point({{eval:-r}}, 0, visible=faux)\nB = point({{r}}, 0, visible=faux)\narc(O, rayon={{r}}, debut=0, fin=180, couleur=\"noir\", epaisseur=2)\nsegment(A, B, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, -0.8, \"R = {{r}} cm\")\n```\n\nVoici des valeurs approchées au centième :\n\n- $\\pi \\times R \\approx {{eval:a;d2}}$\n- $\\pi \\times D \\approx {{eval:b;d2}}$\n- $\\pi \\times R^2 \\approx {{eval:c;d2}}$\n- $\\dfrac{\\pi \\times R}{2} \\approx {{eval:q;d2}}$\n\nCertaines de ces valeurs ne servent pas. Sans calculatrice, calcule le périmètre du demi-disque, arrondi au dixième.\n\n$?~\\unit{cm}$",
 			"variables": [
 				{
 					"name": "r",
@@ -229,8 +229,8 @@
 			"correction": {
 				"steps": [
 					"**Périmètre d'un demi-disque.** Son contour est fait d'un demi-cercle, de longueur $\\pi \\times R$, et de son diamètre, de longueur $2 \\times R$.",
-					"Parmi les valeurs données, seule $\\pi \\times R \\approx {{eval:a;d}}$ sert pour le demi-cercle. Le diamètre mesure $2 \\times {{r}} = {{eval:2*r}}~\\unit{cm}$.",
-					"$$P \\approx {{eval:a;d}} + {{eval:2*r}} = {{eval:a+2*r;d}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:p;d}}~\\unit{cm}}$$",
+					"Parmi les valeurs données, seule $\\pi \\times R \\approx {{eval:a;d2}}$ sert pour le demi-cercle. Le diamètre mesure $2 \\times {{r}} = {{eval:2*r}}~\\unit{cm}$.",
+					"$$P \\approx {{eval:a;d2}} + {{eval:2*r}} = {{eval:a+2*r;d2}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:p;d}}~\\unit{cm}}$$",
 					"Le périmètre du demi-disque vaut environ ${{eval:p;d}}~\\unit{cm}$, au dixième près."
 				]
 			},

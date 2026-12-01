@@ -250,7 +250,7 @@ FIGURE_DISQUE = (
     'G = point({{eval:-r*g}}, 0, visible=faux)\n'
     'H = point({{r}}, 0, visible=faux)\n'
     'segment(G, H, couleur="noir", epaisseur=2)\n'
-    'texte({{eval:r/2;d}}, 0.5, "{{n}} cm")\n'
+    'texte({{eval:r*(1-g)/2;d}}, {{eval:0.5-1.3*g;d}}, "{{n}} cm")\n'
     '```')
 
 FIGURE_DEMI_DISQUE = (
@@ -354,10 +354,10 @@ MSG_P5_6 = ('Le côté droit du demi-disque est son diamètre, pas son rayon : i
 
 VALEURS_APPROCHEES = (
     'Voici des valeurs approchées au centième :\n\n'
-    '- $\\pi \\times R \\approx {{eval:a;d}}$\n'
-    '- $\\pi \\times D \\approx {{eval:b;d}}$\n'
-    '- $\\pi \\times R^2 \\approx {{eval:c;d}}$\n'
-    '- $\\dfrac{\\pi \\times R}{2} \\approx {{eval:q;d}}$\n\n')
+    '- $\\pi \\times R \\approx {{eval:a;d2}}$\n'
+    '- $\\pi \\times D \\approx {{eval:b;d2}}$\n'
+    '- $\\pi \\times R^2 \\approx {{eval:c;d2}}$\n'
+    '- $\\dfrac{\\pi \\times R}{2} \\approx {{eval:q;d2}}$\n\n')
 
 P5_DEMI = variation(
     'Voici un demi-disque de centre $O$ et de rayon $R = {{r}}~\\unit{cm}$ ; $D$ est son diamètre.\n\n'
@@ -377,9 +377,9 @@ P5_DEMI = variation(
     [
         '**Périmètre d\'un demi-disque.** Son contour est fait d\'un demi-cercle, de longueur '
         '$\\pi \\times R$, et de son diamètre, de longueur $2 \\times R$.',
-        'Parmi les valeurs données, seule $\\pi \\times R \\approx {{eval:a;d}}$ sert pour le '
+        'Parmi les valeurs données, seule $\\pi \\times R \\approx {{eval:a;d2}}$ sert pour le '
         'demi-cercle. Le diamètre mesure $2 \\times {{r}} = {{eval:2*r}}~\\unit{cm}$.',
-        '$$P \\approx {{eval:a;d}} + {{eval:2*r}} = {{eval:a+2*r;d}} \\approx '
+        '$$P \\approx {{eval:a;d2}} + {{eval:2*r}} = {{eval:a+2*r;d2}} \\approx '
         + couleur('{{eval:p;d}}~\\unit{cm}') + '$$',
         'Le périmètre du demi-disque vaut environ ${{eval:p;d}}~\\unit{cm}$, au dixième près.',
     ],
@@ -439,9 +439,9 @@ MSG_P6_5 = ('Tu as pris la valeur avec le diamètre, puis la moitié : c\'est av
 
 VALEURS_P6 = (
     'Voici des valeurs approchées au centième :\n\n'
-    '- $\\pi \\times R \\approx {{eval:a;d}}$\n'
-    '- $\\pi \\times R^2 \\approx {{eval:c;d}}$\n'
-    '- $\\pi \\times D^2 \\approx {{eval:f;d}}$\n\n')
+    '- $\\pi \\times R \\approx {{eval:a;d2}}$\n'
+    '- $\\pi \\times R^2 \\approx {{eval:c;d2}}$\n'
+    '- $\\pi \\times D^2 \\approx {{eval:f;d2}}$\n\n')
 
 VARS_P6 = [var('g', '0..1'), var('a', 'eval:round(r*\\pi*100)/100'),
            var('c', 'eval:round(r*r*\\pi*100)/100'), var('f', 'eval:round(4*r*r*\\pi*100)/100'),
@@ -468,8 +468,8 @@ P6_DISQUE = variation(
         'Le segment tracé {{if:g==0|va du centre au cercle : c\'est un rayon|passe par le centre : '
         'c\'est un diamètre}}. On a donc $R = {{r}}~\\unit{cm}$ et $D = {{d}}~\\unit{cm}$.',
         'Il faut la valeur de $\\pi \\times R^2$, c\'est-à-dire $\\pi \\times R \\times R$ : '
-        '$\\pi \\times R^2 \\approx {{eval:c;d}}$.',
-        '$$\\text{Aire} \\approx {{eval:c;d}} \\approx ' + couleur('{{eval:p;d}}~\\unit{cm^2}') + '$$',
+        '$\\pi \\times R^2 \\approx {{eval:c;d2}}$.',
+        '$$\\text{Aire} \\approx {{eval:c;d2}} \\approx ' + couleur('{{eval:p;d}}~\\unit{cm^2}') + '$$',
     ],
     'Dans la formule de l\'aire, quelle longueur est multipliée par elle-même : le rayon ou le diamètre ? '
     'Cherche la valeur donnée qui correspond.',
@@ -491,8 +491,8 @@ P6_DEMI = variation(
     [
         '**Aire d\'un demi-disque.** C\'est la moitié de l\'aire du disque entier : '
         '$\\text{Aire} = \\dfrac{\\pi \\times R \\times R}{2}$, où $R$ est le rayon.',
-        'Ici $R = {{r}}~\\unit{cm}$. La valeur qui sert est $\\pi \\times R^2 \\approx {{eval:c;d}}$.',
-        '$$\\text{Aire} \\approx \\dfrac{{{eval:c;d}}}{2} = {{eval:c/2;d}} \\approx '
+        'Ici $R = {{r}}~\\unit{cm}$. La valeur qui sert est $\\pi \\times R^2 \\approx {{eval:c;d2}}$.',
+        '$$\\text{Aire} \\approx \\dfrac{{{eval:c;d2}}}{2} = {{eval:c/2;d}} \\approx '
         + couleur('{{eval:p;d}}~\\unit{cm^2}') + '$$',
     ],
     'Un demi-disque est la moitié d\'un disque : quelle valeur donnée faut-il couper en deux ?',
