@@ -8,15 +8,17 @@ status: outil 81 livré (#3518) ; outil 80 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3518._
+_Mis à jour le 2026-12-01, PR de l'outil 80 ouverte._
 
-- **État** : outil 81 livré (#3518, mergé) ; outil 80 (règle de validation sur deux cases) pas commencé.
-- **Prochaine action** : nouveau worktree `../ubumaths-wt-outil-encadrements` depuis `origin/main`
-  (l'ancien est retiré), vérifier que le 80 manque encore, puis phase 0 → `pnpm prevenir question`.
-- **En attente de David** : rien.
-- **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; `isRelationChain` est une
-  garde de type : sa négation réduit un `RelationNode` à `never`.
-- **Worktree / branche** : à recréer, `feat/outil-encadrements-80`.
+- **État** : outil 81 livré (#3518) ; outil 80 codé (`case1`, `case2`… dans une règle `custom`),
+  revue Opus faite et corrigée, PR ouverte (voir `gh pr list --head feat/outil-encadrements-80`).
+- **Prochaine action** : PR mergée → David fait `deploy:prod` → nouveau worktree pour la variation
+  « encadrement d'amplitude donnée » de 7d411132 (fiche `publies-7d411132-0`), migration de contenu,
+  relecture dans `/dev/modeles`, `db:migrate` seulement quand l'outil est dans `origin/production`.
+- **En attente de David** : `deploy:prod` après le merge de l'outil 80.
+- **Pièges en cours** : `caseN` non évaluable hors correction complète (`isBlankValueCorrect`) ;
+  une comparaison par règle `custom` (pas de « et »).
+- **Worktree / branche** : `../ubumaths-wt-outil-encadrements`, `feat/outil-encadrements-80`.
 
 ## Lot
 
@@ -58,3 +60,55 @@ comparaison d'écriture de `checkForm` (attendue = modèle de forme) qui refusai
 
 #3518 mergé le 2026-12-01 (revue Opus : chaînes d'égalités et d'implications laissées à la
 comparaison maillon par maillon, corrigé avant la PR).
+
+## Outil 80 — règle de validation sur deux cases
+
+Fiche d'origine (page de la passe 2, `publies-7d411132-0`) : « Donne un encadrement de √2
+d'amplitude 0,5 » ; 1,2 < √2 < 1,7 et 1 < √2 < 1,5 justes tous les deux. Le modèle 7d411132
+demande aujourd'hui « deux multiples consécutifs » : une seule réponse juste, il reste tel quel.
+
+Mesure : une règle (`validationRules`) ne reçoit que la réponse de SA case
+(`evaluateValidationRules` → contexte `answer`, `numericAnswer`, variables du tirage).
+
+### Phase 0 (proposée le 2026-12-01)
+
+Exemple : « Donne un encadrement de √2 d'amplitude 0,5 : ? < √2 < ? »
+
+| L'élève écrit  | Verdict proposé                                                           |
+| -------------- | ------------------------------------------------------------------------- |
+| 1 < √2 < 1,5   | juste                                                                     |
+| 1,2 < √2 < 1,7 | juste                                                                     |
+| 1,4 < √2 < 1,9 | juste                                                                     |
+| 1,5 < √2 < 2   | case 1 fausse : « 1,5 n'est pas plus petit que √2 »                       |
+| 1 < √2 < 1,6   | case 2 fausse : « l'écart entre tes deux bornes doit être 0,5 »           |
+| 1,7 < √2 < 1,2 | les deux fausses, message de l'erreur prévue « bornes échangées »         |
+| 1,3 < √2 < 1,5 | case 2 fausse (écart 0,2 : l'amplitude demandée est 0,5, pas « au plus ») |
+
+Questions :
+
+1. **Comment le prof écrit la règle.** (a, recommandé) Dans une règle « expression », il peut
+   nommer les autres cases : `case1`, `case2`. Case 1 : `answer < {{x}}` ; case 2 :
+   `answer > {{x}}` et `answer - case1 == {{h}}`. Outil général, servira ailleurs (somme de deux
+   cases, produit…). (b) Une règle « encadrement » toute faite (nombre, amplitude), messages
+   écrits d'avance, mais qui ne sert qu'à ça.
+2. **Amplitude** : exactement 0,5 (comme le tableau) ou « 0,5 au plus » (1,3 < √2 < 1,5 juste) ?
+3. **Bornes en fraction** (5/4 < √2 < 7/4) : refusées (« par des décimaux », BO) ou acceptées ?
+4. **La variation du modèle 7d411132** (fiche `publies-7d411132-0`) : dans ce chantier, juste après
+   l'outil (migration de contenu, PR à part), ou laissée à une session de modèles ?
+
+Réponse de David (2026-12-01) : « je te suis » → **1 : (a)** (`case1`, `case2` dans une règle
+« expression ») ; **2 : exactement h** (le tableau, 1,3 < √2 < 1,5 faux). Les questions 3 et 4
+n'avaient pas de recommandation : reposées, puis recommandations données, « je te suis » :
+**3 : fractions acceptées** (comportement actuel des cases `rulesSuffice`, rien à coder) ;
+**4 : variation de 7d411132 dans ce chantier**, après l'outil : PR outil → `deploy:prod` par David
+→ PR de la variation → `db:migrate` (modèle publié, outil d'abord en prod).
+
+### Code (2026-12-01)
+
+- `validation-rule-evaluator.ts` : `EvaluationContext.blankAnswers`, `substituteBlankAnswers`
+  (`caseN` → valeur ; case absente, vide ou illisible → règle non évaluable, case fausse).
+- `answer-validator.ts` : `withBlankAnswers` à l'entrée de `validateBlanks` / `detailBlanks`, avant
+  `gradedPart` (numéros du modèle, figures de travail comprises), « x = » et « ° » retirés.
+- Tests : `answer-validator-rules-other-blanks.test.ts` (15). Doc : `docs/systeme/questions.md` § règles.
+- Revue Opus : rien de bloquant ; corrigés : « x = 1 » / « 50° » illisibles pour `caseN`, repli
+  LaTeX → valeur case par case.
