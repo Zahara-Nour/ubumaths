@@ -1599,6 +1599,16 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > répondent comme dans l'Atelier. « sur », « pour », « si » derrière la formule restent propres
 > à l'Atelier. Tests : `definition-registre.test.ts`.
 >
+> **Termes d'une récurrence en valeur exacte** (écart V159, 2026-12-01). `u(5)` d'une
+> récurrence, dans Calcul comme au registre, s'itère en fractions tant que chaque terme est un
+> rationnel d'au plus 1 000 caractères (`exactTermOf`, `engine.ts`, sur
+> `mathAST/cli/core/recurrence-exact.ts`) : `u(60)` de `u(n+1) = 2u(n)` répond
+> `1152921504606846976`, `u(n+1) = u(n)/3` répond `1/9`, une suite écrite en décimaux répond le
+> décimal exact (`5,90625`). Sans valeur exacte (`√`, terme trop long), `recurrenceTermsIn`
+> garde le flottant de `termsOf` (15 chiffres) et la ligne se dit « ≈ », sans « Valeur
+> approchée » à côté ; mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), elle montre le décimal à 4 décimales,
+> comme une mesure. La grille et le tableau de valeurs gardent leurs décimaux (`termsOf`).
+>
 > **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
 > détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
 > comme une récurrence d'ordre 1 (rangée dans `EvalState.recurrences`, jamais reçue de

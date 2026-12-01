@@ -95,7 +95,7 @@ import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student
 import { UNREADABLE_STUDY_DOMAIN } from '#lib/mathAST/domain/study.ts';
 import { MAX_SEQUENCE_TERMS } from '#lib/grapheur/sequence.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
-import { isWrittenNumber } from '#lib/mathAST/cli/approximation.ts';
+import { isFloatWriting } from '#lib/mathAST/cli/approximation.ts';
 import { simplify } from '#lib/mathAST/simplify/simplify.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes, mapNode } from '#lib/mathAST/transforms.ts';
@@ -4012,8 +4012,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// V159 : un terme de récurrence sans valeur exacte (`√`, trop long) — la réponse
 	// se dit « ≈ », sans « valeur approchée » à côté : elle en est déjà une
 	if (withTerms.approximate && result.success && result.decimal !== undefined && latex) {
-		// mêlé à une fraction (`u(3)+1/3`), le décimal du mode décimal, comme une mesure
-		const decimal = kept !== undefined && !isWrittenNumber(kept) ? approximationOf(kept) : null;
+		// mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), le décimal
+		// du mode décimal, comme une mesure
+		const decimal = kept !== undefined && !isFloatWriting(kept) ? approximationOf(kept) : null;
 		return {
 			kind: 'calcul',
 			input,

@@ -471,6 +471,11 @@ describe('V159 — termes d’une récurrence en valeur exacte', () => {
 		expect(registre('u(3) > 1', RACINE).reponse).toBe('\\text{vrai}');
 	});
 
+	it('un calcul sur un terme approché ne montre pas plus de 15 chiffres', () => {
+		expect(registre('u(1)^2', RACINE).reponse).toBe('\\approx 3{,}0000');
+		expect(latexOf(atelier('u(1)^2', RACINE))).toBe('\\approx 3');
+	});
+
 	it('exact trop long (plus de 1 000 caractères) : valeur approchée, dite ≈', () => {
 		expect(registre('u(20)', LOGISTIQUE).reponse).toMatch(/^\\approx 0{,}\d+$/);
 		expect(latexOf(atelier('u(20)', LOGISTIQUE))).toMatch(/^\\approx 0{,}\d+$/);
@@ -494,10 +499,20 @@ describe('`f(x) = 0` quand f existe : f est remplacée, et la réponse le dit', 
 		return result.note;
 	}
 
-	it('dit ce que f valait et comment résoudre', () => {
+	it('dit ce que f valait et comment résoudre (l’ancienne formule, f vaut déjà 0)', () => {
 		expect(note('f(x) = 0', ['f(x) = x^2'])).toBe(
-			'f est remplacée (elle valait x^2). Pour résoudre : .résoudre f(x) = 0'
+			'f est remplacée (elle valait x^2). Pour résoudre : .résoudre x^2 = 0'
 		);
+		expect(registre('.résoudre x^2 = 0', ['f(x) = x^2', 'f(x) = 0']).reponse).toContain('0');
+	});
+
+	it('la même fonction écrite avec une autre lettre : pas de note', () => {
+		expect(note('f(t) = t^2', ['f(x) = x^2'])).toBeUndefined();
+	});
+
+	it('une suite, une fonction de deux lettres : remplacée, sans « Pour résoudre »', () => {
+		expect(note('u(n) = 0', ['u(n) = 2n'])).toBe('u est remplacée (elle valait 2n).');
+		expect(note('f(x, y) = 0', ['f(x, y) = x+y'])).toBe('f est remplacée (elle valait x+y).');
 	});
 
 	it('f est bien remplacée : la ligne n’est pas lue comme une équation', () => {
