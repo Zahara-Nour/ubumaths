@@ -112,3 +112,4 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
   générateurs, déjà joué) : la garde des niveaux vérifie qu'un nœud est posé, pas lequel ; le contenu saute un
   modèle absent (14 présents, mesuré) ; le contenu met à jour `updated_at` des publiés ; atomicité par fichier
   supposée de `db push`. Aucun HTML, lien ni script dans les 23 variations.
+- Migrations de données seules (aucun schéma) : `Doc-inchangée:` dans le commit.
