@@ -6,7 +6,7 @@
 	},
 	"title": "Cours : vrai ou faux sur la probabilité conditionnelle",
 	"description": "Question de cours : propriétés de P_A(B)",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 2,
 	"delay": 30,
 	"status": "draft",

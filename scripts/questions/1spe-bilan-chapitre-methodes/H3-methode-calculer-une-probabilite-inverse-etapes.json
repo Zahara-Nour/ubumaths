@@ -6,7 +6,7 @@
 	},
 	"title": "Méthode : calculer une probabilité « inverse » (étapes)",
 	"description": "Remettre dans l'ordre les étapes du calcul de P_D(A) à partir d'un arbre où A est au premier niveau.",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 2,
 	"delay": 90,
 	"status": "draft",

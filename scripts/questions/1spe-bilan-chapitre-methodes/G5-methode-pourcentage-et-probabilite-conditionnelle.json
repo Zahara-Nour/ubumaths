@@ -6,7 +6,7 @@
 	},
 	"title": "Méthode : un pourcentage, quelle probabilité ?",
 	"description": "Traduire « x % des A sont B », « x % des adhérents sont A et B », « parmi les B » en P_A(B), P(A ∩ B) ou P_B(A).",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 60,
 	"status": "draft",

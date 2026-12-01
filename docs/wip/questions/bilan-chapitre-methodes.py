@@ -69,7 +69,7 @@ def spec(desc, vi, answers, status, variables=None, message=None, violations=Non
 def modele(title, description, level, variations, specs, rangement, delay=60, shared=None,
            options=None):
     m = {'rangement': rangement, 'title': title, 'description': description,
-         'grades': ['1_SPE'], 'level': level, 'delay': delay, 'status': 'draft',
+         'grades': ['2'] if rangement['point'].startswith('2-') else ['1_SPE'], 'level': level, 'delay': delay, 'status': 'draft',
          'shared': shared if shared is not None else {},
          'variations': variations, 'testSpecs': specs}
     if options is not None:

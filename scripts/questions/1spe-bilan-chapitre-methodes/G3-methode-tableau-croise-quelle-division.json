@@ -6,7 +6,7 @@
 	},
 	"title": "Méthode : dans un tableau croisé, quelle division ?",
 	"description": "Choisir le quotient d'effectifs qui donne une probabilité conditionnelle ou une intersection.",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 60,
 	"status": "draft",

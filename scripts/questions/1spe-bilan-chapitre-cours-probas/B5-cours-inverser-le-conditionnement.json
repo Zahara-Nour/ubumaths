@@ -6,7 +6,7 @@
 	},
 	"title": "Cours : inverser le conditionnement",
 	"description": "Question de cours : P_B(A) n'est pas sur l'arbre, on la calcule par un quotient",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 2,
 	"delay": 30,
 	"status": "draft",

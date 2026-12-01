@@ -6,7 +6,7 @@
 	},
 	"title": "Cours : probabilité du contraire sachant A",
 	"description": "Question de cours : P_A(B̄) = 1 − P_A(B)",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 30,
 	"status": "draft",

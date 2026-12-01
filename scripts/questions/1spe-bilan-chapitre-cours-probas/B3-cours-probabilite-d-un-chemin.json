@@ -6,7 +6,7 @@
 	},
 	"title": "Cours : probabilité d'un chemin dans un arbre pondéré",
 	"description": "Question de cours : un chemin = produit des probabilités = probabilité d'une intersection",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 30,
 	"status": "draft",

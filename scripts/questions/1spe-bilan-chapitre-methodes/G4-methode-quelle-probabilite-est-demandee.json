@@ -6,7 +6,7 @@
 	},
 	"title": "Méthode : quelle probabilité est demandée ?",
 	"description": "Reconnaître dans une phrase P_M(T), P_T(M) ou P(M ∩ T) (test de dépistage).",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 60,
 	"status": "draft",

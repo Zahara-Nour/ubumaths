@@ -6,7 +6,7 @@
 	},
 	"title": "Méthode : que calculer avec P(A) et P_A(B) ?",
 	"description": "Choisir la démarche sans calculer : de P(A) et P_A(B), on tire P(A ∩ B) par un produit, pas P(B).",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 60,
 	"status": "draft",
