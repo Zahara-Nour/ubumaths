@@ -7,11 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, chantier ouvert._
+_Mis à jour le 2026-12-01, après #3520._
 
-- **État** : phase 0 validée ; PR de référentiel en cours (§ 5) · **Prochaine action** : revues, PR, merge,
-  `db:migrate`, puis gros lot (§ 6) · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-evolutions`, `feat/automatismes-lycee-evolutions`.
+- **État** : phase 0 validée (10 fiches, § 4) ; renvois 2-366, 2-368, 2-478 en prod (#3520, `db:migrate` fait,
+  vérifié par MCP) · **Prochaine action** : gros lot (étape 5 de la skill `automatismes`) dans un worktree neuf
+  `../ubumaths-wt-automatismes-lycee-evolutions` sur `origin/main` : scripts
+  `docs/wip/questions/automatismes-lycee-evolutions-*.py` d'après les fiches validées
+  ([fiches](automatismes-lycee-evolutions-fiches.md)) · **En attente de David** : rien · **Pièges en cours** :
+  aucun · **Worktree / branche** : aucun (celui de #3520 retiré).
 
 ## 1. Cadrage
 
@@ -58,3 +61,6 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
   référence ajoutée à la main plus tard, déjà dit dans la migration). `code-reviewer` sans défaut (fixtures,
   comptes 155 et 130, aucun autre test ne compte ces références ; `passe-points-lycee`, `scission`,
   `nettoyage-facettes` rejoués verts).
+
+- #3520 mergée le 2026-12-01 (CI verte) ; `db:migrate` le même jour (seule migration en attente), vérifié par
+  MCP : 2-366 dans sept listes, 2-368 et 2-478 dans six.
