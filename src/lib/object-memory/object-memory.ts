@@ -9,17 +9,19 @@
  *
  * ⚠️ En chantier (`registre-reference`, étape A) : sorti de la classe `Atelier`
  * à comportement identique. Ici depuis A1 : les liens, la construction d'un objet
- * (`build`) et le recalcul des états (`recomputeAll`). Créer, modifier, renommer,
- * supprimer (A2), la grille (A3), photo et restauration (A4), l'affichage (A5)
- * sont encore dans `atelier.svelte.ts`. Les calculateurs voisins (`engine.ts`,
+ * (`build`) et le recalcul des états (`recomputeAll`). Depuis A2 : créer, modifier,
+ * renommer, supprimer, régler une suite. La grille (A3), photo et restauration (A4),
+ * l'affichage (A5) sont encore dans `atelier.svelte.ts`. Les calculateurs voisins (`engine.ts`,
  * `construction.ts`, `measures.ts`, `reciprocal.ts`) reçoivent encore l'`Atelier`
  * (`#host`) : ils recevront la mémoire en A6.
  */
 
 import {
 	MAX_FIGURE_OBJECTS,
+	MAX_LISTS,
 	isFigureObject,
 	isFunction,
+	isList,
 	isSequence,
 	isValue
 } from '#lib/atelier/types.ts';
@@ -36,7 +38,21 @@ import type {
 import { COORDINATE_LIMIT } from '#lib/grapheur/types.ts';
 import type { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { constantOf } from '#lib/atelier/constant.ts';
-import { derivativeOf, hasObjectNameShape, reciprocalOf } from '#lib/atelier/names.ts';
+import {
+	derivativeOf,
+	displayName,
+	hasObjectNameShape,
+	indexedNameClash,
+	nameRejectionMessage,
+	nextClashFreeName,
+	reciprocalName,
+	reciprocalOf,
+	validateName
+} from '#lib/atelier/names.ts';
+import { z } from 'zod';
+import { renameInObject } from '#lib/atelier/rename.ts';
+import { entriesOf } from '#lib/atelier/grid.ts';
+import { isFormula } from '#lib/atelier/formula.ts';
 import {
 	citedReciprocalInterval,
 	citesReciprocal,
@@ -49,12 +65,13 @@ import {
 	parseDefinition,
 	pointCoordinatesOf,
 	readingMode,
+	readNumber,
 	referencesOf
 } from '#lib/atelier/parse.ts';
 import { expressionOf, graphLatexOf, substitutedAstOf, termsOf } from '#lib/atelier/engine.ts';
 import { isUnit } from '#lib/mathAST/guards.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
-import { INTERNAL_LETTER } from '#lib/atelier/letter.ts';
+import { INTERNAL_LETTER, letterRejection } from '#lib/atelier/letter.ts';
 import { perfSwitches } from '#lib/atelier/perf-switches.ts';
 import {
 	checkInterval,
@@ -63,10 +80,13 @@ import {
 	citedIntervals,
 	intervalNamesOf,
 	outsideIntervalRefusal,
+	ONLY_FUNCTIONS,
 	readInterval,
+	renamedInInterval,
+	type CheckedInterval,
 	type IntervalValues
 } from '#lib/atelier/interval.ts';
-import { piecesOf } from '#lib/atelier/piecewise.ts';
+import { piecesOf, PIECEWISE_ONLY_FUNCTIONS, SEQUENCE_PIECES } from '#lib/atelier/piecewise.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import { getVariables } from '#lib/mathAST/eval/substitute.ts';
 import { listCitedMessage } from '#lib/atelier/list-cited.ts';
@@ -181,6 +201,111 @@ function callsAsText(object: AtelierObject): string {
 	return object.definition.replace(/\\left\(/g, '(').replace(/\\right\)/g, ')');
 }
 
+// =============================================================================
+// Ce que rend un geste
+// =============================================================================
+
+/** Un refus, avec son message déjà en français — l'UI l'affiche tel quel. */
+export interface Refused {
+	readonly ok: false;
+	readonly message: string;
+}
+
+export interface Created {
+	readonly ok: true;
+	readonly object: AtelierObject;
+	/** La dérivée existait déjà : rien n'a été créé (phase 0 `/grapheur` §2 L1). */
+	readonly existed?: boolean;
+}
+
+export interface Renamed {
+	readonly ok: true;
+	/** Les autres objets dont la définition a été réécrite (§2.2 N1). */
+	readonly updated: readonly string[];
+}
+
+export interface Removed {
+	readonly ok: true;
+	/** Les objets qui dépendaient du supprimé et passent en erreur (§2.4 L1). */
+	readonly broken: readonly string[];
+}
+
+/**
+ * Le reçu d'une suppression en cascade : ce qui est parti, et de quoi
+ * l'annuler (`undoRemoval`). Opaque pour l'appelant, qui le rend tel quel.
+ */
+export interface RemovedWithDependents {
+	readonly ok: true;
+	/** L'objet puis ses dépendants, dans l'ordre des cartes. */
+	readonly removed: readonly string[];
+}
+
+export interface Updated {
+	readonly ok: true;
+	readonly object: AtelierObject;
+	/** Les objets recalculés en cascade (§2.3 N1). */
+	readonly recomputed: readonly string[];
+}
+
+/** Ce qu'il faut pour créer un objet. Sans `name`, la mémoire en propose un. */
+export interface CreateInput {
+	readonly kind: ObjectKind;
+	readonly definition?: string;
+	readonly name?: string;
+	/**
+	 * Pour une fonction : la lettre de l'élève (`f(t) = …`), affichage seulement.
+	 * ⚠️ `definition` est déjà en x (voir `letter.ts`).
+	 */
+	readonly letter?: string;
+	/**
+	 * Pour une fonction : l'ensemble écrit après « sur » (`interval.ts`), jugé à
+	 * la création — illisible, vide ou hors du domaine, la création est refusée.
+	 */
+	readonly interval?: string;
+	/** Pour une carte `f⁻¹` : l'intervalle tapé dans `.réciproque f sur I` (relecture). */
+	readonly reciprocalOn?: string;
+	/** Pour une suite : mode, rang et premier terme déjà connus (relecture, Calcul). */
+	readonly sequence?: Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>>;
+	/**
+	 * Pour une liste : la colonne voulue (relecture, fusion, colonne nommée). Prise,
+	 * ou absente : la première colonne libre.
+	 */
+	readonly column?: number;
+}
+
+/** Plus grand rang de départ accepté : au-delà, rien ne s'afficherait. */
+const MAX_FIRST_INDEX = 1000;
+
+/** Ce qu'un réglage de suite peut changer (S1, U1). */
+const sequencePatchSchema = z
+	.object({
+		mode: z.enum(['explicit', 'recurrence']),
+		firstIndex: z.number().int().min(0).max(MAX_FIRST_INDEX),
+		firstTerm: z
+			.string()
+			.trim()
+			.max(20)
+			.refine((t) => readNumber(t) !== null || hasObjectNameShape(t))
+	})
+	.partial()
+	.strict();
+
+/** Les réglages d'une suite relus, validés ; un champ illisible garde sa valeur. */
+function sequenceSettings(
+	input: Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>>,
+	built: SequenceObject
+): Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'> {
+	const read = sequencePatchSchema.safeParse(input);
+	const data = read.success ? read.data : {};
+	return {
+		mode: data.mode ?? built.mode,
+		firstIndex: data.firstIndex ?? built.firstIndex,
+		firstTerm: data.firstTerm ?? built.firstTerm
+	};
+}
+
+const GRID_FULL = 'La grille est pleine : vide une colonne pour créer une liste.';
+
 /**
  * Le rangement que l'outil prête à sa mémoire : la liste des objets, dans leur
  * ordre de création, et le compteur de modifications. La mémoire lit et écrit
@@ -191,17 +316,43 @@ export interface ObjectStore {
 	revision: number;
 }
 
+/**
+ * Ce que la mémoire demande à l'outil qui la porte, ou lui dit.
+ *
+ * `renamed` et `removed` restent : l'outil range des choses par nom (les
+ * diagrammes de l'Atelier) que la mémoire ne connaît pas. Le reste est
+ * transitoire, le temps que la grille (A3) et l'affichage (A5) soient rangés.
+ */
+export interface ObjectMemoryOwner {
+	/** Un objet a changé de nom — dit AVANT le recalcul des états. */
+	renamed(from: string, to: string): void;
+	/** Ces objets sont partis — dit AVANT le recalcul des états. */
+	removed(names: readonly string[]): void;
+	/** Les états sont posés : ce que l'outil recalcule ensuite (la grille de l'Atelier, jusqu'à A3). */
+	afterStatuses(): void;
+	/** La colonne d'une liste neuve : la voulue si elle est libre, sinon la première libre (jusqu'à A3). */
+	columnFor(wanted: number | undefined): number | undefined;
+	/** La définition ou les réglages de l'objet rangé là ont changé : l'outil y accorde son affichage (jusqu'à A5). */
+	definitionChanged(index: number): void;
+}
+
 export class ObjectMemory {
 	readonly #store: ObjectStore;
 	/** L'outil qui porte cette mémoire, pour les calculateurs qui le lisent encore (jusqu'à A6). */
 	readonly #host: Atelier;
-	/** Ce que l'outil recalcule une fois les états posés (la grille de l'Atelier, jusqu'à A3). */
-	readonly #afterStatuses: () => void;
+	readonly #owner: ObjectMemoryOwner;
 
-	constructor(store: ObjectStore, host: Atelier, afterStatuses: () => void) {
+	/**
+	 * Une relecture est en cours (Annuler, chargement) : un ensemble à paramètre
+	 * déjà accepté passe tel quel. Posé par l'outil, jusqu'à ce que la restauration
+	 * soit ici (A4).
+	 */
+	restoring = false;
+
+	constructor(store: ObjectStore, host: Atelier, owner: ObjectMemoryOwner) {
 		this.#store = store;
 		this.#host = host;
-		this.#afterStatuses = afterStatuses;
+		this.#owner = owner;
 	}
 
 	/** Les objets, dans leur ordre de création. */
@@ -610,6 +761,506 @@ export class ObjectMemory {
 		return [...seen];
 	}
 
+	// ---------------------------------------------------------------------------
+	// Créer, modifier, renommer, supprimer (A2) — les règles de nom de l'ADR 0048
+	// ---------------------------------------------------------------------------
+
+	/**
+	 * Créer un objet, ou dire pourquoi non. Sans `name`, la mémoire en propose un.
+	 */
+	create(input: CreateInput, provenance: Provenance = 'url'): Created | Refused {
+		const definition = input.definition ?? '';
+
+		// Plafonds du v1 (décision D8) : ils existent pour qu'un atelier tienne
+		// dans une URL, qui est le seul moyen de partager sans compte.
+		if (input.kind === 'list' && this.items.filter((o) => o.kind === 'list').length >= MAX_LISTS) {
+			return {
+				ok: false,
+				message: `Un atelier ne peut pas contenir plus de ${MAX_LISTS} listes.`
+			};
+		}
+		// M2 (Q3) : points et courbes réunis, même esprit que D8
+		if (
+			(input.kind === 'point' || input.kind === 'curve') &&
+			this.items.filter(isFigureObject).length >= MAX_FIGURE_OBJECTS
+		) {
+			return { ok: false, message: figureFullMessage(MAX_FIGURE_OBJECTS) };
+		}
+		// Une liste EST une colonne de la grille (T1) : la voulue si elle est libre,
+		// sinon la première libre
+		let column: number | undefined;
+		if (input.kind === 'list') {
+			// Une colonne DEMANDÉE (relecture, fusion, colonne nommée) peut porter un
+			// titre : il est le sien ; la recherche d'une colonne libre les évite
+			column = this.#owner.columnFor(input.column);
+			if (column === undefined) return { ok: false, message: GRID_FULL };
+		}
+
+		let name: string;
+		if (input.name === undefined) {
+			// #329 : ne pas se nommer comme un objet que la définition cite déjà,
+			// sinon l'atelier fabrique lui-même la circularité qu'il dénonce.
+			const cited = this.cited(input.kind, definition, provenance).map((r) => r.name);
+			// Jamais `u_1` d'office à côté d'une suite u : il désignerait son terme
+			name = nextClashFreeName(input.kind, this.names, this.items, cited);
+		} else if (derivativeOf(input.name) !== null) {
+			// La carte `f′` n'a qu'une définition possible : elle-même, que le
+			// parseur lit comme la dérivée de `f`. Toute autre est refusée — une
+			// dérivée se calcule, elle ne se définit pas (§2 E1).
+			if (input.kind !== 'function' || definition !== `${input.name}(x)`) {
+				return {
+					ok: false,
+					message: `${displayName(input.name)} est la dérivée de ${derivativeOf(input.name)!.base} : elle se calcule, elle ne se définit pas.`
+				};
+			}
+			if (this.names.includes(input.name)) {
+				return { ok: false, message: nameRejectionMessage('taken', input.name) };
+			}
+			name = input.name;
+		} else if (reciprocalOf(input.name) !== null) {
+			// La carte `f⁻¹` se CALCULE depuis f (`ObjectMemory.#reciprocals`) : une définition
+			// rangée (lien, sauvegarde) est ignorée, l'intervalle tapé est gardé
+			if (input.kind !== 'function') {
+				return {
+					ok: false,
+					message: `${displayName(input.name)} est la réciproque de ${reciprocalOf(input.name)} : elle se calcule, elle ne se définit pas.`
+				};
+			}
+			if (this.names.includes(input.name)) {
+				return { ok: false, message: nameRejectionMessage('taken', input.name) };
+			}
+			this.items.push({
+				...this.build(input.name, 'function', '', 'text'),
+				...(input.reciprocalOn !== undefined && { reciprocalOn: input.reciprocalOn })
+			} as AtelierObject);
+			this.recomputeAll();
+			return { ok: true, object: this.get(input.name)! };
+		} else {
+			const rejection = validateName(input.name, this.names);
+			if (rejection) return { ok: false, message: nameRejectionMessage(rejection, input.name) };
+			const asLetter = this.#letterUse(input.name);
+			if (asLetter !== null) return { ok: false, message: asLetter };
+			// `u_3` et une suite `u` : deux sens pour un nom (décision de David, 2026-10-19)
+			const clash = indexedNameClash(input.name, input.kind, this.items);
+			if (clash !== null) return { ok: false, message: clash };
+			name = input.name;
+		}
+
+		const letter = input.kind === 'function' ? input.letter : undefined;
+		if (letter !== undefined) {
+			const refused = letterRejection(letter, name, this.names);
+			if (refused !== null) return { ok: false, message: refused };
+		}
+
+		// `f(x) = x pour x < k, x^2 pour x ≥ k` : les morceaux font l'ensemble (`checkPieces`)
+		const pieces = this.#checkedPieces(input.kind, definition, provenance, letter);
+		if (!pieces.ok) return pieces;
+
+		let interval: string | undefined;
+		if (input.interval !== undefined) {
+			const checked = this.#checkedInterval(
+				input.kind,
+				input.interval,
+				definition,
+				provenance,
+				letter
+			);
+			if (!checked.ok) return { ok: false, message: checked.message };
+			interval = checked.interval;
+		}
+
+		const built = this.build(name, input.kind, definition, provenance, letter, interval, column);
+		this.items.push(
+			isSequence(built) && input.sequence
+				? { ...built, ...sequenceSettings(input.sequence, built) }
+				: built
+		);
+		this.recomputeAll();
+		return { ok: true, object: this.get(name)! };
+	}
+
+	/**
+	 * L'ensemble à ranger pour une fonction (I3 : dans son domaine), ou le refus.
+	 * `sur ℝ` ne range rien. Une valeur, une suite, une liste n'en ont pas.
+	 */
+	#checkedInterval(
+		kind: ObjectKind,
+		written: string,
+		definition: string,
+		provenance: Provenance,
+		letter: string | undefined,
+		kept = false
+	): CheckedInterval {
+		if (kind !== 'function') return { ok: false, message: ONLY_FUNCTIONS };
+		const values = this.intervalValues(written, letter ?? INTERNAL_LETTER);
+		// Une valeur citée pas encore là (`[k;5]` avant `k = 2`) : la fonction l'attendra
+		if (values === 'waiting') return { ok: true, interval: written.trim() };
+		// Un ensemble à paramètre déjà accepté (relu par Annuler ou un chargement,
+		// gardé par une formule modifiée) : son écriture fait foi. Les valeurs du
+		// moment (k = 6 → vide) mettent la fonction en erreur au recalcul, comme un
+		// curseur glissé — jamais l'ensemble effacé ni la formule refusée (revue)
+		if (values !== undefined && (kept || this.restoring)) {
+			return { ok: true, interval: written.trim() };
+		}
+		return checkInterval(written, definition, provenance, this.functionNames, letter, values);
+	}
+
+	/**
+	 * Une définition par morceaux (`x pour x < k, x^2 pour x ≥ k`) : acceptée,
+	 * ou le refus de `checkPieces`. Une autre définition passe. Mêmes règles que
+	 * `#checkedInterval` pour les valeurs des conditions : `k` absent, la fonction
+	 * l'attend ; déjà acceptée (`kept`, Annuler, chargement), elle passe et le
+	 * recalcul dit l'erreur du moment.
+	 */
+	#checkedPieces(
+		kind: ObjectKind,
+		definition: string,
+		provenance: Provenance,
+		letter: string | undefined,
+		kept = false
+	): { readonly ok: true } | { readonly ok: false; readonly message: string } {
+		if (piecesOf(definition, readingMode(provenance)) === null) return { ok: true };
+		if (kind === 'sequence') return { ok: false, message: SEQUENCE_PIECES };
+		if (kind !== 'function') return { ok: false, message: PIECEWISE_ONLY_FUNCTIONS };
+		const values = this.valuesOf(piecesNamesOf(definition, provenance));
+		if (values === 'waiting') return { ok: true };
+		if (values !== undefined && (kept || this.restoring)) return { ok: true };
+		const checked = checkPieces(definition, provenance, this.functionNames, letter, values);
+		return checked.ok ? { ok: true } : checked;
+	}
+
+	/**
+	 * Le refus d'un nom qui est la LETTRE d'une fonction (`t` après `f(t)`), ou
+	 * `null`. Sinon la carte de `f` montrerait `t` pour deux choses à la fois.
+	 */
+	#letterUse(name: string): string | null {
+		const owner = this.items.find((o) => isFunction(o) && o.letter === name);
+		return owner === undefined
+			? null
+			: `« ${name} » est la variable de ${owner.name}(${name}) : choisis un autre nom.`;
+	}
+
+	/** La définition après renommage (`rename.ts` : la même règle que la fusion). */
+	#renamedIn(object: AtelierObject, from: string, to: string): string {
+		const isPoint = (name: string) => this.get(name === from ? to : name)?.kind === 'point';
+		// Une suite (ou une fonction) renommée emmène ses termes : `u_3` → `v_3`
+		const owner = this.get(to) ?? this.get(from);
+		const hasTerms = owner?.kind === 'sequence' || owner?.kind === 'function';
+		const isTerm = hasTerms ? (name: string) => this.get(name) === undefined : undefined;
+		return renameInObject(object, from, to, isPoint, isTerm);
+	}
+
+	rename(from: string, to: string): Renamed | Refused {
+		const index = this.items.findIndex((o) => o.name === from);
+		if (index === -1) return { ok: false, message: `« ${from} » n'existe pas.` };
+
+		// Revue du lot 3a, C3 : `f′` suit `f`, elle n'a pas de nom à elle
+		const ownDerivative = derivativeOf(from);
+		if (ownDerivative !== null) {
+			return {
+				ok: false,
+				message: `${displayName(from)} suit ${ownDerivative.base} : c'est ${ownDerivative.base} qu'on renomme, et sa dérivée suit.`
+			};
+		}
+		const ownReciprocal = reciprocalOf(from);
+		if (ownReciprocal !== null) {
+			return {
+				ok: false,
+				message: `${displayName(from)} suit ${ownReciprocal} : c'est ${ownReciprocal} qu'on renomme, et sa réciproque suit.`
+			};
+		}
+		if (this.names.includes(reciprocalName(from)) && this.names.includes(reciprocalName(to))) {
+			return {
+				ok: false,
+				message: `${displayName(reciprocalName(to))} existe déjà : renommer « ${from} » en « ${to} » en ferait deux.`
+			};
+		}
+		// Revue du lot 3a, B2 : les dérivées de `from` prennent le nom de `to` —
+		// jamais celui d'un objet qui existe déjà (une `f′` restée orpheline)
+		for (const o of this.items) {
+			const derivative = derivativeOf(o.name);
+			if (derivative?.base !== from) continue;
+			const target = `${to}${"'".repeat(derivative.order)}`;
+			if (this.names.includes(target)) {
+				return {
+					ok: false,
+					message: `${displayName(target)} existe déjà : renommer « ${from} » en « ${to} » en ferait deux.`
+				};
+			}
+		}
+
+		const others = this.names.filter((n) => n !== from);
+		const rejection = validateName(to, others);
+		if (rejection) return { ok: false, message: nameRejectionMessage(rejection, to) };
+		const asLetter = this.#letterUse(to);
+		if (asLetter !== null) return { ok: false, message: asLetter };
+		const clash = indexedNameClash(
+			to,
+			this.items[index].kind,
+			this.items.filter((o) => o.name !== from)
+		);
+		if (clash !== null) return { ok: false, message: clash };
+
+		// L'objet renommé voit sa PROPRE définition réécrite lui aussi : une suite
+		// récurrente se cite elle-même (`u(n+1) = 2·u(n)`), et l'oublier la
+		// laisserait en attente de son ancien nom.
+		this.items[index] = {
+			...this.items[index],
+			name: to,
+			definition: this.#renamedIn(this.items[index], from, to)
+		} as AtelierObject;
+
+		// Les dérivées suivent leur fonction : `f′` devient `h′` (sinon la carte
+		// `f′` resterait en attente d'une fonction `f` qui n'existe plus)
+		this.items.forEach((o, i) => {
+			const derivative = derivativeOf(o.name);
+			if (derivative?.base !== from) return;
+			const renamed = `${to}${"'".repeat(derivative.order)}`;
+			this.items[i] = { ...o, name: renamed, definition: `${renamed}(x)` } as AtelierObject;
+		});
+		// La réciproque aussi : `f⁻¹` devient `h⁻¹` (sa formule se recalcule)
+		this.items.forEach((o, i) => {
+			if (reciprocalOf(o.name) === from) this.items[i] = { ...o, name: reciprocalName(to) };
+		});
+
+		// Les définitions qui citaient l'ancien nom suivent : c'est ce qu'attend
+		// un élève, et on le lui dit en rendant la liste. L'objet renommé n'y
+		// figure pas — il n'a pas été « mis à jour », il a été renommé.
+		const updated: string[] = [];
+		this.items.forEach((o, i) => {
+			if (o.name === to || derivativeOf(o.name)?.base === to || reciprocalOf(o.name) !== null) {
+				return;
+			}
+			const rewritten = this.#renamedIn(o, from, to);
+			// Le premier terme d'une suite peut citer la valeur renommée (S1)
+			const firstTerm = isSequence(o) && o.firstTerm === from ? to : undefined;
+			// Les bornes d'un ensemble aussi (`[k;5]` → `[m;5]`)
+			const interval =
+				isFunction(o) && o.interval !== undefined
+					? renamedInInterval(o.interval, from, to, o.letter ?? INTERNAL_LETTER)
+					: undefined;
+			const intervalChanged = isFunction(o) && interval !== o.interval;
+			if (rewritten !== o.definition || firstTerm !== undefined || intervalChanged) {
+				this.items[i] = {
+					...o,
+					definition: rewritten,
+					...(firstTerm !== undefined && { firstTerm }),
+					...(intervalChanged && { interval })
+				} as AtelierObject;
+				updated.push(o.name);
+			}
+		});
+
+		// Ce que l'outil range par nom (ses diagrammes) suit, avant le recalcul
+		this.#owner.renamed(from, to);
+
+		this.recomputeAll();
+		return { ok: true, updated };
+	}
+
+	/**
+	 * @param letter - Pour une fonction : la lettre de l'élève, ou `undefined`
+	 *   pour garder la sienne. ⚠️ `definition` est déjà en x (`letter.ts`).
+	 * @param interval - Pour une fonction : l'ensemble écrit après « sur », `null`
+	 *   pour le retirer (I6), `undefined` pour garder le sien.
+	 * @param fromGrid - L'écriture vient de la grille : seule elle modifie une colonne
+	 *   à formules (T2).
+	 */
+	update(
+		name: string,
+		definition: string,
+		provenance: Provenance = 'url',
+		letter?: string,
+		interval?: string | null,
+		fromGrid = false
+	): Updated | Refused {
+		const index = this.items.findIndex((o) => o.name === name);
+		if (index === -1) return { ok: false, message: `« ${name} » n'existe pas.` };
+		// T2 (tableur) : une colonne qui contient des formules se modifie dans la
+		// grille, jamais par sa carte ni par `L = …`
+		const current = this.items[index];
+		if (isList(current) && !fromGrid && entriesOf(current.definition).some(isFormula)) {
+			return {
+				ok: false,
+				message: `${name} est calculée dans la grille : modifie ses cellules dans l’onglet Données.`
+			};
+		}
+		if (letter !== undefined) {
+			const refused = letterRejection(
+				letter,
+				name,
+				this.names.filter((n) => n !== name)
+			);
+			if (refused !== null) return { ok: false, message: refused };
+		}
+
+		const dependents = this.allDependents(name);
+		// ⚠️ `build()` fabrique un objet NEUF : ce qui relève de l'affichage doit
+		// être reporté à la main, sinon modifier une fonction fait disparaître sa
+		// courbe. Même famille que le curseur écrasé (revue #334, point 7) : tout
+		// état d'affichage ajouté ici devra être reporté là.
+		const previous = this.items[index];
+		const keptLetter = letter ?? (isFunction(previous) ? previous.letter : undefined);
+		const wanted =
+			interval === undefined ? (isFunction(previous) ? previous.interval : undefined) : interval;
+		const pieces = this.#checkedPieces(
+			previous.kind,
+			definition,
+			provenance,
+			keptLetter,
+			definition === previous.definition
+		);
+		if (!pieces.ok) return pieces;
+		// Par morceaux, chaque condition fait l'ensemble : un « sur » d'avant ne reste pas
+		const piecewise = piecesOf(definition, readingMode(provenance)) !== null;
+		let keptInterval: string | undefined;
+		if (wanted !== null && wanted !== undefined && !piecewise) {
+			const checked = this.#checkedInterval(
+				previous.kind,
+				wanted,
+				definition,
+				provenance,
+				keptLetter,
+				interval === undefined
+			);
+			if (!checked.ok) return { ok: false, message: checked.message };
+			keptInterval = checked.interval;
+		}
+		const rebuilt = this.build(
+			name,
+			previous.kind,
+			definition,
+			provenance,
+			keptLetter,
+			keptInterval,
+			// Une liste redéfinie (carte, `L = …`) garde sa colonne : T2
+			isList(previous) ? previous.column : undefined
+		);
+		// K3 (dette n° 2) : le curseur réglé survit à la définition — `build()`
+		// en fabrique un neuf, qu'on remplace par l'ancien, élargi si besoin (L1)
+		const keptSlider =
+			isValue(previous) && previous.slider && isValue(rebuilt) && rebuilt.slider
+				? widenedSlider(previous.slider, constantOf(definition, provenance, this.functionNames))
+				: undefined;
+		// Le rang et le premier terme d'une suite survivent à la définition. Son
+		// mode, lui, est REDÉDUIT (revue du lot 5a, B1) : garder « récurrence »
+		// sur `u(n) = 2n + 1` faisait valoir u(3) = 5 au lieu de 7, sans un mot.
+		// Une récurrence constante (`u(n+1) = 3`) se demande explicitement.
+		const keptSequence =
+			isSequence(previous) && isSequence(rebuilt)
+				? {
+						// Tranché par David (revue du lot 5b) : le mode CHOISI est gardé,
+						// sauf si la définition se met à se citer (→ récurrence). Calcul dit
+						// le mode par la forme tapée (`u(n) =` / `u(n+1) =`) : c'est là que
+						// le cas B1 du lot 5a (u(3) = 5 au lieu de 7) est réglé.
+						mode: rebuilt.mode === 'recurrence' ? rebuilt.mode : previous.mode,
+						firstIndex: previous.firstIndex,
+						firstTerm: previous.firstTerm
+					}
+				: undefined;
+		this.items[index] = {
+			...rebuilt,
+			...keptSequence,
+			...(previous.plotted && { plotted: true }),
+			...(isFunction(previous) && isFunction(rebuilt) && previous.inFigure && { inFigure: true }),
+			// Un point ou une courbe garde son dessin (lot 4b) : la définition change, pas la couleur
+			...((isFunction(previous) || isSequence(previous) || isFigureObject(previous)) &&
+				previous.display && { display: previous.display }),
+			...(keptSlider && { slider: keptSlider }),
+			// Le curseur affiché à la main reste affiché, tant que la valeur en a un
+			...(isValue(previous) && previous.sliderShown && keptSlider && { sliderShown: true })
+		} as AtelierObject;
+		this.#owner.definitionChanged(index);
+		this.recomputeAll();
+
+		return { ok: true, object: this.get(name)!, recomputed: dependents };
+	}
+
+	remove(name: string): Removed | Refused {
+		const index = this.items.findIndex((o) => o.name === name);
+		if (index === -1) return { ok: false, message: `« ${name} » n'existe pas.` };
+
+		const broken = this.allDependents(name);
+		this.items.splice(index, 1);
+		this.#owner.removed([name]);
+		this.recomputeAll();
+
+		return { ok: true, broken };
+	}
+
+	/**
+	 * Ce qu'emporterait la suppression de `name` : ses dépendants, directs ou en
+	 * chaîne, dans l'ordre des cartes (lot B, N2 et L1).
+	 */
+	removalOf(name: string): readonly string[] {
+		const dependents = new Set(this.allDependents(name));
+		// Un cycle (`f` cite `g` qui cite `f`) ramène `name` parmi ses propres
+		// dépendants : il serait annoncé et compté deux fois (revue du lot B)
+		dependents.delete(name);
+		return this.items.filter((o) => dependents.has(o.name)).map((o) => o.name);
+	}
+
+	/**
+	 * Supprimer `name` ET ses dépendants (décision de David, 2026-10-05 : ils ne
+	 * restent plus « en attente »). Rend ce qui est parti, l'objet d'abord.
+	 */
+	removeWithDependents(name: string): RemovedWithDependents | Refused {
+		if (this.get(name) === undefined) {
+			return { ok: false, message: `« ${displayName(name)} » n'existe pas.` };
+		}
+		const removed = [name, ...this.removalOf(name)];
+		const gone = new Set(removed);
+
+		this.items = this.items.filter((o) => !gone.has(o.name));
+		this.#owner.removed(removed);
+		this.recomputeAll();
+
+		return { ok: true, removed };
+	}
+
+	/**
+	 * Régler le mode, le rang du premier terme et le premier terme d'une suite
+	 * (S1 à S4). Le premier terme est un nombre ou le nom d'une valeur.
+	 */
+	setSequence(
+		name: string,
+		patch: Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>>
+	): { ok: true } | Refused {
+		const index = this.items.findIndex((o) => o.name === name);
+		const current = this.items[index];
+		if (current === undefined || !isSequence(current)) {
+			return { ok: false, message: `« ${name} » n'est pas une suite.` };
+		}
+		const read = sequencePatchSchema.safeParse(patch);
+		if (!read.success) {
+			return {
+				ok: false,
+				message:
+					'Le rang doit être un entier positif, le premier terme un nombre ou le nom d’une valeur.'
+			};
+		}
+		const next = { ...current, ...read.data };
+		if (next.firstTerm === name) {
+			return {
+				ok: false,
+				message: `Le premier terme de « ${name} » ne peut pas être la suite elle-même.`
+			};
+		}
+		if (
+			next.mode === 'explicit' &&
+			this.citesItself(name, next.definition, next.provenance ?? 'url')
+		) {
+			return {
+				ok: false,
+				message: `« ${name} » se cite elle-même : c'est une récurrence, pas une suite explicite.`
+			};
+		}
+		this.items[index] = next;
+		this.#owner.definitionChanged(index);
+		this.recomputeAll();
+		return { ok: true };
+	}
+
 	/**
 	 * Recalculer l'état de tout l'atelier.
 	 *
@@ -874,7 +1525,7 @@ export class ObjectMemory {
 		this.#underivable();
 		this.#sequenceChecks();
 		this.#reciprocals();
-		this.#afterStatuses();
+		this.#owner.afterStatuses();
 	}
 
 	/**
