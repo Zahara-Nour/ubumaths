@@ -6,7 +6,7 @@ status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3569 (A4), PENDANT la PR du séparateur des morceaux (pas encore ouverte)._
+_Mis à jour le 2026-12-01, après #3569 (A4), PENDANT la PR du séparateur des morceaux (ouverte)._
 
 - **État** : A1 à A4 mergées (A4 = #3569 : la mémoire se range et se restaure — `storedGrid`,
   `restore`, `isBlank` ; l'`Atelier` n'écrit plus `cells`, `titles` ni la graine). Correctif #3566
@@ -14,13 +14,10 @@ _Mis à jour le 2026-12-01, après #3569 (A4), PENDANT la PR du séparateur des 
   demandé).
 - **EN COURS, à finir d'abord** : la PR du **séparateur des morceaux** (« ; », Atelier seul),
   worktree `ubumaths-wt-registre-reference-separateur-morceaux`, branche
-  `feat/registre-reference-separateur-morceaux`, code + tests + doc + journal commités et poussés,
-  PR PAS encore ouverte. Fait : 16 tests neufs verts, dossiers `atelier` / `object-memory` verts
-  (8 116), `check:incremental` 0 erreur, cliquet, lint rapide, 9 vérifs à l'écran vertes
-  (`VERIFS_PORT=5176`), capture du champ lue. **Reste** : lire le rapport du `code-reviewer`
-  (lancé, rapport pas encore lu — le relancer s'il est perdu) et corriger ; toute la suite serveur ;
-  `git merge origin/main` ; `pnpm docs:check-a-jour --depuis origin/main` ; ouvrir la PR ;
-  `pnpm pr:merger <n>` ; arrêter le serveur de dev du port 5176 (`lsof -ti tcp:5176`).
+  `feat/registre-reference-separateur-morceaux`, OUVERTE, revue faite (`code-reviewer` : aucun
+  bloquant ; le renommage de lettre écrit aussi « ; »), suite serveur verte (un test chronométré,
+  `ci-lint-fichiers`, tombé sous la charge, vert seul). **Reste** : CI verte → `pnpm pr:merger <n>` ;
+  arrêter le serveur de dev du port 5176 (`lsof -ti tcp:5176`) ; mettre ce bloc à jour sur `main`.
 - **Prochaine action, ensuite** : PR **A5** (l'affichage passe dans la pochette ; couture laissée par A4 :
   le rappel `restored` de `ObjectMemory.restore` ; à trancher alors : les bornes du curseur
   élargi, pochette ou mémoire). Worktree à créer depuis `origin/main`.
