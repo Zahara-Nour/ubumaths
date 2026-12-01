@@ -35,9 +35,6 @@
 	// Variables
 	let { parts }: Props = $props();
 
-	/** Avec des titres de partie, les groupes descendent d'un niveau de titre. */
-	let hasPartTitles = $derived(parts.some((part) => part.title !== null));
-
 	// Functions
 	function typeLabel(series: ChapterSeries): string {
 		return series.seriesType ? SERIES_TYPE_LABELS[series.seriesType] : 'Série';
@@ -69,7 +66,7 @@
 			{#each part.groups as group (group.key)}
 				<div class="flex flex-col gap-2">
 					<svelte:element
-						this={hasPartTitles ? 'h4' : 'h3'}
+						this={part.title ? 'h4' : 'h3'}
 						class="[font-family:inherit] text-xs! leading-normal! font-semibold tracking-wider text-muted-foreground uppercase"
 					>
 						{group.title}

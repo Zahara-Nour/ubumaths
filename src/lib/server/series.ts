@@ -337,6 +337,7 @@ export async function listPlacementNames(
 		.select('group_name, part_name')
 		.eq('created_by', userId)
 		.or('group_name.not.is.null,part_name.not.is.null')
+		.order('updated_at', { ascending: false })
 		.limit(PLACEMENT_NAMES_ROW_LIMIT);
 	if (error) {
 		logger.error('[listPlacementNames] Noms illisibles :', error);

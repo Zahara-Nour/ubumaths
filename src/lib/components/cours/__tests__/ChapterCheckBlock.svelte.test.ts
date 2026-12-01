@@ -88,4 +88,18 @@ describe('ChapterCheckBlock', () => {
 		expect(headings(container, 'h3')).toEqual(['Probabilité conditionnelle', 'Arbres pondérés']);
 		expect(headings(container, 'h4')).toEqual([]);
 	});
+
+	it('parties titrées puis séries sans partie : les groupes sans partie restent en h3', async () => {
+		const parts = buildCheckBlock([
+			serie({ id: 'pc', notion: PROBA, notionPart: PROBA }),
+			serie({ id: 'esp', notion: VA, notionPart: VA }),
+			serie({ id: 'python', groupName: 'Python' })
+		]);
+		const { container } = await render(ChapterCheckBlock, { parts });
+		expect(headings(container, 'h3')).toEqual([
+			'Probabilités conditionnelles',
+			'Variables aléatoires',
+			'Python'
+		]);
+	});
 });

@@ -62,6 +62,8 @@ export const PLACEMENT_NAME_MAX = 80;
  */
 export const placementNameSchema = z
 	.string()
+	// Borne de la chaîne brute, avant le nettoyage
+	.max(1000, `${PLACEMENT_NAME_MAX} caractères au plus`)
 	.nullable()
 	.optional()
 	.transform((value) => (value == null ? value : value.trim().replace(/\s+/g, ' ') || null))

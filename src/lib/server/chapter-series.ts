@@ -222,13 +222,16 @@ async function readNotions(
 	if (parentIds.length > 0) {
 		const { data: parentRows, error: parentError } = await supabase
 			.from('classification_nodes')
-			.select('id, name')
+			.select('id, name, kind')
 			.in('id', parentIds);
 		if (parentError) {
 			// Sans parente, la sous-notion reste rangée, mais sans partie par défaut.
 			logger.error('[listChapterSeries] Notions parentes illisibles :', parentError);
 		}
-		for (const row of parentRows ?? []) parents.set(row.id, { id: row.id, name: row.name });
+		// Seule une notion fait une partie (arbre : branche → notion → sous-notion).
+		for (const row of parentRows ?? []) {
+			if (row.kind === 'notion') parents.set(row.id, { id: row.id, name: row.name });
+		}
 	}
 
 	return new Map(
