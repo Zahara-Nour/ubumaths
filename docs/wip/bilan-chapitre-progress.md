@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-01, après #3555._
 
 - **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
 - **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
-- **En cours** : écriture des 46 modèles (phase 0 validée le 2026-12-01), worktree `ubumaths-wt-bilan-chapitre-modeles`, branche `feat/bilan-chapitre-modeles`, scripts `docs/wip/questions/bilan-chapitre-*.py` → `scripts/questions/1spe-bilan-chapitre-*/`
+- **En cours** : 48 modèles écrits (A1 et E1 dédoublés : une carte de cours ne cohabite pas avec des variations évaluables), simulation verte, essayés en base locale (rendu vu : arbres, étapes à ranger, choix, tableaux, Python) ; PR des fichiers ouverte depuis `feat/bilan-chapitre-modeles`. Suite : merge, worktree `ubumaths-wt-bilan-chapitre-rangement`, David lance `create-questions --publier` (3 dossiers, chemin absolu), ids commités, migration de rangement (`migration-rangement.ts` avec 3 `--dir`), relecture `/dev/modeles`
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -320,3 +320,10 @@ tout brouillon).
 1. $N$ échantillons de taille $n$ : (a) lire un programme qui compte les échantillons dont la moyenne $m$ vérifie $|m-\mu|\le\frac{2\sigma}{\sqrt n}$, que renvoie-t-il ; (b) écrire `est_proche(m, mu, sigma, n)` (bloc Python à écrire, essais fixes) ; (c) interpréter une proportion trouvée (≈ 0,95)
 
 Total : 29 Cours, 14 Méthodes, 2 Problèmes, 1 Algorithmes = **46**.
+
+## Lot des modèles : écriture (2026-12-01)
+
+- Scripts `docs/wip/questions/bilan-chapitre-{cours-probas,cours-va,methodes}.py` → `scripts/questions/1spe-bilan-chapitre-{cours-probas,cours-va,methodes}/` : 16 + 15 + 17 = **48** modèles.
+- Écarts à la phase 0 : la carte « énonce la définition » de A1 et de E1 devient un modèle à part (A1b, E1b) : `courseCard` vaut pour tout le modèle et le rend non évaluable. D2 n'a que 2 erreurs prévues (pas de troisième vraie erreur).
+- Pièges : variable `e` interdite (Euler) ; messages d'erreur sans `P(A)` ni `E(Y)` (réécrits à la résolution) ; choix multiple incomplet = « forme non optimale », pas faux ; dans un bloc ```python, jamais `{{eval:…}}` (rend `\dfrac{1}{5}` dans le code) : écrire `0.{{p}}`.
+- Vérifié : `create-questions` en simulation 48 verts ; sonde des formules 0 problème ; créés en base locale (copie des fichiers) et rendus dans `/dev/modeles` (A1b, A6, B3, D3, F4, H3, H4, J2, K1), 0 erreur de console.

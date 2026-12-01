@@ -945,7 +945,7 @@ ecrire('J2-probleme-jeu-en-deux-tirages-sans-remise', modele(
 # =============================================================================================
 
 PROGRAMME_K = ('```python\nfrom random import random\nfrom math import sqrt\n\n'
-               'def X():\n    if random() < {{eval:p/10}}:\n        return 1\n    return 0\n\n'
+               'def X():\n    if random() < 0.{{p}}:\n        return 1\n    return 0\n\n'
                'def proportion_proches(N, n, mu, sigma):\n    compte = 0\n'
                '    for i in range(N):\n        s = 0\n        for j in range(n):\n'
                '            s = s + X()\n        m = s / n\n'
