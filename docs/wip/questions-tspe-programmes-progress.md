@@ -9,18 +9,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01 : lot 1 publié._
+_Mis à jour le 2026-12-01 : lot 2 écrit et vérifié, PR à ouvrir._
 
-- **État** : lot 1 (dénombrement : 323, 324, 325) publié (§ 4, 4 bis). Restent les lots 2 à 4 (19 modèles, § 2).
-- **Prochaine action** : lot 2, approximations (392, 393, 433, 434, 592) : relever en prod nœuds et niveaux des modèles
-  « lire », écrire `lot-tspe-programmes-2.py` (gabarit du lot 1 + `tolérance: 1e-9`, comme le lot 3 de 1re spé), même
-  chaîne de vérifications, worktree `../ubumaths-wt-questions-tspe-programmes`.
-- **En attente de David** : rien.
-- **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule (consignes « boucle `for` ») ; la case
-  n'interdit ni `math.comb` ni `itertools` (Q3) ; vérification Python lente quand un départ `while ...:` boucle (2 s par
-  graine), la lancer en tâche de fond ; essai Playwright de l'aperçu : spec dans le scratchpad, gabarit
-  `e2e/verifs/helpers/modele-brouillon.ts` (`brouillons`, `openPreview`), port libre ≥ 5177.
-- **Worktree / branche** : aucun.
+- **État** : lot 1 publié (§ 4, 4 bis). Lot 2 (approximations : 392, 393, 433, 434, 592) écrit et vérifié (§ 5),
+  PR sur `feat/questions-tspe-programmes-2`. Restent les lots 3 et 4 (14 modèles, § 2).
+- **Prochaine action** : PR du lot 2 mergée → David crée les brouillons (`create-questions --publier`, `--dir` absolu
+  du worktree de rangement), puis migration de rangement (gabarit du lot 1, § 4 bis).
+- **En attente de David** : création des brouillons du lot 2 en prod, après le merge.
+- **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
+  ni `itertools` (Q3) ; vérification Python lente (6 min pour le lot 2), la lancer en fond ; essai Playwright de
+  l'aperçu : spec et config dans `.captures/<lot>/` du worktree (ignoré par git ; Playwright ne trouve aucun test
+  dans le scratchpad), gabarit `e2e/verifs/helpers/modele-brouillon.ts`, port libre ≥ 5178 ; variable affichée en
+  dénominateur : jamais 1 (`\dfrac{x}{1}`, `\dfrac{2}{1}` vus dans les aperçus du lot 2).
+- **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-2`.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -129,3 +130,33 @@ point, `updated_at` inchangé (égal à `created_at`). Relecture : `/dev/modeles
 
 Relecture : David « je valide » (2026-12-01), aucun verdict en base. Garde des niveaux verte ; `publier-lot.ts` en
 simulation (3/3), publié par David ; vérifié : les 3 `published`.
+
+## 5. Lot 2 : approximations (2026-12-01)
+
+Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-2.py` → `scripts/questions/tspe-programmes-2/`
+(5 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, `tolérance: 1e-9` partout). Niveaux
+des modèles « lire » relus en prod (MCP) le 2026-12-01 : 392 → 2, 393 → 4, 433 → 4, 434 → 5, 592 → 6 ; le modèle
+« lire » de la sécante utilise la forme à deux points `(a, b)`, reprise ici.
+
+| Modèle                                                                    | Point | Nœud                                                | Niv. | Variations                                                                            |
+| ------------------------------------------------------------------------- | ----- | --------------------------------------------------- | ---- | ------------------------------------------------------------------------------------- |
+| Programmer un seuil pour une suite convergente en Python                  | 392   | Suites › Modèles d'évolution › seuil                | 3    | uₙ₊₁ = 0,5uₙ + 3, \|uₙ − 6\| < 10⁻ᵖ ; uₙ₊₁ = √(uₙ + 2), eps ; somme géométrique → ℓ   |
+| Calculer des valeurs approchées de e, du nombre d'or et de ln 2 en Python | 393   | Suites › Limites de suites                          | 5    | Σ 1/k! (terme `t = t / k`) ; uₙ₊₁ = 1 + 1/uₙ ; Σ (−1)ᵏ⁺¹/k                            |
+| Programmer la méthode de dichotomie en Python                             | 433   | Fonctions › Continuité › encadrement d'une solution | 5    | x³ + x − c croissante ; nombre d'étapes ; e⁻ˣ − x/c décroissante (produit f(a)f(m))   |
+| Programmer la méthode de Newton avec un test d'arrêt en Python            | 434   | Fonctions › Continuité › encadrement d'une solution | 6    | eˣ − c, arrêt \|xₙ₊₁ − xₙ\| < eps ; ln x + x − c, dérivée à écrire ; nombre de termes |
+| Programmer la méthode de la sécante en Python                             | 592   | Fonctions › Continuité › encadrement d'une solution | 7    | x² − c, n étapes ; eˣ − c, arrêt \|b − a\| < eps ; x³ − c, liste des valeurs          |
+
+Choix d'écriture : les `eps` des essais ne sont jamais dyadiques (0,1, 0,001…), donc une longueur ou un écart ne
+tombe jamais pile sur `eps` et `>` comme `>=` sont justes ; les fonctions de la dichotomie ont une solution
+irrationnelle (`f(m)` jamais nul) ; aucune variable affichée en dénominateur ne vaut 1.
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, tolérance 1e-9) : sur tous les tirages, la solution répond ; le départ et 4 ou 5
+  erreurs typiques par variation ratent (62) ; 2 variantes justes par variation passent (30).
+- **`create-questions` en simulation** (base locale) : 5/5 importables. Aperçus (`question:specs --apercu 30`) :
+  1 681 formules (122 distinctes), accolades équilibrées, 0 refusée par `validateLatex` (`mathlive/ssr`). Relus :
+  `\dfrac{2}{1}` (somme géométrique, d = 2) et `\dfrac{x}{1}` (dichotomie, c = 1) → valeurs retirées.
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec et config dans `.captures/`
+  du worktree, rien dans le dépôt) : 15 solutions et 30 variantes justes → « Juste », 62 erreurs typiques → « Faux » :
+  107/107 (4,9 min). Captures regardées : « DÉCROISSANTE » en capitales → « **décroissante** » en gras.
