@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 20._
+_Mis à jour le 2026-12-02, après la décision 21._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt et un choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : **la saisie** (n° 6), puis les n° 8 à 11. Maquettes :
+  question à la fois** ; prochaine question : **quelles commandes en mots la ligne de Calculs accepte** (suite de la décision 21), puis les n° 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -176,6 +176,17 @@ l'Atelier, pour des maths bien écrites.
     numériques** (`x ≈ 0,6823`), comme Fonctions (décision 15). Écartés : discriminant et étapes
     (décision 1), équations à paramètre, systèmes de 3 équations ou plus, équations
     différentielles.
+21. **La saisie** (« oui. pour 1 : je veux les deux », 2026-12-02) : **les deux** — des
+    **commandes en mots** dans la ligne de Calculs, comme à l'Atelier (`résoudre x² = 4`), ET les
+    **cases propres à chaque application** (Résoudre : équation + intervalle ; Fonctions :
+    `f(x) = …` ; Suites : formule + premier terme). Liste des commandes acceptées : à trancher.
+    **Raccourcis** (`sqrt` → √, `pi` → π, `>=` → ≥), **complétion** des noms de fonctions, **refus
+    qui expliquent** (« écris ln(x) avec des parenthèses »). **Modèles à trous** pour toute fonction
+    à plusieurs nombres (`C(▢ ; ▢)`, ▢/▢, `∫ de ▢ à ▢`). **Reprendre un calcul** : ↑ ↓ à
+    l'ordinateur ; toucher une ligne de l'historique propose exacte → réponse, approchée → réponse
+    (décision 7) et « reprendre le calcul » (la remet dans la saisie). **Pas d'`Ans` implicite**
+    (`+3` en début de ligne ≠ `Ans + 3`, sinon « − » et « + » se comporteraient autrement,
+    décision 12) : on tape `Ans` ou on touche la ligne précédente.
 
 ## Choix à faire (un par un, avec David)
 
@@ -188,7 +199,8 @@ l'Atelier, pour des maths bien écrites.
    niveau, [guides-calculatrices-taches.md](guides-calculatrices-taches.md) et
    [guides-calculatrices-progress.md](guides-calculatrices-progress.md) § Liste des tâches) ;
    graphique au collège ou non.
-6. **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
+6. ~~La saisie~~ → décision 21 (reste la liste des commandes en mots). Ancien texte :
+   **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
    Complétion, modèles à trous, rappel ↑ ↓ ?
 7. ~~Exact, approché ou les deux~~ → décision 14.
 8. **Les réglages** : degrés / radians, nombre de chiffres, notation scientifique, mode examen…
