@@ -17,6 +17,7 @@ import { differentiateN } from '../../differentiation';
 import { func, variable } from '../../factory';
 import { isDerivativeFunction, isFunction, isInverseFunction, isVariable } from '../../guards';
 import { mapNode } from '../../transforms';
+import { sequenceTermsAsCalls } from './session-sequences';
 
 // =============================================================================
 // Constantes
@@ -102,7 +103,9 @@ export function withSessionFunctions(node: MathNode, state: EvalState | undefine
 	if (state === undefined) return node;
 	const functions = state.functions;
 	if (Object.keys(functions).length === 0) return node;
-	const called = mapNode(node, (n) => {
+	// `u_{n+1}` d'une suite d'abord écrit `u(n+1)` : sinon la lettre u seule devenait
+	// sa formule et l'indice restait derrière (`2n+1_{n+1}`)
+	const called = mapNode(sequenceTermsAsCalls(node, state), (n) => {
 		if (!isVariable(n) || state.bindings.has(n.name)) return n;
 		const definition = functions[n.name];
 		return definition?.parameters.length === 1

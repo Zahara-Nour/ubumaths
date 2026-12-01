@@ -37,7 +37,11 @@ _Mis à jour le 2026-11-30, après #3495._
   COMMITÉ ; commitlint : corps ≤ 100 colonnes, sujet en minuscule ; `MM` après un commit = index
   laissé par lint-staged → `git restore --staged` ; sonder par `execute` / `runInput`, jamais
   `pnpm math` ; un nouvel écart s'inscrit sur `main`, pas dans le worktree.
-- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3495 est retiré).
+- **Worktree / branche** : `ubumaths-wt-registre-reference`, `feat/registre-reference-suites` :
+  famille « suites » ÉCRITE et relue (phase 0 validée le 2026-12-01, détail en fin de journal),
+  PR à ouvrir ou ouverte — vérifier `gh pr list --head feat/registre-reference-suites`. Ensuite :
+  PR « n entier » avec sa phase 0 (`.variations` d'une suite, `.résoudre` en n entier), puis
+  `pnpm math`. À dire à David : flottants d'une récurrence montrés comme exacts (`u(60)`).
 
 ---
 
@@ -2315,3 +2319,123 @@ niveau lycée »** → fonctions nommées, l'étape se fait.
 - **Suite serveur entière** après `merge origin/main` : 74 556 verts, 2 échecs de délai (5 s)
   dans `scripts/__tests__` (`ci-integration-exclusions`, `ci-lint-fichiers`), machine très chargée
   (charge 38), sans lien avec la PR. `check:incremental` 0, `docs:check-a-jour` vert.
+
+## Famille « suites » au registre — phase 0 (2026-11-30, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference`, branche `feat/registre-reference-suites`. Lu :
+`docs/systeme/atelier.md` (suites, noms indicés), `atelier/__tests__/suites*.test.ts`, décisions
+S1 à S4 du 2026-10-04 (`docs/archive/wip/atelier-grapheur-phase0.md` §5).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 75 lignes, supprimée)
+
+**Définir.**
+
+| Ligne                              | Registre aujourd'hui             | Atelier                                     |
+| ---------------------------------- | -------------------------------- | ------------------------------------------- |
+| `u(n) = 2n+1`                      | u définie, une fonction de n     | u définie, une suite explicite              |
+| `u(n+1) = 0,5u(n)+3`               | `faux`                           | u définie, une récurrence, u₀ = 0           |
+| `u_n = 2n+1`, `u_{n+1} = 0,5u_n+3` | `faux`                           | **`faux`** aussi                            |
+| `u(0) = 3` (après la récurrence)   | `faux`                           | **`faux`** (u₀ se règle dans la carte)      |
+| `u_0 = 3` (après la récurrence)    | `faux`                           | refus « u est une suite : u_0 désigne… »    |
+| `u(n+2) = u(n+1)+u(n)`             | `faux`                           | `faux`                                      |
+| `u(n) = u(n-1)+2`                  | refus « … à partir d'elle-même » | suite en erreur (« Seul u(n) est accepté ») |
+
+**Les termes.**
+
+| Ligne (u(n) = 2n+1 sauf mention) | Registre aujourd'hui                 | Atelier                                             |
+| -------------------------------- | ------------------------------------ | --------------------------------------------------- |
+| `u(5)`                           | `11`                                 | `11`                                                |
+| `u_5`, `u_{12}`, `u_3 + 1`       | **`u_5`, `u_{12}`, `u_3 + 1`**       | `11`, `25`, `8`                                     |
+| `u(2,5)`                         | **`6`**                              | refus « Le rang de u doit être un entier positif… » |
+| `u(-1)`                          | `-1`                                 | `-1` (récurrence : refus)                           |
+| `u(5)`, `u_5` (récurrence)       | **« Fonction inconnue : u »**, `u_5` | `5,8125`                                            |
+| `u(100000)` (récurrence)         | « Fonction inconnue »                | refus « limité aux 1000 premiers termes »           |
+| `u_5 = 11`                       | **`faux`**                           | refus « u_5 désigne son terme de rang 5 »           |
+
+**Les commandes.**
+
+| Ligne                              | Registre aujourd'hui                                                      | Atelier                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `.variations u` (2n+1, n²−4n, 1/n) | étude de la FONCTION de n sur ℝ (dérivée, limite en −∞, minimum en n = 2) | la même                                                                   |
+| `.variations u` ((-1)^n)           | « f'(n) = ln(−1)(−1)ⁿ », non déterminé                                    | le même                                                                   |
+| `.variations u_n`                  | **étude de `2n+1_n`, « constante »**                                      | refus « u_n n'est pas une variable »                                      |
+| `.simplifier u_{n+1}-u_n`          | **`2n+1_{n+1} − 2n+1_n`** (charabia)                                      | **le même charabia**                                                      |
+| `.simplifier u(n+1)-u(n)`          | `2`                                                                       | `2`                                                                       |
+| `.simplifier u(n+1)/u(n)` (3·2ⁿ)   | `2`                                                                       | `2ⁿ⁺¹/2ⁿ`                                                                 |
+| `.limite u en +∞` ((2n+1)/(n+3))   | `2`                                                                       | `lim u_n = 2`                                                             |
+| `.limite u` (sans point)           | refus « Il manque le point »                                              | le même refus                                                             |
+| `.résoudre u(n) = 4`               | `S = {3/2}`                                                               | `S = {3/2}`                                                               |
+| `.résoudre u(n) > 100`             | `S = ]99/2 ; +∞[`                                                         | le même                                                                   |
+| `.résoudre u_n = 11`               | « Je ne sais pas encore… »                                                | refus « u_n n'est pas une variable »                                      |
+| `.résoudre u(n) = 5` (récurrence)  | « Je ne sais pas encore… »                                                | refus « u est une suite récurrente : les commandes ne s'en servent pas… » |
+| `.variations u` (récurrence)       | **étude de la lettre u, « croissante »**                                  | étude non conclue de 0,5u(n)+3                                            |
+| `v(n) = u(n)+1` (u récurrence)     | v définie                                                                 | v en erreur, en français                                                  |
+| `.fns` (u explicite)               | « Fonctions : u(n) = 2n+1 »                                               | « Aucune fonction… » (u est une suite)                                    |
+
+### Comportements proposés
+
+- **N1** `u(n+1) = 0,5u(n)+3` tapée au registre définit une récurrence (ordre 1, comme l'Atelier).
+- **N2** `u_5`, `u_{12}`, `u_3 + 1` répondent le terme (`11`, `25`, `8`), suite explicite ou
+  récurrence ; `u(5)` d'une récurrence aussi (`5,8125`).
+- **N3** `u_n`, `u_{n+1}` se lisent `u(n)`, `u(n+1)` dans les commandes quand u est une suite :
+  `.simplifier u_{n+1}-u_n` → `2` (fin du charabia), `.résoudre u_n = 11` → `S = {5}`.
+- **L1** Une fonction de la lettre n est une SUITE : `u(2,5)` refusé comme dans l'Atelier.
+- **L2** `u(5) = 11` reste un test (`vrai`).
+- **E1** Récurrence dans une commande (`.résoudre`, `.variations`, `.limite`, `.dériver`…) : le
+  refus de l'Atelier, plus jamais l'étude de la lettre u.
+- **E2** `u(100000)` d'une récurrence : « limité aux 1000 premiers termes » ; ordre 2 et
+  `u(n) = u(n-1)+2` : refus clair.
+- **Questions à David** : premier terme d'une récurrence (pas de carte dans la calculatrice) ;
+  `u_n = …` qui définit ; `.variations` d'une suite sur les entiers ; `.résoudre` en n entier ;
+  `.limite u` sans point.
+
+### Réponses de David (2026-12-01 : recos demandées, puis « oui »)
+
+- **Premier terme** : `u(n+1) = 0,5u(n)+3 avec u(0) = 3` sur une ligne, et `u(0) = 3` tapé seul
+  quand u est déjà une récurrence ; sans rien, u₀ = 0. Seul le rang de départ pose le premier
+  terme : `u(5) = 11` reste un test.
+- **`u_n = 2n+1`, `u_{n+1} = 0,5u_n+3` définissent**, au registre ET dans l'Atelier, même PR.
+- **`.limite u` sans point** d'une suite : la limite en +∞, registre et Atelier.
+- **Découpage** : une PR pour cette famille (définir, premier terme, termes, `u_n` lue dans les
+  commandes, refus des récurrences, `.limite u`) ; **ensuite une PR « n entier »** avec sa phase 0
+  (`.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n entier). En
+  attendant, la réponse « fonction sur ℝ » d'une suite explicite reste, inscrite aux écarts.
+
+### Écriture (2026-12-01)
+
+- **Tests d'abord** : `atelier/__tests__/suites-registre.test.ts`, 40 rouges sur les 50 cas de
+  départ avant le code ; 74 après la revue (24 de revue, 21 vérifiés rouges avant correctif).
+- **`cli/core/session-sequences.ts`** (neuf, agent `mathast-expert`) : lecture de
+  `u(n+1) = … avec u(0) = 3`, de `u_n = …` (récrite `u(n) = …`), du premier terme tapé seul ;
+  termes (`u_5` → `u(5)`, récurrence itérée en flottant, 15 chiffres, 1000 termes) ; `u_{n+1}`
+  lue `u(n+1)` dans les commandes (appelé par `withSessionFunctions` : c'était la source du
+  charabia `2n+1_{n+1}`, au registre comme dans l'Atelier) ; refus.
+- **État** : `EvalState.recurrences` (corps, premier rang, premier terme), à côté de
+  `functions` ; une suite explicite reste une fonction de la lettre n. Le registre ne reçoit
+  jamais de récurrence de l'Atelier (`syncEngine` ne les lie pas).
+- **Atelier** (`calcul.ts`, `limit.ts`) : `u_n = …` / `u_{n+1} = …` définissent, premier terme
+  par `avec u(0) = 3` ou `u(0) = 3` seul (`recurrenceFirstTerm`), `.limite u` sans point. Les
+  lecteurs de texte sont ceux du registre.
+- **Vigilance tenue** : `u_n` tapée seule sur une ligne de calcul répond toujours `u_n`
+  (`noms-indices-suites.test.ts`) ; seuls les termes à rang entier deviennent des appels.
+
+### Revue et vérifications (2026-12-01)
+
+- **`code-reviewer` Opus** (145 lignes comparées avec `origin/main`, registre et Atelier) :
+  aucune ligne d'avant cassée (inconnues indicées, `avec` des hypothèses, `f(0) = 3` d'une
+  fonction, `\mu_3`, `u_3(2)`). Corrigés d'après elle, test rouge d'abord : `u'(3)`, `u''(2)`,
+  `u^{-1}(3)` d'une récurrence répondaient le TERME (refus : « « u » est une suite : elle ne se
+  dérive pas. ») ; `.def u(n) = …` et `.undef u` refusés après une récurrence ; `f(n+1) = 2f(n)`
+  remplaçait une fonction de x, `a_n = 3` une valeur, sans rien dire (refus de l'Atelier) ;
+  premier terme non vérifié (`u(0) = x`) ; Atelier : `avec u(0)=1/3` refusé laissait la carte
+  créée ; `.limite u` d'une récurrence ; `v_n` dans le corps d'une récurrence.
+- **Écarts attendus avec `main`** : `x_n = 3` passe de `faux` à « x est réservé » ; avec `a(x)`
+  définie, `.résoudre a_1+2=5` lit `a(1)` comme l'Atelier.
+- **Laissés, dits à David** : les termes d'une récurrence sont des flottants montrés comme
+  exacts (`u(60)` de `2u(n)`, `u(0) = 1` → `1152921504606850000`, sans `≈`), dans l'Atelier
+  aussi, antérieur ; `.résoudre u_n = 11` répond `S = {5}` au registre et « u_n n'est pas une
+  variable » dans l'Atelier ; `a(n) = 3` tapée directement remplace une valeur `a` sans rien
+  dire (antérieur, `.def`) ; `.fns` ne liste pas les récurrences ; `v(n) = u(n)+1` avec u
+  récurrente n'est refusée qu'au calcul.
+- **Laissé (cas fabriqué)** : récurrence au rang 1, puis explicite, puis récurrence : le
+  registre repart au rang 0, l'Atelier garde le rang 1.

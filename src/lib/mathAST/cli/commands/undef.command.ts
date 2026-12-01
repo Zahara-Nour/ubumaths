@@ -75,6 +75,11 @@ export class UndefCommand extends BaseCommand {
 		}
 
 		// Check if function exists
+		// Une suite récurrente se retire comme une fonction
+		if (ctx.evalState.recurrences.delete(funcName)) {
+			return { success: true, output: `${colors.bold(funcName)} est retirée.` };
+		}
+
 		if (!hasFunction(ctx.evalState, funcName)) {
 			return {
 				success: false,
