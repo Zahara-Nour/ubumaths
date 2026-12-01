@@ -1,29 +1,33 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) mergée ; prochaine PR : A6
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) mergée ; A6 écrite sur sa branche, PR à ouvrir
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3578 (A5, la pochette)._
+_Mis à jour le 2026-12-01, PR A6 écrite, commitée et poussée sur sa branche, PAS encore ouverte._
 
 - **État** : A1 à A5 mergées. A5 = #3578 : l'affichage voyage dans la pochette (`pouch`, fermée
   pour la mémoire ; `pouchOf` / `toPouch` dans `atelier/pouch.ts` ; `setPouch` ; une valeur
   pilotable porte `steerable` ; `ObjectMemoryOwner.pouch(next, previous, cause)`). Séparateur des
   morceaux mergé (#3574). Rien de déployé depuis #3540 (aucun `deploy:prod` demandé).
-- **Prochaine action** : PR **A6** — les modules voisins (`formula.ts`, `construction.ts`,
-  `measures.ts`, `engine.ts`, `calcul.ts`, `figure-sync.ts`, `reciprocal.ts`) reçoivent la mémoire
-  au lieu de l'`Atelier` (`#host`) ; prêt du rangement facultatif ; test de garde de fin d'étape A
-  (plus aucune écriture directe de la liste dans `atelier.svelte.ts` — il en reste UNE,
-  `reciprocalOn`). Worktree à créer depuis `origin/main`.
+- **Prochaine action** : finir la PR **A6** (section « PR A6 » en fin de journal : tout y est).
+  Écrite, revue (`code-reviewer` Opus : aucune différence de comportement, 3 mineurs corrigés),
+  `check:incremental` 0 erreur, cliquet tenu, suite serveur entière verte (2 tests chronométrés
+  tombés sous charge, verts rejoués seuls), 1 005 tests navigateur verts, `origin/main` fusionné
+  (avec la ligne `Doc-inchangée:`), écran vérifié (38 scénarios verts). **Reste** : PR ouverte,
+  `pnpm pr:merger <n>` lancé — vérifier `MERGED`, puis découper l'étape B.
+- **Tranché le 2026-12-01 (« je te suis ») — NE PAS reposer** : l'unité d'angle est dans le
+  rangement prêté (écrit dans l'ADR 0048) ; le mot « pochette » entre dans `CONTEXT.md` (fait).
+  Dit à David, sans objection : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures
+  directes et non une ; l'`Atelier` avance encore le compteur.
 - **Tranché le 2026-12-01 (« ok pour A et A ») — NE PAS reposer** : une VRAIE pochette (pas des
   champs à plat) ; les bornes du curseur DANS la pochette, la mémoire dit seulement « pilotable ».
   Section « PR A5 » en fin de journal.
-- **Posé à David le 2026-12-01, SANS réponse (à reposer)** : le mot « pochette » (`pouch`) entre-t-il
-  dans `CONTEXT.md`, ou un autre mot ? Dit à David, sans demande de sa part : `plottedWith` ne suit
-  pas un renommage et ne se range pas ; pas de test du changement de genre `(AB)` avec une pochette
-  réglée ; `capital-pairs-typst-empreinte.test.ts` dépasse ses 5 s en CI chargée (lot relancé).
+- **Dit à David, sans demande de sa part** : `plottedWith` ne suit pas un renommage et ne se
+  range pas ; pas de test du changement de genre `(AB)` avec une pochette réglée ;
+  `capital-pairs-typst-empreinte.test.ts` dépasse ses 5 s en CI chargée (lot relancé).
 - **Répondu par David le 2026-12-01 — NE PAS reposer** : attendu de la vérif « sur » mis à jour
   (« 1 oui ») ; le rangement prêté porte `listEntries` (« 3 oui », écrit dans l'ADR 0048) ;
   worktree `ubumaths-wt-registre-reference` supprimé (« 4 supprime »).
@@ -88,7 +92,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de A5 retiré au merge) ; A6 : en créer un.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-a6` / `feat/registre-reference-a6`.
 
 ---
 
@@ -3328,3 +3332,58 @@ atelier-proprietes atelier-annuler` : 40 verts (les 6 d'`atelier-annuler` rouges
 - Une liste redéfinie par sa carte perd `plottedWith` (`update` ne le reportait pas) : gardé tel
   quel, identique.
 - Le mot « pochette » (`pouch` dans le code) n'est toujours pas dans `CONTEXT.md`.
+
+## PR A6 — les calculateurs voisins reçoivent la mémoire, fin de l'étape A (2026-12-01)
+
+Go de David (« go ») sur le découpage validé. Aucune question de comportement.
+
+### Écriture
+
+- **Six calculateurs** (`engine.ts`, `construction.ts`, `measures.ts`, `reciprocal.ts`,
+  `formula.ts`, `figure-sync.ts`) : le paramètre `atelier: Atelier` devient `memory: ObjectMemory`
+  (renommage par script, hors chaînes et commentaires). Leurs appelants passent `atelier.memory`
+  (accesseur neuf) : 74 appels de code, 146 de tests, basculés en suivant le vérificateur de types
+  — `ObjectMemory` a des champs privés, TypeScript refuse un `Atelier` à sa place, donc les caches
+  de `engine.ts` (rangés par mémoire) ne peuvent pas recevoir deux identités.
+- **`ObjectMemory`** : plus de `#host` ; `new ObjectMemory({ store?, owner? })`, rangement par
+  défaut `plainStore()` (le prêt facultatif de l'ADR 0048), propriétaire par défaut `NO_POUCH`.
+  Descendus : `reciprocalOutcome`, `setReciprocalOn`, `sweep` (déplacé tel quel), `angleUnit` /
+  `setAngleUnit`.
+- **`reciprocal-command.ts`** (neuf) : `reciprocalCommand` et `reciprocalResult`, les deux gestes
+  qui créent la carte `f⁻¹` — sortis de `reciprocal.ts`, qui ne connaît plus l'`Atelier`.
+- **Écarts au plan, à dire à David** :
+  - `calcul.ts` GARDE l'`Atelier` (il crée des cartes, lit les modes de la console) et passe
+    `atelier.memory` aux calculateurs ; le journal le listait parmi les modules à basculer —
+    c'est l'étape C.
+  - Trois écritures directes, pas une : `reciprocalOn` (annoncée), la liste remise par `sweep`
+    (`this.items = saved`) et l'unité d'angle (`this.#angleUnit = unit`).
+  - **L'unité d'angle est rangée dans le rangement prêté** (`ObjectStore.angleUnit`, le `$state`
+    de l'Atelier) : choix fait seul, dans la ligne du prêt validé (réglage de calcul selon
+    l'ADR 0048, écran qui le suit). Confirmé par David (« je te suis »), écrit dans l'ADR.
+  - L'`Atelier` avance encore le compteur (`revision++`) après un réglage d'affichage sans
+    recalcul : la garde ne porte que sur la liste, la grille et l'unité d'angle.
+
+### Tests
+
+- `object-memory/__tests__/sans-atelier.test.ts` (neuf) : une mémoire SEULE, sans rangement prêté,
+  juge des objets qui se citent (valeur, fonction, suite), une réciproque et sa carte, une mesure
+  d'angle dans les deux unités, un relevé ; deux mémoires ne partagent rien. Gardes : aucun des
+  six calculateurs ni la mémoire ne cite `atelier.svelte`, même pour un type ; **garde de fin
+  d'étape A** (`directStoreWrites`) — prouvée rouge sur `origin/main`, où elle trouve
+  `items[index] =`, `this.items =` et `this.#angleUnit =`.
+- Trois tests qui disaient « jusqu'à A6, ne se juge pas ici » jugent maintenant : une formule de
+  la grille lit un objet de sa mémoire et le suit ; « Relancer » change le tirage ; même graine
+  restaurée, même tirage.
+
+### Revue et vérifications
+
+- **Revue `code-reviewer` (Opus)** : aucune différence de comportement (renommage comparé fichier
+  par fichier à `origin/main`, attentes des tests inchangées, chaque `#host` → `this` était une
+  délégation, caches de `engine.ts`, `setReciprocalOn`, `setAngleUnit`, `sweep`). Trois mineurs
+  corrigés : un commentaire périmé, la garde qui compte un accesseur par champ prêté (et dit ce
+  qu'elle ne voit pas : alias, champ d'objet, opérateur composé), un `void` de trop.
+- **Tests** : `check:incremental` 0 erreur ; cliquet tenu ; suite serveur entière (75 517 verts,
+  2 chronométrés tombés sous charge — `ci-integration-exclusions`, `ci-lint-fichiers` —, verts
+  rejoués seuls) ; 1 005 tests navigateur de l'Atelier.
+- **Écran** : `pnpm test:verifs atelier-cartes atelier-graphe atelier-geometrie
+atelier-reciproque atelier-annuler` : 38 verts.

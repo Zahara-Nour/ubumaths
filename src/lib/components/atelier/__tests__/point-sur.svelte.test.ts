@@ -58,7 +58,7 @@ function cardFor(container: HTMLElement, name: string): HTMLElement {
  * il ira dans les Propriétés de l'objet ; on lit le calcul en attendant.
  */
 function valueText(atelier: Atelier, name: string): string {
-	return figureSummaryOf(atelier, name)?.text ?? '';
+	return figureSummaryOf(atelier.memory, name)?.text ?? '';
 }
 /** La nature d'un objet de la figure (plus montrée sur la carte, cf. `valueText`). */
 function natureOf(atelier: Atelier, name: string): string {
@@ -106,7 +106,7 @@ describe('la carte d’une intersection', () => {
 		const card = cardFor(container, 'E');
 		expect(card.querySelector('.etat')?.textContent?.trim()).toBe('en attente');
 		expect(card.querySelector('.message')?.textContent?.trim()).toBe('c et k ne se coupent pas.');
-		expect(figureSummaryOf(atelier, 'E')).toBeNull();
+		expect(figureSummaryOf(atelier.memory, 'E')).toBeNull();
 	});
 });
 

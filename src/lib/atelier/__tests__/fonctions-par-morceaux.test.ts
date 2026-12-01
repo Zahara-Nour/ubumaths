@@ -416,7 +416,7 @@ describe('Géométrie : la courbe se trace morceau par morceau', () => {
 	/** Le tracé SVG de la courbe `label` (chemin et ronds aux coupures). */
 	function drawn(atelier: Atelier, label: string) {
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		const element = target.figure
 			.getAllElements()
 			.find((el) => el.visible && el.type === 'function' && el.label === label);

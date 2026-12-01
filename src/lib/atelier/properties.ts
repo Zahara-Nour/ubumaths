@@ -96,7 +96,7 @@ function valueRows(atelier: Atelier, object: ValueObject): PropertyRow[] {
  */
 function definitionSetOf(atelier: Atelier, object: FunctionObject): string | null {
 	const chosen = intervalDomainOf(object);
-	const substituted = substitutedAstOf(atelier, object.name);
+	const substituted = substitutedAstOf(atelier.memory, object.name);
 	if (!substituted.ok) return chosen === null ? null : intervalText(chosen);
 	const computed = computeDomain(substituted.ast, INTERNAL_LETTER);
 	if (computed.unresolved !== undefined && computed.unresolved.length > 0) {

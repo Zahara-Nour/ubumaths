@@ -24,12 +24,11 @@ import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
 	citedReciprocalInterval,
 	citesReciprocal,
-	reciprocalCommand,
 	reciprocalDefinitionRefusal,
 	reciprocalRefusalIn,
-	reciprocalResult,
 	withReciprocalNotation
 } from './reciprocal';
+import { reciprocalCommand, reciprocalResult } from './reciprocal-command';
 import {
 	validateName,
 	nameRejectionMessage,
@@ -581,20 +580,20 @@ function recurrenceTermsIn(
 			failure = `${name}(${n}) : le calcul est limité aux ${MAX_SEQUENCE_TERMS} premiers termes.`;
 			return whole;
 		}
-		const terms = termsOf(atelier, name, n);
+		const terms = termsOf(atelier.memory, name, n);
 		if (!terms.ok) {
 			failure = terms.message;
 			return whole;
 		}
 		// V159 : la valeur exacte tant qu'elle s'écrit (`1/9`, pas 0,111111111111111)
-		const exact = exactTermOf(atelier, name, n);
+		const exact = exactTermOf(atelier.memory, name, n);
 		if (exact !== null) return `(${toCustom(exact)})`;
 		approximate = true;
 		const term = terms.terms.find((t) => t.n === n);
 		if (term === undefined) {
 			// V160 : trop grand pour un flottant — la valeur approchée du terme exact,
 			// ou un refus qui le dit ; plus jamais « la suite diverge »
-			const large = termBeyondFloatOf(atelier, name, n, terms.terms.at(-1));
+			const large = termBeyondFloatOf(atelier.memory, name, n, terms.terms.at(-1));
 			if (!large.ok) {
 				failure = large.message;
 				return whole;
@@ -629,14 +628,14 @@ function recurrenceFirstTerm(session: CalcSession, input: string): CalcResult | 
 	if (term === null || !isFirstIndex(term.index)) return null;
 	const object = session.atelier.get(term.name);
 	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
-	const value = firstTermValue(session.atelier, term.termText.trim());
+	const value = firstTermValue(session.atelier.memory, term.termText.trim());
 	if (typeof value === 'string') return { kind: 'refus', message: value };
 	const set = session.atelier.setSequence(term.name, {
 		firstIndex: term.index,
 		firstTerm: term.termText.trim()
 	});
 	if (!set.ok) return { kind: 'refus', message: set.message };
-	syncEngine(session.atelier, session.engine);
+	syncEngine(session.atelier.memory, session.engine);
 	const updated = session.atelier.get(term.name) ?? object;
 	return { kind: 'definition', name: term.name, object: updated };
 }
@@ -939,7 +938,7 @@ function constructionLine(
 	}
 	const read = readConstruction(input, provenance);
 	if (read === null || !countsAsConstruction(atelier, read, input)) return null;
-	return builtLine(session, null, constructionFromText(atelier, input, provenance), {
+	return builtLine(session, null, constructionFromText(atelier.memory, input, provenance), {
 		definition: input.trim(),
 		provenance
 	});
@@ -990,7 +989,7 @@ function defineConstruction(
 		}
 	}
 	if (!read.ok) return { kind: 'refus', message: read.message };
-	const typed = specOfCall(read.call, kindsOf(atelier));
+	const typed = specOfCall(read.call, kindsOf(atelier.memory));
 	if (!typed.ok) return { kind: 'refus', message: typed.message };
 	const kind = objectKindOf(typed.spec);
 	if (existing !== undefined && existing.kind !== kind) return kindKeptRefusal(name, existing.kind);
@@ -1023,7 +1022,7 @@ function defineConstruction(
 	// PR 3 (L5) : plusieurs points sans k, une infinité de points communs, un couple
 	// pas encore coupé — rien n'est créé, la réponse dit quoi écrire (une ATTENTE,
 	// elle, crée l'objet)
-	const trial = constructionFromText(atelier, body, provenance);
+	const trial = constructionFromText(atelier.memory, body, provenance);
 	if (
 		!trial.ok &&
 		(trial.reason === 'ambiguous' || trial.reason === 'infinite' || trial.reason === 'unsupported')
@@ -1035,7 +1034,7 @@ function defineConstruction(
 			? atelier.create({ kind, name, definition: body }, provenance)
 			: atelier.update(name, body, provenance);
 	if (!done.ok) return { kind: 'refus', message: done.message };
-	syncEngine(atelier, session.engine);
+	syncEngine(atelier.memory, session.engine);
 	return { kind: 'definition', name, object: atelier.get(name) ?? done.object };
 }
 
@@ -1171,7 +1170,7 @@ function figureLine(session: CalcSession, input: string): CalcResult | null {
 			};
 		}
 		if (isConstruction(object)) {
-			return builtLine(session, object.name, constructionOf(atelier, object.name), null);
+			return builtLine(session, object.name, constructionOf(atelier.memory, object.name), null);
 		}
 		return object.kind === 'point' ? pointLine(session, object) : curveLine(atelier, object);
 	}
@@ -1518,7 +1517,8 @@ function replaceCalls(
 	session: CalcSession,
 	text: string,
 	name: string,
-	compose: (call: string) => string | null = (call) => expandCommandArgument(session.atelier, call)
+	compose: (call: string) => string | null = (call) =>
+		expandCommandArgument(session.atelier.memory, call)
 ): string | null {
 	const start = new RegExp(`(?<![A-Za-z_])${name}'*\\s*\\(`, 'g');
 	let result = '';
@@ -1585,11 +1585,11 @@ function expandedCalls(
 			// `f'(2)` : la dérivée développée par `expandInput`, puis réduite
 			// (sans quoi `2 a * 2` restait affiché)
 			if (!reduce) return node;
-			const derived = astOf(expandInput(session.atelier, toCustom(node)), 'url');
+			const derived = astOf(expandInput(session.atelier.memory, toCustom(node)), 'url');
 			if (derived === null) return node;
 			value = derived;
 		} else {
-			const body = substitutedAstOf(session.atelier, node.name, { forDerivation: true });
+			const body = substitutedAstOf(session.atelier.memory, node.name, { forDerivation: true });
 			if (!body.ok) return node;
 			value = substitute(body.ast, { [INTERNAL_LETTER]: node.args[0] }, { maxIterations: 1 });
 		}
@@ -1734,7 +1734,7 @@ function parameterizedLine(session: CalcSession, text: string): ParameterizedLin
 	// `f` seul : son expression, comme pour une fonction prête (`2x`)
 	const alone = parameterized.find((o) => o.name === text.trim());
 	if (alone !== undefined) {
-		const body = substitutedAstOf(session.atelier, alone.name, { forDerivation: true });
+		const body = substitutedAstOf(session.atelier.memory, alone.name, { forDerivation: true });
 		return { kind: 'text', text: body.ok ? toCustom(body.ast) : text };
 	}
 	const ast = astOf(text, 'url', session.atelier.functionNames);
@@ -1805,7 +1805,9 @@ function substituteNames(
 			continue;
 		}
 		const pending = object.status === 'pending';
-		const expression = expressionOf(session.atelier, object.name, { forDerivation: pending });
+		const expression = expressionOf(session.atelier.memory, object.name, {
+			forDerivation: pending
+		});
 		if (!expression.ok) continue;
 
 		// Les APPELS d'abord : sinon le `f` seul de `f(2x)` serait remplacé, et
@@ -2228,7 +2230,7 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 		if (object.mode === 'recurrence') {
 			return { kind: 'refus', message: recurrenceInCommandMessage(sequence) };
 		}
-		const body = substitutedAstOf(atelier, sequence);
+		const body = substitutedAstOf(atelier.memory, sequence);
 		if (!body.ok || object.status !== 'ok') return null;
 		const answer = sequenceVariations(sequence, body.ast, object.firstIndex);
 		if (!answer.ok) return { kind: 'refus', message: answer.message };
@@ -2254,7 +2256,7 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 			: parseCommandExpression(substituted.replace(/<-/g, '< -')).ast;
 	if (relation === undefined || !isRelation(relation)) return null;
 	const bodies = names.flatMap((n) => {
-		const body = substitutedAstOf(atelier, n);
+		const body = substitutedAstOf(atelier.memory, n);
 		const card = atelier.get(n);
 		const startsAt = card?.kind === 'sequence' ? card.firstIndex : 0;
 		return body.ok ? [{ name: n, body: body.ast, startsAt }] : [];
@@ -2471,7 +2473,7 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 
 	// `.variations f⁻¹` : f sans réciproque, le refus de `.réciproque f`
 	if (known.name !== 'reciprocal') {
-		const inverse = reciprocalRefusalIn(session.atelier, typedArgument);
+		const inverse = reciprocalRefusalIn(session.atelier.memory, typedArgument);
 		if (inverse !== null) return { kind: 'refus', ...inverse };
 	}
 	// `.réciproque f [sur I]` lit un NOM de fonction : avant la substitution des
@@ -2546,10 +2548,10 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 		radiansInText(text, session.atelier.functionNames);
 	const substitute = (text: string): string | null =>
 		inRadians(
-			!text.includes("'") && !citesReciprocal(session.atelier, text)
+			!text.includes("'") && !citesReciprocal(session.atelier.memory, text)
 				? substituteNames(session, text)
-				: (expandCommandArgument(session.atelier, text) ??
-						substituteNames(session, expandInput(session.atelier, text)))
+				: (expandCommandArgument(session.atelier.memory, text) ??
+						substituteNames(session, expandInput(session.atelier.memory, text)))
 		);
 	// `.limite EXPR en POINT` : lue AVANT la substitution des noms — `en 0 à
 	// droite` n'est pas une expression, et `a` (une valeur) y est le mot `à`
@@ -2639,7 +2641,7 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 	const substituteArgument =
 		name === 'eval'
 			? (text: string): string | null =>
-					!text.includes("'") && !citesReciprocal(session.atelier, text)
+					!text.includes("'") && !citesReciprocal(session.atelier.memory, text)
 						? inRadians(substituteNames(session, text, true))
 						: substitute(text)
 			: substitute;
@@ -2717,7 +2719,7 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 		typedArgs !== null &&
 		finalArgs !== null
 			? citedReciprocalInterval(
-					session.atelier,
+					session.atelier.memory,
 					typedArgs.expression,
 					(name === 'eval' ? evalAssignment?.name : finalArgs.variable) ?? INTERNAL_LETTER,
 					(typed) =>
@@ -3765,7 +3767,7 @@ function latexName(name: string): string {
  * (carte `f⁻¹` comprise), décimaux à la française.
  */
 export function runReciprocal(session: CalcSession, name: string): CalcResult {
-	syncEngine(session.atelier, session.engine);
+	syncEngine(session.atelier.memory, session.engine);
 	return resultWithDecimalComma(
 		reciprocalResult(session.atelier, name, undefined, `.réciproque ${name}`)
 	);
@@ -3855,7 +3857,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'atelier : écrits `f^{-1}`, la
 	// réciproque que lisent les parseurs (décision (1) de David, 2026-10-13)
 	// `ln\left(x\right)` de MathLive : ln de x, pas l·n·(x) (`withLatexFunctionNames`)
-	const written = withReciprocalNotation(session.atelier, withLatexFunctionNames(text.trim()));
+	const written = withReciprocalNotation(
+		session.atelier.memory,
+		withLatexFunctionNames(text.trim())
+	);
 	if (written === '') return { kind: 'vide' };
 	// `cos(60°)`, `\cos(60^{\circ})` : l'unité degré, avant toute lecture (`degrees.ts`).
 	// Une commande le fait sur son argument de calcul (`runCommand`) : les
@@ -3889,9 +3894,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		if (bare !== null) return { kind: 'refus', message: bare };
 		if (EVENT_PROBABILITY.test(input)) return eventProbability(session.atelier, input);
 		// `f⁻¹(5)` : f sans réciproque, ou 5 hors de l'ensemble de départ de f⁻¹
-		const defined = reciprocalDefinitionRefusal(session.atelier, input);
+		const defined = reciprocalDefinitionRefusal(session.atelier.memory, input);
 		if (defined !== null) return { kind: 'refus', message: defined };
-		const inverse = reciprocalRefusalIn(session.atelier, input, provenance);
+		const inverse = reciprocalRefusalIn(session.atelier.memory, input, provenance);
 		if (inverse !== null) return { kind: 'refus', ...inverse };
 		// Une fonction de la grille (`mediane(L)`, `médiane(L)`, `nb.si(…)`) : le
 		// moteur la recopiait sans la calculer, ou lisait « diane » (2026-10-15)
@@ -3918,7 +3923,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		}
 	}
 
-	syncEngine(session.atelier, session.engine);
+	syncEngine(session.atelier.memory, session.engine);
 
 	// Entrée BRUTE : `runCommand` ne réécrit `π` qu'en argument d'une commande
 	// de calcul (`.filtrer L = π` lit une modalité), et l'écho reste ce qui a
@@ -3963,7 +3968,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		if (first !== null && !first.ok) return { kind: 'refus', message: first.message };
 		// Le premier terme vérifié AVANT de créer la carte : refusé, rien n'est créé (S1)
 		const firstValue =
-			first === null ? null : firstTermValue(session.atelier, first.value.termText.trim());
+			first === null ? null : firstTermValue(session.atelier.memory, first.value.termText.trim());
 		if (typeof firstValue === 'string') return { kind: 'refus', message: firstValue };
 		// Une suite se règle par son premier indice, pas par un ensemble
 		if (splitInterval(body, readingMode(provenance)).written !== null) {
@@ -3980,7 +3985,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			});
 			if (!set.ok) return { kind: 'refus', message: set.message };
 		}
-		syncEngine(session.atelier, session.engine);
+		syncEngine(session.atelier.memory, session.engine);
 		return result.kind === 'definition'
 			? { ...result, object: session.atelier.get(name) ?? result.object }
 			: result;
@@ -4048,7 +4053,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			session.atelier.setSequence(name, { mode: 'explicit' });
 		}
 		// L'objet a changé : le moteur doit le savoir pour le calcul suivant.
-		syncEngine(session.atelier, session.engine);
+		syncEngine(session.atelier.memory, session.engine);
 		return result;
 	}
 
@@ -4075,7 +4080,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// Lot 2, L4 : une mesure dans un calcul (`AM`, `aire(A, B, C)`, `2AE + 1`) est
 	// remplacée par sa valeur exacte, puis la ligne se calcule ; l'écho reste ce
 	// qui a été tapé. Une valeur approchée (un angle non remarquable) se dit « ≈ »
-	const measured = measuredText(session.atelier, input, provenance);
+	const measured = measuredText(session.atelier.memory, input, provenance);
 	if (!measured.ok) return { kind: 'refus', message: measured.message };
 	if (measured.changed) {
 		const line = computeInput(session, measured.text, provenance);
@@ -4171,7 +4176,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	if (line.kind === 'division-by-zero') {
 		return { kind: 'calcul', input, output: 'Erreur de calcul : Division par zéro' };
 	}
-	const expanded = expandInput(session.atelier, line.text);
+	const expanded = expandInput(session.atelier.memory, line.text);
 	const first = session.engine.execute(expanded);
 	// `(2\pi )[m]` : lue en LaTeX, la ligne refuse ses crochets — relue en `\unit{m}`
 	const rewritten = first.success ? expanded : latexUnitsWithPi(expanded);
@@ -4309,7 +4314,7 @@ export function promote(
 			{ kind: 'value', name: chosen, definition: result.measure.definition },
 			result.measure.provenance
 		);
-		if (created.ok) syncEngine(atelier, session.engine);
+		if (created.ok) syncEngine(atelier.memory, session.engine);
 		return created.ok ? { ...created, object: atelier.get(chosen) ?? created.object } : created;
 	}
 
@@ -4357,7 +4362,7 @@ export function promote(
 
 	const created = atelier.create({ kind, name: chosen, definition });
 	if (!created.ok) return created;
-	syncEngine(atelier, session.engine);
+	syncEngine(atelier.memory, session.engine);
 	// « Garder… » suit la même règle que la frappe : une fonction ou une suite
 	// gardée se voit tout de suite (décision de David, 2026-10-04)
 	if (tracedOnCreation(kind)) atelier.setPlotted(chosen, true);
@@ -4410,13 +4415,13 @@ function computeAction(
 	argument?: string
 ): ActionOutcome {
 	const { atelier, engine } = session;
-	syncEngine(atelier, engine);
+	syncEngine(atelier.memory, engine);
 
 	// Une fonction à paramètre (`f(x) = a x`) : son expression, a gardé en
 	// lettre — le bouton dit ce que dit la commande (Q4, David, 2026-10-14)
 	const object = atelier.get(name);
 	const parameters = object === undefined ? null : parametersOf(object);
-	const substituted = expressionOf(atelier, name, { forDerivation: parameters !== null });
+	const substituted = expressionOf(atelier.memory, name, { forDerivation: parameters !== null });
 	// Le message vient de l'objet : le panneau et l'action disent la même chose.
 	if (!substituted.ok) return { ok: false, message: substituted.message };
 	// « Résoudre f(x) = 0 » d'une fonction par morceaux : morceau par morceau,

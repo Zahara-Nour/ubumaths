@@ -64,7 +64,7 @@ export function curveNatureOf(atelier: Atelier, name: string): CurveNatureReadin
 	// Une construction (lot 2) : sa nature se lit sur son mot (`[AB]` est un segment)
 	const construction = constructionNatureOf(object);
 	if (construction !== null) return { label: construction };
-	const substituted = substitutedAstOf(atelier, name);
+	const substituted = substitutedAstOf(atelier.memory, name);
 	if (!substituted.ok) return null;
 	const nature = natureOfEquation(substituted.ast);
 	return nature === null ? null : LABELS[nature];

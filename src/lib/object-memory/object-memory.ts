@@ -7,15 +7,15 @@
  * et lui donne son rangement (`ObjectStore`) — l'Atelier y met son tableau
  * réactif, la mémoire y écrit sans savoir qu'il l'est.
  *
- * ⚠️ En chantier (`registre-reference`, étape A) : sorti de la classe `Atelier`
- * à comportement identique. Ici depuis A1 : les liens, la construction d'un objet
- * (`build`) et le recalcul des états (`recomputeAll`). Depuis A2 : créer, modifier,
- * renommer, supprimer, régler une suite. Depuis A3 : les listes et les textes de la
- * grille (cellules, titres, formules). Photo et restauration (A4), l'affichage (A5)
- * sont encore dans `atelier.svelte.ts`, la mise en forme et les diagrammes y restent.
- * Les calculateurs voisins (`engine.ts`, `construction.ts`, `measures.ts`,
- * `reciprocal.ts`, `formula.ts`) reçoivent encore l'`Atelier`
- * (`#host`) : ils recevront la mémoire en A6.
+ * Sortie de la classe `Atelier` à comportement identique (chantier
+ * `registre-reference`, étape A, close) : les liens, la construction d'un objet
+ * (`build`) et le recalcul des états (`recomputeAll`) ; créer, modifier, renommer,
+ * supprimer, régler une suite ; les listes et les textes de la grille ; ce qui se
+ * range et se restaure ; la pochette d'affichage, transportée sans être ouverte ;
+ * l'unité d'angle. Les calculateurs voisins (`engine.ts`, `construction.ts`,
+ * `measures.ts`, `reciprocal.ts`, `formula.ts`, `figure-sync.ts`) reçoivent la
+ * mémoire, jamais l'outil ; le prêt du rangement est facultatif (`plainStore`). Restent à
+ * l'Atelier : la pile d'annulation, la mise en forme, les diagrammes, les lois.
  */
 
 import {
@@ -38,7 +38,7 @@ import type {
 	Pouch,
 	ValueObject
 } from '#lib/atelier/types.ts';
-import type { Atelier } from '#lib/atelier/atelier.svelte.ts';
+import { DEFAULT_ANGLE_UNIT, type AngleUnit } from '#lib/atelier/angle-unit.ts';
 import {
 	derivativeOf,
 	displayName,
@@ -83,7 +83,8 @@ import {
 import {
 	citedReciprocalInterval,
 	citesReciprocal,
-	reciprocalOfFunction
+	reciprocalOfFunction,
+	type ReciprocalOutcome
 } from '#lib/atelier/reciprocal.ts';
 import type { Provenance } from '#lib/atelier/parse.ts';
 import {
@@ -395,6 +396,30 @@ export interface ObjectStore {
 	 * les garder d'un changement à l'autre — la grille les relit à chaque cellule.
 	 */
 	readonly listEntries: ReadonlyMap<number, readonly string[]>;
+	/**
+	 * L'unité des mesures d'angle : un réglage de calcul (ADR 0048, contexte de
+	 * calcul), rangé ici pour que l'écran de l'outil le suive. Écrit par
+	 * `setAngleUnit` seulement.
+	 */
+	angleUnit: AngleUnit;
+}
+
+/**
+ * Le rangement d'une mémoire à qui l'outil n'en prête pas (`pnpm math`, les
+ * tests) : tableau et tables ordinaires, entrées des colonnes relues à chaque lecture.
+ */
+export function plainStore(): ObjectStore {
+	return {
+		items: [],
+		revision: 0,
+		cells: new Map(),
+		titles: new Map(),
+		cellValues: new Map(),
+		get listEntries() {
+			return listEntriesOf(this.items);
+		},
+		angleUnit: DEFAULT_ANGLE_UNIT
+	};
 }
 
 /**
@@ -425,10 +450,16 @@ export interface ObjectMemoryOwner {
 /** Un outil sans affichage (`pnpm math`, les tests) : aucune pochette. */
 export const NO_POUCH: ObjectMemoryOwner = { pouch: () => undefined };
 
+/** Ce qu'un outil donne à sa mémoire en la créant ; rien n'est obligatoire. */
+export interface ObjectMemoryOptions {
+	/** L'outil qui tient les pochettes ; absent : aucune pochette (`NO_POUCH`). */
+	readonly owner?: ObjectMemoryOwner;
+	/** Le rangement prêté ; absent : la mémoire a le sien (`plainStore`). */
+	readonly store?: ObjectStore;
+}
+
 export class ObjectMemory {
 	readonly #store: ObjectStore;
-	/** L'outil qui porte cette mémoire, pour les calculateurs qui le lisent encore (jusqu'à A6). */
-	readonly #host: Atelier;
 	readonly #owner: ObjectMemoryOwner;
 
 	/**
@@ -450,10 +481,20 @@ export class ObjectMemory {
 	/** La grille réécrit une colonne nommée : la règle T2 ne s'applique pas à elle-même. */
 	#gridWriting = false;
 
-	constructor(store: ObjectStore, host: Atelier, owner: ObjectMemoryOwner) {
-		this.#store = store;
-		this.#host = host;
-		this.#owner = owner;
+	constructor(options: ObjectMemoryOptions = {}) {
+		this.#store = options.store ?? plainStore();
+		this.#owner = options.owner ?? NO_POUCH;
+	}
+
+	get angleUnit(): AngleUnit {
+		return this.#store.angleUnit;
+	}
+
+	/** Changer l'unité des angles recalcule les mesures d'angle (`T = angle(…)`). */
+	setAngleUnit(unit: AngleUnit): void {
+		if (unit === this.#store.angleUnit) return;
+		this.#store.angleUnit = unit;
+		this.recomputeAll();
 	}
 
 	/**
@@ -571,7 +612,7 @@ export class ObjectMemory {
 			const object = this.get(name);
 			if (object === undefined) return 'waiting';
 			if (object.kind !== 'value') return new Map();
-			const substituted = substitutedAstOf(this.#host, name);
+			const substituted = substitutedAstOf(this, name);
 			if (!substituted.ok) return object.status === 'ok' ? new Map() : 'waiting';
 			values.set(name, substituted.ast);
 		}
@@ -1438,7 +1479,7 @@ export class ObjectMemory {
 		const deps = new Map<string, string[]>();
 		// Décision d : l'ensemble hérité des fonctions citées (`g(x) = f(x) + 1`)
 		const intervals = citedIntervals(this.items, this.functionNames, (text, others) =>
-			citedReciprocalInterval(this.#host, text, INTERNAL_LETTER, others)
+			citedReciprocalInterval(this, text, INTERNAL_LETTER, others)
 		);
 		// L'objet cité avec l'ensemble hérité de CE passage : `#inheritIntervals` ne
 		// le range qu'à la fin, et `j = g(3)` (g(x) = f(x) + 1) le lirait en retard
@@ -1487,7 +1528,7 @@ export class ObjectMemory {
 							)
 						);
 			if (!ownError.get(o.name) && construction !== null) {
-				const typed = specOf(o.definition, o.provenance ?? 'url', kindsOf(this.#host));
+				const typed = specOf(o.definition, o.provenance ?? 'url', kindsOf(this));
 				if (typed !== null && !typed.ok) {
 					ownError.set(o.name, typed.message);
 					miswritten.add(o.name);
@@ -1710,7 +1751,7 @@ export class ObjectMemory {
 		const names = new Set<string>();
 		for (const o of this.items) {
 			if (!isValue(o) || o.status !== 'ok') continue;
-			const read = substitutedAstOf(this.#host, o.name);
+			const read = substitutedAstOf(this, o.name);
 			if (read.ok && hasBareAngle(read.ast)) names.add(o.name);
 		}
 		this.#angles = { revision: this.revision, names };
@@ -1785,7 +1826,7 @@ export class ObjectMemory {
 		if (this.#measuring.has(object.name)) return null;
 		this.#measuring.add(object.name);
 		try {
-			const read = measuredText(this.#host, object.definition, provenance);
+			const read = measuredText(this, object.definition, provenance);
 			memo.set(object.name, read);
 			return read;
 		} finally {
@@ -1811,7 +1852,7 @@ export class ObjectMemory {
 		}
 		this.#measuringTexts.add(key);
 		try {
-			return measuredText(this.#host, text, provenance);
+			return measuredText(this, text, provenance);
 		} finally {
 			this.#measuringTexts.delete(key);
 		}
@@ -1871,7 +1912,7 @@ export class ObjectMemory {
 		if (this.#measuring.has(object.name)) return null;
 		this.#measuring.add(object.name);
 		try {
-			const tree = measuredAst(this.#host, object.definition, provenance, this.functionNames);
+			const tree = measuredAst(this, object.definition, provenance, this.functionNames);
 			const ast = tree.ok ? tree.ast : null;
 			this.#astMemo.byName.set(object.name, ast);
 			return ast;
@@ -1894,7 +1935,7 @@ export class ObjectMemory {
 		if (this.#measuringTexts.has(key)) return { ok: false, message: CIRCULAR };
 		this.#measuringTexts.add(key);
 		try {
-			return measuredAst(this.#host, text, provenance, this.functionNames);
+			return measuredAst(this, text, provenance, this.functionNames);
 		} finally {
 			this.#measuringTexts.delete(key);
 		}
@@ -1945,7 +1986,7 @@ export class ObjectMemory {
 				(o.kind !== 'value' && WRITTEN_ANGLE.test(o.definition)) ||
 				this.#refsOf(o).some((r) => this.angleQuantities().has(r.name));
 			if (!cites) return;
-			const tree = substitutedAstOf(this.#host, o.name);
+			const tree = substitutedAstOf(this, o.name);
 			if (!tree.ok) return;
 			// Choix prudent (David, 2026-10-18 : un angle est une grandeur) : une fonction,
 			// une suite ne prennent pas un angle BRUT — son cosinus, si
@@ -1978,6 +2019,56 @@ export class ObjectMemory {
 	}
 
 	/**
+	 * Relever (`.relever`) : poser tour à tour chaque définition de `name`, tout
+	 * recalculer et lire ce qu'il faut — `null` pour un pas refusé. La liste est
+	 * ensuite rendue EXACTEMENT telle qu'elle était, tous les objets et pas
+	 * seulement `name` (l'outil a pu changer une pochette en chemin : un curseur
+	 * élargi par une valeur posée hors de ses bornes).
+	 */
+	sweep<T>(name: string, definitions: readonly string[], read: () => T): (T | null)[] {
+		if (this.get(name) === undefined) return [];
+		// Une copie du TABLEAU suffit : un objet n'est jamais modifié en place,
+		// `update` le remplace. ⚠️ Pas `$state.snapshot` : hors navigateur, il
+		// rend le tableau lui-même, que le premier pas modifiait (mesuré)
+		const saved = [...this.items];
+		try {
+			return definitions.map((definition) =>
+				this.update(name, definition, 'text').ok ? read() : null
+			);
+		} finally {
+			this.items = saved;
+			this.recomputeAll();
+		}
+	}
+
+	/**
+	 * La réciproque de f telle que `f⁻¹` tapé dans une ligne la calcule, à la volée
+	 * (`engine.ts`) : sur l'intervalle tapé pour la carte `f⁻¹` quand elle
+	 * existe, pour que la carte et `f⁻¹(5)` disent la même chose.
+	 */
+	reciprocalOutcome(base: string): ReciprocalOutcome {
+		const card = this.get(reciprocalName(base));
+		return reciprocalOfFunction(
+			this,
+			base,
+			card !== undefined && isFunction(card) ? card.reciprocalOn : undefined
+		);
+	}
+
+	/**
+	 * Ranger l'intervalle tapé après « sur » pour la carte `f⁻¹` (`undefined` :
+	 * plus d'intervalle), puis recalculer : la carte suit (`#reciprocals`).
+	 */
+	setReciprocalOn(name: string, on: string | undefined): void {
+		const index = this.items.findIndex((o) => o.name === name);
+		const current = this.items[index];
+		if (current === undefined || !isFunction(current)) return;
+		const { reciprocalOn: _dropped, ...rest } = current;
+		this.items[index] = on === undefined ? rest : { ...rest, reciprocalOn: on };
+		this.recomputeAll();
+	}
+
+	/**
 	 * La carte `f⁻¹` SUIT f (lot 3 de la réciproque) : recalculée à chaque
 	 * passage, formule et ensemble de départ (son `interval`, pour le tracé et
 	 * les calculs). f devenue non bijective, constante (a = 0)… : la carte passe
@@ -1991,7 +2082,7 @@ export class ObjectMemory {
 		this.items.forEach((o, i) => {
 			const base = reciprocalOf(o.name);
 			if (base === null || !isFunction(o) || this.get(base)?.status !== 'ok') return;
-			const computed = reciprocalOfFunction(this.#host, base, o.reciprocalOn);
+			const computed = reciprocalOfFunction(this, base, o.reciprocalOn);
 			const { interval: _interval, message: _message, ...rest } = o;
 			const next: AtelierObject = computed.ok
 				? {
@@ -2089,10 +2180,10 @@ export class ObjectMemory {
 			// calcule ET se trace — sinon la carte disait « ok » sur un graphique
 			// vide (revue du lot 5b)
 			if (isSequence(o)) {
-				const terms = termsOf(this.#host, o.name, o.firstIndex);
+				const terms = termsOf(this, o.name, o.firstIndex);
 				const message = !terms.ok
 					? terms.message
-					: graphLatexOf(this.#host, o.name) === null
+					: graphLatexOf(this, o.name) === null
 						? `« ${o.name} » ne se calcule pas pour n = ${o.firstIndex}.`
 						: null;
 				if (message !== null) {
@@ -2125,7 +2216,7 @@ export class ObjectMemory {
 			for (const i of order) {
 				const o = this.items[i];
 				if (o.status !== 'ok' || !isConstruction(o)) continue;
-				const built = constructionOf(this.#host, o.name);
+				const built = constructionOf(this, o.name);
 				if (built.ok) continue;
 				// PR 3 : deux lignes qui ne se coupent pas (avec les valeurs du moment)
 				// ATTENDENT — un curseur peut les faire se couper ; le reste est une erreur
@@ -2239,7 +2330,7 @@ export class ObjectMemory {
 
 	/** Le refus de dimension d'une valeur, en français, ou `null`. */
 	#quantityMessage(name: string): string | null {
-		const substituted = substitutedAstOf(this.#host, name);
+		const substituted = substitutedAstOf(this, name);
 		if (!substituted.ok) return null;
 		// Jugée sur l'arbre, pas sur son texte : `toCustom` écrit `3[m]*π/2` en `\pi:/2`, illisible
 		const ast = substituted.ast;
@@ -2260,9 +2351,9 @@ export class ObjectMemory {
 	#underivable(): void {
 		this.items.forEach((o, i) => {
 			// `g(x) = f⁻¹(x)` aussi : f devenue non bijective, g dit pourquoi
-			const follows = derivativeOf(o.name) !== null || citesReciprocal(this.#host, o.definition);
+			const follows = derivativeOf(o.name) !== null || citesReciprocal(this, o.definition);
 			if (o.status !== 'ok' || !follows) return;
-			const read = expressionOf(this.#host, o.name);
+			const read = expressionOf(this, o.name);
 			if (!read.ok) {
 				this.items[i] = { ...o, status: 'error', message: read.message } as AtelierObject;
 			}
@@ -2738,7 +2829,7 @@ export class ObjectMemory {
 	 */
 	#recomputeGrid(): void {
 		const texts = gridTexts(this.#store.listEntries, this.cells);
-		const state = computeGrid(texts, this.#host, this.#gridState);
+		const state = computeGrid(texts, this, this.#gridState);
 		this.#gridState = state;
 		this.lastGridComputed = state.computed;
 		if (state.computed > 0 || state.values.size !== this.#store.cellValues.size)

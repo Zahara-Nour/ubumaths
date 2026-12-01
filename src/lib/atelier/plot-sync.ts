@@ -163,7 +163,7 @@ function wantedFor(atelier: Atelier, object: AtelierObject): Wanted | null {
 	// ⚠️ En LaTeX, pas en notation « custom » : le grapheur parse du LaTeX, et
 	// les deux divergeaient sur les constantes — `\pix` lui était illisible,
 	// `f(x) = e^x` ne se traçait pas (retour de David, 2026-10-05)
-	const latex = graphLatexOf(atelier, object.name);
+	const latex = graphLatexOf(atelier.memory, object.name);
 	const restriction = plotRestrictionOf(object);
 	const display = isFunction(object) ? pouchOf(object).display : undefined;
 	return {
@@ -416,8 +416,9 @@ function wantedSequenceFor(atelier: Atelier, object: AtelierObject): WantedSeque
 	if (!isSequence(object) || !pouchOf(object).plotted) return null;
 	const display = pouchOf(object).display;
 	if (display === undefined) return null;
-	const latex = graphLatexOf(atelier, object.name);
-	const first = object.mode === 'recurrence' ? firstTermValue(atelier, object.firstTerm) : null;
+	const latex = graphLatexOf(atelier.memory, object.name);
+	const first =
+		object.mode === 'recurrence' ? firstTermValue(atelier.memory, object.firstTerm) : null;
 	return {
 		kind: 'sequence',
 		latex: latex ?? '',

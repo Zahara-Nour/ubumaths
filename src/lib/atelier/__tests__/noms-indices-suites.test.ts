@@ -310,9 +310,9 @@ describe('3. x_1 est une autre lettre que x : il se comporte comme a', () => {
 		atelier.create({ kind: 'value', name: 'a_1', definition: '2' }, 'text');
 		atelier.create({ kind: 'point', name: 'M', definition: '(a_1 ; 2a_1)' }, 'text');
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		atelier.slideTo('a_1', 3);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		const el = target.figure.getAllElements().find((e) => e.visible && e.label === 'M');
 		const position = el === undefined ? null : target.figure.getPosition(el.id);
 		expect(position && [geoToNumber(position.x), geoToNumber(position.y)]).toEqual([3, 6]);

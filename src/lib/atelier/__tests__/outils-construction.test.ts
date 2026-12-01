@@ -35,7 +35,7 @@ const near = (...objects: string[]) => ({ objects, radius: 0.2 });
 
 /** La position calculée du point construit `name`, en nombres. */
 function positionOf(atelier: Atelier, name: string): [number, number] | null {
-	const outcome = constructionOf(atelier, name);
+	const outcome = constructionOf(atelier.memory, name);
 	if (!outcome.ok || outcome.built.shape !== 'point') return null;
 	const { at } = outcome.built;
 	return [geoToNumber(at.x), geoToNumber(at.y)];

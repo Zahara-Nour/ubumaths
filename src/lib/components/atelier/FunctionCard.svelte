@@ -89,7 +89,7 @@
 	 */
 	const rendered = $derived.by(() => {
 		if (editable) return null;
-		const derived = derivative ? derivativeAstOf(atelier, object.name) : null;
+		const derived = derivative ? derivativeAstOf(atelier.memory, object.name) : null;
 		const ast =
 			derived !== null
 				? derived.ok

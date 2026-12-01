@@ -268,7 +268,7 @@ function piecesOfFunction(atelier: Atelier, name: string, letter: string): Piece
 	const values = valuesOf(atelier, piecesNamesOf(object.definition, provenance));
 	if (values === null) return null;
 	const domains = pieceDomainsOf(object.definition, provenance, values);
-	const substituted = substitutedAstOf(atelier, name);
+	const substituted = substitutedAstOf(atelier.memory, name);
 	if (domains === null || !substituted.ok || substituted.ast.type !== 'piecewise') return null;
 	const ast = substituted.ast;
 	if (ast.pieces.length !== domains.pieces.length) return null;
@@ -290,7 +290,7 @@ function valuesOf(atelier: Atelier, names: readonly string[]): IntervalValues | 
 	const values = new Map<string, MathNode>();
 	for (const name of names) {
 		if (atelier.get(name)?.kind !== 'value') return null;
-		const substituted = substitutedAstOf(atelier, name);
+		const substituted = substitutedAstOf(atelier.memory, name);
 		if (!substituted.ok) return null;
 		values.set(name, substituted.ast);
 	}

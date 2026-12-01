@@ -67,7 +67,7 @@
 	// La figure se refait depuis l'atelier : elle appartient à la vue, pas au modèle
 	const projection = new AtelierFigure();
 
-	syncFigure(atelier, projection);
+	syncFigure(atelier.memory, projection);
 
 	/** La figure montrée, et son numéro de version pour la toile. */
 	let synced = $state.raw({ figure: projection.figure, version: projection.changes });
@@ -81,7 +81,7 @@
 		void atelier.revision;
 		// Un premier point de construction annulé ou supprimé : la construction tombe
 		toolbox?.forgetVanished();
-		if (syncFigure(atelier, projection) === 'unchanged') return;
+		if (syncFigure(atelier.memory, projection) === 'unchanged') return;
 		synced = { figure: projection.figure, version: projection.changes };
 	});
 

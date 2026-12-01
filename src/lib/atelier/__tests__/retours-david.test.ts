@@ -25,7 +25,7 @@ function derivativeOf(definition: string, order = 1): string | undefined {
 		atelier.createDerivative(name);
 		name = `${name}'`;
 	}
-	const result = expressionOf(atelier, name);
+	const result = expressionOf(atelier.memory, name);
 	return result.ok ? result.expression : undefined;
 }
 

@@ -16,17 +16,14 @@
  * @module atelier/reciprocal
  */
 
-import type { Atelier } from './atelier.svelte';
-import type { CalcResult } from './calcul';
+import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { MathNode, SubscriptNode } from '#lib/mathAST/types.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { computeReciprocal, type ReciprocalResult } from '#lib/mathAST/reciprocal/index.ts';
 import {
 	reciprocalAnswerLatex,
-	reciprocalAnswerText,
-	reciprocalLineRefusal,
-	reciprocalOfExpression
+	reciprocalAnswerText
 } from '#lib/mathAST/cli/core/reciprocal-answer.ts';
 import { computeNumericValueOrInfinity } from '#lib/mathAST/eval/numeric-value.ts';
 import { textbookWriting } from '#lib/mathAST/reciprocal/writing.ts';
@@ -39,20 +36,13 @@ import { containsValue, intersect, isEmpty } from '#lib/mathAST/domain/algebra.t
 import { formatInterval } from '#lib/mathAST/domain/format.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { expandCommandArgument, substitutedAstOf } from './engine';
-import {
-	derivativeOf,
-	displayName,
-	hasObjectNameShape,
-	reciprocalName,
-	reciprocalOf
-} from './names';
+import { derivativeOf, displayName, reciprocalName, reciprocalOf } from './names';
 import {
 	affinePreimage,
 	intervalDomainOf,
 	intervalText,
 	outsideIntervalMessage,
 	readInterval,
-	splitInterval,
 	type CitedInterval,
 	type ComposedCondition
 } from './interval';
@@ -152,11 +142,11 @@ const KIND_NAMES = {
  * jamais écrasée par un intervalle figé (revue de #1328). Vide → refus.
  */
 export function reciprocalOfFunction(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	base: string,
 	on?: string
 ): ReciprocalOutcome {
-	const object = atelier.get(base);
+	const object = memory.get(base);
 	if (object === undefined) return refused(`« ${base} » n'existe pas dans l'atelier.`);
 	const shown = displayName(base);
 	if (object.kind !== 'function') {
@@ -179,7 +169,7 @@ export function reciprocalOfFunction(
 		);
 	}
 
-	const letter = typedLetterOf(atelier, object);
+	const letter = typedLetterOf(memory, object);
 	const own = intervalDomainOf(object);
 	let domain: Domain | null = own;
 	if (on !== undefined) {
@@ -198,15 +188,15 @@ export function reciprocalOfFunction(
 		}
 	}
 
-	const numeric = substitutedAstOf(atelier, base);
-	const lettered = substitutedAstOf(atelier, base, { keepValues: true });
+	const numeric = substitutedAstOf(memory, base);
+	const lettered = substitutedAstOf(memory, base, { keepValues: true });
 	if (!numeric.ok) return refused(numeric.message);
 	if (!lettered.ok) return refused(lettered.message);
 	// `x_1` est UN paramètre, pas x : ses noms indicés deviennent des variables
 	// (`hideIndexedNames`), que le solveur ne confond plus avec x (2026-10-19)
 	const letteredAst = hideIndexedNames(lettered.ast, latinBase).node;
 	const parameters = [...getVariables(letteredAst)].filter((v) => v !== INTERNAL_LETTER).sort();
-	const values = parameterValues(atelier, parameters);
+	const values = parameterValues(memory, parameters);
 
 	const key = [
 		toCustom(numeric.ast),
@@ -227,10 +217,13 @@ export function reciprocalOfFunction(
 }
 
 /** Les valeurs actuelles des paramètres cités par f (`a = 2`). */
-function parameterValues(atelier: Atelier, parameters: readonly string[]): Record<string, number> {
+function parameterValues(
+	memory: ObjectMemory,
+	parameters: readonly string[]
+): Record<string, number> {
 	const values: Record<string, number> = {};
 	for (const name of parameters) {
-		const read = substitutedAstOf(atelier, name);
+		const read = substitutedAstOf(memory, name);
 		const value = read.ok ? computeNumericValueOrInfinity(read.ast) : null;
 		if (value !== null) values[name] = value;
 	}
@@ -369,107 +362,6 @@ function letteredFormula(
 }
 
 /**
- * `.réciproque f [sur I]` et `.réciproque 2x+3 [sur I]` dans Calcul.
- *
- * Sur une fonction de l'atelier, crée (ou met à jour) la carte `f⁻¹`, comme le
- * bouton « Réciproque ». Sur une expression, la ligne seule : aucune carte.
- *
- * @param prepare - la mise au propre de Calcul (virgule décimale, π)
- */
-export function reciprocalCommand(
-	atelier: Atelier,
-	input: string,
-	typedArgument: string,
-	prepare: (text: string) => string
-): CalcResult {
-	const { body, written } = splitInterval(typedArgument.trim(), 'detect');
-	const missing = reciprocalLineRefusal(body);
-	if (missing !== null) return { kind: 'refus', message: missing };
-	const on = written ?? undefined;
-	// `f^-1`, `f^{-1}`, `f^(-1)`, `f⁻¹` : la réciproque de f⁻¹ est f
-	const follows = typedReciprocalBase(body);
-	if (follows !== null) {
-		return { kind: 'refus', message: `La réciproque de ${follows}⁻¹, c'est ${follows}.` };
-	}
-	const target = /^([A-Za-z](?:_\d+)?'*)\s*(?:\(\s*[A-Za-z]\s*\))?$/.exec(body)?.[1];
-	if (target !== undefined && atelier.get(target) !== undefined) {
-		return reciprocalResult(atelier, target, on, input);
-	}
-	// Un nom d'objet qui n'existe pas (`g`) : jamais lu comme l'expression `g`
-	if (target !== undefined && hasObjectNameShape(target.replace(/'+$/, ''))) {
-		return { kind: 'refus', message: `« ${target} » n'existe pas dans l'atelier.` };
-	}
-
-	// Une expression : la ligne seule, sans nom — le calcul du registre
-	// (`reciprocal-answer.ts` : lettre, paramètres, ensemble, formule et ensembles)
-	const expanded = expandCommandArgument(atelier, prepare(body));
-	const read = expanded === null ? null : astOf(expanded, 'text', atelier.functionNames);
-	if (read === null) return { kind: 'refus', message: `Je n'ai pas su lire « ${body} ».` };
-	const conclusion = reciprocalOfExpression(read, on, body);
-	if (!conclusion.ok) {
-		return {
-			kind: 'refus',
-			message: conclusion.message,
-			...(conclusion.formulas === true && { formulas: true as const })
-		};
-	}
-	return {
-		kind: 'commande',
-		input,
-		output: conclusion.output,
-		latex: conclusion.answer,
-		steps: conclusion.steps
-	};
-}
-
-/**
- * La réciproque d'une fonction de l'atelier, carte comprise, en ligne de
- * Calcul. Partagée par `.réciproque f` et le bouton « Réciproque » : les deux
- * disent la même chose.
- */
-export function reciprocalResult(
-	atelier: Atelier,
-	base: string,
-	on: string | undefined,
-	input: string
-): CalcResult {
-	const created = atelier.createReciprocal(base, on);
-	if (!created.ok) {
-		return {
-			kind: 'refus',
-			message: created.message,
-			...('formulas' in created && created.formulas === true && { formulas: true as const })
-		};
-	}
-	const note =
-		created.existed === 'same'
-			? `${displayName(created.object.name)} existe déjà.`
-			: created.existed === 'updated'
-				? `${displayName(created.object.name)} mise à jour.`
-				: null;
-	return calcResultOf(created.outcome, input, note);
-}
-
-function calcResultOf(outcome: ReciprocalOutcome, input: string, note: string | null): CalcResult {
-	if (!outcome.ok) {
-		return {
-			kind: 'refus',
-			message: outcome.message,
-			...(outcome.formulas === true && { formulas: true as const })
-		};
-	}
-	const notes = [outcome.line.note, note].filter((n): n is string => n !== undefined && n !== null);
-	return {
-		kind: 'commande',
-		input,
-		output: outcome.text,
-		latex: outcome.line.answer,
-		steps: outcome.line.steps,
-		...(notes.length > 0 && { note: notes.join(' ') })
-	};
-}
-
-/**
  * `f^-1`, `f^{-1}`, `f^(-1)`, `f⁻¹` écrits après un nom. Pas `f^-12` ; pas
  * `f(x)^-1`, qui est bien 1/f(x).
  */
@@ -488,8 +380,8 @@ export function typedReciprocalBase(text: string): string | null {
 }
 
 /** Une fonction de l'atelier, qui a donc une réciproque à calculer (`f⁻¹`). */
-function isAtelierFunction(atelier: Atelier, name: string): boolean {
-	return atelier.get(name)?.kind === 'function';
+function isAtelierFunction(memory: ObjectMemory, name: string): boolean {
+	return memory.get(name)?.kind === 'function';
 }
 
 /**
@@ -499,11 +391,11 @@ function isAtelierFunction(atelier: Atelier, name: string): boolean {
  * de David, 2026-10-13). Ailleurs (`x^-1`, `a^-1` avec a une valeur), rien ne
  * change : une puissance.
  */
-export function withReciprocalNotation(atelier: Atelier, text: string): string {
+export function withReciprocalNotation(memory: ObjectMemory, text: string): string {
 	// Pas un nom à indice : les parseurs lisent `f_1^{-1}` comme une puissance
 	// (refusé par `reciprocalRefusalIn`, revue de la PR)
 	return text.replace(INVERSE_NOTATION, (whole, name: string) =>
-		isAtelierFunction(atelier, name) && !name.includes('_') ? `${name}^{-1}` : whole
+		isAtelierFunction(memory, name) && !name.includes('_') ? `${name}^{-1}` : whole
 	);
 }
 
@@ -511,25 +403,25 @@ export function withReciprocalNotation(atelier: Atelier, text: string): string {
  * `f^-1(x) = 5x` : f⁻¹ ne se définit pas, comme `f'(x) = 3x` — sans ce refus,
  * la ligne partait en égalité à tester et répondait « false » (revue de la PR).
  */
-export function reciprocalDefinitionRefusal(atelier: Atelier, input: string): string | null {
+export function reciprocalDefinitionRefusal(memory: ObjectMemory, input: string): string | null {
 	const match = /^\s*([A-Za-z](?:_\d+)?)\^\{-1\}\s*\(\s*[A-Za-z]\s*\)\s*=/.exec(input);
-	if (match === null || !isAtelierFunction(atelier, match[1])) return null;
+	if (match === null || !isAtelierFunction(memory, match[1])) return null;
 	const base = match[1];
 	return `${base}⁻¹ est la réciproque de ${base} : elle se calcule, elle ne se définit pas. Pour l'obtenir : .réciproque ${base}`;
 }
 
 /** La saisie (déjà passée par `withReciprocalNotation`) cite-t-elle une réciproque ? */
-export function citesReciprocal(atelier: Atelier, text: string): boolean {
-	return [...text.matchAll(INVERSE_CALL)].some(([, name]) => isAtelierFunction(atelier, name));
+export function citesReciprocal(memory: ObjectMemory, text: string): boolean {
+	return [...text.matchAll(INVERSE_CALL)].some(([, name]) => isAtelierFunction(memory, name));
 }
 
 /** Les réciproques citées, avec leur argument (`null` : `f⁻¹` seule). */
 function inverseCalls(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	text: string
 ): { readonly base: string; readonly argument: string | null; readonly written: string }[] {
 	return [...text.matchAll(INVERSE_CALL)]
-		.filter(([, name]) => isAtelierFunction(atelier, name))
+		.filter(([, name]) => isAtelierFunction(memory, name))
 		.map(([written, base, argument]) => ({ base, argument: argument ?? null, written }));
 }
 
@@ -546,24 +438,24 @@ function departureOf(outcome: ReciprocalOutcome): Domain | null {
  * de départ → le refus de `f(5)` hors de l'intervalle de f.
  */
 export function reciprocalRefusalIn(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	text: string,
 	provenance: Provenance = 'text'
 ): { readonly message: string; readonly formulas?: true } | null {
 	for (const [, name] of text.matchAll(INVERSE_NOTATION)) {
-		if (!name.includes('_') || !isAtelierFunction(atelier, name)) continue;
+		if (!name.includes('_') || !isAtelierFunction(memory, name)) continue;
 		return {
 			message: `${name}⁻¹ ne se cite pas encore dans Calcul (nom à indice) : utilise .réciproque ${name} et sa carte.`
 		};
 	}
-	for (const { base, argument } of inverseArguments(atelier, text, provenance)) {
-		const outcome = atelier.reciprocalOutcome(base);
+	for (const { base, argument } of inverseArguments(memory, text, provenance)) {
+		const outcome = memory.reciprocalOutcome(base);
 		if (!outcome.ok) {
 			return { message: outcome.message, ...(outcome.formulas && { formulas: true as const }) };
 		}
 		const departure = departureOf(outcome);
 		if (departure === null || argument === null) continue;
-		const expanded = expandCommandArgument(atelier, argument);
+		const expanded = expandCommandArgument(memory, argument);
 		const value = expanded === null ? null : approxOf(expanded);
 		if (value === null || containsValue(departure, value)) continue;
 		return {
@@ -579,16 +471,16 @@ export function reciprocalRefusalIn(
  * à une regex (revue de la PR). Saisie illisible : la regex, en repli.
  */
 function inverseArguments(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	text: string,
 	provenance: Provenance
 ): { readonly base: string; readonly argument: string | null }[] {
-	const ast = astOf(text, provenance, atelier.functionNames);
-	if (ast === null) return inverseCalls(atelier, text);
+	const ast = astOf(text, provenance, memory.functionNames);
+	if (ast === null) return inverseCalls(memory, text);
 	const found: { base: string; argument: string | null }[] = [];
 	visitAST(ast, {
 		enterFunction: (node) => {
-			if (node.isInverse !== true || !isAtelierFunction(atelier, node.name)) return;
+			if (node.isInverse !== true || !isAtelierFunction(memory, node.name)) return;
 			found.push({
 				base: node.name,
 				argument: node.args.length === 0 ? null : toCustom(node.args[0])
@@ -614,16 +506,16 @@ function approxOf(text: string): number | null {
  * `f(2x)` (lot 2 de l'intervalle).
  */
 export function citedReciprocalInterval(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	typed: string,
 	variable: string,
 	others: (typed: string) => CitedInterval | null
 ): CitedInterval | null {
-	const calls = inverseCalls(atelier, typed);
+	const calls = inverseCalls(memory, typed);
 	if (calls.length === 0) return others(typed);
 	let cited = others(
 		typed.replace(INVERSE_CALL, (written, name: string) =>
-			isAtelierFunction(atelier, name) ? '(0)' : written
+			isAtelierFunction(memory, name) ? '(0)' : written
 		)
 	);
 	if (cited?.kind === 'composed') return cited;
@@ -632,7 +524,7 @@ export function citedReciprocalInterval(
 		const name = displayName(reciprocalName(base));
 		const composed = argument !== null && argument.trim() !== variable;
 		if (composed && !unknown.test(argument)) continue;
-		const departure = departureOf(atelier.reciprocalOutcome(base));
+		const departure = departureOf(memory.reciprocalOutcome(base));
 		if (departure === null) continue;
 		// `f⁻¹(2x)` : comme `f(2x)` (chantier composees), x tel que 2x soit au départ
 		let within = departure;
