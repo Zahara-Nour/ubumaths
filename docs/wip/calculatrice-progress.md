@@ -8,7 +8,7 @@
 _Mis à jour le 2026-12-01, journal ouvert._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Six choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Sept choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
   question à la fois** ; en cours : n° 2, son allure, à juger par appareil (téléphone, tablette,
   ordinateur) sur les maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF (coque dessinée a),
@@ -80,6 +80,11 @@ l'Atelier, pour des maths bien écrites.
    dans l'état laissé. Écartés : le bandeau de consigne replié / déplié ; la coque dessinée (a) n'a
    pas d'intérêt (« quel est l'intérêt d'avoir une coque toujours présente qui prend plein de
    place ? »). Tablette et ordinateur : pas encore tranchés.
+7. **Copier un résultat dans le champ réponse : toujours permis, sans réglage du prof** (« je
+   valide »). On touche la valeur de la barre repliée (téléphone) ou d'une ligne de l'historique
+   (ordinateur) : deux choix, valeur exacte (`√34`) ou approchée (`5,830952`) ; elle va dans le
+   champ réponse où est le curseur. Raison : la calculatrice a déjà fait le calcul, coller évite
+   les erreurs de recopie ; arrondir reste à l'élève (`5,830952` collé à « au mm près » est faux).
 
 ## Choix à faire (un par un, avec David)
 
@@ -105,8 +110,7 @@ l'Atelier, pour des maths bien écrites.
 11. **Le clavier virtuel** (demande de David : « réfléchir profondément sur l'aspect, la
     disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
     le préréglage.
-12. **Copier la dernière ligne dans le champ réponse** (idée de David, 2026-12-01, depuis la barre
-    réduite du téléphone) : à rattacher au n° 9.
+12. ~~Copier la dernière ligne dans le champ réponse~~ → décision 7.
 
 Questions laissées par `registre-reference` « pour la calculatrice » :
 
