@@ -16,8 +16,10 @@ _Mis à jour le 2026-12-01, après #3552._
   faut trancher avant de continuer »). `pnpm math` (étape 4) attend cette réponse.
 - **En attente de David** : F1 (le registre garde-t-il une mémoire ?), F2 (quelle mémoire pour
   la calculatrice et `pnpm math` ?), F3 (ce qu'un calcul a le droit de savoir d'un objet).
-  Ma reco, PAS une décision : F1 = non, il calcule à partir de la ligne et d'une fiche des
-  objets ; F2 = le petit sac d'aujourd'hui, hors du registre ; F3 = la liste de la section.
+  Critère donné par David le 2026-12-01 : « le résultat le plus propre et le plus maintenable,
+  quelle que soit la quantité de travail ». Ma reco révisée avec ce critère, PAS une décision
+  (sous-section « Trois étages ») : F1 = non, le registre calcule à partir de la ligne et d'une
+  fiche ; F2 = UN module de mémoire commun, hors des commandes, une instance par outil.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
@@ -2771,3 +2773,30 @@ remplacement pour ce que la fiche ne porte pas encore (en attente, `f'`, `f⁻¹
 « sur »), avec une liste écrite qui se vide PR par PR ; chaque divergence mesurée ci-dessus
 devient une petite question de comportement. Si David tranche : ADR (skill `domain-modeling`),
 puis phase 0 de la première PR.
+
+### Trois étages (proposé à David le 2026-12-01, PAS tranché)
+
+David : « il me faut le résultat le plus propre et le plus maintenable, quelle que soit la
+quantité de travail demandée. Comment articuler l'atelier, la calculatrice, pnpm math ? ils sont
+censés avoir chacun leur propre mémoire, non ? ou alors une mémoire dans le registre
+permettrait de faire fonctionner les 3 bien séparément ? »
+
+Réponse donnée : chacun son CONTENU, mais un seul CODE de mémoire. Le coût ne comptant plus,
+la reco de F2 passe de (a) à (b).
+
+1. **Calcul** (le registre) : ligne + fiche → réponse, ou « ceci définit f ». Ne retient rien.
+2. **Mémoire** (un module neuf, TypeScript pur, ni dans l'Atelier ni dans les commandes) : les
+   objets par leur texte, leurs liens, prêt / en attente / en erreur, renommer, supprimer, les
+   règles de nom (`a = 2` définit-il ? `a(n) = 3` écrase-t-il `a` ?). Il fabrique la fiche. Il
+   appelle le calcul pour lire une ligne ; le calcul ne le lit jamais.
+3. **Outils** : l'Atelier (cartes, tracés, figures, grille, annuler, rangement), la calculatrice,
+   `pnpm math`. Chacun crée SA mémoire (une instance) et passe par la porte de l'ADR 0046.
+
+Écartés, avec la raison : trois codes de mémoire (les règles de nom divergent, c'est ce qui est
+mesuré) ; la mémoire cachée dans les commandes (réponse qui dépend de ce qui a été tapé avant,
+valeur fantôme V166, deux sources à remettre d'accord dans l'Atelier).
+
+Point ouvert à étudier en phase 0, pas décidé : les liens traversent les genres (un point sur
+une courbe cite une fonction, une formule de liste cite une valeur) ; le module commun doit-il
+connaître les six genres de l'Atelier, ou trois (valeur, fonction, suite) avec des genres
+ajoutés par l'outil ?
