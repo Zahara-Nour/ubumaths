@@ -7,14 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant la PR des migrations (étape 7)._
+_Mis à jour le 2026-12-01, après #3559._
 
-- **État** : 3 brouillons créés en prod par David (ids commités) ; migrations rangement, contenu (23 variations
-  sur 14 publiés) et niveaux sur `chore/automatismes-lycee-fonctions-rangement` (§ 7) · **Prochaine action** :
-  `security-auditor`, PR, `check:migrations --pr`, merge, `migration list --linked`, `db:migrate`, vérif MCP ;
-  puis étape 8 (relecture dans `/dev/modeles`) · **En attente de David** : rien · **Pièges en cours** : `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-fonctions-rangement`,
-  `chore/automatismes-lycee-fonctions-rangement`.
+- **État** : migrations du lot jouées en prod (#3559, vérifié par MCP) : 3 brouillons rangés (0eb2056b N1,
+  1be27ddc N2, 272665a9 N3), 23 variations ajoutées aux 14 publiés · **Prochaine action** : étape 8 de la skill
+  `automatismes` : relecture par David dans `/dev/modeles` (brouillons par `?noeud=` / `?point=`, publiés complétés
+  par une série de relecture), puis verdicts « À revoir » lus en base et corrigés · **En attente de David** : la
+  relecture · **Pièges en cours** : `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e ;
+  délai de `15ddcc75` gardé à 20 s · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -113,3 +113,5 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
   modèle absent (14 présents, mesuré) ; le contenu met à jour `updated_at` des publiés ; atomicité par fichier
   supposée de `db push`. Aucun HTML, lien ni script dans les 23 variations.
 - Migrations de données seules (aucun schéma) : `Doc-inchangée:` dans le commit.
+- #3559 mergée le 2026-12-01, `db:migrate` (seules ces trois en attente), état vérifié par MCP : niveaux 5, 6, 6,
+  nœuds et tags posés ; 74 variations sur les 14 publiés (51 + 23).
