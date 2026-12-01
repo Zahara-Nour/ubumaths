@@ -7,11 +7,11 @@ l'instant »). Aucun point du programme ne le demande : lot pris en dernier (dé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 envoyée._
+_Mis à jour le 2026-12-01, outil codé, avant la PR._
 
-- **État** : outil vérifié manquant (`number-line-parser.ts`, `parseZooms` : « zoom : pas encore possible avec placer: ») ; phase 0 écrite ci-dessous · **Prochaine action** : tests rouges dès la réponse de David · **En attente de David** : Q1 à Q3 de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-line-zoom`, `feat/outil-line-zoom`
+- **État** : outil 58 codé, tests verts, rendu vu (catalogue, Playwright WebKit) · **Prochaine action** : revue, PR, `pnpm pr:merger` · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-line-zoom`, `feat/outil-line-zoom`
 
-## Phase 0 (2026-12-01, envoyée à David)
+## Phase 0 (2026-12-01, validée par David : « je te suis », Q1 à Q3 = recos)
 
 Syntaxe : rien de neuf, `placer:` et `zoom:` dans le même bloc ` ```line ` :
 
@@ -41,3 +41,15 @@ Questions :
   écrit par l'auteur (reco : oui) ?
 - **Q3** Les autres gestes (`representer:`, `graduer:`, `segments:`, `scale: log`) restent refusés
   avec un zoom (reco : oui, rien ne les demande) ?
+
+## PR 1 : l'outil
+
+- Tests d'abord, vus rouges : `number-line-zoom.test.ts` (6 cas « point à placer ») et
+  `NumberLinePlacer-zoom.svelte.test.ts` (geste sur le dernier zoom, point sur lui seul, ▶, corrigé
+  sur les trois droites).
+- Parseur : `placer:` sorti des refus de `parseZooms` ; points vérifiés contre le dernier zoom
+  (« hors du dernier zoom (de 12,47 à 12,48) »). `NumberLinePlacer` : la droite du geste est
+  `node.zooms.at(-1)` ; `NumberLine` : `pointsOnLastRowOnly`. PDF inchangé (`placer:` → `points:`).
+- Catalogue : exemple « Placer au millième grâce aux zooms (question) ».
+- Vu à l'écran : `/aide-ecriture/blocs/droite-graduee`, toucher à 12,473 sur le dernier zoom → point
+  bleu sur lui seul, `aria-valuetext` « point sur 12,473 ».

@@ -29,6 +29,7 @@
 	  chaque unité, puis pose ses points)
 	- Zooms (`zoom:`, outil n° 54) : une droite agrandie par zoom, `ZOOM_ROW_GAP` px sous la
 	  précédente, reliée par deux pointillés ; les points sur toutes les droites où ils tombent
+	  (droite à placer avec zoom : le point de l'élève sur la dernière seulement, `pointsOnLastRowOnly`)
 
 	@module components/markdown/nodes/NumberLine
 -->
@@ -73,10 +74,19 @@
 		answers?: BuildCase[];
 		/** Points posés SUR la droite, plus gros (droite à placer : le point de l'élève) */
 		pointsOnLine?: boolean;
+		/** Points sur la dernière droite seulement (droite à placer avec zoom : là où l'élève pose) */
+		pointsOnLastRowOnly?: boolean;
 		class?: string;
 	}
 
-	let { node, showErrors, answers, pointsOnLine = false, class: className = '' }: Props = $props();
+	let {
+		node,
+		showErrors,
+		answers,
+		pointsOnLine = false,
+		pointsOnLastRowOnly = false,
+		class: className = ''
+	}: Props = $props();
 
 	/** Point posé sur la droite : plus gros, il doit se voir sur la graduation */
 	const ON_LINE_POINT_RADIUS = 7;
@@ -168,10 +178,14 @@
 	// =========================================================================
 
 	let rows = $derived(
-		[node.config, ...(node.zooms ?? [])].map((config, k) => {
+		[node.config, ...(node.zooms ?? [])].map((config, k, all) => {
 			const lineY = LINE_Y + k * ZOOM_ROW_GAP;
 			const points =
-				k === 0 ? node.points : pointsInside(node.points, numVal(config.start), numVal(config.end));
+				pointsOnLastRowOnly && k < all.length - 1
+					? []
+					: k === 0
+						? node.points
+						: pointsInside(node.points, numVal(config.start), numVal(config.end));
 			return {
 				config,
 				lineY,
