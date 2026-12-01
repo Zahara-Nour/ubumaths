@@ -20,7 +20,7 @@ couvre:
 # Exercices : éditeur, partage, affectation, maîtrise
 
 > Première doc de la zone, écrite à partir du code (règle « doc d'abord », 2026-10-12).
-> Vérifié contre le code le 2026-10-12 ; réponses des niveaux de guidage le 2026-10-13 ; points du programme (C5, B2) le 2026-10-21 ; versions dans l'éditeur (ADR 0044) le 2026-11-25.
+> Vérifié contre le code le 2026-10-12. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
