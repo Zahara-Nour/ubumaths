@@ -3,7 +3,7 @@
 	"title": "Reconnaître la famille d'une courbe",
 	"description": "Reconnaître la forme d'une courbe de fonction (droite, parabole, hyperbole, courbe en S) : choisir l'expression d'une courbe tracée parmi quatre, ou la courbe d'une expression parmi quatre tracés.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 6,
 	"delay": 30,
 	"status": "draft",
 	"rangement": {

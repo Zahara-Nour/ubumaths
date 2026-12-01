@@ -7,7 +7,7 @@
 	"title": "Signes de m et p lus sur une droite",
 	"description": "Sans aucune graduation : lire sur une droite les signes de m et de p (y = mx + p), retrouver la droite d'après ces signes parmi quatre tracés, ou choisir son équation parmi quatre aux mêmes nombres et aux signes changés ; p = 0 (droite par l'origine) se rencontre une fois sur cinq.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 6,
 	"delay": 30,
 	"status": "draft",
 	"variations": [
