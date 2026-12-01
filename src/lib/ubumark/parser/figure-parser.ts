@@ -52,6 +52,7 @@ import type {
 import { FIGURE_LIMITS, FIGURE_PAPERS, FIGURE_RENDER_MODES, FIGURE_SIZES } from '../types/figure';
 import type { FigureInteractiveSettings, FigureRenderWord } from '../types/figure';
 import { normalizeCourbeExpression } from './courbe-parser';
+import { isTriangularPaper, latticeSpans, paperName } from '../utils/figure-lattice';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 
@@ -267,6 +268,13 @@ function tooManyLines(
 	return (w.xMax - w.xMin) / step.x > max || (w.yMax - w.yMin) / step.y > max;
 }
 
+/** Trop de points pour la fenêtre (papier pointé, triangulaire, hexagonal) ? */
+function tooManyDots(header: FigureHeader, w: FigureWindow): boolean {
+	if (!header.grid) return false;
+	const spans = latticeSpans(header.grid, header.paper, w);
+	return spans.x > FIGURE_LIMITS.gridDots || spans.y > FIGURE_LIMITS.gridDots;
+}
+
 // ============================================================================
 // BLOC
 // ============================================================================
@@ -361,7 +369,9 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 				keyLines.papier = line;
 				const word = value.toLowerCase();
 				if (!Object.hasOwn(FIGURE_PAPERS, word)) {
-					throw new LineError(`papier « ${value} » inconnu : écrire quadrillé ou pointé`);
+					throw new LineError(
+						`papier « ${value} » inconnu : écrire quadrillé, pointé, triangulaire ou hexagonal`
+					);
 				}
 				header.paper = FIGURE_PAPERS[word as keyof typeof FIGURE_PAPERS];
 			} else if (key === 'graduations') {
@@ -381,8 +391,21 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 	// Repère : cohérence entre clés, et nombre de lignes une fois la fenêtre connue
 	const located = (line: number, message: string) =>
 		errors.push({ message: `Ligne ${line} : ${message}`, line });
-	if (keyLines.papier !== undefined && header.paper === 'pointe' && header.grid === null) {
-		located(keyLines.papier, 'papier pointé sans grille : ajouter « grille: 1 »');
+	const dotted = header.paper !== 'quadrille';
+	if (keyLines.papier !== undefined && dotted && header.grid === null) {
+		located(keyLines.papier, `${paperName(header.paper)} sans grille : ajouter « grille: 1 »`);
+	}
+	// Outil 111 : le réseau en triangles n'a qu'un pas (la distance entre deux points voisins)
+	if (
+		keyLines.papier !== undefined &&
+		isTriangularPaper(header.paper) &&
+		header.grid &&
+		header.grid.x !== header.grid.y
+	) {
+		located(
+			keyLines.papier,
+			`${paperName(header.paper)} : un seul pas (par exemple « grille: 1 »)`
+		);
 	}
 	if (keyLines.graduations !== undefined && header.ticks && !header.axes) {
 		located(keyLines.graduations, 'graduations sans axes : ajouter « axes: oui »');
@@ -392,15 +415,11 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 		const tooSmall = `pas trop petit pour la fenêtre (plus de ${FIGURE_LIMITS.gridLines} lignes par axe)`;
 		if (keyLines.grille !== undefined && header.grid && tooManyLines(header.grid, w)) {
 			located(keyLines.grille, `grille : ${tooSmall}`);
-		} else if (
-			keyLines.papier !== undefined &&
-			header.paper === 'pointe' &&
-			header.grid &&
-			tooManyLines(header.grid, w, FIGURE_LIMITS.gridDots)
-		) {
+		} else if (keyLines.papier !== undefined && dotted && header.grid && tooManyDots(header, w)) {
+			const per = isTriangularPaper(header.paper) ? 'par rangée et de rangées' : 'par axe';
 			located(
 				keyLines.papier,
-				`papier pointé : au plus ${FIGURE_LIMITS.gridDots} points par axe (un pas plus grand ou une fenêtre plus petite)`
+				`${paperName(header.paper)} : au plus ${FIGURE_LIMITS.gridDots} points ${per} (un pas plus grand ou une fenêtre plus petite)`
 			);
 		}
 		if (keyLines.graduations !== undefined && header.ticks && tooManyLines(header.ticks, w)) {

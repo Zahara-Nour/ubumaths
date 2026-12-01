@@ -13,6 +13,7 @@
  * @module questions/construction/judge
  */
 
+import { isTriangularPaper, paperName } from '#lib/ubumark/utils/figure-lattice.ts';
 import {
 	centeredCircleOf,
 	isRuledLength,
@@ -237,6 +238,43 @@ export function asAuthorError(error: unknown): unknown {
 	return error;
 }
 
+/** Ce que le papier triangulaire ou hexagonal permet (outil 111, phase 0 du 2026-12-01) */
+const LATTICE_CHECKS: ReadonlySet<ConstructionCheck['kind']> = new Set(['point', 'symetrique']);
+const LATTICE_TOOLS: ReadonlySet<string> = new Set([
+	'segment',
+	'point',
+	'droite',
+	'demidroite',
+	'compas'
+]);
+
+/**
+ * Papier triangulaire ou hexagonal : points à placer (symétrie, rotation…) et
+ * symétrique d'une figure, au segment, au point, à la droite, à la demi-droite ou au
+ * compas ; le reste n'a pas encore son juge sur ce réseau. Erreur d'AUTEUR sinon.
+ */
+function assertLatticePaper(
+	checks: readonly ConstructionCheck[],
+	shapes: FigureShapes | undefined
+): void {
+	if (!isTriangularPaper(shapes?.paper)) return;
+	const paper = paperName(shapes?.paper);
+	const allowed = 'seulement « point A’ = … » et « symetrique par … »';
+	for (const check of checks) {
+		if (!LATTICE_CHECKS.has(check.kind)) {
+			throw new ConstructionAuthorError(
+				`verifier: ${check.kind} : pas encore sur ${paper} (${allowed})`
+			);
+		}
+	}
+	const tool = shapes?.tools?.find((t) => !LATTICE_TOOLS.has(t));
+	if (tool) {
+		throw new ConstructionAuthorError(
+			`outils: ${tool} : pas encore sur ${paper} (segment, point, droite, demidroite, compas)`
+		);
+	}
+}
+
 /**
  * Les vérifications sont-elles faisables sur cette figure ? Erreur d'AUTEUR
  * sinon (point inconnu, sommets confondus…) : `check-template` l'appelle à
@@ -252,6 +290,8 @@ export function assertConstructionChecks(
 	expected?: ExpectedPoints,
 	source?: string
 ): void {
+	// Outil 111 : papier triangulaire ou hexagonal, seulement des points et des symétriques
+	assertLatticePaper(checks, shapes);
 	// Figure composée (outil n° 45) : chaque étape sur sa figure, points construits compris
 	if (source !== undefined && isCompositeFigure(checks)) {
 		assertComposite(checks, source, shapes?.tools ?? []);

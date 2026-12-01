@@ -16,6 +16,7 @@
 	import type { Viewport } from '#lib/geometry-core/viewport/types.ts';
 	import type { ContentLocale } from '#lib/types/locale.ts';
 	import { buildFigureFrame } from '#lib/ubumark/utils/figure-scene.ts';
+	import { latticeSpans } from '#lib/ubumark/utils/figure-lattice.ts';
 	import { frameToSvg, GRID_DOT_RADIUS_PX } from '#lib/ubumark/utils/figure-svg.ts';
 	import {
 		FIGURE_LIMITS,
@@ -41,13 +42,12 @@
 
 	let { header, size, viewport, width, height, margin, locale }: Props = $props();
 
-	/** `max` : lignes par axe, ou points par axe sur papier pointé (outil 30) */
-	function tooDense(
-		step: FigureStep,
-		w: FigureWindow,
-		max: number = FIGURE_LIMITS.gridLines
-	): boolean {
-		return (w.xMax - w.xMin) / step.x > max || (w.yMax - w.yMin) / step.y > max;
+	/** Trop de lignes par axe (grille, graduations) ? */
+	function tooDense(step: FigureStep, w: FigureWindow): boolean {
+		return (
+			(w.xMax - w.xMin) / step.x > FIGURE_LIMITS.gridLines ||
+			(w.yMax - w.yMin) / step.y > FIGURE_LIMITS.gridLines
+		);
 	}
 
 	const drawing = $derived.by(() => {
@@ -62,8 +62,17 @@
 			yMin: viewport.yMin + inset,
 			yMax: viewport.yMax - inset
 		};
-		const gridMax = header.paper === 'pointe' ? FIGURE_LIMITS.gridDots : FIGURE_LIMITS.gridLines;
-		const grid = header.grid && !tooDense(header.grid, w, gridMax) ? header.grid : null;
+		// Papier pointé, triangulaire ou hexagonal (outils 30, 111) : la borne des points
+		const dotted = header.paper !== 'quadrille';
+		const spans = header.grid ? latticeSpans(header.grid, header.paper, w) : null;
+		const grid =
+			header.grid &&
+			spans &&
+			!(dotted
+				? spans.x > FIGURE_LIMITS.gridDots || spans.y > FIGURE_LIMITS.gridDots
+				: tooDense(header.grid, w))
+				? header.grid
+				: null;
 		const tickStep =
 			header.ticks === false ? null : (header.ticks ?? header.grid ?? { x: 1, y: 1 });
 		// Pas explicite : la grille peut avoir disparu, son pas reste celui des graduations

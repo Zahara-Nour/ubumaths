@@ -54,10 +54,10 @@ export const figureEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'papier',
-					values: 'quadrillé | pointé',
+					values: 'quadrillé | pointé | triangulaire | hexagonal',
 					defaultValue: 'quadrillé',
 					description:
-						'pointé : un point à chaque nœud de la grille, sans lignes ; il faut grille:. Les touchers et la correction sont ceux du quadrillage.'
+						'pointé : un point à chaque nœud de la grille, sans lignes ; il faut grille:. Les touchers et la correction sont ceux du quadrillage. triangulaire : des points à égale distance de leurs six voisins, une rangée sur deux décalée d’un demi-pas (hauteur d’une rangée : √3/2 du pas, à écrire sqrt(3)/2) ; hexagonal : les mêmes sans le centre de chaque hexagone. Un seul pas (grille: 1).'
 				},
 				{
 					key: 'graduations',
