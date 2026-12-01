@@ -164,8 +164,14 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                                    | Session                         | Depuis     | Idées laissées par d'autres sessions |
+| ----------------------------------------------------------- | ------------------------------- | ---------- | ------------------------------------ |
+| `ccb51039` Augmentation et coefficient multiplicateur       | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
+| `c4372fd8` Appliquer une évolution en pourcentage           | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
+| `1c443c35` Retrouver la valeur initiale avant une évolution | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
+| `60fbf773` Calculer un taux d'évolution entre deux valeurs  | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
+| `36abc642` Composer deux évolutions successives             | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
+| `7a763528` Coefficient multiplicateur réciproque            | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
 
 ## Idées en attente
 
