@@ -67,3 +67,13 @@ six seeds à jour, compteurs 1gen 155 → 161, ttechno 130 → 136. Bornes incha
 (Sonnet), aucun finding.
 
 PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente), 36 renvois vérifiés en prod par MCP.
+
+## 6. Gros lot (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-fonctions-lot`, branche `feat/automatismes-lycee-fonctions-lot`.
+- Quatorze publiés réservés dans `idees-ailleurs-repartition.md` (390baca90b) et exportés de prod (lecture
+  seule) : `scripts/questions/automatismes-lycee-fonctions-publies/`.
+- Rangement des neufs (relevé MCP) : N1 (2-331) et N2 (2-327) sous « Fonctions > Généralités sur les fonctions >
+  appartenance à une courbe » ; N3 (2-348) sous « Fonctions > Fonctions affines > variations et signe ».
+- Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs-a` (N1, N2), `-neufs-b` (N3),
+  `-publies-a` (P1 à P7), `-publies-b` (P8 à P14).

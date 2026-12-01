@@ -1,0 +1,359 @@
+{
+	"id": "f381c646-80fa-4cd2-86c0-0c3d9ad934be",
+	"title": "Lire la pente d'une droite sur un graphique",
+	"description": "Pente lue sur une droite tracée dans un repère : entière, puis fractionnaire entre deux points marqués (pièges : horizontal sur vertical, signe d'une droite qui descend)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}"
+				}
+			],
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\ntaille: moyenne\ndescription: Droite d tracée dans un repère.\n```\n\nQuelle est la pente $m$ de la droite $d$ ?\n\n$m=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["abs((p)+4*(m)) <= 12"],
+			"correction": {
+				"steps": [
+					"La pente se lit entre deux points de la droite : $m=\\dfrac{\\text{déplacement vertical}}{\\text{déplacement horizontal}}$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\npoints: A(0 ; {{p}}), B(1 ; {{eval:(p)+(m)}})\ntaille: moyenne\ndescription: Droite d et deux de ses points, A et B, d'abscisses 0 et 1.\n```",
+					"De $A(0\\,;{{p}})$ à $B(1\\,;{{eval:(p)+(m)}})$ : on avance de $1$, on {{if:m>0|monte|descend}} de ${{eval:abs(m)}}$, donc $m=\\textcolor{{{color:primary.0}}}{{{m}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)/(q)}}"
+				}
+			],
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*x+({{p}})   bleu   nom=d\npoints: A(0 ; {{p}}), B({{q}} ; {{eval:(p)+(n)}})\ntaille: moyenne\ndescription: Droite d passant par les points A et B.\n```\n\nQuelle est la pente $m$ de la droite $d$ ?\n\n$m=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["mod(n, q) != 0", "abs((p)+(n)) <= 5"],
+			"correction": {
+				"steps": [
+					"La pente se lit entre deux points de la droite : $m=\\dfrac{\\text{déplacement vertical}}{\\text{déplacement horizontal}}$.",
+					"De $A(0\\,;{{p}})$ à $B({{q}}\\,;{{eval:(p)+(n)}})$ : on avance de ${{q}}$, on {{if:n>0|monte|descend}} de ${{eval:abs(n)}}$, donc $m=\\dfrac{ {{n}} }{ {{q}} }=\\textcolor{{{color:primary.0}}}{{{eval:(n)/(q)}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Lis d'abord où chaque droite coupe l'axe des ordonnées, puis si elle monte ou descend : deux droites ont la même ordonnée à l'origine, deux autres le même sens.",
+			"statement": "Relie chaque droite à son équation réduite.\n\n````associer\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = ({{M}})*x+({{p}})   bleu\n  description: Droite qui {{if:M>0|monte|descend}} et coupe l'axe des ordonnées en (0 ; {{p}}) ; elle passe par (1 ; {{eval:(M)+(p)}}).\n  ```\n  -> $y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:p!=0|{{p;+}}|}}$\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = ({{Mn}})*x+({{p}})   bleu\n  description: Droite qui {{if:M>0|descend|monte}} et coupe l'axe des ordonnées en (0 ; {{p}}) ; elle passe par (1 ; {{eval:(Mn)+(p)}}).\n  ```\n  -> $y={{if:Mn==1|x|}}{{if:Mn==-1|-x|}}{{if:Mn*Mn>1|{{Mn}}x|}}{{if:p!=0|{{p;+}}|}}$\n- ```courbe\n  x: -4 ; 4\n  y: -4 ; 4\n  grille: 1 ; 1\n  f(x) = ({{M}})*x+({{pn}})   bleu\n  description: Droite qui {{if:M>0|monte|descend}} et coupe l'axe des ordonnées en (0 ; {{pn}}) ; elle passe par (1 ; {{eval:(M)+(pn)}}).\n  ```\n  -> $y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:pn!=0|{{pn;+}}|}}$\n````",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "M",
+					"expression": "eval:(sg)*(m)"
+				},
+				{
+					"name": "Mn",
+					"expression": "eval:-(M)"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:-(p)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chaque droite, on lit l'**ordonnée à l'origine** (là où elle coupe l'axe des ordonnées) et le **sens** : une droite qui monte a une pente positive, une droite qui descend une pente négative.",
+					"Droite 1 : elle coupe l'axe des ordonnées en $(0\\,;\\,{{p}})$ et {{if:M>0|monte|descend}} de ${{m}}$ quand on avance de $1$ : $\\textcolor{{{color:primary.0}}}{y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:p!=0|{{p;+}}|}}}$.",
+					"Droite 2 : même ordonnée à l'origine ${{p}}$, mais elle {{if:M>0|descend|monte}} : $\\textcolor{{{color:primary.0}}}{y={{if:Mn==1|x|}}{{if:Mn==-1|-x|}}{{if:Mn*Mn>1|{{Mn}}x|}}{{if:p!=0|{{p;+}}|}}}$.",
+					"Droite 3 : même sens que la droite 1, mais elle coupe l'axe des ordonnées en $(0\\,;\\,{{pn}})$ : $\\textcolor{{{color:primary.0}}}{y={{if:M==1|x|}}{{if:M==-1|-x|}}{{if:M*M>1|{{M}}x|}}{{if:pn!=0|{{pn;+}}|}}}$."
+				]
+			}
+		},
+		{
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{p}}   bleu   nom=d\npoints: A(0 ; {{p}}), B({{q}} ; {{p}})\ntaille: moyenne\ndescription: Droite d horizontale passant par les points A et B.\n```\n\nQuelle est la pente $m$ de la droite $d$ ?\n\n$m=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["p != q", "p != q*q"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"message": "Tu as donné l'ordonnée à l'origine : la pente dit comment $y$ varie quand $x$ augmente, pas où la droite coupe l'axe des ordonnées.",
+							"label": "Ordonnée à l'origine donnée pour la pente"
+						},
+						{
+							"answer": "{{q}}",
+							"message": "Tu as donné l'écart horizontal entre $A$ et $B$ : la pente compare l'écart vertical à l'écart horizontal.",
+							"label": "Écart horizontal donné pour la pente"
+						},
+						{
+							"answer": "{{eval:(p)/(q)}}",
+							"message": "Tu as divisé les coordonnées de $B$ : la pente se calcule avec les écarts entre $A$ et $B$, pas avec leurs coordonnées.",
+							"label": "Rapport des coordonnées de B"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente se lit entre deux points de la droite : $m=\\dfrac{\\text{déplacement vertical}}{\\text{déplacement horizontal}}$.",
+					"De $A(0\\,;\\,{{p}})$ à $B({{q}}\\,;\\,{{p}})$ : on avance de ${{q}}$ et on ne monte ni ne descend d'un carreau : le déplacement vertical est nul.",
+					"Donc $m=\\dfrac{0}{ {{q}} }=\\textcolor{{{color:primary.0}}}{0}$ : une droite horizontale a une pente nulle."
+				]
+			},
+			"hint": "La pente compare le déplacement vertical au déplacement horizontal entre $A$ et $B$ : de combien monte-t-on, ou descend-on, en allant de $A$ à $B$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "-2",
+				"p": "1"
+			},
+			"description": "m = −2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "-2",
+				"p": "1"
+			},
+			"description": "Erreur : signe (2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "-2",
+				"p": "1"
+			},
+			"description": "Erreur : ordonnée à l'origine (1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "2",
+				"p": "-1",
+				"q": "3"
+			},
+			"description": "m = 2/3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "2",
+				"p": "-1",
+				"q": "3"
+			},
+			"description": "Erreur : horizontal sur vertical (3/2)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "2",
+				"p": "1",
+				"sg": "1"
+			},
+			"description": "Les trois droites bien reliées",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0", "2", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "2",
+				"p": "1",
+				"sg": "1"
+			},
+			"description": "Erreur : sens de la pente (droites 1 et 2 échangées)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "2",
+				"p": "1",
+				"sg": "1"
+			},
+			"description": "Erreur : signe de l'ordonnée à l'origine (droites 1 et 3 échangées)",
+			"variationIndex": 2
+		},
+		{
+			"description": "y = 3 : m = 0",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "y = −2 : m = 0",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "m = 0 écrit 0,0 : juste mais perfectible",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["0{,}0"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine (3)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : la pente dit comment $y$ varie quand $x$ augmente, pas où la droite coupe l'axe des ordonnées."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine (−2)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : la pente dit comment $y$ varie quand $x$ augmente, pas où la droite coupe l'axe des ordonnées."
+			},
+			"answers": ["-2"]
+		},
+		{
+			"description": "Erreur : écart horizontal (2)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart horizontal entre $A$ et $B$ : la pente compare l'écart vertical à l'écart horizontal."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : rapport des coordonnées de B (3/2)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les coordonnées de $B$ : la pente se calcule avec les écarts entre $A$ et $B$, pas avec leurs coordonnées."
+			},
+			"answers": ["\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : rapport des coordonnées de B (−1/2)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé les coordonnées de $B$ : la pente se calcule avec les écarts entre $A$ et $B$, pas avec leurs coordonnées."
+			},
+			"answers": ["-\\frac{1}{2}"]
+		}
+	]
+}

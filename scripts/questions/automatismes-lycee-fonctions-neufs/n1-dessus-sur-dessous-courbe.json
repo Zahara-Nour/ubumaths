@@ -1,0 +1,1348 @@
+{
+	"title": "Point au-dessus, sur ou en dessous d'une courbe",
+	"description": "Situer un point par rapport à une droite (tracée, ou donnée par son équation) ou à une courbe (parabole, hyperbole) en comparant son ordonnée à f(x) : au-dessus, sur ou en dessous.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > appartenance à une courbe",
+		"point": "2-331"
+	},
+	"variations": [
+		{
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\npoints: A(0 ; {{p}}), B(1 ; {{yB}})\ntaille: moyenne\ndescription: Droite d tracée dans un repère gradué de 1 en 1, passant par les points A et B.\n```\n\nLe point $M({{x0}}\\,;\\,{{y0}})$ est hors du cadre. Où est-il par rapport à la droite $d$ ?\n\n```choix\nmelanger: non\n- $M$ est **au-dessus de** la droite $d$.\n- $M$ est **sur** la droite $d$.\n- $M$ est **en dessous de** la droite $d$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "-4..4"
+				},
+				{
+					"name": "x0",
+					"expression": "20..100;±"
+				},
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "yB",
+					"expression": "eval:m+p"
+				},
+				{
+					"name": "fx",
+					"expression": "eval:m*x0+p"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:fx+1-r"
+				}
+			],
+			"conditions": ["abs(m+p) <= 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit l'équation de $d$ : elle coupe l'axe des ordonnées en $A(0 ; {{p}})$, donc $p={{p}}$ ; de $A$ à $B$, on avance de $1$ et on {{if:m>0|monte|descend}} de ${{eval:abs(m)}}$, donc $m={{m}}$. Équation de $d$ : $ y={{if:abs(m)==1|{{if:m<0|-}}|{{m}}}}x{{if:p!=0|{{p;+}}}} $.",
+					"Le point de $d$ qui a la même abscisse que $M$ : $y={{m}}\\times\\left({{x0}}\\right){{if:p!=0|{{p;+}}}}=\\textcolor{{{color:primary.0}}}{{{fx}}}$.",
+					"L'ordonnée de $M$ est $ {{y0;d}} $, {{if:r==0|plus grande que|{{if:r==1|égale à|plus petite que}}}} $ {{fx}} $ : $M$ est {{if:r==0|**au-dessus de**|{{if:r==1|**sur**|**en dessous de**}}}} la droite $d$. (On compare des **ordonnées** : l'abscisse de $M$ ne sert qu'à calculer $f(x)$.)"
+				]
+			},
+			"hint": "Le point $M$ est hors du cadre : ne le cherche pas sur le dessin. Écris d'abord l'équation de $d$, puis demande-toi quelle ordonnée a le point de $d$ qui a la même abscisse que $M$."
+		},
+		{
+			"statement": "La droite $d$ a pour équation $ y={{if:n<0|-}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{if:p!=0|{{p;+}}}} $.\n\nLe point $M({{x0}}\\,;\\,{{y0}})$ est-il au-dessus de la droite $d$, sur la droite $d$ ou en dessous de la droite $d$ ?\n\n```choix\nmelanger: non\n- $M$ est **au-dessus de** la droite $d$.\n- $M$ est **sur** la droite $d$.\n- $M$ est **en dessous de** la droite $d$.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "kk",
+					"expression": "4..50"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-4..4"
+				},
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "x0",
+					"expression": "eval:sg*q*kk"
+				},
+				{
+					"name": "fx",
+					"expression": "eval:n*sg*kk+p"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:fx+1-r"
+				}
+			],
+			"conditions": ["gcd(abs(n), q) == 1", "q*kk >= 20", "q*kk <= 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de $d$ qui a la même abscisse que $M$ a pour ordonnée $y={{if:n<0|-}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }\\times\\left({{x0}}\\right){{if:p!=0|{{p;+}}}}=\\textcolor{{{color:primary.0}}}{{{fx}}}$ (on simplifie d'abord par ${{q}}$).",
+					"L'ordonnée de $M$ est $ {{y0;d}} $, {{if:r==0|plus grande que|{{if:r==1|égale à|plus petite que}}}} $ {{fx}} $ : $M$ est {{if:r==0|**au-dessus de**|{{if:r==1|**sur**|**en dessous de**}}}} la droite $d$. (On compare des **ordonnées** : l'abscisse de $M$ ne sert qu'à calculer $f(x)$.)"
+				]
+			},
+			"hint": "Calcule l'ordonnée du point de $d$ qui a la même abscisse que $M$, puis compare-la à celle de $M$. Une pente fractionnaire se calcule bien quand on simplifie par le dénominateur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)={{if:k==0|{{if:abs(a)==1|{{if:a<0|-}}|{{a}}}}x^2|\\dfrac{ {{a}} }{x}}}{{if:c!=0|{{c;+}}}}${{if:k==1| (pour $x\\neq 0$)|}}, et $\\mathcal{C}$ sa courbe représentative.\n\nLe point $M({{x0;d}}\\,;\\,{{y0;d}})$ est-il au-dessus de la courbe $\\mathcal{C}$, sur la courbe $\\mathcal{C}$ ou en dessous ?\n\n```choix\nmelanger: non\n- $M$ est **au-dessus de** la courbe $\\mathcal{C}$.\n- $M$ est **sur** la courbe $\\mathcal{C}$.\n- $M$ est **en dessous de** la courbe $\\mathcal{C}$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..8"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "0..2"
+				},
+				{
+					"name": "x0",
+					"expression": "eval:sg*s/2"
+				},
+				{
+					"name": "fx",
+					"expression": "eval:(1-k)*(a*s*s/4+c)+k*(2*a*sg/s+c)"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:fx+1-r"
+				}
+			],
+			"conditions": ["k == 0 or mod(2*abs(a), s) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour situer $M$ par rapport à $\\mathcal{C}$, on compare l'ordonnée de $M$ à $f(x)$, où $x$ est l'abscisse de $M$ : c'est l'ordonnée du point de $\\mathcal{C}$ qui a la même abscisse.",
+					"On calcule : ${{if:k==0|f({{x0;d}})={{a}}\\times\\left({{x0;d}}\\right)^2{{c;+}}|f({{x0;d}})=\\dfrac{ {{a}} }{ {{x0;d}} }{{c;+}}}}=\\textcolor{{{color:primary.0}}}{{{fx;d}}}$.",
+					"L'ordonnée de $M$ est $ {{y0;d}} $, {{if:r==0|plus grande que|{{if:r==1|égale à|plus petite que}}}} $ {{fx;d}} $ : $M$ est {{if:r==0|**au-dessus de**|{{if:r==1|**sur**|**en dessous de**}}}} la courbe $\\mathcal{C}$. (On compare des **ordonnées** : l'abscisse de $M$ ne sert qu'à calculer $f(x)$.)"
+				]
+			},
+			"hint": "Calcule $f$ de l'abscisse de $M$ : c'est l'ordonnée du point de la courbe qui a cette abscisse. Attention au signe quand l'abscisse est négative. Compare ensuite cette valeur à l'ordonnée de $M$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Droite y = 2x + -1, x = 60 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"x0": "60",
+				"r": "0",
+				"yB": "1",
+				"fx": "119",
+				"y0": "120"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Droite y = 2x + -1, x = 60 : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"x0": "60",
+				"r": "0",
+				"yB": "1",
+				"fx": "119",
+				"y0": "120"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Droite y = 2x + -1, x = 60 : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"x0": "60",
+				"r": "0",
+				"yB": "1",
+				"fx": "119",
+				"y0": "120"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Droite y = 2x + -1, x = 60 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"x0": "60",
+				"r": "0",
+				"yB": "1",
+				"fx": "119",
+				"y0": "120"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Droite y = -3x + 4, x = -40 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "4",
+				"x0": "-40",
+				"r": "1",
+				"yB": "1",
+				"fx": "124",
+				"y0": "124"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Droite y = -3x + 4, x = -40 : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "4",
+				"x0": "-40",
+				"r": "1",
+				"yB": "1",
+				"fx": "124",
+				"y0": "124"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Droite y = -3x + 4, x = -40 : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "4",
+				"x0": "-40",
+				"r": "1",
+				"yB": "1",
+				"fx": "124",
+				"y0": "124"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Droite y = -3x + 4, x = -40 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-3",
+				"p": "4",
+				"x0": "-40",
+				"r": "1",
+				"yB": "1",
+				"fx": "124",
+				"y0": "124"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Droite y = 1x + 0, x = -25 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"p": "0",
+				"x0": "-25",
+				"r": "2",
+				"yB": "1",
+				"fx": "-25",
+				"y0": "-26"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Droite y = 1x + 0, x = -25 : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"p": "0",
+				"x0": "-25",
+				"r": "2",
+				"yB": "1",
+				"fx": "-25",
+				"y0": "-26"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Droite y = 1x + 0, x = -25 : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"p": "0",
+				"x0": "-25",
+				"r": "2",
+				"yB": "1",
+				"fx": "-25",
+				"y0": "-26"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Droite y = 1x + 0, x = -25 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"p": "0",
+				"x0": "-25",
+				"r": "2",
+				"yB": "1",
+				"fx": "-25",
+				"y0": "-26"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Droite y = -2x + -3, x = 100 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "-3",
+				"x0": "100",
+				"r": "0",
+				"yB": "-5",
+				"fx": "-203",
+				"y0": "-202"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Droite y = -2x + -3, x = 100 : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "-3",
+				"x0": "100",
+				"r": "0",
+				"yB": "-5",
+				"fx": "-203",
+				"y0": "-202"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Droite y = -2x + -3, x = 100 : erreur, la proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "-3",
+				"x0": "100",
+				"r": "0",
+				"yB": "-5",
+				"fx": "-203",
+				"y0": "-202"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Droite y = -2x + -3, x = 100 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"m": "-2",
+				"p": "-3",
+				"x0": "100",
+				"r": "0",
+				"yB": "-5",
+				"fx": "-203",
+				"y0": "-202"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Droite y = 3x + -4, x = -20 : la bonne proposition",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-4",
+				"x0": "-20",
+				"r": "2",
+				"yB": "-1",
+				"fx": "-64",
+				"y0": "-65"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Droite y = 3x + -4, x = -20 : erreur, la proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-4",
+				"x0": "-20",
+				"r": "2",
+				"yB": "-1",
+				"fx": "-64",
+				"y0": "-65"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Droite y = 3x + -4, x = -20 : erreur, la proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-4",
+				"x0": "-20",
+				"r": "2",
+				"yB": "-1",
+				"fx": "-64",
+				"y0": "-65"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Droite y = 3x + -4, x = -20 : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"p": "-4",
+				"x0": "-20",
+				"r": "2",
+				"yB": "-1",
+				"fx": "-64",
+				"y0": "-65"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Pente 3/2, x = 40 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"q": "2",
+				"kk": "20",
+				"sg": "1",
+				"p": "-2",
+				"r": "1",
+				"x0": "40",
+				"fx": "58",
+				"y0": "58"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Pente 3/2, x = 40 : erreur, la proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"q": "2",
+				"kk": "20",
+				"sg": "1",
+				"p": "-2",
+				"r": "1",
+				"x0": "40",
+				"fx": "58",
+				"y0": "58"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Pente 3/2, x = 40 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"q": "2",
+				"kk": "20",
+				"sg": "1",
+				"p": "-2",
+				"r": "1",
+				"x0": "40",
+				"fx": "58",
+				"y0": "58"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Pente 3/2, x = 40 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"q": "2",
+				"kk": "20",
+				"sg": "1",
+				"p": "-2",
+				"r": "1",
+				"x0": "40",
+				"fx": "58",
+				"y0": "58"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Pente -1/3, x = -30 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-1",
+				"q": "3",
+				"kk": "10",
+				"sg": "-1",
+				"p": "4",
+				"r": "0",
+				"x0": "-30",
+				"fx": "14",
+				"y0": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Pente -1/3, x = -30 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-1",
+				"q": "3",
+				"kk": "10",
+				"sg": "-1",
+				"p": "4",
+				"r": "0",
+				"x0": "-30",
+				"fx": "14",
+				"y0": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Pente -1/3, x = -30 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-1",
+				"q": "3",
+				"kk": "10",
+				"sg": "-1",
+				"p": "4",
+				"r": "0",
+				"x0": "-30",
+				"fx": "14",
+				"y0": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Pente -1/3, x = -30 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-1",
+				"q": "3",
+				"kk": "10",
+				"sg": "-1",
+				"p": "4",
+				"r": "0",
+				"x0": "-30",
+				"fx": "14",
+				"y0": "15"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Pente 4/5, x = 75 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"q": "5",
+				"kk": "15",
+				"sg": "1",
+				"p": "0",
+				"r": "2",
+				"x0": "75",
+				"fx": "60",
+				"y0": "59"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Pente 4/5, x = 75 : erreur, la proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"q": "5",
+				"kk": "15",
+				"sg": "1",
+				"p": "0",
+				"r": "2",
+				"x0": "75",
+				"fx": "60",
+				"y0": "59"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Pente 4/5, x = 75 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"q": "5",
+				"kk": "15",
+				"sg": "1",
+				"p": "0",
+				"r": "2",
+				"x0": "75",
+				"fx": "60",
+				"y0": "59"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Pente 4/5, x = 75 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"q": "5",
+				"kk": "15",
+				"sg": "1",
+				"p": "0",
+				"r": "2",
+				"x0": "75",
+				"fx": "60",
+				"y0": "59"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Pente -5/4, x = -32 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-5",
+				"q": "4",
+				"kk": "8",
+				"sg": "-1",
+				"p": "3",
+				"r": "2",
+				"x0": "-32",
+				"fx": "43",
+				"y0": "42"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Pente -5/4, x = -32 : erreur, la proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-5",
+				"q": "4",
+				"kk": "8",
+				"sg": "-1",
+				"p": "3",
+				"r": "2",
+				"x0": "-32",
+				"fx": "43",
+				"y0": "42"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Pente -5/4, x = -32 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-5",
+				"q": "4",
+				"kk": "8",
+				"sg": "-1",
+				"p": "3",
+				"r": "2",
+				"x0": "-32",
+				"fx": "43",
+				"y0": "42"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Pente -5/4, x = -32 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"n": "-5",
+				"q": "4",
+				"kk": "8",
+				"sg": "-1",
+				"p": "3",
+				"r": "2",
+				"x0": "-32",
+				"fx": "43",
+				"y0": "42"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Pente 7/2, x = 20 : la bonne proposition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"q": "2",
+				"kk": "10",
+				"sg": "1",
+				"p": "1",
+				"r": "0",
+				"x0": "20",
+				"fx": "71",
+				"y0": "72"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Pente 7/2, x = 20 : erreur, la proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"q": "2",
+				"kk": "10",
+				"sg": "1",
+				"p": "1",
+				"r": "0",
+				"x0": "20",
+				"fx": "71",
+				"y0": "72"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Pente 7/2, x = 20 : erreur, la proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"q": "2",
+				"kk": "10",
+				"sg": "1",
+				"p": "1",
+				"r": "0",
+				"x0": "20",
+				"fx": "71",
+				"y0": "72"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Pente 7/2, x = 20 : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"q": "2",
+				"kk": "10",
+				"sg": "1",
+				"p": "1",
+				"r": "0",
+				"x0": "20",
+				"fx": "71",
+				"y0": "72"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Parabole a=2, c=-3, x=2 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "2",
+				"c": "-3",
+				"s": "4",
+				"sg": "1",
+				"r": "0",
+				"x0": "2",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Parabole a=2, c=-3, x=2 : erreur, la proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "2",
+				"c": "-3",
+				"s": "4",
+				"sg": "1",
+				"r": "0",
+				"x0": "2",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Parabole a=2, c=-3, x=2 : erreur, la proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "2",
+				"c": "-3",
+				"s": "4",
+				"sg": "1",
+				"r": "0",
+				"x0": "2",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Parabole a=2, c=-3, x=2 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "2",
+				"c": "-3",
+				"s": "4",
+				"sg": "1",
+				"r": "0",
+				"x0": "2",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Parabole a=-1, c=5, x=-1.5 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "-1",
+				"c": "5",
+				"s": "3",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1.5",
+				"fx": "2.75",
+				"y0": "2.75"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Parabole a=-1, c=5, x=-1.5 : erreur, la proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "-1",
+				"c": "5",
+				"s": "3",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1.5",
+				"fx": "2.75",
+				"y0": "2.75"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Parabole a=-1, c=5, x=-1.5 : erreur, la proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "-1",
+				"c": "5",
+				"s": "3",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1.5",
+				"fx": "2.75",
+				"y0": "2.75"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Parabole a=-1, c=5, x=-1.5 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "-1",
+				"c": "5",
+				"s": "3",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1.5",
+				"fx": "2.75",
+				"y0": "2.75"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Parabole a=3, c=2, x=-0.5 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "3",
+				"c": "2",
+				"s": "1",
+				"sg": "-1",
+				"r": "2",
+				"x0": "-0.5",
+				"fx": "2.75",
+				"y0": "1.75"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Parabole a=3, c=2, x=-0.5 : erreur, la proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "3",
+				"c": "2",
+				"s": "1",
+				"sg": "-1",
+				"r": "2",
+				"x0": "-0.5",
+				"fx": "2.75",
+				"y0": "1.75"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Parabole a=3, c=2, x=-0.5 : erreur, la proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "3",
+				"c": "2",
+				"s": "1",
+				"sg": "-1",
+				"r": "2",
+				"x0": "-0.5",
+				"fx": "2.75",
+				"y0": "1.75"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Parabole a=3, c=2, x=-0.5 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0",
+				"a": "3",
+				"c": "2",
+				"s": "1",
+				"sg": "-1",
+				"r": "2",
+				"x0": "-0.5",
+				"fx": "2.75",
+				"y0": "1.75"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Hyperbole a=2, c=-1, x=2 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "2",
+				"c": "-1",
+				"s": "4",
+				"sg": "1",
+				"r": "2",
+				"x0": "2",
+				"fx": "0",
+				"y0": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Hyperbole a=2, c=-1, x=2 : erreur, la proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "2",
+				"c": "-1",
+				"s": "4",
+				"sg": "1",
+				"r": "2",
+				"x0": "2",
+				"fx": "0",
+				"y0": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Hyperbole a=2, c=-1, x=2 : erreur, la proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "2",
+				"c": "-1",
+				"s": "4",
+				"sg": "1",
+				"r": "2",
+				"x0": "2",
+				"fx": "0",
+				"y0": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Hyperbole a=2, c=-1, x=2 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "2",
+				"c": "-1",
+				"s": "4",
+				"sg": "1",
+				"r": "2",
+				"x0": "2",
+				"fx": "0",
+				"y0": "-1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Hyperbole a=-3, c=4, x=-3 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "-3",
+				"c": "4",
+				"s": "6",
+				"sg": "-1",
+				"r": "0",
+				"x0": "-3",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Hyperbole a=-3, c=4, x=-3 : erreur, la proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "-3",
+				"c": "4",
+				"s": "6",
+				"sg": "-1",
+				"r": "0",
+				"x0": "-3",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Hyperbole a=-3, c=4, x=-3 : erreur, la proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "-3",
+				"c": "4",
+				"s": "6",
+				"sg": "-1",
+				"r": "0",
+				"x0": "-3",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Hyperbole a=-3, c=4, x=-3 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "-3",
+				"c": "4",
+				"s": "6",
+				"sg": "-1",
+				"r": "0",
+				"x0": "-3",
+				"fx": "5",
+				"y0": "6"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Hyperbole a=4, c=1, x=-1 : la bonne proposition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "4",
+				"c": "1",
+				"s": "2",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1",
+				"fx": "-3",
+				"y0": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Hyperbole a=4, c=1, x=-1 : erreur, la proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "4",
+				"c": "1",
+				"s": "2",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1",
+				"fx": "-3",
+				"y0": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Hyperbole a=4, c=1, x=-1 : erreur, la proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "4",
+				"c": "1",
+				"s": "2",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1",
+				"fx": "-3",
+				"y0": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Hyperbole a=4, c=1, x=-1 : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"a": "4",
+				"c": "1",
+				"s": "2",
+				"sg": "-1",
+				"r": "1",
+				"x0": "-1",
+				"fx": "-3",
+				"y0": "-3"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		}
+	]
+}
