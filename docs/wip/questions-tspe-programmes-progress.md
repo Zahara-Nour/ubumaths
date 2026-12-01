@@ -9,18 +9,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, lot 4 : brouillons en prod, PR de rangement ouverte (§ 7 bis)._
+_Mis à jour le 2026-12-01, après #3553 (rangement du lot 4 mergé)._
 
-- **État** : lots 1-3 publiés. Lot 4 : fichiers mergés (#3550), 7 brouillons créés par David, migration de rangement
-  générée et prouvée (§ 7 bis), PR ouverte.
-- **Prochaine action** : CI verte → `check:migrations --pr` (depuis le worktree) → merge → `db:migrate` par David
-  → vérifier en prod (7 `draft` rangés, un point chacun) → relecture `/dev/modeles?statut=draft&titre=Python` →
-  `publier-lot.ts` (simulation, puis David `--publier`). Dernier lot : ensuite clôture du chantier (versement).
-- **En attente de David** : rien pour l'instant ; `db:migrate` après le merge.
+- **État** : lots 1-3 publiés. Lot 4 : fichiers (#3550) et migration de rangement (#3553) mergés ;
+  `check:migrations --pr` vert ; seule migration en attente en prod au relevé (`migration list --linked`).
+- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (7 `draft` rangés, un point chacun,
+  `updated_at` inchangé) → relecture `/dev/modeles?statut=draft&titre=Python` → `publier-lot.ts` (simulation, puis
+  David `--publier`). Dernier lot : ensuite clôture du chantier (versement).
+- **En attente de David** : `pnpm db:migrate` (dépôt principal).
 - **Pièges en cours** : `check:migrations --pr` depuis le worktree ; `db:migrate` pousse TOUTES les migrations en
   attente (`migration list --linked` avant).
-- **Worktree / branche** : `ubumaths-wt-questions-tspe-programmes-4-rangement` ·
-  `feat/questions-tspe-programmes-4-rangement`.
+- **Worktree / branche** : aucun (rangement mergé ; publication depuis le dépôt principal).
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -287,3 +286,5 @@ Q5).
 `migrations-rangement-tags` vert en local (360 passés) ; `security-auditor` : rien de bloquant (même SQL que le
 lot 3 aux données près, aucune règle d'accès, statut et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ;
 prod lue : 7 `draft` sans nœud ni tag, chemins et points actifs).
+
+Mergée (#3553) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé.
