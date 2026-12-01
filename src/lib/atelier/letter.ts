@@ -123,7 +123,9 @@ export function renameVariable(
 		if (pieces.otherwise !== null) {
 			written.push(`${renamed(pieces.otherwise)}${latex ? '\\text{ sinon}' : ' sinon'}`);
 		}
-		return written.join(latex ? ',' : ', ');
+		// « ; » : le séparateur des morceaux (David, 2026-12-01) — une virgule recollerait
+		// `x ≠ 1` et `5 pour x = 1` en « 1,5 »
+		return written.join(latex ? ';' : ' ; ');
 	}
 	const ast = astOf(definition, provenance, functionNames);
 	if (ast === null) return definition;

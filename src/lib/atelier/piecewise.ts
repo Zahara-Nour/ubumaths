@@ -90,7 +90,12 @@ const SINON_AT_END_TEXT = /(?<![A-Za-z\\])sinon\s*$/;
 /** « pour » ou « sinon » : le mot d'un morceau (collé à la formule en LaTeX). */
 const PIECE_WORD = /pour|sinon/;
 
-/** Le « ; » d'un ensemble (`[0 ; 2]`, `]0 ; +∞[`) : entre deux crochets, sans mot de morceau. */
+/**
+ * Le « ; » d'un ensemble (`[0 ; 2]`, `]0 ; +∞[`) : entre deux crochets, sans mot de morceau.
+ * Limite connue (revue) : un « ; » qui sépare deux morceaux SANS « pour » entre deux crochets
+ * (`[a] ; [b] pour x < 2`) est pris pour celui d'un ensemble — aucun cas d'élève, la formule
+ * d'un morceau n'a pas de crochet aujourd'hui.
+ */
 const SET_SEMICOLON = /[[\]](?:(?!pour|sinon)[^[\];])*;(?:(?!pour|sinon)[^[\];])*[[\]]/g;
 
 /** « sinon » tapé dans un champ MathLive, où « sin » devient le sinus dès la 3e lettre. */
