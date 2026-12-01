@@ -93,7 +93,6 @@ describe('segments: et angles-droits: — lecture', () => {
 		[['angles-droits: AEB'], 'l’angle AEB n’est pas droit'],
 		[['angles-droits: AE'], 'un angle se désigne par trois points'],
 		[['angles-droits: AEG, GEA'], 'GEA deux fois'],
-		[['segments: [AG]', 'tracer: vecteur AB'], 'segments: ne va pas encore avec tracer:'],
 		[
 			['angles-droits: AEG', 'section: parallele dessus 2'],
 			'angles-droits: ne va pas encore avec section:'

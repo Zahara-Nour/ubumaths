@@ -368,7 +368,7 @@ export function generateEspaceTypst(node: EspaceNode, options: { solved?: boolea
 	const solved = options.solved ?? false;
 	if (spec.kind === 'solide') {
 		// Geste `tracer:` : le solide seul ; corrigé : la flèche juste, en vert, en plus des
-		// vecteurs donnés (les flèches suivent l'ordre des vecteurs : la juste est la dernière)
+		// vecteurs donnés (la juste vient juste après eux, avant les flèches du repère : indice `vectors.length`)
 		const solution = solved || spec.solution ? solideSolutionVector(spec) : null;
 		const drawn =
 			solution === null

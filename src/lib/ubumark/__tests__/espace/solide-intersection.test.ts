@@ -252,16 +252,17 @@ describe('```solide — points: K intersection (lecture)', () => {
 		expect(found[0]).toContain('hors de la figure');
 	});
 
-	it('erreurs : solide rond, section: ou tracer: dans le bloc (comportement 98)', () => {
+	it('erreurs : solide rond, ou section: dans le bloc (comportement 98)', () => {
 		expect(
 			errors('forme: cylindre 2 4', "sommets: O O'", "points: K intersection (OO') (OO')")[0]
 		).toContain('polyèdres seulement');
 		expect(
 			errors(...CUBE, 'points: K intersection (AG) (BH)', 'section: parallele ABCD 1')
 		).toEqual([expect.stringContaining('intersection ne va pas encore avec section:')]);
-		expect(errors(...CUBE, 'points: K intersection (AG) (BH)', 'tracer: vecteur AB + AD')).toEqual([
-			expect.stringContaining('intersection ne va pas encore avec tracer:')
-		]);
+		// Avec tracer: : accepté (outil n° 74)
+		expect(errors(...CUBE, 'points: K intersection (AG) (BH)', 'tracer: vecteur AB + AD')).toEqual(
+			[]
+		);
 		// Sans intersection, points: va toujours avec tracer:
 		expect(errors(...CUBE, 'points: I milieu AE', 'tracer: vecteur AB + AD')).toEqual([]);
 	});

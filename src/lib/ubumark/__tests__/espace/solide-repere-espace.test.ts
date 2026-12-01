@@ -198,8 +198,7 @@ describe('```solide — forme: repere (lecture)', () => {
 			'cachees: non',
 			'graduer: OI 2',
 			'pose: debout',
-			'etages: prisme 2',
-			'tracer: vecteur OI'
+			'etages: prisme 2'
 		]) {
 			const found = errors(REPERE, line);
 			expect(found, line).toHaveLength(1);
