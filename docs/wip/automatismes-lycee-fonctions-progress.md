@@ -108,3 +108,7 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
 - Test `questions-automatismes-lycee-fonctions-niveaux.test.ts` : 7 verts ; sans l'update, rouge (« rollback
   refusé : niveaux changés depuis la migration (0 sur 3) »). Tests des migrations générées : verts.
 - Délai de `15ddcc75` : David garde 20 s (2026-12-01).
+- `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen. Mineurs, laissés tels quels (comportement des
+  générateurs, déjà joué) : la garde des niveaux vérifie qu'un nœud est posé, pas lequel ; le contenu saute un
+  modèle absent (14 présents, mesuré) ; le contenu met à jour `updated_at` des publiés ; atomicité par fichier
+  supposée de `db push`. Aucun HTML, lien ni script dans les 23 variations.
