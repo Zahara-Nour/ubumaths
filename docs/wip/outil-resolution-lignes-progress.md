@@ -1,20 +1,21 @@
 ---
 title: Lot d'outils resolution-lignes (outil 89)
 date: 2026-12-01
-status: phase 0 de l'outil 89 envoyée à David, en attente de sa réponse
+status: outil 89 codé, revue en cours, PR à ouvrir
 ---
 
 # Lot `resolution-lignes` — outil 89
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, à l'ouverture du lot._
+_Mis à jour le 2026-12-01, outil 89 codé (commit 3a503b6029), avant la PR._
 
-- **État** : phase 0 de l'outil 89 écrite ci-dessous, envoyée à David · **Prochaine action** : coder
-  dès sa réponse (tests rouges d'abord) · **En attente de David** : les 4 questions de la phase 0 ·
-  **Pièges en cours** : « ou » n'est pas lu par le lecteur LaTeX (`x=1\text{ ou }x=-2` → null,
-  `x=1 ou x=-2` → lu de travers) : couper la ligne sur « ou » avant de la lire · **Worktree /
-  branche** : `../ubumaths-wt-outil-resolution-lignes`, `feat/outil-resolution-lignes`
+- **État** : phase 0 validée (David : « je te suis » = les 4 recommandations), outil 89 codé,
+  tests verts, rendu vu · **Prochaine action** : corriger la revue `code-reviewer` (opus), PR,
+  `pnpm pr:merger` · **En attente de David** : rien · **Pièges en cours** : `solveInequality` sans
+  repli numérique rend `partial` même pour `-2x ⩾ 6` (le laisser par défaut) ; après
+  `insert('\text{ ou }')` le curseur restait en mode texte (corrigé : `switchMode math`) ·
+  **Worktree / branche** : `../ubumaths-wt-outil-resolution-lignes`, `feat/outil-resolution-lignes`
 
 ## Le lot
 
@@ -66,3 +67,23 @@ porter une inéquation (`-2x+1\ge 7`) ou un produit (`(x-1)(x+2)=0`) ; réponse 
 
 Hors de l'outil : réponse en intervalle `S = ]−∞ ; −3]` (la case `S=` existe déjà), droite graduée
 des solutions.
+
+## Décision de David (2026-12-01)
+
+« je te suis » : les 4 recommandations. Sens oublié → message précis ; `−3 ⩾ x` refusée (« Écris x
+à gauche : x ⩽ … ») ; touche « ou » sous la case, en plus du clavier ; racine double : `x = 3` et
+`x = 3 ou x = 3` justes.
+
+## Fait (2026-12-01)
+
+- `resolution-answer.ts` : ligne coupée sur « ou » (`\text{ ou }`, `\mathrm{ou}`, lettres `oux`),
+  « et » → message ; ensembles `finite` / `all` / `region` (inéquation, `solveInequality`, domaines
+  comparés par `difference` dans les deux sens) ; sens oublié détecté en retournant la ligne ;
+  `finalValue` → `finalValues` ; `expectedResolutionValues`.
+- `answer-validator.ts` : chaque valeur finale jugée contre la valeur attendue qui lui correspond.
+- `ResolutionInput.svelte` : touche « ou » (dernière ligne touchée, curseur rendu aux maths).
+- `/dev/carte-question?question=resolution_inequation` et `resolution_produit`.
+- Tests : `resolution-inequation-produit.test.ts` (30), câblage (+11), écran (+2, preuve rouge de
+  la touche « ou » sans le correctif vue).
+- Vu à l'écran (Playwright, iPhone, compte admin local) : produit nul juste avec la touche « ou »,
+  sens oublié (✓ puis ✗ et le message précis), inéquation juste ; 0 erreur de console.
