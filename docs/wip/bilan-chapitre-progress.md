@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-01, après #3572 et la mise en prod 0.126.0._
 
 - **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise (#3567), lien de consultation (#3570), PR 4 tableau du prof (#3572) mergées ; **tout est en prod (0.126.0, 2026-12-01)**. Aucun worktree ouvert
-- **Prochaine action** : composer les 22 séries (§ « Les 22 séries à composer ») : proposé à David, un script qui les crée d'un coup (rattachées au modèle de chapitre, rangées, publiées), relu puis lancé par lui (écriture en prod = David) — **attendre sa réponse**
-- **En attente de David** : réponse sur le script des 22 séries
+- **Prochaine action** : **écrire le script qui crée les 22 séries** (§ « Les 22 séries à composer ») : créées, type / notion / groupe / partie posés, rattachées au **modèle de chapitre** « Quantifier le hasard - les probabilités », rangées, publiées ; essai sur la base locale d'abord ; puis David le relit et le lance en prod (écriture en prod = David). **Go de David le 2026-12-01 (« oui fais le après avoir relancé la session »)** — nouveau worktree `ubumaths-wt-bilan-chapitre-script`
+- **En attente de David** : rien avant le script ; ensuite, sa relecture et son lancement en prod
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`, lien de consultation actif de 1SPE 1) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
 - **Worktree / branche** : aucun (prochain : `ubumaths-wt-bilan-chapitre-<suite>`)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
