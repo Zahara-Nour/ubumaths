@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-01, après #3555._
 
 - **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
-- **Prochaine action** : PR 3 = maîtrise côté élève (phase 0 validée plus bas : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise), nouveau worktree `../ubumaths-wt-bilan-chapitre` ; puis PR 4 = tableau du prof ; en parallèle, cartes de cours et questions de méthode à écrire (inventaire plus bas)
-- **En attente de David** : page à cocher « composer les séries » (https://claude.ai/artifact/BCK6tHG3LFBcYMAxuKPDzR, collection `verdicts`) : 65 modèles rangés dans les 22 séries + 13 cartes « à écrire » / bilans ; relire ses réponses avec `ArtifactData`, puis lancer le gros lot des Cours et Méthodes
+- **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
+- **En attente de David** : rien (composition validée en bloc le 2026-12-01)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -217,7 +217,7 @@ trop retirés), avec les noms déjà utilisés par le prof proposés à la saisi
 ## Composition des séries : proposition (2026-12-01)
 
 Page à cocher publiée (lien dans « Reprendre ici »), générée par `scripts/questions/page-a-cocher.ts` puis
-réarrangée par série (script jetable du scratchpad). Points saillants de la proposition :
+réarrangée par série (script jetable du scratchpad). Points saillants de la proposition — **validée en bloc par David le 2026-12-01** (« je valide toutes tes recos » : Loi · Applications garde ses 11 modèles, non coupée) :
 
 - les « doublons » Python de l'inventaire **n'en sont pas** : `bc59d5ce` / `40caf131` = faire tourner,
   compléter ; `f526526e` / `5f74d207` = écrire la fonction (progression lire → écrire) ; idem Monte-Carlo ;
