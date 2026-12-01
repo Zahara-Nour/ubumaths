@@ -8,13 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3565._
+_Mis à jour le 2026-12-01, après #3571._
 
-- **État** : gros lot fini, revu, rejoué (§ 6) ; PR des fichiers ouverte · **Prochaine action** : merge
-  de la PR, puis worktree `-rangement` et commande `create-questions` à David (chemin absolu)
-  · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
-  `feat/automatismes-lycee-geometrie-lot`.
+- **État** : gros lot mergé (#3571, § 6) ; worktree de rangement ouvert · **Prochaine action** : après la
+  commande de David, commiter les ids, puis migrations (rangement + contenu générées, niveaux à la main, § 7)
+  · **En attente de David** : `create-questions --publier` (commande au § 7) · **Pièges en cours** : le shell
+  exporte `PUBLIC_SUPABASE_URL` distante (`unset` avant `.env.local`) · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-geometrie-rangement`, `chore/automatismes-lycee-geometrie-rangement`.
 
 ## 1. Cadrage
 
@@ -98,3 +98,11 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   4 dm (fiche : 2 à 6), pour rester sous 10 000π (11 tirages) ; P8 v7 couples d'unités non rééquilibrés ;
   P8 erreur « unités non converties » écrite `n/1 π` quand elle est entière (valeur juste).
 - Copies d'essai retirées de la base locale (23 lignes, par id).
+- #3571 mergée le 2026-12-01 (CI verte), worktree `-lot` retiré.
+
+## 7. Prod et migrations (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-geometrie-rangement`, branche
+  `chore/automatismes-lycee-geometrie-rangement`.
+- Commande donnée à David (brouillon de N1 seulement ; les publiés passent par la migration de contenu) :
+  `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-geometrie-rangement/scripts/questions/automatismes-lycee-geometrie-neufs --publier`
