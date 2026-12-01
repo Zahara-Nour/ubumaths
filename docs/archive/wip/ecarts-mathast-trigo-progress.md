@@ -1,16 +1,16 @@
 ---
 title: Chantier ecarts-mathast-trigo — journal
 date: 2026-11-29
-status: en cours
+status: clos (#3554, 2026-12-01)
 ---
 
 # Chantier `ecarts-mathast-trigo`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-01, après #3554._
 
-- **État** : six écarts corrigés sur la branche (tests rouges puis verts, revue Opus sans bloquant, rendu vu dans l'Atelier par le lien du tailnet) · **Prochaine action** : PR, CI, merge, puis clore le lot (registre barré, `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-trigo`, `fix/ecarts-mathast-trigo`
+- **État** : lot clos, les six écarts barrés au registre · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Écarts du lot
 
