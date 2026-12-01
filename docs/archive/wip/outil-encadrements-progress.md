@@ -1,26 +1,20 @@
 ---
 title: Lot d'outils « encadrements » (n° 81, puis 80)
 date: 2026-12-01
-status: outils 81 (#3518) et 80 (#3528) livrés ; variation de 7d411132 en PR, merge après le deploy:prod de #3528
+status: clos le 2026-12-01 — outils 81 (#3518) et 80 (#3528), variation de 7d411132 (#3543) en prod
 ---
 
 # Lot `encadrements` — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR de la variation de 7d411132 ouverte._
+_Mis à jour le 2026-12-01, après #3543 et sa migration : lot clos._
 
-- **État** : outils 81 et 80 sur `main` ; #3518 en prod (0.123.0), **#3528 PAS en prod** (mergée
-  13 min après le déploiement). Variation 3 de 7d411132 écrite, vérifiée, PR ouverte, **non mergée**.
-- **Prochaine action** : quand `git merge-base --is-ancestor 6754fdc289 origin/production` répond
-  oui → `pnpm pr:merger <n>` de la PR de la variation, puis `db:migrate` (rien d'autre en attente :
-  `migration list --linked`), puis archiver ce journal (lot fait).
-- **En attente de David** : un `pnpm deploy:prod` qui livre #3528.
-- **Pièges en cours** : ne PAS merger avant ce déploiement (un `db:migrate` d'une autre session
-  pousserait la variation, jugée sans `case1` en prod) ; `.verifier.ts` non suivi dans
-  `scripts/questions/2de-encadrement-amplitude/` (à retirer, accord de David).
-- **Worktree / branche** : `../ubumaths-wt-outil-encadrements` · `feat/encadrement-amplitude-7d411132`
-  · serveur de dev 5176, lien `https://serveur.tail99357e.ts.net:8444/`.
+- **État** : outils 81 (#3518) et 80 (#3528) en prod (0.125.0), variation 3 de 7d411132 jouée en
+  prod (#3543, contenu relu en prod = fichier), lot `encadrements` fait, journal archivé
+  · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun
+  · **Worktree / branche** : `../ubumaths-wt-outil-encadrements` laissé (un fichier non suivi,
+  `.verifier.ts`, à retirer avec l'accord de David)
 
 ## Lot
 
@@ -137,3 +131,8 @@ Lot `scripts/questions/2de-encadrement-amplitude/` (7d411132 relevé en prod, id
   `migrations-contenu-publie.test.ts` vert ; migration jouée en base locale (`db:a-jour`).
 - Vu à l'écran (Playwright, `/dev/modeles`, tirage 2/7 à 0,5) : 0 ; 0,5 et 0,1 ; 0,6 et 1/4 ; 3/4 justes,
   0,3 ; 0,8 et 0 ; 0,4 faux, 0,5 ; 0 faux avec les deux messages de bornes.
+
+### Livré
+
+#3543 mergée le 2026-12-01 après le `deploy:prod` 0.125.0 (#3528 en prod) ; `db:migrate` joué
+(seule migration en attente), 7d411132 relu en prod : 3 variations, identique au fichier.
