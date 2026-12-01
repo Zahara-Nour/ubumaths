@@ -16,7 +16,7 @@ couvre:
 
 # Coquille de l'application et caches des tableaux de bord
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8) ; Palotin revu le 2026-11-11 (chantier `palotins`) ; La Tortue ajoutée au menu le 2026-11-14 ; Programmes de calcul le 2026-11-15.
+> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 

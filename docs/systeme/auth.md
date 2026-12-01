@@ -49,7 +49,7 @@ couvre:
 > Remplace les 11 fichiers de [`auth/`](../archive/systeme-2026-06/auth/README.md) (juin 2026, archivés, antérieurs au modèle
 > mono-professeur). En cas de désaccord, **cette page et le code font foi**.
 >
-> Vérifié contre le code le 2026-10-22 ; `MOVED_PAGES` le 2026-10-25 ; photo Google du callback le 2026-11-06 ; invitation de cours particulier le 2026-11-25.
+> Vérifié contre le code le 2026-10-22. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
