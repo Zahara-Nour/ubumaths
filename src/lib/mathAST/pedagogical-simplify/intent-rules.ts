@@ -38,6 +38,7 @@ import {
 // warning between `rule-sets/index.ts` and the rule set.
 import { commonFactorRules } from '../pattern/rule-sets/common-factor';
 import { trigRemarkableStepRules } from '../pattern/rule-sets/trig';
+import { cotTimesSinRule } from '../pattern/rule-sets/trig-identities';
 import { factoriserIdentityRules } from './pedagogical-rules/polynomial-identities';
 import type { PedagogicalSimplifyCategory, SimplifyIntent } from './types';
 
@@ -148,7 +149,8 @@ export function selectRulesForIntent(
 			// détruirait le facteur commun (`exp(x)exp(x)+exp(x)`, revue du lot 3)
 			// Valeurs remarquables (`cos(π/3) = 1/2`) : une identité enseignée, donc ici,
 			// avec son étape, jamais dans `tidy` (S4, chantier valeurs-remarquables)
-			const trigReductions = flags.enableTrig ? TRIG_REDUCTION_RULES : [];
+			// `cot(x)·sin(x) = cos(x)` (L64) : le domaine change, la ligne le garde
+			const trigReductions = flags.enableTrig ? [...TRIG_REDUCTION_RULES, cotTimesSinRule] : [];
 			const absReductions = flags.enableAbs ? absReduceRules : [];
 			const expReductions = flags.enableLogExp ? expFunctionRules : [];
 			const rules = dedupeByName([
@@ -246,6 +248,9 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['tan-negative', 'identites-trig'],
 	['sin-period-2pi', 'identites-trig'],
 	['cos-period-2pi', 'identites-trig'],
+	['sin-decimal-angle', 'identites-trig'],
+	['cos-decimal-angle', 'identites-trig'],
+	['tan-decimal-angle', 'identites-trig'],
 	['sin-remarkable-period', 'identites-trig'],
 	['cos-remarkable-period', 'identites-trig'],
 	['tan-remarkable-period', 'identites-trig'],
@@ -264,6 +269,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['cos-supplementary', 'identites-trig'],
 	['tan-supplementary', 'identites-trig'],
 	['sin-over-cos', 'identites-trig'],
+	['cot-times-sin', 'identites-trig'],
 	['cos-over-sin', 'identites-trig'],
 	['cos-over-sin-simplify', 'identites-trig'],
 	['one-over-sin', 'identites-trig'],

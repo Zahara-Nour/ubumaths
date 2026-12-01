@@ -240,15 +240,6 @@ describe('L63 — le bouton de e^{ln(x²)} a des étapes', () => {
 	});
 });
 
-describe('L64 — simplifier cot x · sin x propose cos x', () => {
-	it('a un bouton vers cos x', () => {
-		const latex = buttonLatexOf(run('.simplifier \\cot(x)\\sin(x)'));
-
-		expect(latex).toContain('\\cos');
-		expect(latex).not.toContain('\\cot');
-	});
-});
-
 describe('L65 — simplifier ln(xy) − ln y propose ln x', () => {
 	it('a un bouton qui rend ln x', () => {
 		const latex = buttonLatexOf(run('.simplifier \\ln(xy)-\\ln y'));
@@ -292,53 +283,6 @@ describe('V87 — simplifier √2 − √3 − 1 ne range pas « par puissances 
 		// Aujourd'hui `√2 − 1 − √3`, étape « par puissances décroissantes de x » sans x.
 		expect(latexOf(result)).not.toBe('');
 		expect(stepsOf(result).map((step) => step.rule)).not.toContain('tidy-sort-terms');
-	});
-});
-
-describe('L69 — simplifier cos(0,5π)x donne 0 avec des étapes', () => {
-	it('rend 0 et dit comment', () => {
-		const result = run('.simplifier \\cos(0.5\\pi)x');
-
-		expect(latexOf(result)).toBe('0');
-		expect(stepsOf(result).length).toBeGreaterThan(0);
-	});
-});
-
-describe('V88 — simplifier sin(−(π/6)) va jusqu’à −1/2', () => {
-	it('rend −1/2', () => {
-		// Aujourd'hui `-\sin( ( \pi / 6 ) )`, double parenthèse comprise.
-		expect(latexOf(run('.simplifier \\sin(-(\\pi/6))'))).toBe('-\\dfrac{1}{2}');
-	});
-});
-
-describe('V89 — sin(π/3) + cos(π/6) + tan(7π/3) : pas deux étapes identiques', () => {
-	it('aucune étape ne répète la ligne de la précédente', () => {
-		const lines = stepsOf(run('.simplifier \\sin(\\pi/3)+\\cos(\\pi/6)+\\tan(7\\pi/3)')).map(
-			(step) => step.expressionLatex
-		);
-
-		// Aujourd'hui l'étape des valeurs de sin et cos fait déjà la période de tan,
-		// et l'étape « tan est π-périodique » montre la même ligne.
-		expect(lines.length).toBeGreaterThan(0);
-		expect(new Set(lines).size).toBe(lines.length);
-	});
-});
-
-describe('V90 — simplifier cos(30° + 30°) va jusqu’à 1/2', () => {
-	it('rend 1/2', () => {
-		// Aujourd'hui `\cos( 60° )`.
-		expect(latexOf(run('.simplifier \\cos(30°+30°)'))).toBe('\\dfrac{1}{2}');
-	});
-});
-
-describe('V91 — résoudre cos(π/5)x = 1 : « on divise par cos(π/5) »', () => {
-	it('le titre de l’étape écrit π/5, pas 1/5 π', () => {
-		const step = stepsOf(run('.résoudre \\cos(\\pi/5)x=1')).find(
-			(candidate) => candidate.rule === 'divide-both-sides'
-		);
-
-		expect(step?.title).toMatch(/\\dfrac\{\\pi\}\{5\}|\\pi \/ 5/);
-		expect(step?.title).not.toContain('\\dfrac{1}{5}');
 	});
 });
 

@@ -111,9 +111,9 @@ describe('le domaine ne change pas : la simplification a lieu, sans bouton', () 
 });
 
 describe('une condition qu’on ne sait pas écrire : pas de simplification, pas de bouton', () => {
-	// `tan` s'écrit depuis le § 5 (L3) : `cot` reste sans condition écrivable
-	it('.simplifier cot(x)/cot(x)', () => {
-		const result = line('.simplifier cot(x)/cot(x)');
+	// `tan` s'écrit depuis le § 5 (L3), `cot` depuis L64 : `sec` reste sans condition écrivable
+	it('.simplifier sec(x)/sec(x)', () => {
+		const result = line('.simplifier sec(x)/sec(x)');
 		expect(flat(result.latex)).not.toBe('1');
 		expect(result.alternative).toBeUndefined();
 	});

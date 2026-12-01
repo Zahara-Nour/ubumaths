@@ -451,6 +451,8 @@ export function domainConditions(
 			// `tan u` existe là où `cos u ≠ 0` ; `arcsin u`, `arccos u` pour −1 ≤ u ≤ 1
 			// (tidy-conditions § 5, L3)
 			else if (node.args.length === 1 && node.name === 'tan') need(func('cos', [arg]), 'nonzero');
+			// `cot u` existe là où `sin u ≠ 0` (L64 : `cot(x)·sin(x) = cos(x)`, pour sin(x) ≠ 0)
+			else if (node.args.length === 1 && node.name === 'cot') need(func('sin', [arg]), 'nonzero');
 			else if (node.args.length === 1 && BOUNDED_BY_ONE.has(node.name)) {
 				need(add(arg, number(1)), 'nonnegative');
 				need(subtract(number(1), arg), 'nonnegative');
