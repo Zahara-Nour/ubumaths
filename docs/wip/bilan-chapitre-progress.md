@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 (aucune PR)._
+_Mis à jour le 2026-12-01, après #3549._
 
-- **État** : découpage et phase 0 validés par David (2026-12-01) ; inventaire des modèles fait ; rien de codé, aucune série composée
-- **Prochaine action** : PR 1 (notion + type de série sur la série, forme Saisie au rattachement, bloc élève sans maîtrise), worktree `../ubumaths-wt-bilan-chapitre` ; ensuite la liste des cartes de cours et questions de méthode à écrire
-- **En attente de David** : rien
-- **Pièges en cours** : « catégorie » est déjà pris (CONTEXT.md) → trouver un terme pour Cours / Méthodes / … ; les séries de chapitre existent déjà (`src/lib/server/chapter-series.ts`, forme choisie au rattachement, `published_at`) : ne rien refaire
-- **Worktree / branche** : aucun pour l'instant
+- **État** : PR 1 mergée (#3549) : notion + type de série sur la série, forme Saisie au rattachement, bloc « Je vérifie que j'ai compris » chez l'élève, étiquette « Bloc · type » + crayon dans l'éditeur ; migration `20261201090117` **jouée en prod** ; code **pas en prod** (attend un `deploy:prod` demandé par David)
+- **Prochaine action** : PR 2 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 3 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
+- **En attente de David** : groupement par sous-notion (aujourd'hui : un groupe par nœud choisi, notion OU sous-notion) ; sort de `scripts/.lien-essai.ts` (fichier d'essai non suivi, il bloque le retrait du worktree)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section
+- **Worktree / branche** : `../ubumaths-wt-bilan-chapitre` / `feat/bilan-chapitre` (mergée, à retirer)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
