@@ -9,15 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01 : lot 1 écrit et vérifié, PR ouverte._
+_Mis à jour le 2026-12-01 : lot 1 publié._
 
-- **État** : tri D1 validé (22 modèles, 4 lots). Lot 1 (dénombrement : 323, 324, 325) écrit, vérifié, en PR (§ 4).
-- **Prochaine action** : merge de la PR du lot 1, puis David crée les brouillons en prod (`create-questions --publier`,
-  `--dir` absolu du worktree de rangement), puis migration de rangement générée.
-- **En attente de David** : création des brouillons du lot 1 après le merge.
+- **État** : lot 1 (dénombrement : 323, 324, 325) publié (§ 4, 4 bis). Restent les lots 2 à 4 (19 modèles, § 2).
+- **Prochaine action** : lot 2, approximations (392, 393, 433, 434, 592) : relever en prod nœuds et niveaux des modèles
+  « lire », écrire `lot-tspe-programmes-2.py` (gabarit du lot 1 + `tolérance: 1e-9`, comme le lot 3 de 1re spé), même
+  chaîne de vérifications, worktree `../ubumaths-wt-questions-tspe-programmes`.
+- **En attente de David** : rien.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule (consignes « boucle `for` ») ; la case
-  n'interdit ni `math.comb` ni `itertools` (Q3).
-- **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-1`.
+  n'interdit ni `math.comb` ni `itertools` (Q3) ; vérification Python lente quand un départ `while ...:` boucle (2 s par
+  graine), la lancer en tâche de fond ; essai Playwright de l'aperçu : spec dans le scratchpad, gabarit
+  `e2e/verifs/helpers/modele-brouillon.ts` (`brouillons`, `openPreview`), port libre ≥ 5177.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -109,3 +112,20 @@ Vérifications :
   Trouvé : une liste en compréhension seule est refusée par `exiger: boucle` (« Ta fonction doit utiliser une boucle »),
   conforme aux consignes qui demandent des boucles `for` ; les 4 variantes justes en compréhension remplacées par des
   boucles. Une erreur 500 passagère du serveur de dev (aperçu non chargé) : cas rejoué, vert.
+- Mergé (#3509, revue : aucune, contenu).
+
+## 4 bis. Lot 1 en prod : brouillons et rangement (2026-12-01)
+
+Brouillons créés par David le 2026-12-01 (`create-questions --publier`, `--dir` absolu du worktree de rangement) : 42ff780b (323),
+dd401ba7 (324), 176ccc33 (325) ; relevés en prod (draft, sans nœud ni tag). Migration générée
+`20261201001122_questions_tspe_programmes_1_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
+`security-auditor` : rien de bloquant (même SQL que le lot 4 de 1re spé aux données près, aucune règle d'accès, statut
+et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue : 3 `draft` sans nœud ni tag, chaque point
+sur son nœud). Accès : personne de plus (brouillons).
+
+Mergée (#3514). `db:migrate` lancé par David ; vérifié en prod : les 3 brouillons sur leur nœud, chacun avec son seul
+point, `updated_at` inchangé (égal à `created_at`). Relecture : `/dev/modeles?statut=draft&titre=Python` (seuls brouillons
+« Python » en prod : les 3 du lot).
+
+Relecture : David « je valide » (2026-12-01), aucun verdict en base. Garde des niveaux verte ; `publier-lot.ts` en
+simulation (3/3), publié par David ; vérifié : les 3 `published`.

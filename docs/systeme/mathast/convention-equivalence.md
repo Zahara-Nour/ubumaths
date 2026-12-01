@@ -206,6 +206,24 @@ d'élève) : un coefficient négatif sans moins écrit (`|(√2 − 1)x + 1|` po
 `|−(x − 3)|`, un facteur sorti des barres (`2|x − 3|` pour `|2x − 6|`, refusé même en
 équivalence) ; `cos(3 − x)` n'est pas retourné.
 
+## Inégalité et encadrement lus de droite à gauche (outil n° 81, 2026-12-01)
+
+Une relation se lit dans les deux sens : `x<2` et `2>x`, `y=x+1` et `x+1=y` sont la même
+relation, membres échangés et signe retourné (décision du 2026-10-02). Un **encadrement** (chaîne
+`−2 < x ⩽ 3`) se compare maillon à maillon, à l'endroit ou **entièrement** retourné
+(`comparison-backwards.ts`) : `3 ⩾ x > −2` est juste pour `−2 < x ⩽ 3` ; `3 > x > −2` est faux
+(3 exclu) et fait l'erreur prévue `−2 < x < 3` ; `3 ⩽ x < −2` et `x > −2 ⩽ 3` (un seul maillon
+retourné, que la comparaison membre à membre acceptait jusque-là) sont faux.
+
+La comparaison d'écriture (`checkForm`, attendue comme modèle de forme) accepte de même la
+réponse qui, retournée, s'écrit comme l'attendue : `3 ⩾ x` pour `x ⩽ 3` était « pas écrite sous
+la forme demandée ». Les égalités ne sont pas retournées pour la forme. `x > −2 et x ⩽ 3` n'est
+pas lu (aucun élève vu, phase 0 du 2026-12-01).
+
+Seules les chaînes de comparaisons (`<`, `>`, `⩽`, `⩾`) sont lues à plat : une chaîne d'égalités
+ou d'implications (`x=2 ⟹ y=3` contre `2=x ⟹ y=3`, `a=b=c` contre `b=a=c`) garde la comparaison
+maillon par maillon, chaque maillon pouvant être échangé.
+
 ## Décimal attendu, fraction légitime : attendue EXACTE + `acceptDecimal`
 
 Pas de règle générale « fraction exacte juste pour un décimal attendu » (abandonnée le
@@ -221,7 +239,12 @@ pourcentage est une écriture d'une proportion. Case réglée `acceptPercent: tr
 nombre simple, de même valeur ; zéro inutile `12{,}50\,\%` à ½ point). Un calcul non effectué
 (`10\%+2{,}5\%`), une fraction suivie de `%` et une valeur différente gardent leur verdict ;
 un attendu déjà en pourcentage est jugé comme avant. Sans l'option, `12{,}5\,\%` pour `\frac{1}{8}`
-reste `bad_form`. Éditeur : « Accepter le pourcentage d’une proportion (12,5 % pour 1/8) ». Tests :
+reste `bad_form`. Symbole oublié (`12{,}5` pour `\frac{1}{8}`, accord de David du 2026-12-01) :
+faux, avec le message « N'oublie pas le symbole % », comme pour un attendu en pourcentage ; un
+nombre simple seulement (`\frac{25}{2}` n'y a pas droit), ni précision, ni unité, ni forme imposée
+(suivie de %, la réponse n'y serait pas juste) ; case seule et ordre libre (en ordre imposé à
+plusieurs cases, message générique, comme pour un attendu en pourcentage). Éditeur : « Accepter
+le pourcentage d’une proportion (12,5 % pour 1/8) ». Tests :
 `answer-validator-accept-percent.test.ts`, `accept-percent-template.test.ts`.
 
 ## Notation combinatoire : `n!`, `\binom{n}{k}` (option `acceptCombinatorialNotation`)

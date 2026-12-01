@@ -279,6 +279,23 @@ export interface CourbeLineToTrace {
 	line: number;
 }
 
+/**
+ * Courbe à tracer point par point par l'élève (`tracer: courbe y = x^2 - 1 sur
+ * [-3 ; 3]`, une question, outil 60) : l'expression en x (syntaxe maison, `²`
+ * converti), l'intervalle (la fenêtre en x sans `sur`) et le nombre de points
+ * minimal (`avec N points`, sinon les nœuds de la courbe d'abscisse entière).
+ * Jamais dessinée avant la correction : c'est la réponse attendue.
+ */
+export interface CourbeCurveToTrace {
+	/** Nom de la fonction (`tracer: courbe f(x) = …`), '' pour `y = …` */
+	name: string;
+	expression: string;
+	from: number;
+	to: number;
+	minPoints: number;
+	line: number;
+}
+
 /** Titres des axes (`axes: x = Durée (min) ; y = Température (°C)`), null : pas de titre */
 export interface CourbeAxisTitles {
 	x: string | null;
@@ -315,6 +332,11 @@ export interface CourbeSpec {
 	 * attendue, jamais dessinée ni écrite dans le DOM avant la correction
 	 */
 	vecteur?: CourbeVectorToTrace;
+	/**
+	 * Courbe à tracer point par point (`tracer: courbe …`, jamais avec `placer:`) :
+	 * la RÉPONSE attendue, jamais dessinée avant la correction
+	 */
+	courbeTracee?: CourbeCurveToTrace;
 	/**
 	 * Escalier à construire (`construire N`, jamais avec `placer:`, `tracer:` ni
 	 * `données:`) : ses termes sont les RÉPONSES attendues

@@ -1,25 +1,24 @@
 # Chantier « automatismes-lycee-proportions » — automatismes officiels du lycée, bloc « proportions et pourcentages »
 
 > Deuxième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
 > `automatismes` ; idées reprises d'ailleurs : rubrique « Proportions et pourcentages » des automatismes de 1re
-> (codes `1A-R`, 19 exercices), réservée le 2026-11-30 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> (codes `1A-R`, 19 exercices), réservée le 2026-11-30 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la publication._
+_Mis à jour le 2026-12-01, chantier clos._
 
-- **État** : lot publié (N1, N2, N3 `published` aux niveaux 8, 10, 11 ; 4 publiés complétés en prod) ;
-  réservations levées, rubrique 1A-R « publiée » · **Prochaine action** : PR du message « Il manque le signe % »
-  (accord de David le 2026-12-01 : dans le juge, réponse laissée fausse, quand `acceptPercent` et réponse =
-  100 × valeur attendue ; générique ; revue Opus), puis clôture · **En attente de David** : fiche d'automatismes du
-  bloc, oui ou non ; clôture du chantier après la PR du % · **Pièges en cours** : aucun · **Worktree / branche** :
-  aucun.
+- **État** : bloc « proportions et pourcentages » **publié** : 3 modèles neufs (N1, N2, N3) et 9 variations sur
+  4 publiés en prod (#3482, #3487, #3492, #3508), rappel du % oublié (#3515) ; versé dans
+  `docs/pratiques/couvrir-un-niveau.md` § 3 et `docs/systeme/mathast/convention-equivalence.md` ; journal archivé ·
+  **Prochaine action** : aucune · **En attente de David** : rien (pas de fiche d'automatismes pour ce bloc) ·
+  **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -138,3 +137,25 @@ une partie`, `?titre=Calculer une quatrième proportionnelle`. Variations ajout�
 - David a lancé `garde-niveaux-tags.ts`, puis `publier-lot.ts` (simulation, puis `--publier`) : N1, N2, N3
   relus `published` par MCP, niveaux 8, 10, 11.
 - Répartition : les 4 modèles publiés réservés sont retirés ; rubrique 1A-R « publiée (2026-12-01) ».
+
+## 10. Symbole % oublié et fiche (2026-12-01)
+
+- David : **pas de fiche d'automatismes pour ce bloc**.
+- Message « N'oublie pas le symbole % » (accord de David) : case `acceptPercent`, réponse = nombre simple dont
+  le pourcentage vaut l'attendu (`12,5` pour 1/8, `20` pour 0,2) → reste fausse, avec le rappel ; en case seule
+  et en ordre libre (réponse non appariée). Une fraction (`\frac{25}{2}`) n'y a pas droit : suivie de %, elle
+  reste refusée ; une case à précision, unité ou forme imposée non plus. Juge : `percentSignForgotten` (`answer-validator.ts`) ; `forgotPercentSignOfProportion`
+  (`cosmetic-transforms.ts`). Tests : 15 cas neufs dans `answer-validator-accept-percent.test.ts` (7 vus
+  rouges avant le juge, 2 sans la garde précision / forme) ; suites `utils`, `questions`, `mathAST` vertes (13 168). Doc :
+  `convention-equivalence.md`.
+- Revue `code-reviewer` (Opus) : aucun bloquant, aucun verdict changé. Repris : pas de rappel avec `precision`,
+  `unit` ou `requiredForm` (`12,34` puis `12,34 %` restait faux), test « ordre imposé » qui ne prouvait rien
+  remplacé (ordre libre sans aucun %, attendu négatif). Non repris : rappel absent en ordre imposé à plusieurs
+  cases et rappel sur une réponse fausse en ordre libre, comportements d'avant pour un attendu en pourcentage.
+- #3515 mergée le 2026-12-01 (CI verte).
+
+## 11. Clôture (2026-12-01)
+
+- Go de David. Versé dans `couvrir-un-niveau.md` § 3 : renvoi d'un point qui porte le bloc hors des listes, règle
+  du tag, fiche refusée ; `acceptPercent` et le rappel du % sont déjà dans `convention-equivalence.md`. Journal,
+  relevé et fiches archivés ici ; scripts de lot restés dans `docs/wip/questions/`, comme ceux du calcul.

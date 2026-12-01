@@ -40,7 +40,7 @@ import {
 } from '../quantities';
 import { displayUnitsInLatex } from '../../units/display';
 import { isBoolean, isLogical, isLogicalNot, isRelation, isUnit, isVariable } from '../../guards';
-import { boolean, relation } from '../../factory';
+import { boolean, relation, variable } from '../../factory';
 import { summarizeList, summarizeTable } from '../../../statistics/describe';
 import { formatSummary } from '../../../statistics/format';
 import {
@@ -107,7 +107,8 @@ import {
 	setFirstTerm,
 	withCallNotation,
 	withRecurrenceTerms,
-	type SequenceRead
+	type SequenceRead,
+	type TermsRead
 } from '../core/session-sequences';
 import {
 	approximateDigitsOf,
@@ -115,6 +116,7 @@ import {
 	approximationLatex,
 	approximationNode,
 	approximationText,
+	isFloatWriting,
 	isWrittenNumber,
 	type ApproximateDigits
 } from '../approximation';
@@ -285,6 +287,27 @@ function refusedResult(message: string): ReplExecutionResult {
 function booleanResult(value: boolean): ReplExecutionResult {
 	const latex = value ? '\\text{vrai}' : '\\text{faux}';
 	return { success: true, output: String(value), ast: boolean(value), latex, answer: latex };
+}
+
+/**
+ * La réponse d'un calcul où entre un terme de récurrence APPROCHÉ (V159) : elle
+ * se dit « ≈ », et ne propose plus de « valeur approchée » à côté — elle en est
+ * déjà une. Le terme seul garde ses 15 chiffres ; dès que le calcul en ferait
+ * une fraction de flottants (`u(3)+1/3`) ou un nombre de plus de 15 chiffres
+ * (`u(1)^2` : `3,0000000000000093…`, faux au-delà du 15ᵉ), on montre le décimal
+ * du mode décimal. Un test (`vrai` / `faux`) ou un refus restent tels quels.
+ */
+function saidApproximate(result: ReplExecutionResult): ReplExecutionResult {
+	if (!result.success || result.ast === undefined || result.decimal === undefined) return result;
+	const digits = isFloatWriting(result.ast) ? null : approximateDigitsOf(result.ast);
+	const shown = digits === null ? result.ast : approximationNode(digits);
+	const { approximateLatex: _redundant, ...kept } = result;
+	return {
+		...kept,
+		output: `≈ ${toCustom(shown)}`,
+		answer: `\\approx ${toLatex(shown)}`,
+		decimalExact: false
+	};
 }
 
 /** `decimal` / `decimalExact` d'un calcul (décision A du lot 2) ; rien sans écriture décimale. */
@@ -566,7 +589,7 @@ export class WebReplEngine {
 		// `f(x) = 2x+3` définit f, comme dans l'Atelier (registre-reference, 2026-11-30) ;
 		// `f(2) = 4` et `sin(x) = 2` restent des tests d'égalité
 		const definition = this.typedDefinition(withCallNotation(trimmedInput));
-		if (definition !== null) return this.defineFunction(definition);
+		if (definition !== null) return this.defineTypedFunction(definition);
 
 		// Handle equality/equivalence syntax: expr1 = expr2
 		// Matches = not preceded by <, >, !, :, = and not followed by =, >
@@ -905,7 +928,7 @@ export class WebReplEngine {
 	 * `u(5)` (`u_n` seul reste écrit), et le terme d'une récurrence vaut le
 	 * nombre qu'on itère.
 	 */
-	private withSequenceTerms(ast: MathNode, typed: string): SequenceRead<MathNode> {
+	private withSequenceTerms(ast: MathNode, typed: string): TermsRead {
 		return withRecurrenceTerms(rankedTermsAsCalls(ast, this.evalState), this.evalState, typed);
 	}
 
@@ -926,6 +949,38 @@ export class WebReplEngine {
 		const parameters = typedParameters.split(',').map((p) => p.trim());
 		if (parameters.some((parameter) => this.evalState.bindings.has(parameter))) return null;
 		return `${name}(${parameters.join(', ')}) = ${body}`;
+	}
+
+	/**
+	 * `f(x) = 0` tapée quand f existe : f est toujours remplacée (décision de
+	 * David, 2026-12-01 — la ligne n'est PAS lue comme une équation), mais la
+	 * réponse le dit, avec ce que f valait et la commande pour résoudre
+	 * (`.résoudre x^2 = 0`, l'ancienne formule). L'élève
+	 * qui voulait résoudre f(x) = 0 ne perd plus f sans le savoir.
+	 */
+	private defineTypedFunction(definition: string): ReplExecutionResult {
+		const name = definition.slice(0, definition.indexOf('('));
+		const before = this.evalState.functions[name];
+		const result = this.defineFunction(definition);
+		const after = this.evalState.functions[name];
+		if (!result.success || before === undefined || after === undefined) return result;
+		const [parameter] = after.parameters;
+		// `f(t) = t^2` après `f(x) = x^2` : la même fonction, rien à dire
+		const renamed =
+			before.parameters.length === 1 && after.parameters.length === 1
+				? substitute(before.expression, { [before.parameters[0]]: variable(parameter) })
+				: before.expression;
+		if (toCustom(renamed) === toCustom(after.expression)) return result;
+		const replaced = `${name} est remplacée (elle valait ${toCustom(before.expression)}).`;
+		// L'équation que l'élève voulait peut-être : l'ANCIENNE formule = ce qu'il a tapé
+		// (`.résoudre f(x) = 0` répondrait ℝ, f vaut déjà 0) ; pas pour une suite ni
+		// une fonction de plusieurs lettres
+		const solvable =
+			before.parameters.length === 1 && after.parameters.length === 1 && parameter !== 'n';
+		const note = solvable
+			? `${replaced} Pour résoudre : .résoudre ${toCustom(renamed)} = ${toCustom(after.expression)}`
+			: replaced;
+		return { ...result, note: result.note === undefined ? note : `${result.note} ${note}` };
 	}
 
 	/** Définir une fonction par la commande `.def` : une seule écriture pour `f(x) = …`, `:=` et `.def`. */
@@ -1199,7 +1254,8 @@ export class WebReplEngine {
 
 		if (canAutoEvaluate) {
 			// Auto-evaluate since all variables are bound (or no variables)
-			return this.createAutoEvaluationResult(read);
+			const evaluated = this.createAutoEvaluationResult(read);
+			return terms.approximate ? saidApproximate(evaluated) : evaluated;
 		}
 
 		// Expression has unbound variables - show simple output

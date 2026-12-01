@@ -1,28 +1,21 @@
 ---
 title: Lot d'outils `solide-repere` (outils 73, puis 74)
 date: 2026-11-30
-status: outil 73 livré (#3502, 2026-12-01) ; outil 74 à faire (phase 0 validée)
+status: clos le 2026-12-01 — outils 73 (#3502) et 74 (#3512) livrés ; couleurs de la figure à geste validées par David
 ---
 
 # Lot `solide-repere` — repère de l'espace sans solide (73), vecteur à tracer avec droites, plans, repère (74)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3502._
+_Mis à jour le 2026-12-01, chantier clos._
 
-- **État** : outil 73 livré (#3502, mergé ; ligne passée dans « Livré » d'`outils-manquants.md`). Worktree
-  et branche retirés par `pr:merger`.
-- **Prochaine action** : outil 74 (phase 0 validée, § 2 : lever les refus de `tracer:` avec `droites:`,
-  `plans:`, `repere:`, `intersection`, `segments:`, `angles-droits:` et `forme: repere`). Recréer le worktree
-  `../ubumaths-wt-outil-solide-repere` sur une branche neuve `feat/outil-solide-repere-74` depuis origin/main,
-  tests rouges d'abord.
-- **En attente de David** : rien.
-- **Pièges en cours** : la ligne « Vérifié contre le code » de `docs/systeme/ubumark.md` est en conflit à chaque
-  merge (toutes les sessions y écrivent) : reprendre celle de `main` et y rajouter la sienne.
-- **Worktree / branche** : à recréer (voir ci-dessus).
+- **État** : clos. Outils 73 (#3502) et 74 (#3512) livrés ; David a vérifié les couleurs de la figure à geste
+  (flèche bleue de l'élève, flèche juste verte) le 2026-12-01 : « c'est bon ». Le durable est dans
+  `docs/systeme/ubumark.md`. · **Prochaine action** : aucune. · **Worktree / branche** : aucun.
 
 Sources : `outils-manquants.md` lignes 73 et 74 ; journal archivé
-[`solides-3d`](../archive/wip/solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
+[`solides-3d`](solides-3d-progress.md) § 17 (comportements 69 à 83, dont le 72 : repère sans
 solide), § 21 (lot 7c, repère du solide), § 23-24 (lot 7e, point d'intersection). David, 2026-11-30 : tous
 les outils restants se font, même « le jour où un modèle en a besoin ».
 
@@ -152,3 +145,27 @@ tourner: oui
 - **À montrer à David** : en cavalière la fuyante est réduite de moitié, la graduation I est donc tout près de
   O et les noms O, I, A s'y serrent ; la figure à tourner est petite dans son cadre (le cadre contient la
   boîte sous tous les angles).
+
+## 4. Outil 74 — ce qui est fait (2026-12-01)
+
+- **Lecteur** (`solide-parser.ts`) : `tracer:` va avec `droites:`, `plans:`, `segments:`, `angles-droits:`,
+  `repere:`, un point `intersection` et `forme: repere` (retiré de `NOT_ON_REPERE`). `section:` reste refusé
+  avec ces lignes. **Correction de la phase 0 (comportement 20)** : `section:` + `tracer:` seuls étaient déjà
+  permis avant cette PR (rien ne change là non plus).
+- **Calcul du geste** (`solide-gestes.ts`) : rien à changer, `solidePoints3` place déjà coordonnées et
+  intersections ; points cliquables = sommets nommés (O, I, J, K sur un repère) puis points déclarés.
+- **Écran** (`SolideGeste.svelte`) : plans (teinte, puis bord), droites, segments dessinés comme sur
+  `Solide.svelte`, sur la figure de l'élève et sur celle de la correction, sans toucher.
+- Catalogue : sept phrases « pas encore … tracer: » réécrites, exemple « Un vecteur à tracer vers le point où
+  une droite perce un plan ». Doc `docs/systeme/ubumark.md` (paragraphe « Vecteur à tracer avec droites… »).
+- Tests : `solide-tracer-avec.test.ts` (13 ; 9 rouges avant le code, les 2 de refus inchangés verts), 4 de
+  plus dans `SolideGeste.svelte.test.ts` (2 rouges avant : dessin) ; six tests qui assertaient l'ancien refus
+  réécrits.
+- **Vu à l'écran par la session** (capture du composant, Chromium) : l'exemple suivi, élève qui touche I, puis
+  correction (A → K en vert, droite et plan redessinés). **À montrer à David** : la flèche de l'élève est bleue
+  comme les droites (plus épaisse, avec ses points pleins), la flèche juste est verte comme le premier plan.
+- **Revue** (`code-reviewer`, sonnet) : aucun bloquant. **Corrigé** (test rouge avant) : deux points cliquables au
+  même endroit (A(1 ; 0 ; 0) et I) donnaient des zones de toucher de rayon 0 sur une figure fixe (`hitRadius`
+  ignore maintenant les paires confondues, `SAME_SPOT`). **Tests renforcés** : segments seuls et angles droits
+  seuls dessinés, corrigé PDF avec un repère (flèche juste en couleur, celles du repère en noir), clic sur un
+  repère sans solide (O/A) ; commentaire faux d'`espace-typst.ts` (« la juste est la dernière ») corrigé.

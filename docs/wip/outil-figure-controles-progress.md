@@ -1,25 +1,24 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b livré (#3494) ; 71c en PR
+status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b livré (#3494) ; 71c livré (#3507) ; lot fini
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, 71c en PR._
+_Mis à jour le 2026-12-01, après #3507._
 
-- **État** : outil n° 1 fini (#3472, #3479, #3488). Outil 71 : 71a (#3491), 71b (#3494), 71c en PR
-  (branche `feat/outil-figure-controles-71c`). Lot `figure-controles` fini avec 71c ; listes d'outils à jour
-  dans la PR (n° 1 et 71 versés au § 4 de `outils-manquants.md`).
-- **Prochaine action** : merger 71c, puis versement du chantier (le durable est déjà dans `docs/systeme/`) :
-  journal à archiver (`docs/archive/wip/`).
+- **État** : lot `figure-controles` fini. Outil n° 1 (#3472, #3479, #3488), outil 71 : 71a (#3491), 71b
+  (#3494), 71c (#3507). Listes d'outils à jour (n° 1 et 71 en « Livré », lot marqué fait). Le durable est
+  dans `docs/systeme/` (`questions.md`, `ubumark.md`).
+- **Prochaine action** : versement — archiver ce journal (`docs/archive/wip/`) ; 5 fichiers de tests citent
+  son chemin en commentaire (`grep -rln outil-figure-controles-progress src`) → petite PR.
 - **En attente de David** : rien.
-- **Pièges en cours** : `merge origin/main` avant chaque PR ; la ligne « Vérifié le… » de
-  `docs/systeme/ubumark.md` et `questions.md` est en conflit à chaque fusion (prendre celle de `main`,
-  remettre ses mentions). Commit : corps ≤ 100 caractères par ligne.
-- **Worktree / branche** : `ubumaths-wt-outil-figure-controles-71c` / `feat/outil-figure-controles-71c`.
+- **Pièges en cours** : `outils-manquants.md` et `outils-lots.md` changent sans cesse sur `main` : les ranger
+  après le merge, par un commit de doc direct, pas dans la PR (3 conflits de suite sur #3507).
+- **Worktree / branche** : aucun (71c retiré au merge).
 
 ---
 
