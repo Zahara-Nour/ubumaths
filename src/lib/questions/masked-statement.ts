@@ -11,7 +11,7 @@
  * le serveur juge sur l'instance complète.
  *
  * Masqué : ```tortue (`attendu:`, la figure seule en `figure:`), ```calcul (`attendu:`), ```line, ```courbe et ```trig (`placer:`), ```line (`representer:`, `graduer:`), ```courbe (`tracer:` : l'équation
- * de la droite devient `tracer: ?`), ```horloge (`placer:`), ```collection et
+ * de la droite devient `tracer: ?` ; `tracer: courbe …` reste : l'expression est la tâche), ```horloge (`placer:`), ```collection et
  * ```monnaie (`construire:`, avec sa réserve par défaut écrite : `maskMonnaie`), ```partage (`colorier:`), ```barres (effectifs des
  * barres de `placer:`, `axe: à choisir` compris : l'échelle ne se déduit plus),
  * ```boite-a-moustaches (les cinq valeurs des boîtes de `placer:`, ou `données:`),
@@ -121,6 +121,7 @@ import {
 	isMaskedVectorValue,
 	isCombinationVectorValue,
 	isVectorValue,
+	isCurveTraceValue,
 	MASKED_VALUE,
 	maskVectorValue
 } from '#lib/ubumark/utils/masked-value.ts';
@@ -853,7 +854,11 @@ export function findUnmaskedAnswers(statement: string): string[] {
 			(block) =>
 				valuesOf(block.body, ['placer']).every(allMasked) &&
 				valuesOf(block.body, ['tracer']).every((v) =>
-					isVectorValue(v) ? isMaskedVectorValue(v) || isCombinationVectorValue(v) : allMasked(v)
+					isCurveTraceValue(v)
+						? true
+						: isVectorValue(v)
+							? isMaskedVectorValue(v) || isCombinationVectorValue(v)
+							: allMasked(v)
 				)
 		),
 		...leaks('trig', findTrigCirclesToPlace(statement), keyMasked(['placer'])),
@@ -946,9 +951,14 @@ export function maskGestureAnswers(statement: string): string {
 		() => (line, rank) => placer(line, rank) ?? representer(line, rank) ?? graduer(line, rank)
 	);
 	const courbePoints = keyLine(PLACER_LINE, maskCourbeTargets);
-	// Droite : l'équation entière ; vecteur : ses coordonnées seules (nom, origine gardés)
+	// Droite : l'équation entière ; vecteur : ses coordonnées seules (nom, origine gardés) ;
+	// courbe point par point : rien (l'expression est la tâche)
 	const courbeLine = keyLine(TRACER_LINE, (value) =>
-		isVectorValue(value) ? maskVectorValue(value) : MASKED_VALUE
+		isCurveTraceValue(value)
+			? value.trim()
+			: isVectorValue(value)
+				? maskVectorValue(value)
+				: MASKED_VALUE
 	);
 	maskBlocks(
 		findCourbesToPlace(statement),

@@ -58,6 +58,7 @@
 	import { solvedOverlay } from '#lib/ubumark/utils/courbe-solution.ts';
 	import CourbePlacer from './CourbePlacer.svelte';
 	import CourbeConstruire from './CourbeConstruire.svelte';
+	import CourbeTracee from './CourbeTracee.svelte';
 	import type { BuildCase } from './CollectionConstruire.svelte';
 	import { readContentLocale } from '../content-locale';
 	import { readAuthoringErrors } from '../authoring-errors';
@@ -132,6 +133,7 @@
 			(node.spec?.placer !== undefined ||
 				node.spec?.tracer !== undefined ||
 				node.spec?.vecteur !== undefined ||
+				node.spec?.courbeTracee !== undefined ||
 				node.spec?.construire !== undefined)
 	);
 	/** `solution: oui` : la réponse attendue dessinée en vert, rien à faire (V108) */
@@ -150,7 +152,14 @@
 		if (!spec || !admitted || toPlace) return null;
 		// Corrigé dessiné : le repère sans ses gestes, la réponse par-dessus
 		const drawn = overlay
-			? { ...spec, placer: undefined, tracer: undefined, vecteur: undefined, construire: undefined }
+			? {
+					...spec,
+					placer: undefined,
+					tracer: undefined,
+					vecteur: undefined,
+					courbeTracee: undefined,
+					construire: undefined
+				}
 			: spec;
 		return withinBudget(budget(), () => buildCourbeScene(drawn, { locale: locale() }));
 	});
@@ -241,7 +250,9 @@
 	}
 </script>
 
-{#if toPlace && node.spec?.construire !== undefined}
+{#if toPlace && node.spec?.courbeTracee !== undefined}
+	<CourbeTracee {node} {answers} {showErrors} class={className} />
+{:else if toPlace && node.spec?.construire !== undefined}
 	<CourbeConstruire {node} {answers} {showErrors} {showControls} class={className} />
 {:else if toPlace}
 	<CourbePlacer {node} {answers} {showErrors} {showControls} class={className} />
