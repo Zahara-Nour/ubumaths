@@ -8,11 +8,9 @@
 _Mis à jour le 2026-12-01, journal ouvert._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Sept choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Huit choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; en cours : n° 2, son allure, à juger par appareil (téléphone, tablette,
-  ordinateur) sur les maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF (coque dessinée a),
-  petite appli b), mélange c), téléphone avec ou sans bandeau de consigne, tablette, ordinateur).
+  question à la fois** ; en cours : n° 3, applications (onglets b ou écran d'accueil c), maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : la réponse à la question en cours.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
@@ -79,18 +77,22 @@ l'Atelier, pour des maths bien écrites.
    en bas de la question, qui **montre la dernière ligne de calcul** ; toucher la barre la remonte
    dans l'état laissé. Écartés : le bandeau de consigne replié / déplié ; la coque dessinée (a) n'a
    pas d'intérêt (« quel est l'intérêt d'avoir une coque toujours présente qui prend plein de
-   place ? »). Tablette et ordinateur : pas encore tranchés.
+   place ? »).
 7. **Copier un résultat dans le champ réponse : toujours permis, sans réglage du prof** (« je
    valide »). On touche la valeur de la barre repliée (téléphone) ou d'une ligne de l'historique
    (ordinateur) : deux choix, valeur exacte (`√34`) ou approchée (`5,830952`) ; elle va dans le
    champ réponse où est le curseur. Raison : la calculatrice a déjà fait le calcul, coller évite
    les erreurs de recopie ; arrondir reste à l'élève (`5,830952` collé à « au mm près » est faux).
+8. **Tablette et ordinateur** (« je valide ») : tablette à l'horizontale = question à gauche,
+   calculatrice à droite, rien à basculer ; tablette à la verticale = comme le téléphone (plein
+   écran + barre repliée) ; ordinateur = **panneau fixe à droite** de la question (jamais par-dessus),
+   clavier physique, clavier dessiné à la demande, Ctrl + K ouvre et ferme, chaque ligne de
+   l'historique copiable dans la réponse. Écartée : la fenêtre flottante.
 
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.
-2. **Son allure** : machine dessinée (écran + clavier, façon NumWorks) ou petite appli (champ,
-   boutons, onglets) ? Sur téléphone ?
+2. ~~Son allure~~ → décisions 6 et 8 (reste le n° 3).
 3. **Applications façon NumWorks** (Calculs, Fonctions, Suites, Statistiques, Probabilités…) ou un
    seul écran ?
 4. **Ce que le prof règle dans un modèle** : applications entières ou fonctions une à une
