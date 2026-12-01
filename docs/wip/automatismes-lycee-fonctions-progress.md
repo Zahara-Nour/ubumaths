@@ -7,15 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, gros lot en cours (§ 6)._
+_Mis à jour le 2026-12-01, PR du gros lot ouverte (§ 6)._
 
-- **État** : lot écrit et commité sur la branche (N1 à N3, 23 variations de 14 publiés) ; revue Opus faite ;
-  corrections de revue en cours par les agents auteurs (scripts `-publies-a`, `-publies-b`, `-neufs-b`, non
-  commitées) · **Prochaine action** : rejouer les 3 scripts corrigés + `question:specs` sur les 17 fichiers,
-  commiter, retirer les copies d'essai locales (titres « [essai » et « [une »), PR des fichiers (« revue faite »),
-  CI, merge · **En attente de David** : délai de `15ddcc75` (20 s) à relever ou non (§ 6) · **Pièges en cours** :
-  serveur de dev par `env -u PUBLIC_SUPABASE_URL …` (§ 6) ; 5 modèles de 3e · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-fonctions-lot`, `feat/automatismes-lycee-fonctions-lot`, serveur sur 5178.
+- **État** : lot écrit, revu (Opus), corrigé, rejoué (17 fichiers importables) ; PR des fichiers ouverte ·
+  **Prochaine action** : CI verte → merge (`pnpm pr:merger`) ; puis étape 6 de la skill `automatismes` (worktree
+  de rangement, commande `create-questions --publier` à David, chemin absolu) · **En attente de David** : délai de
+  `15ddcc75` (20 s) à relever ou non (§ 6) · **Pièges en cours** : serveur de dev par `env -u
+PUBLIC_SUPABASE_URL …` (§ 6) ; 5 modèles de 3e · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-fonctions-lot`, `feat/automatismes-lycee-fonctions-lot`.
 
 ## 1. Cadrage
 
@@ -91,3 +90,6 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
   (N3 v2 « +0 », P3 v5 « 1x », P4 v11 « +7 ») ; P7 fenêtre resserrée ; libellé de spec P10.
 - **À trancher par David** : `15ddcc75` a un délai de 20 s (une image) ; les v4 (deux images combinées) et v5
   (b inconnu puis f(d)) en demandent plus. Relever le délai du modèle, ou garder 20 s.
+- Copies d'essai retirées de la base locale : 46 lignes au lieu de 33 (filtre de titre « [essai » / « [une »),
+  donc 13 copies locales d'une autre session prises aussi (base locale seulement).
+- Corrigé de P3 v5 pour m = 1 : étape du milieu retirée (« x − 6 = 0 ⟺ x = 6 »).
