@@ -126,6 +126,11 @@ describe('garde : la mémoire n’ouvre jamais la pochette', () => {
 	it('ne lit aucun champ d’une pochette', () => {
 		// `x.pouch` se transporte en entier ; `x.pouch.y`, `x.pouch?.y`, `x.pouch[…]` l'ouvriraient
 		expect(source).not.toMatch(/\bpouch\s*(\?\.|\.|\[)/);
-		expect(source).not.toMatch(/\b(plotted|plottedWith|inFigure|sliderShown|slider)\b/i);
+		// … ni par un détour : un type forcé, une décomposition, un parcours de ses clés
+		expect(source).not.toMatch(/\bpouch\s+as\b/);
+		expect(source).not.toMatch(/\}\s*=\s*[^;\n]*\.pouch\b/);
+		expect(source).not.toMatch(/(Object\.(keys|values|entries)|JSON\.stringify)\([^)]*pouch/);
+		// Aucun mot de l'affichage de l'Atelier n'a à y figurer
+		expect(source).not.toMatch(/\b(plotted|plottedWith|inFigure|sliderShown|slider|display)\b/i);
 	});
 });

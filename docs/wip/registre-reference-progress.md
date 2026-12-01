@@ -3286,6 +3286,20 @@ Annuler, le tracé qui survit à une définition et à un renommage, la relectur
 `object-memory/__tests__/pochette.test.ts` (10) : transport, causes, objet tendu sans pochette,
 `NO_POUCH`, et la garde (ni import de `pouch.ts`, ni lecture d'un champ de pochette).
 
+### Revue et vérifications
+
+- **Revue `code-reviewer` (Opus)** : aucune différence de comportement trouvée (comparaison ligne à
+  ligne de `update`, `#measures`, `build`, changement de genre, liste refaite par la grille, ordre
+  des appels, invariant « curseur ⇔ pilotable », réactivité, photo d'Annuler), rien de bloquant.
+  Deux mineurs : la garde ne voyait ni `display` ni les détours (`pouch as`, décomposition,
+  `Object.keys`) — renforcée ; pas de test du changement de genre `(AB)` valeur → droite avec une
+  pochette réglée (l'affichage repart de zéro, comme avant) — non écrit.
+- **Écran** : `pnpm test:verifs atelier-cartes atelier-graphe atelier-geometrie
+atelier-proprietes atelier-annuler` : 40 verts (les 6 d'`atelier-annuler` rouges au premier
+  passage, serveur froid — LCP 10 s —, verts rejoués seuls) ; `pnpm voir "/atelier?f=x^2" --chrome
+--ordi` : courbe tracée, 0 erreur de console.
+- **Tests** : `check:incremental` 0 erreur ; `types:cliquet` tenu ; composants 705 verts.
+
 ### Vu, non touché, à dire à David
 
 - `plottedWith` (« nuage avec N ») ne suit pas le renommage de N et ne se range pas dans le
