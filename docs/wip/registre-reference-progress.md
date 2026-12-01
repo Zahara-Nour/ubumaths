@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 acceptée (calcul, mémoire, outils) ; ensuite phase 0 du découpage, puis pnpm math
+status: ADR 0048 et 0049 acceptées (trois étages, six genres) ; ensuite phase 0 du découpage
 ---
 
 ## Reprendre ici
@@ -11,16 +11,17 @@ _Mis à jour le 2026-12-01, après #3552._
 - **État** : PR « signe au-delà de 100, grande somme en un passage » mergée (#3552) : V162,
   V163 (barrés au registre) et la phrase de `.résoudre` corrigés. #3540, #3548 et #3552 pas
   déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** (session neuve) : étudier le point ouvert de l'ADR 0048 (la mémoire des
-  objets connaît-elle les six genres de l'Atelier, ou trois avec des genres ajoutés par
-  l'outil ?) et proposer le DÉCOUPAGE en PR, en phase 0 à faire valider par David AVANT tout
-  code. Lire d'abord : `docs/adr/0048-calcul-memoire-outils-trois-etages.md` et les sections
-  « Frontière calcul / mémoire » et « Trois étages » de ce journal (inventaires, sonde).
-  `pnpm math` (étape 4) vient après, sur la mémoire des objets.
+- **Prochaine action** : proposer le DÉCOUPAGE en PR (phase 0, à faire valider par David AVANT
+  tout code). Lire d'abord les ADR 0048 et 0049 et la section « Six genres — étude » en fin de
+  journal. Recos déjà dites à David, à valider AVEC le découpage : textes des cellules de la
+  grille dans la mémoire (formats, diagrammes dans l'Atelier) ; déplacer à comportement
+  identique d'abord, divergences ensuite une par une ; `pnpm math` branché tôt.
 - **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
   sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
   objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
   critère : « le plus propre et le plus maintenable, quelle que soit la quantité de travail ».
+  ADR 0049 : six genres dans la mémoire, sans mécanique d'ajout ; le calcul = registre +
+  géométrie + formules de la grille ; affichage dans une pochette que la mémoire ne lit pas.
 - **En attente de David** : rien.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
@@ -2806,3 +2807,26 @@ ajoutés par l'outil ?
 **ADR 0048 écrite le 2026-12-01** (`docs/adr/0048-calcul-memoire-outils-trois-etages.md`), termes
 « mémoire des objets » et « contexte de calcul » au glossaire (`CONTEXT.md`), validés par David
 (« je valide ») à la place de « fiche des objets », qui heurtait « fiche d'exercices ».
+
+## Six genres — étude (2026-12-01, VALIDÉ par David : « je valide les recos des 3 premiers points »)
+
+Lu : `atelier.svelte.ts` (`recomputeAll` l. 3563, `#refsOf`, `#readRefsOf`, `#shortcutKinds`,
+`#numberRefs`, liste des méthodes publiques), `rename.ts`, `types.ts`, imports des modules
+voisins. Pas lu en entier : `calcul.ts`, `formula.ts`, `construction*.ts`.
+
+- Un seul espace de noms, un seul mécanisme de liens (relus du texte), ajouts par genre : premier
+  terme d'une suite, bornes d'un « sur [k;5] », cartes `f′` / `f⁻¹`.
+- Listes : lien dans un sens (la grille lit les objets, `#recomputeGrid` en dernier, Q1).
+- Points, courbes : emmêlés avec les valeurs (`A = (a ; 2a)`, `S = AM`, `(AB)` qui change de
+  genre, refus `a = A + 1`). Les lectures reçoivent déjà `isPoint` / `kindOf` en paramètre.
+- Trois calculateurs : registre, géométrie (`construction.ts`, `measures.ts`, sur
+  `geometry-core`), formules (`formula.ts`). Tous en TypeScript sans Svelte, tous reçoivent
+  `Atelier` en type : ils recevront la mémoire.
+- Svelte dans la classe : `items = $state([])` modifié en place, `cells` en `SvelteMap`,
+  `#revision`, `#formats`, `#values`, `#figureFrame`. Rien d'autre.
+- Affichage rangé sur l'objet : `plotted`, `display`, `slider`, `plottedWith`, `column`.
+- Filet : 290 fichiers sous `src/lib/atelier/__tests__/`.
+
+Décidé → ADR 0049 (six genres sans ajout ; calcul = trois calculateurs ; pochette). Le mot
+« pochette » est le mien, pas au glossaire. Restent à valider avec le découpage : frontière de la
+grille, ordre du travail (cf. « Reprendre ici »).

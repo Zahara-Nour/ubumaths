@@ -57,6 +57,7 @@ contourner en silence.
 | 0047 | [Familles périodiques : une forme commune au domaine et au solveur](0047-familles-periodiques-forme-commune.md)                          | 2026-11-29 |
 | 0046 | [Le registre des commandes parle la langue interne ; une porte unique traduit](0046-registre-en-langue-interne-une-porte-traduit.md)     | 2026-11-29 |
 | 0048 | [Calcul, mémoire, outils : trois étages](0048-calcul-memoire-outils-trois-etages.md)                                                     | 2026-12-01 |
+| 0049 | [La mémoire des objets connaît les six genres ; le calcul, trois calculateurs](0049-memoire-six-genres-calcul-trois-calculateurs.md)     | 2026-12-01 |
 
 ## Écrire un ADR
 
