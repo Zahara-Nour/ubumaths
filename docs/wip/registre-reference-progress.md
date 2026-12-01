@@ -21,12 +21,16 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : étape B mergée (#3587) et ses retouches (section « PR B bis »). Reste,
-  dans l'ordre : (1) les deux vérifications à l'écran du point précédent (carte de `1/n`, reste
-  `\text{our}x=1`), PAS ENCORE FAITES — il faut un worktree et un serveur de dev ; (2) rejouer
-  l'écart D30 (`pnpm ecarts rejouer`) et dire à David ce qu'il devient ; (3) le découpage fin
-  de l'étape C : lire `calcul.ts` en entier, écrire la phase 0, ATTENDRE David (besoins de la
-  calculatrice : sections « Message de la session calc », dont les septième et huitième).
+- **Prochaine action** : étape B mergée (#3587) ; ses retouches sont dans une PR à suivre
+  jusqu'au merge (section « PR B bis »). Ensuite, **étape C** : lire `calcul.ts` en entier,
+  écrire le découpage fin et la phase 0, ATTENDRE David (besoins de la calculatrice : sections
+  « Message de la session calc », dont les septième et huitième). Les deux vérifications à
+  l'écran sont FAITES (2026-12-02, Chrome, lien du tailnet) : la carte de `1/n` dit bien « à
+  partir du rang 0 » → écart **V167** inscrit ; le reste `\text{our}x=1` ne se reproduit pas
+  (carte refusée à deux « pour », tout sélectionner, effacer : champ vide) → oublié.
+- **En attente de David** : l'écart **D30** (« la console `pnpm math` ne répond pas comme
+  l'Atelier ») a sa preuve VERTE depuis #3587 (elle regardait le chemin du script) : le barrer
+  maintenant, ou le garder jusqu'à l'étape D (`pnpm math` complet) avec une autre preuve ?
 - **Tranché le 2026-12-02 (« je valide », sur les six questions de la phase 0 de B) — NE PAS
   reposer** : `a = 2` crée la valeur dans `pnpm math` ; genres lus à l'étape B = valeur,
   fonction, suite explicite ; mots `.objets`, `.supprimer f` (emporte ce qui en dépend et le
@@ -67,7 +71,7 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   Découpage validé : étapes A (sortir la mémoire, identique, 6 PR), B (`pnpm math` minimal),
   C (contexte de calcul, divergences une par une, l'Atelier fait foi), D ; textes des cellules
   de la grille dans la mémoire, formats et diagrammes dans l'Atelier.
-- **En attente de David** : rien. (Déjà réglés, la ligne était en retard : la mémoire ne prévient
+- (Déjà réglés, la ligne était en retard : la mémoire ne prévient
   plus l'outil d'un renommage ni d'une suppression, « je te suis » ; `atelier-cartes.spec.ts:66`
   périmée, corrigée par #3568 ; `atelier-fonctions-par-morceaux.spec.ts:84` verte avec le « ; ».)
   Vu, non étudié, à lui dire : dans une carte REFUSÉE à deux « pour », Ctrl+A puis Retour arrière
@@ -3580,3 +3584,13 @@ David : « des défauts / manques à corriger ? » puis « corrige ». Cinq reto
 Laissés pour les étapes C et D, dits à David : `.simplifier` répond « Simplified: 5x » (en
 anglais) ; `.aide` est l'aide du registre ; les genres non lus ; les deux lectures d'une
 définition ; le build de prod non lancé pour `import.meta.env?.DEV`.
+
+### Vérifications à l'écran (2026-12-02, Chrome par le lien du tailnet, serveur du worktree)
+
+- `s(n) = 1/n` tapée dans la console : la carte affiche « à partir du rang 0 », les points
+  partent du rang 1. Confirmé → **V167** (inscrit sur `main`).
+- Carte de fonction `x+1 pour x!=1,5 pour x=1` (refusée : « « 1,5 » est lu comme un nombre à
+  virgule. Sépare les morceaux avec « ; » … »), tout sélectionner (Cmd+A) puis Retour arrière :
+  le champ est vide, aucun reste `\text{our}x=1`. Vu sous Playwright seulement : oublié.
+- Rangement signalé par `pnpm pr:merger 3587` (« Cannot fast-forward your working tree ») : le
+  dépôt principal est propre et à jour après coup (`git status -sb`), rien à récupérer.
