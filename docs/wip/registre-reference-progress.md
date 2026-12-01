@@ -1,22 +1,28 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR « n entier » mergée (#3540) ; ensuite .variations par la fonction, puis pnpm math
+status: .variations par la fonction mergée (#3548) ; ensuite V163, V162 et la phrase de .résoudre, puis pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3540, PR suivante en cours (non poussée)._
+_Mis à jour le 2026-12-01, après #3548._
 
-- **État** : PR « n entier » mergée (#3540), pas déployée (aucun `deploy:prod` demandé).
-  PR « .variations par la fonction » : code, tests, doc, test d'écran, revue Opus faite et
-  corrigée, suite serveur complète verte ; poussée, PR ouverte, `pnpm pr:merger` lancé.
-  Détail : section « PR « .variations par la fonction » » en bas.
-- **Prochaine action** : vérifier que la PR est `MERGED` (sinon corriger la CI), réécrire ce
-  bloc, inscrire l'écart `2^n/n^100` (`.variations` ne rend pas la main) sur `main`. Ensuite
-  `pnpm math` (étape 4).
+- **État** : PR « .variations par la fonction » mergée (#3548) : `sqrt(n)`, `ln(n)`, `3^n/n`
+  concluent par la fonction x ↦ u(x), définie et de même sens sur tout [premier rang ; +∞[ ;
+  sinon le refus. #3540 et #3548 pas déployées (aucun `deploy:prod` demandé).
+- **Prochaine action** : **une petite PR, validée par David le 2026-12-01 (« je te suis »)**,
+  trois points : (1) V163, `.variations` de `2^n/n^100` ne rend pas la main (chercher où, dans
+  la différence ou son signe ; un refus vaut mieux qu'un gel) ; (2) V162, `1/n < 0,01` → la
+  réponse juste `n ≥ 101` ; (3) VÉRIFIER d'abord si `.résoudre` dit aussi « u(2) n'existe pas »
+  quand le rang de départ vient de la carte (`rankSetting` / `studiedFromSentence`, corrigé
+  pour `.variations` seulement dans #3548), et le corriger si oui. Ensuite `pnpm math`
+  (étape 4).
 - **En attente de David** : rien.
-- **Inscrits, non pris** : V161 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
+- **Laissés tant qu'aucun élève n'y tombe (dits à David le 2026-12-01)** : fonction recopiée
+  telle que tapée dans la note (`x*ln(x)`) ; pas de limite dite pour `3^n/n`, `arctan(n)` ;
+  `sqrt(n) - n` refusée (monotone dès le rang 1) ; `(1+1/n)^n`, `n sin(1/n)` refusées.
+- **Inscrits, non pris** : V161 ; V163 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
   réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
   récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
   anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
@@ -35,8 +41,7 @@ _Mis à jour le 2026-12-01, après #3540, PR suivante en cours (non poussée)._
 pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais.
-- **Worktree / branche** : `../ubumaths-wt-registre-reference-variations`, branche
-  `feat/registre-variations-fonction` ; serveur de dev sur le port 5176 (à arrêter par le port).
+- **Worktree / branche** : aucun (retirés au merge de #3548) ; à recréer depuis `origin/main`.
 
 ---
 
