@@ -12,18 +12,22 @@ _Mis à jour le 2026-12-01, après #3566._
   graine) est dans `ObjectMemory`, `ObjectMemoryOwner` ne garde que `definitionChanged`. Correctif
   mergé (#3566) : retirer le nom d'une colonne à formules recalcule la grille. #3540, #3548,
   #3552, #3558, #3561, #3564, #3566 pas déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** : (1) obtenir les trois réponses de David ci-dessous ; (2) selon (a) et
-  (b), corriger les deux vérifs à l'écran dans `../ubumaths-wt-atelier-mots-carte` (branche
-  `fix/atelier-mots-carte`, vide, créée par l'agent de diagnostic) ; (3) PR **A4** (photo /
-  restauration — `serialize`, `#restoreState`, `isBlank` écrivent encore `cells`, `titles` et la
-  graine directement), worktree à créer depuis `origin/main`.
-- **En attente de David** (posé le 2026-12-01, diagnostic du `debugger` dans la section
-  « Correctif ») : (a) `atelier-cartes.spec.ts:66` — vérif périmée depuis #3321 (« sur » devient
-  un mot dès la frappe) : mettre l'attendu à jour ? (reco : oui) ; (b)
-  `atelier-fonctions-par-morceaux.spec.ts:84` — `x≠1,5 pour x=1` : depuis #3351, `1,5` est lu un
-  et demi ; garder la lecture décimale, corriger la vérif (`1, 5`) et préciser le message (reco),
-  ou réessayer en coupant à la virgule ? ; (c) valider que le rangement prêté porte `listEntries`
-  (reco : oui, puis l'écrire dans l'ADR 0048 — PAS encore écrit).
+- **Prochaine action** : (1) vérifier que la PR #3568 est mergée (attendu de la vérif « sur »,
+  `atelier-cartes.spec.ts:66`, validé par David ; `pnpm pr:merger 3568` était lancé en fond) ;
+  (2) PR **A4** (photo / restauration — `serialize`, `#restoreState`, `isBlank` écrivent encore
+  `cells`, `titles` et la graine directement), worktree à créer depuis `origin/main`.
+- **Répondu par David le 2026-12-01 — NE PAS reposer** : attendu de la vérif « sur » mis à jour
+  (« 1 oui ») ; le rangement prêté porte `listEntries` (« 3 oui », écrit dans l'ADR 0048) ;
+  worktree `ubumaths-wt-registre-reference` supprimé (« 4 supprime »).
+- **En attente de David — il veut y RÉFLÉCHIR, ne pas trancher à sa place** :
+  `atelier-fonctions-par-morceaux.spec.ts:84`, encore rouge sur `main`. `x+1 pour x≠1,5 pour x=1`
+  tapé dans une carte est refusé (« Je n'ai pas su lire la condition ») : depuis #3351, `1,5`
+  collé est lu un et demi ; `1, 5` passe. Deux voies dites : (A) garder la lecture décimale,
+  corriger la vérif et préciser le message ; (B) réessayer en coupant à la virgule. Ses mots :
+  « ça demande réflexion et c'est à comparer avec ce qu'on a fait dans l'atelier pour les
+  fonctions composées ». À FAIRE avant de lui reposer : relever comment l'Atelier lit la virgule
+  pour les fonctions composées (et lui demander ce qu'il vise si rien ne s'y rapporte), puis lui
+  montrer les deux côte à côte, avec des exemples.
 - **Calculatrice — confirmé par David À LA SESSION « calc » (2026-12-01, second message ; pas
   entendu ici)** : section « Message de la session calc » en fin de journal. Étapes à l'Atelier
   seul ; statistiques, probabilités et `.tabuler` indispensables à la calculatrice (à descendre au
@@ -77,11 +81,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `../ubumaths-wt-registre-reference` existe ENCORE, sur la branche
-  mergée `fix/grille-nom-retire-formules` + un commit local de journal (la note « calc », déjà
-  recopiée sur `main`) : `pnpm pr:merger` l'a gardé, `git branch -d` le refuse, et `-D` demande
-  l'accord de David — le lui demander, puis créer le worktree de A4 depuis `origin/main`.
-  `../ubumaths-wt-atelier-mots-carte` (`fix/atelier-mots-carte`, vide) pour les deux vérifs.
+- **Worktree / branche** : aucun pour A4 (à créer depuis `origin/main`) ;
+  `../ubumaths-wt-atelier-mots-carte` (`fix/atelier-mots-carte`, PR #3568) part au merge.
 
 ---
 
