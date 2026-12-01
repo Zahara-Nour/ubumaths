@@ -2,8 +2,8 @@
 	SaveSeriesDialog — enregistrer le panier comme série (C18, prof et admin).
 
 	Titre (1 à 200 caractères), niveau, description facultative, et pour un
-	chapitre le type de série et la notion (facultatifs ; le titre est alors
-	proposé). Les modèles viennent du panier ; le serveur les valide (POST /api/series).
+	chapitre le type de série, la notion, le nom du groupe et la partie
+	(facultatifs ; le titre est alors proposé). Les modèles viennent du panier ; le serveur les valide (POST /api/series).
 -->
 <script lang="ts">
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
@@ -24,10 +24,18 @@
 		items: SeriesItem[];
 		/** Arbre des notions ; vide, les deux choix pour un chapitre ne s'affichent pas */
 		nodes?: TreeNode[];
+		/** Noms de groupe et de partie déjà utilisés par le prof */
+		placementNames?: { groupNames: string[]; partNames: string[] };
 		onSaved?: (seriesId: string) => void;
 	}
 
-	let { open = $bindable(), items, nodes = [], onSaved }: Props = $props();
+	let {
+		open = $bindable(),
+		items,
+		nodes = [],
+		placementNames = { groupNames: [], partNames: [] },
+		onSaved
+	}: Props = $props();
 
 	const gradeItems = getGradeSelectItems();
 
@@ -36,6 +44,8 @@
 	let description = $state('');
 	let notionNodeId = $state<string | null>(null);
 	let seriesType = $state<SeriesType | null>(null);
+	let groupName = $state('');
+	let partName = $state('');
 	/** Dernier titre proposé : tant que le titre n'a pas été retouché, il suit les choix */
 	let lastSuggestion = $state<string | null>(null);
 	let isSaving = $state(false);
@@ -46,13 +56,27 @@
 		trimmedTitle.length > 0 && trimmedTitle.length <= 200 && !!grade && !isSaving
 	);
 
-	/** Propose le titre (niveau · notion · type) sans écraser un titre écrit à la main. */
+	/** Notion (niveau notion) qui contient le nœud choisi : lui-même, ou sa parente. */
+	function notionPartOf(node: TreeNode | undefined): TreeNode | undefined {
+		if (node?.kind === 'notion') return node;
+		if (node?.kind === 'subnotion') return nodes.find((n) => n.id === node.parent_id);
+		return undefined;
+	}
+
+	/**
+	 * Propose le titre (niveau · groupe · type ; bilan : niveau · partie · Bilan)
+	 * sans écraser un titre écrit à la main.
+	 */
 	function refreshSuggestedTitle() {
-		const notionName = notionNodeId
-			? (nodes.find((node) => node.id === notionNodeId)?.name ?? null)
-			: null;
+		const notion = notionNodeId ? nodes.find((node) => node.id === notionNodeId) : undefined;
 		const gradeLabel = isValidGradeCode(grade) ? formatGradeShort(grade) : grade;
-		const suggestion = suggestSeriesTitle(gradeLabel, notionName, seriesType);
+		const suggestion = suggestSeriesTitle(gradeLabel, {
+			groupName,
+			partName,
+			notionName: notion?.name ?? null,
+			notionPartName: notionPartOf(notion)?.name ?? null,
+			type: seriesType
+		});
 		if (title.trim() === '' || title === lastSuggestion) {
 			title = suggestion ?? '';
 		}
@@ -73,7 +97,9 @@
 					description: description.trim() || null,
 					items,
 					notion_node_id: notionNodeId,
-					series_type: seriesType
+					series_type: seriesType,
+					group_name: groupName.trim() || null,
+					part_name: partName.trim() || null
 				})
 			});
 			const body: unknown = await response.json().catch(() => null);
@@ -100,6 +126,8 @@
 			description = '';
 			notionNodeId = null;
 			seriesType = null;
+			groupName = '';
+			partName = '';
 			lastSuggestion = null;
 			if (seriesId) onSaved?.(seriesId);
 		} catch {
@@ -152,6 +180,10 @@
 						() => notionNodeId, (v) => ((notionNodeId = v), refreshSuggestedTitle())
 					}
 					bind:seriesType={() => seriesType, (v) => ((seriesType = v), refreshSuggestedTitle())}
+					bind:groupName={() => groupName, (v) => ((groupName = v), refreshSuggestedTitle())}
+					bind:partName={() => partName, (v) => ((partName = v), refreshSuggestedTitle())}
+					groupNames={placementNames.groupNames}
+					partNames={placementNames.partNames}
 				/>
 			{/if}
 

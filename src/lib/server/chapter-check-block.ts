@@ -6,11 +6,18 @@
  * qui a un TYPE (Cours, Méthodes…) quitte sa section et va dans ce bloc, en bas
  * du chapitre ; une série sans type reste à sa place.
  *
- * Rangement du bloc :
- * - un groupe par notion, dans l'ordre où la première série de la notion
- *   apparaît dans le plan ; dans un groupe, l'ordre des types (Cours d'abord) ;
- * - puis « Plusieurs notions » : les séries typées sans notion ;
- * - puis « Bilan du chapitre » : les bilans sans notion.
+ * Rangement du bloc (PR 2, phase 0 validée le 2026-12-01) :
+ * - partie d'une série = sa partie écrite, sinon sa notion (niveau notion),
+ *   sinon aucune (N2) ; groupe = son nom de groupe, sinon sa notion ou
+ *   sous-notion, sinon « Plusieurs notions » (N1) ; deux noms identiques à la
+ *   casse ou aux espaces près vont ensemble (L1) ;
+ * - parties, puis groupes dans une partie, dans l'ordre où leur première
+ *   série apparaît dans le plan ; dans un groupe, l'ordre des types (Cours
+ *   d'abord) ; « Plusieurs notions » en dernier groupe ; le bilan d'une
+ *   partie à sa fin (N3) ;
+ * - puis les séries sans partie, et tout au bout « Bilan du chapitre » : les
+ *   bilans sans partie (N3) ;
+ * - titres de partie affichés seulement à partir de deux parties (N4).
  *
  * Comme `buildChapterPlan`, rien n'est filtré ici : tout ce qui entre a déjà
  * passé la RLS (rattachements publiés seulement).
@@ -18,13 +25,27 @@
  * @module server/chapter-check-block
  */
 
-import type { ChapterSeries, CheckGroup } from '#lib/types/chapters.ts';
+import type { ChapterSeries, CheckGroup, CheckPart } from '#lib/types/chapters.ts';
 import type { PlanSection } from '#lib/server/chapter-plan.ts';
-import { seriesTypeRank } from '#lib/validation/series-type.ts';
+import { placementKey, seriesTypeRank } from '#lib/validation/series-type.ts';
+
+// Types
+/** Une partie en construction : ses groupes, « Plusieurs notions » et ses bilans à part. */
+interface PartDraft {
+	key: string;
+	title: string | null;
+	groups: Map<string, CheckGroup>;
+	several: ChapterSeries[];
+	reviews: ChapterSeries[];
+}
 
 // Constantes
 export const SEVERAL_NOTIONS_TITLE = 'Plusieurs notions';
 export const REVIEW_TITLE = 'Bilan du chapitre';
+/** Le bilan d'une partie, sous le titre de sa partie. */
+export const PART_REVIEW_TITLE = 'Bilan';
+/** Clé du morceau « sans partie » (jamais celle d'une partie : leurs clés commencent par `part:`). */
+const NO_PART_KEY = 'no-part';
 
 // Functions
 function isCheckSeries(series: ChapterSeries): boolean {
@@ -54,39 +75,69 @@ export function splitCheckSeries(plan: PlanSection[]): {
 	return { plan: rest, checkSeries };
 }
 
-/** Range les séries typées en groupes (voir l'en-tête du module). */
-export function buildCheckBlock(series: readonly ChapterSeries[]): CheckGroup[] {
-	const notionGroups = new Map<string, CheckGroup>();
-	const several: ChapterSeries[] = [];
-	const review: ChapterSeries[] = [];
+/** Range les séries typées en parties et en groupes (voir l'en-tête du module). */
+export function buildCheckBlock(series: readonly ChapterSeries[]): CheckPart[] {
+	const parts = new Map<string, PartDraft>();
+	const noPart: PartDraft = emptyPart(NO_PART_KEY, null);
 
 	for (const s of series) {
 		if (s.seriesType === null) continue;
-		if (s.notion) {
-			let group = notionGroups.get(s.notion.id);
-			if (!group) {
-				group = { key: s.notion.id, title: s.notion.name, series: [] };
-				notionGroups.set(s.notion.id, group);
-			}
-			group.series.push(s);
-		} else if (s.seriesType === 'review') {
-			review.push(s);
-		} else {
-			several.push(s);
+		const partTitle = s.partName?.trim() || s.notionPart?.name || null;
+		let part = noPart;
+		if (partTitle) {
+			const key = `part:${placementKey(partTitle)}`;
+			part = parts.get(key) ?? emptyPart(key, partTitle);
+			parts.set(key, part);
 		}
+
+		if (s.seriesType === 'review') {
+			part.reviews.push(s);
+			continue;
+		}
+		const groupTitle = s.groupName?.trim() || s.notion?.name || null;
+		if (!groupTitle) {
+			part.several.push(s);
+			continue;
+		}
+		const key = `${part.key}/group:${placementKey(groupTitle)}`;
+		let group = part.groups.get(key);
+		if (!group) {
+			group = { key, title: groupTitle, series: [] };
+			part.groups.set(key, group);
+		}
+		group.series.push(s);
 	}
 
-	const groups: CheckGroup[] = [...notionGroups.values()].map((group) => ({
+	const showPartTitles = parts.size >= 2;
+	const result = [...parts.values()].map((part) =>
+		finishPart(part, showPartTitles ? part.title : null, PART_REVIEW_TITLE)
+	);
+	const rest = finishPart(noPart, null, REVIEW_TITLE);
+	if (rest.groups.length > 0) result.push(rest);
+	return result;
+}
+
+function emptyPart(key: string, title: string | null): PartDraft {
+	return { key, title, groups: new Map(), several: [], reviews: [] };
+}
+
+/** Groupes triés par type, puis « Plusieurs notions », puis le bilan. */
+function finishPart(part: PartDraft, title: string | null, reviewTitle: string): CheckPart {
+	const groups: CheckGroup[] = [...part.groups.values()].map((group) => ({
 		...group,
 		series: sortByType(group.series)
 	}));
-	if (several.length > 0) {
-		groups.push({ key: 'several', title: SEVERAL_NOTIONS_TITLE, series: sortByType(several) });
+	if (part.several.length > 0) {
+		groups.push({
+			key: `${part.key}/several`,
+			title: SEVERAL_NOTIONS_TITLE,
+			series: sortByType(part.several)
+		});
 	}
-	if (review.length > 0) {
-		groups.push({ key: 'review', title: REVIEW_TITLE, series: review });
+	if (part.reviews.length > 0) {
+		groups.push({ key: `${part.key}/review`, title: reviewTitle, series: part.reviews });
 	}
-	return groups;
+	return { key: part.key, title, groups };
 }
 
 /** Tri stable par type : à type égal, l'ordre du plan est gardé. */

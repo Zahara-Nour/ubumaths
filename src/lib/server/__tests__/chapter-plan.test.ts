@@ -228,7 +228,10 @@ describe('buildChapterPlan — séries de chapitre', () => {
 			questionCount: 3,
 			launchHref: '/automaths/test?mode=flash',
 			seriesType: null,
-			notion: null
+			notion: null,
+			notionPart: null,
+			groupName: null,
+			partName: null
 		};
 	}
 

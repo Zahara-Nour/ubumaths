@@ -276,7 +276,8 @@ points d'un niveau), `src/lib/server/curriculum-coverage.ts`,
   (sauf en service_role, pour la reprise des verdicts des artefacts) ; CASCADE avec le modèle.
 - `series` : composition de questions (catégories, nombre, durée), verrouillée dès qu'un élève a
   commencé ; `notion_node_id` et `series_type` facultatifs (bloc « Je vérifie que j'ai compris »
-  d'un chapitre, `20261201090117`), hors du verrou : [evaluations.md](evaluations.md).
+  d'un chapitre, `20261201090117`), puis `group_name` et `part_name` (texte libre, 80 caractères au
+  plus, jamais vide, `20261201105031`), tous hors du verrou : [evaluations.md](evaluations.md).
   ⚠️ Le verrou (`series_lock_guard`) compare une **liste** de colonnes (`title`, `description`,
   `grade`, `items`, `created_by`) : une future colonne de contenu ajoutée à `series` restera
   modifiable sur une série verrouillée tant qu'on ne l'y ajoute pas.

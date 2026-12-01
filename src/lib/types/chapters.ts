@@ -378,8 +378,9 @@ export interface ChapterWorksheet {
  * `form` est choisie au rattachement (Q124 a) : flash-cards par défaut,
  * Contrôle blanc ou Saisie — jamais une évaluation, donc sans note.
  *
- * `seriesType` et `notion` viennent de la série (chantier `bilan-chapitre`) :
- * une série typée va dans le bloc « Je vérifie que j'ai compris ».
+ * `seriesType`, `notion`, `groupName` et `partName` viennent de la série
+ * (chantier `bilan-chapitre`) : une série typée va dans le bloc « Je vérifie
+ * que j'ai compris », rangée par partie puis par groupe.
  */
 export interface ChapterSeries {
 	id: string;
@@ -412,17 +413,37 @@ export interface ChapterSeries {
 	seriesType: SeriesType | null;
 	/** Notion (ou sous-notion) de la série, `null` si aucune ou illisible. */
 	notion: { id: string; name: string } | null;
+	/**
+	 * Notion (niveau notion de l'arbre) qui contient `notion` : elle-même si
+	 * c'en est une, sa notion parente pour une sous-notion, `null` sinon.
+	 */
+	notionPart: { id: string; name: string } | null;
+	/** Nom de groupe écrit par le prof, `null` = sous le nom de la notion. */
+	groupName: string | null;
+	/** Partie écrite par le prof, `null` = la notion (`notionPart`). */
+	partName: string | null;
 }
 
 /**
- * Un groupe du bloc « Je vérifie que j'ai compris » : une notion, « Plusieurs
- * notions » ou « Bilan du chapitre » (`server/chapter-check-block`).
+ * Un groupe du bloc « Je vérifie que j'ai compris » : un nom de groupe ou une
+ * notion, « Plusieurs notions », un bilan (`server/chapter-check-block`).
  */
 export type CheckGroup = {
-	/** Clé stable : l'identifiant de la notion, ou `several` / `review` */
+	/** Clé stable dans le bloc */
 	key: string;
 	title: string;
 	series: ChapterSeries[];
+};
+
+/**
+ * Une partie du bloc « Je vérifie que j'ai compris ». `title` est `null` quand
+ * il ne s'affiche pas : moins de deux parties, ou les séries sans partie.
+ */
+export type CheckPart = {
+	/** Clé stable dans le bloc */
+	key: string;
+	title: string | null;
+	groups: CheckGroup[];
 };
 
 /**

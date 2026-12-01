@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3549._
+_Mis à jour le 2026-12-01, PR 2 ouverte._
 
-- **État** : PR 1 mergée (#3549) : notion + type de série sur la série, forme Saisie au rattachement, bloc « Je vérifie que j'ai compris » chez l'élève, étiquette « Bloc · type » + crayon dans l'éditeur ; migration `20261201090117` **jouée en prod** ; code **pas en prod** (attend un `deploy:prod` demandé par David)
-- **Prochaine action** : PR 2 = nom de groupe + partie (phase 0 **validée**, fin de journal), nouveau worktree `../ubumaths-wt-bilan-chapitre` ; PR 3 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 4 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
+- **État** : PR 1 mergée (#3549), migration `20261201090117` en prod. PR 2 (nom de groupe + partie, branche `feat/bilan-chapitre-groupes`) **ouverte** : migration `20261201105031` à jouer par `db:migrate` après le merge (4 conditions réunies, voir « PR 2 — avancement ») ; code de PR 1 et PR 2 **pas en prod** (attend un `deploy:prod` demandé par David)
+- **Prochaine action** : merger PR 2 → `db:migrate` (vérifier d'abord `migration list --linked` : `20261201100514` d'une autre session peut être en attente) ; puis PR 3 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; PR 4 = tableau du prof ; en parallèle, cartes de cours et questions de méthode à écrire (inventaire plus bas)
 - **En attente de David** : rien
-- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section
-- **Worktree / branche** : aucun (PR 1 retirée)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
+- **Worktree / branche** : `../ubumaths-wt-bilan-chapitre` · `feat/bilan-chapitre-groupes`
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -195,3 +195,20 @@ trop retirés), avec les noms déjà utilisés par le prof proposés à la saisi
 - L1. Deux noms identiques à la casse près ou aux espaces près = le même groupe (même partie).
 - L2. Deux bilans dans une même partie : deux tuiles, chacune avec son titre en infobulle (cas non prévu, pas bloqué).
 - L3. Séries rattachées par un modèle de chapitre : même bloc (vérifié à l'écran dans cette PR).
+
+## PR 2 — avancement (2026-12-01)
+
+- Migration `20261201105031_serie_groupe_et_partie.sql` : `series.group_name`, `series.part_name`
+  (non vides, 80 caractères au plus), additive, rollback en commentaire. Test d'intégration
+  `tests/integration/serie-groupe-et-partie.test.ts` : **rouge sans la migration (7/7), vert avec**.
+- Rangement `buildCheckBlock` → `CheckPart[]` ; notion parente relue (`readNotions`) ; titres de
+  partie à partir de deux parties ; bilan de partie « Bilan », bilan sans partie « Bilan du chapitre ».
+- Saisie : `SeriesPlacementFields` (datalist des noms déjà utilisés, `listPlacementNames`) dans le
+  panier et l'éditeur ; titre proposé N5.
+- Vu à l'écran (`pnpm voir`, base locale) : deux parties, groupes, bilan de partie, L1 (partie en
+  minuscules fusionnée), L3 (série reliée par un modèle), formulaire du prof.
+- Revues : `code-reviewer` (aucun bloquant ; saut h2 → h4 corrigé, parente vérifiée `kind = notion`,
+  noms triés par date) ; `security-auditor` (aucun finding bloquant, aucun accès gagné ni perdu ;
+  borne de la chaîne brute ajoutée).
+- `db:migrate` : conditions (1) question d'accès tranchée (« aucun nouveau », phase 0) ; (2) rouge
+  vérifié ; (3) audit sans bloquant ; (4) additive + rollback → **autonome après le merge**.

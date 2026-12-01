@@ -454,6 +454,7 @@
 		bind:open={saveSeriesDialogOpen}
 		items={cartItems}
 		nodes={data.nodes}
+		placementNames={data.placementNames}
 		onSaved={handleSeriesSaved}
 	/>
 {/if}

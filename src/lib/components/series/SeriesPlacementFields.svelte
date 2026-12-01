@@ -1,16 +1,21 @@
 <!--
-	SeriesPlacementFields — notion et type d'une série (chantier `bilan-chapitre`).
+	SeriesPlacementFields — rangement d'une série dans un chapitre (chantier `bilan-chapitre`).
 
-	Deux choix facultatifs : la notion (ou sous-notion) de l'arbre, et le type de
-	série (Cours, Méthodes…). Ils rangent la série dans le bloc « Je vérifie que
-	j'ai compris » d'un chapitre ; laissés vides, la série marche comme avant.
+	Quatre choix facultatifs : le type de série (Cours, Méthodes…), la notion (ou
+	sous-notion) de l'arbre, le nom du groupe et la partie (libres, 80 caractères
+	au plus, avec les noms déjà utilisés proposés). Ils rangent la série dans le
+	bloc « Je vérifie que j'ai compris » d'un chapitre ; laissés vides, la série
+	marche comme avant.
 -->
 <script lang="ts">
 	import MySelect from '#lib/components/MySelect.svelte';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Label } from '#lib/components/ui/label/index.ts';
 	import ClassificationNodePicker from '#lib/components/questions/ClassificationNodePicker.svelte';
 	import type { TreeNode } from '#lib/questions/classification-tree.ts';
 	import {
 		SERIES_TYPES,
+		PLACEMENT_NAME_MAX,
 		SERIES_TYPE_LABELS,
 		toSeriesType,
 		type SeriesType
@@ -22,6 +27,14 @@
 		nodes: TreeNode[];
 		notionNodeId?: string | null;
 		seriesType?: SeriesType | null;
+		/** Nom du groupe, texte libre ('' = sous le nom de la notion) */
+		groupName?: string;
+		/** Partie, texte libre ('' = la notion de la série) */
+		partName?: string;
+		/** Noms de groupe déjà utilisés par le prof, proposés à la saisie */
+		groupNames?: string[];
+		/** Parties déjà utilisées par le prof, proposées à la saisie */
+		partNames?: string[];
 		disabled?: boolean;
 	}
 
@@ -39,8 +52,14 @@
 		nodes,
 		notionNodeId = $bindable(null),
 		seriesType = $bindable(null),
+		groupName = $bindable(''),
+		partName = $bindable(''),
+		groupNames = [],
+		partNames = [],
 		disabled = false
 	}: Props = $props();
+
+	const uid = $props.id();
 
 	// Functions
 	function chooseType(value: string) {
@@ -68,5 +87,39 @@
 	<div class="space-y-1">
 		<span class="text-sm">Notion (vide pour un bilan ou une série de plusieurs notions)</span>
 		<ClassificationNodePicker {nodes} bind:value={notionNodeId} {disabled} />
+	</div>
+	<div class="space-y-1">
+		<Label for="{uid}-group" class="font-normal">Nom du groupe (vide : le nom de la notion)</Label>
+		<Input
+			id="{uid}-group"
+			name="group_name"
+			bind:value={groupName}
+			maxlength={PLACEMENT_NAME_MAX}
+			list="{uid}-group-names"
+			autocomplete="off"
+			{disabled}
+		/>
+		<datalist id="{uid}-group-names">
+			{#each groupNames as name (name)}
+				<option value={name}></option>
+			{/each}
+		</datalist>
+	</div>
+	<div class="space-y-1">
+		<Label for="{uid}-part" class="font-normal">Partie (vide : la notion de la série)</Label>
+		<Input
+			id="{uid}-part"
+			name="part_name"
+			bind:value={partName}
+			maxlength={PLACEMENT_NAME_MAX}
+			list="{uid}-part-names"
+			autocomplete="off"
+			{disabled}
+		/>
+		<datalist id="{uid}-part-names">
+			{#each partNames as name (name)}
+				<option value={name}></option>
+			{/each}
+		</datalist>
 	</div>
 </fieldset>

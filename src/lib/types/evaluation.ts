@@ -59,6 +59,10 @@ export interface DbSeries {
 	notion_node_id: string | null;
 	/** Type de série (bloc « Je vérifie que j'ai compris »), `null` = hors du bloc */
 	series_type: SeriesType | null;
+	/** Nom de groupe dans le bloc d'un chapitre, `null` = sous le nom de la notion */
+	group_name: string | null;
+	/** Partie dans le bloc d'un chapitre, `null` = la notion (niveau notion) */
+	part_name: string | null;
 	created_by: string;
 	created_at: string;
 	updated_at: string;

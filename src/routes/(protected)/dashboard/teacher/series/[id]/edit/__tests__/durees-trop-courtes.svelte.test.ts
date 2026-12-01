@@ -37,6 +37,8 @@ const SERIES: DbSeries = {
 	],
 	notion_node_id: null,
 	series_type: null,
+	group_name: null,
+	part_name: null,
 	created_by: 'prof',
 	created_at: '2026-11-04T10:00:00Z',
 	updated_at: '2026-11-04T10:00:00Z'

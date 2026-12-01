@@ -33,6 +33,8 @@
 	let description = $state(initial.description ?? '');
 	let notionNodeId = $state<string | null>(initial.notion_node_id);
 	let seriesType = $state(initial.series_type);
+	let groupName = $state(initial.group_name ?? '');
+	let partName = $state(initial.part_name ?? '');
 	let items = $state<SeriesItem[]>(initial.items.map((item) => ({ ...item })));
 	let isSaving = $state(false);
 
@@ -83,6 +85,8 @@
 			formData.set('items', JSON.stringify(items));
 			formData.set('notion_node_id', notionNodeId ?? '');
 			formData.set('series_type', seriesType ?? '');
+			formData.set('group_name', groupName.trim());
+			formData.set('part_name', partName.trim());
 			const outcome = await submitAction('', formData);
 			if (!outcome.ok) {
 				toaster.error(outcome.message);
@@ -133,7 +137,15 @@
 					<Textarea id="description" bind:value={description} rows={3} maxlength={2000} />
 				</div>
 				{#if data.nodes.length > 0}
-					<SeriesPlacementFields nodes={data.nodes} bind:notionNodeId bind:seriesType />
+					<SeriesPlacementFields
+						nodes={data.nodes}
+						bind:notionNodeId
+						bind:seriesType
+						bind:groupName
+						bind:partName
+						groupNames={data.placementNames.groupNames}
+						partNames={data.placementNames.partNames}
+					/>
 				{/if}
 			</Card.Content>
 		</Card.Root>
