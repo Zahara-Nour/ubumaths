@@ -1,0 +1,630 @@
+{
+	"id": "36abc642-aa7a-44a2-8597-4246fc62069c",
+	"title": "Composer deux évolutions successives",
+	"description": "Coefficient multiplicateur et taux d'évolution globaux",
+	"grades": ["2"],
+	"level": 10,
+	"delay": 45,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"signs": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1+a/100)*(1-b/100);d}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(100+a)*(100-b)/100-100;d}}%"
+				}
+			],
+			"statement": "Une grandeur augmente de ${{a}}\\,\\%$ puis diminue de ${{b}}\\,\\%$. Donne le coefficient multiplicateur global, puis le taux d'évolution global.\n\nLe coefficient multiplicateur global est $?$.\n\nLe taux d'évolution global est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|10|15|20|25|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15|20|25|30|40|50"
+				}
+			],
+			"conditions": ["(100+a)*(100-b)!=10000", "mod(a*b,10)!=5"],
+			"correction": {
+				"steps": [
+					"Les coefficients multiplicateurs sont $1+\\dfrac{ {{a}} }{100}={{eval:1+a/100;d}}$ et $1-\\dfrac{ {{b}} }{100}={{eval:1-b/100;d}}$.",
+					"Le coefficient multiplicateur global est leur produit : ${{eval:1+a/100;d}}\\times{{eval:1-b/100;d}}={{eval:(1+a/100)*(1-b/100);d}}$.",
+					"${{eval:(1+a/100)*(1-b/100);d}}-1={{eval:(100+a)*(100-b)/10000-1;d}}$, donc le taux d'évolution global est ${{eval:(100+a)*(100-b)/100-100;d,+}}\\,\\%$ (et non ${{eval:a-b;+}}\\,\\%$ : les taux ne s'additionnent pas)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-a/100)*(1+b/100);d}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(100-a)*(100+b)/100-100;d}}%"
+				}
+			],
+			"statement": "Une grandeur diminue de ${{a}}\\,\\%$ puis augmente de ${{b}}\\,\\%$. Donne le coefficient multiplicateur global, puis le taux d'évolution global.\n\nLe coefficient multiplicateur global est $?$.\n\nLe taux d'évolution global est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|10|15|20|25|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15|20|25|30|40|50"
+				}
+			],
+			"conditions": ["(100-a)*(100+b)!=10000", "mod(a*b,10)!=5"],
+			"correction": {
+				"steps": [
+					"Les coefficients multiplicateurs sont $1-\\dfrac{ {{a}} }{100}={{eval:1-a/100;d}}$ et $1+\\dfrac{ {{b}} }{100}={{eval:1+b/100;d}}$.",
+					"Le coefficient multiplicateur global est leur produit : ${{eval:1-a/100;d}}\\times{{eval:1+b/100;d}}={{eval:(1-a/100)*(1+b/100);d}}$.",
+					"${{eval:(1-a/100)*(1+b/100);d}}-1={{eval:(100-a)*(100+b)/10000-1;d}}$, donc le taux d'évolution global est ${{eval:(100-a)*(100+b)/100-100;d,+}}\\,\\%$ (et non ${{eval:-a+b;+}}\\,\\%$ : les taux ne s'additionnent pas)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1+a/100)*(1+b/100);d}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(100+a)*(100+b)/100-100;d}}%"
+				}
+			],
+			"statement": "Une grandeur augmente de ${{a}}\\,\\%$ puis encore de ${{b}}\\,\\%$. Donne le coefficient multiplicateur global, puis le taux d'évolution global.\n\nLe coefficient multiplicateur global est $?$.\n\nLe taux d'évolution global est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|10|15|20|25|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15|20|25|30|40|50"
+				}
+			],
+			"conditions": ["mod(a*b,10)!=5"],
+			"correction": {
+				"steps": [
+					"Les coefficients multiplicateurs sont $1+\\dfrac{ {{a}} }{100}={{eval:1+a/100;d}}$ et $1+\\dfrac{ {{b}} }{100}={{eval:1+b/100;d}}$.",
+					"Le coefficient multiplicateur global est leur produit : ${{eval:1+a/100;d}}\\times{{eval:1+b/100;d}}={{eval:(1+a/100)*(1+b/100);d}}$.",
+					"${{eval:(1+a/100)*(1+b/100);d}}-1={{eval:(100+a)*(100+b)/10000-1;d}}$, donc le taux d'évolution global est ${{eval:(100+a)*(100+b)/100-100;d,+}}\\,\\%$ (et non ${{eval:a+b;+}}\\,\\%$ : les taux ne s'additionnent pas)."
+				]
+			}
+		},
+		{
+			"hint": "Écris les coefficients multiplicateurs : celui de la hausse, multiplié par celui de la seconde évolution, donne le coefficient global.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "Taux soustraits",
+							"answer": "{{eval:g-a}}",
+							"message": "Les taux ne se soustraient pas : écris les coefficients multiplicateurs, celui de la seconde évolution est le coefficient global divisé par celui de la première."
+						},
+						{
+							"label": "Coefficient multiplicateur",
+							"answer": "{{eval:1+b/100;d}}",
+							"message": "Tu as donné le coefficient multiplicateur de la seconde évolution : le taux est ce coefficient moins $1$, écrit en pourcentage."
+						},
+						{
+							"label": "Signe oublié pour une baisse",
+							"answer": "{{eval:abs(b)}}",
+							"message": "Une baisse donne un taux d'évolution négatif : n'oublie pas le signe moins."
+						}
+					]
+				}
+			],
+			"statement": "Un prix augmente de ${{a}}\\,\\%$, puis subit une seconde évolution. Au total, il a {{if:g>0|augmenté|diminué}} de ${{eval:abs(g)}}\\,\\%$.\n\nQuel est le taux d'évolution de la seconde évolution ?\n\nTaux de la seconde évolution : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "b",
+					"expression": "-50|-45|-40|-35|-30|-25|-20|-15|-10|-5|5|10|15|20|25|30|35|40|45|50"
+				},
+				{
+					"name": "g",
+					"expression": "eval:(100+a)*(100+b)/100-100"
+				}
+			],
+			"conditions": ["mod((100+a)*(100+b),100) == 0", "(100+a)*(100+b) != 10000"],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur de la hausse est $1+\\dfrac{ {{a}} }{100}={{eval:1+a/100;d}}$, le coefficient global est $1{{if:g>0|+|-}}\\dfrac{ {{eval:abs(g)}} }{100}={{eval:1+g/100;d}}$.",
+					"Le coefficient $c$ de la seconde évolution vérifie ${{eval:1+a/100;d}}\\times c={{eval:1+g/100;d}}$, donc $c=\\dfrac{ {{eval:1+g/100;d}} }{ {{eval:1+a/100;d}} }={{eval:1+b/100;d}}$.",
+					"${{eval:1+b/100;d}}-1={{eval:b/100;d}}$ : le taux de la seconde évolution est $\\textcolor{{{color:primary.0}}}{{{eval:b;+}}\\,\\%}$ (et non ${{eval:g-a;+}}\\,\\%$ : les taux ne se soustraient pas)."
+				]
+			}
+		},
+		{
+			"statement": "Une grandeur diminue de ${{a}}\\,\\%$ puis encore de ${{b}}\\,\\%$. Donne le coefficient multiplicateur global, puis le taux d'évolution global.\n\nLe coefficient multiplicateur global est $?$.\n\nLe taux d'évolution global est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5|10|15|20|25|30|40|50"
+				},
+				{
+					"name": "b",
+					"expression": "5|10|15|20|25|30|40|50"
+				}
+			],
+			"conditions": ["mod((a)*(b),10)!=5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(a)/100)*(1-(b)/100);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-((a)+(b))/100;d}}",
+							"message": "Tu as additionné les taux : on ne peut pas, il faut multiplier les deux coefficients multiplicateurs.",
+							"label": "Taux additionnés"
+						},
+						{
+							"answer": "{{eval:(1-(a)/100)+(1-(b)/100);d}}",
+							"message": "Tu as additionné les coefficients multiplicateurs : on multiplie les coefficients des deux évolutions, on ne les additionne pas.",
+							"label": "Coefficients additionnés"
+						},
+						{
+							"answer": "{{eval:((100-(a))*(100-(b))/100-100)/100;d}}",
+							"message": "Tu as donné le taux d'évolution dans la case du coefficient : le coefficient global est le produit des deux coefficients, le taux est ce coefficient moins $1$.",
+							"label": "Taux donné pour le coefficient"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(100-(a))*(100-(b))/100-100;d}}%",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-((a)+(b))}}%",
+							"message": "Tu as additionné les taux : les taux ne s'additionnent pas, passe par le coefficient global.",
+							"label": "Taux additionnés"
+						},
+						{
+							"answer": "{{eval:-((a)+(b))/2;d}}%",
+							"message": "Tu as fait la moyenne des deux taux : les taux ne s'additionnent pas, le taux global se déduit du coefficient global.",
+							"label": "Moyenne des taux"
+						},
+						{
+							"answer": "{{eval:(1-(a)/100)*(1-(b)/100);d}}",
+							"message": "Tu as donné le coefficient multiplicateur global : le taux d'évolution est ce coefficient moins $1$, écrit en pourcentage.",
+							"label": "Coefficient donné pour le taux"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients multiplicateurs sont $1-\\dfrac{ {{a}} }{100}={{eval:1-(a)/100;d}}$ et $1-\\dfrac{ {{b}} }{100}={{eval:1-(b)/100;d}}$.",
+					"Le coefficient multiplicateur global est leur produit : ${{eval:1-(a)/100;d}}\\times{{eval:1-(b)/100;d}}={{eval:(1-(a)/100)*(1-(b)/100);d}}$.",
+					"${{eval:(1-(a)/100)*(1-(b)/100);d}}-1={{eval:(1-(a)/100)*(1-(b)/100)-1;d}}$, donc le taux d'évolution global est ${{eval:(100-(a))*(100-(b))/100-100;d,+}}\\,\\%$ (et non ${{eval:-((a)+(b));+}}\\,\\%$ : les taux ne s'additionnent pas)."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque baisse : le coefficient global est leur produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}88", "-12\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"b": "20"
+			},
+			"description": "+10 % puis −20 % : 0,88 et −12 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.88", "-12\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"b": "20"
+			},
+			"description": "+10 % puis −20 % : saisie au point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}96", "-4\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"description": "+20 % puis −20 % : 0,96 et −4 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1{,}045", "+4{,}5\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"b": "5"
+			},
+			"description": "+10 % puis −5 % : 1,045 et +4,5 % (signe explicite)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}88", "-10\\%"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "10",
+				"b": "20"
+			},
+			"description": "erreur typique : taux additionnés −10 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}9", "-10\\%"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "10",
+				"b": "20"
+			},
+			"description": "erreur typique : coefficients additionnés 0,9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}88", "12\\%"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "10",
+				"b": "20"
+			},
+			"description": "erreur : taux sans signe 12 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-0{,}12", "-12\\%"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "10",
+				"b": "20"
+			},
+			"description": "erreur : taux global donné comme coefficient −0,12 dans la case coefficient",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}7", "-30\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50",
+				"b": "40"
+			},
+			"description": "−50 % puis +40 % : 0,7 et −30 %",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1{,}05", "5\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "30",
+				"b": "50"
+			},
+			"description": "−30 % puis +50 % : 1,05 et 5 %",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1{,}05", "20\\%"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "30",
+				"b": "50"
+			},
+			"description": "erreur typique : −30 % puis +50 % → +20 %",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1{,}65", "65\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50",
+				"b": "10"
+			},
+			"description": "+50 % puis +10 % : 1,65 et 65 %",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1{,}21", "+21\\%"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"b": "10"
+			},
+			"description": "+10 % puis +10 % : 1,21 et +21 %",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1{,}21", "20\\%"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "10",
+				"b": "10"
+			},
+			"description": "erreur typique : +10 % puis +10 % → 20 %",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "-10",
+				"g": "8"
+			},
+			"description": "v4 : +20 % puis ? = +8 % : −10 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les taux ne se soustraient pas : écris les coefficients multiplicateurs, celui de la seconde évolution est le coefficient global divisé par celui de la première."
+			},
+			"variables": {
+				"a": "20",
+				"b": "-10",
+				"g": "8"
+			},
+			"description": "v4 : soustraction 8 − 20",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient multiplicateur de la seconde évolution : le taux est ce coefficient moins $1$, écrit en pourcentage."
+			},
+			"variables": {
+				"a": "20",
+				"b": "-10",
+				"g": "8"
+			},
+			"description": "v4 : coefficient 0,9",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une baisse donne un taux d'évolution négatif : n'oublie pas le signe moins."
+			},
+			"variables": {
+				"a": "20",
+				"b": "-10",
+				"g": "8"
+			},
+			"description": "v4 : signe oublié",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["+20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50",
+				"b": "20",
+				"g": "80"
+			},
+			"description": "v4 : +50 % puis ? = +80 % : +20 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-40"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "25",
+				"b": "-40",
+				"g": "-25"
+			},
+			"description": "v4 : +25 % puis ? = −25 % : −40 %",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les taux ne se soustraient pas : écris les coefficients multiplicateurs, celui de la seconde évolution est le coefficient global divisé par celui de la première."
+			},
+			"variables": {
+				"a": "25",
+				"b": "-40",
+				"g": "-25"
+			},
+			"description": "v4 : +25 % puis ? = −25 % : soustraction",
+			"variationIndex": 3
+		},
+		{
+			"description": "− 20 % puis − 20 % : 0,64 et − 36 %",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}64", "-36\\%"]
+		},
+		{
+			"description": "− 20 % puis − 20 % : saisie au point",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.64", "-36\\%"]
+		},
+		{
+			"description": "− 10 % puis − 30 % : 0,63 et − 37 %",
+			"variationIndex": 4,
+			"variables": {
+				"a": "10",
+				"b": "30"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}63", "-37\\%"]
+		},
+		{
+			"description": "− 50 % puis − 50 % : 0,25 et − 75 %",
+			"variationIndex": 4,
+			"variables": {
+				"a": "50",
+				"b": "50"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}25", "-75\\%"]
+		},
+		{
+			"description": "− 10 % puis − 15 % : 0,765 et − 23,5 %",
+			"variationIndex": 4,
+			"variables": {
+				"a": "10",
+				"b": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}765", "-23{,}5\\%"]
+		},
+		{
+			"description": "Erreur : taux global sans signe (36 %)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0{,}64", "36\\%"]
+		},
+		{
+			"description": "Erreur : coefficient juste, taux additionnés − 40 %",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les taux : les taux ne s'additionnent pas, passe par le coefficient global."
+			},
+			"answers": ["0{,}64", "-40\\%"]
+		},
+		{
+			"description": "Erreur : coefficient juste, moyenne des taux − 20 %",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des deux taux : les taux ne s'additionnent pas, le taux global se déduit du coefficient global."
+			},
+			"answers": ["0{,}64", "-20\\%"]
+		},
+		{
+			"description": "Erreur : coefficient juste, taux = 0,64",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient multiplicateur global : le taux d'évolution est ce coefficient moins $1$, écrit en pourcentage."
+			},
+			"answers": ["0{,}64", "0{,}64"]
+		},
+		{
+			"description": "Erreur : coefficient 0,6 (taux additionnés)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les taux : on ne peut pas, il faut multiplier les deux coefficients multiplicateurs."
+			},
+			"answers": ["0{,}6", "-36\\%"]
+		},
+		{
+			"description": "Erreur : coefficient 1,6 (coefficients additionnés)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coefficients multiplicateurs : on multiplie les coefficients des deux évolutions, on ne les additionne pas."
+			},
+			"answers": ["1{,}6", "-36\\%"]
+		},
+		{
+			"description": "Erreur : coefficient − 0,36 (taux donné pour le coefficient)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le taux d'évolution dans la case du coefficient : le coefficient global est le produit des deux coefficients, le taux est ce coefficient moins $1$."
+			},
+			"answers": ["-0{,}36", "-36\\%"]
+		}
+	]
+}

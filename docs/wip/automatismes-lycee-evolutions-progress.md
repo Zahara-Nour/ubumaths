@@ -64,3 +64,11 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
 
 - #3520 mergée le 2026-12-01 (CI verte) ; `db:migrate` le même jour (seule migration en attente), vérifié par
   MCP : 2-366 dans sept listes, 2-368 et 2-478 dans six.
+
+## 6. Gros lot (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-evolutions`, branche `feat/automatismes-lycee-evolutions-lot`.
+- Six publiés réservés dans `idees-ailleurs-repartition.md` (a5791c4ba8) et exportés de prod (lecture seule) :
+  `scripts/questions/automatismes-lycee-evolutions-publies/` (ccb51039, c4372fd8, 1c443c35, 60fbf773, 36abc642,
+  7a763528).
+- Deux agents `pedagogy-expert` (Sonnet) : `-neufs.py` (N1 à N3) et `-publies.py` (P1 à P6).

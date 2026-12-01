@@ -1,0 +1,1128 @@
+{
+	"title": "Reconnaître les calculs d'une évolution en pourcentage",
+	"description": "Cocher toutes les écritures qui donnent la valeur finale (ou initiale) après une hausse ou une baisse en pourcentage, sans les effectuer : P × 0,85, P × (1 − 15/100), P × 85/100, X ÷ 0,9, X × 100/90, contre le taux seul, le coefficient du mauvais sens ou l'évolution contraire.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un article coûte $ {{P}} $ €. Son prix baisse de $ {{t}}\\,\\% $.\n\nQuelles écritures donnent le nouveau prix ? Coche toutes les bonnes écritures (sans calculer le résultat).\n\n```choix\nplusieurs: oui\n- $ {{P}}\\times{{eval:u/100;d}} $\n- $ {{P}}\\times\\left(1-\\dfrac{ {{t}} }{100}\\right) $\n- $ {{P}}\\times\\dfrac{ {{u}} }{100} $\n- {{if:f==1|$ {{P}}\\times{{eval:t/100;d}} $|{{if:f==2|$ {{P}}\\times{{eval:t/100;d}} $|{{if:f==3|$ {{P}}\\times{{eval:t/100;d}} $|{{if:f==4|$ {{P}}\\times{{eval:w/100;d}} $|$ {{P}}\\times\\left(1+\\dfrac{ {{t}} }{100}\\right) $}}}}}}}}\n- {{if:f==1|$ {{P}}\\times{{eval:w/100;d}} $|{{if:f==2|$ {{P}}\\times\\left(1+\\dfrac{ {{t}} }{100}\\right) $|{{if:f==3|$ {{P}}-{{t}} $|{{if:f==4|$ {{P}}-{{t}} $|$ {{P}}-{{t}} $}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "P",
+					"expression": "104..299"
+				},
+				{
+					"name": "t",
+					"expression": "2..70"
+				},
+				{
+					"name": "u",
+					"expression": "eval:100-t"
+				},
+				{
+					"name": "w",
+					"expression": "eval:100+t"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["t != 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser une quantité de $ {{t}}\\,\\% $, c'est la multiplier par le coefficient $\\textcolor{{{color:primary.0}}}{1-\\dfrac{ {{t}} }{100}={{eval:u/100;d}}}$.",
+					"Sont donc justes : $ {{P}}\\times{{eval:u/100;d}} $, $ {{P}}\\times\\left(1-\\dfrac{ {{t}} }{100}\\right) $ et $ {{P}}\\times\\dfrac{ {{u}} }{100} $ : trois écritures du même calcul.",
+					"Les autres ne multiplient pas par ce coefficient : elles prennent le taux seul, le coefficient de l'évolution contraire, ou ajoutent ou retirent $ {{t}} $ euros au lieu de $ {{t}}\\,\\% $."
+				]
+			},
+			"hint": "Baisser ou augmenter de $ {{t}}\\,\\% $, c'est multiplier par un coefficient : écris-le d'abord (en décimal), puis cherche les écritures qui multiplient le prix par lui."
+		},
+		{
+			"statement": "Un article coûte $ {{P}} $ €. Son prix augmente de $ {{t}}\\,\\% $.\n\nQuelles écritures donnent le nouveau prix ? Coche toutes les bonnes écritures (sans calculer le résultat).\n\n```choix\nplusieurs: oui\n- $ {{P}}\\times{{eval:w/100;d}} $\n- $ {{P}}\\times\\left(1+\\dfrac{ {{t}} }{100}\\right) $\n- $ {{P}}\\times\\dfrac{ {{w}} }{100} $\n- {{if:f==1|$ {{P}}\\times{{eval:t/100;d}} $|{{if:f==2|$ {{P}}\\times{{eval:t/100;d}} $|{{if:f==3|$ {{P}}\\times{{eval:t/100;d}} $|{{if:f==4|$ {{P}}\\times{{eval:u/100;d}} $|$ {{P}}\\times\\left(1-\\dfrac{ {{t}} }{100}\\right) $}}}}}}}}\n- {{if:f==1|$ {{P}}\\times{{eval:u/100;d}} $|{{if:f==2|$ {{P}}\\times\\left(1-\\dfrac{ {{t}} }{100}\\right) $|{{if:f==3|$ {{P}}+{{t}} $|{{if:f==4|$ {{P}}+{{t}} $|$ {{P}}+{{t}} $}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "P",
+					"expression": "104..299"
+				},
+				{
+					"name": "t",
+					"expression": "2..70"
+				},
+				{
+					"name": "u",
+					"expression": "eval:100-t"
+				},
+				{
+					"name": "w",
+					"expression": "eval:100+t"
+				},
+				{
+					"name": "f",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter une quantité de $ {{t}}\\,\\% $, c'est la multiplier par le coefficient $\\textcolor{{{color:primary.0}}}{1+\\dfrac{ {{t}} }{100}={{eval:w/100;d}}}$.",
+					"Sont donc justes : $ {{P}}\\times{{eval:w/100;d}} $, $ {{P}}\\times\\left(1+\\dfrac{ {{t}} }{100}\\right) $ et $ {{P}}\\times\\dfrac{ {{w}} }{100} $ : trois écritures du même calcul.",
+					"Les autres ne multiplient pas par ce coefficient : elles prennent le taux seul, le coefficient de l'évolution contraire, ou ajoutent ou retirent $ {{t}} $ euros au lieu de $ {{t}}\\,\\% $."
+				]
+			},
+			"hint": "Baisser ou augmenter de $ {{t}}\\,\\% $, c'est multiplier par un coefficient : écris-le d'abord (en décimal), puis cherche les écritures qui multiplient le prix par lui."
+		},
+		{
+			"statement": "Après une baisse de $ {{t}}\\,\\% $, un article coûte $ {{X}} $ €.\n\nQuelles écritures donnent son prix avant la baisse ? Coche toutes les bonnes écritures (sans calculer le résultat).\n\n```choix\nplusieurs: oui\n- $ {{X}}\\div{{eval:u/100;d}} $\n- $ {{X}}\\times\\dfrac{100}{ {{u}} } $\n- $ {{X}}\\div\\left(1-\\dfrac{ {{t}} }{100}\\right) $\n- {{if:f==1|$ {{X}}\\times{{eval:w/100;d}} $|$ {{X}}+{{X}}\\times\\dfrac{ {{t}} }{100} $}}\n- {{if:f==1|$ {{X}}\\times{{eval:u/100;d}} $|$ {{X}}\\times{{eval:u/100;d}} $}}\n```",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "104..299"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|35|40|45|50|55|60"
+				},
+				{
+					"name": "u",
+					"expression": "eval:100-t"
+				},
+				{
+					"name": "w",
+					"expression": "eval:100+t"
+				},
+				{
+					"name": "f",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le prix de départ, multiplié par le coefficient $\\textcolor{{{color:primary.0}}}{1-\\dfrac{ {{t}} }{100}={{eval:u/100;d}}}$, donne le prix après l'évolution : pour revenir en arrière, on **divise** le prix final par ce coefficient.",
+					"Sont donc justes : $ {{X}}\\div{{eval:u/100;d}} $, $ {{X}}\\times\\dfrac{100}{ {{u}} } $ et $ {{X}}\\div\\left(1-\\dfrac{ {{t}} }{100}\\right) $.",
+					"Les autres appliquent l'évolution contraire (ou la même) au prix final, ou ajoutent $ {{t}}\\,\\% $ **du prix final** : ce n'est pas un calcul de retour en arrière."
+				]
+			},
+			"hint": "Le prix de départ, multiplié par le coefficient de l'évolution, a donné le prix final : demande-toi alors comment retrouver le prix de départ à partir du prix final."
+		},
+		{
+			"statement": "Après une hausse de $ {{t}}\\,\\% $, un article coûte $ {{X}} $ €.\n\nQuelles écritures donnent son prix avant la hausse ? Coche toutes les bonnes écritures (sans calculer le résultat).\n\n```choix\nplusieurs: oui\n- $ {{X}}\\div{{eval:w/100;d}} $\n- $ {{X}}\\times\\dfrac{100}{ {{w}} } $\n- $ {{X}}\\div\\left(1+\\dfrac{ {{t}} }{100}\\right) $\n- {{if:f==1|$ {{X}}\\times{{eval:u/100;d}} $|$ {{X}}-{{X}}\\times\\dfrac{ {{t}} }{100} $}}\n- {{if:f==1|$ {{X}}\\times{{eval:w/100;d}} $|$ {{X}}\\times{{eval:w/100;d}} $}}\n```",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "104..299"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|35|40|45|50|55|60"
+				},
+				{
+					"name": "u",
+					"expression": "eval:100-t"
+				},
+				{
+					"name": "w",
+					"expression": "eval:100+t"
+				},
+				{
+					"name": "f",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le prix de départ, multiplié par le coefficient $\\textcolor{{{color:primary.0}}}{1+\\dfrac{ {{t}} }{100}={{eval:w/100;d}}}$, donne le prix après l'évolution : pour revenir en arrière, on **divise** le prix final par ce coefficient.",
+					"Sont donc justes : $ {{X}}\\div{{eval:w/100;d}} $, $ {{X}}\\times\\dfrac{100}{ {{w}} } $ et $ {{X}}\\div\\left(1+\\dfrac{ {{t}} }{100}\\right) $.",
+					"Les autres appliquent l'évolution contraire (ou la même) au prix final, ou retirent $ {{t}}\\,\\% $ **du prix final** : ce n'est pas un calcul de retour en arrière."
+				]
+			},
+			"hint": "Le prix de départ, multiplié par le coefficient de l'évolution, a donné le prix final : demande-toi alors comment retrouver le prix de départ à partir du prix final."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Baisse de 15 % sur 200 € : les trois écritures justes",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Baisse de 15 % sur 200 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Baisse de 15 % sur 200 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Baisse de 15 % sur 200 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Baisse de 15 % sur 200 € : erreur, seulement les deux fausses",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Baisse de 15 % sur 200 € : erreur, tout coché",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Baisse de 15 % sur 200 € : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Baisse de 15 % sur 200 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 0,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : les trois écritures justes",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : erreur, seulement les deux fausses",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : erreur, tout coché",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Baisse de 40 % sur 120 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 0,
+			"variables": {
+				"P": "120",
+				"t": "40",
+				"u": "60",
+				"w": "140",
+				"f": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : les trois écritures justes",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : erreur, seulement les deux fausses",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : erreur, tout coché",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Hausse de 15 % sur 200 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 1,
+			"variables": {
+				"P": "200",
+				"t": "15",
+				"u": "85",
+				"w": "115",
+				"f": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : les trois écritures justes",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : erreur, seulement les deux fausses",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : erreur, tout coché",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : réponse vide",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Hausse de 6 % sur 250 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 1,
+			"variables": {
+				"P": "250",
+				"t": "6",
+				"u": "94",
+				"w": "106",
+				"f": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : les trois écritures justes",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : erreur, seulement les deux fausses",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : erreur, tout coché",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Avant une baisse de 10 %, prix 180 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 2,
+			"variables": {
+				"X": "180",
+				"t": "10",
+				"u": "90",
+				"w": "110",
+				"f": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : les trois écritures justes",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : erreur, seulement les deux fausses",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : erreur, tout coché",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Avant une baisse de 25 %, prix 150 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 2,
+			"variables": {
+				"X": "150",
+				"t": "25",
+				"u": "75",
+				"w": "125",
+				"f": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : les trois écritures justes",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : erreur, seulement les deux fausses",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : erreur, tout coché",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : réponse vide",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Avant une hausse de 20 %, prix 240 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 3,
+			"variables": {
+				"X": "240",
+				"t": "20",
+				"u": "80",
+				"w": "120",
+				"f": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : les trois écritures justes",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : les trois justes, cochées dans un autre ordre",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2;0;1"]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : erreur, la première fausse cochée en plus",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : erreur, la seconde fausse cochée en plus",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;4"]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : erreur, seulement les deux fausses",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3;4"]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : erreur, tout coché",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3;4"]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : réponse vide",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Avant une hausse de 50 %, prix 105 € : réponse partielle, deux justes sur trois",
+			"variationIndex": 3,
+			"variables": {
+				"X": "105",
+				"t": "50",
+				"u": "50",
+				"w": "150",
+				"f": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0;1"]
+		}
+	]
+}
