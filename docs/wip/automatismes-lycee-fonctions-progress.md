@@ -7,14 +7,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR du gros lot ouverte (§ 6)._
+_Mis à jour le 2026-12-01, après #3556._
 
-- **État** : lot écrit, revu (Opus), corrigé, rejoué (17 fichiers importables) ; PR des fichiers ouverte ·
-  **Prochaine action** : CI verte → merge (`pnpm pr:merger`) ; puis étape 6 de la skill `automatismes` (worktree
-  de rangement, commande `create-questions --publier` à David, chemin absolu) · **En attente de David** : délai de
-  `15ddcc75` (20 s) à relever ou non (§ 6) · **Pièges en cours** : serveur de dev par `env -u
-PUBLIC_SUPABASE_URL …` (§ 6) ; 5 modèles de 3e · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-fonctions-lot`, `feat/automatismes-lycee-fonctions-lot`.
+- **État** : gros lot mergé (#3556) : N1 à N3 et 23 variations de 14 publiés dans
+  `scripts/questions/automatismes-lycee-fonctions-{neufs,publies}/` ; rien encore en prod · **Prochaine action** :
+  étape 6 de la skill `automatismes` : worktree de rangement `../ubumaths-wt-automatismes-lycee-fonctions-rangement`
+  sur `origin/main`, puis commande à David `create-questions --dir /…/-rangement/scripts/questions/automatismes-lycee-fonctions-neufs
+--publier` (chemin absolu) ; ensuite migrations (étape 7) · **En attente de David** : délai de `15ddcc75` (20 s)
+  à relever ou non (§ 6) · **Pièges en cours** : serveur de dev par `env -u PUBLIC_SUPABASE_URL …` (§ 6) ;
+  `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -93,3 +94,4 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
 - Copies d'essai retirées de la base locale : 46 lignes au lieu de 33 (filtre de titre « [essai » / « [une »),
   donc 13 copies locales d'une autre session prises aussi (base locale seulement).
 - Corrigé de P3 v5 pour m = 1 : étape du milieu retirée (« x − 6 = 0 ⟺ x = 6 »).
+- #3556 mergée le 2026-12-01 (CI verte), worktree retiré.
