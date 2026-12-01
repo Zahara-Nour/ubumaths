@@ -226,6 +226,62 @@
 					"$$P={{L1}}+{{L2}}+\\textcolor{{{color:primary.1}}}{{{eval:(mm)/10;d}}}=\\textcolor{{{color:primary.0}}}{{{eval:((n1)+(n2)+(mm))/10;d}}}~\\unit{cm}$$"
 				]
 			}
+		},
+		{
+			"statement": "Calcule le périmètre du quadrilatère ci-dessous, en centimètres.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ngrille: non\ntaille: moyenne\ndescription: Un quadrilatère, la longueur de chaque côté écrite le long du côté, deux côtés en centimètres et deux côtés en millimètres.\n---\nA = point(0, 1, etiquette=\"bas-gauche\")\nB = point(8, 0, etiquette=\"bas-droite\")\nC = point(10, 5, etiquette=\"haut-droite\")\nD = point(3, 8, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\ntexte(4, -0.2, \"{{if:t==0|{{c1}} cm|{{m1}} mm}}\")\ntexte(10.3, 2.3, \"{{if:t==0|{{m1}} mm|{{c1}} cm}}\")\ntexte(7.4, 7.3, \"{{if:t==0|{{c2}} cm|{{m2}} mm}}\")\ntexte(0.4, 5, \"{{if:t==0|{{m2}} mm|{{c2}} cm}}\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "c1",
+					"expression": "2..9"
+				},
+				{
+					"name": "c2",
+					"expression": "2..9"
+				},
+				{
+					"name": "m1",
+					"expression": "20..90"
+				},
+				{
+					"name": "m2",
+					"expression": "20..90"
+				}
+			],
+			"conditions": ["m1 != m2", "c1 != c2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c1)+(c2)+((m1)+(m2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c1)+(c2)+(m1)+(m2)}}",
+							"message": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner.",
+							"label": "Somme sans conversion"
+						},
+						{
+							"answer": "{{eval:(c1)+(c2)+((m1)+(m2))/100;d}}",
+							"message": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10.",
+							"label": "Millimètres divisés par 100"
+						},
+						{
+							"answer": "{{eval:10*((c1)+(c2))+(m1)+(m2)}}",
+							"message": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres.",
+							"label": "Réponse en millimètres"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'un polygone est la **somme des longueurs de tous ses côtés**.",
+					"Avant d'ajouter, on met **toutes les longueurs dans la même unité** : $10~\\unit{mm}=1~\\unit{cm}$, donc ${{m1}}~\\unit{mm}=\\textcolor{{{color:primary.1}}}{{{eval:(m1)/10;d}}}~\\unit{cm}$ et ${{m2}}~\\unit{mm}=\\textcolor{{{color:primary.1}}}{{{eval:(m2)/10;d}}}~\\unit{cm}$.",
+					"$$P={{c1}}+{{c2}}+\\textcolor{{{color:primary.1}}}{{{eval:(m1)/10;d}}}+\\textcolor{{{color:primary.1}}}{{{eval:(m2)/10;d}}}=\\textcolor{{{color:primary.0}}}{{{eval:(c1)+(c2)+((m1)+(m2))/10;d}}}~\\unit{cm}$$"
+				]
+			},
+			"hint": "Les côtés ne sont pas dans la même unité : avant d'additionner, à combien de millimètres correspond un centimètre ?"
 		}
 	],
 	"testSpecs": [
@@ -374,6 +430,211 @@
 			},
 			"description": "Erreur : mm ajoutés comme des cm",
 			"variationIndex": 4
+		},
+		{
+			"description": "Quadrilatère (cm sur AB et CD) : 4 cm, 7 cm, 35 mm, 62 mm",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20.7"]
+		},
+		{
+			"description": "Quadrilatère 4 cm, 7 cm, 35 mm, 62 mm : erreur somme sans conversion",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner."
+			},
+			"answers": ["108"]
+		},
+		{
+			"description": "Quadrilatère 4 cm, 7 cm, 35 mm, 62 mm : erreur millimètres divisés par 100",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10."
+			},
+			"answers": ["11.97"]
+		},
+		{
+			"description": "Quadrilatère 4 cm, 7 cm, 35 mm, 62 mm : erreur réponse en millimètres",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres."
+			},
+			"answers": ["207"]
+		},
+		{
+			"description": "Quadrilatère (mm sur AB et CD) : 3 cm, 8 cm, 40 mm, 50 mm",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Quadrilatère 3 cm, 8 cm, 40 mm, 50 mm : erreur somme sans conversion",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner."
+			},
+			"answers": ["101"]
+		},
+		{
+			"description": "Quadrilatère 3 cm, 8 cm, 40 mm, 50 mm : erreur millimètres divisés par 100",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10."
+			},
+			"answers": ["11.9"]
+		},
+		{
+			"description": "Quadrilatère 3 cm, 8 cm, 40 mm, 50 mm : erreur réponse en millimètres",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres."
+			},
+			"answers": ["200"]
+		},
+		{
+			"description": "Quadrilatère (cm sur AB et CD) : 9 cm, 2 cm, 21 mm, 89 mm",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["22"]
+		},
+		{
+			"description": "Quadrilatère 9 cm, 2 cm, 21 mm, 89 mm : erreur somme sans conversion",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner."
+			},
+			"answers": ["121"]
+		},
+		{
+			"description": "Quadrilatère 9 cm, 2 cm, 21 mm, 89 mm : erreur millimètres divisés par 100",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10."
+			},
+			"answers": ["12.1"]
+		},
+		{
+			"description": "Quadrilatère 9 cm, 2 cm, 21 mm, 89 mm : erreur réponse en millimètres",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres."
+			},
+			"answers": ["220"]
+		},
+		{
+			"description": "Quadrilatère : 20,7 écrit 20,70 : forme non optimale",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["20.70"]
 		}
 	]
 }

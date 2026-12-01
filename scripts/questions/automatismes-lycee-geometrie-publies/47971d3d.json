@@ -68,6 +68,59 @@
 					"Volume : ${{eval:r^2}}\\pi~\\unit{cm^2} \\times {{h}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:r^2*h}}\\pi~\\unit{cm^3}}$."
 				]
 			}
+		},
+		{
+			"statement": "Un cylindre a un diamètre de ${{d}}~\\unit{dm}$ et une hauteur de ${{h}}~\\unit{cm}$.\n\nDonne la valeur **exacte** de son volume, en $\\unit{cm^3}$ (en fonction de $\\pi$).\n\n$?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				},
+				{
+					"name": "h",
+					"expression": "eval:10*k"
+				},
+				{
+					"name": "x",
+					"expression": "eval:5*d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:25*d^2*h}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*d^2*h}}\\pi",
+							"message": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre.",
+							"label": "Diamètre pris pour le rayon"
+						},
+						{
+							"answer": "{{eval:d^2*h/4;d}}\\pi",
+							"message": "Tu as oublié de convertir : la hauteur est en centimètres, le diamètre en décimètres. Mets les deux dans la même unité avant de calculer.",
+							"label": "dm non convertis"
+						},
+						{
+							"answer": "{{eval:10*d*h}}\\pi",
+							"message": "Tu as calculé $2 \\times \\pi \\times R \\times h$ : c'est le périmètre de la base multiplié par la hauteur. Le volume est $\\pi \\times R^2 \\times h$.",
+							"label": "2πrh"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'un cylindre.** $\\text{Volume} = \\text{aire de la base} \\times \\text{hauteur} = \\pi r^2 \\times h$. Le volume est demandé en $\\unit{cm^3}$ : on met tout en $\\unit{cm}$.",
+					"Diamètre : ${{d}}~\\unit{dm} = {{eval:10*d}}~\\unit{cm}$. Le rayon est la moitié : ${{eval:10*d}}~\\unit{cm} \\div 2 = {{x}}~\\unit{cm}$.",
+					"Aire de la base : $\\pi \\times {{x}} \\times {{x}} = {{eval:x^2}}\\pi~\\unit{cm^2}$.",
+					"Volume : ${{eval:x^2}}\\pi~\\unit{cm^2} \\times {{h}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:25*d^2*h}}\\pi~\\unit{cm^3}}$."
+				]
+			},
+			"hint": "Le diamètre et la hauteur ne sont pas dans la même unité : commence par les écrire en $\\unit{cm}$, puis passe au rayon."
 		}
 	],
 	"testSpecs": [
@@ -157,6 +210,137 @@
 			},
 			"description": "Erreur : 112π (diamètre au carré)",
 			"variationIndex": 1
+		},
+		{
+			"description": "Diamètre 3 dm, hauteur 20 cm : 4500π",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"k": "2",
+				"h": "20",
+				"x": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4500\\pi"]
+		},
+		{
+			"description": "Diamètre 3 dm, hauteur 20 cm : 4500 × π accepté",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"k": "2",
+				"h": "20",
+				"x": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4500\\times\\pi"]
+		},
+		{
+			"description": "Diamètre 3 dm, hauteur 20 cm : 225π × 20, calcul pas fini",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"k": "2",
+				"h": "20",
+				"x": "15"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["225\\pi\\times20"]
+		},
+		{
+			"description": "Erreur : 18000π (diamètre pris pour le rayon)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"k": "2",
+				"h": "20",
+				"x": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."
+			},
+			"answers": ["18000\\pi"]
+		},
+		{
+			"description": "Erreur : 45π (dm non convertis)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"k": "2",
+				"h": "20",
+				"x": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de convertir : la hauteur est en centimètres, le diamètre en décimètres. Mets les deux dans la même unité avant de calculer."
+			},
+			"answers": ["45\\pi"]
+		},
+		{
+			"description": "Erreur : 600π (2 × π × R × h)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"k": "2",
+				"h": "20",
+				"x": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $2 \\times \\pi \\times R \\times h$ : c'est le périmètre de la base multiplié par la hauteur. Le volume est $\\pi \\times R^2 \\times h$."
+			},
+			"answers": ["600\\pi"]
+		},
+		{
+			"description": "Valeur approchée au lieu de la valeur exacte",
+			"variationIndex": 2,
+			"variables": {
+				"d": "3",
+				"k": "2",
+				"h": "20",
+				"x": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["14137{,}17"]
+		},
+		{
+			"description": "Diamètre 2 dm, hauteur 60 cm : 6000π",
+			"variationIndex": 2,
+			"variables": {
+				"d": "2",
+				"k": "6",
+				"h": "60",
+				"x": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6000\\pi"]
+		},
+		{
+			"description": "Diamètre 2 dm, hauteur 60 cm : 24000π (diamètre pris pour le rayon)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "2",
+				"k": "6",
+				"h": "60",
+				"x": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."
+			},
+			"answers": ["24000\\pi"]
 		}
 	]
 }

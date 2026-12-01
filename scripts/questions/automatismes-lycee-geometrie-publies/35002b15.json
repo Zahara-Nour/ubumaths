@@ -174,6 +174,72 @@
 					"$$\\mathcal{V} = \\dfrac{\\pi \\times {{r}}^2 \\times {{H}}}{3} = \\dfrac{{{eval:r^2*H}}\\pi}{3} = \\textcolor{{{color:primary.0}}}{{{eval:r^2*H/3}}\\pi~\\unit{cm^3}}$$"
 				]
 			}
+		},
+		{
+			"statement": "Un cône de révolution a une base de **diamètre** ${{Dv}}~\\unit{{{if:du==0|mm|}}{{if:du==1|cm|}}{{if:du==2|dm|}}}$ et une hauteur de ${{Hv}}~\\unit{{{if:hu==0|mm|}}{{if:hu==1|cm|}}{{if:hu==2|dm|}}}$.\n\nCalcule la valeur **exacte** de son volume, en $\\unit{cm^3}$.\n\n$\\mathcal{V} = ?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..5"
+				},
+				{
+					"name": "R",
+					"expression": "2|3|4|5|6|7|8|9|10|15"
+				},
+				{
+					"name": "H",
+					"expression": "3..30"
+				},
+				{
+					"name": "du",
+					"expression": "eval:(1)*(1-min(abs(s-0),1))+(2)*(1-min(abs(s-1),1))+(1)*(1-min(abs(s-2),1))+(0)*(1-min(abs(s-3),1))+(2)*(1-min(abs(s-4),1))+(0)*(1-min(abs(s-5),1))"
+				},
+				{
+					"name": "hu",
+					"expression": "eval:(2)*(1-min(abs(s-0),1))+(1)*(1-min(abs(s-1),1))+(0)*(1-min(abs(s-2),1))+(1)*(1-min(abs(s-3),1))+(0)*(1-min(abs(s-4),1))+(2)*(1-min(abs(s-5),1))"
+				},
+				{
+					"name": "Dv",
+					"expression": "eval:(20*R)*(1-min(abs(du-0),1))+(2*R)*(1-min(abs(du-1),1))+(R/5)*(1-min(abs(du-2),1))"
+				},
+				{
+					"name": "Hv",
+					"expression": "eval:(10*H)*(1-min(abs(hu-0),1))+(H)*(1-min(abs(hu-1),1))+(H/10)*(1-min(abs(hu-2),1))"
+				}
+			],
+			"conditions": ["du != 2 || R % 5 == 0", "hu != 2 || H % 10 == 0", "(R^2*H) % 3 == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R^2*H/3}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:Dv^2*Hv}} }{12}\\pi",
+							"message": "Tu n'as pas mis les deux longueurs dans la même unité : le volume est demandé en centimètres cubes, convertis d'abord en centimètres.",
+							"label": "Unités non converties"
+						},
+						{
+							"answer": "{{eval:4*R^2*H/3}}\\pi",
+							"message": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre.",
+							"label": "Diamètre pris pour le rayon"
+						},
+						{
+							"answer": "{{eval:R^2*H}}\\pi",
+							"message": "C'est le volume du cylindre de même base et de même hauteur : le cône en est le tiers.",
+							"label": "÷ 3 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le volume est demandé en $\\unit{cm^3}$ : on écrit les longueurs en $\\unit{cm}$.",
+					"{{if:du==1|Le diamètre est déjà en centimètres : ${{eval:2*R}}~\\unit{cm}$.|Diamètre : ${{Dv}}~\\unit{{{if:du==0|mm|}}{{if:du==1|cm|}}{{if:du==2|dm|}}} = {{eval:2*R}}~\\unit{cm}$.}} Le rayon est la moitié : $r = {{R}}~\\unit{cm}$.",
+					"{{if:hu==1|La hauteur est déjà en centimètres : ${{H}}~\\unit{cm}$.|Hauteur : ${{Hv}}~\\unit{{{if:hu==0|mm|}}{{if:hu==1|cm|}}{{if:hu==2|dm|}}} = {{H}}~\\unit{cm}$.}}",
+					"Volume d'un cône de révolution : $$\\mathcal{V} = \\dfrac{\\pi \\times r^2 \\times h}{3}$$",
+					"$$\\mathcal{V} = \\dfrac{\\pi \\times {{R}}^2 \\times {{H}}}{3} = \\dfrac{{{eval:R^2*H}}\\pi}{3} = \\textcolor{{{color:primary.0}}}{{{eval:R^2*H/3}}\\pi~\\unit{cm^3}}$$"
+				]
+			},
+			"hint": "Le diamètre et la hauteur ne sont pas dans la même unité, et le volume est demandé en $\\unit{cm^3}$ : écris d'abord les deux longueurs en $\\unit{cm}$."
 		}
 	],
 	"testSpecs": [
@@ -403,6 +469,254 @@
 			},
 			"description": "Valeur approchée, pas la valeur exacte",
 			"variationIndex": 5
+		},
+		{
+			"description": "Cône, diamètre et hauteur en cm et dm : 30π",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"R": "3",
+				"H": "10",
+				"du": "1",
+				"hu": "2",
+				"Dv": "6",
+				"Hv": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["30\\pi"]
+		},
+		{
+			"description": "Cône en cm et dm : 3π (unités non converties)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"R": "3",
+				"H": "10",
+				"du": "1",
+				"hu": "2",
+				"Dv": "6",
+				"Hv": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas mis les deux longueurs dans la même unité : le volume est demandé en centimètres cubes, convertis d'abord en centimètres."
+			},
+			"answers": ["3\\pi"]
+		},
+		{
+			"description": "Cône en cm et dm : 120π (diamètre pris pour le rayon)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"R": "3",
+				"H": "10",
+				"du": "1",
+				"hu": "2",
+				"Dv": "6",
+				"Hv": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."
+			},
+			"answers": ["120\\pi"]
+		},
+		{
+			"description": "Cône en cm et dm : 90π (÷ 3 oublié)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"R": "3",
+				"H": "10",
+				"du": "1",
+				"hu": "2",
+				"Dv": "6",
+				"Hv": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du cylindre de même base et de même hauteur : le cône en est le tiers."
+			},
+			"answers": ["90\\pi"]
+		},
+		{
+			"description": "Cône, diamètre et hauteur en dm et mm : 50π",
+			"variationIndex": 6,
+			"variables": {
+				"s": "4",
+				"R": "5",
+				"H": "6",
+				"du": "2",
+				"hu": "0",
+				"Dv": "1",
+				"Hv": "60"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["50\\pi"]
+		},
+		{
+			"description": "Cône en dm et mm : 5π (unités non converties)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "4",
+				"R": "5",
+				"H": "6",
+				"du": "2",
+				"hu": "0",
+				"Dv": "1",
+				"Hv": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas mis les deux longueurs dans la même unité : le volume est demandé en centimètres cubes, convertis d'abord en centimètres."
+			},
+			"answers": ["5\\pi"]
+		},
+		{
+			"description": "Cône en dm et mm : 200π (diamètre pris pour le rayon)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "4",
+				"R": "5",
+				"H": "6",
+				"du": "2",
+				"hu": "0",
+				"Dv": "1",
+				"Hv": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."
+			},
+			"answers": ["200\\pi"]
+		},
+		{
+			"description": "Cône en dm et mm : 150π (÷ 3 oublié)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "4",
+				"R": "5",
+				"H": "6",
+				"du": "2",
+				"hu": "0",
+				"Dv": "1",
+				"Hv": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du cylindre de même base et de même hauteur : le cône en est le tiers."
+			},
+			"answers": ["150\\pi"]
+		},
+		{
+			"description": "Cône, diamètre et hauteur en mm et cm : 60π",
+			"variationIndex": 6,
+			"variables": {
+				"s": "3",
+				"R": "6",
+				"H": "5",
+				"du": "0",
+				"hu": "1",
+				"Dv": "120",
+				"Hv": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["60\\pi"]
+		},
+		{
+			"description": "Cône en mm et cm : 6000π (unités non converties)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "3",
+				"R": "6",
+				"H": "5",
+				"du": "0",
+				"hu": "1",
+				"Dv": "120",
+				"Hv": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas mis les deux longueurs dans la même unité : le volume est demandé en centimètres cubes, convertis d'abord en centimètres."
+			},
+			"answers": ["6000\\pi"]
+		},
+		{
+			"description": "Cône en mm et cm : 240π (diamètre pris pour le rayon)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "3",
+				"R": "6",
+				"H": "5",
+				"du": "0",
+				"hu": "1",
+				"Dv": "120",
+				"Hv": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."
+			},
+			"answers": ["240\\pi"]
+		},
+		{
+			"description": "Cône en mm et cm : 180π (÷ 3 oublié)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "3",
+				"R": "6",
+				"H": "5",
+				"du": "0",
+				"hu": "1",
+				"Dv": "120",
+				"Hv": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du cylindre de même base et de même hauteur : le cône en est le tiers."
+			},
+			"answers": ["180\\pi"]
+		},
+		{
+			"description": "Cône : π × 30, nombre à écrire en premier",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"R": "3",
+				"H": "10",
+				"du": "1",
+				"hu": "2",
+				"Dv": "6",
+				"Hv": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["numberFirst"]
+			},
+			"answers": ["\\pi\\times30"]
+		},
+		{
+			"description": "Cône : valeur approchée au lieu de la valeur exacte",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"R": "3",
+				"H": "10",
+				"du": "1",
+				"hu": "2",
+				"Dv": "6",
+				"Hv": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["94{,}2"]
 		}
 	]
 }

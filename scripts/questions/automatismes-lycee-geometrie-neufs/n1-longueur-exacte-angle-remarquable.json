@@ -1,0 +1,622 @@
+{
+	"title": "Longueur exacte avec un angle remarquable",
+	"description": "Calculer une longueur exacte dans un triangle rectangle dont un angle mesure 30°, 45° ou 60° : cosinus et sinus avec l'hypoténuse (valeur entière, puis a√3), tangente avec un côté de l'angle droit.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": null
+	},
+	"variations": [
+		{
+			"statement": "Le triangle ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}$ est rectangle en ${{if:s==0|A|{{if:s==1|R|E}}}}$. On donne $\\widehat{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}} = {{b}}^{\\circ}$ et ${{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}} = {{eval:2*k}}~\\unit{cm}$. Calcule ${{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}}$ (valeur exacte).\n\n```figure\nfenetre: 0 ; 10 ; 0 ; {{eval:round(10*(2.2+7*sin(b*\\pi/180)))/10;d}}\ndescription: Triangle {{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}} rectangle en {{if:s==0|A|{{if:s==1|R|E}}}}, angle en {{if:s==0|B|{{if:s==1|S|F}}}} marqué.\n---\n{{if:s==0|A|{{if:s==1|R|E}}}} = point({{if:o==0|1|9}}, 1, etiquette=\"{{if:o==0|bas-gauche|bas-droite}}\")\n{{if:s==0|B|{{if:s==1|S|F}}}} = point({{if:o==0|{{eval:round(100*(1+7*cos(b*\\pi/180)))/100;d}}|10 - ({{eval:round(100*(1+7*cos(b*\\pi/180)))/100;d}})}}, 1, etiquette=\"{{if:o==0|bas-droite|bas-gauche}}\")\n{{if:s==0|C|{{if:s==1|T|G}}}} = point({{if:o==0|1|9}}, {{eval:round(100*(1+7*sin(b*\\pi/180)))/100;d}}, etiquette=\"{{if:o==0|haut-gauche|haut-droite}}\")\nsegment({{if:s==0|A|{{if:s==1|R|E}}}}, {{if:s==0|B|{{if:s==1|S|F}}}})\nsegment({{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|C|{{if:s==1|T|G}}}})\nsegment({{if:s==0|C|{{if:s==1|T|G}}}}, {{if:s==0|A|{{if:s==1|R|E}}}})\nangle({{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|A|{{if:s==1|R|E}}}}, {{if:s==0|C|{{if:s==1|T|G}}}}, marque=\"carre\")\nangle({{if:s==0|C|{{if:s==1|T|G}}}}, {{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|A|{{if:s==1|R|E}}}})\n```\n\n${{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}} = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "b",
+					"expression": "30|60"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\sqrt{3}",
+							"message": "Tu as échangé le cosinus et le sinus : $\\cos 60^\\circ=\\sin 30^\\circ=\\dfrac12$ et $\\sin 60^\\circ=\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$.",
+							"label": "cos et sin échangés"
+						},
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "Tu as divisé l'hypoténuse par le cosinus (ou le sinus) : le côté cherché est plus court que l'hypoténuse, on multiplie.",
+							"label": "Rapport inversé"
+						},
+						{
+							"answer": "{{k}}\\sqrt{2}",
+							"message": "Tu as pris la valeur d'un angle de $45^\\circ$ : ici l'angle vaut ${{b}}^\\circ$ et sa valeur est $\\dfrac12$ ou $\\dfrac{\\sqrt{3}}{2}$.",
+							"label": "Valeur de 45°"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}$ rectangle en ${{if:s==0|A|{{if:s==1|R|E}}}}$, le côté $[{{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}}]$ est **{{if:b==60|adjacent|{{if:b==30|opposé|}}}}** à l'angle de ${{b}}^\\circ$ et $[{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}]$ est l'hypoténuse : on utilise le **{{if:b==60|cosinus|sinus}}**. $${{if:b==60|\\cos|\\sin}}({{b}}^\\circ) = {{if:b==60|\\dfrac{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}}{{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}|\\dfrac{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}{{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}}}$$",
+					"On connaît {{if:b==60|$\\cos 60^\\circ=\\dfrac12$|$\\sin 30^\\circ=\\dfrac12$}} : $${{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}} = {{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}} \\times {{if:b==60|\\cos|\\sin}}({{b}}^\\circ) = {{eval:2*k}} \\times \\dfrac12 = \\textcolor{{{color:primary.0}}}{{{k}}~\\unit{cm}}$$"
+				]
+			},
+			"hint": "Repère le côté cherché par rapport à l'angle donné (adjacent ou opposé), puis choisis entre cosinus et sinus. Les valeurs de cos, sin et tan de 30°, 45° et 60° se retiennent."
+		},
+		{
+			"statement": "Le triangle ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}$ est rectangle en ${{if:s==0|A|{{if:s==1|R|E}}}}$. On donne $\\widehat{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}} = {{b}}^{\\circ}$ et ${{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}} = {{eval:2*k}}~\\unit{cm}$. Calcule ${{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}}}$ : donne la valeur exacte, sous la forme $a\\sqrt{3}$ avec $a$ entier.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; {{eval:round(10*(2.2+7*sin(b*\\pi/180)))/10;d}}\ndescription: Triangle {{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}} rectangle en {{if:s==0|A|{{if:s==1|R|E}}}}, angle en {{if:s==0|B|{{if:s==1|S|F}}}} marqué.\n---\n{{if:s==0|A|{{if:s==1|R|E}}}} = point({{if:o==0|1|9}}, 1, etiquette=\"{{if:o==0|bas-gauche|bas-droite}}\")\n{{if:s==0|B|{{if:s==1|S|F}}}} = point({{if:o==0|{{eval:round(100*(1+7*cos(b*\\pi/180)))/100;d}}|10 - ({{eval:round(100*(1+7*cos(b*\\pi/180)))/100;d}})}}, 1, etiquette=\"{{if:o==0|bas-droite|bas-gauche}}\")\n{{if:s==0|C|{{if:s==1|T|G}}}} = point({{if:o==0|1|9}}, {{eval:round(100*(1+7*sin(b*\\pi/180)))/100;d}}, etiquette=\"{{if:o==0|haut-gauche|haut-droite}}\")\nsegment({{if:s==0|A|{{if:s==1|R|E}}}}, {{if:s==0|B|{{if:s==1|S|F}}}})\nsegment({{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|C|{{if:s==1|T|G}}}})\nsegment({{if:s==0|C|{{if:s==1|T|G}}}}, {{if:s==0|A|{{if:s==1|R|E}}}})\nangle({{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|A|{{if:s==1|R|E}}}}, {{if:s==0|C|{{if:s==1|T|G}}}}, marque=\"carre\")\nangle({{if:s==0|C|{{if:s==1|T|G}}}}, {{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|A|{{if:s==1|R|E}}}})\n```\n\n${{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}}} = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "b",
+					"expression": "30|60"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\sqrt{3}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"message": "Tu as échangé le cosinus et le sinus : $\\cos 60^\\circ=\\sin 30^\\circ=\\dfrac12$ et $\\sin 60^\\circ=\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$.",
+							"label": "cos et sin échangés"
+						},
+						{
+							"answer": "\\frac{ {{eval:4*k}}\\sqrt{3} }{3}",
+							"message": "Tu as divisé l'hypoténuse par le sinus (ou le cosinus) : le côté cherché est plus court que l'hypoténuse, on multiplie.",
+							"label": "Rapport inversé"
+						},
+						{
+							"answer": "{{eval:round(1000*k*sqrt(3))/1000;d}}",
+							"message": "Tu as donné une valeur approchée : la consigne demande la valeur exacte, avec $\\sqrt{3}$.",
+							"label": "Valeur approchée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}$ rectangle en ${{if:s==0|A|{{if:s==1|R|E}}}}$, le côté $[{{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}}}]$ est **{{if:b==60|opposé|adjacent}}** à l'angle de ${{b}}^\\circ$ et $[{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}]$ est l'hypoténuse : on utilise le **{{if:b==60|sinus|cosinus}}**. $${{if:b==60|\\sin|\\cos}}({{b}}^\\circ) = {{if:b==60|\\dfrac{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}{{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}|\\dfrac{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}}{{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}}}$$",
+					"On connaît {{if:b==60|$\\sin 60^\\circ=\\dfrac{\\sqrt{3}}{2}$|$\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$}} : $${{if:b==60|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}|{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}}} = {{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}} \\times {{if:b==60|\\sin|\\cos}}({{b}}^\\circ) = {{eval:2*k}} \\times \\dfrac{\\sqrt{3}}{2} = \\textcolor{{{color:primary.0}}}{{{k}}\\sqrt{3}~\\unit{cm}}$$"
+				]
+			},
+			"hint": "Repère le côté cherché par rapport à l'angle donné (adjacent ou opposé), puis choisis entre cosinus et sinus. Garde $\\sqrt{3}$ dans le résultat : ne calcule pas de valeur approchée."
+		},
+		{
+			"statement": "Le triangle ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}$ est rectangle en ${{if:s==0|A|{{if:s==1|R|E}}}}$. On donne $\\widehat{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}} = {{b}}^{\\circ}$ et ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}} = {{a}}~\\unit{cm}$. Calcule ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}$ : donne la valeur exacte.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; {{eval:round(10*(2.2+7*sin(b*\\pi/180)))/10;d}}\ndescription: Triangle {{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}} rectangle en {{if:s==0|A|{{if:s==1|R|E}}}}, angle en {{if:s==0|B|{{if:s==1|S|F}}}} marqué.\n---\n{{if:s==0|A|{{if:s==1|R|E}}}} = point({{if:o==0|1|9}}, 1, etiquette=\"{{if:o==0|bas-gauche|bas-droite}}\")\n{{if:s==0|B|{{if:s==1|S|F}}}} = point({{if:o==0|{{eval:round(100*(1+7*cos(b*\\pi/180)))/100;d}}|10 - ({{eval:round(100*(1+7*cos(b*\\pi/180)))/100;d}})}}, 1, etiquette=\"{{if:o==0|bas-droite|bas-gauche}}\")\n{{if:s==0|C|{{if:s==1|T|G}}}} = point({{if:o==0|1|9}}, {{eval:round(100*(1+7*sin(b*\\pi/180)))/100;d}}, etiquette=\"{{if:o==0|haut-gauche|haut-droite}}\")\nsegment({{if:s==0|A|{{if:s==1|R|E}}}}, {{if:s==0|B|{{if:s==1|S|F}}}})\nsegment({{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|C|{{if:s==1|T|G}}}})\nsegment({{if:s==0|C|{{if:s==1|T|G}}}}, {{if:s==0|A|{{if:s==1|R|E}}}})\nangle({{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|A|{{if:s==1|R|E}}}}, {{if:s==0|C|{{if:s==1|T|G}}}}, marque=\"carre\")\nangle({{if:s==0|C|{{if:s==1|T|G}}}}, {{if:s==0|B|{{if:s==1|S|F}}}}, {{if:s==0|A|{{if:s==1|R|E}}}})\n```\n\n${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}} = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "b",
+					"expression": "45|60"
+				},
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:b==45|{{a}}|{{a}}\\sqrt{3}}}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b==45|\\frac{ {{a}}\\sqrt{2} }{2}|\\frac{ {{a}}\\sqrt{3} }{2}}}",
+							"message": "Tu as utilisé le sinus : le côté donné est adjacent et le côté cherché opposé, c'est la tangente qui les relie.",
+							"label": "Sinus au lieu de tangente"
+						},
+						{
+							"answer": "{{if:b==45|{{a}}\\sqrt{2}|{{eval:2*a}}}}",
+							"message": "Tu as calculé l'hypoténuse avec le cosinus : on cherche le côté opposé à l'angle, pas l'hypoténuse.",
+							"label": "Hypoténuse calculée"
+						},
+						{
+							"answer": "{{if:b==45|{{a}}\\sqrt{3}|{{a}}}}",
+							"message": "Tu as pris la tangente de l'autre angle : $\\tan 45^\\circ = 1$ et $\\tan 60^\\circ = \\sqrt{3}$.",
+							"label": "Tangente de l'autre angle"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle ${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}{{if:s==0|C|{{if:s==1|T|G}}}}$ rectangle en ${{if:s==0|A|{{if:s==1|R|E}}}}$, on connaît le côté **adjacent** $[{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}]$ à l'angle de ${{b}}^\\circ$ et on cherche le côté **opposé** $[{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}]$ : on utilise la **tangente**. $$\\tan({{b}}^\\circ) = \\dfrac{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}}}{{{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}}}$$",
+					"On connaît ${{if:b==45|\\tan 45^\\circ = 1|\\tan 60^\\circ = \\sqrt{3}}}$ : $${{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|C|{{if:s==1|T|G}}}} = {{if:s==0|A|{{if:s==1|R|E}}}}{{if:s==0|B|{{if:s==1|S|F}}}} \\times \\tan({{b}}^\\circ) = {{a}} \\times {{if:b==45|1|\\sqrt{3}}} = \\textcolor{{{color:primary.0}}}{{{if:b==45|{{a}}|{{a}}\\sqrt{3}}}~\\unit{cm}}$$"
+				]
+			},
+			"hint": "Le côté donné est adjacent à l'angle, le côté cherché est opposé : quel rapport trigonométrique relie les deux ? Les valeurs de cos, sin et tan de 30°, 45° et 60° se retiennent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "60°, BC = 8 : AB = 4",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "30°, BC = 12 : AC = 6",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "30",
+				"k": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "60°, BC = 16 : AB = 8",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"o": "0",
+				"b": "60",
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "30°, BC = 4 : AC = 2",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"o": "1",
+				"b": "30",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : cos et sin échangés (4√3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le cosinus et le sinus : $\\cos 60^\\circ=\\sin 30^\\circ=\\dfrac12$ et $\\sin 60^\\circ=\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$."
+			},
+			"answers": ["4\\sqrt{3}"]
+		},
+		{
+			"description": "Erreur : rapport inversé (16)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'hypoténuse par le cosinus (ou le sinus) : le côté cherché est plus court que l'hypoténuse, on multiplie."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Erreur : valeur de 45° (4√2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur d'un angle de $45^\\circ$ : ici l'angle vaut $60^\\circ$ et sa valeur est $\\dfrac12$ ou $\\dfrac{\\sqrt{3}}{2}$."
+			},
+			"answers": ["4\\sqrt{2}"]
+		},
+		{
+			"description": "Erreur à 30° : cos et sin échangés (6√3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "30",
+				"k": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le cosinus et le sinus : $\\cos 60^\\circ=\\sin 30^\\circ=\\dfrac12$ et $\\sin 60^\\circ=\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$."
+			},
+			"answers": ["6\\sqrt{3}"]
+		},
+		{
+			"description": "Valeur approchée (6,9) : fausse",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6{,}9"]
+		},
+		{
+			"description": "60°, BC = 8 : AC = 4√3",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4\\sqrt{3}"]
+		},
+		{
+			"description": "30°, BC = 12 : AB = 6√3",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "30",
+				"k": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6\\sqrt{3}"]
+		},
+		{
+			"description": "60°, BC = 16 : AC = 8√3",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"o": "0",
+				"b": "60",
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8\\sqrt{3}"]
+		},
+		{
+			"description": "30°, BC = 4 : AB = 2√3",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "1",
+				"b": "30",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2\\sqrt{3}"]
+		},
+		{
+			"description": "Erreur : cos et sin échangés (4)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le cosinus et le sinus : $\\cos 60^\\circ=\\sin 30^\\circ=\\dfrac12$ et $\\sin 60^\\circ=\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Erreur : rapport inversé (16√3/3)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'hypoténuse par le sinus (ou le cosinus) : le côté cherché est plus court que l'hypoténuse, on multiplie."
+			},
+			"answers": ["\\frac{16\\sqrt{3}}{3}"]
+		},
+		{
+			"description": "Erreur : valeur approchée (6,928)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une valeur approchée : la consigne demande la valeur exacte, avec $\\sqrt{3}$."
+			},
+			"answers": ["6{,}928"]
+		},
+		{
+			"description": "Forme refusée : √48 (racine à simplifier)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\sqrt{48}"]
+		},
+		{
+			"description": "Forme refusée : √3 × 2 × 2 (calcul laissé)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "60",
+				"k": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["2\\times2\\sqrt{3}"]
+		},
+		{
+			"description": "Erreur à 30° : cos et sin échangés (6)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "30",
+				"k": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le cosinus et le sinus : $\\cos 60^\\circ=\\sin 30^\\circ=\\dfrac12$ et $\\sin 60^\\circ=\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$."
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "45°, AB = 5 : AC = 5",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "45",
+				"a": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "60°, AB = 4 : AC = 4√3",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4\\sqrt{3}"]
+		},
+		{
+			"description": "45°, AB = 12 : AC = 12",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2",
+				"o": "0",
+				"b": "45",
+				"a": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "60°, AB = 7 : AC = 7√3",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"o": "1",
+				"b": "60",
+				"a": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7\\sqrt{3}"]
+		},
+		{
+			"description": "45° : erreur sinus (3√2)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "45",
+				"a": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus : le côté donné est adjacent et le côté cherché opposé, c'est la tangente qui les relie."
+			},
+			"answers": ["3\\sqrt{2}"]
+		},
+		{
+			"description": "45° : erreur hypoténuse (6√2)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "45",
+				"a": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'hypoténuse avec le cosinus : on cherche le côté opposé à l'angle, pas l'hypoténuse."
+			},
+			"answers": ["6\\sqrt{2}"]
+		},
+		{
+			"description": "45° : erreur tangente de l'autre angle (6√3)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"b": "45",
+				"a": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la tangente de l'autre angle : $\\tan 45^\\circ = 1$ et $\\tan 60^\\circ = \\sqrt{3}$."
+			},
+			"answers": ["6\\sqrt{3}"]
+		},
+		{
+			"description": "60° : erreur sinus (2√3)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le sinus : le côté donné est adjacent et le côté cherché opposé, c'est la tangente qui les relie."
+			},
+			"answers": ["2\\sqrt{3}"]
+		},
+		{
+			"description": "60° : erreur hypoténuse (8)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'hypoténuse avec le cosinus : on cherche le côté opposé à l'angle, pas l'hypoténuse."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "60° : erreur tangente de l'autre angle (4)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la tangente de l'autre angle : $\\tan 45^\\circ = 1$ et $\\tan 60^\\circ = \\sqrt{3}$."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "60° : valeur approchée (6,928) fausse",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["6{,}928"]
+		},
+		{
+			"description": "60° : forme refusée √48",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"b": "60",
+				"a": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\sqrt{48}"]
+		}
+	]
+}

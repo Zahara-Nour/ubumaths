@@ -10,8 +10,8 @@
 
 _Mis à jour le 2026-12-01, après #3565._
 
-- **État** : renvois en prod (#3565), exports du lot faits (§ 6) · **Prochaine action** : gros lot (agents, un script
-  chacun) dans le worktree `-lot`
+- **État** : gros lot en cours, quatre agents lancés (§ 6) · **Prochaine action** : rejouer leurs scripts,
+  `code-reviewer` (Opus), essai en base locale, PR des fichiers
   · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
   `feat/automatismes-lycee-geometrie-lot`.
@@ -75,5 +75,8 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   nombres de variations identiques à la prod) : `scripts/questions/automatismes-lycee-geometrie-publies/`
   (commit 3ae6bc99d4, non poussé). ⚠️ Export : une lecture Supabase s'arrête à 1 000 lignes ; filtrer par plage
   d'id, pas sur tous les publiés.
-- Reste : rangement de N1 (relevé MCP du nœud de la trigonométrie de 3e), agents `pedagogy-expert` (Sonnet),
-  un script chacun, rejoués par moi ; `code-reviewer` (Opus) ; essai en base locale ; PR des fichiers.
+- Rangement de N1 (relevé MCP) : « Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs »
+  (nœud de 57c73be1), sans point (hors programme).
+- Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs` (N1), `-publies-a` (P1 à P4),
+  `-publies-b` (P5 à P9), `-publies-c` (P10 à P12).
+- Reste : rejeu par moi ; `code-reviewer` (Opus) ; essai en base locale ; PR des fichiers.

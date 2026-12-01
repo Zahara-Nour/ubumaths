@@ -454,6 +454,162 @@
 					"$$AH = \\sqrt{ {{eval:3*(c)^2/4;d}} } \\approx \\textcolor{{{color:primary.0}}}{{{eval:round(10*(c)*sqrt(3)/2)/10;d}}~\\unit{cm}}$$ (à la calculatrice, arrondi au dixième)."
 				]
 			}
+		},
+		{
+			"statement": "Le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ est rectangle en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$. On donne ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{hy}}~\\unit{cm}$ et ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = {{cc}}~\\unit{cm}$. Calcule la valeur **exacte** de ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ : un entier si c'est possible, sinon une racine carrée simplifiée.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; {{eval:round(10*(2.2 + 7*sqrt(dd)/max(cc, sqrt(dd))))/10;d}}\ndescription: Triangle {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} rectangle en {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.\n---\n{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}} = point({{if:o==0|1|9}}, 1, etiquette=\"{{if:o==0|bas-gauche|bas-droite}}\")\n{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = point({{if:o==0|{{eval:round(100*(1 + 7*cc/max(cc, sqrt(dd))))/100;d}}|10 - ({{eval:round(100*(1 + 7*cc/max(cc, sqrt(dd))))/100;d}})}}, 1, etiquette=\"{{if:o==0|bas-droite|bas-gauche}}\")\n{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = point({{if:o==0|1|9}}, {{eval:round(100*(1 + 7*sqrt(dd)/max(cc, sqrt(dd))))/100;d}}, etiquette=\"{{if:o==0|haut-gauche|haut-droite}}\")\nsegment({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}})\nsegment({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})\nsegment({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}})\nangle({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, marque=\"carre\")\n```\n\n${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "hy",
+					"expression": "3..10"
+				},
+				{
+					"name": "cc",
+					"expression": "2..9"
+				},
+				{
+					"name": "dd",
+					"expression": "eval:(hy)^2-(cc)^2"
+				},
+				{
+					"name": "kk",
+					"expression": "eval:max(1,2*(1-min(mod(dd,4),1)),3*(1-min(mod(dd,9),1)),4*(1-min(mod(dd,16),1)),5*(1-min(mod(dd,25),1)),6*(1-min(mod(dd,36),1)),7*(1-min(mod(dd,49),1)),8*(1-min(mod(dd,64),1)),9*(1-min(mod(dd,81),1)))"
+				},
+				{
+					"name": "mm",
+					"expression": "eval:(dd)/(kk)^2"
+				},
+				{
+					"name": "fa",
+					"expression": "eval:1-min(mm-1,1)"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:min(mm-1,1)*(1-min(kk-1,1))"
+				},
+				{
+					"name": "fc",
+					"expression": "eval:min(mm-1,1)*min(kk-1,1)"
+				}
+			],
+			"conditions": ["cc < hy"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{eval:(hy)^2+(cc)^2}} }",
+							"message": "Tu as additionné les carrés : le côté cherché est un côté de l'angle droit, on soustrait le carré du côté connu au carré de l'hypoténuse.",
+							"label": "Carrés additionnés"
+						},
+						{
+							"answer": "{{eval:(hy)-(cc)}}",
+							"message": "Les longueurs ne se soustraient pas : dans le théorème de Pythagore, ce sont leurs carrés.",
+							"label": "Longueurs soustraites"
+						},
+						{
+							"answer": "{{dd}}",
+							"message": "Tu as oublié la racine carrée : le théorème de Pythagore donne le carré de la longueur, pas la longueur.",
+							"label": "Racine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ est rectangle en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$ : son hypoténuse est ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$. D'après le **théorème de Pythagore**, $${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 = {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}^2 + {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 \\quad\\text{donc}\\quad {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 = {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}^2$$",
+					"$${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}^2 = {{hy}}^2 - {{cc}}^2 = {{eval:(hy)^2}} - {{eval:(cc)^2}} = {{dd}}$$",
+					"{{if:fa==1|${{dd}}$ est un carré parfait : ${{kk}}^2 = {{dd}}$.|}}{{if:fb==1|${{dd}}$ n'a aucun carré parfait comme facteur : on garde la racine carrée.|}}{{if:fc==1|${{dd}} = {{eval:(kk)^2}} \\times {{mm}}$ : on sort ${{kk}}$ de la racine.|}}",
+					"$${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = \\sqrt{ {{dd}} } = \\textcolor{{{color:primary.0}}}{{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}}~\\unit{cm}$$"
+				]
+			},
+			"hint": "Repère l'hypoténuse : c'est le côté en face de l'angle droit. Le côté cherché n'est pas l'hypoténuse : écris le théorème de Pythagore, puis isole le carré du côté cherché."
+		},
+		{
+			"statement": "Les triangles $ABC$ et $AFC$ sont rectangles en $B$ et en $F$ ; ils ont la même hypoténuse $[AC]$. On donne $AB = {{ab}}~\\unit{cm}$, $BC = {{bc}}~\\unit{cm}$ et $AF = {{af}}~\\unit{cm}$. Calcule la valeur **exacte** de $FC$ : un entier si c'est possible, sinon une racine carrée simplifiée.\n\n```figure\nfenetre: -0.5 ; 10.5 ; {{eval:-round(10*(8*(af)*sqrt(dd)/(ll) + 1.2))/10;d}} ; {{eval:round(10*(8*(ab)*(bc)/(ll) + 1.2))/10;d}}\ndescription: Les triangles ABC, rectangle en B, et AFC, rectangle en F, ont la même hypoténuse [AC] ; B est au-dessus de [AC] et F en dessous.\n---\nA = point(1, 0, etiquette=\"gauche\")\nC = point(9, 0, etiquette=\"droite\")\nB = point({{eval:round(100*(1 + 8*(ab)^2/(ll)))/100;d}}, {{eval:round(100*(8*(ab)*(bc)/(ll)))/100;d}}, etiquette=\"haut\")\nF = point({{eval:round(100*(1 + 8*(af)^2/(ll)))/100;d}}, {{eval:-round(100*(8*(af)*sqrt(dd)/(ll)))/100;d}}, etiquette=\"bas\")\nsegment(A, B)\nsegment(B, C)\nsegment(A, F)\nsegment(F, C)\nsegment(A, C)\nangle(A, B, C, marque=\"carre\")\nangle(A, F, C, marque=\"carre\")\n```\n\n$FC = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "ab",
+					"expression": "2..9"
+				},
+				{
+					"name": "bc",
+					"expression": "2..9"
+				},
+				{
+					"name": "af",
+					"expression": "2..9"
+				},
+				{
+					"name": "ll",
+					"expression": "eval:(ab)^2+(bc)^2"
+				},
+				{
+					"name": "dd",
+					"expression": "eval:(ll)-(af)^2"
+				},
+				{
+					"name": "kk",
+					"expression": "eval:max(1,2*(1-min(mod(dd,4),1)),3*(1-min(mod(dd,9),1)),4*(1-min(mod(dd,16),1)),5*(1-min(mod(dd,25),1)),6*(1-min(mod(dd,36),1)),7*(1-min(mod(dd,49),1)),8*(1-min(mod(dd,64),1)),9*(1-min(mod(dd,81),1)))"
+				},
+				{
+					"name": "mm",
+					"expression": "eval:(dd)/(kk)^2"
+				},
+				{
+					"name": "fa",
+					"expression": "eval:1-min(mm-1,1)"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:min(mm-1,1)*(1-min(kk-1,1))"
+				},
+				{
+					"name": "fc",
+					"expression": "eval:min(mm-1,1)*min(kk-1,1)"
+				}
+			],
+			"conditions": ["dd >= 2", "af != ab", "af != bc"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{ll}} }",
+							"message": "Tu as donné AC, l'hypoténuse commune aux deux triangles : on demande FC, un côté de l'angle droit du triangle AFC.",
+							"label": "AC donné pour FC"
+						},
+						{
+							"answer": "\\sqrt{ {{eval:(ll)+(af)^2}} }",
+							"message": "Tu as additionné les carrés : FC est un côté de l'angle droit, on soustrait le carré de AF au carré de AC.",
+							"label": "Carrés additionnés"
+						},
+						{
+							"answer": "{{dd}}",
+							"message": "Tu as oublié la racine carrée : le théorème de Pythagore donne le carré de la longueur, pas la longueur.",
+							"label": "Racine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $ABC$ est rectangle en $B$ : son hypoténuse est $[AC]$. D'après le **théorème de Pythagore**, $$AC^2 = AB^2 + BC^2 = {{ab}}^2 + {{bc}}^2 = {{eval:(ab)^2}} + {{eval:(bc)^2}} = {{ll}}$$",
+					"Le triangle $AFC$ est rectangle en $F$ : $[AC]$ est aussi son hypoténuse. D'après le **théorème de Pythagore**, $$AC^2 = AF^2 + FC^2 \\quad\\text{donc}\\quad FC^2 = AC^2 - AF^2 = {{ll}} - {{af}}^2 = {{ll}} - {{eval:(af)^2}} = {{dd}}$$",
+					"{{if:fa==1|${{dd}}$ est un carré parfait : ${{kk}}^2 = {{dd}}$.|}}{{if:fb==1|${{dd}}$ n'a aucun carré parfait comme facteur : on garde la racine carrée.|}}{{if:fc==1|${{dd}} = {{eval:(kk)^2}} \\times {{mm}}$ : on sort ${{kk}}$ de la racine.|}}",
+					"$$FC = \\sqrt{ {{dd}} } = \\textcolor{{{color:primary.0}}}{{{if:fa==1|{{kk}}|}}{{if:fb==1|\\sqrt{ {{mm}} }|}}{{if:fc==1|{{kk}}\\sqrt{ {{mm}} }|}}}~\\unit{cm}$$"
+				]
+			},
+			"hint": "Les deux triangles ont la même hypoténuse $[AC]$ : calcule d'abord $AC^2$ dans le triangle où tu connais les deux côtés de l'angle droit."
 		}
 	],
 	"testSpecs": [
@@ -889,6 +1045,414 @@
 			},
 			"description": "Équilatéral de côté 5 : AH ≈ 4,3",
 			"variationIndex": 8
+		},
+		{
+			"description": "BC = 5, AB = 3 : AC = 4 (carré parfait, sans racine)",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "5",
+				"cc": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "BC = 10, AB = 6 : AC = 8",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "10",
+				"cc": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "BC = 3, AB = 2 : AC = √5",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "3",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\sqrt{5}"]
+		},
+		{
+			"description": "BC = 4, AB = 2 : AC = 2√3",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "4",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2\\sqrt{3}"]
+		},
+		{
+			"description": "BC = 6, AB = 3 : AC = 3√3",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "6",
+				"cc": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3\\sqrt{3}"]
+		},
+		{
+			"description": "BC = 9, AB = 2 : AC = √77",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "9",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\sqrt{77}"]
+		},
+		{
+			"description": "√12 refusé : la racine se simplifie",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "4",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\sqrt{12}"]
+		},
+		{
+			"description": "√16 refusé : c'est un entier",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "5",
+				"cc": "3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\sqrt{16}"]
+		},
+		{
+			"description": "Valeur approchée 3,46 refusée",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "4",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3{,}46"]
+		},
+		{
+			"description": "Erreur : carrés additionnés, √34",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "5",
+				"cc": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les carrés : le côté cherché est un côté de l'angle droit, on soustrait le carré du côté connu au carré de l'hypoténuse."
+			},
+			"answers": ["\\sqrt{34}"]
+		},
+		{
+			"description": "Erreur : carrés additionnés, √20",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "4",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les carrés : le côté cherché est un côté de l'angle droit, on soustrait le carré du côté connu au carré de l'hypoténuse."
+			},
+			"answers": ["\\sqrt{20}"]
+		},
+		{
+			"description": "Erreur : longueurs soustraites, 2",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "5",
+				"cc": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les longueurs ne se soustraient pas : dans le théorème de Pythagore, ce sont leurs carrés."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : longueurs soustraites, 4 − 2",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "4",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les longueurs ne se soustraient pas : dans le théorème de Pythagore, ce sont leurs carrés."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : racine oubliée, 16",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "5",
+				"cc": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la racine carrée : le théorème de Pythagore donne le carré de la longueur, pas la longueur."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Erreur : racine oubliée, 12",
+			"variationIndex": 9,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"hy": "4",
+				"cc": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la racine carrée : le théorème de Pythagore donne le carré de la longueur, pas la longueur."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "AB = 3, BC = 5, AF = 4 : AC² = 34, FC = 3√2",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "5",
+				"af": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3\\sqrt{2}"]
+		},
+		{
+			"description": "AB = 3, BC = 4, AF = 2 : AC² = 25, FC = √21",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "4",
+				"af": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\sqrt{21}"]
+		},
+		{
+			"description": "AB = 6, BC = 7, AF = 2 : AC² = 85, FC = 9 (entier)",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "6",
+				"bc": "7",
+				"af": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "AB = 4, BC = 8, AF = 2 : AC² = 80, FC = √76 = 2√19",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "4",
+				"bc": "8",
+				"af": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2\\sqrt{19}"]
+		},
+		{
+			"description": "AB = 3, BC = 5, AF = 2 : FC = √30",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "5",
+				"af": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\sqrt{30}"]
+		},
+		{
+			"description": "√18 refusé : la racine se simplifie",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "5",
+				"af": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\sqrt{18}"]
+		},
+		{
+			"description": "√81 refusé : c'est un entier",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "6",
+				"bc": "7",
+				"af": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\sqrt{81}"]
+		},
+		{
+			"description": "Valeur approchée 4,24 refusée",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "5",
+				"af": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4{,}24"]
+		},
+		{
+			"description": "Erreur : AC donné pour FC, √34",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "5",
+				"af": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné AC, l'hypoténuse commune aux deux triangles : on demande FC, un côté de l'angle droit du triangle AFC."
+			},
+			"answers": ["\\sqrt{34}"]
+		},
+		{
+			"description": "Erreur : AC donné pour FC, √25",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "4",
+				"af": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné AC, l'hypoténuse commune aux deux triangles : on demande FC, un côté de l'angle droit du triangle AFC."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Erreur : carrés additionnés, √50",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "5",
+				"af": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les carrés : FC est un côté de l'angle droit, on soustrait le carré de AF au carré de AC."
+			},
+			"answers": ["\\sqrt{50}"]
+		},
+		{
+			"description": "Erreur : carrés additionnés, √29",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "4",
+				"af": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les carrés : FC est un côté de l'angle droit, on soustrait le carré de AF au carré de AC."
+			},
+			"answers": ["\\sqrt{29}"]
+		},
+		{
+			"description": "Erreur : racine oubliée, 18",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "5",
+				"af": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la racine carrée : le théorème de Pythagore donne le carré de la longueur, pas la longueur."
+			},
+			"answers": ["18"]
+		},
+		{
+			"description": "Erreur : racine oubliée, 21",
+			"variationIndex": 10,
+			"variables": {
+				"ab": "3",
+				"bc": "4",
+				"af": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la racine carrée : le théorème de Pythagore donne le carré de la longueur, pas la longueur."
+			},
+			"answers": ["21"]
 		}
 	]
 }

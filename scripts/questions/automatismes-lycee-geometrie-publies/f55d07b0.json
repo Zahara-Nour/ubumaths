@@ -341,6 +341,140 @@
 					"$${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = \\dfrac{ {{an}} \\times {{ab}} }{ {{am}} } = \\textcolor{{{color:primary.0}}}{{{eval:an*ab/am;d}}~\\unit{cm}}$$"
 				]
 			}
+		},
+		{
+			"statement": "Les points ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, ${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}$, ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}$ sont alignés, ainsi que ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, ${{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}$, ${{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$, et les droites $({{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})$ et $({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})$ sont parallèles. On donne ${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}} = {{rn;d}}~\\unit{cm}$, ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{rb;d}}~\\unit{cm}$ et ${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = {{mb}}~\\unit{cm}$. Calcule ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Triangle {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, {{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} sur [{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}], {{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}} sur [{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}], segment [{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}] parallèle à [{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}].\n---\n{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}} = point(1, {{if:o==0|1|5.6}}, etiquette=\"gauche\")\n{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = point(9, {{if:o==0|1.6|5.0}}, etiquette=\"droite\")\n{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = point(6.2, {{if:o==0|5.6|1.0}}, etiquette=\"{{if:o==0|haut|bas}}\")\n{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} = point({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x + ({{xa}}/({{xa}}+{{mb}}))*({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}.x - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x), {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y + ({{xa}}/({{xa}}+{{mb}}))*({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}.y - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y), etiquette=\"{{if:o==0|bas|haut}}\")\n{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}} = point({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x + ({{xa}}/({{xa}}+{{mb}}))*({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}.x - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x), {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y + ({{xa}}/({{xa}}+{{mb}}))*({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}.y - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y), etiquette=\"{{if:o==0|haut-gauche|bas-gauche}}\")\nsegment({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}})\nsegment({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})\nsegment({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})\nsegment({{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}, {{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})\n```\n\n${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "xa",
+					"expression": "2..6"
+				},
+				{
+					"name": "mb",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				},
+				{
+					"name": "rn",
+					"expression": "eval:(xa)*(n)/2"
+				},
+				{
+					"name": "rb",
+					"expression": "eval:((xa)+(mb))*(n)/2"
+				}
+			],
+			"conditions": ["xa != mb"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(mb)*(xa)/((xa)+(mb)))/100;d}}",
+							"message": "Tu as pris la longueur entre les parallèles pour la longueur depuis le sommet : dans le rapport de Thalès, il faut la longueur depuis le sommet.",
+							"label": "MB pris pour la longueur depuis le sommet"
+						},
+						{
+							"answer": "{{eval:round(100*(mb)*((xa)+(mb))/(xa))/100;d}}",
+							"message": "Tu as renversé le rapport : le petit triangle a des côtés plus courts que le grand, la longueur cherchée est la plus petite.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:(xa)+(mb)}}",
+							"message": "Tu as calculé la longueur entière depuis le sommet : on demande seulement la partie avant la parallèle.",
+							"label": "Longueur entière depuis le sommet"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, ${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}$, ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}$ sont alignés, ainsi que ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, ${{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}$, ${{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$, et les droites $({{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})$ et $({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})$ sont parallèles. D'après le **théorème de Thalès** : $$\\dfrac{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}}{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}} = \\dfrac{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}}{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}} = \\dfrac{{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}}{{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}}$$",
+					"On pose $x = {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}$. Alors ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} + {{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = x + {{mb}}$. On garde les deux rapports utiles : $$\\dfrac{x}{x + {{mb}}} = \\dfrac{ {{rn;d}} }{ {{rb;d}} }$$",
+					"Produit en croix : ${{rb;d}} \\times x = {{rn;d}} \\times (x + {{mb}})$, donc $({{rb;d}} - {{rn;d}})\\,x = {{rn;d}} \\times {{mb}}$.",
+					"$${{eval:(rb)-(rn);d}}\\,x = {{eval:(rn)*(mb);d}} \\quad\\text{donc}\\quad x = \\dfrac{ {{eval:(rn)*(mb);d}} }{ {{eval:(rb)-(rn);d}} } = \\textcolor{{{color:primary.0}}}{{{xa}}~\\unit{cm}}$$"
+				]
+			},
+			"hint": "Appelle $x$ la longueur cherchée : la longueur entière depuis le sommet vaut alors $x$ plus la longueur donnée entre les parallèles. Écris l'égalité des rapports avec $x$."
+		},
+		{
+			"statement": "Les droites $({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}})$ et $({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})$ sont sécantes en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, et les droites $({{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})$ et $({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})$ sont parallèles. On donne ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} = {{bm}}~\\unit{cm}$, ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} = {{am}}~\\unit{cm}$ et ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{bc;d}}~\\unit{cm}$. Calcule ${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}$.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Papillon : droites ({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}) et ({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}) sécantes en {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, segments [{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}] et [{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}] parallèles.\n---\n{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}} = point(5, 3.3, etiquette=\"haut\")\n{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = point(9.2, {{if:o==0|1.2|5.4}}, etiquette=\"{{if:o==0|bas|haut}}\")\n{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = point(8.4, {{if:o==0|5.8|0.8}}, etiquette=\"{{if:o==0|haut|bas}}\")\n{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} = point({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x - ({{am}}/{{ab}})*({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}.x - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x), {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y - ({{am}}/{{ab}})*({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}.y - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y), etiquette=\"{{if:o==0|haut|bas}}\")\n{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}} = point({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x - ({{am}}/{{ab}})*({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}.x - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.x), {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y - ({{am}}/{{ab}})*({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}.y - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}.y), etiquette=\"{{if:o==0|bas|haut}}\")\nsegment({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}})\nsegment({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, {{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})\nsegment({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})\nsegment({{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}, {{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})\n```\n\n${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}} = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "ab",
+					"expression": "2..8"
+				},
+				{
+					"name": "am",
+					"expression": "2..8"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				},
+				{
+					"name": "bm",
+					"expression": "eval:(ab)+(am)"
+				},
+				{
+					"name": "bc",
+					"expression": "eval:(ab)*(n)/2"
+				},
+				{
+					"name": "mn",
+					"expression": "eval:(am)*(n)/2"
+				}
+			],
+			"conditions": ["am < ab"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{mn;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(bc)*(am)/(bm))/100;d}}",
+							"message": "Tu as pris la diagonale entière pour la moitié : retire d'abord la partie connue pour trouver la demi-diagonale manquante.",
+							"label": "Diagonale entière prise pour la moitié"
+						},
+						{
+							"answer": "{{eval:round(100*(bc)*(ab)/(am))/100;d}}",
+							"message": "Tu as renversé le rapport de Thalès : relis quelle longueur va avec quelle autre.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:round(100*((bc)-(ab)+(am)))/100;d}}",
+							"message": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence.",
+							"label": "Même différence ajoutée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}$, ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, ${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}$ sont alignés, ainsi que ${{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$, ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, ${{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}$, et les droites $({{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}})$ et $({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})$ sont parallèles.",
+					"$[{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}]$ est entière et ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$ est un point de $[{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}]$ : ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} - {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}} = {{bm}} - {{am}} = {{ab}}~\\unit{cm}$.",
+					"D'après le **théorème de Thalès** : $$\\dfrac{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}}{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}} = \\dfrac{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}}{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}} = \\dfrac{{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}}{{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}} \\quad\\text{donc}\\quad \\dfrac{ {{am}} }{ {{ab}} } = \\dfrac{{{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}}}{ {{bc;d}} }$$",
+					"$${{if:s==0|M|}}{{if:s==1|U|}}{{if:s==2|K|}}{{if:s==0|N|}}{{if:s==1|V|}}{{if:s==2|L|}} = \\dfrac{ {{bc;d}} \\times {{am}} }{ {{ab}} } = \\textcolor{{{color:primary.0}}}{{{mn;d}}~\\unit{cm}}$$"
+				]
+			},
+			"hint": "La diagonale entière contient la demi-diagonale connue : déduis-en la demi-diagonale manquante, puis écris l'égalité des rapports de Thalès."
 		}
 	],
 	"testSpecs": [
@@ -619,6 +753,303 @@
 			},
 			"description": "v5 jeu R, S, T : 3 × 10 ÷ 4 = 7,5",
 			"variationIndex": 5
+		},
+		{
+			"description": "AM = 3, MB = 2, facteur 2 (MN = 6, BC = 10) : AM = 3",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "3",
+				"mb": "2",
+				"n": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "AM = 4, MB = 3, facteur 1,5 (MN = 6, BC = 10,5) : AM = 4",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "4",
+				"mb": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "AM = 2, MB = 5, facteur 2,5 (MN = 5, BC = 17,5) : AM = 2",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "2",
+				"mb": "5",
+				"n": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "AM = 6, MB = 1, facteur 3 (MN = 18, BC = 21) : AM = 6",
+			"variationIndex": 7,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"xa": "6",
+				"mb": "1",
+				"n": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "Erreur : MB pris pour AB, 1,2",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "3",
+				"mb": "2",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur entre les parallèles pour la longueur depuis le sommet : dans le rapport de Thalès, il faut la longueur depuis le sommet."
+			},
+			"answers": ["1{,}2"]
+		},
+		{
+			"description": "Erreur : MB pris pour AB, 1,71",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "4",
+				"mb": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur entre les parallèles pour la longueur depuis le sommet : dans le rapport de Thalès, il faut la longueur depuis le sommet."
+			},
+			"answers": ["1{,}71"]
+		},
+		{
+			"description": "Erreur : rapport renversé, 3,33",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "3",
+				"mb": "2",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : le petit triangle a des côtés plus courts que le grand, la longueur cherchée est la plus petite."
+			},
+			"answers": ["3{,}33"]
+		},
+		{
+			"description": "Erreur : rapport renversé, 5,25",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "4",
+				"mb": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : le petit triangle a des côtés plus courts que le grand, la longueur cherchée est la plus petite."
+			},
+			"answers": ["5{,}25"]
+		},
+		{
+			"description": "Erreur : longueur entière depuis le sommet, 5",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "3",
+				"mb": "2",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la longueur entière depuis le sommet : on demande seulement la partie avant la parallèle."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Erreur : longueur entière depuis le sommet, 7",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"xa": "4",
+				"mb": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la longueur entière depuis le sommet : on demande seulement la partie avant la parallèle."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "BM = 7, AM = 3, BC = 6 (AB = 4, facteur 1,5) : MN = 4,5",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "4",
+				"am": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4{,}5"]
+		},
+		{
+			"description": "BM = 9, AM = 4, BC = 10 (AB = 5, facteur 2) : MN = 8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "5",
+				"am": "4",
+				"n": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "BM = 8, AM = 2, BC = 15 (AB = 6, facteur 2,5) : MN = 5",
+			"variationIndex": 8,
+			"variables": {
+				"s": "1",
+				"o": "1",
+				"ab": "6",
+				"am": "2",
+				"n": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Erreur : diagonale entière prise pour la moitié, 2,57",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "4",
+				"am": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la diagonale entière pour la moitié : retire d'abord la partie connue pour trouver la demi-diagonale manquante."
+			},
+			"answers": ["2{,}57"]
+		},
+		{
+			"description": "Erreur : diagonale entière prise pour la moitié, 4,44",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "5",
+				"am": "4",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la diagonale entière pour la moitié : retire d'abord la partie connue pour trouver la demi-diagonale manquante."
+			},
+			"answers": ["4{,}44"]
+		},
+		{
+			"description": "Erreur : rapport renversé, 8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "4",
+				"am": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport de Thalès : relis quelle longueur va avec quelle autre."
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Erreur : rapport renversé, 12,5",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "5",
+				"am": "4",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport de Thalès : relis quelle longueur va avec quelle autre."
+			},
+			"answers": ["12{,}5"]
+		},
+		{
+			"description": "Erreur : même différence ajoutée, 5",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "4",
+				"am": "3",
+				"n": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Erreur : même différence ajoutée, 9",
+			"variationIndex": 8,
+			"variables": {
+				"s": "0",
+				"o": "0",
+				"ab": "5",
+				"am": "4",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence."
+			},
+			"answers": ["9"]
 		}
 	]
 }

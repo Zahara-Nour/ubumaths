@@ -235,6 +235,312 @@
 					"Dans le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|{{if:g==0|B|C}}|}}{{if:s==1|{{if:g==0|S|T}}|}}{{if:s==2|{{if:g==0|F|G}}|}}{{if:s==0|H|}}{{if:s==1|K|}}{{if:s==2|P|}}$ (angle droit en ${{if:s==0|H|}}{{if:s==1|K|}}{{if:s==2|P|}}$, hypoténuse ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|{{if:g==0|B|C}}|}}{{if:s==1|{{if:g==0|S|T}}|}}{{if:s==2|{{if:g==0|F|G}}|}}$) : $${{if:f==0|\\cos|}}{{if:f==1|\\sin|}}{{if:f==2|\\tan|}}\\widehat{{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|{{if:g==0|B|C}}|}}{{if:s==1|{{if:g==0|S|T}}|}}{{if:s==2|{{if:g==0|F|G}}|}}{{if:s==0|H|}}{{if:s==1|K|}}{{if:s==2|P|}}} = \\textcolor{{{color:primary.0}}}{{{if:s==0|\\dfrac{{{if:f==0|{{if:g==0|B|C}}|A}}H}{{{if:f==2|{{if:g==0|B|C}}H|A{{if:g==0|B|C}}}}}|}}{{if:s==1|\\dfrac{{{if:f==0|{{if:g==0|S|T}}|R}}K}{{{if:f==2|{{if:g==0|S|T}}K|R{{if:g==0|S|T}}}}}|}}{{if:s==2|\\dfrac{{{if:f==0|{{if:g==0|F|G}}|E}}P}{{{if:f==2|{{if:g==0|F|G}}P|E{{if:g==0|F|G}}}}}|}}}$$"
 				]
 			}
+		},
+		{
+			"statement": "Le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ est rectangle en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, avec ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = {{ab}}~\\unit{cm}$, ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{ac}}~\\unit{cm}$ et ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{bc}}~\\unit{cm}$. Écris ${{if:f==0|\\cos|}}{{if:f==1|\\sin|}}{{if:f==2|\\tan|}}\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}}$ sous la forme d'une fraction irréductible.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; {{eval:round(10*(2.2 + 7*ac/max(ab, ac)))/10;d}}\ndescription: Triangle {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} rectangle en {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, angle en {{if:g==0|{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}|{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}}} marqué.\n---\n{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}} = point({{if:o==0|1|9}}, 1, etiquette=\"{{if:o==0|bas-gauche|bas-droite}}\")\n{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = point({{if:o==0|{{eval:round(100*(1 + 7*ab/max(ab, ac)))/100;d}}|10 - ({{eval:round(100*(1 + 7*ab/max(ab, ac)))/100;d}})}}, 1, etiquette=\"{{if:o==0|bas-droite|bas-gauche}}\")\n{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = point({{if:o==0|1|9}}, {{eval:round(100*(1 + 7*ac/max(ab, ac)))/100;d}}, etiquette=\"{{if:o==0|haut-gauche|haut-droite}}\")\nsegment({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}})\nsegment({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}})\nsegment({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}})\nangle({{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, marque=\"carre\")\n{{if:g==0|angle({{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}, {{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}})|angle({{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}, {{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}, {{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}})}}\n```\n\n${{if:f==0|\\cos|}}{{if:f==1|\\sin|}}{{if:f==2|\\tan|}}\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}} = ?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "t",
+					"expression": "0..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				},
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "f",
+					"expression": "0..2"
+				},
+				{
+					"name": "p0",
+					"expression": "eval:(3)*(1-min(abs(t-0),1))+(5)*(1-min(abs(t-1),1))+(8)*(1-min(abs(t-2),1))+(7)*(1-min(abs(t-3),1))+(20)*(1-min(abs(t-4),1))"
+				},
+				{
+					"name": "q0",
+					"expression": "eval:(4)*(1-min(abs(t-0),1))+(12)*(1-min(abs(t-1),1))+(15)*(1-min(abs(t-2),1))+(24)*(1-min(abs(t-3),1))+(21)*(1-min(abs(t-4),1))"
+				},
+				{
+					"name": "h0",
+					"expression": "eval:(5)*(1-min(abs(t-0),1))+(13)*(1-min(abs(t-1),1))+(17)*(1-min(abs(t-2),1))+(25)*(1-min(abs(t-3),1))+(29)*(1-min(abs(t-4),1))"
+				},
+				{
+					"name": "ab0",
+					"expression": "eval:(1-(r))*(p0)+(r)*(q0)"
+				},
+				{
+					"name": "ac0",
+					"expression": "eval:(r)*(p0)+(1-(r))*(q0)"
+				},
+				{
+					"name": "adj0",
+					"expression": "eval:(1-(g))*(ab0)+(g)*(ac0)"
+				},
+				{
+					"name": "opp0",
+					"expression": "eval:(g)*(ab0)+(1-(g))*(ac0)"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:(k)*(ab0)"
+				},
+				{
+					"name": "ac",
+					"expression": "eval:(k)*(ac0)"
+				},
+				{
+					"name": "bc",
+					"expression": "eval:(k)*(h0)"
+				},
+				{
+					"name": "adj",
+					"expression": "eval:(k)*(adj0)"
+				},
+				{
+					"name": "opp",
+					"expression": "eval:(k)*(opp0)"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:(1-min(f,1))*(adj)+min(f,1)*(opp)"
+				},
+				{
+					"name": "dn",
+					"expression": "eval:floor(f/2)*(adj)+(1-floor(f/2))*(bc)"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:(1-min(f,1))*(adj0)+min(f,1)*(opp0)"
+				},
+				{
+					"name": "pd",
+					"expression": "eval:floor(f/2)*(adj0)+(1-floor(f/2))*(h0)"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:(h0)*(1-min(abs(f-0),1))+(h0)*(1-min(abs(f-1),1))+(adj0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "d1",
+					"expression": "eval:(adj0)*(1-min(abs(f-0),1))+(opp0)*(1-min(abs(f-1),1))+(opp0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:(opp0)*(1-min(abs(f-0),1))+(adj0)*(1-min(abs(f-1),1))+(opp0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "d2",
+					"expression": "eval:h0"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:(adj0)*(1-min(abs(f-0),1))+(opp0)*(1-min(abs(f-1),1))+(adj0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "d3",
+					"expression": "eval:(opp0)*(1-min(abs(f-0),1))+(adj0)*(1-min(abs(f-1),1))+(h0)*(1-min(abs(f-2),1))"
+				}
+			],
+			"conditions": ["(k)*(h0) <= 30"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{pn}} }{ {{pd}} }",
+					"requiredForm": {
+						"pattern": "{{pn}}/{{pd}}"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{n1}} }{ {{d1}} }",
+							"message": "Tu as renversé le quotient : {{if:f==2|le côté adjacent|l'hypoténuse}} va au dénominateur.",
+							"label": "Quotient renversé"
+						},
+						{
+							"answer": "\\dfrac{ {{n2}} }{ {{d2}} }",
+							"message": "{{if:f==2|La tangente ne fait pas intervenir l'hypoténuse : c'est le côté opposé sur le côté adjacent.|Tu as pris l'autre côté de l'angle droit : le côté adjacent touche l'angle, le côté opposé est en face.}}",
+							"label": "Mauvais côté"
+						},
+						{
+							"answer": "\\dfrac{ {{n3}} }{ {{d3}} }",
+							"message": "{{if:f==2|La tangente ne fait pas intervenir l'hypoténuse : c'est le côté opposé sur le côté adjacent.|Tu as divisé par l'autre côté de l'angle droit : {{if:f==0|le cosinus|le sinus}} se calcule avec l'hypoténuse.}}",
+							"label": "Mauvais diviseur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ est rectangle en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$ : l'**hypoténuse** est ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{bc}}~\\unit{cm}$. Pour l'angle $\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}}$, le **côté adjacent** (qui touche l'angle) est ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:g==0|{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}|{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}}} = {{adj}}~\\unit{cm}$ et le **côté opposé** (en face de l'angle) est ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:g==0|{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}} = {{opp}}~\\unit{cm}$.",
+					"$${{if:f==0|\\cos = \\dfrac{\\text{côté adjacent}}{\\text{hypoténuse}}|}}{{if:f==1|\\sin = \\dfrac{\\text{côté opposé}}{\\text{hypoténuse}}|}}{{if:f==2|\\tan = \\dfrac{\\text{côté opposé}}{\\text{côté adjacent}}|}}$$",
+					"{{if:k>1|On simplifie la fraction par ${{k}}$ : |}}$${{if:f==0|\\cos|}}{{if:f==1|\\sin|}}{{if:f==2|\\tan|}}\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}} = {{if:k==1|\\textcolor{{{color:primary.0}}}{\\dfrac{ {{nn}} }{ {{dn}} }}|}}{{if:k>1|\\dfrac{ {{nn}} }{ {{dn}} } = \\textcolor{{{color:primary.0}}}{\\dfrac{ {{pn}} }{ {{pd}} }}|}}$$"
+				]
+			},
+			"hint": "Repère l'hypoténuse (en face de l'angle droit), puis le côté adjacent à l'angle (il le touche) et le côté opposé (en face de lui). Choisis ensuite les deux côtés que la formule demande."
+		},
+		{
+			"statement": "Dans le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ rectangle en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$, on a ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}} = {{ab}}~\\unit{cm}$, ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{ac}}~\\unit{cm}$ et ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{bc}}~\\unit{cm}$. Écris ${{if:f==0|\\cos|}}{{if:f==1|\\sin|}}{{if:f==2|\\tan|}}\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}}$ sous la forme d'une fraction irréductible.\n\n${{if:f==0|\\cos|}}{{if:f==1|\\sin|}}{{if:f==2|\\tan|}}\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}} = ?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "t",
+					"expression": "0..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "0..1"
+				},
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "f",
+					"expression": "0..2"
+				},
+				{
+					"name": "p0",
+					"expression": "eval:(3)*(1-min(abs(t-0),1))+(5)*(1-min(abs(t-1),1))+(8)*(1-min(abs(t-2),1))+(7)*(1-min(abs(t-3),1))+(20)*(1-min(abs(t-4),1))"
+				},
+				{
+					"name": "q0",
+					"expression": "eval:(4)*(1-min(abs(t-0),1))+(12)*(1-min(abs(t-1),1))+(15)*(1-min(abs(t-2),1))+(24)*(1-min(abs(t-3),1))+(21)*(1-min(abs(t-4),1))"
+				},
+				{
+					"name": "h0",
+					"expression": "eval:(5)*(1-min(abs(t-0),1))+(13)*(1-min(abs(t-1),1))+(17)*(1-min(abs(t-2),1))+(25)*(1-min(abs(t-3),1))+(29)*(1-min(abs(t-4),1))"
+				},
+				{
+					"name": "ab0",
+					"expression": "eval:(1-(r))*(p0)+(r)*(q0)"
+				},
+				{
+					"name": "ac0",
+					"expression": "eval:(r)*(p0)+(1-(r))*(q0)"
+				},
+				{
+					"name": "adj0",
+					"expression": "eval:(1-(g))*(ab0)+(g)*(ac0)"
+				},
+				{
+					"name": "opp0",
+					"expression": "eval:(g)*(ab0)+(1-(g))*(ac0)"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:(k)*(ab0)"
+				},
+				{
+					"name": "ac",
+					"expression": "eval:(k)*(ac0)"
+				},
+				{
+					"name": "bc",
+					"expression": "eval:(k)*(h0)"
+				},
+				{
+					"name": "adj",
+					"expression": "eval:(k)*(adj0)"
+				},
+				{
+					"name": "opp",
+					"expression": "eval:(k)*(opp0)"
+				},
+				{
+					"name": "nn",
+					"expression": "eval:(1-min(f,1))*(adj)+min(f,1)*(opp)"
+				},
+				{
+					"name": "dn",
+					"expression": "eval:floor(f/2)*(adj)+(1-floor(f/2))*(bc)"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:(1-min(f,1))*(adj0)+min(f,1)*(opp0)"
+				},
+				{
+					"name": "pd",
+					"expression": "eval:floor(f/2)*(adj0)+(1-floor(f/2))*(h0)"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:(h0)*(1-min(abs(f-0),1))+(h0)*(1-min(abs(f-1),1))+(adj0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "d1",
+					"expression": "eval:(adj0)*(1-min(abs(f-0),1))+(opp0)*(1-min(abs(f-1),1))+(opp0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:(opp0)*(1-min(abs(f-0),1))+(adj0)*(1-min(abs(f-1),1))+(opp0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "d2",
+					"expression": "eval:h0"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:(adj0)*(1-min(abs(f-0),1))+(opp0)*(1-min(abs(f-1),1))+(adj0)*(1-min(abs(f-2),1))"
+				},
+				{
+					"name": "d3",
+					"expression": "eval:(opp0)*(1-min(abs(f-0),1))+(adj0)*(1-min(abs(f-1),1))+(h0)*(1-min(abs(f-2),1))"
+				}
+			],
+			"conditions": ["(k)*(h0) <= 30"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{pn}} }{ {{pd}} }",
+					"requiredForm": {
+						"pattern": "{{pn}}/{{pd}}"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{n1}} }{ {{d1}} }",
+							"message": "Tu as renversé le quotient : {{if:f==2|le côté adjacent|l'hypoténuse}} va au dénominateur.",
+							"label": "Quotient renversé"
+						},
+						{
+							"answer": "\\dfrac{ {{n2}} }{ {{d2}} }",
+							"message": "{{if:f==2|La tangente ne fait pas intervenir l'hypoténuse : c'est le côté opposé sur le côté adjacent.|Tu as pris l'autre côté de l'angle droit : le côté adjacent touche l'angle, le côté opposé est en face.}}",
+							"label": "Mauvais côté"
+						},
+						{
+							"answer": "\\dfrac{ {{n3}} }{ {{d3}} }",
+							"message": "{{if:f==2|La tangente ne fait pas intervenir l'hypoténuse : c'est le côté opposé sur le côté adjacent.|Tu as divisé par l'autre côté de l'angle droit : {{if:f==0|le cosinus|le sinus}} se calcule avec l'hypoténuse.}}",
+							"label": "Mauvais diviseur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}$ est rectangle en ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}$ : l'**hypoténuse** est ${{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}} = {{bc}}~\\unit{cm}$. Pour l'angle $\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}}$, le **côté adjacent** (qui touche l'angle) est ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:g==0|{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}|{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}}} = {{adj}}~\\unit{cm}$ et le **côté opposé** (en face de l'angle) est ${{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:g==0|{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}} = {{opp}}~\\unit{cm}$.",
+					"$${{if:f==0|\\cos = \\dfrac{\\text{côté adjacent}}{\\text{hypoténuse}}|}}{{if:f==1|\\sin = \\dfrac{\\text{côté opposé}}{\\text{hypoténuse}}|}}{{if:f==2|\\tan = \\dfrac{\\text{côté opposé}}{\\text{côté adjacent}}|}}$$",
+					"{{if:k>1|On simplifie la fraction par ${{k}}$ : |}}$${{if:f==0|\\cos|}}{{if:f==1|\\sin|}}{{if:f==2|\\tan|}}\\widehat{{{if:g==0|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}|{{if:s==0|A|}}{{if:s==1|R|}}{{if:s==2|E|}}{{if:s==0|C|}}{{if:s==1|T|}}{{if:s==2|G|}}{{if:s==0|B|}}{{if:s==1|S|}}{{if:s==2|F|}}}}} = {{if:k==1|\\textcolor{{{color:primary.0}}}{\\dfrac{ {{nn}} }{ {{dn}} }}|}}{{if:k>1|\\dfrac{ {{nn}} }{ {{dn}} } = \\textcolor{{{color:primary.0}}}{\\dfrac{ {{pn}} }{ {{pd}} }}|}}$$"
+				]
+			},
+			"hint": "Repère l'hypoténuse (en face de l'angle droit), puis le côté adjacent à l'angle (il le touche) et le côté opposé (en face de lui). Choisis ensuite les deux côtés que la formule demande."
 		}
 	],
 	"testSpecs": [
@@ -643,6 +949,655 @@
 			},
 			"description": "F2 v6 : tan T, petit triangle renversé",
 			"variationIndex": 5
+		},
+		{
+			"description": "v7 cos B = 3/5 (AB = 3, AC = 4, BC = 5)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{3}{5}"]
+		},
+		{
+			"description": "v7 cos B = 3/5, écrit en ligne",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3/5"]
+		},
+		{
+			"description": "v7 sin B = 4/5",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{4}{5}"]
+		},
+		{
+			"description": "v7 tan B = 4/3",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{4}{3}"]
+		},
+		{
+			"description": "v7 cos C = 4/5 (angle en C)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "1",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{4}{5}"]
+		},
+		{
+			"description": "v7 tan C = 3/4 (angle en C)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "1",
+				"f": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{3}{4}"]
+		},
+		{
+			"description": "v7 sin B = 12/13 (5-12-13 × 2 : AB = 10, AC = 24, BC = 26)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "1",
+				"k": "2",
+				"r": "0",
+				"g": "0",
+				"f": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{12}{13}"]
+		},
+		{
+			"description": "v7 cos B = 15/17 (8-15-17, AB = 15)",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "2",
+				"k": "1",
+				"r": "1",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{15}{17}"]
+		},
+		{
+			"description": "v7 fraction non réduite : 6/10 refusée",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "2",
+				"r": "0",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\dfrac{6}{10}"]
+		},
+		{
+			"description": "v7 6/8 refusée pour tan B = 4/3 ? non : 8/6 refusée",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "2",
+				"r": "0",
+				"g": "0",
+				"f": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\dfrac{8}{6}"]
+		},
+		{
+			"description": "v7 valeur décimale 0,6 refusée",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["0{,}6"]
+		},
+		{
+			"description": "v7 erreur : cos B renversé, 5/3",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : l'hypoténuse va au dénominateur."
+			},
+			"answers": ["\\dfrac{5}{3}"]
+		},
+		{
+			"description": "v7 erreur : cos B avec le côté opposé, 4/5",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté de l'angle droit : le côté adjacent touche l'angle, le côté opposé est en face."
+			},
+			"answers": ["\\dfrac{4}{5}"]
+		},
+		{
+			"description": "v7 erreur : cos B divisé par le côté opposé, 3/4",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'autre côté de l'angle droit : le cosinus se calcule avec l'hypoténuse."
+			},
+			"answers": ["\\dfrac{3}{4}"]
+		},
+		{
+			"description": "v7 erreur : sin B renversé, 5/4",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : l'hypoténuse va au dénominateur."
+			},
+			"answers": ["\\dfrac{5}{4}"]
+		},
+		{
+			"description": "v7 erreur : sin B avec le côté adjacent, 3/5",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté de l'angle droit : le côté adjacent touche l'angle, le côté opposé est en face."
+			},
+			"answers": ["\\dfrac{3}{5}"]
+		},
+		{
+			"description": "v7 erreur : sin B divisé par le côté adjacent, 4/3",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'autre côté de l'angle droit : le sinus se calcule avec l'hypoténuse."
+			},
+			"answers": ["\\dfrac{4}{3}"]
+		},
+		{
+			"description": "v7 erreur : tan B renversé, 3/4",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : le côté adjacent va au dénominateur."
+			},
+			"answers": ["\\dfrac{3}{4}"]
+		},
+		{
+			"description": "v7 erreur : tan B avec l'hypoténuse, 4/5",
+			"variationIndex": 6,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente ne fait pas intervenir l'hypoténuse : c'est le côté opposé sur le côté adjacent."
+			},
+			"answers": ["\\dfrac{4}{5}"]
+		},
+		{
+			"description": "v8 cos B = 3/5 (AB = 3, AC = 4, BC = 5)",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{3}{5}"]
+		},
+		{
+			"description": "v8 cos B = 3/5, écrit en ligne",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3/5"]
+		},
+		{
+			"description": "v8 sin B = 4/5",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{4}{5}"]
+		},
+		{
+			"description": "v8 tan B = 4/3",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{4}{3}"]
+		},
+		{
+			"description": "v8 cos C = 4/5 (angle en C)",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "1",
+				"f": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{4}{5}"]
+		},
+		{
+			"description": "v8 tan C = 3/4 (angle en C)",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "1",
+				"f": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{3}{4}"]
+		},
+		{
+			"description": "v8 sin B = 12/13 (5-12-13 × 2 : AB = 10, AC = 24, BC = 26)",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "1",
+				"k": "2",
+				"r": "0",
+				"g": "0",
+				"f": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{12}{13}"]
+		},
+		{
+			"description": "v8 cos B = 15/17 (8-15-17, AB = 15)",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "2",
+				"k": "1",
+				"r": "1",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{15}{17}"]
+		},
+		{
+			"description": "v8 fraction non réduite : 6/10 refusée",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "2",
+				"r": "0",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\dfrac{6}{10}"]
+		},
+		{
+			"description": "v8 6/8 refusée pour tan B = 4/3 ? non : 8/6 refusée",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "2",
+				"r": "0",
+				"g": "0",
+				"f": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\dfrac{8}{6}"]
+		},
+		{
+			"description": "v8 valeur décimale 0,6 refusée",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["0{,}6"]
+		},
+		{
+			"description": "v8 erreur : cos B renversé, 5/3",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : l'hypoténuse va au dénominateur."
+			},
+			"answers": ["\\dfrac{5}{3}"]
+		},
+		{
+			"description": "v8 erreur : cos B avec le côté opposé, 4/5",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté de l'angle droit : le côté adjacent touche l'angle, le côté opposé est en face."
+			},
+			"answers": ["\\dfrac{4}{5}"]
+		},
+		{
+			"description": "v8 erreur : cos B divisé par le côté opposé, 3/4",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'autre côté de l'angle droit : le cosinus se calcule avec l'hypoténuse."
+			},
+			"answers": ["\\dfrac{3}{4}"]
+		},
+		{
+			"description": "v8 erreur : sin B renversé, 5/4",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : l'hypoténuse va au dénominateur."
+			},
+			"answers": ["\\dfrac{5}{4}"]
+		},
+		{
+			"description": "v8 erreur : sin B avec le côté adjacent, 3/5",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'autre côté de l'angle droit : le côté adjacent touche l'angle, le côté opposé est en face."
+			},
+			"answers": ["\\dfrac{3}{5}"]
+		},
+		{
+			"description": "v8 erreur : sin B divisé par le côté adjacent, 4/3",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'autre côté de l'angle droit : le sinus se calcule avec l'hypoténuse."
+			},
+			"answers": ["\\dfrac{4}{3}"]
+		},
+		{
+			"description": "v8 erreur : tan B renversé, 3/4",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : le côté adjacent va au dénominateur."
+			},
+			"answers": ["\\dfrac{3}{4}"]
+		},
+		{
+			"description": "v8 erreur : tan B avec l'hypoténuse, 4/5",
+			"variationIndex": 7,
+			"variables": {
+				"s": "0",
+				"t": "0",
+				"k": "1",
+				"r": "0",
+				"g": "0",
+				"f": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente ne fait pas intervenir l'hypoténuse : c'est le côté opposé sur le côté adjacent."
+			},
+			"answers": ["\\dfrac{4}{5}"]
 		}
 	]
 }

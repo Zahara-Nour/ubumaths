@@ -261,6 +261,112 @@
 					"$B$ est à ${{eval:abs(xb)}}$ carreau{{if:xb*xb>1|x}} {{if:xb>0|à droite|à gauche}} de l'axe des ordonnées, soit ${{eval:abs(xb)}}\\times0{,}5={{eval:abs(xb)/2;d}}$ : $B(\\textcolor{{{color:primary.0}}}{{{eval:(xb)/2;d}}}\\,;\\,\\textcolor{{{color:primary.1}}}{{{yb}}})$."
 				]
 			}
+		},
+		{
+			"statement": "Lis les coordonnées du point $A$. Donne chaque coordonnée sous la forme d'une fraction irréductible. Attention : sur les deux axes, l'unité n'est pas partagée en autant de parts.\n\n```figure\nfenetre: -3.6 ; 3.6 ; -3.6 ; 3.6\naxes: oui\ngrille: 1/{{dx}} ; 1/{{dy}}\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère de −3 à 3 sur chaque axe. L'unité est partagée en {{dx}} parts égales sur l'axe des abscisses et en {{dy}} parts égales sur l'axe des ordonnées. Le point A.\n---\nA = point({{xn}}/{{dx}}, {{yn}}/{{dy}}, etiquette=\"haut-droite\")\n```\n\n$A(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "dx",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "dy",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "rx",
+					"expression": "0..59"
+				},
+				{
+					"name": "ry",
+					"expression": "0..59"
+				},
+				{
+					"name": "xn",
+					"expression": "eval:mod(rx,6*(dx)-1)+1-3*(dx)"
+				},
+				{
+					"name": "yn",
+					"expression": "eval:mod(ry,6*(dy)-1)+1-3*(dy)"
+				},
+				{
+					"name": "gx",
+					"expression": "eval:gcd(abs(xn),dx)"
+				},
+				{
+					"name": "gy",
+					"expression": "eval:gcd(abs(yn),dy)"
+				},
+				{
+					"name": "xp",
+					"expression": "eval:(xn)/(gx)"
+				},
+				{
+					"name": "xq",
+					"expression": "eval:(dx)/(gx)"
+				},
+				{
+					"name": "yp",
+					"expression": "eval:(yn)/(gy)"
+				},
+				{
+					"name": "yq",
+					"expression": "eval:(dy)/(gy)"
+				}
+			],
+			"conditions": ["dx != dy", "mod(xn,dx) != 0", "mod(yn,dy) != 0", "xn != yn"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:xp<0|-}}\\frac{ {{eval:abs(xp)}} }{ {{xq}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{yp}} }{ {{yq}} }",
+							"message": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal.",
+							"label": "Coordonnées échangées"
+						},
+						{
+							"answer": "\\frac{ {{eval:-(xp)}} }{ {{xq}} }",
+							"message": "Attention au signe : à gauche de l'axe des ordonnées, l'abscisse est négative ; à droite, elle est positive.",
+							"label": "Signe de l'abscisse"
+						},
+						{
+							"answer": "\\frac{ {{xn}} }{ {{dy}} }",
+							"message": "Sur l'axe des abscisses, l'unité n'est pas partagée comme sur l'axe des ordonnées : compte les parts de chaque axe séparément.",
+							"label": "Pas de l'ordonnée appliqué à l'abscisse"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:yp<0|-}}\\frac{ {{eval:abs(yp)}} }{ {{yq}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{yn}} }{ {{dx}} }",
+							"message": "Sur l'axe des ordonnées, l'unité n'est pas partagée comme sur l'axe des abscisses : compte les parts de chaque axe séparément.",
+							"label": "Pas de l'abscisse appliqué à l'ordonnée"
+						},
+						{
+							"answer": "\\frac{ {{xp}} }{ {{xq}} }",
+							"message": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal.",
+							"label": "Coordonnées échangées"
+						},
+						{
+							"answer": "\\frac{ {{eval:-(yp)}} }{ {{yq}} }",
+							"message": "Attention au signe : sous l'axe des abscisses, l'ordonnée est négative ; au-dessus, elle est positive.",
+							"label": "Signe de l'ordonnée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On regarde d'abord en combien de parts égales l'unité est partagée sur chaque axe : en ${{dx}}$ parts sur l'axe des abscisses (une graduation vaut $\\dfrac{1}{ {{dx}} }$), en ${{dy}}$ parts sur l'axe des ordonnées (une graduation vaut $\\dfrac{1}{ {{dy}} }$).",
+					"Depuis l'origine, $A$ est à ${{eval:abs(xn)}}$ graduation{{if:abs(xn)>1|s}} {{if:xn>0|à droite|à gauche}} : l'abscisse est ${{if:xn<0|-}}\\dfrac{ {{eval:abs(xn)}} }{ {{dx}} }${{if:gx>1|, soit ${{if:xp<0|-}}\\dfrac{ {{eval:abs(xp)}} }{ {{xq}} }$ une fois simplifiée}}. Puis $A$ est à ${{eval:abs(yn)}}$ graduation{{if:abs(yn)>1|s}} {{if:yn>0|vers le haut|vers le bas}} : l'ordonnée est ${{if:yn<0|-}}\\dfrac{ {{eval:abs(yn)}} }{ {{dy}} }${{if:gy>1|, soit ${{if:yp<0|-}}\\dfrac{ {{eval:abs(yp)}} }{ {{yq}} }$ une fois simplifiée}}.",
+					"$A\\left(\\textcolor{{{color:primary.0}}}{{{if:xp<0|-}}\\dfrac{ {{eval:abs(xp)}} }{ {{xq}} }}\\,;\\,\\textcolor{{{color:primary.1}}}{{{if:yp<0|-}}\\dfrac{ {{eval:abs(yp)}} }{ {{yq}} }}\\right)$"
+				]
+			},
+			"hint": "Compte d'abord, séparément pour chaque axe, en combien de parts égales l'unité est partagée : ce n'est pas le même nombre sur les deux axes."
 		}
 	],
 	"testSpecs": [
@@ -577,6 +683,511 @@
 			},
 			"description": "Erreur : signe de l'ordonnée de B (B(−2 ; −3))",
 			"variationIndex": 4
+		},
+		{
+			"description": "Fractions : A(-4/3 ; 7/5)",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "5",
+				"xn": "-4",
+				"yn": "7",
+				"rx": "4",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-\\frac{4}{3}", "\\frac{7}{5}"]
+		},
+		{
+			"description": "Fractions : A(-4/3 ; 7/5), erreur abscisse et ordonnée échangées",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "5",
+				"xn": "-4",
+				"yn": "7",
+				"rx": "4",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["\\frac{7}{5}", "\\frac{7}{5}"]
+		},
+		{
+			"description": "Fractions : A(-4/3 ; 7/5), erreur signe de l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "5",
+				"xn": "-4",
+				"yn": "7",
+				"rx": "4",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de l'axe des ordonnées, l'abscisse est négative ; à droite, elle est positive."
+			},
+			"answers": ["\\frac{4}{3}", "\\frac{7}{5}"]
+		},
+		{
+			"description": "Fractions : A(-4/3 ; 7/5), erreur pas de l'ordonnée pour l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "5",
+				"xn": "-4",
+				"yn": "7",
+				"rx": "4",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, l'unité n'est pas partagée comme sur l'axe des ordonnées : compte les parts de chaque axe séparément."
+			},
+			"answers": ["-\\frac{4}{5}", "\\frac{7}{5}"]
+		},
+		{
+			"description": "Fractions : A(-4/3 ; 7/5), erreur pas de l'abscisse pour l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "5",
+				"xn": "-4",
+				"yn": "7",
+				"rx": "4",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des ordonnées, l'unité n'est pas partagée comme sur l'axe des abscisses : compte les parts de chaque axe séparément."
+			},
+			"answers": ["-\\frac{4}{3}", "\\frac{7}{3}"]
+		},
+		{
+			"description": "Fractions : A(-4/3 ; 7/5), erreur ordonnée copiée dans la case de l'abscisse et l'inverse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "5",
+				"xn": "-4",
+				"yn": "7",
+				"rx": "4",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["-\\frac{4}{3}", "-\\frac{4}{3}"]
+		},
+		{
+			"description": "Fractions : A(-4/3 ; 7/5), erreur signe de l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "5",
+				"xn": "-4",
+				"yn": "7",
+				"rx": "4",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : sous l'axe des abscisses, l'ordonnée est négative ; au-dessus, elle est positive."
+			},
+			"answers": ["-\\frac{4}{3}", "-\\frac{7}{5}"]
+		},
+		{
+			"description": "Fractions : A(5/4 ; -8/3)",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "5",
+				"yn": "-8",
+				"rx": "16",
+				"ry": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{5}{4}", "-\\frac{8}{3}"]
+		},
+		{
+			"description": "Fractions : A(5/4 ; -8/3), erreur abscisse et ordonnée échangées",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "5",
+				"yn": "-8",
+				"rx": "16",
+				"ry": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["-\\frac{8}{3}", "-\\frac{8}{3}"]
+		},
+		{
+			"description": "Fractions : A(5/4 ; -8/3), erreur signe de l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "5",
+				"yn": "-8",
+				"rx": "16",
+				"ry": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de l'axe des ordonnées, l'abscisse est négative ; à droite, elle est positive."
+			},
+			"answers": ["-\\frac{5}{4}", "-\\frac{8}{3}"]
+		},
+		{
+			"description": "Fractions : A(5/4 ; -8/3), erreur pas de l'ordonnée pour l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "5",
+				"yn": "-8",
+				"rx": "16",
+				"ry": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, l'unité n'est pas partagée comme sur l'axe des ordonnées : compte les parts de chaque axe séparément."
+			},
+			"answers": ["\\frac{5}{3}", "-\\frac{8}{3}"]
+		},
+		{
+			"description": "Fractions : A(5/4 ; -8/3), erreur pas de l'abscisse pour l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "5",
+				"yn": "-8",
+				"rx": "16",
+				"ry": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des ordonnées, l'unité n'est pas partagée comme sur l'axe des abscisses : compte les parts de chaque axe séparément."
+			},
+			"answers": ["\\frac{5}{4}", "-\\frac{8}{4}"]
+		},
+		{
+			"description": "Fractions : A(5/4 ; -8/3), erreur ordonnée copiée dans la case de l'abscisse et l'inverse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "5",
+				"yn": "-8",
+				"rx": "16",
+				"ry": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["\\frac{5}{4}", "\\frac{5}{4}"]
+		},
+		{
+			"description": "Fractions : A(5/4 ; -8/3), erreur signe de l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "5",
+				"yn": "-8",
+				"rx": "16",
+				"ry": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : sous l'axe des abscisses, l'ordonnée est négative ; au-dessus, elle est positive."
+			},
+			"answers": ["\\frac{5}{4}", "\\frac{8}{3}"]
+		},
+		{
+			"description": "Fractions : A(-7/5 ; 6/4)",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "5",
+				"dy": "4",
+				"xn": "-7",
+				"yn": "6",
+				"rx": "7",
+				"ry": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-\\frac{7}{5}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Fractions : A(-7/5 ; 6/4), erreur abscisse et ordonnée échangées",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "5",
+				"dy": "4",
+				"xn": "-7",
+				"yn": "6",
+				"rx": "7",
+				"ry": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["\\frac{3}{2}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Fractions : A(-7/5 ; 6/4), erreur signe de l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "5",
+				"dy": "4",
+				"xn": "-7",
+				"yn": "6",
+				"rx": "7",
+				"ry": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de l'axe des ordonnées, l'abscisse est négative ; à droite, elle est positive."
+			},
+			"answers": ["\\frac{7}{5}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Fractions : A(-7/5 ; 6/4), erreur pas de l'ordonnée pour l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "5",
+				"dy": "4",
+				"xn": "-7",
+				"yn": "6",
+				"rx": "7",
+				"ry": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, l'unité n'est pas partagée comme sur l'axe des ordonnées : compte les parts de chaque axe séparément."
+			},
+			"answers": ["-\\frac{7}{4}", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Fractions : A(-7/5 ; 6/4), erreur pas de l'abscisse pour l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "5",
+				"dy": "4",
+				"xn": "-7",
+				"yn": "6",
+				"rx": "7",
+				"ry": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des ordonnées, l'unité n'est pas partagée comme sur l'axe des abscisses : compte les parts de chaque axe séparément."
+			},
+			"answers": ["-\\frac{7}{5}", "\\frac{6}{5}"]
+		},
+		{
+			"description": "Fractions : A(-7/5 ; 6/4), erreur ordonnée copiée dans la case de l'abscisse et l'inverse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "5",
+				"dy": "4",
+				"xn": "-7",
+				"yn": "6",
+				"rx": "7",
+				"ry": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["-\\frac{7}{5}", "-\\frac{7}{5}"]
+		},
+		{
+			"description": "Fractions : A(-7/5 ; 6/4), erreur signe de l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "5",
+				"dy": "4",
+				"xn": "-7",
+				"yn": "6",
+				"rx": "7",
+				"ry": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : sous l'axe des abscisses, l'ordonnée est négative ; au-dessus, elle est positive."
+			},
+			"answers": ["-\\frac{7}{5}", "-\\frac{3}{2}"]
+		},
+		{
+			"description": "Fractions : A(2/3 ; 10/4)",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "4",
+				"xn": "2",
+				"yn": "10",
+				"rx": "10",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{3}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Fractions : A(2/3 ; 10/4), erreur abscisse et ordonnée échangées",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "4",
+				"xn": "2",
+				"yn": "10",
+				"rx": "10",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["\\frac{5}{2}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Fractions : A(2/3 ; 10/4), erreur signe de l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "4",
+				"xn": "2",
+				"yn": "10",
+				"rx": "10",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : à gauche de l'axe des ordonnées, l'abscisse est négative ; à droite, elle est positive."
+			},
+			"answers": ["-\\frac{2}{3}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Fractions : A(2/3 ; 10/4), erreur pas de l'ordonnée pour l'abscisse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "4",
+				"xn": "2",
+				"yn": "10",
+				"rx": "10",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, l'unité n'est pas partagée comme sur l'axe des ordonnées : compte les parts de chaque axe séparément."
+			},
+			"answers": ["\\frac{2}{4}", "\\frac{5}{2}"]
+		},
+		{
+			"description": "Fractions : A(2/3 ; 10/4), erreur pas de l'abscisse pour l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "4",
+				"xn": "2",
+				"yn": "10",
+				"rx": "10",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des ordonnées, l'unité n'est pas partagée comme sur l'axe des abscisses : compte les parts de chaque axe séparément."
+			},
+			"answers": ["\\frac{2}{3}", "\\frac{10}{3}"]
+		},
+		{
+			"description": "Fractions : A(2/3 ; 10/4), erreur ordonnée copiée dans la case de l'abscisse et l'inverse",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "4",
+				"xn": "2",
+				"yn": "10",
+				"rx": "10",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux coordonnées : on écrit d'abord l'abscisse, lue sur l'axe horizontal."
+			},
+			"answers": ["\\frac{2}{3}", "\\frac{2}{3}"]
+		},
+		{
+			"description": "Fractions : A(2/3 ; 10/4), erreur signe de l'ordonnée",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "3",
+				"dy": "4",
+				"xn": "2",
+				"yn": "10",
+				"rx": "10",
+				"ry": "21"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : sous l'axe des abscisses, l'ordonnée est négative ; au-dessus, elle est positive."
+			},
+			"answers": ["\\frac{2}{3}", "-\\frac{5}{2}"]
+		},
+		{
+			"description": "Fractions : A(3/2 ; −4/3), 6/4 non simplifié refusé",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "6",
+				"yn": "-4",
+				"rx": "17",
+				"ry": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{6}{4}", "-\\frac{4}{3}"]
+		},
+		{
+			"description": "Fractions : A(3/2 ; −4/3), signe devant la fraction",
+			"variationIndex": 5,
+			"variables": {
+				"dx": "4",
+				"dy": "3",
+				"xn": "6",
+				"yn": "-4",
+				"rx": "17",
+				"ry": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{2}", "-\\frac{4}{3}"]
 		}
 	]
 }
