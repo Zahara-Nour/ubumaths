@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR 2 ouverte._
+_Mis à jour le 2026-12-01, après #3555._
 
-- **État** : PR 1 mergée (#3549), migration `20261201090117` en prod. PR 2 (nom de groupe + partie, branche `feat/bilan-chapitre-groupes`) **ouverte** : migration `20261201105031` à jouer par `db:migrate` après le merge (4 conditions réunies, voir « PR 2 — avancement ») ; code de PR 1 et PR 2 **pas en prod** (attend un `deploy:prod` demandé par David)
-- **Prochaine action** : merger PR 2 → `db:migrate` (vérifier d'abord `migration list --linked` : `20261201100514` d'une autre session peut être en attente) ; puis PR 3 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; PR 4 = tableau du prof ; en parallèle, cartes de cours et questions de méthode à écrire (inventaire plus bas)
+- **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
+- **Prochaine action** : PR 3 = maîtrise côté élève (phase 0 validée plus bas : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise), nouveau worktree `../ubumaths-wt-bilan-chapitre` ; puis PR 4 = tableau du prof ; en parallèle, cartes de cours et questions de méthode à écrire (inventaire plus bas)
 - **En attente de David** : rien
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
-- **Worktree / branche** : `../ubumaths-wt-bilan-chapitre` · `feat/bilan-chapitre-groupes`
+- **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -211,4 +211,5 @@ trop retirés), avec les noms déjà utilisés par le prof proposés à la saisi
   noms triés par date) ; `security-auditor` (aucun finding bloquant, aucun accès gagné ni perdu ;
   borne de la chaîne brute ajoutée).
 - `db:migrate` : conditions (1) question d'accès tranchée (« aucun nouveau », phase 0) ; (2) rouge
-  vérifié ; (3) audit sans bloquant ; (4) additive + rollback → **autonome après le merge**.
+  vérifié ; (3) audit sans bloquant ; (4) additive + rollback → **jouée en prod le 2026-12-01** (`db push --include-all`, une migration
+  plus récente d'une autre session était déjà en prod ; essai à blanc d'abord).
