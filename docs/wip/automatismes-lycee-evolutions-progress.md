@@ -7,14 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3520._
+_Mis à jour le 2026-12-01, PR du gros lot ouverte._
 
-- **État** : phase 0 validée (10 fiches, § 4) ; renvois 2-366, 2-368, 2-478 en prod (#3520, `db:migrate` fait,
-  vérifié par MCP) · **Prochaine action** : gros lot (étape 5 de la skill `automatismes`) dans un worktree neuf
-  `../ubumaths-wt-automatismes-lycee-evolutions` sur `origin/main` : scripts
-  `docs/wip/questions/automatismes-lycee-evolutions-*.py` d'après les fiches validées
-  ([fiches](automatismes-lycee-evolutions-fiches.md)) · **En attente de David** : rien · **Pièges en cours** :
-  aucun · **Worktree / branche** : aucun (celui de #3520 retiré).
+- **État** : gros lot écrit, revu (Opus), corrigé, essayé en base locale ; PR des fichiers ouverte (§ 6) ·
+  **Prochaine action** : PR mergée → worktree de rangement `../ubumaths-wt-automatismes-lycee-evolutions-rangement`
+  sur `origin/main`, puis commande `create-questions --dir /…-rangement/scripts/questions/… --publier` à David
+  (étape 6 de la skill `automatismes`) · **En attente de David** : 36abc642 v1 à v3 publiées (taux sans % refusé
+  sans message, § 6) : corriger ou laisser ? · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-evolutions`, `feat/automatismes-lycee-evolutions-lot`.
 
 ## 1. Cadrage
 
@@ -72,3 +72,17 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
   `scripts/questions/automatismes-lycee-evolutions-publies/` (ccb51039, c4372fd8, 1c443c35, 60fbf773, 36abc642,
   7a763528).
 - Deux agents `pedagogy-expert` (Sonnet) : `-neufs.py` (N1 à N3) et `-publies.py` (P1 à P6).
+- Rejoué par moi : 9 fichiers « importables », 0 spec rouge ; publiés : seuls `variations` et `testSpecs` changent,
+  ajouts à la fin (comparés à un export frais).
+- Écarts des agents : N1 v1-v2 fausse de plus « P ∓ t » (t € au lieu de t %) ; N1 v3-v4 t de 5 à 60 ; N2 v1
+  coefficient du mauvais sens ajouté à la réserve ; N3 v3 second taux = réciproque ± 5 ; P3 troisième erreur
+  « t retiré comme un nombre » (l'autre était la même que l'évolution contraire) ; P4 v5 pour ÷ 2, erreur « 50 » ;
+  P5 erreur « moyenne des taux » ; P6 `requiredForm` fraction irréductible (le modèle n'en avait pas).
+- Revue `code-reviewer` (Opus) : aucun bloquant. Corrigés : N1 v2 et N2 v1, deux fausses affichées pareil pour
+  t = 50 (conditions + contrôle d'unicité des écritures affichées dans le script) ; P5 consigne `$?\,\%$` (v5
+  seulement) ; P4 v5 erreur `e1` non signée ; P3 « village », musée et électricité × 10 ; docstring P6.
+- **À trancher par David** : 36abc642 v1 à v3 (publiées) ont le même défaut que la v5 corrigée : « −36 » sans %
+  refusé sans message. Non touchées.
+- Essai en base locale : N1, N2, N3 créés en brouillon (ids locaux retirés des fichiers) ; les 6 publiés vus par
+  des copies « (essai) », retirées ensuite. Aperçus admin des 9 (`pnpm voir`) : 0 erreur de console hors
+  analytics de Vercel, rendu lu (N1, N3, P5).
