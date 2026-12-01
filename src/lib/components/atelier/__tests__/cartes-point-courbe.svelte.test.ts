@@ -12,6 +12,7 @@
  * Asserte le RENDU.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -173,12 +174,12 @@ describe('la carte d’un point', () => {
 		(sizes!.querySelector('button[aria-label="Grande"]') as HTMLButtonElement).click();
 		await vi.waitFor(() => {
 			const a = atelier.get('A');
-			expect(a && isPoint(a) && a.display?.size).toBe('large');
+			expect(a && isPoint(a) && pouchOf(a).display?.size).toBe('large');
 		});
 		(colors!.querySelectorAll('button[role="radio"]')[2] as HTMLButtonElement).click();
 		await vi.waitFor(() => {
 			const a = atelier.get('A');
-			expect(a && isPoint(a) && a.display?.color).toBe('curve-3');
+			expect(a && isPoint(a) && pouchOf(a).display?.color).toBe('curve-3');
 		});
 		// La taille choisie est cochée
 		expect(dialog.querySelector('button[aria-label="Grande"]')?.getAttribute('aria-checked')).toBe(
@@ -261,7 +262,7 @@ describe('la carte d’une courbe', () => {
 
 		await vi.waitFor(() => {
 			const d = atelier.get('d');
-			expect(d && isCurve(d) && d.display?.lineStyle).toBe('dashed');
+			expect(d && isCurve(d) && pouchOf(d).display?.lineStyle).toBe('dashed');
 		});
 	});
 });

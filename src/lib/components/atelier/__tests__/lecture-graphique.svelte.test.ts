@@ -4,6 +4,7 @@
  * de `docs/archive/wip/atelier-refonte-interface-phase0.md`, choix de David du
  * 2026-10-18).
  */
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -73,7 +74,7 @@ describe('lecture graphique — l’option de la carte', () => {
 
 		await vi.waitFor(() => {
 			const f = atelier.get('f');
-			expect(f && isFunction(f) && f.display?.showReading).toBe(true);
+			expect(f && isFunction(f) && pouchOf(f).display?.showReading).toBe(true);
 		});
 		await vi.waitFor(() =>
 			expect(

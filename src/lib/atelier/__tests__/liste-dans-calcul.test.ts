@@ -7,6 +7,7 @@
  * Règle de #983 : une virgule entre deux chiffres est décimale, « ; » sépare.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { CalcDesk } from '../desk.svelte';
@@ -61,7 +62,7 @@ describe('une liste tapée dans Calcul', () => {
 		const s = session();
 		runInput(s, 'L = 1 ; 2 ; 3');
 
-		expect(s.atelier.get('L')?.plotted).toBeFalsy();
+		expect(pouchOf(s.atelier.get('L')).plotted).toBeFalsy();
 	});
 
 	it('une seule valeur reste un nombre', () => {

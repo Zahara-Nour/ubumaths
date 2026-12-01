@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	import '#lib/utils/mathlive-styles.ts';
 	/**
 	 * La carte d'une fonction : une seule ligne, `● f(x) = [champ]`.
@@ -107,7 +108,7 @@
 
 	const intervalLabel = $derived(intervalLabelOf(object));
 
-	const display = $derived(object.plotted ? object.display : undefined);
+	const display = $derived(pouchOf(object).plotted ? pouchOf(object).display : undefined);
 	/** Ce qui se lit sous la ligne : seulement quand tangente ou aire sont allumées. */
 	const analysisShown = $derived(
 		display !== undefined && (display.tangentAt !== null || display.integral !== null)
@@ -262,12 +263,12 @@
 			<button
 				type="button"
 				class="icone"
-				aria-pressed={object.plotted === true}
+				aria-pressed={pouchOf(object).plotted === true}
 				aria-label={`Tracer ${name}`}
 				title="Tracer sur le graphique"
-				onclick={() => atelier.setPlotted(object.name, !object.plotted)}
+				onclick={() => atelier.setPlotted(object.name, !pouchOf(object).plotted)}
 			>
-				{#if object.plotted}
+				{#if pouchOf(object).plotted}
 					<Eye class="h-4 w-4" />
 				{:else}
 					<EyeOff class="h-4 w-4" />

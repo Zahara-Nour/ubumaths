@@ -212,13 +212,33 @@ identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
   objets, cellules, titres et graine, écarte les objets refusés un par un et les rend avec leur
   raison (`SkippedObject`) ; `isBlank`. L'`Atelier` compose : `serialize` y ajoute l'affichage de
   chaque objet et la mise en forme, `#restoreObjects` relit la mise en forme, vide diagrammes, lois
-  et repère, puis appelle `restore` — son rappel `restored` pose l'affichage de chaque objet
-  aussitôt recréé, avant le suivant (une couleur de tracé dépend des courbes déjà là ; jusqu'à
-  A5). La photo d'Annuler (`#photo`, `#apply`) et la pile restent à l'`Atelier`. Tests :
+  et repère, puis appelle `restore` — son rappel `restored` pose la pochette relue de chaque objet
+  aussitôt recréé, avant le suivant (une couleur de tracé dépend des courbes déjà là). La photo d'Annuler (`#photo`, `#apply`) et la pile restent à l'`Atelier`. Tests :
   `__tests__/restauration.test.ts`.
-- **Ce que la mémoire dit à l'outil** (`ObjectMemoryOwner`, donné à sa création) : il ne reste que
-  `definitionChanged`, transitoire (une suite en escalier qui ne peut plus l'être revient au nuage,
-  A5). La mémoire ne prévient PAS d'un renommage ni d'une suppression : l'outil a demandé le geste,
+- Depuis A5 (2026-12-01) : **l'affichage voyage dans une pochette** (ADR 0049, point 3 ; forme
+  tranchée par David le 2026-12-01). Chaque objet porte un champ `pouch` (`Pouch`, `types.ts`) :
+  une boîte FERMÉE pour la mémoire, dont le type n'a aucun champ lisible. Elle la transporte —
+  renommer, recalculer, photographier, restaurer — et l'écrit par un seul geste, `setPouch(nom,
+pochette)`, sans recalcul. L'`Atelier` l'ouvre par `pouchOf(objet)` et la ferme par `toPouch`
+  (`src/lib/atelier/pouch.ts`) : `plotted`, `display`, `inFigure`, `plottedWith`, `slider` (bornes
+  et pas), `sliderShown` n'existent plus sur l'objet, ils se lisent `pouchOf(f).display`. Le
+  format des fichiers enregistrés est inchangé (`serialize` les range à plat, comme avant).
+  ⚠️ `object-memory.ts` n'importe jamais `pouch.ts` et ne lit aucun champ d'une pochette (garde :
+  `__tests__/pochette.test.ts`).
+- **Pilotable** : une valeur porte `steerable` quand elle peut être pilotée — ni grandeur à unité
+  (D4), ni mesure. C'est un fait de CALCUL, tenu par la mémoire (`build`, `#measures`) ; les bornes
+  du curseur sont de l'affichage, dans la pochette. L'`Atelier` tient l'invariant « `slider`
+  présent dans la pochette si, et seulement si, la valeur est pilotable ».
+- **Ce que la mémoire demande à l'outil** (`ObjectMemoryOwner`, donné à sa création) : `pouch(next,
+previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle le lui tend SANS
+  pochette, avec l'ancien objet. Quatre causes (`PouchCause`) : `created` (objet neuf, ou refait
+  dans un autre genre), `defined` (définition récrite), `settings` (réglages d'une suite),
+  `recomputed` (une valeur devenue mesure, ou qui cesse de l'être). C'est l'`Atelier`
+  (`#pouchAfter`) qui garde le tracé et la couleur d'une fonction redéfinie, élargit le curseur
+  réglé pour contenir la valeur tapée, donne un curseur neuf à une valeur redevenue pilotable et
+  ramène au nuage une suite en escalier qui ne peut plus l'être. Un outil sans affichage passe
+  `NO_POUCH`. Comportement identique à celui d'avant A5 : `__tests__/pochette-identique.test.ts`
+  (27 relevés pris sur le code d'avant, par `serialize()`). La mémoire ne prévient PAS d'un renommage ni d'une suppression : l'outil a demandé le geste,
   il en lit le résultat — l'`Atelier` accorde ses diagrammes, rangés par nom, juste après l'appel
   (`#renameCharts`, `#removeCharts` ; décision de David, 2026-12-01). `setTitle` reçoit de quoi
   entourer l'écriture (l'étape d'annulation de l'`Atelier`). Le drapeau `#restoring` (une relecture
@@ -232,8 +252,9 @@ identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
   6,6 ms et 13,0 ms rendu compris (Chromium, `banc-curseur.svelte.test.ts`) — identique.
 - **Encore dans `atelier.svelte.ts`** : les étapes et l'annulation (elles y restent), la dérivée
   et la réciproque créées d'un geste, curseurs et points glissés, la mise en forme et les
-  diagrammes (ils y restent), la photo d'Annuler (elle y reste), l'affichage (A5) — l'`Atelier`
-  n'écrit plus ni `cells`, ni `titles`, ni la graine. Les calculateurs voisins (`engine.ts`,
+  diagrammes (ils y restent), la photo d'Annuler (elle y reste), le contenu de la pochette (il y
+  reste : c'est son affichage) — l'`Atelier` n'écrit plus ni `cells`, ni `titles`, ni la graine, et
+  n'écrit son affichage que par `setPouch`. Les calculateurs voisins (`engine.ts`,
   `construction.ts`, `measures.ts`, `reciprocal.ts`, `formula.ts`) reçoivent encore l'`Atelier`
   (`#host` de la mémoire) : ils recevront la mémoire en A6.
 
@@ -291,7 +312,7 @@ géométrie (v2, lot 1 : le modèle en PR 1, la vue Géométrie en PR 2, 𝒞f e
 | Type       | Exemple                               | Particularités                                                                                                                                |
 | ---------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `value`    | `a = 2`, `d = 12[km]`                 | curseur (bornes `[-10 ; 10]` par défaut, D3) ; une grandeur à unité n'en a pas (D4)                                                           |
-| `function` | `f(x) = x^2`, `f(t) = t^2`            | rangée **en x** ; `letter` garde la lettre de l'élève pour l'affichage ; `interval` l'ensemble écrit après « sur » ; `display` du tracé       |
+| `function` | `f(x) = x^2`, `f(t) = t^2`            | rangée **en x** ; `letter` garde la lettre de l'élève pour l'affichage ; `interval` l'ensemble écrit après « sur » ; tracé dans la pochette   |
 | `sequence` | `u(n) = 2n+1`, `u = 2u+1`             | `mode` explicite / récurrence, `firstIndex`, `firstTerm` (nombre ou nom d'une valeur)                                                         |
 | `list`     | `L = 12 ; 15 ; 9`                     | `values` numériques, ou `categories` (liste qualitative) ; `plottedWith` pour le nuage ; `column`, sa colonne dans la grille                  |
 | `point`    | `A = (1 ; 2)`, `M = (a ; 2a)`         | `definition` = le couple tel qu'écrit, parenthèses comprises ; coordonnées calculées comme des valeurs, exactes d'abord ; ni curseur ni tracé |
@@ -401,8 +422,9 @@ Calcul : `measures.ts` (`measuredText`) remplace chaque mesure par sa valeur exa
 points de `construction.ts` ; le moteur lit `Atelier.readableDefinition` (mémo par révision, garde
 contre un objet qui se citerait). Une ligne de Calcul tapée avec une mesure est calculée sur ce
 texte, l'écho restant celui de l'élève. Une **mesure nommée** (`S = aire(A, M, N, P)`, `L = AE`)
-est une valeur **sans `slider`** (comme une grandeur, D4 — critère de la carte) ; `#measures`
-(fin de `recomputeAll`) retire ou rend le curseur quand une valeur devient ou cesse d'être une
+est une valeur **non pilotable** (sans `steerable`, donc sans `slider` dans sa pochette — comme
+une grandeur, D4 ; critère de la carte) ; `#measures` (fin de `recomputeAll`) retire ou rend
+`steerable`, et l'`Atelier` le curseur (`#pouchAfter`, cause `recomputed`), quand une valeur devient ou cesse d'être une
 mesure (`S = AM` tapé avant A et M), et met en erreur ce qui ne se calcule pas (polygone croisé,
 sommet d'un angle confondu avec un de ses points). Elle cite ses points (D9, cascade) ; un point cité HORS d'une mesure reste
 refusé (P9). La carte de valeur en montre la valeur (`ValueCard`, ligne `.mesure`, `measureSummaryOf`).
@@ -2051,7 +2073,7 @@ la **sortie du champ**, et non plus 0,3 s après la frappe. Chaque carte dit son
   et « Affichage → Curseur » l'affiche — **retenu avec l'atelier** (`sliderShown`,
   `setSliderShown`, décision de David du 2026-10-18) : il survit au rechargement, au renommage,
   au fichier et au lien. ⚠️ La règle lit
-  `object.slider` : le modèle l'omet pour une grandeur (D4, `build()`) et l'omettra pour une
+  le curseur de la pochette (`pouchOf(object).slider`) : le modèle l'omet pour une grandeur (D4, `build()`) et l'omettra pour une
   mesure de la géométrie (`aire(…)`, `distance(…)`) — la carte ne juge jamais la forme de la
   définition. Seule exception, d'avant ce lot : une valeur **calculée** (`b + 1`, `constantOf`
   nul) n'a pas de curseur, il effacerait sa formule. Ces deux absences sont dites par

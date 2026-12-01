@@ -8,6 +8,7 @@
  * On lit le style que la toile PEINT (`resolveScreenStyle`, celui de `GeometryCanvas`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { AtelierFigure, syncFigure } from '../figure-sync';
@@ -259,7 +260,7 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 		expect(painted(target.figure, 'A').color).toBe(before);
 		expect(painted(target.figure, 'A').pointSize).toBe(7);
 		const a = atelier.get('A');
-		expect(a?.kind === 'point' && a.display?.color).toBeUndefined();
+		expect(a?.kind === 'point' && pouchOf(a).display?.color).toBeUndefined();
 	});
 
 	it('masquer le nom d’un point garde sa couleur peinte', () => {
@@ -298,7 +299,7 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 		set(atelier, 'A', { showLabel: true });
 
 		const a = atelier.get('A');
-		expect(a?.kind === 'point' && a.display).toBeUndefined();
+		expect(a?.kind === 'point' && pouchOf(a).display).toBeUndefined();
 		expect(atelier.revision).toBe(revision);
 		expect(atelier.serialize().objects.some((o) => 'figureDisplay' in o)).toBe(false);
 		expect(syncFigure(atelier, target)).toBe('unchanged');
@@ -313,7 +314,7 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 		set(atelier, 'd', { lineWidth: 2 });
 
 		const d = atelier.get('d');
-		expect(d?.kind === 'curve' && d.display).toBeUndefined();
+		expect(d?.kind === 'curve' && pouchOf(d).display).toBeUndefined();
 		expect(atelier.revision).toBe(revision);
 		expect(atelier.serialize().objects.some((o) => 'figureDisplay' in o)).toBe(false);
 		expect(syncFigure(atelier, target)).toBe('unchanged');
@@ -332,8 +333,8 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 
 		const a = fresh.get('A');
 		const d = fresh.get('d');
-		expect(a?.kind === 'point' && a.display).toEqual({ size: 'large', showLabel: true });
-		expect(d?.kind === 'curve' && d.display).toEqual({ lineStyle: 'solid', lineWidth: 4 });
+		expect(a?.kind === 'point' && pouchOf(a).display).toEqual({ size: 'large', showLabel: true });
+		expect(d?.kind === 'curve' && pouchOf(d).display).toEqual({ lineStyle: 'solid', lineWidth: 4 });
 	});
 
 	it('un réglage qui disparaît (sauvegarde relue sans lui) refait la figure, au dessin par défaut', () => {

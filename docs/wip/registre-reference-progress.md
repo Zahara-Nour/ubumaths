@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; prochaine PR : A5
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette) en PR ; ensuite A6
 ---
 
 ## Reprendre ici
@@ -3181,6 +3181,22 @@ Rapporté par « calc » (validé par David auprès d'elle, « je valide » ; d�
 - **Écartés** : tableau de variations automatique, coloriage de `f(x) < k`, asymptotes, courbe de
   `f′` seule.
 
+### Cinquième message de « calc » (2026-12-01) : l'application Statistiques
+
+Rapporté par « calc » (validé par David auprès d'elle, « je valide » ; décision 16 de
+`docs/wip/calculatrice-progress.md`, commit fb3b97ae86), pas entendu de David dans cette session-ci.
+
+- **Données** : liste de valeurs OU tableau valeurs / effectifs (pas de classes pour commencer).
+- **Collège** : effectif total, moyenne (pondérée), médiane, étendue, min, max, fréquences en %,
+  effectifs cumulés. **Lycée** : en plus Q1, Q3, écart interquartile, écart-type. Quartiles = ceux
+  du programme de 2de (`docs/systeme/statistiques.md`, `describeList`), jamais ceux des
+  calculatrices.
+- **Deux variables (lycée)** : point moyen, droite d'ajustement affine (moindres carrés),
+  coefficient r, y pour un x donné.
+- **Pour le registre (étape C, rien tout de suite)** : ces calculs « descendent » ; la forme
+  valeurs + effectifs doit être acceptée, pas seulement une liste. Changement de variable (ln y) :
+  plus tard, seulement sur cas réel.
+
 ## Le séparateur des morceaux : « ; » (2026-12-01, hors étape A — Atelier seul)
 
 **Tranché par David (« je valide ») — NE PAS reposer.** Parti de la vérif rouge
@@ -3211,3 +3227,69 @@ x = 0`) n'était pas corrigé ; il l'est AU REPOS depuis `carte-morceaux-lignes`
   dans une autre carte ; attendu du champ de `f` passé au « ; » ; capture du champ ouvert.
 - **Limite connue** : les conditions sont des comparaisons, pas des ensembles ; si `x sur [0 ; 2[`
   devenait une condition de morceau, `SET_SEMICOLON` protège déjà son « ; ».
+
+## PR A5 — l'affichage passe dans la pochette (2026-12-01)
+
+Go de David (« go »). Deux questions de forme posées, expliquées deux fois (fiche cartonnée et
+enveloppe agrafée), **tranchées par David : « ok pour A et A » — NE PAS reposer**.
+
+1. **Une vraie pochette** (pas des champs laissés à plat par convention) : l'objet porte un seul
+   champ `pouch`, que la mémoire transporte sans l'ouvrir. Raison retenue : la règle se tient
+   toute seule, et la calculatrice y mettra ce qu'elle veut.
+2. **Les bornes du curseur vont dans la pochette** ; la mémoire dit seulement si une valeur est
+   pilotable, et tend la pochette à l'outil quand la définition change.
+
+Question de David en passant : « pourquoi un curseur ne peut pas être une grandeur ou une
+mesure ? ». Répondu : la mesure, par nature (elle suit ses points) ; la grandeur à unité, par
+décision (D4 — la carte dit « on ne fait pas glisser une longueur »). Rien n'est changé à cette
+règle ; un curseur sur `d = 12 km` serait une autre décision.
+
+### Écriture
+
+- **`types.ts`** : `plotted`, `display` (×5), `inFigure`, `plottedWith`, `slider`, `sliderShown`
+  quittent les objets. Arrivent `pouch?: Pouch` (type FERMÉ, sans champ lisible : la mémoire ne
+  peut pas écrire `o.pouch.display`) et, sur une valeur, `steerable?: true` (pilotable : fait de
+  calcul).
+- **`atelier/pouch.ts`** (neuf) : les pochettes de l'Atelier par genre (`ValuePouch`…),
+  `pouchOf(objet)` (jamais `undefined`, objet absent compris), `toPouch` (vide → pas de pochette),
+  `DEFAULT_SLIDER` et `widenedSlider` descendus de la mémoire (ce sont des règles d'écran).
+- **`ObjectMemory`** : `setPouch(nom, pochette)`, seul geste d'écriture, sans recalcul ;
+  `ObjectMemoryOwner.pouch(next, previous, cause)` remplace `definitionChanged` — la mémoire tend
+  l'objet SANS pochette à chaque objet neuf ou refait (`#pouched` : création, dérivée /
+  réciproque, `update`, `setSequence`, changement de genre `(AB)`, bascule mesure ↔ libre) ;
+  `NO_POUCH` pour un outil sans affichage ; `#measures` bascule `steerable` au lieu du curseur ;
+  la liste refaite par la grille recopie `pouch` en entier. Plus aucun mot d'affichage dans le
+  fichier (garde).
+- **`Atelier`** : `#pouchAfter` (ce qui survit, par cause — reprise exacte des reports de
+  `update`, de `#measures` et de `#dropImpossibleCobweb`) ; tous les gestes d'affichage écrivent
+  par `#putPouch` → `setPouch` (18 écritures directes de `items[i]` en moins ; il en reste une,
+  `reciprocalOn`, qui n'est pas de l'affichage : pour le test de garde de fin d'étape A) ;
+  `serialize` lit la pochette et range À PLAT, format inchangé ; le rappel `restored` de `restore`
+  reste (l'ordre compte pour les couleurs), il pose maintenant des pochettes.
+- **Lecteurs** : 15 fichiers de code (`plot-sync`, `figure-sync`, `actions`, `desk`, 11
+  composants) et 44 fichiers de tests passent à `pouchOf(o).…` (balayage guidé par le
+  vérificateur de types).
+- ⚠️ **Tests verts à tort, corrigés** : 9 lectures sans type (`'slider' in S && S.slider` →
+  `toBeFalsy`, dans `mesures*.test.ts`, `calcul.test.ts`) seraient restées vertes quoi qu'il
+  arrive ; `affichage-figure.test.ts` (`'display' in object`) et `grapheur-entree` (
+  `toMatchObject({ plotted })`) lisaient l'ancien endroit. Le vérificateur de types ne les voyait
+  pas : cherchées par grep (`' in `, `toMatchObject`, `toHaveProperty`).
+
+### Preuve « identique »
+
+`atelier/__tests__/pochette-identique.test.ts` : 9 cas, 27 relevés de `serialize()` (format
+inchangé, donc lisible avant comme après) **pris sur `origin/main`** dans un worktree témoin
+(retiré), puis rejoués tels quels sur la branche : verts. Couvre le curseur réglé qui s'élargit,
+la valeur redéfinie en mesure puis en nombre, la valeur devenue mesure SANS être récrite (ses
+points arrivent, puis l'un part : « curseur affiché » survit, les bornes non), la grandeur,
+Annuler, le tracé qui survit à une définition et à un renommage, la relecture.
+`object-memory/__tests__/pochette.test.ts` (10) : transport, causes, objet tendu sans pochette,
+`NO_POUCH`, et la garde (ni import de `pouch.ts`, ni lecture d'un champ de pochette).
+
+### Vu, non touché, à dire à David
+
+- `plottedWith` (« nuage avec N ») ne suit pas le renommage de N et ne se range pas dans le
+  fichier : déjà vrai avant A5 (lu, pas essayé à l'écran).
+- Une liste redéfinie par sa carte perd `plottedWith` (`update` ne le reportait pas) : gardé tel
+  quel, identique.
+- Le mot « pochette » (`pouch` dans le code) n'est toujours pas dans `CONTEXT.md`.

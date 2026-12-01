@@ -2,6 +2,7 @@
  * Le conteneur — l'atelier vu comme un tout.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import AtelierContainer from '../AtelierContainer.svelte';
@@ -133,7 +134,7 @@ describe('vue Graphe', () => {
 		// Lot 3 de la refonte : les actions d'une fonction sont dans son menu
 		await chooseCardAction(container, 'f', 'Tracer');
 
-		await vi.waitFor(() => expect(atelier.get('f')?.plotted).toBe(true));
+		await vi.waitFor(() => expect(pouchOf(atelier.get('f')).plotted).toBe(true));
 		expect(container.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Graphe');
 	});
 

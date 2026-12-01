@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * Le point de couleur d'une carte de fonction ou de suite, et ce qu'il
 	 * ouvre : couleur, épaisseur et style du trait (lots 3 et 4a de
@@ -27,9 +28,9 @@
 	let open = $state(false);
 
 	const name = $derived(displayName(object.name));
-	const display = $derived(object.display);
+	const display = $derived(pouchOf(object).display);
 	/** Pleine quand la courbe est tracée, vide sinon (C2) : la forme, pas que la couleur. */
-	const filled = $derived(object.plotted === true && display !== undefined);
+	const filled = $derived(pouchOf(object).plotted === true && display !== undefined);
 </script>
 
 <Popover.Root bind:open>

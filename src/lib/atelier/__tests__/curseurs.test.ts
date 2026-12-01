@@ -9,6 +9,7 @@
  * le curseur écrit donc la valeur avec la virgule.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { expressionOf } from '../engine';
@@ -30,7 +31,7 @@ function withA(definition = '2'): Atelier {
 function sliderOf(atelier: Atelier, name = 'a') {
 	const object = atelier.get(name);
 	if (!object || !isValue(object)) throw new Error(`${name} n'est pas une valeur`);
-	return object.slider;
+	return pouchOf(object).slider;
 }
 
 function expression(atelier: Atelier, name: string) {

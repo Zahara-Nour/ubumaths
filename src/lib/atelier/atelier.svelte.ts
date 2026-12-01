@@ -30,12 +30,17 @@ import { constantOf } from './constant';
 import type {
 	AtelierObject,
 	CurveDisplay,
+	CurveObject,
+	FunctionObject,
 	ListObject,
 	PointDisplay,
+	PointObject,
+	Pouch,
 	SequenceDisplay,
 	SequenceObject,
 	Slider,
-	StrokeDisplay
+	StrokeDisplay,
+	ValueObject
 } from './types';
 import { derivativeOf, derivativeName, displayName, reciprocalName, reciprocalOf } from './names';
 import { reciprocalOfFunction, type ReciprocalOutcome } from './reciprocal';
@@ -115,12 +120,12 @@ import {
 } from './cell-format';
 import { planTabulation, type TabulationRequest } from './tabulate';
 import { HistoryStack } from './history-stack';
+import { DEFAULT_SLIDER, pouchOf, toPouch, widenedSlider, type PouchOf } from './pouch';
 import {
-	DEFAULT_SLIDER,
 	listEntriesOf,
 	newGridSeed,
 	ObjectMemory,
-	widenedSlider,
+	type PouchCause,
 	type Created,
 	type CreateInput,
 	type ObjectStore,
@@ -270,6 +275,10 @@ const sliderPatchSchema = z
 	})
 	.partial()
 	.strict();
+
+function storedSlider({ min, max, step }: Slider): Slider {
+	return { min, max, step };
+}
 
 function isDefaultSlider(slider: Slider): boolean {
 	return (
@@ -445,7 +454,7 @@ export class Atelier {
 	 * l'atelier lui prête — tout reste réactif, elle l'ignore.
 	 */
 	#memory = new ObjectMemory(this.#ownStore(), this, {
-		definitionChanged: (index) => this.#dropImpossibleCobweb(index)
+		pouch: (next, previous, cause) => this.#pouchAfter(next, previous, cause)
 	});
 
 	/**
@@ -688,9 +697,9 @@ export class Atelier {
 			this.remove(derived);
 			return { ok: false, message: `La dérivée de « ${displayName(name)} » ne se calcule pas.` };
 		}
-		if (base.plotted) this.setPlotted(derived, true);
+		if (pouchOf(base).plotted) this.setPlotted(derived, true);
 		// Comme le tracé : `f′` naît là où `f` est montrée (K3)
-		if (isFunction(base) && base.inFigure) this.setInFigure(derived, true);
+		if (isFunction(base) && pouchOf(base).inFigure) this.setInFigure(derived, true);
 		return { ok: true, object: this.get(derived)! };
 	}
 
@@ -754,8 +763,8 @@ export class Atelier {
 			...(kept !== undefined && { reciprocalOn: kept })
 		});
 		if (!created.ok) return created;
-		if (owner.plotted) this.setPlotted(name, true);
-		if (isFunction(owner) && owner.inFigure) this.setInFigure(name, true);
+		if (pouchOf(owner).plotted) this.setPlotted(name, true);
+		if (isFunction(owner) && pouchOf(owner).inFigure) this.setInFigure(name, true);
 		return { ok: true, object: this.get(name)!, outcome };
 	}
 
@@ -781,7 +790,7 @@ export class Atelier {
 	#setSlider(name: string, patch: Partial<Slider>): { ok: true } | Refused {
 		const index = this.items.findIndex((o) => o.name === name);
 		const current = this.items[index];
-		if (current === undefined || !isValue(current) || current.slider === undefined) {
+		if (current === undefined || !isValue(current) || pouchOf(current).slider === undefined) {
 			return {
 				ok: false,
 				message:
@@ -793,7 +802,9 @@ export class Atelier {
 		const read = sliderPatchSchema.safeParse(patch);
 		if (!read.success) return { ok: false, message: 'Ce réglage du curseur n’est pas valable.' };
 		// Le curseur ENTIER est revalidé, pas seulement le patch (revue du lot 4)
-		const whole = sliderPatchSchema.required().safeParse({ ...current.slider, ...read.data });
+		const whole = sliderPatchSchema
+			.required()
+			.safeParse({ ...pouchOf(current).slider, ...read.data });
 		if (!whole.success) return { ok: false, message: 'Ce réglage du curseur n’est pas valable.' };
 		const next = whole.data;
 		if (next.min >= next.max) {
@@ -802,7 +813,7 @@ export class Atelier {
 		if (next.step > next.max - next.min) {
 			return { ok: false, message: 'Le pas doit tenir entre les deux bornes.' };
 		}
-		this.items[index] = { ...current, slider: next };
+		this.#putPouch(current, { ...pouchOf(current), slider: next });
 
 		// A2, tranché par David (2026-10-04) : des bornes resserrées sous la valeur
 		// la RAMÈNENT dedans — sinon le pouce, collé au bord, montrait une valeur
@@ -827,7 +838,7 @@ export class Atelier {
 	 */
 	slideTo(name: string, value: number): Updated | Refused {
 		const current = this.get(name);
-		if (current === undefined || !isValue(current) || current.slider === undefined) {
+		if (current === undefined || !isValue(current) || pouchOf(current).slider === undefined) {
 			return { ok: false, message: `« ${name} » n'a pas de curseur.` };
 		}
 		if (!Number.isFinite(value)) return { ok: false, message: 'Cette valeur n’est pas un nombre.' };
@@ -837,7 +848,7 @@ export class Atelier {
 				message: `« ${name} » est calculée à partir d'autres objets : le curseur effacerait sa formule.`
 			};
 		}
-		const { min, max, step } = current.slider;
+		const { min, max, step } = pouchOf(current).slider!;
 		const clamped = Math.min(max, Math.max(min, value));
 		const written = formatSliderValue(clamped, step);
 		// Un cran qui ne change rien ne recalcule rien (revue du lot 4, M6)
@@ -1778,12 +1789,14 @@ export class Atelier {
 			definition: reciprocalOf(o.name) === null ? o.definition : '',
 			// Rangé seulement quand il est vrai : un atelier sans courbe tracée ne
 			// paie pas ce champ dans l'URL, qui est le mécanisme de partage.
-			...(o.plotted ? { plotted: true } : {}),
+			...(pouchOf(o).plotted ? { plotted: true } : {}),
 			// 𝒞f dans la vue Géométrie (K1) : rangé seulement quand c'est vrai, comme `plotted`
-			...(isFunction(o) && o.inFigure ? { inFigure: true } : {}),
+			...(isFunction(o) && pouchOf(o).inFigure ? { inFigure: true } : {}),
 			// Recopié champ par champ : `display` est un objet, donc un proxy
 			// `$state` — tel quel, `structuredClone` jetterait (voir plus haut).
-			...(isFunction(o) && o.display ? { display: compactDisplay(o.display) } : {}),
+			...(isFunction(o) && pouchOf(o).display
+				? { display: compactDisplay(pouchOf(o).display!) }
+				: {}),
 			// La lettre de l'élève (`f(t)`) : absente pour x, qui ne pèse rien
 			...(isFunction(o) && o.letter ? { letter: o.letter } : {}),
 			// L'ensemble écrit après « sur » : absent sans intervalle. Celui d'une
@@ -1798,16 +1811,20 @@ export class Atelier {
 			// La carte `f⁻¹` range l'intervalle TAPÉ, jamais sa formule (elle se recalcule)
 			...(isFunction(o) && o.reciprocalOn !== undefined ? { reciprocalOn: o.reciprocalOn } : {}),
 			// Seulement s'il a été réglé : un curseur par défaut ne pèse rien dans le lien
-			...(isValue(o) && o.slider && !isDefaultSlider(o.slider)
-				? { slider: { min: o.slider.min, max: o.slider.max, step: o.slider.step } }
+			...(isValue(o) && pouchOf(o).slider && !isDefaultSlider(pouchOf(o).slider!)
+				? { slider: storedSlider(pouchOf(o).slider!) }
 				: {}),
 			// Le curseur affiché depuis le menu : seulement quand il l'est (pas de version neuve)
-			...(isValue(o) && o.sliderShown ? { sliderShown: true } : {}),
+			...(isValue(o) && pouchOf(o).sliderShown ? { sliderShown: true } : {}),
 			// Le mode toujours (une récurrence constante ne se devine pas), le rang
 			// et le premier terme seulement s'ils diffèrent du défaut
-			...(isSequence(o) && o.display ? { sequenceDisplay: plainSequenceDisplay(o.display) } : {}),
+			...(isSequence(o) && pouchOf(o).display
+				? { sequenceDisplay: plainSequenceDisplay(pouchOf(o).display!) }
+				: {}),
 			// Point ou courbe de la figure (lot 4b) : absent tant que rien n'est réglé
-			...(isFigureObject(o) && o.display ? { figureDisplay: plainFigureDisplay(o.display) } : {}),
+			...(isFigureObject(o) && pouchOf(o).display
+				? { figureDisplay: plainFigureDisplay(pouchOf(o).display!) }
+				: {}),
 			...(isSequence(o)
 				? {
 						mode: o.mode,
@@ -1925,7 +1942,7 @@ export class Atelier {
 		}
 
 		// Objets, cellules, titres et graine : la mémoire se restaure ; l'affichage
-		// de chaque objet relu se pose ici, aussitôt (jusqu'à A5)
+		// de chaque objet relu (sa pochette) se pose ici, aussitôt
 		skipped.push(
 			...this.#memory.restore(state, {
 				provenances,
@@ -1961,8 +1978,8 @@ export class Atelier {
 		const index = this.items.findIndex((o) => o.name === name);
 		if (index === -1) return;
 		const current = this.items[index];
-		if (!isFunction(current) || (current.inFigure === true) === shown) return;
-		this.items[index] = { ...current, inFigure: shown };
+		if (!isFunction(current) || (pouchOf(current).inFigure === true) === shown) return;
+		this.#putPouch(current, { ...pouchOf(current), inFigure: shown });
 		this.#memory.recomputeAll();
 	}
 
@@ -1989,17 +2006,20 @@ export class Atelier {
 		// Une fonction reçoit ses réglages à son PREMIER tracé, et les garde
 		// ensuite, retirée ou non (phase 0 `/grapheur` §1 L1).
 		const display =
-			plotted && isFunction(current) && current.display === undefined
+			plotted && isFunction(current) && pouchOf(current).display === undefined
 				? this.#firstDisplay(name)
-				: plotted && isSequence(current) && current.display === undefined
+				: plotted && isSequence(current) && pouchOf(current).display === undefined
 					? newSequenceDisplay(this.#displays())
 					: undefined;
-		this.items[index] = {
-			...current,
-			plotted,
-			...(withList !== undefined && { plottedWith: withList }),
-			...(display && { display })
-		} as AtelierObject;
+		this.#memory.setPouch(
+			name,
+			toPouch<AtelierObject>({
+				...pouchOf(current),
+				plotted,
+				...(withList !== undefined && { plottedWith: withList }),
+				...(display && { display })
+			} as PouchOf<AtelierObject>)
+		);
 		// `f′` tracée avant `f` s'aligne sur la couleur que `f` reçoit ici
 		if (display !== undefined && isFunction(current)) {
 			this.#recolorDerivatives(name, display.color);
@@ -2030,13 +2050,14 @@ export class Atelier {
 		// Rien à changer, rien à sauvegarder
 		if (Object.keys(read.patch).length === 0) return { ok: true };
 
-		const base = current.display ?? this.#firstDisplay(name);
+		const before = pouchOf(current).display;
+		const base = before ?? this.#firstDisplay(name);
 		const display = { ...base, ...read.patch };
-		this.items[index] = { ...current, display };
+		this.#putPouch(current, { ...pouchOf(current), display });
 		// Ses dérivées suivent sa couleur (décision de David, 2026-10-05) — y
 		// compris quand `f` reçoit ici ses premiers réglages. Les relectures
 		// (`restore`, `mergeInto`) posent par `adoptDisplay` et ne passent pas ici
-		if (current.display?.color !== display.color) this.#recolorDerivatives(name, display.color);
+		if (before?.color !== display.color) this.#recolorDerivatives(name, display.color);
 		// ⚠️ Pas de `recomputeAll` : un réglage ne change aucun statut, et le
 		// curseur de la tangente en enverrait un par mouvement. Seul le compteur
 		// bouge — c'est lui que la sauvegarde et le tracé écoutent.
@@ -2056,12 +2077,12 @@ export class Atelier {
 	#setSliderShown(name: string, shown: boolean): { ok: true } | Refused {
 		const index = this.items.findIndex((o) => o.name === name);
 		const current = this.items[index];
-		if (current === undefined || !isValue(current) || current.slider === undefined) {
+		if (current === undefined || !isValue(current) || pouchOf(current).slider === undefined) {
 			return { ok: false, message: `« ${name} » n'a pas de curseur.` };
 		}
-		if ((current.sliderShown === true) === shown) return { ok: true };
-		const { sliderShown: _, ...rest } = current;
-		this.items[index] = shown ? { ...rest, sliderShown: true } : rest;
+		if ((pouchOf(current).sliderShown === true) === shown) return { ok: true };
+		const { sliderShown: _, ...rest } = pouchOf(current);
+		this.#putPouch(current, shown ? { ...rest, sliderShown: true } : rest);
 		// Un affichage : aucun statut ne change, seul le compteur (la sauvegarde l'écoute)
 		this.revision++;
 		return { ok: true };
@@ -2071,20 +2092,20 @@ export class Atelier {
 	adoptSlider(name: string, slider: Slider): void {
 		const index = this.items.findIndex((o) => o.name === name);
 		const current = this.items[index];
-		if (current === undefined || !isValue(current) || current.slider === undefined) return;
+		if (current === undefined || !isValue(current) || pouchOf(current).slider === undefined) return;
 		// ⚠️ Validé ICI, et pas seulement par le schéma de relecture : `restore` et
 		// `mergeInto` reçoivent aussi des états qui n'y sont pas passés. Un curseur
 		// incohérent est oublié, le défaut reste (revue du lot 4, A3)
 		const read = sliderPatchSchema.required().safeParse(slider);
 		if (!read.success || read.data.min >= read.data.max) return;
 		if (read.data.step > read.data.max - read.data.min) return;
-		this.items[index] = {
-			...current,
+		this.#putPouch(current, {
+			...pouchOf(current),
 			slider: widenedSlider(
 				read.data,
 				constantOf(current.definition, current.provenance, this.functionNames)
 			)
-		};
+		});
 	}
 
 	/**
@@ -2095,7 +2116,7 @@ export class Atelier {
 		const index = this.items.findIndex((o) => o.name === name);
 		const current = this.items[index];
 		if (current === undefined || !isFunction(current)) return;
-		this.items[index] = { ...current, display: fullDisplay(stored) };
+		this.#putPouch(current, { ...pouchOf(current), display: fullDisplay(stored) });
 	}
 
 	/**
@@ -2109,24 +2130,25 @@ export class Atelier {
 		if (derivative === null) return fresh;
 		const lineStyle = DERIVATIVE_LINE_STYLES[derivative.order - 1] ?? 'dashed';
 		const base = this.get(derivative.base);
-		const color = base !== undefined && isFunction(base) ? base.display?.color : undefined;
+		const color = base !== undefined && isFunction(base) ? pouchOf(base).display?.color : undefined;
 		return { ...fresh, lineStyle, ...(color !== undefined && { color }) };
 	}
 
 	/** Donner à toutes les dérivées déjà tracées de `name` sa nouvelle couleur. */
 	#recolorDerivatives(name: string, color: CurveDisplay['color']): void {
-		this.items = this.items.map((o) =>
-			isFunction(o) && o.display !== undefined && derivativeOf(o.name)?.base === name
-				? { ...o, display: { ...o.display, color } }
-				: o
-		);
+		for (const o of this.items) {
+			const display = isFunction(o) ? pouchOf(o).display : undefined;
+			if (!isFunction(o) || display === undefined || derivativeOf(o.name)?.base !== name) continue;
+			this.#putPouch(o, { ...pouchOf(o), display: { ...display, color } });
+		}
 	}
 
 	/** Les couples couleur/style déjà pris (fonctions et suites) — pour ne pas les doubler. */
 	#displays(): Pick<CurveDisplay, 'color' | 'lineStyle'>[] {
-		return this.items.flatMap((o) =>
-			(isFunction(o) || isSequence(o)) && o.display ? [o.display] : []
-		);
+		return this.items.flatMap((o) => {
+			const display = isFunction(o) || isSequence(o) ? pouchOf(o).display : undefined;
+			return display ? [display] : [];
+		});
 	}
 
 	/**
@@ -2153,8 +2175,8 @@ export class Atelier {
 			if (reason !== null) return { ok: false, message: reason };
 		}
 		if (Object.keys(read.patch).length === 0) return { ok: true };
-		const base = current.display ?? newSequenceDisplay(this.#displays());
-		this.items[index] = { ...current, display: { ...base, ...read.patch } };
+		const base = pouchOf(current).display ?? newSequenceDisplay(this.#displays());
+		this.#putPouch(current, { ...pouchOf(current), display: { ...base, ...read.patch } });
 		this.revision++;
 		return { ok: true };
 	}
@@ -2166,7 +2188,7 @@ export class Atelier {
 		if (current === undefined || !isSequence(current)) return;
 		const read = sequenceDisplaySchema.safeParse(stored);
 		if (!read.success) return;
-		this.items[index] = { ...current, display: read.data };
+		this.#putPouch(current, { ...pouchOf(current), display: read.data });
 	}
 
 	/**
@@ -2200,15 +2222,15 @@ export class Atelier {
 		if (!read.ok) return { ok: false, message: read.message };
 		if (Object.keys(read.patch).length === 0) return { ok: true };
 		if (isPoint(current)) {
-			const base = current.display ?? newPointDisplay();
+			const base = pouchOf(current).display ?? newPointDisplay();
 			const next = { ...base, ...read.patch } as PointDisplay;
 			if (sameFigureDisplay(base, next)) return { ok: true };
-			this.items[index] = { ...current, display: next };
+			this.#putPouch(current, { ...pouchOf(current), display: next });
 		} else {
-			const base = current.display ?? newStrokeDisplay();
+			const base = pouchOf(current).display ?? newStrokeDisplay();
 			const next = { ...base, ...read.patch } as StrokeDisplay;
 			if (sameFigureDisplay(base, next)) return { ok: true };
-			this.items[index] = { ...current, display: next };
+			this.#putPouch(current, { ...pouchOf(current), display: next });
 		}
 		// Comme `setDisplay` : un réglage ne change aucun statut, seul le compteur bouge
 		this.revision++;
@@ -2222,11 +2244,11 @@ export class Atelier {
 		if (current === undefined) return;
 		if (isPoint(current)) {
 			const read = pointDisplaySchema.safeParse(stored);
-			if (read.success) this.items[index] = { ...current, display: read.data };
+			if (read.success) this.#putPouch(current, { ...pouchOf(current), display: read.data });
 		} else if (isCurve(current)) {
 			// `.strict()` : le réglage d'un point posé sur une courbe n'est pas le sien
 			const read = strokeDisplaySchema.strict().safeParse(stored);
-			if (read.success) this.items[index] = { ...current, display: read.data };
+			if (read.success) this.#putPouch(current, { ...pouchOf(current), display: read.data });
 		}
 	}
 
@@ -2244,17 +2266,106 @@ export class Atelier {
 		return this.step(`modifier ${displayName(name)}`, () => this.#memory.setSequence(name, patch));
 	}
 
+	/** Ranger la pochette d'un objet : le seul chemin par lequel l'Atelier écrit son affichage. */
+	#putPouch<O extends AtelierObject>(object: O, content: PouchOf<O>): void {
+		this.#memory.setPouch(object.name, toPouch<O>(content));
+	}
+
 	/**
-	 * Une suite en escalier qui ne peut plus l'être — passée en explicite, ou
-	 * récurrence qui dépend désormais de n — revient au nuage (revue de #1501 :
-	 * le menu ne cochait plus rien, les marches restaient affichées, et le graphe
-	 * dessinait un nuage). Même règle que le refus de `setSequenceDisplay`.
+	 * La pochette de `next`, quand la mémoire range un objet neuf ou refait
+	 * (`ObjectMemoryOwner.pouch`) : ce que l'Atelier garde de l'affichage d'avant.
+	 *
+	 * - Objet neuf : rien, sauf le curseur d'une valeur pilotable.
+	 * - Définition récrite : le tracé, la couleur et le dessin survivent (sinon
+	 *   modifier une fonction ferait disparaître sa courbe) ; le curseur réglé
+	 *   aussi, élargi si besoin (K3, L1).
+	 * - Réglages d'une suite : tout est gardé.
+	 * - Recalcul : une valeur devenue mesure perd son curseur, une valeur qui
+	 *   cesse de l'être en retrouve un neuf.
+	 *
+	 * Dans tous les cas, une suite en escalier qui ne peut plus l'être — passée en
+	 * explicite, ou récurrence qui dépend désormais de n — revient au nuage (revue
+	 * de #1501 : le menu ne cochait plus rien, les marches restaient affichées, et
+	 * le graphe dessinait un nuage). Même règle que le refus de `setSequenceDisplay`.
 	 */
-	#dropImpossibleCobweb(index: number): void {
-		const current = this.items[index];
-		if (!isSequence(current) || current.display?.representation !== 'cobweb') return;
-		if (cobwebRefusal(current, this.functionNames) === null) return;
-		this.items[index] = { ...current, display: { ...current.display, representation: 'ranks' } };
+	#pouchAfter(
+		next: AtelierObject,
+		previous: AtelierObject | undefined,
+		cause: PouchCause
+	): Pouch | undefined {
+		const freshSlider = (): Slider =>
+			widenedSlider(
+				DEFAULT_SLIDER,
+				constantOf(next.definition, next.provenance, this.functionNames)
+			);
+		if (previous === undefined || cause === 'created') {
+			return isValue(next) && next.steerable
+				? toPouch<ValueObject>({ slider: freshSlider() })
+				: undefined;
+		}
+		if (cause === 'recomputed') {
+			if (!isValue(next) || !isValue(previous)) return previous.pouch;
+			const { slider: _dropped, ...rest } = pouchOf(previous);
+			return toPouch<ValueObject>(next.steerable ? { ...rest, slider: freshSlider() } : rest);
+		}
+		if (cause === 'settings') return this.#withoutImpossibleCobweb(next, previous.pouch);
+
+		const plotted = pouchOf(previous).plotted ? { plotted: true } : {};
+		if (isValue(next) && isValue(previous)) {
+			const before = pouchOf(previous);
+			// K3 (dette n° 2) : le curseur réglé survit à la définition, élargi si besoin (L1)
+			const kept =
+				before.slider && next.steerable
+					? widenedSlider(
+							before.slider,
+							constantOf(next.definition, next.provenance, this.functionNames)
+						)
+					: undefined;
+			const slider = kept ?? (next.steerable ? freshSlider() : undefined);
+			return toPouch<ValueObject>({
+				...plotted,
+				...(slider && { slider }),
+				// Le curseur affiché à la main reste affiché, tant que la valeur en a un
+				...(before.sliderShown && kept && { sliderShown: true })
+			});
+		}
+		if (isFunction(next) && isFunction(previous)) {
+			const before = pouchOf(previous);
+			return toPouch<FunctionObject>({
+				...plotted,
+				...(before.inFigure && { inFigure: true }),
+				...(before.display && { display: before.display })
+			});
+		}
+		if (isSequence(next) && isSequence(previous)) {
+			const display = pouchOf(previous).display;
+			return this.#withoutImpossibleCobweb(
+				next,
+				toPouch<SequenceObject>({ ...plotted, ...(display && { display }) })
+			);
+		}
+		// Un point ou une courbe garde son dessin (lot 4b) : la définition change, pas la couleur
+		if (isPoint(next) && isPoint(previous)) {
+			const display = pouchOf(previous).display;
+			return toPouch<PointObject>({ ...plotted, ...(display && { display }) });
+		}
+		if (isCurve(next) && isCurve(previous)) {
+			const display = pouchOf(previous).display;
+			return toPouch<CurveObject>({ ...plotted, ...(display && { display }) });
+		}
+		return toPouch<AtelierObject>(plotted);
+	}
+
+	/** La pochette d'une suite, l'escalier ramené au nuage s'il n'est plus possible. */
+	#withoutImpossibleCobweb(next: AtelierObject, pouch: Pouch | undefined): Pouch | undefined {
+		if (!isSequence(next) || pouch === undefined) return pouch;
+		const content = pouchOf({ ...next, pouch });
+		if (content.display?.representation !== 'cobweb') return pouch;
+		if (cobwebRefusal(next, this.functionNames) === null) return pouch;
+		return toPouch<SequenceObject>({
+			...content,
+			display: { ...content.display, representation: 'ranks' }
+		});
 	}
 
 	/**

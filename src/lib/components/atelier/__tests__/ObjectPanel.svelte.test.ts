@@ -5,6 +5,7 @@
  * progressivité se voit, et pas seulement qu'elle se calcule.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -179,7 +180,7 @@ describe('actions avec une autre liste', () => {
 
 		await vi.waitFor(() => {
 			const list = atelier.get('L');
-			expect(list?.kind === 'list' && list.plottedWith).toBe('N');
+			expect(list?.kind === 'list' && pouchOf(list).plottedWith).toBe('N');
 		});
 	});
 

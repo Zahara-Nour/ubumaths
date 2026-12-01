@@ -6,6 +6,7 @@
  * ici comme partout. L'arrivant est renommé, et on dit ce qui a été fait.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { mergeInto } from '../merge';
@@ -99,7 +100,7 @@ describe('fusionner un atelier reçu', () => {
 
 		mergeInto(mien, recu.serialize());
 
-		expect(mien.get('f')?.plotted).toBe(true);
+		expect(pouchOf(mien.get('f')).plotted).toBe(true);
 	});
 });
 

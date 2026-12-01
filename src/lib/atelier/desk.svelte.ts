@@ -15,6 +15,7 @@
  * @module atelier/desk
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import type { Atelier, MovedStep, Refused, RemovedWithDependents } from './atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import {
@@ -1117,7 +1118,7 @@ export class CalcDesk {
 			this.#push({ label: name, text: `« ${name} » n'est pas une fonction.`, failed: true });
 			return;
 		}
-		const shown = object.inFigure !== true;
+		const shown = pouchOf(object).inFigure !== true;
 		this.atelier.setInFigure(name, shown);
 		const shownName = displayName(name);
 		this.#push({

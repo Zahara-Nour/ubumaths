@@ -35,12 +35,10 @@ import type {
 	ObjectKind,
 	ObjectStatus,
 	SequenceObject,
-	Slider,
+	Pouch,
 	ValueObject
 } from '#lib/atelier/types.ts';
-import { COORDINATE_LIMIT } from '#lib/grapheur/types.ts';
 import type { Atelier } from '#lib/atelier/atelier.svelte.ts';
-import { constantOf } from '#lib/atelier/constant.ts';
 import {
 	derivativeOf,
 	displayName,
@@ -141,21 +139,6 @@ import {
 	kindsOf,
 	type ConstructionMemo
 } from '#lib/atelier/construction.ts';
-
-/** Bornes d'un curseur neuf — décision D3, reprises du grapheur. */
-export const DEFAULT_SLIDER = { min: -10, max: 10, step: 0.1 } as const;
-
-/**
- * Le curseur élargi pour contenir la valeur tapée (§4 L1) : `a = 25` sur un
- * curseur [−10 ; 10] le porte à [−10 ; 25] plutôt que de coller le pouce au bord.
- */
-export function widenedSlider(slider: Slider, value: number | null): Slider {
-	if (value === null) return { ...slider };
-	// ⚠️ Jamais au-delà de ±1e9 (revue du lot 4) : `a = 1e300` donnait un curseur
-	// dont le cran valait l'infini, et le pouce écrivait « NaN » dans `a`
-	const limited = Math.max(-COORDINATE_LIMIT, Math.min(COORDINATE_LIMIT, value));
-	return { ...slider, min: Math.min(slider.min, limited), max: Math.max(slider.max, limited) };
-}
 
 const CIRCULAR = 'Définition circulaire : cet objet finit par se définir lui-même.';
 
@@ -370,8 +353,8 @@ export interface RestoreOptions {
 	/** Annuler : chaque définition relue comme elle avait été écrite. */
 	readonly provenances?: ReadonlyMap<string, Provenance>;
 	/**
-	 * Un objet vient d'être recréé : l'outil y pose son affichage, AVANT l'objet
-	 * suivant (une couleur de tracé dépend des courbes déjà là). Jusqu'à A5.
+	 * Un objet vient d'être recréé : l'outil y pose sa pochette relue (`setPouch`),
+	 * AVANT l'objet suivant (une couleur de tracé dépend des courbes déjà là).
 	 */
 	readonly restored?: (stored: StoredObject) => void;
 }
@@ -415,13 +398,32 @@ export interface ObjectStore {
 }
 
 /**
- * Ce que la mémoire dit à l'outil qui la porte. Transitoire, le temps que
- * l'affichage soit rangé (A5).
+ * Pourquoi la mémoire tend une pochette à l'outil :
+ * - `created` : un objet neuf (créé, ou refait dans un autre genre — `(AB)` devenue droite) ;
+ * - `defined` : sa définition a été récrite ;
+ * - `settings` : ses réglages de calcul ont changé (mode, rang, premier terme d'une suite) ;
+ * - `recomputed` : un recalcul a changé ce qu'il est (une valeur devenue mesure, ou qui cesse de l'être).
  */
+export type PouchCause = 'created' | 'defined' | 'settings' | 'recomputed';
+
+/** Ce que la mémoire demande à l'outil qui la porte. */
 export interface ObjectMemoryOwner {
-	/** La définition ou les réglages de l'objet rangé là ont changé : l'outil y accorde son affichage (jusqu'à A5). */
-	definitionChanged(index: number): void;
+	/**
+	 * La pochette de `next`, que la mémoire s'apprête à ranger à la place de
+	 * `previous` (absent : objet neuf). La mémoire ne lit pas la pochette : c'est
+	 * l'outil qui dit ce qu'il garde de l'ancienne (une couleur survit à une
+	 * définition, un escalier impossible revient au nuage, un curseur s'élargit).
+	 * `undefined` : pas de pochette.
+	 */
+	pouch(
+		next: AtelierObject,
+		previous: AtelierObject | undefined,
+		cause: PouchCause
+	): Pouch | undefined;
 }
+
+/** Un outil sans affichage (`pnpm math`, les tests) : aucune pochette. */
+export const NO_POUCH: ObjectMemoryOwner = { pouch: () => undefined };
 
 export class ObjectMemory {
 	readonly #store: ObjectStore;
@@ -452,6 +454,35 @@ export class ObjectMemory {
 		this.#store = store;
 		this.#host = host;
 		this.#owner = owner;
+	}
+
+	/**
+	 * L'objet à ranger, avec la pochette que l'outil lui donne. La mémoire ne
+	 * regarde pas dedans : elle la demande, puis la transporte.
+	 */
+	#pouched(
+		next: AtelierObject,
+		previous: AtelierObject | undefined,
+		cause: PouchCause
+	): AtelierObject {
+		const { pouch: _carried, ...bare } = next;
+		void _carried;
+		const pouch = this.#owner.pouch(bare as AtelierObject, previous, cause);
+		return (pouch === undefined ? bare : { ...bare, pouch }) as AtelierObject;
+	}
+
+	/**
+	 * Ranger la pochette d'un objet — le seul geste par lequel l'outil écrit son
+	 * affichage. Rien n'est recalculé : une pochette ne change aucun statut.
+	 * `false` : l'objet n'existe pas.
+	 */
+	setPouch(name: string, pouch: Pouch | undefined): boolean {
+		const index = this.items.findIndex((o) => o.name === name);
+		if (index === -1) return false;
+		const { pouch: _previous, ...bare } = this.items[index];
+		void _previous;
+		this.items[index] = (pouch === undefined ? bare : { ...bare, pouch }) as AtelierObject;
+		return true;
 	}
 
 	/** Les objets, dans leur ordre de création. */
@@ -807,18 +838,13 @@ export class ObjectMemory {
 				const value: ValueObject = {
 					...base,
 					kind: 'value',
-					// Une MESURE (`aire(A, B, C)`, `AM`, lot 2) n'a pas de curseur non plus : elle
-					// suit ses points (critère convenu avec la refonte : `slider` absent)
+					// Une MESURE (`aire(A, B, C)`, `AM`, lot 2) n'est pas pilotable non plus : elle
+					// suit ses points (critère convenu avec la refonte : `steerable` absent)
 					...(parsed.unit
 						? { unit: parsed.unit }
 						: this.#citesMeasure(definition, provenance)
 							? {}
-							: {
-									slider: widenedSlider(
-										DEFAULT_SLIDER,
-										constantOf(definition, provenance, this.functionNames)
-									)
-								})
+							: { steerable: true })
 				};
 				return value;
 			}
@@ -936,10 +962,16 @@ export class ObjectMemory {
 			if (this.names.includes(input.name)) {
 				return { ok: false, message: nameRejectionMessage('taken', input.name) };
 			}
-			this.items.push({
-				...this.build(input.name, 'function', '', 'text'),
-				...(input.reciprocalOn !== undefined && { reciprocalOn: input.reciprocalOn })
-			} as AtelierObject);
+			this.items.push(
+				this.#pouched(
+					{
+						...this.build(input.name, 'function', '', 'text'),
+						...(input.reciprocalOn !== undefined && { reciprocalOn: input.reciprocalOn })
+					} as AtelierObject,
+					undefined,
+					'created'
+				)
+			);
 			this.recomputeAll();
 			return { ok: true, object: this.get(input.name)! };
 		} else {
@@ -978,9 +1010,13 @@ export class ObjectMemory {
 
 		const built = this.build(name, input.kind, definition, provenance, letter, interval, column);
 		this.items.push(
-			isSequence(built) && input.sequence
-				? { ...built, ...sequenceSettings(input.sequence, built) }
-				: built
+			this.#pouched(
+				isSequence(built) && input.sequence
+					? { ...built, ...sequenceSettings(input.sequence, built) }
+					: built,
+				undefined,
+				'created'
+			)
 		);
 		this.recomputeAll();
 		return { ok: true, object: this.get(name)! };
@@ -1196,10 +1232,9 @@ export class ObjectMemory {
 		}
 
 		const dependents = this.allDependents(name);
-		// ⚠️ `build()` fabrique un objet NEUF : ce qui relève de l'affichage doit
-		// être reporté à la main, sinon modifier une fonction fait disparaître sa
-		// courbe. Même famille que le curseur écrasé (revue #334, point 7) : tout
-		// état d'affichage ajouté ici devra être reporté là.
+		// ⚠️ `build()` fabrique un objet NEUF, sans pochette : c'est l'outil qui dit ce
+		// qu'il garde de l'ancienne (`#pouched`), sinon modifier une fonction ferait
+		// disparaître sa courbe (revue #334, point 7).
 		const previous = this.items[index];
 		const keptLetter = letter ?? (isFunction(previous) ? previous.letter : undefined);
 		const wanted =
@@ -1237,12 +1272,6 @@ export class ObjectMemory {
 			// Une liste redéfinie (carte, `L = …`) garde sa colonne : T2
 			isList(previous) ? previous.column : undefined
 		);
-		// K3 (dette n° 2) : le curseur réglé survit à la définition — `build()`
-		// en fabrique un neuf, qu'on remplace par l'ancien, élargi si besoin (L1)
-		const keptSlider =
-			isValue(previous) && previous.slider && isValue(rebuilt) && rebuilt.slider
-				? widenedSlider(previous.slider, constantOf(definition, provenance, this.functionNames))
-				: undefined;
 		// Le rang et le premier terme d'une suite survivent à la définition. Son
 		// mode, lui, est REDÉDUIT (revue du lot 5a, B1) : garder « récurrence »
 		// sur `u(n) = 2n + 1` faisait valoir u(3) = 5 au lieu de 7, sans un mot.
@@ -1259,19 +1288,11 @@ export class ObjectMemory {
 						firstTerm: previous.firstTerm
 					}
 				: undefined;
-		this.items[index] = {
-			...rebuilt,
-			...keptSequence,
-			...(previous.plotted && { plotted: true }),
-			...(isFunction(previous) && isFunction(rebuilt) && previous.inFigure && { inFigure: true }),
-			// Un point ou une courbe garde son dessin (lot 4b) : la définition change, pas la couleur
-			...((isFunction(previous) || isSequence(previous) || isFigureObject(previous)) &&
-				previous.display && { display: previous.display }),
-			...(keptSlider && { slider: keptSlider }),
-			// Le curseur affiché à la main reste affiché, tant que la valeur en a un
-			...(isValue(previous) && previous.sliderShown && keptSlider && { sliderShown: true })
-		} as AtelierObject;
-		this.#owner.definitionChanged(index);
+		this.items[index] = this.#pouched(
+			{ ...rebuilt, ...keptSequence } as AtelierObject,
+			previous,
+			'defined'
+		);
 		this.recomputeAll();
 
 		return { ok: true, object: this.get(name)!, recomputed: dependents };
@@ -1367,8 +1388,7 @@ export class ObjectMemory {
 				message: `« ${name} » se cite elle-même : c'est une récurrence, pas une suite explicite.`
 			};
 		}
-		this.items[index] = next;
-		this.#owner.definitionChanged(index);
+		this.items[index] = this.#pouched(next, current, 'settings');
 		this.recomputeAll();
 		return { ok: true };
 	}
@@ -1596,7 +1616,7 @@ export class ObjectMemory {
 		this.revision++;
 
 		this.items = this.items.map((o) => {
-			// `{ ...o }` conserve `plotted` : c'est un état d'affichage, il ne se
+			// `{ ...o }` conserve la pochette : c'est de l'affichage, il ne se
 			// recalcule pas.
 			const next = { ...o } as AtelierObject & {
 				status: AtelierObject['status'];
@@ -1669,7 +1689,12 @@ export class ObjectMemory {
 				this.#overFigureCap.add(o.name);
 				return;
 			}
-			this.items[i] = this.build(o.name, wanted, o.definition, o.provenance);
+			// Un objet refait dans un autre genre repart sans rien de l'ancien affichage
+			this.items[i] = this.#pouched(
+				this.build(o.name, wanted, o.definition, o.provenance),
+				undefined,
+				'created'
+			);
 		});
 	}
 
@@ -1887,18 +1912,12 @@ export class ObjectMemory {
 		this.items.forEach((o, i) => {
 			if (isValue(o) && o.unit === undefined) {
 				const measured = this.#citesMeasure(o.definition, o.provenance);
-				if (measured && o.slider !== undefined) {
-					const { slider: _dropped, ...rest } = o;
+				if (measured && o.steerable) {
+					const { steerable: _dropped, ...rest } = o;
 					void _dropped;
-					this.items[i] = rest;
-				} else if (!measured && o.slider === undefined) {
-					this.items[i] = {
-						...o,
-						slider: widenedSlider(
-							DEFAULT_SLIDER,
-							constantOf(o.definition, o.provenance, this.functionNames)
-						)
-					};
+					this.items[i] = this.#pouched(rest, o, 'recomputed');
+				} else if (!measured && !o.steerable) {
+					this.items[i] = this.#pouched({ ...o, steerable: true }, o, 'recomputed');
 				}
 			}
 			const current = this.items[i];
@@ -2756,8 +2775,7 @@ export class ObjectMemory {
 			provenance: list.provenance,
 			status: parsed.error ? 'error' : 'ok',
 			...(parsed.error !== undefined && { message: parsed.error }),
-			...(list.plotted && { plotted: true }),
-			...(list.plottedWith !== undefined && { plottedWith: list.plottedWith }),
+			...(list.pouch !== undefined && { pouch: list.pouch }),
 			values: parsed.values ?? [],
 			rows: parsed.rows ?? [],
 			skipped: parsed.skipped ?? 0,

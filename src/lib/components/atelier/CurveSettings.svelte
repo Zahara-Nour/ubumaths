@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * « Sur le graphique » : les réglages de la courbe d'une fonction tracée.
 	 *
@@ -157,7 +158,7 @@
 			// coup sur coup lisaient sinon la première avant sa mise à jour, et la
 			// seconde écriture effaçait la première (mesuré par le test)
 			const current = atelier.get(object.name);
-			const integral = current && isFunction(current) ? current.display?.integral : null;
+			const integral = current && isFunction(current) ? pouchOf(current).display?.integral : null;
 			if (!Number.isFinite(parsed) || !integral) return;
 			// Une frappe par écriture, UNE étape par champ quitté (lot 5, PR 2)
 			const result = atelier.setDisplay(
@@ -184,7 +185,7 @@
 		return (event: Event & { currentTarget: HTMLInputElement }) => {
 			atelier.endGesture();
 			const current = atelier.get(object.name);
-			const integral = current && isFunction(current) ? current.display?.integral : null;
+			const integral = current && isFunction(current) ? pouchOf(current).display?.integral : null;
 			if (integral) event.currentTarget.value = String(integral[edge]);
 			if (boundRefusal?.edge === edge) boundRefusal = null;
 		};

@@ -5,6 +5,7 @@
  * lettre libre, et on le dit).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import {
@@ -163,7 +164,7 @@ describe('Q2 : un objet nommé y est renommé à la migration, et on le dit', ()
 
 		expect(atelier.names).toEqual(['f', "f'"]);
 		expect(atelier.get("f'")?.status).toBe('ok');
-		expect(atelier.get('f')?.plotted).toBe(true);
+		expect(pouchOf(atelier.get('f')).plotted).toBe(true);
 	});
 
 	it('le premier terme d’une suite qui cite y suit le renommage', () => {

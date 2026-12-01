@@ -7,6 +7,7 @@
  * écrit `u_n` — la forme que le grapheur sait relire.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { GrapheurStore } from '#lib/stores/grapheur.svelte.ts';
@@ -31,7 +32,7 @@ function recurrence(definition = '0,5u_n + 3', firstTerm = '2'): Atelier {
 function displayOf(atelier: Atelier, name = 'u') {
 	const o = atelier.get(name);
 	if (!o || !isSequence(o)) throw new Error('pas une suite');
-	return o.display;
+	return pouchOf(o).display;
 }
 
 function onlySequence(graph: GrapheurStore): SequencePlottable {

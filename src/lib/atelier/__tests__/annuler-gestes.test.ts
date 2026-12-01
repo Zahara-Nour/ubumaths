@@ -10,6 +10,7 @@
  * se fondent dans une étape jusqu'à `endGesture()` (relâchement du pouce, sortie
  * du champ), ou jusqu'à un autre geste.
  */
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier, OUTSIDE_STEP_LABEL } from '../atelier.svelte';
 import { runInput, type CalcSession } from '../calcul';
@@ -39,7 +40,7 @@ describe('un glissé de la tangente est UNE étape', () => {
 		atelier.undo();
 		expect(atelier.get('f')?.kind === 'function' && atelier.get('f')).toBeTruthy();
 		const f = atelier.get('f');
-		expect(f?.kind === 'function' ? f.display?.tangentAt : undefined).toBe(0);
+		expect(f?.kind === 'function' ? pouchOf(f).display?.tangentAt : undefined).toBe(0);
 		atelier.undo();
 		expect(atelier.get('k')?.definition).toBe('3');
 	});
@@ -142,7 +143,7 @@ describe('un lien ?f= ouvre un atelier sans étape à annuler', () => {
 
 		expect(built.atelier.history.steps).toBe(0);
 		expect(built.atelier.undo()).toBeNull();
-		expect(built.atelier.get('f')?.plotted).toBe(true);
+		expect(pouchOf(built.atelier.get('f')).plotted).toBe(true);
 	});
 });
 

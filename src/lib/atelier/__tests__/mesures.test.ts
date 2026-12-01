@@ -8,6 +8,7 @@
  * Ce qui est asserté est ce que l'élève voit : la réponse, son LaTeX, l'objet.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -153,7 +154,7 @@ describe('L4 : une mesure nommée est une valeur sans curseur', () => {
 		expect(result.kind).toBe('definition');
 		const S = s.atelier.get('S');
 		expect([S?.kind, S?.definition, S?.status]).toEqual(['value', 'aire(A, B, C)', 'ok']);
-		expect(S !== undefined && 'slider' in S && S.slider).toBeFalsy();
+		expect(S?.kind === 'value' && pouchOf(S).slider).toBeFalsy();
 		expect(answer(runInput(s, 'S'))).toBe('6');
 		expect(answer(runInput(s, 'S + 1'))).toBe('7');
 	});
@@ -162,7 +163,7 @@ describe('L4 : une mesure nommée est une valeur sans curseur', () => {
 		const s = plane();
 		runInput(s, 'L = AE');
 		const L = s.atelier.get('L');
-		expect(L !== undefined && 'slider' in L && L.slider).toBeFalsy();
+		expect(L?.kind === 'value' && pouchOf(L).slider).toBeFalsy();
 		expect(answer(runInput(s, 'L^2'))).toBe('5');
 	});
 
@@ -193,7 +194,7 @@ describe('L4 : une mesure nommée est une valeur sans curseur', () => {
 		runInput(s, 'M = (3 ; 4)');
 		const S = s.atelier.get('S');
 		expect(S?.status).toBe('ok');
-		expect(S !== undefined && 'slider' in S && S.slider).toBeFalsy();
+		expect(S?.kind === 'value' && pouchOf(S).slider).toBeFalsy();
 		expect(answer(runInput(s, 'S'))).toBe('5');
 	});
 
@@ -228,7 +229,7 @@ describe('L4 : une mesure nommée est une valeur sans curseur', () => {
 		back.restore(s.atelier.serialize());
 		const S = back.get('S');
 		expect([S?.definition, S?.status]).toEqual(['aire(A, B, C)', 'ok']);
-		expect(S !== undefined && 'slider' in S && S.slider).toBeFalsy();
+		expect(S?.kind === 'value' && pouchOf(S).slider).toBeFalsy();
 	});
 });
 

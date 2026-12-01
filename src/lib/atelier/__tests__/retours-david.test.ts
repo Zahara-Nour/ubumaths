@@ -8,6 +8,7 @@
  * 2. Une fonction créée dans Calcul n'était pas tracée.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { expressionOf } from '../engine';
@@ -82,7 +83,7 @@ describe('une fonction créée dans Calcul est tracée', () => {
 
 		runInput({ atelier, engine: new WebReplEngine() }, 'f(x) = x^2');
 
-		expect(atelier.get('f')?.plotted).toBe(true);
+		expect(pouchOf(atelier.get('f')).plotted).toBe(true);
 	});
 
 	it('redéfinir une fonction retirée du graphique ne la retrace pas', () => {
@@ -93,7 +94,7 @@ describe('une fonction créée dans Calcul est tracée', () => {
 
 		runInput({ atelier, engine }, 'f(x) = x^3');
 
-		expect(atelier.get('f')?.plotted).toBeFalsy();
+		expect(pouchOf(atelier.get('f')).plotted).toBeFalsy();
 	});
 
 	it('une valeur n’est pas « tracée »', () => {
@@ -101,7 +102,7 @@ describe('une fonction créée dans Calcul est tracée', () => {
 
 		runInput({ atelier, engine: new WebReplEngine() }, 'a = 3');
 
-		expect(atelier.get('a')?.plotted).toBeFalsy();
+		expect(pouchOf(atelier.get('a')).plotted).toBeFalsy();
 	});
 });
 
@@ -167,6 +168,6 @@ describe('revue : la fonction créée renvoyée par Calcul', () => {
 
 		const result = runInput({ atelier, engine: new WebReplEngine() }, 'f(x) = x^2');
 
-		expect(result.kind === 'definition' && result.object.plotted).toBe(true);
+		expect(result.kind === 'definition' && pouchOf(result.object).plotted).toBe(true);
 	});
 });

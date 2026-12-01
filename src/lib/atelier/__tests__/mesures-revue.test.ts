@@ -4,6 +4,7 @@
  * réponse de Calcul, refus et sa raison.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -67,7 +68,7 @@ describe('revue 1 : renommer un point cité par une longueur `AM`', () => {
 		expect(s.atelier.get('h')?.definition).toBe('f(x) + AK');
 		const S = s.atelier.get('S');
 		expect(S?.status).toBe('ok');
-		expect(S !== undefined && 'slider' in S && S.slider).toBeFalsy();
+		expect(S?.kind === 'value' && pouchOf(S).slider).toBeFalsy();
 		expect(answer(runInput(s, 'S'))).toBe('5');
 	});
 
@@ -238,7 +239,7 @@ describe('A : « Garder » une ligne de mesure garde la MESURE, qui suit ses poi
 		const name = kept.ok ? kept.object.name : '';
 		const object = s.atelier.get(name);
 		expect([object?.kind, object?.definition]).toEqual(['value', 'AE']);
-		expect(object !== undefined && 'slider' in object && object.slider).toBeFalsy();
+		expect(object?.kind === 'value' && pouchOf(object).slider).toBeFalsy();
 		runInput(s, 'E = (4 ; 3)');
 		expect(answer(runInput(s, name))).toBe('5');
 	});

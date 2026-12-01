@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * Les réglages d'un point ou d'une courbe de la figure : couleur et taille
 	 * d'un point, couleur, épaisseur et style d'une courbe (`setFigureDisplay`).
@@ -52,13 +53,15 @@
 	const DEFAULT_STROKE = { lineWidth: 2, lineStyle: 'solid' as LineStyle };
 
 	const point = $derived(isPoint(object));
-	const color = $derived(object.display?.color);
-	const size = $derived(isPoint(object) ? (object.display?.size ?? 'medium') : null);
-	const stroke = $derived(
-		!isPoint(object) && object.display
-			? { lineWidth: object.display.lineWidth, lineStyle: object.display.lineStyle }
-			: DEFAULT_STROKE
-	);
+	const color = $derived(pouchOf(object).display?.color);
+	const size = $derived(isPoint(object) ? (pouchOf(object).display?.size ?? 'medium') : null);
+	const stroke = $derived.by(() => {
+		if (isPoint(object)) return DEFAULT_STROKE;
+		const display = pouchOf(object).display;
+		return display
+			? { lineWidth: display.lineWidth, lineStyle: display.lineStyle }
+			: DEFAULT_STROKE;
+	});
 
 	function dasharrayOf(style: LineStyle): string | undefined {
 		const value = LINE_STYLE_DASHARRAY[style];
