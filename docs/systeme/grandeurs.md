@@ -81,7 +81,7 @@ Règles de la lecture naturelle (décisions de David du 2026-10-11) :
   lettre. » (`atelier/calcul.ts`).
 - une **valeur** mal dimensionnée est en erreur dès sa définition, avec le refus de Calcul
   (`b = 3[min] + 2[km]`, ou `d = r + 2[m]` avec `r = 3[s]`) ; ce qui la cite aussi, et elle se
-  répare quand la valeur citée change (`#quantityChecks`, `atelier.svelte.ts`, 2026-10-18 — avant,
+  répare quand la valeur citée change (`#quantityChecks`, `object-memory.ts`, 2026-10-18 — avant,
   elle était « ok » et le refus attendait qu'on la cite). Le jugement porte sur l'arbre substitué,
   pas sur son texte : `toCustom` écrit `3[m]*π/2` en `\pi:/2`, que rien ne relit (2026-10-19) ;
 - au **rejeu** d'un historique exporté avant cette lecture, une ligne réussie dans le fichier et
