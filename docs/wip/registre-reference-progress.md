@@ -22,7 +22,8 @@ _Mis à jour le 2026-12-01, après #3552._
   critère : « le plus propre et le plus maintenable, quelle que soit la quantité de travail ».
   ADR 0049 : six genres dans la mémoire, sans mécanique d'ajout ; le calcul = registre +
   géométrie + formules de la grille ; affichage dans une pochette que la mémoire ne lit pas.
-- **En attente de David** : rien.
+- **En attente de David** : valider le découpage (section « Découpage — phase 0 » en fin de
+  journal) et ses deux questions : grille (textes des cellules dans la mémoire ?) ; ordre A, B, C, D.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
@@ -2830,3 +2831,27 @@ voisins. Pas lu en entier : `calcul.ts`, `formula.ts`, `construction*.ts`.
 Décidé → ADR 0049 (six genres sans ajout ; calcul = trois calculateurs ; pochette). Le mot
 « pochette » est le mien, pas au glossaire. Restent à valider avec le découpage : frontière de la
 grille, ordre du travail (cf. « Reprendre ici »).
+
+## Découpage — phase 0 (2026-12-01, À VALIDER par David, rien n'est codé)
+
+Mesuré : 327 fichiers de tests font `new Atelier()` ; les composants appellent une soixantaine
+de méthodes de la classe ; `calcul.ts` n'en lit presque que quatre (`get`, `functionNames`,
+`names`, `objects`). Donc la classe `Atelier` GARDE ses méthodes pendant tout le chantier : elle
+devient une coquille (Svelte, cartes, annulation) posée sur la mémoire. Les tests ne bougent pas.
+
+- **Étape A — sortir la mémoire, à comportement identique** (aucune question de comportement) :
+  A1 module neuf, objets + liens + états (`recomputeAll`) ; A2 créer, modifier, renommer,
+  supprimer en cascade ; A3 listes et textes de la grille ; A4 photo / restauration (la pile
+  d'annulation reste à l'Atelier) ; A5 l'affichage passe dans la pochette (format des fichiers
+  enregistrés inchangé) ; A6 les modules voisins reçoivent la mémoire au lieu de l'`Atelier`.
+- **Étape B — `pnpm math` minimal sur la mémoire** : la preuve qu'elle vit sans écran.
+- **Étape C — le contexte de calcul** : le registre le reçoit ; `syncEngine`,
+  `substituteNames`, `startsAt` et l'état caché (`EvalState`) disparaissent ; `.def`, `.let`…
+  deviennent des gestes de la mémoire. Une PR par famille, chacune avec ses divergences
+  (`a = 2`, V165, V166, `.variations f` à paramètre, premier terme `1/3`, « sur », morceaux).
+  Règle par défaut : la réponse de l'Atelier fait foi. Découpage fin à écrire après A
+  (`calcul.ts`, 4 598 lignes, pas encore lu en entier).
+- **Étape D — `pnpm math` complet**, puis la calculatrice.
+
+Pièges prévus : la réactivité (aujourd'hui `items[i] = …` sur un tableau `$state`) — mesurer le
+glissement d'un curseur avant / après dès A1 ; une PR = une session.
