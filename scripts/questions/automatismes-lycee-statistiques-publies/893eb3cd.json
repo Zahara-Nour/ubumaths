@@ -79,7 +79,7 @@
 			}
 		},
 		{
-			"statement": "Voici deux séries de $4$ valeurs qui ont la **même moyenne**.\n\n- Série $A$ : ${{va1}}\\ ;\\ {{va2}}\\ ;\\ {{va3}}\\ ;\\ {{va4}}$\n- Série $B$ : ${{vb1}}\\ ;\\ {{vb2}}\\ ;\\ {{vb3}}\\ ;\\ {{vb4}}$\n\nQuelle série a le plus grand écart type ?\n\n```choix\nmelanger: non\n- la série $A$\n- la série $B$\n- les deux séries ont le même écart type\n```",
+			"statement": "Voici deux séries de $4$ valeurs qui ont la **même moyenne**.\n\n- Série $A$ : ${{va1}}\\ ;\\ {{va2}}\\ ;\\ {{va3}}\\ ;\\ {{va4}}$\n- Série $B$ : ${{vb1}}\\ ;\\ {{vb2}}\\ ;\\ {{vb3}}\\ ;\\ {{vb4}}$\n\nCompare les écarts types des deux séries.\n\n```choix\nmelanger: non\n- la série $A$\n- la série $B$\n- les deux séries ont le même écart type\n```",
 			"variables": [
 				{
 					"name": "m",
@@ -196,8 +196,8 @@
 			"correction": {
 				"steps": [
 					"Les deux séries ont la même moyenne : $\\dfrac{ {{eval:4*(m)}} }{4}={{m}}$. Il reste à comparer la dispersion autour de cette moyenne : l'écart type est d'autant plus grand que les écarts à la moyenne sont grands.",
-					"Série $A$ : écarts $({{da1}})$, $({{da2}})$, $({{da3}})$, $({{da4}})$, dont les carrés ont pour somme ${{sa}}$.",
-					"Série $B$ : écarts $({{eb1}})$, $({{eb2}})$, $({{eb3}})$, $({{eb4}})$, dont les carrés ont pour somme ${{sb}}$.",
+					"Série $A$ : écarts ${{da1}}\\ ;\\ {{da2}}\\ ;\\ {{da3}}\\ ;\\ {{da4}}$, dont les carrés ont pour somme ${{sa}}$.",
+					"Série $B$ : écarts ${{eb1}}\\ ;\\ {{eb2}}\\ ;\\ {{eb3}}\\ ;\\ {{eb4}}$, dont les carrés ont pour somme ${{sb}}$.",
 					"{{if:q==1|Les sommes des carrés sont égales, donc les variances (${{sa}}\\div4$) et les écarts types aussi : $\\textcolor{{{color:primary.0}}}{\\text{les deux séries ont le même écart type}}$.|La variance est cette somme divisée par $4$ : la plus grande somme donne le plus grand écart type, c'est $\\textcolor{{{color:primary.0}}}{\\text{la série {{if:sa>sb|A|B}}}}$.}}"
 				]
 			},

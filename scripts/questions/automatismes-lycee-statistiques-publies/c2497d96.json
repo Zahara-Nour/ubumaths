@@ -395,7 +395,7 @@
 			],
 			"correction": {
 				"steps": [
-					"**Moyenne à coefficients.** Avec une dernière note ${{nx}}$ de coefficient ${{co}}$, la moyenne est $\\dfrac{ {{a}}+{{b}}+{{d}}+{{co}}\\times x }{ {{eval:3+(co)}} }$.",
+					"**Moyenne à coefficients.** Avec une dernière note $x$ de coefficient ${{co}}$, la moyenne est $\\dfrac{ {{a}}+{{b}}+{{d}}+{{co}}\\times x }{ {{eval:3+(co)}} }$.",
 					"Somme des coefficients : $3\\times1+{{co}}={{eval:3+(co)}}$. Pour une moyenne de ${{mv}}$, la somme pondérée doit valoir ${{eval:3+(co)}}\\times{{mv}}={{eval:(3+(co))*(mv)}}$.",
 					"Les trois premières notes donnent ${{a}}+{{b}}+{{d}}={{som}}$ : il manque ${{eval:(3+(co))*(mv)}}-{{som}}={{eval:(3+(co))*(mv)-(som)}}$, qui doit venir de la dernière note comptée ${{co}}$ fois.",
 					"$x=\\dfrac{ {{eval:(3+(co))*(mv)-(som)}} }{ {{co}} }=\\textcolor{{{color:primary.0}}}{{{nx}}}$."

@@ -308,49 +308,69 @@ def tirages_v3():
             yield (a1, g1, g2, g3, g4), a
 
 
-def inst3(g, rd, d, pa, pb):
+def cache_v3(rd, hq):
+    """Indice (0 à 4) de la valeur effacée : en bas (0) ; sinon en haut (4) si médianes égales, au milieu (2) sinon."""
+    return 0 if hq == 0 else (4 if rd == 0 else 2)
+
+
+def conditions_v3(a, y, hi):
+    m, x = sum(a) // 5, y[hi]
+    return x != m and x != 2 * m and a[0] != x - m and a[0] != x
+
+
+def inst3(g, rd, hq, d, pa, pb):
     a = serie_a_v2(*g)
     y = serie_b_v3(a, rd, d)
     w = {'a1': g[0], 'g1': g[1], 'g2': g[2], 'g3': g[3], 'g4': g[4]}
     for j in range(5):
         w['a' + str(j + 1)] = a[j]
         w['y' + str(j + 1)] = y[j]
-    w.update({'rd': rd, 'd': d, 'm': sum(a) // 5, 's4': sum(y) - y[0], 'pa': pa, 'pb': pb})
+    hi = cache_v3(rd, hq)
+    w.update({'rd': rd, 'hq': hq, 'hi': hi + 1, 'd': d, 'm': sum(a) // 5, 'xv': y[hi], 's4': sum(y) - y[hi],
+              'pa': pa, 'pb': pb})
     return w
 
 
-def erreurs_v3(a, y):
+def erreurs_v3(a, y, hi):
     m = sum(a) // 5
-    return {'moyenne': m, 'quatre': y[0] - m, 'premiere': a[0]}
+    return {'moyenne': m, 'quatre': y[hi] - m, 'premiere': a[0]}
 
 
 def controle_v3():
-    n = 0
+    n = ecartes = 0
+    positions = {0: 0, 2: 0, 4: 0}
     for g, a in tirages_v3():
-        for rd, d in product((0, 1), (1, 2)):
+        for rd, hq, d in product((0, 1), (0, 1), (1, 2)):
             y = serie_b_v3(a, rd, d)
             assert list(y) == sorted(y) and min(y) > 0 and sum(y) == sum(a), (g, rd, d)
             assert (a[2] != y[2]) == (rd == 1)
-            x = y[0]
-            er = erreurs_v3(a, y)
-            valeurs = [x] + list(er.values())
-            assert len(set(valeurs)) == 4, (g, rd, d, valeurs)
+            hi = cache_v3(rd, hq)
+            x = y[hi]
+            valeurs = [x] + list(erreurs_v3(a, y, hi).values())
+            if not conditions_v3(a, y, hi):
+                ecartes += 1
+                continue
+            assert len(set(valeurs)) == 4, (g, rd, hq, d, valeurs)
+            positions[hi] += 1
             n += 1
-    print(f'N1 v3 : {n} tirages, valeur manquante positive, trois erreurs distinctes de la bonne réponse et entre elles')
+    print(f'N1 v3 : {n} tirages gardés ({ecartes} écartés par les conditions), valeur effacée en bas / au milieu / '
+          f'en haut : {positions[0]} / {positions[2]} / {positions[4]}, trois erreurs distinctes de la bonne réponse')
 
 
 def v3():
     stmt = ('Deux élèves ont noté le nombre de pages lues pendant cinq jours (séries A et B). Dans la série B, '
             'un des nombres est effacé.\n\n'
             '- Série A : $' + liste([val('a' + str(j)) for j in range(1, 6)], ORD5, 'pa') + '$ ; sa moyenne est ${{m}}$.\n'
-            '- Série B : $' + liste(['x'] + [val('y' + str(j)) for j in range(2, 6)], ORD5, 'pb') + '$.\n\n'
+            '- Série B : $' + liste([chaine([('hi==' + str(j), 'x')], val('y' + str(j))) for j in range(1, 6)], ORD5, 'pb') + '$.\n\n'
             'La série B a la même moyenne que la série A. Quelle est la valeur effacée ?\n\n$x = ?$\n\n'
             'Les deux séries ont-elles la même médiane ?\n\n' + choix('oui', 'non'))
+    connues = chaine([('hi==' + str(h), '+'.join(val('y' + str(j)) for j in range(1, 6) if j != h))
+                      for h in range(1, 5)], '+'.join(val('y' + str(j)) for j in range(1, 5)))
     steps = [
         'La série A compte 5 valeurs et sa moyenne est ${{m}}$ : la somme des valeurs vaut '
         '$5 \\times {{m}} = {{eval:5*m}}$. La série B a la même moyenne et le même nombre de valeurs : sa somme vaut aussi ${{eval:5*m}}$.',
-        'Les quatre valeurs connues de B ont pour somme ${{y2}}+{{y3}}+{{y4}}+{{y5}} = {{s4}}$, donc '
-        '$$x = {{eval:5*m}} - {{s4}} = ' + couleur('{{y1}}') + '$$',
+        'Les quatre valeurs connues de B ont pour somme $' + connues + ' = {{s4}}$, donc '
+        '$$x = {{eval:5*m}} - {{s4}} = ' + couleur('{{xv}}') + '$$',
         'On range B : ${{y1}} ; {{y2}} ; {{y3}} ; {{y4}} ; {{y5}}$. La médiane de B est la troisième valeur, '
         '${{y3}}$ ; celle de A est ${{a3}}$ (A rangée : ${{a1}} ; {{a2}} ; {{a3}} ; {{a4}} ; {{a5}}$). '
         + chaine([('rd==0', '**Même médiane : oui.**')], '**Même médiane : non.**'),
@@ -362,7 +382,7 @@ def v3():
          'message': 'Tu as répondu la moyenne elle-même : la valeur effacée n\'est pas la moyenne, c\'est la somme des cinq '
                     'valeurs qui doit valoir cinq fois la moyenne.',
          'label': 'Moyenne donnée'},
-        {'answer': '{{eval:y1-m}}',
+        {'answer': '{{eval:xv-m}}',
          'message': 'Tu as multiplié la moyenne par 4, mais la série compte 5 valeurs : la somme des valeurs doit '
                     'valoir 5 fois la moyenne.',
          'label': 'Multiplié par 4'},
@@ -379,10 +399,13 @@ def v3():
                  calc('y3', chaine([('rd==1', 'a3+d')], 'a3')),
                  calc('y4', 'a4'),
                  calc('y5', chaine([('rd==0', 'a5+d')], 'a5')),
-                 calc('s4', 'y2+y3+y4+y5')]
-    conditions = ['(a1+a2+a3+a4+a5) % 5 == 0', '(a1+a2+a3+a4+a5) != 5*a3']
+                 var('hq', '0..1'),
+                 calc('hi', chaine([('hq==0', '1'), ('rd==0', '5')], '3')),
+                 calc('xv', chaine([('hi==1', 'y1'), ('hi==5', 'y5')], 'y3')),
+                 calc('s4', '5*m-xv')]
+    conditions = ['(a1+a2+a3+a4+a5) % 5 == 0', '(a1+a2+a3+a4+a5) != 5*a3', 'xv != m', 'xv != 2*m', 'a1 != xv-m', 'a1 != xv']
     return variation(stmt, variables, conditions,
-                     [{'expectedAnswer': '{{y1}}', 'expectedErrors': erreurs}, {'expectedAnswer': '{{rd}}'}],
+                     [{'expectedAnswer': '{{xv}}', 'expectedErrors': erreurs}, {'expectedAnswer': '{{rd}}'}],
                      steps, hint)
 
 
@@ -397,17 +420,29 @@ MSG_V3 = ['Tu as répondu la moyenne elle-même : la valeur effacée n\'est pas 
 def specs_v3():
     s = []
     tir = list(tirages_v3())
-    for k, (rd, d, pa, pb) in enumerate([(0, 1, 0, 1), (1, 2, 1, 2), (0, 2, 2, 3), (1, 1, 3, 0)]):
-        g, a = tir[(k * 7 + 3) % len(tir)]
-        w = inst3(g, rd, d, pa, pb)
-        x = w['y1']
-        s.append(spec(f'x = {x}, médiane ' + ('égale' if rd == 0 else 'différente'), 2, w, 'correct', [x, rd]))
+    lieu = {0: 'en bas', 2: 'au milieu', 4: 'en haut'}
+    for k, (rd, hq, d, pa, pb) in enumerate([(0, 0, 1, 0, 1), (1, 1, 2, 1, 2), (0, 1, 2, 2, 3), (1, 0, 1, 3, 0)]):
+        j = k * 7 + 3
+        while True:
+            g, a = tir[j % len(tir)]
+            y = serie_b_v3(a, rd, d)
+            if conditions_v3(a, y, cache_v3(rd, hq)):
+                break
+            j += 1
+        w = inst3(g, rd, hq, d, pa, pb)
+        x = w['xv']
+        s.append(spec(f'x = {x} effacé {lieu[cache_v3(rd, hq)]}, médiane ' + ('égale' if rd == 0 else 'différente'), 2, w, 'correct', [x, rd]))
         s.append(spec('x juste, médiane : mauvaise réponse refusée', 2, w, 'incorrect', [x, 1 - rd]))
-    g, a = tir[5]
-    w = inst3(g, 0, 1, 1, 0)
-    y = serie_b_v3(a, 0, 1)
-    er = erreurs_v3(a, y)
-    s.append(spec('x écrit avec un zéro inutile (x,0) : bonne valeur, forme non optimale', 2, w, 'unoptimal_form', [str(y[0]) + '{,}0', 0], violations=['zeros']))
+    j = 5
+    while True:
+        g, a = tir[j]
+        y = serie_b_v3(a, 0, 1)
+        if conditions_v3(a, y, 4):
+            break
+        j += 1
+    w = inst3(g, 0, 1, 1, 1, 0)
+    er = erreurs_v3(a, y, 4)
+    s.append(spec('x écrit avec un zéro inutile (x,0) : bonne valeur, forme non optimale', 2, w, 'unoptimal_form', [str(y[4]) + '{,}0', 0], violations=['zeros']))
     s.append(spec('Erreur : moyenne donnée', 2, w, 'incorrect', [er['moyenne'], 0], MSG_V3[0]))
     s.append(spec('Erreur : moyenne multipliée par 4', 2, w, 'incorrect', [er['quatre'], 0], MSG_V3[1]))
     s.append(spec('Erreur : première valeur de A', 2, w, 'incorrect', [er['premiere'], 0], MSG_V3[2]))
@@ -470,7 +505,7 @@ def n2v1():
             + courbe('-3 ; 5', T) + '\n\n'
             'Entre {{eval:Y0+k-1}} et {{eval:Y0+k}}, la population a-t-elle augmenté ou diminué ?\n\n'
             + choix('Elle a augmenté.', 'Elle a diminué.') + '\n\n'
-            'De combien de pourcents ?\n\n$?$ %')
+            'De combien de pour cent ?\n\n$?$ %')
     steps = [
         'Le point de {{eval:Y0+k}} donne le taux d\'évolution de la population entre {{eval:Y0+k-1}} et {{eval:Y0+k}} : '
         '$$t = {{eval:r0/2;d}}~\\%$$',
@@ -849,10 +884,15 @@ def n3v2():
             'largeur : c\'est l\'**aire** des rectangles qui est proportionnelle au nombre d\'habitants.\n\n'
             + histogramme() + '\n\n'
             'Combien d\'habitants ont {{s}} ans ou plus ?\n\n$?$ habitants')
+    ligne = lambda j: ('$[{{b' + str(j - 1) + '}} ; {{b' + str(j) + '}}[$ : ${{eval:w' + str(j) + '/10}} \\times {{H' + str(j)
+                       + '}} = {{A' + str(j) + '}}$')
+    detail = chaine([('ks==2', ' ; '.join(ligne(j) for j in range(2, 6))), ('ks==3', ' ; '.join(ligne(j) for j in range(3, 6)))],
+                    ' ; '.join(ligne(j) for j in range(4, 6)))
     steps = [
         'Les habitants de {{s}} ans ou plus sont dans les classes à partir de ${{s}}$ ans. Pour chaque rectangle, on '
         'compte les carreaux de son aire (largeur en carreaux × hauteur en carreaux), puis on les additionne.',
-        'Au total : ${{Tc}}$ carreaux. Chaque carreau représente ${{V}}$ habitants : $${{Tc}} \\times {{V}} = '
+        'Rectangle par rectangle (largeur en carreaux × hauteur en carreaux) : ' + detail + ', soit '
+        '${{Tc}}$ carreaux au total. Chaque carreau représente ${{V}}$ habitants : $${{Tc}} \\times {{V}} = '
         + couleur('{{eval:Tc*V}}') + '$$',
     ]
     hint = ('Plusieurs rectangles sont concernés. Pour chacun, compte les carreaux de son aire (sa largeur compte), '

@@ -39,8 +39,8 @@ Décisions et pièges du lot :
   « un autre repère » (Q1 pour Q3, Q3 pour la médiane...) pour que l'erreur existe pour les trois
   repères tirés ; « ratée de un » est la valeur d'après.
 - P12 (6f3c6c5f, 5e) : v2 températures de 0 h à 20 h toutes les 2 h (11 points), minimum de -4 à 8,
-  amplitude de 8 à 16, minimum et maximum à deux heures différentes, points intérieurs strictement
-  entre les deux. Erreurs : maximum + minimum (signe perdu), maximum seul, écart des heures.
+  amplitude de 8 à 16, minimum et maximum à au moins 6 h d'écart, points intérieurs entre les deux (courbe
+  adoucie : pas de saut de 8 °C ou plus en 2 h ; ordonnées sur une grille de 1 en 1). Erreurs : maximum + minimum (signe perdu), maximum seul, écart des heures.
   Condition minimum != 0 (sinon max + min et max valent l'amplitude). ÉCART À LA FICHE : la case est
   un nombre sans unité, l'unité °C est donnée dans la consigne (comme v0 du modèle).
 
@@ -424,7 +424,7 @@ def verifier_p9_part(nom, v):
 # =============================================================================================
 # b73677c8 — 2-484, comparer deux boîtes à moustaches. P10.
 # =============================================================================================
-# Quatre phrases fixes (`melanger: non`, l'indice de la bonne est la réponse) ; chacune est « sûre »
+# Quatre phrases fixes (choix mélangés ; la réponse est l'indice d'origine de la bonne) ; chacune est « sûre »
 # au sens du quartile (plus petite valeur dont la fréquence cumulée atteint 25, 50, 75 %) :
 #   0 : au moins 75 % de A sont <= la médiane de B           vraie si q3a <= meb
 #   1 : une valeur de B est plus petite que toutes celles de A    vraie si m0b < m0a
@@ -465,7 +465,7 @@ P10_PHRASES = variation(
     'Classe A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\n'
     'Classe B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\n'
     'description: Deux boîtes à moustaches, classes A et B.\n```\n\n'
-    'Quelle phrase est juste ?\n\n```choix\nmelanger: non\n'
+    'Quelle phrase est juste ?\n\n```choix\n'
     + '\n'.join('- ' + p for p in PHRASES_P10) + '\n```',
     P10_VARS,
     [case('{{bonne}}')],
@@ -473,15 +473,16 @@ P10_PHRASES = variation(
         'Classe A : minimum ${{m0a}}$, $Q_1={{q1a}}$, médiane ${{mea}}$, $Q_3={{q3a}}$, maximum '
         '${{mxa}}$. Classe B : minimum ${{m0b}}$, $Q_1={{q1b}}$, médiane ${{meb}}$, $Q_3={{q3b}}$, '
         'maximum ${{mxb}}$.',
-        'Phrase 1 : le troisième quartile de A (${{q3a}}$) ' + verdict('TA', 'ne dépasse pas', 'dépasse')
+        'Phrase « $75\\,\\%$ de A sous la médiane de B » : le troisième quartile de A (${{q3a}}$) ' + verdict('TA', 'ne dépasse pas', 'dépasse')
         + ' la médiane de B (${{meb}}$) : ' + verdict('TA', 'vraie', 'fausse') + '. '
-        'Phrase 2 : le minimum de B (${{m0b}}$) ' + verdict('TB', 'est plus petit que', 'n\'est pas plus petit que')
+        'Phrase sur les minimums : le minimum de B (${{m0b}}$) ' + verdict('TB', 'est plus petit que', 'n\'est pas plus petit que')
         + ' celui de A (${{m0a}}$) : ' + verdict('TB', 'vraie', 'fausse') + '. '
-        'Phrase 3 : le maximum de A (${{mxa}}$) ' + verdict('TC', 'est plus grand que', 'n\'est pas plus grand que')
+        'Phrase sur les maximums : le maximum de A (${{mxa}}$) ' + verdict('TC', 'est plus grand que', 'n\'est pas plus grand que')
         + ' celui de B (${{mxb}}$) : ' + verdict('TC', 'vraie', 'fausse') + '. '
-        'Phrase 4 : le premier quartile de B (${{q1b}}$) ' + verdict('TD', 'est supérieur ou égal à', 'est inférieur à')
+        'Phrase « $75\\,\\%$ de B au-dessus de la médiane de A » : le premier quartile de B (${{q1b}}$) ' + verdict('TD', 'est supérieur ou égal à', 'est inférieur à')
         + ' la médiane de A (${{mea}}$) : ' + verdict('TD', 'vraie', 'fausse') + '.',
-        'La seule phrase juste est la phrase $' + couleur('{{eval:bonne+1}}') + '$.',
+        'La seule phrase juste est : « {{if:TA>0|' + PHRASES_P10[0] + '|{{if:TB>0|' + PHRASES_P10[1]
+        + '|{{if:TC>0|' + PHRASES_P10[2] + '|' + PHRASES_P10[3] + '}}}}}} »',
     ],
     'Pour chaque phrase, repère sur les deux boîtes les deux valeurs qu\'elle compare, puis vérifie-les '
     'une à une.',
@@ -529,7 +530,8 @@ P11_VARS = ([var('a%d' % k, '0|5|10|15') for k in range(8)]
             + [var('a8', 'eval:100-(%s)' % '+'.join('a%d' % k for k in range(8)))]
             + [var('f0', 'eval:a0')]
             + [var('f%d' % k, 'eval:f%d+a%d' % (k - 1, k)) for k in range(1, 9)]
-            + [var('t', '0..2'), var('p', 'eval:25+25*t')]
+            + [var('t', '0..2'), var('p', 'eval:25+25*t'),
+               var('pile', 'eval:' + '+'.join(indic('f%d-50' % k, 0) for k in range(9)))]
             + [var(n, 'eval:' + '+'.join('max(0,min(1,%d-f%d))' % (seuil, k) for k in range(9)))
                for n, seuil in [('qa', 25), ('qb', 50), ('qc', 75)]]
             + [var('rep', 'eval:' + choisir('t', ['qa', 'qb', 'qc'])),
@@ -538,9 +540,9 @@ P11_VARS = ([var('a%d' % k, '0|5|10|15') for k in range(8)]
                var('fprec', 'eval:' + '+'.join('f%d*%s' % (k, indic('rep-1', k)) for k in range(9))),
                var('suivant', 'eval:rep+1')])
 
-MSG_Q_SUIVANT = ('Tu as pris la valeur d\'après. Le repère cherché est la plus petite valeur dont la '
-                 'fréquence cumulée atteint le pourcentage demandé : une barre qui l\'atteint '
-                 'pile convient.')
+MSG_Q_SUIVANT = ('Tu as pris la valeur d\'après. Le repère cherché est la première valeur dont la '
+                 'barre atteint le pourcentage demandé : une barre qui l\'atteint pile convient '
+                 'pour un quartile.')
 MSG_Q_AUTRE = ('Tu as lu un autre repère (un autre quartile ou la médiane). Relis le pourcentage '
                'qui correspond à celui qu\'on te demande.')
 MSG_Q_FREQ = ('Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande '
@@ -579,7 +581,7 @@ P11_BARRES = variation(
     ],
     'Repère le pourcentage demandé sur l\'axe vertical, puis cherche, en partant de la gauche, la '
     'première barre qui l\'atteint.',
-    ['a8 >= 0', 'qb-qa >= 2', 'qc-qb >= 2', 'qc <= 7'],
+    ['a8 >= 0', 'pile*' + indic('t', 1) + ' < 1', 'qb-qa >= 2', 'qc-qb >= 2', 'qc <= 7'],
 )
 
 
@@ -591,6 +593,7 @@ def verifier_p11(nom, v):
             premier_k = next(k for k in range(9) if f[k] >= seuil)
             assert premier_k == w[cle], (f, seuil, w[cle])
         assert w['rep'] == [w['qa'], w['qb'], w['qc']][w['t']]
+        assert not (w['t'] == 1 and 50 in f), 'barre pile à 50 % pour la médiane : %r' % (f,)
     verifier(nom, v, controle=controle)
 
 
@@ -599,7 +602,7 @@ def specs_p11():
     # (tirage choisi, description de la situation)
     cas = [premier(P11_BARRES, lambda w: w['t'] == 0 and w['fv'] == 25)[0],
            premier(P11_BARRES, lambda w: w['t'] == 0 and w['fv'] > 25 and w['rep'] >= 1)[0],
-           premier(P11_BARRES, lambda w: w['t'] == 1 and w['fv'] == 50)[0],
+           premier(P11_BARRES, lambda w: w['t'] == 1 and w['fv'] > 50, sauter=3)[0],
            premier(P11_BARRES, lambda w: w['t'] == 1 and w['fv'] > 50, sauter=30)[0],
            premier(P11_BARRES, lambda w: w['t'] == 2 and w['fv'] == 75, sauter=10)[0],
            premier(P11_BARRES, lambda w: w['t'] == 2 and w['fv'] > 75, sauter=200)[0]]
@@ -634,14 +637,15 @@ def specs_p11():
 
 # a : heure du minimum (indice 0 à 10, toutes les 2 h), b : heure du maximum ; r0 à r10 : hasard
 # des points intérieurs, strictement entre le minimum et le maximum
-P12_VARS = ([var('mn', '-4..8'), var('amp', '8..16'), var('a', '0..10'), var('b', '0..10')]
+P12_VARS = ([var('mn', '-4..8'), var('amp', '8..16'), var('a', '0..10'), var('b', '0..10'),
+             var('L', 'eval:max(1,abs(b-a))')]
             + [var('r%d' % k, '0..59') for k in range(11)]
             + [var('y%d' % k,
-                   'eval:mn+amp*%s+(1-%s)*(1-%s)*(mod(r%d,amp-1)+1)'
-                   % (indic('b-%d' % k, 0), indic('a-%d' % k, 0), indic('b-%d' % k, 0), k))
+                   'eval:mn+amp*%s+(1-%s)*(1-%s)*max(1,min(amp-1,floor((amp*max(0,L-abs(%d-b)))/L)+mod(r%d,3)-1))'
+                   % (indic('b-%d' % k, 0), indic('a-%d' % k, 0), indic('b-%d' % k, 0), k, k))
                for k in range(11)]
             + [var('mx', 'eval:mn+amp'), var('somme', 'eval:mx+mn'), var('ha', 'eval:2*a'),
-               var('hb', 'eval:2*b'), var('heures', 'eval:abs(2*(b-a))')])
+               var('hb', 'eval:2*b'), var('heures', 'eval:2*L')])
 
 MSG_AMP_SOMME = ('Tu as additionné les deux températures. L\'amplitude est un écart : il faut '
                  'soustraire la température minimale à la maximale (attention au signe si elle est '
@@ -653,7 +657,7 @@ MSG_AMP_HEURES = ('Tu as lu des heures sur l\'axe horizontal. Les températures 
 
 P12_TEMPERATURES = variation(
     'Le graphique donne la température, en degrés Celsius, relevée toutes les deux heures au cours '
-    'd\'une journée.\n\n```courbe\nx: -2 ; 22\ny: -6 ; 26\ngrille: 2 ; 2\n'
+    'd\'une journée.\n\n```courbe\nx: -2 ; 22\ny: -6 ; 26\ngrille: 2 ; 1\n'
     'axes: x = Heure (h) ; y = Température (°C)\n'
     'données: ' + ' ; '.join('(%d ; {{y%d}})' % (2 * k, k) for k in range(11)) + '\n'
     'taille: grande\ndescription: Courbe des températures relevées de 0 h à 20 h, toutes les deux '
@@ -676,20 +680,25 @@ P12_TEMPERATURES = variation(
     ],
     'Repère le point le plus haut et le point le plus bas de la courbe, et lis leur température sur '
     'l\'axe vertical : l\'une d\'elles peut être négative.',
-    ['(a-b)*(a-b) > 0', 'mn != 0', 'heures != amp', 'heures != somme', 'heures != mx'],
+    ['L >= 3', 'mn != 0', 'heures != amp', 'heures != somme', 'heures != mx'],
 )
 
 P12_FIXES = {'r%d' % k: 7 * k + 3 for k in range(11)}
+# bruit des points intérieurs (mod 3) : tout à -1, tout à +1, alterné, pour borner les sauts
+P12_BRUITS = [{'r%d' % k: 0 for k in range(11)}, {'r%d' % k: 2 for k in range(11)},
+              {'r%d' % k: k % 3 for k in range(11)}]
 
 
 def verifier_p12(nom, v):
     def controle(w):
         ys = [w['y%d' % k] for k in range(11)]
         assert min(ys) == w['mn'] and max(ys) == w['mx'], ys
-        assert ys.index(min(ys)) == w['a'] and ys.index(max(ys)) == w['b'], ys
-        assert ys.count(min(ys)) == 1 and ys.count(max(ys)) == 1, ys
+        assert ys.index(max(ys)) == w['b'], ys
+        assert ys.count(max(ys)) == 1 and ys[w['a']] == min(ys), ys
         assert -4 <= min(ys) and max(ys) <= 24
-    verifier(nom, v, fixes=P12_FIXES, controle=controle)
+        assert max(abs(ys[k] - ys[k + 1]) for k in range(10)) <= 7, ('saut trop grand', ys)
+    for fixes in [P12_FIXES] + P12_BRUITS:
+        verifier(nom, v, fixes=fixes, controle=controle)
 
 
 def specs_p12():

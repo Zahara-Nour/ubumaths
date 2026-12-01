@@ -474,6 +474,10 @@
 					"expression": "eval:25+25*t"
 				},
 				{
+					"name": "pile",
+					"expression": "eval:(1-min(abs((f0-50)-0),1))+(1-min(abs((f1-50)-0),1))+(1-min(abs((f2-50)-0),1))+(1-min(abs((f3-50)-0),1))+(1-min(abs((f4-50)-0),1))+(1-min(abs((f5-50)-0),1))+(1-min(abs((f6-50)-0),1))+(1-min(abs((f7-50)-0),1))+(1-min(abs((f8-50)-0),1))"
+				},
+				{
 					"name": "qa",
 					"expression": "eval:max(0,min(1,25-f0))+max(0,min(1,25-f1))+max(0,min(1,25-f2))+max(0,min(1,25-f3))+max(0,min(1,25-f4))+max(0,min(1,25-f5))+max(0,min(1,25-f6))+max(0,min(1,25-f7))+max(0,min(1,25-f8))"
 				},
@@ -506,14 +510,20 @@
 					"expression": "eval:rep+1"
 				}
 			],
-			"conditions": ["a8 >= 0", "qb-qa >= 2", "qc-qb >= 2", "qc <= 7"],
+			"conditions": [
+				"a8 >= 0",
+				"pile*(1-min(abs((t)-1),1)) < 1",
+				"qb-qa >= 2",
+				"qc-qb >= 2",
+				"qc <= 7"
+			],
 			"blanks": [
 				{
 					"expectedAnswer": "{{rep}}",
 					"expectedErrors": [
 						{
 							"answer": "{{suivant}}",
-							"message": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient.",
+							"message": "Tu as pris la valeur d'après. Le repère cherché est la première valeur dont la barre atteint le pourcentage demandé : une barre qui l'atteint pile convient pour un quartile.",
 							"label": "Valeur d'après"
 						},
 						{
@@ -908,7 +918,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la première valeur dont la barre atteint le pourcentage demandé : une barre qui l'atteint pile convient pour un quartile."
 			},
 			"answers": ["4"]
 		},
@@ -987,7 +997,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la première valeur dont la barre atteint le pourcentage demandé : une barre qui l'atteint pile convient pour un quartile."
 			},
 			"answers": ["4"]
 		},
@@ -1032,17 +1042,17 @@
 			"answers": ["5"]
 		},
 		{
-			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 (barre pile à 50 %) : 5",
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 40 55 70 75 100 (barre au-dessus de 50 %) : 5",
 			"variationIndex": 4,
 			"variables": {
 				"a0": "0",
 				"a1": "0",
 				"a2": "10",
 				"a3": "15",
-				"a4": "10",
+				"a4": "15",
 				"a5": "15",
-				"a6": "10",
-				"a7": "15",
+				"a6": "15",
+				"a7": "5",
 				"t": "1"
 			},
 			"expected": {
@@ -1051,57 +1061,57 @@
 			"answers": ["5"]
 		},
 		{
-			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 : erreur valeur d'après",
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 40 55 70 75 100 : erreur valeur d'après",
 			"variationIndex": 4,
 			"variables": {
 				"a0": "0",
 				"a1": "0",
 				"a2": "10",
 				"a3": "15",
-				"a4": "10",
+				"a4": "15",
 				"a5": "15",
-				"a6": "10",
-				"a7": "15",
+				"a6": "15",
+				"a7": "5",
 				"t": "1"
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la première valeur dont la barre atteint le pourcentage demandé : une barre qui l'atteint pile convient pour un quartile."
 			},
 			"answers": ["6"]
 		},
 		{
-			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 : erreur hauteur de la barre",
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 40 55 70 75 100 : erreur hauteur de la barre",
 			"variationIndex": 4,
 			"variables": {
 				"a0": "0",
 				"a1": "0",
 				"a2": "10",
 				"a3": "15",
-				"a4": "10",
+				"a4": "15",
 				"a5": "15",
-				"a6": "10",
-				"a7": "15",
+				"a6": "15",
+				"a7": "5",
 				"t": "1"
 			},
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné la hauteur de la barre, une fréquence cumulée en pourcentage. On demande la valeur de la série, lue sous la barre."
 			},
-			"answers": ["50"]
+			"answers": ["55"]
 		},
 		{
-			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 35 50 60 75 100 : erreur autre repère",
+			"description": "Fréquences cumulées : médiane, barres 0 0 10 25 40 55 70 75 100 : erreur autre repère",
 			"variationIndex": 4,
 			"variables": {
 				"a0": "0",
 				"a1": "0",
 				"a2": "10",
 				"a3": "15",
-				"a4": "10",
+				"a4": "15",
 				"a5": "15",
-				"a6": "10",
-				"a7": "15",
+				"a6": "15",
+				"a7": "5",
 				"t": "1"
 			},
 			"expected": {
@@ -1145,7 +1155,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la première valeur dont la barre atteint le pourcentage demandé : une barre qui l'atteint pile convient pour un quartile."
 			},
 			"answers": ["6"]
 		},
@@ -1224,7 +1234,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la première valeur dont la barre atteint le pourcentage demandé : une barre qui l'atteint pile convient pour un quartile."
 			},
 			"answers": ["8"]
 		},
@@ -1303,7 +1313,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la plus petite valeur dont la fréquence cumulée atteint le pourcentage demandé : une barre qui l'atteint pile convient."
+				"expectedErrorMessage": "Tu as pris la valeur d'après. Le repère cherché est la première valeur dont la barre atteint le pourcentage demandé : une barre qui l'atteint pile convient pour un quartile."
 			},
 			"answers": ["8"]
 		},

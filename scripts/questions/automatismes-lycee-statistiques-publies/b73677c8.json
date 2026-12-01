@@ -454,7 +454,7 @@
 			}
 		},
 		{
-			"statement": "Les boîtes à moustaches ci-dessous résument les notes (sur $100$) de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 100, de 5 en 5\ntitre: Note sur 100\nClasse A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\nClasse B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\ndescription: Deux boîtes à moustaches, classes A et B.\n```\n\nQuelle phrase est juste ?\n\n```choix\nmelanger: non\n- Au moins $75\\,\\%$ des notes de la classe A sont inférieures ou égales à la médiane de la classe B.\n- Au moins une note de la classe B est plus petite que toutes les notes de la classe A.\n- Au moins une note de la classe A est plus grande que toutes les notes de la classe B.\n- Au moins $75\\,\\%$ des notes de la classe B sont supérieures ou égales à la médiane de la classe A.\n```",
+			"statement": "Les boîtes à moustaches ci-dessous résument les notes (sur $100$) de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 100, de 5 en 5\ntitre: Note sur 100\nClasse A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\nClasse B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\ndescription: Deux boîtes à moustaches, classes A et B.\n```\n\nQuelle phrase est juste ?\n\n```choix\n- Au moins $75\\,\\%$ des notes de la classe A sont inférieures ou égales à la médiane de la classe B.\n- Au moins une note de la classe B est plus petite que toutes les notes de la classe A.\n- Au moins une note de la classe A est plus grande que toutes les notes de la classe B.\n- Au moins $75\\,\\%$ des notes de la classe B sont supérieures ou égales à la médiane de la classe A.\n```",
 			"variables": [
 				{
 					"name": "m0a",
@@ -558,8 +558,8 @@
 			"correction": {
 				"steps": [
 					"Classe A : minimum ${{m0a}}$, $Q_1={{q1a}}$, médiane ${{mea}}$, $Q_3={{q3a}}$, maximum ${{mxa}}$. Classe B : minimum ${{m0b}}$, $Q_1={{q1b}}$, médiane ${{meb}}$, $Q_3={{q3b}}$, maximum ${{mxb}}$.",
-					"Phrase 1 : le troisième quartile de A (${{q3a}}$) {{if:TA>0|ne dépasse pas|dépasse}} la médiane de B (${{meb}}$) : {{if:TA>0|vraie|fausse}}. Phrase 2 : le minimum de B (${{m0b}}$) {{if:TB>0|est plus petit que|n'est pas plus petit que}} celui de A (${{m0a}}$) : {{if:TB>0|vraie|fausse}}. Phrase 3 : le maximum de A (${{mxa}}$) {{if:TC>0|est plus grand que|n'est pas plus grand que}} celui de B (${{mxb}}$) : {{if:TC>0|vraie|fausse}}. Phrase 4 : le premier quartile de B (${{q1b}}$) {{if:TD>0|est supérieur ou égal à|est inférieur à}} la médiane de A (${{mea}}$) : {{if:TD>0|vraie|fausse}}.",
-					"La seule phrase juste est la phrase $\\textcolor{{{color:primary.0}}}{{{eval:bonne+1}}}$."
+					"Phrase « $75\\,\\%$ de A sous la médiane de B » : le troisième quartile de A (${{q3a}}$) {{if:TA>0|ne dépasse pas|dépasse}} la médiane de B (${{meb}}$) : {{if:TA>0|vraie|fausse}}. Phrase sur les minimums : le minimum de B (${{m0b}}$) {{if:TB>0|est plus petit que|n'est pas plus petit que}} celui de A (${{m0a}}$) : {{if:TB>0|vraie|fausse}}. Phrase sur les maximums : le maximum de A (${{mxa}}$) {{if:TC>0|est plus grand que|n'est pas plus grand que}} celui de B (${{mxb}}$) : {{if:TC>0|vraie|fausse}}. Phrase « $75\\,\\%$ de B au-dessus de la médiane de A » : le premier quartile de B (${{q1b}}$) {{if:TD>0|est supérieur ou égal à|est inférieur à}} la médiane de A (${{mea}}$) : {{if:TD>0|vraie|fausse}}.",
+					"La seule phrase juste est : « {{if:TA>0|Au moins $75\\,\\%$ des notes de la classe A sont inférieures ou égales à la médiane de la classe B.|{{if:TB>0|Au moins une note de la classe B est plus petite que toutes les notes de la classe A.|{{if:TC>0|Au moins une note de la classe A est plus grande que toutes les notes de la classe B.|Au moins $75\\,\\%$ des notes de la classe B sont supérieures ou égales à la médiane de la classe A.}}}}}} »"
 				]
 			},
 			"hint": "Pour chaque phrase, repère sur les deux boîtes les deux valeurs qu'elle compare, puis vérifie-les une à une."

@@ -254,14 +254,14 @@
 			"correction": {
 				"steps": [
 					"On lit la hauteur de chaque barre : c'est le nombre d'élèves qui ont fait ce nombre d'exercices.",
-					"« {{if:sens==0|au plus|au moins}} ${{s}}$ exercices » : {{if:sens==0|Les barres de $3$ à ${{s}}$ exercices : ${{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}$|Les barres de ${{s}}$ à $10$ exercices : ${{n10}}{{if:s<=9|+{{n9}}}}{{if:s<=8|+{{n8}}}}{{if:s<=7|+{{n7}}}}{{if:s<=6|+{{n6}}}}{{if:s<=5|+{{n5}}}}{{if:s<=4|+{{n4}}}}$}}",
+					"« {{if:sens==0|au plus|au moins}} ${{s}}$ exercices » : {{if:sens==0|Les barres de $3$ à ${{s}}$ exercices : ${{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}$|Les barres de ${{s}}$ à $10$ exercices : ${{if:s==4|{{n4}}|{{if:s<4|+{{n4}}}}}}{{if:s==5|{{n5}}|{{if:s<5|+{{n5}}}}}}{{if:s==6|{{n6}}|{{if:s<6|+{{n6}}}}}}{{if:s==7|{{n7}}|{{if:s<7|+{{n7}}}}}}{{if:s==8|{{n8}}|{{if:s<8|+{{n8}}}}}}{{if:s==9|{{n9}}|{{if:s<9|+{{n9}}}}}}{{if:s==10|{{n10}}|{{if:s<10|+{{n10}}}}}}$}}",
 					"${{if:sens==0|{{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}|{{n10}}{{if:s<=9|+{{n9}}}}{{if:s<=8|+{{n8}}}}{{if:s<=7|+{{n7}}}}{{if:s<=6|+{{n6}}}}{{if:s<=5|+{{n5}}}}{{if:s<=4|+{{n4}}}}}}=\\textcolor{{{color:primary.0}}}{{{R}}}$ élèves."
 				]
 			},
 			"hint": "Repère les barres qui sont concernées par « au plus » ou « au moins » (le nombre cité est-il compris ?), puis additionne leurs hauteurs."
 		},
 		{
-			"statement": "Voici le nombre d'exercices faits par les élèves d'une classe pendant les vacances.\n\n```barres\ntitre: Exercices faits par les élèves\naxes: Exercices faits ; Élèves\n3 = {{n3}}\n4 = {{n4}}\n5 = {{n5}}\n6 = {{n6}}\n7 = {{n7}}\n8 = {{n8}}\n9 = {{n9}}\n10 = {{n10}}\naxe: 0 à 8, de 1 en 1\n```\n\nQuelle proportion des élèves ont fait {{if:sens==0|au plus|au moins}} ${{s}}$ exercices ? Donne la réponse sous la forme d'une fraction irréductible.\n\n$?$",
+			"statement": "Voici le nombre d'exercices faits par les élèves d'une classe pendant les vacances.\n\n```barres\ntitre: Exercices faits par les élèves\naxes: Exercices faits ; Élèves\n3 = {{n3}}\n4 = {{n4}}\n5 = {{n5}}\n6 = {{n6}}\n7 = {{n7}}\n8 = {{n8}}\n9 = {{n9}}\n10 = {{n10}}\naxe: 0 à 8, de 1 en 1\n```\n\nQuelle proportion des élèves ont fait {{if:sens==0|au plus|au moins}} ${{s}}$ exercices ? Donne la réponse sous la forme d'une fraction.\n\n$?$",
 			"variables": [
 				{
 					"name": "n3",
@@ -380,7 +380,6 @@
 			"blanks": [
 				{
 					"expectedAnswer": "\\frac{ {{Rn}} }{ {{Td}} }",
-					"requiredForm": "exactReduced",
 					"expectedErrors": [
 						{
 							"answer": "{{R}}",
@@ -403,8 +402,8 @@
 			"correction": {
 				"steps": [
 					"La proportion est $\\dfrac{\\text{élèves concernés}}{\\text{élèves en tout}}$. Total : ${{n3}}+{{n4}}+{{n5}}+{{n6}}+{{n7}}+{{n8}}+{{n9}}+{{n10}}={{T}}$ élèves.",
-					"« {{if:sens==0|au plus|au moins}} ${{s}}$ exercices » : {{if:sens==0|les barres de $3$ à ${{s}}$ exercices : ${{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}$|les barres de ${{s}}$ à $10$ exercices : ${{n10}}{{if:s<=9|+{{n9}}}}{{if:s<=8|+{{n8}}}}{{if:s<=7|+{{n7}}}}{{if:s<=6|+{{n6}}}}{{if:s<=5|+{{n5}}}}{{if:s<=4|+{{n4}}}}$}} ; en tout ${{R}}$ élèves.",
-					"$\\dfrac{ {{R}} }{ {{T}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Td}} } }}$ : la proportion est $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{Rn}} }{ {{Td}} }}$ (fraction irréductible)."
+					"« {{if:sens==0|au plus|au moins}} ${{s}}$ exercices » : {{if:sens==0|les barres de $3$ à ${{s}}$ exercices : ${{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}$|les barres de ${{s}}$ à $10$ exercices : ${{if:s==4|{{n4}}|{{if:s<4|+{{n4}}}}}}{{if:s==5|{{n5}}|{{if:s<5|+{{n5}}}}}}{{if:s==6|{{n6}}|{{if:s<6|+{{n6}}}}}}{{if:s==7|{{n7}}|{{if:s<7|+{{n7}}}}}}{{if:s==8|{{n8}}|{{if:s<8|+{{n8}}}}}}{{if:s==9|{{n9}}|{{if:s<9|+{{n9}}}}}}{{if:s==10|{{n10}}|{{if:s<10|+{{n10}}}}}}$}} ; en tout ${{R}}$ élèves.",
+					"$\\dfrac{ {{R}} }{ {{T}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Td}} } }}$ : la proportion est $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{Rn}} }{ {{Td}} }}$."
 				]
 			},
 			"hint": "Calcule d'abord combien d'élèves ont répondu en tout, puis combien sont concernés : la proportion les compare."
@@ -934,7 +933,7 @@
 			"answers": ["\\frac{3}{7}"]
 		},
 		{
-			"description": "Barres, au plus 5, total 21 : fraction non réduite refusée",
+			"description": "Barres, au plus 5, total 21 : fraction non réduite, demi-point",
 			"variationIndex": 4,
 			"variables": {
 				"n3": "2",
@@ -949,8 +948,8 @@
 				"sens": "0"
 			},
 			"expected": {
-				"status": "bad_form",
-				"constraintViolations": ["form"]
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
 			},
 			"answers": ["\\frac{9}{21}"]
 		},
@@ -1038,7 +1037,7 @@
 			"answers": ["\\frac{1}{2}"]
 		},
 		{
-			"description": "Barres, au moins 7, total 20 : fraction non réduite refusée",
+			"description": "Barres, au moins 7, total 20 : fraction non réduite, demi-point",
 			"variationIndex": 4,
 			"variables": {
 				"n3": "1",
@@ -1053,30 +1052,10 @@
 				"sens": "1"
 			},
 			"expected": {
-				"status": "bad_form",
-				"constraintViolations": ["form"]
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
 			},
 			"answers": ["\\frac{10}{20}"]
-		},
-		{
-			"description": "Barres, au moins 7, total 20 : écriture décimale 0{,}5 acceptée",
-			"variationIndex": 4,
-			"variables": {
-				"n3": "1",
-				"n4": "4",
-				"n5": "3",
-				"n6": "2",
-				"n7": "3",
-				"n8": "2",
-				"n9": "2",
-				"n10": "3",
-				"s": "7",
-				"sens": "1"
-			},
-			"expected": {
-				"status": "correct"
-			},
-			"answers": ["0{,}5"]
 		},
 		{
 			"description": "Barres, au moins 7, total 20 : erreur effectif au lieu de la proportion",
@@ -1162,26 +1141,6 @@
 			"answers": ["\\frac{17}{20}"]
 		},
 		{
-			"description": "Barres, au moins 4, total 20 : écriture décimale 0{,}85 acceptée",
-			"variationIndex": 4,
-			"variables": {
-				"n3": "3",
-				"n4": "3",
-				"n5": "2",
-				"n6": "4",
-				"n7": "2",
-				"n8": "3",
-				"n9": "2",
-				"n10": "1",
-				"s": "4",
-				"sens": "1"
-			},
-			"expected": {
-				"status": "correct"
-			},
-			"answers": ["0{,}85"]
-		},
-		{
 			"description": "Barres, au moins 4, total 20 : erreur effectif au lieu de la proportion",
 			"variationIndex": 4,
 			"variables": {
@@ -1265,7 +1224,7 @@
 			"answers": ["\\frac{10}{11}"]
 		},
 		{
-			"description": "Barres, au plus 9, total 22 : fraction non réduite refusée",
+			"description": "Barres, au plus 9, total 22 : fraction non réduite, demi-point",
 			"variationIndex": 4,
 			"variables": {
 				"n3": "2",
@@ -1280,8 +1239,8 @@
 				"sens": "0"
 			},
 			"expected": {
-				"status": "bad_form",
-				"constraintViolations": ["form"]
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
 			},
 			"answers": ["\\frac{20}{22}"]
 		},

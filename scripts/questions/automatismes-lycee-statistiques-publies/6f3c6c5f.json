@@ -127,7 +127,7 @@
 			}
 		},
 		{
-			"statement": "Le graphique donne la température, en degrés Celsius, relevée toutes les deux heures au cours d'une journée.\n\n```courbe\nx: -2 ; 22\ny: -6 ; 26\ngrille: 2 ; 2\naxes: x = Heure (h) ; y = Température (°C)\ndonnées: (0 ; {{y0}}) ; (2 ; {{y1}}) ; (4 ; {{y2}}) ; (6 ; {{y3}}) ; (8 ; {{y4}}) ; (10 ; {{y5}}) ; (12 ; {{y6}}) ; (14 ; {{y7}}) ; (16 ; {{y8}}) ; (18 ; {{y9}}) ; (20 ; {{y10}})\ntaille: grande\ndescription: Courbe des températures relevées de 0 h à 20 h, toutes les deux heures.\n```\n\nL'amplitude thermique est l'écart entre la température maximale et la température minimale. Quelle est l'amplitude thermique de cette journée ?\n\n$?~\\unit{°C}$",
+			"statement": "Le graphique donne la température, en degrés Celsius, relevée toutes les deux heures au cours d'une journée.\n\n```courbe\nx: -2 ; 22\ny: -6 ; 26\ngrille: 2 ; 1\naxes: x = Heure (h) ; y = Température (°C)\ndonnées: (0 ; {{y0}}) ; (2 ; {{y1}}) ; (4 ; {{y2}}) ; (6 ; {{y3}}) ; (8 ; {{y4}}) ; (10 ; {{y5}}) ; (12 ; {{y6}}) ; (14 ; {{y7}}) ; (16 ; {{y8}}) ; (18 ; {{y9}}) ; (20 ; {{y10}})\ntaille: grande\ndescription: Courbe des températures relevées de 0 h à 20 h, toutes les deux heures.\n```\n\nL'amplitude thermique est l'écart entre la température maximale et la température minimale. Quelle est l'amplitude thermique de cette journée ?\n\n$?~\\unit{°C}$",
 			"variables": [
 				{
 					"name": "mn",
@@ -144,6 +144,10 @@
 				{
 					"name": "b",
 					"expression": "0..10"
+				},
+				{
+					"name": "L",
+					"expression": "eval:max(1,abs(b-a))"
 				},
 				{
 					"name": "r0",
@@ -191,47 +195,47 @@
 				},
 				{
 					"name": "y0",
-					"expression": "eval:mn+amp*(1-min(abs((b-0)-0),1))+(1-(1-min(abs((a-0)-0),1)))*(1-(1-min(abs((b-0)-0),1)))*(mod(r0,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-0)-0),1))+(1-(1-min(abs((a-0)-0),1)))*(1-(1-min(abs((b-0)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(0-b)))/L)+mod(r0,3)-1))"
 				},
 				{
 					"name": "y1",
-					"expression": "eval:mn+amp*(1-min(abs((b-1)-0),1))+(1-(1-min(abs((a-1)-0),1)))*(1-(1-min(abs((b-1)-0),1)))*(mod(r1,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-1)-0),1))+(1-(1-min(abs((a-1)-0),1)))*(1-(1-min(abs((b-1)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(1-b)))/L)+mod(r1,3)-1))"
 				},
 				{
 					"name": "y2",
-					"expression": "eval:mn+amp*(1-min(abs((b-2)-0),1))+(1-(1-min(abs((a-2)-0),1)))*(1-(1-min(abs((b-2)-0),1)))*(mod(r2,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-2)-0),1))+(1-(1-min(abs((a-2)-0),1)))*(1-(1-min(abs((b-2)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(2-b)))/L)+mod(r2,3)-1))"
 				},
 				{
 					"name": "y3",
-					"expression": "eval:mn+amp*(1-min(abs((b-3)-0),1))+(1-(1-min(abs((a-3)-0),1)))*(1-(1-min(abs((b-3)-0),1)))*(mod(r3,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-3)-0),1))+(1-(1-min(abs((a-3)-0),1)))*(1-(1-min(abs((b-3)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(3-b)))/L)+mod(r3,3)-1))"
 				},
 				{
 					"name": "y4",
-					"expression": "eval:mn+amp*(1-min(abs((b-4)-0),1))+(1-(1-min(abs((a-4)-0),1)))*(1-(1-min(abs((b-4)-0),1)))*(mod(r4,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-4)-0),1))+(1-(1-min(abs((a-4)-0),1)))*(1-(1-min(abs((b-4)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(4-b)))/L)+mod(r4,3)-1))"
 				},
 				{
 					"name": "y5",
-					"expression": "eval:mn+amp*(1-min(abs((b-5)-0),1))+(1-(1-min(abs((a-5)-0),1)))*(1-(1-min(abs((b-5)-0),1)))*(mod(r5,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-5)-0),1))+(1-(1-min(abs((a-5)-0),1)))*(1-(1-min(abs((b-5)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(5-b)))/L)+mod(r5,3)-1))"
 				},
 				{
 					"name": "y6",
-					"expression": "eval:mn+amp*(1-min(abs((b-6)-0),1))+(1-(1-min(abs((a-6)-0),1)))*(1-(1-min(abs((b-6)-0),1)))*(mod(r6,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-6)-0),1))+(1-(1-min(abs((a-6)-0),1)))*(1-(1-min(abs((b-6)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(6-b)))/L)+mod(r6,3)-1))"
 				},
 				{
 					"name": "y7",
-					"expression": "eval:mn+amp*(1-min(abs((b-7)-0),1))+(1-(1-min(abs((a-7)-0),1)))*(1-(1-min(abs((b-7)-0),1)))*(mod(r7,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-7)-0),1))+(1-(1-min(abs((a-7)-0),1)))*(1-(1-min(abs((b-7)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(7-b)))/L)+mod(r7,3)-1))"
 				},
 				{
 					"name": "y8",
-					"expression": "eval:mn+amp*(1-min(abs((b-8)-0),1))+(1-(1-min(abs((a-8)-0),1)))*(1-(1-min(abs((b-8)-0),1)))*(mod(r8,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-8)-0),1))+(1-(1-min(abs((a-8)-0),1)))*(1-(1-min(abs((b-8)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(8-b)))/L)+mod(r8,3)-1))"
 				},
 				{
 					"name": "y9",
-					"expression": "eval:mn+amp*(1-min(abs((b-9)-0),1))+(1-(1-min(abs((a-9)-0),1)))*(1-(1-min(abs((b-9)-0),1)))*(mod(r9,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-9)-0),1))+(1-(1-min(abs((a-9)-0),1)))*(1-(1-min(abs((b-9)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(9-b)))/L)+mod(r9,3)-1))"
 				},
 				{
 					"name": "y10",
-					"expression": "eval:mn+amp*(1-min(abs((b-10)-0),1))+(1-(1-min(abs((a-10)-0),1)))*(1-(1-min(abs((b-10)-0),1)))*(mod(r10,amp-1)+1)"
+					"expression": "eval:mn+amp*(1-min(abs((b-10)-0),1))+(1-(1-min(abs((a-10)-0),1)))*(1-(1-min(abs((b-10)-0),1)))*max(1,min(amp-1,floor((amp*max(0,L-abs(10-b)))/L)+mod(r10,3)-1))"
 				},
 				{
 					"name": "mx",
@@ -251,16 +255,10 @@
 				},
 				{
 					"name": "heures",
-					"expression": "eval:abs(2*(b-a))"
+					"expression": "eval:2*L"
 				}
 			],
-			"conditions": [
-				"(a-b)*(a-b) > 0",
-				"mn != 0",
-				"heures != amp",
-				"heures != somme",
-				"heures != mx"
-			],
+			"conditions": ["L >= 3", "mn != 0", "heures != amp", "heures != somme", "heures != mx"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{amp}}",
@@ -371,7 +369,7 @@
 				"mn": "-4",
 				"amp": "12",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -396,7 +394,7 @@
 				"mn": "-4",
 				"amp": "12",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -422,7 +420,7 @@
 				"mn": "-4",
 				"amp": "12",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -448,7 +446,7 @@
 				"mn": "-4",
 				"amp": "12",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -465,7 +463,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
 			},
-			"answers": ["2"]
+			"answers": ["6"]
 		},
 		{
 			"description": "Amplitude thermique : minimum 4 °C, maximum 13 °C : 9",
@@ -474,7 +472,7 @@
 				"mn": "4",
 				"amp": "9",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -499,7 +497,7 @@
 				"mn": "4",
 				"amp": "9",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -525,7 +523,7 @@
 				"mn": "4",
 				"amp": "9",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -551,7 +549,7 @@
 				"mn": "4",
 				"amp": "9",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -568,7 +566,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
 			},
-			"answers": ["2"]
+			"answers": ["6"]
 		},
 		{
 			"description": "Amplitude thermique : minimum -4 °C, maximum 12 °C : 16",
@@ -577,7 +575,7 @@
 				"mn": "-4",
 				"amp": "16",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -602,7 +600,7 @@
 				"mn": "-4",
 				"amp": "16",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -628,7 +626,7 @@
 				"mn": "-4",
 				"amp": "16",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -654,7 +652,7 @@
 				"mn": "-4",
 				"amp": "16",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -671,7 +669,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
 			},
-			"answers": ["2"]
+			"answers": ["6"]
 		},
 		{
 			"description": "Amplitude thermique : minimum -1 °C, maximum 7 °C : 8",
@@ -679,7 +677,7 @@
 			"variables": {
 				"mn": "-1",
 				"amp": "8",
-				"a": "1",
+				"a": "5",
 				"b": "0",
 				"r0": "3",
 				"r1": "10",
@@ -704,7 +702,7 @@
 			"variables": {
 				"mn": "-1",
 				"amp": "8",
-				"a": "1",
+				"a": "5",
 				"b": "0",
 				"r0": "3",
 				"r1": "10",
@@ -730,7 +728,7 @@
 			"variables": {
 				"mn": "-1",
 				"amp": "8",
-				"a": "1",
+				"a": "5",
 				"b": "0",
 				"r0": "3",
 				"r1": "10",
@@ -756,7 +754,7 @@
 			"variables": {
 				"mn": "-1",
 				"amp": "8",
-				"a": "1",
+				"a": "5",
 				"b": "0",
 				"r0": "3",
 				"r1": "10",
@@ -774,7 +772,7 @@
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu des heures sur l'axe horizontal. Les températures se lisent sur l'axe vertical."
 			},
-			"answers": ["2"]
+			"answers": ["10"]
 		},
 		{
 			"description": "Amplitude thermique : 12 saisi 12,0 : forme non optimale",
@@ -783,7 +781,7 @@
 				"mn": "-4",
 				"amp": "12",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -809,7 +807,7 @@
 				"mn": "-4",
 				"amp": "12",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",
@@ -834,7 +832,7 @@
 				"mn": "-4",
 				"amp": "12",
 				"a": "0",
-				"b": "1",
+				"b": "3",
 				"r0": "3",
 				"r1": "10",
 				"r2": "17",

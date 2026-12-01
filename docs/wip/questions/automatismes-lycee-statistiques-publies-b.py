@@ -539,7 +539,7 @@ P7_MANQUANTE = variation(
         erreur('{{eval:(mv)*(3+(co))/(co);d}}', MSG_P7_SOMME, 'Notes déjà obtenues oubliées'),
     ])],
     [
-        '**Moyenne à coefficients.** Avec une dernière note ${{nx}}$ de coefficient ${{co}}$, la moyenne est '
+        '**Moyenne à coefficients.** Avec une dernière note $x$ de coefficient ${{co}}$, la moyenne est '
         '$\\dfrac{ {{a}}+{{b}}+{{d}}+{{co}}\\times x }{ {{eval:3+(co)}} }$.',
         'Somme des coefficients : $3\\times1+{{co}}={{eval:3+(co)}}$. Pour une moyenne de ${{mv}}$, la somme '
         'pondérée doit valoir ${{eval:3+(co)}}\\times{{mv}}={{eval:(3+(co))*(mv)}}$.',
@@ -593,7 +593,7 @@ P8_BRUTES = variation(
     'Voici deux séries de $4$ valeurs qui ont la **même moyenne**.\n\n'
     '- Série $A$ : $' + liste(['va1', 'va2', 'va3', 'va4'], '\\ ;\\ ') + '$\n'
     '- Série $B$ : $' + liste(['vb1', 'vb2', 'vb3', 'vb4'], '\\ ;\\ ') + '$\n\n'
-    'Quelle série a le plus grand écart type ?\n\n'
+    'Compare les écarts types des deux séries.\n\n'
     + choix_ordre('la série $A$', 'la série $B$', 'les deux séries ont le même écart type'),
     [var('m', '8..15'), var('da1', '-4..4'), var('da2', '-4..4'), var('da3', '-4..4'),
      var('da4', 'eval:-((da1)+(da2)+(da3))'), var('db1', '-4..4'), var('db2', '-4..4'),
@@ -610,9 +610,9 @@ P8_BRUTES = variation(
     [
         'Les deux séries ont la même moyenne : $\\dfrac{ {{eval:4*(m)}} }{4}={{m}}$. Il reste à comparer la dispersion '
         'autour de cette moyenne : l\'écart type est d\'autant plus grand que les écarts à la moyenne sont grands.',
-        'Série $A$ : écarts $({{da1}})$, $({{da2}})$, $({{da3}})$, $({{da4}})$, dont les carrés ont pour somme '
+        'Série $A$ : écarts ${{da1}}\\ ;\\ {{da2}}\\ ;\\ {{da3}}\\ ;\\ {{da4}}$, dont les carrés ont pour somme '
         '${{sa}}$.',
-        'Série $B$ : écarts $({{eb1}})$, $({{eb2}})$, $({{eb3}})$, $({{eb4}})$, dont les carrés ont pour somme '
+        'Série $B$ : écarts ${{eb1}}\\ ;\\ {{eb2}}\\ ;\\ {{eb3}}\\ ;\\ {{eb4}}$, dont les carrés ont pour somme '
         '${{sb}}$.',
         '{{if:q==1|Les sommes des carrés sont égales, donc les variances (${{sa}}\\div4$) et les écarts types aussi : '
         '$' + couleur('\\text{les deux séries ont le même écart type}') + '$.|La variance est cette somme divisée par $4$ : '

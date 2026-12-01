@@ -336,7 +336,7 @@
 			"correction": {
 				"steps": [
 					"Les habitants de {{s}} ans ou plus sont dans les classes à partir de ${{s}}$ ans. Pour chaque rectangle, on compte les carreaux de son aire (largeur en carreaux × hauteur en carreaux), puis on les additionne.",
-					"Au total : ${{Tc}}$ carreaux. Chaque carreau représente ${{V}}$ habitants : $${{Tc}} \\times {{V}} = \\textcolor{{{color:primary.0}}}{{{eval:Tc*V}}}$$"
+					"Rectangle par rectangle (largeur en carreaux × hauteur en carreaux) : {{if:ks==2|$[{{b1}} ; {{b2}}[$ : ${{eval:w2/10}} \\times {{H2}} = {{A2}}$ ; $[{{b2}} ; {{b3}}[$ : ${{eval:w3/10}} \\times {{H3}} = {{A3}}$ ; $[{{b3}} ; {{b4}}[$ : ${{eval:w4/10}} \\times {{H4}} = {{A4}}$ ; $[{{b4}} ; {{b5}}[$ : ${{eval:w5/10}} \\times {{H5}} = {{A5}}$|{{if:ks==3|$[{{b2}} ; {{b3}}[$ : ${{eval:w3/10}} \\times {{H3}} = {{A3}}$ ; $[{{b3}} ; {{b4}}[$ : ${{eval:w4/10}} \\times {{H4}} = {{A4}}$ ; $[{{b4}} ; {{b5}}[$ : ${{eval:w5/10}} \\times {{H5}} = {{A5}}$|$[{{b3}} ; {{b4}}[$ : ${{eval:w4/10}} \\times {{H4}} = {{A4}}$ ; $[{{b4}} ; {{b5}}[$ : ${{eval:w5/10}} \\times {{H5}} = {{A5}}$}}}}, soit ${{Tc}}$ carreaux au total. Chaque carreau représente ${{V}}$ habitants : $${{Tc}} \\times {{V}} = \\textcolor{{{color:primary.0}}}{{{eval:Tc*V}}}$$"
 				]
 			},
 			"hint": "Plusieurs rectangles sont concernés. Pour chacun, compte les carreaux de son aire (sa largeur compte), additionne, puis regarde ce que vaut un carreau."

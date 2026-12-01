@@ -470,11 +470,11 @@
 			"correction": {
 				"steps": [
 					"On range les valeurs dans l'ordre croissant : ${{s1}} ; {{s2}} ; {{s3}} ; {{s4}} ; {{s5}} ; {{s6}} ; {{s7}}{{if:N>=8| ; {{s8}}}}{{if:N>=9| ; {{s9}}}}{{if:N>=10| ; {{s10}}}}$.",
-					"Il y a ${{N}}$ valeurs. ${{if:qq==1|\\dfrac{ {{N}} }{4}|\\dfrac{3 \\times {{N}} }{4}}}={{eval:qq*N/4;d}}$ : on prend la valeur de rang ${{rq}}$ (si le résultat n'est pas entier, on prend le rang entier juste au-dessus).",
+					"La série a ${{N}}$ valeurs. ${{if:qq==1|\\dfrac{ {{N}} }{4}|\\dfrac{3 \\times {{N}} }{4}}}={{eval:qq*N/4;d}}$ : on prend la valeur de rang ${{rq}}$ (le rang est $N/4$ s'il est entier, sinon l'entier juste au-dessus).",
 					"$Q_{{qq}} = \\textcolor{{{color:primary.0}}}{{{Qv}}}$."
 				]
 			},
-			"hint": "Commence par ranger les valeurs dans l'ordre croissant. Puis calcule $\\dfrac{N}{4}$ (ou $\\dfrac{3N}{4}$) et prends le rang entier juste au-dessus."
+			"hint": "La série a ${{N}}$ valeurs. Commence par les ranger dans l'ordre croissant. Puis calcule $\\dfrac{N}{4}$ (ou $\\dfrac{3N}{4}$) : le rang est ce nombre s'il est entier, sinon l'entier juste au-dessus."
 		}
 	],
 	"testSpecs": [

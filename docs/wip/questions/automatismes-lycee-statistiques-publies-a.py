@@ -512,7 +512,8 @@ COND_EXO = ['T >= 20', 'T <= 40', 'R != Ri']
 
 QUESTION_EXO = ('{{if:sens==0|au plus|au moins}} ${{s}}$ exercices')
 SOMME_PLUS = ('${{n3}}' + ''.join('{{if:s>=%d|+{{n%d}}}}' % (j, j) for j in range(4, 10)) + '$')
-SOMME_MOINS = ('${{n10}}' + ''.join('{{if:s<=%d|+{{n%d}}}}' % (j, j) for j in range(9, 3, -1)) + '$')
+SOMME_MOINS_TXT = ''.join('{{if:s==%d|{{n%d}}|{{if:s<%d|+{{n%d}}}}}}' % (j, j, j, j) for j in range(4, 11))
+SOMME_MOINS = '$' + SOMME_MOINS_TXT + '$'
 ETAPE_BARRES = ('{{if:sens==0|Les barres de $3$ à ${{s}}$ exercices : ' + SOMME_PLUS
                 + '|Les barres de ${{s}}$ à $10$ exercices : ' + SOMME_MOINS + '}}')
 
@@ -541,19 +542,19 @@ P3_CUMUL = variation(
 P3_FRACTION = variation(
     'Voici le nombre d\'exercices faits par les élèves d\'une classe pendant les vacances.\n\n'
     + BARRES_EXO + '\n\nQuelle proportion des élèves ont fait ' + QUESTION_EXO
-    + ' ? Donne la réponse sous la forme d\'une fraction irréductible.\n\n$?$',
+    + ' ? Donne la réponse sous la forme d\'une fraction.\n\n$?$',
     VARS_EXO + [var('G', 'eval:gcd(R,T)'), var('Rn', 'eval:R/G'), var('Td', 'eval:T/G')],
     [case('\\frac{ {{Rn}} }{ {{Td}} }', [
         erreur('{{R}}', MSG_P3_EFFECTIF_FRAC, 'Effectif au lieu de la proportion'),
         erreur('\\frac{ {{R}} }{8}', MSG_P3_BARRES, 'Nombre de barres au lieu du total'),
         erreur('\\frac{ {{Ri}} }{ {{T}} }', MSG_P3_SENS, 'Sens inversé'),
-    ], {'requiredForm': 'exactReduced'})],
+    ])],
     [
         'La proportion est $\\dfrac{\\text{élèves concernés}}{\\text{élèves en tout}}$. Total : '
         '${{n3}}+{{n4}}+{{n5}}+{{n6}}+{{n7}}+{{n8}}+{{n9}}+{{n10}}={{T}}$ élèves.',
         '« ' + QUESTION_EXO + ' » : ' + ETAPE_BARRES.replace('Les barres', 'les barres') + ' ; en tout '
         '${{R}}$ élèves.',
-        '$\\dfrac{ {{R}} }{ {{T}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Td}} } }}$ : la proportion est $' + couleur('\\dfrac{ {{Rn}} }{ {{Td}} }') + '$ (fraction irréductible).',
+        '$\\dfrac{ {{R}} }{ {{T}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Td}} } }}$ : la proportion est $' + couleur('\\dfrac{ {{Rn}} }{ {{Td}} }') + '$.',
     ],
     'Calcule d\'abord combien d\'élèves ont répondu en tout, puis combien sont concernés : la '
     'proportion les compare.',
@@ -631,12 +632,9 @@ def specs_p3_exo(fraction):
             out.append(spec('Barres, %s : %d/%d' % (nom, R // g, T // g), 0, v, 'correct',
                             ['\\frac{%d}{%d}' % (R // g, T // g)]))
             if g > 1:
-                out.append(spec('Barres, %s : fraction non réduite refusée' % nom, 0, v, 'bad_form',
-                                ['\\frac{%d}{%d}' % (R, T)]))
-            if all(p in (1, 2, 5) for p in factorisation(T // g)):
-                dec = ('%.6f' % (R / T)).rstrip('0').rstrip('.').replace('.', '{,}')
-                out.append(spec('Barres, %s : écriture décimale %s acceptée' % (nom, dec), 0, v,
-                                'correct', [dec]))
+                out.append(spec('Barres, %s : fraction non réduite, demi-point' % nom, 0, v,
+                                'unoptimal_form', ['\\frac{%d}{%d}' % (R, T)], None,
+                                ['reducedFractions']))
             out += [
                 spec('Barres, %s : erreur effectif au lieu de la proportion' % nom, 0, v,
                      'incorrect', [str(R)], MSG_P3_EFFECTIF_FRAC),
@@ -711,13 +709,14 @@ P4_LISTE = variation(
     [
         'On range les valeurs dans l\'ordre croissant : ${{s1}} ; {{s2}} ; {{s3}} ; {{s4}} ; {{s5}} ; '
         '{{s6}} ; {{s7}}{{if:N>=8| ; {{s8}}}}{{if:N>=9| ; {{s9}}}}{{if:N>=10| ; {{s10}}}}$.',
-        'Il y a ${{N}}$ valeurs. ${{if:qq==1|\\dfrac{ {{N}} }{4}|\\dfrac{3 \\times {{N}} }{4}}}'
-        '={{eval:qq*N/4;d}}$ : on prend la valeur de rang ${{rq}}$ (si le résultat n\'est pas entier, '
-        'on prend le rang entier juste au-dessus).',
+        'La série a ${{N}}$ valeurs. ${{if:qq==1|\\dfrac{ {{N}} }{4}|\\dfrac{3 \\times {{N}} }{4}}}'
+        '={{eval:qq*N/4;d}}$ : on prend la valeur de rang ${{rq}}$ (le rang est $N/4$ '
+        's\'il est entier, sinon l\'entier juste au-dessus).',
         '$Q_{{qq}} = ' + couleur('{{Qv}}') + '$.',
     ],
-    'Commence par ranger les valeurs dans l\'ordre croissant. Puis calcule $\\dfrac{N}{4}$ (ou '
-    '$\\dfrac{3N}{4}$) et prends le rang entier juste au-dessus.',
+    'La série a ${{N}}$ valeurs. Commence par les ranger dans l\'ordre croissant. Puis calcule '
+    '$\\dfrac{N}{4}$ (ou $\\dfrac{3N}{4}$) : le rang est ce nombre s\'il est entier, sinon l\'entier '
+    'juste au-dessus.',
     ['pe != rq', 'pe != mA', 'Qv != Qn'],
 )
 
