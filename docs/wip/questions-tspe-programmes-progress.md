@@ -9,14 +9,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3553 (rangement du lot 4 mergé)._
+_Mis à jour le 2026-12-01, lot 4 rangé en prod, relecture demandée._
 
-- **État** : lots 1-3 publiés. Lot 4 : fichiers (#3550) et migration de rangement (#3553) mergés ;
-  `check:migrations --pr` vert ; seule migration en attente en prod au relevé (`migration list --linked`).
-- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (7 `draft` rangés, un point chacun,
-  `updated_at` inchangé) → relecture `/dev/modeles?statut=draft&titre=Python` → `publier-lot.ts` (simulation, puis
-  David `--publier`). Dernier lot : ensuite clôture du chantier (versement).
-- **En attente de David** : `pnpm db:migrate` (dépôt principal).
+- **État** : lots 1-3 publiés. Lot 4 rangé en prod (`db:migrate` par David, vérifié : 7 `draft`, chacun sur son
+  nœud, un seul point, `updated_at` inchangé).
+- **Prochaine action** : verdict de David sur la relecture → garde des niveaux + `publier-lot.ts --dir
+scripts/questions/tspe-programmes-4` en simulation → David `--publier` → vérifier les 7 `published` → clôture du
+  chantier (versement). Dernier lot.
+- **En attente de David** : relecture `/dev/modeles?statut=draft&titre=Python` (les 7 seuls brouillons « Python »).
 - **Pièges en cours** : `check:migrations --pr` depuis le worktree ; `db:migrate` pousse TOUTES les migrations en
   attente (`migration list --linked` avant).
 - **Worktree / branche** : aucun (rangement mergé ; publication depuis le dépôt principal).
@@ -287,4 +287,6 @@ Q5).
 lot 3 aux données près, aucune règle d'accès, statut et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ;
 prod lue : 7 `draft` sans nœud ni tag, chemins et points actifs).
 
-Mergée (#3553) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé.
+Mergée (#3553) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé. Jouée par David
+(`db:migrate`, 2026-12-01) ; vérifié en prod : 7 `draft`, chacun sur son nœud, un seul point (513, 514, 515, 534,
+535, 536, 624), `updated_at` inchangé.
