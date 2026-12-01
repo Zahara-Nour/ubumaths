@@ -10,8 +10,8 @@
 
 _Mis à jour le 2026-12-01, après #3565._
 
-- **État** : gros lot en cours, quatre agents lancés (§ 6) · **Prochaine action** : rejouer leurs scripts,
-  `code-reviewer` (Opus), essai en base locale, PR des fichiers
+- **État** : gros lot écrit, essai local fait, corrections de la revue Opus en cours chez les auteurs (§ 6)
+  · **Prochaine action** : rejouer, retirer les copies d'essai locales, PR des fichiers
   · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
   `feat/automatismes-lycee-geometrie-lot`.
@@ -79,4 +79,17 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   (nœud de 57c73be1), sans point (hors programme).
 - Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs` (N1), `-publies-a` (P1 à P4),
   `-publies-b` (P5 à P9), `-publies-c` (P10 à P12).
-- Reste : rejeu par moi ; `code-reviewer` (Opus) ; essai en base locale ; PR des fichiers.
+- Rejoué par moi : 13 fichiers « importables » (456 specs), publiés comparés à l'export (préfixe identique,
+  seules `variations` et `testSpecs` changent). 3 + 20 variations.
+- Essai en base locale : 23 copies brouillons « [essai] … vN » (une par variation), 23 aperçus regardés
+  (`pnpm voir --chrome --ordi --compte admin`), 0 erreur de console (seule requête en échec : analytics de
+  Vercel). Corrigé par moi (c7863b2) : fdd849f5 v10-v11 unité de BC coupée et AB sous un trait ; disque, la
+  longueur du diamètre écrite sur la moitié droite (lue comme un rayon) ; valeurs « au centième » sans deux
+  décimales (« ≈ 11 »). ⚠️ Le shell exporte `PUBLIC_SUPABASE_URL` distante : `unset` avant `.env.local`, et
+  serveur par `env -u …` (port 5178).
+- Revue `code-reviewer` (Opus), 2 300 tirages : 0 bloquant. Renvoyé aux auteurs : P1 v8 et P2 v6 acceptent
+  le décimal (fraction exigée) ; N1 « 8 × √3 » à ½ point, écart mal écrit ; P4 v12 largeur > longueur ; P11 v9
+  fraction à ½ point et erreur stockée arrondie ; P7 v3 réponses > 10 000π ; mineurs (P8 fraction non réduite,
+  P5 « côté droit », P1 v9 erreur absurde pour a = 0, P10 v10 « √19 = √19 », P2 v6 phrase qui désamorce
+  le piège, variété de P8 et P9).
+- Reste : rejeu après corrections ; copies d'essai à retirer de la base locale ; PR des fichiers.
