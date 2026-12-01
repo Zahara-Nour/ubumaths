@@ -157,6 +157,10 @@ describe('B7 — un objet en attente', () => {
 		}
 	);
 
+	it('un indice qui porte son nom n’est pas lui', () => {
+		expect(last('g(x) = b x', 'x_g + 1')).not.toContain('En attente');
+	});
+
 	it('une ligne qui ne le cite pas se calcule', () => {
 		expect(last('g(x) = b x', 'sin(0) + 2')).toBe('2');
 	});
@@ -189,6 +193,11 @@ describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
 describe('B9 — les outils de développement restent', () => {
 	it('.tree', () => {
 		expect(last('.tree x^2')).toContain('Superscript');
+	});
+
+	it('.h, raccourci de l’empreinte, garde sa seule ligne', () => {
+		expect(last('.h x+1')).toBe(last('.hash x+1'));
+		expect(last('.h x+1')).toContain('Hash:');
 	});
 
 	it('.parse garde ses lignes LaTeX et Custom', () => {

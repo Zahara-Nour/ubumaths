@@ -3581,6 +3581,10 @@ David : « des défauts / manques à corriger ? » puis « corrige ». Cinq reto
 4. « L'entrée doit être une équation » : accents remis dans `solve.ts` et `solve.command.ts` ;
 5. `src/lib/mathAST/cli/README.md` : les sections de l'ancien terminal sont coupées.
 
+Revue (`code-reviewer`, 2026-12-02) : aucun bloquant. Corrigé : `.h x+1` (raccourci commun à
+l'aide et à l'empreinte) rendait une réponse vide ; un indice (`x_g`) n'est plus pris pour l'objet
+g. Laissé : `a : b = 2` (un rapport égal à 2) est lu comme une courbe.
+
 Laissés pour les étapes C et D, dits à David : `.simplifier` répond « Simplified: 5x » (en
 anglais) ; `.aide` est l'aide du registre ; les genres non lus ; les deux lectures d'une
 définition ; le build de prod non lancé pour `import.meta.env?.DEV`.

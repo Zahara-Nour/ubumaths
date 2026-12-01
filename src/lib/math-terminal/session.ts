@@ -202,7 +202,10 @@ function runCommand(session: TerminalSession, line: string): LineOutcome {
 	const refused = SACK_COMMANDS.get(command);
 	if (refused !== undefined) return { text: refused };
 	const answer = calculate(session, resolved);
-	const text = WRITING_TOOLS.has(command) ? answer : withoutOtherWritings(answer);
+	// `.h x+1` : le raccourci est celui de l'aide ET de l'empreinte, le registre choisit
+	// l'empreinte — une réponse n'est jamais vidée de sa seule ligne
+	const lighter = withoutOtherWritings(answer);
+	const text = WRITING_TOOLS.has(command) || lighter === '' ? answer : lighter;
 	return { text: command === 'help' && rest.length === 0 ? `${SESSION_HELP}\n\n${text}` : text };
 }
 
@@ -261,7 +264,7 @@ function unreadyCitedIn(memory: ObjectMemory, line: string): AtelierObject | nul
 	for (const object of memory.objects) {
 		if (object.status === 'ok') continue;
 		const name = object.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		if (new RegExp(`(?<![A-Za-z\\\\])${name}(?![A-Za-z_0-9])`).test(text)) return object;
+		if (new RegExp(`(?<![A-Za-z_\\\\])${name}(?![A-Za-z_0-9])`).test(text)) return object;
 	}
 	return null;
 }
