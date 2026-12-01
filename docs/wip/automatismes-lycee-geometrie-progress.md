@@ -10,8 +10,8 @@
 
 _Mis à jour le 2026-12-01, après #3565._
 
-- **État** : renvois en prod (#3565), exports du lot faits (§ 6) · **Prochaine action** : gros lot (agents, un script
-  chacun) dans le worktree `-lot`
+- **État** : gros lot fini, revu, rejoué (§ 6) ; PR des fichiers ouverte · **Prochaine action** : merge
+  de la PR, puis worktree `-rangement` et commande `create-questions` à David (chemin absolu)
   · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
   `feat/automatismes-lycee-geometrie-lot`.
@@ -75,5 +75,26 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   nombres de variations identiques à la prod) : `scripts/questions/automatismes-lycee-geometrie-publies/`
   (commit 3ae6bc99d4, non poussé). ⚠️ Export : une lecture Supabase s'arrête à 1 000 lignes ; filtrer par plage
   d'id, pas sur tous les publiés.
-- Reste : rangement de N1 (relevé MCP du nœud de la trigonométrie de 3e), agents `pedagogy-expert` (Sonnet),
-  un script chacun, rejoués par moi ; `code-reviewer` (Opus) ; essai en base locale ; PR des fichiers.
+- Rangement de N1 (relevé MCP) : « Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs »
+  (nœud de 57c73be1), sans point (hors programme).
+- Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs` (N1), `-publies-a` (P1 à P4),
+  `-publies-b` (P5 à P9), `-publies-c` (P10 à P12).
+- Rejoué par moi : 13 fichiers « importables » (456 specs), publiés comparés à l'export (préfixe identique,
+  seules `variations` et `testSpecs` changent). 3 + 20 variations.
+- Essai en base locale : 23 copies brouillons « [essai] … vN » (une par variation), 23 aperçus regardés
+  (`pnpm voir --chrome --ordi --compte admin`), 0 erreur de console (seule requête en échec : analytics de
+  Vercel). Corrigé par moi (c7863b2) : fdd849f5 v10-v11 unité de BC coupée et AB sous un trait ; disque, la
+  longueur du diamètre écrite sur la moitié droite (lue comme un rayon) ; valeurs « au centième » sans deux
+  décimales (« ≈ 11 »). ⚠️ Le shell exporte `PUBLIC_SUPABASE_URL` distante : `unset` avant `.env.local`, et
+  serveur par `env -u …` (port 5178).
+- Revue `code-reviewer` (Opus), 2 300 tirages : 0 bloquant. Renvoyé aux auteurs : P1 v8 et P2 v6 acceptent
+  le décimal (fraction exigée) ; N1 « 8 × √3 » à ½ point, écart mal écrit ; P4 v12 largeur > longueur ; P11 v9
+  fraction à ½ point et erreur stockée arrondie ; P7 v3 réponses > 10 000π ; mineurs (P8 fraction non réduite,
+  P5 « côté droit », P1 v9 erreur absurde pour a = 0, P10 v10 « √19 = √19 », P2 v6 phrase qui désamorce
+  le piège, variété de P8 et P9).
+- Corrigé par les auteurs, rejoué par moi : 13 fichiers importables, 460 specs vertes, préfixes intacts.
+  Écarts gardés : P1 v8 et P2 v6 acceptent le décimal de même valeur (−2,4 pour −12/5) : un motif de forme
+  ne gère qu'un signe, et le signe est tiré (la v1 publiée n'impose aucune forme) ; P7 v3 diamètre de 2 à
+  4 dm (fiche : 2 à 6), pour rester sous 10 000π (11 tirages) ; P8 v7 couples d'unités non rééquilibrés ;
+  P8 erreur « unités non converties » écrite `n/1 π` quand elle est entière (valeur juste).
+- Copies d'essai retirées de la base locale (23 lignes, par id).

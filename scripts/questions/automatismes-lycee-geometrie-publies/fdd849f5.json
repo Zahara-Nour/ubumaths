@@ -1,0 +1,1182 @@
+{
+	"id": "fdd849f5-56b8-4da5-82d8-37f819e3ceaf",
+	"title": "Calcul de l'aire d'un rectangle.",
+	"description": "A partir d'une description",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 15,
+	"status": "published",
+	"shared": {
+		"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+		"conditions": ["a>b"],
+		"correction": {
+			"steps": [
+				"L'aire d'un rectangle de longueur ${{c}}$ et de largeur ${{d}}$ est ${{c}} \\times {{d}} =$ {{solution:html}}."
+			]
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d;[mm^2]}}"
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[mm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[mm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d;[cm^2]}}"
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[cm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[cm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d;[dm^2]}}"
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[dm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[dm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d;[m^2]}}"
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[m]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[m]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d;[dam^2]}}"
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[dam]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[dam]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d;[hm^2]}}"
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[hm]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[hm]"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:c*d;[km^2]}}"
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{c}}$ et de largeur ${{d}}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..11"
+				},
+				{
+					"name": "b",
+					"expression": "1..11!a"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a[km]"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b[km]"
+				}
+			]
+		},
+		{
+			"hint": "Lis la longueur et la largeur sur la figure, puis applique la formule de l'aire.",
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:a*b}}\\unit{cm^2}",
+					"expectedErrors": [
+						{
+							"label": "Périmètre",
+							"answer": "{{eval:2*(a+b)}}\\unit{cm}",
+							"message": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+						},
+						{
+							"label": "Aire en cm",
+							"answer": "{{eval:a*b}}\\unit{cm}",
+							"message": "Une aire s'écrit en $\\unit{cm^2}$, pas en $\\unit{cm}$."
+						},
+						{
+							"label": "Somme",
+							"answer": "{{eval:a+b}}\\unit{cm^2}",
+							"message": "L'aire n'est pas une somme : multiplie la longueur par la largeur."
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire de ce **rectangle** ?\n\n```figure\nfenetre: -1 ; {{eval:a+3}} ; -2 ; {{eval:b+1}}\ndescription: Un rectangle de {{a}} cm de longueur et {{b}} cm de largeur.\n---\nA = point(0, 0, visible=faux)\nB = point({{a}}, 0, visible=faux)\nC = point({{a}}, {{b}}, visible=faux)\nD = point(0, {{b}}, visible=faux)\npolygone(A, B, C, D, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nM = milieu(A, B, visible=faux)\nN = milieu(B, C, visible=faux)\ntexte(M, \"{{a}} cm\", dy=-0.4, ancre=\"haut\")\ntexte(N, \"{{b}} cm\", dx=0.3, ancre=\"gauche\")\n```\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..11"
+				},
+				{
+					"name": "b",
+					"expression": "2..10"
+				}
+			],
+			"conditions": ["a>b"],
+			"correction": {
+				"steps": [
+					"On lit les deux côtés sur la figure : ${{a}}$ cm et ${{b}}$ cm.",
+					"$${{a}}~\\unit{cm} \\times {{b}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:a*b}}~\\unit{cm^2}}$$"
+				]
+			}
+		},
+		{
+			"hint": "Calcule ${{a}} \\times {{eval:10*b+q}}$, puis place la virgule.",
+			"blanks": [
+				{
+					"unit": {
+						"expected": true
+					},
+					"expectedAnswer": "{{eval:a*(10*b+q)/10;d}}\\unit{cm^2}",
+					"expectedErrors": [
+						{
+							"label": "Périmètre",
+							"answer": "{{eval:2*(a+b+q/10);d}}\\unit{cm}",
+							"message": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+						},
+						{
+							"label": "Virgule décalée",
+							"answer": "{{eval:a*(10*b+q)/100;d}}\\unit{cm^2}",
+							"message": "La virgule est mal placée : le résultat a autant de chiffres après la virgule que la largeur, un seul."
+						},
+						{
+							"label": "Partie décimale oubliée dans le produit",
+							"answer": "{{eval:a*b+q/10;d}}\\unit{cm^2}",
+							"message": "Il faut multiplier toute la largeur, la partie après la virgule aussi."
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'aire d'un **rectangle** de longueur ${{a}}~\\unit{cm}$ et de largeur ${{eval:b+q/10;d}}~\\unit{cm}$ ?\n\nL'aire du rectangle est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$${{a}} \\times {{eval:b+q/10;d}} = \\textcolor{{{color:primary.0}}}{{{eval:a*(10*b+q)/10;d}}~\\unit{cm^2}}$$",
+					"Pour calculer : ${{a}} \\times {{eval:10*b+q}} = {{eval:a*(10*b+q)}}$, puis un chiffre après la virgule, comme dans ${{eval:b+q/10;d}}$."
+				]
+			}
+		},
+		{
+			"statement": "Calcule l'aire du quadrilatère $ABCD$ ci-dessous, en $\\unit{cm^2}$.\n\n```figure\nfenetre: -2.5 ; 15.5 ; -1.5 ; 7\naxes: non\ngrille: non\ntaille: moyenne\ndescription: Un quadrilatère ABCD codé : un angle droit en A, deux côtés opposés égaux (un trait) et les deux autres côtés égaux (deux traits). AB mesure {{L}} cm et BC mesure {{w}} mm.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(11, 0, etiquette=\"bas-droite\")\nC = point(11, 5, etiquette=\"haut-droite\")\nD = point(0, 5, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nangle(B, A, D, marque=\"carre\")\nmarque_segment(A, B, traits=1)\nmarque_segment(D, C, traits=1)\nmarque_segment(B, C, traits=2)\nmarque_segment(A, D, traits=2)\ntexte(3, -0.3, \"AB = {{L}} cm\", ancre=\"haut\")\ntexte(11.3, 2.5, \"BC = {{w}} mm\", ancre=\"gauche\")\n```\n\n_La figure n'est pas en vraie grandeur. Les côtés codés de la même façon ont la même longueur._\n\n$\\mathcal{A}=?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "5..12"
+				},
+				{
+					"name": "w",
+					"expression": "20..90"
+				}
+			],
+			"conditions": ["w < 10*L", "20*(L)+2*(w) != (L)*(w)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(L)*(w)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(L)*(w)}}",
+							"message": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier.",
+							"label": "Produit sans conversion"
+						},
+						{
+							"answer": "{{eval:(L)*(w)/100;d}}",
+							"message": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100.",
+							"label": "Millimètres divisés par 100"
+						},
+						{
+							"answer": "{{eval:2*((L)+(w)/10);d}}",
+							"message": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur.",
+							"label": "Périmètre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ a un angle droit et ses côtés opposés sont égaux : c'est un **rectangle**.",
+					"L'aire d'un rectangle est sa longueur multipliée par sa largeur, **dans la même unité**.",
+					"${{w}}~\\unit{mm}=\\textcolor{{{color:primary.1}}}{{{eval:(w)/10;d}}}~\\unit{cm}$ (car $10~\\unit{mm}=1~\\unit{cm}$).",
+					"$$\\mathcal{A}={{L}}\\times\\textcolor{{{color:primary.1}}}{{{eval:(w)/10;d}}}=\\textcolor{{{color:primary.0}}}{{{eval:(L)*(w)/10;d}}}~\\unit{cm^2}$$"
+				]
+			},
+			"hint": "Que peux-tu dire d'un quadrilatère qui a un angle droit et ses côtés opposés égaux ? Les deux longueurs sont dans deux unités différentes : mets-les dans la même."
+		},
+		{
+			"statement": "Calcule l'aire du quadrilatère $ABCD$ ci-dessous, en $\\unit{cm^2}$.\n\n```figure\nfenetre: -2.5 ; 15.5 ; -1.5 ; 7\naxes: non\ngrille: non\ntaille: moyenne\ndescription: Un quadrilatère ABCD et ses diagonales qui se coupent en O. Les quatre segments OA, OB, OC et OD sont codés de la même façon : ils ont la même longueur. AB mesure {{L}} cm et BC mesure {{w}} mm.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(11, 0, etiquette=\"bas-droite\")\nC = point(11, 5, etiquette=\"haut-droite\")\nD = point(0, 5, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = milieu(A, C, etiquette=\"bas\")\nmarque_segment(A, O, traits=1)\nmarque_segment(O, C, traits=1)\nmarque_segment(B, O, traits=1)\nmarque_segment(O, D, traits=1)\ntexte(3, -0.3, \"AB = {{L}} cm\", ancre=\"haut\")\ntexte(11.3, 2.5, \"BC = {{w}} mm\", ancre=\"gauche\")\n```\n\n_La figure n'est pas en vraie grandeur. Les segments codés de la même façon ont la même longueur._\n\n$\\mathcal{A}=?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "5..12"
+				},
+				{
+					"name": "w",
+					"expression": "20..90"
+				}
+			],
+			"conditions": ["w < 10*L", "20*(L)+2*(w) != (L)*(w)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(L)*(w)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(L)*(w)}}",
+							"message": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier.",
+							"label": "Produit sans conversion"
+						},
+						{
+							"answer": "{{eval:(L)*(w)/100;d}}",
+							"message": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100.",
+							"label": "Millimètres divisés par 100"
+						},
+						{
+							"answer": "{{eval:2*((L)+(w)/10);d}}",
+							"message": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur.",
+							"label": "Périmètre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les diagonales de $ABCD$ se coupent en leur milieu $O$ (on a $OA=OC$ et $OB=OD$) et ont la même longueur ($OA=OB$ donc $AC=BD$) : $ABCD$ est un **rectangle**.",
+					"L'aire d'un rectangle est sa longueur multipliée par sa largeur, **dans la même unité**.",
+					"${{w}}~\\unit{mm}=\\textcolor{{{color:primary.1}}}{{{eval:(w)/10;d}}}~\\unit{cm}$ (car $10~\\unit{mm}=1~\\unit{cm}$).",
+					"$$\\mathcal{A}={{L}}\\times\\textcolor{{{color:primary.1}}}{{{eval:(w)/10;d}}}=\\textcolor{{{color:primary.0}}}{{{eval:(L)*(w)/10;d}}}~\\unit{cm^2}$$"
+				]
+			},
+			"hint": "Quel quadrilatère a des diagonales de même longueur qui se coupent en leur milieu ? Les deux longueurs sont dans deux unités différentes : mets-les dans la même."
+		},
+		{
+			"statement": "Un terrain rectangulaire mesure ${{L}}~\\unit{m}$ de long et ${{W}}~\\unit{cm}$ de large.\n\nCalcule son aire, en $\\unit{m^2}$.\n\n$\\mathcal{A}=?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "3..12"
+				},
+				{
+					"name": "w",
+					"expression": "2..9"
+				},
+				{
+					"name": "W",
+					"expression": "eval:100*(w)"
+				}
+			],
+			"conditions": ["w < L", "2*((L)+(w)) != (L)*(w)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(L)*(w)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(L)*(W)}}",
+							"message": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier.",
+							"label": "Produit sans conversion"
+						},
+						{
+							"answer": "{{eval:(L)*(w)*10}}",
+							"message": "Un mètre vaut 100 centimètres : pour passer des centimètres aux mètres, on divise par 100, pas par 10.",
+							"label": "Centimètres divisés par 10"
+						},
+						{
+							"answer": "{{eval:2*((L)+(w))}}",
+							"message": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur.",
+							"label": "Périmètre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un rectangle est sa longueur multipliée par sa largeur, **dans la même unité**.",
+					"${{W}}~\\unit{cm}=\\textcolor{{{color:primary.1}}}{{{w}}}~\\unit{m}$ (car $100~\\unit{cm}=1~\\unit{m}$).",
+					"$$\\mathcal{A}={{L}}\\times\\textcolor{{{color:primary.1}}}{{{w}}}=\\textcolor{{{color:primary.0}}}{{{eval:(L)*(w)}}}~\\unit{m^2}$$"
+				]
+			},
+			"hint": "Les deux longueurs sont dans deux unités différentes : combien de centimètres y a-t-il dans un mètre ? Mets les deux longueurs dans la même unité avant de multiplier."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["40\\unit{mm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "8 mm × 5 mm = 40 mm²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["26\\unit{mm}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "périmètre 26 mm",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}4\\unit{cm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "unité équivalente 0,4 cm²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["40\\unit{cm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "8 cm × 5 cm = 40 cm²",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["40\\unit{dm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "8 dm × 5 dm = 40 dm²",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["40\\unit{m^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "8 m × 5 m = 40 m²",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["40\\unit{dam^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "8 dam × 5 dam = 40 dam²",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["40\\unit{hm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "8 hm × 5 hm = 40 hm²",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["40\\unit{km^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "5"
+			},
+			"description": "8 km × 5 km = 40 km²",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["28\\unit{cm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"description": "Figure 7 × 4 = 28 cm²",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["22\\unit{cm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"description": "Figure : périmètre 22 cm",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["28\\unit{cm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire s'écrit en $\\unit{cm^2}$, pas en $\\unit{cm}$."
+			},
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"description": "Figure : 28 cm",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["11\\unit{cm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire n'est pas une somme : multiplie la longueur par la largeur."
+			},
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"description": "Figure : 11 cm²",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["14{,}4\\unit{cm^2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"q": "4"
+			},
+			"description": "6 × 2,4 = 14,4 cm²",
+			"variationIndex": 8
+		},
+		{
+			"answers": ["1{,}44\\unit{cm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule est mal placée : le résultat a autant de chiffres après la virgule que la largeur, un seul."
+			},
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"q": "4"
+			},
+			"description": "6 × 2,4 : 1,44 cm²",
+			"variationIndex": 8
+		},
+		{
+			"answers": ["12{,}4\\unit{cm^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut multiplier toute la largeur, la partie après la virgule aussi."
+			},
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"q": "4"
+			},
+			"description": "6 × 2,4 : 12,4 cm²",
+			"variationIndex": 8
+		},
+		{
+			"answers": ["16{,}8\\unit{cm}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"q": "4"
+			},
+			"description": "6 × 2,4 : périmètre 16,8 cm",
+			"variationIndex": 8
+		},
+		{
+			"description": "Quadrilatère codé : 8 cm sur 35 mm : 28 cm²",
+			"variationIndex": 9,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["28"]
+		},
+		{
+			"description": "Quadrilatère codé : 8 cm sur 35 mm, erreur produit sans conversion",
+			"variationIndex": 9,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["280"]
+		},
+		{
+			"description": "Quadrilatère codé : 8 cm sur 35 mm, erreur millimètres divisés par 100",
+			"variationIndex": 9,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100."
+			},
+			"answers": ["2.8"]
+		},
+		{
+			"description": "Quadrilatère codé : 8 cm sur 35 mm, erreur périmètre",
+			"variationIndex": 9,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["23"]
+		},
+		{
+			"description": "Quadrilatère codé : 12 cm sur 60 mm : 72 cm²",
+			"variationIndex": 9,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["72"]
+		},
+		{
+			"description": "Quadrilatère codé : 12 cm sur 60 mm, erreur produit sans conversion",
+			"variationIndex": 9,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["720"]
+		},
+		{
+			"description": "Quadrilatère codé : 12 cm sur 60 mm, erreur millimètres divisés par 100",
+			"variationIndex": 9,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100."
+			},
+			"answers": ["7.2"]
+		},
+		{
+			"description": "Quadrilatère codé : 12 cm sur 60 mm, erreur périmètre",
+			"variationIndex": 9,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "Quadrilatère codé : 6 cm sur 20 mm : 12 cm²",
+			"variationIndex": 9,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "Quadrilatère codé : 6 cm sur 20 mm, erreur produit sans conversion",
+			"variationIndex": 9,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["120"]
+		},
+		{
+			"description": "Quadrilatère codé : 6 cm sur 20 mm, erreur millimètres divisés par 100",
+			"variationIndex": 9,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100."
+			},
+			"answers": ["1.2"]
+		},
+		{
+			"description": "Quadrilatère codé : 6 cm sur 20 mm, erreur périmètre",
+			"variationIndex": 9,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Quadrilatère codé : 28 saisi 28,0 : forme non optimale",
+			"variationIndex": 9,
+			"variables": {
+				"L": "8",
+				"w": "50"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["40.0"]
+		},
+		{
+			"description": "Quadrilatère codé : 28 cm² saisi sans zéro inutile",
+			"variationIndex": 9,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["28"]
+		},
+		{
+			"description": "Diagonales codées : 8 cm sur 35 mm : 28 cm²",
+			"variationIndex": 10,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["28"]
+		},
+		{
+			"description": "Diagonales codées : 8 cm sur 35 mm, erreur produit sans conversion",
+			"variationIndex": 10,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["280"]
+		},
+		{
+			"description": "Diagonales codées : 8 cm sur 35 mm, erreur millimètres divisés par 100",
+			"variationIndex": 10,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100."
+			},
+			"answers": ["2.8"]
+		},
+		{
+			"description": "Diagonales codées : 8 cm sur 35 mm, erreur périmètre",
+			"variationIndex": 10,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["23"]
+		},
+		{
+			"description": "Diagonales codées : 12 cm sur 60 mm : 72 cm²",
+			"variationIndex": 10,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["72"]
+		},
+		{
+			"description": "Diagonales codées : 12 cm sur 60 mm, erreur produit sans conversion",
+			"variationIndex": 10,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["720"]
+		},
+		{
+			"description": "Diagonales codées : 12 cm sur 60 mm, erreur millimètres divisés par 100",
+			"variationIndex": 10,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100."
+			},
+			"answers": ["7.2"]
+		},
+		{
+			"description": "Diagonales codées : 12 cm sur 60 mm, erreur périmètre",
+			"variationIndex": 10,
+			"variables": {
+				"L": "12",
+				"w": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "Diagonales codées : 6 cm sur 20 mm : 12 cm²",
+			"variationIndex": 10,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "Diagonales codées : 6 cm sur 20 mm, erreur produit sans conversion",
+			"variationIndex": 10,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["120"]
+		},
+		{
+			"description": "Diagonales codées : 6 cm sur 20 mm, erreur millimètres divisés par 100",
+			"variationIndex": 10,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres : pour passer des millimètres aux centimètres, on divise par 10, pas par 100."
+			},
+			"answers": ["1.2"]
+		},
+		{
+			"description": "Diagonales codées : 6 cm sur 20 mm, erreur périmètre",
+			"variationIndex": 10,
+			"variables": {
+				"L": "6",
+				"w": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Diagonales codées : 28 saisi 28,0 : forme non optimale",
+			"variationIndex": 10,
+			"variables": {
+				"L": "8",
+				"w": "50"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["40.0"]
+		},
+		{
+			"description": "Diagonales codées : 28 cm² saisi sans zéro inutile",
+			"variationIndex": 10,
+			"variables": {
+				"L": "8",
+				"w": "35"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["28"]
+		},
+		{
+			"description": "Terrain : 7 m sur 400 cm : 28 m²",
+			"variationIndex": 11,
+			"variables": {
+				"L": "7",
+				"w": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["28"]
+		},
+		{
+			"description": "Terrain : 7 m sur 400 cm, erreur produit sans conversion",
+			"variationIndex": 11,
+			"variables": {
+				"L": "7",
+				"w": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["2800"]
+		},
+		{
+			"description": "Terrain : 7 m sur 400 cm, erreur centimètres divisés par 10",
+			"variationIndex": 11,
+			"variables": {
+				"L": "7",
+				"w": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre vaut 100 centimètres : pour passer des centimètres aux mètres, on divise par 100, pas par 10."
+			},
+			"answers": ["280"]
+		},
+		{
+			"description": "Terrain : 7 m sur 400 cm, erreur périmètre",
+			"variationIndex": 11,
+			"variables": {
+				"L": "7",
+				"w": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["22"]
+		},
+		{
+			"description": "Terrain : 12 m sur 900 cm : 108 m²",
+			"variationIndex": 11,
+			"variables": {
+				"L": "12",
+				"w": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["108"]
+		},
+		{
+			"description": "Terrain : 12 m sur 900 cm, erreur produit sans conversion",
+			"variationIndex": 11,
+			"variables": {
+				"L": "12",
+				"w": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["10800"]
+		},
+		{
+			"description": "Terrain : 12 m sur 900 cm, erreur centimètres divisés par 10",
+			"variationIndex": 11,
+			"variables": {
+				"L": "12",
+				"w": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre vaut 100 centimètres : pour passer des centimètres aux mètres, on divise par 100, pas par 10."
+			},
+			"answers": ["1080"]
+		},
+		{
+			"description": "Terrain : 12 m sur 900 cm, erreur périmètre",
+			"variationIndex": 11,
+			"variables": {
+				"L": "12",
+				"w": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["42"]
+		},
+		{
+			"description": "Terrain : 3 m sur 200 cm : 6 m²",
+			"variationIndex": 11,
+			"variables": {
+				"L": "3",
+				"w": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "Terrain : 3 m sur 200 cm, erreur produit sans conversion",
+			"variationIndex": 11,
+			"variables": {
+				"L": "3",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux longueurs ne sont pas dans la même unité : convertis la largeur avant de multiplier."
+			},
+			"answers": ["600"]
+		},
+		{
+			"description": "Terrain : 3 m sur 200 cm, erreur centimètres divisés par 10",
+			"variationIndex": 11,
+			"variables": {
+				"L": "3",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre vaut 100 centimètres : pour passer des centimètres aux mètres, on divise par 100, pas par 10."
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Terrain : 3 m sur 200 cm, erreur périmètre",
+			"variationIndex": 11,
+			"variables": {
+				"L": "3",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ça, c'est le périmètre (le tour) ; l'aire est la longueur multipliée par la largeur."
+			},
+			"answers": ["10"]
+		}
+	]
+}

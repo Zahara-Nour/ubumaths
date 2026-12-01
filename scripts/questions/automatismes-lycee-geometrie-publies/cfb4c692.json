@@ -1,0 +1,721 @@
+{
+	"id": "cfb4c692-04d8-4cd9-9849-3b5cb94628e5",
+	"title": "Calculer le périmètre d'un disque",
+	"description": "Calculer le périmètre d'un disque avec 3,14 pour π : 3,14 × D avec le diamètre, 2 × 3,14 × R avec le rayon",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:314*d/100;d}}"
+				}
+			],
+			"statement": "On prend $3.14$ pour $\\pi$.\n\nCalcule le périmètre {{if:c==0|d'une roue|{{if:c==1|d'une assiette|d'un disque}}}} de diamètre ${{d}}~\\unit{cm}$.\n\n$$?~\\text{cm}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				},
+				{
+					"name": "d",
+					"expression": "1..20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Périmètre d'un disque.** Avec le diamètre $D$ : $P = \\pi \\times D$. Avec le rayon $R$ (la moitié du diamètre) : $P = 2 \\times \\pi \\times R$.",
+					"$$P = 3.14 \\times {{d}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Le périmètre vaut environ ${{solution}}~\\unit{cm}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:628*r/100;d}}"
+				}
+			],
+			"statement": "On prend $3.14$ pour $\\pi$.\n\nCalcule le périmètre {{if:c==0|d'une roue|{{if:c==1|d'une assiette|d'un disque}}}} de rayon ${{r}}~\\unit{cm}$.\n\n$$?~\\text{cm}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..2"
+				},
+				{
+					"name": "r",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Périmètre d'un disque.** Avec le diamètre $D$ : $P = \\pi \\times D$. Avec le rayon $R$ (la moitié du diamètre) : $P = 2 \\times \\pi \\times R$.",
+					"$$P = 2 \\times 3.14 \\times {{r}} = 6.28 \\times {{r}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Le périmètre vaut environ ${{solution}}~\\unit{cm}$."
+				]
+			}
+		},
+		{
+			"hint": "Le segment tracé est-il un rayon ou un diamètre ? Choisis la formule qui va avec.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:314*d/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "Diamètre pris pour le rayon",
+							"answer": "{{eval:1256*r/100;d}}",
+							"message": "Tu as pris le diamètre pour le rayon : avec le diamètre, $P = \\pi \\times D$."
+						},
+						{
+							"label": "π × R",
+							"answer": "{{eval:314*r/100;d}}",
+							"message": "Tu as multiplié le rayon par $\\pi$ : c'est le diamètre qu'on multiplie par $\\pi$, soit $2 \\times \\pi \\times R$."
+						},
+						{
+							"label": "Aire",
+							"answer": "{{eval:314*r*r/100;d}}",
+							"message": "Tu as calculé $\\pi \\times R \\times R$ : c'est l'aire du disque, pas son périmètre."
+						}
+					]
+				}
+			],
+			"statement": "On prend $3{,}14$ pour $\\pi$.\n\nCalcule le périmètre de ce disque de centre $O$.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; {{eval:-r-1}} ; {{eval:r+1}}\ndescription: Un disque de centre O ; un segment tracé de longueur {{n}} cm {{if:g==0|va du centre au cercle|passe par le centre et joint deux points du cercle}}.\n---\nO = point(0, 0)\ncercle(O, rayon={{r}}, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nG = point({{eval:-r*g}}, 0, visible=faux)\nH = point({{r}}, 0, visible=faux)\nsegment(G, H, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, 0.5, \"{{n}} cm\")\n```\n\n$$?~\\text{cm}$$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r*(1+g)"
+				}
+			],
+			"conditions": ["r!=4"],
+			"correction": {
+				"steps": [
+					"**Périmètre d'un disque.** Avec le diamètre $D$ : $P = \\pi \\times D$. Avec le rayon $R$ (la moitié du diamètre) : $P = 2 \\times \\pi \\times R$.",
+					"Le segment tracé {{if:g==0|va du centre au cercle : c'est un rayon|passe par le centre : c'est un diamètre}}. Le rayon mesure ${{r}}~\\unit{cm}$, le diamètre ${{d}}~\\unit{cm}$.",
+					"$$P = 3{,}14 \\times {{d}} = \\textcolor{{{color:primary.0}}}{{{eval:314*d/100;d}}}$$",
+					"Le périmètre vaut environ ${{eval:314*d/100;d}}~\\unit{cm}$."
+				]
+			}
+		},
+		{
+			"statement": "Donne la valeur **exacte** du périmètre de ce disque de centre $O$ (en fonction de $\\pi$).\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; {{eval:-r-1}} ; {{eval:r+1}}\ndescription: Un disque de centre O ; un segment tracé de longueur {{n}} cm {{if:g==0|va du centre au cercle|passe par le centre et joint deux points du cercle}}.\n---\nO = point(0, 0)\ncercle(O, rayon={{r}}, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nG = point({{eval:-r*g}}, 0, visible=faux)\nH = point({{r}}, 0, visible=faux)\nsegment(G, H, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r*(1-g)/2;d}}, {{eval:0.5-1.3*g;d}}, \"{{n}} cm\")\n```\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "n",
+					"expression": "eval:r*(1+g)"
+				}
+			],
+			"conditions": ["r != 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*r}}\\pi",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*r}}\\pi",
+							"message": "Tu as compté deux fois le diamètre : avec le diamètre, $P = \\pi \\times D$ ; avec le rayon, $P = 2 \\times \\pi \\times R$.",
+							"label": "Diamètre compté deux fois"
+						},
+						{
+							"answer": "{{eval:r^2}}\\pi",
+							"message": "Tu as calculé $\\pi \\times R \\times R$ : c'est l'aire du disque, pas son périmètre.",
+							"label": "Aire"
+						},
+						{
+							"answer": "{{eval:r}}\\pi",
+							"message": "Tu as multiplié le rayon par $\\pi$ : c'est le diamètre qu'on multiplie par $\\pi$, soit $2 \\times \\pi \\times R$.",
+							"label": "π × R"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Périmètre d'un disque.** Avec le diamètre $D$ : $P = \\pi \\times D$. Avec le rayon $R$ (la moitié du diamètre) : $P = 2 \\times \\pi \\times R$.",
+					"Le segment tracé {{if:g==0|va du centre au cercle : c'est un rayon|passe par le centre : c'est un diamètre}}. Le rayon mesure ${{r}}~\\unit{cm}$, le diamètre ${{d}}~\\unit{cm}$.",
+					"$$P = \\pi \\times {{d}} = \\textcolor{{{color:primary.0}}}{{{eval:2*r}}\\pi~\\unit{cm}}$$",
+					"La valeur exacte du périmètre est ${{eval:2*r}}\\pi~\\unit{cm}$ : on garde $\\pi$, sans valeur approchée."
+				]
+			},
+			"hint": "Le segment tracé est-il un rayon ou un diamètre ? Choisis la formule qui va avec, et garde $\\pi$ dans la réponse."
+		},
+		{
+			"statement": "Voici un demi-disque de centre $O$ et de rayon $R = {{r}}~\\unit{cm}$ ; $D$ est son diamètre.\n\n```figure\nfenetre: {{eval:-r-1}} ; {{eval:r+1}} ; -1.5 ; {{eval:r+1}}\ndescription: Un demi-disque de centre O et de rayon {{r}} cm ; son diamètre est horizontal, en bas.\n---\nO = point(0, 0)\nA = point({{eval:-r}}, 0, visible=faux)\nB = point({{r}}, 0, visible=faux)\narc(O, rayon={{r}}, debut=0, fin=180, couleur=\"noir\", epaisseur=2)\nsegment(A, B, couleur=\"noir\", epaisseur=2)\ntexte({{eval:r/2;d}}, -0.8, \"R = {{r}} cm\")\n```\n\nVoici des valeurs approchées au centième :\n\n- $\\pi \\times R \\approx {{eval:a;d2}}$\n- $\\pi \\times D \\approx {{eval:b;d2}}$\n- $\\pi \\times R^2 \\approx {{eval:c;d2}}$\n- $\\dfrac{\\pi \\times R}{2} \\approx {{eval:q;d2}}$\n\nCertaines de ces valeurs ne servent pas. Sans calculatrice, calcule le périmètre du demi-disque, arrondi au dixième.\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4|5|7|8|10"
+				},
+				{
+					"name": "a",
+					"expression": "eval:round(r*\\pi*100)/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:round(2*r*\\pi*100)/100"
+				},
+				{
+					"name": "c",
+					"expression": "eval:round(r*r*\\pi*100)/100"
+				},
+				{
+					"name": "q",
+					"expression": "eval:round(r*\\pi*50)/100"
+				},
+				{
+					"name": "p",
+					"expression": "eval:round(10*(a+2*r))/10"
+				},
+				{
+					"name": "s1",
+					"expression": "eval:round(10*a)/10"
+				},
+				{
+					"name": "s2",
+					"expression": "eval:round(10*b)/10"
+				},
+				{
+					"name": "s3",
+					"expression": "eval:round(10*(a+r))/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s1;d}}",
+							"message": "Tu as donné seulement la longueur du demi-cercle : le contour du demi-disque comprend aussi le diamètre.",
+							"label": "Diamètre oublié"
+						},
+						{
+							"answer": "{{eval:s2;d}}",
+							"message": "Tu as pris le périmètre du disque entier : le demi-disque n'a que la moitié du cercle, plus son diamètre.",
+							"label": "Cercle entier"
+						},
+						{
+							"answer": "{{eval:s3;d}}",
+							"message": "Le bord rectiligne du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon.",
+							"label": "Rayon au lieu du diamètre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Périmètre d'un demi-disque.** Son contour est fait d'un demi-cercle, de longueur $\\pi \\times R$, et de son diamètre, de longueur $2 \\times R$.",
+					"Parmi les valeurs données, seule $\\pi \\times R \\approx {{eval:a;d2}}$ sert pour le demi-cercle. Le diamètre mesure $2 \\times {{r}} = {{eval:2*r}}~\\unit{cm}$.",
+					"$$P \\approx {{eval:a;d2}} + {{eval:2*r}} = {{eval:a+2*r;d2}} \\approx \\textcolor{{{color:primary.0}}}{{{eval:p;d}}~\\unit{cm}}$$",
+					"Le périmètre du demi-disque vaut environ ${{eval:p;d}}~\\unit{cm}$, au dixième près."
+				]
+			},
+			"hint": "Dessine le contour du demi-disque : de quoi est-il fait ? Cherche, parmi les valeurs données, celle qui donne la longueur du demi-cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["15,7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0",
+				"d": "5"
+			},
+			"description": "Diamètre 5 : 15,7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["78,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0",
+				"d": "5"
+			},
+			"description": "Erreur : 78,5 (3,14 × 5 × 5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["37,68"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1",
+				"d": "12"
+			},
+			"description": "Diamètre 12 : 37,68",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["18,84"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"r": "3"
+			},
+			"description": "Rayon 3 : 18,84",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9,42"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"r": "3"
+			},
+			"description": "Erreur : 9,42 (rayon pris pour diamètre)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["28,26"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"r": "3"
+			},
+			"description": "Erreur : 28,26 (3,14 × 3 × 3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["31{,}4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "10",
+				"g": "0",
+				"n": "5",
+				"r": "5"
+			},
+			"description": "Rayon 5 tracé : 31,4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["31.4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "10",
+				"g": "0",
+				"n": "5",
+				"r": "5"
+			},
+			"description": "Rayon 5 tracé : 31.4 (point) accepté",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["15{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le rayon par $\\pi$ : c'est le diamètre qu'on multiplie par $\\pi$, soit $2 \\times \\pi \\times R$."
+			},
+			"variables": {
+				"d": "10",
+				"g": "0",
+				"n": "5",
+				"r": "5"
+			},
+			"description": "Rayon 5 tracé : 15,7 (π × R)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["78{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\pi \\times R \\times R$ : c'est l'aire du disque, pas son périmètre."
+			},
+			"variables": {
+				"d": "10",
+				"g": "0",
+				"n": "5",
+				"r": "5"
+			},
+			"description": "Rayon 5 tracé : 78,5 (aire)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["43{,}96"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "14",
+				"g": "1",
+				"n": "14",
+				"r": "7"
+			},
+			"description": "Diamètre 14 tracé : 43,96",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["87{,}92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : avec le diamètre, $P = \\pi \\times D$."
+			},
+			"variables": {
+				"d": "14",
+				"g": "1",
+				"n": "14",
+				"r": "7"
+			},
+			"description": "Diamètre 14 tracé : 87,92 (2 × π × D)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["153{,}86"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\pi \\times R \\times R$ : c'est l'aire du disque, pas son périmètre."
+			},
+			"variables": {
+				"d": "14",
+				"g": "1",
+				"n": "14",
+				"r": "7"
+			},
+			"description": "Diamètre 14 tracé : 153,86 (aire)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Rayon 5 tracé : 10π",
+			"variationIndex": 3,
+			"variables": {
+				"g": "0",
+				"r": "5",
+				"d": "10",
+				"n": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10\\pi"]
+		},
+		{
+			"description": "Rayon 5 tracé : π × 10, nombre à écrire en premier",
+			"variationIndex": 3,
+			"variables": {
+				"g": "0",
+				"r": "5",
+				"d": "10",
+				"n": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["numberFirst"]
+			},
+			"answers": ["\\pi\\times10"]
+		},
+		{
+			"description": "Rayon 5 tracé : 20π (diamètre compté deux fois)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "0",
+				"r": "5",
+				"d": "10",
+				"n": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois le diamètre : avec le diamètre, $P = \\pi \\times D$ ; avec le rayon, $P = 2 \\times \\pi \\times R$."
+			},
+			"answers": ["20\\pi"]
+		},
+		{
+			"description": "Rayon 5 tracé : 25π (aire)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "0",
+				"r": "5",
+				"d": "10",
+				"n": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\pi \\times R \\times R$ : c'est l'aire du disque, pas son périmètre."
+			},
+			"answers": ["25\\pi"]
+		},
+		{
+			"description": "Rayon 5 tracé : 5π (π × R)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "0",
+				"r": "5",
+				"d": "10",
+				"n": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le rayon par $\\pi$ : c'est le diamètre qu'on multiplie par $\\pi$, soit $2 \\times \\pi \\times R$."
+			},
+			"answers": ["5\\pi"]
+		},
+		{
+			"description": "Rayon 5 tracé : valeur approchée au lieu de la valeur exacte",
+			"variationIndex": 3,
+			"variables": {
+				"g": "0",
+				"r": "5",
+				"d": "10",
+				"n": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["31{,}4"]
+		},
+		{
+			"description": "Diamètre 14 tracé : 14π",
+			"variationIndex": 3,
+			"variables": {
+				"g": "1",
+				"r": "7",
+				"d": "14",
+				"n": "14"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["14\\pi"]
+		},
+		{
+			"description": "Diamètre 14 tracé : 28π (diamètre compté deux fois)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "1",
+				"r": "7",
+				"d": "14",
+				"n": "14"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois le diamètre : avec le diamètre, $P = \\pi \\times D$ ; avec le rayon, $P = 2 \\times \\pi \\times R$."
+			},
+			"answers": ["28\\pi"]
+		},
+		{
+			"description": "Diamètre 14 tracé : 49π (aire)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "1",
+				"r": "7",
+				"d": "14",
+				"n": "14"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\pi \\times R \\times R$ : c'est l'aire du disque, pas son périmètre."
+			},
+			"answers": ["49\\pi"]
+		},
+		{
+			"description": "Diamètre 14 tracé : 7π (π × R)",
+			"variationIndex": 3,
+			"variables": {
+				"g": "1",
+				"r": "7",
+				"d": "14",
+				"n": "14"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le rayon par $\\pi$ : c'est le diamètre qu'on multiplie par $\\pi$, soit $2 \\times \\pi \\times R$."
+			},
+			"answers": ["7\\pi"]
+		},
+		{
+			"description": "Demi-disque de rayon 4 : 20{,}6",
+			"variationIndex": 4,
+			"variables": {
+				"r": "4",
+				"a": "12.57",
+				"b": "25.13",
+				"c": "50.27",
+				"q": "6.28",
+				"p": "20.6",
+				"s1": "12.6",
+				"s2": "25.1",
+				"s3": "16.6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20{,}6"]
+		},
+		{
+			"description": "Demi-disque de rayon 4 : 12{,}6 (diamètre oublié)",
+			"variationIndex": 4,
+			"variables": {
+				"r": "4",
+				"a": "12.57",
+				"b": "25.13",
+				"c": "50.27",
+				"q": "6.28",
+				"p": "20.6",
+				"s1": "12.6",
+				"s2": "25.1",
+				"s3": "16.6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné seulement la longueur du demi-cercle : le contour du demi-disque comprend aussi le diamètre."
+			},
+			"answers": ["12{,}6"]
+		},
+		{
+			"description": "Demi-disque de rayon 4 : 25{,}1 (cercle entier)",
+			"variationIndex": 4,
+			"variables": {
+				"r": "4",
+				"a": "12.57",
+				"b": "25.13",
+				"c": "50.27",
+				"q": "6.28",
+				"p": "20.6",
+				"s1": "12.6",
+				"s2": "25.1",
+				"s3": "16.6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le périmètre du disque entier : le demi-disque n'a que la moitié du cercle, plus son diamètre."
+			},
+			"answers": ["25{,}1"]
+		},
+		{
+			"description": "Demi-disque de rayon 4 : 16{,}6 (rayon au lieu du diamètre)",
+			"variationIndex": 4,
+			"variables": {
+				"r": "4",
+				"a": "12.57",
+				"b": "25.13",
+				"c": "50.27",
+				"q": "6.28",
+				"p": "20.6",
+				"s1": "12.6",
+				"s2": "25.1",
+				"s3": "16.6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bord rectiligne du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon."
+			},
+			"answers": ["16{,}6"]
+		},
+		{
+			"description": "Demi-disque de rayon 10 : 51{,}4",
+			"variationIndex": 4,
+			"variables": {
+				"r": "10",
+				"a": "31.42",
+				"b": "62.83",
+				"c": "314.16",
+				"q": "15.71",
+				"p": "51.4",
+				"s1": "31.4",
+				"s2": "62.8",
+				"s3": "41.4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["51{,}4"]
+		},
+		{
+			"description": "Demi-disque de rayon 10 : 31{,}4 (diamètre oublié)",
+			"variationIndex": 4,
+			"variables": {
+				"r": "10",
+				"a": "31.42",
+				"b": "62.83",
+				"c": "314.16",
+				"q": "15.71",
+				"p": "51.4",
+				"s1": "31.4",
+				"s2": "62.8",
+				"s3": "41.4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné seulement la longueur du demi-cercle : le contour du demi-disque comprend aussi le diamètre."
+			},
+			"answers": ["31{,}4"]
+		},
+		{
+			"description": "Demi-disque de rayon 10 : 62{,}8 (cercle entier)",
+			"variationIndex": 4,
+			"variables": {
+				"r": "10",
+				"a": "31.42",
+				"b": "62.83",
+				"c": "314.16",
+				"q": "15.71",
+				"p": "51.4",
+				"s1": "31.4",
+				"s2": "62.8",
+				"s3": "41.4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le périmètre du disque entier : le demi-disque n'a que la moitié du cercle, plus son diamètre."
+			},
+			"answers": ["62{,}8"]
+		},
+		{
+			"description": "Demi-disque de rayon 10 : 41{,}4 (rayon au lieu du diamètre)",
+			"variationIndex": 4,
+			"variables": {
+				"r": "10",
+				"a": "31.42",
+				"b": "62.83",
+				"c": "314.16",
+				"q": "15.71",
+				"p": "51.4",
+				"s1": "31.4",
+				"s2": "62.8",
+				"s3": "41.4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bord rectiligne du demi-disque est son diamètre, pas son rayon : il mesure deux fois le rayon."
+			},
+			"answers": ["41{,}4"]
+		}
+	]
+}
