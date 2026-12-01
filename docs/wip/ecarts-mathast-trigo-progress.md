@@ -35,3 +35,7 @@ Les six écarts sont encore vrais (sondes par `runInput`) :
 - L69 : `cos(0,5π)x` → 0 sans étape (`cos(π/2)x` en a deux).
 
 Phase 0 posée à David (message de la session), réponses à recopier ici.
+
+Réponses de David (2026-12-01), une question à la fois :
+
+- **V88** (cas de revue, sans élève) : **(a)** corriger. « sin est impaire » → `−sin(π/6)` (une seule parenthèse), puis valeur remarquable → `−1/2`.
