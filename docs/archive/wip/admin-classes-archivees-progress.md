@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-01, après #3581._
 
-- **État** : correctif écrit, tests verts (unitaires + intégration rouge sans la migration, vert avec) · **Prochaine action** : revues (`code-reviewer` + `security-auditor`), PR, merge, puis `db:migrate` (migration additive, `CREATE OR REPLACE`) · **En attente de David** : rien (question d'accès tranchée) · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-admin-classes-archivees` · `fix/admin-classes-archivees`
+- **État** : clos ; #3581 mergée, migration `20261201203257` jouée en prod (filtre, garde `is_admin` et droits vérifiés en lecture seule) · **Prochaine action** : aucune ; les 6 routes partent en prod au prochain `deploy:prod` (demandé par David seul) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun
 
 ---
 
