@@ -1,7 +1,7 @@
 """Écrit N1 du chantier automatismes-lycee-geometrie dans
 scripts/questions/automatismes-lycee-geometrie-neufs/ (brouillon, jamais publié par ce script).
 
-Fiche validée (docs/wip/automatismes-lycee-geometrie-fiches.md, § Modèle neuf, N1).
+Fiche validée (docs/archive/wip/automatismes-lycee-geometrie/automatismes-lycee-geometrie-fiches.md, § Modèle neuf, N1).
 Modèle de Seconde : grades ["2"], niveau 1, `rangement` écrit dans le fichier (nœud, point nul : hors
 programme, comme h1-enigmes-puissances), ni theme, ni domain, ni subdomain, ni id.
 Forme et règles : docs/pratiques/couvrir-un-niveau.md § 3 bis et § 5.

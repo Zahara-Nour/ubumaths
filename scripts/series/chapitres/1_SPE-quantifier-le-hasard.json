@@ -1,0 +1,1036 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Quantifier le hasard - les probabilités",
+		"id": "c7546180-0422-4526-a2ec-bf0470f3acfe"
+	},
+	"grade": "1_SPE",
+	"niveauxAcceptes": ["2", "1_TECHNO"],
+	"series": [
+		{
+			"title": "1ère Spé · Probabilité conditionnelle · Cours",
+			"series_type": "course",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Probabilité conditionnelle",
+			"part_name": "Probabilités conditionnelles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Traduire un énoncé en notations de probabilités",
+					"templateId": "31096bae-515c-40e9-8305-000c28258afb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition de la probabilité conditionnelle",
+					"templateId": "526ea067-42c0-4eae-82a6-678a503374ca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : énoncer la définition de la probabilité conditionnelle",
+					"templateId": "2d926c62-980a-4f7b-b176-14da96433a43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : « et », « parmi », « sachant »",
+					"templateId": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : probabilité conditionnelle dans un tableau croisé",
+					"templateId": "e4f23d67-02c1-417d-b595-c8a9940e1563",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du produit",
+					"templateId": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la probabilité conditionnelle",
+					"templateId": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : probabilité du contraire sachant A",
+					"templateId": "f1a41dfa-7d8e-42df-817f-fa401c1f0594",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Probabilité conditionnelle · Méthodes",
+			"series_type": "methods",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Probabilité conditionnelle",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
+					"templateId": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?",
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dans un tableau croisé, quelle division ?",
+					"templateId": "2745226e-c500-47f1-9f17-281aeace0a50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle probabilité est demandée ?",
+					"templateId": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un pourcentage, quelle probabilité ?",
+					"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Probabilité conditionnelle · Applications",
+			"series_type": "applications",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Probabilité conditionnelle",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableau croisé : probabilité de A sachant B",
+					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : probabilités conditionnelles sachant A",
+					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : intersection et probabilité d'un événement",
+					"templateId": "cf548ea1-2333-42f8-8d6c-e5af54f2b492",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage",
+					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+					"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Faux positifs : P_M(T) ou P_T(M)",
+					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Arbres pondérés et probabilités totales · Cours",
+			"series_type": "course",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"part_name": "Probabilités conditionnelles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : formule des probabilités totales",
+					"templateId": "699b1aae-eada-468e-af95-25f74aede343",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : ce que porte une branche d'un arbre pondéré",
+					"templateId": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la règle du nœud dans un arbre pondéré",
+					"templateId": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "253004ec-e083-4bfb-b5bd-f10a170db144",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : partition de l'univers",
+					"templateId": "5dc47734-b14b-4ee8-806d-c5d30d9d3cdc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : inverser le conditionnement",
+					"templateId": "b90cefd3-8921-4f56-b763-a6235f367c29",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Arbres pondérés et probabilités totales · Méthodes",
+			"series_type": "methods",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quand utiliser les probabilités totales ?",
+					"templateId": "ca014a7e-30c1-4d41-a2bd-416fb698186c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une probabilité « inverse » (étapes)",
+					"templateId": "209861fb-4b54-4b30-8a54-c264d024d258",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quels chemins additionner ?",
+					"templateId": "57847ca4-227f-4296-ac4f-8acf8af7b1d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : avec trois probabilités, que peut-on retrouver ?",
+					"templateId": "12b902e5-f04e-458f-a2ff-c1ba327e3fab",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Arbres pondérés et probabilités totales · Applications",
+			"series_type": "applications",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un arbre pondéré à partir d'un énoncé",
+					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formule des probabilités totales",
+					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Partition de l'univers",
+					"templateId": "e0520082-84d1-417b-b344-b3bdea05300e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité « inverse » à partir d'un arbre",
+					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver P(A) par la formule des probabilités totales",
+					"templateId": "0bcf9fae-bd15-43c8-94c8-92c1cb1ffa93",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Arbres pondérés et probabilités totales · Problèmes",
+			"series_type": "problems",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?",
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Test de dépistage",
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème à données mélangées : retrouver P_A(B), puis P(B), puis inverser",
+					"templateId": "201e64fd-6964-44a3-b250-51d2ae164e90",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Indépendance · Cours",
+			"series_type": "course",
+			"notion": "indépendance",
+			"notion_node_id": "96c1d264-f14d-4d20-b385-bfc5b4fc131b",
+			"group_name": "Indépendance",
+			"part_name": "Probabilités conditionnelles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Indépendance de deux événements",
+					"templateId": "21f42c7f-82bc-4204-b294-cb9658bcfd8e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : indépendants ou incompatibles ?",
+					"templateId": "f601bd17-4dcc-42fa-b14b-6ed5e32f8607",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : l'indépendance en mots",
+					"templateId": "6d12829c-d1fd-42b5-b2c6-1d4259a7258f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : indépendance et évènements contraires",
+					"templateId": "114abeb8-7b9c-4d46-9d1f-dbffb5e0ffed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comment justifier que deux évènements sont indépendants",
+					"templateId": "e88df3bb-117f-4a9a-aa9e-aa6af3fb5160",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Indépendance · Applications",
+			"series_type": "applications",
+			"notion": "indépendance",
+			"notion_node_id": "96c1d264-f14d-4d20-b385-bfc5b4fc131b",
+			"group_name": "Indépendance",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tester l'indépendance de deux événements",
+					"templateId": "ebe7e788-3fdc-4d48-8429-ecc959f35349",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Indépendance lue sur un tableau d'effectifs",
+					"templateId": "ab35bb06-4828-4574-969b-25364b1d3c04",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'une réunion d'événements indépendants",
+					"templateId": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Épreuves successives · Applications",
+			"series_type": "applications",
+			"notion": "épreuves indépendantes successives",
+			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+			"group_name": "Épreuves successives",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Compléter l'arbre de deux épreuves",
+					"templateId": "fe6f5606-df06-43c5-882f-afbe0430be0a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité lue sur l'arbre",
+					"templateId": "2f4f4ae0-9bfc-43ae-84d3-e2f2c941af46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter le tableau de deux épreuves",
+					"templateId": "82e6baff-f309-47a6-be10-c43acb9a92e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité lue sur le tableau",
+					"templateId": "22332630-20c6-4f63-9929-5c455c62a62d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux épreuves indépendantes : « au moins une fois »",
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Succession de plusieurs épreuves indépendantes",
+					"templateId": "b535b8fd-1ae5-414d-b20d-964936a307f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Répéter une épreuve de Bernoulli",
+					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arbre de trois épreuves de Bernoulli",
+					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilités d'une répétition (n ⩽ 4)",
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Marche aléatoire sur une droite graduée",
+					"templateId": "4bd92a32-9a02-4420-a5e0-3975562135dc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Monte-Carlo · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Monte-Carlo",
+			"part_name": "Probabilités conditionnelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Estimation de π par Monte-Carlo",
+					"templateId": "7652fee6-41c6-4170-b9e7-4a92ef3e40ca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer π par la méthode de Monte-Carlo en Python",
+					"templateId": "4b209669-c7f0-4266-9619-22a02449d2c8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire sous la parabole par Monte-Carlo",
+					"templateId": "e05ecec7-216a-4ab6-89ea-5fd8f09ff731",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer une aire sous une parabole par Monte-Carlo en Python",
+					"templateId": "a58eb1f2-e9e3-40af-ab42-7bd395294a9e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Probabilités conditionnelles · Bilan",
+			"series_type": "review",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"part_name": "Probabilités conditionnelles",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+					"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Faux positifs : P_M(T) ou P_T(M)",
+					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formule des probabilités totales",
+					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité « inverse » à partir d'un arbre",
+					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Test de dépistage",
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tester l'indépendance de deux événements",
+					"templateId": "ebe7e788-3fdc-4d48-8429-ecc959f35349",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'une réunion d'événements indépendants",
+					"templateId": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux épreuves indépendantes : « au moins une fois »",
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilités d'une répétition (n ⩽ 4)",
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Loi d’une variable aléatoire · Cours",
+			"series_type": "course",
+			"notion": "loi d'une variable aléatoire",
+			"notion_node_id": "4e871e12-4abf-4dd3-bea7-933b1d08877b",
+			"group_name": "Loi d’une variable aléatoire",
+			"part_name": "Variables aléatoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "De la phrase à la notation",
+					"templateId": "3bd19f82-85f7-4828-8cac-2a2281642f86",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "De la notation à la phrase",
+					"templateId": "9c04693a-33f3-4c4c-bf1a-ff801b8b15c4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : qu'est-ce qu'une variable aléatoire ?",
+					"templateId": "76c4ffa9-ccf4-4fde-b695-90be73babce9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la somme des probabilités d'une loi vaut 1",
+					"templateId": "6beba468-287f-45ac-a8ec-8ee810e77bec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : calculer P(X ⩽ a) et P(X > a)",
+					"templateId": "acc54a70-55b3-412b-95d1-76a815419a6c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : valeurs possibles d'une variable aléatoire",
+					"templateId": "e7ee2fb2-01b4-4cdf-ad31-7eb9c079627c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Loi d’une variable aléatoire · Applications",
+			"series_type": "applications",
+			"notion": "loi d'une variable aléatoire",
+			"notion_node_id": "4e871e12-4abf-4dd3-bea7-933b1d08877b",
+			"group_name": "Loi d’une variable aléatoire",
+			"part_name": "Variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeurs possibles d'une variable aléatoire",
+					"templateId": "97a4df30-e3e7-4d25-af41-1103a90fea74",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Image d'une issue par une variable aléatoire",
+					"templateId": "477016d2-7316-4454-ab9d-6cd1372241ee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Événements {X = a} et {X ⩽ a}",
+					"templateId": "a362079f-ec81-44c8-84f9-a994048b2f0e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'une valeur de X à partir d'un énoncé",
+					"templateId": "97b3a376-01de-42cd-8297-b0f7937e38f1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la loi de X : tableau à compléter",
+					"templateId": "505ee05a-b19a-4cd3-a409-509d51cf9fbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilités de la loi de X à partir d'un arbre pondéré",
+					"templateId": "d683e906-b1ca-44f0-bed5-8df2a9740b11",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une probabilité dans le tableau de la loi",
+					"templateId": "448894f3-f0e8-459d-91db-fc81433038c2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b",
+					"templateId": "570f91d5-75e6-4af8-b22b-67fae6c4bde1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une loi : une probabilité manquante",
+					"templateId": "b83f1392-a1b1-4c2d-8f04-599b92dbe6c0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une loi : deux probabilités manquantes liées",
+					"templateId": "f3addbe3-7254-483f-a640-0ea75e23dc69",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une loi : trouver le paramètre p",
+					"templateId": "7e9b9b32-0d7a-4bd9-89f3-af0dd3a95431",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Espérance · Cours",
+			"series_type": "course",
+			"notion": "espérance",
+			"notion_node_id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+			"group_name": "Espérance",
+			"part_name": "Variables aléatoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Interpréter une espérance",
+					"templateId": "a3f92832-2daf-4f00-94b5-68b57275e93a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule de l'espérance",
+					"templateId": "1544f4b2-2756-4a41-ad29-66c602cc5db4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition de l'espérance (carte)",
+					"templateId": "3e10cae2-0efb-48ea-afec-5a279bc6b843",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'espérance",
+					"templateId": "74f338e2-5680-4b9c-a46e-8b0ec19ea08a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : linéarité de l'espérance",
+					"templateId": "b2261386-82dc-4751-bfbc-f3b50bf1eb40",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : jeu équitable, favorable ou défavorable",
+					"templateId": "1f4f0d89-07a3-445d-b094-c14acf34c94d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : espérance du gain algébrique",
+					"templateId": "dd10cd26-20b8-4eee-b833-501f06ce841e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : unité et sens de l'espérance",
+					"templateId": "8b09b3ba-f032-487d-b940-7e4986a7c049",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Espérance · Méthodes",
+			"series_type": "methods",
+			"notion": "espérance",
+			"notion_node_id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+			"group_name": "Espérance",
+			"part_name": "Variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : un jeu est-il favorable ?",
+					"templateId": "ee179d98-df0f-43dc-b995-47d2a2cd95e1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver la mise qui rend un jeu équitable",
+					"templateId": "a447767a-9e8b-42a9-861e-c62a4d8ec59c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une espérance (étapes)",
+					"templateId": "52798214-2f70-4d2d-8fbf-fd3462cd591b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : espérance de aX + b, sans la loi",
+					"templateId": "30594039-6df1-49b4-aeb6-419b54774fdc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Espérance · Applications",
+			"series_type": "applications",
+			"notion": "espérance",
+			"notion_node_id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+			"group_name": "Espérance",
+			"part_name": "Variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espérance à partir de la loi",
+					"templateId": "8354a0e7-f707-48e0-ac3d-f43cc5b2e2fa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espérance à partir d'un énoncé",
+					"templateId": "6fbc355c-aca7-4e2e-8a55-78b3a5722e17",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Gain algébrique moyen",
+					"templateId": "eafd17a1-6e78-4bf3-932c-da806ac9d889",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Linéarité de l'espérance",
+					"templateId": "0417223e-923d-4ae2-b25c-89b60f4c7631",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Espérance · Problèmes",
+			"series_type": "problems",
+			"notion": "espérance",
+			"notion_node_id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+			"group_name": "Espérance",
+			"part_name": "Variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Jeu favorable, équitable ou défavorable",
+					"templateId": "0718f490-bfdd-4a62-b78f-b15753c27d8a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Mise rendant un jeu équitable",
+					"templateId": "ad555cb1-c4a2-4390-ad14-6a626b39e0fb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : rentabilité d'une extension de garantie",
+					"templateId": "36f37a30-08d2-4619-ba3e-dc2bed19e8f5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : jeu en deux tirages sans remise",
+					"templateId": "d9f62237-cb09-4b6f-9fb5-96c2a26ad776",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Variance et écart type · Cours",
+			"series_type": "course",
+			"notion": "variance et écart-type",
+			"notion_node_id": "4fc7371b-52a9-4289-8dfd-593c64fd26a6",
+			"group_name": "Variance et écart type",
+			"part_name": "Variables aléatoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Variance et écart type",
+					"templateId": "fba01378-d2d7-4d44-9236-300a5871ef1c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule de König-Huygens",
+					"templateId": "ea2992b4-590f-45ef-a38a-0f18616d234e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : variance et écart type de aX + b",
+					"templateId": "890d10e4-ed8e-4192-8c2e-efde9cee55de",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la variance et l'écart type",
+					"templateId": "d5cf3378-6d2b-471c-b01b-0f64bd93a006",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer la dispersion de deux lois",
+					"templateId": "ec2ccb2b-2b2e-49f2-b1b6-fbca9f6f4e77",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Variance et écart type · Applications",
+			"series_type": "applications",
+			"notion": "variance et écart-type",
+			"notion_node_id": "4fc7371b-52a9-4289-8dfd-593c64fd26a6",
+			"group_name": "Variance et écart type",
+			"part_name": "Variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Variance à partir de la loi",
+					"templateId": "2af6296f-7863-40db-89de-eda542be5e45",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variance par la formule de König-Huygens",
+					"templateId": "58c55bba-b741-4221-b3ce-a28a7e0618f5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écart-type : valeur exacte",
+					"templateId": "bad86bec-f4e9-4b2d-b238-7a7339e3f77f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écart-type : valeur arrondie",
+					"templateId": "35ad8891-e0bc-4666-a7e1-8cf917927f9f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Étudier la fonction x ↦ E((X − x)²)",
+					"templateId": "69b52906-2ba4-4659-b1e2-095109cba676",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Python et simulation · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Variables aléatoires",
+			"notion_node_id": "40a7c860-8472-4303-a39d-34980fa8a200",
+			"group_name": "Python et simulation",
+			"part_name": "Variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espérance avec Python",
+					"templateId": "bc59d5ce-a696-4460-91a3-ad8614de25a7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer le calcul d'une espérance en Python",
+					"templateId": "f526526e-0396-482f-b05c-7e870d9d6876",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variance et écart type avec Python",
+					"templateId": "40caf131-54b9-4748-a5ee-15924d9878f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer le calcul d'une variance et d'un écart type en Python",
+					"templateId": "5f74d207-169e-4692-8c55-df732c440e3a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écart entre la moyenne d'un échantillon et l'espérance",
+					"templateId": "006fce09-52d6-4d8c-87a8-3d4f18a415b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simuler N échantillons : moyenne à moins de 2σ/√n de l'espérance",
+					"templateId": "dacb796f-fee3-462b-82da-21eb3940c96c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "1ère Spé · Variables aléatoires · Bilan",
+			"series_type": "review",
+			"notion": "Variables aléatoires",
+			"notion_node_id": "40a7c860-8472-4303-a39d-34980fa8a200",
+			"part_name": "Variables aléatoires",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Déterminer la loi de X : tableau à compléter",
+					"templateId": "505ee05a-b19a-4cd3-a409-509d51cf9fbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b",
+					"templateId": "570f91d5-75e6-4af8-b22b-67fae6c4bde1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une loi : trouver le paramètre p",
+					"templateId": "7e9b9b32-0d7a-4bd9-89f3-af0dd3a95431",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espérance à partir d'un énoncé",
+					"templateId": "6fbc355c-aca7-4e2e-8a55-78b3a5722e17",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Linéarité de l'espérance",
+					"templateId": "0417223e-923d-4ae2-b25c-89b60f4c7631",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Jeu favorable, équitable ou défavorable",
+					"templateId": "0718f490-bfdd-4a62-b78f-b15753c27d8a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variance à partir de la loi",
+					"templateId": "2af6296f-7863-40db-89de-eda542be5e45",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variance par la formule de König-Huygens",
+					"templateId": "58c55bba-b741-4221-b3ce-a28a7e0618f5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écart-type : valeur arrondie",
+					"templateId": "35ad8891-e0bc-4666-a7e1-8cf917927f9f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

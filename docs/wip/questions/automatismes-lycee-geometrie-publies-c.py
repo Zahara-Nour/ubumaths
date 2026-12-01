@@ -1,7 +1,7 @@
 """Ajoute les variations validées des fiches P10, P11 et P12 à trois modèles publiés exportés de prod
 dans scripts/questions/automatismes-lycee-geometrie-publies/ (chantier automatismes-lycee-geometrie).
 
-Phase 0 : docs/wip/automatismes-lycee-geometrie-fiches.md (validée par le prof). Les variations
+Phase 0 : docs/archive/wip/automatismes-lycee-geometrie/automatismes-lycee-geometrie-fiches.md (validée par le prof). Les variations
 s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de leur variation) ; seuls
 `variations` et `testSpecs` changent, jamais `shared`, `options`, `title`, `level`, `grades`.
 
