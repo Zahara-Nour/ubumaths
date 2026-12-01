@@ -1,21 +1,22 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; prochaine PR : A1 (module de la mémoire des objets)
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 faite (mémoire des objets, liens et états) ; prochaine PR : A2
 ---
 
 ## Reprendre ici
 
 _Mis à jour le 2026-12-01, après #3552._
 
-- **État** : PR « signe au-delà de 100, grande somme en un passage » mergée (#3552) : V162,
-  V163 (barrés au registre) et la phrase de `.résoudre` corrigés. #3540, #3548 et #3552 pas
-  déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** (session neuve, worktree à créer) : PR **A1** du découpage validé
-  (section « Découpage — phase 0 » en fin de journal) — le module neuf de la mémoire des
-  objets : objets, liens, états (`recomputeAll`), à COMPORTEMENT IDENTIQUE ; la classe
-  `Atelier` garde toutes ses méthodes et délègue. Lire d'abord les ADR 0048 et 0049 et la
-  section « Six genres — étude ». Mesurer le glissement d'un curseur avant / après.
+- **État** : PR **A1** ouverte (branche `refactor/registre-reference-memoire-a1`) : les liens,
+  `build` et le recalcul des états sont dans `src/lib/object-memory/object-memory.ts`
+  (`ObjectMemory`, sans Svelte) ; la classe `Atelier` délègue, comportement identique. #3540,
+  #3548 et #3552 pas déployées (aucun `deploy:prod` demandé).
+- **Prochaine action** (session neuve, worktree à créer) : PR **A2** — créer, modifier,
+  renommer, supprimer en cascade passent dans la mémoire (`#create`, `update`, `#rename`,
+  `remove`, `#removeWithDependents`, `#checkedInterval`, `#checkedPieces`, `#letterUse`,
+  `#renamedIn`, `#setSequence`) ; `step` et l'annulation restent à l'Atelier. Lire la section
+  « PR A1 » en fin de journal (ce qui est prêté, ce qui reste). Refaire les deux mesures.
 - **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
   sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
   objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
@@ -54,7 +55,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (retirés au merge de #3552) ; à recréer depuis `origin/main`.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-a1`, retiré au merge de A1 ; A2 : à
+  recréer depuis `origin/main`.
 
 ---
 
@@ -2857,3 +2859,56 @@ devient une coquille (Svelte, cartes, annulation) posée sur la mémoire. Les te
 
 Pièges prévus : la réactivité (aujourd'hui `items[i] = …` sur un tableau `$state`) — mesurer le
 glissement d'un curseur avant / après dès A1 ; une PR = une session.
+
+## PR A1 — la mémoire des objets sort de la classe Atelier (2026-12-01)
+
+Go de David (« go ») sur le découpage validé. Aucune question de comportement.
+
+### Écriture
+
+- **Module neuf** `src/lib/object-memory/object-memory.ts`, classe `ObjectMemory` (1 400 lignes
+  sorties de `atelier.svelte.ts`, 4 575 → 3 300), déplacées par blocs, sans réécriture : `cited`,
+  `#refsOf` et son mémo, `dependents`, `allDependents`, `citedNames`, `citesItself`, `build`,
+  `recomputeAll` et toutes ses passes, `valuesOf`, `intervalValues`, les ensembles à paramètre,
+  les mémos par révision (mesures, arbres, constructions, angles, approchées), `isMiswritten`.
+  Constantes et messages suivis : `CIRCULAR`, `brokenMessage`, `pendingMessage`,
+  `functionAsNumberMessage`, `WRITTEN_ANGLE`, `UNIT_WRITTEN`, `DEFAULT_SLIDER`, `widenedSlider`.
+- **Réactivité : le rangement est PRÊTÉ** (`ObjectStore` : `items`, `revision`). L'Atelier donne
+  des accesseurs vers son tableau `$state` et son compteur (`#ownStore`) ; la mémoire écrit
+  `items[i] = …` sans connaître Svelte, le setter de `revision` appelle toujours
+  `#touchedOutsideStep`. Choix fait seul, parce que c'est le seul qui ne change RIEN au suivi des
+  cartes ; à redire à David (autre voie écartée : la mémoire prévient, l'Atelier recopie — le
+  suivi case par case serait perdu).
+- **Transitoire, jusqu'à A6** : la mémoire garde l'`Atelier` (`#host`, type seul) pour le passer
+  aux calculateurs voisins (`engine.ts`, `construction.ts`, `measures.ts`, `reciprocal.ts`) ; la
+  grille se recalcule par un rappel (`#afterStatuses` → `#recomputeGrid`, jusqu'à A3). Donc une
+  mémoire seule, sans Atelier, ne juge encore que des objets en attente ou vides.
+- La classe `Atelier` garde toutes ses méthodes publiques (délégations) ; aucun test existant
+  modifié. Test neuf `src/lib/object-memory/__tests__/sans-ecran.test.ts` : aucun fichier du
+  module ne charge Svelte (import, `export … from`, `import()`, sous-dossiers).
+
+### Mesures (figure de 24 objets, un cran du curseur `a`)
+
+|                                                | avant (`origin/main`) | après                 |
+| ---------------------------------------------- | --------------------- | --------------------- |
+| node, 400 crans, médiane (3 passes)            | 4,49 · 4,51 · 4,46 ms | 4,52 · 4,50 · 4,69 ms |
+| Chromium, `slideTo` (`banc-curseur`, 3 passes) | 6,7 · 6,8 · 6,8 ms    | 6,7 · 6,6 · 6,8 ms    |
+| Chromium, rendu compris                        | 13,2 · 13,0 · 13,2 ms | 13,5 · 13,2 · 13,4 ms |
+
+### Revue et vérifications
+
+- `code-reviewer` (Opus) : aucune différence de comportement (1 421 lignes retirées retrouvées
+  une à une, aucun état en double, ordre d'initialisation, setter de `revision`, proxy `$state`,
+  523 modules chargés sans Svelte). Corrigé : garde du test trop étroite (regex, sous-dossiers),
+  titre du test du rangement trop large, six commentaires renvoyant à des membres partis.
+- `check:incremental` 0 erreur, cliquet tenu ; 8 047 tests serveur de `src/lib/atelier`, 1 005
+  tests navigateur (`src/lib/components/atelier`, `src/lib/atelier`). Suite serveur entière :
+  4 échecs sous charge (`ci-integration-empreinte`, `ci-integration-exclusions`,
+  `ci-lint-fichiers`, `answer-complexity-corpus`), verts rejoués seuls.
+- À l'écran : `pnpm test:verifs` sur 8 fichiers de l'Atelier (géométrie, cartes, calcul,
+  intervalle à paramètre, réciproque, annuler, suites, morceaux), ordi-chrome : 109 passées,
+  **2 en échec, À L'IDENTIQUE sur `origin/main`** (ancien fichier remis le temps du test), donc pas
+  de cette PR, non touchées, à dire à David : `atelier-cartes.spec.ts:66` (#1305 : « sur » tapé
+  dans une carte rend `x^2\text{sur}[0;+\infty[` au lieu de `x^2sur[0;+\infty[`) et
+  `atelier-fonctions-par-morceaux.spec.ts:84` (`x+1 pour x!=1,5 pour x=1` : « Je n'ai pas su lire
+  la condition »).
