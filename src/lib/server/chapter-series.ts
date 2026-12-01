@@ -65,6 +65,9 @@ export interface ChapterSeriesSource {
 	items: SeriesItem[] | null;
 	seriesType?: SeriesType | null;
 	notion?: { id: string; name: string } | null;
+	notionPart?: { id: string; name: string } | null;
+	groupName?: string | null;
+	partName?: string | null;
 }
 
 // Constantes
@@ -105,7 +108,10 @@ export function toChapterSeries(
 		// Lien RELATIF : la même page sert l'élève connecté, sans origine à deviner.
 		launchHref: lisible ? buildSeriesLink('', lisible, { mode: form }) : null,
 		seriesType: series?.seriesType ?? null,
-		notion: series?.notion ?? null
+		notion: series?.notion ?? null,
+		notionPart: series?.notionPart ?? null,
+		groupName: series?.groupName ?? null,
+		partName: series?.partName ?? null
 	};
 }
 
@@ -139,7 +145,7 @@ export async function listChapterSeries(
 	const seriesIds = [...new Set(links.map((l) => l.series_id))];
 	const { data: series, error: seriesError } = await supabase
 		.from('series')
-		.select('id, title, items, series_type, notion_node_id')
+		.select('id, title, items, series_type, notion_node_id, group_name, part_name')
 		.in('id', seriesIds);
 
 	if (seriesError) {
@@ -156,7 +162,7 @@ export async function listChapterSeries(
 	}
 
 	const read = readStoredSeriesMany(series ?? []);
-	const notions = await readNotionNames(
+	const notions = await readNotions(
 		(series ?? []).map((s) => s.notion_node_id),
 		supabase
 	);
@@ -165,38 +171,76 @@ export async function listChapterSeries(
 		data: links.map((l) => {
 			const s = parId.get(l.series_id);
 			if (!s) return toChapterSeries(l, undefined);
-			const name = s.notion_node_id ? notions.get(s.notion_node_id) : undefined;
+			const notion = s.notion_node_id ? notions.get(s.notion_node_id) : undefined;
 			return toChapterSeries(l, {
 				title: s.title,
 				items: read.get(s.id) ?? null,
 				seriesType: toSeriesType(s.series_type),
-				notion: s.notion_node_id && name ? { id: s.notion_node_id, name } : null
+				notion: notion ? { id: notion.id, name: notion.name } : null,
+				notionPart: notion?.part ?? null,
+				groupName: s.group_name,
+				partName: s.part_name
 			});
 		}),
 		error: null
 	};
 }
 
+/** Une notion lue dans l'arbre, avec la notion (niveau notion) qui la contient. */
+type NotionRead = { id: string; name: string; part: { id: string; name: string } | null };
+
 /**
- * Noms des notions des séries (bloc « Je vérifie que j'ai compris »). Une
- * lecture en échec ne fait pas tomber le chapitre : les séries restent, sans
+ * Notions des séries (bloc « Je vérifie que j'ai compris »), avec, pour chacune,
+ * la notion de niveau notion qui la contient (la partie par défaut) : elle-même
+ * pour une notion, sa parente pour une sous-notion, aucune pour une branche.
+ * Une lecture en échec ne fait pas tomber le chapitre : les séries restent, sans
  * notion (rangées dans « Plusieurs notions »), et l'échec se journalise.
  */
-async function readNotionNames(
+async function readNotions(
 	nodeIds: readonly (string | null)[],
 	supabase: SupabaseClient<Database>
-): Promise<Map<string, string>> {
+): Promise<Map<string, NotionRead>> {
 	const ids = [...new Set(nodeIds.filter((id): id is string => id !== null))];
 	if (ids.length === 0) return new Map();
 	const { data, error } = await supabase
 		.from('classification_nodes')
-		.select('id, name')
+		.select('id, name, kind, parent_id')
 		.in('id', ids);
 	if (error) {
 		logger.error('[listChapterSeries] Notions illisibles :', error);
 		return new Map();
 	}
-	return new Map((data ?? []).map((node) => [node.id, node.name]));
+	const nodes = data ?? [];
+
+	// Les parentes des sous-notions, en une seule lecture de plus.
+	const parentIds = [
+		...new Set(
+			nodes.flatMap((node) => (node.kind === 'subnotion' && node.parent_id ? [node.parent_id] : []))
+		)
+	];
+	const parents = new Map<string, { id: string; name: string }>();
+	if (parentIds.length > 0) {
+		const { data: parentRows, error: parentError } = await supabase
+			.from('classification_nodes')
+			.select('id, name')
+			.in('id', parentIds);
+		if (parentError) {
+			// Sans parente, la sous-notion reste rangée, mais sans partie par défaut.
+			logger.error('[listChapterSeries] Notions parentes illisibles :', parentError);
+		}
+		for (const row of parentRows ?? []) parents.set(row.id, { id: row.id, name: row.name });
+	}
+
+	return new Map(
+		nodes.map((node) => {
+			let part: NotionRead['part'] = null;
+			if (node.kind === 'notion') part = { id: node.id, name: node.name };
+			else if (node.kind === 'subnotion' && node.parent_id) {
+				part = parents.get(node.parent_id) ?? null;
+			}
+			return [node.id, { id: node.id, name: node.name, part }];
+		})
+	);
 }
 
 /** Les séries enregistrées du professeur, pour le sélecteur de rattachement. */

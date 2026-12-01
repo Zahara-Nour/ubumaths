@@ -12,6 +12,7 @@ import {
 	deleteSeries,
 	duplicateSeries,
 	getTeacherSeries,
+	listPlacementNames,
 	SERIES_IN_USE_MESSAGE,
 	SERIES_LOCKED_DELETE_MESSAGE,
 	SERIES_LOCKED_UPDATE_MESSAGE,
@@ -67,6 +68,8 @@ describe('createSeries (B11)', () => {
 				items: [ITEM],
 				notion_node_id: null,
 				series_type: null,
+				group_name: null,
+				part_name: null,
 				created_by: TEACHER
 			})
 		).toBe(true);
@@ -93,6 +96,30 @@ describe('createSeries (B11)', () => {
 		const insert = fake.on('series')[0].calls.find((c) => c.method === 'insert')!;
 		expect(insert.args[0]).toMatchObject({ notion_node_id: NOTION, series_type: 'methods' });
 		expect(series).toMatchObject({ notion_node_id: NOTION, series_type: 'methods' });
+	});
+
+	it('enregistre le nom de groupe et la partie quand ils sont écrits (bilan-chapitre, PR 2)', async () => {
+		const fake = createFakeSupabase(() => ({
+			data: seriesRow({ group_name: 'Arbres pondérés', part_name: 'Probabilités' })
+		}));
+		const series = await createSeries(
+			fake.client,
+			{
+				title: '1ère Spé · Arbres pondérés · Méthodes',
+				grade: '1_SPE',
+				description: null,
+				items: [ITEM],
+				group_name: 'Arbres pondérés',
+				part_name: 'Probabilités'
+			},
+			TEACHER
+		);
+		const insert = fake.on('series')[0].calls.find((c) => c.method === 'insert')!;
+		expect(insert.args[0]).toMatchObject({
+			group_name: 'Arbres pondérés',
+			part_name: 'Probabilités'
+		});
+		expect(series).toMatchObject({ group_name: 'Arbres pondérés', part_name: 'Probabilités' });
 	});
 
 	it('une panne à l’insertion est une erreur 500, pas un succès', async () => {
@@ -334,5 +361,33 @@ describe('getTeacherSeries (C17)', () => {
 		);
 		const [series] = await getTeacherSeries(fake.client, TEACHER);
 		expect(series.items).toEqual([]);
+	});
+});
+
+describe('listPlacementNames (bilan-chapitre, PR 2)', () => {
+	it('noms du professeur sans doublon à la casse ou aux espaces près, triés', async () => {
+		const fake = createFakeSupabase(() => ({
+			data: [
+				{ group_name: 'Arbres pondérés', part_name: 'Probabilités conditionnelles' },
+				{ group_name: ' arbres  pondérés', part_name: null },
+				{ group_name: 'Espérance', part_name: 'Variables aléatoires' },
+				{ group_name: null, part_name: 'probabilités conditionnelles' }
+			]
+		}));
+		const names = await listPlacementNames(fake.client, TEACHER);
+		expect(names).toEqual({
+			groupNames: ['Arbres pondérés', 'Espérance'],
+			partNames: ['Probabilités conditionnelles', 'Variables aléatoires']
+		});
+		const [query] = fake.on('series');
+		expect(called(query, 'eq', 'created_by', TEACHER)).toBe(true);
+	});
+
+	it('illisibles : listes vides, sans faire tomber la page', async () => {
+		const fake = createFakeSupabase(() => ({ error: { code: '42501', message: 'rls' } }));
+		expect(await listPlacementNames(fake.client, TEACHER)).toEqual({
+			groupNames: [],
+			partNames: []
+		});
 	});
 });

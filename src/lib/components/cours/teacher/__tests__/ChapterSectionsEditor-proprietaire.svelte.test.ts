@@ -116,6 +116,9 @@ function serie(partiel: Partial<ChapterSeries> = {}): ChapterSeries {
 		launchHref: null,
 		seriesType: null,
 		notion: null,
+		notionPart: null,
+		groupName: null,
+		partName: null,
 		...partiel
 	};
 }

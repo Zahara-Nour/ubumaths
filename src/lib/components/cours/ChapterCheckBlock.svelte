@@ -3,24 +3,26 @@
 	=================
 
 	Le bloc « Je vérifie que j'ai compris », en bas du chapitre (chantier
-	`bilan-chapitre`) : les séries typées, groupées par notion, puis « Plusieurs
-	notions », puis le bilan. Chaque série est une tuile qui la lance dans la
-	forme choisie par le professeur.
+	`bilan-chapitre`) : les séries typées, rangées par partie puis par groupe,
+	le bilan de chaque partie à sa fin et le bilan du chapitre tout au bout.
+	Chaque série est une tuile qui la lance dans la forme choisie par le
+	professeur ; son titre est en infobulle.
 
-	Les groupes arrivent déjà rangés (`server/chapter-check-block`) ; ce
-	composant ne fait que les montrer.
+	Les parties arrivent déjà rangées (`server/chapter-check-block`) ; ce
+	composant ne fait que les montrer. Une partie sans titre (une seule partie,
+	ou les séries sans partie) montre ses groupes directement.
 
 	@module components/cours/ChapterCheckBlock
 -->
 <script lang="ts">
 	import { resolvePath } from '#lib/navigation/resolve-path.ts';
-	import type { ChapterSeries, CheckGroup } from '#lib/types/chapters.ts';
+	import type { ChapterSeries, CheckPart } from '#lib/types/chapters.ts';
 	import { SERIES_TYPE_LABELS } from '#lib/validation/series-type.ts';
 	import { CircleCheckBig } from '@lucide/svelte';
 
 	// Types
 	interface Props {
-		groups: CheckGroup[];
+		parts: CheckPart[];
 	}
 
 	// Constantes
@@ -31,7 +33,10 @@
 	};
 
 	// Variables
-	let { groups }: Props = $props();
+	let { parts }: Props = $props();
+
+	/** Avec des titres de partie, les groupes descendent d'un niveau de titre. */
+	let hasPartTitles = $derived(parts.some((part) => part.title !== null));
 
 	// Functions
 	function typeLabel(series: ChapterSeries): string {
@@ -56,36 +61,44 @@
 		Je vérifie que j'ai compris
 	</h2>
 
-	{#each groups as group (group.key)}
-		<div class="flex flex-col gap-2">
-			<h3
-				class="[font-family:inherit] text-xs! leading-normal! font-semibold tracking-wider text-muted-foreground uppercase"
-			>
-				{group.title}
-			</h3>
-			<ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-				{#each group.series as series (series.id)}
-					<li>
-						{#if series.launchHref}
-							<a
-								href={resolvePath(series.launchHref)}
-								class="flex h-full flex-col rounded-lg border bg-background px-3 py-2 transition-colors hover:border-primary hover:bg-accent"
-								title={series.title ?? undefined}
-							>
-								<span class="font-medium">{typeLabel(series)}</span>
-								<span class="text-xs text-muted-foreground">{details(series)}</span>
-							</a>
-						{:else}
-							<div
-								class="flex h-full flex-col rounded-lg border border-dashed px-3 py-2 text-muted-foreground"
-							>
-								<span class="font-medium">{typeLabel(series)}</span>
-								<span class="text-xs">Pas disponible pour l’instant</span>
-							</div>
-						{/if}
-					</li>
-				{/each}
-			</ul>
+	{#each parts as part (part.key)}
+		<div class="flex flex-col gap-3">
+			{#if part.title}
+				<h3 class="[font-family:inherit] text-sm! leading-normal! font-semibold">{part.title}</h3>
+			{/if}
+			{#each part.groups as group (group.key)}
+				<div class="flex flex-col gap-2">
+					<svelte:element
+						this={hasPartTitles ? 'h4' : 'h3'}
+						class="[font-family:inherit] text-xs! leading-normal! font-semibold tracking-wider text-muted-foreground uppercase"
+					>
+						{group.title}
+					</svelte:element>
+					<ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+						{#each group.series as series (series.id)}
+							<li>
+								{#if series.launchHref}
+									<a
+										href={resolvePath(series.launchHref)}
+										class="flex h-full flex-col rounded-lg border bg-background px-3 py-2 transition-colors hover:border-primary hover:bg-accent"
+										title={series.title ?? undefined}
+									>
+										<span class="font-medium">{typeLabel(series)}</span>
+										<span class="text-xs text-muted-foreground">{details(series)}</span>
+									</a>
+								{:else}
+									<div
+										class="flex h-full flex-col rounded-lg border border-dashed px-3 py-2 text-muted-foreground"
+									>
+										<span class="font-medium">{typeLabel(series)}</span>
+										<span class="text-xs">Pas disponible pour l’instant</span>
+									</div>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
 		</div>
 	{/each}
 </section>

@@ -12,7 +12,7 @@ import type { Database, Tables } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import type { DbSeries, SeriesWithUsage } from '#lib/types/evaluation.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
-import { toSeriesType } from '#lib/validation/series-type.ts';
+import { placementKey, toSeriesType } from '#lib/validation/series-type.ts';
 import type { CreateSeriesInput, UpdateSeriesInput } from '#lib/server/validation/evaluations.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -93,6 +93,8 @@ export async function toDbSeriesMany(
 		items: read.get(row.id) ?? [],
 		notion_node_id: row.notion_node_id,
 		series_type: toSeriesType(row.series_type),
+		group_name: row.group_name,
+		part_name: row.part_name,
 		created_by: row.created_by,
 		created_at: row.created_at,
 		updated_at: row.updated_at
@@ -219,6 +221,8 @@ export async function createSeries(
 			items: toJson(input.items),
 			notion_node_id: input.notion_node_id ?? null,
 			series_type: input.series_type ?? null,
+			group_name: input.group_name ?? null,
+			part_name: input.part_name ?? null,
 			created_by: userId
 		})
 		.select()
@@ -247,6 +251,8 @@ export async function updateSeries(
 	if (input.items !== undefined) update.items = toJson(input.items);
 	if (input.notion_node_id !== undefined) update.notion_node_id = input.notion_node_id;
 	if (input.series_type !== undefined) update.series_type = input.series_type;
+	if (input.group_name !== undefined) update.group_name = input.group_name;
+	if (input.part_name !== undefined) update.part_name = input.part_name;
 
 	// `.select()` : un refus RLS rend zéro ligne, sans erreur
 	const { data, error } = await supabase.from('series').update(update).eq('id', seriesId).select();
@@ -305,4 +311,50 @@ export async function deleteSeries(supabase: TypedSupabaseClient, seriesId: stri
 	if (!data || data.length === 0) {
 		throw new SeriesError(404, SERIES_NOT_FOUND_MESSAGE);
 	}
+}
+
+/** Noms de groupe et de partie déjà écrits par le professeur, proposés à la saisie. */
+export interface PlacementNames {
+	groupNames: string[];
+	partNames: string[];
+}
+
+/** Plafond de séries relues pour les noms proposés. */
+const PLACEMENT_NAMES_ROW_LIMIT = 500;
+
+/**
+ * Noms de groupe et de partie déjà utilisés dans les séries du professeur
+ * (chantier `bilan-chapitre`, PR 2), sans doublon à la casse ou aux espaces
+ * près, dans l'ordre alphabétique. Illisibles : listes vides, la saisie reste
+ * libre.
+ */
+export async function listPlacementNames(
+	supabase: TypedSupabaseClient,
+	userId: string
+): Promise<PlacementNames> {
+	const { data, error } = await supabase
+		.from('series')
+		.select('group_name, part_name')
+		.eq('created_by', userId)
+		.or('group_name.not.is.null,part_name.not.is.null')
+		.limit(PLACEMENT_NAMES_ROW_LIMIT);
+	if (error) {
+		logger.error('[listPlacementNames] Noms illisibles :', error);
+		return { groupNames: [], partNames: [] };
+	}
+	const rows = data ?? [];
+	return {
+		groupNames: distinctNames(rows.map((row) => row.group_name)),
+		partNames: distinctNames(rows.map((row) => row.part_name))
+	};
+}
+
+function distinctNames(names: readonly (string | null)[]): string[] {
+	const byKey = new Map<string, string>();
+	for (const name of names) {
+		if (!name) continue;
+		const key = placementKey(name);
+		if (!byKey.has(key)) byKey.set(key, name.trim());
+	}
+	return [...byKey.values()].sort((a, b) => a.localeCompare(b, 'fr'));
 }

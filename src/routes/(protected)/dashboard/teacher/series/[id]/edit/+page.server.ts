@@ -8,7 +8,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
 import { updateSeriesSchema } from '#lib/server/validation/evaluations.ts';
-import { getSeries, SeriesError, updateSeries } from '#lib/server/series.ts';
+import { getSeries, listPlacementNames, SeriesError, updateSeries } from '#lib/server/series.ts';
 import type { SeriesItem } from '#lib/validation/series.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { getDurationSignals } from '#lib/server/stats/duration-signals.ts';
@@ -28,15 +28,17 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	try {
 		const series = await getSeries(locals.supabase, id);
 		if (!series) throw error(404, 'Série introuvable');
-		const [templates, durationSignals, nodes] = await Promise.all([
+		const [templates, durationSignals, nodes, placementNames] = await Promise.all([
 			loadPublishedTemplates(locals.supabase, series.items),
 			loadDurationSignals(locals.supabase, user.id, series.items),
-			loadNodesOrEmpty(locals.supabase)
+			loadNodesOrEmpty(locals.supabase),
+			listPlacementNames(locals.supabase, user.id)
 		]);
 		return {
 			series,
 			templates,
 			nodes,
+			placementNames,
 			durationSignals: durationSignals?.signals ?? null,
 			observedDurations: durationSignals?.observed ?? null
 		};
@@ -131,7 +133,9 @@ export const actions: Actions = {
 			description: formData.get('description') ?? null,
 			items: parseJsonField(formData.get('items')),
 			notion_node_id: optionalField(formData.get('notion_node_id')),
-			series_type: optionalField(formData.get('series_type'))
+			series_type: optionalField(formData.get('series_type')),
+			group_name: optionalField(formData.get('group_name')),
+			part_name: optionalField(formData.get('part_name'))
 		});
 		if (!validation.success) {
 			return fail(400, { message: validation.error.issues[0].message });

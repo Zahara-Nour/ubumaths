@@ -49,6 +49,9 @@ function serie(partiel: Partial<ChapterSeries> = {}): ChapterSeries {
 		launchHref: '/automaths/test?mode=flash',
 		seriesType: null,
 		notion: null,
+		notionPart: null,
+		groupName: null,
+		partName: null,
 		...partiel
 	};
 }
