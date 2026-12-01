@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 19._
+_Mis à jour le 2026-12-02, après la décision 20._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Dix-neuf choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Vingt choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : le contenu de l'application **Résoudre** (puis, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
+  question à la fois** ; prochaine question : **la saisie** (n° 6), puis les n° 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -168,6 +168,14 @@ l'Atelier, pour des maths bien écrites.
     décision 11). **Exception à la décision 14** : probabilités des lois en **valeur approchée
     seule** (`P(X = 5) ≈ 0,1789`), l'exacte étant illisible ; n! et k parmi n restent exacts.
     Écartés : lois normale, exponentielle (via exp dans Calculs), uniforme ; arbres.
+20. **Contenu de Résoudre (lycée)** (« je valide », 2026-12-02) : équations et inéquations à une
+    inconnue (1er et 2nd degré, quotients, valeurs absolues, ln, exp), **systèmes 2 × 2**,
+    **intervalle facultatif** (`cos(x) = 1/2 sur [0 ; 2π]`). Réponse **à la lycéenne** du registre
+    (`S = {−1 ; 5/2}`, `S = ]e² ; +∞[`), sans l'habillage collège de la décision 4 ; exact et
+    approché ensemble (décision 14) ; sans solution exacte trouvée → **valeurs approchées
+    numériques** (`x ≈ 0,6823`), comme Fonctions (décision 15). Écartés : discriminant et étapes
+    (décision 1), équations à paramètre, systèmes de 3 équations ou plus, équations
+    différentielles.
 
 ## Choix à faire (un par un, avec David)
 
@@ -175,7 +183,8 @@ l'Atelier, pour des maths bien écrites.
 2. ~~Son allure~~ → décisions 6 et 8 (reste le n° 3).
 3. ~~Applications façon NumWorks~~ → décision 9.
 4. ~~Ce que le prof règle dans un modèle~~ → décision 10.
-5. **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
+5. ~~Liste explicite des fonctionnalités~~ → décisions 11, 13 et 15 à 20. Ancien texte :
+   **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
    niveau, [guides-calculatrices-taches.md](guides-calculatrices-taches.md) et
    [guides-calculatrices-progress.md](guides-calculatrices-progress.md) § Liste des tâches) ;
    graphique au collège ou non.
