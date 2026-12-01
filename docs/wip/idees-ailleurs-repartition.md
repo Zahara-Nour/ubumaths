@@ -57,7 +57,7 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 | Proportions et pourcentages                  | 1A-R  | 19        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-proportions` |
 | Évolutions et variations                     | 1A-E  | 22        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-evolutions`  |
 | Fonctions et représentations                 | 1A-F  | 58        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-fonctions`   |
-| Géométrie                                    | 1A-G  | 29        | prise (2026-12-01), 2de, 1re et Tle d'un coup              | `automatismes-lycee-geometrie`   |
+| Géométrie                                    | 1A-G  | 29        | publiée (2026-12-01)                                       | `automatismes-lycee-geometrie`   |
 | Statistiques                                 | 1A-S  | 36        | libre                                                      |                                  |
 | Probabilités                                 | 1A-P  | 27        | libre                                                      |                                  |
 | Annales (sujets 2026, mélange des rubriques) | 1A-A  | 14        | libre ; **à faire en dernier**, après les autres rubriques |                                  |
@@ -164,20 +164,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                        | Session                        | Depuis     | Idées laissées par d'autres sessions |
-| ----------------------------------------------- | ------------------------------ | ---------- | ------------------------------------ |
-| `a692569a` Lire l'abscisse d'un point           | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `d4f38d30` Lire les coordonnées d'un point      | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `11bce2bf` Périmètre d'un polygone              | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `fdd849f5` Calcul de l'aire d'un rectangle.     | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `cfb4c692` Calculer le périmètre d'un disque    | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `28d7ad74` Aire d'un disque avec π ≈ 3,14       | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `47971d3d` Volume d'un cylindre : valeur exacte | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `35002b15` Volume d'un cône                     | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `9dea9199` Volume d'un prisme droit             | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `22d947f4` Calculer une longueur avec Pythagore | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `f55d07b0` Calculer une longueur avec Thalès    | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
-| `dbd5debf` Écrire cos, sin ou tan d'un angle    | `automatismes-lycee-geometrie` | 2026-12-01 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 

@@ -25,7 +25,7 @@ Lire la table « Automatismes de l'épreuve anticipée » de
 | Proportions et pourcentages    | 1A-R  | `automatismes-lycee-proportions` (publié) |
 | Évolutions et variations       | 1A-E  | `automatismes-lycee-evolutions` (publié) |
 | Fonctions et représentations   | 1A-F  | `automatismes-lycee-fonctions` (publié) |
-| Géométrie                      | 1A-G  | `automatismes-lycee-geometrie`      |
+| Géométrie                      | 1A-G  | `automatismes-lycee-geometrie` (publié) |
 | Statistiques                   | 1A-S  | `automatismes-lycee-statistiques`   |
 | Probabilités                   | 1A-P  | `automatismes-lycee-probabilites`   |
 | Annales (mélange), en dernier  | 1A-A  | `automatismes-lycee-annales`        |
