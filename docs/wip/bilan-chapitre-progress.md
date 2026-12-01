@@ -544,3 +544,25 @@ Depuis la composition validée (page à cocher) et les 48 modèles neufs. Chapit
 - Variance à partir de la loi
 - Variance par la formule de König-Huygens
 - Écart-type : valeur arrondie
+
+## PR 3 — maîtrise côté élève : phase 0 (2026-12-01, à valider)
+
+Worktree `ubumaths-wt-bilan-chapitre-maitrise`, branche `feat/bilan-chapitre-maitrise`. Les réponses lues sont
+celles de la table des réponses de l'élève (toutes les sources : série, travail libre, révision, contrôle,
+« Réussi » des flash-cards). Aucune migration, aucun accès nouveau : l'élève lit déjà ses propres réponses.
+
+Règle (validée) : pour chaque modèle, on garde la dernière réponse de chaque jour (heure de Paris) ; réussi si
+c'est juste sur les deux derniers jours où il a répondu.
+
+- M1. Carte grise : aucune réponse à aucun modèle de la série. Orange : au moins une réponse, pas tous réussis.
+  Verte : tous réussis.
+- M2. Ronds : les pleins d'abord (`●●●●○○ 4 / 6`), pas dans l'ordre des modèles de la série.
+- M3. Un modèle réussi ailleurs (autre série, travail libre) compte dans toutes les séries qui le contiennent.
+- M4. Plus de 12 modèles différents → une barre remplie à 4/6, avec « 4 / 6 ».
+- M5. Réponses illisibles → cartes sans couleur ni ronds, et « Progression indisponible » sous le titre du bloc.
+
+Questions :
+
+- Q1. Le lien de consultation (sans compte) range encore les séries typées dans leur section. Y amener le bloc
+  demande de changer la fonction de base qui sert ce lien (migration). Proposé : PR à part, après celle-ci.
+- Q2. M1 à M5 te conviennent-ils ?
