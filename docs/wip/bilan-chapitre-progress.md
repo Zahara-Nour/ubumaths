@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-01, après #3549._
 
 - **État** : PR 1 mergée (#3549) : notion + type de série sur la série, forme Saisie au rattachement, bloc « Je vérifie que j'ai compris » chez l'élève, étiquette « Bloc · type » + crayon dans l'éditeur ; migration `20261201090117` **jouée en prod** ; code **pas en prod** (attend un `deploy:prod` demandé par David)
-- **Prochaine action** : PR 2 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 3 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
-- **En attente de David** : validation du tableau final des séries (fin de journal) ; sort de `scripts/.lien-essai.ts` (fichier d'essai non suivi, il bloque le retrait du worktree)
+- **Prochaine action** : PR 2 = nom de groupe + partie (phase 0 en fin de journal) ; PR 3 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 4 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
+- **En attente de David** : validation de la phase 0 de la PR 2 (nom de groupe + partie, fin de journal) ; sort de `scripts/.lien-essai.ts` (fichier d'essai non suivi, il bloque le retrait du worktree)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : `../ubumaths-wt-bilan-chapitre` / `feat/bilan-chapitre` (mergée, à retirer)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -151,3 +151,47 @@ facultatif sur la série, écrit par le prof ; rempli, le bloc range la série s
 de la notion. Deux séries vont ensemble si leur nom de groupe est identique ; le champ propose les noms déjà
 utilisés. La notion de l'arbre reste (rangement, suite). Petite PR : une colonne facultative, le champ dans
 les deux formulaires, le bloc groupe par nom de groupe puis par notion. Phase 0 à écrire.
+
+## Un chapitre, des parties, le tableau final (décisions de David, 2026-12-01)
+
+- **Un seul chapitre** : « Quantifier le hasard - les probabilités » (1SPE 1 et 1SPE 2, reliés au même modèle de
+  chapitre : rattacher les séries **au modèle**). Le découpage en deux « chapitres » devient deux **parties** du bloc.
+- **Partie** : champ **libre facultatif** sur la série (David préfère pouvoir choisir le nom). Vide → la partie est
+  la notion de l'arbre de la série (la notion elle-même, ou la notion au-dessus de sa sous-notion).
+- **Bilan partiel** : une série Bilan appartient à sa partie et se place à sa fin. Sans partie : bilan du chapitre.
+- **Règle de rangement dans l'arbre** : la plus petite notion qui contient tout ce que couvre la série (une
+  sous-notion → elle ; plusieurs sous-notions d'une notion → la notion ; rien de commun → aucune).
+- **Titre** : `niveau · nom du groupe · type` ; bilan : `niveau · partie · Bilan`. Niveau = « 1ère Spé » (nom court
+  du site).
+
+Tableau final (partie · groupe · rangement · types) :
+
+- Probabilités conditionnelles · Probabilité conditionnelle · notion Probabilités conditionnelles · Cours, Méthodes, Applications
+- Probabilités conditionnelles · Arbres pondérés et probabilités totales · notion Probabilités conditionnelles · Cours, Méthodes, Applications, Problèmes
+- Probabilités conditionnelles · Indépendance · sous-notion indépendance · Cours, Applications (+ Démonstrations en option)
+- Probabilités conditionnelles · Épreuves successives · sous-notion épreuves indépendantes successives · Applications
+- Probabilités conditionnelles · Monte-Carlo · notion Probabilités conditionnelles · Algorithmes
+- Probabilités conditionnelles · (bilan) · notion Probabilités conditionnelles · Bilan
+- Variables aléatoires · Loi d'une variable aléatoire · sous-notion loi d'une variable aléatoire · Cours, Applications
+- Variables aléatoires · Espérance · sous-notion espérance · Cours, Méthodes, Applications, Problèmes
+- Variables aléatoires · Variance et écart type · sous-notion variance et écart-type · Cours, Applications
+- Variables aléatoires · Python et simulation · notion Variables aléatoires · Algorithmes
+- Variables aléatoires · (bilan) · notion Variables aléatoires · Bilan
+
+Soit 22 séries (23 avec la démonstration).
+
+## PR 2 — nom de groupe et partie : phase 0 (proposée le 2026-12-01, à valider)
+
+Deux champs libres facultatifs sur la série, « Nom du groupe » et « Partie » (80 caractères au plus, espaces en
+trop retirés), avec les noms déjà utilisés par le prof proposés à la saisie. Accès : aucun nouveau.
+
+- N1. Groupe d'une série = son nom de groupe, sinon le nom de sa notion ou sous-notion, sinon « Plusieurs notions ».
+- N2. Partie d'une série = sa partie, sinon sa notion (niveau notion), sinon aucune.
+- N3. Parties dans l'ordre d'apparition dans le plan ; dans une partie, groupes dans l'ordre d'apparition, types
+  dans l'ordre de la liste ; le bilan de la partie en dernier. Séries sans partie après les parties ; bilan sans
+  partie tout à la fin (« Bilan du chapitre »).
+- N4. Titres de partie affichés seulement à partir de deux parties.
+- N5. Titre proposé : `niveau · groupe · type` (groupe : nom de groupe, sinon notion) ; bilan : `niveau · partie · Bilan`.
+- L1. Deux noms identiques à la casse près ou aux espaces près = le même groupe (même partie).
+- L2. Deux bilans dans une même partie : deux tuiles, chacune avec son titre en infobulle (cas non prévu, pas bloqué).
+- L3. Séries rattachées par un modèle de chapitre : même bloc (vérifié à l'écran dans cette PR).
