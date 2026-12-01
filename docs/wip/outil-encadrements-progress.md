@@ -1,7 +1,7 @@
 ---
 title: Lot d'outils « encadrements » (n° 81, puis 80)
 date: 2026-12-01
-status: phase 0 de l'outil 81 envoyée, en attente de David
+status: outil 81 codé (phase 0 validée le 2026-12-01), PR à ouvrir
 ---
 
 # Lot `encadrements` — journal
@@ -10,10 +10,11 @@ status: phase 0 de l'outil 81 envoyée, en attente de David
 
 _Mis à jour le 2026-12-01, à l'ouverture._
 
-- **État** : outil 81 (encadrement à l'envers) vérifié manquant ; phase 0 envoyée à David.
-- **Prochaine action** : réponse de David → tests rouges → code (mathAST, équivalence des inégalités).
-- **En attente de David** : phase 0 du 81 (voir § Outil 81).
-- **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`).
+- **État** : outil 81 codé, tests verts, revue `code-reviewer` (Opus) ; PR à ouvrir.
+- **Prochaine action** : PR du 81 → merge → phase 0 de l'outil 80 (règle sur deux cases).
+- **En attente de David** : rien.
+- **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; `isRelationChain` est une
+  garde de type : sa négation réduit un `RelationNode` à `never`.
 - **Worktree / branche** : `../ubumaths-wt-outil-encadrements` · `feat/outil-encadrements`.
 
 ## Lot
@@ -35,3 +36,19 @@ Mesure du 2026-12-01 (`validateAnswer`, réponse attendue `-2<x\leqslant 3`) :
 | `-2<x<3`          | refusée (attendu)   |
 
 Même chose pour une inégalité simple : attendu `x\leqslant 3`, `3\geqslant x` est **refusée**.
+
+### Phase 0 validée (David, 2026-12-01)
+
+« je valide » : `3 ⩾ x > −2` juste ; `3 > x > −2` faux avec le message de l'erreur prévue
+`−2 < x < 3` ; `3 ⩽ x < −2` faux ; `x > −2 et x ⩽ 3` **non** (pas lu).
+
+### Code
+
+Cause mesurée : la valeur de `3 ⩾ x` était déjà jugée juste (`MIRRORED_RELATION`), c'est la
+comparaison d'écriture de `checkForm` (attendue = modèle de forme) qui refusait ; pour la chaîne,
+`relationsEquivalent` comparait membre à membre l'arbre imbriqué, sans retournement global.
+
+- `mathAST/comparison-backwards.ts` : la comparaison lue de droite à gauche ;
+- `relationsEquivalent` : chaîne comparée à plat, à l'endroit ou retournée (corrige au passage
+  `x > −2 ⩽ 3`, accepté jusque-là pour `−2 < x ⩽ 3`) ;
+- `checkForm` : la réponse retournée qui s'écrit comme l'attendue passe la forme.
