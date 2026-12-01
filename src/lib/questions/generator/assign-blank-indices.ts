@@ -472,8 +472,8 @@ const inAssocierOf =
 const buildNestedMessage = (kind: BuildKind) =>
 	`${NESTED_BLOCK_NAMES[kind]} ${kind === 'ranger' || kind === 'associer' ? 'doivent' : 'doit'} être au premier niveau de l’énoncé (ni dans une liste, ni dans une citation)`;
 
-/** Bloc `cases: aucune` : opération résolue, rien à remplir */
-function isSolvedOperation(body: string[]): boolean {
+/** Bloc `cases: aucune` : opération résolue, rien à remplir (aussi lu par la série figée) */
+export function isSolvedOperation(body: string[]): boolean {
 	return body.some((line) => /^\s*cases\s*:\s*aucune\s*$/i.test(line));
 }
 

@@ -9,20 +9,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3523._
+_Mis à jour le 2026-12-01, après #3526._
 
-- **État** : lot 1 publié (§ 4, 4 bis). Lot 2 (approximations : 392, 393, 433, 434, 592) mergé (#3523, § 5), pas
-  encore en base. Restent les lots 3 et 4 (14 modèles, § 2).
-- **Prochaine action** : quand David a créé les brouillons du lot 2, les relever en prod (draft, sans nœud ni tag),
-  puis migration de rangement et tags (gabarit du lot 1, § 4 bis : `security-auditor`, `migrations-rangement-tags`),
-  PR, `db:migrate` par David, relecture `/dev/modeles?statut=draft&titre=Python`, publication. Ensuite lot 3.
-- **En attente de David** : `create-questions --dir /Users/david/Coding/js/ubumaths/scripts/questions/tspe-programmes-2
---publier` (prod).
+- **État** : lot 1 publié. Lot 2 : brouillons en prod (§ 5 bis), migration de rangement mergée
+  (#3526), pas encore jouée en prod (seule migration en attente au relevé). Restent les lots 3 et 4 (14 modèles, § 2).
+- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (5 brouillons sur leur nœud, un
+  seul point chacun, `updated_at` inchangé) ; relecture `/dev/modeles?statut=draft&titre=Python` ; garde des niveaux,
+  `publier-lot.ts` (David) ; puis lot 3 (intégration : 450, 474, 498, 610, 611, 499, 500).
+- **En attente de David** : `db:migrate` (depuis le dépôt principal), puis la relecture.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; vérification Python lente (6 min pour le lot 2), la lancer en fond ; essai Playwright de
   l'aperçu : spec et config dans `.captures/<lot>/` du worktree (ignoré par git ; Playwright ne trouve aucun test
   dans le scratchpad), gabarit `e2e/verifs/helpers/modele-brouillon.ts`, port libre ≥ 5178 ; variable affichée en
-  dénominateur : jamais 1.
+  dénominateur : jamais 1 ; `create-questions --publier` écrit les `id` dans les fichiers du dépôt principal :
+  les porter sur la branche de rangement, puis `git restore` sur `main`.
 - **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
@@ -163,3 +163,15 @@ Vérifications :
   du worktree, rien dans le dépôt) : 15 solutions et 30 variantes justes → « Juste », 62 erreurs typiques → « Faux » :
   107/107 (4,9 min). Captures regardées : « DÉCROISSANTE » en capitales → « **décroissante** » en gras.
 - Mergé (#3523, revue : aucune, contenu).
+
+## 5 bis. Lot 2 en prod : brouillons et rangement (2026-12-01)
+
+Brouillons créés par David le 2026-12-01 (`create-questions --publier`) : 4981126a (392), 96b59ee9 (393), a48f550e
+(433), f8d3aff1 (434), f310b803 (592) ; relevés en prod (draft, sans nœud ni tag, `updated_at` = `created_at`). Les
+`id` écrits dans les fichiers du dépôt principal sont portés sur la branche de rangement. Migration générée
+`20261201013100_questions_tspe_programmes_2_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
+`security-auditor` : rien de bloquant (même SQL que le lot 1 aux données près, aucune règle d'accès, statut et
+`updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue : 5 `draft` sans nœud ni tag, chaque point
+sur son nœud). Accès : personne de plus (brouillons).
+
+Mergée (#3526) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé.

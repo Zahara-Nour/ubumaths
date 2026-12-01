@@ -54,7 +54,8 @@ export type CubesSideView = (typeof CUBES_SIDE_VIEWS)[number];
 /**
  * Les clés du bloc ```cubes (`dessiner:`, `retrouver:` : gestes de l'élève ;
  * `case:` posée par le générateur de questions ; `vues:` écrite par le serveur dans
- * l'énoncé masqué d'une évaluation, jamais par un auteur — chantier `fuite-enonce`)
+ * l'énoncé masqué d'une évaluation, jamais par un auteur — chantier `fuite-enonce` ;
+ * `solution: oui` : corrigé d'une série imprimée, outil 112)
  */
 export const CUBES_KEYS = [
 	'hauteurs',
@@ -63,7 +64,8 @@ export const CUBES_KEYS = [
 	'retrouver',
 	'tourner',
 	'case',
-	'vues'
+	'vues',
+	'solution'
 ] as const;
 
 /** Les clés du bloc ```solide */
@@ -197,7 +199,8 @@ export const SOLIDE_MAX_DECIMALS = 3;
 
 /**
  * Les clés du bloc ```patron (`designer:`, `completer:` : gestes de l'élève,
- * lot 5 ; `case:` posée par le générateur de questions)
+ * lot 5 ; `case:` posée par le générateur de questions ; `solution: oui` : corrigé d'une
+ * série imprimée, outil 112)
  */
 export const PATRON_KEYS = [
 	'solide',
@@ -212,6 +215,7 @@ export const PATRON_KEYS = [
 	'cotes',
 	'designer',
 	'completer',
+	'solution',
 	'case'
 ] as const;
 
@@ -262,6 +266,11 @@ export interface CubesSpec {
 	view: CubesView;
 	/** Geste de l'élève (lot 2) ; absent : affichage seul */
 	task?: CubesTask;
+	/**
+	 * `solution: oui` avec `dessiner:` ou `retrouver:` (outil 112, corrigé d'une série
+	 * imprimée) : la réponse dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
 	/**
 	 * `tourner: oui` : l'élève peut faire tourner l'assemblage à l'écran (chantier
 	 * `solides-3d`, lot 6) ; perspective sans geste seulement ; absent : dessin fixe
@@ -417,6 +426,11 @@ export interface PatronSpec {
 	cotes: { unit: '' | (typeof SOLIDE_UNITS)[number] } | null;
 	/** Geste de l'élève (lot 5) ; absent : affichage seul */
 	task?: PatronTask;
+	/**
+	 * `solution: oui` avec `designer:` ou `completer:` (outil 112, corrigé d'une série
+	 * imprimée) : la réponse dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
 }
 
 /**

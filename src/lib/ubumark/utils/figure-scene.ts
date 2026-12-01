@@ -20,6 +20,7 @@
 
 import { HEX_COLOR, resolveNamedColor } from '#lib/theme/named-colors.ts';
 import { darkContrastWarning } from '#lib/theme/author-color.ts';
+import { isTriangularPaper, latticeNodes } from './figure-lattice';
 import type {
 	FigureIssue,
 	FigureNode,
@@ -78,8 +79,10 @@ export interface FigureFrame {
 	/**
 	 * Abscisses et ordonnées des lignes de grille ; null sans `grille:`.
 	 * `dotted` : papier pointé (un point à chaque nœud, sans lignes).
+	 * `nodes` : papier triangulaire ou hexagonal (outil 111), les points du réseau
+	 * (`xs` et `ys` vides : ni lignes, ni nœuds en carré).
 	 */
-	grid: { xs: number[]; ys: number[]; dotted: boolean } | null;
+	grid: { xs: number[]; ys: number[]; dotted: boolean; nodes?: { x: number; y: number }[] } | null;
 	/** null sans `axes: oui` */
 	axes: {
 		/** Position des axes : 0 s'il est dans la fenêtre, sinon le bord le plus proche (```courbe) */
@@ -739,13 +742,15 @@ export function buildFigureFrame(
 	screenScale = 1
 ): FigureFrame | null {
 	if (!header.axes && header.grid === null) return null;
-	const grid = header.grid
-		? {
-				xs: multiples(header.grid.x, w.xMin, w.xMax),
-				ys: multiples(header.grid.y, w.yMin, w.yMax),
-				dotted: header.paper === 'pointe'
-			}
-		: null;
+	const grid = !header.grid
+		? null
+		: isTriangularPaper(header.paper)
+			? { xs: [], ys: [], dotted: true, nodes: latticeNodes(header.grid, header.paper, w) }
+			: {
+					xs: multiples(header.grid.x, w.xMin, w.xMax),
+					ys: multiples(header.grid.y, w.yMin, w.yMax),
+					dotted: header.paper === 'pointe'
+				};
 	if (!header.axes) return { grid, axes: null };
 
 	const xAxisY = w.yMin <= 0 && 0 <= w.yMax ? 0 : w.yMin > 0 ? w.yMin : w.yMax;

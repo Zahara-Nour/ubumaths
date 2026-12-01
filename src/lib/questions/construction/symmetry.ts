@@ -38,7 +38,14 @@
  */
 
 import type { ConstructionTool, ImageCheck } from '#lib/ubumark/types/construction.ts';
-import type { FigureStep, FigureWindow } from '#lib/ubumark/types/figure.ts';
+import type { FigurePaper, FigureStep, FigureWindow } from '#lib/ubumark/types/figure.ts';
+import {
+	isLatticeNode,
+	isTriangularPaper,
+	latticeNodes,
+	latticeSpans,
+	paperName
+} from '#lib/ubumark/utils/figure-lattice.ts';
 import type { DrawnCircle, DrawnLine, DrawnObject, DrawnRay } from './answer';
 import { isInFrame, lineCrossesFrame, type Trait } from './instruments';
 import type { ConstructionVerdict, Position } from './judge';
@@ -63,6 +70,12 @@ export const SYMMETRY_SLID_CENTRAL_FEEDBACK =
 	'Ta figure a glissé : le symétrique par rapport à un point fait un demi-tour autour de ce point.';
 export const SYMMETRY_OBLIQUE_FEEDBACK =
 	'L’axe est oblique : le symétrique n’est pas juste en face, à l’horizontale ou à la verticale.';
+/**
+ * Outil 111 : sur papier triangulaire ou hexagonal, les axes obliques sont la règle ;
+ * le tracé retourné par une verticale ou une horizontale reçoit ce message
+ */
+export const SYMMETRY_FLIPPED_LATTICE_FEEDBACK =
+	'Ton tracé est retourné, mais pas par rapport à l’axe : chaque point du symétrique est à la même distance de l’axe, de l’autre côté.';
 export const SYMMETRY_MISSING_FEEDBACK = 'Il manque une partie du symétrique.';
 export const SYMMETRY_LINE_NOT_SEGMENT_FEEDBACK =
 	'Une droite ne s’arrête pas : trace-la avec l’outil Droite.';
@@ -131,6 +144,11 @@ export interface FigureShapes {
 	/** Vecteurs tracés par deux points (`vecteur(A, B)`, outil n° 1) ; absent : aucun */
 	readonly vectors?: readonly Segment[];
 	readonly grid: FigureStep | null;
+	/**
+	 * `papier:` (outil 111) : triangulaire ou hexagonal, les nœuds sont ceux du réseau
+	 * en triangles (`figure-lattice.ts`) ; absent : quadrillé
+	 */
+	readonly paper?: FigurePaper;
 	readonly window: FigureWindow | null;
 	/**
 	 * Palette de l'auteur (`outils:`), lue du même bloc (outil n° 38 : la règle
@@ -332,18 +350,6 @@ function straightsOf(shapes: FigureShapes, axisOwner: string | null): Straight[]
 }
 
 /** Les nœuds du quadrillage dans la fenêtre (au plus quelques milliers) */
-function gridNodes(grid: FigureStep, window: FigureWindow): Position[] {
-	const nodes: Position[] = [];
-	const i0 = Math.ceil(window.xMin / grid.x - 1e-9);
-	const i1 = Math.floor(window.xMax / grid.x + 1e-9);
-	const j0 = Math.ceil(window.yMin / grid.y - 1e-9);
-	const j1 = Math.floor(window.yMax / grid.y + 1e-9);
-	if ((i1 - i0 + 1) * (j1 - j0 + 1) > 20_000) return nodes;
-	for (let i = i0; i <= i1; i++) {
-		for (let j = j0; j <= j1; j++) nodes.push({ x: i * grid.x, y: j * grid.y });
-	}
-	return nodes;
-}
 
 /** Le nom d'un point de la figure à cette position (centre d'un cercle), null sinon */
 function nameAt(
@@ -390,9 +396,6 @@ function missingTools(setting: Setting, tools: readonly ConstructionTool[]): Con
 	return needed.filter((t) => !tools.includes(t));
 }
 
-const isOnGrid = (value: number, step: number, eps: number) =>
-	Math.abs(value / step - Math.round(value / step)) * step <= eps;
-
 /**
  * Le symétrique est-il traçable ? Erreur d'AUTEUR sinon : axe ou centre
  * inconnu, rien à transformer, image hors de la fenêtre ou hors des nœuds du
@@ -408,7 +411,7 @@ export function assertSymmetry(
 	const setting = settingOf(check, points, shapes);
 	const { expected, figure, axis, expectedStraights, sourceStraights } = setting;
 	const { expectedCircles, sourceCircles } = setting;
-	const { grid, window, tools } = shapes as FigureShapes;
+	const { grid, paper, window, tools } = shapes as FigureShapes;
 	const text = checkText(check);
 	const missing = tools ? missingTools(setting, tools) : [];
 	if (missing.length > 0) {
@@ -453,9 +456,12 @@ export function assertSymmetry(
 				`verifier: ${text} : ${check.kind === 'translation' ? 'l’image' : 'le symétrique'} sort de la fenêtre`
 			);
 		}
-		if (grid && (!isOnGrid(p.x, grid.x, eps) || !isOnGrid(p.y, grid.y, eps))) {
+		if (grid && !isLatticeNode(p, grid, paper ?? 'quadrille', eps)) {
+			const node = isTriangularPaper(paper)
+				? `un point du ${paperName(paper)}`
+				: 'un nœud du quadrillage';
 			throw new SymmetryAuthorError(
-				`verifier: ${text} : un sommet ${check.kind === 'translation' ? 'de l’image' : 'du symétrique'} n’est pas sur un nœud du quadrillage`
+				`verifier: ${text} : un sommet ${check.kind === 'translation' ? 'de l’image' : 'du symétrique'} n’est pas sur ${node}`
 			);
 		}
 	}
@@ -463,11 +469,16 @@ export function assertSymmetry(
 	// par deux nœuds de la fenêtre, la demi-droite par un nœud après son origine, le cercle
 	// image par un nœud (son rayon se prend de nœud à nœud)
 	if (grid && window) {
-		const nodes = gridNodes(grid, window);
+		const spans = latticeSpans(grid, paper ?? 'quadrille', window);
+		// Garde : un pas minuscule ne fait pas calculer des millions de nœuds
+		const nodes =
+			(spans.x + 1) * (spans.y + 1) > 20_000
+				? []
+				: latticeNodes(grid, paper ?? 'quadrille', window);
 		const traceable = (ok: boolean) => {
 			if (!ok) {
 				throw new SymmetryAuthorError(
-					`verifier: ${text} : l’image d’une droite, d’une demi-droite ou d’un cercle ne passe pas assez par les nœuds du quadrillage (la règle et le compas y vont)`
+					`verifier: ${text} : l’image d’une droite, d’une demi-droite ou d’un cercle ne passe pas assez par les ${isTriangularPaper(paper) ? `points du ${paperName(paper)}` : 'nœuds du quadrillage'} (la règle et le compas y vont)`
 				);
 			}
 		};
@@ -806,7 +817,11 @@ export function judgeSymmetry(
 			!isAxisAligned(axis, eps) &&
 			(isFlippedStraight(useful, source, eps) || isFlippedStraight(own, source, eps))
 		) {
-			return { status: 'incorrect', feedback: SYMMETRY_OBLIQUE_FEEDBACK };
+			// Outil 111 : « l'axe est oblique » ne se dit pas sur un réseau en triangles
+			const feedback = isTriangularPaper(shapes?.paper)
+				? SYMMETRY_FLIPPED_LATTICE_FEEDBACK
+				: SYMMETRY_OBLIQUE_FEEDBACK;
+			return { status: 'incorrect', feedback };
 		}
 		return { status: 'incorrect', feedback: SYMMETRY_NOT_IN_PLACE_FEEDBACK };
 	}

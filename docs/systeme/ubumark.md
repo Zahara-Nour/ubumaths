@@ -948,8 +948,17 @@ A = point(1, 1)
 Clés de l'en-tête : `fenetre:` (obligatoire), `taille:`, `description:`, `axes:`, `grille:`,
 `papier: quadrillé|pointé` (outil 30, 2026-11-30 : `pointé` dessine un point à chaque nœud au lieu des lignes, à
 l'écran — `FigureFrameSvg.gridDots`, rayon gardé sur téléphone — comme au PDF ; exige `grille:`, au plus 40 points par axe (`FIGURE_LIMITS.gridDots` ; la toile dézoomée les retire au-delà) ; nœuds, aimantation,
-jugement et messages « en carreaux » sont ceux du quadrillage, figure à compléter comprise ; pas de papier
-triangulaire — `figure-papier-pointe.test.ts`), `graduations:`, et deux réglages qui font passer la figure **dans la toile** (chantier
+jugement et messages « en carreaux » sont ceux du quadrillage, figure à compléter comprise —
+`figure-papier-pointe.test.ts` ; outil 111, 2026-12-01 : `triangulaire` = points à distance d'un pas de leurs six
+voisins, rangées décalées d'un demi-pas (`x = pas·(i + j/2)`, `y = pas·j·√3/2`), `hexagonal` = les mêmes sans le
+centre de chaque hexagone (`i − j ≡ 1 mod 3`, l'origine est un point) ; un seul pas, au plus 40 points par rangée et
+40 rangées ; coordonnées habituelles (`sqrt(3)/2`). `ubumark/utils/figure-lattice.ts` fait foi pour le dessin
+(`FigureFrame.grid.nodes`), l'aimantation (`snapToGrid`, `gridNodesNear`, flèches du clavier : haut / bas = la
+rangée voisine) et le jugement « sur un nœud » (`point.ts`, `symmetry.ts`). Figure à compléter sur ce papier :
+seulement `point A' = …` (symétrie, rotation de 60° ou 120°…) et `symetrique par …`, outils segment, point,
+droite, demi-droite, compas (`assertLatticePaper`, « pas encore sur papier triangulaire ») ; un point attendu
+hors du réseau est refusé ; « l'axe est oblique » y devient `SYMMETRY_FLIPPED_LATTICE_FEEDBACK` —
+`figure-papier-triangulaire.test.ts`, `figure-lattice.test.ts`, `construction-papier-triangulaire.test.ts`), `graduations:`, et deux réglages qui font passer la figure **dans la toile** (chantier
 `figure-et-choix`, lot 6, 2026-10-29) : `deplacable: oui|non` (accent admis) et
 `rendu: normal|croquis|mixte`. Le nœud ne porte `interactive: { draggable, renderMode }` que si l'une
 des deux clés est écrite (figure stockée : toujours, option `interactive`, fenêtre facultative) —
@@ -2200,7 +2209,7 @@ droite. » (une par vue fausse) + l'assemblage du bloc, et « Il y a d'autres r�
 `retrouverHasOtherSolutions` (l'assemblage le plus haut permis par les vues en est un autre, ou une pile peut
 descendre d'un cube seule) ; vide : « Tu n'as rien colorié. » / « Tu n'as pas rempli toutes les cases. ». PDF
 (`generateEspaceTypst(node, { solved })`) : figures côte à côte, titrées ; quadrillage vide ou vue grisée,
-vue de dessus vide ou hauteurs écrites. Le corrigé (`solved`) est prêt mais **pas encore branché** dans la fiche (`typst-generator.ts` appelle sans option), comme pour ``partage.
+vue de dessus vide ou hauteurs écrites. Le corrigé (`solved`) n'est pas branché dans une fiche ordinaire (`typst-generator.ts` appelle sans option), comme pour ``partage. **Corrigé dessiné** (`solution: oui` avec un geste, sans `case:`, outil 112) : l'écran (`CubesGeste` `solution`) et le PDF (`solved` d'office) montrent la réponse, sans geste ni case — corrigé d'une série d'automatismes ; `solution: oui` sans geste, avec `case:` ou autre que « oui » : erreur située (`readSolution`, partagée avec `patron). Clé réservée aux corrigés de séries : écrite par un auteur dans un modèle, elle montre la réponse (aucune case, rien de masqué en évaluation), comme `solide — `__tests__/espace/solution-oui-patron-cubes.test.ts`.
 
 **Solide en perspective cavalière** (chantier [solides](../archive/wip/solides-progress.md), lot 3 : affichage, § 8 du
 journal) — `src/lib/ubumark/__tests__/espace/solide-*.test.ts` :
@@ -2663,7 +2672,8 @@ case retirée ; `completerHasOtherSolutions` cherche une autre pose qui plie. É
 une face, compteur « Faces à poser » ; focus en trait, jamais `outline` dans un SVG en cm) ; `Espace.svelte` y
 aiguille un patron à geste hors question (geste libre). PDF : `designer:` → le patron, corrigé (`solved`) :
 faces attendues en gris foncé (la face de départ reste gris clair) ; `completer:` → faces données, autres cases du cadre en pointillés, corrigé : faces
-retirées en gris.
+retirées en gris. **Corrigé dessiné** (`solution: oui` avec `designer:` ou `completer:`, sans `case:`, outil 112) :
+écran (`PatronGeste` `solution`) et PDF résolus, sans geste ni case, comme ``cubes.
 
 **Opération posée en colonnes** (chantier [operations-posees](../archive/wip/operations-posees-progress.md),
 addition, soustraction, multiplication, division en potence) — `src/lib/ubumark/__tests__/operation/` :

@@ -1096,7 +1096,12 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    point). Erreurs de l'auteur en plus : outil de l'image absent de `outils:`, droite image hors de la
    fenêtre, origine ou centre image hors de la fenêtre ou des nœuds, et, sur quadrillage, droite image qui ne
    passe pas par deux nœuds, demi-droite image par aucun nœud après son origine, cercle image par aucun nœud
-   (la Règle et le Compas de l'écran y vont). Une image invariante (droite perpendiculaire à l'axe, cercle
+   (la Règle et le Compas de l'écran y vont). **Outil 111** (2026-12-01) : sur `papier: triangulaire` ou
+   `hexagonal`, les « nœuds » sont les points du réseau en triangles (`ubumark/utils/figure-lattice.ts` :
+   `isLatticeNode`, `latticeNodes`, et `snapToGrid` / `gridNodesNear` de `drawing.ts` qui y délèguent ;
+   `FigureShapes.paper`) ; « L'axe est oblique… » y devient `SYMMETRY_FLIPPED_LATTICE_FEEDBACK` ; seules
+   `point A' = …` et `symetrique` y sont permises (`assertLatticePaper` de `judge.ts`, « pas encore sur
+   papier triangulaire »), outils segment, point, droite, demi-droite, compas. Une image invariante (droite perpendiculaire à l'axe, cercle
    centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
    des segments, droite tracée : trait de trop. Correction : droites et demi-droites
    dans `solutionLines`, cercles dans `solutionCircles`. **Translation** (outil n° 1, § 1b, 2026-11-30,
@@ -1832,7 +1837,13 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    `]-1;0[ \cup ]2;3[`, `\{2;5\}`), lu par `readExpectedIntervals`, appartenance exacte
    (`containsNode` : 1/3 ∉ ]0 ; 1/3[) ; message neutre « Cette valeur ne convient pas. » (jamais les
    bornes) ou la `description` de l'auteur ; ensemble illisible, vide ou à variable inconnue → tirage
-   refusé (« Case n : règle ensemble, … »). `rulesSuffice` : les règles **décident seules**, `expectedAnswer` n'est plus
+   refusé (« Case n : règle ensemble, … »). `custom` lit aussi les **autres cases** (outil 80) :
+   `case1`, `case2`… = valeur de la case de ce numéro (ordre du modèle, figures de travail
+   comprises), posées par `withBlankAnswers` à l'entrée de `validateBlanks` / `detailBlanks` ;
+   case absente, vide ou illisible → règle non évaluable, case fausse. Encadrement d'amplitude h :
+   case 1 `answer < {{x}}`, case 2 `answer > {{x}}` et `answer - case1 == {{h}}` (une comparaison
+   par règle). Hors correction complète (`isBlankValueCorrect` seul), `caseN` n'est pas évaluable.
+   `rulesSuffice` : les règles **décident seules**, `expectedAnswer` n'est plus
    qu'un exemple (« une réponse possible ») ; une case `rulesSuffice` sans règle est refusée
    (`rules-suffice.ts`).
 3. **Valeur** : équivalence (`areEquivalent`, avec les hypothèses `answerAssumptions` du modèle,
