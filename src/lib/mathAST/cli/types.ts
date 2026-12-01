@@ -156,6 +156,12 @@ export interface CommandResult {
 	 * le bouton ≈ de l'atelier (`solutionsApproximationLatex`).
 	 */
 	readonly approximateLatex?: string;
+
+	/**
+	 * Une phrase montrée avec la réponse (`.variations u` d'une suite : la
+	 * conclusion et la limite ; `.résoudre u(n) = 4` : les solutions écartées).
+	 */
+	readonly note?: string;
 }
 
 // =============================================================================

@@ -19,6 +19,7 @@ import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-re
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
+import { opposite, variable } from '#lib/mathAST/factory.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
 	citedReciprocalInterval,
@@ -66,7 +67,8 @@ import {
 	firstTermValue,
 	substitutedAstOf,
 	termsOf,
-	exactTermOf
+	exactTermOf,
+	termBeyondFloatOf
 } from './engine';
 import {
 	piecewiseCitedIn,
@@ -95,7 +97,11 @@ import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student
 import { UNREADABLE_STUDY_DOMAIN } from '#lib/mathAST/domain/study.ts';
 import { MAX_SEQUENCE_TERMS } from '#lib/grapheur/sequence.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
-import { isFloatWriting } from '#lib/mathAST/cli/approximation.ts';
+import {
+	approximateDigitsOf,
+	approximationNode,
+	isFloatWriting
+} from '#lib/mathAST/cli/approximation.ts';
 import { simplify } from '#lib/mathAST/simplify/simplify.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes, mapNode } from '#lib/mathAST/transforms.ts';
@@ -185,9 +191,19 @@ import {
 	isFirstIndex,
 	readFirstTermClause,
 	readTermLine,
+	recurrenceInCommandMessage,
 	splitFirstTerm,
 	withCallNotation
 } from '#lib/mathAST/cli/core/session-sequences.ts';
+import {
+	RANK,
+	rankSetting,
+	rankSubscriptsAsCalls,
+	sequencesCalledAtRank,
+	solveOnRanks
+} from '#lib/mathAST/cli/core/integer-ranks.ts';
+import { sequenceNamed, sequenceVariations } from '#lib/mathAST/cli/core/sequence-variations.ts';
+import { redefinitionNote, type WrittenFunction } from '#lib/mathAST/cli/core/redefinition-note.ts';
 import { radiansInLatex, radiansInText } from './angle-radians';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
 import {
@@ -541,9 +557,12 @@ const TERM = /(?<![A-Za-z_])([A-Za-z](?:_\d+)?)\(([^()]*)\)/g;
 function recurrenceTermsIn(
 	atelier: Atelier,
 	input: string
-): { ok: true; text: string; approximate: boolean } | { ok: false; message: string } {
+):
+	| { ok: true; text: string; approximate: boolean; scientific: MathNode | null }
+	| { ok: false; message: string } {
 	let failure: string | null = null;
 	let approximate = false;
+	let scientific: MathNode | null = null;
 	const text = input.replace(TERM, (whole, name: string, rank: string) => {
 		const object = atelier.get(name);
 		if (failure !== null || object?.kind !== 'sequence' || object.mode !== 'recurrence')
@@ -573,13 +592,30 @@ function recurrenceTermsIn(
 		approximate = true;
 		const term = terms.terms.find((t) => t.n === n);
 		if (term === undefined) {
-			failure = `${name}(${n}) n'est pas un nombre fini : la suite diverge.`;
-			return whole;
+			// V160 : trop grand pour un flottant — la valeur approchée du terme exact,
+			// ou un refus qui le dit ; plus jamais « la suite diverge »
+			const large = termBeyondFloatOf(atelier, name, n, terms.terms.at(-1));
+			if (!large.ok) {
+				failure = large.message;
+				return whole;
+			}
+			scientific = large.node;
+			return `(${toCustom(large.node)})`;
 		}
 		// 15 chiffres : au-delà, la dérive du flottant passait pour un entier exact
 		return `(${Number(term.value.toPrecision(15))})`;
 	});
-	return failure === null ? { ok: true, text, approximate } : { ok: false, message: failure };
+	if (failure !== null) return { ok: false, message: failure };
+	// Le terme tapé seul (`u(12)`), ou son opposé (`-u(12)`), se montre tel quel :
+	// `≈ 1,04438888141315 × 10^1233`, comme au registre
+	const alone = /^\s*(-?)\s*[A-Za-z](?:_\d+)?\s*\([^()]*\)\s*$/.exec(input);
+	const shown =
+		scientific === null || alone === null
+			? null
+			: alone[1] === '-'
+				? opposite(scientific)
+				: scientific;
+	return { ok: true, text, approximate, scientific: shown };
 }
 
 /**
@@ -1394,6 +1430,8 @@ function defineObject(
 		};
 	}
 
+	// A-N1 : la formule d'avant, lue AVANT la mise à jour — la note du registre
+	const before = writtenBefore(atelier, existing, wanted);
 	// Seule une fonction a une lettre : `u(n) = …` ne la touche pas
 	const updated = atelier.update(
 		name,
@@ -1403,7 +1441,44 @@ function defineObject(
 		existing.kind === 'function' ? interval : undefined
 	);
 	if (!updated.ok) return { kind: 'refus', message: updated.message };
-	return { kind: 'definition', name, object: updated.object, ...notesOf(...notes) };
+	const typedAst = astOf(body.trim(), provenance, atelier.functionNames);
+	const replaced =
+		before === null || typedAst === null
+			? null
+			: redefinitionNote(name, before, {
+					parameters: [
+						parameter ?? letter ?? (existing.kind === 'sequence' ? 'n' : INTERNAL_LETTER)
+					],
+					expression: typedAst
+				});
+	return { kind: 'definition', name, object: updated.object, ...notesOf(...notes, replaced) };
+}
+
+/**
+ * La fonction (ou la suite explicite) d'avant, écrite dans SA lettre (`t^2`
+ * pour f(t), rangée en x) : ce que dit la note de redéfinition (A-N1). `null`
+ * quand le type change, ou pour une récurrence — pas de note.
+ */
+function writtenBefore(
+	atelier: Atelier,
+	existing: AtelierObject,
+	wanted: ObjectKind
+): WrittenFunction | null {
+	if (existing.kind !== wanted || existing.status !== 'ok') return null;
+	if (existing.kind === 'sequence') {
+		if (existing.mode !== 'explicit') return null;
+		const expression = astOf(existing.definition, existing.provenance, atelier.functionNames);
+		return expression === null ? null : { parameters: ['n'], expression };
+	}
+	if (existing.kind !== 'function') return null;
+	const stored = astOf(existing.definition, existing.provenance, atelier.functionNames);
+	if (stored === null) return null;
+	const letter = existing.letter ?? INTERNAL_LETTER;
+	const expression =
+		letter === INTERNAL_LETTER
+			? stored
+			: substitute(stored, { [INTERNAL_LETTER]: variable(letter) }, { maxIterations: 1 });
+	return { parameters: [letter], expression };
 }
 
 /**
@@ -2110,7 +2185,100 @@ function answerShown(answer: string): string {
 	return degreeSignWritten(displayUnitsInLatex(answer));
 }
 
+/**
+ * Une commande tapée. `.variations u` d'une suite et `.résoudre` d'une ligne qui
+ * appelle une suite passent d'abord par les rangs entiers (PR « n entier »,
+ * calcul partagé avec le registre) ; le reste, et ce que les rangs laissent au
+ * moteur (seuil en ln, refus), suit le chemin de toujours.
+ */
 function runCommand(session: CalcSession, input: string): CalcResult {
+	return sequenceCommand(session, input) ?? runEngineCommand(session, input);
+}
+
+/** Le refus d'une ligne sur les rangs qui garde une autre lettre que n. */
+const OTHER_LETTERS_ON_RANKS =
+	'Je ne sais pas résoudre sur les rangs une ligne qui a une autre lettre que n.';
+
+/** Une suite explicite de l'atelier, prête à calculer ? */
+function isExplicitSequenceIn(atelier: Atelier, name: string): boolean {
+	const object = atelier.get(name);
+	return object?.kind === 'sequence' && object.mode === 'explicit' && object.status === 'ok';
+}
+
+/**
+ * `.variations u` (`u(n)`, `u_n`) d'une suite de l'atelier, ou `.résoudre` d'une
+ * ligne qui appelle une suite explicite au rang n : la réponse sur les rangs
+ * entiers ; `null` pour toute autre ligne.
+ */
+function sequenceCommand(session: CalcSession, input: string): CalcResult | null {
+	const typedLine = resolveCommand(input);
+	const space = typedLine.indexOf(' ');
+	if (space === -1) return null;
+	const known = catalogCommandOf(session.engine, typedLine.slice(1, space).trim());
+	const name = known?.name.toLowerCase();
+	if (name !== 'variations' && name !== 'solve') return null;
+	const typed = readTypedPart(typedLine.slice(space + 1), input);
+	if (!typed.ok) return null;
+	const { atelier } = session;
+
+	if (name === 'variations') {
+		const sequence = sequenceNamed(typed.text);
+		const object = sequence === null ? undefined : atelier.get(sequence);
+		if (sequence === null || object?.kind !== 'sequence') return null;
+		if (object.mode === 'recurrence') {
+			return { kind: 'refus', message: recurrenceInCommandMessage(sequence) };
+		}
+		const body = substitutedAstOf(atelier, sequence);
+		if (!body.ok || object.status !== 'ok') return null;
+		const answer = sequenceVariations(sequence, body.ast, object.firstIndex);
+		if (!answer.ok) return { kind: 'refus', message: answer.message };
+		return {
+			kind: 'commande',
+			input,
+			output: answer.text,
+			latex: answer.latex,
+			...(answer.note !== undefined && { note: answer.note })
+		};
+	}
+
+	const names = sequencesCalledAtRank(typed.text, (n) => isExplicitSequenceIn(atelier, n));
+	if (names.length === 0) return null;
+	const argument = rankSubscriptsAsCalls(typed.text, names);
+	const reading = readCommandArguments('solve', argument);
+	if (!reading.ok || (reading.args.variable !== null && reading.args.variable !== RANK))
+		return null;
+	const substituted = substituteNames(session, reading.args.expression);
+	const relation =
+		substituted === null
+			? undefined
+			: parseCommandExpression(substituted.replace(/<-/g, '< -')).ast;
+	if (relation === undefined || !isRelation(relation)) return null;
+	const bodies = names.flatMap((n) => {
+		const body = substitutedAstOf(atelier, n);
+		const card = atelier.get(n);
+		const startsAt = card?.kind === 'sequence' ? card.firstIndex : 0;
+		return body.ok ? [{ name: n, body: body.ast, startsAt }] : [];
+	});
+	const setting = rankSetting(bodies, reading.args.interval);
+	if (!setting.ok) return { kind: 'refus', message: setting.message };
+	const answer = solveOnRanks(relation, setting.value);
+	// Seul le seuil en ln garde la réponse du moteur (R-L4) ; jamais de repli sur ℝ
+	if (answer === 'threshold') return null;
+	if (answer === 'letters') return { kind: 'refus', message: OTHER_LETTERS_ON_RANKS };
+	if (!answer.ok) return { kind: 'refus', message: answer.message };
+	// Les étapes de la résolution sur ℝ, puis la réponse sur les rangs
+	const solved = runEngineCommand(session, `${typedLine.slice(0, space)} ${argument}`);
+	const ranked = {
+		output: answer.text,
+		latex: answer.latex,
+		...(answer.note !== undefined && { note: answer.note })
+	};
+	if (solved.kind !== 'commande') return { kind: 'commande', input, ...ranked };
+	const { alternative: _real, note: _realNote, ...steps } = solved;
+	return { ...steps, input, ...ranked };
+}
+
+function runEngineCommand(session: CalcSession, input: string): CalcResult {
 	const { engine } = session;
 	const typedLine = resolveCommand(input);
 
@@ -3457,6 +3625,16 @@ const APPROXIMATE_UNIT_LATEX: Readonly<Record<string, string>> = {
 	rad: '\\mathrm{rad}'
 };
 
+/** La valeur approchée d'un nombre qu'un flottant ne tient plus, tirée de sa valeur exacte. */
+function largeApproximationOf(
+	ast: MathNode
+): { readonly text: string; readonly latex: string } | null {
+	const digits = approximateDigitsOf(ast);
+	if (digits === null) return null;
+	const shown = approximationNode(digits);
+	return { text: toCustom(shown), latex: toLatex(shown) };
+}
+
 /**
  * La valeur décimale d'un résultat, 4 décimales (`≈ 0,7071` du mode décimal),
  * unité comprise (`36.8699 °`, un angle — décision de David, 2026-10-18), ou `null`.
@@ -3947,6 +4125,16 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// moteur comme des nombres — il ne sait pas itérer une récurrence
 	const withTerms = recurrenceTermsIn(session.atelier, input);
 	if (!withTerms.ok) return { kind: 'refus', message: withTerms.message };
+	if (withTerms.scientific !== null) {
+		const term = withTerms.scientific;
+		return {
+			kind: 'calcul',
+			input,
+			output: `≈ ${toCustom(term)}`,
+			latex: `\\approx ${toLatex(term)}`,
+			ast: term
+		};
+	}
 
 	const citedList = listCitedAsNumber(session.atelier, input);
 	if (citedList !== null) return { kind: 'refus', message: citedList };
@@ -4014,7 +4202,11 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	if (withTerms.approximate && result.success && result.decimal !== undefined && latex) {
 		// mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), le décimal
 		// du mode décimal, comme une mesure
-		const decimal = kept !== undefined && !isFloatWriting(kept) ? approximationOf(kept) : null;
+		// V160 : un terme au-delà du flottant (`u(12)+1`) — l'arrondi exact, comme le registre
+		const decimal =
+			kept !== undefined && !isFloatWriting(kept)
+				? (approximationOf(kept) ?? largeApproximationOf(kept))
+				: null;
 		return {
 			kind: 'calcul',
 			input,

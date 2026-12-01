@@ -13,10 +13,10 @@
 
 import type { MathNode } from '../../types';
 import type { Rational } from '../../normal/types';
-import { extractExactRational, rationalToNode } from '../../common/numeric';
+import { extractExactRational, numericNode, rationalToNode } from '../../common/numeric';
 import { evaluate } from '../../eval/evaluate';
 import { substitute } from '../../eval/substitute';
-import { number, opposite } from '../../factory';
+import { multiply, number, opposite, power } from '../../factory';
 import { isNumber } from '../../guards';
 import { findNodes } from '../../transforms';
 import { MAX_EXACT_CHARACTERS } from '../exact-size';
@@ -36,6 +36,26 @@ export interface ExactRecurrence {
 }
 
 // =============================================================================
+// Constantes
+// =============================================================================
+
+/**
+ * V160 : au-delà d'un flottant, le terme exact se calcule jusqu'à 20 000
+ * chiffres (`u(16)` de `u(n)^2` depuis 2 en a 19 729, calculé en quelques
+ * millisecondes) ; au-delà, « trop grand pour être calculé ».
+ */
+export const MAX_LARGE_TERM_CHARACTERS = 20_000;
+
+/** Les chiffres significatifs d'un terme approché, comme les autres (`toPrecision(15)`). */
+const SIGNIFICANT_DIGITS = 15n;
+
+/** Une croissance d'au moins ×1,5 par terme se prolonge pour prévoir le suivant. */
+const GROWTH = 1.5;
+
+/** La prévision doit dépasser la borne de 20 % pour arrêter : « sûrement ». */
+const MARGIN = 1.2;
+
+// =============================================================================
 // Fonctions
 // =============================================================================
 
@@ -47,15 +67,107 @@ export interface ExactRecurrence {
  * exactRecurrenceTerm({ step: 2·prev, firstTerm: 1, firstIndex: 0, … }, 60) // 1152921504606846976
  * exactRecurrenceTerm({ step: √(prev+2), … }, 3)                            // null
  */
-export function exactRecurrenceTerm(recurrence: ExactRecurrence, rank: number): Rational | null {
+export function exactRecurrenceTerm(
+	recurrence: ExactRecurrence,
+	rank: number,
+	maxCharacters: number = MAX_EXACT_CHARACTERS
+): Rational | null {
 	const { step, indexName, previousName, firstIndex, firstTerm } = recurrence;
-	let value = readable(firstTerm);
+	let value = readable(firstTerm, maxCharacters);
+	let previousSize = 0;
 	for (let n = firstIndex; value !== null && n < rank; n++) {
+		// Une taille qui se multiplie (`u(n)^2/3`) : le terme suivant dépassera
+		// sûrement la borne — on s'arrête AVANT de le calculer, il coûterait cher
+		const size = sizeOf(value);
+		if (
+			previousSize > 0 &&
+			size >= GROWTH * previousSize &&
+			size * (size / previousSize) > maxCharacters * MARGIN
+		) {
+			return null;
+		}
+		previousSize = size;
 		value = readable(
-			substitute(step, { [indexName]: number(String(n)), [previousName]: rationalToNode(value) })
+			substitute(step, { [indexName]: number(String(n)), [previousName]: rationalToNode(value) }),
+			maxCharacters
 		);
 	}
 	return value;
+}
+
+/** Les chiffres d'une fraction, numérateur et dénominateur. */
+function sizeOf(value: Rational): number {
+	return value.n.toString().length + (value.d === 1n ? 0 : value.d.toString().length);
+}
+
+/**
+ * V160 : un terme qu'un flottant ne tient plus (`u(n+1) = u(n)^2`, `u(0) = 2` :
+ * `u(12)` a 1 234 chiffres). `overflow` : le flottant est parti à l'infini ;
+ * sinon il n'est pas un nombre (`NaN`). Le terme exact se calcule encore tant
+ * que ses termes ont au plus `MAX_LARGE_TERM_CHARACTERS` chiffres, et se montre
+ * en valeur approchée (15 chiffres significatifs, comme les autres) ; au-delà,
+ * « trop grand pour être calculé » — jamais « la suite diverge ».
+ */
+export function termBeyondFloat(
+	recurrence: ExactRecurrence | null,
+	name: string,
+	rank: number,
+	overflow: boolean
+):
+	| { readonly ok: true; readonly node: MathNode }
+	| { readonly ok: false; readonly message: string } {
+	if (!overflow) {
+		return {
+			ok: false,
+			message: `${name}(${rank}) ne se calcule pas : un des termes jusqu'à lui n'est pas un nombre réel.`
+		};
+	}
+	const exact =
+		recurrence === null ? null : exactRecurrenceTerm(recurrence, rank, MAX_LARGE_TERM_CHARACTERS);
+	return exact === null
+		? { ok: false, message: `${name}(${rank}) est trop grand pour être calculé.` }
+		: { ok: true, node: scientificNode(exact) };
+}
+
+/**
+ * Une fraction en écriture scientifique à 15 chiffres significatifs, arrondie
+ * au plus proche : 2^4096 → `1.04438888141315 · 10^1233`.
+ */
+export function scientificNode(value: Rational): MathNode {
+	const negative = value.n < 0n !== value.d < 0n;
+	const numerator = value.n < 0n ? -value.n : value.n;
+	const denominator = value.d < 0n ? -value.d : value.d;
+	// L'exposant, à un près d'après le nombre de chiffres, puis ajusté
+	let exponent = numerator.toString().length - denominator.toString().length;
+	let digits = scaledDigits(numerator, denominator, exponent);
+	if (digits < 10n ** (SIGNIFICANT_DIGITS - 1n)) {
+		exponent -= 1;
+		digits = scaledDigits(numerator, denominator, exponent);
+	}
+	if (digits >= 10n ** SIGNIFICANT_DIGITS) {
+		exponent += 1;
+		digits = scaledDigits(numerator, denominator, exponent);
+	}
+	const written = digits.toString();
+	const fraction = written.slice(1).replace(/0+$/, '');
+	const mantissa = number(`${written[0]}${fraction === '' ? '' : `.${fraction}`}`);
+	// L'écriture de `approximationNode` (`isScientificNotation`) : montrée telle quelle
+	const scientific = multiply(
+		mantissa,
+		power(number('10'), numericNode(String(exponent))),
+		'cross'
+	);
+	return negative ? opposite(scientific) : scientific;
+}
+
+/** n/d · 10^(14 − exposant), arrondi au plus proche : les 15 chiffres significatifs. */
+function scaledDigits(numerator: bigint, denominator: bigint, exponent: number): bigint {
+	const shift = BigInt(Number(SIGNIFICANT_DIGITS) - 1 - exponent);
+	const [top, bottom] =
+		shift >= 0n
+			? [numerator * 10n ** shift, denominator]
+			: [numerator, denominator * 10n ** -shift];
+	return (2n * top + bottom) / (2n * bottom);
 }
 
 /**
@@ -63,7 +175,7 @@ export function exactRecurrenceTerm(recurrence: ExactRecurrence, rank: number): 
  * être lu. L'évaluateur du moteur dit lui-même s'il a arrondi (`exact`), comme
  * pour la valeur exacte du grapheur (`grapheur/exact.ts`).
  */
-function readable(node: MathNode): Rational | null {
+function readable(node: MathNode, maxCharacters: number): Rational | null {
 	let value: Rational | null;
 	try {
 		const result = evaluate(node);
@@ -73,8 +185,7 @@ function readable(node: MathNode): Rational | null {
 		return null;
 	}
 	if (value === null || value.d === 0n) return null;
-	const characters = value.n.toString().length + (value.d === 1n ? 0 : value.d.toString().length);
-	return characters > MAX_EXACT_CHARACTERS ? null : value;
+	return sizeOf(value) > maxCharacters ? null : value;
 }
 
 /** Une des écritures porte-t-elle un nombre à virgule (`0,5u(n)+3`) ? */

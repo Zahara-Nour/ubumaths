@@ -1626,6 +1626,37 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > dérivée et la réciproque d'une suite (« « u » est une suite : elle ne se dérive pas. »). La
 > carte garde ses champs « premier terme » et « à partir du rang ». Tests :
 > `suites-registre.test.ts`.
+>
+> **Une suite explicite se lit sur les rangs entiers** (écart V158, 2026-12-01 ; un seul code
+> pour le registre et l'Atelier, détail dans [mathast/README.md](mathast/README.md)).
+> `.variations u` (ou `u(n)`, `u_n`) d'une suite explicite ne dérive plus : la ligne répond la
+> différence `u(n+1) − u(n)`, et sa note le signe sur les rangs, la conclusion et la limite en
+> +∞ (`n^2-4n` : « décroissante jusqu'au rang 2, croissante à partir du rang 2 ; plus petit
+> terme u(2) = -4 » ; `n^2-5n` : « plus petit terme u(2) = u(3) = -6 » ; `(-1)^n` : « ni croissante ni
+> décroissante : u(1) < u(0) et u(2) > u(1) »). Signe non trouvé (`sqrt(n)`, `ln(n)`) : refus,
+> jamais l'étude sur ℝ. `.résoudre` d'une ligne qui appelle une suite au rang n
+> (`sequenceCommand`, `calcul.ts`) garde les étapes de la résolution sur ℝ puis répond sur les
+> rangs : `S = {5}`, « aucun rang » (note : « n = 3/2 n'est pas un entier. »), `n ≥ 50`,
+> `1 ≤ n ≤ 3`, « tous les rangs », `dans [0;200]` → `50 ≤ n ≤ 200`. Le premier rang est 0, ou
+> celui qui suit le dernier terme inexistant ; il s'écrit alors dans la réponse
+> (`2 ≤ n ≤ 10`) et dans la note (« u est étudiée à partir du rang 2 : u(1) n'existe pas. »).
+> Dans l'Atelier, le rang de départ réglé sur la carte (« à partir du rang ») compte aussi : le
+> premier rang est le plus grand des deux.
+> Quand ni les rangs ni le seuil en ln (`2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64`, inchangé) ne
+> répondent, la ligne est refusée : l'Atelier ne retombe plus sur ℝ. Inchangés : expression
+> nue (`.variations n^2-4n`), fonction de x, récurrence (refus).
+>
+> **Terme trop long d'une récurrence** (écart V160, 2026-12-01). Fini mais hors de portée d'un
+> flottant (`u(n+1) = u(n)^2`, `u(0) = 2`, `u(12)`), il répond en écriture scientifique, 15
+> chiffres (`≈ 1,04438888141315 × 10^1233`, `largeApproximationOf`), tant que le rationnel exact
+> tient en 20 000 chiffres ; au-delà, « u(500) est trop grand pour être calculé. » (plus « la
+> suite diverge »), et un terme qui n'est pas un réel : « u(k) ne se calcule pas : un des
+> termes jusqu'à lui n'est pas un nombre réel. »
+>
+> **Note de redéfinition** (2026-12-01). `f(x) = 0` tapée quand f existe change la carte et la
+> ligne porte la note du registre (`redefinitionNote`) : « f est remplacée (elle valait x^2).
+> Pour résoudre : .résoudre x^2 = 0 » ; rien si la formule est la même, sans « Pour résoudre »
+> pour une suite. Tests : `suites-n-entier.test.ts`.
 
 - **Réglage** « Simplifications qui changent le domaine » (fenêtre Réglages, retenu dans ce
   navigateur, `chiphre-atelier-domaine`) : « Garder l'écriture » (défaut) ou « Simplifier en disant

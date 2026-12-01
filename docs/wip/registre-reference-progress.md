@@ -1,46 +1,47 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: termes exacts d'une récurrence livrés (#3516) ; suite : PR « n entier », puis pnpm math
+status: PR « n entier » écrite et revue, à ouvrir ; ensuite pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3516._
+_Mis à jour le 2026-12-01, après #3516, PR « n entier » écrite mais PAS encore ouverte._
 
-- **État** : #3516 mergée — termes d'une récurrence en valeur exacte (V159 clos : `u(60)` de
-  `2u(n)` → `1152921504606846976`, `u(n)/3` → `1/9`, décimal exact pour une suite écrite en
-  décimaux, `≈` sinon), registre et Atelier (`cli/core/recurrence-exact.ts`) ; note de
-  redéfinition au registre (`f(x) = 0` : « f est remplacée (elle valait x^2). Pour résoudre :
-  .résoudre x^2 = 0 »). Détail : dernière section du journal.
-- **Prochaine action** : **PR « n entier », phase 0 d'abord** (à faire valider par David) —
-  `.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n entier (`u(n) = 4`
-  → aucun rang, `u(n) > 100` → n ≥ 50 ; le seuil `2^n > 100` reste `n > … ≈ 6,64`, tranché),
-  écart V158. **Partent avec elle** (validé par David le 2026-12-01) : la note de redéfinition
-  étendue à l'Atelier ; V160 (`u(12)` de `u(n)^2` dite divergente → écriture scientifique).
-  Ensuite `pnpm math` (étape 4).
+- **État** : PR « n entier » codée, revue (Opus) et corrigée, vue à l'écran, docs système à
+  jour, tout commité et poussé sur `feat/registre-n-entier` (V158, V160, note de redéfinition
+  dans l'Atelier). 70 tests de `suites-n-entier.test.ts` verts, `check:incremental` 0 erreur.
+  Détail : dernière section du journal (« Écriture, revue, écran »).
+- **Prochaine action** : dans le worktree, `git merge origin/main`, lancer TOUTE la suite
+  serveur (`pnpm test:server`), `pnpm types:cliquet`, `pnpm docs:check-a-jour --depuis
+origin/main`, puis ouvrir la PR et `pnpm pr:merger <n>` ; après le merge, barrer V158 et V160
+  au registre des écarts (sur `main`). Pas de nouvelle revue (faite). **Puis une petite PR**
+  (validée par David le 2026-12-01) : `.variations` de `sqrt(n)`, `ln(n)` par la fonction,
+  seulement quand le signe de u(n+1) − u(n) n'est pas trouvé et que la fonction est monotone
+  sur tout l'intervalle à partir du premier rang, sinon le refus ; la réponse dit la méthode
+  (« x ↦ √x est croissante sur [0 ; +∞[, donc u est croissante »). Ensuite `pnpm math`
+  (étape 4).
 - **En attente de David** : rien.
-- **Inscrits, non pris** : V161 (Atelier : `u(n+1) = (-1)^n u(n) + 2^n` « mal définie », avec
-  `*` elle répond). **Vus, non touchés, dits à David** : `.résoudre u_n = 11` → `S = {5}` au
-  registre, refusé dans l'Atelier ; `.fns` ne liste pas les récurrences ; `a(n) = 3` remplace
-  une valeur `a` sans rien dire ; `f'` seule refusée en anglais ; `f'(x) = 2x` → `faux` ;
-  `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ; aucun cache des termes exacts
-  (`u(999)` d'une suite harmonique : 130 ms).
-- **Tranché — NE PAS reposer** : décimal exact gardé pour une suite écrite en décimaux ;
-  « ≈ » devant une valeur exacte par hasard (`u(n)^{0,5}`) laissé ; la note cite l'ancienne
-  formule, pas `f(x) = 0` ; `u(0) = a` sans valeur est refusé, pas un bug ; calculatrice de
-  niveau lycée ; remplacement de f à l'entrée du registre ; « sur » / « pour » / « si »
-  refusés ; seul le rang 0 ou 1 pose un premier terme ; l'Atelier garde ses objets et ses
-  cartes. Plus anciens : sections du journal.
+- **Inscrits, non pris** : V161 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
+  réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
+  récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
+  anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
+  aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
+  être calculé » ; Atelier : premier terme en fraction refusé (règle S1).
+- **Tranché — NE PAS reposer** : suite avec un trou (`1/(n-3)`) étudiée APRÈS le trou, avec
+  la note (2026-12-01) ; premier rang 0 sauf terme inexistant ; inéquations écrites
+  `n ≥ 50`, `1 ≤ n ≤ 3` ; limite en +∞ sous la conclusion ; « trop grand pour être calculé » ;
+  seuil `2^n > 100` → `n > … ≈ 6,64` ; décimal exact pour une suite écrite en décimaux ; « ≈ »
+  devant une valeur exacte par hasard laissé ; `u(0) = a` sans valeur refusé ; calculatrice de
+  niveau lycée ; l'Atelier garde ses objets et ses cartes. Plus anciens : sections du journal.
 - **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
   retirer un jour le remplacement de l'Atelier.
-- **Pièges** : lancer TOUTE la suite serveur avant de pousser (un test de `scripts/__tests__`
-  dépasse 5 s sous charge, vert seul) ; commitlint : en-tête ≤ 100, lignes du corps ≤ 100 ;
-  docs système : garder les listes de `main`, date « _Vérifié le …_ » en fin de section, jamais
-  dans la ligne d'en-tête ; `pnpm pr:merger` lancé juste après un push lit la CI de l'ancien
-  commit ; `git commit -- <mon fichier>` au dépôt principal ; sonder par `executeTyped` /
-  `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être mis à jour.
-- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3516 est retiré).
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser sur une PR ouverte ; commitlint :
+  en-tête ≤ 100, lignes du corps ≤ 100 ; docs système : garder les listes de `main` ; `pnpm
+pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
+  `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
+  mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais.
+- **Worktree / branche** : `ubumaths-wt-registre-reference` · `feat/registre-n-entier`.
 
 ---
 
@@ -2480,3 +2481,119 @@ Ordre validé par David le 2026-12-01, points (1) et (2), une seule PR (`fix/reg
   (1 234 chiffres) répond toujours « la suite diverge » (le flottant déborde, antérieur) ;
   Atelier : `u(n+1) = (-1)^n u(n) + 2^n` → « u est mal définie » (le registre répond, antérieur
   non vérifié sur `main`).
+
+## PR « n entier » — phase 0 (2026-12-01, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference`, branche `feat/registre-n-entier`. Écart V158, plus V160
+et la note de redéfinition dans l'Atelier (partent avec, validé le 2026-12-01).
+
+### Sonde (vitest jetable, `executeTyped` et `runInput`, 62 lignes, supprimée)
+
+- **`.variations u`** d'une suite explicite : partout l'étude de la fonction de n sur ℝ, registre
+  et Atelier (dérivée `f'(n)`, intervalles réels, limite en −∞). `n^2-4n` : minimum en n = 2,
+  juste par hasard ; `n^2-5n` : « minimum f(5/2) = −25/4 », rang qui n'existe pas ; `1/n` :
+  étudiée sur ]−∞ ; 0[ ; `(-1)^n`, `(-2)^n` : « non déterminés » ; `sin(n)` : points critiques en
+  ±π/2. `.variations u(n)` et `.variations u_n` : la même étude. Récurrence : refus (E1, gardé).
+- **`.résoudre`** avec une suite : solutions réelles. `u(n) = 4` (2n+1) → `S = {3/2}` ;
+  `n^2-4n = 5` → `S = {−1 ; 5}` ; `n^2-4n = 4` → `{2−2√2 ; 2+2√2}` ; `u(n) > 100` →
+  `S = ]99/2 ; +∞[` ; `u(n) < 0` → `S = ]−∞ ; −1/2[` ; `n^2-4n < 0` → `S = ]0 ; 4[` ;
+  `2^n = 100` → `S = {ln(100)/ln(2)}` ; `2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64` (tranché, reste).
+- **V160** : `u(n+1) = u(n)^2`, `u(0) = 2` : `u(11)` répond ses 617 chiffres, `u(12)`, `u(20)`,
+  `u(500)` → « n'est pas un nombre fini : la suite diverge ». `10u(n)` : `u(999)` écrit ses 1 000
+  chiffres. `2^5000` tapé seul reste `2^{5000}` (« Valeur exacte trop longue »).
+- **Note de redéfinition** : registre `f(x) = 0` → note ; Atelier → définition, aucune note.
+- **Vu en passant** : `u(n) = 1/n`, `.résoudre u(n) < 0,01` : refus au registre, et l'Atelier
+  répond `S = ]−∞ ; 0[` (faux, il manque ]100 ; +∞[, sortie texte vide) — à inscrire aux écarts.
+
+### Comportements proposés
+
+**`.variations` d'une suite explicite** (fonction de la lettre n, L1) — plus de dérivée, plus de
+réels : la différence u(n+1) − u(n), son signe sur les rangs, la conclusion, la limite en +∞.
+
+- **V-N1** `2n+1` : « u(n+1) − u(n) = 2 > 0 : u est croissante » ; limite +∞.
+- **V-N2** `n^2-4n` : différence 2n − 3 ; « décroissante jusqu'au rang 2, croissante à partir du
+  rang 2 ; plus petit terme u(2) = −4 ».
+- **V-N3** `3*2^n` croissante, `0,5^n` décroissante, `5` constante.
+- **V-L1** `n^2-5n` : différence 2n − 4, nulle au rang 2 : « décroissante jusqu'au rang 2,
+  u(2) = u(3) = −6, croissante à partir du rang 3 ».
+- **V-L2** `1/n` : pas de terme au rang 0, étudiée à partir du rang 1 : décroissante.
+- **V-L3** `(-1)^n`, `(-2)^n`, `sin(n)` : « ni croissante ni décroissante : u(1) < u(0) et
+  u(2) > u(1) » (deux écarts de signes contraires suffisent à le prouver).
+- **V-E1** signe de la différence non établi : refus honnête, jamais l'étude sur ℝ.
+- **V-E2** récurrence : le refus actuel, inchangé. Expression nue (`.variations n^2-4n`) et
+  fonction de x : l'étude de fonction, inchangée.
+
+**`.résoudre` quand la ligne appelle une suite** (`u(n)`, `u_n`) — n est un rang, entier ≥ 0.
+
+- **R-N1** `u(n) = 11` (2n+1) → `S = {5}`. `u(n) = 4` → aucun rang (« n = 3/2 n'est pas un
+  entier »).
+- **R-N2** `u(n) > 100` → `n ≥ 50`. `u(n) < 10` → `n ≤ 4`. `n^2-4n < 0` → `1 ≤ n ≤ 3`.
+  `n^2-4n > 10` → `n ≥ 6`.
+- **R-L1** `n^2-4n = 5` → `S = {5}` (−1 écarté). `n^2-4n = 4` → aucun rang. `2^n = 100` → aucun
+  rang ; `2^n = 8` → `S = {3}`.
+- **R-L2** `u(n) < 0` (2n+1) → aucun rang. `u(n) > -5` → tous les rangs.
+- **R-L3** `… dans [0;200]` : `50 ≤ n ≤ 200`. Deux suites (`u(n) = v(n)`) : entier aussi.
+- **R-L4** seuil en ln (`2^n > 100`) : `n > … ≈ 6,64`, inchangé (tranché).
+- **R-E1** ce que le moteur ne sait pas résoudre reste refusé ; `.résoudre 2n+1 = 4` sans suite
+  et `u(x) = 4` restent sur ℝ.
+
+**V160** — **T-N1** `u(12)` de `u(n)^2` → `≈ 1,04438888141315 × 10^1233` (15 chiffres, comme
+les autres termes approchés). **T-E1** terme hors de portée (`u(500)`) : « trop grand pour être
+calculé », plus « la suite diverge ».
+
+**Note de redéfinition dans l'Atelier** — **A-N1** `f(x) = 0` avec f définie : la carte change
+ET la ligne dit « f est remplacée (elle valait x^2). Pour résoudre : .résoudre x^2 = 0 » ; mêmes
+règles qu'au registre (pas de note si la formule est la même, pas de « Pour résoudre » pour une
+suite).
+
+### Questions à David
+
+1. Premier rang d'une suite explicite : 0, sauf si le terme n'existe pas (1/n → rang 1) ?
+2. Écriture des inéquations : `n ≥ 50`, `1 ≤ n ≤ 3` (reco) ou la liste / un ensemble ?
+3. `.variations` : garder la limite en +∞ sous la conclusion (reco) ?
+4. Terme trop grand : « trop grand pour être calculé » à la place de « la suite diverge » (reco) ?
+
+### Réponses de David (2026-12-01 : « je te suis »)
+
+Les quatre recommandations sont prises : (1) premier rang 0, sauf terme inexistant (`1/n` → rang
+
+1. ; (2) inéquations écrites `n ≥ 50`, `1 ≤ n ≤ 3` ; (3) limite en +∞ gardée sous la conclusion
+   de `.variations` ; (4) « trop grand pour être calculé » à la place de « la suite diverge ».
+   Écart vu à la sonde inscrit : **V162** (`1/n < 0,01` dans l'Atelier).
+
+### Écriture, revue, écran (2026-12-01)
+
+- **Code** (agent `mathast-expert`, tests d'abord : 35 rouges sur 47, puis 20 rouges sur 65 à la
+  revue ; 70 tests à la fin, `suites-n-entier.test.ts`) : `cli/core/integer-ranks.ts` (premier
+  rang, `rankSetting`, `solveOnRanks`), `sequence-variations.ts`, `redefinition-note.ts` (sortie
+  de `defineTypedFunction`), `recurrence-exact.ts` (écriture scientifique, borne de 20 000
+  chiffres). Un seul code pour le registre (`solve.command.ts`, `variations.command.ts`) et
+  l'Atelier (`sequenceCommand`, `calcul.ts`). La conclusion de `.variations` et la raison de
+  « aucun rang » vont dans `note` ; la réponse est la différence, ou les rangs.
+- **`code-reviewer` Opus** (215 lignes sondées, 202 comparées à `main`) : 30 suites en
+  `.variations` sans conclusion fausse, mantisses de V160 vérifiées contre BigInt, 55 lignes
+  « inchangées » identiques. Corrigés d'après elle : valeur de session dans la formule
+  (`a := 2`, `u(n) = a n` : refus et réponse sur ℝ au registre) ; suite constante (`S = ℝ` au
+  registre) ; premier rang ≠ 0 écrit (`2 ≤ n ≤ 10`) et dit en note ; l'Atelier ne retombe plus
+  sur ℝ quand les rangs ne répondent pas (`n^2 > 1000000` → `S = ∅` avant, refus maintenant, des
+  deux côtés) ; palier au sommet ; `10^(-n)` ; refus de `u(15)` vite (borne du test portée de 300 ms à 3 s le 2026-12-01 : 871 ms mesurés dans la suite complète, machine chargée).
+- **À l'écran** (Chrome, lien du tailnet, Atelier) : `.variations w` de `n^2-5n`, `.résoudre
+w(n) < 0` → `1 ≤ n ≤ 4`, `t(12)` → `≈ 1,04438888141315 × 10^1233`, `t(500)` → « trop grand
+  pour être calculé », `w(n) = 0` → note « w est remplacée (elle valait n^2-5n). ». Deux défauts
+  vus là et corrigés : note en charabia (`{5-3sqrt(5)}/2` → `(5-3√5)/2`, `valueInWords`), palier
+  dit deux fois. Vu aussi : la carte « à partir du rang » n'était pas lue → elle compte
+  maintenant (`startsAt`).
+- **Écarts avec le texte validé, dits à David** : seuil de 20 000 chiffres ; « u(k) ne se
+  calcule pas : un des termes jusqu'à lui n'est pas un nombre réel. » ; une division par zéro
+  dans une récurrence dit « trop grand pour être calculé » (le flottant ne distingue pas) ; pas
+  de limite dite pour `(-1)^n`, `sin(n)`, `n·0,9^n` ; puissance `a^(cn+k)` mise en facteur.
+- **Laissés** : `sqrt(n)`, `ln(n)`, `3^n/n` refusées par `.variations` (V-E1) ; `1/(n-250)`
+  refusée ; `n^2 > 1000000` refusée (le moteur ne la résout pas sur ℝ) ; V162 : l'Atelier
+  refuse maintenant comme le registre, la réponse juste manque toujours ; Atelier : premier
+  terme en fraction (`u(0) = 3/2`) refusé, règle S1, donc u₀ reste 0 (pas un bug, le registre
+  l'accepte).
+- **Réponses de David (2026-12-01, recos demandées puis « je valide »)** : (a) suite avec un
+  trou (`1/(n-3)`) : état actuel gardé, étudiée après le trou, avec la note ; (b) second chemin
+  de `.variations` par la fonction : oui, dans une petite PR à part après celle-ci, limité au
+  cas où le signe de la différence n'est pas trouvé et où la fonction est monotone sur tout
+  l'intervalle à partir du premier rang.

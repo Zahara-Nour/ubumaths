@@ -33,7 +33,12 @@ import {
 import { mapNode } from '../../transforms';
 import { substituteFunction } from '../../eval/function-bindings';
 import { toCustom, toLatex } from '../../index';
-import { exactRecurrenceTerm, exactTermNode, writesDecimal } from './recurrence-exact';
+import {
+	exactRecurrenceTerm,
+	exactTermNode,
+	termBeyondFloat,
+	writesDecimal
+} from './recurrence-exact';
 
 // =============================================================================
 // Types
@@ -100,6 +105,19 @@ const WITH_FIRST_TERM = /^(.*?)\s+avec\s+(.+)$/s;
 export function isExplicitSequence(state: EvalState, name: string): boolean {
 	const parameters = state.functions[name]?.parameters;
 	return parameters !== undefined && parameters.length === 1 && parameters[0] === INDEX;
+}
+
+/**
+ * La formule en n d'une suite explicite, prête à calculer : les fonctions et
+ * les VALEURS de la session remplacées (`a := 2`, `u(n) = a n` → `2n`) ; `null`
+ * si `name` n'en est pas une.
+ */
+export function explicitSequenceBody(state: EvalState, name: string): MathNode | null {
+	if (!isExplicitSequence(state, name)) return null;
+	const expression = state.functions[name].expression;
+	// n est le rang, même si la session lui donne une valeur
+	const values = Object.fromEntries([...state.bindings].filter(([letter]) => letter !== INDEX));
+	return substitute(withFunctionsReplaced(expression, state), values);
 }
 
 /** u est-elle une suite de la session, explicite ou récurrente ? */
@@ -533,28 +551,27 @@ function recurrenceTerm(
 		return { ok: false, message: `Le premier terme de ${name} n'est pas un nombre.` };
 	}
 	const firstTerm = substitute(sequence.firstTerm, bindingsToRecord(state.bindings));
-	const exact = exactRecurrenceTerm(
-		{
-			step: step.value.node,
-			indexName: INDEX,
-			previousName: PREVIOUS_TERM,
-			firstIndex: sequence.firstIndex,
-			firstTerm
-		},
-		rank
-	);
+	const recurrence = {
+		step: step.value.node,
+		indexName: INDEX,
+		previousName: PREVIOUS_TERM,
+		firstIndex: sequence.firstIndex,
+		firstTerm
+	};
+	const exact = exactRecurrenceTerm(recurrence, rank);
 	if (exact !== null) {
 		const node = exactTermNode(exact, writesDecimal(step.value.node, firstTerm));
 		return { ok: true, value: { node, exact: true } };
 	}
-	const diverges = {
-		ok: false as const,
-		message: `${name}(${rank}) n'est pas un nombre fini : la suite diverge.`
-	};
 	let value = first;
 	for (let n = sequence.firstIndex; n < rank; n++) {
 		value = step.value.compute({ [INDEX]: n, [PREVIOUS_TERM]: value });
-		if (!Number.isFinite(value)) return diverges;
+		// V160 : trop grand pour un flottant — le terme exact, approché, ou un refus
+		// qui le dit ; plus jamais « la suite diverge »
+		if (!Number.isFinite(value)) {
+			const large = termBeyondFloat(recurrence, name, rank, !Number.isNaN(value));
+			return large.ok ? { ok: true, value: { node: large.node, exact: false } } : large;
+		}
 	}
 	return { ok: true, value: { node: termNode(Number(value.toPrecision(15))), exact: false } };
 }
