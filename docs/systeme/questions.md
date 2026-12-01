@@ -571,8 +571,8 @@ quand l'origine est imposée, `vectorExpected`, `utils/courbe-vecteur.ts`), rép
 `x1;y1/x2;y2` (origine, extrémité) ; juste si l'extrémité moins l'origine donne le vecteur.
 Courbe à tracer point par point (``courbe, `tracer: courbe y = x^2 - 1`, outil 60) : UNE case `type: 'text'`,
    attendue `courbe x^2 - 1 sur -3;3 points 7` (`curveExpected`, `utils/courbe-tracee.ts`), réponse de l'élève
-   `x1;y1/x2;y2/…` ; juste si au moins N points, tous sur la courbe, du premier en x = a au dernier en x = b
-   (`isTracedCurveCorrect`, appelé par `isCourbeAnswerCorrect` pour une attendue qui commence par `courbe `).
+   `x1;y1/x2;y2/…` ; juste si au moins N points, tous sur la courbe, du premier en x = a au dernier en x = b,
+   un seul par abscisse (deux points de même x : faux, la réponse est forgée) (`isTracedCurveCorrect`, appelé par `isCourbeAnswerCorrect` pour une attendue qui commence par `courbe `).
    Somme à tracer (`tracer: vecteur u + v depuis A`, chantier `somme-vecteurs`) : la même case et le même juge,
    l'attendue calculée de la combinaison ; la bonne réponse seule (`BuildAnswer`) dessine aussi la construction
    en pointillés (`constructionTraces`, `utils/courbe-combinaison.ts`).

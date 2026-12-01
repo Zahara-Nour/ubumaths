@@ -853,9 +853,10 @@ Défaut connu : le nom d'un point (en haut à droite) peut chevaucher une flèch
 deviennent `x^2` / `x^3` (`curveExpressionText`) ; sans `sur`, la fenêtre en x. Refusé (`curveProblem`,
 `utils/courbe-tracee.ts`) : intervalle hors de la fenêtre, borne qui n'est pas un nœud de la courbe, moins de 3
 nœuds d'abscisse entière (défaut) ou `avec N points` sous 3, au-delà des nœuds de la courbe ou de 41, avec
-`placer:`. `minPoints` par défaut : les nœuds de la courbe d'abscisse entière (`integerCurveNodes`). Écran
+`placer:` ; nom déjà pris par une fonction ou une suite ; fonction dessinée qui passe par tous les nœuds de la
+courbe (`drawnCurveAnswer`, « elle dessinerait la réponse »). `Courbe` se lit comme `courbe`. `minPoints` par défaut : les nœuds de la courbe d'abscisse entière (`integerCurveNodes`). Écran
 (`CourbeTracee.svelte`) : toucher pose un point sur le nœud le plus proche, un point de même abscisse est remplacé
-(`withCurvePoint`), toucher un point posé le retire, le glisser le déplace ; clavier : flèches = curseur gris,
+(`withCurvePoint`), toucher un point posé le retire, le glisser le déplace (il passe par-dessus la verticale d'un autre point sans l'effacer) ; clavier : flèches = curseur gris,
 Entrée / Espace pose ou retire ; ligne brisée bleue de gauche à droite. Une case, `x1;y1/…` triés
 (`curveAnswer`) ; attendue `courbe x^2 - 1 sur -3;3 points 7` (`nom f` après `courbe` si nommée,
 `curveExpected`). Phrases (`tracedCurveMistakes`) : « Le point (-2 ; -5) n'est pas sur la courbe : f(-2) = 3. »

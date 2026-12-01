@@ -90,6 +90,23 @@ describe('Courbe à tracer — le geste', () => {
 		await expect.poll(() => probe.value).toBe('-1;0/1;3');
 	});
 
+	it('glisser un point par-dessus ses voisins ne les efface pas', async () => {
+		const { probe, answer } = answerProbe('-1;0/0;-1/1;0');
+		const screen = await render(Courbe, {
+			target: mainElement(),
+			props: { node: node(), answers: [answer()] }
+		});
+		const root = screen.container;
+		const at = (x: number, y: number) => ({ bubbles: true, ...screenAt(root, x, y), pointerId: 1 });
+		zone(root).dispatchEvent(new PointerEvent('pointerdown', at(-1, 0)));
+		zone(root).dispatchEvent(new PointerEvent('pointermove', at(0, 0)));
+		zone(root).dispatchEvent(new PointerEvent('pointermove', at(1, 1)));
+		zone(root).dispatchEvent(new PointerEvent('pointermove', at(2, 3)));
+		zone(root).dispatchEvent(new PointerEvent('pointerup', at(2, 3)));
+		await expect.poll(() => probe.value).toBe('0;-1/1;0/2;3');
+		expect(posed(root)).toBe(3);
+	});
+
 	it('la courbe attendue n’est pas dans le DOM avant la correction', async () => {
 		const screen = await render(Courbe, { target: mainElement(), props: { node: node() } });
 		expect(screen.container.querySelectorAll('.courbe-courbe, polyline').length).toBe(0);

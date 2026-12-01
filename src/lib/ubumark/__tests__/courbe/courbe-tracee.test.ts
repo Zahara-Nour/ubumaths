@@ -64,6 +64,26 @@ describe('analyse de `tracer: courbe`', () => {
 		expect(parse('tracer: courbe y = a*x').errors[0].message).toMatch(/en x seulement/);
 		expect(parse('tracer: courbe x^2').errors[0].message).toMatch(/illisible/);
 	});
+
+	it('refus : une fonction dessinée qui serait la réponse, ou de même nom', () => {
+		expect(parse('f(x) = x^2 - 1', 'tracer: courbe f(x) = x^2 - 1').errors[0].message).toMatch(
+			/nom f déjà utilisé/
+		);
+		expect(parse('f(x) = 2x', 'tracer: courbe f(x) = x^2 - 1').errors[0].message).toMatch(
+			/nom f déjà utilisé/
+		);
+		expect(parse('g(x) = x^2 - 1', 'tracer: courbe y = x^2 - 1').errors[0].message).toMatch(
+			/dessinerait la réponse/
+		);
+		expect(parse('g(x) = (x-1)(x+1)', 'tracer: courbe y = x^2 - 1').errors[0].message).toMatch(
+			/dessinerait la réponse/
+		);
+		expect(parse('g(x) = 2x', 'tracer: courbe y = x^2 - 1').errors).toEqual([]);
+	});
+
+	it('`Courbe` avec une majuscule se lit', () => {
+		expect(parse('tracer: Courbe y = x^2 - 1').spec!.courbeTracee).toMatchObject({ minPoints: 7 });
+	});
 });
 
 describe('juge et phrases', () => {
@@ -98,6 +118,16 @@ describe('juge et phrases', () => {
 			'Le point (3 ; 8) est en dehors de [-2 ; 2].',
 			'La courbe doit aller de x = -2 à x = 2.'
 		]);
+	});
+
+	it('deux points sur la même verticale : faux, même tous sur la courbe', () => {
+		const forged = '-3;8/-3;8/-3;8/-3;8/-3;8/-3;8/3;8';
+		expect(isTracedCurveCorrect(forged, 'courbe x^2 - 1 sur -3;3 points 7')).toBe(false);
+		expect(tracedCurveMistakes(forged, CURVE)).toEqual([
+			'Un seul point par verticale : x = -3 en a plusieurs.',
+			'Il faut au moins 7 points.'
+		]);
+		expect(isTracedCurveCorrect(`${ALL}/0;-1`, 'courbe x^2 - 1 sur -3;3 points 7')).toBe(false);
 	});
 
 	it('poser un point remplace celui de même abscisse ; réponse triée', () => {

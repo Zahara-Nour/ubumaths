@@ -12,7 +12,7 @@
  * (`pointAnswer` pour chaque point). Réponse attendue :
  * `courbe <expression> sur <a>;<b> points <N>` (nom de la fonction après `nom` s'il
  * y en a un) ; juste si au moins N points, tous sur la courbe et dans [a ; b], le
- * premier en x = a et le dernier en x = b (décisions de David, 2026-11-30 : une
+ * premier en x = a et le dernier en x = b, un seul par abscisse (décisions de David, 2026-11-30 : une
  * case, points exacts, N = les abscisses entières par défaut).
  *
  * Calcul pur, sans Svelte.
@@ -180,12 +180,19 @@ export function tracedCurveMistakes(answer: string, curve: ExpectedCurve): strin
 			);
 		}
 	}
+	// Un seul point par abscisse : le geste n'en pose jamais deux, une réponse
+	// forgée (`-3;8/-3;8/…`) ne compte pas plusieurs fois le même
+	const shared = points.filter((p, i) => i > 0 && sameNumber(p.x, points[i - 1].x));
+	const sharedXs = shared.filter((p, i) => i === 0 || !sameNumber(p.x, shared[i - 1].x));
+	for (const p of sharedXs) {
+		sentences.push(`Un seul point par verticale : x = ${french(p.x)} en a plusieurs.`);
+	}
 	const first = points[0].x;
 	const last = points[points.length - 1].x;
 	if (!sameNumber(first, curve.from) || !sameNumber(last, curve.to)) {
 		sentences.push(`La courbe doit aller de x = ${french(curve.from)} à x = ${french(curve.to)}.`);
 	}
-	if (points.length < curve.minPoints) {
+	if (points.length - shared.length < curve.minPoints) {
 		sentences.push(`Il faut au moins ${curve.minPoints} points.`);
 	}
 	return sentences;

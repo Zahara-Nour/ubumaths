@@ -94,12 +94,18 @@ import { transformAST } from '#lib/mathAST/visitor.ts';
 import { variable } from '#lib/mathAST/factory.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { computeSequenceTerms, PREV_TERM_VARIABLE } from '#lib/grapheur/sequence.ts';
-import { isGridNode, isInWindow, courbeGridSteps } from '../utils/courbe-placer';
+import {
+	isGridNode,
+	isInWindow,
+	courbeGridSteps,
+	type CourbePlacedPoint
+} from '../utils/courbe-placer';
 import { lineCoefficients, lineNodes } from '../utils/courbe-tracer';
 import { vectorProblem } from '../utils/courbe-vecteur';
 import {
 	curveEvaluator,
 	curveExpressionText,
+	curveNodes,
 	curveProblem,
 	integerCurveNodes
 } from '../utils/courbe-tracee';
@@ -1246,7 +1252,7 @@ interface ParsedCurve {
 
 /** `tracer: courbe …` : nom, expression en x, intervalle et nombre de points écrits */
 function parseCurveToTrace(value: string, line: number): ParsedCurve {
-	const match = CURVE_REGEX.exec(value);
+	const match = CURVE_REGEX.exec(value.replace(/^courbe\b/i, 'courbe'));
 	if (!match) {
 		throw new LineError(
 			`tracer : courbe « ${value} » illisible (ex. tracer: courbe y = x^2 - 1 sur [-3 ; 3], tracer: courbe f(x) = 2x + 1 avec 5 points)`
@@ -1278,6 +1284,27 @@ function parseCurveToTrace(value: string, line: number): ParsedCurve {
 	}
 	if (count !== undefined) parsed.minPoints = Number(count);
 	return parsed;
+}
+
+/**
+ * La fonction dessinée qui passe par tous les nœuds de la courbe à tracer : elle
+ * montrerait la réponse (même expression ou expression équivalente)
+ */
+function drawnCurveAnswer(
+	functions: CourbeFunction[],
+	table: FunctionTable,
+	nodes: CourbePlacedPoint[]
+): CourbeFunction | undefined {
+	if (nodes.length === 0) return undefined;
+	return functions.find((fn) => {
+		const entry = table.get(fn.name);
+		if (entry === undefined) return false;
+		return nodes.every((p) => {
+			if (!inDomain(p.x, entry.domain)) return false;
+			const y = entry.evaluate(p.x);
+			return Number.isFinite(y) && Math.abs(y - p.y) <= 1e-9 * Math.max(1, Math.abs(p.y));
+		});
+	});
 }
 
 /** Ce qui empêche l'élève de tracer la droite : moins de deux nœuds dans la fenêtre */
@@ -1676,10 +1703,16 @@ export function parseCourbeContent(source: string): CourbeNode {
 		const from = curve.from ?? gridSpec.window.xMin;
 		const to = curve.to ?? gridSpec.window.xMax;
 		const f = curveEvaluator(curve.expression)!;
+		const named = curve.name;
+		const drawn = drawnCurveAnswer(functions, functionTable, curveNodes(gridSpec, f, from, to));
 		const problem =
 			placer !== undefined
 				? 'tracer: et placer: ne vont pas ensemble : un seul geste par repère'
-				: curveProblem(gridSpec, f, from, to, curve.minPoints);
+				: named !== '' && (functionTable.has(named) || sequences.some((q) => q.name === named))
+					? `nom ${named} déjà utilisé`
+					: drawn !== undefined
+						? `la fonction ${drawn.name} passe par les points de la courbe à tracer : elle dessinerait la réponse`
+						: curveProblem(gridSpec, f, from, to, curve.minPoints);
 		if (problem !== null) {
 			errors.push({
 				message: `Ligne ${curve.line} : tracer : ${problem}`,

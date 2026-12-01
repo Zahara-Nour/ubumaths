@@ -247,6 +247,8 @@
 		const p = nodeAt(event);
 		const current = points[grabbed];
 		if (p === null || !current || (p.x === current.x && p.y === current.y)) return;
+		// Verticale d'un autre point : le glisser passe par-dessus sans l'effacer
+		if (points.some((q, k) => k !== grabbed && q.x === p.x)) return;
 		const next = withCurvePoint(
 			points.filter((_, k) => k !== grabbed),
 			p
