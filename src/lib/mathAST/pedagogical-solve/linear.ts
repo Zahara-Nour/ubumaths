@@ -46,6 +46,7 @@ import {
 	renumberSteps
 } from './_helpers';
 import { canonicalForm } from '../normal';
+import { tidy } from '../tidy';
 import { unwrapLinearRelation } from './linear-unwrap';
 
 // =============================================================================
@@ -87,7 +88,9 @@ function extractCoefficientOfX(node: MathNode, variable: string): MathNode | nul
 	// (canonicalForm le rendrait `-\pi + 9` dans la division)
 	const grouped = groupedCoefficient(node, variable);
 	if (grouped !== null) return grouped;
-	return canonicalForm(divide(node, varNode(variable), 'fraction'));
+	// Rangé par `tidy` : le titre et le diviseur écrivent `cos(π/5)`, pas
+	// `cos(1/5 π)` de `canonicalForm` (V91)
+	return tidy(canonicalForm(divide(node, varNode(variable), 'fraction')));
 }
 
 // =============================================================================

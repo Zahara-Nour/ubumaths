@@ -565,9 +565,9 @@ Cas limites :
   la plus forte : `x > 0` contient `x ≠ 0`, `x ≥ 0` et `x ≠ 0` donnent `x > 0`) et ne redisent
   ni une hypothèse déclarée, ni un domaine acquis, ni ce que le résultat dit encore
   (`x/x + ln(x) → ln(x) + 1`, sans condition). Domaines écrits (§ 5, L3, `domainConditions` de
-  `tidy/sign.ts`) : `tan u` → `cos u ≠ 0`, `arcsin u` / `arccos u` → `u + 1 ≥ 0` et `1 − u ≥ 0`
+  `tidy/sign.ts`) : `tan u` → `cos u ≠ 0`, `cot u` → `sin u ≠ 0` (L64, 2026-12-01), `arcsin u` / `arccos u` → `u + 1 ≥ 0` et `1 − u ≥ 0`
   (`tan(x) − tan(x) → 0`, pour cos(x) ≠ 0 ; `arcsin(x) − arcsin(x) → 0`, pour −1 ≤ x ≤ 1). Une
-  condition qu'on ne sait pas écrire simplement (`cot`, `sec`, `csc`, `arccosh`) : la
+  condition qu'on ne sait pas écrire simplement (`sec`, `csc`, `arccosh`) : la
   simplification n'a pas lieu. Sans condition à poser, le résultat est
   celui de `tidy`. Écriture : `describeConditions` (`x ≠ −1`, `x \neq -1` ; sur la lettre si
   l'expression est affine en une seule lettre, entière sinon : `x^2−1 ≠ 0`). Le moteur :
@@ -613,11 +613,12 @@ Cas limites :
   sans écriture exacte (`x³ − 2`) : la condition entière. Une condition seule non affine se dit
   en intervalles (`describeAsIntervals` : `x² − 2 > 0` → « x < −√2 ou x > √2 »), `x ≥ −1` et
   `x ≤ 1` en « −1 ≤ x ≤ 1 », les inégalités avant les points exclus ; `cos u ≠ 0` n'est pas
-  redit à côté de `tan u ≠ 0`. L'ensemble écrit est vérifié contre celui d'origine, le domaine de `u` redit seulement si
+  redit à côté de `tan u ≠ 0`, ni `sin u ≠ 0` à côté de `cot u ≠ 0` (`withoutImpliedExistence` ;
+  `cot(x)/cot(x) → 1`, pour cot(x) ≠ 0). L'ensemble écrit est vérifié contre celui d'origine, le domaine de `u` redit seulement si
   la réponse et les autres conditions ne le garantissent pas (`(ln x)²/ln x → ln x` : `x ≠ 1` ;
   `ln(x)/ln(x) → 1` : `x > 0 et x ≠ 1`). `narrows` : le domaine d'après est plus petit (l'atelier
   dit alors « Pour x > 0, on peut écrire 2ln(x) »). `null` : une condition ne s'écrit pas
-  (`cot`). `domainChange` en rend les conditions seules. **`avoidsPeriodicPoints(condition,
+  (`sec`). `domainChange` en rend les conditions seules. **`avoidsPeriodicPoints(condition,
 domain)`** : `cos u ≠ 0` ou `sin u ≠ 0` (familles π/2 + kπ, kπ, que `conditionSet` ne lit pas) est vraie sur un
   domaine fait d'intervalles bornés qui n'en contiennent aucun point (§ 5, L4) ; seulement
   `cos u` ou `sin u` seul (`computeDomain(1/(sin x cos x))` rend kπ, pas kπ/2) ; un point sur

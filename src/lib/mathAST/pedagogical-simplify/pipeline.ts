@@ -34,7 +34,12 @@
 
 import type { MathNode } from '../types';
 import type { Rule } from '../pattern/types';
-import { applyRule, applyRulesDeepOnceLimited, applyRulesDeepOnceTracked } from '../pattern/rule';
+import {
+	applyRule,
+	applyRulesDeepOnceLimited,
+	applyRulesDeepOnceTracked,
+	applyRulesDeepOnceWhere
+} from '../pattern/rule';
 import { nodesEqual } from '../pattern/match';
 import { canonicalForm } from '../normal';
 import { segmentLengthOracle } from '../assumptions';
@@ -236,58 +241,80 @@ type StepFactory = ReturnType<typeof createStepFactory>;
 // Phase A — pattern rule loop
 // =============================================================================
 
+/** Une réécriture d'un passage : la règle, le sous-arbre avant et après. */
+type RuleFiring = { ruleName: string; before: MathNode; after: MathNode };
+
+/**
+ * Une étape par suite de réécritures d'une même règle, chacune avec son image :
+ * elle part de l'arbre laissé par la précédente (`snapshot`, l'arbre après n
+ * réécritures de `firings`). Partager l'image du passage montrait deux étapes
+ * qui partaient de la même expression (revue Opus du 2026-11-29 :
+ * `ln(xy³) − ln(y³)`, `ln-product` puis `ln-pow`).
+ */
+function oneStepPerRule(
+	firings: readonly RuleFiring[],
+	from: MathNode,
+	globalAfter: MathNode,
+	makeStep: StepFactory,
+	snapshot: (fired: number) => MathNode
+): PedagogicalSimplifyStep[] {
+	const steps: PedagogicalSimplifyStep[] = [];
+	let image = from;
+	for (let start = 0; start < firings.length;) {
+		let end = start + 1;
+		while (end < firings.length && firings[end].ruleName === firings[start].ruleName) end++;
+		const to = end === firings.length ? globalAfter : snapshot(end);
+		const rs = firings[start];
+		steps.push(makeStep(rs.ruleName, rs.before, rs.after, image, to));
+		image = to;
+		start = end;
+	}
+	return steps;
+}
+
 /**
  * Les étapes d'un passage, les valeurs remarquables réunies en UNE étape
  * (`sin(π/6) + cos(π/3)` : « On utilise des valeurs remarquables : … et … »,
  * phase 0 de valeurs-remarquables). Les paires sont dans `bindings`
  * (`before0`, `after0`, `before1`…), que lit le titre (`descriptions-fr.ts`).
- *
  * Hors valeurs remarquables, une étape par suite de réécritures d'une même
- * règle (`ln(2x) − ln(2x)` : les deux `ln-product` en une), chacune avec son
- * image : elle part de l'arbre laissé par la précédente (`snapshot`, l'arbre
- * après n réécritures du passage). Partager l'image du passage montrait deux
- * étapes qui partaient de la même expression (revue Opus du 2026-11-29 :
- * `ln(xy³) − ln(y³)`, `ln-product` puis `ln-pow`).
+ * règle (`ln(2x) − ln(2x)` : les deux `ln-product` en une).
+ *
+ * Chaque étape ne fait que ce que dit son titre (V89) : l'étape des valeurs
+ * montre l'arbre où seules les valeurs sont écrites (`imageWhere`), et les
+ * autres règles du passage (la période de `tan(7π/3)`) viennent après elle.
  */
 function withValuesTogether(
-	ruleSteps: readonly { ruleName: string; before: MathNode; after: MathNode }[],
+	ruleSteps: readonly RuleFiring[],
 	globalBefore: MathNode,
 	globalAfter: MathNode,
 	makeStep: StepFactory,
-	snapshot: (fired: number) => MathNode
+	snapshot: (fired: number) => MathNode,
+	imageWhere: (allow: (ruleName: string) => boolean) => MathNode
 ): PedagogicalSimplifyStep[] {
-	const values = ruleSteps.filter((rs) => TRIG_VALUE_RULE_NAMES.has(rs.ruleName));
-	const steps: PedagogicalSimplifyStep[] = [];
+	const isValue = (ruleName: string) => TRIG_VALUE_RULE_NAMES.has(ruleName);
+	const values = ruleSteps.filter((rs) => isValue(rs.ruleName));
 	if (values.length < 2) {
-		let from = globalBefore;
-		for (let start = 0; start < ruleSteps.length;) {
-			let end = start + 1;
-			while (end < ruleSteps.length && ruleSteps[end].ruleName === ruleSteps[start].ruleName) end++;
-			const to = end === ruleSteps.length ? globalAfter : snapshot(end);
-			const rs = ruleSteps[start];
-			steps.push(makeStep(rs.ruleName, rs.before, rs.after, from, to));
-			from = to;
-			start = end;
-		}
-		return steps;
+		return oneStepPerRule(ruleSteps, globalBefore, globalAfter, makeStep, snapshot);
 	}
-	for (const rs of ruleSteps) {
-		if (!TRIG_VALUE_RULE_NAMES.has(rs.ruleName)) {
-			steps.push(makeStep(rs.ruleName, rs.before, rs.after, globalBefore, globalAfter));
-			continue;
-		}
-		if (rs !== values[0]) continue;
-		const bindings: Record<string, MathNode> = {};
-		values.forEach((value, index) => {
-			bindings[`before${index}`] = value.before;
-			bindings[`after${index}`] = value.after;
-		});
-		steps.push({
-			...makeStep(rs.ruleName, globalBefore, globalAfter, globalBefore, globalAfter),
-			bindings
-		});
-	}
-	return steps;
+	const others = ruleSteps.filter((rs) => !isValue(rs.ruleName));
+	const valuesImage = others.length === 0 ? globalAfter : imageWhere(isValue);
+	const bindings: Record<string, MathNode> = {};
+	values.forEach((value, index) => {
+		bindings[`before${index}`] = value.before;
+		bindings[`after${index}`] = value.after;
+	});
+	const valuesStep = {
+		...makeStep(values[0].ruleName, globalBefore, valuesImage, globalBefore, valuesImage),
+		bindings
+	};
+	// Les autres règles, sur l'arbre des valeurs : après n d'entre elles, les
+	// valeurs et ces n réécritures seulement
+	const afterOthers = (fired: number) => {
+		let count = 0;
+		return imageWhere((ruleName) => isValue(ruleName) || count++ < fired);
+	};
+	return [valuesStep, ...oneStepPerRule(others, valuesImage, globalAfter, makeStep, afterOthers)];
 }
 
 /**
@@ -363,11 +390,15 @@ function runPatternLoop(
 			outerFirst
 				? applyOuterFirst(rules, current, fired).result
 				: applyRulesDeepOnceLimited(rules, current, fired);
+		// L'arbre où seules certaines réécritures du passage ont lieu (V89) ; les
+		// réciproques n'ont pas de valeur remarquable, il ne sert pas pour elles
+		const imageWhere = (allow: (ruleName: string) => boolean) =>
+			applyRulesDeepOnceWhere(rules, current, allow);
 
 		// Une étape par suite de réécritures d'une même règle, chacune avec
 		// l'image de l'arbre entre deux règles du passage (`snapshot`, revue Opus
 		// du 2026-11-29) : `globalBefore` / `globalAfter` ne sont plus partagés.
-		steps.push(...withValuesTogether(ruleSteps, before, after, makeStep, snapshot));
+		steps.push(...withValuesTogether(ruleSteps, before, after, makeStep, snapshot, imageWhere));
 
 		if (nodesEqual(after, before)) break;
 		current = after;
@@ -640,6 +671,18 @@ function runReduce(
 	const steps = [...phaseA.steps, ...tidied.steps];
 	let result = tidied.result;
 	let summary: PedagogicalSimplifyStep[] | undefined;
+
+	// La mise au propre peut faire paraître un angle remarquable (`cos(30° + 30°)`
+	// → `cos(60°)`, V90) : sa valeur, avec son étape, puis la mise au propre de
+	// ce qu'elle laisse
+	if (tidied.steps.length > 0) {
+		const values = generateRemarkableValueSteps(result, options);
+		if (values.steps.length > 0) {
+			const tidiedAgain = tidyAsSteps(values.result, makeStep);
+			steps.push(...values.steps, ...tidiedAgain.steps);
+			result = tidiedAgain.result;
+		}
+	}
 
 	if (options.intent === 'auto') {
 		const develop = (node: MathNode) =>

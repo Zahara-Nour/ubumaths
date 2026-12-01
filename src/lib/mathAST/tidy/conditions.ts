@@ -828,32 +828,36 @@ function isExactPoint(value: MathNode): boolean {
 	);
 }
 
+/** La fonction dont `f(u) ≠ 0` sous-entend `g(u) ≠ 0` : tan → cos, cot → sin. */
+const IMPLIED_NONZERO: Readonly<Record<string, string>> = { tan: 'cos', cot: 'sin' };
+
+/** `f(u) ≠ 0`, pour une fonction `f` à un argument : la clé `f|u`, sinon null. */
+function nonzeroFunctionKey(condition: TidyCondition, names: readonly string[]): string | null {
+	const { expression } = condition;
+	if (condition.relation !== 'nonzero' || expression.type !== 'function') return null;
+	if (expression.args.length !== 1 || !names.includes(expression.name)) return null;
+	return `${expression.name}|${hashMathNode(canonical(expression.args[0]))}`;
+}
+
 /**
  * `tan(u) ≠ 0` sous-entend que `tan(u)` existe, comme `ln(x) ≠ 0` que `ln x`
- * existe : `cos(u) ≠ 0` n'est pas redit (§ 5, Q11).
+ * existe : `cos(u) ≠ 0` n'est pas redit (§ 5, Q11). De même `cot(u) ≠ 0`
+ * sous-entend `sin(u) ≠ 0` (L64).
  */
-function withoutImpliedCosine(conditions: readonly TidyCondition[]): TidyCondition[] {
-	const tangents = new Set(
-		conditions.flatMap((c) =>
-			c.relation === 'nonzero' &&
-			c.expression.type === 'function' &&
-			c.expression.name === 'tan' &&
-			c.expression.args.length === 1
-				? [hashMathNode(canonical(c.expression.args[0]))]
-				: []
-		)
+function withoutImpliedExistence(conditions: readonly TidyCondition[]): TidyCondition[] {
+	const implied = new Set(
+		conditions.flatMap((c) => {
+			const key = nonzeroFunctionKey(c, Object.keys(IMPLIED_NONZERO));
+			if (key === null) return [];
+			const [name, arg] = key.split('|');
+			return [`${IMPLIED_NONZERO[name]}|${arg}`];
+		})
 	);
-	if (tangents.size === 0) return [...conditions];
-	return conditions.filter(
-		(c) =>
-			!(
-				c.relation === 'nonzero' &&
-				c.expression.type === 'function' &&
-				c.expression.name === 'cos' &&
-				c.expression.args.length === 1 &&
-				tangents.has(hashMathNode(canonical(c.expression.args[0])))
-			)
-	);
+	if (implied.size === 0) return [...conditions];
+	return conditions.filter((c) => {
+		const key = nonzeroFunctionKey(c, Object.values(IMPLIED_NONZERO));
+		return key === null || !implied.has(key);
+	});
 }
 
 /**
@@ -865,7 +869,7 @@ export function plainConditions(
 	answer: MathNode,
 	typeCtx?: TypeContext
 ): TidyCondition[] {
-	const kept = withoutImpliedCosine(conditions);
+	const kept = withoutImpliedExistence(conditions);
 	if (kept.length < conditions.length) return mergeConditions(kept);
 	const domainOfAnswer = mergeConditions(domainConditions(answer, typeCtx, NOTHING_ACQUIRED));
 	const written = mergeConditions(

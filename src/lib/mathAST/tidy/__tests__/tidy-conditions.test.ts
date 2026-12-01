@@ -141,7 +141,8 @@ describe('tan, arcsin : leur domaine s’écrit (§ 5, L3)', () => {
 });
 
 describe('une condition qu’on ne sait pas écrire : pas de simplification', () => {
-	it.each(['cot(x)-cot(x)', 'cot(x)/cot(x)'])('%s reste comme tidy', (input) => {
+	// `cot` s'écrit depuis L64 (sin(x) ≠ 0) : `sec` reste sans condition écrivable
+	it.each(['sec(x)-sec(x)', 'sec(x)/sec(x)'])('%s reste comme tidy', (input) => {
 		const { result, conditions } = tidyWithConditions(parseCustom(input));
 		expect(toCustom(result)).toBe(toCustom(tidy(parseCustom(input))));
 		expect(conditions).toEqual([]);
@@ -191,7 +192,7 @@ describe('domainLoss : ce qu’une réécriture a perdu du domaine', () => {
 	});
 
 	it('une condition qui ne s’écrit pas : null', () => {
-		expect(loss('cot(x)/cot(x)', '1')).toBeNull();
+		expect(loss('sec(x)/sec(x)', '1')).toBeNull();
 	});
 });
 
@@ -314,8 +315,8 @@ describe('domainChange par ensembles (§ 4.2)', () => {
 		expect(change(before, after)).toBeNull();
 	});
 
-	it('une condition qui ne s’écrit pas (cot) : on ne sait pas, null', () => {
-		expect(change('cot(x)/cot(x)', '1')).toBeNull();
+	it('une condition qui ne s’écrit pas (sec) : on ne sait pas, null', () => {
+		expect(change('sec(x)/sec(x)', '1')).toBeNull();
 	});
 
 	it('narrows : vrai quand le domaine rétrécit, faux quand il s’élargit', () => {
