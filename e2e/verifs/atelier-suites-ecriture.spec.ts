@@ -42,3 +42,20 @@ test('suites : `.variations` par la fonction quand le signe de la différence ma
 	await calc(page, 'v(n) = sqrt(n) - n');
 	expect((await calc(page, '.variations v')).refused).toBe(true);
 });
+
+test('suites : un seuil au-delà de 100, une grande puissance (V162, V163)', async ({ page }) => {
+	await calc(page, 'u(n) = 1/n');
+	const threshold = await calc(page, '.résoudre u(n) < 0,01');
+	expect(threshold.refused).toBe(false);
+	expect(threshold.latex).toBe('n \\geq 101');
+	await expect(threshold.line).toContainText(
+		"u est étudiée à partir du rang 1 : u(0) n'existe pas."
+	);
+
+	expect((await calc(page, '.résoudre x > 100')).latex).toBe('S = ]100 ; +\\infty[');
+
+	// Gelait la page : le refus, tout de suite
+	await calc(page, 'v(n) = 1,5^n/n^100');
+	expect((await calc(page, '.variations v')).refused).toBe(true);
+	await page.screenshot({ path: test.info().outputPath('seuil.png'), fullPage: true });
+});

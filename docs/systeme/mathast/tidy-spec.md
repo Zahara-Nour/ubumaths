@@ -69,7 +69,10 @@ forme canonique du Compute Engine, qui est une expression).
 - **Jamais de changement de domaine** (S3, David, 2026-10-23) : une base ne
   se simplifie entre numérateur et dénominateur que si elle **reste au
   dénominateur** (`x/x² → 1/x`, `(x+1)²/(x+1)³ → 1/(x+1)`) ou **ne peut pas
-  s'annuler** (`eˣ/eˣ`, `2ˣ/2ˣ`, `(x²+1)/(x²+1) → 1` ; `tidy/sign.ts`). Les bornes de
+  s'annuler** (`eˣ/eˣ`, `2ˣ/2ˣ`, `(x²+1)/(x²+1) → 1` ; `tidy/sign.ts`, où le signe d'un nœud se lit
+  en un seul passage, `provenSign` : « positif » et « positif ou nul » se relisaient l'un l'autre à
+  chaque étage d'une somme, et `(n+1)^100` développé ne rendait pas la main, écart V163,
+  2026-12-01). Les bornes de
   sin et cos (entre −1 et 1, `structuralBounds` de `limits/bounded.ts`) le prouvent aussi :
   `(sin(x)+2)/(sin(x)+2) → 1`, `ln(2−cos(x)) − ln(2−cos(x)) → 0`, `√(1+cos(x))` défini partout —
   donc aucune condition dite pour elles (`.dériver ln(sin(x)+2)` ne dit pas « pour sin(x) + 2 > 0 » ;

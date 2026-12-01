@@ -58,8 +58,12 @@ export const AUTOMATISMES_LYCEE_PROPORTIONS =
 /** Renvois 2-366, 2-368, 2-478 du bloc « évolutions et variations », chantier automatismes-lycee-evolutions. */
 export const AUTOMATISMES_LYCEE_EVOLUTIONS =
 	'supabase/migrations/20261201005115_automatismes_lycee_evolutions_renvois.sql';
+/** Renvois 2-338, 2-453, 2-350, 2-473, 2-439, 2-442 du bloc « fonctions », chantier automatismes-lycee-fonctions. */
+export const AUTOMATISMES_LYCEE_FONCTIONS =
+	'supabase/migrations/20261201100514_automatismes_lycee_fonctions_renvois.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	AUTOMATISMES_LYCEE_FONCTIONS,
 	AUTOMATISMES_LYCEE_EVOLUTIONS,
 	AUTOMATISMES_LYCEE_PROPORTIONS,
 	AUTOMATISMES_LYCEE_CALCUL,

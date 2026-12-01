@@ -151,10 +151,20 @@ export function noFirstRankMessage(name: string): string {
 	return `Je ne sais pas calculer les termes de ${name} : je ne trouve pas son premier rang.`;
 }
 
-/** « u est étudiée à partir du rang 4 : u(3) n'existe pas. », si le premier rang n'est pas 0. */
-export function studiedFromSentence(name: string, first: number): string | null {
-	return first === 0
-		? null
+/**
+ * « u est étudiée à partir du rang 4 : u(3) n'existe pas. », si le premier rang
+ * n'est pas 0. `defined` : le premier rang où la formule existe, quand la carte
+ * de l'Atelier fait commencer la suite plus loin — u(first − 1) existe alors,
+ * et la phrase s'arrête au rang (« u est étudiée à partir du rang 3. »).
+ */
+export function studiedFromSentence(
+	name: string,
+	first: number,
+	defined: number = first
+): string | null {
+	if (first === 0) return null;
+	return first > defined
+		? `${name} est étudiée à partir du rang ${first}.`
 		: `${name} est étudiée à partir du rang ${first} : ${name}(${first - 1}) n'existe pas.`;
 }
 
@@ -187,7 +197,7 @@ export function rankSetting(
 		const defined = firstRankOf(body);
 		if (defined === null) return { ok: false, message: noFirstRankMessage(name) };
 		const rank = Math.max(defined, startsAt ?? 0);
-		if (rank > first) [first, note] = [rank, studiedFromSentence(name, rank)];
+		if (rank > first) [first, note] = [rank, studiedFromSentence(name, rank, defined)];
 	}
 	let within: Domain | null = null;
 	if (interval !== null) {

@@ -229,8 +229,7 @@ describe('V-F : signe de la différence non trouvé, la fonction est monotone', 
 describe('V-E1 : fonction non monotone sur tout l’intervalle, refus honnête', () => {
 	it.each([
 		['sqrt(n) - n', 'croît puis décroît (sommet en 1/4)'],
-		['n + sin(n)', 'dérivée nulle à l’intérieur'],
-		['1/(n-250)', 'sens non déterminé']
+		['n + sin(n)', 'dérivée nulle à l’intérieur']
 	])('%s : %s', (body) => {
 		const read = both('.variations u', [`u(n) = ${body}`]);
 		for (const side of [read.registre, read.atelier]) {
@@ -245,6 +244,17 @@ describe('V-L3 avant la fonction : deux écarts contraires concluent d’abord',
 		expectBoth('.variations u', ['u(n) = ln(n)/n'], {
 			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas. u n'est ni croissante ni décroissante : u(2) > u(1) et u(4) < u(3). Limite en +∞ : 0."
 		});
+	});
+});
+
+describe('V163 : une grande puissance au dénominateur rend la main', () => {
+	const REFUSAL =
+		'Je ne sais pas trouver le signe de u(n+1) − u(n) sur les rangs : je ne conclus pas sur les variations de u.';
+
+	it.each([['1,5^n/n^100'], ['2^n/n^100']])('u(n) = %s : refus, sans geler', (body) => {
+		const start = performance.now();
+		expectBoth('.variations u', [`u(n) = ${body}`], { refus: REFUSAL });
+		expect(performance.now() - start).toBeLessThan(10_000);
 	});
 });
 
@@ -300,6 +310,49 @@ describe('R-N2 : inéquations, écrites n ≥ 50, 1 ≤ n ≤ 3', () => {
 		['.résoudre u(n) > 10', QUADRATIC, 'n \\geq 6']
 	])('%s', (line, setup, expected) => {
 		expectBoth(line, setup, { reponse: expected });
+	});
+});
+
+describe('V162 : un seuil au-delà de 100', () => {
+	it.each([
+		['.résoudre u(n) < 0,01', '1/n', 'n \\geq 101'],
+		['.résoudre u(n) <= 0,01', '1/n', 'n \\geq 100'],
+		['.résoudre u(n) > 0,01', '1/n', '1 \\leq n \\leq 99'],
+		['.résoudre u(n) < 1/1000', '1/n', 'n \\geq 1001'],
+		['.résoudre u(n) < 1/100', '1/n', 'n \\geq 101'],
+		['.résoudre u(n) < 0,01', '3/n', 'n \\geq 301']
+	])('%s, u(n) = %s', (line, body, expected) => {
+		expectBoth(line, [`u(n) = ${body}`], {
+			reponse: expected,
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas."
+		});
+	});
+
+	it.each([
+		['.résoudre u(n) > 1000', 'n \\geq 500'],
+		['.résoudre u(n) > 201', 'n \\geq 101']
+	])('%s, u(n) = 2n+1', (line, expected) => {
+		expectBoth(line, LINEAR, { reponse: expected });
+	});
+
+	it('sans suite : x > 100', () => {
+		expectBoth('.résoudre x > 100', [], { reponse: 'S = ]100 ; +\\infty[' });
+	});
+});
+
+describe('revue de V162 : une valeur minuscule au-delà de 100, refus et pas une réponse fausse', () => {
+	it.each([['.résoudre (x-100)*e^(-x) > 0'], ['.résoudre e^(-x) < e^(-150)']])('%s', (line) => {
+		const read = both(line, []);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.refus).toBe('Je ne sais pas encore résoudre cette inéquation.');
+		}
+	});
+
+	it('.variations de (x-101)e^(-x) : jamais « constante » sur ]102 ; +∞[', () => {
+		const read = both('.variations f', ['f(x) = (x-101)*e^(-x)']);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.output ?? '').toContain(']102 ; +∞[ : ?  (sens indéterminé)');
+		}
 	});
 });
 
@@ -524,16 +577,24 @@ describe('revue 4 : le premier rang au-delà des termes calculés', () => {
 	});
 });
 
-describe('revue 4 : ce que les rangs ne savent pas, refusé des deux côtés', () => {
+describe('revue 4, puis V162 : un seuil ou un premier rang au-delà de 100', () => {
+	// Refusées jusqu'à V162 : le signe n'était pas lu au-delà de 100
 	it.each([
-		['.résoudre u(n) > 1000000', ['u(n) = n^2']],
-		['.résoudre u(n) < 1/100', ['u(n) = 1/n']],
-		['.résoudre u(n) < 0', ['u(n) = 1/(n-250)']]
-	])('%s', (line, setup) => {
-		const read = both(line, setup);
-		expect(read.atelier.reponse).toBeUndefined();
-		expect(read.atelier.refus).toBeDefined();
-		expect(read.atelier.refus).toBe(read.registre.refus);
+		['.résoudre u(n) > 1000000', 'n^2', 'n \\geq 1001', undefined],
+		[
+			'.résoudre u(n) < 0',
+			'1/(n-250)',
+			'\\text{aucun rang}',
+			"u est étudiée à partir du rang 251 : u(250) n'existe pas."
+		]
+	])('%s, u(n) = %s', (line, body, reponse, note) => {
+		expectBoth(line, [`u(n) = ${body}`], { reponse, note });
+	});
+
+	it('`.variations` de 1/(n−250) : décroissante à partir du rang 251', () => {
+		expectBoth('.variations u', ['u(n) = 1/(n-250)'], {
+			note: "u est étudiée à partir du rang 251 : u(250) n'existe pas. u(n+1) − u(n) < 0 pour tout n ≥ 251 : u est décroissante. Limite en +∞ : 0."
+		});
 	});
 
 	it('`.variations` : pas de premier rang garanti, refus des deux côtés', () => {
@@ -590,13 +651,23 @@ describe('Atelier : le rang de départ de la carte (« à partir du rang »)', (
 		const result = withCardFrom(3, '.résoudre u(n) < 10');
 		if (result.kind !== 'commande') throw new Error(`ligne ${result.kind}`);
 		expect(result.latex).toBe('3 \\leq n \\leq 4');
-		expect(result.note).toContain('u est étudiée à partir du rang 3');
+		// u(2) existe : la carte commence plus loin, rien de plus
+		expect(result.note).toBe('u est étudiée à partir du rang 3.');
 	});
 
 	it('.résoudre u(n) = 3 : le rang 1 est écarté', () => {
 		const result = withCardFrom(3, '.résoudre u(n) = 3');
 		if (result.kind !== 'commande') throw new Error(`ligne ${result.kind}`);
 		expect(result.latex).toBe('\\text{aucun rang}');
+	});
+
+	it('.résoudre : le rang de départ sous le premier terme qui existe ne change rien', () => {
+		const session = { atelier: new Atelier(), engine: new WebReplEngine() };
+		runInput(session, 'u(n) = 1/(n-3)');
+		session.atelier.setSequence('u', { firstIndex: 2 });
+		const result = runInput(session, '.résoudre u(n) > 0');
+		if (result.kind !== 'commande') throw new Error(`ligne ${result.kind}`);
+		expect(result.note).toBe("u est étudiée à partir du rang 4 : u(3) n'existe pas.");
 	});
 
 	it('.variations u le dit', () => {

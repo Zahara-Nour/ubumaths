@@ -1,29 +1,28 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: .variations par la fonction mergée (#3548) ; ensuite V163, V162 et la phrase de .résoudre, puis pnpm math
+status: V162, V163 et phrase de .résoudre mergés (#3552) ; ensuite pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3548._
+_Mis à jour le 2026-12-01, après #3552._
 
-- **État** : PR « .variations par la fonction » mergée (#3548) : `sqrt(n)`, `ln(n)`, `3^n/n`
-  concluent par la fonction x ↦ u(x), définie et de même sens sur tout [premier rang ; +∞[ ;
-  sinon le refus. #3540 et #3548 pas déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** : **une petite PR, validée par David le 2026-12-01 (« je te suis »)**,
-  trois points : (1) V163, `.variations` de `2^n/n^100` ne rend pas la main (chercher où, dans
-  la différence ou son signe ; un refus vaut mieux qu'un gel) ; (2) V162, `1/n < 0,01` → la
-  réponse juste `n ≥ 101` ; (3) VÉRIFIER d'abord si `.résoudre` dit aussi « u(2) n'existe pas »
-  quand le rang de départ vient de la carte (`rankSetting` / `studiedFromSentence`, corrigé
-  pour `.variations` seulement dans #3548), et le corriger si oui. Ensuite `pnpm math`
-  (étape 4).
+- **État** : PR « signe au-delà de 100, grande somme en un passage » mergée (#3552) : V162,
+  V163 (barrés au registre) et la phrase de `.résoudre` corrigés. #3540, #3548 et #3552 pas
+  déployées (aucun `deploy:prod` demandé).
+- **Prochaine action** : `pnpm math` (étape 4).
 - **En attente de David** : rien.
+- **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
+  `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
+  gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
+  `geometricDifference` (elle passe par la fonction) ; la carte de `1/n` affiche « à partir du
+  rang 0 ».
 - **Laissés tant qu'aucun élève n'y tombe (dits à David le 2026-12-01)** : fonction recopiée
   telle que tapée dans la note (`x*ln(x)`) ; pas de limite dite pour `3^n/n`, `arctan(n)` ;
-  `sqrt(n) - n` refusée (monotone dès le rang 1) ; `(1+1/n)^n`, `n sin(1/n)` refusées.
-- **Inscrits, non pris** : V161 ; V163 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
-  réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
+  `sqrt(n) - n` refusée (monotone dès le rang 1) ; `(1+1/n)^n`, `n sin(1/n)` refusées ;
+  `2^n/n^100` refusée (décroît puis croît).
+- **Inscrits, non pris** : V161 ; V164. **Vus, non touchés, dits à David** : `.fns` ne liste pas les
   récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
   anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
   aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
@@ -40,8 +39,9 @@ _Mis à jour le 2026-12-01, après #3548._
   en-tête ≤ 100, lignes du corps ≤ 100 ; docs système : garder les listes de `main` ; `pnpm
 pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
-  mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais.
-- **Worktree / branche** : aucun (retirés au merge de #3548) ; à recréer depuis `origin/main`.
+  mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
+  vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
+- **Worktree / branche** : aucun (retirés au merge de #3552) ; à recréer depuis `origin/main`.
 
 ---
 
@@ -2633,3 +2633,37 @@ Second chemin validé par David le 2026-12-01 (point (b) ci-dessus), `functionCo
   différence ou son signe, donc déjà sur `main` depuis #3540. À inscrire aux écarts.
 - **Suite serveur complète** : 75 216 verts, 2 tests chronométrés tombés sous charge, verts
   rejoués seuls ; `types:cliquet` tenu.
+
+## PR « signe au-delà de 100, grande somme en un passage » (2026-12-01)
+
+Les trois points validés par David (« je te suis »), un seul commit de code.
+
+- **V163, la cause n'était pas où l'écart la plaçait.** `2^n/n^100` refuse en 150 ms sur `main` ;
+  c'est `1,5^n/n^100` (base décimale) qui gelait. Profil : `tidy/sign.ts`, `positiveByStructure`
+  et `nonNegativeByStructure` se relisaient l'une l'autre à chaque étage d'une somme, coût 2^n
+  pour n termes ((n+1)^100 développé : 101 termes ; ×2 par unité d'exposant, 32 s à 26).
+  Corrigé par un seul passage (`provenSign`, `signByStructure`) : même réponse, coût linéaire.
+  Sonde jetable : 39 788 expressions tirées au hasard, 0 différence avec l'ancien code ; la
+  revue en a refait 17 937 avec trois contextes de types, 0 écart. `1,5^n/n^100` : refus en
+  0,3 s. `2^n/n^100` reste refusée (décroît jusqu'au rang 144 puis croît : ni le signe ni la
+  fonction ne concluent).
+- **V162, plus large que l'écart.** Les points d'essai du signe (`getSamplePoints`) s'arrêtaient
+  à ±100 sur un intervalle infini : au-delà d'un zéro ≥ 100, signe inconnu. Étaient refusées :
+  `.résoudre x > 100`, `u(n) > 1000` (u(n) = 2n+1), `1/n < 0,01`, `n^2 > 1000000`. Corrigé
+  (`infinityStandIn`) : on part de la borne finie quand elle dépasse ±100. `1/n < 0,01` →
+  `n ≥ 101`.
+- **Tests qui assertaient le bug** : « revue 4 : ce que les rangs ne savent pas » tenait ces
+  refus pour voulus ; ils attendent maintenant les réponses (`n ≥ 1001`, `n ≥ 101`, « aucun
+  rang »), et `.variations` de `1/(n-250)` conclut (décroissante à partir du rang 251).
+- **Phrase de `.résoudre`** : oui, elle disait aussi « u(2) n'existe pas » avec une carte qui
+  commence au rang 3 (`rankSetting`). `studiedFromSentence(name, first, defined)` pour les deux
+  commandes.
+- **`code-reviewer` Opus, un finding bloquant, corrigé** : avec des points au-delà de 100, une
+  valeur minuscule (`(x-100)*e^(-x)` ≈ 10⁻⁴⁴) était lue « nulle » → `S = ∅` et « constante » là
+  où `main` refusait. `afterFarBound` : au-delà de ±100, « nul » devient « inconnu », le refus
+  d'avant revient. Le même défaut existe sur `main` en deçà de 100 (`(x-50)*e^(-x) > 0` →
+  `S = ∅`) : vu, non touché, à inscrire.
+- **À l'écran** : `e2e/verifs/atelier-suites-ecriture.spec.ts` (`n ≥ 101` et sa note,
+  `x > 100`, refus de `1,5^n/n^100` sans gel), capture lue.
+- **Docs** : `docs/systeme/mathast/README.md`, `docs/systeme/mathast/tidy-spec.md`,
+  `docs/systeme/atelier.md`.
