@@ -1,7 +1,7 @@
 # Chantier `outil-line-zoom` : placer un point sur une droite avec zoom (outil n° 58)
 
-Lot `line-zoom` de [outils-lots.md](outils-lots.md). Suite du chantier `droite-zoom`
-([droite-zoom-progress.md](droite-zoom-progress.md), Q2 : « placer un point sur un zoom : refusé pour
+Lot `line-zoom` de [outils-lots.md](../../wip/outils-lots.md). Suite du chantier `droite-zoom`
+([droite-zoom-progress.md](../../wip/droite-zoom-progress.md), Q2 : « placer un point sur un zoom : refusé pour
 l'instant »). Aucun point du programme ne le demande : lot pris en dernier (décision de David du
 2026-11-30, tous les outils restants).
 

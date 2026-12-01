@@ -1,0 +1,62 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-592"
+	},
+	"title": "Programmer la méthode de la sécante en Python",
+	"description": "Écrire en Python la méthode de la sécante : n étapes, test d'arrêt, liste des valeurs",
+	"grades": ["T_SPE"],
+	"level": 7,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La droite passant par les points $(a\\,;\\,f(a))$ et $(b\\,;\\,f(b))$ coupe l'axe des abscisses en $x = b - f(b) \\times \\dfrac{b - a}{f(b) - f(a)}$. La méthode de la sécante remplace alors $a$ par $b$, puis $b$ par $x$.\n\nAvec $f(x) = x^2 - {{c}}$, écris la fonction `secante(a, b, n)` qui applique $n$ fois la méthode et renvoie la dernière valeur de $b$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: secante\ndepart: |\n  def f(x):\n      return x**2 - {{c}}\n\n  def secante(a, b, n):\n      for k in range(...):\n          ...\n      return b\nsolution: |\n  def f(x):\n      return x**2 - {{c}}\n\n  def secante(a, b, n):\n      for k in range(n):\n          x = b - f(b) * (b - a) / (f(b) - f(a))\n          a = b\n          b = x\n      return b\nessais: secante(1, 3, 1) ; secante(1, 2, 3) ; secante(0, 4, 5) ; secante(2, 3, 4)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|7"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la boucle, on calcule `x = b - f(b) * (b - a) / (f(b) - f(a))`, puis `a = b` et `b = x`, dans cet ordre.",
+					"Écrire `b = x` avant `a = b` donnerait `a` égal à `b` : la division suivante serait par $0$."
+				]
+			},
+			"hint": "Trois lignes dans la boucle : le calcul de $x$, puis les deux remplacements."
+		},
+		{
+			"statement": "La droite passant par les points $(a\\,;\\,f(a))$ et $(b\\,;\\,f(b))$ coupe l'axe des abscisses en $x = b - f(b) \\times \\dfrac{b - a}{f(b) - f(a)}$. La méthode de la sécante remplace alors $a$ par $b$, puis $b$ par $x$.\n\nAvec $f(x) = \\text{e}^x - {{c}}$, écris la fonction `secante(a, b, eps)` qui applique la méthode tant que $|b - a| \\geqslant$ `eps` et renvoie la dernière valeur de $b$. En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: secante\ndepart: |\n  from math import exp\n\n  def f(x):\n      return exp(x) - {{c}}\n\n  def secante(a, b, eps):\n      while ...:\n          ...\n      return b\nsolution: |\n  from math import exp\n\n  def f(x):\n      return exp(x) - {{c}}\n\n  def secante(a, b, eps):\n      while abs(b - a) >= eps:\n          x = b - f(b) * (b - a) / (f(b) - f(a))\n          a = b\n          b = x\n      return b\nessais: secante(0, 1, 0.1) ; secante(0, 2, 0.001) ; secante(1, 3, 0.0000001) ; secante(-1, 1, 0.01)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle tourne tant que les deux dernières valeurs sont trop éloignées : `while abs(b - a) >= eps`.",
+					"Dans la boucle : `x = b - f(b) * (b - a) / (f(b) - f(a))`, puis `a = b` et `b = x`."
+				]
+			},
+			"hint": "Sans `abs`, la boucle s'arrête dès que $b < a$."
+		},
+		{
+			"statement": "La droite passant par les points $(a\\,;\\,f(a))$ et $(b\\,;\\,f(b))$ coupe l'axe des abscisses en $x = b - f(b) \\times \\dfrac{b - a}{f(b) - f(a)}$. La méthode de la sécante remplace alors $a$ par $b$, puis $b$ par $x$.\n\nAvec $f(x) = x^3 - {{c}}$, écris la fonction `valeurs(a, b, n)` qui applique $n$ fois la méthode et renvoie la liste des $n$ valeurs successives de $x$, dans l'ordre où elles sont calculées. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: valeurs\ndepart: |\n  def f(x):\n      return x**3 - {{c}}\n\n  def valeurs(a, b, n):\n      L = []\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def f(x):\n      return x**3 - {{c}}\n\n  def valeurs(a, b, n):\n      L = []\n      for k in range(n):\n          x = b - f(b) * (b - a) / (f(b) - f(a))\n          a = b\n          b = x\n          L.append(b)\n      return L\nessais: valeurs(1, 2, 1) ; valeurs(1, 2, 4) ; valeurs(1, 3, 5) ; valeurs(2, 3, 3)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque tour : calcul de `x`, puis `a = b` et `b = x`, puis on range la nouvelle valeur dans la liste : `L.append(b)` (ou `L.append(x)`).",
+					"La boucle tourne $n$ fois : `range(n)`, et la liste a $n$ éléments."
+				]
+			},
+			"hint": "La liste ne contient pas les valeurs de départ $a$ et $b$, seulement les valeurs calculées."
+		}
+	]
+}
