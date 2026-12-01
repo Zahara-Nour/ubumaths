@@ -1,8 +1,9 @@
 {
+	"id": "45c55dcc-182d-468a-8c08-d0aef417b62a",
 	"title": "Lire un taux d'évolution sur un graphique",
 	"description": "Lire un taux d'évolution annuel sur une courbe de taux : sens et pourcentage de l'évolution, année de la plus forte baisse, effet de taux positifs qui baissent.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 9,
 	"delay": 90,
 	"status": "draft",
 	"rangement": {
