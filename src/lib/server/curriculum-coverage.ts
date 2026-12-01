@@ -9,7 +9,8 @@
  *
  * Idempotent set-reconcile: the desired auto set = union of the curriculum
  * points tagged on everything the entry references — exercises, questions, and
- * the questions an evaluation's series designates. We delete stale `source='auto'` rows
+ * the questions a series designates (a series worked in class, or the series of
+ * an evaluation). We delete stale `source='auto'` rows
  * and insert missing ones, never touching `source='manual'` rows (the teacher's
  * explicit choices).
  *
@@ -32,14 +33,24 @@ import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 
 type Sb = App.Locals['supabase'];
 
-/** The activity kinds that carry curriculum tags. */
-const TAGGED_KINDS = ['exercise', 'question', 'assessment'];
+/**
+ * Les types d'activité qui portent des points du programme : en ajouter ou en
+ * retirer un relance la réconciliation. Liste unique, lue par les routes
+ * d'activités.
+ */
+export const TAGGED_ACTIVITY_KINDS: readonly string[] = [
+	'exercise',
+	'question',
+	'assessment',
+	'series'
+];
 
 interface ActivityRef {
 	kind: string;
 	exercise_id: string | null;
 	question_template_id: string | null;
 	evaluation_id: string | null;
+	series_id: string | null;
 }
 
 /** Distinct non-null references of one kind. */
@@ -60,6 +71,19 @@ interface TemplatePointRow {
 	curriculum_points: { grade: string | null } | null;
 }
 
+/** Taille d'un lot d'identifiants dans un filtre `in` (longueur de l'URL PostgREST). */
+const ID_BATCH = 200;
+
+/** Plafond de lignes d'une réponse PostgREST (`max_rows`) : au-delà, lecture par pages. */
+const PAGE_SIZE = 1000;
+
+/** Découpe une liste en lots de `ID_BATCH`. */
+function batches<T>(items: T[]): T[][] {
+	const out: T[][] = [];
+	for (let i = 0; i < items.length; i += ID_BATCH) out.push(items.slice(i, i + ID_BATCH));
+	return out;
+}
+
 /**
  * Points rattachés à des modèles de question, restreints au niveau de la
  * classe quand il est connu.
@@ -68,32 +92,66 @@ interface TemplatePointRow {
  * point de chaque programme : sans ce filtre, la séance d'une classe de T_SPE
  * couvrirait aussi le point de T_COMP, et le compte de points couverts du
  * cahier de texte serait gonflé. Règle détaillée : `keepLinksOfGrade`.
+ *
+ * Exception (outil 108) : un point de la liste d'automatismes du niveau de la
+ * classe (`automatismes`) est toujours gardé, même d'un autre niveau — c'est
+ * un point que la classe doit entretenir, et la page le montre à cocher.
+ *
+ * Lu par lots d'identifiants, chaque lot par pages : une série entière peut
+ * porter des centaines de modèles, et PostgREST coupe sans erreur à 1 000.
  */
 async function templatePointIds(
 	supabase: Sb,
 	templateIds: string[],
 	grade: string | null,
-	context: string
+	context: string,
+	automatismes: ReadonlySet<string> = new Set()
 ): Promise<string[]> {
-	const { data, error } = await supabase
-		.from('question_template_points')
-		.select('template_id, point_id, curriculum_points(grade)')
-		.in('template_id', templateIds);
-	if (error) throw new Error(`reconcileAutoCoverage ${context}: ${error.message}`);
+	const data: TemplatePointRow[] = [];
+	for (const batch of batches(templateIds)) {
+		for (let from = 0; ; from += PAGE_SIZE) {
+			const { data: page, error } = await supabase
+				.from('question_template_points')
+				.select('template_id, point_id, curriculum_points(grade)')
+				.in('template_id', batch)
+				.order('template_id', { ascending: true })
+				.order('point_id', { ascending: true })
+				.range(from, from + PAGE_SIZE - 1);
+			if (error) throw new Error(`reconcileAutoCoverage ${context}: ${error.message}`);
+			const rows = (page ?? []) as unknown as TemplatePointRow[];
+			data.push(...rows);
+			if (rows.length < PAGE_SIZE) break;
+		}
+	}
 
 	// Un point illisible (absent de la jointure) est écarté AVANT la règle du niveau.
-	const programmeRows = ((data ?? []) as unknown as TemplatePointRow[]).filter(
-		(r) => r.curriculum_points !== null
-	);
+	const programmeRows = data.filter((r) => r.curriculum_points !== null);
 	const rows = keepLinksOfGrade(programmeRows, grade, (r) => ({
 		template_id: r.template_id,
 		grade: r.curriculum_points?.grade ?? null
 	}));
-	return [...new Set(rows.map((r) => r.point_id))];
+	const kept = new Set(rows.map((r) => r.point_id));
+	for (const r of programmeRows) if (automatismes.has(r.point_id)) kept.add(r.point_id);
+	return [...kept];
 }
 
-/** Taille d'une page de `question_templates` (plafond de PostgREST) */
-const TEMPLATES_PAGE_SIZE = 1000;
+/**
+ * Points de la liste d'automatismes d'un niveau (outil 108). Un niveau en
+ * compte moins de deux cents : une page suffit, une page pleine est refusée
+ * plutôt que lue amputée.
+ */
+async function automatismePointIds(supabase: Sb, grade: string | null): Promise<Set<string>> {
+	if (!grade) return new Set();
+	const { data, error } = await supabase
+		.from('curriculum_point_automatismes')
+		.select('point_id')
+		.eq('grade', grade);
+	if (error) throw new Error(`reconcileAutoCoverage automatismes: ${error.message}`);
+	if ((data ?? []).length >= PAGE_SIZE) {
+		throw new Error('reconcileAutoCoverage automatismes : plafond de PostgREST atteint');
+	}
+	return new Set((data ?? []).map((r) => r.point_id));
+}
 
 /**
  * Points du programme couverts par des évaluations : les modèles PUBLIÉS de
@@ -108,7 +166,9 @@ export async function evaluationCurriculumPoints(
 	supabase: Sb,
 	ids: string[],
 	/** Niveau de la classe de la séance ; `null` = tous les points. */
-	grade: string | null = null
+	grade: string | null = null,
+	/** Points de la liste d'automatismes du niveau, gardés quel que soit leur niveau. */
+	automatismes: ReadonlySet<string> = new Set()
 ): Promise<string[]> {
 	const uuids = ids.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
 	if (uuids.length === 0) return [];
@@ -120,28 +180,62 @@ export async function evaluationCurriculumPoints(
 		.or(`id.in.(${list}),legacy_assessment_id.in.(${list})`);
 	if (evalErr) throw new Error(`reconcileAutoCoverage evaluations: ${evalErr.message}`);
 
-	// Compositions relues comme partout (ADR 0035) ;
-	// une composition illisible est ignorée, pas fatale
-	const read = readStoredSeriesMany(
-		(evaluations ?? []).flatMap((e) => (e.series ? [{ id: e.id, items: e.series.items }] : []))
+	return compositionPoints(
+		supabase,
+		(evaluations ?? []).flatMap((e) => (e.series ? [{ id: e.id, items: e.series.items }] : [])),
+		grade,
+		'evaluation',
+		automatismes
 	);
+}
+
+/**
+ * Points du programme couverts par des séries travaillées en classe (outil
+ * 108) : même règle qu'une évaluation, les modèles PUBLIÉS de la composition.
+ */
+async function seriesCurriculumPoints(
+	supabase: Sb,
+	ids: string[],
+	grade: string | null,
+	automatismes: ReadonlySet<string>
+): Promise<string[]> {
+	const { data, error } = await supabase.from('series').select('id, items').in('id', ids);
+	if (error) throw new Error(`reconcileAutoCoverage series: ${error.message}`);
+	return compositionPoints(supabase, data ?? [], grade, 'series', automatismes);
+}
+
+/**
+ * Points des modèles PUBLIÉS de compositions de séries. Une composition
+ * illisible est ignorée, pas fatale (relue comme partout, ADR 0035).
+ */
+async function compositionPoints(
+	supabase: Sb,
+	compositions: { id: string; items: unknown }[],
+	grade: string | null,
+	context: string,
+	automatismes: ReadonlySet<string>
+): Promise<string[]> {
+	const read = readStoredSeriesMany(compositions);
 	const templateIds = [...new Set([...read.values()].flatMap((r) => r.map((i) => i.templateId)))];
 	if (templateIds.length === 0) return [];
 
-	// Seuls les modèles PUBLIÉS comptent ; paginé : PostgREST plafonne une lecture
-	// à 1000 lignes, et une page tronquée ferait disparaître des points en silence.
+	// Seuls les modèles PUBLIÉS comptent ; par lots (longueur de l'URL) et par
+	// pages : PostgREST plafonne une lecture à 1000 lignes, et une page tronquée
+	// ferait disparaître des points en silence.
 	const matching: { id: string }[] = [];
-	for (let from = 0; ; from += TEMPLATES_PAGE_SIZE) {
-		const { data: page, error: tplErr } = await supabase
-			.from('question_templates')
-			.select('id')
-			.eq('status', 'published')
-			.in('id', templateIds)
-			.order('id', { ascending: true })
-			.range(from, from + TEMPLATES_PAGE_SIZE - 1);
-		if (tplErr) throw new Error(`reconcileAutoCoverage evaluation templates: ${tplErr.message}`);
-		matching.push(...(page ?? []));
-		if (!page || page.length < TEMPLATES_PAGE_SIZE) break;
+	for (const batch of batches(templateIds)) {
+		for (let from = 0; ; from += PAGE_SIZE) {
+			const { data: page, error: tplErr } = await supabase
+				.from('question_templates')
+				.select('id')
+				.eq('status', 'published')
+				.in('id', batch)
+				.order('id', { ascending: true })
+				.range(from, from + PAGE_SIZE - 1);
+			if (tplErr) throw new Error(`reconcileAutoCoverage ${context} templates: ${tplErr.message}`);
+			matching.push(...(page ?? []));
+			if (!page || page.length < PAGE_SIZE) break;
+		}
 	}
 	if (matching.length === 0) return [];
 
@@ -149,7 +243,8 @@ export async function evaluationCurriculumPoints(
 		supabase,
 		matching.map((t) => t.id),
 		grade,
-		'evaluation tags'
+		`${context} tags`,
+		automatismes
 	);
 }
 
@@ -171,9 +266,9 @@ export async function reconcileAutoCoverage(
 	// 1. what this entry's tagged activities point at
 	const { data: acts, error: actErr } = await supabase
 		.from('journal_entry_activities')
-		.select('kind, exercise_id, question_template_id, evaluation_id')
+		.select('kind, exercise_id, question_template_id, evaluation_id, series_id')
 		.eq('entry_id', entryId)
-		.in('kind', TAGGED_KINDS);
+		.in('kind', TAGGED_ACTIVITY_KINDS);
 	if (actErr) throw new Error(`reconcileAutoCoverage activities: ${actErr.message}`);
 
 	const activities = (acts ?? []) as ActivityRef[];
@@ -181,6 +276,8 @@ export async function reconcileAutoCoverage(
 	const templateIds = new Set(refsOf(activities, 'question', 'question_template_id'));
 	// Q29 : une activité « évaluation » pointe vers l'ÉVALUATION
 	const evaluationIds = new Set(refsOf(activities, 'assessment', 'evaluation_id'));
+	// Outil 108 : la série travaillée en classe
+	const seriesIds = refsOf(activities, 'series', 'series_id');
 
 	// 1bis. ce que le PROF A ÉCRIT dans la séance.
 	//
@@ -267,12 +364,20 @@ export async function reconcileAutoCoverage(
 		for (const t of (data ?? []) as { point_id: string }[]) desiredSet.add(t.point_id);
 	}
 
+	// Points de la liste d'automatismes de la classe : gardés même d'un autre
+	// niveau (outil 108). Lus seulement s'il y a des modèles à trier.
+	const automatismes =
+		templateIds.size > 0 || evaluationIds.size > 0 || seriesIds.length > 0
+			? await automatismePointIds(supabase, classGrade)
+			: new Set<string>();
+
 	if (templateIds.size > 0) {
 		for (const pointId of await templatePointIds(
 			supabase,
 			[...templateIds],
 			classGrade,
-			'question tags'
+			'question tags',
+			automatismes
 		)) {
 			desiredSet.add(pointId);
 		}
@@ -282,7 +387,19 @@ export async function reconcileAutoCoverage(
 		for (const pointId of await evaluationCurriculumPoints(
 			supabase,
 			[...evaluationIds],
-			classGrade
+			classGrade,
+			automatismes
+		)) {
+			desiredSet.add(pointId);
+		}
+	}
+
+	if (seriesIds.length > 0) {
+		for (const pointId of await seriesCurriculumPoints(
+			supabase,
+			seriesIds,
+			classGrade,
+			automatismes
 		)) {
 			desiredSet.add(pointId);
 		}

@@ -412,9 +412,9 @@ Liens : `class_id` → `classes` · `created_by` → `profiles`
 
 ### `journal_entry_activities`
 
-`chapter_id?` · `created_at` · `display_order` · `entry_id` · `evaluation_id?` · `exercise_id?` · `id` · `kind` · `label?` · `question_template_id?` · `textbook_ref?`
+`chapter_id?` · `created_at` · `display_order` · `entry_id` · `evaluation_id?` · `exercise_id?` · `id` · `kind` · `label?` · `question_template_id?` · `series_id?` · `textbook_ref?`
 
-Liens : `chapter_id` → `class_chapters` · `entry_id` → `class_journal_entries` · `evaluation_id` → `evaluations` · `exercise_id` → `exercises` · `question_template_id` → `question_templates`
+Liens : `chapter_id` → `class_chapters` · `entry_id` → `class_journal_entries` · `evaluation_id` → `evaluations` · `exercise_id` → `exercises` · `question_template_id` → `question_templates` · `series_id` → `series`
 
 ### `journal_entry_homework`
 

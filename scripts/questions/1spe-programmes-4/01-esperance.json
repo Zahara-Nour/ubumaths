@@ -1,0 +1,47 @@
+{
+	"id": "f526526e-0396-482f-b05c-7e870d9d6876",
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires",
+		"point": "1SPE-359"
+	},
+	"title": "Programmer le calcul d'une espérance en Python",
+	"description": "Écrire en Python l'espérance d'une variable aléatoire donnée par la liste de ses valeurs et de leurs probabilités, le gain moyen d'un dé, d'un jeu avec mise",
+	"grades": ["1_SPE"],
+	"level": 6,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ prend les valeurs de la liste `valeurs`, avec les probabilités de la liste `probas`, dans le même ordre : `probas[k]` est la probabilité que $X$ prenne la valeur `valeurs[k]`.\n\nÉcris la fonction `esperance(valeurs, probas)` qui renvoie l'espérance $E(X)$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: esperance\ndepart: |\n  def esperance(valeurs, probas):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def esperance(valeurs, probas):\n      s = 0\n      for k in range(len(valeurs)):\n          s = s + valeurs[k] * probas[k]\n      return s\nessais: esperance([1, 2, 3], [0.2, 0.5, 0.3]) ; esperance([-5, 0, 10], [0.5, 0.3, 0.2]) ; esperance([4], [1]) ; esperance([0, 1, 2, 3], [0.1, 0.2, 0.3, 0.4])\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$E(X) = \\sum x_k\\,p_k$ : on ajoute à `s`, pour chaque indice `k`, le produit `valeurs[k] * probas[k]`. La boucle parcourt les indices : `range(len(valeurs))`."
+				]
+			},
+			"hint": "L'espérance est la somme des produits « valeur × probabilité »."
+		},
+		{
+			"statement": "On lance un dé à six faces bien équilibré. La liste `gains` contient le gain associé à chaque face : `gains[0]` pour la face $1$, `gains[1]` pour la face $2$, …, `gains[5]` pour la face $6$.\n\nÉcris la fonction `gain_moyen(gains)` qui renvoie l'espérance du gain. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: gain_moyen\ndepart: |\n  def gain_moyen(gains):\n      s = 0\n      for k in range(...):\n          ...\n      return ...\nsolution: |\n  def gain_moyen(gains):\n      s = 0\n      for k in range(6):\n          s = s + gains[k] / 6\n      return s\nessais: gain_moyen([1, 2, 3, 4, 5, 6]) ; gain_moyen([0, 0, 0, 0, 0, 12]) ; gain_moyen([-2, -2, -2, 1, 1, 10])\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Chaque face a la probabilité $\\dfrac{1}{6}$ : l'espérance est la somme des `gains[k] / 6` pour `k` de $0$ à $5$ (`range(6)`).",
+					"On peut aussi additionner les six gains puis diviser la somme par $6$."
+				]
+			},
+			"hint": "Les six faces ont la même probabilité : laquelle ?"
+		},
+		{
+			"statement": "Pour jouer à un jeu, on paie une mise de `mise` euros, puis on reçoit une somme $X$ : $X$ prend les valeurs de la liste `valeurs`, avec les probabilités de la liste `probas` (dans le même ordre). Le gain du joueur est $X$ moins la mise.\n\nÉcris la fonction `gain_moyen(valeurs, probas, mise)` qui renvoie l'espérance du gain. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: gain_moyen\ndepart: |\n  def gain_moyen(valeurs, probas, mise):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def gain_moyen(valeurs, probas, mise):\n      s = 0\n      for k in range(len(valeurs)):\n          s = s + probas[k] * (valeurs[k] - mise)\n      return s\nessais: gain_moyen([0, 5, 20], [0.5, 0.4, 0.1], 3) ; gain_moyen([0, 10], [0.9, 0.1], 1) ; gain_moyen([2, 4, 8], [0.25, 0.5, 0.25], 0)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le gain vaut `valeurs[k] - mise` avec la probabilité `probas[k]` : on ajoute `probas[k] * (valeurs[k] - mise)` pour chaque `k`.",
+					"Comme la somme des probabilités vaut $1$, c'est aussi $E(X)$ moins la mise : on peut calculer $E(X)$ dans la boucle et retirer la mise une seule fois, après."
+				]
+			},
+			"hint": "La mise est payée une fois par partie, pas une fois par valeur possible."
+		}
+	]
+}

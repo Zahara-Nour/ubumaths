@@ -18,6 +18,7 @@ import type { MathNode } from '../../types';
 import { substitute } from '../../eval/substitute';
 import { substituteFunction } from '../../eval/function-bindings';
 import { parse } from '../core/pipeline';
+import { sequenceLimitAtInfinity } from '../core/session-sequences';
 import {
 	concludeLimit,
 	expressionBody,
@@ -43,14 +44,17 @@ export class LimitCommand extends BaseCommand {
 
 	execute(ctx: CommandContext): CommandResult {
 		// Tapée seule : un refus, jamais « la dernière expression » du terminal
-		const line = splitLimitLine(ctx.input);
+		// `.limite u` d'une suite explicite, sans point : en +∞ (phase 0 des suites, question 5)
+		const line = splitLimitLine(sequenceLimitAtInfinity(ctx.input, ctx.evalState) ?? ctx.input);
 		if (!line.ok) return refusal(line.message);
 		const reading = readLimitPoint(line.point);
 		if (!reading.ok) return refusal(reading.message);
 		const unreadable = typedExpressionRefusal(line.expression);
 		if (unreadable !== null) return refusal(unreadable);
 
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const ast = parse(line.expression, parserOptions).ast;
 		if (ast === undefined) return refusal(LIMIT_UNREADABLE);
 		const relation = relationRefusal(ast);

@@ -23,10 +23,10 @@ export const solideEntry: BlockCatalogEntry = {
 				{
 					key: 'forme',
 					values:
-						'cube a | pave l p h | prisme triangle b h L | prisme triangle-rectangle a b L | prisme pentagone a L (ou hexagone, heptagone, octogone) | pyramide carree a h | pyramide rectangle l p h | pyramide triangle a h | pyramide pentagone a h (ou hexagone, heptagone, octogone) | cylindre r h | cone r h | boule r | assemblage hexagone a (ou triangle, carre, pentagone, heptagone, octogone)',
+						'cube a | pave l p h | prisme triangle b h L | prisme triangle-rectangle a b L | prisme pentagone a L (ou hexagone, heptagone, octogone) | pyramide carree a h | pyramide rectangle l p h | pyramide triangle a h | pyramide pentagone a h (ou hexagone, heptagone, octogone) | cylindre r h | cone r h | boule r | assemblage hexagone a (ou triangle, carre, pentagone, heptagone, octogone) | repere 4 4 4',
 					defaultValue: null,
 					description:
-						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Assemblage : des solides empilés sur une base régulière de côté a (celui du bas), décrits par etages:. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon.'
+						'Le solide et ses dimensions (nombres positifs, 4 ou 2,5). Pavé : longueur (devant), largeur (en fuyante), hauteur. Prisme : la base est la face de devant, un triangle isocèle de base b et de hauteur h, ou un triangle rectangle en bas à gauche de côtés a et b ; L est la longueur en fuyante. Prisme et pyramide à base de 5 à 8 côtés : la base est un polygone régulier de côté a ; le prisme est debout (base posée, L sa hauteur), sauf avec pose: couche. Pyramide : base horizontale, sommet au-dessus de son centre. Cylindre et cône debout. Assemblage : des solides empilés sur une base régulière de côté a (celui du bas), décrits par etages:. Au plus 1000, 3 chiffres après la virgule, et au plus 10 fois plus grandes les unes que les autres ; la hauteur d’un cône dépasse la moitié de son rayon. Repère de l’espace sans solide (Terminale) : repere suivi du nombre de graduations des abscisses, des ordonnées et des cotes (entiers de 1 à 10) ; trois axes gradués de 1 en 1 partent de O, les abscisses en fuyante vers le bas à gauche, les ordonnées vers la droite, les cotes vers le haut, et la première graduation de chacun s’appelle I, J ou K. Les points se donnent par leurs coordonnées dans points: (positives ou nulles, au plus le nombre de graduations de l’axe) ; O, I, J, K servent comme des points déclarés. Droites et plans s’arrêtent à la boîte du repère ; rien n’est en tirets. Ni sommets:, ni repere:, ni marquer:, ni cotes:, ni section:, ni cachees:, ni graduer: ; pas encore tracer:.'
 				},
 				{
 					key: 'pose',
@@ -431,6 +431,19 @@ export const solideEntry: BlockCatalogEntry = {
 				'Dans le repère (A ; AB, AD, AE), M a pour coordonnées (1 ; 0,5 ; 1) : c’est le milieu de [FG]. Les trois flèches partent de A ; le point sert à la droite (AM) comme un sommet.'
 		},
 		{
+			title: 'Un repère de l’espace sans solide',
+			source: fence(
+				'solide',
+				'forme: repere 4 4 4',
+				'points: A (2 ; 0 ; 0), B (0 ; 3 ; 0), C (0 ; 0 ; 2), M (1 ; 1 ; 1)',
+				'plans: (ABC)',
+				'droites: (OM)',
+				'tourner: oui'
+			),
+			explanation:
+				'Le repère (O ; I, J, K), gradué jusqu’à 4 sur chaque axe : les points se placent par leurs coordonnées. Le plan (ABC) est teinté dans la boîte du repère, la droite (OM) s’y arrête ; l’élève fait tourner la figure pour voir où (OM) perce le plan.'
+		},
+		{
 			title: 'Le point où une droite perce un plan',
 			source: fence(
 				'solide',
@@ -547,6 +560,13 @@ export const solideEntry: BlockCatalogEntry = {
 			),
 			message: 'même droite',
 			explanation: 'O, le centre du cube, est sur (AG) : (AO) et (AG) sont une seule droite.'
+		},
+		{
+			title: 'Un point hors du repère',
+			source: fence('solide', 'forme: repere 4 4 4', 'points: A (5 ; 0 ; 0)'),
+			message: 'hors du repère',
+			explanation:
+				'Chaque coordonnée va de 0 au nombre de graduations de son axe : forme: repere 5 4 4 pour placer A.'
 		},
 		{
 			title: 'Une arête donnée en segment',

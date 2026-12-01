@@ -210,6 +210,21 @@ réécrit avec 1 an = 12 mois (`calendarExpectedIn`), dans l'unité imposée s'i
 « 1 an = 365 j » reste juste. Touches `j` et `semaine`, ou `mois` et `an`, seulement quand l'attendu
 les écrit (`longDurationKeys`).
 
+**Majuscules et « et »** (outil 109, décision de David du 2026-11-30) : « 3 Ans », « 2 Jours 5 Heures »,
+« 2 h 15 Min » et « 3 ans et 5 mois », « 2 h et 15 min » se lisent sans remarque. Majuscules : mots de
+deux lettres ou plus seulement (`durationWriting`) ; une lettre seule en majuscule reste une autre
+unité (« 2 J 5 h » : J = joule, refusé). « et » (casse indifférente, « ET » compris) seulement entre deux termes : « 3 ans et »,
+« et 3 ans », « 3 ans et et 5 mois » restent illisibles ; « 2 h et 15 » est perfectible comme « 2 h 15 ».
+
+**Raccourcis de MathLive dans une case à unité** (2026-12-01) : le champ qui porte une case à unité perd,
+avant l'ouverture du clavier, les raccourcis dont les lettres se trouvent dans un nom de durée
+(`withoutDurationWordShortcuts`, posé par `FillBlanksInput.svelte` comme le `smartFence` des cases
+intervalles) : « Minutes » s'affiche « Minutes », plus « M ∈ utes » (`in` → `\in`), « années » plus
+« a∩ées ». `min` est gardé (il s'affiche « min »). La table n'est jamais rendue (le champ disparaît avec la
+question) et rien n'est affecté quand le filtre ne retire rien : réaffecter les raccourcis d'un champ
+focalisé refermerait le clavier virtuel. La lecture défait toujours ces raccourcis
+(`undoShortcuts`) pour les autres champs.
+
 Nombre mal écrit devant l'unité (`36, mm`, `,036 m` : virgule sans décimale ou sans chiffre avant) : `malformedNumberQuantity` le relit sans rien deviner côté élève. Valeur relue juste → refus avec le message de forme (`numberWritingAtFault`, `bad_form`) ; valeur fausse → faux, comme la saisie bien écrite ; unité illisible → « Unité inconnue ».
 
 Garde-fou : l'oracle `oracle-cases-unite.test.ts` fige le verdict de ~1 700 réponses typiques

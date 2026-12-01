@@ -133,7 +133,7 @@ describe('DefCommand', () => {
 			};
 
 			const result = command.execute(ctx);
-			expect(result.output).toContain('Defined');
+			expect(result.output).toBe('f(x) = x^2');
 			expect(result.output).toContain('f(x)');
 		});
 
@@ -153,7 +153,7 @@ describe('DefCommand', () => {
 			expect(result.ast).toBeDefined();
 		});
 
-		it('overwrites existing function with Redefined message', () => {
+		it('overwrites existing function, answering the new formula', () => {
 			const evalState = createEvalState();
 
 			// First definition
@@ -179,7 +179,7 @@ describe('DefCommand', () => {
 
 			const result = command.execute(ctx2);
 			expect(result.success).toBe(true);
-			expect(result.output).toContain('Redefined');
+			expect(result.output).toBe('f(x) = x^3');
 			expect(hasFunction(evalState, 'f')).toBe(true);
 		});
 
@@ -812,7 +812,7 @@ describe('DefCommand', () => {
 			expect(def?.derivative).toBeDefined();
 		});
 
-		it('shows derivative in output', () => {
+		it('stores the derivative, the output is the formula alone', () => {
 			const evalState = createEvalState();
 			const ctx: CommandContext = {
 				ast: undefined,
@@ -824,11 +824,11 @@ describe('DefCommand', () => {
 			};
 
 			const result = command.execute(ctx);
-			expect(result.output).toContain("f'(x)");
-			// Derivative is shown without "auto-computed" suffix
+			expect(result.output).toBe('f(x) = x^2');
+			expect(evalState.functions.f.derivative).toBeDefined();
 		});
 
-		it('shows derivative notation with parameters', () => {
+		it('stores the derivative in the function parameter', () => {
 			const evalState = createEvalState();
 			const ctx: CommandContext = {
 				ast: undefined,
@@ -840,7 +840,8 @@ describe('DefCommand', () => {
 			};
 
 			const result = command.execute(ctx);
-			expect(result.output).toContain("g'(t)");
+			expect(result.output).toBe('g(t) = t^2');
+			expect(evalState.functions.g.derivative).toBeDefined();
 		});
 
 		it('multi-variable function computes partial derivative for first param', () => {

@@ -5,7 +5,9 @@
  * Lit une réponse d'élève écrite en durée composée : « 2 h 15 min »,
  * « 1 h 5 min 30 s », « 2 min 30 s » (lot 3, décisions de David du 2026-09-28),
  * et en jours, semaines, mois, années : « 2 j 5 h », « 6 semaines 3 j »,
- * « 3 ans 5 mois » (outil 69, décisions de David du 2026-11-30).
+ * « 3 ans 5 mois » (outil 69, décisions de David du 2026-11-30). Les mots en
+ * majuscule (« 3 Ans ») et « et » entre deux termes (« 3 ans et 5 mois ») sont
+ * lus sans remarque (outil 109, David, 2026-11-30).
  *
  * Deux familles qui ne se mêlent pas : années-mois (1 an = 12 mois) et
  * semaines-jours-heures-minutes-secondes. Un mois n'a pas toujours le même
@@ -137,8 +139,11 @@ const UNIT_WRITINGS: Record<string, DurationUnit> = {
 	annees: 'an'
 };
 
-/** Un terme : nombre (virgule ou point décimal), puis lettres éventuelles */
-const TERM_PATTERN = /(\d+(?:[.,]\d+)?)\s*([A-Za-zéÉ]*)\s*/y;
+/**
+ * Un terme : nombre (virgule ou point décimal), puis lettres éventuelles, puis un
+ * « et » éventuel, lu seulement quand un autre terme le suit (« 3 ans et 5 mois »)
+ */
+const TERM_PATTERN = /(\d+(?:[.,]\d+)?)\s*([A-Za-zéÉ]*)\s*(?:[Ee][Tt]\s*(?=\d))?/y;
 
 /**
  * Raccourcis de MathLive déclenchés en tapant un nom d'unité (mesuré au vrai clavier le
@@ -199,6 +204,17 @@ function mixedFamiliesFeedback(parts: DurationPart[]): string {
 // HELPERS
 // ============================================================================
 
+/**
+ * Écriture d'unité lue, ramenée en minuscules si c'est un mot de deux lettres ou plus
+ * (« Ans », « HEURES », « Min ») ; une lettre seule en majuscule n'est pas lue (J = joule,
+ * H = henry : décision de David, outil 109). Null si ce n'est pas une écriture de durée.
+ */
+function durationWriting(letters: string): string | null {
+	if (Object.hasOwn(UNIT_WRITINGS, letters)) return letters;
+	const lower = letters.toLowerCase();
+	return letters.length >= 2 && Object.hasOwn(UNIT_WRITINGS, lower) ? lower : null;
+}
+
 /** Nombre écrit à la française, sans bruit flottant : 7.5 → `7,5` */
 function formatFrench(value: number): string {
 	return String(Number(value.toFixed(6))).replace('.', ',');
@@ -251,10 +267,14 @@ function undoShortcuts(latex: string): string {
 	let text = latex;
 	for (const [pattern, letters] of SHORTCUT_LETTERS) text = text.replace(pattern, letters);
 	if (text !== latex) text = cleanStudentQuantityLatex(text);
-	// Recollées seulement quand le mot entier est une écriture de durée
+	// Recollées seulement quand le mot entier est une écriture de durée, sans le
+	// « et » qui peut le suivre (`sema in es et` → `semaines et`)
 	return text.replace(LETTER_GROUPS, (group) => {
-		const joined = group.replace(/\s+/g, '');
-		return Object.hasOwn(UNIT_WRITINGS, joined) ? joined : group;
+		const words = group.split(/\s+/);
+		const followedByAnd = words.length > 2 && words[words.length - 1].toLowerCase() === 'et';
+		const joined = (followedByAnd ? words.slice(0, -1) : words).join('');
+		if (durationWriting(joined) === null) return group;
+		return followedByAnd ? `${joined} ${words[words.length - 1]}` : joined;
 	});
 }
 
@@ -338,19 +358,25 @@ export function readCompositeDuration(latex: string): CompositeDurationReading |
 			continue;
 		}
 
-		const unit = UNIT_WRITINGS[term.letters];
-		if (!unit) {
+		const writing = durationWriting(term.letters);
+		if (writing === null) {
 			// Vraie unité d'une autre grandeur (kg, m…) : incompatible ; sinon lettres inconnues
 			const other = parseUnitExpression(term.letters);
 			return other && !isDuration(other) ? { kind: 'foreign-unit' } : null;
 		}
-		parts.push({ written: term.written, value, unit, writtenUnit: term.letters });
+		parts.push({
+			written: term.written,
+			value,
+			unit: UNIT_WRITINGS[writing],
+			writtenUnit: writing
+		});
 	}
 
 	// Un seul terme : durée simple, déjà lue par le chemin ordinaire — sauf « mn »,
 	// les écritures que l'analyseur d'unités ne connaît pas (« années », « sem ») et
-	// celles qu'un raccourci de MathLive a changées (« 6 sema\in es »)
-	if (parts.length === 1 && cleaned === raw) {
+	// celles qu'un raccourci de MathLive a changées (« 6 sema\in es ») ou écrites en
+	// majuscule (« 3 Ans »)
+	if (parts.length === 1 && cleaned === raw && terms[0].letters === parts[0].writtenUnit) {
 		const writing = parts[0].writtenUnit;
 		if (writing !== 'mn' && writing !== null && parseUnitExpression(writing) !== null) return null;
 	}
@@ -512,4 +538,30 @@ export function longDurationKeys(expected: string): string[] {
 		for (const key of group) if (!keys.includes(key)) keys.push(key);
 	}
 	return keys;
+}
+
+/** Noms de durée tels qu'un élève peut les taper : minuscules, majuscule initiale, capitales */
+const DURATION_WORD_VARIANTS = Object.keys(UNIT_WRITINGS).flatMap((word) => [
+	word,
+	word[0].toUpperCase() + word.slice(1),
+	word.toUpperCase()
+]);
+
+/**
+ * Raccourcis d'un champ qui porte une case à unité : la table du champ moins ceux dont
+ * les lettres se trouvent dans un nom de durée (« Minutes » → `M\in utes`, affiché
+ * « M ∈ utes » ; « années » → `a\capées`), sauf `min`, qui s'affiche déjà « min ».
+ * Rend une nouvelle table, celle d'origine n'est pas modifiée.
+ */
+export function withoutDurationWordShortcuts<T>(
+	shortcuts: Readonly<Record<string, T>>
+): Record<string, T> {
+	return Object.fromEntries(
+		Object.entries(shortcuts).filter(
+			([key]) =>
+				key === 'min' ||
+				key.length < 2 ||
+				!DURATION_WORD_VARIANTS.some((word) => word.includes(key))
+		)
+	);
 }

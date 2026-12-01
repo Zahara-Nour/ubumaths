@@ -88,6 +88,13 @@ import {
 	parseEchiquierContent
 } from '#lib/ubumark/parser/echiquier-parser.ts';
 import { findMotifsAConstruire, parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
+import {
+	findTrigCirclesToPlace,
+	parseTrigCircleContent
+} from '#lib/ubumark/parser/trig-circle-parser.ts';
+import { findSolidesToBuild } from '#lib/ubumark/parser/espace-parser.ts';
+import { MASKED_VALUE } from '#lib/ubumark/utils/masked-value.ts';
+import { parseSolideContent } from '#lib/ubumark/parser/solide-parser.ts';
 import { cheminDit } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 import {
 	findVariationsToFill,
@@ -267,6 +274,8 @@ function nombre(n: number): string {
 const PLACER_LINE = /^\s*placer\s*:/i;
 /** Ligne `points:` d'un repère */
 const POINTS_LINE = /^\s*points\s*:/i;
+/** Ligne `representer:` d'une droite graduée (intervalle à représenter) */
+const REPRESENTER_LINE = /^\s*representer\s*:\s*(.*)$/i;
 
 /** Noms donnés aux points à placer écrits sans nom (`placer: 13/10`) : la première lettre libre */
 function nomsDesPoints(noms: readonly string[], pris: Iterable<string>): string[] {
@@ -430,8 +439,13 @@ const COULEUR_SOLUTION = 'vert';
  * l'énoncé, la droite seule (lignes `placer:` et `case:` retirées) ; au corrigé
  * (`corrige`), `placer:` devient la ligne `points:` des points attendus, en vert (le
  * parseur refuse `points:` avec `placer:` : il n'y en a pas d'autre). Un point sans nom
- * prend la première lettre libre. Une case par point. Droite à représenter
- * (`representer:`), à graduer (`graduer:`), droite en retrait ou citée, illisible → refus,
+ * prend la première lettre libre. Une case par point.
+ *
+ * Intervalle à représenter (`representer: [-1, 3[`, outil 24) : à l'énoncé, la droite
+ * seule ; au corrigé, `representer:` devient `segments: [-1, 3[ vert` (le parseur refuse
+ * `segments:` avec `representer:` : il n'y en a pas d'autre). Une case.
+ *
+ * À graduer (`graduer:`), intervalle masqué, droite en retrait ou citée, illisible → refus,
  * message à l'appui.
  */
 function droitesAPlacer(
@@ -450,8 +464,25 @@ function droitesAPlacer(
 		if (!node) {
 			throw refus(`droite à placer illisible (${errors.map((e) => e.message).join(' ; ')})`);
 		}
-		if (node.representer) throw refus('droite à représenter non prise en charge');
 		if (node.graduer) throw refus('droite à graduer non prise en charge');
+		if (node.representer) {
+			const ecrit = droite.body
+				.map((ligne) => REPRESENTER_LINE.exec(ligne)?.[1]?.trim())
+				.find((valeur) => valeur !== undefined);
+			if (!node.representer.interval || !ecrit) throw refus('intervalle à représenter masqué');
+			cases += 1;
+			const corps = droite.body
+				.filter((ligne) => !CASE_LINE.test(ligne))
+				.flatMap((ligne) =>
+					REPRESENTER_LINE.test(ligne)
+						? corrige
+							? [`segments: ${ecrit} ${COULEUR_SOLUTION}`]
+							: []
+						: [ligne]
+				);
+			lignes.splice(droite.startIndex + 1, droite.body.length, ...corps);
+			continue;
+		}
 		const placer = node.placer ?? [];
 		if (placer.length === 0) throw refus('droite à placer sans point à placer');
 		cases += placer.length;
@@ -744,6 +775,45 @@ function reponsesDessinees(
 	return { texte: lignes.join('\n'), cases };
 }
 
+/**
+ * Points à placer sur le cercle trigonométrique (```trig à `placer:`, outil 24) : à
+ * l'énoncé, le cercle et ses crans sans les points ; au corrigé, `solution: oui` (les
+ * points justes en vert). Une case par point ; angle masqué → refus.
+ */
+function cerclesAPlacer(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findTrigCirclesToPlace(texte),
+		'cercle à placer',
+		(corps) => {
+			const { node, errors } = parseTrigCircleContent(corps);
+			if (errors.length > 0 || !node?.placer) return errors.map((e) => e.message).join(' ; ');
+			const masque = node.placer.find((p) => p.angle.expression === MASKED_VALUE);
+			return masque ? `angle du point ${masque.name} masqué` : node.placer.length;
+		}
+	);
+}
+
+/**
+ * Vecteurs à tracer dans un solide (```solide à `tracer:`, outil 24) : à l'énoncé, le
+ * solide seul ; au corrigé, `solution: oui` (la flèche juste, en vert). Une case chacun.
+ */
+function solidesATracer(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findSolidesToBuild(texte),
+		'solide à tracer',
+		(corps) => {
+			const { spec, errors } = parseSolideContent(corps);
+			return errors.length > 0 || spec === null ? errors.join(' ; ') : 1;
+		}
+	);
+}
+
 /** Grilles yohaku à remplir : cases vides à l'énoncé, `solution: oui` au corrigé (une case chacune) */
 function yohakusARemplir(modele: string, texte: string, corrige: boolean) {
 	return reponsesDessinees(
@@ -1018,6 +1088,12 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	// Schéma en barres à compléter : cadres vides à l'énoncé, nombres écrits au corrigé
 	const schemasEnonce = schemasACompleter(template.id, barresEnonce.texte, false);
 	const schemasCorrige = schemasACompleter(template.id, barresCorrige.texte, true);
+	// Cercle trigonométrique à placer, vecteur à tracer dans un solide (outil 24) : le
+	// dessin sans réponse à l'énoncé, la réponse dessinée au corrigé (`solution: oui`)
+	const cerclesEnonce = cerclesAPlacer(template.id, schemasEnonce.texte, false);
+	const cerclesCorrige = cerclesAPlacer(template.id, schemasCorrige.texte, true);
+	const solidesEnonce = solidesATracer(template.id, cerclesEnonce.texte, false);
+	const solidesCorrige = solidesATracer(template.id, cerclesCorrige.texte, true);
 
 	// Chaque case attendue doit être remplacée, ni plus ni moins (un marqueur d'une
 	// autre convention, `<<expr:…>>`, laisserait sinon une question sans case)
@@ -1038,17 +1114,19 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		motifsEnonce.cases +
 		horlogesEnonce.cases +
 		barresEnonce.cases +
-		schemasEnonce.cases;
+		schemasEnonce.cases +
+		cerclesEnonce.cases +
+		solidesEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {
 		throw new Error(
 			`${template.id} : ${cases} case(s) dans l'énoncé pour ${instance.blanks?.length ?? 0} réponse(s) attendue(s)`
 		);
 	}
 
-	const enonce = schemasEnonce.texte
+	const enonce = solidesEnonce.texte
 		.replace(PLACEHOLDER, `\\text{${BLANK_TEXT}}`)
 		.replace(TEXT_BLANK, BLANK_TEXT);
-	const corrige = schemasCorrige.texte
+	const corrige = solidesCorrige.texte
 		.replace(PLACEHOLDER, (_m, i: string) => reponse(instance, Number(i), true, minDigits))
 		.replace(TEXT_BLANK, (_m, i: string) => reponse(instance, Number(i), false, minDigits));
 

@@ -86,6 +86,7 @@ export const SOLIDE_KEYS = [
 	'repere',
 	'tracer',
 	'tourner',
+	'solution',
 	'case'
 ] as const;
 
@@ -117,7 +118,8 @@ export const SOLIDE_MAX_TERMS = 6;
  * prisme à base de 5 à 8 côtés : debout sans `pose:` (`-couche` sinon) — outil
  * n° 100 d'`outils-manquants.md`. Assemblage (outil n° 107) : un seul nombre
  * sur `forme:` (le côté du bas), le reste vient de `etages:` (`dims` = profil,
- * voir `SolideSpec.dims`).
+ * voir `SolideSpec.dims`). Repère sans solide (outil n° 73) : le nombre de
+ * graduations de chaque axe (abscisses, ordonnées, cotes).
  */
 export const SOLIDE_FORMS = {
 	cube: 1,
@@ -149,7 +151,8 @@ export const SOLIDE_FORMS = {
 	'assemblage-pentagone': 1,
 	'assemblage-hexagone': 1,
 	'assemblage-heptagone': 1,
-	'assemblage-octogone': 1
+	'assemblage-octogone': 1,
+	repere: 3
 } as const;
 
 export type SolideForm = keyof typeof SOLIDE_FORMS;
@@ -176,6 +179,14 @@ export const SOLIDE_MAX_ETAGES = 3;
 
 /** Unités de `cotes:` (`''` : `cotes: oui`, nombres sans unité) */
 export const SOLIDE_UNITS = ['cm', 'mm', 'm'] as const;
+
+/**
+ * Repère de l'espace sans solide (`forme: repere 4 4 4`, outil n° 73) : ses
+ * quatre points, dans l'ordre des sommets (O, puis le point unité de chaque axe),
+ * et le plus grand nombre de graduations d'un axe
+ */
+export const SOLIDE_REPERE_NAMES = ['O', 'I', 'J', 'K'] as const;
+export const SOLIDE_REPERE_MAX = 10;
 
 /** Rapport le plus grand permis entre deux dimensions d'un solide */
 export const SOLIDE_MAX_RATIO = 10;
@@ -271,7 +282,7 @@ export interface CubesSpec {
  * Les sommets sont numérotés dans l'ordre documenté de `sommets:` (celui de
  * `solideTopology`) : cube, pavé ABCDEFGH (ABCD en bas, E sur A) ; prisme ABC
  * devant, DEF derrière ; pyramide S puis la base ; cône S, O ; cylindre O, O' ;
- * boule O.
+ * boule O ; repère sans solide (`forme: repere`) O, I, J, K.
  */
 export interface SolideSpec {
 	kind: 'solide';
@@ -332,6 +343,11 @@ export interface SolideSpec {
 	repere?: SolideRepere;
 	/** Geste de l'élève (`tracer:`, chantier `solide-vecteur`, lot 2) ; absent : affichage seul */
 	task?: SolideTask;
+	/**
+	 * `solution: oui` avec `tracer:` (outil 24, corrigé d'une série imprimée) : la flèche
+	 * juste dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
 	/**
 	 * `tourner: oui` : l'élève peut faire tourner la figure à l'écran (chantier
 	 * `solides-3d`, ADR 0045) ; absent : figure fixe. Le PDF n'en tient pas compte.
