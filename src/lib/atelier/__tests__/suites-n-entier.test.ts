@@ -150,7 +150,7 @@ describe('V-L1 : la différence s’annule en un rang entier', () => {
 	it('n^2-5n : u(2) = u(3) = −6', () => {
 		expectBoth('.variations u', ['u(n) = n^2-5n'], {
 			reponse: `${DIFFERENCE}2 n - 4`,
-			note: "u(n+1) − u(n) < 0 pour n ≤ 1, = 0 pour n = 2, > 0 pour n ≥ 3 : u est décroissante jusqu'au rang 2, u(2) = u(3) = -6, croissante à partir du rang 3 ; plus petit terme u(2) = u(3) = -6. Limite en +∞ : +∞."
+			note: "u(n+1) − u(n) < 0 pour n ≤ 1, = 0 pour n = 2, > 0 pour n ≥ 3 : u est décroissante jusqu'au rang 2, croissante à partir du rang 3 ; plus petit terme u(2) = u(3) = -6. Limite en +∞ : +∞."
 		});
 	});
 });
@@ -256,7 +256,14 @@ describe('R-L1 : solutions écartées', () => {
 		const read = both('.résoudre u(n) = 4', QUADRATIC);
 		for (const side of [read.registre, read.atelier]) {
 			expect(side.reponse).toBe('\\text{aucun rang}');
-			expect(side.note).toMatch(/^n = .+ et n = .+ ne sont pas des entiers\.$/);
+			expect(side.note).toBe('n = 2-2√2 et n = 2+2√2 ne sont pas des entiers.');
+		}
+	});
+
+	it("n^2-5n = 5 : la note s'écrit sans accolades ni sqrt (vu à l'écran)", () => {
+		const read = both('.résoudre u(n) = 5', ['u(n) = n^2-5n']);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.note).toBe('n = (5-3√5)/2 et n = (5+3√5)/2 ne sont pas des entiers.');
 		}
 	});
 
@@ -489,7 +496,7 @@ describe('revue 8 : un palier au sommet', () => {
 	it('-n^2+7n : plus grand terme u(3) = u(4) = 12', () => {
 		expectBoth('.variations u', ['u(n) = -n^2+7n'], {
 			reponse: `${DIFFERENCE}-2 n + 6`,
-			note: "u(n+1) − u(n) > 0 pour n ≤ 2, = 0 pour n = 3, < 0 pour n ≥ 4 : u est croissante jusqu'au rang 3, u(3) = u(4) = 12, décroissante à partir du rang 4 ; plus grand terme u(3) = u(4) = 12. Limite en +∞ : −∞."
+			note: "u(n+1) − u(n) > 0 pour n ≤ 2, = 0 pour n = 3, < 0 pour n ≥ 4 : u est croissante jusqu'au rang 3, décroissante à partir du rang 4 ; plus grand terme u(3) = u(4) = 12. Limite en +∞ : −∞."
 		});
 	});
 });
@@ -509,5 +516,33 @@ describe('revue 11 : 10^(-n), 2^(-n) sont géométriques', () => {
 		expectBoth('.variations u', [`u(n) = ${body}`], {
 			note: 'u(n+1) − u(n) < 0 pour tout n : u est décroissante. Limite en +∞ : 0.'
 		});
+	});
+});
+
+describe('Atelier : le rang de départ de la carte (« à partir du rang »)', () => {
+	function withCardFrom(first: number, line: string): CalcResult {
+		const session = { atelier: new Atelier(), engine: new WebReplEngine() };
+		runInput(session, 'u(n) = 2n+1');
+		session.atelier.setSequence('u', { firstIndex: first });
+		return runInput(session, line);
+	}
+
+	it('.résoudre u(n) < 10 avec une suite qui commence au rang 3 : 3 ≤ n ≤ 4', () => {
+		const result = withCardFrom(3, '.résoudre u(n) < 10');
+		if (result.kind !== 'commande') throw new Error(`ligne ${result.kind}`);
+		expect(result.latex).toBe('3 \\leq n \\leq 4');
+		expect(result.note).toContain('u est étudiée à partir du rang 3');
+	});
+
+	it('.résoudre u(n) = 3 : le rang 1 est écarté', () => {
+		const result = withCardFrom(3, '.résoudre u(n) = 3');
+		if (result.kind !== 'commande') throw new Error(`ligne ${result.kind}`);
+		expect(result.latex).toBe('\\text{aucun rang}');
+	});
+
+	it('.variations u le dit', () => {
+		const result = withCardFrom(3, '.variations u');
+		if (result.kind !== 'commande') throw new Error(`ligne ${result.kind}`);
+		expect(result.note).toContain('pour tout n ≥ 3');
 	});
 });

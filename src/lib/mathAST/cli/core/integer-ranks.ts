@@ -171,16 +171,22 @@ export interface RankSetting {
  * par `.résoudre` au registre et dans l'Atelier.
  */
 export function rankSetting(
-	sequences: readonly { readonly name: string; readonly body: MathNode }[],
+	sequences: readonly {
+		readonly name: string;
+		readonly body: MathNode;
+		/** Le rang de départ réglé sur la carte de l'Atelier (« à partir du rang ») */
+		readonly startsAt?: number;
+	}[],
 	interval: string | null
 ):
 	| { readonly ok: true; readonly value: RankSetting }
 	| { readonly ok: false; readonly message: string } {
 	let first = 0;
 	let note: string | null = null;
-	for (const { name, body } of sequences) {
-		const rank = firstRankOf(body);
-		if (rank === null) return { ok: false, message: noFirstRankMessage(name) };
+	for (const { name, body, startsAt } of sequences) {
+		const defined = firstRankOf(body);
+		if (defined === null) return { ok: false, message: noFirstRankMessage(name) };
+		const rank = Math.max(defined, startsAt ?? 0);
 		if (rank > first) [first, note] = [rank, studiedFromSentence(name, rank)];
 	}
 	let within: Domain | null = null;
@@ -453,7 +459,7 @@ function equationOnRanks(relation: RelationNode, first: number, within: Domain |
 		(a, b) => (numericValue(a.value) ?? 0) - (numericValue(b.value) ?? 0)
 	);
 	for (const solution of ordered) {
-		const shown = toCustom(exactValueToShow(solution.value));
+		const shown = valueInWords(toCustom(exactValueToShow(solution.value)));
 		const reading = integerReading(solution.value);
 		const rank = reading === null ? null : rankOfReading(reading, relation);
 		if (rank === undefined) return { ok: false, message: UNRANKED };
@@ -493,6 +499,19 @@ function rankOfReading(reading: IntegerReading, relation: RelationNode): number 
 function isInside(within: Domain, rank: number): boolean {
 	const runs = ranksOf(within, rank);
 	return runs !== null && runs.some((run) => run.from <= rank && rank <= run.to);
+}
+
+/**
+ * Une valeur dans une phrase : l'écriture du moteur, sans ses accolades ni
+ * son `sqrt` (`{5-3sqrt(5)}/2` → `(5-3√5)/2`, vu à l'écran le 2026-12-01).
+ */
+export function valueInWords(custom: string): string {
+	return custom
+		.replace(/sqrt\((\d+(?:[.,]\d+)?)\)/g, '√$1')
+		.replace(/sqrt\(/g, '√(')
+		.replace(/\{([^{}]*)\}/g, (_, inner: string) =>
+			/[+\-*/ ]/.test(inner) ? `(${inner})` : inner
+		);
 }
 
 /** Les solutions écartées, et pourquoi : `n = 3/2 n'est pas un entier.` */

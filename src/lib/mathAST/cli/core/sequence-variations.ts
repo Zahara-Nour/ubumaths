@@ -92,9 +92,11 @@ export function sequenceNamed(argument: string): string | null {
  * Les variations de la suite `name` de formule `body` (en n) : la différence
  * en LaTeX (la réponse), la conclusion et la limite (la note) — ou le refus.
  */
-export function sequenceVariations(name: string, body: MathNode): RankAnswer {
-	const first = firstRankOf(body);
-	if (first === null) return { ok: false, message: noFirstRankMessage(name) };
+export function sequenceVariations(name: string, body: MathNode, startsAt = 0): RankAnswer {
+	const defined = firstRankOf(body);
+	if (defined === null) return { ok: false, message: noFirstRankMessage(name) };
+	// `startsAt` : le rang de départ réglé sur la carte de l'Atelier
+	const first = Math.max(defined, startsAt);
 	const difference = differenceOf(body);
 	const runs = signRuns(difference.signed, first);
 	const conclusion =
@@ -328,11 +330,13 @@ function monotonyConclusion(
 	}
 	const signs = runs.map((run) => `${SIGN_WRITTEN[run.sign]} pour ${rangeWritten(run, first)}`);
 	const phrases = runs.map((run, index) => monotonyPhrase(name, body, run, index));
+	const extremum = extremumPhrase(name, body, runs);
+	// Un palier qui est aussi le plus petit (ou plus grand) terme se dit une seule fois
+	const said = extremum !== null && runs.length === 3 ? [phrases[0], phrases[2]] : phrases;
 	const described =
 		runs[0].sign === 'zero' && runs[0].from === runs[0].to
-			? `${phrases[0]}, puis ${name} est ${phrases.slice(1).join(', ')}`
-			: `${name} est ${phrases.join(', ')}`;
-	const extremum = extremumPhrase(name, body, runs);
+			? `${said[0]}, puis ${name} est ${said.slice(1).join(', ')}`
+			: `${name} est ${said.join(', ')}`;
 	return `${difference} ${signs.join(', ')} : ${described}${extremum === null ? '' : ` ; ${extremum}`}.`;
 }
 

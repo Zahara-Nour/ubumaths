@@ -2230,7 +2230,7 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 		}
 		const body = substitutedAstOf(atelier, sequence);
 		if (!body.ok || object.status !== 'ok') return null;
-		const answer = sequenceVariations(sequence, body.ast);
+		const answer = sequenceVariations(sequence, body.ast, object.firstIndex);
 		if (!answer.ok) return { kind: 'refus', message: answer.message };
 		return {
 			kind: 'commande',
@@ -2255,7 +2255,9 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 	if (relation === undefined || !isRelation(relation)) return null;
 	const bodies = names.flatMap((n) => {
 		const body = substitutedAstOf(atelier, n);
-		return body.ok ? [{ name: n, body: body.ast }] : [];
+		const card = atelier.get(n);
+		const startsAt = card?.kind === 'sequence' ? card.firstIndex : 0;
+		return body.ok ? [{ name: n, body: body.ast, startsAt }] : [];
 	});
 	const setting = rankSetting(bodies, reading.args.interval);
 	if (!setting.ok) return { kind: 'refus', message: setting.message };

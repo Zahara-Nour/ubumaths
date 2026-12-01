@@ -1,46 +1,45 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: termes exacts d'une récurrence livrés (#3516) ; suite : PR « n entier », puis pnpm math
+status: PR « n entier » écrite et revue, à ouvrir ; ensuite pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3516._
+_Mis à jour le 2026-12-01, après #3516, PR « n entier » écrite mais PAS encore ouverte._
 
-- **État** : #3516 mergée — termes d'une récurrence en valeur exacte (V159 clos : `u(60)` de
-  `2u(n)` → `1152921504606846976`, `u(n)/3` → `1/9`, décimal exact pour une suite écrite en
-  décimaux, `≈` sinon), registre et Atelier (`cli/core/recurrence-exact.ts`) ; note de
-  redéfinition au registre (`f(x) = 0` : « f est remplacée (elle valait x^2). Pour résoudre :
-  .résoudre x^2 = 0 »). Détail : dernière section du journal.
-- **Prochaine action** : **PR « n entier », phase 0 d'abord** (à faire valider par David) —
-  `.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n entier (`u(n) = 4`
-  → aucun rang, `u(n) > 100` → n ≥ 50 ; le seuil `2^n > 100` reste `n > … ≈ 6,64`, tranché),
-  écart V158. **Partent avec elle** (validé par David le 2026-12-01) : la note de redéfinition
-  étendue à l'Atelier ; V160 (`u(12)` de `u(n)^2` dite divergente → écriture scientifique).
-  Ensuite `pnpm math` (étape 4).
-- **En attente de David** : rien.
-- **Inscrits, non pris** : V161 (Atelier : `u(n+1) = (-1)^n u(n) + 2^n` « mal définie », avec
-  `*` elle répond). **Vus, non touchés, dits à David** : `.résoudre u_n = 11` → `S = {5}` au
-  registre, refusé dans l'Atelier ; `.fns` ne liste pas les récurrences ; `a(n) = 3` remplace
-  une valeur `a` sans rien dire ; `f'` seule refusée en anglais ; `f'(x) = 2x` → `faux` ;
-  `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ; aucun cache des termes exacts
-  (`u(999)` d'une suite harmonique : 130 ms).
-- **Tranché — NE PAS reposer** : décimal exact gardé pour une suite écrite en décimaux ;
-  « ≈ » devant une valeur exacte par hasard (`u(n)^{0,5}`) laissé ; la note cite l'ancienne
-  formule, pas `f(x) = 0` ; `u(0) = a` sans valeur est refusé, pas un bug ; calculatrice de
-  niveau lycée ; remplacement de f à l'entrée du registre ; « sur » / « pour » / « si »
-  refusés ; seul le rang 0 ou 1 pose un premier terme ; l'Atelier garde ses objets et ses
-  cartes. Plus anciens : sections du journal.
+- **État** : PR « n entier » codée, revue (Opus) et corrigée, vue à l'écran, docs système à
+  jour, tout commité et poussé sur `feat/registre-n-entier` (V158, V160, note de redéfinition
+  dans l'Atelier). 70 tests de `suites-n-entier.test.ts` verts, `check:incremental` 0 erreur.
+  Détail : dernière section du journal (« Écriture, revue, écran »).
+- **Prochaine action** : dans le worktree, `git merge origin/main`, lancer TOUTE la suite
+  serveur (`pnpm test:server`), `pnpm types:cliquet`, `pnpm docs:check-a-jour --depuis
+origin/main`, puis ouvrir la PR et `pnpm pr:merger <n>` ; après le merge, barrer V158 et V160
+  au registre des écarts (sur `main`). Pas de nouvelle revue (faite). Ensuite `pnpm math`
+  (étape 4).
+- **En attente de David** (posées le 2026-12-01, sans réponse, à reposer) : (a) suite avec un
+  trou (`u(n) = 1/(n-3)`) : étudiée après le trou avec une note (état actuel), ou rangs 0 à 2
+  comptés ? (b) `.variations` de `sqrt(n)`, `ln(n)` : ajouter le chemin « la fonction est
+  croissante sur [0 ; +∞[, donc u l'est », ou garder le refus ?
+- **Inscrits, non pris** : V161 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
+  réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
+  récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
+  anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
+  aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
+  être calculé » ; Atelier : premier terme en fraction refusé (règle S1).
+- **Tranché — NE PAS reposer** : premier rang 0 sauf terme inexistant ; inéquations écrites
+  `n ≥ 50`, `1 ≤ n ≤ 3` ; limite en +∞ sous la conclusion ; « trop grand pour être calculé » ;
+  seuil `2^n > 100` → `n > … ≈ 6,64` ; décimal exact pour une suite écrite en décimaux ; « ≈ »
+  devant une valeur exacte par hasard laissé ; `u(0) = a` sans valeur refusé ; calculatrice de
+  niveau lycée ; l'Atelier garde ses objets et ses cartes. Plus anciens : sections du journal.
 - **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
   retirer un jour le remplacement de l'Atelier.
-- **Pièges** : lancer TOUTE la suite serveur avant de pousser (un test de `scripts/__tests__`
-  dépasse 5 s sous charge, vert seul) ; commitlint : en-tête ≤ 100, lignes du corps ≤ 100 ;
-  docs système : garder les listes de `main`, date « _Vérifié le …_ » en fin de section, jamais
-  dans la ligne d'en-tête ; `pnpm pr:merger` lancé juste après un push lit la CI de l'ancien
-  commit ; `git commit -- <mon fichier>` au dépôt principal ; sonder par `executeTyped` /
-  `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être mis à jour.
-- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3516 est retiré).
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser sur une PR ouverte ; commitlint :
+  en-tête ≤ 100, lignes du corps ≤ 100 ; docs système : garder les listes de `main` ; `pnpm
+pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
+  `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
+  mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais.
+- **Worktree / branche** : `ubumaths-wt-registre-reference` · `feat/registre-n-entier`.
 
 ---
 
@@ -2559,3 +2558,38 @@ Les quatre recommandations sont prises : (1) premier rang 0, sauf terme inexista
 1. ; (2) inéquations écrites `n ≥ 50`, `1 ≤ n ≤ 3` ; (3) limite en +∞ gardée sous la conclusion
    de `.variations` ; (4) « trop grand pour être calculé » à la place de « la suite diverge ».
    Écart vu à la sonde inscrit : **V162** (`1/n < 0,01` dans l'Atelier).
+
+### Écriture, revue, écran (2026-12-01)
+
+- **Code** (agent `mathast-expert`, tests d'abord : 35 rouges sur 47, puis 20 rouges sur 65 à la
+  revue ; 70 tests à la fin, `suites-n-entier.test.ts`) : `cli/core/integer-ranks.ts` (premier
+  rang, `rankSetting`, `solveOnRanks`), `sequence-variations.ts`, `redefinition-note.ts` (sortie
+  de `defineTypedFunction`), `recurrence-exact.ts` (écriture scientifique, borne de 20 000
+  chiffres). Un seul code pour le registre (`solve.command.ts`, `variations.command.ts`) et
+  l'Atelier (`sequenceCommand`, `calcul.ts`). La conclusion de `.variations` et la raison de
+  « aucun rang » vont dans `note` ; la réponse est la différence, ou les rangs.
+- **`code-reviewer` Opus** (215 lignes sondées, 202 comparées à `main`) : 30 suites en
+  `.variations` sans conclusion fausse, mantisses de V160 vérifiées contre BigInt, 55 lignes
+  « inchangées » identiques. Corrigés d'après elle : valeur de session dans la formule
+  (`a := 2`, `u(n) = a n` : refus et réponse sur ℝ au registre) ; suite constante (`S = ℝ` au
+  registre) ; premier rang ≠ 0 écrit (`2 ≤ n ≤ 10`) et dit en note ; l'Atelier ne retombe plus
+  sur ℝ quand les rangs ne répondent pas (`n^2 > 1000000` → `S = ∅` avant, refus maintenant, des
+  deux côtés) ; palier au sommet ; `10^(-n)` ; refus de `u(15)` en moins de 300 ms.
+- **À l'écran** (Chrome, lien du tailnet, Atelier) : `.variations w` de `n^2-5n`, `.résoudre
+w(n) < 0` → `1 ≤ n ≤ 4`, `t(12)` → `≈ 1,04438888141315 × 10^1233`, `t(500)` → « trop grand
+  pour être calculé », `w(n) = 0` → note « w est remplacée (elle valait n^2-5n). ». Deux défauts
+  vus là et corrigés : note en charabia (`{5-3sqrt(5)}/2` → `(5-3√5)/2`, `valueInWords`), palier
+  dit deux fois. Vu aussi : la carte « à partir du rang » n'était pas lue → elle compte
+  maintenant (`startsAt`).
+- **Écarts avec le texte validé, dits à David** : seuil de 20 000 chiffres ; « u(k) ne se
+  calcule pas : un des termes jusqu'à lui n'est pas un nombre réel. » ; une division par zéro
+  dans une récurrence dit « trop grand pour être calculé » (le flottant ne distingue pas) ; pas
+  de limite dite pour `(-1)^n`, `sin(n)`, `n·0,9^n` ; puissance `a^(cn+k)` mise en facteur.
+- **Laissés** : `sqrt(n)`, `ln(n)`, `3^n/n` refusées par `.variations` (V-E1) ; `1/(n-250)`
+  refusée ; `n^2 > 1000000` refusée (le moteur ne la résout pas sur ℝ) ; V162 : l'Atelier
+  refuse maintenant comme le registre, la réponse juste manque toujours ; Atelier : premier
+  terme en fraction (`u(0) = 3/2`) refusé, règle S1, donc u₀ reste 0 (pas un bug, le registre
+  l'accepte).
+- **Questions posées à David, sans réponse** (à reposer) : (a) suite avec un trou
+  (`1/(n-3)`) : étudiée après le trou, avec la note, ou rangs 0-2 comptés ? (b) second chemin de
+  `.variations` par la fonction (« x ↦ √x est croissante sur [0 ; +∞[, donc u l'est ») ?
