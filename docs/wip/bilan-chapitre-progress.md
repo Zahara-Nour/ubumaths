@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, script des 22 séries corrigé après revue, PR ouverte._
+_Mis à jour le 2026-12-01, après #3576 (script des 22 séries mergé)._
 
-- **État** : PR 1 à 4 (#3549, #3555, #3557, #3567, #3570, #3572) en prod (0.126.0). Script `scripts/series/creer-series-chapitre.ts` + fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` : revue corrigée, simulation prod OK (22 séries, 0 refus), essai local OK ; PR ouverte (voir § « Script des 22 séries »)
-- **Prochaine action** : CI verte → merge ; puis David lance en prod depuis le dépôt principal à jour : simulation `! pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`, puis la même avec `--publier` ; ensuite commiter le fichier (ids + `base` écrits) sur une branche + PR (`.json` hors docs) ; vérifier en lecture seule : 22 séries, 44 liens publiés
+- **État** : PR 1 à 4 (#3549, #3555, #3557, #3567, #3570, #3572) en prod (0.126.0). Script `scripts/series/creer-series-chapitre.ts` + fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` : mergés (#3576) ; simulation prod OK (22 séries, 0 refus), essai local OK (§ « Script des 22 séries ») ; **rien encore écrit en prod**
+- **Prochaine action** : David lance en prod depuis le dépôt principal à jour : simulation `! pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`, puis la même avec `--publier` ; ensuite commiter le fichier (ids + `base` écrits) sur une branche + PR (`.json` hors docs) ; vérifier en lecture seule : 22 séries, 44 liens publiés
 - **En attente de David** : le lancement en prod (`!`)
 - **Pièges en cours** : base LOCALE : 22 séries d'essai dans « Probabilités conditionnelles (essai) » (modèle d'essai `d305a879…`), 54 brouillons locaux publiés, un lien d'essai masqué ; `pnpm voir` exige `--chrome` ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
-- **Worktree / branche** : `ubumaths-wt-bilan-chapitre-script` · `feat/bilan-chapitre-script`
+- **Worktree / branche** : aucun (worktree retiré au merge) ; le commit des ids se fera sur une branche neuve
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
