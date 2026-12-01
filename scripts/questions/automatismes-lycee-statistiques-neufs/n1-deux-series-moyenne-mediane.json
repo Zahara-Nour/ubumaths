@@ -1,0 +1,1523 @@
+{
+	"title": "Deux séries : même moyenne, même médiane ?",
+	"description": "Comparer deux séries de valeurs brutes non rangées : calculer la moyenne et la médiane de chacune (trois puis cinq valeurs), et chercher la valeur qui donne la même moyenne.",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "4-040"
+	},
+	"variations": [
+		{
+			"statement": "Deux élèves ont noté la durée de leur trajet pour venir au collège (en minutes), trois jours de suite.\n\n- Élève A : ${{if:pa==0|{{x2}} ; {{x3}} ; {{x1}}|{{if:pa==1|{{x3}} ; {{x1}} ; {{x2}}|{{x1}} ; {{x3}} ; {{x2}}}}}}$\n- Élève B : ${{if:pb==0|{{y2}} ; {{y3}} ; {{y1}}|{{if:pb==1|{{y3}} ; {{y1}} ; {{y2}}|{{y1}} ; {{y3}} ; {{y2}}}}}}$\n\nQuelle phrase est vraie ?\n\n```choix\nmelanger: non\n- Les deux séries ont la même moyenne et la même médiane.\n- Les deux séries ont la même médiane, mais pas la même moyenne.\n- Les deux séries ont la même moyenne, mais pas la même médiane.\n- Les deux séries n'ont ni la même moyenne, ni la même médiane.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "m",
+					"expression": "11..16"
+				},
+				{
+					"name": "u",
+					"expression": "6..8"
+				},
+				{
+					"name": "v",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "pa",
+					"expression": "0..2"
+				},
+				{
+					"name": "pb",
+					"expression": "0..2"
+				},
+				{
+					"name": "x1",
+					"expression": "eval:m-u"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:m+v"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:m+u-v"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:{{if:c==0|x1-d|{{if:c==1|x1|{{if:c==2|x1-d|x1}}}}}}"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:{{if:c==2|x2+d|{{if:c==3|x2+d|x2}}}}"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:{{if:c==0|x3+d|{{if:c==1|x3+3*d|{{if:c==2|x3|x3+2*d}}}}}}"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:{{if:c==1|m+d|{{if:c==3|m+d|m}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On range les valeurs de chaque série dans l'ordre croissant : élève A : ${{x1}} ; {{x2}} ; {{x3}}$ ; élève B : ${{y1}} ; {{y2}} ; {{y3}}$.",
+					"**Médianes** : c'est la valeur du milieu. Élève A : ${{x2}}$ ; élève B : ${{y2}}$.",
+					"**Moyennes** : élève A : $\\dfrac{{{x1}}+{{x2}}+{{x3}}}{3} = {{m}}$ ; élève B : $\\dfrac{{{y1}}+{{y2}}+{{y3}}}{3} = {{mb}}$.",
+					"Conclusion : {{if:c==0|Les deux séries ont la même moyenne et la même médiane.|{{if:c==1|Les deux séries ont la même médiane, mais pas la même moyenne.|{{if:c==2|Les deux séries ont la même moyenne, mais pas la même médiane.|Les deux séries n'ont ni la même moyenne, ni la même médiane.}}}}}}"
+				]
+			},
+			"hint": "Calcule la moyenne et la médiane de chaque série. Pour la médiane, pense à ranger les valeurs dans l'ordre croissant avant de chercher celle du milieu."
+		},
+		{
+			"statement": "Deux joueurs de basket ont marqué ces nombres de points lors de cinq matchs.\n\n- Joueur A : ${{if:pa==0|{{a4}} ; {{a2}} ; {{a5}} ; {{a1}} ; {{a3}}|{{if:pa==1|{{a2}} ; {{a5}} ; {{a1}} ; {{a4}} ; {{a3}}|{{if:pa==2|{{a3}} ; {{a1}} ; {{a4}} ; {{a2}} ; {{a5}}|{{a5}} ; {{a3}} ; {{a1}} ; {{a4}} ; {{a2}}}}}}}}$\n- Joueur B : ${{if:pb==0|{{y4}} ; {{y2}} ; {{y5}} ; {{y1}} ; {{y3}}|{{if:pb==1|{{y2}} ; {{y5}} ; {{y1}} ; {{y4}} ; {{y3}}|{{if:pb==2|{{y3}} ; {{y1}} ; {{y4}} ; {{y2}} ; {{y5}}|{{y5}} ; {{y3}} ; {{y1}} ; {{y4}} ; {{y2}}}}}}}}$\n\nLes deux séries ont-elles la même moyenne ?\n\n```choix\nmelanger: non\n- oui\n- non\n```\n\nLes deux séries ont-elles la même médiane ?\n\n```choix\nmelanger: non\n- oui\n- non\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "3..7"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "2..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "rm",
+					"expression": "0..1"
+				},
+				{
+					"name": "rd",
+					"expression": "0..1"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "pa",
+					"expression": "0..3"
+				},
+				{
+					"name": "pb",
+					"expression": "0..3"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:a1+g1"
+				},
+				{
+					"name": "a3",
+					"expression": "eval:a2+g2"
+				},
+				{
+					"name": "a4",
+					"expression": "eval:a3+g3"
+				},
+				{
+					"name": "a5",
+					"expression": "eval:a4+g4"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:{{if:rm==0|a1-d|a1}}"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:a2"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:{{if:rd==1|a3+d|a3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:{{if:rm==1 and rd==1|a4+d|a4}}"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:{{if:rm==0 and rd==0|a5+d|{{if:rm==0 and rd==1|a5|{{if:rm==1 and rd==0|a5+5*d|a5+3*d}}}}}}"
+				},
+				{
+					"name": "ma",
+					"expression": "eval:(a1+a2+a3+a4+a5)/5"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:ma+{{if:rm==1|d|0}}"
+				}
+			],
+			"conditions": ["(a1+a2+a3+a4+a5) % 5 == 0", "(a1+a2+a3+a4+a5) != 5*a3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{rm}}"
+				},
+				{
+					"expectedAnswer": "{{rd}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On range les valeurs dans l'ordre croissant : joueur A : ${{a1}} ; {{a2}} ; {{a3}} ; {{a4}} ; {{a5}}$ ; joueur B : ${{y1}} ; {{y2}} ; {{y3}} ; {{y4}} ; {{y5}}$.",
+					"**Moyennes** : joueur A : $\\dfrac{{{a1}}+{{a2}}+{{a3}}+{{a4}}+{{a5}}}{5} = {{ma}}$ ; joueur B : $\\dfrac{{{y1}}+{{y2}}+{{y3}}+{{y4}}+{{y5}}}{5} = {{mb}}$. {{if:rm==0|**Même moyenne : oui.**|**Même moyenne : non.**}}",
+					"**Médianes** : avec cinq valeurs, c'est la troisième. Joueur A : ${{a3}}$ ; joueur B : ${{y3}}$. {{if:rd==0|**Même médiane : oui.**|**Même médiane : non.**}}"
+				]
+			},
+			"hint": "Calcule la moyenne de chaque série, puis sa médiane. Pour la médiane, range d'abord les cinq valeurs dans l'ordre croissant : c'est la troisième."
+		},
+		{
+			"statement": "Deux élèves ont noté le nombre de pages lues pendant cinq jours (séries A et B). Dans la série B, un des nombres est effacé.\n\n- Série A : ${{if:pa==0|{{a4}} ; {{a2}} ; {{a5}} ; {{a1}} ; {{a3}}|{{if:pa==1|{{a2}} ; {{a5}} ; {{a1}} ; {{a4}} ; {{a3}}|{{if:pa==2|{{a3}} ; {{a1}} ; {{a4}} ; {{a2}} ; {{a5}}|{{a5}} ; {{a3}} ; {{a1}} ; {{a4}} ; {{a2}}}}}}}}$ ; sa moyenne est ${{m}}$.\n- Série B : ${{if:pb==0|{{if:hi==4|x|{{y4}}}} ; {{if:hi==2|x|{{y2}}}} ; {{if:hi==5|x|{{y5}}}} ; {{if:hi==1|x|{{y1}}}} ; {{if:hi==3|x|{{y3}}}}|{{if:pb==1|{{if:hi==2|x|{{y2}}}} ; {{if:hi==5|x|{{y5}}}} ; {{if:hi==1|x|{{y1}}}} ; {{if:hi==4|x|{{y4}}}} ; {{if:hi==3|x|{{y3}}}}|{{if:pb==2|{{if:hi==3|x|{{y3}}}} ; {{if:hi==1|x|{{y1}}}} ; {{if:hi==4|x|{{y4}}}} ; {{if:hi==2|x|{{y2}}}} ; {{if:hi==5|x|{{y5}}}}|{{if:hi==5|x|{{y5}}}} ; {{if:hi==3|x|{{y3}}}} ; {{if:hi==1|x|{{y1}}}} ; {{if:hi==4|x|{{y4}}}} ; {{if:hi==2|x|{{y2}}}}}}}}}}$.\n\nLa série B a la même moyenne que la série A. Quelle est la valeur effacée ?\n\n$x = ?$\n\nLes deux séries ont-elles la même médiane ?\n\n```choix\nmelanger: non\n- oui\n- non\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "4..8"
+				},
+				{
+					"name": "g1",
+					"expression": "1..4"
+				},
+				{
+					"name": "g2",
+					"expression": "1..4"
+				},
+				{
+					"name": "g3",
+					"expression": "2..4"
+				},
+				{
+					"name": "g4",
+					"expression": "1..4"
+				},
+				{
+					"name": "rd",
+					"expression": "0..1"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				},
+				{
+					"name": "pa",
+					"expression": "0..3"
+				},
+				{
+					"name": "pb",
+					"expression": "0..3"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:a1+g1"
+				},
+				{
+					"name": "a3",
+					"expression": "eval:a2+g2"
+				},
+				{
+					"name": "a4",
+					"expression": "eval:a3+g3"
+				},
+				{
+					"name": "a5",
+					"expression": "eval:a4+g4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:(a1+a2+a3+a4+a5)/5"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:a1-d"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:a2"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:{{if:rd==1|a3+d|a3}}"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:a4"
+				},
+				{
+					"name": "y5",
+					"expression": "eval:{{if:rd==0|a5+d|a5}}"
+				},
+				{
+					"name": "hq",
+					"expression": "0..1"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:{{if:hq==0|1|{{if:rd==0|5|3}}}}"
+				},
+				{
+					"name": "xv",
+					"expression": "eval:{{if:hi==1|y1|{{if:hi==5|y5|y3}}}}"
+				},
+				{
+					"name": "s4",
+					"expression": "eval:5*m-xv"
+				}
+			],
+			"conditions": [
+				"(a1+a2+a3+a4+a5) % 5 == 0",
+				"(a1+a2+a3+a4+a5) != 5*a3",
+				"xv != m",
+				"xv != 2*m",
+				"a1 != xv-m",
+				"a1 != xv"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xv}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Tu as répondu la moyenne elle-même : la valeur effacée n'est pas la moyenne, c'est la somme des cinq valeurs qui doit valoir cinq fois la moyenne.",
+							"label": "Moyenne donnée"
+						},
+						{
+							"answer": "{{eval:xv-m}}",
+							"message": "Tu as multiplié la moyenne par 4, mais la série compte 5 valeurs : la somme des valeurs doit valoir 5 fois la moyenne.",
+							"label": "Multiplié par 4"
+						},
+						{
+							"answer": "{{a1}}",
+							"message": "Tu as repris la première valeur de la série A : la série B est différente, c'est la somme des valeurs qui doit être la même.",
+							"label": "Valeur de la série A"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{rd}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La série A compte 5 valeurs et sa moyenne est ${{m}}$ : la somme des valeurs vaut $5 \\times {{m}} = {{eval:5*m}}$. La série B a la même moyenne et le même nombre de valeurs : sa somme vaut aussi ${{eval:5*m}}$.",
+					"Les quatre valeurs connues de B ont pour somme ${{if:hi==1|{{y2}}+{{y3}}+{{y4}}+{{y5}}|{{if:hi==2|{{y1}}+{{y3}}+{{y4}}+{{y5}}|{{if:hi==3|{{y1}}+{{y2}}+{{y4}}+{{y5}}|{{if:hi==4|{{y1}}+{{y2}}+{{y3}}+{{y5}}|{{y1}}+{{y2}}+{{y3}}+{{y4}}}}}}}}}} = {{s4}}$, donc $$x = {{eval:5*m}} - {{s4}} = \\textcolor{{{color:primary.0}}}{{{xv}}}$$",
+					"On range B : ${{y1}} ; {{y2}} ; {{y3}} ; {{y4}} ; {{y5}}$. La médiane de B est la troisième valeur, ${{y3}}$ ; celle de A est ${{a3}}$ (A rangée : ${{a1}} ; {{a2}} ; {{a3}} ; {{a4}} ; {{a5}}$). {{if:rd==0|**Même médiane : oui.**|**Même médiane : non.**}}"
+				]
+			},
+			"hint": "La moyenne multipliée par le nombre de valeurs donne la somme de toutes les valeurs. Une fois la valeur effacée retrouvée, range la série B pour trouver sa médiane."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "mêmes moyenne et médiane : phrase 0",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0",
+				"m": "12",
+				"u": "7",
+				"v": "1",
+				"d": "1",
+				"x1": "5",
+				"x2": "13",
+				"x3": "18",
+				"y1": "4",
+				"y2": "13",
+				"y3": "19",
+				"mb": "12",
+				"pa": "0",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "mêmes moyenne et médiane : phrase 1 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0",
+				"m": "12",
+				"u": "7",
+				"v": "1",
+				"d": "1",
+				"x1": "5",
+				"x2": "13",
+				"x3": "18",
+				"y1": "4",
+				"y2": "13",
+				"y3": "19",
+				"mb": "12",
+				"pa": "0",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "mêmes moyenne et médiane : phrase 2 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0",
+				"m": "12",
+				"u": "7",
+				"v": "1",
+				"d": "1",
+				"x1": "5",
+				"x2": "13",
+				"x3": "18",
+				"y1": "4",
+				"y2": "13",
+				"y3": "19",
+				"mb": "12",
+				"pa": "0",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "mêmes moyenne et médiane : phrase 3 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0",
+				"m": "12",
+				"u": "7",
+				"v": "1",
+				"d": "1",
+				"x1": "5",
+				"x2": "13",
+				"x3": "18",
+				"y1": "4",
+				"y2": "13",
+				"y3": "19",
+				"mb": "12",
+				"pa": "0",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "même médiane seulement : phrase 1",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"m": "13",
+				"u": "6",
+				"v": "-2",
+				"d": "2",
+				"x1": "7",
+				"x2": "11",
+				"x3": "21",
+				"y1": "7",
+				"y2": "11",
+				"y3": "27",
+				"mb": "15",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "même médiane seulement : phrase 0 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"m": "13",
+				"u": "6",
+				"v": "-2",
+				"d": "2",
+				"x1": "7",
+				"x2": "11",
+				"x3": "21",
+				"y1": "7",
+				"y2": "11",
+				"y3": "27",
+				"mb": "15",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "même médiane seulement : phrase 2 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"m": "13",
+				"u": "6",
+				"v": "-2",
+				"d": "2",
+				"x1": "7",
+				"x2": "11",
+				"x3": "21",
+				"y1": "7",
+				"y2": "11",
+				"y3": "27",
+				"mb": "15",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "même médiane seulement : phrase 3 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"m": "13",
+				"u": "6",
+				"v": "-2",
+				"d": "2",
+				"x1": "7",
+				"x2": "11",
+				"x3": "21",
+				"y1": "7",
+				"y2": "11",
+				"y3": "27",
+				"mb": "15",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "même moyenne seulement : phrase 2",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "11",
+				"u": "8",
+				"v": "2",
+				"d": "1",
+				"x1": "3",
+				"x2": "13",
+				"x3": "17",
+				"y1": "2",
+				"y2": "14",
+				"y3": "17",
+				"mb": "11",
+				"pa": "2",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "même moyenne seulement : phrase 0 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "11",
+				"u": "8",
+				"v": "2",
+				"d": "1",
+				"x1": "3",
+				"x2": "13",
+				"x3": "17",
+				"y1": "2",
+				"y2": "14",
+				"y3": "17",
+				"mb": "11",
+				"pa": "2",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "même moyenne seulement : phrase 1 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "11",
+				"u": "8",
+				"v": "2",
+				"d": "1",
+				"x1": "3",
+				"x2": "13",
+				"x3": "17",
+				"y1": "2",
+				"y2": "14",
+				"y3": "17",
+				"mb": "11",
+				"pa": "2",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "même moyenne seulement : phrase 3 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "11",
+				"u": "8",
+				"v": "2",
+				"d": "1",
+				"x1": "3",
+				"x2": "13",
+				"x3": "17",
+				"y1": "2",
+				"y2": "14",
+				"y3": "17",
+				"mb": "11",
+				"pa": "2",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "aucune des deux : phrase 3",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "15",
+				"u": "7",
+				"v": "-1",
+				"d": "2",
+				"x1": "8",
+				"x2": "14",
+				"x3": "23",
+				"y1": "8",
+				"y2": "16",
+				"y3": "27",
+				"mb": "17",
+				"pa": "0",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "aucune des deux : phrase 0 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "15",
+				"u": "7",
+				"v": "-1",
+				"d": "2",
+				"x1": "8",
+				"x2": "14",
+				"x3": "23",
+				"y1": "8",
+				"y2": "16",
+				"y3": "27",
+				"mb": "17",
+				"pa": "0",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "aucune des deux : phrase 1 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "15",
+				"u": "7",
+				"v": "-1",
+				"d": "2",
+				"x1": "8",
+				"x2": "14",
+				"x3": "23",
+				"y1": "8",
+				"y2": "16",
+				"y3": "27",
+				"mb": "17",
+				"pa": "0",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "aucune des deux : phrase 2 refusée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"m": "15",
+				"u": "7",
+				"v": "-1",
+				"d": "2",
+				"x1": "8",
+				"x2": "14",
+				"x3": "23",
+				"y1": "8",
+				"y2": "16",
+				"y3": "27",
+				"mb": "17",
+				"pa": "0",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "mêmes moyenne et médiane : non / oui bons",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "3",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "4",
+				"y1": "2",
+				"a2": "4",
+				"y2": "4",
+				"a3": "5",
+				"y3": "5",
+				"a4": "7",
+				"y4": "7",
+				"a5": "11",
+				"y5": "12",
+				"rm": "0",
+				"rd": "0",
+				"d": "1",
+				"ma": "6",
+				"mb": "6",
+				"pa": "0",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "0"]
+		},
+		{
+			"description": "mêmes moyenne et médiane : moyenne inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "3",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "4",
+				"y1": "2",
+				"a2": "4",
+				"y2": "4",
+				"a3": "5",
+				"y3": "5",
+				"a4": "7",
+				"y4": "7",
+				"a5": "11",
+				"y5": "12",
+				"rm": "0",
+				"rd": "0",
+				"d": "1",
+				"ma": "6",
+				"mb": "6",
+				"pa": "0",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "0"]
+		},
+		{
+			"description": "mêmes moyenne et médiane : médiane inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "3",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "4",
+				"y1": "2",
+				"a2": "4",
+				"y2": "4",
+				"a3": "5",
+				"y3": "5",
+				"a4": "7",
+				"y4": "7",
+				"a5": "11",
+				"y5": "12",
+				"rm": "0",
+				"rd": "0",
+				"d": "1",
+				"ma": "6",
+				"mb": "6",
+				"pa": "0",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "1"]
+		},
+		{
+			"description": "même moyenne seulement : non / oui bons",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "4",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "4",
+				"y1": "2",
+				"a2": "7",
+				"y2": "7",
+				"a3": "9",
+				"y3": "11",
+				"a4": "13",
+				"y4": "13",
+				"a5": "17",
+				"y5": "17",
+				"rm": "0",
+				"rd": "1",
+				"d": "2",
+				"ma": "10",
+				"mb": "10",
+				"pa": "1",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "1"]
+		},
+		{
+			"description": "même moyenne seulement : moyenne inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "4",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "4",
+				"y1": "2",
+				"a2": "7",
+				"y2": "7",
+				"a3": "9",
+				"y3": "11",
+				"a4": "13",
+				"y4": "13",
+				"a5": "17",
+				"y5": "17",
+				"rm": "0",
+				"rd": "1",
+				"d": "2",
+				"ma": "10",
+				"mb": "10",
+				"pa": "1",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "1"]
+		},
+		{
+			"description": "même moyenne seulement : médiane inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "4",
+				"g1": "3",
+				"g2": "2",
+				"g3": "4",
+				"g4": "4",
+				"y1": "2",
+				"a2": "7",
+				"y2": "7",
+				"a3": "9",
+				"y3": "11",
+				"a4": "13",
+				"y4": "13",
+				"a5": "17",
+				"y5": "17",
+				"rm": "0",
+				"rd": "1",
+				"d": "2",
+				"ma": "10",
+				"mb": "10",
+				"pa": "1",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "0"]
+		},
+		{
+			"description": "même médiane seulement : non / oui bons",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "5",
+				"g1": "2",
+				"g2": "4",
+				"g3": "2",
+				"g4": "1",
+				"y1": "5",
+				"a2": "7",
+				"y2": "7",
+				"a3": "11",
+				"y3": "11",
+				"a4": "13",
+				"y4": "13",
+				"a5": "14",
+				"y5": "24",
+				"rm": "1",
+				"rd": "0",
+				"d": "2",
+				"ma": "10",
+				"mb": "12",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "0"]
+		},
+		{
+			"description": "même médiane seulement : moyenne inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "5",
+				"g1": "2",
+				"g2": "4",
+				"g3": "2",
+				"g4": "1",
+				"y1": "5",
+				"a2": "7",
+				"y2": "7",
+				"a3": "11",
+				"y3": "11",
+				"a4": "13",
+				"y4": "13",
+				"a5": "14",
+				"y5": "24",
+				"rm": "1",
+				"rd": "0",
+				"d": "2",
+				"ma": "10",
+				"mb": "12",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "0"]
+		},
+		{
+			"description": "même médiane seulement : médiane inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "5",
+				"g1": "2",
+				"g2": "4",
+				"g3": "2",
+				"g4": "1",
+				"y1": "5",
+				"a2": "7",
+				"y2": "7",
+				"a3": "11",
+				"y3": "11",
+				"a4": "13",
+				"y4": "13",
+				"a5": "14",
+				"y5": "24",
+				"rm": "1",
+				"rd": "0",
+				"d": "2",
+				"ma": "10",
+				"mb": "12",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "1"]
+		},
+		{
+			"description": "aucune des deux : non / oui bons",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "7",
+				"g1": "4",
+				"g2": "4",
+				"g3": "3",
+				"g4": "1",
+				"y1": "7",
+				"a2": "11",
+				"y2": "11",
+				"a3": "15",
+				"y3": "16",
+				"a4": "18",
+				"y4": "19",
+				"a5": "19",
+				"y5": "22",
+				"rm": "1",
+				"rd": "1",
+				"d": "1",
+				"ma": "14",
+				"mb": "15",
+				"pa": "2",
+				"pb": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "1"]
+		},
+		{
+			"description": "aucune des deux : moyenne inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "7",
+				"g1": "4",
+				"g2": "4",
+				"g3": "3",
+				"g4": "1",
+				"y1": "7",
+				"a2": "11",
+				"y2": "11",
+				"a3": "15",
+				"y3": "16",
+				"a4": "18",
+				"y4": "19",
+				"a5": "19",
+				"y5": "22",
+				"rm": "1",
+				"rd": "1",
+				"d": "1",
+				"ma": "14",
+				"mb": "15",
+				"pa": "2",
+				"pb": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "1"]
+		},
+		{
+			"description": "aucune des deux : médiane inversée refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "7",
+				"g1": "4",
+				"g2": "4",
+				"g3": "3",
+				"g4": "1",
+				"y1": "7",
+				"a2": "11",
+				"y2": "11",
+				"a3": "15",
+				"y3": "16",
+				"a4": "18",
+				"y4": "19",
+				"a5": "19",
+				"y5": "22",
+				"rm": "1",
+				"rd": "1",
+				"d": "1",
+				"ma": "14",
+				"mb": "15",
+				"pa": "2",
+				"pb": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "0"]
+		},
+		{
+			"description": "Médiane prise sans trier ou confondue avec la moyenne : les deux inversées",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "5",
+				"g1": "2",
+				"g2": "4",
+				"g3": "2",
+				"g4": "1",
+				"y1": "5",
+				"a2": "7",
+				"y2": "7",
+				"a3": "11",
+				"y3": "11",
+				"a4": "13",
+				"y4": "13",
+				"a5": "14",
+				"y5": "19",
+				"rm": "1",
+				"rd": "0",
+				"d": "1",
+				"ma": "10",
+				"mb": "11",
+				"pa": "0",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "1"]
+		},
+		{
+			"description": "x = 3 effacé en bas, médiane égale",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "1",
+				"g2": "2",
+				"g3": "4",
+				"g4": "2",
+				"y1": "3",
+				"a2": "5",
+				"y2": "5",
+				"a3": "7",
+				"y3": "7",
+				"a4": "11",
+				"y4": "11",
+				"a5": "13",
+				"y5": "14",
+				"rd": "0",
+				"hq": "0",
+				"hi": "1",
+				"d": "1",
+				"m": "8",
+				"xv": "3",
+				"s4": "37",
+				"pa": "0",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3", "0"]
+		},
+		{
+			"description": "x juste, médiane : mauvaise réponse refusée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "1",
+				"g2": "2",
+				"g3": "4",
+				"g4": "2",
+				"y1": "3",
+				"a2": "5",
+				"y2": "5",
+				"a3": "7",
+				"y3": "7",
+				"a4": "11",
+				"y4": "11",
+				"a5": "13",
+				"y5": "14",
+				"rd": "0",
+				"hq": "0",
+				"hi": "1",
+				"d": "1",
+				"m": "8",
+				"xv": "3",
+				"s4": "37",
+				"pa": "0",
+				"pb": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3", "1"]
+		},
+		{
+			"description": "x = 10 effacé au milieu, médiane différente",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "3",
+				"g2": "1",
+				"g3": "4",
+				"g4": "2",
+				"y1": "2",
+				"a2": "7",
+				"y2": "7",
+				"a3": "8",
+				"y3": "10",
+				"a4": "12",
+				"y4": "12",
+				"a5": "14",
+				"y5": "14",
+				"rd": "1",
+				"hq": "1",
+				"hi": "3",
+				"d": "2",
+				"m": "9",
+				"xv": "10",
+				"s4": "35",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10", "1"]
+		},
+		{
+			"description": "x juste, médiane : mauvaise réponse refusée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "3",
+				"g2": "1",
+				"g3": "4",
+				"g4": "2",
+				"y1": "2",
+				"a2": "7",
+				"y2": "7",
+				"a3": "8",
+				"y3": "10",
+				"a4": "12",
+				"y4": "12",
+				"a5": "14",
+				"y5": "14",
+				"rd": "1",
+				"hq": "1",
+				"hi": "3",
+				"d": "2",
+				"m": "9",
+				"xv": "10",
+				"s4": "35",
+				"pa": "1",
+				"pb": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10", "0"]
+		},
+		{
+			"description": "x = 15 effacé en haut, médiane égale",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "5",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "4",
+				"y1": "3",
+				"a2": "6",
+				"y2": "6",
+				"a3": "7",
+				"y3": "7",
+				"a4": "9",
+				"y4": "9",
+				"a5": "13",
+				"y5": "15",
+				"rd": "0",
+				"hq": "1",
+				"hi": "5",
+				"d": "2",
+				"m": "8",
+				"xv": "15",
+				"s4": "25",
+				"pa": "2",
+				"pb": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15", "0"]
+		},
+		{
+			"description": "x juste, médiane : mauvaise réponse refusée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "5",
+				"g1": "1",
+				"g2": "1",
+				"g3": "2",
+				"g4": "4",
+				"y1": "3",
+				"a2": "6",
+				"y2": "6",
+				"a3": "7",
+				"y3": "7",
+				"a4": "9",
+				"y4": "9",
+				"a5": "13",
+				"y5": "15",
+				"rd": "0",
+				"hq": "1",
+				"hi": "5",
+				"d": "2",
+				"m": "8",
+				"xv": "15",
+				"s4": "25",
+				"pa": "2",
+				"pb": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["15", "1"]
+		},
+		{
+			"description": "x = 4 effacé en bas, médiane différente",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "5",
+				"g1": "2",
+				"g2": "2",
+				"g3": "4",
+				"g4": "3",
+				"y1": "4",
+				"a2": "7",
+				"y2": "7",
+				"a3": "9",
+				"y3": "10",
+				"a4": "13",
+				"y4": "13",
+				"a5": "16",
+				"y5": "16",
+				"rd": "1",
+				"hq": "0",
+				"hi": "1",
+				"d": "1",
+				"m": "10",
+				"xv": "4",
+				"s4": "46",
+				"pa": "3",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4", "1"]
+		},
+		{
+			"description": "x juste, médiane : mauvaise réponse refusée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "5",
+				"g1": "2",
+				"g2": "2",
+				"g3": "4",
+				"g4": "3",
+				"y1": "4",
+				"a2": "7",
+				"y2": "7",
+				"a3": "9",
+				"y3": "10",
+				"a4": "13",
+				"y4": "13",
+				"a5": "16",
+				"y5": "16",
+				"rd": "1",
+				"hq": "0",
+				"hi": "1",
+				"d": "1",
+				"m": "10",
+				"xv": "4",
+				"s4": "46",
+				"pa": "3",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4", "0"]
+		},
+		{
+			"description": "x écrit avec un zéro inutile (x,0) : bonne valeur, forme non optimale",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "2",
+				"g2": "1",
+				"g3": "3",
+				"g4": "3",
+				"y1": "3",
+				"a2": "6",
+				"y2": "6",
+				"a3": "7",
+				"y3": "7",
+				"a4": "10",
+				"y4": "10",
+				"a5": "13",
+				"y5": "14",
+				"rd": "0",
+				"hq": "1",
+				"hi": "5",
+				"d": "1",
+				"m": "8",
+				"xv": "14",
+				"s4": "26",
+				"pa": "1",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["14{,}0", "0"]
+		},
+		{
+			"description": "Erreur : moyenne donnée",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "2",
+				"g2": "1",
+				"g3": "3",
+				"g4": "3",
+				"y1": "3",
+				"a2": "6",
+				"y2": "6",
+				"a3": "7",
+				"y3": "7",
+				"a4": "10",
+				"y4": "10",
+				"a5": "13",
+				"y5": "14",
+				"rd": "0",
+				"hq": "1",
+				"hi": "5",
+				"d": "1",
+				"m": "8",
+				"xv": "14",
+				"s4": "26",
+				"pa": "1",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu la moyenne elle-même : la valeur effacée n'est pas la moyenne, c'est la somme des cinq valeurs qui doit valoir cinq fois la moyenne."
+			},
+			"answers": ["8", "0"]
+		},
+		{
+			"description": "Erreur : moyenne multipliée par 4",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "2",
+				"g2": "1",
+				"g3": "3",
+				"g4": "3",
+				"y1": "3",
+				"a2": "6",
+				"y2": "6",
+				"a3": "7",
+				"y3": "7",
+				"a4": "10",
+				"y4": "10",
+				"a5": "13",
+				"y5": "14",
+				"rd": "0",
+				"hq": "1",
+				"hi": "5",
+				"d": "1",
+				"m": "8",
+				"xv": "14",
+				"s4": "26",
+				"pa": "1",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la moyenne par 4, mais la série compte 5 valeurs : la somme des valeurs doit valoir 5 fois la moyenne."
+			},
+			"answers": ["6", "0"]
+		},
+		{
+			"description": "Erreur : première valeur de A",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "4",
+				"g1": "2",
+				"g2": "1",
+				"g3": "3",
+				"g4": "3",
+				"y1": "3",
+				"a2": "6",
+				"y2": "6",
+				"a3": "7",
+				"y3": "7",
+				"a4": "10",
+				"y4": "10",
+				"a5": "13",
+				"y5": "14",
+				"rd": "0",
+				"hq": "1",
+				"hi": "5",
+				"d": "1",
+				"m": "8",
+				"xv": "14",
+				"s4": "26",
+				"pa": "1",
+				"pb": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as repris la première valeur de la série A : la série B est différente, c'est la somme des valeurs qui doit être la même."
+			},
+			"answers": ["4", "0"]
+		}
+	]
+}
