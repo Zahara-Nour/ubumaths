@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-01, après #3583._
 
-- **État** : test découpé en 8 morceaux, verts en local (21 s au lieu de 77 s) · **Prochaine action** : revue, PR, merge ; puis relancer la CI de #3581 (bloquée par ce test) · **En attente de David** : rien (découpage validé le 2026-12-01) · **Pièges en cours** : chaque morceau doit écrire `scripts/questions` en clair (CI des PR de contenu) · **Worktree / branche** : `ubumaths-wt-corpus-complexite` · `test/corpus-complexite-decoupe`
+- **État** : clos ; #3583 mergée, morceaux à ≈ 70 s chacun sur la CI (limite 300 s) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : 8 morceaux en parallèle chargent le groupe 4 de la CI (un test voisin limité à 5 s, `capital-pairs-typst-empreinte`, a dépassé une fois de 0,4 s) ; s'il récidive, réduire `PARTS` ou relever sa limite · **Worktree / branche** : aucun
 
 ---
 
