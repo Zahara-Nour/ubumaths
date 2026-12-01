@@ -67,6 +67,7 @@
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
 	import { ConfirmDialog } from '#lib/components/ui/confirm-dialog/index.ts';
 	import PublicationToggle from './PublicationToggle.svelte';
+	import { SERIES_TYPE_LABELS } from '#lib/validation/series-type.ts';
 	import { enhance } from '$app/forms';
 	import {
 		GripVertical,
@@ -113,7 +114,12 @@
 	type ExerciseRow = Placed & Pick<ChapterExercise, 'exerciseId'>;
 	type ChecklistRow = Placed & Pick<ChapterChecklistItem, 'content' | 'description'>;
 	type WorksheetRow = Placed & Pick<ChapterWorksheet, 'worksheetId'> & { title: string | null };
-	type SeriesRow = Placed & Pick<ChapterSeries, 'form'> & { title: string | null };
+	type SeriesRow = Placed &
+		Pick<ChapterSeries, 'form' | 'seriesId'> & {
+			title: string | null;
+			/** Absent dans un modèle de chapitre : la série n'y est pas typée à l'affichage. */
+			seriesType?: ChapterSeries['seriesType'];
+		};
 	type SectionRow = Pick<ChapterSection, 'id' | 'title' | 'displayOrder'> & {
 		sourceId?: string | null;
 		/** Masquée dans ce chapitre : son contenu l'est avec elle (absent dans un modèle). */
@@ -241,6 +247,8 @@
 		description?: string | null;
 		/** Série seulement : la forme de lancement choisie (Q124 a). */
 		seriesForm?: ChapterSeries['form'];
+		/** Série seulement : sa page de modification (titre, notion, type de série). */
+		editUrl?: string;
 		/** Élément du modèle relié par ce chapitre : il se masque, il ne se retouche pas. */
 		linked: boolean;
 		/** Masqué dans ce chapitre (affiché seulement quand l'interrupteur est allumé). */
@@ -418,10 +426,12 @@
 						kind: 'series' as const,
 						contentId: cs.id,
 						label: cs.title ?? 'Série sans titre',
-						typeLabel: 'Série',
+						// Une série typée va, chez l'élève, dans le bloc « Je vérifie que j'ai compris ».
+						typeLabel: cs.seriesType ? `Bloc · ${SERIES_TYPE_LABELS[cs.seriesType]}` : 'Série',
 						...etat(cs),
 						openUrl: null,
-						seriesForm: cs.form
+						seriesForm: cs.form,
+						editUrl: `/dashboard/teacher/series/${cs.seriesId}/edit`
 					}
 				}))
 			]
@@ -986,7 +996,7 @@
 					{:else if ressource.kind === 'series' && ressource.seriesForm}
 						{@const forme = FORMES_SERIE[ressource.seriesForm]}
 						<!--
-							La forme se change d'un clic : il n'y en a que deux. Le bouton
+							La forme se change d'un clic, en boucle sur les trois. Le bouton
 							affiche la forme ACTUELLE, son titre dit vers laquelle il bascule.
 						-->
 						<form method="POST" action="?/setSeriesForm" use:enhance class="shrink-0">
@@ -1005,6 +1015,20 @@
 								{forme.label}
 							</Button>
 						</form>
+					{/if}
+
+					{#if ressource.kind === 'series' && ressource.editUrl && !ressource.linked}
+						<!-- Titre, notion et type de série se changent sur la page de la série. -->
+						<Button
+							variant="ghost"
+							size="icon-sm"
+							class="shrink-0"
+							href={ressource.editUrl}
+							aria-label="Modifier la série {ressource.label}"
+							title="Modifier la série (titre, notion, type)"
+						>
+							<Pencil class="h-4 w-4" />
+						</Button>
 					{/if}
 
 					{#if ressource.openUrl}

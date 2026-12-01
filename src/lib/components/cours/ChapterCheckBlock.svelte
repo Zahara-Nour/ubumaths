@@ -63,13 +63,13 @@
 			>
 				{group.title}
 			</h3>
-			<ul class="flex flex-wrap gap-2">
+			<ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
 				{#each group.series as series (series.id)}
 					<li>
 						{#if series.launchHref}
 							<a
 								href={resolvePath(series.launchHref)}
-								class="flex min-w-36 flex-col rounded-lg border bg-background px-3 py-2 transition-colors hover:border-primary hover:bg-accent"
+								class="flex h-full flex-col rounded-lg border bg-background px-3 py-2 transition-colors hover:border-primary hover:bg-accent"
 								title={series.title ?? undefined}
 							>
 								<span class="font-medium">{typeLabel(series)}</span>
@@ -77,7 +77,7 @@
 							</a>
 						{:else}
 							<div
-								class="flex min-w-36 flex-col rounded-lg border border-dashed px-3 py-2 text-muted-foreground"
+								class="flex h-full flex-col rounded-lg border border-dashed px-3 py-2 text-muted-foreground"
 							>
 								<span class="font-medium">{typeLabel(series)}</span>
 								<span class="text-xs">Pas disponible pour l’instant</span>

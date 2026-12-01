@@ -33,6 +33,8 @@ function series(overrides: Partial<DbSeries> = {}): DbSeries {
 			{ templateId: PUBLISHED_ID, quantity: 4, delay: 20 },
 			{ templateId: RETIRED_ID, quantity: 2, delay: 20 }
 		],
+		notion_node_id: null,
+		series_type: null,
 		created_by: 'prof',
 		created_at: '2026-11-04T10:00:00Z',
 		updated_at: '2026-11-04T10:00:00Z',
@@ -45,7 +47,11 @@ async function renderPage(data: DbSeries) {
 	return await render(Page, {
 		target: main,
 		props: {
-			data: { series: data, templates: [{ id: PUBLISHED_ID, title: 'Table de 7', level: 3 }] }
+			data: {
+				series: data,
+				templates: [{ id: PUBLISHED_ID, title: 'Table de 7', level: 3 }],
+				nodes: []
+			}
 		} as never
 	});
 }
