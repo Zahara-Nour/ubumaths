@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-01, phase 0 (aucune PR)._
 
 - **État** : découpage validé par David (2026-12-01) ; inventaire des modèles existants fait (ci-dessous) ; rien de codé, aucune série composée
 - **Prochaine action** : dernières réponses de David, puis : liste des modèles à créer (Cours, Méthodes surtout) et phase 0 du code (retour de maîtrise + bloc par notion)
-- **En attente de David** : Q3 et deux précisions sur « deux réussites » (fin de journal)
+- **En attente de David** : validation de la phase 0 (comportements + 3 questions, fin de journal)
 - **Pièges en cours** : « catégorie » est déjà pris (CONTEXT.md) → trouver un terme pour Cours / Méthodes / … ; les séries de chapitre existent déjà (`src/lib/server/chapter-series.ts`, forme choisie au rattachement, `published_at`) : ne rien refaire
 - **Worktree / branche** : aucun pour l'instant
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -87,9 +87,50 @@ Tous publiés. Ids courts (8 premiers caractères).
 5. Terme : **type de série**.
 6. Pour composer les séries, on peut prendre des modèles **des programmes des années antérieures** s'ils sont adaptés.
 
-## Questions ouvertes (2026-12-01, suite)
+Validé ensuite par David (2026-12-01) : **le prof voit aussi** (tableau élèves × séries dans le chapitre) ;
+réussites comptées **d'où qu'elles viennent** ; **deux jours différents**.
 
-- Q3 : recommandation : l'élève voit sa maîtrise ; le prof voit, dans le chapitre, un tableau élèves × séries.
-- Les deux réussites comptent-elles d'où qu'elles viennent (travail libre, révision, contrôle) ou seulement dans la
-  série ? Proposé : d'où qu'elles viennent.
-- Deux réussites le même jour suffisent-elles, ou deux jours différents ? Proposé : deux jours différents.
+## Phase 0 — comportements (proposés le 2026-12-01, à valider)
+
+Règle de maîtrise d'un modèle, pour un élève : on garde sa **dernière réponse de chaque jour** (heure de Paris) ; le
+modèle est **réussi** si, sur les **deux derniers jours** où il y a répondu, cette dernière réponse était juste. Toute
+réponse compte (série, travail libre, révision, contrôle ; « Réussi » des flash-cards compris).
+
+Élève, nominal :
+
+- E1. Dans son chapitre, un bloc « Je vérifie que j'ai compris », à part des sections ; il n'y voit que les séries
+  publiées.
+- E2. Séries groupées par notion (ordre des notions choisi par le prof) ; dans une notion, ordre fixe : Cours,
+  Méthodes, Démonstrations, Algorithmes, Applications, Problèmes ; le Bilan en dernier.
+- E3. Chaque carte : le type, un rond par modèle (plein = réussi), « 4 / 6 », couleur grise / orange / verte.
+- E4. Clic sur la carte → la série se lance dans sa forme, comme aujourd'hui.
+
+Élève, cas limites :
+
+- L1. Série modifiée par le prof → la maîtrise se calcule sur la composition actuelle.
+- L2. Un modèle répété dans la série ne compte qu'une fois.
+- L3. Série de plus de 12 modèles (bilan) → une barre au lieu des ronds.
+- L4. Lien de consultation sans compte → le bloc s'affiche, sans maîtrise.
+- L5. Une série rattachée sans notion ni type (les séries d'avant) reste dans sa section, comme aujourd'hui.
+
+Prof :
+
+- P1. Dans le chapitre, un tableau : une ligne par élève actif de la classe, une colonne par série publiée du bloc,
+  case de la couleur de l'élève ; le mode test s'applique (élèves de test ou vrais).
+- P2. Au rattachement, le prof choisit la notion et le type de série.
+
+Erreur :
+
+- X1. Les réponses ne se lisent pas → le bloc s'affiche sans maîtrise, avec « Progression indisponible ».
+
+Accès : aucun nouveau (le prof lit déjà les réponses de ses élèves ; un élève, les siennes seules).
+
+Découpage proposé : PR 1 = notion et type de série + bloc élève (sans maîtrise) ; PR 2 = maîtrise côté élève ;
+PR 3 = tableau du prof.
+
+Questions de phase 0 :
+
+- Où ranger la notion et le type ? Sur la série elle-même (proposé), ou seulement au rattachement au chapitre.
+- La forme **Saisie** n'est pas proposée au rattachement aujourd'hui (Flash-cards et Contrôle blanc seulement) :
+  l'ajouter (proposé, puisque Applications → Saisie).
+- Place du bloc dans le chapitre : en bas, après les sections (proposé), ou en haut.
