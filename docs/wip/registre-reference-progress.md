@@ -1,22 +1,23 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 faite (mémoire des objets, liens et états) ; prochaine PR : A2
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémoire des objets : liens, états, gestes) ; prochaine PR : A3
 ---
 
 ## Reprendre ici
 
 _Mis à jour le 2026-12-01, après #3558._
 
-- **État** : PR **A1** mergée (#3558) : les liens, `build` et le recalcul des états sont dans
-  `src/lib/object-memory/object-memory.ts` (`ObjectMemory`, sans Svelte) ; la classe `Atelier`
-  délègue, comportement identique. #3540, #3548, #3552 et #3558 pas déployées (aucun
-  `deploy:prod` demandé).
-- **Prochaine action** (session neuve, worktree à créer) : PR **A2** — créer, modifier,
-  renommer, supprimer en cascade passent dans la mémoire (`#create`, `update`, `#rename`,
-  `remove`, `#removeWithDependents`, `#checkedInterval`, `#checkedPieces`, `#letterUse`,
-  `#renamedIn`, `#setSequence`) ; `step` et l'annulation restent à l'Atelier. Lire la section
-  « PR A1 » en fin de journal (ce qui est prêté, ce qui reste). Refaire les deux mesures.
+- **État** : PR **A2** ouverte (branche `refactor/registre-reference-memoire-a2`) : `create`,
+  `update`, `rename`, `remove`, `removalOf`, `removeWithDependents`, `setSequence` sont dans
+  `ObjectMemory` ; la classe `Atelier` délègue, garde `step`, l'annulation et le reçu d'une
+  suppression. #3540, #3548, #3552, #3558 et A2 pas déployées (aucun `deploy:prod` demandé).
+- **Prochaine action** (session neuve, worktree à créer) : PR **A3** — les listes et les textes
+  de la grille passent dans la mémoire (`cells`, `titles`, `#recomputeGrid`, `#holdsNoData`,
+  `#firstFreeColumn`, `editCells`, `nameColumn`…) ; formats et diagrammes restent à l'Atelier.
+  Lire la section « PR A2 » en fin de journal : `afterStatuses`, `columnFor`, `fromGrid` et le
+  vidage des titres après une suppression en cascade sont les quatre coutures à défaire en A3.
+  Refaire les deux mesures.
 - **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
   sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
   objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
@@ -27,7 +28,8 @@ _Mis à jour le 2026-12-01, après #3558._
   C (contexte de calcul, divergences une par une, l'Atelier fait foi), D ; textes des cellules
   de la grille dans la mémoire, formats et diagrammes dans l'Atelier.
 - **En attente de David** : rien de bloquant. Dit le 2026-12-01, sans réponse encore : le
-  rangement PRÊTÉ par l'Atelier (`ObjectStore`, choix fait seul en A1) ; deux vérifs à l'écran
+  rangement PRÊTÉ par l'Atelier (`ObjectStore`, choix fait seul en A1) ; l'outil PRÉVENU d'un
+  renommage et d'une suppression (`ObjectMemoryOwner`, choix fait seul en A2, pour les diagrammes) ; deux vérifs à l'écran
   rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`).
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
@@ -57,7 +59,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (retirés au merge de #3558) ; à recréer depuis `origin/main`.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-a2`, retiré au merge de A2 ; A3 : à
+  recréer depuis `origin/main`.
 
 ---
 
@@ -2913,3 +2916,54 @@ Go de David (« go ») sur le découpage validé. Aucune question de comportemen
   dans une carte rend `x^2\text{sur}[0;+\infty[` au lieu de `x^2sur[0;+\infty[`) et
   `atelier-fonctions-par-morceaux.spec.ts:84` (`x+1 pour x!=1,5 pour x=1` : « Je n'ai pas su lire
   la condition »).
+
+## PR A2 — créer, modifier, renommer, supprimer passent dans la mémoire (2026-12-01)
+
+Go de David (« go ») sur la prochaine action du bloc. Aucune question de comportement.
+
+### Écriture
+
+- **Déplacés par blocs** (script, sans réécriture) de `atelier.svelte.ts` (3 300 → 2 660 lignes)
+  vers `ObjectMemory` : `create`, `update`, `rename`, `remove`, `removalOf`,
+  `removeWithDependents`, `setSequence`, `#checkedInterval`, `#checkedPieces`, `#letterUse`,
+  `#renamedIn` ; les types rendus (`Created`, `Updated`, `Renamed`, `Removed`,
+  `RemovedWithDependents`, `Refused`, `CreateInput`, réexportés par `atelier.svelte.ts` : aucun
+  import à changer ailleurs) ; `sequencePatchSchema`, `sequenceSettings`, `MAX_FIRST_INDEX`,
+  `GRID_FULL`.
+- **L'outil est prévenu** (`ObjectMemoryOwner`, donné à la création de la mémoire, remplace le
+  rappel unique de A1) : `renamed(from, to)` et `removed(names)`, dits avant le recalcul — les
+  diagrammes de l'Atelier (`charts`), rangés par nom, suivent. Ces deux-là RESTENT (les
+  diagrammes restent à l'Atelier). Choix fait seul, à redire à David (autre voie : la mémoire
+  rend ce qui a changé et l'Atelier agit après — l'ordre par rapport au recalcul changerait).
+- **Coutures transitoires** : `afterStatuses` (grille, A3) ; `columnFor` (colonne d'une liste
+  neuve, A3) ; paramètre `fromGrid` de `update` (A3) ; les titres des colonnes vidés par
+  l'Atelier après une suppression en cascade (A3) ; drapeau public `restoring`, posé par
+  `#restoreState` (A4) ; `definitionChanged` (`#dropImpossibleCobweb`, A5) ; les reports
+  d'affichage de `update` (`plotted`, `inFigure`, `display`, `slider`, `sliderShown`) lisent
+  encore l'objet — ils deviendront la pochette en A5 (le curseur élargi, lui, LIT ses bornes :
+  à trancher alors, pochette ou mémoire).
+- **Reste à l'Atelier** : `step` et l'annulation, le reçu (`#receipts`), `createDerivative`,
+  `createReciprocal`, `createFromOffer`, curseurs, points glissés, `sweep`, grille, affichage.
+- Tests neufs `src/lib/object-memory/__tests__/gestes.test.ts` (12, rouges avant) : les gestes
+  sur un rangement ordinaire, l'outil prévenu avant le recalcul (compteur lu dans le rappel).
+
+### Mesures (figure de 24 objets, un cran du curseur `a`, machine chargée)
+
+|                                    | avant (`origin/main`) | après                 |
+| ---------------------------------- | --------------------- | --------------------- |
+| node, 40 crans, médiane (3 passes) | 5,39 · 5,48 · 5,39 ms | 5,39 · 5,44 · 5,41 ms |
+| Chromium, `slideTo` (3 passes)     | 6,7 · 6,7 · 6,7 ms    | 6,7 · 6,4 · 6,6 ms    |
+| Chromium, rendu compris            | 13,4 · 13,4 · 13,2 ms | 13,1 · 12,9 · 13,1 ms |
+
+### Revue et vérifications
+
+- `code-reviewer` (Opus) : aucune différence de comportement (blocs comparés un à un : ordre
+  des refus, ordre des effets par rapport à `recomputeAll`, identité du reçu, `step`, 502
+  modules chargés sans Svelte). Remarques appliquées : tests qui assertent le message du refus,
+  le nom proposé, la colonne voulue, et « avant le recalcul » par le compteur ; un commentaire.
+- `check:incremental` 0 erreur ; 8 063 tests serveur (`src/lib/atelier`, `object-memory`) ;
+  1 005 tests navigateur (`src/lib/components/atelier`, `src/lib/atelier`).
+- À l'écran : `pnpm test:verifs`, ordi-chrome, 9 fichiers de l'Atelier (géométrie, cartes,
+  calcul, intervalle à paramètre, réciproque, annuler, suites, morceaux, données) : 135 passées,
+  2 en échec, les mêmes que sur `main` (`atelier-cartes.spec.ts:66`,
+  `atelier-fonctions-par-morceaux.spec.ts:84`), toujours à dire à David.

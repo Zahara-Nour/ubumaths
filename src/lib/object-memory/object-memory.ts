@@ -247,7 +247,7 @@ export interface Updated {
 	readonly recomputed: readonly string[];
 }
 
-/** Ce qu'il faut pour créer un objet. Sans `name`, l'atelier en propose un. */
+/** Ce qu'il faut pour créer un objet. Sans `name`, la mémoire en propose un. */
 export interface CreateInput {
 	readonly kind: ObjectKind;
 	readonly definition?: string;
