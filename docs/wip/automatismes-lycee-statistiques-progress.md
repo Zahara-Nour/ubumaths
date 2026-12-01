@@ -8,13 +8,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3585._
+_Mis à jour le 2026-12-02, après #3586._
 
-- **État** : tout est en prod (brouillons rangés, variations ajoutées, § 7) ; relecture préparée (§ 8) ·
-  **Prochaine action** : commiter les ids des séries, PR ; lire les verdicts en base après la relecture ·
-  **En attente de David** : `creer-serie --publier` des 5 séries, puis relecture dans `/dev/modeles` ·
-  **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-statistiques-relecture`, `chore/automatismes-lycee-statistiques-relecture`.
+- **État** : relecture validée (§ 8) · **Prochaine action** : relire le statut des 3 brouillons par MCP après la
+  publication, puis finir (table de répartition « publiée », réservations levées, question de la fiche
+  d'automatismes, archivage sur le go de David) · **En attente de David** : les trois commandes du § 9 ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -127,3 +126,13 @@ finding bloquant).
   `scripts/series/{1_SPE,2,3,4,5}-relecture-automatismes-statistiques-publies.json` (1, 5, 2, 1 et 3 modèles).
   `creer-serie` lit la prod même en simulation : commandes données à David.
 - Brouillons relus par `/dev/modeles?titre=…` (N1, N2, N3).
+- Séries enregistrées par David : f87d92e5 (1re spé), 2f35ec29 (2de), c69ba75c (3e), 6ae15303 (4e), da98fcd1
+  (5e).
+- David (2026-12-01) : « je valide la relecture ». Verdicts lus en base (MCP, `question_template_reviews`) sur
+  les 15 : aucun.
+- #3586 mergée le 2026-12-02 (ids des séries), worktree retiré.
+
+## 9. Publication (2026-12-02)
+
+Trois commandes données à David (dépôt principal) : `garde-niveaux-tags.ts`, `publier-lot.ts --dir
+scripts/questions/automatismes-lycee-statistiques-neufs` en simulation, puis la même avec `--publier`.
