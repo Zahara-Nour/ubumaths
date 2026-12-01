@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, script des 22 séries écrit (pas encore de PR)._
+_Mis à jour le 2026-12-01, script des 22 séries corrigé après revue, PR ouverte._
 
-- **État** : PR 1 à 4 (#3549, #3555, #3557, #3567, #3570, #3572) en prod (0.126.0). Script `scripts/series/creer-series-chapitre.ts` + fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` écrits, testés, commités sur la branche (pas poussés, pas de PR) ; simulation prod OK (22 séries, 0 refus) ; essai local OK (§ « Script des 22 séries »)
-- **Prochaine action** : corriger la revue `code-reviewer` : (1) série orpheline si mort entre l'insert et l'écriture de l'id → chercher avant l'insert une série du prof de même titre (aussi en simulation) ; (2) lien `hidden` → sauter avec avertissement (sinon la contrainte `chapter_series_masque_non_publie` fait planter) ; ne publier que les séries rattachées dans la même exécution (une relance ne republie pas une série dépubliée) ; (3) sonde en tête : colonnes `series_type…` lisibles et notions présentes dans la base visée ; (4) lien retiré → message clair (index unique sans `retired_at`) ; (5) `--publier` en local refusé sur un fichier sous `scripts/series/chapitres/` ; (6) `empreinte` : comparer les items après relecture, pas le JSON brut. Puis tests, PR, CI, merge
-- **En attente de David** : confirmer « Cours : formule des probabilités totales » (niveau 1_TECHNO seul en prod) dans Arbres · Cours ; puis relire et lancer `--publier` en prod (`!`)
-- **Pièges en cours** : base LOCALE : 22 séries d'essai ajoutées au chapitre « Probabilités conditionnelles (essai) » (modèle d'essai `d305a879…`) et 54 brouillons locaux publiés ; `pnpm voir` exige `--chrome` ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
+- **État** : PR 1 à 4 (#3549, #3555, #3557, #3567, #3570, #3572) en prod (0.126.0). Script `scripts/series/creer-series-chapitre.ts` + fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` : revue corrigée, simulation prod OK (22 séries, 0 refus), essai local OK ; PR ouverte (voir § « Script des 22 séries »)
+- **Prochaine action** : CI verte → merge ; puis David lance en prod depuis le dépôt principal à jour : simulation `! pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`, puis la même avec `--publier` ; ensuite commiter le fichier (ids + `base` écrits) sur une branche + PR (`.json` hors docs) ; vérifier en lecture seule : 22 séries, 44 liens publiés
+- **En attente de David** : le lancement en prod (`!`)
+- **Pièges en cours** : base LOCALE : 22 séries d'essai dans « Probabilités conditionnelles (essai) » (modèle d'essai `d305a879…`), 54 brouillons locaux publiés, un lien d'essai masqué ; `pnpm voir` exige `--chrome` ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
 - **Worktree / branche** : `ubumaths-wt-bilan-chapitre-script` · `feat/bilan-chapitre-script`
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
@@ -719,10 +719,16 @@ deux tableaux, qui suit le mode test ; Q2 → clic sur une case : rien dans cett
   lié. Relance = reprise sans doublon ; série existante jamais modifiée (écart signalé). Forme imposée par le type
   (Cours → flash, Bilan → Contrôle blanc, autres → Saisie). Ids d'une autre base → refus.
 - Niveaux acceptés en plus de 1re spé : `2` (les 18 modèles passés en 2de) et **`1_TECHNO`** : « Cours : formule des
-  probabilités totales » (Arbres · Cours) n'est que de 1re techno en prod — à confirmer par David.
+  probabilités totales » (Arbres · Cours) n'est que de 1re techno en prod — **gardée, validé par David le 2026-12-01** (« je valide »).
 - Simulation en prod : 22 séries prêtes, 0 refus, 2 chapitres liés (1SPE 1, 1SPE 2), modèle de chapitre sans série.
 - Essai local (copie du fichier, modèle d'essai `--modele-de-chapitre`, `--modeles-par-titre`) : 22 enregistrées,
   rattachées, publiées ; relance = 0 écriture ; copie locale lancée vers la prod → refusée. Pour l'essai, 54
   brouillons locaux de ces titres publiés en base locale et 4 modèles Python absents en local retirés de la copie.
   Vu (`pnpm voir --chrome`, `eleve01`) : bloc « Je vérifie que j'ai compris », deux parties, groupes, bilans en fin
   de partie, 0 erreur de console.
+- Revue `code-reviewer` (Sonnet) → corrigé (David : « je valide » mes recos, 2026-12-01) : série homonyme du
+  professeur sans id dans le fichier → refus (reste d'une exécution interrompue) ; lien masqué → non publié,
+  averti ; publication seulement des séries rattachées dans l'exécution (`--republier` pour reprendre une panne
+  entre rattachement et publication) ; sonde des colonnes et des notions avant toute écriture ; lien retiré →
+  refus clair ; `--publier` en local refusé sur le fichier du dépôt ; écarts fichier / base sans dépendre de l'ordre
+  des clés jsonb. Rejoué en local : chaque cas donne le comportement attendu ; simulation prod toujours 22 / 0 refus.

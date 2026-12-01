@@ -195,3 +195,51 @@ export function remplacerParTitre(
 	}
 	return { remplaces, refus };
 }
+
+/** Ce qu'il faut d'une ligne `series` pour la comparer au fichier */
+export interface LigneSerieBase {
+	title: string;
+	series_type: string | null;
+	notion_node_id: string | null;
+	group_name: string | null;
+	part_name: string | null;
+	items: unknown;
+}
+
+/** Composition réduite à ce qui compte, dans l'ordre : `jsonb` réordonne les clés d'un objet */
+function composition(items: unknown): string {
+	if (!Array.isArray(items)) return 'illisible';
+	return JSON.stringify(
+		items.map((i: unknown) => {
+			const l = (typeof i === 'object' && i !== null ? i : {}) as Record<string, unknown>;
+			return [l.templateId ?? null, l.quantity ?? null, l.delay ?? null];
+		})
+	);
+}
+
+/**
+ * Champs où la série en base diffère du fichier (vide si identiques). La composition est
+ * comparée modèle par modèle, sans dépendre de l'ordre des clés.
+ */
+export function ecartsSerie(base: LigneSerieBase, fichier: SerieChapitre): string[] {
+	const ecarts: string[] = [];
+	const champs = ['title', 'series_type', 'notion_node_id', 'group_name', 'part_name'] as const;
+	for (const champ of champs) {
+		if ((base[champ] ?? null) !== (fichier[champ] ?? null)) ecarts.push(champ);
+	}
+	const attendue = fichier.items.map((i) => ({
+		templateId: i.templateId,
+		quantity: i.quantity,
+		delay: i.delay
+	}));
+	if (composition(base.items) !== composition(attendue)) ecarts.push('items');
+	return ecarts;
+}
+
+/**
+ * Un essai local qui écrit ne doit pas toucher le vrai fichier : il y écrirait des ids locaux,
+ * ensuite refusés en prod et à effacer à la main.
+ */
+export function estFichierDuDepot(chemin: string): boolean {
+	return /(^|\/)scripts\/series\/chapitres\/[^/]+$/.test(chemin);
+}

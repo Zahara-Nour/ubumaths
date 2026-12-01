@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { controlerModeles } from '../lib/serie-fichier';
 import {
+	ecartsSerie,
 	ecrireIdSerieChapitre,
+	estFichierDuDepot,
 	lireChapitre,
 	refusBase,
 	remplacerParTitre
@@ -177,5 +179,47 @@ describe('remplacerParTitre', () => {
 			'« Formule » : 2 modèle(s) de ce titre en base',
 			'« Linéarité » : 0 modèle(s) de ce titre en base'
 		]);
+	});
+});
+
+describe('ecartsSerie', () => {
+	const s = lireChapitre(fichier(chapitre())).series[0];
+	const base = {
+		title: s.title,
+		series_type: 'course',
+		notion_node_id: NOTION,
+		group_name: 'Espérance',
+		part_name: 'Variables aléatoires',
+		// clés réordonnées, comme les rend jsonb
+		items: [
+			{ delay: 0, quantity: 1, templateId: M1 },
+			{ delay: 0, templateId: M2, quantity: 1 }
+		]
+	};
+
+	it('ne voit aucun écart quand seules les clés sont réordonnées', () => {
+		expect(ecartsSerie(base, s)).toEqual([]);
+	});
+
+	it('nomme les champs qui diffèrent, composition comprise', () => {
+		const autre = {
+			...base,
+			part_name: null,
+			items: [
+				{ templateId: M2, quantity: 1, delay: 0 },
+				{ templateId: M1, quantity: 1, delay: 0 }
+			]
+		};
+		expect(ecartsSerie(autre, s)).toEqual(['part_name', 'items']);
+		expect(ecartsSerie({ ...base, items: 'x' }, s)).toEqual(['items']);
+	});
+});
+
+describe('estFichierDuDepot', () => {
+	it('reconnaît un fichier du dépôt, pas une copie', () => {
+		expect(estFichierDuDepot('scripts/series/chapitres/1_SPE-x.json')).toBe(true);
+		expect(estFichierDuDepot('/Users/a/wt/scripts/series/chapitres/1_SPE-x.json')).toBe(true);
+		expect(estFichierDuDepot('/tmp/essai.json')).toBe(false);
+		expect(estFichierDuDepot('scripts/series/1_SPE-x.json')).toBe(false);
 	});
 });

@@ -10,16 +10,23 @@
  *      modèles), et son id est aussitôt écrit dans le fichier (à commiter) ;
  *   2. elle est rattachée au MODÈLE de chapitre, avec sa forme ; la base la diffuse d'elle-même,
  *      non publiée, dans chaque chapitre lié au modèle (ADR 0029, trigger `modele_ajout_diffuse`) ;
- *   3. elle est publiée dans chacun de ces chapitres (`published_at`).
+ *   3. elle est publiée dans chacun de ces chapitres (`published_at`) — seulement si elle vient
+ *      d'être rattachée dans cette exécution : une relance ne republie jamais une série que le
+ *      professeur a dépubliée ou masquée.
  *
  * Chaque étape déjà faite est sautée : une relance après une panne reprend où elle s'était
  * arrêtée, sans doublon. Une série déjà enregistrée n'est jamais modifiée : un écart entre le
- * fichier et la base est signalé, à corriger dans l'appli.
+ * fichier et la base est signalé, à corriger dans l'appli. Une série du professeur qui porte le
+ * titre d'une série sans id du fichier (script arrêté entre l'enregistrement et l'écriture de
+ * l'id) bloque tout : ajouter son id au fichier, ou la supprimer, puis relancer.
+ * Panne entre le rattachement et la publication : `--publier --republier` publie les séries du
+ * fichier encore non publiées et non masquées dans les chapitres liés.
  *
  * - Simulation par défaut : fichier validé, modèles contrôlés (existent, publiés, du niveau ou
  *   d'un niveau accepté), plan affiché. Rien n'est écrit.
  * - `--publier` : écrit.
  * - `--sans-publier` : enregistre et rattache, sans publier dans les chapitres.
+ * - `--republier` : publie aussi les séries du fichier déjà rattachées, non publiées, non masquées.
  *
  *   pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-quantifier-le-hasard.json
  *   pnpm tsx scripts/series/creer-series-chapitre.ts --fichier … --publier
@@ -30,14 +37,17 @@
  * écrits sont ceux de la base locale ; le champ `base` du fichier empêche de les relancer ailleurs) :
  *   --modele-de-chapitre <uuid>  le modèle de chapitre local à la place de celui du fichier ;
  *   --modeles-par-titre          un modèle absent de la base est cherché par son titre.
- * Ces deux options sont refusées hors de la base locale.
+ * Ces deux options sont refusées hors de la base locale ; `--publier` en local est refusé sur un
+ * fichier de `scripts/series/chapitres/`.
  */
 
 import { createScriptClient, hasFlag } from '../relecture/common';
 import { valeurArgument } from '../lib/lot-questions';
 import { controlerModeles, versLigneSerie } from '../lib/serie-fichier';
 import {
+	ecartsSerie,
 	ecrireIdSerieChapitre,
+	estFichierDuDepot,
 	lireChapitre,
 	refusBase,
 	remplacerParTitre,
@@ -61,25 +71,6 @@ function hoteDe(url: string | undefined): string {
 	return url ? new URL(url).hostname : '';
 }
 
-/** Lignes de la série telle que la base l'enregistre, pour comparer fichier et base */
-function empreinte(s: {
-	title: string;
-	series_type?: string | null;
-	notion_node_id?: string | null;
-	group_name?: string | null;
-	part_name?: string | null;
-	items: unknown;
-}): string {
-	return JSON.stringify([
-		s.title,
-		s.series_type ?? null,
-		s.notion_node_id ?? null,
-		s.group_name ?? null,
-		s.part_name ?? null,
-		s.items
-	]);
-}
-
 async function chapitresLies(supabase: Client, modeleId: string): Promise<ChapitreLie[]> {
 	const { data, error } = await supabase
 		.from('chapter_template_instantiations')
@@ -94,18 +85,21 @@ async function chapitresLies(supabase: Client, modeleId: string): Promise<Chapit
 	}));
 }
 
-/** Ligne de rattachement de la série au modèle (non retirée), `null` si absente */
+/**
+ * Ligne de rattachement de la série au modèle, `null` si absente. Une ligne RETIRÉE compte :
+ * l'index unique (`template_id`, `series_id`) ne regarde pas `retired_at`, on ne peut pas en
+ * ajouter une seconde.
+ */
 async function lienModele(
 	supabase: Client,
 	modeleId: string,
 	serieId: string
-): Promise<{ id: string; form: string } | null> {
+): Promise<{ id: string; form: string; retired_at: string | null } | null> {
 	const { data, error } = await supabase
 		.from('chapter_series')
-		.select('id, form')
+		.select('id, form, retired_at')
 		.eq('template_id', modeleId)
-		.eq('series_id', serieId)
-		.is('retired_at', null);
+		.eq('series_id', serieId);
 	if (error) throw new Error(`lecture du rattachement impossible — ${error.message}`);
 	if ((data ?? []).length > 1) throw new Error(`série ${serieId} rattachée deux fois au modèle`);
 	return data?.[0] ?? null;
@@ -115,6 +109,7 @@ async function main(): Promise<number> {
 	const chemin = valeurArgument(process.argv, '--fichier');
 	const publier = hasFlag('--publier');
 	const sansPublier = hasFlag('--sans-publier');
+	const republier = hasFlag('--republier');
 	const modeleLocal = valeurArgument(process.argv, '--modele-de-chapitre');
 	const parTitre = hasFlag('--modeles-par-titre');
 	if (!chemin) {
@@ -132,6 +127,22 @@ async function main(): Promise<number> {
 	if ((modeleLocal || parTitre) && !local) {
 		console.error(`⛔ --modele-de-chapitre et --modeles-par-titre : base locale seulement`);
 		return 2;
+	}
+	if (publier && local && estFichierDuDepot(chemin)) {
+		console.error(`⛔ essai local : travailler sur une COPIE du fichier, pas sur ${chemin}`);
+		return 2;
+	}
+
+	// Sonde : la base visée a-t-elle les colonnes des séries de chapitre (migrations du chantier) ?
+	const sonde = await supabase
+		.from('series')
+		.select('series_type, notion_node_id, group_name, part_name')
+		.limit(1);
+	if (sonde.error) {
+		console.error(
+			`⛔ la base n'a pas les colonnes des séries de chapitre (migrations à jouer) — ${sonde.error.message}`
+		);
+		return 1;
 	}
 	const baseRefusee = refusBase(chapitre, hote);
 	if (baseRefusee) {
@@ -240,6 +251,39 @@ async function main(): Promise<number> {
 		).map((s) => [s.id, s])
 	);
 
+	// Les notions de l'arbre (clé étrangère : un id inconnu échouerait en pleine écriture)
+	const notionsFichier = [
+		...new Set(chapitre.series.flatMap((s) => (s.notion_node_id ? [s.notion_node_id] : [])))
+	];
+	if (notionsFichier.length > 0) {
+		const { data, error } = await supabase
+			.from('classification_nodes')
+			.select('id')
+			.in('id', notionsFichier);
+		if (error) throw new Error(`lecture des notions impossible — ${error.message}`);
+		const connues = new Set((data ?? []).map((n) => n.id));
+		for (const id of notionsFichier.filter((n) => !connues.has(n))) {
+			refus.push(`notion ${id} absente de la base`);
+		}
+	}
+
+	// Séries du professeur au même titre qu'une série sans id : reste d'une exécution interrompue ?
+	const titresSansId = chapitre.series.filter((s) => !s.id).map((s) => s.title);
+	if (titresSansId.length > 0) {
+		const { data, error } = await supabase
+			.from('series')
+			.select('id, title')
+			.eq('created_by', profId)
+			.in('title', titresSansId);
+		if (error) throw new Error(`lecture des séries homonymes impossible — ${error.message}`);
+		for (const h of data ?? []) {
+			refus.push(
+				`${h.title} — une série de ce titre existe déjà (${h.id}) : ajouter "id": "${h.id}" ` +
+					`(et "base") au fichier si c'est elle, sinon la supprimer ou la renommer`
+			);
+		}
+	}
+
 	const champs = (s: SerieChapitre) => ({
 		title: s.title,
 		grade: chapitre.grade,
@@ -261,9 +305,16 @@ async function main(): Promise<number> {
 			else if (ex.created_by !== profId) refus.push(`${s.title} — n'appartient pas au professeur`);
 			else {
 				etat = 'enregistrée';
-				if (empreinte(ex) !== empreinte(champs(s))) {
-					console.warn(`⚠️  ${s.title} : la base diffère du fichier (non modifiée par ce script)`);
+				const ecarts = ecartsSerie(ex, s);
+				if (ecarts.length > 0) {
+					console.warn(
+						`⚠️  ${s.title} : la base diffère du fichier (${ecarts.join(', ')}), non modifiée par ce script`
+					);
 				}
+				const lien = await lienModele(supabase, modele.id, s.id);
+				if (lien?.retired_at) {
+					refus.push(`${s.title} — retirée du modèle de chapitre : la remettre dans l'appli`);
+				} else if (lien) etat = 'enregistrée, rattachée';
 			}
 		}
 		console.log(
@@ -326,6 +377,10 @@ async function main(): Promise<number> {
 
 		// 2. Rattacher au modèle de chapitre
 		let lien = await lienModele(supabase, modele.id, serieId);
+		let rattacheeIci = false;
+		if (lien?.retired_at) {
+			throw new Error(`${s.title} : retirée du modèle de chapitre, à remettre dans l'appli`);
+		}
 		if (!lien) {
 			const { data, error } = await supabase
 				.from('chapter_series')
@@ -333,14 +388,18 @@ async function main(): Promise<number> {
 				.select('id, form');
 			if (error) throw new Error(`${s.title} : rattachement impossible — ${error.message}`);
 			if (!data || data.length !== 1) throw new Error(`${s.title} : rattachement refusé`);
-			lien = data[0];
+			lien = { ...data[0], retired_at: null };
+			rattacheeIci = true;
 			rattachees++;
 		} else if (lien.form !== s.form) {
 			console.warn(`⚠️  ${s.title} : forme ${lien.form} dans le modèle, ${s.form} dans le fichier`);
 		}
 
 		// 3. Publier dans chaque chapitre lié
-		if (sansPublier) continue;
+		if (sansPublier || (!rattacheeIci && !republier)) {
+			console.log(`✅ ${s.title}${rattacheeIci ? '' : ' (déjà rattachée, publication inchangée)'}`);
+			continue;
+		}
 		for (const c of chapitres) {
 			const { data: copie, error: copieError } = await supabase
 				.from('chapter_series')
@@ -353,6 +412,11 @@ async function main(): Promise<number> {
 			if (!copie)
 				throw new Error(`${s.title} : absente du chapitre de ${c.classe} (diffusion ratée)`);
 			if (copie.published_at) continue;
+			if (copie.hidden) {
+				// Masquée par le professeur : on respecte son choix
+				console.warn(`⚠️  ${s.title} : masquée dans le chapitre de ${c.classe}, non publiée`);
+				continue;
+			}
 			// L'heure est remplacée par celle de la base (trigger `published_at_horloge_base`)
 			const { data: maj, error: majError } = await supabase
 				.from('chapter_series')
