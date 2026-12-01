@@ -6,27 +6,26 @@ status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémo
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3561, PR A3 écrite mais PAS encore ouverte._
+_Mis à jour le 2026-12-01, PR A3 ouverte (#3564), CI en cours._
 
-- **État** : PR **A3** écrite et commitée dans le worktree, branche
-  `refactor/registre-reference-memoire-a3`, **non poussée, aucune PR ouverte**. La grille
-  (cellules, titres, formules, colonnes libres, graine) est dans `ObjectMemory` ; les rappels
-  `renamed` / `removed` sont retirés (tranché par David, « je te suis »). Vérifié : typage 0 erreur,
-  cliquet, 8 079 tests serveur et 1 005 navigateur de l'Atelier, mesures identiques, écran (150
-  passées, les 2 rouges connues de `main`), doc `docs/systeme/atelier.md` à jour. Détail : section
-  « PR A3 » en fin de journal. #3540, #3548, #3552, #3558, #3561 pas déployées (aucun `deploy:prod`
-  demandé).
-- **Prochaine action** : revue faite et appliquée, suite serveur entière passée. Reste : pousser,
-  ouvrir la PR, `pnpm pr:merger <n>` (si une PR existe déjà : `gh pr list --search
-"head:refactor/registre-reference-memoire-a3" --state all`) ; après le merge, réécrire ce bloc
-  (prochaine PR : **A4**, photo / restauration — `serialize`, `#restoreState`, `isBlank` écrivent
-  encore `cells`, `titles` et la graine directement).
-- **En attente de David** : rien de bloquant. Dits le 2026-12-01, sans réponse : deux vérifs à
-  l'écran rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`
-  — les regarder, les inscrire, ou les laisser ?) ; bug trouvé en A3, déjà sur `main`, non
-  corrigé : retirer le nom d'une colonne à formules les affiche vides jusqu'à la saisie suivante
-  (l'inscrire au registre des écarts ?) ; choix fait seul en A3 : l'Atelier prête à la mémoire le
-  cache des entrées des colonnes nommées (`listEntries`).
+- **État** : PR **A3** = **#3564**, relue (`code-reviewer` Opus, rien à corriger en comportement),
+  CI en cours au moment d'écrire ; `pnpm pr:merger 3564` était lancé en fond. Ce bloc est commité
+  dans le worktree mais **pas poussé** (un push relancerait la CI) : s'il manque sur `main` après
+  le merge, le reprendre d'ici. #3540, #3548, #3552, #3558, #3561 pas déployées.
+- **Prochaine action**, dans l'ordre : (1) vérifier #3564 (`gh pr view 3564 --json state`) ; pas
+  mergée et CI verte → `pnpm pr:merger 3564` ; rouge → corriger. (2) **Demandé par David le
+  2026-12-01 : « s'il faut corriger quelque chose, on le fait tout de suite »** : (a) petite PR à
+  part, APRÈS le merge de #3564 — retirer le nom d'une colonne à formules les affiche vides
+  jusqu'à la saisie suivante (`ObjectMemory.unnameColumn` verse les cellules après le recalcul :
+  recalculer la grille après, un test) ; y écrire aussi dans l'ADR 0048 que le rangement prêté
+  porte `listEntries` (reco dite à David, pas de refus) ; (b) les deux vérifs rouges de `main`
+  (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`) : un agent `debugger`
+  en fait le DIAGNOSTIC seul dans `../ubumaths-wt-atelier-mots-carte` (branche
+  `fix/atelier-mots-carte`, rien de commité) — rapport perdu avec la session → le relancer ;
+  donner le diagnostic à David AVANT de corriger. (3) Ensuite seulement : PR **A4** (photo /
+  restauration — `serialize`, `#restoreState`, `isBlank` écrivent encore `cells`, `titles` et la
+  graine directement), après avoir réécrit ce bloc.
+- **En attente de David** : rien de bloquant.
 - **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
   sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
   objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
