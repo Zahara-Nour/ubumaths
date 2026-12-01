@@ -65,7 +65,8 @@ import {
 	expandCommandArgument,
 	firstTermValue,
 	substitutedAstOf,
-	termsOf
+	termsOf,
+	exactTermOf
 } from './engine';
 import {
 	piecewiseCitedIn,
@@ -94,6 +95,7 @@ import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student
 import { UNREADABLE_STUDY_DOMAIN } from '#lib/mathAST/domain/study.ts';
 import { MAX_SEQUENCE_TERMS } from '#lib/grapheur/sequence.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
+import { isFloatWriting } from '#lib/mathAST/cli/approximation.ts';
 import { simplify } from '#lib/mathAST/simplify/simplify.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes, mapNode } from '#lib/mathAST/transforms.ts';
@@ -539,8 +541,9 @@ const TERM = /(?<![A-Za-z_])([A-Za-z](?:_\d+)?)\(([^()]*)\)/g;
 function recurrenceTermsIn(
 	atelier: Atelier,
 	input: string
-): { ok: true; text: string } | { ok: false; message: string } {
+): { ok: true; text: string; approximate: boolean } | { ok: false; message: string } {
 	let failure: string | null = null;
+	let approximate = false;
 	const text = input.replace(TERM, (whole, name: string, rank: string) => {
 		const object = atelier.get(name);
 		if (failure !== null || object?.kind !== 'sequence' || object.mode !== 'recurrence')
@@ -564,6 +567,10 @@ function recurrenceTermsIn(
 			failure = terms.message;
 			return whole;
 		}
+		// V159 : la valeur exacte tant qu'elle s'écrit (`1/9`, pas 0,111111111111111)
+		const exact = exactTermOf(atelier, name, n);
+		if (exact !== null) return `(${toCustom(exact)})`;
+		approximate = true;
 		const term = terms.terms.find((t) => t.n === n);
 		if (term === undefined) {
 			failure = `${name}(${n}) n'est pas un nombre fini : la suite diverge.`;
@@ -572,7 +579,7 @@ function recurrenceTermsIn(
 		// 15 chiffres : au-delà, la dérive du flottant passait pour un entier exact
 		return `(${Number(term.value.toPrecision(15))})`;
 	});
-	return failure === null ? { ok: true, text } : { ok: false, message: failure };
+	return failure === null ? { ok: true, text, approximate } : { ok: false, message: failure };
 }
 
 /**
@@ -4002,6 +4009,20 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const latex = shownLatex ? approximatedLatex(result, shownLatex) : undefined;
 	const steps = typedCalculationSteps(input, withTerms.text, result, latex);
 	const kept = guarded?.shown ?? result.quantityAst ?? rendered.ast ?? result.ast;
+	// V159 : un terme de récurrence sans valeur exacte (`√`, trop long) — la réponse
+	// se dit « ≈ », sans « valeur approchée » à côté : elle en est déjà une
+	if (withTerms.approximate && result.success && result.decimal !== undefined && latex) {
+		// mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), le décimal
+		// du mode décimal, comme une mesure
+		const decimal = kept !== undefined && !isFloatWriting(kept) ? approximationOf(kept) : null;
+		return {
+			kind: 'calcul',
+			input,
+			output: `≈ ${decimal?.text ?? rendered.text}`,
+			latex: `\\approx ${decimal?.latex ?? latex}`,
+			...(kept !== undefined && { ast: kept })
+		};
+	}
 	return {
 		kind: 'calcul',
 		input,

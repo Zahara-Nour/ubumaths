@@ -2438,3 +2438,45 @@ S1 à S4 du 2026-10-04 (`docs/archive/wip/atelier-grapheur-phase0.md` §5).
   récurrente n'est refusée qu'au calcul.
 - **Laissé (cas fabriqué)** : récurrence au rang 1, puis explicite, puis récurrence : le
   registre repart au rang 0, l'Atelier garde le rang 1.
+
+## Termes exacts d'une récurrence (V159) et note de redéfinition (2026-12-01)
+
+Ordre validé par David le 2026-12-01, points (1) et (2), une seule PR (`fix/registre-reference-exact`).
+
+### Écriture
+
+- **V159** : `mathAST/cli/core/recurrence-exact.ts` (`exactRecurrenceTerm`) itère en fractions
+  avec l'évaluateur du moteur et son drapeau `exact`, tant que chaque terme est un rationnel
+  d'au plus 1 000 caractères (`MAX_EXACT_CHARACTERS`, la règle des grandes fractions) ; sinon
+  l'ancien calcul en flottants, et la réponse est dite « ≈ ». Registre : `withRecurrenceTerms`
+  rend `approximate`, `saidApproximate` (`web-repl-engine.ts`). Atelier : `exactTermOf`
+  (`engine.ts`), `recurrenceTermsIn` (`calcul.ts`). La grille et le tableau de valeurs gardent
+  leurs décimaux (`termsOf`).
+- **Choix d'écriture, dits à David** : une suite écrite en décimaux répond le décimal exact
+  (`0,5u(n)+3` → `5,90625`, pas 189/32) ; une réponse approchée garde 15 chiffres quand c'est
+  le terme seul, et passe au décimal du mode décimal (4 décimales) dès que le calcul en ferait
+  une fraction de flottants ou plus de 15 chiffres (`u(3)+1/3` → `≈ 2,3162`) ; plus de
+  « Valeur approchée » à côté d'une réponse déjà dite « ≈ ».
+- **Note de redéfinition** (registre seulement, `defineTypedFunction`) : `f(x) = 0` avec f
+  définie remplace f, et `note` dit « f est remplacée (elle valait x^2). Pour résoudre :
+  .résoudre x^2 = 0 ». ⚠️ Écart avec le texte validé (« .résoudre f(x) = 0 ») : f vaut déjà 0,
+  cette commande répondait `S = ℝ` (revue) ; la note cite donc l'ancienne formule. Pas de note
+  quand la même formule est retapée (même avec une autre lettre) ; sans « Pour résoudre » pour
+  une suite ou une fonction de plusieurs lettres. L'Atelier n'a pas la note : sa carte change
+  sous les yeux de l'élève (à étendre si David le veut).
+
+### Revue et vérifications
+
+- **`code-reviewer` Opus** : aucune valeur fausse donnée pour exacte (négatifs, décimaux,
+  grands nombres, premiers termes pris dans l'Atelier, refus et limites inchangés). Corrigés
+  d'après elle : le conseil de la note (ci-dessus) et ses faux positifs ; `u(1)^2` d'une suite
+  à racine montrait 29 chiffres (`≈ 3,0000000000000093754959444544`).
+- **À l'écran** (Chrome, lien du tailnet, Atelier) : `u(2)` → 1/9, `u(40)` →
+  1/12157665459056928801, `v(3)` d'une suite à racine → `≈ 1,96157056080646`, `v(3)+1/3` →
+  `≈ 2,2949`.
+- **Laissés, dits à David** : « ≈ » devant une valeur exacte par hasard (`u(n)^{0,5}` depuis
+  4 → `≈ 2` : l'évaluateur ne dit pas exact) ; rien n'est mis en cache, `u(999)` d'une suite
+  harmonique prend 130 ms, trois termes sur une ligne 350 ms ; `u(n)^2` depuis 2 : `u(12)`
+  (1 234 chiffres) répond toujours « la suite diverge » (le flottant déborde, antérieur) ;
+  Atelier : `u(n+1) = (-1)^n u(n) + 2^n` → « u est mal définie » (le registre répond, antérieur
+  non vérifié sur `main`).
