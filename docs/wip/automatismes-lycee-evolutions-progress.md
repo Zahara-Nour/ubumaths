@@ -9,10 +9,9 @@
 
 _Mis à jour le 2026-12-01, chantier ouvert._
 
-- **État** : structure tranchée (§ 3), phase 0 publiée (§ 4) · **Prochaine action** : lire les verdicts
-  (`verdicts`, base de la page), puis PR de référentiel (renvois 2-366, 2-368, 2-478) · **En attente de
-  David** : les 10 fiches de la page à cocher · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-evolutions`, `feat/automatismes-lycee-evolutions`.
+- **État** : phase 0 validée ; PR de référentiel en cours (§ 5) · **Prochaine action** : revues, PR, merge,
+  `db:migrate`, puis gros lot (§ 6) · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-evolutions`, `feat/automatismes-lycee-evolutions`.
 
 ## 1. Cadrage
 
@@ -43,4 +42,14 @@ Page à cocher : <https://claude.ai/artifact/9qVtRtvKsNjnV1u9KizctU> (base `verd
 copie : [automatismes-lycee-evolutions-fiches.md](automatismes-lycee-evolutions-fiches.md). N1 reconnaître les
 calculs d'une valeur finale ou initiale (2-377, 4 var.) · N2 reconnaître le calcul de deux évolutions (2-378,
 2 var.) · N3 plus haut, égal ou plus bas sans calcul (2-378, 3 var.) · P1 `ccb51039` (1) · P2 `c4372fd8` (1) ·
-P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1) · R rien. Verdict : en attente.
+P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1) · R rien.
+**Verdict (David, 2026-12-01, « je valide »)** : les 10 fiches telles qu'écrites.
+
+## 5. PR de référentiel (2026-12-01)
+
+- Migration `20261201005115_automatismes_lycee_evolutions_renvois` : 2-366 dans les sept listes, 2-368 et 2-478
+  dans les six listes de 1re et Tle (19 références) ; gardes (trois points présents, sans référence avant) ;
+  rollback écrit.
+- Test `automatismes-lycee-evolutions-renvois.test.ts` (7 cas) ; vu rouge en retirant T_TECHNO de 2-478 dans la
+  migration (fichier restauré d'une copie). Migration inscrite dans `later-migrations.ts` ; fixtures des sept
+  seeds de lycée complétées, comptes de 1gen (155) et ttechno (130). Aucun point neuf : bornes inchangées.
