@@ -28,7 +28,8 @@
  *
  * Variables : `NUIT_ETAT` (dossier des bilans), `NUIT_WORKTREE`, `NUIT_PORT`
  * (5190), `NUIT_REF` (`origin/main` ; une branche pour essayer avant un merge),
- * `NUIT_VERIFS` (arguments de Playwright en plus : un fichier, pour un essai court).
+ * `NUIT_VERIFS` (arguments de Playwright en plus : un fichier, pour un essai court ; ses
+ * `--project` remplacent les navigateurs de la nuit, tous sauf WebKit).
  * Sorties : 0 fait (même avec des rouges : c'est le bilan qui le dit) · 1 une
  * autre nuit tourne déjà, ou celle du jour est déjà jouée · 2 usage.
  * Règles et tests : logique.ts, scripts/__tests__/nuit.test.ts.
@@ -57,6 +58,7 @@ import {
 	deadNightLine,
 	deliveredNotice,
 	formatSummary,
+	nightVerifsArgs,
 	isNight,
 	lockIsStale,
 	lockText,
@@ -79,6 +81,7 @@ import {
 	type TestStatus,
 	type VerifsData
 } from './logique.ts';
+import { VERIFS_PROJECTS } from '../../e2e/verifs/projets.ts';
 
 // ============================================================================
 // Types
@@ -435,7 +438,7 @@ async function playSuite(
 			'--reporter=json',
 			`--output=${join(OUTPUTS, name)}`,
 			...(again ? ['--last-failed', '--workers=2'] : []),
-			...VERIFS_FILTER
+			...nightVerifsArgs(VERIFS_FILTER, VERIFS_PROJECTS)
 		],
 		worktree,
 		{

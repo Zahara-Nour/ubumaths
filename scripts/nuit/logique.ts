@@ -97,6 +97,13 @@ const OUTAGE_KEYS: OutageKey[] = ['proofs', 'verifs', 'guards', 'push'];
 const TEST_STATUSES: TestStatus[] = ['green', 'red', 'flaky', 'skipped'];
 /** Préfixe d'un fichier de test qui ne se charge pas (rouge sans test à rejouer). */
 export const LOAD_ERROR = 'erreur de chargement ›';
+/**
+ * Moteurs que la nuit ne joue pas. WebKit (iPhone, Safari) faisait planter WindowServer
+ * sous macOS 27.2.1 (nuits du 2026-11-29 et du 2026-11-30, session graphique fermée,
+ * nuit tuée) ; la nuit du 2026-12-01, sans lui, a fini. David, 2026-12-01 : nuit sans
+ * WebKit, à remettre quand Playwright 1.66 aura un WebKit pour macOS 27.
+ */
+export const NIGHT_SKIPPED_ENGINES: readonly string[] = ['webkit'];
 
 const STEP_NAMES = {
 	proofs: 'preuves des écarts pas jouées',
@@ -598,4 +605,17 @@ export function parseArgs(args: string[]): Args | null {
 	if (!args.includes('--lancer')) return null;
 	if (args.some((a) => a !== '--lancer' && a !== '--essai')) return null;
 	return { command: 'run', trial: args.includes('--essai') };
+}
+
+/**
+ * Arguments de Playwright de la nuit : `NUIT_VERIFS` tel quel s'il nomme ses projets
+ * (`--project`), sinon les projets dont le moteur n'est pas sauté, devant lui.
+ */
+export function nightVerifsArgs(
+	filter: readonly string[],
+	projects: readonly { name: string; engine: string }[]
+): string[] {
+	if (filter.some((arg) => arg === '--project' || arg.startsWith('--project='))) return [...filter];
+	const played = projects.filter((project) => !NIGHT_SKIPPED_ENGINES.includes(project.engine));
+	return [...played.map((project) => `--project=${project.name}`), ...filter];
 }

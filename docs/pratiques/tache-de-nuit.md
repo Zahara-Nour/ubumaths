@@ -31,11 +31,11 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 `.env.local` recopiés du dépôt principal). Ce worktree n'est le chantier de personne : ne rien y
 écrire, ne pas le retirer.
 
-| Étape                      | Commande                                                                         | Besoin                      |
-| -------------------------- | -------------------------------------------------------------------------------- | --------------------------- |
-| 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                          | les fichiers seulement      |
-| 2. Vérifications à l'écran | `pnpm test:verifs:tout` (six navigateurs), puis ses rouges une seconde fois      | serveur de dev, base locale |
-| 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture` | les fichiers seulement      |
+| Étape                      | Commande                                                                                     | Besoin                      |
+| -------------------------- | -------------------------------------------------------------------------------------------- | --------------------------- |
+| 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                      | les fichiers seulement      |
+| 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, WebKit sauté), puis ses rouges une seconde fois | serveur de dev, base locale |
+| 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`             | les fichiers seulement      |
 
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
   poussée sur `main` (`docs(ecarts): preuves vertes de la nuit…`). C'est le **seul** commit de la
@@ -55,6 +55,14 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   navigateurs en une fois fait des rouges de charge). Rouge deux fois : rouge. Second essai qui ne
   peut pas tourner : les rouges restent rouges et le bilan le dit. Pas de second essai quand
   les seuls rouges sont des fichiers qui ne se chargent pas.
+- **Sans WebKit** (David, 2026-12-01) : la nuit joue ordi-chrome, ordi-firefox, android et
+  firefox-390, pas ordi-safari ni iphone. Sous macOS 27.2.1, le WebKit de Playwright 1.65
+  faisait planter WindowServer (nuits du 29 et du 30 novembre tuées, session graphique fermée) ;
+  la nuit du 1er décembre, sans lui, a fini. À remettre quand Playwright 1.66 aura un WebKit
+  pour macOS 27 : retirer `webkit` de `NIGHT_SKIPPED_ENGINES` (`scripts/nuit/logique.ts`).
+- **Décor daté de la base locale** : un test dont le décor a passé (tournoi fini, semaine
+  changée…) se dit sauté, avec la date du remplissage, au lieu d'être rouge
+  (`e2e/verifs/helpers/decor-date.ts`) ; `pnpm db:neuf` le remet au jour.
 - Une étape qui échoue n'arrête pas les suivantes.
 
 ## Le bilan
@@ -165,7 +173,8 @@ NUIT_REF=feat/ma-branche NUIT_VERIFS="carnet.spec.ts" pnpm nuit --lancer --essai
 
 `--essai` joue les trois étapes sans rien barrer, commiter ni notifier, et écrit `essai.json`, qui
 ne sert jamais de veille. `NUIT_REF` : le commit joué (`origin/main` par défaut). `NUIT_VERIFS` :
-arguments de Playwright en plus, pour ne jouer qu'un fichier. Aussi `NUIT_ETAT` (dossier des
+arguments de Playwright en plus, pour ne jouer qu'un fichier ; s'il nomme des projets
+(`--project=iphone`), ils remplacent ceux de la nuit. Aussi `NUIT_ETAT` (dossier des
 bilans), `NUIT_WORKTREE`, `NUIT_PORT`.
 
 Code : `scripts/nuit/` (`logique.ts` décide, `index.ts` lance ; lus par le typecheck, `tsconfig.json`),
