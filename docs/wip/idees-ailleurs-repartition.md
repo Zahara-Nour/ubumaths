@@ -164,8 +164,20 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                                      | Session                           | Depuis     | Idées laissées par d'autres sessions |
+| ------------------------------------------------------------- | --------------------------------- | ---------- | ------------------------------------ |
+| `9852d62c` Angle d'un secteur d'un diagramme circulaire       | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `86e43598` Interpréter un diagramme circulaire                | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `98db0948` Interpréter un diagramme en barres                 | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `acaa7317` Quartiles d'une série à effectifs                  | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `a4de4154` Moyenne après l'ajout ou le retrait d'une valeur   | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `3c411c3b` Médiane après l'ajout ou le retrait d'une valeur   | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `c2497d96` Moyenne pondérée                                   | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `893eb3cd` Comparer deux séries : moyenne et écart type       | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `1bd7378d` Lire une boîte à moustaches                        | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `b73677c8` Comparer deux séries sur leurs boîtes à moustaches | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `7a56029d` Lire un polygone des fréquences cumulées           | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
+| `6f3c6c5f` Lire un graphique cartésien                        | `automatismes-lycee-statistiques` | 2026-12-01 |                                      |
 
 ## Idées en attente
 
