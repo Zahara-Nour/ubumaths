@@ -611,8 +611,9 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
   s'écrit `{{eval:n/4;d}}` (sinon `bad_form`) ; nombres décimaux tirés en entiers (millièmes) puis affichés par
   `;d`, pas de flottants ; en case « choix » `plusieurs: oui`, un bon choix oublié vaut ½ point (`unoptimal_form`) ;
   une spec qui recalcule la donnée par la formule du modèle ne la vérifie pas (bug de parenthèses de `posee()` passé
-  vert) → contrôler l'invariant sur des milliers de tirages ; la page à cocher ne dessine ni ` ```patron ` ni les
-  figures d'un choix → les relire dans l'aperçu.
+  vert) → contrôler l'invariant sur des milliers de tirages ; la page à cocher ne dessine pas les figures d'un
+  choix → les relire dans l'aperçu (` ```patron ` et ` ```robot ` : dessinés, réponse juste comprise, depuis
+  l'outil n° 43).
 - **Pièges vus au CE2** (2026-10-27 au 2026-11-19) : la page à cocher n'affiche pas l'italique `_…_` (l'appli oui) ;
   la sonde ne passe pas les figures d'un choix → les relire dans l'aperçu ; `{{if}}` autour d'un bloc `choix` est
   refusé (« bloc non fermé ») → faire varier le contenu d'une figure, jamais le bloc ; un dessin dans un choix est

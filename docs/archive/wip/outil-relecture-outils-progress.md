@@ -1,20 +1,17 @@
 ---
 title: Chantier outil-relecture-outils — sonde des figures en choix (87), page à cocher qui dessine patron et robot (43)
 date: 2026-11-30
-status: en cours — 87 livré (#3503), reste 43
+status: clos le 2026-12-01 (#3503, #3510)
 ---
 
 # Chantier `outil-relecture-outils`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3503._
+_Mis à jour le 2026-12-01, après #3510._
 
-- **État** : outil 87 livré (#3503, `scripts/lib/lignes-a-sonder.ts`). Reste l'outil 43.
-- **Prochaine action** : outil 43 (page à cocher qui dessine ` ```patron ` et ` ```robot `) : vérifier qu'il manque encore, lire `docs/archive/wip/questions-cm1-progress.md` § 25 undecies, puis phase 0.
-- **En attente de David** : rien.
-- **Pièges en cours** : 43 dessine ` ```robot ` : `robot-executer` est fini (#3463).
-- **Worktree / branche** : à recréer pour le 43 (`../ubumaths-wt-outil-relecture-outils`, `feat/outil-relecture-outils-43`).
+- **État** : chantier clos. 87 livré (#3503), 43 livré (#3510) : la page à cocher dessine ` ```patron ` et ` ```robot `, réponse juste comprise.
+- **Prochaine action** : aucune. · **En attente de David** : rien. · **Worktree / branche** : retirés.
 
 ## Outils du lot
 
@@ -48,3 +45,10 @@ _Mis à jour le 2026-12-01, après #3503._
 - `sonde-courbes` inchangée dans ses résultats (`1spe-analyse-a`, 30 tirages : 0 problème).
 - Doc : `docs/pratiques/couvrir-un-niveau.md` (piège « `sonde-courbes` ne voit pas les courbes
   d'une case choix » retiré : périmé).
+
+## Outil 43 (2026-12-01, #3510)
+
+- Phase 0 validée par David (option A : la page redessine le quadrillage du robot elle-même, l'appli n'est pas touchée).
+- `scripts/lib/page-a-cocher.ts` : `patron` (regarder, `designer:`, `completer:`) et `robot` (seul, `produire:`, `executer:`) ; `attenduLisible` (robot : `expectedAnswerLatex` ; patron : « face N » ou « le patron complet, dessiné »).
+- Piège : `readFacesAnswer` compte les faces de 0 (« Face 1 » à l'écran = 0).
+- Vérifié à l'écran : `cm1-8f`, `ce1-11`, `ce2-10`, à 1200 et 390 px, Chromium et WebKit, sans débordement ni erreur de console. Revue `code-reviewer` : aucun défaut, trois tests resserrés (coordonnées).

@@ -7,14 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3492._
+_Mis à jour le 2026-12-01, après la publication._
 
-- **État** : lot (#3487) et juge `acceptPercent` + 20 % dans N2/N3 + P3 v1 en % (#3492) mergés ; rien en
-  base · **Prochaine action** : après le `deploy:prod` de David, brouillons en prod (étape 6 de la skill :
-  worktree de rangement, commande `create-questions` à David) · **En attente de David** : `deploy:prod` (le lot
-  utilise `acceptPercent`) ; message « oubli du % » (`12,5` pour 1/8 : « faux » sans message) à faire ou non ·
-  **Pièges en cours** : 4 modèles publiés réservés dans la répartition ; brouillons en prod seulement APRÈS le
-  `deploy:prod` · **Worktree / branche** : aucun.
+- **État** : lot publié (N1, N2, N3 `published` aux niveaux 8, 10, 11 ; 4 publiés complétés en prod) ;
+  réservations levées, rubrique 1A-R « publiée » · **Prochaine action** : PR du message « Il manque le signe % »
+  (accord de David le 2026-12-01 : dans le juge, réponse laissée fausse, quand `acceptPercent` et réponse =
+  100 × valeur attendue ; générique ; revue Opus), puis clôture · **En attente de David** : fiche d'automatismes du
+  bloc, oui ou non ; clôture du chantier après la PR du % · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun.
 
 ## 1. Cadrage
 
@@ -109,3 +109,32 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
   (`12,5` pour 1/8 reste « faux » sans message).
 - Éditeur vu à l'écran (Playwright, compte admin local) : la case se coche dans « Paramètres des trous ».
 - #3492 mergée le 2026-11-30 (CI verte).
+- `deploy:prod` v0.122.0 le 2026-11-30 (demandé par David) : 55 chemins répondent. Worktree de rangement ouvert.
+
+## 8. Prod et migrations (2026-12-01)
+
+- David a lancé `create-questions --publier` : brouillons 7650255d (N1), 723c3b0b (N2), 5c9f9111 (N3), ids commités.
+- Scripts de migration lancés par moi (lecture seule de la prod, acceptée) : rangement
+  `20261130232656_…_neufs_rangement_tags` (N1 sur « Statistiques > Représenter des données > effectifs et
+  fréquences », 2-375 ; N2, N3 sur « Proportionnalité > Pourcentages > calculs de pourcentages », 4-056) ; contenu
+  `20261130232705_…_publies_contenu` (+2 variations sur 11f91d46, +3 sur 39b4823d, +1 sur 44a3062b, +3 sur 5b3bef9f).
+- Niveaux à la main, `20261130232728_…_niveaux` : premier niveau libre du nœud (relevé MCP, aucun brouillon sur
+  ces nœuds) : N1 8, N2 10, N3 11 ; fichiers alignés. Test `questions-automatismes-lycee-proportions-niveaux`
+  (6 cas) vert ; sans l'update, rouge (« rollback refusé : … 0 sur 3 »). Tests des migrations générées verts.
+- `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen ; empreintes des publiés recalculées = prod, ajout pur
+  (préfixe exact), contenu sans lien ni donnée personnelle. Mineur repris : la garde des niveaux exige un nœud
+  (rangement passé), nouveau cas de test (7 verts). Mineurs non repris, des générateurs communs : contenu sans
+  garde « tout ou rien » (absent = sauté) ; rollback du contenu sans garde d'usage (à ne jouer qu'avant tout
+  essai d'élève sur les variations ajoutées) ; rollback du rangement filtré sans `raise`.
+- #3508 mergée le 2026-12-01 (CI verte) ; `migration list --linked` : seules ces trois en attente ; `db:migrate`
+  joué, état vérifié par MCP.
+- Relecture (adresses données à David) : brouillons `/dev/modeles?point=2-375` (N1, avec 5b3bef9f) et
+  `?point=4-056` (N2, N3) ; publiés `?titre=Pourcentage d'un pourcentage`, `?titre=Calculer le tout connaissant
+une partie`, `?titre=Calculer une quatrième proportionnelle`. Variations ajoutées en fin de chaque modèle.
+
+## 9. Publication (2026-12-01)
+
+- David : « je valide la relecture » ; aucun verdict en base (ni « À revoir » ni « Validé ») pour les 7 modèles.
+- David a lancé `garde-niveaux-tags.ts`, puis `publier-lot.ts` (simulation, puis `--publier`) : N1, N2, N3
+  relus `published` par MCP, niveaux 8, 10, 11.
+- Répartition : les 4 modèles publiés réservés sont retirés ; rubrique 1A-R « publiée (2026-12-01) ».

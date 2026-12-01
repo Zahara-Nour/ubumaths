@@ -1,26 +1,22 @@
 ---
 title: Lot d'outils associer-blocs — autres blocs d'affichage dans un élément d'associer
 date: 2026-11-30
-status: outil 27 codé, PR à ouvrir
+status: lot clos le 2026-12-01 (#3500)
 ---
 
 # Lot `associer-blocs` (outil 27)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, outil 27 codé, PR à ouvrir._
+_Mis à jour le 2026-12-01, après #3500 — lot clos, journal archivé._
 
-- **État** : outil 27 codé et testé sur `feat/outil-associer-blocs` (phase 0 validée par David : « je te suis » = les 4 recommandations)
-- **Prochaine action** : PR, `pnpm pr:merger`, puis outil 27 au § 4 « Livré » d'`outils-manquants.md` et lot clos (`fait (#PR, date)`)
-- **En attente de David** : rien
-- **Pièges en cours** : aperçu PDF d'une figure hors appli = importer `figure-typst-setup.ts` (sinon « Figure indisponible ») ; compiler avec `node scripts/fiches/compile-prod.mjs --polices-corrige`
-- **Worktree / branche** : `../ubumaths-wt-outil-associer-blocs`, `feat/outil-associer-blocs`
+- **État** : outil 27 livré (#3500) ; lot `associer-blocs` fait · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Contexte
 
 Lot pris le 2026-11-30 (`docs/wip/outils-lots.md`). Outil 27 d'`outils-manquants.md` : aujourd'hui
 seul ` ```courbe ` peut aller dans un élément d'un bloc ` ```associer ` (lot 2 du chantier
-[`associer`](../archive/wip/associer-progress.md), décisions du 2026-11-14 : courbes à gauche
+[`associer`](associer-progress.md), décisions du 2026-11-14 : courbes à gauche
 seulement, au plus 6 éléments dès qu'un élément a un bloc, éléments numérotés dans une série).
 
 Ce que le code fait déjà (vérifié) :
@@ -119,3 +115,4 @@ circulaire ↔ le tableau d'effectifs (5e) ; une horloge ↔ « 3 h 15 » (CE2) 
   tableau de signes, courbe), compilation réelle hors réseau de 7 sortes de blocs en test. Revue
   `code-reviewer` (sonnet) : rien de bloquant ; associer non fermé → filtre sur les seuls blocs fermés,
   compilation élargie.
+- 2026-12-01 : #3500 mergée (trois fusions de `main` : conflits sur les en-têtes « Vérifié… » des docs, partagés par toutes les sessions — ne plus y écrire), outil 27 au § 4 « Livré », lot clos, journal archivé.

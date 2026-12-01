@@ -45,6 +45,30 @@ import { coinFamily, denominationLabel } from '../../src/lib/ubumark/utils/monna
 import { parsePartageContent } from '../../src/lib/ubumark/parser/partage-parser';
 import { parseSolideContent } from '../../src/lib/ubumark/parser/solide-parser';
 import { parseEspaceContent } from '../../src/lib/ubumark/parser/espace-parser';
+import { parseRobotContent } from '../../src/lib/ubumark/parser/robot-parser';
+import {
+	PATRON_FOLD_STROKE,
+	buildPatronScene,
+	patronLabel
+} from '../../src/lib/ubumark/utils/espace-patrons';
+import {
+	OTHER_SOLUTIONS,
+	completerHasOtherSolutions,
+	completerSpots,
+	completerStart,
+	expectedPatronAnswer,
+	readCompleterAnswer,
+	readFacesAnswer,
+	type CompleterCell
+} from '../../src/lib/ubumark/utils/patron-gestes';
+import { ecrireInstruction, simuler } from '../../src/lib/ubumark/utils/robot-moteur';
+import {
+	LETTRE_COULEUR,
+	type Case,
+	type CaseColoree,
+	type RobotScene,
+	type Sens
+} from '../../src/lib/ubumark/types/robot';
 import {
 	ESPACE_CM_PER_UNIT,
 	ESPACE_MARGIN,
@@ -937,6 +961,175 @@ function cubes(source: string): Bloc {
 	};
 }
 
+// ---- Patron : scène de l'appli, comme Patron.svelte et PatronGeste.svelte ----
+
+/** Côté d'une case du quadrillage de `completer:`, en cm (comme PatronGeste) */
+const PATRON_CASE_CM = 1.2;
+
+/** Le patron dessiné ; `attendues` : faces à teinter (solution de `designer:`) */
+function patronSvg(
+	scene: ReturnType<typeof buildPatronScene>,
+	label: string,
+	attendues: number[] = []
+): string {
+	const w = scene.width + 2 * ESPACE_MARGIN;
+	const h = scene.height + 2 * ESPACE_MARGIN;
+	const corps = [
+		...scene.fills.map((f) => `<polygon class="pat-marquee" points="${espacePoints(f)}"/>`),
+		...attendues.map(
+			(i) => `<polygon class="pat-attendue" points="${espacePoints(scene.faces[i])}"/>`
+		),
+		...scene.lines.map(
+			(l) =>
+				`<polyline class="pat-trait${l.kind === 'pli' ? ' pat-pli' : ''}" points="${espacePoints(l.points)}" stroke-width="${l.kind === 'pli' ? PATRON_FOLD_STROKE : ESPACE_STROKE}"${l.kind === 'cache' ? ` stroke-dasharray="${SOLIDE_DASH.join(' ')}"` : ''}/>`
+		),
+		...scene.dots.map((d) => {
+			const [x, y] = espaceXY(d).split(',');
+			return `<circle class="pat-point" cx="${x}" cy="${y}" r="${SOLIDE_DOT_RADIUS}"/>`;
+		}),
+		...scene.labels.map((l) => {
+			const [x, y] = espaceXY(l.at).split(',');
+			return `<text class="pat-point" x="${x}" y="${y}" font-size="${SOLIDE_LABEL_SIZE}" text-anchor="middle" dominant-baseline="central">${attr(l.text)}</text>`;
+		})
+	].join('');
+	return `<svg class="pat-dessin" role="img" aria-label="${attr(label)}" viewBox="0 0 ${+w.toFixed(2)} ${+h.toFixed(2)}" style="width:${+w.toFixed(2)}cm" fill="none" stroke-linecap="round" stroke-linejoin="round">${corps}</svg>`;
+}
+
+/** Quadrillage de `completer:` : faces données, faces posées (`2`), emplacements en tirets */
+function patronGrilleSvg(cases: CompleterCell[][], emplacements: [number, number][]): string {
+	const w = (cases[0]?.length ?? 0) + 2 * ESPACE_MARGIN;
+	const h = cases.length + 2 * ESPACE_MARGIN;
+	const carre = (r: number, c: number, classe: string, tirets = false) =>
+		`<rect class="${classe}" x="${c + ESPACE_MARGIN}" y="${r + ESPACE_MARGIN}" width="1" height="1"${tirets ? ` stroke-dasharray="${SOLIDE_DASH.join(' ')}"` : ''}/>`;
+	const corps = [
+		...emplacements.map(([r, c]) => carre(r, c, 'pat-emplacement', true)),
+		...cases.flatMap((rangee, r) =>
+			rangee.flatMap((v, c) =>
+				v === 1 ? [carre(r, c, 'pat-carre')] : v === 2 ? [carre(r, c, 'pat-carre pat-pose')] : []
+			)
+		)
+	].join('');
+	return `<svg class="pat-dessin" role="img" aria-label="Assemblage de carrés à plier" viewBox="0 0 ${w} ${h}" style="width:${+(w * PATRON_CASE_CM).toFixed(2)}cm" stroke-width="${ESPACE_STROKE}">${corps}</svg>`;
+}
+
+/** Patron à regarder, à désigner (`designer:`) ou à compléter (`completer:`) */
+function patron(source: string): Bloc {
+	const node = parseEspaceContent(source, 'patron');
+	const spec = node.spec?.kind === 'patron' ? node.spec : null;
+	if (!spec || node.errors.length > 0)
+		throw new Error('bloc patron en erreur : ' + node.errors.join(' ; ') + ' : ' + source);
+	const label = patronLabel(spec);
+	const task = spec.task;
+	if (task === undefined) return { html: patronSvg(buildPatronScene(spec), label) };
+	const attendu = expectedPatronAnswer(spec);
+	if (task.kind === 'designer') {
+		const scene = buildPatronScene(spec);
+		const faces = readFacesAnswer(attendu) ?? [];
+		return { html: patronSvg(scene, label), solution: patronSvg(scene, label, faces) };
+	}
+	const depart = completerStart(spec);
+	const juste = readCompleterAnswer(attendu) ?? [];
+	const autres = completerHasOtherSolutions(attendu)
+		? `<span class="r-tag">${attr(OTHER_SOLUTIONS)}</span>`
+		: '';
+	return {
+		html: patronGrilleSvg(depart.frame, completerSpots(depart.frame)),
+		solution: `<div class="cons">${patronGrilleSvg(juste, [])}${autres}</div>`
+	};
+}
+
+// ---- Robot : quadrillage dessiné comme RobotQuadrillage.svelte ----
+
+const ROBOT_ROTATION: Record<Sens, number> = { haut: 0, droite: 90, bas: 180, gauche: 270 };
+
+/** Côté d'une case à l'écran, en cm */
+const ROBOT_CASE_CM = 0.9;
+
+/** Le robot sur une case, tourné dans son sens (nez) ; sans sens : une antenne */
+function robotSvg(c: Case, sens: Sens | null, lignes: number, classe = 'rb-robot'): string {
+	const tete = sens
+		? '<path class="rb-nez" d="M -0.16 -0.28 L 0 -0.45 L 0.16 -0.28 Z"/>'
+		: '<line class="rb-antenne" x1="0" y1="-0.26" x2="0" y2="-0.38"/><circle class="rb-nez" cx="0" cy="-0.4" r="0.05"/>';
+	return `<g class="${classe}" transform="translate(${c.col - 0.5} ${lignes - c.ligne + 0.5}) rotate(${sens ? ROBOT_ROTATION[sens] : 0})"><rect class="rb-corps" x="-0.3" y="-0.26" width="0.6" height="0.56" rx="0.12"/><circle class="rb-oeil" cx="-0.13" cy="-0.04" r="0.07"/><circle class="rb-oeil" cx="0.13" cy="-0.04" r="0.07"/>${tete}</g>`;
+}
+
+/**
+ * Quadrillage, cases grises, colorées et verte, robot au départ ; `attendu` : trajet en
+ * pointillés ; `fin` : le robot sur sa case d'arrivée (celui du départ estompé)
+ */
+function quadrillageSvg(
+	scene: RobotScene,
+	couleurs: readonly CaseColoree[],
+	attendu: readonly Case[] = [],
+	fin: { case: Case; sens: Sens | null } | null = null
+): string {
+	const { colonnes, lignes } = scene;
+	const meme = (a: Case, b: Case) => a.col === b.col && a.ligne === b.ligne;
+	const cases: string[] = [];
+	for (let ligne = lignes; ligne >= 1; ligne--) {
+		for (let col = 1; col <= colonnes; col++) {
+			const c = { col, ligne };
+			const coloree = couleurs.find((x) => meme(x, c));
+			const classe = scene.interdites.some((g) => meme(g, c))
+				? 'rb-grise'
+				: coloree
+					? `rb-case rb-${coloree.couleur}`
+					: scene.arrivee && meme(scene.arrivee, c)
+						? 'rb-arrivee'
+						: 'rb-case';
+			cases.push(
+				`<rect class="${classe}" x="${col - 1}" y="${lignes - ligne}" width="1" height="1"/>`
+			);
+		}
+	}
+	const lettres = couleurs.map(
+		(c) =>
+			`<text class="rb-lettre" x="${c.col - 1 + 0.08}" y="${lignes - c.ligne + 0.3}">${LETTRE_COULEUR[c.couleur]}</text>`
+	);
+	const trace =
+		attendu.length > 1
+			? `<polyline class="rb-attendu" points="${attendu.map((c) => `${c.col - 0.5},${lignes - c.ligne + 0.5}`).join(' ')}"/>`
+			: '';
+	const depart = robotSvg(
+		scene.depart,
+		scene.sens,
+		lignes,
+		fin ? 'rb-robot rb-estompe' : 'rb-robot'
+	);
+	const arrivee = fin ? robotSvg(fin.case, fin.sens, lignes) : '';
+	return `<svg class="rb-dessin" role="img" aria-label="Quadrillage de ${colonnes} colonnes et ${lignes} lignes, robot sur la case colonne ${scene.depart.col}, ligne ${scene.depart.ligne}" viewBox="-0.05 -0.05 ${colonnes + 0.1} ${lignes + 0.1}" style="width:${+(colonnes * ROBOT_CASE_CM).toFixed(2)}cm">${cases.join('')}${lettres.join('')}${trace}${depart}${arrivee}</svg>`;
+}
+
+/** Robot seul, à produire (`produire: oui`) ou à exécuter (`executer:`) */
+function robot(source: string): Bloc {
+	const node = parseRobotContent(source);
+	const spec = node.spec;
+	if (!spec || node.errors.length > 0)
+		throw new Error(
+			'bloc robot en erreur : ' + node.errors.map((e) => e.message).join(' ; ') + ' : ' + source
+		);
+	if (spec.executer !== null) {
+		const trajet = simuler(spec, spec.executer);
+		const arrivee = trajet.chemin[trajet.chemin.length - 1];
+		const cartes = spec.executer
+			.map((i) => `<span class="rb-carte">${attr(ecrireInstruction(i))}</span>`)
+			.join('');
+		return {
+			html: `<div class="cons"><div class="rb-code">${cartes}</div>${quadrillageSvg(spec, spec.couleurs)}</div>`,
+			solution: quadrillageSvg({ ...spec, arrivee }, spec.couleurs, trajet.chemin, {
+				case: arrivee,
+				sens: trajet.sens
+			})
+		};
+	}
+	const html = quadrillageSvg(spec, spec.couleurs);
+	if (!spec.produire || spec.solution === null) return { html };
+	return {
+		html,
+		solution: quadrillageSvg(spec, spec.couleurs, simuler(spec, spec.solution).chemin)
+	};
+}
+
 // ---- Partage : polygones de `buildPartageScenes`, comme Partage.svelte ----
 
 function partageSvg(
@@ -1713,6 +1906,8 @@ const DESSINS: Record<string, (source: string) => Bloc> = {
 	partage,
 	solide,
 	cubes,
+	patron,
+	robot,
 	collection,
 	horloge,
 	'schema-barres': schemaBarres,
@@ -1820,13 +2015,32 @@ export function exemplesDuModele(modele: ModeleFichier): {
 				: null,
 			answer: blanks
 				.filter((b) => !isChoiceBlank(b))
-				.map((b) => toFrenchDecimal(b.expectedAnswer))
+				.map(attenduLisible)
 				.join(' | '),
 			solution: enonce.solutions.join(''),
 			steps: (inst.correction?.steps ?? []).map((s) => dessine(s).markdown)
 		};
 	});
 	return { exemples, nonDessines: [...nonDessines], avertissements: [...avertissements] };
+}
+
+/**
+ * L'attendu d'une case, lisible : robot = le code ou la case (comme le corrigé de l'appli),
+ * patron = la face, ou le dessin (la grille `0010/…` ne se lit pas) ; sinon, à la française
+ */
+function attenduLisible(b: {
+	expectedAnswer: string;
+	expectedAnswerLatex?: string;
+	construire?: string;
+}): string {
+	if (b.construire === 'robot') return b.expectedAnswerLatex ?? b.expectedAnswer;
+	if (b.construire === 'patron') {
+		// Faces comptées de 0, dites de 1, comme à l'écran (« Face 3 »)
+		const faces = readFacesAnswer(b.expectedAnswer)?.map((i) => i + 1);
+		if (faces === undefined || faces.length === 0) return 'le patron complet, dessiné';
+		return faces.length === 1 ? `face ${faces[0]}` : `faces ${faces.join(', ')}`;
+	}
+	return toFrenchDecimal(b.expectedAnswer);
 }
 
 /** Programme d'un code de point : ce qui précède le dernier tiret (`1SPE-224` → `1SPE`) */

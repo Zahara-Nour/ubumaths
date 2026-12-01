@@ -8,12 +8,9 @@
 
 _Mis à jour le 2026-12-01, après #3504 — lot clos._
 
-- **État** : outil 108 livré (#3504, mergée), lot `cahier-automatismes` fait, journal archivé · **Prochaine
-  action** : aucune dans ce chantier · **En attente de David** : ⚠️ `pnpm db:migrate` (migration
-  `20261130225701`, seule en attente en prod, 4 conditions réunies) — refusé à la session par le mode auto ; **à
-  jouer AVANT le prochain `deploy:prod`** : le code mergé lit `journal_entry_activities.series_id`, la page de
-  séance du cahier de texte casserait en prod sans la colonne · **Pièges en cours** : la base LOCALE de dev porte
-  déjà la migration (`db:a-jour`) · **Worktree / branche** : retirés par `pr:merger`.
+- **État** : outil 108 livré (#3504, mergée), migration `20261130225701` jouée en prod par David le 2026-12-01,
+  lot `cahier-automatismes` fait, journal archivé · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés par `pr:merger`.
 
 ## 1. Ce qui manque (lu dans le code, 2026-11-30)
 
