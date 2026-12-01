@@ -3,7 +3,7 @@
  * =========================================================================
  *
  * Outil n° 1 (chantier `outil-figure-controles`, phase 0 validée par David le
- * 2026-11-30, `docs/wip/outil-figure-controles-progress.md` § 1a) : sur quadrillage,
+ * 2026-11-30, `docs/archive/wip/outil-figure-controles/outil-figure-controles-progress.md` § 1a) : sur quadrillage,
  * l'élève trace la droite image à la Règle, la demi-droite à l'outil Demi-droite, le
  * cercle au compas ; faux → message, et la correction dessine la droite, la
  * demi-droite et le cercle images.
