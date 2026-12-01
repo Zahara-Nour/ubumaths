@@ -1,0 +1,903 @@
+{
+	"id": "86e43598-c030-41bb-8f06-3db0bbc51d1b",
+	"title": "Interpréter un diagramme circulaire",
+	"description": "Exploiter un diagramme circulaire en pourcentages : la catégorie la plus utilisée, le nombre d'élèves d'une catégorie sur 200",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"statement": "Voici comment viennent au collège ses $200$ élèves.\n\n```circulaire\ntitre: Moyen de transport des 200 élèves du collège\nÀ pied = {{eval:5*a}} %\nVélo = {{eval:5*b}} %\nBus = {{eval:5*c}} %\nVoiture = {{eval:5*d}} %\nétiquettes: pourcentages\n```\n\nQuel moyen de transport est le plus utilisé ?\n\n```choix\nmelanger: non\n- À pied\n- Vélo\n- Bus\n- Voiture\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				},
+				{
+					"name": "b",
+					"expression": "1..10"
+				},
+				{
+					"name": "c",
+					"expression": "1..10"
+				},
+				{
+					"name": "d",
+					"expression": "eval:20-a-b-c"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:a>b && a>c && a>d|0|{{if:b>a && b>c && b>d|1|{{if:c>a && c>b && c>d|2|3}}}}}}"
+				}
+			],
+			"conditions": [
+				"d >= 1",
+				"d <= 10",
+				"(a-b)*(a-b) > 0",
+				"(a-c)*(a-c) > 0",
+				"(a-d)*(a-d) > 0",
+				"(b-c)*(b-c) > 0",
+				"(b-d)*(b-d) > 0",
+				"(c-d)*(c-d) > 0"
+			],
+			"correction": {
+				"steps": [
+					"Le plus utilisé est celui du plus grand secteur, donc du plus grand pourcentage.",
+					"C'est « {{if:r==0|À pied|{{if:r==1|Vélo|{{if:r==2|Bus|Voiture}}}}}} », avec $\\textcolor{{{color:primary.0}}}{{{eval:5*({{if:r==0|{{a}}|{{if:r==1|{{b}}|{{if:r==2|{{c}}|{{d}}}}}}}})}}~\\%}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*({{if:k==1|{{a}}|{{if:k==2|{{b}}|{{if:k==3|{{c}}|{{d}}}}}}}})}}"
+				}
+			],
+			"statement": "Voici comment viennent au collège ses $200$ élèves.\n\n```circulaire\ntitre: Moyen de transport des 200 élèves du collège\nÀ pied = {{eval:5*a}} %\nVélo = {{eval:5*b}} %\nBus = {{eval:5*c}} %\nVoiture = {{eval:5*d}} %\nétiquettes: pourcentages\n```\n\nCombien d'élèves viennent {{if:k==1|à pied|{{if:k==2|à vélo|{{if:k==3|en bus|en voiture}}}}}} ?\n\n$?$ élèves",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				},
+				{
+					"name": "b",
+					"expression": "1..10"
+				},
+				{
+					"name": "c",
+					"expression": "1..10"
+				},
+				{
+					"name": "d",
+					"expression": "eval:20-a-b-c"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["d >= 1", "d <= 10"],
+			"correction": {
+				"steps": [
+					"On lit le pourcentage : ${{eval:5*({{if:k==1|{{a}}|{{if:k==2|{{b}}|{{if:k==3|{{c}}|{{d}}}}}}}})}}~\\%$ des $200$ élèves.",
+					"$1~\\%$ de $200$, c'est $2$ élèves ; donc ${{eval:5*({{if:k==1|{{a}}|{{if:k==2|{{b}}|{{if:k==3|{{c}}|{{d}}}}}}}})}}~\\%$, c'est ${{eval:5*({{if:k==1|{{a}}|{{if:k==2|{{b}}|{{if:k==3|{{c}}|{{d}}}}}}}})}} \\times 2 = \\textcolor{{{color:primary.0}}}{{{eval:10*({{if:k==1|{{a}}|{{if:k==2|{{b}}|{{if:k==3|{{c}}|{{d}}}}}}}})}}}$ élèves."
+				]
+			}
+		},
+		{
+			"statement": "On a relevé l'âge des $1~000$ joueurs d'un jeu en ligne.\n\n```circulaire\ntitre: Âge des 1 000 joueurs\n15 à 19 ans = {{eval:50*k1}}\n20 à 24 ans = {{eval:50*k2}}\n25 à 29 ans = {{eval:50*k3}}\n30 à 34 ans = {{eval:50*k4}}\n35 à 39 ans = {{eval:50*k5}}\n40 à 44 ans = {{eval:50*k6}}\nétiquettes: effectifs\n```\n\nQuel pourcentage des joueurs ont {{if:t==1|${{L}}$ ans et moins|{{if:t==2|moins de ${{eval:L+1}}$ ans|plus de ${{L}}$ ans}}}} ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "k1",
+					"expression": "1..5"
+				},
+				{
+					"name": "k2",
+					"expression": "1..5"
+				},
+				{
+					"name": "k3",
+					"expression": "1..5"
+				},
+				{
+					"name": "k4",
+					"expression": "1..5"
+				},
+				{
+					"name": "k5",
+					"expression": "1..5"
+				},
+				{
+					"name": "k6",
+					"expression": "eval:20-k1-k2-k3-k4-k5"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "L",
+					"expression": "eval:14+5*j"
+				},
+				{
+					"name": "C1",
+					"expression": "eval:k1"
+				},
+				{
+					"name": "C2",
+					"expression": "eval:k1+k2"
+				},
+				{
+					"name": "C3",
+					"expression": "eval:k1+k2+k3"
+				},
+				{
+					"name": "C4",
+					"expression": "eval:k1+k2+k3+k4"
+				},
+				{
+					"name": "C5",
+					"expression": "eval:k1+k2+k3+k4+k5"
+				},
+				{
+					"name": "F",
+					"expression": "{{if:j==1|{{C1}}|{{if:j==2|{{C2}}|{{if:j==3|{{C3}}|{{if:j==4|{{C4}}|{{C5}}}}}}}}}}"
+				},
+				{
+					"name": "Rr",
+					"expression": "eval:20-F"
+				},
+				{
+					"name": "Cj",
+					"expression": "{{if:j==1|{{k1}}|{{if:j==2|{{k2}}|{{if:j==3|{{k3}}|{{if:j==4|{{k4}}|{{k5}}}}}}}}}}"
+				},
+				{
+					"name": "Nx",
+					"expression": "{{if:j==1|{{k2}}|{{if:j==2|{{k3}}|{{if:j==3|{{k4}}|{{if:j==4|{{k5}}|{{k6}}}}}}}}}}"
+				},
+				{
+					"name": "cm",
+					"expression": "{{if:t==3|{{Rr}}|{{F}}}}"
+				},
+				{
+					"name": "ex",
+					"expression": "{{if:t==3|{{Cj}}|{{Nx}}}}"
+				}
+			],
+			"conditions": ["k6 >= 1", "k6 <= 5", "cm != 10", "5*(cm+ex) != 100-5*cm"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*cm}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*(cm+ex)}}",
+							"message": "Regarde bien quelles tranches sont concernées : l'âge cité dans la question est-il compris ou non ?",
+							"label": "Tranche voisine en trop"
+						},
+						{
+							"answer": "{{eval:50*cm}}",
+							"message": "Tu as donné un nombre de joueurs ; on demande quel pourcentage des 1 000 joueurs cela représente.",
+							"label": "Effectif au lieu du pourcentage"
+						},
+						{
+							"answer": "{{eval:100-5*cm}}",
+							"message": "Tu as donné la part des autres joueurs : relis bien ce que demande la question.",
+							"label": "Part complémentaire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~000$ joueurs, c'est $100~\\%$ : donc $50$ joueurs, c'est $5~\\%$.",
+					"Les tranches concernées sont {{if:t==3|celles qui suivent ${{L}}$ ans|celles jusqu'à ${{L}}$ ans}} : en tout ${{eval:50*cm}}$ joueurs.",
+					"$\\dfrac{ {{eval:50*cm}} }{1000}=\\textcolor{{{color:primary.0}}}{{{eval:5*cm}}~\\%}$."
+				]
+			},
+			"hint": "Repère les tranches d'âge qui sont concernées (l'âge cité est-il compris ?), additionne leurs effectifs, puis compare au total des joueurs."
+		},
+		{
+			"statement": "On a demandé à ${{eval:12*m}}$ élèves comment ils viennent au lycée.\n\n```circulaire\nVélo = {{q}}\nAutres moyens = {{eval:4-q}}\nétiquettes: aucune\n```\n\nCombien d'élèves {{if:w==0|viennent à vélo|ne viennent pas à vélo}} ?\n\n$?$ élèves",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..16"
+				},
+				{
+					"name": "q",
+					"expression": "1|3"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:w==0|{{eval:3*q*m}}|{{eval:3*(4-q)*m}}}}"
+				},
+				{
+					"name": "A",
+					"expression": "{{if:w==0|{{eval:3*(4-q)*m}}|{{eval:3*q*m}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{A}}",
+							"message": "Tu as donné l'effectif de l'autre morceau du disque : relis bien la question.",
+							"label": "L'autre morceau"
+						},
+						{
+							"answer": "{{eval:6*m}}",
+							"message": "Regarde bien la part du disque que prend chaque secteur : ce n'est pas la moitié.",
+							"label": "La moitié"
+						},
+						{
+							"answer": "{{eval:4*m}}",
+							"message": "Le disque est partagé en quarts (des angles droits), pas en tiers.",
+							"label": "Le tiers"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le disque entier représente les ${{eval:12*m}}$ élèves. Le secteur « vélo » est {{if:q==1|un angle droit : un quart du disque|trois angles droits : trois quarts du disque}}, les autres moyens {{if:q==1|trois quarts|un quart}}.",
+					"Un quart des élèves, c'est ${{eval:12*m}} \\div 4 = {{eval:3*m}}$ élèves.",
+					"{{if:w==0|Vélo|Autres moyens}} : ${{if:w==0|{{q}}|{{eval:4-q}}}} \\times {{eval:3*m}} = \\textcolor{{{color:primary.0}}}{{{R}}}$ élèves."
+				]
+			},
+			"hint": "Un angle droit est un quart du tour complet. Combien de quarts le secteur demandé occupe-t-il, et combien d'élèves représente un quart du disque ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "8",
+				"d": "4",
+				"r": "2"
+			},
+			"description": "Bus le plus utilisé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "8",
+				"d": "4",
+				"r": "2"
+			},
+			"description": "Erreur : vélo",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "8",
+				"d": "4",
+				"k": "2"
+			},
+			"description": "Vélo : 25 % de 200 = 50",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "8",
+				"d": "4",
+				"k": "2"
+			},
+			"description": "Erreur : le pourcentage recopié",
+			"variationIndex": 1
+		},
+		{
+			"description": "Âges, type 1, tranche 2 : 25 %",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "5",
+				"k4": "1",
+				"k5": "4",
+				"t": "1",
+				"j": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Âges, type 1, tranche 2 : erreur tranche voisine en trop",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "5",
+				"k4": "1",
+				"k5": "4",
+				"t": "1",
+				"j": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien quelles tranches sont concernées : l'âge cité dans la question est-il compris ou non ?"
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "Âges, type 1, tranche 2 : erreur effectif au lieu du pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "5",
+				"k4": "1",
+				"k5": "4",
+				"t": "1",
+				"j": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre de joueurs ; on demande quel pourcentage des 1 000 joueurs cela représente."
+			},
+			"answers": ["250"]
+		},
+		{
+			"description": "Âges, type 1, tranche 2 : erreur part complémentaire",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "5",
+				"k4": "1",
+				"k5": "4",
+				"t": "1",
+				"j": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des autres joueurs : relis bien ce que demande la question."
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Âges, type 2, tranche 3 : 45 %",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "4",
+				"k2": "3",
+				"k3": "2",
+				"k4": "3",
+				"k5": "4",
+				"t": "2",
+				"j": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["45"]
+		},
+		{
+			"description": "Âges, type 2, tranche 3 : erreur tranche voisine en trop",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "4",
+				"k2": "3",
+				"k3": "2",
+				"k4": "3",
+				"k5": "4",
+				"t": "2",
+				"j": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien quelles tranches sont concernées : l'âge cité dans la question est-il compris ou non ?"
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Âges, type 2, tranche 3 : erreur effectif au lieu du pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "4",
+				"k2": "3",
+				"k3": "2",
+				"k4": "3",
+				"k5": "4",
+				"t": "2",
+				"j": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre de joueurs ; on demande quel pourcentage des 1 000 joueurs cela représente."
+			},
+			"answers": ["450"]
+		},
+		{
+			"description": "Âges, type 2, tranche 3 : erreur part complémentaire",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "4",
+				"k2": "3",
+				"k3": "2",
+				"k4": "3",
+				"k5": "4",
+				"t": "2",
+				"j": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des autres joueurs : relis bien ce que demande la question."
+			},
+			"answers": ["55"]
+		},
+		{
+			"description": "Âges, type 3, tranche 1 : 95 %",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "1",
+				"k2": "5",
+				"k3": "3",
+				"k4": "3",
+				"k5": "3",
+				"t": "3",
+				"j": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["95"]
+		},
+		{
+			"description": "Âges, type 3, tranche 1 : erreur tranche voisine en trop",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "1",
+				"k2": "5",
+				"k3": "3",
+				"k4": "3",
+				"k5": "3",
+				"t": "3",
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien quelles tranches sont concernées : l'âge cité dans la question est-il compris ou non ?"
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Âges, type 3, tranche 1 : erreur effectif au lieu du pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "1",
+				"k2": "5",
+				"k3": "3",
+				"k4": "3",
+				"k5": "3",
+				"t": "3",
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre de joueurs ; on demande quel pourcentage des 1 000 joueurs cela représente."
+			},
+			"answers": ["950"]
+		},
+		{
+			"description": "Âges, type 3, tranche 1 : erreur part complémentaire",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "1",
+				"k2": "5",
+				"k3": "3",
+				"k4": "3",
+				"k5": "3",
+				"t": "3",
+				"j": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des autres joueurs : relis bien ce que demande la question."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Âges, type 3, tranche 4 : 45 %",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "3",
+				"k2": "2",
+				"k3": "2",
+				"k4": "4",
+				"k5": "4",
+				"t": "3",
+				"j": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["45"]
+		},
+		{
+			"description": "Âges, type 3, tranche 4 : erreur tranche voisine en trop",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "3",
+				"k2": "2",
+				"k3": "2",
+				"k4": "4",
+				"k5": "4",
+				"t": "3",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien quelles tranches sont concernées : l'âge cité dans la question est-il compris ou non ?"
+			},
+			"answers": ["65"]
+		},
+		{
+			"description": "Âges, type 3, tranche 4 : erreur effectif au lieu du pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "3",
+				"k2": "2",
+				"k3": "2",
+				"k4": "4",
+				"k5": "4",
+				"t": "3",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre de joueurs ; on demande quel pourcentage des 1 000 joueurs cela représente."
+			},
+			"answers": ["450"]
+		},
+		{
+			"description": "Âges, type 3, tranche 4 : erreur part complémentaire",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "3",
+				"k2": "2",
+				"k3": "2",
+				"k4": "4",
+				"k5": "4",
+				"t": "3",
+				"j": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des autres joueurs : relis bien ce que demande la question."
+			},
+			"answers": ["55"]
+		},
+		{
+			"description": "Âges, type 1, tranche 5 : 80 %",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "5",
+				"k2": "3",
+				"k3": "3",
+				"k4": "2",
+				"k5": "3",
+				"t": "1",
+				"j": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["80"]
+		},
+		{
+			"description": "Âges, type 1, tranche 5 : erreur tranche voisine en trop",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "5",
+				"k2": "3",
+				"k3": "3",
+				"k4": "2",
+				"k5": "3",
+				"t": "1",
+				"j": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien quelles tranches sont concernées : l'âge cité dans la question est-il compris ou non ?"
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Âges, type 1, tranche 5 : erreur effectif au lieu du pourcentage",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "5",
+				"k2": "3",
+				"k3": "3",
+				"k4": "2",
+				"k5": "3",
+				"t": "1",
+				"j": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre de joueurs ; on demande quel pourcentage des 1 000 joueurs cela représente."
+			},
+			"answers": ["800"]
+		},
+		{
+			"description": "Âges, type 1, tranche 5 : erreur part complémentaire",
+			"variationIndex": 2,
+			"variables": {
+				"k1": "5",
+				"k2": "3",
+				"k3": "3",
+				"k4": "2",
+				"k5": "3",
+				"t": "1",
+				"j": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des autres joueurs : relis bien ce que demande la question."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Quarts : 48 élèves, secteur de 1/4, secteur : 12",
+			"variationIndex": 3,
+			"variables": {
+				"m": "4",
+				"q": "1",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "Quarts : 48 élèves, secteur de 1/4, secteur, erreur autre morceau",
+			"variationIndex": 3,
+			"variables": {
+				"m": "4",
+				"q": "1",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif de l'autre morceau du disque : relis bien la question."
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "Quarts : 48 élèves, secteur de 1/4, secteur, erreur la moitié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "4",
+				"q": "1",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien la part du disque que prend chaque secteur : ce n'est pas la moitié."
+			},
+			"answers": ["24"]
+		},
+		{
+			"description": "Quarts : 48 élèves, secteur de 1/4, secteur, erreur le tiers",
+			"variationIndex": 3,
+			"variables": {
+				"m": "4",
+				"q": "1",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le disque est partagé en quarts (des angles droits), pas en tiers."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Quarts : 108 élèves, secteur de 3/4, secteur : 81",
+			"variationIndex": 3,
+			"variables": {
+				"m": "9",
+				"q": "3",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["81"]
+		},
+		{
+			"description": "Quarts : 108 élèves, secteur de 3/4, secteur, erreur autre morceau",
+			"variationIndex": 3,
+			"variables": {
+				"m": "9",
+				"q": "3",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif de l'autre morceau du disque : relis bien la question."
+			},
+			"answers": ["27"]
+		},
+		{
+			"description": "Quarts : 108 élèves, secteur de 3/4, secteur, erreur la moitié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "9",
+				"q": "3",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien la part du disque que prend chaque secteur : ce n'est pas la moitié."
+			},
+			"answers": ["54"]
+		},
+		{
+			"description": "Quarts : 108 élèves, secteur de 3/4, secteur, erreur le tiers",
+			"variationIndex": 3,
+			"variables": {
+				"m": "9",
+				"q": "3",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le disque est partagé en quarts (des angles droits), pas en tiers."
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "Quarts : 192 élèves, secteur de 1/4, les autres : 144",
+			"variationIndex": 3,
+			"variables": {
+				"m": "16",
+				"q": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["144"]
+		},
+		{
+			"description": "Quarts : 192 élèves, secteur de 1/4, les autres, erreur autre morceau",
+			"variationIndex": 3,
+			"variables": {
+				"m": "16",
+				"q": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif de l'autre morceau du disque : relis bien la question."
+			},
+			"answers": ["48"]
+		},
+		{
+			"description": "Quarts : 192 élèves, secteur de 1/4, les autres, erreur la moitié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "16",
+				"q": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien la part du disque que prend chaque secteur : ce n'est pas la moitié."
+			},
+			"answers": ["96"]
+		},
+		{
+			"description": "Quarts : 192 élèves, secteur de 1/4, les autres, erreur le tiers",
+			"variationIndex": 3,
+			"variables": {
+				"m": "16",
+				"q": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le disque est partagé en quarts (des angles droits), pas en tiers."
+			},
+			"answers": ["64"]
+		},
+		{
+			"description": "Quarts : 84 élèves, secteur de 3/4, les autres : 21",
+			"variationIndex": 3,
+			"variables": {
+				"m": "7",
+				"q": "3",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["21"]
+		},
+		{
+			"description": "Quarts : 84 élèves, secteur de 3/4, les autres, erreur autre morceau",
+			"variationIndex": 3,
+			"variables": {
+				"m": "7",
+				"q": "3",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif de l'autre morceau du disque : relis bien la question."
+			},
+			"answers": ["63"]
+		},
+		{
+			"description": "Quarts : 84 élèves, secteur de 3/4, les autres, erreur la moitié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "7",
+				"q": "3",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien la part du disque que prend chaque secteur : ce n'est pas la moitié."
+			},
+			"answers": ["42"]
+		},
+		{
+			"description": "Quarts : 84 élèves, secteur de 3/4, les autres, erreur le tiers",
+			"variationIndex": 3,
+			"variables": {
+				"m": "7",
+				"q": "3",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le disque est partagé en quarts (des angles droits), pas en tiers."
+			},
+			"answers": ["28"]
+		}
+	]
+}

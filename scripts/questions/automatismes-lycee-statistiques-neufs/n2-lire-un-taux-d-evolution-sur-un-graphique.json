@@ -1,0 +1,1505 @@
+{
+	"title": "Lire un taux d'évolution sur un graphique",
+	"description": "Lire un taux d'évolution annuel sur une courbe de taux : sens et pourcentage de l'évolution, année de la plus forte baisse, effet de taux positifs qui baissent.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-367"
+	},
+	"variations": [
+		{
+			"statement": "Le graphique donne le taux d'évolution annuel de la population d'une ville : chaque point compare la population d'une année à celle de l'année précédente.\n\n```courbe\nx: {{eval:Y0-1}} ; {{eval:Y0+9}}\ny: -3 ; 5\ngrille: 1 ; 0.5\naxes: x = Année ; y = Taux d'évolution (%)\ntaille: grande\ndescription: Taux d'évolution annuel, en pourcentage, de {{Y0}} à {{eval:Y0+8}}.\ndonnées: ({{eval:Y0+0}} ; {{eval:t0/2;d}}) ; ({{eval:Y0+1}} ; {{eval:t1/2;d}}) ; ({{eval:Y0+2}} ; {{eval:t2/2;d}}) ; ({{eval:Y0+3}} ; {{eval:t3/2;d}}) ; ({{eval:Y0+4}} ; {{eval:t4/2;d}}) ; ({{eval:Y0+5}} ; {{eval:t5/2;d}}) ; ({{eval:Y0+6}} ; {{eval:t6/2;d}}) ; ({{eval:Y0+7}} ; {{eval:t7/2;d}}) ; ({{eval:Y0+8}} ; {{eval:t8/2;d}})\n```\n\nEntre {{eval:Y0+k-1}} et {{eval:Y0+k}}, la population a-t-elle augmenté ou diminué ?\n\n```choix\nmelanger: non\n- Elle a augmenté.\n- Elle a diminué.\n```\n\nDe combien de pour cent ?\n\n$?$ %",
+			"variables": [
+				{
+					"name": "Y0",
+					"expression": "2012..2016"
+				},
+				{
+					"name": "k",
+					"expression": "1..7"
+				},
+				{
+					"name": "t0",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t1",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t2",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t3",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t4",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t5",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t6",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t7",
+					"expression": "-4..8"
+				},
+				{
+					"name": "t8",
+					"expression": "-4..8"
+				},
+				{
+					"name": "r0",
+					"expression": "eval:{{if:k==0|t0|{{if:k==1|t1|{{if:k==2|t2|{{if:k==3|t3|{{if:k==4|t4|{{if:k==5|t5|{{if:k==6|t6|{{if:k==7|t7|t8}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "rp",
+					"expression": "eval:{{if:k==1|t0|{{if:k==2|t1|{{if:k==3|t2|{{if:k==4|t3|{{if:k==5|t4|{{if:k==6|t5|t6}}}}}}}}}}}}"
+				},
+				{
+					"name": "rn",
+					"expression": "eval:{{if:k==1|t2|{{if:k==2|t3|{{if:k==3|t4|{{if:k==4|t5|{{if:k==5|t6|{{if:k==6|t7|t8}}}}}}}}}}}}"
+				}
+			],
+			"conditions": ["r0 != 0", "rp*rp != r0*r0", "rn*rn != r0*r0", "rp*rp != rn*rn"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:r0>0|0|1}}"
+				},
+				{
+					"expectedAnswer": "{{eval:abs(r0)/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:abs(r0)/2;d}}",
+							"message": "Tu as écrit le signe : on dit déjà « augmente » ou « diminue », le pourcentage s'écrit sans signe.",
+							"label": "Signe gardé"
+						},
+						{
+							"answer": "{{eval:abs(rp)/2;d}}",
+							"message": "Tu as lu le point de l'année d'avant : le taux d'une année se lit sur le point de cette année.",
+							"label": "Année précédente lue"
+						},
+						{
+							"answer": "{{eval:abs(rn)/2;d}}",
+							"message": "Tu as lu le point de l'année d'après : le taux d'une année se lit sur le point de cette année.",
+							"label": "Année suivante lue"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de {{eval:Y0+k}} donne le taux d'évolution de la population entre {{eval:Y0+k-1}} et {{eval:Y0+k}} : $$t = {{eval:r0/2;d}}~\\%$$",
+					"{{if:r0>0|Le taux est **positif** : la population **a augmenté**, de $\\textcolor{{{color:primary.0}}}{{{eval:abs(r0)/2;d}}~\\%}$.|Le taux est **négatif** : la population **a diminué**, de $\\textcolor{{{color:primary.0}}}{{{eval:abs(r0)/2;d}}~\\%}$ (on dit « diminue de », sans écrire le signe moins).}}"
+				]
+			},
+			"hint": "Le point de l'année donne le taux entre l'année précédente et cette année. Son signe dit si la population augmente ou diminue ; le sens se dit avec « augmente » ou « diminue », pas avec le signe."
+		},
+		{
+			"statement": "Le graphique donne le taux d'évolution annuel du prix d'un forfait : chaque point compare le prix d'une année à celui de l'année précédente.\n\n```courbe\nx: {{eval:Y0-1}} ; {{eval:Y0+9}}\ny: -3 ; 5\ngrille: 1 ; 0.5\naxes: x = Année ; y = Taux d'évolution (%)\ntaille: grande\ndescription: Taux d'évolution annuel, en pourcentage, de {{Y0}} à {{eval:Y0+8}}.\ndonnées: ({{eval:Y0+0}} ; {{eval:t0/2;d}}) ; ({{eval:Y0+1}} ; {{eval:t1/2;d}}) ; ({{eval:Y0+2}} ; {{eval:t2/2;d}}) ; ({{eval:Y0+3}} ; {{eval:t3/2;d}}) ; ({{eval:Y0+4}} ; {{eval:t4/2;d}}) ; ({{eval:Y0+5}} ; {{eval:t5/2;d}}) ; ({{eval:Y0+6}} ; {{eval:t6/2;d}}) ; ({{eval:Y0+7}} ; {{eval:t7/2;d}}) ; ({{eval:Y0+8}} ; {{eval:t8/2;d}})\n```\n\nEn quelle année la baisse du prix a-t-elle été la plus forte ?\n\n$?$",
+			"variables": [
+				{
+					"name": "Y0",
+					"expression": "2012..2016"
+				},
+				{
+					"name": "p",
+					"expression": "1..7"
+				},
+				{
+					"name": "q",
+					"expression": "0..8"
+				},
+				{
+					"name": "mn",
+					"expression": "-4..-2"
+				},
+				{
+					"name": "mx",
+					"expression": "6..8"
+				},
+				{
+					"name": "u0",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u1",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u2",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u3",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u4",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u5",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u6",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u7",
+					"expression": "-1..5"
+				},
+				{
+					"name": "u8",
+					"expression": "-1..5"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:{{if:p==0|mn|{{if:q==0|mx|u0}}}}"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:{{if:p==1|mn|{{if:q==1|mx|u1}}}}"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:{{if:p==2|mn|{{if:q==2|mx|u2}}}}"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:{{if:p==3|mn|{{if:q==3|mx|u3}}}}"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:{{if:p==4|mn|{{if:q==4|mx|u4}}}}"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:{{if:p==5|mn|{{if:q==5|mx|u5}}}}"
+				},
+				{
+					"name": "t6",
+					"expression": "eval:{{if:p==6|mn|{{if:q==6|mx|u6}}}}"
+				},
+				{
+					"name": "t7",
+					"expression": "eval:{{if:p==7|mn|{{if:q==7|mx|u7}}}}"
+				},
+				{
+					"name": "t8",
+					"expression": "eval:{{if:p==8|mn|{{if:q==8|mx|u8}}}}"
+				}
+			],
+			"conditions": ["(q-p)*(q-p) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:Y0+p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:Y0+q}}",
+							"message": "Tu as pris le point le plus haut : on cherche la plus forte baisse, donc le point le plus bas.",
+							"label": "Point le plus haut"
+						},
+						{
+							"answer": "{{eval:Y0+p-1}}",
+							"message": "Tu as donné l'année d'avant : relis l'année qui est sous le point le plus bas.",
+							"label": "Année d'avant"
+						},
+						{
+							"answer": "{{eval:Y0+p+1}}",
+							"message": "Tu as donné l'année d'après : relis l'année qui est sous le point le plus bas.",
+							"label": "Année d'après"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une baisse correspond à un taux **négatif** : on cherche le point le plus **bas**, sous l'axe des abscisses.",
+					"Le point le plus bas est celui de {{eval:Y0+p}}, avec un taux de ${{eval:mn/2;d}}~\\%$ : la plus forte baisse a eu lieu en $\\textcolor{{{color:primary.0}}}{{{eval:Y0+p}}}$."
+				]
+			},
+			"hint": "Une baisse correspond à un taux négatif. Parmi les points sous l'axe, le plus bas est celui où le prix a le plus baissé."
+		},
+		{
+			"statement": "Le graphique donne le taux d'évolution annuel du nombre d'abonnés d'un club : chaque point compare le nombre d'abonnés d'une année à celui de l'année précédente.\n\n```courbe\nx: {{eval:Y0-1}} ; {{eval:Y0+9}}\ny: -4 ; 5\ngrille: 1 ; 0.5\naxes: x = Année ; y = Taux d'évolution (%)\ntaille: grande\ndescription: Taux d'évolution annuel, en pourcentage, de {{Y0}} à {{eval:Y0+8}}.\ndonnées: ({{eval:Y0+0}} ; {{eval:t0/2;d}}) ; ({{eval:Y0+1}} ; {{eval:t1/2;d}}) ; ({{eval:Y0+2}} ; {{eval:t2/2;d}}) ; ({{eval:Y0+3}} ; {{eval:t3/2;d}}) ; ({{eval:Y0+4}} ; {{eval:t4/2;d}}) ; ({{eval:Y0+5}} ; {{eval:t5/2;d}}) ; ({{eval:Y0+6}} ; {{eval:t6/2;d}}) ; ({{eval:Y0+7}} ; {{eval:t7/2;d}}) ; ({{eval:Y0+8}} ; {{eval:t8/2;d}})\n```\n\nEntre {{eval:Y0+k-1}} et {{eval:Y0+k+2}}, que fait le nombre d'abonnés ?\n\n```choix\nmelanger: non\n- Il augmente chaque année, mais de moins en moins vite.\n- Il diminue chaque année.\n- Il diminue, puis il augmente.\n- On ne peut pas savoir sans connaître sa valeur de départ.\n```",
+			"variables": [
+				{
+					"name": "Y0",
+					"expression": "2012..2016"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "sc",
+					"expression": "0..1"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				},
+				{
+					"name": "u0",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u1",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u2",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u3",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u4",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u5",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u6",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u7",
+					"expression": "-4..8"
+				},
+				{
+					"name": "u8",
+					"expression": "-4..8"
+				},
+				{
+					"name": "ra",
+					"expression": "eval:{{if:sc==0|b+g+h|-(b+g+h)}}"
+				},
+				{
+					"name": "rb",
+					"expression": "eval:{{if:sc==0|b+g|-(b+g)}}"
+				},
+				{
+					"name": "rc",
+					"expression": "eval:{{if:sc==0|b|-b}}"
+				},
+				{
+					"name": "t0",
+					"expression": "eval:{{if:k==0|ra|{{if:k==-1|rb|{{if:k==-2|rc|u0}}}}}}"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:{{if:k==1|ra|{{if:k==0|rb|{{if:k==-1|rc|u1}}}}}}"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:{{if:k==2|ra|{{if:k==1|rb|{{if:k==0|rc|u2}}}}}}"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:{{if:k==3|ra|{{if:k==2|rb|{{if:k==1|rc|u3}}}}}}"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:{{if:k==4|ra|{{if:k==3|rb|{{if:k==2|rc|u4}}}}}}"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:{{if:k==5|ra|{{if:k==4|rb|{{if:k==3|rc|u5}}}}}}"
+				},
+				{
+					"name": "t6",
+					"expression": "eval:{{if:k==6|ra|{{if:k==5|rb|{{if:k==4|rc|u6}}}}}}"
+				},
+				{
+					"name": "t7",
+					"expression": "eval:{{if:k==7|ra|{{if:k==6|rb|{{if:k==5|rc|u7}}}}}}"
+				},
+				{
+					"name": "t8",
+					"expression": "eval:{{if:k==8|ra|{{if:k==7|rb|{{if:k==6|rc|u8}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{sc}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit les taux des trois années : {{eval:Y0+k}} : ${{eval:ra/2;d}}~\\%$ ; {{eval:Y0+k+1}} : ${{eval:rb/2;d}}~\\%$ ; {{eval:Y0+k+2}} : ${{eval:rc/2;d}}~\\%$.",
+					"{{if:sc==0|Ces trois taux sont **positifs** : chaque année, le nombre d'abonnés **augmente**. Le taux baisse, donc il augmente de moins en moins vite, mais il augmente toujours : **Il augmente chaque année, mais de moins en moins vite.**|Ces trois taux sont **négatifs** : chaque année, le nombre d'abonnés **diminue**. Le taux monte, donc il diminue de moins en moins vite, mais il diminue toujours : **Il diminue chaque année.**}}"
+				]
+			},
+			"hint": "Un taux d'évolution compare une année à la précédente : demande-toi ce que dit son signe, avant de regarder si la courbe monte ou descend."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2017 : diminue de 1.5 %",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2014",
+				"k": "3",
+				"t0": "1",
+				"t1": "3",
+				"t2": "-2",
+				"t3": "-3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "2",
+				"t8": "7",
+				"r0": "-3",
+				"rp": "-2",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "1{,}5"]
+		},
+		{
+			"description": "2017 : mauvais sens refusé",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2014",
+				"k": "3",
+				"t0": "1",
+				"t1": "3",
+				"t2": "-2",
+				"t3": "-3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "2",
+				"t8": "7",
+				"r0": "-3",
+				"rp": "-2",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "1.5"]
+		},
+		{
+			"description": "2013 : augmente de 1.5 %",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2012",
+				"k": "1",
+				"t0": "4",
+				"t1": "3",
+				"t2": "5",
+				"t3": "-1",
+				"t4": "2",
+				"t5": "6",
+				"t6": "0",
+				"t7": "8",
+				"t8": "-2",
+				"r0": "3",
+				"rp": "4",
+				"rn": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "1{,}5"]
+		},
+		{
+			"description": "2013 : mauvais sens refusé",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2012",
+				"k": "1",
+				"t0": "4",
+				"t1": "3",
+				"t2": "5",
+				"t3": "-1",
+				"t4": "2",
+				"t5": "6",
+				"t6": "0",
+				"t7": "8",
+				"t8": "-2",
+				"r0": "3",
+				"rp": "4",
+				"rn": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "1.5"]
+		},
+		{
+			"description": "2021 : diminue de 2 %",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2016",
+				"k": "5",
+				"t0": "2",
+				"t1": "5",
+				"t2": "6",
+				"t3": "7",
+				"t4": "1",
+				"t5": "-4",
+				"t6": "-2",
+				"t7": "3",
+				"t8": "5",
+				"r0": "-4",
+				"rp": "1",
+				"rn": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "2"]
+		},
+		{
+			"description": "2021 : mauvais sens refusé",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2016",
+				"k": "5",
+				"t0": "2",
+				"t1": "5",
+				"t2": "6",
+				"t3": "7",
+				"t4": "1",
+				"t5": "-4",
+				"t6": "-2",
+				"t7": "3",
+				"t8": "5",
+				"r0": "-4",
+				"rp": "1",
+				"rn": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "2"]
+		},
+		{
+			"description": "2020 : augmente de 4 %",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2013",
+				"k": "7",
+				"t0": "0",
+				"t1": "1",
+				"t2": "2",
+				"t3": "3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "8",
+				"t8": "4",
+				"r0": "8",
+				"rp": "6",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "4"]
+		},
+		{
+			"description": "2020 : mauvais sens refusé",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2013",
+				"k": "7",
+				"t0": "0",
+				"t1": "1",
+				"t2": "2",
+				"t3": "3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "8",
+				"t8": "4",
+				"r0": "8",
+				"rp": "6",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "4"]
+		},
+		{
+			"description": "Écriture « 1.5 » (point décimal) : acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2014",
+				"k": "3",
+				"t0": "1",
+				"t1": "3",
+				"t2": "-2",
+				"t3": "-3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "2",
+				"t8": "7",
+				"r0": "-3",
+				"rp": "-2",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "1.5"]
+		},
+		{
+			"description": "Écriture fraction 3/2 : forme refusée (un décimal est attendu)",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2014",
+				"k": "3",
+				"t0": "1",
+				"t1": "3",
+				"t2": "-2",
+				"t3": "-3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "2",
+				"t8": "7",
+				"r0": "-3",
+				"rp": "-2",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["1", "\\frac{3}{2}"]
+		},
+		{
+			"description": "Erreur : signe gardé (−1,5)",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2014",
+				"k": "3",
+				"t0": "1",
+				"t1": "3",
+				"t2": "-2",
+				"t3": "-3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "2",
+				"t8": "7",
+				"r0": "-3",
+				"rp": "-2",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le signe : on dit déjà « augmente » ou « diminue », le pourcentage s'écrit sans signe."
+			},
+			"answers": ["1", "-1{,}5"]
+		},
+		{
+			"description": "Erreur : année précédente lue (1)",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2014",
+				"k": "3",
+				"t0": "1",
+				"t1": "3",
+				"t2": "-2",
+				"t3": "-3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "2",
+				"t8": "7",
+				"r0": "-3",
+				"rp": "-2",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point de l'année d'avant : le taux d'une année se lit sur le point de cette année."
+			},
+			"answers": ["1", "1"]
+		},
+		{
+			"description": "Erreur : année suivante lue (2)",
+			"variationIndex": 0,
+			"variables": {
+				"Y0": "2014",
+				"k": "3",
+				"t0": "1",
+				"t1": "3",
+				"t2": "-2",
+				"t3": "-3",
+				"t4": "4",
+				"t5": "5",
+				"t6": "6",
+				"t7": "2",
+				"t8": "7",
+				"r0": "-3",
+				"rp": "-2",
+				"rn": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point de l'année d'après : le taux d'une année se lit sur le point de cette année."
+			},
+			"answers": ["1", "2"]
+		},
+		{
+			"description": "plus forte baisse en 2018",
+			"variationIndex": 1,
+			"variables": {
+				"Y0": "2014",
+				"p": "4",
+				"q": "1",
+				"mn": "-3",
+				"mx": "7",
+				"u0": "0",
+				"t0": "0",
+				"u1": "1",
+				"t1": "7",
+				"u2": "2",
+				"t2": "2",
+				"u3": "3",
+				"t3": "3",
+				"u4": "4",
+				"t4": "-3",
+				"u5": "5",
+				"t5": "5",
+				"u6": "3",
+				"t6": "3",
+				"u7": "2",
+				"t7": "2",
+				"u8": "1",
+				"t8": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2018"]
+		},
+		{
+			"description": "plus forte baisse en 2013",
+			"variationIndex": 1,
+			"variables": {
+				"Y0": "2012",
+				"p": "1",
+				"q": "6",
+				"mn": "-2",
+				"mx": "8",
+				"u0": "2",
+				"t0": "2",
+				"u1": "3",
+				"t1": "-2",
+				"u2": "4",
+				"t2": "4",
+				"u3": "0",
+				"t3": "0",
+				"u4": "1",
+				"t4": "1",
+				"u5": "-1",
+				"t5": "-1",
+				"u6": "5",
+				"t6": "8",
+				"u7": "2",
+				"t7": "2",
+				"u8": "0",
+				"t8": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2013"]
+		},
+		{
+			"description": "plus forte baisse en 2023",
+			"variationIndex": 1,
+			"variables": {
+				"Y0": "2016",
+				"p": "7",
+				"q": "3",
+				"mn": "-4",
+				"mx": "6",
+				"u0": "5",
+				"t0": "5",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "0",
+				"t2": "0",
+				"u3": "4",
+				"t3": "6",
+				"u4": "2",
+				"t4": "2",
+				"u5": "1",
+				"t5": "1",
+				"u6": "3",
+				"t6": "3",
+				"u7": "2",
+				"t7": "-4",
+				"u8": "4",
+				"t8": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2023"]
+		},
+		{
+			"description": "Erreur : année du point le plus haut",
+			"variationIndex": 1,
+			"variables": {
+				"Y0": "2014",
+				"p": "4",
+				"q": "1",
+				"mn": "-3",
+				"mx": "7",
+				"u0": "0",
+				"t0": "0",
+				"u1": "1",
+				"t1": "7",
+				"u2": "2",
+				"t2": "2",
+				"u3": "3",
+				"t3": "3",
+				"u4": "4",
+				"t4": "-3",
+				"u5": "5",
+				"t5": "5",
+				"u6": "3",
+				"t6": "3",
+				"u7": "2",
+				"t7": "2",
+				"u8": "1",
+				"t8": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le point le plus haut : on cherche la plus forte baisse, donc le point le plus bas."
+			},
+			"answers": ["2015"]
+		},
+		{
+			"description": "Erreur : année d'avant",
+			"variationIndex": 1,
+			"variables": {
+				"Y0": "2014",
+				"p": "4",
+				"q": "1",
+				"mn": "-3",
+				"mx": "7",
+				"u0": "0",
+				"t0": "0",
+				"u1": "1",
+				"t1": "7",
+				"u2": "2",
+				"t2": "2",
+				"u3": "3",
+				"t3": "3",
+				"u4": "4",
+				"t4": "-3",
+				"u5": "5",
+				"t5": "5",
+				"u6": "3",
+				"t6": "3",
+				"u7": "2",
+				"t7": "2",
+				"u8": "1",
+				"t8": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'année d'avant : relis l'année qui est sous le point le plus bas."
+			},
+			"answers": ["2017"]
+		},
+		{
+			"description": "Erreur : année d'après",
+			"variationIndex": 1,
+			"variables": {
+				"Y0": "2014",
+				"p": "4",
+				"q": "1",
+				"mn": "-3",
+				"mx": "7",
+				"u0": "0",
+				"t0": "0",
+				"u1": "1",
+				"t1": "7",
+				"u2": "2",
+				"t2": "2",
+				"u3": "3",
+				"t3": "3",
+				"u4": "4",
+				"t4": "-3",
+				"u5": "5",
+				"t5": "5",
+				"u6": "3",
+				"t6": "3",
+				"u7": "2",
+				"t7": "2",
+				"u8": "1",
+				"t8": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'année d'après : relis l'année qui est sous le point le plus bas."
+			},
+			"answers": ["2019"]
+		},
+		{
+			"description": "Le taux (-1,5) écrit à la place de l'année : refusé",
+			"variationIndex": 1,
+			"variables": {
+				"Y0": "2014",
+				"p": "4",
+				"q": "1",
+				"mn": "-3",
+				"mx": "7",
+				"u0": "0",
+				"t0": "0",
+				"u1": "1",
+				"t1": "7",
+				"u2": "2",
+				"t2": "2",
+				"u3": "3",
+				"t3": "3",
+				"u4": "4",
+				"t4": "-3",
+				"u5": "5",
+				"t5": "5",
+				"u6": "3",
+				"t6": "3",
+				"u7": "2",
+				"t7": "2",
+				"u8": "1",
+				"t8": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-1{,}5"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 0",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2014",
+				"k": "2",
+				"sc": "0",
+				"b": "1",
+				"g": "1",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "2",
+				"u4": "5",
+				"t4": "1",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "3",
+				"rb": "2",
+				"rc": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 1 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2014",
+				"k": "2",
+				"sc": "0",
+				"b": "1",
+				"g": "1",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "2",
+				"u4": "5",
+				"t4": "1",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "3",
+				"rb": "2",
+				"rc": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 2 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2014",
+				"k": "2",
+				"sc": "0",
+				"b": "1",
+				"g": "1",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "2",
+				"u4": "5",
+				"t4": "1",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "3",
+				"rb": "2",
+				"rc": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 3 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2014",
+				"k": "2",
+				"sc": "0",
+				"b": "1",
+				"g": "1",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "2",
+				"u4": "5",
+				"t4": "1",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "3",
+				"rb": "2",
+				"rc": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 0",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2012",
+				"k": "6",
+				"sc": "0",
+				"b": "3",
+				"g": "2",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "6",
+				"u7": "1",
+				"t7": "5",
+				"u8": "6",
+				"t8": "3",
+				"ra": "6",
+				"rb": "5",
+				"rc": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 1 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2012",
+				"k": "6",
+				"sc": "0",
+				"b": "3",
+				"g": "2",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "6",
+				"u7": "1",
+				"t7": "5",
+				"u8": "6",
+				"t8": "3",
+				"ra": "6",
+				"rb": "5",
+				"rc": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 2 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2012",
+				"k": "6",
+				"sc": "0",
+				"b": "3",
+				"g": "2",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "6",
+				"u7": "1",
+				"t7": "5",
+				"u8": "6",
+				"t8": "3",
+				"ra": "6",
+				"rb": "5",
+				"rc": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "taux positifs qui baissent : phrase 3 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2012",
+				"k": "6",
+				"sc": "0",
+				"b": "3",
+				"g": "2",
+				"h": "1",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "6",
+				"u7": "1",
+				"t7": "5",
+				"u8": "6",
+				"t8": "3",
+				"ra": "6",
+				"rb": "5",
+				"rc": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 1",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2015",
+				"k": "1",
+				"sc": "1",
+				"b": "2",
+				"g": "1",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-5",
+				"u2": "3",
+				"t2": "-3",
+				"u3": "0",
+				"t3": "-2",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 0 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2015",
+				"k": "1",
+				"sc": "1",
+				"b": "2",
+				"g": "1",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-5",
+				"u2": "3",
+				"t2": "-3",
+				"u3": "0",
+				"t3": "-2",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 2 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2015",
+				"k": "1",
+				"sc": "1",
+				"b": "2",
+				"g": "1",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-5",
+				"u2": "3",
+				"t2": "-3",
+				"u3": "0",
+				"t3": "-2",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 3 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2015",
+				"k": "1",
+				"sc": "1",
+				"b": "2",
+				"g": "1",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-5",
+				"u2": "3",
+				"t2": "-3",
+				"u3": "0",
+				"t3": "-2",
+				"u4": "5",
+				"t4": "5",
+				"u5": "-2",
+				"t5": "-2",
+				"u6": "4",
+				"t6": "4",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 1",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2016",
+				"k": "4",
+				"sc": "1",
+				"b": "1",
+				"g": "2",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "-5",
+				"u5": "-2",
+				"t5": "-3",
+				"u6": "4",
+				"t6": "-1",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 0 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2016",
+				"k": "4",
+				"sc": "1",
+				"b": "1",
+				"g": "2",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "-5",
+				"u5": "-2",
+				"t5": "-3",
+				"u6": "4",
+				"t6": "-1",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 2 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2016",
+				"k": "4",
+				"sc": "1",
+				"b": "1",
+				"g": "2",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "-5",
+				"u5": "-2",
+				"t5": "-3",
+				"u6": "4",
+				"t6": "-1",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "taux négatifs qui montent : phrase 3 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"Y0": "2016",
+				"k": "4",
+				"sc": "1",
+				"b": "1",
+				"g": "2",
+				"h": "2",
+				"u0": "2",
+				"t0": "2",
+				"u1": "-1",
+				"t1": "-1",
+				"u2": "3",
+				"t2": "3",
+				"u3": "0",
+				"t3": "0",
+				"u4": "5",
+				"t4": "-5",
+				"u5": "-2",
+				"t5": "-3",
+				"u6": "4",
+				"t6": "-1",
+				"u7": "1",
+				"t7": "1",
+				"u8": "6",
+				"t8": "6",
+				"ra": "-5",
+				"rb": "-3",
+				"rc": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		}
+	]
+}

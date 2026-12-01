@@ -1,0 +1,1579 @@
+{
+	"id": "98db0948-cb05-4802-9099-e9395541580f",
+	"title": "Interpréter un diagramme en barres",
+	"description": "Exploiter un diagramme en barres : la catégorie la plus choisie, un écart entre deux barres, l'effectif total",
+	"grades": ["5"],
+	"level": 5,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				}
+			],
+			"statement": "On a demandé leur sport préféré aux élèves de 5e.\n\n```barres\ntitre: Sport préféré des élèves de 5e\naxes: Sport ; Élèves\nFootball = {{eval:5*a}}\nBasket = {{eval:5*b}}\nDanse = {{eval:5*c}}\nNatation = {{eval:5*d}}\naxe: 0 à 50, de 5 en 5\n```\n\nQuel sport est le plus choisi ?\n\n```choix\nmelanger: non\n- Football\n- Basket\n- Danse\n- Natation\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				},
+				{
+					"name": "b",
+					"expression": "1..10"
+				},
+				{
+					"name": "c",
+					"expression": "1..10"
+				},
+				{
+					"name": "d",
+					"expression": "1..10"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:a>b && a>c && a>d|0|{{if:b>a && b>c && b>d|1|{{if:c>a && c>b && c>d|2|3}}}}}}"
+				}
+			],
+			"conditions": [
+				"(a-b)*(a-b) > 0",
+				"(a-c)*(a-c) > 0",
+				"(a-d)*(a-d) > 0",
+				"(b-c)*(b-c) > 0",
+				"(b-d)*(b-d) > 0",
+				"(c-d)*(c-d) > 0"
+			],
+			"correction": {
+				"steps": [
+					"Le sport le plus choisi est celui de la barre **la plus haute**.",
+					"C'est {{if:r==0|le football|{{if:r==1|le basket|{{if:r==2|la danse|la natation}}}}}} : $\\textcolor{{{color:primary.0}}}{{{eval:5*({{if:r==0|{{a}}|{{if:r==1|{{b}}|{{if:r==2|{{c}}|{{d}}}}}}}})}}}$ élèves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(b-d)}}"
+				}
+			],
+			"statement": "Voici l'âge des élèves inscrits à l'association sportive.\n\n```barres\ntitre: Âge des élèves de l'association sportive\naxes: Âge (ans) ; Élèves\n11 ans = {{eval:2*a}}\n12 ans = {{eval:2*b}}\n13 ans = {{eval:2*c}}\n14 ans = {{eval:2*d}}\naxe: 0 à 24, de 2 en 2\n```\n\nCombien d'élèves de $12$ ans de plus que d'élèves de $14$ ans ?\n\n$?$ élèves de plus",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12"
+				},
+				{
+					"name": "b",
+					"expression": "1..12"
+				},
+				{
+					"name": "c",
+					"expression": "1..12"
+				},
+				{
+					"name": "d",
+					"expression": "1..12"
+				}
+			],
+			"conditions": ["b - d >= 2"],
+			"correction": {
+				"steps": [
+					"On lit : $12$ ans → ${{eval:2*b}}$ élèves ; $14$ ans → ${{eval:2*d}}$ élèves.",
+					"${{eval:2*b}} - {{eval:2*d}} = \\textcolor{{{color:primary.0}}}{{{eval:2*(b-d)}}}$ élèves de plus."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*(a+b+c+d)}}"
+				}
+			],
+			"statement": "On a demandé leur sport préféré aux élèves de 5e.\n\n```barres\ntitre: Sport préféré des élèves de 5e\naxes: Sport ; Élèves\nFootball = {{eval:5*a}}\nBasket = {{eval:5*b}}\nDanse = {{eval:5*c}}\nNatation = {{eval:5*d}}\naxe: 0 à 50, de 5 en 5\n```\n\nCombien d'élèves ont répondu ?\n\n$?$ élèves",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				},
+				{
+					"name": "b",
+					"expression": "1..10"
+				},
+				{
+					"name": "c",
+					"expression": "1..10"
+				},
+				{
+					"name": "d",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit chaque barre, puis on additionne les effectifs.",
+					"${{eval:5*a}} + {{eval:5*b}} + {{eval:5*c}} + {{eval:5*d}} = \\textcolor{{{color:primary.0}}}{{{eval:5*(a+b+c+d)}}}$ élèves."
+				]
+			}
+		},
+		{
+			"statement": "Voici le nombre d'exercices faits par les élèves d'une classe pendant les vacances.\n\n```barres\ntitre: Exercices faits par les élèves\naxes: Exercices faits ; Élèves\n3 = {{n3}}\n4 = {{n4}}\n5 = {{n5}}\n6 = {{n6}}\n7 = {{n7}}\n8 = {{n8}}\n9 = {{n9}}\n10 = {{n10}}\naxe: 0 à 8, de 1 en 1\n```\n\nCombien d'élèves ont fait {{if:sens==0|au plus|au moins}} ${{s}}$ exercices ?\n\n$?$ élèves",
+			"variables": [
+				{
+					"name": "n3",
+					"expression": "1..6"
+				},
+				{
+					"name": "n4",
+					"expression": "1..6"
+				},
+				{
+					"name": "n5",
+					"expression": "1..6"
+				},
+				{
+					"name": "n6",
+					"expression": "1..6"
+				},
+				{
+					"name": "n7",
+					"expression": "1..6"
+				},
+				{
+					"name": "n8",
+					"expression": "1..6"
+				},
+				{
+					"name": "n9",
+					"expression": "1..6"
+				},
+				{
+					"name": "n10",
+					"expression": "1..6"
+				},
+				{
+					"name": "C3",
+					"expression": "eval:n3"
+				},
+				{
+					"name": "C4",
+					"expression": "eval:n3+n4"
+				},
+				{
+					"name": "C5",
+					"expression": "eval:n3+n4+n5"
+				},
+				{
+					"name": "C6",
+					"expression": "eval:n3+n4+n5+n6"
+				},
+				{
+					"name": "C7",
+					"expression": "eval:n3+n4+n5+n6+n7"
+				},
+				{
+					"name": "C8",
+					"expression": "eval:n3+n4+n5+n6+n7+n8"
+				},
+				{
+					"name": "C9",
+					"expression": "eval:n3+n4+n5+n6+n7+n8+n9"
+				},
+				{
+					"name": "C10",
+					"expression": "eval:n3+n4+n5+n6+n7+n8+n9+n10"
+				},
+				{
+					"name": "T",
+					"expression": "eval:C10"
+				},
+				{
+					"name": "s",
+					"expression": "4..9"
+				},
+				{
+					"name": "sens",
+					"expression": "0|1"
+				},
+				{
+					"name": "Cs",
+					"expression": "{{if:s==3|{{C3}}|{{if:s==4|{{C4}}|{{if:s==5|{{C5}}|{{if:s==6|{{C6}}|{{if:s==7|{{C7}}|{{if:s==8|{{C8}}|{{if:s==9|{{C9}}|{{C10}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "Cp",
+					"expression": "{{if:s==4|{{C3}}|{{if:s==5|{{C4}}|{{if:s==6|{{C5}}|{{if:s==7|{{C6}}|{{if:s==8|{{C7}}|{{C8}}}}}}}}}}}}"
+				},
+				{
+					"name": "ns",
+					"expression": "{{if:s==3|{{n3}}|{{if:s==4|{{n4}}|{{if:s==5|{{n5}}|{{if:s==6|{{n6}}|{{if:s==7|{{n7}}|{{if:s==8|{{n8}}|{{if:s==9|{{n9}}|{{n10}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:sens==0|{{Cs}}|{{eval:T-Cp}}}}"
+				},
+				{
+					"name": "Rs",
+					"expression": "{{if:sens==0|{{eval:Cs-ns}}|{{eval:T-Cs}}}}"
+				},
+				{
+					"name": "Ri",
+					"expression": "{{if:sens==0|{{eval:T-Cp}}|{{Cs}}}}"
+				}
+			],
+			"conditions": [
+				"T >= 20",
+				"T <= 40",
+				"R != Ri",
+				"Rs != Ri",
+				"Rs != ns",
+				"Ri != ns",
+				"ns != R"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{Rs}}",
+							"message": "Regarde l'énoncé : la barre du nombre cité est-elle comprise dans ce qu'on compte ?",
+							"label": "Barre du nombre cité oubliée"
+						},
+						{
+							"answer": "{{Ri}}",
+							"message": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "{{ns}}",
+							"message": "Tu n'as lu qu'une seule barre : il faut additionner toutes celles qui sont concernées.",
+							"label": "Une seule barre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit la hauteur de chaque barre : c'est le nombre d'élèves qui ont fait ce nombre d'exercices.",
+					"« {{if:sens==0|au plus|au moins}} ${{s}}$ exercices » : {{if:sens==0|Les barres de $3$ à ${{s}}$ exercices : ${{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}$|Les barres de ${{s}}$ à $10$ exercices : ${{if:s==4|{{n4}}|{{if:s<4|+{{n4}}}}}}{{if:s==5|{{n5}}|{{if:s<5|+{{n5}}}}}}{{if:s==6|{{n6}}|{{if:s<6|+{{n6}}}}}}{{if:s==7|{{n7}}|{{if:s<7|+{{n7}}}}}}{{if:s==8|{{n8}}|{{if:s<8|+{{n8}}}}}}{{if:s==9|{{n9}}|{{if:s<9|+{{n9}}}}}}{{if:s==10|{{n10}}|{{if:s<10|+{{n10}}}}}}$}}",
+					"${{if:sens==0|{{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}|{{n10}}{{if:s<=9|+{{n9}}}}{{if:s<=8|+{{n8}}}}{{if:s<=7|+{{n7}}}}{{if:s<=6|+{{n6}}}}{{if:s<=5|+{{n5}}}}{{if:s<=4|+{{n4}}}}}}=\\textcolor{{{color:primary.0}}}{{{R}}}$ élèves."
+				]
+			},
+			"hint": "Repère les barres qui sont concernées par « au plus » ou « au moins » (le nombre cité est-il compris ?), puis additionne leurs hauteurs."
+		},
+		{
+			"statement": "Voici le nombre d'exercices faits par les élèves d'une classe pendant les vacances.\n\n```barres\ntitre: Exercices faits par les élèves\naxes: Exercices faits ; Élèves\n3 = {{n3}}\n4 = {{n4}}\n5 = {{n5}}\n6 = {{n6}}\n7 = {{n7}}\n8 = {{n8}}\n9 = {{n9}}\n10 = {{n10}}\naxe: 0 à 8, de 1 en 1\n```\n\nQuelle proportion des élèves ont fait {{if:sens==0|au plus|au moins}} ${{s}}$ exercices ? Donne la réponse sous la forme d'une fraction.\n\n$?$",
+			"variables": [
+				{
+					"name": "n3",
+					"expression": "1..6"
+				},
+				{
+					"name": "n4",
+					"expression": "1..6"
+				},
+				{
+					"name": "n5",
+					"expression": "1..6"
+				},
+				{
+					"name": "n6",
+					"expression": "1..6"
+				},
+				{
+					"name": "n7",
+					"expression": "1..6"
+				},
+				{
+					"name": "n8",
+					"expression": "1..6"
+				},
+				{
+					"name": "n9",
+					"expression": "1..6"
+				},
+				{
+					"name": "n10",
+					"expression": "1..6"
+				},
+				{
+					"name": "C3",
+					"expression": "eval:n3"
+				},
+				{
+					"name": "C4",
+					"expression": "eval:n3+n4"
+				},
+				{
+					"name": "C5",
+					"expression": "eval:n3+n4+n5"
+				},
+				{
+					"name": "C6",
+					"expression": "eval:n3+n4+n5+n6"
+				},
+				{
+					"name": "C7",
+					"expression": "eval:n3+n4+n5+n6+n7"
+				},
+				{
+					"name": "C8",
+					"expression": "eval:n3+n4+n5+n6+n7+n8"
+				},
+				{
+					"name": "C9",
+					"expression": "eval:n3+n4+n5+n6+n7+n8+n9"
+				},
+				{
+					"name": "C10",
+					"expression": "eval:n3+n4+n5+n6+n7+n8+n9+n10"
+				},
+				{
+					"name": "T",
+					"expression": "eval:C10"
+				},
+				{
+					"name": "s",
+					"expression": "4..9"
+				},
+				{
+					"name": "sens",
+					"expression": "0|1"
+				},
+				{
+					"name": "Cs",
+					"expression": "{{if:s==3|{{C3}}|{{if:s==4|{{C4}}|{{if:s==5|{{C5}}|{{if:s==6|{{C6}}|{{if:s==7|{{C7}}|{{if:s==8|{{C8}}|{{if:s==9|{{C9}}|{{C10}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "Cp",
+					"expression": "{{if:s==4|{{C3}}|{{if:s==5|{{C4}}|{{if:s==6|{{C5}}|{{if:s==7|{{C6}}|{{if:s==8|{{C7}}|{{C8}}}}}}}}}}}}"
+				},
+				{
+					"name": "ns",
+					"expression": "{{if:s==3|{{n3}}|{{if:s==4|{{n4}}|{{if:s==5|{{n5}}|{{if:s==6|{{n6}}|{{if:s==7|{{n7}}|{{if:s==8|{{n8}}|{{if:s==9|{{n9}}|{{n10}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:sens==0|{{Cs}}|{{eval:T-Cp}}}}"
+				},
+				{
+					"name": "Rs",
+					"expression": "{{if:sens==0|{{eval:Cs-ns}}|{{eval:T-Cs}}}}"
+				},
+				{
+					"name": "Ri",
+					"expression": "{{if:sens==0|{{eval:T-Cp}}|{{Cs}}}}"
+				},
+				{
+					"name": "G",
+					"expression": "eval:gcd(R,T)"
+				},
+				{
+					"name": "Rn",
+					"expression": "eval:R/G"
+				},
+				{
+					"name": "Td",
+					"expression": "eval:T/G"
+				}
+			],
+			"conditions": ["T >= 20", "T <= 40", "R != Ri", "R != 8", "Ri != 8", "8*Ri != R*T"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{Rn}} }{ {{Td}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{R}}",
+							"message": "Tu as donné un nombre d'élèves : une proportion se compare au nombre total d'élèves.",
+							"label": "Effectif au lieu de la proportion"
+						},
+						{
+							"answer": "\\frac{ {{R}} }{8}",
+							"message": "Le total à prendre est celui des élèves de la classe, pas le nombre de barres du diagramme.",
+							"label": "Nombre de barres au lieu du total"
+						},
+						{
+							"answer": "\\frac{ {{Ri}} }{ {{T}} }",
+							"message": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens.",
+							"label": "Sens inversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La proportion est $\\dfrac{\\text{élèves concernés}}{\\text{élèves en tout}}$. Total : ${{n3}}+{{n4}}+{{n5}}+{{n6}}+{{n7}}+{{n8}}+{{n9}}+{{n10}}={{T}}$ élèves.",
+					"« {{if:sens==0|au plus|au moins}} ${{s}}$ exercices » : {{if:sens==0|les barres de $3$ à ${{s}}$ exercices : ${{n3}}{{if:s>=4|+{{n4}}}}{{if:s>=5|+{{n5}}}}{{if:s>=6|+{{n6}}}}{{if:s>=7|+{{n7}}}}{{if:s>=8|+{{n8}}}}{{if:s>=9|+{{n9}}}}$|les barres de ${{s}}$ à $10$ exercices : ${{if:s==4|{{n4}}|{{if:s<4|+{{n4}}}}}}{{if:s==5|{{n5}}|{{if:s<5|+{{n5}}}}}}{{if:s==6|{{n6}}|{{if:s<6|+{{n6}}}}}}{{if:s==7|{{n7}}|{{if:s<7|+{{n7}}}}}}{{if:s==8|{{n8}}|{{if:s<8|+{{n8}}}}}}{{if:s==9|{{n9}}|{{if:s<9|+{{n9}}}}}}{{if:s==10|{{n10}}|{{if:s<10|+{{n10}}}}}}$}} ; en tout ${{R}}$ élèves.",
+					"$\\dfrac{ {{R}} }{ {{T}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Td}} } }}$ : la proportion est $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{Rn}} }{ {{Td}} }}$."
+				]
+			},
+			"hint": "Calcule d'abord combien d'élèves ont répondu en tout, puis combien sont concernés : la proportion les compare."
+		},
+		{
+			"statement": "Voici les notes sur $10$ des élèves d'une classe à un contrôle.\n\n```barres\ntitre: Notes sur 10 des élèves\naxes: Note ; Élèves\n3 = {{m3}}\n4 = {{m4}}\n5 = {{m5}}\n6 = {{m6}}\n7 = {{m7}}\n8 = {{m8}}\naxe: 0 à 10, de 1 en 1\n```\n\nQuel pourcentage des élèves ont au moins $5$ sur $10$ ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "m3",
+					"expression": "1..6"
+				},
+				{
+					"name": "m4",
+					"expression": "1..6"
+				},
+				{
+					"name": "m5",
+					"expression": "1..6"
+				},
+				{
+					"name": "m6",
+					"expression": "1..6"
+				},
+				{
+					"name": "m7",
+					"expression": "1..6"
+				},
+				{
+					"name": "Tn",
+					"expression": "10|20|25"
+				},
+				{
+					"name": "m8",
+					"expression": "eval:Tn-m3-m4-m5-m6-m7"
+				},
+				{
+					"name": "D",
+					"expression": "eval:Tn-m3-m4"
+				},
+				{
+					"name": "Ds",
+					"expression": "eval:Tn-m3-m4-m5"
+				},
+				{
+					"name": "P",
+					"expression": "eval:100*D/Tn"
+				},
+				{
+					"name": "Ps",
+					"expression": "eval:100*Ds/Tn"
+				},
+				{
+					"name": "Pc",
+					"expression": "eval:100-P"
+				}
+			],
+			"conditions": ["m8 >= 1", "m8 <= 10", "P != 50", "Ps != Pc", "D != P", "D != Pc", "D != Ps"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{P}}",
+					"expectedErrors": [
+						{
+							"answer": "{{D}}",
+							"message": "Tu as donné un nombre d'élèves ; on demande quel pourcentage de la classe cela représente.",
+							"label": "Effectif au lieu du pourcentage"
+						},
+						{
+							"answer": "{{Ps}}",
+							"message": "Regarde bien l'énoncé : la note 5 est-elle comprise dans « au moins 5 » ?",
+							"label": "Note 5 oubliée"
+						},
+						{
+							"answer": "{{Pc}}",
+							"message": "Tu as donné la part des élèves qui ont moins de 5 : relis bien la question.",
+							"label": "Part complémentaire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Total des élèves : ${{m3}}+{{m4}}+{{m5}}+{{m6}}+{{m7}}+{{m8}}={{Tn}}$.",
+					"Au moins $5$ : les notes $5$, $6$, $7$ et $8$, soit ${{m5}}+{{m6}}+{{m7}}+{{m8}}={{D}}$ élèves.",
+					"$\\dfrac{ {{D}} }{ {{Tn}} }=\\textcolor{{{color:primary.0}}}{{{P}}~\\%}$ (${{Tn}}$ élèves : $100\\div {{Tn}}$ pour cent par élève)."
+				]
+			},
+			"hint": "Compte d'abord tous les élèves de la classe, puis ceux qui ont au moins $5$ : « au moins $5$ » comprend-il la note $5$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9",
+				"d": "3",
+				"r": "2"
+			},
+			"description": "Danse la plus choisie",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9",
+				"d": "3",
+				"r": "2"
+			},
+			"description": "Erreur : la moins choisie",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9",
+				"d": "3"
+			},
+			"description": "14 - 6 = 8",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9",
+				"d": "3"
+			},
+			"description": "Erreur : graduations comptées de 1 en 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["115"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9",
+				"d": "3"
+			},
+			"description": "Total : 115",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"c": "9",
+				"d": "3"
+			},
+			"description": "Erreur : une barre oubliée",
+			"variationIndex": 2
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : 9",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : erreur barre oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'énoncé : la barre du nombre cité est-elle comprise dans ce qu'on compte ?"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : erreur sens inversé",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : erreur une seule barre",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as lu qu'une seule barre : il faut additionner toutes celles qui sont concernées."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : 10",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : erreur barre oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'énoncé : la barre du nombre cité est-elle comprise dans ce qu'on compte ?"
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : erreur sens inversé",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : erreur une seule barre",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as lu qu'une seule barre : il faut additionner toutes celles qui sont concernées."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : 17",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["17"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : erreur barre oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'énoncé : la barre du nombre cité est-elle comprise dans ce qu'on compte ?"
+			},
+			"answers": ["14"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : erreur sens inversé",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : erreur une seule barre",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as lu qu'une seule barre : il faut additionner toutes celles qui sont concernées."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : 20",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : erreur barre oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'énoncé : la barre du nombre cité est-elle comprise dans ce qu'on compte ?"
+			},
+			"answers": ["17"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : erreur sens inversé",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : erreur une seule barre",
+			"variationIndex": 3,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as lu qu'une seule barre : il faut additionner toutes celles qui sont concernées."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : 3/7",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{7}"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : fraction non réduite, demi-point",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{9}{21}"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : erreur effectif au lieu de la proportion",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves : une proportion se compare au nombre total d'élèves."
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : erreur nombre de barres",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le total à prendre est celui des élèves de la classe, pas le nombre de barres du diagramme."
+			},
+			"answers": ["\\frac{9}{8}"]
+		},
+		{
+			"description": "Barres, au plus 5, total 21 : erreur sens inversé",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "3",
+				"n5": "4",
+				"n6": "5",
+				"n7": "3",
+				"n8": "2",
+				"n9": "1",
+				"n10": "1",
+				"s": "5",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["\\frac{16}{21}"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : 1/2",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{2}"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : fraction non réduite, demi-point",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{10}{20}"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : erreur effectif au lieu de la proportion",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves : une proportion se compare au nombre total d'élèves."
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : erreur nombre de barres",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le total à prendre est celui des élèves de la classe, pas le nombre de barres du diagramme."
+			},
+			"answers": ["\\frac{10}{8}"]
+		},
+		{
+			"description": "Barres, au moins 7, total 20 : erreur sens inversé",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "1",
+				"n4": "4",
+				"n5": "3",
+				"n6": "2",
+				"n7": "3",
+				"n8": "2",
+				"n9": "2",
+				"n10": "3",
+				"s": "7",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["\\frac{13}{20}"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : 17/20",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{17}{20}"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : erreur effectif au lieu de la proportion",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves : une proportion se compare au nombre total d'élèves."
+			},
+			"answers": ["17"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : erreur nombre de barres",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le total à prendre est celui des élèves de la classe, pas le nombre de barres du diagramme."
+			},
+			"answers": ["\\frac{17}{8}"]
+		},
+		{
+			"description": "Barres, au moins 4, total 20 : erreur sens inversé",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "3",
+				"n4": "3",
+				"n5": "2",
+				"n6": "4",
+				"n7": "2",
+				"n8": "3",
+				"n9": "2",
+				"n10": "1",
+				"s": "4",
+				"sens": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["\\frac{6}{20}"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : 10/11",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{10}{11}"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : fraction non réduite, demi-point",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{20}{22}"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : erreur effectif au lieu de la proportion",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves : une proportion se compare au nombre total d'élèves."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : erreur nombre de barres",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le total à prendre est celui des élèves de la classe, pas le nombre de barres du diagramme."
+			},
+			"answers": ["\\frac{20}{8}"]
+		},
+		{
+			"description": "Barres, au plus 9, total 22 : erreur sens inversé",
+			"variationIndex": 4,
+			"variables": {
+				"n3": "2",
+				"n4": "1",
+				"n5": "5",
+				"n6": "3",
+				"n7": "4",
+				"n8": "2",
+				"n9": "3",
+				"n10": "2",
+				"s": "9",
+				"sens": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté de l'autre côté : « au plus » et « au moins » ne vont pas dans le même sens."
+			},
+			"answers": ["\\frac{5}{22}"]
+		},
+		{
+			"description": "Notes, 10 élèves : 70 %",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "2",
+				"m4": "1",
+				"m5": "3",
+				"m6": "2",
+				"m7": "1",
+				"Tn": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["70"]
+		},
+		{
+			"description": "Notes, 10 élèves : erreur effectif au lieu du pourcentage",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "2",
+				"m4": "1",
+				"m5": "3",
+				"m6": "2",
+				"m7": "1",
+				"Tn": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves ; on demande quel pourcentage de la classe cela représente."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Notes, 10 élèves : erreur note 5 oubliée",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "2",
+				"m4": "1",
+				"m5": "3",
+				"m6": "2",
+				"m7": "1",
+				"Tn": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien l'énoncé : la note 5 est-elle comprise dans « au moins 5 » ?"
+			},
+			"answers": ["40"]
+		},
+		{
+			"description": "Notes, 10 élèves : erreur part complémentaire",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "2",
+				"m4": "1",
+				"m5": "3",
+				"m6": "2",
+				"m7": "1",
+				"Tn": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des élèves qui ont moins de 5 : relis bien la question."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Notes, 20 élèves : 65 %",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "3",
+				"m5": "5",
+				"m6": "2",
+				"m7": "4",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["65"]
+		},
+		{
+			"description": "Notes, 20 élèves : erreur effectif au lieu du pourcentage",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "3",
+				"m5": "5",
+				"m6": "2",
+				"m7": "4",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves ; on demande quel pourcentage de la classe cela représente."
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "Notes, 20 élèves : erreur note 5 oubliée",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "3",
+				"m5": "5",
+				"m6": "2",
+				"m7": "4",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien l'énoncé : la note 5 est-elle comprise dans « au moins 5 » ?"
+			},
+			"answers": ["40"]
+		},
+		{
+			"description": "Notes, 20 élèves : erreur part complémentaire",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "3",
+				"m5": "5",
+				"m6": "2",
+				"m7": "4",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des élèves qui ont moins de 5 : relis bien la question."
+			},
+			"answers": ["35"]
+		},
+		{
+			"description": "Notes, 25 élèves : 76 %",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "2",
+				"m5": "3",
+				"m6": "5",
+				"m7": "3",
+				"Tn": "25"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["76"]
+		},
+		{
+			"description": "Notes, 25 élèves : erreur effectif au lieu du pourcentage",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "2",
+				"m5": "3",
+				"m6": "5",
+				"m7": "3",
+				"Tn": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves ; on demande quel pourcentage de la classe cela représente."
+			},
+			"answers": ["19"]
+		},
+		{
+			"description": "Notes, 25 élèves : erreur note 5 oubliée",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "2",
+				"m5": "3",
+				"m6": "5",
+				"m7": "3",
+				"Tn": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien l'énoncé : la note 5 est-elle comprise dans « au moins 5 » ?"
+			},
+			"answers": ["64"]
+		},
+		{
+			"description": "Notes, 25 élèves : erreur part complémentaire",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "4",
+				"m4": "2",
+				"m5": "3",
+				"m6": "5",
+				"m7": "3",
+				"Tn": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des élèves qui ont moins de 5 : relis bien la question."
+			},
+			"answers": ["24"]
+		},
+		{
+			"description": "Notes, 20 élèves : 85 %",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "1",
+				"m4": "2",
+				"m5": "3",
+				"m6": "2",
+				"m7": "3",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["85"]
+		},
+		{
+			"description": "Notes, 20 élèves : erreur effectif au lieu du pourcentage",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "1",
+				"m4": "2",
+				"m5": "3",
+				"m6": "2",
+				"m7": "3",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre d'élèves ; on demande quel pourcentage de la classe cela représente."
+			},
+			"answers": ["17"]
+		},
+		{
+			"description": "Notes, 20 élèves : erreur note 5 oubliée",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "1",
+				"m4": "2",
+				"m5": "3",
+				"m6": "2",
+				"m7": "3",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde bien l'énoncé : la note 5 est-elle comprise dans « au moins 5 » ?"
+			},
+			"answers": ["70"]
+		},
+		{
+			"description": "Notes, 20 élèves : erreur part complémentaire",
+			"variationIndex": 5,
+			"variables": {
+				"m3": "1",
+				"m4": "2",
+				"m5": "3",
+				"m6": "2",
+				"m7": "3",
+				"Tn": "20"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des élèves qui ont moins de 5 : relis bien la question."
+			},
+			"answers": ["15"]
+		}
+	]
+}
