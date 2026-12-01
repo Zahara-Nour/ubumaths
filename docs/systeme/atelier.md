@@ -1278,7 +1278,9 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   la **première colonne libre** (ni liste, ni cellule, ni titre) ; aucune → « La grille est pleine : vide une
   colonne pour créer une liste. ». `nameColumn` fait d'une colonne remplie une liste (refus de nom
   d'aujourd'hui, `MAX_LISTS`) ; `unnameColumn` supprime la liste (cascade) et **garde les
-  cellules** et le titre, annulable par `undoRemoval`. Supprimer la liste depuis sa carte **vide sa
+  cellules** et le titre, annulable par `undoRemoval` ; les formules versées et celles qui les
+  citent sont recalculées aussitôt (elles s'affichaient vides jusqu'à la saisie suivante, corrigé
+  le 2026-12-01). Supprimer la liste depuis sa carte **vide sa
   colonne**, titre compris (T3).
 - **Titres de colonnes** (T4) : texte libre de 40 caractères au plus (`MAX_TITLE_LENGTH`),
   `titleOf` / `setTitle`, de toute colonne, nommée ou non ; rangés (`grid.titles`, par lettre),
