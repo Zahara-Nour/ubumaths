@@ -6,7 +6,7 @@ status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR A6 écrite et commitée sur sa branche, PAS encore ouverte._
+_Mis à jour le 2026-12-01, PR A6 écrite, commitée et poussée sur sa branche, PAS encore ouverte._
 
 - **État** : A1 à A5 mergées. A5 = #3578 : l'affichage voyage dans la pochette (`pouch`, fermée
   pour la mémoire ; `pouchOf` / `toPouch` dans `atelier/pouch.ts` ; `setPouch` ; une valeur
@@ -14,12 +14,12 @@ _Mis à jour le 2026-12-01, PR A6 écrite et commitée sur sa branche, PAS encor
   morceaux mergé (#3574). Rien de déployé depuis #3540 (aucun `deploy:prod` demandé).
 - **Prochaine action** : finir la PR **A6** (section « PR A6 » en fin de journal : tout y est).
   Écrite, revue (`code-reviewer` Opus : aucune différence de comportement, 3 mineurs corrigés),
-  `check:incremental` 0 erreur, cliquet tenu, suite serveur verte sauf 2 tests chronométrés sous
-  charge (`ci-integration-exclusions`, `ci-lint-fichiers`). **Reste** : rejouer ces 2 tests seuls
-  et `src/lib/object-memory` ; `git merge origin/main` (1 commit de doc de retard) ; à l'écran
-  `pnpm test:verifs atelier-cartes atelier-graphe atelier-geometrie atelier-reciproque
-atelier-annuler` et `pnpm voir "/atelier?f=x^2" --chrome --ordi` ; `pnpm docs:check-a-jour
---depuis origin/main` ; pousser, ouvrir la PR, `pnpm pr:merger <n>`. Puis découper l'étape B.
+  `check:incremental` 0 erreur, cliquet tenu, suite serveur entière verte (2 tests chronométrés
+  tombés sous charge, verts rejoués seuls), 1 005 tests navigateur verts, `origin/main` fusionné
+  (avec la ligne `Doc-inchangée:`), branche POUSSÉE. **Reste** : à l'écran `pnpm test:verifs
+atelier-cartes atelier-graphe atelier-geometrie atelier-reciproque atelier-annuler` et `pnpm
+voir "/atelier?f=x^2" --chrome --ordi` (noter le résultat dans la section « PR A6 ») ; ouvrir
+  la PR ; `pnpm pr:merger <n>`. Puis découper l'étape B.
 - **À dire à David (A6)** : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures directes
   et non une (`reciprocalOn`, `sweep`, unité d'angle) ; **l'unité d'angle est dans le rangement
   prêté — à confirmer, puis l'écrire dans l'ADR 0048** ; l'`Atelier` avance encore le compteur.
