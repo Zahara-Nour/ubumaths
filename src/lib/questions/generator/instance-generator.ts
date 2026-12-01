@@ -1083,6 +1083,13 @@ export function generateInstance(template: QuestionTemplate, seed?: number): Gen
 						message: 'case: est posée automatiquement, retirer cette ligne du bloc'
 					});
 				}
+				// Réglages posés par une série d'automatismes seulement (outil 112), jamais écrits
+				if (header.spec.solution || header.spec.realSize) {
+					errors.unshift({
+						message:
+							'solution: et vraie-grandeur: sont posées par une série d’automatismes, retirer ces lignes du bloc'
+					});
+				}
 				// Faute de frappe dans `verifier:` : vue ici (lecture légère des noms affectés,
 				// `Z = …`), sinon l'élève aurait un « faux » pour une erreur de l'auteur
 				const named = namesAssignedIn(header.figureSource);

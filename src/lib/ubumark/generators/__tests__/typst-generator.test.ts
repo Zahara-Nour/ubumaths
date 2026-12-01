@@ -3426,6 +3426,19 @@ describe('align* : ligne qui commence par \\left', () => {
 	});
 });
 
+describe('convertLatexToTypstMath - Majuscules puis minuscule', () => {
+	// 2026-12-01 : `\\widehat{AOy}` donnait `hat(A Oy)` — `Oy` variable inconnue, le PDF d'une
+	// série d'automatismes (angle à construire) en échec
+	it.each([
+		['\\widehat{AOy}', 'hat(A O y)'],
+		['AOy', 'A O y'],
+		['ABCx', 'A B C x'],
+		['AB', 'A B']
+	])('%s → %s', (latex, typst) => {
+		expect(convertLatexToTypstMath(latex)).toBe(typst);
+	});
+});
+
 describe('convertLatexToTypstMath - Minuscule suivie d’une majuscule', () => {
 	// 2026-09-25 : `kAD^2` donnait `kA D^2` — `kA` variable inconnue qui fait échouer
 	// tout le PDF (corrigé de l'exercice de recherche 709bf53b, carré EFGH).

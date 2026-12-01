@@ -1072,6 +1072,16 @@ export interface ConstructionSpec {
 	 * `checks` vide ; refusé dans un modèle
 	 */
 	masked?: true;
+	/**
+	 * `solution: oui` : corrigé d'une série d'automatismes (outil 112), la construction
+	 * attendue dessinée en vert, à l'écran comme au PDF ; jamais avec `case:`
+	 */
+	solution?: true;
+	/**
+	 * `vraie-grandeur: oui` : série d'automatismes (outil 112, décision A), imprimée à
+	 * 1 unité = 1 cm si elle tient dans la place disponible
+	 */
+	realSize?: true;
 }
 
 /** Une mesure à taper sous la figure : un angle (`mesure AOB`) ou un segment (`mesure AB`) */

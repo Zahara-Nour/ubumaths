@@ -2535,6 +2535,11 @@ function addImplicitMultiplicationSpaces(str: string): string {
 	// `Delta` (majuscule puis minuscules) n'est pas touché ; `sinA` devient `sin A`.
 	protected_ = protected_.replace(/([a-z])(?=[A-Z])/g, '$1 ');
 
+	// Majuscule devant une majuscule suivie d'une minuscule : deux facteurs (`AOy`, angle de
+	// sommet O = `A Oy`, puis `A O y` ci-dessous ; `ADelta` = `A Delta`). Sans cette coupure,
+	// `[A-Z]{2,}` prenait `AO` et laissait `Oy`, variable inconnue → PDF en échec.
+	protected_ = protected_.replace(/([A-Z])(?=[A-Z][a-z])/g, '$1 ');
+
 	// Apply implicit multiplication to remaining content
 	// Match 2+ lowercase letters, uppercase+lowercase (e.g., Delta, Gamma),
 	// or 2+ uppercase letters (e.g., AB, MI - common in geometry)
