@@ -8,13 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3571._
+_Mis à jour le 2026-12-01, après #3573._
 
-- **État** : brouillon N1 en prod (b30c4428) ; PR des migrations ouverte (§ 7) · **Prochaine action** :
-  merge, `migration list --linked`, `db:migrate`, vérifier par MCP, puis relecture dans `/dev/modeles` (§ 8)
-  · **En attente de David** : rien avant la relecture · **Pièges en cours** : le shell
-  exporte `PUBLIC_SUPABASE_URL` distante (`unset` avant `.env.local`) · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-geometrie-rangement`, `chore/automatismes-lycee-geometrie-rangement`.
+- **État** : relecture validée par David (§ 8) ; PR des séries ouverte · **Prochaine action** : après la
+  publication de N1, la relire par MCP, puis clôture (§ 10 de la skill `automatismes`) · **En attente de
+  David** : `garde-niveaux-tags.ts` puis `publier-lot.ts` (simulation, puis `--publier`) ·
+  **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-geometrie-relecture`, `chore/automatismes-lycee-geometrie-relecture`.
 
 ## 1. Cadrage
 
@@ -116,3 +116,17 @@ pour les fonctions : le rollback efface toutes les références des deux points,
 - `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen. Mineurs corrigés : un pluriel en commentaire, ordre
   des rollbacks écrit (niveaux avant rangement). Contenu : 20 variations ajoutées à la fin, aucun HTML, lien
   ni script ; personne ne gagne d'accès.
+- #3573 mergée le 2026-12-01 (merge retenu pendant un `deploy:prod`, relancé après), `migration list --linked` :
+  seules ces trois en attente ; `db:migrate` joué. Vérifié par MCP : b30c4428 brouillon, niveau 2, « calcul
+  de longueurs », sans tag ; les 12 publiés ont 6, 11, 4, 7, 3, 3, 9, 5, 6, 8, 9, 12 variations (+ 20).
+
+## 8. Relecture (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-geometrie-relecture`, branche
+  `chore/automatismes-lycee-geometrie-relecture`.
+- Séries de relecture des 12 publiés complétés, une par niveau, délais des modèles :
+  `scripts/series/{2,3,4,5,6}-relecture-automatismes-geometrie-publies.json` (2, 2, 2, 4 et 2 modèles).
+  `creer-serie` lit la prod même en simulation : refusé au mode auto, commande donnée à David.
+- Brouillon N1 relu par `/dev/modeles?titre=Longueur exacte avec un angle remarquable`.
+- Séries enregistrées par David : 5d66406b (2de), d621811c (3e), f4382af6 (4e), dc58f4b2 (5e), 9d2f1090 (6e).
+- David (2026-12-01) : « je valide ». Verdicts lus en base (MCP) sur les 13 : aucun.
