@@ -3077,6 +3077,14 @@
 		{
 			"code": "2-250",
 			"grade": "T_COMP"
+		},
+		{
+			"code": "2-371",
+			"grade": "T_COMP"
+		},
+		{
+			"code": "2-479",
+			"grade": "T_COMP"
 		}
 	]
 }
