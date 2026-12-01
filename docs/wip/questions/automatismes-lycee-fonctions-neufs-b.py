@@ -2,7 +2,7 @@
 scripts/questions/automatismes-lycee-fonctions-neufs/n3-signes-m-et-p.json (brouillon, jamais publié
 par ce script).
 
-Fiche validée par David (docs/wip/automatismes-lycee-fonctions-fiches.md, § N3). Modèle de Seconde
+Fiche validée par David (docs/archive/wip/automatismes-lycee-fonctions/automatismes-lycee-fonctions-fiches.md, § N3). Modèle de Seconde
 (grades ["2"]), niveau 1, `rangement` {noeud: "Fonctions > Fonctions affines > variations et signe",
 point: "2-348"}, ni theme, ni domain, ni subdomain, ni id. Réglages fixés dès la création
 (couvrir-un-niveau.md § 3 bis) : titre, description, grades, level, delay, status « draft ».

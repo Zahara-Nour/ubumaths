@@ -2,7 +2,7 @@
 scripts/questions/automatismes-lycee-fonctions-publies/ (chantier automatismes-lycee-fonctions :
 fiches P1 à P7, lot A).
 
-Phase 0 : section « Variations de modèles publiés » de docs/wip/automatismes-lycee-fonctions-fiches.md
+Phase 0 : section « Variations de modèles publiés » de docs/archive/wip/automatismes-lycee-fonctions/automatismes-lycee-fonctions-fiches.md
 (validée par le prof). Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de
 leur variation) ; seuls `variations` et `testSpecs` changent, jamais `shared`, `options`, `title`,
 `level`, `grades`.

@@ -1,7 +1,7 @@
 """Écrit N1 et N2 du chantier automatismes-lycee-fonctions dans
 scripts/questions/automatismes-lycee-fonctions-neufs/ (brouillons, jamais publiés par ce script).
 
-Fiches validées par David (docs/wip/automatismes-lycee-fonctions-fiches.md, § Modèles neufs, N1 et N2).
+Fiches validées par David (docs/archive/wip/automatismes-lycee-fonctions/automatismes-lycee-fonctions-fiches.md, § Modèles neufs, N1 et N2).
 Modèles de Seconde : grades ["2"], niveau 1, `rangement` (nœud + point) écrit dans le fichier, ni theme,
 ni domain, ni subdomain, ni id. Forme et règles : docs/pratiques/couvrir-un-niveau.md § 3 bis et § 5 ;
 gabarit : docs/wip/questions/automatismes-lycee-evolutions-neufs.py.

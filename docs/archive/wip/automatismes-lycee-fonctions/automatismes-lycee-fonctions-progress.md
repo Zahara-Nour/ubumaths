@@ -1,24 +1,23 @@
 # Chantier « automatismes-lycee-fonctions » — automatismes officiels du lycée, bloc « fonctions et représentations »
 
 > Quatrième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
 > `automatismes` ; idées reprises d'ailleurs : rubrique « Fonctions et représentations » des automatismes de 1re
-> (codes `1A-F`, 58 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> (codes `1A-F`, 58 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la publication des 3 brouillons._
+_Mis à jour le 2026-12-01, chantier clos._
 
-- **État** : N1, N2, N3 publiés en prod (relus `published` par MCP) ; répartition : 1A-F « publiée », 14
-  réservations levées · **Prochaine action** : fin de l'étape 10 de la skill `automatismes` : sur le go de David,
-  cadrage nouveau versé dans `couvrir-un-niveau.md`, journal archivé dans `docs/archive/wip/<sujet>/` · **En
-  attente de David** : veut-il une fiche d'automatismes pour ce bloc ? go de la clôture · **Pièges en cours** :
-  aucun · **Worktree / branche** : aucun.
+- **État** : bloc « fonctions et représentations » **publié** : 3 modèles neufs (N1, N2, N3), 23 variations sur
+  14 publiés, 6 points de 2de renvoyés dans les listes de 1re et Tle · **Prochaine action** : aucune · **En
+  attente de David** : rien (pas de fiche d'automatismes pour ce bloc) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -131,3 +130,11 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
   (0eb2056b, 1be27ddc, 272665a9) relus `published` par MCP.
 - Répartition : les 14 modèles publiés réservés sont retirés (migration de contenu jouée avec #3559) ; rubrique
   1A-F « publiée (2026-12-01) ». Skill `automatismes` : blocs évolutions et fonctions marqués « (publié) ».
+
+## 10. Clôture (2026-12-01)
+
+- David : **pas de fiche d'automatismes pour ce bloc** ; go de la clôture.
+- Versé dans `couvrir-un-niveau.md` § 3 : renvoi d'un point de 2de absent des listes de 1re et Tle, cas en
+  plus d'une ligne couverte = variation d'un publié (délai gardé), fiche refusée ; § 8 : une série de
+  relecture par niveau. Journal, relevé et fiches archivés ici ; scripts de lot restés dans
+  `docs/wip/questions/`, comme ceux des blocs précédents.

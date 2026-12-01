@@ -116,8 +116,15 @@ ne trouve rien, on relit **chaque ligne du BO**. Skill : `/automatismes` (liste 
   il est ajouté par migration aux sept listes d'automatismes (2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP,
   T_TECHNO). Un modèle neuf ne le porte que s'il est rangé sur son nœud ou sa notion (règle du tag,
   § 9) ; sinon, il va sur un point voisin déjà dans les listes (4-056 pour les calculs de pourcentages).
+- **Point de 2de absent des listes de 1re et Tle** (2-338, 2-453, 2-350, 2-473, 2-439, 2-442 pour les
+  fonctions, chantier `automatismes-lycee-fonctions`, journal dans
+  `docs/archive/wip/automatismes-lycee-fonctions/`) : il est ajouté par migration aux six listes de 1re et
+  Tle (1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP, T_TECHNO), sauf doublon d'un point de 1re qui y est déjà.
+- **Cas en plus d'une ligne déjà couverte** (abscisse fractionnaire, deux images combinées) : variation du
+  modèle publié, pas de point ⚙ ; le délai du modèle reste le sien sauf décision de David (20 s gardées
+  pour `15ddcc75`).
 - **Fiche d'automatismes** (série figée) : un bloc publié est signalé à David, qui décide. Pour
-  le calcul et les proportions, il a répondu non.
+  le calcul, les proportions et les fonctions, il a répondu non.
 
 ## 3 bis. Les outils qui existent déjà
 
@@ -438,7 +445,7 @@ niveau chacune (`idx_question_templates_unique_category`).
 réponses jugées), demandé le 2026-11-20 après un lot validé sur la seule page à cocher. Lui donner
 l'adresse qui montre tout le lot : brouillons → filtre nœud ou point (`?noeud=`, `?point=`) ; modèles
 publiés → série de relecture `scripts/series/<niveau>-relecture-<lot>.json` (50 modèles au plus par
-série), simulée par `scripts/series/creer-serie.ts` puis enregistrée par David (`--publier`), ouverte
+série ; une série n'a qu'un niveau, donc une série par niveau des modèles du lot), simulée par `scripts/series/creer-serie.ts` puis enregistrée par David (`--publier`), ouverte
 par `/dev/modeles?serie=<id>`. Les choix de jugement à trancher (forme refusée, demi-point) s'y testent
 en jouant le modèle.
 
