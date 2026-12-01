@@ -1,11 +1,12 @@
 /**
- * Atelier — une fonction PAR MORCEAUX : `f(x) = x pour x < k, x² pour x ≥ k`.
+ * Atelier — une fonction PAR MORCEAUX : `f(x) = x pour x < k ; x² pour x ≥ k`.
  *
  * Chantier `fonctions-par-morceaux`, PR 2 (phase 0 validée par David le
  * 2026-11-28, journal `docs/wip/fonctions-par-morceaux-progress.md`). Chaque
  * morceau est une formule suivie de « pour » et d'une condition, comme
- * `f(x) = x pour x > 2` (`interval.ts`) ; les morceaux sont séparés par des
- * virgules ; le dernier peut s'écrire « sinon » (Q2).
+ * `f(x) = x pour x > 2` (`interval.ts`) ; les morceaux sont séparés par « ; »
+ * (David, 2026-12-01 : le séparateur de tout l'Atelier) ; la virgule reste lue
+ * quand elle n'est pas entre deux chiffres ; le dernier peut s'écrire « sinon » (Q2).
  *
  * La définition rangée garde TOUTE l'écriture (`x pour x < k, x^2 pour x ≥ k`),
  * relue par `astOf` en un nœud `piecewise` : l'atelier calcule sur l'arbre, la
@@ -54,7 +55,7 @@ export type WrittenPieces =
 // =============================================================================
 
 export const PIECE_WITHOUT_CONDITION =
-	'Chaque morceau a sa condition après « pour », par exemple x^2 pour x ≥ 2 ; seul le dernier peut s’écrire « sinon ».';
+	'Chaque morceau a sa condition après « pour », par exemple x^2 pour x ≥ 2. Seul le dernier peut s’écrire « sinon ».';
 
 export const OTHERWISE_LAST =
 	'« sinon » s’écrit au dernier morceau : il prend tous les nombres que les autres morceaux n’ont pas pris.';
@@ -65,9 +66,19 @@ export const SEQUENCE_PIECES = 'Une suite ne s’écrit pas encore par morceaux 
 
 /** `\begin{cases}` tapé ou collé : les morceaux s'écrivent avec « pour », que la carte relit. */
 export const WRITE_WITH_POUR =
-	'Écris chaque morceau avec « pour », par exemple x pour x < 2, x^2 pour x ≥ 2.';
+	'Écris chaque morceau avec « pour », par exemple x pour x < 2 ; x^2 pour x ≥ 2.';
 
 export const MISSING_FORMULA = 'Il manque la formule d’un morceau, devant « pour » ou « sinon ».';
+
+/**
+ * `x pour x < 2,3x pour x ≥ 2` : la virgule entre deux chiffres est décimale
+ * (règle de tout l'Atelier), jamais relue en séparateur — le refus dit « ; ».
+ *
+ * @param number - Le nombre lu, tel que l'élève le voit (`2,3`)
+ */
+export function decimalCommaBetweenPieces(number: string): string {
+	return `« ${number} » est lu comme un nombre à virgule. Sépare les morceaux avec « ; », par exemple x pour x < 2 ; x^2 pour x ≥ 2.`;
+}
 
 /** « sinon » écrit en mot par MathLive ou par la carte (`\text{ sinon}`). */
 const SINON_AS_TEXT = /\\(?:text|textrm|mathrm|operatorname)\s*\{\s*sinon\s*\}/g;
@@ -75,6 +86,12 @@ const SINON_AS_TEXT = /\\(?:text|textrm|mathrm|operatorname)\s*\{\s*sinon\s*\}/g
 /** « sinon » en fin de morceau : collé à la formule en LaTeX (`x^2sinon`), un mot en texte. */
 const SINON_AT_END_LATEX = /(?<!\\)sinon\s*$/;
 const SINON_AT_END_TEXT = /(?<![A-Za-z\\])sinon\s*$/;
+
+/** « pour » ou « sinon » : le mot d'un morceau (collé à la formule en LaTeX). */
+const PIECE_WORD = /pour|sinon/;
+
+/** Le « ; » d'un ensemble (`[0 ; 2]`, `]0 ; +∞[`) : entre deux crochets, sans mot de morceau. */
+const SET_SEMICOLON = /[[\]](?:(?!pour|sinon)[^[\];])*;(?:(?!pour|sinon)[^[\];])*[[\]]/g;
 
 /** « sinon » tapé dans un champ MathLive, où « sin » devient le sinus dès la 3e lettre. */
 const SINON_AS_SINE = /\\sin\s*o\s*n\s*$/;
@@ -88,13 +105,57 @@ const SINON_AS_SINE = /\\sin\s*o\s*n\s*$/;
  * écriture par morceaux (une seule formule, `x pour x > 2` compris — elle
  * reste celle de `interval.ts`).
  *
- * Une écriture est par morceaux quand une virgule de premier niveau la coupe
- * en plusieurs parties, dont au moins une a sa condition (« pour ») ou finit
- * par « sinon ». La virgule d'un appel (`max(1,2)`), la virgule décimale
- * (`0,5` en texte, `{,}` en LaTeX) ne coupent pas.
+ * Une écriture est par morceaux quand un séparateur de premier niveau (« ; »,
+ * ou une virgule) la coupe en plusieurs parties, dont au moins une a sa
+ * condition (« pour ») ou finit par « sinon ». Le séparateur d'un appel
+ * (`max(1 ; 2)`), celui d'un ensemble (`[0 ; 2]`), la virgule décimale (`0,5`
+ * en texte, `{,}` en LaTeX) ne coupent pas.
+ *
+ * Une virgule décimale n'est jamais relue en séparateur : si c'est elle qui
+ * colle deux morceaux (`x pour x < 2,3x pour x ≥ 2`), le refus le dit
+ * (`decimalCommaBetweenPieces`).
  */
 export function piecesOf(typed: string, mode: ReadingMode): WrittenPieces | null {
-	const parts = topLevelParts(typed, mode);
+	const cuts = topLevelCuts(typed, mode);
+	const separators = cuts.filter((cut) => !cut.decimal);
+	const strict = readParts(partsAt(typed, separators), mode);
+	if (cuts.length === separators.length || isCleanReading(strict)) return strict;
+
+	// Avec les virgules décimales pour séparateurs, davantage de morceaux, tous
+	// bien écrits : c'est une virgule décimale qui les collait
+	const loose = readParts(partsAt(typed, cuts), mode);
+	if (loose === null || !loose.ok || pieceCount(loose) <= pieceCount(strict)) return strict;
+	const glued =
+		cuts.find((cut, i) => {
+			if (!cut.decimal) return false;
+			const start = cuts.slice(0, i).findLast((c) => !c.decimal);
+			const end = cuts.slice(i + 1).find((c) => !c.decimal);
+			const before = typed.slice(start === undefined ? 0 : start.index + start.length, cut.index);
+			const after = typed.slice(cut.index + cut.length, end?.index ?? typed.length);
+			return PIECE_WORD.test(before) && PIECE_WORD.test(after);
+		}) ?? cuts.find((cut) => cut.decimal);
+	if (glued === undefined) return strict;
+	const integer = /\d+$/.exec(typed.slice(0, glued.index))?.[0] ?? '';
+	const decimals = /^\d+/.exec(typed.slice(glued.index + glued.length))?.[0] ?? '';
+	return { ok: false, message: decimalCommaBetweenPieces(`${integer},${decimals}`) };
+}
+
+/**
+ * L'écriture avec ses morceaux séparés par `separator` : la virgule qui
+ * séparait deux morceaux devient « ; » dans le champ de la carte. Une écriture
+ * qui n'est pas par morceaux revient telle quelle.
+ */
+export function withPieceSeparator(typed: string, mode: ReadingMode, separator: string): string {
+	const read = piecesOf(typed, mode);
+	if (read === null || !read.ok) return typed;
+	const separators = topLevelCuts(typed, mode).filter((cut) => !cut.decimal);
+	return partsAt(typed, separators)
+		.map((part) => part.trim())
+		.join(separator);
+}
+
+/** Les parties lues : morceaux, « sinon », ou le refus. `null` : aucune n'est un morceau. */
+function readParts(parts: readonly string[], mode: ReadingMode): WrittenPieces | null {
 	if (parts.length < 2) return null;
 	const sinonAtEnd = mode === 'latex' ? SINON_AT_END_LATEX : SINON_AT_END_TEXT;
 	const read = parts.map((part) => {
@@ -121,6 +182,16 @@ export function piecesOf(typed: string, mode: ReadingMode): WrittenPieces | null
 		} else pieces.push({ body: r.body, condition: r.condition });
 	}
 	return { ok: true, pieces, otherwise };
+}
+
+/** Une lecture sans morceau resté collé : aucune condition ne contient « pour » ni « sinon ». */
+function isCleanReading(read: WrittenPieces | null): boolean {
+	return read !== null && read.ok && !read.pieces.some((p) => PIECE_WORD.test(p.condition));
+}
+
+function pieceCount(read: WrittenPieces | null): number {
+	if (read === null || !read.ok) return 0;
+	return read.pieces.length + (read.otherwise === null ? 0 : 1);
 }
 
 /**
@@ -211,26 +282,50 @@ function comparisonNodeOf(
 	return node?.type === 'relation' ? node : null;
 }
 
+/** Un séparateur de premier niveau ; `decimal` : une virgule de nombre, qui ne sépare pas. */
+interface Cut {
+	readonly index: number;
+	readonly length: number;
+	readonly decimal: boolean;
+}
+
 /**
- * Les parties d'une saisie coupée à ses virgules de premier niveau : hors
- * parenthèses et accolades, jamais une virgule décimale (`0,5` en texte ; en
- * LaTeX, MathLive l'écrit `{,}`, déjà dans une accolade).
+ * Les « ; » et les virgules de premier niveau d'une saisie : hors parenthèses
+ * et accolades, hors d'un ensemble (`[0 ; 2]`, `]0 ; 2[`), jamais une espace
+ * LaTeX (`\,`, `\;`). La virgule décimale (`0,5` en texte ; en LaTeX, MathLive
+ * l'écrit `{,}`) est rendue à part : elle ne sépare pas.
  */
-function topLevelParts(typed: string, mode: ReadingMode): string[] {
-	const parts: string[] = [];
+function topLevelCuts(typed: string, mode: ReadingMode): Cut[] {
+	const inSet = new Set<number>();
+	for (const match of typed.matchAll(SET_SEMICOLON)) {
+		inSet.add(match.index + match[0].indexOf(';'));
+	}
+	const digit = (i: number) => /\d/.test(typed[i] ?? '');
+	const cuts: Cut[] = [];
 	let depth = 0;
-	let start = 0;
 	for (let i = 0; i < typed.length; i++) {
 		const c = typed[i];
-		if (c === '(' || c === '{') depth++;
+		if (c === '{' && depth === 0 && typed.startsWith('{,}', i) && digit(i - 1) && digit(i + 3)) {
+			cuts.push({ index: i, length: 3, decimal: true });
+			i += 2;
+		} else if (c === '(' || c === '{') depth++;
 		else if (c === ')' || c === '}') depth = Math.max(0, depth - 1);
-		else if (c === ',' && depth === 0) {
-			const decimal =
-				mode !== 'latex' && /\d/.test(typed[i - 1] ?? '') && /\d/.test(typed[i + 1] ?? '');
-			if (decimal) continue;
-			parts.push(typed.slice(start, i));
-			start = i + 1;
-		}
+		else if (depth !== 0 || typed[i - 1] === '\\') continue;
+		else if (c === ',') {
+			const decimal = mode !== 'latex' && digit(i - 1) && digit(i + 1);
+			cuts.push({ index: i, length: 1, decimal });
+		} else if (c === ';' && !inSet.has(i)) cuts.push({ index: i, length: 1, decimal: false });
+	}
+	return cuts;
+}
+
+/** La saisie coupée à ces séparateurs. */
+function partsAt(typed: string, cuts: readonly Cut[]): string[] {
+	const parts: string[] = [];
+	let start = 0;
+	for (const cut of cuts) {
+		parts.push(typed.slice(start, cut.index));
+		start = cut.index + cut.length;
 	}
 	parts.push(typed.slice(start));
 	return parts;
