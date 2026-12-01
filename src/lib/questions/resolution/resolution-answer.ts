@@ -99,6 +99,9 @@ type ReadLine =
 
 const DEFAULT_VARIABLE = 'x';
 
+/** Morceaux d'une ligne au plus (`x = a ou x = b ou x = c`) : chacun lance le solveur */
+const MAX_LINE_PARTS = 4;
+
 const INEQUALITIES: ReadonlySet<string> = new Set(['<', '<=', '>', '>=']);
 
 /** Sens contraire (`x ⩾ -3` pour `x ⩽ -3`) */
@@ -218,8 +221,11 @@ function readRelation(text: string, variable: string): RelationNode | null {
  * morceaux seulement pour des égalités (« x = 1 ou x = -2 »)
  */
 function readLine(text: string, variable: string): ReadLine {
+	// Garde de complexité sur la ligne entière, comme pour une ligne sans « ou »
+	if (isAnswerTooComplex(text)) return { ok: false, reason: 'unreadable' };
 	const texts = text.split(OR_SEPARATOR).map((part) => part.trim());
 	if (texts.length === 1 && AND_SEPARATOR.test(text)) return { ok: false, reason: 'and' };
+	if (texts.length > MAX_LINE_PARTS) return { ok: false, reason: 'unreadable' };
 	const parts: RelationNode[] = [];
 	for (const part of texts) {
 		const relation = part ? readRelation(part, variable) : null;
@@ -355,13 +361,22 @@ function unreadableFeedback(
 	line: string,
 	k: number,
 	reason: 'and' | 'unreadable',
-	variable: string
+	variable: string,
+	isInequality: boolean
 ) {
 	if (reason === 'and') return `Ligne ${k} : écris « ou » entre les solutions.`;
 	if (line.split(OR_SEPARATOR).some(hasSeveralEquals)) {
 		return `Ligne ${k} : écris une seule égalité par ligne.`;
 	}
-	return `Je ne peux pas lire la ligne ${k} : écris une équation en ${variable}.`;
+	const kind = isInequality ? 'une inéquation' : 'une équation';
+	return `Je ne peux pas lire la ligne ${k} : écris ${kind} en ${variable}.`;
+}
+
+/** Sens d'une inégalité : « plus petit » (`<`, `⩽`) ou « plus grand » (`>`, `⩾`) */
+function direction(relation: RelationNode['relation']): 'less' | 'greater' | null {
+	if (relation === '<' || relation === '<=') return 'less';
+	if (relation === '>' || relation === '>=') return 'greater';
+	return null;
 }
 
 /**
@@ -395,6 +410,10 @@ export function judgeResolutionAnswer(
 		};
 	}
 	const isInequality = previous.kind === 'region';
+	// Sens de la ligne précédente (l'énoncé d'abord) : le message « sens oublié » ne vaut que
+	// pour une ligne écrite dans le même sens qu'elle
+	let previousDirection =
+		start?.ok && start.parts.length === 1 ? direction(start.parts[0].relation) : null;
 
 	// Chaque ligne est comparée à la précédente. Le jugement s'arrête à la première ligne
 	// fausse ou illisible (la réponse est déjà fausse ; le solveur ne tourne pas pour rien) :
@@ -411,7 +430,8 @@ export function judgeResolutionAnswer(
 					line,
 					marks.length,
 					read.ok ? 'unreadable' : read.reason,
-					variable
+					variable,
+					isInequality
 				),
 				lines: marks
 			};
@@ -419,9 +439,12 @@ export function judgeResolutionAnswer(
 		if (!sameSolutions(previous, solutions)) {
 			marks.push('not-equivalent');
 			const k = marks.length;
-			// Sens oublié : la ligne retournée aurait les bonnes solutions
+			// Sens oublié : la ligne garde le sens de la précédente, et retournée elle aurait les
+			// bonnes solutions (`-2x ⩾ 6` puis `x ⩾ -3`) ; pas pour un sens changé à tort
+			// (`2x > 6` puis `x < 3`) ni hors d'une région
+			const lineDirection = read.parts.length === 1 ? direction(read.parts[0].relation) : null;
 			const flippedSet =
-				read.parts.length === 1 && read.parts[0].relation !== '='
+				previous.kind === 'region' && lineDirection !== null && lineDirection === previousDirection
 					? inequalitySolutions(flipped(read.parts[0]), variable)
 					: null;
 			return {
@@ -435,6 +458,7 @@ export function judgeResolutionAnswer(
 		}
 		marks.push('ok');
 		previous = solutions;
+		previousDirection = read.parts.length === 1 ? direction(read.parts[0].relation) : null;
 	}
 
 	// Lignes exigées : la conclusion, plus les étapes avant elle qui ne sont ni une autre

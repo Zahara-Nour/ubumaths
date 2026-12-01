@@ -1472,7 +1472,12 @@ function resolutionBlankResult(
 			verdicts[0]
 		);
 	});
-	return results.find((result) => !result.isCorrect) ?? results[0];
+	// Le pire verdict : faux ou mal écrit, puis à simplifier (½, `isCorrect` vrai), puis juste
+	return (
+		results.find((result) => !result.isCorrect) ??
+		results.find((result) => result.status === 'unoptimal_form') ??
+		results[0]
+	);
 }
 
 /**

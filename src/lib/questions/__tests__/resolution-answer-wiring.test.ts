@@ -212,7 +212,14 @@ describe('outil 89 : inéquation et produit nul dans toute la chaîne', () => {
 		[['x=1'], produit, 'incorrect'],
 		[['x=\\frac{1}{2}\\text{ ou }x=-2'], produitFraction, 'correct'],
 		[['x=-2\\text{ ou }x=0{,}5'], produitFraction, 'bad_form'],
-		[['x=\\frac{2}{4}\\text{ ou }x=-2'], produitFraction, 'unoptimal_form']
+		[['x=\\frac{2}{4}\\text{ ou }x=-2'], produitFraction, 'unoptimal_form'],
+		// Valeur à simplifier en 2e position : ½ aussi (revue)
+		[['x=1\\text{ ou }x=\\frac{-4}{2}'], produit, 'unoptimal_form'],
+		[
+			['x=3\\text{ ou }x=\\frac{6}{2}'],
+			resolutionBlank({ equation: '(x-3)^2=0', expectedAnswer: 'x=3' }),
+			'unoptimal_form'
+		]
 	] as const)('%j → %s', (lines, blank, status) => {
 		expect(statusOf([...lines], blank)).toBe(status);
 	});

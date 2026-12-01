@@ -8,11 +8,11 @@ status: outil 89 codé, revue en cours, PR à ouvrir
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, outil 89 codé (commit 3a503b6029), avant la PR._
+_Mis à jour le 2026-12-01, outil 89 codé et revu, PR ouverte._
 
 - **État** : phase 0 validée (David : « je te suis » = les 4 recommandations), outil 89 codé,
-  tests verts, rendu vu · **Prochaine action** : corriger la revue `code-reviewer` (opus), PR,
-  `pnpm pr:merger` · **En attente de David** : rien · **Pièges en cours** : `solveInequality` sans
+  tests verts, rendu vu · **Prochaine action** : `pnpm pr:merger` de la PR, puis
+  outil 89 au § 4 « Livré » d'`outils-manquants.md` et clore le lot · **En attente de David** : rien · **Pièges en cours** : `solveInequality` sans
   repli numérique rend `partial` même pour `-2x ⩾ 6` (le laisser par défaut) ; après
   `insert('\text{ ou }')` le curseur restait en mode texte (corrigé : `switchMode math`) ·
   **Worktree / branche** : `../ubumaths-wt-outil-resolution-lignes`, `feat/outil-resolution-lignes`
@@ -87,3 +87,14 @@ des solutions.
   la touche « ou » sans le correctif vue).
 - Vu à l'écran (Playwright, iPhone, compte admin local) : produit nul juste avec la touche « ou »,
   sens oublié (✓ puis ✗ et le message précis), inéquation juste ; 0 erreur de console.
+
+## Revue `code-reviewer` (opus), 2026-12-01, corrigée
+
+- Faux juste : valeur à simplifier en 2e position (`x = 1 ou x = -4/2`) notée 1 point → le pire
+  verdict l'emporte (½).
+- « Sens oublié » annoncé pour un sens changé à tort (`2x > 6` puis `x < 3`) → seulement quand la
+  ligne garde le sens de la précédente, dans une région.
+- Garde de complexité sur la ligne entière, 4 morceaux « ou » au plus.
+- « écris une inéquation » dans une inéquation.
+- Laissés, écrits dans la doc : valeurs répétées acceptées (`x = 2 ou x = 2`, l'affirmation est
+  vraie) ; inéquation dont l'ensemble est un point, vide ou ℝ hors de portée (refusée à l'auteur).

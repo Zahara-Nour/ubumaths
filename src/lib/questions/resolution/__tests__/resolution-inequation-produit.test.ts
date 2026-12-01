@@ -174,3 +174,22 @@ describe('attendue vérifiée par le lanceur de specs', () => {
 		expect(readExpectedResolution('x\\ge -3', INEQUATION).ok).toBe(false);
 	});
 });
+
+describe('revue : messages et gardes', () => {
+	it('sens changé à tort en divisant par 2 : message général, pas « nombre négatif »', () => {
+		const verdict = judge(['2x>6', 'x<3'], { equation: '2x+1>7' });
+		expect(verdict.status).toBe('incorrect');
+		expect(verdict.feedback).toBe("La ligne 2 n'a pas les mêmes solutions que la précédente.");
+	});
+
+	it('ligne illisible dans une inéquation : « écris une inéquation »', () => {
+		expect(judge(['x\\ne 5'], INEQUATION).feedback).toBe(
+			'Je ne peux pas lire la ligne 1 : écris une inéquation en x.'
+		);
+	});
+
+	it('plus de 4 morceaux « ou » : illisible', () => {
+		const line = ['x=1', 'x=-2', 'x=1', 'x=-2', 'x=1'].join('\\text{ ou }');
+		expect(judge([line], PRODUIT).lines).toEqual(['unreadable']);
+	});
+});
