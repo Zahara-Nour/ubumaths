@@ -178,7 +178,7 @@ describe('Seed des points de Tle technologique (points + références)', () => {
 		expect(fixture.version).toBe('2026-10-09.16'); // chemins de l'arbre nettoyé (20261012080000)
 		expect(fixture.points).toHaveLength(92);
 		expect(fixture.points.every((p) => p.grade === 'T_TECHNO')).toBe(true);
-		expect(fixture.references).toHaveLength(136); // + 2-501, 2-502 et 4 renvois (bloc « calcul », automatismes-lycee-calcul), + 2-375 (bloc « proportions », automatismes-lycee-proportions), + 2-366, 2-368, 2-478 (bloc « évolutions », automatismes-lycee-evolutions), + 6 renvois (bloc « fonctions », automatismes-lycee-fonctions)
+		expect(fixture.references).toHaveLength(138); // + 2-501, 2-502 et 4 renvois (bloc « calcul », automatismes-lycee-calcul), + 2-375 (bloc « proportions », automatismes-lycee-proportions), + 2-366, 2-368, 2-478 (bloc « évolutions », automatismes-lycee-evolutions), + 6 renvois (bloc « fonctions », automatismes-lycee-fonctions), + 2-249, 2-250 (bloc « géométrie », automatismes-lycee-geometrie)
 	});
 
 	it('les 92 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
@@ -205,7 +205,7 @@ describe('Seed des points de Tle technologique (points + références)', () => {
 			.sort();
 		const expected = fixture.references.map((r) => `${r.code}|${r.grade}`).sort();
 		expect(actual).toEqual(expected);
-		expect(actual).toHaveLength(136);
+		expect(actual).toHaveLength(138);
 		// Aucune référence ne vise l'ancien seed (grade NULL).
 		expect(refRows.every((r) => pointsById.get(r.point_id)?.grade !== null)).toBe(true);
 		const codes = new Set(actual.map((s) => s.split('|')[0]));

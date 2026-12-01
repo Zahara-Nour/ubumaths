@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la publication des 48 modèles._
+_Mis à jour le 2026-12-01, après #3567._
 
-- **État** : PR 1 (#3549), PR 2 (#3555) et modèles (#3557) mergées ; migrations jouées en prod ; **48 modèles publiés en prod** (vérifié) ; code des PR 1 et 2 **pas en prod**
-- **Prochaine action** : David compose les 22 séries depuis le panier (liste exacte § « Les 22 séries à composer ») ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof
-- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod), puis la composition des 22 séries
-- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section ; `pnpm -s` refusé, écrire `pnpm tsx …`
-- **Worktree / branche** : aucun
+- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise côté élève (#3567) mergées ; 48 modèles publiés en prod ; code des PR 1 à 3 **pas en prod**. Aucun worktree ouvert
+- **Prochaine action** : PR « lien de consultation → bloc » (Q1 de la phase 0 de la PR 3 : la fonction de base qui sert le lien sans compte doit amener le bloc → migration) : nouveau worktree, phase 0 + **question d'accès à David avant tout SQL**. Puis PR 4 = tableau du prof
+- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise) ; composition des 22 séries (§ « Les 22 séries à composer »)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …`
+- **Worktree / branche** : aucun (prochain : `ubumaths-wt-bilan-chapitre-<suite>`)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -544,3 +544,71 @@ Depuis la composition validée (page à cocher) et les 48 modèles neufs. Chapit
 - Variance à partir de la loi
 - Variance par la formule de König-Huygens
 - Écart-type : valeur arrondie
+
+## PR 3 — maîtrise côté élève : phase 0 (validée par David le 2026-12-01, « je te suis »)
+
+Worktree `ubumaths-wt-bilan-chapitre-maitrise`, branche `feat/bilan-chapitre-maitrise`. Les réponses lues sont
+celles de la table des réponses de l'élève (toutes les sources : série, travail libre, révision, contrôle,
+« Réussi » des flash-cards). Aucune migration, aucun accès nouveau : l'élève lit déjà ses propres réponses.
+
+Règle (validée) : pour chaque modèle, on garde la dernière réponse de chaque jour (heure de Paris) ; réussi si
+c'est juste sur les deux derniers jours où il a répondu.
+
+- M1. Carte grise : aucune réponse à aucun modèle de la série. Orange : au moins une réponse, pas tous réussis.
+  Verte : tous réussis.
+- M2. Ronds : les pleins d'abord (`●●●●○○ 4 / 6`), pas dans l'ordre des modèles de la série.
+- M3. Un modèle réussi ailleurs (autre série, travail libre) compte dans toutes les séries qui le contiennent.
+- M4. Plus de 12 modèles différents → une barre remplie à 4/6, avec « 4 / 6 ».
+- M5. Réponses illisibles → cartes sans couleur ni ronds, et « Progression indisponible » sous le titre du bloc.
+
+Questions :
+
+- Q1. Le lien de consultation (sans compte) range encore les séries typées dans leur section. Y amener le bloc
+  demande de changer la fonction de base qui sert ce lien (migration). Proposé : PR à part, après celle-ci.
+- Q2. M1 à M5 te conviennent-ils ?
+
+Réponses : M1 à M5 tels quels (seuil de M4 vérifié à l'écran, baissé si 12 ronds débordent sur iPhone) ;
+Q1 → PR à part, après celle-ci.
+
+## PR 3 — avancement (2026-12-01)
+
+- `src/lib/server/series-mastery.ts` : `templateMastery` (règle des deux derniers jours, jour de Paris
+  `schoolDay`), `seriesMastery` (chaque modèle une fois), `readStudentMastery` (traces de l'élève, par lots et
+  pages, `null` si illisibles) ; `ChapterSeries.templateIds` ; `ChapterCheckBlock` : couleur, ronds, barre,
+  « Progression indisponible ». Aucune migration.
+- Vu à l'écran (`pnpm voir --chrome`, iPhone et iPhone SE, base locale, réponses fictives d'`eleve01`
+  ajoutées puis retirées) : vert, orange, gris, M3 (un modèle réussi allume deux séries). **M4 : 12 ronds
+  débordent sur iPhone SE → seuil baissé à 10** (10 ronds tiennent, le compte passe à la ligne ; barre à 11).
+- Contraste : jetons `success` (#a3d651, ~1,7:1) et `warning` (~3,2:1) trop clairs pour du petit texte →
+  texte en `green-700` / `amber-700`, bordures en jetons.
+
+## PR 3 — revue (code-reviewer, 2026-12-01)
+
+Aucun bloquant (règle, jour de Paris, pagination, RLS `skill_attempts_select_own`, Svelte vérifiés). À faire :
+
+- Faux client de `series-mastery.test.ts` : asserter `.not('success','is',null)` et un cas de plus de 1000 lignes (pagination).
+- `aria-hidden` sur la barre (`role="progressbar"` répète « 4 / 6 » juste à côté) — ou retirer le rôle.
+- Facultatif : `templateIds` lus aussi pour les séries sans lien ; lecture sans borne de date (agrégat SQL plus tard si lent).
+- Écarté : `loadCheckMastery` en séquence — il dépend des séries lues, il ne peut pas entrer dans le `Promise.all`.
+
+## PR 3 — revue (security-auditor, 2026-12-01)
+
+Aucun finding bloquant ni élevé : identité = `requireRole`, client de l'élève sous RLS (`skill_attempts_select_own`),
+au navigateur seulement `{mastered, total, started}` par série, UUID tronqué dans les journaux. Aucun accès gagné ni perdu.
+
+- **Question pour David** : les réponses d'un **contrôle** comptent (règle « toute réponse compte »). Si un jour un
+  contrôle cache ses résultats jusqu'à ce que le prof les publie, la carte qui passe au vert laisserait deviner le
+  verdict. Aujourd'hui aucun réglage ne cache les résultats d'un contrôle (rien trouvé en base). Recommandation :
+  garder tel quel, le noter dans la doc. **Validé par David le 2026-12-01 (« ok ») → ajouter la phrase dans
+  `docs/systeme/cours-et-chapitres.md` (§ Maîtrise de l'élève) avec les corrections.**
+- Mineur : passer l'UUID en argument du journal plutôt que dans le message.
+
+## PR 3 — corrections après revue (2026-12-01)
+
+- Faux client de `series-mastery.test.ts` : asserte `.not('success', 'is', null)` et pagine comme PostgREST ;
+  cas de 1002 réponses (deux pages lues, les deux jours justes de la page 2 font foi).
+- Barre de M4 : `role="progressbar"` retiré, `aria-hidden` (« 4 / 11 » est lu à côté) ; repère de test `data-bar`.
+- Journal : identifiant de l'élève passé en argument, plus dans le message.
+- Doc `cours-et-chapitres.md` : les réponses d'un contrôle comptent (validé), à écarter si un jour un contrôle
+  cache ses résultats.
+- Facultatifs de la revue non faits : `templateIds` des séries sans lien, lecture sans borne de date.

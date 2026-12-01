@@ -251,6 +251,9 @@ fois (5 réussites d'affilée, 3 erreurs sur une même notion) : `TestInteractiv
 **Série de chapitre** (`chapter_series`, `chapter-series.ts`) : un chapitre de « Mon cours » pointe une
 série du prof sous la forme `flash` (défaut) ou `interactive` ; l'élève la lance comme une séance libre.
 `findOngoingEvaluation` prévient le prof quand la même série sert un contrôle non terminé (Q129).
+`toChapterSeries` rend aussi les modèles de la série, chacun une fois (`templateIds`) : la page élève
+en tire la maîtrise des séries du bloc « Je vérifie que j'ai compris »
+([cours-et-chapitres.md](cours-et-chapitres.md)).
 
 ## Le contrôle (noté)
 

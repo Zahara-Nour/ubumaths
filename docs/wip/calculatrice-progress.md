@@ -1,0 +1,121 @@
+# Calculatrice de Chiphre — journal de chantier
+
+> Session `calc`, ouverte le 2026-12-01. Pas de worktree : rien n'est codé, le code viendra après
+> l'étape D du chantier [`registre-reference`](registre-reference-progress.md).
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-01, journal ouvert._
+
+- **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
+  plein de choses à choisir ensemble »). Cinq choix tranchés (§ Décisions).
+- **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
+  question à la fois** ; en cours : n° 2, son allure.
+- **En attente de David** : la réponse à la question en cours.
+- **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
+  la session `registre-reference` (elle le note dans son journal, § « Message de la session
+  « calc » »).
+- **Worktree / branche** : aucun.
+
+---
+
+## Le besoin (David, 2026-12-01)
+
+Une calculatrice à nous, qu'on puisse par exemple mettre dans un modèle de question pour que
+l'élève s'en serve. Elle doit être :
+
+- **modulable** : on choisit telles fonctionnalités pour tel modèle de question ;
+- **belle** graphiquement ;
+- disponible en **deux modèles**, collège et lycée ;
+- **ergonomique** : fonctionnalités faciles à trouver et à utiliser ;
+- d'une **qualité excellente pour le tracé des courbes**.
+
+Référence du commerce : la **NumWorks** (facile, puissante). Esprit : un **mini Atelier** centré sur
+ce que les élèves utilisent régulièrement en cours, sans fonctionnalité inutile. À faire : la
+liste explicite des fonctionnalités par modèle, les réglages, un fonctionnement par applications
+comme la NumWorks ou non. Effort maximal sur la ligne de saisie : une saisie MathLive comme celle de
+l'Atelier, pour des maths bien écrites.
+
+## Déjà tranché ailleurs (ne pas reposer)
+
+- **D1 de `registre-reference`** : le registre des commandes donne la réponse brute, la même pour
+  l'Atelier, `pnpm math` et la calculatrice ; l'outil l'habille, ne la remplace jamais.
+- **[ADR 0048](../adr/0048-calcul-memoire-outils-trois-etages.md)** : la calculatrice a SA mémoire
+  des objets (même code que l'Atelier, son propre contenu) ; elle n'ajoute que touches et écran.
+  Elle prête à sa mémoire un tableau que son écran suit.
+- **[ADR 0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)** : la mémoire connaît
+  six genres ; la calculatrice dit lesquels elle accepte (elle peut refuser `A = (1 ; 2)`).
+- **Q4 de `registre-reference`** : les commandes de noms (définir, effacer) restent au registre,
+  pour la calculatrice. La virgule se pose à l'affichage.
+
+## Décisions (2026-12-01)
+
+1. **Les étapes restent à l'Atelier seul** (D3 confirmé). Raison : dans une question, des étapes
+   feraient l'exercice à la place de l'élève ; une calculatrice donne un résultat. Piste laissée
+   ouverte : « Ouvrir dans l'Atelier » sur une page publique, jamais dans une question.
+2. **Statistiques, probabilités (dont la binomiale) et tableau de valeurs sont indispensables.**
+   Ils devront descendre au registre (Q1 de `registre-reference` les gardait dans l'Atelier). On
+   attend l'avancement de `registre-reference`, qui le fera confirmer avant de découper son étape C.
+3. **Deux modèles, un seul moteur, deux préréglages** (« je confirme deux modèles sur un seul
+   moteur avec deux préréglages »). Collège et Lycée sont deux listes de fonctions toutes faites ;
+   le prof part d'un préréglage et retire ou ajoute. Pas de règles de calcul propres au collège :
+   ce qui change selon le niveau est un réglage (angles en degrés au collège…). Élargit « calculatrice
+   graphique de niveau lycée » du journal de `registre-reference`.
+4. **Un module « résoudre » est possible au collège** (intérêt à voir) : la calculatrice habille
+   la réponse du registre (`S = {3}` → `x = 3`, `S = ]−∞ ; 3[` → `x < 3`). Vérifié le
+   2026-12-01 : `parseStudentDomainPieces` lit déjà les `answer` de `.résoudre` en LaTeX
+   (fractions, racines, ln, réunions, ∅) une fois « S = » ôté, et `formatCondition` les réécrit en
+   conditions ; seul défaut, un point isolé écrit `3 ≤ x ≤ 3` au lieu de `x = 3`. Rien à changer
+   au registre ; l'écriture des réponses de `.résoudre` devient un contrat (dit à
+   `registre-reference`).
+5. **Où elle vit : dans un modèle de question ET sur une page publique `/calculatrice`**, seulement
+   (« seulement a et b »). Dans une question, le prof l'active avec les fonctions de son choix
+   (bouton « Calculatrice » sous l'énoncé). La page publique sert les devoirs à la maison. Écartés :
+   un réglage « calculatrice autorisée » pour toute une série ou évaluation ; les fiches papier.
+
+## Choix à faire (un par un, avec David)
+
+1. ~~Où vit la calculatrice~~ → décision 5.
+2. **Son allure** : machine dessinée (écran + clavier, façon NumWorks) ou petite appli (champ,
+   boutons, onglets) ? Sur téléphone ?
+3. **Applications façon NumWorks** (Calculs, Fonctions, Suites, Statistiques, Probabilités…) ou un
+   seul écran ?
+4. **Ce que le prof règle dans un modèle** : applications entières ou fonctions une à une
+   (exemple : Pythagore avec √ mais sans le solveur) ?
+5. **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
+   niveau, [guides-calculatrices-taches.md](guides-calculatrices-taches.md) et
+   [guides-calculatrices-progress.md](guides-calculatrices-progress.md) § Liste des tâches) ;
+   graphique au collège ou non.
+6. **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
+   Complétion, modèles à trous, rappel ↑ ↓ ?
+7. **Exact, approché ou les deux** (comme la NumWorks : √8 = 2√2 ≈ 2,83) ?
+8. **Les réglages** : degrés / radians, nombre de chiffres, notation scientifique, mode examen…
+   lesquels à l'élève, lesquels au prof ?
+9. **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
+   prof (données d'élèves, RGPD) ?
+10. **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
+
+Questions laissées par `registre-reference` « pour la calculatrice » :
+
+- `f` définie, l'élève tape `f(x) = 0` : f est remplacée par 0 (comme l'Atelier). Prévenir, ou lire
+  la ligne comme une équation quand f existe ?
+- « On peut simplifier davantage pour x ≠ 0 » : dite par le registre (donc la calculatrice) ou
+  l'Atelier seul ? (Q-H1)
+- Premier terme d'une suite par récurrence : l'Atelier le règle sur la carte, la calculatrice n'a
+  pas de carte.
+
+## Ce qu'on reprend des essais passés
+
+**L'ancienne `/calc`** (retirée le 2026-10-25, chantier
+[`retrait-calc`](../archive/wip/retrait-calc-progress.md) ; code complet dans `518139d664^`) :
+un seul champ, calcul ou commande ; sous chaque réponse « Tracer », « Étapes », « Copier » ; clavier
+en deux temps (rangée scientifique sin, cos, ln, √, π…, puis « Plus ») ; ↑ ↓ pour rappeler.
+
+**La console de l'Atelier** ([atelier.md](../systeme/atelier.md) § La console déroulante,
+§ Réglages et écriture mathématique) : écriture mathématique MathLive ; le premier mot décide
+(« résoudre … » sans point) ; modèles à trous (« intégrer ▢ de ▢ à ▢ ») ; complétion dès les
+premières lettres ; refus qui expliquent (« écris ln(x) avec des parenthèses ») ; clavier virtuel à
+onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléphone.
+
+**Déjà dans Chiphre** : le simulateur Upsilon (`/upsilon`, `iframe`) ; les guides calculatrices
+(NumWorks pilote, masqués en prod) ; le simulateur NumWorks compilé (`extern/numworks-epsilon`).

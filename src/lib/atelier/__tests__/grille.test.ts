@@ -267,6 +267,27 @@ describe('nommer une colonne, retirer son nom', () => {
 		expect(a.cell(A, 2)).toBe('15');
 	});
 
+	it('retirer le nom garde la valeur des formules de la colonne, et de celles qui les citent', () => {
+		const a = new Atelier();
+		a.editCells([
+			{ column: A, row: 1, text: '3' },
+			{ column: A, row: 2, text: '=A1+1' },
+			{ column: A + 1, row: 1, text: '=A2*2' }
+		]);
+		a.nameColumn(A, 'L');
+
+		const unnamed = a.unnameColumn(A);
+		if (!unnamed.ok) throw new Error(unnamed.message);
+
+		expect(a.cell(A, 2)).toBe('=A1+1');
+		expect(a.cellValue(A, 2)).toMatchObject({ kind: 'number', value: 4 });
+		expect(a.cellValue(A + 1, 1)).toMatchObject({ kind: 'number', value: 8 });
+		// Le toast « Annuler » défait toujours ce retrait : rien d'autre n'a compté
+		expect(a.undoRemoval(unnamed)).toBe(true);
+		expect(a.columnOf('L')).toBe(A);
+		expect(a.cellValue(A + 1, 1)).toMatchObject({ kind: 'number', value: 8 });
+	});
+
 	it('« Annuler » après le retrait du nom remet la liste, sans doubler les cellules', () => {
 		const a = new Atelier();
 		a.create({ kind: 'list', name: 'L', definition: '12 ; 15' });

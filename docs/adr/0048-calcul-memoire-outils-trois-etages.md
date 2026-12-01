@@ -91,6 +91,11 @@ ou approché, l'unité d'angle. Jamais une couleur, une carte ou un tracé.
   l'étape A du chantier, comme un autre garde l'absence d'écran dans le module. Écarté : la
   mémoire garde sa liste et l'outil la recopie — deux listes à tenir d'accord, et le suivi objet
   par objet à réécrire dans chaque outil à écran.
+  Depuis l'étape A3 (validé par David le 2026-12-01 : « oui »), le rangement prêté porte aussi la
+  grille — cellules sans nom, titres, valeurs des formules — et **les entrées des colonnes
+  nommées** (`listEntries`) : la grille les relit à chaque cellule affichée, et un outil à écran
+  les garde d'un changement à l'autre au lieu de laisser chaque cellule suivre tous les objets.
+  Un outil sans écran les calcule à la demande (`listEntriesOf`).
 - Reste inchangé : les étapes de résolution vivent dans l'Atelier (D3 du chantier) ; statistiques,
   lois, `.tabuler`, `.relever` aussi (Q1), avec leurs listes.
 - **Ouvert, à étudier avant le code** : les liens traversent les genres d'objets (un point sur une

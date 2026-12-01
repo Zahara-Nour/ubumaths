@@ -8,11 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR de référentiel en revue._
+_Mis à jour le 2026-12-01, après #3565._
 
-- **État** : phase 0 validée, PR de référentiel en revue (§ 5) · **Prochaine action** : PR, merge, `db:migrate`, puis gros lot
+- **État** : renvois en prod (#3565), exports du lot faits (§ 6) · **Prochaine action** : gros lot (agents, un script
+  chacun) dans le worktree `-lot`
   · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie`, `feat/automatismes-lycee-geometrie`.
+  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
+  `feat/automatismes-lycee-geometrie-lot`.
 
 ## 1. Cadrage
 
@@ -59,4 +61,19 @@ Worktree `../ubumaths-wt-automatismes-lycee-geometrie`, branche `feat/automatism
 « présents, non archivés, sans référence », rollback en commentaire. Prod relue par MCP avant : les deux points
 actifs, dans aucune liste. Test `automatismes-lycee-geometrie-renvois.test.ts` vu rouge sans l'`insert` (2
 échecs), vert avec ; fixtures des sept seeds, compteurs 1gen 161 → 163, ttechno 136 → 138. Intégration ciblée :
-9 fichiers, 42 tests verts. Revues `security-auditor` et `code-reviewer` en cours.
+9 fichiers, 42 tests verts. Revues : `security-auditor` (0 bloquant, 0 moyen ; mineur laissé tel quel, comme
+pour les fonctions : le rollback efface toutes les références des deux points, dit en commentaire) et
+`code-reviewer` (aucun finding).
+
+#3565 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente, relevé par `migration list
+--linked`), 14 renvois vérifiés en prod par MCP (2-249 et 2-250 dans les sept listes).
+
+## 6. Gros lot (commencé le 2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-geometrie-lot`, branche `feat/automatismes-lycee-geometrie-lot`.
+- Douze publiés réservés dans `idees-ailleurs-repartition.md` (3a29d38eaf) et exportés de prod (lecture seule,
+  nombres de variations identiques à la prod) : `scripts/questions/automatismes-lycee-geometrie-publies/`
+  (commit 3ae6bc99d4, non poussé). ⚠️ Export : une lecture Supabase s'arrête à 1 000 lignes ; filtrer par plage
+  d'id, pas sur tous les publiés.
+- Reste : rangement de N1 (relevé MCP du nœud de la trigonométrie de 3e), agents `pedagogy-expert` (Sonnet),
+  un script chacun, rejoués par moi ; `code-reviewer` (Opus) ; essai en base locale ; PR des fichiers.

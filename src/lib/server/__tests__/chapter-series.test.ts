@@ -71,6 +71,13 @@ describe('toChapterSeries → resolveTestLaunch', () => {
 		expect(cs.title).toBeNull();
 		expect(cs.launchHref).toBeNull();
 	});
+
+	it('modèles de la série : chacun une fois, dans l’ordre de la composition (L2)', () => {
+		const items = [...ITEMS, { ...ITEMS[0], quantity: 2 }];
+		const cs = toChapterSeries(ligne('flash'), { title: 'x', items });
+		expect(cs.templateIds).toEqual([ITEMS[0].templateId, ITEMS[1].templateId]);
+		expect(toChapterSeries(ligne('flash'), undefined).templateIds).toEqual([]);
+	});
 });
 
 describe('isEvaluationUnfinished (Q129 b)', () => {

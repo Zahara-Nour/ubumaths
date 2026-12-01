@@ -63,6 +63,7 @@ export type TemplateSeries = Omit<
 	| 'notionPart'
 	| 'groupName'
 	| 'partName'
+	| 'templateIds'
 > & { templateId: string };
 
 /** Le contenu non retiré d'un modèle, chaque liste dans l'ordre du professeur. */
