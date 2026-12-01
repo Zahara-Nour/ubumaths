@@ -5024,6 +5024,22 @@
 		{
 			"code": "2-479",
 			"grade": "T_SPE"
+		},
+		{
+			"code": "1SPE-340",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "4-049",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-390",
+			"grade": "T_SPE"
+		},
+		{
+			"code": "2-383",
+			"grade": "T_SPE"
 		}
 	]
 }
