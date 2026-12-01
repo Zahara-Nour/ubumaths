@@ -8,12 +8,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3579._
+_Mis à jour le 2026-12-01, PR du lot ouverte._
 
-- **État** : renvois en prod (§ 5), gros lot en cours d'écriture (§ 6) · **Prochaine action** : rejouer les
-  quatre scripts, revue `code-reviewer` (Opus), essai en base locale, PR des fichiers · **En attente de David** :
-  rien · **Pièges en cours** : journal tenu sur `main` (doc pure) · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-statistiques-lot`, `feat/automatismes-lycee-statistiques-lot` ; l'ancien
+- **État** : gros lot écrit, revu, essayé en local (§ 6), #3580 en CI · **Prochaine action** : après merge,
+  worktree de rangement, relevé MCP des nœuds, commande `create-questions` à David · **En attente de David** :
+  rien pour l'instant · **Pièges en cours** : N1 est de 4e (point 4-040), N3 sans point ; journal tenu sur
+  `main` · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-statistiques-lot` ; l'ancien
   `../ubumaths-wt-automatismes-lycee-statistiques` (`docs/…`, rien à pousser) est à retirer.
 
 ## 1. Cadrage
@@ -76,5 +76,21 @@ finding bloquant).
   nombres de variations identiques à la prod) : `scripts/questions/automatismes-lycee-statistiques-publies/`
   (commit 1533d159c5, non poussé).
 - Quatre agents `pedagogy-expert` (Sonnet), un script chacun : `-neufs` (N1 à N3), `-publies-a` (P1 à P4),
-  `-publies-b` (P5 à P8), `-publies-c` (P9 à P12). `-publies-c` rendu : 4 fichiers importables (49, 28, 43, 23
-  specs), 5 variations ; rendu à l'écran pas encore vu.
+  `-publies-b` (P5 à P8), `-publies-c` (P9 à P12).
+- Rejoué par moi : 15 fichiers importables, préfixes des 12 publiés identiques à l'export (seules `variations` et
+  `testSpecs` changent). 3 modèles neufs (8 variations) + 18 variations.
+- Revue `code-reviewer` (Opus, 400 tirages par variation) : 1 bloquant, P11 médiane prise comme « plus petite
+  valeur à 50 % » au lieu de la médiane usuelle (`docs/systeme/statistiques.md`, conventions, 2) quand une barre
+  tombe pile sur 50 % ; à corriger : P12 extrêmes entre deux lignes de grille, P3 forme imposée contre la fiche,
+  P4 coup de pouce faux pour N multiple de 4, P7 corrigé qui donne la réponse comme donnée ; mineurs : P10 phrase
+  vraie souvent 3e, N1 v2 valeur effacée toujours la plus petite, P8 question qui présuppose la réponse, P12
+  courbe en dents de scie, N3 corrigé sans détail, P3 somme dans le désordre. Tout corrigé par les auteurs (P12 :
+  grille de 1 en 1 faite par moi, l'auteur l'avait annoncée sans l'écrire), rejoué par moi (dc1c17504f).
+- Écarts gardés : P1 « les autres oubliés » remplacé par un second échange de secteurs ; P2 v3 toujours 6
+  tranches ; P6 v3 sans erreurs prévues (le moteur les refuse avec `rulesSuffice`) ; P7 « impossible » non repris
+  (x ≤ 19) ; P8 troisième choix « même écart type » ; N2 v2 cas miroir « taux négatifs qui montent ».
+- Essai en base locale : 26 copies brouillons « ESSAI … vN » (une par variation), 26 aperçus regardés
+  (`pnpm voir --chrome --ordi --compte admin`, port 5178), 0 erreur de console (seule requête en échec : analytics
+  de Vercel). Diagramme circulaire comme choix de QCM : il marche (P1). Vu à l'écran : N2 années sur l'axe à 0 qui
+  chevauchent la courbe → outil n° 84 ; « pourcents » → « pour cent ». 41 copies retirées ensuite (par id).
+- PR #3580 ouverte (fichiers seuls), `pr:merger` en cours.
