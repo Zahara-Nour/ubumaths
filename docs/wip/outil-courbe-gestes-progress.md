@@ -1,16 +1,16 @@
 ---
 title: Chantier outil-courbe-gestes — outils 60 et 93 (` ```courbe `)
 date: 2026-11-30
-status: outil 60 codé, revue en cours
+status: outil 60 livré (#3513), outil 93 à faire
 ---
 
 # Chantier `outil-courbe-gestes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, revue de l'outil 60 corrigée, PR ouverte._
+_Mis à jour le 2026-12-01, après #3513._
 
-- **État** : outil 60 codé, revue corrigée (3 points + majuscule), tests verts, PR ouverte · **Prochaine action** : merge de la PR (`pnpm pr:merger`), puis phase 0 de l'outil 93 · **En attente de David** : rien · **Pièges en cours** : `x²` ne se lit pas dans la syntaxe maison (`curveExpressionText`) ; Chrome de David injoignable à distance → Playwright (`.captures/essai/tracee.ts`) · **Worktree / branche** : `../ubumaths-wt-outil-courbe-gestes`, `feat/outil-courbe-gestes`
+- **État** : outil 60 livré (#3513, courbe à tracer point par point) · **Prochaine action** : phase 0 de l'outil 93 (vecteur à représenter d'extrémité imposée, 2-298), nouveau worktree · **En attente de David** : rien · **Pièges en cours** : Chrome de David injoignable à distance → Playwright ; les lignes « Vérifié contre le code » des docs système causaient des conflits à chaque PR (convention changée le 2026-12-01) · **Worktree / branche** : aucun (à créer pour l'outil 93)
 
 ## Outils du lot
 
