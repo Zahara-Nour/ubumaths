@@ -11,8 +11,16 @@ _Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A)._
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
   `ObjectMemory`, plus l'`Atelier` ; `new ObjectMemory()` vit seule, avec son propre rangement ;
-  garde de fin d'étape A en place (`directStoreWrites`, `sans-atelier.test.ts`). Rien de déployé
-  depuis #3540 (aucun `deploy:prod` demandé).
+  garde de fin d'étape A en place (`directStoreWrites`, `sans-atelier.test.ts`). **En prod :
+  v0.127.0** (`deploy:prod` demandé par David le 2026-12-01, toute l'étape A livrée, 55 chemins
+  répondent).
+- **Tranché le 2026-12-01 (« je te suis sur les points ») — NE PAS reposer** : V164 puis V161 en
+  lots d'écarts, hors de ce chantier (V164 en premier ; à défaut de vraie correction, un refus
+  plutôt que `∅`) ; V165, V166, `avec` étendu et le retrait du remplacement de l'Atelier attendent
+  l'étape C ; laissés sans cas d'élève : `.variations` en 8 s, `3^n/n` non « homogène », Q-R6, le
+  « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
+  la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
+  reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
 - **Prochaine action** : **étape B — `pnpm math` minimal sur la mémoire** (la preuve qu'elle vit
   sans écran). Rien n'est découpé : lire `repl.ts` (le chemin actuel de `pnpm math`), écrire la
   phase 0 (comportements en français, un exemple par cas) et ATTENDRE la validation de David
