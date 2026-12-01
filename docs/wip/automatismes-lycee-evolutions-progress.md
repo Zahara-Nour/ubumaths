@@ -97,8 +97,12 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
 - Nœuds (relevé MCP, ceux des publiés voisins) : N1 « Proportionnalité > Évolutions > variations en pourcentage »
   (2-377) ; N2, N3 « … > évolutions successives et réciproque » (2-378). Niveaux suivants des nœuds (brouillons
   compris) : N1 14, N2 12, N3 13 ; fichiers alignés.
-- Migrations : `20261201062427_…_neufs_rangement_tags` et `20261201062430_…_publies_contenu` (générées ; 8
+- Migrations : `20261201062427_…_neufs_rangement_tags` et `20261201062430_…_publies_contenu` (générées ; 7
   variations ajoutées, 3 corrigées sur 36abc642), `20261201062445_…_niveaux` (à la main, d'après celle des
   proportions). Test `questions-automatismes-lycee-evolutions-niveaux` : 7 verts ; rouge en posant `avant` au lieu
   de `apres` (« lot incohérent : niveaux 0 sur 3 »), fichier restauré d'une copie. Tests des migrations générées :
   verts.
+- `security-auditor` : 0 bloquant, 0 moyen. Mineurs laissés : contenu sans garde globale « 0 ou 6 présents » et
+  rangement sans `status = 'draft'` (migrations générées, état prod conforme) ; `set local lock_timeout` sans
+  effet sous `db push` (schéma déjà passé). 36abc642 : aucune réponse d'élève en prod ; une réponse enregistrée
+  garde son verdict, la correction ne vaut que pour les suivantes.
