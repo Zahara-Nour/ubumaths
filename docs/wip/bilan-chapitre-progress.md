@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-01, après #3555._
 
 - **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
 - **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
-- **En attente de David** : rien (composition validée en bloc le 2026-12-01)
+- **En attente de David** : validation de la **phase 0 du lot des 46 modèles** (section « Lot des modèles : phase 0 », en bas)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -228,3 +228,95 @@ réarrangée par série (script jetable du scratchpad). Points saillants de la p
 - bilans de partie : 9 modèles déjà retenus chacun, rien à écrire ;
 - à écrire (≈ 45 modèles) : Cours de chaque groupe, Méthodes (proba conditionnelle, arbres, espérance),
   1 à 2 Problèmes d'espérance, 1 modèle pour 1SPE-365.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-01, en attente de David)
+
+46 modèles neufs, en brouillon, `grades: 1_SPE`. Un point par modèle (le cours de la probabilité
+conditionnelle est au programme de **2de** : points 2-3xx, rangés sous la notion Probabilités
+conditionnelles ou sa sous-notion). Formes : **Cours** = questions de cours (marqueur « question de
+cours ») en choix, vrai/faux ou petite case, quelques cartes à retourner ; **Méthodes** = choix de la
+démarche (choix, ou étapes à ranger), jamais de calcul ; **Problèmes** = cases. Chaque variation a un
+coup de pouce ; chaque case d'écriture mathématique, ses erreurs prévues (3 visées).
+Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof comme
+tout brouillon).
+
+**A. Probabilité conditionnelle · Cours** (+ `31096bae` déjà retenu → 7)
+
+1. Définition de $P_A(B)$ : la formule $\frac{P(A\cap B)}{P(A)}$ parmi 4 ; condition $P(A)\neq0$ ; carte « énonce la définition » — 2-390
+2. « Et », « parmi », « sachant » : distinguer $P(A\cap B)$, $P_A(B)$, $P_B(A)$ d'après une phrase — 2-400
+3. Tableau croisé d'effectifs : quelle division donne $P_A(B)$ (effectif de $A\cap B$ sur effectif de $A$, pas sur le total ni sur $B$) — 2-396
+4. Formule du produit : $P(A\cap B)=P(A)\times P_A(B)=P(B)\times P_B(A)$ (choix, vrai/faux) — 2-390
+5. Vrai ou faux : $P_A(B)=P_B(A)$ ? $0\le P_A(B)\le1$ ; $P_A(A)=1$ — 2-390
+6. Contraire sous condition : $P_A(\overline B)=1-P_A(B)$ (choix + case avec un nombre) — 2-390
+
+**B. Arbres pondérés et probabilités totales · Cours** (+ `699b1aae` → 6)
+
+1. Ce que porte une branche du 2e niveau : $P_A(B)$ (pas $P(A\cap B)$ ni $P(B)$) — 2-398
+2. Règle du nœud : les branches issues d'un même nœud ont pour somme 1 (vrai/faux + compléter une branche) — 2-398
+3. Un chemin = produit des probabilités = $P(A\cap B)$, sur un arbre dessiné — 2-399
+4. Partition de l'univers : définition ; « coche les partitions » avec un dé — 1SPE-337
+5. Inversion : $P_B(A)=\frac{P(A\cap B)}{P(B)}$, ce que l'arbre ne donne pas directement — 2-400
+
+**C. Indépendance · Cours** (+ `21f42c7f` → 5)
+
+1. Indépendants ≠ incompatibles (vrai/faux, cas $P(A)$, $P(B)$ non nuls) — 1SPE-336
+2. En mots : « savoir que $A$ est réalisé ne change pas la probabilité de $B$ » ↔ $P_A(B)=P(B)$ — 1SPE-336
+3. $A$, $B$ indépendants ⟹ $\overline A$ et $B$ indépendants (vrai/faux, choix) — 1SPE-336
+4. Comment justifier l'indépendance : comparer $P(A\cap B)$ et $P(A)\times P(B)$ ; sur un arbre, mêmes probabilités de $B$ après $A$ et après $\overline A$ — 1SPE-424
+
+**D. Loi d'une variable aléatoire · Cours** (+ `3bd19f82`, `9c04693a` → 6)
+
+1. Une variable aléatoire associe un nombre réel à chaque issue (choix) — 1SPE-347
+2. Somme des probabilités d'une loi = 1 (vrai/faux + probabilité manquante) — 1SPE-348
+3. $P(X\le a)$ = somme des $P(X=x_i)$, $x_i\le a$ ; $P(X>a)=1-P(X\le a)$ — 1SPE-428
+4. Valeurs possibles d'une variable dans une situation (nombre de Pile en 3 lancers → $\{0;1;2;3\}$) — 1SPE-354
+
+**E. Espérance · Cours** (6)
+
+1. Formule $E(X)=\sum x_i\,P(X=x_i)$ (choix) ; carte « énonce la définition » — 1SPE-349
+2. Vrai ou faux : $E(X)$ est une valeur prise par $X$ ? $E(X)$ est entre la plus petite et la plus grande valeur — 1SPE-349
+3. Linéarité : $E(aX+b)=aE(X)+b$ (choix + case) — 1SPE-351
+4. Jeu équitable ⟺ $E(G)=0$ ; favorable ⟺ $E(G)>0$ — 1SPE-358
+5. Gain algébrique : $G=X-m$ donc $E(G)=E(X)-m$ — 1SPE-358
+6. Unité et sens : $E(X)$ s'exprime dans l'unité de $X$, moyenne sur un grand nombre de répétitions — 1SPE-349
+
+**F. Variance et écart type · Cours** (+ `fba01378` → 5)
+
+1. König-Huygens : $V(X)=E(X^2)-E(X)^2$ (choix, vrai/faux sur $E(X^2)$ et $E(X)^2$) — 1SPE-352
+2. $V(aX+b)=a^2V(X)$, $\sigma(aX+b)=|a|\,\sigma(X)$ — 1SPE-350
+3. Vrai ou faux : $V(X)\ge0$ ; $\sigma$ dans l'unité de $X$ ; $V(X)=0$ quand $X$ est constante — 1SPE-350
+4. Deux lois de même espérance : laquelle a le plus grand écart type (lecture, sans calcul) — 1SPE-350
+
+**G. Probabilité conditionnelle · Méthodes** (5)
+
+1. On connaît $P(A)$ et $P(A\cap B)$ : que peut-on calculer directement ? — 2-390
+2. On connaît $P(A)$ et $P_A(B)$ : que peut-on calculer, et par quelle opération ? — 2-390
+3. Tableau croisé : « parmi les … » → quelle case diviser par quelle autre — 2-396
+4. Énoncé en contexte : quelle probabilité est demandée ($P_A(B)$, $P_B(A)$, $P(A\cap B)$) — 2-400
+5. « 30 % des $A$ sont $B$ » : c'est $P_A(B)$, pas $P(A\cap B)$ — 2-395
+
+**H. Arbres pondérés et probabilités totales · Méthodes** (5)
+
+1. D'un énoncé à l'arbre : quel évènement au premier niveau — 2-393
+2. Pour $P(B)$ quand $B$ dépend de $A$ : probabilités totales (pas $P_A(B)+P_{\overline A}(B)$) — 1SPE-340
+3. Calculer $P_B(A)$ : remets les étapes dans l'ordre ($P(A\cap B)$, $P(B)$ par probabilités totales, quotient) — 2-400
+4. Quels chemins additionner pour $P(\overline B)$ (coche, arbre dessiné) — 1SPE-421
+5. On connaît $P(A)$, $P_A(B)$ et $P(B)$ : ce qu'on peut retrouver ($P_{\overline A}(B)$) et avec quelle formule — 1SPE-340
+
+**I. Espérance · Méthodes** (4)
+
+1. Un jeu est-il favorable ? On calcule $E(G)$ et on le compare à $0$ — 1SPE-358
+2. Mise équitable : écrire $E(G)$ en fonction de $m$, résoudre $E(G)=0$ — 1SPE-358
+3. Calculer une espérance : remets les étapes (valeurs, probabilités, loi, somme) — 1SPE-356
+4. On connaît $E(X)$ et $Y=aX+b$ : linéarité plutôt que la loi de $Y$ — 1SPE-351
+
+**J. Espérance · Problèmes** (2) — 1SPE-358
+
+1. Extension de garantie : prix du contrat, probabilité de panne, coût de réparation → bénéfice moyen par contrat (case) ; variation : prix minimal pour ne pas perdre d'argent
+2. Jeu en deux tirages sans remise (arbre) : loi du gain, $E(G)$, le jeu est-il favorable ?
+
+**K. Python et simulation · Algorithmes** (1) — 1SPE-365
+
+1. $N$ échantillons de taille $n$ : (a) lire un programme qui compte les échantillons dont la moyenne $m$ vérifie $|m-\mu|\le\frac{2\sigma}{\sqrt n}$, que renvoie-t-il ; (b) écrire `est_proche(m, mu, sigma, n)` (bloc Python à écrire, essais fixes) ; (c) interpréter une proportion trouvée (≈ 0,95)
+
+Total : 29 Cours, 14 Méthodes, 2 Problèmes, 1 Algorithmes = **46**.
