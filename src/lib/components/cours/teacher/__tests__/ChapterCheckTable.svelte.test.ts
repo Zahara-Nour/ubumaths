@@ -128,3 +128,26 @@ describe('ChapterCheckTable', () => {
 		expect(container.querySelector('tfoot [data-mastered-count]')?.textContent?.trim()).toBe('');
 	});
 });
+
+describe('ChapterCheckTable — case sans maîtrise', () => {
+	it('série sans modèle lisible → « Aucun modèle », pas « Progression indisponible »', async () => {
+		const { container } = await render(ChapterCheckTable, {
+			table: table({
+				rows: [
+					{
+						studentId: 'e1',
+						name: 'Alice Fictive',
+						cells: {
+							c1: { mastered: 0, total: 0, started: false },
+							c2: { mastered: 0, total: 6, started: false },
+							c3: { mastered: 0, total: 5, started: false }
+						}
+					}
+				]
+			})
+		});
+		const first = container.querySelector('tbody td');
+		expect(first?.querySelector('.sr-only')?.textContent).toBe('Aucun modèle');
+		expect(container.textContent).not.toContain('Progression indisponible');
+	});
+});

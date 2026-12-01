@@ -69,6 +69,11 @@
 		return m && m.total > 0 ? m : null;
 	}
 
+	/** Pourquoi une case n'a pas de maîtrise : réponses illisibles, ou série sans modèle lisible. */
+	function emptyReason(cells: Record<string, SeriesMastery> | null): string {
+		return cells === null ? 'Progression indisponible' : 'Aucun modèle';
+	}
+
 	function statusOf(m: SeriesMastery): MasteryStatus {
 		if (m.mastered === m.total) return 'mastered';
 		return m.started ? 'started' : 'not-started';
@@ -95,10 +100,13 @@
 {:else}
 	<div class="overflow-x-auto rounded-lg border">
 		<table class="w-full border-collapse text-sm">
+			<caption class="sr-only">
+				Séries « Je vérifie que j'ai compris » : modèles réussis par élève et par série
+			</caption>
 			<thead>
 				{#if showParts}
 					<tr>
-						<th class="sticky left-0 z-10 bg-card" aria-hidden="true"></th>
+						<th class="sticky left-0 z-10 border-r bg-card" aria-hidden="true"></th>
 						{#each parts as part (part.key)}
 							<th
 								colspan={part.span}
@@ -111,7 +119,7 @@
 					</tr>
 				{/if}
 				<tr>
-					<th class="sticky left-0 z-10 bg-card" aria-hidden="true"></th>
+					<th class="sticky left-0 z-10 border-r bg-card" aria-hidden="true"></th>
 					{#each table.groups as group (group.key)}
 						<th
 							colspan={group.columns.length}
@@ -125,7 +133,7 @@
 				<tr>
 					<th
 						scope="col"
-						class="sticky left-0 z-10 border-b bg-card px-3 py-1 text-left font-medium"
+						class="sticky left-0 z-10 border-r border-b bg-card px-3 py-1 text-left font-medium"
 					>
 						Élève
 					</th>
@@ -167,7 +175,8 @@
 										<span class="sr-only">modèles réussis, {STATUS_LABELS[status]}</span>
 									</span>
 								{:else}
-									<span class="text-muted-foreground" aria-label="Progression indisponible">–</span>
+									<span class="text-muted-foreground" aria-hidden="true">–</span>
+									<span class="sr-only">{emptyReason(row.cells)}</span>
 								{/if}
 							</td>
 						{/each}
@@ -178,7 +187,7 @@
 				<tr>
 					<th
 						scope="row"
-						class="sticky left-0 z-10 bg-card px-3 py-1 text-left text-xs font-medium text-muted-foreground"
+						class="sticky left-0 z-10 border-r bg-card px-3 py-1 text-left text-xs font-medium text-muted-foreground"
 					>
 						Au vert
 					</th>
