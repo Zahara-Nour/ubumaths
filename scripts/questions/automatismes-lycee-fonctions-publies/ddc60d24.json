@@ -299,7 +299,7 @@
 			"correction": {
 				"steps": [
 					"Un point de l'axe des abscisses a pour ordonnée $0$ : son abscisse $x$ vérifie $f(x)=0$.",
-					"$${{m}}x{{p;+}}=0\\iff\\ {{m}}x={{eval:-(p)}}\\iff\\ x=\\textcolor{{{color:primary.0}}}{{{xb}}}$$",
+					"$${{m}}x{{p;+}}=0\\iff\\ {{if:m==1||{{if:m==-1|-|{{m}}}}x={{eval:-(p)}}\\iff\\ }}x=\\textcolor{{{color:primary.0}}}{{{xb}}}$$",
 					"Le point $B$ a pour coordonnées $B\\left(\\textcolor{{{color:primary.0}}}{{{xb}}}\\,;\\,\\textcolor{{{color:primary.0}}}{0}\\right)$."
 				]
 			},

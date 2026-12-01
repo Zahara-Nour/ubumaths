@@ -175,7 +175,7 @@
 					"Les nombres sont les mêmes dans les quatre équations : seuls les signes changent. Il suffit donc de lire le signe de $m$ et celui de $p$.",
 					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 100 ; 100\naxes: x = x ; y = y\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\npoints: A(0 ; {{p}})\ntaille: moyenne\ndescription: Droite tracée dans un repère dont les graduations ne sont pas écrites.\n```",
 					"La droite {{if:sm==1|**monte**|**descend**}} quand on la parcourt de gauche à droite : son coefficient directeur est $\\textcolor{{{color:primary.0}}}{ {{if:sm==1|m>0|m<0}} }$. {{if:z>0|Elle coupe l'axe des ordonnées {{if:sp==1|**au-dessus**|**en dessous**}} de l'origine : $\\textcolor{{{color:primary.0}}}{ {{if:sp==1|p>0|p<0}} }$.|Elle passe par l'origine $O$ : $\\textcolor{{{color:primary.0}}}{ p=0 }$.}}",
-					"L'équation de $d$ est donc $\\textcolor{{{color:primary.0}}}{ y={{eval:m}}x{{eval:p;+}} }$."
+					"L'équation de $d$ est donc $\\textcolor{{{color:primary.0}}}{ y={{eval:m}}x{{if:p!=0|{{p;+}}}} }$."
 				]
 			},
 			"hint": "Les quatre équations ont les mêmes nombres : seuls les signes changent. Lis le sens de la droite pour le signe de $m$, et l'endroit où elle coupe l'axe des ordonnées pour celui de $p$."

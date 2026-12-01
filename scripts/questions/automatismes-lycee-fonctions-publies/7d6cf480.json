@@ -129,24 +129,32 @@
 					"expression": "-10..10"
 				},
 				{
-					"name": "dx",
-					"expression": "2..8;±"
+					"name": "g",
+					"expression": "2..3"
 				},
 				{
-					"name": "dyb",
-					"expression": "2..9;±"
+					"name": "u",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
 				},
 				{
 					"name": "w",
-					"expression": "0..3"
+					"expression": "0..6"
 				},
 				{
-					"name": "g",
-					"expression": "eval:gcd(abs(dx),abs(dyb))"
+					"name": "dx",
+					"expression": "eval:(g)*(u)"
 				},
 				{
 					"name": "dy",
-					"expression": "eval:(dyb)*min(w,1)"
+					"expression": "eval:(g)*(v)*min(w,1)"
+				},
+				{
+					"name": "gg",
+					"expression": "eval:gcd(abs(u),abs(v))"
 				},
 				{
 					"name": "dyg",
@@ -164,12 +172,13 @@
 			"conditions": [
 				"abs((ax)+(dx)) <= 10",
 				"abs((ay)+(dy)) <= 10",
-				"(1-min(w,1))+min(w,1)*(g-1) >= 1",
-				"min(w,1)*(1-min(mod(abs(dyb),abs(dx)),1)) == 0",
-				"dx != (dyb)*(dyb)",
+				"bx != 0",
+				"min(w,1)*(gg-1) == 0",
+				"dx != (dy)*(dy)",
 				"min(w,1)+min(abs(ay),1) >= 1",
 				"min(w,1)+min(abs((ay)-(dx)),1) >= 1",
-				"min(w,1)+min(abs((ay)-(dx)*(dx)),1) >= 1"
+				"min(w,1)+min(abs((ay)-(bx)*(dx)),1) >= 1",
+				"min(w,1)+min(abs((bx)-1),1) >= 1"
 			],
 			"blanks": [
 				{
@@ -186,7 +195,7 @@
 							"label": "Écart horizontal donné, ou différences dans deux ordres"
 						},
 						{
-							"answer": "{{if:dy==0|{{eval:(ay)/(dx)}}|{{dy}}}}",
+							"answer": "{{if:dy==0|{{eval:(by)/(bx)}}|{{dy}}}}",
 							"message": "{{if:dy==0|Tu as divisé les coordonnées de $B$ : la pente se calcule avec les écarts entre $A$ et $B$, pas avec leurs coordonnées.|Tu as donné l'écart vertical sans le diviser par l'écart horizontal.}}",
 							"label": "Rapport des coordonnées, ou écart vertical seul"
 						}
@@ -424,8 +433,9 @@
 			"variables": {
 				"ax": "-3",
 				"ay": "2",
-				"dx": "4",
-				"dyb": "6",
+				"g": "2",
+				"u": "2",
+				"v": "3",
 				"w": "1"
 			},
 			"expected": {
@@ -439,8 +449,9 @@
 			"variables": {
 				"ax": "-3",
 				"ay": "2",
-				"dx": "4",
-				"dyb": "6",
+				"g": "2",
+				"u": "2",
+				"v": "3",
 				"w": "1"
 			},
 			"expected": {
@@ -454,8 +465,9 @@
 			"variables": {
 				"ax": "-3",
 				"ay": "2",
-				"dx": "4",
-				"dyb": "6",
+				"g": "2",
+				"u": "2",
+				"v": "3",
 				"w": "1"
 			},
 			"expected": {
@@ -470,8 +482,9 @@
 			"variables": {
 				"ax": "-7",
 				"ay": "5",
-				"dx": "6",
-				"dyb": "-9",
+				"g": "3",
+				"u": "2",
+				"v": "-3",
 				"w": "1"
 			},
 			"expected": {
@@ -480,13 +493,14 @@
 			"answers": ["-\\frac{3}{2}"]
 		},
 		{
-			"description": "A(−3 ; 4), B(2 ; 4) : m = 0",
+			"description": "A(−3 ; 4), B(3 ; 4) : m = 0",
 			"variationIndex": 3,
 			"variables": {
 				"ax": "-3",
 				"ay": "4",
-				"dx": "5",
-				"dyb": "2",
+				"g": "2",
+				"u": "3",
+				"v": "1",
 				"w": "0"
 			},
 			"expected": {
@@ -500,8 +514,9 @@
 			"variables": {
 				"ax": "-3",
 				"ay": "2",
-				"dx": "4",
-				"dyb": "6",
+				"g": "2",
+				"u": "2",
+				"v": "3",
 				"w": "1"
 			},
 			"expected": {
@@ -516,8 +531,9 @@
 			"variables": {
 				"ax": "-3",
 				"ay": "2",
-				"dx": "4",
-				"dyb": "6",
+				"g": "2",
+				"u": "2",
+				"v": "3",
 				"w": "1"
 			},
 			"expected": {
@@ -532,8 +548,9 @@
 			"variables": {
 				"ax": "-3",
 				"ay": "2",
-				"dx": "4",
-				"dyb": "6",
+				"g": "2",
+				"u": "2",
+				"v": "3",
 				"w": "1"
 			},
 			"expected": {
@@ -548,8 +565,9 @@
 			"variables": {
 				"ax": "-3",
 				"ay": "4",
-				"dx": "5",
-				"dyb": "2",
+				"g": "2",
+				"u": "3",
+				"v": "1",
 				"w": "0"
 			},
 			"expected": {
@@ -559,36 +577,38 @@
 			"answers": ["4"]
 		},
 		{
-			"description": "Erreur : m = 0 donné comme l'écart horizontal (5)",
+			"description": "Erreur : m = 0 donné comme l'écart horizontal (6)",
 			"variationIndex": 3,
 			"variables": {
 				"ax": "-3",
 				"ay": "4",
-				"dx": "5",
-				"dyb": "2",
+				"g": "2",
+				"u": "3",
+				"v": "1",
 				"w": "0"
 			},
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as donné l'écart horizontal entre $A$ et $B$ : la pente compare l'écart vertical à l'écart horizontal."
 			},
-			"answers": ["5"]
+			"answers": ["6"]
 		},
 		{
-			"description": "Erreur : m = 0 donné comme le rapport 4/5",
+			"description": "Erreur : m = 0 donné comme le rapport y_B/x_B = 4/3",
 			"variationIndex": 3,
 			"variables": {
 				"ax": "-3",
 				"ay": "4",
-				"dx": "5",
-				"dyb": "2",
+				"g": "2",
+				"u": "3",
+				"v": "1",
 				"w": "0"
 			},
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as divisé les coordonnées de $B$ : la pente se calcule avec les écarts entre $A$ et $B$, pas avec leurs coordonnées."
 			},
-			"answers": ["\\frac{4}{5}"]
+			"answers": ["\\frac{4}{3}"]
 		},
 		{
 			"description": "f(2) = 5 et f(6) = −3 : m = −2",

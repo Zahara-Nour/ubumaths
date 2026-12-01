@@ -175,7 +175,7 @@
 					"expression": "50..100;±"
 				}
 			],
-			"conditions": ["m != 1", "m != p"],
+			"conditions": ["m != 1", "m != p", "abs((m)+(p)) <= 5", "abs(2*(m)+(p)) <= 5"],
 			"blanks": [
 				{
 					"expectedAnswer": "y={{m}}x{{p;+}}",

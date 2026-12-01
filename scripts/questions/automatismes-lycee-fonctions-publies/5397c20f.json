@@ -300,7 +300,7 @@
 			"answers": ["-2", "-", "z", "+"]
 		},
 		{
-			"description": "Erreur : racine lue sur l'axe des ordonnées (2 au lieu de 1)",
+			"description": "Erreur : racine lue sur l'axe des ordonnées (−2 au lieu de 1)",
 			"variationIndex": 2,
 			"variables": {
 				"a": "2",
@@ -309,7 +309,7 @@
 			"expected": {
 				"status": "incorrect"
 			},
-			"answers": ["2", "-", "z", "+"]
+			"answers": ["-2", "-", "z", "+"]
 		},
 		{
 			"description": "Erreur : signe de la pente pris pour celui de f (+ + )",

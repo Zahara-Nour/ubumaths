@@ -623,8 +623,8 @@ SPECS_P10 = [
     spec('f(x) = −2(x − 3) : zéro en 3, + 0 −', 0, {'a': -2, 'r': 3}, 'correct', _p10_reponses(3, -2)),
     spec('Erreur : signes inversés (− 0 + au lieu de + 0 −)', 0, {'a': -1, 'r': -2}, 'incorrect',
          ['-2', '-', 'z', '+']),
-    spec('Erreur : racine lue sur l\'axe des ordonnées (2 au lieu de 1)', 0, {'a': 2, 'r': 1},
-         'incorrect', ['2', '-', 'z', '+']),
+    spec('Erreur : racine lue sur l\'axe des ordonnées (−2 au lieu de 1)', 0, {'a': 2, 'r': 1},
+         'incorrect', ['-2', '-', 'z', '+']),
     spec('Erreur : signe de la pente pris pour celui de f (+ + )', 0, {'a': 2, 'r': 1},
          'incorrect', ['1', '+', 'z', '+']),
     spec('Erreur : pas de zéro sous la valeur', 0, {'a': 2, 'r': 1}, 'incorrect',
@@ -815,7 +815,7 @@ P13_HORS_CADRE = variation(
     ],
     'Lis l\'ordonnée à l\'origine, puis la pente entre $A$ et $B$ ; pour un point hors du dessin, '
     'remplace $x$ dans l\'équation au lieu de prolonger le tracé à l\'œil.',
-    ['m != 1', 'm != p'],
+    ['m != 1', 'm != p', 'abs((m)+(p)) <= 5', 'abs(2*(m)+(p)) <= 5'],
 )
 
 SPECS_P13 = [
@@ -878,8 +878,9 @@ def _msg_selon(k):
 P14_GRANDES = variation(
     'Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et '
     '$B({{bx}}\\,;\\,{{by}})$.\n\nDétermine la pente $m$ de la droite $(AB)$.\n\n$m=?$',
-    [var('ax', '-10..10'), var('ay', '-10..10'), var('dx', '2..8;±'), var('dyb', '2..9;±'),
-     var('w', '0..3'), var('g', 'eval:gcd(abs(dx),abs(dyb))'), var('dy', 'eval:(dyb)*min(w,1)'),
+    [var('ax', '-10..10'), var('ay', '-10..10'), var('g', '2..3'), var('u', '2..4;±'),
+     var('v', '1..5;±'), var('w', '0..6'), var('dx', 'eval:(g)*(u)'),
+     var('dy', 'eval:(g)*(v)*min(w,1)'), var('gg', 'eval:gcd(abs(u),abs(v))'),
      var('dyg', 'eval:(dy)+1-min(abs(dy),1)'),
      var('bx', 'eval:(ax)+(dx)'), var('by', 'eval:(ay)+(dy)')],
     [case('{{eval:(dy)/(dx)}}', [
@@ -887,7 +888,7 @@ P14_GRANDES = variation(
                'Ordonnée donnée, ou rapport à l\'envers'),
         erreur(_selon('{{dx}}', '{{eval:-(dy)/(dx)}}'), _msg_selon(1),
                'Écart horizontal donné, ou différences dans deux ordres'),
-        erreur(_selon('{{eval:(ay)/(dx)}}', '{{dy}}'), _msg_selon(2),
+        erreur(_selon('{{eval:(by)/(bx)}}', '{{dy}}'), _msg_selon(2),
                'Rapport des coordonnées, ou écart vertical seul'),
     ])],
     [
@@ -899,13 +900,13 @@ P14_GRANDES = variation(
     ],
     'La pente compare le déplacement vertical $y_B-y_A$ au déplacement horizontal $x_B-x_A$, dans cet '
     'ordre. Pense à simplifier le résultat.',
-    ['abs((ax)+(dx)) <= 10', 'abs((ay)+(dy)) <= 10',
-     '(1-min(w,1))+min(w,1)*(g-1) >= 1',
-     'min(w,1)*(1-min(mod(abs(dyb),abs(dx)),1)) == 0',
-     'dx != (dyb)*(dyb)',
+    ['abs((ax)+(dx)) <= 10', 'abs((ay)+(dy)) <= 10', 'bx != 0',
+     'min(w,1)*(gg-1) == 0',
+     'dx != (dy)*(dy)',
      'min(w,1)+min(abs(ay),1) >= 1',
      'min(w,1)+min(abs((ay)-(dx)),1) >= 1',
-     'min(w,1)+min(abs((ay)-(dx)*(dx)),1) >= 1'],
+     'min(w,1)+min(abs((ay)-(bx)*(dx)),1) >= 1',
+     'min(w,1)+min(abs((bx)-1),1) >= 1'],
 )
 
 MSG_P14_1 = ('Tu as inversé le rapport : la pente est l\'écart des valeurs de $f$ divisé par l\'écart des '
@@ -937,9 +938,9 @@ P14_IMAGES = variation(
 )
 
 # P14 v4 (A et B) : tirages d'essai
-_P14_A = {'ax': -3, 'ay': 2, 'dx': 4, 'dyb': 6, 'w': 1}      # B(1 ; 8), m = 6/4 = 3/2
-_P14_B = {'ax': -7, 'ay': 5, 'dx': 6, 'dyb': -9, 'w': 1}     # B(−1 ; −4), m = −9/6 = −3/2
-_P14_C = {'ax': -3, 'ay': 4, 'dx': 5, 'dyb': 2, 'w': 0}      # B(2 ; 4), m = 0
+_P14_A = {'ax': -3, 'ay': 2, 'g': 2, 'u': 2, 'v': 3, 'w': 1}      # B(1 ; 8), m = 6/4 = 3/2
+_P14_B = {'ax': -7, 'ay': 5, 'g': 3, 'u': 2, 'v': -3, 'w': 1}     # B(−1 ; −4), m = −9/6 = −3/2
+_P14_C = {'ax': -3, 'ay': 4, 'g': 2, 'u': 3, 'v': 1, 'w': 0}      # B(3 ; 4), m = 0
 
 SPECS_P14 = [
     spec('A(−3 ; 2), B(1 ; 8) : 6/4 → 3/2', 0, _P14_A, 'correct', ['\\frac{3}{2}']),
@@ -947,7 +948,7 @@ SPECS_P14 = [
     spec('A(−3 ; 2), B(1 ; 8) : 6/4 non simplifiée', 0, _P14_A, 'unoptimal_form', ['\\frac{6}{4}'],
          None, ['reducedFractions']),
     spec('A(−7 ; 5), B(−1 ; −4) : −9/6 → −3/2', 0, _P14_B, 'correct', ['-\\frac{3}{2}']),
-    spec('A(−3 ; 4), B(2 ; 4) : m = 0', 0, _P14_C, 'correct', ['0']),
+    spec('A(−3 ; 4), B(3 ; 4) : m = 0', 0, _P14_C, 'correct', ['0']),
     spec('Erreur : rapport à l\'envers (4/6 = 2/3)', 0, _P14_A, 'incorrect', ['\\frac{2}{3}'],
          MSG_P14_PENTE[0]),
     spec('Erreur : différences dans deux ordres (−3/2)', 0, _P14_A, 'incorrect', ['-\\frac{3}{2}'],
@@ -955,9 +956,9 @@ SPECS_P14 = [
     spec('Erreur : écart vertical seul (6)', 0, _P14_A, 'incorrect', ['6'], MSG_P14_PENTE[2]),
     spec('Erreur : m = 0 donné comme l\'ordonnée commune (4)', 0, _P14_C, 'incorrect', ['4'],
          MSG_P14_ZERO[0]),
-    spec('Erreur : m = 0 donné comme l\'écart horizontal (5)', 0, _P14_C, 'incorrect', ['5'],
+    spec('Erreur : m = 0 donné comme l\'écart horizontal (6)', 0, _P14_C, 'incorrect', ['6'],
          MSG_P14_ZERO[1]),
-    spec('Erreur : m = 0 donné comme le rapport 4/5', 0, _P14_C, 'incorrect', ['\\frac{4}{5}'],
+    spec('Erreur : m = 0 donné comme le rapport y_B/x_B = 4/3', 0, _P14_C, 'incorrect', ['\\frac{4}{3}'],
          MSG_P14_ZERO[2]),
     spec('f(2) = 5 et f(6) = −3 : m = −2', 1, {'a': 2, 'b': 5, 'dx': 4, 'dy': -8}, 'correct', ['-2']),
     spec('f(−1) = 3 et f(2) = 5 : m = 2/3', 1, {'a': -1, 'b': 3, 'dx': 3, 'dy': 2}, 'correct',

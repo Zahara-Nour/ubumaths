@@ -620,7 +620,7 @@ P3_AXE = variation(
     ],
     [
         'Un point de l\'axe des abscisses a pour ordonnée $0$ : son abscisse $x$ vérifie $f(x)=0$.',
-        '$${{m}}x{{p;+}}=0\\iff\\ {{m}}x={{eval:-(p)}}\\iff\\ x=' + couleur('{{xb}}') + '$$',
+        '$${{m}}x{{p;+}}=0\\iff\\ {{if:m==1||{{if:m==-1|-|{{m}}}}x={{eval:-(p)}}\\iff\\ }}x=' + couleur('{{xb}}') + '$$',
         'Le point $B$ a pour coordonnées $B\\left(' + couleur('{{xb}}') + '\\,;\\,' + couleur('0') + '\\right)$.',
     ],
     'Un point de l\'axe des abscisses a une ordonnée particulière : écris l\'équation que doit vérifier '
@@ -759,7 +759,7 @@ P4_QUOTIENT = variation(
     [case('1')],
     [
         '{{solution:html}}, $f$ n\'est pas une fonction affine : pour $x\\neq0$, '
-        '$f(x)=\\dfrac{ {{a}}x }{x}+\\dfrac{ {{eval:b;+}} }{x}={{a}}+\\dfrac{ {{b}} }{x}$, '
+        '$f(x)=\\dfrac{ {{a}}x }{x}+\\dfrac{ {{b}} }{x}={{a}}+\\dfrac{ {{b}} }{x}$, '
         'ce n\'est pas de la forme $ax+b$ (il reste un terme en $\\dfrac{1}{x}$).',
     ],
     'Sépare le quotient en deux termes, puis simplifie chacun : reste-t-il un terme en $x$ ?',
@@ -932,7 +932,7 @@ G7 = '({{a}})*x+({{b}})'
 def courbe_p7(extra=''):
     return ('```courbe\n'
             'x: {{eval:(z)-4}} ; {{eval:(z)+4}}\n'
-            'y: {{eval:(a)*(z)+(b)-9}} ; {{eval:(a)*(z)+(b)+9}}\n'
+            'y: {{eval:(a)*(z)+(b)-3*abs(a)-6}} ; {{eval:(a)*(z)+(b)+3*abs(a)+6}}\n'
             'grille: 1 ; 1\n'
             'f(x) = ' + F7 + ' sur [{{eval:(z)-3}} ; {{eval:(z)+3}}]   bleu   nom=C_f\n'
             'g(x) = ' + G7 + ' sur [{{eval:(z)-3}} ; {{eval:(z)+3}}]   rouge   nom=C_g\n'

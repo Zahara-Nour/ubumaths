@@ -267,7 +267,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}, $f$ n'est pas une fonction affine : pour $x\\neq0$, $f(x)=\\dfrac{ {{a}}x }{x}+\\dfrac{ {{eval:b;+}} }{x}={{a}}+\\dfrac{ {{b}} }{x}$, ce n'est pas de la forme $ax+b$ (il reste un terme en $\\dfrac{1}{x}$)."
+					"{{solution:html}}, $f$ n'est pas une fonction affine : pour $x\\neq0$, $f(x)=\\dfrac{ {{a}}x }{x}+\\dfrac{ {{b}} }{x}={{a}}+\\dfrac{ {{b}} }{x}$, ce n'est pas de la forme $ax+b$ (il reste un terme en $\\dfrac{1}{x}$)."
 				]
 			},
 			"hint": "Sépare le quotient en deux termes, puis simplifie chacun : reste-t-il un terme en $x$ ?"

@@ -217,7 +217,7 @@ def v3():
         'donc de lire le signe de $m$ et celui de $p$.',
         courbe('({{m}})*x+({{p}})', point='A(0 ; {{p}})'),
         LECTURE_M + ' ' + LECTURE_P,
-        'L\'équation de $d$ est donc ' + '$' + PRIMAIRE + '{ y={{eval:m}}x{{eval:p;+}} }$.']
+        'L\'équation de $d$ est donc ' + '$' + PRIMAIRE + '{ y={{eval:m}}x{{if:p!=0|{{p;+}}}} }$.']
     hint = ('Les quatre équations ont les mêmes nombres : seuls les signes changent. Lis le sens de '
             'la droite pour le signe de $m$, et l\'endroit où elle coupe l\'axe des ordonnées pour celui '
             'de $p$.')
