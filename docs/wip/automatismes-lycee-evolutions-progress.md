@@ -7,14 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR du gros lot ouverte._
+_Mis à jour le 2026-12-01, après #3535._
 
-- **État** : gros lot écrit, revu (Opus), corrigé, essayé en base locale ; PR des fichiers ouverte (§ 6) ·
-  **Prochaine action** : PR mergée → worktree de rangement `../ubumaths-wt-automatismes-lycee-evolutions-rangement`
-  sur `origin/main`, puis commande `create-questions --dir /…-rangement/scripts/questions/… --publier` à David
-  (étape 6 de la skill `automatismes`) · **En attente de David** : 36abc642 v1 à v3 publiées (taux sans % refusé
-  sans message, § 6) : corriger ou laisser ? · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-evolutions`, `feat/automatismes-lycee-evolutions-lot`.
+- **État** : gros lot mergé (#3535, § 6) · **Prochaine action** : étape 6 de la skill `automatismes` : worktree
+  de rangement `../ubumaths-wt-automatismes-lycee-evolutions-rangement` sur `origin/main`, puis commande
+  `create-questions --dir /…-rangement/scripts/questions/automatismes-lycee-evolutions-neufs --publier` à David ;
+  publiés : migration de contenu (`migration-contenu.ts`) · **En attente de David** : 36abc642 v1 à v3 (taux sans %
+  refusé sans message) : ma reco = consigne `$?\,\%$` comme la v5, dans la PR du rangement · **Pièges en
+  cours** : aucun · **Worktree / branche** : aucun (celui de #3535 retiré).
 
 ## 1. Cadrage
 
@@ -86,3 +86,4 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
 - Essai en base locale : N1, N2, N3 créés en brouillon (ids locaux retirés des fichiers) ; les 6 publiés vus par
   des copies « (essai) », retirées ensuite. Aperçus admin des 9 (`pnpm voir`) : 0 erreur de console hors
   analytics de Vercel, rendu lu (N1, N3, P5).
+- #3535 mergée le 2026-12-01 (CI verte).
