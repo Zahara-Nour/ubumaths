@@ -51,7 +51,7 @@ export function piecewiseFunctionsCitedIn(
 			found.push({ name, itself: true });
 			continue;
 		}
-		const substituted = substitutedAstOf(atelier, object.name);
+		const substituted = substitutedAstOf(atelier.memory, object.name);
 		if (substituted.ok && hasPiecewise(substituted.ast)) found.push({ name, itself: false });
 	}
 	return found;

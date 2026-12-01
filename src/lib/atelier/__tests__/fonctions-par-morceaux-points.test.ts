@@ -239,7 +239,7 @@ describe('Géométrie : point isolé et trou bouché', () => {
 		const name = definition[0];
 		d.atelier.setInFigure(name, true);
 		const target = new AtelierFigure();
-		syncFigure(d.atelier, target);
+		syncFigure(d.atelier.memory, target);
 		const element = target.figure
 			.getAllElements()
 			.find((el) => el.visible && el.type === 'function' && el.label === name);

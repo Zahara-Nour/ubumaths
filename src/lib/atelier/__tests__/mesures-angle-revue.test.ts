@@ -68,7 +68,7 @@ describe('revue 1 et 5 : un angle exact nommé, en radians', () => {
 		const back = new Atelier();
 		back.setAngleUnit('rad');
 		back.restore(s.atelier.serialize());
-		expect(expressionOf(back, 'R').ok).toBe(true);
+		expect(expressionOf(back.memory, 'R').ok).toBe(true);
 	});
 });
 

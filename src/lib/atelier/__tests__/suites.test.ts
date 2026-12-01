@@ -26,7 +26,7 @@ function sequenceOf(atelier: Atelier, name = 'u') {
 }
 
 function values(atelier: Atelier, name: string, last: number): number[] | string {
-	const result = termsOf(atelier, name, last);
+	const result = termsOf(atelier.memory, name, last);
 	return result.ok ? result.terms.map((t) => t.value) : result.message;
 }
 
@@ -102,7 +102,7 @@ describe('les termes', () => {
 		atelier.create({ kind: 'sequence', name: 'u', definition: '2u_n' }, 'text');
 		atelier.setSequence('u', { firstIndex: 1, firstTerm: '3' });
 
-		const result = termsOf(atelier, 'u', 3);
+		const result = termsOf(atelier.memory, 'u', 3);
 
 		expect(result.ok && result.terms).toEqual([
 			{ n: 1, value: 3 },

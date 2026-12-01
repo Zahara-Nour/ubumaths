@@ -58,7 +58,7 @@ describe('dériver un objet dont un paramètre manque', () => {
 
 		atelier.create({ kind: 'value', name: 'b', definition: '7' }, 'text');
 
-		const expression = expressionOf(atelier, 'm');
+		const expression = expressionOf(atelier.memory, 'm');
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toBe('7');
 	});
 });

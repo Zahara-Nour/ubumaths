@@ -122,7 +122,7 @@ function leftmost(figure: Figure, label: string): number {
 
 function synced(atelier: Atelier): AtelierFigure {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	return target;
 }
 
@@ -282,7 +282,7 @@ describe('𝒞f dans la vue Géométrie', () => {
 		expect(paths(target.figure, 'f')).toEqual([]);
 
 		d.submit('b = 2');
-		syncFigure(d.atelier, target);
+		syncFigure(d.atelier.memory, target);
 
 		expect(passesNear(target.figure, 'f', 1, 2)).toBe(true);
 	});
@@ -295,7 +295,7 @@ describe('𝒞f dans la vue Géométrie', () => {
 
 		d.atelier.slideTo('a', 3);
 
-		expect(syncFigure(d.atelier, target)).toBe('moved');
+		expect(syncFigure(d.atelier.memory, target)).toBe('moved');
 		expect(target.figure).toBe(figure);
 		expect(passesNear(figure, 'f', 1, 3)).toBe(true);
 		expect(passesNear(figure, 'f', 1, 2)).toBe(false);
@@ -330,7 +330,7 @@ describe('𝒞f dans la vue Géométrie', () => {
 		expect(passesNear(target.figure, 'f′', 1, 2)).toBe(true);
 
 		d.atelier.update('f', 'x^3', 'text');
-		syncFigure(d.atelier, target);
+		syncFigure(d.atelier.memory, target);
 
 		expect(passesNear(target.figure, 'f′', 1, 3)).toBe(true);
 	});
@@ -343,7 +343,7 @@ describe('𝒞f dans la vue Géométrie', () => {
 		expect(passesNear(target.figure, 'f⁻¹', 3, 1)).toBe(true);
 
 		d.atelier.update('f', '2x + 3', 'text');
-		syncFigure(d.atelier, target);
+		syncFigure(d.atelier.memory, target);
 
 		expect(passesNear(target.figure, 'f⁻¹', 5, 1)).toBe(true);
 	});

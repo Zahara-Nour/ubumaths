@@ -110,7 +110,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/construction-intersect.ts` | `intersection` et `point_sur` (PR 3) : calcul pur sur des supports résolus, numérotation `k`, attente et refus                                                                                                             |
 | `src/lib/atelier/measures.ts`               | Mesures (lot 2, PR 2) : `AM`, `distance`, `aire`, `perimetre`, `angle`, calculées exactes et remplacées par leur valeur                                                                                                    |
 | `src/lib/atelier/measures-read.ts`          | Repérage des mesures dans un texte, sans atelier (pour `parse.ts`)                                                                                                                                                         |
-| `src/lib/atelier/survey.ts`                 | `.relever` (PR 4) : lecture, pas exacts, ce qui varie, relevé (`Atelier.sweep`), deux listes et la ligne de réponse                                                                                                        |
+| `src/lib/atelier/survey.ts`                 | `.relever` (PR 4) : lecture, pas exacts, ce qui varie, relevé (`ObjectMemory.sweep`, par `Atelier.sweep`), deux listes et la ligne de réponse                                                                              |
 | `src/lib/atelier/perf-switches.ts`          | Les raccourcis du recalcul (mémo des lectures, liaisons limitées, mémo `#refsOf`) et leur compteur, pour les tests                                                                                                         |
 | `src/lib/atelier/display.ts`                | Schémas Zod des réglages de courbe et de suite (carte, sauvegarde, lien : une seule règle)                                                                                                                                 |
 | `src/lib/atelier/reading.ts`                | Lecture graphique : les `f(a)` de la console qui se lisent sur le graphe (`consoleReadings`)                                                                                                                               |
@@ -243,20 +243,33 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
   (`#renameCharts`, `#removeCharts` ; décision de David, 2026-12-01). `setTitle` reçoit de quoi
   entourer l'écriture (l'étape d'annulation de l'`Atelier`). Le drapeau `#restoring` (une relecture
   accepte tel quel un ensemble à paramètre) est privé : `restore` le pose le temps de la relecture.
-- **Le rangement est prêté par l'outil** (`ObjectStore` : `items`, `revision`, et pour la grille
-  `cells`, `titles`, `cellValues`, `listEntries`). L'`Atelier` y met son tableau `$state`, son
-  compteur, ses deux `SvelteMap`, son `$state.raw` et un `$derived` (les entrées des colonnes
-  nommées, relues une fois par changement) : la mémoire écrit `items[i] = …` ou `cells.set(…)` sans
+- **Le rangement est prêté par l'outil** (`ObjectStore` : `items`, `revision`, `angleUnit`, et
+  pour la grille `cells`, `titles`, `cellValues`, `listEntries`). L'`Atelier` y met son tableau
+  `$state`, son compteur, son unité d'angle (`$state`), ses deux `SvelteMap`, son `$state.raw` et
+  un `$derived` (les entrées des colonnes nommées, relues une fois par changement) : la mémoire
+  écrit `items[i] = …` ou `cells.set(…)` sans
   savoir que c'est réactif, et les cartes comme la grille se mettent à jour comme avant. Mesuré
   avant / après sur la figure de 24 objets, à chaque étape : un cran de curseur 5,4 ms (node),
   6,6 ms et 13,0 ms rendu compris (Chromium, `banc-curseur.svelte.test.ts`) — identique.
-- **Encore dans `atelier.svelte.ts`** : les étapes et l'annulation (elles y restent), la dérivée
-  et la réciproque créées d'un geste, curseurs et points glissés, la mise en forme et les
-  diagrammes (ils y restent), la photo d'Annuler (elle y reste), le contenu de la pochette (il y
-  reste : c'est son affichage) — l'`Atelier` n'écrit plus ni `cells`, ni `titles`, ni la graine, et
-  n'écrit son affichage que par `setPouch`. Les calculateurs voisins (`engine.ts`,
-  `construction.ts`, `measures.ts`, `reciprocal.ts`, `formula.ts`) reçoivent encore l'`Atelier`
-  (`#host` de la mémoire) : ils recevront la mémoire en A6.
+- Depuis A6 (2026-12-01), fin de l'étape A : **la mémoire ne connaît plus l'`Atelier`**. Les
+  calculateurs voisins (`engine.ts`, `construction.ts`, `measures.ts`, `reciprocal.ts`,
+  `formula.ts`, `figure-sync.ts`) reçoivent `memory: ObjectMemory` ; un module d'outil qui les
+  appelle leur passe `atelier.memory` (les caches de `engine.ts` sont rangés par mémoire : ne
+  jamais leur passer autre chose). Les deux gestes de la réciproque, qui créent une carte
+  (`reciprocalCommand`, `reciprocalResult`), sont à part, dans `reciprocal-command.ts`.
+  **Le prêt du rangement est facultatif** : `new ObjectMemory()` a son propre tableau
+  (`plainStore()`), `new ObjectMemory({ store, owner })` reçoit celui de l'outil. Descendus dans
+  la mémoire : l'unité d'angle (`angleUnit`, `setAngleUnit` — un réglage de calcul, ADR 0048),
+  `reciprocalOutcome`, `setReciprocalOn` (l'intervalle tapé de la carte `f⁻¹`) et `sweep`
+  (`.relever`). Tests : `__tests__/sans-atelier.test.ts` (une mémoire seule juge des objets qui se
+  citent, une réciproque, une mesure d'angle).
+- **Seule la mémoire écrit dans le rangement prêté** (ADR 0048) : l'`Atelier` ne touche ni une
+  case de `items`, ni `cells`, ni `titles`, ni l'unité d'angle à côté d'elle. Garde :
+  `directStoreWrites`, dans `__tests__/sans-atelier.test.ts`. Il avance encore le compteur
+  (`revision++`) après un réglage d'affichage sans recalcul, pour la sauvegarde.
+- **Restent dans `atelier.svelte.ts`** : les étapes et l'annulation, la dérivée et la réciproque
+  créées d'un geste, curseurs et points glissés, la mise en forme et les diagrammes, la photo
+  d'Annuler, le contenu de la pochette (c'est son affichage, écrit par `setPouch` seulement).
 
 ### Composants — `src/lib/components/atelier/`
 
@@ -945,7 +958,7 @@ vide (k = 6). », « réduit à un point (k = 5) », « √x n'est pas défini s
 
 **La réciproque** (lot 3 de [atelier-reciproque-phase0.md](../archive/wip/atelier-reciproque-phase0.md),
 R1-R4) : le bouton « Réciproque » de la carte d'une fonction et `.réciproque f [sur I]` donnent la
-MÊME ligne (`reciprocalResult`, `src/lib/atelier/reciprocal.ts`) — réponse `f⁻¹(x) = …, départ
+MÊME ligne (`reciprocalResult`, `src/lib/atelier/reciprocal-command.ts`) — réponse `f⁻¹(x) = …, départ
 → arrivée` (R4 ; sans `f⁻¹ :` devant les ensembles depuis le 2026-11-30), étapes de `computeReciprocal` (R3, [mathast/reciproque.md](mathast/reciproque.md))
 — et créent la carte `f⁻¹` (`createReciprocal`), sans changer de vue ; déjà là, elle est mise à
 jour, pas doublée. L'intervalle : celui tapé après « sur » (rangé dans `reciprocalOn`) CROISÉ avec

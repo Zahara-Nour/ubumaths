@@ -2,20 +2,16 @@
  * Les listes et les textes de la grille dans la mémoire des objets (ADR 0048,
  * étape A3), sur un rangement ordinaire — sans carte, sans annulation, sans
  * mise en forme ni diagramme (ceux-là restent à l'outil).
- *
- * ⚠️ Jusqu'à A6, les formules lisent les objets de l'HÔTE : seules des formules
- * qui ne citent aucun objet se jugent ici. Le reste : tests de l'Atelier.
  */
 
 import { describe, it, expect } from 'vitest';
-import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { GRID_COLUMNS, GRID_ROWS, MAX_TITLE_LENGTH } from '#lib/atelier/grid.ts';
-import { NO_POUCH, ObjectMemory } from '../object-memory';
+import { ObjectMemory } from '../object-memory';
 import { plainStore } from './rangement';
 
 function bareMemory() {
 	const store = plainStore();
-	const memory = new ObjectMemory(store, new Atelier(), NO_POUCH);
+	const memory = new ObjectMemory({ store });
 	return { store, memory };
 }
 
@@ -224,10 +220,21 @@ describe('ce que la grille occupe', () => {
 		memory.editCells([{ column: 0, row: 1, text: '=ALEA()' }]);
 		expect(memory.randomCells).toBe(1);
 		const before = store.revision;
+		const drawn = memory.cellValue(0, 1);
 		// Une graine RELUE se pose par `restore` (`restauration.test.ts`).
-		// « Relancer » : le compteur avance. ⚠️ Le nouveau tirage ne se juge pas ici :
-		// jusqu'à A6 le calcul de la grille lit la graine de l'HÔTE (tests de l'Atelier)
+		// « Relancer » : le compteur avance, le tirage change
 		memory.setSeed(memory.gridSeed + 1);
 		expect(store.revision).toBe(before + 1);
+		expect(drawn).toMatchObject({ kind: 'number' });
+		expect(memory.cellValue(0, 1)).not.toEqual(drawn);
+	});
+
+	it('une formule lit un objet de CETTE mémoire, et le suit', () => {
+		const { memory } = bareMemory();
+		memory.create({ kind: 'value', name: 'a', definition: '2' }, 'text');
+		memory.editCells([{ column: 0, row: 1, text: '=a+1' }]);
+		expect(memory.cellValue(0, 1)).toMatchObject({ kind: 'number', value: 3 });
+		memory.update('a', '10', 'text');
+		expect(memory.cellValue(0, 1)).toMatchObject({ kind: 'number', value: 11 });
 	});
 });

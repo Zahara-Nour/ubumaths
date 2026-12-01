@@ -77,7 +77,7 @@ export function functionsListing(atelier: Atelier): string {
  */
 function formulaOf(atelier: Atelier, object: FunctionObject, letter: string): string {
 	if (derivativeOf(object.name) !== null) {
-		const derived = derivativeAstOf(atelier, object.name);
+		const derived = derivativeAstOf(atelier.memory, object.name);
 		if (!derived.ok) return '…';
 		return typedText(
 			letter === INTERNAL_LETTER

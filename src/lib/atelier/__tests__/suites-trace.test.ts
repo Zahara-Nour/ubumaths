@@ -281,7 +281,7 @@ describe('saisie MathLive d’une récurrence', () => {
 		);
 		atelier.setSequence('u', { firstTerm: '2' });
 
-		const terms = termsOf(atelier, 'u', 2);
+		const terms = termsOf(atelier.memory, 'u', 2);
 
 		expect(atelier.get('u')).toMatchObject({ mode: 'recurrence', status: 'ok' });
 		expect(terms.ok && terms.terms.map((t) => t.value)).toEqual([2, 4, 5]);
@@ -316,7 +316,7 @@ describe('revue du lot 5b', () => {
 
 		syncPlots(atelier, graph);
 
-		const terms = termsOf(atelier, 'v', 2);
+		const terms = termsOf(atelier.memory, 'v', 2);
 		expect(terms.ok && terms.terms.map((t) => t.value)).toEqual([1, 1, 3]);
 		const v = graph.functions.find((p) => p.type === 'sequence') as SequencePlottable;
 		expect(v.parseError).toBeUndefined();
@@ -331,7 +331,7 @@ describe('revue du lot 5b', () => {
 
 		syncPlots(atelier, graph);
 
-		const terms = termsOf(atelier, 'u', 1);
+		const terms = termsOf(atelier.memory, 'u', 1);
 		expect(terms.ok && terms.terms.length).toBe(2);
 		expect(onlySequence(graph)).toMatchObject({ parseError: undefined, visible: true });
 	});

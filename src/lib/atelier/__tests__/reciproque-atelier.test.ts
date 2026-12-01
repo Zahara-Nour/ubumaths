@@ -36,7 +36,7 @@ function deskWith(...lines: string[]): CalcDesk {
 
 /** La valeur de la carte `name` en x (valeurs de l'atelier remplacées). */
 function valueAt(atelier: Atelier, name: string, x: number): number | null {
-	const read = substitutedAstOf(atelier, name);
+	const read = substitutedAstOf(atelier.memory, name);
 	return read.ok ? computeNumericValueOrInfinity(substitute(read.ast, { x })) : null;
 }
 

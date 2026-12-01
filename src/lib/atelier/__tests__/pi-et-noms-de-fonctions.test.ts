@@ -134,7 +134,7 @@ describe('(B) un nom de fonction dans un exposant', () => {
 		runInput(s, 'f(x)=2e^(sin(x))');
 		s.atelier.createDerivative('f');
 
-		const derivative = expressionOf(s.atelier, "f'");
+		const derivative = expressionOf(s.atelier.memory, "f'");
 
 		expect(derivative).toEqual({ ok: true, expression: '2cos(x)e^{sin(x)}' });
 	});

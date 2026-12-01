@@ -18,7 +18,7 @@
  * @module atelier/construction
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { AtelierObject } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { GeoPoint } from '#lib/geometry-core/types/primitives.ts';
@@ -150,7 +150,7 @@ interface BuildOptions {
 }
 
 interface Context {
-	readonly atelier: Atelier;
+	readonly memory: ObjectMemory;
 	readonly keep: ReadonlySet<string> | undefined;
 	/** Les objets en cours de calcul : un cycle s'arrête là. */
 	readonly visiting: Set<string>;
@@ -183,8 +183,8 @@ export function isConstruction(object: AtelierObject): boolean {
 }
 
 /** Le type des objets de l'atelier, pour typer une construction. */
-export function kindsOf(atelier: Atelier): KindOf {
-	return (name) => atelier.get(name)?.kind;
+export function kindsOf(memory: ObjectMemory): KindOf {
+	return (name) => memory.get(name)?.kind;
 }
 
 /** La nature d'une construction (« droite », « segment »…), ou `null`. */
@@ -200,11 +200,11 @@ export function constructionNatureOf(object: AtelierObject): ConstructionNature 
 
 /** Calculer l'objet `name` de l'atelier, s'il est une construction. */
 export function constructionOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string,
 	options: BuildOptions = {}
 ): BuiltOutcome {
-	const ctx = contextOf(atelier, options);
+	const ctx = contextOf(memory, options);
 	try {
 		return objectBuilt(name, ctx);
 	} catch (error) {
@@ -215,15 +215,15 @@ export function constructionOf(
 
 /** Calculer une construction TAPÉE (sans nom : « tapé seul »). */
 export function constructionFromText(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	text: string,
 	provenance: Provenance,
 	options: BuildOptions = {}
 ): BuiltOutcome {
-	const read = specOf(text, provenance, kindsOf(atelier));
+	const read = specOf(text, provenance, kindsOf(memory));
 	if (read === null) return { ok: false, message: `« ${text} » n’est pas une construction.` };
 	if (!read.ok) return read;
-	const ctx = contextOf(atelier, options);
+	const ctx = contextOf(memory, options);
 	try {
 		return { ok: true, built: built(read.spec, ctx), call: read.call };
 	} catch (error) {
@@ -238,10 +238,10 @@ function failed(error: GeometryFailure): BuiltOutcome & { ok: false } {
 		: { ok: false, message: error.message, reason: error.reason };
 }
 
-function contextOf(atelier: Atelier, options: BuildOptions): Context {
+function contextOf(memory: ObjectMemory, options: BuildOptions): Context {
 	const memo =
-		options.memo ?? (options.keepNames === undefined ? atelier.constructionMemo() : new Map());
-	return { atelier, keep: options.keepNames, visiting: new Set(), memo, recipes: options.recipes };
+		options.memo ?? (options.keepNames === undefined ? memory.constructionMemo() : new Map());
+	return { memory, keep: options.keepNames, visiting: new Set(), memo, recipes: options.recipes };
 }
 
 function objectBuilt(name: string, ctx: Context): BuiltOutcome & { ok: true } {
@@ -262,9 +262,9 @@ function objectBuilt(name: string, ctx: Context): BuiltOutcome & { ok: true } {
 }
 
 function computedObject(name: string, ctx: Context): BuiltOutcome & { ok: true } {
-	const object = ctx.atelier.get(name);
+	const object = ctx.memory.get(name);
 	if (object === undefined) throw new Failure(`« ${name} » n’est pas encore défini.`);
-	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(ctx.atelier));
+	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(ctx.memory));
 	if (read === null) throw new Failure(`« ${name} » n’est pas une construction.`);
 	if (!read.ok) throw new Failure(read.message);
 	constructionStats.computed++;
@@ -298,7 +298,7 @@ function built(spec: ConstructionSpec, ctx: Context): Built {
 
 /** Un objet cité doit être prêt : sinon son propre message (attente, erreur) suffit. */
 function usableObject(name: string, ctx: Context): AtelierObject {
-	const object = ctx.atelier.get(name);
+	const object = ctx.memory.get(name);
 	if (object === undefined) throw new Failure(`« ${name} » n’est pas encore défini.`);
 	if (object.status !== 'ok') {
 		if (object.status === 'error') throw new Failure(`Dépend de « ${name} », qui est en erreur.`);
@@ -314,7 +314,7 @@ function valueOf(ast: MathNode): GeoValue {
 }
 
 function scalarOf(text: string, ctx: Context): GeoValue {
-	const read = substitutedTextOf(ctx.atelier, text, 'text', { keepNames: ctx.keep });
+	const read = substitutedTextOf(ctx.memory, text, 'text', { keepNames: ctx.keep });
 	if (!read.ok) throw new Failure(read.message);
 	return valueOf(read.ast);
 }
@@ -331,7 +331,7 @@ function pointOf(spec: PointSpec, ctx: Context): GeoPoint {
 				return inner.at;
 			}
 			const [x, y] = coordinates.map((c) => {
-				const read = substitutedTextOf(ctx.atelier, c, object.provenance, {
+				const read = substitutedTextOf(ctx.memory, c, object.provenance, {
 					keepNames: ctx.keep
 				});
 				if (!read.ok) throw new Failure(read.message);
@@ -385,7 +385,7 @@ function supportOf(spec: SupportSpec, ctx: Context): Support {
 	const object = usableObject(name, ctx);
 	const notALine = `« ${name} » n’est pas une ligne, un cercle ou une courbe.`;
 	if (object.kind === 'function') {
-		const substituted = substitutedAstOf(ctx.atelier, name, { keepNames: ctx.keep });
+		const substituted = substitutedAstOf(ctx.memory, name, { keepNames: ctx.keep });
 		if (!substituted.ok) throw new Failure(substituted.message);
 		return {
 			type: 'graph',
@@ -404,7 +404,7 @@ function supportOf(spec: SupportSpec, ctx: Context): Support {
 		return { type: 'line', shape: inner.shape, from: inner.from, to: inner.to };
 	}
 	// Une courbe par équation (lot 1) : sa forme, lue comme la vue Géométrie la dessine
-	const substituted = substitutedAstOf(ctx.atelier, name, { keepNames: ctx.keep });
+	const substituted = substitutedAstOf(ctx.memory, name, { keepNames: ctx.keep });
 	if (!substituted.ok) throw new Failure(substituted.message);
 	const raw = equationExpression(substituted.ast);
 	const F = expandedEquation(raw);
@@ -490,8 +490,8 @@ function positionLetter(
 	ctx: Context
 ): GeoValue | null {
 	if (ctx.keep === undefined || ctx.recipes === undefined || spec.position === null) return null;
-	const slider = positionSliderFor(ctx.atelier, name);
-	const value = constantOf(spec.position, 'text', ctx.atelier.functionNames);
+	const slider = positionSliderFor(ctx.memory, name);
+	const value = constantOf(spec.position, 'text', ctx.memory.functionNames);
 	if (slider === null || value === null) return null;
 	const letter = positionLetterOf(name);
 	ctx.recipes.positions.set(letter, { value, slider });
@@ -510,7 +510,7 @@ function pointOnOf(
 
 /** La nature du support d'un `point_sur`, lue sans calcul : pour les bornes du curseur. */
 function supportNature(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	spec: SupportSpec
 ): 'segment' | 'ray' | 'line' | 'circle' | 'graph' | null {
 	if (spec.kind === 'line') {
@@ -518,11 +518,11 @@ function supportNature(
 		return line.kind === 'through'
 			? line.shape
 			: line.kind === 'ref'
-				? supportNature(atelier, { kind: 'ref', name: line.name })
+				? supportNature(memory, { kind: 'ref', name: line.name })
 				: 'line';
 	}
 	if (spec.kind === 'circle') return 'circle';
-	const object = atelier.get(spec.name);
+	const object = memory.get(spec.name);
 	if (object === undefined) return null;
 	if (object.kind === 'function') return 'graph';
 	if (object.kind !== 'curve') return null;
@@ -548,15 +548,15 @@ const FREE_POSITION: Slider = { min: -10, max: 10, step: 0.1 };
  * celles d'une valeur ailleurs. Lu sur la définition,
  * jamais rangé : rien de nouveau dans la sauvegarde.
  */
-export function positionSliderFor(atelier: Atelier, name: string): Slider | null {
-	const object = atelier.get(name);
+export function positionSliderFor(memory: ObjectMemory, name: string): Slider | null {
+	const object = memory.get(name);
 	if (object === undefined || object.kind !== 'point') return null;
-	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(atelier));
+	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(memory));
 	if (read === null || !read.ok || read.spec.result !== 'point') return null;
 	const point = read.spec.point;
 	if (point.kind !== 'on' || point.position === null) return null;
 	if (!WRITTEN_NUMBER.test(point.position.trim())) return null;
-	switch (supportNature(atelier, point.support)) {
+	switch (supportNature(memory, point.support)) {
 		case 'segment':
 			return { min: 0, max: 1, step: 0.01 };
 		case 'ray':
@@ -573,19 +573,19 @@ export function positionSliderFor(atelier: Atelier, name: string): Slider | null
 }
 
 /** La position écrite d'un `point_sur` (`0,3`, `1/3`), telle qu'écrite, ou `null`. */
-export function positionTextOf(atelier: Atelier, name: string): string | null {
-	const object = atelier.get(name);
+export function positionTextOf(memory: ObjectMemory, name: string): string | null {
+	const object = memory.get(name);
 	if (object === undefined || object.kind !== 'point') return null;
-	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(atelier));
+	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(memory));
 	if (read === null || !read.ok || read.spec.result !== 'point') return null;
 	const point = read.spec.point;
 	return point.kind === 'on' && point.position !== null ? point.position.trim() : null;
 }
 
 /** La position écrite d'un `point_sur`, en nombre, ou `null`. */
-export function positionValueOf(atelier: Atelier, name: string): number | null {
-	const text = positionTextOf(atelier, name);
-	return text === null ? null : constantOf(text, 'text', atelier.functionNames);
+export function positionValueOf(memory: ObjectMemory, name: string): number | null {
+	const text = positionTextOf(memory, name);
+	return text === null ? null : constantOf(text, 'text', memory.functionNames);
 }
 
 /**
@@ -615,15 +615,15 @@ export function withPosition(
  * le porte, aux valeurs du moment), ou `null` : pour glisser le point à la
  * souris (géométrie lot 3, M2), la position se lit sur ce support.
  */
-export function supportOfPointOn(atelier: Atelier, name: string): Support | null {
-	const object = atelier.get(name);
+export function supportOfPointOn(memory: ObjectMemory, name: string): Support | null {
+	const object = memory.get(name);
 	if (object === undefined || object.kind !== 'point') return null;
-	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(atelier));
+	const read = specOf(object.definition, object.provenance ?? 'url', kindsOf(memory));
 	if (read === null || !read.ok || read.spec.result !== 'point') return null;
 	const point = read.spec.point;
 	if (point.kind !== 'on') return null;
 	try {
-		return supportOf(point.support, contextOf(atelier, {}));
+		return supportOf(point.support, contextOf(memory, {}));
 	} catch (error) {
 		if (error instanceof Failure) return null;
 		throw error;
@@ -635,11 +635,11 @@ export function supportOfPointOn(atelier: Atelier, name: string): Support | null
  * courbe par équation, fonction), aux valeurs du moment, ou `null` : ce que
  * vise un clic de la barre d'outils (géométrie lot 3, PR 3).
  */
-export function supportNamed(atelier: Atelier, name: string): Support | null {
-	const object = atelier.get(name);
+export function supportNamed(memory: ObjectMemory, name: string): Support | null {
+	const object = memory.get(name);
 	if (object === undefined || (object.kind !== 'curve' && object.kind !== 'function')) return null;
 	try {
-		return supportOf({ kind: 'ref', name }, contextOf(atelier, {}));
+		return supportOf({ kind: 'ref', name }, contextOf(memory, {}));
 	} catch (error) {
 		if (error instanceof Failure) return null;
 		throw error;
@@ -705,7 +705,7 @@ function namedLine(
 		return inner;
 	}
 	// `d : y = 3x − 2` (lot 1) : deux de ses points, exacts
-	const substituted = substitutedAstOf(ctx.atelier, name, { keepNames: ctx.keep });
+	const substituted = substitutedAstOf(ctx.memory, name, { keepNames: ctx.keep });
 	if (!substituted.ok) throw new Failure(substituted.message);
 	const raw = equationExpression(substituted.ast);
 	const written = curveShapeOf(raw);
@@ -942,12 +942,12 @@ export function argumentLatex(argument: ReadArgument): string {
  * elle ne se calcule pas (en attente, en erreur).
  */
 export function constructionSummaryOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string
 ): { readonly latex: string; readonly text: string } | null {
-	const object = atelier.get(name);
+	const object = memory.get(name);
 	if (object === undefined || object.status !== 'ok' || !isConstruction(object)) return null;
-	const outcome = constructionOf(atelier, name);
+	const outcome = constructionOf(memory, name);
 	if (!outcome.ok) return null;
 	const { built } = outcome;
 	if (built.shape === 'point') {
@@ -985,12 +985,12 @@ export function constructionSummaryOf(
 
 /** Un point décrit (`A`, `milieu(A, B)`), calculé exact — pour `measures.ts`. */
 export function pointOutcome(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	spec: PointSpec
 ):
 	| { readonly ok: true; readonly point: GeoPoint }
 	| { readonly ok: false; readonly message: string; readonly reason?: FailureReason } {
-	const ctx = contextOf(atelier, {});
+	const ctx = contextOf(memory, {});
 	try {
 		return { ok: true, point: pointOf(spec, ctx) };
 	} catch (error) {
@@ -1001,12 +1001,12 @@ export function pointOutcome(
 
 /** Une droite décrite (`d`, `(AB)`, `[AB]`), par deux de ses points — pour `measures.ts`. */
 export function lineOutcome(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	spec: LineSpec
 ):
 	| { readonly ok: true; readonly from: GeoPoint; readonly to: GeoPoint }
 	| { readonly ok: false; readonly message: string; readonly reason?: FailureReason } {
-	const ctx = contextOf(atelier, {});
+	const ctx = contextOf(memory, {});
 	try {
 		const line = lineOf(spec, ctx);
 		return { ok: true, from: line.from, to: line.to };

@@ -1,13 +1,10 @@
 /**
  * Créer, modifier, renommer, supprimer : les gestes de la mémoire des objets
  * (ADR 0048, étape A2), sur un rangement ordinaire — sans carte ni annulation.
- *
- * ⚠️ Jusqu'à A6, les calculateurs lisent l'HÔTE : seuls des objets en attente ou
- * vides se jugent ici. Le comportement complet est tenu par les tests de l'Atelier.
+ * Le comportement complet est tenu par les tests de l'Atelier.
  */
 
 import { describe, it, expect } from 'vitest';
-import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { nameRejectionMessage } from '#lib/atelier/names.ts';
 import { ObjectMemory, type ObjectMemoryOwner } from '../object-memory';
 import { plainStore } from './rangement';
@@ -22,7 +19,7 @@ function bareMemory() {
 			return undefined;
 		}
 	};
-	return { store, told, memory: new ObjectMemory(store, new Atelier(), owner) };
+	return { store, told, memory: new ObjectMemory({ store, owner }) };
 }
 
 describe('créer', () => {
