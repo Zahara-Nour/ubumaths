@@ -10,9 +10,9 @@
 
 _Mis à jour le 2026-12-01, après #3573._
 
-- **État** : migrations jouées en prod et vérifiées (§ 7) ; séries de relecture écrites (§ 8) · **Prochaine
-  action** : commiter les ids des séries, PR, puis lire les verdicts de David en base · **En attente de
-  David** : `creer-serie --publier` (5 séries, commande au § 8), puis relecture dans `/dev/modeles` ·
+- **État** : relecture validée par David (§ 8) ; PR des séries ouverte · **Prochaine action** : après la
+  publication de N1, la relire par MCP, puis clôture (§ 10 de la skill `automatismes`) · **En attente de
+  David** : `garde-niveaux-tags.ts` puis `publier-lot.ts` (simulation, puis `--publier`) ·
   **Pièges en cours** : aucun · **Worktree / branche** :
   `../ubumaths-wt-automatismes-lycee-geometrie-relecture`, `chore/automatismes-lycee-geometrie-relecture`.
 
@@ -128,3 +128,5 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   `scripts/series/{2,3,4,5,6}-relecture-automatismes-geometrie-publies.json` (2, 2, 2, 4 et 2 modèles).
   `creer-serie` lit la prod même en simulation : refusé au mode auto, commande donnée à David.
 - Brouillon N1 relu par `/dev/modeles?titre=Longueur exacte avec un angle remarquable`.
+- Séries enregistrées par David : 5d66406b (2de), d621811c (3e), f4382af6 (4e), dc58f4b2 (5e), 9d2f1090 (6e).
+- David (2026-12-01) : « je valide ». Verdicts lus en base (MCP) sur les 13 : aucun.
