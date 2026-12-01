@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 14._
+_Mis à jour le 2026-12-01, après la décision 15._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Quatorze choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Quinze choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : le contenu de l'application **Fonctions** (puis Statistiques,
+  question à la fois** ; prochaine question : le contenu de l'application **Statistiques** (puis
   Hasard, Suites, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
@@ -125,6 +125,16 @@ l'Atelier, pour des maths bien écrites.
 14. **Exact et approché affichés tous les deux** (« je valide ») : `√34 ≈ 5,830952`,
     `3/4 = 0,75` ; une seule valeur quand le résultat est un décimal exact (2 + 3 = 5). Pas de
     bouton de bascule.
+15. **Contenu de Fonctions au lycée** (« je valide ») : en plus de la version collège (courbe,
+    tableau de valeurs, image en touchant la courbe), un menu « Sur la courbe » avec six outils,
+    résultat marqué sur le dessin : **zéros** ; **minimum / maximum** ; **antécédents de k** ;
+    **intersection de deux courbes** ; **nombre dérivé et tangente** en un point (1re) ;
+    **intégrale** avec l'aire coloriée (Tle). Valeurs : **exactes quand le registre les trouve,
+    avec l'approchée** (`x = 2 − √3 ≈ 0,27`, règle de la décision 14), sinon l'approchée seule
+    trouvée sur la courbe (`x ≈ 1,8955`), sans message. Écartés : tableau de variations
+    automatique et coloriage de la zone f(x) < k (ils feraient l'exercice ; à ajouter seulement si
+    un modèle réel le demande, décision 10), asymptotes automatiques, courbe de f′ seule, courbes
+    paramétrées ou polaires.
 
 ## Choix à faire (un par un, avec David)
 
