@@ -475,7 +475,10 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   5 PR au plus ; patch + mineures groupées en une PR, chaque majeure à part.
 - **Délai de 3 jours avant toute nouvelle version** (2026-10-11) : `cooldown` de Dependabot et
   `minimumReleaseAge` de pnpm (`pnpm-workspace.yaml`). Une version piégée est presque toujours
-  retirée en quelques heures. Correctif urgent plus récent : `minimumReleaseAgeExclude`.
+  retirée en quelques heures. Faille dont le correctif est plus récent (CI « Security Audit » rouge) :
+  trier d'abord, puis `auditConfig.ignoreGhsas` daté si elle n'est pas exploitable chez nous,
+  `minimumReleaseAgeExclude` d'une version exacte en dernier recours →
+  [failles-de-dependances.md](failles-de-dependances.md).
   ⚠️ pnpm 12 vérifie **aussi le lockfile** contre ce délai, même avec `--frozen-lockfile` : une
   version de moins de 3 jours entrée dans `pnpm-lock.yaml` fait échouer l'installation partout
   (CI, worktrees, Vercel). Mesuré le 2026-10-11 : `mathlive@0.111.1` (#1081) a cassé
