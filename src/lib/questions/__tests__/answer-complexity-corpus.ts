@@ -48,7 +48,7 @@ export const MINIMUM_TEMPLATES = 650;
  */
 export const PARTS = 8;
 /** Réponses minimum mesurées par morceau (garde contre un morceau vide) */
-const MINIMUM_ANSWERS_PER_PART = 500;
+const MINIMUM_ANSWERS_PER_PART = 600;
 const MARGIN = 3;
 
 // Functions
@@ -75,7 +75,9 @@ export function loadCorpus(scriptsDir: string): { source: string; template: Ques
 		const raw = JSON.parse(readFileSync(path, 'utf-8')) as QuestionTemplate;
 		return { source, template: { ...raw, id: raw.id ?? source } };
 	});
-	return [...reviewed, ...written].sort((a, b) => a.source.localeCompare(b.source));
+	return [...reviewed, ...written].sort((a, b) =>
+		a.source < b.source ? -1 : a.source > b.source ? 1 : 0
+	);
 }
 
 /** Toutes les réponses écrites que la garde verra pour ce modèle */

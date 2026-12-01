@@ -11,7 +11,8 @@
  * @module questions/__tests__/answer-complexity-corpus.test
  */
 
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { loadCorpus, MINIMUM_TEMPLATES, PARTS } from './answer-complexity-corpus.ts';
 
@@ -30,5 +31,16 @@ describe('garde de complexité — corpus du dépôt', () => {
 				(_, i) => `answer-complexity-corpus-part${i + 1}.test.ts`
 			).sort()
 		);
+	});
+
+	it('chaque fichier contrôle le morceau de son numéro (ni doublon, ni trou)', () => {
+		for (let part = 1; part <= PARTS; part++) {
+			const source = readFileSync(
+				join(import.meta.dirname, `answer-complexity-corpus-part${part}.test.ts`),
+				'utf-8'
+			);
+			const calls = [...source.matchAll(/describeCorpusPart\((\d+),/g)].map((m) => Number(m[1]));
+			expect(calls, `answer-complexity-corpus-part${part}.test.ts`).toEqual([part]);
+		}
 	});
 });
