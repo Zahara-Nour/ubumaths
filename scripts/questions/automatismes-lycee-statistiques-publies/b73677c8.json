@@ -1,0 +1,781 @@
+{
+	"id": "b73677c8-0bb9-4e8d-af79-3a45d30a6a11",
+	"title": "Comparer deux séries sur leurs boîtes à moustaches",
+	"description": "Deux boîtes à moustaches données : la plus grande médiane, étendue, écart interquartile",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mea>meb|0|1}}"
+				}
+			],
+			"statement": "Les boîtes à moustaches ci-dessous résument les notes (sur $75$) de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 75, de 5 en 5\ntitre: Note sur 75\nClasse A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\nClasse B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\ndescription: Deux boîtes à moustaches, classes A et B.\n```\n\nQuelle classe a la plus grande médiane ?\n\n```choix\nmelanger: non\n- la classe A\n- la classe B\n- les deux sont égales\n```",
+			"variables": [
+				{
+					"name": "m0a",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "g1a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4a",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1a",
+					"expression": "eval:(m0a)+5*(g1a)"
+				},
+				{
+					"name": "mea",
+					"expression": "eval:(q1a)+5*(g2a)"
+				},
+				{
+					"name": "q3a",
+					"expression": "eval:(mea)+5*(g3a)"
+				},
+				{
+					"name": "mxa",
+					"expression": "eval:(q3a)+5*(g4a)"
+				},
+				{
+					"name": "iqa",
+					"expression": "eval:(q3a)-(q1a)"
+				},
+				{
+					"name": "eta",
+					"expression": "eval:(mxa)-(m0a)"
+				},
+				{
+					"name": "m0b",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "g1b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4b",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1b",
+					"expression": "eval:(m0b)+5*(g1b)"
+				},
+				{
+					"name": "meb",
+					"expression": "eval:(q1b)+5*(g2b)"
+				},
+				{
+					"name": "q3b",
+					"expression": "eval:(meb)+5*(g3b)"
+				},
+				{
+					"name": "mxb",
+					"expression": "eval:(q3b)+5*(g4b)"
+				},
+				{
+					"name": "iqb",
+					"expression": "eval:(q3b)-(q1b)"
+				},
+				{
+					"name": "etb",
+					"expression": "eval:(mxb)-(m0b)"
+				}
+			],
+			"conditions": ["mea != meb"],
+			"correction": {
+				"steps": [
+					"La médiane est le trait **à l'intérieur** de la boîte.",
+					"Classe A : minimum ${{m0a}}$, $Q_1={{q1a}}$, médiane ${{mea}}$, $Q_3={{q3a}}$, maximum ${{mxa}}$. Classe B : minimum ${{m0b}}$, $Q_1={{q1b}}$, médiane ${{meb}}$, $Q_3={{q3b}}$, maximum ${{mxb}}$.",
+					"La plus grande médiane est celle de $\\textcolor{{{color:primary.0}}}{\\text{la classe {{if:mea>meb|A|B}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:eta>etb|0|1}}"
+				}
+			],
+			"statement": "Les boîtes à moustaches ci-dessous résument les notes (sur $75$) de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 75, de 5 en 5\ntitre: Note sur 75\nClasse A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\nClasse B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\ndescription: Deux boîtes à moustaches, classes A et B.\n```\n\nQuelle classe a la plus grande étendue de notes ?\n\n```choix\nmelanger: non\n- la classe A\n- la classe B\n- les deux sont égales\n```",
+			"variables": [
+				{
+					"name": "m0a",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "g1a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4a",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1a",
+					"expression": "eval:(m0a)+5*(g1a)"
+				},
+				{
+					"name": "mea",
+					"expression": "eval:(q1a)+5*(g2a)"
+				},
+				{
+					"name": "q3a",
+					"expression": "eval:(mea)+5*(g3a)"
+				},
+				{
+					"name": "mxa",
+					"expression": "eval:(q3a)+5*(g4a)"
+				},
+				{
+					"name": "iqa",
+					"expression": "eval:(q3a)-(q1a)"
+				},
+				{
+					"name": "eta",
+					"expression": "eval:(mxa)-(m0a)"
+				},
+				{
+					"name": "m0b",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "g1b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4b",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1b",
+					"expression": "eval:(m0b)+5*(g1b)"
+				},
+				{
+					"name": "meb",
+					"expression": "eval:(q1b)+5*(g2b)"
+				},
+				{
+					"name": "q3b",
+					"expression": "eval:(meb)+5*(g3b)"
+				},
+				{
+					"name": "mxb",
+					"expression": "eval:(q3b)+5*(g4b)"
+				},
+				{
+					"name": "iqb",
+					"expression": "eval:(q3b)-(q1b)"
+				},
+				{
+					"name": "etb",
+					"expression": "eval:(mxb)-(m0b)"
+				}
+			],
+			"conditions": ["eta != etb"],
+			"correction": {
+				"steps": [
+					"L'étendue est la longueur totale, d'une extrémité des moustaches à l'autre : maximum $-$ minimum.",
+					"Classe A : minimum ${{m0a}}$, $Q_1={{q1a}}$, médiane ${{mea}}$, $Q_3={{q3a}}$, maximum ${{mxa}}$. Classe B : minimum ${{m0b}}$, $Q_1={{q1b}}$, médiane ${{meb}}$, $Q_3={{q3b}}$, maximum ${{mxb}}$.",
+					"Étendues : A : ${{mxa}}-{{m0a}}={{eta}}$ ; B : ${{mxb}}-{{m0b}}={{etb}}$ : $\\textcolor{{{color:primary.0}}}{\\text{la classe {{if:eta>etb|A|B}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:iqa>iqb|0|1}}"
+				}
+			],
+			"statement": "Les boîtes à moustaches ci-dessous résument les notes (sur $75$) de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 75, de 5 en 5\ntitre: Note sur 75\nClasse A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\nClasse B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\ndescription: Deux boîtes à moustaches, classes A et B.\n```\n\nQuelle classe a le plus grand écart interquartile ?\n\n```choix\nmelanger: non\n- la classe A\n- la classe B\n- les deux sont égales\n```",
+			"variables": [
+				{
+					"name": "m0a",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "g1a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3a",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4a",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1a",
+					"expression": "eval:(m0a)+5*(g1a)"
+				},
+				{
+					"name": "mea",
+					"expression": "eval:(q1a)+5*(g2a)"
+				},
+				{
+					"name": "q3a",
+					"expression": "eval:(mea)+5*(g3a)"
+				},
+				{
+					"name": "mxa",
+					"expression": "eval:(q3a)+5*(g4a)"
+				},
+				{
+					"name": "iqa",
+					"expression": "eval:(q3a)-(q1a)"
+				},
+				{
+					"name": "eta",
+					"expression": "eval:(mxa)-(m0a)"
+				},
+				{
+					"name": "m0b",
+					"expression": "0|5|10|15"
+				},
+				{
+					"name": "g1b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g2b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g3b",
+					"expression": "1..3"
+				},
+				{
+					"name": "g4b",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1b",
+					"expression": "eval:(m0b)+5*(g1b)"
+				},
+				{
+					"name": "meb",
+					"expression": "eval:(q1b)+5*(g2b)"
+				},
+				{
+					"name": "q3b",
+					"expression": "eval:(meb)+5*(g3b)"
+				},
+				{
+					"name": "mxb",
+					"expression": "eval:(q3b)+5*(g4b)"
+				},
+				{
+					"name": "iqb",
+					"expression": "eval:(q3b)-(q1b)"
+				},
+				{
+					"name": "etb",
+					"expression": "eval:(mxb)-(m0b)"
+				}
+			],
+			"conditions": ["iqa != iqb"],
+			"correction": {
+				"steps": [
+					"L'écart interquartile $Q_3-Q_1$ est la **longueur de la boîte**.",
+					"Classe A : minimum ${{m0a}}$, $Q_1={{q1a}}$, médiane ${{mea}}$, $Q_3={{q3a}}$, maximum ${{mxa}}$. Classe B : minimum ${{m0b}}$, $Q_1={{q1b}}$, médiane ${{meb}}$, $Q_3={{q3b}}$, maximum ${{mxb}}$.",
+					"Écarts interquartiles : A : ${{q3a}}-{{q1a}}={{iqa}}$ ; B : ${{q3b}}-{{q1b}}={{iqb}}$ : $\\textcolor{{{color:primary.0}}}{\\text{la classe {{if:iqa>iqb|A|B}}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Rappelle-toi ce que garantissent $Q_1$, la médiane et $Q_3$ : au moins $25\\,\\%$, $50\\,\\%$ et $75\\,\\%$ des valeurs leur sont inférieures ou égales. Compare ensuite les deux boîtes.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"label": "Confusion médiane / troisième quartile",
+							"answer": "{{X}}",
+							"message": "Tu as confondu les deux quartiles : {{if:g==0|au moins $75\\,\\%$ des notes de A sont inférieures ou égales à $Q_3$|au moins $50\\,\\%$ des notes de B sont supérieures ou égales à la médiane}}."
+						},
+						{
+							"label": "La part de Q1 (25 %)",
+							"answer": "25",
+							"message": "$25\\,\\%$, c'est la part que garantit $Q_1$. {{if:g==0|$Q_3$ de A est sous la médiane de B|La médiane de B est au-dessus de $Q_3$ de A}} : compare avec la bonne case de la boîte."
+						},
+						{
+							"label": "Toutes les notes (100 %)",
+							"answer": "100",
+							"message": "Rien ne garantit $100\\,\\%$ : {{if:g==0|des notes de A dépassent $Q_3$|des notes de B sont sous la médiane}}."
+						}
+					]
+				}
+			],
+			"statement": "Les boîtes à moustaches ci-dessous résument les notes (sur $75$) de deux classes à un concours.\n\n```boite-a-moustaches\naxe: 0 à 75, de 5 en 5\ntitre: Note sur 75\nClasse A = {{m0a}} ; {{q1a}} ; {{mea}} ; {{q3a}} ; {{mxa}}\nClasse B = {{m0b}} ; {{q1b}} ; {{meb}} ; {{q3b}} ; {{mxb}}\ndescription: Deux boîtes à moustaches, classes A et B.\n```\n\n{{if:g==0|Au moins quel pourcentage des notes de la classe A sont inférieures ou égales à la médiane de la classe B ?|Au moins quel pourcentage des notes de la classe B sont supérieures ou égales au troisième quartile de la classe A ?}}\n\nAu moins $?\\,\\%$",
+			"variables": [
+				{
+					"name": "m0a",
+					"expression": "0|5"
+				},
+				{
+					"name": "g1a",
+					"expression": "1..2"
+				},
+				{
+					"name": "g2a",
+					"expression": "1..2"
+				},
+				{
+					"name": "g3a",
+					"expression": "1..2"
+				},
+				{
+					"name": "g4a",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1a",
+					"expression": "eval:(m0a)+5*(g1a)"
+				},
+				{
+					"name": "mea",
+					"expression": "eval:(q1a)+5*(g2a)"
+				},
+				{
+					"name": "q3a",
+					"expression": "eval:(mea)+5*(g3a)"
+				},
+				{
+					"name": "mxa",
+					"expression": "eval:(q3a)+5*(g4a)"
+				},
+				{
+					"name": "ec",
+					"expression": "0..2"
+				},
+				{
+					"name": "h1",
+					"expression": "1..3"
+				},
+				{
+					"name": "h0",
+					"expression": "1..2"
+				},
+				{
+					"name": "h3",
+					"expression": "1..3"
+				},
+				{
+					"name": "h4",
+					"expression": "1..3"
+				},
+				{
+					"name": "meb",
+					"expression": "eval:(q3a)+5*(ec)"
+				},
+				{
+					"name": "q1b",
+					"expression": "eval:(meb)-5*(h1)"
+				},
+				{
+					"name": "m0b",
+					"expression": "eval:(q1b)-5*(h0)"
+				},
+				{
+					"name": "q3b",
+					"expression": "eval:(meb)+5*(h3)"
+				},
+				{
+					"name": "mxb",
+					"expression": "eval:(q3b)+5*(h4)"
+				},
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "R",
+					"expression": "eval:75-25*g"
+				},
+				{
+					"name": "X",
+					"expression": "eval:50+25*g"
+				}
+			],
+			"conditions": ["m0b >= 0", "mxb <= 75"],
+			"correction": {
+				"steps": [
+					"On lit : $Q_3$ de A vaut ${{q3a}}$ et la médiane de B vaut ${{meb}}$, donc $Q_3$ de A $\\leqslant$ médiane de B.",
+					"{{if:g==0|Au moins $75\\,\\%$ des notes de A sont inférieures ou égales à $Q_3 = {{q3a}}$, donc à ${{meb}}$|Au moins $50\\,\\%$ des notes de B sont supérieures ou égales à leur médiane ${{meb}}$, donc à ${{q3a}}$}} : au moins $\\textcolor{{{color:primary.0}}}{{{R}}\\,\\%}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"eta": "35",
+				"etb": "40",
+				"g1a": "2",
+				"g1b": "1",
+				"g2a": "1",
+				"g2b": "3",
+				"g3a": "1",
+				"g3b": "2",
+				"g4a": "3",
+				"g4b": "1",
+				"iqa": "10",
+				"iqb": "30",
+				"m0a": "10",
+				"m0b": "5",
+				"mea": "25",
+				"meb": "30",
+				"mxa": "45",
+				"mxb": "45",
+				"q1a": "20",
+				"q1b": "10",
+				"q3a": "30",
+				"q3b": "40"
+			},
+			"description": "Médianes 25 et 30 : B",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"eta": "35",
+				"etb": "40",
+				"g1a": "2",
+				"g1b": "1",
+				"g2a": "1",
+				"g2b": "3",
+				"g3a": "1",
+				"g3b": "2",
+				"g4a": "3",
+				"g4b": "1",
+				"iqa": "10",
+				"iqb": "30",
+				"m0a": "10",
+				"m0b": "5",
+				"mea": "25",
+				"meb": "30",
+				"mxa": "45",
+				"mxb": "45",
+				"q1a": "20",
+				"q1b": "10",
+				"q3a": "30",
+				"q3b": "40"
+			},
+			"description": "Erreur : A",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"eta": "35",
+				"etb": "40",
+				"g1a": "2",
+				"g1b": "1",
+				"g2a": "1",
+				"g2b": "3",
+				"g3a": "1",
+				"g3b": "2",
+				"g4a": "3",
+				"g4b": "1",
+				"iqa": "10",
+				"iqb": "30",
+				"m0a": "10",
+				"m0b": "5",
+				"mea": "25",
+				"meb": "30",
+				"mxa": "45",
+				"mxb": "45",
+				"q1a": "20",
+				"q1b": "10",
+				"q3a": "30",
+				"q3b": "40"
+			},
+			"description": "Étendues 35 et 40 : B",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"eta": "35",
+				"etb": "40",
+				"g1a": "2",
+				"g1b": "1",
+				"g2a": "1",
+				"g2b": "3",
+				"g3a": "1",
+				"g3b": "2",
+				"g4a": "3",
+				"g4b": "1",
+				"iqa": "10",
+				"iqb": "30",
+				"m0a": "10",
+				"m0b": "5",
+				"mea": "25",
+				"meb": "30",
+				"mxa": "45",
+				"mxb": "45",
+				"q1a": "20",
+				"q1b": "10",
+				"q3a": "30",
+				"q3b": "40"
+			},
+			"description": "Erreur : égales",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"eta": "35",
+				"etb": "35",
+				"g1a": "2",
+				"g1b": "1",
+				"g2a": "1",
+				"g2b": "3",
+				"g3a": "1",
+				"g3b": "2",
+				"g4a": "3",
+				"g4b": "1",
+				"iqa": "10",
+				"iqb": "25",
+				"m0a": "10",
+				"m0b": "5",
+				"mea": "25",
+				"meb": "25",
+				"mxa": "45",
+				"mxb": "40",
+				"q1a": "20",
+				"q1b": "10",
+				"q3a": "30",
+				"q3b": "35"
+			},
+			"description": "Écarts interquartiles 10 et 25 : B",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"eta": "35",
+				"etb": "35",
+				"g1a": "2",
+				"g1b": "1",
+				"g2a": "1",
+				"g2b": "3",
+				"g3a": "1",
+				"g3b": "2",
+				"g4a": "3",
+				"g4b": "1",
+				"iqa": "10",
+				"iqb": "25",
+				"m0a": "10",
+				"m0b": "5",
+				"mea": "25",
+				"meb": "25",
+				"mxa": "45",
+				"mxb": "40",
+				"q1a": "20",
+				"q1b": "10",
+				"q3a": "30",
+				"q3b": "35"
+			},
+			"description": "Erreur : A (plus haut minimum)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "0",
+				"ec": "1",
+				"h0": "1",
+				"h1": "2",
+				"h3": "2",
+				"h4": "1",
+				"g1a": "1",
+				"g2a": "2",
+				"g3a": "1",
+				"g4a": "2",
+				"m0a": "5"
+			},
+			"description": "A sous la médiane de B : 75",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les deux quartiles : au moins $75\\,\\%$ des notes de A sont inférieures ou égales à $Q_3$."
+			},
+			"variables": {
+				"g": "0",
+				"ec": "1",
+				"h0": "1",
+				"h1": "2",
+				"h3": "2",
+				"h4": "1",
+				"g1a": "1",
+				"g2a": "2",
+				"g3a": "1",
+				"g4a": "2",
+				"m0a": "5"
+			},
+			"description": "Erreur : 50",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$25\\,\\%$, c'est la part que garantit $Q_1$. $Q_3$ de A est sous la médiane de B : compare avec la bonne case de la boîte."
+			},
+			"variables": {
+				"g": "0",
+				"ec": "1",
+				"h0": "1",
+				"h1": "2",
+				"h3": "2",
+				"h4": "1",
+				"g1a": "1",
+				"g2a": "2",
+				"g3a": "1",
+				"g4a": "2",
+				"m0a": "5"
+			},
+			"description": "Erreur : 25",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne garantit $100\\,\\%$ : des notes de A dépassent $Q_3$."
+			},
+			"variables": {
+				"g": "0",
+				"ec": "1",
+				"h0": "1",
+				"h1": "2",
+				"h3": "2",
+				"h4": "1",
+				"g1a": "1",
+				"g2a": "2",
+				"g3a": "1",
+				"g4a": "2",
+				"m0a": "5"
+			},
+			"description": "Erreur : 100",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "1",
+				"ec": "1",
+				"h0": "1",
+				"h1": "2",
+				"h3": "2",
+				"h4": "1",
+				"g1a": "1",
+				"g2a": "2",
+				"g3a": "1",
+				"g4a": "2",
+				"m0a": "5"
+			},
+			"description": "B au-dessus de Q3 de A : 50",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu les deux quartiles : au moins $50\\,\\%$ des notes de B sont supérieures ou égales à la médiane."
+			},
+			"variables": {
+				"g": "1",
+				"ec": "1",
+				"h0": "1",
+				"h1": "2",
+				"h3": "2",
+				"h4": "1",
+				"g1a": "1",
+				"g2a": "2",
+				"g3a": "1",
+				"g4a": "2",
+				"m0a": "5"
+			},
+			"description": "Erreur : 75 (g = 1)",
+			"variationIndex": 3
+		}
+	]
+}
