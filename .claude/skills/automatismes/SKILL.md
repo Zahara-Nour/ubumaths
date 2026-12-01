@@ -22,7 +22,7 @@ Lire la table « Automatismes de l'épreuve anticipée » de
 | Bloc                           | Codes | Sujet                               |
 | ------------------------------ | ----- | ----------------------------------- |
 | Calcul numérique et algébrique | 1A-C  | `automatismes-lycee-calcul` (publié) |
-| Proportions et pourcentages    | 1A-R  | `automatismes-lycee-proportions`    |
+| Proportions et pourcentages    | 1A-R  | `automatismes-lycee-proportions` (publié) |
 | Évolutions et variations       | 1A-E  | `automatismes-lycee-evolutions`     |
 | Fonctions et représentations   | 1A-F  | `automatismes-lycee-fonctions`      |
 | Géométrie                      | 1A-G  | `automatismes-lycee-geometrie`      |

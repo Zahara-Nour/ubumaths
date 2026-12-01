@@ -47,6 +47,15 @@ export function isVectorValue(value: string): boolean {
 }
 
 /**
+ * Courbe à tracer point par point (`courbe y = x^2 - 1 sur [-3 ; 3]`, outil 60) :
+ * l'expression est la tâche (l'énoncé la donne), il n'y a rien à masquer ; les
+ * points se trouvent par le calcul
+ */
+export function isCurveTraceValue(value: string): boolean {
+	return /^\s*courbe\b/i.test(value);
+}
+
+/**
  * Vecteur à tracer écrit en combinaison (`vecteur u + v depuis A`, chantier
  * `somme-vecteurs`) : la combinaison est la tâche, il n'y a rien à masquer
  */

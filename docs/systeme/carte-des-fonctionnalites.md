@@ -12,7 +12,7 @@ couvre:
 
 # Carte des fonctionnalités : ce que Chiphre offre, à qui, par où
 
-> Vérifié contre le code le 2026-10-11 (branche `feat/sitemap-complet`) ; Tour du Royaume revu le 2026-11-01 (cartes) ; La Tortue ajoutée le 2026-11-14 (chantier `blockly`) ; Programmes de calcul le 2026-11-15 ; sélecteur de niveau de La Tortue le 2026-11-17. Inventaire **vu de l'utilisateur** :
+> Vérifié contre le code le 2026-10-11 (branche `feat/sitemap-complet`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Inventaire **vu de l'utilisateur** :
 > chaque fonctionnalité sous son libellé réel, sa route, son accès, et la preuve de ses points forts.
 > Le fonctionnement de chaque système est dans sa propre doc (carte : [docs/README.md](../README.md)) ;
 > le lore utilisable en vitrine est dans [univers-chiphre.md](univers-chiphre.md#le-lore-en-vitrine).

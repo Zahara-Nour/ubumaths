@@ -14,7 +14,7 @@ couvre:
 
 # Tableaux de bord et navigation
 
-> Vérifié contre le code le 2026-10-12 ; tuile « Ma progression » le 2026-10-21.
+> Vérifié contre le code le 2026-10-12. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 

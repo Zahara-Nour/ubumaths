@@ -35,7 +35,12 @@ parle de ce code** : carte du code, modèle, invariants, « comment étendre »,
 - Chaque symbole, chemin, commande cité **existe** : `git grep -w`, `git ls-files`.
 - Un comportement décrit se **lit dans le code** (ou dans un test), pas dans un ancien journal.
 - `pnpm docs:check-refs --strict` et `pnpm docs:check-links` : 0.
-- Mettre à jour la ligne « Vérifié contre le code le AAAA-MM-JJ ».
+- Date de vérification **dans la section touchée**, à sa fin : « _Vérifié le AAAA-MM-JJ._ » (remplacer celle qui y est). **Jamais** dans la ligne « Vérifié contre le code » d'en tête : elle ne bouge plus. Toutes les PR la rallongeaient, d'où un conflit à chaque merge (2026-12-01, accord de David).
+- Conflit sur cette ligne d'en tête (branche partie avant le 2026-12-01) : garder celle de `main`, mettre la date dans la section.
+
+## 3 bis. Pas de gros tableau
+
+Un inventaire (fichiers, natures, pages) s'écrit en **liste**, une puce par entrée (`` - `chemin` — rôle ``), jamais en tableau : prettier réaligne tout le tableau quand une cellule s'allonge, et deux PR qui ajoutent chacune une ligne se heurtent. Tableau seulement s'il est court (cellules brèves) et sert à comparer.
 
 ## 4. Quand la doc ne change pas
 

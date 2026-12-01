@@ -40,6 +40,7 @@ import {
 } from './courbe-placer';
 import { isTracedVectorCorrect } from './courbe-vecteur';
 import { isStaircaseTermCorrect } from './courbe-construire';
+import { isTracedCurveCorrect } from './courbe-tracee';
 
 // Types
 
@@ -228,13 +229,15 @@ export function isTracedLineCorrect(answer: string, equation: string): boolean {
 
 /**
  * Juge d'une case de repère : un point à placer (attendu `2;3`), un vecteur à
- * tracer (attendu `vecteur 3;-2`, lot 3), un terme d'un escalier à construire
+ * tracer (attendu `vecteur 3;-2`, lot 3), une courbe à tracer point par point
+ * (attendu `courbe x^2-1 sur -3;3 points 7`, outil 60), un terme d'un escalier à construire
  * (attendu `escalier k=1 ; …`, outil 48) ou une droite à tracer (attendu : une
  * équation, reconnue à son « = »)
  */
 export function isCourbeAnswerCorrect(answer: string, expected: string): boolean {
 	if (expected.startsWith('escalier ')) return isStaircaseTermCorrect(answer, expected);
 	if (expected.startsWith('vecteur')) return isTracedVectorCorrect(answer, expected);
+	if (expected.startsWith('courbe ')) return isTracedCurveCorrect(answer, expected);
 	return expected.includes('=')
 		? isTracedLineCorrect(answer, expected)
 		: isPlacedPointCorrect(answer, expected);

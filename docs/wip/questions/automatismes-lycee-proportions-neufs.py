@@ -1,7 +1,7 @@
 """Écrit N1 (2de), N2 et N3 (4e) du chantier automatismes-lycee-proportions dans
 scripts/questions/automatismes-lycee-proportions-neufs/ (brouillons, jamais publiés par ce script).
 
-Fiches validées par David (docs/wip/automatismes-lycee-proportions-fiches.md, § Modèles neufs).
+Fiches validées par David (docs/archive/wip/automatismes-lycee-proportions/automatismes-lycee-proportions-fiches.md, § Modèles neufs).
 N1 : grades ["2"] ; N2 et N3 : grades ["4"]. Niveau 1, ni theme, ni domain, ni subdomain, ni id.
 Réglages du modèle fixés dès la création (couvrir-un-niveau.md § 3 bis) : titre, description,
 grades, level, delay, status « draft ».

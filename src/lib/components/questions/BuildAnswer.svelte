@@ -259,6 +259,14 @@
 				: []}
 		/>
 	{/if}
+{:else if courbe?.spec?.courbeTracee !== undefined}
+	{@const spec = courbe.spec}
+	{#if lineCases}
+		<Courbe node={courbe} answers={lineCases} showControls={false} />
+	{:else}
+		<!-- Le repère avec la courbe juste et ses nœuds d'abscisse entière (corrigé dessiné) -->
+		<Courbe node={{ ...courbe, spec: { ...spec, solution: true } }} />
+	{/if}
 {:else if courbe?.spec?.vecteur !== undefined}
 	{@const spec = courbe.spec}
 	{#if lineCases}

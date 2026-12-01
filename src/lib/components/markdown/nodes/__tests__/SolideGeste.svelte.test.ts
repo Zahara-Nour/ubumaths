@@ -450,3 +450,118 @@ describe('corrigé imprimé (solution: oui, outil 24)', () => {
 		expect(root.textContent).not.toContain('Correction');
 	});
 });
+
+describe('figure à geste avec droites, plans, segments, repère (outil n° 74)', () => {
+	/** L'exemple suivi de la phase 0 : K où (IG) perce (BDE), « trace AK » */
+	const AK = () =>
+		node(
+			'forme: cube 4',
+			'sommets: A B C D E F G H',
+			'points: I milieu AE, K intersection (IG) (BDE)',
+			'droites: (IG)',
+			'plans: (BDE)',
+			'segments: [AG]',
+			'tracer: vecteur AK depuis A'
+		);
+
+	it('droite, plan et segment sont dessinés ; ils ne prennent pas le toucher', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: { node: AK(), answer: answerProbe().answer() }
+		});
+		const root = screen.container;
+		const drawn = [
+			...root.querySelectorAll<SVGElement>('.solide-plan, .solide-plan-bord, .solide-droite')
+		];
+		expect(root.querySelectorAll('.solide-plan')).toHaveLength(1);
+		// La droite (au moins un morceau) et le segment
+		expect(root.querySelectorAll('.solide-droite').length).toBeGreaterThanOrEqual(2);
+		for (const shape of drawn) expect(getComputedStyle(shape).pointerEvents).toBe('none');
+	});
+
+	it('K se touche : la réponse A/K', async () => {
+		const { probe, answer } = answerProbe();
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: { node: AK(), answer: answer() }
+		});
+		await userEvent.click(point(screen.container, 'K'));
+		await expect.poll(() => probe.value).toBe('A/K');
+	});
+
+	it('correction : droite et plan redessinés sur le second dessin', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: { node: AK(), answer: locked('A/I', false) }
+		});
+		const correction = screen.container.querySelector('.solide-correction')!;
+		expect(correction.querySelectorAll('.solide-plan')).toHaveLength(1);
+		expect(correction.querySelectorAll('.solide-droite').length).toBeGreaterThanOrEqual(2);
+	});
+
+	it('deux points au même endroit (A et I) : les zones de toucher gardent leur taille', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: {
+				node: node(
+					'forme: repere 4 4 4',
+					'points: A (1 ; 0 ; 0), B (0 ; 3 ; 0)',
+					'tracer: vecteur OB'
+				),
+				answer: answerProbe().answer()
+			}
+		});
+		for (const zone of points(screen.container)) {
+			expect(Number(zone.getAttribute('r'))).toBeGreaterThan(0.1);
+		}
+	});
+
+	it('segments: seul et angles-droits: seul sont dessinés dans la figure à geste', async () => {
+		for (const line of ['segments: [AG]', 'angles-droits: AEG']) {
+			const screen = await render(SolideGeste, {
+				target: mainElement(),
+				props: {
+					node: node('forme: cube 4', 'sommets: A B C D E F G H', line, 'tracer: vecteur AB'),
+					answer: answerProbe().answer()
+				}
+			});
+			expect(screen.container.querySelectorAll('.solide-droite').length, line).toBeGreaterThan(0);
+		}
+	});
+
+	it('forme: repere : toucher A depuis O donne la réponse O/A, axes dessinés', async () => {
+		const { probe, answer } = answerProbe();
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: {
+				node: node('forme: repere 4 4 4', 'points: A (2 ; 1 ; 3)', 'tracer: vecteur OA depuis O'),
+				answer: answer()
+			}
+		});
+		expect(screen.container.querySelectorAll('.solide-graduation').length).toBeGreaterThan(0);
+		await userEvent.click(point(screen.container, 'A'));
+		await expect.poll(() => probe.value).toBe('O/A');
+	});
+
+	it('forme: repere : O, I, J, K et les points déclarés se touchent', async () => {
+		const screen = await render(SolideGeste, {
+			target: mainElement(),
+			props: {
+				node: node(
+					'forme: repere 4 4 4',
+					'points: A (2 ; 0 ; 0), B (0 ; 3 ; 0)',
+					'tracer: vecteur OA'
+				),
+				answer: answerProbe().answer()
+			}
+		});
+		expect(points(screen.container).map((p) => p.getAttribute('aria-label'))).toEqual([
+			'Point O',
+			'Point I',
+			'Point J',
+			'Point K',
+			'Point A',
+			'Point B'
+		]);
+	});
+});

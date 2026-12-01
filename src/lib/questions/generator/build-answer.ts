@@ -64,6 +64,7 @@ import { numVal } from '#lib/ubumark/utils/number-line-render.ts';
 import { parseCourbeContent } from '#lib/ubumark/parser/courbe-parser.ts';
 import { pointAnswer } from '#lib/ubumark/utils/courbe-placer.ts';
 import { vectorExpected } from '#lib/ubumark/utils/courbe-vecteur.ts';
+import { curveExpected } from '#lib/ubumark/utils/courbe-tracee.ts';
 import { staircaseExpected } from '#lib/ubumark/utils/courbe-construire.ts';
 import { parseTrigCircleContent } from '#lib/ubumark/parser/trig-circle-parser.ts';
 import { expectedStepAnswer, stepOfRadians } from '#lib/ubumark/utils/trig-placer.ts';
@@ -310,6 +311,9 @@ export function buildAnswerOf(
 		// Vecteur à tracer : ses coordonnées, et l'origine imposée (le juge accepte toute flèche du vecteur)
 		const vecteur = node.spec.vecteur;
 		if (vecteur?.coords) return { answer: vectorExpected(vecteur.coords, vecteur.origin) };
+		// Courbe à tracer point par point : l'expression, l'intervalle, le nombre de points
+		const curve = node.spec.courbeTracee;
+		if (curve !== undefined) return { answer: curveExpected(curve) };
 		// Escalier à construire : le terme de rang point + 1, jugé depuis le précédent de l'élève
 		const build = node.spec.construire;
 		if (build !== undefined) {

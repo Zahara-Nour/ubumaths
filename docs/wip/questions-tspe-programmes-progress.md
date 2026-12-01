@@ -9,16 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3514 (rangement du lot 1 mergé)._
+_Mis à jour le 2026-12-01 : lot 1 publié._
 
-- **État** : lot 1 (323, 324, 325) : fichiers (#3509), brouillons en prod, migration de rangement mergée (#3514), pas
-  encore jouée (`migration list --linked` : elle seule en attente).
-- **Prochaine action** : après le `db:migrate`, vérifier en prod (nœud, un seul point, `updated_at`), puis relecture dans
-  `/dev/modeles`, publication (`publier-lot.ts`, David) ; puis lot 2 (approximations : 392, 393, 433, 434, 592).
-- **En attente de David** : `pnpm db:migrate` depuis le dépôt principal.
+- **État** : lot 1 (dénombrement : 323, 324, 325) publié (§ 4, 4 bis). Restent les lots 2 à 4 (19 modèles, § 2).
+- **Prochaine action** : lot 2, approximations (392, 393, 433, 434, 592) : relever en prod nœuds et niveaux des modèles
+  « lire », écrire `lot-tspe-programmes-2.py` (gabarit du lot 1 + `tolérance: 1e-9`, comme le lot 3 de 1re spé), même
+  chaîne de vérifications, worktree `../ubumaths-wt-questions-tspe-programmes`.
+- **En attente de David** : rien.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule (consignes « boucle `for` ») ; la case
-  n'interdit ni `math.comb` ni `itertools` (Q3).
-- **Worktree / branche** : aucun (retiré par `pr:merger`) ; le lot 2 ouvrira `../ubumaths-wt-questions-tspe-programmes`.
+  n'interdit ni `math.comb` ni `itertools` (Q3) ; vérification Python lente quand un départ `while ...:` boucle (2 s par
+  graine), la lancer en tâche de fond ; essai Playwright de l'aperçu : spec dans le scratchpad, gabarit
+  `e2e/verifs/helpers/modele-brouillon.ts` (`brouillons`, `openPreview`), port libre ≥ 5177.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -121,4 +123,9 @@ dd401ba7 (324), 176ccc33 (325) ; relevés en prod (draft, sans nœud ni tag). Mi
 et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue : 3 `draft` sans nœud ni tag, chaque point
 sur son nœud). Accès : personne de plus (brouillons).
 
-Mergée (#3514).
+Mergée (#3514). `db:migrate` lancé par David ; vérifié en prod : les 3 brouillons sur leur nœud, chacun avec son seul
+point, `updated_at` inchangé (égal à `created_at`). Relecture : `/dev/modeles?statut=draft&titre=Python` (seuls brouillons
+« Python » en prod : les 3 du lot).
+
+Relecture : David « je valide » (2026-12-01), aucun verdict en base. Garde des niveaux verte ; `publier-lot.ts` en
+simulation (3/3), publié par David ; vérifié : les 3 `published`.

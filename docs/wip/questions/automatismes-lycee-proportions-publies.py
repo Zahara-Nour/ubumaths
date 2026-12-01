@@ -2,7 +2,7 @@
 scripts/questions/automatismes-lycee-proportions-publies/ (chantier automatismes-lycee-proportions :
 fiches P1 à P4).
 
-Phase 0 : section « Variations de modèles publiés » de docs/wip/automatismes-lycee-proportions-fiches.md
+Phase 0 : section « Variations de modèles publiés » de docs/archive/wip/automatismes-lycee-proportions/automatismes-lycee-proportions-fiches.md
 (validée par le prof). Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de
 leur variation) ; seuls `variations` et `testSpecs` changent, jamais `shared`, `options`, `title`,
 `level`, `grades`.
