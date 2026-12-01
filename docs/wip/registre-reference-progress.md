@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: EN ATTENTE DE DAVID — frontière calcul / mémoire à trancher (F1-F3) avant pnpm math
+status: trois étages validés (2026-12-01) ; ADR 0048 à écrire dès le mot choisi, puis phase 0 du découpage
 ---
 
 ## Reprendre ici
@@ -11,15 +11,18 @@ _Mis à jour le 2026-12-01, après #3552._
 - **État** : PR « signe au-delà de 100, grande somme en un passage » mergée (#3552) : V162,
   V163 (barrés au registre) et la phrase de `.résoudre` corrigés. #3540, #3548 et #3552 pas
   déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** : **RIEN avant la réponse de David** à la question « frontière calcul /
-  mémoire » (dernière section du journal, David le 2026-12-01 : « question primordiale qu'il
-  faut trancher avant de continuer »). `pnpm math` (étape 4) attend cette réponse.
-- **En attente de David** : F1 (le registre garde-t-il une mémoire ?), F2 (quelle mémoire pour
-  la calculatrice et `pnpm math` ?), F3 (ce qu'un calcul a le droit de savoir d'un objet).
-  Critère donné par David le 2026-12-01 : « le résultat le plus propre et le plus maintenable,
-  quelle que soit la quantité de travail ». Ma reco révisée avec ce critère, PAS une décision
-  (sous-section « Trois étages ») : F1 = non, le registre calcule à partir de la ligne et d'une
-  fiche ; F2 = UN module de mémoire commun, hors des commandes, une instance par outil.
+- **Prochaine action** : écrire l'**ADR 0048** (trois étages, validés par David le 2026-12-01 :
+  « je valide ») et les deux termes dans `CONTEXT.md`, DÈS que David a répondu sur le mot (voir
+  « En attente ») ; puis étudier le point ouvert (six genres d'objets ou trois) et le découpage
+  en PR, phase 0 à faire valider AVANT tout code. `pnpm math` (étape 4) vient après, sur la
+  mémoire commune.
+- **Tranché le 2026-12-01 — NE PAS reposer** : trois étages (sous-section « Trois étages ») —
+  le registre calcule sans mémoire, à partir de la ligne et de ce que l'outil lui dit des
+  objets ; UN module de mémoire commun, une instance par outil ; critère : « le plus propre et
+  le plus maintenable, quelle que soit la quantité de travail ».
+- **En attente de David** : le MOT pour ce que l'outil dit au calcul. « Fiche des objets »
+  heurte le glossaire (fiche d'exercices, fiche d'automatismes). Reco : « contexte de calcul » ;
+  et « mémoire des objets » pour le module commun.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
@@ -2774,7 +2777,7 @@ remplacement pour ce que la fiche ne porte pas encore (en attente, `f'`, `f⁻¹
 devient une petite question de comportement. Si David tranche : ADR (skill `domain-modeling`),
 puis phase 0 de la première PR.
 
-### Trois étages (proposé à David le 2026-12-01, PAS tranché)
+### Trois étages (VALIDÉ par David le 2026-12-01 : « je valide »)
 
 David : « il me faut le résultat le plus propre et le plus maintenable, quelle que soit la
 quantité de travail demandée. Comment articuler l'atelier, la calculatrice, pnpm math ? ils sont
