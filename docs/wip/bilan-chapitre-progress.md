@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-01, après #3555._
 
 - **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
 - **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
-- **En attente de David** : validation de la **phase 0 du lot des 46 modèles** (section « Lot des modèles : phase 0 », en bas)
+- **En cours** : écriture des 46 modèles (phase 0 validée le 2026-12-01), worktree `ubumaths-wt-bilan-chapitre-modeles`, branche `feat/bilan-chapitre-modeles`, scripts `docs/wip/questions/bilan-chapitre-*.py` → `scripts/questions/1spe-bilan-chapitre-*/`
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -229,7 +229,7 @@ réarrangée par série (script jetable du scratchpad). Points saillants de la p
 - à écrire (≈ 45 modèles) : Cours de chaque groupe, Méthodes (proba conditionnelle, arbres, espérance),
   1 à 2 Problèmes d'espérance, 1 modèle pour 1SPE-365.
 
-## Lot des modèles : phase 0 (proposée le 2026-12-01, en attente de David)
+## Lot des modèles : phase 0 (validée par David le 2026-12-01, « je valide »)
 
 46 modèles neufs, en brouillon, `grades: 1_SPE`. Un point par modèle (le cours de la probabilité
 conditionnelle est au programme de **2de** : points 2-3xx, rangés sous la notion Probabilités
