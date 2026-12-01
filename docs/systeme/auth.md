@@ -374,7 +374,7 @@ mise à jour de `app_metadata` seule n'en ferme aucune.
 - Le prof et l'admin listent les comptes en attente via `api/admin/search-users/pending` et
   approuvent ou refusent via `api/admin/users/[id]/status` (motif dans `rejection_reason`).
   À l'approbation, l'élève reçoit une notification (`user_approved`) ; s'il est déjà inscrit dans
-  des classes, le professeur en reçoit une aussi (`student_approved`, ciblée par rôle `teacher`,
+  des classes (inscriptions actives : une classe quittée n'est pas citée), le professeur en reçoit une aussi (`student_approved`, ciblée par rôle `teacher`,
   avec un lien vers le courriel de bienvenue).
 
 ### Qui crée le profil

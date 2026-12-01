@@ -171,7 +171,9 @@ export const PATCH: RequestHandler = async ({ request, locals, params }) => {
 			const { data: studentClasses, error: studentClassesError } = await supabase
 				.from('class_members')
 				.select('class_id, classes!inner(name)')
-				.eq('student_id', userId);
+				.eq('student_id', userId)
+				// Une classe quittée garde son inscription, archivée : ne pas la citer.
+				.eq('status', 'active');
 
 			if (studentClassesError) {
 				logger.error('Lecture impossible :', studentClassesError);

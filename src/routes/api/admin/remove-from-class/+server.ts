@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { removeFromClassSchema } from '#lib/server/validation/admin.ts';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
+import { activeClassIds } from '#lib/server/admin-user-classes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/remove-from-class/+server');
@@ -57,7 +58,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// Fetch the updated profile with all classes
 	const { data: updatedProfile, error: fetchError } = await supabase
 		.from('profiles')
-		.select('*, schools(name), class_members(class_id)')
+		.select('*, schools(name), class_members(class_id, status)')
 		.eq('id', userId)
 		.single();
 
@@ -66,10 +67,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		return Response.json({ error: fetchError.message }, { status: 400 });
 	}
 
-	// Transform class_members array to class_ids array
+	// Classes d'aujourd'hui : une classe quittée garde son inscription, archivée
 	const profileWithClasses = {
 		...updatedProfile,
-		class_ids: updatedProfile.class_members?.map((cm: { class_id: string }) => cm.class_id) || []
+		class_ids: activeClassIds(updatedProfile.class_members)
 	};
 
 	return Response.json({ success: true, profile: profileWithClasses });

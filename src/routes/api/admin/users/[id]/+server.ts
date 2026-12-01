@@ -17,6 +17,7 @@ import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import { updateUserFieldsSchema } from '#lib/server/validation/admin.ts';
 import type { Database } from '#lib/types/database.ts';
 import type { TablesUpdate } from '#lib/types/database.ts';
+import { activeClassIds } from '#lib/server/admin-user-classes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/users/[id]/+server');
@@ -24,7 +25,7 @@ const logger = createServerLogger('api/admin/users/[id]/+server');
 type Profile = Database['public']['Tables']['profiles']['Row'];
 type ExtendedProfile = Profile & {
 	schools?: { name: string } | null;
-	class_members?: { class_id: string }[];
+	class_members?: { class_id: string; status: string }[];
 	class_ids?: string[];
 };
 
@@ -159,7 +160,7 @@ export const PATCH: RequestHandler = async ({ request, locals, params }) => {
 				`
 				*,
 				schools (name),
-				class_members (class_id)
+				class_members (class_id, status)
 			`
 			)
 			.eq('id', userId)
@@ -178,10 +179,8 @@ export const PATCH: RequestHandler = async ({ request, locals, params }) => {
 		// 5. Transform response to match ExtendedProfile type
 		const extendedProfile: ExtendedProfile = {
 			...updatedProfile,
-			// Transform class_members array to include class_ids
-			class_ids: Array.isArray(updatedProfile.class_members)
-				? updatedProfile.class_members.map((cm: { class_id: string }) => cm.class_id)
-				: []
+			// Classes d'aujourd'hui : une classe quittée garde son inscription, archivée
+			class_ids: activeClassIds(updatedProfile.class_members)
 		};
 
 		// 6. Return success response
