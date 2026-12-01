@@ -16,10 +16,8 @@ _Mis à jour le 2026-12-01, PR A6 écrite, commitée et poussée sur sa branche,
   Écrite, revue (`code-reviewer` Opus : aucune différence de comportement, 3 mineurs corrigés),
   `check:incremental` 0 erreur, cliquet tenu, suite serveur entière verte (2 tests chronométrés
   tombés sous charge, verts rejoués seuls), 1 005 tests navigateur verts, `origin/main` fusionné
-  (avec la ligne `Doc-inchangée:`), branche POUSSÉE. **Reste** : à l'écran `pnpm test:verifs
-atelier-cartes atelier-graphe atelier-geometrie atelier-reciproque atelier-annuler` et `pnpm
-voir "/atelier?f=x^2" --chrome --ordi` (noter le résultat dans la section « PR A6 ») ; ouvrir
-  la PR ; `pnpm pr:merger <n>`. Puis découper l'étape B.
+  (avec la ligne `Doc-inchangée:`), écran vérifié (38 scénarios verts). **Reste** : PR ouverte,
+  `pnpm pr:merger <n>` lancé — vérifier `MERGED`, puis découper l'étape B.
 - **Tranché le 2026-12-01 (« je te suis ») — NE PAS reposer** : l'unité d'angle est dans le
   rangement prêté (écrit dans l'ADR 0048) ; le mot « pochette » entre dans `CONTEXT.md` (fait).
   Dit à David, sans objection : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures
@@ -3376,3 +3374,16 @@ Go de David (« go ») sur le découpage validé. Aucune question de comportemen
 - Trois tests qui disaient « jusqu'à A6, ne se juge pas ici » jugent maintenant : une formule de
   la grille lit un objet de sa mémoire et le suit ; « Relancer » change le tirage ; même graine
   restaurée, même tirage.
+
+### Revue et vérifications
+
+- **Revue `code-reviewer` (Opus)** : aucune différence de comportement (renommage comparé fichier
+  par fichier à `origin/main`, attentes des tests inchangées, chaque `#host` → `this` était une
+  délégation, caches de `engine.ts`, `setReciprocalOn`, `setAngleUnit`, `sweep`). Trois mineurs
+  corrigés : un commentaire périmé, la garde qui compte un accesseur par champ prêté (et dit ce
+  qu'elle ne voit pas : alias, champ d'objet, opérateur composé), un `void` de trop.
+- **Tests** : `check:incremental` 0 erreur ; cliquet tenu ; suite serveur entière (75 517 verts,
+  2 chronométrés tombés sous charge — `ci-integration-exclusions`, `ci-lint-fichiers` —, verts
+  rejoués seuls) ; 1 005 tests navigateur de l'Atelier.
+- **Écran** : `pnpm test:verifs atelier-cartes atelier-graphe atelier-geometrie
+atelier-reciproque atelier-annuler` : 38 verts.
