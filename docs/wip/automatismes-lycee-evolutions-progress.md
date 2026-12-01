@@ -7,18 +7,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, #3536 ouverte, avis cross-spawn ignoré par #3544._
+_Mis à jour le 2026-12-01, après #3536 et `db:migrate`._
 
-- **État** : migrations du lot dans #3536, auditées (§ 7) ; sa CI était rouge sur « Security Audit » (avis
-  `cross-spawn`, toutes les PR) ; #3544 ignore l'avis jusqu'au correctif et écrit
-  `docs/pratiques/failles-de-dependances.md` · **Prochaine action** : #3544 mergée → `git merge origin/main`
-  dans ce worktree, push, `pnpm pr:merger 3536`, `migration list --linked` (seules nos 3 en attente),
-  `db:migrate`, vérifier par MCP ; puis étape 8 (relecture `/dev/modeles`). **Après le 2026-12-02 04:00** :
-  `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`, override déjà commité) : `git merge origin/main`,
-  **retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`**, `pnpm install`, commiter `pnpm-lock.yaml`,
-  `pnpm audit --audit-level critical --prod` = 0, PR, merge · **En attente de David** : rien · **Pièges en
-  cours** : pas d'exemption `minimumReleaseAgeExclude` pour cross-spawn (choix de David) · **Worktree /
-  branche** : ce worktree (`feat/automatismes-lycee-evolutions-rangement`), `../ubumaths-wt-cross-spawn-audit`.
+- **État** : lot en prod (3 brouillons rangés, 7 variations ajoutées, 36abc642 v1 à v3 corrigées), vérifié par MCP
+  (§ 7) · **Prochaine action** : étape 8, relecture de David dans `/dev/modeles` (adresses § 8), puis verdicts
+  « À revoir » lus en base et corrigés ; étape 9, publication (trois commandes à David). **Après le 2026-12-02
+  04:00** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`, override commité) : `git merge
+origin/main`, retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`, `pnpm install`, commiter
+  `pnpm-lock.yaml`, `pnpm audit --audit-level critical --prod` = 0, PR, merge · **En attente de David** : la
+  relecture · **Pièges en cours** : pas d'exemption `minimumReleaseAgeExclude` pour cross-spawn (choix de David)
+  · **Worktree / branche** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`) ; ceux du lot retirés.
 
 ## 1. Cadrage
 
@@ -115,3 +113,15 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
   `minimumReleaseAge` (3 jours) ; David : attendre (2026-12-01), pas d'exemption.
 - David (2026-12-01) : procédure générale des failles écrite (`docs/pratiques/failles-de-dependances.md`) et
   règle 2 appliquée : avis ignoré par `auditConfig.ignoreGhsas`, daté (#3544).
+- #3544 (avis cross-spawn ignoré jusqu'au correctif, `docs/pratiques/failles-de-dependances.md`) mergée ; #3536
+  mergée le 2026-12-01 (CI verte). `db:migrate` : « inserted before » (une migration plus récente d'une autre
+  session) → `--dry-run --include-all` (nos 3 seules) puis `--include-all`. Vérifié par MCP : 8dbdf966 niveau 14,
+  eb0a9cb2 12, 2b2fe947 13, brouillons rangés et tagués 2-377 / 2-378 ; 6 publiés avec leurs variations ;
+  36abc642 v1 à v3 en `$?\,\%$`, réponse sans %. Réservations des 6 publiés levées.
+
+## 8. Relecture (2026-12-01)
+
+Adresses données à David (variations ajoutées en fin de chaque modèle) : brouillons et publiés de 2-377
+`/dev/modeles?point=2-377` (N1, c4372fd8, 1c443c35) ; de 2-378 `/dev/modeles?point=2-378` (N2, N3, 36abc642) ;
+`?titre=Augmentation et coefficient multiplicateur` (ccb51039), `?titre=Calculer un taux d'évolution entre deux
+valeurs` (60fbf773), `?titre=Coefficient multiplicateur réciproque` (7a763528).
