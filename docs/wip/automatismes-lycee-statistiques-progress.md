@@ -8,13 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3580._
+_Mis à jour le 2026-12-01, après #3585._
 
-- **État** : lot mergé (§ 6), rangement relevé (§ 7) · **Prochaine action** : après la commande de David, commiter
-  les ids, migrations rangement + contenu (générées) et niveaux (à la main) · **En attente de David** :
-  `create-questions --publier` des 3 neufs (§ 7) · **Pièges en cours** : N1 de 4e (4-040), N3 sans point ;
-  niveaux posés au niveau 1 par le script · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-statistiques-rangement`, `chore/automatismes-lycee-statistiques-rangement`.
+- **État** : tout est en prod (brouillons rangés, variations ajoutées, § 7) ; relecture préparée (§ 8) ·
+  **Prochaine action** : commiter les ids des séries, PR ; lire les verdicts en base après la relecture ·
+  **En attente de David** : `creer-serie --publier` des 5 séries, puis relecture dans `/dev/modeles` ·
+  **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-statistiques-relecture`, `chore/automatismes-lycee-statistiques-relecture`.
 
 ## 1. Cadrage
 
@@ -104,3 +104,26 @@ finding bloquant).
   N2 « Proportionnalité > Évolutions > variations en pourcentage » (2-367 dessus), N3 « Statistiques > Représenter
   des données > histogrammes » (sans point).
 - Commande donnée à David (brouillons des 3 neufs ; les publiés passent par la migration de contenu).
+- David a lancé `create-questions --publier` : 10559df3 (N1), 45c55dcc (N2), 77305937 (N3), brouillons au niveau 1 ;
+  ids commités.
+- Migrations : `20261201220508_…_rangement_tags` (générée), `20261201220518_…_publies_contenu` (générée, 18
+  variations sur 12 publiés, 0 corrigée), `20261201220533_…_niveaux` (à la main, gabarit de la géométrie).
+- Niveaux (relevé MCP, brouillons compris) : « médiane » occupe 1 à 5 → N1 au niveau 6 ; « variations en
+  pourcentage » occupe 1 à 8 et 12 à 14 → N2 au niveau 9 (premier libre) ; « histogrammes » vide → N3 reste à 1.
+- Test `questions-automatismes-lycee-statistiques-niveaux.test.ts` : 6 verts ; sans l'update, rouge (« lot
+  incohérent : niveaux 0 sur 2 »). Tests des migrations générées : verts (3 fichiers, 1 058 tests).
+- `security-auditor` : 0 bloquant, 0 moyen (36 empreintes md5 de la prod égales aux gardes) ; personne ne gagne
+  d'accès.
+- #3585 : CI rouge une fois sur un test client sans rapport (`resource-link-extension`, erreurs
+  `wrapDynamicImport`), relancée, verte ; mergée le 2026-12-01. `migration list --linked` : seules ces trois en
+  attente ; `db:migrate` joué. Vérifié par MCP : 10559df3 niveau 6, 4-040 ; 45c55dcc niveau 9, 2-367 ; 77305937
+  niveau 1, sans tag ; tous rangés ; les 12 publiés ont 3, 5, 3, 5, 4, 3, 3, 6, 5, 4, 5, 6 variations (+ 18).
+
+## 8. Relecture (commencée le 2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-statistiques-relecture`, branche
+  `chore/automatismes-lycee-statistiques-relecture`.
+- Séries de relecture des 12 publiés complétés, une par niveau, délais des modèles :
+  `scripts/series/{1_SPE,2,3,4,5}-relecture-automatismes-statistiques-publies.json` (1, 5, 2, 1 et 3 modèles).
+  `creer-serie` lit la prod même en simulation : commandes données à David.
+- Brouillons relus par `/dev/modeles?titre=…` (N1, N2, N3).
