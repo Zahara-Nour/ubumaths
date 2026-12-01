@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 envoyée._
+_Mis à jour le 2026-12-01, outil 110 codé._
 
-- **État** : phase 0 de l'outil 110 envoyée à David, rien codé · **Prochaine action** : coder selon sa réponse
-  (tests rouges d'abord, `src/lib/mathAST/latex-generator.ts`) · **En attente de David** : réponse à la phase 0
-  (questions A à C ci-dessous) · **Pièges en cours** : lot mathAST `encadrements` en cours (règle 1 : ce lot touche
-  le générateur LaTeX de mathAST, pas l'équivalence) · **Worktree / branche** : `../ubumaths-wt-outil-pluriel-unites`,
-  `feat/outil-pluriel-unites`
+- **État** : outil 110 codé, tests verts, revue Opus faite (signe `+`, touches au pluriel corrigés), PR ouverte · **Prochaine action** : PR →
+  `pnpm pr:merger`, puis ligne 110 au § 4 « Livré » et clôture du lot · **En attente de David** : rien ·
+  **Pièges en cours** : « année » ne s'écrit pas en unité (parseurs sans lettres accentuées) : hors outil ·
+  **Worktree / branche** : `../ubumaths-wt-outil-pluriel-unites`, `feat/outil-pluriel-unites`
 
 ## Outil 110
 
@@ -39,3 +38,20 @@ modèles à venir (6-159, N3 du chantier `idees-6e-durees`).
 
 Voir le message à David : A (quels noms), B (cas limites : décimaux, 1, valeur non numérique), C (où : partout où
 mathAST écrit une grandeur).
+
+**David : « je te suis » (2026-12-01).**
+
+### Réalisation (2026-12-01)
+
+- `mathAST/units/plural.ts` (`agreeUnitWriting`), appelé par `latex-generator.ts` (`visitUnitSpans`,
+  `generateUnit`) : `{6[semaine]}{3[j]}` → `6 semaines 3 j`, `{3[an]}{5[mois]}` → `3 ans 5 mois`, `1[ans]` →
+  `1 an`, `1.5[an]` → `1,5 an`, `-3[an]` → `−3 ans`, `x[an]` inchangé ; jour, heure, minute, seconde écrits en
+  entier aussi (même règle de David : noms écrits en entier).
+- Alias `minutes`, `secondes` ajoutés (`UNIT_ALIASES`) pour que l'écriture rendue se relise.
+- **Écart à la phase 0** : « année » abandonnée, le parseur maison refuse les lettres accentuées dans une unité
+  (`3[année]` → « Expected ']' after unit ») : aucun auteur ne peut l'écrire, rien à accorder.
+- Tests : `latex-generator-pluriel-unites.test.ts` (26, rouges avant) ; suites mathAST + questions vertes
+  (11 173) ; `check:incremental` 0 erreur ; cliquet tenu ; doc `systeme/grandeurs.md` § Écrire.
+- Écran : aucun modèle n'écrit ces unités (mesure ci-dessus) ; la console de l'Atelier (Chrome par le lien du
+  tailnet) n'a pas pris la frappe de l'extension. Texte d'affichage vérifié : `6~\mathrm{semaines}~3~\mathrm{j}`,
+  même rendu que `\mathrm{km}`.
