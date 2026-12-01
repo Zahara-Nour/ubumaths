@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-01, après #3570._
 
 - **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise (#3567), lien de consultation → bloc (#3570) mergées ; migration de #3570 jouée en prod (`db:migrate`) ; 48 modèles publiés en prod ; code des PR 1 à 3 et de #3570 **pas en prod**. Aucun worktree ouvert
-- **Prochaine action** : PR 4 = tableau du prof (P1 de la phase 0 : une ligne par élève actif, une colonne par série publiée du bloc, case de sa couleur, mode test) : nouveau worktree `ubumaths-wt-bilan-chapitre-tableau`, phase 0 à écrire et faire valider
+- **Prochaine action** : PR 4 = tableau du prof, phase 0 écrite (§ « PR 4 — tableau du prof : phase 0 »), **en attente de la validation de David** ; puis tests rouges, code
 - **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise, ni bloc sur le lien) ; composition des 22 séries (§ « Les 22 séries à composer »)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`, lien de consultation actif de 1SPE 1) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
-- **Worktree / branche** : aucun (prochain : `ubumaths-wt-bilan-chapitre-<suite>`)
+- **Worktree / branche** : `ubumaths-wt-bilan-chapitre-tableau` · `feat/bilan-chapitre-tableau`
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -652,3 +652,41 @@ Réponse de David (2026-12-01) : « oui » — C1 à C3, L1, L2 et la question d
 - Revues : `code-reviewer` aucun bloquant (préfixe de journal de `readSeriesNotions` renommé) ;
   `security-auditor` aucun bloquant (définition identique en prod par md5, droits gardés, 0 série
   concernée en prod aujourd'hui) ; mineur : groupe et partie publics par le lien → phrase dans la doc.
+
+## PR 4 — tableau du prof : phase 0 (2026-12-01, en attente de David)
+
+Worktree `ubumaths-wt-bilan-chapitre-tableau`, branche `feat/bilan-chapitre-tableau`. Suite de P1. Même règle de
+maîtrise que l'élève (`series-mastery.ts`), lue pour tous les élèves d'un coup. **Accès : aucun nouveau** — le prof
+lit déjà les réponses de ses élèves (policy `skill_attempts_select_teacher`, `is_my_student`) ; aucune migration.
+
+Prof, nominal :
+
+- T1. Page du chapitre (côté prof), une section « Je vérifie que j'ai compris » **juste au-dessus** de « Progression
+  des élèves » : une ligne par élève actif de la classe (ordre alphabétique), une colonne par série **publiée** du
+  bloc, dans l'ordre du bloc de l'élève (parties, groupes, types, bilans).
+- T2. En-tête de colonne : le groupe sur une ligne (cellule fusionnée sur ses types), le type en abrégé dessous
+  (C, M, D, Alg, A, P, B) ; le titre complet de la série en infobulle.
+- T3. Case : la couleur de l'élève pour cette série (grise / orange / verte) et « 4/6 » en petit.
+- T4. Dernière ligne : par série, le nombre d'élèves au vert (« 12/30 »).
+- T5. Mode test : élèves de test si le prof est en mode test, vrais élèves sinon.
+
+Cas limites :
+
+- L1. Aucune série publiée dans le bloc → la section ne s'affiche pas.
+- L2. Aucun élève actif → « Aucun élève dans cette classe. »
+- L3. Beaucoup de colonnes (22) → le tableau défile de côté, la colonne des noms reste fixe (iPhone compris).
+- L4. Chapitre relié à un modèle : séries du modèle comprises, comme chez l'élève ; une série masquée dans ce
+  chapitre n'apparaît pas.
+- L5. Élève sorti de la classe → plus de ligne (élèves actifs seulement).
+
+Erreur :
+
+- X1. Réponses illisibles → le tableau s'affiche avec des cases sans couleur et « Progression indisponible » ; le
+  reste de la page s'ouvre.
+
+Questions :
+
+- Q1. Le tableau « Progression des élèves » (objectifs) montre aujourd'hui **toujours les vrais élèves**, même en
+  mode test. Proposé : une seule liste d'élèves pour les deux tableaux, qui suit le mode test.
+- Q2. Cliquer sur une case : rien dans cette PR (proposé), ou ouvrir quelque chose (détail des modèles de la série
+  pour cet élève) dans une PR suivante ?
