@@ -8,11 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, phase 0 validée._
+_Mis à jour le 2026-12-02, après #3590._
 
-- **État** : relevé, structure (§ 3) et phase 0 (§ 4) validés · **Prochaine action** : PR de référentiel (renvois
-  S1 à S3), puis gros lot · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
-  branche** : `../ubumaths-wt-automatismes-lycee-probabilites`.
+- **État** : renvois en prod (§ 5) ; gros lot en cours d'écriture (§ 6, trois agents) · **Prochaine action** :
+  rejouer les trois scripts, revue `code-reviewer` (Opus), essai en base locale, PR du lot · **En attente de
+  David** : rien · **Pièges en cours** : le worktree du lot a `.env` ET `.env.local` (la base locale gagne) ·
+  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-probabilites-lot`,
+  `feat/automatismes-lycee-probabilites-lot`.
 
 ## 1. Cadrage
 
@@ -49,3 +51,25 @@ pas d'outil manquant. Question d'accès : personne ne gagne d'accès (listes = c
 
 Verdict de David (2026-12-02) : « je valide », les 12 fiches telles quelles, question d'accès comprise (personne
 ne gagne d'accès).
+
+## 5. PR de référentiel (2026-12-02)
+
+Branche `feat/automatismes-lycee-probabilites`. Migration `20261201233723_automatismes_lycee_probabilites_renvois.sql` :
+17 couples (point, liste), S1 à S3 ; gardes « quatre points présents et non archivés, aucun des 17 couples déjà
+posé » ; rollback en commentaire, limité aux 17 couples (les renvois 1_GEN existants de 2-390 et 2-383 restent).
+Pas de table temporaire (`db push` n'ouvre pas de transaction) : couples écrits en clair trois fois. Test
+`automatismes-lycee-probabilites-renvois.test.ts` vu rouge sans l'insertion (2 échecs), vert avec ; fixtures des
+six seeds (+17), compteur 1gen 165 → 166. Intégration ciblée : 8 fichiers, 39 tests verts.
+Revues : `security-auditor` (0 bloquant, 0 moyen ; mineurs : `set local` sans effet sous `db push`, comme les
+blocs précédents) et `code-reviewer` (prêt pour PR).
+#3590 mergée le 2026-12-02 ; `migration list --linked` : seule celle-ci en attente ; `db:migrate` joué. Vérifié
+en prod par MCP : 1SPE-340 dans 1_SPE, T_COMP, T_SPE ; 2-383 et 2-390 dans 1_GEN, 1_SPE, 1_TECHNO, T_COMP,
+T_SPE ; 4-049 dans les six listes.
+
+## 6. Gros lot (commencé le 2026-12-02)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-probabilites-lot`, branche `feat/automatismes-lycee-probabilites-lot`.
+- 13 publiés réservés dans `idees-ailleurs-repartition.md` et exportés de prod (lecture seule) :
+  `scripts/questions/automatismes-lycee-probabilites-publies/` (commit a609ffa9c2, non poussé).
+- Trois agents `pedagogy-expert` (Sonnet), un script chacun : `-publies-a` (P1 à P3), `-publies-b` (P4 à P7),
+  `-publies-c` (P8 à P10, O1 Venn à essayer avec le bloc `figure`).
