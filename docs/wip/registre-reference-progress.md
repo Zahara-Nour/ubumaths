@@ -74,8 +74,11 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun pour A4 (à créer) ; `../ubumaths-wt-atelier-mots-carte`
-  (`fix/atelier-mots-carte`, vide) pour les deux vérifs.
+- **Worktree / branche** : `../ubumaths-wt-registre-reference` existe ENCORE, sur la branche
+  mergée `fix/grille-nom-retire-formules` + un commit local de journal (la note « calc », déjà
+  recopiée sur `main`) : `pnpm pr:merger` l'a gardé, `git branch -d` le refuse, et `-D` demande
+  l'accord de David — le lui demander, puis créer le worktree de A4 depuis `origin/main`.
+  `../ubumaths-wt-atelier-mots-carte` (`fix/atelier-mots-carte`, vide) pour les deux vérifs.
 
 ---
 
