@@ -8,12 +8,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3586._
+_Mis à jour le 2026-12-02, bloc publié._
 
-- **État** : relecture validée (§ 8) · **Prochaine action** : relire le statut des 3 brouillons par MCP après la
-  publication, puis finir (table de répartition « publiée », réservations levées, question de la fiche
-  d'automatismes, archivage sur le go de David) · **En attente de David** : les trois commandes du § 9 ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : bloc publié (§ 9), table de répartition à jour, réservations levées · **Prochaine action** : sur
+  le go de David, cadrage nouveau versé dans `couvrir-un-niveau.md`, journal archivé · **En attente de David** :
+  fiche d'automatismes (oui / non) et go de clôture · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun.
 
 ## 1. Cadrage
 
@@ -136,3 +136,5 @@ finding bloquant).
 
 Trois commandes données à David (dépôt principal) : `garde-niveaux-tags.ts`, `publier-lot.ts --dir
 scripts/questions/automatismes-lycee-statistiques-neufs` en simulation, puis la même avec `--publier`.
+David les a lancées ; statut relu par MCP : 10559df3, 45c55dcc, 77305937 publiés (niveaux 6, 9, 1). Table de
+répartition : bloc « publiée » ; les 12 réservations levées.
