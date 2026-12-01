@@ -67,6 +67,16 @@ describe('B2 — calculer passe par la porte du registre', () => {
 		expect(last('f(x) = 2x+3', '.dériver f')).toContain("f'(x) = 2");
 	});
 
+	it('une commande de calcul n’écrit pas ses lignes « LaTeX: », « Custom: », « Hash: »', () => {
+		expect(last('f(x) = 2x+3', '.dériver f')).toBe("f'(x) = 2");
+		expect(last('.intégrer x^2')).toBe('∫ x^2 dx = {1/3}x^3 + C');
+		expect(last('.simplifier 2x+3x')).toBe('Simplified: 5x');
+	});
+
+	it('une division écrite « : » reste un calcul', () => {
+		expect(last('6 : 3')).toBe('2');
+	});
+
 	it('la virgule décimale, à l’aller et au retour', () => {
 		expect(last('0,5 + 1')).toBe('1,5');
 		expect(last('a = 1,5', 'a + 1')).toBe('2,5');
@@ -138,6 +148,23 @@ describe('B7 — un objet en attente', () => {
 		expect(session.memory.get('g')?.status).toBe('pending');
 	});
 
+	it.each(['g(2)', '.dériver g', '2g(3) + 1', "g'(1)"])(
+		'%s dit ce que g attend, pas « fonction inconnue »',
+		(line) => {
+			expect(last('g(x) = b x', line)).toBe(
+				"g(x) = b x — En attente de « b », qui n'est pas encore défini."
+			);
+		}
+	);
+
+	it('un indice qui porte son nom n’est pas lui', () => {
+		expect(last('g(x) = b x', 'x_g + 1')).not.toContain('En attente');
+	});
+
+	it('une ligne qui ne le cite pas se calcule', () => {
+		expect(last('g(x) = b x', 'sin(0) + 2')).toBe('2');
+	});
+
 	it('se calcule dès que ce qu’il attend arrive', () => {
 		expect(last('g(x) = b x', 'b = 3', 'g(2)')).toBe('6');
 	});
@@ -152,6 +179,7 @@ describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
 		['u(n+1) = 2u(n)', 'Les suites récurrentes'],
 		['u_{n+1} = 2u_n', 'Les suites récurrentes'],
 		['f(x,y) = x+y', 'Les fonctions de plusieurs variables'],
+		['d : y = 3x-2', 'Les courbes'],
 		['d = 5 km', 'Les grandeurs']
 	])('%s', (line, subject) => {
 		const { texts, session } = play(line);
@@ -165,6 +193,15 @@ describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
 describe('B9 — les outils de développement restent', () => {
 	it('.tree', () => {
 		expect(last('.tree x^2')).toContain('Superscript');
+	});
+
+	it('.h, raccourci de l’empreinte, garde sa seule ligne', () => {
+		expect(last('.h x+1')).toBe(last('.hash x+1'));
+		expect(last('.h x+1')).toContain('Hash:');
+	});
+
+	it('.parse garde ses lignes LaTeX et Custom', () => {
+		expect(last('.parse x^2')).toMatch(/LaTeX:[\s\S]*Custom:/);
 	});
 
 	it('.latex avec une expression', () => {
@@ -237,7 +274,7 @@ describe('B11 — les refus de la mémoire', () => {
 	});
 
 	it('un refus du registre sans texte dit quand même son message', () => {
-		expect(last('.résoudre 2+2')).not.toBe('');
+		expect(last('.résoudre 2+2')).toBe("L'entrée doit être une équation (ex: 2x + 3 = 0)");
 		expect(last('.dériver')).not.toBe('');
 	});
 

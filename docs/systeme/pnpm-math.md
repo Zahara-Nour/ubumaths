@@ -55,16 +55,21 @@ argument est une ligne à rejouer.
   par morceaux et suites récurrentes sont refusés d'une phrase (« … : pas encore dans pnpm math. »).
 - **La recopie** : avant chaque calcul, `syncEngine` (`atelier/engine.ts`) recopie les objets
   prêts de la mémoire dans le sac du registre — le mécanisme de l'Atelier, que le contexte de
-  calcul remplacera. Un objet en attente n'est pas recopié : `g(2)` reçoit alors la réponse du
-  registre (« Fonction inconnue : g … »).
+  calcul remplacera. Un objet en attente ou en erreur n'est pas recopié : une ligne de calcul qui
+  le cite (`g(2)`, `.dériver g`) reçoit sa ligne et son état (`g(x) = b x — En attente de « b »,
+…`), sans aller au registre (`unreadyCitedIn`, lu sur le texte).
 - **Rien à côté de la mémoire** : les lignes qui écriraient le sac du registre sont refusées avec
   ce qu'il faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
   `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.
   Après chaque calcul, le sac est remis tel que la recopie l'avait laissé (`calculate`) : un nom
   que le registre rangerait ou réécrirait de lui-même ne reste pas ; le mode exact / décimal, si.
-- **Refusés aussi d'une phrase** : fonction de plusieurs variables (`f(x,y) = …`), grandeur
+- **Refusés aussi d'une phrase** : courbe (`d : y = 3x-2` ; `6 : 3` reste la division), fonction
+  de plusieurs variables (`f(x,y) = …`), grandeur
   (`d = 5 km`), dérivée définie à la main (`f'(x) = …` → « elle se calcule : .dériver f »).
 - Un refus du registre qui ne porte son message que dans `error` (`.résoudre 2+2`) est écrit.
+- **Habillage** : une commande de calcul n'écrit pas ses lignes « LaTeX: », « Custom: »,
+  « Hash: » (`withoutOtherWritings`) ; les commandes d'écriture (`parse`, `tree`, `latex`,
+  `custom`, `normal`, `hash`) gardent tout.
 - **La lecture d'une définition** (`define`) est une version courte de `defineObject`
   (`atelier/calcul.ts`), qui deviendra un geste de la mémoire.
 

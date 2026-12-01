@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B écrite (`pnpm math` sur la mémoire), PR ouverte
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; prochaine : étape C (phase 0 à écrire)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'écriture de l'étape B._
+_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589)._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,10 +21,18 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **étape B écrite, PR ouverte** (section « PR B » en fin de journal) :
-  la suivre jusqu'au merge. Ensuite : les deux vérifications à l'écran du point précédent
-  (carte de `1/n`, reste `\text{our}x=1`), PAS ENCORE FAITES, puis le découpage fin de
-  l'étape C (lire `calcul.ts` en entier, phase 0, attendre David).
+- **Prochaine action** : **étape C — le contexte de calcul**. Rien n'est découpé : créer un
+  worktree depuis `origin/main`, lire `calcul.ts` en entier (4 600 lignes), écrire le découpage
+  fin (une PR par famille, avec ses divergences) et la phase 0, puis ATTENDRE David. À garder en
+  tête : les besoins de la calculatrice (sections « Message de la session calc », septième et
+  huitième compris) ; ce que l'étape B a laissé de transitoire dans `math-terminal/session.ts`
+  (recopie `syncEngine`, `define`, sac remis en l'état) ; `docs/systeme/pnpm-math.md`.
+- **Fait le 2026-12-02** : étape B (#3587) et ses retouches (#3589) mergées ; les deux
+  vérifications à l'écran (carte de `1/n` → écart **V167** inscrit ; reste `\text{our}x=1` non
+  reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
+  D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
+  « pas encore »).
+- **En attente de David** : rien.
 - **Tranché le 2026-12-02 (« je valide », sur les six questions de la phase 0 de B) — NE PAS
   reposer** : `a = 2` crée la valeur dans `pnpm math` ; genres lus à l'étape B = valeur,
   fonction, suite explicite ; mots `.objets`, `.supprimer f` (emporte ce qui en dépend et le
@@ -65,7 +73,7 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   Découpage validé : étapes A (sortir la mémoire, identique, 6 PR), B (`pnpm math` minimal),
   C (contexte de calcul, divergences une par une, l'Atelier fait foi), D ; textes des cellules
   de la grille dans la mémoire, formats et diagrammes dans l'Atelier.
-- **En attente de David** : rien. (Déjà réglés, la ligne était en retard : la mémoire ne prévient
+- (Déjà réglés, la ligne était en retard : la mémoire ne prévient
   plus l'outil d'un renommage ni d'une suppression, « je te suis » ; `atelier-cartes.spec.ts:66`
   périmée, corrigée par #3568 ; `atelier-fonctions-par-morceaux.spec.ts:84` verte avec le « ; ».)
   Vu, non étudié, à lui dire : dans une carte REFUSÉE à deux « pour », Ctrl+A puis Retour arrière
@@ -105,8 +113,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference`, `feat/registre-reference-math-minimal`
-  (étape B).
+- **Worktree / branche** : aucun après le merge des retouches ; étape C : en créer un.
 
 ---
 
@@ -3562,3 +3569,34 @@ inéquations à une inconnue, systèmes 2 × 2, intervalle facultatif ; la répo
 registre dise clairement quand il n'a PAS de solution exacte (la calculatrice passe alors au
 numérique), accepte un intervalle de recherche et les systèmes 2 × 2. Source :
 `docs/wip/calculatrice-progress.md`, décision 20.
+
+## PR B bis — retouches de `pnpm math` (2026-12-02)
+
+David : « des défauts / manques à corriger ? » puis « corrige ». Cinq retouches, worktree
+`ubumaths-wt-registre-reference-retouches`, branche `fix/registre-reference-math-retouches` :
+
+1. une ligne de calcul qui cite un objet en attente ou en erreur reçoit sa ligne et son état
+   (`g(2)`, `.dériver g` → `g(x) = b x — En attente de « b », …`), plus « Fonction inconnue » ;
+2. `d : y = 3x-2` → « Les courbes : pas encore dans pnpm math. » (`6 : 3` reste la division) ;
+3. une commande de calcul n'écrit plus ses lignes « LaTeX: », « Custom: », « Hash: » (les
+   commandes d'écriture `parse`, `tree`, `latex`, `custom`, `normal`, `hash` gardent tout) ;
+4. « L'entrée doit être une équation » : accents remis dans `solve.ts` et `solve.command.ts` ;
+5. `src/lib/mathAST/cli/README.md` : les sections de l'ancien terminal sont coupées.
+
+Revue (`code-reviewer`, 2026-12-02) : aucun bloquant. Corrigé : `.h x+1` (raccourci commun à
+l'aide et à l'empreinte) rendait une réponse vide ; un indice (`x_g`) n'est plus pris pour l'objet
+g. Laissé : `a : b = 2` (un rapport égal à 2) est lu comme une courbe.
+
+Laissés pour les étapes C et D, dits à David : `.simplifier` répond « Simplified: 5x » (en
+anglais) ; `.aide` est l'aide du registre ; les genres non lus ; les deux lectures d'une
+définition ; le build de prod non lancé pour `import.meta.env?.DEV`.
+
+### Vérifications à l'écran (2026-12-02, Chrome par le lien du tailnet, serveur du worktree)
+
+- `s(n) = 1/n` tapée dans la console : la carte affiche « à partir du rang 0 », les points
+  partent du rang 1. Confirmé → **V167** (inscrit sur `main`).
+- Carte de fonction `x+1 pour x!=1,5 pour x=1` (refusée : « « 1,5 » est lu comme un nombre à
+  virgule. Sépare les morceaux avec « ; » … »), tout sélectionner (Cmd+A) puis Retour arrière :
+  le champ est vide, aucun reste `\text{our}x=1`. Vu sous Playwright seulement : oublié.
+- Rangement signalé par `pnpm pr:merger 3587` (« Cannot fast-forward your working tree ») : le
+  dépôt principal est propre et à jour après coup (`git status -sb`), rien à récupérer.

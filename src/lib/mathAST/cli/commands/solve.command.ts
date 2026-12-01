@@ -1022,7 +1022,7 @@ export class SolveCommand extends BaseCommand {
 				output: '',
 				error: {
 					code: 'PARSE_ERROR',
-					message: "L'entree doit etre une equation (ex: 2x + 3 = 0)"
+					message: "L'entrée doit être une équation (ex: 2x + 3 = 0)"
 				}
 			};
 		}

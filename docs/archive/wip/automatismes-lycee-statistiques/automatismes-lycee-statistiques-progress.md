@@ -35,7 +35,7 @@ du lycée : 2-371, 2-479, 2-480, 4-041, 5-080, 5-079.
   aux six listes (2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP). Refusés : 4-041, 5-080, 2-480, 5-079 (restent hors
   des listes du lycée).
 - **S2 — hors programme** : un modèle neuf de 2de, sans point : histogramme à classes inégales (S01-6).
-- **S3 — outils** : barres empilées et second axe vertical vont dans `outils-manquants.md` (n° 82 et 83) ; S01-10
+- **S3 — outils** : barres empilées et second axe vertical vont dans `outils-manquants.md` (n° 114 et 115, d'abord numérotés 82 et 83) ; S01-10
   et S01-12 restent hors du lot.
 - **S4 — modèles neufs** : A (deux séries brutes, même moyenne, même médiane ; S02-6) et B (taux d'évolution lu
   sur une courbe ; S01-11). ⚠️ A annoncé « de 2de » : seul 4-040 le porte, il sera de 4e (dit dans la fiche N1).
@@ -90,7 +90,7 @@ finding bloquant).
 - Essai en base locale : 26 copies brouillons « ESSAI … vN » (une par variation), 26 aperçus regardés
   (`pnpm voir --chrome --ordi --compte admin`, port 5178), 0 erreur de console (seule requête en échec : analytics
   de Vercel). Diagramme circulaire comme choix de QCM : il marche (P1). Vu à l'écran : N2 années sur l'axe à 0 qui
-  chevauchent la courbe → outil n° 84 ; « pourcents » → « pour cent ». 41 copies retirées ensuite (par id).
+  chevauchent la courbe → outil n° 116 (d'abord n° 84) ; « pourcents » → « pour cent ». 41 copies retirées ensuite (par id).
 - #3580 mergée le 2026-12-01 (CI verte ; `pr:merger` arrêté par un diff de plus de 20 000 lignes que GitHub ne
   rend pas : merge à la main), worktree `-lot` retiré, ancien worktree `docs/…` retiré (sa branche reste : `-D`).
 

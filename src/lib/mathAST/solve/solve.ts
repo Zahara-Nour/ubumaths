@@ -2331,7 +2331,7 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 
 	// Validate input: must be a relation with '='
 	if (!isRelation(equation)) {
-		throw new SolveError("L'entree doit etre une equation", 'unknown', 'Expected RelationNode');
+		throw new SolveError("L'entrée doit être une équation", 'unknown', 'Expected RelationNode');
 	}
 
 	if (equation.relation !== '=') {
@@ -2707,7 +2707,7 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 export function solveEquation(node: MathNode, options?: SolveOptions): SolveResult {
 	if (!isRelation(node)) {
 		throw new SolveError(
-			"L'entree doit etre une equation (ex: 2x + 3 = 0)",
+			"L'entrée doit être une équation (ex: 2x + 3 = 0)",
 			'unknown',
 			`Type recu: ${node.type}`
 		);

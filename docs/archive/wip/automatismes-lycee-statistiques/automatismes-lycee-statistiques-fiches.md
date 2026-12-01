@@ -4,7 +4,7 @@
 > générée par `questions/automatismes-lycee-statistiques-fiches.py`. Relevé :
 > [automatismes-lycee-statistiques-releve.md](automatismes-lycee-statistiques-releve.md).
 > Structure tranchée (§ 3) : renvois 2-371, 2-479 aux six listes, aucun point ⚙, histogramme à classes inégales
-> hors programme, outils n° 82 et 83.
+> hors programme, outils n° 114 et 115.
 
 Chaque variation : ses `testSpecs`, trois erreurs prévues par case (écriture ordinaire) et un coup de pouce.
 
@@ -180,5 +180,5 @@ Chaque variation : ses `testSpecs`, trois erreurs prévues par case (écriture o
 - Proposé : Rien.
 - Modèle : — · point : —.
 - Chez eux : Couverts : S01-4 (9852d62c v1, 593cb70b v2), S01-8 (1bd7378d v0 à v3), S02-1 (b2908d52), S02-5 (90e2e7d8), S02-8 (c2497d96 v2), S02-11 (c2497d96 v0), S02-12 (96992ea8 ; n pair vérifié à l'écriture), S03-3 (1bd7378d v0), S04-1 (98db0948 v2), S04-4 (96992ea8 v1), S04-5 (c2497d96 v1), S04-9 (21ebfb57 v3, v4).
-- Chez nous : S01-5 (choisir une représentation : ccb8407b, 5-079) et le cas « étendue » de S02-10 (4604b429, 4-041) : leurs points restent hors des listes du lycée (décision du 2026-12-01), la variation ne servirait qu'au collège. S01-10 (barres empilées) et S01-12 (second axe vertical) : outils n° 82 et 83.
+- Chez nous : S01-5 (choisir une représentation : ccb8407b, 5-079) et le cas « étendue » de S02-10 (4604b429, 4-041) : leurs points restent hors des listes du lycée (décision du 2026-12-01), la variation ne servirait qu'au collège. S01-10 (barres empilées) et S01-12 (second axe vertical) : outils n° 114 et 115.
 - Réponse : —.
