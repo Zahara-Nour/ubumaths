@@ -7,15 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR des séries de relecture (avant merge)._
+_Mis à jour le 2026-12-01, après #3562._
 
 - **État** : lot validé par David dans `/dev/modeles` (2026-12-01) ; 0 « À revoir » en base · **Prochaine
   action** : étape 9 de la skill `automatismes` : publication des 3 brouillons par David (`garde-niveaux-tags.ts`,
   `publier-lot.ts --dir scripts/questions/automatismes-lycee-fonctions-neufs`, simulation puis `--publier`), statut
   relu par MCP, puis étape 10 (clôture) · **En attente de David** : les trois commandes · **Pièges en cours** :
   `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e ; délai de `15ddcc75` gardé à 20 s ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-fonctions-relecture`,
-  `chore/automatismes-lycee-fonctions-relecture` (séries de relecture).
+  **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -125,3 +124,4 @@ PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente)
 - Brouillons relus par `/dev/modeles?point=2-331` (N1), `?point=2-327` (N2), `?point=2-348` (N3).
 - David (2026-12-01) : « je valide les modeles ». Verdicts lus en base (MCP) sur les 17 : aucun « À revoir » ;
   seul verdict, `valide` sur 7efd2e76, daté du 2026-10-28 (antérieur au lot).
+- #3562 mergée le 2026-12-01 (séries de relecture et journal), worktree retiré.
