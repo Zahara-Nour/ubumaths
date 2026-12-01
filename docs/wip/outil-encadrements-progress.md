@@ -1,21 +1,22 @@
 ---
 title: Lot d'outils « encadrements » (n° 81, puis 80)
 date: 2026-12-01
-status: outil 81 codé (phase 0 validée le 2026-12-01), PR à ouvrir
+status: outil 81 livré (#3518) ; outil 80 à faire
 ---
 
 # Lot `encadrements` — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, à l'ouverture._
+_Mis à jour le 2026-12-01, après #3518._
 
-- **État** : outil 81 codé, tests verts, revue `code-reviewer` (Opus) ; PR à ouvrir.
-- **Prochaine action** : PR du 81 → merge → phase 0 de l'outil 80 (règle sur deux cases).
+- **État** : outil 81 livré (#3518, mergé) ; outil 80 (règle de validation sur deux cases) pas commencé.
+- **Prochaine action** : nouveau worktree `../ubumaths-wt-outil-encadrements` depuis `origin/main`
+  (l'ancien est retiré), vérifier que le 80 manque encore, puis phase 0 → `pnpm prevenir question`.
 - **En attente de David** : rien.
 - **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; `isRelationChain` est une
   garde de type : sa négation réduit un `RelationNode` à `never`.
-- **Worktree / branche** : `../ubumaths-wt-outil-encadrements` · `feat/outil-encadrements`.
+- **Worktree / branche** : à recréer, `feat/outil-encadrements-80`.
 
 ## Lot
 
@@ -52,3 +53,8 @@ comparaison d'écriture de `checkForm` (attendue = modèle de forme) qui refusai
 - `relationsEquivalent` : chaîne comparée à plat, à l'endroit ou retournée (corrige au passage
   `x > −2 ⩽ 3`, accepté jusque-là pour `−2 < x ⩽ 3`) ;
 - `checkForm` : la réponse retournée qui s'écrit comme l'attendue passe la forme.
+
+### Livré
+
+#3518 mergé le 2026-12-01 (revue Opus : chaînes d'égalités et d'implications laissées à la
+comparaison maillon par maillon, corrigé avant la PR).
