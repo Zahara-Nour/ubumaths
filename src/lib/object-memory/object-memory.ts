@@ -10,13 +10,16 @@
  * ⚠️ En chantier (`registre-reference`, étape A) : sorti de la classe `Atelier`
  * à comportement identique. Ici depuis A1 : les liens, la construction d'un objet
  * (`build`) et le recalcul des états (`recomputeAll`). Depuis A2 : créer, modifier,
- * renommer, supprimer, régler une suite. La grille (A3), photo et restauration (A4),
- * l'affichage (A5) sont encore dans `atelier.svelte.ts`. Les calculateurs voisins (`engine.ts`,
- * `construction.ts`, `measures.ts`, `reciprocal.ts`) reçoivent encore l'`Atelier`
+ * renommer, supprimer, régler une suite. Depuis A3 : les listes et les textes de la
+ * grille (cellules, titres, formules). Photo et restauration (A4), l'affichage (A5)
+ * sont encore dans `atelier.svelte.ts`, la mise en forme et les diagrammes y restent.
+ * Les calculateurs voisins (`engine.ts`, `construction.ts`, `measures.ts`,
+ * `reciprocal.ts`, `formula.ts`) reçoivent encore l'`Atelier`
  * (`#host`) : ils recevront la mémoire en A6.
  */
 
 import {
+	MAX_DEFINITION_LENGTH,
 	MAX_FIGURE_OBJECTS,
 	MAX_LISTS,
 	isFigureObject,
@@ -51,8 +54,30 @@ import {
 } from '#lib/atelier/names.ts';
 import { z } from 'zod';
 import { renameInObject } from '#lib/atelier/rename.ts';
-import { entriesOf } from '#lib/atelier/grid.ts';
-import { isFormula } from '#lib/atelier/formula.ts';
+import {
+	cellName,
+	columnLetter,
+	definitionFrom,
+	entriesOf,
+	GRID_COLUMNS,
+	GRID_ROWS,
+	isInGrid,
+	MAX_CELL_LENGTH,
+	MAX_TITLE_LENGTH,
+	readCellName,
+	spreadText,
+	type CellEdit
+} from '#lib/atelier/grid.ts';
+import {
+	computeGrid,
+	gridTexts,
+	isFormula,
+	normalizeFormula,
+	plainValue,
+	referencesIn,
+	type CellValue,
+	type GridState
+} from '#lib/atelier/formula.ts';
 import {
 	citedReciprocalInterval,
 	citesReciprocal,
@@ -307,31 +332,61 @@ function sequenceSettings(
 const GRID_FULL = 'La grille est pleine : vide une colonne pour créer une liste.';
 
 /**
+ * Pourquoi ces entrées ne peuvent pas devenir la colonne d'une liste, ou `null`.
+ *
+ * ⚠️ Une définition plus longue que `MAX_DEFINITION_LENGTH` est écartée à la
+ * relecture (`persistence.ts`) : la liste ET ses cellules disparaîtraient au
+ * rechargement suivant (revue). 200 modalités de 20 caractères suffisent.
+ */
+function definitionTooLong(column: number, entries: readonly string[]): string | null {
+	const length = definitionFrom(entries).length;
+	if (length <= MAX_DEFINITION_LENGTH) return null;
+	return `La colonne ${columnLetter(column)} ferait ${length} caractères : une liste en garde ${MAX_DEFINITION_LENGTH} au plus pour pouvoir être enregistrée.`;
+}
+
+/** Une graine de tirages : un entier de 32 bits. */
+export function newGridSeed(): number {
+	return Math.floor(Math.random() * 2 ** 32);
+}
+
+/** Les entrées de chaque colonne nommée, une par ligne. */
+export function listEntriesOf(items: readonly AtelierObject[]): Map<number, string[]> {
+	const byColumn = new Map<number, string[]>();
+	for (const o of items) if (isList(o)) byColumn.set(o.column, entriesOf(o.definition));
+	return byColumn;
+}
+
+/**
  * Le rangement que l'outil prête à sa mémoire : la liste des objets, dans leur
- * ordre de création, et le compteur de modifications. La mémoire lit et écrit
+ * ordre de création, le compteur de modifications, et la grille — ses cellules
+ * sans nom, ses titres, les valeurs de ses formules. La mémoire lit et écrit
  * par là, et seulement par là.
  */
 export interface ObjectStore {
 	items: AtelierObject[];
 	revision: number;
+	/**
+	 * Les cellules des colonnes SANS nom, par adresse (`C3`). Celles d'une colonne
+	 * nommée sont les entrées de la définition de sa liste (`grid.ts`) : chaque
+	 * cellule a un seul propriétaire.
+	 */
+	readonly cells: Map<string, string>;
+	/** Les titres des colonnes (T4), texte libre, de toute colonne — nommée ou non. */
+	readonly titles: Map<number, string>;
+	/** Les valeurs des FORMULES de la grille, par adresse, remplacées à chaque recalcul. */
+	cellValues: ReadonlyMap<string, CellValue>;
+	/**
+	 * Les entrées de chaque colonne nommée (`listEntriesOf(items)`) : l'outil peut
+	 * les garder d'un changement à l'autre — la grille les relit à chaque cellule.
+	 */
+	readonly listEntries: ReadonlyMap<number, readonly string[]>;
 }
 
 /**
- * Ce que la mémoire demande à l'outil qui la porte, ou lui dit.
- *
- * `renamed` et `removed` restent : l'outil range des choses par nom (les
- * diagrammes de l'Atelier) que la mémoire ne connaît pas. Le reste est
- * transitoire, le temps que la grille (A3) et l'affichage (A5) soient rangés.
+ * Ce que la mémoire dit à l'outil qui la porte. Transitoire, le temps que
+ * l'affichage soit rangé (A5).
  */
 export interface ObjectMemoryOwner {
-	/** Un objet a changé de nom — dit AVANT le recalcul des états. */
-	renamed(from: string, to: string): void;
-	/** Ces objets sont partis — dit AVANT le recalcul des états. */
-	removed(names: readonly string[]): void;
-	/** Les états sont posés : ce que l'outil recalcule ensuite (la grille de l'Atelier, jusqu'à A3). */
-	afterStatuses(): void;
-	/** La colonne d'une liste neuve : la voulue si elle est libre, sinon la première libre (jusqu'à A3). */
-	columnFor(wanted: number | undefined): number | undefined;
 	/** La définition ou les réglages de l'objet rangé là ont changé : l'outil y accorde son affichage (jusqu'à A5). */
 	definitionChanged(index: number): void;
 }
@@ -348,6 +403,19 @@ export class ObjectMemory {
 	 * soit ici (A4).
 	 */
 	restoring = false;
+
+	/** Le recalcul précédent : le suivant ne refait que les formules concernées (phase 0 §3). */
+	#gridState: GridState | undefined = undefined;
+	/**
+	 * La graine des tirages de la grille (ALEA, lot 5) : un tirage ne dépend que
+	 * d'elle et de sa place (T8, Q-L5-5) ; rangée, elle redonne les mêmes tirages
+	 * au rechargement et dans le lien (Q-L5-4). « Relancer » la change.
+	 */
+	#seed = newGridSeed();
+	/** Le nombre de formules évaluées par le dernier recalcul (0 : aucune n'était concernée). */
+	lastGridComputed = 0;
+	/** La grille réécrit une colonne nommée : la règle T2 ne s'applique pas à elle-même. */
+	#gridWriting = false;
 
 	constructor(store: ObjectStore, host: Atelier, owner: ObjectMemoryOwner) {
 		this.#store = store;
@@ -371,6 +439,14 @@ export class ObjectMemory {
 
 	private set revision(value: number) {
 		this.#store.revision = value;
+	}
+
+	private get cells(): Map<string, string> {
+		return this.#store.cells;
+	}
+
+	private get titles(): Map<number, string> {
+		return this.#store.titles;
 	}
 
 	get objects(): readonly AtelierObject[] {
@@ -792,7 +868,7 @@ export class ObjectMemory {
 		if (input.kind === 'list') {
 			// Une colonne DEMANDÉE (relecture, fusion, colonne nommée) peut porter un
 			// titre : il est le sien ; la recherche d'une colonne libre les évite
-			column = this.#owner.columnFor(input.column);
+			column = this.#columnFor(input.column);
 			if (column === undefined) return { ok: false, message: GRID_FULL };
 		}
 
@@ -1051,9 +1127,6 @@ export class ObjectMemory {
 			}
 		});
 
-		// Ce que l'outil range par nom (ses diagrammes) suit, avant le recalcul
-		this.#owner.renamed(from, to);
-
 		this.recomputeAll();
 		return { ok: true, updated };
 	}
@@ -1063,23 +1136,20 @@ export class ObjectMemory {
 	 *   pour garder la sienne. ⚠️ `definition` est déjà en x (`letter.ts`).
 	 * @param interval - Pour une fonction : l'ensemble écrit après « sur », `null`
 	 *   pour le retirer (I6), `undefined` pour garder le sien.
-	 * @param fromGrid - L'écriture vient de la grille : seule elle modifie une colonne
-	 *   à formules (T2).
 	 */
 	update(
 		name: string,
 		definition: string,
 		provenance: Provenance = 'url',
 		letter?: string,
-		interval?: string | null,
-		fromGrid = false
+		interval?: string | null
 	): Updated | Refused {
 		const index = this.items.findIndex((o) => o.name === name);
 		if (index === -1) return { ok: false, message: `« ${name} » n'existe pas.` };
 		// T2 (tableur) : une colonne qui contient des formules se modifie dans la
 		// grille, jamais par sa carte ni par `L = …`
 		const current = this.items[index];
-		if (isList(current) && !fromGrid && entriesOf(current.definition).some(isFormula)) {
+		if (isList(current) && !this.#gridWriting && entriesOf(current.definition).some(isFormula)) {
 			return {
 				ok: false,
 				message: `${name} est calculée dans la grille : modifie ses cellules dans l’onglet Données.`
@@ -1182,7 +1252,6 @@ export class ObjectMemory {
 
 		const broken = this.allDependents(name);
 		this.items.splice(index, 1);
-		this.#owner.removed([name]);
 		this.recomputeAll();
 
 		return { ok: true, broken };
@@ -1202,18 +1271,30 @@ export class ObjectMemory {
 
 	/**
 	 * Supprimer `name` ET ses dépendants (décision de David, 2026-10-05 : ils ne
-	 * restent plus « en attente »). Rend ce qui est parti, l'objet d'abord.
+	 * restent plus « en attente »). Rend ce qui est parti, l'objet d'abord. Les
+	 * colonnes des listes supprimées sont vidées, titre compris (T3).
 	 */
 	removeWithDependents(name: string): RemovedWithDependents | Refused {
+		return this.#removeWithDependents(name);
+	}
+
+	/**
+	 * @param unnamed - Retirer le NOM d'une colonne : ce qui fait partie du même
+	 *   geste (y verser ses cellules). Sans lui, c'est une suppression : les
+	 *   colonnes des listes supprimées perdent leur titre (T3).
+	 */
+	#removeWithDependents(name: string, unnamed?: () => void): RemovedWithDependents | Refused {
 		if (this.get(name) === undefined) {
 			return { ok: false, message: `« ${displayName(name)} » n'existe pas.` };
 		}
 		const removed = [name, ...this.removalOf(name)];
 		const gone = new Set(removed);
+		const columns = this.items.flatMap((o) => (isList(o) && gone.has(o.name) ? [o.column] : []));
 
 		this.items = this.items.filter((o) => !gone.has(o.name));
-		this.#owner.removed(removed);
 		this.recomputeAll();
+		if (unnamed !== undefined) unnamed();
+		else for (const column of columns) this.titles.delete(column);
 
 		return { ok: true, removed };
 	}
@@ -1525,7 +1606,7 @@ export class ObjectMemory {
 		this.#underivable();
 		this.#sequenceChecks();
 		this.#reciprocals();
-		this.#owner.afterStatuses();
+		this.#recomputeGrid();
 	}
 
 	/**
@@ -2151,5 +2232,391 @@ export class ObjectMemory {
 				}
 			}
 		}
+	}
+
+	// ---------------------------------------------------------------------------
+	// La grille : listes, cellules sans nom, titres, formules (étape A3)
+	// ---------------------------------------------------------------------------
+
+	/** La colonne de la liste `name`, ou `undefined` si ce n'est pas une liste. */
+	columnOf(name: string): number | undefined {
+		const object = this.get(name);
+		return object !== undefined && isList(object) ? object.column : undefined;
+	}
+
+	/** La liste qui occupe cette colonne, s'il y en a une. */
+	listAt(column: number): ListObject | undefined {
+		return this.items.find((o): o is ListObject => isList(o) && o.column === column);
+	}
+
+	/**
+	 * Ce que vaut une cellule : rien, un nombre (exact ou approché), un mot, ou
+	 * une erreur avec sa phrase. Une formule vaut ce que le moteur a calculé.
+	 */
+	cellValue(column: number, row: number): CellValue {
+		const text = this.cell(column, row);
+		if (!isFormula(text)) return plainValue(text);
+		return this.#store.cellValues.get(cellName(column, row)) ?? { kind: 'empty' };
+	}
+
+	/**
+	 * Le nombre de formules, HORS de la colonne de la liste `name`, qui se
+	 * videront si la liste est supprimée (T3, T5) : celles qui citent une de ses
+	 * cases remplies, et celles qui en dépendent en chaîne — la confirmation le dit.
+	 */
+	citingCells(name: string): number {
+		const column = this.columnOf(name);
+		if (column === undefined) return 0;
+		const letter = columnLetter(column);
+		const texts = gridTexts(this.#store.listEntries, this.cells);
+		// Les cases de la colonne qui ont aujourd'hui une valeur : elles disparaîtront
+		const vanishing = new Set([...texts.keys()].filter((address) => address.startsWith(letter)));
+		// Puis, de proche en proche, les formules d'AUTRES colonnes qui en dépendent
+		// (C1 = B1, B1 = A1 : les deux se vident) — seulement celles qui ont une
+		// valeur aujourd'hui : une formule déjà vide ne change pas (revue)
+		const counted = new Set<string>();
+		let grew = true;
+		while (grew) {
+			grew = false;
+			for (const [address, text] of texts) {
+				if (vanishing.has(address) || address.startsWith(letter)) continue;
+				if (!referencesIn(text).some((ref) => vanishing.has(ref))) continue;
+				vanishing.add(address);
+				const at = readCellName(address);
+				if (at !== null && this.cellValue(at.column, at.row).kind !== 'empty') counted.add(address);
+				grew = true;
+			}
+		}
+		return counted.size;
+	}
+
+	/** Le texte brut d'une cellule (ligne 1 à 200), `''` si elle est vide. */
+	cell(column: number, row: number): string {
+		const entries = this.#store.listEntries.get(column);
+		if (entries !== undefined) return entries[row - 1] ?? '';
+		return this.cells.get(cellName(column, row)) ?? '';
+	}
+
+	/** Le titre d'une colonne (T4), `''` sans titre. */
+	titleOf(column: number): string {
+		return this.titles.get(column) ?? '';
+	}
+
+	/**
+	 * Poser le titre d'une colonne ; vide, le retirer.
+	 *
+	 * @param record - Ce qui entoure l'écriture quand il y en a une : l'étape
+	 *   d'annulation de l'outil. Jamais appelé pour un refus ni pour le même titre.
+	 */
+	setTitle(
+		column: number,
+		text: string,
+		record: (write: () => void) => void = (write) => write()
+	): { ok: true } | Refused {
+		if (!isInGrid(column, 1)) {
+			return { ok: false, message: 'Cette colonne est hors de la grille (A à Z).' };
+		}
+		const title = text.trim();
+		if (title.length > MAX_TITLE_LENGTH) {
+			return { ok: false, message: `Un titre garde au plus ${MAX_TITLE_LENGTH} caractères.` };
+		}
+		if (title === this.titleOf(column)) return { ok: true };
+		const write = () => {
+			if (title === '') this.titles.delete(column);
+			else this.titles.set(column, title);
+			this.revision++;
+		};
+		record(write);
+		return { ok: true };
+	}
+
+	/**
+	 * La zone utilisée : colonnes jusqu'à la dernière nommée ou remplie, lignes
+	 * jusqu'à la dernière remplie. La vue y ajoute sa marge.
+	 */
+	get usedExtent(): { readonly columns: number; readonly rows: number } {
+		let columns = 0;
+		let rows = 0;
+		for (const [column, entries] of this.#store.listEntries) {
+			columns = Math.max(columns, column + 1);
+			rows = Math.max(rows, entries.length);
+		}
+		for (const address of this.cells.keys()) {
+			const at = readCellName(address);
+			if (at === null) continue;
+			columns = Math.max(columns, at.column + 1);
+			rows = Math.max(rows, at.row);
+		}
+		return { columns, rows };
+	}
+
+	/**
+	 * Écrire des cellules, en un seul geste (saisie, collage, effacement). Un
+	 * texte avec « ; » se répartit vers le bas (P2). Tout ou rien : une cellule
+	 * hors de la grille ou trop longue refuse le geste entier.
+	 */
+	editCells(edits: readonly CellEdit[]): { ok: true } | Refused {
+		// `=a2+1` → `=A2+1` (lot 2) ; une formule n'est jamais répartie (P2)
+		const spread = edits.flatMap((edit) =>
+			spreadText(edit.row, edit.text).map((piece) => ({
+				column: edit.column,
+				row: piece.row,
+				text: normalizeFormula(piece.text)
+			}))
+		);
+		for (const edit of spread) {
+			if (edit.row > GRID_ROWS && Number.isInteger(edit.row)) {
+				return {
+					ok: false,
+					message: `Ces valeurs dépassent la ligne ${GRID_ROWS} : la grille en garde ${GRID_ROWS}.`
+				};
+			}
+			if (!isInGrid(edit.column, edit.row)) {
+				return { ok: false, message: 'Cette cellule est hors de la grille (A1 à Z200).' };
+			}
+			if (edit.text.length > MAX_CELL_LENGTH) {
+				return {
+					ok: false,
+					message: `Une cellule garde au plus ${MAX_CELL_LENGTH} caractères.`
+				};
+			}
+		}
+
+		// Un geste sans effet ne compte pas : il ferait monter `revision`, et
+		// « Annuler » une suppression deviendrait impossible (revue)
+		// Une case écrite deux fois dans le geste (`1 ; 2` en A1, puis 9 en A2) :
+		// la dernière écriture compte, une seule fois (revue de la PR 3a)
+		const latest = new Map(spread.map((edit) => [cellName(edit.column, edit.row), edit]));
+		const changes = [...latest.values()].filter(
+			(edit) => this.cell(edit.column, edit.row) !== edit.text
+		);
+
+		// Les colonnes nommées : une réécriture de la liste par colonne touchée,
+		// vérifiée AVANT d'écrire quoi que ce soit (tout ou rien)
+		const rewritten = new Map<number, string[]>();
+		for (const edit of changes) {
+			const list = this.listAt(edit.column);
+			if (list === undefined) continue;
+			const entries = rewritten.get(edit.column) ?? [...entriesOf(list.definition)];
+			while (entries.length < edit.row) entries.push('');
+			entries[edit.row - 1] = edit.text;
+			rewritten.set(edit.column, entries);
+		}
+		for (const [column, entries] of rewritten) {
+			const tooLong = definitionTooLong(column, entries);
+			if (tooLong !== null) return { ok: false, message: tooLong };
+		}
+
+		let unnamedChanged = false;
+		for (const edit of changes) {
+			if (this.listAt(edit.column) !== undefined) continue;
+			const address = cellName(edit.column, edit.row);
+			if (edit.text === '') this.cells.delete(address);
+			else this.cells.set(address, edit.text);
+			unnamedChanged = true;
+		}
+		this.#gridWriting = true;
+		try {
+			for (const [column, entries] of rewritten) {
+				this.update(this.listAt(column)!.name, definitionFrom(entries));
+			}
+		} finally {
+			this.#gridWriting = false;
+		}
+		// Une colonne sans nom ne touche aucun objet : pas de recalcul des objets,
+		// mais les formules (lot 2) et la sauvegarde doivent l'entendre
+		if (unnamedChanged && rewritten.size === 0) {
+			this.#recomputeGrid();
+			this.revision++;
+		}
+		return { ok: true };
+	}
+
+	/**
+	 * Nommer une colonne : elle devient la liste `name`, avec ses cellules
+	 * (phase 0 §1). Les refus de nom sont ceux d'aujourd'hui (`create`).
+	 */
+	nameColumn(column: number, name: string): Created | Refused {
+		if (!isInGrid(column, 1)) {
+			return { ok: false, message: 'Cette colonne est hors de la grille (A à Z).' };
+		}
+		const named = this.listAt(column);
+		if (named !== undefined) {
+			return {
+				ok: false,
+				message: `La colonne ${columnLetter(column)} est déjà la liste ${named.name}.`
+			};
+		}
+		// Les cellules passent à la liste : retirées de la grille AVANT la création,
+		// sinon la colonne ne serait pas libre ; remises si la création est refusée
+		const entries: string[] = [];
+		const moved: [string, string][] = [];
+		for (let row = 1; row <= GRID_ROWS; row++) {
+			const address = cellName(column, row);
+			const text = this.cells.get(address);
+			if (text === undefined) continue;
+			while (entries.length < row - 1) entries.push('');
+			entries.push(text);
+			moved.push([address, text]);
+		}
+		// Rangée trop longue, la liste serait écartée au rechargement — avec ses cellules
+		const tooLong = definitionTooLong(column, entries);
+		if (tooLong !== null) return { ok: false, message: tooLong };
+		for (const [address] of moved) this.cells.delete(address);
+		const created = this.create({
+			kind: 'list',
+			name,
+			definition: definitionFrom(entries),
+			column
+		});
+		if (!created.ok) for (const [address, text] of moved) this.cells.set(address, text);
+		return created;
+	}
+
+	/**
+	 * Retirer le nom d'une colonne : la liste disparaît (suppression en cascade,
+	 * à confirmer par l'outil), ses cellules restent dans la grille, son titre aussi.
+	 */
+	unnameColumn(column: number): RemovedWithDependents | Refused {
+		const list = this.listAt(column);
+		if (list === undefined) {
+			return { ok: false, message: `La colonne ${columnLetter(column)} n'a pas de nom.` };
+		}
+		const entries = entriesOf(list.definition);
+		return this.#removeWithDependents(list.name, () => {
+			entries.forEach((text, index) => {
+				if (text !== '') this.cells.set(cellName(column, index + 1), text);
+			});
+		});
+	}
+
+	/** Ni liste, ni cellule sans nom : une liste peut s'y poser (un titre reste le sien). */
+	#holdsNoData(column: number): boolean {
+		if (!isInGrid(column, 1) || this.listAt(column) !== undefined) return false;
+		for (const address of this.cells.keys()) {
+			if (readCellName(address)?.column === column) return false;
+		}
+		return true;
+	}
+
+	/** Libre : ni liste, ni cellule sans nom, ni titre. */
+	#isFreeColumn(column: number): boolean {
+		return this.#holdsNoData(column) && !this.titles.has(column);
+	}
+
+	/** La colonne d'une liste neuve : la voulue si elle ne porte aucune donnée, sinon la première libre. */
+	#columnFor(wanted: number | undefined): number | undefined {
+		return wanted !== undefined && this.#holdsNoData(wanted) ? wanted : this.#firstFreeColumn();
+	}
+
+	#firstFreeColumn(): number | undefined {
+		for (let column = 0; column < GRID_COLUMNS; column++) {
+			if (this.#isFreeColumn(column)) return column;
+		}
+		return undefined;
+	}
+
+	/** Les colonnes libres, de gauche à droite (fusion d'un atelier reçu, T7). */
+	get freeColumns(): readonly number[] {
+		const free: number[] = [];
+		for (let column = 0; column < GRID_COLUMNS; column++) {
+			if (this.#isFreeColumn(column)) free.push(column);
+		}
+		return free;
+	}
+
+	/** La graine des tirages (lot 5), lue par le calcul de la grille. */
+	get gridSeed(): number {
+		return this.#seed;
+	}
+
+	/** Une graine RELUE (chargement, annulation) : posée telle quelle, le recalcul suit la relecture. */
+	set gridSeed(seed: number) {
+		this.#seed = seed;
+	}
+
+	/**
+	 * « Relancer » (lot 5, T8) : une nouvelle graine, donc de nouveaux tirages pour
+	 * toutes les cases à hasard, et ce qui les cite se recalcule.
+	 */
+	setSeed(seed: number): void {
+		this.#seed = seed;
+		this.revision++;
+		this.#recomputeGrid();
+	}
+
+	/**
+	 * Le nombre de cases qui tirent au hasard (lot 5) : le bouton « Relancer »
+	 * n'apparaît que s'il y en a (Q-L5-2), et l'annonce les compte.
+	 */
+	get randomCells(): number {
+		let count = 0;
+		for (const text of gridTexts(this.#store.listEntries, this.cells).values()) {
+			if (isFormula(text) && /ALEA/i.test(text)) count++;
+		}
+		return count;
+	}
+
+	/**
+	 * Recalculer les formules de la grille (lot 2), puis les listes dont la
+	 * colonne en contient : leurs valeurs sont celles des formules. Seules les
+	 * formules concernées par un changement (texte, cellule citée, objet cité)
+	 * sont recalculées (`computeGrid`, état précédent gardé).
+	 *
+	 * ⚠️ Appelé en DERNIER par `recomputeAll` : les formules lisent les objets
+	 * avec leur statut définitif. Aucun objet ne lit la grille (Q1) : les listes
+	 * se refont ici sans relancer `recomputeAll`.
+	 */
+	#recomputeGrid(): void {
+		const texts = gridTexts(this.#store.listEntries, this.cells);
+		const state = computeGrid(texts, this.#host, this.#gridState);
+		this.#gridState = state;
+		this.lastGridComputed = state.computed;
+		if (state.computed > 0 || state.values.size !== this.#store.cellValues.size)
+			this.#store.cellValues = state.values;
+
+		// Les listes à formules se refont TOUJOURS (peu coûteux) : nommer une
+		// colonne ne change ni ses textes ni l'empreinte, mais crée la liste
+
+		let changed = false;
+		const items = this.items.map((o) => {
+			if (!isList(o) || !entriesOf(o.definition).some(isFormula)) return o;
+			changed = true;
+			return this.#formulaList(o);
+		});
+		if (changed) this.items = items;
+	}
+
+	/** Une liste dont la colonne contient des formules : leurs VALEURS, ligne par ligne. */
+	#formulaList(list: ListObject): ListObject {
+		let errors = 0;
+		const shown = entriesOf(list.definition).map((text, i) => {
+			if (!isFormula(text)) return text;
+			const value = this.#store.cellValues.get(cellName(list.column, i + 1));
+			if (value?.kind === 'number') return String(value.value);
+			if (value?.kind === 'error') errors++;
+			return '';
+		});
+		const parsed = parseDefinition('list', shown.join(' ; '));
+		const rebuilt: ListObject = {
+			name: list.name,
+			kind: 'list',
+			column: list.column,
+			definition: list.definition,
+			provenance: list.provenance,
+			status: parsed.error ? 'error' : 'ok',
+			...(parsed.error !== undefined && { message: parsed.error }),
+			...(list.plotted && { plotted: true }),
+			...(list.plottedWith !== undefined && { plottedWith: list.plottedWith }),
+			values: parsed.values ?? [],
+			rows: parsed.rows ?? [],
+			skipped: parsed.skipped ?? 0,
+			...(parsed.categories && { categories: parsed.categories }),
+			...(parsed.qualitativeBecause !== undefined && {
+				qualitativeBecause: parsed.qualitativeBecause
+			}),
+			...(errors > 0 && { formulaErrors: errors })
+		};
+		return rebuilt;
 	}
 }
