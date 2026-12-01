@@ -8,10 +8,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après le relevé._
+_Mis à jour le 2026-12-01, après les questions de structure._
 
-- **État** : relevé fait · **Prochaine action** : réponses de David aux questions de structure, puis phase 0
-  · **En attente de David** : questions de structure (S1 à S3) · **Pièges en cours** : aucun ·
+- **État** : structure tranchée (§ 3) · **Prochaine action** : phase 0 (fiches, page à cocher, question d'accès)
+  · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie`, `feat/automatismes-lycee-geometrie`.
 
 ## 1. Cadrage
@@ -31,3 +31,12 @@ lignes (2de seulement), toutes couvertes et renvoyées dans les six listes gén�
 cas en plus (variations de 12 publiés), G03-2 (valeurs exactes à 30°, 45°, 60°) hors programme possible ; aucun
 point ⚙. Vérifiés en prod : `cfb4c692` (π ≈ 3,14 seulement), `fdd849f5` (aucune unité mélangée), `57c73be1`
 (arrondis seulement), `22d947f4` (exact pour l'hypoténuse seule, v5), `ed662be1` (angles seulement).
+
+## 3. Structure tranchée (David, 2026-12-01)
+
+- **S1 — renvois** : 2-249 (lire l'abscisse d'un réel) et 2-250 (placer un réel) ajoutés aux **sept** listes
+  (2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP, T_TECHNO). Question d'accès : à poser en phase 0.
+- **S2 — hors programme** : un modèle neuf de niveau 2de, sans point, pour les meilleurs : longueur exacte dans
+  un triangle rectangle avec un angle de 30°, 45° ou 60° (G03-2).
+- **S3 — lot** : les 17 cas en plus en variations de 12 publiés, un seul gros lot ; G03-10 (deux triangles
+  rectangles qui partagent l'hypoténuse) en variation de `22d947f4`. Aucun point ⚙.
