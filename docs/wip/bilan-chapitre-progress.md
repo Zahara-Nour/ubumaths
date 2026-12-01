@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-01, après #3549._
 
 - **État** : PR 1 mergée (#3549) : notion + type de série sur la série, forme Saisie au rattachement, bloc « Je vérifie que j'ai compris » chez l'élève, étiquette « Bloc · type » + crayon dans l'éditeur ; migration `20261201090117` **jouée en prod** ; code **pas en prod** (attend un `deploy:prod` demandé par David)
 - **Prochaine action** : PR 2 = maîtrise côté élève (règle : dernière réponse du jour, juste sur les 2 derniers jours ; toute réponse compte ; ronds + couleur ; barre au-delà de 12 modèles ; bloc aussi sur le lien de consultation, sans maîtrise) ; puis PR 3 = tableau du prof ; en parallèle, liste des cartes de cours et questions de méthode à écrire (inventaire plus bas)
-- **En attente de David** : groupement par sous-notion (aujourd'hui : un groupe par nœud choisi, notion OU sous-notion) ; sort de `scripts/.lien-essai.ts` (fichier d'essai non suivi, il bloque le retrait du worktree)
+- **En attente de David** : validation du tableau final des séries (fin de journal) ; sort de `scripts/.lien-essai.ts` (fichier d'essai non suivi, il bloque le retrait du worktree)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : `../ubumaths-wt-bilan-chapitre` / `feat/bilan-chapitre` (mergée, à retirer)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -142,3 +142,12 @@ Réponses de David (2026-12-01) : tout validé.
   série sans type → hors du bloc, dans sa section comme aujourd'hui. Titre proposé à partir des deux choix.
 - Forme **Saisie** ajoutée au rattachement.
 - Bloc **en bas** du chapitre, après les sections.
+
+## Nom de groupe (décision de David, 2026-12-01)
+
+Le découpage ne colle pas à l'arbre (point 2 = trois sous-notions ; point 1 = la notion « Probabilités
+conditionnelles » entière, sans sous-notion à lui). David choisit la **solution B** : un **nom de groupe**
+facultatif sur la série, écrit par le prof ; rempli, le bloc range la série sous ce nom ; vide, sous le nom
+de la notion. Deux séries vont ensemble si leur nom de groupe est identique ; le champ propose les noms déjà
+utilisés. La notion de l'arbre reste (rangement, suite). Petite PR : une colonne facultative, le champ dans
+les deux formulaires, le bloc groupe par nom de groupe puis par notion. Phase 0 à écrire.
