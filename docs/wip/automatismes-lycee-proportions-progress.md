@@ -7,15 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3508 et `db:migrate`._
+_Mis à jour le 2026-12-01, après la publication._
 
-- **État** : #3508 mergée, 3 migrations jouées en prod et vérifiées (N1 niveau 8 sur 2-375, N2 10 et N3 11 sur
-  4-056 ; publiés à 6, 5, 6, 8 variations) · **Prochaine action** : relecture de David dans `/dev/modeles`, puis
-  verdicts lus en base (`question_template_reviews`), corrections, publication (3 commandes à David, skill
-  `automatismes` étape 9) · **En attente de David** : relecture (adresses au § 8) · **PR suivante (accord de David
-  le 2026-12-01)** : message « Il manque le signe % » dans le juge, réponse laissée fausse, quand `acceptPercent`
-  et réponse = 100 × valeur attendue ; générique ; revue Opus · **Pièges en cours** : 4 modèles publiés réservés
-  dans la répartition · **Worktree / branche** : aucun (rangement retiré au merge).
+- **État** : lot publié (N1, N2, N3 `published` aux niveaux 8, 10, 11 ; 4 publiés complétés en prod) ;
+  réservations levées, rubrique 1A-R « publiée » · **Prochaine action** : PR du message « Il manque le signe % »
+  (accord de David le 2026-12-01 : dans le juge, réponse laissée fausse, quand `acceptPercent` et réponse =
+  100 × valeur attendue ; générique ; revue Opus), puis clôture · **En attente de David** : fiche d'automatismes du
+  bloc, oui ou non ; clôture du chantier après la PR du % · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun.
 
 ## 1. Cadrage
 
@@ -132,3 +131,10 @@ niveau 4) · P1 `39b4823d` (3 var.) · P2 `5b3bef9f` (3) · P3 `11f91d46` (2) ·
 - Relecture (adresses données à David) : brouillons `/dev/modeles?point=2-375` (N1, avec 5b3bef9f) et
   `?point=4-056` (N2, N3) ; publiés `?titre=Pourcentage d'un pourcentage`, `?titre=Calculer le tout connaissant
 une partie`, `?titre=Calculer une quatrième proportionnelle`. Variations ajoutées en fin de chaque modèle.
+
+## 9. Publication (2026-12-01)
+
+- David : « je valide la relecture » ; aucun verdict en base (ni « À revoir » ni « Validé ») pour les 7 modèles.
+- David a lancé `garde-niveaux-tags.ts`, puis `publier-lot.ts` (simulation, puis `--publier`) : N1, N2, N3
+  relus `published` par MCP, niveaux 8, 10, 11.
+- Répartition : les 4 modèles publiés réservés sont retirés ; rubrique 1A-R « publiée (2026-12-01) ».
