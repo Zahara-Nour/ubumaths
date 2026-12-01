@@ -2382,7 +2382,7 @@ intersection est une droite), trois points alignés, deux points confondus, poin
 marge des points à coordonnées (`beyondFace`), `section:` dans le même bloc (`tracer:` va avec, outil n° 74). Un point qui tombe
 sur un sommet est accepté. Rien de neuf dans la scène, à l'écran ni au PDF : un point déclaré de plus.
 
-**Repère de l'espace sans solide** (outil n° 73, lot [outil-solide-repere](../wip/outil-solide-repere-progress.md),
+**Repère de l'espace sans solide** (outil n° 73, lot [outil-solide-repere](../archive/wip/outil-solide-repere-progress.md),
 `solide-repere-espace.test.ts`) — `forme: repere 4 4 4` : le nombre de graduations des abscisses, des
 ordonnées et des cotes, entiers de 1 à `SOLIDE_REPERE_MAX` (10) ; `readRepereAxes`. Forme `repere` de
 `SOLIDE_FORMS`, sans solide : quatre « sommets » O, I, J, K (`SOLIDE_REPERE_NAMES`, nommés d'office dans
@@ -2402,7 +2402,7 @@ les angles. Nom accessible : « Repère de l'espace (O ; I, J, K) en perspective
 4, 4 et 4 », puis points, droites, plans. Rien de neuf dans `Solide.svelte` ni au PDF : la scène suffit.
 
 **Vecteur à tracer avec droites, plans, repère, intersection** (outil n° 74, lot
-[outil-solide-repere](../wip/outil-solide-repere-progress.md), `solide-tracer-avec.test.ts`,
+[outil-solide-repere](../archive/wip/outil-solide-repere-progress.md), `solide-tracer-avec.test.ts`,
 `SolideGeste.svelte.test.ts`) — `tracer:` va avec `droites:`, `plans:`, `segments:`, `angles-droits:`,
 `repere:`, un point `intersection` et `forme: repere` : le lecteur ne les refuse plus ensemble (`section:` reste
 refusé avec eux, `section:` + `tracer:` seuls restent permis). Rien ne change dans le calcul du geste
