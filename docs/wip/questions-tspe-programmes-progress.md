@@ -9,15 +9,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01 : lot 1 écrit et vérifié, PR ouverte._
+_Mis à jour le 2026-12-01 : brouillons du lot 1 en prod, migration de rangement en PR._
 
-- **État** : tri D1 validé (22 modèles, 4 lots). Lot 1 (dénombrement : 323, 324, 325) écrit, vérifié, en PR (§ 4).
-- **Prochaine action** : merge de la PR du lot 1, puis David crée les brouillons en prod (`create-questions --publier`,
-  `--dir` absolu du worktree de rangement), puis migration de rangement générée.
-- **En attente de David** : création des brouillons du lot 1 après le merge.
+- **État** : lot 1 (323, 324, 325) mergé (#3509), brouillons créés par David ; migration de rangement en PR (§ 4 bis).
+- **Prochaine action** : merge de la PR de migration, `db:migrate` (David), vérification en prod, relecture dans
+  `/dev/modeles?point=…`, publication ; puis lot 2 (approximations : 392, 393, 433, 434, 592).
+- **En attente de David** : `db:migrate` après le merge, puis la relecture du lot 1.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule (consignes « boucle `for` ») ; la case
   n'interdit ni `math.comb` ni `itertools` (Q3).
-- **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-1`.
+- **Worktree / branche** : `../ubumaths-wt-questions-tspe-programmes` · `feat/questions-tspe-programmes-1-rangement`.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -109,3 +109,13 @@ Vérifications :
   Trouvé : une liste en compréhension seule est refusée par `exiger: boucle` (« Ta fonction doit utiliser une boucle »),
   conforme aux consignes qui demandent des boucles `for` ; les 4 variantes justes en compréhension remplacées par des
   boucles. Une erreur 500 passagère du serveur de dev (aperçu non chargé) : cas rejoué, vert.
+- Mergé (#3509, revue : aucune, contenu).
+
+## 4 bis. Lot 1 en prod : brouillons et rangement (2026-12-01)
+
+Brouillons créés par David le 2026-12-01 (`create-questions --publier`, `--dir` absolu du worktree de rangement) : 42ff780b (323),
+dd401ba7 (324), 176ccc33 (325) ; relevés en prod (draft, sans nœud ni tag). Migration générée
+`20261201001122_questions_tspe_programmes_1_rangement_tags` + fixture ; `migrations-rangement-tags` vert en local ;
+`security-auditor` : rien de bloquant (même SQL que le lot 4 de 1re spé aux données près, aucune règle d'accès, statut
+et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue : 3 `draft` sans nœud ni tag, chaque point
+sur son nœud). Accès : personne de plus (brouillons).
