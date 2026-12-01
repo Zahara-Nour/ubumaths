@@ -1,14 +1,14 @@
-# bilan-chapitre — séries « Je vérifie que j'ai compris » dans les chapitres
+# bilan-chapitre (clos) — séries « Je vérifie que j'ai compris » dans les chapitres
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3584._
+_Mis à jour le 2026-12-01 : chantier clos, journal archivé._
 
-- **État** : 22 séries de 1re spé en prod (modèle + 1SPE 1 / 1SPE 2) ; #3584 mergée : l'éditeur du chapitre et du modèle range les séries typées dans une zone « Je vérifie que j'ai compris » (pas encore en prod : au prochain `deploy:prod`, demandé par David seul). À côté : #3581 (admin, classes archivées ; migration jouée) et #3583 (corpus de complexité découpé) mergées
-- **Prochaine action** : écrire le skill qui refait la démarche pour un autre chapitre (découpage, modèles manquants, composition, fichier, script) ; puis verser le chantier (`docs/systeme/`) et archiver ce journal
+- **État** : clos. 22 séries de 1re spé en prod (modèle « Quantifier le hasard » + 1SPE 1 / 1SPE 2) ; bloc, maîtrise, tableau du prof, lien de consultation et éditeur mergés (#3549, #3555, PR 3, PR 4, lien, #3584) ; durable dans `docs/systeme/cours-et-chapitres.md` ; la démarche pour un autre chapitre est la skill `/series-chapitre`
+- **Prochaine action** : aucune ; #3584 (zone de l'éditeur) part au prochain `deploy:prod`, demandé par David seul
 - **En attente de David** : rien
-- **Pièges en cours** : base LOCALE : 22 séries d'essai dans « Quantifier le hasard (essai) » (modèle `d305a879…`) ; le fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` porte `base` = la prod : un essai local se fait sur une copie sans ids
-- **Worktree / branche** : aucun (le skill se fait dans un worktree neuf)
+- **Pièges** : base LOCALE : 22 séries d'essai dans « Quantifier le hasard (essai) » (modèle `d305a879…`) ; le fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` porte `base` = la prod : un essai local se fait sur une copie sans ids
+- **Worktree / branche** : aucun
 
 ---
 

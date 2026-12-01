@@ -1,7 +1,7 @@
 """Écrit les questions de cours « variables aléatoires » (groupes D, E, F) du chantier
 bilan-chapitre dans scripts/questions/1spe-bilan-chapitre-cours-va/.
 
-Phase 0 : docs/wip/bilan-chapitre-progress.md, section « Lot des modèles : phase 0 », validée par
+Phase 0 : docs/archive/wip/bilan-chapitre-progress.md, section « Lot des modèles : phase 0 », validée par
 David le 2026-12-01. Séries visées : Loi · Cours, Espérance · Cours, Variance et écart type · Cours
 (forme Flash-cards).
 

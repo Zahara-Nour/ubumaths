@@ -1,7 +1,7 @@
 """Écrit les questions de cours des groupes A, B, C du chantier bilan-chapitre (1re spé,
 partie « Probabilités conditionnelles ») dans scripts/questions/1spe-bilan-chapitre-cours-probas/.
 
-Phase 0 validée par David le 2026-12-01 (docs/wip/bilan-chapitre-progress.md, section « Lot des
+Phase 0 validée par David le 2026-12-01 (docs/archive/wip/bilan-chapitre-progress.md, section « Lot des
 modèles : phase 0 ») :
 - A. Probabilité conditionnelle · Cours : A1 à A6 (points de 2de 2-390, 2-396, 2-400) ;
 - B. Arbres pondérés et probabilités totales · Cours : B1 à B5 (2-398, 2-399, 1SPE-337, 2-400) ;
