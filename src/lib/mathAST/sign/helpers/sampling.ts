@@ -235,8 +235,8 @@ export function getSamplePoints(interval: Interval, count: number): number[] {
 	}
 
 	// Handle infinite bounds with reasonable defaults
-	const effectiveLower = lower === -Infinity ? -MAX_SAMPLE_BOUND : lower;
-	const effectiveUpper = upper === Infinity ? MAX_SAMPLE_BOUND : upper;
+	const effectiveLower = lower === -Infinity ? infinityStandIn(upper, -1) : lower;
+	const effectiveUpper = upper === Infinity ? infinityStandIn(lower, 1) : upper;
 
 	// Add margin for open endpoints
 	let sampleLower = effectiveLower;
@@ -271,6 +271,22 @@ export function getSamplePoints(interval: Interval, count: number): number[] {
 	}
 
 	return points;
+}
+
+/**
+ * Ce qui tient lieu de ±∞ pour tirer des points : ±100, sauf quand la borne
+ * FINIE de l'intervalle est déjà au-delà. (V162, 2026-12-01 : sur ]100 ; +∞[
+ * il ne restait aucun point, le signe de x − 100 y était « inconnu » et
+ * `x > 100` était refusée.) On part alors de la borne finie, d'autant qu'elle
+ * est grande : ]100 ; +∞[ se lit jusqu'à 200, ]1000 ; +∞[ jusqu'à 2000.
+ *
+ * @param finite - L'autre borne de l'intervalle (±∞ sur ℝ entier)
+ * @param direction - `1` pour +∞, `-1` pour −∞
+ */
+function infinityStandIn(finite: number, direction: 1 | -1): number {
+	const standIn = direction * MAX_SAMPLE_BOUND;
+	if (!Number.isFinite(finite) || direction * finite < MAX_SAMPLE_BOUND) return standIn;
+	return finite + direction * Math.abs(finite);
 }
 
 /**
