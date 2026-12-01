@@ -8,15 +8,14 @@ status: outil 81 livré (#3518) ; outil 80 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3518._
+_Mis à jour le 2026-12-01, phase 0 de l'outil 80 posée._
 
-- **État** : outil 81 livré (#3518, mergé) ; outil 80 (règle de validation sur deux cases) pas commencé.
-- **Prochaine action** : nouveau worktree `../ubumaths-wt-outil-encadrements` depuis `origin/main`
-  (l'ancien est retiré), vérifier que le 80 manque encore, puis phase 0 → `pnpm prevenir question`.
-- **En attente de David** : rien.
-- **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; `isRelationChain` est une
-  garde de type : sa négation réduit un `RelationNode` à `never`.
-- **Worktree / branche** : à recréer, `feat/outil-encadrements-80`.
+- **État** : outil 81 livré (#3518) ; outil 80 : phase 0 écrite (§ Outil 80), rien de codé.
+- **Prochaine action** : réponse de David à la phase 0, puis tests rouges.
+- **En attente de David** : les 4 questions du § Outil 80 › Phase 0.
+- **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; aujourd'hui une règle ne voit
+  que sa case (`evaluateValidationRules`, `answer-validator.ts`, contexte = `answer` seul).
+- **Worktree / branche** : `../ubumaths-wt-outil-encadrements`, `feat/outil-encadrements-80`.
 
 ## Lot
 
@@ -58,3 +57,38 @@ comparaison d'écriture de `checkForm` (attendue = modèle de forme) qui refusai
 
 #3518 mergé le 2026-12-01 (revue Opus : chaînes d'égalités et d'implications laissées à la
 comparaison maillon par maillon, corrigé avant la PR).
+
+## Outil 80 — règle de validation sur deux cases
+
+Fiche d'origine (page de la passe 2, `publies-7d411132-0`) : « Donne un encadrement de √2
+d'amplitude 0,5 » ; 1,2 < √2 < 1,7 et 1 < √2 < 1,5 justes tous les deux. Le modèle 7d411132
+demande aujourd'hui « deux multiples consécutifs » : une seule réponse juste, il reste tel quel.
+
+Mesure : une règle (`validationRules`) ne reçoit que la réponse de SA case
+(`evaluateValidationRules` → contexte `answer`, `numericAnswer`, variables du tirage).
+
+### Phase 0 (proposée le 2026-12-01)
+
+Exemple : « Donne un encadrement de √2 d'amplitude 0,5 : ? < √2 < ? »
+
+| L'élève écrit  | Verdict proposé                                                           |
+| -------------- | ------------------------------------------------------------------------- |
+| 1 < √2 < 1,5   | juste                                                                     |
+| 1,2 < √2 < 1,7 | juste                                                                     |
+| 1,4 < √2 < 1,9 | juste                                                                     |
+| 1,5 < √2 < 2   | case 1 fausse : « 1,5 n'est pas plus petit que √2 »                       |
+| 1 < √2 < 1,6   | case 2 fausse : « l'écart entre tes deux bornes doit être 0,5 »           |
+| 1,7 < √2 < 1,2 | les deux fausses, message de l'erreur prévue « bornes échangées »         |
+| 1,3 < √2 < 1,5 | case 2 fausse (écart 0,2 : l'amplitude demandée est 0,5, pas « au plus ») |
+
+Questions :
+
+1. **Comment le prof écrit la règle.** (a, recommandé) Dans une règle « expression », il peut
+   nommer les autres cases : `case1`, `case2`. Case 1 : `answer < {{x}}` ; case 2 :
+   `answer > {{x}}` et `answer - case1 == {{h}}`. Outil général, servira ailleurs (somme de deux
+   cases, produit…). (b) Une règle « encadrement » toute faite (nombre, amplitude), messages
+   écrits d'avance, mais qui ne sert qu'à ça.
+2. **Amplitude** : exactement 0,5 (comme le tableau) ou « 0,5 au plus » (1,3 < √2 < 1,5 juste) ?
+3. **Bornes en fraction** (5/4 < √2 < 7/4) : refusées (« par des décimaux », BO) ou acceptées ?
+4. **La variation du modèle 7d411132** (fiche `publies-7d411132-0`) : dans ce chantier, juste après
+   l'outil (migration de contenu, PR à part), ou laissée à une session de modèles ?
