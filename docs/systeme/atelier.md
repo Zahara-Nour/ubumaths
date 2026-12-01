@@ -206,13 +206,23 @@ identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
   dernier par `recomputeAll`) et la colonne d'une liste neuve (`#columnFor`). Une suppression en
   cascade vide elle-même le titre des colonnes parties. La mise en forme (`#formats`), les
   diagrammes (`charts`), `pasteTable`, `fillDown` et `tabulate` restent à l'`Atelier`.
+- Depuis A4 (2026-12-01) : **la mémoire se range et se restaure** — `storedGrid()` rend les
+  cellules sans nom, les titres et la graine tels qu'ils se rangent (chaque champ absent quand il
+  est vide ; la graine seulement si une case tire au hasard) ; `restore(état, options)` remplace
+  objets, cellules, titres et graine, écarte les objets refusés un par un et les rend avec leur
+  raison (`SkippedObject`) ; `isBlank`. L'`Atelier` compose : `serialize` y ajoute l'affichage de
+  chaque objet et la mise en forme, `#restoreObjects` relit la mise en forme, vide diagrammes, lois
+  et repère, puis appelle `restore` — son rappel `restored` pose l'affichage de chaque objet
+  aussitôt recréé, avant le suivant (une couleur de tracé dépend des courbes déjà là ; jusqu'à
+  A5). La photo d'Annuler (`#photo`, `#apply`) et la pile restent à l'`Atelier`. Tests :
+  `__tests__/restauration.test.ts`.
 - **Ce que la mémoire dit à l'outil** (`ObjectMemoryOwner`, donné à sa création) : il ne reste que
   `definitionChanged`, transitoire (une suite en escalier qui ne peut plus l'être revient au nuage,
   A5). La mémoire ne prévient PAS d'un renommage ni d'une suppression : l'outil a demandé le geste,
   il en lit le résultat — l'`Atelier` accorde ses diagrammes, rangés par nom, juste après l'appel
   (`#renameCharts`, `#removeCharts` ; décision de David, 2026-12-01). `setTitle` reçoit de quoi
-  entourer l'écriture (l'étape d'annulation de l'`Atelier`). Le drapeau `restoring` (une relecture
-  accepte tel quel un ensemble à paramètre) est posé par l'`Atelier` jusqu'à A4.
+  entourer l'écriture (l'étape d'annulation de l'`Atelier`). Le drapeau `#restoring` (une relecture
+  accepte tel quel un ensemble à paramètre) est privé : `restore` le pose le temps de la relecture.
 - **Le rangement est prêté par l'outil** (`ObjectStore` : `items`, `revision`, et pour la grille
   `cells`, `titles`, `cellValues`, `listEntries`). L'`Atelier` y met son tableau `$state`, son
   compteur, ses deux `SvelteMap`, son `$state.raw` et un `$derived` (les entrées des colonnes
@@ -222,8 +232,8 @@ identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
   6,6 ms et 13,0 ms rendu compris (Chromium, `banc-curseur.svelte.test.ts`) — identique.
 - **Encore dans `atelier.svelte.ts`** : les étapes et l'annulation (elles y restent), la dérivée
   et la réciproque créées d'un geste, curseurs et points glissés, la mise en forme et les
-  diagrammes (ils y restent), photo et restauration (A4 — elles écrivent encore `cells`, `titles`
-  et la graine directement), l'affichage (A5). Les calculateurs voisins (`engine.ts`,
+  diagrammes (ils y restent), la photo d'Annuler (elle y reste), l'affichage (A5) — l'`Atelier`
+  n'écrit plus ni `cells`, ni `titles`, ni la graine. Les calculateurs voisins (`engine.ts`,
   `construction.ts`, `measures.ts`, `reciprocal.ts`, `formula.ts`) reçoivent encore l'`Atelier`
   (`#host` de la mémoire) : ils recevront la mémoire en A6.
 

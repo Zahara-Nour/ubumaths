@@ -56,7 +56,9 @@ import { z } from 'zod';
 import { renameInObject } from '#lib/atelier/rename.ts';
 import {
 	cellName,
+	cellTextFromStored,
 	columnLetter,
+	columnOfLetter,
 	definitionFrom,
 	entriesOf,
 	GRID_COLUMNS,
@@ -66,8 +68,10 @@ import {
 	MAX_TITLE_LENGTH,
 	readCellName,
 	spreadText,
+	storedCellText,
 	type CellEdit
 } from '#lib/atelier/grid.ts';
+import type { AtelierState, StoredGrid, StoredObject } from '#lib/atelier/persistence.ts';
 import {
 	computeGrid,
 	gridTexts,
@@ -344,6 +348,34 @@ function definitionTooLong(column: number, entries: readonly string[]): string |
 	return `La colonne ${columnLetter(column)} ferait ${length} caractères : une liste en garde ${MAX_DEFINITION_LENGTH} au plus pour pouvoir être enregistrée.`;
 }
 
+/** Un objet qu'une restauration n'a pas pu recréer, et pourquoi. */
+export interface SkippedObject {
+	readonly name: string;
+	readonly reason: string;
+}
+
+/** Ce qu'une suite rangée porte de son mode, de son rang et de son premier terme. */
+export function sequenceInputOf(
+	stored: StoredObject
+): Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>> {
+	return {
+		...(stored.mode !== undefined && { mode: stored.mode }),
+		...(stored.firstIndex !== undefined && { firstIndex: stored.firstIndex }),
+		...(stored.firstTerm !== undefined && { firstTerm: stored.firstTerm })
+	};
+}
+
+/** Ce que la mémoire relit d'un état rangé, et ce que l'outil y ajoute. */
+export interface RestoreOptions {
+	/** Annuler : chaque définition relue comme elle avait été écrite. */
+	readonly provenances?: ReadonlyMap<string, Provenance>;
+	/**
+	 * Un objet vient d'être recréé : l'outil y pose son affichage, AVANT l'objet
+	 * suivant (une couleur de tracé dépend des courbes déjà là). Jusqu'à A5.
+	 */
+	readonly restored?: (stored: StoredObject) => void;
+}
+
 /** Une graine de tirages : un entier de 32 bits. */
 export function newGridSeed(): number {
 	return Math.floor(Math.random() * 2 ** 32);
@@ -398,11 +430,10 @@ export class ObjectMemory {
 	readonly #owner: ObjectMemoryOwner;
 
 	/**
-	 * Une relecture est en cours (Annuler, chargement) : un ensemble à paramètre
-	 * déjà accepté passe tel quel. Posé par l'outil, jusqu'à ce que la restauration
-	 * soit ici (A4).
+	 * Une relecture est en cours (`restore` : Annuler, chargement) : un ensemble à
+	 * paramètre déjà accepté passe tel quel.
 	 */
-	restoring = false;
+	#restoring = false;
 
 	/** Le recalcul précédent : le suivant ne refait que les formules concernées (phase 0 §3). */
 	#gridState: GridState | undefined = undefined;
@@ -975,7 +1006,7 @@ export class ObjectMemory {
 		// gardé par une formule modifiée) : son écriture fait foi. Les valeurs du
 		// moment (k = 6 → vide) mettent la fonction en erreur au recalcul, comme un
 		// curseur glissé — jamais l'ensemble effacé ni la formule refusée (revue)
-		if (values !== undefined && (kept || this.restoring)) {
+		if (values !== undefined && (kept || this.#restoring)) {
 			return { ok: true, interval: written.trim() };
 		}
 		return checkInterval(written, definition, provenance, this.functionNames, letter, values);
@@ -1000,7 +1031,7 @@ export class ObjectMemory {
 		if (kind !== 'function') return { ok: false, message: PIECEWISE_ONLY_FUNCTIONS };
 		const values = this.valuesOf(piecesNamesOf(definition, provenance));
 		if (values === 'waiting') return { ok: true };
-		if (values !== undefined && (kept || this.restoring)) return { ok: true };
+		if (values !== undefined && (kept || this.#restoring)) return { ok: true };
 		const checked = checkPieces(definition, provenance, this.functionNames, letter, values);
 		return checked.ok ? { ok: true } : checked;
 	}
@@ -2533,11 +2564,6 @@ export class ObjectMemory {
 		return this.#seed;
 	}
 
-	/** Une graine RELUE (chargement, annulation) : posée telle quelle, le recalcul suit la relecture. */
-	set gridSeed(seed: number) {
-		this.#seed = seed;
-	}
-
 	/**
 	 * « Relancer » (lot 5, T8) : une nouvelle graine, donc de nouveaux tirages pour
 	 * toutes les cases à hasard, et ce qui les cite se recalcule.
@@ -2558,6 +2584,127 @@ export class ObjectMemory {
 			if (isFormula(text) && /ALEA/i.test(text)) count++;
 		}
 		return count;
+	}
+
+	/** Ni objet, ni cellule, ni titre. Réactif si le rangement prêté l'est. */
+	get isBlank(): boolean {
+		return this.items.length === 0 && this.cells.size === 0 && this.titles.size === 0;
+	}
+
+	/**
+	 * La grille telle qu'elle se range : les cellules des colonnes sans nom, les
+	 * titres, la graine. Chaque champ est absent quand il n'y a rien à ranger — un
+	 * outil sans grille ne paie rien dans le lien.
+	 */
+	storedGrid(): Pick<StoredGrid, 'cells' | 'titles' | 'seed'> {
+		const cells = Object.fromEntries(
+			[...this.cells].map(([address, text]) => [address, storedCellText(text)])
+		);
+		const titles = Object.fromEntries(
+			[...this.titles].map(([column, title]) => [columnLetter(column), title])
+		);
+		// La graine, seulement s'il y a du hasard : une grille sans ALEA ne paie rien
+		const random = [...gridTexts(this.#store.listEntries, this.cells).values()].some(
+			(text) => isFormula(text) && /ALEA/i.test(text)
+		);
+		return {
+			...(this.cells.size > 0 && { cells }),
+			...(this.titles.size > 0 && { titles }),
+			...(random && { seed: this.#seed })
+		};
+	}
+
+	/**
+	 * Remplacer le contenu de la mémoire par un état rangé : objets, cellules,
+	 * titres, graine (une graine neuve si l'état n'en range pas). Les états sont
+	 * recalculés, jamais relus.
+	 *
+	 * Les objets refusés sont écartés UN PAR UN, et rendus avec leur raison :
+	 * jamais en silence (c'est à l'outil de le dire).
+	 */
+	restore(
+		state: Pick<AtelierState, 'objects' | 'grid'>,
+		options: RestoreOptions = {}
+	): SkippedObject[] {
+		const restoring = this.#restoring;
+		this.#restoring = true;
+		try {
+			return this.#restore(state, options);
+		} finally {
+			this.#restoring = restoring;
+		}
+	}
+
+	#restore(
+		state: Pick<AtelierState, 'objects' | 'grid'>,
+		{ provenances, restored }: RestoreOptions
+	): SkippedObject[] {
+		this.#seed = state.grid?.seed ?? newGridSeed();
+		this.items = [];
+		this.cells.clear();
+		this.titles.clear();
+		const skipped: SkippedObject[] = [];
+
+		// Les titres d'abord : ils appartiennent à leur colonne, nommée ou non
+		for (const [letter, title] of Object.entries(state.grid?.titles ?? {})) {
+			const column = columnOfLetter(letter);
+			if (column !== null) this.titles.set(column, title);
+		}
+
+		// Les cellules sans nom AVANT les listes, hors des colonnes qu'une liste
+		// réclame : une liste rangée sans colonne (version 1) prend alors une
+		// colonne vraiment libre, et une cellule posée sur la colonne d'une liste
+		// (état abîmé) n'a pas de propriétaire possible — la liste gagne
+		const claimed = new Set(
+			state.objects.flatMap((o) =>
+				o.kind === 'list' && o.column !== undefined ? [columnOfLetter(o.column)] : []
+			)
+		);
+		for (const [address, text] of Object.entries(state.grid?.cells ?? {})) {
+			const at = readCellName(address);
+			if (at !== null && !claimed.has(at.column)) this.cells.set(address, cellTextFromStored(text));
+		}
+
+		for (const stored of state.objects) {
+			const input: CreateInput = {
+				kind: stored.kind,
+				name: stored.name,
+				definition: stored.definition,
+				...(stored.kind === 'function' && stored.letter && { letter: stored.letter }),
+				...(stored.kind === 'function' && stored.interval && { interval: stored.interval }),
+				...(stored.kind === 'function' &&
+					stored.reciprocalOn && { reciprocalOn: stored.reciprocalOn }),
+				...(stored.kind === 'sequence' && { sequence: sequenceInputOf(stored) }),
+				// Version 1 : sans colonne, la liste prend la première libre (ordre des cartes)
+				...(stored.kind === 'list' &&
+					stored.column !== undefined && { column: columnOfLetter(stored.column) ?? undefined })
+			};
+			let attempt = input;
+			// Annuler : chaque définition relue comme elle avait été écrite
+			const provenance = provenances?.get(stored.name);
+			let result = this.create(attempt, provenance);
+			// Un ensemble refusé (lien abîmé, domaine changé) : la fonction est gardée
+			// sur son domaine — perdre f pour son intervalle serait disproportionné
+			if (!result.ok && attempt.interval !== undefined) {
+				attempt = { ...attempt, interval: undefined };
+				result = this.create(attempt, provenance);
+			}
+			// Une lettre refusée (`e`, `n`, le nom de la fonction) : la fonction est
+			// gardée en x — sa définition rangée l'est déjà (`persistence.ts`). Les
+			// relances s'ENCHAÎNENT : ensemble et lettre refusés, f reste (revue)
+			if (!result.ok && attempt.letter !== undefined) {
+				attempt = { ...attempt, letter: undefined };
+				result = this.create(attempt, provenance);
+			}
+			if (!result.ok) {
+				skipped.push({ name: stored.name, reason: result.message });
+				continue;
+			}
+			restored?.(stored);
+		}
+
+		this.recomputeAll();
+		return skipped;
 	}
 
 	/**
