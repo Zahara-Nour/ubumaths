@@ -9,6 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
+	readClassMastery,
 	readStudentMastery,
 	seriesMastery,
 	templateMastery,
@@ -223,5 +224,76 @@ describe('readStudentMastery — lecture', () => {
 		const m = await readStudentMastery(supabase, 'eleve-1', []);
 		expect(calls.table).toBe('');
 		expect(m?.answered.size).toBe(0);
+	});
+});
+
+describe('readClassMastery — toute la classe en une lecture (PR 4)', () => {
+	/** Client minimal, paginé comme PostgREST ; garde les filtres `in`. */
+	function client(result: { data: unknown[] | null; error: unknown }) {
+		const calls: { tables: string[]; inCols: string[]; eq: string[] } = {
+			tables: [],
+			inCols: [],
+			eq: []
+		};
+		const chain = {
+			select: () => chain,
+			eq: (col: string) => {
+				calls.eq.push(col);
+				return chain;
+			},
+			in: (col: string) => {
+				calls.inCols.push(col);
+				return chain;
+			},
+			not: () => chain,
+			order: () => chain,
+			range: (from: number, to: number) =>
+				Promise.resolve(
+					result.data === null ? result : { ...result, data: result.data.slice(from, to + 1) }
+				)
+		};
+		return {
+			calls,
+			supabase: {
+				from: (table: string) => {
+					calls.tables.push(table);
+					return chain;
+				}
+			}
+		};
+	}
+
+	it('range les réponses par élève ; un élève sans réponse a une entrée vide', async () => {
+		const { supabase, calls } = client({
+			data: [
+				{ student_id: 'e-1', template_id: T1, created_at: '2026-11-29T09:00:00Z', success: true },
+				{ student_id: 'e-1', template_id: T1, created_at: '2026-11-30T09:00:00Z', success: true },
+				{ student_id: 'e-2', template_id: T1, created_at: '2026-11-30T09:00:00Z', success: false }
+			],
+			error: null
+		});
+		// @ts-expect-error -- client réduit aux appels utilisés
+		const m = await readClassMastery(supabase, ['e-1', 'e-2', 'e-3'], [T1, T2]);
+		expect(calls.tables).toEqual(['skill_attempts']);
+		expect(calls.inCols).toContain('student_id');
+		expect(calls.eq).toEqual([]);
+		expect(m && [...m.get('e-1')!.mastered]).toEqual([T1]);
+		expect(m && [...m.get('e-2')!.answered]).toEqual([T1]);
+		expect(m && m.get('e-2')!.mastered.size).toBe(0);
+		expect(m && m.get('e-3')!.answered.size).toBe(0);
+	});
+
+	it('lecture en échec → null (X1)', async () => {
+		const { supabase } = client({ data: null, error: { message: 'boom' } });
+		// @ts-expect-error -- client réduit aux appels utilisés
+		expect(await readClassMastery(supabase, ['e-1'], [T1])).toBeNull();
+	});
+
+	it('aucun élève ou aucun modèle → rien à lire', async () => {
+		const { supabase, calls } = client({ data: [], error: null });
+		// @ts-expect-error -- client réduit aux appels utilisés
+		const m = await readClassMastery(supabase, ['e-1'], []);
+		expect(calls.tables).toEqual([]);
+		expect(m?.get('e-1')?.answered.size).toBe(0);
 	});
 });

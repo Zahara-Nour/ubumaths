@@ -72,6 +72,8 @@ import type {
 } from '#lib/types/chapters.ts';
 import type { ChapterWorksheet } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { getTeacherTestMode } from '#lib/server/test-mode.ts';
+import { loadCheckTable } from '#lib/server/chapter-check-table.ts';
 
 const logger = createServerLogger(
 	'(protected)/dashboard/teacher/cours/[classId]/[chapterId]/+page.server'
@@ -380,12 +382,15 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// rendait la requête ENTIÈRE invalide, donc `students` valait toujours `null`
 	// et le professeur ne voyait aucun élève sur la page de chapitre.
 	// L'embed passe en `!inner` pour que le filtre sur la table liée s'applique.
+	// Le mode test choisit les élèves : de test en mode test, vrais sinon
+	// (bilan-chapitre, PR 4, Q1 : une seule liste pour les deux tableaux).
+	const testMode = await getTeacherTestMode(user.id, locals.supabase);
 	const { data: students, error: studentsError } = await locals.supabase
 		.from('class_members')
 		.select('student_id, profiles!inner (id, full_name, avatar_url, is_test)')
 		.eq('class_id', classId)
 		.eq('status', 'active')
-		.eq('profiles.is_test', false);
+		.eq('profiles.is_test', testMode);
 
 	// ⚠️ C'est la liste des élèves du chapitre. Vide par accident, elle dit au
 	// professeur que personne n'est inscrit — le même symptôme que le filtre
@@ -406,7 +411,16 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 					}
 				: null;
 		})
-		.filter((s): s is { id: string; name: string; avatar: string | null } => s !== null);
+		.filter((s): s is { id: string; name: string; avatar: string | null } => s !== null)
+		.sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+
+	// Le tableau du bloc « Je vérifie que j'ai compris » : élèves × séries
+	// publiées (bilan-chapitre, PR 4). `null` = aucune série publiée dans le bloc.
+	const checkTable = await loadCheckTable(locals.supabase, {
+		series: chapterSeriesResult.data ?? [],
+		sections,
+		students: studentList
+	});
 
 	// Le modèle dont ce chapitre est issu — `null` s'il n'en a aucun.
 	//
@@ -449,6 +463,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		availableSeries: availableSeriesResult.data ?? [],
 		checklistProgress: checklistProgress || [],
 		students: studentList,
+		checkTable,
 		templateInstantiation
 	};
 };

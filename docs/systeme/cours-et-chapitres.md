@@ -81,6 +81,7 @@ Docs voisines, à lire plutôt que recopier :
 | `chapter-sections.ts`      | Sections : `listSections`, `createSection`, `renameSection`, `deleteSection`, `reorderSections`, `assignToSection`, `placeInSection`.                                                                                                                                                                     |
 | `chapter-series.ts`        | Séries rattachées : `linkSeries`, `setSeriesForm`, `unlinkSeries`, `listChapterSeries`, `listAvailableSeries` ; erreurs typées `ChapterSeriesError` (→ 404 / 409 / 500).                                                                                                                                  |
 | `chapter-plan.ts`          | `buildChapterPlan` : le plan du chapitre **tel que l'élève le voit** (sections dans l'ordre, `UNASSIGNED_SECTION_ID` pour le non-classé).                                                                                                                                                                 |
+| `chapter-check-table.ts`   | Tableau du prof du bloc « Je vérifie que j'ai compris » : `publishedCheckSeries`, `buildCheckTable`, `loadCheckTable` (élèves × séries publiées, maîtrise par `readClassMastery`).                                                                                                                        |
 | `course-share-tokens.ts`   | Lien du cours (ADR 0025) : `getActiveCourseShareToken`, `rotateCourseShareToken`, `revokeCourseShareToken` (rend le nombre de lignes relues), `resolveCourse{ShareToken,WorksheetByShareToken,DocumentByShareToken}` (charges validées par Zod), `buildPublicCourseView`.                                 |
 | `chapter-templates.ts`     | Modèles : CRUD, `publishTemplate`, `archiveTemplate`, `instantiateTemplate` (lien), `detachChapterFromTemplate` (copie puis délie), `createTemplateFromChapter` (copie puis adoption), `deleteChapterTemplate` (refus si relié), `getInstantiationWithStatus` (rattachement affiché, `null` sans modèle). |
 | `chapter-template-copy.ts` | Aides de « Faire un modèle » : `readChapterContent`, `copyContentToTemplate` (lignes et fichiers copiés chez le modèle), `adoptMappedRows` (le chapitre adopte ses copies), `LINKED_TABLES_SECTIONS_LAST`. Sans module virtuel SvelteKit : importable par `tsx`.                                          |
@@ -350,6 +351,19 @@ Les réponses d'un **contrôle** comptent aussi (validé par David le 2026-12-01
 cache aujourd'hui les résultats d'un contrôle. Si un jour un contrôle les cache jusqu'à ce que le
 prof les publie, il faudra écarter ses réponses ici, sinon la tuile qui passe au vert laisserait
 deviner le verdict. _Vérifié le 2026-12-01._
+
+**Tableau du prof** (PR 4 du 2026-12-01, `src/lib/server/chapter-check-table.ts`,
+`ChapterCheckTable.svelte`). Sur la page du chapitre côté prof, au-dessus de « Progression des
+élèves » : une ligne par élève actif (ordre alphabétique), une colonne par série **publiée** du
+bloc, dans l'ordre du bloc de l'élève. Le prof lit tous les rattachements : `publishedCheckSeries`
+refait le filtre de la RLS élève (`published_at <= now()`, pas masquée), construit le même plan puis
+le même `buildCheckBlock`. En-tête : partie (à partir de deux), groupe, type abrégé (C, M, D, Alg,
+A, P, B), titre complet en infobulle. Case : couleur de l'élève et « 4/6 » ; dernière ligne : élèves
+au vert. Les réponses de toute la classe se lisent d'un coup (`readClassMastery`, client du prof,
+policy `skill_attempts_select_teacher`) : aucun accès nouveau. Aucune série publiée → pas de
+tableau ; réponses illisibles → cases « – » et « Progression indisponible ». La liste des élèves de
+la page (ce tableau et celui des objectifs) suit le **mode test** (`getTeacherTestMode`) : élèves
+de test en mode test, vrais élèves sinon (avant : toujours les vrais). _Vérifié le 2026-12-01._
 
 ### Publier une fiche = la distribuer
 

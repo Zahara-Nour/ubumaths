@@ -39,6 +39,7 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import {
 		ChapterAddDialogs,
+		ChapterCheckTable,
 		ChapterSectionsEditor,
 		StudentProgressTable
 	} from '#lib/components/cours/teacher/index.ts';
@@ -258,6 +259,23 @@
 			onEditChecklistItem={(item) => addDialogs?.modifierObjectif(item)}
 		/>
 	</section>
+
+	<!--
+		Tableau du bloc « Je vérifie que j'ai compris » (bilan-chapitre, PR 4) :
+		élèves × séries publiées du bloc. Absent sans série publiée (L1).
+	-->
+	{#if data.checkTable}
+		<section class="mb-8 space-y-3">
+			<div>
+				<h2 class="text-xl font-semibold">Je vérifie que j'ai compris</h2>
+				<p class="text-sm text-muted-foreground">
+					Où en est chacun sur les séries du bloc : vert quand tous les modèles de la série sont
+					réussis.
+				</p>
+			</div>
+			<ChapterCheckTable table={data.checkTable} />
+		</section>
+	{/if}
 
 	<!--
 		La progression n'est pas une ressource du chapitre : elle ne se range dans
