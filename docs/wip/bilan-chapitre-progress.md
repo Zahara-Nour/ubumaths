@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-01, PR 3 en cours (avant ouverture)._
 
 - **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557) mergées, 48 modèles publiés en prod ; code des PR 1 et 2 **pas en prod**. **PR 3 (maîtrise côté élève)** : phase 0 validée, code + tests + doc commités sur la branche, vu à l'écran (§ « PR 3 — avancement ») ; tests ciblés, `check:incremental`, `types:cliquet`, `lint:fast` verts ; **pas encore poussée**
 - **Prochaine action** : revues revenues, aucun bloquant (§ « PR 3 — revue ») → appliquer les corrections listées, puis push + PR + `pnpm pr:merger`. Ensuite PR « lien de consultation → bloc » (migration, Q1), puis PR 4 = tableau du prof
-- **En attente de David** : question de l'audit (§ « PR 3 — revue », contrôles) ; `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod) ; composition des 22 séries (§ « Les 22 séries à composer »)
+- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod) ; composition des 22 séries (§ « Les 22 séries à composer »)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; serveur de dev du worktree sur le port 5176 ; `pnpm -s` refusé, écrire `pnpm tsx …`
 - **Worktree / branche** : `ubumaths-wt-bilan-chapitre-maitrise` · `feat/bilan-chapitre-maitrise`
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -599,5 +599,6 @@ au navigateur seulement `{mastered, total, started}` par série, UUID tronqué d
 - **Question pour David** : les réponses d'un **contrôle** comptent (règle « toute réponse compte »). Si un jour un
   contrôle cache ses résultats jusqu'à ce que le prof les publie, la carte qui passe au vert laisserait deviner le
   verdict. Aujourd'hui aucun réglage ne cache les résultats d'un contrôle (rien trouvé en base). Recommandation :
-  garder tel quel, le noter dans la doc.
+  garder tel quel, le noter dans la doc. **Validé par David le 2026-12-01 (« ok ») → ajouter la phrase dans
+  `docs/systeme/cours-et-chapitres.md` (§ Maîtrise de l'élève) avec les corrections.**
 - Mineur : passer l'UUID en argument du journal plutôt que dans le message.
