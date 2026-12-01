@@ -1,6 +1,7 @@
 {
+	"id": "dc5ae580-3cc3-4565-a52d-110e429c73ca",
 	"rangement": {
-		"noeud": "Intégration > Intégrale et aire",
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
 		"point": "TSPE-499"
 	},
 	"title": "Programmer la méthode de Monte-Carlo pour une intégrale en Python",

@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261201082656_questions_tspe_programmes_3_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a1d2cb60-8303-45b8-acee-8d5710413c50",
+			"title": "Programmer l'algorithme de Briggs pour le logarithme en Python",
+			"fichier": "01-briggs.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-450"]
+		},
+		{
+			"id": "5dfda1d8-34e6-40d1-8e3c-4d62049d9814",
+			"title": "Programmer la méthode d'Euler en Python",
+			"fichier": "02-euler.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "méthode d'Euler",
+			"points": ["TSPE-474"]
+		},
+		{
+			"id": "894e6a02-62a0-46b1-b93e-0dfa4684b902",
+			"title": "Programmer la méthode des rectangles en Python",
+			"fichier": "03-rectangles.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "méthode des rectangles",
+			"points": ["TSPE-498"]
+		},
+		{
+			"id": "49aaf323-eee2-4387-855f-87578150ca29",
+			"title": "Programmer la méthode des milieux en Python",
+			"fichier": "04-milieux.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "méthode des rectangles",
+			"points": ["TSPE-610"]
+		},
+		{
+			"id": "6d82f15f-ba0a-4dae-a00b-e7a453dd4e13",
+			"title": "Programmer la méthode des trapèzes en Python",
+			"fichier": "05-trapezes.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "méthode des rectangles",
+			"points": ["TSPE-611"]
+		},
+		{
+			"id": "dc5ae580-3cc3-4565-a52d-110e429c73ca",
+			"title": "Programmer la méthode de Monte-Carlo pour une intégrale en Python",
+			"fichier": "06-monte-carlo.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-499"]
+		},
+		{
+			"id": "4f95bcc7-0fad-43af-9808-815a4b33b7f7",
+			"title": "Programmer l'algorithme de Brouncker pour ln 2 en Python",
+			"fichier": "07-brouncker.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "méthode des rectangles",
+			"points": ["TSPE-500"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
