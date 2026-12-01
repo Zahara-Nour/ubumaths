@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 18._
+_Mis à jour le 2026-12-02, après la décision 19._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Dix-huit choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Dix-neuf choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : le contenu de l'application **Probabilités** (puis, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
+  question à la fois** ; prochaine question : le contenu de l'application **Résoudre** (puis, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -159,6 +159,15 @@ l'Atelier, pour des maths bien écrites.
     u(n) < k), **somme** de u(a) à u(b). Limite conjecturée par l'élève en faisant défiler le
     tableau. Écartés : limite et sens de variation automatiques (ce serait l'exercice) ; escalier
     (toile d'araignée) sur cas réel seulement ; suites complexes et matricielles.
+19. **Contenu de Probabilités (lycée)** (« je valide », 2026-12-02) : touches **n!** et **k parmi
+    n**, résultat exact (pas d'arrangements). **Variable aléatoire par tableau** (valeurs,
+    probabilités) → espérance, variance, écart-type ; prévient si la somme des probabilités ≠ 1.
+    **Binomiale B(n ; p)** : P(X = k), P(X ≤ k), P(X ≥ k), P(a ≤ X ≤ b), tableau de la loi,
+    diagramme en bâtons, **seuil** (plus petit k tel que P(X ≤ k) ≥ 0,95) ; pas d'espérance n·p
+    automatique. **Loi géométrique** (TCOMP-298) : P(X = k), P(X ≤ k), même écran (ajout à la
+    décision 11). **Exception à la décision 14** : probabilités des lois en **valeur approchée
+    seule** (`P(X = 5) ≈ 0,1789`), l'exacte étant illisible ; n! et k parmi n restent exacts.
+    Écartés : lois normale, exponentielle (via exp dans Calculs), uniforme ; arbres.
 
 ## Choix à faire (un par un, avec David)
 
