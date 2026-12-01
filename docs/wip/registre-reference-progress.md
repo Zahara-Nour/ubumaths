@@ -6,12 +6,12 @@ status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémo
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3558._
+_Mis à jour le 2026-12-01, après #3561._
 
-- **État** : PR **A2** ouverte (branche `refactor/registre-reference-memoire-a2`) : `create`,
+- **État** : PR **A2** mergée (#3561) : `create`,
   `update`, `rename`, `remove`, `removalOf`, `removeWithDependents`, `setSequence` sont dans
   `ObjectMemory` ; la classe `Atelier` délègue, garde `step`, l'annulation et le reçu d'une
-  suppression. #3540, #3548, #3552, #3558 et A2 pas déployées (aucun `deploy:prod` demandé).
+  suppression. #3540, #3548, #3552, #3558 et #3561 pas déployées (aucun `deploy:prod` demandé).
 - **Prochaine action** (session neuve, worktree à créer) : PR **A3** — les listes et les textes
   de la grille passent dans la mémoire (`cells`, `titles`, `#recomputeGrid`, `#holdsNoData`,
   `#firstFreeColumn`, `editCells`, `nameColumn`…) ; formats et diagrammes restent à l'Atelier.
@@ -59,8 +59,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-a2`, retiré au merge de A2 ; A3 : à
-  recréer depuis `origin/main`.
+- **Worktree / branche** : aucun (retirés au merge de #3561) ; à recréer depuis `origin/main`.
 
 ---
 
