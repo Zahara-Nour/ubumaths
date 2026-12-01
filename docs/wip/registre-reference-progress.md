@@ -16,14 +16,11 @@ _Mis à jour le 2026-12-01, après #3561, PR A3 écrite mais PAS encore ouverte.
   passées, les 2 rouges connues de `main`), doc `docs/systeme/atelier.md` à jour. Détail : section
   « PR A3 » en fin de journal. #3540, #3548, #3552, #3558, #3561 pas déployées (aucun `deploy:prod`
   demandé).
-- **Prochaine action** : (1) lire le rapport du `code-reviewer` (Opus) lancé sur la branche — s'il
-  est perdu avec la session, le relancer (brief : diff `origin/main...HEAD`, comportement
-  identique, ordre des effets, étapes d'annulation, réactivité, diagrammes après l'appel) et
-  appliquer ses remarques ; (2) lancer TOUTE la suite serveur (`pnpm test:server`, lancée en fond
-  dans la session précédente, résultat non lu) ; (3) compléter « Revue et vérifications » de la
-  section « PR A3 » ; (4) `git merge origin/main`, pousser, ouvrir la PR, `pnpm pr:merger <n>` ;
-  (5) après le merge : réécrire ce bloc (prochaine PR : **A4**, photo / restauration — `serialize`,
-  `#restoreState`, `isBlank` écrivent encore `cells`, `titles` et la graine directement).
+- **Prochaine action** : revue faite et appliquée, suite serveur entière passée. Reste : pousser,
+  ouvrir la PR, `pnpm pr:merger <n>` (si une PR existe déjà : `gh pr list --search
+"head:refactor/registre-reference-memoire-a3" --state all`) ; après le merge, réécrire ce bloc
+  (prochaine PR : **A4**, photo / restauration — `serialize`, `#restoreState`, `isBlank` écrivent
+  encore `cells`, `titles` et la graine directement).
 - **En attente de David** : rien de bloquant. Dits le 2026-12-01, sans réponse : deux vérifs à
   l'écran rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`
   — les regarder, les inscrire, ou les laisser ?) ; bug trouvé en A3, déjà sur `main`, non
@@ -3056,6 +3053,8 @@ registre des écarts, non corrigé (étape A = identique).
   commentaire ; la graine relue ne recalcule pas, la grille pleine ne range rien.
 - `check:incremental` 0 erreur, cliquet tenu ; 8 079 tests serveur (`src/lib/atelier`,
   `object-memory`) ; 1 005 tests navigateur (`src/lib/components/atelier`, `src/lib/atelier`).
+- Suite serveur entière (75 395 tests) : 1 échec sous charge, `ci-lint-fichiers` (délai de 5 s
+  dépassé), vert rejoué seul.
 - À l'écran : `pnpm test:verifs`, ordi-chrome, 9 fichiers de l'Atelier (données, annuler, cartes,
   calcul, console, barre, géométrie, morceaux, suites) : 150 passées, 2 en échec, les mêmes que
   sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`).
