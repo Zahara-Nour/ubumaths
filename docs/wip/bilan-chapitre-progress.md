@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR 3 corrigée après revue, en cours d'ouverture._
+_Mis à jour le 2026-12-01, après #3567._
 
-- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557) mergées, 48 modèles publiés en prod ; code des PR 1 et 2 **pas en prod**. **PR 3 (maîtrise côté élève)** : phase 0 validée, code + tests + doc commités sur la branche, vu à l'écran (§ « PR 3 — avancement ») ; tests ciblés, `check:incremental`, `types:cliquet`, `lint:fast` verts ; **pas encore poussée**
-- **Prochaine action** : corrections de revue appliquées (§ « PR 3 — corrections ») → push + PR + `pnpm pr:merger`. Ensuite PR « lien de consultation → bloc » (migration, Q1), puis PR 4 = tableau du prof
-- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod) ; composition des 22 séries (§ « Les 22 séries à composer »)
-- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; serveur de dev du worktree sur le port 5176 ; `pnpm -s` refusé, écrire `pnpm tsx …`
-- **Worktree / branche** : `ubumaths-wt-bilan-chapitre-maitrise` · `feat/bilan-chapitre-maitrise`
+- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise côté élève (#3567) mergées ; 48 modèles publiés en prod ; code des PR 1 à 3 **pas en prod**. Aucun worktree ouvert
+- **Prochaine action** : PR « lien de consultation → bloc » (Q1 de la phase 0 de la PR 3 : la fonction de base qui sert le lien sans compte doit amener le bloc → migration) : nouveau worktree, phase 0 + **question d'accès à David avant tout SQL**. Puis PR 4 = tableau du prof
+- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise) ; composition des 22 séries (§ « Les 22 séries à composer »)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …`
+- **Worktree / branche** : aucun (prochain : `ubumaths-wt-bilan-chapitre-<suite>`)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
