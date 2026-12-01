@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la décision 17._
+_Mis à jour le 2026-12-01, après la décision 18._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Dix-sept choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Dix-huit choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; prochaine question : le contenu de l'application **Suites** (puis, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
+  question à la fois** ; prochaine question : le contenu de l'application **Probabilités** (puis, Probabilités, Résoudre), puis les n° 6, 8 à 11. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -152,6 +152,13 @@ l'Atelier, pour des maths bien écrites.
     graphique de la fréquence d'une issue au fil des répétitions (stabilisation, 3e). Écartés :
     la probabilité théorique affichée à côté (ce serait l'exercice) ; les expériences écrites
     librement (sur cas réel seulement). Rien pour le registre : le tirage reste à la calculatrice.
+18. **Contenu de Suites (lycée)** (« je valide ») : une ou plusieurs suites u, v, w, chacune
+    **par formule** ou **par récurrence** ; **premier terme dans un champ de la définition**, départ
+    u₀ ou u₁ au choix (répond à la question de `registre-reference` : pas de carte, ce champ en tient
+    lieu). Donne : tableau des termes (n de a à b), nuage (n ; u(n)), **seuil** (premier n tel que
+    u(n) < k), **somme** de u(a) à u(b). Limite conjecturée par l'élève en faisant défiler le
+    tableau. Écartés : limite et sens de variation automatiques (ce serait l'exercice) ; escalier
+    (toile d'araignée) sur cas réel seulement ; suites complexes et matricielles.
 
 ## Choix à faire (un par un, avec David)
 
@@ -182,8 +189,7 @@ Questions laissées par `registre-reference` « pour la calculatrice » :
   la ligne comme une équation quand f existe ?
 - « On peut simplifier davantage pour x ≠ 0 » : dite par le registre (donc la calculatrice) ou
   l'Atelier seul ? (Q-H1)
-- Premier terme d'une suite par récurrence : l'Atelier le règle sur la carte, la calculatrice n'a
-  pas de carte.
+- ~~Premier terme d'une suite par récurrence~~ → décision 18 (champ de la définition).
 
 ## Ce qu'on reprend des essais passés
 
