@@ -7,16 +7,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3536 et `db:migrate`._
+_Mis à jour le 2026-12-01, relecture validée par David._
 
-- **État** : lot en prod (3 brouillons rangés, 7 variations ajoutées, 36abc642 v1 à v3 corrigées), vérifié par MCP
-  (§ 7) · **Prochaine action** : étape 8, relecture de David dans `/dev/modeles` (adresses § 8), puis verdicts
-  « À revoir » lus en base et corrigés ; étape 9, publication (trois commandes à David). **Après le 2026-12-02
-  04:00** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`, override commité) : `git merge
-origin/main`, retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`, `pnpm install`, commiter
-  `pnpm-lock.yaml`, `pnpm audit --audit-level critical --prod` = 0, PR, merge · **En attente de David** : la
-  relecture · **Pièges en cours** : pas d'exemption `minimumReleaseAgeExclude` pour cross-spawn (choix de David)
-  · **Worktree / branche** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`) ; ceux du lot retirés.
+- **État** : lot en prod et relu ; David : « je valide » (2026-12-01), aucun verdict en base · **Prochaine
+  action** : étape 9, donner à David les trois commandes, dans l'ordre : `pnpm tsx
+scripts/questions/garde-niveaux-tags.ts` ; `pnpm tsx scripts/questions/publier-lot.ts --dir
+scripts/questions/automatismes-lycee-evolutions-neufs` (simulation) ; la même avec `--publier`. Puis statut
+  relu par MCP (8dbdf966, eb0a9cb2, 2b2fe947 `published`), puis étape 10 (clôture, question de la fiche
+  d'automatismes). **Après le 2026-12-02 04:00** : `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`,
+  override commité) : `git merge origin/main`, retirer `GHSA-ghv9-86vm-4v8m` de `auditConfig.ignoreGhsas`,
+  `pnpm install`, commiter `pnpm-lock.yaml`, `pnpm audit --audit-level critical --prod` = 0, PR, merge ·
+  **En attente de David** : les trois commandes de publication · **Pièges en cours** : pas d'exemption
+  `minimumReleaseAgeExclude` pour cross-spawn (choix de David) · **Worktree / branche** :
+  `../ubumaths-wt-cross-spawn-audit` (`fix/cross-spawn-audit`).
 
 ## 1. Cadrage
 
@@ -125,3 +128,5 @@ Adresses données à David (variations ajoutées en fin de chaque modèle) : bro
 `/dev/modeles?point=2-377` (N1, c4372fd8, 1c443c35) ; de 2-378 `/dev/modeles?point=2-378` (N2, N3, 36abc642) ;
 `?titre=Augmentation et coefficient multiplicateur` (ccb51039), `?titre=Calculer un taux d'évolution entre deux
 valeurs` (60fbf773), `?titre=Coefficient multiplicateur réciproque` (7a763528).
+
+- David : « je valide » (2026-12-01) ; aucun verdict en base pour les 9 modèles.
