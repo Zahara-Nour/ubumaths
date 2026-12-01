@@ -658,8 +658,9 @@ test.describe('#2831 — série « La médiatrice d’un segment » en Flash-car
 			await avant.getByLabel('Voir la correction').click();
 			await page.locator('[data-self-assess="found"]').click();
 		}
-		// Graine fixée : 7 des 11 cartes portent un dessin sur leur face avant
-		expect(figures, 'dessins mesurés sur la série').toBe(7);
+		// Graine fixée : 8 des 11 cartes portent un dessin sur leur face avant (7 avant le
+		// 2026-11-29 : 9e90342c et ed444b1d ont gagné des variations, la graine tire d'autres cartes)
+		expect(figures, 'dessins mesurés sur la série').toBe(8);
 		await expect(page.getByTestId('flash-summary')).toContainText('11 cartes trouvées sur 11');
 	});
 });

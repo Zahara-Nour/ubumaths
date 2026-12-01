@@ -1540,8 +1540,10 @@ test('#2296 — 2-445 équation cartésienne : pente fausse → l’équation de
 }) => {
 	await login(page, ADMIN.email, ADMIN.password);
 	for (const variation of ['m', 'a'] as const) {
+		// Variation « m » (pente entière) ou « a » (ax + by + c = 0, b ≠ 0) ; les variations
+		// ajoutées le 2026-11-29 (by + c = 0, ax + c = 0) n'ont pas les deux lettres
 		const { seed, instance } = await findSeed(page, MODELS.droiteCartesienne, (i) =>
-			variation === 'm' ? 'm' in i.vars : !('m' in i.vars)
+			variation === 'm' ? 'm' in i.vars : 'a' in i.vars && 'b' in i.vars
 		);
 		const b = Number(instance.vars.b);
 		const p = Number(instance.vars.p);
