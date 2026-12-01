@@ -7,16 +7,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, relevé brut complet._
+_Mis à jour le 2026-12-01, relevé mis en forme ligne du BO par ligne._
 
-- **État** : bloc réservé ; BO, listes en prod et les 58 exercices lus (rapports bruts des 5 agents dans
-  [le relevé](automatismes-lycee-fonctions-releve.md)) · **Prochaine action** : vérifier dans le code les
-  verdicts « d'après le titre » décisifs (17809937, 6897aa8b, 7efd2e76, 718b7183, ddc60d24, 9414e0a3, 6e074f0e,
-  39154ac5) ; mettre le relevé en forme ligne du BO par ligne ; puis questions de structure à David (renvois
-  2-338, 2-453, 2-350, 2-473… ; neufs pressentis : combiner deux images, point au-dessus ou en dessous d'une
-  droite, point sur y = k/x, famille d'une courbe, signes de m et p ↔ droite) · **En attente de David** : rien ·
-  **Pièges en cours** : verdicts « vérifiés » des agents = début des variations seulement · **Worktree /
-  branche** : `../ubumaths-wt-automatismes-lycee-fonctions`, `feat/automatismes-lycee-fonctions`.
+- **État** : [relevé](automatismes-lycee-fonctions-releve.md) fini (verdicts décisifs vérifiés en prod ; « point
+  sur y = k/x » et « deux droites par leurs équations » déjà couverts) · **Prochaine action** : phase 0 (une fiche
+  par idée, page à cocher) une fois les questions de structure tranchées · **En attente de David** : questions de
+  structure (§ 3 : renvois 2-338, 2-453, 2-350, 2-473, 2-439, 2-442, 2-313, 2-441, 2-319 ; neufs N1 à N4 ;
+  F02-5) · **Pièges en cours** : `6897aa8b` et `9414e0a3` sont de 3e · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-fonctions`, `feat/automatismes-lycee-fonctions`.
 
 ## 1. Cadrage
 
@@ -29,3 +27,18 @@ d'automatismes hors chantier). Rien n'est recopié ici.
 
 En cours (2026-12-01) : [automatismes-lycee-fonctions-releve.md](automatismes-lycee-fonctions-releve.md)
 (brouillon : rapports bruts des agents pour les 58 exercices `1A-F01` à `1A-F08`).
+
+Mis en forme le 2026-12-01, ligne du BO par ligne. Vérifiés en prod : `17809937` (5 var. : deux ou trois
+antécédents, un seul ou aucun, nombre de solutions), `6897aa8b` (algébrique, 3e), `7efd2e76` (dont deux droites),
+`718b7183`, `ddc60d24` (abscisses négatives et fractionnaires), `9414e0a3` (toutes les écritures de F07-1),
+`6e074f0e`, `39154ac5`, `bcfbf5f8`, `2a98fb0b` (2-280, sept listes).
+
+## 3. Questions de structure
+
+Posées à David le 2026-12-01 (réponses à noter ici) :
+
+1. Renvois : ajouter aux listes de 1re et de Tle les points de 2de 2-338, 2-453 (L4), 2-350, 2-473 (L5),
+   2-439, 2-442 (L7), 2-313, 2-441 (L8) ? Et 2-319 (intersection de deux droites) ?
+2. Modèles neufs N1 combiner deux images, N2 au-dessus ou en dessous, N3 famille d'une courbe, N4 signes de
+   m et p : les quatre ?
+3. F02-5 (image de −5/4 par 2x² + 5x + 8) : variation 🚀 pour les meilleurs, ou rien ?

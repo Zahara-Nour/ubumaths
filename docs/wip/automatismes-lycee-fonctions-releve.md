@@ -1,8 +1,8 @@
-# Relevé — automatismes du lycée, bloc « fonctions et représentations » (BROUILLON)
+# Relevé — automatismes du lycée, bloc « fonctions et représentations »
 
-> Chantier `automatismes-lycee-fonctions` ([journal](automatismes-lycee-fonctions-progress.md)). Brouillon du
-> 2026-12-01 : rapports bruts des agents (exercices `1A-F01` à `1A-F08` de l'autre plateforme, les 58, copie locale), à
-> relire dans le code et à mettre en forme ligne du BO par ligne (modèle : relevé du bloc des évolutions).
+> Chantier `automatismes-lycee-fonctions` ([journal](automatismes-lycee-fonctions-progress.md)). Relevé du
+> 2026-12-01 : prod en lecture seule (MCP) et exercices `1A-F01` à `1A-F08` de l'autre plateforme (les 58,
+> copie locale, lus par 5 agents ; verdicts décisifs relus en prod variation par variation ; idées seulement).
 
 ## Les lignes du BO
 
@@ -26,21 +26,153 @@
   7efd2e76), 2-350 (extremums lus, 39154ac5), 2-473 (lire un tableau de variations), 2-439 (équation réduite),
   2-441 (point et pente), 2-442 (pente lue sur l'équation), 2-313 (pente).
 
-## Nos modèles publiés
+Verdicts proposés (à trancher en phase 0) : ✅ couvert · 🔗 **renvoi à ajouter** vers un point existant ·
+🟡 variations d'un modèle publié · ❌ modèle neuf · ⚙ point neuf · 🚀 hors programme.
 
-## Lignes du BO
+## Constat d'ensemble
 
-- 2de L1 images/antécédents graphiquement : 2-491 cc88ebd3 « Déterminer graphiquement des images » (2) · 2-492 17809937 « … antécédents » (5) · 3-040 d820232a « Image et antécédent » (11), 6897aa8b « Traduire f(a)=b » (4), 7c7b7593 « image ou antécédent avec une formule » (7) · 2-327 42c19a19 « Point d'une courbe : image et antécédent » (2) · 5-096 6f3c6c5f « Lire un graphique cartésien » (2) · 5-143 832df844 (2)
-- 2de L2 équation de courbe (appartenance, coordonnées) : 2-331 bcfbf5f8 « Un point est-il sur la courbe ? (calcul) » (4) · 2-447 ddc60d24 « Coordonnées d'un point de la courbe » (5) · 3-066 7c07749c « point sur la droite d'une fonction affine » (2), 15ddcc75 « image par une fonction affine » (4) · 3-064 81dda1bd « image par une fonction linéaire » (4)
-- 2de L3 reconnaître linéaire/affine, droite : 3-041 0612be84 (3) · 3-044 2d29792b « Vocabulaire des fonctions affines » (4), 0d43f797 (9), 1c5bce2c (12) « Reconnaître une fonction affine », 9414e0a3 « coefficients sur l'expression » (8) · 3-043 45247528 « linéaire et proportionnalité » (7)
-- 1re L4 résoudre graphiquement f(x)=k, f(x)<k : 2-336 2a249385 (4, algébrique, fonction de référence) · 2-448 d86c9577 (3, algébrique), 95ee57c8 « f(x)<k sur une courbe » (2) · 3-042 eb04ebf7 (2) · 3-065 77500c81 (2) · 2-339 75fe996a (30) · 2-341 9c4f6b4f (2) · 2-456 a55ad3b4 (2) · 2-462 08c059b8 (3) · 2-338 406fd9a8 « f(x)=g(x) graphiquement » (3) · 2-453 7efd2e76 « f(x)<g(x) » (3)
-- 1re L5 signe / tableau de variations graphiquement : 1SPE-432 33dffa7a « Signe lu sur la courbe » (3), 5397c20f « tableau de signes lu sur la courbe » (2) · 2-349 7f82d15a « tableau de variations lu sur la courbe » (2), 3810a06c « Relier courbe et tableau de variations » (2) · 2-328 bba95c2d (20), 0f673c27 (3) · 2-329 0cecc7f2 (5) · 2-345 93bc8b5e (4) · 2-350 39154ac5 « Extremums lus » (3) · 2-473 9e35f8ba « Lire un tableau de variations » (2), 852e04db (3) · 2-348 7c0ee046 (9) · 2-352 6670b161 (3)
-- 1re L6 tracer une droite (équation réduite ; point + coefficient directeur) : 2-316 8d4bd94d (2) · 1SPE-433 dc5d7cb6 (2) · 2-313 1354f768 (2)
-- 1re L7 lire graphiquement l'équation réduite : f5585668 « Lire l'équation réduite d'une droite sur un graphique » (3, tagué 2-314) · 2-315 f381c646 « pente sur un graphique » (3) · 3-045 c64028b0 (3) · 3-067 0d0e88f5 (2), b9771108 (2), 51a8db37 « expression d'une fonction affine sur sa droite » (3) · 2-439 7f308eb4 (4) · 2-442 49df6491 (2)
-- 1re L8 coefficient directeur par deux points : 1SPE-434 / 2-313 7d6cf480 (3) · 2-314 6e074f0e « équation par deux points » (4) · 2-441 e6552232 (4) · 2-347 09f0c9ec (30) · 2-474 ae0ad163 (30) · 2-322 8725107f (5)
-- Autres : 2-318 c23f5a94 (3), 336451af (6) parallèles ou sécantes · 2-319 718b7183 (3), b04072b2 (3) intersection
+1. **Les huit lignes ont déjà des modèles publiés**, presque tous de 2de (et de 3e pour L1 et L3).
+2. **Huit points de 2de du bloc ne sont dans aucune liste** (MCP, 2026-12-01) : 2-338 (f(x) = g(x)
+   graphiquement, `406fd9a8`), 2-453 (f(x) < g(x) graphiquement, `7efd2e76`), 2-350 (extremums lus,
+   `39154ac5`), 2-473 (tableau de variations, `9e35f8ba`, `852e04db`), 2-439 (équation réduite, `7f308eb4`),
+   2-441 (droite par un point et sa pente, `e6552232`), 2-442 (pente lue sur l'équation, `49df6491`), 2-313
+   (pente, `7d6cf480`, `1354f768`) ; et 2-319 (intersection de deux droites, `718b7183`, `b04072b2`), qu'aucune
+   ligne ne vise mot pour mot.
+3. Les idées venues d'ailleurs sont surtout **des pièges et des cas limites** (droite horizontale, k à un
+   extremum, courbe quelconque plutôt que parabole) ; quatre seulement demandent un modèle neuf.
+4. Vérifications du 2026-12-01 (modèles lus en prod, variation par variation) : deux neufs pressentis tombent.
+   « Point sur y = k/x » est couvert (`bcfbf5f8` v3, `ddc60d24` v3 : abscisse fractionnaire), et « position de
+   deux droites par leurs équations » aussi (`2a98fb0b`, 2-280, dans les sept listes).
 
-## Rapports bruts des agents
+## Ligne par ligne
+
+### L1 — images et antécédents graphiquement (2de)
+
+- **Nos modèles** : `cc88ebd3` (2-491, 2 var.), `17809937` (2-492, 5 var. : 2 ou 3 antécédents, un seul ou
+  aucun, nombre de solutions, ∅), `d820232a`, `6897aa8b`, `7c7b7593` (3-040), `42c19a19` (2-327), `6f3c6c5f`
+  (5-096), `832df844` (5-143).
+- **Ailleurs** :
+  - F01-1 (image lue sur une courbe quelconque) : ✅ `cc88ebd3` (parabole) ; 🟡 courbe quelconque, abscisse à
+    0,5 près.
+  - F01-2 (antécédents : aucun, un, plusieurs) : ✅ `17809937`, vérifié (les cinq variations).
+  - F01-3 (QCM : la phrase juste, image ou antécédent, **sur un graphique**) : `6897aa8b` fait la même chose à
+    partir de « f(a) = b » écrit (3e) ; 🟡 variation graphique de `cc88ebd3`.
+  - F01-4 (f(a) + f(b), f(a) × f(b) lus sur la courbe, QCM) et F02-6 (même chose avec une formule affine) :
+    ❌ **N1 « combiner deux images »**.
+- **Proposé** : 🟡 `cc88ebd3` (courbe quelconque, phrase juste) · ❌ N1.
+
+### L2 — équation de courbe : appartenance, coordonnées (2de)
+
+- **Nos modèles** : `bcfbf5f8` (2-331, 4 var. : second degré, factorisée, k/(x − c), a/x + c),
+  `ddc60d24` (2-447, 5 var. : ordonnée sur ax² + bx + c, abscisse sur une droite, x² + c = y, a/x + b en
+  abscisse fractionnaire, antécédent par a/x + b), `7c07749c`, `15ddcc75` (3-066), `81dda1bd` (3-064),
+  `1b1a6d7b`.
+- **Ailleurs** :
+  - F02-1 à F02-5 (images par une formule : second degré, affine à coefficient fractionnaire, image d'une
+    fraction) : ✅ `15ddcc75`, `ddc60d24` ; 🟡 piège (−x)², forme canonique ; F02-5 (image de −5/4 par un
+    trinôme) 🚀 pour les meilleurs.
+  - F02-9 (point où une droite coupe l'axe des abscisses) : 🟡 variation de `ddc60d24` v1 (ordonnée 0, réponse
+    en coordonnées).
+  - F02-10, F02-11 (b inconnu, un point connu → ordonnée d'un autre point) : 🟡 `15ddcc75`.
+  - F02-15 (intersection de deux droites) : ✅ `718b7183` (2-319), vérifié ; le produit des coordonnées n'est
+    qu'une forme de réponse.
+  - F02-17 (point au-dessus, sur ou en dessous d'une droite tracée, x hors cadre) et F02-18 (même question,
+    courbe donnée par son expression) : ❌ **N2 « au-dessus ou en dessous »** ; `bcfbf5f8` ne dit que « sur ou
+    pas sur ».
+  - F02-19 (antécédent de 0 par un trinôme à racines entières) : ✅ `1b1a6d7b`.
+  - F02-20 (quel point n'est pas sur y = k/x, abscisses fractionnaires) : ✅ `bcfbf5f8` v3, `ddc60d24` v3,
+    vérifié ; 🟡 forme QCM, si on la veut.
+  - F02-21 (ordonnée du point d'abscisse négative sur un trinôme) : ✅ `ddc60d24` v0 (abscisses de −3 à 3),
+    vérifié.
+  - F02-12 à F02-14 (lire l'expression d'une parabole) : second degré de 1re spé, hors des lignes. Rien.
+  - F02-16 (ordonnée en x = ±50 sur une droite tracée) : 🟡 `f5585668` (voir L7).
+- **Proposé** : 🟡 `ddc60d24` (axe des abscisses), `15ddcc75` (b inconnu) · ❌ N2 · question : 🔗 2-319 ?
+
+### L3 — reconnaître linéaire, affine ; leur courbe est une droite (2de)
+
+- **Nos modèles** : `0612be84` (3-041), `2d29792b`, `0d43f797`, `1c5bce2c`, `9414e0a3` (3-044), `45247528`
+  (3-043), `6e074f0e` (2-314, 4 var. : réduite, cartésienne, verticale, horizontale), `8d4bd94d` (2-316).
+- **Ailleurs** :
+  - F03-1, F03-2, F03-9 (laquelle est affine : x² qui s'annule en développant, (ax + b)/x, √a·x + b) :
+    🟡 `0d43f797`, « développer puis reconnaître ».
+  - F03-3, F03-4, F03-10 (expression → la droite parmi 4 ; pièges −a, 1/a, ±b) et F03-7 (4 courbes : laquelle
+    est affine, linéaire, constante) : 🟡 `0612be84`.
+  - F03-5 (courbe tracée → son expression : droite, parabole, hyperbole, cubique) : ❌ **N3 « famille d'une
+    courbe »**.
+  - F03-6 (expression de f affine passant par A et B) : ✅ `6e074f0e`, vérifié ; 🟡 énoncé « fonction affine,
+    f(x) = ? » (avec F08-3).
+  - F03-8 (tracer f(x) = ax + b) : ✅ `8d4bd94d`.
+- **Proposé** : 🟡 `0d43f797`, `0612be84`, `6e074f0e` · ❌ N3.
+
+### L4 — résoudre graphiquement f(x) = k, f(x) < k (1re)
+
+- **Nos modèles** : `2a249385` (2-336), `d86c9577`, `95ee57c8` (2-448), `75fe996a` (2-339), `9c4f6b4f`
+  (2-341), `a55ad3b4` (2-456), `08c059b8` (2-462), `eb04ebf7` (3-042), `77500c81` (3-065), `17809937` (2-492),
+  `406fd9a8` (2-338), `7efd2e76` (2-453, 3 var. : parabole et droite dans les deux sens, deux droites),
+  `2a98fb0b`, `bb5fa6ef` (2-280).
+- **Ailleurs** :
+  - F04-1, F04-2 (nombre de solutions de f(x) = k) : ✅ `17809937` v3, v4, vérifié ; 🟡 k à un extremum (une
+    solution « en touchant »), somme ou produit des solutions.
+  - F04-3 (QCM mêlé : f(x) = 0, maximum, signe sur un intervalle) : 🟡 ; le piège « le maximum est une
+    ordonnée » est déjà travaillé par `39154ac5` (M et x demandés à part).
+  - F04-4 (nombre et signe des solutions de f(x) = 0) : ✅ `17809937`.
+  - F04-5, F04-6 (f(x) ⋚ g(x)) : ✅ `7efd2e76`, vérifié ; 🟡 cubique contre droite (3 intersections, réunion de
+    deux intervalles).
+  - F02-7 (position de deux droites données par leurs équations) : ✅ `2a98fb0b` (2-280), vérifié.
+- **Proposé** : 🟡 `17809937` (k à un extremum), `7efd2e76` (cubique) · question : 🔗 2-338, 2-453 ?
+
+### L5 — signe ou tableau de variations graphiquement (1re)
+
+- **Nos modèles** : `33dffa7a`, `5397c20f` (1SPE-432), `7f82d15a`, `3810a06c` (2-349), `bba95c2d`,
+  `0f673c27` (2-328), `0cecc7f2` (2-329), `f0163416` (2-330), `93bc8b5e` (2-345), `39154ac5` (2-350),
+  `9e35f8ba`, `852e04db` (2-473), `7c0ee046` (2-348), `6670b161` (2-352).
+- **Ailleurs** :
+  - F02-8 (x·f(x) > 0 lu sur la courbe) et F05-1 (tableau de signes de g × h, deux droites tracées) :
+    🟡 `f0163416` (tableau de signes d'un produit), facteurs lus sur un graphique.
+  - F05-2, F05-3 (tableau de signes ou de variations à compléter) : ✅ `5397c20f`, `7f82d15a` (QCM) ;
+    🟡 `7f82d15a` en tableau à compléter.
+  - F05-4 (tableau donné → la courbe) : ✅ `3810a06c` (parabole) ; 🟡 cubique.
+  - F05-5, F05-6 (signe d'une droite, d'une parabole lue) : 🟡 `5397c20f` (droite, parabole à 2 racines).
+- **Proposé** : 🟡 `f0163416`, `7f82d15a`, `3810a06c`, `5397c20f` · question : 🔗 2-350, 2-473 ?
+
+### L6 — tracer une droite (équation réduite ; point et coefficient directeur) (1re)
+
+- **Nos modèles** : `8d4bd94d` (2-316), `dc5d7cb6` (1SPE-433), `1354f768` (2-313).
+- **Ailleurs** : F06-1 ✅ `8d4bd94d` ; 🟡 y = mx et y = p. F06-2 ✅ `dc5d7cb6`, `1354f768`.
+- **Proposé** : 🟡 `8d4bd94d` (y = mx, droite horizontale).
+
+### L7 — lire graphiquement l'équation réduite (1re)
+
+- **Nos modèles** : `f5585668` (2-314), `f381c646` (2-315), `c64028b0` (3-045), `0d0e88f5`, `b9771108`,
+  `51a8db37` (3-067), `7f308eb4` (2-439), `49df6491` (2-442), `9414e0a3` (3-044, 8 var. : écriture
+  désordonnée, ax, constante, x/c + b, c(ax + b), termes à regrouper, (ax + b)/c).
+- **Ailleurs** :
+  - F07-1 (m lu sur l'équation, toutes écritures) : ✅ `9414e0a3`, vérifié (de 3e ; `49df6491` en 2de, 2
+    var.).
+  - F07-2, F07-6 (signes de m et p ↔ droite sans graduation, QCM à 4 graphiques) : ❌ **N4 « signes de m et
+    p »**.
+  - F07-3, F07-4, F07-5 (m, puis y = mx + p, lus sur un graphique) : ✅ `f381c646`, `f5585668` ;
+    🟡 droite horizontale (m = 0), point lu hors cadre (F02-16).
+- **Proposé** : 🟡 `f381c646`, `f5585668` · ❌ N4 · question : 🔗 2-439, 2-442 ?
+
+### L8 — coefficient directeur par deux points (1re)
+
+- **Nos modèles** : `7d6cf480` (1SPE-434 et 2-313), `6e074f0e` (2-314), `e6552232` (2-441), `09f0c9ec`
+  (2-347), `ae0ad163` (2-474), `8725107f` (2-322).
+- **Ailleurs** : F08-2 ✅ `7d6cf480` ; 🟡 m = 0, coordonnées jusqu'à ±10, fraction à simplifier. F08-3
+  (« f(2) = 5 et f(6) = −3 ») : 🟡 `7d6cf480`, énoncé par les images. F08-1 : rien (`15ddcc75`).
+- **Proposé** : 🟡 `7d6cf480` · question : 🔗 2-313, 2-441 ?
+
+## Bilan à proposer à David
+
+- ❌ **4 modèles neufs** : N1 combiner deux images (L1) · N2 au-dessus ou en dessous d'une droite, d'une
+  courbe (L2) · N3 famille d'une courbe (L3) · N4 signes de m et p ↔ droite (L7).
+- 🟡 **variations** d'environ 15 modèles publiés (listés ligne par ligne ci-dessus).
+- 🔗 **renvois en question** : 2-338, 2-453 (L4) · 2-350, 2-473 (L5) · 2-439, 2-442 (L7) · 2-313, 2-441 (L8)
+  · 2-319 (L2).
+- ⚙ aucun point neuf ; 🚀 F02-5.
+
+## Annexe — rapports bruts des agents
 
 A (F01, F02-1..9) :
 F01-1 image lue (spline) ✅ cc88ebd3 vérifié (parabole) ; 🟡 courbe libre, x à 0,5 près.
