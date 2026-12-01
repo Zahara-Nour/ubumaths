@@ -85,17 +85,13 @@ import {
 import { dragHoldOf, draggedCoordinates, positionAt, positionWithin } from './point-drag';
 import { DEFAULT_POINT_DRAG_MODE, type PointDragMode } from './point-drag-mode';
 import { DEFAULT_DOMAIN_MODE, type DomainMode } from './domain-mode';
-import { gridTexts, isFormula, shiftFormula, type CellValue } from './formula';
+import { isFormula, shiftFormula, type CellValue } from './formula';
 import {
-	cellTextFromStored,
 	columnLetter,
-	columnOfLetter,
 	GRID_COLUMNS,
 	GRID_ROWS,
 	hasTitleRow,
 	MAX_TITLE_LENGTH,
-	readCellName,
-	storedCellText,
 	type CellEdit
 } from './grid';
 import { transformAST } from '#lib/mathAST/visitor.ts';
@@ -132,6 +128,7 @@ import {
 	type Removed,
 	type RemovedWithDependents,
 	type Renamed,
+	type SkippedObject,
 	type Updated
 } from '#lib/object-memory/object-memory.ts';
 
@@ -197,11 +194,7 @@ function displayStepLabel(name: string, patch: object): string {
 /** Le nom d'une étape faite de changements hors étape (un curseur glissé, PR 2). */
 export const OUTSIDE_STEP_LABEL = 'modifier l’atelier';
 
-/** Un objet qu'une restauration n'a pas pu recréer, et pourquoi. */
-export interface SkippedObject {
-	readonly name: string;
-	readonly reason: string;
-}
+export type { SkippedObject };
 
 /**
  * Ce qu'une restauration a pu faire.
@@ -266,17 +259,6 @@ export function cobwebRefusal(
 		return `L'escalier demande une récurrence qui ne dépend que du terme précédent : « ${sequence.name} » dépend aussi de n.`;
 	}
 	return null;
-}
-
-/** Ce qu'une suite rangée porte de son mode, de son rang et de son premier terme. */
-export function sequenceInputOf(
-	stored: StoredObject
-): Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>> {
-	return {
-		...(stored.mode !== undefined && { mode: stored.mode }),
-		...(stored.firstIndex !== undefined && { firstIndex: stored.firstIndex }),
-		...(stored.firstTerm !== undefined && { firstTerm: stored.firstTerm })
-	};
 }
 
 /** Ce qu'un réglage de curseur peut changer — mêmes bornes que le grapheur. */
@@ -544,12 +526,7 @@ export class Atelier {
 	 * `isBlankAtelier(serialize())` dirait, sans tout ranger. Réactif.
 	 */
 	get isBlank(): boolean {
-		return (
-			this.items.length === 0 &&
-			this.cells.size === 0 &&
-			this.titles.size === 0 &&
-			this.#formats.length === 0
-		);
+		return this.#memory.isBlank && this.#formats.length === 0;
 	}
 
 	/** Les noms portés par une FONCTION ou une SUITE (`ObjectMemory.functionNames`). */
@@ -1841,22 +1818,9 @@ export class Atelier {
 			// La colonne d'une liste : ses cellules sont sa définition (tableur, T1)
 			...(isList(o) ? { column: columnLetter(o.column) } : {})
 		}));
-		// Les cellules des colonnes sans nom, absentes quand il n'y en a pas : un
-		// atelier sans grille ne paie rien dans le lien
-		const cells = Object.fromEntries(
-			[...this.cells].map(([address, text]) => [address, storedCellText(text)])
-		);
-		const titles = Object.fromEntries(
-			[...this.titles].map(([column, title]) => [columnLetter(column), title])
-		);
-		// La graine, seulement s'il y a du hasard : une grille sans ALEA ne paie rien
-		const random = [...gridTexts(this.#entriesByColumn, this.cells).values()].some(
-			(text) => isFormula(text) && /ALEA/i.test(text)
-		);
+		// Cellules, titres et graine : la mémoire les range ; la mise en forme est d'ici
 		const grid = {
-			...(this.cells.size > 0 && { cells }),
-			...(this.titles.size > 0 && { titles }),
-			...(random && { seed: this.gridSeed }),
+			...this.#memory.storedGrid(),
 			...(this.#formats.length > 0 && { formats: this.#formats.map(storedOf) })
 		};
 		return {
@@ -1930,14 +1894,11 @@ export class Atelier {
 	): RestoreReport {
 		// Une relecture n'est jamais une étape : les réglages qu'elle repose non plus
 		const restoring = this.#restoring;
-		const restoringObjects = this.#memory.restoring;
 		this.#restoring = true;
-		this.#memory.restoring = true;
 		try {
 			return this.#restoreObjects(stored, provenances);
 		} finally {
 			this.#restoring = restoring;
-			this.#memory.restoring = restoringObjects;
 		}
 	}
 
@@ -1948,14 +1909,10 @@ export class Atelier {
 		// Q2 de la géométrie : un objet `y` (nom réservé depuis) est renommé, et
 		// les définitions qui le citent suivent — l'appelant le dit à l'élève
 		const { state, renamed } = migrateReservedNames(stored);
-		this.#memory.gridSeed = state.grid?.seed ?? newGridSeed();
 		const read = restoredFormats(state.grid?.formats ?? []);
 		this.#formats = read.formats;
-		this.items = [];
 		this.charts.clear();
 		this.#figureFrame = true;
-		this.cells.clear();
-		this.titles.clear();
 		this.#laws.clear();
 		const skipped: SkippedObject[] = [];
 		// Une mise en forme trop riche (lien forgé ou ancien) : la plus longue partie
@@ -1967,73 +1924,25 @@ export class Atelier {
 			});
 		}
 
-		// Les titres d'abord : ils appartiennent à leur colonne, nommée ou non
-		for (const [letter, title] of Object.entries(state.grid?.titles ?? {})) {
-			const column = columnOfLetter(letter);
-			if (column !== null) this.titles.set(column, title);
-		}
-
-		// Les cellules sans nom AVANT les listes, hors des colonnes qu'une liste
-		// réclame : une liste rangée sans colonne (version 1) prend alors une
-		// colonne vraiment libre, et une cellule posée sur la colonne d'une liste
-		// (état abîmé) n'a pas de propriétaire possible — la liste gagne
-		const claimed = new Set(
-			state.objects.flatMap((o) =>
-				o.kind === 'list' && o.column !== undefined ? [columnOfLetter(o.column)] : []
-			)
+		// Objets, cellules, titres et graine : la mémoire se restaure ; l'affichage
+		// de chaque objet relu se pose ici, aussitôt (jusqu'à A5)
+		skipped.push(
+			...this.#memory.restore(state, {
+				provenances,
+				restored: (stored) => {
+					// Les réglages AVANT le tracé : sinon `setPlotted` attribuerait une
+					// couleur neuve à une courbe qui avait déjà la sienne.
+					if (stored.display) this.adoptDisplay(stored.name, stored.display);
+					if (stored.sequenceDisplay)
+						this.adoptSequenceDisplay(stored.name, stored.sequenceDisplay);
+					if (stored.figureDisplay) this.adoptFigureDisplay(stored.name, stored.figureDisplay);
+					if (stored.slider) this.adoptSlider(stored.name, stored.slider);
+					if (stored.sliderShown) this.setSliderShown(stored.name, true);
+					if (stored.plotted) this.setPlotted(stored.name, true);
+					if (stored.inFigure) this.setInFigure(stored.name, true);
+				}
+			})
 		);
-		for (const [address, text] of Object.entries(state.grid?.cells ?? {})) {
-			const at = readCellName(address);
-			if (at !== null && !claimed.has(at.column)) this.cells.set(address, cellTextFromStored(text));
-		}
-
-		for (const stored of state.objects) {
-			const input: CreateInput = {
-				kind: stored.kind,
-				name: stored.name,
-				definition: stored.definition,
-				...(stored.kind === 'function' && stored.letter && { letter: stored.letter }),
-				...(stored.kind === 'function' && stored.interval && { interval: stored.interval }),
-				...(stored.kind === 'function' &&
-					stored.reciprocalOn && { reciprocalOn: stored.reciprocalOn }),
-				...(stored.kind === 'sequence' && { sequence: sequenceInputOf(stored) }),
-				// Version 1 : sans colonne, la liste prend la première libre (ordre des cartes)
-				...(stored.kind === 'list' &&
-					stored.column !== undefined && { column: columnOfLetter(stored.column) ?? undefined })
-			};
-			let attempt = input;
-			// Annuler : chaque définition relue comme elle avait été écrite
-			const provenance = provenances?.get(stored.name);
-			let result = this.create(attempt, provenance);
-			// Un ensemble refusé (lien abîmé, domaine changé) : la fonction est gardée
-			// sur son domaine — perdre f pour son intervalle serait disproportionné
-			if (!result.ok && attempt.interval !== undefined) {
-				attempt = { ...attempt, interval: undefined };
-				result = this.create(attempt, provenance);
-			}
-			// Une lettre refusée (`e`, `n`, le nom de la fonction) : la fonction est
-			// gardée en x — sa définition rangée l'est déjà (`persistence.ts`). Les
-			// relances s'ENCHAÎNENT : ensemble et lettre refusés, f reste (revue)
-			if (!result.ok && attempt.letter !== undefined) {
-				attempt = { ...attempt, letter: undefined };
-				result = this.create(attempt, provenance);
-			}
-			if (!result.ok) {
-				skipped.push({ name: stored.name, reason: result.message });
-				continue;
-			}
-			// Les réglages AVANT le tracé : sinon `setPlotted` attribuerait une
-			// couleur neuve à une courbe qui avait déjà la sienne.
-			if (stored.display) this.adoptDisplay(stored.name, stored.display);
-			if (stored.sequenceDisplay) this.adoptSequenceDisplay(stored.name, stored.sequenceDisplay);
-			if (stored.figureDisplay) this.adoptFigureDisplay(stored.name, stored.figureDisplay);
-			if (stored.slider) this.adoptSlider(stored.name, stored.slider);
-			if (stored.sliderShown) this.setSliderShown(stored.name, true);
-			if (stored.plotted) this.setPlotted(stored.name, true);
-			if (stored.inFigure) this.setInFigure(stored.name, true);
-		}
-
-		this.#memory.recomputeAll();
 		return { restored: this.items.length, skipped, renamed };
 	}
 

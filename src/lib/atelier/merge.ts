@@ -12,7 +12,8 @@
  * @module atelier/merge
  */
 
-import { Atelier, sequenceInputOf } from './atelier.svelte';
+import { Atelier } from './atelier.svelte';
+import { sequenceInputOf } from '#lib/object-memory/object-memory.ts';
 import {
 	loadAtelier,
 	migrateReservedNames,
