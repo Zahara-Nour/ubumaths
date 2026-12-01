@@ -45,6 +45,7 @@ test, ~14 000 cas (`it(`/`test(`).
 - `transforms.ts` — `mapNode`, `mapNodeTopDown`, `findNodes`, `findFirst`, `replaceNode`, `withMetadata`, `getChildren`, `cloneNode`, `countNodes`, `getDepth`, `stripUnnecessaryBrackets`
 - `visitor.ts` — `visitAST`, `transformAST`
 - `flatten.ts` — `flattenSumShallow/Deep`, `flattenProductShallow/Deep`, `unflattenSum`, `unflattenProduct`, `unflattenRelationChain`, `flipSign`
+- `comparison-backwards.ts` — `comparisonReadBackwards` : une inégalité ou un encadrement lu de droite à gauche (`3 ⩾ x > −2` → `−2 < x ⩽ 3`), pour `areEquivalent` et `checkForm` (outil n° 81)
 - `equivalence.ts`, `equivalence-core.ts` — `areEquivalent` : le **décideur** de la correction
 - `assumptions.ts` — hypothèses de l'énoncé (« x > 0 », « n entier », ADR 0012) traduites pour le décideur
 - `digit-grouping.ts` — **la** règle des espaces de groupement (BIPM : facultative jusqu'à 4 chiffres, exigée dès 5, chaque côté de la virgule à part ; `SCHOOL_MIN_DIGITS_FOR_GROUPING` = 4 pour un modèle « Espaces dès 4 chiffres »), partagée par le juge, `french-math.ts` et l'atelier
@@ -202,7 +203,9 @@ Ni `simplify` ni `pedagogical-simplify` ne sont sur ce chemin.
    notations log/exponentielle → `sortTermsAndFactorsAST` → `unifyAbsoluteOppositeAST` (somme
    entre barres premier terme positif : `|3 − x|` = `|x − 3|`, outil n° 79,
    [convention](convention-equivalence.md#valeur-absolue-de-deux-opposés--u--u-outil-n-79-2026-11-28)) ;
-4. comparaison des `toLatex` (le signe `*` et `×` sont confondus) ; cas du pourcentage.
+4. comparaison des `toLatex` (le signe `*` et `×` sont confondus ; une comparaison lue de droite
+   à gauche, `3 ⩾ x > −2` pour `−2 < x ⩽ 3`, est aussi comparée retournée :
+   `comparison-backwards.ts`, outil n° 81) ; cas du pourcentage.
 
 Chaque étape qui modifie la réponse lève sa contrainte (`strict`, `warn` ou `off`, défaut
 `warn`). L'ordre est testé par `__tests__/cosmetic-transforms.test.ts` et

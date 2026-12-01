@@ -1913,7 +1913,9 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    d'une proportion et rappel « N'oublie pas le symbole % » : [convention-equivalence.md](mathast/convention-equivalence.md)) ;
    sinon **mode exact** :
    `checkFormUnified` passe réponse et attendu dans le même pipeline de retouches cosmétiques
-   (`cosmetic-transforms.ts`) puis les compare.
+   (`cosmetic-transforms.ts`) puis les compare ; une inégalité ou un encadrement écrit à l'envers
+   (`3 ⩾ x > −2` pour `−2 < x ⩽ 3`) est comparé retourné (outil n° 81,
+   [convention](mathast/convention-equivalence.md)).
 
 **Zéros finaux** (`zeros`, décision de l'auteur du 2026-11-26) : un zéro final ne s'écrit que s'il
 dit quelque chose : arrondi, centimes, ou demandé par l'auteur. Le juge ne le signale donc pas
