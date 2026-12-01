@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.125.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.124.0...v0.125.0) (2026-12-01)
+
+### ✨ Features
+
+- **questions:** tle spé, programmes python à écrire, lot 3 intégration ([3ea09c9](https://github.com/Zahara-Nour/ubumaths/commit/3ea09c92bc5fe1b7fab3175ec234529fce45bc31))
+
+### 🐛 Bug Fixes
+
+- **deps:** plancher cross-spawn 7.1.0 (faille critique GHSA-ghv9-86vm-4v8m) ([ba8376a](https://github.com/Zahara-Nour/ubumaths/commit/ba8376a21284b4d350a5a38a93ee7146c3c0f87b))
+
+### 📚 Documentation
+
+- **ecarts:** écarts E94 à E97, rouges de la nuit du 2026-12-01 triés ([9f40fd8](https://github.com/Zahara-Nour/ubumaths/commit/9f40fd8c010987bb6905884a39a7176e9410635a))
+- **wip:** questions-tspe-programmes, lot 3 mergé ([#3539](https://github.com/Zahara-Nour/ubumaths/issues/3539)), reprendre ici ([121cd84](https://github.com/Zahara-Nour/ubumaths/commit/121cd84407533673e85dff763a15388a327c3f55))
+
 ## [0.124.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.123.0...v0.124.0) (2026-12-01)
 
 ### ✨ Features

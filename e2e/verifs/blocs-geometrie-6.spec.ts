@@ -1396,7 +1396,11 @@ function vecteursDe(instance: QuestionInstance): Record<(typeof NOMS_VECTEURS)[n
 	};
 }
 
-/** Les `n` premiers tirages (graine, instance) aux variables toutes différentes et dont u − v tient dans le repère */
+/**
+ * Les `n` premiers tirages (graine, instance) de la variation d'origine (u⃗ = AB, v⃗ = AC : les deux
+ * partent de A), aux variables toutes différentes et dont u − v tient dans le repère. Les variations
+ * ajoutées le 2026-11-29 (u⃗ = PQ, hors de A) dessinent d'autres flèches dans leur correction.
+ */
 function tiragesDistincts(
 	modele: ModeleBase,
 	n: number
@@ -1405,7 +1409,7 @@ function tiragesDistincts(
 	const vus = new Set<string>();
 	for (let seed = 1; seed <= 400 && trouves.length < n; seed++) {
 		const result = generateInstance(modele.template, seed);
-		if (!result.success) continue;
+		if (!result.success || result.instance.selectedVariationIndex !== 0) continue;
 		const v = vecteursDe(result.instance);
 		const cle = NOMS_VECTEURS.map((nom) => v[nom]).join(',');
 		const tient = Math.abs(v.xa + v.a - v.c) <= 5 && Math.abs(v.ya + v.b - v.d) <= 5;

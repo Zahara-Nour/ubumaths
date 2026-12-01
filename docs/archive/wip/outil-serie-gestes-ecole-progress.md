@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils serie-gestes-ecole (outil 112 : gestes d'école et de collège dans une série imprimée)
 date: 2026-12-01
-status: PR 1 mergée (#3525, 2026-12-01) ; PR 2 (figure à compléter) à faire
+status: clos, outil 112 livré (#3525, #3542, 2026-12-01)
 ---
 
 # Lot `serie-gestes-ecole` — outil 112
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3525._
+_Mis à jour le 2026-12-01, après #3542._
 
-- **État** : PR 1 mergée (#3525 : opération, partage, collection, monnaie, cubes, patron) · **Prochaine action** : PR 2, figure à compléter (44 modèles) : recréer le worktree `../ubumaths-wt-outil-serie-gestes-ecole` (branche `feat/outil-serie-gestes-ecole-figure`), puis corrigé en vert à partir des `solution*` de `drawing.ts` (écran) traduits pour le PDF, impression en vraie grandeur (1 unité = 1 cm, décision A), « Une construction possible » (B), figure de travail imprimée seule · **En attente de David** : rien · **Pièges en cours** : `mesurer-refus.ts` pour recompter ; la ligne 112 d'`outils-manquants.md` reste « À faire » jusqu'à la PR 2 · **Worktree / branche** : retirés après #3525
+- **État** : chantier clos, outil 112 livré (PR 1 #3525, PR 2 #3542) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : `vraie-grandeur:` et `solution:` d'une figure à compléter sont posées par la série seulement (refusées dans un modèle) · **Worktree / branche** : retirés après #3542
 
 ## Mesure (2026-12-01, base locale)
 
@@ -92,3 +92,37 @@ compléter 43, figure de travail 1).
   `operationCaseCount` (celui du générateur) ; sélecteur du test d'écran ciblé (`.cubes-geste`,
   `.patron-geste`) ; doc : `solution: oui` réservée aux corrigés de séries.
 - Mergée : #3525 (2026-12-01).
+
+## PR 2 — figure à compléter et figure de travail (2026-12-01)
+
+- `serie-automatismes.ts` : `figuresACompleter` (énoncé : `case:` retirée, `vraie-grandeur: oui` ;
+  corrigé : `solution: oui` en plus, dans l'en-tête avant `---`), `figuresDeTravail` (imprimée
+  seule, `vraie-grandeur: oui`). Refus, message à l'appui : région à colorier, codes à poser
+  (corrigé non dessiné) ; figure illisible.
+- Parseur (`construction-parser.ts`) : clés `solution: oui` (jamais avec `case:`, jamais dans une
+  figure de travail) et `vraie-grandeur: oui`, réservées aux séries.
+- Vraie grandeur limitée aux séries par `vraie-grandeur: oui` : la décision du 2026-11-12 (1 cm
+  pour « mesure AB » seulement, ailleurs réduite) reste vraie hors des séries.
+- Correction commune écran / PDF : `questions/construction/correction-steps.ts` (étapes, points,
+  noms du pavé), lue par `FigureACompleterView` et `figure-correction-typst.ts`.
+- PDF (`figure-correction-typst.ts`) : réponse en vert plein, traits de construction en tirets
+  fins, codages en vert ; pas de règle ni de rapporteur posés (l'élève a les siens) ; segment de
+  longueur donnée : son bout nommé et sa longueur écrite (sur une demi-droite tracée, le trait
+  vert ne se voyait pas). Découpé à la fenêtre (`clippedOverlay` d'`export-typst.ts`).
+- Écran : `FigureBlock` traite `solution: oui` comme `showSolution`.
+- Deux défauts trouvés par le PDF réel : (1) une figure à compléter dans un item de liste
+  sortait en code (`markdown-parser.ts`, `parseConstructionFigureContent`) ; (2) `\widehat{AOy}`
+  donnait `hat(A Oy)`, PDF en échec (`addImplicitMultiplicationSpaces`).
+- Mesure après : 23 refus sur 2 676 (programmes 22, mode B 1) ; les 44 modèles passent.
+- Vérifié : série des 44 modèles compilée (`compile-prod.mjs`), énoncé et corrigé, pages
+  regardées : figures en vraie grandeur, corrigés justes (médiatrice, cercle circonscrit,
+  triangle au compas, symétries, carré coté, angle, bissectrice, parallélogramme).
+- Tests : `serie-automatismes-figures.test.ts` (5, rouges sans le changement),
+  `figure-a-completer-corrige-typst.test.ts` (9), `typst-generator.test.ts` (`AOy`),
+  écran `serie-figures.svelte.test.ts` (2).
+- Mergée : #3542 (2026-12-01).
+- Revue (`code-reviewer`, Opus) : rien de bloquant. Repris : `solution:` et `vraie-grandeur:`
+  écrites dans un modèle sont refusées par le générateur (sinon une case impossible à l'écran,
+  ou la vraie grandeur hors série), test rouge puis vert ; noms du fond d'un pavé décalés comme
+  à l'écran (7 px). Noté : une figure à compléter dans un item de liste est désormais une figure
+  partout (avant : du code), le générateur refusant déjà ce placement dans un modèle.

@@ -23,7 +23,8 @@
  * collège (outil 112) : opération posée (carreaux vides / toute écrite), figure à colorier
  * (vide / parts grisées), collection et somme à construire (plan vide / « Une réponse
  * possible : » et la réponse au moins d'objets), assemblage de cubes et patron (à compléter /
- * `solution: oui`).
+ * `solution: oui`), figure à compléter (figure de départ en vraie grandeur / `solution: oui`,
+ * la construction attendue en vert) et figure de travail (imprimée seule).
  *
  * Formules maison (`~…~`, `~~…~~`) : converties en LaTeX AU MOMENT DE FIGER, avec les
  * fonctions déclarées par le modèle de la question (`shared.genericFunctions`). L'écran
@@ -118,6 +119,7 @@ import {
 	parseCollectionContent
 } from '#lib/ubumark/parser/collection-parser.ts';
 import { findBuildMonnaies, parseMonnaieContent } from '#lib/ubumark/parser/monnaie-parser.ts';
+import { parseFigure } from '#lib/ubumark/parser/figure-parser.ts';
 import { solutionBuild as collectionSolution } from '#lib/ubumark/utils/collection-construire.ts';
 import { solutionBuild as monnaieSolution } from '#lib/ubumark/utils/monnaie-construire.ts';
 import { toCents } from '#lib/ubumark/utils/monnaie-valeurs.ts';
@@ -1222,6 +1224,93 @@ function patronsAConstruire(modele: string, texte: string, corrige: boolean) {
 	);
 }
 
+/** Ouverture d'un bloc ```figure-a-completer ou ```figure-de-travail, citée ou en retrait comprise */
+const FIGURE_A_TRACER = /^(\s*(?:>\s*)*)```figure-(a-completer|de-travail)\s*$/;
+const CLOTURE = /^\s*(?:>\s*)*```\s*$/;
+
+/** Les figures à compléter (`travail` : de travail) d'un énoncé */
+function figuresATracer(texte: string, travail: boolean): BlocDessine[] {
+	const lignes = texte.split('\n');
+	const blocs: BlocDessine[] = [];
+	for (let i = 0; i < lignes.length; i++) {
+		const ouverture = FIGURE_A_TRACER.exec(lignes[i]);
+		if (!ouverture) continue;
+		let fin = i + 1;
+		while (fin < lignes.length && !CLOTURE.test(lignes[fin])) fin++;
+		if ((ouverture[2] === 'de-travail') === travail) {
+			blocs.push({
+				startIndex: i,
+				body: lignes.slice(i + 1, fin),
+				closed: fin < lignes.length,
+				nested: ouverture[1] !== ''
+			});
+		}
+		i = fin;
+	}
+	return blocs;
+}
+
+/** Réglages d'une figure à tracer posés par la série, dans l'en-tête (avant `---`) */
+function avecReglages(corps: readonly string[], reglages: readonly string[]): string[] {
+	const lignes = corps.filter((ligne) => !SOLUTION_LINE.test(ligne) && !VRAIE_GRANDEUR.test(ligne));
+	const separateur = lignes.findIndex((ligne) => /^\s*---\s*$/.test(ligne));
+	lignes.splice(separateur === -1 ? lignes.length : separateur, 0, ...reglages);
+	return lignes;
+}
+
+const VRAIE_GRANDEUR = /^\s*vraie-grandeur\s*:/i;
+
+/** Une figure à tracer lue : ses erreurs, ou ce que son corrigé ne sait pas dessiner */
+function figureIllisible(type: string, corps: string): string | null {
+	const lignes = ['```' + type, ...corps.split('\n'), '```'];
+	const node = parseFigure(lignes, 0, lignes.length - 1);
+	if (node.errors.length > 0) return node.errors.map((e) => e.message).join(' ; ');
+	const checks = node.construction?.checks ?? [];
+	if (checks.some((c) => c.kind === 'colorier')) return 'région à colorier : corrigé non dessiné';
+	if (checks.some((c) => c.kind === 'codes')) return 'codes à poser : corrigé non dessiné';
+	return null;
+}
+
+/**
+ * Figures à compléter (```figure-a-completer) : la figure de départ à l'énoncé, imprimée en
+ * vraie grandeur (`vraie-grandeur: oui`, décision A) ; au corrigé, `solution: oui` en plus (la
+ * construction attendue en vert, « une construction possible », décision B). Réglages dans
+ * l'en-tête, avant `---`. Une case chacune.
+ */
+function figuresACompleter(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		figuresATracer(texte, false),
+		'figure à compléter',
+		(corps) => {
+			const illisible = figureIllisible('figure-a-completer', corps.join('\n'));
+			if (illisible) return illisible;
+			const reglages = ['vraie-grandeur: oui', ...(corrige ? ['solution: oui'] : [])];
+			return { cases: 1, lignes: enBloc('figure-a-completer', avecReglages(corps, reglages)) };
+		}
+	);
+}
+
+/**
+ * Figures de travail : imprimées seules et en vraie grandeur, à l'énoncé comme au corrigé
+ * (rien n'y est noté)
+ */
+function figuresDeTravail(modele: string, texte: string) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		figuresATracer(texte, true),
+		'figure de travail',
+		(corps) => {
+			const illisible = figureIllisible('figure-de-travail', corps.join('\n'));
+			if (illisible) return illisible;
+			const lignes = avecReglages(corps, ['vraie-grandeur: oui']);
+			return { cases: 1, lignes: enBloc('figure-de-travail', lignes) };
+		}
+	);
+}
+
 /** Un choix à imprimer : taille des blocs (horloge, collection, monnaie) posée */
 function choixImprime(contenu: string): string {
 	return withChoiceMonnaieSize(withChoiceCollectionSize(withChoiceClockSize(contenu)));
@@ -1395,6 +1484,10 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	const cubesCorrige = cubesAConstruire(template.id, monnaiesCorrige.texte, true);
 	const patronsEnonce = patronsAConstruire(template.id, cubesEnonce.texte, false);
 	const patronsCorrige = patronsAConstruire(template.id, cubesCorrige.texte, true);
+	const figuresEnonce = figuresACompleter(template.id, patronsEnonce.texte, false);
+	const figuresCorrige = figuresACompleter(template.id, patronsCorrige.texte, true);
+	const travailEnonce = figuresDeTravail(template.id, figuresEnonce.texte);
+	const travailCorrige = figuresDeTravail(template.id, figuresCorrige.texte);
 
 	// Chaque case attendue doit être remplacée, ni plus ni moins (un marqueur d'une
 	// autre convention, `<<expr:…>>`, laisserait sinon une question sans case)
@@ -1424,17 +1517,19 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		collectionsEnonce.cases +
 		monnaiesEnonce.cases +
 		cubesEnonce.cases +
-		patronsEnonce.cases;
+		patronsEnonce.cases +
+		figuresEnonce.cases +
+		travailEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {
 		throw new Error(
 			`${template.id} : ${cases} case(s) dans l'énoncé pour ${instance.blanks?.length ?? 0} réponse(s) attendue(s)`
 		);
 	}
 
-	const enonce = patronsEnonce.texte
+	const enonce = travailEnonce.texte
 		.replace(PLACEHOLDER, `\\text{${BLANK_TEXT}}`)
 		.replace(TEXT_BLANK, BLANK_TEXT);
-	const corrige = patronsCorrige.texte
+	const corrige = travailCorrige.texte
 		.replace(PLACEHOLDER, (_m, i: string) => reponse(instance, Number(i), true, minDigits))
 		.replace(TEXT_BLANK, (_m, i: string) => reponse(instance, Number(i), false, minDigits));
 

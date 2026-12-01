@@ -70,7 +70,6 @@
 		isDiagonalRectangleCheck,
 		triangleMeasuresOf,
 		triangleTools,
-		type ConstructionCheck,
 		type ConstructionTool
 	} from '#lib/ubumark/types/construction.ts';
 	import {
@@ -106,14 +105,15 @@
 		type DrawnRegle
 	} from '#lib/questions/construction/answer.ts';
 	import type { Position } from '#lib/questions/construction/judge.ts';
+	import type { PointSolution } from '#lib/questions/construction/point.ts';
 	import {
-		constructionExpected,
-		constructionPositions
-	} from '#lib/questions/construction/positions.ts';
-	import type { ExpectedPoints, PointSolution } from '#lib/questions/construction/point.ts';
-	import { compositeSteps, type CompositeStep } from '#lib/questions/construction/composite.ts';
-	import { paveBackLabels } from '#lib/questions/construction/pave.ts';
-	import type { FigureShapes } from '#lib/questions/construction/symmetry.ts';
+		compositeCorrectionOf,
+		correctionPaveLabels,
+		correctionPoints,
+		correctionSteps,
+		type CorrectionFigure,
+		type CorrectionStep
+	} from '#lib/questions/construction/correction-steps.ts';
 	import {
 		SNAP_RADIUS_PX,
 		addTap,
@@ -141,7 +141,6 @@
 		solutionCircles,
 		solutionCodages,
 		solutionLines,
-		solutionPoints,
 		solutionAngle,
 		solutionBissectrices,
 		solutionRulers,
@@ -425,95 +424,37 @@
 				? node.header.grid
 				: null
 	);
+	/** La figure telle que la lit la correction (`correction-steps.ts`, commune au PDF) */
+	let correctionFigure = $derived<CorrectionFigure | null>(
+		node.construction
+			? { source: node.source, construction: node.construction, grid: Boolean(node.header.grid) }
+			: null
+	);
 	/**
 	 * Figure composée (outil n° 45) : les étapes de la correction, chacune avec ses points
 	 * (ceux construits aux étapes d'avant, du côté où l'élève a tracé) ; null sinon
 	 */
-	let compositeCorrection = $derived.by((): CompositeStep[] | null => {
-		if (!corrected || !isCompositeFigure(checks)) return null;
-		try {
-			return compositeSteps(checks, node.source, tools, objects);
-		} catch (error) {
-			// Figure qui ne se construit pas (la garde de l'auteur l'aurait refusée) : la
-			// correction d'ensemble, et l'erreur dans la console (revue)
-			console.error('Figure composée : correction impossible', error);
-			return null;
-		}
-	});
-	/** Ce que dessine la correction : la figure entière, ou chaque étape d'une figure composée */
-	interface CorrectionStep {
-		checks: ConstructionCheck[];
-		points: ReadonlyMap<string, Position>;
-		shapes: FigureShapes;
-		expected: ExpectedPoints | undefined;
-	}
-	function correctionSteps(
-		scene: FigureScene,
-		allPoints: ReadonlyMap<string, Position>
-	): CorrectionStep[] {
-		if (compositeCorrection) {
-			return compositeCorrection.map((step) => ({
-				checks: [step.check],
-				points: step.points,
-				shapes: step.shapes,
-				expected: step.expected
-			}));
-		}
-		return [
-			{
-				checks,
-				points: allPoints,
-				shapes: figureShapes(scene, node.header),
-				expected: expectedOf()
-			}
-		];
+	let compositeCorrection = $derived(
+		corrected && correctionFigure ? compositeCorrectionOf(correctionFigure, objects) : null
+	);
+	function stepsOf(scene: FigureScene, allPoints: ReadonlyMap<string, Position>): CorrectionStep[] {
+		return correctionFigure
+			? correctionSteps(
+					correctionFigure,
+					compositeCorrection,
+					allPoints,
+					figureShapes(scene, node.header)
+				)
+			: [];
 	}
 	/** Outil n° 102 : les noms des sommets du fond (F, G, H), écrits à la correction */
-	let paveLabels = $derived.by(() => {
-		const check = checks.find((c) => c.kind === 'pave');
-		if (!corrected || !check) return [];
-		try {
-			return paveBackLabels(check, constructionPositions(node.source));
-		} catch {
-			return [];
-		}
-	});
+	let paveLabels = $derived(
+		corrected && correctionFigure ? correctionPaveLabels(correctionFigure) : []
+	);
 	/** Points à placer, montrés à la correction (calculés à part : jamais aimantés) */
-	let pointSolutions = $derived.by((): PointSolution[] => {
-		if (!corrected || !checks.some((c) => c.kind === 'point' || c.kind === 'point_sur')) return [];
-		if (compositeCorrection) {
-			return compositeCorrection.flatMap((step): PointSolution[] => {
-				const { check } = step;
-				if (check.kind === 'point') {
-					return solutionPoints([check], step.expected, step.points, {
-						grid: Boolean(node.header.grid)
-					});
-				}
-				// Outil n° 85 : un nœud qui remplit la condition (`compositeSteps`)
-				const at = check.kind === 'point_sur' ? step.expected.positions.get(check.name) : undefined;
-				return at && check.kind === 'point_sur' ? [{ name: check.name, at }] : [];
-			});
-		}
-		try {
-			return solutionPoints(
-				checks,
-				constructionExpected(node.source),
-				constructionPositions(node.source),
-				{ grid: Boolean(node.header.grid) }
-			);
-		} catch {
-			// Figure qui ne se construit pas : l'erreur est celle de la figure
-			return [];
-		}
-	});
-	/** Droites et points attendus (droite à construire, lot 3) ; rien si la figure ne se construit pas */
-	function expectedOf(): ExpectedPoints | undefined {
-		try {
-			return constructionExpected(node.source);
-		} catch {
-			return undefined;
-		}
-	}
+	let pointSolutions = $derived(
+		corrected && correctionFigure ? correctionPoints(correctionFigure, compositeCorrection) : []
+	);
 	/** Curseur clavier sur le quadrillage (nœud), affiché quand la zone a le focus */
 	let cursor = $state.raw<Position | null>(null);
 
@@ -1602,7 +1543,7 @@
 			{/if}
 		{/if}
 		<!-- Figure composée (outil n° 45) : la correction de chaque étape, avec ses points -->
-		{#each correctionSteps(scene, allPoints) as step, k (k)}
+		{#each stepsOf(scene, allPoints) as step, k (k)}
 			{#if corrected}
 				<!-- Segment de longueur donnée (ou cercle de rayon donné en cm) : la règle posée en A (ou en O) -->
 				{#each solutionRulers(step.checks, step.points, step.shapes, objects) as goodRuler, i (i)}

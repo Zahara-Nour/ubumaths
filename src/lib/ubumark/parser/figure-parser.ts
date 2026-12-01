@@ -453,7 +453,7 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
  * Bloc ```figure-a-completer ou ```figure-de-travail : ses lignes propres lues à part, le reste analysé
  * comme une figure ; le texte du bloc reste celui écrit (aller-retour).
  */
-function parseConstructionBody(source: string, work: boolean): FigureNode {
+export function parseConstructionFigureContent(source: string, work: boolean): FigureNode {
 	const { figureSource, spec, errors } = readConstructionHeader(source, { work });
 	const node = parseFigureContent(figureSource, { construction: work ? 'travail' : 'a-completer' });
 	return {
@@ -471,7 +471,7 @@ export function parseFigure(lines: string[], startIndex: number, endIndex: numbe
 	const closed = endIndex > startIndex && BLOCK_END_REGEX.test(lines[endIndex]);
 	const body = lines.slice(startIndex + 1, closed ? endIndex : endIndex + 1);
 	const node = isConstructionBlockStart(lines[startIndex])
-		? parseConstructionBody(body.join('\n'), isWorkFigureBlockStart(lines[startIndex]))
+		? parseConstructionFigureContent(body.join('\n'), isWorkFigureBlockStart(lines[startIndex]))
 		: parseFigureContent(body.join('\n'));
 	if (closed) return node;
 	return {

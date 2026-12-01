@@ -24,6 +24,34 @@ _Mis à jour le 2026-11-30, après #3457 (défaut 11 : nuit morte notifiée dès
 - **Pièges en cours** : `--output=<dossier>` par lancement ; `networkidle` avant un clic après `goto` ; `locator('visible=true')` et navigation par `href` quand un lien est redessiné ; lire des éléments d'un seul coup (`evaluateAll`) après un changement de thème ; gestes à deux doigts = `Fingers` (CDP, Android) ; présence notée une fois par jour et par processus du serveur ; décor partagé en `serial`, élèves partagés sous verrou ; **brouillons d'un fichier parallèle : préfixe de titre avec le projet et `parallelIndex`, sinon l'`afterAll` d'un worker efface ceux des autres** ; `test.fail()` juste avant l'assertion de l'écart ; un agent qui a livré mais garde des lancements en fond : l'arrêter (TaskStop) ; ne JAMAIS changer l'attendu seul ; un modèle `published` sans nœud de l'arbre s'affiche dans `/automaths` sous « Non classés » : ceux que créent `questions-paquet5` et `blocs-geometrie-5` y passent le temps de leur test ; le worktree d'un paquet ne s'appelle pas `…-verifs-auto` : avant un `/reprendre`, chercher aussi `ubumaths-wt-verifs-tri-*`. Paquet 6 : `--output` efface les captures du dossier (un dossier par lancement ET par projet) ; trois agents sur le même serveur le font recharger des pages en plein test (rouges de charge, verts rejoués seuls) ; `goto` juste après une connexion → attendre `networkidle`.
 - **Worktree / branche** : aucun (celui de #3346 retiré) ; `../ubumaths-wt-nuit` est celui de la tâche de nuit, il reste.
 
+## Nuit du 1er décembre, sans WebKit (2026-12-01)
+
+- **Finie** (2 h → 4 h 28, bilan écrit, notification partie) avec `NUIT_VERIFS` sur quatre projets
+  (ordi-chrome, ordi-firefox, android, firefox-390) : sans WebKit, WindowServer ne plante plus.
+  Suspect des nuits du 29 et du 30 confirmé : WebKit de Playwright 1.65 + macOS 27.2.1.
+- **51 rouges « nouveaux »** (nouveaux face au 28 : les nuits du 29 et du 30 n'ont pas de bilan ;
+  ~100 PR mergées entre-temps). Rejoués seuls le 2026-12-01 sous ordi-chrome (port 5192) :
+  - **Tests périmés par des modèles retouchés** (corrigés, même attendu) :
+    #2472 (51192dc4 a gagné les variations u⃗ = PQ le 29 : tirages restreints à la variation 0) ;
+    #2296 2-445 (2cfae58d a gagné « by + c = 0 » et « ax + c = 0 » : la variation « a » demande
+    `a` ET `b`, sinon clic en NaN) ; #2831 (9e90342c et ed444b1d ont gagné des variations : 8
+    dessins au lieu de 7 avec la même graine) ; #2945 (variations de 204ac445 corrigées le 28 :
+    la graine 5 tire des µg, le test cherche la graine qui tire des TW).
+  - **Tests périmés par un correctif** : #2639 (l'infobulle de la grille dit le nom en texte
+    depuis V122, #3276 : le test compare au `toPlainText` du nom) ; #1577 cahier de texte (l'outil
+    108 a remplacé « Question du système » par « Série travaillée » : le test crée une série
+    « Verifs2 série 1577 » qui contient « Compléter une somme », même attendu : point « auto »).
+  - **Écarts inscrits** : E94 (#2597, schéma en barres rogné sur /demo/blocs), E95 (#1628, 7√(1/2)
+    rendu « Faux » en série, `bad_form` au juge seul), E96 (#1305, `\text{sur}` dès la frappe),
+    E97 (fonctions par morceaux : « x+1 pour x!=1,5 pour x=1 » refusé).
+  - **Base locale vieillie** (remplie vers le 2026-11-18, dates relatives au remplissage) :
+    base-locale-paquet9 ×5 (tournoi « de novembre » fini le 28, semaine du cahier passée, « Fait
+    cette semaine » vide, confirmation de parent expirée) et #1587 (les 11 Mathoux d'eleve12
+    dorment, faute d'activité récente). Rien dans le code ; question posée à David.
+  - **Charge** (verts seuls) : #1816 #1822 « Plusieurs bonnes réponses ».
+  - Déjà connus : #2046 = E93 ; Firefox « Page crashed » (#2866, #2536) et console #2978 :
+    Playwright 1.66 attendu ; #2634 Tortue, #1379, #2347 : instables connus.
+
 ## Nuits du 29 et du 30 (2026-11-30)
 
 - **Nuit du 30 morte à 2 h 38**, comme celle du 29 à 2 h 31 : WindowServer abandonne (`abort()` dans

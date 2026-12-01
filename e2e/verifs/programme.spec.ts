@@ -44,6 +44,8 @@ const STUDENTS = {
 	sixth: 'eleve20@local.test'
 } as const;
 const CLASS_NAME = 'Verifs2 5e';
+/** Série de 5e travaillée en classe (#1577, outil 108) : « Compléter une somme » seule */
+const SERIES_TITLE = 'Verifs2 série 1577';
 const SCHOOL_ID = '05668b78-e4d2-4d85-85b6-183e75d24204';
 /** Séances dans l'année scolaire 2026-2027 (la date du jour est en novembre 2026) */
 const DATES = {
@@ -117,6 +119,7 @@ async function cleanup(): Promise<void> {
 		[CLASS_NAME]
 	);
 	await sql(`delete from classes where name = $1`, [CLASS_NAME]);
+	await sql(`delete from series where created_by = $1 and title = $2`, [TEACHER_ID, SERIES_TITLE]);
 	await sql(`delete from exercises where created_by = $1 and source = 'verifs2'`, [TEACHER_ID]);
 }
 
@@ -146,6 +149,14 @@ test.beforeAll(async () => {
 		[CLASS_NAME, SCHOOL_ID]
 	);
 	classId = created[0].id;
+	await sql(
+		`insert into series (title, grade, items, created_by) values ($1, '5', $2::jsonb, $3)`,
+		[
+			SERIES_TITLE,
+			JSON.stringify([{ templateId: COMPLETER_UNE_SOMME, quantity: 1, delay: 0 }]),
+			TEACHER_ID
+		]
+	);
 	for (const date of Object.values(DATES)) {
 		await sql(
 			`insert into class_journal_entries (class_id, entry_date, lesson_content, is_published)
@@ -367,23 +378,19 @@ test('#1577 — élève, deck « Programme » : sous chaque carte « Notion : �
 	await student.context().close();
 });
 
-test('#1577 — prof, cahier de texte : une séance qui cite une question taguée allume son point neuf', async ({
+test('#1577 — prof, cahier de texte : une séance qui cite une série dont une question est taguée allume son point neuf', async ({
 	page
 }) => {
 	test.setTimeout(120_000);
 	await login(page, TEACHER.email, TEACHER.password);
-	// « Compléter une somme » (5e) est taguée 5-045
+	// « Compléter une somme » (5e) est taguée 5-045. Depuis l'outil 108 (2026-12-01), une séance
+	// ne cite plus une question seule : elle cite la série travaillée qui la contient.
 	expect(await coveredRows(DATES.question, equationPoint.id)).toHaveLength(0);
 	await open(page, cahierUrl(DATES.question));
-	await page.getByRole('combobox', { name: /^Question du système/ }).click();
-	await page
-		.getByRole('option', { name: /^Compléter une somme \(niv\./ })
-		.first()
-		.click();
-	await page
-		.locator('div.flex.gap-2', { has: page.getByRole('combobox', { name: /Question/ }) })
-		.getByRole('button')
-		.click();
+	const seriesPicker = page.getByRole('combobox', { name: /^Série travaillée/ });
+	await seriesPicker.click();
+	await page.getByRole('option', { name: SERIES_TITLE, exact: true }).click();
+	await page.locator('div.flex.gap-2', { has: seriesPicker }).getByRole('button').click();
 	await expect
 		.poll(async () => (await coveredRows(DATES.question, equationPoint.id)).map((r) => r.source))
 		.toEqual(['auto']);

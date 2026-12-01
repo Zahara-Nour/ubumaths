@@ -1,0 +1,47 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > méthode des rectangles",
+		"point": "TSPE-500"
+	},
+	"title": "Programmer l'algorithme de Brouncker pour ln 2 en Python",
+	"description": "Écrire en Python la somme de Brouncker, un seuil de précision et la liste des sommes",
+	"grades": ["T_SPE"],
+	"level": 6,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "La somme de Brouncker $S_n = \\dfrac{1}{1 \\times 2} + \\dfrac{1}{3 \\times 4} + \\dfrac{1}{5 \\times 6} + \\ldots + \\dfrac{1}{(2n - 1) \\times 2n}$ converge vers $\\ln 2$ ; elle est croissante, donc $S_n < \\ln 2$.\n\nÉcris la fonction `brouncker(n)` qui renvoie $S_n = \\displaystyle\\sum_{k=1}^{n} \\dfrac{1}{(2k - 1) \\times 2k}$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: brouncker\ndepart: |\n  def brouncker(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def brouncker(n):\n      s = 0\n      for k in range(1, n + 1):\n          s = s + 1 / ((2 * k - 1) * (2 * k))\n      return s\nessais: brouncker(1) ; brouncker(2) ; brouncker(10) ; brouncker(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`k` va de $1$ à $n$ : `range(1, n + 1)`, et on ajoute `1 / ((2 * k - 1) * (2 * k))`.",
+					"Les parenthèses autour du produit sont indispensables : `1 / (2 * k - 1) * (2 * k)` multiplierait par $2k$ au lieu de diviser."
+				]
+			},
+			"hint": "Pour $k = 1$, le terme vaut $\\dfrac{1}{1 \\times 2}$ ; pour $k = 2$, $\\dfrac{1}{3 \\times 4}$."
+		},
+		{
+			"statement": "La somme de Brouncker $S_n = \\dfrac{1}{1 \\times 2} + \\dfrac{1}{3 \\times 4} + \\dfrac{1}{5 \\times 6} + \\ldots + \\dfrac{1}{(2n - 1) \\times 2n}$ converge vers $\\ln 2$ ; elle est croissante, donc $S_n < \\ln 2$.\n\nÉcris la fonction `seuil(p)` qui renvoie le plus petit entier $n$ tel que $\\ln 2 - S_n < 10^{-p}$ (avec $S_0 = 0$). En Python, $\\ln 2$ s'écrit `log(2)` et $10^{-p}$ s'écrit `10**(-p)`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  from math import log\n\n  def seuil(p):\n      n = 0\n      s = 0\n      while ...:\n          ...\n      return n\nsolution: |\n  from math import log\n\n  def seuil(p):\n      n = 0\n      s = 0\n      while log(2) - s >= 10**(-p):\n          n = n + 1\n          s = s + 1 / ((2 * n - 1) * (2 * n))\n      return n\nessais: seuil(0) ; seuil(1) ; seuil(2) ; seuil(4)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Tant que `log(2) - s >= 10**(-p)`, on passe au rang suivant (`n = n + 1`) et on ajoute le terme `1 / ((2 * n - 1) * (2 * n))`.",
+					"Comme $S_n < \\ln 2$, l'écart $\\ln 2 - S_n$ est positif : pas besoin de valeur absolue."
+				]
+			},
+			"hint": "Si on ajoute le terme avant d'augmenter `n`, il faut l'écrire avec $n + 1$."
+		},
+		{
+			"statement": "La somme de Brouncker $S_n = \\dfrac{1}{1 \\times 2} + \\dfrac{1}{3 \\times 4} + \\dfrac{1}{5 \\times 6} + \\ldots + \\dfrac{1}{(2n - 1) \\times 2n}$ converge vers $\\ln 2$ ; elle est croissante, donc $S_n < \\ln 2$.\n\nÉcris la fonction `sommes(n)` qui renvoie la liste $[S_1, S_2, \\ldots, S_n]$ des $n$ premières sommes. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: sommes\ndepart: |\n  def sommes(n):\n      s = 0\n      L = []\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def sommes(n):\n      s = 0\n      L = []\n      for k in range(1, n + 1):\n          s = s + 1 / ((2 * k - 1) * (2 * k))\n          L.append(s)\n      return L\nessais: sommes(1) ; sommes(3) ; sommes(20)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"À chaque tour, on ajoute le terme à la somme (`s = s + 1 / ((2 * k - 1) * (2 * k))`), puis on range la somme dans la liste : `L.append(s)`.",
+					"La liste reçoit la **somme** $S_k$, pas le terme ajouté."
+				]
+			},
+			"hint": "On met à jour `s` avant de la ranger dans la liste."
+		}
+	]
+}
