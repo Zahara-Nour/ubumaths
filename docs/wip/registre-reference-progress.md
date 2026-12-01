@@ -2576,7 +2576,7 @@ Les quatre recommandations sont prises : (1) premier rang 0, sauf terme inexista
   (`a := 2`, `u(n) = a n` : refus et réponse sur ℝ au registre) ; suite constante (`S = ℝ` au
   registre) ; premier rang ≠ 0 écrit (`2 ≤ n ≤ 10`) et dit en note ; l'Atelier ne retombe plus
   sur ℝ quand les rangs ne répondent pas (`n^2 > 1000000` → `S = ∅` avant, refus maintenant, des
-  deux côtés) ; palier au sommet ; `10^(-n)` ; refus de `u(15)` en moins de 300 ms.
+  deux côtés) ; palier au sommet ; `10^(-n)` ; refus de `u(15)` vite (borne du test portée de 300 ms à 3 s le 2026-12-01 : 871 ms mesurés dans la suite complète, machine chargée).
 - **À l'écran** (Chrome, lien du tailnet, Atelier) : `.variations w` de `n^2-5n`, `.résoudre
 w(n) < 0` → `1 ≤ n ≤ 4`, `t(12)` → `≈ 1,04438888141315 × 10^1233`, `t(500)` → « trop grand
   pour être calculé », `w(n) = 0` → note « w est remplacée (elle valait n^2-5n). ». Deux défauts

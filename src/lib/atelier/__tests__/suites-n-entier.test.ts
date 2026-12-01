@@ -507,7 +507,7 @@ describe('revue 10 : un terme hors de portée se refuse vite', () => {
 		expectBoth('u(15)', ['u(n+1) = u(n)^2/3 + 1/7', 'u(0) = 5'], {
 			refus: 'u(15) est trop grand pour être calculé.'
 		});
-		expect(Date.now() - start).toBeLessThan(300);
+		expect(Date.now() - start).toBeLessThan(3000);
 	});
 });
 
