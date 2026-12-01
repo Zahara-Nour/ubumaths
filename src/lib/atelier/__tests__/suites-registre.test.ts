@@ -425,3 +425,87 @@ describe('revue', () => {
 		});
 	});
 });
+
+// =============================================================================
+// V159 — les termes d'une récurrence, exacts tant que c'est possible
+// =============================================================================
+
+describe('V159 — termes d’une récurrence en valeur exacte', () => {
+	const DOUBLE = ['u(n+1) = 2u(n) avec u(0) = 1'];
+	const TIERS = ['u(n+1) = u(n)/3 avec u(0) = 1'];
+	const DECIMALE = ['u(n+1) = 0,5u(n)+3 avec u(0) = 3'];
+	const RACINE = ['u(n+1) = \\sqrt{u(n)+2} avec u(0) = 1'];
+	const LOGISTIQUE = ['u(n+1) = 3,7u(n)(1-u(n)) avec u(0) = 0,5'];
+
+	it('un grand entier garde tous ses chiffres', () => {
+		expect(registre('u(60)', DOUBLE).reponse).toBe('1152921504606846976');
+		expect(latexOf(atelier('u(60)', DOUBLE))).toBe('1152921504606846976');
+	});
+
+	it('une fraction reste une fraction', () => {
+		expect(registre('u(2)', TIERS).reponse).toBe('\\dfrac{1}{9}');
+		expect(latexOf(atelier('u(2)', TIERS))).toBe('\\dfrac{1}{9}');
+		expect(registre('u(2)+1', TIERS).reponse).toBe('\\dfrac{10}{9}');
+		expect(latexOf(atelier('u(2)+1', TIERS))).toBe('\\dfrac{10}{9}');
+	});
+
+	it('un premier terme en fraction (registre)', () => {
+		expect(registre('u(2)', ['u(n+1) = 2u(n) avec u(0) = 1/3']).reponse).toBe('\\dfrac{4}{3}');
+	});
+
+	it('une suite écrite en décimaux répond un décimal exact, sans ≈', () => {
+		expect(registre('u(5)', DECIMALE).reponse).toBe('5{,}90625');
+		expect(latexOf(atelier('u(5)', DECIMALE))).toBe('5{,}90625');
+	});
+
+	it('sans valeur exacte (racine), la réponse est dite ≈', () => {
+		expect(registre('u(3)', RACINE).reponse).toBe('\\approx 1{,}98288972274762');
+		const read = atelier('u(3)', RACINE);
+		expect(latexOf(read)).toBe('\\approx 1{,}98288972274762');
+		expect(read.result.kind === 'calcul' && read.result.alternative).toBeFalsy();
+	});
+
+	it('un terme approché mêlé à une fraction : le décimal, pas une fraction de flottants', () => {
+		expect(registre('u(3)+1/3', RACINE).reponse).toBe('\\approx 2{,}3162');
+		expect(latexOf(atelier('u(3)+1/3', RACINE))).toBe('\\approx 2{,}3162');
+		expect(registre('u(3) > 1', RACINE).reponse).toBe('\\text{vrai}');
+	});
+
+	it('exact trop long (plus de 1 000 caractères) : valeur approchée, dite ≈', () => {
+		expect(registre('u(20)', LOGISTIQUE).reponse).toMatch(/^\\approx 0{,}\d+$/);
+		expect(latexOf(atelier('u(20)', LOGISTIQUE))).toMatch(/^\\approx 0{,}\d+$/);
+	});
+
+	it('un test d’égalité se décide sur la valeur exacte', () => {
+		expect(registre('u(2) = 1/9', TIERS).reponse).toBe('\\text{vrai}');
+	});
+});
+
+// =============================================================================
+// La note de redéfinition (décision de David, 2026-12-01)
+// =============================================================================
+
+describe('`f(x) = 0` quand f existe : f est remplacée, et la réponse le dit', () => {
+	function note(line: string, setup: readonly string[]): string | undefined {
+		const engine = new WebReplEngine();
+		for (const s of setup) engine.executeTyped(resolveCommand(s));
+		const result = engine.executeTyped(resolveCommand(line));
+		expect(result.success).toBe(true);
+		return result.note;
+	}
+
+	it('dit ce que f valait et comment résoudre', () => {
+		expect(note('f(x) = 0', ['f(x) = x^2'])).toBe(
+			'f est remplacée (elle valait x^2). Pour résoudre : .résoudre f(x) = 0'
+		);
+	});
+
+	it('f est bien remplacée : la ligne n’est pas lue comme une équation', () => {
+		expect(registre('f(3)', ['f(x) = x^2', 'f(x) = 0']).reponse).toBe('0');
+	});
+
+	it('pas de note à la première définition, ni quand la même est retapée', () => {
+		expect(note('f(x) = x^2', [])).toBeUndefined();
+		expect(note('f(x) = x^2', ['f(x) = x^2'])).toBeUndefined();
+	});
+});
