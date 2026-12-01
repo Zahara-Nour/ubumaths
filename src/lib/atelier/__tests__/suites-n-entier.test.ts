@@ -219,8 +219,9 @@ describe('V-F : signe de la différence non trouvé, la fonction est monotone', 
 		const from1 = sequenceVariations('u', body, 1);
 		expect(from1.ok && from1.note).not.toContain('↦');
 		const from3 = sequenceVariations('u', body, 3);
-		expect(from3.ok && from3.note).toContain(
-			'x ↦ ln(x)/x est décroissante sur [3 ; +∞[, donc u est décroissante.'
+		// u(2) existe : la phrase ne dit pas le contraire
+		expect(from3.ok && from3.note).toBe(
+			'u est étudiée à partir du rang 3. x ↦ ln(x)/x est décroissante sur [3 ; +∞[, donc u est décroissante. Limite en +∞ : 0.'
 		);
 	});
 });

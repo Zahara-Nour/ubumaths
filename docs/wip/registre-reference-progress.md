@@ -9,16 +9,12 @@ status: PR « n entier » mergée (#3540) ; ensuite .variations par la fonction,
 _Mis à jour le 2026-12-01, après #3540, PR suivante en cours (non poussée)._
 
 - **État** : PR « n entier » mergée (#3540), pas déployée (aucun `deploy:prod` demandé).
-  PR « .variations par la fonction » : code, tests (`suites-n-entier.test.ts`, 79 verts),
-  doc `docs/systeme/mathast/README.md`, test d'écran `atelier-suites-ecriture.spec.ts`
-  commités sur la branche, **PAS poussés, PR pas ouverte** ; 10 264 tests Atelier + registre
-  verts, `check:incremental` à 0. Détail : section « PR « .variations par la fonction » » en bas.
-- **Prochaine action** : (1) lire le rapport du `code-reviewer` Opus lancé le 2026-12-01 sur
-  la branche (s'il est perdu, le relancer : chercher une conclusion FAUSSE du second chemin) et
-  corriger ; supprimer son dossier jetable `src/lib/mathAST/cli/core/__sonde__/` s'il traîne ;
-  (2) TOUTE la suite serveur, `pnpm types:cliquet`, `pnpm docs:check-a-jour --depuis
-origin/main` ; (3) un seul push, PR, `pnpm pr:merger` ; (4) dire à David les 3 écarts de la
-  section du bas. Ensuite `pnpm math` (étape 4).
+  PR « .variations par la fonction » : code, tests, doc, test d'écran, revue Opus faite et
+  corrigée, suite serveur complète verte ; poussée, PR ouverte, `pnpm pr:merger` lancé.
+  Détail : section « PR « .variations par la fonction » » en bas.
+- **Prochaine action** : vérifier que la PR est `MERGED` (sinon corriger la CI), réécrire ce
+  bloc, inscrire l'écart `2^n/n^100` (`.variations` ne rend pas la main) sur `main`. Ensuite
+  `pnpm math` (étape 4).
 - **En attente de David** : rien.
 - **Inscrits, non pris** : V161 ; V162 (`1/n < 0,01` : refusée des deux côtés maintenant, la
   réponse juste manque). **Vus, non touchés, dits à David** : `.fns` ne liste pas les
@@ -2622,3 +2618,13 @@ Second chemin validé par David le 2026-12-01 (point (b) ci-dessus), `functionCo
   produit s'écrit `x*ln(x)` dans la note.
 - **À l'écran** : `e2e/verifs/atelier-suites-ecriture.spec.ts` (réponse, note, refus de
   `sqrt(n) - n`) ; capture lue pour `ln(n) - n`.
+- **`code-reviewer` Opus** (~190 formules sondées, 22 conclusions par la fonction, toutes
+  justes ; domaines troués, valeurs absolues, parties entières, sinus : refusés). Corrigés
+  d'après elle : phrase fausse « u(2) n'existe pas » quand le rang de départ de la carte dépasse
+  le premier terme (défaut déjà sur `main`, pour toute `.variations` de suite) → « u est étudiée
+  à partir du rang 3. » ; les morceaux doivent aller du premier rang à +∞.
+- **Vu, non touché, à dire à David** : `.variations` de `2^n/n^100` ne rend pas la main (plus
+  de 2 min). L'étude de fonction y prend 35 ms : le blocage est avant le second chemin, dans la
+  différence ou son signe, donc déjà sur `main` depuis #3540. À inscrire aux écarts.
+- **Suite serveur complète** : 75 216 verts, 2 tests chronométrés tombés sous charge, verts
+  rejoués seuls ; `types:cliquet` tenu.

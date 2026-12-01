@@ -59,7 +59,11 @@ import { readableText } from '../../variations/display';
 import { computeDomain } from '../../domain/compute';
 import { studyDomain } from '../../domain/study';
 import { formatInterval } from '../../domain/format';
-import { endpointToNumber, isInfiniteEndpoint } from '#lib/math/intervals/endpoint.ts';
+import {
+	endpointToNumber,
+	isInfiniteEndpoint,
+	isPositiveInfinityEndpoint
+} from '#lib/math/intervals/endpoint.ts';
 import { rationalToNode } from '../../common/numeric';
 
 // =============================================================================
@@ -129,7 +133,12 @@ export function sequenceVariations(name: string, body: MathNode, startsAt = 0): 
 		};
 	}
 	const limit = limitSentence(name, body);
-	const note = [studiedFromSentence(name, first), said, limit]
+	// Rang de départ de la carte au-delà du premier terme : u(first − 1) existe
+	const studiedFrom =
+		first === defined
+			? studiedFromSentence(name, first)
+			: `${name} est étudiée à partir du rang ${first}.`;
+	const note = [studiedFrom, said, limit]
 		.filter((sentence): sentence is string => sentence !== null)
 		.join(' ');
 	// Par la fonction : la réponse est la fonction, pas une différence qui ne conclut pas
@@ -484,7 +493,12 @@ function functionConclusion(
 	}
 	const kept = pieces.filter((piece) => !isZeroAt(piece, first));
 	const [firstPiece] = kept;
-	if (firstPiece === undefined) return null;
+	const lastPiece = kept.at(-1);
+	if (firstPiece === undefined || lastPiece === undefined) return null;
+	// Les morceaux vont du premier rang à +∞ : jamais une conclusion sur une partie
+	const { lower } = firstPiece.interval;
+	if (isInfiniteEndpoint(lower.value) || endpointToNumber(lower.value) !== first) return null;
+	if (!isPositiveInfinityEndpoint(lastPiece.interval.upper.value)) return null;
 	const direction = firstPiece.monotonicity;
 	if (direction !== 'increasing' && direction !== 'decreasing') return null;
 	const expectedSign = direction === 'increasing' ? 'positive' : 'negative';
