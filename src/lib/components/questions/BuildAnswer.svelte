@@ -274,7 +274,9 @@
 	{:else}
 		<!-- Le repère avec la flèche juste (et la construction d'une somme), sans `tracer:` -->
 		{@const vector = spec.vecteur!}
-		{@const arrow = vector.coords ? solutionVector(spec, vector.coords, null, vector.origin) : null}
+		{@const arrow = vector.coords
+			? solutionVector(spec, vector.coords, null, vector.origin, vector.end)
+			: null}
 		{@const construction =
 			arrow && vector.terms
 				? constructionTraces(spec, vector.terms, arrow.from).map((t) => ({

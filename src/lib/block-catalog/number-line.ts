@@ -105,7 +105,7 @@ export const numberLineEntry: BlockCatalogEntry = {
 						'début ; fin ; step pas, puis major n et labels a, b si besoin (zoom: 12.4 ; 12.5 ; step 0.01)',
 					defaultValue: 'aucun',
 					description:
-						'Une droite agrandie sous la précédente, reliée par deux pointillés au morceau qu’elle agrandit. Début et fin sur des graduations de la droite du dessus ; une ligne zoom: par zoom, 4 au plus, chacun dans le précédent. Sans labels, aucun nombre écrit : l’élève les retrouve. Les points se dessinent sur toutes les droites où ils tombent. Ni placer:, ni representer:, ni graduer:, ni segments:, ni scale: log avec un zoom.'
+						'Une droite agrandie sous la précédente, reliée par deux pointillés au morceau qu’elle agrandit. Début et fin sur des graduations de la droite du dessus ; une ligne zoom: par zoom, 4 au plus, chacun dans le précédent. Sans labels, aucun nombre écrit : l’élève les retrouve. Les points se dessinent sur toutes les droites où ils tombent. Avec placer:, l’élève pose son point sur le dernier zoom. Ni representer:, ni graduer:, ni segments:, ni scale: log avec un zoom.'
 				}
 			]
 		},
@@ -248,6 +248,21 @@ export const numberLineEntry: BlockCatalogEntry = {
 			source: fence('line', 'start: 0', 'end: 20', 'step: 1', 'labels: 0, 10, 20', 'placer: 7'),
 			explanation:
 				'Dans une question, l’élève pose son point ; la réponse est juste s’il est sur 7. La consigne (« Place le nombre 7. ») va dans l’énoncé, au-dessus.'
+		},
+		{
+			title: 'Placer au millième grâce aux zooms (question)',
+			source: fence(
+				'line',
+				'start: 12',
+				'end: 13',
+				'step: 0.1',
+				'labels: 12, 13',
+				'zoom: 12.4 ; 12.5 ; step 0.01',
+				'zoom: 12.47 ; 12.48 ; step 0.001',
+				'placer: 12.473'
+			),
+			explanation:
+				'L’élève pose son point sur le dernier zoom, la seule droite assez fine ; la réponse est juste s’il est sur 12,473. Le point doit tomber sur une graduation du dernier zoom.'
 		},
 		{
 			title: 'Représenter les solutions d’une inéquation (question)',

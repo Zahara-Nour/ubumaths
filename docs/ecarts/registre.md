@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V161 · L143 · M60 · C44 · D46 · T38 · E93
+Derniers numéros : V162 · L143 · M60 · C44 · D46 · T38 · E93
 
 ## Écarts
 
@@ -392,3 +392,4 @@ Derniers numéros : V161 · L143 · M60 · C44 · D46 · T38 · E93
 - ~~V159 · bug visible · mathAST · les termes d'une suite récurrente sont calculés en flottants et montrés comme exacts : u(n+1) = 2u(n), u(0) = 1, « u(60) » répond 1152921504606850000 au lieu de 1152921504606846976, sans ≈ (registre et Atelier, antérieur ; relevé à la revue de #3511, 2026-12-01) · preuve : à la main · à faire~~ · clos le 2026-12-01 (#3516)
 - V160 · bug visible · mathAST · une suite récurrente dont un terme est fini mais trop grand pour un flottant est dite divergente : u(n+1) = u(n)^2, u(0) = 2, « u(12) » (un entier de 1 234 chiffres) répond « n'est pas un nombre fini : la suite diverge » au lieu d'une écriture scientifique (registre et Atelier, antérieur ; relevé à la revue de #3516, 2026-12-01) · preuve : à la main · à faire
 - V161 · bug visible · atelier · dans l'Atelier, une récurrence écrite avec un produit sans signe après une puissance, « u(n+1) = (-1)^n u(n) + 2^n », crée la carte puis « u(3) » répond « u est mal définie (sa ligne est en erreur) » ; avec « * » elle répond 5, et le registre lit les deux écritures (relevé le 2026-12-01, chantier registre-reference) · preuve : à la main · à faire
+- V162 · bug visible · atelier · avec u(n) = 1/n, « .résoudre u(n) < 0,01 » répond S = ]-∞ ; 0[ dans l'Atelier (il manque ]100 ; +∞[, sortie texte vide) et est refusée au registre (relevé à la sonde de la PR « n entier », registre-reference, 2026-12-01) · preuve : à la main · à faire
