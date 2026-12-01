@@ -2,6 +2,54 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.127.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.126.0...v0.127.0) (2026-12-01)
+
+### ✨ Features
+
+- **atelier:** « ; » sépare les morceaux d'une fonction par morceaux ([874d7a9](https://github.com/Zahara-Nour/ubumaths/commit/874d7a9b6e48d3e08ac35bbb578471535c68385a))
+- **questions:** automatismes du lycée, géométrie : rangement, contenu des publiés, niveau ([b94081c](https://github.com/Zahara-Nour/ubumaths/commit/b94081c7ac55468cc494cbdf0615a592cc434b73))
+- **questions:** automatismes-lycee-statistiques, gros lot (3 neufs, 18 variations de 12 publiés) ([2be8027](https://github.com/Zahara-Nour/ubumaths/commit/2be80270433c775cff7b3f30ffee710bbe020f1f))
+- **referentiel:** renvois 2-371, 2-479 aux six listes d'automatismes ([bdd48bf](https://github.com/Zahara-Nour/ubumaths/commit/bdd48bfd9aac070b24f9f7de80f3a58628aebd58))
+- **series:** script des series d'un chapitre, rattachees au modele et publiees ([8273e50](https://github.com/Zahara-Nour/ubumaths/commit/8273e50f4cedb24060bcd78d5aecf548082c4778))
+
+### 🐛 Bug Fixes
+
+- **atelier:** le renommage de lettre écrit les morceaux avec « ; » ([4fa53a0](https://github.com/Zahara-Nour/ubumaths/commit/4fa53a0c01f6199fcb2f71c39acf0f9adace74dc))
+- **questions:** automatismes-lycee-statistiques, corrections de la revue et de l'écran ([dc1c175](https://github.com/Zahara-Nour/ubumaths/commit/dc1c17504f53600b976447bca5f86a317fe04813))
+- **questions:** géométrie, commentaire de la migration des niveaux ([052dcb8](https://github.com/Zahara-Nour/ubumaths/commit/052dcb8a3f2bb2904d6324dc0ce0abb24609ad3c))
+- **series:** reprise sure du script des series de chapitre ([512d334](https://github.com/Zahara-Nour/ubumaths/commit/512d334b0d0301fdca3af7f1892bf5efa2e1efe7))
+
+### 📚 Documentation
+
+- **atelier:** grapheur.md et statistiques.md inchangées par la pochette ([e29521b](https://github.com/Zahara-Nour/ubumaths/commit/e29521b544a4abae7ec9958e20d4ad0299469aad))
+- **atelier:** unité d'angle dans le rangement prêté (ADR 0048), pochette dans CONTEXT.md ([3947972](https://github.com/Zahara-Nour/ubumaths/commit/3947972094a0fd4200245417edb622d5b1fe142f))
+- **wip:** automatismes-lycee-geometrie clos, journal archivé, outil n° 81 ([17457e8](https://github.com/Zahara-Nour/ubumaths/commit/17457e8bc1e69e629a096b0abe34c807fe08ab52))
+- **wip:** automatismes-lycee-geometrie, [#3571](https://github.com/Zahara-Nour/ubumaths/issues/3571) mergée, rangement ouvert ([60d0cf9](https://github.com/Zahara-Nour/ubumaths/commit/60d0cf9448d4a487a085986432be4da497e12ca9))
+- **wip:** automatismes-lycee-geometrie, bloc publié, réservations levées ([f7ab535](https://github.com/Zahara-Nour/ubumaths/commit/f7ab535030d419cd35920f2113889d19542b85bc))
+- **wip:** automatismes-lycee-statistiques, bloc réservé ([2adf487](https://github.com/Zahara-Nour/ubumaths/commit/2adf487ce3d582a20d668f5d6be65044c35a27d1))
+- **wip:** automatismes-lycee-statistiques, douze publiés réservés ([2befc56](https://github.com/Zahara-Nour/ubumaths/commit/2befc568f41215b6a40cb1b783087b6219fe7745))
+- **wip:** automatismes-lycee-statistiques, gros lot revu et essayé, outil n° 84 ([2600c82](https://github.com/Zahara-Nour/ubumaths/commit/2600c8232eaa0a211d51d6f2256b48b7c60e09ce))
+- **wip:** automatismes-lycee-statistiques, journal et relevé ([c10896e](https://github.com/Zahara-Nour/ubumaths/commit/c10896e23aaca01fc8651da5572fa5add926217c))
+- **wip:** automatismes-lycee-statistiques, phase 0 validée, PR de référentiel ([5acd140](https://github.com/Zahara-Nour/ubumaths/commit/5acd140bcfdd1c1df2f6697ea25a1ce46bd5121f))
+- **wip:** automatismes-lycee-statistiques, renvois en prod, gros lot commencé ([15ca815](https://github.com/Zahara-Nour/ubumaths/commit/15ca81531f9a8bb191f8223b3bfc86a798bee19e))
+- **wip:** automatismes-lycee-statistiques, reprendre ici après [#3580](https://github.com/Zahara-Nour/ubumaths/issues/3580) ([1ba530f](https://github.com/Zahara-Nour/ubumaths/commit/1ba530f1a61cb4ccbc3eb7d644c6f02c909fcb9d))
+- **wip:** automatismes-lycee-statistiques, structure tranchée et phase 0 ([c9634ef](https://github.com/Zahara-Nour/ubumaths/commit/c9634ef069efda1673912fd803af93e272b5888a))
+- **wip:** bilan-chapitre, en prod (0.126.0) ([c82ae85](https://github.com/Zahara-Nour/ubumaths/commit/c82ae8516a43645ec15f71e5aa1c06e0da12f6ac))
+- **wip:** bilan-chapitre, go de David pour le script des 22 series ([4b3398f](https://github.com/Zahara-Nour/ubumaths/commit/4b3398f8011b5fa0752568ee8840379efa114357))
+- **wip:** bilan-chapitre, script des series merge ([#3576](https://github.com/Zahara-Nour/ubumaths/issues/3576)) ([5c87ca8](https://github.com/Zahara-Nour/ubumaths/commit/5c87ca84ef005720e7fe74caf9b7888f8f6c255c))
+- **wip:** calculatrice, contenu de Calculs, exact et approche ([a22c7f4](https://github.com/Zahara-Nour/ubumaths/commit/a22c7f47d57d9627d9f02e1e062ea48024e23f28))
+- **wip:** calculatrice, contenu de Fonctions au lycee ([d2620b0](https://github.com/Zahara-Nour/ubumaths/commit/d2620b0729eef7c1f94729908b04dcb2e34ebe45))
+- **wip:** calculatrice, contenu de Hasard ([f6f9309](https://github.com/Zahara-Nour/ubumaths/commit/f6f9309055b6f1d7cd50d4793785fb8f378c1897))
+- **wip:** calculatrice, contenu de Statistiques ([fb3b97a](https://github.com/Zahara-Nour/ubumaths/commit/fb3b97ae86ca246294d119838a7c19d66f6f70a5))
+- **wip:** calculatrice, contenu de Suites ([f061fb4](https://github.com/Zahara-Nour/ubumaths/commit/f061fb4cd3e5a8988fe022d2fd8562d221e596a7))
+- **wip:** outils-manquants, n° 82 et 83 (barres empilées, second axe vertical) ([a19a336](https://github.com/Zahara-Nour/ubumaths/commit/a19a336098617ae2b8254aec31b85645db46091e))
+- **wip:** registre-reference, PR du séparateur des morceaux ouverte ([1690a79](https://github.com/Zahara-Nour/ubumaths/commit/1690a7961b51676f4b6617ae1a5b4577e539d037))
+- **wip:** registre-reference, reprendre ici après [#3574](https://github.com/Zahara-Nour/ubumaths/issues/3574) ([fd36481](https://github.com/Zahara-Nour/ubumaths/commit/fd36481f6f2d866883e7615af76dae4e46ff9050))
+- **wip:** registre-reference, reprendre ici après [#3578](https://github.com/Zahara-Nour/ubumaths/issues/3578) (A5) ([8d51c92](https://github.com/Zahara-Nour/ubumaths/commit/8d51c92ebaab4bf82f638c536d6e8c5c6137dfd2))
+- **wip:** registre-reference, reprendre ici après [#3582](https://github.com/Zahara-Nour/ubumaths/issues/3582) (A6) ([256b398](https://github.com/Zahara-Nour/ubumaths/commit/256b3980f484f8b024c7f94caeddedcb6ee1de64))
+- **wip:** registre-reference, reprendre ici en cours de PR A6 ([e3e386b](https://github.com/Zahara-Nour/ubumaths/commit/e3e386b73c26fe7db61669d4aa3d9b16357ae1f5))
+- **wip:** registre-reference, revue et vérifications de la PR A6 ([d7cfa58](https://github.com/Zahara-Nour/ubumaths/commit/d7cfa588c7a2fece4a9519597bc5d7bbfc83c76e))
+
 ## [0.126.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.125.0...v0.126.0) (2026-12-01)
 
 ### ✨ Features
