@@ -6,19 +6,19 @@
  * Uses Commander.js for argument parsing.
  *
  * Usage:
- *   pnpm math                     # Start REPL
- *   pnpm math <expression>        # Parse expression
  *   pnpm math parse <expression>  # Explicit parse
  *   pnpm math tree <expression>   # Show AST tree only
  *   pnpm math latex <expression>  # Show LaTeX output only
- *   pnpm math repl                # Start REPL
+ *
+ * Le terminal (`pnpm math` seul) et le rejeu de lignes (`pnpm math "f(2)"`)
+ * vivent dans `src/lib/math-terminal/` (registre-reference, étape B), qui
+ * appelle ce fichier pour les sous-commandes à un coup.
  */
 
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { parse, formatError, formatInputError } from './core';
 import { createDefaultRegistry } from './commands';
-import { startRepl } from './repl';
 import { useChalkColors } from './terminal-palette';
 import type { CommandContext } from './types';
 
@@ -144,31 +144,6 @@ program
 		} else {
 			// Single argument with === operator
 			handleEquiv(expr1);
-		}
-	});
-
-// REPL command
-program
-	.command('repl')
-	.description('Start interactive REPL')
-	.action(() => {
-		startRepl();
-	});
-
-// Default: if no command and no args, start REPL
-// If args provided without command, treat as parse or equiv (if contains ===)
-program
-	.argument('[expression]', 'Expression to parse (starts REPL if omitted)')
-	.action((expression?: string) => {
-		if (expression) {
-			// Check for === operator for equivalence checking
-			if (expression.includes('===')) {
-				handleEquiv(expression);
-			} else {
-				handleParse(expression, { output: 'both', colors: true });
-			}
-		} else {
-			startRepl();
 		}
 	});
 

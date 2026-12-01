@@ -498,7 +498,7 @@ function bindingsOf(memory: ObjectMemory, exclude: string, root?: MathNode) {
 	for (const object of derivable(memory)) {
 		if (wanted !== null && !wanted.has(object.name)) continue;
 		// Compté en développement et en test seulement (garde-fou de performance)
-		if (import.meta.env.DEV) perfStats.boundDefinitions++;
+		if (import.meta.env?.DEV) perfStats.boundDefinitions++;
 		// Une mesure (`aire(A, B, C)`, `AM`) remplacée par sa valeur exacte (lot 2, L4)
 		const plain = memory.definitionAst(object);
 		// `g(x) = f⁻¹(x)` : la réciproque développée AVANT toute dérivée (`g'`)

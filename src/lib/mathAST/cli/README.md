@@ -180,11 +180,15 @@ Expression 2: 5x
 
 ### REPL
 
-Start an interactive Read-Eval-Print Loop.
+> ⚠️ **Depuis le 2026-12-02 (registre-reference, étape B)**, le terminal interactif n'est plus ici :
+> `repl.ts` et `startRepl` sont retirés, `pnpm math` lance `src/lib/math-terminal/`
+> (`docs/systeme/pnpm-math.md`). Il a sa mémoire des objets : on y définit en écrivant
+> (`f(x) = 2x+3`, `a = 2`), et `.let`, `.def`, `.vars`, `.fns`, `.unset`, `.undef`, `.clear`,
+> les bascules `.latex` / `.custom` / `.auto` et `a === b` n'y servent plus. Les sections qui
+> suivent décrivent l'ancien terminal ; les commandes elles-mêmes restent celles du registre.
 
 ```bash
 pnpm math
-pnpm math repl
 ```
 
 **REPL Session:**
@@ -247,7 +251,7 @@ Goodbye!
 
 Les commandes servent aussi à l'atelier, dans le navigateur. Elles écrivent leurs mises en valeur
 par la palette de `core/terminal-colors.ts` (`colors.bold`, `colors.cyan`…), qui rend le **texte
-brut** par défaut. Seuls les points d'entrée du terminal (`cli.ts`, `repl.ts`) y branchent `chalk`
+brut** par défaut. Seul le point d'entrée du terminal (`cli.ts`) y branche `chalk`
 par `useChalkColors()` (`terminal-palette.ts`). Ne jamais importer `chalk` ailleurs : il partirait
 dans le code de l'atelier (garde : `__tests__/core/terminal-colors.test.ts`).
 
@@ -767,7 +771,7 @@ pnpm math "\sum_{i=1}^n i^2"
 ## Programmatic Usage
 
 ```typescript
-import { parse, createDefaultRegistry, startRepl } from '$lib/mathAST/cli';
+import { parse, createDefaultRegistry } from '$lib/mathAST/cli';
 
 // Parse expression
 const result = parse('x^2 + y');
@@ -797,9 +801,6 @@ if (treeCmd && result.ast) {
 	});
 	console.log(output.output);
 }
-
-// Start REPL programmatically
-startRepl();
 ```
 
 ## Architecture
@@ -809,7 +810,6 @@ cli/
 ├── index.ts           # Public exports
 ├── types.ts           # Type definitions
 ├── cli.ts             # Commander entry point
-├── repl.ts            # Interactive REPL
 ├── core/
 │   ├── input-detector.ts   # LaTeX detection
 │   ├── pipeline.ts         # Parse pipeline

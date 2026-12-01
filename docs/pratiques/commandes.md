@@ -124,7 +124,7 @@ Pratiques : [base-de-donnees.md](base-de-donnees.md) · schéma : [../systeme/ba
 | `pnpm question:specs`                                                          | Contrôle d'un modèle (`--file` source ou `--template` en base)     |
 | `pnpm corrections:generate` / `:check` / `:preview` / `:import` / `:retouches` | Chaîne des corrections (`data/corrections/`)                       |
 | `pnpm fiche:verifier`                                                          | Vérifie une fiche PDF ([fiches-exercices.md](fiches-exercices.md)) |
-| `pnpm math`                                                                    | CLI mathAST                                                        |
+| `pnpm math`                                                                    | Terminal de calcul ([pnpm-math.md](../systeme/pnpm-math.md))       |
 | `pnpm openapi:generate`                                                        | Spec OpenAPI                                                       |
 
 Historique (migration de données ponctuelle, à ne relancer qu'en connaissance de cause) : `migrate:sanitize`. Les scripts de l'import TinyMath ont été retirés le 2026-10-28 (import terminé).

@@ -182,8 +182,10 @@ Ceux du code et de l'interface :
 
 ADR [0048](../adr/0048-calcul-memoire-outils-trois-etages.md) et
 [0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md) : ce qui articule les objets
-entre eux sort de la classe `Atelier` pour devenir un module commun, sans écran, que `pnpm math` et
-la calculatrice créeront aussi. Chantier `registre-reference`, étape A, **à comportement
+entre eux sort de la classe `Atelier` pour devenir un module commun, sans écran, que `pnpm math`
+crée aussi depuis l'étape B ([pnpm-math.md](pnpm-math.md)) et que la calculatrice créera. Hors de
+Vite (`tsx`), `import.meta.env` n'existe pas : `parse.ts` et `engine.ts` lisent
+`import.meta.env?.DEV`. Chantier `registre-reference`, étape A, **à comportement
 identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
 
 - `object-memory.ts`, classe `ObjectMemory` (TypeScript pur, aucun import de Svelte — gardé par

@@ -125,7 +125,7 @@
 		"garde:donnees": "tsx scripts/garde-donnees-sensibles.ts",
 		"openapi:generate": "npx tsx scripts/generate-openapi.ts",
 		"migrate:sanitize": "tsx scripts/sanitize-existing-notifications.ts",
-		"math": "tsx src/lib/mathAST/cli/cli.ts",
+		"math": "tsx src/lib/math-terminal/cli.ts",
 		"lien": "tsx scripts/lien/index.ts",
 		"prevenir": "tsx scripts/prevenir/index.ts",
 		"retours": "tsx scripts/retours/index.ts",

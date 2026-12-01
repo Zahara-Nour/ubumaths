@@ -22,11 +22,7 @@ import chalk from 'chalk';
 const SRC = join(process.cwd(), 'src');
 
 /** Les seuls fichiers de `src` qui ont le droit d'importer `chalk`. */
-const TERMINAL_ENTRY_POINTS = [
-	'lib/mathAST/cli/cli.ts',
-	'lib/mathAST/cli/repl.ts',
-	'lib/mathAST/cli/terminal-palette.ts'
-];
+const TERMINAL_ENTRY_POINTS = ['lib/mathAST/cli/cli.ts', 'lib/mathAST/cli/terminal-palette.ts'];
 
 /** Toute mention du module `chalk` (import, import nu, sous-chemin, require). */
 const CHALK_SPECIFIER = /['"]chalk(\/[^'"]*)?['"]/;

@@ -31,6 +31,7 @@
 export const MODULES_WITH_SIDE_EFFECTS: ReadonlySet<string> = new Set([
 	'exercises/typst/exercise-typst-generator.ts',
 	'geometry-core/dsl/builtins.ts',
+	'math-terminal/cli.ts',
 	'mathAST/cli/cli.ts',
 	'mathAST/integration/integrators/index.ts',
 	'mathAST/pedagogical-solve/quadratic-inequality.ts',

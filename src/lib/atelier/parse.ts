@@ -223,7 +223,7 @@ function parseByProvenance(
 	const known = READ_CACHE.get(key);
 	if (known !== undefined) return known;
 	const read = readByProvenance(rawDefinition, provenance, functionNames);
-	if (import.meta.env.DEV) deepFreeze(read);
+	if (import.meta.env?.DEV) deepFreeze(read);
 	if (READ_CACHE.size >= READ_CACHE_MAX) READ_CACHE.clear();
 	READ_CACHE.set(key, read);
 	return read;

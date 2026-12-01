@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B : phase 0 écrite, à valider
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B écrite (`pnpm math` sur la mémoire), PR ouverte
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A) et la mise en prod v0.127.0._
+_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'écriture de l'étape B._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,11 +21,16 @@ _Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A) et la mise en p
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **étape B — `pnpm math` minimal sur la mémoire**. La phase 0 est
-  ÉCRITE (section « Étape B — phase 0 » en fin de journal), **en attente de la validation de
-  David : six questions, Q-B1 à Q-B6**. Ne rien coder avant. Ensuite : tests rouges de la
-  session « ligne → texte », puis le code. Restent à faire dans le worktree : les deux
-  vérifications à l'écran du point précédent (carte de `1/n`, reste `\text{our}x=1`).
+- **Prochaine action** : **étape B écrite, PR ouverte** (section « PR B » en fin de journal) :
+  la suivre jusqu'au merge. Ensuite : les deux vérifications à l'écran du point précédent
+  (carte de `1/n`, reste `\text{our}x=1`), PAS ENCORE FAITES, puis le découpage fin de
+  l'étape C (lire `calcul.ts` en entier, phase 0, attendre David).
+- **Tranché le 2026-12-02 (« je valide », sur les six questions de la phase 0 de B) — NE PAS
+  reposer** : `a = 2` crée la valeur dans `pnpm math` ; genres lus à l'étape B = valeur,
+  fonction, suite explicite ; mots `.objets`, `.supprimer f` (emporte ce qui en dépend et le
+  dit), `.renommer f g` ; l'ancien terminal est remplacé en entier ; `.def`, `.let`, `.undef`,
+  `.unset`, `.clear`, `.fns`, `.vars` refusées dans `pnpm math` ; l'outil vit dans
+  `src/lib/math-terminal/`, hors de `mathAST`.
 - **Tranché le 2026-12-01 (« je te suis ») — NE PAS reposer** : l'unité d'angle est dans le
   rangement prêté (écrit dans l'ADR 0048) ; le mot « pochette » entre dans `CONTEXT.md` (fait).
   Dit à David, sans objection : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures
@@ -60,7 +65,7 @@ _Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A) et la mise en p
   Découpage validé : étapes A (sortir la mémoire, identique, 6 PR), B (`pnpm math` minimal),
   C (contexte de calcul, divergences une par une, l'Atelier fait foi), D ; textes des cellules
   de la grille dans la mémoire, formats et diagrammes dans l'Atelier.
-- **En attente de David** : les six questions de la phase 0 de l'étape B (Q-B1 à Q-B6). (Déjà réglés, la ligne était en retard : la mémoire ne prévient
+- **En attente de David** : rien. (Déjà réglés, la ligne était en retard : la mémoire ne prévient
   plus l'outil d'un renommage ni d'une suppression, « je te suis » ; `atelier-cartes.spec.ts:66`
   périmée, corrigée par #3568 ; `atelier-fonctions-par-morceaux.spec.ts:84` verte avec le « ; ».)
   Vu, non étudié, à lui dire : dans une carte REFUSÉE à deux « pour », Ctrl+A puis Retour arrière
@@ -101,7 +106,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
 - **Worktree / branche** : `ubumaths-wt-registre-reference`, `feat/registre-reference-math-minimal`
-  (créé le 2026-12-01 depuis `origin/main`, rien de commité dessus).
+  (étape B).
 
 ---
 
@@ -3397,7 +3402,7 @@ Go de David (« go ») sur le découpage validé. Aucune question de comportemen
 - **Écran** : `pnpm test:verifs atelier-cartes atelier-graphe atelier-geometrie
 atelier-reciproque atelier-annuler` : 38 verts.
 
-## Étape B — phase 0 (2026-12-01, À VALIDER par David, rien n'est codé)
+## Étape B — phase 0 (2026-12-01, VALIDÉE par David le 2026-12-02 : « je valide », les six recos)
 
 Go de David (« go ») pour le worktree et cette phase 0. Worktree
 `ubumaths-wt-registre-reference`, branche `feat/registre-reference-math-minimal`.
@@ -3491,3 +3496,69 @@ texte » testée sans terminal ; le terminal ne fait que lire et écrire.
 Une suite « ligne → texte » sur la session (B1 à B12, un cas par ligne ci-dessus) ; une garde :
 le dossier de l'outil ne charge ni Svelte ni la classe `Atelier`. Revue : `code-reviewer`
 (Sonnet), pas de données d'élèves. Piège connu : `pnpm math` tourne sous `tsx`.
+
+## PR B — `pnpm math` minimal sur la mémoire (2026-12-02)
+
+Phase 0 validée par David (« je valide » : les six recos, Q-B1 à Q-B6).
+
+### Écriture
+
+- **Dossier neuf `src/lib/math-terminal/`** (Q-B6) : `session.ts` (`createSession`, `runLine` :
+  ligne → texte, toute la conduite), `terminal.ts` (readline et rejeu), `cli.ts` (l'entrée de
+  `pnpm math` : terminal, rejeu de lignes, ou sous-commande à un coup de `mathAST/cli/cli.ts`).
+- **Retirés** (Q-B4) : `mathAST/cli/repl.ts`, son test, `startRepl`, la sous-commande `repl` et
+  l'action par défaut de `cli.ts`. `pnpm math "x^2"` ne montre plus l'arbre : il rejoue la ligne
+  (`pnpm math parse "x^2"` le fait toujours).
+- **Trouvé par l'essai réel sous `tsx`** : la mémoire plantait hors de Vite (`import.meta.env.DEV`
+  dans `atelier/parse.ts` et `atelier/engine.ts`) → `import.meta.env?.DEV`. C'est ce que l'étape
+  devait prouver ; gardé par un test qui lance `pnpm math` pour de bon.
+- Doc neuve `docs/systeme/pnpm-math.md` ; retouches de `docs/systeme/mathast/README.md`,
+  `docs/systeme/atelier.md`, `docs/pratiques/commandes.md`, `src/lib/mathAST/cli/README.md`.
+
+### Transitoire, à reprendre à l'étape C
+
+- la recopie `syncEngine` avant chaque calcul ;
+- `define` (`session.ts`), version courte de `defineObject` (`calcul.ts`) : deux lectures d'une
+  définition tant que celle de `calcul.ts` n'est pas un geste de la mémoire ;
+- le sac du registre remis en l'état après chaque calcul (`calculate`), pour qu'aucun nom n'y
+  vive à côté de la mémoire.
+
+### Revue (`code-reviewer`, Sonnet, 2026-12-02)
+
+Aucun bloquant. Corrigé avant la PR : `f(x,y) = …` sur un nom existant réécrivait la fonction
+dans le sac sans que `syncEngine` le voie (le sac est désormais remis en l'état après chaque
+calcul, et la forme est refusée d'une phrase) ; un refus du registre sans texte (`.résoudre 2+2`)
+n'écrivait rien ; `d = 5 km` se rangeait « en attente de k, m » (refusé : « Les grandeurs : pas
+encore ») ; `f'(x) = 3x` répondait `false` (phrase) ; test du mode exact / décimal ajouté ; titre
+de la garde précisé. Laissé : `d : y = 3x-2` répond `false` (les courbes ne sont pas lues) ;
+`import.meta.env?.DEV` à regarder au prochain build (le minifieur doit replier `{DEV:false}?.DEV`).
+
+### Vus, à dire à David
+
+- Un objet en attente n'est pas recopié : `g(x) = b x` puis `g(2)` répond « Fonction inconnue :
+  g — définis-la d'abord » (phrase du registre, trompeuse ici). Laissé, c'est B7 ; étape C.
+- `.résoudre 2+2` répond « L'entree doit etre une equation » : phrase du registre sans accents
+  (déjà sur `main`), que l'ancien terminal ne montrait pas.
+- `.aide` liste encore `let`, `def`… (aide du registre) ; la session écrit au-dessus ses propres
+  mots et dit que ceux-là n'y servent pas.
+- L'écart **D30** du registre des écarts (« la console `pnpm math` ne répond pas comme
+  l'Atelier ») a pour preuve le chemin du script dans `package.json` : elle change de sens avec
+  cette PR. À rejouer (`pnpm ecarts rejouer`) et à trancher après le merge, sur `main`.
+
+### Message de la session calc (septième, 2026-12-02)
+
+Contenu de l'application Probabilités (lycée) validé par David à la session « calc » : n! et
+k parmi n exacts ; variable aléatoire par tableau (espérance, variance, écart-type, somme ≠ 1
+signalée) ; binomiale (P(X = k), ≤, ≥, entre a et b, tableau, seuil) ; géométrique (P(X = k),
+P(X ≤ k)) ; valeurs approchées seules pour les lois. Écartées : normale, exponentielle, uniforme.
+**Rien à faire avant l'étape C** ; à garder en tête pour son découpage. Source :
+`docs/wip/calculatrice-progress.md`, décision 19.
+
+### Message de la session calc (huitième, 2026-12-02)
+
+Contenu de l'application Résoudre (lycée) validé par David à la session « calc » : équations et
+inéquations à une inconnue, systèmes 2 × 2, intervalle facultatif ; la réponse est l'`answer` de
+`.résoudre` telle quelle (le contrat déjà signalé vaut ici). **Besoin pour l'étape C** : que le
+registre dise clairement quand il n'a PAS de solution exacte (la calculatrice passe alors au
+numérique), accepte un intervalle de recherche et les systèmes 2 × 2. Source :
+`docs/wip/calculatrice-progress.md`, décision 20.
