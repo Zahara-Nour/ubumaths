@@ -1,7 +1,7 @@
 /**
  * Juge d'une case « figure » : image par une translation, tracée
  * (`verifier: translation de A vers B`, outil n° 1, chantier `outil-figure-controles`,
- * phase 0 validée par David le 2026-11-30, `docs/wip/outil-figure-controles-progress.md`
+ * phase 0 validée par David le 2026-11-30, `docs/archive/wip/outil-figure-controles/outil-figure-controles-progress.md`
  * § 1b).
  *
  * L'élève trace au segment, sur quadrillage seulement, l'image de tout ce qui est tracé

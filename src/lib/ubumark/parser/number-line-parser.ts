@@ -37,7 +37,9 @@
  * Zoom (outil n° 54, `docs/wip/droite-zoom-progress.md`) : `zoom: 12.4 ; 12.5 ; step 0.01`
  * (+ `major 10`, `labels 12.4, 12.5`) — une droite agrandie sous la précédente, ses deux
  * bouts sur des graduations de la droite du dessus ; 4 zooms au plus, sans étiquette si
- * `labels` n'est pas écrit ; ni `placer:`, ni `representer:`, ni `segments:`, ni `scale: log`.
+ * `labels` n'est pas écrit ; ni `representer:`, ni `graduer:`, ni `segments:`, ni `scale: log`.
+ * Avec `placer:` (outil n° 58, `docs/wip/outil-line-zoom-progress.md`) : chaque point sur une
+ * graduation du dernier zoom, où l'élève le pose.
  *
  * @module ubumark/parser/number-line-parser
  */
@@ -763,7 +765,7 @@ function parseZoom(
 function parseZooms(
 	zoomLines: ZoomLine[],
 	main: NumberLineConfig,
-	others: { placer: boolean; representer: boolean; graduer: boolean; segments: boolean },
+	others: { representer: boolean; graduer: boolean; segments: boolean },
 	errors: NumberLineParseError[]
 ): NumberLineConfig[] | null {
 	if (zoomLines.length > MAX_ZOOMS) {
@@ -771,7 +773,6 @@ function parseZooms(
 		return null;
 	}
 	const refused = [
-		others.placer && 'placer:',
 		others.representer && 'representer:',
 		others.graduer && 'graduer:',
 		others.segments && 'segments:',
@@ -1050,6 +1051,8 @@ export function parseNumberLineContent(content: string | string[]): NumberLinePa
 		if (target.value === startVal) continue;
 		// Nombre de parts masqué : la grille n'est pas connue
 		if (graduer && graduer.parts === null) continue;
+		// Droite avec zoom : le point se pose sur le dernier zoom, vérifié après les zooms
+		if (zoomLines.length > 0) continue;
 		const targetErrors = placerErrors(
 			target,
 			startNum,
@@ -1124,7 +1127,6 @@ export function parseNumberLineContent(content: string | string[]): NumberLinePa
 					zoomLines,
 					config,
 					{
-						placer: placerExpr !== undefined,
 						representer: representerExpr !== undefined,
 						graduer: graduerExpr !== undefined,
 						segments: segments.length > 0
@@ -1132,6 +1134,23 @@ export function parseNumberLineContent(content: string | string[]): NumberLinePa
 					errors
 				)
 			: null;
+	// Droite à placer avec zoom : chaque point sur une graduation du dernier zoom (outil n° 58)
+	const lastZoom = zooms?.at(-1);
+	if (lastZoom && placer) {
+		for (const target of placer) {
+			if (target.value === startVal) continue;
+			const targetErrors = placerErrors(
+				target,
+				numericValue(lastZoom.start),
+				numericValue(lastZoom.end),
+				numericValue(lastZoom.step),
+				scale,
+				points.length > 0
+			).map((e) => ({ message: e.message.replace('hors de la droite', 'hors du dernier zoom') }));
+			errors.push(...targetErrors);
+			if (targetErrors.length > 0) break;
+		}
+	}
 	if (errors.length > 0) {
 		return { node: null, errors, warnings };
 	}

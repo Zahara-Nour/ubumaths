@@ -139,10 +139,6 @@ describe('Droite avec zoom — erreurs', () => {
 		expect(errorsOf('zoom: 12.4 ; 12.5 ; step 0.01 ; couleur rouge')).toContain('couleur rouge');
 	});
 
-	it('pas de droite à placer avec un zoom (pour l’instant)', () => {
-		expect(errorsOf('placer: 12.3', 'zoom: 12.4 ; 12.5 ; step 0.01')).toContain('zoom');
-	});
-
 	it('pas de droite à représenter avec un zoom', () => {
 		expect(errorsOf('representer: [12.2, 12.6]', 'zoom: 12.4 ; 12.5 ; step 0.01')).toContain(
 			'zoom'
@@ -163,6 +159,39 @@ describe('Droite avec zoom — erreurs', () => {
 		]);
 		expect(node).toBeNull();
 		expect(errors.map((e) => e.message).join(' ; ')).toContain('zoom');
+	});
+});
+
+describe('Droite avec zoom — point à placer (outil n° 58)', () => {
+	const ZOOMS = ['zoom: 12.4 ; 12.5 ; step 0.01', 'zoom: 12.47 ; 12.48 ; step 0.001'];
+
+	it('placer: se lit avec des zooms : le point se pose sur le dernier', () => {
+		const node = nodeOf(...ZOOMS, 'placer: 12.473');
+		expect(node.zooms).toHaveLength(2);
+		expect(node.placer?.map((t) => numVal(t.value))).toEqual([12.473]);
+	});
+
+	it('plusieurs points nommés, tous dans le dernier zoom', () => {
+		const node = nodeOf(...ZOOMS, 'placer: A=12.473 ; B=12.478');
+		expect(node.placer?.map((t) => t.name)).toEqual(['A', 'B']);
+	});
+
+	it('un point sur une graduation du dessus (12,47) est accepté', () => {
+		expect(nodeOf(...ZOOMS, 'placer: 12.47').placer).toHaveLength(1);
+	});
+
+	it('un point sur la droite principale mais hors du dernier zoom est refusé', () => {
+		expect(errorsOf(...ZOOMS, 'placer: 12.6')).toContain(
+			'placer : 12.6 est hors du dernier zoom (de 12,47 à 12,48)'
+		);
+	});
+
+	it('un point entre deux graduations du dernier zoom est refusé', () => {
+		expect(errorsOf(...ZOOMS, 'placer: 12.4735')).toContain('n’est pas sur une graduation');
+	});
+
+	it('pas de points: avec placer: et un zoom (seuls les points de l’élève)', () => {
+		expect(errorsOf(...ZOOMS, 'placer: 12.473', 'points: A=12.2')).toContain('sans points:');
 	});
 });
 

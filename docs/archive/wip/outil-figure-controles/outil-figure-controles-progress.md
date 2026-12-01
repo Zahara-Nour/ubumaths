@@ -1,24 +1,20 @@
 ---
 title: Lot d'outils `figure-controles` (outils n° 1, puis 71)
 date: 2026-11-30
-status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b livré (#3494) ; 71c livré (#3507) ; lot fini
+status: outil 1 livré (#3472, #3479, #3488) ; 71a livré (#3491) ; 71b livré (#3494) ; 71c livré (#3507) ; lot fini, journal archivé
 ---
 
 # Lot `figure-controles` — outils n° 1, puis 71
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3507._
+_Mis à jour le 2026-12-01, versement._
 
-- **État** : lot `figure-controles` fini. Outil n° 1 (#3472, #3479, #3488), outil 71 : 71a (#3491), 71b
-  (#3494), 71c (#3507). Listes d'outils à jour (n° 1 et 71 en « Livré », lot marqué fait). Le durable est
-  dans `docs/systeme/` (`questions.md`, `ubumark.md`).
-- **Prochaine action** : versement — archiver ce journal (`docs/archive/wip/`) ; 5 fichiers de tests citent
-  son chemin en commentaire (`grep -rln outil-figure-controles-progress src`) → petite PR.
+- **État** : chantier clos. Lot `figure-controles` fini (outil n° 1 : #3472, #3479, #3488 ; outil 71 : #3491,
+  #3494, #3507). Le durable est dans `docs/systeme/` (`questions.md`, `ubumark.md`) ; ce journal est archivé,
+  les 5 tests qui le citaient pointent ici.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges en cours** : `outils-manquants.md` et `outils-lots.md` changent sans cesse sur `main` : les ranger
-  après le merge, par un commit de doc direct, pas dans la PR (3 conflits de suite sur #3507).
-- **Worktree / branche** : aucun (71c retiré au merge).
 
 ---
 

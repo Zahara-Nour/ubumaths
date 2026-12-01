@@ -565,7 +565,8 @@ vaut `2;3`). Droite à tracer (``courbe, `tracer: y = 2x - 1`) : UNE case `type:
    commence par `vecteur` est un vecteur, une attendue avec `=` est une droite (deux points distincts
    sur elle, n'importe lesquels), sinon un point. Vecteur à tracer (``courbe, `tracer: vecteur (3 ; -2)`,
 `… depuis A`) : UNE case `type: 'text'`, réponse attendue `vecteur 3;-2` (`vecteur 3;-2 depuis -1;2`
-quand l'origine est imposée, `vectorExpected`, `utils/courbe-vecteur.ts`), réponse de l'élève
+quand l'origine est imposée, `vecteur 3;-2 vers 2;0` quand l'extrémité l'est (`… vers B`, outil 93),
+`vectorExpected`, `utils/courbe-vecteur.ts`), réponse de l'élève
 `x1;y1/x2;y2` (origine, extrémité) ; juste si l'extrémité moins l'origine donne le vecteur.
 Courbe à tracer point par point (``courbe, `tracer: courbe y = x^2 - 1`, outil 60) : UNE case `type: 'text'`,
    attendue `courbe x^2 - 1 sur -3;3 points 7` (`curveExpected`, `utils/courbe-tracee.ts`), réponse de l'élève
@@ -860,7 +861,7 @@ Natures de réponse :
 - Droite à graduer — Déclaration : bloc ```line (`graduer: 3`) · Jugée par : case ordinaire : le nombre de parts (`3`), puis chaque point de `placer:` sur sa valeur ; une case pour les parts, une par point
 - Repère à placer — Déclaration : bloc ```courbe (`placer: A=(2 ; 3)`) · Jugée par : `isPlacedPointCorrect` (`courbe-placer.ts`) : les deux coordonnées exactes, aimant aux nœuds de la grille ; une case par point
 - Droite à tracer — Déclaration : bloc ```courbe (`tracer: y = 2x - 1`) · Jugée par : `isTracedLineCorrect` (`courbe-tracer.ts`) : deux nœuds distincts de la droite, n'importe lesquels ; une case
-- Vecteur à tracer — Déclaration : bloc ```courbe (`tracer: vecteur (3 ; -2)`) · Jugée par : `isTracedVectorCorrect` (`courbe-vecteur.ts`) : extrémité moins origine = le vecteur, où qu'il soit (origine imposée `depuis A` : depuis A) ; une case
+- Vecteur à tracer — Déclaration : bloc ```courbe (`tracer: vecteur (3 ; -2)`) · Jugée par : `isTracedVectorCorrect` (`courbe-vecteur.ts`) : extrémité moins origine = le vecteur, où qu'il soit (origine imposée `depuis A` : depuis A ; extrémité imposée `vers B` : jusqu'à B) ; une case
 - Courbe à tracer point par point — Déclaration : bloc ```courbe (`tracer: courbe y = x^2 - 1`) · Jugée par : `isTracedCurveCorrect` (`courbe-tracee.ts`) : au moins N points, tous sur la courbe, de x = a à x = b ; une case
 - Escalier à construire — Déclaration : bloc ```courbe (`construire 3`) · Jugée par : `isStaircaseTermCorrect` (`courbe-construire.ts`) : le terme est à moins de 3 % de la largeur de f(terme précédent de l'élève) ; une case par terme
 - Figure à colorier — Déclaration : bloc ```partage (`colorier: 3/8`) · Jugée par : `isColoringCorrect` (`utils/partage-colorier.ts`) : le nombre de parts coloriées, pas lesquelles ; une case
@@ -1913,7 +1914,9 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    d'une proportion et rappel « N'oublie pas le symbole % » : [convention-equivalence.md](mathast/convention-equivalence.md)) ;
    sinon **mode exact** :
    `checkFormUnified` passe réponse et attendu dans le même pipeline de retouches cosmétiques
-   (`cosmetic-transforms.ts`) puis les compare.
+   (`cosmetic-transforms.ts`) puis les compare ; une inégalité ou un encadrement écrit à l'envers
+   (`3 ⩾ x > −2` pour `−2 < x ⩽ 3`) est comparé retourné (outil n° 81,
+   [convention](mathast/convention-equivalence.md)).
 
 **Zéros finaux** (`zeros`, décision de l'auteur du 2026-11-26) : un zéro final ne s'écrit que s'il
 dit quelque chose : arrondi, centimes, ou demandé par l'auteur. Le juge ne le signale donc pas

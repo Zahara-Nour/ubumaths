@@ -33,6 +33,7 @@ import {
 import { mapNode } from '../../transforms';
 import { substituteFunction } from '../../eval/function-bindings';
 import { toCustom, toLatex } from '../../index';
+import { exactRecurrenceTerm, exactTermNode, writesDecimal } from './recurrence-exact';
 
 // =============================================================================
 // Types
@@ -41,6 +42,11 @@ import { toCustom, toLatex } from '../../index';
 /** Une lecture : la valeur, ou le refus à dire tel quel. */
 export type SequenceRead<T> =
 	{ readonly ok: true; readonly value: T } | { readonly ok: false; readonly message: string };
+
+/** Une expression dont les termes de récurrence sont calculés ; `approximate` si l'un n'est pas exact. */
+export type TermsRead =
+	| { readonly ok: true; readonly value: MathNode; readonly approximate: boolean }
+	| { readonly ok: false; readonly message: string };
 
 /** Une ligne `u(n+1) = …` lue : la suite à ranger, et la réponse à montrer. */
 export interface RecurrenceLine {
@@ -439,16 +445,14 @@ export function setFirstTerm(
 
 /**
  * L'expression, chaque terme d'une récurrence (`u(5)`) remplacé par sa valeur,
- * calculée en itérant ; un rang refusé l'est en français, comme dans
- * l'Atelier. Un rang non entier d'une suite explicite (`u(2,5)`) est refusé
+ * calculée en itérant — exacte tant qu'elle s'écrit (V159 : `1/9`,
+ * `1152921504606846976`), approchée sinon, et `approximate` le dit ; un rang
+ * refusé l'est en français, comme dans l'Atelier. Un rang non entier d'une suite explicite (`u(2,5)`) est refusé
  * aussi ; une fonction de x garde `f(2,5)`.
  */
-export function withRecurrenceTerms(
-	node: MathNode,
-	state: EvalState,
-	typed: string
-): SequenceRead<MathNode> {
+export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: string): TermsRead {
 	let failure: string | null = null;
+	let approximate = false;
 	const replaced = mapNode(node, (n) => {
 		if (failure !== null || !isFunction(n)) return n;
 		const sequence = state.recurrences.get(n.name);
@@ -472,9 +476,12 @@ export function withRecurrenceTerms(
 			failure = term.message;
 			return n;
 		}
-		return termNode(term.value);
+		approximate ||= !term.value.exact;
+		return term.value.node;
 	});
-	return failure === null ? { ok: true, value: replaced } : { ok: false, message: failure };
+	return failure === null
+		? { ok: true, value: replaced, approximate }
+		: { ok: false, message: failure };
 }
 
 function isWhole(value: string): boolean {
@@ -496,13 +503,17 @@ function rankMessage(name: string, typed: string, refused: (rank: string) => boo
 	return `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
 }
 
-/** Le terme de rang `rank`, itéré depuis le premier — 15 chiffres significatifs, comme l'Atelier. */
+/**
+ * Le terme de rang `rank`, itéré depuis le premier : en fractions tant que
+ * c'est possible (V159), sinon en flottants — 15 chiffres significatifs, comme
+ * l'Atelier — et le terme n'est alors pas exact.
+ */
 function recurrenceTerm(
 	state: EvalState,
 	name: string,
 	sequence: RecurrenceSequence,
 	rank: number
-): SequenceRead<number> {
+): SequenceRead<{ readonly node: MathNode; readonly exact: boolean }> {
 	if (rank < sequence.firstIndex) {
 		return {
 			ok: false,
@@ -521,16 +532,31 @@ function recurrenceTerm(
 	if (first === null) {
 		return { ok: false, message: `Le premier terme de ${name} n'est pas un nombre.` };
 	}
+	const firstTerm = substitute(sequence.firstTerm, bindingsToRecord(state.bindings));
+	const exact = exactRecurrenceTerm(
+		{
+			step: step.value.node,
+			indexName: INDEX,
+			previousName: PREVIOUS_TERM,
+			firstIndex: sequence.firstIndex,
+			firstTerm
+		},
+		rank
+	);
+	if (exact !== null) {
+		const node = exactTermNode(exact, writesDecimal(step.value.node, firstTerm));
+		return { ok: true, value: { node, exact: true } };
+	}
 	const diverges = {
 		ok: false as const,
 		message: `${name}(${rank}) n'est pas un nombre fini : la suite diverge.`
 	};
 	let value = first;
 	for (let n = sequence.firstIndex; n < rank; n++) {
-		value = step.value({ [INDEX]: n, [PREVIOUS_TERM]: value });
+		value = step.value.compute({ [INDEX]: n, [PREVIOUS_TERM]: value });
 		if (!Number.isFinite(value)) return diverges;
 	}
-	return { ok: true, value: Number(value.toPrecision(15)) };
+	return { ok: true, value: { node: termNode(Number(value.toPrecision(15))), exact: false } };
 }
 
 /**
@@ -541,7 +567,10 @@ function compiledStep(
 	state: EvalState,
 	name: string,
 	sequence: RecurrenceSequence
-): SequenceRead<(vars: Record<string, number>) => number> {
+): SequenceRead<{
+	readonly node: MathNode;
+	readonly compute: (vars: Record<string, number>) => number;
+}> {
 	const previous = variable(PREVIOUS_TERM);
 	// `v_n` d'une suite explicite citée dans le corps : l'appel `v(n)`
 	const withPrevious = mapNode(sequenceTermsAsCalls(sequence.body, state), (n) =>
@@ -555,7 +584,7 @@ function compiledStep(
 		return { ok: false, message: `${name}(n+1) cite ${unknown}, qui n'a pas de valeur.` };
 	}
 	try {
-		return { ok: true, value: compile(ready) };
+		return { ok: true, value: { node: ready, compute: compile(ready) } };
 	} catch {
 		return { ok: false, message: `Les termes de ${name} ne se calculent pas.` };
 	}

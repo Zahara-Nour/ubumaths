@@ -1706,6 +1706,18 @@
 		{
 			"code": "2-375",
 			"grade": "T_TECHNO"
+		},
+		{
+			"code": "2-366",
+			"grade": "T_TECHNO"
+		},
+		{
+			"code": "2-368",
+			"grade": "T_TECHNO"
+		},
+		{
+			"code": "2-478",
+			"grade": "T_TECHNO"
 		}
 	]
 }

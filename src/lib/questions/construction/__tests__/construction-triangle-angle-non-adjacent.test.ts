@@ -2,7 +2,7 @@
  * Juge d'une case « figure » : triangle par un côté, un angle adjacent et l'angle
  * opposé (`verifier: triangle ABC : CAB = 40 ; ACB = 75`) — outil n° 1, § 1c,
  * chantier `outil-figure-controles`, phase 0 validée par David le 2026-11-30
- * (`docs/wip/outil-figure-controles-progress.md` § 1c).
+ * (`docs/archive/wip/outil-figure-controles/outil-figure-controles-progress.md` § 1c).
  *
  * L'élève calcule d'abord l'angle en B (180 − 40 − 75 = 65°), puis construit comme
  * pour un côté et deux angles. Erreur typique : 75° posé en B.

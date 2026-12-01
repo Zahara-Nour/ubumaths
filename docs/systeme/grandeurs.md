@@ -1,6 +1,7 @@
 ---
 couvre:
   - src/lib/mathAST/cli/quantities.ts
+  - src/lib/mathAST/units/plural.ts
   - src/lib/atelier/natural-quantities.ts
   - 'src/lib/questions/units/{validator,quantity-comparison,feedback,parser,operations,composite-duration,types,student-calculation}.ts'
 ---
@@ -157,6 +158,11 @@ recréer.
 ### Écrire — depuis l'arbre
 
 - `toLatex` écrit `5~\unit{km}` : la forme que le parseur LaTeX **relit**.
+- L'unité s'écrit telle que l'auteur l'a écrite, sauf l'accord d'un nom écrit en entier
+  (`agreeUnitWriting`, `mathAST/units/plural.ts`, outil 110) : « s » dès 2 (`6[semaine]` →
+  `6~\unit{semaines}`, `2.5[an]` → `ans`, `1.5[an]` → `an`), pluriel remis au singulier devant 1,
+  jamais aux symboles (`j`, `h`, `min`, `s`), « mois » invariable, rien si la valeur n'est pas un
+  nombre écrit seul (`x[an]`, `5/2[an]`). Chaque pluriel écrit se relit (`UNIT_ALIASES`).
 - `displayUnitsInLatex` (`mathAST/units/display.ts`) la traduit juste avant l'affichage
   (`5~\mathrm{km}`) : énoncés, corrections, Calcul (`atelier/render.ts`).
 - `unitWritingToLatex`, `unitWritingToTypst` : clavier « Unités », PDF.
