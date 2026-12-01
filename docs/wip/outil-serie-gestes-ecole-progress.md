@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils serie-gestes-ecole (outil 112 : gestes d'école et de collège dans une série imprimée)
 date: 2026-12-01
-status: PR 1 (gestes 1 à 4) en revue le 2026-12-01 ; PR 2 (figure à compléter) à faire
+status: PR 1 mergée (#3525, 2026-12-01) ; PR 2 (figure à compléter) à faire
 ---
 
 # Lot `serie-gestes-ecole` — outil 112
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant la première PR._
+_Mis à jour le 2026-12-01, après #3525._
 
-- **État** : PR 1 (opération, partage, collection, monnaie, cubes, patron) prête, revue reprise · **Prochaine action** : ouvrir la PR 1 (branche poussée, revue faite et reprise) et la merger (`pnpm pr:merger`), puis PR 2 (figure à compléter, vraie grandeur, corrigé en vert) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-outil-serie-gestes-ecole`, `feat/outil-serie-gestes-ecole`
+- **État** : PR 1 mergée (#3525 : opération, partage, collection, monnaie, cubes, patron) · **Prochaine action** : PR 2, figure à compléter (44 modèles) : recréer le worktree `../ubumaths-wt-outil-serie-gestes-ecole` (branche `feat/outil-serie-gestes-ecole-figure`), puis corrigé en vert à partir des `solution*` de `drawing.ts` (écran) traduits pour le PDF, impression en vraie grandeur (1 unité = 1 cm, décision A), « Une construction possible » (B), figure de travail imprimée seule · **En attente de David** : rien · **Pièges en cours** : `mesurer-refus.ts` pour recompter ; la ligne 112 d'`outils-manquants.md` reste « À faire » jusqu'à la PR 2 · **Worktree / branche** : retirés après #3525
 
 ## Mesure (2026-12-01, base locale)
 
@@ -91,3 +91,4 @@ compléter 43, figure de travail 1).
   exporté d'`assign-blank-indices.ts`), test rouge puis vert ; nombre de cases par
   `operationCaseCount` (celui du générateur) ; sélecteur du test d'écran ciblé (`.cubes-geste`,
   `.patron-geste`) ; doc : `solution: oui` réservée aux corrigés de séries.
+- Mergée : #3525 (2026-12-01).
