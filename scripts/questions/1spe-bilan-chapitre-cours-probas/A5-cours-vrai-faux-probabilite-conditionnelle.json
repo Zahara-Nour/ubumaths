@@ -1,11 +1,12 @@
 {
+	"id": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles",
 		"point": "2-390"
 	},
 	"title": "Cours : vrai ou faux sur la probabilité conditionnelle",
 	"description": "Question de cours : propriétés de P_A(B)",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 2,
 	"delay": 30,
 	"status": "draft",

@@ -1,11 +1,12 @@
 {
+	"id": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
 		"point": "2-398"
 	},
 	"title": "Cours : la règle du nœud dans un arbre pondéré",
 	"description": "Question de cours : somme des branches issues d'un nœud",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 30,
 	"status": "draft",

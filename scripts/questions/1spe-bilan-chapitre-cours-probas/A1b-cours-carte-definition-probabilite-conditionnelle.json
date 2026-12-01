@@ -1,11 +1,12 @@
 {
+	"id": "2d926c62-980a-4f7b-b176-14da96433a43",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles",
 		"point": "2-390"
 	},
 	"title": "Cours : énoncer la définition de la probabilité conditionnelle",
 	"description": "Carte de cours : définition de P_A(B)",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 30,
 	"status": "draft",

@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3555._
+_Mis à jour le 2026-12-01, après #3557._
 
 - **État** : PR 1 (#3549) et PR 2 (#3555, nom de groupe + partie) mergées ; migrations `20261201090117` et `20261201105031` **jouées en prod** ; code des deux PR **pas en prod** (attend un `deploy:prod` demandé par David)
 - **Prochaine action** : **gros lot des modèles à écrire** (≈ 45 : Cours de chaque groupe, Méthodes proba conditionnelle / arbres / espérance, 1 à 2 Problèmes d'espérance, 1SPE-365), démarche `couvrir-niveau` (brouillons en prod, relecture dans `/dev/modeles`, publication) ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof ; une fois les modèles publiés, préparer pour David la liste exacte des 22 séries à composer depuis le panier
-- **En cours** : 48 modèles écrits (A1 et E1 dédoublés : une carte de cours ne cohabite pas avec des variations évaluables), simulation verte, essayés en base locale (rendu vu : arbres, étapes à ranger, choix, tableaux, Python) ; PR des fichiers ouverte depuis `feat/bilan-chapitre-modeles`. Suite : merge, worktree `ubumaths-wt-bilan-chapitre-rangement`, David lance `create-questions --publier` (3 dossiers, chemin absolu), ids commités, migration de rangement (`migration-rangement.ts` avec 3 `--dir`), relecture `/dev/modeles`
+- **En cours** : 48 brouillons créés en prod (David, 2026-12-01) ; les 18 à point de 2de passés au niveau 2de seul (décision de David, `--mettre-a-jour`) ; migration de rangement `20261201130148` en PR depuis `chore/bilan-chapitre-rangement` (worktree `ubumaths-wt-bilan-chapitre-rangement`). Suite : merge, `db:migrate` depuis le dépôt principal, vérification MCP, relecture `/dev/modeles` par David, publication ; en parallèle PR 3 (maîtrise côté élève)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`), avec groupes, parties et un modèle « Quantifier le hasard (essai) » relié ; le lien de consultation range encore les séries typées dans leur section
 - **Worktree / branche** : aucun (PR 2 retirée)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
@@ -327,3 +327,9 @@ Total : 29 Cours, 14 Méthodes, 2 Problèmes, 1 Algorithmes = **46**.
 - Écarts à la phase 0 : la carte « énonce la définition » de A1 et de E1 devient un modèle à part (A1b, E1b) : `courseCard` vaut pour tout le modèle et le rend non évaluable. D2 n'a que 2 erreurs prévues (pas de troisième vraie erreur).
 - Pièges : variable `e` interdite (Euler) ; messages d'erreur sans `P(A)` ni `E(Y)` (réécrits à la résolution) ; choix multiple incomplet = « forme non optimale », pas faux ; dans un bloc ```python, jamais `{{eval:…}}` (rend `\dfrac{1}{5}` dans le code) : écrire `0.{{p}}`.
 - Vérifié : `create-questions` en simulation 48 verts ; sonde des formules 0 problème ; créés en base locale (copie des fichiers) et rendus dans `/dev/modeles` (A1b, A6, B3, D3, F4, H3, H4, J2, K1), 0 erreur de console.
+
+## Lot des modèles : prod (2026-12-01)
+
+- David a créé les 48 brouillons (`create-questions --publier`, 3 dossiers) ; ids commités.
+- `migration-rangement.ts` a refusé le lot : un point doit être d'un niveau du modèle (il lit les niveaux **en base**). Décision de David : les **18** modèles à point de 2de (A1–A6, A1b, B1–B3, B5, G1–G5, H1, H3) passent au **niveau 2de seul** (contenu du programme de 2de ; une série de 1re spé peut prendre un modèle de 2de). Fichiers changés, David a lancé `--mettre-a-jour` (seuls les niveaux changeaient).
+- Piège pour la phase 0 d'un prochain chapitre : un point d'un autre niveau impose ce niveau au modèle.

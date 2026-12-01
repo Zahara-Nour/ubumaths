@@ -1,0 +1,439 @@
+{
+	"migration": "supabase/migrations/20261201130148_questions_bilan_chapitre_probas_1spe_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "526ea067-42c0-4eae-82a6-678a503374ca",
+			"title": "Cours : définition de la probabilité conditionnelle",
+			"fichier": "1spe-bilan-chapitre-cours-probas/A1-cours-definition-probabilite-conditionnelle.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "2d926c62-980a-4f7b-b176-14da96433a43",
+			"title": "Cours : énoncer la définition de la probabilité conditionnelle",
+			"fichier": "1spe-bilan-chapitre-cours-probas/A1b-cours-carte-definition-probabilite-conditionnelle.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+			"title": "Cours : « et », « parmi », « sachant »",
+			"fichier": "1spe-bilan-chapitre-cours-probas/A2-cours-et-parmi-sachant.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "e4f23d67-02c1-417d-b595-c8a9940e1563",
+			"title": "Cours : probabilité conditionnelle dans un tableau croisé",
+			"fichier": "1spe-bilan-chapitre-cours-probas/A3-cours-probabilite-conditionnelle-tableau-croise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-396"]
+		},
+		{
+			"id": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
+			"title": "Cours : formule du produit",
+			"fichier": "1spe-bilan-chapitre-cours-probas/A4-cours-formule-du-produit.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
+			"title": "Cours : vrai ou faux sur la probabilité conditionnelle",
+			"fichier": "1spe-bilan-chapitre-cours-probas/A5-cours-vrai-faux-probabilite-conditionnelle.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "f1a41dfa-7d8e-42df-817f-fa401c1f0594",
+			"title": "Cours : probabilité du contraire sachant A",
+			"fichier": "1spe-bilan-chapitre-cours-probas/A6-cours-contraire-sachant-a.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+			"title": "Cours : ce que porte une branche d'un arbre pondéré",
+			"fichier": "1spe-bilan-chapitre-cours-probas/B1-cours-ce-que-porte-une-branche.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-398"]
+		},
+		{
+			"id": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+			"title": "Cours : la règle du nœud dans un arbre pondéré",
+			"fichier": "1spe-bilan-chapitre-cours-probas/B2-cours-regle-du-noeud.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-398"]
+		},
+		{
+			"id": "253004ec-e083-4bfb-b5bd-f10a170db144",
+			"title": "Cours : probabilité d'un chemin dans un arbre pondéré",
+			"fichier": "1spe-bilan-chapitre-cours-probas/B3-cours-probabilite-d-un-chemin.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-399"]
+		},
+		{
+			"id": "5dc47734-b14b-4ee8-806d-c5d30d9d3cdc",
+			"title": "Cours : partition de l'univers",
+			"fichier": "1spe-bilan-chapitre-cours-probas/B4-cours-partition-de-l-univers.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-337"]
+		},
+		{
+			"id": "b90cefd3-8921-4f56-b763-a6235f367c29",
+			"title": "Cours : inverser le conditionnement",
+			"fichier": "1spe-bilan-chapitre-cours-probas/B5-cours-inverser-le-conditionnement.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "f601bd17-4dcc-42fa-b14b-6ed5e32f8607",
+			"title": "Cours : indépendants ou incompatibles ?",
+			"fichier": "1spe-bilan-chapitre-cours-probas/C1-cours-independants-ou-incompatibles.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-336"]
+		},
+		{
+			"id": "6d12829c-d1fd-42b5-b2c6-1d4259a7258f",
+			"title": "Cours : l'indépendance en mots",
+			"fichier": "1spe-bilan-chapitre-cours-probas/C2-cours-independance-en-mots.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-336"]
+		},
+		{
+			"id": "114abeb8-7b9c-4d46-9d1f-dbffb5e0ffed",
+			"title": "Cours : indépendance et évènements contraires",
+			"fichier": "1spe-bilan-chapitre-cours-probas/C3-cours-independance-et-contraires.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-336"]
+		},
+		{
+			"id": "e88df3bb-117f-4a9a-aa9e-aa6af3fb5160",
+			"title": "Cours : comment justifier que deux évènements sont indépendants",
+			"fichier": "1spe-bilan-chapitre-cours-probas/C4-cours-justifier-l-independance.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-424"]
+		},
+		{
+			"id": "76c4ffa9-ccf4-4fde-b695-90be73babce9",
+			"title": "Cours : qu'est-ce qu'une variable aléatoire ?",
+			"fichier": "1spe-bilan-chapitre-cours-va/D1-cours-variable-aleatoire.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": null,
+			"points": ["1SPE-347"]
+		},
+		{
+			"id": "6beba468-287f-45ac-a8ec-8ee810e77bec",
+			"title": "Cours : la somme des probabilités d'une loi vaut 1",
+			"fichier": "1spe-bilan-chapitre-cours-va/D2-cours-somme-des-probabilites-d-une-loi.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-348"]
+		},
+		{
+			"id": "acc54a70-55b3-412b-95d1-76a815419a6c",
+			"title": "Cours : calculer P(X ⩽ a) et P(X > a)",
+			"fichier": "1spe-bilan-chapitre-cours-va/D3-cours-probabilite-x-inferieur-ou-egal.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-428"]
+		},
+		{
+			"id": "e7ee2fb2-01b4-4cdf-ad31-7eb9c079627c",
+			"title": "Cours : valeurs possibles d'une variable aléatoire",
+			"fichier": "1spe-bilan-chapitre-cours-va/D4-cours-valeurs-possibles.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": null,
+			"points": ["1SPE-354"]
+		},
+		{
+			"id": "1544f4b2-2756-4a41-ad29-66c602cc5db4",
+			"title": "Cours : formule de l'espérance",
+			"fichier": "1spe-bilan-chapitre-cours-va/E1-cours-formule-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-349"]
+		},
+		{
+			"id": "3e10cae2-0efb-48ea-afec-5a279bc6b843",
+			"title": "Cours : définition de l'espérance (carte)",
+			"fichier": "1spe-bilan-chapitre-cours-va/E1b-cours-carte-definition-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-349"]
+		},
+		{
+			"id": "74f338e2-5680-4b9c-a46e-8b0ec19ea08a",
+			"title": "Cours : vrai ou faux sur l'espérance",
+			"fichier": "1spe-bilan-chapitre-cours-va/E2-cours-vrai-faux-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-349"]
+		},
+		{
+			"id": "b2261386-82dc-4751-bfbc-f3b50bf1eb40",
+			"title": "Cours : linéarité de l'espérance",
+			"fichier": "1spe-bilan-chapitre-cours-va/E3-cours-linearite-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-351"]
+		},
+		{
+			"id": "1f4f0d89-07a3-445d-b094-c14acf34c94d",
+			"title": "Cours : jeu équitable, favorable ou défavorable",
+			"fichier": "1spe-bilan-chapitre-cours-va/E4-cours-jeu-equitable.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "dd10cd26-20b8-4eee-b833-501f06ce841e",
+			"title": "Cours : espérance du gain algébrique",
+			"fichier": "1spe-bilan-chapitre-cours-va/E5-cours-esperance-gain-algebrique.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "8b09b3ba-f032-487d-b940-7e4986a7c049",
+			"title": "Cours : unité et sens de l'espérance",
+			"fichier": "1spe-bilan-chapitre-cours-va/E6-cours-unite-et-sens-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-349"]
+		},
+		{
+			"id": "ea2992b4-590f-45ef-a38a-0f18616d234e",
+			"title": "Cours : formule de König-Huygens",
+			"fichier": "1spe-bilan-chapitre-cours-va/F1-cours-konig-huygens.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "variance et écart-type",
+			"points": ["1SPE-352"]
+		},
+		{
+			"id": "890d10e4-ed8e-4192-8c2e-efde9cee55de",
+			"title": "Cours : variance et écart type de aX + b",
+			"fichier": "1spe-bilan-chapitre-cours-va/F2-cours-variance-de-ax-plus-b.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "variance et écart-type",
+			"points": ["1SPE-350"]
+		},
+		{
+			"id": "d5cf3378-6d2b-471c-b01b-0f64bd93a006",
+			"title": "Cours : vrai ou faux sur la variance et l'écart type",
+			"fichier": "1spe-bilan-chapitre-cours-va/F3-cours-vrai-faux-variance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "variance et écart-type",
+			"points": ["1SPE-350"]
+		},
+		{
+			"id": "ec2ccb2b-2b2e-49f2-b1b6-fbca9f6f4e77",
+			"title": "Cours : comparer la dispersion de deux lois",
+			"fichier": "1spe-bilan-chapitre-cours-va/F4-cours-comparer-deux-dispersions.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "variance et écart-type",
+			"points": ["1SPE-350"]
+		},
+		{
+			"id": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+			"title": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
+			"fichier": "1spe-bilan-chapitre-methodes/G1-methode-que-calculer-avec-p-a-et-p-a-inter-b.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+			"title": "Méthode : que calculer avec P(A) et P_A(B) ?",
+			"fichier": "1spe-bilan-chapitre-methodes/G2-methode-que-calculer-avec-p-a-et-p-a-de-b.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "2745226e-c500-47f1-9f17-281aeace0a50",
+			"title": "Méthode : dans un tableau croisé, quelle division ?",
+			"fichier": "1spe-bilan-chapitre-methodes/G3-methode-tableau-croise-quelle-division.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-396"]
+		},
+		{
+			"id": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+			"title": "Méthode : quelle probabilité est demandée ?",
+			"fichier": "1spe-bilan-chapitre-methodes/G4-methode-quelle-probabilite-est-demandee.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "406224a9-22e5-4f95-b70d-65be50c5885f",
+			"title": "Méthode : un pourcentage, quelle probabilité ?",
+			"fichier": "1spe-bilan-chapitre-methodes/G5-methode-pourcentage-et-probabilite-conditionnelle.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-395"]
+		},
+		{
+			"id": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+			"title": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+			"fichier": "1spe-bilan-chapitre-methodes/H1-methode-premier-niveau-de-l-arbre.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-393"]
+		},
+		{
+			"id": "ca014a7e-30c1-4d41-a2bd-416fb698186c",
+			"title": "Méthode : quand utiliser les probabilités totales ?",
+			"fichier": "1spe-bilan-chapitre-methodes/H2-methode-quand-utiliser-les-probabilites-totales.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "209861fb-4b54-4b30-8a54-c264d024d258",
+			"title": "Méthode : calculer une probabilité « inverse » (étapes)",
+			"fichier": "1spe-bilan-chapitre-methodes/H3-methode-calculer-une-probabilite-inverse-etapes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "57847ca4-227f-4296-ac4f-8acf8af7b1d4",
+			"title": "Méthode : quels chemins additionner ?",
+			"fichier": "1spe-bilan-chapitre-methodes/H4-methode-quels-chemins-additionner.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-421"]
+		},
+		{
+			"id": "12b902e5-f04e-458f-a2ff-c1ba327e3fab",
+			"title": "Méthode : avec trois probabilités, que peut-on retrouver ?",
+			"fichier": "1spe-bilan-chapitre-methodes/H5-methode-ce-que-l-on-peut-retrouver.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "ee179d98-df0f-43dc-b995-47d2a2cd95e1",
+			"title": "Méthode : un jeu est-il favorable ?",
+			"fichier": "1spe-bilan-chapitre-methodes/I1-methode-un-jeu-est-il-favorable.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "a447767a-9e8b-42a9-861e-c62a4d8ec59c",
+			"title": "Méthode : trouver la mise qui rend un jeu équitable",
+			"fichier": "1spe-bilan-chapitre-methodes/I2-methode-mise-equitable.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "52798214-2f70-4d2d-8fbf-fd3462cd591b",
+			"title": "Méthode : calculer une espérance (étapes)",
+			"fichier": "1spe-bilan-chapitre-methodes/I3-methode-calculer-une-esperance-etapes.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-356"]
+		},
+		{
+			"id": "30594039-6df1-49b4-aeb6-419b54774fdc",
+			"title": "Méthode : espérance de aX + b, sans la loi",
+			"fichier": "1spe-bilan-chapitre-methodes/I4-methode-linearite-plutot-que-la-loi.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-351"]
+		},
+		{
+			"id": "36f37a30-08d2-4619-ba3e-dc2bed19e8f5",
+			"title": "Problème : rentabilité d'une extension de garantie",
+			"fichier": "1spe-bilan-chapitre-methodes/J1-probleme-extension-de-garantie.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "d9f62237-cb09-4b6f-9fb5-96c2a26ad776",
+			"title": "Problème : jeu en deux tirages sans remise",
+			"fichier": "1spe-bilan-chapitre-methodes/J2-probleme-jeu-en-deux-tirages-sans-remise.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "dacb796f-fee3-462b-82da-21eb3940c96c",
+			"title": "Simuler N échantillons : moyenne à moins de 2σ/√n de l'espérance",
+			"fichier": "1spe-bilan-chapitre-methodes/K1-algorithme-n-echantillons-et-ecart-2-sigma.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["1SPE-365"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

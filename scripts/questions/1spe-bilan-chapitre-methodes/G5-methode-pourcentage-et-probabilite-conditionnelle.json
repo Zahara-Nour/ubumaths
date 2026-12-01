@@ -1,11 +1,12 @@
 {
+	"id": "406224a9-22e5-4f95-b70d-65be50c5885f",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles",
 		"point": "2-395"
 	},
 	"title": "Méthode : un pourcentage, quelle probabilité ?",
 	"description": "Traduire « x % des A sont B », « x % des adhérents sont A et B », « parmi les B » en P_A(B), P(A ∩ B) ou P_B(A).",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 60,
 	"status": "draft",

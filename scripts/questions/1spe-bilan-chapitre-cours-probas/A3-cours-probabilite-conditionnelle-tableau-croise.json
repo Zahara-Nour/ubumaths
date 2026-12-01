@@ -1,11 +1,12 @@
 {
+	"id": "e4f23d67-02c1-417d-b595-c8a9940e1563",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
 		"point": "2-396"
 	},
 	"title": "Cours : probabilité conditionnelle dans un tableau croisé",
 	"description": "Question de cours : quelle division donne une probabilité conditionnelle dans un tableau",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 30,
 	"status": "draft",

@@ -1,11 +1,12 @@
 {
+	"id": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles",
 		"point": "2-390"
 	},
 	"title": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
 	"description": "Choisir la démarche sans calculer : de P(A) et P(A ∩ B), on tire P_A(B) par une division.",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 60,
 	"status": "draft",

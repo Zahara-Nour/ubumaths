@@ -1,11 +1,12 @@
 {
+	"id": "1317fe6f-4f23-4658-96f8-599f05d3c222",
 	"rangement": {
 		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
 		"point": "2-393"
 	},
 	"title": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
 	"description": "Choisir l'évènement du premier niveau d'un arbre pondéré d'après les données de l'énoncé.",
-	"grades": ["1_SPE"],
+	"grades": ["2"],
 	"level": 1,
 	"delay": 60,
 	"status": "draft",
