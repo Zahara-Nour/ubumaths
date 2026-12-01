@@ -1,32 +1,32 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémoire des objets : liens, états, gestes) ; A3 écrite, PR à ouvrir
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémoire des objets : liens, états, gestes) ; A1, A2, A3 mergées ; prochaine PR : A4
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3561, PR A3 écrite mais PAS encore ouverte._
+_Mis à jour le 2026-12-01, après #3564 (A3 mergée) ; petite PR de correctif en cours._
 
-- **État** : PR **A3** écrite et commitée dans le worktree, branche
-  `refactor/registre-reference-memoire-a3`, **non poussée, aucune PR ouverte**. La grille
-  (cellules, titres, formules, colonnes libres, graine) est dans `ObjectMemory` ; les rappels
-  `renamed` / `removed` sont retirés (tranché par David, « je te suis »). Vérifié : typage 0 erreur,
-  cliquet, 8 079 tests serveur et 1 005 navigateur de l'Atelier, mesures identiques, écran (150
-  passées, les 2 rouges connues de `main`), doc `docs/systeme/atelier.md` à jour. Détail : section
-  « PR A3 » en fin de journal. #3540, #3548, #3552, #3558, #3561 pas déployées (aucun `deploy:prod`
-  demandé).
-- **Prochaine action** : revue faite et appliquée, suite serveur entière passée. Reste : pousser,
-  ouvrir la PR, `pnpm pr:merger <n>` (si une PR existe déjà : `gh pr list --search
-"head:refactor/registre-reference-memoire-a3" --state all`) ; après le merge, réécrire ce bloc
-  (prochaine PR : **A4**, photo / restauration — `serialize`, `#restoreState`, `isBlank` écrivent
-  encore `cells`, `titles` et la graine directement).
-- **En attente de David** : rien de bloquant. Dits le 2026-12-01, sans réponse : deux vérifs à
-  l'écran rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`
-  — les regarder, les inscrire, ou les laisser ?) ; bug trouvé en A3, déjà sur `main`, non
-  corrigé : retirer le nom d'une colonne à formules les affiche vides jusqu'à la saisie suivante
-  (l'inscrire au registre des écarts ?) ; choix fait seul en A3 : l'Atelier prête à la mémoire le
-  cache des entrées des colonnes nommées (`listEntries`).
+- **État** : PR **A3** mergée (#3564) : la grille (cellules, titres, formules, colonnes libres,
+  graine) est dans `ObjectMemory`, `ObjectMemoryOwner` ne garde que `definitionChanged`. Correctif
+  demandé par David (« s'il faut corriger quelque chose, on le fait tout de suite ») écrit sur la
+  branche `fix/grille-nom-retire-formules` : retirer le nom d'une colonne à formules recalcule la
+  grille (section « Correctif » en fin de journal). #3540, #3548, #3552, #3558, #3561, #3564 pas
+  déployées (aucun `deploy:prod` demandé).
+- **Prochaine action** : (1) si la PR du correctif n'est pas mergée
+  (`gh pr list --search "head:fix/grille-nom-retire-formules" --state all`) : la pousser /
+  l'ouvrir / `pnpm pr:merger <n>`. (2) Obtenir les deux réponses de David ci-dessous, puis
+  corriger les deux vérifs à l'écran dans `../ubumaths-wt-atelier-mots-carte` (branche
+  `fix/atelier-mots-carte`, vide). (3) PR **A4** (photo / restauration — `serialize`,
+  `#restoreState`, `isBlank` écrivent encore `cells`, `titles` et la graine directement).
+- **En attente de David** (posé le 2026-12-01, diagnostic du `debugger` dans la section
+  « Correctif ») : (a) `atelier-cartes.spec.ts:66` — vérif périmée depuis #3321 (« sur » devient
+  un mot dès la frappe) : mettre l'attendu à jour ? (reco : oui) ; (b)
+  `atelier-fonctions-par-morceaux.spec.ts:84` — `x≠1,5 pour x=1` : depuis #3351, `1,5` est lu un
+  et demi ; garder la lecture décimale, corriger la vérif (`1, 5`) et préciser le message (reco),
+  ou réessayer en coupant à la virgule ? ; (c) valider que le rangement prêté porte `listEntries`
+  (reco : oui, puis l'écrire dans l'ADR 0048 — PAS encore écrit).
 - **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
   sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
   objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
@@ -74,7 +74,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
 - **Worktree / branche** : `../ubumaths-wt-registre-reference`, branche
-  `refactor/registre-reference-memoire-a3` (2 commits locaux, rien de poussé).
+  `fix/grille-nom-retire-formules` ; `../ubumaths-wt-atelier-mots-carte` (`fix/atelier-mots-carte`).
 
 ---
 
@@ -3058,3 +3058,23 @@ registre des écarts, non corrigé (étape A = identique).
 - À l'écran : `pnpm test:verifs`, ordi-chrome, 9 fichiers de l'Atelier (données, annuler, cartes,
   calcul, console, barre, géométrie, morceaux, suites) : 150 passées, 2 en échec, les mêmes que
   sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`).
+
+## Correctif — retirer le nom d'une colonne à formules (2026-12-01)
+
+Demandé par David après A3 (« s'il faut corriger quelque chose, on le fait tout de suite »).
+
+- **Bug** (déjà sur `main` avant A3) : `A1 = 3`, `A2 = =A1+1`, `B1 = =A2*2`, nommer A « L »,
+  retirer le nom → `A2` et `B1` vides jusqu'à la saisie suivante. **Correctif** :
+  `ObjectMemory.unnameColumn` recalcule la grille après avoir versé les cellules (une ligne ; le
+  compteur ne bouge pas, « Annuler » du toast marche toujours). Test neuf dans
+  `atelier/__tests__/grille.test.ts`, vérifié ROUGE avant (`{ kind: 'empty' }`).
+- **Diagnostic des deux vérifs rouges de `main`** (agent `debugger`, rien de corrigé) :
+  - `atelier-cartes.spec.ts:66` : PÉRIMÉE. Depuis #3321 (2026-11-28, `cardWordAtCaret`,
+    `natural-input.ts`), « sur » + espace devient `\text{ sur }` dès la frappe ; la vérif (du
+    2026-11-23) attend l'ancienne forme collée. Suite de la vérif (refus de `f(-1)`,
+    rechargement) non rejouée.
+  - `atelier-fonctions-par-morceaux.spec.ts:84` : la VIRGULE. Depuis #3351 (2026-11-29,
+    `withDecimalCommas`, `mathfield.ts`), `x≠1,5 pour x=1` est lu « x ≠ 1,5 pour x = 1 », un seul
+    morceau à condition illisible. `1, 5` passe. Les tests unitaires (`atelier.create`) ne
+    passent pas par `withDecimalCommas`. Ce que vit l'élève : déduit du code, pas rejoué.
+  - Deux décisions attendues de David : voir « Reprendre ici ».
