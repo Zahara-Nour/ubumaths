@@ -112,6 +112,12 @@ de 2nde de répondre une fois à la question d'âge.
 - Ajout ou retrait un par un : `src/routes/api/admin/add-to-class/+server.ts`,
   `src/routes/api/admin/remove-from-class/+server.ts`. Retirer **archive** l'adhésion
   (`status = 'archived'`), ne la supprime pas ; ajouter un élève archivé le réactive.
+- Les **classes d'un élève** montrées par l'admin (étiquettes de sa fiche, Admin › Utilisateurs)
+  sont ses inscriptions **actives** seulement : `activeClassIds`
+  (`src/lib/server/admin-user-classes.ts`) dans `add-to-class`, `remove-from-class`,
+  `users/[id]`, `class-students` et `search-users/pending`, et la jointure de la fonction SQL
+  `search_users_unaccent` (migration `20261201203257_recherche_admin_classes_actives`). Une classe
+  quittée n'y apparaît plus (décision de David du 2026-12-01) ; son inscription archivée reste en base.
 
 ### Admin : comptes et élèves
 
@@ -467,7 +473,10 @@ Unitaires (mocks Supabase) :
   écriture de créneau qui ne touche aucune ligne n'annonce pas un succès ; même règle pour
   `regenerateJoinCode` et `toggleRegistration` dans `class-write-verdict.test.ts` (même dossier).
 - `src/routes/api/admin/remove-from-class/__tests__/write-verdict.test.ts` (404 sans inscription
-  archivée), `src/routes/(protected)/dashboard/admin/classes/__tests__/write-verdict.test.ts`
+  archivée ; la classe quittée sort des classes renvoyées),
+  `src/routes/api/admin/add-to-class/__tests__/classes-actives.test.ts`,
+  `tests/integration/admin-search-users-classes-actives.test.ts` (recherche : classes actives
+  seulement, élève sans classe active trouvé, prof refusé), `src/routes/(protected)/dashboard/admin/classes/__tests__/write-verdict.test.ts`
   (`update`, `deactivate`, `activate`) et
   `src/routes/(protected)/dashboard/admin/schools/__tests__/write-verdict.test.ts` (`delete`) :
   zéro ligne touchée n'annonce pas un succès.

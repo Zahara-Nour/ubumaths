@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { classStudentsQuerySchema } from '#lib/server/validation/admin.ts';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
+import { activeClassIds } from '#lib/server/admin-user-classes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/class-students/+server');
@@ -73,7 +74,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 					school_id,
 					is_test,
 					schools (name),
-					class_members (class_id)
+					class_members (class_id, status)
 				)
 			`
 			)
@@ -99,8 +100,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 
 				return {
 					...profile,
-					// Transform class_members array to class_ids array for easier use
-					class_ids: profile.class_members?.map((cm: { class_id: string }) => cm.class_id) || []
+					// Classes d'aujourd'hui : une classe quittée garde son inscription, archivée
+					class_ids: activeClassIds(profile.class_members)
 				};
 			})
 			.filter((user) => user !== null)
