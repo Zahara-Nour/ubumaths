@@ -199,24 +199,33 @@ identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
   rendus (`Created`, `Updated`, `Renamed`, `Removed`, `RemovedWithDependents`, `Refused`,
   `CreateInput`, réexportés par `atelier.svelte.ts`). L'`Atelier` les enveloppe dans ses étapes
   d'Annuler (`step`) et garde le reçu d'une suppression en cascade.
-- **Ce que la mémoire dit ou demande à l'outil** (`ObjectMemoryOwner`, donné à sa création) :
-  `renamed(from, to)` et `removed(names)`, dits AVANT le recalcul des états — l'`Atelier` y accorde
-  ses diagrammes, rangés par nom ; et, transitoires, `afterStatuses` (la grille se recalcule, A3),
-  `columnFor` (la colonne d'une liste neuve, A3), `definitionChanged` (une suite en escalier qui ne
-  peut plus l'être revient au nuage, A5). Le drapeau `restoring` (une relecture accepte tel quel un
-  ensemble à paramètre) est posé par l'`Atelier` jusqu'à A4 ; `update` reçoit `fromGrid` (seule la
-  grille réécrit une colonne à formules).
-- **Le rangement est prêté par l'outil** (`ObjectStore` : `items` et `revision`). L'`Atelier` y
-  met son tableau `$state` et son compteur : la mémoire écrit `items[i] = …` sans savoir que le
-  tableau est réactif, et les cartes se mettent à jour comme avant. Mesuré avant / après sur la
-  figure de 24 objets : un cran de curseur 4,5 ms (node), 6,7 ms et 13,3 ms rendu compris
-  (Chromium, `banc-curseur.svelte.test.ts`) — identique.
+- Depuis A3 (2026-12-01) : **les listes et les textes de la grille** — cellules sans nom, titres,
+  valeurs des formules, graine des tirages ; `cell`, `cellValue`, `titleOf`, `listAt`, `columnOf`,
+  `citingCells`, `usedExtent`, `freeColumns`, `randomCells`, `editCells`, `nameColumn`,
+  `unnameColumn`, `setTitle`, `setSeed`, le recalcul des formules (`#recomputeGrid`, appelé en
+  dernier par `recomputeAll`) et la colonne d'une liste neuve (`#columnFor`). Une suppression en
+  cascade vide elle-même le titre des colonnes parties. La mise en forme (`#formats`), les
+  diagrammes (`charts`), `pasteTable`, `fillDown` et `tabulate` restent à l'`Atelier`.
+- **Ce que la mémoire dit à l'outil** (`ObjectMemoryOwner`, donné à sa création) : il ne reste que
+  `definitionChanged`, transitoire (une suite en escalier qui ne peut plus l'être revient au nuage,
+  A5). La mémoire ne prévient PAS d'un renommage ni d'une suppression : l'outil a demandé le geste,
+  il en lit le résultat — l'`Atelier` accorde ses diagrammes, rangés par nom, juste après l'appel
+  (`#renameCharts`, `#removeCharts` ; décision de David, 2026-12-01). `setTitle` reçoit de quoi
+  entourer l'écriture (l'étape d'annulation de l'`Atelier`). Le drapeau `restoring` (une relecture
+  accepte tel quel un ensemble à paramètre) est posé par l'`Atelier` jusqu'à A4.
+- **Le rangement est prêté par l'outil** (`ObjectStore` : `items`, `revision`, et pour la grille
+  `cells`, `titles`, `cellValues`, `listEntries`). L'`Atelier` y met son tableau `$state`, son
+  compteur, ses deux `SvelteMap`, son `$state.raw` et un `$derived` (les entrées des colonnes
+  nommées, relues une fois par changement) : la mémoire écrit `items[i] = …` ou `cells.set(…)` sans
+  savoir que c'est réactif, et les cartes comme la grille se mettent à jour comme avant. Mesuré
+  avant / après sur la figure de 24 objets, à chaque étape : un cran de curseur 5,4 ms (node),
+  6,6 ms et 13,0 ms rendu compris (Chromium, `banc-curseur.svelte.test.ts`) — identique.
 - **Encore dans `atelier.svelte.ts`** : les étapes et l'annulation (elles y restent), la dérivée
-  et la réciproque créées d'un geste, curseurs et points glissés, la grille (A3 — la mémoire appelle
-  `#recomputeGrid` en fin de recalcul, par `afterStatuses`), photo et restauration (A4), l'affichage
-  (A5). Les calculateurs voisins (`engine.ts`, `construction.ts`,
-  `measures.ts`, `reciprocal.ts`) reçoivent encore l'`Atelier` (`#host` de la mémoire) : ils
-  recevront la mémoire en A6.
+  et la réciproque créées d'un geste, curseurs et points glissés, la mise en forme et les
+  diagrammes (ils y restent), photo et restauration (A4 — elles écrivent encore `cells`, `titles`
+  et la graine directement), l'affichage (A5). Les calculateurs voisins (`engine.ts`,
+  `construction.ts`, `measures.ts`, `reciprocal.ts`, `formula.ts`) reçoivent encore l'`Atelier`
+  (`#host` de la mémoire) : ils recevront la mémoire en A6.
 
 ### Composants — `src/lib/components/atelier/`
 
@@ -999,7 +1008,7 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   liste ou fonction citée comme un nombre, cellule hors de A1-Z200, division par zéro, cycle
   (« Cycle : A1 dépend d’elle-même (par B1). »), dépendance en erreur.
 - **Recalcul ciblé** : à la fin de `recomputeAll` et après une saisie dans une colonne sans nom
-  (`#recomputeGrid`). L'état précédent (`GridState` : valeurs, textes, empreinte de chaque objet)
+  (`ObjectMemory.#recomputeGrid`). L'état précédent (`GridState` : valeurs, textes, empreinte de chaque objet)
   est gardé : seules les formules dont le texte, une cellule citée ou un objet cité (ou un objet
   qui en dépend) a changé sont refaites, puis celles qui les citent (`lastGridComputed` le compte).
   Un curseur glissé ne refait que les cellules qui le citent. Une colonne nommée à formules est une liste dont les valeurs

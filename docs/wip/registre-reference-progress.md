@@ -1,23 +1,35 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémoire des objets : liens, états, gestes) ; prochaine PR : A3
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémoire des objets : liens, états, gestes) ; A3 écrite, PR à ouvrir
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3561._
+_Mis à jour le 2026-12-01, après #3561, PR A3 écrite mais PAS encore ouverte._
 
-- **État** : PR **A2** mergée (#3561) : `create`,
-  `update`, `rename`, `remove`, `removalOf`, `removeWithDependents`, `setSequence` sont dans
-  `ObjectMemory` ; la classe `Atelier` délègue, garde `step`, l'annulation et le reçu d'une
-  suppression. #3540, #3548, #3552, #3558 et #3561 pas déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** (session neuve, worktree à créer) : PR **A3** — les listes et les textes
-  de la grille passent dans la mémoire (`cells`, `titles`, `#recomputeGrid`, `#holdsNoData`,
-  `#firstFreeColumn`, `editCells`, `nameColumn`…) ; formats et diagrammes restent à l'Atelier.
-  Lire la section « PR A2 » en fin de journal : `afterStatuses`, `columnFor`, `fromGrid` et le
-  vidage des titres après une suppression en cascade sont les quatre coutures à défaire en A3.
-  Refaire les deux mesures.
+- **État** : PR **A3** écrite et commitée dans le worktree, branche
+  `refactor/registre-reference-memoire-a3`, **non poussée, aucune PR ouverte**. La grille
+  (cellules, titres, formules, colonnes libres, graine) est dans `ObjectMemory` ; les rappels
+  `renamed` / `removed` sont retirés (tranché par David, « je te suis »). Vérifié : typage 0 erreur,
+  cliquet, 8 079 tests serveur et 1 005 navigateur de l'Atelier, mesures identiques, écran (150
+  passées, les 2 rouges connues de `main`), doc `docs/systeme/atelier.md` à jour. Détail : section
+  « PR A3 » en fin de journal. #3540, #3548, #3552, #3558, #3561 pas déployées (aucun `deploy:prod`
+  demandé).
+- **Prochaine action** : (1) lire le rapport du `code-reviewer` (Opus) lancé sur la branche — s'il
+  est perdu avec la session, le relancer (brief : diff `origin/main...HEAD`, comportement
+  identique, ordre des effets, étapes d'annulation, réactivité, diagrammes après l'appel) et
+  appliquer ses remarques ; (2) lancer TOUTE la suite serveur (`pnpm test:server`, lancée en fond
+  dans la session précédente, résultat non lu) ; (3) compléter « Revue et vérifications » de la
+  section « PR A3 » ; (4) `git merge origin/main`, pousser, ouvrir la PR, `pnpm pr:merger <n>` ;
+  (5) après le merge : réécrire ce bloc (prochaine PR : **A4**, photo / restauration — `serialize`,
+  `#restoreState`, `isBlank` écrivent encore `cells`, `titles` et la graine directement).
+- **En attente de David** : rien de bloquant. Dits le 2026-12-01, sans réponse : deux vérifs à
+  l'écran rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`
+  — les regarder, les inscrire, ou les laisser ?) ; bug trouvé en A3, déjà sur `main`, non
+  corrigé : retirer le nom d'une colonne à formules les affiche vides jusqu'à la saisie suivante
+  (l'inscrire au registre des écarts ?) ; choix fait seul en A3 : l'Atelier prête à la mémoire le
+  cache des entrées des colonnes nommées (`listEntries`).
 - **Tranché le 2026-12-01 — NE PAS reposer** : ADR 0048, trois étages — le registre calcule
   sans mémoire, à partir de la ligne et d'un **contexte de calcul** ; UNE **mémoire des
   objets** (module commun, sans écran), une instance par outil ; les deux mots validés ;
@@ -64,7 +76,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (retirés au merge de #3561) ; à recréer depuis `origin/main`.
+- **Worktree / branche** : `../ubumaths-wt-registre-reference`, branche
+  `refactor/registre-reference-memoire-a3` (2 commits locaux, rien de poussé).
 
 ---
 
@@ -2971,3 +2984,70 @@ Go de David (« go ») sur la prochaine action du bloc. Aucune question de compo
   calcul, intervalle à paramètre, réciproque, annuler, suites, morceaux, données) : 135 passées,
   2 en échec, les mêmes que sur `main` (`atelier-cartes.spec.ts:66`,
   `atelier-fonctions-par-morceaux.spec.ts:84`), toujours à dire à David.
+
+## PR A3 — les listes et les textes de la grille passent dans la mémoire (2026-12-01)
+
+Go de David (« je te suis ») sur la prochaine action du bloc, et sur un changement de dessin.
+
+### Tranché par David (2026-12-01, « je te suis ») — NE PAS reposer
+
+**La mémoire ne prévient plus l'outil d'un renommage ni d'une suppression.** Les deux rappels
+`renamed` / `removed` de `ObjectMemoryOwner` (choix fait seul en A2) sont retirés : l'outil a
+demandé le geste, il en lit le résultat et accorde ce qu'il range par nom juste après l'appel.
+Raisons données à David : le recalcul ne lit jamais les diagrammes (l'ordre ne compte pas) ;
+l'Atelier sait déjà ce qui a changé (`from`, `to`, `receipt.removed`) ; la calculatrice et
+`pnpm math` n'auraient eu ces rappels à fournir que pour rien. Vérifié avant de retirer : la
+mémoire n'appelle jamais `rename`, `remove` ni `removeWithDependents` d'elle-même.
+
+### Écriture
+
+- **Déplacés par blocs** (script, sans réécriture) de `atelier.svelte.ts` (2 742 → 2 429 lignes)
+  vers `ObjectMemory` (2 155 → 2 620) : `columnOf`, `listAt`, `cellValue`, `citingCells`, `cell`,
+  `titleOf`, `setTitle`, `usedExtent`, `editCells`, `nameColumn`, `unnameColumn`, `#holdsNoData`,
+  `#isFreeColumn`, `#firstFreeColumn`, `freeColumns`, `randomCells`, `#recomputeGrid`,
+  `#formulaList`, la graine (`gridSeed`, `setSeed`), `#gridState`, `lastGridComputed`,
+  `definitionTooLong`, `newGridSeed`.
+- **Le rangement prêté s'élargit** (`ObjectStore`) : `cells`, `titles` (les deux `SvelteMap` de
+  l'Atelier), `cellValues` (son `$state.raw`), `listEntries` (son `$derived`, calculé par
+  `listEntriesOf(items)` que la mémoire exporte). Choix fait seul pour `listEntries`, à dire à
+  David : la grille relit les entrées des colonnes nommées à CHAQUE cellule affichée ; sans ce
+  cache prêté, chaque cellule s'abonnerait à tous les objets. Un outil sans écran donne
+  `listEntriesOf(items)` tel quel (`__tests__/rangement.ts`).
+- **Les quatre coutures de A2 sont défaites** : `afterStatuses` (la mémoire appelle son
+  `#recomputeGrid`) ; `columnFor` (`#columnFor`) ; `fromGrid` (drapeau privé `#gridWriting`, comme
+  il l'était dans l'Atelier) ; le vidage des titres après une suppression en cascade (dans
+  `#removeWithDependents`). `ObjectMemoryOwner` ne garde que `definitionChanged` (A5).
+- **`setTitle` reçoit `record`** : ce qui entoure l'écriture (l'étape d'annulation de l'Atelier),
+  jamais appelé pour un refus ni pour le même titre — comme avant.
+- **Reste à l'Atelier** : `step`, le reçu d'une suppression (`#removed`), la mise en forme,
+  les diagrammes, `pasteTable`, `fillDown`, `tabulate`, `relaunch` (il tire la graine et ouvre
+  l'étape). **Coutures pour A4** : `serialize`, `#restoreState` et `isBlank` lisent et écrivent
+  encore `cells`, `titles` directement, et la graine par `gridSeed` (accesseur en écriture, posé
+  tel quel, sans recalcul).
+- Tests neufs `src/lib/object-memory/__tests__/grille.test.ts` (17) sur un rangement ordinaire ;
+  écrits avant le code, mais PAS lancés rouges (ils ne compilaient pas sans lui). `gestes.test.ts`
+  et `sans-ecran.test.ts` : plus de rappels à fournir, le compteur est asserté à la place.
+
+### Vu, non touché, à dire à David
+
+**Retirer le nom d'une colonne à formules vide ses formules à l'écran** (sondé, vitest jetable,
+IDENTIQUE sur `origin/main`) : `A1 = 3`, `A2 = =A1+1`, `B1 = =A2*2`, nommer A « L », retirer le
+nom → `A2` et `B1` s'affichent vides (le texte `=A1+1` est bien là) jusqu'à la saisie suivante,
+qui les recalcule. Cause : `unnameColumn` verse les cellules APRÈS le recalcul. Non inscrit au
+registre des écarts, non corrigé (étape A = identique).
+
+### Mesures (figure de 24 objets, un cran du curseur `a`)
+
+|                                    | avant (`origin/main`) | après                 |
+| ---------------------------------- | --------------------- | --------------------- |
+| node, 40 crans, médiane (3 passes) | 5,38 · 5,28 · 5,32 ms | 5,39 · 5,32 · 5,42 ms |
+| Chromium, `slideTo` (3 passes)     | 6,7 · 6,6 · 6,6 ms    | 6,6 · 6,5 · 6,7 ms    |
+| Chromium, rendu compris            | 13,0 · 12,9 · 13,0 ms | 12,9 · 12,9 · 13,1 ms |
+
+### Revue et vérifications
+
+- `check:incremental` 0 erreur, cliquet tenu ; 8 079 tests serveur (`src/lib/atelier`,
+  `object-memory`) ; 1 005 tests navigateur (`src/lib/components/atelier`, `src/lib/atelier`).
+- À l'écran : `pnpm test:verifs`, ordi-chrome, 9 fichiers de l'Atelier (données, annuler, cartes,
+  calcul, console, barre, géométrie, morceaux, suites) : 150 passées, 2 en échec, les mêmes que
+  sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`).
