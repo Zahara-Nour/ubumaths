@@ -220,6 +220,10 @@ réponse qui, retournée, s'écrit comme l'attendue : `3 ⩾ x` pour `x ⩽ 3` �
 la forme demandée ». Les égalités ne sont pas retournées pour la forme. `x > −2 et x ⩽ 3` n'est
 pas lu (aucun élève vu, phase 0 du 2026-12-01).
 
+Seules les chaînes de comparaisons (`<`, `>`, `⩽`, `⩾`) sont lues à plat : une chaîne d'égalités
+ou d'implications (`x=2 ⟹ y=3` contre `2=x ⟹ y=3`, `a=b=c` contre `b=a=c`) garde la comparaison
+maillon par maillon, chaque maillon pouvant être échangé.
+
 ## Décimal attendu, fraction légitime : attendue EXACTE + `acceptDecimal`
 
 Pas de règle générale « fraction exacte juste pour un décimal attendu » (abandonnée le

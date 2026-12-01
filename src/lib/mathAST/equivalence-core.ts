@@ -140,10 +140,16 @@ function relationsEquivalent(
 		return { ...options, timeoutMs: remaining };
 	};
 	// Encadrement (chaîne `a < x ⩽ b`) : comparé maillon à maillon, à l'endroit ou lu
-	// de droite à gauche (n° 81) ; jamais un seul maillon retourné (`x > a ⩽ b`)
-	if (isRelation(a.left) || isRelation(b.left)) {
+	// de droite à gauche (n° 81) ; jamais un seul maillon retourné (`x > a ⩽ b`).
+	// Chaînes d'égalités ou d'implications (`x=2 ⟹ y=3`) : comparaison membre à membre
+	// d'avant, chaque maillon pouvant être échangé
+	if (
+		(isRelation(a.left) || isRelation(b.left)) &&
+		comparisonReadBackwards(a) !== null &&
+		comparisonReadBackwards(b) !== null
+	) {
+		const flatA = flattenRelationChain(a);
 		const sameChain = (other: RelationNode): boolean => {
-			const flatA = flattenRelationChain(a);
 			const flatOther = flattenRelationChain(other);
 			return (
 				flatA.relations.length === flatOther.relations.length &&

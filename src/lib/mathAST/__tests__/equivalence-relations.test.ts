@@ -84,3 +84,19 @@ describe('encadrements : la même chaîne lue de droite à gauche', () => {
 		expect(eq(b, a)).toBe(false);
 	});
 });
+
+/**
+ * Chaînes qui ne sont pas des encadrements (revue de l'outil 81) : comparées maillon par
+ * maillon comme avant, chaque maillon pouvant être échangé ; jamais lues à plat.
+ */
+describe('chaînes d’égalités ou d’implications : chaque maillon peut être échangé', () => {
+	it.each([
+		['x=2\\implies y=3', '2=x\\implies y=3'],
+		['x>2\\implies x^2>4', '2<x\\implies x^2>4'],
+		['x=2\\iff y=3', '2=x\\iff y=3'],
+		['a=b=c', 'b=a=c']
+	])('%s ≡ %s', (a, b) => {
+		expect(eq(a, b)).toBe(true);
+		expect(eq(b, a)).toBe(true);
+	});
+});
