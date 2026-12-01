@@ -11,6 +11,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { validateAnswer } from '../answer-validator';
+import { FORGOTTEN_PERCENT_SIGN } from '#lib/questions/feedback.ts';
 import type { InstanceBlank, QuestionInstance } from '#lib/questions/types.ts';
 import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
 
@@ -222,5 +223,79 @@ describe('acceptPercent — plusieurs cases', () => {
 		);
 		expect(verdict.isCorrect).toBe(true);
 		expect(verdict.status ?? 'correct').toBe('correct');
+	});
+});
+
+// ============================================================================
+// SYMBOLE % OUBLIÉ (accord de David du 2026-12-01)
+// ============================================================================
+
+/**
+ * `12,5` pour `\frac{1}{8}` : l'élève a écrit le pourcentage sans son symbole. La réponse
+ * reste fausse, mais il lit pourquoi, comme quand l'attendu est déjà un pourcentage.
+ */
+describe('acceptPercent — symbole % oublié', () => {
+	it.each([
+		['12{,}5', '\\frac{1}{8}'],
+		['12.5', '\\frac{1}{8}'],
+		['20', '0{,}2'],
+		['25', '\\dfrac{1}{4}'],
+		['100', '1']
+	])('%s pour %s : faux, avec le rappel du %', (answer, expected) => {
+		expect(check(answer, expected, true)).toMatchObject({
+			isCorrect: false,
+			feedback: FORGOTTEN_PERCENT_SIGN
+		});
+	});
+
+	it('sans l’option : faux, sans le rappel du %', () => {
+		const verdict = check('12{,}5', '\\frac{1}{8}');
+		expect(verdict.isCorrect).toBe(false);
+		expect(verdict.feedback).not.toBe(FORGOTTEN_PERCENT_SIGN);
+	});
+
+	it.each([
+		['13', '\\frac{1}{8}'],
+		['1{,}25', '\\frac{1}{8}'],
+		['10+2{,}5', '\\frac{1}{8}'],
+		['\\frac{25}{2}', '\\frac{1}{8}']
+	])('%s pour %s : faux, sans le rappel du %', (answer, expected) => {
+		const verdict = check(answer, expected, true);
+		expect(verdict.isCorrect).toBe(false);
+		expect(verdict.feedback).not.toBe(FORGOTTEN_PERCENT_SIGN);
+	});
+
+	it('ordre libre : le rappel vaut aussi pour une réponse non appariée', () => {
+		const blanks = [blank('\\frac{1}{8}', true), blank('\\frac{3}{4}', true)];
+		const answers = ['12{,}5\\%', '75'];
+		expect(
+			validateAnswer(answers, createInstance(blanks, { orderIndependent: true }), answers)
+		).toMatchObject({ isCorrect: false, feedback: FORGOTTEN_PERCENT_SIGN });
+	});
+
+	it('ordre libre : deux réponses sans le symbole, le rappel', () => {
+		const blanks = [blank('\\frac{1}{8}', true), blank('\\frac{3}{4}', true)];
+		const answers = ['12{,}5', '75'];
+		expect(
+			validateAnswer(answers, createInstance(blanks, { orderIndependent: true }), answers)
+		).toMatchObject({ isCorrect: false, feedback: FORGOTTEN_PERCENT_SIGN });
+	});
+
+	it('attendu négatif : -12{,}5 pour -\\frac{1}{8}, le rappel', () => {
+		expect(check('-12{,}5', '-\\frac{1}{8}', true)).toMatchObject({
+			isCorrect: false,
+			feedback: FORGOTTEN_PERCENT_SIGN
+		});
+	});
+
+	// Suivie de %, la réponse n'y serait pas juste non plus : le rappel tromperait
+	it.each<[string, Partial<InstanceBlank>, string, string]>([
+		['précision', { precision: { type: 'decimal', digits: 2 } }, '0{,}1234', '12{,}34'],
+		['forme imposée', { requiredForm: 'fraction' }, '\\frac{1}{8}', '12{,}5']
+	])('%s : pas de rappel', (_, extra, expected, answer) => {
+		expect(check(`${answer}\\%`, expected, true, extra).isCorrect).toBe(false);
+		const verdict = check(answer, expected, true, extra);
+		expect(verdict.isCorrect).toBe(false);
+		expect(verdict.feedback).not.toBe(FORGOTTEN_PERCENT_SIGN);
 	});
 });

@@ -7,14 +7,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la publication._
+_Mis à jour le 2026-12-01, PR du rappel du % ouverte._
 
-- **État** : lot publié (N1, N2, N3 `published` aux niveaux 8, 10, 11 ; 4 publiés complétés en prod) ;
-  réservations levées, rubrique 1A-R « publiée » · **Prochaine action** : PR du message « Il manque le signe % »
-  (accord de David le 2026-12-01 : dans le juge, réponse laissée fausse, quand `acceptPercent` et réponse =
-  100 × valeur attendue ; générique ; revue Opus), puis clôture · **En attente de David** : fiche d'automatismes du
-  bloc, oui ou non ; clôture du chantier après la PR du % · **Pièges en cours** : aucun · **Worktree / branche** :
-  aucun.
+- **État** : lot publié ; PR « symbole % oublié » (branche `fix/oubli-du-pourcent-proportion`) ouverte, § 10 ·
+  **Prochaine action** : merge à CI verte, puis clôture du chantier (versement, journal archivé) · **En attente
+  de David** : go pour la clôture · **Pièges en cours** : aucun · **Worktree / branche** :
+  `ubumaths-wt-automatismes-lycee-proportions` / `fix/oubli-du-pourcent-proportion`.
 
 ## 1. Cadrage
 
@@ -138,3 +136,18 @@ une partie`, `?titre=Calculer une quatrième proportionnelle`. Variations ajout�
 - David a lancé `garde-niveaux-tags.ts`, puis `publier-lot.ts` (simulation, puis `--publier`) : N1, N2, N3
   relus `published` par MCP, niveaux 8, 10, 11.
 - Répartition : les 4 modèles publiés réservés sont retirés ; rubrique 1A-R « publiée (2026-12-01) ».
+
+## 10. Symbole % oublié et fiche (2026-12-01)
+
+- David : **pas de fiche d'automatismes pour ce bloc**.
+- Message « N'oublie pas le symbole % » (accord de David) : case `acceptPercent`, réponse = nombre simple dont
+  le pourcentage vaut l'attendu (`12,5` pour 1/8, `20` pour 0,2) → reste fausse, avec le rappel ; en case seule
+  et en ordre libre (réponse non appariée). Une fraction (`\frac{25}{2}`) n'y a pas droit : suivie de %, elle
+  reste refusée ; une case à précision, unité ou forme imposée non plus. Juge : `percentSignForgotten` (`answer-validator.ts`) ; `forgotPercentSignOfProportion`
+  (`cosmetic-transforms.ts`). Tests : 15 cas neufs dans `answer-validator-accept-percent.test.ts` (7 vus
+  rouges avant le juge, 2 sans la garde précision / forme) ; suites `utils`, `questions`, `mathAST` vertes (13 168). Doc :
+  `convention-equivalence.md`.
+- Revue `code-reviewer` (Opus) : aucun bloquant, aucun verdict changé. Repris : pas de rappel avec `precision`,
+  `unit` ou `requiredForm` (`12,34` puis `12,34 %` restait faux), test « ordre imposé » qui ne prouvait rien
+  remplacé (ordre libre sans aucun %, attendu négatif). Non repris : rappel absent en ordre imposé à plusieurs
+  cases et rappel sur une réponse fausse en ordre libre, comportements d'avant pour un attendu en pourcentage.

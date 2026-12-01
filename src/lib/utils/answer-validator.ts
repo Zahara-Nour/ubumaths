@@ -45,6 +45,7 @@ import {
 	isNumberOrNumberFractionLatex,
 	isQuantityValueLatex,
 	forgotPercentSign,
+	forgotPercentSignOfProportion,
 	type ConstraintSeverity
 } from '#lib/mathAST/cosmetic-transforms.ts';
 import { extractUnitFromLatex } from '#lib/questions/units/parser.ts';
@@ -811,6 +812,25 @@ function percentOfSimpleNumber(blank: InstanceBlank, latex: string): string | nu
 	if (!match) return null;
 	const number = match[1].trim();
 	return isSimpleNumberLatex(number) ? number : null;
+}
+
+/**
+ * Symbole % oublié (« N'oublie pas le symbole % ») : attendu en pourcentage (`20` pour
+ * `20 %`), ou case `acceptPercent` dont la réponse, nombre simple, est le pourcentage
+ * de l'attendu (`12,5` pour `\frac{1}{8}`, accord de David du 2026-12-01). Une fraction
+ * (`\frac{25}{2}`) n'y a pas droit : suivie de %, elle reste refusée ; une case à
+ * précision, unité ou forme imposée non plus.
+ */
+function percentSignForgotten(blank: InstanceBlank, latex: string): boolean {
+	if (blank.type === 'text') return false;
+	if (forgotPercentSign(latex, blank.expectedAnswer)) return true;
+	// Précision, unité ou forme imposée : la réponse suivie de % n'y serait pas juste
+	if (blank.precision || blank.unit || blank.requiredForm) return false;
+	return (
+		blank.acceptPercent === true &&
+		isSimpleNumberLatex(latex.trim()) &&
+		forgotPercentSignOfProportion(latex, blank.expectedAnswer)
+	);
 }
 
 /**
@@ -1928,10 +1948,7 @@ function judgeSingleBlank(
 
 	if (!isCorrect) {
 		// Pourcentage attendu, symbole oublié (`20` pour `20 %`) : faux, mais on dit pourquoi
-		if (
-			blank.type !== 'text' &&
-			forgotPercentSign(userAnswerLatex || userAnswer, blank.expectedAnswer)
-		) {
+		if (percentSignForgotten(blank, userAnswerLatex || userAnswer)) {
 			return { isCorrect: false, feedback: FORGOTTEN_PERCENT_SIGN };
 		}
 		return { isCorrect: false };
@@ -2774,10 +2791,7 @@ function validateBlanksOrderIndependent(
 				answer.trim() &&
 				matching[i] === -1 &&
 				blanks.some(
-					(blank, b) =>
-						!used.has(b) &&
-						blank.type !== 'text' &&
-						forgotPercentSign(userAnswersLatex?.[i] || answer, blank.expectedAnswer)
+					(blank, b) => !used.has(b) && percentSignForgotten(blank, userAnswersLatex?.[i] || answer)
 				)
 		);
 		if (forgotPercent) return { isCorrect: false, feedback: FORGOTTEN_PERCENT_SIGN };
