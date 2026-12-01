@@ -9,19 +9,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la publication du lot 3._
+_Mis à jour le 2026-12-01, lot 4 écrit, vérifié, captures regardées ; PR des fichiers ouverte._
 
-- **État** : lots 1, 2 et 3 publiés (§ 6 ter). Reste le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
-- **Prochaine action** : lot 4 — relire § 2-3 (D1, D2) et la liste des points, niveaux des modèles « lire » en
-  prod, script du lot dans `docs/wip/questions-tspe-programmes/`, même démarche que le lot 3 (§ 6).
+- **État** : lots 1-3 publiés. Lot 4 (probabilités, 7 modèles) vérifié (§ 7 : Python, simulation 7/7, formules,
+  aperçu 167/167, captures regardées). PR des fichiers ouverte (revue : aucune, contenu).
+- **Prochaine action** : CI verte → merge ; puis § 6 de couvrir-un-niveau comme le lot 3 (§ 6 ter) : brouillons
+  créés par David (`create-questions --publier`), worktree de rangement, migration nœud + tags, relecture,
+  publication. Dernier lot.
 - **En attente de David** : rien.
-- **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
-  ni `itertools` (Q3) ; essai Playwright de l'aperçu : spec, config et `cas.py` dans `.captures/<lot>/` du worktree
-  (ignoré par git), serveur de dev lancé à la main, port libre ≥ 5178 ; variable affichée en dénominateur : jamais
-  1 ; `create-questions --publier` avec `--dir` absolu du worktree écrit les `id` dans le worktree ; le script du
-  lot prend son 1er argument pour dossier de sortie (`--help` crée un dossier `--help/`) ;
-  `check:migrations --pr` depuis le dépôt principal peut buter sur `FETCH_HEAD` : la lancer depuis le worktree.
-- **Worktree / branche** : aucun.
+- **Pièges en cours** : serveur de dev du worktree peut-être encore sur 5178 (`lsof -ti tcp:5178`) ; marche
+  aléatoire : erreurs qui passent sur d'autres graines (§ 7), sans effet dans la case ; `create-questions
+--publier` avec `--dir` absolu du worktree écrit les `id` dans le worktree ; `check:migrations --pr` depuis le
+  worktree.
+- **Worktree / branche** : `ubumaths-wt-questions-tspe-programmes-4` · `feat/questions-tspe-programmes-4`.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -238,3 +238,42 @@ Mergée (#3547) ; `check:migrations --pr` vert ; seule migration en attente en p
 
 Relecture : David « je valide » (2026-12-01). Garde des niveaux verte (2889 modèles tagués, aucun niveau manquant) ;
 `publier-lot.ts` en simulation (7/7), publié par David ; vérifié : les 7 `published`.
+
+## 7. Lot 4 : probabilités (2026-12-01)
+
+Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-4.py` → `scripts/questions/tspe-programmes-4/`
+(7 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, `tolérance: 1e-9` partout, aucune
+variable du moteur : valeurs écrites dans les essais). Niveaux et nœuds des modèles « lire » relus en prod (MCP) le
+2026-12-01 : 513 → 4, 514 → 3, 515 → 4, 534 → 3, 624 → 4, 535 → 5, 536 → 2. Nœud = celui du modèle « lire » (D3) :
+513 est sur « Loi binomiale > schéma de Bernoulli » (et pas sur la notion seule, comme le disait le relevé § 1).
+
+| Modèle                                                              | Point | Nœud (Probabilités ›)                                             | Niv. | Variations                                                                      |
+| ------------------------------------------------------------------- | ----- | ----------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------- |
+| Programmer la planche de Galton en Python                           | 513   | Loi binomiale › schéma de Bernoulli                               | 5    | effectifs de N billes (`galton` donnée) ; loi B(n ; ½) avec `comb` ; penchée p  |
+| Programmer le problème de la surréservation en Python               | 514   | Loi binomiale › intervalle de fluctuation                         | 4    | F(n, p, k) ; plus petit k, P(X > k) ⩽ α ; plus grand nombre de billets          |
+| Programmer la simulation d'un échantillon en Python                 | 515   | Sommes et concentration › échantillons                            | 5    | liste de n valeurs ; moyenne (dé) ; loi à trois valeurs sur un seul `u`         |
+| Programmer la probabilité d'un écart à np en Python                 | 534   | Sommes et concentration › Bienaymé-Tchebychev                     | 4    | P(\|Sₙ − np\| > √n) ; P(\|Sₙ − np\| ⩾ d) ; V(Sₙ) par la somme                   |
+| Programmer la comparaison avec Bienaymé-Tchebychev en Python        | 624   | Sommes et concentration › Bienaymé-Tchebychev                     | 5    | [probabilité, p(1 − p)] ; n minimal pour la fréquence ; majoration − proba      |
+| Programmer une marche aléatoire en Python                           | 535   | Probabilités conditionnelles › épreuves indépendantes successives | 6    | retours en 0 ; position maximale ; temps de sortie de ]−a ; a[ (`pas()` donnée) |
+| Programmer les moyennes d'échantillons et leur écart type en Python | 536   | Sommes et concentration › loi des grands nombres                  | 3    | (Q2) liste des N moyennes ; écart type s ; proportion à moins de k·s de μ       |
+
+Choix d'écriture : `>` / `>=` jamais à égalité par hasard (n non carré pour √n) ou bien égalité exacte en flottants
+(p = 0,5, 0,25, 0,75 et écarts entiers) pour que l'inégalité large compte ; ordre des intervalles dicté quand
+l'élève lit la valeur de X sur `u` (sinon une simulation juste, découpée autrement, serait refusée) ; la
+planche penchée dicte le test `random() < p`.
+
+Vérifications :
+
+- **Vrai Python** (`verifier`, tolérance 1e-9, 7 min) : la solution répond ; le départ et 4 ou 5 erreurs typiques
+  par variation ratent (104) ; 2 variantes justes par variation passent (42). Hasard : à la graine 0 de la case,
+  toutes les erreurs ratent. Sur les graines 1 à 29, rien ne passe pour 513, 515 et 536, mais des erreurs de la
+  marche aléatoire passent par hasard (21 passages) : tous les essais d'un même appel partent de la même graine,
+  donc du même chemin (`range(n - 1)` passe quand le chemin ne revient pas en 0 au dernier pas d'un essai ;
+  `x < a` passe quand le pion sort par +a pour chaque a). Sans effet dans la case (graine 0 fixe).
+- **`create-questions` en simulation** (base locale) : 7/7 importables. Formules (pas de variable : tirées des
+  JSON) : 84 distinctes, accolades équilibrées, 0 refusée par `validateLatex` (`mathlive/ssr`).
+- **Aperçu admin local** (Playwright, vrai Pyodide, ordi Chrome, clair et sombre ; spec, config et `cas.py` dans
+  `.captures/lot4/` du worktree, serveur lancé à la main sur 5178) : 21 solutions et 42 variantes justes → « Juste »,
+  104 erreurs typiques → « Faux » : 167/167 (5,8 min). Captures (`.captures/lot4/captures/`) regardées le 2026-12-01 : énoncés, formules,
+  code et cadres juste/faux lisibles en clair et en sombre. Seul détail, hors du lot : le rendu coupe la ligne après
+  « l' » (« D'après l' / inégalité », 05-bienayme), le texte source est juste.

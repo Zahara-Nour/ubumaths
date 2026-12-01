@@ -1,0 +1,47 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-534"
+	},
+	"title": "Programmer la probabilité d'un écart à np en Python",
+	"description": "Écrire en Python la probabilité d'un écart entre une variable binomiale et np, et sa variance",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On note $S_n$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$.\n\nÉcris la fonction `P_ecart(n, p)` qui renvoie $P(|S_n - np| > \\sqrt{n})$ : la somme des $P(S_n = k) = \\dbinom{n}{k} p^k (1 - p)^{n - k}$ pour les entiers $k$ de $0$ à $n$ tels que $|k - np| > \\sqrt{n}$. En Python, $\\dbinom{n}{k}$ s'écrit `comb(n, k)` (module `math`). En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: P_ecart\ndepart: |\n  from math import comb, sqrt\n\n  def P_ecart(n, p):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  from math import comb, sqrt\n\n  def P_ecart(n, p):\n      s = 0\n      for k in range(n + 1):\n          if abs(k - n * p) > sqrt(n):\n              s = s + comb(n, k) * p**k * (1 - p)**(n - k)\n      return s\nessais: P_ecart(10, 0.5) ; P_ecart(20, 0.3) ; P_ecart(50, 0.5) ; P_ecart(99, 0.2) ; P_ecart(3, 0.9)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$k$ parcourt les valeurs de $S_n$ : `for k in range(n + 1):`.",
+					"On n'ajoute $P(S_n = k)$ que si $k$ est loin de $np$ : `if abs(k - n * p) > sqrt(n):` puis `s = s + comb(n, k) * p**k * (1 - p)**(n - k)`."
+				]
+			},
+			"hint": "Un `if` dans la boucle trie les valeurs de $k$ à garder."
+		},
+		{
+			"statement": "On note $S_n$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$.\n\nÉcris la fonction `P_ecart(n, p, d)` qui renvoie $P(|S_n - np| \\geqslant d)$ : la somme des $P(S_n = k) = \\dbinom{n}{k} p^k (1 - p)^{n - k}$ pour les entiers $k$ de $0$ à $n$ tels que $|k - np| \\geqslant d$. En Python, $\\dbinom{n}{k}$ s'écrit `comb(n, k)` (module `math`). En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: P_ecart\ndepart: |\n  from math import comb\n\n  def P_ecart(n, p, d):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  from math import comb\n\n  def P_ecart(n, p, d):\n      s = 0\n      for k in range(n + 1):\n          if abs(k - n * p) >= d:\n              s = s + comb(n, k) * p**k * (1 - p)**(n - k)\n      return s\nessais: P_ecart(10, 0.5, 2) ; P_ecart(20, 0.25, 3) ; P_ecart(40, 0.75, 5) ; P_ecart(16, 0.5, 4) ; P_ecart(8, 0.5, 9)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`for k in range(n + 1):` parcourt les valeurs de $S_n$.",
+					"On garde $k$ si `abs(k - n * p) >= d` (au sens large : l'égalité compte), et on ajoute alors `comb(n, k) * p**k * (1 - p)**(n - k)` à `s`."
+				]
+			},
+			"hint": "L'inégalité est large : $\\geqslant$ s'écrit `>=`."
+		},
+		{
+			"statement": "On note $S_n$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$. Sa variance est $V(S_n) = \\displaystyle\\sum_{k=0}^{n} (k - np)^2\\,P(S_n = k)$, avec $P(S_n = k) = \\dbinom{n}{k} p^k (1 - p)^{n - k}$.\n\nÉcris la fonction `variance(n, p)` qui calcule cette somme, pour la comparer à $np(1 - p)$. En Python, $\\dbinom{n}{k}$ s'écrit `comb(n, k)` (module `math`). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: variance\ndepart: |\n  from math import comb\n\n  def variance(n, p):\n      v = 0\n      for k in range(...):\n          ...\n      return v\nsolution: |\n  from math import comb\n\n  def variance(n, p):\n      v = 0\n      for k in range(n + 1):\n          v = v + (k - n * p)**2 * comb(n, k) * p**k * (1 - p)**(n - k)\n      return v\nessais: variance(1, 0.5) ; variance(10, 0.3) ; variance(50, 0.9) ; variance(100, 0.5)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`for k in range(n + 1):` parcourt les valeurs de $S_n$.",
+					"À chaque tour, on ajoute $(k - np)^2 P(S_n = k)$ : `v = v + (k - n * p)**2 * comb(n, k) * p**k * (1 - p)**(n - k)`."
+				]
+			},
+			"hint": "Le carré s'écrit `**2`, et il porte sur l'écart $k - np$ seulement."
+		}
+	]
+}

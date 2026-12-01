@@ -1,0 +1,47 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-624"
+	},
+	"title": "Programmer la comparaison avec Bienaymé-Tchebychev en Python",
+	"description": "Écrire en Python une probabilité d'écart et la majoration de Bienaymé-Tchebychev, et la taille d'échantillon qui suffit",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On note $S_n$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$. D'après l'inégalité de Bienaymé-Tchebychev, pour tout réel $\\delta > 0$, $P(|S_n - np| \\geqslant \\delta) \\leqslant \\dfrac{V(S_n)}{\\delta^2}$, avec $V(S_n) = np(1 - p)$. Pour $\\delta = \\sqrt{n}$, la majoration vaut $\\dfrac{np(1 - p)}{n} = p(1 - p)$.\n\nÉcris la fonction `comparer(n, p)` qui renvoie la liste `[s, borne]`, où `s` est la probabilité $P(|S_n - np| \\geqslant \\sqrt{n})$, calculée comme la somme des $P(S_n = k) = \\dbinom{n}{k} p^k (1 - p)^{n - k}$ pour les $k$ qui conviennent, et `borne` la majoration. En Python, $\\dbinom{n}{k}$ s'écrit `comb(n, k)` (module `math`). En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: comparer\ndepart: |\n  from math import comb, sqrt\n\n  def comparer(n, p):\n      s = 0\n      for k in range(...):\n          ...\n      borne = ...\n      return [s, borne]\nsolution: |\n  from math import comb, sqrt\n\n  def comparer(n, p):\n      s = 0\n      for k in range(n + 1):\n          if abs(k - n * p) >= sqrt(n):\n              s = s + comb(n, k) * p**k * (1 - p)**(n - k)\n      borne = p * (1 - p)\n      return [s, borne]\nessais: comparer(10, 0.5) ; comparer(20, 0.3) ; comparer(50, 0.1) ; comparer(200, 0.5)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La boucle ajoute $P(S_n = k)$ quand `abs(k - n * p) >= sqrt(n)`.",
+					"La majoration vaut $\\dfrac{np(1 - p)}{(\\sqrt{n})^2} = p(1 - p)$ : `borne = p * (1 - p)`."
+				]
+			},
+			"hint": "Avec $\\delta = \\sqrt{n}$, $\\delta^2 = n$ se simplifie avec le $n$ de la variance."
+		},
+		{
+			"statement": "On note $S_n$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$. Appliquée à la fréquence $F_n = \\dfrac{S_n}{n}$, l'inégalité de Bienaymé-Tchebychev donne, pour tout réel $\\delta > 0$ : $P(|F_n - p| \\geqslant \\delta) \\leqslant \\dfrac{p(1 - p)}{n\\delta^2}$.\n\nÉcris la fonction `n_min(p, d, alpha)` qui renvoie le plus petit entier $n \\geqslant 1$ tel que $\\dfrac{p(1 - p)}{n\\delta^2} \\leqslant \\alpha$, où `d` est $\\delta$. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: n_min\ndepart: |\n  def n_min(p, d, alpha):\n      n = 1\n      while ...:\n          ...\n      return n\nsolution: |\n  def n_min(p, d, alpha):\n      n = 1\n      while p * (1 - p) / (n * d**2) > alpha:\n          n = n + 1\n      return n\nessais: n_min(0.5, 0.1, 0.07) ; n_min(0.5, 0.05, 0.03) ; n_min(0.2, 0.1, 0.07) ; n_min(0.4, 0.02, 0.09) ; n_min(0.5, 0.9, 0.9)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La majoration $\\dfrac{p(1 - p)}{n\\delta^2}$ s'écrit `p * (1 - p) / (n * d**2)`.",
+					"On augmente $n$ tant qu'elle dépasse $\\alpha$ : `while p * (1 - p) / (n * d**2) > alpha:` puis `n = n + 1`."
+				]
+			},
+			"hint": "La majoration diminue quand $n$ augmente : on avance tant qu'elle est trop grande."
+		},
+		{
+			"statement": "On note $S_n$ une variable aléatoire qui suit la loi binomiale $\\mathcal{B}(n\\,;\\,p)$. D'après l'inégalité de Bienaymé-Tchebychev, pour tout réel $\\delta > 0$, $P(|S_n - np| \\geqslant \\delta) \\leqslant \\dfrac{V(S_n)}{\\delta^2}$, avec $V(S_n) = np(1 - p)$.\n\nÉcris la fonction `ecart(n, p, d)` qui renvoie l'écart entre la majoration $\\dfrac{np(1 - p)}{\\delta^2}$ et la probabilité $P(|S_n - np| \\geqslant \\delta)$ (majoration moins probabilité), où `d` est $\\delta$. La probabilité est la somme des $P(S_n = k) = \\dbinom{n}{k} p^k (1 - p)^{n - k}$ pour les $k$ qui conviennent. En Python, $\\dbinom{n}{k}$ s'écrit `comb(n, k)` (module `math`). En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: ecart\ndepart: |\n  from math import comb\n\n  def ecart(n, p, d):\n      s = 0\n      for k in range(...):\n          ...\n      borne = ...\n      return borne - s\nsolution: |\n  from math import comb\n\n  def ecart(n, p, d):\n      s = 0\n      for k in range(n + 1):\n          if abs(k - n * p) >= d:\n              s = s + comb(n, k) * p**k * (1 - p)**(n - k)\n      borne = n * p * (1 - p) / d**2\n      return borne - s\nessais: ecart(10, 0.5, 2) ; ecart(20, 0.25, 3) ; ecart(40, 0.75, 4) ; ecart(100, 0.5, 10)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La boucle ajoute $P(S_n = k)$ quand `abs(k - n * p) >= d` (l'égalité compte).",
+					"La majoration s'écrit `borne = n * p * (1 - p) / d**2`, et on renvoie `borne - s`."
+				]
+			},
+			"hint": "L'inégalité de Bienaymé-Tchebychev assure que cet écart est positif ou nul."
+		}
+	]
+}

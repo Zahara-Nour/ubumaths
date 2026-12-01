@@ -1,0 +1,47 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-535"
+	},
+	"title": "Programmer une marche aléatoire en Python",
+	"description": "Écrire en Python le nombre de retours à l'origine, la position maximale et le temps de sortie d'une marche aléatoire",
+	"grades": ["T_SPE"],
+	"level": 6,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un pion part de l'origine d'une droite graduée. À chaque étape, il avance d'une unité (pas $+1$) avec la probabilité $0{,}5$, ou recule d'une unité (pas $-1$) sinon, indépendamment des étapes précédentes. La fonction `pas()` ci-dessous renvoie le pas d'une étape. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$.\n\nÉcris la fonction `retours(n)` qui simule $n$ étapes et renvoie le nombre de fois où le pion revient à l'origine (sa position vaut $0$ après une étape). Utilise une boucle `for`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: retours\ndepart: |\n  from random import random\n\n  def pas():\n      if random() < 0.5:\n          return 1\n      return -1\n\n  def retours(n):\n      x = 0\n      c = 0\n      for k in range(...):\n          ...\n      return c\nsolution: |\n  from random import random\n\n  def pas():\n      if random() < 0.5:\n          return 1\n      return -1\n\n  def retours(n):\n      x = 0\n      c = 0\n      for k in range(n):\n          x = x + pas()\n          if x == 0:\n              c = c + 1\n      return c\nessais: retours(2) ; retours(4) ; retours(6) ; retours(8) ; retours(10) ; retours(14) ; retours(20) ; retours(100) ; retours(1000) ; retours(5000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"À chaque étape, la position change du pas tiré : `x = x + pas()`.",
+					"Juste après, on compte un retour si `x == 0` : `c = c + 1`."
+				]
+			},
+			"hint": "La position `x` s'accumule : chaque pas s'ajoute aux précédents."
+		},
+		{
+			"statement": "Un pion part de l'origine d'une droite graduée. À chaque étape, il avance d'une unité (pas $+1$) avec la probabilité $0{,}5$, ou recule d'une unité (pas $-1$) sinon, indépendamment des étapes précédentes. La fonction `pas()` ci-dessous renvoie le pas d'une étape. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$.\n\nÉcris la fonction `maximum(n)` qui simule $n$ étapes et renvoie la plus grande position atteinte par le pion, l'origine comprise (le résultat vaut au moins $0$). Utilise une boucle `for`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: maximum\ndepart: |\n  from random import random\n\n  def pas():\n      if random() < 0.5:\n          return 1\n      return -1\n\n  def maximum(n):\n      x = 0\n      m = 0\n      for k in range(...):\n          ...\n      return m\nsolution: |\n  from random import random\n\n  def pas():\n      if random() < 0.5:\n          return 1\n      return -1\n\n  def maximum(n):\n      x = 0\n      m = 0\n      for k in range(n):\n          x = x + pas()\n          if x > m:\n              m = x\n      return m\nessais: maximum(1) ; maximum(5) ; maximum(10) ; maximum(30) ; maximum(100) ; maximum(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"À chaque étape : `x = x + pas()`.",
+					"On garde dans `m` la plus grande position vue : `if x > m:` puis `m = x`."
+				]
+			},
+			"hint": "Garde le record dans `m`, et ne le change que s'il est battu."
+		},
+		{
+			"statement": "Un pion part de l'origine d'une droite graduée. À chaque étape, il avance d'une unité (pas $+1$) avec la probabilité $0{,}5$, ou recule d'une unité (pas $-1$) sinon, indépendamment des étapes précédentes. La fonction `pas()` ci-dessous renvoie le pas d'une étape. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$.\n\nÉcris la fonction `sortie(a)` qui simule la marche jusqu'à ce que le pion atteigne la position $a$ ou la position $-a$, et renvoie le nombre d'étapes nécessaires. En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `while`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: sortie\ndepart: |\n  from random import random\n\n  def pas():\n      if random() < 0.5:\n          return 1\n      return -1\n\n  def sortie(a):\n      x = 0\n      t = 0\n      while ...:\n          ...\n      return t\nsolution: |\n  from random import random\n\n  def pas():\n      if random() < 0.5:\n          return 1\n      return -1\n\n  def sortie(a):\n      x = 0\n      t = 0\n      while abs(x) < a:\n          x = x + pas()\n          t = t + 1\n      return t\nessais: sortie(1) ; sortie(2) ; sortie(3) ; sortie(5) ; sortie(10) ; sortie(20)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On continue tant que le pion est strictement entre $-a$ et $a$ : `while abs(x) < a:`.",
+					"À chaque tour : `x = x + pas()` et on compte l'étape : `t = t + 1`."
+				]
+			},
+			"hint": "Le pion peut sortir d'un côté comme de l'autre."
+		}
+	]
+}
