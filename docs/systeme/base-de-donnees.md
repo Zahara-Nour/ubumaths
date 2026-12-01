@@ -383,7 +383,8 @@ et la couverture d'une séance sont réservées au professeur.
 (`class_course_share_tokens`, [ADR 0025](../adr/0025-cours-lisible-par-lien-sans-compte.md)) ont
 chacun leur jeton, un seul actif par classe. `anon` ne lit aucune de ces tables : il passe par des
 fonctions `SECURITY DEFINER` qui refont les gardes élève. Pour le cours :
-`get_class_course_by_share_token` (plan, documents sans chemin, checklists, séries, fiches publiées
+`get_class_course_by_share_token` (plan, documents sans chemin, checklists, séries avec leur type,
+notion, nom de groupe et partie, fiches publiées
 **et** distribuées à la classe) et `get_course_worksheet_by_share_token` (avec, comme
 `get_worksheet_by_share_token`, le style de la fiche, la mise en page d'un style de son auteur et
 les lignes des cadres de réponse de chaque exercice) ;

@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3567._
+_Mis à jour le 2026-12-01, après #3570._
 
-- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise côté élève (#3567) mergées ; 48 modèles publiés en prod ; code des PR 1 à 3 **pas en prod**. Aucun worktree ouvert
-- **Prochaine action** : PR « lien de consultation → bloc » (Q1 de la phase 0 de la PR 3 : la fonction de base qui sert le lien sans compte doit amener le bloc → migration) : nouveau worktree, phase 0 + **question d'accès à David avant tout SQL**. Puis PR 4 = tableau du prof
-- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise) ; composition des 22 séries (§ « Les 22 séries à composer »)
-- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …`
+- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557), PR 3 maîtrise (#3567), lien de consultation → bloc (#3570) mergées ; migration de #3570 jouée en prod (`db:migrate`) ; 48 modèles publiés en prod ; code des PR 1 à 3 et de #3570 **pas en prod**. Aucun worktree ouvert
+- **Prochaine action** : PR 4 = tableau du prof (P1 de la phase 0 : une ligne par élève actif, une colonne par série publiée du bloc, case de sa couleur, mode test) : nouveau worktree `ubumaths-wt-bilan-chapitre-tableau`, phase 0 à écrire et faire valider
+- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod, ni maîtrise, ni bloc sur le lien) ; composition des 22 séries (§ « Les 22 séries à composer »)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`, lien de consultation actif de 1SPE 1) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; `pnpm -s` refusé, écrire `pnpm tsx …` ; pas de `psql` : `docker exec supabase_db_ubumaths psql -U postgres`
 - **Worktree / branche** : aucun (prochain : `ubumaths-wt-bilan-chapitre-<suite>`)
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
@@ -612,3 +612,43 @@ au navigateur seulement `{mastered, total, started}` par série, UUID tronqué d
 - Doc `cours-et-chapitres.md` : les réponses d'un contrôle comptent (validé), à écarter si un jour un contrôle
   cache ses résultats.
 - Facultatifs de la revue non faits : `templateIds` des séries sans lien, lecture sans borne de date.
+
+## PR « lien de consultation → bloc » : phase 0 (2026-12-01, en attente de David)
+
+Worktree `ubumaths-wt-bilan-chapitre-lien`, branche `feat/bilan-chapitre-lien`. Suite de Q1 (PR 3) et de L4
+(phase 0 du chantier) : sur le lien de consultation sans compte, les séries typées sont encore rangées dans
+leur section. La fonction de base qui sert ce lien ne rend ni le type, ni la notion, ni le nom de groupe,
+ni la partie d'une série → une migration qui les ajoute à ce qu'elle rend.
+
+- C1. Par le lien, dans chaque chapitre, les séries publiées qui ont un type quittent leur section et vont
+  dans le bloc « Je vérifie que j'ai compris », en bas, rangées exactement comme chez l'élève (parties,
+  groupes, ordre des types, bilans) ; une section qui n'avait que ces séries disparaît.
+- C2. Cartes sans maîtrise : ni couleur, ni ronds, ni « 4 / 6 », ni « Progression indisponible » (il n'y a
+  pas d'élève).
+- C3. Clic sur une carte → même lancement qu'aujourd'hui par le lien (entraînement libre, sans compte).
+- L1. Série sans type → reste dans sa section, comme aujourd'hui.
+- L2. Série dont la composition est illisible → carte sans lien (comme aujourd'hui dans la section).
+
+Question d'accès (à David, avant tout SQL) : qui pourra lire quoi, qu'il ne pouvait pas lire avant ?
+→ celui qui a le lien d'une classe verra en plus, pour chaque série **déjà publiée** d'un chapitre **déjà
+visible** : son type (Cours, Applications…), son nom de groupe et sa partie (textes écrits par le prof),
+et le nom de sa notion de l'arbre (et de la notion au-dessus). Rien sur les élèves, rien d'une série non
+publiée.
+
+Réponse de David (2026-12-01) : « oui » — C1 à C3, L1, L2 et la question d'accès validés.
+
+## PR « lien de consultation → bloc » : avancement (2026-12-01)
+
+- Migration `20261201152640_lien_cours_bloc_du_chapitre.sql` : `get_class_course_by_share_token` rend
+  `series_type`, `notion_node_id`, `group_name`, `part_name` (identique à l'ancienne définition sinon).
+  Test d'intégration vu rouge sans elle, vert avec.
+- `buildPublicCourseView(course, notions)` sort les séries typées du plan (`splitPublicCheckSeries`) et
+  les range par le même `buildCheckBlock` (générique sur `CheckSeries`) ; notions lues par
+  `readSeriesNotions` (exportée de `chapter-series.ts`) avec le client anon de la requête.
+- `ChapterCheckBlock` : `headingLevel` (3 sur le lien, sous le chapitre h2), identifiant du titre par
+  `$props.id()` (un bloc par chapitre sur le lien).
+- Vu à l'écran (`pnpm voir --chrome`, base locale, lien de 1SPE 1) : bloc en bas du chapitre d'essai,
+  parties et groupes, sans maîtrise ; la série sans type reste dans sa section ; 0 erreur de console.
+- Revues : `code-reviewer` aucun bloquant (préfixe de journal de `readSeriesNotions` renommé) ;
+  `security-auditor` aucun bloquant (définition identique en prod par md5, droits gardés, 0 série
+  concernée en prod aujourd'hui) ; mineur : groupe et partie publics par le lien → phrase dans la doc.

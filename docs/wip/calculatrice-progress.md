@@ -8,9 +8,9 @@
 _Mis à jour le 2026-12-01, journal ouvert._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Cinq choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Huit choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; en cours : n° 2, son allure.
+  question à la fois** ; en cours : n° 3, applications (onglets b ou écran d'accueil c), maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : la réponse à la question en cours.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
@@ -72,12 +72,27 @@ l'Atelier, pour des maths bien écrites.
    (« seulement a et b »). Dans une question, le prof l'active avec les fonctions de son choix
    (bouton « Calculatrice » sous l'énoncé). La page publique sert les devoirs à la maison. Écartés :
    un réglage « calculatrice autorisée » pour toute une série ou évaluation ; les fiches papier.
+6. **Téléphone : la version « sans bandeau »** (maquettes 3 et 4 de la page des maquettes). La
+   calculatrice prend tout l'écran ; « ▾ Question » (ou glisser vers le bas) la réduit en une barre
+   en bas de la question, qui **montre la dernière ligne de calcul** ; toucher la barre la remonte
+   dans l'état laissé. Écartés : le bandeau de consigne replié / déplié ; la coque dessinée (a) n'a
+   pas d'intérêt (« quel est l'intérêt d'avoir une coque toujours présente qui prend plein de
+   place ? »).
+7. **Copier un résultat dans le champ réponse : toujours permis, sans réglage du prof** (« je
+   valide »). On touche la valeur de la barre repliée (téléphone) ou d'une ligne de l'historique
+   (ordinateur) : deux choix, valeur exacte (`√34`) ou approchée (`5,830952`) ; elle va dans le
+   champ réponse où est le curseur. Raison : la calculatrice a déjà fait le calcul, coller évite
+   les erreurs de recopie ; arrondir reste à l'élève (`5,830952` collé à « au mm près » est faux).
+8. **Tablette et ordinateur** (« je valide ») : tablette à l'horizontale = question à gauche,
+   calculatrice à droite, rien à basculer ; tablette à la verticale = comme le téléphone (plein
+   écran + barre repliée) ; ordinateur = **panneau fixe à droite** de la question (jamais par-dessus),
+   clavier physique, clavier dessiné à la demande, Ctrl + K ouvre et ferme, chaque ligne de
+   l'historique copiable dans la réponse. Écartée : la fenêtre flottante.
 
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.
-2. **Son allure** : machine dessinée (écran + clavier, façon NumWorks) ou petite appli (champ,
-   boutons, onglets) ? Sur téléphone ?
+2. ~~Son allure~~ → décisions 6 et 8 (reste le n° 3).
 3. **Applications façon NumWorks** (Calculs, Fonctions, Suites, Statistiques, Probabilités…) ou un
    seul écran ?
 4. **Ce que le prof règle dans un modèle** : applications entières ou fonctions une à une
@@ -94,6 +109,10 @@ l'Atelier, pour des maths bien écrites.
 9. **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
    prof (données d'élèves, RGPD) ?
 10. **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
+11. **Le clavier virtuel** (demande de David : « réfléchir profondément sur l'aspect, la
+    disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
+    le préréglage.
+12. ~~Copier la dernière ligne dans le champ réponse~~ → décision 7.
 
 Questions laissées par `registre-reference` « pour la calculatrice » :
 

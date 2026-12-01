@@ -25,18 +25,18 @@
  * @module server/chapter-check-block
  */
 
-import type { ChapterSeries, CheckGroup, CheckPart } from '#lib/types/chapters.ts';
+import type { ChapterSeries, CheckGroup, CheckPart, CheckSeries } from '#lib/types/chapters.ts';
 import type { PlanSection } from '#lib/server/chapter-plan.ts';
 import { placementKey, seriesTypeRank } from '#lib/validation/series-type.ts';
 
 // Types
 /** Une partie en construction : ses groupes, « Plusieurs notions » et ses bilans à part. */
-interface PartDraft {
+interface PartDraft<S extends CheckSeries> {
 	key: string;
 	title: string | null;
-	groups: Map<string, CheckGroup>;
-	several: ChapterSeries[];
-	reviews: ChapterSeries[];
+	groups: Map<string, CheckGroup<S>>;
+	several: S[];
+	reviews: S[];
 }
 
 // Constantes
@@ -75,10 +75,13 @@ export function splitCheckSeries(plan: PlanSection[]): {
 	return { plan: rest, checkSeries };
 }
 
-/** Range les séries typées en parties et en groupes (voir l'en-tête du module). */
-export function buildCheckBlock(series: readonly ChapterSeries[]): CheckPart[] {
-	const parts = new Map<string, PartDraft>();
-	const noPart: PartDraft = emptyPart(NO_PART_KEY, null);
+/**
+ * Range les séries typées en parties et en groupes (voir l'en-tête du module).
+ * Sert le chapitre de l'élève et le lien de consultation sans compte.
+ */
+export function buildCheckBlock<S extends CheckSeries>(series: readonly S[]): CheckPart<S>[] {
+	const parts = new Map<string, PartDraft<S>>();
+	const noPart: PartDraft<S> = emptyPart<S>(NO_PART_KEY, null);
 
 	for (const s of series) {
 		if (s.seriesType === null) continue;
@@ -86,7 +89,7 @@ export function buildCheckBlock(series: readonly ChapterSeries[]): CheckPart[] {
 		let part = noPart;
 		if (partTitle) {
 			const key = `part:${placementKey(partTitle)}`;
-			part = parts.get(key) ?? emptyPart(key, partTitle);
+			part = parts.get(key) ?? emptyPart<S>(key, partTitle);
 			parts.set(key, part);
 		}
 
@@ -117,13 +120,17 @@ export function buildCheckBlock(series: readonly ChapterSeries[]): CheckPart[] {
 	return result;
 }
 
-function emptyPart(key: string, title: string | null): PartDraft {
+function emptyPart<S extends CheckSeries>(key: string, title: string | null): PartDraft<S> {
 	return { key, title, groups: new Map(), several: [], reviews: [] };
 }
 
 /** Groupes triés par type, puis « Plusieurs notions », puis le bilan. */
-function finishPart(part: PartDraft, title: string | null, reviewTitle: string): CheckPart {
-	const groups: CheckGroup[] = [...part.groups.values()].map((group) => ({
+function finishPart<S extends CheckSeries>(
+	part: PartDraft<S>,
+	title: string | null,
+	reviewTitle: string
+): CheckPart<S> {
+	const groups: CheckGroup<S>[] = [...part.groups.values()].map((group) => ({
 		...group,
 		series: sortByType(group.series)
 	}));
@@ -141,7 +148,7 @@ function finishPart(part: PartDraft, title: string | null, reviewTitle: string):
 }
 
 /** Tri stable par type : à type égal, l'ordre du plan est gardé. */
-function sortByType(series: ChapterSeries[]): ChapterSeries[] {
+function sortByType<S extends CheckSeries>(series: S[]): S[] {
 	return [...series].sort(
 		(a, b) => seriesTypeRank(a.seriesType ?? 'review') - seriesTypeRank(b.seriesType ?? 'review')
 	);

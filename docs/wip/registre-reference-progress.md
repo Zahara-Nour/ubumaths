@@ -1,21 +1,20 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 et A2 faites (mémoire des objets : liens, états, gestes) ; A1, A2, A3 mergées ; prochaine PR : A4
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; prochaine PR : A5
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3566._
+_Mis à jour le 2026-12-01, après #3569 (A4)._
 
-- **État** : PR **A3** mergée (#3564) : la grille (cellules, titres, formules, colonnes libres,
-  graine) est dans `ObjectMemory`, `ObjectMemoryOwner` ne garde que `definitionChanged`. Correctif
-  mergé (#3566) : retirer le nom d'une colonne à formules recalcule la grille. #3540, #3548,
-  #3552, #3558, #3561, #3564, #3566 pas déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** : (1) vérifier que la PR #3568 est mergée (attendu de la vérif « sur »,
-  `atelier-cartes.spec.ts:66`, validé par David ; `pnpm pr:merger 3568` était lancé en fond) ;
-  (2) PR **A4** (photo / restauration — `serialize`, `#restoreState`, `isBlank` écrivent encore
-  `cells`, `titles` et la graine directement), worktree à créer depuis `origin/main`.
+- **État** : A1 à A4 mergées (A4 = #3569 : la mémoire se range et se restaure — `storedGrid`,
+  `restore`, `isBlank` ; l'`Atelier` n'écrit plus `cells`, `titles` ni la graine). Correctif #3566
+  et #3568 (attendu de la vérif « sur ») mergés. Rien de déployé depuis #3540 (aucun `deploy:prod`
+  demandé).
+- **Prochaine action** : PR **A5** (l'affichage passe dans la pochette ; couture laissée par A4 :
+  le rappel `restored` de `ObjectMemory.restore` ; à trancher alors : les bornes du curseur
+  élargi, pochette ou mémoire). Worktree à créer depuis `origin/main`.
 - **Répondu par David le 2026-12-01 — NE PAS reposer** : attendu de la vérif « sur » mis à jour
   (« 1 oui ») ; le rangement prêté porte `listEntries` (« 3 oui », écrit dans l'ADR 0048) ;
   worktree `ubumaths-wt-registre-reference` supprimé (« 4 supprime »).
@@ -25,9 +24,11 @@ _Mis à jour le 2026-12-01, après #3566._
   collé est lu un et demi ; `1, 5` passe. Deux voies dites : (A) garder la lecture décimale,
   corriger la vérif et préciser le message ; (B) réessayer en coupant à la virgule. Ses mots :
   « ça demande réflexion et c'est à comparer avec ce qu'on a fait dans l'atelier pour les
-  fonctions composées ». À FAIRE avant de lui reposer : relever comment l'Atelier lit la virgule
-  pour les fonctions composées (et lui demander ce qu'il vise si rien ne s'y rapporte), puis lui
-  montrer les deux côte à côte, avec des exemples.
+  fonctions composées ». FAIT le 2026-12-01 (après #3569) : relevé (rien sur la virgule côté
+  composées `f(2x)` ; par morceaux : une virgule collée entre deux chiffres est décimale, sinon
+  elle coupe — `topLevelParts`, `withDecimalCommas`) et les deux voies montrées avec l'exemple,
+  en mots simples. Question POSÉE, sans réponse : A ou B, et « composées » = par morceaux ? Si
+  A : vérifier d'abord comment on sépare deux morceaux dans une carte (espace ou ligne).
 - **Calculatrice — confirmé par David À LA SESSION « calc » (2026-12-01, second message ; pas
   entendu ici)** : section « Message de la session calc » en fin de journal. Étapes à l'Atelier
   seul ; statistiques, probabilités et `.tabuler` indispensables à la calculatrice (à descendre au
@@ -81,8 +82,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun pour A4 (à créer depuis `origin/main`) ;
-  `../ubumaths-wt-atelier-mots-carte` (`fix/atelier-mots-carte`, PR #3568) part au merge.
+- **Worktree / branche** : aucun (celui d'A4 retiré au merge) ; A5 : en créer un.
 
 ---
 
@@ -3088,6 +3088,31 @@ Demandé par David après A3 (« s'il faut corriger quelque chose, on le fait to
     morceau à condition illisible. `1, 5` passe. Les tests unitaires (`atelier.create`) ne
     passent pas par `withDecimalCommas`. Ce que vit l'élève : déduit du code, pas rejoué.
   - Deux décisions attendues de David : voir « Reprendre ici ».
+
+## PR A4 — la mémoire se range et se restaure (2026-12-01)
+
+- **Dans `ObjectMemory`** : `isBlank` ; `storedGrid()` (cellules sans nom, titres, graine tels
+  qu'ils se rangent — bloc déplacé de `serialize`) ; `restore(état, { provenances, restored })`
+  (bloc déplacé de `#restoreObjects` : graine, liste vidée, titres, cellules hors des colonnes
+  réclamées, objets un par un avec leurs relances sans ensemble puis sans lettre, recalcul) ;
+  `SkippedObject` et `sequenceInputOf` y descendent (`merge.ts` importe le second de là).
+- **Les trois coutures de A3 sont défaites** : l'`Atelier` n'écrit plus `cells`, `titles` ni la
+  graine (grep : il ne reste que le prêt du rangement, `#ownStore`). Le drapeau `restoring` de la
+  mémoire devient privé, posé par `restore` ; l'accesseur en écriture de `gridSeed` disparaît.
+- **Reste à l'`Atelier`** : la photo d'Annuler (`#photo`, `#apply`, la pile), la partie « objets »
+  de `serialize` (définition ET affichage mêlés : à séparer en A5), la mise en forme, les
+  diagrammes, les lois, le repère. **Couture pour A5** : le rappel `restored` de `restore`, par
+  lequel l'`Atelier` pose l'affichage de chaque objet aussitôt recréé (l'ordre compte : une
+  couleur de tracé dépend des courbes déjà là).
+- **Ordre des écritures** : mise en forme, diagrammes, repère et lois sont remis à zéro AVANT la
+  graine et la liste (avant : entremêlés). Aucun lecteur entre les deux (revue).
+- Tests neufs `src/lib/object-memory/__tests__/restauration.test.ts` (17) sur un rangement
+  ordinaire, écrits après le code (ils ne compilaient pas sans lui). `grille.test.ts` : la « graine
+  relue posée telle quelle » n'existe plus comme geste, elle passe par `restore`.
+- Revue `code-reviewer` : aucune différence de comportement (ordre des écritures, `create` direct
+  au lieu de `step` court-circuité, fenêtre du drapeau, ordre des clés de `serialize().grid`,
+  réactivité de `isBlank`, pas de cycle d'import). Un bloquant corrigé : `grille.test.ts` écrivait
+  encore la graine par l'accesseur retiré. Un cas ajouté : le rappel court pendant la relecture.
 
 ## Message de la session « calc » (2026-12-01) — rapporté, à confirmer par David
 

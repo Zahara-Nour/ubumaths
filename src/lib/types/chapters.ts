@@ -437,25 +437,45 @@ export type SeriesMastery = {
 };
 
 /**
+ * Ce que le bloc « Je vérifie que j'ai compris » lit d'une série : de quoi la
+ * ranger et de quoi dessiner sa carte. Le chapitre de l'élève y met une
+ * `ChapterSeries` entière ; le lien de consultation sans compte, seulement ces
+ * champs (`server/course-share-tokens`).
+ */
+export type CheckSeries = Pick<
+	ChapterSeries,
+	| 'id'
+	| 'title'
+	| 'form'
+	| 'questionCount'
+	| 'launchHref'
+	| 'seriesType'
+	| 'notion'
+	| 'notionPart'
+	| 'groupName'
+	| 'partName'
+>;
+
+/**
  * Un groupe du bloc « Je vérifie que j'ai compris » : un nom de groupe ou une
  * notion, « Plusieurs notions », un bilan (`server/chapter-check-block`).
  */
-export type CheckGroup = {
+export type CheckGroup<S extends CheckSeries = ChapterSeries> = {
 	/** Clé stable dans le bloc */
 	key: string;
 	title: string;
-	series: ChapterSeries[];
+	series: S[];
 };
 
 /**
  * Une partie du bloc « Je vérifie que j'ai compris ». `title` est `null` quand
  * il ne s'affiche pas : moins de deux parties, ou les séries sans partie.
  */
-export type CheckPart = {
+export type CheckPart<S extends CheckSeries = ChapterSeries> = {
 	/** Clé stable dans le bloc */
 	key: string;
 	title: string | null;
-	groups: CheckGroup[];
+	groups: CheckGroup<S>[];
 };
 
 /**
