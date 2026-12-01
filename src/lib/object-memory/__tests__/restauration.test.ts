@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
+import type { Provenance } from '#lib/atelier/parse.ts';
 import type { StoredObject } from '#lib/atelier/persistence.ts';
 import { ObjectMemory } from '../object-memory';
 import { plainStore } from './rangement';
@@ -205,9 +206,9 @@ describe('restaurer', () => {
 		const { store, memory } = bareMemory();
 		memory.restore(
 			{ objects: [value('a', '2'), value('b', '3')] },
-			{ provenances: new Map([['a', 'latex']]) }
+			{ provenances: new Map<string, Provenance>([['a', 'mathfield']]) }
 		);
-		expect(store.items.map((o) => o.provenance)).toEqual(['latex', 'url']);
+		expect(store.items.map((o) => o.provenance)).toEqual(['mathfield', 'url']);
 	});
 
 	it('un ensemble à paramètre déjà accepté passe tel quel à la relecture', () => {
