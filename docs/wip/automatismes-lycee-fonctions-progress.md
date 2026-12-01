@@ -7,14 +7,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, phase 0 validée, PR de référentiel en cours._
+_Mis à jour le 2026-12-01, après #3551._
 
-- **État** : phase 0 validée en bloc (§ 4, « je valide », aucun verdict sur la page) ; PR de référentiel (§ 5)
-  commitée, revues `security-auditor` + `code-reviewer` sans finding · **Prochaine action** : PR → CI → merge →
-  `migration list --linked` → `db:migrate` → vérifié par MCP ; puis gros lot (étape 5 de la skill) ·
-  **En attente de David** : rien · **Pièges en cours** : `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`,
-  `15ddcc75` sont de 3e · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-fonctions`,
-  `feat/automatismes-lycee-fonctions`.
+- **État** : PR de référentiel #3551 mergée, migration `20261201100514` jouée en prod, vérifiée par MCP (36
+  renvois : 6 points × 6 listes) ; worktree retiré · **Prochaine action** : gros lot de modèles (étape 5 de la
+  skill `automatismes`), d'après les fiches validées (`automatismes-lycee-fonctions-fiches.md`), dans un worktree
+  neuf `../ubumaths-wt-automatismes-lycee-fonctions-lot` · **En attente de David** : rien · **Pièges en cours** :
+  `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75` sont de 3e · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
@@ -66,3 +65,5 @@ commentaire. Prod relue par MCP avant : les six points actifs, 0 référence. Te
 `automatismes-lycee-fonctions-renvois.test.ts` vu rouge sans l'`insert` (2 échecs), vert avec ; fixtures des
 six seeds à jour, compteurs 1gen 155 → 161, ttechno 130 → 136. Bornes inchangées (rangées par point). Revues : `security-auditor` (Opus) et `code-reviewer`
 (Sonnet), aucun finding.
+
+PR #3551 mergée le 2026-12-01 ; `db:migrate` joué (seule migration en attente), 36 renvois vérifiés en prod par MCP.
